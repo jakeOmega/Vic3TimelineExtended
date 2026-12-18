@@ -31,7 +31,7 @@ te_ai_conscript_center_stale = {
 # technology unlocks, is era 0. One line per old type, each OR'ing the technologies that unlock a same-group type at
 # least three eras newer. The lines are derived from the unit-type and technology data, and
 # test_ai_conscript_refresh.py fails until a new type's line is here (it prints the line it expects).
-te_ai_conscript_unit_stale = {
+te_ai_conscript_unit_stale = {  # REVIEWED 2026-12-11: each OR lists every technology that unlocks a newer type, as test_ai_conscript_refresh.py derives it; hidden AI test
 	OR = {
 		# infantry
 		AND = {  # era 0

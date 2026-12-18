@@ -125,6 +125,9 @@ class Check:
 
 # --------------------------------------------------------------------------- helpers
 
+FAULTHANDLER_TIMEOUT = 900     # seconds one test may run before its traceback is dumped (#2227)
+
+
 def sh(ctx: Ctx, argv, **kwargs) -> Result:
     """Run a command. In CI its output streams into the log as it comes; locally
     it is captured and shown only if the check fails."""
@@ -343,12 +346,12 @@ DAILY_TESTS: tuple[Daily, ...] = (
           "those can break the tool, never the game, and the daily run reports it. Over 200 s timed locally beside "
           "other runs; TestCli alone 40 to 51 s in CI.",
           ("scripts/analysis/econ_*", "common/defines/extra_defines.txt")),
-    Daily("test_pa_org.py::NamesTest::test_no_built_part_lands_on_a_real_organization",
-          "No generated organization name is a real one's: every name part under every culture's adjective against "
-          "the denylist. A naming rule, not an engine one, broken by a new part, culture, religion or denylist "
-          "line. 62 to 111 s in CI.",
-          ("scripts/generators/private_actors_config*", "scripts/generators/gen_private_actors.py",
-           "scripts/generators/data/org_name_denylist.txt", "common/cultures/*.txt", "common/religions/*.txt")),
+    Daily("test_econ_sim_data.py::TestNumbers::test_load_is_fast",
+          "A CPU-time bound on the growth sim's data load (about 6 s alone): a busy machine stretches CPU time too, "
+          "and it failed a full preflight at 30.4 s against its 30 s limit with the load average at 15, on a branch "
+          "that never touched it (#2432). A pull request that changes the loader or the parsers under it still "
+          "runs it.",
+          ("scripts/analysis/econ_*", "mod_state.py", "paradox_file_parser.py", "vanilla_parsed.py")),
     Daily("test_script_argument_audit.py::LiveTreeTests",
           "script_argument_audit over the whole mod: the same check the audits run on every pull request "
           "(--strict). 32 to 51 s in CI.",
@@ -407,18 +410,33 @@ def daily_left_out(tests, diff):
 # rests on these figures, never which tests run: a file not listed counts SHARD_DEFAULT_SECONDS, and a stale figure
 # only makes one part a little longer. Refresh them from a CI log's "slowest 40 files" (--file-durations).
 SHARD_WEIGHTS: dict[str, float] = {
-    # 2026-12-04: estimates on CI's faster runners from --durations and a local timing of these files. The suite's
-    # other files averaged about 4 s there.
-    "test_nation_tab.py": 250.0,
-    "test_journal_map_modes.py": 100.0,
-    "test_econ_growth_sim.py": 100.0,
-    "test_journal_map_scales.py": 45.0,
-    "test_te_rebind_country.py": 45.0,
-    "test_pa_identity_audit.py": 40.0,
-    "test_tax_code_generated.py": 40.0,
-    "test_pa_actor_reach.py": 40.0,
-    "test_demographics_harness.py": 40.0,
-    "test_seabed_allocation.py": 35.0,
+    # 2026-12-15: the 25 slowest files of the 2026-12-14 daily run's Python 3.12 job (its "slowest 40 files"; 815
+    # files, 6,962 s in all). The suite's other 790 files averaged about 4.6 s there.
+    "test_nation_tab.py": 60.0,         # 411 s before #2364 read the tree once; scaled by the local 263 s -> 38 s
+    "test_pa_actor_reach.py": 306.0,
+    "test_econ_growth_sim.py": 176.0,
+    "test_launch_windows.py": 164.0,
+    "test_colony_ships.py": 146.0,
+    "test_loc_root_context_audit.py": 137.0,
+    "test_seabed_allocation.py": 125.0,
+    "test_te_rebind_country.py": 115.0,
+    "test_demographics_harness.py": 113.0,
+    "test_pa_identity_audit.py": 109.0,
+    "test_space_fleets.py": 108.0,
+    "test_private_actors_giants.py": 105.0,
+    "test_journal_map_scales.py": 105.0,
+    "test_journal_map_modes.py": 26.0,  # 104 s before #2364; scaled by the local 68 s -> 17 s
+    "test_culture_merge_entries.py": 98.0,
+    "test_gen_non_english_loc.py": 96.0,
+    "test_demographics_fixed_point.py": 88.0,
+    "test_release_census_inputs.py": 87.0,
+    "test_demographics_registry.py": 85.0,
+    "test_culture_merge_census.py": 79.0,
+    "test_grand_monument_registry.py": 79.0,
+    "test_script_argument_audit.py": 73.0,
+    "test_private_actors_favor.py": 69.0,
+    "test_pa_privileges.py": 68.0,
+    "test_banking_overdraft_shed.py": 68.0,
 }
 SHARD_DEFAULT_SECONDS = 4.0
 
@@ -498,6 +516,10 @@ def check_tests(ctx: Ctx) -> Result:
     # under loadscope a file's classes are split and tearDownModule runs early.
     workers = str(ctx.jobs) if ctx.jobs else "auto"
     argv = [PY, "-m", "pytest", "-n", workers, "--dist", "loadfile", "-p", "no:cacheprovider", "-q", "-rfE"]
+    # A test still running after this long has stalled (the slowest take a few minutes): pytest's faulthandler then
+    # prints every thread's traceback while the job is alive, and an xdist worker's reaches the log. Twice a CI job hit
+    # its 45-minute limit and was cancelled with no log at all, so nothing showed which test hung (#2227).
+    argv += ["-o", f"faulthandler_timeout={FAULTHANDLER_TIMEOUT}"]
     argv += [f"--deselect={node}" for node in left_nodes]
     if ctx.ci:
         argv += ["--durations=25", "--file-durations=40"]
@@ -520,6 +542,14 @@ def check_loc_style(ctx: Ctx) -> Result:
     proc = subprocess.run([PY, "scripts/analysis/check_loc_style.py", "--worth-a-look"], cwd=REPO_ROOT, env=ctx.env,
                           text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     return Result(True, verdict.output, note=proc.stdout.strip())
+
+
+def check_effect_count(ctx: Ctx) -> Result:
+    """Over the budget fails; past the lower warning line (WARN_LINE in the script) is a note, never a failure."""
+    result = sh(ctx, [PY, "scripts/analysis/scripted_effect_budget.py", "--check"])
+    if result.ok and isinstance(result.output, str):
+        result.note = "\n".join(line for line in result.output.splitlines() if line.startswith("WARNING:"))
+    return result
 
 
 def check_guide_shots(ctx: Ctx) -> Result:
@@ -605,12 +635,13 @@ CHECKS: tuple[Check, ...] = (
           check_line_endings, CRLF_DOCS,
           fix="Restore the file's line endings (`unix2dos <file>`, or redo the edit with "
               "newline=\"\" on read and write)."),
-    Check("effect-count", "content", "Scripted effects stay within the largest total measured to load",
-          command(PY, "scripts/analysis/scripted_effect_budget.py", "--check"),
+    Check("effect-count", "content", "Scripted effects stay under the line a player's game hangs at",
+          check_effect_count,
           ("common/scripted_effects/*", "scripts/analysis/scripted_effect_budget.py", "game_qa/overlay.py"),
-          fix="Look for a generator writing one effect per entity, and fold a family of near-copies into one "
-              "parameterized effect (`python3 scripts/analysis/scripted_effect_budget.py --families` lists them); "
-              "a mod meant to be that large is measured first (scripts/analysis/effect_ceiling_probe.py)."),
+          fix="Free room rather than raise the budget: fold a family of near-copies into one parameterized effect "
+              "(`python3 scripts/analysis/scripted_effect_budget.py --families` lists them), or drop a wrapper "
+              "whose whole body is one call. Past about 8,190 with vanilla's, a player's game never finishes "
+              "loading, and neither CI nor the QA harness can see it."),
     # --- audits ---------------------------------------------------------------
     Check("audits", "audits", "The offline audits (audit_registry.py), in parallel",
           check_audits, MOD_CONTENT + PYTHON + ("docs/engine/*", "vanilla_parsed/*"),

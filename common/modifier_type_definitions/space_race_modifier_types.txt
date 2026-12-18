@@ -18,7 +18,7 @@ country_space_race_max_funding_add = {
 country_space_race_progress_add = {
 	color = good
 	percent = no
-	decimals = 1
+	decimals = 2
 	game_data = {
 		ai_value = 5000
 	}
@@ -26,6 +26,7 @@ country_space_race_progress_add = {
 
 # Space race progress multiplier (ambitious approach: +50% per JE)
 country_space_race_progress_mult = {
+	decimals = 1
 	color = good
 	percent = yes
 	game_data = {
@@ -35,6 +36,7 @@ country_space_race_progress_mult = {
 
 # Space race failure risk multiplier (safe approach: -50% per JE)
 country_space_race_risk_mult = {
+	decimals = 0
 	color = bad
 	percent = yes
 	game_data = {
@@ -133,8 +135,8 @@ country_sr_colony_growth_add = {
 # 2026-10-30). sr_drive_level reads them (sr_launch_window_values.txt), and
 # sr_launch_has_fusion and sr_launch_has_antimatter (sr_launch_window_triggers.txt):
 # the fusion drive on Fusion Power, the torch on Compact Fusion Reactors,
-# the antimatter drive on Antimatter Production (with an Antimatter Containment
-# Facility to fill its tanks). The engine consumes nothing.
+# the antimatter drive on Antimatter Production (with Space Command on Antimatter
+# Yards to fill its tanks). The engine consumes nothing.
 country_sr_drive_fusion_bool = {
 	color = good
 	boolean = yes

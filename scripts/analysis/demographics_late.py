@@ -185,10 +185,13 @@ def scenarios(carriers=None, lines=None):
 # immortality's Living to 100 +0.016 and e0 141 (cut at 150) to about 1,700 (1,280 of it the tail alone). The bands the
 # figures left move with them, their widths kept; immortality's e0 gains a band. The accidents floor's removal moves
 # nothing here (the rich state's lines stay above it).
+# #2281 (2026-12-17): fewer deaths between 5 and 45 add about 1.5 years of e0 today and at era 10 (87.5 there), and under
+# immortality, where those ages are everyone's, a quarter fewer deaths: e0 1,190 to 1,670, Living to 100 +0.022 (0.950).
+# The two tops they reach move with them.
 STEADY = [  # (name, scenario, years, {figure: (lo, hi)})
     ("Rich today", "No change", 60, {"e0": (77, 82), "l100": (0.05, 0.13), "old_age": (73, 77)}),
     ("Era 10, ageing 0.9, everyone treated", "Era 10 (ageing 0.9)", 280,
-     {"e0": (81, 87), "l100": (0.17, 0.30), "old_age": (80, 85)}),
+     {"e0": (81, 89), "l100": (0.17, 0.30), "old_age": (80, 85)}),
     ("Era 11 medicine, no slowing", "Era 11 medicine, no slowing", 280,
      {"e0": (90, 99), "l100": (0.38, 0.52), "old_age": (93, 100)}),
     # the sketch's bands were for 0.75 (e0 103, Living to 100 67%, old age 117/110); era 11 reaches 0.70 since 2026-10-16
@@ -197,7 +200,7 @@ STEADY = [  # (name, scenario, years, {figure: (lo, hi)})
     ("Ageing 0.70", "Era 10 for 20 years, then era 11 (0.70)", 280,
      {"e0": (109, 124), "l100": (0.62, 0.84), "old_age": (113, 126)}),
     ("Immortality", "Immortality (pull 3%) from today", 280,
-     {"e0": (1200, 2400), "l100": (0.79, 0.95), "old_age": (P.LX_OLD_AGE_NONE, 150)}),
+     {"e0": (1200, 2400), "l100": (0.79, 0.97), "old_age": (P.LX_OLD_AGE_NONE, 150)}),
 ]
 # The design's 60-year projections (Context's table; sketch), at 60 years: people, the calendar 65+ share, the mean
 # biological age, health need, the workforce with a pension at 65 and with none. Wide bands: the sketch's workforce used
@@ -208,8 +211,8 @@ PROJECTION = [  # (scenario, {figure: (lo, hi)})
     ("Era 11 medicine, no slowing", {"people": (0.60, 0.78), "old65": (0.35, 0.50), "need": (1.85, 2.40)}),
     ("Era 10 (ageing 0.9)", {"people": (0.54, 0.70), "old65": (0.30, 0.42), "need": (1.45, 1.95)}),
     # 2026-10-20: era 11's chronic treatment (STEADY's note) adds 0.03 to the people at 60 years, immortality's era 12 lines
-    # 0.07 (0.06 at 50): the bands they left move with them
-    ("Era 10 for 20 years, then era 11 (0.70)", {"people": (0.68, 0.88), "old65": (0.40, 0.56), "need": (1.6, 2.15)}),
+    # 0.07 (0.06 at 50): the bands they left move with them. #2281's fewer deaths between 5 and 45 add under 0.01 (0.88)
+    ("Era 10 for 20 years, then era 11 (0.70)", {"people": (0.68, 0.90), "old65": (0.40, 0.56), "need": (1.6, 2.15)}),
     # the sketch's row timed every birth by the calendar (x1.19, 67% over 65); the census times unplanned births by the
     # body (call 5), which §3.3 puts at x1.30 in 50 years: more children, so more people and a younger calendar structure
     # #1045's fewer deaths (STEADY's note) add about 0.06 to the people at 60 years and 0.05 at 50: the tops move with them
@@ -377,7 +380,7 @@ ADULT_BANDS = {"women": (0.015, 0.045), "men": (0.03, 0.09)}
 # #1045 (owner, 2026-10-18: the rich world in eras 9-10, well below it after): infection deaths a year per 100,000 aged
 # 15-44, the rich state with each era's medicine, against the rich world's 3-6 (2000-2020) and below it. From 2.5 since
 # #2234: the rich state holds Modern Sewerage and Pasteurization, as every state of 2020 does, and public health cuts
-# infection at every age (2.68; the model's adults and infants against history's: issue #2281)
+# infection at every age (2.68; 3.17 since #2281, whose young adults of 1836 die of infection more and of the rest less)
 INFECTION_ERAS = [  # (name, technologies, extra laws, (low, high))
     ("Today (eras 9-10's medicine)", frozenset(), frozenset(), (2.5, 6)),
     ("Era 10", ERA10, frozenset(), (2.5, 6)),

@@ -28,7 +28,30 @@ te_cred_monthly_on_action = {
 					te_cred_dl_has_receiver_modifier = yes
 				}
 			}
-			te_cred_member_monthly = yes
+			# Scope: any country, monthly.
+			# The adjustment term lasts as long as the receivership it was agreed under:
+			# once the member is no longer in that leader's receivership, the leader's
+			# right to impose goes. Only under the Full rule, so a switch to Simplified
+			# (which zeroes every receivership role) pauses the term with the
+			# receivership rather than ending it.
+			if = {
+				limit = {
+					te_mon_full_system = yes
+					has_variable = te_cred_adjustment_by
+					NOT = {
+						AND = {
+							te_mon_is_under_receivership = yes
+							exists = var:te_cred_adjustment_by
+							var:te_mon_receiver ?= var:te_cred_adjustment_by
+						}
+					}
+					# Not in the days between the rescue and the discovery that reads
+					# the new receivership, treaty or not (te_cc.9 is due three days on).
+					NOT = { has_variable = te_cred_rescue_pending }
+				}
+				remove_variable = te_cred_adjustment_by
+			}
+			te_cred_dl_sync_receiver_modifier = yes
 		}
 	}
 }

@@ -1,0 +1,318 @@
+﻿# ============================================================================
+# HISTORY STORE — the shared yearly store (te_yhist)
+# ============================================================================
+# One sample container per calendar year for each tracked country
+# (te_history_country_is_tracked), at most 100, kept in the country's variable
+# list te_yhist oldest first, so a chart drawn from it reaches back 100 years,
+# as the Demographics charts do. It follows the Demographics census store
+# (te_demog_history_effects.txt): the same cap, eviction, sort and civil-war
+# hand-over (te_history_civil_war_effects.txt). It holds the series that move
+# slowly or once a year (2026-12-15, owner: "100 year graphs like the
+# demographics"):
+#
+#   te_hist_v_gw_temp      global temperature anomaly   te_history_global_warming_effects.txt
+#   te_hist_v_gw_share     our share of world emissions te_history_global_warming_effects.txt
+#   te_hist_v_un_auth      UN authority                 je_united_nations' monthly pulse
+#   te_hist_v_un_target    UN authority's target        je_united_nations' monthly pulse
+#   te_hist_v_nd_taboo     the nuclear taboo, the YEAR'S LOWEST month   nuclear_taboo_effects.txt
+#   te_hist_v_nd_taboo_tgt the taboo's target           nuclear_taboo_effects.txt
+#
+# Until then they were monthly samples in the shared 240-month te_hist store
+# (te_history_effects.txt), which stopped at 20 years. One container a year
+# for every series costs less than twenty years of monthly variables did.
+#
+# DATA MODEL
+#   container  tag te_yhist_sample, parent the recording country (the engine
+#              culls it when the country stops existing)
+#   te_hist_i  the year. te_history_sample_order negates it, so the shared
+#              eviction order works on a year as on a month index; the charts'
+#              age test and the tooltips' date read it
+#   te_hist_v_<METRIC>  one per series recorded that year. A series not
+#              recorded in a year has no variable there: a gap, not a zero
+#   country    te_yhist (the list), te_yhist_year (the year last created),
+#              te_yhist_since_y (the oldest year held, for the "since" line)
+#
+# ONE CONTAINER A YEAR, WRITTEN EVERY MONTH. A series' monthly pulse calls
+# te_history_record_yearly, which creates the year's container on the first
+# call in a year (any series') and overwrites the series' figure on every
+# call, so a year's bar ends at the year's last reading and this year's bar
+# follows the year as it goes. te_history_record_yearly_min keeps the lowest
+# reading instead, for a series whose dips are the story (the taboo falls in
+# one month when a weapon is used, and climbs back over years).
+#
+# GLOBAL FIGURES STORED PER COUNTRY. Temperature, UN authority and the taboo
+# are the same for everyone, but the generated plots read the country's own
+# list (STORES in scripts/generators/gen_te_history_charts.py), so each
+# tracked country keeps its copy. It costs one variable a year a series.
+#
+# OLD SAVES. A country with no te_yhist yet builds it once from the monthly
+# store: one container for each past year with any of these series, the
+# taboo's lowest month and every other series' last (te_history_yearly_take_monthly).
+# The monthly variables are no longer written and go as their months are evicted.
+#
+# NO MARKERS. These series record none; an unexplained pip is worse than none.
+#
+# Everything is in hidden_effect: this is a store, not a tooltip.
+# ============================================================================
+
+# Record a series' figure for this year, the latest reading winning.
+# Parameters: $METRIC$ (te_hist_v_$METRIC$), $VALUE$ (evaluated in country scope).
+# Scope: country.
+te_history_record_yearly = {
+	hidden_effect = {
+		if = {
+			limit = { te_history_country_is_tracked = yes }
+			te_history_touch_year = yes
+			if = {
+				limit = { has_variable_list = te_yhist }
+				set_variable = { name = te_yhist_stage value = $VALUE$ }
+				save_scope_as = te_yhist_writer
+				every_in_list = {
+					variable = te_yhist
+					limit = { var:te_hist_i = te_history_current_year }
+					set_variable = { name = te_hist_v_$METRIC$ value = scope:te_yhist_writer.var:te_yhist_stage }
+				}
+				remove_variable = te_yhist_stage # REVIEWED 2026-12-15: staging slot for a cross-scope copy, not a modifier multiplier
+			}
+		}
+	}
+}
+
+# Record a series' figure for this year, the year's lowest reading winning.
+# Parameters and scope as te_history_record_yearly.
+te_history_record_yearly_min = {
+	hidden_effect = {
+		if = {
+			limit = { te_history_country_is_tracked = yes }
+			te_history_touch_year = yes
+			if = {
+				limit = { has_variable_list = te_yhist }
+				set_variable = { name = te_yhist_stage value = $VALUE$ }
+				save_scope_as = te_yhist_writer
+				every_in_list = {
+					variable = te_yhist
+					limit = {
+						var:te_hist_i = te_history_current_year
+						OR = {
+							NOT = { has_variable = te_hist_v_$METRIC$ }
+							var:te_hist_v_$METRIC$ > scope:te_yhist_writer.var:te_yhist_stage
+						}
+					}
+					set_variable = { name = te_hist_v_$METRIC$ value = scope:te_yhist_writer.var:te_yhist_stage }
+				}
+				remove_variable = te_yhist_stage # REVIEWED 2026-12-15: staging slot for a cross-scope copy, not a modifier multiplier
+			}
+		}
+	}
+}
+
+# Make sure this country has this year's container: the first call in a year
+# creates it, evicts the oldest over the cap and re-sorts. Every later call
+# that year is a test and nothing else.
+# Scope: country (te_history_country_is_tracked already checked).
+te_history_touch_year = {
+	save_scope_as = te_yhist_owner
+	# Old saves: the series' years from the monthly store, once.
+	if = {
+		limit = {
+			NOT = { has_variable_list = te_yhist }
+			NOT = { has_variable = te_yhist_year }
+			has_variable_list = te_hist
+		}
+		te_history_yearly_take_monthly = yes
+	}
+	if = {
+		limit = {
+			OR = {
+				NOT = { has_variable = te_yhist_year }
+				NOT = { var:te_yhist_year = te_history_current_year }
+				NOT = { has_variable_list = te_yhist }
+			}
+		}
+		create_container = {
+			tags = { te_yhist_sample }
+			parent = scope:te_yhist_owner
+			save_scope_as = te_yhist_new
+		}
+		if = {
+			limit = { exists = scope:te_yhist_new }
+			scope:te_yhist_new = {
+				set_variable = { name = te_hist_i value = te_history_current_year }
+			}
+			add_to_variable_list = { name = te_yhist target = scope:te_yhist_new }
+			# Scope: country. Evict the oldest sample once the list is over the cap (cap 100,
+			# so 101 trips it). `order_by`, not raw list position, so eviction is right
+			# whatever order the engine keeps the list in. `remove_list_variable` fills the
+			# hole with the list's LAST element, which breaks the oldest-first order, so
+			# every eviction sorts again.
+			if = {
+				limit = { any_in_list = { variable = te_yhist count >= 101 has_tag = te_yhist_sample } } # cap 100 + 1
+				ordered_in_list = {
+					variable = te_yhist
+					position = 0
+					order_by = te_history_sample_order
+					save_scope_as = te_yhist_evicted
+				}
+				if = {
+					limit = { exists = scope:te_yhist_evicted }
+					remove_list_variable = { name = te_yhist target = scope:te_yhist_evicted }
+					scope:te_yhist_evicted = { destroy_container = yes }
+					te_history_yearly_sort = yes
+				}
+			}
+			# Commit the guard only after the sample has been stored.
+			set_variable = { name = te_yhist_year value = te_history_current_year }
+			te_history_yearly_refresh_since = yes
+		}
+	}
+}
+
+# Old saves: a container for each past year (before this one) the monthly store
+# holds any of these series in, walked oldest first, so the list is built in
+# year order; at most 20 years, under the cap, so nothing is evicted. The
+# taboo keeps the year's lowest month, every other series its last.
+# Scope: country, saved as scope:te_yhist_owner.
+te_history_yearly_take_monthly = {
+	ordered_in_list = {
+		limit = {
+			has_variable = te_hist_y
+			var:te_hist_y < te_history_current_year
+			OR = {
+				has_variable = te_hist_v_gw_temp
+				has_variable = te_hist_v_gw_share
+				has_variable = te_hist_v_un_auth
+				has_variable = te_hist_v_un_target
+				has_variable = te_hist_v_nd_taboo
+				has_variable = te_hist_v_nd_taboo_tgt
+			}
+		}
+		variable = te_hist
+		order_by = te_history_sample_order
+		min = 0
+		max = 240 # te_history_sample_cap
+		check_range_bounds = no
+		save_scope_as = te_yhist_month
+		scope:te_yhist_owner = {
+			if = {
+				limit = {
+					NOT = {
+						any_in_list = {
+							variable = te_yhist
+							var:te_hist_i = scope:te_yhist_month.var:te_hist_y
+						}
+					}
+				}
+				create_container = {
+					tags = { te_yhist_sample }
+					parent = scope:te_yhist_owner
+					save_scope_as = te_yhist_old
+				}
+				if = {
+					limit = { exists = scope:te_yhist_old }
+					scope:te_yhist_old = {
+						set_variable = { name = te_hist_i value = scope:te_yhist_month.var:te_hist_y }
+					}
+					add_to_variable_list = { name = te_yhist target = scope:te_yhist_old }
+				}
+			}
+			if = {
+				limit = { has_variable_list = te_yhist }
+				every_in_list = {
+					variable = te_yhist
+					limit = { var:te_hist_i = scope:te_yhist_month.var:te_hist_y }
+					te_history_yearly_take_last = { METRIC = gw_temp }
+					te_history_yearly_take_last = { METRIC = gw_share }
+					te_history_yearly_take_last = { METRIC = un_auth }
+					te_history_yearly_take_last = { METRIC = un_target }
+					te_history_yearly_take_last = { METRIC = nd_taboo_tgt }
+					te_history_yearly_take_min = { METRIC = nd_taboo }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { has_variable_list = te_yhist }
+		te_history_yearly_refresh_since = yes
+	}
+}
+
+# Scope: a yearly container, with scope:te_yhist_month a monthly one of its year.
+te_history_yearly_take_last = {
+	if = {
+		limit = { scope:te_yhist_month = { has_variable = te_hist_v_$METRIC$ } }
+		set_variable = { name = te_hist_v_$METRIC$ value = scope:te_yhist_month.var:te_hist_v_$METRIC$ }
+	}
+}
+
+# As te_history_yearly_take_last, keeping the lower reading.
+te_history_yearly_take_min = {
+	if = {
+		limit = {
+			scope:te_yhist_month = { has_variable = te_hist_v_$METRIC$ }
+			OR = {
+				NOT = { has_variable = te_hist_v_$METRIC$ }
+				var:te_hist_v_$METRIC$ > scope:te_yhist_month.var:te_hist_v_$METRIC$
+			}
+		}
+		set_variable = { name = te_hist_v_$METRIC$ value = scope:te_yhist_month.var:te_hist_v_$METRIC$ }
+	}
+}
+
+# The oldest year held, for the History sections' "since" line.
+# Scope: country.
+te_history_yearly_refresh_since = {
+	ordered_in_list = {
+		variable = te_yhist
+		position = 0
+		order_by = te_history_sample_order
+		save_scope_as = te_yhist_oldest
+	}
+	if = {
+		limit = { exists = scope:te_yhist_oldest }
+		set_variable = { name = te_yhist_since_y value = scope:te_yhist_oldest.var:te_hist_i }
+	}
+}
+
+# Rebuild te_yhist oldest first after an eviction, as te_demog_history_sort
+# does for the census store: the sorted copy is built first, and the live list
+# is cleared only once the copy is complete (count >= 100, exact because the
+# pruner runs at precisely the cap), so a short iteration never strands the
+# containers.
+# Scope: country.
+te_history_yearly_sort = {
+	save_scope_as = te_yhist_sorter
+	if = {
+		limit = { has_variable_list = te_yhist_tmp }
+		clear_variable_list = te_yhist_tmp
+	}
+	ordered_in_list = {
+		variable = te_yhist
+		order_by = te_history_sample_order
+		min = 0
+		max = 100
+		check_range_bounds = no
+		save_scope_as = te_yhist_moved
+		scope:te_yhist_sorter = {
+			add_to_variable_list = { name = te_yhist_tmp target = scope:te_yhist_moved }
+		}
+	}
+	if = {
+		limit = { any_in_list = { variable = te_yhist_tmp count >= 100 has_tag = te_yhist_sample } }
+		clear_variable_list = te_yhist
+		ordered_in_list = {
+			variable = te_yhist_tmp
+			order_by = te_history_sample_order
+			min = 0
+			max = 100
+			check_range_bounds = no
+			save_scope_as = te_yhist_moved
+			scope:te_yhist_sorter = {
+				add_to_variable_list = { name = te_yhist target = scope:te_yhist_moved }
+			}
+		}
+	}
+	if = {
+		limit = { has_variable_list = te_yhist_tmp }
+		clear_variable_list = te_yhist_tmp
+	}
+}

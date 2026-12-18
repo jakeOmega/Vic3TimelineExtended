@@ -222,7 +222,7 @@ SPECS['10_technology'] = dict(
     src='ws_10_technology.png', scale=0.6, u=1.0,
     title='Eight New Eras', subtitle='from the interwar years to a speculative future',
     callouts=[],
-    stats=[dict(at=(30, 40), w=1100, big='191 new technologies', big_size=64, line_size=38,
+    stats=[dict(at=(30, 40), w=1100, big='192 new technologies', big_size=64, line_size=38,
                 lines=['in eras VI to XIII,', 'from Radar and Television',
                        'to Terraforming and Mind Backups'])],
 )

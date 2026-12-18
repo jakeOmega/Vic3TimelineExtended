@@ -68,7 +68,7 @@ class TestScoreCore(unittest.TestCase):
         writes = re.compile(r"name = (?:nd_taboo|nd_taboo_ledger|nd_taboo_quiet_years|nd_tb_\w+)\b"
                             r"(?= (?:value|add|subtract|multiply))")
         for path in script_files():
-            if path == TABOO_EFFECTS:
+            if path == TABOO_EFFECTS or path.name == "te_debug_nuclear_events.txt":
                 continue
             text = strip_comments(read(path))
             self.assertNotRegex(text, writes, path.relative_to(ROOT).as_posix())
@@ -102,13 +102,13 @@ class TestScoreCore(unittest.TestCase):
         self.assertIn("nd_taboo_birth = yes", text[branch_start:branch_end])
 
     def test_existing_world_is_seeded_from_the_first_device(self):
-        body = block(self.effects, "nd_taboo_seed_existing_world")
+        body = block(self.effects, "nd_taboo_monthly_update")
         self.assertIn("has_global_variable = world_first_nuclear_weapon", body)
         self.assertIn("world_first_nuclear_weapon_used", body)
         self.assertIn("var:nuclear_program_first_device_year", body)
         self.assertIn("name = nd_taboo value = global_var:nd_taboo_target", body)
         update = block(self.effects, "nd_taboo_monthly_update")
-        self.assertLess(update.index("nd_taboo_seed_existing_world = yes"), update.index("nd_taboo_snapshot = yes"))
+        self.assertLess(update.index("has_global_variable = world_first_nuclear_weapon"), update.index("nd_taboo_snapshot = yes"))
 
     def test_leaderboard_runs_once_for_the_world(self):
         self.assertNotIn("update_nuclear_powers_ranking", strip_comments(read(JE)))
@@ -325,7 +325,8 @@ class TestCosts(unittest.TestCase):
             body = block(text, name)
             self.assertNotRegex(body, r"change_infamy = (25|10)\b", name)
             pay = body.index(f"change_infamy = nd_taboo_infamy_{kind}")
-            relations = body.index(f"value = nd_taboo_world_relations_{kind}")
+            # Read on the striker: its price, not each onlooker's.
+            relations = body.index(f"value = scope:attacking_country.nd_taboo_world_relations_{kind}")
             shock = body.index(f"nd_taboo_note_use = {{ KIND = {kind} RETALIATION = no }}")
             self.assertLess(pay, shock, name)
             self.assertLess(relations, shock, name)
@@ -369,6 +370,26 @@ def enclosing_block(text, index):
     """Name of the top-level `name = {` block that contains index."""
     names = list(re.finditer(r"(?m)^(\w+) = \{", text[:index]))
     return names[-1].group(1) if names else None
+
+
+def monthly_part(taboo, part):
+    """One step of nd_taboo_country_monthly, which runs them in turn: the AI's
+    arsenal review, the dismantling step, its completion, and the retirement
+    down to a ceiling."""
+    monthly = block(taboo, "nd_taboo_country_monthly")
+    if part == "retire":
+        at = monthly.index("nd_taboo_has_ceiling = yes")
+        return block(monthly[monthly.rindex("else_if = {", 0, at):], "else_if")
+    needle = {"review": "limit = { has_variable = nd_taboo_ai_arsenal_due }",
+              "complete": "limit = { var:nd_dismantle_months_left <= 0 }"}.get(part)
+    at = monthly.index(needle) if needle else monthly.rindex("limit = { nd_taboo_is_dismantling = yes }")
+    return block(monthly[monthly.rindex("if = {", 0, at):], "if")
+
+
+def panel_op(sguis, op):
+    """The panel's effect branch for one op (the last of its two ladders)."""
+    at = sguis.rindex(f"scope:op = {op} }}")
+    return block(sguis[sguis.rindex("else_if = {", 0, at):], "else_if")
 
 
 class TestEveryoneActive(unittest.TestCase):
@@ -515,7 +536,7 @@ class TestExits(unittest.TestCase):
             self.assertLess(b.index(call), b.index(ZEROING), name)
         on_entry = block(block(strip_comments(read(TREATY_ARTICLES)), "nuclear_disarmament"), "on_entry_into_force")
         self.assertLess(on_entry.index(call), on_entry.index(ZEROING))
-        complete = block(self.taboo, "nd_taboo_dismantle_complete")
+        complete = monthly_part(self.taboo, "complete")
         self.assertLess(complete.index("nd_taboo_note_renunciation = { WARHEADS = var:nd_dismantle_start_stock }"),
                         complete.index(ZEROING))
 
@@ -523,11 +544,11 @@ class TestExits(unittest.TestCase):
         # I1, final-review.md: spec §5.2 forbids dismantling through a civil
         # war, so the monthly step must ask nd_in_civil_war, not just at the
         # start.
-        step = block(self.taboo, "nd_taboo_dismantle_step")
+        step = monthly_part(self.taboo, "step")
         self.assertIn("nd_in_civil_war = yes", step)
 
     def test_completion_credits_only_what_it_retired(self):
-        complete = block(self.taboo, "nd_taboo_dismantle_complete")
+        complete = monthly_part(self.taboo, "complete")
         retired_call = "nd_taboo_note_renunciation = { WARHEADS = var:nd_dismantle_retired }"
         fallback_call = "nd_taboo_note_renunciation = { WARHEADS = var:nd_dismantle_start_stock }"
         self.assertIn(retired_call, complete)
@@ -537,7 +558,7 @@ class TestExits(unittest.TestCase):
         # The retired count is set to 0 at the start and accumulated each
         # month, so it is never absent for a dismantling begun after this fix.
         self.assertIn("name = nd_dismantle_retired value = 0", block(self.taboo, "nd_taboo_dismantle_begin"))
-        step = block(self.taboo, "nd_taboo_dismantle_step")
+        step = monthly_part(self.taboo, "step")
         self.assertIn("name = nd_dismantle_retired add = var:nd_tb_retire", step)
 
     def test_last_warhead_loc_reads_what_was_retired(self):
@@ -548,20 +569,21 @@ class TestExits(unittest.TestCase):
         self.assertNotIn("nd_dismantle_start_stock", text)
 
     def test_every_ceiling_change_refreshes_the_hold(self):
-        for name in ("nd_taboo_ceiling_lower", "nd_taboo_ceiling_raise", "nd_taboo_ceiling_lift",
-                     "nd_taboo_dismantle_start", "nd_taboo_dismantle_halt"):
-            self.assertIn("nd_taboo_refresh_held = yes", block(self.taboo, name), name)
+        sguis = strip_comments(read(DETERRENCE_SGUIS))
+        for op in (60, 61, 62, 64):  # lower, raise, lift, halt the dismantling
+            self.assertIn("nd_taboo_refresh_held = yes", panel_op(sguis, op), op)
+        self.assertIn("nd_taboo_refresh_held = yes", block(self.taboo, "nd_taboo_dismantle_start"))
         refresh = block(self.taboo, "nd_taboo_refresh_held")
         self.assertIn("nd_taboo_programme_should_be_held = yes", refresh)
         self.assertIn("remove_modifier = nd_taboo_programme_held", refresh)
         monthly = block(self.taboo, "nd_taboo_country_monthly")
         self.assertEqual(monthly.count("nd_taboo_refresh_held = yes"), 1)
-        self.assertNotIn("nd_taboo_refresh_held", block(self.taboo, "nd_taboo_dismantle_complete"))
-        self.assertNotIn("nd_taboo_refresh_possession", block(self.taboo, "nd_taboo_dismantle_complete"))
+        self.assertNotIn("nd_taboo_refresh_held", monthly_part(self.taboo, "complete"))
+        self.assertNotIn("nd_taboo_refresh_possession", monthly_part(self.taboo, "complete"))
 
     def test_exits_go_through_the_custody_ledger(self):
-        for name in ("nd_taboo_dismantle_step", "nd_taboo_retire_step", "nd_taboo_dismantle_complete"):
-            body = block(self.taboo, name)
+        for name in ("step", "retire", "complete"):
+            body = monthly_part(self.taboo, name)
             self.assertIn("nd_ledger_refresh = yes", body, name)
             self.assertNotIn("loose", body, name)
 
@@ -593,7 +615,7 @@ class TestExits(unittest.TestCase):
     def test_resume_decision(self):
         body = block(strip_comments(read(DECISIONS)), "nd_taboo_resume_programme")
         self.assertIn("has_modifier = nd_taboo_renounced", body)
-        self.assertIn("nd_taboo_resume = yes", body)
+        self.assertIn("remove_modifier = nd_taboo_renounced", body)
         self.assertIn("nd_taboo_ai_would_resume = yes", body)
         # I2, final-review.md: a renouncer without the standing to run a
         # programme is warned that Resume only ends the renunciation.
@@ -626,9 +648,9 @@ class TestExits(unittest.TestCase):
     def test_last_warhead_event(self):
         events = strip_comments(read(TABOO_EVENTS))
         body = block(events, "nuclear_taboo.20")
-        self.assertIn("nd_taboo_renunciation_rewards = yes", body)
+        self.assertIn("name = nd_taboo_renunciation_prestige", body)
         self.assertIn("name = nd_taboo_renounce_mult value = nd_taboo_renounce_mult_value", block(body, "immediate"))
-        self.assertIn("trigger_event = { id = nuclear_taboo.20 }", block(self.taboo, "nd_taboo_dismantle_complete"))
+        self.assertIn("trigger_event = { id = nuclear_taboo.20 }", monthly_part(self.taboo, "complete"))
 
     def test_exit_keys_have_loc(self):
         keys = loc_keys()
@@ -674,9 +696,10 @@ class TestExits(unittest.TestCase):
         self.assertIn("value = var:nd_dismantle_start_stock", total)
         self.assertIn("max = nd_taboo_dismantle_max_months", total)
         self.assertNotRegex(values, r"(?m)^nd_taboo_dismantle_per_month_value = ")
-        step = block(self.taboo, "nd_taboo_dismantle_step")
-        complete_at = step.index("nd_taboo_dismantle_complete = yes")
-        guard = step[step.rfind("limit", 0, complete_at):complete_at]
+        step = monthly_part(self.taboo, "step")
+        complete = monthly_part(self.taboo, "complete")
+        self.assertIn(complete, step)
+        guard = block(complete, "limit")
         self.assertIn("var:nd_dismantle_months_left <= 0", guard)
         self.assertNotIn("nd_stockpile", guard)
         leftover = re.compile(r"(?<![\w])nd_dismantle_per_month\b")
@@ -706,10 +729,10 @@ class TestAI(unittest.TestCase):
 
     def test_use_is_gated_by_the_taboo(self):
         body = block(self.dtrig, "nd_ai_nuclear_use_justified")
-        self.assertRegex(body, r"OR = \{\s*nd_taboo_value < nd_taboo_ai_survival_only_line\s*"
+        self.assertRegex(body, r"OR = \{\s*nd_taboo_price_value < nd_taboo_ai_survival_only_line\s*"
                                r"nd_enemy_threatens_existence = \{ ENEMY = \$ENEMY\$ \}\s*\}")
         self.assertRegex(body, r"ruler_is_cautious = no\s*nd_enemy_threatens_existence = \{ ENEMY = \$ENEMY\$ \}"
-                               r"\s*nd_taboo_value < nd_taboo_ai_loosen_line")
+                               r"\s*nd_taboo_price_value < nd_taboo_ai_loosen_line")
         text = strip_comments(read(NUKE_ACTIONS))
         self.assertEqual(text.count("multiply = nd_taboo_ai_use_factor"), 2)
 
@@ -737,15 +760,15 @@ class TestAI(unittest.TestCase):
     def test_arsenal_review_runs_before_the_one_refresh(self):
         self.assertIn("set_variable = nd_taboo_ai_arsenal_due", block(self.det, "nd_ai_review_posture"))
         monthly = block(self.taboo, "nd_taboo_country_monthly")
-        self.assertLess(monthly.index("nd_taboo_ai_review_arsenal = yes"), monthly.index("nd_taboo_refresh_held = yes"))
-        review = block(self.taboo, "nd_taboo_ai_review_arsenal")
+        self.assertLess(monthly.index(monthly_part(self.taboo, "review")), monthly.index("nd_taboo_refresh_held = yes"))
+        review = monthly_part(self.taboo, "review")
         self.assertNotIn("nd_taboo_refresh_held", review)
         self.assertIn("nd_taboo_dismantle_begin = yes", review)
         self.assertIn("nd_taboo_dismantle_stop = yes", review)
         self.assertIn("chance = 20", review)
 
     def test_arsenal_review_reduces_and_lifts(self):
-        review = block(self.taboo, "nd_taboo_ai_review_arsenal")
+        review = monthly_part(self.taboo, "review")
         reduce_at = review.index("set_variable = { name = nd_warhead_ceiling value = nuclear_ai_desired_stockpile }")
         reduce_guard = review[review.rfind("limit", 0, reduce_at):reduce_at]
         self.assertIn("nd_taboo_burden_value > 0", reduce_guard)
@@ -760,16 +783,19 @@ class TestAI(unittest.TestCase):
         # M2, final-review.md: the Lift branch must undo only a ceiling the
         # review itself set (or any ceiling at war), not a player's own cut
         # through a band event.
-        review = block(self.taboo, "nd_taboo_ai_review_arsenal")
+        review = monthly_part(self.taboo, "review")
         self.assertIn("set_variable = nd_ai_ceiling_from_review", review)
         lift_at = review.index("remove_variable = nd_warhead_ceiling")
         lift_guard = review[review.rfind("limit", 0, lift_at):lift_at]
         self.assertRegex(lift_guard, r"OR = \{\s*has_variable = nd_ai_ceiling_from_review\s*is_at_war = yes\s*\}")
 
     def test_ceiling_marker_cleared_by_every_other_writer(self):
-        for name in ("nd_taboo_ceiling_lower", "nd_taboo_ceiling_raise", "nd_taboo_ceiling_lift",
-                     "nd_taboo_dismantle_complete", "nd_taboo_opt_cut_arsenal"):
-            self.assertIn("nd_ai_ceiling_from_review", block(self.taboo, name), name)
+        sguis = strip_comments(read(DETERRENCE_SGUIS))
+        for op in (60, 61, 62):  # lower, raise, lift
+            self.assertIn("remove_variable = nd_ai_ceiling_from_review", panel_op(sguis, op), op)
+        for name, body in (("complete", monthly_part(self.taboo, "complete")),
+                           ("nd_taboo_opt_cut_arsenal", block(self.taboo, "nd_taboo_opt_cut_arsenal"))):
+            self.assertIn("nd_ai_ceiling_from_review", body, name)
 
     def test_retaliation_is_exempt_from_the_taboo_factor(self):
         # M4, final-review.md; spec §8.1 "Retaliation unaffected": the taboo
@@ -808,7 +834,7 @@ class TestAnswerableEnemy(unittest.TestCase):
 
     def test_the_restraint_and_its_ways_out(self):
         self.assertEqual(squash(block(self.dtrig, "nd_ai_answer_restrains")),
-                         "nd_taboo_value >= nd_taboo_ai_answerable_line"
+                         "nd_taboo_price_value >= nd_taboo_ai_answerable_line"
                          " NOT = { nd_was_struck_by = { ENEMY = $ENEMY$ } }"
                          " nd_faces_retaliation_from = { ENEMY = $ENEMY$ }")
         self.assertEqual(squash(block(self.dtrig, "nd_ai_last_resort_against")),
@@ -884,7 +910,7 @@ class TestPanel(unittest.TestCase):
         self.gui = read(PROGRAM_GUI)
 
     def test_handlers_are_display_only_and_drawn(self):
-        for name in ("nd_taboo_exists_sgui", "nd_taboo_breakdown_sgui"):
+        for name in ("nd_taboo_exists_sgui", "nd_taboo_breakdown_sgui", "nd_taboo_breaker_sgui"):
             body = block(self.sguis, name)
             self.assertIn("is_valid = { always = no }", body, name)
             self.assertIn("ai_is_valid = { always = no }", body, name)
@@ -898,10 +924,11 @@ class TestPanel(unittest.TestCase):
         self.assertIn("custom_tooltip_no_bullet = nd_taboo_bd_target", body)
 
     def test_chart_records_and_draws_both_series(self):
-        record = block(strip_comments(read(TABOO_EFFECTS)), "nd_taboo_record_history")
-        self.assertIn("te_history_record_sample = { METRIC = nd_taboo VALUE = global_var:nd_taboo }", record)
-        self.assertIn("te_history_record_sample = { METRIC = nd_taboo_tgt VALUE = global_var:nd_taboo_target }", record)
-        self.assertIn("nd_taboo_record_history = yes", block(strip_comments(read(TABOO_EFFECTS)), "nd_taboo_country_monthly"))
+        record = block(strip_comments(read(TABOO_EFFECTS)), "nd_taboo_country_monthly")
+        # the yearly store (te_history_yearly_effects.txt): the taboo's lowest month a year, the target's last
+        self.assertIn("te_history_record_yearly_min = { METRIC = nd_taboo VALUE = global_var:nd_taboo }", record)
+        self.assertIn("te_history_record_yearly = { METRIC = nd_taboo_tgt VALUE = global_var:nd_taboo_target }", record)
+        self.assertIn("has_global_variable = nd_taboo", block(strip_comments(read(TABOO_EFFECTS)), "nd_taboo_country_monthly"))
         # each chart is its generated wrapper's (gen_te_history_charts.py)
         charts = history_charts(self.gui[self.gui.index("nd_taboo_hist_closed"):])
         self.assertEqual(len(charts), 2)
@@ -924,6 +951,123 @@ class TestPanel(unittest.TestCase):
         self.assertTrue(drawn)
         for key in drawn:
             self.assertIn(key, keys, key)
+
+
+
+
+class TestTabooBreaker(unittest.TestCase):
+    """A country's own first uses don't make its next one cheaper (owner, 2026-12-12).
+
+    A first use was charged at the taboo and then knocked it down at once, so
+    single strikes one after another got cheaper until the taboo hit 0 and
+    every warhead after was free. A first use now opens a run: for a year from
+    its last first use, the country pays the taboo before the run began
+    (nd_taboo_price_value). Each rule below is one the engine would let slip
+    without a word.
+    """
+
+    def setUp(self):
+        self.values = strip_comments(read(TABOO_VALUES))
+        self.taboo = strip_comments(read(TABOO_EFFECTS))
+        self.trig = strip_comments(read(TABOO_TRIGGERS))
+
+    def test_the_run_is_a_rolling_year_read_on_the_date(self):
+        self.assertEqual(constant(self.values, "nd_taboo_breaker_days"), 365)
+        self.assertEqual(squash(block(self.values, "nd_taboo_breaker_cutoff")),
+                         "value = game_date subtract = nd_taboo_breaker_days")
+        self.assertEqual(squash(block(self.trig, "nd_taboo_breaker_live")),
+                         "has_variable = nd_taboo_breaker_price has_variable = nd_taboo_breaker_last_use"
+                         " var:nd_taboo_breaker_last_use > nd_taboo_breaker_cutoff")
+        self.assertEqual(squash(block(self.trig, "nd_taboo_breaker_priced")),
+                         "nd_taboo_breaker_live = yes var:nd_taboo_breaker_price > nd_taboo_value")
+
+    def test_the_price_is_the_higher_of_the_score_and_the_run(self):
+        self.assertEqual(squash(block(self.values, "nd_taboo_price_value")),
+                         "value = nd_taboo_value if = { limit = { nd_taboo_breaker_priced = yes }"
+                         " value = var:nd_taboo_breaker_price }")
+
+    def test_use_costs_read_the_price_and_threats_the_score(self):
+        for name in ("nd_taboo_infamy_strategic", "nd_taboo_infamy_tactical",
+                     "nd_taboo_world_relations_strategic"):
+            body = block(self.values, name)
+            self.assertIn("value = nd_taboo_price_value", body, name)
+            self.assertNotIn("nd_taboo_value", body, name)
+        self.assertIn("value = nd_taboo_world_relations_strategic",
+                      block(self.values, "nd_taboo_world_relations_tactical"))
+        self.assertIn("value = nd_taboo_value", block(self.values, "nd_taboo_infamy_threat"))
+
+    def test_a_first_use_stamps_the_run_before_the_shock(self):
+        body = block(self.taboo, "nd_taboo_note_use_scaled")
+        first_use = body.index("multiply = nd_taboo_clock_keep_first_use")
+        answer = body.index("multiply = nd_taboo_clock_keep_retaliation")
+        mark = body.index("set_variable = { name = nd_taboo_breaker_price value = nd_taboo_price_value }")
+        self.assertEqual(body.count("name = nd_taboo_breaker_price value = nd_taboo_price_value"), 1)
+        self.assertLess(answer, first_use)
+        self.assertLess(first_use, mark)
+        self.assertLess(mark, body.index("nd_taboo_shock = { POINTS = global_var:nd_tb_use_shock }"))
+
+    def test_the_stamp_takes_the_price_first_and_no_timer(self):
+        body = squash(block(self.taboo, "nd_taboo_note_use_scaled"))
+        price = body.index("set_variable = { name = nd_taboo_breaker_price value = nd_taboo_price_value }")
+        date = body.index("set_variable = { name = nd_taboo_breaker_last_use value = game_date }")
+        self.assertLess(price, date)
+        # The rule reads the date: a timer would drop a stamp a later use
+        # meant to keep, unless removed first.
+        self.assertNotRegex(body, r"\b(days|months|years) =")
+
+    def test_the_monthly_half_drops_a_lapsed_run(self):
+        body = squash(block(self.taboo, "nd_taboo_country_monthly"))
+        self.assertIn("if = { limit = { has_variable = nd_taboo_breaker_last_use"
+                      " var:nd_taboo_breaker_last_use <= nd_taboo_breaker_cutoff }"
+                      " remove_variable = nd_taboo_breaker_last_use }", body)
+        self.assertIn("if = { limit = { has_variable = nd_taboo_breaker_price"
+                      " NOT = { has_variable = nd_taboo_breaker_last_use } }"
+                      " remove_variable = nd_taboo_breaker_price }", body)
+
+    def test_world_relations_are_read_on_the_striker(self):
+        # Inside every_country the scope is the onlooker, whose own run would
+        # set the price. Every read outside the script values goes through a
+        # scope link, or a value stored on the striker (the salvo's).
+        bare = re.compile(r"value = (nd_taboo_world_relations_\w+|nd_salvo_world_relations)\b")
+        for path in script_files():
+            if path.name in ("nuclear_taboo_values.txt", "nuclear_deterrence_values.txt"):
+                continue
+            text = strip_comments(read(path))
+            for m in bare.finditer(text):
+                line = text[text.rfind("\n", 0, m.start()) + 1:text.find("\n", m.end())]
+                self.assertNotIn("change_relations", line, f"{path.name}: {line.strip()}")
+
+    def test_previews_name_the_run_price(self):
+        sites = ((strip_comments(read(NUKE_ACTIONS)), "nd_taboo_tt_strike_first_use"),
+                 (strip_comments(read(NUKE_ACTIONS)), "nd_taboo_tt_tactical_first_use"),
+                 (strip_comments(read(ROOT / "events/nuclear_weapon_events.txt")), "nd_taboo_tt_strike_first_use"))
+        for text, key in sites:
+            self.assertIn(f"if = {{ limit = {{ nd_taboo_breaker_priced = yes }} custom_tooltip = {key}_breaker }}"
+                          f" else = {{ custom_tooltip = {key} }}", squash(text), key)
+        for key in ("nd_taboo_tt_strike_first_use_breaker", "nd_taboo_tt_tactical_first_use_breaker"):
+            text = loc_value(key)
+            self.assertIn("ScriptValue('nd_taboo_price_value')", text, key)
+            self.assertIn("[concept_taboo_breaker]", text, key)
+
+    def test_ai_use_decisions_read_the_price(self):
+        self.assertNotIn("nd_taboo_value", block(self.values, "nd_taboo_ai_use_factor"))
+        self.assertIn("nd_taboo_price_value", block(self.values, "nd_taboo_ai_use_factor"))
+        dtrig = strip_comments(read(DETERRENCE_TRIGGERS))
+        for name in ("nd_ai_nuclear_use_justified", "nd_ai_answer_restrains"):
+            body = block(dtrig, name)
+            self.assertNotIn("nd_taboo_value", body, name)
+            self.assertIn("nd_taboo_price_value", body, name)
+
+    def test_panel_row_and_concept(self):
+        gui = read(PROGRAM_GUI)
+        row = gui[gui.index("nd_taboo_breaker_sgui"):]
+        row = row[:row.index("je_nuclear_program_widget_taboo_breaker_tt")]
+        self.assertIn("je_nuclear_program_widget_taboo_breaker_value", row)
+        self.assertIn("nd_taboo_breaker_priced = yes", block(strip_comments(read(PROGRAM_SGUIS)), "nd_taboo_breaker_sgui"))
+        for key in ("je_nuclear_program_widget_taboo_breaker_value", "je_nuclear_program_widget_taboo_breaker_tt"):
+            self.assertIn("ScriptValue('nd_taboo_breaker_days_left')", loc_value(key), key)
+        self.assertIn("concept_taboo_breaker = {}", read(ROOT / "common/game_concepts/extra_concepts.txt"))
+        self.assertIn("within the past year", loc_value("concept_taboo_breaker_desc"))
 
 
 WAR_SUPPORT = ROOT / "common/script_values/zz_te_war_support_injections.txt"
@@ -1149,11 +1293,11 @@ class TestUN(unittest.TestCase):
         # The ban never writes nd_treaty_ceiling, which the treaty refresh
         # rebuilds from the articles every month, and it joins the effective
         # ceiling and the hold through its own variable.
-        refresh = block(self.taboo, "nd_taboo_refresh_ban_ceiling")
+        refresh = block(self.taboo, "nd_taboo_country_monthly")
         self.assertNotIn("nd_treaty_ceiling", refresh)
         self.assertIn("name = nd_tpnw_ceiling value = nd_taboo_ban_ceiling_now_value", refresh)
         monthly = block(self.taboo, "nd_taboo_country_monthly")
-        self.assertLess(monthly.index("nd_taboo_refresh_ban_ceiling = yes"), monthly.index("nd_taboo_refresh_held = yes"))
+        self.assertLess(monthly.index("set_variable = { name = nd_tpnw_base value = nd_stockpile }"), monthly.index("nd_taboo_refresh_held = yes"))
         self.assertIn("nd_taboo_ban_ceiling_binds = yes", block(self.values, "nd_taboo_effective_ceiling_value"))
         self.assertIn("has_variable = nd_tpnw_ceiling",
                       block(strip_comments(read(TABOO_TRIGGERS)), "nd_taboo_has_ceiling"))

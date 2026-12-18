@@ -25,6 +25,7 @@ number no branch reads all fail silently on the map. So this holds the pieces to
 - Nuclear Reach (selector 90): the viewer's reach by the cheapest leg, its bombers' from the deterrent's own builder
   into the map's list, rebuilt whenever the viewer is noted while it is the pick, and nothing private read.
 """
+import functools
 import os
 import re
 import subprocess
@@ -268,15 +269,30 @@ class CauseColorsTest(unittest.TestCase):
                              short)
         cause_stripes = [body for limit, body in branches_of(stripes) if re.search(r"te_jmap_selector = 11\b", limit)]
         self.assertEqual(len(cause_stripes), len(self.CAUSES), "a stripe that isn't a cause's")
-        # the only other stripes: Power Grids' hubs, Company Headquarters' regional headquarters and Nuclear Reach's
-        # submarines over the bombers (Trade Capacity striped its Trade Centers only while it painted the owner's trade)
+        # the only other stripes: Power Grids' hubs, Company Headquarters' regional headquarters, Nuclear Reach's
+        # submarines over the bombers and One Firm's second kind (Trade Capacity striped its Trade Centers only while it
+        # painted the owner's trade)
         others = [limit for limit, _body in branches_of(stripes) if not re.search(r"te_jmap_selector = 11\b", limit)]
         self.assertEqual(others, [ColorTest.GREY_STRIPES,     # Greyscale's, first (the Color option)
                                   "te_jmap_selector = 31 te_jmap_in_area = yes te_jmap_grid_hub = yes",
                                   "te_jmap_selector = 34 te_jmap_in_area = yes has_variable = te_jmap_rhq_n "
                                   "te_jmap_color < 2",
                                   "te_jmap_selector = 90 te_jmap_in_area = yes te_jmap_reach_bombers = yes "
-                                  "te_jmap_reach_subs = yes"])
+                                  "te_jmap_reach_subs = yes"] +
+                         [f"te_jmap_selector = 93 te_jmap_in_area = yes var:te_jmap_fp_second ?= {n}"
+                          for n in range(2, 7)] +
+                         ["te_jmap_selector = 94 te_jmap_in_area = yes has_variable = te_rb_is_anchor "
+                          "has_variable = te_rb_col",
+                          # Organizations' Locals: the other kind where a state holds both (2026-12-11)
+                          "te_jmap_selector = 102 te_jmap_in_area = yes te_jmap_lc_lead = 1 "
+                          "te_jmap_lc_reform_str > 0",
+                          "te_jmap_selector = 102 te_jmap_in_area = yes te_jmap_lc_lead = 2 "
+                          "te_jmap_lc_union_str > 0"] +
+                         # Bloc Status: the second status (2026-12-11)
+                         [f"te_jmap_selector = 103 te_jmap_in_area = yes te_jmap_rbs_second = {n}"
+                          for n in range(2, 6)] +
+                         # Illicit Activity: a state a task force has located (2026-12-11)
+                         ["te_jmap_selector = 104 te_jmap_in_area = yes has_variable = te_crim_loc_m"])
 
     def test_the_census_stores_the_runner_up(self):
         # te_dg_dc_second is the largest slice but the leader's, in te_dg_dc_lead's codes, for every slice
@@ -313,8 +329,11 @@ class MapRoomTest(unittest.TestCase):
         # 2 was literacy, retired in the fifth pass (vanilla's literacy map mode shows it) and back in the first tier
         # 48-73 the class maps (#1975); 2 literacy again and 74-82 the first tier's (#1976); 83-87 the second tier's
         # (#1977); 88-89 the class maps' Spacers, the mod's own pop type (space forces personnel, 2026-11-24); 90
-        # Nuclear Reach (2026-11-26); 91 Grid Flows (2026-11-27); 92 Concessions (Private Actors, 2026-11-28)
-        self.assertEqual(sorted(picks.values()), list(range(1, 93)), "one pick per selector")
+        # Nuclear Reach (2026-11-26); 91 Grid Flows (2026-11-27); 92 Concessions (Private Actors, 2026-11-28); 93 One
+        # Firm (Private Actors, 2026-12-07); 94 Regional Blocs (Private Actors, 2026-12-10); 95-99 the climate maps and
+        # 100-103 Regional Diversity, Cultural Distance, Organizations' Locals and Bloc Status (2026-12-11)
+        # and 104 Illicit Activity (criminal networks, 2026-12-11)
+        self.assertEqual(sorted(picks.values()), list(range(1, 105)), "one pick per selector")
         # the "no data" branch names the figure maps in an OR; a pick needs a branch of its own
         color = re.sub(r"\bOR\s*=\s*\{[^{}]*\}", "", block(self.room, "map_color"))
         tooltip = re.sub(r"\bOR\s*=\s*\{[^{}]*\}", "", block(self.room, "map_tooltip"))
@@ -545,10 +564,16 @@ class SystemMapsTest(unittest.TestCase):
             self.assertIn(gate, block(body, "is_shown"), pick)
             self.assertRegex(body, r"te_jmap_set_selector\s*=\s*\{\s*SEL\s*=\s*" + str(sel) + r"\s*\}")
 
+    BUTTON_PICKS = {"gw": "extreme_heat"}
+
     def test_each_system_tab_has_a_one_click_map_button(self):
         # the Map Room, not the system's own entry: several entries are held by only some countries, or not yet, and a
         # button on an entry nobody holds has nothing to open
-        for _sel, _rel, _key, pick, button, tab, _gate in SYSTEM_MAPS:
+        # the Global Warming tab opens Extreme Heat, the local face of warming, rather than its entry's own Emissions
+        # map (2026-12-11); the Local Climate tile on the state panel opens Farming Harshness
+        buttons = [(self.BUTTON_PICKS.get(button, pick), button, tab) for _s, _r, _k, pick, button, tab, _g in SYSTEM_MAPS]
+        buttons.append(("farming_harshness", "climate", "gui/te_state_panel_widgets.gui"))
+        for pick, button, tab in buttons:
             with self.subTest(button=button):
                 name = f"te_jmap_{button}_map_button"
                 self.assertIn(f"{name} = {{}}", code(tab), f"{name} isn't mounted in {tab}")
@@ -1364,7 +1389,8 @@ class CategoriesTest(unittest.TestCase):
     """The Map Room's picks in collapsible groups by theme (owner's ask, 2026-11-11; by theme, not by game system,
     2026-11-23, #1974)."""
 
-    CATEGORIES = ("population", "families", "living", "classes", "economy", "politics", "military", "land")
+    CATEGORIES = ("population", "families", "living", "classes", "economy", "politics", "military", "climate",
+                  "land")
     # the group whose every map is the census's: its header hides while it doesn't run (Living Conditions did too,
     # until the first tier's living-standard maps joined it, #1976)
     GATED = ("families",)
@@ -1445,19 +1471,21 @@ class CategoriesTest(unittest.TestCase):
             "classes": tuple(f"class_{c['pop']}_{kind}" for c in class_table().CLASSES for kind in ("count", "share")),
             "economy": ("gdp", "gdp_per_capita", "unemployment", "vacant_jobs", "gini", "dynastic_wealth", "ownership",
                         "company_hqs", "investment", "trade_capacity", "infrastructure", "market_access",
-                        "concessions", "power_grids", "grid_flows"),
-            "politics": ("turmoil", "radicals_loyalists", "discrimination", "political_models", "united_nations",
-                         "colonies"),
+                        "concessions", "firm_holdings", "power_grids", "grid_flows"),
+            "politics": ("turmoil", "radicals_loyalists", "discrimination", "cultural_distance", "org_locals",
+                         "illicit_activity", "political_models", "united_nations", "colonies", "regional_blocs", "bloc_status",
+                         "regional_diversity"),
             "military": ("armed_forces", "fighting_age_men", "war_dead", "devastation", "nuclear", "nuclear_reach",
                          "networks"),
-            "land": ("base_comfort", "current_comfort", "tourism_appeal", "pollution", "emissions", "ocean_basins",
-                     "grandeur"),
+            "climate": ("base_comfort", "current_comfort", "comfort_change", "building_harshness",
+                        "farming_harshness", "farming_change", "extreme_heat", "emissions"),
+            "land": ("tourism_appeal", "pollution", "ocean_basins", "grandeur"),
         }
         self.assertEqual(where, {key: cat for cat, keys in expected.items() for key in keys})
         values = loc_values()
         names = {"population": "Population", "families": "Families and Ages", "living": "Living Conditions",
                  "classes": "Classes", "economy": "Economy", "politics": "Politics",
-                 "military": "Military and Security", "land": "Land and Environment"}
+                 "military": "Military and Security", "climate": "Climate", "land": "Land and Environment"}
         self.assertEqual({cat: values[f"te_jmap_cat_{cat}"] for cat in self.CATEGORIES}, names)
         for gone in ("society", "migration", "systems", "census"):
             self.assertNotIn(f"te_jmap_cat_{gone}", values, "a retired group's name")
@@ -1555,8 +1583,9 @@ class OptionsTest(unittest.TestCase):
 
     def test_no_stripes_and_no_second_line_outside_the_area(self):
         stripes = branches_of(block(self.room, "map_color_second"))
-        self.assertEqual(len(stripes), 11)  # Greyscale's, the grids' hubs, the regional HQs, the seven causes and
-        # Nuclear Reach's submarines over the bombers
+        self.assertEqual(len(stripes), 24)  # Greyscale's, the grids' hubs, the regional HQs, the seven causes,
+        # Nuclear Reach's submarines over the bombers, One Firm's five second kinds, a bloc's anchor, the locals' two,
+        # Bloc Status's four and a criminal network's located state
         self.assertEqual(stripes[0][0], ColorTest.GREY_STRIPES)
         for limit, _body in stripes:
             self.assertIn(" te_jmap_in_area = yes ", limit)
@@ -2034,8 +2063,8 @@ class ColorTest(_RoomBranches, unittest.TestCase):
                 self.assertIn(f"if = {{ limit = {{ {limit} }} {inner} }}", ramp)
         self.assertEqual(ramp.count("te_jmap_selector = "), len(self.rows))
         self.assertEqual(sorted(s["name"] for s in self.rows if self.gen.pick_ramp(s) == self.gen.RAMP_DIV),
-                         ["comfort", "comfort_base", "growth", "infra", "loyal", "mig", "natural", "sex", "sol_expected",
-                          "sol_wealth", "tfr", "wc"])
+                         ["comfort", "comfort_base", "comfort_change", "farm_change", "growth", "infra", "loyal", "mig",
+                          "natural", "sex", "sol_expected", "sol_wealth", "tfr", "wc"])
 
     def test_the_ramp_reads_the_factor_the_map_s_own_lerp_reads(self):
         pick = " ".join(block(self.generated, "te_jmap_pick_factor").split())
@@ -2163,7 +2192,7 @@ class ColorTest(_RoomBranches, unittest.TestCase):
         """A custom localization's text under `options`, its own splices and custom localizations resolved."""
         self.assertLess(depth, 6)
         custom = code("common/customizable_localization/te_journal_map_custom_loc.txt")
-        values = loc_values()
+        values = _loc_values_once()
         for text in re.finditer(r"text\s*=\s*\{", block(custom, name)):
             entry_body = enclosing(block(custom, name), text.end())
             trigger = block(entry_body, "trigger")
@@ -2173,7 +2202,7 @@ class ColorTest(_RoomBranches, unittest.TestCase):
         self.fail(f"{name}: no text")
 
     def resolve(self, text, options, depth):
-        values = loc_values()
+        values = _loc_values_once()
         text = re.sub(r"\$(te_jmap_\w+)\$", lambda m: self.resolve(values[m.group(1)], options, depth + 1), text)
         return re.sub(r"\[GetPlayer\.GetCustom\('(\w+)'\)\]", lambda m: self.custom_text(m.group(1), options, depth + 1), text)
 
@@ -2269,8 +2298,9 @@ class PickTooltipTest(_RoomBranches, unittest.TestCase):
     def test_every_pick_has_one_tooltip(self):
         picks = self.picks()
         # 36 until the class maps (#1975), whose 30 took the four shares' place, the first tier's ten (#1976) and the
-        # second tier's five (#1977), and Spacers' two (2026-11-24)
-        self.assertEqual(len(picks), 36 - 4 + 30 + 10 + 5 + 2)
+        # second tier's five (#1977), Spacers' two (2026-11-24), and the five of 2026-12-11's fitted to the world (the two
+        # Harshness maps, the two changes since 1836 and Cultural Distance)
+        self.assertEqual(len(picks), 36 - 4 + 30 + 10 + 5 + 2 + 5)
         for key in sorted(set(re.findall(r'text = "(te_jmap_pick_\w+)"', self.row))):
             self.assertIn(f'tooltip = "{key}_desc"', self.row, key)
         self.assertNotIn("SelectLocalization", self.row, "a pick's tooltip chooses its own parts")
@@ -2473,14 +2503,14 @@ class AreaTest(unittest.TestCase):
         # te_jmap_continent's 1-6 mean one continent in the marking trigger, the default (the capital's), the buttons
         # and the words
         pick = " ".join(block(self.triggers, "te_jmap_state_in_continent").split())
-        default = " ".join(block(code(EFFECTS), "te_jmap_default_continent").split())
+        default = " ".join(block(code(EFFECTS), "te_jmap_set_area").split())
         custom = code("common/customizable_localization/te_journal_map_custom_loc.txt")
         for number, continent in enumerate(self.CONTINENTS, 1):
             with self.subTest(continent=continent):
                 self.assertIn(f"limit = {{ te_jmap_continent = {number} }} te_jmap_in_continent_{continent} = yes", pick)
                 self.assertEqual(OptionsTest.OPTIONS[f"te_jmap_continent_{continent}_sgui"][2], number)
                 if number == 1:
-                    self.assertTrue(default.startswith("set_global_variable = { name = te_jmap_opt_cont value = 1 }"),
+                    self.assertIn("set_global_variable = { name = te_jmap_opt_cont value = 1 }", default,
                                     "Europe where the capital is in none of the others")
                 else:
                     self.assertIn(f"limit = {{ capital ?= {{ te_jmap_in_continent_{continent} = yes }} }} "
@@ -2524,6 +2554,11 @@ def loc_values():
                 if m:
                     out[m.group(1)] = m.group(2)
     return out
+
+
+# ColorTest.resolve reads the loc at every step of every option set: read once, the file went from about 70 s (locally)
+# to under 20 (#2364). Read-only: a test that changes what it gets calls loc_values().
+_loc_values_once = functools.lru_cache(maxsize=1)(loc_values)
 
 
 class LocTest(unittest.TestCase):
@@ -2872,6 +2907,31 @@ class GridFlowsMapTest(_RoomBranches, unittest.TestCase):
                for n in ("te_jmap_grid_send", "te_jmap_grid_receive")}
         # blue against orange: far apart on the wheel, a pair colorblind viewers tell apart
         self.assertGreaterEqual(abs(hue["te_jmap_grid_send"] - hue["te_jmap_grid_receive"]), 150)
+
+
+class PrivateActorsStatusMapsTest(unittest.TestCase):
+    """Organizations' Locals (102) and Bloc Status (103), 2026-12-11: what their figures read is what Private Actors
+    writes."""
+
+    def test_the_locals_map_reads_every_type_that_holds_locals(self):
+        held = set(re.findall(r"var:te_pa_st_lc_(\w+)_by \?=",
+                              block(code("common/scripted_triggers/te_pa_gen_triggers.txt"), "te_pa_gen_lc_held_by")))
+        values = code(VALUES)
+        union = set(re.findall(r"te_jmap_lc_here = \{ MV = (\w+) \}", block(values, "te_jmap_lc_union_str")))
+        reform = set(re.findall(r"te_jmap_lc_here = \{ MV = (\w+) \}", block(values, "te_jmap_lc_reform_str")))
+        self.assertEqual(union, {"movement_labor"})
+        self.assertEqual(union | reform, held)
+        self.assertFalse(union & reform)
+        self.assertEqual(set(re.findall(r"te_jmap_lc_here = \{ MV = (\w+) \}", block(values, "te_jmap_lc_reform_n"))),
+                         reform)
+
+    def test_bloc_status_reads_the_marks_the_state_pulse_sets(self):
+        effects = code("common/scripted_effects/te_rb_effects.txt")
+        lead = block(code(VALUES), "te_jmap_rbs_lead")
+        marks = re.findall(r"var:te_rb_(\w+) \?= 1", lead)
+        self.assertEqual(marks, ["sez", "fis", "fc", "rcl", "mr"])  # the last that matches wins: mr first
+        for mark in marks:
+            self.assertIn(f"set_variable = {{ name = te_rb_{mark} value = 1 }}", effects, mark)
 
 
 if __name__ == "__main__":

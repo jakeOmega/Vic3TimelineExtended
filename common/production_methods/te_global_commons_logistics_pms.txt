@@ -58,3 +58,25 @@ pm_fusion_tugs_building_space_mine = {
 		}
 	}
 }
+
+# Antimatter Tugs (the antimatter good, 2026-12): an antimatter-driven tug makes the same
+# transfers on a sliver of the propellant. Twice Fusion Tugs' cut, for 2 Antimatter a week a
+# level (16,000 at base prices, against the 19,200 of Launch Capacity the extra 30% saves a
+# Self-Replicating Miners level). The Antimatter line is workforce_scaled like any input; only
+# the cut, a multiplier on the building's own input, sits in unscaled.
+pm_antimatter_tugs_building_space_mine = {
+	texture = "gfx/interface/icons/production_method_icons/pm_antimatter_tugs_building_space_mine.dds"
+
+	unlocking_technologies = {
+		antimatter_production
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_antimatter_add = 2
+		}
+		unscaled = {
+			goods_input_launch_capacity_mult = -0.6
+		}
+	}
+}

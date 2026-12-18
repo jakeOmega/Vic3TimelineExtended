@@ -335,6 +335,16 @@ gm_state_mon_disp_here = {
 	}
 }
 
+# The monuments standing in this state, the primary and those beside it, for the Local Affairs tab's Grand Monuments
+# header (te_la_gm_summary; owner's brief 2026-12-13). 0 while only a construction site stands here.
+te_la_gm_count = {
+	value = gm_state_mon_disp_here
+	if = {
+		limit = { has_building = building_grand_monument }
+		add = 1
+	}
+}
+
 # What the merge's log lines and self-check print (gm_sh_log_numbers): copied
 # into global variables first, as nd_log_context does, because a ScriptValue
 # read inside debug_log evaluates against ROOT and cannot see a saved scope

@@ -104,7 +104,7 @@ te_pa_rp_treaty_ok = {
 
 # ---------------------------------------------------------------------------
 # The grantor and the reach (the third pass's rights track, R2 and R3; docs/systems/mod_systems/private_actors.md
-# § Legal Bases and Privilege). The numbers are te_pa_rights_values.txt's.
+# § Legal Bases and Subsidies). The numbers are te_pa_rights_values.txt's.
 # ---------------------------------------------------------------------------
 #
 # The grantor of a foreign state is the country that can grant the firm's home investment rights there: its owner,
@@ -340,6 +340,51 @@ te_pa_cc_home_invests = {
 		te_pa_cn_b_treaty = yes
 		te_pa_cn_b_bloc = yes
 	}
+}
+
+# Company scope, the firm (scope:te_pa_home its home, an AI's; scope:te_pa_gp_other_now the grantor of its pledged
+# concession's state, the host or its top overlord: te_pa_rp_grantor_save; scope:te_pa_gp_firm_now the firm). The home's
+# government can make the Corporate Concessions treaty its protection pledge promises itself, from script, as
+# te_pa_rp_treaty_ok has it for rights: the grantor is an AI's (a player's government negotiates its own treaties),
+# not the home, neither closed to the home nor at war with it, no such article for the firm in force between them
+# already, and the engine would make the treaty (a can_create_treaty identical to te_pa_gp_ai_treaty's create_treaty,
+# so the article's possible and can_ratify decide). The AI's answer (te_pa_ai_withhold_protection), its Back and each
+# month of the pledge's treaty clock (te_pa_gp_open, te_pa_gp_monthly) read it.
+te_pa_cc_treaty_ok = {
+	exists = scope:te_pa_gp_other_now
+	exists = scope:te_pa_gp_firm_now
+	scope:te_pa_gp_other_now = {
+		NOT = { this = scope:te_pa_home }
+		is_ai = yes
+		NOT = { te_pa_cn_host_closed = { HOME = scope:te_pa_home } }
+		NOT = { has_war_with = scope:te_pa_home }
+	}
+	NOT = { te_pa_cn_cc_own = { HOST = scope:te_pa_gp_other_now HOME = scope:te_pa_home FIRM = scope:te_pa_gp_firm_now } }
+	# Keep identical to the create_treaty in te_pa_gp_ai_treaty (te_pa_protect_effects.txt).
+	can_create_treaty = {
+		first_country = scope:te_pa_gp_other_now
+		second_country = scope:te_pa_home
+		is_draft = no
+		binding_period = { years = 5 }
+		articles_to_create = {
+			{
+				article = corporate_concessions
+				source_country = scope:te_pa_gp_other_now
+				target_country = scope:te_pa_home
+				inputs = {
+					{ company = scope:te_pa_gp_firm_now } # REVIEWED 2026-12-13: an article input (effects.log § create_treaty), not a trigger
+				}
+			}
+		}
+	}
+}
+
+# The article's AI (104_corporate_concessions.txt), scope:te_pa_cn_firm the article's company and scope:te_pa_cn_bhost
+# the granting country: the firm's home pledged it protection against that country (the 2026-12-13 pledges design
+# § 11), so the article is what it promised, whatever other basis the home holds there and whether or not the firm
+# still holds a concession there.
+te_pa_cc_firm_pledged = {
+	scope:te_pa_cn_firm ?= { te_pa_gp_pledged_against = { TARGET = scope:te_pa_cn_bhost } }
 }
 
 # The firm wants in at the host: its last search's ask (C2's te_pa_cn_ask_host, the best site it found with no legal

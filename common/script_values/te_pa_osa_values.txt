@@ -108,14 +108,39 @@ te_pa_osa_expose_support_term = {
 te_pa_org_expose_value = {
 	value = te_pa_org_expose_base
 	owner ?= { add = te_pa_osa_expose_laws }
+	# an inquiry's term, and Special Oversight's excess over it (the privileges spec § 7.2, grant 2: the larger counts)
 	add = te_pa_osa_expose_inquiry_term
+	add = te_pa_pv_ovo_over_inq_value
 	add = te_pa_osa_expose_emergency_term
 	add = te_pa_osa_expose_restrained_term
 	add = te_pa_osa_expose_decree_term
 	add = te_pa_osa_expose_support_term
+	# colonial step 2: the Military Garrison on an independence organization (te_pa_ce_values.txt)
+	add = te_pa_osa_expose_garrison_term
+	# a Criminal Network's Informant Network in its country (te_crim_pv_values.txt)
+	add = te_pa_osa_expose_crim_inf_term
+	# the Domestic Investigation (te_pa_di_values.txt)
+	add = te_pa_di_org_term
+	# a foreign country's Undermine a Foreign Organization operation (te_pa_org_values.txt)
+	add = te_pa_ub_expose_term
 	min = 0
 	max = te_pa_org_expose_max
 	round = yes
+}
+# Colonial step 2 (private_actors.md § The Colonial Empire): the Military Garrison raises an independence
+# organization's chance (te_pa_ce_side 1, written at its quarter) by te_pa_ce_garrison_expose a level while its country
+# runs the programme (15 at level 3, a secret police law's weight).
+te_pa_ce_garrison_expose = 5
+te_pa_osa_expose_garrison_term = {
+	value = 0
+	if = {
+		limit = {
+			var:te_pa_ce_side ?= 1
+			owner ?= { te_pa_ce_garrison_on = yes }
+		}
+		owner ?= { add = colonial_garrison_level_value }
+		multiply = te_pa_ce_garrison_expose
+	}
 }
 # A Sweep's roll at its start: the chance and 40 more, at most 100.
 te_pa_org_expose_sweep_value = {
@@ -161,7 +186,20 @@ te_pa_org_stand_neutral = {
 	value = te_pa_stand_neutral
 	add = te_pa_osa_stand_support_term
 	if = { limit = { has_variable = te_pa_org_recog } add = te_pa_org_stand_recog }
-	if = { limit = { var:te_pa_ig_gov ?= 1 } add = te_pa_org_stand_gov }
+	# the privileges spec (§ 7.2, grant 6): State Media Access
+	if = { limit = { has_variable = te_pa_pv_media } add = te_pa_pv_media_stand }
+	# the organization privileges of 2026-12-09: Delegated Administration, and Guaranteed Representation's seats,
+	# which count as in government (te_pa_org_has_voice: the term once, whichever gives it)
+	if = { limit = { has_variable = te_pa_pv_adm } add = te_pa_pv_adm_stand }
+	if = { limit = { te_pa_org_has_voice = yes } add = te_pa_org_stand_gov }
+	# A Political Neutrality Covenant imposed (2026-12-09): an agreement spares it this
+	if = {
+		limit = {
+			has_variable = te_pa_pv_neu
+			NOT = { has_variable = te_pa_pv_neu_neg }
+		}
+		subtract = te_pa_pv_neu_stand
+	}
 	if = { limit = { has_variable = te_pa_org_banned } subtract = te_pa_org_stand_banned }
 	add = te_pa_osa_stand_convict_term
 	if = { limit = { te_pa_v_stage >= 4 } subtract = te_pa_org_stand_armed }
@@ -210,8 +248,19 @@ te_pa_osa_ban_fv = {
 }
 # Each loss of Favor as te_pa_favor_set takes it, signed (the Favor tallies' rule: a loss is a named value times -1):
 # Revoke, Ban, a broken pledge, and the three requests' prices.
-te_pa_fv_by_orevoke = { value = te_pa_osa_revoke_fv multiply = -1 }
-te_pa_fv_by_oban = { value = te_pa_osa_ban_fv multiply = -1 }
+# The privileges spec § 5.5: Revoke Recognition's base x its revocation factor (te_pa_gen_pv_rv_mult_recog: up to 2 at
+# fifteen years, x (1 + E / 4) of its other privileges), read while the recognition stands, so a fresh revocation costs
+# what it did.
+te_pa_fv_by_orevoke = { value = te_pa_osa_revoke_fv multiply = -1 multiply = te_pa_gen_pv_rv_mult_recog }
+# Recognition's revocation adds its Favor shortfall as the privileges' do (te_pa_pv_rv_short_griev).
+te_pa_osa_revoke_short = { value = te_pa_fv_by_orevoke multiply = -1 subtract = te_pa_v_fv min = 0 multiply = te_pa_pv_rv_short_griev }
+te_pa_osa_revoke_griev_now = { value = te_pa_osa_revoke_griev multiply = te_pa_gen_pv_rv_mult_recog add = te_pa_osa_revoke_short }
+te_pa_fv_by_oban = {
+	value = te_pa_osa_ban_fv
+	multiply = -1
+	# foreign backing PR 4: half against an organization marked foreign-backed (te_pa_fb_marked_now)
+	if = { limit = { te_pa_fb_marked_now = yes } multiply = te_pa_fb_marked_cut }
+}
 
 # Ban's legitimacy (§ 10.5), country scope: each ban in force for two years costs by the speech law in force, Outlawed
 # Dissent 0, Censorship 3, Right of Assembly 8, Protected Speech 15 (one refresh site, te_pa_osa_refresh: the modifier
@@ -241,7 +290,14 @@ te_pa_osa_bans_costing = {
 				te_pa_osa_v_banned > te_pa_osa_since_24
 				NOT = { has_variable = te_pa_org_ban_free }
 			}
-			add = 1
+			# foreign backing PR 4: a ban of an organization marked foreign-backed costs half
+			if = {
+				limit = { te_pa_fb_marked_now = yes }
+				add = te_pa_fb_marked_cut
+			}
+			else = {
+				add = 1
+			}
 		}
 	}
 }
@@ -488,6 +544,8 @@ te_pa_ofv_against = {
 		value = te_pa_v_griev
 		divide = te_pa_ofv_griev_div
 	}
+	# The privileges spec § 5.4: an entrenched organization won't bend cheaply (E x 0.1).
+	add = te_pa_pv_entr_against
 }
 te_pa_ofv_mult = {
 	value = te_pa_ofv_against
@@ -735,6 +793,38 @@ te_pa_osa_chips_value = {
 		limit = { var:te_pa_r_opledge ?= 1 }
 		add = 1
 	}
+	# Actionable Secrecy: a network or armed wing held and Unlocated (te_pa_r_ounloc, te_pa_org_row_copy)
+	if = {
+		limit = { var:te_pa_r_ounloc ?= 1 }
+		add = 1
+	}
 }
 
 # The Favor a breach and a Revoke take, as positive figures for their hovers.
+
+# Phase 3 step 4a: a Criminal Network's Informant Network (te_crim_pv_values.txt holds its weights)
+# Political movement scope, an organization (te_pa_org_expose_value's term): its country's network holds an Informant
+# Network, more with a Ministry of Intelligence
+te_pa_osa_expose_crim_inf_term = {
+	value = 0
+	if = {
+		limit = { owner ?= { var:te_crim_net_actor ?= { has_variable = te_pa_pv_inf } } }
+		value = te_crim_pv_inf_org
+		if = {
+			limit = { owner = { has_law = law_type:law_ministry_of_intelligence_and_security } }
+			add = te_crim_pv_inf_org_intel
+		}
+	}
+}
+# Country scope: the same for the organization tooltip's line (the player's country)
+te_crim_pv_inf_org_now = {
+	value = 0
+	if = {
+		limit = { var:te_crim_net_actor ?= { has_variable = te_pa_pv_inf } }
+		value = te_crim_pv_inf_org
+		if = {
+			limit = { has_law = law_type:law_ministry_of_intelligence_and_security }
+			add = te_crim_pv_inf_org_intel
+		}
+	}
+}

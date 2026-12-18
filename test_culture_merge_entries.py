@@ -28,11 +28,14 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts" / "generators"))
 
 import culture_merges_config as cfg  # noqa: E402
+
+# The merges with a core; a threshold merge (cross-family spec section 7) has its own tests.
+CORE_MERGES = tuple(m for m in cfg.MERGES if m.threshold is None)
 import gen_culture_merges as gen  # noqa: E402
 import test_add_journal_entry_guard as guard  # noqa: E402
 import test_journal_entry_shape as shape  # noqa: E402
 from je_multiplier_scope_audit import parse_text  # noqa: E402
-from test_culture_merge_census import block, call_body, squash, text_of, tier_of, vanilla  # noqa: E402
+from test_culture_merge_census import block, call_body, in_place, squash, text_of, tier_of, vanilla  # noqa: E402
 
 JE_FILE = ROOT / "common/journal_entries/te_culture_merges_generated.txt"
 BUTTONS = ROOT / "common/scripted_buttons/te_culture_merges_generated_buttons.txt"
@@ -43,6 +46,7 @@ DISPLAY_VALUES = ROOT / "common/script_values/te_culture_merge_display_values.tx
 EFFECTS = ROOT / "common/scripted_effects/te_culture_merge_effects.txt"
 GEN_EFFECTS = ROOT / "common/scripted_effects/te_culture_merges_generated_effects.txt"
 GEN_TRIGGERS = ROOT / "common/scripted_triggers/te_culture_merges_generated_triggers.txt"
+HAND_TRIGGERS = ROOT / "common/scripted_triggers/te_culture_merge_triggers.txt"
 ON_ACTIONS = ROOT / "common/on_actions/te_culture_merge_on_actions.txt"
 GEN_LOC = ROOT / "localization/english/te_culture_merges_generated_l_english.yml"
 MISC_LOC = ROOT / "localization/english/te_miscellaneous_l_english.yml"
@@ -136,11 +140,18 @@ def children(node, key):
 # ---------------------------------------------------------------------------------------------------------------
 
 
+
+def years_tier(tier):
+    """The tier whose years a part's tier counts: tier 4 waits as long as tier 3 (cross-family spec section 5)."""
+    return 2 if tier == 2 else 3
+
 class World:
     """Global variables, which countries live and carry which variables, the technologies known, who is `this`."""
 
-    def __init__(self, globals=None, alive=None, country_vars=None, techs=(), named=None, primary=()):
+    def __init__(self, globals=None, alive=None, country_vars=None, techs=(), named=None, primary=(), pops=None):
         self.globals = dict(globals or {})
+        # The cultures each country has pops of (culture_percent_country > 0).
+        self.pops = {c: set(v) for c, v in (pops or {}).items()}
         self.alive = dict(alive or {})
         self.vars = {c: set(v) for c, v in (country_vars or {}).items()}
         self.techs = set(techs)
@@ -160,7 +171,32 @@ def definitions(path):
 
 
 def holds(nodes, world):
-    return all(_holds_one(n, world) for n in nodes)
+    # trigger_if / trigger_else: an else holds when its if's limit held (the if decided), else its own body.
+    last_limit = None
+    for n in nodes:
+        if n.key == "trigger_else":
+            if last_limit is None:
+                raise AssertionError("trigger_else with no trigger_if before it")
+            if not last_limit and not holds(n.children, world):
+                return False
+            last_limit = None
+            continue
+        if n.key == "trigger_if":
+            last_limit = holds(child(n, "limit").children, world)
+        else:
+            last_limit = None
+        if not _holds_one(n, world):
+            return False
+    return True
+
+
+def _with_args(name, node, path):
+    """A hand-written trigger or effect with its $X$ arguments filled in, parsed."""
+    text = block(text_of(path), name)
+    for arg in node.children:
+        text = text.replace("$%s$" % arg.key, arg.value)
+    body, _ = parse_text(text, "helper")
+    return body
 
 
 def _in_scope(world, country, fn):
@@ -186,6 +222,21 @@ def _holds_one(n, world):
         return v == "yes"
     if k == "custom_tooltip":
         return holds([c for c in n.children if c.key != "text"], world)
+    if k == "hidden_trigger":
+        return holds(n.children, world)
+    if k in ("has_journal_entry", "has_inactive_journal_entry"):
+        return v in getattr(world, "entries", {}).get(world.this, set())
+    if k == "any_country":
+        return any(_in_scope(world, c, lambda: holds(n.children, world)) for c in sorted(world.alive) if world.alive[c])
+    if k == "culture_percent_country":
+        return child(n, "target").value.split(":", 1)[1] in world.pops.get(world.this, set())
+    if k in ("te_cm_sponsor_gone", "te_cm_part_converts"):
+        return holds(_with_args(k, n, HAND_TRIGGERS), world)
+    if k.startswith("var:"):  # var:x ?= 1: the country carries x (set to 1)
+        return k.split(":", 1)[1] in world.vars.get(world.this, set())
+    if k.startswith("global_var:te_cm_idle_") and v == "te_cm_idle_years":  # the parser drops the >=
+        name = k.split(":", 1)[1]
+        return name in world.globals and world.globals[name] >= int(HAND_CONSTANTS()["te_cm_idle_years"])
     if k == "trigger_if":  # passes when its limit fails
         limit = child(n, "limit")
         return not holds(limit.children, world) or holds([c for c in n.children if c.key != "limit"], world)
@@ -212,22 +263,34 @@ def _holds_one(n, world):
         return int(child(n, "TIER").value) in world.techs
     if k in world.named:
         return world.named[k] == (v == "yes")
-    for path in (GEN_TRIGGERS, ROOT / "common/scripted_triggers/te_culture_merge_triggers.txt"):
+    for path in (GEN_TRIGGERS, HAND_TRIGGERS):
         if k in definitions(path) and v == "yes":
             return holds(definitions(path)[k].children, world)
     raise KeyError("the test interpreter does not know %s" % k)
 
 
 def run_effects(nodes, world, this):
-    """Run if / every_country / set_global_variable / the release helper over a world."""
+    """Run if / else_if / else / every_country / set_global_variable / the release helpers over a world."""
+    decided = None  # an if / else_if chain: True once one of its branches ran
     for n in nodes:
         k = n.key
         saved = world.this
         world.this = this
         try:
+            if k in ("else_if", "else"):
+                if decided is None:
+                    raise AssertionError("%s with no if before it" % k)
+                if not decided and (k == "else" or holds(child(n, "limit").children, world)):
+                    run_effects([c for c in n.children if c.key != "limit"], world, this)
+                    decided = True
+                if k == "else":
+                    decided = None
+                continue
+            decided = None
             if k == "if":
                 limit = child(n, "limit")
-                if holds(limit.children, world):
+                decided = holds(limit.children, world)
+                if decided:
                     run_effects([c for c in n.children if c.key != "limit"], world, this)
             elif k == "every_country":
                 limit = child(n, "limit")
@@ -242,9 +305,18 @@ def run_effects(nodes, world, this):
                 world.globals[name] = this if value == "this" else int(value) if value.isdigit() else value
             elif k == "remove_global_variable":
                 world.globals.pop(n.value, None)
+            elif k == "change_global_variable":
+                name = child(n, "name").value
+                if name not in world.globals:
+                    raise AssertionError("change_global_variable does not create %s" % name)
+                world.globals[name] += int(child(n, "add").value)
             elif k == "remove_variable":
                 world.vars.setdefault(this, set()).discard(n.value)
-            elif k in ("te_cm_release_starter", "te_cm_unjoin_part"):
+            elif k == "set_variable":
+                world.vars.setdefault(this, set()).add(child(n, "name").value)
+            elif k == "save_temporary_scope_as":
+                world.named["scope:" + n.value] = this
+            elif k in ("te_cm_release_starter", "te_cm_unjoin_part", "te_cm_release_part", "te_cm_join_part"):
                 helper = block(text_of(EFFECTS), k)
                 for arg in n.children:
                     helper = helper.replace("$%s$" % arg.key, arg.value)
@@ -254,6 +326,11 @@ def run_effects(nodes, world, this):
                 raise KeyError("the test interpreter does not know %s" % k)
         finally:
             world.this = saved
+
+
+def HAND_CONSTANTS():
+    """The hand-written script values that are plain numbers, by name."""
+    return dict(re.findall(r"^(te_cm_\w+) = ([\d.]+)$", text_of(HAND_VALUES), re.M))
 
 
 def value_of(name, world):
@@ -357,10 +434,15 @@ class EntryShapeTest(unittest.TestCase):
         # them), then the candidate; the prune is the rule's negation.
         for merge in cfg.MERGES:
             entry = self.entries["je_te_cm_%s" % merge.key]
-            shown = [(c.key, c.value) for c in child(entry, "is_shown_when_inactive").children]
-            self.assertEqual(shown, [("te_cm_system_enabled", "yes"), ("te_cmg_%s_is_candidate" % merge.key, "yes")])
+            shown = child(entry, "is_shown_when_inactive").children
+            # a cross-family merge's rule test is te_cm_cross_family_on, which holds the Culture Merges rule too
+            rule = tuple(gen._on(merge).split(" = "))
+            self.assertEqual([(c.key, c.value) for c in shown], [rule, ("OR", None)])
+            # A candidate, or a country that carries a complete merge on (owner, 2026-12-12).
+            self.assertEqual([(c.key, c.value) for c in shown[1].children],
+                             [("te_cmg_%s_is_candidate" % merge.key, "yes"), ("te_cmg_%s_carries_on" % merge.key, "yes")])
             prune = child(entry, "disable_evaluation")
-            self.assertEqual(squash(text_of_node(prune)), "NOT = { te_cm_system_enabled = yes }")
+            self.assertEqual(squash(text_of_node(prune)), "NOT = { %s }" % gen._on(merge))
 
     def test_possible_is_the_real_conditions_or_the_starter(self):
         for merge in cfg.MERGES:
@@ -369,13 +451,17 @@ class EntryShapeTest(unittest.TestCase):
             (possible,) = children(entry, "possible")
             (alt,) = possible.children
             self.assertEqual(alt.key, "OR")
-            can_start, starter = alt.children
+            can_start, starter, carrier = alt.children
             self.assertEqual((can_start.key, can_start.value), ("te_cmg_%s_can_start" % key, "yes"))
             # The starter test in a custom_tooltip: bare, the page printed its script ("They are", "has the variable in
             # question") and logged a nullptr promote for the empty starter on every redraw (2026-11-09).
             self.assertEqual(starter.key, "custom_tooltip")
             self.assertEqual([(c.key, c.value) for c in starter.children],
                              [("text", "te_cm_tt_done_starter"), ("te_cmg_%s_is_starter" % key, "yes")])
+            # And a country that carries a complete merge on, the same way.
+            self.assertEqual(carrier.key, "custom_tooltip")
+            self.assertEqual([(c.key, c.value) for c in carrier.children],
+                             [("text", "te_cm_tt_carries_on"), ("te_cmg_%s_carries_on" % key, "yes")])
 
     def test_stays_active_and_follows_a_revolution(self):
         for name, entry in self.entries.items():
@@ -397,8 +483,12 @@ class EntryShapeTest(unittest.TestCase):
                 # each in a custom_tooltip so the panel's "Will complete if" list reads as text, not as the triggers' variables.
                 "custom_tooltip = { text = te_cm_tt_done_starter te_cmg_%s_is_starter = yes } "
                 "custom_tooltip = { text = te_cmg_%s_done_core_tt global_var:te_cm_state_%s = 2 } "
-                "custom_tooltip = { text = te_cm_tt_done_all te_cmg_%s_all_switched = yes }" % (key, key, key, key),
+                "custom_tooltip = { text = te_cm_tt_done_all te_cmg_%s_all_switched = yes } "
+                # Once a country: the entry comes back while the starter carries the merge on (owner, 2026-12-12).
+                "hidden_trigger = { NOT = { has_variable = te_cm_done_%s } }" % (key, key, key, key, key),
             )
+            self.assertEqual(squash(text_of_node(child(complete, "effect"))),
+                             "hidden_effect = { set_variable = { name = te_cm_done_%s value = 1 } }" % key)
             self.assertEqual(child(complete, "conclusion_desc").value, "je_te_cm_%s_complete_conclusion_desc" % key)
             self.assertIsNone(child(complete, "flags"))
             raw = je_text(key)
@@ -406,20 +496,19 @@ class EntryShapeTest(unittest.TestCase):
             # R27: no outcome ends the entry for a rule switched off. Off is a pause.
             switches = gen.result_can_switch(merge, cfg.MERGES)
             core_left = bool(gen.core_left_slots(merge, cfg.MERGES))
-            if switches or core_left:
-                # R36: also a candidate's stranded entry once the merge's result has switched into a wider culture;
-                # R38: or once a higher merge has switched one of its core parts.
-                stranded = ""
-                if switches:
-                    stranded += " AND = { te_cmg_%s_result_switched = yes NOT = { te_cmg_%s_is_starter = yes } }" % (key, key)
-                if core_left:
-                    stranded += " AND = { NOT = { te_cmg_%s_core_left = yes } NOT = { te_cmg_%s_is_starter = yes } }" % (key, key)
-                self.assertEqual(
-                    squash(child_text(invalid, "trigger")),
-                    "OR = { te_cmg_%s_has_other_starter = yes%s }" % (key, stranded),
-                )
-            else:
-                self.assertEqual(squash(child_text(invalid, "trigger")), "te_cmg_%s_has_other_starter = yes" % key)
+            # Another country's merge, unless this one carries a complete merge on; a complete merge once this country
+            # no longer carries it on, the starter only after its gold outcome (owner, 2026-12-12).
+            stranded = (" AND = { te_cmg_%s_has_other_starter = yes NOT = { te_cmg_%s_carries_on = yes } }"
+                        " AND = { global_var:te_cm_state_%s = 2 NOT = { te_cmg_%s_carries_on = yes }"
+                        " OR = { NOT = { te_cmg_%s_is_starter = yes } has_variable = te_cm_done_%s } }"
+                        % (key, key, key, key, key, key))
+            # R36: also a candidate's stranded entry once the merge's result has switched into a wider culture;
+            # R38: or once a higher merge has switched one of its core parts.
+            if switches:
+                stranded += " AND = { te_cmg_%s_result_switched = yes NOT = { te_cmg_%s_is_starter = yes } }" % (key, key)
+            if core_left:
+                stranded += " AND = { NOT = { te_cmg_%s_core_left = yes } NOT = { te_cmg_%s_is_starter = yes } }" % (key, key)
+            self.assertEqual(squash(child_text(invalid, "trigger")), "OR = {%s }" % stranded)
             self.assertNotIn("te_cm_system_enabled", text_of_node(invalid))
 
     def test_the_starter_triggers(self):
@@ -476,7 +565,7 @@ class EntryShapeTest(unittest.TestCase):
             key = merge.key
             entry = self.entries["je_te_cm_%s" % key]
             pulse = squash(text_of_node(child(entry, "on_monthly_pulse")))
-            self.assertIn("if = { limit = { te_cm_system_enabled = yes }", pulse)
+            self.assertIn("if = { limit = { %s }" % gen._on(merge), pulse)
             self.assertIn("set_variable = { name = te_cm_bar_%s value = te_cmg_%s_bar_pct }" % (key, key), pulse)
             self.assertIn(
                 "scope:journal_entry = { set_bar_progress = { name = te_cmg_%s_bar value = root.var:te_cm_bar_%s } }" % (key, key),
@@ -534,7 +623,7 @@ class StatusTextTest(unittest.TestCase):
         return first_valid, rows
 
     def test_one_row_per_state_then_the_first_failing_condition(self):
-        for merge in cfg.MERGES:
+        for merge in CORE_MERGES:
             key = merge.key
             first_valid, rows = self.rows(key)
             descs = [d for d, _ in rows]
@@ -542,11 +631,20 @@ class StatusTextTest(unittest.TestCase):
             # off, and a starter's running merge pauses (review B, M1). "Ready" closes the list.
             # A standing gate that fails pauses a running or complete merge whole: its row sits after complete (nothing
             # is left to convert there) and before the late and running rows, which would report a stalled merge as under way.
-            head = ["te_cm_status_rule_off", "je_te_cm_%s_status_complete" % key]
+            head = ["te_cm_status_rule_off"] + (["te_cm_status_cross_rule_off"] if merge.cross_family else [])
+            head += ["je_te_cm_%s_status_complete" % key]
             if gen.standing_gate(merge):
                 head.append("je_te_cm_%s_status_paused" % key)
-            head += ["je_te_cm_%s_status_late" % key, "je_te_cm_%s_status_running" % key, "te_cm_status_elsewhere",
-                     "te_cm_status_not_candidate", "te_cm_status_unmeasured"]
+            # A complete merge carried on (owner, 2026-12-12): a part this country brought in still converting, then
+            # one it could bring in. Before "elsewhere", which every country but the starter meets in a complete merge.
+            # A running merge whose conversion has stopped says why before the running row (2026-12-13): a core culture
+            # out of reach, the gap too wide, the gap closed but not yet counted, then the shared row.
+            stalled = ["je_te_cm_%s_status_stalled_hold_%s" % (key, c) for p in merge.core for c in p.cultures]
+            stalled += ["je_te_cm_%s_status_stalled_sol_wide" % key, "je_te_cm_%s_status_stalled_sol_close" % key,
+                        "te_cm_status_stalled"]
+            head += ["je_te_cm_%s_status_late" % key] + stalled + ["je_te_cm_%s_status_running" % key,
+                     "je_te_cm_%s_status_carry_driving" % key, "je_te_cm_%s_status_carry_open" % key,
+                     "te_cm_status_elsewhere", "te_cm_status_not_candidate", "te_cm_status_unmeasured"]
             self.assertEqual(descs[:len(head)], head, key)
             self.assertEqual(descs[-1], "te_cm_status_ready")
             self.assertEqual(descs.count("te_cm_status_rule_off"), 1)
@@ -597,7 +695,7 @@ class StatusTextTest(unittest.TestCase):
     def test_the_gap_row_names_both_ends_and_the_gap(self):
         # "Too wide" alone left the player to find which cultures (2026-11-09): the row names the best- and worst-off
         # core cultures from the last census, their standards of living and the gap, and the value it must be under.
-        for merge in cfg.MERGES:
+        for merge in CORE_MERGES:
             key = merge.key
             var = "[ROOT.GetCountry.MakeScope.Var('te_cm_sol_%s_" + key + "')%s]"
             wide = self.loc["je_te_cm_%s_status_sol_wide" % key]
@@ -624,7 +722,7 @@ class StatusTextTest(unittest.TestCase):
     def test_the_gap_condition_names_both_ends_and_the_gap(self):
         # An inactive entry's page lists the start conditions and no status row (2026-11-09), so the gap condition itself
         # carries the figures, read the way vanilla's own entry and button conditions read a country variable.
-        for merge in cfg.MERGES:
+        for merge in CORE_MERGES:
             key = merge.key
             var = "[ROOT.GetCountry.MakeScope.Var('te_cm_sol_%s_" + key + "')%s]"
             text = self.loc["te_cmg_%s_sol_tt" % key]
@@ -635,6 +733,52 @@ class StatusTextTest(unittest.TestCase):
             self.assertIn("ScriptValue('te_cm_sol_gap_close')|0]", text)
             # The figures cover only the cultures measured, so a line with a small gap can still be unmet.
             self.assertIn("once every core culture is held and accepted", text)
+
+    def test_a_stalled_running_merge_says_why(self):
+        # Oghuz Turkic read "The merge is running" for forty years while its gap kept every pop where it was
+        # (2026-12-13). The stalled rows are the starter's while the merge runs, and the shared one is exactly the
+        # yearly conversion's starter-side gate, failed.
+        effects = squash(GEN_EFFECTS.read_text(encoding="utf-8-sig"))
+        for merge in CORE_MERGES:
+            key = merge.key
+            gate = gen.running_gate_lines(merge)
+            self.assertEqual(gate, ["te_cmg_%s_core_ok = yes" % key, "var:te_cm_sol_ok_%s ?= 1" % key])
+            self.assertIn("te_cm_in_sphere = yes scope:te_cm_starter = { %s }" % " ".join(gate), effects, key)
+            rows = dict(self.rows(key)[1])
+            prefix = "te_cmg_%s_is_starter = yes global_var:te_cm_state_%s ?= 1 NOT = { has_variable = te_cm_done_%s }" % (
+                key, key, key)
+            stalled = {d: t for d, t in rows.items() if "_status_stalled" in d}
+            self.assertEqual(len(stalled), sum(len(p.cultures) for p in merge.core) + 3, key)
+            for desc, trigger in stalled.items():
+                self.assertTrue(trigger.startswith(prefix + " "), desc)
+            self.assertEqual(rows["te_cm_status_stalled"], "%s NOT = { AND = { %s } }" % (prefix, " ".join(gate)))
+            shut = "NOT = { var:te_cm_sol_ok_%s ?= 1 }" % key
+            figure = "has_variable = te_cm_sol_gap_%s" % key
+            self.assertEqual(rows["je_te_cm_%s_status_stalled_sol_wide" % key],
+                             "%s %s %s var:te_cm_sol_gap_%s >= te_cm_sol_gap_open" % (prefix, shut, figure, key))
+            # Under the open value, the next census opens the gate only once every core slot is met (R25).
+            self.assertEqual(rows["je_te_cm_%s_status_stalled_sol_close" % key],
+                             "%s te_cmg_%s_core_ok = yes %s %s" % (prefix, key, shut, figure))
+            for part in merge.core:
+                for culture in part.cultures:
+                    held = "te_cm_held_%s_%s" % (key, culture)
+                    hold = rows["je_te_cm_%s_status_stalled_hold_%s" % (key, culture)]
+                    # Only while the slot is unmet, as in the idle row, so a slot met by its other culture shows nothing.
+                    self.assertTrue(hold.startswith(prefix + " NOT = { "), culture)
+                    self.assertTrue(hold.endswith("has_variable = %s var:%s < te_cm_hold_open" % (held, held)), culture)
+                    text = self.loc["je_te_cm_%s_status_stalled_hold_%s" % (key, culture)]
+                    self.assertIn("$%s$ pops are out of reach" % culture, text)
+                    self.assertIn("Var('%s').GetValue|%%0]" % held, text)
+            # The gap row names both ends, their figures and the gap, and what reopens it.
+            var = "[ROOT.GetCountry.MakeScope.Var('te_cm_sol_%s_" + key + "')%s]"
+            wide = self.loc["je_te_cm_%s_status_stalled_sol_wide" % key]
+            for name, accessor in (("best", ".GetCulture.GetName"), ("worst", ".GetCulture.GetName"), ("hi", ".GetValue|1"),
+                                   ("lo", ".GetValue|1"), ("gap", ".GetValue|1")):
+                self.assertIn(var % (name, accessor), wide, key)
+            self.assertIn("ScriptValue('te_cm_sol_gap_open')|0]", wide)
+            self.assertIn("Raising the worst-off culture's standard of living narrows it.", wide)
+            for desc in stalled:
+                self.assertTrue(self.loc[desc].startswith("The merge is stalled"), desc)
 
     def test_running_shows_the_lowest_share_and_the_starters_speed(self):
         # R28: the starter's Culture Merge Speed total, beside the lowest core dominance.
@@ -764,22 +908,27 @@ class ButtonTest(unittest.TestCase):
             body = squash(block(self.text, "te_cmg_start_%s_button" % merge.key))
             possible = body.split("possible = {", 1)[1]
             self.assertTrue(
-                possible.lstrip().startswith("custom_tooltip = { text = te_cm_tt_rule_on te_cm_system_enabled = yes }"),
+                possible.lstrip().startswith("custom_tooltip = { text = te_cm_tt_rule_on te_cm_system_enabled = yes }"
+                                             + (" custom_tooltip = { text = te_cm_tt_cross_rule_on te_cm_cross_family_on "
+                                                "= yes }" if merge.cross_family else "")),
                 merge.key,
             )
         entries = entry_nodes()
         for merge in cfg.MERGES:
             entry = entries["je_te_cm_%s" % merge.key]
-            self.assertIn("te_cm_system_enabled", text_of_node(child(entry, "disable_evaluation")))
-            self.assertIn("te_cm_system_enabled", text_of_node(child(entry, "is_shown_when_inactive")))
-            self.assertIn("te_cm_system_enabled", squash(text_of_node(child(entry, "on_monthly_pulse"))))
+            rule = gen._on(merge).split(" = ")[0]  # te_cm_cross_family_on holds te_cm_system_enabled
+            self.assertIn(rule, text_of_node(child(entry, "disable_evaluation")))
+            self.assertIn(rule, text_of_node(child(entry, "is_shown_when_inactive")))
+            self.assertIn(rule, squash(text_of_node(child(entry, "on_monthly_pulse"))))
 
     def test_possible_starts_with_the_rule_then_can_start_alone(self):
         for merge in cfg.MERGES:
             body = squash(block(self.text, "te_cmg_start_%s_button" % merge.key))
+            cross = ("custom_tooltip = { text = te_cm_tt_cross_rule_on te_cm_cross_family_on = yes } "
+                     if merge.cross_family else "")
             self.assertIn(
                 "possible = { custom_tooltip = { text = te_cm_tt_rule_on te_cm_system_enabled = yes } "
-                "te_cmg_%s_can_start = yes } effect" % merge.key,
+                "%ste_cmg_%s_can_start = yes } effect" % (cross, merge.key),
                 body,
             )
 
@@ -837,7 +986,7 @@ class CanStartTest(unittest.TestCase):
         return out
 
     def test_the_conditions_are_the_candidates_the_slots_the_gap_and_the_components(self):
-        for merge in cfg.MERGES:
+        for merge in CORE_MERGES:
             key = merge.key
             items = self.items(key)
             texts = [t for t, _ in items]
@@ -883,13 +1032,16 @@ class CanStartTest(unittest.TestCase):
 
     def test_can_start_restates_the_candidates_tests_and_core_oks_slots(self):
         # is_candidate and core_ok are Task 4's, can_start restates them in tooltips; they must not drift.
-        for merge in cfg.MERGES:
+        for merge in CORE_MERGES:
             key = merge.key
             by_text = dict(self.items(key))
             candidate = squash(block(self.triggers, "te_cmg_%s_is_candidate" % key))
             primary = by_text["te_cmg_%s_primary_tt" % key]
             self.assertIn(primary, candidate, key)
-            self.assertIn(by_text["te_cm_tt_tech_%d" % max(tier_of(merge, p.cultures[0]) for p in merge.core)], candidate, key)
+            # The start tier's technology is can_start's own line; is_candidate asks for Pan-nationalism (cross-family spec
+            # section 5).
+            self.assertIn("te_cm_tt_tech_%d" % max(tier_of(merge, p.cultures[0]) for p in merge.core), by_text, key)
+            self.assertIn("te_cm_tier_tech = { TIER = %d }" % gen.CANDIDATE_TIER, candidate, key)
             core_ok = squash(block(self.triggers, "te_cmg_%s_core_ok" % key))
             slots = " ".join(by_text["te_cmg_%s_core_%d_tt" % (key, i)] for i in range(1, len(merge.core) + 1))
             self.assertEqual(slots, core_ok, key)
@@ -1000,7 +1152,11 @@ class HelpersTest(unittest.TestCase):
         self.assertEqual(
             body,
             "set_global_variable = { name = te_cm_joined_$MERGE$_$CULTURE$ value = 1 } "
-            "set_global_variable = { name = te_cm_in_$CULTURE$ value = $INDEX$ }",
+            "set_global_variable = { name = te_cm_in_$CULTURE$ value = $INDEX$ } "
+            # A culture joined into a complete merge is the joining country's to convert (owner, 2026-12-12).
+            "if = { limit = { global_var:te_cm_state_$MERGE$ ?= 2 } "
+            "set_global_variable = { name = te_cm_by_$CULTURE$ value = this } "
+            "set_variable = { name = te_cm_brought_$MERGE$_$CULTURE$ value = 1 } }",
         )
 
     def test_release_goes_back_to_idle_and_keeps_everything_else(self):
@@ -1120,23 +1276,37 @@ class CensusTailTest(unittest.TestCase):
         cls.effects = text_of(GEN_EFFECTS)
 
     def settle(self, key):
-        """The merge's settle as its census runs it: the shared te_cmg_settle with MERGE filled in, or its own."""
-        return squash(call_body(self.effects, gen.settle_call(cfg.merge_by_key(key))))
+        """The merge's settle as its census runs it: the shared te_cmg_settle with MERGE filled in, or its own,
+        written in place at the end of the census (gen.settle_text; te_cmg_<m>_settle until 2026-12-11)."""
+        merge = cfg.merge_by_key(key)
+        call = gen.settle_call(merge)
+        if call is None:
+            return in_place(gen.settle_text(merge))
+        return squash(call_body(self.effects, call))
 
     def test_the_census_ends_in_the_settle_of_its_merge(self):
         for merge in cfg.MERGES:
             body = squash(block(self.effects, "te_cmg_census_%s_country" % merge.key))
-            self.assertTrue(body.endswith(gen.settle_call(merge)), merge.key)
-            self.assertEqual(body.count("_settle"), 1)
-            # its own where a core part waits on a vanilla entry (the wait year names the entries), else the shared one
-            own = "te_cmg_%s_settle = yes" % merge.key
-            self.assertEqual(gen.settle_call(merge) == own, bool(gen.core_waits(merge)), merge.key)
+            self.assertTrue(body.endswith(in_place(gen.settle_text(merge))), merge.key)
+            # its own, in place, where a core part waits on a vanilla entry (the wait year names the entries), else a
+            # call of the shared one
+            call = gen.settle_call(merge)
+            self.assertEqual(call is None, bool(gen.core_waits(merge)), merge.key)
+            if call is None:
+                self.assertNotIn("_settle =", body, merge.key)
+            else:
+                self.assertTrue(body.endswith(call), merge.key)
+                self.assertEqual(body.count("_settle"), 1)
+        self.assertNotRegex(self.effects, r"(?m)^te_cmg_\w+_settle = \{")
 
-    def test_late_joining_runs_for_the_starter_of_a_running_or_complete_merge(self):
+    def test_late_joining_runs_for_a_running_merges_starter_or_any_country_that_can_carry_a_complete_one_on(self):
+        # Owner, 2026-12-12: a complete merge belongs to no one; any country that qualifies brings a culture in.
         for merge in cfg.MERGES:
             key = merge.key
             self.assertTrue(
-                self.settle(key).endswith("if = { limit = { te_cmg_%s_is_starter = yes } te_cmg_%s_join_ready = yes }" % (key, key)), key
+                self.settle(key).endswith(
+                    "if = { limit = { OR = { AND = { global_var:te_cm_state_%s ?= 1 te_cmg_%s_is_starter = yes } "
+                    "te_cmg_%s_can_carry_on = yes } } te_cmg_%s_join_ready = yes }" % (key, key, key, key)), key
             )
 
     def test_join_ready_joins_each_qualifying_part_that_isnt_waiting_and_never_the_result(self):
@@ -1151,8 +1321,14 @@ class CensusTailTest(unittest.TestCase):
                 waiting = ""
                 if part_of(merge, culture).wait_for:
                     waiting = " NOT = { te_cmg_%s_%s_waiting = yes }" % (key, culture)
+                # A threshold merge marks a culture that joins as it starts as a founder (cross-family spec section 7).
+                founder = ""
+                if merge.threshold is not None:
+                    founder = (" if = { limit = { has_local_variable = te_cm_starting } set_global_variable = "
+                               "{ name = te_cm_founder_%s_%s value = 1 } }" % (key, culture))
                 self.assertIn(
-                    "if = { limit = { te_cmg_%s_%s_can_join = yes%s } %s }" % (key, culture, waiting, call), body, "%s %s" % (key, culture)
+                    "if = { limit = { te_cmg_%s_%s_can_join = yes%s } %s%s }" % (key, culture, waiting, call, founder), body,
+                    "%s %s" % (key, culture)
                 )
             self.assertEqual(body.count("te_cm_join_part"), len([c for c in slot_cultures(merge) if not absorb_result(merge, c)]))
 
@@ -1177,7 +1353,8 @@ class CensusTailTest(unittest.TestCase):
             # Last, the other human countries hear of the start (te_cm_tell_start, test_culture_merge_notices.py).
             self.assertEqual(
                 squash(call_body(self.effects, gen.start_call(merge, cfg.MERGES))),
-                "if = { limit = { %s } te_cm_start_merge = { MERGE = %s RESULT = %s }%s te_cmg_%s_join_ready = yes "
+                "if = { limit = { %s } te_cm_start_merge = { MERGE = %s RESULT = %s } "
+                "set_local_variable = { name = te_cm_starting value = 1 }%s te_cmg_%s_join_ready = yes "
                 "te_cm_tell_start = { MERGE = %s RESULT = %s } }"
                 % (guard, key, merge.result, latch, key, key, merge.result),
             )
@@ -1219,16 +1396,27 @@ class CensusTailTest(unittest.TestCase):
             body = self.settle(key)
             net = (
                 "if = { limit = { te_cm_system_enabled = yes NOT = { has_journal_entry = %s } NOT = { has_inactive_journal_entry = %s } "
-                "OR = { te_cmg_%s_can_start = yes AND = { global_var:te_cm_state_%s ?= 1 te_cmg_%s_is_starter = yes } } } "
-                "add_journal_entry = { type = %s } }" % (entry, entry, key, key, key, entry)
+                "OR = { te_cmg_%s_can_start = yes AND = { global_var:te_cm_state_%s ?= 1 te_cmg_%s_is_starter = yes } "
+                "te_cmg_%s_carries_on = yes } } "
+                "add_journal_entry = { type = %s } }" % (entry, entry, key, key, key, key, entry)
             )
             self.assertIn(net, body, key)
             self.assertEqual(body.count("add_journal_entry"), 1)
 
-    def test_a_complete_merge_gets_no_entry_back(self):
-        # Its finished entry is its end; a new one would conclude at once and fire the outcome every year.
+    def test_a_complete_merge_gets_its_entry_back_only_where_it_is_carried_on(self):
+        # Owner, 2026-12-12. Before, a complete merge never had its entry re-added: one would conclude at once and fire
+        # the gold outcome every year. Now the net adds it where the country carries the merge on, and te_cm_done_<m>,
+        # set by the gold outcome (or here for a starter whose entry concluded before it existed), keeps that from
+        # firing twice. The mark comes first, so the net never re-adds an entry to a starter without one.
         for merge in cfg.MERGES:
-            self.assertNotIn("?= 2", self.settle(merge.key), merge.key)
+            key = merge.key
+            body = self.settle(key)
+            mark = ("if = { limit = { global_var:te_cm_state_%s ?= 2 te_cmg_%s_is_starter = yes NOT = { has_variable = te_cm_done_%s } "
+                    "NOT = { has_journal_entry = je_te_cm_%s } NOT = { has_inactive_journal_entry = je_te_cm_%s } } "
+                    "set_variable = { name = te_cm_done_%s value = 1 } }" % (key, key, key, key, key, key))
+            self.assertIn(mark, body, key)
+            self.assertLess(body.index(mark), body.index("add_journal_entry"), key)
+            self.assertEqual(body.count("?= 2"), 1, key)
 
     def test_the_net_passes_the_inactive_copy_guard_test(self):
         flags, stale = guard.audit_text(GEN_EFFECTS.read_text(encoding="utf-8-sig"), "te_culture_merges_generated_effects.txt",
@@ -1252,7 +1440,13 @@ class CensusTailTest(unittest.TestCase):
         for merge in cfg.MERGES:
             for call in ("te_cmg_census_%s_country = yes" % merge.key, "te_cmg_%s_join_ready = yes" % merge.key,
                          gen.start_call(merge, cfg.MERGES)):
-                self.assertNotIn("je_te_cm_", call_body(self.effects, call), call)
+                body = squash(call_body(self.effects, call))
+                if call.startswith("te_cmg_census_"):
+                    # the census up to its settle, which holds the net and may be written in place (gen.settle_text)
+                    tail = in_place(gen.settle_text(merge))
+                    self.assertTrue(body.endswith(tail), merge.key)
+                    body = body[:len(body) - len(tail)]
+                self.assertNotIn("je_te_cm_", body, call)
 
 
 class ValuesAndBarsTest(unittest.TestCase):
@@ -1276,7 +1470,7 @@ class ValuesAndBarsTest(unittest.TestCase):
             self.assertEqual(squash(block(self.values, "te_cmg_%s_bar_pct" % key)), "value = te_cmg_%s_progress multiply = 100" % key)
 
     def test_lowest_share_skips_switched_parts_and_counts_an_unmeasured_one_as_zero(self):
-        for merge in cfg.MERGES:
+        for merge in CORE_MERGES:
             key = merge.key
             for name, cultures in (
                 ("te_cmg_%s_lowest_dom" % key, [c for p in merge.core for c in p.cultures if not absorb_result(merge, c)]),
@@ -1315,7 +1509,7 @@ class ValuesAndBarsTest(unittest.TestCase):
                     self.assertEqual(
                         squash(block(self.values, name)),
                         "value = 0 if = { limit = { has_variable = %s } value = var:%s max = te_cm_years_tier%d }"
-                        % (counter, counter, tier),
+                        % (counter, counter, years_tier(tier)),
                     )
             for part in merge.optional:
                 for culture in part.cultures:
@@ -1411,11 +1605,18 @@ class LocTest(unittest.TestCase):
             for name in re.findall(r"(?<!Global)Var\('(\w+)'\)", text):
                 if name.startswith(("te_cm_held_", "te_cm_years_")) or name in own_sol:
                     continue
+                # A threshold merge's shares and its standard-of-living reference (cross-family spec section 7).
+                if re.match(r"te_cm_(th_(share|p\d+|rshare|rp\d+)|sol_ref)_", name):
+                    self.assertRegex(census, r"set_variable = \{ name = %s value = " % name, "%s reads %s" % (key, name))
+                    continue
                 self.assertRegex(name, r"^te_cm_sol_(%s)_" % "|".join(shown), "%s reads %s" % (key, name))
                 self.assertIn("set_variable = { name = %s value = " % name, census, "%s reads %s" % (key, name))
             # The one global the text reads: a joined culture's dominance, which te_cm_census_dominance writes.
+            # The globals the text reads: a joined culture's dominance, which te_cm_census_dominance writes, and the
+            # years in a row a part of a complete merge has converted nothing, which te_cm_release_part counts.
             for name in re.findall(r"GetGlobalVariable\('(\w+)'\)", text):
-                self.assertRegex(name, r"^te_cm_dom_", "%s reads %s" % (key, name))
+                self.assertRegex(name, r"^te_cm_(dom|idle)_", "%s reads %s" % (key, name))
+        self.assertIn("set_global_variable = { name = te_cm_idle_$CULTURE$ value = 1 }", census)
         self.assertIn("te_cm_held_$MERGE$_$CULTURE$", census)
         self.assertIn("te_cm_years_$MERGE$_$CULTURE$", census)
         self.assertIn("set_variable = { name = te_cm_sol_$MERGE$_$CULTURE$ value = 0 }", census)
@@ -1429,6 +1630,9 @@ class LocTest(unittest.TestCase):
             if key in lists:
                 self.assertTrue(text.endswith(lists[key]), key)
                 text = text[: -len(lists[key])]
+            # A threshold merge's culture line brings its own blank line, so a line left out leaves no gap.
+            if re.match(r"te_cmg_(%s)_opt_" % "|".join(m.key for m in cfg.MERGES if m.threshold is not None), key):
+                text = text.removeprefix("\\n\\n")
             if key != "te_cm_speed_tt":  # a hover's body, laid out like vanilla's: header, breakdown, divider, prose
                 self.assertNotIn("\\n", text, key)
             self.assertNotRegex(text, r"\b(?:colour|favour|organis|recognis|neighbour|centre|defence|labour)", key)
@@ -1569,6 +1773,159 @@ class CompleteTest(unittest.TestCase):
             self.assertLess(body.index("_status_complete"), body.index("_status_late"))
             self.assertLess(body.index("_status_late"), body.index("_status_running"))
             self.assertIn("je_te_cm_%s" % merge.key, entries)
+
+
+def invalid_trigger(key):
+    """The conditions of a merge entry's silent invalid outcome, parsed."""
+    entry = entry_nodes()["je_te_cm_%s" % key]
+    _, invalid = children(entry, "outcome")
+    return child(invalid, "trigger").children
+
+
+def settle_nodes(key):
+    """The shared te_cmg_settle with MERGE filled in, parsed (French has no vanilla wait, so it calls the shared one)."""
+    text = block(text_of(GEN_EFFECTS), "te_cmg_settle").replace("$MERGE$", key)
+    nodes, _ = parse_text(text, "settle")
+    return nodes
+
+
+class CarryOnTest(unittest.TestCase):
+    """Owner, 2026-12-12: a complete merge belongs to no one. Any country that has the result or a core culture as a
+    primary culture and the merge's technology can bring in a culture that still qualifies, and converts it in its own
+    sphere. French complete under A: Wallonian and Occitan switched; Catalan never joined and has pops in the world."""
+
+    def world(self, this="B", starter_alive=False, done=(), open_=True, pops=None, primary=("french",)):
+        world = joined_world(cfg.merge_by_key("french"), 2, ["wallonian", "occitan"], ["wallonian", "occitan"],
+                             this=this, flagged=("A",))
+        world.alive["A"] = starter_alive
+        world.named["te_cm_system_enabled"] = True
+        world.techs = {1, 2, 3}
+        world.primary = set(primary)
+        world.pops = {c: set(v) for c, v in ({"B": {"catalan"}} if pops is None else pops).items()}
+        for country in done:
+            world.vars.setdefault(country, set()).add("te_cm_done_french")
+        if open_:
+            world.globals["te_cm_open_french"] = 1
+        return world
+
+    def trig(self, world, name):
+        return holds(definitions(GEN_TRIGGERS)[name].children, world)
+
+    def test_any_qualifying_country_carries_an_orphaned_merge_on(self):
+        world = self.world()
+        self.assertTrue(self.trig(world, "te_cmg_french_outstanding"))
+        self.assertTrue(self.trig(world, "te_cmg_french_can_carry_on"))
+        self.assertTrue(self.trig(world, "te_cmg_french_carries_on"))
+        # The entry shows, and stays: its invalid outcome does not hold while the country carries the merge on.
+        entry = entry_nodes()["je_te_cm_french"]
+        self.assertTrue(holds(child(entry, "is_shown_when_inactive").children, world))
+        self.assertFalse(holds(invalid_trigger("french"), world))
+        # Without the culture primary, or once the census finds nothing left to bring in, it does not.
+        for case, over in (("not primary", {"primary": ()}), ("nothing outstanding", {"open_": False})):
+            world = self.world(**over)
+            self.assertFalse(self.trig(world, "te_cmg_french_carries_on"), case)
+            self.assertTrue(holds(invalid_trigger("french"), world), case)
+
+    def test_no_one_carries_a_merge_on_once_its_result_has_switched_into_a_wider_one(self):
+        # Latin took french (R36): a culture joined under B converts no more, and the census's net must not re-add an
+        # entry the invalid outcome would end at once, every year.
+        world = self.world()
+        world.globals.update({"te_cm_joined_french_catalan": 1, "te_cm_by_catalan": "B", "te_cm_switched_french": "cu"})
+        world.vars.setdefault("B", set()).add("te_cm_brought_french_catalan")
+        self.assertTrue(self.trig(world, "te_cmg_french_drives_any"))
+        self.assertFalse(self.trig(world, "te_cmg_french_carries_on"))
+        self.assertTrue(holds(invalid_trigger("french"), world))
+
+    def test_nothing_is_on_offer_once_a_higher_merge_has_joined_the_result(self):
+        # R38 I1: once Latin has joined french, join_ready takes no Catalans, so no country carries French on for them:
+        # no census, no entry, no row saying one joins at the next census.
+        world = self.world(open_=False)
+        world.globals["te_cm_in_french"] = 1
+        self.assertFalse(self.trig(world, "te_cmg_french_outstanding"))
+        census = definitions(GEN_EFFECTS)["te_cmg_census_all"].children
+        at = next(i for i, n in enumerate(census) if n.key == "if" and "te_cm_open_french" in text_of_node(n))
+        run_effects(census[at:at + 2], world, None)
+        self.assertNotIn("te_cm_open_french", world.globals)
+        self.assertFalse(self.trig(world, "te_cmg_french_carries_on"))
+        self.assertFalse(self.trig(world, "te_cmg_french_census_wanted"))
+        # A merge whose result no higher merge takes has no such test.
+        self.assertNotIn("te_cm_in_cm_european", block(text_of(GEN_TRIGGERS), "te_cmg_european_outstanding"))
+
+    def test_the_country_that_finished_the_merge_carries_it_on_too_and_completes_once(self):
+        world = self.world(this="A", starter_alive=True, done=("A",))
+        self.assertTrue(self.trig(world, "te_cmg_french_carries_on"))
+        # The net re-adds its entry, and neither outcome holds: no second gold, no invalid loop.
+        net = settle_nodes("french")[1]
+        self.assertEqual(net.key, "if")
+        self.assertIn("add_journal_entry", [c.key for c in net.children])
+        world.named.update({"te_cmg_french_can_start": False})
+        self.assertTrue(holds(child(net, "limit").children, world))
+        self.assertTrue(self.trig(world, "te_cmg_french_all_switched"))
+        self.assertFalse(holds(complete_trigger("french"), world))
+        self.assertFalse(holds(invalid_trigger("french"), world))
+        # Once it has nothing to carry on, its entry ends silently; before its gold outcome, the gold one fires first.
+        world = self.world(this="A", starter_alive=True, done=("A",), open_=False)
+        self.assertTrue(holds(invalid_trigger("french"), world))
+        world = self.world(this="A", starter_alive=True, open_=False)
+        self.assertTrue(holds(complete_trigger("french"), world))
+        self.assertFalse(holds(invalid_trigger("french"), world))
+
+    def test_the_joining_country_drives_the_culture_and_another_does_not(self):
+        world = self.world()
+        world.globals.update({"te_cm_joined_french_catalan": 1, "te_cm_by_catalan": "B"})
+        world.vars.setdefault("B", set()).add("te_cm_brought_french_catalan")
+        self.assertTrue(self.trig(world, "te_cmg_french_catalan_drives"))
+        self.assertTrue(self.trig(world, "te_cmg_french_drives_any"))
+        world.this = "C"
+        self.assertFalse(self.trig(world, "te_cmg_french_catalan_drives"))
+        # The global is never compared: it may name a deleted country, and that read logs at every evaluation.
+        self.assertNotIn("this = global_var:te_cm_by_", block(text_of(GEN_TRIGGERS), "te_cmg_french_catalan_drives"))
+        # A civil war's winner inherits the mark before the census points the global at it.
+        world.vars.setdefault("C", set()).add("te_cm_brought_french_catalan")
+        self.assertTrue(self.trig(world, "te_cmg_french_catalan_drives"))
+        # A part joined before the merge completed has no sponsor: its starter drives it.
+        world = self.world(this="A", starter_alive=True)
+        world.globals["te_cm_joined_french_catalan"] = 1
+        self.assertTrue(self.trig(world, "te_cmg_french_catalan_drives"))
+        world.this = "B"
+        self.assertFalse(self.trig(world, "te_cmg_french_catalan_drives"))
+
+    def test_the_first_country_to_join_a_culture_keeps_it(self):
+        world = self.world()
+        for country in ("B", "C"):
+            # join_ready's own test of each culture, the joined global, decides: the second finds it taken.
+            if not world.globals.get("te_cm_joined_french_catalan"):
+                run_effects(parse_text("te_cm_join_part = { MERGE = french CULTURE = catalan INDEX = 2 }", "call")[0],
+                            world, country)
+        self.assertEqual(world.globals["te_cm_by_catalan"], "B")
+        self.assertIn("te_cm_brought_french_catalan", world.vars["B"])
+        self.assertNotIn("te_cm_brought_french_catalan", world.vars.get("C", set()))
+        # A part joined while the merge still runs gets no sponsor: it is the starter's.
+        world = joined_world(cfg.merge_by_key("french"), 1, [], [], this="A")
+        run_effects(parse_text("te_cm_join_part = { MERGE = french CULTURE = catalan INDEX = 2 }", "call")[0], world, "A")
+        self.assertNotIn("te_cm_by_catalan", world.globals)
+
+    def test_no_census_for_an_orphaned_merge_nobody_can_carry_on(self):
+        self.assertTrue(self.trig(self.world(), "te_cmg_french_census_wanted"))
+        self.assertFalse(self.trig(self.world(primary=()), "te_cmg_french_census_wanted"))
+        # No culture left: the census's record says so (te_cm_open_french, removed at the head of the census).
+        self.assertFalse(self.trig(self.world(pops={}, open_=False), "te_cmg_french_census_wanted"))
+        # A culture still converting under a country keeps it whatever the others can do.
+        world = self.world(primary=())
+        world.globals["te_cm_joined_french_catalan"] = 1
+        self.assertTrue(self.trig(world, "te_cmg_french_census_wanted"))
+
+    def test_the_census_opens_the_merge_only_while_a_culture_is_left(self):
+        census = definitions(GEN_EFFECTS)["te_cmg_census_all"].children
+        at = next(i for i, n in enumerate(census) if n.key == "if" and "te_cm_open_french" in text_of_node(n))
+        pair = census[at:at + 2]
+        self.assertEqual([n.key for n in pair], ["if", "else_if"])
+        world = self.world(open_=False)
+        run_effects(pair, world, None)
+        self.assertEqual(world.globals.get("te_cm_open_french"), 1)
+        world = self.world(pops={})
+        run_effects(pair, world, None)
+        self.assertNotIn("te_cm_open_french", world.globals)
 
 
 class ProgressTest(unittest.TestCase):
@@ -1719,7 +2076,7 @@ class StarterFlagTest(unittest.TestCase):
     # ---- R38 I2: a complete merge nobody can take over lets go of its unswitched parts ----
     def release_merge(self, world, key):
         for node in definitions(GEN_EFFECTS)["te_cmg_release_lost_starters"].children:
-            if "te_cmg_%s_starter_gone" % key in text_of_node(node):
+            if "global_var:te_cm_state_%s =" % key in text_of_node(node):
                 run_effects([node], world, None)
 
     def lost_french(self, flagged=(), starter_alive=False):
@@ -1728,6 +2085,8 @@ class StarterFlagTest(unittest.TestCase):
                              this=None, flagged=flagged)
         world.globals["te_cm_in_catalan"] = merge_index(cfg.merge_by_key("french"))
         world.alive["A"] = starter_alive
+        # The schooling gate, read on Catalan's driver for the count of years it converts nothing: shut unless a test opens it.
+        world.named["te_cmg_french_gate_ok"] = False
         return world
 
     def trig(self, world, name):
@@ -1778,18 +2137,153 @@ class StarterFlagTest(unittest.TestCase):
         self.assertTrue(self.trig(world, "te_cmg_pan_slavic_cm_yugoslav_available"))
 
     def test_every_merge_lets_go_of_every_part_it_can_join(self):
+        # Each part on its own (owner, 2026-12-12): a part brought into the complete merge goes with the country that
+        # brought it, any other with the starter (te_cm_release_part).
         for index, merge in enumerate(cfg.MERGES, start=1):
             key = merge.key
             node = next(n for n in definitions(GEN_EFFECTS)["te_cmg_release_lost_starters"].children
-                        if n.key == "if" and squash(text_of_node(child(n, "limit"))) ==
-                        "global_var:te_cm_state_%s = 2 te_cmg_%s_starter_gone = yes" % (key, key))
+                        if n.key == "if" and squash(text_of_node(child(n, "limit"))) == "global_var:te_cm_state_%s = 2" % key)
             calls = [(c.key, {a.key: a.value for a in c.children}) for c in node.children if c.key != "limit"]
             self.assertEqual(
                 calls,
-                [("te_cm_unjoin_part", {"MERGE": key, "CULTURE": c, "INDEX": str(index)})
+                [("te_cm_release_part", {"MERGE": key, "CULTURE": c, "INDEX": str(index), "PART": "%s_%s" % (key, c)})
                  for c in slot_cultures(merge) if not absorb_result(merge, c)],
                 key,
             )
+
+    # ---- owner, 2026-12-12: a part brought into a complete merge stays with the country that brought it ----
+    def sponsored_french(self, sponsor="B", brought=("B",), starter_alive=False, alive=None):
+        """French complete under A; Catalan joined after it completed, under `sponsor`, and is still converting."""
+        world = self.lost_french(starter_alive=starter_alive)
+        world.globals["te_cm_by_catalan"] = sponsor
+        for country in brought:
+            world.vars.setdefault(country, set()).add("te_cm_brought_french_catalan")
+        world.alive.update(alive or {})
+        return world
+
+    def test_a_part_stays_joined_while_the_country_that_brought_it_lives(self):
+        world = self.sponsored_french()
+        self.release_merge(world, "french")
+        self.assertEqual(world.globals["te_cm_joined_french_catalan"], 1)
+        self.assertEqual(world.globals["te_cm_by_catalan"], "B")
+
+    def test_a_civil_wars_winner_keeps_the_part_its_country_brought_in(self):
+        # B brought Catalan in and lost a civil war; C won it and inherited B's variables.
+        world = self.sponsored_french(brought=("B", "C"), alive={"B": False})
+        self.release_merge(world, "french")
+        self.assertEqual(world.globals["te_cm_by_catalan"], "C")
+        self.assertEqual(world.globals["te_cm_joined_french_catalan"], 1)
+
+    def test_a_part_whose_country_is_gone_is_let_go(self):
+        world = self.sponsored_french(alive={"B": False}, starter_alive=True)
+        world.globals["te_cm_home_r_catalan"] = 5
+        self.release_merge(world, "french")
+        # A later join, here or in another merge, must not read this merge's old count of the result.
+        self.assertNotIn("te_cm_home_r_catalan", world.globals)
+        self.assertNotIn("te_cm_joined_french_catalan", world.globals)
+        self.assertNotIn("te_cm_in_catalan", world.globals)
+        self.assertNotIn("te_cm_by_catalan", world.globals)
+        self.assertNotIn("te_cm_brought_french_catalan", world.vars["B"])
+        # The switched parts keep their record, and the merge stays complete.
+        self.assertEqual(world.globals["te_cm_joined_french_wallonian"], 1)
+        self.assertEqual(world.globals["te_cm_state_french"], 2)
+
+    def test_a_part_joined_before_completion_stays_with_a_living_starter(self):
+        world = self.lost_french(starter_alive=True)
+        self.release_merge(world, "french")
+        self.assertEqual(world.globals["te_cm_joined_french_catalan"], 1)
+
+    # ---- A part whose living driver converts none of it (owner, 2026-12-12: "Maybe 20? A pretty long time but not
+    # forever?") ----
+
+    def converting(self, world, country, merge="french", culture="catalan"):
+        """`country` passes its gates for the part: the hold, the standard-of-living gate, the merge's schooling gate."""
+        world.vars.setdefault(country, set()).update({"te_cm_ok_%s_%s" % (merge, culture), "te_cm_sol_ok_%s_%s" % (merge, culture)})
+        world.named["te_cmg_%s_gate_ok" % merge] = True
+
+    def years(self, world, n, key="french"):
+        for _ in range(n):
+            self.release_merge(world, key)
+
+    def test_a_part_its_country_converts_keeps_no_count(self):
+        world = self.sponsored_french()
+        self.converting(world, "B")
+        world.globals["te_cm_idle_catalan"] = 7
+        self.release_merge(world, "french")
+        self.assertEqual(world.globals["te_cm_joined_french_catalan"], 1)
+        self.assertNotIn("te_cm_idle_catalan", world.globals)
+
+    def test_a_part_whose_living_country_converts_none_of_it_for_twenty_years_is_let_go(self):
+        # B lives, but no longer holds enough of the Catalan homeland: its hold is off.
+        world = self.sponsored_french()
+        world.named["te_cmg_french_gate_ok"] = True
+        world.vars["B"].add("te_cm_sol_ok_french_catalan")
+        world.globals["te_cm_home_r_catalan"] = 5
+        for year in range(1, 20):
+            self.release_merge(world, "french")
+            self.assertEqual(world.globals["te_cm_idle_catalan"], year)
+            self.assertEqual(world.globals["te_cm_joined_french_catalan"], 1)
+        self.release_merge(world, "french")
+        for name in ("te_cm_joined_french_catalan", "te_cm_by_catalan", "te_cm_idle_catalan", "te_cm_in_catalan",
+                     "te_cm_home_r_catalan"):
+            self.assertNotIn(name, world.globals)
+        self.assertNotIn("te_cm_brought_french_catalan", world.vars["B"])
+        # The merge stays complete, and the parts that switched keep their record.
+        self.assertEqual(world.globals["te_cm_state_french"], 2)
+        self.assertEqual(world.globals["te_cm_joined_french_wallonian"], 1)
+        # B cannot take it straight back: joining asks for the hold it lacks.
+        world.this = "B"
+        self.assertFalse(self.trig(world, "te_cmg_french_catalan_can_join"))
+
+    def test_a_year_of_converting_starts_the_count_again(self):
+        world = self.sponsored_french()
+        world.named["te_cmg_french_gate_ok"] = True
+        self.years(world, 15)
+        self.assertEqual(world.globals["te_cm_idle_catalan"], 15)
+        self.converting(world, "B")
+        self.release_merge(world, "french")
+        self.assertNotIn("te_cm_idle_catalan", world.globals)
+        world.vars["B"].discard("te_cm_ok_french_catalan")
+        self.years(world, 19)
+        self.assertEqual(world.globals["te_cm_idle_catalan"], 19)
+        self.assertEqual(world.globals["te_cm_joined_french_catalan"], 1)
+
+    def test_a_paused_merge_counts_too(self):
+        # The merge's standing gate (schooling, for French) stops every conversion: those years count as well.
+        world = self.sponsored_french()
+        self.converting(world, "B")
+        world.named["te_cmg_french_gate_ok"] = False
+        self.years(world, 20)
+        self.assertNotIn("te_cm_joined_french_catalan", world.globals)
+
+    def test_a_part_joined_before_completion_counts_against_its_living_starter(self):
+        world = self.lost_french(starter_alive=True)
+        self.converting(world, "A")
+        self.years(world, 30)
+        self.assertEqual(world.globals["te_cm_joined_french_catalan"], 1)
+        self.assertNotIn("te_cm_idle_catalan", world.globals)
+        world.vars["A"].discard("te_cm_ok_french_catalan")
+        self.years(world, 19)
+        self.assertEqual(world.globals["te_cm_joined_french_catalan"], 1)
+        self.release_merge(world, "french")
+        self.assertNotIn("te_cm_joined_french_catalan", world.globals)
+
+    def test_the_count_lets_go_at_te_cm_idle_years_which_is_twenty(self):
+        body = squash(block(text_of(EFFECTS), "te_cm_release_part"))
+        self.assertIn("limit = { global_var:te_cm_idle_$CULTURE$ >= te_cm_idle_years } "
+                      "te_cm_unjoin_part = { MERGE = $MERGE$ CULTURE = $CULTURE$ INDEX = $INDEX$ }", body)
+        # change_global_variable does not create a variable: the first year sets it.
+        self.assertIn("else = { set_global_variable = { name = te_cm_idle_$CULTURE$ value = 1 } }", body)
+        self.assertEqual(HAND_CONSTANTS()["te_cm_idle_years"], "20")
+        self.assertIn("remove_global_variable = te_cm_idle_$CULTURE$", block(text_of(EFFECTS), "te_cm_unjoin_part"))
+
+    def test_the_driver_gates_counted_are_the_ones_the_yearly_conversion_reads(self):
+        yearly = squash(block(text_of(GEN_EFFECTS), "te_cmg_yearly_country"))
+        for merge in cfg.MERGES:
+            for culture in gen._joinable_slot_cultures(merge):
+                gates = squash(block(text_of(GEN_TRIGGERS), "te_cmg_%s_%s_converts" % (merge.key, culture)))
+                self.assertIn("local_var:te_cm_cv_drv = 1 te_cm_in_sphere = yes scope:te_cm_starter = { %s }" % gates,
+                              yearly, (merge.key, culture))
 
     def test_a_release_takes_the_flag_from_a_living_holder(self):
         world = self.world("A", flagged=("A", "B"))
@@ -1828,7 +2322,7 @@ class MixedTiersTest(unittest.TestCase):
         # slot holds for a set of technologies exactly when one of its alternatives would pass can_join's test.
         import itertools
 
-        for merge in cfg.MERGES:
+        for merge in CORE_MERGES:
             start = max(tier_of(merge, p.cultures[0]) for p in merge.core)
             named = {}
             for c in slot_cultures(merge):
@@ -1862,8 +2356,8 @@ class MixedTiersTest(unittest.TestCase):
 
     def test_a_single_tier_merge_adds_nothing(self):
         triggers = text_of(GEN_TRIGGERS)
-        for merge in cfg.MERGES:
-            if merge.key == "pan_turkic":
+        for merge in CORE_MERGES:
+            if merge.key in ("pan_turkic", "south_african", "indic"):  # several tiers among their core parts
                 continue
             self.assertNotIn("te_cm_tier_tech", block(triggers, "te_cmg_%s_core_ok" % merge.key), merge.key)
 
@@ -1885,7 +2379,7 @@ class YearsSoFarTest(unittest.TestCase):
     @staticmethod
     def figure(key, culture, tier):
         return "[ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_%s_%s_years_so_far')|0] of " \
-               "[GetPlayer.MakeScope.ScriptValue('te_cm_years_tier%d')|0]" % (key, culture, tier)
+               "[GetPlayer.MakeScope.ScriptValue('te_cm_years_tier%d')|0]" % (key, culture, years_tier(tier))
 
     def test_a_slot_that_counts_years_gives_each_alternatives_count(self):
         for merge in cfg.MERGES:
@@ -1977,7 +2471,7 @@ class WordingTest(unittest.TestCase):
     def test_optional_parts_are_named_as_pops(self):
         text = self.generated["je_te_cm_french_reason"]
         self.assertIn("$catalan$ pops can join once they qualify as well.", text)
-        for merge in cfg.MERGES:
+        for merge in CORE_MERGES:
             if merge.optional:
                 text = self.generated["je_te_cm_%s_reason" % merge.key]
                 # A lone optional culture with a gate of its own says it in the same sentence.
@@ -1989,7 +2483,8 @@ class WordingTest(unittest.TestCase):
         # Review B, M7: the status rows already said "$yankee$ or $cm_american$"; the summary texts said "$yankee$".
         for key in ("je_te_cm_anglophone_reason", "te_cmg_start_anglophone_button_desc"):
             self.assertIn("$british$ and $yankee$ (or $cm_american$)", self.generated[key], key)
-        self.assertIn("$platinean$ (or $cm_platine$)", self.generated["je_te_cm_latin_reason"])
+        # An optional slot's alternatives too (South African's Zulu slot is core; its own is the first core slot).
+        self.assertIn("$zulu$ (or $cm_nguni$)", self.generated["je_te_cm_south_african_reason"])
 
     def test_a_slot_only_another_merge_fills_is_still_forming_not_busy(self):
         # Review B, M8: Latin's French slot waits for the French merge; its pops are not "part of another merge".
@@ -2031,7 +2526,7 @@ class OptionalStatusTest(unittest.TestCase):
         self.assertFalse([line for line in lines if line.startswith(" ")])
 
     def test_every_description_ends_in_one_line_per_optional_culture(self):
-        for merge in cfg.MERGES:
+        for merge in CORE_MERGES:
             reason = self.generated["je_te_cm_%s_reason" % merge.key]
             cultures = gen.optional_cultures(merge)
             calls = re.findall(r"\[ROOT\.GetCountry\.GetCustom\('(\w+)'\)\]", reason)
@@ -2043,14 +2538,14 @@ class OptionalStatusTest(unittest.TestCase):
                                 merge.key)
             else:
                 self.assertNotIn("optional culture stands", reason, merge.key)
-        # Each alternative of a slot is its own line: Latin's Platinean slot takes cm_platine once that merge is done.
-        self.assertIn("te_cmg_latin_opt_cm_platine", self.generated["je_te_cm_latin_reason"])
-        self.assertIn("te_cmg_latin_opt_platinean", self.generated["je_te_cm_latin_reason"])
+        # Each alternative of a slot is its own line: South African's Xhosa and Nguni stand beside the Zulu slot's
+        # Greater Nguni.
+        self.assertIn("te_cmg_south_african_opt_xhosa", self.generated["je_te_cm_south_african_reason"])
 
     def test_one_country_custom_loc_per_optional_culture_whose_rows_are_the_ladder(self):
         expected = [gen.optional_status_name(m, c) for m in cfg.MERGES for c in gen.optional_cultures(m)]
         self.assertEqual(list(self.locs), expected)
-        for merge in cfg.MERGES:
+        for merge in CORE_MERGES:
             for culture in gen.optional_cultures(merge):
                 node = self.locs[gen.optional_status_name(merge, culture)]
                 self.assertEqual(child(node, "type").value, "country")
@@ -2094,10 +2589,11 @@ class OptionalStatusTest(unittest.TestCase):
                     self.assertIn("te_cmg_%s_%s_waiting = yes" % (merge.key, culture), guarded)
 
     def test_the_rows_run_in_the_order_a_culture_goes_through_the_merge(self):
-        order = ["switched", "switched_away", "joined_gate", "joined_hold", "joined_sol", "joined", "joined_new",
+        order = ["switched", "switched_away", "joined_other", "joined_other_new", "joined_paused_idle", "joined_gate_idle",
+                 "joined_gate", "joined_hold_idle", "joined_hold", "joined_sol_idle", "joined_sol", "joined", "joined_new",
                  "result_gone", "busy", "gate", "tech", "unmeasured", "hold", "accept", "years",
                  "sol_core", "sol_wide", "sol_close", "sol_result", "sol", "waiting", "paused", "ready_running", "ready"]
-        for merge in cfg.MERGES:
+        for merge in CORE_MERGES:
             for culture in gen.optional_cultures(merge):
                 prefix = gen.optional_status_name(merge, culture) + "_"
                 states = [r.key[len(prefix):] for r in self.rows(merge, culture)]
@@ -2107,10 +2603,35 @@ class OptionalStatusTest(unittest.TestCase):
                 part = gen._part_of(merge, culture)
                 self.assertEqual("gate" in states, part.gate is not None)
                 self.assertEqual("joined_gate" in states, part.gate is not None)
+                self.assertEqual("joined_gate_idle" in states, part.gate is not None)
+                self.assertEqual("joined_paused_idle" in states, gen.standing_gate(merge))
+                self.assertIn("joined_hold_idle", states)
+                self.assertIn("joined_sol_idle", states)
                 self.assertEqual("years" in states, tier_of(merge, culture) > 1)
                 self.assertEqual("waiting" in states, bool(part.wait_for))
                 self.assertEqual("result_gone" in states, gen.result_can_switch(merge, cfg.MERGES))
                 self.assertEqual("paused" in states, gen.standing_gate(merge))
+                # Joined under another country in a complete merge (owner, 2026-12-12): every optional culture can be.
+                self.assertIn("joined_other", states)
+                self.assertIn("joined_other_new", states)
+
+    def test_each_row_that_says_why_none_convert_has_a_twin_with_the_count_first(self):
+        # A complete merge's part that has converted nothing for a year or more (te_cm_idle_<c>, owner 2026-12-12).
+        for merge in cfg.MERGES:
+            for culture in gen.optional_cultures(merge):
+                rows = {r.key: r for r in self.rows(merge, culture)}
+                keys = list(rows)
+                prefix = gen.optional_status_name(merge, culture) + "_"
+                for stalled in ("joined_gate", "joined_hold", "joined_sol"):
+                    if prefix + stalled not in rows:
+                        continue
+                    plain, twin = rows[prefix + stalled], rows[prefix + stalled + "_idle"]
+                    self.assertEqual(keys.index(twin.key) + 1, keys.index(plain.key))
+                    self.assertEqual(set(twin.lines) - set(plain.lines),
+                                     {"global_var:te_cm_state_%s ?= 2" % merge.key, "has_global_variable = te_cm_idle_%s" % culture})
+                    self.assertTrue(twin.text.startswith(plain.text[:-1]), twin.key)
+                    self.assertIn("years in a row", twin.text)
+                    self.assertIn("ScriptValue('te_cm_idle_years')", twin.text)
 
     def test_every_figure_is_read_behind_its_rows_has_variable(self):
         # A loc read of an unset variable logs on every redraw.

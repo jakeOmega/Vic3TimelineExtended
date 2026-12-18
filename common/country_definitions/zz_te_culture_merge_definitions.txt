@@ -11,158 +11,230 @@
 # reads one tag. Forming adds every listed culture, so te_cmg_strip_untouched_results takes a merged culture whose
 # merge never began off again.
 
+INJECT:AFG = {
+	cultures = { cm_middle_eastern }
+}
+
 INJECT:ALD = {
-	cultures = { cm_arab }
+	cultures = { cm_arab cm_middle_eastern }
 }
 
 INJECT:ARA = {
-	cultures = { cm_arab }
+	cultures = { cm_arab cm_middle_eastern }
 }
 
 INJECT:AST = {
-	cultures = { cm_anglophone }
+	cultures = { cm_anglophone cm_european cm_pan_american }
+}
+
+INJECT:ATL = {
+	cultures = { cm_latin_american cm_pan_american }
+}
+
+INJECT:BGL = {
+	cultures = { cm_indian cm_indic }
 }
 
 INJECT:BHT = {
-	cultures = { cm_dravidian }
+	cultures = { cm_indian cm_indic cm_middle_eastern cm_dravidian }
+}
+
+INJECT:BLH = {
+	cultures = { cm_middle_eastern }
+}
+
+INJECT:BYZ = {
+	cultures = { cm_european }
 }
 
 INJECT:CAN = {
-	cultures = { cm_anglophone }
+	cultures = { cm_anglophone cm_canadian cm_european cm_pan_american }
 }
 
 INJECT:CAR = {
-	cultures = { cm_dravidian }
+	cultures = { cm_dravidian cm_indian }
 }
 
 INJECT:CAU = {
-	cultures = { cm_oghuz_turkic cm_pan_turkic }
+	cultures = { cm_middle_eastern cm_oghuz_turkic cm_pan_turkic cm_european }
 }
 
 INJECT:CLI = {
-	cultures = { cm_american cm_anglophone }
+	cultures = { cm_american cm_anglophone cm_european cm_pan_american }
 }
 
 INJECT:CZH = {
-	cultures = { cm_czechoslovak cm_pan_slavic }
+	cultures = { cm_czechoslovak cm_european cm_pan_slavic }
 }
 
 INJECT:DRA = {
-	cultures = { cm_dravidian }
+	cultures = { cm_dravidian cm_indian }
 }
 
 INJECT:ENG = {
-	cultures = { cm_anglophone }
+	cultures = { cm_anglophone cm_european cm_pan_american }
+}
+
+INJECT:ETH = {
+	cultures = { cm_ethiopian }
 }
 
 INJECT:FND = {
-	cultures = { cm_andean }
+	cultures = { cm_andean cm_latin_american cm_pan_american }
 }
 
 INJECT:FSA = {
-	cultures = { cm_american cm_anglophone }
+	cultures = { cm_american cm_anglophone cm_european cm_pan_american }
 }
 
 INJECT:GAL = {
-	cultures = { cm_pan_slavic cm_east_slavic }
+	cultures = { cm_european cm_pan_slavic cm_east_slavic }
 }
 
 INJECT:GCO = {
-	cultures = { cm_andean }
+	cultures = { cm_andean cm_latin_american cm_pan_american }
+}
+
+INJECT:GEO = {
+	cultures = { cm_european }
 }
 
 INJECT:GER = {
-	cultures = { cm_german }
+	cultures = { cm_european cm_german }
+}
+
+INJECT:GUJ = {
+	cultures = { cm_indian cm_indic }
 }
 
 INJECT:HRE = {
-	cultures = { cm_german cm_czechoslovak cm_pan_slavic cm_latin cm_italian cm_yugoslav }
+	cultures = { cm_european cm_german cm_czechoslovak cm_pan_slavic cm_belgian cm_latin cm_swiss cm_italian cm_yugoslav }
 }
 
 INJECT:IBE = {
-	cultures = { cm_latin }
+	cultures = { cm_european cm_latin }
 }
 
 INJECT:IDN = {
-	cultures = { cm_indonesian cm_pan_malay }
+	cultures = { cm_indonesian cm_pan_asian cm_pan_malay cm_southeast_asian }
+}
+
+INJECT:IRE = {
+	cultures = { cm_european }
 }
 
 INJECT:ITA = {
-	cultures = { cm_italian cm_latin }
+	cultures = { cm_european cm_italian cm_latin }
 }
 
 INJECT:KAZ = {
-	cultures = { cm_pan_turkic }
+	cultures = { cm_middle_eastern cm_pan_turkic }
 }
 
 INJECT:KUK = {
-	cultures = { cm_german cm_latin cm_pan_slavic cm_yugoslav cm_czechoslovak }
+	cultures = { cm_european cm_german cm_latin cm_pan_slavic cm_yugoslav cm_czechoslovak }
 }
 
 INJECT:KYR = {
-	cultures = { cm_pan_turkic }
+	cultures = { cm_middle_eastern cm_pan_turkic }
+}
+
+INJECT:LAO = {
+	cultures = { cm_pan_asian cm_southeast_asian }
 }
 
 INJECT:LBY = {
-	cultures = { cm_arab }
+	cultures = { cm_arab cm_middle_eastern }
+}
+
+INJECT:MAL = {
+	cultures = { cm_west_african }
 }
 
 INJECT:MGB = {
-	cultures = { cm_arab }
+	cultures = { cm_arab cm_middle_eastern }
+}
+
+INJECT:MHR = {
+	cultures = { cm_indian cm_indic }
 }
 
 INJECT:NGF = {
-	cultures = { cm_german }
+	cultures = { cm_european cm_german }
+}
+
+INJECT:ORI = {
+	cultures = { cm_indian cm_indic }
+}
+
+INJECT:PAK = {
+	cultures = { cm_indian cm_indic cm_middle_eastern }
 }
 
 INJECT:PEU = {
-	cultures = { cm_andean }
+	cultures = { cm_andean cm_latin_american cm_pan_american }
 }
 
 INJECT:PLC = {
-	cultures = { cm_pan_slavic }
+	cultures = { cm_european cm_pan_slavic }
 }
 
 INJECT:PLT = {
-	cultures = { cm_latin cm_platine }
+	cultures = { cm_latin_american cm_pan_american cm_platine }
+}
+
+INJECT:RAJ = {
+	cultures = { cm_indian cm_indic }
 }
 
 INJECT:RHN = {
-	cultures = { cm_german }
+	cultures = { cm_european cm_german }
 }
 
 INJECT:ROM = {
-	cultures = { cm_latin }
+	cultures = { cm_european cm_latin }
 }
 
 INJECT:SCA = {
-	cultures = { cm_scandinavian }
+	cultures = { cm_european cm_scandinavian }
 }
 
 INJECT:SGF = {
-	cultures = { cm_german }
+	cultures = { cm_european cm_german }
+}
+
+INJECT:TJI = {
+	cultures = { cm_middle_eastern }
 }
 
 INJECT:TRH = {
-	cultures = { cm_pan_turkic cm_oghuz_turkic }
+	cultures = { cm_middle_eastern cm_pan_turkic cm_oghuz_turkic }
+}
+
+INJECT:TWT = {
+	cultures = { cm_native_south_american }
 }
 
 INJECT:UNL = {
-	cultures = { cm_latin }
+	cultures = { cm_european cm_belgian cm_latin }
 }
 
 INJECT:UZB = {
-	cultures = { cm_pan_turkic }
+	cultures = { cm_middle_eastern cm_pan_turkic }
+}
+
+INJECT:WIN = {
+	cultures = { cm_pan_american }
 }
 
 INJECT:YEM = {
-	cultures = { cm_arab }
+	cultures = { cm_arab cm_middle_eastern }
 }
 
 INJECT:YUG = {
-	cultures = { cm_pan_slavic cm_yugoslav }
+	cultures = { cm_european cm_pan_slavic cm_yugoslav }
 }
 
 INJECT:ZIM = {
-	cultures = { cm_nguni }
+	cultures = { cm_pan_bantu cm_nguni cm_south_african }
 }

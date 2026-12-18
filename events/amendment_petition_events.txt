@@ -379,7 +379,21 @@ amendment_petition_events.4 = {
 		set_variable = { name = te_ap_recent_petition years = 5 }
 		active_law:lawgroup_antitrust ?= { save_scope_as = petition_law }
 		ig:ig_industrialists ?= { save_scope_as = petition_sponsor_ig }
-		te_pa_save_largest_cartel = { NAME = petition_firm }
+		# Country scope. Saves the firm with the strongest cartel (always known, pa7) as scope:<NAME>, with the rule on, and
+		# leaves it unset otherwise: "Too Large to Break" names it (amendment_petition_events.4, § 6.7: raised by the largest
+		# cartel's firm).
+		clear_saved_scope = petition_firm
+		if = {
+			limit = { te_pa_holds_cartels = yes }
+			ordered_in_list = {
+				variable = te_pa_cartels
+				limit = { te_pa_holds_cartel = yes }
+				order_by = te_pa_v_cartel
+				position = 0
+				check_range_bounds = no
+				save_scope_as = petition_firm
+			}
+		}
 	}
 
 	cancellation_trigger = {
@@ -1927,7 +1941,23 @@ amendment_petition_events.19 = {
 
 	option = { # The duty pays the stake
 		name = amendment_petition_events.19.a
-		te_inh_swap_duties_for_endowment = { SPONSOR = scope:petition_sponsor_ig }
+		# Country scope. Swap Estate Duties for the Birthright Endowment on the law
+		# in force (the Endowment petition, amendment_petition_events.19). The
+		# Endowment goes on first, so its `possible` (which does not ask about the
+		# duty) is read with the duty still there; whether add_amendment sees a
+		# removal made earlier in the same block is not known (spec §9), and this
+		# order makes it not matter. SPONSOR is the sponsoring interest group.
+		active_law:lawgroup_inheritance ?= {
+			add_amendment = {
+				type = amendment_birthright_endowment
+				sponsor = scope:petition_sponsor_ig
+				cooldown = 60
+			}
+			random_scope_amendment = {
+				limit = { amendment_type:amendment_estate_duties ?= this.type }
+				remove_amendment = yes
+			}
+		}
 		scope:petition_sponsor_ig = {
 			add_modifier = { name = ig_approval_positive_modifier days = normal_modifier_time is_decaying = yes }
 		}

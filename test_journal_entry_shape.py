@@ -17,7 +17,12 @@ import re
 import unittest
 from pathlib import Path
 
+import sys
+
 from je_multiplier_scope_audit import Node, parse_text
+
+sys.path.insert(0, str(Path(__file__).resolve().parent / "scripts" / "generators"))
+import culture_merges_config as cfg  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent
 JE_DIR = ROOT / "common" / "journal_entries"
@@ -65,6 +70,20 @@ class DroppedFieldsTest(unittest.TestCase):
         for rel, entry in entries:
             with self.subTest(file=rel, entry=entry.key):
                 self.assertEqual(dropped_fields(entry), [])
+
+    def test_scaling_values_are_inline_blocks(self):
+        """Every `scaling_modifiers_while_active` value is an inline block, `value = { value = <name> }`, as every
+        vanilla use is; the bare named form is unproven (scripting_best_practices.md, "1.15 journal entries, scaling
+        modifiers and once-only events"). A value the engine read as 0 would take the modifier off without a word,
+        while the panel, computing from the script value, still showed it (Unified Local Climate review, 2026-12-09)."""
+        found = 0
+        for path in sorted(JE_DIR.glob("*.txt")):
+            body = re.sub(r"#[^\n]*", "", path.read_text(encoding="utf-8-sig"))
+            for m in re.finditer(r"scaling_modifiers_while_active\s*=\s*\{\s*modifier\s*=\s*(\S+)\s*value\s*=\s*(\S+)", body):
+                found += 1
+                with self.subTest(file=path.name, modifier=m.group(1)):
+                    self.assertEqual(m.group(2), "{")
+        self.assertGreater(found, 20)
 
     def test_every_entry_declares_activation_description(self):
         """1.15 logs "missing an activation_description trigger" for an entry without one (29 mod entries on the
@@ -437,8 +456,9 @@ class RuleEndTreeTest(unittest.TestCase):
             exempt += bool(_OUTLIVES_RE.search(comments.get(prune.line, "")))
             with self.subTest(file=rel, entry=entry.key):
                 self.assertEqual(rule_end_problems(entry, triggers, lines, comments), [])
-        self.assertEqual(checked, 57)
-        self.assertEqual(exempt, 33, "the 32 culture merges and the interstellar probe's transit outlive their rule")
+        merges = len(cfg.MERGES)
+        self.assertEqual(checked, 25 + merges)
+        self.assertEqual(exempt, 1 + merges, "the culture merges and the interstellar probe's transit outlive their rule")
 
 
 # --- scaling_modifiers_while_active (design § 3) -----------------------------------------------------------------
@@ -671,6 +691,39 @@ class ScalingModifierTreeTest(unittest.TestCase):
                     if match:
                         found.append((path.relative_to(ROOT).as_posix(), number, "HasModifier", match.group(1)))
         self.assertEqual(found, [])
+
+
+# A title reaching its country through a data context: the journal's Concluded list draws a finished entry's title
+# with `[ConcludedJournalEntry.GetName]`, where ROOT is null (vanilla's journal.gui). The pledge entries' titles read
+# ROOT.GetCountry and logged 5,310 lines in the owner's game of 2026-12-13, about 175 a second while the panel showed
+# a concluded pledge. A player-only entry reads GetPlayer, as je_banking_cycle's title does.
+TITLE_CONTEXT = re.compile(r"\[\s*(ROOT|THIS|SCOPE|JournalEntry|PREV)\.")
+
+
+def entry_titles() -> dict[str, str]:
+    """Each mod journal entry's English title, by the entry's key."""
+    keys = {m.group(1) for path in JE_DIR.glob("*.txt")
+            for m in re.finditer(r"^(?:INJECT:|REPLACE:|TRY_INJECT:|TRY_REPLACE:)?(je_\w+)\s*=\s*\{",
+                                 path.read_text(encoding="utf-8-sig"), re.M)}
+    titles = {}
+    for path in (ROOT / "localization" / "english").rglob("*.yml"):
+        for m in re.finditer(r'^ (je_\w+):\d* "(.*)"\s*$', path.read_text(encoding="utf-8-sig"), re.M):
+            if m.group(1) in keys:
+                titles[m.group(1)] = m.group(2)
+    return titles
+
+
+class TitleContextTest(unittest.TestCase):
+    def test_the_pattern(self):
+        self.assertRegex("Pledge: [ROOT.GetCountry.GetCustom('x')]", TITLE_CONTEXT)
+        self.assertNotRegex("[GetPlayer.GetCustom('te_banking_cycle_title')]", TITLE_CONTEXT)
+
+    def test_no_title_reads_a_data_context(self):
+        titles = entry_titles()
+        self.assertGreater(len(titles), 50)
+        found = sorted(key for key, title in titles.items() if TITLE_CONTEXT.search(title))
+        self.assertEqual(found, [], "a journal entry's title reads ROOT or another context, which the journal's "
+                                    "Concluded list does not supply: read the country through GetPlayer")
 
 
 if __name__ == "__main__":

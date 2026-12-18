@@ -278,6 +278,30 @@ class NotFlaggedTests(unittest.TestCase):
             "}\n"
         ))
 
+    def test_a_random_list_weight_keeps_the_outer_guard(self):
+        # #2403: audit() loads the links with objects_only, so a
+        # `modifier = { }` weight block is read on the same object and the
+        # outer limit's guard still reaches the set inside it.
+        text = ("e = {\n"
+                "\tchange_variable = { name = x add = 1 }\n"
+                "\tif = {\n"
+                "\t\tlimit = { has_variable = x }\n"
+                "\t\tmodifier = { set_variable = { name = x value = 0 } }\n"
+                "\t}\n"
+                "}\n")
+        self.assertClean(judge({EFFECTS: text}, links=LINKS | {"modifier"}))
+        self.assertEqual(len(judge({EFFECTS: text}, links=LINKS).flags), 1)
+        with tempfile.TemporaryDirectory() as td:
+            os.makedirs(os.path.join(td, "docs", "engine"))
+            with open(os.path.join(td, "docs", "engine", "event_targets_summary.txt"),
+                      "w", encoding="utf-8") as fh:
+                fh.write("none|modifier|value,boolean|A modifier\n")
+            os.makedirs(os.path.join(td, "common", "scripted_effects"))
+            with open(os.path.join(td, EFFECTS), "w", encoding="utf-8") as fh:
+                fh.write(text)
+            with mock.patch.object(change_variable_init_audit, "vanilla_sets", return_value=set()):
+                self.assertEqual(len(audit(mod_path=td).flags), 1)
+
     def test_a_variable_vanilla_sets(self):
         text = "e = {\n\tchange_variable = { name = great_reforms_var add = 1 }\n}\n"
         self.assertEqual(len(_judge(text).flags), 1)

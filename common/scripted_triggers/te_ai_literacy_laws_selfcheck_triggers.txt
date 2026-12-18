@@ -108,6 +108,7 @@ te_alw_started_mod_group_law = {
 				is_same_law_group_as = law_type:law_state_secrets	# lawgroup_right_to_information
 				is_same_law_group_as = law_type:law_minority_rights_violent_hostility	# lawgroup_minority_rights
 				is_same_law_group_as = law_type:law_penal_labor_camps	# lawgroup_criminal_justice
+				is_same_law_group_as = law_type:law_capture_standard_none	# lawgroup_capture_standard
 				is_same_law_group_as = law_type:law_active_persecution	# lawgroup_LGBTQ_rights
 				is_same_law_group_as = law_type:law_no_augmentation	# lawgroup_human_augmentation
 				is_same_law_group_as = law_type:law_natural_form	# lawgroup_bodily_autonomy

@@ -1,0 +1,504 @@
+﻿# Private Actors Phase 2, Regional Blocs (plan docs/superpowers/plans/2026-12-10-pa-regional-blocs.md; spec
+# docs/superpowers/specs/2026-12-09-pa-subnational-criminal-corruption-design.md § 3; docs/systems/mod_systems/
+# private_actors.md § Regional Blocs). The refresh's readings; the weights are te_rb_weights_generated.txt and the
+# per-slot readings te_rb_slots_generated.txt (both from scripts/generators/data/rb_weights.py).
+
+# ---------------------------------------------------------------------------
+# The country
+# ---------------------------------------------------------------------------
+
+# Country scope: its incorporated states (the count that decides whether it forms blocs and how many).
+te_rb_n_inc = {
+	value = 0
+	every_scope_state = {
+		limit = { is_incorporated = yes }
+		add = 1
+	}
+}
+
+# Country scope: how many blocs it holds room for. None below te_rb_min_states incorporated states; then one for
+# each te_rb_per_bloc, at most te_rb_cap_max (USA 1836, 26: 3; RUS 38: 5; TUR and CHI 30: 4; FRA 19, BRZ 14: 2).
+te_rb_cap_value = {
+	value = 0
+	if = {
+		limit = { te_rb_n_inc >= te_rb_min_states }
+		value = te_rb_n_inc
+		divide = te_rb_per_bloc
+		floor = yes
+		max = te_rb_cap_max
+	}
+}
+
+# Country scope: the factor on every geographic term, te_rb_geo_ease at each of Radio and Mass Communication, so a
+# country of national media groups its states by politics and economy a little more and by distance a little less.
+te_rb_ease_now = {
+	value = 1
+	if = {
+		limit = { has_technology_researched = radio }
+		multiply = te_rb_geo_ease
+	}
+	if = {
+		limit = { has_technology_researched = mass_communication }
+		multiply = te_rb_geo_ease
+	}
+}
+
+# State scope, its owner's refresh: the least weight a seed may have (te_rb_seed_ok), te_rb_seed_min_share of its
+# country's (te_rb_w_tot, just summed).
+te_rb_seed_min_w = {
+	value = 0
+	if = {
+		limit = { owner ?= { has_variable = te_rb_w_tot } }
+		value = owner.var:te_rb_w_tot
+		multiply = te_rb_seed_min_share
+	}
+}
+
+# ---------------------------------------------------------------------------
+# A state's profile (te_rb_profile_all stores each)
+# ---------------------------------------------------------------------------
+
+# State scope: its people at the yearly walk (te_dg_walk_pop, te_demog_effects.txt, whatever the Demographics rule;
+# every state is walked at game start), 0 before its first.
+te_rb_people = {
+	value = 0
+	if = {
+		limit = { has_variable = te_dg_walk_pop }
+		value = var:te_dg_walk_pop
+	}
+	min = 0
+}
+
+# State scope: the four shares of its people, from the walk's class counts (te_dg_cls_<pop>, the Map Room's, stored
+# together): agrarian (peasants and farmers), industrial (machinists and engineers), urban (shopkeepers, clerks,
+# capitalists, academics and bureaucrats) and slave-holding (slaves). Laborers are left out: they work fields and
+# mills alike. 0 before the first walk.
+te_rb_share_agr = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_dg_cls_peasants
+			te_rb_people > 0
+		}
+		value = var:te_dg_cls_peasants
+		add = var:te_dg_cls_farmers
+		divide = te_rb_people
+	}
+	min = 0
+	max = 1
+}
+te_rb_share_ind = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_dg_cls_machinists
+			te_rb_people > 0
+		}
+		value = var:te_dg_cls_machinists
+		add = var:te_dg_cls_engineers
+		divide = te_rb_people
+	}
+	min = 0
+	max = 1
+}
+te_rb_share_urb = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_dg_cls_shopkeepers
+			te_rb_people > 0
+		}
+		value = var:te_dg_cls_shopkeepers
+		add = var:te_dg_cls_clerks
+		add = var:te_dg_cls_capitalists
+		add = var:te_dg_cls_academics
+		add = var:te_dg_cls_bureaucrats
+		divide = te_rb_people
+	}
+	min = 0
+	max = 1
+}
+te_rb_share_slv = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_dg_cls_slaves
+			te_rb_people > 0
+		}
+		value = var:te_dg_cls_slaves
+		divide = te_rb_people
+	}
+	min = 0
+	max = 1
+}
+
+# State scope, its owner's refresh (the owner's te_rb_pop_tot and te_rb_gdp_tot just summed): its weight, half its
+# share of the country's people and half its share of the country's GDP, halved again if it is unincorporated.
+te_rb_weight_now = {
+	value = 0
+	if = {
+		limit = {
+			owner ?= {
+				has_variable = te_rb_pop_tot
+				var:te_rb_pop_tot > 0
+			}
+		}
+		add = {
+			value = te_rb_people
+			divide = owner.var:te_rb_pop_tot
+			multiply = 0.5
+		}
+		if = {
+			limit = { owner.var:te_rb_gdp_tot > 0 }
+			add = {
+				value = gdp
+				divide = owner.var:te_rb_gdp_tot
+				multiply = 0.5
+			}
+		}
+		if = {
+			limit = { is_incorporated = no }
+			multiply = te_rb_unincorporated_weight
+		}
+	}
+	min = 0
+}
+
+# ---------------------------------------------------------------------------
+# The bloc (a container actor of type 2)
+# ---------------------------------------------------------------------------
+
+# Container actor scope, a bloc: its income a year, te_rb_income_share of its member states' GDP at the last refresh
+# (te_rb_gdp_sum). New money, debited from no one, under the Funds cap (te_pa_ca_income_quarter); never the
+# investment pool. Slice a gives it nothing to spend on.
+te_rb_income_year = {
+	value = 0
+	if = {
+		limit = { has_variable = te_rb_gdp_sum }
+		value = var:te_rb_gdp_sum
+		multiply = te_rb_income_share
+	}
+	# 2026-12-11: Unfunded Mandates eat into it
+	if = {
+		limit = { has_variable = te_pa_pv_ufm }
+		multiply = te_rb_lb_ufm_income
+	}
+	min = 0
+}
+
+# Container actor scope, a bloc: its share of its country's weight, in percent, for the row and the page.
+te_rb_share_pct = {
+	value = 0
+	if = {
+		limit = { has_variable = te_rb_share }
+		value = var:te_rb_share
+		multiply = 100
+	}
+}
+
+# Interest group scope, the politics view's orderings (te_rb_pol_top, te_rb_politics): the group's share in the bloc
+# being read less its national share, and its party's summed share there (both stored by te_rb_politics).
+te_rb_ig_over = {
+	value = 0
+	if = {
+		limit = { has_variable = te_rb_over }
+		value = var:te_rb_over
+	}
+}
+te_rb_ig_pt = {
+	value = 0
+	if = {
+		limit = { has_variable = te_rb_pt }
+		value = var:te_rb_pt
+	}
+}
+
+# --- Slice b: Regional Diversity, the drag and the relief ---
+
+# State scope, after the profile: each share's gap from the nation's mean (te_rb_nm_<d> on its owner), 0 without
+# the profile, signed (te_rb_gap_<d>: above the nation's mean positive) and plain (te_rb_agap_<d>).
+te_rb_gap_agr = { value = 0 if = { limit = { has_variable = te_rb_p_agr owner ?= { has_variable = te_rb_nm_agr } } value = var:te_rb_p_agr subtract = owner.var:te_rb_nm_agr } }
+te_rb_gap_ind = { value = 0 if = { limit = { has_variable = te_rb_p_ind owner ?= { has_variable = te_rb_nm_ind } } value = var:te_rb_p_ind subtract = owner.var:te_rb_nm_ind } }
+te_rb_gap_urb = { value = 0 if = { limit = { has_variable = te_rb_p_urb owner ?= { has_variable = te_rb_nm_urb } } value = var:te_rb_p_urb subtract = owner.var:te_rb_nm_urb } }
+te_rb_gap_slv = { value = 0 if = { limit = { has_variable = te_rb_p_slv owner ?= { has_variable = te_rb_nm_slv } } value = var:te_rb_p_slv subtract = owner.var:te_rb_nm_slv } }
+te_rb_agap_agr = { value = te_rb_gap_agr if = { limit = { te_rb_gap_agr < 0 } multiply = -1 } }
+te_rb_agap_ind = { value = te_rb_gap_ind if = { limit = { te_rb_gap_ind < 0 } multiply = -1 } }
+te_rb_agap_urb = { value = te_rb_gap_urb if = { limit = { te_rb_gap_urb < 0 } multiply = -1 } }
+te_rb_agap_slv = { value = te_rb_gap_slv if = { limit = { te_rb_gap_slv < 0 } multiply = -1 } }
+
+# State scope: the four gaps summed.
+te_rb_dv_gap_sum = {
+	value = te_rb_agap_agr
+	add = te_rb_agap_ind
+	add = te_rb_agap_urb
+	add = te_rb_agap_slv
+}
+
+# State scope: the four gaps summed over te_rb_div_prof_full, at most te_rb_div_prof_cap: the profile part of its
+# divergence before its weight te_rb_div_prof_w (a state whose shares differ by twice te_rb_div_prof_full or more
+# reads the cap).
+te_rb_dv_prof = {
+	value = te_rb_dv_gap_sum
+	divide = te_rb_div_prof_full
+	max = te_rb_div_prof_cap
+	min = 0
+}
+
+# State scope: 1, or less where the profile part reads its cap (te_rb_div_prof_cap), so each share's part shrinks
+# with it.
+te_rb_dv_cap_scale = {
+	value = 1
+	if = {
+		limit = { te_rb_dv_gap_sum > { value = te_rb_div_prof_cap multiply = te_rb_div_prof_full } }
+		value = te_rb_div_prof_cap
+		multiply = te_rb_div_prof_full
+		divide = te_rb_dv_gap_sum
+	}
+}
+
+# State scope: one share's part of its divergence, the share of the profile part its gap makes up (the four add up to
+# te_rb_dv_prof x te_rb_div_prof_w, so the card's breakdown sums to the figure).
+te_rb_dv_part_agr = { value = 0 if = { limit = { te_rb_dv_prof > 0 } value = te_rb_agap_agr divide = te_rb_div_prof_full multiply = te_rb_dv_cap_scale multiply = te_rb_div_prof_w } }
+te_rb_dv_part_ind = { value = 0 if = { limit = { te_rb_dv_prof > 0 } value = te_rb_agap_ind divide = te_rb_div_prof_full multiply = te_rb_dv_cap_scale multiply = te_rb_div_prof_w } }
+te_rb_dv_part_urb = { value = 0 if = { limit = { te_rb_dv_prof > 0 } value = te_rb_agap_urb divide = te_rb_div_prof_full multiply = te_rb_dv_cap_scale multiply = te_rb_div_prof_w } }
+te_rb_dv_part_slv = { value = 0 if = { limit = { te_rb_dv_prof > 0 } value = te_rb_agap_slv divide = te_rb_div_prof_full multiply = te_rb_dv_cap_scale multiply = te_rb_div_prof_w } }
+
+# State scope, te_rb_div_culture (identity bar, its one other definition allowed to read faith): its share of its
+# owner's state religion (scope:te_rb_dv_rel).
+te_rb_dv_rel_share = {
+	value = "religion_percent_state(scope:te_rb_dv_rel)"
+}
+
+# Country scope, te_rb_div_culture (on the state's owner): the culture term a state adds, te_rb_div_cult_w, of which
+# Multilingual Federalism keeps te_rb_div_cult_multilingual (owner, 2026-12-12: its regions run in their own
+# languages, so other cultures weigh less; the faith term and the profile are untouched).
+te_rb_div_cult_w_now = {
+	value = te_rb_div_cult_w
+	if = {
+		limit = { has_law = law_type:law_multilingual_federalism }
+		multiply = te_rb_div_cult_multilingual
+	}
+}
+
+# State scope, te_rb_state_pulse: the outlier modifier's multiplier, (its divergence - te_rb_outlier_min) /
+# te_rb_outlier_min x what its owner bears (te_rb_bear: the law's factor x (1 - relief)); 0 at or under the line.
+te_rb_out_now = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_rb_dv
+			var:te_rb_dv > te_rb_outlier_min
+			owner ?= { has_variable = te_rb_bear }
+		}
+		value = var:te_rb_dv
+		subtract = te_rb_outlier_min
+		divide = te_rb_outlier_min
+		multiply = owner.var:te_rb_bear
+	}
+}
+
+# Country scope: the state-power law's share of Regional Diversity's effect, drag or cohesion (owner, 2026-12-11:
+# Feudal Contracts takes none of it, its regions run by their own lords; the law's other effects keep it the worst).
+te_rb_law_factor = {
+	value = te_rb_law_unitary
+	if = {
+		limit = { has_law = law_type:law_federal_system }
+		value = te_rb_law_federal
+	}
+	else_if = {
+		limit = { has_law = law_type:law_devolution }
+		value = te_rb_law_devolution
+	}
+	else_if = {
+		limit = { has_law = law_type:law_feudal_contracts }
+		value = te_rb_law_feudal
+	}
+}
+
+# Container actor scope, a bloc: its cooperation, 0 to 1 (slice b; slice c1 added its Regional Administration).
+te_rb_coop_now = {
+	value = 0
+	if = {
+		limit = { NOT = { var:te_pa_posture ?= -1 } }
+		add = te_rb_coop_post
+	}
+	if = {
+		limit = {
+			has_variable = te_pa_stand
+			var:te_pa_stand >= 50
+		}
+		add = te_rb_coop_stand
+	}
+	if = {
+		limit = {
+			OR = {
+				NOT = { has_variable = te_pa_griev }
+				var:te_pa_griev < 2
+			}
+		}
+		add = te_rb_coop_griev
+	}
+	# slice c1: its Regional Administration, in proportion to its strength, unless the capital names its governors
+	if = {
+		limit = { NOT = { has_variable = te_pa_pv_apg } }
+		add = { value = te_pa_v_rba multiply = te_rb_coop_adm divide = 100 }
+	}
+	# 2026-12-11: a Regional Affairs Ministry
+	if = {
+		limit = { has_variable = te_pa_pv_min }
+		add = te_rb_pv_min_coop
+	}
+	max = 1
+}
+
+# Country scope: one institution level's bureaucracy, as the grants read it (te_pa_pv_bur_unit_value: the level the
+# grants' monthly refresh cached, or the least before the first).
+te_rb_bur_unit = {
+	value = te_pa_pv_bur_unit_value
+}
+
+# State scope: its stored divergence, 0 without one (te_rb_div_top's order).
+te_rb_dv_value = {
+	value = 0
+	if = {
+		limit = { has_variable = te_rb_dv }
+		value = var:te_rb_dv
+	}
+}
+
+
+# ---------------------------------------------------------------------------
+# What a bloc's people share: the page's labels (te_rb_pol_heritage, read by no mechanic) and the faith a bloc's
+# heritage is measured by (te_rb_profile_religion)
+# ---------------------------------------------------------------------------
+
+# State scope: its people, for the shares below.
+te_rb_hr_pop = {
+	value = state_population
+}
+
+# State scope: its people of the bloc's culture, the one its states' heritage is measured by (scope:te_rb_hr_cu).
+te_rb_hr_cu_people = {
+	value = "culture_percent_state(scope:te_rb_hr_cu)"
+	multiply = state_population
+}
+
+# State scope: its people of the bloc's faith (scope:te_rb_hr_rel, te_rb_religion).
+te_rb_hr_rel_people = {
+	value = "religion_percent_state(scope:te_rb_hr_rel)"
+	multiply = state_population
+}
+
+# State scope: its share and its people of a faith weighed for a bloc's (scope:te_rb_rl_c, te_rb_profile_religion).
+te_rb_rl_c_share = {
+	value = "religion_percent_state(scope:te_rb_rl_c)"
+}
+te_rb_rl_c_people = {
+	value = "religion_percent_state(scope:te_rb_rl_c)"
+	multiply = state_population
+}
+
+# State scope (scope:te_rb_ks): its share of a culture or faith weighed for its heritage (te_rb_aff_culture).
+te_rb_kc_share = {
+	value = "culture_percent_state(scope:te_rb_kc)"
+}
+te_rb_kr_share = {
+	value = "religion_percent_state(scope:te_rb_kr)"
+}
+
+# Container scope, a bloc: the order its country names its blocs in (te_rb_name_all), the heaviest first.
+te_rb_nm_order = {
+	value = 0
+	if = {
+		limit = { has_variable = te_rb_w_sum }
+		value = var:te_rb_w_sum
+	}
+}
+
+# The square of te_rb_nm_central, the distance in degrees within which a bloc's centre is named Central.
+te_rb_nm_central_sq = {
+	value = te_rb_nm_central
+	multiply = te_rb_nm_central
+}
+
+# ---------------------------------------------------------------------------
+# What a bloc does to its country (2026-12-11; the page's "What It Does to Us" card, te_rb_fx_read). The owner: "better
+# show net effects on your country". Each reads the same values its effect applies, so the card cannot drift from it.
+# ---------------------------------------------------------------------------
+
+# Container actor scope, a bloc: its Regional Administration's part of its cooperation (te_rb_coop_now's term).
+te_rb_fx_adm_value = {
+	value = 0
+	if = {
+		limit = { NOT = { has_variable = te_pa_pv_apg } }
+		add = { value = te_pa_v_rba multiply = te_rb_coop_adm divide = 100 }
+	}
+}
+# Container actor scope, a bloc: the migration pull its Development Board puts on its states (te_rb_hold_slot's
+# te_rb_dev_m x te_rb_dev_board).
+te_rb_fx_mig_value = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_pa_rbd
+			NOT = { has_variable = te_pa_pv_rcv }
+		}
+		value = var:te_pa_rbd
+		divide = 100
+		multiply = te_rb_dev_pull
+	}
+}
+# Container actor scope, a bloc: the change its State Guard makes to turmoil's effects in its states while it
+# cooperates (te_rb_hold_slot's te_rb_grd_m x te_rb_state_guard), negative.
+te_rb_fx_calm_value = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_pa_rbg
+			NOT = { has_variable = te_pa_pv_rcv }
+			has_variable = te_rb_coop
+			var:te_rb_coop >= te_rb_coop_giveback
+		}
+		value = var:te_pa_rbg
+		divide = 100
+		multiply = te_rb_grd_turmoil
+		if = {
+			limit = { has_variable = te_pa_pv_lpc }
+			multiply = { value = te_rb_pv_lpc_calm add = 1 }
+		}
+	}
+}
+# Container actor scope, a bloc: tax capacity in its states, the sum of the parts te_rb_fx_read stores (each a state
+# modifier of te_rb_state_pulse).
+te_rb_fx_tax_value = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_pv_fis }
+		add = te_rb_pv_fis_tax
+	}
+	if = {
+		limit = { has_variable = te_pa_pv_rcl }
+		add = te_rb_lb_rcl_tax
+	}
+	if = {
+		limit = { te_rb_mr_on = yes }
+		add = te_rb_mr_tax
+	}
+	if = {
+		limit = { te_rb_fc_on = yes }
+		add = te_rb_fc_tax
+	}
+	if = {
+		limit = {
+			has_variable = te_rb_gives
+			has_variable = te_rb_coop
+		}
+		add = { value = var:te_rb_coop multiply = te_rb_rel_tax }
+	}
+}
+# Container actor scope, a bloc: the law enactment success its Caucus takes from reforms while it is Entitled
+# (te_rb_ent_cau_value x te_rb_entitled_caucus), negative.
+te_rb_fx_law_value = {
+	value = te_rb_ent_cau_value
+	multiply = te_rb_ent_law
+}

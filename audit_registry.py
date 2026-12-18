@@ -239,7 +239,8 @@ AUDITS: tuple[Audit, ...] = (
     ),
     Audit(
         "modifier_visibility_audit",
-        "A modifier value too small to show at its type's `decimals = N`, so the tooltip prints 0.",
+        "A modifier value its type's `decimals = N` cuts to 0 or cuts short (2.5% shown as 2%); a type "
+        "with no `decimals` counts as 0.",
         ci=None,
         where=VALUE_LINE,
     ),
@@ -248,6 +249,16 @@ AUDITS: tuple[Audit, ...] = (
         "A `*_standard_of_living_add` that is not a whole number and is not scaled before it applies. "
         "Standard of living is an integer, so the fraction does nothing on its own (#338).",
         where=VALUE_LINE,
+    ),
+    Audit(
+        "either_tech_audit",
+        "An `OR` of technologies (or a mobilization option's, ship type's or ship modification's any-of "
+        "`unlocking_technologies`) where one already settles it: one is a prerequisite of another, or two "
+        "are two or more eras apart, so the later never decides anything. Each flag says whether the player "
+        "sees the requirement (a `possible` block, a highlighted option shown greyed) or not.",
+        where="trailing on the `OR = {` line, or on the top-level block's opening line to cover every `OR` in it",
+        note="Pure file scan over `common/`, `events/` and `gui/`; eras and prerequisites come from "
+             "`vanilla_parsed/` and the mod's technology files. `--write` writes the report offline.",
     ),
     Audit(
         "trigger_range_audit",
@@ -635,7 +646,8 @@ AUDITS: tuple[Audit, ...] = (
     Audit(
         "concept_reference_audit",
         "A loc link to a game concept that doesn't exist. The link breaks and logs three errors a "
-        "render (#1257).",
+        "render (#1257). Also `[concept_X]s` on a name that takes `-es`/`-ies`, which renders "
+        "\"Free Colonys\" (#2461): use `Concept('concept_X','<plural>')`.",
         where="trailing on the loc line",
         note="Builds a ModState from vanilla_parsed/ (about 7 s).",
         builds_mod_state=True,
@@ -976,7 +988,9 @@ def render_markdown() -> str:
         "When one fails, the runner prints what the flag means and the comment that suppresses an "
         "intended one. A suppression is a dated, reasoned comment in the mod file; the placement "
         "differs by audit because each reads a different line. For the tagged forms, a tag that no "
-        "longer matches a flag fails `--strict`, so a stale comment can't linger.",
+        "longer matches a flag fails `--strict`, so a stale comment can't linger. A plain comment is "
+        "shared, so no one audit can judge it: `scripts/analysis/stale_reviewed.py` runs every "
+        "plain-form audit and lists the plain comments none of them reads (report-only, #1750).",
         "",
         "One comment on an event's opening line is read by every audit that reads that line. That is "
         "why the event audits added later take a tagged comment inside the event instead.",

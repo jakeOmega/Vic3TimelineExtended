@@ -287,3 +287,201 @@ te_cmg_east_african_bar = {
 	min_value = 0
 	max_value = 100
 }
+
+te_cmg_mongol_bar = {
+	name = "te_cm_bar_name"
+	desc = "te_cm_bar_desc"
+	default_green = yes
+	start_value = 0
+	min_value = 0
+	max_value = 100
+}
+
+te_cmg_polynesian_bar = {
+	name = "te_cm_bar_name"
+	desc = "te_cm_bar_desc"
+	default_green = yes
+	start_value = 0
+	min_value = 0
+	max_value = 100
+}
+
+te_cmg_canadian_bar = {
+	name = "te_cm_bar_name"
+	desc = "te_cm_bar_desc"
+	default_green = yes
+	start_value = 0
+	min_value = 0
+	max_value = 100
+}
+
+te_cmg_belgian_bar = {
+	name = "te_cm_bar_name"
+	desc = "te_cm_bar_desc"
+	default_green = yes
+	start_value = 0
+	min_value = 0
+	max_value = 100
+}
+
+te_cmg_swiss_bar = {
+	name = "te_cm_bar_name"
+	desc = "te_cm_bar_desc"
+	default_green = yes
+	start_value = 0
+	min_value = 0
+	max_value = 100
+}
+
+te_cmg_south_african_bar = {
+	name = "te_cm_bar_name"
+	desc = "te_cm_bar_desc"
+	default_green = yes
+	start_value = 0
+	min_value = 0
+	max_value = 100
+}
+
+te_cmg_indic_bar = {
+	name = "te_cm_bar_name"
+	desc = "te_cm_bar_desc"
+	default_green = yes
+	start_value = 0
+	min_value = 0
+	max_value = 100
+}
+
+te_cmg_latin_american_bar = {
+	name = "te_cm_bar_name"
+	desc = "te_cm_bar_desc"
+	default_green = yes
+	start_value = 0
+	min_value = 0
+	max_value = 100
+}
+
+te_cmg_pan_bantu_bar = {
+	name = "te_cm_bar_name"
+	desc = "te_cm_bar_desc"
+	default_green = yes
+	start_value = 0
+	min_value = 0
+	max_value = 100
+}
+
+te_cmg_european_bar = {
+	name = "te_cm_bar_name"
+	desc = "te_cm_bar_desc"
+	default_green = yes
+	start_value = 0
+	min_value = 0
+	max_value = 100
+}
+
+te_cmg_indian_bar = {
+	name = "te_cm_bar_name"
+	desc = "te_cm_bar_desc"
+	default_green = yes
+	start_value = 0
+	min_value = 0
+	max_value = 100
+}
+
+te_cmg_middle_eastern_bar = {
+	name = "te_cm_bar_name"
+	desc = "te_cm_bar_desc"
+	default_green = yes
+	start_value = 0
+	min_value = 0
+	max_value = 100
+}
+
+te_cmg_ethiopian_bar = {
+	name = "te_cm_bar_name"
+	desc = "te_cm_bar_desc"
+	default_green = yes
+	start_value = 0
+	min_value = 0
+	max_value = 100
+}
+
+te_cmg_pan_american_bar = {
+	name = "te_cm_bar_name"
+	desc = "te_cm_bar_desc"
+	default_green = yes
+	start_value = 0
+	min_value = 0
+	max_value = 100
+}
+
+te_cmg_east_asian_bar = {
+	name = "te_cm_bar_name"
+	desc = "te_cm_bar_desc"
+	default_green = yes
+	start_value = 0
+	min_value = 0
+	max_value = 100
+}
+
+te_cmg_southeast_asian_bar = {
+	name = "te_cm_bar_name"
+	desc = "te_cm_bar_desc"
+	default_green = yes
+	start_value = 0
+	min_value = 0
+	max_value = 100
+}
+
+te_cmg_west_african_bar = {
+	name = "te_cm_bar_name"
+	desc = "te_cm_bar_desc"
+	default_green = yes
+	start_value = 0
+	min_value = 0
+	max_value = 100
+}
+
+te_cmg_native_american_bar = {
+	name = "te_cm_bar_name"
+	desc = "te_cm_bar_desc"
+	default_green = yes
+	start_value = 0
+	min_value = 0
+	max_value = 100
+}
+
+te_cmg_mesoamerican_bar = {
+	name = "te_cm_bar_name"
+	desc = "te_cm_bar_desc"
+	default_green = yes
+	start_value = 0
+	min_value = 0
+	max_value = 100
+}
+
+te_cmg_native_south_american_bar = {
+	name = "te_cm_bar_name"
+	desc = "te_cm_bar_desc"
+	default_green = yes
+	start_value = 0
+	min_value = 0
+	max_value = 100
+}
+
+te_cmg_siberian_bar = {
+	name = "te_cm_bar_name"
+	desc = "te_cm_bar_desc"
+	default_green = yes
+	start_value = 0
+	min_value = 0
+	max_value = 100
+}
+
+te_cmg_pan_asian_bar = {
+	name = "te_cm_bar_name"
+	desc = "te_cm_bar_desc"
+	default_green = yes
+	start_value = 0
+	min_value = 0
+	max_value = 100
+}

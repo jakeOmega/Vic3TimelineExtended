@@ -108,7 +108,27 @@ moved). What moved, as the fixed-point twins measured the drifts (test_demograph
 No cohort crossed half a person either way, and no recorded number moved by more than 5.0e-4 of itself. The three
 were re-recorded on this tree (TE_RECORD_GOLDEN_CASES), so their slots now carry the 300-year ring's own names (which
 _ring300 leaves as they are) and they hold the names added since their last record (te_dg_ring, te_dg_of1,
-te_dg_om1, te_dg_dc_second). The model's two cases and the lines' two are as they were."""
+te_dg_om1, te_dg_dc_second). The model's two cases and the lines' two are as they were.
+
+The dependency ratio's working ages (owner, 2026-12-09) change one number in three cases and nothing else: te_dg_dependency
+counts the people outside the census's working ages (te_demog_dependency_store, from te_dg_wa_share) where it counted
+the bands under 15 and 65 and over. The farm cases hold no pension and allow child labor, so nobody is past the working
+ages and the 10-14s are in them: 0.78168 to 0.39345 and 0.78391 to 0.3961. rich_full's Old Age Pension at 65 with the
+children kept out ends the working ages where the bands did, so its 0.76255 moves in the fifth place only (0.76258).
+Those three numbers alone were rewritten; the model's cases hold no dependency ratio.
+
+The young adults' causes (#2281, 2026-12-17) change all five census and model cases on purpose: the base schedules at
+5-44 move deaths from chronic illness and from accidents and violence to infection, and medicine's second reach starts
+at 5 (YOUNG_ADULTS_DIGESTS). The farm cases, with no medicine, take the few more deaths the Britain 1836 fit leaves
+there (model_farm's life expectancy 32.63 to 32.52, its births after sixty years -1.7%); the rich ones lose young
+deaths (model_rich 69.90 to 71.43). Infant deaths per 1,000 stay as they were. The five were re-recorded on this tree
+(TE_RECORD_GOLDEN_CASES); the lines' two cases are as they were.
+
+Contraception's spread (#2272, 2026-12-17): the census reads a drifted te_dg_contra in place of the technologies' line,
+in the means and in the practices' erosion (te_demog_means, te_demog_pr_erosion_contraception), and the seed and the
+step set it (te_demog_medicine_at_target, te_demog_medicine_drift; CONTRACEPTION_DIGESTS, CONTRACEPTION_VARS). Every
+case seeds at the target and steps once with the same technologies, so te_dg_contra is the target and no number
+changes."""
 
 import functools
 import hashlib
@@ -149,10 +169,12 @@ FULL_CASES = ("farm_full_on_top", "rich_full")
 # Phase 2 step 4: the war dead's 18-40 sums became the pool's (old name: new name); its new state variables
 STEP4_RENAMED = {"te_dg_f1840": "te_dg_faw", "te_dg_m1840": "te_dg_fam"}
 STEP4_NEW_VARS = {"te_dg_faw", "te_dg_fam", "te_dg_sxb", "te_dg_mc", "te_dg_yb"}
-# Task 5's three calls in te_demog_walks, and the Map Room's three (its own sums: the class maps' counts since 2026-11-11,
-# te_jmap_class_walk_* until #1975 renamed them; none changes a census number); nothing else in the walk may change
+# Task 5's three calls in te_demog_walks, the Map Room's three (its own sums: the class maps' counts since 2026-11-11,
+# te_jmap_class_walk_* until #1975 renamed them) and Cultural Friction's three (its weighted newcomers, te_fric_effects.txt,
+# 2026-12-07); none changes a census number, and nothing else in the walk may change
 WALK_CALLS = {"te_demog_work_walk_init = yes", "te_demog_work_walk_pop = yes", "te_demog_work_walk_store = yes",
-              "te_jmap_walk_init = yes", "te_jmap_walk_pop = yes", "te_jmap_walk_store = yes"}
+              "te_jmap_walk_init = yes", "te_jmap_walk_pop = yes", "te_jmap_walk_store = yes",
+              "te_fric_walk_init = yes", "te_fric_walk_pop = yes", "te_fric_walk_store = yes"}
 # Task 3's lines in te_demog_life_table (the old-age threshold); nothing else in the generated files may change
 LIFE_TABLE_ADDED = re.compile(r"te_dg_oal\d|te_dg_oapy\d|^te_demog_old_age_pass = yes$")
 # Calibration step 3 (docs/superpowers/archive/specs/2026-10-12-demographics-calibration-step3-design.md) changes these blocks on
@@ -385,7 +407,21 @@ MORTALITY_2234_DIGESTS = {
     ("generated_values", "te_demog_f_infection_medicine_target"):
         "35b7ea6c83125aaea520a0e18a1f5f7f04abaa689518343fe9595db29c97aceb",
 }
+# The young adults' causes (#2281; the docstring): the life table's second medicine factor starts at 5
+YOUNG_ADULTS_DIGESTS = {
+    ("generated_effects", "te_demog_enter_group"): "d444aba74d6917b499acd2e209ec628a936388ee61bf659fb004374a37f791cd",
+}
 PUBLIC_HEALTH_VARS = {"te_dg_ph"}
+# Contraception's spread (#2272; the docstring)
+CONTRACEPTION_DIGESTS = {
+    ("generated_effects", "te_demog_medicine_at_target"):
+        "063f765ce0ab2d364d3c214b67e4d51ebc5ca344a6f14bcef3587b64c67b4442",
+    ("generated_effects", "te_demog_medicine_drift"): "f2783071e31023167badc8636261ec637c91d6955f1ba1a6a7e55761d7b78219",
+    ("generated_values", "te_demog_means"): "4633f8e1627095c4edf5c5952ac43e83d7202211b36e05b912acb0cdadc9eed1",
+    ("generated_values", "te_demog_pr_erosion_contraception"):
+        "2f3cc576084ca83f8de2df0adaae590c2081a4c68942488724528944c2faff1b",
+}
+CONTRACEPTION_VARS = {"te_dg_contra"}
 REACH_VARS = {"te_dg_in_reach"}
 
 
@@ -553,7 +589,7 @@ class TestStepOneChangesNoNumber(unittest.TestCase):
             recorded = {_ring300(name) for name in rec["vars"]}
             self.assertEqual(set(now["vars"]) - recorded - NEW_VARS - STEP3_VARS - STEP4_NEW_VARS - PHASE3_VARS
                              - SAFETY_VARS - CAUSE_DEATH_VARS - RING300_VARS - PUBLIC_HEALTH_VARS
-                             - REACH_VARS,
+                             - REACH_VARS - CONTRACEPTION_VARS,
                              set(), case)
             self.assertEqual(set(now["modifiers"]) - set(rec["modifiers"]) - NEW_MODIFIERS, set(), case)
 
@@ -599,6 +635,8 @@ class TestStepOneChangesNoNumber(unittest.TestCase):
                 want = CLASS_PAIR_DIGESTS.get((key, name), want)
                 want = SPACERS_DIGESTS.get((key, name), want)
                 want = MORTALITY_2234_DIGESTS.get((key, name), want)
+                want = YOUNG_ADULTS_DIGESTS.get((key, name), want)
+                want = CONTRACEPTION_DIGESTS.get((key, name), want)
                 self.assertEqual(self.now["blocks"][key][name], want, f"{key}: {name} changed")
 
     def test_the_walk_changes_only_by_its_three_calls(self):

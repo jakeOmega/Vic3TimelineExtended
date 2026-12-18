@@ -1,5 +1,5 @@
 ﻿# Culture Merges: a second success outcome for vanilla's Russification entry
-# (docs/superpowers/specs/2026-11-07-culture-merges-design.md section 7; plan Task 7).
+# (docs/superpowers/archive/specs/2026-11-07-culture-merges-design.md section 7; plan Task 7).
 #
 # Vanilla's je_russification (08_russification.txt, ip5_content) completes when 65% of the
 # western borderlands' states are at least 15% Russian. A Russian pop that merges into East

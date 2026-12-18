@@ -1,0 +1,14 @@
+{
+ "popneed_convenience": {
+  "en": "Convenience",
+  "ja": "利便性"
+ },
+ "popneed_healthcare": {
+  "en": "Healthcare",
+  "ja": "医療"
+ },
+ "popneed_tourism": {
+  "en": "Tourism",
+  "ja": "観光"
+ }
+}

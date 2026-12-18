@@ -735,6 +735,11 @@ te_pa_org.10 = {
 					te_pa_org_talks_counterable = yes
 				}
 				te_pa_org_talks_counter = { A = 1 }
+				# The privileges spec § 8.2: an overmighty organization will refuse it (te_pa_org_talks_answer_value).
+				if = {
+					limit = { te_pa_pv_overmighty = yes }
+					custom_tooltip = te_pa_pv_om_talks_tt
+				}
 			}
 		}
 		ai_chance = { base = 0 }
@@ -922,6 +927,11 @@ te_pa_org.11 = {
 					te_pa_org_talks_counterable = yes
 				}
 				te_pa_org_talks_counter = { A = 1 }
+				# The privileges spec § 8.2: an overmighty organization will refuse it (te_pa_org_talks_answer_value).
+				if = {
+					limit = { te_pa_pv_overmighty = yes }
+					custom_tooltip = te_pa_pv_om_talks_tt
+				}
 			}
 		}
 		ai_chance = { base = 0 }

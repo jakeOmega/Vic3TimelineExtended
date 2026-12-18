@@ -24,3 +24,17 @@ decol_support_reputation_modifier = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
 	country_infamy_decay_mult = -0.01
 }
+
+# ============================================================================
+# SUPPORT COLONIAL EMPIRE: WHAT THE SUBJECT GETS (2026-12-15)
+# On the subject, from the overlord's monthly pass (decol_support_refresh),
+# which removes it first and adds it again for 45 days, so a subject that is
+# freed or changes overlord, which the pass no longer reaches, loses it within
+# the month and a half. The owner asked that the support also lower the
+# subject's liberty desire. 0.01 a week; the multiplier is
+# decol_support_liberty_desire_multiplier (decol_support_values.txt).
+# ============================================================================
+decol_support_loyalty_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_liberty_desire_add = -0.01
+}

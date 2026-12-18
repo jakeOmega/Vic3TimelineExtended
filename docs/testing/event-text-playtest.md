@@ -243,3 +243,14 @@ The script bugs the batches reported were fixed after the texts. These rows are 
 |---|---|---|
 | The several-voices flavor | Let an AI subject's colony declare (`.406`; the console's `event` skips the scopes) | A heading line, then three quoted remarks, each on its own paragraph, naming the subject, the territory and us |
 | The three request descriptions | `.405` from each of the subject's buttons | One territory, all N of them (a number, not `0`), or a Round Table; the document flavor names both governments |
+
+## A protection pledge falls due (`te_pa.140`, `te_pa.143`, 2026-12-13)
+
+| Check | How | Expected |
+|---|---|---|
+| Back's terms in the petition | A firm's petition for protection in a country (`te_pa.140`, `.d_country`; `.d_lost` for a concession already taken) | The figures read as numbers (1,500 Involvement, Trouble 30, relations 20, five years), not `0` |
+| The four causes | `te_pa.143` with the concession expelled, nationalized, driven out by a rival firm, and the five years run out (private-actors-playtest.md items 1353, 1354) | Each description names its cause and the Journal entry; the flavor's form differs by cause (a scene, a clerk's letter, remarks, a list of points); the rival's country adjective reads before "company" |
+| The first option's hover | Hover Press for a drive-out, then for any other cause | A humiliation with infamy generation halved for two years; otherwise a play for the Corporate Concessions article at half its infamy |
+| The list flavor's line breaks | `te_pa.143` after the deadline (`.f_deadline`) | The opening line, a blank line, then each point on its own paragraph |
+| A subject's expulsion or nationalization | `te_pa.143` after a puppet expels or nationalizes a pledged concession (`.d_expelled_subject`, `.d_nationalized_subject`; private-actors-playtest.md item 1363) | The puppet is named as the one that acted and the overlord as the country our claim lies with, each name once where the sentence needs it |
+| The default without Corporate Charters | Hover `te_pa.140`'s default for a Favored firm before Corporate Charters (`te_pa_pr_default_closed_tt`; item 1366) | The policy line, then the line saying we stand aside, the technology's name and icon rendered |

@@ -47,9 +47,9 @@ def vanilla_culture_groups():
 
 
 class RosterTest(unittest.TestCase):
-    def test_the_roster_is_64_languages_and_584_cultures(self):
-        self.assertEqual((len(cfg.COUNTED), len(cfg.HAND), len(cfg.merge_languages(plan))), (39, 20, 5))
-        self.assertEqual(len(cfg.pairs(cultures, plan)), 584)
+    def test_the_roster_is_84_languages_and_764_cultures(self):
+        self.assertEqual((len(cfg.COUNTED), len(cfg.HAND), len(cfg.merge_languages(plan))), (39, 20, 25))
+        self.assertEqual(len(cfg.pairs(cultures, plan)), 764)
 
     def test_a_pair_is_left_out_only_for_a_languages_one_group(self):
         made = {(p.language.key, p.group.key) for p in cfg.pairs(cultures, plan)}

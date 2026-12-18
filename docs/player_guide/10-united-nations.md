@@ -409,7 +409,17 @@ the Recorded Ballot shows every voter's lean and why the members voted as they d
 | The target accepted the verdict | +15 |
 | The cost to us, on aid and peacekeeping requests | −15 per earlier contribution, up to three; more for aid to a great, major or richer country; −30 for a major power in default or near its debt ceiling, which a carried request would bill |
 | Our interests on this topic | Laws, technologies and what the convention's terms would do to us. On the World Development Fund: +30 below its line and up to +30 more for the grant it would pay us; the richest −5 and laissez-faire governments −5 under the founding charter, when it takes nothing from the budget; once a charter reform gives it a share, the richest −25, those above the average −10, laissez-faire −15 |
+| Our private actors at home (Private Actors rule) | Our firms' and organizations' stance on the topic, up to ±20; on sanctions, −5 for each of our firms' concessions in the target, up to −20 |
 | Lobbying campaigns on us (AI members only) | 3 a month per campaign, up to 15, more from a lobbyist with UN Lobbying Effectiveness; at most 20 each way |
+
+With the Private Actors rule on, your ballot also moves your own firms and
+organizations once, at the vote: those that wanted your vote gain Favor, those
+that opposed it gain Grievance. The Anti-War Movement cares about ceasefires,
+embargoes, mandates and the nuclear conventions; arms firms about embargoes and
+mandates; civil and minority rights organizations about human rights,
+credentials, refugees and referendums; independence organizations and colonial
+firms about decolonization; environmental organizations and fossil-fuel firms
+about climate. The ballot's tooltip names who is on each side.
 
 An AI member votes in favor when its lean, plus a random −20 to +20, is above
 0. An AI permanent member vetoes a binding resolution at a lean of −30 or below
@@ -1172,7 +1182,7 @@ collapsed when they are reference:
 | Our Obligations | Open | Your dues as a table (paid or withheld, the share of GDP, a week's amount, any arrears, and Seats we carry for subjects with suspended representation), with Withhold Our Dues or Pay Our Dues under them, beside the budget (all members' dues and what the Standing UN Force, the World Development Fund and the lending facility take); any ceasefire order against you or your enemy; under its own World Food Reserve heading, your pledge, the grain in your Strategic Reserve, the most the next aid mission can draw and what has been drawn from you, with Pledge Grain or Withdraw Our Pledge; then each convention you are party to, with your terms under it, and from Strong the UN's reach (shared intelligence, your interest groups' reaction). |
 | World Development Fund | Open | While the Fund stands: your position first (what you receive, hover it for why; your contribution's size, share of GDP and weekly cost, and Lobbying with recipients), with Fund Development, or Raise, Reduce and Withdraw, under it; then your GDP per head, the cutoff (hover it for how it was set), the members' average, how many members qualify (at or below the cutoff, seated and paying their dues) and what the Fund pays out a week; then the members it pays this month and how much, the ten largest first and the rest under Show All, or why nobody is paid. |
 | Our Record | Open | Your case strength and its parts, and whether it would support a condemnation, sanctions or a mandate. |
-| UN Authority History | Open | A chart of authority over time. |
+| UN Authority History | Open | A chart of authority over time, one bar a year, up to 100 years. |
 | Resolutions on the Record | Collapsed | A row for each closed resolution, its title and how it ended, with the rest of its card on hover; Voting Details adds how each member voted. |
 
 The "?" at the right of the tab's header, and at the top of the journal entry, opens the Help page, How the UN Works. It explains authority, standing,

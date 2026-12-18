@@ -24,28 +24,6 @@ te_debug_sr_set_progress_base = {
 	}
 }
 
-te_debug_sr_set_progress = {
-	te_debug_sr_set_progress_base = { MILESTONE = suborbital         FRACTION = 0.9 }
-	te_debug_sr_set_progress_base = { MILESTONE = orbital            FRACTION = 0.9 }
-	te_debug_sr_set_progress_base = { MILESTONE = moon_landing       FRACTION = 0.9 }
-	te_debug_sr_set_progress_base = { MILESTONE = probe              FRACTION = 0.9 }
-	te_debug_sr_set_progress_base = { MILESTONE = mars_landing       FRACTION = 0.9 }
-	te_debug_sr_set_progress_base = { MILESTONE = interstellar_probe FRACTION = 0.9 }
-	te_debug_sr_set_progress_base = { MILESTONE = solar_colonization FRACTION = 0.9 }
-	sr_refresh_milestone_statuses = yes
-}
-
-te_debug_sr_finish_now = {
-	te_debug_sr_set_progress_base = { MILESTONE = suborbital         FRACTION = 1 }
-	te_debug_sr_set_progress_base = { MILESTONE = orbital            FRACTION = 1 }
-	te_debug_sr_set_progress_base = { MILESTONE = moon_landing       FRACTION = 1 }
-	te_debug_sr_set_progress_base = { MILESTONE = probe              FRACTION = 1 }
-	te_debug_sr_set_progress_base = { MILESTONE = mars_landing       FRACTION = 1 }
-	te_debug_sr_set_progress_base = { MILESTONE = interstellar_probe FRACTION = 1 }
-	te_debug_sr_set_progress_base = { MILESTONE = solar_colonization FRACTION = 1 }
-	sr_refresh_milestone_statuses = yes
-}
-
 # Raise the failure flag on every running milestone, and mark it as the
 # milestone the setback helpers act on (they read scope:sr_setback_<milestone>,
 # which the failure dispatchers save in real play). Scope: country.
@@ -56,25 +34,6 @@ te_debug_sr_flag_setback_base = {
 		sr_count_setback_base = { MILESTONE = $MILESTONE$ }
 		save_scope_as = sr_setback_$MILESTONE$
 	}
-}
-
-# One real setback on every running milestone, down the same path the monthly
-# pulse takes: flag, progress loss (two months, a minor setback's default
-# answer), safety review on the journal entry.
-# No event fires (option j does that). Ends on sr_refresh_milestone_statuses so the panel
-# redraws at once. Scope: country.
-te_debug_sr_force_setback = {
-	te_debug_sr_flag_setback_base = { MILESTONE = suborbital         }
-	te_debug_sr_flag_setback_base = { MILESTONE = orbital            }
-	te_debug_sr_flag_setback_base = { MILESTONE = moon_landing       }
-	te_debug_sr_flag_setback_base = { MILESTONE = probe              }
-	te_debug_sr_flag_setback_base = { MILESTONE = mars_landing       }
-	te_debug_sr_flag_setback_base = { MILESTONE = interstellar_probe }
-	te_debug_sr_flag_setback_base = { MILESTONE = solar_colonization }
-	sr_record_event_pace = yes
-	sr_setback_lose_months = { MONTHS = 2 }
-	sr_temporary_safety_review_effect = yes
-	sr_refresh_milestone_statuses = yes
 }
 
 # One real setback EVENT for the most advanced running milestone, down the
@@ -96,63 +55,6 @@ te_debug_sr_fire_setback_base = {
 	}
 }
 
-te_debug_sr_fire_setback = {
-	if = {
-		limit = { has_variable = sr_active_solar_colonization }
-		te_debug_sr_fire_setback_base = { MILESTONE = solar_colonization }
-	}
-	else_if = {
-		limit = { has_variable = sr_active_interstellar_probe }
-		te_debug_sr_fire_setback_base = { MILESTONE = interstellar_probe }
-	}
-	else_if = {
-		limit = { has_variable = sr_active_mars_landing }
-		te_debug_sr_fire_setback_base = { MILESTONE = mars_landing }
-	}
-	else_if = {
-		limit = { has_variable = sr_active_probe }
-		te_debug_sr_fire_setback_base = { MILESTONE = probe }
-	}
-	else_if = {
-		limit = { has_variable = sr_active_moon_landing }
-		te_debug_sr_fire_setback_base = { MILESTONE = moon_landing }
-	}
-	else_if = {
-		limit = { has_variable = sr_active_orbital }
-		te_debug_sr_fire_setback_base = { MILESTONE = orbital }
-	}
-	else_if = {
-		limit = { has_variable = sr_active_suborbital }
-		te_debug_sr_fire_setback_base = { MILESTONE = suborbital }
-	}
-}
-
-# The two most prestigious other powers each "complete" Suborbital Flight, down
-# the real notification path, inside one 14-day window. Every recognized country
-# (us included) should get TWO popups, each naming its own achiever — the case a
-# single shared receiver variable used to get wrong. Touches no milestone state:
-# only the notification. Scope: country (the player).
-te_debug_sr_mock_notices = {
-	ordered_country = {
-		limit = {
-			NOT = { THIS = ROOT }
-			is_country_type = recognized
-		}
-		order_by = prestige
-		position = 0
-		sr_notify_milestone_achievement = { MILESTONE = suborbital }
-	}
-	ordered_country = {
-		limit = {
-			NOT = { THIS = ROOT }
-			is_country_type = recognized
-		}
-		order_by = prestige
-		position = 1
-		sr_notify_milestone_achievement = { MILESTONE = suborbital }
-	}
-}
-
 # Copy one of our running milestones onto another country so it shows up in
 # "Who else is racing". Scope: the rival. ROOT is the player.
 te_debug_sr_mirror_base = {
@@ -168,33 +70,10 @@ te_debug_sr_mirror_base = {
 	}
 }
 
-# Put a programme in the top two other prestige powers — the rivals list only
-# counts countries that would actually tick, which is the same
-# sr_ai_should_participate test the monthly pulse uses.
-#
-# These flags are NOT backed by a journal entry, so
-# sr_cleanup_inactive_space_race_milestones wipes them on the next monthly tick.
-# Pause the game, run this, and open the panel. Scope: country (the player).
-te_debug_sr_seed_rivals = {
-	every_country = {
-		limit = {
-			NOT = { THIS = ROOT }
-			is_country_type = recognized
-			global_country_ranking <= 3
-		}
-		te_debug_sr_mirror_base = { MILESTONE = suborbital         }
-		te_debug_sr_mirror_base = { MILESTONE = orbital            }
-		te_debug_sr_mirror_base = { MILESTONE = moon_landing       }
-		te_debug_sr_mirror_base = { MILESTONE = probe              }
-		te_debug_sr_mirror_base = { MILESTONE = mars_landing       }
-		te_debug_sr_mirror_base = { MILESTONE = interstellar_probe }
-		te_debug_sr_mirror_base = { MILESTONE = solar_colonization }
-	}
-}
-
-# Solar colonization is absent from both lists on purpose: it has no "first"
-# reward and never writes a sr_global_first_ flag, so setting one would invent
-# state no gameplay path produces.
+# Solar colonization is absent from both lists (te_debug_space_race.1's options
+# h and i) on purpose: it has no "first" reward and never writes a
+# sr_global_first_ flag, so setting one would invent state no gameplay path
+# produces.
 # Hand "the first" for one milestone to nobody in particular: the global flag is
 # what the panel and the reward split read, and setting it is exactly what
 # another power finishing first would do. Only touches milestones we have not
@@ -210,16 +89,6 @@ te_debug_sr_claim_first_base = {
 	}
 }
 
-te_debug_sr_claim_firsts = {
-	te_debug_sr_claim_first_base = { MILESTONE = suborbital         }
-	te_debug_sr_claim_first_base = { MILESTONE = orbital            }
-	te_debug_sr_claim_first_base = { MILESTONE = moon_landing       }
-	te_debug_sr_claim_first_base = { MILESTONE = probe              }
-	te_debug_sr_claim_first_base = { MILESTONE = moon_base          }
-	te_debug_sr_claim_first_base = { MILESTONE = mars_landing       }
-	te_debug_sr_claim_first_base = { MILESTONE = interstellar_probe }
-}
-
 # Undo the two global-state options so a test can be repeated. Scope: country.
 te_debug_sr_release_first_base = {
 	if = {
@@ -228,26 +97,5 @@ te_debug_sr_release_first_base = {
 			NOT = { has_variable = sr_was_first_$MILESTONE$ }
 		}
 		remove_global_variable = sr_global_first_$MILESTONE$
-	}
-}
-
-te_debug_sr_reset_globals = {
-	te_debug_sr_release_first_base = { MILESTONE = suborbital         }
-	te_debug_sr_release_first_base = { MILESTONE = orbital            }
-	te_debug_sr_release_first_base = { MILESTONE = moon_landing       }
-	te_debug_sr_release_first_base = { MILESTONE = probe              }
-	te_debug_sr_release_first_base = { MILESTONE = moon_base          }
-	te_debug_sr_release_first_base = { MILESTONE = mars_landing       }
-	te_debug_sr_release_first_base = { MILESTONE = interstellar_probe }
-}
-
-# Remove our Space Program, so the Found a Space Program decision
-# (te_decision_found_space_program) can be tried in a save that already has
-# one. Every running milestone fails, as a real loss does (space_race_events.76).
-# Scope: country.
-te_debug_sr_remove_program = {
-	every_scope_state = {
-		limit = { has_building = building_space_program }
-		remove_building = building_space_program
 	}
 }

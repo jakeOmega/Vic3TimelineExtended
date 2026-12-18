@@ -53,3 +53,34 @@ Run with no game install. The pass renamed the Extraplanetary Base to the Extrap
 | **Panels fit: colony ships.** The Space Race tab: the overview's fleet rows, a fleet's page with its colony ships and dispatch controls, and the disband confirmation. The longest labels are «Запущено до появления колониальных кораблей» (Launched before colony ships), «будет задействован первым при нашем следующем пуске» and «Подтвердить расформирование». | Labels fit their boxes. | Shorten the label's `"ru"` in `i18n/russian/tm/te_journal_entries.json`, keeping its `"en"`. |
 | **Panels fit: Private Actors' organizations.** A movement organization's page: its Locals («Местное отделение»), standing orders («Постоянные распоряжения») and the Follow Orders button («Следовать распоряжениям»). | Labels fit their boxes. | Shorten the label's `"ru"` in `i18n/russian/tm/<file>.json`, keeping its `"en"`. |
 | **No "base" left for the mines.** The Space Race tab's mine tooltips and a world's page. | «шахта» for the building, «Место для шахт» for its room and «Класс шахт» for its Mine Grade concept. | Report the key; a line that says «база» where its English says "mine" needs a correction chunk. |
+
+## The fourteenth update pass (2026-12-08)
+
+Run with no game install, before the release. The pass translated about 640 Private Actors keys (privileges, liabilities, burdens, the ledger and its verbs), the Cultural Friction concept and readouts (17 keys), 14 space race keys and the Colonies People tooltip's colors.
+
+| Check | Expect | If it fails |
+|---|---|---|
+| **Cultural Friction.** The country modifier «Культурное трение» where a country has it (hover it in the country's modifier list), and the concept its tooltip links. | The concept's page opens from the link; no line shows `concept_` or `te_fric_`, and the sentences on radicals and loyalists name each group once. | Correct the display text in `i18n/russian/tm/te_concepts.json` (`te_fric_radical_mood_desc` and its neighbors), keeping its `"en"`. |
+| **Concept links read as words.** Private Actors tooltips that link a concept inside a longer line («Тайная сеть», «Монопольная хартия», «Золотая акция»). | The link's text is Russian, and a click opens the concept; no line shows `concept_` or an English display text. | Rewrite the `[Concept('id','text')]` display text in the key's `"ru"`; `merge` cannot see the display text, so it is checked here. |
+| **Ledger lines.** A firm's page in the Private Actors tab, once it has a ledger: the rows for a grant, a levy, a seizure and a payment. | Each row reads as a short sentence about the firm, with no English left in the row. | Report the key; correct the key's `"ru"` in its `i18n/russian/tm/` file. |
+| **Panels fit: privileges and burdens.** A firm's page: the privilege, liability and burden rows, and the Open Body and Secret Network labels on an organization's page. | Labels fit their boxes. | Shorten the label's `"ru"` in `i18n/russian/tm/<file>.json`, keeping its `"en"`. |
+| **Colonies People tooltip.** Hover the people figure on a colony in the Space Race tab. | The text ends with the three colors: «Зелёный», «Белый», «Жёлтый», the first and last in their colors, and says a «жилой модуль» adds room. | Correct `je_space_race_widget_settlers_people_tt` in `i18n/russian/tm/te_journal_entries.json`. |
+
+## The fifteenth update pass (2026-12-13)
+
+Run with no game install, before the release. The pass translated about 4,000 keys, most of them Private Actors and Regional Blocs, and rebuilt the regional blocs' names in Russian word order.
+
+| Check | Expect | If it fails |
+|---|---|---|
+| **Regional bloc names.** A country with several regional blocs (the United States after 1900, Germany after unification): the Private Actors tab's bloc pages, and the Regional Blocs map mode's hover on a member state, where the name stands in «». A bloc is named for a trait or a compass point, for a faith or a people, or for its seat. | The body first, then the genitive plurals: «Лига аграрных штатов», «Блок северных провинций». A faith or people name after a colon («Лига: Немецкая»), a seat after a space («Лига Бавария»). No doubled or missing space. | The order is `te_pa_ca_name_2` and the `te_jmap_tt_rb_nm*` lines; the pieces are `te_rb_nm_d_*`, `te_rb_nm_u_*` and `te_rb_nm_b_*` in `i18n/russian/tm/te_miscellaneous.json`, each with its leading space. If the seat form reads badly, give `te_rb_nm_d_seat_line` the colon form too. |
+| **State-power laws by name.** The Regional Commissioner directive's effects and the Bureaucracy Given Back line in a bloc's tooltip. | The three laws in «», exactly as in the laws panel («Федеративная система», «Делегированное управление», «Традиционный вассалитет»). | Report the key; the line prints them with `$law_*$` references. |
+
+## Labels that shipped English (2026-12-14)
+
+Run with no game install. The pass translated the 104 dashboard and panel labels made of one concept link with its own display text (`[Concept('concept_x','Funding')]`), which the translation script had skipped, and the possessive monument names, the anchored exchange rate and the decade labels, which it had also skipped.
+
+| Check | Expect | If it fails |
+|---|---|---|
+| **Labels fit.** The Banking dashboard's Monetary page (Обменный курс, Разрыв мировой ставки), the Nuclear and UN overview captions, the tax overview's Принятый законопроект, the Private Actors chips and rows (Сила, Сильнейшая, Самоокупается). | Each label fits its box, in Russian. | Shorten the label's `"ru"` in `i18n/russian/tm/<file>.json`, keeping its `"en"`. |
+| **Monument named for a ruler.** Name a Grand Monument after the ruler in its naming event. | «Великая мечеть: Мехмед»: the form, a colon and the first name, which can't be declined. | Report the key (`gm_name_ruler_row`, `gm_name_ruler_evt`, `gm_tr_name_ruler`, `monument_events.25.ruler`). |
+| **Anchored exchange rate and decades.** A country whose currency is anchored to another's: the Banking dashboard's exchange-rate row; and the Space Race timeline's era labels. | The index, then «— индекс страны» and the anchor's name; eras as «1930-е». | Report the key (`banking_dash_mon_fx_state_anchored`, `te_sp_tt_e_*`). |

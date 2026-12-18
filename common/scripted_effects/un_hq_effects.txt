@@ -159,62 +159,6 @@ un_hq_enforce_single_building = {
 	}
 }
 
-# Scope: none (global monthly pulse, UN founded). Re-seats the host when there
-# is none, when it no longer exists, or when it is no longer a member (saves
-# from before withdrawal handed the HQ on reliably), strips the host modifier
-# from anyone else, then enforces the single building.
-# Membership is read by the record (un_member_represented_by_record): this
-# pulse may run before a revolution's winner has had its journal entry
-# rebuilt, and the winner must not lose the headquarters in that month.
-un_hq_monthly_update = {
-	# First, a revolution's winner claims the headquarters its predecessor
-	# hosted (§0.9, un_hq_adopt_as_successor). un_repair_after_civil_war does
-	# this at the win, but only if the loser already reads as dead or gone
-	# there, which is untested; this is the monthly net, before anything below
-	# can hand the headquarters to someone else once the loser is deleted. Every holder of
-	# the headquarters mirror is asked, not a random one: the lingering loser
-	# holds it too. It is one filtered pass a month over countries that hold a
-	# variable only a host or its successor carries, and the adopt is a no-op
-	# for the living named host and for the dead loser.
-	every_country = {
-		limit = { has_variable = un_headquarters_modifier_on }
-		un_hq_adopt_as_successor = yes
-	}
-	if = {
-		limit = { NOT = { has_global_variable = un_hq_country } }
-		un_hq_assign_host = yes
-	}
-	else_if = {
-		limit = { NOT = { exists = global_var:un_hq_country } }
-		un_hq_assign_host = yes
-	}
-	else_if = {
-		limit = {
-			global_var:un_hq_country = {
-				NOT = { un_member_represented_by_record = yes }
-			}
-		}
-		un_hq_assign_host = yes
-	}
-	if = {
-		limit = {
-			has_global_variable = un_hq_country
-			exists = global_var:un_hq_country
-		}
-		every_country = {
-			limit = {
-				NOT = { un_hq_is_host = yes }
-				je:je_united_nations ?= { has_modifier = un_headquarters_modifier }
-			}
-			un_state_off = { MODIFIER = un_headquarters_modifier }
-		}
-	}
-	un_hq_enforce_single_building = yes
-
-	# Where the building stands, for the journal entry's status line.
-	un_hq_refresh_state = yes
-}
-
 # Record where the headquarters building stands in global_var:un_hq_state, or
 # clear it when none stands, for the journal entry's status line: the line
 # names the state when the headquarters exists and says nothing about one

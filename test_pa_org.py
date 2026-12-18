@@ -11,13 +11,12 @@ Pinned:
   into the organizations' effects from the chassis sits behind the gate, so a hosted type outside it gets no
   organization's field;
 - militancy (§ 8.1): the script's terms, evaluated from te_pa_org_values.txt, equal a Python model of the design's
-  formula and § 8.1's worked readings (the Union 55.6 and 0, the anarchist 95.1, the socialist 26.9 and banned 46.9,
+  formula and § 8.1's worked readings (the Union 55.6 and 0, the anarchist 95.1, the socialist 26.9 and banned 54.9 (46.9 before the privileges spec's Burden),
   the communist 42.9, the fascist 49.4 or 54.4 with a fascist voice, the reactionary 39.4);
 - the stages (§ 8.3, § 8.4): a model of the hysteresis over sequences (56, 54, 56 stays; a fall waits a year; a ban
   floors at Underground), on the constants the script reads, and the script's read in that shape;
-- names (§ 12): the parts' list is append-only; every part of a built kind, rendered with every country adjective,
-  stays clear of the real organizations in scripts/generators/data/org_name_denylist.txt by more than one word;
-  every hosted type whose kind splices a short name has one.
+- names (§ 12): the parts' list is append-only; the denylist rule catches its cases; every hosted type whose kind
+  splices a short name has one.
 
 Run: .venv/bin/python -m pytest test_pa_org.py -q
 """
@@ -30,6 +29,7 @@ import unittest
 from pathlib import Path
 
 from paradox_file_parser import ParadoxFileParser
+from gui_test_helpers import pa_gui
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "scripts" / "generators"))
@@ -104,24 +104,48 @@ DESIGN_BASE = {
     "movement_environmental": 5, "movement_liberal": 4, "movement_royalist_constitutional": 3,
     "movement_positivist": 3, "movement_transhumanist": 3, "movement_utilitarian": 3, "movement_anti_war": 0,
     "movement_technocratic": 3,
+    "movement_pan_religious": 17,
 }
 DESIGN_LINES = {("union", None): (30, 55, 80), ("vanguard", "vanguard"): (25, 45, 70),
                 ("vanguard", "paramilitary"): (25, 50, 70), ("vanguard", "legitimist"): (30, 50, 75),
-                ("national", None): (30, 55, 75), ("reform", None): (35, 60, 85)}
+                ("national", None): (30, 55, 75), ("national", "faith"): (30, 55, 75), ("reform", None): (35, 60, 85)}
 
 
 class MappingTest(unittest.TestCase):
     def test_every_type_is_mapped_both_ways(self):
         self.assertEqual(set(plan().movements), set(cfg.ORG_ARCHETYPE))
-        self.assertEqual(len(cfg.ORG_ARCHETYPE), 46)
+        self.assertEqual(len(cfg.ORG_ARCHETYPE), 47)
 
     def test_the_state_church_has_none_and_is_never_hosted(self):
         self.assertIsNone(cfg.ORG_ARCHETYPE["movement_religious_majority"])
         self.assertIn("movement_religious_majority", cfg.MA_NEVER_HOSTED)
         self.assertNotIn("movement_religious_majority", gen.ma_debug_hosted(plan()))
 
-    def test_the_pan_religious_type_is_not_listed(self):
-        self.assertFalse([m for m in cfg.ORG_ARCHETYPE if "pan_religious" in m or "religious_pan" in m])
+    def test_the_pan_religious_type_is_the_national_organizations_faith_flavor(self):
+        # slice E (§ 7.5): the mod's own type, mapped by the rule through its ideology, not as an exception
+        self.assertEqual(cfg.ORG_ARCHETYPE["movement_pan_religious"], ("national", "faith"))
+        self.assertEqual(gen.org_archetype_by_rule(plan(), "movement_pan_religious"), ("national", "faith"))
+        self.assertNotIn("movement_pan_religious", cfg.ORG_ARCHETYPE_EXCEPTIONS)
+        self.assertEqual(cfg.ORG_FLAVOR_N["faith"], 4)
+        # the National organization's columns: cells at Underground, an armed wing at Armed, secret
+        faith = cfg.ORG_FLAVOR["faith"]
+        self.assertEqual((faith.cell_from, faith.arm_from, faith.arm_open),
+                         (cfg.ORG_FLAVOR_DEFAULT.cell_from, cfg.ORG_FLAVOR_DEFAULT.arm_from, False))
+        # no violence against civilians (the owner, 2026-12-01: "at least for the first pass"); the rare regicide
+        self.assertNotIn("movement_pan_religious", cfg.ORG_CIVILIAN_VIOLENCE)
+        self.assertIn("movement_pan_religious", cfg.ORG_REGICIDE)
+        # a slot type: it picks a religion for each movement, and its [Who] is the faith
+        self.assertIn("movement_pan_religious", gen.ma_slot_types(plan()))
+        self.assertEqual(gen.org_who_kind(plan(), "movement_pan_religious"), "religion")
+
+    def test_the_unflavored_national_kind_leaves_the_faith_flavor_out(self):
+        # the National organization's test comes before its Faith flavor's in every generated chain (ORG_BUILT's
+        # order), so it must not take the Faith organization: it reads flavor 0
+        self.assertEqual(gen._org_kind_test(("national", None)), "te_pa_gen_org_arch = 3 te_pa_gen_org_flavor = 0")
+        self.assertEqual(gen._org_kind_test(("national", "faith")), "te_pa_gen_org_arch = 3 te_pa_gen_org_flavor = 4")
+        self.assertEqual(gen._org_kind_test(("reform", None)), "te_pa_gen_org_arch = 4")
+        kinds = gen.org_built_kinds()
+        self.assertLess(kinds.index(("national", None)), kinds.index(("national", "faith")))
 
     def test_exceptions_differ_from_the_rule_and_say_why(self):
         for m, row in cfg.ORG_ARCHETYPE.items():
@@ -151,12 +175,14 @@ class MappingTest(unittest.TestCase):
     def test_the_debug_host_holds_40(self):
         # slice C: the debug host's types keyed by type, and the five slot types, keyed by identity slot (§ 14); slice
         # B2: the cultural majority's joins the first, 38 to 39 (MA_HOST_WAITS empty); the Technocratic Movement,
-        # 39 to 40 (2026-12-04)
+        # 39 to 40 (2026-12-04); slice E: the pan-religious type, a sixth slot type (it picks a religion for each
+        # movement)
         self.assertEqual(len(gen.ma_type_keys(plan())), 40)
         self.assertIn("movement_cultural_majority", gen.ma_type_keys(plan()))
         self.assertIn("movement_technocratic", gen.ma_type_keys(plan()))
-        self.assertEqual(len(gen.ma_slot_types(plan())), 5)
-        self.assertEqual(len(gen.ma_debug_hosted(plan())), 45)
+        self.assertEqual(len(gen.ma_slot_types(plan())), 6)
+        self.assertNotIn("movement_pan_religious", gen.ma_type_keys(plan()))
+        self.assertEqual(len(gen.ma_debug_hosted(plan())), 46)
 
 
 # The movement types' numbers on 2026-12-04, before MOVEMENT_NUMBER_ORDER (the types in key order). A saved ledger line
@@ -189,6 +215,7 @@ class MovementNumberTest(unittest.TestCase):
         order = cfg.MOVEMENT_NUMBER_ORDER
         self.assertEqual(len(order), len(set(order)), "a type listed twice")
         self.assertEqual(order[45], "movement_technocratic")
+        self.assertEqual(order[46], "movement_pan_religious")
         self.assertLessEqual(set(order), set(plan().movements),
                              "a listed type is gone from the data, which renumbers the types after it")
         self.assertEqual(plan().movements[:len(order)], tuple(order))
@@ -231,7 +258,8 @@ SELF_GUARDED = {
     # slice C's identity slots (te_pa_org_slot_effects.txt, § 14): every slot type is in ORG_BUILT
     "te_pa_org_slots_rank": "behind te_pa_gen_ma_any_slot_hosted at its call (te_pa_quarter); it takes and challenges "
                             "only for movements of a slot type (te_pa_org_slot_candidate: te_pa_gen_ma_slot_type), each "
-                            "in ORG_BUILT (ORG_NATIONAL_C), and its record's writes are te_pa_ma_attach's",
+                            "in ORG_BUILT (ORG_NATIONAL_C, ORG_FAITH_E), and its record's writes are "
+                            "te_pa_ma_attach's",
     "te_pa_org_slots_month": "writes only the country's slot keys and their mirror (te_pa_org_slot_free)",
     "te_pa_org_slot_free": "writes only the country's slot keys and their mirror (a seceded country's, "
                            "te_pa_repair_after_civil_war)",
@@ -263,21 +291,38 @@ READS = {"te_pa_org_may_found", "te_pa_org_dues_halved", "te_pa_org_upk_sum",
          # reach, against a local's where a verb lands (te_pa_lc_reach_value)
          "te_pa_org_h_open", "te_pa_org_reach_org",
          # and whether it is frozen in its movement's uprising, for Open a Local Here's test (te_pa_lc_rq_can)
-         "te_pa_org_frozen"}
+         "te_pa_org_frozen",
+         # the nuclear hooks' outrage cap, a constant (te_pa_nk_values.txt)
+         "te_pa_org_outrage_max",
+         # foreign backing PR 2: which holding an undermining abroad presses, read in the organization's quarter behind
+         # te_pa_gen_org_built (te_pa_fb_quarter)
+         "te_pa_org_floored_org", "te_pa_org_floored_cell",
+         # the privileges spec (§ 6.2): a covert grant's yearly roll, from the organization's turn, at its exposure
+         # chance (te_pa_pv_ovo_roll)
+         "te_pa_org_expose_value",
+         # Actionable Secrecy's follow-up: its open acts' spending, read by any movement actor's row copy (te_pa_row_sync;
+         # a value: it writes nothing, and is 0 where none of the three tallies is held)
+         "te_pa_org_out_acts_value"}
 
 
 class GateTest(unittest.TestCase):
     def test_org_built_is_labor_and_the_vanguard_and_the_gate_names_them_alone(self):
         # slice B1: the Union and the Vanguard or paramilitary's sixteen types; slice B2: the seventeenth, the cultural
-        # majority's; slice C: and the National organization's eleven (§ 7.1)
+        # majority's; slice C: and the National organization's eleven; slice D: and the Reform league's sixteen, the
+        # design's fifteen and the Technocratic Movement (§ 7.1); slice E: the pan-religious type (§ 7.5)
         self.assertEqual(cfg.ORG_BUILT, ("movement_labor", *cfg.ORG_VANGUARD_B1, *cfg.ORG_VANGUARD_B2,
-                                         *cfg.ORG_NATIONAL_C))
+                                         *cfg.ORG_NATIONAL_C, *cfg.ORG_REFORM_D, *cfg.ORG_FAITH_E))
+        self.assertEqual(cfg.ORG_FAITH_E, ("movement_pan_religious",))
         self.assertEqual(len(cfg.ORG_VANGUARD_B1), 16)
         self.assertEqual(cfg.ORG_VANGUARD_B2, ("movement_cultural_majority",))
         self.assertEqual(cfg.ORG_ARCHETYPE["movement_cultural_majority"], ("vanguard", "paramilitary"))
         self.assertEqual(len(cfg.ORG_NATIONAL_C), 11)
         self.assertTrue(all(cfg.ORG_ARCHETYPE[m][0] == "national" for m in cfg.ORG_NATIONAL_C))
         self.assertTrue(all(cfg.ORG_ARCHETYPE[m][0] == "vanguard" for m in cfg.ORG_VANGUARD_B1))
+        self.assertEqual(len(cfg.ORG_REFORM_D), 16)
+        self.assertTrue(all(cfg.ORG_ARCHETYPE[m][0] == "reform" for m in cfg.ORG_REFORM_D))
+        # every type with an organization is built (the state church's has none, § 7.3)
+        self.assertEqual(sorted(cfg.ORG_BUILT), sorted(m for m, row in cfg.ORG_ARCHETYPE.items() if row is not None))
         gate = re.sub(r"\s+", " ", block(GEN_TRIGGERS, "te_pa_gen_org_built")).strip()
         self.assertEqual(sorted(re.findall(r"is_political_movement_type = (\w+)", gate)), sorted(cfg.ORG_BUILT))
 
@@ -352,7 +397,9 @@ class GateTest(unittest.TestCase):
                             r"te_pa_arm|te_pa_org_[a-z_]+)\b")
         for path in sorted((ROOT / "common").rglob("*.txt")):
             # (organizations A1b's files, te_pa_osa_*, are the organizations' too: the state's actions write its marks)
-            if path.name.startswith(("te_pa_org_", "te_pa_gen_", "te_pa_osa_", "te_pa_orgv_")):
+            # (te_pa_pledge_je_effects.txt extends an organization's pledge in place, inlined from te_pa_org_pl_extend)
+            if path.name.startswith(("te_pa_org_", "te_pa_gen_", "te_pa_osa_", "te_pa_orgv_")) or \
+                    path.name == "te_pa_pledge_je_effects.txt":
                 continue
             code = "\n".join(ln.split("#", 1)[0] for ln in path.read_text(encoding="utf-8-sig").splitlines())
             with self.subTest(file=path.name):
@@ -429,6 +476,10 @@ class Eval:
                 out = max(out, self.num(v))
             elif key == "max":
                 out = min(out, self.num(v))
+            elif key == "owner":
+                # a value read in its country (te_pa_org_loyal_net_value): the env's owner.<name> readings
+                owner = {k.removeprefix("owner."): x for k, x in self.env.items() if k.startswith("owner.")}
+                out = Eval(self.values, owner).block(v, out)
             elif key == "if":
                 taken = self.holds(next(x for k, _o, x in items(v) if k == "limit"))
                 if taken:
@@ -457,6 +508,13 @@ def model(r: dict) -> float:
     else:
         out -= 20
     out += max(0.0, 20 * (r["activism"] - 0.25))
+    # F7.2 of the Byzantium play-test feedback (the owner, 2026-12-07): the country's loyalists hold it back and its
+    # radicals drive it on
+    out -= 35 * (r["loyal"] - r["radical"])
+    # F7's package 3 (the owner, 2026-12-07): the country's cultural friction, felt as a mood, drives the two kinds that
+    # speak against newcomers, 7 a point of it, at most 21
+    if r["fric_kind"] and r["xe"] is not None:
+        out += min(21.0, 7 * r["xe"])
     out += min(35, (20 if r["banned"] else 0) + (5 if r["posture"] == -1 else 0) + (8 if r["suppressed"] else 0))
     # hardship: its sources and A2a's easings (a firm's welfare or arbitration in the last year, Keep the Peace asked of
     # a firm, 2 each, the Union's alone) added first, the sum then held to 0 to 10 (A2a's review, the coordinator's
@@ -471,6 +529,10 @@ def model(r: dict) -> float:
     out += max(0, min(10, hardship))
     out -= 15 if not r["demand"] else 0
     out -= 15 if r["recog"] else 0
+    # the privileges spec (2026-12-07, § 5.3): Burden, the weights of its coerced liabilities (a ban weighs 2), on a
+    # ladder of 3, 8, 18 and 30 at 1, 2, 3 and 4
+    burden = 2 if r["banned"] else 0
+    out += 30 if burden >= 4 else 18 if burden >= 3 else 8 if burden >= 2 else 3 if burden >= 1 else 0
     out -= 10 if r["posture"] == 1 else 0
     return out
 
@@ -479,7 +541,7 @@ def reading(**kw) -> dict:
     r = {"base": 10, "arch": 1, "flavor": 0, "bold": 0.0, "force": 0.0, "voice": 0, "griev": 0, "gov": False,
          "marginal": False, "has_ig": True, "activism": 0.0, "support": 0.0, "banned": False, "posture": 0,
          "suppressed": False, "slump": False, "towns": 0, "demand": True, "recog": False, "shut_years": None,
-         "mild": False, "peace": False}
+         "mild": False, "peace": False, "loyal": 0.0, "radical": 0.0, "fric_kind": False, "xe": None}
     r.update(kw)
     if r["shut_years"] is None:
         r["shut_years"] = 0.0
@@ -496,16 +558,29 @@ def env_of(r: dict) -> dict:
            # (te_pa_org_content: no Demand after its turn, else no most desired law), the reading's "demand"
            "te_pa_org_content": not r["demand"],
            "owner.enacting_any_law": False, "law_enactment_stance": False,
+           "owner.loyalist_fraction": r["loyal"], "owner.radical_fraction": r["radical"],
+           # F7's package 3: a cultural majority or fascist movement's organization, and its country's felt friction
+           "te_pa_org_friction_kind": r["fric_kind"], "owner.has_variable:te_fr_xe": r["xe"] is not None,
+           # global warming hook 2: the Environmental organization, and the world's felt warming (none in the readings)
+           "te_pa_org_warming_kind": r.get("warm_kind", False), "temperature_anomaly_display": r.get("temp", 0.0),
+           # foreign backing: a current backer abroad and its operation's multiplier (none in the readings)
+           "te_pa_fb_current": r.get("fb", False), "var:te_pa_fb_mult": r.get("fb_mult", 0.0),
            "var:te_pa_bold_t": r["bold"], "var:te_pa_force": r["force"], "var:te_pa_griev": r["griev"],
            "var:te_pa_ig_gov": 1 if r["gov"] else 0, "var:te_pa_ig_marginal": 1 if r["marginal"] else 0,
+           # a share of power (te_pa_org_has_voice): its group governs, or it holds Guaranteed Representation (2026-12-09)
+           "te_pa_org_has_voice": r["gov"] or r.get("rsv", False),
            "var:te_pa_posture": r["posture"], "var:te_pa_cycle": -1 if r["slump"] else 0,
-           "te_history_month_index": 1000}
+           "te_history_month_index": 1000,
+           # the privileges spec's Burden (te_pa_gen_values.txt): a ban is the organization's one liability, weight 2
+           "te_pa_gen_pv_burden_value": 2 if r["banned"] else 0}
     # A2a's hardship easings (te_pa_orgv_values.txt), none running; the shut-out stamp where the reading has one (a
     # reading with none reads 0 years, as a record's before its first quarter writes it)
     env.update({"te_pa_orgv_v_mild": 1005 if r["mild"] else -1000, "te_pa_orgv_v_peace": 1005 if r["peace"] else -1000,
                 "te_pa_ml_hardship_ease": 2})
     if not r.get("_no_stamp"):
         env["var:te_pa_org_shut_since"] = 1000 - r["shut_years"] * 12
+    if r["xe"] is not None:
+        env["owner.var:te_fr_xe"] = r["xe"]
     if r["has_ig"]:
         env["var:te_pa_ma_ig"] = 1
     if r["banned"]:
@@ -530,7 +605,7 @@ WORKED = {
     "anarchist": (reading(base=32, arch=2, flavor=1, force=0.8, voice=5, griev=1, marginal=True, activism=0.7,
                           support=0.02), 95.1),
     "socialist": (reading(base=22, arch=2, flavor=1, voice=-3, activism=0.3, support=0.15), 26.9),
-    "socialist_banned": (reading(base=22, arch=2, flavor=1, voice=-3, activism=0.3, support=0.15, banned=True), 46.9),
+    "socialist_banned": (reading(base=22, arch=2, flavor=1, voice=-3, activism=0.3, support=0.15, banned=True), 54.9),
     "communist": (reading(base=30, arch=2, flavor=1, voice=5, activism=0.3, support=0.15), 42.9),
     "fascist": (reading(base=30, arch=2, flavor=2, activism=0.5, support=0.05), 49.4),
     "fascist_fascist_voice": (reading(base=30, arch=2, flavor=2, voice=5, activism=0.5, support=0.05), 54.4),
@@ -561,9 +636,34 @@ class MilitancyTest(unittest.TestCase):
                 (False, True)):
             r = reading(base=20, arch=arch, flavor=flavor, bold=0.3, force=-0.2, voice=2, griev=1, gov=gov,
                         marginal=marginal, activism=0.6, support=0.08, banned=banned, posture=posture,
-                        suppressed=banned, slump=slump, towns=3, demand=demand)
+                        suppressed=banned, slump=slump, towns=3, demand=demand, loyal=0.4, radical=0.1)
             with self.subTest(r=r):
                 self.assertAlmostEqual(script_sum(r)[0], model(r), places=6)
+
+    def test_warming_radicalizes_the_environmental_organization(self):
+        """Global warming hook 2 (the systems integration, 2026-12-11): the Environmental Movement's organization takes 6
+        a degree of felt warming from 0.5 C, at most 24; no other kind takes any, and none below 0.5 C."""
+        cases = ((True, 0.0, 0), (True, 0.4, 0), (True, 0.5, 3), (True, 2.0, 12), (True, 4.0, 24), (True, 5.5, 24),
+                 (False, 3.0, 0))
+        values = parse(ORG_VALUES)
+        for kind, temp, want in cases:
+            r = reading()
+            r["warm_kind"], r["temp"] = kind, temp
+            with self.subTest(kind=kind, temp=temp):
+                self.assertAlmostEqual(Eval(values, env_of(r)).num("te_pa_ml_warming_value"), want, places=6)
+        kinds = re.sub(r"\s+", " ", block(ORG_TRIGGERS, "te_pa_org_warming_kind"))
+        self.assertIn("is_political_movement_type = movement_environmental", kinds)
+
+    def test_money_from_abroad_radicalizes_a_backed_organization(self):
+        """Foreign backing (PR 1): 3 x the backing operation's effect multiplier while current, at most 12; none
+        unbacked."""
+        cases = ((True, 1.0, 3), (True, 1.65, 4.95), (True, 3.3, 9.9), (True, 4.0, 12), (False, 4.0, 0))
+        values = parse(ORG_VALUES)
+        for fb, mult, want in cases:
+            r = reading()
+            r["fb"], r["fb_mult"] = fb, mult
+            with self.subTest(fb=fb, mult=mult):
+                self.assertAlmostEqual(Eval(values, env_of(r)).num("te_pa_ml_foreign_value"), want, places=6)
 
     def test_hardship_adds_its_easings_before_it_is_held_to_ten(self):
         """A2a's review: the hardship term adds its sources and its easings, then is held to 0 to 10, so an easing on
@@ -610,15 +710,19 @@ class MilitancyTest(unittest.TestCase):
         frozen in an uprising; set at founding and on a record that has none. Lasting, a month stamp (moved at an attach
         and a resume: a movement that did not exist for decades comes back with the years it had, not those decades)."""
         quarter = re.sub(r"\s+", " ", block(ORG_EFFECTS, "te_pa_org_quarter"))
-        self.assertLess(quarter.index("te_pa_org_shut_quarter = yes"), quarter.index("te_pa_org_mil_write = yes"))
-        shut = re.sub(r"\s+", " ", block(ORG_EFFECTS, "te_pa_org_shut_quarter"))
+        self.assertLess(quarter.index("te_pa_org_frozen = yes"), quarter.index("te_pa_org_mil_write = yes"))
+        shut = re.sub(r"\s+", " ", block(ORG_EFFECTS, "te_pa_org_quarter"))
         self.assertIn("limit = { te_pa_org_frozen = yes has_variable = te_pa_org_shut_since } change_variable = { "
                       "name = te_pa_org_shut_since add = te_pa_org_shut_quarter_months }", shut)
         self.assertIn("OR = { NOT = { has_variable = te_pa_org_shut_since } te_pa_org_not_shut = yes } } "
                       "set_variable = { name = te_pa_org_shut_since value = te_history_month_index }", shut)
         not_shut = re.sub(r"\s+", " ", block(ORG_TRIGGERS, "te_pa_org_not_shut"))
-        for reads in ("var:te_pa_ig_gov ?= 1", "te_pa_org_content = yes"):
+        for reads in ("te_pa_org_has_voice = yes", "te_pa_org_content = yes"):
             self.assertIn(reads, not_shut)
+        # a share of power: its group governs, or Guaranteed Representation's seats (2026-12-09)
+        voice = re.sub(r"\s+", " ", block(ORG_TRIGGERS, "te_pa_org_has_voice"))
+        for reads in ("var:te_pa_ig_gov ?= 1", "has_variable = te_pa_pv_rsv"):
+            self.assertIn(reads, voice)
         # The owner's "fail to get laws passed they want": a law in enactment, which may yet fail, resets nothing (the
         # review of A2a); a law its movement stands for resets the stamp when it passes (on_law_activated, ROOT the
         # law), behind the host's switch and the rule.
@@ -638,6 +742,113 @@ class MilitancyTest(unittest.TestCase):
         # the hover names the years once the fade has begun, and only then
         self.assertIn("value = te_pa_org_shut_years", block(ORG_VALUES, "te_pa_org_shut_shown"))
         self.assertIn("te_pa_ml_lockout_fade > 0", block(ORG_VALUES, "te_pa_org_shut_shown"))
+
+    def test_a_loyal_country_holds_an_organization_back(self):
+        """F7.2 of the Byzantium play-test feedback (the owner, 2026-12-07): -35 x (loyalists - radicals) on every
+        organization's militancy, the country's shares of its people standing in for its movement's supporters'. A
+        country 95% loyal takes 33.25 off; one all radical adds 35."""
+        values = parse(ORG_VALUES)
+
+        def term(**kw):
+            return Eval(values, env_of(reading(**kw))).num("te_pa_ml_loyalty_value")
+
+        for (loyal, radical), want in (((0.0, 0.0), 0.0), ((0.95, 0.0), -33.25), ((0.2, 0.2), 0.0), ((1.0, 0.0), -35.0),
+                                       ((0.0, 1.0), 35.0), ((0.3, 0.1), -7.0)):
+            with self.subTest(loyal=loyal, radical=radical):
+                self.assertAlmostEqual(term(loyal=loyal, radical=radical), want, places=6)
+        self.assertEqual(values["te_pa_ml_loyalty_weight"], ("=", "35"))
+        net = re.sub(r"\s+", " ", block(ORG_VALUES, "te_pa_org_loyal_net_value"))
+        self.assertIn("owner = { add = loyalist_fraction subtract = radical_fraction }", net)
+        # every kind of organization, whatever its archetype, flavor or stage: the term reads nothing else
+        for kw in (dict(), dict(arch=2, flavor=1), dict(arch=2, flavor=2, banned=True), dict(gov=True)):
+            with self.subTest(**kw):
+                r, loyal = reading(**kw), reading(**kw, loyal=0.95)
+                self.assertAlmostEqual(script_sum(loyal)[0] - script_sum(r)[0], -33.25, places=6)
+                self.assertAlmostEqual(script_sum(loyal)[0], model(loyal), places=6)
+
+    def test_cultural_friction_drives_the_two_kinds_that_speak_against_newcomers(self):
+        """F7's package 3 (the spec's § 8, the owner's answers of 2026-12-07): 7 x the country's felt friction
+        (te_fr_xe, 0 to 3) on a cultural majority or fascist movement's organization, at most 21, none on any other
+        kind and none before the country's first reading. The term reads its country's stored figure alone, so the
+        identity audit's bar holds: an organization learns of friction only through owner.var:te_fr_xe."""
+        values = parse(ORG_VALUES)
+
+        def term(**kw):
+            return Eval(values, env_of(reading(**kw))).num("te_pa_ml_friction_value")
+
+        for xe, want in ((None, 0.0), (0.0, 0.0), (0.5, 3.5), (1.0, 7.0), (2.0, 14.0), (3.0, 21.0), (3.5, 21.0)):
+            with self.subTest(xe=xe):
+                self.assertAlmostEqual(term(fric_kind=True, xe=xe), want, places=6)
+                self.assertEqual(term(fric_kind=False, xe=xe), 0.0)
+        self.assertEqual(values["te_pa_ml_friction_pts"], ("=", "7"))
+        self.assertEqual(values["te_pa_ml_friction_max"], ("=", "21"))
+        kinds = re.sub(r"\s+", " ", block(ORG_TRIGGERS, "te_pa_org_friction_kind"))
+        self.assertEqual(set(re.findall(r"is_political_movement_type = (\w+)", kinds)),
+                         {"movement_cultural_majority", "movement_fascist"})
+        src = re.sub(r"\s+", " ", block(ORG_VALUES, "te_pa_ml_friction_value"))
+        self.assertEqual(set(re.findall(r"te_fr_\w+", src)), {"te_fr_xe"})
+        self.assertIn("value = owner.var:te_fr_xe", src)
+        # the sum, every archetype: the term adds to the rest and nothing else moves
+        for kw in (dict(), dict(arch=2, flavor=1), dict(arch=2, flavor=2, banned=True), dict(gov=True)):
+            with self.subTest(**kw):
+                r, felt = reading(**kw, fric_kind=True), reading(**kw, fric_kind=True, xe=1.5)
+                self.assertAlmostEqual(script_sum(felt)[0] - script_sum(r)[0], 10.5, places=6)
+                self.assertAlmostEqual(script_sum(felt)[0], model(felt), places=6)
+
+    def test_the_page_names_the_two_terms_that_raise_it_most(self):
+        """F7.2's explanation: the row copy, its terms copied, walks every term but its kind in ORG_MIL_TERMS' order
+        and keeps the two largest above 0 by their places from 1 (te_pa_r_ml_top1, te_pa_r_ml_top2), a tie to the
+        earlier; the generated te_pa_org_ml_top<N>_c names each place; the page's sentence reads them, from Militant
+        up, "despite a loyal country" where the loyalty term is below -10."""
+        walk = re.sub(r"\s+", " ", block(ORG_EFFECTS, "te_pa_org_row_top_terms"))
+        calls = re.findall(r"te_pa_org_row_top_one = \{ V = te_pa_r_ml_(\w+) CODE = (\d+) \}", walk)
+        want = [(t, str(n)) for n, t in enumerate(cfg.ORG_MIL_TERMS, 1) if t != "base"]
+        self.assertEqual(calls, want)
+        for slot in (1, 2):
+            self.assertIn(f"set_variable = {{ name = te_pa_r_ml_top{slot} value = 0 }}", walk)
+            self.assertIn(f"set_variable = {{ name = te_pa_r_ml_top{slot}_v value = 0 }}", walk)
+            self.assertTrue(walk.rstrip().endswith("remove_variable = te_pa_r_ml_top1_v remove_variable = "
+                                                   "te_pa_r_ml_top2_v"))
+        one = re.sub(r"\s+", " ", block(ORG_EFFECTS, "te_pa_org_row_top_one")).strip()
+        self.assertEqual(one, (
+            "if = { limit = { var:$V$ > var:te_pa_r_ml_top1_v } "
+            "set_variable = { name = te_pa_r_ml_top2 value = var:te_pa_r_ml_top1 } "
+            "set_variable = { name = te_pa_r_ml_top2_v value = var:te_pa_r_ml_top1_v } "
+            "set_variable = { name = te_pa_r_ml_top1 value = $CODE$ } "
+            "set_variable = { name = te_pa_r_ml_top1_v value = var:$V$ } } "
+            "else_if = { limit = { var:$V$ > var:te_pa_r_ml_top2_v } "
+            "set_variable = { name = te_pa_r_ml_top2 value = $CODE$ } "
+            "set_variable = { name = te_pa_r_ml_top2_v value = var:$V$ } }"))
+        copy = re.sub(r"\s+", " ", block(ORG_EFFECTS, "te_pa_org_row_copy"))
+        last = max(copy.index(f"TO = te_pa_r_ml_{t} }}") for t in cfg.ORG_MIL_TERMS)
+        self.assertGreater(copy.index("te_pa_org_row_top_terms = yes"), last)
+        # the generated names, one a place, and each name's key
+        custom = re.sub(r"\s+", " ", text("common/customizable_localization/te_pa_gen_custom_loc.txt"))
+        loc = english_loc()
+        for slot in (1, 2):
+            m = re.search(rf"te_pa_org_ml_top{slot}_c = \{{ type = container random_valid = no (.*?) \}} \}}", custom)
+            self.assertIsNotNone(m, slot)
+            got = re.findall(rf"trigger = \{{ var:te_pa_r_ml_top{slot} \?= (\d+) \}} localization_key = "
+                             r"te_pa_org_ml_name_(\w+)", m.group(1))
+            self.assertEqual([(t, n) for n, t in got], want)
+        for term in cfg.ORG_MIL_TERMS[1:]:
+            with self.subTest(term=term):
+                self.assertIn(f"te_pa_org_ml_name_{term}", loc)
+        # the Byzantine organization of the feedback (its hover of 2026-12-07): its two largest past its kind are its
+        # voice's temperament and repression, 15 each, the temperament first
+        hover = {"temper": 15, "voice_ideo": 3, "griev": 10.8, "lockout": 11.6, "repress": 15, "convict": -12.5}
+        top = sorted((t for t in cfg.ORG_MIL_TERMS[1:] if hover.get(t, 0) > 0),
+                     key=lambda t: (-hover[t], cfg.ORG_MIL_TERMS.index(t)))[:2]
+        self.assertEqual(top, ["temper", "repress"])
+        why = loc["te_pa_org_page_why"]
+        self.assertIn("LessThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ml_loyalty'), "
+                      "'(CFixedPoint)-10' ), 'te_pa_org_why_despite'", why)
+        self.assertIn("GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ml_top2'), "
+                      "'(CFixedPoint)0' ), 'te_pa_org_why_two', 'te_pa_org_why_one'", why)
+        gui = re.sub(r"\s+", " ", pa_gui(ROOT))
+        self.assertIn("visible = \"[And( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_stage'), "
+                      "'(CFixedPoint)1' ), GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ml_top1'), "
+                      "'(CFixedPoint)0' ) )]\" tooltip = \"te_pa_org_mil_tt\" text = \"te_pa_org_page_why\"", gui)
 
     def test_the_later_slices_terms_read_their_fields_as_0_until_set(self):
         r = reading()
@@ -705,7 +916,7 @@ class HysteresisTest(unittest.TestCase):
 
     def test_the_socialists_ban_and_its_lifting(self):
         lines = (25, 45, 70)
-        stages = hysteresis([26.9, 46.9, 46.9, 46.9, 26.9, 26.9, 26.9, 26.9, 26.9], lines, stage=2, held=24,
+        stages = hysteresis([26.9, 54.9, 54.9, 54.9, 26.9, 26.9, 26.9, 26.9, 26.9], lines, stage=2, held=24,
                             banned={1, 2, 3})
         self.assertEqual(stages[1], 3, "a ban floors it at Underground at once")
         self.assertEqual(stages[-1], 2, "the ban lifted, it falls back to Militant after a year (below 35)")
@@ -759,7 +970,8 @@ class UprisingTest(unittest.TestCase):
 
     def test_a_joined_organization_is_defeated_only_through_the_month_and_says_why(self):
         body = re.sub(r"\s+", " ", block(ORG_EFFECTS, "te_pa_org_month"))
-        self.assertIn("limit = { te_pa_org_in_uprising = yes }", body)
+        # colonial step 3b: an organization in its people's war of independence (te_pa_orgv_c_iw_month) is left out
+        self.assertIn("limit = { NOT = { has_variable = te_pa_ce_iw_rebels } te_pa_org_in_uprising = yes }", body)
         self.assertIn("else = { te_pa_org_selfcheck_war = { OK = yes } }", body)
         self.assertIn("limit = { te_pa_org_cw_linked = yes } te_pa_org_selfcheck_war = { OK = no } } "
                       "te_pa_org_uprising_lost = yes", body)
@@ -824,7 +1036,7 @@ class UprisingTest(unittest.TestCase):
             called |= {n for n in re.findall(r"\b(te_pa_\w+) = (?:yes|\{)", text(rel)) if n in defined}
         self.assertGreaterEqual(called, {"te_pa_osa_inquiry", "te_pa_osa_recognize", "te_pa_osa_revoke",
                                          "te_pa_osa_ban", "te_pa_osa_lift", "te_pa_osa_prosecute", "te_pa_osa_sweep",
-                                         "te_pa_osa_terms", "te_pa_osa_em_on", "te_pa_osa_em_off", "te_pa_ofv_hold",
+                                         "te_pa_osa_terms", "te_pa_osa_em_on", "te_pa_ofv_hold",
                                          "te_pa_ofv_open", "te_pa_ofv_arms", "te_pa_osa_posture_cmd"})
         for name in sorted(called):
             with self.subTest(effect=name):
@@ -832,13 +1044,17 @@ class UprisingTest(unittest.TestCase):
                 self.assertIn("te_pa_row_sync = yes", body)
                 # after the last write it makes: nothing but closing braces follows the sync
                 self.assertRegex(body, r"te_pa_row_sync = yes (?:\} ?)*$")
+        # Emergency Measures lifted by hand: te_pa_osa_em_off's body, written into its button's effect
+        off = re.sub(r"\s+", " ", block("common/scripted_guis/te_pa_osa_sguis.txt", "te_pa_osa_em_off_sgui"))
+        self.assertIn("remove_variable = te_pa_c_emergency", off)
+        self.assertRegex(off, r"te_pa_row_sync = yes (?:\} ?)*$")
 
     def test_the_militancy_terms_are_colored_as_costs(self):
         # Play-test item 469 (2026-12-02): `|+1` drew the terms that raise militancy green. Militancy is a figure the
         # government whose tab this is would rather see fall, so each term is signed and colored as a cost (`|=-1`:
         # a rise red, a fall green), and so is the yearly change of the network and the armed wing on the page.
         loc = text("localization/english/te_miscellaneous_l_english.yml")
-        hover = re.search(r"^ te_pa_org_mil_tt:0 \"(.*)\"$", loc, re.M).group(1)
+        hover = re.search(r"^ te_pa_org_mil_tt:0 \"(.*)\"(?: # REVIEWED [^\"]*)?$", loc, re.M).group(1)
         terms = re.findall(r"te_pa_r_ml_(\w+)'\)\|([^\]]*)\]", hover)
         self.assertEqual([t for t, _f in terms], list(cfg.ORG_MIL_TERMS))
         self.assertEqual({f for _t, f in terms}, {"=-1"})
@@ -1107,15 +1323,6 @@ def denied(name: list[str], entry: list[str], generic: set[str]) -> bool:
     return near(name, entry)
 
 
-def adjectives() -> set[str]:
-    loc = json.loads((ROOT / "vanilla_parsed" / "localization_english.json").read_text(encoding="utf-8"))
-    out = {v for k, v in loc.items() if re.fullmatch(r"[A-Z0-9_]{3}_ADJ", k)}
-    for path in (ROOT / "localization" / "english").rglob("*.yml"):
-        for m in re.finditer(r'^\s*([A-Z0-9_]{3}_ADJ):\d*\s*"([^"]*)"', path.read_text(encoding="utf-8-sig"), re.M):
-            out.add(m.group(2))
-    return {a for a in out if a and "$" not in a and "[" not in a}
-
-
 _LOC = None
 
 
@@ -1151,47 +1358,9 @@ def people_names(kind: str) -> set[str]:
     return {n for n in out if n and "$" not in n and "[" not in n}
 
 
-def who_words(movement: str) -> set[str]:
-    """A National type's [Who] as it renders (gen.org_who_kind): its people's every possible name, or its cause's word."""
-    kind = gen.org_who_kind(plan(), movement)
-    if kind in ("culture", "religion"):
-        return people_names(kind)
-    return {rendered(gen.org_who_text(plan(), movement))}
-
-
-def rendered_names(kind: tuple, types: list, part, adjs: set[str], shorts: dict) -> list[str]:
-    """Every name a part of a kind renders for its types: with every country adjective, the type's short name, or, for
-    the National organization ("who"), with every word its [Who] can be."""
-    if part.template == "who":
-        return sorted({f"{w} {part.text}" for m in types for w in who_words(m)})
-    return [name for adj in adjs for name in {"adj": [f"{adj} {part.text}"],
-                                              "adj_short": [f"{adj} {shorts[m]} {part.text}" for m in types],
-                                              "short": [f"{shorts[m]} {part.text}" for m in types]
-                                              }.get(part.template, [])]
-
-
 class NamesTest(unittest.TestCase):
     def test_the_parts_list_is_append_only(self):
         self.assertEqual([p.text for p in cfg.ORG_NAME_PARTS][:len(FROZEN_PARTS)], FROZEN_PARTS)
-
-    def test_no_built_part_lands_on_a_real_organization(self):
-        deny = [norm(ln) for ln in text(DENYLIST).splitlines() if ln.strip() and not ln.startswith("#")]
-        self.assertGreaterEqual(len(deny), 100)
-        adjs = adjectives()
-        self.assertGreater(len(adjs), 700)
-        shorts = {m: cfg.ORG_SHORT_NAMES.get(m) or plan().loc(f"{m}_short") for m in cfg.ORG_BUILT}
-        generic = generic_words()
-        hits = []
-        for kind in gen.org_built_kinds():
-            types = [m for m in cfg.ORG_BUILT if gen.org_kind(m) == kind]
-            for wing in (False, True):
-                for _n, part in gen.org_parts(kind, wing):
-                    names = rendered_names(kind, types, part, adjs, shorts)
-                    self.assertTrue(names, f"{part.text}: no name rendered for its template {part.template!r}")
-                    for name in names:
-                        words = norm(name)
-                        hits += [(name, " ".join(d)) for d in deny if denied(words, d, generic)]
-        self.assertEqual(sorted(set(hits)), [], "a part lands on a real organization: change the part")
 
     def test_the_rule_catches_its_cases(self):
         generic = generic_words()

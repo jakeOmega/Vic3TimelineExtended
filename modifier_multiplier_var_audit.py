@@ -66,7 +66,9 @@ progress modifier read a constant "+100%" from the first month while the real
 counter, on the state, was a few percent (2026-10-01). Keep the number on the
 state and read it as `root.var:X` from a state pulse.
 
-A building scope is an `every_` / `random_` / `ordered_scope_building` iterator
+A building scope is an iterator whose block runs in a building
+(`*_scope_building`, `*_scope_regional_hqs`: every name
+`docs/engine/iterator_targets_summary.txt` targets at `building`, #2271)
 or a `b:<building>` link. Control flow between it and the `add_modifier` (`if`,
 `random_list`, `hidden_effect`, …) is transparent; any other block (`owner`,
 `state`, `scope:x`, …) is taken as leaving the building, and the read is not
@@ -81,7 +83,7 @@ from bisect import bisect_right
 from dataclasses import dataclass, field
 
 from audit_common import AuditResult as _AuditResult
-from audit_common import cli_main, parse_reviewed, write_text
+from audit_common import building_iterators, cli_main, parse_reviewed, write_text
 # Shared with the other raw-text audits; `je_multiplier_scope_audit` imports
 # it from here. (#1698)
 from blanked_text import blank_comments_and_strings
@@ -110,7 +112,10 @@ _REMOVE_RE = re.compile(
 )
 # A multiplier reading THIS's own variable: `var:X` or `this.var:X`.
 _THIS_VAR_RE = re.compile(r"^(?:this\.)?var:(?P<name>[A-Za-z_$][\w$]*)$", re.IGNORECASE)
-_BUILDING_SCOPE_RE = re.compile(r"^(?:(?:every|random|ordered)_scope_building|b:\w+)$")
+# Every iterator into a building, from the engine's iterator_targets_summary.txt
+# (#2271), and `b:` references.
+BUILDING_ITERATORS = building_iterators()
+_B_REF_RE = re.compile(r"^b:\w+$")
 # Blocks that do not change scope. Numeric names are `random_list` weights.
 _CONTROL_FLOW = frozenset((
     "if", "else_if", "else", "while", "random", "random_list", "switch",
@@ -266,7 +271,7 @@ def _building_scope(pos: int, blocks: list[_Block]) -> _Block | None:
     for b in reversed(_ancestors(pos, blocks)):
         if b.name in _CONTROL_FLOW or b.name.isdigit():
             continue
-        return b if _BUILDING_SCOPE_RE.match(b.name) else None
+        return b if b.name in BUILDING_ITERATORS or _B_REF_RE.match(b.name) else None
     return None
 
 

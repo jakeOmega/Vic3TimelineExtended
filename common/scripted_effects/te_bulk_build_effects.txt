@@ -1,0 +1,40 @@
+﻿# Build in Every State (Jake, 2026-12-14: "I often find myself wanting to build
+# one of a building in every state ... It is painful to do it one at a time
+# when you have hundreds of states.")
+#
+# When the player picks one of a few public buildings to construct, the list of
+# states vanilla shows gains a bar of two buttons (gui/00_te_bulk_build.gui):
+# Where Missing queues one level in every state of theirs with none, Everywhere
+# one more level in every state that can take one (te_bulk_build_site). Each
+# asks for a confirmation first, which names how many states it reaches,
+# because nothing in the engine takes a queued level out again but the
+# player's own clicks in the queue.
+#
+# The buildings, their scripted GUIs and their counts are generated
+# (scripts/generators/gen_bulk_build.py, table BUILDINGS): the GUI has no way
+# to hand a building type to script, so each building has a scripted GUI of its
+# own, and the saved scope te_bulk_build_mode carries the button.
+#
+# Country scope. Queues one level of $BUILDING$, as government construction
+# (start_building_construction, as the Grid's Build button and the AI pass do),
+# in each site. The tooltip names what it does in one line rather than one line
+# a state.
+te_bulk_build_queue = {
+	if = {
+		limit = {
+			scope:te_bulk_build_mode = 0
+		}
+		custom_tooltip = te_bulk_build_missing_effect_tt
+	}
+	else = {
+		custom_tooltip = te_bulk_build_everywhere_effect_tt
+	}
+	hidden_effect = {
+		every_scope_state = {
+			limit = {
+				te_bulk_build_site = { BUILDING = $BUILDING$ }
+			}
+			start_building_construction = $BUILDING$
+		}
+	}
+}

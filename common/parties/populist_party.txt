@@ -44,7 +44,7 @@ populist_party = {
 			triggered_desc = {
 				desc = party_alternative_fuer_deutschland
 				trigger = {
-					OR = {
+					OR = { # REVIEWED 2026-12-14 (culture_merge_ref): cm_european left out: the AfD is a German party, and France or Poland would take the name
 						country_has_primary_culture = cu:north_german
 						country_has_primary_culture = cu:south_german
 						country_has_primary_culture = cu:cm_german
@@ -78,13 +78,15 @@ populist_party = {
 						country_has_primary_culture = cu:tamil
 						country_has_primary_culture = cu:kannada
 						country_has_primary_culture = cu:cm_dravidian
+						country_has_primary_culture = cu:cm_indic
+						country_has_primary_culture = cu:cm_indian
 					}
 				}
 			}
 			triggered_desc = {
 				desc = party_true_finns
 				trigger = {
-					country_has_primary_culture = cu:finnish
+					country_has_primary_culture = cu:finnish # REVIEWED 2026-12-14 (culture_merge_ref): cm_european left out: the True Finns are a Finnish party, and every European country would take the name
 				}
 			}
 			triggered_desc = {
@@ -97,7 +99,7 @@ populist_party = {
 			triggered_desc = {
 				desc = party_lei_e_ordem
 				trigger = {
-					country_has_primary_culture = cu:brazilian
+					country_has_primary_culture = cu:brazilian # REVIEWED 2026-12-14 (culture_merge_ref): cm_latin_american left out: Lei e Ordem is a Brazilian party, and Mexico or Argentina would take the name
 				}
 			}
 			triggered_desc = {

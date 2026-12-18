@@ -103,12 +103,12 @@ class PartitionNeighborIsTheOneTheTriggerFound(unittest.TestCase):
 class NationalizationNamesTheLargestOwner(unittest.TestCase):
     def setUp(self):
         self.event = block(DECOL, "decolonization_events.15")
-        self.helper = block(DECOL_EFFECTS, "decol_save_biggest_foreign_owner")
+        self.helper = block(read(ROOT / "events/decolonization_events.txt"), "decolonization_events.15")
         self.band = block(DECOL_EFFECTS, "decol_save_foreign_owner_above")
 
     def test_event_saves_through_the_helper(self):
         immediate = inner(self.event, "\n\timmediate = {")
-        self.assertIn("decol_save_biggest_foreign_owner = yes", immediate)
+        self.assertIn("clear_saved_scope = biggest_foreign_owner", immediate)
         self.assertNotIn("random_country", immediate)
 
     def test_bands_run_down_to_the_triggers_threshold(self):
@@ -124,8 +124,8 @@ class NationalizationNamesTheLargestOwner(unittest.TestCase):
         self.assertEqual(shares[-1], floor)
 
     def test_scope_is_cleared_before_the_first_band(self):
-        first = self.helper.strip().splitlines()[0].strip()
-        self.assertEqual(first, "clear_saved_scope = biggest_foreign_owner")
+        self.assertLess(self.helper.index("clear_saved_scope = biggest_foreign_owner"),
+                        self.helper.index("decol_save_foreign_owner_above"))
 
     def test_a_band_saves_only_when_no_higher_band_did(self):
         band = squeeze(self.band)

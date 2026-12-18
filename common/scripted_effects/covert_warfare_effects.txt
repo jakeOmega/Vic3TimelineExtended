@@ -1266,30 +1266,6 @@ covert_tradecraft_clamp = {
 	clamp_variable = { name = iw_tradecraft min = 0 max = covert_tradecraft_max }
 }
 
-# Add experience. $AMOUNT$ is nominal; diminishing returns scale it down above
-# half (covert_tradecraft_gain_scale). set_variable with an inline value block,
-# not change_variable, which does not reliably resolve a script-value operand.
-# Parameters: $AMOUNT$ = nominal points (number or script value, >= 0)
-#             $REASON$ = reason code (table above)
-# Scope: operator country
-covert_tradecraft_gain = {
-	if = {
-		limit = { has_variable = iw_tradecraft }
-		set_variable = {
-			name = iw_tradecraft
-			value = {
-				value = var:iw_tradecraft
-				add = {
-					value = $AMOUNT$
-					multiply = covert_tradecraft_gain_scale
-				}
-			}
-		}
-		covert_tradecraft_clamp = yes
-		set_variable = { name = iw_tradecraft_last_reason value = $REASON$ }
-	}
-}
-
 # Lose experience. Not scaled: a burn costs the same at any score.
 # Parameters: $AMOUNT$ = points (number or script value, >= 0)
 #             $REASON$ = reason code (table above)
@@ -1386,7 +1362,27 @@ covert_tradecraft_monthly = {
 	clamp_variable = { name = iw_tradecraft_ops min = 0 max = covert_tradecraft_ops_counted }
 	if = {
 		limit = { var:iw_tradecraft_ops > 0 }
-		covert_tradecraft_gain = { AMOUNT = covert_tradecraft_monthly_gain_nominal REASON = 1 }
+		# Add experience. $AMOUNT$ is nominal; diminishing returns scale it down above
+		# half (covert_tradecraft_gain_scale). set_variable with an inline value block,
+		# not change_variable, which does not reliably resolve a script-value operand.
+		# Parameters: $AMOUNT$ = nominal points (number or script value, >= 0)
+		#             $REASON$ = reason code (table above)
+		# Scope: operator country
+		if = {
+			limit = { has_variable = iw_tradecraft }
+			set_variable = {
+				name = iw_tradecraft
+				value = {
+					value = var:iw_tradecraft
+					add = {
+						value = covert_tradecraft_monthly_gain_nominal
+						multiply = covert_tradecraft_gain_scale
+					}
+				}
+			}
+			covert_tradecraft_clamp = yes
+			set_variable = { name = iw_tradecraft_last_reason value = 1 }
+		}
 	}
 	else_if = {
 		limit = {
@@ -1549,22 +1545,10 @@ covert_ops_sync_all = {
 	covert_op_sync = { TYPE = incite_autonomy ACTION = covert_incite_autonomy_action DEFENSE_MOD = country_covert_defense_ideological_add CODE = 15 }
 	covert_op_sync = { TYPE = sabotage_colony ACTION = covert_sabotage_colony_action DEFENSE_MOD = country_covert_defense_military_add CODE = 16 }
 	covert_op_sync = { TYPE = survey_defences ACTION = covert_survey_defences_action DEFENSE_MOD = country_covert_defense_military_add CODE = 17 }
+	covert_op_sync = { TYPE = fund_org ACTION = covert_fund_org_action DEFENSE_MOD = country_covert_defense_ideological_add CODE = 18 }
+	covert_op_sync = { TYPE = undermine_org ACTION = covert_undermine_org_action DEFENSE_MOD = country_covert_defense_ideological_add CODE = 19 }
 	# The sync reaps lapsed containers without going through covert_op_destroy.
 	covert_refresh_priority_cost = yes
-}
-
-# Age every running operation by one month, then restate its display phase.
-# A new operation starts at 0, so its first pulse reads as month 1.
-# Scope: country
-covert_ops_age_all_durations = {
-	if = {
-		limit = { has_variable_list = iw_ops }
-		every_in_list = {
-			variable = iw_ops
-			change_variable = { name = iw_duration add = 1 }
-			covert_op_refresh_phase = yes
-		}
-	}
 }
 
 # THE one place the operation phase is turned into something a widget can read.
@@ -1901,7 +1885,24 @@ covert_ops_apply_all_phase_effects = {
 		#      its target and multiplier (sr_cov_survey_defences, reading
 		#      local_var:sr_cov_mult), so our fleets fire harder on the target's
 		#      colony defences and our panel shows their figures. ----
-		sr_cov_survey_reset = yes
+		# Called from covert_ops_apply_all_phase_effects (ROOT = the operator), which
+		# runs monthly while the operator's covert funding is above zero. The reset
+		# comes first; then, for each established survey, the target's scope calls
+		# sr_cov_survey_defences, reading local_var:sr_cov_mult (the operation's
+		# covert_op_effect_mult, 1 to 4). The operator keeps the list of countries it
+		# surveys, the strongest operation's multiplier, and a 35-day marker, so a
+		# survey whose funding stops lapses within the month after. The fleets read it
+		# through sr_cov_surveys_<key> (sr_fleets_generated.txt): +20% x the multiplier
+		# on our fire at the target's defences (sr_cb_edge_<key>), and the target's
+		# Defences, integrity and marines exactly in the Fleets row's target hover.
+		if = {
+			limit = { has_variable_list = sr_cov_survey_targets }
+			clear_variable_list = sr_cov_survey_targets
+		}
+		if = {
+			limit = { has_variable = sr_cov_survey_mult }
+			remove_variable = sr_cov_survey_mult
+		}
 		every_in_list = {
 			variable = iw_ops
 			limit = {
@@ -1912,9 +1913,48 @@ covert_ops_apply_all_phase_effects = {
 			var:iw_target ?= {
 				if = {
 					limit = { is_country_alive = yes }
-					sr_cov_survey_defences = yes
+					save_temporary_scope_as = sr_cov_survey_target
+					ROOT = {
+						add_to_variable_list = { name = sr_cov_survey_targets target = scope:sr_cov_survey_target }
+						set_variable = { name = sr_cov_survey_live value = yes days = 35 }
+						if = {
+							limit = {
+								OR = {
+									NOT = { has_variable = sr_cov_survey_mult }
+									var:sr_cov_survey_mult < local_var:sr_cov_mult
+								}
+							}
+							set_variable = { name = sr_cov_survey_mult value = local_var:sr_cov_mult }
+						}
+					}
 				}
 			}
+		}
+
+		# ---- Fund a Foreign Organization (Private Actors' foreign backing):
+		#      no modifier. Once established, the month's backing is written
+		#      on the organization the container names (te_pa_fb_op_month),
+		#      which its quarter turns into Funds and a militancy term. ----
+		every_in_list = {
+			variable = iw_ops
+			limit = {
+				has_tag = iw_op_fund_org
+				covert_op_is_established = yes
+			}
+			te_pa_fb_op_month = { K = fb VERB = 478 }
+		}
+
+		# ---- Undermine a Foreign Organization (the mirror): no modifier.
+		#      Once established, the month's undermining is written on the
+		#      organization, which its quarter turns into a drain on its
+		#      Funds, rivals' pressure and a higher chance of exposure. ----
+		every_in_list = {
+			variable = iw_ops
+			limit = {
+				has_tag = iw_op_undermine_org
+				covert_op_is_established = yes
+			}
+			te_pa_fb_op_month = { K = ub VERB = 449 }
 		}
 
 		# The applied-priority snapshot just moved: recharge upkeep from it.
@@ -2449,6 +2489,14 @@ covert_watch_start = {
 			limit = { scope:iw_caught_op = { has_tag = iw_op_survey_defences } }
 			covert_watch_record_create = { TYPE = survey_defences }
 		}
+		else_if = {
+			limit = { scope:iw_caught_op = { has_tag = iw_op_fund_org } }
+			covert_watch_record_create = { TYPE = fund_org }
+		}
+		else_if = {
+			limit = { scope:iw_caught_op = { has_tag = iw_op_undermine_org } }
+			covert_watch_record_create = { TYPE = undermine_org }
+		}
 	}
 }
 
@@ -2955,6 +3003,8 @@ covert_op_election_confidence_effect = {
 # preview the new weekly cost.
 covert_refresh_funding_state = {
 	covert_ops_sync_all = yes
+	# The Domestic Investigations' figures read the funding level (te_pa_di_fund_factor): re-stage them on the click.
+	te_pa_di_refresh = yes
 }
 
 # ---- The funding hold (covert_funding_hold_days, covert_warfare_script_values.txt) ----
@@ -3019,14 +3069,6 @@ covert_funding_record_raise = {
 		remove_variable = iw_funding_raised_1
 		set_variable = { name = iw_funding_raised_1 value = game_date days = covert_funding_hold_days }
 	}
-}
-
-covert_funding_clear_hold = {
-	remove_variable = iw_funding_raised_1
-	remove_variable = iw_funding_raised_2
-	remove_variable = iw_funding_raised_3
-	remove_variable = iw_funding_raised_4
-	remove_variable = iw_funding_raised_5
 }
 
 covert_effect_increase_funding = {
@@ -3100,7 +3142,11 @@ covert_effect_stand_down = {
 # the rule's return reopens starts at 0 with nothing held.
 covert_stop_for_rule = {
 	set_variable = { name = iw_funding_level value = 0 }
-	covert_funding_clear_hold = yes
+	remove_variable = iw_funding_raised_1
+	remove_variable = iw_funding_raised_2
+	remove_variable = iw_funding_raised_3
+	remove_variable = iw_funding_raised_4
+	remove_variable = iw_funding_raised_5
 	if = {
 		limit = { has_variable_list = iw_nets }
 		every_in_list = {
@@ -3191,27 +3237,6 @@ covert_effect_priority_up = {
 				set_variable = { name = iw_priority value = 1 }
 			}
 			change_variable = { name = iw_priority add = 1 }
-			clamp_variable = { name = iw_priority min = 1 max = covert_op_priority_max }
-		}
-		covert_apply_priority_change = yes
-	}
-}
-
-covert_effect_priority_down = {
-	if = {
-		limit = { scope:iw_op ?= { covert_op_priority_at_least = { N = 3 } } }
-		custom_tooltip = iw_priority_to_2_tt
-	}
-	else = {
-		custom_tooltip = iw_priority_to_1_tt
-	}
-	hidden_effect = {
-		scope:iw_op ?= {
-			if = {
-				limit = { NOT = { has_variable = iw_priority } }
-				set_variable = { name = iw_priority value = 1 }
-			}
-			change_variable = { name = iw_priority subtract = 1 }
 			clamp_variable = { name = iw_priority min = 1 max = covert_op_priority_max }
 		}
 		covert_apply_priority_change = yes

@@ -227,7 +227,26 @@ un_resolution_record_veto = {
 		limit = { scope:un_resolution ?= { has_tag = un_res_voting } }
 		un_lean_tally_un_res_no = yes
 		# The proposer answers the veto (un_events.11; redesign phase 4).
-		un_docket_veto_consequence = yes
+		# A veto blocked the proposer's resolution: the proposer answers it
+		# (un_events.11). Not at Moribund, where a veto costs nothing and is routine.
+		# Scope: the vetoing country, with scope:un_resolution saved
+		if = {
+			limit = { NOT = { un_tier_is_moribund = yes } }
+			save_scope_as = veto_power
+			scope:un_resolution ?= {
+				var:un_res_proposer ?= {
+					if = {
+						limit = {
+							NOT = { this = scope:veto_power }
+							je:je_united_nations ?= { has_modifier = un_member_modifier }
+							NOT = { has_modifier = un_veto_crisis_modifier }
+							NOT = { has_modifier = un_veto_abolition_modifier }
+						}
+						trigger_event = { id = un_events.11 days = 7 }
+					}
+				}
+			}
+		}
 	}
 	scope:un_resolution ?= {
 		if = {
@@ -245,54 +264,6 @@ un_resolution_record_veto = {
 	}
 }
 
-# Settle the vote: swap un_res_voting for un_res_passed or un_res_failed.
-# Expulsion and charter reform need a 2/3 supermajority of current members
-# (un_resolution_needs_supermajority); every other topic a simple majority
-# (more yes than no votes).
-# Scope: resolution container
-un_resolution_decide = {
-	remove_tag = un_res_voting
-	if = {
-		limit = { un_resolution_needs_supermajority = yes }
-		if = {
-			limit = { un_vote_supermajority_passed >= 0 }
-			add_tag = un_res_passed
-		}
-		else = {
-			add_tag = un_res_failed
-		}
-	}
-	else_if = {
-		limit = { un_res_margin >= 1 }
-		add_tag = un_res_passed
-		un_resolution_veto_restraint = yes
-	}
-	else = {
-		add_tag = un_res_failed
-	}
-}
-
-# Veto restraint (Charter Reform II; redesign phase 5, §4.1): once the charter
-# carries both reforms, a veto no longer stops a resolution that a two-thirds
-# supermajority of the members with a vote has carried. The resolution loses
-# its un_res_vetoed tag, so un_vote.2 applies the full form, and carries
-# un_res_veto_overridden for the record. The vetoer has already paid for its
-# veto (the credibility entry, un_events.11). The un_res_vetoed tag was set
-# when the veto was cast, so it is readable here; the passed tag is not
-# re-read, which is why this sits inside the branch that set it.
-# Scope: resolution container (a simple-majority topic just carried)
-un_resolution_veto_restraint = {
-	if = {
-		limit = {
-			has_tag = un_res_vetoed
-			un_charter_level_value >= 2
-			un_vote_supermajority_passed >= 0
-		}
-		remove_tag = un_res_vetoed
-		add_tag = un_res_veto_overridden
-	}
-}
-
 # File a closed resolution: start its topic cooldown, append it to
 # un_resolution_history, and release the vote lock if it held it. Past the
 # history cap, destroy the oldest entry whose cooldown has run out; entries
@@ -301,7 +272,33 @@ un_resolution_veto_restraint = {
 un_resolution_archive = {
 	save_scope_as = un_res_archived
 	# Every lobbying campaign on it ends, pact and all (un_lobby_effects.txt).
-	un_lobby_campaigns_close = yes
+	# The resolution closes (decided, lapsed, vetoed): every campaign on it ends.
+	# Then the list is emptied of anything left (a container the engine culled with
+	# its lobbyist).
+	# Scope: resolution container
+	while = {
+		limit = {
+			has_variable_list = un_res_campaigns
+			any_in_list = {
+				variable = un_res_campaigns
+				has_tag = un_lobby_campaign
+			}
+		}
+		random_in_list = {
+			variable = un_res_campaigns
+			limit = { has_tag = un_lobby_campaign }
+			save_scope_as = un_lc_stop
+		}
+		remove_list_variable = { name = un_res_campaigns target = scope:un_lc_stop }
+		scope:un_lc_stop = {
+			un_lobby_campaign_remove_pact = yes
+			destroy_container = yes
+		}
+	}
+	if = {
+		limit = { has_variable_list = un_res_campaigns }
+		clear_variable_list = un_res_campaigns
+	}
 	if = {
 		limit = { has_tag = un_topic_expulsion }
 		set_variable = { name = un_res_cooldown_months value = un_res_cooldown_months_expulsion }
@@ -344,15 +341,26 @@ un_resolution_archive = {
 	}
 }
 
-# Count every closed resolution's topic cooldown down by a month and remove it
-# at 0 (var:un_res_cooldown_months — see the header). When the cooldown that
-# was holding back a ripe charter reform lifts, the members who may table it
-# are told, as they are when it ripens (un_ladder_charter_pressure_update).
-# The lifted reform is staged in a global because it is noticed inside the
-# list iteration and acted on after it.
-# Scope: none (the global monthly pulse). Call it from nowhere else: every
-# call is a month.
-un_resolution_cooldowns_tick = {
+# Global monthly upkeep (no-country scope; from un_global_authority_on_action).
+#   0. Count the closed resolutions' topic cooldowns down
+#      (un_resolution_cooldowns_tick). First, so a resolution that lapses in
+#      step 1 keeps its full count.
+#   1. Age the open resolution. If it is still voting after 14 months its
+#      un_vote.2 never fired (the proposer stopped existing or left the UN,
+#      which fails the event's trigger), so it lapses and frees the lock.
+#      Before containers that case locked the General Assembly for good.
+#   2. The ballot, while the resolution votes (see the comment in the body).
+#   3. Free a lock that neither a resolution nor a reservation holds: saves
+#      from before containers, or a resolution reference that stopped resolving.
+un_resolutions_monthly_update = {
+	# Count every closed resolution's topic cooldown down by a month and remove it
+	# at 0 (var:un_res_cooldown_months — see the header). When the cooldown that
+	# was holding back a ripe charter reform lifts, the members who may table it
+	# are told, as they are when it ripens (un_ladder_charter_pressure_update).
+	# The lifted reform is staged in a global because it is noticed inside the
+	# list iteration and acted on after it.
+	# Scope: none (the global monthly pulse). Call it from nowhere else: every
+	# call is a month.
 	if = {
 		limit = { has_global_variable_list = un_resolution_history }
 		every_in_global_list = {
@@ -380,21 +388,6 @@ un_resolution_cooldowns_tick = {
 			un_charter_reform_notify_ripe = yes
 		}
 	}
-}
-
-# Global monthly upkeep (no-country scope; from un_global_authority_on_action).
-#   0. Count the closed resolutions' topic cooldowns down
-#      (un_resolution_cooldowns_tick). First, so a resolution that lapses in
-#      step 1 keeps its full count.
-#   1. Age the open resolution. If it is still voting after 14 months its
-#      un_vote.2 never fired (the proposer stopped existing or left the UN,
-#      which fails the event's trigger), so it lapses and frees the lock.
-#      Before containers that case locked the General Assembly for good.
-#   2. The ballot, while the resolution votes (see the comment in the body).
-#   3. Free a lock that neither a resolution nor a reservation holds: saves
-#      from before containers, or a resolution reference that stopped resolving.
-un_resolutions_monthly_update = {
-	un_resolution_cooldowns_tick = yes
 	if = {
 		limit = {
 			has_global_variable = un_active_resolution

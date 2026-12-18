@@ -164,10 +164,22 @@ Militancy rises with:
 - Repression: a ban, a Restrained posture, suppression, prosecutions and Sweeps.
 - Outrage at bloodshed and strikebreaking.
 - Hardship in a slump or under a harsh company town.
+- More radicals than loyalists among your people: 35 times the difference
+  between their shares.
+- Cultural friction, for a cultural majority or fascist organization: 7 points
+  for each point of your country's friction, at most 21.
+- Global warming, for the Environmental organization: 6 points for each degree
+  of felt warming from 0.5 °C, at most 24.
+- Money from abroad: 3 points for each step of a foreign Fund a Foreign
+  Organization operation's strength, at most 12.
+- Burden, the weight of the liabilities you impose on it: a ban weighs 2,
+  which adds 8 (3, 8, 18 and 30 at a Burden of 1 to 4).
 
-It falls with its group in government, its movement wanting no further law
-(−15), recognition (−15), a deal with you, Favor, a Favored posture, and a
-recent defeat or conviction. An organization that wins its movement's
+It falls with more loyalists than radicals among your people, by the same
+measure (95% loyalists and no radicals take 33 points off), its group in
+government, its movement wanting no further law (−15), recognition (−15),
+patronage appointments (−15), a
+deal with you, Favor, a Favored posture, and a recent defeat or conviction. An organization that wins its movement's
 revolution comes back Moderate, its Grievance cleared; one that loses is driven
 underground.
 
@@ -199,14 +211,16 @@ Attack and Sabotage need Dynamite, as the Union's Sabotage does.
 | Sabotage | The left's: a firm's works as the Union's Sabotage, or the state with the most turmoil: infrastructure −20% and construction −10% for a year, scaled as an Attack |
 | Assassinate | As the Union's: tried at a year's turn with a 10% chance, at most once in five years, succeeding at 50% less 5 for each level of Home Affairs and 15 under a secret police law, scaled by the wing's strength. The group or organization names a new leader |
 
-**The March**, once in three years for a Militant paramilitary whose act that
-year was a rally or a street fight:
+**The March**, for a Militant paramilitary whose act that year was a rally or a
+street fight, at most once in six years for each organization. Each march sets
+the country's next no sooner than 10, 15, 20, 25 or 30 years later, drawn at
+random, whichever organization marches:
 
 | Answer | Effect |
 |---|---|
-| Let them march | Its movement +5% attraction for a year; the left's organizations' outrage +5 |
-| Line the route with police | Authority −25 for six months |
-| Forbid the march | Its Favor −5, a point of its Grievance, more repression in its militancy; under Protected Speech, Legitimacy −3 for a year |
+| Let them march | Its movement +10% attraction for two years; the left's organizations' outrage +10 |
+| Line the route with police | Authority −50 for a year |
+| Forbid the march | Its Favor −10, two points of its Grievance, repression +10 in its militancy; under Protected Speech, Legitimacy −5 for two years |
 
 **An attempt on the head of state or the heir.** One in twenty of an Armed
 anarchist, nihilist, dynastic or National organization's assassination attempts
@@ -253,14 +267,15 @@ that for a strong one. Attack and Sabotage need Dynamite.
 |---|---|
 | Disobedience | Tax Refusal in one of its states: tax collection −15% for a year. Once in two years, never while it holds back |
 | Parallel Administration | In its state with the most turmoil, for two years: tax collection −25% and bureaucracy cost +10%. Half a year's dues into its Funds when it starts and at each of its turns while it stands, never past its Funds' cap. One at a time; a Sweep against the organization ends it |
-| Boycott | A foreign concession in its people's homeland: Trouble +15 for a year |
+| Boycott | A foreign concession in its people's homeland (a faith's organization: in one of its states): Trouble +15 for a year |
 | Sabotage | A foreign concession there: Trouble +20 for a year and 20 off the concession's strength; or, as the Vanguard's, infrastructure −20% and construction −10% for a year in one of its states |
-| Attack | As the Vanguard's, in one of its states |
+| Attack | As the Vanguard's, in one of its states. A Pan-Religious Movement's organization also strikes a foreign concession there: Trouble +20 for a year and 20 off its strength |
 | Assassinate | As the Vanguard's: the leader of the governing group most against its Demand, or the strongest group where it makes none |
 
 **Autonomy** weighs 60 where its people's acceptance is below 40 in any of its
 homeland states, 40 below 60, 20 below 80, and nothing above; a faith's
-organization reads the three incorporated states with the most turmoil. Its
+organization reads the three incorporated states with the most turmoil (a
+Pan-Religious Movement's, of those where its faith is 10% of the people). Its
 weight rises with its leader's boldness. A culture's organization at Militant
 or above adds 10 Trouble to every foreign concession in its homeland.
 
@@ -270,15 +285,32 @@ organization's and a point more at two quarterly readings in a row, and the
 organization has held its place for a year; a waiting organization, whose
 movement has disbanded, goes at the first such reading.
 
+### What a Reform league's acts do
+
+Each act costs it a quarter's dues and scales with the holding that does it, as
+a National organization's does. Attack and Sabotage need Dynamite.
+
+| Act | Does |
+|---|---|
+| Boycott | Only while you enact the law it demands: the firm spending most against that law loses Standing and Connections, as under the Union's Boycott |
+| Disobedience | Tax Refusal in your capital: tax collection −15% for a year. Once in two years, never while it holds back |
+| Sabotage | As the Union's, at the firm whose harsh company town is the strongest |
+| Attack | As the Vanguard's |
+
+**Its press** starts at 5 and grows on a firm's press ceiling, its Demand the
+law at stake. At full strength its campaign money counts 25% more, and while
+you enact its Demand it adds 30 to each opposing firm's yearly chance of
+exposure; both are less in proportion below full strength.
+
 ### Answers to an organization's petition
 
 | Answer | Effect |
 |---|---|
-| Grant a Demand | Your pledge that the law will be in force within two years. Kept, the Union gains 30 Favor and its years shut out of power restart; broken, it loses 30 Favor and gains a point of Grievance |
+| Grant a Demand | Your pledge that the law will be in force within five years. Kept, the Union gains 30 Favor and its years shut out of power restart; broken, it loses 30 Favor and gains a point of Grievance |
 | Grant recognition | As Recognize, below |
 | Grant terms | It gives up its armed wing and returns to Militant (Underground while banned) under a five-year amnesty pledge, with its Demand pledged and recognition given where they can be |
-| Stand Aside | It waits five years to petition again |
-| Refuse | A point of Grievance, 10 Connections and 10 Favor; outrage for a refused ultimatum (a Demand at Militant) or refused terms; and the five years' wait |
+| Not Now | It may petition again in two years. The first put-off is free; each after it raises its Grievance by 1, and from the third put-off of the same law every other backer's too |
+| No | A point of Grievance, 10 Connections and 10 Favor; outrage for a refused ultimatum (a Demand at Militant) or refused terms; and a twenty years' wait. A No to a Demand also bars the law for twenty years to everyone: a further point of Grievance for the Union, one for each other backer, and 5 Favor for each actor against it |
 
 Answering a Demand also starts the five years before any petition for a law, a
 firm's included.
@@ -307,10 +339,12 @@ years, or 10 under Publicly Funded Elections.
 | Action | Needs | Does |
 |---|---|---|
 | Open an Inquiry | | A year of +30 on its exposure chance |
-| Recognize | Moderate or Militant, not banned | Militancy −15, 10 Connections and 15 Favor (once in ten years); governing groups against its Demand lose 2 approval for five years. Revoke costs 2 Grievance and 30 Favor |
+| Recognize | Moderate or Militant, not banned | Militancy −15, 10 Connections and 15 Favor (once in ten years); governing groups against its Demand lose 2 approval for five years. Revoke costs 2 Grievance and 30 Favor, up to twice that after fifteen years, and more beside other privileges it holds |
 | Ban It | | Underground at once, half its Favor gone, its group loses 3 approval for five years, and you lose Legitimacy for two years by your speech law (none under Outlawed Dissent). Lift the Ban earns 10 Favor, once in ten years |
-| Prosecute | Its leaders known: always while open, once a hidden holding is exposed | A twelve-month case. Won, its locals and cells are halved and its militia is broken for five years; lost, it is immune for five years |
-| Sweep | Identification Documents researched; a hidden holding exposed in the last three years, or Emergency Measures | Six months that cut its cells and militia and expose them more easily; holds 100 Authority |
+| Special Oversight | Not banned | Its exposure chance up to +20 over a year (an inquiry's 30 counts instead) and its cells' ceiling −10, for a whole institution level's bureaucracy. By agreement it costs 8 Favor a year; imposed, 1 Grievance, Favor, its group's approval, 10 Authority and Burden. Secret under Guaranteed Liberties or Strong Privacy Rights: exposed, its Grievance rises 2 and you lose 5 Legitimacy for five years. A ban ends it |
+| Media Blackout | Not banned; Mass Communication | Its movement draws people 10% less (15% after Mass Media, 20% after Social Media) and its open body's ceiling −10, for 10 Authority, 1 Grievance, its group's approval and Burden. Secret under Protected Speech, Right of Assembly, Open Government or Net Neutrality, exposed as Special Oversight is. Not beside State Media Access; a ban ends it |
+| Prosecute | Its leaders known: always while open, else once its cells or wing were exposed in the last three years, or while its militia marches openly | A twelve-month case. Won, its locals and cells are halved and its militia is broken for five years; lost, it is immune for five years |
+| Sweep | Identification Documents researched; its cells or wing exposed in the last three years, its militia marching openly, or Emergency Measures | Six months that cut its cells and militia and expose them more easily; holds 100 Authority |
 | Emergency Measures | An organization Armed | A standing order: exposure +20, Sweeps cut harder, a ban costs no Legitimacy; holds 150 Authority, costs Legitimacy under Right of Assembly or Protected Speech, and liberal and radical-led groups lose approval |
 | Offer Terms | Underground or Armed; once in two years | Opens the talks |
 | Protect the State | An attack on civilians in the last six months, its state still yours and not already protected | Two years with no attack on civilians in that state, holding 50 Authority (25 with Terrorism and Antiterrorism); counts as acting against the attack |

@@ -725,6 +725,43 @@ ideology_technocratic_movement = {
 	}
 }
 
+# The pan-religious movement's (Private Actors organizations slice E,
+# common/political_movements/te_pan_religious_movement.txt): a faith's place in
+# the law, the same for every faith. Theocracy and State Religion approve,
+# Religious Schools strongly; Total Separation and State Atheism strongly
+# disapprove, each answered by State Religion, open from 1836
+# (test_movement_stance_guard.py). Icon: vanilla's traditionalist movements'.
+ideology_pan_religious_movement = {
+	icon = "gfx/interface/icons/ideology_icons/traditionalist.dds"
+
+	lawgroup_governance_principles = {
+		law_theocracy = approve
+		law_chiefdom = neutral
+		law_monarchy = neutral
+		law_presidential_republic = neutral
+		law_parliamentary_republic = neutral
+		law_council_republic = neutral
+		law_corporate_state = neutral
+		law_social_monarchy = neutral
+		law_neocameralism = neutral
+		law_direct_democracy = neutral
+	}
+
+	lawgroup_church_and_state = {
+		law_state_religion = approve
+		law_freedom_of_conscience = neutral
+		law_total_separation = strongly_disapprove
+		law_state_atheism = strongly_disapprove
+	}
+
+	lawgroup_education_system = {
+		law_religious_schools = strongly_approve
+		law_no_schools = neutral
+		law_private_schools = neutral
+		law_public_schools = neutral
+	}
+}
+
 ideology_islamic_inheritance = {
 	icon = "gfx/interface/icons/ideology_icons/ideology_islamic_inheritance.dds"
 

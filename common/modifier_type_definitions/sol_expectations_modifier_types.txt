@@ -30,7 +30,7 @@ country_sol_expectations_shift_add = {
 # Use this for techs, laws, and other permanent unlocks that raise/lower expectations.
 country_sol_expectations_target_add = {
 	color = neutral
-	decimals = 1
+	decimals = 2
 	script_only = yes
 }
 
@@ -39,7 +39,7 @@ country_sol_expectations_target_add = {
 # Prevents expectations from collapsing indefinitely — people are unhappy starving regardless of duration.
 country_sol_expectations_shift_min_add = {
 	color = good
-	decimals = 1
+	decimals = 2
 	script_only = yes
 }
 
@@ -48,7 +48,7 @@ country_sol_expectations_shift_min_add = {
 # lower it by 0.25 to 1 each (event_modifiers.txt, extra_modifiers.txt).
 country_sol_expectations_shift_max_add = {
 	color = bad
-	decimals = 1
+	decimals = 2
 	script_only = yes
 }
 
@@ -60,19 +60,19 @@ country_sol_expectations_shift_max_add = {
 # (everyone compares to the whole population).
 country_sol_expectations_upper_offset_add = {
 	color = neutral
-	decimals = 1
+	decimals = 2
 	script_only = yes
 }
 
 country_sol_expectations_middle_offset_add = {
 	color = neutral
-	decimals = 1
+	decimals = 2
 	script_only = yes
 }
 
 country_sol_expectations_lower_offset_add = {
 	color = neutral
-	decimals = 1
+	decimals = 2
 	script_only = yes
 }
 

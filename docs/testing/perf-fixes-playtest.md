@@ -90,6 +90,8 @@ tooltip was hovered, since no harness verb can hover.
 
 ## Solar and antimatter slot gates (2026-11-23, #1964, #1965)
 
+The antimatter rows are obsolete: the Engine and Warhead Plant lost their slots when antimatter became a traded good (2026-12; `antimatter-playtest.md`). Check the receiver only.
+
 The Solar Power Receiver's, Antimatter Engine's and Antimatter Warhead Plant's `possible` reads only the slot modifier
 (a slot no built level takes); the exact count, which subtracts queued levels and walks the owner's states, is their
 `can_build_government`. An existing Engine or Warhead Plant can no longer be expanded without a slot, and each of their

@@ -272,3 +272,30 @@ te_jmap_reopen_log_sgui = {
 		debug_log = "TE_JMAP reopen date=[TimeKeeper.GetCurrentDate.GetString] (the repainter's reopen ran, a fifth of a second after its close)"
 	}
 }
+
+# ---------------------------------------------------------------------------
+# One Firm (93; 2026-12-07, idea 2 of F5): the Map button on a firm's page in the Private Actors window
+# (te_jmap_fp_map_button, gui/te_map_widgets.gui), rooted on the player with the page's row as te_pa_row, as the page's
+# other buttons are. The page's firm becomes the map's (te_jmap_fp_choose), the map becomes the pick, which marks the
+# firm's states (te_jmap_set_selector), and the button's second onclick opens the Map Room on it. Valid for a firm, so
+# a movement's organization, whose page has the same head, greys it.
+# ---------------------------------------------------------------------------
+te_jmap_fp_choose_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = {
+		is_player = yes
+		te_pa_on = yes
+	}
+	ai_is_valid = { always = no }
+	is_valid = {
+		exists = scope:te_pa_row
+		scope:te_pa_row = {
+			var:te_pa_r_firm ?= { te_jmap_fp_is_firm = yes }
+		}
+	}
+	effect = {
+		te_jmap_fp_choose = yes
+		te_jmap_set_selector = { SEL = 93 }
+	}
+}

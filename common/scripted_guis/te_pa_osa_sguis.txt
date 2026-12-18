@@ -22,6 +22,19 @@ te_pa_osa_inquiry_sgui = {
 	}
 }
 
+# Foreign backing PR 3: Bar Foreign Funding (te_pa_ob_bar, te_pa_fb_effects.txt).
+te_pa_osa_obar_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_osa_obar_row = yes }
+	effect = {
+		save_scope_as = te_pa_home
+		scope:te_pa_row = { var:te_pa_r_firm ?= { te_pa_ob_bar = yes } }
+	}
+}
+
 te_pa_osa_recognize_sgui = {
 	scope = country
 	saved_scopes = { te_pa_row }
@@ -132,7 +145,18 @@ te_pa_osa_em_off_sgui = {
 	effect = {
 		save_scope_as = te_pa_home
 		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
-		te_pa_osa_em_off = yes
+		# Lifted by hand: its benefits end at once; its costs end at the next refresh, so a month set is a month paid.
+		custom_tooltip = {
+			text = te_pa_osa_em_off_does_tt
+			remove_variable = te_pa_c_emergency
+			te_pa_drop = { VAR = te_pa_c_em_none_since }
+		}
+		hidden_effect = {
+			scope:te_pa_act_firm ?= {
+				te_pa_ledger_firm = { VERB = 382 }
+				te_pa_row_sync = yes
+			}
+		}
 	}
 }
 
@@ -342,21 +366,37 @@ te_pa_ofv_gov_sgui = {
 }
 
 # Holding requests step 5 (§ 4.6): Open a Local Here, the state card's Organization button. scope:te_pa_lc_rq_st the
-# state, scope:te_pa_lc_rq_arch the archetype's number (1 the Union, 4 the Reform league); its organization of that
-# archetype is asked (te_pa_lc_rq, te_pa_lc_effects.txt). The button (te_state_pa_lc, gui/te_state_panel_widgets.gui)
-# is drawn for the archetypes of private_actors_config.LC_REQUEST_ARCHETYPES and shown where the country has that
-# organization. The hover's two lines are the country's own (the price and the Favor read through the organization by
-# te_pa_lc_rq_price_c and te_pa_lc_rq_fv_c), so they do not rest on a scope saved inside a random_ walk in a tooltip;
-# the click itself is hidden, behind its click-only marker. After it, the organization's row and the state cards are rebuilt (te_pa_hr_req's pair).
-te_pa_lc_rq_sgui = {
+# state, scope:te_pa_row a movement actor's row on the country's te_pa_ma_rows, whose organization is asked
+# (te_pa_lc_rq, te_pa_lc_effects.txt). The state card (te_state_pa_lc, gui/te_state_panel_widgets.gui) draws a line a
+# row, shown where that row's organization is one the government may ask (a type of
+# private_actors_config.LC_REQUEST_ARCHETYPES), so the player chooses which organization opens it: a country may hold
+# several Reform leagues (the interface review's I; the owner, 2026-12-11). The hover's two lines are the country's own
+# (the price and the Favor read through the row by te_pa_lc_rq_price_c and te_pa_lc_rq_fv_c), the same organization the
+# click asks; the click itself is hidden, behind its click-only marker. After it, the organization's row and the state
+# cards are rebuilt (te_pa_hr_req's pair).
+# The lines' container is shown while some line could be (te_pa_lc_rq_any_sgui): the country has an organization the
+# government may ask, on our own state.
+te_pa_lc_rq_any_sgui = {
 	scope = country
-	saved_scopes = { te_pa_lc_rq_st te_pa_lc_rq_arch }
-	# Shown on our own states only (the review of the script side): a foreign state's card would show it greyed for
-	# the one reason "the state is ours".
+	saved_scopes = { te_pa_lc_rq_st }
 	is_shown = {
 		te_pa_on = yes
 		scope:te_pa_lc_rq_st ?= { owner ?= root }
 		te_pa_lc_rq_has_org = yes
+	}
+	ai_is_valid = { always = no }
+	is_valid = { always = no }
+	effect = { }
+}
+te_pa_lc_rq_sgui = {
+	scope = country
+	saved_scopes = { te_pa_lc_rq_st te_pa_row }
+	# Shown on our own states only (the review of the script side): a foreign state's card would show it greyed for
+	# the one reason "the state is ours". And only on the row of an organization the government may ask.
+	is_shown = {
+		te_pa_on = yes
+		scope:te_pa_lc_rq_st ?= { owner ?= root }
+		scope:te_pa_row ?= { te_pa_lc_rq_row_is = yes }
 	}
 	ai_is_valid = { always = no }
 	is_valid = {
@@ -375,11 +415,26 @@ te_pa_lc_rq_sgui = {
 			if = {
 				limit = { has_variable = te_pa_lc_rq_click }
 				remove_variable = te_pa_lc_rq_click
-				te_pa_lc_rq_find = yes
+				# Country scope, the button (te_pa_lc_rq_sgui): the organization of the line clicked, read through its row
+				# (scope:te_pa_row, the GUI's), saved as scope:te_pa_lc_rq_mv; none where the row's organization may not be asked.
+				clear_saved_scope = te_pa_lc_rq_mv
+				scope:te_pa_row ?= {
+					if = {
+						limit = { te_pa_lc_rq_row_is = yes }
+						var:te_pa_r_firm = { save_scope_as = te_pa_lc_rq_mv }
+					}
+				}
 				scope:te_pa_lc_rq_mv ?= {
 					if = {
 						limit = { te_pa_lc_rq_can = yes }
-						te_pa_lc_rq = yes
+						# Political movement scope, the organization asked (scope:te_pa_home its country, scope:te_pa_lc_rq_st the state; the
+						# button's click runs it only while te_pa_lc_rq_can holds): it pays the price in Favor (te_pa_lc_rq_price) and opens a
+						# local there at once, as its own verb does (te_pa_lc_open_at), its line 472. It spends no Funds: the government asked.
+						# No request names a culture or a religion: the government names a state, and the organization is the one it already
+						# is. Its hover is the button's own (te_pa_lc_rq_pay_c_tt, te_pa_lc_rq_does_tt): the click is hidden.
+						save_scope_value_as = { name = te_pa_lc_rq_paid value = te_pa_lc_rq_price }
+						te_pa_favor_set = { BY = te_pa_fv_by_lc_rq WHY = spent }
+						te_pa_gen_lc_do = { DO = te_pa_lc_rq_mv }
 						te_pa_row_sync = yes
 					}
 				}

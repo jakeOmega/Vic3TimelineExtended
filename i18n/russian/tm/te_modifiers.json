@@ -12,8 +12,8 @@
   "ru": "Еженедельная эскалация в [Concept('concept_diplomatic_play','дипломатических играх')], начатых вами"
  },
  "country_aggressor_diplomatic_play_escalation_weekly_add_desc": {
-  "en": "A flat amount of [concept_escalation] added each week to every [concept_diplomatic_play] this country initiated, applied while the play is below 100. Floored at 0; combine with the matching #V _mult#! to scale.",
-  "ru": "Фиксированное количество [Concept('concept_escalation','эскалации')], добавляемое каждую неделю к каждой [Concept('concept_diplomatic_play','дипломатической игре')], начатой этой страной, пока игра ниже 100. Не ниже 0; сочетайте с соответствующим #V _mult#! для масштабирования."
+  "en": "A flat amount of [concept_escalation] added each week to every [concept_diplomatic_play] this country initiated, applied while the play is below 100. The result is floored at 0. Combine it with the matching #V _mult#! to scale it.",
+  "ru": "Фиксированное количество [Concept('concept_escalation','эскалации')], добавляемое каждую неделю к каждой [Concept('concept_diplomatic_play','дипломатической игре')], начатой этой страной, пока игра ниже 100. Результат не ниже 0. Сочетайте с соответствующим #V _mult#! для масштабирования."
  },
  "country_aggressor_diplomatic_play_escalation_weekly_mult": {
   "en": "Weekly Escalation in [Concept('concept_diplomatic_play', 'Diplomatic Plays')] You Initiated",
@@ -22,14 +22,6 @@
  "country_aggressor_diplomatic_play_escalation_weekly_mult_desc": {
   "en": "A multiplier applied to the matching #V _add#! amount of weekly [concept_escalation] for plays this country initiated.",
   "ru": "Множитель к соответствующему количеству #V _add#! еженедельной [Concept('concept_escalation','эскалации')] для игр, начатых этой страной."
- },
- "country_antimatter_facility_max_level_add": {
-  "en": "[concept_antimatter_facility] Slots",
-  "ru": "Слоты: [concept_antimatter_facility|l]"
- },
- "country_antimatter_facility_max_level_add_desc": {
-  "en": "Available capacity for antimatter-powered sub-buildings. Each Antimatter Containment Facility level provides 5 slots. Each Antimatter Engine or Warhead Plant level consumes 1 slot.",
-  "ru": "Доступная ёмкость для подзданий на антиматерии. Каждый уровень хранилища антиматерии даёт 5 слотов. Каждый уровень двигателя на антиматерии или завода боеголовок занимает 1 слот."
  },
  "country_authority_if_unelected_add": {
   "en": "[concept_authority], without an Elected Government",
@@ -103,6 +95,14 @@
   "en": "Added, in points, to the government's chance of winning its suit against a firm's cartel where the antitrust law in force forbids that cartel. It counts in full whatever the [concept_judicial_independence], and the chance stays between 5% and 95%.",
   "ru": "Добавляется в пунктах к шансу правительства выиграть иск против картеля компании там, где действующий антимонопольный закон запрещает этот картель. Учитывается полностью независимо от [Concept('concept_judicial_independence','независимости судов')], а шанс остаётся между 5% и 95%."
  },
+ "country_climate_adaptation_rate_add": {
+  "en": "Climate Adaptation Rate",
+  "ru": "Скорость климатической адаптации"
+ },
+ "country_climate_adaptation_rate_add_desc": {
+  "en": "How much faster this country closes the gap between the [concept_temperature_anomaly] and the climate it is adapted to, which drives $gw_climate_dislocation$. Without it the country closes 5% of the gap a year.",
+  "ru": "Насколько быстрее страна сокращает разрыв между [Concept('concept_temperature_anomaly','температурной аномалией')] и климатом, к которому она адаптирована, что определяет показатель «$gw_climate_dislocation$». Без этого страна сокращает разрыв на 5% в год."
+ },
  "country_coal_export_tariffs_rate_add": {
   "en": "Maximum $coal$ Export Tariff Rate",
   "ru": "Максимальная ставка экспортной пошлины: $coal$"
@@ -124,24 +124,24 @@
   "ru": "Эффективность колониальной [Concept('concept_assimilation','ассимиляции')]"
  },
  "country_colonial_assim_effectiveness_add_desc": {
-  "en": "Per-month colonial-stability bonus contributed by laws and technologies while the Cultural [concept_assimilation] policy is active. Read by the [concept_colonial_stability] bar; visible in each contributing law and technology tooltip and in the policy button's preview.",
-  "ru": "Ежемесячный бонус к колониальной стабильности от законов и технологий, пока действует политика культурной [Concept('concept_assimilation','ассимиляции')]. Читается шкалой [Concept('concept_colonial_stability','колониальной стабильности')]; виден в подсказке каждого вносящего вклад закона и технологии и в предпросмотре кнопки политики."
+  "en": "A monthly bonus to the [concept_colonial_stability] bar, contributed by laws and technologies while the Cultural [concept_assimilation] policy is active. Each contributing law and technology shows it in its tooltip, and so does the policy button's preview.",
+  "ru": "Ежемесячный бонус к шкале [Concept('concept_colonial_stability','колониальной стабильности')], вносимый законами и технологиями, пока действует политика культурной [Concept('concept_assimilation','ассимиляции')]. Он виден в подсказке каждого вносящего вклад закона и технологии, а также в предпросмотре кнопки политики."
  },
  "country_colonial_garrison_effectiveness_add": {
   "en": "Colonial Garrison Effectiveness",
   "ru": "Эффективность колониального гарнизона"
  },
  "country_colonial_garrison_effectiveness_add_desc": {
-  "en": "Per-month colonial-stability bonus contributed by laws and technologies while the Military Garrison policy is active. Read by the [concept_colonial_stability] bar; visible in each contributing law and technology tooltip and in the policy button's preview.",
-  "ru": "Ежемесячный бонус к колониальной стабильности от законов и технологий, пока действует политика «Военный гарнизон». Читается шкалой [Concept('concept_colonial_stability','колониальной стабильности')]; виден в подсказке каждого вносящего вклад закона и технологии и в предпросмотре кнопки политики."
+  "en": "A monthly bonus to the [concept_colonial_stability] bar, contributed by laws and technologies while the Military Garrison policy is active. Each contributing law and technology shows it in its tooltip, and so does the policy button's preview.",
+  "ru": "Ежемесячный бонус к шкале [Concept('concept_colonial_stability','колониальной стабильности')], вносимый законами и технологиями, пока действует политика «Военный гарнизон». Он виден в подсказке каждого вносящего вклад закона и технологии, а также в предпросмотре кнопки политики."
  },
  "country_colonial_invest_effectiveness_add": {
   "en": "Colonial Investment Effectiveness",
   "ru": "Эффективность колониальных инвестиций"
  },
  "country_colonial_invest_effectiveness_add_desc": {
-  "en": "Per-month colonial-stability bonus contributed by laws and technologies while the Invest in Development policy is active. Read by the [concept_colonial_stability] bar; visible in each contributing law and technology tooltip and in the policy button's preview.",
-  "ru": "Ежемесячный бонус к колониальной стабильности от законов и технологий, пока действует политика «Инвестиции в развитие». Читается шкалой [Concept('concept_colonial_stability','колониальной стабильности')]; виден в подсказке каждого вносящего вклад закона и технологии и в предпросмотре кнопки политики."
+  "en": "A monthly bonus to the [concept_colonial_stability] bar, contributed by laws and technologies while the Development Investment policy is active. Each contributing law and technology shows it in its tooltip, and so does the policy button's preview.",
+  "ru": "Ежемесячный бонус к шкале [Concept('concept_colonial_stability','колониальной стабильности')], вносимый законами и технологиями, пока действует политика «Инвестиции в развитие». Он виден в подсказке каждого вносящего вклад закона и технологии, а также в предпросмотре кнопки политики."
  },
  "country_colonial_stability_drift_add": {
   "en": "[concept_colonial_stability] Drift",
@@ -268,8 +268,8 @@
   "ru": "Еженедельная эскалация в [Concept('concept_diplomatic_play','дипломатических играх')] против вас"
  },
  "country_defender_diplomatic_play_escalation_weekly_add_desc": {
-  "en": "A flat amount of [concept_escalation] added each week to every [concept_diplomatic_play] this country is the target of. Floored at 0; combine with the matching #V _mult#! to scale.",
-  "ru": "Фиксированное количество [Concept('concept_escalation','эскалации')], добавляемое каждую неделю к каждой [Concept('concept_diplomatic_play','дипломатической игре')], целью которой является эта страна. Не ниже 0; сочетайте с соответствующим #V _mult#! для масштабирования."
+  "en": "A flat amount of [concept_escalation] added each week to every [concept_diplomatic_play] this country is the target of. The result is floored at 0. Combine it with the matching #V _mult#! to scale it.",
+  "ru": "Фиксированное количество [Concept('concept_escalation','эскалации')], добавляемое каждую неделю к каждой [Concept('concept_diplomatic_play','дипломатической игре')], целью которой является эта страна. Результат не ниже 0. Сочетайте с соответствующим #V _mult#! для масштабирования."
  },
  "country_defender_diplomatic_play_escalation_weekly_mult": {
   "en": "Weekly Escalation in [Concept('concept_diplomatic_play', 'Diplomatic Plays')] Targeting You",
@@ -408,16 +408,16 @@
   "ru": "Повышает или понижает радикальность экологического движения в этой стране. Действующая национальная климатическая политика снижает её."
  },
  "country_family_limitation_literacy_mult": {
-  "en": "Family Limitation Among the Literate[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "ru": "Ограничение семьи среди грамотных[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Family Limitation Among the Literate[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ru": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Ограничение семьи среди грамотных[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "country_family_limitation_literacy_mult_desc": {
-  "en": "How readily a people who nearly all read take up family limitation, stopping at the family size they want by methods older than any modern one. A state church slows it; a secular state speeds it. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
-  "ru": "Насколько охотно народ, почти целиком умеющий читать, прибегает к ограничению семьи, останавливаясь на желаемом размере семьи методами старше любых современных. Государственная церковь замедляет его; светское государство ускоряет. Используется переписью на вкладке «Демография».[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+  "en": "How readily a people who nearly all read take up family limitation, stopping at the family size they want by methods older than any modern one. A state church slows it. A secular state speeds it. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "ru": "Насколько охотно народ, почти целиком умеющий читать, прибегает к ограничению семьи, останавливаясь на желаемом размере семьи методами старше любых современных. Государственная церковь замедляет его. Светское государство ускоряет. Используется переписью на вкладке «Демография».[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "country_family_policy_upkeep_mult": {
-  "en": "Family Policy Upkeep[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "ru": "Содержание семейной политики[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Family Policy Upkeep[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ru": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Содержание семейной политики[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "country_family_policy_upkeep_mult_desc": {
   "en": "The money upkeep of the Family Policy measures that cost money: $te_demog_ms_child_allowance$, $te_demog_ms_family_housing$, $te_demog_ms_parental_leave$ and $te_demog_ms_free_contraception$. A running measure's upkeep follows a change at the country's next yearly count. Used by the Family Policy section of the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
@@ -462,6 +462,14 @@
  "country_firm_secret_exposure_add_desc": {
   "en": "An increase or decrease, in points, to the yearly chance that each of a firm's secrets is exposed. A captured regulator and secret campaign money are such secrets. Proof against an unproven cartel is found at the same chance. A captured regulator lowers the chance of finding proof against its own firm's cartel. The chance stays between 0% and 50%.",
   "ru": "Повышение или снижение (в пунктах) годового шанса раскрытия каждого секрета компании. Такие секреты — захваченный регулятор и тайные деньги на кампанию. Доказательства против недоказанного картеля находятся с тем же шансом. Захваченный регулятор снижает шанс найти доказательства против картеля своей компании. Шанс держится между 0% и 50%."
+ },
+ "country_friction_heritage_weight_add": {
+  "en": "[concept_cultural_friction] Heritage Weight",
+  "ru": "Вес наследия в [Concept('concept_cultural_friction','культурном трении')]"
+ },
+ "country_friction_heritage_weight_add_desc": {
+  "en": "An increase or decrease to how much a newcomer's heritage counts toward Cultural Friction.",
+  "ru": "Увеличивает или уменьшает, насколько наследие вновь прибывшего учитывается в Культурном трении."
  },
  "country_gm_monument_ceremonial_share_add": {
   "en": "Grandeur of Every Monument in Legitimacy and Authority",
@@ -1003,9 +1011,13 @@
   "en": "Added, in points, to the government's chance of winning its case against a firm exposed hiring men to break its workers' strikes. It counts in full whatever the [concept_judicial_independence], and the chance stays between 5% and 95%.",
   "ru": "Добавляется в пунктах к шансу правительства выиграть дело против компании, уличённой в найме людей для подавления забастовок её рабочих. Учитывается полностью независимо от [Concept('concept_judicial_independence','независимости судов')], а шанс остаётся между 5% и 95%."
  },
+ "country_legislative_override_capacity_add": {
+  "en": "[Concept('concept_legislative_override_capacity','Legislative Override Capacity')]",
+  "ru": "[Concept('concept_legislative_override_capacity','Возможность законодательного преодоления')]"
+ },
  "country_legislative_override_capacity_add_desc": {
-  "en": "How easily this regime can bypass the normal legislative process. At 2 or more, the regime can decisively push laws through despite [Concept('concept_interest_group','Interest Group')] opposition; at 4 or more, it can force them through outright. Each point also trims the [concept_authority] cost — modestly below +5 (about -3% at +2, -9% at +4) and steeply beyond it (about -20% at +5, -50% at +8, -75% at +16). Forcing a law temporarily depletes capacity, recovering over about five years, so capacity above a threshold acts as a buffer that lets the regime act again sooner and at higher tiers. Authoritarian governance, suppressive policies, centralized state structures, surveillance technology, state institutions (policing, thought control, propaganda), and certain power bloc principles raise capacity; democratic suffrage, decentralization, feudal arrangements, and protected liberties lower it.",
-  "ru": "Насколько легко этот режим может обойти обычный законодательный процесс. При 2 и более режим может решительно проталкивать законы вопреки противодействию [Concept('concept_interest_group','групп интересов')]; при 4 и более — принимать их напрямую. Каждый пункт также снижает затраты [Concept('concept_authority','авторитета')] — умеренно ниже +5 (около −3% при +2, −9% при +4) и круто выше (около −20% при +5, −50% при +8, −75% при +16). Принуждение закона временно истощает потенциал, восстанавливающийся около пяти лет, поэтому потенциал выше порога служит запасом, позволяющим режиму действовать снова раньше и на более высоких уровнях. Потенциал повышают авторитарное управление, подавляющие политики, централизованные государственные структуры, технологии слежки, государственные институты (полиция, контроль мысли, пропаганда) и некоторые принципы силового блока; понижают демократическое избирательное право, децентрализация, феодальные порядки и защищённые свободы."
+  "en": "How easily this regime can bypass the normal legislative process. At 2 or more, the regime can decisively push laws through despite [Concept('concept_interest_group','Interest Group')] opposition. At 4 or more, the regime can force laws through outright.\\n\\nEach point also trims the [concept_authority] cost. The trim is modest below +5 (about -3% at +2 and -9% at +4) and steep beyond it (about -20% at +5, -50% at +8 and -75% at +16).\\n\\nForcing a law temporarily depletes capacity, which recovers over about five years. Capacity above a threshold therefore acts as a buffer that lets the regime act again sooner and at higher tiers.\\n\\nAuthoritarian governance, suppressive policies, centralized state structures, surveillance technology, state institutions (policing, thought control, propaganda) and certain power bloc principles raise capacity. Democratic suffrage, decentralization, feudal arrangements and protected liberties lower it.",
+  "ru": "Насколько легко этот режим может обойти обычный законодательный процесс. При 2 и более режим может решительно проталкивать законы вопреки противодействию [Concept('concept_interest_group','групп интересов')]. При 4 и более режим может принимать законы напрямую.\\n\\nКаждый пункт также снижает затраты [Concept('concept_authority','авторитета')]. Снижение умеренное ниже +5 (около −3% при +2 и −9% при +4) и крутое выше (около −20% при +5, −50% при +8 и −75% при +16).\\n\\nПринуждение закона временно истощает потенциал, который восстанавливается около пяти лет. Поэтому потенциал выше порога служит запасом, позволяющим режиму действовать снова раньше и на более высоких уровнях.\\n\\nПотенциал повышают авторитарное управление, подавляющие политики, централизованные государственные структуры, технологии слежки, государственные институты (полиция, контроль мысли, пропаганда) и некоторые принципы силового блока. Понижают его демократическое избирательное право, децентрализация, феодальные порядки и защищённые свободы."
  },
  "country_legitimacy_from_votes_if_elected_add": {
   "en": "[concept_legitimacy] from Votes, with an Elected Government",
@@ -1024,8 +1036,8 @@
   "ru": "Изменение порога [Concept('concept_power_bloc_leverage','рычагов влияния')], при котором [Concept('concept_power_bloc_leader','лидер силового блока')] может пригласить страну в свой [Concept('concept_power_bloc','силовой блок')]."
  },
  "country_longevity_care_price_fall_mult": {
-  "en": "Longevity Care Price Fall[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "ru": "Падение цен на медицину долголетия[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Longevity Care Price Fall[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ru": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Падение цен на медицину долголетия[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "country_longevity_care_price_fall_mult_desc": {
   "en": "How much faster the market price of longevity care falls each year, bringing it within reach of poorer people sooner. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
@@ -1132,8 +1144,8 @@
   "ru": "[concept_nuclear_program]: прогресс"
  },
  "country_nuclear_program_progress_mult_desc": {
-  "en": "Multiplies the rate at which this country's [concept_nuclear_program] progress accrues. Values greater than 0 speed progress; negative values slow it.",
-  "ru": "Умножает скорость, с которой накапливается прогресс [Concept('concept_nuclear_program','ядерной программы')] этой страны. Значения больше 0 ускоряют прогресс; отрицательные замедляют его."
+  "en": "Multiplies the rate at which this country's [concept_nuclear_program] progress accrues. Values greater than 0 speed progress. Negative values slow it.",
+  "ru": "Умножает скорость, с которой накапливается прогресс [Concept('concept_nuclear_program','ядерной программы')] этой страны. Значения больше 0 ускоряют прогресс. Отрицательные значения замедляют его."
  },
  "country_nuclear_weapon_attack_success_add": {
   "en": "[concept_nuclear_strike] Success Chance",
@@ -1196,8 +1208,8 @@
   "ru": "Еженедельная эскалация в [Concept('concept_diplomatic_play','дипломатических играх')], к которым вы присоединились"
  },
  "country_participant_diplomatic_play_escalation_weekly_add_desc": {
-  "en": "A flat amount of [concept_escalation] added each week to every [concept_diplomatic_play] this country is a committed participant in (either side). Floored at 0; stacks with the role-specific aggressor / defender contributions when applicable.",
-  "ru": "Фиксированное количество [Concept('concept_escalation','эскалации')], добавляемое каждую неделю к каждой [Concept('concept_diplomatic_play','дипломатической игре')], в которой эта страна является полноценным участником (с любой стороны). Не ниже 0; складывается с вкладами конкретных ролей агрессора и защитника, когда применимо."
+  "en": "A flat amount of [concept_escalation] added each week to every [concept_diplomatic_play] this country is a committed participant in, on either side. The result is floored at 0. When the country is also the aggressor or the defender, this stacks with that role's contribution.",
+  "ru": "Фиксированное количество [Concept('concept_escalation','эскалации')], добавляемое каждую неделю к каждой [Concept('concept_diplomatic_play','дипломатической игре')], в которой эта страна является полноценным участником, с любой стороны. Результат не ниже 0. Когда страна одновременно агрессор или защитник, значение складывается с вкладом этой роли."
  },
  "country_participant_diplomatic_play_escalation_weekly_mult": {
   "en": "Weekly Escalation in [Concept('concept_diplomatic_play', 'Diplomatic Plays')] You Joined",
@@ -1212,8 +1224,8 @@
   "ru": "Скорость корректировки ключевой ставки"
  },
  "country_policy_rate_drift_speed_mult_desc": {
-  "en": "How quickly the policy rate closes on the target your central bank is steering for. At the baseline it covers about a third of a point a month, so a small change of course takes seasons rather than weeks. While inflation is far from its target too, it covers up to a sixth of the distance a month, so a bank chasing a runaway inflation closes most of the way in about a year.",
-  "ru": "Как быстро ключевая ставка сближается с целью, к которой стремится ваш центральный банк. На базовом уровне она преодолевает около трети пункта в месяц, поэтому небольшое изменение курса занимает сезоны, а не недели. Пока инфляция тоже далека от цели, она преодолевает до шестой части расстояния в месяц, так что банк, гонящийся за галопирующей инфляцией, проходит большую часть пути примерно за год."
+  "en": "How quickly the policy rate closes on the target your central bank is steering for. At the baseline, the rate moves at least about 0.33 points a month, so a small change of course takes seasons rather than weeks. While inflation is also far from its target, the rate moves up to about 17% of the distance a month. A bank chasing a runaway inflation therefore closes most of the way in about a year.",
+  "ru": "Как быстро ключевая ставка сближается с целью, к которой стремится ваш центральный банк. На базовом уровне ставка смещается не менее чем примерно на 0,33 пункта в месяц, поэтому небольшое изменение курса занимает сезоны, а не недели. Пока инфляция тоже далека от цели, ставка смещается до 17% расстояния в месяц. Поэтому банк, гонящийся за галопирующей инфляцией, проходит большую часть пути примерно за год."
  },
  "country_policy_rate_floor_add": {
   "en": "Lowest Policy Rate",
@@ -1222,6 +1234,126 @@
  "country_policy_rate_floor_add_desc": {
   "en": "The lowest rate your central bank is able to set. Normally nothing below zero: charge savers to keep money in a bank and they will keep it in cash instead. A currency with no cash to keep can be pushed past that point.",
   "ru": "Наименьшая ставка, которую способен установить ваш центральный банк. Обычно не ниже нуля: если брать со вкладчиков плату за хранение денег в банке, они станут держать их наличными. Валюту, у которой нет наличных, можно опустить ниже этой отметки."
+ },
+ "country_pv_asm_cost_mult": {
+  "en": "Assembly and Uniform Restrictions Upkeep",
+  "ru": "Содержание ограничений на собрания и форму одежды"
+ },
+ "country_pv_asm_cost_mult_desc": {
+  "en": "How much more or less authority each organization under assembly and uniform restrictions takes.",
+  "ru": "Насколько больше или меньше авторитета требует каждая организация, на которую наложены ограничения на собрания и форму одежды."
+ },
+ "country_pv_champ_cost_mult": {
+  "en": "National Champion Upkeep",
+  "ru": "Содержание национальных чемпионов"
+ },
+ "country_pv_champ_cost_mult_desc": {
+  "en": "How much more or less authority each National Champion takes. A champion never costs less than 25% of its base.",
+  "ru": "Насколько больше или меньше авторитета требует каждый национальный чемпион. Чемпион никогда не обходится дешевле 25% от базовой стоимости."
+ },
+ "country_pv_excl_cost_mult": {
+  "en": "Exclusive Representation Upkeep",
+  "ru": "Содержание исключительного представительства"
+ },
+ "country_pv_excl_cost_mult_desc": {
+  "en": "How much more or less authority each organization with exclusive representation takes.",
+  "ru": "Насколько больше или меньше авторитета требует каждая организация с исключительным представительством."
+ },
+ "country_pv_gold_cost_mult": {
+  "en": "Golden Share Upkeep",
+  "ru": "Содержание золотых акций"
+ },
+ "country_pv_gold_cost_mult_desc": {
+  "en": "How much more or less bureaucracy each golden share the state holds in a firm takes.",
+  "ru": "Насколько больше или меньше бюрократии требует каждая золотая акция, которой государство владеет в компании."
+ },
+ "country_pv_ip_cost_mult": {
+  "en": "Compulsory Licensing Upkeep",
+  "ru": "Содержание принудительного лицензирования"
+ },
+ "country_pv_ip_cost_mult_desc": {
+  "en": "How much more or less authority each firm whose patents are licensed by order takes.",
+  "ru": "Насколько больше или меньше авторитета требует каждая компания, патенты которой лицензируются по приказу."
+ },
+ "country_pv_media_cost_mult": {
+  "en": "State Media Access Upkeep",
+  "ru": "Содержание доступа к государственным СМИ"
+ },
+ "country_pv_media_cost_mult_desc": {
+  "en": "How much more or less authority each organization with access to the state's media takes.",
+  "ru": "Насколько больше или меньше авторитета требует каждая организация с доступом к государственным СМИ."
+ },
+ "country_pv_media_legit_add": {
+  "en": "State Media Access Legitimacy Cost",
+  "ru": "Цена легитимности за доступ к государственным СМИ"
+ },
+ "country_pv_media_legit_add_desc": {
+  "en": "The legitimacy each grant of access to the state's media costs while it stands.",
+  "ru": "Легитимность, которой стоит каждое предоставление доступа к государственным СМИ, пока оно действует."
+ },
+ "country_pv_ovo_cost_mult": {
+  "en": "Special Oversight Upkeep, Organizations",
+  "ru": "Содержание особого надзора: организации"
+ },
+ "country_pv_ovo_cost_mult_desc": {
+  "en": "How much more or less bureaucracy each organization under special oversight takes.",
+  "ru": "Насколько больше или меньше бюрократии требует каждая организация под особым надзором."
+ },
+ "country_pv_ovs_cost_mult": {
+  "en": "Special Oversight Upkeep, Firms",
+  "ru": "Содержание особого надзора: компании"
+ },
+ "country_pv_ovs_cost_mult_desc": {
+  "en": "How much more or less bureaucracy each firm under special oversight takes.",
+  "ru": "Насколько больше или меньше бюрократии требует каждая компания под особым надзором."
+ },
+ "country_pv_pat_cost_mult": {
+  "en": "Patronage Upkeep",
+  "ru": "Содержание покровительства"
+ },
+ "country_pv_pat_cost_mult_desc": {
+  "en": "How much more or less bureaucracy and authority each grant of patronage appointments takes. A grant never costs less than 25% of its base.",
+  "ru": "Насколько больше или меньше бюрократии и авторитета требует каждое предоставление назначений по протекции. Предоставление никогда не обходится дешевле 25% от базовой стоимости."
+ },
+ "country_pv_pat_legit_add": {
+  "en": "Patronage Legitimacy Cost",
+  "ru": "Цена легитимности за покровительство"
+ },
+ "country_pv_pat_legit_add_desc": {
+  "en": "The legitimacy each grant of patronage appointments costs while it stands.",
+  "ru": "Легитимность, которой стоит каждое предоставление назначений по протекции, пока оно действует."
+ },
+ "country_pv_proc_cost_mult": {
+  "en": "Procurement Contract Upkeep",
+  "ru": "Содержание государственных контрактов"
+ },
+ "country_pv_proc_cost_mult_desc": {
+  "en": "How much more or less authority each procurement contract takes. The contract's weekly payments follow the firm, not the law. A contract never costs less than 25% of its base authority.",
+  "ru": "Насколько больше или меньше авторитета требует каждый государственный контракт. Еженедельные выплаты по контракту зависят от компании, а не от закона. Контракт никогда не требует меньше 25% базового авторитета."
+ },
+ "country_pv_seat_cost_mult": {
+  "en": "Council Seat Upkeep",
+  "ru": "Содержание мест в совете"
+ },
+ "country_pv_seat_cost_mult_desc": {
+  "en": "How much more or less authority each council seat granted to a firm takes. A seat never costs less than 25% of its base.",
+  "ru": "Насколько больше или меньше авторитета требует каждое место в совете, предоставленное компании. Место никогда не обходится дешевле 25% от базовой стоимости."
+ },
+ "country_pv_thr_cost_mult": {
+  "en": "Throttling Upkeep",
+  "ru": "Содержание ограничений СМИ"
+ },
+ "country_pv_thr_cost_mult_desc": {
+  "en": "How much more or less authority each organization whose outlets are throttled takes.",
+  "ru": "Насколько больше или меньше авторитета требует каждая организация, чьи СМИ ограничены."
+ },
+ "country_pv_util_cost_mult": {
+  "en": "Public Utility Designation Upkeep",
+  "ru": "Содержание статуса коммунального предприятия"
+ },
+ "country_pv_util_cost_mult_desc": {
+  "en": "How much more or less bureaucracy and authority each firm designated a public utility takes.",
+  "ru": "Насколько больше или меньше бюрократии и авторитета требует каждая компания, признанная коммунальным предприятием."
  },
  "country_rights_law_enactment_success_add": {
   "en": "Enactment Success of Rights Laws",
@@ -1236,8 +1368,8 @@
   "ru": "Премия за риск"
  },
  "country_risk_premium_add_desc": {
-  "en": "The part of a government's borrowing rate that comes from what is #b happening#!: the state of the financial cycle, emergency interventions, the outcome of banking crises, the weight of debt already owed, and any default in living memory. It is charged #b on top of#! the country's credit standing, after the floor that standing cannot fall below — so a crisis always costs a country, however sound its finances, and relief measures can pull the charge back down again.",
-  "ru": "Часть ставки заимствования правительства, которая зависит от того, что #b происходит#!: состояния финансового цикла, экстренных интервенций, исхода банковских кризисов, тяжести уже накопленных долгов и любого дефолта, памятного современникам. Она взимается #b сверх#! кредитоспособности страны, после нижней границы, ниже которой эта кредитоспособность упасть не может, — поэтому кризис всегда обходится стране дорого, как бы ни были прочны её финансы, а меры помощи могут снова снизить эту плату."
+  "en": "The part of a government's borrowing rate that comes from what is #b happening#!. It covers the state of the financial cycle, emergency interventions, the outcome of banking crises, the weight of debt already owed and any default in living memory. The country pays it #b on top of#! its credit standing, after the floor that standing cannot fall below. A crisis therefore always costs a country, however sound its finances, and relief measures can pull the charge back down again.",
+  "ru": "Часть ставки заимствования правительства, которая зависит от того, что #b происходит#!. Она охватывает состояние финансового цикла, экстренные интервенции, исход банковских кризисов, тяжесть уже накопленных долгов и любой дефолт, памятный современникам. Страна платит её #b сверх#! своей кредитоспособности, после нижней границы, ниже которой эта кредитоспособность упасть не может. Поэтому кризис всегда обходится стране дорого, как бы ни были прочны её финансы, а меры помощи могут снова снизить эту плату."
  },
  "country_seabed_claim_floor_add": {
   "en": "Unused Seabed Claims Kept Each January",
@@ -1292,32 +1424,32 @@
   "ru": "Смещение: [concept_sol_expectations|l], [concept_lower_strata|l]"
  },
  "country_sol_expectations_lower_offset_add_desc": {
-  "en": "Adjusts how much the lower class expects relative to the country average. Positive values raise the expectations of the poor; negative values mean they are more accustomed to hardship.",
-  "ru": "Определяет, насколько больше или меньше среднего по стране ожидает низший класс. Положительные значения повышают ожидания бедных, отрицательные означают, что они больше привыкли к лишениям."
+  "en": "Adjusts how much the lower class expects relative to the country average. Positive values raise the expectations of the poor. Negative values mean they are more accustomed to hardship.",
+  "ru": "Определяет, насколько больше или меньше среднего по стране ожидает низший класс. Положительные значения повышают ожидания бедных. Отрицательные означают, что они больше привыкли к лишениям."
  },
  "country_sol_expectations_lower_offset_mult": {
   "en": "[concept_sol_expectations] [concept_lower_strata] Offset Scale",
   "ru": "[concept_sol_expectations]: [concept_lower_strata], масштаб смещения"
  },
  "country_sol_expectations_lower_offset_mult_desc": {
-  "en": "Percentage scaling of the lower class expectation offset. Positive values amplify their expectations; negative values dampen them.",
-  "ru": "Процентное масштабирование смещения ожиданий низшего класса. Положительные значения усиливают его ожидания, отрицательные ослабляют."
+  "en": "Percentage scaling of the lower class expectation offset. Positive values amplify their expectations. Negative values dampen them.",
+  "ru": "Процентное масштабирование смещения ожиданий низшего класса. Положительные значения усиливают его ожидания. Отрицательные ослабляют."
  },
  "country_sol_expectations_middle_offset_add": {
   "en": "[concept_sol_expectations] [concept_middle_strata] Offset",
   "ru": "[concept_sol_expectations]: [concept_middle_strata], смещение"
  },
  "country_sol_expectations_middle_offset_add_desc": {
-  "en": "Adjusts how much the middle class expects relative to the country average. Positive values raise middle-class expectations; negative values make them more accepting of modest living standards.",
-  "ru": "Определяет, насколько больше или меньше среднего по стране ожидает средний класс. Положительные значения повышают его ожидания, отрицательные делают его более терпимым к скромному уровню жизни."
+  "en": "Adjusts how much the middle class expects relative to the country average. Positive values raise middle-class expectations. Negative values make them more accepting of modest living standards.",
+  "ru": "Определяет, насколько больше или меньше среднего по стране ожидает средний класс. Положительные значения повышают его ожидания. Отрицательные делают его более терпимым к скромному уровню жизни."
  },
  "country_sol_expectations_middle_offset_mult": {
   "en": "[concept_sol_expectations] [concept_middle_strata] Offset Scale",
   "ru": "[concept_sol_expectations]: [concept_middle_strata], масштаб смещения"
  },
  "country_sol_expectations_middle_offset_mult_desc": {
-  "en": "Percentage scaling of the middle class expectation offset. Positive values amplify their expectations; negative values dampen them.",
-  "ru": "Процентное масштабирование смещения ожиданий среднего класса. Положительные значения усиливают его ожидания, отрицательные ослабляют."
+  "en": "Percentage scaling of the middle class expectation offset. Positive values amplify their expectations. Negative values dampen them.",
+  "ru": "Процентное масштабирование смещения ожиданий среднего класса. Положительные значения усиливают его ожидания. Отрицательные ослабляют."
  },
  "country_sol_expectations_offset_mult": {
   "en": "[concept_sol_expectations] Offset Scale",
@@ -1356,24 +1488,24 @@
   "ru": "[concept_sol_expectations]: целевое смещение"
  },
  "country_sol_expectations_target_add_desc": {
-  "en": "Offsets the target that the population's [concept_sol_expectations] converge toward. Positive values mean people permanently expect more than their actual [concept_sol]; negative values mean they expect less.",
-  "ru": "Смещает цель, к которой сходятся [concept_sol_expectations|l] населения. Положительные значения означают, что люди постоянно ждут больше, чем даёт их фактический [concept_sol|l], отрицательные — что ждут меньше."
+  "en": "Offsets the target that the population's [concept_sol_expectations] converge toward. Positive values mean people permanently expect more than their actual [concept_sol]. Negative values mean they expect less.",
+  "ru": "Смещает цель, к которой сходятся [concept_sol_expectations|l] населения. Положительные значения означают, что люди постоянно ждут больше, чем даёт их фактический [concept_sol|l]. Отрицательные означают, что они ждут меньше."
  },
  "country_sol_expectations_upper_offset_add": {
   "en": "[concept_sol_expectations] [concept_upper_strata] Offset",
   "ru": "[concept_sol_expectations]: [concept_upper_strata], смещение"
  },
  "country_sol_expectations_upper_offset_add_desc": {
-  "en": "Adjusts how much the upper class expects relative to the country average. Positive values mean the wealthy expect even more luxury; negative values mean they are more in touch with common living standards.",
-  "ru": "Определяет, насколько больше или меньше среднего по стране ожидает высший класс. Положительные значения означают, что богатые ждут ещё больше роскоши, отрицательные — что они ближе к обычному уровню жизни."
+  "en": "Adjusts how much the upper class expects relative to the country average. Positive values mean the wealthy expect even more luxury. Negative values mean they are more in touch with common living standards.",
+  "ru": "Определяет, насколько больше или меньше среднего по стране ожидает высший класс. Положительные значения означают, что богатые ждут ещё больше роскоши. Отрицательные означают, что они ближе к обычному уровню жизни."
  },
  "country_sol_expectations_upper_offset_mult": {
   "en": "[concept_sol_expectations] [concept_upper_strata] Offset Scale",
   "ru": "[concept_sol_expectations]: [concept_upper_strata], масштаб смещения"
  },
  "country_sol_expectations_upper_offset_mult_desc": {
-  "en": "Percentage scaling of the upper class expectation offset. Positive values amplify their expectations; negative values dampen them.",
-  "ru": "Процентное масштабирование смещения ожиданий высшего класса. Положительные значения усиливают его ожидания, отрицательные ослабляют."
+  "en": "Percentage scaling of the upper class expectation offset. Positive values amplify their expectations. Negative values dampen them.",
+  "ru": "Процентное масштабирование смещения ожиданий высшего класса. Положительные значения усиливают его ожидания. Отрицательные ослабляют."
  },
  "country_solar_receiver_max_level_add": {
   "en": "Available Solar Receiver Slots",
@@ -1494,6 +1626,22 @@
  "country_st_res_ammunition_decay_add_desc": {
   "en": "Fraction of the ammunition stockpile lost to degradation per year.",
   "ru": "Доля запаса боеприпасов, которую ежегодно съедает порча."
+ },
+ "country_st_res_antimatter_capacity_add": {
+  "en": "$antimatter$ Reserve Capacity",
+  "ru": "$antimatter$: вместимость резерва"
+ },
+ "country_st_res_antimatter_capacity_add_desc": {
+  "en": "Maximum antimatter that can be held in the national strategic reserve.",
+  "ru": "Максимальное количество антиматерии, которое можно хранить в национальном стратегическом резерве."
+ },
+ "country_st_res_antimatter_decay_add": {
+  "en": "$antimatter$ Reserve Decay",
+  "ru": "$antimatter$: убыль резерва"
+ },
+ "country_st_res_antimatter_decay_add_desc": {
+  "en": "Fraction of the antimatter stockpile lost per year. Magnetic traps leak, and whatever touches the walls annihilates.",
+  "ru": "Доля запаса антиматерии, теряемая за год. Магнитные ловушки протекают, а всё, что касается стенок, аннигилирует."
  },
  "country_st_res_artillery_capacity_add": {
   "en": "$artillery$ Reserve Capacity",
@@ -1772,16 +1920,16 @@
   "ru": "Сеньораж [Concept('concept_banking_common_currency','общей валюты')]"
  },
  "country_te_mon_issuer_seigniorage_gdp_add_desc": {
-  "en": "What the leader mints a year, as a share of its own GDP, once a member has adopted its currency: the figure times the currency's [concept_banking_currency_reach], before its bonuses to [concept_budget_minting], which multiply it as they do everything it mints. With $law_digital_currency$ and all five finance technologies the leader mints #v 75%#! more.",
-  "ru": "Сколько лидер чеканит за год, в долях собственного ВВП, когда участник принял его валюту: значение, умноженное на [Concept('concept_banking_currency_reach','охват валюты')], до учёта бонусов к [Concept('concept_budget_minting','чеканке')], которые умножают его так же, как и всё, что он чеканит. При законе «$law_digital_currency$» и всех пяти финансовых технологиях лидер чеканит на #v 75%#! больше."
+  "en": "What the leader mints a year, as a share of its own GDP, once a member has adopted its currency. The leader mints this figure times the currency's [concept_banking_currency_reach], before its bonuses to [concept_budget_minting]. Those bonuses multiply the result, as they do everything the leader mints. With $law_digital_currency$ and all five finance technologies the leader mints #v 75%#! more.",
+  "ru": "Сколько лидер чеканит за год, в долях собственного ВВП, когда участник принял его валюту. Лидер чеканит это значение, умноженное на [Concept('concept_banking_currency_reach','охват валюты')], до учёта бонусов к [Concept('concept_budget_minting','чеканке')]. Эти бонусы умножают результат, как и всё, что чеканит лидер. При законе «$law_digital_currency$» и всех пяти финансовых технологиях лидер чеканит на #v 75%#! больше."
  },
  "country_te_mon_minting_gdp_add": {
   "en": "Money Created a Year, of GDP",
   "ru": "Создаваемые деньги за год, в долях ВВП"
  },
  "country_te_mon_minting_gdp_add_desc": {
-  "en": "Spending your bank pays for with money it creates rather than money you borrow. The figure is before your bonuses to [concept_budget_minting], which multiply it as they do everything you mint: with $law_digital_currency$ and all five finance technologies you mint #v 75%#! more, and less while your $banking_dash_mon_band_label$ is $banking_dash_price_band_very_high$ or $banking_dash_price_band_hyper$. For a small economy, a step adds about 20% to an ordinary mint. The ordinary mint stops growing past a certain size, so for a large economy a step adds a good deal more.",
-  "ru": "Расходы, которые ваш банк оплачивает деньгами, созданными им, а не заёмными. Цифра дана до ваших бонусов к [Concept('concept_budget_minting', 'чеканке')], которые умножают её, как и всё, что вы чеканите: при законе «$law_digital_currency$» и всех пяти финансовых технологиях вы чеканите на #v 75%#! больше, и меньше, пока ваш «$banking_dash_mon_band_label$» — «$banking_dash_price_band_very_high$» или «$banking_dash_price_band_hyper$». Для малой экономики ступень добавляет около 20% к обычной чеканке. Обычная чеканка перестаёт расти после определённого размера, поэтому для крупной экономики ступень добавляет намного больше."
+  "en": "Spending your bank pays for with money it creates rather than money you borrow. The figure is before your bonuses to [concept_budget_minting]. Those bonuses multiply it, as they do everything you mint, and with $law_digital_currency$ and all five finance technologies you mint #v 75%#! more. You mint less while your $banking_dash_mon_band_label$ is $banking_dash_price_band_very_high$ or $banking_dash_price_band_hyper$. For a small economy, a step adds about 20% to an ordinary mint. The ordinary mint stops growing past a certain size, so for a large economy a step adds a good deal more.",
+  "ru": "Расходы, которые ваш банк оплачивает деньгами, созданными им, а не заёмными. Значение дано до ваших бонусов к [Concept('concept_budget_minting','чеканке')]. Эти бонусы умножают его, как и всё, что вы чеканите, и при законе «$law_digital_currency$» и всех пяти финансовых технологиях вы чеканите на #v 75%#! больше. Вы чеканите меньше, пока ваш «$banking_dash_mon_band_label$» — «$banking_dash_price_band_very_high$» или «$banking_dash_price_band_hyper$». Для малой экономики ступень добавляет около 20% к обычной чеканке. Обычная чеканка перестаёт расти после определённого размера, поэтому для крупной экономики ступень добавляет намного больше."
  },
  "country_te_mon_printing_pressure_add": {
   "en": "Price Pressure from Printed Money",
@@ -1831,6 +1979,30 @@
   "en": "Adds this many [concept_power_bloc_principle] slots to a [concept_power_bloc] this country leads, up to #v 8#! in all. The $rule_te_principle_slots_rule$ game rule's $setting_te_principle_slots_four$ setting turns these slots off.",
   "ru": "Добавляет [Concept('concept_power_bloc','силовому блоку')], который возглавляет эта страна, столько ячеек [Concept('concept_power_bloc_principle','принципов')], всего до #v 8#!. Настройка «$setting_te_principle_slots_four$» правила «$rule_te_principle_slots_rule$» отключает эти ячейки."
  },
+ "country_te_rb_bloc_relief_max_mult": {
+  "en": "Relief from Cooperative Blocs",
+  "ru": "Облегчение от кооперирующихся блоков"
+ },
+ "country_te_rb_bloc_relief_max_mult_desc": {
+  "en": "The most of the Regional Diversity drag that regional blocs relieve when they cooperate with the government, each by its share of the country.",
+  "ru": "Наибольшая доля торможения от Регионального разнообразия, которую снимают региональные блоки, когда сотрудничают с правительством, каждый в соответствии со своей долей в стране."
+ },
+ "country_te_rb_culture_diversity_mult": {
+  "en": "Regional Diversity from Other Cultures",
+  "ru": "Региональное разнообразие от других культур"
+ },
+ "country_te_rb_culture_diversity_mult_desc": {
+  "en": "How much less a state whose people are mostly not of the primary cultures adds to the country's Regional Diversity. Regions that govern, teach and judge in their own languages pull less against the center. Faith and the economy count in full.",
+  "ru": "Насколько меньше вклад области, население которой в основном не принадлежит к основным культурам, в Региональное разнообразие страны. Регионы, где управляют, учат и судят на своих языках, слабее тянут против центра. Вера и экономика учитываются полностью."
+ },
+ "country_te_rb_diversity_weight_mult": {
+  "en": "Regional Diversity Borne",
+  "ru": "Бремя регионального разнообразия"
+ },
+ "country_te_rb_diversity_weight_mult_desc": {
+  "en": "How much of the country's Regional Diversity weighs on its administration: fewer taxes collected in outlying states, a costlier bureaucracy and more radical movements.",
+  "ru": "Насколько Региональное разнообразие страны давит на её управление: меньше налогов собирается в отдалённых областях, бюрократия дороже, а радикальных движений больше."
+ },
  "country_te_rc_pool_cap_share_add": {
   "en": "Members’ Research on the [concept_innovation] Cap",
   "ru": "Исследования членов в пределе [Concept('concept_innovation','инноваций')]"
@@ -1868,8 +2040,8 @@
   "ru": "Давление на зарплаты"
  },
  "country_wage_pressure_add_desc": {
-  "en": "Standing upward pressure on prices coming from wages — how far above expectations inflation settles while these labor and welfare laws stand. Workers who can bargain, and workers with an income floor beneath them, cost employers more, and employers pass that on. It is tracked apart from every other source of inflation because the same laws pay it back when prices are under control: while inflation is in the #b stable band#!, every #v 0.1%#! of wage pressure also nudges down what your #b lower strata expect#! of life — the pay rise was real, so the disappointment is smaller — and adds to your #b financial momentum#!, because money that holds its value gets spent. Outside that band the dividend stops, and it is never paid to a #b command economy#! or a #b dollarized#! country, neither of which earned the stability it would be paid for. Once headline inflation reaches #v 8%#! these laws count a #b second time#!, as workers who expect prices to keep rising start bargaining for the rise in advance. Laws that suppress wages carry a negative figure instead, and are paid no dividend.",
-  "ru": "Постоянное давление на рост цен со стороны зарплат: насколько выше ожиданий устанавливается инфляция, пока действуют эти трудовые и социальные законы. Работники, способные торговаться, и работники с гарантированным минимальным доходом обходятся нанимателям дороже, и наниматели перекладывают это на цены. Оно учитывается отдельно от всех прочих источников инфляции, потому что те же законы возвращают его, когда цены под контролем: пока инфляция в #b стабильном диапазоне#!, каждые #v 0,1%#! давления на зарплаты также слегка снижают то, что #b низшие слои ожидают#! от жизни (повышение зарплат было реальным, поэтому разочарование меньше), и добавляют к вашему #b банковскому импульсу#!, ведь деньги, сохраняющие стоимость, тратятся. Вне этого диапазона дивиденд прекращается, и он никогда не выплачивается #b командной экономике#! или #b долларизованной#! стране: ни одна из них не заработала стабильность, за которую он выплачивается. Когда общая инфляция достигает #v 8%#!, эти законы учитываются #b второй раз#!, поскольку работники, ожидающие дальнейшего роста цен, начинают заранее торговаться за повышение. Законы, подавляющие зарплаты, несут вместо этого отрицательное значение, и дивиденд по ним не выплачивается."
+  "en": "Standing upward pressure on prices coming from wages: how far above expectations inflation settles while these labor and welfare laws stand. Workers who can bargain, and workers with an income floor beneath them, cost employers more, and employers pass that on.\\n\\nThe game tracks wage pressure apart from every other source of inflation, because the same laws pay it back when prices are under control. While inflation is in the #b stable band#!, every #v 0.1%#! of wage pressure has two effects:\\n• It nudges down what your #b lower strata expect#! of life, since the pay rise was real and the disappointment is smaller.\\n• It adds to your #b financial momentum#!, because money that holds its value gets spent.\\n\\nOutside that band the dividend stops. A #b command economy#! or a #b dollarized#! country never receives it, since neither earned the stability it would be paid for. Once headline inflation reaches #v 8%#!, these laws count a #b second time#!, as workers who expect prices to keep rising start bargaining for the rise in advance. Laws that suppress wages carry a negative figure instead, and are paid no dividend.",
+  "ru": "Постоянное давление на рост цен со стороны зарплат: насколько выше ожиданий устанавливается инфляция, пока действуют эти трудовые и социальные законы. Работники, способные торговаться, и работники с гарантированным минимальным доходом обходятся нанимателям дороже, и наниматели перекладывают это на цены.\\n\\nИгра учитывает давление на зарплаты отдельно от всех прочих источников инфляции, потому что те же законы возвращают его, когда цены под контролем. Пока инфляция в #b стабильном диапазоне#!, каждые #v 0,1%#! давления на зарплаты дают два эффекта:\\n• Они слегка снижают то, что #b низшие слои ожидают#! от жизни, поскольку повышение зарплат было реальным, а разочарование меньше.\\n• Они добавляют к вашему #b банковскому импульсу#!, ведь деньги, сохраняющие стоимость, тратятся.\\n\\nВне этого диапазона дивиденд прекращается. #b Командная экономика#! или #b долларизованная#! страна никогда его не получает, поскольку ни одна из них не заработала стабильность, за которую он выплачивается. Когда общая инфляция достигает #v 8%#!, эти законы учитываются #b второй раз#!, поскольку работники, ожидающие дальнейшего роста цен, начинают заранее торговаться за повышение. Законы, подавляющие зарплаты, несут вместо этого отрицательное значение, и дивиденд по ним не выплачивается."
  },
  "country_wealth_concentration_economy_add": {
   "en": "[concept_inheritance_concentration]: Economic Laws",
@@ -1892,8 +2064,8 @@
   "ru": "[concept_inheritance_concentration]: общественные блага"
  },
  "country_wealth_concentration_public_goods_add_desc": {
-  "en": "Moves every state's [concept_inheritance_concentration] target: whether health care, schooling and ideas are provided to all or sold to those who can pay. Private provision and strict intellectual property raise it; public provision lowers it.",
-  "ru": "Сдвигает цель [concept_inheritance_concentration|l] в каждой области: предоставляются ли здравоохранение, школы и идеи всем или продаются тем, кто может заплатить. Частное обеспечение и строгая интеллектуальная собственность повышают её, государственное обеспечение понижает."
+  "en": "Moves every state's [concept_inheritance_concentration] target: whether health care, schooling and ideas are provided to all or sold to those who can pay. Private provision and strict intellectual property raise it. Public provision lowers it.",
+  "ru": "Сдвигает цель [Concept('concept_inheritance_concentration','династического богатства')] в каждой области: предоставляются ли здравоохранение, школы и идеи всем или продаются тем, кто может заплатить. Частное обеспечение и строгая интеллектуальная собственность повышают её. Государственное обеспечение понижает."
  },
  "country_wealth_concentration_slavery_add": {
   "en": "[concept_inheritance_concentration]: Slavery",
@@ -1950,6 +2122,22 @@
  "goods_input_aeroplanes_mult_desc": {
   "en": "The amount of @aeroplanes! $aeroplanes$ consumed by buildings",
   "ru": "Количество @aeroplanes! $aeroplanes$, потребляемое зданиями"
+ },
+ "goods_input_antimatter_add": {
+  "en": "@antimatter! $antimatter$ Input",
+  "ru": "Затраты: @antimatter! $antimatter$"
+ },
+ "goods_input_antimatter_add_desc": {
+  "en": "The amount of @antimatter! $antimatter$ consumed by buildings",
+  "ru": "Количество товара @antimatter! $antimatter$, потребляемое зданиями"
+ },
+ "goods_input_antimatter_mult": {
+  "en": "@antimatter! $antimatter$ Input",
+  "ru": "Затраты: @antimatter! $antimatter$"
+ },
+ "goods_input_antimatter_mult_desc": {
+  "en": "The amount of @antimatter! $antimatter$ consumed by buildings",
+  "ru": "Количество товара @antimatter! $antimatter$, потребляемое зданиями"
  },
  "goods_input_coal_mult": {
   "en": "@coal! $coal$ Input",
@@ -2230,6 +2418,22 @@
  "goods_output_advanced_materials_mult_desc": {
   "en": "The amount of @advanced_materials! $advanced_materials$ produced by buildings",
   "ru": "Количество @advanced_materials! $advanced_materials$, производимое зданиями"
+ },
+ "goods_output_antimatter_add": {
+  "en": "@antimatter! $antimatter$ Output",
+  "ru": "Выпуск: @antimatter! $antimatter$"
+ },
+ "goods_output_antimatter_add_desc": {
+  "en": "The amount of @antimatter! $antimatter$ produced by buildings",
+  "ru": "Количество товара @antimatter! $antimatter$, производимое зданиями"
+ },
+ "goods_output_antimatter_mult": {
+  "en": "Building @antimatter! $antimatter$ output",
+  "ru": "Выпуск зданиями: @antimatter! $antimatter$"
+ },
+ "goods_output_antimatter_mult_desc": {
+  "en": "A bonus or penalty to the amount of @antimatter! $antimatter$ produced by buildings",
+  "ru": "Бонус или штраф к количеству товара @antimatter! $antimatter$, производимому зданиями"
  },
  "goods_output_clothes_mult": {
   "en": "Building @clothes! $clothes$ output",
@@ -2659,6 +2863,14 @@
   "en": "A bonus or penalty to the amount of @wood! $wood$ produced by buildings",
   "ru": "Бонус или штраф к количеству @wood! $wood$, производимому зданиями"
  },
+ "goods_output_works_investment_add": {
+  "en": "$works_investment$ Output",
+  "ru": "Выпуск: $works_investment$"
+ },
+ "goods_output_works_investment_add_desc": {
+  "en": "The amount of $works_investment$ a headquarters makes to pay back the construction its firm's Build Works buy",
+  "ru": "Количество товара $works_investment$, которое производит штаб-квартира, чтобы окупить строительство, закупаемое для Строительных работ её компании"
+ },
  "goods_trade_advantage_aeroplanes_mult": {
   "en": "[concept_trade_advantage] for [GetGoods('aeroplanes').GetName]",
   "ru": "[concept_trade_advantage]: [GetGoods('aeroplanes').GetName]"
@@ -2776,8 +2988,8 @@
   "ru": "Месяцев до выхода из внешнего управления"
  },
  "power_bloc_te_cred_receivership_months_add_desc": {
-  "en": "A member's receivership ends after this many months in a row out of [concept_default] with its debt under a quarter of its ceiling.",
-  "ru": "Внешнее управление члена заканчивается после стольких месяцев подряд вне [Concept('concept_default','дефолта')] с долгом ниже четверти его потолка."
+  "en": "A member's receivership ends after this many months in a row out of [concept_default] with its debt under 25% of its ceiling.",
+  "ru": "Внешнее управление члена заканчивается после стольких месяцев подряд вне [Concept('concept_default','дефолта')] с долгом ниже 25% его потолка."
  },
  "power_bloc_te_cred_remittance_add": {
   "en": "Receivership Remittance",
@@ -2832,12 +3044,12 @@
   "ru": "Сила технологического эмбарго"
  },
  "power_bloc_technology_embargo_strength_add_desc": {
-  "en": "A $te_rc_technology_embargo$ cuts its target's [concept_technology_spread] by the bloc's share of the world's weekly [concept_innovation] times this figure, in percent, to at most 50%. At 100, a bloc with a third of the world's innovation cuts it by 33%.",
-  "ru": "«$te_rc_technology_embargo$» сокращает [Concept('concept_technology_spread','распространение технологий')] цели на долю блока в мировых еженедельных [Concept('concept_innovation','инновациях')], умноженную на это число, в процентах, но не более чем на 50%. При 100 блок с третью мировых инноваций сокращает его на 33%."
+  "en": "A $te_rc_technology_embargo$ cuts its target's [concept_technology_spread] by the bloc's share of the world's weekly [concept_innovation] times this figure, in percent. The cut is at most 50%. At 100, a bloc with 33% of the world's innovation cuts the spread by 33%.",
+  "ru": "«$te_rc_technology_embargo$» сокращает [Concept('concept_technology_spread','распространение технологий')] цели на долю блока в мировых еженедельных [Concept('concept_innovation','инновациях')], умноженную на это число, в процентах. Сокращение составляет не более 50%. При 100 блок с 33% мировых инноваций сокращает распространение на 33%."
  },
  "state_ageing_rate_add": {
-  "en": "Aging in Longevity Care[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "ru": "Старение в медицине долголетия[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Aging in Longevity Care[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ru": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Старение в медицине долголетия[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_ageing_rate_add_desc": {
   "en": "How much more slowly the bodies of people in longevity care age: at -10% a body ages nine-tenths of a year each year, at -100% it stops aging. Who is in care depends on the health laws, the augmentation laws and wealth. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
@@ -2860,24 +3072,24 @@
   "ru": "Углерод, извлекаемый из атмосферы в этом месте методами, предназначенными только для удаления, например прямым улавливанием из воздуха на заводах переработки углерода. Это показатель «Улавливание углерода» на вкладке «Климат» панели рынка; он вычитается из общего итога рынка после сокращений по политике."
  },
  "state_backup_external_mortality_mult": {
-  "en": "Deaths from Violence and Accidents in Longevity Care[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "ru": "Смерти от насилия и несчастных случаев в медицине долголетия[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Deaths from Violence and Accidents in Longevity Care[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ru": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Смерти от насилия и несчастных случаев в медицине долголетия[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_backup_external_mortality_mult_desc": {
   "en": "Deaths from violence and accidents among people in longevity care, whose minds are backed up and restored to a new body. The census takes it times the state's share of people in care. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "ru": "Смерти от насилия и несчастных случаев среди людей, получающих медицину долголетия, чей разум сохранён в резервной копии и восстанавливается в новом теле. Перепись учитывает их, умножая на долю таких людей в области. Используется переписью на вкладке «Демография».[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_backup_work_mortality_mult": {
-  "en": "Deaths at Work in Longevity Care[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "ru": "Смерти на работе в медицине долголетия[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Deaths at Work in Longevity Care[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ru": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Смерти на работе в медицине долголетия[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_backup_work_mortality_mult_desc": {
   "en": "Deaths at work among people in longevity care, whose minds are backed up and restored to a new body. The census takes it times the state's share of people in care. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "ru": "Смерти на работе среди людей, получающих медицину долголетия, чей разум сохранён в резервной копии и восстанавливается в новом теле. Перепись учитывает их, умножая на долю таких людей в области. Используется переписью на вкладке «Демография».[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_birth_limit_relief_add": {
-  "en": "Rural Exemption from the Birth Limit[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "ru": "Сельское исключение из ограничения рождаемости[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Rural Exemption from the Birth Limit[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ru": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Сельское исключение из ограничения рождаемости[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_birth_limit_relief_add_desc": {
   "en": "How much of the Birth Limit farm families are spared, by the state's share of $peasants$ and $farmers$. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
@@ -4723,6 +4935,14 @@
   "en": "Increases the maximum number of levels that [GetBuildingType('building_orbital_battlestation').GetName] can expand to in this state",
   "ru": "Увеличивает максимальное число уровней, до которых может расшириться здание «[GetBuildingType('building_orbital_battlestation').GetName]» в этой области"
  },
+ "state_building_orbital_defense_battery_max_level_add": {
+  "en": "[GetBuildingType('building_orbital_defense_battery').GetName] Max Level",
+  "ru": "[GetBuildingType('building_orbital_defense_battery').GetName]: максимальный уровень"
+ },
+ "state_building_orbital_defense_battery_max_level_add_desc": {
+  "en": "Increases the maximum number of levels that [GetBuildingType('building_orbital_defense_battery').GetName] can expand to in this state",
+  "ru": "Увеличивает максимальное число уровней, до которых может расшириться здание «[GetBuildingType('building_orbital_defense_battery').GetName]» в этой области"
+ },
  "state_building_orient_express_sirkeci_terminal_max_level_add": {
   "en": "[GetBuildingType('building_orient_express_sirkeci_terminal').GetName] Max Level",
   "ru": "[GetBuildingType('building_orient_express_sirkeci_terminal').GetName]: максимальный уровень"
@@ -5552,24 +5772,24 @@
   "ru": "Увеличивает максимальное число уровней, до которых может расшириться здание «[GetBuildingType('building_zastava_kragujevac_arsenal').GetName]» в этой области"
  },
  "state_child_labor_participation_add": {
-  "en": "Census: Children at Work[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "ru": "Перепись: дети на работе[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Census: Children at Work[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ru": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Перепись: дети на работе[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_child_labor_participation_add_desc": {
   "en": "The share of children aged 10 to 14 who work. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "ru": "Доля детей в возрасте от 10 до 14 лет, которые работают. Используется переписью на вкладке «Демография».[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_chronic_mortality_mult": {
-  "en": "Deaths from Chronic Disease[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "ru": "Смерти от хронических болезней[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Deaths from Chronic Disease[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ru": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Смерти от хронических болезней[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_chronic_mortality_mult_desc": {
   "en": "Deaths from the diseases of age, which poverty in old age makes more common. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "ru": "Смерти от болезней старости, которые учащаются из-за бедности в старости. Используется переписью на вкладке «Демография».[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_chronic_treatment_add": {
-  "en": "Treatment of Chronic Disease[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "ru": "Лечение хронических болезней[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Treatment of Chronic Disease[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ru": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Лечение хронических болезней[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_chronic_treatment_add_desc": {
   "en": "The share of deaths from the diseases of age that medicine can prevent where people can reach it. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
@@ -5604,8 +5824,8 @@
   "ru": "Компенсация зимнего солнца"
  },
  "state_climate_sun_relief_add_desc": {
-  "en": "How far weather modification and the last technologies close the gap between a state's winter sun and a bright winter's, moving what its sunshine costs or draws in [concept_local_climate] this share of the way to a bright winter's draw.",
-  "ru": "Насколько изменение погоды и последние технологии сокращают разрыв между зимним солнцем области и солнцем яркой зимы, сдвигая то, чего стоит или что приносит её солнце по части [Concept('concept_local_climate','местного климата')], на эту долю пути к выигрышу яркой зимы."
+  "en": "How far weather modification and the last technologies close the gap between a state's winter sun and a bright winter's. The value is the share of the way that what the state's sunshine costs or draws in [concept_local_climate] moves to a bright winter's draw.",
+  "ru": "Насколько изменение погоды и последние технологии сокращают разрыв между зимним солнцем области и солнцем яркой зимы. Значение показывает, на какую долю пути то, чего стоит или что приносит солнечный свет области по части [Concept('concept_local_climate','местного климата')], сдвигается к выигрышу яркой зимы."
  },
  "state_climate_water_relief_add": {
   "en": "Water Supply",
@@ -5620,12 +5840,12 @@
   "ru": "Облегчение зимы"
  },
  "state_climate_winter_relief_add_desc": {
-  "en": "How far heating, insulation and warm clothing close the gap between a state's winter and a mild one, moving what its winter costs or draws in [concept_local_climate] this share of the way to a mild winter's draw.",
-  "ru": "Насколько отопление, теплоизоляция и тёплая одежда сокращают разрыв между зимой области и мягкой зимой, сдвигая то, чего стоит или что приносит её зима по части [Concept('concept_local_climate','местного климата')], на эту долю пути к выигрышу мягкой зимы."
+  "en": "How far heating, insulation and warm clothing close the gap between a state's winter and a mild one. The value is the share of the way that what the state's winter costs or draws in [concept_local_climate] moves to a mild winter's draw.",
+  "ru": "Насколько отопление, теплоизоляция и тёплая одежда сокращают разрыв между зимой области и мягкой зимой. Значение показывает, на какую долю пути то, чего стоит или что приносит зима области по части [Concept('concept_local_climate','местного климата')], сдвигается к выигрышу мягкой зимы."
  },
  "state_contraception_add": {
-  "en": "Contraception[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "ru": "Контрацепция[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Contraception[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ru": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Контрацепция[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_contraception_add_desc": {
   "en": "The methods families have to space or limit births, beyond the traditional ones everyone has. How much of it people use depends on how many can read. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
@@ -5688,44 +5908,44 @@
   "ru": "Бонус или штраф к [Concept('concept_sol','уровню жизни')] групп населения, исповедующих эту собственную религию"
  },
  "state_death_cause_chr_mult": {
-  "en": "Counted in Causes of Death under Chronic Illness[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "ru": "Учитывается в причинах смерти как хронические болезни[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Counted in Causes of Death under Chronic Illness[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ru": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Учитывается в причинах смерти как хронические болезни[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_death_cause_chr_mult_desc": {
-  "en": "The deaths the mortality line beside it adds count under Chronic Illness in the Causes of Death section on the Demographics tab. The line beside it is what changes deaths; the census only reads this one.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
-  "ru": "Смерти, добавляемые соседней строкой смертности, учитываются как «Хронические болезни» в разделе причин смерти на вкладке «Демография». Число смертей меняет соседняя строка; перепись читает только эту.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+  "en": "The deaths the mortality line beside it adds count under Chronic Illness in the Causes of Death section on the Demographics tab. The line beside it is what changes deaths. The census only reads this one.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "ru": "Смерти, добавляемые соседней строкой смертности, учитываются как «Хронические болезни» в разделе причин смерти на вкладке «Демография». Число смертей меняет соседняя строка. Перепись читает только эту.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_death_cause_ext_mult": {
-  "en": "Counted in Causes of Death under Accidents and Violence[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "ru": "Учитывается в причинах смерти как несчастные случаи и насилие[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Counted in Causes of Death under Accidents and Violence[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ru": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Учитывается в причинах смерти как несчастные случаи и насилие[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_death_cause_ext_mult_desc": {
-  "en": "The deaths the mortality line beside it adds count under Accidents and Violence in the Causes of Death section on the Demographics tab. The line beside it is what changes deaths; the census only reads this one.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
-  "ru": "Смерти, добавляемые соседней строкой смертности, учитываются как «Несчастные случаи и насилие» в разделе причин смерти на вкладке «Демография». Число смертей меняет соседняя строка; перепись читает только эту.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+  "en": "The deaths the mortality line beside it adds count under Accidents and Violence in the Causes of Death section on the Demographics tab. The line beside it is what changes deaths. The census only reads this one.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "ru": "Смерти, добавляемые соседней строкой смертности, учитываются как «Несчастные случаи и насилие» в разделе причин смерти на вкладке «Демография». Число смертей меняет соседняя строка. Перепись читает только эту.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_death_cause_inf_mult": {
-  "en": "Counted in Causes of Death under Infection and Hunger[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "ru": "Учитывается в причинах смерти как инфекции и голод[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Counted in Causes of Death under Infection and Hunger[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ru": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Учитывается в причинах смерти как инфекции и голод[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_death_cause_inf_mult_desc": {
-  "en": "The deaths the mortality line beside it adds count under Infection and Hunger in the Causes of Death section on the Demographics tab. The line beside it is what changes deaths; the census only reads this one.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
-  "ru": "Смерти, добавляемые соседней строкой смертности, учитываются как «Инфекции и голод» в разделе причин смерти на вкладке «Демография». Число смертей меняет соседняя строка; перепись читает только эту.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+  "en": "The deaths the mortality line beside it adds count under Infection and Hunger in the Causes of Death section on the Demographics tab. The line beside it is what changes deaths. The census only reads this one.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "ru": "Смерти, добавляемые соседней строкой смертности, учитываются как «Инфекции и голод» в разделе причин смерти на вкладке «Демография». Число смертей меняет соседняя строка. Перепись читает только эту.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_death_cause_war_mult": {
-  "en": "Counted in Causes of Death under War and Devastation[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "ru": "Учитывается в причинах смерти как война и опустошение[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Counted in Causes of Death under War and Devastation[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ru": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Учитывается в причинах смерти как война и опустошение[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_death_cause_war_mult_desc": {
-  "en": "The deaths the mortality line beside it adds count under War and Devastation in the Causes of Death section on the Demographics tab. The line beside it is what changes deaths; the census only reads this one.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
-  "ru": "Смерти, добавляемые соседней строкой смертности, учитываются как «Война и опустошение» в разделе причин смерти на вкладке «Демография». Число смертей меняет соседняя строка; перепись читает только эту.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+  "en": "The deaths the mortality line beside it adds count under War and Devastation in the Causes of Death section on the Demographics tab. The line beside it is what changes deaths. The census only reads this one.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "ru": "Смерти, добавляемые соседней строкой смертности, учитываются как «Война и опустошение» в разделе причин смерти на вкладке «Демография». Число смертей меняет соседняя строка. Перепись читает только эту.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_death_cause_work_mult": {
-  "en": "Counted in Causes of Death under Work[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "ru": "Учитывается в причинах смерти как работа[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Counted in Causes of Death under Work[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ru": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Учитывается в причинах смерти как работа[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_death_cause_work_mult_desc": {
-  "en": "The deaths the mortality line beside it adds count under Work in the Causes of Death section on the Demographics tab. The line beside it is what changes deaths; the census only reads this one.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
-  "ru": "Смерти, добавляемые соседней строкой смертности, учитываются как «Работа» в разделе причин смерти на вкладке «Демография». Число смертей меняет соседняя строка; перепись читает только эту.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+  "en": "The deaths the mortality line beside it adds count under Work in the Causes of Death section on the Demographics tab. The line beside it is what changes deaths. The census only reads this one.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "ru": "Смерти, добавляемые соседней строкой смертности, учитываются как «Работа» в разделе причин смерти на вкладке «Демография». Число смертей меняет соседняя строка. Перепись читает только эту.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_demog_absorbed_birth_rate_mult_desc": {
   "en": "$state_birth_rate_mult_desc$. Where the demographic census sets a state's births and deaths, it carries this effect in its own rates instead.",
@@ -5768,40 +5988,40 @@
   "ru": "$state_working_adult_ratio_add_desc$. Если перепись населения определяет рабочую силу области, этот эффект учитывается ею по-своему: через возрастной состав (кто стар, когда уходят на пенсию, сколько детей) или через то, кто работает."
  },
  "state_desired_fertility_mult": {
-  "en": "Desired Family Size[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "ru": "Желаемый размер семьи[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Desired Family Size[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ru": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Желаемый размер семьи[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_desired_fertility_mult_desc": {
   "en": "How many children families want, before the means to plan a family decide how many they have. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "ru": "Сколько детей хотят иметь семьи, прежде чем средства планирования семьи определят, сколько их будет на самом деле. Используется переписью на вкладке «Демография».[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_external_mortality_mult": {
-  "en": "Deaths from Violence and Accidents[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "ru": "Смерти от насилия и несчастных случаев[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Deaths from Violence and Accidents[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ru": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Смерти от насилия и несчастных случаев[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_external_mortality_mult_desc": {
   "en": "Deaths from violence, traffic and everyday accidents, mostly of young men. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "ru": "Смерти от насилия, на дорогах и в повседневных несчастных случаях, в основном среди молодых мужчин. Используется переписью на вкладке «Демография».[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_external_safety_add": {
-  "en": "Safer Streets and Homes[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "ru": "Безопасные улицы и дома[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Safer Streets and Homes[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ru": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Безопасные улицы и дома[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_external_safety_add_desc": {
   "en": "The share of deaths from violence, traffic and everyday accidents that safer roads, buildings, cars and quicker help prevent: all of it at 100%, though never more than 95%. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "ru": "Доля смертей от насилия, дорожных и бытовых несчастных случаев, которых удаётся избежать благодаря более безопасным дорогам, зданиям, автомобилям и более быстрой помощи: все при 100%, но не более 95%. Используется переписью на вкладке «Демография».[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_family_migration_add": {
-  "en": "Families Among Migrants[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "ru": "Семьи среди мигрантов[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Families Among Migrants[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ru": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Семьи среди мигрантов[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_family_migration_add_desc": {
   "en": "How far cheaper, faster travel lets migrants bring their families, so more of the people moving to or from a state go as whole families rather than as young workers alone. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "ru": "Насколько более дешёвые и быстрые поездки позволяют мигрантам брать с собой семьи, так что больше людей, переезжающих в область или из неё, едут целыми семьями, а не молодыми работниками-одиночками. Используется переписью на вкладке «Демография».[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_fertility_means_add": {
-  "en": "Fertility Control[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "ru": "Контроль рождаемости[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Fertility Control[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ru": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Контроль рождаемости[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_fertility_means_add_desc": {
   "en": "How much more of the gap between the children families want and the children they would have without trying they can close, whatever they can read: programs, clinics and custom. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
@@ -5892,8 +6112,8 @@
   "ru": "Увеличение или уменьшение влияния состояния «[GetHarvestConditionType('torrential_rains').GetName]»."
  },
  "state_health_care_access_add": {
-  "en": "Health Care Access[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "ru": "Доступ к здравоохранению[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Health Care Access[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ru": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Доступ к здравоохранению[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_health_care_access_add_desc": {
   "en": "How many people can reach a doctor, a nurse or a hospital. Medicine saves lives only as far as it reaches. Markets and charity give some access everywhere, a health law adds more with each level of its institution, and a [concept_power_bloc]'s Healthcare principle a little more with each level. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
@@ -5932,8 +6152,8 @@
   "ru": "Доля населения области, ниже которой [Concept('concept_homeland','историческая родина')] неосновной культуры утрачивается. Более высокие значения облегчают потерю родин. Изменяется в каждой области [Concept('concept_decree', 'указами')] и зданиями."
  },
  "state_infection_treatment_add": {
-  "en": "Treatment of Infection[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "ru": "Лечение инфекций[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Treatment of Infection[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ru": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Лечение инфекций[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_infection_treatment_add_desc": {
   "en": "The share of deaths from infection and hunger that medicine can prevent where people can reach it. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
@@ -5956,40 +6176,40 @@
   "ru": "Объём [Concept('concept_infrastructure','инфраструктуры')] [Concept('concept_state','области')], добавляемый за каждую единицу товара «[GetGoods('transportation').GetName]», которую потребляют [Concept('concept_pop', '$concept_pops|q$')|l], живущие там"
  },
  "state_labor_participation_add": {
-  "en": "Census: People at Work[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "ru": "Перепись: люди на работе[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Census: People at Work[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ru": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Перепись: люди на работе[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_labor_participation_add_desc": {
   "en": "The share of working-age women and men who work. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "ru": "Доля работающих среди женщин и мужчин трудоспособного возраста. Используется переписью на вкладке «Демография».[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_late_marriage_farms_add": {
-  "en": "Late Marriage on the Farms[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "ru": "Поздние браки на фермах[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Late Marriage on the Farms[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ru": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Поздние браки на фермах[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_late_marriage_farms_add_desc": {
   "en": "How much more common late marriage becomes, times the state's share of $peasants$ and $farmers$: where one heir takes the farm whole, the brothers and sisters who don't inherit wait to marry, or never do. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "ru": "Насколько чаще становятся поздние браки, умноженное на долю «$peasants$» и «$farmers$» в области: там, где ферму целиком получает один наследник, не наследующие братья и сёстры ждут с браком или не женятся вовсе. Используется переписью на вкладке «Демография».[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_longevity_care_cover_add": {
-  "en": "Longevity Care Through the Health System[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "ru": "Медицина долголетия через систему здравоохранения[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Longevity Care Through the Health System[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ru": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Медицина долголетия через систему здравоохранения[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_longevity_care_cover_add_desc": {
   "en": "The share of the people the health system reaches who are within reach of longevity care through it, at most 100%. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "ru": "Доля людей, до которых дотягивается система здравоохранения, которым через неё доступна медицина долголетия, не более 100%. Используется переписью на вкладке «Демография».[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_longevity_care_floor_add": {
-  "en": "Minimum Longevity Care Reach[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "ru": "Минимальный охват медициной долголетия[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Minimum Longevity Care Reach[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ru": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Минимальный охват медициной долголетия[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_longevity_care_floor_add_desc": {
   "en": "At least this share of the people are within reach of longevity care through the health system, however few it reaches. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "ru": "Не менее этой доли людей имеют доступ к медицине долголетия через систему здравоохранения, как бы мало людей она ни охватывала. Используется переписью на вкладке «Демография».[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_longevity_care_market_reach_add": {
-  "en": "Longevity Care Market Reach[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "ru": "Охват медициной долголетия через рынок[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Longevity Care Market Reach[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ru": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Охват медициной долголетия через рынок[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_longevity_care_market_reach_add_desc": {
   "en": "How many levels of wealth further down the market brings longevity care: people that much poorer can buy it. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
@@ -6004,56 +6224,56 @@
   "ru": "Насколько удалось обуздать урон, который малярия наносит людям, живущим с ней. В области с малярией смертность от инфекций растёт на долю, которую это значение убирает: полностью при 100%. Используется переписью на вкладке «Демография». Также смягчает малярийную часть издержек [Concept('concept_local_climate','местного климата')] области, независимо от правила «Демография»."
  },
  "state_male_labor_participation_add": {
-  "en": "Census: Men at Work[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "ru": "Перепись: мужчины на работе[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Census: Men at Work[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ru": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Перепись: мужчины на работе[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_male_labor_participation_add_desc": {
   "en": "The share of working-age men who work. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "ru": "Доля мужчин трудоспособного возраста, которые работают. Используется переписью на вкладке «Демография».[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_maternal_mortality_mult": {
-  "en": "Maternal Deaths[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "ru": "Материнская смертность[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Maternal Deaths[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ru": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Материнская смертность[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_maternal_mortality_mult_desc": {
   "en": "Deaths of women in pregnancy and childbirth, unsafe abortions among them. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "ru": "Смерти женщин при беременности и родах, в том числе от небезопасных абортов. Используется переписью на вкладке «Демография».[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_maternal_treatment_add": {
-  "en": "Treatment in Childbirth[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "ru": "Помощь при родах[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Treatment in Childbirth[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ru": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Помощь при родах[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_maternal_treatment_add_desc": {
   "en": "The share of mothers' deaths in childbirth that medicine can prevent where people can reach it. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "ru": "Доля смертей матерей при родах, которых может избежать медицина там, где люди могут до неё добраться. Используется переписью на вкладке «Демография».[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_means_literacy_add": {
-  "en": "Family Planning Knowledge[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "ru": "Знания о планировании семьи[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Family Planning Knowledge[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ru": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Знания о планировании семьи[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_means_literacy_add_desc": {
   "en": "Knowledge of how to plan a family, spread beyond those who can read: people use the means to plan a family as if [concept_literacy] were this much higher. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "ru": "Знание о том, как планировать семью, распространившееся за пределы грамотных: люди пользуются средствами планирования семьи так, как если бы [concept_literacy|l] была настолько выше. Используется переписью на вкладке «Демография».[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_medical_diffusion_add": {
-  "en": "Spread of Medicine[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "ru": "Распространение медицины[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Spread of Medicine[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ru": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Распространение медицины[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_medical_diffusion_add_desc": {
-  "en": "How fast new medicine reaches each state: the share of the gap between its [concept_health_care_access] and treatments and where they are heading that closes at each yearly count. 10% everywhere; communications, medical training, the World Health Organization and a [concept_power_bloc]'s Healthcare principle add more. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
-  "ru": "Как быстро новая медицина достигает каждой области: доля разрыва между её [Concept('concept_health_care_access','доступом к здравоохранению')] и лечением и тем уровнем, к которому они идут, которая закрывается при каждом ежегодном подсчёте. 10% везде; связь, медицинское образование, Всемирная организация здравоохранения и принцип «Здравоохранение» [Concept('concept_power_bloc','силового блока')] добавляют больше. Используется переписью на вкладке «Демография».[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+  "en": "How fast new medicine reaches each state: the share of the gap between its [concept_health_care_access] and treatments and where they are heading that closes at each yearly count. The base is 10% everywhere. Communications, medical training, the World Health Organization and a [concept_power_bloc]'s Healthcare principle add more. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "ru": "Как быстро новая медицина достигает каждой области: доля разрыва между её [Concept('concept_health_care_access','доступом к здравоохранению')] и лечением и тем уровнем, к которому они идут, которая закрывается при каждом ежегодном подсчёте. Базовое значение — 10% везде. Связь, медицинское образование, Всемирная организация здравоохранения и принцип «Здравоохранение» [Concept('concept_power_bloc','силового блока')] добавляют больше. Используется переписью на вкладке «Демография».[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_medicine_reach_add": {
-  "en": "Reach of Medicine[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "ru": "Охват медицины[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Reach of Medicine[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ru": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Охват медицины[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_medicine_reach_add_desc": {
   "en": "How much of the medicine for infection reaches the people the health system doesn't: vaccination campaigns, nurses and pharmacies. It counts as far as people read, since those who can read seek medicine out and take it up. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "ru": "Какая доля лекарств от инфекций доходит до людей, до которых не дотягивается система здравоохранения: кампании вакцинации, медсёстры и аптеки. Учитывается в той мере, в какой люди умеют читать, поскольку грамотные сами ищут лекарства и принимают их. Используется переписью населения на вкладке «Демография».[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_metro_share_add": {
-  "en": "Metropolitan Share Target[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "ru": "Целевая доля мегаполиса[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Metropolitan Share Target[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ru": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Целевая доля мегаполиса[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_metro_share_add_desc": {
   "en": "Points on the target of the share of a state's urban people who live in its largest city: green belts and new towns spread them over more places. Used by the census on a state's Demographics subtab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
@@ -6084,8 +6304,8 @@
   "ru": "Доля населения, ежемесячно переходящая в категорию [Concept('concept_loyalist','$concept_loyalists|q$')|l]. Только включённые [Concept('concept_state','$concept_states|q$')|l]."
  },
  "state_natural_fertility_mult": {
-  "en": "Natural Fertility[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "ru": "Естественная рождаемость[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Natural Fertility[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ru": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Естественная рождаемость[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_natural_fertility_mult_desc": {
   "en": "How many children women have before any family planning, through their standing inside marriage. Women's legal standing and their work move it: where women work the fields, own property, hold jobs or vote, they have more say over how many children they have. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
@@ -6139,6 +6359,22 @@
   "en": "An increase or decrease to the share of [Concept('concept_pop', 'pops')] attracted to the $movement_civil_rights_name$.",
   "ru": "Увеличение или уменьшение доли [Concept('concept_pop', 'групп населения')], привлечённых движением «$movement_civil_rights_name$»."
  },
+ "state_pop_support_movement_environmental_mult": {
+  "en": "$movement_environmental_name$ [concept_pop] Attraction",
+  "ru": "Привлекательность для [Concept('concept_pop','групп населения')]: «$movement_environmental_name$»"
+ },
+ "state_pop_support_movement_environmental_mult_desc": {
+  "en": "An increase or decrease to the share of [Concept('concept_pop', 'pops')] attracted to the $movement_environmental_name$.",
+  "ru": "Увеличение или уменьшение доли [Concept('concept_pop', 'групп населения')], привлечённых движением «$movement_environmental_name$»."
+ },
+ "state_pop_support_movement_technocratic_mult": {
+  "en": "$movement_technocratic_name$ [concept_pop] Attraction",
+  "ru": "Привлекательность для [Concept('concept_pop','групп населения')]: «$movement_technocratic_name$»"
+ },
+ "state_pop_support_movement_technocratic_mult_desc": {
+  "en": "An increase or decrease to the share of [Concept('concept_pop', 'pops')] attracted to the $movement_technocratic_name$.",
+  "ru": "Увеличение или уменьшение доли [Concept('concept_pop', 'групп населения')], привлечённых движением «$movement_technocratic_name$»."
+ },
  "state_pop_support_movement_transhumanist_mult": {
   "en": "$movement_transhumanist_name$ [concept_pop] Attraction",
   "ru": "Привлекательность для [Concept('concept_pop','групп населения')]: «$movement_transhumanist_name$»"
@@ -6148,16 +6384,16 @@
   "ru": "Увеличение или уменьшение доли [Concept('concept_pop', 'групп населения')], привлечённых движением «$movement_transhumanist_name$»."
  },
  "state_public_health_add": {
-  "en": "Public Health[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "ru": "Общественное здоровье[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Public Health[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ru": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Общественное здоровье[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_public_health_add_desc": {
   "en": "The share of infection deaths that sewers, clean water and safe milk prevent, at most 50%. It builds up over decades, and a state gets all of it only where its urban share, the people who don't work the land or the mines, is 60% or more. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "ru": "Доля смертей от инфекций, которую предотвращают канализация, чистая вода и безопасное молоко, не более 50%. Она накапливается десятилетиями, и область получает её целиком лишь там, где доля городского населения, то есть людей, не работающих на земле или в шахтах, составляет 60% или больше. Используется переписью населения на вкладке «Демография».[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_rejuvenation_add": {
-  "en": "Rejuvenation[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "ru": "Омоложение[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Rejuvenation[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ru": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Омоложение[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_rejuvenation_add_desc": {
   "en": "Each year the bodies of people in longevity care who are biologically older than 35 close this share of the gap to 35. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
@@ -6188,8 +6424,8 @@
   "ru": "Сколько людей Управление по заселению этой области набирает для неё каждый месяц, если находится достаточно подходящих людей. Умершие в пути не достигают цели."
  },
  "state_sex_ratio_at_birth_add": {
-  "en": "Boys per 100 Girls at Birth[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "ru": "Мальчиков на 100 девочек при рождении[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Boys per 100 Girls at Birth[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ru": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Мальчиков на 100 девочек при рождении[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_sex_ratio_at_birth_add_desc": {
   "en": "How far a preference for sons raises the boys born per 100 girls above the natural 105. It counts only once prenatal sexing exists, with $microprocessor$. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
@@ -6212,8 +6448,8 @@
   "ru": "Люди, которых обучает здание «$building_space_forces_base$» этой области, чтобы укомплектовывать флоты её владельца, сражаться в качестве его морпехов и обслуживать модули личного состава его колоний: пункту силы флота нужно #v 100#!, батальону морпехов или уровню модуля — #v 1 000#!. Они учитываются и пока область оккупирована, ведь они уже на орбите."
  },
  "state_urban_fertility_relief_add": {
-  "en": "Family Housing in Cities[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "ru": "Жильё для семей в городах[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Family Housing in Cities[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ru": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Жильё для семей в городах[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_urban_fertility_relief_add_desc": {
   "en": "How much of city life's pull toward smaller families is offset, as homes with room for children are built. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
@@ -6236,24 +6472,24 @@
   "ru": "Сдвигает цель [concept_inheritance_concentration|l] в каждой области, умноженную на долю «$peasants$» и «$farmers$»: крупные поместья сосредоточивают землю в немногих руках, мелкие хозяйства рассредоточивают её."
  },
  "state_work_capacity_mult": {
-  "en": "Census: Fitness for Work[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "ru": "Перепись: годность к труду[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Census: Fitness for Work[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ru": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Перепись: годность к труду[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_work_capacity_mult_desc": {
   "en": "How fit people are to work at each age, most of all past 60. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "ru": "Насколько люди пригодны к труду в каждом возрасте, особенно после 60 лет. Используется переписью на вкладке «Демография».[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_work_mortality_mult": {
-  "en": "Deaths at Work[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "ru": "Смерти на работе[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Deaths at Work[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ru": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Смерти на работе[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_work_mortality_mult_desc": {
   "en": "Deaths in mines, mills and workshops, shared between women and men by their part of the workforce. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "ru": "Смерти в шахтах, на фабриках и в мастерских, распределяемые между женщинами и мужчинами по их доле в рабочей силе. Используется переписью на вкладке «Демография».[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_work_safety_add": {
-  "en": "Safer Work[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "ru": "Безопасный труд[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Safer Work[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ru": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Безопасный труд[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_work_safety_add_desc": {
   "en": "The share of deaths at work that safer machines and safer kinds of work prevent, whatever the labor laws: all of it at 100%, though never more than 95%. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",

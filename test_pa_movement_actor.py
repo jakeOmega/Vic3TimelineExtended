@@ -37,10 +37,12 @@ import unittest
 from pathlib import Path
 
 from paradox_file_parser import ParadoxFileParser
+from gui_test_helpers import pa_gui
 
 ROOT = Path(__file__).resolve().parent
 MA_VALUES = "common/script_values/te_pa_ma_values.txt"
 CORE_VALUES = "common/script_values/te_pa_core_values.txt"
+PV_VALUES = "common/script_values/te_pa_pv_values.txt"
 CORE_TRIGGERS = "common/scripted_triggers/te_pa_core_triggers.txt"
 DESIGN = "docs/superpowers/specs/2026-12-01-pa-actor-chassis-design.md"
 PLAYTEST = "docs/testing/private-actors-playtest.md"
@@ -127,7 +129,10 @@ class Eval:
 
     def holds(self, limit) -> bool:
         for key, op, v in items(limit):
-            if v in ("yes", "no"):
+            if key == "has_variable":
+                # a variable on the movement, read from env as "has_variable:<name>" (unset unless the test sets it)
+                ok = bool(self.env.get("has_variable:" + v, False))
+            elif v in ("yes", "no"):
                 ok = bool(self.env[key]) == (v == "yes")
             else:
                 a, b = self.num(key), self.num(v)
@@ -212,7 +217,10 @@ class KindTest(unittest.TestCase):
                             line):
                         continue
                     readers.append(f"{path.relative_to(ROOT)}: {line.strip()}")
-        self.assertEqual(readers, ["common/scripted_triggers/te_pa_core_triggers.txt: var:te_pa_kind ?= 2"])
+        # Phase 1's container host adds the one other reader: te_pa_is_ca, kind 3 (docs/superpowers/plans/
+        # 2026-12-09-pa-container-host.md).
+        self.assertEqual(readers, ["common/scripted_triggers/te_pa_core_triggers.txt: var:te_pa_kind ?= 2",
+                                   "common/scripted_triggers/te_pa_core_triggers.txt: var:te_pa_kind ?= 3"])
 
 
 class DispatcherTest(unittest.TestCase):
@@ -224,6 +232,8 @@ class DispatcherTest(unittest.TestCase):
         body = self.core["te_pa_funds_year"][1]
         self.assertEqual(list(items(body)), [
             ("if", "=", {"limit": ("=", {"te_pa_is_ma": ("=", "yes")}), "value": ("=", "te_pa_ma_dues_year")}),
+            # Phase 1's container host: a container actor's income by its type, before the firm's else
+            ("else_if", "=", {"limit": ("=", {"te_pa_is_ca": ("=", "yes")}), "value": ("=", "te_pa_ca_income_year")}),
             ("else", "=", {"value": ("=", "te_pa_funds_year_firm")}),
         ])
 
@@ -249,10 +259,12 @@ class DuesTest(unittest.TestCase):
     def setUpClass(cls):
         cls.values = parse(MA_VALUES)
         cls.values.update({k: v for k, v in parse(CORE_VALUES).items() if k not in cls.values})
+        cls.values.update({k: v for k, v in parse(PV_VALUES).items() if k not in cls.values})
 
-    def dues(self, support: float, gdp: float, suppressed: bool = False, org_halved: bool = False) -> float:
+    def dues(self, support: float, gdp: float, suppressed: bool = False, org_halved: bool = False,
+             excl: bool = False) -> float:
         env = {"this.political_movement_support": support, "owner.gdp": gdp, "is_being_suppressed": suppressed,
-               "te_pa_org_dues_halved": org_halved}
+               "te_pa_org_dues_halved": org_halved, "has_variable:te_pa_pv_excl": excl}
         return Eval(self.values, env).value("te_pa_ma_dues_year")
 
     def test_the_sizes_are_named_numbers(self):
@@ -269,6 +281,8 @@ class DuesTest(unittest.TestCase):
         self.assertAlmostEqual(self.dues(0.1, gdp, suppressed=True) / gdp, 0.000125)
         # Organizations A1a (§ 21.15): banned, Underground or Armed halves them too, one factor, never stacked
         self.assertAlmostEqual(self.dues(0.1, gdp, org_halved=True) / gdp, 0.000125)
+        # Exclusive Representation (2026-12-09): everyone its group counts pays it, x1.5
+        self.assertAlmostEqual(self.dues(0.1, gdp, excl=True) / gdp, 0.000375)
         self.assertAlmostEqual(self.dues(0.1, gdp, suppressed=True, org_halved=True) / gdp, 0.000125)
         self.assertEqual(self.dues(0.0, gdp), 0)
         self.assertEqual(self.dues(0.3, 0), 0, "no country GDP, no dues")
@@ -377,7 +391,9 @@ class WalkTest(unittest.TestCase):
             "te_pa_ma_turn = yes",
             "}",
         ])
-        self.assertEqual(monthly.count("every_political_movement ="), 2)
+        # the month's own two walks (the pledges' te_pa_pje_month, written in after them, walks its own)
+        own = monthly[:monthly.index("te_pa_pje_refresh = { N = 1 }")]
+        self.assertEqual(own.count("every_political_movement ="), 2)
 
     def test_the_host_walks_the_movements_after_the_firms_records_and_before_their_turns(self):
         """S4 (§ 7.4): the host's walk attaches a hosted movement with no record and suspends, with no mirror write, a
@@ -412,10 +428,11 @@ class WalkTest(unittest.TestCase):
 
     def test_the_quarter_walks_the_movements_after_the_firms_and_before_the_sweep(self):
         quarter = block(CORE_EFFECTS, "te_pa_quarter")
-        at = quarter.index("every_political_movement =")
+        # the movement actors' walk (the politics quarter's own walks, written into the quarter, come before it)
+        at = quarter.rindex("every_political_movement =", 0, quarter.index("te_pa_ma_quarter_one = yes"))
         self.assertLess(quarter.index("te_pa_abroad_firm_quarter = yes"), at)
         self.assertLess(at, quarter.index("te_pa_rows_sweep = yes"))
-        self.assertEqual(lines(sub_block(quarter, "every_political_movement =")),
+        self.assertEqual(lines(sub_block(quarter[at:], "every_political_movement =")),
                          ["limit = {", "has_variable = te_pa_init", "te_pa_is_ma = yes", "}",
                           "te_pa_ma_quarter_one = yes"])
 
@@ -430,6 +447,8 @@ class WalkTest(unittest.TestCase):
         self.assertIn("remove_list_variable = { name = te_pa_ma_rows target = scope:te_pa_row_dead }", sweep)
         teardown = block(CORE_EFFECTS, "te_pa_teardown")
         self.assertIn("clear_variable_list = te_pa_ma_rows", teardown)
+        # the rows' walk, after the list's clearing (the modules' teardowns, written in before it, walk their own)
+        teardown = teardown[teardown.index("clear_variable_list = te_pa_ma_rows"):]
         self.assertIn("remove_variable = te_pa_row", sub_block(teardown, "every_political_movement ="))
         # the records stay, as the firms' do (the rule's off pauses, on resumes)
         for kept in ("te_pa_init", "te_pa_turn_in", "te_pa_kind", "te_pa_funds"):
@@ -457,8 +476,9 @@ class TurnTest(unittest.TestCase):
                     "te_pa_gen_ma_temper_force", "te_pa_gen_ma_temper_patern", "te_pa_gen_ma_temper_attach",
                     "ordered_supporting_character", "ordered_influenced_interest_group"):
             self.assertIn(own, self.turn)
-        for firms in ("te_pa_gen_assess", "te_pa_read_position", "te_pa_read_power", "te_pa_read_temperament",
-                      "te_pa_read_seat", "te_pa_wage_read", "te_pa_gen_law_pick", "te_pa_score_goals",
+        # (the firm's position read, te_pa_cond_value, and its wage read, te_pa_gen_wage_walk, are its turn's own)
+        for firms in ("te_pa_gen_assess", "te_pa_cond_value", "te_pa_read_power", "te_pa_read_temperament",
+                      "te_pa_read_seat", "te_pa_gen_wage_walk", "te_pa_gen_law_pick", "te_pa_score_goals",
                       "te_pa_choose_goal", "te_pa_act", "te_pa_relief_turn", "te_pa_politics_turn", "te_pa_rv_turn",
                       "te_pa_expose_rolls", "te_pa_notices", "te_pa_debug_turn", "executive"):
             self.assertNotRegex(self.turn, rf"\b{firms}\b")
@@ -504,8 +524,9 @@ class TurnTest(unittest.TestCase):
 
     def test_favors_tariff_is_the_firms_alone(self):
         fv = block(FAVOR_EFFECTS, "te_pa_fv_turn")
-        m = re.search(r"if = \{\s*limit = \{ te_pa_is_ma = no \}((?:.|\n)*?)\n\t\}", fv)
-        self.assertIsNotNone(m, "the tariff slots under te_pa_is_ma = no")
+        # Phase 1's container host: a container actor takes no tariff either (te_pa_is_ca = no beside the firm's test)
+        m = re.search(r"if = \{\s*limit = \{\s*te_pa_is_ma = no\s*te_pa_is_ca = no\s*\}((?:.|\n)*?)\n\t\}", fv)
+        self.assertIsNotNone(m, "the tariff slots under te_pa_is_ma = no and te_pa_is_ca = no")
         self.assertEqual(m.group(1).count("te_pa_fv_tariff_slot"), 3)
         self.assertEqual(fv.count("te_pa_fv_tariff_slot"), 3)
 
@@ -536,7 +557,7 @@ class QuarterTest(unittest.TestCase):
     def test_standing_drifts_to_its_anchor_with_no_terms_and_the_age_and_grievance_as_the_firms(self):
         self.assertIn("set_variable = { name = te_pa_stand_anchor_now value = te_pa_stand_anchor }", self.quarter)
         self.assertIn("set_variable = { name = te_pa_stand value = te_pa_stand_after_quarter }", self.quarter)
-        self.assertNotIn("te_pa_stand_terms_write", self.quarter)
+        self.assertNotIn("te_pa_sn_", self.quarter)  # no standing terms (the firm's, written in te_pa_accrue)
         self.assertNotIn("te_pa_favored_rival_quarter", self.quarter)
         accrue = lines(block(CORE_EFFECTS, "te_pa_accrue"))
         tail = accrue[accrue.index("change_variable = { name = te_pa_age_q add = 1 }"):]
@@ -560,17 +581,25 @@ class RowsTest(unittest.TestCase):
         cls.sync = block(CORE_EFFECTS, "te_pa_row_sync")
 
     def test_the_list_is_the_kind(self):
-        m = re.search(r"if = \{\s*limit = \{ te_pa_is_ma = yes \}\s*(.*?)\n\t\t\}\s*else = \{\s*(.*?)\n\t\t\}",
+        m = re.search(r"if = \{\s*limit = \{ te_pa_is_ma = yes \}\s*(.*?)\n\t\t\}\s*"
+                      r"else_if = \{\s*limit = \{ te_pa_is_ca = yes \}\s*(.*?)\n\t\t\}\s*else = \{\s*(.*?)\n\t\t\}",
                       self.make, re.S)
         self.assertIsNotNone(m)
         self.assertIn("add_to_variable_list = { name = te_pa_ma_rows target = scope:te_pa_row_new }", m.group(1))
-        self.assertIn("add_to_variable_list = { name = te_pa_rows target = scope:te_pa_row_new }", m.group(2))
-        self.assertEqual(self.make.count("add_to_variable_list"), 2)
+        # Phase 1's container host: a container actor's row on its own list
+        self.assertIn("add_to_variable_list = { name = te_pa_ca_rows target = scope:te_pa_row_new }", m.group(2))
+        self.assertIn("add_to_variable_list = { name = te_pa_rows target = scope:te_pa_row_new }", m.group(3))
+        self.assertEqual(self.make.count("add_to_variable_list"), 3)
 
     def test_a_firms_figures_are_copied_for_a_firm_alone(self):
-        firm_end = self.sync.index("else = {")
+        firm_end = self.sync.index("\n\telse = {")
         firm, movement = self.sync[:firm_end], self.sync[firm_end:]
-        self.assertEqual(firm.count("limit = { te_pa_is_ma = no }"), 2)
+        # Phase 1's container host: the shown figures' gate holds a container actor out too, and its row is its own
+        # branch (te_pa_ca_row_copy) before the firm's
+        self.assertEqual(len(re.findall(r"limit = \{\s*te_pa_is_ma = no\s*te_pa_is_ca = no\s*\}", firm)), 1)
+        self.assertEqual(firm.count("limit = { te_pa_is_ma = no }"), 1)
+        self.assertRegex(firm, r"if = \{\s*limit = \{ te_pa_is_ca = yes \}\s*te_pa_ca_row_copy = yes\s*\}\s*"
+                               r"else_if = \{\s*limit = \{ te_pa_is_ma = no \}")
         # S4: the one movement gate is the mirror's write at the sync's end, after the movement branch
         self.assertEqual(self.sync.count("te_pa_is_ma = yes"), 1)
         mirror = self.sync.index("limit = { te_pa_is_ma = yes }")
@@ -579,7 +608,7 @@ class RowsTest(unittest.TestCase):
         # Market Power and its parts, the secret holdings' figures, the concessions, the firm holdings' trend and the
         # rivals' part: the firm's side only (§ 7.6)
         for firms in ("te_pa_rv_row_prep", "TO = te_pa_r_power", "te_pa_reg_shown", "TO = te_pa_r_cn_n",
-                      "te_pa_trend_shown", "TO = te_pa_r_rv_cartel", "te_pa_bd_write", "te_pa_watch_write",
+                      "te_pa_reg_dy_shown", "TO = te_pa_r_rv_cartel", "te_pa_bd_write", "te_pa_watch_write",
                       "TO = te_pa_r_goal"):
             with self.subTest(firms=firms):
                 self.assertIn(firms, firm)
@@ -600,15 +629,20 @@ class RowsTest(unittest.TestCase):
         """The movement branch repeats 32 of the firm's copy lines (Funds, Connections, Standing, Favor and their
         years). The firm tests that hold te_pa_row_sync by a line's presence anywhere in it (test_private_actors_funds.py
         TallyTest, test_private_actors_favor.py, test_private_actors.py RowsTest and the rest) would pass with the firm's
-        own line gone and the movement's left, so each line the movement branch holds, but its dues, its support and its
-        group, stands in the firm's branch too."""
-        firm_end = self.sync.index("else = {")
+        own line gone and the movement's left, so each line the movement branch holds, but its dues, its support, its
+        group and its open acts, stands in the firm's branch too."""
+        firm_end = self.sync.index("\n\telse = {")
         firm, movement = self.sync[:firm_end], self.sync[firm_end:]
         own = {"te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_inc_dues_y TO = te_pa_r_inc_dues }",
                # the chassis S3: its support at its last turn, which its page shows
                "te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ma_sup_last TO = te_pa_r_ma_sup }",
                # playtest notes U1: the group it speaks for (a firm's ties are te_pa_ties_row's)
-               "te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_ma_ig TO = te_pa_r_ma_ig }"}
+               "te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_ma_ig TO = te_pa_r_ma_ig }",
+               # Actionable Secrecy's follow-up: an organization's open acts, its page's Acts line
+               "set_variable = { name = te_pa_r_out_acts value = scope:te_pa_sync_firm.te_pa_org_out_acts_value }",
+               # nukes step 4: an organization could carry a loose-warhead plot (no firm can)
+               "set_variable = { name = te_pa_r_nk_plot value = 1 }",
+               "set_variable = { name = te_pa_r_nk_plot value = 0 }"}
         repeated = [ln for ln in lines(movement) if ln.startswith(("te_pa_copy_", "set_variable")) and ln not in own]
         self.assertGreater(len(repeated), 20)
         firm_lines = set(lines(firm))
@@ -622,9 +656,9 @@ class RowsTest(unittest.TestCase):
         self.assertEqual(tally.count("inc_dues"), 1)
 
     def test_nothing_but_the_rows_script_names_the_movement_rows_yet(self):
-        """In script, the rows' side names their list, S3's count (te_pa_ma_values.txt's te_pa_ma_tab_n) and S4's
-        suspend, which takes a row off it (te_pa_ma_effects.txt); so the Firms roster and the overview read te_pa_rows
-        alone. In the GUI (whose names sit in expressions, which mask
+        """In script, the rows' side names their list, S3's count (te_pa_ma_values.txt's te_pa_ma_tab_n, and beside it
+        the overview's movement line, te_pa_ov_ma_*) and S4's suspend, which takes a row off it (te_pa_ma_effects.txt);
+        so the Firms roster and the firms' boxes read te_pa_rows alone. In the GUI (whose names sit in expressions, which mask
         blanks), S3's te_pa_ma_* types name it, and no firm type but the window's body, which holds the movement
         actors' pages beside the firms' and picks its "choose" note by it."""
         users = set()
@@ -635,33 +669,39 @@ class RowsTest(unittest.TestCase):
                         users.add(path.name)
         self.assertEqual(users, {"te_pa_core_effects.txt", "te_pa_ma_values.txt", "te_pa_ma_effects.txt"})
         # the GUI names it inside its expressions, which mask blanks: read it with the comments alone cut
-        gui = re.sub(r"#[^\n]*", "", (ROOT / "gui" / "te_pa_widgets.gui").read_text(encoding="utf-8-sig"))
+        gui = re.sub(r"#[^\n]*", "", pa_gui(ROOT))
         named = set()
         for m in re.finditer(r"(?m)^\ttype (\w+) = ", gui):
             end = gui.find("\n\ttype ", m.end())
             if re.search(r"\bte_pa_ma_rows\b", gui[m.end():end if end > 0 else len(gui)]):
                 named.add(m.group(1))
-        self.assertEqual({n for n in named if not n.startswith("te_pa_ma_")}, {"te_pa_actor_popup_body"})
+        # and the grant picker's popup (te_pa_pv_popup), which reads the shown actor's row as the window's body does,
+        # and What Our Actors Want (te_pa_wants_panel), which lists the organizations pressing an aim under the firms
+        # (the polish brief of 2026-12-12), and Organizations Abroad (te_pa_fb_act_popup), which lists another
+        # country's organizations with Fund and Undermine (2026-12-13)
+        self.assertEqual(
+            {n for n in named if not n.startswith("te_pa_ma_")},
+            {"te_pa_actor_popup_body", "te_pa_pv_popup", "te_pa_wants_panel", "te_pa_fb_act_popup"},
+        )
 
 
 LEDGER_EFFECTS = "common/scripted_effects/te_pa_ledger_effects.txt"
 LEDGER_VALUES = "common/script_values/te_pa_ledger_values.txt"
-WIDGETS = "gui/te_pa_widgets.gui"
 CUSTOM_LOC = "common/customizable_localization/te_pa_custom_loc.txt"
 MA_EMPTY = "Not( IsDataModelEmpty( Country.MakeScope.GetList('te_pa_ma_rows') ) )"
 IS_MA = "ScriptContainer.MakeScope.ScriptValue('te_pa_l_is_ma_value')"
 
 
 def gui_type(name: str) -> str:
-    """The body of `type name = ...` in te_pa_widgets.gui, comments stripped."""
-    source = mask(text(WIDGETS))
+    """The body of `type name = ...` in the Private Actors GUI library, comments stripped."""
+    source = mask(pa_gui(ROOT))
     m = re.search(rf"(?m)^\ttype {re.escape(name)} = \w+ \{{", source)
     assert m, f"no type {name}"
     depth, i = 0, m.end() - 1
     while True:
         depth += {"{": 1, "}": -1}.get(source[i], 0)
         if depth == 0:
-            return text(WIDGETS)[m.end():i]
+            return pa_gui(ROOT)[m.end():i]
         i += 1
 
 
@@ -670,15 +710,22 @@ class LedgerKindTest(unittest.TestCase):
 
     def test_an_entry_by_a_movement_actor_carries_its_kind(self):
         add = block(LEDGER_EFFECTS, "te_pa_ledger_add")
+        # the actor's fields are written by te_pa_ledger_actor_fields (the Year in Brief's leaders share it), called
+        # inside the new entry, after its actor: a rewritten entry keeps the field its actor gave it
+        call = add.index("te_pa_ledger_actor_fields = yes")
+        self.assertLess(add.index("name = te_pa_l_actor value = scope:te_pa_l_actor"), call)
+        self.assertLess(call, add.index("scope:te_pa_l_replace = {"))
+        add = block(LEDGER_EFFECTS, "te_pa_ledger_actor_fields")
         m = re.search(r"if = \{\s*limit = \{ scope:te_pa_l_actor \?= \{ te_pa_is_ma = yes \} \}\s*"
                       r"set_variable = \{ name = te_pa_l_akind value = 2 \}\s*\}", add)
         self.assertIsNotNone(m)
-        # inside the new entry, after its actor: a rewritten entry keeps the field its actor gave it
-        self.assertLess(add.index("name = te_pa_l_actor value = scope:te_pa_l_actor"), m.start())
-        self.assertLess(m.start(), add.index("scope:te_pa_l_replace = {"))
-        self.assertEqual(add.count("te_pa_l_akind"), 1)
+        # Phase 1's container host: a container actor's entry carries kind 3 and its type, read -1 by the value
+        self.assertEqual(add.count("te_pa_l_akind"), 2)
+        self.assertRegex(add, r"else_if = \{\s*limit = \{ scope:te_pa_l_actor \?= \{ te_pa_is_ca = yes \} \}\s*"
+                              r"set_variable = \{ name = te_pa_l_akind value = 3 \}")
         value = block(LEDGER_VALUES, "te_pa_l_is_ma_value")
         self.assertIn("if = { limit = { var:te_pa_l_akind ?= 2 } value = 1 }", value)
+        self.assertIn("else_if = { limit = { var:te_pa_l_akind ?= 3 } value = -1 }", value)
         self.assertIn("value = 0", value)
 
     def test_the_turn_writes_weakening_and_no_line_for_a_new_voice(self):
@@ -742,9 +789,11 @@ class MovementGuiTest(unittest.TestCase):
         self.assertIn("visible = \"[And( GetVariableSystem.Exists('te_pa_ma_all_open'), GreaterThanOrEqualTo_int32( "
                       "GetDataModelSize( Country.MakeScope.GetList('te_pa_ma_rows') ), '(int32)6' ) )]\"", roster)
         self.assertIn("onclick = \"[GetVariableSystem.Toggle('te_pa_ma_all_open')]\"", roster)
+        self.assertIn("'te_pa_ma_roster_show_all'", roster)
         popup = gui_type("te_pa_actor_popup_body")
         self.assertIn("te_pa_ma_actor_list = {}", popup)
-        self.assertLess(popup.index("te_pa_ma_actor_list = {}"), popup.index('text = "te_pa_roster_header"'))
+        # under the firms (the polish brief of 2026-12-12: Firms, Organizations, Regional Blocs)
+        self.assertLess(popup.index('text = "te_pa_roster_header"'), popup.index("te_pa_ma_actor_list = {}"))
         pages = popup[popup.index("te_pa_ma_rows"):]
         self.assertIn("GetPoliticalMovement.GetNameNoFormatting )", pages)
         self.assertIn("te_pa_ma_page = {}", pages)
@@ -775,48 +824,90 @@ class MovementGuiTest(unittest.TestCase):
         self.assertIn("te_pa_ma_ledger_row_named:0 \"#b [ScriptContainer.MakeScope.Var('te_pa_l_actor')"
                       ".GetPoliticalMovement.GetNameNoFormatting]#!", loc)
 
+    def test_an_organizations_petition_is_marked_on_its_rows(self):
+        """Show outstanding petitions (2026-12-11): the tab's row and the window's list mark the organization whose
+        petition is under way, read live from the country's te_pa_move_org (outer test first, so a country with no
+        organization's petition reads no movement), matched by name, the window's focus key, as the firm's rows
+        match te_pa_move_firm."""
+        outer = "visible = \"[Country.MakeScope.Var('te_pa_move_org').IsSet]\""
+        match = ("EqualTo_string( Country.MakeScope.Var('te_pa_move_org').GetPoliticalMovement.GetNameNoFormatting, "
+                 "ScriptContainer.MakeScope.Var('te_pa_r_firm').GetPoliticalMovement.GetNameNoFormatting )")
+        for name, tip in (("te_pa_ma_row", "te_pa_ma_row_petition_tt"),
+                          ("te_pa_ma_switch_row", "te_pa_ma_aw_petition_mark_tt")):
+            with self.subTest(type=name):
+                body = gui_type(name)
+                self.assertIn(outer, body)
+                self.assertIn(match, body)
+                self.assertLess(body.index(outer), body.index(match))
+                self.assertIn("private_actors_icons/petition.dds", body)
+                self.assertIn(f'tooltip = "{tip}"', body)
+                self.assertNotIn("te_pa_r_opt_ask", body)
+        loc = (ROOT / "localization/english/te_miscellaneous_l_english.yml").read_text(encoding="utf-8-sig")
+        for tip in ("te_pa_ma_row_petition_tt", "te_pa_ma_aw_petition_mark_tt"):
+            self.assertIn(f" {tip}:0 ", loc)
+        # the window's list row on the firm's grid: 4 + 28 + 4 + 150 + 4 + 18 + 4
+        switch = gui_type("te_pa_ma_switch_row")
+        self.assertEqual(4 + 28 + 4 + 150 + 4 + 18 + 4, 212)
+        self.assertIn("maximumsize = { 150 -1 }", switch)
+        self.assertIn("position = { 190 0 }", switch)
+
     def test_the_row_shows_its_dues_and_fits(self):
         row = gui_type("te_pa_ma_row")
         self.assertIn("'te_pa_ma_row_dues', 'te_pa_ma_row_dues_small'", row)
         self.assertIn("te_pa_ma_cond_name", row)
-        # icon 28, 4, name 146, 4, condition 134, 4, bars 40, the firm's holdings and mark's slot with its gaps 96,
-        # arrow 24 (organizations A1b's review, 2026-12-02: the condition cell took 4 from the name's for the chips)
-        self.assertEqual(28 + 4 + 146 + 4 + 134 + 4 + 40 + 96 + 24, 480)
-        for at in ("position = { 32 0 }", "position = { 182 0 }", "position = { 320 0 }", "position = { 456 0 }"):
+        # the owner's brief of 2026-12-12, on the firm's grid: icon 28, 4, name 124, 4, standing 84, 4, stage 92, 4,
+        # aim 90, 2, petition mark 18, 2, arrow 24; a bare movement's condition takes the stage's and the aim's 186
+        self.assertEqual(28 + 4 + 124 + 4 + 84 + 4 + 92 + 4 + 90 + 2 + 18 + 2 + 24, 480)
+        for at in ("position = { 32 0 }", "position = { 160 0 }", "position = { 248 0 }", "position = { 344 0 }",
+                   "position = { 436 0 }", "position = { 456 0 }"):
             self.assertIn(at, row)
-        self.assertIn("size = { 146 44 }", row)
-        self.assertIn("size = { 134 44 }", row)
-        # the condition and dues of a movement's row, and an organization's stage and militancy (A2b's layout)
-        self.assertEqual(row.count("max_width = 134"), 4)
+        self.assertNotIn("te_pa_row_bar", row)
+        self.assertIn("size = { 186 44 }", row)
+        self.assertEqual(row.count("max_width = 186"), 2)
+        # the cells that shrink before they elide, measured in the game's EBGaramond-Medium at 17 (2026-12-02):
+        # "Trades Confederation" 146.4 and "Workers' Defense Corps" the longest name (toward 12 in 124), "In the
+        # Uprising" 103.2 (toward 14 in 92), the aims to "Defend Its Own" (toward 13 in 90)
+        # the polish brief of 2026-12-12: a name wraps to two lines (124 by 44), but an organization's keeps one line
+        # while its chips sit under it; the aim, "Demand: <law>", shrinks toward 11
+        self.assertEqual(row.count("size = { 124 22 }"), 1)
+        self.assertEqual(row.count("maximumsize = { 124 44 }"), 2)
+        self.assertIn("size = { 92 22 }\n\t\t\t\tfontsize_min = 14", row)
+        # the final polish of 2026-12-13: a law demand stacks "Demand" (and its chips) over the law's name
+        self.assertIn("size = { 90 22 }\n\t\t\t\tfontsize_min = 13", row)
+        self.assertIn('text = "te_pa_org_row_demand_word"', row)
+        self.assertIn("GetCustom('te_pa_od_law_rdm')", row)
+        self.assertIn("te_pa_org_goal_row", row)
         from test_private_actors_tab import _Budget
         budget = type("B", (_Budget, unittest.TestCase), {"runTest": lambda self: None})()
         budget.setUpClass()
-        # An organization's row (A2b, play-test item 468), measured in the game's EBGaramond at 17 (2026-12-02), each
-        # pinned by its text, so a longer one needs measuring again (this budget's 8.5 a character and 10% asks more):
-        # its chips in the 88 slot a word a line, "Recognized," the widest at 82.0;
         longest = max((budget.shown(k) for k in budget.loc if k.startswith("te_pa_org_chips_")
                        and not k.endswith("_tt")), key=len)
-        self.assertEqual(longest, "Recognized, Pledge")
-        chips = {budget.shown(k) for k in budget.loc if k.startswith("te_pa_org_chips_") and not k.endswith("_tt")}
-        self.assertEqual(max((w for c in chips for w in c.split()), key=len), "Recognized,")
-        # its stage in the 134 condition's cell, "In the Uprising" the widest at 103.2 (110.0 in bold);
+        self.assertEqual(longest, "Recognized, Unlocated")
         stages = [budget.shown(k) for k in ("te_pa_org_stage_1", "te_pa_org_stage_2", "te_pa_org_stage_3",
                                             "te_pa_org_stage_4", "te_pa_org_stage_cw")]
         self.assertEqual(max(stages, key=len), "In the Uprising")
-        # and its own name in two lines of 146: the longest, "Workers' Defense Corps", wraps after "Workers' Defense"
-        # (116.7), and the widest on one line, "Trades Confederation", is 146.4, so it may take two
         names = [budget.shown(f"te_pa_oname_{n}") for n in range(1, 9)]
         self.assertEqual(max(names, key=len), "Workers' Defense Corps")
+        aims = [budget.shown(f"te_pa_org_goal_{n}") for n in range(301, 309)]
+        self.assertEqual(max(aims, key=len), "Defend Its Own")
         self.assertIn("text = \"te_pa_org_row_name\"", row)
-        self.assertIn("maximumsize = { 146 44 }", row)
-        self.assertIn("maximumsize = { 88 44 }", row)
-        for key, width, font, number in (("te_pa_ma_row_dues", 134, "row", "999.9K"),
-                                          ("te_pa_ma_row_dues_small", 134, "row", "999"),
-                                          ("te_pa_ma_cond_weakening", 88, "row", "99"),
-                                          ("te_pa_org_row_mil", 134, "row", "100"),
-                                          ("te_pa_ma_roster_header", 130, "heading", "99"),
+        # where we stand, in the firm's cell, with the movement's own hovers (no concept of the firms')
+        self.assertIn('tooltip = "te_pa_ma_row_posture_tt"', row)
+        self.assertIn('tooltip = "te_pa_ma_row_fv_tt"', row)
+        self.assertIn('text = "te_pa_ma_page_fv"', row)
+        # its aim and its holdings, each with the page's hover
+        self.assertIn("ScriptContainer.GetCustom('te_pa_org_goal_row')", row)
+        chips = gui_type("te_pa_org_row_chips")
+        for h in ("org", "cell", "arm", "press"):
+            self.assertIn(f'tooltip = "te_pa_org_row_h_{h}_tt"', chips)
+        for key, width, font, number in (("te_pa_ma_row_dues", 186, "row", "999.9K"),
+                                          ("te_pa_ma_row_dues_small", 186, "row", "999"),
+                                          ("te_pa_ma_cond_weakening", 186, "row", "99"),
+                                          ("te_pa_ma_roster_header", 166, "heading", "99"),
                                           ("te_pa_ma_l_dues", 136, "row", "99"),
                                           ("te_pa_ma_l_upkeep", 136, "row", "99"),
+                                          ("te_pa_ma_l_acts", 136, "row", "99"),
+                                          ("te_pa_aw_l_camp", 136, "row", "99"),
                                           ("te_pa_ma_page_funds", 192, "row", "999,999"),
                                           ("te_pa_ma_page_conn", 192, "row", "100"),
                                           ("te_pa_ma_page_cond", 236, "row", "Weakening"),

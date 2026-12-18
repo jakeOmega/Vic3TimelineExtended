@@ -184,9 +184,15 @@ state_trait_dead_sea_potash = {
 
 # ── INJECT: extensions of vanilla traits ─────────────────────────────────
 
+# Lithium, and the trait's climate handed to Local Climate (te_climate_trait_injections.txt's header): its -10%
+# construction, infrastructure, farms and plantations net to 0, so it keeps only the sulfur and the lithium.
 INJECT:state_trait_atacama_desert = {
 	modifier = {
 		building_lithium_mine_throughput_add = 0.2
+		state_construction_mult = 0.1
+		state_infrastructure_mult = 0.1
+		building_group_bg_agriculture_throughput_add = 0.1
+		building_group_bg_plantations_throughput_add = 0.1
 	}
 }
 

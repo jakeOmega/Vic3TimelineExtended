@@ -700,8 +700,8 @@ class RefreshTest(unittest.TestCase):
         apply = _block(EFFECTS, "sr_eb_apply_mix")
         self.assertNotIn("remove_modifier", apply)
         self.assertNotIn("add_modifier", strip)
-        for g in eg.GOODS:
-            for side in ("bonus", "penalty"):
+        for g in eg.MIX_GOODS:
+            for side in ("bonus", "penalty") if g in eg.GOODS else ("penalty",):
                 with self.subTest(good=g, side=side):
                     m = f"sr_ebase_mix_{g}_{side}"
                     self.assertIn(f"if = {{ limit = {{ has_modifier = {m} }} remove_modifier = {m} }}", strip)
@@ -750,7 +750,7 @@ class RefreshTest(unittest.TestCase):
         model = eg.BaseState(at={"psyche": 60})
         _, d = eg.mix_now(model)
         for b in tw.buildings:
-            for g in eg.GOODS:
+            for g in eg.MIX_GOODS:
                 with self.subTest(building=b.state, good=g):
                     side = "bonus" if d[g] > 0 else "penalty"
                     copies = b.mods.get(f"sr_ebase_mix_{g}_{side}", [])
@@ -800,7 +800,7 @@ class MixTest(unittest.TestCase):
                 self.assertEqual(_state_of(tw), state)
                 t, d = eg.mix_now(state)
                 self.assertAlmostEqual(unfx(tw.vars["sr_ebase_grade"]), 100 * t, delta=1e-4)
-                for g in eg.GOODS:
+                for g in eg.MIX_GOODS:
                     self.assertAlmostEqual(unfx(tw.vars[f"sr_ebase_mix_{g}"]), 100 * d[g], delta=2e-4, msg=g)
                     self.assertEqual(tw.vars[f"sr_ebase_mix_{g}_units"], abs(tw.vars[f"sr_ebase_mix_{g}"]))
 
@@ -813,7 +813,7 @@ class MixTest(unittest.TestCase):
     def test_no_levels_no_mix(self):
         tw = self._first({"psyche": 300}, 0)
         self.assertEqual(tw.vars["sr_ebase_grade"], 0)
-        self.assertEqual({g: tw.vars[f"sr_ebase_mix_{g}"] for g in eg.GOODS}, {g: 0 for g in eg.GOODS})
+        self.assertEqual({g: tw.vars[f"sr_ebase_mix_{g}"] for g in eg.MIX_GOODS}, {g: 0 for g in eg.MIX_GOODS})
 
     def test_levels_past_the_room_count_at_minus_75_as_mixed(self):
         """Review focus 1: every place full, the rest at -75% and Mixed."""
@@ -822,8 +822,23 @@ class MixTest(unittest.TestCase):
         self.assertEqual(_state_of(tw), state)
         t, d = eg.mix_now(state)
         self.assertAlmostEqual(unfx(tw.vars["sr_ebase_grade"]), 100 * t, delta=1e-4)
-        for g in eg.GOODS:
+        for g in eg.MIX_GOODS:
             self.assertAlmostEqual(unfx(tw.vars[f"sr_ebase_mix_{g}"]), 100 * d[g], delta=2e-4, msg=g)
+
+    def test_only_io_keeps_its_antimatter(self):
+        """Antimatter phase 2: a place good's mix is 0 with every level at Io, -100% with
+        none there, and between in proportion to the levels x (1 + grade) at Io."""
+        for rooms, built, want in (({"io": 100}, 60, 0.0), ({"psyche": 100}, 60, -1.0), ({"io": 50}, 80, None)):
+            with self.subTest(rooms=rooms, built=built):
+                tw = self._first(rooms, built)
+                state = eg.month(eg.BaseState(), room=rooms, serves={p: True for p in rooms},
+                                 held={p: True for p in rooms}, built=built, profit={}, yard=YARD)
+                _, d = eg.mix_now(state)
+                if want is not None:
+                    self.assertAlmostEqual(d["antimatter"], want, places=9)
+                else:  # 50 at Io, 30 past the room
+                    self.assertTrue(-1 < d["antimatter"] < 0)
+                self.assertAlmostEqual(unfx(tw.vars["sr_ebase_mix_antimatter"]), 100 * d["antimatter"], delta=2e-4)
 
 
 # ---------------------------------------------------------------------------
@@ -1347,8 +1362,8 @@ class MonthStructureTest(unittest.TestCase):
         for k in eg.PLACES:
             with self.subTest(place=k):
                 self.assertIn(f"set_local_variable = {{ name = sr_ebi_p_{k} value = {{ value = "
-                              f"local_var:sr_ebi_m_{eg.GROUND[k]} multiply = {100 + ge.grade_pct(k)} divide = 100 }} }}",
-                              profits)
+                              f"local_var:sr_ebi_m_{eg.GROUND[k]} multiply = {100 + ge.grade_pct(k)} divide = 100"
+                              f"{ge._own_goods(k)} }} }}", profits)
         # Only the reader reads the margins' locals.
         outside = EFFECTS.replace(profits, "")
         self.assertNotIn("local_var:sr_ebi_m_", outside)
@@ -2003,7 +2018,7 @@ class ControlsTwinTest(unittest.TestCase):
                     self.assertEqual(got_end, end.at)
                     for row, st in (("now", now), ("end", end)):
                         want = eg.totals(st, tw.shares, tw.rel, tw.cuts)
-                        for g in (*eg.GOODS, "profit"):
+                        for g in (*eg.MIX_GOODS, "profit"):
                             got = unfx(tw.vars[f"sr_eb_{row}_{g}"])
                             self.assertAlmostEqual(got, want[g], delta=0.5 + 2e-6 * abs(want[g]), msg=f"{row} {g}")
 
@@ -2314,8 +2329,8 @@ class BasesViewTest(unittest.TestCase):
         of our levels run (its value against the basket's at base prices: § 7's four
         methods share the basket's proportions) times (1 + score), at every place, for
         each method var:sr_eb_lead_method names; with none, or -1, the group's first."""
-        def value(outputs):
-            return sum(q * eg.good_base_price(g) for g, q in outputs.items())
+        def value(outputs):  # the basket's goods: a place good (eg.PLACE_GOODS) is outside it
+            return sum(q * eg.good_base_price(g) for g, q in outputs.items() if g in eg.GOODS)
         methods = list(eg.mining_methods().items())
         for pm, goods in methods:
             scale = value(goods.outputs) / value(eg.BASKET)
@@ -2390,6 +2405,34 @@ class BasesViewTest(unittest.TestCase):
         self._two_sites(tw, ceres_serves=False)
         tw.vars.update(sr_eb_level_profit_psyche=fx(-10), sr_eb_level_profit_ceres=fx(5))
         self.assertEqual(unfx(tw.num("sr_disp_eb_all_lose")), 1)   # Ceres earns, but doesn't serve us
+
+    def test_a_level_past_the_room_earns_what_the_refresh_says(self):
+        """The Mines view's line for a level past all of our room (sr_disp_eb_profit_over)
+        is the stored near-Earth profit at the overflow grade (a Mixed level at -75%, a
+        quarter of it): the figure the refresh uses past the room (sr_ebi_p_over, which
+        sr_ebase_next_profit carries) and the model's, and a loss shows as one."""
+        self.assertEqual(gss.OVERFLOW_GRADE, -75)   # the line's loc writes the grade by hand
+        tw = self._twin()
+        self.assertEqual(tw.num("sr_disp_eb_profit_over"), 0)   # before any refresh has stored a profit
+        for near, want in ((80, 20), (-40, -10), (0, 0)):
+            with self.subTest(near_earth=near):
+                tw.vars["sr_eb_level_profit_near_earth"] = fx(near)
+                self.assertEqual(unfx(tw.num("sr_disp_eb_profit_over")), want)
+        rng = random.Random(2412)
+        for case in range(6):
+            tw = _market_twin(eg.BaseState(), room={}, built=rng.randint(1, 60), queued=rng.randint(61, 90),
+                              prices={g: rng.uniform(-0.5, 0.5) for g in eg.method_goods()})
+            tw.values = dict(tw.values)
+            for parts in self.FILES:
+                tw.values.update(_top_raw(_raw(*parts)))
+            tw.effect("sr_eb_month")
+            tw.effect("sr_eb_next_place")
+            with self.subTest(case=case):
+                self.assertEqual(unfx(tw.vars["sr_ebase_next_place"]), -1)   # no room at all: past it
+                shown = unfx(tw.num("sr_disp_eb_profit_over"))
+                self.assertAlmostEqual(shown, unfx(tw.vars["sr_ebase_next_profit"]), delta=0.05)
+                self.assertAlmostEqual(shown, eg.margin("mixed", tw.shares, tw.rel, tw.cuts) * (1 + eg.OVERFLOW_GRADE),
+                                       delta=0.05)
 
     def test_the_gap_and_the_years(self):
         """§ 9.1's sketch: 16 Psyche to Ceres, Ceres 23% more a level; the move began in

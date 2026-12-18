@@ -3434,7 +3434,7 @@ types grand_monuments_widget_types
 					gm_tr_view_button = {
 						tooltip = "gm_je_mon_view_full_tt"
 						blockoverride "tr_view_button" {
-							enabled = "[GetVariableSystem.Exists('gm_monuments_view')]"
+							down = "[Not( GetVariableSystem.Exists('gm_monuments_view') )]"
 							onclick = "[GetVariableSystem.Clear('gm_monuments_view')]"
 						}
 						blockoverride "tr_view_button_text" {
@@ -3444,7 +3444,7 @@ types grand_monuments_widget_types
 					gm_tr_view_button = {
 						tooltip = "gm_je_mon_view_short_tt"
 						blockoverride "tr_view_button" {
-							enabled = "[Not(GetVariableSystem.HasValue('gm_monuments_view', 'short'))]"
+							down = "[GetVariableSystem.HasValue('gm_monuments_view', 'short')]"
 							onclick = "[GetVariableSystem.Set('gm_monuments_view', 'short')]"
 						}
 						blockoverride "tr_view_button_text" {
@@ -3454,7 +3454,7 @@ types grand_monuments_widget_types
 					gm_tr_view_button = {
 						tooltip = "gm_je_mon_view_collapsed_tt"
 						blockoverride "tr_view_button" {
-							enabled = "[Not(GetVariableSystem.HasValue('gm_monuments_view', 'collapsed'))]"
+							down = "[GetVariableSystem.HasValue('gm_monuments_view', 'collapsed')]"
 							onclick = "[GetVariableSystem.Set('gm_monuments_view', 'collapsed')]"
 						}
 						blockoverride "tr_view_button_text" {

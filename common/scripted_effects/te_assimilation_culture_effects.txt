@@ -1,7 +1,7 @@
 ﻿# ============================================================================
 # ASSIMILATION CULTURES: the yearly pass
 # (docs/systems/mod_systems/assimilation_cultures.md;
-#  docs/superpowers/specs/2026-11-25-assimilation-cultures-design.md)
+#  docs/superpowers/archive/specs/2026-11-25-assimilation-cultures-design.md)
 # ============================================================================
 # The define ALLOW_ASSIMILATION_REQUIRE_HERITAGE_GROUP (extra_defines.txt) keeps
 # the engine's assimilation inside a pop's heritage group, in every game. This
@@ -35,6 +35,25 @@
 # Shengjing. Never a slave pop, and never under the block. Under Unrestricted
 # every pop already joins the host at the rate, so no list is made.
 #
+# THE ENGINE'S STEP WITHIN THE GROUP, under Unrestricted only (#2591). The
+# define still lets the engine move a pop, monthly, into the most accepted
+# culture of its own heritage group in the state: a Fulbe pop in a Bambara
+# homeland becomes Bambara, and Bambara does not assimilate in its homeland, so
+# those people never became French. Where a taken pop is assimilating
+# (has_ongoing_assimilation) and the state holds RECEIVERS for its group that
+# read above the pop's culture (the most accepted cultures of the group living
+# there that are not themselves assimilating, te_hc_find_receivers), the pass
+# leaves the pop to the engine and counts the people the engine takes from it in
+# a year (te_hc_siphon). After the pop walk it moves that many of the
+# receivers' people into the host, shared by size (te_hc_redirect): the
+# receivers' size holds, and the host gains what the base game gives it. The
+# receivers' own pops still join the host as any other pop where they are
+# taken: outside their homeland, or in a state that carries
+# state_allow_assimilation_in_homeland_bool (Promote National Values, Linguistic
+# Purity), which te_hc_pop_taken reads. With no receiver above it the pop joins
+# the host as before. Never for a slave: slaves assimilate within their group in
+# the base game too.
+#
 # Locals, all set in te_hc_yearly_country unless a helper's header says so; a
 # local lasts the whole effect across scope changes:
 #   te_hc_mode            1, 2 or 3, above
@@ -60,13 +79,25 @@
 #                         step converted a pop of the group into the local culture,
 #                         2 into the hybrid, else 0 (te_hc_reset_into), for the lift
 #                         of the new-community penalty (te_hc_lift_communities)
+#   te_hc_has_r_<group>, te_hc_r_acc_<group>, te_hc_r_n_<group>, te_hc_flow_<group>
+#                         per state, under Unrestricted: 1 where the state holds a
+#                         candidate receiver of the group, the receivers' acceptance
+#                         there, how many cultures read it, and the people the engine
+#                         moves into them this year; and te_hc_placed, te_hc_unplaced,
+#                         te_hc_src_acc, te_hc_redirected, te_hc_rd_acc, te_hc_rd_n,
+#                         te_hc_rd_flow and te_hc_rd_pool for the self-check
+#                         (te_hc_find_receivers resets them all before the pop walk).
+#                         The state's variable list te_hc_rcands holds the candidate
+#                         receivers from then until te_hc_redirect_flows clears it
+#   te_hc_acc, te_hc_flow, te_hc_pool   working values of the receivers and the redirect
 #   te_hc_best, te_hc_cnt, te_hc_here, te_hc_done   working values of the helpers
 # Temporary scopes: te_hc_owner (country), te_hc_state, te_hc_host,
 # te_hc_capital, te_hc_capital_host, te_hc_cand, te_hc_shared_state,
 # te_hc_bridge_from and te_hc_bridge_to (a culture and the primary culture it is
 # tested against), te_hc_l_<group> (a local culture), te_hc_t_<group> (a
-# hybrid; saved by the generated te_hcg_save_targets), and te_hc_lift (the
-# culture whose community te_hc_lift_community lifts).
+# hybrid; saved by the generated te_hcg_save_targets), te_hc_lift (the
+# culture whose community te_hc_lift_community lifts) and te_hc_rcand (a
+# culture whose acceptance is read).
 #
 # No culture is named in this file: traits and saved scopes only
 # (test_assimilation_cultures_pass.py).
@@ -212,9 +243,11 @@ te_hc_find_bridged = {
 }
 
 # State scope. One state's pass: the host, then under Hybrid Cultures the
-# hybrids of the host's language and the local cultures, then one walk of the
-# state's pops, then under Hybrid Cultures the lift of the new-community
-# penalty on each culture the language step converted pops into.
+# hybrids of the host's language and the local cultures, under Unrestricted the
+# receivers of the engine's step within the group, then one walk of the state's
+# pops, then under Hybrid Cultures the lift of the new-community penalty on each
+# culture the language step converted pops into, and under Unrestricted the
+# redirect of what the engine moved into a receiver.
 te_hc_state_pass = {
 	save_temporary_scope_as = te_hc_state
 	set_local_variable = { name = te_hc_has_host value = 0 }
@@ -228,6 +261,10 @@ te_hc_state_pass = {
 			te_hc_find_locals = yes
 			te_hc_reset_into = yes
 		}
+		else_if = {
+			limit = { local_var:te_hc_mode = 2 }
+			te_hc_find_receivers = yes
+		}
 		every_scope_pop = {
 			limit = { te_hc_pop_taken = yes }
 			te_hc_convert_pop = yes
@@ -235,6 +272,10 @@ te_hc_state_pass = {
 		if = {
 			limit = { local_var:te_hc_mode = 1 }
 			te_hc_lift_communities = yes
+		}
+		else_if = {
+			limit = { local_var:te_hc_mode = 2 }
+			te_hc_redirect_flows = yes
 		}
 	}
 }
@@ -276,7 +317,32 @@ te_hc_pick_host = {
 		limit = { local_var:te_hc_has_host = 0 }
 		if = {
 			limit = { local_var:te_hc_capital_known = 0 }
-			te_hc_find_capital_host = yes
+			# Any scope; reads scope:te_hc_owner. Saves scope:te_hc_capital_host and sets
+			# te_hc_has_capital_host: the capital's host by te_hc_pick_host's rule, or, with
+			# no primary culture in the capital either, any primary culture that has people
+			# in the country (one that merged away can still be primary); with none, no
+			# host, and the states that needed one convert nobody. Run at most once per
+			# country per pass (te_hc_capital_known).
+			set_local_variable = { name = te_hc_capital_known value = 1 }
+			set_local_variable = { name = te_hc_best value = 0 }
+			scope:te_hc_owner = {
+				if = {
+					limit = { exists = capital }
+					capital = { save_temporary_scope_as = te_hc_capital }
+					every_primary_culture = {
+						limit = { te_hc_culture_lives_in = { STATE = te_hc_capital } }
+						te_hc_weigh_primary = { STATE = te_hc_capital OUT = te_hc_capital_host FLAG = te_hc_has_capital_host }
+					}
+				}
+				if = {
+					limit = { local_var:te_hc_has_capital_host = 0 }
+					random_primary_culture = {
+						limit = { te_hc_culture_lives_in_country = yes }
+						save_temporary_scope_as = te_hc_capital_host
+						set_local_variable = { name = te_hc_has_capital_host value = 1 }
+					}
+				}
+			}
 		}
 		if = {
 			limit = { local_var:te_hc_has_capital_host = 1 }
@@ -307,51 +373,7 @@ te_hc_weigh_primary = {
 	}
 }
 
-# Any scope; reads scope:te_hc_owner. Saves scope:te_hc_capital_host and sets
-# te_hc_has_capital_host: the capital's host by te_hc_pick_host's rule, or, with
-# no primary culture in the capital either, any primary culture that has people
-# in the country (one that merged away can still be primary); with none, no
-# host, and the states that needed one convert nobody. Run at most once per
-# country per pass (te_hc_capital_known).
-te_hc_find_capital_host = {
-	set_local_variable = { name = te_hc_capital_known value = 1 }
-	set_local_variable = { name = te_hc_best value = 0 }
-	scope:te_hc_owner = {
-		if = {
-			limit = { exists = capital }
-			capital = { save_temporary_scope_as = te_hc_capital }
-			every_primary_culture = {
-				limit = { te_hc_culture_lives_in = { STATE = te_hc_capital } }
-				te_hc_weigh_primary = { STATE = te_hc_capital OUT = te_hc_capital_host FLAG = te_hc_has_capital_host }
-			}
-		}
-		if = {
-			limit = { local_var:te_hc_has_capital_host = 0 }
-			random_primary_culture = {
-				limit = { te_hc_culture_lives_in_country = yes }
-				save_temporary_scope_as = te_hc_capital_host
-				set_local_variable = { name = te_hc_has_capital_host value = 1 }
-			}
-		}
-	}
-}
-
 # ---- The local cultures (Hybrid Cultures only) ----
-
-# Any scope. Clears the ten per-state flags, as the first step of te_hc_find_locals. They are read under
-# Hybrid Cultures only (te_hc_language_step), which always runs te_hc_find_locals first.
-te_hc_reset_locals = {
-	set_local_variable = { name = te_hc_has_local_african value = 0 }
-	set_local_variable = { name = te_hc_has_local_central_asian value = 0 }
-	set_local_variable = { name = te_hc_has_local_east_asian value = 0 }
-	set_local_variable = { name = te_hc_has_local_european value = 0 }
-	set_local_variable = { name = te_hc_has_local_indigenous_american value = 0 }
-	set_local_variable = { name = te_hc_has_local_indigenous_oceanic value = 0 }
-	set_local_variable = { name = te_hc_has_local_middle_eastern value = 0 }
-	set_local_variable = { name = te_hc_has_local_north_asian value = 0 }
-	set_local_variable = { name = te_hc_has_local_south_asian value = 0 }
-	set_local_variable = { name = te_hc_has_local_southeast_asian value = 0 }
-}
 
 # State scope; reads scope:te_hc_owner, scope:te_hc_state and scope:te_hc_host.
 # A LOCAL CULTURE takes a pop in place of the hybrid (owner, 2026-11-25): a
@@ -369,7 +391,18 @@ te_hc_reset_locals = {
 # way across the wall. The test is explicit because nobody has read in game
 # whether every_scope_culture on a country lists only the cultures with people.
 te_hc_find_locals = {
-	te_hc_reset_locals = yes
+	# Any scope. Clears the ten per-state flags, as the first step of te_hc_find_locals. They are read under
+	# Hybrid Cultures only (te_hc_language_step), which always runs te_hc_find_locals first.
+	set_local_variable = { name = te_hc_has_local_african value = 0 }
+	set_local_variable = { name = te_hc_has_local_central_asian value = 0 }
+	set_local_variable = { name = te_hc_has_local_east_asian value = 0 }
+	set_local_variable = { name = te_hc_has_local_european value = 0 }
+	set_local_variable = { name = te_hc_has_local_indigenous_american value = 0 }
+	set_local_variable = { name = te_hc_has_local_indigenous_oceanic value = 0 }
+	set_local_variable = { name = te_hc_has_local_middle_eastern value = 0 }
+	set_local_variable = { name = te_hc_has_local_north_asian value = 0 }
+	set_local_variable = { name = te_hc_has_local_south_asian value = 0 }
+	set_local_variable = { name = te_hc_has_local_southeast_asian value = 0 }
 	scope:te_hc_owner = {
 		every_scope_culture = {
 			limit = {
@@ -432,8 +465,9 @@ te_hc_keep_local = {
 # ---- The conversion ----
 
 # Pop scope: a pop that passed te_hc_pop_taken. The bridge, then the table at
-# the head of this file. te_hc_done is 1 once the pop has crossed a bridge or
-# taken the language step, so that it takes no other step in the same year.
+# the head of this file. te_hc_done is 1 once the pop has crossed a bridge,
+# taken the language step or been left to the engine's step within its group,
+# so that it takes no other step in the same year.
 te_hc_convert_pop = {
 	# TEMPORARY self-check hc_rate_inputs (te_assimilation_culture_selfcheck_effects.txt; delete after the play-test).
 	te_hc_chk_rate_inputs = yes
@@ -470,10 +504,47 @@ te_hc_convert_pop = {
 			te_hc_language_step = { G = south_asian }
 			te_hc_language_step = { G = southeast_asian }
 		}
-		# Joining the host: every pop under Unrestricted; under the other two a pop that
-		# took no language step (one that speaks the host's language, any pop under None,
-		# and under Hybrid Cultures a pop whose host's language has no hybrid and no
-		# local culture), at the crossing share.
+		# Unrestricted: a pop the engine is moving into a culture of its own heritage
+		# group, where the state holds receivers for the group above the pop's culture,
+		# is left to the engine, and the people it moves are counted for the redirect
+		# (te_hc_redirect). Not a slave: the base game too keeps slaves inside their
+		# heritage group. te_hc_placed and te_hc_unplaced count, for the self-check,
+		# the pops left to the engine and those with no receiver above them.
+		if = {
+			limit = {
+				local_var:te_hc_done = 0
+				local_var:te_hc_mode = 2
+				has_ongoing_assimilation = yes
+				NOT = { is_pop_type = slaves }
+			}
+			culture = { save_temporary_scope_as = te_hc_rcand }
+			scope:te_hc_state = {
+				set_local_variable = { name = te_hc_acc value = te_hc_rcand_acceptance }
+			}
+			set_local_variable = { name = te_hc_src_acc value = local_var:te_hc_acc }
+			te_hc_siphon = { G = african }
+			te_hc_siphon = { G = central_asian }
+			te_hc_siphon = { G = east_asian }
+			te_hc_siphon = { G = european }
+			te_hc_siphon = { G = indigenous_american }
+			te_hc_siphon = { G = indigenous_oceanic }
+			te_hc_siphon = { G = middle_eastern }
+			te_hc_siphon = { G = north_asian }
+			te_hc_siphon = { G = south_asian }
+			te_hc_siphon = { G = southeast_asian }
+			if = {
+				limit = { local_var:te_hc_done = 1 }
+				change_local_variable = { name = te_hc_placed add = 1 }
+			}
+			else = {
+				change_local_variable = { name = te_hc_unplaced add = 1 }
+			}
+		}
+		# Joining the host: every pop under Unrestricted that the engine is not moving
+		# into a receiver; under the other two a pop that took no language step (one
+		# that speaks the host's language, any pop under None, and under Hybrid Cultures
+		# a pop whose host's language has no hybrid and no local culture), at the
+		# crossing share.
 		if = {
 			limit = {
 				local_var:te_hc_done = 0
@@ -521,6 +592,241 @@ te_hc_language_step = {
 			change_pop_culture = { target = scope:te_hc_t_$G$ value = te_hc_pop_step }
 			set_local_variable = { name = te_hc_done value = 1 }
 			set_local_variable = { name = te_hc_into_$G$ value = 2 }
+		}
+	}
+}
+
+# ---- The engine's step within the group (Unrestricted only; #2591) ----
+#
+# Under the define the engine moves a pop of another heritage group than the
+# primary cultures into the most accepted culture of its own group in the state,
+# a step the base game never takes: there the pop would join the host. Where
+# that culture is at home in the state (and the state lets nobody assimilate in a
+# homeland) its people stay for good, so the pops the base game makes French
+# piled up as Bambara in Bambara homelands (Workshop, 2026-12-10); elsewhere
+# they reached the host in two steps, at twice the base game's pace from the
+# source. The pass cannot stop the engine's step, so it undoes it by count: it
+# leaves the source pop to the engine and moves as many people of the receiving
+# culture into the host. The engine's target can't be read, so the RECEIVERS of
+# a group are the cultures the engine's rule can pick, as far as script can see:
+# of the group, living in the state, not themselves assimilating (a culture the
+# engine moves people out of is not one it moves them into), and the most
+# accepted of those there (te_hc_rcand_acceptance). Cultures of a group that
+# share nothing with the primary cultures often read the same figure, and which
+# of them the engine picks is unknown, so every culture at the top is a
+# receiver and the redirect is shared over them by size. A pop is left to the
+# engine only where its own culture reads strictly below the receivers: the
+# engine moves a pop only into a more accepted culture, and a read that gives
+# nothing, or one figure for every culture, then changes nothing. A pop whose
+# group has no receiver above it joins the host as before. Self-check
+# hc_redirect.
+
+# State scope; reads scope:te_hc_owner and scope:te_hc_state. Under
+# Unrestricted, before the pop walk: clears the per-state locals, and where some
+# pop of another heritage group than the primary cultures is assimilating here,
+# lists the state's candidate receivers in the state's variable list
+# te_hc_rcands (cleared again by te_hc_redirect_flows: the system keeps no state)
+# and sets for each heritage group te_hc_has_r_<group> (a candidate of the
+# group), te_hc_r_acc_<group> (the highest acceptance among them, the
+# receivers') and te_hc_r_n_<group> (how many cultures read it). Found by trait,
+# so none is named.
+te_hc_find_receivers = {
+	if = {
+		limit = { has_variable_list = te_hc_rcands }
+		clear_variable_list = te_hc_rcands
+	}
+	set_local_variable = { name = te_hc_has_r_african value = 0 }
+	set_local_variable = { name = te_hc_has_r_central_asian value = 0 }
+	set_local_variable = { name = te_hc_has_r_east_asian value = 0 }
+	set_local_variable = { name = te_hc_has_r_european value = 0 }
+	set_local_variable = { name = te_hc_has_r_indigenous_american value = 0 }
+	set_local_variable = { name = te_hc_has_r_indigenous_oceanic value = 0 }
+	set_local_variable = { name = te_hc_has_r_middle_eastern value = 0 }
+	set_local_variable = { name = te_hc_has_r_north_asian value = 0 }
+	set_local_variable = { name = te_hc_has_r_south_asian value = 0 }
+	set_local_variable = { name = te_hc_has_r_southeast_asian value = 0 }
+	set_local_variable = { name = te_hc_r_acc_african value = 0 }
+	set_local_variable = { name = te_hc_r_acc_central_asian value = 0 }
+	set_local_variable = { name = te_hc_r_acc_east_asian value = 0 }
+	set_local_variable = { name = te_hc_r_acc_european value = 0 }
+	set_local_variable = { name = te_hc_r_acc_indigenous_american value = 0 }
+	set_local_variable = { name = te_hc_r_acc_indigenous_oceanic value = 0 }
+	set_local_variable = { name = te_hc_r_acc_middle_eastern value = 0 }
+	set_local_variable = { name = te_hc_r_acc_north_asian value = 0 }
+	set_local_variable = { name = te_hc_r_acc_south_asian value = 0 }
+	set_local_variable = { name = te_hc_r_acc_southeast_asian value = 0 }
+	set_local_variable = { name = te_hc_r_n_african value = 0 }
+	set_local_variable = { name = te_hc_r_n_central_asian value = 0 }
+	set_local_variable = { name = te_hc_r_n_east_asian value = 0 }
+	set_local_variable = { name = te_hc_r_n_european value = 0 }
+	set_local_variable = { name = te_hc_r_n_indigenous_american value = 0 }
+	set_local_variable = { name = te_hc_r_n_indigenous_oceanic value = 0 }
+	set_local_variable = { name = te_hc_r_n_middle_eastern value = 0 }
+	set_local_variable = { name = te_hc_r_n_north_asian value = 0 }
+	set_local_variable = { name = te_hc_r_n_south_asian value = 0 }
+	set_local_variable = { name = te_hc_r_n_southeast_asian value = 0 }
+	set_local_variable = { name = te_hc_flow_african value = 0 }
+	set_local_variable = { name = te_hc_flow_central_asian value = 0 }
+	set_local_variable = { name = te_hc_flow_east_asian value = 0 }
+	set_local_variable = { name = te_hc_flow_european value = 0 }
+	set_local_variable = { name = te_hc_flow_indigenous_american value = 0 }
+	set_local_variable = { name = te_hc_flow_indigenous_oceanic value = 0 }
+	set_local_variable = { name = te_hc_flow_middle_eastern value = 0 }
+	set_local_variable = { name = te_hc_flow_north_asian value = 0 }
+	set_local_variable = { name = te_hc_flow_south_asian value = 0 }
+	set_local_variable = { name = te_hc_flow_southeast_asian value = 0 }
+	set_local_variable = { name = te_hc_placed value = 0 }
+	set_local_variable = { name = te_hc_unplaced value = 0 }
+	set_local_variable = { name = te_hc_src_acc value = 0 }
+	set_local_variable = { name = te_hc_redirected value = 0 }
+	set_local_variable = { name = te_hc_rd_acc value = 0 }
+	set_local_variable = { name = te_hc_rd_n value = 0 }
+	set_local_variable = { name = te_hc_rd_flow value = 0 }
+	set_local_variable = { name = te_hc_rd_pool value = 0 }
+	# Most states have no step within a group: only those that do walk their cultures.
+	if = {
+		limit = {
+			any_scope_pop = {
+				has_ongoing_assimilation = yes
+				NOT = { is_pop_type = slaves }
+				culture = {
+					NOT = { shares_heritage_trait_group_with_any_primary_culture = scope:te_hc_owner }
+				}
+			}
+		}
+		every_scope_culture = {
+			limit = {
+				NOT = { shares_heritage_trait_group_with_any_primary_culture = scope:te_hc_owner }
+				te_hc_culture_lives_in = { STATE = te_hc_state }
+			}
+			save_temporary_scope_as = te_hc_rcand
+			if = {
+				limit = {
+					NOT = {
+						scope:te_hc_state = {
+							any_scope_pop = {
+								culture = scope:te_hc_rcand
+								has_ongoing_assimilation = yes
+							}
+						}
+					}
+				}
+				scope:te_hc_state = {
+					add_to_variable_list = { name = te_hc_rcands target = scope:te_hc_rcand }
+					set_local_variable = { name = te_hc_acc value = te_hc_rcand_acceptance }
+				}
+				te_hc_keep_receiver = { G = african }
+				te_hc_keep_receiver = { G = central_asian }
+				te_hc_keep_receiver = { G = east_asian }
+				te_hc_keep_receiver = { G = european }
+				te_hc_keep_receiver = { G = indigenous_american }
+				te_hc_keep_receiver = { G = indigenous_oceanic }
+				te_hc_keep_receiver = { G = middle_eastern }
+				te_hc_keep_receiver = { G = north_asian }
+				te_hc_keep_receiver = { G = south_asian }
+				te_hc_keep_receiver = { G = southeast_asian }
+			}
+		}
+	}
+}
+
+# Culture scope: a candidate receiver, its acceptance in te_hc_acc. Where it is
+# of heritage group $G$: the first of the group, or one more accepted than the
+# best so far, sets the group's figure and a count of 1; one as accepted adds 1
+# to the count.
+te_hc_keep_receiver = {
+	if = {
+		limit = { has_discrimination_trait_group = heritage_group_$G$ }
+		if = {
+			limit = {
+				OR = {
+					local_var:te_hc_has_r_$G$ = 0
+					local_var:te_hc_acc > local_var:te_hc_r_acc_$G$
+				}
+			}
+			set_local_variable = { name = te_hc_has_r_$G$ value = 1 }
+			set_local_variable = { name = te_hc_r_acc_$G$ value = local_var:te_hc_acc }
+			set_local_variable = { name = te_hc_r_n_$G$ value = 1 }
+		}
+		else_if = {
+			limit = { local_var:te_hc_acc = local_var:te_hc_r_acc_$G$ }
+			change_local_variable = { name = te_hc_r_n_$G$ add = 1 }
+		}
+	}
+}
+
+# Pop scope: a pop the engine is assimilating, under Unrestricted, its culture's
+# acceptance here in te_hc_acc. Where it is of heritage group $G$ and the
+# group's receivers read strictly above it, adds the people the engine moves out
+# of it in a year (te_hc_pop_flow: the pass's own rate, which is the engine's,
+# with the one-person floor) to the group's flow, and leaves the pop to the
+# engine.
+te_hc_siphon = {
+	if = {
+		limit = {
+			local_var:te_hc_done = 0
+			local_var:te_hc_has_r_$G$ = 1
+			local_var:te_hc_acc < local_var:te_hc_r_acc_$G$
+			culture = { has_discrimination_trait_group = heritage_group_$G$ }
+		}
+		change_local_variable = { name = te_hc_flow_$G$ add = te_hc_pop_flow }
+		set_local_variable = { name = te_hc_done value = 1 }
+	}
+}
+
+# State scope, under Unrestricted, after the pop walk: the redirect for each
+# group, the self-check, and the list emptied.
+te_hc_redirect_flows = {
+	te_hc_redirect = { G = african }
+	te_hc_redirect = { G = central_asian }
+	te_hc_redirect = { G = east_asian }
+	te_hc_redirect = { G = european }
+	te_hc_redirect = { G = indigenous_american }
+	te_hc_redirect = { G = indigenous_oceanic }
+	te_hc_redirect = { G = middle_eastern }
+	te_hc_redirect = { G = north_asian }
+	te_hc_redirect = { G = south_asian }
+	te_hc_redirect = { G = southeast_asian }
+	# TEMPORARY self-check hc_redirect (te_assimilation_culture_selfcheck_effects.txt; delete after the play-test).
+	te_hc_chk_redirect = yes
+	if = {
+		limit = { has_variable_list = te_hc_rcands }
+		clear_variable_list = te_hc_rcands
+	}
+}
+
+# State scope; reads scope:te_hc_host. Where the engine moved people of group
+# $G$ into the group's receivers this year (te_hc_flow_$G$, above 0 only where
+# te_hc_siphon found receivers above the source), moves that many of the
+# receivers' people in this state into the host, shared over their pops by size
+# (te_hc_redirect_step), slaves left out as in the flow.
+te_hc_redirect = {
+	if = {
+		limit = { local_var:te_hc_flow_$G$ > 0 }
+		set_local_variable = { name = te_hc_flow value = local_var:te_hc_flow_$G$ }
+		set_local_variable = { name = te_hc_pool value = 0 }
+		every_scope_pop = {
+			limit = {
+				NOT = { is_pop_type = slaves }
+				te_hc_pop_receives = { G = $G$ }
+			}
+			change_local_variable = { name = te_hc_pool add = total_size }
+		}
+		if = {
+			limit = { local_var:te_hc_pool > 0 }
+			# For the self-check: the last group redirected in this state.
+			set_local_variable = { name = te_hc_redirected value = 1 }
+			set_local_variable = { name = te_hc_rd_acc value = local_var:te_hc_r_acc_$G$ }
+			set_local_variable = { name = te_hc_rd_n value = local_var:te_hc_r_n_$G$ }
+			set_local_variable = { name = te_hc_rd_flow value = local_var:te_hc_flow }
+			set_local_variable = { name = te_hc_rd_pool value = local_var:te_hc_pool }
+			every_scope_pop = {
+				limit = {
+					NOT = { is_pop_type = slaves }
+					te_hc_pop_receives = { G = $G$ }
+				}
+				change_pop_culture = { target = scope:te_hc_host value = te_hc_redirect_step }
+			}
 		}
 	}
 }

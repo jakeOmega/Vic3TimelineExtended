@@ -248,3 +248,37 @@ te_pa_k_shows_v2 = {
 		value = 1
 	}
 }
+
+# ---------------------------------------------------------------------------
+# The Local Affairs tab's Private Actors header (te_state_local_affairs_content, gui/te_state_panel_widgets.gui; owner's
+# brief 2026-12-13): its one-line summary, counted from the state's lines. State scope.
+# ---------------------------------------------------------------------------
+
+# The firms the card names: a line that draws a firm's name over it (te_pa_k_head), an organization's local aside.
+te_la_pa_firms = {
+	value = 0
+	if = {
+		limit = { has_variable_list = te_pa_st_cards }
+		every_in_list = {
+			variable = te_pa_st_cards
+			limit = {
+				var:te_pa_k_head ?= 1
+				NOT = { var:te_pa_k_kind ?= 9 }
+			}
+			add = 1
+		}
+	}
+}
+
+# The organizations' locals the card lists (kind 9).
+te_la_pa_locals = {
+	value = 0
+	if = {
+		limit = { has_variable_list = te_pa_st_cards }
+		every_in_list = {
+			variable = te_pa_st_cards
+			limit = { var:te_pa_k_kind ?= 9 }
+			add = 1
+		}
+	}
+}

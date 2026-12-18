@@ -60,7 +60,35 @@ un_mission_country_on_action = {
 					un_mission_hosts = { TYPE = electoral }
 				}
 			}
-			un_mission_electoral_host_refresh = yes
+			# The observers' effect on the host country: un_electoral_observers_modifier x
+			# the strength of the electoral mission it hosts, which je_united_nations
+			# declares at var:un_msn_electoral_power. The single writer of that variable,
+			# from the country monthly pulse (un_mission_on_actions.txt), re-read every
+			# month from the mission register.
+			# Scope: country (ROOT)
+			save_scope_as = un_msn_observed_host
+			if = {
+				limit = {
+					je:je_united_nations ?= { has_modifier = un_member_modifier }
+					un_mission_hosts = { TYPE = electoral }
+				}
+				random_in_global_list = {
+					variable = un_mission_registry
+					limit = {
+						has_tag = un_msn_active
+						has_tag = un_msn_electoral
+						var:un_msn_host ?= scope:un_msn_observed_host
+					}
+					save_scope_as = un_msn_observing
+				}
+				set_variable = { name = un_msn_electoral_power value = scope:un_msn_observing.var:un_msn_strength }
+			}
+			else = {
+				if = {
+					limit = { has_variable = un_msn_electoral_power }
+					remove_variable = un_msn_electoral_power
+				}
+			}
 		}
 	}
 }
@@ -76,7 +104,24 @@ un_mission_election_end_on_action = {
 	effect = {
 		if = {
 			limit = { un_mission_hosts = { TYPE = electoral } }
-			un_mission_electoral_election_held = yes
+			# An election campaign in the scoped country has ended (on_election_campaign_end,
+			# un_mission_on_actions.txt). Its active electoral mission saw it through: it
+			# is marked, and succeeds at the next monthly update (un_mission_monthly).
+			# Scope: country (the host)
+			save_scope_as = un_msn_voting_host
+			if = {
+				limit = { has_global_variable_list = un_mission_registry }
+				every_in_global_list = {
+					variable = un_mission_registry
+					limit = {
+						has_tag = un_msn_active
+						has_tag = un_msn_electoral
+						var:un_msn_host ?= scope:un_msn_voting_host
+					}
+					set_variable = un_msn_election_held
+					set_variable = { name = un_msn_progress value = 100 }
+				}
+			}
 		}
 	}
 }

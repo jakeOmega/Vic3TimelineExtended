@@ -28,6 +28,7 @@ import os
 import re
 import unittest
 
+from gui_test_helpers import pa_gui
 from test_banking_layout import _all_loc, _block_from, _read, _type_body
 
 REPO = os.path.dirname(os.path.abspath(__file__))
@@ -45,13 +46,12 @@ SGUIS = os.path.join(REPO, "common", "scripted_guis", "te_pa_sguis.txt")
 CUSTOM_LOC = os.path.join(REPO, "common", "customizable_localization", "te_pa_custom_loc.txt")
 STATE_GUI = os.path.join(REPO, "gui", "te_state_panel_widgets.gui")
 STATES_PANEL = os.path.join(REPO, "gui", "states_panel.gui")
-PA_GUI = os.path.join(REPO, "gui", "te_pa_widgets.gui")
 PLAYTEST = os.path.join(REPO, "docs", "testing", "private-actors-playtest.md")
 
 # The kinds of a line (te_pa_k_kind), the plan's seven, the headquarters and an organization's local (holding requests
 # step 5, te_pa_k_lc_mv).
 KINDS = {1: "works", 2: "foundation", 3: "town_mild", 4: "town_harsh", 5: "lab", 6: "concession", 7: "post", 8: "hq",
-         9: "local"}
+         9: "local", 10: "rackets"}
 
 # Each holding's figures: the named values its line's V1 and V2 come to, the multiplier the modifier is applied at and
 # its unit yield (the generated values the modifiers are written from, and the chips' hovers read).
@@ -119,8 +119,8 @@ class RefreshTest(unittest.TestCase):
         self.assertIn("te_pa_cards_refresh = yes", quarter)
 
     def test_the_three_clicks_refresh_behind_a_marker(self):
-        expel = _txt_block(_no_comments(_read(ABROAD_FX)), "te_pa_cmd_expel")
-        inquire = _txt_block(_no_comments(_read(PROTECT_FX)), "te_pa_cmd_inquire")
+        expel = _txt_block(_no_comments(_read(SGUIS)), "te_pa_ab_expel_sgui")
+        inquire = _txt_block(_no_comments(_read(SGUIS)), "te_pa_ab_inquire_sgui")
         town = _txt_block(_no_comments(_read(SGUIS)), "te_pa_sa_break_town_sgui")
         for name, body in (("expel", expel), ("inquire", inquire), ("break_town", town)):
             with self.subTest(click=name):
@@ -139,13 +139,13 @@ class RefreshTest(unittest.TestCase):
 
     def test_a_refresh_clears_before_it_builds(self):
         refresh = _txt_block(self.fx, "te_pa_cards_refresh")
-        clear = refresh.index("te_pa_cards_clear = yes")
+        clear = refresh.index("clear_variable_list = te_pa_lc_rows")
         for later in ("te_pa_k_firm_lines = yes", "te_pa_k_orphan_line = yes", "te_pa_k_post_line = yes",
                       "te_pa_k_cn_line = { N = 1 }", "te_pa_k_cn_line = { N = 2 }"):
             with self.subTest(step=later):
                 self.assertLess(clear, refresh.index(later))
         # it clears the states it made the lines of, and any state of its own a former owner's refresh made
-        clear_body = _txt_block(self.fx, "te_pa_cards_clear")
+        clear_body = _txt_block(self.fx, "te_pa_cards_refresh")
         self.assertIn("variable = te_pa_card_states", clear_body)
         self.assertIn("var:te_pa_st_cards_by ?= scope:te_pa_k_c", clear_body)
         self.assertIn("owner ?= scope:te_pa_k_c", clear_body)
@@ -195,9 +195,11 @@ class SecrecyTest(unittest.TestCase):
         # and a secret strikebreaking's harsh town is owed, not built (te_pa_sb_town_owed). A row's shown copies are the
         # tab's; the card reads the holdings on the states, which are never secret.
         script = self.fx + self.sv + self.tr
+        # (but te_pa_r_lc_*, the locals' head fields the refresh writes on an organization's row as it lists the locals)
         for name in ("te_pa_cartel", "te_pa_reg", "te_pa_press", "te_pa_sb_", "te_pa_r_"):
             with self.subTest(read=name):
-                self.assertNotRegex(script, rf"\b{name}(?:\b|_)" if not name.endswith("_") else rf"\b{name}")
+                self.assertNotRegex(script, rf"\b{name}(?:\b|_)" if not name.endswith("_")
+                                    else rf"\b{name}(?!lc_)" if name == "te_pa_r_" else rf"\b{name}")
         # A concession kept quietly: no firm and no home on its line, as the host's Abroad row ("a foreign firm").
         line = _txt_block(self.fx, "te_pa_k_cn_line")
         quiet = re.search(r"limit = \{ NOT = \{ te_pa_cn_is_quiet = \{ N = \$N\$ \} \} \}", line)
@@ -263,6 +265,9 @@ class KindsTest(unittest.TestCase):
         self.assertEqual((made[7]["V1"], made[7]["V2"]), ("te_pa_k_post_v1", "0"))
         self.assertEqual((made[9]["STR"], made[9]["V1"], made[9]["V2"], made[9]["TROUBLE"]),
                          ("var:te_pa_st_lc_$MV$_str", "te_pa_k_lc_v1", "te_pa_k_lc_v2", "0"))
+        # Criminal Networks step 2: a network's rackets, their figures on the line's own fields, not V1 and V2
+        self.assertEqual((made[10]["STR"], made[10]["V1"], made[10]["V2"], made[10]["TROUBLE"]),
+                         ("te_crim_st_rk_pts", "0", "0", "0"))
         for kind in (1, 8):
             self.assertEqual((made[kind]["STR"], made[kind]["V1"], made[kind]["V2"]), ("0", "te_pa_k_lift_v1", "0"))
         for kind in (2, 3, 4, 5, 7):
@@ -358,11 +363,11 @@ class KindsTest(unittest.TestCase):
                 opts = custom_options(name)
                 for _, key in opts:
                     self.assertIn(key, self.loc, f"{name} -> {key}")
-        named = {int(m) for t, _ in custom_options("te_pa_k_name") for m in re.findall(r"te_pa_k_kind \?= (\d)", t)}
-        self.assertEqual(named, {2, 3, 4, 5, 6, 7, 9})
-        v1 = {int(m) for t, _ in custom_options("te_pa_k_v1_label") for m in re.findall(r"te_pa_k_kind \?= (\d)", t)}
+        named = {int(m) for t, _ in custom_options("te_pa_k_name") for m in re.findall(r"te_pa_k_kind \?= (\d+)", t)}
+        self.assertEqual(named, {2, 3, 4, 5, 6, 7, 9, 10})
+        v1 = {int(m) for t, _ in custom_options("te_pa_k_v1_label") for m in re.findall(r"te_pa_k_kind \?= (\d+)", t)}
         self.assertEqual(v1, set(KINDS))
-        v2 = {int(m) for t, _ in custom_options("te_pa_k_v2_label") for m in re.findall(r"te_pa_k_kind \?= (\d)", t)}
+        v2 = {int(m) for t, _ in custom_options("te_pa_k_v2_label") for m in re.findall(r"te_pa_k_kind \?= (\d+)", t)}
         self.assertEqual(v2, {2, 3, 5, 9})
         shows = _txt_block(self.sv, "te_pa_k_shows_v2")
         self.assertEqual({int(m) for m in re.findall(r"te_pa_k_kind \?= (\d)", shows)}, {2, 3, 5, 9})
@@ -377,11 +382,11 @@ class AbroadButtonsTest(unittest.TestCase):
 
     def test_the_line_carries_every_row_field_the_buttons_read(self):
         triggers = _no_comments(_read(ABROAD_TR)) + _no_comments(_read(PROTECT_TR))
-        fx = _no_comments(_read(ABROAD_FX)) + _no_comments(_read(PROTECT_FX))
+        fx = _no_comments(_read(ABROAD_FX)) + _no_comments(_read(PROTECT_FX)) + _no_comments(_read(SGUIS))
         read = set()
         for name, source in (("te_pa_ab_can_expel_row", triggers), ("te_pa_ab_row_stands", triggers),
                              ("te_pa_ab_slot_is_row", triggers), ("te_pa_ab_can_inquire_row", triggers),
-                             ("te_pa_cmd_expel", fx), ("te_pa_cmd_inquire", fx)):
+                             ("te_pa_ab_expel_sgui", fx), ("te_pa_ab_inquire_sgui", fx)):
             read |= set(re.findall(r"var:(te_pa_ab_\w+)", _txt_block(source, name)))
         self.assertLessEqual({"te_pa_ab_state", "te_pa_ab_n", "te_pa_ab_home", "te_pa_ab_type", "te_pa_ab_inq"}, read)
         fill = _txt_block(_no_comments(_read(ABROAD_FX)), "te_pa_ab_row_fill")
@@ -414,7 +419,7 @@ class AbroadButtonsTest(unittest.TestCase):
         self.assertIn("Not( GetMetaPlayer.IsObserver )", holder)
         self.assertIn("'(CFixedPoint)6'", holder)
         for button in ("te_pa_ab_inquire_button", "te_pa_ab_expel_button"):
-            body = _type_body(_read(PA_GUI), button)
+            body = _type_body(pa_gui(), button)
             self.assertIn("AddScope( 'te_pa_ab_row', ScriptContainer.MakeScope )", body)
 
 
@@ -429,11 +434,12 @@ class CardGuiTest(unittest.TestCase):
         cls.loc = _all_loc()
 
     def test_the_card_is_mounted_once_in_the_state_panel(self):
+        # The first section of the Local Affairs tab (owner's brief, 2026-12-13), not the Overview.
         panel = re.sub(r"\s+", " ", _no_comments(_read(STATES_PANEL)))
-        self.assertEqual(panel.count("te_state_pa_card = {}"), 1)
-        self.assertIn("te_state_tourism_card = {} te_state_pa_card = {}", panel)
-        overview = _type_body(_read(STATES_PANEL), "state_panel_overview_content")
-        self.assertIn("te_state_pa_card = {}", overview)
+        self.assertNotIn("te_state_pa_card = {}", panel)
+        affairs = re.sub(r"\s+", " ", _type_body(self.gui, "te_state_local_affairs_content"))
+        self.assertEqual(affairs.count("te_state_pa_card = {}"), 1)
+        self.assertLess(affairs.index("te_state_pa_card = {}"), affairs.index("te_state_gm_card = {}"))
 
     def test_it_lists_the_states_lines_and_hides_while_there_are_none(self):
         self.assertIn("datamodel = \"[State.MakeScope.GetList('te_pa_st_cards')]\"", self.card)
@@ -462,7 +468,7 @@ class CardGuiTest(unittest.TestCase):
                       holder[holder.rindex("size = { 24 28 }"):])
         self.assertIn("Not( GetMetaPlayer.IsObserver )", holder[holder.rindex("size = { 24 28 }"):])
         # the button is W2's: it sets the window's keys
-        opener = _type_body(_read(PA_GUI), "te_pa_firm_open_button")
+        opener = _type_body(pa_gui(), "te_pa_firm_open_button")
         self.assertIn("'te_pa_actor_focus', Company.GetNameNoFormatting", opener)
         self.assertIn("'te_popup', 'pa_actor'", opener)
 
@@ -497,9 +503,13 @@ class CardGuiTest(unittest.TestCase):
         self.assertIn("ScriptContainer.MakeScope.ScriptValue('te_pa_k_shows_line')", self.line)
         self.assertIn("ScriptContainer.MakeScope.ScriptValue('te_pa_k_shows_v1')", self.line)
         self.assertIn("ScriptContainer.MakeScope.ScriptValue('te_pa_k_shows_v2')", self.line)
-        # the lab's edge is the whole country's, and the card says so
-        self.assertIn("te_pa_k_lab_note", self.line)
-        self.assertIn("whole country", self.loc["te_pa_k_lab_note"])
+        # the lab's edge is the whole country's, and its figures' hover says so, not a line under every lab
+        # (owner's brief, 2026-12-13)
+        self.assertNotIn("te_pa_k_lab_note\"", self.line)
+        for key in ("te_pa_k_v1_lab_tt", "te_pa_k_v2_lab_tt"):
+            self.assertIn(f"'{key}'", self.line)
+            self.assertIn("$te_pa_k_lab_note_tt$", self.loc[key])
+        self.assertIn("in every state", self.loc["te_pa_k_lab_note_tt"])
 
 
 class CardWidthTest(unittest.TestCase):
@@ -560,8 +570,6 @@ class CardWidthTest(unittest.TestCase):
         for key in ("te_pa_link_trouble", "te_pa_k_l_cost"):
             self.fits(key, 136)
         self.assertLessEqual(len("+100.0%") * self.units["row"] * 1.1, 100)
-        self.assertIn("minimumsize = { 476 -1 }", self.line)
-        self.fits("te_pa_k_lab_note", 476)
 
     def test_the_buttons(self):
         self.assertIn("size = { 510 26 }", self.line)
@@ -575,7 +583,7 @@ class SelfCheckTest(unittest.TestCase):
 
     def test_the_self_check_and_its_row(self):
         fx = _no_comments(_read(DEBUG_FX))
-        arm = _txt_block(fx, "te_pa_debug_card_arm")
+        arm = _txt_block(_no_comments(_read(CARD_FX)), "te_pa_cards_refresh")
         read = _txt_block(fx, "te_pa_debug_card_read")
         self.assertIn("te_pa_sc_card_done", arm)
         self.assertIn("variable = te_pa_st_cards", arm)
@@ -585,7 +593,7 @@ class SelfCheckTest(unittest.TestCase):
         # a list rebuilt since the arm (a click, the quarter) is a degenerate input: disarmed, armed again later
         self.assertIn("var:te_pa_st_cards_q", read)
         self.assertIn("te_pa_debug_card_read = yes", _txt_block(fx, "te_pa_debug_monthly"))
-        self.assertIn("te_pa_debug_card_arm = yes", _txt_block(_no_comments(_read(CARD_FX)), "te_pa_cards_refresh"))
+        self.assertIn("NOT = { has_global_variable = te_pa_sc_card_done }", _txt_block(_no_comments(_read(CARD_FX)), "te_pa_cards_refresh"))
         doc = _read(PLAYTEST)
         row = next((line for line in doc.splitlines() if line.startswith("| `state_card_list`")), None)
         self.assertIsNotNone(row, "no play-test row for state_card_list")
@@ -648,7 +656,10 @@ class ConcessionLineTest(unittest.TestCase):
         # the cost cell says Unpaid or No Basis where the cost is 0 for that reason, and None otherwise at 0
         for key in ("'te_pa_k_cost_unpaid'", "'te_pa_k_cost_no_basis'", "'te_pa_k_cost_value'", "'te_pa_aw_cn_pay_none'"):
             self.assertIn(key, row)
-        self.assertIn("ScriptContainer.GetVariableValue('te_pa_k_cost')|1", self.loc["te_pa_k_cost_value"])
+        # K/M through the small-figure switch, whose small branch keeps the one decimal (test_pa_money_figures.py)
+        self.assertIn("$te_pa_fig_k_cost$", self.loc["te_pa_k_cost_value"])
+        self.assertIn("ScriptContainer.GetVariableValue('te_pa_k_cost')|1", self.loc["te_pa_fig_k_cost_n"])
+        self.assertIn("ScriptContainer.GetVariableValue('te_pa_k_cost')|K", self.loc["te_pa_fig_k_cost_k"])
         self.assertIn('tooltip = "te_pa_k_cost_tt"', row)
         self.assertIn("GetCustom('te_pa_cn_pay_hover')", self.loc["te_pa_k_cost_tt"])
 

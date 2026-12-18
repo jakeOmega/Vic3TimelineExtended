@@ -34,7 +34,7 @@ The house style is `docs/guides/loc_style_guide.md`. Read it in full before writ
 - **Restating a modifier's effects** as its description. Name what was done.
 - **A form growing its own formula:** every several-voices text ending on the pointed voice, every list ending on its sharpest item.
 - **Under-explaining.** The reader arrives cold. Say who is speaking and to whom in words that can mean one thing, and give each instruction in a list its reason.
-- **Rules text packed into one sentence.** A tooltip or concept that joins three facts with "and", ";" and "which", leans on "it", opens on a bare condition ("Militant, it …") or states a figure through another ("half again", "as much lower"). Split it and name the subject (`tooltip_style_guide.md`).
+- **Rules text packed into one sentence.** A tooltip or concept that joins three facts with "and", ";" and "which", leans on "it", opens on a bare condition ("Militant, it …"), states a figure through another ("half again", "as much lower") or spells a fraction ("a quarter of": write 25%). A concept opens on what the thing is, with a verb, never a fragment and a colon, and lays a long rule out as formula, list of effects and threshold (§ 11). Split it and name the subject (`tooltip_style_guide.md`).
 - **Jokes on every option.** Options may be light, in the base game's manner; lean flat before quippy, and grave events get grave options.
 
 ## Mechanics

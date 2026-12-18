@@ -21,6 +21,14 @@ te_cm_gate_formed_germany = {
 	}
 }
 
+# Pan-Asian, the capstone (cross-family spec section 8): one of its two peer merges is complete. A milestone, latched.
+te_cm_gate_asian_peer_complete = {
+	OR = {
+		global_var:te_cm_state_east_asian ?= 2
+		global_var:te_cm_state_southeast_asian ?= 2
+	}
+}
+
 # Italian. "Having made Italy, we must make Italians."
 te_cm_gate_formed_italy = {
 	c:ITA ?= this

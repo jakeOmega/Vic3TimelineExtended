@@ -50,6 +50,9 @@ st_res_fertilizer_unlocked_trigger = {
 st_res_copper_unlocked_trigger = {
 	has_technology_researched = electrical_generation
 }
+st_res_antimatter_unlocked_trigger = {
+	has_technology_researched = antimatter_production
+}
 
 # ============================================================================
 # Journal entry unlock — country scope
@@ -88,6 +91,7 @@ st_res_reserve_filling_up = {
 		st_res_tanks_fill_pct >= 75
 		st_res_fertilizer_fill_pct >= 75
 		st_res_copper_fill_pct >= 75
+		st_res_antimatter_fill_pct >= 75
 	}
 }
 

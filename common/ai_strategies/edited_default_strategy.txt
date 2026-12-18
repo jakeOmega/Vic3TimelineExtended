@@ -404,6 +404,15 @@
 				has_technology_researched = modern_material_science
 			}
 		}
+		# Antimatter: Antimatter Production unlocks every building that buys it
+		# (Engines, Warhead Plants, Antimatter Yards, catalyzed fusion) and the
+		# Facility that makes it.
+		antimatter = {
+			stance = wants_high_supply
+			trigger = {
+				has_technology_researched = antimatter_production
+			}
+		}
 		# AI coverage (#1822): the mod's goods no strategy named. Each gate is the
 		# technology that makes buildings start using the good, as vanilla gates
 		# copper on electrical_generation and oil on combustion_engine.

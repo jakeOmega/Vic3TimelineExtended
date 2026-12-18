@@ -252,35 +252,35 @@ te_aip_low_mine = {
 te_aip_rt_mfg = {
 	value = 0
 	every_scope_building = {
-		limit = { is_building_group = bg_manufacturing has_modifier = pm_retooling }
+		limit = { is_building_group = bg_manufacturing has_modifier = te_pm_retooling }
 		add = level
 	}
 }
 te_aip_rt_infra = {
 	value = 0
 	every_scope_building = {
-		limit = { is_building_group = bg_infrastructure has_modifier = pm_retooling }
+		limit = { is_building_group = bg_infrastructure has_modifier = te_pm_retooling }
 		add = level
 	}
 }
 te_aip_rt_power = {
 	value = 0
 	every_scope_building = {
-		limit = { is_building_group = bg_power has_modifier = pm_retooling }
+		limit = { is_building_group = bg_power has_modifier = te_pm_retooling }
 		add = level
 	}
 }
 te_aip_rt_mine = {
 	value = 0
 	every_scope_building = {
-		limit = { is_building_group = bg_mining has_modifier = pm_retooling }
+		limit = { is_building_group = bg_mining has_modifier = te_pm_retooling }
 		add = level
 	}
 }
 te_aip_rt_all = {
 	value = 0
 	every_scope_building = {
-		limit = { has_modifier = pm_retooling }
+		limit = { has_modifier = te_pm_retooling }
 		add = level
 	}
 }
@@ -1053,152 +1053,153 @@ te_aip_tech_researching = {
 	else_if = { limit = { is_researching_technology = lab-grown_food } value = 222 }
 	else_if = { limit = { is_researching_technology = universal_digital_identity } value = 223 }
 	else_if = { limit = { is_researching_technology = biohacking_and_human_augmentation } value = 224 }
-	else_if = { limit = { is_researching_technology = ai_tutors } value = 225 }
-	else_if = { limit = { is_researching_technology = artificial_intelligence } value = 226 }
-	else_if = { limit = { is_researching_technology = advanced_nanofabrication } value = 227 }
-	else_if = { limit = { is_researching_technology = quantum_materials } value = 228 }
-	else_if = { limit = { is_researching_technology = orbital_manufacturing } value = 229 }
-	else_if = { limit = { is_researching_technology = vactrains } value = 230 }
-	else_if = { limit = { is_researching_technology = compact_fusion_reactors } value = 231 }
-	else_if = { limit = { is_researching_technology = orbital_weapon_platforms } value = 232 }
-	else_if = { limit = { is_researching_technology = space_based_solar_power } value = 233 }
-	else_if = { limit = { is_researching_technology = bioenhanced_soldiers } value = 234 }
-	else_if = { limit = { is_researching_technology = space_colonization } value = 235 }
-	else_if = { limit = { is_researching_technology = neural_lace } value = 236 }
-	else_if = { limit = { is_researching_technology = rejuvenation_therapies } value = 237 }
-	else_if = { limit = { is_researching_technology = post_work_society } value = 238 }
-	else_if = { limit = { is_researching_technology = morphological_freedom } value = 239 }
-	else_if = { limit = { is_researching_technology = liquid_democracy } value = 240 }
-	else_if = { limit = { is_researching_technology = geoengineering } value = 241 }
-	else_if = { limit = { is_researching_technology = molecular_assemblers } value = 242 }
-	else_if = { limit = { is_researching_technology = programmable_matter } value = 243 }
-	else_if = { limit = { is_researching_technology = von_neumann_machines } value = 244 }
-	else_if = { limit = { is_researching_technology = aneutronic_fusion } value = 245 }
-	else_if = { limit = { is_researching_technology = fusion_batteries } value = 246 }
-	else_if = { limit = { is_researching_technology = space_elevator } value = 247 }
-	else_if = { limit = { is_researching_technology = antimatter_production } value = 248 }
-	else_if = { limit = { is_researching_technology = biological_immortality } value = 249 }
-	else_if = { limit = { is_researching_technology = self_directed_evolution } value = 250 }
-	else_if = { limit = { is_researching_technology = mind_backups } value = 251 }
-	else_if = { limit = { is_researching_technology = telepathic_communities } value = 252 }
-	else_if = { limit = { is_researching_technology = post-scarcity_economy } value = 253 }
-	else_if = { limit = { is_researching_technology = terraforming } value = 254 }
-	else_if = { limit = { is_researching_technology = bergius_process } value = 255 }
-	else_if = { limit = { is_researching_technology = isoprene } value = 256 }
-	else_if = { limit = { is_researching_technology = computing_machines } value = 257 }
-	else_if = { limit = { is_researching_technology = personal_appliances } value = 258 }
-	else_if = { limit = { is_researching_technology = rocketry } value = 259 }
-	else_if = { limit = { is_researching_technology = bombing_aircraft } value = 260 }
-	else_if = { limit = { is_researching_technology = nuclear_weapons } value = 261 }
-	else_if = { limit = { is_researching_technology = commercial_aviation } value = 262 }
-	else_if = { limit = { is_researching_technology = keynesian_economics } value = 263 }
-	else_if = { limit = { is_researching_technology = combined_arms } value = 264 }
-	else_if = { limit = { is_researching_technology = modern_materials } value = 265 }
-	else_if = { limit = { is_researching_technology = modern_tools } value = 266 }
-	else_if = { limit = { is_researching_technology = modern_skyscrapers } value = 267 }
-	else_if = { limit = { is_researching_technology = advanced_agricultural_statistics } value = 268 }
-	else_if = { limit = { is_researching_technology = modern_automotive_technology } value = 269 }
-	else_if = { limit = { is_researching_technology = radar } value = 270 }
-	else_if = { limit = { is_researching_technology = television } value = 271 }
-	else_if = { limit = { is_researching_technology = marketing_research } value = 272 }
-	else_if = { limit = { is_researching_technology = motorized_artillery } value = 273 }
-	else_if = { limit = { is_researching_technology = semiautomatic_rifle } value = 274 }
-	else_if = { limit = { is_researching_technology = modern_vaccines } value = 275 }
-	else_if = { limit = { is_researching_technology = mass_media } value = 276 }
-	else_if = { limit = { is_researching_technology = animation } value = 277 }
-	else_if = { limit = { is_researching_technology = rural_electrification } value = 278 }
-	else_if = { limit = { is_researching_technology = fluorescent_lamps } value = 279 }
-	else_if = { limit = { is_researching_technology = modern_chemical_processes } value = 280 }
-	else_if = { limit = { is_researching_technology = aluminum_mass_production } value = 281 }
-	else_if = { limit = { is_researching_technology = stainless_steel_mass_production } value = 282 }
-	else_if = { limit = { is_researching_technology = modern_management_techniques } value = 283 }
-	else_if = { limit = { is_researching_technology = naval_convoy_defense } value = 284 }
-	else_if = { limit = { is_researching_technology = sonar } value = 285 }
-	else_if = { limit = { is_researching_technology = naval_fire_control_systems } value = 286 }
-	else_if = { limit = { is_researching_technology = cryptography } value = 287 }
-	else_if = { limit = { is_researching_technology = public_works_programs } value = 288 }
-	else_if = { limit = { is_researching_technology = art_deco_architecture } value = 289 }
-	else_if = { limit = { is_researching_technology = consumer_credit } value = 290 }
-	else_if = { limit = { is_researching_technology = intergovernmental_organizations } value = 291 }
-	else_if = { limit = { is_researching_technology = decolonization } value = 292 }
-	else_if = { limit = { is_researching_technology = transistors } value = 293 }
-	else_if = { limit = { is_researching_technology = nuclear_energy } value = 294 }
-	else_if = { limit = { is_researching_technology = advanced_military_aircraft } value = 295 }
-	else_if = { limit = { is_researching_technology = jet_engine_technology } value = 296 }
-	else_if = { limit = { is_researching_technology = green_revolution } value = 297 }
-	else_if = { limit = { is_researching_technology = civil_rights_movement } value = 298 }
-	else_if = { limit = { is_researching_technology = laser_technology } value = 299 }
-	else_if = { limit = { is_researching_technology = space_exploration } value = 300 }
-	else_if = { limit = { is_researching_technology = pollution_control } value = 301 }
-	else_if = { limit = { is_researching_technology = advanced_submarine_technology } value = 302 }
-	else_if = { limit = { is_researching_technology = guided_missiles } value = 303 }
-	else_if = { limit = { is_researching_technology = plastic_mass_production } value = 304 }
-	else_if = { limit = { is_researching_technology = mainframe_computers } value = 305 }
-	else_if = { limit = { is_researching_technology = integrated_circuits } value = 306 }
-	else_if = { limit = { is_researching_technology = prefabricated_construction } value = 307 }
-	else_if = { limit = { is_researching_technology = photocopiers } value = 308 }
-	else_if = { limit = { is_researching_technology = anti_sub_warfare } value = 309 }
-	else_if = { limit = { is_researching_technology = ICBMs } value = 310 }
-	else_if = { limit = { is_researching_technology = tactical_nuclear_weapons } value = 311 }
-	else_if = { limit = { is_researching_technology = recon_satellites } value = 312 }
-	else_if = { limit = { is_researching_technology = inertial_navigation_systems } value = 313 }
-	else_if = { limit = { is_researching_technology = television_broadcasting } value = 314 }
-	else_if = { limit = { is_researching_technology = antibiotic_mass_production } value = 315 }
-	else_if = { limit = { is_researching_technology = contraceptive_pill } value = 316 }
-	else_if = { limit = { is_researching_technology = second_wave_feminism } value = 317 }
-	else_if = { limit = { is_researching_technology = anti_war_movement } value = 318 }
-	else_if = { limit = { is_researching_technology = modern_urban_planning } value = 319 }
-	else_if = { limit = { is_researching_technology = satellite_communications } value = 320 }
-	else_if = { limit = { is_researching_technology = pop_culture } value = 321 }
-	else_if = { limit = { is_researching_technology = advanced_materials_armor } value = 322 }
-	else_if = { limit = { is_researching_technology = predictive_logistics } value = 323 }
-	else_if = { limit = { is_researching_technology = advanced_assembly_lines } value = 324 }
-	else_if = { limit = { is_researching_technology = modern_pharmaceuticals } value = 325 }
-	else_if = { limit = { is_researching_technology = containerization } value = 326 }
-	else_if = { limit = { is_researching_technology = fiber_optics } value = 327 }
-	else_if = { limit = { is_researching_technology = computer_networks } value = 328 }
-	else_if = { limit = { is_researching_technology = personal_computers } value = 329 }
-	else_if = { limit = { is_researching_technology = robotics } value = 330 }
-	else_if = { limit = { is_researching_technology = supersonic_aircraft } value = 331 }
-	else_if = { limit = { is_researching_technology = stealth_technology } value = 332 }
-	else_if = { limit = { is_researching_technology = environmental_movement } value = 333 }
-	else_if = { limit = { is_researching_technology = sexual_revolution } value = 334 }
-	else_if = { limit = { is_researching_technology = microprocessor } value = 335 }
-	else_if = { limit = { is_researching_technology = gene_splicing } value = 336 }
-	else_if = { limit = { is_researching_technology = computer_aided_design } value = 337 }
-	else_if = { limit = { is_researching_technology = cellular_networks } value = 338 }
-	else_if = { limit = { is_researching_technology = barcodes_and_scanners } value = 339 }
-	else_if = { limit = { is_researching_technology = precision_guided_munitions } value = 340 }
-	else_if = { limit = { is_researching_technology = infrared_night_vision } value = 341 }
-	else_if = { limit = { is_researching_technology = video_games } value = 342 }
-	else_if = { limit = { is_researching_technology = hydraulic_fracturing } value = 343 }
-	else_if = { limit = { is_researching_technology = cloud_computing } value = 344 }
-	else_if = { limit = { is_researching_technology = biotechnology } value = 345 }
-	else_if = { limit = { is_researching_technology = early_nanotechnology } value = 346 }
-	else_if = { limit = { is_researching_technology = world_wide_web } value = 347 }
-	else_if = { limit = { is_researching_technology = digital_telecommunications } value = 348 }
-	else_if = { limit = { is_researching_technology = clean_energy_technologies } value = 349 }
-	else_if = { limit = { is_researching_technology = supply_chain_management } value = 350 }
-	else_if = { limit = { is_researching_technology = e-commerce } value = 351 }
-	else_if = { limit = { is_researching_technology = wireless_internet } value = 352 }
-	else_if = { limit = { is_researching_technology = unmanned_aerial_vehicles } value = 353 }
-	else_if = { limit = { is_researching_technology = military_grade_cybersecurity } value = 354 }
-	else_if = { limit = { is_researching_technology = network_centric_warfare } value = 355 }
-	else_if = { limit = { is_researching_technology = missile_defense_systems } value = 356 }
-	else_if = { limit = { is_researching_technology = automated_surveillance } value = 357 }
-	else_if = { limit = { is_researching_technology = advanced_body_armor } value = 358 }
-	else_if = { limit = { is_researching_technology = rapid_deployment_forces } value = 359 }
-	else_if = { limit = { is_researching_technology = globalization } value = 360 }
-	else_if = { limit = { is_researching_technology = social_media } value = 361 }
-	else_if = { limit = { is_researching_technology = virtual_reality } value = 362 }
-	else_if = { limit = { is_researching_technology = knowledge_economy } value = 363 }
-	else_if = { limit = { is_researching_technology = digital_entertainment } value = 364 }
-	else_if = { limit = { is_researching_technology = digital_education } value = 365 }
-	else_if = { limit = { is_researching_technology = social_justice_movements } value = 366 }
-	else_if = { limit = { is_researching_technology = terrorism_and_anti_terrorism } value = 367 }
-	else_if = { limit = { is_researching_technology = LGBTQ_rights_movement } value = 368 }
-	else_if = { limit = { is_researching_technology = cybersecurity } value = 369 }
-	else_if = { limit = { is_researching_technology = advanced_workflow_optimization } value = 370 }
+	else_if = { limit = { is_researching_technology = universal_translation } value = 225 }
+	else_if = { limit = { is_researching_technology = ai_tutors } value = 226 }
+	else_if = { limit = { is_researching_technology = artificial_intelligence } value = 227 }
+	else_if = { limit = { is_researching_technology = advanced_nanofabrication } value = 228 }
+	else_if = { limit = { is_researching_technology = quantum_materials } value = 229 }
+	else_if = { limit = { is_researching_technology = orbital_manufacturing } value = 230 }
+	else_if = { limit = { is_researching_technology = vactrains } value = 231 }
+	else_if = { limit = { is_researching_technology = compact_fusion_reactors } value = 232 }
+	else_if = { limit = { is_researching_technology = orbital_weapon_platforms } value = 233 }
+	else_if = { limit = { is_researching_technology = space_based_solar_power } value = 234 }
+	else_if = { limit = { is_researching_technology = bioenhanced_soldiers } value = 235 }
+	else_if = { limit = { is_researching_technology = space_colonization } value = 236 }
+	else_if = { limit = { is_researching_technology = neural_lace } value = 237 }
+	else_if = { limit = { is_researching_technology = rejuvenation_therapies } value = 238 }
+	else_if = { limit = { is_researching_technology = post_work_society } value = 239 }
+	else_if = { limit = { is_researching_technology = morphological_freedom } value = 240 }
+	else_if = { limit = { is_researching_technology = liquid_democracy } value = 241 }
+	else_if = { limit = { is_researching_technology = geoengineering } value = 242 }
+	else_if = { limit = { is_researching_technology = molecular_assemblers } value = 243 }
+	else_if = { limit = { is_researching_technology = programmable_matter } value = 244 }
+	else_if = { limit = { is_researching_technology = von_neumann_machines } value = 245 }
+	else_if = { limit = { is_researching_technology = aneutronic_fusion } value = 246 }
+	else_if = { limit = { is_researching_technology = fusion_batteries } value = 247 }
+	else_if = { limit = { is_researching_technology = space_elevator } value = 248 }
+	else_if = { limit = { is_researching_technology = antimatter_production } value = 249 }
+	else_if = { limit = { is_researching_technology = biological_immortality } value = 250 }
+	else_if = { limit = { is_researching_technology = self_directed_evolution } value = 251 }
+	else_if = { limit = { is_researching_technology = mind_backups } value = 252 }
+	else_if = { limit = { is_researching_technology = telepathic_communities } value = 253 }
+	else_if = { limit = { is_researching_technology = post-scarcity_economy } value = 254 }
+	else_if = { limit = { is_researching_technology = terraforming } value = 255 }
+	else_if = { limit = { is_researching_technology = bergius_process } value = 256 }
+	else_if = { limit = { is_researching_technology = isoprene } value = 257 }
+	else_if = { limit = { is_researching_technology = computing_machines } value = 258 }
+	else_if = { limit = { is_researching_technology = personal_appliances } value = 259 }
+	else_if = { limit = { is_researching_technology = rocketry } value = 260 }
+	else_if = { limit = { is_researching_technology = bombing_aircraft } value = 261 }
+	else_if = { limit = { is_researching_technology = nuclear_weapons } value = 262 }
+	else_if = { limit = { is_researching_technology = commercial_aviation } value = 263 }
+	else_if = { limit = { is_researching_technology = keynesian_economics } value = 264 }
+	else_if = { limit = { is_researching_technology = combined_arms } value = 265 }
+	else_if = { limit = { is_researching_technology = modern_materials } value = 266 }
+	else_if = { limit = { is_researching_technology = modern_tools } value = 267 }
+	else_if = { limit = { is_researching_technology = modern_skyscrapers } value = 268 }
+	else_if = { limit = { is_researching_technology = advanced_agricultural_statistics } value = 269 }
+	else_if = { limit = { is_researching_technology = modern_automotive_technology } value = 270 }
+	else_if = { limit = { is_researching_technology = radar } value = 271 }
+	else_if = { limit = { is_researching_technology = television } value = 272 }
+	else_if = { limit = { is_researching_technology = marketing_research } value = 273 }
+	else_if = { limit = { is_researching_technology = motorized_artillery } value = 274 }
+	else_if = { limit = { is_researching_technology = semiautomatic_rifle } value = 275 }
+	else_if = { limit = { is_researching_technology = modern_vaccines } value = 276 }
+	else_if = { limit = { is_researching_technology = mass_media } value = 277 }
+	else_if = { limit = { is_researching_technology = animation } value = 278 }
+	else_if = { limit = { is_researching_technology = rural_electrification } value = 279 }
+	else_if = { limit = { is_researching_technology = fluorescent_lamps } value = 280 }
+	else_if = { limit = { is_researching_technology = modern_chemical_processes } value = 281 }
+	else_if = { limit = { is_researching_technology = aluminum_mass_production } value = 282 }
+	else_if = { limit = { is_researching_technology = stainless_steel_mass_production } value = 283 }
+	else_if = { limit = { is_researching_technology = modern_management_techniques } value = 284 }
+	else_if = { limit = { is_researching_technology = naval_convoy_defense } value = 285 }
+	else_if = { limit = { is_researching_technology = sonar } value = 286 }
+	else_if = { limit = { is_researching_technology = naval_fire_control_systems } value = 287 }
+	else_if = { limit = { is_researching_technology = cryptography } value = 288 }
+	else_if = { limit = { is_researching_technology = public_works_programs } value = 289 }
+	else_if = { limit = { is_researching_technology = art_deco_architecture } value = 290 }
+	else_if = { limit = { is_researching_technology = consumer_credit } value = 291 }
+	else_if = { limit = { is_researching_technology = intergovernmental_organizations } value = 292 }
+	else_if = { limit = { is_researching_technology = decolonization } value = 293 }
+	else_if = { limit = { is_researching_technology = transistors } value = 294 }
+	else_if = { limit = { is_researching_technology = nuclear_energy } value = 295 }
+	else_if = { limit = { is_researching_technology = advanced_military_aircraft } value = 296 }
+	else_if = { limit = { is_researching_technology = jet_engine_technology } value = 297 }
+	else_if = { limit = { is_researching_technology = green_revolution } value = 298 }
+	else_if = { limit = { is_researching_technology = civil_rights_movement } value = 299 }
+	else_if = { limit = { is_researching_technology = laser_technology } value = 300 }
+	else_if = { limit = { is_researching_technology = space_exploration } value = 301 }
+	else_if = { limit = { is_researching_technology = pollution_control } value = 302 }
+	else_if = { limit = { is_researching_technology = advanced_submarine_technology } value = 303 }
+	else_if = { limit = { is_researching_technology = guided_missiles } value = 304 }
+	else_if = { limit = { is_researching_technology = plastic_mass_production } value = 305 }
+	else_if = { limit = { is_researching_technology = mainframe_computers } value = 306 }
+	else_if = { limit = { is_researching_technology = integrated_circuits } value = 307 }
+	else_if = { limit = { is_researching_technology = prefabricated_construction } value = 308 }
+	else_if = { limit = { is_researching_technology = photocopiers } value = 309 }
+	else_if = { limit = { is_researching_technology = anti_sub_warfare } value = 310 }
+	else_if = { limit = { is_researching_technology = ICBMs } value = 311 }
+	else_if = { limit = { is_researching_technology = tactical_nuclear_weapons } value = 312 }
+	else_if = { limit = { is_researching_technology = recon_satellites } value = 313 }
+	else_if = { limit = { is_researching_technology = inertial_navigation_systems } value = 314 }
+	else_if = { limit = { is_researching_technology = television_broadcasting } value = 315 }
+	else_if = { limit = { is_researching_technology = antibiotic_mass_production } value = 316 }
+	else_if = { limit = { is_researching_technology = contraceptive_pill } value = 317 }
+	else_if = { limit = { is_researching_technology = second_wave_feminism } value = 318 }
+	else_if = { limit = { is_researching_technology = anti_war_movement } value = 319 }
+	else_if = { limit = { is_researching_technology = modern_urban_planning } value = 320 }
+	else_if = { limit = { is_researching_technology = satellite_communications } value = 321 }
+	else_if = { limit = { is_researching_technology = pop_culture } value = 322 }
+	else_if = { limit = { is_researching_technology = advanced_materials_armor } value = 323 }
+	else_if = { limit = { is_researching_technology = predictive_logistics } value = 324 }
+	else_if = { limit = { is_researching_technology = advanced_assembly_lines } value = 325 }
+	else_if = { limit = { is_researching_technology = modern_pharmaceuticals } value = 326 }
+	else_if = { limit = { is_researching_technology = containerization } value = 327 }
+	else_if = { limit = { is_researching_technology = fiber_optics } value = 328 }
+	else_if = { limit = { is_researching_technology = computer_networks } value = 329 }
+	else_if = { limit = { is_researching_technology = personal_computers } value = 330 }
+	else_if = { limit = { is_researching_technology = robotics } value = 331 }
+	else_if = { limit = { is_researching_technology = supersonic_aircraft } value = 332 }
+	else_if = { limit = { is_researching_technology = stealth_technology } value = 333 }
+	else_if = { limit = { is_researching_technology = environmental_movement } value = 334 }
+	else_if = { limit = { is_researching_technology = sexual_revolution } value = 335 }
+	else_if = { limit = { is_researching_technology = microprocessor } value = 336 }
+	else_if = { limit = { is_researching_technology = gene_splicing } value = 337 }
+	else_if = { limit = { is_researching_technology = computer_aided_design } value = 338 }
+	else_if = { limit = { is_researching_technology = cellular_networks } value = 339 }
+	else_if = { limit = { is_researching_technology = barcodes_and_scanners } value = 340 }
+	else_if = { limit = { is_researching_technology = precision_guided_munitions } value = 341 }
+	else_if = { limit = { is_researching_technology = infrared_night_vision } value = 342 }
+	else_if = { limit = { is_researching_technology = video_games } value = 343 }
+	else_if = { limit = { is_researching_technology = hydraulic_fracturing } value = 344 }
+	else_if = { limit = { is_researching_technology = cloud_computing } value = 345 }
+	else_if = { limit = { is_researching_technology = biotechnology } value = 346 }
+	else_if = { limit = { is_researching_technology = early_nanotechnology } value = 347 }
+	else_if = { limit = { is_researching_technology = world_wide_web } value = 348 }
+	else_if = { limit = { is_researching_technology = digital_telecommunications } value = 349 }
+	else_if = { limit = { is_researching_technology = clean_energy_technologies } value = 350 }
+	else_if = { limit = { is_researching_technology = supply_chain_management } value = 351 }
+	else_if = { limit = { is_researching_technology = e-commerce } value = 352 }
+	else_if = { limit = { is_researching_technology = wireless_internet } value = 353 }
+	else_if = { limit = { is_researching_technology = unmanned_aerial_vehicles } value = 354 }
+	else_if = { limit = { is_researching_technology = military_grade_cybersecurity } value = 355 }
+	else_if = { limit = { is_researching_technology = network_centric_warfare } value = 356 }
+	else_if = { limit = { is_researching_technology = missile_defense_systems } value = 357 }
+	else_if = { limit = { is_researching_technology = automated_surveillance } value = 358 }
+	else_if = { limit = { is_researching_technology = advanced_body_armor } value = 359 }
+	else_if = { limit = { is_researching_technology = rapid_deployment_forces } value = 360 }
+	else_if = { limit = { is_researching_technology = globalization } value = 361 }
+	else_if = { limit = { is_researching_technology = social_media } value = 362 }
+	else_if = { limit = { is_researching_technology = virtual_reality } value = 363 }
+	else_if = { limit = { is_researching_technology = knowledge_economy } value = 364 }
+	else_if = { limit = { is_researching_technology = digital_entertainment } value = 365 }
+	else_if = { limit = { is_researching_technology = digital_education } value = 366 }
+	else_if = { limit = { is_researching_technology = social_justice_movements } value = 367 }
+	else_if = { limit = { is_researching_technology = terrorism_and_anti_terrorism } value = 368 }
+	else_if = { limit = { is_researching_technology = LGBTQ_rights_movement } value = 369 }
+	else_if = { limit = { is_researching_technology = cybersecurity } value = 370 }
+	else_if = { limit = { is_researching_technology = advanced_workflow_optimization } value = 371 }
 }
 
 # --- L ---
@@ -2178,6 +2179,7 @@ te_aip_tc_society_11 = {
 	if = { limit = { has_technology_researched = lab-grown_food } add = 1 }
 	if = { limit = { has_technology_researched = universal_digital_identity } add = 1 }
 	if = { limit = { has_technology_researched = biohacking_and_human_augmentation } add = 1 }
+	if = { limit = { has_technology_researched = universal_translation } add = 1 }
 	if = { limit = { has_technology_researched = ai_tutors } add = 1 }
 }
 te_aip_tc_society_12 = {
@@ -3100,6 +3102,8 @@ te_aip_n_org_cn_boycott = { value = 0 if = { limit = { has_variable = te_aip_n_p
 te_aip_n_org_cn_sabotage = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_cn_sabotage } value = var:te_aip_n_pa_org_cn_sabotage } }
 te_aip_n_org_cn_sabotage_s = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_cn_sabotage_s } value = var:te_aip_n_pa_org_cn_sabotage_s } }
 te_aip_n_org_parallel_swept = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_parallel_swept } value = var:te_aip_n_pa_org_parallel_swept } }
+te_aip_n_org_rl_boycott = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_rl_boycott } value = var:te_aip_n_pa_org_rl_boycott } }
+te_aip_n_org_rl_disobey = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_rl_disobey } value = var:te_aip_n_pa_org_rl_disobey } }
 te_aip_n_org_deed = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_deed } value = var:te_aip_n_pa_org_deed } }
 te_aip_n_org_protect = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_protect } value = var:te_aip_n_pa_org_protect } }
 te_aip_n_org_deed_let = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_deed_let } value = var:te_aip_n_pa_org_deed_let } }
@@ -3155,8 +3159,7 @@ te_aip_pa_tier_of = {
 	else_if = { limit = { te_aip_pa_verb_now = 106 } value = 6 }
 	else_if = { limit = { te_aip_pa_verb_now >= 107 te_aip_pa_verb_now <= 109 } value = 7 }
 	else_if = { limit = { te_aip_pa_verb_now = 120 } value = 2 }
-	else_if = { limit = { te_aip_pa_verb_now = 121 } value = 7 }
-	else_if = { limit = { te_aip_pa_verb_now >= 123 te_aip_pa_verb_now <= 125 } value = 7 }
+	else_if = { limit = { te_aip_pa_verb_now >= 121 te_aip_pa_verb_now <= 125 } value = 7 }
 	else_if = { limit = { te_aip_pa_verb_now = 126 } value = 1 }
 	else_if = { limit = { te_aip_pa_verb_now = 127 } value = 7 }
 	else_if = { limit = { te_aip_pa_verb_now = 128 } value = 1 }
@@ -3164,6 +3167,8 @@ te_aip_pa_tier_of = {
 	else_if = { limit = { te_aip_pa_verb_now >= 130 te_aip_pa_verb_now <= 131 } value = 6 }
 	else_if = { limit = { te_aip_pa_verb_now = 132 } value = 7 }
 	else_if = { limit = { te_aip_pa_verb_now >= 133 te_aip_pa_verb_now <= 134 } value = 6 }
+	else_if = { limit = { te_aip_pa_verb_now >= 135 te_aip_pa_verb_now <= 136 } value = 7 }
+	else_if = { limit = { te_aip_pa_verb_now = 137 } value = 6 }
 	else_if = { limit = { te_aip_pa_verb_now >= 140 te_aip_pa_verb_now <= 142 } value = 7 }
 	else_if = { limit = { te_aip_pa_verb_now = 143 } value = 1 }
 	else_if = { limit = { te_aip_pa_verb_now >= 144 te_aip_pa_verb_now <= 148 } value = 7 }
@@ -3192,6 +3197,9 @@ te_aip_pa_tier_of = {
 	else_if = { limit = { te_aip_pa_verb_now >= 245 te_aip_pa_verb_now <= 251 } value = 6 }
 	else_if = { limit = { te_aip_pa_verb_now >= 255 te_aip_pa_verb_now <= 256 } value = 6 }
 	else_if = { limit = { te_aip_pa_verb_now = 257 } value = 7 }
+	else_if = { limit = { te_aip_pa_verb_now >= 260 te_aip_pa_verb_now <= 262 } value = 6 }
+	else_if = { limit = { te_aip_pa_verb_now = 263 } value = 1 }
+	else_if = { limit = { te_aip_pa_verb_now >= 264 te_aip_pa_verb_now <= 265 } value = 7 }
 	else_if = { limit = { te_aip_pa_verb_now >= 340 te_aip_pa_verb_now <= 342 } value = 10 }
 	else_if = { limit = { te_aip_pa_verb_now = 343 } value = 3 }
 	else_if = { limit = { te_aip_pa_verb_now = 344 } value = 10 }
@@ -3220,14 +3228,107 @@ te_aip_pa_tier_of = {
 	else_if = { limit = { te_aip_pa_verb_now >= 433 te_aip_pa_verb_now <= 435 } value = 6 }
 	else_if = { limit = { te_aip_pa_verb_now >= 436 te_aip_pa_verb_now <= 442 } value = 1 }
 	else_if = { limit = { te_aip_pa_verb_now = 443 } value = 6 }
+	else_if = { limit = { te_aip_pa_verb_now >= 444 te_aip_pa_verb_now <= 445 } value = 1 }
+	else_if = { limit = { te_aip_pa_verb_now >= 446 te_aip_pa_verb_now <= 449 } value = 7 }
 	else_if = { limit = { te_aip_pa_verb_now = 450 } value = 1 }
 	else_if = { limit = { te_aip_pa_verb_now = 451 } value = 6 }
-	else_if = { limit = { te_aip_pa_verb_now >= 452 te_aip_pa_verb_now <= 453 } value = 7 }
+	else_if = { limit = { te_aip_pa_verb_now >= 452 te_aip_pa_verb_now <= 458 } value = 7 }
+	else_if = { limit = { te_aip_pa_verb_now = 459 } value = 6 }
 	else_if = { limit = { te_aip_pa_verb_now >= 460 te_aip_pa_verb_now <= 462 } value = 7 }
 	else_if = { limit = { te_aip_pa_verb_now >= 463 te_aip_pa_verb_now <= 469 } value = 6 }
 	else_if = { limit = { te_aip_pa_verb_now >= 470 te_aip_pa_verb_now <= 471 } value = 1 }
 	else_if = { limit = { te_aip_pa_verb_now = 472 } value = 6 }
 	else_if = { limit = { te_aip_pa_verb_now >= 473 te_aip_pa_verb_now <= 474 } value = 1 }
+	else_if = { limit = { te_aip_pa_verb_now >= 475 te_aip_pa_verb_now <= 479 } value = 7 }
+	else_if = { limit = { te_aip_pa_verb_now >= 480 te_aip_pa_verb_now <= 482 } value = 6 }
+	else_if = { limit = { te_aip_pa_verb_now >= 483 te_aip_pa_verb_now <= 484 } value = 7 }
+	else_if = { limit = { te_aip_pa_verb_now >= 485 te_aip_pa_verb_now <= 488 } value = 6 }
+	else_if = { limit = { te_aip_pa_verb_now >= 489 te_aip_pa_verb_now <= 490 } value = 7 }
+	else_if = { limit = { te_aip_pa_verb_now >= 491 te_aip_pa_verb_now <= 492 } value = 6 }
+	else_if = { limit = { te_aip_pa_verb_now = 493 } value = 7 }
+	else_if = { limit = { te_aip_pa_verb_now = 494 } value = 6 }
+	else_if = { limit = { te_aip_pa_verb_now >= 500 te_aip_pa_verb_now <= 514 } value = 6 }
+	else_if = { limit = { te_aip_pa_verb_now >= 515 te_aip_pa_verb_now <= 517 } value = 7 }
+	else_if = { limit = { te_aip_pa_verb_now >= 520 te_aip_pa_verb_now <= 524 } value = 6 }
+	else_if = { limit = { te_aip_pa_verb_now = 525 } value = 7 }
+	else_if = { limit = { te_aip_pa_verb_now >= 526 te_aip_pa_verb_now <= 527 } value = 6 }
+	else_if = { limit = { te_aip_pa_verb_now = 528 } value = 7 }
+	else_if = { limit = { te_aip_pa_verb_now >= 529 te_aip_pa_verb_now <= 530 } value = 6 }
+	else_if = { limit = { te_aip_pa_verb_now >= 531 te_aip_pa_verb_now <= 532 } value = 7 }
+	else_if = { limit = { te_aip_pa_verb_now >= 540 te_aip_pa_verb_now <= 541 } value = 6 }
+	else_if = { limit = { te_aip_pa_verb_now >= 550 te_aip_pa_verb_now <= 551 } value = 6 }
+	else_if = { limit = { te_aip_pa_verb_now = 552 } value = 7 }
+	else_if = { limit = { te_aip_pa_verb_now >= 553 te_aip_pa_verb_now <= 554 } value = 6 }
+	else_if = { limit = { te_aip_pa_verb_now >= 555 te_aip_pa_verb_now <= 556 } value = 7 }
+	else_if = { limit = { te_aip_pa_verb_now >= 557 te_aip_pa_verb_now <= 558 } value = 6 }
+	else_if = { limit = { te_aip_pa_verb_now = 559 } value = 7 }
+	else_if = { limit = { te_aip_pa_verb_now >= 560 te_aip_pa_verb_now <= 561 } value = 6 }
+	else_if = { limit = { te_aip_pa_verb_now = 562 } value = 7 }
+	else_if = { limit = { te_aip_pa_verb_now >= 563 te_aip_pa_verb_now <= 572 } value = 6 }
+	else_if = { limit = { te_aip_pa_verb_now = 573 } value = 7 }
+	else_if = { limit = { te_aip_pa_verb_now >= 574 te_aip_pa_verb_now <= 578 } value = 6 }
+	else_if = { limit = { te_aip_pa_verb_now = 579 } value = 7 }
+	else_if = { limit = { te_aip_pa_verb_now >= 580 te_aip_pa_verb_now <= 581 } value = 6 }
+	else_if = { limit = { te_aip_pa_verb_now = 582 } value = 7 }
+	else_if = { limit = { te_aip_pa_verb_now >= 583 te_aip_pa_verb_now <= 584 } value = 6 }
+	else_if = { limit = { te_aip_pa_verb_now = 585 } value = 7 }
+	else_if = { limit = { te_aip_pa_verb_now >= 586 te_aip_pa_verb_now <= 587 } value = 6 }
+	else_if = { limit = { te_aip_pa_verb_now = 588 } value = 7 }
+	else_if = { limit = { te_aip_pa_verb_now >= 589 te_aip_pa_verb_now <= 590 } value = 6 }
+	else_if = { limit = { te_aip_pa_verb_now = 591 } value = 7 }
+	else_if = { limit = { te_aip_pa_verb_now >= 592 te_aip_pa_verb_now <= 593 } value = 6 }
+	else_if = { limit = { te_aip_pa_verb_now = 594 } value = 7 }
+	else_if = { limit = { te_aip_pa_verb_now >= 595 te_aip_pa_verb_now <= 596 } value = 6 }
+	else_if = { limit = { te_aip_pa_verb_now = 597 } value = 7 }
+	else_if = { limit = { te_aip_pa_verb_now >= 598 te_aip_pa_verb_now <= 599 } value = 6 }
+	else_if = { limit = { te_aip_pa_verb_now = 600 } value = 7 }
+	else_if = { limit = { te_aip_pa_verb_now >= 601 te_aip_pa_verb_now <= 602 } value = 6 }
+	else_if = { limit = { te_aip_pa_verb_now = 603 } value = 7 }
+	else_if = { limit = { te_aip_pa_verb_now >= 604 te_aip_pa_verb_now <= 610 } value = 6 }
+	else_if = { limit = { te_aip_pa_verb_now = 611 } value = 7 }
+	else_if = { limit = { te_aip_pa_verb_now >= 612 te_aip_pa_verb_now <= 616 } value = 6 }
+	else_if = { limit = { te_aip_pa_verb_now = 617 } value = 7 }
+	else_if = { limit = { te_aip_pa_verb_now >= 700 te_aip_pa_verb_now <= 701 } value = 10 }
+	else_if = { limit = { te_aip_pa_verb_now = 720 } value = 10 }
+	else_if = { limit = { te_aip_pa_verb_now >= 721 te_aip_pa_verb_now <= 722 } value = 1 }
+	else_if = { limit = { te_aip_pa_verb_now = 723 } value = 3 }
+	else_if = { limit = { te_aip_pa_verb_now >= 724 te_aip_pa_verb_now <= 725 } value = 10 }
+	else_if = { limit = { te_aip_pa_verb_now >= 726 te_aip_pa_verb_now <= 727 } value = 1 }
+	else_if = { limit = { te_aip_pa_verb_now = 728 } value = 3 }
+	else_if = { limit = { te_aip_pa_verb_now >= 729 te_aip_pa_verb_now <= 731 } value = 1 }
+	else_if = { limit = { te_aip_pa_verb_now = 732 } value = 3 }
+	else_if = { limit = { te_aip_pa_verb_now >= 733 te_aip_pa_verb_now <= 734 } value = 1 }
+	else_if = { limit = { te_aip_pa_verb_now = 741 } value = 9 }
+	else_if = { limit = { te_aip_pa_verb_now >= 760 te_aip_pa_verb_now <= 763 } value = 8 }
+	else_if = { limit = { te_aip_pa_verb_now >= 764 te_aip_pa_verb_now <= 769 } value = 6 }
+	else_if = { limit = { te_aip_pa_verb_now = 770 } value = 7 }
+	else_if = { limit = { te_aip_pa_verb_now >= 773 te_aip_pa_verb_now <= 780 } value = 6 }
+	else_if = { limit = { te_aip_pa_verb_now = 800 } value = 4 }
+	else_if = { limit = { te_aip_pa_verb_now = 801 } value = 7 }
+	else_if = { limit = { te_aip_pa_verb_now = 802 } value = 2 }
+	else_if = { limit = { te_aip_pa_verb_now = 803 } value = 5 }
+	else_if = { limit = { te_aip_pa_verb_now >= 804 te_aip_pa_verb_now <= 805 } value = 6 }
+	else_if = { limit = { te_aip_pa_verb_now = 806 } value = 7 }
+	else_if = { limit = { te_aip_pa_verb_now >= 830 te_aip_pa_verb_now <= 839 } value = 6 }
+	else_if = { limit = { te_aip_pa_verb_now >= 840 te_aip_pa_verb_now <= 842 } value = 7 }
+	else_if = { limit = { te_aip_pa_verb_now = 844 } value = 7 }
+	else_if = { limit = { te_aip_pa_verb_now >= 845 te_aip_pa_verb_now <= 848 } value = 6 }
+	else_if = { limit = { te_aip_pa_verb_now >= 850 te_aip_pa_verb_now <= 853 } value = 6 }
+	else_if = { limit = { te_aip_pa_verb_now = 855 } value = 6 }
+	else_if = { limit = { te_aip_pa_verb_now >= 856 te_aip_pa_verb_now <= 857 } value = 7 }
+	else_if = { limit = { te_aip_pa_verb_now >= 860 te_aip_pa_verb_now <= 861 } value = 10 }
+	else_if = { limit = { te_aip_pa_verb_now >= 862 te_aip_pa_verb_now <= 867 } value = 3 }
+	else_if = { limit = { te_aip_pa_verb_now >= 868 te_aip_pa_verb_now <= 871 } value = 8 }
+	else_if = { limit = { te_aip_pa_verb_now >= 872 te_aip_pa_verb_now <= 877 } value = 6 }
+	else_if = { limit = { te_aip_pa_verb_now >= 878 te_aip_pa_verb_now <= 881 } value = 1 }
+	else_if = { limit = { te_aip_pa_verb_now >= 882 te_aip_pa_verb_now <= 883 } value = 4 }
+	else_if = { limit = { te_aip_pa_verb_now >= 884 te_aip_pa_verb_now <= 899 } value = 6 }
+	else_if = { limit = { te_aip_pa_verb_now >= 900 te_aip_pa_verb_now <= 909 } value = 7 }
+	else_if = { limit = { te_aip_pa_verb_now >= 910 te_aip_pa_verb_now <= 925 } value = 6 }
+	else_if = { limit = { te_aip_pa_verb_now = 926 } value = 1 }
+	else_if = { limit = { te_aip_pa_verb_now = 927 } value = 6 }
+	else_if = { limit = { te_aip_pa_verb_now >= 928 te_aip_pa_verb_now <= 929 } value = 7 }
+	else_if = { limit = { te_aip_pa_verb_now = 930 } value = 6 }
 }
 # What an E line prints, from the country variables te_aip_pa_ledger sets (a script value in a debug_log line
 # can't see a saved scope).

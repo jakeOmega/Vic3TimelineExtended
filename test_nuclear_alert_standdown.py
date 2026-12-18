@@ -86,7 +86,7 @@ class TestOutcomeNoticeStandDown(unittest.TestCase):
         self.assertIn("name = nuclear_crisis.6.b", self.stand_down)
         self.assertIn("trigger = { nd_crisis_notice_offers_standdown = yes }", self.stand_down)
         settle = self.stand_down.index("nd_crisis_notice_settle = yes")
-        lower = self.stand_down.index("nd_stand_down_to_pre_crisis = yes")
+        lower = self.stand_down.index("nd_set_readiness_target_0 = yes")
         self.assertLess(settle, lower)
         self.assertNotIn("default_option", self.stand_down)
 
@@ -100,7 +100,7 @@ class TestOutcomeNoticeStandDown(unittest.TestCase):
                                  ("always = yes", "nuclear_crisis.6.a")])
 
     def test_stand_down_returns_to_each_recorded_level(self):
-        body = block(self.effects, "nd_stand_down_to_pre_crisis")
+        body = self.stand_down
         # Recessed has its own setter; the others call the shared one with R and its flag.
         ladder = re.findall(r"nd_pre_crisis_readiness_value < (\d)\s*\}\s*"
                             r"nd_set_readiness_target(?:_(\d) = yes| = \{ R = (\d) STANDDOWN = yes \})", body)

@@ -11,7 +11,7 @@ te_pa_cartel_banned = {
 	owner = { te_pa_dominance_illegal = yes }
 }
 
-# Its sector is infrastructure or a utility (§ 6.2's Regulated Utilities row: Task 1's features).
+# Its sector is infrastructure or a utility (Task 1's features): what a Public Utility Designation works on.
 te_pa_cartel_utility = {
 	OR = {
 		var:te_pa_g_f_infrastructure ?= 1
@@ -20,10 +20,10 @@ te_pa_cartel_utility = {
 }
 
 # The antitrust law in force lets the firm hold a cartel lawfully: Guilds and Chartered Monopolies, Freedom of
-# Contract, Regulated Utilities outside infrastructure and utilities, or Dirigiste Policy for a Favored firm; or it
-# holds a monopoly charter (Task 4b, § 6.5). Under
-# any other (Antitrust Enforcement, Regulated Utilities in its own sectors, Dirigiste Policy for a firm not Favored)
-# a cartel is illegal and forms unproven: the state sees it, and lacks the evidence a suit needs (te_pa_cartel_proven).
+# Contract, or Dirigiste Policy for a National Champion (the privileges spec § 4.5: the grant, te_pa_pv_champ, which
+# the Favored posture was until then); or it holds a monopoly charter (Task 4b, § 6.5). Under any other (Antitrust
+# Enforcement, Regulated Utilities in every sector since 2026-12-16, Dirigiste Policy for a firm not a champion) a
+# cartel is illegal and forms unproven: the state sees it, and lacks the evidence a suit needs (te_pa_cartel_proven).
 # Holding H (cartel, reg, press, found, town, lab) is one the state doesn't know (second pass; § 4.6): a captured
 # regulator not known (te_pa_reg_known unset or 0). Only it can be secret, and only its trigger reads the mark: one
 # shared read of te_pa_$H$_known had the game note at every launch that te_pa_press_known, te_pa_found_known,
@@ -49,33 +49,19 @@ te_pa_cartel_lawful = {
 		owner = { has_law = law_type:law_guilds_chartered_monopolies }
 		owner = { has_law = law_type:law_freedom_of_contract }
 		AND = {
-			owner = { has_law = law_type:law_regulated_utilities }
-			te_pa_cartel_utility = no
-		}
-		AND = {
 			owner = { has_law = law_type:law_dirigisme }
-			var:te_pa_posture ?= 1
+			has_variable = te_pa_pv_champ
 		}
 	}
 }
 
 # Company scope. Its cartel is proven by its grant (pa7: a lawful cartel has nothing to hide, so it is proven at its
-# forming and at its quarter): lawful by the law in force or by a charter, not by a Favored posture alone under
-# Dirigiste Policy. The posture buttons are free and instant, so Favoring a firm across its turn or its quarter and
-# Restraining it after would prove any cartel without the roll (review, 2026-12-02). A Favored cartel there still reads
-# lawful everywhere (te_pa_cartel_lawful); it is only not proven by it.
+# forming and at its quarter): lawful by the law in force, by a charter, or by a National Champion grant under
+# Dirigiste Policy (the privileges spec § 4.5). Every way to be lawful is now a grant or a law, so lawful is proven:
+# the workaround for the Favored posture, which a free and instant button could toggle across a quarter (review,
+# 2026-12-02), went with the posture's legal effects.
 te_pa_cartel_proven_by_grant = {
 	te_pa_cartel_lawful = yes
-	OR = {
-		has_variable = te_pa_charter
-		NOT = { owner = { has_law = law_type:law_dirigisme } }
-	}
-}
-
-# Regulated Utilities caps the cartel at te_pa_cartel_ru_cap outside infrastructure and utilities.
-te_pa_cartel_ru_capped = {
-	owner = { has_law = law_type:law_regulated_utilities }
-	te_pa_cartel_utility = no
 }
 
 # Country scope. The antitrust law has a regulator to capture (§ 6.2's column).
@@ -115,10 +101,11 @@ te_pa_law_threatens_cartel = {
 	te_pa_gen_enacting_outlaws_cartel = yes
 }
 
-# A Favored firm's cartel is immune from suit while the antitrust law carries National Champion Exemption (§ 6.7).
-# Task 4b's suit reads it.
+# A National Champion's cartel is immune from suit while the antitrust law carries National Champion Exemption (§ 6.7;
+# the privileges spec § 4.5: the grant, te_pa_pv_champ, which the Favored posture was until then). Task 4b's suit
+# reads it.
 te_pa_cartel_immune = {
-	var:te_pa_posture ?= 1
+	has_variable = te_pa_pv_champ
 	owner = {
 		active_law:lawgroup_antitrust ?= { has_amendment = amendment_type:amendment_national_champion_exemption }
 	}
@@ -322,13 +309,14 @@ te_pa_ch_fv_due = {
 }
 
 # Issue #2202. Company scope, a grandfathered firm (scope:te_pa_ch_sc_firm the same, saved by te_pa_ch_monthly's walk):
-# the charter_grandfathered self-check may arm on it and keep reading it. Its main building type is known
-# (te_pa_g_main); its country's laws that forbid monopolies are those it grandfathered under (te_pa_ch_laws against
-# the generated te_pa_gen_forbidding_law_set: a law joining or replacing the other strips the monopolies again, which
-# would read as BROKEN); and no other grandfathered firm of the country shares its main building type (their monthly
-# grants would take the one monopoly from each other).
+# the charter_grandfathered self-check may arm on it and keep reading it. The building type its charter is on is known
+# (te_pa_ch_bt, issue #2490); its country's laws that forbid monopolies are those it grandfathered under (te_pa_ch_laws
+# against the generated te_pa_gen_forbidding_law_set: a law joining or replacing the other strips the monopolies again,
+# which would read as BROKEN); and no other grandfathered firm of the country has its charter on that type (their
+# monthly grants would take the one monopoly from each other).
 te_pa_ch_sc_clean = {
-	te_pa_v_g_main > 0
+	has_variable = te_pa_ch_bt
+	var:te_pa_ch_bt > 0
 	owner = {
 		has_variable = te_pa_ch_laws
 		var:te_pa_ch_laws = te_pa_gen_forbidding_law_set
@@ -336,7 +324,7 @@ te_pa_ch_sc_clean = {
 			any_company = {
 				te_pa_ch_grandfathered = yes
 				NOT = { this = scope:te_pa_ch_sc_firm }
-				var:te_pa_g_main ?= scope:te_pa_ch_sc_firm.var:te_pa_g_main
+				var:te_pa_ch_bt ?= scope:te_pa_ch_sc_firm.var:te_pa_ch_bt
 			}
 		}
 	}
@@ -539,6 +527,8 @@ te_pa_dv_can_concession = {
 	te_pa_v_cn_based_n < te_pa_cn_max_firm
 	te_pa_wait_over = { VAR = te_pa_cn_again }
 	te_pa_v_funds >= te_pa_cn_spare_value
+	# Investment Screening (2026-12-08), as te_pa_cn_may_look.
+	NOT = { has_variable = te_pa_pv_scr }
 }
 
 # Company scope, te_pa_act. It diversifies this turn: ready, and one kind open to it.

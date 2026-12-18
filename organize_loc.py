@@ -282,7 +282,8 @@ def treaty_article_families(project_directory):
 
 
 def find_political_movement_keys(project_directory):
-    """Finds implicit keys for political movements."""
+    """Finds implicit keys for political movements: the type's key, `_name` and `_short` (the engine's short name, which
+    vanilla gives every type; the pan-religious type's was filed to te_unused_l_english.yml, 2026-12-09)."""
     movement_keys = set()
     movements_path = os.path.join(project_directory, "common", "political_movements")
     if not os.path.isdir(movements_path):
@@ -294,6 +295,7 @@ def find_political_movement_keys(project_directory):
                 for base_key in matches:
                     movement_keys.add(base_key)
                     movement_keys.add(f"{base_key}_name")
+                    movement_keys.add(f"{base_key}_short")
     return movement_keys
 
 
@@ -584,7 +586,7 @@ CITY_STATE_TAGS = (
 )
 CITY_STATE_LOC_KEYS = frozenset(CITY_STATE_TAGS) | {f"{t}_{s}" for t in CITY_STATE_TAGS for s in ("ADJ", "DEF")}
 
-# Culture merges (docs/superpowers/specs/2026-11-07-culture-merges-design.md):
+# Culture merges (docs/superpowers/archive/specs/2026-11-07-culture-merges-design.md):
 # the display names of the `cm_` cultures and of the language and heritage
 # traits gen_culture_merges.py adds, which it writes to
 # te_culture_merges_generated_l_english.yml. Bare ids, so they need a list;
@@ -599,6 +601,29 @@ CULTURE_MERGE_RESULT_KEYS = (
     # heritage trait where the core parts do not share one.
     "language_cm_latin", "heritage_cm_latin", "language_cm_pan_slavic", "heritage_cm_pan_slavic",
     "language_cm_pan_turkic", "heritage_cm_pan_turkic", "language_cm_pan_malay", "language_cm_east_african",
+    # Tier 4 (docs/superpowers/specs/2026-12-14-culture-merges-cross-family-design.md): the result, its language
+    # and its own language family, and a heritage where the core parts share none.
+    "cm_canadian", "language_cm_canadian", "language_group_cm_canadian",
+    "cm_belgian", "language_cm_belgian", "language_group_cm_belgian",
+    "cm_swiss", "language_cm_swiss", "language_group_cm_swiss", "heritage_cm_swiss",
+    "cm_south_african", "language_cm_south_african", "language_group_cm_south_african", "heritage_cm_south_african",
+    "cm_indic", "language_cm_indic", "heritage_cm_indic",
+    "cm_latin_american", "language_cm_latin_american",
+    "cm_pan_bantu", "language_cm_pan_bantu", "heritage_cm_pan_bantu",
+    # The tier 4 threshold merges: every one mints a language in a family of its own, and a heritage.
+    "cm_european", "language_cm_european", "language_group_cm_european", "heritage_cm_european",
+    "cm_indian", "language_cm_indian", "language_group_cm_indian", "heritage_cm_indian",
+    "cm_middle_eastern", "language_cm_middle_eastern", "language_group_cm_middle_eastern", "heritage_cm_middle_eastern",
+    "cm_ethiopian", "language_cm_ethiopian", "language_group_cm_ethiopian", "heritage_cm_ethiopian",
+    "cm_pan_american", "language_cm_pan_american", "language_group_cm_pan_american", "heritage_cm_pan_american",
+    "cm_east_asian", "language_cm_east_asian", "language_group_cm_east_asian", "heritage_cm_east_asian",
+    "cm_southeast_asian", "language_cm_southeast_asian", "language_group_cm_southeast_asian", "heritage_cm_southeast_asian",
+    "cm_west_african", "language_cm_west_african", "language_group_cm_west_african", "heritage_cm_west_african",
+    "cm_native_american", "language_cm_native_american", "language_group_cm_native_american", "heritage_cm_native_american",
+    "cm_mesoamerican", "language_cm_mesoamerican", "language_group_cm_mesoamerican",
+    "cm_native_south_american", "language_cm_native_south_american", "language_group_cm_native_south_american", "heritage_cm_native_south_american",
+    "cm_siberian", "language_cm_siberian", "language_group_cm_siberian",
+    "cm_pan_asian", "language_cm_pan_asian", "language_group_cm_pan_asian", "heritage_cm_pan_asian",
 )
 
 # Ordered list of output categories.
@@ -695,7 +720,15 @@ PA_GENERATED_PREFIXES = ("te_pa_cut_building_", "te_pa_cartel_rents_company_", "
                          # a type's short name for the parts that splice one
                          "te_pa_oname_", "te_pa_oshort_movement_",
                          # holding requests step 4: an organization's local's state modifier, one a movement type
-                         "te_pa_local_movement_")
+                         "te_pa_local_movement_",
+                         # the grant picker: each grant's figure strings and the figures shared by weight (the
+                         # labels and prose beside them are hand-written, te_pa_pvg_)
+                         "te_pa_pvgen_",
+                         # the state panel's modifier rows: an alias of each type's state-card modifier name by family
+                         # and type number, which the rows find by Localize(Concatenate(...)) (STATE_CARD_FAMILIES)
+                         "te_pa_mn_",
+                         # the policy-stance table (POLICY_STANCES): the page hover's lines and the system side's line
+                         "te_pa_gen_ps_")
 PA_GENERATED_TYPES_FILE = os.path.join("common", "modifier_type_definitions", "te_pa_gen_modifier_types.txt")
 _pa_generated_types_cache: dict = {}
 
@@ -843,7 +876,7 @@ def categorize_key(key, technology_keys, treaty_article_of=None):
         return "LAWS"
     if key.startswith(("institution_", "INSTITUTION_FUNDING_LEVEL_", "NO_INSTITUTION_")):
         return "INSTITUTIONS"
-    # Culture merges (docs/superpowers/specs/2026-11-07-culture-merges-design.md).
+    # Culture merges (docs/superpowers/archive/specs/2026-11-07-culture-merges-design.md).
     # The result cultures' and new traits' names, and the keys of the generated
     # journal entries (`je_te_cm_*`) and buttons or tooltips (`te_cmg_*`), file in
     # te_culture_merges_generated_l_english.yml, which gen_culture_merges.py
@@ -859,7 +892,7 @@ def categorize_key(key, technology_keys, treaty_article_of=None):
         key.startswith(result + "_") for result in CULTURE_MERGE_RESULT_KEYS if result.startswith("cm_")
     ):
         return "CULTURE_MERGES_GENERATED"
-    # Assimilation cultures (docs/superpowers/specs/2026-11-25-assimilation-cultures-design.md). The hybrid
+    # Assimilation cultures (docs/superpowers/archive/specs/2026-11-25-assimilation-cultures-design.md). The hybrid
     # cultures (`hc_<language>_<group>`), their six static modifiers and the heritage traits minted for them
     # (`heritage_hc_<group>`) file in te_hybrid_cultures_generated_l_english.yml, which
     # gen_assimilation_cultures.py writes. Ahead of the `_add`/`_mult` rule, like the merges' keys.

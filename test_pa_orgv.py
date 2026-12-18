@@ -378,29 +378,32 @@ GOALS_EFFECTS_REL = "common/scripted_effects/te_pa_goals_effects.txt"
 # Sabotage of infrastructure (test_pa_orgv_c.py says why the design's order moved).
 # Slice B2 (§ 13.3): the deed, violence against civilians, after Assassinate of a leader in Power's and after Street
 # Fight in Defend Its Own's; its kit is by type, not by archetype and flavor (test_pa_orgv_b2.py).
-VERB_LISTS = {301: ["demand", "campaign", "rally"], 302: ["recog", "rally"], 303: ["rally", "drive", "expropriate"],
+VERB_LISTS = {301: ["demand", "boycott_rl", "disobey_rl", "campaign", "rally"], 302: ["recog", "rally"], 303: ["rally", "drive", "expropriate"],
               306: ["strike", "drive", "boycott", "assassinate", "sabotage"],
-              304: ["disobey", "street_fight", "attack", "sabotage", "sabotage_infra", "sabotage_cn", "terms"],
+              304: ["disobey_rl", "disobey", "street_fight", "attack", "sabotage", "sabotage_infra", "sabotage_cn", "terms"],
               305: ["assn_leader", "deed", "attack", "sabotage", "sabotage_infra", "expropriate", "street_fight",
                     "rally"],
               307: ["parallel", "disobey", "boycott_cn", "assn_leader", "sabotage_cn", "attack", "sabotage_infra"],
               308: ["street_fight", "deed", "assassinate", "assn_leader"]}
 # § 10.7's tables: the stages each verb is in the kit at, by archetype and flavor ((1, 0) the Union; (2, 1) the
-# Vanguard, (2, 2) the Paramilitary, (2, 3) the Legitimist; (3, 0) the National organization, slice C). A verb an
-# archetype lacks has no stage.
-KINDS = ((1, 0), (2, 1), (2, 2), (2, 3), (3, 0))
+# Vanguard, (2, 2) the Paramilitary, (2, 3) the Legitimist; (3, 0) the National organization, slice C; (4, 0) the
+# Reform league, slice D). A verb an archetype lacks has no stage.
+KINDS = ((1, 0), (2, 1), (2, 2), (2, 3), (3, 0), (4, 0))
 KIT = {
     "drive": {(1, 0): {1, 2, 3}}, "strike": {(1, 0): {2, 3}}, "boycott": {(1, 0): {2}},
     "campaign": {k: {1} for k in KINDS},
-    "sabotage": {(1, 0): {4}, (2, 1): {4}}, "assassinate": {(1, 0): {4}},
+    "sabotage": {(1, 0): {4}, (2, 1): {4}, (4, 0): {4}}, "assassinate": {(1, 0): {4}},
     "street_fight": {(1, 0): {4}, (2, 1): {2, 3, 4}, (2, 2): {2, 3, 4}, (2, 3): {2, 3, 4}},
-    "expropriate": {(2, 1): {3, 4}}, "attack": {(2, 1): {4}, (2, 2): {4}, (2, 3): {4}, (3, 0): {4}},
+    "expropriate": {(2, 1): {3, 4}}, "attack": {(2, 1): {4}, (2, 2): {4}, (2, 3): {4}, (3, 0): {4}, (4, 0): {4}},
     "sabotage_infra": {(2, 1): {4}, (3, 0): {4}},
     "assn_leader": {(2, 1): {4}, (2, 2): {4}, (2, 3): {4}, (3, 0): {4}},
     # slice C: the National organization's own (§ 10.7: Disobedience at Militant and Underground, Parallel
     # Administration at Underground and Armed, the concession's Boycott at Militant and its Sabotage at Armed)
-    "disobey": {(3, 0): {2, 3}}, "parallel": {(3, 0): {3, 4}}, "boycott_cn": {(3, 0): {2}},
+    "disobey": {(3, 0): {2, 3}, (4, 0): {2}}, "parallel": {(3, 0): {3, 4}}, "boycott_cn": {(3, 0): {2}},
     "sabotage_cn": {(3, 0): {4}},
+    # slice D: the Reform league's own (§ 10.7: the Boycott of a firm funding against its Demand at Militant;
+    # Disobedience, in the capital, at Militant through the shared kit)
+    "boycott_rl": {(4, 0): {2}},
 }
 ORGV_B_TRIGGERS = "common/scripted_triggers/te_pa_orgv_b_triggers.txt"
 ORGV_C_TRIGGERS = "common/scripted_triggers/te_pa_orgv_c_triggers.txt"
@@ -424,6 +427,8 @@ def kit_holds(body, arch: int, flavor: int, stage: int) -> bool:
 class VerbChoiceTest(unittest.TestCase):
     def test_each_goals_list_in_its_order(self):
         act = block(ORGV_EFFECTS, "te_pa_orgv_act")
+        # the goals' lists, before the fallback's (te_pa_orgv_fallback's body, written at the act's end)
+        act = act[:act.index("NOT = { local_var:te_pa_orgv_done ?= 1 }")]
         branches = re.findall(r"var:te_pa_goal \?= (\d+) \}(.*?)(?=(?:else_if|\Z))", act, re.S)
         got = {int(code): re.findall(r"te_pa_orgv_try = \{ V = (\w+) \}", body) for code, body in branches}
         self.assertEqual(got, VERB_LISTS)
@@ -438,7 +443,7 @@ class VerbChoiceTest(unittest.TestCase):
         # A1b's turn calls it in place of its Rally
         osa = re.sub(r"\s+", " ", block("common/scripted_effects/te_pa_osa_effects.txt", "te_pa_org_turn"))
         self.assertIn("te_pa_orgv_turn = yes", osa)
-        self.assertNotIn("te_pa_orgv_rally = yes", osa)
+        self.assertNotIn("te_pa_spend_funds = { AMOUNT = te_pa_orgv_rally_value USE = other }", osa)
 
     def test_the_kit_by_stage(self):
         trig = {**parse(ORGV_TRIGGERS), **parse(ORGV_B_TRIGGERS), **parse(ORGV_C_TRIGGERS)}
@@ -481,7 +486,7 @@ HOOK_SITES = [
     (FV_EFFECTS, "te_pa_fv_req_peace", "peace"),
     # P3: a new company town on request pays a year's welfare in the asked state, the welfare verb's yield (a move
     # pays none)
-    ("common/scripted_effects/te_pa_hreq_effects.txt", "te_pa_hr_town_req", "welfare"),
+    ("common/scripted_effects/te_pa_hreq_effects.txt", "te_pa_hr_do_htown", "welfare"),
 ]
 
 
@@ -521,10 +526,17 @@ class HookTest(unittest.TestCase):
         sb = body("te_pa_orgv_sb_hit")
         # (holding requests step 4: its local at the firm's seat takes the press first where one stands with room below
         # the cap, the rest spilling onto the open body, the open body otherwise; test_pa_locals.py's VerbTest)
-        self.assertIn("limit = { te_pa_org_floored_org = yes } te_pa_lc_sb_press = { KNOWN = $KNOWN$ } if = { limit = "
-                      "{ has_variable = te_pa_lc_sb_done } remove_variable = te_pa_lc_sb_done if = { limit = { "
-                      "te_pa_lc_v_sb_rest > 0 } te_pa_lc_sb_spill = { KNOWN = $KNOWN$ } } remove_variable = "
-                      "te_pa_lc_sb_rest } else = { te_pa_orgv_sb_press = { H = org KNOWN = $KNOWN$ } }", sb)
+        sb = re.sub(r"\s+", " ", re.sub(r"#[^\n]*", "", block(ORGV_EFFECTS, "te_pa_orgv_sb_hit")))
+        org = sb[sb.index("limit = { te_pa_org_floored_org = yes }"):sb.index("limit = { te_pa_org_floored_cell = yes }")]
+        press = org.index("te_pa_gen_lc_do = { DO = te_pa_lc_sb_mv }")
+        done = org.index("if = { limit = { has_variable = te_pa_lc_sb_done } remove_variable = te_pa_lc_sb_done")
+        spill = org.index("if = { limit = { te_pa_lc_v_sb_rest > 0 } te_pa_rv_set = { H = org TO = te_pa_lc_rv_after_spill")
+        self.assertLess(press, done)
+        self.assertLess(done, spill)
+        self.assertIn("set_variable = { name = te_pa_lc_sb_known value = $KNOWN$ }", org[:press])
+        self.assertIn("set_variable = { name = te_pa_rv_org_known value = $KNOWN$ }", org[spill:])
+        self.assertIn("remove_variable = te_pa_lc_sb_rest } else = { te_pa_orgv_sb_press = { H = org KNOWN = $KNOWN$ } }",
+                      org[spill:])
         self.assertIn("limit = { te_pa_org_floored_cell = yes } te_pa_orgv_sb_press = { H = cell KNOWN = $KNOWN$ }", sb)
         self.assertIn("te_pa_orgv_outrage = { TO = te_pa_orgv_outrage_after_sb }", sb)
         press = body("te_pa_orgv_sb_press")
@@ -728,11 +740,15 @@ class TurnAndStrikeTest(unittest.TestCase):
                       "set_local_variable = { name = te_pa_orgv_did_$V$ value = 1 } }", t)
         self.assertEqual(t.count("te_pa_orgv_done value = 1"), 1)
         # each verb pays through the firms' one spender, which sets te_pa_spent 1 or 0
-        for v in ("drive", "strike", "boycott"):
-            self.assertIn("te_pa_spend_funds = {", self.body(f"te_pa_orgv_do_{v}"))
+        for v in ("drive", "strike", "boycott_hit"):
+            self.assertIn("te_pa_spend_funds = {", self.body(f"te_pa_orgv_do_{v}" if v != "boycott_hit"
+                                                              else "te_pa_orgv_boycott_hit"))
+        # the Union's Boycott and the Reform league's (slice D) are one hit on the firm each picks, by its own line
+        self.assertIn("te_pa_orgv_boycott_hit = { LINE = 404 }", self.body("te_pa_orgv_do_boycott"))
+        self.assertIn("te_pa_orgv_boycott_hit = { LINE = 444 }", self.body("te_pa_orgv_do_boycott_rl"))
         self.assertIn("te_pa_campaign_spend = { SIZE = full }", self.body("te_pa_orgv_do_campaign"))
         self.assertIn("te_pa_spend_funds = { AMOUNT = te_pa_orgv_rally_value USE = other }",
-                      re.sub(r"\s+", " ", block("common/scripted_effects/te_pa_osa_effects.txt", "te_pa_orgv_rally")))
+                      re.sub(r"\s+", " ", block("common/scripted_effects/te_pa_orgv_effects.txt", "te_pa_orgv_do_rally")))
 
     def test_a_strikes_mark_ends_when_its_state_changes_hands(self):
         self.assertIn("name = te_pa_st_strike_by value = scope:te_pa_home", self.body("te_pa_orgv_do_strike"))
@@ -742,24 +758,28 @@ class TurnAndStrikeTest(unittest.TestCase):
         mon = self.body("te_pa_orgv_strike_state_monthly")
         self.assertIn("limit = { var:te_pa_st_strike_until > te_history_month_index te_pa_orgv_strike_ours = yes }", mon)
         self.assertIn("te_pa_drop = { VAR = te_pa_st_strike_by }", mon)
-        self.assertTrue(mon.rstrip(" }").endswith("te_pa_orgv_strike_states_prune = yes"))
-        prune = self.body("te_pa_orgv_strike_states_prune")
+        # the index's prune (te_pa_orgv_strike_states_prune's body) runs after the month's own drop from it
+        self.assertLess(mon.index("remove_list_global_variable = { name = te_pa_orgv_strike_states target = this }"),
+                        mon.index("clear_global_variable_list = te_pa_orgv_strike_states"))
+        prune = self.body("te_pa_orgv_strike_state_monthly")
         self.assertIn("NOT = { exists = this }", prune)
         self.assertIn("limit = { exists = this } add_to_temporary_list = te_pa_orgv_live_states", prune)
         self.assertLess(prune.index("clear_global_variable_list = te_pa_orgv_strike_states"),
                         prune.index("every_in_list = { list = te_pa_orgv_live_states"))
         self.assertIn("limit = { exists = this } remove_modifier = te_pa_org_strike "
-                      "remove_modifier = te_pa_org_strike_secret", self.body("te_pa_orgv_teardown"))
-        q = self.body("te_pa_orgv_strike_quarter")
+                      "remove_modifier = te_pa_org_strike_secret",
+                      re.sub(r"\s+", " ", block("common/scripted_effects/te_pa_osa_effects.txt", "te_pa_osa_teardown")))
+        # the strike's quarter (te_pa_orgv_strike_quarter's body, written into te_pa_org_quarter)
+        q = re.sub(r"\s+", " ", block("common/scripted_effects/te_pa_org_effects.txt", "te_pa_org_quarter"))
         self.assertIn("NOT = { exists = var:te_pa_org_strike_at }", q)
         self.assertIn("AND = { exists = var:te_pa_org_strike_at var:te_pa_org_strike_at = "
                       "{ NOT = { owner ?= scope:te_pa_home } } }", q)
-        self.assertIn("te_pa_orgv_strike_quarter = yes",
+        self.assertIn("has_variable = te_pa_org_strike_at",
                       re.sub(r"\s+", " ", block("common/scripted_effects/te_pa_org_effects.txt", "te_pa_org_quarter")))
 
     def test_a_secret_strike_is_described_without_its_author(self):
         strike = self.body("te_pa_orgv_do_strike")
-        self.assertIn("if = { limit = { scope:te_pa_orgv_mv = { te_pa_osa_hidden_stage = yes } } "
+        self.assertIn("if = { limit = { scope:te_pa_orgv_mv = { te_pa_org_covert_cell = yes } } "
                       "set_variable = { name = te_pa_st_strike_known value = 0 } } else = { "
                       "set_variable = { name = te_pa_st_strike_known value = 1 } }", strike)
         mon = self.body("te_pa_orgv_strike_state_monthly")
@@ -866,14 +886,14 @@ class RivalsKeyTest(unittest.TestCase):
                     self.assertEqual(ev(f"te_pa_rv_cut_{h}", env), rv_cut_model(pressure, bare))
 
     def test_the_fade_runs_at_its_turn_and_the_wing_reads_no_rivals_field(self):
-        turn = re.sub(r"\s+", " ", block(ORGV_EFFECTS, "te_pa_orgv_rv_turn"))
+        turn = re.sub(r"\s+", " ", block("common/scripted_effects/te_pa_osa_effects.txt", "te_pa_org_turn"))
         for h in ("org", "cell"):
             self.assertIn(f"te_pa_orgv_rv_fade = {{ H = {h} }}", turn)
             for why in ("in", "fade"):
                 self.assertIn(f"te_pa_rv_tally = {{ K = rv_{h}_{why} }}", turn)
         self.assertIn("te_pa_rv_set = { H = $H$ TO = te_pa_rv_after_fade WHY = fade }",
                       re.sub(r"\s+", " ", block(ORGV_EFFECTS, "te_pa_orgv_rv_fade")))
-        self.assertIn("te_pa_orgv_rv_turn = yes", block("common/scripted_effects/te_pa_osa_effects.txt", "te_pa_org_turn"))
+        self.assertIn("te_pa_orgv_rv_fade = { H = org }", block("common/scripted_effects/te_pa_osa_effects.txt", "te_pa_org_turn"))
         zero = re.sub(r"\s+", " ", block("common/scripted_effects/te_pa_org_effects.txt", "te_pa_org_h_zero"))
         self.assertNotIn("te_pa_strength_drop", zero)
         self.assertIn("te_pa_org_rv_drop_$H$ = yes", zero)
@@ -971,7 +991,8 @@ class OwnTest(unittest.TestCase):
         fx = text(ORGV_EFFECTS)
         self.assertIn("te_pa_orgv_line = { OPEN = 400 SECRET = 401 }", fx)
         self.assertIn("te_pa_orgv_line = { OPEN = 402 SECRET = 403 }", fx)
-        self.assertIn("te_pa_orgv_line = { OPEN = 404 SECRET = 404 }", fx)
+        self.assertIn("te_pa_orgv_line = { OPEN = $LINE$ SECRET = $LINE$ }", fx)
+        self.assertIn("te_pa_orgv_boycott_hit = { LINE = 404 }", fx)
         for n in range(400, 405):
             with self.subTest(code=n):
                 self.assertIn(f"var:te_pa_l_verb ?= {n} }}\n\t\tlocalization_key = te_pa_ledger_verb_{n}", cl)

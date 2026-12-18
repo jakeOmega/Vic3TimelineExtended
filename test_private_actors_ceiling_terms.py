@@ -224,10 +224,10 @@ def sample(rng: random.Random):
     if rng.random() < 0.5:
         laws.add("law_ministry_of_science")
     triggers = set()
-    for name in ("te_pa_reg_fast", "te_pa_cartel_ru_capped", "te_pa_town_capped_law"):
+    for name in ("te_pa_reg_fast", "te_pa_town_capped_law"):
         if rng.random() < 0.5:
             triggers.add(name)
-    if ip in ("law_no_ip_protection", "law_creative_commons", "law_open_source_innovation"):
+    if ip in ("law_no_ip_protection", "law_open_source_innovation"):
         triggers.add("te_pa_ip_no_edge")
     variables = {f"te_pa_rv_{h}" for h in ("cartel", "press", "town", "lab", "org", "cell") if rng.random() < 0.7}
     if rng.random() < 0.5:
@@ -252,6 +252,9 @@ def sample(rng: random.Random):
         "te_pa_gen_org_arch": rng.choice((1, 2, 3)),
         "te_pa_cn_w_basis": rng.choice((0, 1, 2, 3, 4, 5, 6)),
         "te_pa_found_state": 1,
+        # the actor's Entrenchment: an organization's clout raises its open body's ceiling 3 a point (the privileges
+        # spec § 8.2, te_pa_pv_clout_ceiling_value)
+        "te_pa_gen_pv_entr_value": rng.choice((0, 0, 1, 2, 2.5, 3.25)),
         # the weak IP laws' country_cartel_ceiling_add (te_pa_secrets_modifier_types.txt), the cartel's IP term
         "modifier:country_cartel_ceiling_add": -20 if "te_pa_ip_no_edge" in triggers else 0,
     }
@@ -268,9 +271,7 @@ def old_ceiling(h, f: Facts, e: dict) -> float:
     rv = e.get(f"te_pa_rv_{h}", 0) if f"te_pa_rv_{h}" in f.vars else 0
     if h == "cartel":
         bare = e["te_pa_v_power"] * 100
-        if "te_pa_cartel_ru_capped" in f.triggers:
-            bare = min(bare, 40 + 40 * e["te_pa_v_reg"] / 100)
-        # the weak IP laws' 20 off, after the cap (the owner, 2026-12-04: "Less strict IP laws should weaken cartels")
+        # the weak IP laws' 20 off (the owner, 2026-12-04: "Less strict IP laws should weaken cartels")
         bare = clamp(bare + e["modifier:country_cartel_ceiling_add"], 0, 100)
         return bare - cut(rv, bare)
     if h == "reg":
@@ -302,7 +303,8 @@ def old_ceiling(h, f: Facts, e: dict) -> float:
                 assoc = (20 if laws & {"law_factory_councils", "law_right_to_associate"}
                          else 10 if "law_corporatized_unions" in laws else -10 if "law_anti_strike_laws" in laws
                          else -20 if laws & {"law_combination_acts", "law_guild_system"} else 0)
-            bare = clamp(40 + post + speech + assoc + 10 * ("te_pa_org_recog" in f.vars), 0, 100)
+            bare = clamp(40 + post + speech + assoc + 10 * ("te_pa_org_recog" in f.vars)
+                         + 3 * e["te_pa_gen_pv_entr_value"], 0, 100)
         return bare - cut(rv, bare)
     if h == "cell":
         bare = 0
@@ -368,7 +370,7 @@ class ArithmeticTest(unittest.TestCase):
         """Outside its open stages a holding's ceiling is 0: the stage term takes the whole sum off, nothing else."""
         facts = Facts(laws={"law_protected_speech"}, open_=())
         env = {"te_pa_posture": -1, "te_pa_v_mil": 50, "te_pa_org_police_above_local": 1,
-               "te_pa_org_home_affairs_level": 0, "te_pa_gen_org_arch": 1}
+               "te_pa_org_home_affairs_level": 0, "te_pa_gen_org_arch": 1, "te_pa_gen_pv_entr_value": 2}
         for h in ORG:
             ceiling, terms = self.ceiling_and_terms(h, facts, env)
             with self.subTest(holding=h):
@@ -496,9 +498,10 @@ class StorageTest(unittest.TestCase):
             self.assertIn(f"te_pa_ct_row = {{ H = {h} }}", sync)
         org = read(ORG_EFFECTS)
         self.assertIn("te_pa_ct_terms_org = { DO = copy }", block(org, "te_pa_org_row_copy"))
-        secret = block(org, "te_pa_org_row_secret")
-        self.assertLess(secret.index("te_pa_ct_terms_$H$ = { DO = zero }"), secret.index("else = {"))
-        self.assertGreater(secret.index("te_pa_ct_terms_$H$ = { DO = copy }"), secret.index("else = {"))
+        # Actionable Secrecy: an organization's network and wing are never secret, so their terms are always copied
+        hold = block(org, "te_pa_org_row_hold")
+        self.assertIn("te_pa_ct_terms_$H$ = { DO = copy }", hold)
+        self.assertNotIn("DO = zero", hold)
         self.assertIn("te_pa_ct_terms_$H$ = { DO = drop }", block(org, "te_pa_org_h_zero"))
         abroad = read(ABROAD_EFFECTS)
         fill = block(abroad, "te_pa_ab_row_fill")

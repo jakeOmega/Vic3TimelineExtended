@@ -45,35 +45,6 @@
 
 # ---- The topic ----------------------------------------------------------------------
 
-# The outcome. Carried without a veto (or over one, under veto restraint): the
-# Force is founded. Vetoed: blocked outright; the framework's outcome line
-# already says so, and nothing is booked.
-# Scope: un_vote.2's ROOT (the proposer); expects scope:un_resolution
-un_standing_force_on_carried = {
-	if = {
-		limit = { scope:un_resolution ?= { NOT = { has_tag = un_res_vetoed } } }
-		custom_tooltip = un_vote_standing_force_passed_tt
-		un_ledger_entry = { PILLAR = credibility POINTS = 1 REASON = 1 }
-		hidden_effect = {
-			if = {
-				limit = { NOT = { un_force_in_force = yes } }
-				set_global_variable = un_inst_standing_force
-			}
-		}
-	}
-	else = {
-		custom_tooltip = un_vote_standing_force_passed_vetoed_tt
-		# No effect: there is no lesser form of a standing force.
-	}
-}
-
-# What the chamber's row previews while the Force can be founded: what it
-# would cost the budget now.
-# Scope: country (the viewer)
-un_standing_force_chamber_preview = {
-	custom_tooltip_no_bullet = je_un_chamber_propose_preview_standing_force
-}
-
 # ---- War goals against a mission's host ------------------------------------------
 
 # Strike the goals the initiator holds against the play's target, which hosts
@@ -245,13 +216,3 @@ un_force_strike_goal = {
 
 # ---- Dissolution ------------------------------------------------------------------
 
-# The UN dissolves (un_charter_on_dissolve, after every country has left and
-# every mission has ended): the Force goes with it. A refounded UN must found
-# it again, under a charter that has been reset.
-# Scope: none
-un_force_on_dissolve = {
-	if = {
-		limit = { un_force_in_force = yes }
-		remove_global_variable = un_inst_standing_force
-	}
-}

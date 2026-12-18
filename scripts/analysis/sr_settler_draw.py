@@ -7,12 +7,13 @@ holds both to this rule.
 Each month a country sends the step's amount, never more than the open
 colonies' free room (the caller's) or 1% of its people, in batches of 500:
 
-1. The share: the month's settlers / the country's people.
-2. Each state's due: the share x its people + its carry (what it owed before).
-3. The floors, largest due first: each state gives its whole batches while the
+1. Each state's due: its people x the month's settlers / the country's people
+   (multiplied first; a share alone keeps five decimals) + its carry (what it
+   owed before).
+2. The floors, largest due first: each state gives its whole batches while the
    month has batches left; a state the month runs out before keeps its whole
    due, so it comes earlier next month.
-4. The remainders (the final review of #1958): the batches the floors leave go
+3. The remainders (the final review of #1958): the batches the floors leave go
    one each to the largest dues left, and each state keeps what it still owes
    as its carry, below 0 for one that gave a batch more than it owed.
 
@@ -48,8 +49,9 @@ def draw(amount: float, states: list[tuple[float, float]], cap: float = PEOPLE_C
         return [], []
     if left <= 0:
         return [0] * len(states), [c for _, c in states]
-    share = left * batch / people
-    dues = [share * p + c for p, c in states]
+    # The script multiplies first (p x batches / people x batch): a share alone
+    # keeps five decimals and read 0 for a large country's month.
+    dues = [p * left / people * batch + c for p, c in states]
     takes = [0] * len(states)
     carries = list(dues)
     # Python's sort is stable: equal dues keep the states' order, as

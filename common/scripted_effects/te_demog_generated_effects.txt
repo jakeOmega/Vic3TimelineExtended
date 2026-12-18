@@ -1291,14 +1291,15 @@ te_demog_enter_group = {
 							name = te_dg_qf
 							value = {
 								value = local_var:te_dg_m_inf
-								multiply = 1000
+								multiply = local_var:te_dg_inf_ad
+								multiply = 1040
 								add = {
 									value = local_var:te_dg_m_ext
 									multiply = 40
 								}
 								add = {
 									value = local_var:te_dg_m_chr
-									multiply = 60
+									multiply = 20
 								}
 								max = 100000
 							}
@@ -1307,14 +1308,15 @@ te_demog_enter_group = {
 							name = te_dg_qm
 							value = {
 								value = local_var:te_dg_m_inf
-								multiply = 1000
+								multiply = local_var:te_dg_inf_ad
+								multiply = 1040
 								add = {
 									value = local_var:te_dg_m_ext
 									multiply = 50
 								}
 								add = {
 									value = local_var:te_dg_m_chr
-									multiply = 78
+									multiply = 26
 								}
 								max = 100000
 							}
@@ -1327,14 +1329,15 @@ te_demog_enter_group = {
 							name = te_dg_qf
 							value = {
 								value = local_var:te_dg_m_inf
-								multiply = 550
+								multiply = local_var:te_dg_inf_ad
+								multiply = 590
 								add = {
 									value = local_var:te_dg_m_ext
 									multiply = 40
 								}
 								add = {
 									value = local_var:te_dg_m_chr
-									multiply = 60
+									multiply = 20
 								}
 								max = 100000
 							}
@@ -1343,14 +1346,15 @@ te_demog_enter_group = {
 							name = te_dg_qm
 							value = {
 								value = local_var:te_dg_m_inf
-								multiply = 550
+								multiply = local_var:te_dg_inf_ad
+								multiply = 590
 								add = {
 									value = local_var:te_dg_m_ext
 									multiply = 50
 								}
 								add = {
 									value = local_var:te_dg_m_chr
-									multiply = 78
+									multiply = 26
 								}
 								max = 100000
 							}
@@ -1370,18 +1374,18 @@ te_demog_enter_group = {
 							value = {
 								value = local_var:te_dg_m_inf
 								multiply = local_var:te_dg_inf_ad
-								multiply = 750
+								multiply = 830
 								add = {
 									value = local_var:te_dg_m_work_f
 									multiply = 160
 								}
 								add = {
 									value = local_var:te_dg_m_ext
-									multiply = 60
+									multiply = 40
 								}
 								add = {
 									value = local_var:te_dg_m_chr
-									multiply = 60
+									multiply = 20
 								}
 								max = 100000
 							}
@@ -1391,18 +1395,18 @@ te_demog_enter_group = {
 							value = {
 								value = local_var:te_dg_m_inf
 								multiply = local_var:te_dg_inf_ad
-								multiply = 750
+								multiply = 830
 								add = {
 									value = local_var:te_dg_m_work_m
 									multiply = 160
 								}
 								add = {
 									value = local_var:te_dg_m_ext
-									multiply = 180
+									multiply = 120
 								}
 								add = {
 									value = local_var:te_dg_m_chr
-									multiply = 78
+									multiply = 26
 								}
 								max = 100000
 							}
@@ -1416,18 +1420,18 @@ te_demog_enter_group = {
 							value = {
 								value = local_var:te_dg_m_inf
 								multiply = local_var:te_dg_inf_ad
-								multiply = 750
+								multiply = 880
 								add = {
 									value = local_var:te_dg_m_work_f
 									multiply = 160
 								}
 								add = {
 									value = local_var:te_dg_m_ext
-									multiply = 60
+									multiply = 40
 								}
 								add = {
 									value = local_var:te_dg_m_chr
-									multiply = 120
+									multiply = 40
 								}
 								max = 100000
 							}
@@ -1437,18 +1441,18 @@ te_demog_enter_group = {
 							value = {
 								value = local_var:te_dg_m_inf
 								multiply = local_var:te_dg_inf_ad
-								multiply = 750
+								multiply = 880
 								add = {
 									value = local_var:te_dg_m_work_m
 									multiply = 160
 								}
 								add = {
 									value = local_var:te_dg_m_ext
-									multiply = 180
+									multiply = 120
 								}
 								add = {
 									value = local_var:te_dg_m_chr
-									multiply = 156
+									multiply = 52
 								}
 								max = 100000
 							}
@@ -1465,18 +1469,18 @@ te_demog_enter_group = {
 							value = {
 								value = local_var:te_dg_m_inf
 								multiply = local_var:te_dg_inf_ad
-								multiply = 750
+								multiply = 880
 								add = {
 									value = local_var:te_dg_m_work_f
 									multiply = 160
 								}
 								add = {
 									value = local_var:te_dg_m_ext
-									multiply = 60
+									multiply = 40
 								}
 								add = {
 									value = local_var:te_dg_m_chr
-									multiply = 120
+									multiply = 40
 								}
 								max = 100000
 							}
@@ -1486,18 +1490,18 @@ te_demog_enter_group = {
 							value = {
 								value = local_var:te_dg_m_inf
 								multiply = local_var:te_dg_inf_ad
-								multiply = 750
+								multiply = 880
 								add = {
 									value = local_var:te_dg_m_work_m
 									multiply = 160
 								}
 								add = {
 									value = local_var:te_dg_m_ext
-									multiply = 180
+									multiply = 120
 								}
 								add = {
 									value = local_var:te_dg_m_chr
-									multiply = 156
+									multiply = 52
 								}
 								max = 100000
 							}
@@ -1511,18 +1515,18 @@ te_demog_enter_group = {
 							value = {
 								value = local_var:te_dg_m_inf
 								multiply = local_var:te_dg_inf_ad
-								multiply = 750
+								multiply = 910
 								add = {
 									value = local_var:te_dg_m_work_f
 									multiply = 160
 								}
 								add = {
 									value = local_var:te_dg_m_ext
-									multiply = 60
+									multiply = 40
 								}
 								add = {
 									value = local_var:te_dg_m_chr
-									multiply = 180
+									multiply = 80
 								}
 								max = 100000
 							}
@@ -1532,18 +1536,18 @@ te_demog_enter_group = {
 							value = {
 								value = local_var:te_dg_m_inf
 								multiply = local_var:te_dg_inf_ad
-								multiply = 750
+								multiply = 910
 								add = {
 									value = local_var:te_dg_m_work_m
 									multiply = 160
 								}
 								add = {
 									value = local_var:te_dg_m_ext
-									multiply = 180
+									multiply = 120
 								}
 								add = {
 									value = local_var:te_dg_m_chr
-									multiply = 234
+									multiply = 104
 								}
 								max = 100000
 							}
@@ -1566,18 +1570,18 @@ te_demog_enter_group = {
 							value = {
 								value = local_var:te_dg_m_inf
 								multiply = local_var:te_dg_inf_ad
-								multiply = 750
+								multiply = 910
 								add = {
 									value = local_var:te_dg_m_work_f
 									multiply = 160
 								}
 								add = {
 									value = local_var:te_dg_m_ext
-									multiply = 60
+									multiply = 40
 								}
 								add = {
 									value = local_var:te_dg_m_chr
-									multiply = 180
+									multiply = 80
 								}
 								max = 100000
 							}
@@ -1587,18 +1591,18 @@ te_demog_enter_group = {
 							value = {
 								value = local_var:te_dg_m_inf
 								multiply = local_var:te_dg_inf_ad
-								multiply = 750
+								multiply = 910
 								add = {
 									value = local_var:te_dg_m_work_m
 									multiply = 160
 								}
 								add = {
 									value = local_var:te_dg_m_ext
-									multiply = 180
+									multiply = 120
 								}
 								add = {
 									value = local_var:te_dg_m_chr
-									multiply = 234
+									multiply = 104
 								}
 								max = 100000
 							}
@@ -1612,18 +1616,18 @@ te_demog_enter_group = {
 							value = {
 								value = local_var:te_dg_m_inf
 								multiply = local_var:te_dg_inf_ad
-								multiply = 750
+								multiply = 910
 								add = {
 									value = local_var:te_dg_m_work_f
 									multiply = 160
 								}
 								add = {
 									value = local_var:te_dg_m_ext
-									multiply = 60
+									multiply = 40
 								}
 								add = {
 									value = local_var:te_dg_m_chr
-									multiply = 320
+									multiply = 220
 								}
 								max = 100000
 							}
@@ -1633,18 +1637,18 @@ te_demog_enter_group = {
 							value = {
 								value = local_var:te_dg_m_inf
 								multiply = local_var:te_dg_inf_ad
-								multiply = 750
+								multiply = 910
 								add = {
 									value = local_var:te_dg_m_work_m
 									multiply = 160
 								}
 								add = {
 									value = local_var:te_dg_m_ext
-									multiply = 180
+									multiply = 120
 								}
 								add = {
 									value = local_var:te_dg_m_chr
-									multiply = 416
+									multiply = 286
 								}
 								max = 100000
 							}
@@ -10369,6 +10373,11 @@ te_demog_medicine_at_target = {
 		limit = { NOT = { has_variable = te_dg_ph } }
 		set_variable = { name = te_dg_ph value = te_demog_public_health_target }
 	}
+	# #2272: contraception the same way, at its target where the state holds none
+	if = {
+		limit = { NOT = { has_variable = te_dg_contra } }
+		set_variable = { name = te_dg_contra value = te_demog_contraception_target }
+	}
 }
 
 # THIS = a state at the start of its step (te_demog_step_begin): health-care access and each cause's treatment
@@ -10401,6 +10410,16 @@ te_demog_medicine_drift = {
 	}
 	else = {
 		set_variable = { name = te_dg_ph value = te_demog_public_health_target }
+	}
+	# #2272: contraception at its own share (demographics_model.contraception_drift); a state without te_dg_contra (a
+	# step from before #2272) starts at its target, so an old save's fertility doesn't jump
+	if = {
+		limit = { has_variable = te_dg_contra }
+		set_local_variable = { name = te_dg_diff value = te_demog_k_contraception_drift }
+		te_demog_medicine_drift_one = { VAR = te_dg_contra TARGET = te_demog_contraception_target }
+	}
+	else = {
+		set_variable = { name = te_dg_contra value = te_demog_contraception_target }
 	}
 }
 
@@ -10493,10 +10512,6 @@ te_demog_cause_deaths_estimate = {
 			value = var:te_dg_bf0
 			multiply = 7653.9868
 			add = { value = var:te_dg_bm0 multiply = 8246.01327 }
-			add = { value = var:te_dg_bf1 multiply = 1000 }
-			add = { value = var:te_dg_bm1 multiply = 1000 }
-			add = { value = var:te_dg_bf2 multiply = 550 }
-			add = { value = var:te_dg_bm2 multiply = 550 }
 			add = { value = var:te_dg_bf13 multiply = 1500 }
 			add = { value = var:te_dg_bm13 multiply = 1600 }
 			add = { value = var:te_dg_bf14 multiply = 1500 }
@@ -10508,19 +10523,23 @@ te_demog_cause_deaths_estimate = {
 			add = { value = var:te_dg_bf17 multiply = 2800 }
 			add = { value = var:te_dg_bm17 multiply = 2900 }
 			add = {
-				value = var:te_dg_bf3
-				multiply = 750
-				add = { value = var:te_dg_bm3 multiply = 750 }
-				add = { value = var:te_dg_bf4 multiply = 750 }
-				add = { value = var:te_dg_bm4 multiply = 750 }
-				add = { value = var:te_dg_bf5 multiply = 750 }
-				add = { value = var:te_dg_bm5 multiply = 750 }
-				add = { value = var:te_dg_bf6 multiply = 750 }
-				add = { value = var:te_dg_bm6 multiply = 750 }
-				add = { value = var:te_dg_bf7 multiply = 750 }
-				add = { value = var:te_dg_bm7 multiply = 750 }
-				add = { value = var:te_dg_bf8 multiply = 750 }
-				add = { value = var:te_dg_bm8 multiply = 750 }
+				value = var:te_dg_bf1
+				multiply = 1040
+				add = { value = var:te_dg_bm1 multiply = 1040 }
+				add = { value = var:te_dg_bf2 multiply = 590 }
+				add = { value = var:te_dg_bm2 multiply = 590 }
+				add = { value = var:te_dg_bf3 multiply = 830 }
+				add = { value = var:te_dg_bm3 multiply = 830 }
+				add = { value = var:te_dg_bf4 multiply = 880 }
+				add = { value = var:te_dg_bm4 multiply = 880 }
+				add = { value = var:te_dg_bf5 multiply = 880 }
+				add = { value = var:te_dg_bm5 multiply = 880 }
+				add = { value = var:te_dg_bf6 multiply = 910 }
+				add = { value = var:te_dg_bm6 multiply = 910 }
+				add = { value = var:te_dg_bf7 multiply = 910 }
+				add = { value = var:te_dg_bm7 multiply = 910 }
+				add = { value = var:te_dg_bf8 multiply = 910 }
+				add = { value = var:te_dg_bm8 multiply = 910 }
 				add = { value = var:te_dg_bf9 multiply = 900 }
 				add = { value = var:te_dg_bm9 multiply = 950 }
 				add = { value = var:te_dg_bf10 multiply = 900 }
@@ -10545,18 +10564,18 @@ te_demog_cause_deaths_estimate = {
 			add = { value = var:te_dg_bm1 multiply = 50 }
 			add = { value = var:te_dg_bf2 multiply = 40 }
 			add = { value = var:te_dg_bm2 multiply = 50 }
-			add = { value = var:te_dg_bf3 multiply = 60 }
-			add = { value = var:te_dg_bm3 multiply = 180 }
-			add = { value = var:te_dg_bf4 multiply = 60 }
-			add = { value = var:te_dg_bm4 multiply = 180 }
-			add = { value = var:te_dg_bf5 multiply = 60 }
-			add = { value = var:te_dg_bm5 multiply = 180 }
-			add = { value = var:te_dg_bf6 multiply = 60 }
-			add = { value = var:te_dg_bm6 multiply = 180 }
-			add = { value = var:te_dg_bf7 multiply = 60 }
-			add = { value = var:te_dg_bm7 multiply = 180 }
-			add = { value = var:te_dg_bf8 multiply = 60 }
-			add = { value = var:te_dg_bm8 multiply = 180 }
+			add = { value = var:te_dg_bf3 multiply = 40 }
+			add = { value = var:te_dg_bm3 multiply = 120 }
+			add = { value = var:te_dg_bf4 multiply = 40 }
+			add = { value = var:te_dg_bm4 multiply = 120 }
+			add = { value = var:te_dg_bf5 multiply = 40 }
+			add = { value = var:te_dg_bm5 multiply = 120 }
+			add = { value = var:te_dg_bf6 multiply = 40 }
+			add = { value = var:te_dg_bm6 multiply = 120 }
+			add = { value = var:te_dg_bf7 multiply = 40 }
+			add = { value = var:te_dg_bm7 multiply = 120 }
+			add = { value = var:te_dg_bf8 multiply = 40 }
+			add = { value = var:te_dg_bm8 multiply = 120 }
 			add = { value = var:te_dg_bf9 multiply = 50 }
 			add = { value = var:te_dg_bm9 multiply = 110 }
 			add = { value = var:te_dg_bf10 multiply = 50 }
@@ -10583,22 +10602,22 @@ te_demog_cause_deaths_estimate = {
 		name = te_dg_ce_chr
 		value = {
 			value = var:te_dg_bf1
-			multiply = 60
-			add = { value = var:te_dg_bm1 multiply = 78 }
-			add = { value = var:te_dg_bf2 multiply = 60 }
-			add = { value = var:te_dg_bm2 multiply = 78 }
-			add = { value = var:te_dg_bf3 multiply = 60 }
-			add = { value = var:te_dg_bm3 multiply = 78 }
-			add = { value = var:te_dg_bf4 multiply = 120 }
-			add = { value = var:te_dg_bm4 multiply = 156 }
-			add = { value = var:te_dg_bf5 multiply = 120 }
-			add = { value = var:te_dg_bm5 multiply = 156 }
-			add = { value = var:te_dg_bf6 multiply = 180 }
-			add = { value = var:te_dg_bm6 multiply = 234 }
-			add = { value = var:te_dg_bf7 multiply = 180 }
-			add = { value = var:te_dg_bm7 multiply = 234 }
-			add = { value = var:te_dg_bf8 multiply = 320 }
-			add = { value = var:te_dg_bm8 multiply = 416 }
+			multiply = 20
+			add = { value = var:te_dg_bm1 multiply = 26 }
+			add = { value = var:te_dg_bf2 multiply = 20 }
+			add = { value = var:te_dg_bm2 multiply = 26 }
+			add = { value = var:te_dg_bf3 multiply = 20 }
+			add = { value = var:te_dg_bm3 multiply = 26 }
+			add = { value = var:te_dg_bf4 multiply = 40 }
+			add = { value = var:te_dg_bm4 multiply = 52 }
+			add = { value = var:te_dg_bf5 multiply = 40 }
+			add = { value = var:te_dg_bm5 multiply = 52 }
+			add = { value = var:te_dg_bf6 multiply = 80 }
+			add = { value = var:te_dg_bm6 multiply = 104 }
+			add = { value = var:te_dg_bf7 multiply = 80 }
+			add = { value = var:te_dg_bm7 multiply = 104 }
+			add = { value = var:te_dg_bf8 multiply = 220 }
+			add = { value = var:te_dg_bm8 multiply = 286 }
 			add = { value = var:te_dg_bf9 multiply = 480 }
 			add = { value = var:te_dg_bm9 multiply = 624 }
 			add = { value = var:te_dg_bf10 multiply = 720 }

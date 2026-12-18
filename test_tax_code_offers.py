@@ -703,8 +703,8 @@ class IgViewTest(unittest.TestCase):
                     callers.append(path.name)
         # And the light code's band swap, from its own relief bands (test_tax_code_light.py).
         self.assertEqual(writers, ["te_tax_generated_effects.txt", "te_tax_light_generated_effects.txt"])
-        self.assertEqual(sorted(callers), ["te_tax_internal_events.txt", "te_tax_offer_effects.txt",
-                                           "te_tax_schedule_effects.txt"])
+        self.assertEqual(sorted(callers), ["te_tax_internal_events.txt", "te_tax_migration_effects.txt",
+                                           "te_tax_offer_effects.txt", "te_tax_schedule_effects.txt"])
 
     def test_refresh_is_gated(self):
         refresh = norm(block(read(OFFERS), "te_tax_refresh_ig_views"))

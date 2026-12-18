@@ -45,8 +45,12 @@ def _text() -> str:
 
 
 def _effects() -> dict:
-    tree = parse_tree(blank_comments_and_strings(_text())[0])
-    return {child[1].key: child[1] for child in tree.children if child[0] == "block"}
+    out = {}
+    for rel in (REL, "common/scripted_effects/un_propose_effects.txt"):
+        with open(os.path.join(ROOT, rel), encoding="utf-8-sig") as fh:
+            tree = parse_tree(blank_comments_and_strings(fh.read())[0])
+        out.update({child[1].key: child[1] for child in tree.children if child[0] == "block"})
+    return out
 
 
 def _statements(node, depth=0):
@@ -105,7 +109,7 @@ class CeasefireOrderCounters(unittest.TestCase):
 
     def test_the_order_ends_with_none_of_its_variables(self):
         kept = set()
-        for name in (IMPOSE, MONTH, BOOK, "un_ceasefire_on_tabled"):
+        for name in (IMPOSE, MONTH, BOOK, "un_propose_ceasefire_effect"):
             kept.update(n for n in _names(self.effects[name], "set_variable") if n.startswith("un_cf_"))
         self.assertIn("un_cf_debit_months", kept)
         removed = set(_names(self.effects[CLEAR], "remove_variable"))

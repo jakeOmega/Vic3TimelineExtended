@@ -59,7 +59,6 @@ MANDATE_GOAL = "te_un_mandate_restore_state"
 
 _STRIKE_CALL = re.compile(r"\bun_mandate_strike_goal_type\s*=\s*\{\s*TYPE\s*=\s*(\w+)\s*\}")
 _HELD_CALL = re.compile(r"\bun_mandate_prohibited_goal_held\s*=\s*\{\s*TYPE\s*=\s*(\w+)\s+TARGET\s*=\s*\$TARGET\$\s*\}")
-_SUBJECT_STRIKE_CALL = re.compile(r"\bun_mandate_strike_subject_goal_type\s*=\s*\{\s*TYPE\s*=\s*(\w+)\s*\}")
 _SUBJECT_HELD_CALL = re.compile(
     r"\bun_mandate_prohibited_goal_on_subject_held\s*=\s*\{\s*TYPE\s*=\s*(\w+)\s+TARGET\s*=\s*\$TARGET\$\s*\}")
 
@@ -98,10 +97,12 @@ class StrikeTest(unittest.TestCase):
             raise AssertionError(f"un_mandate_ai_strike_prohibited should be one gated if, not {top}")
         cls.gated = _braced(cls.strike, top[0][1])
         cls.limit = _sub_block(cls.gated, "limit")
-        cls.struck = _STRIKE_CALL.findall(cls.gated)
+        # The types struck on the target's subjects sit inside the every_direct_subject sweep.
+        subject_sweep = _sub_block(cls.gated, "every_direct_subject")
+        cls.struck_on_subject = _STRIKE_CALL.findall(subject_sweep)
+        cls.struck = _STRIKE_CALL.findall(cls.gated.replace(subject_sweep, ""))
         cls.helper = _block(effects, "un_mandate_strike_goal_type")
-        cls.subject_helper = _block(effects, "un_mandate_strike_subject_goal_type")
-        cls.struck_on_subject = _SUBJECT_STRIKE_CALL.findall(cls.gated)
+        cls.subject_helper = cls.gated
         has_prohibited = _block(_read(TRIGGERS), "un_mandate_has_prohibited_goal")
         cls.prohibited = _HELD_CALL.findall(has_prohibited)
         cls.prohibited_on_subject = _SUBJECT_HELD_CALL.findall(has_prohibited)
@@ -119,8 +120,6 @@ class StrikeTest(unittest.TestCase):
         outside = self.effects.replace(self.gated, "")
         self.assertEqual(_STRIKE_CALL.findall(outside), [],
                          "un_mandate_strike_goal_type is called outside the gated strike")
-        self.assertEqual(_SUBJECT_STRIKE_CALL.findall(outside), [],
-                         "un_mandate_strike_subject_goal_type is called outside the gated strike")
         self.assertTrue(self.struck)
 
     def test_a_type_is_struck_only_for_a_goal_against_the_mandates_target(self):
@@ -180,11 +179,12 @@ class StrikeTest(unittest.TestCase):
                       "scope:un_mandate_strike_target = { save_temporary_scope_as = un_mandate_strike_overlord } "
                       "scope:un_mandate_strike_overlord = { every_direct_subject = { "
                       "save_temporary_scope_as = un_mandate_strike_target "
-                      "scope:un_mandate_strike_play = { un_mandate_strike_goal_type = { TYPE = $TYPE$ } } } }",
+                      "scope:un_mandate_strike_play = { un_mandate_strike_goal_type = { TYPE = transfer_subject } } } }",
                       helper)
         # The types struck after it read the mandate's target again.
-        self.assertTrue(helper.rstrip().endswith(
-            "scope:un_mandate_strike_overlord = { save_temporary_scope_as = un_mandate_strike_target }"))
+        self.assertIn("TYPE = transfer_subject } } } } "
+                      "scope:un_mandate_strike_overlord = { save_temporary_scope_as = un_mandate_strike_target }",
+                      helper)
 
     def test_the_hook_binds_then_strikes_then_checks(self):
         hook = _block(_read(ON_ACTIONS), "un_mandate_on_wargoal_added")
@@ -274,8 +274,9 @@ class ViolationTest(unittest.TestCase):
 class SurchargeTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.surcharge = _block(_read(TEETH), "un_teeth_war_goal_surcharge")
-        cls.limit = _sub_block(cls.surcharge, "limit")
+        hook = _block(_read(ON_ACTIONS), "un_mandate_on_wargoal_added")
+        at = hook.rindex("limit", 0, hook.index("un_war_surcharge_value > 0"))
+        cls.limit = _braced(hook, at)
 
     def test_only_the_mandates_own_play_is_exempt(self):
         self.assertRegex(self.limit, r"\bNOT\s*=\s*\{\s*un_mandate_is_bound_play_of\s*=\s*\{\s*ACTOR\s*=\s*scope:actor\s*\}\s*\}")

@@ -218,7 +218,9 @@ COVERT_LATE_GATE = ("OR = { has_technology_researched = mainframe_computers "
 
 # Operations an early agency can launch before the late gate: the classic ones, which need no technology.
 COVERT_PRE_COMPUTER = {"industrial_espionage", "military_espionage", "infrastructure_sabotage", "cultivate_assets",
-                       "counterintel_support"}
+                       "counterintel_support",
+                       # paying a foreign organization is as old as organizations (Private Actors' foreign backing)
+                       "fund_org", "undermine_org"}
 # Operations with no technology of their own whose target can't exist before the late gate: a nuclear programme,
 # a space race lead, loose nuclear material, a space colony.
 COVERT_NEED_A_LATE_TARGET = {"nuclear_sabotage": "iw_target_nuclear_programme_tt",
@@ -279,7 +281,7 @@ class CovertEarlyUnlockTest(EntryNetShape, unittest.TestCase):
         eras = tech_eras()
         text = code(COVERT_ACTIONS)
         actions = re.findall(r"^covert_(\w+)_action = \{", text, re.M)
-        self.assertEqual(len(actions), 18)
+        self.assertEqual(len(actions), 20)
         for name in actions:
             with self.subTest(op=name):
                 possible = braced(braced(text, rf"^covert_{name}_action = \{{"), r"^\tpossible = \{")
@@ -755,8 +757,8 @@ class CulturalHegemonyEarlyUnlockTest(EntryNetShape, unittest.TestCase):
         unlocked = braced(self.triggers, r"^ch_entry_unlocked = \{")
         self.assertEqual(words(braced(unlocked, r"trigger_if = \{")),
                          "limit = { te_cultural_hegemony_early = yes } custom_tooltip = { text = "
-                         "ch_unlock_any_telegraph_tt any_country = { OR = { has_technology_researched = "
-                         "electric_telegraph has_technology_researched = mass_media } } }")
+                         "ch_unlock_any_telegraph_tt any_country = { has_technology_researched = "
+                         "electric_telegraph } }")
 
     def test_outreach_comes_with_the_telegraph_the_media_campaign_waits_for_mass_media(self):
         exposition = words(braced(self.triggers, r"^ch_possible_world_exposition = \{"))

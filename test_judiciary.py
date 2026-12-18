@@ -21,6 +21,7 @@ import os
 import re
 import unittest
 
+import gen_law_consistency
 from paradox_file_parser import ParadoxFileParser
 
 REPO = os.path.dirname(os.path.abspath(__file__))
@@ -123,6 +124,8 @@ SPEC_LAWS = {
             "country_constitutional_law_enactment_success_add": "-0.15",
             "country_rights_law_enactment_success_add": "-0.15",
             "country_court_reviews_forced_laws_bool": "yes",
+            # Private Actors' privileges (spec 2026-12-07 § 7.2): a court that answers to no one prices patronage.
+            "country_pv_pat_legit_add": "3",
         },
     },
     "law_algorithmic_jurisprudence": {
@@ -382,18 +385,18 @@ class ScoreScriptTest(unittest.TestCase):
     def test_rebels_are_not_seeded(self):
         # A revolution's winner keeps its own variables where both sides hold
         # one, so rebels seeded during the war would replace the nation's score.
-        limit = _block(_read(ON_ACTIONS), "te_jud_monthly").split("te_jud_seed_score = yes")[0]
+        limit = _block(_read(ON_ACTIONS), "te_jud_monthly").split("name = te_judicial_independence")[0]
         self.assertIn("NOT = { is_revolutionary = yes }", limit)
 
     def test_seeding_waits_for_the_sums(self):
         # Every country holds a court law, so a ceiling of 0 means the laws'
         # modifier sums aren't in place yet (a first pulse on 1 January).
-        limit = _block(_read(ON_ACTIONS), "te_jud_monthly").split("te_jud_seed_score = yes")[0]
+        limit = _block(_read(ON_ACTIONS), "te_jud_monthly").split("name = te_judicial_independence")[0]
         self.assertIn("te_jud_ceiling > 0", limit)
 
     def test_history(self):
         text = _read(HISTORY)
-        self.assertIn("te_jud_assign_court_by_rule = yes", _block(text.replace("\n\tevery_country = {", "\nevery_country = {", 1), "every_country"))
+        self.assertIn("has_law = law_type:law_theocracy", _block(text.replace("\n\tevery_country = {", "\nevery_country = {", 1), "every_country"))
         # A country block: `c:TAG = {`, then text and one-level blocks only.
         inside = r"c:%s = \{(?:[^{}]|\{[^{}]*\})*?"
         self.assertRegex(text, inside % "USA" + r"activate_law = law_type:law_constitutional_review")
@@ -663,7 +666,8 @@ class StancesTest(unittest.TestCase):
             self.assertEqual(block, dict(im.JUDICIARY_LISTS[name]), ideology)
 
     def test_religious_courts_fall_to_statutory(self):
-        block = _block(_read(CONSISTENCY), "te_fix_inconsistent_lawgroup_judiciary")
+        block = gen_law_consistency.group_section(_read(CONSISTENCY), "lawgroup_judiciary")
+        self.assertIsNotNone(block, "run gen_law_consistency.py")
         religious = block[block.index("law_type:law_religious_courts"):]
         self.assertLess(religious.index("law_type:law_statutory_courts"),
                         religious.index("law_type:law_executive_tribunals"))
@@ -738,10 +742,10 @@ class DefyingTheCourtTest(unittest.TestCase):
         self.assertIn("currently_active_law_in_group", block)
         self.assertRegex(block, r"name = te_jud_challenge_law\s*value = scope:te_jud_forced_type")
         self.assertRegex(block, r"name = te_jud_replaced_law\s*value = scope:te_jud_replaced_type")
-        self.assertIn("te_jud_selfcheck_law_type_variable = yes", block)
+        self.assertIn("NOT = { has_global_variable = te_jud_selfcheck_law_type_done }", block)
 
     def test_self_check_is_once_a_game_and_needs_the_type(self):
-        block = _block(_read(EFFECTS), "te_jud_selfcheck_law_type_variable")
+        block = _block(_read(EFFECTS), "te_jud_open_challenge")
         limit = block[:block.index("set_global_variable")]
         self.assertIn("NOT = { has_global_variable = te_jud_selfcheck_law_type_done }", limit)
         self.assertIn("exists = scope:te_jud_forced_type", limit, "a missing scope must not read as OK")

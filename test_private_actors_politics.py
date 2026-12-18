@@ -145,15 +145,13 @@ class PatronageTest(unittest.TestCase):
                     visit(key)
 
         visit("te_pa_teardown")
-        self.assertIn("te_pa_politics_teardown", seen)
         self.assertIn("te_pa_gen_patronage_remove_all", seen)
         wanted = {name for name in self.modifiers if name.startswith(gen.PATRONAGE_PREFIX)}
         self.assertTrue(wanted)
         self.assertEqual(wanted - removed, set())
 
     def test_applied_from_the_quarter_only(self):
-        self.assertEqual(callers("te_pa_gen_patronage_quarter"), {"te_pa_politics_quarter"})
-        self.assertEqual(callers("te_pa_politics_quarter"), {"te_pa_quarter"})
+        self.assertEqual(callers("te_pa_gen_patronage_quarter"), {"te_pa_quarter"})
         adds = {dict(items(v))["name"] for k, v in walk(parse(gen.EFFECTS_OUT)["te_pa_gen_patronage_quarter"][1])
                 if k == "add_modifier"}
         self.assertEqual(adds, {f"{gen.PATRONAGE_PREFIX}{ig}" for ig in plan().igs})
@@ -200,7 +198,7 @@ class LawRulesTest(unittest.TestCase):
         rules = text(POLITICS_TRIGGERS) + text(POLITICS_EFFECTS)
         # Outlawed Dissent: none founded (te_pa_press_allowed), one that exists closes (te_pa_press_quarter)
         self.assertIn("has_law = law_type:law_outlawed_dissent", block(POLITICS_TRIGGERS, "te_pa_press_allowed"))
-        self.assertIn("has_law = law_type:law_outlawed_dissent", block(POLITICS_EFFECTS, "te_pa_press_quarter"))
+        self.assertIn("has_law = law_type:law_outlawed_dissent", block(POLITICS_EFFECTS, "te_pa_politics_firm_quarter"))
         # Censorship: Favored and Tolerated only; a Restrained firm's closed at no cost
         self.assertIn("has_law = law_type:law_censorship", block(POLITICS_TRIGGERS, "te_pa_press_allowed"))
         self.assertIn("has_law = law_type:law_censorship", block(POLITICS_TRIGGERS, "te_pa_press_close_free"))
@@ -265,14 +263,12 @@ class SettlementTest(unittest.TestCase):
         self.assertIn(("count", "$N$"), list(items(count)))
         self.assertNotIn("ordered_company", [k for k, _ in items(one)])
         calls = re.findall(r"te_pa_pt_top_one = \{ SIDE = (\w+) SIGN = -?1 POS = (\d) N = (\d) \}",
-                           block(POLITICS_EFFECTS, "te_pa_pt_top"))
+                           block(POLITICS_EFFECTS, "te_pa_pt_side_spend"))
         self.assertEqual(len(calls), 6)
         self.assertTrue(all(int(pos) == int(n) - 1 for _, pos, n in calls))
 
     def test_the_check_runs_at_the_turn_and_the_quarter(self):
-        self.assertEqual(callers("te_pa_sides_check"), {"te_pa_politics_turn", "te_pa_politics_quarter_start"})
-        self.assertEqual(callers("te_pa_politics_turn"), {"te_pa_turn"})
-        self.assertEqual(callers("te_pa_politics_quarter_start"), {"te_pa_quarter"})
+        self.assertEqual(callers("te_pa_sides_check"), {"te_pa_turn", "te_pa_quarter"})
 
     def test_winners_gain_and_losers_lose_five(self):
         values = parse(POLITICS_VALUES)
@@ -283,10 +279,11 @@ class SettlementTest(unittest.TestCase):
         hooks = text(ON_ACTIONS)
         hook = hooks[hooks.index("on_election_campaign_end = {"):]
         self.assertIn("te_pa_election_end_on_action", hook[:hook.index("}")])
-        self.assertIn("te_pa_on = yes", block(POLITICS_EFFECTS, "te_pa_election_end"))
-        settle = block(POLITICS_EFFECTS, "te_pa_election_settle")
-        self.assertLess(settle.index("remove_variable = te_pa_elect_end"), settle.index("every_company"))
-        monthly = block(POLITICS_EFFECTS, "te_pa_politics_monthly")
+        self.assertIn("te_pa_on = yes", block("common/on_actions/te_pa_on_actions.txt", "te_pa_election_end_on_action"))
+        settle = block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_monthly")
+        settle = settle[settle.index("remove_variable = te_pa_elect_end"):]
+        self.assertLess(settle.index("every_company"), settle.index("te_pa_bet_settle = yes"))
+        monthly = block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_monthly")
         self.assertIn("te_history_month_index > var:te_pa_elect_end", monthly)
 
 
@@ -306,7 +303,7 @@ class MoneyTest(unittest.TestCase):
         # organizations A2a: an organization's Campaign spends its Funds through the same path (te_pa_orgv_do_campaign);
         # A2b: and its Back This Law and Back the Groups in Government (te_pa_org_pt_effects.txt)
         self.assertEqual(callers("te_pa_campaign_spend"),
-                         {"te_pa_do_campaign", "te_pa_do_back_side", "te_pa_pledge_back_monthly",
+                         {"te_pa_do_campaign", "te_pa_do_back_side", "te_pa_monthly",
                           "te_pa_do_law_campaign", "te_pa_fv_back_spend_now", "te_pa_fv_req_gov",
                           "te_pa_orgv_do_campaign", "te_pa_ofv_back_spend", "te_pa_ofv_gov"})
         # nothing else in the area touches the funds or the pool
@@ -361,7 +358,7 @@ class SecretMoneyTest(unittest.TestCase):
         self.assertIn("te_pa_sides_top = yes", expose)
         # B3: the foundation is tainted, as every other exposure's costs do
         self.assertIn("te_pa_taint_found = yes", expose)
-        self.assertIn("te_pa_press_discredit = yes", expose)
+        self.assertIn("te_pa_press_discredit_apply = yes", expose)
         # B5: kept by group at the spend, taken back from each group
         self.assertIn("te_pa_gen_cms_take = yes", expose)
         # pa7, the split: each part of a spend goes through the generated te_pa_gen_pat_part, whose helper keeps the
@@ -369,9 +366,9 @@ class SecretMoneyTest(unittest.TestCase):
         self.assertIn("te_pa_cm_pat_part = { WHO = te_pa_cm_ig SH = te_pa_cm_sh_a_value }",
                       block(POLITICS_EFFECTS, "te_pa_campaign_spend"))
         part = block(POLITICS_EFFECTS, "te_pa_pat_part_one")
-        self.assertIn("te_pa_cms_add_one = { IG = $IG$ }", part)
+        self.assertIn("change_variable = { name = te_pa_cms_$IG$ add = te_pa_cm_part_secret_units_value }", part)
         self.assertIn("limit = { var:te_pa_cm_hidden > 0 }", part)
-        self.assertIn("te_pa_cm_part_secret_units_value", block(POLITICS_EFFECTS, "te_pa_cms_add_one"))
+        self.assertIn("te_pa_cm_part_secret_units_value", block(POLITICS_EFFECTS, "te_pa_pat_part_one"))
         self.assertNotIn("te_pa_cm_secret_ig", text(POLITICS_EFFECTS))
         generated = parse(gen.EFFECTS_OUT)
         for name, helper in (("te_pa_gen_pat_part", "te_pa_pat_part_one"), ("te_pa_gen_cms_take", "te_pa_cms_take_one"),
@@ -381,7 +378,7 @@ class SecretMoneyTest(unittest.TestCase):
                 groups = {dict(items(v)).get("IG") for k, v in walk(generated[name][1]) if k == helper}
                 self.assertEqual(groups, set(plan().igs))
         take = block(POLITICS_EFFECTS, "te_pa_cms_take_one")
-        self.assertIn("te_pa_pat_take_one = { IG = $IG$ }", take)
+        self.assertIn("change_variable = { name = te_pa_pat_$IG$ subtract = te_pa_v_cm_stage }", take)
         self.assertIn("remove_variable = te_pa_cms_$IG$", take)
         # the quarter fades it and the clear drops it with the money
         quarter = block(POLITICS_EFFECTS, "te_pa_politics_firm_quarter")
@@ -399,19 +396,24 @@ class SecretMoneyTest(unittest.TestCase):
         self.assertIn("name = te_pa_cm_open_year value = te_pa_cm_open_year_after",
                       block(POLITICS_EFFECTS, "te_pa_campaign_spend"))
         self.assertIn("add = var:te_pa_cm_open", block(POLITICS_VALUES, "te_pa_cm_open_year_after"))
-        turn = block(POLITICS_EFFECTS, "te_pa_politics_turn")
+        turn = block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_turn")
         self.assertLess(turn.index("te_pa_drop = { VAR = te_pa_cm_open_year }"), turn.index("te_pa_stake_pick"))
-        self.assertEqual(callers("te_pa_politics_turn"), {"te_pa_turn"})
 
 
 class TiesTest(unittest.TestCase):
     """Playtest notes U1 (2026-12-03, the owner: "The Politics box shows support by company, but a company has no
     display of support for IGs"): a firm page's Political Ties, display only, from figures the module keeps; secret
-    money in none of them (§ 4.6)."""
+    money in none of them (§ 4.6). Since 2026-12-09 an organization's page ranks its own patronage the same way (the
+    owner, 2026-12-08: "Movements should probably get a political ties and patronage section to match firms")."""
 
     @classmethod
     def setUpClass(cls):
-        cls.row = block(POLITICS_EFFECTS, "te_pa_ties_row")
+        # the firm's Political Ties row (te_pa_ties_row's body, written into te_pa_row_sync's firm branch)
+        sync = block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_row_sync")
+        start = sync.index("te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_own_ig TO = te_pa_r_own_ig }")
+        end = sync.index("\n", sync.index("set_variable = { name = te_pa_r_bet_form", start))
+        cls.row = sync[start:end]
+        cls.rank = block(POLITICS_EFFECTS, "te_pa_ties_rank")
         cls.slot = block(POLITICS_EFFECTS, "te_pa_ties_slot")
         cls.mark = block(POLITICS_EFFECTS, "te_pa_ties_mark")
 
@@ -421,21 +423,23 @@ class TiesTest(unittest.TestCase):
         sync = sync[:sync.index("\n}")]
         firm_at = sync.index("limit = { te_pa_is_ma = no }")
         movement_at = sync.index("\telse = {", firm_at)
-        self.assertEqual(sync.count("te_pa_ties_row = yes"), 1)
-        self.assertTrue(firm_at < sync.index("te_pa_ties_row = yes") < movement_at)
+        self.assertEqual(sync.count("te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_own_ig TO = te_pa_r_own_ig }"), 1)
+        self.assertTrue(firm_at < sync.index("te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_own_ig TO = te_pa_r_own_ig }") < movement_at)
         self.assertGreater(sync.index("FROM = te_pa_ma_ig TO = te_pa_r_ma_ig"), movement_at)
 
     def test_display_only(self):
         # it writes the row and nothing else: no figure of the firm's or its country's changes
-        for name, body in (("row", self.row), ("slot", self.slot), ("mark", self.mark)):
+        for name, body in (("row", self.row), ("rank", self.rank), ("slot", self.slot), ("mark", self.mark)):
             with self.subTest(part=name):
                 self.assertNotIn("change_variable", body)
                 for var in re.findall(r"set_variable = \{ name = (\w+)", body):
                     self.assertTrue(var.startswith("te_pa_r_"), var)
 
     def test_the_groups_largest_first_from_the_open_money(self):
+        self.assertIn("te_pa_ties_rank = yes", self.row)
+        self.assertIn("set_variable = { name = te_pa_r_tie_n value = 0 }", self.rank)
         for k in (1, 2, 3):
-            self.assertIn(f"te_pa_ties_slot = {{ K = {k} POS = {k - 1} }}", self.row)
+            self.assertIn(f"te_pa_ties_slot = {{ K = {k} POS = {k - 1} }}", self.rank)
         self.assertIn("count >= $K$", self.slot)
         self.assertIn("order_by = te_pa_gen_tie_pu", self.slot)
         self.assertIn("check_range_bounds = no", self.slot)
@@ -459,7 +463,7 @@ class TiesTest(unittest.TestCase):
         values = text(gen.VALUES_OUT)
         tie = values[values.index("\nte_pa_gen_tie_pu = {"):]
         tie = tie[:tie.index("\n}")]
-        for body in (self.row, self.slot, self.mark, tie):
+        for body in (self.row, self.rank, self.slot, self.mark, tie):
             for secret in ("te_pa_cms_", "te_pa_cm_secret", "te_pa_cm_hidden"):
                 self.assertNotIn(secret, body)
         # the wager is named only where the spend that placed it was open in part
@@ -479,11 +483,92 @@ class TiesTest(unittest.TestCase):
         self.assertIn("te_pa_gen_ig_n = scope:te_pa_sync_firm.var:te_pa_cmx_$P$", self.mark)
         self.assertIn("value = scope:te_pa_sync_firm.var:te_pa_cmx_why_$P$", self.mark)
 
+    # ---- an organization's (the movement page's Political Ties, 2026-12-09) ----
+
+    def test_an_organization_keeps_its_open_patronage_by_group(self):
+        # its spend's part onto its own record under the firms' name, beside its country's organizations' total, its
+        # open units alone (the record never sees its secret part, which goes to te_pa_org_cm_secret)
+        part = block(POLITICS_EFFECTS, "te_pa_pat_part_one")
+        org = part[part.index("else = {"):]
+        self.assertLess(org.index("set_variable = { name = te_pa_pom_$IG$ value = 0 }"),
+                        org.index("te_pa_pu_add_one = { IG = $IG$ }"))
+        add = block(POLITICS_EFFECTS, "te_pa_pu_add_one")
+        self.assertIn("change_variable = { name = te_pa_pu_$IG$ add = te_pa_cm_part_open_units_value }", add)
+        for secret in ("te_pa_cms_", "te_pa_cm_secret", "te_pa_cm_hidden", "secret_units"):
+            self.assertNotIn(secret, add)
+        # te_pa_pom_add_one stages and removes its own temporary, so the record's add reads the spend's figures
+        pom = block(POLITICS_EFFECTS, "te_pa_pat_part_one")
+        self.assertIn("remove_variable = te_pa_cm_part_units", pom)
+        # its last patronage spend's one part noted as a firm's first, for the hover's reason; no b or c
+        spend = block(POLITICS_EFFECTS, "te_pa_campaign_spend")
+        note = spend[spend.index("te_pa_cm_split_note = yes"):]
+        note = note[:note.index("te_pa_cm_lines = { OPEN = 44")]
+        self.assertIn("else = {\n\t\t\t\tte_pa_cm_note_part = { WHO = te_pa_cm_ig N = a SH = te_pa_cm_sh "
+                      "WHY = te_pa_cm_why }", note)
+        self.assertNotIn("N = b", note)
+
+    def test_an_organizations_tally_fades_with_the_totals_after_its_row(self):
+        quarter = block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_quarter")
+        # the politics quarter's walk (its body written into te_pa_quarter): the one that fades the tallies
+        walk_at = quarter.index("every_political_movement = {", quarter.index("te_pa_gen_patronage_quarter = yes"))
+        movements = quarter[walk_at:quarter.index("te_pa_pol_refresh = yes", walk_at)]
+        self.assertIn("te_pa_is_ma = yes", movements)
+        self.assertIn("has_variable = te_pa_init", movements)
+        self.assertIn("te_pa_gen_pu_quarter = yes", movements)
+        self.assertLess(quarter.index("te_pa_gen_patronage_quarter = yes"), walk_at)
+        # the organization's quarter (its row's sync) runs before the country's patronage fade, as a firm's does
+        core = block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_quarter")
+        self.assertLess(core.index("te_pa_ma_quarter_one = yes"), core.index("te_pa_gen_patronage_quarter = yes"))
+        self.assertIn("te_pa_row_sync = yes", block("common/scripted_effects/te_pa_ma_effects.txt",
+                                                    "te_pa_ma_quarter_one"))
+
+    def test_an_organizations_tally_goes_at_its_suspend_and_is_never_mirrored(self):
+        suspend = block("common/scripted_effects/te_pa_ma_effects.txt", "te_pa_ma_suspend")
+        self.assertIn("te_pa_gen_pu_clear = yes", suspend)
+        for var in ("te_pa_cmx_a", "te_pa_cmx_sh_a", "te_pa_cmx_why_a"):
+            self.assertIn(f"te_pa_drop = {{ VAR = {var} }}", suspend)
+        # outside the MIRROR = yes branch, so every suspend drops it, a displacement's and a revolution's included
+        mirror = suspend[suspend.index("always = $MIRROR$"):]
+        mirror = mirror[:mirror.index("te_pa_ledger_firm = { VERB = 342 }")]
+        self.assertNotIn("te_pa_gen_pu_clear", mirror)
+        sys.path.insert(0, str(ROOT / "scripts" / "generators"))
+        import private_actors_config as cfg
+        for field in ("te_pa_pu_ig_*", "te_pa_cmx_a", "te_pa_cmx_sh_a", "te_pa_cmx_why_a"):
+            with self.subTest(field=field):
+                self.assertIn(field, cfg.MA_DERIVED_FIELDS)
+                self.assertNotIn(field, cfg.MA_MIRROR_FIELDS)
+        self.assertFalse([f for f in cfg.MA_MIRROR_FIELDS if f.startswith(("te_pa_pu_", "te_pa_cmx_"))])
+
+    def test_an_organizations_row_and_page(self):
+        org = text("common/scripted_effects/te_pa_org_effects.txt")
+        copy = org[org.index("\nte_pa_org_row_copy = {"):]
+        self.assertIn("te_pa_ties_rank = yes", copy[:copy.index("\n}")])
+        # the hover's reason: 16 its own group, 8 the government's side, 1 the law's side, else earlier money
+        loc = text("common/customizable_localization/te_pa_custom_loc.txt")
+        for k in (1, 2, 3):
+            why = loc[loc.index(f"\nte_pa_oties_why_{k} = {{"):]
+            why = why[:why.index("\n}")]
+            with self.subTest(place=k):
+                for mark, key in ((16, "own"), (8, "gov"), (1, "law")):
+                    self.assertIn(f"trigger = {{ var:te_pa_r_tie_w{k} ?= {mark} }}\n\t\tlocalization_key = "
+                                  f"te_pa_oties_why_{key}", why)
+                self.assertTrue(why.rstrip().endswith("localization_key = te_pa_oties_why_old\n\t}"), why[-80:])
+        # the page: the no-money line only while there is none, then the firm's three lines with an organization's
+        # hover
+        gui = text("gui/te_pa_movement.gui")
+        page = gui[gui.index("type te_pa_ma_page_ties = flowcontainer {"):]
+        page = page[:page.index("\n\t}\n")]
+        self.assertIn("visible = \"[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_tie_n'), "
+                      "'(CFixedPoint)0' )]\"\n\t\t\ttooltip = \"te_pa_oties_pat_tt\"", page)
+        for k in (1, 2, 3):
+            self.assertIn(f"'(CFixedPoint){k - 1}' )]\"\n\t\t\ttooltip = \"te_pa_oties_pat_{k}_tt\"\n\t\t\t"
+                          f"text = \"te_pa_ties_pat_{k}\"", page)
+
 
 class TeardownTest(unittest.TestCase):
     def test_the_rule_off_mid_campaign_leaves_no_campaign_behind(self):
         # B6: the campaign's records and the firms' wagers on it go with the election awaiting settlement
-        teardown = block(POLITICS_EFFECTS, "te_pa_politics_teardown")
+        teardown = block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_teardown")
         self.assertIn("te_pa_drop = { VAR = te_pa_elect_end }", teardown)
         self.assertIn("te_pa_gen_campaign_clear = yes", teardown)
         wager = teardown[teardown.index("limit = { var:te_pa_bet_form ?= 1 }"):]
@@ -499,28 +584,45 @@ class VerbsTest(unittest.TestCase):
     def verbs(self, name: str) -> list[str]:
         return [k.removeprefix("te_pa_do_") for k, _ in walk(self.effects[name][1]) if k.startswith("te_pa_do_")]
 
+    @staticmethod
+    def goal_list(n: int) -> str:
+        """te_pa_act's branch for goal n (the goal's list of verbs, written into its dispatch), comments out."""
+        act = re.sub(r"#[^\n]*", "", block(TRUST_EFFECTS, "te_pa_act"))
+        start = re.search(rf"\t(?:else_)?if = \{{\n\t\tlimit = \{{ var:te_pa_goal \?= {n} \}}", act).start()
+        return act[start:act.index("\n\t}", start + 1)]
+
+    def goal_verbs(self, n: int) -> list[str]:
+        return re.findall(r"\bte_pa_do_(\w+) = ", self.goal_list(n))
+
     def test_a_friendly_law_list(self):
         # Task 5b's petition for the law (a declared move) before campaign money; the third pass's laws track: while
         # its law is not ripe, its campaign's money first (te_pa_do_law_campaign), the law at stake's after
-        self.assertEqual(self.verbs("te_pa_act_law"), ["stall", "speed", "declare_law", "law_campaign", "campaign"])
+        # (Speed's body written between Stall and the petition)
+        self.assertEqual(self.goal_verbs(4), ["stall", "declare_law", "law_campaign", "campaign"])
+        law = self.goal_list(4)
+        self.assertLess(law.index("te_pa_do_stall"), law.index("add_law_progress = te_pa_speed_progress"))
+        self.assertLess(law.index("add_law_progress = te_pa_speed_progress"), law.index("te_pa_do_declare_law"))
 
     def test_campaign_money_and_the_press_in_the_lists(self):
-        self.assertEqual(self.verbs("te_pa_act_inputs")[-1], "campaign")
-        for name in ("te_pa_act_market", "te_pa_act_dominance"):
+        self.assertEqual(self.goal_verbs(1)[-1], "campaign")
+        for name, goal in (("te_pa_act_market", 2), ("te_pa_act_dominance", 5)):
             with self.subTest(list=name):
-                verbs = self.verbs(name)
+                verbs = self.goal_verbs(goal)
                 self.assertIn("found_press", verbs)
                 self.assertEqual(verbs[-1], "campaign")
                 self.assertLess(verbs.index("capture_reg"), verbs.index("found_press"))
 
     def test_the_side_and_the_press_follow_the_goals_verb(self):
-        act = [k for k, _ in walk(self.effects["te_pa_act"][1])]
-        self.assertLess(act.index("te_pa_act_law"), act.index("te_pa_do_back_side"))
-        self.assertLess(act.index("te_pa_do_endow"), act.index("te_pa_do_back_side"))
-        self.assertLess(act.index("te_pa_do_back_side"), act.index("te_pa_do_found_press"))
+        law = re.sub(r"#[^\n]*", "", block(TRUST_EFFECTS, "te_pa_act"))
+        self.assertLess(law.index("limit = { var:te_pa_goal ?= 4 }"), law.index("te_pa_do_back_side = yes"))
+        # the turn's shared verbs after the goals' lists (which now hold their own Found a Press)
+        tail = law[law.index("te_pa_note_short = { VERB = endow }"):]
+        self.assertLess(tail.index("te_pa_do_endow = yes"), tail.index("te_pa_do_back_side = yes"))
+        self.assertLess(tail.index("te_pa_do_back_side = yes"), tail.index("te_pa_do_found_press = yes"))
         turn = [k for k, _ in items(self.effects["te_pa_turn"][1])]
-        self.assertLess(turn.index("te_pa_choose_goal"), turn.index("te_pa_politics_turn"))
-        self.assertLess(turn.index("te_pa_politics_turn"), turn.index("te_pa_act"))
+        # the politics turn's own steps, written into te_pa_turn
+        self.assertLess(turn.index("te_pa_choose_goal"), turn.index("te_pa_stake_pick"))
+        self.assertLess(turn.index("te_pa_stake_pick"), turn.index("te_pa_act"))
 
     def test_stall_is_widened_and_the_quarter_keeps_the_cartels(self):
         stall = block(POLITICS_TRIGGERS, "te_pa_can_stall")
@@ -528,15 +630,15 @@ class VerbsTest(unittest.TestCase):
         self.assertIn("te_pa_gen_side_enacting < 0", stall)
         self.assertNotIn("te_pa_gen_stance_enacting", stall)
         self.assertIn("te_pa_law_setback_open = yes", stall)
-        self.assertIn("te_pa_can_stall_cartel = yes", block(TRUST_EFFECTS, "te_pa_trust_quarter"))
+        self.assertIn("te_pa_can_stall_cartel = yes", block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_quarter"))
         self.assertNotIn("te_pa_can_stall = {", text("common/scripted_triggers/te_pa_trust_triggers.txt"))
         # one setback and one progress a year a law from all firms together
         self.assertIn("te_pa_stall_law_month", block(TRUST_EFFECTS, "te_pa_do_stall"))
-        self.assertIn("te_pa_speed_law_month", block(POLITICS_EFFECTS, "te_pa_do_speed"))
+        self.assertIn("te_pa_speed_law_month", block("common/scripted_effects/te_pa_trust_effects.txt", "te_pa_act"))
         self.assertIn("te_pa_law_progress_open = yes", block(POLITICS_TRIGGERS, "te_pa_can_speed"))
 
     def test_speed_adds_a_tenth_of_the_checkpoint(self):
-        self.assertIn("add_law_progress = te_pa_speed_progress", block(POLITICS_EFFECTS, "te_pa_do_speed"))
+        self.assertIn("add_law_progress = te_pa_speed_progress", block("common/scripted_effects/te_pa_trust_effects.txt", "te_pa_act"))
         self.assertEqual(parse(POLITICS_VALUES)["te_pa_speed_progress"][1], "0.1")
 
 
@@ -546,13 +648,13 @@ class PressTest(unittest.TestCase):
         for term in ("te_pa_inquiry_term", "te_pa_press_own_term", "te_pa_press_rival_term"):
             self.assertIn(f"add = {term}", hook)
         # the rolled firm is saved for the rival term wherever a roll is made
-        self.assertIn("save_scope_as = te_pa_expose_firm", block(TRUST_EFFECTS, "te_pa_expose_rolls"))
+        self.assertIn("save_scope_as = te_pa_expose_firm", block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_turn"))
         self.assertIn("save_scope_as = te_pa_expose_firm",
                       block("common/scripted_effects/te_pa_actions_effects.txt", "te_pa_sa_audit"))
 
     def test_an_exposure_discredits_the_press_and_costs_it_half_the_standing(self):
-        self.assertIn("te_pa_press_discredit = yes", block(TRUST_EFFECTS, "te_pa_exposure_costs"))
-        self.assertIn("te_pa_press_discredit = yes", block(POLITICS_EFFECTS, "te_pa_expose_cm"))
+        self.assertIn("te_pa_press_discredit_apply = yes", block(TRUST_EFFECTS, "te_pa_exposure_costs"))
+        self.assertIn("te_pa_press_discredit_apply = yes", block(POLITICS_EFFECTS, "te_pa_expose_cm"))
         self.assertIn("multiply = te_pa_press_stand_factor",
                       block("common/script_values/te_pa_trust_values.txt", "te_pa_stand_after_exposure"))
         values = parse(POLITICS_VALUES)
@@ -744,8 +846,7 @@ class LawTooltipTest(unittest.TestCase):
     def test_the_self_check(self):
         debug = text("common/scripted_effects/te_pa_debug_effects.txt")
         body = block("common/scripted_effects/te_pa_debug_effects.txt", "te_pa_debug_lawtip_read")
-        self.assertIn("te_pa_debug_lawtip_read = yes", block("common/scripted_effects/te_pa_debug_effects.txt",
-                                                             "te_pa_debug_politics_monthly"))
+        self.assertIn("te_pa_debug_lawtip_read = yes", block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_monthly"))
         self.assertIn("NOT = { has_global_variable = te_pa_sc_lawtip_done }", body)
         self.assertIn("set_global_variable = { name = te_pa_sc_lawtip_done value = 1 }", body)
         # the degenerate case left out: a law no firm stands on
@@ -808,7 +909,8 @@ class LawTooltipTest(unittest.TestCase):
 class LedgerAndChecksTest(unittest.TestCase):
     def test_task_5s_codes_sit_in_its_block(self):
         # Task 5a's 40-49 and Task 5b's 50-59
-        verbs = {int(v) for v in re.findall(r"\bVERB = (\d+)", text(POLITICS_EFFECTS))}
+        # (but the campaign's movement lines, te_pa_camp_mv_lines 183-184, which the campaign spend writes)
+        verbs = {int(v) for v in re.findall(r"(?<!te_pa_camp_mv_lines = \{ )\bVERB = (\d+)", text(POLITICS_EFFECTS))}
         self.assertTrue(verbs)
         self.assertLessEqual(verbs, set(range(40, 60)))
         # the OPEN argument carries 43 and 44 to te_pa_cm_line's VERB
@@ -820,7 +922,9 @@ class LedgerAndChecksTest(unittest.TestCase):
 
     def test_the_self_checks_have_their_rows(self):
         playtest = text(PLAYTEST)
-        debug = text("common/scripted_effects/te_pa_debug_effects.txt")
+        # (the reads sit in the month, te_pa_monthly, and the spend, te_pa_politics_effects.txt)
+        debug = (text("common/scripted_effects/te_pa_debug_effects.txt") + text(POLITICS_EFFECTS)
+                 + text("common/scripted_effects/te_pa_core_effects.txt"))
         for name in ("law_progress", "momentum_from_pulse"):
             with self.subTest(check=name):
                 self.assertIn(f"| `{name}`", playtest)

@@ -161,6 +161,16 @@
  # goal on Tahiti read "British modifiers: Force Privatization" (2026-11-08). Play-test: docs/testing/treaty-war-goal-playtest.md.
  ARTICLE_DRAFT_WAR_GOAL_SOURCE_MODIFIERS_TITLE:0 "#title [WarGoal.GetTarget.GetAdjective] modifiers:#!"
  ARTICLE_DRAFT_WAR_GOAL_TARGET_MODIFIERS_TITLE:0 "#title [WarGoal.GetHolder.GetAdjective] modifiers:#!"
+ # VANILLA FIX: vanilla_known_bugs.md § "Vanilla bugs the mod fixes". Vanilla names its treaty-article play
+ # (dp_default_treaty_article) $war_goal_treaty_article_type_name$, a key it never defines, so a play pressing an article
+ # read "France started a war_goal_treaty_article_type_name Diplomatic Play" (Corporate Concessions, 2026-12-15).
+ # Remove once vanilla defines the key (test_vanilla_treaty_article_play_name.py).
+ war_goal_treaty_article_type_name:0 "Treaty Enforcement"
+ # An enforce war goal's tooltip names the holder and the target but not the article's inputs, so a goal for one company
+ # (Corporate Concessions, Seize Company, Disband Company, vanilla's Company Monopoly) didn't say which (2026-12-15). The
+ # company line is added under vanilla's subheader, only for a goal holding an article with a company input.
+ WARGOAL_SUBHEADER_HOLDER_AND_TARGET:0 "[WarGoal.GetHolder.GetName][ConcatIfNeitherEmpty(' ', AddLocalizationIf(WarGoal.GetHolder.IsLocalPlayer, 'YOU'))] targeting [WarGoal.GetTarget.GetName][AddLocalizationIf(WarGoal.HoldsArticle, 'TE_WARGOAL_ARTICLE_COMPANY')]"
+ WAR_GOAL_DRAFT_SUBHEADER_HOLDER_AND_TARGET:0 "[WarGoalDraft.GetHolder.GetName][ConcatIfNeitherEmpty(' ', AddLocalizationIf(WarGoalDraft.GetHolder.IsLocalPlayer, 'YOU'))] targeting [WarGoalDraft.GetTarget.GetName][AddLocalizationIf(WarGoalDraft.HoldsArticle, 'TE_WAR_GOAL_DRAFT_ARTICLE_COMPANY')]"
  # The base game's Base Construction Capacity rule, cut to one setting that keeps the name of
  # vanilla's default (common/game_rules/00_a_te_free_construction.txt, #1768).
  setting_free_construction_scaled_player_exemption:0 "No Effect"
@@ -175,3 +185,7 @@
  # (docs/audits/late_game_performance_2050.md, finding 5). What is in use is in the box's tooltip, worked out on hover,
  # and in the Construction panel's Ships tab, which reads TE_SHIP_CONSTRUCTION_VALUE_PANEL and is open only when asked.
  SHIP_CONSTRUCTION_VALUE_WITHOUT_ICON:1 "#v [Country.GetShipConstruction|0]#!"
+ # The Corporate Empire's share is of the levels a company could own, not of every level (zz_te_zaibatsu_values.txt).
+ fraction_of_country_levels_owned_by_zaibatsu_ge_to_10_tt:0 "[Concept('concept_building_level','$concept_building_levels|q$')] owned by the [glossary_zaibatsu] are greater than or equal to [SCOPE.ScriptValue('je_zaibatsu_possible_fraction_threshold')|v%0] of the [ROOT.GetCountry.GetAdjective] $concept_building_levels$ in farms, mines, industry, power and private infrastructure (currently [SCOPE.ScriptValue('fraction_of_country_levels_owned_by_zaibatsu')|v%])"
+ fraction_of_country_levels_owned_by_zaibatsu_ge_to_25_tt:0 "[Concept('concept_building_level','$concept_building_levels|q$')] owned by the [glossary_zaibatsu] are greater than or equal to [SCOPE.ScriptValue('je_zaibatsu_complete_fraction_threshold')|v%0] of the [ROOT.GetCountry.GetAdjective] $concept_building_levels$ in farms, mines, industry, power and private infrastructure (currently [SCOPE.ScriptValue('fraction_of_country_levels_owned_by_zaibatsu')|v%])"
+ fraction_of_country_levels_owned_by_zaibatsu_less_than_10_tt:0 "[Concept('concept_building_level','$concept_building_levels|q$')] owned by the [glossary_zaibatsu] are less than [SCOPE.ScriptValue('je_zaibatsu_possible_fraction_threshold')|v%0] of the [ROOT.GetCountry.GetAdjective] $concept_building_levels$ in farms, mines, industry, power and private infrastructure (currently [SCOPE.ScriptValue('fraction_of_country_levels_owned_by_zaibatsu')|v%])"

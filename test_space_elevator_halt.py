@@ -161,9 +161,9 @@ class TheHelpersSwitchTheMethod(unittest.TestCase):
 
     def test_the_halt_switches_to_the_paused_method(self):
         halt = _effect("space_elevator_halt_site")
-        switch = _block(halt, r"\bactivate_production_method\s*=\s*\{")
-        self.assertRegex(switch, rf"building_type\s*=\s*{SITE}\b")
-        self.assertRegex(switch, rf"production_method\s*=\s*{PAUSED}\b")
+        switch = _block(halt, r"\bte_activate_production_method\s*=\s*\{")
+        self.assertRegex(switch, rf"BUILDING\s*=\s*{SITE}\b")
+        self.assertRegex(switch, rf"PM\s*=\s*{PAUSED}\b")
 
     def test_the_remembered_speed_outlasts_the_halt_and_then_runs_out(self):
         remember = _effect("space_elevator_halt_remember")
@@ -187,7 +187,7 @@ class TheHelpersSwitchTheMethod(unittest.TestCase):
         self.assertRegex(still_paused, r"space_elevator_halt_restore")
         restore = _effect("space_elevator_halt_restore")
         self.assertRegex(restore, r"var:space_elevator_halt_resume\s*=\s*flag:\$SPEED\$")
-        self.assertRegex(restore, r"production_method\s*=\s*pm_space_elevator_construction_\$SPEED\$")
+        self.assertRegex(restore, r"\bPM\s*=\s*pm_space_elevator_construction_\$SPEED\$")
 
 
 class ThePausedMethodStopsTheCost(unittest.TestCase):

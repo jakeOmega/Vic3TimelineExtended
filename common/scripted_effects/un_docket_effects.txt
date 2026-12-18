@@ -454,7 +454,30 @@ un_docket_scan = {
 	}
 	else_if = {
 		limit = { global_var:un_dkt_best_type = 2 }
-		un_docket_take_up_war = yes
+		# A war of aggression against a member (item 2): the attacked member with the
+		# most power may appeal, naming its most devastated state (none, when it
+		# qualified by occupation alone: the event's place line needs the scope).
+		# Scope: any, with the temporary scope un_dkt_found_war
+		scope:un_dkt_found_war = {
+			save_scope_as = condemned_country
+			save_scope_as = un_dkt_subject
+			set_variable = un_dkt_war_raised
+			set_variable = { name = un_dkt_cause value = 2 days = 180 }
+		}
+		ordered_country = {
+			limit = { un_docket_war_victim = yes }
+			order_by = un_docket_share_order
+			max = 1
+			save_scope_as = un_dkt_victim
+			ordered_scope_state = {
+				limit = { devastation > un_docket_war_devastation }
+				order_by = un_docket_devastation_order
+				max = 1
+				save_scope_as = un_dkt_place
+			}
+		}
+		un_docket_log = { TYPE = 2 }
+		un_docket_raise_appeal = yes
 	}
 	else_if = {
 		limit = { global_var:un_dkt_best_type = 3 }
@@ -462,11 +485,57 @@ un_docket_scan = {
 	}
 	else_if = {
 		limit = { global_var:un_dkt_best_type = 4 }
-		un_docket_take_up_collapse = yes
+		# A state collapsing (item 4): the peacekeeping powers are asked to deploy.
+		# Scope: any, with the temporary scope un_dkt_found_collapse
+		scope:un_dkt_found_collapse = {
+			save_scope_as = peacekeeping_target
+			save_scope_as = un_dkt_subject
+			set_variable = { name = un_dkt_collapse_raised value = 1 days = 1825 }
+		}
+		un_docket_log = { TYPE = 4 }
+		ordered_country = {
+			limit = {
+				un_docket_peacekeeping_power = yes
+				NOT = { this = scope:peacekeeping_target }
+				NOT = { has_war_with = scope:peacekeeping_target }
+			}
+			order_by = un_docket_peacekeeper_order
+			max = 3
+			check_range_bounds = no # often fewer than three powers qualify
+			trigger_event = { id = un_events.4 days = 1 }
+		}
 	}
 	else_if = {
 		limit = { global_var:un_dkt_best_type = 5 }
-		un_docket_take_up_famine = yes
+		# A famine (item 5): the donor powers are asked for aid, naming the worst-hit
+		# state.
+		# Scope: any, with the temporary scope un_dkt_found_famine
+		scope:un_dkt_found_famine = {
+			save_scope_as = crisis_country
+			save_scope_as = un_dkt_subject
+			set_variable = { name = un_dkt_famine_raised value = 1 days = 1825 }
+			ordered_scope_state = {
+				limit = { has_famine = yes }
+				order_by = un_docket_state_pop_order
+				max = 1
+				save_scope_as = crisis_state
+				save_scope_as = un_dkt_place
+			}
+		}
+		un_docket_log = { TYPE = 5 }
+		ordered_country = {
+			limit = {
+				un_docket_aid_power = yes
+				NOT = { this = scope:crisis_country }
+				NOT = { has_war_with = scope:crisis_country }
+			}
+			order_by = un_docket_share_order
+			max = 3
+			# Fewer than three donors is normal; without this the engine logs
+			# "Given max value was bigger than the list" (2026-09-27 log).
+			check_range_bounds = no
+			trigger_event = { id = un_events.7 days = 1 }
+		}
 	}
 	else_if = {
 		limit = { global_var:un_dkt_best_type = 6 }
@@ -524,7 +593,18 @@ un_docket_scan = {
 	}
 	else_if = {
 		limit = { global_var:un_dkt_best_type = 14 }
-		un_docket_take_up_loan = yes
+		# A banking contagion (item 14, redesign phase 5): the member in trouble is
+		# offered the emergency lending facility (un_events.35). It opens no
+		# resolution. The same member is not offered it again for ten years.
+		# Scope: any, with the temporary scope un_dkt_found_loan
+		scope:un_dkt_found_loan = {
+			save_scope_as = un_dkt_subject
+			set_variable = { name = un_dkt_loan_raised value = 1 days = 3650 }
+		}
+		un_docket_log = { TYPE = 14 }
+		scope:un_dkt_found_loan = {
+			trigger_event = { id = un_events.35 days = 1 }
+		}
 	}
 	else_if = {
 		limit = { global_var:un_dkt_best_type = 13 }
@@ -600,33 +680,6 @@ un_docket_take_up_grievance = {
 		set_variable = { name = un_dkt_cause value = $CAUSE$ days = 180 }
 	}
 	un_docket_log = { TYPE = $CAUSE$ }
-	un_docket_raise_appeal = yes
-}
-
-# A war of aggression against a member (item 2): the attacked member with the
-# most power may appeal, naming its most devastated state (none, when it
-# qualified by occupation alone: the event's place line needs the scope).
-# Scope: any, with the temporary scope un_dkt_found_war
-un_docket_take_up_war = {
-	scope:un_dkt_found_war = {
-		save_scope_as = condemned_country
-		save_scope_as = un_dkt_subject
-		set_variable = un_dkt_war_raised
-		set_variable = { name = un_dkt_cause value = 2 days = 180 }
-	}
-	ordered_country = {
-		limit = { un_docket_war_victim = yes }
-		order_by = un_docket_share_order
-		max = 1
-		save_scope_as = un_dkt_victim
-		ordered_scope_state = {
-			limit = { devastation > un_docket_war_devastation }
-			order_by = un_docket_devastation_order
-			max = 1
-			save_scope_as = un_dkt_place
-		}
-	}
-	un_docket_log = { TYPE = 2 }
 	un_docket_raise_appeal = yes
 }
 
@@ -711,60 +764,6 @@ un_docket_send_offer = {
 	set_variable = { name = un_dkt_offered value = 1 days = 60 }
 	change_global_variable = { name = un_dkt_offers add = 1 }
 	trigger_event = { id = $EVENT$ days = 1 }
-}
-
-# A state collapsing (item 4): the peacekeeping powers are asked to deploy.
-# Scope: any, with the temporary scope un_dkt_found_collapse
-un_docket_take_up_collapse = {
-	scope:un_dkt_found_collapse = {
-		save_scope_as = peacekeeping_target
-		save_scope_as = un_dkt_subject
-		set_variable = { name = un_dkt_collapse_raised value = 1 days = 1825 }
-	}
-	un_docket_log = { TYPE = 4 }
-	ordered_country = {
-		limit = {
-			un_docket_peacekeeping_power = yes
-			NOT = { this = scope:peacekeeping_target }
-			NOT = { has_war_with = scope:peacekeeping_target }
-		}
-		order_by = un_docket_peacekeeper_order
-		max = 3
-		check_range_bounds = no # often fewer than three powers qualify
-		trigger_event = { id = un_events.4 days = 1 }
-	}
-}
-
-# A famine (item 5): the donor powers are asked for aid, naming the worst-hit
-# state.
-# Scope: any, with the temporary scope un_dkt_found_famine
-un_docket_take_up_famine = {
-	scope:un_dkt_found_famine = {
-		save_scope_as = crisis_country
-		save_scope_as = un_dkt_subject
-		set_variable = { name = un_dkt_famine_raised value = 1 days = 1825 }
-		ordered_scope_state = {
-			limit = { has_famine = yes }
-			order_by = un_docket_state_pop_order
-			max = 1
-			save_scope_as = crisis_state
-			save_scope_as = un_dkt_place
-		}
-	}
-	un_docket_log = { TYPE = 5 }
-	ordered_country = {
-		limit = {
-			un_docket_aid_power = yes
-			NOT = { this = scope:crisis_country }
-			NOT = { has_war_with = scope:crisis_country }
-		}
-		order_by = un_docket_share_order
-		max = 3
-		# Fewer than three donors is normal; without this the engine logs
-		# "Given max value was bigger than the list" (2026-09-27 log).
-		check_range_bounds = no
-		trigger_event = { id = un_events.7 days = 1 }
-	}
 }
 
 # A trade embargo between members (item 12): the weaker party is offered
@@ -904,60 +903,3 @@ un_docket_take_up_agenda = {
 # ---- Consequences that are not docket items ---------------------------------------------------
 # Fired where the thing happens, not by the scan, and outside the cadence.
 
-# A veto blocked the proposer's resolution: the proposer answers it
-# (un_events.11). Not at Moribund, where a veto costs nothing and is routine.
-# Scope: the vetoing country, with scope:un_resolution saved
-un_docket_veto_consequence = {
-	if = {
-		limit = { NOT = { un_tier_is_moribund = yes } }
-		save_scope_as = veto_power
-		scope:un_resolution ?= {
-			var:un_res_proposer ?= {
-				if = {
-					limit = {
-						NOT = { this = scope:veto_power }
-						je:je_united_nations ?= { has_modifier = un_member_modifier }
-						NOT = { has_modifier = un_veto_crisis_modifier }
-						NOT = { has_modifier = un_veto_abolition_modifier }
-					}
-					trigger_event = { id = un_events.11 days = 7 }
-				}
-			}
-		}
-	}
-}
-
-# A great power left the organisation: the other great-power members answer
-# the walkout (un_events.20).
-# Scope: the country leaving
-un_docket_walkout_consequence = {
-	if = {
-		limit = { country_rank >= rank_value:great_power }
-		save_scope_as = walkout_leader
-		every_country = {
-			limit = {
-				NOT = { this = scope:walkout_leader }
-				country_rank >= rank_value:great_power
-				je:je_united_nations ?= { has_modifier = un_member_modifier }
-				NOT = { has_modifier = un_walkout_condemn_modifier }
-				NOT = { has_modifier = un_walkout_join_modifier }
-			}
-			trigger_event = { id = un_events.20 days = 7 }
-		}
-	}
-}
-
-# A banking contagion (item 14, redesign phase 5): the member in trouble is
-# offered the emergency lending facility (un_events.35). It opens no
-# resolution. The same member is not offered it again for ten years.
-# Scope: any, with the temporary scope un_dkt_found_loan
-un_docket_take_up_loan = {
-	scope:un_dkt_found_loan = {
-		save_scope_as = un_dkt_subject
-		set_variable = { name = un_dkt_loan_raised value = 1 days = 3650 }
-	}
-	un_docket_log = { TYPE = 14 }
-	scope:un_dkt_found_loan = {
-		trigger_event = { id = un_events.35 days = 1 }
-	}
-}

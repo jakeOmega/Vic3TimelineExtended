@@ -1,0 +1,255 @@
+﻿# Private Actors: Directed Privatization's numbers (docs/systems/mod_systems/private_actors.md § Directed
+# Privatization). Every figure is a first guess (the owner's brief of 2026-12-14 leaves the tuning to the builder).
+
+# A discounted sale's share of the full price (a level's construction points × NEconomy PRIVATIZATION_PER_LEVEL_COST,
+# vanilla's privatization price: te_pa_pz_line_new).
+te_pa_pz_disc_share = 0.5
+# Favor (the owner, 2026-12-15): the money the government forgoes against a full sale, measured against what that sum
+# means to the firm, its Funds cap (te_pa_funds_cap: five years of its retained earnings at today's rate). A gift worth
+# the firm's whole Funds cap earns te_pa_pz_fv_per_cap. The vanilla price is the same in pounds all game while firms'
+# earnings grow with the economy, so a level buys less Favor late in the game, and less from a large firm than a small
+# one. No cap on a transfer or a period: Favor's own most (te_pa_favor_max) is the only limit, so splitting a grant
+# into batches earns nothing extra (it replaced a cap of 30 a transfer, which batches of 6 levels got around). Earned
+# Favor, so it restarts the fade's grace (te_pa_fv_why_restarts_earned).
+te_pa_pz_fv_per_cap = 30
+# The share of the full price each tier forgoes.
+te_pa_pz_fv_market_gift = 0
+te_pa_pz_fv_disc_gift = {
+	value = 1
+	subtract = te_pa_pz_disc_share
+}
+te_pa_pz_fv_grant_gift = 1
+# Company scope (the firm). The sum a gift is measured against: its Funds cap, at least 1 (a firm with no accrual,
+# under a law that ends private investment, has none).
+te_pa_pz_fv_base = {
+	value = te_pa_funds_cap
+	min = 1
+}
+
+# Country scope. A construction point's price: the construction good's (te_construction_market_price: its market price,
+# scaled as construction costs are), or under direct construction, which has no market for it, its base price scaled the
+# same way.
+te_pa_pz_point_price = {
+	value = TE_CONSTRUCTION_MARKET_SERVICES_PRICE
+	multiply = te_construction_market_goods_per_point
+	if = {
+		limit = {
+			te_free_market_construction_on = yes
+			exists = market
+		}
+		value = te_construction_market_price
+	}
+}
+
+# Building scope (scope:te_pa_home the government). The government's levels in it, its levels queued, and the levels
+# its country's private investors own (the country's and its investors' less the government's).
+# country_ownership_fraction counts every government's levels, not only ours (a 1978 game of the owner's, 2026-12-15:
+# it read 2 where our government held none, and the transfer's read found no block of ours). So it is held to the
+# levels our government must own: our country's and its investors' (levels_owned_by_country) less every private
+# level, which can't be ours. A low count only offers fewer levels; te_pa_pz_move reads the true count.
+te_pa_pz_g_value = {
+	value = country_ownership_fraction
+	multiply = level
+	round = yes
+	max = te_pa_pz_g_ours_floor
+	min = 0
+}
+te_pa_pz_g_ours_floor = {
+	value = "levels_owned_by_country(scope:te_pa_home)"
+	subtract = {
+		value = private_ownership_fraction
+		multiply = level
+	}
+	round = yes
+	min = 0
+}
+te_pa_pz_queued_value = {
+	value = level_after_queued_constructions
+	subtract = level
+}
+te_pa_pz_dom_private_value = {
+	value = "levels_owned_by_country(scope:te_pa_home)"
+	subtract = te_pa_pz_g_value
+}
+
+# A line's scope (te_pa_pz_effects.txt: var:te_pa_pz_firm, _state, _bt, _lv, _g, _pts, _cost, stored at the list's
+# click). What the firm can spend (its Funds above its reserve, te_pa_st_reserve_value), and the levels each tier moves:
+# all the government's (no more than the firm's block has room for, te_pa_pz_fit) as a grant, and as many as its Funds
+# buy at the full price or at
+# the discount.
+te_pa_pz_room = {
+	value = var:te_pa_pz_firm.te_pa_v_funds
+	subtract = var:te_pa_pz_firm.te_pa_st_reserve_value
+	min = 0
+}
+# No cap a transfer (50 until 2026-12-17, from when the blocks wrote 100 and 200 levels at most; the owner asked for
+# more): the firm's block can write te_pa_pz_f_max, its own count included, and te_pa_pz_fit is that less every domestic
+# private level, the firm's own among them, so te_pa_pz_move takes all the preview shows. A line listed before
+# te_pa_pz_fit was stored has none.
+te_pa_pz_k_grant = {
+	value = var:te_pa_pz_g
+	if = {
+		limit = { has_variable = te_pa_pz_fit }
+		max = var:te_pa_pz_fit
+	}
+	min = 0
+}
+te_pa_pz_k_market = {
+	value = te_pa_pz_room
+	divide = {
+		value = var:te_pa_pz_cost
+		min = 1
+	}
+	floor = yes
+	max = te_pa_pz_k_grant
+}
+te_pa_pz_k_disc = {
+	value = te_pa_pz_room
+	divide = {
+		value = var:te_pa_pz_cost
+		multiply = te_pa_pz_disc_share
+		min = 1
+	}
+	floor = yes
+	max = te_pa_pz_k_grant
+}
+# What each tier costs the firm for all the levels it can take.
+te_pa_pz_pay_market = {
+	value = te_pa_pz_k_market
+	multiply = var:te_pa_pz_cost
+}
+te_pa_pz_pay_disc = {
+	value = te_pa_pz_k_disc
+	multiply = var:te_pa_pz_cost
+	multiply = te_pa_pz_disc_share
+}
+te_pa_pz_pay_grant = 0
+# Company scope (the firm, root the country), a transfer's payment: the sum te_pa_pz_do staged on the country.
+te_pa_pz_pay_value = {
+	value = root.var:te_pa_pz_pay
+}
+
+# Country scope: how much more the treasury holds before the engine drops money over its gold reserve limit
+# (te_pa_pz_pay_in). A treasury in debt has room for the whole debt and the limit.
+te_pa_pz_treasury_room = {
+	value = gold_reserves_limit
+	subtract = gold_reserves
+	min = 0
+}
+
+# Country scope (the player): the privatize pop-up's preview of the lines picked on the terms chosen (var:te_pa_pz_tier,
+# 1 Sell, 2 Discount, 3 Grant), for the levels chosen (var:te_pa_pz_amt, or the most). What the transfers will do, read
+# as te_pa_pz_do will do them: the levels, the price, the Favor, and where the price goes.
+# The terms chosen, 1 (Sell) when none.
+te_pa_pz_tier_now = {
+	value = 1
+	if = {
+		limit = { has_variable = te_pa_pz_tier }
+		value = var:te_pa_pz_tier
+	}
+}
+# The selection (the owner, 2026-12-15: pick several buildings, or All). Lines are picked and dropped one click at a
+# time (te_pa_pz_on on the line); te_pa_pz_plan (te_pa_pz_effects.txt) runs after every change of the lines, the terms
+# or the levels and stores what Confirm will do: each picked line's levels (te_pa_pz_pl_k on the line), filled in the
+# list's order, the Funds spent line by line as the transfer will spend them, and the totals on the country
+# (te_pa_pz_pl_max, the most the terms allow; te_pa_pz_pl_k, _pay, _fv, for the levels chosen). The preview reads them.
+te_pa_pz_pv_max = { value = 0 if = { limit = { has_variable = te_pa_pz_pl_max } value = var:te_pa_pz_pl_max } }
+te_pa_pz_pv_k = { value = 0 if = { limit = { has_variable = te_pa_pz_pl_k } value = var:te_pa_pz_pl_k } }
+te_pa_pz_pv_pay = { value = 0 if = { limit = { has_variable = te_pa_pz_pl_pay } value = var:te_pa_pz_pl_pay } }
+te_pa_pz_pv_fv = { value = 0 if = { limit = { has_variable = te_pa_pz_pl_fv } value = var:te_pa_pz_pl_fv } }
+# The share of the full price the terms chosen charge, and the share they give away.
+te_pa_pz_pv_share = {
+	value = 1
+	if = {
+		limit = { var:te_pa_pz_tier ?= 2 }
+		value = te_pa_pz_disc_share
+	}
+	else_if = {
+		limit = { var:te_pa_pz_tier ?= 3 }
+		value = 0
+	}
+}
+te_pa_pz_pv_gift = {
+	value = te_pa_pz_fv_market_gift
+	if = {
+		limit = { var:te_pa_pz_tier ?= 2 }
+		value = te_pa_pz_fv_disc_gift
+	}
+	else_if = {
+		limit = { var:te_pa_pz_tier ?= 3 }
+		value = te_pa_pz_fv_grant_gift
+	}
+}
+te_pa_pz_pv_to_t = {
+	value = te_pa_pz_pv_pay
+	max = te_pa_pz_treasury_room
+}
+te_pa_pz_pv_to_p = {
+	value = te_pa_pz_pv_pay
+	subtract = te_pa_pz_pv_to_t
+}
+# What the firm can spend: its Funds above a year's upkeep (every line is the same firm's).
+te_pa_pz_pv_room = {
+	value = 0
+	var:te_pa_pz_sel ?= { add = te_pa_pz_room }
+}
+# The plan's want in its first pass: more than any list holds, so the pass finds the most.
+te_pa_pz_pl_big = 10000000
+# Country scope, the plan's second pass: the levels chosen, or the most.
+te_pa_pz_pl_want = {
+	value = te_pa_pz_pv_max
+	if = {
+		limit = { has_variable = te_pa_pz_amt }
+		value = var:te_pa_pz_amt
+		max = te_pa_pz_pv_max
+	}
+	min = 0
+}
+# A picked line's scope in the plan (scope:te_pa_pz_pl_c the country): its levels, the government's (te_pa_pz_k_grant),
+# no more than the levels still wanted, and on a sale no more than the Funds left buy.
+te_pa_pz_pl_line_k = {
+	value = te_pa_pz_k_grant
+	max = scope:te_pa_pz_pl_c.var:te_pa_pz_pl_left
+	if = {
+		limit = { scope:te_pa_pz_pl_c.te_pa_pz_pv_share > 0 }
+		max = {
+			value = scope:te_pa_pz_pl_c.var:te_pa_pz_pl_room
+			divide = {
+				value = var:te_pa_pz_cost
+				multiply = scope:te_pa_pz_pl_c.te_pa_pz_pv_share
+				min = 1
+			}
+			floor = yes
+		}
+	}
+	min = 0
+}
+# The line's price for those levels, and its Favor, as te_pa_pz_do reckons them.
+te_pa_pz_pl_line_pay = {
+	value = var:te_pa_pz_pl_k
+	multiply = var:te_pa_pz_cost
+	multiply = scope:te_pa_pz_pl_c.te_pa_pz_pv_share
+}
+te_pa_pz_pl_line_fv = {
+	value = var:te_pa_pz_pl_k
+	multiply = var:te_pa_pz_cost
+	multiply = scope:te_pa_pz_pl_c.te_pa_pz_pv_gift
+	var:te_pa_pz_firm ?= {
+		divide = te_pa_pz_fv_base
+	}
+	multiply = te_pa_pz_fv_per_cap
+	max = te_pa_favor_max
+	round = yes
+}
+# Country scope. Lines in the list that can be offered and are not picked (the All button reads it: none left, it drops them all).
+te_pa_pz_n_off = {
+	value = 0
+	every_in_list = {
+		variable = te_pa_pz_rows
+		limit = {
+			NOT = { has_variable = te_pa_pz_on }
+			NOT = { has_variable = te_pa_pz_why }
+		}
+		add = 1
+	}
+}

@@ -29,6 +29,12 @@ decol_support_rank_factor_minor = 0.5
 # overlord's refresh finds it running. A new pact starts from nothing, so
 # breaking and re-signing gives nothing back.
 decol_support_ramp_months = 6
+# The subject's liberty desire falls by this much a week while the support
+# counts (decol_support_loyalty_modifier), whatever the overlord's rank and
+# from the first month: vanilla's Support Regime gives its subject the same
+# -0.1 a week (Knowledge Sharing and Investment Rights -0.05), and this pact
+# costs the overlord more than that one does.
+decol_support_liberty_desire_weekly = 0.1
 
 # --- What the overlord pays ---
 # Its own bar a month for each empire it supports, while its own entry runs:
@@ -149,6 +155,13 @@ decol_support_given_count_value = {
 		limit = { has_variable = decol_support_given_count }
 		value = var:decol_support_given_count
 	}
+}
+
+# The multiplier of decol_support_loyalty_modifier (0.01 a week a unit).
+# Scope: any.
+decol_support_liberty_desire_multiplier = {
+	value = decol_support_liberty_desire_weekly
+	multiply = 100
 }
 
 # decol_support_given_term as a positive figure, for the text that says the

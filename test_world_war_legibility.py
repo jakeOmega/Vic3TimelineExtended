@@ -241,7 +241,7 @@ class BrinkConditionsTest(unittest.TestCase):
 
     def test_the_rival_the_list_names_is_one_the_event_could_pick(self):
         pulse = words(braced(self.je, r"on_monthly_pulse = \{"))
-        self.assertIn("ordered_rival_country = { limit = { ww_brink_rival_qualifies = yes } order_by = gdp "
+        self.assertIn("ordered_rival_country = { limit = { ww_brink_rival_qualifies = yes } order_by = gdp max = 1 "
                       "root = { set_variable = { name = ww_brink_rival value = prev } } }", pulse)
         self.assertIn("Var('ww_brink_rival')", self.loc["je_world_war_brink_rival_named"])
 

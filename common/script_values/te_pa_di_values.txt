@@ -1,0 +1,316 @@
+﻿# Private Actors: the Domestic Investigations (the cross-system scoping doc, Covert actions proposal 1; effects in
+# te_pa_di_effects.txt, triggers in te_pa_di_triggers.txt; docs/systems/mod_systems/private_actors.md § The Domestic
+# Investigation). Standing investigations, any number a country, each on one of its own firms, organizations or
+# criminal networks: each adds its figure to that actor's chance of exposure for as long as it runs. A country keeps
+# them in three lists, one a priority (te_pa_di_p1 to te_pa_di_p3), so an actor's priority is the list it sits in and no
+# actor variable is written. Each fills one covert operation slot for each level of its priority, as an operation
+# does (covert_operation_slots_used), so every investigation needs the Covert Warfare entry and a free slot (Jake,
+# 2026-12-13: no free priority 1). Running several could spread the service thin, each one's figure divided by
+# 1 + te_pa_di_spread for each other one, but te_pa_di_spread is 0 for now (Jake, 2026-12-13: keep the plumbing, drop
+# the divisor; the slots are the cap). The figure at each priority is staged on the country
+# (te_pa_di_pw1 to te_pa_di_pw3) by te_pa_di_refresh, its one writer, at the month and on each click, and the actors'
+# exposure values read it there. Its factors: the service's capacity, Tradecraft, the agency's funding and covert
+# operation efficiency (Jake, 2026-12-16: funding and efficiency carry over from covert warfare, the defence axes don't).
+
+# The figure at priority 1 for a middling service, in points of the chance.
+te_pa_di_base = 10
+# Priority's multiplier, as a covert operation's effect (covert_op_mult_p2_pri*: 1, 1.65, 2).
+te_pa_di_pri_mult_2 = 1.65
+te_pa_di_pri_mult_3 = 2
+# The service's capacity: 0.5 + Intelligence Capacity / te_pa_di_ic_div, between 0.5 and 1.5. An 1836 country with
+# little literacy reads about 0.6; a late great power with a large service 1.5.
+te_pa_di_ic_div = 100
+te_pa_di_ic_min = 0.5
+te_pa_di_ic_max = 1.5
+# Tradecraft: each tier (Fledgling to Veteran, covert_tradecraft_tier) adds a tenth.
+te_pa_di_tc_per_tier = 0.1
+# The agency's funding (Jake, 2026-12-16): the level charged (covert_funding_charged_level, so a raise counts for as
+# long as it is paid for and a toggle buys nothing) adds a tenth a level above Operational, x1 at 1 to x1.4 at Deep
+# State; Dormant halves the figure.
+te_pa_di_fund_per_level = 0.1
+te_pa_di_fund_dormant = 0.5
+# Covert operation efficiency (technologies, the surveillance and secrecy laws, the Ministry of Intelligence; Jake,
+# 2026-12-16): half of it counts, so 1 + half the country's country_covert_operation_efficiency_mult, never below
+# te_pa_di_eff_min. About x1.2 by era 9 and x1.9 at the very end.
+te_pa_di_eff_share = 0.5
+te_pa_di_eff_min = 0.5
+# The highest priority.
+te_pa_di_pri_max = 3
+# Spreading the service: each investigation beyond the first would divide every one's figure by a further
+# te_pa_di_spread of 1 (at 0.25: x0.8 with two, x0.5 with five). 0 for now, so the divisor is 1 + 0 x the others and
+# the slots alone limit how many run (Jake, 2026-12-13). Raising it again also needs its words back in the loc: the
+# spread clauses of te_pa_di_page_on_tt, je_iw_te_pa_di_line_tt and te_pa_di_stop_does_tt as PR #2604 first had them
+# (te_pa_di_spread_tt, the Investigate button's warning, shows by itself once this is above 0).
+te_pa_di_spread = 0
+
+# Country scope. How many investigations run at each priority, and in all.
+te_pa_di_n1 = {
+	value = 0
+	if = {
+		limit = { has_variable_list = te_pa_di_p1 }
+		every_in_list = {
+			variable = te_pa_di_p1
+			add = 1
+		}
+	}
+}
+te_pa_di_n2 = {
+	value = 0
+	if = {
+		limit = { has_variable_list = te_pa_di_p2 }
+		every_in_list = {
+			variable = te_pa_di_p2
+			add = 1
+		}
+	}
+}
+te_pa_di_n3 = {
+	value = 0
+	if = {
+		limit = { has_variable_list = te_pa_di_p3 }
+		every_in_list = {
+			variable = te_pa_di_p3
+			add = 1
+		}
+	}
+}
+te_pa_di_n = {
+	value = te_pa_di_n1
+	add = te_pa_di_n2
+	add = te_pa_di_n3
+}
+
+# Country scope. Priority's multipliers by priority, for the hovers.
+te_pa_di_pri_mult_1 = 1
+
+# Country scope. The service's capacity (Intelligence Capacity, which a covert agency's Tradecraft bonus already lifts).
+te_pa_di_ic_factor = {
+	value = intelligence_capacity_total
+	divide = te_pa_di_ic_div
+	add = te_pa_di_ic_min
+	min = te_pa_di_ic_min
+	max = te_pa_di_ic_max
+}
+
+# Country scope. Tradecraft's factor: 1 with no covert agency.
+te_pa_di_tc_factor = {
+	value = covert_tradecraft_tier
+	multiply = te_pa_di_tc_per_tier
+	add = 1
+}
+
+# Country scope. The agency's funding factor: 1 + te_pa_di_fund_per_level a level above 1, te_pa_di_fund_dormant at 0.
+te_pa_di_fund_factor = {
+	value = covert_funding_charged_level
+	subtract = 1
+	multiply = te_pa_di_fund_per_level
+	add = 1
+	if = {
+		limit = { covert_funding_charged_level < 1 }
+		value = te_pa_di_fund_dormant
+	}
+}
+
+# Country scope. Covert operation efficiency's factor: 1 + te_pa_di_eff_share x the modifier, at least te_pa_di_eff_min.
+te_pa_di_eff_factor = {
+	value = modifier:country_covert_operation_efficiency_mult
+	multiply = te_pa_di_eff_share
+	add = 1
+	min = te_pa_di_eff_min
+}
+
+# Country scope. What spreading the service across its investigations leaves each: 1 / (1 + te_pa_di_spread x (n - 1)),
+# 1 with one or none.
+te_pa_di_spread_div = {
+	value = te_pa_di_n
+	subtract = 1
+	min = 0
+	multiply = te_pa_di_spread
+	add = 1
+}
+te_pa_di_spread_factor = {
+	value = 1
+	divide = te_pa_di_spread_div
+}
+
+# Country scope. What the spread would leave each with one more investigation (the Investigate button's warning).
+te_pa_di_spread_next_div = {
+	value = te_pa_di_n
+	multiply = te_pa_di_spread
+	add = 1
+}
+te_pa_di_spread_next_factor = {
+	value = 1
+	divide = te_pa_di_spread_next_div
+}
+
+# Country scope. An investigation's figure before priority: base x capacity x Tradecraft x funding x efficiency x the
+# spread.
+te_pa_di_core_value = {
+	value = te_pa_di_base
+	multiply = te_pa_di_ic_factor
+	multiply = te_pa_di_tc_factor
+	multiply = te_pa_di_fund_factor
+	multiply = te_pa_di_eff_factor
+	multiply = te_pa_di_spread_factor
+}
+
+# Country scope. What an investigation at each priority adds to its actor's chance of exposure, in whole points.
+te_pa_di_power_1_value = {
+	value = te_pa_di_core_value
+	round = yes
+}
+te_pa_di_power_2_value = {
+	value = te_pa_di_core_value
+	multiply = te_pa_di_pri_mult_2
+	round = yes
+}
+te_pa_di_power_3_value = {
+	value = te_pa_di_core_value
+	multiply = te_pa_di_pri_mult_3
+	round = yes
+}
+
+# Country scope. The staged figures, 0 with none running at that priority.
+te_pa_di_v_pw1 = { value = 0 if = { limit = { has_variable = te_pa_di_pw1 } value = var:te_pa_di_pw1 } }
+te_pa_di_v_pw2 = { value = 0 if = { limit = { has_variable = te_pa_di_pw2 } value = var:te_pa_di_pw2 } }
+te_pa_di_v_pw3 = { value = 0 if = { limit = { has_variable = te_pa_di_pw3 } value = var:te_pa_di_pw3 } }
+
+# Country scope. The covert operation slots they fill: one for each level of each one's priority, as an operation
+# (Jake, 2026-12-13: priority 1 is no longer free), and none while the system is off. Read by
+# covert_operation_slots_used.
+te_pa_di_slots_used = {
+	value = 0
+	if = {
+		limit = { te_pa_on = yes }
+		add = te_pa_di_n1
+		add = {
+			value = te_pa_di_n2
+			multiply = 2
+		}
+		add = {
+			value = te_pa_di_n3
+			multiply = 3
+		}
+	}
+}
+
+# An actor's scope (a firm, an organization's movement, a criminal network's container): its investigation's priority,
+# 0 with none.
+te_pa_di_actor_pri = {
+	value = 0
+	if = {
+		limit = { te_pa_di_at = { P = 3 } }
+		value = 3
+	}
+	else_if = {
+		limit = { te_pa_di_at = { P = 2 } }
+		value = 2
+	}
+	else_if = {
+		limit = { te_pa_di_at = { P = 1 } }
+		value = 1
+	}
+}
+
+# A row's scope (its parent the country): its actor's investigation, priority and figure, 0 with none (the page's
+# line, the Covert tab's rows).
+te_pa_di_row_pri = {
+	value = 0
+	if = {
+		limit = { var:te_pa_r_firm ?= { te_pa_di_at = { P = 3 } } }
+		value = 3
+	}
+	else_if = {
+		limit = { var:te_pa_r_firm ?= { te_pa_di_at = { P = 2 } } }
+		value = 2
+	}
+	else_if = {
+		limit = { var:te_pa_r_firm ?= { te_pa_di_at = { P = 1 } } }
+		value = 1
+	}
+}
+te_pa_di_row_power = {
+	value = 0
+	if = {
+		limit = { te_pa_di_row_pri = 3 }
+		parent ?= { add = te_pa_di_v_pw3 }
+	}
+	else_if = {
+		limit = { te_pa_di_row_pri = 2 }
+		parent ?= { add = te_pa_di_v_pw2 }
+	}
+	else_if = {
+		limit = { te_pa_di_row_pri = 1 }
+		parent ?= { add = te_pa_di_v_pw1 }
+	}
+}
+te_pa_di_row_pri_mult = {
+	value = 1
+	if = {
+		limit = { te_pa_di_row_pri = 3 }
+		value = te_pa_di_pri_mult_3
+	}
+	else_if = {
+		limit = { te_pa_di_row_pri = 2 }
+		value = te_pa_di_pri_mult_2
+	}
+}
+
+# Company scope, a firm: the investigation's term in its exposure (te_pa_expose_hook_value). The kind is tested before
+# the lists (the reach analysis's kind rule).
+te_pa_di_firm_term = {
+	value = 0
+	if = {
+		limit = {
+			te_pa_is_ma = no
+			te_pa_is_ca = no
+		}
+		if = {
+			limit = { te_pa_di_at = { P = 3 } }
+			owner = { add = te_pa_di_v_pw3 }
+		}
+		else_if = {
+			limit = { te_pa_di_at = { P = 2 } }
+			owner = { add = te_pa_di_v_pw2 }
+		}
+		else_if = {
+			limit = { te_pa_di_at = { P = 1 } }
+			owner = { add = te_pa_di_v_pw1 }
+		}
+	}
+}
+
+# Political movement scope, an organization: the investigation's term in its exposure (te_pa_org_expose_value).
+te_pa_di_org_term = {
+	value = 0
+	if = {
+		limit = { te_pa_di_at = { P = 3 } }
+		owner = { add = te_pa_di_v_pw3 }
+	}
+	else_if = {
+		limit = { te_pa_di_at = { P = 2 } }
+		owner = { add = te_pa_di_v_pw2 }
+	}
+	else_if = {
+		limit = { te_pa_di_at = { P = 1 } }
+		owner = { add = te_pa_di_v_pw1 }
+	}
+}
+
+# Script container scope, a criminal network: the investigation's term in its Exposure (te_crim_exposure_value).
+te_pa_di_crim_term = {
+	value = 0
+	if = {
+		limit = { te_pa_di_at = { P = 3 } }
+		parent = { add = te_pa_di_v_pw3 }
+	}
+	else_if = {
+		limit = { te_pa_di_at = { P = 2 } }
+		parent = { add = te_pa_di_v_pw2 }
+	}
+	else_if = {
+		limit = { te_pa_di_at = { P = 1 } }
+		parent = { add = te_pa_di_v_pw1 }
+	}
+}

@@ -1,0 +1,43 @@
+﻿# Cultural Friction (docs/systems/mod_systems/cultural_friction.md). The states' readings are taken in Demographics'
+# yearly walk (te_demog_walks, which calls te_fric_walk_init, _pop and _store under every rule); these are the rest.
+
+# Root = a country, yearly, AI countries too: its figures from its states' flows (te_fric_country_yearly).
+on_yearly_pulse_country = {
+	on_actions = {
+		te_fric_country_yearly_on_action
+	}
+}
+
+te_fric_country_yearly_on_action = {
+	effect = {
+		te_fric_country_yearly = yes
+	}
+}
+
+# Root = a state, yearly, a different day per state: its four modifiers from its owner's figures, the one refresh
+# site (te_fric_state_refresh). They read only the owner's stored figures and shares, not the walk's sums, so the
+# order against Demographics' own state pulse doesn't matter.
+on_yearly_pulse_state = {
+	on_actions = {
+		te_fric_state_yearly_on_action
+	}
+}
+
+te_fric_state_yearly_on_action = {
+	effect = {
+		te_fric_state_refresh = yes
+	}
+}
+
+# Root = a state that changed hands: annexation is not immigration, so its readings start again (§ 4.3).
+on_state_owner_change = {
+	on_actions = {
+		te_fric_owner_change_on_action
+	}
+}
+
+te_fric_owner_change_on_action = {
+	effect = {
+		te_fric_on_owner_change = yes
+	}
+}

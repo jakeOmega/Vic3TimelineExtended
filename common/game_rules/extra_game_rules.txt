@@ -234,29 +234,37 @@ universal_aptitude_traits_rule = {
 }
 
 # Free Market Construction (docs/systems/mod_systems/construction.md, "Construction as a
-# Market Good"). Five settings, four of them market games:
+# Market Good"). Five settings, four of them market games; the default is
+# no_retooling (owner, 2026-12-08; it was enabled before). A game keeps the setting
+# it was begun under, so one begun under enabled keeps paying for retooling. A save
+# from before the rule existed: the triggers below treat "no flag" as paying, but
+# the engine read the rule's default for a save begun before another mod rule
+# existed (construction.md, te_batch_investment_rule), which would be no_retooling
+# here; not read for this rule.
 #   enabled         construction is a market good; Construction Sectors sell
 #                   it, the government and investors buy it, Construction
 #                   Sites turn it into points, buildings pay construction as
 #                   maintenance (and a retooling surcharge on it after a
-#                   production-method switch, pm_retooling in
+#                   production-method switch, te_pm_retooling in
 #                   extra_modifiers.txt), and the private share follows the
 #                   two purchases.
 #   no_ai_retooling the market with maintenance and player retooling costs;
-#                   script removes pm_retooling only from AI-owned buildings.
-#   no_retooling    the market with maintenance, without the retooling
-#                   surcharge: script removes pm_retooling as the engine
-#                   applies it (te_pm_retooling_waived).
+#                   script charges te_pm_retooling only on a building whose
+#                   owner is a player.
+#   no_retooling    (default) the market with maintenance, without the
+#                   retooling surcharge: script charges none
+#                   (te_pm_retooling_waived).
 #   no_maintenance  the market without construction maintenance: every
 #                   maintenance group (pmg_maintenance, _light, _heavy, _intensive,
 #                   _mine)
 #                   runs pm_no_maintenance, as in direct games. Retooling has
-#                   no construction to multiply then; script removes the
-#                   modifier anyway, so no building shows a penalty.
+#                   no construction to multiply then; script charges it
+#                   nowhere anyway, so no building shows a penalty.
 #   disabled        vanilla-style construction; the Construction Site is the
 #                   buildable Construction Sector and provides points
 #                   directly, no construction good anywhere, laws set the
-#                   private share.
+#                   private share. Script charges no retooling
+#                   (te_pm_retooling_waived).
 #
 # The production methods of each mode are locked with vanilla's rule flags
 # (as monument_effects does in vanilla 00_game_rules.txt):
@@ -284,7 +292,7 @@ universal_aptitude_traits_rule = {
 # the setting name; the flag named after each setting follows this file's
 # convention).
 free_market_construction_rule = {
-	default = free_market_construction_enabled
+	default = free_market_construction_no_retooling
 
 	free_market_construction_enabled = {
 		flag = free_market_construction_enabled
@@ -334,8 +342,8 @@ free_market_construction_rule = {
 		flag = disable_pm_engineering_and_logistics_no_effect_direct
 	}
 
-	# The enabled setting's methods; the retooling surcharge is removed by
-	# script instead (te_pm_retooling_waived).
+	# The enabled setting's methods; script charges no retooling surcharge
+	# (te_pm_retooling_waived).
 	free_market_construction_no_retooling = {
 		flag = free_market_construction_no_retooling
 
@@ -450,12 +458,20 @@ internal_resettlement_rule = {
 # §7). Disabled makes the building unbuildable and stops the pulses, the
 # dedication ceremony and the Monuments journal entry. Every check is written
 # NOT = { has_game_rule = grand_monuments_disabled } (gm_system_enabled), so a
-# save started before the rule existed stays enabled.
+# save started before the rule existed stays enabled. Historical Only (the
+# owner, 2026-12-08: "can't build more, archeology still happens") runs the
+# system as Enabled but builds no new monument: no construction site, no
+# opportunity (gm_new_monuments_allowed). The 1836 landmarks, archaeology,
+# trophies, rededication and the journal entry run as under Enabled.
 grand_monuments_rule = {
 	default = grand_monuments_enabled
 
 	grand_monuments_enabled = {
 		flag = grand_monuments_enabled
+	}
+
+	grand_monuments_historical = {
+		flag = grand_monuments_historical
 	}
 
 	grand_monuments_disabled = {
@@ -571,7 +587,7 @@ global_commons_rule = {
 	}
 }
 
-# Culture Merges (docs/superpowers/specs/2026-11-07-culture-merges-design.md):
+# Culture Merges (docs/superpowers/archive/specs/2026-11-07-culture-merges-design.md):
 # related cultures (North and South German) merge into one national culture
 # over a few decades, and once it dominates, every remaining pop of the parts
 # switches. Disabled, no merge starts or runs. On by default from 1.4.0
@@ -594,6 +610,24 @@ culture_merges_rule = {
 
 	culture_merges_disabled = {
 		flag = culture_merges_disabled
+	}
+}
+
+# Cross-Family Culture Merges (docs/superpowers/specs/2026-12-14-culture-merges-
+# cross-family-design.md § 6): the tier 4 merges, across language families
+# (Canadian, Belgian, Swiss, South African), opened by Universal Translation.
+# Off pauses them as culture_merges_rule off pauses every merge, and leaves the
+# merges of related cultures running. On by default. Read negatively
+# (te_cm_cross_family_on), so a save begun before the rule existed runs them.
+culture_merges_cross_family_rule = {
+	default = culture_merges_cross_family_enabled
+
+	culture_merges_cross_family_enabled = {
+		flag = culture_merges_cross_family_enabled
+	}
+
+	culture_merges_cross_family_disabled = {
+		flag = culture_merges_cross_family_disabled
 	}
 }
 
@@ -708,5 +742,30 @@ te_private_actors_rule = {
 
 	te_private_actors_enabled = {
 		flag = te_private_actors_enabled
+	}
+}
+
+# Cultural Friction (docs/systems/mod_systems/cultural_friction.md; spec
+# docs/superpowers/specs/2026-12-07-pa-extremism-draws-design.md): a yearly
+# national figure of the backlash among the primary cultures against arrivals,
+# weighted by how distinct the newcomers are, which raises support for the
+# cultural-majority and fascist movements and adds a term to their
+# organizations' militancy. With it, the country's radical or loyal mood and the
+# primary cultures' hard times move the same two movements' support. On by
+# default (the owner, 2026-12-07, decision 12). Read only through te_fric_on
+# (te_fric_triggers.txt), written against the disabled setting, so a game begun
+# before the rule runs it, and the measure starts afresh there with nothing to
+# jump. Switched off mid-game, each state's next yearly pulse takes its four
+# modifiers and readings off and each country's next yearly pulse its figures,
+# and the militancy term reads 0; on again, the measure starts afresh.
+cultural_friction_rule = {
+	default = te_cultural_friction_enabled
+
+	te_cultural_friction_enabled = {
+		flag = te_cultural_friction_enabled
+	}
+
+	te_cultural_friction_disabled = {
+		flag = te_cultural_friction_disabled
 	}
 }

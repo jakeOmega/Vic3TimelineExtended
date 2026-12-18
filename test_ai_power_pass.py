@@ -200,7 +200,7 @@ class Gates(unittest.TestCase):
 
     def test_electric_lights_only(self):
         effects = _code(EFFECTS)
-        self.assertEqual(re.findall(r"production_method = (\w+)", effects), ["pm_electric_streetlights"])
+        self.assertEqual(re.findall(r"\bPM = (\w+)", effects), ["pm_electric_streetlights"])
         unswitched = _norm(_block(_code(TRIGGERS), "te_ai_power_lights_unswitched"))
         self.assertIn("pm_no_street_lighting", unswitched)
         self.assertIn("pm_gas_streetlights", unswitched)
@@ -251,7 +251,7 @@ class Reach(unittest.TestCase):
                         effect.index("limit = { te_ai_power_light_site = yes }"))
         self.assertLess(effect.index("change_variable = { name = te_ai_power_ruse add = "
                                      "scope:te_ai_power_sw.te_ai_power_light_need }"),
-                        effect.index("activate_production_method"))
+                        effect.index("te_activate_production_method"))
         # Each switch is read again inside the loop, after the ones before it added their need.
         self.assertIn("every_scope_state = { limit = { te_ai_power_light_site = yes } if = { limit = { "
                       "te_ai_power_light_site = yes }", effect)
@@ -287,14 +287,14 @@ class Hooks(unittest.TestCase):
                       code)
 
     def test_queue_is_government_construction_of_the_plant(self):
-        batch = _norm(_block(_code(EFFECTS), "te_ai_power_queue_batch"))
+        batch = _norm(_block(_code(EFFECTS), "te_ai_power_pass_effect"))
         self.assertIn("start_building_construction = building_power_plant", batch)
         self.assertNotIn("create_building", _code(EFFECTS))
 
     def test_one_state_a_month_plants_first(self):
         effect = _norm(_block(_code(EFFECTS), "te_ai_power_pass_effect"))
         self.assertIn("ordered_scope_state = { limit = { te_ai_power_pass_site = yes } order_by = te_ai_power_site_rank "
-                      "min = 0 max = 1 check_range_bounds = no te_ai_power_queue_batch = yes }", effect)
+                      "min = 0 max = 1 check_range_bounds = no set_variable = { name = te_ai_power_want value = te_ai_power_levels_wanted }", effect)
         rank = _norm(_block(_code(VALUES), "te_ai_power_site_rank"))
         self.assertTrue(rank.startswith("value = te_ai_power_plants_all max = 200 multiply = 10000"))
         # The output per level is stored before any state reads it.
@@ -340,7 +340,7 @@ class SelfChecks(unittest.TestCase):
                 self.assertIn("nine-tenths or more", text)
 
     def test_build_check_reads_a_closed_cohort(self):
-        batch = _norm(_block(_code(EFFECTS), "te_ai_power_queue_batch"))
+        batch = _norm(_block(_code(EFFECTS), "te_ai_power_pass_effect"))
         self.assertIn("if = { limit = { te_ai_power_cohort_g < TE_AI_POWER_COHORT } set_variable = te_ai_power_in_cohort",
                       batch)
         check = _norm(_block(_code(ON_ACTIONS), "te_ai_power_pass_selfcheck"))

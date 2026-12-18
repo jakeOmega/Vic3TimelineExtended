@@ -23,6 +23,7 @@ import re
 import unittest
 
 from test_private_actors_suit import Engine, Scope, block, gui_type, no_comments, text
+from gui_test_helpers import pa_gui
 
 CORE_VALUES = "common/script_values/te_pa_core_values.txt"
 CORE_EFFECTS = "common/scripted_effects/te_pa_core_effects.txt"
@@ -48,6 +49,19 @@ def loc(rel: str) -> dict:
     return out
 
 
+def _self_check(key, arg) -> bool:
+    """An if whose limit reads the funds_retained self-check's marks (te_pa_sc_*): its arm and its read."""
+    if key != "if" or not isinstance(arg, list):
+        return False
+    limit = next((a for k, _o, a in arg if k == "limit"), [])
+
+    def names(node):
+        for k, _o, a in node if isinstance(node, list) else []:
+            yield a if isinstance(a, str) else ""
+            yield from names(a)
+    return any(v.startswith("te_pa_sc_") for v in names(limit))
+
+
 class PoolEngine(Engine):
     """The suit's evaluator, with the investment pool's add and the quarter's side effects a retain needs."""
 
@@ -55,7 +69,8 @@ class PoolEngine(Engine):
         # In order, a run of ordinary statements at a time, so an if/else_if chain stays whole.
         rest = []
         for key, op, arg in pairs:
-            if key == "add_investment_pool" or key.startswith("te_pa_debug_") or key == "te_pa_income":
+            if (key == "add_investment_pool" or key.startswith("te_pa_debug_") or key == "te_pa_income"
+                    or _self_check(key, arg)):
                 if rest:
                     super().run(rest, s)
                     rest = []
@@ -126,7 +141,31 @@ class ValuesTest(unittest.TestCase):
             firm = Scope("company", owner=country)
             self.assertAlmostEqual(e.ev("te_pa_pool_income_year", firm), max(weekly, 0.0) * WEEKS)
             self.assertAlmostEqual(e.ev("te_pa_home_pool_income_year", country), max(weekly, 0.0) * WEEKS)
-        self.assertIn("multiply = te_pa_pool_income_year", block(CORE_VALUES, "te_pa_funds_year_firm"))
+        self.assertIn("value = te_pa_pool_income_year", block(CORE_VALUES, "te_pa_funds_year_firm"))
+
+    def test_a_small_firms_funds_rate_keeps_its_digits(self):
+        """The Funds rate is the pool's yearly income over the country's levels times the firm's levels, not the
+        firm's share of the levels times the income: the engine stores units of 1e-5, so a share under 0.00001 was
+        stored as 0 and a small firm's Funds never grew. A firm's levels past the country's count as the country's
+        (the old share's ceiling of 1)."""
+        e = Engine(te_pa_funds_prosperity_factor=1.0, te_pa_cartel_funds_factor=1.0, te_pa_banking_slump=0,
+                   te_pa_private_ownership_ended=0)
+        weekly, home = 4.0e8, 200000.0
+        for levels, want_levels in ((1, 1), (3, 3), (4000, 4000), (200000, 200000), (500000, 200000)):
+            with self.subTest(levels=levels):
+                country = Scope("country")
+                country.values["investment_pool_gross_income"] = weekly
+                country.values["building_levels"] = home
+                firm = Scope("company", owner=country, te_pa_levels=levels)
+                self.assertAlmostEqual(e.ev("te_pa_funds_year_firm", firm), weekly * WEEKS * want_levels / home * 0.1,
+                                       places=3)
+        # in the engine's units the old order is 0 for the smallest firms and the new one is not
+        unit = 100000
+        share = int(1 / home * unit)                        # 0.00000 for a firm of one level
+        self.assertEqual(share, 0)
+        year = block(CORE_VALUES, "te_pa_funds_year_firm")
+        self.assertLess(year.index("divide = te_pa_home_levels_floor"), year.index("multiply = te_pa_funds_levels_value"))
+        self.assertNotIn("te_pa_funds_level_share", year)
 
 
 class QuarterTest(unittest.TestCase):
@@ -183,7 +222,7 @@ class QuarterTest(unittest.TestCase):
 
     def test_the_walk_starts_the_sums_at_0(self):
         body = no_comments(block(CORE_EFFECTS, "te_pa_quarter"))
-        walk = body.index("every_company")
+        walk = body.index("te_pa_accrue = yes")
         for var in ("te_pa_kb_q", "te_pa_kb_rent_q"):
             self.assertLess(body.index(f"set_variable = {{ name = {var} value = 0 }}"), walk, var)
 
@@ -212,7 +251,7 @@ class TextTest(unittest.TestCase):
     """Each hover names what it says, binds where the GUI shows it, and says nothing as the player on a public tab."""
 
     def test_the_hovers_are_bound(self):
-        widgets = text("gui/te_pa_widgets.gui")
+        widgets = pa_gui()
         self.assertIn('tooltip = "te_pa_row_funds_tt"', gui_type("te_pa_page_currencies"))
         self.assertIn('tooltip = "te_pa_ov_kb_tt"', gui_type("te_pa_overview_panel"))
         self.assertIn("text = \"[Country.GetCustom('te_pa_ov_kb_line')]\"", gui_type("te_pa_overview_panel"))

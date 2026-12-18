@@ -1,0 +1,474 @@
+{
+ "company_airbus": {
+  "en": "Airbus",
+  "zh": "空中客车"
+ },
+ "company_ajinomoto": {
+  "en": "Ajinomoto",
+  "zh": "味之素"
+ },
+ "company_alibaba": {
+  "en": "Alibaba",
+  "zh": "阿里巴巴"
+ },
+ "company_amazon": {
+  "en": "Amazon",
+  "zh": "亚马逊"
+ },
+ "company_apple": {
+  "en": "Apple",
+  "zh": "苹果"
+ },
+ "company_asml": {
+  "en": "ASML",
+  "zh": "ASML"
+ },
+ "company_axiom_space": {
+  "en": "Axiom Space",
+  "zh": "Axiom Space"
+ },
+ "company_bae_systems": {
+  "en": "BAE Systems",
+  "zh": "BAE系统公司"
+ },
+ "company_basic_advanced_materials": {
+  "en": "Advanced Materials",
+  "zh": "先进材料"
+ },
+ "company_basic_advanced_materials_dynamic_name_tag_plural": {
+  "en": "Advanced Materials",
+  "zh": "先进材料"
+ },
+ "company_basic_advanced_materials_dynamic_name_tag_singular": {
+  "en": "Advanced Materials",
+  "zh": "先进材料"
+ },
+ "company_basic_aerospace": {
+  "en": "Aerospace",
+  "zh": "航空航天"
+ },
+ "company_basic_aerospace_dynamic_name_tag_plural": {
+  "en": "Aerospace",
+  "zh": "航空航天"
+ },
+ "company_basic_aerospace_dynamic_name_tag_singular": {
+  "en": "Aerospace",
+  "zh": "航空航天"
+ },
+ "company_basic_autarky": {
+  "en": "Synthetic Fuels & Rubber",
+  "zh": "合成燃料与橡胶"
+ },
+ "company_basic_autarky_dynamic_name_tag_plural": {
+  "en": "Synthetic Fuels & Rubber",
+  "zh": "合成燃料与橡胶"
+ },
+ "company_basic_autarky_dynamic_name_tag_singular": {
+  "en": "Synthetic Fuel & Rubber",
+  "zh": "合成燃料与橡胶"
+ },
+ "company_basic_biotechnology": {
+  "en": "Biotechnology",
+  "zh": "生物技术"
+ },
+ "company_basic_biotechnology_dynamic_name_tag_plural": {
+  "en": "Biotechnology",
+  "zh": "生物技术"
+ },
+ "company_basic_biotechnology_dynamic_name_tag_singular": {
+  "en": "Biotechnology",
+  "zh": "生物技术"
+ },
+ "company_basic_electronics": {
+  "en": "Electronics",
+  "zh": "电子"
+ },
+ "company_basic_electronics_dynamic_name_tag_plural": {
+  "en": "Electronics",
+  "zh": "电子"
+ },
+ "company_basic_electronics_dynamic_name_tag_singular": {
+  "en": "Electronics",
+  "zh": "电子"
+ },
+ "company_basic_entertainment": {
+  "en": "Entertainment",
+  "zh": "娱乐"
+ },
+ "company_basic_entertainment_dynamic_name_tag_plural": {
+  "en": "Entertainment",
+  "zh": "娱乐"
+ },
+ "company_basic_entertainment_dynamic_name_tag_singular": {
+  "en": "Entertainment",
+  "zh": "娱乐"
+ },
+ "company_basic_power": {
+  "en": "Power",
+  "zh": "电力"
+ },
+ "company_basic_power_dynamic_name_tag_plural": {
+  "en": "Power",
+  "zh": "电力"
+ },
+ "company_basic_power_dynamic_name_tag_singular": {
+  "en": "Power",
+  "zh": "电力"
+ },
+ "company_basic_software": {
+  "en": "Software",
+  "zh": "软件"
+ },
+ "company_basic_software_dynamic_name_tag_plural": {
+  "en": "Software",
+  "zh": "软件"
+ },
+ "company_basic_software_dynamic_name_tag_singular": {
+  "en": "Software",
+  "zh": "软件"
+ },
+ "company_basic_synthetics": {
+  "en": "Synthetic Dyes & Fibers",
+  "zh": "合成染料与纤维"
+ },
+ "company_basic_synthetics_dynamic_name_tag_plural": {
+  "en": "Synthetic Dyes & Fibers",
+  "zh": "合成染料与纤维"
+ },
+ "company_basic_synthetics_dynamic_name_tag_singular": {
+  "en": "Synthetic Dye & Fiber",
+  "zh": "合成染料与纤维"
+ },
+ "company_bayer": {
+  "en": "Bayer",
+  "zh": "拜耳"
+ },
+ "company_bgi": {
+  "en": "BGI Group",
+  "zh": "华大集团"
+ },
+ "company_bhp_group": {
+  "en": "BHP Group",
+  "zh": "必和必拓集团"
+ },
+ "company_biocon": {
+  "en": "Biocon",
+  "zh": "百康"
+ },
+ "company_biontech": {
+  "en": "BioNTech",
+  "zh": "BioNTech"
+ },
+ "company_blackberry": {
+  "en": "BlackBerry",
+  "zh": "黑莓"
+ },
+ "company_boeing": {
+  "en": "Boeing",
+  "zh": "波音"
+ },
+ "company_boston_dynamics": {
+  "en": "Boston Dynamics",
+  "zh": "波士顿动力"
+ },
+ "company_bp": {
+  "en": "BP",
+  "zh": "BP"
+ },
+ "company_bytedance": {
+  "en": "ByteDance",
+  "zh": "字节跳动"
+ },
+ "company_catl": {
+  "en": "CATL",
+  "zh": "宁德时代"
+ },
+ "company_cochlear": {
+  "en": "Cochlear",
+  "zh": "科利耳"
+ },
+ "company_dassault_aviation": {
+  "en": "Dassault Aviation",
+  "zh": "达索航空"
+ },
+ "company_disney": {
+  "en": "The Walt Disney Company",
+  "zh": "华特迪士尼公司"
+ },
+ "company_dupont": {
+  "en": "DuPont",
+  "zh": "杜邦"
+ },
+ "company_eni": {
+  "en": "ENI",
+  "zh": "ENI"
+ },
+ "company_fanuc": {
+  "en": "FANUC",
+  "zh": "发那科"
+ },
+ "company_ferrari": {
+  "en": "Ferrari",
+  "zh": "法拉利"
+ },
+ "company_gazprom": {
+  "en": "Gazprom",
+  "zh": "俄罗斯天然气工业股份公司"
+ },
+ "company_genentech": {
+  "en": "Genentech",
+  "zh": "基因泰克"
+ },
+ "company_gm_name_carrier": {
+  "en": "Unnamed Monument",
+  "zh": "未命名的奇观"
+ },
+ "company_google": {
+  "en": "Google",
+  "zh": "谷歌"
+ },
+ "company_hanka_precision": {
+  "en": "Hanka Precision Instruments",
+  "zh": "汉卡精密仪器"
+ },
+ "company_hp": {
+  "en": "Hewlett-Packard",
+  "zh": "惠普"
+ },
+ "company_huawei": {
+  "en": "Huawei",
+  "zh": "华为"
+ },
+ "company_hyundai": {
+  "en": "Hyundai",
+  "zh": "现代"
+ },
+ "company_ig_farben": {
+  "en": "IG Farben",
+  "zh": "法本公司"
+ },
+ "company_ikea": {
+  "en": "IKEA",
+  "zh": "宜家"
+ },
+ "company_infosys": {
+  "en": "Infosys",
+  "zh": "印孚瑟斯"
+ },
+ "company_infrastructure": {
+  "en": "Infrastructure",
+  "zh": "基础设施"
+ },
+ "company_infrastructure_dynamic_name_tag_plural": {
+  "en": "Infrastructure",
+  "zh": "基础设施"
+ },
+ "company_infrastructure_dynamic_name_tag_singular": {
+  "en": "Infrastructure",
+  "zh": "基础设施"
+ },
+ "company_ingen": {
+  "en": "InGen",
+  "zh": "InGen"
+ },
+ "company_intel": {
+  "en": "Intel",
+  "zh": "英特尔"
+ },
+ "company_jardine_matheson": {
+  "en": "Jardine Matheson",
+  "zh": "怡和洋行"
+ },
+ "company_jsr": {
+  "en": "Japan Synthetic Rubber",
+  "zh": "日本合成橡胶"
+ },
+ "company_jsw_steel": {
+  "en": "JSW Steel",
+  "zh": "JSW钢铁"
+ },
+ "company_lockheed_martin": {
+  "en": "Lockheed Martin",
+  "zh": "洛克希德·马丁"
+ },
+ "company_megastructure_consortium": {
+  "en": "Megastructure",
+  "zh": "巨型结构"
+ },
+ "company_megastructure_consortium_dynamic_name_tag_plural": {
+  "en": "Megastructure",
+  "zh": "巨型结构"
+ },
+ "company_megastructure_consortium_dynamic_name_tag_singular": {
+  "en": "Megastructure",
+  "zh": "巨型结构"
+ },
+ "company_michelin": {
+  "en": "Michelin",
+  "zh": "米其林"
+ },
+ "company_microsoft": {
+  "en": "Microsoft",
+  "zh": "微软"
+ },
+ "company_monsanto": {
+  "en": "Monsanto",
+  "zh": "孟山都"
+ },
+ "company_netflix": {
+  "en": "Netflix",
+  "zh": "奈飞"
+ },
+ "company_neurovault": {
+  "en": "Neurovault Systems",
+  "zh": "Neurovault系统"
+ },
+ "company_nintendo": {
+  "en": "Nintendo",
+  "zh": "任天堂"
+ },
+ "company_novo_nordisk": {
+  "en": "Novo Nordisk",
+  "zh": "诺和诺德"
+ },
+ "company_nvidia": {
+  "en": "Nvidia",
+  "zh": "英伟达"
+ },
+ "company_openai": {
+  "en": "OpenAI",
+  "zh": "OpenAI"
+ },
+ "company_oracle": {
+  "en": "Oracle",
+  "zh": "甲骨文"
+ },
+ "company_petrobras": {
+  "en": "Petrobras",
+  "zh": "巴西国家石油公司"
+ },
+ "company_pfizer": {
+  "en": "Pfizer",
+  "zh": "辉瑞"
+ },
+ "company_pirelli": {
+  "en": "Pirelli",
+  "zh": "倍耐力"
+ },
+ "company_rejoovenesense": {
+  "en": "RejoovenEsense",
+  "zh": "RejoovenEsense"
+ },
+ "company_rekal": {
+  "en": "Rekal Incorporated",
+  "zh": "雷卡尔公司"
+ },
+ "company_reliance": {
+  "en": "Reliance Industries",
+  "zh": "信实工业"
+ },
+ "company_renault": {
+  "en": "Renault",
+  "zh": "雷诺"
+ },
+ "company_roche": {
+  "en": "Roche",
+  "zh": "罗氏"
+ },
+ "company_rolls_royce": {
+  "en": "Rolls-Royce",
+  "zh": "劳斯莱斯"
+ },
+ "company_rosatom": {
+  "en": "Rosatom",
+  "zh": "俄罗斯国家原子能公司"
+ },
+ "company_roscosmos": {
+  "en": "Roscosmos",
+  "zh": "俄罗斯航天局"
+ },
+ "company_rosen_association": {
+  "en": "Rosen Association",
+  "zh": "罗森协会"
+ },
+ "company_samsung": {
+  "en": "Samsung",
+  "zh": "三星"
+ },
+ "company_sap": {
+  "en": "SAP",
+  "zh": "SAP"
+ },
+ "company_saudi_aramco": {
+  "en": "Saudi Aramco",
+  "zh": "沙特阿美"
+ },
+ "company_shell": {
+  "en": "Royal Dutch Shell",
+  "zh": "荷兰皇家壳牌"
+ },
+ "company_shopify": {
+  "en": "Shopify",
+  "zh": "Shopify"
+ },
+ "company_sibur": {
+  "en": "Sibur",
+  "zh": "西布尔"
+ },
+ "company_softbank": {
+  "en": "SoftBank",
+  "zh": "软银"
+ },
+ "company_sony": {
+  "en": "Sony",
+  "zh": "索尼"
+ },
+ "company_spacex": {
+  "en": "SpaceX",
+  "zh": "SpaceX"
+ },
+ "company_tencent": {
+  "en": "Tencent",
+  "zh": "腾讯"
+ },
+ "company_tessier_ashpool": {
+  "en": "Tessier-Ashpool S.A.",
+  "zh": "泰西尔-阿什普尔公司"
+ },
+ "company_thyssen": {
+  "en": "Thyssen",
+  "zh": "蒂森"
+ },
+ "company_toyota": {
+  "en": "Toyota",
+  "zh": "丰田"
+ },
+ "company_tsmc": {
+  "en": "TSMC",
+  "zh": "台积电"
+ },
+ "company_tycho_manufacturing": {
+  "en": "Tycho Manufacturing & Engineering",
+  "zh": "第谷制造与工程公司"
+ },
+ "company_universal": {
+  "en": "Universal Pictures",
+  "zh": "环球影业"
+ },
+ "company_vale": {
+  "en": "Vale",
+  "zh": "淡水河谷"
+ },
+ "company_verizon": {
+  "en": "Verizon",
+  "zh": "威瑞森"
+ },
+ "company_volkswagen": {
+  "en": "Volkswagen",
+  "zh": "大众"
+ },
+ "company_yoyodyne_propulsion": {
+  "en": "Yoyodyne Propulsion Systems",
+  "zh": "悠悠戴因推进系统公司"
+ }
+}

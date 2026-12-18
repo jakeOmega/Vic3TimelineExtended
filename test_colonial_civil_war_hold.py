@@ -70,7 +70,7 @@ BUTTONS = _read("common", "scripted_buttons", "colonial_empire_buttons.txt")
 EVENTS = _read("events", "decolonization_events.txt")
 HOLD = "colonial_ai_holds_colonies_in_civil_war = yes"
 RELEASES = ("form_decolonized_country = yes", "make_independent = yes", "decol_record_chosen_release = yes",
-            "decol_iw_release_all_territories = yes", "decol_chosen_release_rewards = {", "decol_iw_fight = yes",
+            "set_variable = decolonization_marker", "decol_chosen_release_rewards = {", "decol_iw_fight = yes",
             "decol_iw_choice_concede = yes", "decol_iw_choice_negotiate = yes", "decol_iw_choice_fight = yes")
 # Release options the hold does not read: the buttons' confirmations (the
 # button's weight already did), the player's widget, and the declaration of

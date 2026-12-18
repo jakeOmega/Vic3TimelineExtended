@@ -1521,7 +1521,7 @@ ship_mod_swarm_coordination_vessel_guns_high = {
 		ship_crew_damage_add = 160
 		ship_critical_hit_chance_add = 0.2
 		ship_vulnerability_add = 1
-		ship_screening_add = 56
+		ship_screening_add = 42
 	}
 	construction_goods = {
 		goods_input_ammunition_add = 815
@@ -2382,6 +2382,7 @@ ship_mod_antimatter_battleship_guns_light = {
 		ship_vulnerability_add = 6
 	}
 	construction_goods = {
+		goods_input_antimatter_add = 10
 		goods_input_ammunition_add = 5090
 		goods_input_electronic_components_add = 2540
 	}
@@ -2398,6 +2399,7 @@ ship_mod_antimatter_battleship_guns_medium = {
 		ship_vulnerability_add = 14
 	}
 	construction_goods = {
+		goods_input_antimatter_add = 20
 		goods_input_ammunition_add = 7150
 		goods_input_electronic_components_add = 3300
 	}
@@ -2415,6 +2417,7 @@ ship_mod_antimatter_battleship_guns_high = {
 		ship_battle_against_ship_type_super_dreadnought_hull_damage_mult = 0.1
 	}
 	construction_goods = {
+		goods_input_antimatter_add = 30
 		goods_input_ammunition_add = 9530
 		goods_input_electronic_components_add = 4550
 	}
@@ -2429,6 +2432,7 @@ ship_mod_antimatter_battleship_propulsion_light = {
 		ship_movement_speed_add = 10
 	}
 	construction_goods = {
+		goods_input_antimatter_add = 10
 		goods_input_engines_add = 4990
 		goods_input_oil_add = 2180
 	}
@@ -2442,6 +2446,7 @@ ship_mod_antimatter_battleship_propulsion_medium = {
 		ship_movement_speed_add = 12.5
 	}
 	construction_goods = {
+		goods_input_antimatter_add = 20
 		goods_input_engines_add = 6010
 		goods_input_oil_add = 2770
 	}
@@ -2456,6 +2461,7 @@ ship_mod_antimatter_battleship_propulsion_high = {
 		ship_visibility_add = -5
 	}
 	construction_goods = {
+		goods_input_antimatter_add = 30
 		goods_input_engines_add = 8270
 		goods_input_oil_add = 4140
 	}

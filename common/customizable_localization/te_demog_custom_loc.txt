@@ -11,6 +11,11 @@
 # while te_demog_cohorts_run holds (Full, Display only), a tag and a note
 # otherwise. test_demographics_modifiers.py holds every type to both.
 #
+# The tag greys the whole name, not just itself (owner, 2026-12-16): each name also
+# starts with te_demog_census_off_open, which opens #grey under the same trigger, and
+# the tag closes it. A modifier line's value keeps the engine's colour (the type's
+# color field), which loc can't reach.
+#
 # A modifier name renders with no scope of its own, so the entries are country
 # entries reached through GetPlayer, as vanilla's concept text reaches
 # enactment_phase_0. A name also renders where there is no player: a loading-
@@ -39,6 +44,20 @@ te_demog_census_off_name = {
 	}
 }
 
+te_demog_census_off_open = {
+	type = country
+	random_valid = no
+
+	text = {
+		trigger = { te_demog_cohorts_run = yes }
+		localization_key = te_demog_census_off_none
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_demog_census_off_open
+	}
+}
+
 te_demog_census_off_desc = {
 	type = country
 	random_valid = no
@@ -63,7 +82,8 @@ te_demog_census_off_desc = {
 # Full the census's first step in a state clears them: it reads the women's-work
 # family as women's participation (te_demog_women_rate_law), and the replaced
 # family does nothing, since the census carries it through its ages and who works.
-# So under Full the replaced family's name ends in a tag saying so, and the
+# So under Full the replaced family's whole name turns grey and ends in a note saying
+# so (owner, 2026-12-16: the whole line greys, not just the note), and the
 # women's-work family's whole name and description change to what the census reads
 # it as, "Women's Work": the reading in force comes first (owner, 2026-10-25; it read
 # "Women's Work (Workforce Ratio)" until the women's-rights laws' Women's Work Outside
@@ -77,11 +97,11 @@ te_demog_wf_replaced_name = {
 
 	text = {
 		trigger = { te_demog_effects_run = yes }
-		localization_key = te_demog_wf_replaced_tag
+		localization_key = te_demog_wf_replaced_full
 	}
 	text = {
 		trigger = { always = yes }
-		localization_key = te_demog_census_off_none
+		localization_key = te_demog_wf_plain
 	}
 }
 

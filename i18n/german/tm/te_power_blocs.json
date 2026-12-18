@@ -156,8 +156,8 @@
   "de": "Forschung der Mitglieder geht an den Anführer"
  },
  "power_bloc_research_pool_bool_desc": {
-  "en": "Members other than the [concept_power_bloc_leader] research nothing themselves. Each sends the leader 75% of its weekly [concept_innovation], counted before its multipliers and after what its own programs spend, and the leader's innovation cap rises by a tenth of what they send. Every member is given each [concept_technology] another member knows, once a month and whenever one acquires a new one.",
-  "de": "Mitglieder außer dem [concept_power_bloc_leader] erforschen selbst nichts. Jedes schickt dem Anführer 75% seiner wöchentlichen [concept_innovation], gezählt vor seinen Multiplikatoren und nach dem, was seine eigenen Programme ausgeben, und die Innovationsobergrenze des Anführers steigt um ein Zehntel dessen, was sie schicken. Jedes Mitglied erhält jede [concept_technology], die ein anderes Mitglied kennt, einmal im Monat und immer dann, wenn eines eine neue erwirbt."
+  "en": "Members other than the [concept_power_bloc_leader] research nothing themselves. Each member sends the leader 75% of its weekly [concept_innovation], counted before its multipliers and after what its own programs spend. The leader's innovation cap rises by 10% of what the members send. Every member is given each [concept_technology] another member knows, once a month and whenever one acquires a new one.",
+  "de": "Mitglieder außer dem [concept_power_bloc_leader] erforschen selbst nichts. Jedes Mitglied schickt dem Anführer 75% seiner wöchentlichen [concept_innovation], gezählt vor seinen Multiplikatoren und nach dem, was seine eigenen Programme ausgeben. Die Innovationsobergrenze des Anführers steigt um 10% dessen, was die Mitglieder schicken. Jedes Mitglied erhält jede [concept_technology], die ein anderes Mitglied kennt, einmal im Monat und immer dann, wenn eines eine neue erwirbt."
  },
  "power_bloc_reserve_currency_bool": {
   "en": "[concept_banking_common_currency] Is a Reserve Currency",

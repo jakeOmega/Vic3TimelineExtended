@@ -1,7 +1,7 @@
 # The extended timeline
 
 The base game ends in 1936 after five eras of technology. This mod moves the end
-date to 2136 and adds eight more eras, numbered 6 to 13, with 191 new
+date to 2136 and adds eight more eras, numbered 6 to 13, with 192 new
 technologies. The base game has 179, so the technology tree roughly doubles. The
 new eras bring twelve new goods, dozens of new buildings and production methods,
 a flagship building for every company, 37 wonders and seven megaprojects. None
@@ -231,7 +231,7 @@ view. Each system also needs its game rule, and some have further conditions.
 | Civil Rights Movement | 7 | The civil rights journal entry | [Social movements](07-social-movements.md) |
 | Automated Surveillance or Cybersecurity | 9 | The digital rights journal entry | [Social movements](07-social-movements.md) |
 | Mental Health Awareness | 10 | The mental health journal entry | [Social movements](07-social-movements.md) |
-| Brain-Computer Interfaces or Human Augmentation | 11 | The human augmentation journal entry | [Social movements](07-social-movements.md) |
+| Brain-Computer Interfaces | 11 | The human augmentation journal entry | [Social movements](07-social-movements.md) |
 | Post-Work Society | 12 | The post-scarcity journal entry | [Social movements](07-social-movements.md) |
 | Morphological Freedom | 12 | The morphological freedom journal entry and the Bodily Autonomy laws | [Social movements](07-social-movements.md#the-morphological-freedom-debate) |
 
@@ -241,7 +241,7 @@ movements](07-social-movements.md).
 
 ## New goods
 
-The new industries trade in thirteen goods the base game doesn't have, and the mod
+The new industries trade in fourteen goods the base game doesn't have, and the mod
 renames eleven base-game goods to fit a longer timeline.
 
 ### Goods the mod adds
@@ -254,7 +254,8 @@ renames eleven base-game goods to fit a longer timeline.
 | Software | Luxury | Software Industry | The Convenience need; digital and automation production methods |
 | Digital Access | Luxury, local | Network Infrastructure | The Convenience need and many modern production methods; like Transportation it is only available in the state that produces it |
 | Launch Capacity | Industrial | Aerospace Industry (with rocket production methods), Space Elevator, Antimatter Engine | Space programs, satellites, orbital production methods and megaprojects |
-| Advanced Materials | Industrial | Advanced Material Fabricator, Nanofabrication Center | Late-game production methods and megaproject construction; base price 4,000, the most expensive good in the game |
+| Advanced Materials | Industrial | Advanced Material Fabricator, Nanofabrication Center | Late-game production methods and megaproject construction; base price 4,000 |
+| Antimatter | Industrial | Antimatter Containment Facility; a little from Extraplanetary Bases at Io | Antimatter Engines and Warhead Plants, Antimatter Yards, Antimatter-Catalyzed Fusion, Antimatter Tugs and Upper Stages, the Battlestation's Antimatter Lance, the Antimatter Battleship and Orbital Precision Antimatter Strikes; base price 8,000, the most expensive good in the game |
 | Construction Services | Industrial | Construction Sector | The construction market ([Economy and construction](03-economy.md)) |
 | Tourism | Luxury | Tourism Industry, National Park and others | The pops' Tourism need |
 | Tech-Critical Metals | Industrial | Lithium, Rare Earth Metals, Platinum Group Metals and Nickel and Cobalt Mines, and some from Graphite, Specialty Alloy Metal and Manganese Mines ([New mines and extraction](#new-mines-and-extraction)); also the Deep-Sea Mine and Extraplanetary Mine | Electronics, robotics, modern power plants and other high-tech production methods |
@@ -329,7 +330,7 @@ default), only governments build it, never private investors. Like a fishing wha
 three quarters of its throughput while its state is blockaded. Its ships come
 from the Support Vessels group: Motor Ship Tenders run it on Motor Ships, and
 Magnetic Drive Tenders, from Modern Material Science, run it on fewer Magnetic
-Drive Ships for £1,000 a level less each week at base prices. Switching an
+Drive Ships for £1,000 a level less each week at base prices. Where retooling applies, switching an
 existing mine costs about £260,000 a level in
 [retooling](03-economy.md#construction-maintenance-and-retooling), around 5
 years of that saving, so the switch pays back sooner while Motor Ships are
@@ -369,7 +370,9 @@ Launch to Orbit, whose Tethered Launch needs the Space Elevator technology (era
 third more per level than an Advanced Deep-Sea Mine, and with both upgrades about
 twice as much. Self-Replicating Miners with neither upgrade earn more than a
 Mining Colony with both, and the upgrades add less to them, since they launch
-less. With the Global Commons rule off, the Deep-Sea Mine has no
+less. Antimatter Production adds Antimatter Tugs to Transport in Space: a 60% cut
+in place of Fusion Tugs' 30%, for 2 Antimatter a level, which pays while
+Antimatter costs less than about 9,600. With the Global Commons rule off, the Deep-Sea Mine has no
 licenses and keeps its older, smaller output.
 
 ### Seabed licenses
@@ -719,8 +722,8 @@ specialists per level, and their effects scale with how fully they are staffed.
 |---|---|---|---|
 | Space Elevator | Space Elevator | 20 | Produces a million Launch Capacity per level and adds space race progress. Can only be built in states near the equator: most of tropical Africa, northern South America and Panama, southern India and Ceylon, Southeast Asia, the Pacific islands and a few others. |
 | Orbital Solar Collector | Space-Based Solar Power | 10 | Each level opens three slots for Solar Power Receivers, ordinary buildings you build in any state; each receiver level produces a million electricity. |
-| Orbital Battlestation | Orbital Weapon Platforms | 5 | Raises unit offense, defense, morale recovery and morale damage by 5% per level and improves defense against nuclear strikes. |
-| Antimatter Containment Facility | Antimatter Production | 10 | Each level opens five slots, shared between Antimatter Engines (Launch Capacity, faster army and fleet movement, space race progress) and Antimatter Warhead Plants (nuclear strike success, unit offense). Each level of either uses one slot. |
+| Orbital Battlestation | Orbital Weapon Platforms | 5 | Raises unit offense, defense, morale recovery and morale damage by 5% per level and improves defense against nuclear strikes; 7.5% on the Antimatter Lance, which burns Antimatter. |
+| Antimatter Containment Facility | Antimatter Production | 10 | Produces Antimatter, which its owner sells on the market. Antimatter Engines (Launch Capacity, faster army and fleet movement, space race progress) and Antimatter Warhead Plants (nuclear strike success, unit offense) buy it, and so do the other antimatter methods. Orbital Synthesis Rings (Space Elevator) make half again as much. A Mercury solar station adds 15% throughput. You can privatize its levels to Yoyodyne Propulsion, whose prestige good is Containment-Grade Antimatter; firms never build it themselves. |
 | Mind Upload Nexus | Mind Backups | 5 | Produces software, services, tourism and art, and raises research speed by 5% per level. Under the Demographics rule's Full setting it hosts uploaded minds and produces only as far as they fill it ([Life extension](08-states.md#life-extension)). |
 | Nanofabrication Center | Molecular Assemblers | 10 | Produces Advanced Materials and lowers space race risk. |
 | Consciousness Network | Telepathic Communities | 10 | Adds bureaucracy, innovation, infrastructure, tax capacity and education access. Its Network Mode is Open Network (research, innovation, influence, prestige, standard of living) or Social Control Network (authority, government approval, lower turmoil and radicalism). Social Control Network needs Secret Police or Autocracy (or a variant of either), Single-Party State, Mandatory Augmentation or Intrusive Surveillance System, and those laws rule out Open Network. |
@@ -744,7 +747,9 @@ with. It costs nothing to maintain and needs only a small caretaker staff.
 A monument's **grandeur** starts at what its levels were worth when they were
 built and grows as the monument ages (see [A finished monument and its
 age](#a-finished-monument-and-its-age)). The Grand Monuments game rule can
-switch the system off.
+switch the system off. Its Historical Only setting keeps the system but builds
+nothing new: the monuments standing in 1836 and those dug up are all there
+will be, and no country can raise one or is offered an opportunity.
 
 A monument is impressive for what it cost its time. In 1836 a level adds 5
 grandeur, and in a world ten times as rich it adds a tenth as much: 5 times the
@@ -821,7 +826,7 @@ works abroad and digs; the buttons, an open opportunity and Interest Group
 Approval are only on your own.
 
 The state panel of a state with a Grand Monument, yours or another country's,
-shows a Grand Monument card above the tourism card: the monument's status, name
+shows a Grand Monument card on its Local Affairs tab: the monument's status, name
 and dedication, its grandeur with a bar toward its next step, its levels and age
 once finished, and the tourism
 output and local effect it gives that state. Hover a line for its
@@ -832,7 +837,8 @@ under construction has a card of its own under it: the levels built, the
 grandeur they come to, whether levels are still being built, and on your own
 state its Dedicate button. A state with more
 than one monument lists the others in the same card, under these details, and a
-state where trophies stand shows a Trophies on Display card under it.
+state where trophies stand shows a Trophies on Display section beside it on
+the state's Local Affairs tab.
 
 The overview at the top is always shown: four boxes, two to a row, each with
 an icon, a caption, a word that turns red when something waits on you, and a
@@ -859,7 +865,7 @@ These sections follow:
 | Awaiting Dedication | Open | Only while one of your Grand Monuments is a construction site: a row for each site, with its levels built, the grandeur they come to and whether levels are still being built, and a Dedicate button under it. |
 | Archaeological Expeditions | Open | Only while you dig a buried site or one is open to you: the digs under way and the innovation they divert each week, each with its state, its weekly innovation and, abroad, its terms; then the sites you can dig, with the levels each will raise, the terms if you would dig it abroad, and a button for each method you can use. |
 | National Effects | Open | The four monument policy buttons first. Then a row for each national effect in force: Prestige and Prestige (%), Legitimacy, Cultural Pull, Education Access under Public Education, each dedication's own effect, such as Authority or Max Innovation, and each [unique dedication](#unique-dedications)'s. Each row's bar shows how far the step now being filled has come. Hover the row for the full effect, the grandeur behind it and where its next step completes. Below them, Interest Group Approval lists each group with a total; hover a group for the monuments it approves of, those it objects to, the contested ones it resents and its fading record. Fading Legitimacy shows what remains from pulling monuments down (The Old Order Torn Down) and from levels finished in hard times (Palaces amid Hardship). Opportunities Seized lists each boon in force with its months left, and each unique dedication you hold for a monument still to come. |
-| Our Monuments | Open | A row for each finished monument that is not contested: its status as an icon with the word beneath, its name and dedication, and its state and grandeur. An upheld monument's row has Rename and Name It under it, and Clear Name once you have typed a name. A monument shows Unsettled for a moment after a change of government, until the month's check decides whether it still fits. A monument you can carry off as a trophy has Carry It Off, and the least grand of six in one state has Clear It Away. A monument that stands beside a state's own has a row after the states' rows, with where it stands. Buttons at the top switch between three views, as on the Trophies on Display card: Full is these rows; Short is one line for each monument, with its status and grandeur, the rest on hover and only Carry It Off and Clear It Away kept; Collapsed shows only how many monuments are listed and their grandeur together. The section opens in Full, and your choice lasts until you leave the game. |
+| Our Monuments | Open | A row for each finished monument that is not contested: its status as an icon with the word beneath, its name and dedication, and its state and grandeur. An upheld monument's row has Rename and Name It under it, and Clear Name once you have typed a name. A monument shows Unsettled for a moment after a change of government, until the month's check decides whether it still fits. A monument you can carry off as a trophy has Carry It Off, and the least grand of six in one state has Clear It Away. A monument that stands beside a state's own has a row after the states' rows, with where it stands. Buttons at the top switch between three views: Full is these rows; Short is one line for each monument, with its status and grandeur, the rest on hover and only Carry It Off and Clear It Away kept; Collapsed shows only how many monuments are listed and their grandeur together. The section opens in Full, and your choice lasts until you leave the game. |
 | Trophies | Open | Only while you hold a trophy or The Homecoming runs: what your trophies count for, The Homecoming's months left, and a row for each trophy with its monument's picture, what it was, where it came from and when, its worth here, who claims it, and Return It or Bring It Home. Full, Short and Collapsed buttons at the top work as in Our Monuments: Short is one line for each trophy, with what it counts for and Return It or Bring It Home, the rest on hover; Collapsed shows only what your trophies count for and The Homecoming. |
 | Held Abroad | Open | Only while a trophy taken from your lands stands abroad: a row for each, with its holder and where it stands. It has the same three views: Short is one line for each trophy, with its holder; Collapsed shows only how many are abroad. |
 
@@ -947,7 +953,7 @@ The first monument is the grandest: once a new monument raised beside it has
 its dedication and name, the grander of the two stands first. Each of the others
 has its own row in the state's monument card, under the first one's details, and
 under Our Monuments, with its status and grandeur. The card's Also Standing Here
-section has the Full, Short and Collapsed buttons of the Trophies on Display
+section has the Full and Short buttons of the Trophies on Display
 card, for these rows only. A contested one's row, under
 Awaiting a Decision, has Pull Down, Rededicate and Keep as Heritage; rededicating it
 makes it the state's first monument, at half its levels. An army that
@@ -1322,12 +1328,13 @@ one back:
 | Occupation | Occupy the state where it stands in a war. Its Trophies on Display card in the state view has a button for each trophy, and one taken from your lands goes straight home. |
 | Return Cultural Property | A treaty article: the holder returns every trophy taken from your lands. A war can enforce it. |
 
-The Trophies on Display card has three views, chosen by the buttons in its
-header. Full shows each trophy with its picture, where it came from and its
+The Trophies on Display card has two views, chosen by the buttons at its top.
+Full shows each trophy with its picture, where it came from and its
 Grandeur, with aggregated effects on hover. Short is one line for each trophy,
-with the rest on hover. Collapsed shows only how many trophies stand in the
-state and what they count for together. The card opens in Full, and your choice
-lasts until you leave the game.
+with the rest on hover. The section header on the Local Affairs tab folds the
+whole card and shows how many trophies stand in the state and what they count
+for together. The card opens in Full, and your choice lasts until you leave the
+game.
 
 A trophy that comes home goes back where it was taken from, with all the levels
 and years carried off. A piece of the monument standing there rejoins it, as the Quadriga

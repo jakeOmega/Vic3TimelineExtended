@@ -96,7 +96,7 @@ class DismantleRecordTests(unittest.TestCase):
         order, so a captured colony keeps the level that was coming down."""
         for site in gss.SITES:
             with self.subTest(site=site.key):
-                self.assertIn(gss.md_clear_call(site.key), _block(EFFECTS, f"sr_site_unmirror_{site.key}"))
+                self.assertIn(gss.md_clear_call(site.key), gss.UNMIRROR.body_in(EFFECTS, site.key))
 
     def test_a_level_comes_down_to_its_floor_and_syncs(self):
         for site in gss.SITES:
@@ -127,7 +127,7 @@ class DismantleRecordTests(unittest.TestCase):
                 self.assertIn(f"var:sr_md_type_{k} = {gss.MODULE_CODES['hab']}", held)
                 self.assertIn(f"value = sr_md_room_less_hab_{k}", held)
                 self.assertIn(f"value = sr_site_room_held_{k}", _block(VALUES, f"sr_site_free_room_{k}"))
-                self.assertIn(f"max = sr_site_room_held_{k}", _block(EFFECTS, f"sr_site_monthly_{k}"))
+                self.assertIn(f"max = sr_site_room_held_{k}", gss.MONTHLY.body_in(EFFECTS, k))
 
 
 class DismantleButtonTests(unittest.TestCase):

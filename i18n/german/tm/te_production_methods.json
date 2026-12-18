@@ -300,8 +300,8 @@
   "de": "Antimaterie-Triebwerk"
  },
  "pm_antimatter_facility": {
-  "en": "Antimatter Containment Facility",
-  "de": "Antimaterie-Eindämmungsanlage"
+  "en": "Accelerator Synthesis",
+  "de": "Beschleunigersynthese"
  },
  "pm_antimatter_facility_construction_fast": {
   "en": "[concept_antimatter_facility] Construction (1 year)",
@@ -318,6 +318,34 @@
  "pm_antimatter_facility_construction_slow": {
   "en": "[concept_antimatter_facility] Construction (4 years)",
   "de": "[concept_antimatter_facility]-Bau (4 Jahre)"
+ },
+ "pm_antimatter_facility_desc": {
+  "en": "Particle accelerators smash protons into targets, and magnetic traps catch the few antiprotons that come out. Nearly all the Electricity goes into the beam.",
+  "de": "Teilchenbeschleuniger schießen Protonen auf Targets, und Magnetfallen fangen die wenigen Antiprotonen ein, die entstehen. Fast die gesamte Elektrizität geht in den Strahl."
+ },
+ "pm_antimatter_facility_synthesis_rings": {
+  "en": "Orbital Synthesis Rings",
+  "de": "Orbitale Syntheseringe"
+ },
+ "pm_antimatter_facility_synthesis_rings_desc": {
+  "en": "Accelerator rings in orbit, lifted by the Space Elevator, run longer and hotter than any on the ground. A level makes 180 Antimatter a week, for more Electricity and some Launch Capacity.",
+  "de": "Beschleunigerringe im Orbit, vom Weltraumaufzug hinaufgebracht, laufen länger und heißer als jeder am Boden. Eine Stufe erzeugt 180 Antimaterie pro Woche, bei mehr Elektrizität und etwas Startkapazität."
+ },
+ "pm_antimatter_tugs_building_space_mine": {
+  "en": "Antimatter Tugs",
+  "de": "Antimaterie-Schlepper"
+ },
+ "pm_antimatter_tugs_building_space_mine_desc": {
+  "en": "Antimatter-driven tugs make the same transfers on a sliver of the propellant, so even less of it has to be launched from Earth.",
+  "de": "Antimaterie-getriebene Schlepper erledigen dieselben Transfers mit einem Bruchteil des Treibstoffs, sodass noch weniger davon von der Erde gestartet werden muss."
+ },
+ "pm_antimatter_upper_stages": {
+  "en": "Antimatter Upper Stages",
+  "de": "Antimaterie-Oberstufen"
+ },
+ "pm_antimatter_upper_stages_desc": {
+  "en": "Fusion craft fitted with an antimatter upper stage carry far more to orbit on each flight, burning a milligram of Antimatter apiece.",
+  "de": "Fusionsfahrzeuge mit einer Antimaterie-Oberstufe bringen bei jedem Flug weit mehr in die Umlaufbahn und verbrennen dabei jeweils ein Milligramm Antimaterie."
  },
  "pm_antimatter_warhead_plant": {
   "en": "Antimatter Warhead Plant",
@@ -494,6 +522,14 @@
  "pm_base_building_aneutronic_fusion_power_desc": {
   "en": "Proton-boron reactors release charged particles instead of neutrons, and their current is drawn straight from the plasma. With no turbines to drive and almost nothing to shield, they need few engines, little lead and a smaller crew, and they leave no radioactive waste.",
   "de": "Proton-Bor-Reaktoren setzen statt Neutronen geladene Teilchen frei, und ihr Strom wird direkt aus dem Plasma gewonnen. Da keine Turbinen anzutreiben und fast nichts abzuschirmen ist, brauchen sie wenige Motoren, wenig Blei und eine kleinere Besatzung, und sie hinterlassen keinen radioaktiven Abfall."
+ },
+ "pm_base_building_antimatter_catalyzed_fusion_power": {
+  "en": "Antimatter-Catalyzed Fusion",
+  "de": "Antimaterie-katalysierte Fusion"
+ },
+ "pm_base_building_antimatter_catalyzed_fusion_power_desc": {
+  "en": "A few micrograms of antiprotons set off each pulse, so the aneutronic reactors burn hotter and denser. A level makes 20,000 Electricity a week for 4 Antimatter.",
+  "de": "Einige Mikrogramm Antiprotonen zünden jeden Puls, sodass die aneutronischen Reaktoren heißer und dichter brennen. Eine Stufe erzeugt 20.000 Elektrizität pro Woche für 4 Antimaterie."
  },
  "pm_base_building_compact_modular_fusion_power": {
   "en": "Compact Fusion Power",
@@ -1040,6 +1076,22 @@
   "de": "Partielle CO2-Abscheidung (15 Kohle)"
  },
  "pm_carbon_capture_1_electricidad_caracas_power_house_coal15_oil0_desc": {
+  "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "de": "Scheidet 25,00% der Brennstoffemissionen dieser Produktionsgruppe ab. Personalstärke und Durchsatz skalieren die Abscheidungs- und Betriebskosten."
+ },
+ "pm_carbon_capture_1_explosives_building_chemical_plant_coal0_oil30": {
+  "en": "Partial Carbon Capture (30 Oil)",
+  "de": "Partielle CO2-Abscheidung (30 Öl)"
+ },
+ "pm_carbon_capture_1_explosives_building_chemical_plant_coal0_oil30_desc": {
+  "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "de": "Scheidet 25,00% der Brennstoffemissionen dieser Produktionsgruppe ab. Personalstärke und Durchsatz skalieren die Abscheidungs- und Betriebskosten."
+ },
+ "pm_carbon_capture_1_explosives_building_chemical_plant_coal0_oil40": {
+  "en": "Partial Carbon Capture (40 Oil)",
+  "de": "Partielle CO2-Abscheidung (40 Öl)"
+ },
+ "pm_carbon_capture_1_explosives_building_chemical_plant_coal0_oil40_desc": {
   "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "de": "Scheidet 25,00% der Brennstoffemissionen dieser Produktionsgruppe ab. Personalstärke und Durchsatz skalieren die Abscheidungs- und Betriebskosten."
  },
@@ -2323,6 +2375,22 @@
   "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "de": "Scheidet 50,00% der Brennstoffemissionen dieser Produktionsgruppe ab. Personalstärke und Durchsatz skalieren die Abscheidungs- und Betriebskosten."
  },
+ "pm_carbon_capture_2_explosives_building_chemical_plant_coal0_oil30": {
+  "en": "Carbon Capture and Storage (30 Oil)",
+  "de": "CO2-Abscheidung und -Speicherung (30 Öl)"
+ },
+ "pm_carbon_capture_2_explosives_building_chemical_plant_coal0_oil30_desc": {
+  "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "de": "Scheidet 50,00% der Brennstoffemissionen dieser Produktionsgruppe ab. Personalstärke und Durchsatz skalieren die Abscheidungs- und Betriebskosten."
+ },
+ "pm_carbon_capture_2_explosives_building_chemical_plant_coal0_oil40": {
+  "en": "Carbon Capture and Storage (40 Oil)",
+  "de": "CO2-Abscheidung und -Speicherung (40 Öl)"
+ },
+ "pm_carbon_capture_2_explosives_building_chemical_plant_coal0_oil40_desc": {
+  "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "de": "Scheidet 50,00% der Brennstoffemissionen dieser Produktionsgruppe ab. Personalstärke und Durchsatz skalieren die Abscheidungs- und Betriebskosten."
+ },
  "pm_carbon_capture_2_explosives_building_chemical_plant_coal30_oil0": {
   "en": "Carbon Capture and Storage (30 Coal)",
   "de": "CO2-Abscheidung und -Speicherung (30 Kohle)"
@@ -3600,6 +3668,22 @@
   "de": "Fortgeschrittene CO2-Abscheidung (15 Kohle)"
  },
  "pm_carbon_capture_3_electricidad_caracas_power_house_coal15_oil0_desc": {
+  "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "de": "Scheidet 75,00% der Brennstoffemissionen dieser Produktionsgruppe ab. Personalstärke und Durchsatz skalieren die Abscheidungs- und Betriebskosten."
+ },
+ "pm_carbon_capture_3_explosives_building_chemical_plant_coal0_oil30": {
+  "en": "Advanced Carbon Capture (30 Oil)",
+  "de": "Fortgeschrittene CO2-Abscheidung (30 Öl)"
+ },
+ "pm_carbon_capture_3_explosives_building_chemical_plant_coal0_oil30_desc": {
+  "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "de": "Scheidet 75,00% der Brennstoffemissionen dieser Produktionsgruppe ab. Personalstärke und Durchsatz skalieren die Abscheidungs- und Betriebskosten."
+ },
+ "pm_carbon_capture_3_explosives_building_chemical_plant_coal0_oil40": {
+  "en": "Advanced Carbon Capture (40 Oil)",
+  "de": "Fortgeschrittene CO2-Abscheidung (40 Öl)"
+ },
+ "pm_carbon_capture_3_explosives_building_chemical_plant_coal0_oil40_desc": {
   "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "de": "Scheidet 75,00% der Brennstoffemissionen dieser Produktionsgruppe ab. Personalstärke und Durchsatz skalieren die Abscheidungs- und Betriebskosten."
  },
@@ -5671,6 +5755,10 @@
   "en": "Első Budapesti Steam Mill",
   "de": "Első-Budapesti-Dampfmühle"
  },
+ "pm_emulsion_explosives": {
+  "en": "Emulsion Explosives",
+  "de": "Emulsionssprengstoffe"
+ },
  "pm_engineered_yeast": {
   "en": "Engineered Yeast",
   "de": "Gentechnische Hefe"
@@ -6848,8 +6936,8 @@
   "de": "Leichte Instandhaltung"
  },
  "pm_maintenance_graded_light_desc": {
-  "en": "Upkeep at half the standard rate of [concept_construction] per level, for railways on early or steam trains, small ports, and early and coal-fired power plants, whose levels carry little traffic or output. A later method moves the building to a higher rate.",
-  "de": "Unterhalt zur Hälfte des Standardsatzes an [concept_construction] pro Stufe, für Eisenbahnen mit frühen Zügen oder Dampfzügen, kleine Häfen sowie frühe und kohlebefeuerte Kraftwerke, deren Stufen wenig Verkehr oder Leistung tragen. Eine spätere Methode versetzt das Gebäude in einen höheren Satz."
+  "en": "Upkeep at half the standard rate of [concept_construction] per level. This covers railways on early or steam trains and small ports. It also covers early and coal-fired power plants. Their levels carry little traffic or output. A later method moves the building to a higher rate.",
+  "de": "Unterhalt zur Hälfte des Standardsatzes an [concept_construction] pro Stufe. Das gilt für Eisenbahnen mit frühen Zügen oder Dampfzügen und für kleine Häfen. Es gilt auch für frühe und kohlebefeuerte Kraftwerke. Ihre Stufen tragen wenig Verkehr oder Leistung. Eine spätere Methode versetzt das Gebäude in einen höheren Satz."
  },
  "pm_maintenance_graded_standard": {
   "en": "Standard Maintenance",
@@ -7356,8 +7444,8 @@
   "de": "Ungewidmet"
  },
  "pm_monument_undedicated_desc": {
-  "en": "The stone is up; the meaning is not yet settled. An undedicated monument gives prestige and draws visitors, nothing more. #R The dedication, once chosen, is permanent.#!",
-  "de": "Der Stein steht; die Bedeutung ist noch nicht festgelegt. Ein ungewidmetes Denkmal verleiht Prestige und zieht Besucher an, nicht mehr. #R Die Widmung ist, einmal gewählt, dauerhaft.#!"
+  "en": "The stone is up. The meaning is not yet settled. An undedicated monument gives prestige and draws visitors, nothing more. #R The dedication, once chosen, is permanent.#!",
+  "de": "Der Stein steht. Die Bedeutung ist noch nicht festgelegt. Ein ungewidmetes Denkmal verleiht Prestige und zieht Besucher an, nicht mehr. #R Die Widmung ist, einmal gewählt, dauerhaft.#!"
  },
  "pm_monument_war_memorial": {
   "en": "War Memorial",
@@ -8071,6 +8159,14 @@
   "en": "Orbital Battlestation",
   "de": "Orbitale Kampfstation"
  },
+ "pm_orbital_battlestation_antimatter_lance": {
+  "en": "Antimatter Lance",
+  "de": "Antimaterie-Lanze"
+ },
+ "pm_orbital_battlestation_antimatter_lance_desc": {
+  "en": "A beam of antiprotons fired from orbit. The Battlestation strikes harder and stops more warheads, and it burns Antimatter to do it.",
+  "de": "Ein Antiprotonenstrahl, vom Orbit abgefeuert. Die Kampfstation schlägt härter zu und fängt mehr Sprengköpfe ab, und dafür verbrennt sie Antimaterie."
+ },
  "pm_orbital_battlestation_construction_fast": {
   "en": "Orbital Battlestation Construction (1 year)",
   "de": "Bau der Orbitalen Kampfstation (1 Jahr)"
@@ -8290,6 +8386,10 @@
  "pm_plain_feed_desc": {
   "en": "The herds graze and eat hay and grain with nothing mixed in.",
   "de": "Die Herden weiden und fressen Heu und Getreide ohne Zusätze."
+ },
+ "pm_plastic_explosives": {
+  "en": "Plastic Explosives",
+  "de": "Plastiksprengstoffe"
  },
  "pm_political_commissars": {
   "en": "Political Commissars",
@@ -8588,8 +8688,8 @@
   "de": "Landzuweisungen"
  },
  "pm_resettlement_land_grants_desc": {
-  "en": "Free land for those willing to work it. Recruits the unemployed and peasants of the lower strata who are at least second-class citizens; peasants cannot leave under Serfdom.$resettlement_programme_bonus_pm_line$",
-  "de": "Freies Land für alle, die bereit sind, es zu bestellen. Rekrutiert Arbeitslose und Bauern der unteren Schicht, die mindestens Bürger zweiter Klasse sind; unter Leibeigenschaft dürfen Bauern nicht abwandern.$resettlement_programme_bonus_pm_line$"
+  "en": "Free land for those willing to work it. Recruits the unemployed and peasants of the lower strata who are at least second-class citizens. Peasants cannot leave under Serfdom.$resettlement_programme_bonus_pm_line$",
+  "de": "Freies Land für alle, die bereit sind, es zu bestellen. Rekrutiert Arbeitslose und Bauern der unteren Schicht, die mindestens Bürger zweiter Klasse sind. Unter Leibeigenschaft dürfen Bauern nicht abwandern.$resettlement_programme_bonus_pm_line$"
  },
  "pm_resettlement_managed_retreat": {
   "en": "Managed Retreat",
@@ -8668,8 +8768,8 @@
   "de": "Sondersiedlungen"
  },
  "pm_resettlement_special_settlements_desc": {
-  "en": "Landholding farmers deported under collectivization. Recruits farmers wherever they are. Many die on the way; the farmers left behind turn radical.$resettlement_programme_bonus_pm_line$$resettlement_declaration_pm_line$",
-  "de": "Landbesitzende Bauern werden im Zuge der Kollektivierung deportiert. Rekrutiert Bauern, wo immer sie sich befinden. Viele sterben auf dem Weg; die zurückbleibenden Bauern werden radikal.$resettlement_programme_bonus_pm_line$$resettlement_declaration_pm_line$"
+  "en": "Landholding farmers deported under collectivization. Recruits farmers wherever they are. Many die on the way. The farmers left behind turn radical.$resettlement_programme_bonus_pm_line$$resettlement_declaration_pm_line$",
+  "de": "Landbesitzende Bauern werden im Zuge der Kollektivierung deportiert. Rekrutiert Bauern, wo immer sie sich befinden. Viele sterben auf dem Weg. Die zurückbleibenden Bauern werden radikal.$resettlement_programme_bonus_pm_line$$resettlement_declaration_pm_line$"
  },
  "pm_resettlement_work_settlements": {
   "en": "Work Settlements",

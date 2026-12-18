@@ -1,4 +1,4 @@
-"""The state view's Solar Collector and Antimatter tiles, and the tourism card's footer (seen in game, 2026-11-24).
+"""The state view's Solar Collector tile (the Antimatter tile went with its slots, 2026-12), and the tourism card's footer (seen in game, 2026-11-24).
 
 - A slot pool is a sum of fractions (a part-staffed level gives part of its slots), and `|0` cuts toward zero: a
   country 0.9 of a slot over its pool read a green "Available -0". The figure now follows its sign: green whole
@@ -23,8 +23,7 @@ for _path in sorted((ROOT / "localization" / "english").rglob("*.yml")):
         if _m:
             LOC[_m.group(1)] = _m.group(2)
 
-TILES = (("TE_STATE_SOLAR_AVAILABLE", "solar_receiver_slots_remaining"),
-         ("TE_STATE_ANTIMATTER_AVAILABLE", "antimatter_sub_building_slots_remaining"))
+TILES = (("TE_STATE_SOLAR_AVAILABLE", "solar_receiver_slots_remaining"),)
 
 
 class SlotTileTest(unittest.TestCase):

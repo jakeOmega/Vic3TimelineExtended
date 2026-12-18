@@ -186,10 +186,97 @@ nd_apply_posture_modifiers = {
 nd_weekly_update = {
 	# ---- reach (rework spec §7): rebuilt before anything reads it ------------
 	nd_reach_refresh = yes
-	nd_based_near_refresh = yes
+	save_scope_as = nd_bn_self
+	if = {
+		limit = { has_variable_list = nd_based_near }
+		clear_variable_list = nd_based_near
+	}
+	if = {
+		limit = { nd_is_armed = yes }
+		every_country = {
+			limit = {
+				nd_is_armed = yes
+				NOT = { THIS = scope:nd_bn_self }
+			}
+			save_scope_as = nd_bn_guest
+			every_scope_treaty = {
+				every_scope_article = {
+					limit = {
+						has_type = nuclear_basing
+						source_country = scope:nd_bn_guest
+						target_country = {
+							NOT = { THIS = scope:nd_bn_self }
+							is_adjacent_to_country = scope:nd_bn_self
+						}
+					}
+					scope:nd_bn_self = {
+						if = {
+							limit = {
+								NOT = {
+									AND = {
+										has_variable_list = nd_based_near
+										is_target_in_variable_list = { name = nd_based_near target = scope:nd_bn_guest }
+									}
+								}
+							}
+							add_to_variable_list = { name = nd_based_near target = scope:nd_bn_guest }
+						}
+					}
+				}
+			}
+		}
+	}
 	# ---- concessions made in a crisis (disputes 7, 9, 10) --------------------
-	nd_crisis_bars_void_in_war = yes
-	nd_deploy_bar_enforce = yes
+	# Warning time (rework spec §7.4): nd_based_near, a list on an armed country
+	# of the armed guests whose Nuclear Basing host is next to it (land or sea
+	# coast: is_adjacent_to_country), rebuilt every week. Against a listed country
+	# our effective survivability is 10 lower (nd_warning_penalty_*), whatever the
+	# reach. Built from the armed countries' articles, the few that exist.
+	# Country scope: a war with the country a crisis concession was made to ends
+	# that concession's bar — the deployment bar, the covert bar, the orbital
+	# freeze. A promise to it doesn't hold against its attack, or bind the side
+	# that went to war over it.
+	save_scope_as = nd_bv_self
+	if = {
+		limit = { var:nd_crisis_deploy_bar ?= { has_war_with = scope:nd_bv_self } }
+		remove_variable = nd_crisis_deploy_bar
+	}
+	if = {
+		limit = { var:nd_crisis_covert_bar ?= { has_war_with = scope:nd_bv_self } }
+		remove_variable = nd_crisis_covert_bar
+	}
+	if = {
+		limit = { var:nd_crisis_orbital_freeze ?= { has_war_with = scope:nd_bv_self } }
+		remove_variable = nd_crisis_orbital_freeze
+	}
+	# Country scope: while a deployment concession binds us (nd_crisis_deploy_bar,
+	# nd_crisis_concede_deployment), missile defense switched back on in a state
+	# next to that country goes off again within the week, and a player is told.
+	# A production method has no script gate of its own, so the bar is kept here.
+	if = {
+		limit = { has_variable = nd_crisis_deploy_bar }
+		var:nd_crisis_deploy_bar ?= { save_scope_as = nd_dbe_issuer }
+		if = {
+			limit = {
+				exists = scope:nd_dbe_issuer
+				any_scope_state = {
+					nd_state_has_missile_defense = yes
+					any_neighbouring_state = { owner = scope:nd_dbe_issuer }
+				}
+			}
+			every_scope_state = {
+				limit = {
+					nd_state_has_missile_defense = yes
+					any_neighbouring_state = { owner = scope:nd_dbe_issuer }
+				}
+				nd_missile_defense_off = yes
+			}
+			if = {
+				limit = { is_ai = no }
+				post_notification = nd_deploy_bar_enforced
+			}
+		}
+	}
 	# ---- the Strike section's enemy (nd_plan_refresh): a human's panel only --
 	if = {
 		limit = {
@@ -399,28 +486,39 @@ nd_weekly_update = {
 	if = {
 		limit = { nd_is_armed = yes }
 		nd_refresh_risk_band = yes
-		nd_log_risk_sample = yes
-		nd_roll_incident = yes
+		# Weekly, every armed country (nd_weekly_update). Observer runs only.
+		if = {
+			limit = { has_global_variable = nd_observer_logging }
+			nd_log_context = yes
+			debug_log = "TE_NUCLEAR: type=risk; date=[TimeKeeper.GetCurrentDate.GetString]; country=[THIS.GetCountry.GetNameNoFormatting]; crisis=[SCOPE.ScriptValue('nd_log_crisis_id')|0]; exchange=[SCOPE.ScriptValue('nd_log_exchange_id')|0]; readiness=[SCOPE.ScriptValue('nd_readiness_or_routine')|0]; doctrine=[SCOPE.ScriptValue('nd_display_doctrine_code')|0]; authority=[SCOPE.ScriptValue('nd_display_authority_code')|0]; danger=[SCOPE.ScriptValue('nd_display_crisis_danger')|0]; strain=[SCOPE.ScriptValue('nd_display_strain')|1]; reliability=[SCOPE.ScriptValue('nd_display_reliability')|1]; incident_weekly_permille=[SCOPE.ScriptValue('nd_incident_weekly_permille')|2]; halt_percent=[SCOPE.ScriptValue('nd_hold_chance')|1]"
+		}
+		# One meaningful-incident roll per week. Integer inner rolls retain the low
+		# peacetime probabilities without truncation, while crisis exposure can reach
+		# 35% per week. Debug forcing bypasses only the probability, not eligibility.
+		if = { limit = { has_variable = nd_debug_incident_odds } nd_fire_incident = yes }
+		else_if = {
+			limit = { nd_incident_weekly_permille <= 10 }
+			random = { chance = 1 random = { chance = nd_incident_tenth_permille nd_fire_incident = yes } }
+		}
+		else_if = {
+			limit = { nd_incident_weekly_permille <= 100 }
+			random = { chance = 10 random = { chance = nd_incident_permille_whole nd_fire_incident = yes } }
+		}
+		else = { random = { chance = nd_incident_weekly_percent nd_fire_incident = yes } }
 	}
 	nd_exchange_weekly_update = yes
 	# Which enemies our salvo could disarm, before anything this week asks.
-	nd_ai_refresh_disarmable = yes
-	# The observer's record of when a wartime first strike is open to us.
-	nd_log_strike_eligibility = yes
-}
-
-# Country scope, weekly (nd_weekly_update). The enemies at war with us that a
-# Forces salvo of our spare warheads could likely disarm
-# (nd_ai_disarm_survivors_vs_saved at most nd_ai_disarm_survivors_max), for
-# the AI's judgement (nd_ai_could_disarm; owner, 2026-12-02). An effect stores
-# it because a script value read from a trigger's temporary scope is
-# unverified (TE_SELF_CHECK nd_trigger_temp_scope). Never an enemy with an
-# armed guarantor, whom the salvo can't disarm, nor one the world has no
-# estimate of yet (nd_seen_stockpile reads 0 until then, which would pass any
-# enemy). Rebuilt from empty, so an enemy at peace with us, or grown past it,
-# drops out. scope:nd_sv_enemy is shared scratch: cleared once read, as
-# nd_guarantor_store_survivors does.
-nd_ai_refresh_disarmable = {
+	# Country scope, weekly (nd_weekly_update). The enemies at war with us that a
+	# Forces salvo of our spare warheads could likely disarm
+	# (nd_ai_disarm_survivors_vs_saved at most nd_ai_disarm_survivors_max), for
+	# the AI's judgement (nd_ai_could_disarm; owner, 2026-12-02). An effect stores
+	# it because a script value read from a trigger's temporary scope is
+	# unverified (TE_SELF_CHECK nd_trigger_temp_scope). Never an enemy with an
+	# armed guarantor, whom the salvo can't disarm, nor one the world has no
+	# estimate of yet (nd_seen_stockpile reads 0 until then, which would pass any
+	# enemy). Rebuilt from empty, so an enemy at peace with us, or grown past it,
+	# drops out. scope:nd_sv_enemy is shared scratch: cleared once read, as
+	# nd_guarantor_store_survivors does.
 	if = {
 		limit = { has_variable_list = nd_ai_disarmable }
 		clear_variable_list = nd_ai_disarmable
@@ -453,6 +551,8 @@ nd_ai_refresh_disarmable = {
 			clear_saved_scope = nd_sv_enemy
 		}
 	}
+	# The observer's record of when a wartime first strike is open to us.
+	nd_log_strike_eligibility = yes
 }
 
 # Country scope, armed (nd_monthly_update, after nd_readiness_months has
@@ -585,7 +685,49 @@ nd_monthly_update = {
 			}
 		}
 		# ---- at home and in the world -----------------------------------------
-		nd_refresh_domestic_stance = yes
+		# Each interest group's class, lean, terms and capped total, written to the
+		# group itself (nd_ig_*; values in nuclear_deterrence_values.txt § AT HOME),
+		# then one band per group from that total. A doctrine held less than
+		# nd_stance_tenure_months is still being judged: every term but the business
+		# ones is zero until then, so flipping a posture pays nothing.
+		# Marks that bands may be on our interest groups, so the country pulse can
+		# take them off if the entry deactivates (nd_country_monthly_cleanup).
+		set_variable = { name = nd_stance_applied value = 1 }
+		every_interest_group = {
+			if = {
+				limit = {
+					OR = {
+						nd_ig_is_fixed_class = yes
+						nd_ig_class_militarist = yes
+						nd_ig_class_restraint = yes
+					}
+				}
+				nd_ig_store_opinion = yes
+				# IG scope. Idempotent across months: whatever band is on comes off, and the
+				# one nd_ig_stance asks for goes on.
+				nd_ig_clear_band = yes
+				if = {
+					limit = { var:nd_ig_stance >= 2 }
+					add_modifier = { name = nd_posture_approval_plus_2 }
+				}
+				else_if = {
+					limit = { var:nd_ig_stance >= 1 }
+					add_modifier = { name = nd_posture_approval_plus_1 }
+				}
+				else_if = {
+					limit = { var:nd_ig_stance <= -2 }
+					add_modifier = { name = nd_posture_approval_minus_2 }
+				}
+				else_if = {
+					limit = { var:nd_ig_stance <= -1 }
+					add_modifier = { name = nd_posture_approval_minus_1 }
+				}
+			}
+			else = {
+				nd_ig_clear_opinion = yes
+				nd_ig_clear_band = yes
+			}
+		}
 		nd_apply_posture_modifiers = yes
 	}
 	else = {
@@ -627,58 +769,6 @@ nd_tick_countdown = {
 			limit = { var:$VAR$ <= 0 }
 			remove_variable = $VAR$
 		}
-	}
-}
-
-# A conceded programme freeze (dispute 4, nd_crisis_act_yield) binds the
-# nation, not the regime (#758; the continuity ruling of #460-#465). The
-# ten-year timed modifier carries it in normal play; nd_crisis_freeze_months,
-# set beside it at 122, is what a revolution's winner inherits, since the
-# winner takes the loser's variables but none of its modifiers. While the
-# countdown runs, a country without the modifier gets it back without a
-# duration (add_modifier takes no computed one) and is marked
-# nd_crisis_freeze_untimed; when the countdown ends, that copy goes. The
-# countdown is in country pulses, which come every 30 days, not per calendar
-# month (scripting_best_practices.md § "`on_monthly_pulse_country` Is a
-# 30-Day Timer"): the first within 30 days of the concession, the 121st, the
-# last that reads the modifier, at most 3,630 days after it, before the timed
-# copy's 3,650 run out, so normal play never re-adds it. An untimed copy on a
-# winner goes at the 122nd, between day 3,630 and 3,660. Every country,
-# monthly (nd_country_monthly_cleanup): the frozen target need not have the
-# entry.
-nd_crisis_freeze_monthly = {
-	if = {
-		limit = { has_variable = nd_crisis_freeze_months }
-		if = {
-			limit = { var:nd_crisis_freeze_months > 1 }
-			change_variable = { name = nd_crisis_freeze_months subtract = 1 }
-			if = {
-				limit = { NOT = { has_modifier = nd_crisis_programme_freeze } }
-				add_modifier = { name = nd_crisis_programme_freeze }
-				set_variable = nd_crisis_freeze_untimed
-				nd_log_context = yes
-				debug_log = "TE_NUCLEAR: type=action; action=crisis_freeze_restored; months_left=[THIS.Var('nd_crisis_freeze_months').GetValue|0]; date=[TimeKeeper.GetCurrentDate.GetString]; country=[THIS.GetCountry.GetNameNoFormatting]; crisis=[SCOPE.ScriptValue('nd_log_crisis_id')|0]; exchange=[SCOPE.ScriptValue('nd_log_exchange_id')|0]"
-			}
-		}
-		else = {
-			remove_variable = nd_crisis_freeze_months
-			if = {
-				limit = { has_variable = nd_crisis_freeze_untimed }
-				remove_modifier = nd_crisis_programme_freeze
-				remove_variable = nd_crisis_freeze_untimed
-			}
-		}
-	}
-}
-
-nd_yearly_update = {
-	if = {
-		limit = { nd_is_armed = yes }
-		nd_observe_public_estimate = yes
-	}
-	else_if = {
-		limit = { has_variable = nd_public_estimate }
-		remove_variable = nd_public_estimate
 	}
 }
 
@@ -741,18 +831,6 @@ nd_set_doctrine_1 = {
 	}
 }
 
-# Leaving no first use after a launch nobody ordered broke it
-# (nuclear_incident.6 option b, #803). The world already blames the launch,
-# so the repudiation costs half what a deliberate one does (nd_set_doctrine's
-# 20 and 10), and it still strikes the No-First-Strike Pledge amendment. It is
-# charged here, so the shared core is told the move leaves nothing
-# (LEAVES_NFU = no) and charges nothing more. The caller has checked
-# nd_doctrine_nfu.
-nd_set_doctrine_2_after_breach = {
-	nd_repudiate_nfu = { CREDIBILITY = 10 INFAMY = 5 }
-	nd_set_doctrine = { D = 2 OFFENSIVE = no LEAVES_NFU = no }
-}
-
 # D = 1..5; OFFENSIVE / LEAVES_NFU = yes | no, as the table above gives them.
 nd_set_doctrine = {
 	save_scope_as = nd_sd_self
@@ -770,7 +848,14 @@ nd_set_doctrine = {
 		set_variable = { name = nd_doctrine value = $D$ }
 		set_variable = { name = nd_doctrine_months value = 0 }
 	}
-	nd_log_doctrine_set = yes
+	# After nd_set_doctrine / nd_set_readiness_target / nd_set_authority wrote
+	# the new value.
+	nd_log_context = yes
+	if = { limit = { var:nd_doctrine = 1 } debug_log = "TE_NUCLEAR: type=action; action=nd_set_doctrine_1; date=[TimeKeeper.GetCurrentDate.GetString]; country=[THIS.GetCountry.GetNameNoFormatting]; crisis=[SCOPE.ScriptValue('nd_log_crisis_id')|0]; exchange=[SCOPE.ScriptValue('nd_log_exchange_id')|0]" }
+	else_if = { limit = { var:nd_doctrine = 2 } debug_log = "TE_NUCLEAR: type=action; action=nd_set_doctrine_2; date=[TimeKeeper.GetCurrentDate.GetString]; country=[THIS.GetCountry.GetNameNoFormatting]; crisis=[SCOPE.ScriptValue('nd_log_crisis_id')|0]; exchange=[SCOPE.ScriptValue('nd_log_exchange_id')|0]" }
+	else_if = { limit = { var:nd_doctrine = 3 } debug_log = "TE_NUCLEAR: type=action; action=nd_set_doctrine_3; date=[TimeKeeper.GetCurrentDate.GetString]; country=[THIS.GetCountry.GetNameNoFormatting]; crisis=[SCOPE.ScriptValue('nd_log_crisis_id')|0]; exchange=[SCOPE.ScriptValue('nd_log_exchange_id')|0]" }
+	else_if = { limit = { var:nd_doctrine = 4 } debug_log = "TE_NUCLEAR: type=action; action=nd_set_doctrine_4; date=[TimeKeeper.GetCurrentDate.GetString]; country=[THIS.GetCountry.GetNameNoFormatting]; crisis=[SCOPE.ScriptValue('nd_log_crisis_id')|0]; exchange=[SCOPE.ScriptValue('nd_log_exchange_id')|0]" }
+	else_if = { limit = { var:nd_doctrine = 5 } debug_log = "TE_NUCLEAR: type=action; action=nd_set_doctrine_5; date=[TimeKeeper.GetCurrentDate.GetString]; country=[THIS.GetCountry.GetNameNoFormatting]; crisis=[SCOPE.ScriptValue('nd_log_crisis_id')|0]; exchange=[SCOPE.ScriptValue('nd_log_exchange_id')|0]" }
 	# Announcing an offensive doctrine alarms the neighbourhood. The rival
 	# loop is hidden behind one line: an every_* renders every member in a
 	# tooltip preview.
@@ -804,27 +889,6 @@ nd_repudiate_nfu = {
 	}
 }
 
-# Reaffirm no first use after a launch nobody ordered broke it
-# (nuclear_incident.6 option a, #803). The government spends its own standing
-# at home to tell the world the policy stands, and the world's doubt eases
-# sooner: credibility drifts back by 2% of the gap a month
-# (nd_credibility_step), and this returns half of the 30 the launch cost at
-# once. The Broken Nuclear Pledge modifier and the restraint groups'
-# disapproval run on: the pledge was still broken.
-nd_reaffirm_nfu = {
-	custom_tooltip = nd_tt_nfu_reaffirmed
-	add_modifier = {
-		name = nd_nfu_reaffirmed
-		days = short_modifier_time
-		is_decaying = yes
-	}
-	custom_tooltip = {
-		text = nd_tt_credibility_up_15
-		change_variable = { name = nd_credibility add = 15 }
-		clamp_variable = { name = nd_credibility min = 0 max = 100 }
-	}
-}
-
 nd_set_readiness_target_0 = {
 	nd_set_readiness_target = { R = 0 STANDDOWN = yes }
 	# Shelving the bomb while others shelter under it (nd_allies_alarmed, fired
@@ -843,7 +907,11 @@ nd_set_readiness_target = {
 		set_variable = { name = nd_readiness_target value = $R$ }
 		set_variable = { name = nd_readiness_transition value = 0 }
 	}
-	nd_log_readiness_target_set = yes
+	nd_log_context = yes
+	if = { limit = { var:nd_readiness_target = 0 } debug_log = "TE_NUCLEAR: type=action; action=nd_set_readiness_target_0; date=[TimeKeeper.GetCurrentDate.GetString]; country=[THIS.GetCountry.GetNameNoFormatting]; crisis=[SCOPE.ScriptValue('nd_log_crisis_id')|0]; exchange=[SCOPE.ScriptValue('nd_log_exchange_id')|0]" }
+	else_if = { limit = { var:nd_readiness_target = 1 } debug_log = "TE_NUCLEAR: type=action; action=nd_set_readiness_target_1; date=[TimeKeeper.GetCurrentDate.GetString]; country=[THIS.GetCountry.GetNameNoFormatting]; crisis=[SCOPE.ScriptValue('nd_log_crisis_id')|0]; exchange=[SCOPE.ScriptValue('nd_log_exchange_id')|0]" }
+	else_if = { limit = { var:nd_readiness_target = 2 } debug_log = "TE_NUCLEAR: type=action; action=nd_set_readiness_target_2; date=[TimeKeeper.GetCurrentDate.GetString]; country=[THIS.GetCountry.GetNameNoFormatting]; crisis=[SCOPE.ScriptValue('nd_log_crisis_id')|0]; exchange=[SCOPE.ScriptValue('nd_log_exchange_id')|0]" }
+	else_if = { limit = { var:nd_readiness_target = 3 } debug_log = "TE_NUCLEAR: type=action; action=nd_set_readiness_target_3; date=[TimeKeeper.GetCurrentDate.GetString]; country=[THIS.GetCountry.GetNameNoFormatting]; crisis=[SCOPE.ScriptValue('nd_log_crisis_id')|0]; exchange=[SCOPE.ScriptValue('nd_log_exchange_id')|0]" }
 	# A stand-down is visible at once, even though the forces take weeks. Only
 	# a move down is one: Routine from Recessed is a raise. The limit reads the
 	# target as it stands in the tooltip preview; in the run the line renders
@@ -867,7 +935,11 @@ nd_set_authority = {
 		set_variable = { name = nd_authority value = $A$ }
 		set_variable = { name = nd_authority_months value = 0 }
 	}
-	nd_log_authority_set = yes
+	nd_log_context = yes
+	if = { limit = { var:nd_authority = 1 } debug_log = "TE_NUCLEAR: type=action; action=nd_set_authority_1; date=[TimeKeeper.GetCurrentDate.GetString]; country=[THIS.GetCountry.GetNameNoFormatting]; crisis=[SCOPE.ScriptValue('nd_log_crisis_id')|0]; exchange=[SCOPE.ScriptValue('nd_log_exchange_id')|0]" }
+	else_if = { limit = { var:nd_authority = 2 } debug_log = "TE_NUCLEAR: type=action; action=nd_set_authority_2; date=[TimeKeeper.GetCurrentDate.GetString]; country=[THIS.GetCountry.GetNameNoFormatting]; crisis=[SCOPE.ScriptValue('nd_log_crisis_id')|0]; exchange=[SCOPE.ScriptValue('nd_log_exchange_id')|0]" }
+	else_if = { limit = { var:nd_authority = 3 } debug_log = "TE_NUCLEAR: type=action; action=nd_set_authority_3; date=[TimeKeeper.GetCurrentDate.GetString]; country=[THIS.GetCountry.GetNameNoFormatting]; crisis=[SCOPE.ScriptValue('nd_log_crisis_id')|0]; exchange=[SCOPE.ScriptValue('nd_log_exchange_id')|0]" }
+	else_if = { limit = { var:nd_authority = 4 } debug_log = "TE_NUCLEAR: type=action; action=nd_set_authority_4; date=[TimeKeeper.GetCurrentDate.GetString]; country=[THIS.GetCountry.GetNameNoFormatting]; crisis=[SCOPE.ScriptValue('nd_log_crisis_id')|0]; exchange=[SCOPE.ScriptValue('nd_log_exchange_id')|0]" }
 	if = {
 		limit = { always = $DELEGATED$ }
 		custom_tooltip = nd_tt_authority_consequence
@@ -1118,33 +1190,6 @@ nd_strike_nfu_amendment = {
 # ----------------------------------------------------------------------------
 # DOMESTIC STANCE (§7) — the single refresh site of nd_posture_approval_*
 # ----------------------------------------------------------------------------
-# Each interest group's class, lean, terms and capped total, written to the
-# group itself (nd_ig_*; values in nuclear_deterrence_values.txt § AT HOME),
-# then one band per group from that total. A doctrine held less than
-# nd_stance_tenure_months is still being judged: every term but the business
-# ones is zero until then, so flipping a posture pays nothing.
-nd_refresh_domestic_stance = {
-	# Marks that bands may be on our interest groups, so the country pulse can
-	# take them off if the entry deactivates (nd_country_monthly_cleanup).
-	set_variable = { name = nd_stance_applied value = 1 }
-	every_interest_group = {
-		if = {
-			limit = {
-				OR = {
-					nd_ig_is_fixed_class = yes
-					nd_ig_class_militarist = yes
-					nd_ig_class_restraint = yes
-				}
-			}
-			nd_ig_store_opinion = yes
-			nd_ig_set_band = yes
-		}
-		else = {
-			nd_ig_clear_opinion = yes
-			nd_ig_clear_band = yes
-		}
-	}
-}
 
 nd_clear_domestic_stance = {
 	every_interest_group = {
@@ -1243,28 +1288,6 @@ nd_ig_clear_opinion = {
 	if = {
 		limit = { has_variable = nd_ig_stance }
 		remove_variable = nd_ig_stance
-	}
-}
-
-# IG scope. Idempotent across months: whatever band is on comes off, and the
-# one nd_ig_stance asks for goes on.
-nd_ig_set_band = {
-	nd_ig_clear_band = yes
-	if = {
-		limit = { var:nd_ig_stance >= 2 }
-		add_modifier = { name = nd_posture_approval_plus_2 }
-	}
-	else_if = {
-		limit = { var:nd_ig_stance >= 1 }
-		add_modifier = { name = nd_posture_approval_plus_1 }
-	}
-	else_if = {
-		limit = { var:nd_ig_stance <= -2 }
-		add_modifier = { name = nd_posture_approval_minus_2 }
-	}
-	else_if = {
-		limit = { var:nd_ig_stance <= -1 }
-		add_modifier = { name = nd_posture_approval_minus_1 }
 	}
 }
 
@@ -2115,21 +2138,6 @@ nd_ai_focus_pick = {
 # ----------------------------------------------------------------------------
 # INCIDENTS (§8)
 # ----------------------------------------------------------------------------
-# One meaningful-incident roll per week. Integer inner rolls retain the low
-# peacetime probabilities without truncation, while crisis exposure can reach
-# 35% per week. Debug forcing bypasses only the probability, not eligibility.
-nd_roll_incident = {
-	if = { limit = { has_variable = nd_debug_incident_odds } nd_fire_incident = yes }
-	else_if = {
-		limit = { nd_incident_weekly_permille <= 10 }
-		random = { chance = 1 random = { chance = nd_incident_tenth_permille nd_fire_incident = yes } }
-	}
-	else_if = {
-		limit = { nd_incident_weekly_permille <= 100 }
-		random = { chance = 10 random = { chance = nd_incident_permille_whole nd_fire_incident = yes } }
-	}
-	else = { random = { chance = nd_incident_weekly_percent nd_fire_incident = yes } }
-}
 
 # Meaningful families only. Which part of the week's exposure the incident
 # came from is drawn first, in proportion: the base part draws from every
@@ -2482,7 +2490,8 @@ nd_tactical_strike_resolve = {
 							NOT = { THIS = scope:attacking_country }
 							NOT = { THIS = scope:target_country }
 						}
-						change_relations = { country = scope:attacking_country value = nd_taboo_world_relations_tactical }
+						# Read on the striker: its price, not this country's.
+						change_relations = { country = scope:attacking_country value = scope:attacking_country.nd_taboo_world_relations_tactical }
 					}
 				}
 				nd_taboo_note_use = { KIND = tactical RETALIATION = no }
@@ -2703,10 +2712,38 @@ nd_claim_clear = {
 # (§11). Country scope = the attacker.
 nd_record_nuclear_use = {
 	save_scope_as = nd_rec_attacker
-	nd_exchange_note_launch = { ENEMY = $VICTIM$ }
+	# Every dispatched launch, including a response salvo, restarts the quiet
+	# clock and invalidates BOTH earlier decisions. It is called once per salvo
+	# by nd_record_nuclear_use, not once per warhead. A war already requested
+	# stays requested.
+	if = {
+		limit = { nd_in_peacetime_exchange_with = { ENEMY = $VICTIM$ } }
+		change_variable = { name = nd_exchange_revision add = 1 }
+		change_variable = { name = nd_exchange_salvos add = 1 }
+		set_variable = { name = nd_exchange_last_launch value = game_date }
+		set_variable = { name = nd_exchange_answer value = 0 }
+		if = { limit = { has_variable = nd_exchange_offer_sent } remove_variable = nd_exchange_offer_sent }
+		save_scope_as = nd_exchange_launching
+		$VICTIM$ = {
+			set_variable = { name = nd_exchange_revision value = scope:nd_exchange_launching.var:nd_exchange_revision }
+			set_variable = { name = nd_exchange_last_launch value = game_date }
+			set_variable = { name = nd_exchange_answer value = 0 }
+			if = { limit = { has_variable = nd_exchange_offer_sent } remove_variable = nd_exchange_offer_sent }
+		}
+	}
 	nd_log_context = yes
 	debug_log = "TE_NUCLEAR: type=action; action=nuclear_use; date=[TimeKeeper.GetCurrentDate.GetString]; country=[THIS.GetCountry.GetNameNoFormatting]; crisis=[SCOPE.ScriptValue('nd_log_crisis_id')|0]; exchange=[SCOPE.ScriptValue('nd_log_exchange_id')|0]"
+	# Private actors (te_pa_nk_effects.txt): our Anti-War organization's
+	# Grievance and outrage, once a launch; half for an answer to their strike.
+	te_pa_nk_shock_tt = { K = use }
 	hidden_effect = {
+		if = {
+			limit = { nd_was_struck_by = { ENEMY = $VICTIM$ } }
+			te_pa_nk_shock = { K = retal VERB = 455 }
+		}
+		else = {
+			te_pa_nk_shock = { K = use VERB = 454 }
+		}
 		# A strike outside a war (rework spec §8.5, dispute 6): the struck
 		# country remembers its striker for two years. Not an answer to the
 		# victim's own first strike: the country that fired first has no
@@ -2862,7 +2899,19 @@ nd_record_nuclear_use = {
 	# hidden_effect, so every strike's tooltip shows the price.
 	if = {
 		limit = { nd_is_civil_war_counterpart = { ENEMY = $VICTIM$ } }
-		nd_custody_struck_own_people = yes
+		# Country scope = the striker, from nd_record_nuclear_use outside its
+		# hidden_effect, so every strike's tooltip shows it. The same for every
+		# regime: a legitimacy blow that fades over twenty years (a second strike
+		# renews it) and a radical surge that the laws on speech and internal security
+		# shrink or enlarge (nd_own_strike_radicals).
+		add_modifier = {
+			name = nd_struck_own_people
+			years = 20
+			is_decaying = yes
+		}
+		add_radicals = {
+			value = nd_own_strike_radicals
+		}
 	}
 }
 
@@ -2987,111 +3036,12 @@ nd_reach_refresh = {
 	}
 }
 
-# Warning time (rework spec §7.4): nd_based_near, a list on an armed country
-# of the armed guests whose Nuclear Basing host is next to it (land or sea
-# coast: is_adjacent_to_country), rebuilt every week. Against a listed country
-# our effective survivability is 10 lower (nd_warning_penalty_*), whatever the
-# reach. Built from the armed countries' articles, the few that exist.
-# Country scope: a war with the country a crisis concession was made to ends
-# that concession's bar — the deployment bar, the covert bar, the orbital
-# freeze. A promise to it doesn't hold against its attack, or bind the side
-# that went to war over it.
-nd_crisis_bars_void_in_war = {
-	save_scope_as = nd_bv_self
-	if = {
-		limit = { var:nd_crisis_deploy_bar ?= { has_war_with = scope:nd_bv_self } }
-		remove_variable = nd_crisis_deploy_bar
-	}
-	if = {
-		limit = { var:nd_crisis_covert_bar ?= { has_war_with = scope:nd_bv_self } }
-		remove_variable = nd_crisis_covert_bar
-	}
-	if = {
-		limit = { var:nd_crisis_orbital_freeze ?= { has_war_with = scope:nd_bv_self } }
-		remove_variable = nd_crisis_orbital_freeze
-	}
-}
-
-# Country scope: while a deployment concession binds us (nd_crisis_deploy_bar,
-# nd_crisis_concede_deployment), missile defense switched back on in a state
-# next to that country goes off again within the week, and a player is told.
-# A production method has no script gate of its own, so the bar is kept here.
-nd_deploy_bar_enforce = {
-	if = {
-		limit = { has_variable = nd_crisis_deploy_bar }
-		var:nd_crisis_deploy_bar ?= { save_scope_as = nd_dbe_issuer }
-		if = {
-			limit = {
-				exists = scope:nd_dbe_issuer
-				any_scope_state = {
-					nd_state_has_missile_defense = yes
-					any_neighbouring_state = { owner = scope:nd_dbe_issuer }
-				}
-			}
-			every_scope_state = {
-				limit = {
-					nd_state_has_missile_defense = yes
-					any_neighbouring_state = { owner = scope:nd_dbe_issuer }
-				}
-				nd_missile_defense_off = yes
-			}
-			if = {
-				limit = { is_ai = no }
-				post_notification = nd_deploy_bar_enforced
-			}
-		}
-	}
-}
-
 # State scope: switch the military base's Missile Defense group to its "none"
 # method (state-scoped activate_production_method, as nuclear_strike_pm_restore).
 nd_missile_defense_off = {
-	activate_production_method = {
-		building_type = building_military_base
-		production_method = pm_no_missile_defense
-	}
-}
-
-nd_based_near_refresh = {
-	save_scope_as = nd_bn_self
-	if = {
-		limit = { has_variable_list = nd_based_near }
-		clear_variable_list = nd_based_near
-	}
-	if = {
-		limit = { nd_is_armed = yes }
-		every_country = {
-			limit = {
-				nd_is_armed = yes
-				NOT = { THIS = scope:nd_bn_self }
-			}
-			save_scope_as = nd_bn_guest
-			every_scope_treaty = {
-				every_scope_article = {
-					limit = {
-						has_type = nuclear_basing
-						source_country = scope:nd_bn_guest
-						target_country = {
-							NOT = { THIS = scope:nd_bn_self }
-							is_adjacent_to_country = scope:nd_bn_self
-						}
-					}
-					scope:nd_bn_self = {
-						if = {
-							limit = {
-								NOT = {
-									AND = {
-										has_variable_list = nd_based_near
-										is_target_in_variable_list = { name = nd_based_near target = scope:nd_bn_guest }
-									}
-								}
-							}
-							add_to_variable_list = { name = nd_based_near target = scope:nd_bn_guest }
-						}
-					}
-				}
-			}
-		}
+	te_activate_production_method = {
+		BUILDING = building_military_base
+		PM = pm_no_missile_defense
 	}
 }
 
@@ -3329,37 +3279,101 @@ nd_order_salvo = {
 			set_variable = { name = nd_salvo_victim_r value = scope:nd_salvo_victim.nd_redundancy }
 			while = {
 				count = nd_salvo_count_value
-				nd_salvo_warhead = yes
+				# One warhead: its target, then the dice the strike action rolls.
+				if = {
+					limit = { var:nuclear_weapon_stockpile > 0 }
+					scope:nd_salvo_victim = { nd_salvo_pick_target = yes }
+					# Only a warhead aimed at a state in reach flies (rework spec §7).
+					# The gates leave one to aim at; the flag, not exists = scope:
+					# target_state, says so, since the last warhead's scope is still set.
+					if = {
+						limit = { has_variable = nd_salvo_aimed }
+						remove_variable = nd_salvo_aimed
+						change_variable = { name = nuclear_weapon_stockpile subtract = 1 }
+						change_variable = { name = nd_salvo_fired add = 1 }
+						random_list = {
+							0 = {
+								modifier = nuclear_strike_success_chance
+								# A warhead landed: counted, then its damage. A Forces warhead hits the
+								# missile fields and bases (nd_counterforce_strike_damage); the others hit the
+								# state as the strike action does. Attacker scope.
+								nd_log_context = yes
+								debug_log = "TE_NUCLEAR: type=action; action=strategic_hit; date=[TimeKeeper.GetCurrentDate.GetString]; country=[THIS.GetCountry.GetNameNoFormatting]; crisis=[SCOPE.ScriptValue('nd_log_crisis_id')|0]; exchange=[SCOPE.ScriptValue('nd_log_exchange_id')|0]"
+								change_variable = { name = nd_salvo_landed add = 1 }
+								# The aftermath names a state a warhead hit, the capital first.
+								scope:target_state = { save_scope_as = nd_salvo_hit_state }
+								if = {
+									limit = { scope:target_state = { is_capital = yes } }
+									scope:target_state = { save_scope_as = nd_salvo_hit_capital }
+								}
+								# On the command, for the decapitation (§6.3): the capital, whatever the
+								# mission, and every state a Leadership warhead hits, the command's other
+								# sites (owner, 2026-11-19).
+								if = {
+									limit = {
+										OR = {
+											scope:target_state = { is_capital = yes }
+											var:nd_salvo_mission = 3
+										}
+									}
+									change_variable = { name = nd_salvo_command_landed add = 1 }
+								}
+								if = {
+									limit = { var:nd_salvo_mission = 2 }
+									change_variable = { name = nd_salvo_forces_landed add = 1 }
+									scope:target_state = { nd_counterforce_strike_damage = yes }
+								}
+								else = {
+									scope:target_state = { nuclear_industrial_strike = yes }
+								}
+							}
+							0 = {
+								modifier = nuclear_strike_fail_chance
+								nd_log_context = yes
+								debug_log = "TE_NUCLEAR: type=action; action=strategic_miss; date=[TimeKeeper.GetCurrentDate.GetString]; country=[THIS.GetCountry.GetNameNoFormatting]; crisis=[SCOPE.ScriptValue('nd_log_crisis_id')|0]; exchange=[SCOPE.ScriptValue('nd_log_exchange_id')|0]"
+							}
+						}
+					}
+				}
 			}
 			nd_salvo_aftermath = yes
-			nd_salvo_clear = yes
-		}
-	}
-}
-
-# One warhead: its target, then the dice the strike action rolls.
-nd_salvo_warhead = {
-	if = {
-		limit = { var:nuclear_weapon_stockpile > 0 }
-		scope:nd_salvo_victim = { nd_salvo_pick_target = yes }
-		# Only a warhead aimed at a state in reach flies (rework spec §7).
-		# The gates leave one to aim at; the flag, not exists = scope:
-		# target_state, says so, since the last warhead's scope is still set.
-		if = {
-			limit = { has_variable = nd_salvo_aimed }
-			remove_variable = nd_salvo_aimed
-			change_variable = { name = nuclear_weapon_stockpile subtract = 1 }
-			change_variable = { name = nd_salvo_fired add = 1 }
-			random_list = {
-				0 = {
-					modifier = nuclear_strike_success_chance
-					nd_salvo_hit = yes
+			# The salvo's working figures and marks go (not the panel's mission and size).
+			if = {
+				limit = { has_variable = nd_salvo_aimed }
+				remove_variable = nd_salvo_aimed
+			}
+			scope:nd_salvo_victim = {
+				every_scope_state = {
+					limit = { has_variable = nd_salvo_target }
+					remove_variable = nd_salvo_target
 				}
-				0 = {
-					modifier = nuclear_strike_fail_chance
-					nd_log_context = yes
-					debug_log = "TE_NUCLEAR: type=action; action=strategic_miss; date=[TimeKeeper.GetCurrentDate.GetString]; country=[THIS.GetCountry.GetNameNoFormatting]; crisis=[SCOPE.ScriptValue('nd_log_crisis_id')|0]; exchange=[SCOPE.ScriptValue('nd_log_exchange_id')|0]"
+				if = {
+					limit = { has_variable = nd_raze_tally_lost }
+					remove_variable = nd_raze_tally_lost
 				}
+				if = {
+					limit = { has_variable = nd_raze_tally_nat }
+					remove_variable = nd_raze_tally_nat
+				}
+			}
+			remove_variable = nd_salvo_count
+			remove_variable = nd_salvo_fired
+			remove_variable = nd_salvo_landed
+			remove_variable = nd_salvo_forces_landed
+			remove_variable = nd_salvo_command_landed
+			if = {
+				limit = { has_variable = nd_salvo_lead_alt }
+				remove_variable = nd_salvo_lead_alt
+			}
+			remove_variable = nd_salvo_destroyed
+			remove_variable = nd_salvo_victim_r
+			if = {
+				limit = { has_variable = nd_salvo_sqrt }
+				remove_variable = nd_salvo_sqrt
+			}
+			if = {
+				limit = { has_variable = nd_salvo_world_rel }
+				remove_variable = nd_salvo_world_rel
 			}
 		}
 	}
@@ -3552,41 +3566,6 @@ nd_salvo_aim_here = {
 	scope:nd_salvo_attacker = { set_variable = nd_salvo_aimed }
 }
 
-# A warhead landed: counted, then its damage. A Forces warhead hits the
-# missile fields and bases (nd_counterforce_strike_damage); the others hit the
-# state as the strike action does. Attacker scope.
-nd_salvo_hit = {
-	nd_log_context = yes
-	debug_log = "TE_NUCLEAR: type=action; action=strategic_hit; date=[TimeKeeper.GetCurrentDate.GetString]; country=[THIS.GetCountry.GetNameNoFormatting]; crisis=[SCOPE.ScriptValue('nd_log_crisis_id')|0]; exchange=[SCOPE.ScriptValue('nd_log_exchange_id')|0]"
-	change_variable = { name = nd_salvo_landed add = 1 }
-	# The aftermath names a state a warhead hit, the capital first.
-	scope:target_state = { save_scope_as = nd_salvo_hit_state }
-	if = {
-		limit = { scope:target_state = { is_capital = yes } }
-		scope:target_state = { save_scope_as = nd_salvo_hit_capital }
-	}
-	# On the command, for the decapitation (§6.3): the capital, whatever the
-	# mission, and every state a Leadership warhead hits, the command's other
-	# sites (owner, 2026-11-19).
-	if = {
-		limit = {
-			OR = {
-				scope:target_state = { is_capital = yes }
-				var:nd_salvo_mission = 3
-			}
-		}
-		change_variable = { name = nd_salvo_command_landed add = 1 }
-	}
-	if = {
-		limit = { var:nd_salvo_mission = 2 }
-		change_variable = { name = nd_salvo_forces_landed add = 1 }
-		scope:target_state = { nd_counterforce_strike_damage = yes }
-	}
-	else = {
-		scope:target_state = { nuclear_industrial_strike = yes }
-	}
-}
-
 # After the last warhead, once for the salvo, in order: what the warheads
 # destroyed (§6.2) and whether they cut the command (§6.3), both before the
 # victim hears; the claim; the record, scaled by the square root of the
@@ -3677,7 +3656,57 @@ nd_salvo_aftermath = {
 	}
 	nd_log_context = yes
 	debug_log = "TE_NUCLEAR: type=salvo; mission=[THIS.Var('nd_salvo_mission').GetValue|0]; size=[THIS.Var('nd_salvo_count').GetValue|0]; landed=[THIS.Var('nd_salvo_landed').GetValue|0]; date=[TimeKeeper.GetCurrentDate.GetString]; country=[THIS.GetCountry.GetNameNoFormatting]; crisis=[SCOPE.ScriptValue('nd_log_crisis_id')|0]; exchange=[SCOPE.ScriptValue('nd_log_exchange_id')|0]"
-	nd_salvo_targets_self_check = yes
+	# Two checks (TE_SELF_CHECK), each once a game, attacker scope, before
+	# nd_salvo_clear. nd_salvo_count, at the first salvo ordered with two or more
+	# warheads, any mission: the loop fired the count it was given (while = {
+	# count = <script value> }); gated on the count, so a loop that ran short
+	# reports BROKEN. nd_salvo_targets, at the first Cities salvo that fired two
+	# or more on a country with two or more states, with its own flag so an
+	# earlier Forces or Leadership salvo doesn't use it up: the marks spread the
+	# warheads over at least two (a mark a later pick in the same effect can see).
+	if = {
+		limit = {
+			NOT = { has_global_variable = nd_salvo_count_self_check_done }
+			var:nd_salvo_count >= 2
+		}
+		set_global_variable = nd_salvo_count_self_check_done
+		if = {
+			limit = { var:nd_salvo_fired = var:nd_salvo_count }
+			debug_log = "TE_SELF_CHECK OK nd_salvo_count mission=[THIS.Var('nd_salvo_mission').GetValue|0] fired=[THIS.Var('nd_salvo_fired').GetValue|0] of=[THIS.Var('nd_salvo_count').GetValue|0] (the salvo fired the count it was given)"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN nd_salvo_count mission=[THIS.Var('nd_salvo_mission').GetValue|0] fired=[THIS.Var('nd_salvo_fired').GetValue|0] of=[THIS.Var('nd_salvo_count').GetValue|0] (the salvo fired fewer than its count; see docs/testing/nuclear-playtest.md)"
+		}
+	}
+	if = {
+		limit = {
+			NOT = { has_global_variable = nd_salvo_targets_self_check_done }
+			var:nd_salvo_mission = 1
+			var:nd_salvo_fired >= 2
+			scope:nd_salvo_victim = {
+				any_scope_state = {
+					count >= 2
+					always = yes
+				}
+			}
+		}
+		set_global_variable = nd_salvo_targets_self_check_done
+		set_variable = { name = nd_salvo_marked value = 0 }
+		scope:nd_salvo_victim = {
+			every_scope_state = {
+				limit = { has_variable = nd_salvo_target }
+				scope:nd_salvo_attacker = { change_variable = { name = nd_salvo_marked add = 1 } }
+			}
+		}
+		if = {
+			limit = { var:nd_salvo_marked >= 2 }
+			debug_log = "TE_SELF_CHECK OK nd_salvo_targets fired=[THIS.Var('nd_salvo_fired').GetValue|0] states=[THIS.Var('nd_salvo_marked').GetValue|0] (a Cities salvo spread its warheads)"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN nd_salvo_targets fired=[THIS.Var('nd_salvo_fired').GetValue|0] states=[THIS.Var('nd_salvo_marked').GetValue|0] (a Cities salvo put every warhead on one state; see docs/testing/nuclear-playtest.md)"
+		}
+		remove_variable = nd_salvo_marked
+	}
 }
 
 # The record of a salvo that landed: nuclear_first_strike's, each figure times
@@ -3859,101 +3888,6 @@ nd_salvo_decapitation = {
 		remove_variable = nd_dc_landed
 		remove_variable = nd_dc_r
 		remove_variable = nd_dc_chance
-	}
-}
-
-# Two checks (TE_SELF_CHECK), each once a game, attacker scope, before
-# nd_salvo_clear. nd_salvo_count, at the first salvo ordered with two or more
-# warheads, any mission: the loop fired the count it was given (while = {
-# count = <script value> }); gated on the count, so a loop that ran short
-# reports BROKEN. nd_salvo_targets, at the first Cities salvo that fired two
-# or more on a country with two or more states, with its own flag so an
-# earlier Forces or Leadership salvo doesn't use it up: the marks spread the
-# warheads over at least two (a mark a later pick in the same effect can see).
-nd_salvo_targets_self_check = {
-	if = {
-		limit = {
-			NOT = { has_global_variable = nd_salvo_count_self_check_done }
-			var:nd_salvo_count >= 2
-		}
-		set_global_variable = nd_salvo_count_self_check_done
-		if = {
-			limit = { var:nd_salvo_fired = var:nd_salvo_count }
-			debug_log = "TE_SELF_CHECK OK nd_salvo_count mission=[THIS.Var('nd_salvo_mission').GetValue|0] fired=[THIS.Var('nd_salvo_fired').GetValue|0] of=[THIS.Var('nd_salvo_count').GetValue|0] (the salvo fired the count it was given)"
-		}
-		else = {
-			debug_log = "TE_SELF_CHECK BROKEN nd_salvo_count mission=[THIS.Var('nd_salvo_mission').GetValue|0] fired=[THIS.Var('nd_salvo_fired').GetValue|0] of=[THIS.Var('nd_salvo_count').GetValue|0] (the salvo fired fewer than its count; see docs/testing/nuclear-playtest.md)"
-		}
-	}
-	if = {
-		limit = {
-			NOT = { has_global_variable = nd_salvo_targets_self_check_done }
-			var:nd_salvo_mission = 1
-			var:nd_salvo_fired >= 2
-			scope:nd_salvo_victim = {
-				any_scope_state = {
-					count >= 2
-					always = yes
-				}
-			}
-		}
-		set_global_variable = nd_salvo_targets_self_check_done
-		set_variable = { name = nd_salvo_marked value = 0 }
-		scope:nd_salvo_victim = {
-			every_scope_state = {
-				limit = { has_variable = nd_salvo_target }
-				scope:nd_salvo_attacker = { change_variable = { name = nd_salvo_marked add = 1 } }
-			}
-		}
-		if = {
-			limit = { var:nd_salvo_marked >= 2 }
-			debug_log = "TE_SELF_CHECK OK nd_salvo_targets fired=[THIS.Var('nd_salvo_fired').GetValue|0] states=[THIS.Var('nd_salvo_marked').GetValue|0] (a Cities salvo spread its warheads)"
-		}
-		else = {
-			debug_log = "TE_SELF_CHECK BROKEN nd_salvo_targets fired=[THIS.Var('nd_salvo_fired').GetValue|0] states=[THIS.Var('nd_salvo_marked').GetValue|0] (a Cities salvo put every warhead on one state; see docs/testing/nuclear-playtest.md)"
-		}
-		remove_variable = nd_salvo_marked
-	}
-}
-
-# The salvo's working figures and marks go (not the panel's mission and size).
-nd_salvo_clear = {
-	if = {
-		limit = { has_variable = nd_salvo_aimed }
-		remove_variable = nd_salvo_aimed
-	}
-	scope:nd_salvo_victim = {
-		every_scope_state = {
-			limit = { has_variable = nd_salvo_target }
-			remove_variable = nd_salvo_target
-		}
-		if = {
-			limit = { has_variable = nd_raze_tally_lost }
-			remove_variable = nd_raze_tally_lost
-		}
-		if = {
-			limit = { has_variable = nd_raze_tally_nat }
-			remove_variable = nd_raze_tally_nat
-		}
-	}
-	remove_variable = nd_salvo_count
-	remove_variable = nd_salvo_fired
-	remove_variable = nd_salvo_landed
-	remove_variable = nd_salvo_forces_landed
-	remove_variable = nd_salvo_command_landed
-	if = {
-		limit = { has_variable = nd_salvo_lead_alt }
-		remove_variable = nd_salvo_lead_alt
-	}
-	remove_variable = nd_salvo_destroyed
-	remove_variable = nd_salvo_victim_r
-	if = {
-		limit = { has_variable = nd_salvo_sqrt }
-		remove_variable = nd_salvo_sqrt
-	}
-	if = {
-		limit = { has_variable = nd_salvo_world_rel }
-		remove_variable = nd_salvo_world_rel
 	}
 }
 
@@ -4294,23 +4228,6 @@ nd_plan_step_size = {
 	}
 }
 
-# Op 79: the order goes to the Launch Order (nuclear_weapon_events.31), where
-# it is confirmed or stood down; a panel button has no confirmation box, and
-# the event re-checks every gate at the moment of the launch.
-nd_plan_order = {
-	custom_tooltip = nd_tt_plan_order
-	set_variable = nd_plan_click
-	if = {
-		limit = { has_variable = nd_plan_click }
-		remove_variable = nd_plan_click
-		if = {
-			limit = { exists = var:nd_plan_enemy }
-			var:nd_plan_enemy = { save_scope_as = nd_salvo_victim }
-			trigger_event = { id = nuclear_weapon_events.31 popup = yes }
-		}
-	}
-}
-
 # ----------------------------------------------------------------------------
 # INCIDENT CONSEQUENCES — called from events/nuclear_incident_events.txt
 # ----------------------------------------------------------------------------
@@ -4433,27 +4350,6 @@ nd_inquiry_conceal = {
 	set_variable = { name = nd_concealed_incident value = 1 }
 }
 
-nd_inquiry_punish_skeptic = {
-	custom_tooltip = nd_tt_inquiry_punish
-	set_variable = { name = nd_punished_skeptic value = 1 }
-	every_interest_group = {
-		limit = { nd_ig_is_militarist = yes }
-		add_modifier = {
-			name = ig_approval_positive_modifier
-			days = short_modifier_time
-			is_decaying = yes
-		}
-	}
-	every_interest_group = {
-		limit = { nd_ig_is_restraint = yes }
-		add_modifier = {
-			name = ig_approval_negative_modifier
-			days = short_modifier_time
-			is_decaying = yes
-		}
-	}
-}
-
 # After the incident's own event (the `after` of .3, .20 and .30): if its
 # launch broke our no-first-use pledge (nd_nfu_unordered_breach, written by
 # nd_record_nuclear_use), the government decides what to do with the pledge
@@ -4517,35 +4413,6 @@ nd_accident_site_abroad = {
 	}
 	else = {
 		debug_log = "TE_SELF_CHECK BROKEN nd_accident_host_pick: [THIS.GetCountry.GetNameNoFormatting]'s accident found no host, though nuclear_incident.30's check had found one; it happened at home"
-	}
-}
-
-# A weapons accident: local contamination in the state the event picked
-# (scope:nd_accident_state, ours or a host's), and a public scandal.
-nd_accident_local_damage = {
-	if = {
-		limit = { exists = scope:nd_accident_state }
-		scope:nd_accident_state = {
-			add_modifier = {
-				name = nd_weapons_accident_contamination
-				years = 3
-				is_decaying = yes
-			}
-			state_region = {
-				add_devastation = 10
-			}
-		}
-	}
-}
-
-# A lost weapon is a lost weapon.
-nd_accident_lose_warhead = {
-	custom_tooltip = {
-		text = use_one_nuke_desc
-		if = {
-			limit = { nd_is_armed = yes }
-			change_variable = { name = nuclear_weapon_stockpile subtract = 1 }
-		}
 	}
 }
 
@@ -4781,10 +4648,75 @@ nd_country_monthly_cleanup = {
 	# A government losing a revolution while armed is asked what becomes of
 	# its warheads; a custodian's help lapses with the civil war.
 	nd_cw_monthly_check = yes
-	nd_crisis_freeze_monthly = yes
+	# A conceded programme freeze (dispute 4, nd_crisis_act_yield) binds the
+	# nation, not the regime (#758; the continuity ruling of #460-#465). The
+	# ten-year timed modifier carries it in normal play; nd_crisis_freeze_months,
+	# set beside it at 122, is what a revolution's winner inherits, since the
+	# winner takes the loser's variables but none of its modifiers. While the
+	# countdown runs, a country without the modifier gets it back without a
+	# duration (add_modifier takes no computed one) and is marked
+	# nd_crisis_freeze_untimed; when the countdown ends, that copy goes. The
+	# countdown is in country pulses, which come every 30 days, not per calendar
+	# month (scripting_best_practices.md § "`on_monthly_pulse_country` Is a
+	# 30-Day Timer"): the first within 30 days of the concession, the 121st, the
+	# last that reads the modifier, at most 3,630 days after it, before the timed
+	# copy's 3,650 run out, so normal play never re-adds it. An untimed copy on a
+	# winner goes at the 122nd, between day 3,630 and 3,660. Every country,
+	# monthly (nd_country_monthly_cleanup): the frozen target need not have the
+	# entry.
+	if = {
+		limit = { has_variable = nd_crisis_freeze_months }
+		if = {
+			limit = { var:nd_crisis_freeze_months > 1 }
+			change_variable = { name = nd_crisis_freeze_months subtract = 1 }
+			if = {
+				limit = { NOT = { has_modifier = nd_crisis_programme_freeze } }
+				add_modifier = { name = nd_crisis_programme_freeze }
+				set_variable = nd_crisis_freeze_untimed
+				nd_log_context = yes
+				debug_log = "TE_NUCLEAR: type=action; action=crisis_freeze_restored; months_left=[THIS.Var('nd_crisis_freeze_months').GetValue|0]; date=[TimeKeeper.GetCurrentDate.GetString]; country=[THIS.GetCountry.GetNameNoFormatting]; crisis=[SCOPE.ScriptValue('nd_log_crisis_id')|0]; exchange=[SCOPE.ScriptValue('nd_log_exchange_id')|0]"
+			}
+		}
+		else = {
+			remove_variable = nd_crisis_freeze_months
+			if = {
+				limit = { has_variable = nd_crisis_freeze_untimed }
+				remove_modifier = nd_crisis_programme_freeze
+				remove_variable = nd_crisis_freeze_untimed
+			}
+		}
+	}
 	# Warheads unaccounted for that someone is paying to find
 	# (nuclear_loose_effects.txt).
-	nd_loose_monthly = yes
+	# Country scope, from nd_country_monthly_cleanup (every country, monthly).
+	# While warheads from our line are unaccounted for, someone paying to secure
+	# our arsenal (nuclear_security_assistance) may find one; so may the
+	# cooperation of the UN's physical-protection convention, if we are a party.
+	# Each has its own chance.
+	if = {
+		limit = {
+			has_game_rule = nuclear_weapons_enabled
+			nd_loose_has_line = yes
+			nd_has_security_assistance = yes
+		}
+		random = {
+			chance = nd_loose_assistance_chance
+			nd_loose_recover_from_line = { HOW = 3 }
+			nd_loose_tell_recovery = { WHO = ROOT HOW = 3 }
+		}
+	}
+	if = {
+		limit = {
+			has_game_rule = nuclear_weapons_enabled
+			nd_loose_has_line = yes
+			has_variable = un_physical_protection_modifier_on
+		}
+		random = {
+			chance = nd_loose_convention_chance
+			nd_loose_recover_from_line = { HOW = 4 }
+			nd_loose_tell_recovery = { WHO = ROOT HOW = 4 }
+		}
+	}
 	# Pulled back for a civil war that is over: the forces may be raised again.
 	# The rebel country tells whether one is still being fought
 	# (nd_in_civil_war); any_civil_war iterates the ones still brewing.

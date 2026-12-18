@@ -413,6 +413,7 @@ _CURATED_VALID: frozenset[str] = frozenset({
     "parent",   # create_container = { parent = ... } / container iterator filter (1.13.10+; unused by vanilla script)
     "tags",     # create_container = { tags = { ... } } / container iterator filter (1.13.10+; unused by vanilla script)
     "add_ownership",  # building effect: add_ownership = { country = { ... levels = N } }
+    "company",  # add_ownership = { company = { type = X country = Y levels = N } } (read in game, PR #2634) and create_treaty's article input
     "color",    # create_dynamic_country / flag colour block: color = { R G B }
     "law_type", # law-scope trigger: any_active_law = { law_type = law_type:law_x }
     "trade_center",  # market -> trade-center-state scope change

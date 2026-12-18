@@ -128,8 +128,8 @@
   "de": "Warengeld"
  },
  "law_commodity_money_desc": {
-  "en": "A commodity, such as gold or silver, is used directly as currency. A national bank can set a discount rate on it, but can make credit no more than a point cheaper than the world's, or three points costlier — the coin is the metal, and metal leaves for wherever it earns more.",
-  "de": "Eine Ware wie Gold oder Silber dient unmittelbar als Zahlungsmittel. Eine Nationalbank kann darauf einen Diskontsatz festlegen, doch Kredit höchstens einen Punkt günstiger oder drei Punkte teurer machen als anderswo in der Welt — die Münze ist das Metall, und Metall wandert dorthin, wo es mehr einbringt."
+  "en": "A commodity, such as gold or silver, is used directly as currency. A national bank can set a discount rate on it. The bank can make credit no more than a point cheaper than the world's, or three points costlier. The coin is the metal, and metal leaves for wherever it earns more.",
+  "de": "Eine Ware wie Gold oder Silber dient unmittelbar als Zahlungsmittel. Eine Nationalbank kann darauf einen Diskontsatz festlegen. Die Bank kann Kredit höchstens einen Punkt günstiger oder drei Punkte teurer machen als anderswo in der Welt. Die Münze ist das Metall, und Metall wandert dorthin, wo es mehr einbringt."
  },
  "law_communal_child_rearing": {
   "en": "Communal Child-Rearing",
@@ -176,8 +176,8 @@
   "de": "Creative Commons"
  },
  "law_creative_commons_desc": {
-  "en": "Intellectual property protection is based on a Creative Commons philosophy, which encourages sharing and collaboration. Creators can choose from various licenses to determine how their works may be used, adapted, or redistributed by others.",
-  "de": "Der Schutz geistigen Eigentums beruht auf der Philosophie von Creative Commons, die Teilen und Zusammenarbeit fördert. Urheber können aus verschiedenen Lizenzen wählen, um festzulegen, wie ihre Werke von anderen genutzt, bearbeitet oder weiterverbreitet werden dürfen."
+  "en": "Copyright is short and full of exceptions, and the works the state pays for, from textbooks to broadcasts, are released for anyone to share and adapt. Patents are granted and enforced as usual.",
+  "de": "Das Urheberrecht ist kurz und voller Ausnahmen, und die vom Staat bezahlten Werke, von Schulbüchern bis zu Sendungen, werden zum Teilen und Bearbeiten für alle freigegeben. Patente werden wie üblich erteilt und durchgesetzt."
  },
  "law_decentralized_cryptocurrency": {
   "en": "Decentralized Cryptocurrency",
@@ -768,12 +768,12 @@
   "de": "Der Staat hat keine Politik zur Steuerung globaler digitaler Netzwerke."
  },
  "law_no_ip_protection": {
-  "en": "No IP Protection",
-  "de": "Kein Schutz geistigen Eigentums"
+  "en": "Minimal IP Protection",
+  "de": "Minimaler Schutz geistigen Eigentums"
  },
  "law_no_ip_protection_desc": {
-  "en": "Intellectual property is not recognized or protected, allowing for open creation, distribution, and use of inventions, artistic works, and other forms of intellectual property without legal consequences or restrictions.",
-  "de": "Geistiges Eigentum wird weder anerkannt noch geschützt, sodass Erfindungen, künstlerische Werke und andere Formen geistigen Eigentums frei geschaffen, verbreitet und genutzt werden können, ohne rechtliche Folgen oder Beschränkungen."
+  "en": "Patents, copyrights and trademarks are weak or absent. Terms are short, registration is costly and the courts seldom act on infringement, so what one firm invents or publishes, its rivals copy freely.",
+  "de": "Patente, Urheberrechte und Marken sind schwach oder fehlen. Die Fristen sind kurz, die Anmeldung ist teuer, und die Gerichte gehen selten gegen Verstöße vor, sodass Rivalen frei kopieren, was ein Unternehmen erfindet oder veröffentlicht."
  },
  "law_no_ministry_of_commerce": {
   "en": "No Ministry of Commerce",
@@ -908,8 +908,8 @@
   "de": "Besitz durch Nutzung"
  },
  "law_non_inheritable_usage_rights_desc": {
-  "en": "Land and workshops belong to those who work them, not to an owner who can bequeath them. When a holder dies, the commune that uses the holding reallocates it; nothing passes to the state. With nothing to leave their children, families save less.",
-  "de": "Land und Werkstätten gehören denen, die sie bearbeiten, nicht einem Eigentümer, der sie vererben könnte. Stirbt ein Inhaber, vergibt die Gemeinde, die den Besitz nutzt, ihn neu; nichts fällt an den Staat. Da sie ihren Kindern nichts hinterlassen können, sparen Familien weniger."
+  "en": "Land and workshops belong to those who work them, not to an owner who can bequeath them. When a holder dies, the commune that uses the holding reallocates it. Nothing passes to the state. With nothing to leave their children, families save less.",
+  "de": "Land und Werkstätten gehören denen, die sie bearbeiten, nicht einem Eigentümer, der sie vererben könnte. Stirbt ein Inhaber, vergibt die Gemeinde, die den Besitz nutzt, ihn neu. Nichts fällt an den Staat. Da sie ihren Kindern nichts hinterlassen können, sparen Familien weniger."
  },
  "law_open_government": {
   "en": "Open Government",
@@ -924,16 +924,16 @@
   "de": "Open-Source-Genetik"
  },
  "law_open_source_genetics_desc": {
-  "en": "The genetic code is the shared heritage of all life; research and modification are placed in the public domain to accelerate progress.",
-  "de": "Der genetische Code ist das gemeinsame Erbe allen Lebens; Forschung und Veränderung werden der Allgemeinheit zugänglich gemacht, um den Fortschritt zu beschleunigen."
+  "en": "The genetic code is the shared heritage of all life. Research and modification are placed in the public domain to accelerate progress.",
+  "de": "Der genetische Code ist das gemeinsame Erbe allen Lebens. Forschung und Veränderung werden der Allgemeinheit zugänglich gemacht, um den Fortschritt zu beschleunigen."
  },
  "law_open_source_innovation": {
   "en": "Open Source Innovation",
   "de": "Open-Source-Innovation"
  },
  "law_open_source_innovation_desc": {
-  "en": "Intellectual property protection is geared towards fostering innovation and collaboration, with a focus on open-source [Concept('concept_power_bloc_principle', 'principles')]. Creators are encouraged to share their work, while still retaining certain rights and receiving recognition for their contributions.",
-  "de": "Der Schutz geistigen Eigentums ist darauf ausgerichtet, Innovation und Zusammenarbeit zu fördern, mit Schwerpunkt auf Open-Source-[Concept('concept_power_bloc_principle', 'Prinzipien')]. Urheber werden ermutigt, ihre Arbeit zu teilen, behalten dabei aber bestimmte Rechte und erhalten Anerkennung für ihre Beiträge."
+  "en": "Patents are narrow and easily licensed. The state can compel a holder to license a medicine or a machine, software cannot be patented, and the research it funds is published openly. Copyright is protected as usual.",
+  "de": "Patente sind eng gefasst und leicht lizenzierbar. Der Staat kann einen Inhaber zwingen, ein Medikament oder eine Maschine zu lizenzieren, Software kann nicht patentiert werden, und die von ihm finanzierte Forschung wird offen veröffentlicht. Das Urheberrecht wird wie üblich geschützt."
  },
  "law_open_weights": {
   "en": "Open Weights",
@@ -992,8 +992,8 @@
   "de": "Primogenitur und Fideikommiss"
  },
  "law_primogeniture_desc": {
-  "en": "The eldest son inherits the estate whole, and entail binds each heir to pass it on undivided. The great houses last for generations; the younger sons make their way in the army, the church, the colonies and the city.",
-  "de": "Der älteste Sohn erbt das Gut ungeteilt, und das Fideikommiss verpflichtet jeden Erben, es ungeteilt weiterzugeben. Die großen Häuser überdauern Generationen; die jüngeren Söhne suchen ihr Auskommen in Armee, Kirche, Kolonien und Stadt."
+  "en": "The eldest son inherits the estate whole, and entail binds each heir to pass it on undivided. The great houses last for generations. The younger sons make their way in the army, the church, the colonies and the city.",
+  "de": "Der älteste Sohn erbt das Gut ungeteilt, und das Fideikommiss verpflichtet jeden Erben, es ungeteilt weiterzugeben. Die großen Häuser überdauern Generationen. Die jüngeren Söhne suchen ihr Auskommen in Armee, Kirche, Kolonien und Stadt."
  },
  "law_private_ai_labs": {
   "en": "Private Labs",
@@ -1152,8 +1152,8 @@
   "de": "Staatliches geistiges Eigentum"
  },
  "law_state_intellectual_property_desc": {
-  "en": "Patents, copyrights, and industrial designs are owned by the state and licensed freely to domestic firms; foreign access is gated and expensive. State research bureaus coordinate where private R&D would otherwise duplicate effort, but the apparatus consumes administrative capacity and starves the capitalist [concept_investment_pool] of monopoly rents.",
-  "de": "Patente, Urheberrechte und Geschmacksmuster gehören dem Staat und werden inländischen Firmen frei lizenziert; ausländischer Zugang ist beschränkt und teuer. Staatliche Forschungsbehörden koordinieren, wo private Forschung und Entwicklung sonst doppelte Arbeit leisten würde, doch der Apparat verschlingt Verwaltungskapazität und entzieht dem kapitalistischen [concept_investment_pool] die Monopolgewinne."
+  "en": "Patents, copyrights, and industrial designs are owned by the state and licensed freely to domestic firms. Foreign access is gated and expensive. State research bureaus coordinate where private R&D would otherwise duplicate effort, but the apparatus consumes administrative capacity and starves the capitalist [concept_investment_pool] of monopoly rents.",
+  "de": "Patente, Urheberrechte und Geschmacksmuster gehören dem Staat und werden inländischen Firmen frei lizenziert. Ausländischer Zugang ist beschränkt und teuer. Staatliche Forschungsbehörden koordinieren, wo private Forschung und Entwicklung sonst doppelte Arbeit leisten würde, doch der Apparat verschlingt Verwaltungskapazität und entzieht dem kapitalistischen [concept_investment_pool] die Monopolgewinne."
  },
  "law_state_led_language_reform": {
   "en": "State-Led Language Reform",
@@ -1168,8 +1168,8 @@
   "de": "Staatliches Bankwesen"
  },
  "law_state_owned_banking_desc": {
-  "en": "Private banks have been dissolved or absorbed; all credit allocation is conducted by state-owned institutions answering to the central plan. The cycle of speculative excess and crash is replaced with the steady drumbeat of administrative capacity, but capitalist investment dries up.",
-  "de": "Private Banken wurden aufgelöst oder übernommen; die gesamte Kreditvergabe erfolgt durch staatliche Institute, die dem Zentralplan unterstehen. Der Kreislauf aus spekulativen Exzessen und Zusammenbrüchen weicht dem gleichmäßigen Takt administrativer Kapazität, doch kapitalistische Investitionen versiegen."
+  "en": "Private banks have been dissolved or absorbed. All credit allocation is conducted by state-owned institutions answering to the central plan. The cycle of speculative excess and crash is replaced with the steady drumbeat of administrative capacity, but capitalist investment dries up.",
+  "de": "Private Banken wurden aufgelöst oder übernommen. Die gesamte Kreditvergabe erfolgt durch staatliche Institute, die dem Zentralplan unterstehen. Der Kreislauf aus spekulativen Exzessen und Zusammenbrüchen weicht dem gleichmäßigen Takt administrativer Kapazität, doch kapitalistische Investitionen versiegen."
  },
  "law_state_secrets": {
   "en": "State Secrets",
@@ -1376,16 +1376,16 @@
   "de": "Automatisierungspolitik"
  },
  "lawgroup_automation_policy_desc": {
-  "en": "Whether robots and AI may do the work people did, and who gains when they do. [GetLawType('law_robot_tax').GetName] and [GetLawType('law_automation_dividend').GetName] scale with our automated share, now #v [GetPlayer.MakeScope.ScriptValue('te_ap_share_display')|%0]#!: the part of our automatable building levels that run a robotic or AI-managed [concept_production_method]. Under [GetLawType('law_unrestricted_automation').GetName] a rise in the share puts workers out of work, at half the cost under [GetLawType('law_robot_tax').GetName]; last year it rose #v [GetPlayer.MakeScope.ScriptValue('te_ap_disp_rise_display')|1]#! points.",
-  "de": "Ob Roboter und KI die Arbeit übernehmen dürfen, die Menschen verrichteten, und wer davon profitiert. [GetLawType('law_robot_tax').GetName] und [GetLawType('law_automation_dividend').GetName] skalieren mit unserem Automatisierungsanteil, derzeit #v [GetPlayer.MakeScope.ScriptValue('te_ap_share_display')|%0]#!: dem Anteil unserer automatisierbaren Gebäudestufen, die eine robotische oder KI-verwaltete [concept_production_method] nutzen. Unter [GetLawType('law_unrestricted_automation').GetName] macht ein Anstieg des Anteils Arbeiter arbeitslos, unter [GetLawType('law_robot_tax').GetName] zu halben Kosten; im vergangenen Jahr stieg er um #v [GetPlayer.MakeScope.ScriptValue('te_ap_disp_rise_display')|1]#! Punkte."
+  "en": "Whether robots and AI may do the work people did, and who gains when they do. [GetLawType('law_robot_tax').GetName] and [GetLawType('law_automation_dividend').GetName] scale with our automated share, now #v [GetPlayer.MakeScope.ScriptValue('te_ap_share_display')|%0]#!: the part of our automatable building levels that run a robotic or AI-managed [concept_production_method]. Under [GetLawType('law_unrestricted_automation').GetName] a rise in the share puts workers out of work. Under [GetLawType('law_robot_tax').GetName] that cost is halved. Last year the share rose #v [GetPlayer.MakeScope.ScriptValue('te_ap_disp_rise_display')|1]#! points.",
+  "de": "Ob Roboter und KI die Arbeit übernehmen dürfen, die Menschen verrichteten, und wer davon profitiert. [GetLawType('law_robot_tax').GetName] und [GetLawType('law_automation_dividend').GetName] skalieren mit unserem Automatisierungsanteil, derzeit #v [GetPlayer.MakeScope.ScriptValue('te_ap_share_display')|%0]#!: dem Anteil unserer automatisierbaren Gebäudestufen, die eine robotische oder KI-verwaltete [concept_production_method] nutzen. Unter [GetLawType('law_unrestricted_automation').GetName] macht ein Anstieg des Anteils Arbeiter arbeitslos. Unter [GetLawType('law_robot_tax').GetName] werden diese Kosten halbiert. Im vergangenen Jahr stieg der Anteil um #v [GetPlayer.MakeScope.ScriptValue('te_ap_disp_rise_display')|1]#! Punkte."
  },
  "lawgroup_bodily_autonomy": {
   "en": "Bodily Autonomy",
   "de": "Körperliche Selbstbestimmung"
  },
  "lawgroup_bodily_autonomy_desc": {
-  "en": "How far people may change the way their bodies look, from skin and sex characteristics to fur and tails, and at the last whether a change may be passed on to children, who are then born citizens in a body of their own. What a body can do is a separate question, for the [concept_human_augmentation_system] laws.",
-  "de": "Wie weit Menschen verändern dürfen, wie ihr Körper aussieht, von Haut und Geschlechtsmerkmalen bis zu Fell und Schwänzen, und zuletzt, ob eine Veränderung an Kinder weitergegeben werden darf, die dann als Bürger in einem eigenen Körper geboren werden. Was ein Körper leisten kann, ist eine eigene Frage, für die Gesetze zur [Concept('concept_human_augmentation_system', 'Menschlichen Augmentierung')]."
+  "en": "How far people may change the way their bodies look, from skin and sex characteristics to fur and tails. At the far end, the question is whether a change may be passed on to children, who are then born citizens in a body of their own. What a body can do is a separate question, for the [concept_human_augmentation_system] laws.",
+  "de": "Wie weit Menschen verändern dürfen, wie ihr Körper aussieht, von Haut und Geschlechtsmerkmalen bis zu Fell und Schwänzen. Am äußersten Ende steht die Frage, ob eine Veränderung an Kinder weitergegeben werden darf, die dann als Bürger in einem eigenen Körper geboren werden. Was ein Körper leisten kann, ist eine eigene Frage, für die Gesetze zur [Concept('concept_human_augmentation_system','Menschlichen Augmentierung')]."
  },
  "lawgroup_criminal_justice": {
   "en": "Criminal Justice",

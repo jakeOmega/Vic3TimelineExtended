@@ -349,7 +349,7 @@ class RuleTest(unittest.TestCase):
         branch = list(items(monthly[1][1]))
         self.assertEqual(branch[0][0], "limit")
         self.assertEqual(list(items(branch[0][1])), [("is_country_alive", "yes"), ("exists", "market")])
-        # such a country's Concession Privileges come off there: its quarter, their one refresh site, never comes
+        # such a country's Concession Subsidies come off there: its quarter, their one refresh site, never comes
         # (the Concessions track's C3; the reviewers' item 6, 2026-11-29)
         last = list(items(monthly[2][1]))
         self.assertEqual(last, [("limit", {"has_modifier": ("=", "te_pa_cn_host_privileges")}),
@@ -373,35 +373,54 @@ class RowsTest(unittest.TestCase):
         sync = core["te_pa_row_sync"][1]
         cls.written = set()
         # Organizations A1a: the sync's movement branch calls te_pa_org_row_copy for an organization, which copies its
-        # secret holdings through te_pa_org_row_secret (H = cell, arm); their writes are the sync's.
+        # network and wing through te_pa_org_row_hold (H = cell, arm); their writes are the sync's.
         org_text = (ROOT / "common/scripted_effects/te_pa_org_effects.txt").read_text(encoding="utf-8-sig")
         bodies = [sync]
         for h in ("cell", "arm"):
             p = ParadoxFileParser()
-            bodies.append(p.parse_object(p.tokenize("{" + org_text.replace("$H$", h) + "}"))[0]["te_pa_org_row_secret"][1])
+            bodies.append(p.parse_object(p.tokenize("{" + org_text.replace("$H$", h) + "}"))[0]["te_pa_org_row_hold"][1])
         p = ParadoxFileParser()
-        bodies.append(p.parse_object(p.tokenize("{" + org_text + "}"))[0]["te_pa_org_row_copy"][1])
+        org_parsed = p.parse_object(p.tokenize("{" + org_text + "}"))[0]
+        bodies.append(org_parsed["te_pa_org_row_copy"][1])
+        # F7.2 of the Byzantium play-test feedback: te_pa_org_row_copy calls te_pa_org_row_top_terms, the two terms the
+        # page's sentence names (te_pa_r_ml_top1, te_pa_r_ml_top2)
+        bodies.append(org_parsed["te_pa_org_row_top_terms"][1])
+        # the owner, 2026-12-08 (the movement page's Aims): te_pa_org_row_copy calls te_pa_org_aim_copy = { G = <aim> }
+        # once an aim, which copies its points, weight, score and need to te_pa_r_<p|w|s|n>_<aim>
+        aims = [dict(items(v))["G"] for k, v in walk(org_parsed["te_pa_org_row_copy"][1]) if k == "te_pa_org_aim_copy"]
+        assert len(aims) == 8, aims
+        for g in aims:
+            p = ParadoxFileParser()
+            bodies.append(p.parse_object(p.tokenize("{" + org_text.replace("$G$", g) + "}"))[0]["te_pa_org_aim_copy"][1])
         # Organizations A2a: te_pa_org_row_copy ends with te_pa_orgv_row_copy (its aim and its years shut out)
         orgv_text = (ROOT / "common/scripted_effects/te_pa_orgv_effects.txt").read_text(encoding="utf-8-sig")
         p = ParadoxFileParser()
         bodies.append(p.parse_object(p.tokenize("{" + orgv_text + "}"))[0]["te_pa_orgv_row_copy"][1])
-        # P2 of the 2026-12-03 play-test notes: the firm's branch calls te_pa_fw_row_sync, What Our Firms Want's names
-        favor_text = (ROOT / "common/scripted_effects/te_pa_favor_effects.txt").read_text(encoding="utf-8-sig")
-        p = ParadoxFileParser()
-        bodies.append(p.parse_object(p.tokenize("{" + favor_text + "}"))[0]["te_pa_fw_row_sync"][1])
+        # P2 of the 2026-12-03 play-test notes: What Our Firms Want's names are written in the sync's firm branch
         # Holding requests step 5: te_pa_org_row_copy calls te_pa_lc_row_copy, the Locals card's cap and switches; the
-        # head's count and strongest are written where the card refresh lists the rows (te_pa_lc_head_zero,
-        # te_pa_lc_head_add, the interface review's F)
+        # head's count and strongest are written where the card refresh lists the rows (te_pa_k_lc_mv,
+        # head_zero and head_add, the interface review's F)
         lc_text = (ROOT / "common/scripted_effects/te_pa_lc_effects.txt").read_text(encoding="utf-8-sig")
         lc_text = lc_text.replace("$MV$", "movement_labor")
         p = ParadoxFileParser()
         lc_parsed = p.parse_object(p.tokenize("{" + lc_text + "}"))[0]
-        bodies += [lc_parsed[k][1] for k in ("te_pa_lc_row_copy", "te_pa_lc_head_zero", "te_pa_lc_head_add")]
-        # Playtest notes U1: the firm branch calls te_pa_ties_row, whose places (te_pa_ties_slot, te_pa_ties_mark; K 1
-        # to 3) write the Political Ties' fields
+        bodies.append(lc_parsed["te_pa_lc_row_copy"][1])
+        card_text = (ROOT / "common/scripted_effects/te_pa_card_effects.txt").read_text(encoding="utf-8-sig")
+        p = ParadoxFileParser()
+        bodies.append(p.parse_object(p.tokenize("{" + card_text.replace("$MV$", "movement_labor") + "}"))[0][
+            "te_pa_k_lc_mv"][1])
+        # Playtest notes U1: the firm branch calls te_pa_ties_row, whose places (te_pa_ties_rank, then te_pa_ties_slot
+        # and te_pa_ties_mark, K 1 to 3) write the Political Ties' fields; since 2026-12-09 an organization's
+        # te_pa_org_row_copy calls te_pa_ties_rank too (test_an_organizations_row_ranks_its_ties, below)
         politics = (ROOT / "common/scripted_effects/te_pa_politics_effects.txt").read_text(encoding="utf-8-sig")
         p = ParadoxFileParser()
-        bodies.append(p.parse_object(p.tokenize("{" + politics + "}"))[0]["te_pa_ties_row"][1])
+        politics_parsed = p.parse_object(p.tokenize("{" + politics + "}"))[0]
+        bodies += [politics_parsed["te_pa_ties_rank"][1]]  # te_pa_ties_row's body sits in te_pa_row_sync
+        cls.org_row_copy_calls = {k for k, _ in walk(org_parsed["te_pa_org_row_copy"][1])}
+        cls.ties_rank_writes = {dict(items(v))["name"] for k, v in walk(politics_parsed["te_pa_ties_rank"][1])
+                                if k == "set_variable"}
+        cls.ties_rank_slots = [dict(items(v)) for k, v in walk(politics_parsed["te_pa_ties_rank"][1])
+                               if k == "te_pa_ties_slot"]
         for k in (1, 2, 3):
             p = ParadoxFileParser()
             parsed = p.parse_object(p.tokenize("{" + politics.replace("$K$", str(k)) + "}"))[0]
@@ -419,9 +438,33 @@ class RowsTest(unittest.TestCase):
         # (ten: holding requests step 4 added an organization's local's, lc, which no row copies: the page's Locals
         # rows are the state card's kind-9 lines, te_pa_k_lc_mv)
         assert len(terms) == 10, terms
+        # the privileges spec: the sync's two branches call te_pa_gen_pv_row_copy, the grants card's fields
+        gen_text = (ROOT / "common/scripted_effects/te_pa_gen_effects.txt").read_text(encoding="utf-8-sig")
+        p = ParadoxFileParser()
+        gen_parsed = p.parse_object(p.tokenize("{" + gen_text + "}"))[0]
+        bodies.append(gen_parsed["te_pa_gen_pv_row_copy"][1])
+        # the policy-stance table: called beside te_pa_gen_pv_row_copy, the Policies line's fields
+        bodies.append(gen_parsed["te_pa_gen_ps_row_copy"][1])
+        # Phase 1's container host: the sync's container branch calls te_pa_ca_row_copy, a container actor's row
+        ca_text = (ROOT / "common/scripted_effects/te_pa_ca_effects.txt").read_text(encoding="utf-8-sig")
+        p = ParadoxFileParser()
+        bodies.append(p.parse_object(p.tokenize("{" + ca_text + "}"))[0]["te_pa_ca_row_copy"][1])
+        # Phase 2's Regional Blocs: the container branch calls te_rb_ca_row_copy, a bloc's own fields
+        rb_text = (ROOT / "common/scripted_effects/te_rb_effects.txt").read_text(encoding="utf-8-sig")
+        p = ParadoxFileParser()
+        bodies.append(p.parse_object(p.tokenize("{" + rb_text + "}"))[0]["te_rb_ca_row_copy"][1])
+        # Phase 3's Criminal Networks: te_crim_ca_row_copy, a network's own fields (te_crim_row_term's TO among them)
+        crim_text = (ROOT / "common/scripted_effects/te_crim_effects.txt").read_text(encoding="utf-8-sig")
+        p = ParadoxFileParser()
+        bodies.append(p.parse_object(p.tokenize("{" + crim_text + "}"))[0]["te_crim_ca_row_copy"][1])
+        # the colonial hooks: called beside te_pa_gen_ps_row_copy at the firm's and the organization's syncs, the
+        # Colonial Empire line's fields
+        ce_text = (ROOT / "common/scripted_effects/te_pa_ce_effects.txt").read_text(encoding="utf-8-sig")
+        p = ParadoxFileParser()
+        bodies.append(p.parse_object(p.tokenize("{" + ce_text + "}"))[0]["te_pa_ce_row_copy"][1])
         for body in bodies:
             for key, value in walk(body):
-                if key in ("te_pa_copy_from", "te_pa_copy_scope"):
+                if key in ("te_pa_copy_from", "te_pa_copy_scope", "te_pa_copy_flag", "te_crim_row_term"):
                     cls.written.add(dict(items(value))["TO"])
                 elif key == "set_variable":
                     cls.written.add(dict(items(value))["name"])
@@ -443,6 +486,28 @@ class RowsTest(unittest.TestCase):
         self.assertTrue(reads, "the custom loc reads row variables")
         missing = {name: where for name, where in reads.items() if name not in self.written}
         self.assertEqual(missing, {}, "a row variable the tab reads that te_pa_row_sync never writes")
+
+    def test_an_organizations_row_ranks_its_ties(self):
+        # The owner, 2026-12-08: "Movements should probably get a political ties and patronage section to match
+        # firms". The movement page's Its Patronage reads the same places as a firm's (te_pa_r_tie_n and each place's
+        # group and figures), so the organization's row copy writes them through the firm's ranking.
+        self.assertIn("te_pa_ties_rank", self.org_row_copy_calls)
+        self.assertEqual(self.ties_rank_writes, {"te_pa_r_tie_n"})
+        self.assertEqual(self.ties_rank_slots, [{"K": str(k), "POS": str(k - 1)} for k in (1, 2, 3)])
+        gui = (ROOT / "gui/te_pa_movement.gui").read_text(encoding="utf-8-sig")
+        page = gui[gui.index("type te_pa_ma_page_ties = flowcontainer {"):]
+        page = page[:page.index("\n\t}\n")]
+        read = set(re.findall(r"(?:Var\('|GetVariableValue\('|HasVariable\(')(te_pa_r_tie_\w+)", page))
+        self.assertEqual(read, {"te_pa_r_tie_n"})
+        loc = "\n".join(p.read_text(encoding="utf-8-sig") for p in (ROOT / "localization/english").glob("*.yml"))
+        for k in (1, 2, 3):
+            with self.subTest(place=k):
+                self.assertIn(f'text = "te_pa_ties_pat_{k}"', page)
+                self.assertIn(f'tooltip = "te_pa_oties_pat_{k}_tt"', page)
+                tip = re.search(rf'^ te_pa_oties_pat_{k}_tt:0 "(.*)"$', loc, re.M).group(1)
+                for field in re.findall(r"(te_pa_r_tie_\w+)", tip):
+                    self.assertIn(field, self.written)
+                self.assertIn(f"te_pa_oties_why_{k}", tip)
 
     def test_the_sync_copies_the_firm_and_the_figures_task_3_shows(self):
         for name in ("te_pa_r_firm", "te_pa_r_goal", "te_pa_r_reason", "te_pa_r_reason_val", "te_pa_r_reason_good",
@@ -468,14 +533,28 @@ class TeardownTest(unittest.TestCase):
 
     def test_every_applied_modifier_is_removed_by_the_teardown(self):
         added = set()
-        for path in (*te_pa_files("common/scripted_effects", "common/on_actions", "common/scripted_guis"),
-                     *te_pa_files("events")):
-            for key, value in walk(parse(str(path.relative_to(ROOT)))):
+        files = [parse(str(path.relative_to(ROOT))) for path in
+                 (*te_pa_files("common/scripted_effects", "common/on_actions", "common/scripted_guis"),
+                  *te_pa_files("events"))]
+        for tree in files:
+            for key, value in walk(tree):
                 if key == "add_modifier":
                     name = dict(items(value)).get("name") if isinstance(value, (dict, list)) else value
                     if name:
                         added.add(name)
         effects = self.effects()
+        # a name given as a parameter (te_pa_pv_media_apply's $MOD$) stands for each value its callers pass
+        for name in sorted(n for n in added if n.startswith("$")):
+            added.discard(name)
+            param = name.strip("$")
+            holders = {e for e, (_op, body) in effects.items()
+                       if any(k == "add_modifier" and isinstance(v, (dict, list)) and dict(items(v)).get("name") == name
+                              for k, v in walk(body))}
+            passed = {dict(items(v)).get(param) for tree in files for k, v in walk(tree)
+                      if k in holders and isinstance(v, (dict, list))}
+            passed.discard(None)
+            self.assertTrue(passed, f"{name}: no caller of {sorted(holders)} passes {param}")
+            added |= passed
         removed, seen = set(), set()
 
         def visit(name):
@@ -536,16 +615,20 @@ class LedgerTest(unittest.TestCase):
                 # laws track 180-199 (the campaign for a law, te_pa_campaign_effects.txt), its Favor 200-229; the
                 # rivals' pressure 230-244 (issue #2160, te_pa_rivals_effects.txt); pa4's Favor requests (Invest Here,
                 # Keep the Peace) 245-254; a law that forbids monopolies 255-257 (issue #2202, te_pa_trust_effects.txt);
-                # a movement actor's own lines 301-499 (the chassis design § 7.6: its goals from 301, the chassis's
-                # 340-359; the organizations' 360-499, the organizations design § 21.20: te_pa_org_effects.txt)
-                self.assertTrue(verb <= 199 or 200 <= verb <= 257 or 301 <= verb <= 499,
-                                f"codes run 1-257 and 301-499, not {verb}")
+                # Directed Privatization and Build Works 258-279 (2026-12-14, te_pa_pz_effects.txt);
+                # a movement actor's own lines 301-479 (the chassis design § 7.6: its goals from 301, the chassis's
+                # 340-359; the organizations' 360-479, the organizations design § 21.20: te_pa_org_effects.txt); the
+                # privileges spec's 480-699 (a firm's grants and an organization's, te_pa_pv_effects.txt; 559 until
+                # the eight-a-side grants of 2026-12-08); a container actor's 700-999 (Phase 1's container host,
+                # te_pa_ca_effects.txt: its own 700-719, then Phase 2's and Phase 3's types)
+                self.assertTrue(verb <= 199 or 200 <= verb <= 279 or 301 <= verb <= 999,
+                                f"codes run 1-279 and 301-999, not {verb}")
                 self.assertIn(str(verb), lines)
                 self.assertIn(lines[str(verb)], self.loc)
         self.assertIn(lines["fallback"], self.loc)
 
     def test_task_2s_codes_sit_in_its_block(self):
-        for path in (ROOT / CORE, ROOT / GOALS, ROOT / LEDGER):
+        for path in (ROOT / GOALS, ROOT / LEDGER):
             for verb in re.findall(r"\bVERB = (\d+)", path.read_text(encoding="utf-8-sig")):
                 self.assertTrue(1 <= int(verb) <= 19, verb)
 
@@ -648,7 +731,7 @@ class VersionTest(unittest.TestCase):
     def test_the_state_check_runs_first_and_reaches_every_family(self):
         trust = "common/scripted_effects/te_pa_trust_effects.txt"
         pulse = block(trust, "te_pa_state_monthly")
-        self.assertLess(pulse.index("te_pa_gen_ver_state = yes"), pulse.index("te_pa_relief_state_monthly = yes"))
+        self.assertLess(pulse.index("te_pa_gen_ver_state = yes"), pulse.index("set_variable = { name = te_pa_st_lift_on value = 0 }"))
         self.assertLess(pulse.index("te_pa_gen_ver_state = yes"), pulse.index("te_pa_gen_found_apply = yes"))
         state = block(trust, "te_pa_gen_ver_state")
         self.assertIn("te_pa_gen_ver_stale = { VAR = te_pa_st_gen_ver }", state)
@@ -733,29 +816,31 @@ class VersionTest(unittest.TestCase):
 
 
 class FavoredRivalTest(unittest.TestCase):
-    """Review A's 6, spec § 4.7: while a firm is Favored, the other firms of its country in its sector lose Standing."""
+    """Review A's 6, spec § 4.7: while a firm is Favored, the other firms of its country in its sector lose ground; the
+    privileges spec (§ 4.7) made the loss Connections, the officials' attention, rather than Standing."""
 
-    def test_a_favored_rival_costs_standing_each_quarter(self):
+    def test_a_favored_rival_costs_connections_each_quarter(self):
         values = parse(CORE_VALUES)
-        self.assertEqual(number(values, "te_pa_favored_rival_stand"), 2)
+        self.assertEqual(number(values, "te_pa_favored_rival_conn"), 2)
         accrue = block(CORE, "te_pa_accrue")
         self.assertLess(accrue.index("name = te_pa_stand value = te_pa_stand_after_quarter"),
                         accrue.index("te_pa_favored_rival_quarter = yes"))
         rival = block(CORE, "te_pa_favored_rival_quarter")
         for needed in ("NOT = { this = scope:te_pa_fr_firm }", "var:te_pa_posture ?= 1", "te_pa_v_g_main > 0",
                        "te_pa_v_g_main >= te_pa_fr_g_main", "te_pa_v_g_main <= te_pa_fr_g_main",
-                       "te_pa_stand_set = { TO = te_pa_stand_after_favored_rival }"):
+                       "te_pa_conn_set = { TO = te_pa_conn_after_favored_rival WHY = ev }"):
             self.assertIn(needed, rival)
-        # The loss, held at 0 or more (second pass: through te_pa_stand_set, so the year's tally sees it).
-        after = block(CORE_VALUES, "te_pa_stand_after_favored_rival")
-        for needed in ("subtract = te_pa_favored_rival_stand", "min = 0"):
+        self.assertNotIn("te_pa_stand_set", rival)
+        # The loss, held at 0 or more (through te_pa_conn_set, so the year's tally sees it).
+        after = block(CORE_VALUES, "te_pa_conn_after_favored_rival")
+        for needed in ("subtract = te_pa_favored_rival_conn", "min = 0", "max = 100"):
             self.assertIn(needed, after)
 
     def test_the_posture_says_so(self):
         loc = "".join(p.read_text(encoding="utf-8-sig") for p in (ROOT / "localization/english").glob("*.yml"))
         favored = re.search(r"^ te_pa_posture_favored_does_tt:0 \"(.*)\"$", loc, re.M).group(1)
-        self.assertIn("lose 2 Standing a quarter", favored)
-        self.assertIn("te_pa_favored_rival_stand", re.search(r"^ te_pa_how_posture:0 (.*)$", loc, re.M).group(1))
+        self.assertIn("lose 2 Connections a quarter", favored)
+        self.assertIn("te_pa_favored_rival_conn", re.search(r"^ te_pa_how_posture:0 (.*)$", loc, re.M).group(1))
 
     def test_the_posture_buttons_figures_are_the_rules(self):
         """The posture buttons' hovers write their figures (a scripted GUI's custom_tooltip, and a row's custom loc), so
@@ -802,7 +887,11 @@ class OrderByTest(unittest.TestCase):
         for path in te_pa_files(*self.SCRIPT_DIRS, generated=True):
             for match in re.finditer(r"\border_by\s*=\s*([^\s{}]+)", path.read_text(encoding="utf-8-sig")):
                 seen += 1
-                if match.group(1) not in defined | engine:
+                # a name built from a parameter: every name a call builds must be defined (foreign backing's K, fb or
+                # ub, te_pa_fb_effects.txt)
+                names = [match.group(1).replace("$K$", k) for k in ("fb", "ub")] if "$K$" in match.group(1) \
+                    else [match.group(1)]
+                if any(name not in defined | engine for name in names):
                     unknown.append(f"{path.name}: {match.group(1)}")
         self.assertGreater(seen, 100)
         self.assertEqual(unknown, [], "order_by names no script value or engine trigger")
@@ -876,9 +965,13 @@ class GrievanceFadeTest(unittest.TestCase):
         for path in te_pa_files("common/scripted_effects", "events", "common/on_actions", generated=True):
             text = path.read_text(encoding="utf-8-sig")
             callers += [path.name for _ in re.finditer(r"\bte_pa_griev_fade_year = yes", text)]
-        # The chassis S2: a movement actor's turn (te_pa_ma_turn, te_pa_ma_effects.txt) is its other caller, also first.
-        self.assertEqual(callers, ["te_pa_core_effects.txt", "te_pa_ma_effects.txt"],
-                         "once a year: the turns, a firm's and a movement actor's, are its callers")
+        # The chassis S2: a movement actor's turn (te_pa_ma_turn, te_pa_ma_effects.txt) is its other caller, also first;
+        # Phase 1's container host: a container actor's turn (te_pa_ca_turn, te_pa_ca_effects.txt) the third.
+        self.assertEqual(callers, ["te_pa_ca_effects.txt", "te_pa_core_effects.txt", "te_pa_ma_effects.txt"],
+                         "once a year: the turns, a firm's, a movement actor's and a container actor's, are its callers")
+        ca_turn = block("common/scripted_effects/te_pa_ca_effects.txt", "te_pa_ca_turn")
+        ca_steps = [ln.strip() for ln in ca_turn.splitlines()[1:-1] if ln.strip() and not ln.strip().startswith("#")]
+        self.assertEqual(ca_steps[:2], ["save_scope_as = te_pa_firm", "te_pa_griev_fade_year = yes"])
         ma_turn = block("common/scripted_effects/te_pa_ma_effects.txt", "te_pa_ma_turn")
         ma_steps = [ln.strip() for ln in ma_turn.splitlines()[1:-1] if ln.strip() and not ln.strip().startswith("#")]
         self.assertEqual(ma_steps[:2], ["save_scope_as = te_pa_firm", "te_pa_griev_fade_year = yes"])
@@ -913,7 +1006,7 @@ class GrievanceFadeTest(unittest.TestCase):
         self.assertIn("set_variable = { name = te_pa_griev value = 0 }", tidy)
 
     def test_a_rescue_never_takes_grievance_below_0(self):
-        rescue = block("common/scripted_effects/te_pa_relief_effects.txt", "te_pa_relief_rescue")
+        rescue = block("common/scripted_effects/te_pa_relief_effects.txt", "te_pa_answer_relief_grant")
         at = rescue.index("change_variable = { name = te_pa_griev add = -1 }")
         self.assertIn("te_pa_griev_tidy = yes", rescue[at:at + 200])
         self.assertIn("limit = { te_pa_v_griev > 0 }", rescue[:at])

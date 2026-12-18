@@ -417,7 +417,7 @@ gm_name_carrier_slot = {
 # Monument uses, is level_scaled, which throughput does not touch
 # (scripting_best_practices.md § "Production Method Modifier Scaling Blocks"),
 # so a construction-goods input modifier on the building scales it, as the
-# engine's own pm_retooling does. On the building, not the state, so no other
+# retooling cost (te_pm_retooling) does. On the building, not the state, so no other
 # building is touched.
 # The finished building's upkeep (sites spec 2026-10-18 §3.4): one modifier,
 # its multiplier always -1 (gm_state_upkeep_mult), so it cancels the building's

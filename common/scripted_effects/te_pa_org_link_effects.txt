@@ -1,0 +1,90 @@
+﻿# The organization and its movement (the owner, 2026-12-17): mobilization, the recruitment drive and volunteers.
+# The figures are te_pa_org_link_values.txt's; docs/systems/mod_systems/private_actors.md § Organizations, "The movement
+# link".
+
+# Political movement scope, an organization, te_pa_org_quarter's end (scope:te_pa_home its country): the one refresh
+# site of te_pa_org_mobilize, te_pa_org_restrain and te_pa_org_drive. While its movement's uprising runs (frozen) it
+# moves nothing and spends nothing.
+#
+# Mobilization: its term written (te_pa_org_mob_m, signed) and placed at a literal rung (te_pa_org_mob_rung_value).
+# The recruitment drive: while its open body is open it spends on its movement's attraction what
+# te_pa_org_drive_amount_value allows, as other spending, and its rung is placed for the quarter; with less to spend
+# than te_pa_org_drive_min of a quarter's dues, no drive.
+te_pa_org_link_quarter = {
+	if = {
+		limit = { te_pa_org_frozen = yes }
+		te_pa_org_link_clear = yes
+	}
+	else = {
+		set_variable = { name = te_pa_org_mob_m value = te_pa_org_mob_rung_value }
+		remove_modifier_if_exists_effect = { MODIFIER = te_pa_org_mobilize }
+		remove_modifier_if_exists_effect = { MODIFIER = te_pa_org_restrain }
+		if = {
+			limit = {
+				var:te_pa_org_mob_m > -0.01
+				var:te_pa_org_mob_m < 0.01
+			}
+			remove_variable = te_pa_org_mob_m
+		}
+		else = {
+			if = { limit = { var:te_pa_org_mob_m >= 0.39 } add_modifier = { name = te_pa_org_mobilize multiplier = 40 } }
+			else_if = { limit = { var:te_pa_org_mob_m >= 0.37 } add_modifier = { name = te_pa_org_mobilize multiplier = 38 } }
+			else_if = { limit = { var:te_pa_org_mob_m >= 0.35 } add_modifier = { name = te_pa_org_mobilize multiplier = 36 } }
+			else_if = { limit = { var:te_pa_org_mob_m >= 0.33 } add_modifier = { name = te_pa_org_mobilize multiplier = 34 } }
+			else_if = { limit = { var:te_pa_org_mob_m >= 0.31 } add_modifier = { name = te_pa_org_mobilize multiplier = 32 } }
+			else_if = { limit = { var:te_pa_org_mob_m >= 0.29 } add_modifier = { name = te_pa_org_mobilize multiplier = 30 } }
+			else_if = { limit = { var:te_pa_org_mob_m >= 0.27 } add_modifier = { name = te_pa_org_mobilize multiplier = 28 } }
+			else_if = { limit = { var:te_pa_org_mob_m >= 0.25 } add_modifier = { name = te_pa_org_mobilize multiplier = 26 } }
+			else_if = { limit = { var:te_pa_org_mob_m >= 0.23 } add_modifier = { name = te_pa_org_mobilize multiplier = 24 } }
+			else_if = { limit = { var:te_pa_org_mob_m >= 0.21 } add_modifier = { name = te_pa_org_mobilize multiplier = 22 } }
+			else_if = { limit = { var:te_pa_org_mob_m >= 0.19 } add_modifier = { name = te_pa_org_mobilize multiplier = 20 } }
+			else_if = { limit = { var:te_pa_org_mob_m >= 0.17 } add_modifier = { name = te_pa_org_mobilize multiplier = 18 } }
+			else_if = { limit = { var:te_pa_org_mob_m >= 0.15 } add_modifier = { name = te_pa_org_mobilize multiplier = 16 } }
+			else_if = { limit = { var:te_pa_org_mob_m >= 0.13 } add_modifier = { name = te_pa_org_mobilize multiplier = 14 } }
+			else_if = { limit = { var:te_pa_org_mob_m >= 0.11 } add_modifier = { name = te_pa_org_mobilize multiplier = 12 } }
+			else_if = { limit = { var:te_pa_org_mob_m >= 0.09 } add_modifier = { name = te_pa_org_mobilize multiplier = 10 } }
+			else_if = { limit = { var:te_pa_org_mob_m >= 0.07 } add_modifier = { name = te_pa_org_mobilize multiplier = 8 } }
+			else_if = { limit = { var:te_pa_org_mob_m >= 0.05 } add_modifier = { name = te_pa_org_mobilize multiplier = 6 } }
+			else_if = { limit = { var:te_pa_org_mob_m >= 0.03 } add_modifier = { name = te_pa_org_mobilize multiplier = 4 } }
+			else_if = { limit = { var:te_pa_org_mob_m >= 0.01 } add_modifier = { name = te_pa_org_mobilize multiplier = 2 } }
+			else_if = { limit = { var:te_pa_org_mob_m <= -0.13 } add_modifier = { name = te_pa_org_restrain multiplier = 14 } }
+			else_if = { limit = { var:te_pa_org_mob_m <= -0.11 } add_modifier = { name = te_pa_org_restrain multiplier = 12 } }
+			else_if = { limit = { var:te_pa_org_mob_m <= -0.09 } add_modifier = { name = te_pa_org_restrain multiplier = 10 } }
+			else_if = { limit = { var:te_pa_org_mob_m <= -0.07 } add_modifier = { name = te_pa_org_restrain multiplier = 8 } }
+			else_if = { limit = { var:te_pa_org_mob_m <= -0.05 } add_modifier = { name = te_pa_org_restrain multiplier = 6 } }
+			else_if = { limit = { var:te_pa_org_mob_m <= -0.03 } add_modifier = { name = te_pa_org_restrain multiplier = 4 } }
+			else_if = { limit = { var:te_pa_org_mob_m <= -0.01 } add_modifier = { name = te_pa_org_restrain multiplier = 2 } }
+		}
+		remove_modifier_if_exists_effect = { MODIFIER = te_pa_org_drive }
+		te_pa_drop = { VAR = te_pa_org_drive_m }
+		if = {
+			limit = {
+				te_pa_org_h_open = { H = org }
+				te_pa_org_drive_ratio_value >= te_pa_org_drive_min
+			}
+			te_pa_spend_funds = { AMOUNT = te_pa_org_drive_amount_value USE = other }
+			if = {
+				limit = { var:te_pa_spent ?= 1 }
+				set_variable = { name = te_pa_org_drive_m value = te_pa_org_drive_rung_value }
+				if = { limit = { var:te_pa_org_drive_m >= 9 } add_modifier = { name = te_pa_org_drive multiplier = 9 } }
+				else_if = { limit = { var:te_pa_org_drive_m >= 8 } add_modifier = { name = te_pa_org_drive multiplier = 8 } }
+				else_if = { limit = { var:te_pa_org_drive_m >= 7 } add_modifier = { name = te_pa_org_drive multiplier = 7 } }
+				else_if = { limit = { var:te_pa_org_drive_m >= 6 } add_modifier = { name = te_pa_org_drive multiplier = 6 } }
+				else_if = { limit = { var:te_pa_org_drive_m >= 5 } add_modifier = { name = te_pa_org_drive multiplier = 5 } }
+				else_if = { limit = { var:te_pa_org_drive_m >= 4 } add_modifier = { name = te_pa_org_drive multiplier = 4 } }
+				else_if = { limit = { var:te_pa_org_drive_m >= 3 } add_modifier = { name = te_pa_org_drive multiplier = 3 } }
+				else_if = { limit = { var:te_pa_org_drive_m >= 2 } add_modifier = { name = te_pa_org_drive multiplier = 2 } }
+				else_if = { limit = { var:te_pa_org_drive_m >= 1 } add_modifier = { name = te_pa_org_drive multiplier = 1 } }
+			}
+		}
+	}
+}
+
+# Political movement scope: the link's modifiers and figures off (frozen, its suspend, the rule's teardown).
+te_pa_org_link_clear = {
+	remove_modifier_if_exists_effect = { MODIFIER = te_pa_org_mobilize }
+	remove_modifier_if_exists_effect = { MODIFIER = te_pa_org_restrain }
+	remove_modifier_if_exists_effect = { MODIFIER = te_pa_org_drive }
+	te_pa_drop = { VAR = te_pa_org_mob_m }
+	te_pa_drop = { VAR = te_pa_org_drive_m }
+}

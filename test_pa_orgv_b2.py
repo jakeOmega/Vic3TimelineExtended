@@ -156,16 +156,17 @@ class GateTest(unittest.TestCase):
                      "te_pa_orgv_d_victims >= te_pa_orgv_d_floor"):
             self.assertIn(test, state)
         # its own roll, so a turn whose roll fails spends nothing and passes on
-        self.assertIn("random = { chance = te_pa_orgv_d_roll te_pa_orgv_deed = yes }",
+        # the deed (te_pa_orgv_deed's body) inside its roll
+        self.assertIn("random = { chance = te_pa_orgv_d_roll clear_saved_scope = te_pa_orgv_d_st",
                       flat(B2_EFFECTS, "te_pa_orgv_do_deed"))
         # condition 1: nothing but the turn's dispatcher reaches the deed
-        callers = [p for p in (ROOT / "common").rglob("*.txt") if "te_pa_orgv_deed = yes" in p.read_text("utf-8-sig")]
+        callers = [p for p in (ROOT / "common").rglob("*.txt") if "clear_saved_scope = te_pa_orgv_d_st" in p.read_text("utf-8-sig")]
         self.assertEqual([p.name for p in callers], ["te_pa_orgv_b2_effects.txt"])
-        self.assertNotIn("te_pa_orgv_deed", text(EVENTS))
-        self.assertNotIn("te_pa_orgv_deed", text("common/scripted_guis/te_pa_osa_sguis.txt"))
+        self.assertNotIn("te_pa_orgv_do_deed", text(EVENTS))
+        self.assertNotIn("te_pa_orgv_do_deed", text("common/scripted_guis/te_pa_osa_sguis.txt"))
 
     def test_the_state_is_chosen_by_its_victims_and_the_victims_by_standing(self):
-        deed = flat(B2_EFFECTS, "te_pa_orgv_deed")
+        deed = flat(B2_EFFECTS, "te_pa_orgv_do_deed")
         self.assertIn("order_by = te_pa_orgv_d_victims", deed)
         self.assertIn("limit = { te_pa_orgv_d_state_ok = yes }", deed)
         victims = flat(B2_VALUES, "te_pa_orgv_d_victims")
@@ -204,7 +205,7 @@ class WindowTest(unittest.TestCase):
         # the window's variables: the open's, and the largest group's destination the strike stores for the text
         set_vars = set(re.findall(r"set_variable = \{ name = (te_pa_c_deed_\w+)",
                                   opened + block(B2_EFFECTS, "te_pa_orgv_d_strike")))
-        closed = block(B2_EFFECTS, "te_pa_org_deed_close")
+        closed = block(B2_EFFECTS, "te_pa_org_deed_verdict")
         dropped = set(re.findall(r"te_pa_drop = \{ VAR = (te_pa_c_deed_\w+) \}", closed))
         self.assertTrue(set_vars)
         self.assertEqual(set_vars - {"te_pa_c_deed_favored"}, dropped - {"te_pa_c_deed_favored"})
@@ -221,10 +222,13 @@ class WindowTest(unittest.TestCase):
         self.assertIn("limit = { te_pa_org_deed_tolerated = yes } te_pa_org_d_tolerated = yes te_pa_org_d6 = yes "
                       "te_pa_org_d_verdict_line = { VERB = 452 }", verdict)
         self.assertIn("else = { te_pa_org_d6 = yes te_pa_org_d_verdict_line = { VERB = 453 } }", verdict)
+        # it closes last (te_pa_org_deed_close's body): the record's fields dropped, then its scopes cleared
         self.assertTrue(verdict.rstrip().endswith(
-            "te_pa_org_deed_close = yes clear_saved_scope = te_pa_org_d_st clear_saved_scope = te_pa_org_d_author"))
+            "te_pa_drop = { VAR = te_pa_c_deed_dest } clear_saved_scope = te_pa_org_d_st "
+            "clear_saved_scope = te_pa_org_d_author"))
+        self.assertLess(verdict.index("VERB = 453"), verdict.index("clear_variable_list = te_pa_c_deed_kin"))
         # D6 by the verdict: Grievance and outrage where tolerated, Favor where acted
-        one = flat(B2_EFFECTS, "te_pa_org_d6_one")
+        one = flat(B2_EFFECTS, "te_pa_org_d6")
         self.assertIn("te_pa_org_deed_tolerated = yes", one)
         self.assertIn("change_variable = { name = te_pa_griev add = te_pa_org_d6_griev }", one)
         self.assertIn("te_pa_orgv_outrage = { TO = te_pa_org_d6_outrage_after }", one)
@@ -270,12 +274,12 @@ class WiringTest(unittest.TestCase):
         self.assertIn("has_variable = te_pa_st_protect_until", flat(CORE_EFFECTS, "te_pa_resume_world"))
         self.assertIn("te_pa_osa_protect_state_resume = yes", flat(ORGV_EFFECTS, "te_pa_orgv_state_resume"))
         teardown = flat(OSA_EFFECTS, "te_pa_osa_teardown")
-        self.assertIn("te_pa_org_deed_teardown = yes", teardown)
+        self.assertIn("remove_modifier_if_exists_effect = { MODIFIER = te_pa_org_patron_blame }", teardown)
         self.assertIn("remove_modifier = te_pa_osa_protect_auth", teardown)
         self.assertIn("te_pa_drop = { VAR = te_pa_c_protect_auth }", teardown)
-        self.assertIn("te_pa_org_deed_resume = yes", flat(OSA_EFFECTS, "te_pa_osa_resume"))
+        self.assertIn("te_pa_month_shift = { VAR = te_pa_c_deed_until }", flat(OSA_EFFECTS, "te_pa_osa_resume"))
         for mod in ("te_pa_org_patron_blame", "te_pa_org_deed_ig_cost", "te_pa_org_unrest"):
-            self.assertIn(mod, flat(B2_EFFECTS, "te_pa_org_deed_teardown"))
+            self.assertIn(mod, teardown)                 # te_pa_org_deed_teardown's body, written into it
 
     def test_protect_has_one_refresh_site(self):
         refresh = flat(OSA_EFFECTS, "te_pa_osa_refresh")
@@ -347,7 +351,7 @@ class ShowTest(unittest.TestCase):
         four = events["te_pa_org.4"][1]
         self.assertEqual(len([v for k, _op, v in items(four) if k == "option"]), 1)
         # fired by the deed for a player, and by the verdict where tolerated
-        self.assertIn("trigger_event = { id = te_pa_org.3 popup = yes }", flat(B2_EFFECTS, "te_pa_orgv_d_line"))
+        self.assertIn("trigger_event = { id = te_pa_org.3 popup = yes }", flat(B2_EFFECTS, "te_pa_orgv_do_deed"))
         self.assertIn("trigger_event = { id = te_pa_org.4 popup = yes }", flat(B2_EFFECTS, "te_pa_org_deed_verdict"))
 
     def test_the_flights_destination_is_for_the_text_alone(self):

@@ -65,6 +65,8 @@ class TestNumbers(unittest.TestCase):
         # load_mod_data runs in this process, on this thread, so process_time counts all of it (#1693).
         # About 6 s of CPU on the dev machine alone (2026-11-27); under `pytest -n auto` with the game running it
         # took 15.6 s, past the old 15 s limit (#1785). 30 s still catches a blow-up.
+        # CPU time stretches under contention too (30.4 s at a load average of 15, #2432), so this one is in
+        # preflight's daily tier: a pull request runs it only when it touches the loader or the parsers under it.
         start = time.process_time()
         D.load_mod_data()
         self.assertLess(time.process_time() - start, 30.0)
@@ -95,15 +97,21 @@ class TestReaders(unittest.TestCase):
             D.script_number(FakeMS(**{"Script Values": {}}), "construction_cost_gdppc_reference")
         self.assertIn("construction_cost_gdppc_reference", str(ctx.exception))
 
-    def test_missing_retooling_define_raises(self):
+    def test_missing_retooling_effect_raises(self):
+        # The length is the days of te_apply_pm_retooling's add_modifier (the engine's RETOOLING_WEEKS is 0).
         with tempfile.TemporaryDirectory() as tmp:
-            defines = Path(tmp) / D.DEFINES_FILE
-            defines.parent.mkdir(parents=True)
-            defines.write_text("NEconomy = {\n\tMIN_GOODS_PRICE = 1\n}\n", encoding="utf-8")
+            effects = Path(tmp) / D.RETOOL_EFFECT_FILE
+            effects.parent.mkdir(parents=True)
+            effects.write_text("other_effect = {\n\tdays = 1\n}\n", encoding="utf-8")
             with self.assertRaises(KeyError) as ctx:
                 D.read_numbers(MS, repo=Path(tmp))
-            self.assertIn("RETOOLING_WEEKS", str(ctx.exception))
-            defines.write_text("NEconomy = {\n\tRETOOLING_WEEKS = many\n}\n", encoding="utf-8")
+            self.assertIn("te_apply_pm_retooling", str(ctx.exception))
+            effects.write_text("te_apply_pm_retooling = {\n\tadd_modifier = { name = x days = many }\n}\n",
+                               encoding="utf-8")
+            with self.assertRaises(ValueError):
+                D.read_numbers(MS, repo=Path(tmp))
+            effects.write_text("te_apply_pm_retooling = {\n\tadd_modifier = { name = x days = 1821 }\n}\n",
+                               encoding="utf-8")
             with self.assertRaises(ValueError):
                 D.read_numbers(MS, repo=Path(tmp))
 

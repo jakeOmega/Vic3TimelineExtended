@@ -3257,7 +3257,14 @@ nuclear_weapon_events.31 = {
 			custom_tooltip = nd_taboo_tt_strike_answer
 		}
 		else = {
-			custom_tooltip = nd_taboo_tt_strike_first_use
+			# A taboo-breaker pays by the taboo before its run (nd_taboo_price_value).
+			if = {
+				limit = { nd_taboo_breaker_priced = yes }
+				custom_tooltip = nd_taboo_tt_strike_first_use_breaker
+			}
+			else = {
+				custom_tooltip = nd_taboo_tt_strike_first_use
+			}
 		}
 		custom_tooltip = nuclear_weapon_events.31.a.tt
 		nd_order_salvo = yes

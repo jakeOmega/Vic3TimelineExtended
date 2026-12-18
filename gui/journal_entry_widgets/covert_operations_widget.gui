@@ -529,6 +529,312 @@ types covert_operations_widget_types
 		using = covert_fontsize_row
 	}
 
+	### ----------------------------------------------------------------------
+	### The Private Actors' Domestic Investigations in the Operations section
+	### (te_pa_di_sguis.txt; private_actors.md § The Domestic Investigation).
+	### A heading with the count and the slots they fill, one line an
+	### investigation (te_pa_di_covert_row: the actor, its priority's steps,
+	### its figure, Call Off), and Add an Investigation, which opens a picker
+	### of every actor of ours an investigation can watch and none watches
+	### (te_pa_di_pick_row), each with Investigate. The lines read the actors'
+	### rows (te_pa_rows, te_pa_ma_rows, te_pa_ca_rows), each shown or hidden
+	### by its scripted GUI, rooted on GetPlayer with the row as te_pa_row, as
+	### on the actor's page. The picker's open state is the client-side key
+	### te_pa_di_pick. Shown with the Private Actors rule on.
+	### ----------------------------------------------------------------------
+	type te_pa_di_covert_panel = covert_panel {
+		visible = "[GetScriptedGui('te_window_private_actors_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+		spacing = 4
+
+		covert_text = {
+			text = "je_iw_te_pa_di_head"
+			tooltip = "je_iw_te_pa_di_line_tt"
+		}
+		covert_text = {
+			visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_di_n'), '(CFixedPoint)0' )]"
+			text = "je_iw_te_pa_di_none"
+		}
+		te_pa_di_covert_head = {
+			visible = "[GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_di_n'), '(CFixedPoint)0' )]"
+		}
+		flowcontainer = {
+			direction = vertical
+			ignoreinvisible = yes
+			spacing = 2
+			datamodel = "[GetPlayer.MakeScope.GetList('te_pa_rows')]"
+			item = {
+				te_pa_di_covert_row = {
+					datacontext = "[Scope.GetScriptContainer]"
+					blockoverride "di_name" {
+						raw_text = "[ScriptContainer.MakeScope.Var('te_pa_r_firm').GetCompany.GetNameNoFormatting]"
+					}
+				}
+			}
+		}
+		flowcontainer = {
+			direction = vertical
+			ignoreinvisible = yes
+			spacing = 2
+			datamodel = "[GetPlayer.MakeScope.GetList('te_pa_ma_rows')]"
+			item = {
+				te_pa_di_covert_row = {
+					datacontext = "[Scope.GetScriptContainer]"
+					blockoverride "di_name" {
+						text = "te_pa_di_org_name"
+					}
+				}
+			}
+		}
+		flowcontainer = {
+			direction = vertical
+			ignoreinvisible = yes
+			spacing = 2
+			datamodel = "[GetPlayer.MakeScope.GetList('te_pa_ca_rows')]"
+			item = {
+				te_pa_di_covert_row = {
+					datacontext = "[Scope.GetScriptContainer]"
+					blockoverride "di_name" {
+						text = "te_pa_di_ca_name"
+					}
+				}
+			}
+		}
+
+		button = {
+			using = default_button
+			visible = "[Not( GetMetaPlayer.IsObserver )]"
+			size = { 220 28 }
+			parentanchor = hcenter
+			onclick = "[GetVariableSystem.Toggle('te_pa_di_pick')]"
+			tooltip = "je_iw_te_pa_di_pick_tt"
+
+			textbox = {
+				parentanchor = center
+				align = center|nobaseline
+				autoresize = yes
+				max_width = 210
+				elide = right
+				using = covert_fontsize_row
+				text = "[SelectLocalization( GetVariableSystem.Exists('te_pa_di_pick'), 'je_iw_te_pa_di_pick_close', 'je_iw_te_pa_di_pick_open' )]"
+			}
+		}
+
+		### The picker: every actor of ours an investigation can watch and none
+		### watches, firms first, then organizations, then criminal networks,
+		### in a box of its own that scrolls.
+		scrollarea = {
+			visible = "[And( GetVariableSystem.Exists('te_pa_di_pick'), Not( GetMetaPlayer.IsObserver ) )]"
+			size = { 480 260 }
+			parentanchor = hcenter
+			scrollbaralign_vertical = right
+			scrollbarpolicy_horizontal = always_off
+
+			scrollwidget = {
+				flowcontainer = {
+					direction = vertical
+					ignoreinvisible = yes
+					spacing = 2
+
+					covert_text = {
+						text = "je_iw_te_pa_di_pick_head"
+					}
+					flowcontainer = {
+						direction = vertical
+						ignoreinvisible = yes
+						spacing = 2
+						datamodel = "[GetPlayer.MakeScope.GetList('te_pa_rows')]"
+						item = {
+							te_pa_di_pick_row = {
+								datacontext = "[Scope.GetScriptContainer]"
+								blockoverride "di_name" {
+									raw_text = "[ScriptContainer.MakeScope.Var('te_pa_r_firm').GetCompany.GetNameNoFormatting]"
+								}
+							}
+						}
+					}
+					flowcontainer = {
+						direction = vertical
+						ignoreinvisible = yes
+						spacing = 2
+						datamodel = "[GetPlayer.MakeScope.GetList('te_pa_ma_rows')]"
+						item = {
+							te_pa_di_pick_row = {
+								datacontext = "[Scope.GetScriptContainer]"
+								blockoverride "di_name" {
+									text = "te_pa_di_org_name"
+								}
+							}
+						}
+					}
+					flowcontainer = {
+						direction = vertical
+						ignoreinvisible = yes
+						spacing = 2
+						datamodel = "[GetPlayer.MakeScope.GetList('te_pa_ca_rows')]"
+						item = {
+							te_pa_di_pick_row = {
+								datacontext = "[Scope.GetScriptContainer]"
+								blockoverride "di_name" {
+									text = "te_pa_di_ca_name"
+								}
+							}
+						}
+					}
+				}
+			}
+			scrollbar_vertical = {
+				using = Scrollbar_Vertical
+			}
+		}
+	}
+
+	### The investigations' column heads, in te_pa_di_covert_row's cells.
+	type te_pa_di_covert_head = flowcontainer {
+		direction = horizontal
+		ignoreinvisible = yes
+		spacing = 6
+		minimumsize = { 480 24 }
+
+		textbox = {
+			size = { 244 24 }
+			parentanchor = vcenter
+			align = left|nobaseline
+			using = covert_fontsize_row
+			text = "je_iw_te_pa_di_col_target"
+		}
+		textbox = {
+			size = { 46 24 }
+			parentanchor = vcenter
+			align = right|nobaseline
+			using = covert_fontsize_row
+			text = "je_iw_te_pa_di_col_power"
+			tooltip = "je_iw_te_pa_di_col_power_tt"
+		}
+		textbox = {
+			size = { 80 24 }
+			parentanchor = vcenter
+			align = center|nobaseline
+			using = covert_fontsize_row
+			text = "je_iw_te_pa_di_col_pri"
+			tooltip = "je_iw_te_pa_di_col_pri_tt"
+		}
+	}
+
+	### One investigation in the Covert tab: the actor's name, its figure and
+	### priority, the two steps and Call Off. The instance gives the actor's
+	### row as its datacontext and its name in block "di_name". The cells, under
+	### te_pa_di_covert_head's (GUI review A4: "Exposure" is said once, in the
+	### head, so no name ends in "..."): 244 + 46 + 24 + 20 + 24 + 84 and
+	### 5 x 6 spacing = 472.
+	type te_pa_di_covert_row = flowcontainer {
+		visible = "[GetScriptedGui('te_pa_di_stop_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+		direction = horizontal
+		ignoreinvisible = yes
+		spacing = 6
+		minimumsize = { 480 26 }
+
+		textbox = {
+			size = { 244 24 }
+			parentanchor = vcenter
+			align = left|nobaseline
+			elide = right
+			using = covert_fontsize_row
+			block "di_name" {}
+		}
+		textbox = {
+			size = { 46 24 }
+			parentanchor = vcenter
+			align = right|nobaseline
+			elide = right
+			using = covert_fontsize_row
+			text = "je_iw_te_pa_di_row_power"
+			tooltip = "te_pa_di_page_on_tt"
+		}
+		button_icon_minus_action = {
+			size = { 24 24 }
+			parentanchor = vcenter
+			datacontext = "[GetScriptedGui('te_pa_di_down_sgui')]"
+			enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+			onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+			tooltip = "te_pa_di_down_btn_tt"
+		}
+		textbox = {
+			size = { 20 24 }
+			parentanchor = vcenter
+			align = center|nobaseline
+			using = covert_fontsize_row
+			text = "[ScriptContainer.MakeScope.ScriptValue('te_pa_di_row_pri')|0]"
+		}
+		button_icon_plus_action = {
+			size = { 24 24 }
+			parentanchor = vcenter
+			datacontext = "[GetScriptedGui('te_pa_di_up_sgui')]"
+			enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+			onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+			tooltip = "te_pa_di_up_btn_tt"
+		}
+		button = {
+			using = default_button_action
+			visible = "[Not( GetMetaPlayer.IsObserver )]"
+			size = { 84 24 }
+			parentanchor = vcenter
+			datacontext = "[GetScriptedGui('te_pa_di_stop_sgui')]"
+			enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+			onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+			tooltip = "te_pa_di_stop_btn_tt"
+
+			textbox = {
+				parentanchor = center
+				align = center|nobaseline
+				autoresize = yes
+				max_width = 78
+				elide = right
+				using = covert_fontsize_row
+				text = "te_pa_di_stop_btn"
+			}
+		}
+	}
+
+	### One line of the picker: an actor of ours an investigation can watch
+	### and none watches, with Investigate. Shown where the open button is
+	### shown and valid (te_pa_di_open_sgui: the actor's kind and ours). The
+	### instance gives the row and the name, as te_pa_di_covert_row.
+	### 460: 300 + 10 + 150, inside the picker's scrollbar.
+	type te_pa_di_pick_row = flowcontainer {
+		datacontext = "[GetScriptedGui('te_pa_di_open_sgui')]"
+		visible = "[And( ScriptedGui.IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ), ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) )]"
+		direction = horizontal
+		ignoreinvisible = yes
+		spacing = 10
+		minimumsize = { 460 26 }
+
+		textbox = {
+			size = { 300 24 }
+			parentanchor = vcenter
+			align = left|nobaseline
+			elide = right
+			using = covert_fontsize_row
+			block "di_name" {}
+		}
+		button = {
+			using = default_button_action
+			size = { 150 24 }
+			parentanchor = vcenter
+			onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+			tooltip = "te_pa_di_open_btn_tt"
+
+			textbox = {
+				parentanchor = center
+				align = center|nobaseline
+				autoresize = yes
+				max_width = 140
+				elide = right
+				using = covert_fontsize_row
+				text = "te_pa_di_open_btn"
+			}
+		}
+	}
+
 	### One running operation: its icon and title, its phase and detection as
 	### "Label: value" lines, then its controls centred beneath (what the
 	### priority multiplies is the stepper label's hover).
@@ -665,6 +971,16 @@ types covert_operations_widget_types
 					visible = "[ScriptContainer.HasTag('iw_op_survey_defences')]"
 					texture = "gfx/interface/icons/diplomatic_action_icons/covert_survey_defences_action.dds"
 				}
+				icon = {
+					size = { 32 32 }
+					visible = "[ScriptContainer.HasTag('iw_op_fund_org')]"
+					texture = "gfx/interface/icons/diplomatic_action_icons/covert_fund_org_action.dds"
+				}
+				icon = {
+					size = { 32 32 }
+					visible = "[ScriptContainer.HasTag('iw_op_undermine_org')]"
+					texture = "gfx/interface/icons/diplomatic_action_icons/covert_undermine_org_action.dds"
+				}
 			}
 
 			widget_je_covert_operation_text = {
@@ -757,6 +1073,16 @@ types covert_operations_widget_types
 				text = "je_iw_op_row_survey_defences"
 				tooltip = "je_iw_op_row_survey_defences_tt"
 			}
+			widget_je_covert_operation_text = {
+				visible = "[ScriptContainer.HasTag('iw_op_fund_org')]"
+				text = "je_iw_op_row_fund_org"
+				tooltip = "je_iw_op_row_fund_org_tt"
+			}
+			widget_je_covert_operation_text = {
+				visible = "[ScriptContainer.HasTag('iw_op_undermine_org')]"
+				text = "je_iw_op_row_undermine_org"
+				tooltip = "je_iw_op_row_undermine_org_tt"
+			}
 		}
 
 		# ---- Phase, and how long until the next one ----
@@ -826,6 +1152,29 @@ types covert_operations_widget_types
 			tooltip = "je_iw_op_row_exposure_4_tt"
 		}
 
+		# ---- Fund a Foreign Organization only: the organization it pays
+		#      (iw_fb_org), or none to pay (Private Actors' foreign backing) ----
+		widget_je_covert_operation_detail = {
+			visible = "[And( ScriptContainer.HasTag('iw_op_fund_org'), ScriptContainer.MakeScope.Var('iw_fb_org').IsSet )]"
+			text = "je_iw_op_row_fund_org_who"
+			tooltip = "je_iw_op_row_fund_org_who_tt"
+		}
+		widget_je_covert_operation_detail = {
+			visible = "[And( ScriptContainer.HasTag('iw_op_fund_org'), Not( ScriptContainer.MakeScope.Var('iw_fb_org').IsSet ) )]"
+			text = "je_iw_op_row_fund_org_none"
+		}
+		# ---- Undermine a Foreign Organization only: the organization it
+		#      works against, or none ----
+		widget_je_covert_operation_detail = {
+			visible = "[And( ScriptContainer.HasTag('iw_op_undermine_org'), ScriptContainer.MakeScope.Var('iw_fb_org').IsSet )]"
+			text = "je_iw_op_row_undermine_org_who"
+			tooltip = "je_iw_op_row_undermine_org_who_tt"
+		}
+		widget_je_covert_operation_detail = {
+			visible = "[And( ScriptContainer.HasTag('iw_op_undermine_org'), Not( ScriptContainer.MakeScope.Var('iw_fb_org').IsSet ) )]"
+			text = "je_iw_op_row_undermine_org_none"
+		}
+
 		# ---- Espionage only: technology stolen so far and the latest
 		#      technology (covert tech theft, 2026-10). "Nothing yet" until the
 		#      first theft writes iw_stolen_total ----
@@ -851,6 +1200,32 @@ types covert_operations_widget_types
 			margin_top = 4
 
 			covert_op_priority_stepper = { }
+
+			### Fund or Undermine a Foreign Organization only: Choose
+			### Organization opens Organizations Abroad (te_pa_fb_act_popup) on
+			### the target's organizations, each with Fund and Undermine, which
+			### turn this operation to it (te_pa_fb_view_op_sgui remembers the
+			### target first; Jake, 2026-12-13: a picker, not a cycle).
+			button = {
+				using = default_button_action
+				size = { 170 28 }
+				parentanchor = vcenter
+				visible = "[Or( ScriptContainer.HasTag('iw_op_fund_org'), ScriptContainer.HasTag('iw_op_undermine_org') )]"
+				datacontext = "[GetScriptedGui('te_pa_fb_view_op_sgui')]"
+				onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'te_pa_fb_op', ScriptContainer.MakeScope ).End )]"
+				onclick = "[GetVariableSystem.Set( 'te_popup', 'pa_fb_act' )]"
+				tooltip = "te_pa_fb_act_op_tt"
+
+				textbox = {
+					parentanchor = center
+					align = center|nobaseline
+					autoresize = yes
+					max_width = 160
+					elide = right
+					using = covert_fontsize_row
+					text = "te_pa_fb_act_op_btn"
+				}
+			}
 
 			covert_op_stand_down_button = {
 				blockoverride "sd_context" {
@@ -994,6 +1369,22 @@ types covert_operations_widget_types
 				}
 				blockoverride "sd_visible" {
 					visible = "[ScriptContainer.HasTag('iw_op_survey_defences')]"
+				}
+			}
+			covert_op_stand_down_button = {
+				blockoverride "sd_context" {
+					datacontext = "[GetScriptedGui('covert_stand_down_fund_org_sgui')]"
+				}
+				blockoverride "sd_visible" {
+					visible = "[ScriptContainer.HasTag('iw_op_fund_org')]"
+				}
+			}
+			covert_op_stand_down_button = {
+				blockoverride "sd_context" {
+					datacontext = "[GetScriptedGui('covert_stand_down_undermine_org_sgui')]"
+				}
+				blockoverride "sd_visible" {
+					visible = "[ScriptContainer.HasTag('iw_op_undermine_org')]"
 				}
 			}
 		}
@@ -1174,6 +1565,16 @@ types covert_operations_widget_types
 							visible = "[ScriptContainer.HasTag('iw_known_survey_defences')]"
 							texture = "gfx/interface/icons/diplomatic_action_icons/covert_survey_defences_action.dds"
 						}
+						icon = {
+							size = { 32 32 }
+							visible = "[ScriptContainer.HasTag('iw_known_fund_org')]"
+							texture = "gfx/interface/icons/diplomatic_action_icons/covert_fund_org_action.dds"
+						}
+						icon = {
+							size = { 32 32 }
+							visible = "[ScriptContainer.HasTag('iw_known_undermine_org')]"
+							texture = "gfx/interface/icons/diplomatic_action_icons/covert_undermine_org_action.dds"
+						}
 					}
 
 					widget_je_covert_known_op_name = {
@@ -1260,6 +1661,16 @@ types covert_operations_widget_types
 						visible = "[ScriptContainer.HasTag('iw_known_survey_defences')]"
 						text = "iw_op_name_survey_defences"
 						tooltip = "iw_op_exposed_desc_survey_defences"
+					}
+					widget_je_covert_known_op_name = {
+						visible = "[ScriptContainer.HasTag('iw_known_fund_org')]"
+						text = "iw_op_name_fund_org"
+						tooltip = "iw_op_exposed_desc_fund_org"
+					}
+					widget_je_covert_known_op_name = {
+						visible = "[ScriptContainer.HasTag('iw_known_undermine_org')]"
+						text = "iw_op_name_undermine_org"
+						tooltip = "iw_op_exposed_desc_undermine_org"
 					}
 				}
 			}
@@ -1379,7 +1790,7 @@ types covert_operations_widget_types
 		}
 		covert_net_head_cell = {
 			blockoverride "cell_size" {
-				size = { 94 24 }
+				size = { 84 24 }
 			}
 			blockoverride "cell_anchor" {
 				parentanchor = right|vcenter
@@ -1389,6 +1800,10 @@ types covert_operations_widget_types
 				text = "je_iw_net_head_start"
 				tooltip = "je_iw_net_head_start_tt"
 			}
+		}
+		# A gap, so Head Start and Report do not read as one column (GUI review 2026-12-18).
+		widget = {
+			size = { 8 24 }
 		}
 		covert_net_head_cell = {
 			blockoverride "cell_size" {
@@ -1458,7 +1873,7 @@ types covert_operations_widget_types
 
 			flowcontainer = {
 				direction = horizontal
-				spacing = 2
+				spacing = 4
 				parentanchor = left|vcenter
 
 				widget = {
@@ -1476,7 +1891,7 @@ types covert_operations_widget_types
 					}
 				}
 				default_progressbar_horizontal = {
-					size = { 58 12 }
+					size = { 54 12 }
 					parentanchor = vcenter
 					blockoverride "values" {
 						value = "[FixedPointToFloat( ScriptContainer.MakeScope.ScriptValue('covert_disp_net_strength_frac') )]"
@@ -1529,18 +1944,22 @@ types covert_operations_widget_types
 		}
 		# ---- The head start a new operation there would get ----
 		widget = {
-			size = { 94 24 }
+			size = { 84 24 }
 			parentanchor = vcenter
 
 			textbox = {
 				parentanchor = right|vcenter
 				align = right|nobaseline
 				autoresize = yes
-				max_width = 94
+				max_width = 84
 				elide = right
 				using = covert_fontsize_row
 				text = "je_iw_net_row_head_start"
 			}
+		}
+		# The gap under the head row's.
+		widget = {
+			size = { 8 24 }
 		}
 		# ---- What the network reports on its target (slice 7) ----
 		# A word chosen by the stored iw_net_intel_tier code (0 / 1 / 2),
@@ -2160,6 +2579,13 @@ types covert_operations_widget_types
 					}
 				}
 			}
+
+			# The Private Actors' Domestic Investigations (te_pa_di_sguis.txt): not
+			# operations, but each level of priority above 1 fills a slot, so they are
+			# listed and stepped here as well as on their actors' pages, one line an
+			# investigation, with a picker to start one on any actor of ours.
+			te_pa_di_covert_panel = {}
+
 		}
 	}
 

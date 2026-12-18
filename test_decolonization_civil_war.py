@@ -65,6 +65,10 @@ PERMANENT = {
 }
 # The running programmes: (modifier, its level variable (the programme's only
 # state, which the winner inherits), the step cores that raise and lower it).
+def read_ce_sguis():
+    return _read("common", "scripted_guis", "colonial_empire_sguis.txt")
+
+
 PROGRAMMES = (
     ("colonial_development_investment_modifier", "colonial_invest_level",
      "colonial_programme_invest_up", "colonial_programme_invest_down"),
@@ -210,9 +214,12 @@ class RecordTests(unittest.TestCase):
                     self.assertIn(core + " = yes", review)
                     self.assertNotIn("colonial_programme_after_step", _block(EFFECTS, core))
                     player = core.replace("colonial_programme_", "colonial_empire_effect_")
-                    body = _block(EFFECTS, player)
-                    self.assertIn(core + " = yes", body)
-                    self.assertIn("colonial_programme_after_step = yes", body)
+                    if re.search(rf"(?m)^{player} = \{{", EFFECTS):
+                        body = _block(EFFECTS, player)
+                        self.assertIn(core + " = yes", body)
+                        self.assertIn("colonial_programme_after_step = yes", body)
+                    else:  # the widget's effect runs the core and the snapshot itself
+                        self.assertRegex(read_ce_sguis(), rf"{core} = yes\s*colonial_programme_after_step = yes")
         self.assertIn("colonial_empire_refresh_display = yes", _block(EFFECTS, "colonial_programme_after_step"))
 
     def test_programme_levels_follow_the_steps_and_the_entry(self):

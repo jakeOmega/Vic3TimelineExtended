@@ -54,6 +54,7 @@ SELFCHECKS = (
     "cm_tradition_carried",
     "cm_definition_inject",
     "cm_community_lift",
+    "cm_own_family",
 )
 # The checks that read merge state and so wait for the rule (ruling 4). Russification's reads the INJECTed outcome
 # of a vanilla entry, which has no rule gate (Task 7), and no merge variable; the fervor copy's rides the copy, which
@@ -63,7 +64,7 @@ SELFCHECKS = (
 # whatever the rule says. The lift of the new-community penalty (2026-12-04) rides the global pulse beside the fervor
 # copy, with no rule gate: the pops it serves were converted already.
 UNGATED = ("cm_russification_outcome", "cm_fervor_copy", "cm_dead_primary_removed", "cm_untouched_stripped",
-           "cm_tradition_carried", "cm_definition_inject", "cm_community_lift")
+           "cm_tradition_carried", "cm_definition_inject", "cm_community_lift", "cm_own_family")
 RULE_GATED = tuple(n for n in SELFCHECKS if n not in UNGATED)
 
 
@@ -272,6 +273,7 @@ class HookTest(unittest.TestCase):
         (MERGE_EFFECTS, "te_cm_monthly_switched_culture", "te_cm_chk_dead_primary_verify = { CULTURE = $CULTURE$ }"),
         (MERGE_ON_ACTIONS, "te_cm_fervor_on_action", "te_cm_chk_fervor_monthly = yes"),
         (MERGE_ON_ACTIONS, "te_cm_fervor_on_action", "te_cm_chk_definition_inject = yes"),
+        (MERGE_ON_ACTIONS, "te_cm_fervor_on_action", "te_cm_chk_own_family = yes"),
         (MERGE_ON_ACTIONS, "te_cm_fervor_on_action", "te_cm_chk_lift = yes"),
         (MERGE_EFFECTS, "te_cm_lift_community", "te_cm_chk_lift_before = yes"),
         (MERGE_EFFECTS, "te_cm_lift_community", "te_cm_chk_lift_after = yes"),
@@ -593,9 +595,14 @@ class ConsoleMenuTest(unittest.TestCase):
         for merge in cfg.MERGES:
             # Only a merge with a core wait has the wait counter, so only it names te_cm_wait_years_<m>: a read of a
             # name nothing sets logs "is used but is never set" at every load (2026-11-08).
-            waiting = bool(gen.core_waits(merge))
+            # A threshold merge has no core_ok or merge-wide sol_ok to read: its own form dumps the shares and run gate.
+            threshold = gen.is_threshold(merge)
+            waiting = bool(gen.core_waits(merge)) and not threshold
+            self.assertEqual(flat.count("te_cm_debug_dump_merge_threshold = { MERGE = %s }" % merge.key), int(threshold),
+                             merge.key)
             self.assertEqual(flat.count("te_cm_debug_dump_merge_waiting = { MERGE = %s }" % merge.key), int(waiting), merge.key)
-            self.assertEqual(flat.count("te_cm_debug_dump_merge = { MERGE = %s }" % merge.key), int(not waiting), merge.key)
+            self.assertEqual(flat.count("te_cm_debug_dump_merge = { MERGE = %s }" % merge.key),
+                             int(not waiting and not threshold), merge.key)
             optional = {c for part in merge.optional for c in part.cultures}
             for culture in gen._joinable_slot_cultures(merge):
                 # An optional part answers to its own standard-of-living gate, a core part to the merge's.
@@ -613,7 +620,8 @@ class ConsoleMenuTest(unittest.TestCase):
 
     def test_the_dump_helpers_read_each_variable_behind_a_guard(self):
         text = text_of(CONSOLE_EFFECTS)
-        for helper in ("te_cm_debug_dump_merge", "te_cm_debug_dump_merge_waiting", "te_cm_debug_dump_merge_slots",
+        for helper in ("te_cm_debug_dump_merge", "te_cm_debug_dump_merge_waiting", "te_cm_debug_dump_merge_threshold",
+                       "te_cm_debug_dump_merge_slots",
                        "te_cm_debug_dump_merge_line", "te_cm_debug_dump_part", "te_cm_dbg_global", "te_cm_dbg_var"):
             self.assertIsNotNone(block(text, helper), helper)
         part = squash(block(text, "te_cm_debug_dump_part"))

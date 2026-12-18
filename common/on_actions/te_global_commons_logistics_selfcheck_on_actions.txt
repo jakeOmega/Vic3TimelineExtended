@@ -12,7 +12,8 @@
 #   BROKEN  about 0: the type is unknown to the engine or the block isn't summed, so the
 #           upgrades do nothing (debug.log then says "Unknown modifier type"); -0.9 or below:
 #           unscaled is read per level, and a large base would buy no Launch Capacity at all.
-# A building that no longer qualifies at the verdict re-arms the check.
+# A building that no longer qualifies at the verdict re-arms the check. A base on Antimatter Tugs
+# (-60%) never qualifies: with Tethered Launch it reads -0.9, the per-level verdict's range.
 # Fallback: for 0, fix the registration; for a per-level sum, apply the cut as a static
 # modifier on the building from a yearly pulse instead (the Strategic Reserve hub's pattern).
 # Play-test rows: docs/testing/global-commons-playtest.md.
@@ -42,6 +43,7 @@ te_gc_logistics_input_cut_selfcheck = {
 								has_active_production_method = pm_tethered_launch_building_space_mine
 								has_active_production_method = pm_fusion_tugs_building_space_mine
 							}
+							NOT = { has_active_production_method = pm_antimatter_tugs_building_space_mine }
 						}
 						set_global_variable = te_gc_logistics_input_cut_checked
 						set_global_variable = { name = te_gc_logistics_chk_cut value = modifier:goods_input_launch_capacity_mult }
@@ -70,6 +72,7 @@ te_gc_logistics_input_cut_selfcheck = {
 							has_active_production_method = pm_tethered_launch_building_space_mine
 							has_active_production_method = pm_fusion_tugs_building_space_mine
 						}
+						NOT = { has_active_production_method = pm_antimatter_tugs_building_space_mine }
 					}
 				}
 				set_global_variable = { name = te_gc_logistics_chk_armed value = te_history_month_index }
@@ -81,6 +84,7 @@ te_gc_logistics_input_cut_selfcheck = {
 							has_active_production_method = pm_tethered_launch_building_space_mine
 							has_active_production_method = pm_fusion_tugs_building_space_mine
 						}
+						NOT = { has_active_production_method = pm_antimatter_tugs_building_space_mine }
 					}
 					set_global_variable = { name = te_gc_logistics_chk_building value = THIS }
 				}

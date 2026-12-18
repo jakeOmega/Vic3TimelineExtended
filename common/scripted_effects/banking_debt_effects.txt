@@ -79,7 +79,19 @@ banking_restructuring_reprofile = {
 
 # The quarter: the scare's option C and the talks' option B.
 banking_restructuring_haircut = {
-	banking_partial_default_write_off = yes
+	# The Sovereign Debt Scare's partial default: option C of
+	# banking_cycle_events.10, .110 and .160 (#448). A quarter of the debt is
+	# written off (banking_partial_default_haircut). The tooltip is ours: the
+	# engine's own clear_scaled_debt line reads "cleared by a factor of 0.19 of
+	# GDP", which is neither the share written off nor a share of GDP. The event
+	# is drawn only while the debt is priced (scaled_debt > 0.25), so there is
+	# always debt to write off; the option is clicked days later, by when it may
+	# have shrunk, and a quarter of what is left is still a quarter.
+	# Scope: country
+	custom_tooltip = {
+		text = banking_partial_default_write_off_tt
+		clear_scaled_debt = banking_partial_default_haircut
+	}
 	add_modifier = {
 		name = banking_event_partial_default
 		days = long_modifier_time

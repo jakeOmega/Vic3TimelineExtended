@@ -19,7 +19,7 @@ countries never get them. The laws are described in
 | Journal entry | Appears with | Succeeds when | Fails when | Time limit |
 |---|---|---|---|---|
 | Civil Rights Movement | Civil Rights Movement (era 7), while an incorporated state holds pops below Provisional Acceptance | Movement Support reaches 100, or you enact Affirmative Action, or Universal Citizenship together with Protection | Movement Support falls to 0, or the Civil Rights political movement is gone | None |
-| Human Augmentation Debate | Human Augmentation or Brain-Computer Interfaces (era 11) | Regulated Augmentation Market, Unrestricted Augmentation or Mandatory Augmentation | Human Purity | 20 years |
+| Human Augmentation Debate | Brain-Computer Interfaces (era 11) | Regulated Augmentation Market, Unrestricted Augmentation or Mandatory Augmentation | Human Purity | 20 years |
 | Morphological Freedom Debate | Morphological Freedom (era 12) | Morphological Freedom or Clade Citizenship; or Licensed Modification in force for 10 years of the debate, or when time runs out | Natural Form still in force when time runs out, or Prescribed Form enacted | 20 years |
 | Digital Rights & Surveillance | Automated Surveillance or Cybersecurity (era 9) | Strong Privacy Rights | Intrusive Surveillance System and Ministry of Intelligence and Security Established, both at once | 20 years |
 | Mental Health Crisis | Mental Health Awareness (era 10) | Rehabilitation-Focused Criminal Justice and the Social Security institution at level 4 or higher | Punishment-Focused Criminal Justice or Penal Labor Camps still in force 10 years after the entry opens | 20 years |
@@ -273,6 +273,56 @@ Once you have Decline of Organized Religion and any embrace modifier, the
 Secularization Campaign decision appears. It removes all seven embrace modifiers
 at once, radicalizes Devout pops, and leaves the moderate modifiers in place.
 
+## Cultural friction
+
+Each year your country measures how strongly your primary cultures resent the
+newcomers arriving among them: its **Cultural Friction**, from 0 to 3. The
+Cultural Friction concept's tooltip explains it, and the [National Politics
+tab](01-introduction.md#the-national-politics-tab) of the Politics panel shows
+your figures, their parts and what they do. It grows
+with three things:
+
+- The year's arrivals in your incorporated states, for each thousand of your
+  people.
+- Arrivals above your usual level of recent years. A country used to
+  immigration reacts less to the same numbers.
+- Newcomers of past decades who have not yet settled in. Accepted newcomers
+  settle sooner.
+
+Each newcomer counts by how unlike your primary cultures they are in heritage,
+language and religion. A shared heritage group, language group or religious
+family counts half, and a shared tradition brings them a little closer. Into
+the United States of 1836, British settlers count a fifth, Germans a third to a
+half, Irish and Italians two thirds, and Han, Japanese or Yoruba newcomers in
+full. The heritage part counts three quarters after Civil Rights Movement (era 7)
+and half after Social Justice Movements (era 9), and a member of a power bloc
+with the Cultural Plurality principle takes another quarter off. A state you
+conquer or release counts nothing for its first year: annexation is not
+immigration. Your primary cultures' standard of living moves it too. Each point
+by which their standard of living falls below what they have grown used to over
+ten years raises friction by 10%, to 150% at most, and each point above lowers
+it by 10%, to half.
+
+Your incorporated states carry up to four modifiers, renewed each year:
+
+| Modifier | When | Support |
+|---|---|---|
+| Cultural Friction | Friction of 0.05 or more | Cultural majority movement +30% per point of friction, fascist movement +15% |
+| Radical Mood | More radicals than loyalists among your people | Both movements +5% per 10 points of the gap, at most +25% |
+| Loyal Mood | More loyalists than radicals | Both movements −5% per 10 points of the gap, at most −25% |
+| Hard Times | Your primary cultures' standard of living below what they are used to | Both movements +3% per point of the fall, at most +15% |
+
+Under the Private Actors rule, a cultural majority or fascist organization's
+militancy also gains 7 points for each point of friction, at most 21 (see
+[Militancy and the four stages](#militancy-and-the-four-stages)). At friction 1
+or more, The Man on the Platform, the nativist backlash event, can fire with no
+discriminatory law in force, wherever a people of yours is poorly accepted.
+
+To keep friction down, raise your newcomers' acceptance with citizenship and
+minority rights laws, so they settle sooner, and keep your primary cultures'
+standard of living rising. The Cultural Friction game rule, on by default, turns
+the whole system off.
+
 ## Organizations and militancy
 
 With the Private Actors game rule on, a labor movement that reaches 3% support
@@ -281,10 +331,30 @@ Labor Assembly or the French Trades Council. The revolutionary, right-wing and
 dynastic movements form one too, of the kind its page calls a Vanguard or
 paramilitary (see [The Vanguard or
 paramilitary](#the-vanguard-or-paramilitary)), and the movements of a people,
-its minorities, faiths and national causes, form a National organization (see
-[The National organization](#the-national-organization)). Each has a row in the Movements
-section of the Private Actors tab and a page in the Private Actors window, as a
-firm does (see [Private actors](03-economy.md#private-actors)). Other movements
+its minorities, faiths and national causes, and the Pan-Religious Movement of
+a faith spread across borders, form a National organization (see
+[The National organization](#the-national-organization)), and the reform
+movements, from the abolitionists and liberals to the feminists and
+environmentalists, form a Reform league (see [The Reform
+league](#the-reform-league)). Each has a row in the Movements
+section of the Private Actors tab, laid out as a firm's row: its name with
+Banned, Recognized or a pledge under it, your posture toward it over its Favor,
+its stage over its militancy, and its aim over an icon for each holding. In the
+tab's Expanded view it gets a card as a firm does: posture and Favor beside its
+name, its stage, militancy, support and Grievance, its aim, its currencies, and
+each holding with its strength. It also
+has a page in the Private Actors window, laid
+out as a firm's (see [Private actors](03-economy.md#private-actors)): who it is,
+its currencies and its holdings at the left; its petition, your requests and
+actions, its Political Ties, its aims and its militancy term by term in the
+middle, the last two each one line until you open it; its privileges and
+liabilities and its recent lines at the right.
+Political Ties names the group it speaks for, the group of its voice (the
+character who speaks for it) and the law it demands. Under Its Patronage it
+lists, as a firm's page does, up to three groups its open money still gives
+patronage, each with the political strength that money gives the group, and
+says which group its money would go to while it gives none; money given in
+secret is not counted there. Other movements
 have no organization. The Private Actors rule pauses organizations when it is
 switched off, and they carry on from where they were when it is switched back
 on.
@@ -296,9 +366,35 @@ on.
 An organization stands at one of four stages: Moderate, Militant, Underground
 and Armed. Its **militancy**, 0 to 100, is read each quarter, and the hover on
 its row lists every part. Grievance, being shut out of power, a law it opposes
-being enacted, repression, outrage at bloodshed and hardship raise it. Its group
-in government, recognition, a deal with you, Favor and a Favored posture lower
-it. The terms are listed in [Organization
+being enacted, repression, outrage at bloodshed, hardship and the Burden of a
+ban or another liability you impose raise it (see [Privileges and
+liabilities](03-economy.md#privileges-and-liabilities)). Its group
+in government, recognition, patronage appointments and the other privileges
+you grant it, a deal with you, Favor and a Favored posture lower it. Your country's mood counts for every organization: loyalists among your
+people hold it back and radicals drive it on, up to 35 points either way, and
+[cultural friction](#cultural-friction) drives a cultural majority or fascist
+organization, up to 21 points. Global warming drives the Environmental
+organization: 6 points per degree of felt warming once it reaches 0.5 °C, up
+to 24 (see [Climate and pollution](15-climate.md)). Money from a foreign
+government's Fund a Foreign Organization operation drives it too, up to 12
+points; until counterintelligence catches the operation, its page shows the
+money only as unexplained income (see [The covert
+operations](11-influence.md#the-covert-operations)). A foreign government can also work against one of
+your organizations with Undermine a Foreign Organization: it drains the
+organization's Funds, presses its open body (its network once underground) and
+makes its secrets easier for you to uncover, and its page shows the losses as unexplained until
+the operation is caught. The world's leading cultural power can back an organization openly, with
+its Sponsor Kindred Organizations program (see [Cultural
+programs](11-influence.md#cultural-programs)); the organization's page shows
+who pays and how much. Bar Foreign Funding on that page ends it for ten years,
+but people see open cultural ties as above board: your legitimacy drops by 5,
+fading over two years, every Reform league organization gains 1 grievance, and
+relations with the hegemon fall by 10. Proscription or an Asset Freeze of an openly backed
+organization ends the backing at the same cost, without the ten-year bar.
+Against an organization marked foreign-backed after its secret funding was
+exposed, Proscription and an Asset Freeze cost half the usual approval, Favor,
+grievance and legitimacy. From Militant up, its page names the two things
+that drive it most. The terms are listed in [Organization
 details](18-appendix-social-movements.md#organization-details).
 
 | Stage | The Union reaches it at | What it does there |
@@ -322,8 +418,39 @@ the organization joins it and stands still until the war ends.
 
 Its holdings are its Union locals, its secret cells and its workers' militia,
 bought each quarter from its members' dues. Your speech and labor association
-laws cap the locals, and your police laws the hidden ones. You see a hidden
-holding's strength only for three years after it is exposed.
+laws cap the locals, and your police laws the cells and the militia. You always
+see each holding's strength. Secret cells, and an armed wing that does not
+march in the open, are **Unlocated** until exposed: you know they exist, but not
+where their members meet. An exposure locates one for three years, and the
+organization's page counts down the months. Against an organization
+underground or armed, Prosecute and Sweep need an exposure in those three
+years, or a militia marching in the open, which needs no finding.
+
+### An organization and its movement
+
+An organization keeps its movement stirred up. Each quarter it lifts the
+movement's activism toward a floor set by its stage: 15% when Moderate, 25%
+when Militant, 35% when Underground, and 40% to 80% when Armed, rising with its
+militancy. Activism moves law enactment from 10%, brings protests from 50%,
+turns militant from 75% and starts a revolution at 100%, so a strong moderate
+organization keeps its movement's voice in your law debates without putting
+people on the streets. A weak organization lifts it less: the floor scales with
+its open body's or its network's strength, in full from 50. Above 45% (60% when
+Militant, 30% while it holds back at your request) an organization in the open
+holds its people back, by up to 14 points. That is not enough to calm a
+movement you give real cause for anger, such as by enacting a law it opposes.
+Underground and armed organizations hold nobody back.
+
+With money to spare above a year's dues, an organization in the open also
+spends part of each quarter's dues on a recruitment drive: up to 22.5% more
+attraction for its movement, more with a bolder leadership and a stronger open
+body. In turn, a stirred-up movement sends it volunteers: new strength for its
+open body and its network costs 1.25 times the usual price with no activism,
+falling to 0.75 times from 50%. The organization's page shows the movement's
+activism, what the organization adds or holds back, and the drive. In your
+movement panel, the organization's part shows as Organized Mobilization or
+Organization's Restraint in the activism breakdown, and as Recruitment Drive in
+the attraction breakdown.
 
 ### What a Union does
 
@@ -332,7 +459,9 @@ Resistance, Labor's Share or Defend Its Own) and takes one act toward it, paid
 from its Funds. Its page shows the aim, with the law for Its Demand, always a
 law on its members' work or welfare ("Its Demand (Workers' Protections)"), and
 its kind; hover either for what it wants, what makes it want it more and what
-it does at each stage. Most acts press the firm whose harsh company town at
+it does at each stage. Its Aims section, opened with the arrow at its
+heading, scores every aim it weighs as a bar, the one it holds ticked; hover a
+row for that aim's pressure, weight and chance. Most acts press the firm whose harsh company town at
 home is the strongest.
 
 | Act | Stage | Does |
@@ -346,8 +475,11 @@ home is the strongest.
 | Sabotage | Armed, with Dynamite | The firm's strongest holding loses strength, and its seat's state produces less for a year |
 | Street Fight | Armed | Pressure on a paramilitary organization (see below) |
 
-A secret act shows in your ledger with its author unknown until the cells or
-the wing that did it are exposed. A firm's strikebreaking, bloodshed and Send
+While the organization is Underground or Armed, an act done through
+Unlocated cells or an Unlocated wing shows in your ledger with its author
+unknown until they are exposed. If no other organization could have done it
+in secret the same way, your intelligence officers name the one they suspect,
+in the ledger and in the act's notice. A firm's strikebreaking, bloodshed and Send
 Troops anger the Union; welfare, arbitration and a labor case you win calm it.
 For a year after an armed organization attacks, sabotages or kills, you lose 2
 Legitimacy for it.
@@ -418,13 +550,15 @@ rival.
 As with the Union, an act done through cells or an armed wing that you have not
 exposed shows in your ledger with its author unknown.
 
-**The March.** Once in three years a Militant paramilitary marches its militia
-through your capital, and an event asks what you do. Letting them march gives
-its movement more attraction for a year and angers the left's organizations.
-Lining the route with police costs 25 Authority for six months and nothing
-else. Forbidding it is a hostile act: it costs the organization's Favor and
-adds a point of its Grievance, and under Protected Speech you lose 3 Legitimacy
-for a year. Policing is the safe choice when you have Authority to spare.
+**The March.** Now and then a Militant paramilitary marches its militia
+through your capital: after each march, another comes no sooner than 10 to 30
+years later, whichever paramilitary marches. An event asks what you do.
+Letting them march gives its movement more attraction for two years and badly
+angers the left's organizations. Lining the route with police costs 50
+Authority for a year and nothing else. Forbidding it is a hostile act: it costs
+the organization 10 Favor and adds two points of its Grievance, and under
+Protected Speech you lose 5 Legitimacy for two years. Policing is the safe
+choice when you have Authority to spare.
 
 **An attempt on the head of state.** The anarchists, the nihilists, the
 dynastic circles and the National organizations, once Armed, sometimes aim an
@@ -466,14 +600,20 @@ details](18-appendix-social-movements.md#organization-details).
 
 The movements of a people form a National organization: a cultural or religious
 minority, a slave revolt, the Muslim and Hindu nationalists, the Indian, German,
-Italian, Yugoslav and Dominican national movements, and the Cossacks. It is
-named for its people or its cause, with no country adjective: the Irish
-People's Council, the Catholic National Union, the German National Union, the
-Cossack Rights Committee. Its armed wing is a Volunteer Army before 1900, a
-Liberation Army from 1900 and Freedom Fighters from 1945.
+Italian, Yugoslav and Dominican national movements, the Cossacks, and the
+Pan-Religious Movement, which a faith forms in each country where it is at
+least a tenth of the people and as much in two other countries (see [New
+political movements](06-politics.md#new-political-movements)). It is named for
+its people or its cause, with no country adjective: the Irish People's Council,
+the Catholic National Union, the German National Union, the Cossack Rights
+Committee. Its armed wing is a Volunteer Army before 1900, a Liberation Army
+from 1900 and Freedom Fighters from 1945. A faith across borders has names of
+its own, such as the Catholic Unity Congress or the Sunni Assembly of the
+Faithful, and its armed wing is the faith's Volunteers, or Fighters from 1945.
 
 **The four largest.** A country can hold many minority and faith movements, so
-only the four largest have organizations; the national causes and the Cossacks
+only the four largest have organizations, the Pan-Religious Movements among
+them; the national causes and the Cossacks
 have one each and are not counted. A movement over 3% takes a free place. When
 none is free, a larger movement takes the place of the smallest organization
 once its support is at least a quarter larger and a point larger, at two
@@ -486,26 +626,43 @@ under a new name.
 It pursues Its Demand, Recognition, Growth, Resistance and **Autonomy**, which
 it wants most where its people are least accepted in their homeland:
 acceptance below 40 in any homeland state, then below 60 and 80. A faith's
-organization reads its three most restless states; the national causes and the
+organization reads its three most restless states (for a faith across borders,
+those where its faith is at least a tenth of the people); the national causes and the
 Cossacks never seek Autonomy. Its Demand is the law its movement most wants,
 where that law bears on its people: their citizenship and rights, their faith's
 place in the state, their language and schools, or self-rule. A minority's
 organization asks only for a broader citizenship or minority law than the one
 in force, such as Indifference early on, or Protection once it can be enacted.
 A religious minority's often asks for Devolved Administration or a law on
-religion, and a slave revolt's for Slavery Banned.
+religion, and a slave revolt's for Slavery Banned. A faith across borders asks
+for its faith's place in the law, Religious Schools or, at its furthest,
+Theocracy.
+
+**In a colony.** Where a culture's organization has its people's homeland in
+one of your colonies, it is an independence organization: once Militant it
+drains your Colonial Empire's stability each month, more as it goes
+Underground and takes up arms (see [What moves colonial
+stability](12-decolonization.md#what-moves-colonial-stability)). Its page shows
+how much. Your colonial programs work on it too: the Military Garrison makes it
+easier to expose, the Garrison and Cultural Assimilation both add to its
+Grievance, and Development Investment makes its Grievance fade faster (see [The three colonial
+programs](12-decolonization.md#the-three-colonial-programs)). Once Armed it makes
+its colony more likely to declare independence, and fights beside the rebels in
+the war (see [Wars of independence](12-decolonization.md#wars-of-independence)).
 
 Its acts land in its states: its people's homeland states for a culture's
 organization, and the three incorporated states with the most turmoil for a
-faith's or a cause's. Each scales with the strength of the holding that acts.
+faith's or a cause's; for a faith across borders, the three most restless of
+those where its faith is at least a tenth of the people. Each scales with the
+strength of the holding that acts.
 
 | Act | Stage | Does |
 |---|---|---|
 | Disobedience | Militant, Underground | Tax Refusal in one of its states: tax collection −15% for a year. At most once in two years, and not while it holds back |
 | Parallel Administration | Underground, Armed | Its own courts and tax collectors in its most restless state for two years: tax collection −25% and bureaucracy cost +10%. It collects half a year's dues a year there, and a Sweep against it breaks it up |
-| Boycott | Militant | A foreign concession in its people's homeland has 15 more Trouble for a year |
+| Boycott | Militant | A foreign concession in its people's homeland, or in one of its states for a faith's organization, has 15 more Trouble for a year |
 | Sabotage | Armed, with Dynamite | A foreign concession there loses strength and has 20 more Trouble for a year, or one of its states loses infrastructure, as the Vanguard's Sabotage |
-| Attack | Armed, with Dynamite | One of its states loses tax collection and construction speed for a year, as the Vanguard's Attack |
+| Attack | Armed, with Dynamite | One of its states loses tax collection and construction speed for a year, as the Vanguard's Attack. A faith across borders' Attack on a state with a foreign concession strikes the concession too, as its Sabotage does |
 | Assassinate | Armed | A governing group's leader: the group most against its Demand, or the strongest where it makes none; rarely your ruler or heir |
 
 While a culture's organization is Militant or above, every foreign concession
@@ -515,13 +672,51 @@ abroad](03-economy.md#concessions-abroad)). Recognition, a deal and Favor calm
 it as they calm a Union; a ban, Sweeps and a Restrained posture push it toward
 arms.
 
+### The Reform league
+
+A reform movement works to change the law on one cause: the abolitionists,
+constitutional royalists, liberals, radicals, positivists, utilitarians, land
+reformers, feminists, modernizers, corporatists, minority rights, civil rights,
+environmental, anti-war, transhumanist and technocratic movements. Each forms a
+Reform league, named for its country and cause: the British Abolitionist
+Society, the French Feminist League. Its armed wing is a Defense Corps.
+
+It pursues Its Demand, Recognition, Growth and Resistance. While Moderate it
+petitions, campaigns and rallies, as a Union does. Every league but the
+minority rights one opens locals as a Union does, and you can ask it for one
+with Open a Local Here. The state's card has a line for each organization you
+can ask, so with several leagues you choose which one opens the local. Its Hold
+Back request is Suspend the Campaign.
+
+| Act | Stage | Does |
+|---|---|---|
+| Boycott | Militant | While you enact the law it demands: the firm spending most against that law loses Standing and Connections, as under the Union's Boycott |
+| Disobedience | Militant | A tax strike in your capital: tax collection −15% there for a year. At most once in two years, and not while it holds back |
+| Sabotage | Armed, with Dynamite | As the Union's Sabotage |
+| Attack | Armed, with Dynamite | As the Vanguard's Attack |
+
+**Its press.** While Moderate or Militant, a league keeps a press, as a firm
+does (see [Holdings and their
+strength](03-economy.md#holdings-and-their-strength)). It starts small and at
+no cost, and has none under Outlawed Dissent, or under Censorship while you
+hold the league Restrained. At full strength its campaign money counts 25%
+more, and while you enact the law it demands, each firm spending against that
+law is more likely to have its secret moves exposed. Its press closes when the
+league goes Underground and opens again no sooner than five years later.
+
+While the Civil Rights journal entry runs, the civil rights league asks for no
+law the entry settles (Multicultural, Minority Rights Protection or Affirmative
+Action), and its rallies add nothing: the entry's Movement Support already
+measures its pull.
+
 ### Petitions from an organization
 
 The Union petitions you on the same terms as a firm, and one petition, a firm's
 or an organization's, runs at a time. It asks for one of three things:
 
 - Its Demand: your pledge that the law its movement most wants will be in
-  force within two years. Nothing enacts the law for you; a kept pledge earns
+  force within five years, on the same rule and with the same journal entry as
+  a firm's law pledge. Nothing enacts the law for you; a kept pledge earns
   its Favor, a broken one costs Favor and Grievance. An organization petitions
   only for laws that bear on the people it speaks for. While its movement most
   wants some other law, the organization asks instead for a law of its cause,
@@ -534,10 +729,23 @@ or an organization's, runs at a time. It asks for one of three things:
 - Terms, while it is Underground or Armed: it disarms under a five-year amnesty,
   with its Demand pledged and recognition given where they can be.
 
-A notification and an alert announce the petition, its page shows it with
-Grant, Stand Aside and Refuse, and its event comes six months later. Refusing
-costs Grievance, Connections and Favor, and a Union you stood aside on or
-refused waits five years to ask again.
+A notification and an alert announce the petition, and a petition mark sits on
+the organization's row in the Movements lists while it runs. A click on the
+alert opens its page, which shows it with Grant, Not Now and No, and its
+event comes six months later. Not Now lets it ask again in two years, but each
+put-off after the first raises its Grievance. No costs Grievance, Connections
+and Favor, and the Union waits twenty years to ask again; both waits are halved
+if it holds Guaranteed Representation. A No to a Demand bars that law for
+twenty years to every firm and organization, as in [Petitions and the state's actions](03-economy.md#petitions-and-the-states-actions):
+its other backers gain Grievance and those against it gain Favor.
+
+An organization your privileges have made Entitled (see [Privileges and
+liabilities](03-economy.md#privileges-and-liabilities)) stops moderating. In
+citizenship or minority rights its Demand is the far end of its cause, not the
+next step, and in talks it refuses any counter that drops that Demand. Every
+movement that opposes the Demand grows more radical each quarter, the more so
+the further past the line the organization is. You are told the first time a
+movement is pushed this way, and its ledger records it.
 
 ### Answering an organization
 
@@ -549,15 +757,18 @@ button is grayed with its reason and priced in its hover; the figures are in
 [Organization details](18-appendix-social-movements.md#organization-details).
 
 - Requests ask it to hold back (a Union's Industrial Truce, a Vanguard's Keep
-  Off the Streets, a National organization's Suspend the Campaign), Call Off
+  Off the Streets, a National organization's or Reform league's Suspend the
+  Campaign), Call Off
   the Strike, Stand Down on a law its movement opposes, Come Into the Open, Lay Down Arms. Back
   This Law and Back the Groups in Government spend its campaign money on your
   side instead. Past Moderate, what your Electoral Finance law will not let it
   give openly goes in secret, and if that money is ever exposed the scandal is
   yours.
-- Actions work against it: an inquiry, recognition or a ban, prosecution,
-  Sweeps once you have researched Identification Documents, Emergency Measures
-  while one is armed, and an offer of terms. After
+- Actions work against it: an inquiry, prosecution, Sweeps once you have
+  researched Identification Documents, Emergency Measures while one is armed,
+  and an offer of terms. Recognition and the other privileges, and the
+  liabilities up to a ban, are on its Privileges and Liabilities card; revoking a privilege costs more the
+  longer it has stood. After
   an attack on civilians, Protect the State guards the state it struck.
 
 An offer of terms opens talks. The Union states up to three asks; each round
@@ -568,7 +779,8 @@ breaks it.
 An AI government lets a paramilitary whose group governs march, forbids one it
 restrains, and otherwise polices the route; after an attempt on its ruler it
 prosecutes, bans, sweeps and declares Emergency Measures wherever it can. It
-recognizes a Union or National organization whose group governs, bans a
+recognizes a Union or National organization whose group governs, and a
+Reform league only while it is Moderate, bans a
 Militant one whose group is marginalized where the ban costs nothing, asks it to call off its
 strike while the Strike entry runs, and meets an armed Union with terms it would
 accept, failing that a Sweep or a prosecution. It pledges a law only where its

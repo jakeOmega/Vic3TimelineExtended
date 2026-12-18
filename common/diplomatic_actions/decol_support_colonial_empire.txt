@@ -13,6 +13,10 @@
 #   power, three quarters from a major power and half from any other (the
 #   soft cap: a lesser overlord's backing weighs less, nobody is barred),
 #   reached over decol_support_ramp_months (6) from the signing;
+# - the subject's liberty desire falls by decol_support_liberty_desire_weekly
+#   (0.1) a week, from the first month and whatever the overlord's rank
+#   (decol_support_loyalty_modifier on the subject; added 2026-12-15 at the
+#   owner's request, at vanilla Support Regime's figure);
 # - the overlord pays decol_support_rate_per_year (10%) a year of the
 #   subject's colonial GDP base (decol_support_upkeep_modifier, a Budget
 #   line), its infamy decays decol_support_infamy_decay_pct (25%) slower

@@ -30,6 +30,8 @@ nd_loose_plot_possible = {
 		is_at_war = yes
 		any_political_movement = { political_movement_radicalism >= 0.5 }
 	}
+	# Private Actors (te_pa_nk_triggers.txt): with the rule on, a plot needs a carrier here.
+	te_pa_nk_plot_allowed = yes
 }
 
 # Is this ledger record a line a device can come from: warheads from it are

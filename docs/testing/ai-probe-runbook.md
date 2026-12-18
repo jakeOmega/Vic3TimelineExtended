@@ -31,7 +31,8 @@ typical country last; its headline compares the 20 largest with the rest.
    there; "A run from a save", below).
 
 - **Read the save's game rules before judging a result** (`rules.settings` in `start`'s reply). The 1925 all-AI
-  fixture plays with `free_market_construction_no_retooling`, not the default, so every run from it switches
+  fixture plays with `free_market_construction_no_retooling`, which has been the default since 2026-12-08 (it was
+  `enabled`), so every run from it, and from any game left on the default, switches
   production methods for free and the probe's `rt_*` fields read 0 whatever the arm does (2026-11-28: noticed only
   after a method-choice arm had been compared on it).
 - **Run no test suite or audit beside a game, and say so in every subagent's brief.** On 2026-11-28 two runs stopped
@@ -111,7 +112,7 @@ and a version-1 to -3 log is not asked for them.
 | `check` line | Good | If not |
 |---|---|---|
 | W: game rules | the settings the run's lobby had (`run_start.json`'s `rules`), each a name | `none (0)`: no `has_game_rule` or trigger test held, so the index reads something else |
-| rt_* | under `no_retooling`, `no_ai_retooling` or `no_maintenance`: "reads 0 by design"; under `enabled`: above 0 in many snapshots | 0 in every snapshot with production-method changes under `enabled`: `has_modifier = pm_retooling` does not read in a building walk |
+| rt_* | under `no_retooling`, `no_ai_retooling`, `no_maintenance` or `disabled`: "reads 0 by design"; under `enabled`: above 0 in many snapshots | 0 in every snapshot with production-method changes under `enabled`: `has_modifier = te_pm_retooling` does not read in a building walk |
 | bt_company_headquarter equals bg_company_headquarter | in all | the group read in `BUILDING_TYPE_READS` reads something else |
 | H2: technology flags held | Electrical Generation and Steam Turbine held by most of the 20 largest economies (run 4: 20 of the 21 held every era-3 production technology in 1947) | a flag 0 everywhere where the T line's cell holding it is complete |
 | pp_states at most the states; above 0 where power levels are | all; nearly all | `te_state_has_a_power_plant` does not read from a country's `every_scope_state` |
@@ -261,13 +262,14 @@ last report.
   `every_decentralized_country` (version 2's `every_country` never reached them, so its `dn` and `dn_states` are 0),
   and adds `states` (every state in the world) and `c_states` (the states of every other country), so
   `states - c_states` reads the same land a second way.
-- **Retooling (`rt_*`, O1) reads 0 under three of Free Market Construction's five settings.** `no_retooling` and
-  `no_maintenance` remove `pm_retooling` from every building as the engine applies it, `no_ai_retooling` from every
-  AI-owned one (`te_remove_waived_pm_retooling`: at the production-method change, a day later, and in a sweep four
-  times a month), so a yearly snapshot finds none. Every run before version 4 was made under `no_retooling`, the
+- **Retooling (`rt_*`, O1) reads 0 under four of Free Market Construction's five settings.** `no_retooling`,
+  `no_maintenance` and `disabled` charge no building, `no_ai_retooling` no AI-owned one (`te_building_retooling_waived`, read by the
+  production-method hook), so a yearly snapshot finds none. Until 2026-12-08 the engine's own `pm_retooling` was the
+  cost and script took it off again at the change, a day later and in a weekly sweep; a run before that reads it by
+  that name, and from then the read is `te_pm_retooling`. Every run before version 4 was made under `no_retooling`, the
   owner's last lobby rules (run 4's `run4_start.json`, `rules`), which is why `rt_*` read 0 in all of them; the
   2026-11-15 save study's 36-52% of AI manufacturing retooling was a game under `enabled`. The read itself is the
-  one the removal uses (`has_modifier = pm_retooling` in a building's scope). From version 4 the W line names the
+  one the hook uses (`has_modifier = te_pm_retooling` in a building's scope). From version 4 the W line names the
   setting (`r_fmc`, with `r_small`, the Small-Economy Construction rule, and `r_bank`, the banking rule: indexes into
   the key's `rules`), in the arming month and once a year after, since a rule can be changed in a running game.
 - **`bt_company_headquarter` (B2) read 0 in versions 1 to 3**: it read the template building type, and the engine

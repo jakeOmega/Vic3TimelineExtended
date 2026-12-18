@@ -6,6 +6,7 @@
 # and coal-mining tax/throughput levers used by climate events.
 
 state_pollution_generation_mult = {
+	decimals = 0
 	color = bad
 	percent = yes
 	script_only = yes
@@ -18,16 +19,19 @@ country_institution_ministry_of_the_environment_max_investment_add = {
 }
 
 country_institution_size_change_speed_institution_ministry_of_the_environment_mult = {
+	decimals = 0
 	color = good
 	percent = yes
 }
 
 country_institution_cost_institution_ministry_of_the_environment_mult = {
+	decimals = 0
 	color = bad
 	percent = yes
 }
 
 country_institution_impact_institution_ministry_of_the_environment_mult = {
+	decimals = 0
 	color = good
 	percent = yes
 }
@@ -49,6 +53,16 @@ country_environmental_movement_radicalism_add = {
 	}
 }
 
+# Climate Dislocation's adaptation rate (Unified Local Climate, 2026-12-09, D6): the share of the gap between the
+# felt anomaly and gw_t_adapted a country closes each year, on top of gw_dislocation_rate_base. Climate Adaptation
+# carries 0.05, so the policy's tooltip shows the faster pace; gw_dislocation_rate reads the country's total.
+country_climate_adaptation_rate_add = {
+	color = good
+	percent = yes
+	decimals = 0
+	script_only = yes
+}
+
 # Geoengineering's marker (era 13 spec § 7.5). The technology unlocks the
 # Stratospheric Aerosol Injection climate policy, which the engine does not
 # list, so before it had this and its weather-modification lines the tech tree
@@ -64,6 +78,7 @@ country_gw_aerosol_injection_bool = {
 }
 
 country_greenhouse_gas_emissions_mult = {
+	decimals = 0
 	color = bad
 	percent = yes
 	script_only = yes
@@ -90,6 +105,7 @@ country_building_highway_require_subsidies_bool = {
 
 # Missing modifier type definitions for climate/colonial systems
 country_enactment_success_chance_law_ministry_of_the_environment_add = {
+	decimals = 0
 	color = good
 	percent = yes
 }

@@ -28,7 +28,45 @@ un_court_on_wargoal_added = {
 				exists = scope:actor
 				scope:actor = { has_variable = un_court_barred_region }
 			}
-			un_court_bar_war_goal = yes
+			# A war goal against the region the court found the claimant has no claim to
+			# costs it extra infamy, x E, for twenty years. The engine does not say which
+			# goal was added, so the test is approximate: the play holds a conquer_state
+			# or return_state goal, and the claimant holds one in a play against a holder
+			# of part of the region (un_court_bar_goal_in_region), which may be a goal
+			# for a state outside the region. The charge is keyed to the play
+			# (un_court_bar_charged holds it; root is the play, as for
+			# un_mandate_on_wargoal_added), so each play is charged once however many
+			# goals are added to it.
+			# Scope: the diplomatic play (on_wargoal_added's root); expects scope:actor
+			if = {
+				limit = {
+					has_global_variable = un_founded
+					OR = {
+						has_play_goal = conquer_state
+						has_play_goal = return_state
+					}
+					scope:actor ?= {
+						has_variable = un_court_barred_region
+						NOT = {
+							has_variable = un_court_bar_charged
+							var:un_court_bar_charged ?= root
+						}
+						un_court_bar_goal_in_region = yes
+					}
+				}
+				scope:actor = {
+					change_infamy = un_court_bar_infamy
+					set_variable = {
+						name = un_court_bar_charged
+						value = root
+						days = un_court_bar_days
+					}
+					if = {
+						limit = { is_ai = no }
+						post_notification = un_court_bar_notice
+					}
+				}
+			}
 		}
 	}
 }

@@ -1,0 +1,34 @@
+﻿# Cultural Friction's four state modifiers (docs/systems/mod_systems/cultural_friction.md; the design's § 5.1), each
+# applied from the state's yearly pulse at a multiplier (te_fric_state_refresh, the one refresh site). The lines here
+# are per unit of the multiplier. The cultural-majority lines are te_fric_cm_*_unit in te_fric_values.txt too, which
+# the self-check friction_support_read adds up (test_cultural_friction.py holds them equal). The cultural-majority
+# movement gets twice the fascists' friction: it is the movement of the primary cultures as such (§ 5.3).
+
+# The multiplier is the country's friction, X_eff (0.05 to 3): +0.90 and +0.45 at the cap.
+te_fric_friction = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	state_pop_support_movement_cultural_majority_mult = 0.3
+	state_pop_support_movement_fascist_mult = 0.15
+}
+
+# The multiplier is the country's radical share less its loyalist share (0.01 to 0.5): +0.25 each at the cap.
+te_fric_radical_mood = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	state_pop_support_movement_cultural_majority_mult = 0.5
+	state_pop_support_movement_fascist_mult = 0.5
+}
+
+# The multiplier is the country's loyalist share less its radical share (0.01 to 0.5): -0.25 each at the cap.
+te_fric_loyal_mood = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	state_pop_support_movement_cultural_majority_mult = -0.5
+	state_pop_support_movement_fascist_mult = -0.5
+}
+
+# The multiplier is how far the primary cultures' standard of living has fallen below its baseline (0.1 to 5 points):
+# +0.15 each at the cap.
+te_fric_hard_times = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	state_pop_support_movement_cultural_majority_mult = 0.03
+	state_pop_support_movement_fascist_mult = 0.03
+}

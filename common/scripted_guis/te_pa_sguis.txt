@@ -1,5 +1,5 @@
 ﻿# ============================================================================
-# PRIVATE ACTORS: the tab's scripted GUIs (gui/te_pa_widgets.gui;
+# PRIVATE ACTORS: the tab's scripted GUIs (gui/te_pa_tab.gui;
 # docs/systems/mod_systems/private_actors.md § The Tab)
 # ============================================================================
 # The posture control (§ 4.7), three buttons on each firm (on its roster row until the second pass, Task W1, made
@@ -251,7 +251,12 @@ te_pa_sa_lift_sgui = {
 		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
 		custom_tooltip = {
 			text = te_pa_sa_lift_does_tt
-			te_pa_sa_lift = yes
+			# Lift the levy: it ends. No line (the row shows it), and no cost.
+			save_scope_as = te_pa_home
+			scope:te_pa_act_firm ?= {
+				te_pa_drop = { VAR = te_pa_levy }
+				te_pa_row_sync = yes
+			}
 		}
 	}
 }
@@ -266,9 +271,955 @@ te_pa_sa_charter_sgui = {
 		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
 		custom_tooltip = {
 			text = te_pa_sa_charter_does_tt
-			te_pa_sa_charter = yes
+			# Grant a charter unasked (§ 6.5 without the petition): te_pa_charter_grant, logged as the frame's grant of kind
+			# charter with no reason given (the state's own choice).
+			save_scope_as = te_pa_home
+			clear_saved_scope = te_pa_mv_target
+			scope:te_pa_act_firm ?= {
+				te_pa_charter_grant = yes
+				te_pa_fv_charter = { HOW = unasked }
+				hidden_effect = { set_variable = { name = te_pa_move_why value = 0 } }
+				te_pa_move_log = { VERB = 31 KIND = charter }
+			}
 		}
 		scope:te_pa_act_firm ?= { te_pa_charter_cost = yes }
+	}
+}
+
+# Privileges and Liabilities (the privileges spec, te_pa_pv_effects.txt), from the grants card on the firm's page.
+# Name a Champion (§ 7.2, grant 7): no cost up front; its upkeep and the Petty Bourgeoisie's resentment while it stands.
+te_pa_pv_champ_grant_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_champ_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_champ_grant_does_tt
+		# Country scope (ROOT), scope:te_pa_act_firm the firm: Name a Champion, from its page (te_pa_pv_champ_grant_sgui).
+		save_scope_as = te_pa_home
+		scope:te_pa_act_firm ?= { te_pa_pv_champ_set = { VERB = 480 PAY = yes } }
+		hidden_effect = { te_pa_pv_refresh = yes }
+	}
+}
+
+# Revoke the champion's grant, at a privilege's revocation cost (§ 5.5).
+te_pa_pv_champ_revoke_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_unchamp_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_champ_revoke_does_tt
+		# Country scope (ROOT), scope:te_pa_act_firm the firm: Revoke the champion's grant (te_pa_pv_champ_revoke_sgui), at a
+		# privilege's revocation cost (§ 5.5): its row's base (Grievance 3, Favor -30, its executive's group -3 for five
+		# years) x its revocation factor, read before the grant goes.
+		save_scope_as = te_pa_home
+		scope:te_pa_act_firm ?= {
+			te_pa_pv_revoke_cost = { ID = champ }
+			hidden_effect = {
+				te_pa_drop = { VAR = te_pa_pv_champ }
+				te_pa_ledger_firm = { VERB = 481 }
+				te_pa_row_sync = yes
+			}
+		}
+		hidden_effect = { te_pa_pv_refresh = yes }
+	}
+}
+
+# Give a Council Seat (§ 7.2, grant 1).
+te_pa_pv_seat_grant_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_seat_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_seat_grant_does_tt
+		# Country scope (ROOT), scope:te_pa_act_firm the firm: Give a Council Seat (te_pa_pv_seat_grant_sgui).
+		save_scope_as = te_pa_home
+		scope:te_pa_act_firm ?= {
+			custom_tooltip = {
+				text = te_pa_pv_seat_set_tt
+				te_pa_pv_grant_set = { VAR = te_pa_pv_seat VERB = 485 ID = seat }
+			}
+		}
+		hidden_effect = { te_pa_pv_refresh = yes }
+	}
+}
+
+# Revoke the council seat, at a privilege's revocation cost (§ 5.5).
+te_pa_pv_seat_revoke_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_unseat_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_seat_revoke_does_tt
+		te_pa_pv_revoke = { ID = seat VAR = te_pa_pv_seat VERB = 486 }
+	}
+}
+
+# Award a Procurement Contract (§ 7.2, grant 3).
+te_pa_pv_proc_grant_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_proc_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_proc_grant_does_tt
+		# Country scope (ROOT), scope:te_pa_act_firm the firm: Award a Procurement Contract (te_pa_pv_proc_grant_sgui). Its
+		# payments are credited from this month (te_pa_pv_proc_paid).
+		save_scope_as = te_pa_home
+		scope:te_pa_act_firm ?= {
+			custom_tooltip = {
+				text = te_pa_pv_proc_set_tt
+				te_pa_pv_proc_set = yes
+			}
+		}
+		hidden_effect = { te_pa_pv_refresh = yes }
+	}
+}
+
+# Revoke the contract, at a privilege's revocation cost, weight 2.
+te_pa_pv_proc_revoke_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_unproc_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_proc_revoke_does_tt
+		# Country scope (ROOT), scope:te_pa_act_firm the firm: Revoke the contract, at a privilege's revocation cost, weight 2.
+		save_scope_as = te_pa_home
+		scope:te_pa_act_firm ?= {
+			te_pa_pv_revoke_cost = { ID = proc }
+			hidden_effect = { te_pa_pv_proc_end = { VERB = 488 } }
+		}
+		hidden_effect = { te_pa_pv_refresh = yes }
+	}
+}
+
+# The firm privileges of 2026-12-08 (the owner's eight-a-side plan, PR 2): te_pa_pv_effects.txt § The firm privileges.
+
+# Grant Regulatory Self-Governance.
+te_pa_pv_rsg_grant_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_rsg_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_rsg_grant_does_tt
+		# Country scope (ROOT), scope:te_pa_act_firm the firm: Grant Regulatory Self-Governance (te_pa_pv_rsg_grant_sgui).
+		save_scope_as = te_pa_home
+		scope:te_pa_act_firm ?= {
+			custom_tooltip = {
+				text = te_pa_pv_rsg_set_tt
+				te_pa_pv_grant_set = { VAR = te_pa_pv_rsg VERB = 550 ID = rsg }
+			}
+		}
+		hidden_effect = { te_pa_pv_refresh = yes }
+	}
+}
+
+# Revoke it, at a privilege's revocation cost (§ 5.5).
+te_pa_pv_rsg_revoke_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_unrsg_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_rsg_revoke_does_tt
+		te_pa_pv_revoke = { ID = rsg VAR = te_pa_pv_rsg VERB = 551 }
+	}
+}
+
+# Grant an Extraterritorial Administrative Charter.
+te_pa_pv_ext_grant_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_ext_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_ext_grant_does_tt
+		# Country scope (ROOT), scope:te_pa_act_firm the firm: Grant an Extraterritorial Administrative Charter.
+		save_scope_as = te_pa_home
+		scope:te_pa_act_firm ?= {
+			custom_tooltip = {
+				text = te_pa_pv_ext_set_tt
+				te_pa_pv_grant_set = { VAR = te_pa_pv_ext VERB = 553 ID = ext }
+			}
+		}
+		hidden_effect = { te_pa_pv_refresh = yes }
+	}
+}
+
+# Revoke it, at a privilege's revocation cost (§ 5.5).
+te_pa_pv_ext_revoke_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_unext_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_ext_revoke_does_tt
+		te_pa_pv_revoke = { ID = ext VAR = te_pa_pv_ext VERB = 554 }
+	}
+}
+
+# Grant a Tax Exemption.
+te_pa_pv_tax_grant_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_tax_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_tax_grant_does_tt
+		# Country scope (ROOT), scope:te_pa_act_firm the firm: Grant a Tax Exemption. Its payments are credited from this
+		# month (te_pa_pv_tax_paid), its size read from the firm's levels now (te_pa_pv_proc_set's reason).
+		save_scope_as = te_pa_home
+		scope:te_pa_act_firm ?= {
+			custom_tooltip = {
+				text = te_pa_pv_tax_set_tt
+				te_pa_read_levels = yes
+				te_pa_pv_grant_set = { VAR = te_pa_pv_tax VERB = 557 ID = tax }
+				set_variable = { name = te_pa_pv_tax_paid value = te_history_month_index }
+			}
+		}
+		hidden_effect = { te_pa_pv_refresh = yes }
+	}
+}
+
+# Revoke it, at a privilege's revocation cost (§ 5.5).
+te_pa_pv_tax_revoke_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_untax_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_tax_revoke_does_tt
+		# Country scope (ROOT), scope:te_pa_act_firm the firm: Revoke the exemption, at a privilege's revocation cost.
+		save_scope_as = te_pa_home
+		scope:te_pa_act_firm ?= {
+			te_pa_pv_revoke_cost = { ID = tax }
+			hidden_effect = { te_pa_pv_tax_end = { VERB = 558 } }
+		}
+		hidden_effect = { te_pa_pv_refresh = yes }
+	}
+}
+
+# Grant a Limited Liability Charter.
+te_pa_pv_llc_grant_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_llc_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_llc_grant_does_tt
+		# Country scope (ROOT), scope:te_pa_act_firm the firm: Grant a Limited Liability Charter.
+		save_scope_as = te_pa_home
+		scope:te_pa_act_firm ?= {
+			custom_tooltip = {
+				text = te_pa_pv_llc_set_tt
+				te_pa_pv_grant_set = { VAR = te_pa_pv_llc VERB = 560 ID = llc }
+			}
+		}
+		hidden_effect = { te_pa_pv_refresh = yes }
+	}
+}
+
+# Revoke it, at a privilege's revocation cost (§ 5.5).
+te_pa_pv_llc_revoke_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_unllc_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_llc_revoke_does_tt
+		te_pa_pv_revoke = { ID = llc VAR = te_pa_pv_llc VERB = 561 }
+	}
+}
+
+# Impose by agreement: Investment Screening (the firm liabilities of 2026-12-08; § 5.6).
+te_pa_pv_scr_neg_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_scr_neg_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_scr_neg_does_tt
+		te_pa_pv_impose_neg = { ID = scr VAR = te_pa_pv_scr VERB = 563 }
+	}
+}
+
+# Impose against its will: Investment Screening.
+te_pa_pv_scr_imp_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_scr_imp_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_scr_imp_does_tt
+		te_pa_pv_impose_coerced = { ID = scr VAR = te_pa_pv_scr VERB = 564 KIND = firm }
+	}
+}
+
+# Lift: Investment Screening.
+te_pa_pv_scr_lift_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_scr_lift_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_scr_lift_does_tt
+		te_pa_pv_lift = { ID = scr VAR = te_pa_pv_scr VERB = 565 }
+	}
+}
+
+# Impose by agreement: Public Utility Designation (the firm liabilities of 2026-12-08; § 5.6).
+te_pa_pv_util_neg_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_util_neg_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_util_neg_does_tt
+		te_pa_pv_impose_neg = { ID = util VAR = te_pa_pv_util VERB = 568 }
+	}
+}
+
+# Impose against its will: Public Utility Designation.
+te_pa_pv_util_imp_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_util_imp_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_util_imp_does_tt
+		te_pa_pv_impose_coerced = { ID = util VAR = te_pa_pv_util VERB = 569 KIND = firm }
+	}
+}
+
+# Lift: Public Utility Designation.
+te_pa_pv_util_lift_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_util_lift_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_util_lift_does_tt
+		te_pa_pv_lift = { ID = util VAR = te_pa_pv_util VERB = 570 }
+	}
+}
+
+# Impose by agreement: the Labor Consent Decree (the firm liabilities of 2026-12-08; § 5.6).
+te_pa_pv_lcd_neg_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_lcd_neg_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_lcd_neg_does_tt
+		te_pa_pv_impose_neg = { ID = lcd VAR = te_pa_pv_lcd VERB = 574 }
+	}
+}
+
+# Impose against its will: the Labor Consent Decree.
+te_pa_pv_lcd_imp_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_lcd_imp_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_lcd_imp_does_tt
+		te_pa_pv_impose_coerced = { ID = lcd VAR = te_pa_pv_lcd VERB = 575 KIND = firm }
+	}
+}
+
+# Lift: the Labor Consent Decree.
+te_pa_pv_lcd_lift_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_lcd_lift_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_lcd_lift_does_tt
+		te_pa_pv_lift = { ID = lcd VAR = te_pa_pv_lcd VERB = 576 }
+	}
+}
+
+# Impose: the Political Activity Bar (the firm liabilities of 2026-12-08), imposed only, as the levy.
+te_pa_pv_pol_imp_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_pol_imp_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_pol_imp_does_tt
+		te_pa_pv_impose_coerced = { ID = pol VAR = te_pa_pv_pol VERB = 580 KIND = firm }
+	}
+}
+
+# Lift: the Political Activity Bar.
+te_pa_pv_pol_lift_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_pol_lift_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_pol_lift_does_tt
+		te_pa_pv_lift = { ID = pol VAR = te_pa_pv_pol VERB = 581 }
+	}
+}
+
+# Give Patronage Appointments, from the grants card on an organization's page (§ 7.2, grant 1, call 6).
+te_pa_pv_pat_grant_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_pat_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_pat_grant_does_tt
+		# Country scope (ROOT), scope:te_pa_act_firm the organization: Give Patronage Appointments (te_pa_pv_pat_grant_sgui).
+		# Its movement's calm comes at once and is kept at its quarter (te_pa_pv_org_quarter).
+		save_scope_as = te_pa_home
+		scope:te_pa_act_firm ?= {
+			custom_tooltip = {
+				text = te_pa_pv_pat_set_tt
+				te_pa_pv_grant_set = { VAR = te_pa_pv_pat VERB = 491 ID = pat }
+			}
+			hidden_effect = { te_pa_pv_org_quarter = yes }
+		}
+		hidden_effect = { te_pa_pv_refresh = yes }
+	}
+}
+
+# Revoke the patronage, at a privilege's revocation cost.
+te_pa_pv_pat_revoke_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_unpat_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_pat_revoke_does_tt
+		te_pa_pv_revoke = { ID = pat VAR = te_pa_pv_pat VERB = 492 }
+	}
+}
+
+# Revoke a Monopoly Charter (§ 4.4: new), at a privilege's revocation cost, weight 2.
+te_pa_pv_charter_revoke_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_revoke_charter_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_charter_revoke_does_tt
+		# Country scope (ROOT), scope:te_pa_act_firm the firm (te_pa_pv_charter_revoke_sgui): at a privilege's revocation cost,
+		# weight 2 (§ 5.5), then the charter's own end (te_pa_charter_end: the engine's monopoly removed, the grandfathering's
+		# stamp cleared), with a line of its own.
+		save_scope_as = te_pa_home
+		scope:te_pa_act_firm ?= {
+			te_pa_pv_revoke_cost = { ID = charter }
+			hidden_effect = { te_pa_charter_end = { VERB = 482 } }
+		}
+	}
+}
+
+# Impose by agreement: Special Oversight of a firm (§ 7.2, § 5.6).
+te_pa_pv_ovs_neg_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_ovs_neg_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_ovs_neg_does_tt
+		te_pa_pv_impose_neg = { ID = ovs VAR = te_pa_pv_ovs VERB = 500 }
+	}
+}
+
+# Impose against its will: Special Oversight of a firm (§ 7.2, § 5.6).
+te_pa_pv_ovs_imp_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_ovs_imp_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_ovs_imp_does_tt
+		te_pa_pv_impose_coerced = { ID = ovs VAR = te_pa_pv_ovs VERB = 501 KIND = firm }
+	}
+}
+
+# Lift: Special Oversight of a firm (§ 7.2, § 5.6).
+te_pa_pv_ovs_lift_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_ovs_lift_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_ovs_lift_does_tt
+		te_pa_pv_lift = { ID = ovs VAR = te_pa_pv_ovs VERB = 502 }
+	}
+}
+
+# Impose by agreement: a Golden Share (§ 7.2, § 5.6).
+te_pa_pv_gold_neg_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_gold_neg_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_gold_neg_does_tt
+		te_pa_pv_impose_neg = { ID = gold VAR = te_pa_pv_gold VERB = 505 }
+	}
+}
+
+# Impose against its will: a Golden Share (§ 7.2, § 5.6).
+te_pa_pv_gold_imp_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_gold_imp_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_gold_imp_does_tt
+		te_pa_pv_impose_coerced = { ID = gold VAR = te_pa_pv_gold VERB = 506 KIND = firm }
+	}
+}
+
+# Lift: a Golden Share (§ 7.2, § 5.6).
+te_pa_pv_gold_lift_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_gold_lift_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_gold_lift_does_tt
+		te_pa_pv_lift = { ID = gold VAR = te_pa_pv_gold VERB = 507 }
+	}
+}
+
+# Impose by agreement: Special Oversight of an organization (§ 7.2, § 5.6).
+te_pa_pv_ovo_neg_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_ovo_neg_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_ovo_neg_does_tt
+		# § 6.2: covert under laws that guarantee liberties or privacy, and the roll's chance shown before it is imposed
+		if = {
+			limit = { te_pa_pv_ovo_covert_law = yes }
+			custom_tooltip = te_pa_pv_ovo_covert_tt
+		}
+		te_pa_pv_impose_neg = { ID = ovo VAR = te_pa_pv_ovo VERB = 510 }
+	}
+}
+
+# Impose against its will: Special Oversight of an organization (§ 7.2, § 5.6).
+te_pa_pv_ovo_imp_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_ovo_imp_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_ovo_imp_does_tt
+		# § 6.2: covert under laws that guarantee liberties or privacy, and the roll's chance shown before it is imposed
+		if = {
+			limit = { te_pa_pv_ovo_covert_law = yes }
+			custom_tooltip = te_pa_pv_ovo_covert_tt
+		}
+		te_pa_pv_impose_coerced = { ID = ovo VAR = te_pa_pv_ovo VERB = 511 KIND = org }
+	}
+}
+
+# Lift: Special Oversight of an organization (§ 7.2, § 5.6).
+te_pa_pv_ovo_lift_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_ovo_lift_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_ovo_lift_does_tt
+		te_pa_pv_lift = { ID = ovo VAR = te_pa_pv_ovo VERB = 512 }
+	}
+}
+
+# Impose by agreement: Compulsory IP Licensing (§ 7.2, grant 4; § 5.6).
+te_pa_pv_ip_neg_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_ip_neg_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_ip_neg_does_tt
+		te_pa_pv_impose_neg = { ID = ip VAR = te_pa_pv_ip VERB = 520 }
+	}
+}
+
+# Impose against its will: Compulsory IP Licensing (§ 7.2, grant 4; § 5.6).
+te_pa_pv_ip_imp_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_ip_imp_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_ip_imp_does_tt
+		te_pa_pv_impose_coerced = { ID = ip VAR = te_pa_pv_ip VERB = 521 KIND = firm }
+	}
+}
+
+# Lift: Compulsory IP Licensing.
+te_pa_pv_ip_lift_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_ip_lift_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_ip_lift_does_tt
+		te_pa_pv_lift = { ID = ip VAR = te_pa_pv_ip VERB = 522 }
+	}
+}
+
+# Grant State Media Access to an organization (§ 7.2, grant 6).
+te_pa_pv_media_grant_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_media_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_media_grant_does_tt
+		# Country scope (ROOT), scope:te_pa_act_firm the organization: Grant Media Access (te_pa_pv_media_grant_sgui). Its
+		# movement's attraction comes at once and is kept at its quarter (te_pa_pv_org_quarter).
+		save_scope_as = te_pa_home
+		scope:te_pa_act_firm ?= {
+			custom_tooltip = {
+				text = te_pa_pv_media_set_tt
+				te_pa_pv_grant_set = { VAR = te_pa_pv_media VERB = 526 ID = media }
+			}
+			hidden_effect = { te_pa_pv_org_quarter = yes }
+		}
+		hidden_effect = { te_pa_pv_refresh = yes }
+	}
+}
+
+# Revoke State Media Access, at a privilege's revocation cost (§ 5.5).
+te_pa_pv_media_revoke_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_unmedia_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_media_revoke_does_tt
+		# Country scope (ROOT), scope:te_pa_act_firm the organization: Revoke Media Access (te_pa_pv_media_revoke_sgui), at a
+		# privilege's revocation cost; its movement's attraction goes at once.
+		te_pa_pv_revoke = { ID = media VAR = te_pa_pv_media VERB = 527 }
+		scope:te_pa_act_firm ?= { hidden_effect = { te_pa_pv_org_quarter = yes } }
+	}
+}
+
+# Grant Exclusive Representation to an organization: the one body the state deals with for its group (2026-12-09).
+te_pa_pv_excl_grant_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_excl_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_excl_grant_does_tt
+		# Country scope (ROOT), scope:te_pa_act_firm the organization: Grant Exclusive Representation.
+		save_scope_as = te_pa_home
+		scope:te_pa_act_firm ?= {
+			custom_tooltip = {
+				text = te_pa_pv_excl_set_tt
+				te_pa_pv_grant_set = { VAR = te_pa_pv_excl VERB = 583 ID = excl }
+			}
+		}
+		hidden_effect = { te_pa_pv_refresh = yes }
+	}
+}
+
+# Revoke it, at a privilege's revocation cost (§ 5.5).
+te_pa_pv_excl_revoke_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_unexcl_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_excl_revoke_does_tt
+		te_pa_pv_revoke = { ID = excl VAR = te_pa_pv_excl VERB = 584 }
+	}
+}
+
+# Grant Public Funding to an organization (2026-12-09).
+te_pa_pv_fund_grant_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_fund_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_fund_grant_does_tt
+		# Country scope (ROOT), scope:te_pa_act_firm the organization: Grant Public Funding. Its payments are credited from this
+		# month (te_pa_pv_fund_paid).
+		save_scope_as = te_pa_home
+		scope:te_pa_act_firm ?= {
+			custom_tooltip = {
+				text = te_pa_pv_fund_set_tt
+				te_pa_pv_grant_set = { VAR = te_pa_pv_fund VERB = 586 ID = fund }
+				set_variable = { name = te_pa_pv_fund_paid value = te_history_month_index }
+			}
+		}
+		hidden_effect = { te_pa_pv_refresh = yes }
+	}
+}
+
+# Revoke it, at a privilege's revocation cost (§ 5.5).
+te_pa_pv_fund_revoke_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_unfund_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_fund_revoke_does_tt
+		# Country scope (ROOT), scope:te_pa_act_firm the organization: Revoke the funding, at a privilege's revocation cost.
+		save_scope_as = te_pa_home
+		scope:te_pa_act_firm ?= {
+			te_pa_pv_revoke_cost = { ID = fund }
+			hidden_effect = { te_pa_pv_fund_end = { VERB = 587 } }
+		}
+		hidden_effect = { te_pa_pv_refresh = yes }
+	}
+}
+
+# Deputize an organization's armed wing as an auxiliary (2026-12-09).
+te_pa_pv_dep_grant_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_dep_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_dep_grant_does_tt
+		# Country scope (ROOT), scope:te_pa_act_firm the organization: Grant Auxiliary Deputization. Its wing opens at its next
+		# quarter (te_pa_osa_quarter's seed), as a wing reopens.
+		save_scope_as = te_pa_home
+		scope:te_pa_act_firm ?= {
+			custom_tooltip = {
+				text = te_pa_pv_dep_set_tt
+				te_pa_pv_grant_set = { VAR = te_pa_pv_dep VERB = 589 ID = dep }
+			}
+		}
+		hidden_effect = { te_pa_pv_refresh = yes }
+	}
+}
+
+# Revoke it, at a privilege's revocation cost (§ 5.5).
+te_pa_pv_dep_revoke_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_undep_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_dep_revoke_does_tt
+		te_pa_pv_revoke = { ID = dep VAR = te_pa_pv_dep VERB = 590 }
+	}
+}
+
+# Delegate administration to an organization (2026-12-09).
+te_pa_pv_adm_grant_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_adm_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_adm_grant_does_tt
+		# Country scope (ROOT), scope:te_pa_act_firm the organization: Grant Delegated Administration.
+		save_scope_as = te_pa_home
+		scope:te_pa_act_firm ?= {
+			custom_tooltip = {
+				text = te_pa_pv_adm_set_tt
+				te_pa_pv_grant_set = { VAR = te_pa_pv_adm VERB = 592 ID = adm }
+			}
+		}
+		hidden_effect = { te_pa_pv_refresh = yes }
+	}
+}
+
+# Revoke it, at a privilege's revocation cost (§ 5.5).
+te_pa_pv_adm_revoke_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_unadm_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_adm_revoke_does_tt
+		te_pa_pv_revoke = { ID = adm VAR = te_pa_pv_adm VERB = 593 }
+	}
+}
+
+# Guarantee an organization representation (2026-12-09).
+te_pa_pv_rsv_grant_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_rsv_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_rsv_grant_does_tt
+		# Country scope (ROOT), scope:te_pa_act_firm the organization: Grant Guaranteed Representation.
+		save_scope_as = te_pa_home
+		scope:te_pa_act_firm ?= {
+			custom_tooltip = {
+				text = te_pa_pv_rsv_set_tt
+				te_pa_pv_grant_set = { VAR = te_pa_pv_rsv VERB = 595 ID = rsv }
+			}
+		}
+		hidden_effect = { te_pa_pv_refresh = yes }
+	}
+}
+
+# Revoke it, at a privilege's revocation cost (§ 5.5).
+te_pa_pv_rsv_revoke_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_unrsv_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_rsv_revoke_does_tt
+		te_pa_pv_revoke = { ID = rsv VAR = te_pa_pv_rsv VERB = 596 }
+	}
+}
+
+# Throttle an organization's outlets (§ 7.2, grant 6), against its will.
+te_pa_pv_thr_imp_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_thr_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_thr_imp_does_tt
+		# § 6.2: covert under the laws that protect speech, and the roll's chance shown before it is imposed
+		if = {
+			limit = { te_pa_pv_thr_covert_law = yes }
+			custom_tooltip = te_pa_pv_thr_covert_tt
+		}
+		# Country scope (ROOT), scope:te_pa_act_firm the organization: Throttle Its Outlets (te_pa_pv_thr_imp_sgui), at § 5.5's
+		# imposition; its movement's attraction falls at once.
+		te_pa_pv_impose_coerced = { ID = thr VAR = te_pa_pv_thr VERB = 529 KIND = org }
+		scope:te_pa_act_firm ?= { hidden_effect = { te_pa_pv_org_quarter = yes } }
+	}
+}
+
+# Stop the throttling, at no cost.
+te_pa_pv_thr_lift_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_unthr_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_thr_lift_does_tt
+		# Country scope (ROOT), scope:te_pa_act_firm the organization: Stop the Throttling (te_pa_pv_thr_lift_sgui), at no cost.
+		te_pa_pv_lift = { ID = thr VAR = te_pa_pv_thr VERB = 530 }
+		scope:te_pa_act_firm ?= { hidden_effect = { te_pa_pv_org_quarter = yes } }
 	}
 }
 
@@ -287,7 +1238,15 @@ te_pa_sa_close_press_sgui = {
 			text = te_pa_sa_close_press_does_tt
 			te_pa_sa_close_press = yes
 		}
-		te_pa_sa_close_press_cost = yes
+		# Country scope. What closing the press costs: nothing under Censorship for a Restrained firm (§ 8.5), the full
+		# action's price otherwise (te_pa_sa_cost, by its Standing).
+		if = {
+			limit = { scope:te_pa_act_firm ?= { te_pa_press_close_free = yes } }
+			custom_tooltip = te_pa_sa_close_free_tt
+		}
+		else = {
+			te_pa_sa_cost = { SIZE = full }
+		}
 		te_pa_fv_hostile_act_tt = yes
 	}
 }
@@ -359,7 +1318,18 @@ te_pa_sa_end_relief_sgui = {
 		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
 		custom_tooltip = {
 			text = te_pa_sa_end_relief_does_tt
-			te_pa_sa_end_relief = yes
+			# Country scope (ROOT), scope:te_pa_act_firm the firm (te_pa_sa_end_relief_sgui). The line ends now (106: the rest is
+			# never paid), then Let it fail at half strength: three quarters of its holdings kept, half the radicals at its seat,
+			# Grievance +1 (a ruling against it), Boldness -2.5 for ten years, and five years before it asks again. Its price is
+			# te_pa_sa_cost at half, as the other actions'.
+			save_scope_as = te_pa_home
+			scope:te_pa_act_firm ?= {
+				te_pa_relief_end = { VERB = 106 }
+				te_pa_relief_let_fail = { SIZE = half }
+				change_variable = { name = te_pa_griev add = 1 }
+				set_variable = { name = te_pa_relief_again value = te_pa_relief_fail_until_half }
+				te_pa_row_sync = yes
+			}
 		}
 		te_pa_sa_cost = { SIZE = half }
 		te_pa_fv_broken_act_tt = yes
@@ -378,7 +1348,27 @@ te_pa_ab_expel_sgui = {
 	effect = {
 		custom_tooltip = {
 			text = te_pa_ab_expel_does_tt
-			te_pa_cmd_expel = yes
+			# Country scope, the Abroad section's Expel button (te_pa_ab_expel_sgui, scope:te_pa_ab_row the concession's row). A
+			# player host declares; its reason on the line is its own (0). Only on the concession the row names, read again at the
+			# click (te_pa_ab_row_stands): a row is a quarter old at most, and its slot may hold another firm's by now.
+			if = {
+				limit = {
+					exists = scope:te_pa_ab_row
+					te_pa_ab_row_stands = yes
+				}
+				scope:te_pa_ab_row = {
+					if = {
+						limit = { var:te_pa_ab_n ?= 1 }
+						var:te_pa_ab_state ?= { te_pa_ex_declare = { N = 1 WHY = 0 } }
+					}
+					else = {
+						var:te_pa_ab_state ?= { te_pa_ex_declare = { N = 2 WHY = 0 } }
+					}
+				}
+			}
+			te_pa_ab_refresh = yes
+			# The second pass's W3: the state card's line of it (its expulsion on its hover) at once.
+			te_pa_cards_refresh_click = yes
 		}
 	}
 }
@@ -414,12 +1404,32 @@ te_pa_ab_inquire_sgui = {
 	effect = {
 		custom_tooltip = {
 			text = te_pa_ab_inquire_does_tt
-			te_pa_cmd_inquire = yes
+			# Country scope, the host's Inquire button on a foreign concession here (te_pa_ab_inquire_sgui, scope:te_pa_ab_row).
+			# A year's inquiry into it (159, the host's ledger), and at once a roll on any secret money of its at work. Only on the
+			# concession the row names, read again at the click (Task 9's te_pa_ab_row_stands).
+			save_scope_as = te_pa_pr_inq_host
+			if = {
+				limit = { te_pa_ab_row_stands = yes }
+				scope:te_pa_ab_row = {
+					var:te_pa_ab_state ?= {
+						if = {
+							limit = { scope:te_pa_ab_row = { var:te_pa_ab_n ?= 1 } }
+							te_pa_pr_inquire = { N = 1 }
+						}
+						else = {
+							te_pa_pr_inquire = { N = 2 }
+						}
+					}
+				}
+			}
+			te_pa_ab_refresh = yes
+			# The second pass's W3: the state card's line of it at once, whose Inquire reads its te_pa_ab_inq.
+			te_pa_cards_refresh_click = yes
 		}
 	}
 }
 
-# The petition box (the second pass's Task W1, spec § 6.6; te_pa_petition_box in gui/te_pa_widgets.gui): Grant, Stand
+# The petition box (the second pass's Task W1, spec § 6.6; te_pa_petition_box in gui/te_pa_tab.gui): Grant, Stand
 # aside and Refuse answer the country's declared move now, at any point in its countdown, as the end event's options of
 # the same shape do (te_pa_move_answer_now, te_pa_moves_effects.txt: the move cleared first, so the countdown ends and
 # no event follows; a Rescue that can name a term opens te_pa.101, as the event's does). No saved scope: the move is
@@ -432,7 +1442,10 @@ te_pa_move_grant_sgui = {
 	scope = country
 	is_shown = { te_pa_on = yes }
 	ai_is_valid = { always = no }
-	is_valid = { te_pa_move_answerable = yes }
+	is_valid = {
+		te_pa_move_answerable = yes
+		te_pa_move_can_grant = yes
+	}
 	effect = { te_pa_move_answer_now = { SHAPE = grant } }
 }
 
@@ -592,7 +1605,7 @@ te_pa_ord_watch_on_sgui = {
 	effect = {
 		custom_tooltip = {
 			text = te_pa_ord_watch_on_does_tt
-			te_pa_ord_set_watch = yes
+			set_variable = { name = te_pa_ord_watch value = 1 }
 		}
 	}
 }
@@ -744,7 +1757,13 @@ te_pa_fv_inv_unlist_sgui = {
 	is_shown = { te_pa_hr_section_shown = yes }
 	ai_is_valid = { always = no }
 	effect = {
-		te_pa_fv_inv_list_close = yes
+		# Country scope, te_pa_fv_inv_unlist_sgui's click: the list closed (the click-only marker, as above).
+		set_variable = te_pa_ih_click
+		if = {
+			limit = { has_variable = te_pa_ih_click }
+			remove_variable = te_pa_ih_click
+			te_pa_fv_inv_list_clear = yes
+		}
 	}
 }
 
@@ -806,6 +1825,238 @@ te_pa_fv_leave_sgui = {
 	is_valid = { te_pa_fv_can_leave_row = yes }
 	effect = {
 		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
-		te_pa_fv_req_leave = yes
+		# A request (F3's pattern: country scope, ROOT the government, scope:te_pa_act_firm the firm). For five years it
+		# presses no rival (te_pa_rv_may_press reads te_pa_fv_leaves_be). The pressure it has laid stands, fading as before.
+		save_scope_as = te_pa_home
+		scope:te_pa_act_firm ?= {
+			custom_tooltip = te_pa_fv_leave_t_base_tt
+			if = {
+				limit = { var:te_pa_goal ?= 5 }
+				custom_tooltip = te_pa_fv_leave_t_goal_tt
+			}
+			te_pa_fv_griev_tt = yes
+			te_pa_fv_cap_tt = { REQ = leave }
+			te_pa_fv_pay = { REQ = leave }
+			custom_tooltip = {
+				text = te_pa_fv_leave_does_tt
+				set_variable = { name = te_pa_fv_leave_until value = te_pa_fv_leave_until_value }
+			}
+			te_pa_fv_req_line = { VERB = 240 }
+			te_pa_row_sync = yes
+		}
 	}
+}
+
+# Impose against its will: the Public-Office Ban (the organization liabilities of 2026-12-09).
+te_pa_pv_pob_imp_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_pob_imp_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_pob_imp_does_tt
+		te_pa_pv_impose_coerced = { ID = pob VAR = te_pa_pv_pob VERB = 598 KIND = org }
+	}
+}
+
+# Lift: the Public-Office Ban, at no cost.
+te_pa_pv_pob_lift_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_pob_lift_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_pob_lift_does_tt
+		te_pa_pv_lift = { ID = pob VAR = te_pa_pv_pob VERB = 599 }
+	}
+}
+
+# Impose against its will: Assembly and Uniform Restrictions (the organization liabilities of 2026-12-09).
+te_pa_pv_asm_imp_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_asm_imp_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_asm_imp_does_tt
+		te_pa_pv_impose_coerced = { ID = asm VAR = te_pa_pv_asm VERB = 601 KIND = org }
+	}
+}
+
+# Lift: Assembly and Uniform Restrictions, at no cost.
+te_pa_pv_asm_lift_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_asm_lift_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_asm_lift_does_tt
+		te_pa_pv_lift = { ID = asm VAR = te_pa_pv_asm VERB = 602 }
+	}
+}
+
+# Impose against its will: the Asset Freeze (the organization liabilities of 2026-12-09).
+te_pa_pv_frz_imp_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_frz_imp_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_frz_imp_does_tt
+		te_pa_pv_impose_coerced = { ID = frz VAR = te_pa_pv_frz VERB = 604 KIND = orgfrz }
+	}
+}
+
+# Lift: the Asset Freeze, at no cost.
+te_pa_pv_frz_lift_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_frz_lift_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_frz_lift_does_tt
+		te_pa_pv_lift = { ID = frz VAR = te_pa_pv_frz VERB = 605 }
+	}
+}
+
+# Impose by agreement: the Direct-Action Injunction (the organization liabilities of 2026-12-09).
+te_pa_pv_inj_neg_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_inj_neg_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_inj_neg_does_tt
+		te_pa_pv_impose_neg = { ID = inj VAR = te_pa_pv_inj VERB = 606 }
+	}
+}
+
+# Impose against its will: the Direct-Action Injunction (the organization liabilities of 2026-12-09).
+te_pa_pv_inj_imp_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_inj_imp_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_inj_imp_does_tt
+		te_pa_pv_impose_coerced = { ID = inj VAR = te_pa_pv_inj VERB = 607 KIND = org }
+	}
+}
+
+# Lift: the Direct-Action Injunction, at no cost.
+te_pa_pv_inj_lift_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_inj_lift_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_inj_lift_does_tt
+		te_pa_pv_lift = { ID = inj VAR = te_pa_pv_inj VERB = 608 }
+	}
+}
+
+# Impose by agreement: the Political Neutrality Covenant (the organization liabilities of 2026-12-09).
+te_pa_pv_neu_neg_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_neu_neg_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_neu_neg_does_tt
+		te_pa_pv_impose_neg = { ID = neu VAR = te_pa_pv_neu VERB = 612 }
+	}
+}
+
+# Impose against its will: the Political Neutrality Covenant (the organization liabilities of 2026-12-09).
+te_pa_pv_neu_imp_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_neu_imp_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_neu_imp_does_tt
+		te_pa_pv_impose_coerced = { ID = neu VAR = te_pa_pv_neu VERB = 613 KIND = org }
+	}
+}
+
+# Lift: the Political Neutrality Covenant, at no cost.
+te_pa_pv_neu_lift_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pv_can_neu_lift_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = te_pa_pv_neu_lift_does_tt
+		te_pa_pv_lift = { ID = neu VAR = te_pa_pv_neu VERB = 614 }
+	}
+}
+
+# The grant popup's Resented by row (te_pa_pv_resent_row, gui/te_pa_grants.gui), for the grants whose resenters are
+# found live (PvGrant.resented_by): read-only tests, never executed, that name the groups te_pa_gen_pv_resent_refresh
+# would charge. The _ig ones test one group (scope:te_pa_ig) and show its name; the _any ones show the none line while
+# no group would. An organization's (demand_hostile): the governing groups below neutral on its Demand, the row's
+# organization read as te_pa_row.var:te_pa_r_firm. A firm's (business_hostile): te_pa_gen_ig_business_hostile.
+te_pa_resent_dem_ig_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row te_pa_ig }
+	is_shown = {
+		scope:te_pa_ig = {
+			is_in_government = yes
+			te_pa_gen_od_ig_hostile = { MV = te_pa_row.var:te_pa_r_firm }
+		}
+	}
+	ai_is_valid = { always = no }
+}
+
+te_pa_resent_dem_any_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = {
+		any_interest_group = {
+			is_in_government = yes
+			te_pa_gen_od_ig_hostile = { MV = te_pa_row.var:te_pa_r_firm }
+		}
+	}
+	ai_is_valid = { always = no }
+}
+
+te_pa_resent_biz_ig_sgui = {
+	scope = country
+	saved_scopes = { te_pa_ig }
+	is_shown = {
+		scope:te_pa_ig = { te_pa_gen_ig_business_hostile = yes }
+	}
+	ai_is_valid = { always = no }
+}
+
+te_pa_resent_biz_any_sgui = {
+	scope = country
+	is_shown = {
+		any_interest_group = { te_pa_gen_ig_business_hostile = yes }
+	}
+	ai_is_valid = { always = no }
 }

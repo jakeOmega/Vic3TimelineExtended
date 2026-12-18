@@ -657,7 +657,11 @@ fascism, the African Empire as a monarchy, and a theocracy or technate
 otherwise. Some names follow the ruler's culture or the country that formed it:
 the Empire of the Great Qing for a China with a Manchu monarch, the Ottoman or
 Safavid Caliphate, or Pax Americana for a United Earth formed by the United
-States. Byzantium takes Roman names, and its rulers Byzantine titles: the
+States. A Caliphate that is no longer officially Islamic, under Total
+Separation, State Atheism or another state religion, takes a secular name: the
+Ottoman Commonwealth, the Sublime Union or the Crescent Federation. A
+religious power bloc founded as Dar al-Islam can be renamed the same way by its
+leader through the Secularize the Bloc's Name decision. Byzantium takes Roman names, and its rulers Byzantine titles: the
 Empire of the Romans under a Basileus, the Politeia of the Romans as a
 republic, the Patriarchate of New Rome under the Ecumenical Patriarch. A
 monarchy that loses Constantinople and rules from the lands of a 1204 successor

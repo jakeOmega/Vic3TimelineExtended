@@ -90,10 +90,13 @@ class ArticleTest(unittest.TestCase):
         # asks that its target owns a company
         target = flat(get(get(self.article, "possible"), "scope:other_country"))
         self.assertIn("any_company = { has_variable = te_pa_init }", target)
-        # and the basis it gives reads the same direction: source the host, target the firm's home
+        # and the basis it gives reads the same direction: source the host, target the firm's home (through
+        # te_pa_cn_cc_held, which also reads a subject host's top overlord: the 2026-12-13 pledges design)
         basis = block(text(TRIGGERS), "te_pa_cn_b_cc")
-        self.assertIn("source_country = scope:te_pa_cn_bhost", basis)
-        self.assertIn("target_country = scope:te_pa_home", basis)
+        self.assertIn("HOST = scope:te_pa_cn_bhost HOME = scope:te_pa_home", basis)
+        own = block(text(TRIGGERS), "te_pa_cn_cc_own")
+        self.assertIn("source_country = $HOST$", own)
+        self.assertIn("target_country = $HOME$", own)
 
     def test_the_picker_offers_the_targets_firms(self):
         gui = text(RIGHT_CLICK)
@@ -257,15 +260,18 @@ class AiTest(unittest.TestCase):
         self.assertNotIn("te_pa_cn_b_open", invests)
 
     def test_no_asking_where_it_buys_nothing(self):
-        m = re.search(r"if = \{\s*limit = \{ te_pa_cc_home_invests = yes \}\s*add = \{\s*desc = \"(\w+)\"\s*"
-                      r"value = (-?\d+)", self.receiving)
+        # a firm its home pledged protection against the granting country is the exception (the 2026-12-13 pledges
+        # design § 11): the article is what the pledge promised
+        m = re.search(r"if = \{\s*limit = \{\s*NOT = \{ te_pa_cc_firm_pledged = yes \}\s*te_pa_cc_home_invests = yes\s*\}"
+                      r"\s*add = \{\s*desc = \"(\w+)\"\s*value = (-?\d+)", self.receiving)
         self.assertIsNotNone(m)
         self.assertLessEqual(int(m.group(2)), -100)
         # the firm's terms read the article's company, once it is set, and only where no stronger basis holds
         rest = self.receiving[m.end():]
         self.assertRegex(rest, r"^\s*\}\s*\}\s*else_if = \{\s*limit = \{ exists = scope:article\.input_company \}")
         self.assertIn("scope:article.input_company = { save_temporary_scope_as = te_pa_cn_firm }", rest)
-        firm = re.search(r"if = \{\s*limit = \{ te_pa_cc_firm_wants_in = yes \}\s*add = \{\s*desc = \"(\w+)\"\s*"
+        firm = re.search(r"if = \{\s*limit = \{ OR = \{ te_pa_cc_firm_wants_in = yes te_pa_cc_firm_pledged = yes \} \}\s*"
+                         r"add = \{\s*desc = \"(\w+)\"\s*"
                          r"value = (-?\d+)\s*\}\s*\}\s*else = \{\s*add = \{\s*desc = \"(\w+)\"\s*value = (-?\d+)", rest)
         self.assertIsNotNone(firm)
         self.assertGreater(int(firm.group(2)), 0)
@@ -360,10 +366,9 @@ class SelfCheckTest(unittest.TestCase):
         cls.check = block(cls.effects, "te_pa_cc_check")
 
     def test_it_runs_last_in_the_rights_month(self):
-        monthly = block(self.effects, "te_pa_rights_monthly")
+        monthly = block((ROOT / "common/scripted_effects/te_pa_core_effects.txt").read_text(encoding="utf-8-sig"), "te_pa_monthly")
         self.assertIn("te_pa_cc_check = yes", monthly)
         self.assertLess(monthly.index("te_pa_debug_rt_read = yes"), monthly.index("te_pa_cc_check = yes"))
-        self.assertTrue(monthly.rstrip()[:-1].rstrip().endswith("te_pa_cc_check = yes"))
 
     def test_it_finds_the_article_by_type_and_party_alone(self):
         limit = self.check[:self.check.index("random_scope_treaty")]

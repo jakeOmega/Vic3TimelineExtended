@@ -25,7 +25,51 @@ nd_on_diplo_play_back_down = {
 	effect = {
 		if = {
 			limit = { exists = scope:actor }
-			nd_crisis_on_back_down = yes
+			# Diplomatic-play scope; scope:actor = the country that backed down. Closes a
+			# play crisis with a winner the moment one side yields natively: the target (or
+			# its side) backing down achieves the issuer's objective (4); the issuer's side
+			# backing down is its failure (5).
+			save_scope_as = nd_bd_play
+			every_scope_play_involved = {
+				limit = {
+					nd_in_crisis = yes
+				}
+				# Re-checked in the body: closing one side's crisis earlier in this
+				# loop clears the other side's record too.
+				if = {
+					limit = { nd_in_crisis = yes }
+					nd_crisis_save_parties = yes
+				}
+				if = {
+					limit = {
+						nd_in_crisis = yes
+						exists = scope:nd_issuer
+						exists = scope:nd_target
+						scope:nd_issuer = {
+							OR = {
+								var:nd_crisis_dispute = 1
+								var:nd_crisis_dispute = 3
+							}
+						}
+						scope:nd_bd_play = {
+							any_scope_play_involved = { this = scope:nd_target }
+						}
+					}
+					if = {
+						limit = { scope:actor = scope:nd_target }
+						nd_crisis_close = { OUTCOME = 4 }
+					}
+					else_if = {
+						limit = {
+							OR = {
+								scope:actor = scope:nd_issuer
+								scope:nd_issuer = { var:nd_crisis_beneficiary ?= scope:actor }
+							}
+						}
+						nd_crisis_close = { OUTCOME = 5 }
+					}
+				}
+			}
 		}
 	}
 }

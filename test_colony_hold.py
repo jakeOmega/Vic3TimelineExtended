@@ -182,7 +182,7 @@ class StepTest(unittest.TestCase):
             k = site.key
             with self.subTest(site=k):
                 self.assertIn(f"sr_site_resisting_{k}", gss.slice5_vars(site))
-                for helper in (f"sr_site_set_free_{k} = yes", gss.transfer_call(site, "heir")):
+                for helper in (gss.SET_FREE.call(site), gss.transfer_call(site, "heir")):
                     self.assertIn(f"remove_global_variable = sr_site_resisting_{k}", gss.effect_body(EFFECTS, helper))
 
 
@@ -313,7 +313,7 @@ class EventsAndPanelTest(unittest.TestCase):
     def test_letting_go_brings_the_marines_home(self):
         let_go = _flat(_block(AUT_EFFECTS, "sr_site_let_go_at"))
         self.assertLess(let_go.index("sr_fl_marines_home = { AMOUNT = sr_site_marines_value_$KEY$ }"),
-                        let_go.index("sr_site_set_free_$KEY$ = yes"))
+                        let_go.index(gss.by_key_call("set_free", "$KEY$")))
 
     def test_the_status_cell_and_page(self):
         for site in gss.SITES:

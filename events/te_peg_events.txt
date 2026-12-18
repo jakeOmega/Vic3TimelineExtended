@@ -263,7 +263,13 @@ te_peg.1 = {
 		# documented writers of te_fx_index outside step 5b. te_peg.1.c.tt
 		# states it, since a variable write draws no tooltip of its own.
 		hidden_effect = {
-			te_mon_effect_fx_devalue_peg = yes
+			# §12.3 Devalue: the index is SET (documented exception #1 to "events never
+			# write the index"). Replaces the te_mon_peg_devalued timed modifier — same
+			# peak, same impulse (§15.2). te_fx_avg is NOT re-seeded: a devaluation is
+			# exactly the move against its own average that imported inflation exists to
+			# price, on top of te_mon_peg_devaluation_pressure.
+			set_variable = { name = te_fx_index value = te_mon_fx_devalue_index }
+			set_variable = { name = te_fx_devalued_months value = te_mon_fx_devalue_months }
 		}
 		add_modifier = {
 			name = te_mon_peg_devaluation_pressure
@@ -367,7 +373,19 @@ te_peg.2 = {
 		}
 
 		hidden_effect = {
-			te_mon_effect_anchor_peg_defend = yes
+			# te_peg.2 Defend: a pegger has no rate to raise, so it shuts the door instead —
+			# capital controls forced on for a year. te_mon_capital_controls_in_force reads
+			# the clock, so they damp the overvaluation drain and run the fatigue counter
+			# exactly as chosen ones do.
+			# TEMPORARY PR 585: observe action-time restraint violations; no policy change.
+			te_tp_observe_controls = { KIND = emergency }
+			set_variable = { name = te_mon_emergency_controls_months value = te_mon_emergency_controls_duration }
+			change_variable = { name = te_peg_confidence add = te_mon_peg_anchor_defend_confidence }
+			clamp_variable = {
+				name = te_peg_confidence
+				min = 0
+				max = 100
+			}
 		}
 
 		ai_chance = {
@@ -396,7 +414,27 @@ te_peg.2 = {
 		}
 
 		hidden_effect = {
-			te_mon_effect_anchor_peg_break = yes
+			# te_peg.2 Break the peg: leave every treaty that carries ROOT's currency_peg.
+			# `withdraw` leaves the whole TREATY — an article cannot be dropped alone — so a
+			# peg bundled with other articles takes them with it, and the option says so.
+			# The article's on_withdrawal hook runs the discovery, which is what un-anchors
+			# and snaps the index; nothing is written here.
+			every_scope_treaty = {
+				limit = {
+					any_scope_article = {
+						# [6c] Both types, so the walk cannot leave a peg standing — even
+						# though te_peg.2's Break option is closed to an imposed pegger
+						# (its way out is the treaty UI, which is what the imposer's war
+						# goal exists to answer).
+						OR = {
+							has_type = currency_peg
+							has_type = imposed_currency_peg
+						}
+						source_country = root
+					}
+				}
+				withdraw = { country = root }
+			}
 		}
 		add_modifier = {
 			name = te_mon_peg_broken_premium
@@ -436,7 +474,17 @@ te_peg.2 = {
 		}
 
 		hidden_effect = {
-			te_mon_effect_anchor_peg_repeg = yes
+			# te_peg.2 Re-peg lower: a negotiated devaluation. The parity moves DOWN by half
+			# the overvaluation (§0.8 ruling G4 — the design re-based the shadow up; moving
+			# the parity is the same cut in overvaluation and is also an actual
+			# devaluation, with the trade edge and the import bill that go with one).
+			change_variable = { name = te_mon_peg_parity_offset add = te_mon_peg_repeg_step }
+			clamp_variable = {
+				name = te_mon_peg_parity_offset
+				min = 0
+				max = 50
+			}
+			set_variable = { name = te_peg_confidence value = te_mon_peg_devalue_confidence }
 		}
 		change_infamy = { value = 1 }
 		if = {

@@ -14,7 +14,7 @@ import sys
 import unittest
 
 import test_demographics_registry as R
-from test_demographics_registry import ROOT, _block, _Engine, _parse_script, _raw_blocks, _text
+from test_demographics_registry import ROOT, _block, _Engine, _parse_script, _raw_blocks, _run_alone, _text
 
 sys.path.insert(0, str(ROOT / "scripts" / "analysis"))
 
@@ -249,39 +249,41 @@ class TestTarget(unittest.TestCase):
 
 
 class TestUpdate(unittest.TestCase):
-    """te_demog_mt_state_update: the stock's seed, drift and removal (the census on, any setting)."""
+    """The metropolitan share's update on the state's yearly pulse: the stock's seed, drift and removal (the census on,
+    any setting)."""
     PL = DMT.Place(0.6, 0.4, capital=True, area=40000, infra_surplus=0.2)
 
     def test_a_state_without_a_share_seeds_at_its_target(self):
         eng = _engine(self.PL, full=False)
-        eng.call("te_demog_mt_state_update")
+        _run_alone(eng, "te_demog_state_yearly_on_action")
         self.assertAlmostEqual(eng.vars["te_dg_mt"], DMT.target(self.PL), places=6)
 
     def test_the_share_moves_a_twentieth_of_the_way(self):
         eng = _engine(self.PL, share=30.0)
-        eng.call("te_demog_mt_state_update")
+        _run_alone(eng, "te_demog_state_yearly_on_action")
         self.assertAlmostEqual(eng.vars["te_dg_mt"], DMT.step(30.0, DMT.target(self.PL)), places=6)
         self.assertAlmostEqual(eng.vars["te_dg_mt"], 30.0 + 0.05 * (DMT.target(self.PL) - 30.0), places=6)
 
     def test_too_few_urban_people_or_the_census_off_keep_no_share(self):
         for kw in ({"urban": P.MT_MIN_URBAN - 1.0}, {"census": False}):
             eng = _engine(self.PL, share=50.0, **kw)
-            eng.call("te_demog_mt_state_update")
+            _run_alone(eng, "te_demog_state_yearly_on_action")
             self.assertNotIn("te_dg_mt", eng.vars, kw)
             eng = _engine(self.PL, **kw)
-            eng.call("te_demog_mt_state_update")
+            _run_alone(eng, "te_demog_state_yearly_on_action")
             self.assertNotIn("te_dg_mt", eng.vars, kw)
 
     def test_it_runs_first_on_the_state_pulse_and_the_refresh_last(self):
         hook = _block(_text(DEMOG_ON_ACTIONS), "te_demog_state_yearly_on_action")
-        self.assertLess(hook.index("te_demog_mt_state_update = yes"), hook.index("te_demog_state_yearly = yes"))
-        self.assertLess(hook.index("te_demog_pc_state_check = yes"), hook.index("te_demog_mt_state_refresh = yes"))
+        self.assertLess(hook.index("te_demog_cohorts_run = yes"), hook.index("te_debug_demog_pulse_line = yes"))
+        self.assertLess(hook.index("has_modifier = te_demog_pc_new_capital"), hook.index("te_demog_mt_state_refresh = yes"))
         for name in ("te_demog_mt_metropolis", "te_demog_mt_crowding", "te_demog_mt_dispersed"):
             sites = [p for p in (ROOT / "common").rglob("*.txt") if f"name = {name}" in _text(p)]
             self.assertEqual(sites, [METRO_EFFECTS], name)
 
     def test_the_census_gate_is_the_only_rule_read(self):
-        update = _block(_text(METRO_EFFECTS), "te_demog_mt_state_update")
+        hook = _block(_text(DEMOG_ON_ACTIONS), "te_demog_state_yearly_on_action")
+        update = hook[:hook.index("NOT = { te_demog_clock_on = yes }")]   # the share's update, first on the pulse
         self.assertIn("te_demog_cohorts_run = yes", update)
         self.assertNotIn("te_demog_effects_run", update)
 
@@ -475,7 +477,7 @@ class TestOverspill(unittest.TestCase):
     def test_the_stand_in_is_gone_and_the_event_sits_on_the_metropolis(self):
         effects = _text(WAVE_EFFECTS)
         self.assertNotIn("te_dg_wv_city_crowded", effects + _text(WAVE_TRIGGERS))
-        pick = _block(effects, "te_demog_wave_pick_city")
+        pick = _block(_text(ROOT / "events" / "te_demog_wave_events.txt"), "te_demog_wave.9")   # where the city is picked
         self.assertLess(pick.index("te_demog_wave_overspill_state = yes"), pick.index("capital = {"))
 
     def test_the_wave_models_twin_reads_the_share(self):

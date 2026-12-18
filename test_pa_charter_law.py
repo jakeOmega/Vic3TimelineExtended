@@ -28,6 +28,7 @@ import re
 import sys
 import unittest
 from pathlib import Path
+from gui_test_helpers import pa_gui
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "scripts" / "generators"))
@@ -120,16 +121,29 @@ class GeneratedTest(unittest.TestCase):
         self.assertIn(f"localization_key = {gen.LAW_UNKNOWN_KEY}", body)
 
     def test_the_removal_takes_the_granted_type_where_it_is_held(self):
-        grant = dict(re.findall(r"is_company_type = company_type:([\w-]+) \}\s*add_company_monopoly = bt:(\w+)",
-                                block(GEN_EFFECTS, "te_pa_gen_charter_grant")))
-        remove = re.findall(r"limit = \{ is_company_type = company_type:([\w-]+) "
-                            r"company_has_building_type_monopoly = bt:(\w+) \}\s*owner = \{ remove_monopoly = bt:(\w+) \}",
-                            block(GEN_EFFECTS, "te_pa_gen_charter_remove"))
+        # Issue #2490: both are ladders on te_pa_ch_bt, the building type the charter was granted on, for a type with
+        # more than one candidate main type
+        def by_type(name):
+            parts = re.split(r"(?=limit = \{ is_company_type = company_type:)", block(GEN_EFFECTS, name))[1:]
+            return {re.match(r"limit = \{ is_company_type = company_type:([\w-]+) \}", part).group(1): part
+                    for part in parts}
+
+        grant = by_type("te_pa_gen_charter_grant")
+        remove = by_type("te_pa_gen_charter_remove")
         self.assertEqual(len(remove), len(plan().sectors))
-        for company, held, removed in remove:
+        self.assertEqual(set(remove), set(grant))
+        for company, part in remove.items():
             with self.subTest(company=company):
-                self.assertEqual(held, removed)
-                self.assertEqual(grant[company], removed)
+                pairs = re.findall(r"limit = \{ company_has_building_type_monopoly = bt:(\w+) \}\s*"
+                                   r"owner = \{ remove_monopoly = bt:(\w+) \}", part)
+                self.assertTrue(pairs)
+                for held, removed in pairs:
+                    self.assertEqual(held, removed)
+                self.assertEqual(sorted(r for _h, r in pairs),
+                                 sorted(re.findall(r"add_company_monopoly = bt:(\w+)", grant[company])))
+                # each building type its index in both ladders
+                self.assertEqual(re.findall(r"var:te_pa_ch_bt \?= (\d+) \}", part),
+                                 re.findall(r"var:te_pa_ch_bt \?= (\d+) \}", grant[company]))
 
     def test_the_generator_writes_them(self):
         outputs = gen.plan_outputs(gen.load_state())
@@ -396,7 +410,7 @@ class NoNewCharterTest(unittest.TestCase):
                 body = no_comments(path.read_text(encoding="utf-8-sig"))
                 for m in re.finditer(r"\bte_pa_charter_grant = yes|\bte_pa_sa_charter = yes", body):
                     callers.append(path.name)
-        self.assertEqual(sorted(callers), ["te_pa_actions_effects.txt", "te_pa_sguis.txt", "te_pa_trust_effects.txt"])
+        self.assertEqual(sorted(callers), ["te_pa_sguis.txt", "te_pa_trust_effects.txt"])
         sgui = text("common/scripted_guis/te_pa_sguis.txt")
         self.assertIn("is_valid = { te_pa_sa_can_charter_row = yes }",
                       sgui[sgui.index("te_pa_sa_charter_sgui = {"):])
@@ -475,7 +489,7 @@ class RuleAndClearTest(unittest.TestCase):
     """Off pauses, on resumes; a firm cleared takes its sunset with it."""
 
     def test_the_teardown_removes_the_modifier_and_keeps_the_month(self):
-        teardown = block(ACTIONS_EFFECTS, "te_pa_actions_teardown")
+        teardown = block(CORE_EFFECTS, "te_pa_teardown")
         self.assertIn("remove_modifier_if_exists_effect = { MODIFIER = te_pa_ch_grandfathered }", teardown)
         self.assertNotIn("te_pa_ch_legit_until", teardown)
         self.assertNotIn("te_pa_ch_until", teardown)
@@ -501,7 +515,7 @@ class RuleAndClearTest(unittest.TestCase):
         self.assertIn("value = var:te_pa_ch_until subtract = te_history_month_index divide = 12 ceiling = yes min = 0",
                       left)
         # the cartel card on the firm's page says it in a line of its own
-        gui = (ROOT / "gui/te_pa_widgets.gui").read_text(encoding="utf-8-sig")
+        gui = pa_gui(ROOT)
         line = gui[gui.index('tooltip = "te_pa_det_charter_left_tt"') - 200:]
         self.assertIn("ScriptContainer.GetVariableValue('te_pa_r_ch_left'), '(CFixedPoint)0'", line[:400])
         self.assertIn("te_pa_r_ch_left", loc()["te_pa_det_charter_left"])
@@ -588,12 +602,12 @@ class SelfCheckTest(unittest.TestCase):
 
     def test_the_clean_window(self):
         clean = flat(block(TRUST_TRIGGERS, "te_pa_ch_sc_clean"))
-        # its main building type known, the country's laws that forbid monopolies as it grandfathered under, and no
-        # other grandfathered firm there on the same main building type
-        self.assertIn("te_pa_v_g_main > 0", clean)
+        # the building type its charter is on known (te_pa_ch_bt, issue #2490), the country's laws that forbid
+        # monopolies as it grandfathered under, and no other grandfathered firm there with its charter on that type
+        self.assertIn("has_variable = te_pa_ch_bt var:te_pa_ch_bt > 0", clean)
         self.assertIn("owner = { has_variable = te_pa_ch_laws var:te_pa_ch_laws = te_pa_gen_forbidding_law_set", clean)
         self.assertIn("NOT = { any_company = { te_pa_ch_grandfathered = yes NOT = { this = scope:te_pa_ch_sc_firm } "
-                      "var:te_pa_g_main ?= scope:te_pa_ch_sc_firm.var:te_pa_g_main } }", clean)
+                      "var:te_pa_ch_bt ?= scope:te_pa_ch_sc_firm.var:te_pa_ch_bt } }", clean)
 
     def test_the_law_set_is_a_bit_a_law(self):
         laws = gen.monopoly_forbidding_laws(plan())

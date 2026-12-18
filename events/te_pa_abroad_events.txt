@@ -81,7 +81,7 @@ te_pa.120 = {
 }
 
 # Task 10, pulled abroad (te_pa_protect_effects.txt; spec §§ 7.4, 7.5). A player's country only: an AI government
-# answers in script (te_pa_move_ai_answer, te_pa_pp_ai_decide, te_pa_pp_ai_answer, te_pa_rd_monthly), its reason on
+# answers in script (te_pa_move_ai_answer, te_pa_pp_ai_decide, te_pa_pp_ai_answer, te_pa_gp_avenge_month), its reason on
 # the ledger.
 #
 # te_pa.140  The end of a petition for protection (kind protection, code 5), fired by te_pa_move_close once the move's
@@ -93,9 +93,11 @@ te_pa.120 = {
 # te_pa.142  The end of a protector countdown, to the player home, fired by te_pa_pp_end once its variables are
 #            cleared (staged as scope:te_pa_pp_ev_firm, _state, _prot, te_pa_pp_ev_n): Reverse, Compensate, or Let it
 #            go (the default: a countdown left to run out lets the concession go).
-# te_pa.143  A concession pledged to a player's country was lost (te_pa_rd_monthly, its new flag removed first): press
-#            a play now (greyed while either side is committed to another play; the word counts as kept once the play
-#            is seen at the next monthly step), take the two years (the default), or let it pass.
+# te_pa.143  A protection pledge of a player's country enters its avenge clock (te_pa_gp_avenge_month, its new flag
+#            removed first): the concession lost (expelled, driven out by a rival firm, nationalized) or the treaty
+#            clock run out, scope:te_pa_gp_firm_now the firm, scope:te_pa_gp_st_now the state, scope:te_pa_gp_other_now
+#            the taker. Press a play now (greyed while either side is committed to another play; the word counts as
+#            kept once the play is seen at the next monthly step), take the two years (the default), or let it pass.
 #
 # Ids from 140, beside the ledger's block (140-159). Each fires undelayed from an effect that has closed what the
 # event reads first, and checks te_pa_on.
@@ -158,6 +160,8 @@ te_pa.140 = {
 
 	option = { # Back it
 		name = te_pa.140.a
+		trigger = { te_pa_pr_back_open = yes }
+		show_as_unavailable = { always = yes }
 		scope:te_pa_mv_firm = {
 			hidden_effect = { set_variable = { name = te_pa_move_why value = 0 } }
 			te_pa_move_grant = { KIND = protection }
@@ -194,7 +198,21 @@ te_pa.140 = {
 			}
 			custom_tooltip = te_pa_pr_default_colony_tt
 		}
-		scope:te_pa_mv_firm = { te_pa_move_default = { KIND = protection } }
+		# A Favored firm's Back, closed in a country until Corporate Charters (te_pa_pr_back_open), stands aside.
+		if = {
+			limit = {
+				scope:te_pa_mv_firm = { var:te_pa_posture ?= 1 }
+				te_pa_pr_back_open = no
+			}
+			custom_tooltip = te_pa_pr_default_closed_tt
+			scope:te_pa_mv_firm = {
+				hidden_effect = { set_variable = { name = te_pa_move_why value = 1 } }
+				te_pa_move_stand = { KIND = protection }
+			}
+		}
+		else = {
+			scope:te_pa_mv_firm = { te_pa_move_default = { KIND = protection } }
+		}
 		ai_chance = { base = 3 }
 	}
 }
@@ -329,8 +347,62 @@ te_pa.143 = {
 	placement = root
 
 	title = te_pa.143.t
-	desc = te_pa.143.d
-	flavor = te_pa.143.f
+	desc = {
+		first_valid = {
+			# A subject's act: the pledge deals with its top overlord (te_pa_gp_avenge_open), so the text names both.
+			triggered_desc = {
+				trigger = {
+					scope:te_pa_gp_firm_now = { var:te_pa_gp_cause ?= 1 }
+					scope:te_pa_gp_st_now ?= { owner ?= { is_subject = yes NOT = { this = scope:te_pa_gp_other_now } } }
+				}
+				desc = te_pa.143.d_expelled_subject
+			}
+			triggered_desc = {
+				trigger = { scope:te_pa_gp_firm_now = { var:te_pa_gp_cause ?= 1 } }
+				desc = te_pa.143.d_expelled
+			}
+			triggered_desc = {
+				trigger = { scope:te_pa_gp_firm_now = { var:te_pa_gp_cause ?= 2 } }
+				desc = te_pa.143.d_driven
+			}
+			# A subject's act: the pledge deals with its top overlord (te_pa_gp_avenge_open), so the text names both.
+			triggered_desc = {
+				trigger = {
+					scope:te_pa_gp_firm_now = { var:te_pa_gp_cause ?= 3 }
+					scope:te_pa_gp_st_now ?= { owner ?= { is_subject = yes NOT = { this = scope:te_pa_gp_other_now } } }
+				}
+				desc = te_pa.143.d_nationalized_subject
+			}
+			triggered_desc = {
+				trigger = { scope:te_pa_gp_firm_now = { var:te_pa_gp_cause ?= 3 } }
+				desc = te_pa.143.d_nationalized
+			}
+			triggered_desc = {
+				trigger = { scope:te_pa_gp_firm_now = { var:te_pa_gp_cause ?= 4 } }
+				desc = te_pa.143.d_deadline
+			}
+		}
+	}
+	flavor = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:te_pa_gp_firm_now = { var:te_pa_gp_cause ?= 1 } }
+				desc = te_pa.143.f_expelled
+			}
+			triggered_desc = {
+				trigger = { scope:te_pa_gp_firm_now = { var:te_pa_gp_cause ?= 2 } }
+				desc = te_pa.143.f_driven
+			}
+			triggered_desc = {
+				trigger = { scope:te_pa_gp_firm_now = { var:te_pa_gp_cause ?= 3 } }
+				desc = te_pa.143.f_nationalized
+			}
+			triggered_desc = {
+				trigger = { scope:te_pa_gp_firm_now = { var:te_pa_gp_cause ?= 4 } }
+				desc = te_pa.143.f_deadline
+			}
+		}
+	}
 
 	event_image = { video = "unspecific_military_parade" }
 
@@ -342,35 +414,43 @@ te_pa.143 = {
 
 	trigger = {
 		te_pa_on = yes
-		has_variable = te_pa_rd_until
-		exists = scope:te_pa_rd_host_now
+		exists = scope:te_pa_gp_other_now
+		scope:te_pa_gp_firm_now = { var:te_pa_gp_phase ?= 2 }
+	}
+
+	immediate = {
+		save_scope_as = te_pa_home
 	}
 
 	option = { # Press a play now
 		name = te_pa.143.a
 		# Greyed, with its reason, while either side is committed to another play (create_diplomatic_play would open
-		# nothing): the redress then runs on, and waiting or a play of our own later keeps the word.
-		trigger = {
-			custom_tooltip = {
-				text = te_pa_rd_free_tt
-				is_diplomatic_play_committed_participant = no
-			}
-			custom_tooltip = {
-				text = te_pa_rd_host_free_tt
-				scope:te_pa_rd_host_now = { is_diplomatic_play_committed_participant = no }
-			}
-		}
+		# nothing): the clock then runs on, and waiting or a play of our own later keeps the word.
+		trigger = { te_pa_gp_can_press = yes }
 		show_as_unavailable = { always = yes }
 		highlighted_option = yes
-		custom_tooltip = {
-			text = te_pa.143.a.tt
-			te_pa_rd_press = yes
+		# The play is a humiliation against the home of a company that drove the concession out, a demand for a
+		# Corporate Concessions article otherwise (te_pa_gp_press); the tooltip names the one it opens.
+		if = {
+			limit = { scope:te_pa_gp_firm_now = { var:te_pa_gp_cause ?= 2 } }
+			custom_tooltip = te_pa.143.a.tt_hum
+		}
+		else = {
+			custom_tooltip = te_pa.143.a.tt
+		}
+		hidden_effect = {
+			scope:te_pa_gp_firm_now = {
+				if = {
+					limit = { var:te_pa_gp_phase ?= 2 }
+					te_pa_gp_press = yes
+				}
+			}
 		}
 	}
 
 	option = { # We have two years
 		name = te_pa.143.b
-		# REVIEWED 2026-11-28 (no_effect_option): waiting is the choice; the tooltip says the pledge breaks if we have not acted in time, and te_pa_rd_monthly reads it each month
+		# REVIEWED 2026-11-28 (no_effect_option): waiting is the choice; the tooltip says the pledge breaks if we have not acted in time, and te_pa_gp_avenge_month reads it each month
 		default_option = yes
 		custom_tooltip = te_pa.143.b.tt
 	}
@@ -379,7 +459,12 @@ te_pa.143 = {
 		name = te_pa.143.c
 		custom_tooltip = {
 			text = te_pa.143.c.tt
-			te_pa_rd_break = yes
+			scope:te_pa_gp_firm_now = {
+				if = {
+					limit = { var:te_pa_gp_phase ?= 2 }
+					te_pa_gp_break = yes
+				}
+			}
 		}
 	}
 }

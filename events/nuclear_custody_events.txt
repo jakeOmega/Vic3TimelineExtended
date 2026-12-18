@@ -96,7 +96,34 @@ nuclear_custody.1 = {
 	# Pull them back: into storage for the whole war.
 	option = {
 		name = nuclear_custody.1.b
-		nd_cw_pull_back = yes
+		# ROOT = the original country: "Pull them back". What delegated commanders
+		# hold still goes over; the rest go into storage at once and stay there until
+		# every civil war of ours is over (nd_readiness_withdrawn).
+		nd_cw_apply_split = { MODE = pull TT = nd_tt_cw_split_pull }
+		hidden_effect = {
+			debug_log = "TE_CUSTODY: [THIS.GetCountry.GetNameNoFormatting] chose to pull its warheads back at the outbreak"
+		}
+		custom_tooltip = {
+			text = nd_tt_cw_withdrawn
+			set_variable = { name = nd_cw_withdrawn value = 1 }
+			set_variable = { name = nd_readiness value = 0 }
+			set_variable = { name = nd_readiness_target value = 0 }
+			set_variable = { name = nd_readiness_transition value = 0 }
+			set_variable = { name = nd_readiness_months value = 0 }
+		}
+		hidden_effect = {
+			nd_apply_posture_modifiers = yes
+			# Shelving the bomb while others shelter under it costs what going to
+			# Recessed always costs (nuclear_crisis.23).
+			if = {
+				limit = { nd_protects_anyone = yes }
+				trigger_event = { id = nuclear_crisis.23 popup = yes }
+			}
+		}
+		if = {
+			limit = { nd_protects_anyone = yes }
+			custom_tooltip = nd_tt_recessed_alarms_allies
+		}
 		ai_chance = {
 			base = 2
 			modifier = {
@@ -278,14 +305,46 @@ nuclear_custody.5 = {
 	}
 
 	immediate = {
-		nd_cw_deny_roll = yes
+		# ROOT = the government (nuclear_custody.5's immediate). How many warheads a
+		# dismantling in haste loses: the outbreak's chaos rate (halved if our custody
+		# is secured), stochastically rounded once so the option shows the number.
+		set_variable = {
+			name = nd_cw_deny_lost
+			value = {
+				value = nd_stockpile
+				multiply = nd_cw_outbreak_loss_rate
+			}
+		}
+		nd_custody_round = { VAR = nd_cw_deny_lost }
+		if = {
+			limit = { var:nd_cw_deny_lost > nd_stockpile }
+			set_variable = { name = nd_cw_deny_lost value = nd_stockpile }
+		}
 		var:nd_cw_custodian ?= { save_scope_as = nd_cw_helper }
 	}
 
 	# Take them apart now, in haste.
 	option = {
 		name = nuclear_custody.5.a
-		nd_cw_deny_dismantle = yes
+		# ROOT = the government: "Take them apart now". The rolled loss goes missing
+		# on the way (re-capped at what we hold now: a launch may have spent some);
+		# the rest are dismantled.
+		custom_tooltip = {
+			text = nd_tt_cw_deny_hurried
+			if = {
+				limit = { var:nd_cw_deny_lost > nd_stockpile }
+				set_variable = { name = nd_cw_deny_lost value = nd_stockpile }
+			}
+			if = {
+				limit = { var:nd_cw_deny_lost > 0 }
+				change_variable = { name = nuclear_weapon_stockpile subtract = var:nd_cw_deny_lost }
+				nd_custody_lose_warheads = { AMOUNT = var:nd_cw_deny_lost }
+			}
+		}
+		nd_cw_dismantle_as = { TT = nd_tt_cw_deny_rest }
+		hidden_effect = {
+			nd_cw_deny_clear = yes
+		}
 		ai_chance = {
 			base = 2
 			modifier = {
@@ -303,7 +362,19 @@ nuclear_custody.5 = {
 	option = {
 		name = nuclear_custody.5.b
 		trigger = { nd_cw_custodian_can_supervise = yes }
-		nd_cw_deny_supervised = yes
+		# ROOT = the government: "Let [custodian] take them apart" — nothing is lost
+		# under a foreign power's supervision, which is what accepting its offer
+		# (nuclear_custody.7) bought.
+		nd_cw_dismantle_as = { TT = nd_tt_cw_deny_supervised }
+		custom_tooltip = {
+			text = nd_tt_cw_deny_custodian_relations
+			var:nd_cw_custodian ?= {
+				change_relations = { country = ROOT value = 15 }
+			}
+		}
+		hidden_effect = {
+			nd_cw_deny_clear = yes
+		}
 		ai_chance = {
 			base = 8
 		}
@@ -500,7 +571,18 @@ nuclear_custody.7 = {
 	option = {
 		name = nuclear_custody.7.a
 		default_option = yes
-		nd_cw_accept_custodian = yes
+		# ROOT = the government (nuclear_custody.7), scope:nd_cw_helper saved.
+		custom_tooltip = {
+			text = nd_tt_cw_custodian_accept
+			set_variable = { name = nd_cw_custodian value = scope:nd_cw_helper }
+		}
+		scope:nd_cw_helper = {
+			change_relations = { country = ROOT value = 10 }
+		}
+		hidden_effect = {
+			nd_ledger_refresh = yes
+			nd_cw_answer_offer = { ANSWER = 1 }
+		}
 		ai_chance = {
 			base = 5
 		}
@@ -508,7 +590,12 @@ nuclear_custody.7 = {
 
 	option = {
 		name = nuclear_custody.7.b
-		nd_cw_decline_custodian = yes
+		scope:nd_cw_helper = {
+			change_relations = { country = ROOT value = -5 }
+		}
+		hidden_effect = {
+			nd_cw_answer_offer = { ANSWER = 2 }
+		}
 		ai_chance = {
 			base = 0
 			modifier = {
@@ -621,7 +708,34 @@ nuclear_custody.10 = {
 	# Press them to trade the warheads for guarantees.
 	option = {
 		name = nuclear_custody.10.a
-		nd_bp_press = yes
+		# ROOT = a great power (nuclear_custody.10), scope:nd_bp_state saved. Joins
+		# the powers pressing; the first to press schedules the offer a month out.
+		custom_tooltip = nd_tt_bp_press
+		hidden_effect = {
+			scope:nd_bp_state = {
+				# Once the offer has been answered a late presser changes nothing.
+				if = {
+					limit = { NOT = { has_variable = nd_bp_answered } }
+					if = {
+						limit = {
+							OR = {
+								NOT = { has_variable_list = nd_bp_guarantors }
+								NOT = {
+									any_in_list = {
+										variable = nd_bp_guarantors
+										always = yes
+									}
+								}
+							}
+						}
+						# Through the hidden .14, which opens .11 when due (#1596): .11's
+						# trigger needs a guarantor in the list this presser joins below.
+						trigger_event = { id = nuclear_custody.14 days = 30 }
+					}
+					add_to_variable_list = { name = nd_bp_guarantors target = ROOT }
+				}
+			}
+		}
 		ai_chance = {
 			base = 6
 			# A hostile power demands disarmament through the article, as
@@ -709,7 +823,29 @@ nuclear_custody.11 = {
 	}
 
 	immediate = {
-		nd_bp_prepare_offer = yes
+		# ROOT = the new state (nuclear_custody.11's immediate). The lead guarantor —
+		# the largest economy among the powers still able to stand behind the offer —
+		# and how many there are.
+		set_variable = { name = nd_bp_count value = 0 }
+		every_in_list = {
+			variable = nd_bp_guarantors
+			limit = { nd_bp_guarantor_valid = { GUARANTOR = this STATE = ROOT } }
+			ROOT = { change_variable = { name = nd_bp_count add = 1 } }
+		}
+		# The lead: the largest economy among the powers a guarantee can actually
+		# be made with now (can_create_treaty runs the article's own gates:
+		# armed, relations above poor). A former parent that lost the war may
+		# press but fail them, and must not lead an offer it cannot sign.
+		ordered_in_list = {
+			variable = nd_bp_guarantors
+			limit = {
+				nd_bp_guarantor_valid = { GUARANTOR = this STATE = ROOT }
+				nd_bp_can_treaty_guarantee = { GUARANTOR = this STATE = ROOT }
+			}
+			order_by = gdp
+			position = 0
+			save_scope_as = nd_bp_lead
+		}
 	}
 
 	# Trade them for guarantees.
@@ -739,7 +875,19 @@ nuclear_custody.11 = {
 	option = {
 		name = nuclear_custody.11.b
 		default_option = yes
-		nd_bp_refuse = yes
+		# ROOT = the new state: "Keep them".
+		custom_tooltip = {
+			text = nd_tt_bp_refuse
+			every_in_list = {
+				variable = nd_bp_guarantors
+				limit = { is_country_alive = yes }
+				change_relations = { country = ROOT value = -20 }
+			}
+			set_variable = { name = nd_bp_refused value = 1 days = 3650 }
+		}
+		hidden_effect = {
+			nd_bp_answer = { ANSWER = 2 }
+		}
 		ai_chance = {
 			base = 3
 			modifier = {

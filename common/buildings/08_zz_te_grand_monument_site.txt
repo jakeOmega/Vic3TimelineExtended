@@ -40,11 +40,15 @@ building_grand_monument_site = {
 		gm_state_can_build_site = yes
 	}
 
-	# The game rule (spec §7).
+	# The game rule (spec §7): Enabled; neither Disabled nor Historical Only.
 	possible = {
 		custom_tooltip = {
 			text = gm_possible_rule_tt
 			gm_system_enabled = yes
+		}
+		custom_tooltip = {
+			text = gm_possible_rule_new_tt
+			NOT = { has_game_rule = grand_monuments_historical }
 		}
 		# What a level built now adds (Plan B): a line the build tooltip always
 		# shows, the proven way to put a live number there (07_zz_te_resettlement.txt).

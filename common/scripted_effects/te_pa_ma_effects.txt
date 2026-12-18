@@ -43,6 +43,21 @@ te_pa_ma_turn = {
 	save_scope_as = te_pa_firm
 	# The year's fade of Grievance, first, as the firm's turn has it.
 	te_pa_griev_fade_year = yes
+	# Colonial step 2: Development Investment's second fade for an independence organization (te_pa_ce_effects.txt).
+	# Political movement scope, an organization, at its turn (te_pa_ma_turn, after the shared fade): colonial step 2's
+	# Development Investment. An independence organization's Grievance fades again by te_pa_ce_invest_fade a year at the
+	# full programme, a third of it a level (te_pa_ce_invest_keep), the way Federal Patronage's second fade works on a
+	# regional bloc. Read off the side its last quarter wrote.
+	if = {
+		limit = {
+			var:te_pa_ce_side ?= 1
+			owner ?= { te_pa_ce_invest_on = yes }
+			has_variable = te_pa_griev
+			var:te_pa_griev > 0
+		}
+		change_variable = { name = te_pa_griev multiply = te_pa_ce_invest_keep }
+		te_pa_griev_tidy = yes
+	}
 	# Health: its condition against its last turn's support, then this turn's support as the last. A variable set to
 	# 0 holds no value, so a support of 0 removes the field and the next turn reads no last support (condition 0).
 	# The chassis S3: a turn on which it turns to weakening is a ledger line (343), as a firm's failing is; the first
@@ -207,6 +222,11 @@ te_pa_ma_quarter_one = {
 			change_variable = { name = te_pa_griev add = 1 }
 		}
 	}
+	# Foreign backing (private_actors.md § Foreign Backing): money from a backer abroad, before militancy reads it.
+	if = {
+		limit = { te_pa_gen_org_built = yes }
+		te_pa_fb_quarter = yes
+	}
 	# Organizations A1a (§ 5, § 21.1): a built type's militancy, stage and holdings' steps, after its dues and before
 	# the strength module's buying (te_pa_org_quarter).
 	if = {
@@ -215,6 +235,10 @@ te_pa_ma_quarter_one = {
 	}
 	te_pa_strength_quarter_start = yes
 	te_pa_strength_buy_quarter = yes
+	# The policy-stance table's sums for the AI (te_pa_quarter's te_pa_gen_ps_ai_start and _end).
+	te_pa_gen_ps_ai_add = yes
+	# The colonial hooks (te_pa_ce_effects.txt): its side and its share of the Colonial Empire's bar.
+	te_pa_ce_org_add = yes
 	te_pa_row_sync = yes
 }
 
@@ -463,7 +487,8 @@ te_pa_ma_attach = {
 # hosted is not to be mirrored (te_pa_gen_ma_mirror_clear clears its mirror); a revolution's winner's own record gives
 # way to the nation's, which the restore has just copied over its mirror. Always: its ledger lines marked gone, its own
 # last line among them (its kind stays on it, so the kind test reads it to the last); its row let go by any country
-# viewing it, then destroyed and taken off te_pa_ma_rows; te_pa_init and te_pa_turn_in removed, so the object never
+# viewing it, then destroyed and taken off te_pa_ma_rows; its records of the patronage its open money gave each group
+# dropped (te_pa_pu_<group>, the page's Political Ties); te_pa_init and te_pa_turn_in removed, so the object never
 # carries a live record. A movement actor declares no move and stands for no election until S5, which adds
 # te_pa_actions_clear here when it opens them to one.
 te_pa_ma_suspend = {
@@ -473,6 +498,22 @@ te_pa_ma_suspend = {
 	if = {
 		limit = { te_pa_gen_org_built = yes }
 		te_pa_org_suspend = yes
+		# Political movement scope, its suspend (te_pa_ma_suspend, saved as scope:te_pa_ma_gone): no operation abroad keeps
+		# naming it; each picks again at its next month (te_pa_fb_op_month).
+		every_country = {
+			limit = { has_variable_list = iw_ops }
+			every_in_list = {
+				variable = iw_ops
+				limit = {
+					OR = {
+						has_tag = iw_op_fund_org
+						has_tag = iw_op_undermine_org
+					}
+					var:iw_fb_org ?= scope:te_pa_ma_gone
+				}
+				remove_variable = iw_fb_org
+			}
+		}
 	}
 	if = {
 		limit = {
@@ -525,6 +566,14 @@ te_pa_ma_suspend = {
 		}
 		remove_variable = te_pa_row
 	}
+	# The movement page's Political Ties: what its open money gave each group (te_pa_pu_<group>) and its last patronage
+	# spend's note (te_pa_cmx_a, _sh_a, _why_a) go, never mirrored, so a re-formed organization starts with none and no
+	# record left on a live movement (a displacement, the host switched off) comes back unfaded. Its patronage stays in
+	# its country's totals (te_pa_pat_<group>, te_pa_pom_<group>), fading there.
+	te_pa_gen_pu_clear = yes
+	te_pa_drop = { VAR = te_pa_cmx_a }
+	te_pa_drop = { VAR = te_pa_cmx_sh_a }
+	te_pa_drop = { VAR = te_pa_cmx_why_a }
 	te_pa_drop = { VAR = te_pa_init }
 	te_pa_drop = { VAR = te_pa_turn_in }
 }

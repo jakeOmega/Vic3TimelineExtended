@@ -828,7 +828,8 @@ monument_events.2 = {
 		}
 		custom_tooltip = {
 			text = monument_events.2.sig_to_victory.tt
-			gm_state_dedicate_sig_to_victory = yes
+			gm_state_dedicate_timeless = { KEY = war_memorial AXIS = heritage }
+			gm_state_sig_give = { SIG = to_victory PARENT = war_memorial }
 		}
 	}
 	# To the Unknown Soldier: a special this country holds (signatures spec §5.3), on its
@@ -858,7 +859,8 @@ monument_events.2 = {
 		}
 		custom_tooltip = {
 			text = monument_events.2.sig_unknown_soldier.tt
-			gm_state_dedicate_sig_unknown_soldier = yes
+			gm_state_dedicate_timeless = { KEY = war_memorial AXIS = heritage }
+			gm_state_sig_give = { SIG = unknown_soldier PARENT = war_memorial }
 		}
 	}
 	# To the Concert of Nations: a special this country holds (signatures spec §5.3), on its
@@ -888,7 +890,8 @@ monument_events.2 = {
 		}
 		custom_tooltip = {
 			text = monument_events.2.sig_concert_of_nations.tt
-			gm_state_dedicate_sig_concert_of_nations = yes
+			gm_state_dedicate_timeless = { KEY = civic AXIS = heritage }
+			gm_state_sig_give = { SIG = concert_of_nations PARENT = civic }
 		}
 	}
 	# To the Conquerors of Space: a special this country holds (signatures spec §5.3), on its
@@ -918,7 +921,8 @@ monument_events.2 = {
 		}
 		custom_tooltip = {
 			text = monument_events.2.sig_conquerors_of_space.tt
-			gm_state_dedicate_sig_conquerors_of_space = yes
+			gm_state_dedicate_timeless = { KEY = civic AXIS = heritage }
+			gm_state_sig_give = { SIG = conquerors_of_space PARENT = civic }
 		}
 	}
 	# Olympic: a special this country holds (signatures spec §5.3), on its
@@ -953,7 +957,8 @@ monument_events.2 = {
 		}
 		custom_tooltip = {
 			text = monument_events.2.sig_olympic.tt
-			gm_state_dedicate_sig_olympic = yes
+			gm_state_dedicate_timeless = { KEY = athletic AXIS = building_athletic }
+			gm_state_sig_give = { SIG = olympic PARENT = athletic }
 		}
 	}
 }
@@ -1693,7 +1698,19 @@ monument_events.26 = {
 	}
 
 	immediate = {
-		gm_state_gift_grandeur = yes
+		# State scope, from monument_events.26 (the monument gm_com_fulfil marked with
+		# gm_gift). gm_com_gift grandeur added to its age: no rebuild, no cap (owner,
+		# 2026-10-16; until then it was rebuilt 5 levels taller). The event stays so a
+		# save with a gift pending still gets it.
+		gm_remove_state_var = { VAR = gm_gift }
+		if = {
+			limit = {
+				has_building = building_grand_monument
+				gm_state_is_dedicated = yes
+			}
+			gm_state_add_age = { AGE = gm_com_gift }
+			owner = { trigger_event = { id = monument_events.20 } } # REVIEWED 2026-11-12 (trigger_event_cycle): the way back is the refresh's gm_com_check_progress -> gm_com_fulfil -> monument_events.26, and gm_com_fulfil closed the opportunity (gm_com_close removes gm_com_open) before it fired .26; gm_gift, .26's trigger, is removed at the top of this effect
+		}
 		# A historical opportunity's landmark (signatures spec §6.2), then its
 		# special (§5.2), written with the gift.
 		gm_state_hist_take = yes
@@ -1726,7 +1743,16 @@ monument_events.29 = {
 	immediate = {
 		if = {
 			limit = { gm_state_lost_building = yes }
-			gm_state_put_back_building = yes
+			# State scope, from monument_events.29 (gm_state_lost_building). The building
+			# back at level 1, on its owner's copy until gm_state_restore_dedication puts
+			# the recorded dedication back; the records never moved.
+			set_variable = gm_migrated
+			set_variable = { name = gm_rebuilding days = 1 }
+			create_building = {
+				building = building_grand_monument
+				level = 1
+			}
+			set_variable = { name = gm_restore_pm value = var:gm_dedication }
 		}
 		else_if = {
 			limit = { gm_state_merge_pending = yes }
@@ -1756,7 +1782,33 @@ monument_events.29 = {
 		}
 		else_if = {
 			limit = { gm_state_newcomer_settled = yes }
-			gm_state_settle_newcomer = yes
+			# State scope, from monument_events.29 once a newcomer (gm_newcomer, a
+			# monument founded beside another) is dedicated, finished and named
+			# (gm_state_newcomer_settled): the grandest monument here stands first, so the
+			# Arc de Triomphe stays Paris's monument and the new column stands beside it.
+			# Once per newcomer, not as ageing changes the order.
+			remove_variable = gm_newcomer
+			if = {
+				limit = { has_variable_list = gm_monuments_here }
+				save_scope_as = gm_settle_state
+				set_variable = { name = gm_settle_g value = gm_state_primary_grandeur }
+				clear_saved_scope = gm_mon_raise
+				ordered_in_list = {
+					variable = gm_monuments_here
+					order_by = gm_mon_grandeur
+					position = 0
+					check_range_bounds = no
+					save_scope_as = gm_mon_raise
+				}
+				if = {
+					limit = {
+						exists = scope:gm_mon_raise
+						scope:gm_mon_raise = { gm_mon_grandeur > scope:gm_settle_state.var:gm_settle_g }
+					}
+					gm_state_swap_primary = yes
+				}
+				remove_variable = gm_settle_g
+			}
 		}
 	}
 }
@@ -1885,7 +1937,31 @@ monument_events.36 = {
 	hidden = yes
 
 	immediate = {
-		gm_ov_store_after_dedication = yes
+		# Country scope, from monument_events.36 a day after a construction site's
+		# dedication (gm_state_finish_site): the stored figures again. The ceremony's
+		# own refresh stores in the effect that made the finished building
+		# (create_building), and whether script reads that building back within the
+		# same effect is unread (scripting_best_practices.md, "Building Lifecycle
+		# Effect Gotchas"); if it does not, Upheld stood one short until now. For TE_SELF_CHECK
+		# gm_overview_stored, a player's first one records which it was before it
+		# stores: gm_ov_ded_read_back 1 when the figures already matched (the
+		# ceremony's store had read the new monument), 0 when this store had to put
+		# them right.
+		if = {
+			limit = {
+				is_ai = no
+				NOT = { has_variable = gm_ov_ded_read_back }
+				has_variable = gm_ov_count_listed_rest
+			}
+			if = {
+				limit = { gm_ov_counts_match = yes }
+				set_variable = { name = gm_ov_ded_read_back value = 1 }
+			}
+			else = {
+				set_variable = { name = gm_ov_ded_read_back value = 0 }
+			}
+		}
+		gm_ov_store = yes
 	}
 }
 
@@ -1905,7 +1981,24 @@ monument_events.27 = {
 	}
 
 	immediate = {
-		gm_com_raise = yes
+		# Country scope, from monument_events.27 (Raise It on the panel, or Seize It
+		# and Start Building on the offer): the levels still missing
+		# (gm_com_levels_to_go), where gm_com_pick_build_state puts them. An event,
+		# not the button's effect: the button's tooltip walks its effect without
+		# writing, and this sets a variable and reads it back.
+		if = {
+			limit = {
+				has_variable = gm_com_open
+				gm_com_levels_to_go > 0
+			}
+			gm_com_pick_build_state = yes
+			if = {
+				limit = { exists = scope:gm_com_build_state }
+				set_variable = { name = gm_com_raise_levels value = gm_com_levels_to_go }
+				gm_com_queue_levels = yes
+				remove_variable = gm_com_raise_levels
+			}
+		}
 	}
 }
 
@@ -3568,7 +3661,12 @@ monument_events.25 = {
 			gm_state_answers_commission = yes
 			NOT = { has_variable = gm_name_from_com }
 		}
-		gm_state_choose_commission_name = yes
+		custom_tooltip = {
+			text = gm_namesake_choice_tt
+			gm_state_take_commission_name = yes
+			gm_state_mark_unveiled_for_com = yes
+		}
+		gm_remove_state_var = { VAR = gm_name_choice_open }
 	}
 
 	# A landmark's historical name back, after a rededication renamed it

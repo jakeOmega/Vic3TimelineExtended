@@ -268,6 +268,11 @@ def check_file(path: str) -> list[str]:
         unescaped = unescaped_quoted_splices(value)
         if unescaped:
             problems.append(_quote_escaping_problem(f"{rel}:{index}", key, unescaped))
+        if re.search(rf"\${re.escape(key)}(\|[^$]*)?\$", value):
+            problems.append(
+                f"{rel}:{index}: '{key}' splices itself (`${key}$`): the text never resolves; "
+                f"give the key its own words"
+            )
 
     return problems
 

@@ -636,8 +636,8 @@
   "es": "Planta de un solo reactor"
  },
  "ship_mod_nuclear_supercarrier_propulsion_light_desc": {
-  "en": "A single A4W naval reactor drives all four shafts via reduction gearing. Adequate cruise; modest sprint.",
-  "es": "Un único reactor naval A4W mueve los cuatro ejes mediante engranajes reductores. Crucero adecuado; velocidad punta modesta."
+  "en": "A single A4W naval reactor drives all four shafts via reduction gearing. Adequate cruise, modest sprint.",
+  "es": "Un único reactor naval A4W mueve los cuatro ejes mediante engranajes reductores. Crucero adecuado, velocidad punta modesta."
  },
  "ship_mod_nuclear_supercarrier_propulsion_medium": {
   "en": "Twin-Reactor Plant",
@@ -908,8 +908,8 @@
   "es": "Defensa puntual DEW"
  },
  "utility_mod_dew_point_defense_desc": {
-  "en": "Directed-energy turrets burn down incoming missiles, aircraft and drones at the speed of light. Far fewer shots aimed at the ship land, its [concept_vulnerability] falls further than with a Close-In Weapon System, and it adds to fleet [concept_screening].",
-  "es": "Las torretas de energía dirigida abaten misiles, aviones y drones entrantes a la velocidad de la luz. Aciertan muchos menos disparos dirigidos al buque, su [concept_vulnerability|l] cae más que con un Sistema de armas de defensa cercana, y contribuye a la [concept_screening|l] de la flota."
+  "en": "Directed-energy turrets burn down incoming missiles, aircraft and drones at the speed of light. Far fewer shots aimed at the ship land, its [concept_vulnerability] falls further than with a Close-In Weapon System. It protects only the ship that carries it and adds nothing to fleet [concept_screening].",
+  "es": "Las torretas de energía dirigida abaten misiles, aviones y drones entrantes a la velocidad de la luz. Aciertan muchos menos disparos dirigidos al buque, su [concept_vulnerability|l] cae más que con un Sistema de armas de defensa cercana. Protege solo al buque que la lleva y no aporta nada a la [concept_screening|l] de la flota."
  },
  "utility_mod_drone_complement": {
   "en": "Drone Complement",

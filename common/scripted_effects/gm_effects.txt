@@ -11,55 +11,6 @@
 # is zeroed, never removed.
 
 # ---- Records (§3) ------------------------------------------------------------
-# State scope. A dedicated monument the pulse finds without records (a pick
-# made in the building panel before sites, or a monument from a save older
-# than this system) gets them from its current owner, once. The ceremony
-# writes them itself, so this does nothing for a monument it dedicated; a
-# finished building is created on its dedication and locked to it (sites spec
-# 2026-10-18 §3.1), so a panel pick can no longer reach one.
-gm_state_first_sight = {
-	if = {
-		limit = {
-			gm_state_is_dedicated = yes
-			NOT = { has_variable = gm_seen }
-			# A ceremony asking: the dedication is its to set, and a copy it
-			# will replace still reads as dedicated.
-			NOT = { has_variable = gm_ceremony_pending }
-		}
-		set_variable = gm_seen
-		# Who raised it, whatever it honours: trophies (gm_trophy_triggers.txt)
-		# let a country carry off only what it did not build.
-		gm_state_record_builder = yes
-		if = {
-			limit = { gm_state_is_bound = yes }
-			set_variable = { name = gm_raised_by value = owner }
-		}
-		# Gate the record, not gm_state_leader_fits: adding the gate there would
-		# wrongly contest a Leader monument when the same ruler moves from
-		# Autocracy to another law. With no honoree recorded, the monument
-		# reads "does not fit" and is contested on the same refresh (spec §1) —
-		# a panel-picked Leader under a parliamentary republic or a crowned
-		# monarchy never earns the commission's regime legitimacy, authority
-		# and IG approval it should not have.
-		if = {
-			limit = {
-				gm_state_kind_ruler = yes
-				owner = { gm_can_raise_leader_monument = yes }
-			}
-			gm_state_record_honoree = yes
-		}
-		if = {
-			limit = { gm_state_kind_faith = yes }
-			gm_state_record_faith = yes
-		}
-		if = {
-			limit = {
-				NOT = { has_variable = gm_skin }
-			}
-			gm_state_set_default_skin = yes
-		}
-	}
-}
 
 # State scope. The ruler a Leader monument honours, and that ruler's IG as a
 # flag (gm_honoree_ig): its supporters, whom a later Tear Down angers (§4.3).
@@ -155,31 +106,6 @@ gm_state_record_faith = {
 }
 
 # ---- Skins (§1.1) ------------------------------------------------------------
-# State scope, with the dedication already active. The most specific skin that
-# fits, without asking: the state religion's for a Shrine, the first heritage in
-# the revival partition's order for a heritage-skinned dedication, else
-# generic. Used for old saves, panel picks and as the ceremony follow-up's
-# default (monument_events.11). Skins read only the owner's own religion and
-# primary cultures.
-gm_state_set_default_skin = {
-	set_variable = { name = gm_skin value = flag:generic }
-	if = {
-		limit = { gm_state_kind_faith = yes }
-		gm_state_default_faith_skin = yes
-		# The mod's own religions have no faith skin: a heritage skin instead.
-		if = {
-			limit = {
-				has_variable = gm_skin
-				var:gm_skin = flag:generic
-			}
-			gm_state_default_heritage_skin = yes
-		}
-	}
-	else_if = {
-		limit = { gm_state_takes_heritage_skin = yes }
-		gm_state_default_heritage_skin = yes
-	}
-}
 
 # State scope. The state religion's faith skin, if it has one; else no change.
 # Called directly by the ceremony (Task 7), which knows the dedication before
@@ -440,7 +366,32 @@ gm_state_monthly = {
 	gm_remove_local_modifiers = yes
 	# A gifted monument's dedication back (opportunities spec §3.1).
 	gm_state_restore_dedication = yes
-	gm_tr_occupation_read_self_check = yes
+	# State scope, from gm_state_monthly. The first monument state whose owner is
+	# at peace: its owner holds every one of its provinces, so the occupation read
+	# (gm_state_tr_holds_half, a script value over the provinces) must count at
+	# least one and find the owner holding half. Runs in a save already under way.
+	if = {
+		limit = {
+			NOT = { has_global_variable = gm_occupation_read_checked }
+			has_building = building_grand_monument
+			owner = { is_at_war = no }
+		}
+		set_global_variable = gm_occupation_read_checked
+		if = {
+			limit = {
+				gm_state_province_count >= 1
+				gm_state_tr_holds_half = { WHO = owner }
+			}
+			debug_log = "TE_SELF_CHECK OK gm_occupation_read (a state at peace counts [SCOPE.ScriptValue('gm_state_province_count')|0] provinces and its owner holds half of them, so an occupier can be found)"
+		}
+		else_if = {
+			limit = { gm_state_province_count >= 1 }
+			debug_log = "TE_SELF_CHECK BROKEN gm_occupation_read (a state at peace counts [SCOPE.ScriptValue('gm_state_province_count')|0] provinces but its owner holds under half: the province count can't see the saved country; see docs/testing/grand-monuments-multiple-playtest.md)"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN gm_occupation_read (a state counts no provinces: a script value can't iterate a state's provinces either, so no state reads as occupied; see docs/testing/grand-monuments-multiple-playtest.md)"
+		}
+	}
 	if = {
 		limit = { has_building = building_grand_monument }
 		# A month older (spec 2026-10-16 §2), before this month's steps read it.
@@ -452,8 +403,51 @@ gm_state_monthly = {
 		set_variable = { name = gm_grandeur value = gm_state_primary_grandeur }
 		# Its dedication, read if the building disappears (sites spec
 		# 2026-10-18 §3.7: it is put back on it).
-		gm_state_record_dedication = yes
-		gm_monument_merge_level_self_check = yes
+		# State scope, from gm_state_monthly while the building stands: the primary's
+		# dedication as a flag (gm_dedication), so a building that goes while its
+		# records stand comes back on it. Not while a method is being put back.
+		gm_state_record_dedication_one = { KEY = crown }
+		gm_state_record_dedication_one = { KEY = republic }
+		gm_state_record_dedication_one = { KEY = revolution }
+		gm_state_record_dedication_one = { KEY = leader }
+		gm_state_record_dedication_one = { KEY = religious }
+		gm_state_record_dedication_one = { KEY = civic }
+		gm_state_record_dedication_one = { KEY = war_memorial }
+		gm_state_record_dedication_one = { KEY = artistic }
+		gm_state_record_dedication_one = { KEY = naturalist }
+		gm_state_record_dedication_one = { KEY = scientific }
+		gm_state_record_dedication_one = { KEY = industrial }
+		gm_state_record_dedication_one = { KEY = athletic }
+		gm_state_record_dedication_one = { KEY = historic }
+		# State scope, from gm_state_monthly: once a game, a day or more after a merge's
+		# reset (gm_state_reset_building_level) and once the dedication is recorded,
+		# whether the finished building stands at level 1 on its recorded dedication.
+		# What a merge leaves a building at (two levels added together, and on which
+		# method) is unread (sites plan A Task 7); the line prints the level it left.
+		if = {
+			limit = {
+				has_variable = gm_merge_check
+				has_variable = gm_dedication
+				has_building = building_grand_monument
+				NOT = { has_variable = gm_rebuilding }
+				NOT = { has_variable = gm_restore_pm }
+			}
+			if = {
+				limit = { NOT = { has_global_variable = gm_merge_level_self_checked } }
+				set_global_variable = gm_merge_level_self_checked
+				if = {
+					limit = {
+						gm_state_level = 1
+						gm_state_stands_on_dedication = yes
+					}
+					debug_log = "TE_SELF_CHECK OK monument_merge_level1 (a merged region's finished Grand Monument, which the merge left at level [SCOPE.ScriptValue('gm_state_merge_check_was')|0], stands at level 1 on its recorded dedication)"
+				}
+				else = {
+					debug_log = "TE_SELF_CHECK BROKEN monument_merge_level1 (a merged region's finished Grand Monument, which the merge left at level [SCOPE.ScriptValue('gm_state_merge_check_was')|0], stands at level [SCOPE.ScriptValue('gm_state_level')|0] and not on its recorded dedication at level 1; see docs/testing/grand-monuments-ageing-playtest.md)"
+				}
+			}
+			remove_variable = gm_merge_check
+		}
 		# Tourism counts everything standing here; Open to the Public scales
 		# it (policy spec 2026-10-23 § 4.1), To History's share at half (§ 4.5).
 		set_variable = { name = gm_curve_in value = gm_state_grandeur }
@@ -673,22 +667,6 @@ gm_init_ledgers = {
 	gm_init_ledger = { VAR = gm_ig_ledger_trade_unions }
 }
 
-# Country scope. Zero every ledger (never remove: they back multipliers).
-# Called when the pulse is about to stop (gm_country_monthly), so a ledger
-# does not freeze un-snapped once the country stops being refreshed.
-gm_zero_ledgers = {
-	set_variable = { name = gm_teardown_ledger value = 0 }
-	set_variable = { name = gm_vanity_ledger value = 0 }
-	set_variable = { name = gm_ig_ledger_armed_forces value = 0 }
-	set_variable = { name = gm_ig_ledger_devout value = 0 }
-	set_variable = { name = gm_ig_ledger_industrialists value = 0 }
-	set_variable = { name = gm_ig_ledger_intelligentsia value = 0 }
-	set_variable = { name = gm_ig_ledger_landowners value = 0 }
-	set_variable = { name = gm_ig_ledger_petty_bourgeoisie value = 0 }
-	set_variable = { name = gm_ig_ledger_rural_folk value = 0 }
-	set_variable = { name = gm_ig_ledger_trade_unions value = 0 }
-}
-
 gm_decay = {
 	change_variable = { name = $VAR$ multiply = $RATE$ }
 	if = {
@@ -698,20 +676,6 @@ gm_decay = {
 		}
 		set_variable = { name = $VAR$ value = 0 }
 	}
-}
-
-# Once a month (gm_country_monthly), never on a mid-month refresh.
-gm_decay_ledgers = {
-	gm_decay = { VAR = gm_teardown_ledger RATE = 0.96 }
-	gm_decay = { VAR = gm_vanity_ledger RATE = 0.92 }
-	gm_decay = { VAR = gm_ig_ledger_armed_forces RATE = 0.97 }
-	gm_decay = { VAR = gm_ig_ledger_devout RATE = 0.97 }
-	gm_decay = { VAR = gm_ig_ledger_industrialists RATE = 0.97 }
-	gm_decay = { VAR = gm_ig_ledger_intelligentsia RATE = 0.97 }
-	gm_decay = { VAR = gm_ig_ledger_landowners RATE = 0.97 }
-	gm_decay = { VAR = gm_ig_ledger_petty_bourgeoisie RATE = 0.97 }
-	gm_decay = { VAR = gm_ig_ledger_rural_folk RATE = 0.97 }
-	gm_decay = { VAR = gm_ig_ledger_trade_unions RATE = 0.97 }
 }
 
 # ---- The national refresh (§2.4) ---------------------------------------------
@@ -810,7 +774,75 @@ gm_country_refresh = {
 			}
 		}
 		else = {
-			gm_state_first_sight = yes
+			# State scope. A dedicated monument the pulse finds without records (a pick
+			# made in the building panel before sites, or a monument from a save older
+			# than this system) gets them from its current owner, once. The ceremony
+			# writes them itself, so this does nothing for a monument it dedicated; a
+			# finished building is created on its dedication and locked to it (sites spec
+			# 2026-10-18 §3.1), so a panel pick can no longer reach one.
+			if = {
+				limit = {
+					gm_state_is_dedicated = yes
+					NOT = { has_variable = gm_seen }
+					# A ceremony asking: the dedication is its to set, and a copy it
+					# will replace still reads as dedicated.
+					NOT = { has_variable = gm_ceremony_pending }
+				}
+				set_variable = gm_seen
+				# Who raised it, whatever it honours: trophies (gm_trophy_triggers.txt)
+				# let a country carry off only what it did not build.
+				gm_state_record_builder = yes
+				if = {
+					limit = { gm_state_is_bound = yes }
+					set_variable = { name = gm_raised_by value = owner }
+				}
+				# Gate the record, not gm_state_leader_fits: adding the gate there would
+				# wrongly contest a Leader monument when the same ruler moves from
+				# Autocracy to another law. With no honoree recorded, the monument
+				# reads "does not fit" and is contested on the same refresh (spec §1) —
+				# a panel-picked Leader under a parliamentary republic or a crowned
+				# monarchy never earns the commission's regime legitimacy, authority
+				# and IG approval it should not have.
+				if = {
+					limit = {
+						gm_state_kind_ruler = yes
+						owner = { gm_can_raise_leader_monument = yes }
+					}
+					gm_state_record_honoree = yes
+				}
+				if = {
+					limit = { gm_state_kind_faith = yes }
+					gm_state_record_faith = yes
+				}
+				if = {
+					limit = {
+						NOT = { has_variable = gm_skin }
+					}
+					# State scope, with the dedication already active. The most specific skin that
+					# fits, without asking: the state religion's for a Shrine, the first heritage in
+					# the revival partition's order for a heritage-skinned dedication, else
+					# generic. Used for old saves, panel picks and as the ceremony follow-up's
+					# default (monument_events.11). Skins read only the owner's own religion and
+					# primary cultures.
+					set_variable = { name = gm_skin value = flag:generic }
+					if = {
+						limit = { gm_state_kind_faith = yes }
+						gm_state_default_faith_skin = yes
+						# The mod's own religions have no faith skin: a heritage skin instead.
+						if = {
+							limit = {
+								has_variable = gm_skin
+								var:gm_skin = flag:generic
+							}
+							gm_state_default_heritage_skin = yes
+						}
+					}
+					else_if = {
+						limit = { gm_state_takes_heritage_skin = yes }
+						gm_state_default_heritage_skin = yes
+					}
+				}
+			}
 			# A dedication's unveiling, deferred to here (gm_state_offer_skins);
 			# then a monument older than names, or one nobody named, takes the
 			# default name (v2 §3.3).
@@ -819,7 +851,25 @@ gm_country_refresh = {
 				remove_variable = gm_unveil_pending
 				gm_state_unveil = yes
 			}
-			gm_state_name_if_unnamed = yes
+			# State scope. A monument dedicated before names existed, or named by nobody:
+			# the AI's default, so every dedicated monument has a name.
+			if = {
+				limit = {
+					gm_state_is_dedicated = yes
+					NOT = { has_variable = gm_namesake }
+					# Not a copy the ceremony is replacing, which may still read as
+					# dedicated in the refresh that switched it back.
+					NOT = { has_variable = gm_ceremony_pending }
+				}
+				if = {
+					limit = {
+						NOT = { has_variable = gm_form }
+						gm_state_is_landmark = no
+					}
+					gm_state_set_default_form = yes
+				}
+				gm_state_set_namesake = { NAMESAKE = city }
+			}
 			# Not while a gifted monument's method may still read as another's.
 			if = {
 				limit = {
@@ -853,18 +903,80 @@ gm_country_refresh = {
 			add_to_variable_list = { name = gm_states target = prev }
 		}
 	}
-	gm_set_opposition_ig = yes
+	# Country scope. The strongest IG outside the government, as a flag: the
+	# opponent of a monument to the Leader (§1).
+	set_variable = { name = gm_opposition_ig value = flag:none }
+	ordered_interest_group = {
+		limit = { is_in_government = no }
+		order_by = ig_clout
+		position = 0
+		check_range_bounds = no
+		gm_ig_to_flag_on_owner = { VAR = gm_opposition_ig }
+	}
 	gm_check_contests = yes
 	# An opportunity completed by this level, dedication or month: before the
 	# totals, so its rewards count in this refresh.
 	gm_com_check_progress = yes
 	# Where Raise It would build, for the panel (usability §1).
-	gm_com_update_build_where = yes
+	# Country scope, from gm_country_refresh: where Raise It would build
+	# (gm_com_build_where), for the panel's Where line and the button's tooltip.
+	# Written, never read back here (the refresh runs inside tooltips).
+	if = {
+		limit = { has_variable = gm_com_open }
+		gm_com_pick_build_state = yes
+		if = {
+			limit = { exists = scope:gm_com_build_state }
+			set_variable = { name = gm_com_build_where value = scope:gm_com_build_state }
+		}
+		else = {
+			gm_remove_state_var = { VAR = gm_com_build_where }
+		}
+	}
+	else = {
+		gm_remove_state_var = { VAR = gm_com_build_where }
+	}
 	# The national modifiers follow these totals on their own: the journal
 	# entry declares each from its variable (je_grand_monuments.txt, #1404).
 	gm_compute_totals = yes
 	# What each contested monument's three choices would do now (GM-4).
-	gm_preview_choices = yes
+	# The three choices' tooltips print figures, not only prose: the legitimacy
+	# Pull Down brings this month and the approval each choice moves, worked out
+	# from the ledgers and the interest groups' nets the refresh has just
+	# computed, on the same curves (gm_state_record_teardown, gm_compute_ig).
+	# Pull Down puts the monument's grandeur on the teardown ledger and the
+	# objecting group's ledger, takes it off its old supporters' and lifts the
+	# standing resentment (so the objecting group's net rises by twice its
+	# grandeur); Rededicate takes half of it off the old supporters'; Keep as
+	# Heritage moves the resentment into a fading record, which changes nothing
+	# this month, and its grandeur counts again for prestige and cultural pull.
+	# Each figure is the first month's: the ledgers fade after.
+	#
+	# Stored on the contested monument (gm_prev_*), read through the guarded
+	# gm_state_disp_prev_* / gm_mon_disp_prev_* values. Under a marker, as
+	# gm_state_rededicate is: the refresh runs inside tooltips, which walk it
+	# writing nothing, and a read of a variable set earlier in the same walk
+	# logs an error a frame. Country scope, from gm_country_refresh.
+	set_variable = gm_preview_click
+	if = {
+		limit = { has_variable = gm_preview_click }
+		remove_variable = gm_preview_click
+		save_scope_as = gm_prev_country
+		every_scope_state = {
+			limit = {
+				has_building = building_grand_monument
+				gm_state_is_contested = yes
+			}
+			gm_state_preview_choices = yes
+		}
+		if = {
+			limit = { has_variable_list = gm_monuments_held }
+			every_in_list = {
+				variable = gm_monuments_held
+				limit = { gm_mon_is_contested = yes }
+				gm_mon_preview_choices = yes
+			}
+		}
+	}
 	gm_notify_new_contests = yes
 	# The overview's figures, last: they count what the refresh has just
 	# decided (#2016).
@@ -878,10 +990,34 @@ gm_country_monthly = {
 	# live ones (TE_SELF_CHECK gm_overview_stored).
 	gm_ov_self_check = yes
 	gm_init_ledgers = yes
-	gm_decay_ledgers = yes
+	# Once a month (gm_country_monthly), never on a mid-month refresh.
+	gm_decay = { VAR = gm_teardown_ledger RATE = 0.96 }
+	gm_decay = { VAR = gm_vanity_ledger RATE = 0.92 }
+	gm_decay = { VAR = gm_ig_ledger_armed_forces RATE = 0.97 }
+	gm_decay = { VAR = gm_ig_ledger_devout RATE = 0.97 }
+	gm_decay = { VAR = gm_ig_ledger_industrialists RATE = 0.97 }
+	gm_decay = { VAR = gm_ig_ledger_intelligentsia RATE = 0.97 }
+	gm_decay = { VAR = gm_ig_ledger_landowners RATE = 0.97 }
+	gm_decay = { VAR = gm_ig_ledger_petty_bourgeoisie RATE = 0.97 }
+	gm_decay = { VAR = gm_ig_ledger_rural_folk RATE = 0.97 }
+	gm_decay = { VAR = gm_ig_ledger_trade_unions RATE = 0.97 }
 	# A month off every opportunity boon (gm_commission_effects.txt), and the
 	# Homecoming (gm_trophy_effects.txt).
-	gm_tick_boons = yes
+	# Country scope, from gm_country_monthly: a month off every boon running.
+	gm_tick_boon = { SRC = reign }
+	gm_tick_boon = { SRC = regime }
+	gm_tick_boon = { SRC = great_power }
+	gm_tick_boon = { SRC = victory }
+	gm_tick_boon = { SRC = defeat }
+	gm_tick_boon = { SRC = centenary }
+	gm_tick_boon = { SRC = ruler_death }
+	gm_tick_boon = { SRC = space }
+	gm_tick_boon = { SRC = faith }
+	gm_tick_boon = { SRC = tech_artistic }
+	gm_tick_boon = { SRC = tech_scientific }
+	gm_tick_boon = { SRC = tech_industrial }
+	gm_tick_boon = { SRC = tech_athletic }
+	gm_tick_boon = { SRC = tech_naturalist }
 	# The Homecoming's month (spec §3); the journal entry declares
 	# gm_boon_homecoming while it runs (je_grand_monuments.txt).
 	gm_tick_boon = { SRC = homecoming }
@@ -905,7 +1041,19 @@ gm_country_monthly = {
 	}
 	gm_ai_decide_contests = yes
 	gm_policy_ai_choose = yes
-	gm_name_sweep = yes
+	# Country scope, monthly (gm_country_monthly, which runs while a naming is
+	# active even with no monument left): a naming whose year has run out was
+	# abandoned (the popup closed and the row left). A year, not a month: game
+	# time runs while the box is open, and at top speed a month is seconds. Closing the company
+	# popup itself can't cancel it: that is vanilla's companies_panel.gui, which
+	# the mod does not override.
+	if = {
+		limit = {
+			has_variable = gm_naming_active
+			NOT = { has_variable = gm_naming_open }
+		}
+		gm_name_carrier_close = yes
+	}
 	if = {
 		limit = {
 			NOT = { any_scope_state = { has_building = building_grand_monument } }
@@ -915,7 +1063,19 @@ gm_country_monthly = {
 			NOT = { has_variable = gm_naming_active }
 		}
 		# Ledgers must not freeze un-snapped once the pulse stops running.
-		gm_zero_ledgers = yes
+		# Country scope. Zero every ledger (never remove: they back multipliers).
+		# Called when the pulse is about to stop (gm_country_monthly), so a ledger
+		# does not freeze un-snapped once the country stops being refreshed.
+		set_variable = { name = gm_teardown_ledger value = 0 }
+		set_variable = { name = gm_vanity_ledger value = 0 }
+		set_variable = { name = gm_ig_ledger_armed_forces value = 0 }
+		set_variable = { name = gm_ig_ledger_devout value = 0 }
+		set_variable = { name = gm_ig_ledger_industrialists value = 0 }
+		set_variable = { name = gm_ig_ledger_intelligentsia value = 0 }
+		set_variable = { name = gm_ig_ledger_landowners value = 0 }
+		set_variable = { name = gm_ig_ledger_petty_bourgeoisie value = 0 }
+		set_variable = { name = gm_ig_ledger_rural_folk value = 0 }
+		set_variable = { name = gm_ig_ledger_trade_unions value = 0 }
 		if = {
 			limit = { has_variable = gm_active }
 			remove_variable = gm_active
@@ -953,57 +1113,6 @@ gm_ov_store = {
 	set_variable = { name = gm_ov_count_undedicated value = gm_live_count_undedicated }
 	set_variable = { name = gm_ov_count_listed_rest value = gm_live_count_listed_rest }
 	set_variable = { name = gm_ov_listed_grandeur value = gm_live_listed_grandeur }
-}
-
-# Country scope. The rows' list (gm_states) as gm_country_refresh's two state
-# loops write it, the monuments' states then the construction sites', for a
-# country whose list is gone without a refresh: a civil war's winner inherits
-# no lists. Display only, as the list is.
-gm_ov_list_states = {
-	clear_variable_list = gm_states
-	every_scope_state = {
-		limit = { has_building = building_grand_monument }
-		owner = {
-			add_to_variable_list = { name = gm_states target = prev }
-		}
-	}
-	every_scope_state = {
-		limit = {
-			has_building = building_grand_monument_site
-			NOT = { has_building = building_grand_monument }
-		}
-		owner = {
-			add_to_variable_list = { name = gm_states target = prev }
-		}
-	}
-}
-
-# Country scope, from monument_events.36 a day after a construction site's
-# dedication (gm_state_finish_site): the stored figures again. The ceremony's
-# own refresh stores in the effect that made the finished building
-# (create_building), and whether script reads that building back within the
-# same effect is unread (scripting_best_practices.md, "Building Lifecycle
-# Effect Gotchas"); if it does not, Upheld stood one short until now. For TE_SELF_CHECK
-# gm_overview_stored, a player's first one records which it was before it
-# stores: gm_ov_ded_read_back 1 when the figures already matched (the
-# ceremony's store had read the new monument), 0 when this store had to put
-# them right.
-gm_ov_store_after_dedication = {
-	if = {
-		limit = {
-			is_ai = no
-			NOT = { has_variable = gm_ov_ded_read_back }
-			has_variable = gm_ov_count_listed_rest
-		}
-		if = {
-			limit = { gm_ov_counts_match = yes }
-			set_variable = { name = gm_ov_ded_read_back value = 1 }
-		}
-		else = {
-			set_variable = { name = gm_ov_ded_read_back value = 0 }
-		}
-	}
-	gm_ov_store = yes
 }
 
 # Country scope, the first thing gm_country_monthly does: TE_SELF_CHECK
@@ -1066,19 +1175,6 @@ gm_ov_self_check = {
 		set_variable = { name = gm_ov_snap_count_heritage value = gm_disp_count_heritage }
 		set_variable = { name = gm_ov_snap_count_undedicated value = gm_disp_count_undedicated }
 		set_variable = { name = gm_ov_snap_count_listed_rest value = gm_disp_count_listed_rest }
-	}
-}
-
-# Country scope. The strongest IG outside the government, as a flag: the
-# opponent of a monument to the Leader (§1).
-gm_set_opposition_ig = {
-	set_variable = { name = gm_opposition_ig value = flag:none }
-	ordered_interest_group = {
-		limit = { is_in_government = no }
-		order_by = ig_clout
-		position = 0
-		check_range_bounds = no
-		gm_ig_to_flag_on_owner = { VAR = gm_opposition_ig }
 	}
 }
 
@@ -1383,7 +1479,45 @@ gm_check_contests = {
 			limit = { has_variable_list = gm_monuments_held }
 			every_in_list = {
 				variable = gm_monuments_held
-				gm_mon_check_contest = yes
+				# From gm_check_contests (the owner's refresh), each secondary it holds. Seen
+				# first, then the state's three branches: a shrine its owner did not raise is
+				# heritage, a contest whose message stands again is lifted, a message that
+				# falls is contested.
+				gm_mon_first_sight = yes
+				if = {
+					limit = {
+						has_tag = gm_monument
+						has_variable = gm_tr_seen
+						gm_mon_is_bound = yes
+					}
+					if = {
+						limit = {
+							gm_mon_kind_faith = yes
+							gm_mon_raised_by_owner = no
+							gm_mon_is_heritage = no
+						}
+						gm_mon_lift_contest = yes
+						set_variable = gm_tr_heritage
+					}
+					else_if = {
+						limit = {
+							OR = {
+								gm_mon_is_contested = yes
+								gm_mon_is_heritage = yes
+							}
+							gm_mon_message_fits = yes
+						}
+						gm_mon_lift_contest = yes
+					}
+					else_if = {
+						limit = {
+							gm_mon_is_contested = no
+							gm_mon_is_heritage = no
+							gm_mon_message_fits = no
+						}
+						gm_mon_contest = yes
+					}
+				}
 			}
 		}
 	}
@@ -1482,7 +1616,27 @@ gm_state_changed_hands = {
 	gm_remove_state_var = { VAR = gm_unearthed_for_com }
 	gm_remove_state_var = { VAR = gm_being_named }
 	# The country it came from, for a trophy taken from it (gm_trophy_effects.txt).
-	gm_state_tr_changed_hands = yes
+	# State scope, from gm_state_changed_hands: the country it came from, while
+	# the new owner differs from it (gm_state_tr_consequences_own angers it).
+	gm_remove_state_var = { VAR = gm_tr_offered_to }
+	owner = { save_scope_as = gm_tr_new_owner }
+	if = {
+		limit = {
+			has_variable = gm_holder
+			var:gm_holder ?= {
+				NOT = { this = scope:gm_tr_new_owner }
+			}
+		}
+		set_variable = { name = gm_taken_from value = var:gm_holder }
+	}
+	if = {
+		limit = {
+			has_variable = gm_taken_from
+			var:gm_taken_from ?= { this = scope:gm_tr_new_owner }
+		}
+		remove_variable = gm_taken_from
+	}
+	set_variable = { name = gm_holder value = owner }
 	# The monuments beside it change owner too: the owners' Our Monuments lists
 	# (gm_monuments_held) now, not at the next monthly pass, so the panels agree
 	# with the standing grandeur, which reads the state's own list at once.
@@ -1490,7 +1644,33 @@ gm_state_changed_hands = {
 		limit = { gm_state_has_secondary = yes }
 		every_in_list = {
 			variable = gm_monuments_here
-			gm_mon_changed_hands = yes
+			# From gm_state_changed_hands, each secondary in the state: a bound one the new
+			# owner did not raise honours a foreign order (contested), a shrine becomes
+			# heritage. Not for a civil war's transfers.
+			# A find's mark was for the old owner's opportunity (gm_arch_place).
+			gm_remove_state_var = { VAR = gm_tr_unearthed_for_com }
+			if = {
+				limit = {
+					has_variable = gm_tr_seen
+					gm_mon_is_bound = yes
+					var:gm_tr_origin ?= {
+						owner = {
+							NOT = { has_variable = te_cw_role }
+							is_revolutionary = no
+						}
+					}
+					gm_mon_raised_by_owner = no
+				}
+				if = {
+					limit = { gm_mon_kind_faith = yes }
+					gm_mon_lift_contest = yes
+					set_variable = gm_tr_heritage
+				}
+				else = {
+					gm_remove_state_var = { VAR = gm_tr_heritage }
+					gm_mon_contest = yes
+				}
+			}
 		}
 		gm_monument_pass = yes
 	}
@@ -1610,7 +1790,26 @@ gm_repair_after_civil_war = {
 		# own stored figures over the loser's (variables merge, the winner's
 		# taking precedence), so both are written for the states it holds
 		# now, after the pass has rebuilt gm_monuments_held.
-		gm_ov_list_states = yes
+		# Country scope. The rows' list (gm_states) as gm_country_refresh's two state
+		# loops write it, the monuments' states then the construction sites', for a
+		# country whose list is gone without a refresh: a civil war's winner inherits
+		# no lists. Display only, as the list is.
+		clear_variable_list = gm_states
+		every_scope_state = {
+			limit = { has_building = building_grand_monument }
+			owner = {
+				add_to_variable_list = { name = gm_states target = prev }
+			}
+		}
+		every_scope_state = {
+			limit = {
+				has_building = building_grand_monument_site
+				NOT = { has_building = building_grand_monument }
+			}
+			owner = {
+				add_to_variable_list = { name = gm_states target = prev }
+			}
+		}
 		gm_ov_store = yes
 	}
 }
@@ -1865,46 +2064,6 @@ gm_state_choose_preserve = {
 }
 
 # ---- What each choice would do now (GM-4) ---------------------------------------
-# The three choices' tooltips print figures, not only prose: the legitimacy
-# Pull Down brings this month and the approval each choice moves, worked out
-# from the ledgers and the interest groups' nets the refresh has just
-# computed, on the same curves (gm_state_record_teardown, gm_compute_ig).
-# Pull Down puts the monument's grandeur on the teardown ledger and the
-# objecting group's ledger, takes it off its old supporters' and lifts the
-# standing resentment (so the objecting group's net rises by twice its
-# grandeur); Rededicate takes half of it off the old supporters'; Keep as
-# Heritage moves the resentment into a fading record, which changes nothing
-# this month, and its grandeur counts again for prestige and cultural pull.
-# Each figure is the first month's: the ledgers fade after.
-#
-# Stored on the contested monument (gm_prev_*), read through the guarded
-# gm_state_disp_prev_* / gm_mon_disp_prev_* values. Under a marker, as
-# gm_state_rededicate is: the refresh runs inside tooltips, which walk it
-# writing nothing, and a read of a variable set earlier in the same walk
-# logs an error a frame. Country scope, from gm_country_refresh.
-gm_preview_choices = {
-	set_variable = gm_preview_click
-	if = {
-		limit = { has_variable = gm_preview_click }
-		remove_variable = gm_preview_click
-		save_scope_as = gm_prev_country
-		every_scope_state = {
-			limit = {
-				has_building = building_grand_monument
-				gm_state_is_contested = yes
-			}
-			gm_state_preview_choices = yes
-		}
-		if = {
-			limit = { has_variable_list = gm_monuments_held }
-			every_in_list = {
-				variable = gm_monuments_held
-				limit = { gm_mon_is_contested = yes }
-				gm_mon_preview_choices = yes
-			}
-		}
-	}
-}
 
 # State scope, a contested primary; scope:gm_prev_country its owner. The
 # *_on_country helpers read the country's ledgers and nets, so they run in
@@ -2119,26 +2278,6 @@ gm_state_offer_missed_ceremony = {
 # tick (a hook firing on the first) left a monument's dedication listed twice
 # in the save (te_debug_monuments probe, 2026-10-08).
 
-# State scope. Back to Undedicated, from a dedication: the ceremony's "leave it
-# undedicated" for a copy.
-gm_state_undedicate = {
-	if = {
-		limit = {
-			NOT = { gm_state_has_pm = { PM = pm_monument_undedicated } }
-		}
-		activate_production_method = {
-			building_type = building_grand_monument
-			production_method = pm_monument_undedicated
-		}
-	}
-	# The answer stands (gm_state_dedicate's note).
-	gm_remove_state_var = { VAR = gm_restore_pm }
-	# Draped at once: gm_state_update_picture would read back the PM just activated.
-	# A landmark keeps its own picture (phase 4 §5.1).
-	set_variable = { name = gm_picture_code value = 1 }
-	gm_state_picture_landmarks = yes
-}
-
 # ---- The AI and the notice (§4.5, §4.6) ----------------------------------------
 # Country scope, AI only: a monument contested two months or more is decided,
 # by weight. Tear Down is likelier for a small monument or under a
@@ -2321,9 +2460,9 @@ gm_state_dedicate = {
 			NOT = { has_variable = gm_site_created }
 			NOT = { gm_state_has_pm = { PM = pm_monument_$KEY$ } }
 		}
-		activate_production_method = {
-			building_type = building_grand_monument
-			production_method = pm_monument_$KEY$
+		te_activate_production_method = {
+			BUILDING = building_grand_monument
+			PM = pm_monument_$KEY$
 		}
 	}
 	gm_remove_state_var = { VAR = gm_ceremony_pending }
@@ -2363,30 +2502,28 @@ gm_state_ceremony_not_yet = {
 	gm_remove_state_var = { VAR = gm_ceremony_pending }
 	if = {
 		limit = { NOT = { has_variable = gm_ceremony_mode } }
-		gm_state_undedicate = yes
+		# State scope. Back to Undedicated, from a dedication: the ceremony's "leave it
+		# undedicated" for a copy.
+		if = {
+			limit = {
+				NOT = { gm_state_has_pm = { PM = pm_monument_undedicated } }
+			}
+			te_activate_production_method = {
+				BUILDING = building_grand_monument
+				PM = pm_monument_undedicated
+			}
+		}
+		# The answer stands (gm_state_dedicate's note).
+		gm_remove_state_var = { VAR = gm_restore_pm }
+		# Draped at once: gm_state_update_picture would read back the PM just activated.
+		# A landmark keeps its own picture (phase 4 §5.1).
+		set_variable = { name = gm_picture_code value = 1 }
+		gm_state_picture_landmarks = yes
 	}
 	gm_remove_state_var = { VAR = gm_ceremony_mode }
 }
 
 # ---- A lost building (sites spec 2026-10-18 §3.7) ----------------------------------
-# State scope, from gm_state_monthly while the building stands: the primary's
-# dedication as a flag (gm_dedication), so a building that goes while its
-# records stand comes back on it. Not while a method is being put back.
-gm_state_record_dedication = {
-	gm_state_record_dedication_one = { KEY = crown }
-	gm_state_record_dedication_one = { KEY = republic }
-	gm_state_record_dedication_one = { KEY = revolution }
-	gm_state_record_dedication_one = { KEY = leader }
-	gm_state_record_dedication_one = { KEY = religious }
-	gm_state_record_dedication_one = { KEY = civic }
-	gm_state_record_dedication_one = { KEY = war_memorial }
-	gm_state_record_dedication_one = { KEY = artistic }
-	gm_state_record_dedication_one = { KEY = naturalist }
-	gm_state_record_dedication_one = { KEY = scientific }
-	gm_state_record_dedication_one = { KEY = industrial }
-	gm_state_record_dedication_one = { KEY = athletic }
-	gm_state_record_dedication_one = { KEY = historic }
-}
 
 gm_state_record_dedication_one = {
 	if = {
@@ -2396,19 +2533,6 @@ gm_state_record_dedication_one = {
 		}
 		set_variable = { name = gm_dedication value = flag:$KEY$ }
 	}
-}
-
-# State scope, from monument_events.29 (gm_state_lost_building). The building
-# back at level 1, on its owner's copy until gm_state_restore_dedication puts
-# the recorded dedication back; the records never moved.
-gm_state_put_back_building = {
-	set_variable = gm_migrated
-	set_variable = { name = gm_rebuilding days = 1 }
-	create_building = {
-		building = building_grand_monument
-		level = 1
-	}
-	set_variable = { name = gm_restore_pm value = var:gm_dedication }
 }
 
 # ---- A construction site's dedication (sites spec 2026-10-18 §3.1) ----------------
@@ -2445,6 +2569,7 @@ gm_state_finish_site = {
 		if = {
 			limit = { NOT = { has_building = building_grand_monument } }
 			remove_building = building_grand_monument_site
+			te_mark_script_pm_switch = yes
 			create_building = {
 				building = building_grand_monument
 				level = 1

@@ -136,110 +136,7 @@
 
 # ---- The Assembly's business ---------------------------------------------------------
 
-# The World Development Fund carried: the Fund stands from now, in the form
-# the charter's level gives it, and its first grants are paid from the next
-# monthly update. Recommendatory, so there is no vetoed form.
-# Scope: un_vote.2's ROOT (the proposer); expects scope:un_resolution
-un_development_fund_on_carried = {
-	custom_tooltip = un_vote_development_fund_passed_tt
-	un_ledger_entry = { PILLAR = credibility POINTS = 1 REASON = 1 }
-	hidden_effect = {
-		if = {
-			limit = { NOT = { has_global_variable = un_inst_development_fund } }
-			set_global_variable = un_inst_development_fund
-		}
-	}
-}
-
-# The World Food Reserve carried: the Reserve stands from now. Members may
-# pledge grain from the journal entry, every new aid mission draws on the
-# pledges, and the delivery pillar takes the hunger term from the next monthly
-# update.
-# Scope: un_vote.2's ROOT (the proposer); expects scope:un_resolution
-un_food_reserve_on_carried = {
-	custom_tooltip = un_vote_food_reserve_passed_tt
-	un_ledger_entry = { PILLAR = credibility POINTS = 1 REASON = 1 }
-	hidden_effect = {
-		if = {
-			limit = { NOT = { has_global_variable = un_inst_food_reserve } }
-			set_global_variable = un_inst_food_reserve
-		}
-	}
-}
-
-# What the chamber's row previews while the Fund can be tabled: its form under
-# the charter as it stands (the budget share and the contributions, or the
-# contributions only under the founding charter, which can start only once it
-# stands) and the budget share today, how many members it would pay and below
-# what line, and what it would mean for us.
-# Root-level lines only (the row's lines print in order).
-# Scope: country
-un_development_fund_chamber_preview = {
-	# The line is the level's share of the average, or, when that is below
-	# every member in good standing, the poorest one's GDP per head
-	# (un_dev_fund_line_floored): the _floored lines say which.
-	if = {
-		limit = {
-			un_charter_has_reform = { LEVEL = 1 }
-			un_dev_fund_line_floored = yes
-		}
-		custom_tooltip_no_bullet = je_un_chamber_preview_development_fund_floored
-	}
-	else_if = {
-		limit = { un_charter_has_reform = { LEVEL = 1 } }
-		custom_tooltip_no_bullet = je_un_chamber_preview_development_fund
-	}
-	else_if = {
-		limit = { un_dev_fund_line_floored = yes }
-		custom_tooltip_no_bullet = je_un_chamber_preview_development_fund_voluntary_floored
-	}
-	else = {
-		custom_tooltip_no_bullet = je_un_chamber_preview_development_fund_voluntary
-	}
-	# Under the founding charter the Fund would pay out only the contributions,
-	# and none can run before it stands (un_fund_development_button), so there
-	# is no sum to preview: the line says we would share in them.
-	if = {
-		limit = {
-			un_dev_fund_eligible = yes
-			un_charter_has_reform = { LEVEL = 1 }
-		}
-		custom_tooltip_no_bullet = je_un_chamber_preview_development_fund_ours
-	}
-	else_if = {
-		limit = { un_dev_fund_eligible = yes }
-		custom_tooltip_no_bullet = je_un_chamber_preview_development_fund_ours_voluntary
-	}
-	else_if = {
-		limit = {
-			un_dev_fund_below_line = yes
-			un_dues_is_withholding = yes
-		}
-		custom_tooltip_no_bullet = je_un_chamber_preview_development_fund_withholding
-	}
-	else_if = {
-		limit = { has_variable = un_dev_fund_gdp_ph }
-		custom_tooltip_no_bullet = je_un_chamber_preview_development_fund_not_ours
-	}
-}
-
-# What the chamber's row previews while the Reserve can be tabled: the grain
-# the members hold, and what hunger among them would do to the delivery pillar.
-# Scope: country
-un_food_reserve_chamber_preview = {
-	custom_tooltip_no_bullet = je_un_chamber_preview_food_reserve
-	custom_tooltip_no_bullet = je_un_chamber_preview_food_reserve_hunger
-}
-
 # ---- The month ---------------------------------------------------------------------
-
-# Once a month, from un_charter_monthly_update (un_global_authority_on_action,
-# the UN founded), after the authority update has snapshotted the budget.
-# Scope: none
-un_economy_monthly_update = {
-	un_dev_fund_monthly_update = yes
-	un_food_reserve_monthly_update = yes
-}
 
 # The Fund's line, recipients and contributions, snapshotted every month
 # whether or not the Fund stands (the chamber's row and the lean read them), at
@@ -247,7 +144,27 @@ un_economy_monthly_update = {
 # Scope: none
 un_dev_fund_monthly_update = {
 	# 0. A Development Programs contribution running with no Fund lapses.
-	un_dev_fund_lapse_contributions = yes
+	# Fund Development Programs opens only while the Fund stands (owner,
+	# 2026-10-03; un_fund_development_button's possible): before the Assembly
+	# founds it, the programme's money would reach nobody. A contribution that
+	# runs with no Fund (one from a save before the gate) ends here, exactly as
+	# Stop Contributing ends it: both mirrors go (the entry declares the
+	# modifiers from them), and the contributor is told why.
+	# Scope: none
+	if = {
+		limit = { NOT = { has_global_variable = un_inst_development_fund } }
+		every_country = {
+			limit = {
+				OR = {
+					has_variable = un_development_contributor_modifier_on
+					has_variable = un_development_contributor_cost_on
+				}
+			}
+			un_mirror_clear = { MIRROR = un_development_contributor_modifier_on }
+			un_mirror_clear = { MIRROR = un_development_contributor_cost_on }
+			post_notification = un_dev_fund_contribution_lapsed_notice
+		}
+	}
 	# 1. Every represented member's GDP per head; a stale figure is dropped.
 	every_country = {
 		if = {
@@ -329,30 +246,6 @@ un_dev_fund_monthly_update = {
 	}
 }
 
-# Fund Development Programs opens only while the Fund stands (owner,
-# 2026-10-03; un_fund_development_button's possible): before the Assembly
-# founds it, the programme's money would reach nobody. A contribution that
-# runs with no Fund (one from a save before the gate) ends here, exactly as
-# Stop Contributing ends it: both mirrors go (the entry declares the
-# modifiers from them), and the contributor is told why.
-# Scope: none
-un_dev_fund_lapse_contributions = {
-	if = {
-		limit = { NOT = { has_global_variable = un_inst_development_fund } }
-		every_country = {
-			limit = {
-				OR = {
-					has_variable = un_development_contributor_modifier_on
-					has_variable = un_development_contributor_cost_on
-				}
-			}
-			un_mirror_clear = { MIRROR = un_development_contributor_modifier_on }
-			un_mirror_clear = { MIRROR = un_development_contributor_cost_on }
-			post_notification = un_dev_fund_contribution_lapsed_notice
-		}
-	}
-}
-
 # ---- The voluntary part: sizes and the recipients' memory ---------------------------
 
 # Raise or Reduce a contribution a size (un_raise_development_button,
@@ -413,108 +306,6 @@ un_dev_fund_resize = {
 	}
 }
 
-# A contribution's month, from je_united_nations' member block (ROOT = the
-# member): a contribution from before the sizes becomes Substantial, the size
-# it paid for, and one from the four sizes keeps its money and factor under
-# the size number it now has (un_dev_fund_size_stored); the benefit factor and
-# the expense follow the size and today's GDP, and the entry's declarations
-# of the benefits and the cost read them.
-# Scope: country (= ROOT)
-un_dev_fund_contribution_monthly = {
-	if = {
-		limit = { has_variable = un_development_contributor_modifier_on }
-		if = {
-			limit = { NOT = { has_variable = un_dev_fund_five_sizes } }
-			set_variable = { name = un_dev_fund_size value = un_dev_fund_size_stored }
-			set_variable = un_dev_fund_five_sizes
-		}
-		set_variable = { name = un_dev_fund_benefit value = un_dev_fund_benefit_value }
-		set_variable = { name = un_development_expense_cached value = un_dev_fund_expense_value }
-	}
-}
-
-# What the Fund's recipients remember of our money, once a month, from
-# je_united_nations' pulse (ROOT = the country): var:un_dev_fund_patron moves
-# a twelfth of the way toward our benefit factor while our money reaches the
-# Fund, toward 0 when it does not; the entry declares
-# un_development_patron_modifier at it (a revolution's winner inherits the
-# variable). Runs for a member and a non-member alike, so the memory fades
-# after a contribution, or a membership, ends.
-# Scope: country (= ROOT)
-un_dev_fund_patron_pulse = {
-	if = {
-		limit = {
-			OR = {
-				un_dev_fund_contributor = yes
-				AND = {
-					has_variable = un_dev_fund_patron
-					var:un_dev_fund_patron > 0
-				}
-			}
-		}
-		set_variable = { name = un_dev_fund_patron value = un_dev_fund_patron_next_value }
-		if = {
-			limit = {
-				NOT = { un_dev_fund_contributor = yes }
-				var:un_dev_fund_patron < un_dev_fund_patron_floor
-			}
-			set_variable = { name = un_dev_fund_patron value = 0 }
-		}
-	}
-}
-
-# The Reserve's month: pledges that no longer qualify lapse, and the chamber's
-# figures for the pledgers and for everyone holding grain.
-# Scope: none
-un_food_reserve_monthly_update = {
-	every_country = {
-		limit = {
-			has_variable = un_fr_pledged
-			NOT = { un_food_reserve_can_pledge = yes }
-		}
-		remove_variable = un_fr_pledged
-	}
-	set_global_variable = { name = un_fr_pledgers value = 0 }
-	set_global_variable = { name = un_fr_pledged_grain value = 0 }
-	set_global_variable = { name = un_fr_holders value = 0 }
-	set_global_variable = { name = un_fr_holders_grain value = 0 }
-	every_country = {
-		limit = {
-			un_member_represented = yes
-			un_food_reserve_can_store_grain = yes
-			un_food_reserve_holds_grain = yes
-		}
-		change_global_variable = { name = un_fr_holders add = 1 }
-		change_global_variable = { name = un_fr_holders_grain add = var:st_res_grain_stored }
-		if = {
-			limit = { has_variable = un_fr_pledged }
-			change_global_variable = { name = un_fr_pledgers add = 1 }
-			change_global_variable = { name = un_fr_pledged_grain add = var:st_res_grain_stored }
-		}
-	}
-}
-
-# The hunger term of the delivery pillar (owner, 2026-10-02): the share of the
-# members' people living in famine-struck states, and what it does to the
-# pillar while the Reserve stands. Called from un_authority_monthly_update
-# step 3, before the pillars are snapshotted, so the delivery pillar reads this
-# month's figure. The share is taken whether or not the Reserve stands: the
-# chamber's row previews it.
-# Scope: none
-un_food_reserve_hunger_snapshot = {
-	set_global_variable = { name = un_fr_members_pop value = un_member_pop_value }
-	set_global_variable = { name = un_fr_famine_pop value = un_fr_members_famine_pop_value }
-	set_global_variable = { name = un_fr_famine_share value = un_fr_famine_share_value }
-	set_global_variable = { name = un_fr_hunger_term_potential value = un_fr_hunger_term_potential_value }
-	if = {
-		limit = { has_global_variable = un_inst_food_reserve }
-		set_global_variable = { name = un_fr_hunger_term value = global_var:un_fr_hunger_term_potential }
-	}
-	else = {
-		set_global_variable = { name = un_fr_hunger_term value = 0 }
-	}
-}
-
 # ---- The World Food Reserve answers an aid mission ------------------------------------
 
 # A new UN aid mission has opened (un_mission_open, un_mission_effects.txt).
@@ -547,7 +338,28 @@ un_food_reserve_on_aid_mission_opened = {
 						un_food_reserve_can_be_drawn = yes
 						NOT = { scope:un_msn_host ?= this }
 					}
-					un_food_reserve_draw_from = yes
+					# One pledger's part in a draw: the grain leaves its Strategic Reserve, the
+					# Reserve's own clamp and hub refresh follow from its own hidden event, it is
+					# told, and its standing rises.
+					# Scope: the pledger; expects global_var:un_fr_draw_scale and
+					# global_var:un_fr_draw_total, and scope:un_msn_state for the notice
+					set_variable = { name = un_fr_last_draw value = un_fr_draw_value }
+					change_variable = { name = st_res_grain_stored subtract = var:un_fr_last_draw }
+					# A draw is at most a quarter of the stockpile, so this never bites; it
+					# is the floor the Strategic Reserve's bookkeeping assumes.
+					if = {
+						limit = { var:st_res_grain_stored < 0 }
+						set_variable = { name = st_res_grain_stored value = 0 }
+					}
+					if = {
+						limit = { NOT = { has_variable = un_fr_drawn_total } }
+						set_variable = { name = un_fr_drawn_total value = 0 }
+					}
+					change_variable = { name = un_fr_drawn_total add = var:un_fr_last_draw }
+					change_global_variable = { name = un_fr_draw_total add = var:un_fr_last_draw }
+					un_standing_gain = { AMOUNT = un_fr_pledger_standing_gain REASON = 42 }
+					post_notification = un_food_reserve_drawn_notice
+					trigger_event = { id = un_economy.2 }
 				}
 				# The relief, for a year from the state's next monthly pulse:
 				# its strength is what came against what the mission needs.
@@ -564,69 +376,6 @@ un_food_reserve_on_aid_mission_opened = {
 				scope:un_msn_host ?= { post_notification = un_food_reserve_empty_notice }
 			}
 			remove_global_variable = un_fr_draw_potential
-		}
-	}
-}
-
-# One pledger's part in a draw: the grain leaves its Strategic Reserve, the
-# Reserve's own clamp and hub refresh follow from its own hidden event, it is
-# told, and its standing rises.
-# Scope: the pledger; expects global_var:un_fr_draw_scale and
-# global_var:un_fr_draw_total, and scope:un_msn_state for the notice
-un_food_reserve_draw_from = {
-	set_variable = { name = un_fr_last_draw value = un_fr_draw_value }
-	change_variable = { name = st_res_grain_stored subtract = var:un_fr_last_draw }
-	# A draw is at most a quarter of the stockpile, so this never bites; it
-	# is the floor the Strategic Reserve's bookkeeping assumes.
-	if = {
-		limit = { var:st_res_grain_stored < 0 }
-		set_variable = { name = st_res_grain_stored value = 0 }
-	}
-	if = {
-		limit = { NOT = { has_variable = un_fr_drawn_total } }
-		set_variable = { name = un_fr_drawn_total value = 0 }
-	}
-	change_variable = { name = un_fr_drawn_total add = var:un_fr_last_draw }
-	change_global_variable = { name = un_fr_draw_total add = var:un_fr_last_draw }
-	un_standing_gain = { AMOUNT = un_fr_pledger_standing_gain REASON = 42 }
-	post_notification = un_food_reserve_drawn_notice
-	trigger_event = { id = un_economy.2 }
-}
-
-# One state's relief, from its own monthly pulse (un_economy_on_actions.txt):
-# the single refresh site for un_food_reserve_relief_state_modifier. Applied
-# while pulses of relief are left, then removed with its variables.
-# Scope: state (and ROOT)
-un_food_reserve_state_refresh = {
-	if = {
-		limit = {
-			has_variable = un_fr_relief_power
-			has_variable = un_fr_relief_months
-			var:un_fr_relief_months > 0
-		}
-		if = {
-			limit = { has_modifier = un_food_reserve_relief_state_modifier }
-			remove_modifier = un_food_reserve_relief_state_modifier
-		}
-		add_modifier = {
-			name = un_food_reserve_relief_state_modifier
-			multiplier = var:un_fr_relief_power
-		}
-		change_variable = { name = un_fr_relief_months subtract = 1 }
-	}
-	else = {
-		# The modifier goes before the variable its multiplier reads.
-		if = {
-			limit = { has_modifier = un_food_reserve_relief_state_modifier }
-			remove_modifier = un_food_reserve_relief_state_modifier
-		}
-		if = {
-			limit = { has_variable = un_fr_relief_power }
-			remove_variable = un_fr_relief_power
-		}
-		if = {
-			limit = { has_variable = un_fr_relief_months }
-			remove_variable = un_fr_relief_months
 		}
 	}
 }
@@ -650,141 +399,6 @@ un_food_reserve_withdraw_pledge = {
 }
 
 # ---- The chamber ----------------------------------------------------------------------
-
-# Our part in the World Development Fund, the first rows of its own section
-# (te_un_sec_dev_fund), with the four Development Programs controls under them.
-# It sat under Our Obligations' dues until the 2026-10-27 audit (UN-13), two
-# sections from the Fund it describes, and was three sentences until the GUI
-# polish of 2026-11-24: now each figure is a row reading a script value, and
-# these two builders are the hovers of the rows they explain. Root-level lines
-# only.
-#
-# What we receive: the Fund's grant to us and where it goes, or why there is
-# none (the "We receive" row's hover; un_chamber_dev_fund_receipt_sgui).
-# Scope: country
-un_dev_fund_receipt_lines = {
-	if = {
-		limit = { has_global_variable = un_inst_development_fund }
-		# At Moribund no dues are assessed, so the budget is empty and only the
-		# contributions are paid out.
-		if = {
-			limit = {
-				NOT = { un_dues_assessed = yes }
-				un_dev_fund_no_contributions = yes
-			}
-			custom_tooltip_no_bullet = je_un_chamber_dev_fund_moribund
-		}
-		else_if = {
-			limit = { un_dev_fund_grant_into_pool = yes }
-			custom_tooltip_no_bullet = je_un_chamber_dev_fund_pool
-		}
-		else_if = {
-			limit = { un_dev_fund_grant_into_treasury = yes }
-			custom_tooltip_no_bullet = je_un_chamber_dev_fund_treasury
-		}
-		# Under the founding charter the Fund pays out only the contributions:
-		# with none this month, a member below the line has nothing coming.
-		else_if = {
-			limit = {
-				un_dev_fund_eligible = yes
-				NOT = { un_charter_has_reform = { LEVEL = 1 } }
-				un_dev_fund_no_contributions = yes
-			}
-			custom_tooltip_no_bullet = je_un_chamber_dev_fund_no_contributors
-		}
-		else_if = {
-			limit = { un_dev_fund_eligible = yes }
-			custom_tooltip_no_bullet = je_un_chamber_dev_fund_next_month
-		}
-		else_if = {
-			limit = {
-				un_dev_fund_below_line = yes
-				un_dues_is_withholding = yes
-			}
-			custom_tooltip_no_bullet = je_un_chamber_dev_fund_withholding
-		}
-		else_if = {
-			limit = { has_variable = un_dev_fund_gdp_ph }
-			custom_tooltip_no_bullet = je_un_chamber_dev_fund_above_line
-		}
-		else = {
-			custom_tooltip_no_bullet = je_un_chamber_dev_fund_none
-		}
-	}
-}
-
-# Our Development Programs contribution: its size and what it pays the grants,
-# or that it would if we paid our dues and held our seat, or (a member the Fund
-# does not pay, whatever its rank) that it could, or that we make none (the
-# "Our contribution" row's hover; un_chamber_dev_fund_contribution_sgui). What
-# the recipients remember of our money is a row of its own, with its own hover
-# (je_un_dev_fund_goodwill_tt).
-# Scope: country
-un_dev_fund_contribution_lines = {
-	if = {
-		limit = { has_global_variable = un_inst_development_fund }
-		if = {
-			limit = { un_dev_fund_contributor = yes }
-			if = {
-				limit = { un_dev_fund_size_value >= 5 }
-				custom_tooltip_no_bullet = je_un_chamber_dev_fund_contributor_generous
-			}
-			else_if = {
-				limit = { un_dev_fund_size_value >= 4 }
-				custom_tooltip_no_bullet = je_un_chamber_dev_fund_contributor_substantial
-			}
-			else_if = {
-				limit = { un_dev_fund_size_value >= 3 }
-				custom_tooltip_no_bullet = je_un_chamber_dev_fund_contributor_modest
-			}
-			else_if = {
-				limit = { un_dev_fund_size_value >= 2 }
-				custom_tooltip_no_bullet = je_un_chamber_dev_fund_contributor_small
-			}
-			else = {
-				custom_tooltip_no_bullet = je_un_chamber_dev_fund_contributor_token
-			}
-		}
-		else_if = {
-			limit = { un_standing_program_active_development = yes }
-			custom_tooltip_no_bullet = je_un_chamber_dev_fund_contributor_not_counted
-		}
-		else_if = {
-			limit = {
-				un_member_represented = yes
-				NOT = { un_dues_is_withholding = yes }
-				NOT = { un_dev_fund_receiving = yes }
-			}
-			custom_tooltip_no_bullet = je_un_chamber_dev_fund_could_contribute
-		}
-		else = {
-			custom_tooltip_no_bullet = je_un_chamber_dev_fund_no_contribution
-		}
-	}
-}
-
-# Our grain pledge to the World Food Reserve, the hover of the pledge row under
-# its own heading in Our Obligations (un_chamber_food_reserve_sgui; the rows
-# read script values), with Pledge Grain or Withdraw Our Pledge under them:
-# what our pledge lets a mission draw, or why we pledge nothing. Root-level
-# lines only.
-# Scope: country (a member)
-un_food_reserve_obligation_lines = {
-	if = {
-		limit = { has_global_variable = un_inst_food_reserve }
-		if = {
-			limit = { has_variable = un_fr_pledged }
-			custom_tooltip_no_bullet = je_un_chamber_food_reserve_pledged
-		}
-		else_if = {
-			limit = { un_food_reserve_can_pledge = yes }
-			custom_tooltip_no_bullet = je_un_chamber_food_reserve_can_pledge
-		}
-		else = {
-			custom_tooltip_no_bullet = je_un_chamber_food_reserve_cannot_pledge
-		}
-	}
-}
 
 # The World Development Fund's section (te_un_sec_dev_fund, shown while the
 # Fund stands; un_chamber_dev_fund_sgui): every member it pays this month,
@@ -838,39 +452,7 @@ un_dev_fund_recipient_lines = {
 	}
 }
 
-# How this month's line was set: the level's share of the members' average,
-# or the poorest member in good standing's GDP per head when the share is
-# below every such member. The section's cutoff row's tooltip
-# (un_chamber_dev_fund_line_sgui). Root-level lines only.
-# Scope: country (the viewer)
-un_dev_fund_line_lines = {
-	if = {
-		limit = { un_dev_fund_line_floored = yes }
-		custom_tooltip_no_bullet = je_un_dev_fund_line_floored_tt
-	}
-	else = {
-		custom_tooltip_no_bullet = je_un_dev_fund_line_share_tt
-	}
-}
-
 # ---- Leaving and dissolution -----------------------------------------------------------
-
-# Leaving the UN: the Fund's grant stops and the pledge to the Reserve is
-# released at once. Meant for un_membership_end_effect (un_ladder_effects.txt)
-# to call; until it does, the monthly update ends both within a month (a
-# non-member is neither a recipient nor a pledger). The grant variable is set
-# to 0, which ends the entry's declaration of the grant within days.
-# Scope: country
-un_economy_on_membership_end = {
-	if = {
-		limit = { has_variable = un_dev_fund_grant }
-		set_variable = { name = un_dev_fund_grant value = 0 }
-	}
-	if = {
-		limit = { has_variable = un_fr_pledged }
-		remove_variable = un_fr_pledged
-	}
-}
 
 # The UN dissolves (un_dissolve step 8b, after every country has left): both
 # institutions lapse, every grant stops at once and every pledge is released.
@@ -888,7 +470,29 @@ un_economy_on_dissolve = {
 				has_variable = un_fr_drawn_total
 			}
 		}
-		un_economy_country_clear = yes
+		# One country's share of the institutions, gone (the grant variable with
+		# them, which ends the entry's declaration of the grant).
+		# Scope: country
+		if = {
+			limit = { has_variable = un_dev_fund_grant }
+			remove_variable = un_dev_fund_grant
+		}
+		if = {
+			limit = { has_variable = un_dev_fund_gdp_ph }
+			remove_variable = un_dev_fund_gdp_ph
+		}
+		if = {
+			limit = { has_variable = un_fr_pledged }
+			remove_variable = un_fr_pledged
+		}
+		if = {
+			limit = { has_variable = un_fr_last_draw }
+			remove_variable = un_fr_last_draw
+		}
+		if = {
+			limit = { has_variable = un_fr_drawn_total }
+			remove_variable = un_fr_drawn_total
+		}
 	}
 	un_dissolve_remove_global = { NAME = un_inst_development_fund }
 	un_dissolve_remove_global = { NAME = un_inst_food_reserve }
@@ -915,28 +519,3 @@ un_economy_on_dissolve = {
 	un_dissolve_remove_global = { NAME = un_fr_holders_grain }
 }
 
-# One country's share of the institutions, gone (the grant variable with
-# them, which ends the entry's declaration of the grant).
-# Scope: country
-un_economy_country_clear = {
-	if = {
-		limit = { has_variable = un_dev_fund_grant }
-		remove_variable = un_dev_fund_grant
-	}
-	if = {
-		limit = { has_variable = un_dev_fund_gdp_ph }
-		remove_variable = un_dev_fund_gdp_ph
-	}
-	if = {
-		limit = { has_variable = un_fr_pledged }
-		remove_variable = un_fr_pledged
-	}
-	if = {
-		limit = { has_variable = un_fr_last_draw }
-		remove_variable = un_fr_last_draw
-	}
-	if = {
-		limit = { has_variable = un_fr_drawn_total }
-		remove_variable = un_fr_drawn_total
-	}
-}

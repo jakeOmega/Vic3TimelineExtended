@@ -122,7 +122,15 @@ je_covert_warfare = {
 
 	on_monthly_pulse = {
 		effect = {
-			te_scaling_inherited_selfcheck_rebel_entry = yes		# TEMPORARY (#1404): te_scaling_selfcheck_effects.txt
+			# Country scope: Covert Warfare's monthly pulse. Marks rebels who run an
+			# entry of their own, which scaling_inherited must not count.
+			if = {
+				limit = {
+					NOT = { has_global_variable = te_sc_scaling_inherited_done }
+					is_revolutionary = yes
+				}
+				set_variable = te_sc_cw_rebel_entry
+			}		# TEMPORARY (#1404): te_scaling_selfcheck_effects.txt
 			# ---- AI Funding Management ----
 			# AI automatically manages funding level based on financial health,
 			# strategic need, active operations, and cost awareness.
@@ -333,7 +341,17 @@ je_covert_warfare = {
 			covert_watch_monthly = yes
 
 			# ---- Age operation durations ----
-			covert_ops_age_all_durations = yes
+			# Age every running operation by one month, then restate its display phase.
+			# A new operation starts at 0, so its first pulse reads as month 1.
+			# Scope: country
+			if = {
+				limit = { has_variable_list = iw_ops }
+				every_in_list = {
+					variable = iw_ops
+					change_variable = { name = iw_duration add = 1 }
+					covert_op_refresh_phase = yes
+				}
+			}
 
 			# ---- Our caught operations (the attacker's side) ----
 			# Before the detection roll: frees an exposure lock or a pending

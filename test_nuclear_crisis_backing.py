@@ -36,6 +36,11 @@ def loc_has(path, key):
     return re.search(r"(?m)^\s+" + re.escape(key) + r":\d*\s", read(path)) is not None
 
 
+def loc_value_of(path, key):
+    m = re.search(r'(?m)^\s+' + re.escape(key) + r':\d*\s+"(.*)"', read(path))
+    return m.group(1) if m else ""
+
+
 class TestPressurePart(unittest.TestCase):
     def setUp(self):
         self.values = strip_comments(read(VALUES))
@@ -121,13 +126,12 @@ class TestLifecycle(unittest.TestCase):
     def test_tick_revalidates_before_figures(self):
         tick = block(self.effects, "nd_crisis_weekly_tick")
         branch = tick.index("limit = { nd_is_crisis_owner = yes }")
-        revalidate = tick.index("nd_crisis_backers_revalidate = yes")
-        self.assertLess(branch, revalidate)
+        revalidate = tick.index("nd_backs_crisis_of = { ISSUER = scope:nd_issuer }")
         self.assertLess(revalidate, tick.index("nd_crisis_refresh_figures = yes", branch))
 
     def test_close_settles_before_clearing(self):
         close = block(self.effects, "nd_crisis_close")
-        settle = close.index("nd_crisis_backers_settle = yes")
+        settle = close.index("save_scope_as = nd_backer")
         self.assertLess(close.index("name = nd_crisis_outcome_now"), settle)
         self.assertLess(settle, close.index("nd_crisis_clear_vars = yes"))
         # It runs for an invalid close (9) too, so no backer is left behind:
@@ -135,7 +139,7 @@ class TestLifecycle(unittest.TestCase):
         self.assertLess(settle, close.index("NOT = { var:nd_crisis_outcome_now = 9 }"))
 
     def test_settle_table(self):
-        body = block(self.effects, "nd_crisis_backers_settle")
+        body = block(self.effects, "nd_crisis_close")
         for needle in ("nd_backing_cred_won", "nd_backing_cred_lost", "nd_backing_cred_expired",
                        "nd_backing_won", "nd_backing_lost", "nd_backing_expired", "nd_backing_ended",
                        "nd_backing_clear = yes", "nd_backs_crisis_of = { ISSUER = scope:nd_issuer }"):
@@ -149,7 +153,7 @@ class TestLifecycle(unittest.TestCase):
         for needle in ("nd_is_armed = yes", "has_war_with = $ISSUER$", "is_diplomatic_play_enemy_of = $ISSUER$",
                        "nd_is_guaranteed_by", "nd_has_nonuse_pledge_with"):
             self.assertIn(needle, body)
-        revalidate = block(self.effects, "nd_crisis_backers_revalidate")
+        revalidate = block(self.effects, "nd_crisis_weekly_tick")
         self.assertIn("nd_backing_still_valid = { ISSUER = scope:nd_issuer TARGET = scope:nd_target }", revalidate)
         self.assertIn("nd_backing_lapsed", revalidate)
 
@@ -218,11 +222,39 @@ class TestPanel(unittest.TestCase):
         self.assertTrue(loc_has(LOC_MISC, "nd_wc_detail_backer"))
 
     def test_row_width(self):
-        # 6 + 40 + 4 + 20 + 4 + 40 + 4 + 122 + 4 + 142 + 4 + 84 + 6 = 480.
+        # Two lines (owner, 2026-12-15).
+        # First: 6 + 40 + 4 + 20 + 4 + 40 + 4 + 122 + 4 + 230 + 6 = 480.
+        # Second: 6 + 350 + 4 + 114 + 6 = 480.
         widths = [int(w) for w in re.findall(r"size = \{ (\d+) 28 \}", self.row)]
-        self.assertEqual(widths, [40, 20, 40, 122, 142, 84])
+        self.assertEqual(widths, [40, 20, 40, 122, 230, 350, 114])
+        self.assertIn("size = { 480 60 }", self.row)
         head = gui_type(self.gui, "nd_world_crisis_head")
-        self.assertEqual([int(w) for w in re.findall(r"size = \{ (\d+) 24 \}", head)], [108, 122, 142, 84])
+        self.assertEqual([int(w) for w in re.findall(r"size = \{ (\d+) 24 \}", head)], [108, 122, 230])
+
+    def test_row_says_what_it_is_over(self):
+        # The second line names the dispute, and the protected country in a
+        # guarantee crisis (owner, 2026-12-15).
+        self.assertIn("GetScriptedGui('nd_world_crisis_over_sgui').ExecuteTooltip( GuiScope.SetRoot( State.GetOwner.MakeScope ).End )", self.row)
+        over = block(self.sguis, "nd_world_crisis_over_sgui")
+        self.assertIn("nd_wc_over_line = yes", over)
+        self.assertIn("is_valid = { always = no }", over)
+        self.assertIn("nd_wc_over_line = yes", block(self.sguis, "nd_world_crisis_item_detail_sgui"))
+        effects = strip_comments(read(ROOT / "common/scripted_effects/nuclear_crisis_effects.txt"))
+        line = block(effects, "nd_wc_over_line")
+        for code in range(1, 11):
+            key = f"nd_wc_over_{code}"
+            self.assertIn(key, line)
+            self.assertTrue(loc_has(LOC_MISC, key), key)
+        for key in ("nd_wc_over_3_umbrella", "nd_wc_over_6_ben", "nd_wc_detail_guarantee"):
+            self.assertTrue(loc_has(LOC_MISC, key), key)
+        self.assertIn("nd_wc_over_ben", loc_value_of(LOC_MISC, "nd_wc_over_3"))
+
+    def test_back_says_whose_demand(self):
+        # "Back" alone read as backing down (owner, 2026-12-15).
+        body = block(self.sguis, "nd_world_crisis_back_sgui")
+        self.assertIn("custom_tooltip_no_bullet = nd_wc_back_intro", body)
+        self.assertIn("custom_tooltip_no_bullet = nd_wc_withdraw_intro", body)
+        self.assertIn("threat", loc_value_of(LOC_MISC, "nd_wc_btn_back"))
 
     def test_opening_notices_point_at_backing(self):
         for key in ("notification_nd_crisis_ultimatum_issued_desc", "notification_nd_crisis_warning_reported_desc"):

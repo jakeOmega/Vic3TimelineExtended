@@ -164,6 +164,12 @@ class SelectionTests(unittest.TestCase):
         self.assertIn("--file-durations=40", argv)
         self.assertIn("--durations=25", argv)
 
+    def test_a_stalled_test_dumps_its_traceback(self):
+        # #2227: faulthandler_timeout, in every run, so a hung CI job names its test before the job limit
+        argv = self.pytest_argv(preflight.Ctx(env={}, ci=False, changed=None, daily=True))
+        self.assertIn(f"faulthandler_timeout={preflight.FAULTHANDLER_TIMEOUT}", argv)
+        self.assertEqual(argv[argv.index(f"faulthandler_timeout={preflight.FAULTHANDLER_TIMEOUT}") - 1], "-o")
+
     def test_daily_entries_name_tests_that_exist(self):
         """A stale entry would leave nothing out (--deselect ignores an unknown id) and read as a moved test."""
         seen = set()

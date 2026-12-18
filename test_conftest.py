@@ -235,5 +235,48 @@ class FileDurationsTest(unittest.TestCase):
         self.assertNotIn("slowest", out)
 
 
+
+LEAKY = '''
+import os
+import tempfile
+import unittest
+
+
+class Leaky(unittest.TestCase):
+    def test_leaves_a_file_and_a_folder(self):
+        here = tempfile.gettempdir()
+        assert os.path.basename(here).startswith("te-pytest-"), here
+        assert os.environ["TMPDIR"] == here
+        with tempfile.NamedTemporaryFile("w", suffix=".v3", delete=False) as fh:
+            fh.write("x")
+        tempfile.mkdtemp()
+'''
+
+
+class RunTmpTest(unittest.TestCase):
+    """#1803: what a test leaves in the temp folder goes with the run."""
+
+    def check(self, *args):
+        with tempfile.TemporaryDirectory() as outer:
+            env_tmp = os.environ.get("TMPDIR")
+            os.environ["TMPDIR"] = outer
+            try:
+                code, out = run_pytest({"test_leaky.py": LEAKY, "kept_probe.py": KEPT}, *args)
+            finally:
+                if env_tmp is None:
+                    os.environ.pop("TMPDIR", None)
+                else:
+                    os.environ["TMPDIR"] = env_tmp
+            self.assertEqual(code, 0, out)
+            self.assertIn("1 passed", out)
+            self.assertEqual(os.listdir(outer), [], out)
+
+    def test_the_temp_folder_is_removed(self):
+        self.check()
+
+    def test_under_xdist_too(self):
+        self.check("-n", "2")
+
+
 if __name__ == "__main__":
     unittest.main()

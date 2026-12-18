@@ -164,7 +164,7 @@ class MonthlySnapshotTest(unittest.TestCase):
         self.assertNotIn(REFRESH, _block(_read(AUTH_EFFECTS), "un_authority_monthly_update"))
         body = _block(_read(ON_ACTIONS), "un_global_authority_on_action")
         self.assertIn(REFRESH, body)
-        self.assertGreater(body.index(REFRESH), body.index("un_seat_monthly_update = yes"))
+        self.assertGreater(body.index(REFRESH), body.index("change_global_variable = { name = un_seat_signing_months_left add = -1 }"))
 
     def test_the_tally_never_divides_by_one_before_the_first_snapshot(self):
         body = _block(_read(DISPLAY), "un_disp_res_eligible")

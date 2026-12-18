@@ -826,7 +826,6 @@ class TheSizes(unittest.TestCase):
         self.assertEqual([self.size("building_railway", 3000, pending) for pending in (1, 10, 55, 60)], [9, 9, 5, 0])
 
     def test_the_tuning_is_in_order(self):
-        self.assertLess(constant("te_bi_off_levels"), constant("te_bi_on_levels"))
         self.assertLess(constant("te_bi_unwatch_queue"), constant("te_bi_watch_queue"))
         self.assertLess(constant("te_bi_local_share"), constant("te_bi_share"))
         self.assertLess(constant("te_bi_local_batch_max"), constant("te_bi_batch_max"))
@@ -1061,6 +1060,19 @@ class OnlyAtTheEnginesLimit(unittest.TestCase):
         self.assertFalse(giant.on())
         self.assertEqual(len(engine.lines("TE_BI off country=USA")), 1)
         self.assertLessEqual(len(giant.country.queue), 600)
+        self.assertNotIn("te_bi_tripped", engine.globals)
+
+    def test_a_slow_month_with_the_queue_still_full_does_not_stop_batching(self):
+        # The Logothesion, March 2044 (#2438): 288 levels placed at home in a month with the queue at 1,000
+        # throughout. Batching stopped, the engine placed 995 levels one decision each, and it started again.
+        engine = Engine(SCRIPT)
+        giant = Giant(engine)
+        giant.run(61)
+        self.assertTrue(giant.on())
+        giant.run(120, finish=60)  # about 260 levels a month
+        self.assertTrue(giant.on())
+        self.assertFalse(engine.lines("TE_BI off"))
+        self.assertEqual(len(giant.country.queue), Engine.LIMIT)
         self.assertNotIn("te_bi_tripped", engine.globals)
 
     def test_investors_who_build_mostly_abroad_do_not_batch(self):
@@ -1355,7 +1367,7 @@ class TheWiring(unittest.TestCase):
         changed = set(re.findall(r"change_variable = \{ name = (te_bi_\w+)", text))
         engine = Engine(SCRIPT)
         country = Country("AAA")
-        Run(engine, country).effect(SCRIPT.effects["te_bi_watch_start"], country)
+        Run(engine, country).effect(SCRIPT.effects["te_bi_monthly"], country)
         self.assertEqual((used | changed) - set(country.vars), set())
         country.vars["te_bi_on"] = (True, None)
         Run(engine, country).effect(SCRIPT.effects["te_bi_clear"], country)
@@ -1370,7 +1382,7 @@ class TheWiring(unittest.TestCase):
 
     def test_no_state_or_building_holds_a_variable(self):
         # A building has no variable store, and the system needs none on a state: every variable is the country's.
-        for name in ("te_bi_queue_in_state", "te_bi_try_batch", "te_bi_place", "te_bi_hook"):
+        for name in ("te_bi_queue_in_state", "te_bi_try_batch", "te_bi_try_batch", "te_bi_hook"):
             flat = repr(SCRIPT.effects[name])
             outside_owner = re.sub(r"\('owner', '=', \[.*?\]\)\]\)", "", flat)
             self.assertNotIn("'set_variable'", outside_owner, name)

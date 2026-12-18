@@ -359,6 +359,21 @@ colors = {
 	te_jmap_grid_12 = hsv360 { 56 42 98 }
 	te_jmap_grid_offline = hsv360 { 0 0 52 }
 	te_jmap_grid_hub = hsv360 { 0 0 98 }
+	# Regional Blocs (94): a bloc's color (te_rb_col, 1-12, chosen so that bordering blocs differ: the Power Grids'
+	# twelve, the same greedy rule), and its anchor's white stripes.
+	te_jmap_rb_1 = hsv360 { 4 70 82 }
+	te_jmap_rb_2 = hsv360 { 212 70 80 }
+	te_jmap_rb_3 = hsv360 { 122 55 60 }
+	te_jmap_rb_4 = hsv360 { 44 85 92 }
+	te_jmap_rb_5 = hsv360 { 282 48 72 }
+	te_jmap_rb_6 = hsv360 { 182 70 68 }
+	te_jmap_rb_7 = hsv360 { 24 78 66 }
+	te_jmap_rb_8 = hsv360 { 330 52 86 }
+	te_jmap_rb_9 = hsv360 { 78 62 68 }
+	te_jmap_rb_10 = hsv360 { 238 38 58 }
+	te_jmap_rb_11 = hsv360 { 158 42 86 }
+	te_jmap_rb_12 = hsv360 { 56 42 98 }
+	te_jmap_rb_anchor = hsv360 { 0 0 98 }
 	# Grid Flows (91): sending blue, receiving orange (a pair colorblind viewers tell apart), idle on a grid a pale sand;
 	# on no grid, the Power Grids map's grey (te_jmap_grid_offline).
 	te_jmap_grid_send = hsv360 { 208 72 82 }
@@ -366,9 +381,88 @@ colors = {
 	te_jmap_grid_idle = hsv360 { 46 22 82 }
 	# Concessions (92, Private Actors): the viewer's firms' concessions abroad blue, foreign firms' in the viewer's
 	# states vermilion (the pair colorblind viewers tell apart), other countries' a muted violet, and at home a state
-	# with a firm's seat, company town, laboratory or foundation a sage green.
+	# with a firm's seat, company town, laboratory or foundation a sage green. The three concession colors fade to a
+	# pale end of their hue by the strongest concession of the class in the state (F5 of the 2026-12-07 play-test
+	# feedback; te_jmap_pa_ours_factor, te_jmap_pa_foreign_factor, strength 5 to 100).
 	te_jmap_pa_ours = hsv360 { 208 72 82 }
+	te_jmap_pa_ours_pale = hsv360 { 208 22 96 }
 	te_jmap_pa_foreign = hsv360 { 18 84 90 }
+	te_jmap_pa_foreign_pale = hsv360 { 18 24 98 }
 	te_jmap_pa_other = hsv360 { 270 26 70 }
+	te_jmap_pa_other_pale = hsv360 { 270 10 92 }
 	te_jmap_pa_home = hsv360 { 120 28 72 }
+	# One Firm (93, Private Actors, 2026-12-07): one firm's holdings, a hue a kind. Its headquarters and its seat
+	# crimson, a concession blue (as Concessions' own firms'), a laboratory teal, a company town ochre, a foundation
+	# violet, a regional headquarters gold (as Company Headquarters' stripe), and the rest of its country a pale sage.
+	# The four with a strength fade to a pale end of their hue at strength 5 (te_jmap_fp_factor); a state holding two
+	# kinds stripes the second's full color (map_color_second).
+	te_jmap_fp_hq = hsv360 { 352 78 64 }
+	te_jmap_fp_cn = hsv360 { 208 72 82 }
+	te_jmap_fp_cn_pale = hsv360 { 208 22 96 }
+	te_jmap_fp_lab = hsv360 { 172 72 58 }
+	te_jmap_fp_lab_pale = hsv360 { 172 20 94 }
+	te_jmap_fp_town = hsv360 { 30 84 88 }
+	te_jmap_fp_town_pale = hsv360 { 30 22 98 }
+	te_jmap_fp_found = hsv360 { 282 52 70 }
+	te_jmap_fp_found_pale = hsv360 { 282 14 94 }
+	te_jmap_fp_rhq = hsv360 { 45 90 96 }
+	te_jmap_fp_country = hsv360 { 110 16 80 }
+
+	# je_te_map_room, the climate maps (2026-12-11). Building Harshness (pale stone to deep umber) and Farming Harshness
+	# (pale wheat to deep rust), each a state under the refresh's 0.5% gate te_jmap_none; Extreme Heat (pale peach to
+	# deep crimson, on a fixed curve from 0.35 points), a state under it te_jmap_none. Farming Change and Comfort Change
+	# take Comfort's green, cream and red (te_jmap_comfort_*), a gain green and a cost red, so the climate's maps read
+	# alike.
+	te_jmap_works_low = hsv360 { 35 12 90 }
+	te_jmap_works_high = hsv360 { 25 70 38 }
+	te_jmap_farm_low = hsv360 { 48 22 96 }
+	te_jmap_farm_high = hsv360 { 16 80 58 }
+	te_jmap_heat_low = hsv360 { 22 22 98 }
+	te_jmap_heat_high = hsv360 { 350 88 52 }
+
+	# je_te_map_room: Regional Diversity (2026-12-11), each state in its largest term's color, faded to a pale end of
+	# its hue by its divergence (te_jmap_div_factor): farming green, industry steel blue, towns orange, slaves
+	# oxblood, culture violet, faith gold. A state with no figure (a country under four incorporated states, or the
+	# rule off) te_jmap_none.
+	te_jmap_div_agr = hsv360 { 105 62 52 }
+	te_jmap_div_agr_pale = hsv360 { 105 14 94 }
+	te_jmap_div_ind = hsv360 { 212 62 62 }
+	te_jmap_div_ind_pale = hsv360 { 212 14 96 }
+	te_jmap_div_urb = hsv360 { 28 84 90 }
+	te_jmap_div_urb_pale = hsv360 { 28 18 98 }
+	te_jmap_div_slv = hsv360 { 354 78 46 }
+	te_jmap_div_slv_pale = hsv360 { 354 16 94 }
+	te_jmap_div_cul = hsv360 { 276 56 66 }
+	te_jmap_div_cul_pale = hsv360 { 276 14 96 }
+	te_jmap_div_rel = hsv360 { 46 88 86 }
+	te_jmap_div_rel_pale = hsv360 { 46 20 98 }
+
+	# je_te_map_room: Cultural Distance (2026-12-11), pale lilac to deep plum; a state with nobody of another culture
+	# te_jmap_none.
+	te_jmap_fric_low = hsv360 { 290 10 96 }
+	te_jmap_fric_high = hsv360 { 300 70 42 }
+
+	# je_te_map_room: Organizations' Locals (2026-12-11), the leading kind's color faded by its strongest local's
+	# strength (te_jmap_lc_factor): the Union red, the Reform leagues teal; a state holding both stripes the other kind.
+	te_jmap_lc_union = hsv360 { 2 78 76 }
+	te_jmap_lc_union_pale = hsv360 { 2 18 98 }
+	te_jmap_lc_reform = hsv360 { 178 72 58 }
+	te_jmap_lc_reform_pale = hsv360 { 178 16 94 }
+
+	# je_te_map_room: Bloc Status (2026-12-11), what a state's regional bloc puts on it: Non-Compliance crimson, a
+	# Revenue Clawback violet, a fiscal compact amber, Fiscal Autonomy gold, a Special Economic Zone teal, a member with
+	# none of these pale blue; the second stripes in its color (map_color_second). A state in no bloc te_jmap_none.
+	te_jmap_rbs_mr = hsv360 { 352 82 72 }
+	te_jmap_rbs_rcl = hsv360 { 274 52 62 }
+	te_jmap_rbs_fc = hsv360 { 30 86 90 }
+	te_jmap_rbs_fis = hsv360 { 50 90 92 }
+	te_jmap_rbs_sez = hsv360 { 176 72 62 }
+	te_jmap_rbs_member = hsv360 { 210 22 88 }
+
+	# je_te_map_room: Illicit Activity (2026-12-11), each state a country's criminal network works, plum by its rackets'
+	# strength, pale at none and full at 50; a state a task force has located stripes orange (map_color_second). A state
+	# no network works te_jmap_none.
+	te_jmap_crim = hsv360 { 300 62 52 }
+	te_jmap_crim_pale = hsv360 { 300 14 92 }
+	te_jmap_crim_located = hsv360 { 24 88 96 }
 }

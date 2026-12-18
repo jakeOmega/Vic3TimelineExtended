@@ -12,8 +12,8 @@
   "es": "Escalada semanal en [Concept('concept_diplomatic_play', 'jugadas diplomáticas')] iniciadas por ti"
  },
  "country_aggressor_diplomatic_play_escalation_weekly_add_desc": {
-  "en": "A flat amount of [concept_escalation] added each week to every [concept_diplomatic_play] this country initiated, applied while the play is below 100. Floored at 0; combine with the matching #V _mult#! to scale.",
-  "es": "Cantidad fija de [concept_escalation|l] que se suma cada semana a toda [concept_diplomatic_play|l] iniciada por este país, mientras la jugada esté por debajo de 100. Con un mínimo de 0; combínala con el #V _mult#! correspondiente para escalarla."
+  "en": "A flat amount of [concept_escalation] added each week to every [concept_diplomatic_play] this country initiated, applied while the play is below 100. The result is floored at 0. Combine it with the matching #V _mult#! to scale it.",
+  "es": "Cantidad fija de [concept_escalation|l] que se suma cada semana a toda [concept_diplomatic_play|l] iniciada por este país, mientras la jugada esté por debajo de 100. El resultado tiene un mínimo de 0. Combínalo con el #V _mult#! correspondiente para escalarlo."
  },
  "country_aggressor_diplomatic_play_escalation_weekly_mult": {
   "en": "Weekly Escalation in [Concept('concept_diplomatic_play', 'Diplomatic Plays')] You Initiated",
@@ -22,14 +22,6 @@
  "country_aggressor_diplomatic_play_escalation_weekly_mult_desc": {
   "en": "A multiplier applied to the matching #V _add#! amount of weekly [concept_escalation] for plays this country initiated.",
   "es": "Multiplicador que se aplica a la cantidad semanal de [concept_escalation|l] del #V _add#! correspondiente en las jugadas iniciadas por este país."
- },
- "country_antimatter_facility_max_level_add": {
-  "en": "[concept_antimatter_facility] Slots",
-  "es": "Cupos de [concept_antimatter_facility|l]"
- },
- "country_antimatter_facility_max_level_add_desc": {
-  "en": "Available capacity for antimatter-powered sub-buildings. Each Antimatter Containment Facility level provides 5 slots. Each Antimatter Engine or Warhead Plant level consumes 1 slot.",
-  "es": "Capacidad disponible para edificios secundarios impulsados por antimateria. Cada nivel de Instalación de contención de antimateria proporciona 5 cupos. Cada nivel de Motor de antimateria o de Planta de ojivas consume 1 cupo."
  },
  "country_authority_if_unelected_add": {
   "en": "[concept_authority], without an Elected Government",
@@ -103,6 +95,14 @@
   "en": "Added, in points, to the government's chance of winning its suit against a firm's cartel where the antitrust law in force forbids that cartel. It counts in full whatever the [concept_judicial_independence], and the chance stays between 5% and 95%.",
   "es": "Se suma, en puntos, a la probabilidad del gobierno de ganar su demanda contra el cártel de una empresa cuando la ley antimonopolio en vigor lo prohíbe. Cuenta íntegramente sea cual sea la [concept_judicial_independence|l], y la probabilidad se mantiene entre 5% y 95%."
  },
+ "country_climate_adaptation_rate_add": {
+  "en": "Climate Adaptation Rate",
+  "es": "Ritmo de adaptación climática"
+ },
+ "country_climate_adaptation_rate_add_desc": {
+  "en": "How much faster this country closes the gap between the [concept_temperature_anomaly] and the climate it is adapted to, which drives $gw_climate_dislocation$. Without it the country closes 5% of the gap a year.",
+  "es": "Con cuánta más rapidez cierra este país la brecha entre la [concept_temperature_anomaly|l] y el clima al que está adaptado, lo que impulsa el $gw_climate_dislocation$. Sin ello, el país cierra el 5% de la brecha al año."
+ },
  "country_coal_export_tariffs_rate_add": {
   "en": "Maximum $coal$ Export Tariff Rate",
   "es": "Tasa arancelaria máxima de exportación de $coal$"
@@ -124,24 +124,24 @@
   "es": "Eficacia de la [concept_assimilation|l] colonial"
  },
  "country_colonial_assim_effectiveness_add_desc": {
-  "en": "Per-month colonial-stability bonus contributed by laws and technologies while the Cultural [concept_assimilation] policy is active. Read by the [concept_colonial_stability] bar; visible in each contributing law and technology tooltip and in the policy button's preview.",
-  "es": "Bonificación mensual de estabilidad colonial que aportan las leyes y tecnologías mientras la política de [concept_assimilation|l] cultural está activa. La lee la barra de [concept_colonial_stability|l]; se ve en la descripción emergente de cada ley y tecnología que contribuye y en la vista previa del botón de la política."
+  "en": "A monthly bonus to the [concept_colonial_stability] bar, contributed by laws and technologies while the Cultural [concept_assimilation] policy is active. Each contributing law and technology shows it in its tooltip, and so does the policy button's preview.",
+  "es": "Una bonificación mensual a la barra de [concept_colonial_stability|l], aportada por leyes y tecnologías mientras la política de [concept_assimilation|l] cultural está activa. Cada ley y tecnología que contribuye la muestra en su descripción emergente, y también la vista previa del botón de la política."
  },
  "country_colonial_garrison_effectiveness_add": {
   "en": "Colonial Garrison Effectiveness",
   "es": "Eficacia de la guarnición colonial"
  },
  "country_colonial_garrison_effectiveness_add_desc": {
-  "en": "Per-month colonial-stability bonus contributed by laws and technologies while the Military Garrison policy is active. Read by the [concept_colonial_stability] bar; visible in each contributing law and technology tooltip and in the policy button's preview.",
-  "es": "Bonificación mensual de estabilidad colonial que aportan las leyes y tecnologías mientras la política de guarnición militar está activa. La lee la barra de [concept_colonial_stability|l]; se ve en la descripción emergente de cada ley y tecnología que contribuye y en la vista previa del botón de la política."
+  "en": "A monthly bonus to the [concept_colonial_stability] bar, contributed by laws and technologies while the Military Garrison policy is active. Each contributing law and technology shows it in its tooltip, and so does the policy button's preview.",
+  "es": "Una bonificación mensual a la barra de [concept_colonial_stability|l], aportada por leyes y tecnologías mientras la política de guarnición militar está activa. Cada ley y tecnología que contribuye la muestra en su descripción emergente, y también la vista previa del botón de la política."
  },
  "country_colonial_invest_effectiveness_add": {
   "en": "Colonial Investment Effectiveness",
   "es": "Eficacia de la inversión colonial"
  },
  "country_colonial_invest_effectiveness_add_desc": {
-  "en": "Per-month colonial-stability bonus contributed by laws and technologies while the Invest in Development policy is active. Read by the [concept_colonial_stability] bar; visible in each contributing law and technology tooltip and in the policy button's preview.",
-  "es": "Bonificación mensual de estabilidad colonial que aportan las leyes y tecnologías mientras la política de inversión en desarrollo está activa. La lee la barra de [concept_colonial_stability|l]; se ve en la descripción emergente de cada ley y tecnología que contribuye y en la vista previa del botón de la política."
+  "en": "A monthly bonus to the [concept_colonial_stability] bar, contributed by laws and technologies while the Development Investment policy is active. Each contributing law and technology shows it in its tooltip, and so does the policy button's preview.",
+  "es": "Una bonificación mensual a la barra de [concept_colonial_stability|l], aportada por leyes y tecnologías mientras la política de inversión en desarrollo está activa. Cada ley y tecnología que contribuye la muestra en su descripción emergente, y también la vista previa del botón de la política."
  },
  "country_colonial_stability_drift_add": {
   "en": "[concept_colonial_stability] Drift",
@@ -268,8 +268,8 @@
   "es": "Escalada semanal en [Concept('concept_diplomatic_play', 'jugadas diplomáticas')] dirigidas contra ti"
  },
  "country_defender_diplomatic_play_escalation_weekly_add_desc": {
-  "en": "A flat amount of [concept_escalation] added each week to every [concept_diplomatic_play] this country is the target of. Floored at 0; combine with the matching #V _mult#! to scale.",
-  "es": "Cantidad fija de [concept_escalation|l] que se suma cada semana a toda [concept_diplomatic_play|l] de la que este país es objetivo. Con un mínimo de 0; combínala con el #V _mult#! correspondiente para escalarla."
+  "en": "A flat amount of [concept_escalation] added each week to every [concept_diplomatic_play] this country is the target of. The result is floored at 0. Combine it with the matching #V _mult#! to scale it.",
+  "es": "Cantidad fija de [concept_escalation|l] que se suma cada semana a toda [concept_diplomatic_play|l] de la que este país es objetivo. El resultado tiene un mínimo de 0. Combínalo con el #V _mult#! correspondiente para escalarlo."
  },
  "country_defender_diplomatic_play_escalation_weekly_mult": {
   "en": "Weekly Escalation in [Concept('concept_diplomatic_play', 'Diplomatic Plays')] Targeting You",
@@ -408,16 +408,16 @@
   "es": "Aumenta o reduce lo radical que es el movimiento ecologista de este país. Las políticas climáticas nacionales en vigor lo reducen."
  },
  "country_family_limitation_literacy_mult": {
-  "en": "Family Limitation Among the Literate[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "es": "Limitación familiar entre los alfabetizados[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Family Limitation Among the Literate[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "es": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Limitación familiar entre los alfabetizados[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "country_family_limitation_literacy_mult_desc": {
-  "en": "How readily a people who nearly all read take up family limitation, stopping at the family size they want by methods older than any modern one. A state church slows it; a secular state speeds it. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
-  "es": "Con qué facilidad adopta la limitación familiar un pueblo en el que casi todos saben leer, deteniéndose en el tamaño de familia que desea mediante métodos más antiguos que cualquiera moderno. Una iglesia estatal la frena; un Estado laico la acelera. Lo usa el censo en la pestaña de Demografía.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+  "en": "How readily a people who nearly all read take up family limitation, stopping at the family size they want by methods older than any modern one. A state church slows it. A secular state speeds it. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "es": "Con qué facilidad adopta la limitación familiar un pueblo en el que casi todos saben leer, deteniéndose en el tamaño de familia que desea mediante métodos más antiguos que cualquiera moderno. Una iglesia estatal la frena. Un Estado laico la acelera. Lo usa el censo en la pestaña de Demografía.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "country_family_policy_upkeep_mult": {
-  "en": "Family Policy Upkeep[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "es": "Mantenimiento de la política familiar[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Family Policy Upkeep[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "es": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Mantenimiento de la política familiar[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "country_family_policy_upkeep_mult_desc": {
   "en": "The money upkeep of the Family Policy measures that cost money: $te_demog_ms_child_allowance$, $te_demog_ms_family_housing$, $te_demog_ms_parental_leave$ and $te_demog_ms_free_contraception$. A running measure's upkeep follows a change at the country's next yearly count. Used by the Family Policy section of the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
@@ -462,6 +462,14 @@
  "country_firm_secret_exposure_add_desc": {
   "en": "An increase or decrease, in points, to the yearly chance that each of a firm's secrets is exposed. A captured regulator and secret campaign money are such secrets. Proof against an unproven cartel is found at the same chance. A captured regulator lowers the chance of finding proof against its own firm's cartel. The chance stays between 0% and 50%.",
   "es": "Un aumento o una disminución, en puntos, de la probabilidad anual de que se revele cada uno de los secretos de una empresa. Un regulador cooptado y el dinero de campaña secreto son secretos de este tipo. Las pruebas contra un cártel sin pruebas se encuentran con la misma probabilidad. Un regulador cooptado reduce la probabilidad de encontrar pruebas contra el cártel de su propia empresa. La probabilidad se mantiene entre 0% y 50%."
+ },
+ "country_friction_heritage_weight_add": {
+  "en": "[concept_cultural_friction] Heritage Weight",
+  "es": "Peso de la herencia en la [concept_cultural_friction|l]"
+ },
+ "country_friction_heritage_weight_add_desc": {
+  "en": "An increase or decrease to how much a newcomer's heritage counts toward Cultural Friction.",
+  "es": "Aumento o reducción de cuánto cuenta la herencia de un recién llegado para la Fricción cultural."
  },
  "country_gm_monument_ceremonial_share_add": {
   "en": "Grandeur of Every Monument in Legitimacy and Authority",
@@ -1003,9 +1011,13 @@
   "en": "Added, in points, to the government's chance of winning its case against a firm exposed hiring men to break its workers' strikes. It counts in full whatever the [concept_judicial_independence], and the chance stays between 5% and 95%.",
   "es": "Se suma, en puntos, a la probabilidad del gobierno de ganar su caso contra una empresa descubierta contratando hombres para romper las huelgas de sus trabajadores. Cuenta íntegramente sea cual sea la [concept_judicial_independence|l], y la probabilidad se mantiene entre 5% y 95%."
  },
+ "country_legislative_override_capacity_add": {
+  "en": "[Concept('concept_legislative_override_capacity','Legislative Override Capacity')]",
+  "es": "[Concept('concept_legislative_override_capacity','Capacidad de anulación legislativa')]"
+ },
  "country_legislative_override_capacity_add_desc": {
-  "en": "How easily this regime can bypass the normal legislative process. At 2 or more, the regime can decisively push laws through despite [Concept('concept_interest_group','Interest Group')] opposition; at 4 or more, it can force them through outright. Each point also trims the [concept_authority] cost — modestly below +5 (about -3% at +2, -9% at +4) and steeply beyond it (about -20% at +5, -50% at +8, -75% at +16). Forcing a law temporarily depletes capacity, recovering over about five years, so capacity above a threshold acts as a buffer that lets the regime act again sooner and at higher tiers. Authoritarian governance, suppressive policies, centralized state structures, surveillance technology, state institutions (policing, thought control, propaganda), and certain power bloc principles raise capacity; democratic suffrage, decentralization, feudal arrangements, and protected liberties lower it.",
-  "es": "Con qué facilidad puede este régimen saltarse el proceso legislativo normal. Con 2 o más, el régimen puede sacar adelante leyes de forma decisiva pese a la oposición de [Concept('concept_interest_group','grupos de interés')]; con 4 o más, puede imponerlas por completo. Cada punto también reduce el coste de [concept_authority|l]: de forma modesta por debajo de +5 (aproximadamente -3% con +2 y -9% con +4) y de forma pronunciada por encima (aproximadamente -20% con +5, -50% con +8 y -75% con +16). Imponer una ley agota temporalmente la capacidad, que se recupera en unos cinco años, de modo que la capacidad por encima de un umbral actúa como colchón que permite al régimen actuar de nuevo antes y en niveles superiores. La gobernanza autoritaria, las políticas represivas, las estructuras estatales centralizadas, la tecnología de vigilancia, las instituciones estatales (policía, control del pensamiento, propaganda) y ciertos principios de bloque de poder aumentan la capacidad; el sufragio democrático, la descentralización, los regímenes feudales y las libertades protegidas la reducen."
+  "en": "How easily this regime can bypass the normal legislative process. At 2 or more, the regime can decisively push laws through despite [Concept('concept_interest_group','Interest Group')] opposition. At 4 or more, the regime can force laws through outright.\\n\\nEach point also trims the [concept_authority] cost. The trim is modest below +5 (about -3% at +2 and -9% at +4) and steep beyond it (about -20% at +5, -50% at +8 and -75% at +16).\\n\\nForcing a law temporarily depletes capacity, which recovers over about five years. Capacity above a threshold therefore acts as a buffer that lets the regime act again sooner and at higher tiers.\\n\\nAuthoritarian governance, suppressive policies, centralized state structures, surveillance technology, state institutions (policing, thought control, propaganda) and certain power bloc principles raise capacity. Democratic suffrage, decentralization, feudal arrangements and protected liberties lower it.",
+  "es": "Con qué facilidad puede este régimen saltarse el proceso legislativo normal. Con 2 o más, el régimen puede sacar adelante leyes de forma decisiva pese a la oposición de [Concept('concept_interest_group','grupos de interés')]. Con 4 o más, el régimen puede imponerlas por completo.\\n\\nCada punto también reduce el coste de [concept_authority|l]. La reducción es modesta por debajo de +5 (aproximadamente -3% con +2 y -9% con +4) y pronunciada por encima (aproximadamente -20% con +5, -50% con +8 y -75% con +16).\\n\\nImponer una ley agota temporalmente la capacidad, que se recupera en unos cinco años. Por eso la capacidad por encima de un umbral actúa como colchón que permite al régimen actuar de nuevo antes y en niveles superiores.\\n\\nLa gobernanza autoritaria, las políticas represivas, las estructuras estatales centralizadas, la tecnología de vigilancia, las instituciones estatales (policía, control del pensamiento, propaganda) y ciertos principios de bloque de poder aumentan la capacidad. El sufragio democrático, la descentralización, los regímenes feudales y las libertades protegidas la reducen."
  },
  "country_legitimacy_from_votes_if_elected_add": {
   "en": "[concept_legitimacy] from Votes, with an Elected Government",
@@ -1024,8 +1036,8 @@
   "es": "Cambio en el umbral de [concept_power_bloc_leverage|l] para que un [concept_power_bloc_leader|l] invite a un país a su [concept_power_bloc|l]."
  },
  "country_longevity_care_price_fall_mult": {
-  "en": "Longevity Care Price Fall[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "es": "Caída del precio de la medicina de la longevidad[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Longevity Care Price Fall[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "es": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Caída del precio de la medicina de la longevidad[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "country_longevity_care_price_fall_mult_desc": {
   "en": "How much faster the market price of longevity care falls each year, bringing it within reach of poorer people sooner. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
@@ -1132,8 +1144,8 @@
   "es": "Progreso del [concept_nuclear_program|l]"
  },
  "country_nuclear_program_progress_mult_desc": {
-  "en": "Multiplies the rate at which this country's [concept_nuclear_program] progress accrues. Values greater than 0 speed progress; negative values slow it.",
-  "es": "Multiplica el ritmo al que se acumula el progreso del [concept_nuclear_program|l] de este país. Los valores mayores que 0 aceleran el progreso; los negativos lo ralentizan."
+  "en": "Multiplies the rate at which this country's [concept_nuclear_program] progress accrues. Values greater than 0 speed progress. Negative values slow it.",
+  "es": "Multiplica el ritmo al que se acumula el progreso del [concept_nuclear_program|l] de este país. Los valores mayores que 0 aceleran el progreso. Los negativos lo ralentizan."
  },
  "country_nuclear_weapon_attack_success_add": {
   "en": "[concept_nuclear_strike] Success Chance",
@@ -1196,8 +1208,8 @@
   "es": "Escalada semanal en [Concept('concept_diplomatic_play', 'jugadas diplomáticas')] a las que te has unido"
  },
  "country_participant_diplomatic_play_escalation_weekly_add_desc": {
-  "en": "A flat amount of [concept_escalation] added each week to every [concept_diplomatic_play] this country is a committed participant in (either side). Floored at 0; stacks with the role-specific aggressor / defender contributions when applicable.",
-  "es": "Cantidad fija de [concept_escalation|l] que se suma cada semana a toda [concept_diplomatic_play|l] en la que este país participa de forma comprometida (en cualquiera de los dos bandos). Con un mínimo de 0; se acumula con las aportaciones específicas del agresor y del defensor cuando corresponda."
+  "en": "A flat amount of [concept_escalation] added each week to every [concept_diplomatic_play] this country is a committed participant in, on either side. The result is floored at 0. When the country is also the aggressor or the defender, this stacks with that role's contribution.",
+  "es": "Cantidad fija de [concept_escalation|l] que se suma cada semana a toda [concept_diplomatic_play|l] en la que este país participa de forma comprometida, en cualquiera de los dos bandos. El resultado tiene un mínimo de 0. Cuando el país es además el agresor o el defensor, se acumula con la aportación de ese papel."
  },
  "country_participant_diplomatic_play_escalation_weekly_mult": {
   "en": "Weekly Escalation in [Concept('concept_diplomatic_play', 'Diplomatic Plays')] You Joined",
@@ -1212,8 +1224,8 @@
   "es": "Velocidad de ajuste del tipo de interés oficial"
  },
  "country_policy_rate_drift_speed_mult_desc": {
-  "en": "How quickly the policy rate closes on the target your central bank is steering for. At the baseline it covers about a third of a point a month, so a small change of course takes seasons rather than weeks. While inflation is far from its target too, it covers up to a sixth of the distance a month, so a bank chasing a runaway inflation closes most of the way in about a year.",
-  "es": "Con qué rapidez se acerca el tipo de interés oficial al objetivo hacia el que dirige tu banco central. En el valor base recorre aproximadamente un tercio de punto al mes, de modo que un pequeño cambio de rumbo tarda estaciones y no semanas. Mientras la inflación también está lejos de su objetivo, recorre hasta una sexta parte de la distancia al mes, así que un banco que persigue una inflación desbocada recorre la mayor parte del camino en aproximadamente un año."
+  "en": "How quickly the policy rate closes on the target your central bank is steering for. At the baseline, the rate moves at least about 0.33 points a month, so a small change of course takes seasons rather than weeks. While inflation is also far from its target, the rate moves up to about 17% of the distance a month. A bank chasing a runaway inflation therefore closes most of the way in about a year.",
+  "es": "Con qué rapidez se acerca el tipo de interés oficial al objetivo hacia el que dirige tu banco central. En el valor base, el tipo se mueve al menos unos 0,33 puntos al mes, de modo que un pequeño cambio de rumbo tarda estaciones y no semanas. Mientras la inflación también está lejos de su objetivo, el tipo se mueve hasta cerca del 17% de la distancia al mes. Así, un banco que persigue una inflación desbocada recorre la mayor parte del camino en aproximadamente un año."
  },
  "country_policy_rate_floor_add": {
   "en": "Lowest Policy Rate",
@@ -1222,6 +1234,126 @@
  "country_policy_rate_floor_add_desc": {
   "en": "The lowest rate your central bank is able to set. Normally nothing below zero: charge savers to keep money in a bank and they will keep it in cash instead. A currency with no cash to keep can be pushed past that point.",
   "es": "El tipo más bajo que tu banco central puede fijar. Normalmente nada por debajo de cero: si cobras a los ahorradores por tener dinero en un banco, lo guardarán en efectivo. Una moneda sin efectivo que guardar puede llevarse más allá de ese punto."
+ },
+ "country_pv_asm_cost_mult": {
+  "en": "Assembly and Uniform Restrictions Upkeep",
+  "es": "Mantenimiento de Restricciones de reunión y uniformes"
+ },
+ "country_pv_asm_cost_mult_desc": {
+  "en": "How much more or less authority each organization under assembly and uniform restrictions takes.",
+  "es": "Cuánta más o menos autoridad consume cada organización sujeta a restricciones de reunión y uniformes."
+ },
+ "country_pv_champ_cost_mult": {
+  "en": "National Champion Upkeep",
+  "es": "Mantenimiento de Campeones nacionales"
+ },
+ "country_pv_champ_cost_mult_desc": {
+  "en": "How much more or less authority each National Champion takes. A champion never costs less than 25% of its base.",
+  "es": "Cuánta más o menos autoridad consume cada Campeón nacional. Un campeón nunca cuesta menos del 25% de su base."
+ },
+ "country_pv_excl_cost_mult": {
+  "en": "Exclusive Representation Upkeep",
+  "es": "Mantenimiento de Representación exclusiva"
+ },
+ "country_pv_excl_cost_mult_desc": {
+  "en": "How much more or less authority each organization with exclusive representation takes.",
+  "es": "Cuánta más o menos autoridad consume cada organización con representación exclusiva."
+ },
+ "country_pv_gold_cost_mult": {
+  "en": "Golden Share Upkeep",
+  "es": "Mantenimiento de la acción de oro"
+ },
+ "country_pv_gold_cost_mult_desc": {
+  "en": "How much more or less bureaucracy each golden share the state holds in a firm takes.",
+  "es": "Cuánta más o menos burocracia consume cada acción de oro que el Estado tiene en una empresa."
+ },
+ "country_pv_ip_cost_mult": {
+  "en": "Compulsory Licensing Upkeep",
+  "es": "Mantenimiento de licencias obligatorias"
+ },
+ "country_pv_ip_cost_mult_desc": {
+  "en": "How much more or less authority each firm whose patents are licensed by order takes.",
+  "es": "Cuánta más o menos autoridad consume cada empresa cuyas patentes se licencian por orden."
+ },
+ "country_pv_media_cost_mult": {
+  "en": "State Media Access Upkeep",
+  "es": "Mantenimiento del acceso a los medios estatales"
+ },
+ "country_pv_media_cost_mult_desc": {
+  "en": "How much more or less authority each organization with access to the state's media takes.",
+  "es": "Cuánta más o menos autoridad consume cada organización con acceso a los medios del Estado."
+ },
+ "country_pv_media_legit_add": {
+  "en": "State Media Access Legitimacy Cost",
+  "es": "Coste de legitimidad del acceso a los medios estatales"
+ },
+ "country_pv_media_legit_add_desc": {
+  "en": "The legitimacy each grant of access to the state's media costs while it stands.",
+  "es": "La legitimidad que cuesta cada concesión de acceso a los medios del Estado mientras dure."
+ },
+ "country_pv_ovo_cost_mult": {
+  "en": "Special Oversight Upkeep, Organizations",
+  "es": "Mantenimiento de la supervisión especial: organizaciones"
+ },
+ "country_pv_ovo_cost_mult_desc": {
+  "en": "How much more or less bureaucracy each organization under special oversight takes.",
+  "es": "Cuánta más o menos burocracia consume cada organización bajo supervisión especial."
+ },
+ "country_pv_ovs_cost_mult": {
+  "en": "Special Oversight Upkeep, Firms",
+  "es": "Mantenimiento de la supervisión especial: empresas"
+ },
+ "country_pv_ovs_cost_mult_desc": {
+  "en": "How much more or less bureaucracy each firm under special oversight takes.",
+  "es": "Cuánta más o menos burocracia consume cada empresa bajo supervisión especial."
+ },
+ "country_pv_pat_cost_mult": {
+  "en": "Patronage Upkeep",
+  "es": "Mantenimiento del clientelismo"
+ },
+ "country_pv_pat_cost_mult_desc": {
+  "en": "How much more or less bureaucracy and authority each grant of patronage appointments takes. A grant never costs less than 25% of its base.",
+  "es": "Cuánta más o menos burocracia y autoridad consume cada concesión de nombramientos clientelares. Una concesión nunca cuesta menos del 25% de su base."
+ },
+ "country_pv_pat_legit_add": {
+  "en": "Patronage Legitimacy Cost",
+  "es": "Coste de legitimidad del clientelismo"
+ },
+ "country_pv_pat_legit_add_desc": {
+  "en": "The legitimacy each grant of patronage appointments costs while it stands.",
+  "es": "La legitimidad que cuesta cada concesión de nombramientos clientelares mientras dure."
+ },
+ "country_pv_proc_cost_mult": {
+  "en": "Procurement Contract Upkeep",
+  "es": "Mantenimiento de contratos de compras públicas"
+ },
+ "country_pv_proc_cost_mult_desc": {
+  "en": "How much more or less authority each procurement contract takes. The contract's weekly payments follow the firm, not the law. A contract never costs less than 25% of its base authority.",
+  "es": "Cuánta más o menos autoridad consume cada contrato de compras públicas. Los pagos semanales del contrato dependen de la empresa, no de la ley. Un contrato nunca cuesta menos del 25% de su autoridad base."
+ },
+ "country_pv_seat_cost_mult": {
+  "en": "Council Seat Upkeep",
+  "es": "Mantenimiento de escaños en el consejo"
+ },
+ "country_pv_seat_cost_mult_desc": {
+  "en": "How much more or less authority each council seat granted to a firm takes. A seat never costs less than 25% of its base.",
+  "es": "Cuánta más o menos autoridad consume cada escaño en el consejo concedido a una empresa. Un escaño nunca cuesta menos del 25% de su base."
+ },
+ "country_pv_thr_cost_mult": {
+  "en": "Throttling Upkeep",
+  "es": "Mantenimiento del estrangulamiento"
+ },
+ "country_pv_thr_cost_mult_desc": {
+  "en": "How much more or less authority each organization whose outlets are throttled takes.",
+  "es": "Cuánta más o menos autoridad consume cada organización cuyos medios de difusión están estrangulados."
+ },
+ "country_pv_util_cost_mult": {
+  "en": "Public Utility Designation Upkeep",
+  "es": "Mantenimiento de la designación de Servicio público"
+ },
+ "country_pv_util_cost_mult_desc": {
+  "en": "How much more or less bureaucracy and authority each firm designated a public utility takes.",
+  "es": "Cuánta más o menos burocracia y autoridad consume cada empresa designada servicio público."
  },
  "country_rights_law_enactment_success_add": {
   "en": "Enactment Success of Rights Laws",
@@ -1236,8 +1368,8 @@
   "es": "Prima de riesgo"
  },
  "country_risk_premium_add_desc": {
-  "en": "The part of a government's borrowing rate that comes from what is #b happening#!: the state of the financial cycle, emergency interventions, the outcome of banking crises, the weight of debt already owed, and any default in living memory. It is charged #b on top of#! the country's credit standing, after the floor that standing cannot fall below — so a crisis always costs a country, however sound its finances, and relief measures can pull the charge back down again.",
-  "es": "La parte del tipo de endeudamiento de un gobierno que depende de lo que #b está ocurriendo#!: el estado del ciclo financiero, las intervenciones de emergencia, el desenlace de las crisis bancarias, el peso de la deuda ya contraída y cualquier impago en la memoria viva. Se cobra #b por encima de#! la solvencia crediticia del país, después del mínimo por debajo del cual esta no puede caer, de modo que una crisis siempre le cuesta a un país, por muy sanas que estén sus finanzas, y las medidas de alivio pueden volver a reducir el recargo."
+  "en": "The part of a government's borrowing rate that comes from what is #b happening#!. It covers the state of the financial cycle, emergency interventions, the outcome of banking crises, the weight of debt already owed and any default in living memory. The country pays it #b on top of#! its credit standing, after the floor that standing cannot fall below. A crisis therefore always costs a country, however sound its finances, and relief measures can pull the charge back down again.",
+  "es": "La parte del tipo de endeudamiento de un gobierno que depende de lo que #b está ocurriendo#!. Incluye el estado del ciclo financiero, las intervenciones de emergencia, el desenlace de las crisis bancarias, el peso de la deuda ya contraída y cualquier impago en la memoria viva. El país lo paga #b por encima de#! su solvencia crediticia, después del mínimo por debajo del cual esta no puede caer. Por eso una crisis siempre le cuesta a un país, por muy sanas que estén sus finanzas, y las medidas de alivio pueden volver a reducir el recargo."
  },
  "country_seabed_claim_floor_add": {
   "en": "Unused Seabed Claims Kept Each January",
@@ -1292,32 +1424,32 @@
   "es": "Desfase de las [concept_sol_expectations|l] de los [concept_lower_strata|l]"
  },
  "country_sol_expectations_lower_offset_add_desc": {
-  "en": "Adjusts how much the lower class expects relative to the country average. Positive values raise the expectations of the poor; negative values mean they are more accustomed to hardship.",
-  "es": "Ajusta cuánto espera la clase baja en relación con la media del país. Los valores positivos elevan las expectativas de los pobres; los negativos significan que están más acostumbrados a las penurias."
+  "en": "Adjusts how much the lower class expects relative to the country average. Positive values raise the expectations of the poor. Negative values mean they are more accustomed to hardship.",
+  "es": "Ajusta cuánto espera la clase baja en relación con la media del país. Los valores positivos elevan las expectativas de los pobres. Los negativos significan que están más acostumbrados a las penurias."
  },
  "country_sol_expectations_lower_offset_mult": {
   "en": "[concept_sol_expectations] [concept_lower_strata] Offset Scale",
   "es": "Escala del desfase de las [concept_sol_expectations|l] de los [concept_lower_strata|l]"
  },
  "country_sol_expectations_lower_offset_mult_desc": {
-  "en": "Percentage scaling of the lower class expectation offset. Positive values amplify their expectations; negative values dampen them.",
-  "es": "Escalado porcentual del desfase de expectativas de la clase baja. Los valores positivos amplifican sus expectativas; los negativos las atenúan."
+  "en": "Percentage scaling of the lower class expectation offset. Positive values amplify their expectations. Negative values dampen them.",
+  "es": "Escalado porcentual del desfase de expectativas de la clase baja. Los valores positivos amplifican sus expectativas. Los negativos las atenúan."
  },
  "country_sol_expectations_middle_offset_add": {
   "en": "[concept_sol_expectations] [concept_middle_strata] Offset",
   "es": "Desfase de las [concept_sol_expectations|l] de los [concept_middle_strata|l]"
  },
  "country_sol_expectations_middle_offset_add_desc": {
-  "en": "Adjusts how much the middle class expects relative to the country average. Positive values raise middle-class expectations; negative values make them more accepting of modest living standards.",
-  "es": "Ajusta cuánto espera la clase media en relación con la media del país. Los valores positivos elevan las expectativas de la clase media; los negativos la hacen más conforme con un nivel de vida modesto."
+  "en": "Adjusts how much the middle class expects relative to the country average. Positive values raise middle-class expectations. Negative values make them more accepting of modest living standards.",
+  "es": "Ajusta cuánto espera la clase media en relación con la media del país. Los valores positivos elevan las expectativas de la clase media. Los negativos la hacen más conforme con un nivel de vida modesto."
  },
  "country_sol_expectations_middle_offset_mult": {
   "en": "[concept_sol_expectations] [concept_middle_strata] Offset Scale",
   "es": "Escala del desfase de las [concept_sol_expectations|l] de los [concept_middle_strata|l]"
  },
  "country_sol_expectations_middle_offset_mult_desc": {
-  "en": "Percentage scaling of the middle class expectation offset. Positive values amplify their expectations; negative values dampen them.",
-  "es": "Escalado porcentual del desfase de expectativas de la clase media. Los valores positivos amplifican sus expectativas; los negativos las atenúan."
+  "en": "Percentage scaling of the middle class expectation offset. Positive values amplify their expectations. Negative values dampen them.",
+  "es": "Escalado porcentual del desfase de expectativas de la clase media. Los valores positivos amplifican sus expectativas. Los negativos las atenúan."
  },
  "country_sol_expectations_offset_mult": {
   "en": "[concept_sol_expectations] Offset Scale",
@@ -1356,24 +1488,24 @@
   "es": "Desfase del objetivo de las [concept_sol_expectations|l]"
  },
  "country_sol_expectations_target_add_desc": {
-  "en": "Offsets the target that the population's [concept_sol_expectations] converge toward. Positive values mean people permanently expect more than their actual [concept_sol]; negative values mean they expect less.",
-  "es": "Desplaza el objetivo hacia el que convergen las [concept_sol_expectations|l] de la población. Los valores positivos implican que la gente espera de forma permanente más que su [concept_sol|l] real; los negativos, que espera menos."
+  "en": "Offsets the target that the population's [concept_sol_expectations] converge toward. Positive values mean people permanently expect more than their actual [concept_sol]. Negative values mean they expect less.",
+  "es": "Desplaza el objetivo hacia el que convergen las [concept_sol_expectations|l] de la población. Los valores positivos implican que la gente espera de forma permanente más que su [concept_sol|l] real. Los negativos, que espera menos."
  },
  "country_sol_expectations_upper_offset_add": {
   "en": "[concept_sol_expectations] [concept_upper_strata] Offset",
   "es": "Desfase de las [concept_sol_expectations|l] de los [concept_upper_strata|l]"
  },
  "country_sol_expectations_upper_offset_add_desc": {
-  "en": "Adjusts how much the upper class expects relative to the country average. Positive values mean the wealthy expect even more luxury; negative values mean they are more in touch with common living standards.",
-  "es": "Ajusta cuánto espera la clase alta en relación con la media del país. Los valores positivos implican que los ricos esperan aún más lujo; los negativos, que están más en contacto con el nivel de vida común."
+  "en": "Adjusts how much the upper class expects relative to the country average. Positive values mean the wealthy expect even more luxury. Negative values mean they are more in touch with common living standards.",
+  "es": "Ajusta cuánto espera la clase alta en relación con la media del país. Los valores positivos implican que los ricos esperan aún más lujo. Los negativos, que están más en contacto con el nivel de vida común."
  },
  "country_sol_expectations_upper_offset_mult": {
   "en": "[concept_sol_expectations] [concept_upper_strata] Offset Scale",
   "es": "Escala del desfase de las [concept_sol_expectations|l] de los [concept_upper_strata|l]"
  },
  "country_sol_expectations_upper_offset_mult_desc": {
-  "en": "Percentage scaling of the upper class expectation offset. Positive values amplify their expectations; negative values dampen them.",
-  "es": "Escalado porcentual del desfase de expectativas de la clase alta. Los valores positivos amplifican sus expectativas; los negativos las atenúan."
+  "en": "Percentage scaling of the upper class expectation offset. Positive values amplify their expectations. Negative values dampen them.",
+  "es": "Escalado porcentual del desfase de expectativas de la clase alta. Los valores positivos amplifican sus expectativas. Los negativos las atenúan."
  },
  "country_solar_receiver_max_level_add": {
   "en": "Available Solar Receiver Slots",
@@ -1494,6 +1626,22 @@
  "country_st_res_ammunition_decay_add_desc": {
   "en": "Fraction of the ammunition stockpile lost to degradation per year.",
   "es": "Fracción de las existencias de munición que se pierde cada año por degradación."
+ },
+ "country_st_res_antimatter_capacity_add": {
+  "en": "$antimatter$ Reserve Capacity",
+  "es": "Capacidad de reserva de $antimatter$"
+ },
+ "country_st_res_antimatter_capacity_add_desc": {
+  "en": "Maximum antimatter that can be held in the national strategic reserve.",
+  "es": "Antimateria máxima que se puede almacenar en la reserva estratégica nacional."
+ },
+ "country_st_res_antimatter_decay_add": {
+  "en": "$antimatter$ Reserve Decay",
+  "es": "Deterioro de la reserva de $antimatter$"
+ },
+ "country_st_res_antimatter_decay_add_desc": {
+  "en": "Fraction of the antimatter stockpile lost per year. Magnetic traps leak, and whatever touches the walls annihilates.",
+  "es": "Fracción de la reserva de antimateria que se pierde por año. Las trampas magnéticas tienen fugas, y lo que toca las paredes se aniquila."
  },
  "country_st_res_artillery_capacity_add": {
   "en": "$artillery$ Reserve Capacity",
@@ -1772,16 +1920,16 @@
   "es": "Señoreaje de la [concept_banking_common_currency|l]"
  },
  "country_te_mon_issuer_seigniorage_gdp_add_desc": {
-  "en": "What the leader mints a year, as a share of its own GDP, once a member has adopted its currency: the figure times the currency's [concept_banking_currency_reach], before its bonuses to [concept_budget_minting], which multiply it as they do everything it mints. With $law_digital_currency$ and all five finance technologies the leader mints #v 75%#! more.",
-  "es": "Lo que el líder acuña al año, como parte de su propio PIB, cuando un miembro ha adoptado su moneda: la cifra multiplicada por el [concept_banking_currency_reach|l] de la moneda, antes de sus bonificaciones a [concept_budget_minting|l], que la multiplican como multiplican todo lo que acuña. Con $law_digital_currency$ y las cinco tecnologías financieras, el líder acuña #v 75%#! más."
+  "en": "What the leader mints a year, as a share of its own GDP, once a member has adopted its currency. The leader mints this figure times the currency's [concept_banking_currency_reach], before its bonuses to [concept_budget_minting]. Those bonuses multiply the result, as they do everything the leader mints. With $law_digital_currency$ and all five finance technologies the leader mints #v 75%#! more.",
+  "es": "Lo que el líder acuña al año, como parte de su propio PIB, cuando un miembro ha adoptado su moneda. El líder acuña esta cifra multiplicada por el [concept_banking_currency_reach|l] de la moneda, antes de sus bonificaciones a [concept_budget_minting|l]. Esas bonificaciones multiplican el resultado, como multiplican todo lo que acuña el líder. Con $law_digital_currency$ y las cinco tecnologías financieras, el líder acuña #v 75%#! más."
  },
  "country_te_mon_minting_gdp_add": {
   "en": "Money Created a Year, of GDP",
   "es": "Dinero creado al año, del PIB"
  },
  "country_te_mon_minting_gdp_add_desc": {
-  "en": "Spending your bank pays for with money it creates rather than money you borrow. The figure is before your bonuses to [concept_budget_minting], which multiply it as they do everything you mint: with $law_digital_currency$ and all five finance technologies you mint #v 75%#! more, and less while your $banking_dash_mon_band_label$ is $banking_dash_price_band_very_high$ or $banking_dash_price_band_hyper$. For a small economy, a step adds about 20% to an ordinary mint. The ordinary mint stops growing past a certain size, so for a large economy a step adds a good deal more.",
-  "es": "Gasto que tu banco paga con dinero que crea en lugar de dinero que pides prestado. La cifra es previa a tus bonificaciones a [concept_budget_minting|l], que la multiplican como multiplican todo lo que acuñas: con $law_digital_currency$ y las cinco tecnologías financieras acuñas #v 75%#! más, y menos mientras tu $banking_dash_mon_band_label$ es $banking_dash_price_band_very_high$ o $banking_dash_price_band_hyper$. Para una economía pequeña, un escalón añade en torno a un 20% a una acuñación ordinaria. La acuñación ordinaria deja de crecer a partir de cierto tamaño, así que para una economía grande un escalón añade bastante más."
+  "en": "Spending your bank pays for with money it creates rather than money you borrow. The figure is before your bonuses to [concept_budget_minting]. Those bonuses multiply it, as they do everything you mint, and with $law_digital_currency$ and all five finance technologies you mint #v 75%#! more. You mint less while your $banking_dash_mon_band_label$ is $banking_dash_price_band_very_high$ or $banking_dash_price_band_hyper$. For a small economy, a step adds about 20% to an ordinary mint. The ordinary mint stops growing past a certain size, so for a large economy a step adds a good deal more.",
+  "es": "Gasto que tu banco paga con dinero que crea en lugar de dinero que pides prestado. La cifra es previa a tus bonificaciones a [concept_budget_minting|l]. Esas bonificaciones la multiplican, como multiplican todo lo que acuñas, y con $law_digital_currency$ y las cinco tecnologías financieras acuñas #v 75%#! más. Acuñas menos mientras tu $banking_dash_mon_band_label$ es $banking_dash_price_band_very_high$ o $banking_dash_price_band_hyper$. Para una economía pequeña, un escalón añade en torno a un 20% a una acuñación ordinaria. La acuñación ordinaria deja de crecer a partir de cierto tamaño, así que para una economía grande un escalón añade bastante más."
  },
  "country_te_mon_printing_pressure_add": {
   "en": "Price Pressure from Printed Money",
@@ -1831,6 +1979,30 @@
   "en": "Adds this many [concept_power_bloc_principle] slots to a [concept_power_bloc] this country leads, up to #v 8#! in all. The $rule_te_principle_slots_rule$ game rule's $setting_te_principle_slots_four$ setting turns these slots off.",
   "es": "Añade esta cantidad de cupos de [Concept('concept_power_bloc_principle', 'principios')] a un [concept_power_bloc|l] que este país dirige, hasta un total de #v 8#!. El ajuste $setting_te_principle_slots_four$ de la regla de juego $rule_te_principle_slots_rule$ desactiva estos cupos."
  },
+ "country_te_rb_bloc_relief_max_mult": {
+  "en": "Relief from Cooperative Blocs",
+  "es": "Alivio de los bloques cooperativos"
+ },
+ "country_te_rb_bloc_relief_max_mult_desc": {
+  "en": "The most of the Regional Diversity drag that regional blocs relieve when they cooperate with the government, each by its share of the country.",
+  "es": "El máximo del lastre de la Diversidad regional que alivian los bloques regionales cuando cooperan con el gobierno, cada uno según su parte del país."
+ },
+ "country_te_rb_culture_diversity_mult": {
+  "en": "Regional Diversity from Other Cultures",
+  "es": "Diversidad regional de otras culturas"
+ },
+ "country_te_rb_culture_diversity_mult_desc": {
+  "en": "How much less a state whose people are mostly not of the primary cultures adds to the country's Regional Diversity. Regions that govern, teach and judge in their own languages pull less against the center. Faith and the economy count in full.",
+  "es": "Cuánto menos aporta a la Diversidad regional del país un estado cuya población no es en su mayoría de las culturas primarias. Las regiones que gobiernan, enseñan y juzgan en sus propias lenguas tiran menos contra el centro. La fe y la economía cuentan por completo."
+ },
+ "country_te_rb_diversity_weight_mult": {
+  "en": "Regional Diversity Borne",
+  "es": "Diversidad regional soportada"
+ },
+ "country_te_rb_diversity_weight_mult_desc": {
+  "en": "How much of the country's Regional Diversity weighs on its administration: fewer taxes collected in outlying states, a costlier bureaucracy and more radical movements.",
+  "es": "Cuánto de la Diversidad regional del país pesa sobre su administración: menos impuestos recaudados en los estados periféricos, una burocracia más cara y movimientos más radicales."
+ },
  "country_te_rc_pool_cap_share_add": {
   "en": "Members’ Research on the [concept_innovation] Cap",
   "es": "Investigación de los miembros sobre el tope de [concept_innovation|l]"
@@ -1868,8 +2040,8 @@
   "es": "Presión salarial"
  },
  "country_wage_pressure_add_desc": {
-  "en": "Standing upward pressure on prices coming from wages — how far above expectations inflation settles while these labor and welfare laws stand. Workers who can bargain, and workers with an income floor beneath them, cost employers more, and employers pass that on. It is tracked apart from every other source of inflation because the same laws pay it back when prices are under control: while inflation is in the #b stable band#!, every #v 0.1%#! of wage pressure also nudges down what your #b lower strata expect#! of life — the pay rise was real, so the disappointment is smaller — and adds to your #b financial momentum#!, because money that holds its value gets spent. Outside that band the dividend stops, and it is never paid to a #b command economy#! or a #b dollarized#! country, neither of which earned the stability it would be paid for. Once headline inflation reaches #v 8%#! these laws count a #b second time#!, as workers who expect prices to keep rising start bargaining for the rise in advance. Laws that suppress wages carry a negative figure instead, and are paid no dividend.",
-  "es": "Presión alcista permanente sobre los precios procedente de los salarios: cuánto por encima de las expectativas se sitúa la inflación mientras estas leyes laborales y de bienestar estén vigentes. Los trabajadores que pueden negociar, y los trabajadores con un ingreso mínimo garantizado bajo los pies, cuestan más a los empleadores, y los empleadores lo trasladan. Se contabiliza aparte de cualquier otra fuente de inflación porque esas mismas leyes lo devuelven cuando los precios están bajo control: mientras la inflación está en la #b banda estable#!, cada #v 0,1%#! de presión salarial también reduce un poco lo que #b esperan tus estratos bajos#! de la vida (el aumento de sueldo fue real, así que la decepción es menor) y suma a tu #b impulso financiero#!, porque el dinero que conserva su valor se gasta. Fuera de esa banda el dividendo se detiene, y nunca se paga a una #b economía planificada#! ni a un país #b dolarizado#!, que no se han ganado la estabilidad por la que se pagaría. Cuando la inflación general alcanza el #v 8%#! estas leyes cuentan #b por segunda vez#!, pues los trabajadores que esperan que los precios sigan subiendo empiezan a negociar el aumento por adelantado. Las leyes que suprimen los salarios llevan en cambio una cifra negativa y no reciben dividendo."
+  "en": "Standing upward pressure on prices coming from wages: how far above expectations inflation settles while these labor and welfare laws stand. Workers who can bargain, and workers with an income floor beneath them, cost employers more, and employers pass that on.\\n\\nThe game tracks wage pressure apart from every other source of inflation, because the same laws pay it back when prices are under control. While inflation is in the #b stable band#!, every #v 0.1%#! of wage pressure has two effects:\\n• It nudges down what your #b lower strata expect#! of life, since the pay rise was real and the disappointment is smaller.\\n• It adds to your #b financial momentum#!, because money that holds its value gets spent.\\n\\nOutside that band the dividend stops. A #b command economy#! or a #b dollarized#! country never receives it, since neither earned the stability it would be paid for. Once headline inflation reaches #v 8%#!, these laws count a #b second time#!, as workers who expect prices to keep rising start bargaining for the rise in advance. Laws that suppress wages carry a negative figure instead, and are paid no dividend.",
+  "es": "Presión alcista permanente sobre los precios procedente de los salarios: cuánto por encima de las expectativas se sitúa la inflación mientras estas leyes laborales y de bienestar estén vigentes. Los trabajadores que pueden negociar, y los trabajadores con un ingreso mínimo garantizado bajo los pies, cuestan más a los empleadores, y los empleadores lo trasladan.\\n\\nEl juego contabiliza la presión salarial aparte de cualquier otra fuente de inflación, porque esas mismas leyes la devuelven cuando los precios están bajo control. Mientras la inflación está en la #b banda estable#!, cada #v 0,1%#! de presión salarial tiene dos efectos:\\n• Reduce un poco lo que #b esperan tus estratos bajos#! de la vida, pues el aumento de sueldo fue real y la decepción es menor.\\n• Suma a tu #b impulso financiero#!, porque el dinero que conserva su valor se gasta.\\n\\nFuera de esa banda el dividendo se detiene. Una #b economía planificada#! o un país #b dolarizado#! nunca lo recibe, pues ninguno se ha ganado la estabilidad por la que se pagaría. Cuando la inflación general alcanza el #v 8%#!, estas leyes cuentan #b por segunda vez#!, pues los trabajadores que esperan que los precios sigan subiendo empiezan a negociar el aumento por adelantado. Las leyes que suprimen los salarios llevan en cambio una cifra negativa y no reciben dividendo."
  },
  "country_wealth_concentration_economy_add": {
   "en": "[concept_inheritance_concentration]: Economic Laws",
@@ -1892,8 +2064,8 @@
   "es": "[concept_inheritance_concentration]: bienes públicos"
  },
  "country_wealth_concentration_public_goods_add_desc": {
-  "en": "Moves every state's [concept_inheritance_concentration] target: whether health care, schooling and ideas are provided to all or sold to those who can pay. Private provision and strict intellectual property raise it; public provision lowers it.",
-  "es": "Mueve el objetivo de [concept_inheritance_concentration|l] de cada estado: si la atención sanitaria, la escolarización y las ideas se proporcionan a todos o se venden a quienes pueden pagarlas. La provisión privada y la propiedad intelectual estricta la aumentan; la provisión pública la reduce."
+  "en": "Moves every state's [concept_inheritance_concentration] target: whether health care, schooling and ideas are provided to all or sold to those who can pay. Private provision and strict intellectual property raise it. Public provision lowers it.",
+  "es": "Mueve el objetivo de [concept_inheritance_concentration|l] de cada estado: si la atención sanitaria, la escolarización y las ideas se proporcionan a todos o se venden a quienes pueden pagarlas. La provisión privada y la propiedad intelectual estricta la aumentan. La provisión pública la reduce."
  },
  "country_wealth_concentration_slavery_add": {
   "en": "[concept_inheritance_concentration]: Slavery",
@@ -1950,6 +2122,22 @@
  "goods_input_aeroplanes_mult_desc": {
   "en": "The amount of @aeroplanes! $aeroplanes$ consumed by buildings",
   "es": "Cantidad de $aeroplanes$ @aeroplanes! que consumen los edificios"
+ },
+ "goods_input_antimatter_add": {
+  "en": "@antimatter! $antimatter$ Input",
+  "es": "Insumo de @antimatter! $antimatter$"
+ },
+ "goods_input_antimatter_add_desc": {
+  "en": "The amount of @antimatter! $antimatter$ consumed by buildings",
+  "es": "La cantidad de @antimatter! $antimatter$ consumida por los edificios"
+ },
+ "goods_input_antimatter_mult": {
+  "en": "@antimatter! $antimatter$ Input",
+  "es": "Insumo de @antimatter! $antimatter$"
+ },
+ "goods_input_antimatter_mult_desc": {
+  "en": "The amount of @antimatter! $antimatter$ consumed by buildings",
+  "es": "La cantidad de @antimatter! $antimatter$ consumida por los edificios"
  },
  "goods_input_coal_mult": {
   "en": "@coal! $coal$ Input",
@@ -2230,6 +2418,22 @@
  "goods_output_advanced_materials_mult_desc": {
   "en": "The amount of @advanced_materials! $advanced_materials$ produced by buildings",
   "es": "Cantidad de $advanced_materials$ @advanced_materials! que producen los edificios"
+ },
+ "goods_output_antimatter_add": {
+  "en": "@antimatter! $antimatter$ Output",
+  "es": "Producción de @antimatter! $antimatter$"
+ },
+ "goods_output_antimatter_add_desc": {
+  "en": "The amount of @antimatter! $antimatter$ produced by buildings",
+  "es": "La cantidad de @antimatter! $antimatter$ producida por los edificios"
+ },
+ "goods_output_antimatter_mult": {
+  "en": "Building @antimatter! $antimatter$ output",
+  "es": "Producción de @antimatter! $antimatter$ de los edificios"
+ },
+ "goods_output_antimatter_mult_desc": {
+  "en": "A bonus or penalty to the amount of @antimatter! $antimatter$ produced by buildings",
+  "es": "Una bonificación o penalización a la cantidad de @antimatter! $antimatter$ producida por los edificios"
  },
  "goods_output_clothes_mult": {
   "en": "Building @clothes! $clothes$ output",
@@ -2659,6 +2863,14 @@
   "en": "A bonus or penalty to the amount of @wood! $wood$ produced by buildings",
   "es": "Bonificación o penalización a la cantidad de $wood$ @wood! que producen los edificios"
  },
+ "goods_output_works_investment_add": {
+  "en": "$works_investment$ Output",
+  "es": "Producción de $works_investment$"
+ },
+ "goods_output_works_investment_add_desc": {
+  "en": "The amount of $works_investment$ a headquarters makes to pay back the construction its firm's Build Works buy",
+  "es": "La cantidad de $works_investment$ que produce una sede para devolver la construcción que compran las obras de construcción de su empresa"
+ },
  "goods_trade_advantage_aeroplanes_mult": {
   "en": "[concept_trade_advantage] for [GetGoods('aeroplanes').GetName]",
   "es": "[concept_trade_advantage] de [GetGoods('aeroplanes').GetName]"
@@ -2776,8 +2988,8 @@
   "es": "Meses para salir de la intervención"
  },
  "power_bloc_te_cred_receivership_months_add_desc": {
-  "en": "A member's receivership ends after this many months in a row out of [concept_default] with its debt under a quarter of its ceiling.",
-  "es": "La intervención de un miembro termina tras tantos meses seguidos sin estar en [concept_default|l] con su deuda por debajo de una cuarta parte de su tope."
+  "en": "A member's receivership ends after this many months in a row out of [concept_default] with its debt under 25% of its ceiling.",
+  "es": "La intervención de un miembro termina tras tantos meses seguidos sin estar en [concept_default|l] con su deuda por debajo del 25% de su tope."
  },
  "power_bloc_te_cred_remittance_add": {
   "en": "Receivership Remittance",
@@ -2832,12 +3044,12 @@
   "es": "Fuerza del embargo tecnológico"
  },
  "power_bloc_technology_embargo_strength_add_desc": {
-  "en": "A $te_rc_technology_embargo$ cuts its target's [concept_technology_spread] by the bloc's share of the world's weekly [concept_innovation] times this figure, in percent, to at most 50%. At 100, a bloc with a third of the world's innovation cuts it by 33%.",
-  "es": "Un $te_rc_technology_embargo$ recorta la [concept_technology_spread|l] de su objetivo en la cuota del bloque en la [concept_innovation|l] semanal del mundo multiplicada por esta cifra, en porcentaje, hasta un máximo del 50%. Con 100, un bloque con un tercio de la innovación del mundo la recorta un 33%."
+  "en": "A $te_rc_technology_embargo$ cuts its target's [concept_technology_spread] by the bloc's share of the world's weekly [concept_innovation] times this figure, in percent. The cut is at most 50%. At 100, a bloc with 33% of the world's innovation cuts the spread by 33%.",
+  "es": "Un $te_rc_technology_embargo$ recorta la [concept_technology_spread|l] de su objetivo en la cuota del bloque en la [concept_innovation|l] semanal del mundo multiplicada por esta cifra, en porcentaje. El recorte es como máximo del 50%. Con 100, un bloque con el 33% de la innovación del mundo recorta la difusión en un 33%."
  },
  "state_ageing_rate_add": {
-  "en": "Aging in Longevity Care[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "es": "Envejecimiento en medicina de la longevidad[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Aging in Longevity Care[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "es": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Envejecimiento en medicina de la longevidad[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_ageing_rate_add_desc": {
   "en": "How much more slowly the bodies of people in longevity care age: at -10% a body ages nine-tenths of a year each year, at -100% it stops aging. Who is in care depends on the health laws, the augmentation laws and wealth. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
@@ -2860,24 +3072,24 @@
   "es": "Carbono extraído de la atmósfera en este lugar mediante métodos que solo retiran carbono, como la Captura directa del aire en una Planta de conversión de carbono. Es la cifra de Carbono capturado de la pestaña Clima del panel del mercado, y se resta del total del mercado después de las reducciones por políticas."
  },
  "state_backup_external_mortality_mult": {
-  "en": "Deaths from Violence and Accidents in Longevity Care[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "es": "Muertes por violencia y accidentes en medicina de la longevidad[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Deaths from Violence and Accidents in Longevity Care[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "es": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Muertes por violencia y accidentes en medicina de la longevidad[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_backup_external_mortality_mult_desc": {
   "en": "Deaths from violence and accidents among people in longevity care, whose minds are backed up and restored to a new body. The census takes it times the state's share of people in care. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "es": "Muertes por violencia y accidentes entre las personas en medicina de la longevidad, cuyas mentes se respaldan y se restauran en un cuerpo nuevo. El censo la multiplica por la proporción de personas del estado que reciben esa atención. Lo usa el censo en la pestaña de Demografía.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_backup_work_mortality_mult": {
-  "en": "Deaths at Work in Longevity Care[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "es": "Muertes en el trabajo en medicina de la longevidad[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Deaths at Work in Longevity Care[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "es": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Muertes en el trabajo en medicina de la longevidad[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_backup_work_mortality_mult_desc": {
   "en": "Deaths at work among people in longevity care, whose minds are backed up and restored to a new body. The census takes it times the state's share of people in care. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "es": "Muertes en el trabajo entre las personas en medicina de la longevidad, cuyas mentes se respaldan y se restauran en un cuerpo nuevo. El censo la multiplica por la proporción de personas del estado que reciben esa atención. Lo usa el censo en la pestaña de Demografía.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_birth_limit_relief_add": {
-  "en": "Rural Exemption from the Birth Limit[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "es": "Exención rural del Límite de natalidad[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Rural Exemption from the Birth Limit[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "es": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Exención rural del Límite de natalidad[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_birth_limit_relief_add_desc": {
   "en": "How much of the Birth Limit farm families are spared, by the state's share of $peasants$ and $farmers$. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
@@ -4723,6 +4935,14 @@
   "en": "Increases the maximum number of levels that [GetBuildingType('building_orbital_battlestation').GetName] can expand to in this state",
   "es": "Aumenta el número máximo de niveles a los que puede ampliarse [GetBuildingType('building_orbital_battlestation').GetName] en este estado"
  },
+ "state_building_orbital_defense_battery_max_level_add": {
+  "en": "[GetBuildingType('building_orbital_defense_battery').GetName] Max Level",
+  "es": "Nivel máximo de [GetBuildingType('building_orbital_defense_battery').GetName]"
+ },
+ "state_building_orbital_defense_battery_max_level_add_desc": {
+  "en": "Increases the maximum number of levels that [GetBuildingType('building_orbital_defense_battery').GetName] can expand to in this state",
+  "es": "Aumenta el número máximo de niveles a los que puede ampliarse [GetBuildingType('building_orbital_defense_battery').GetName] en este estado"
+ },
  "state_building_orient_express_sirkeci_terminal_max_level_add": {
   "en": "[GetBuildingType('building_orient_express_sirkeci_terminal').GetName] Max Level",
   "es": "Nivel máximo de [GetBuildingType('building_orient_express_sirkeci_terminal').GetName]"
@@ -5552,24 +5772,24 @@
   "es": "Aumenta el número máximo de niveles a los que puede ampliarse [GetBuildingType('building_zastava_kragujevac_arsenal').GetName] en este estado"
  },
  "state_child_labor_participation_add": {
-  "en": "Census: Children at Work[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "es": "Censo: niños que trabajan[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Census: Children at Work[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "es": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Censo: niños que trabajan[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_child_labor_participation_add_desc": {
   "en": "The share of children aged 10 to 14 who work. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "es": "La proporción de niños de 10 a 14 años que trabajan. Lo usa el censo en la pestaña de Demografía.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_chronic_mortality_mult": {
-  "en": "Deaths from Chronic Disease[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "es": "Muertes por enfermedades crónicas[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Deaths from Chronic Disease[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "es": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Muertes por enfermedades crónicas[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_chronic_mortality_mult_desc": {
   "en": "Deaths from the diseases of age, which poverty in old age makes more common. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "es": "Muertes por las enfermedades de la edad, que la pobreza en la vejez hace más frecuentes. Lo usa el censo en la pestaña de Demografía.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_chronic_treatment_add": {
-  "en": "Treatment of Chronic Disease[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "es": "Tratamiento de las enfermedades crónicas[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Treatment of Chronic Disease[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "es": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Tratamiento de las enfermedades crónicas[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_chronic_treatment_add_desc": {
   "en": "The share of deaths from the diseases of age that medicine can prevent where people can reach it. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
@@ -5604,8 +5824,8 @@
   "es": "Alivio del sol invernal"
  },
  "state_climate_sun_relief_add_desc": {
-  "en": "How far weather modification and the last technologies close the gap between a state's winter sun and a bright winter's, moving what its sunshine costs or draws in [concept_local_climate] this share of the way to a bright winter's draw.",
-  "es": "Hasta qué punto la modificación del clima y las últimas tecnologías cierran la brecha entre el sol invernal de un estado y el de un invierno luminoso, acercando en esta proporción lo que su sol cuesta o atrae en [concept_local_climate|l] al atractivo de un invierno luminoso."
+  "en": "How far weather modification and the last technologies close the gap between a state's winter sun and a bright winter's. The value is the share of the way that what the state's sunshine costs or draws in [concept_local_climate] moves to a bright winter's draw.",
+  "es": "Hasta qué punto la modificación del clima y las últimas tecnologías cierran la brecha entre el sol invernal de un estado y el de un invierno luminoso. El valor es la proporción del camino que recorre hacia el atractivo de un invierno luminoso lo que el sol del estado cuesta o atrae en [concept_local_climate|l]."
  },
  "state_climate_water_relief_add": {
   "en": "Water Supply",
@@ -5620,12 +5840,12 @@
   "es": "Alivio del invierno"
  },
  "state_climate_winter_relief_add_desc": {
-  "en": "How far heating, insulation and warm clothing close the gap between a state's winter and a mild one, moving what its winter costs or draws in [concept_local_climate] this share of the way to a mild winter's draw.",
-  "es": "Hasta qué punto la calefacción, el aislamiento y la ropa de abrigo cierran la brecha entre el invierno de un estado y uno suave, acercando en esta proporción lo que su invierno cuesta o atrae en [concept_local_climate|l] al atractivo de un invierno suave."
+  "en": "How far heating, insulation and warm clothing close the gap between a state's winter and a mild one. The value is the share of the way that what the state's winter costs or draws in [concept_local_climate] moves to a mild winter's draw.",
+  "es": "Hasta qué punto la calefacción, el aislamiento y la ropa de abrigo cierran la brecha entre el invierno de un estado y uno suave. El valor es la proporción del camino que recorre hacia el atractivo de un invierno suave lo que el invierno del estado cuesta o atrae en [concept_local_climate|l]."
  },
  "state_contraception_add": {
-  "en": "Contraception[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "es": "Anticoncepción[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Contraception[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "es": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Anticoncepción[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_contraception_add_desc": {
   "en": "The methods families have to space or limit births, beyond the traditional ones everyone has. How much of it people use depends on how many can read. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
@@ -5688,44 +5908,44 @@
   "es": "Bonificación o penalización al [concept_sol|l] de los colectivos que siguen esta religión personalizada"
  },
  "state_death_cause_chr_mult": {
-  "en": "Counted in Causes of Death under Chronic Illness[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "es": "Contado en Causas de muerte bajo Enfermedad crónica[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Counted in Causes of Death under Chronic Illness[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "es": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Contado en Causas de muerte bajo Enfermedad crónica[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_death_cause_chr_mult_desc": {
-  "en": "The deaths the mortality line beside it adds count under Chronic Illness in the Causes of Death section on the Demographics tab. The line beside it is what changes deaths; the census only reads this one.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
-  "es": "Las muertes que añade la línea de mortalidad contigua se cuentan como Enfermedad crónica en la sección Causas de muerte de la pestaña de Demografía. La línea contigua es la que cambia las muertes; el censo solo lee esta.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+  "en": "The deaths the mortality line beside it adds count under Chronic Illness in the Causes of Death section on the Demographics tab. The line beside it is what changes deaths. The census only reads this one.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "es": "Las muertes que añade la línea de mortalidad contigua se cuentan como Enfermedad crónica en la sección Causas de muerte de la pestaña de Demografía. La línea contigua es la que cambia las muertes. El censo solo lee esta.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_death_cause_ext_mult": {
-  "en": "Counted in Causes of Death under Accidents and Violence[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "es": "Contado en Causas de muerte bajo Accidentes y violencia[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Counted in Causes of Death under Accidents and Violence[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "es": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Contado en Causas de muerte bajo Accidentes y violencia[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_death_cause_ext_mult_desc": {
-  "en": "The deaths the mortality line beside it adds count under Accidents and Violence in the Causes of Death section on the Demographics tab. The line beside it is what changes deaths; the census only reads this one.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
-  "es": "Las muertes que añade la línea de mortalidad contigua se cuentan como Accidentes y violencia en la sección Causas de muerte de la pestaña de Demografía. La línea contigua es la que cambia las muertes; el censo solo lee esta.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+  "en": "The deaths the mortality line beside it adds count under Accidents and Violence in the Causes of Death section on the Demographics tab. The line beside it is what changes deaths. The census only reads this one.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "es": "Las muertes que añade la línea de mortalidad contigua se cuentan como Accidentes y violencia en la sección Causas de muerte de la pestaña de Demografía. La línea contigua es la que cambia las muertes. El censo solo lee esta.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_death_cause_inf_mult": {
-  "en": "Counted in Causes of Death under Infection and Hunger[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "es": "Contado en Causas de muerte bajo Infección y hambre[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Counted in Causes of Death under Infection and Hunger[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "es": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Contado en Causas de muerte bajo Infección y hambre[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_death_cause_inf_mult_desc": {
-  "en": "The deaths the mortality line beside it adds count under Infection and Hunger in the Causes of Death section on the Demographics tab. The line beside it is what changes deaths; the census only reads this one.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
-  "es": "Las muertes que añade la línea de mortalidad contigua se cuentan como Infección y hambre en la sección Causas de muerte de la pestaña de Demografía. La línea contigua es la que cambia las muertes; el censo solo lee esta.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+  "en": "The deaths the mortality line beside it adds count under Infection and Hunger in the Causes of Death section on the Demographics tab. The line beside it is what changes deaths. The census only reads this one.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "es": "Las muertes que añade la línea de mortalidad contigua se cuentan como Infección y hambre en la sección Causas de muerte de la pestaña de Demografía. La línea contigua es la que cambia las muertes. El censo solo lee esta.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_death_cause_war_mult": {
-  "en": "Counted in Causes of Death under War and Devastation[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "es": "Contado en Causas de muerte bajo Guerra y devastación[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Counted in Causes of Death under War and Devastation[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "es": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Contado en Causas de muerte bajo Guerra y devastación[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_death_cause_war_mult_desc": {
-  "en": "The deaths the mortality line beside it adds count under War and Devastation in the Causes of Death section on the Demographics tab. The line beside it is what changes deaths; the census only reads this one.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
-  "es": "Las muertes que añade la línea de mortalidad contigua se cuentan como Guerra y devastación en la sección Causas de muerte de la pestaña de Demografía. La línea contigua es la que cambia las muertes; el censo solo lee esta.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+  "en": "The deaths the mortality line beside it adds count under War and Devastation in the Causes of Death section on the Demographics tab. The line beside it is what changes deaths. The census only reads this one.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "es": "Las muertes que añade la línea de mortalidad contigua se cuentan como Guerra y devastación en la sección Causas de muerte de la pestaña de Demografía. La línea contigua es la que cambia las muertes. El censo solo lee esta.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_death_cause_work_mult": {
-  "en": "Counted in Causes of Death under Work[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "es": "Contado en Causas de muerte bajo Trabajo[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Counted in Causes of Death under Work[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "es": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Contado en Causas de muerte bajo Trabajo[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_death_cause_work_mult_desc": {
-  "en": "The deaths the mortality line beside it adds count under Work in the Causes of Death section on the Demographics tab. The line beside it is what changes deaths; the census only reads this one.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
-  "es": "Las muertes que añade la línea de mortalidad contigua se cuentan como Trabajo en la sección Causas de muerte de la pestaña de Demografía. La línea contigua es la que cambia las muertes; el censo solo lee esta.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+  "en": "The deaths the mortality line beside it adds count under Work in the Causes of Death section on the Demographics tab. The line beside it is what changes deaths. The census only reads this one.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "es": "Las muertes que añade la línea de mortalidad contigua se cuentan como Trabajo en la sección Causas de muerte de la pestaña de Demografía. La línea contigua es la que cambia las muertes. El censo solo lee esta.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_demog_absorbed_birth_rate_mult_desc": {
   "en": "$state_birth_rate_mult_desc$. Where the demographic census sets a state's births and deaths, it carries this effect in its own rates instead.",
@@ -5768,40 +5988,40 @@
   "es": "$state_working_adult_ratio_add_desc$. Donde el censo demográfico fija la población activa de un estado, este efecto se incorpora a su manera: mediante sus edades (quién es mayor, cuándo se jubilan, cuántos niños hay) o mediante quién trabaja."
  },
  "state_desired_fertility_mult": {
-  "en": "Desired Family Size[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "es": "Tamaño de familia deseado[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Desired Family Size[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "es": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Tamaño de familia deseado[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_desired_fertility_mult_desc": {
   "en": "How many children families want, before the means to plan a family decide how many they have. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "es": "Cuántos hijos quieren tener las familias, antes de que los medios para planificar la familia decidan cuántos tienen. Lo usa el censo en la pestaña de Demografía.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_external_mortality_mult": {
-  "en": "Deaths from Violence and Accidents[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "es": "Muertes por violencia y accidentes[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Deaths from Violence and Accidents[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "es": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Muertes por violencia y accidentes[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_external_mortality_mult_desc": {
   "en": "Deaths from violence, traffic and everyday accidents, mostly of young men. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "es": "Muertes por violencia, tráfico y accidentes cotidianos, sobre todo de hombres jóvenes. Lo usa el censo en la pestaña de Demografía.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_external_safety_add": {
-  "en": "Safer Streets and Homes[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "es": "Calles y hogares más seguros[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Safer Streets and Homes[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "es": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Calles y hogares más seguros[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_external_safety_add_desc": {
   "en": "The share of deaths from violence, traffic and everyday accidents that safer roads, buildings, cars and quicker help prevent: all of it at 100%, though never more than 95%. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "es": "La proporción de muertes por violencia, tráfico y accidentes cotidianos que evitan carreteras, edificios y coches más seguros y una ayuda más rápida: toda con un 100%, aunque nunca más del 95%. Lo usa el censo en la pestaña de Demografía.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_family_migration_add": {
-  "en": "Families Among Migrants[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "es": "Familias entre los migrantes[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Families Among Migrants[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "es": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Familias entre los migrantes[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_family_migration_add_desc": {
   "en": "How far cheaper, faster travel lets migrants bring their families, so more of the people moving to or from a state go as whole families rather than as young workers alone. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "es": "Hasta qué punto un viaje más barato y rápido permite a los migrantes llevar a sus familias, de modo que más de las personas que se mudan a un estado o desde él lo hacen como familias enteras y no como trabajadores jóvenes solos. Lo usa el censo en la pestaña de Demografía.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_fertility_means_add": {
-  "en": "Fertility Control[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "es": "Control de la natalidad[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Fertility Control[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "es": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Control de la natalidad[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_fertility_means_add_desc": {
   "en": "How much more of the gap between the children families want and the children they would have without trying they can close, whatever they can read: programs, clinics and custom. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
@@ -5892,8 +6112,8 @@
   "es": "Aumento o disminución del impacto de [GetHarvestConditionType('torrential_rains').GetName]."
  },
  "state_health_care_access_add": {
-  "en": "Health Care Access[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "es": "Acceso a la atención sanitaria[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Health Care Access[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "es": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Acceso a la atención sanitaria[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_health_care_access_add_desc": {
   "en": "How many people can reach a doctor, a nurse or a hospital. Medicine saves lives only as far as it reaches. Markets and charity give some access everywhere, a health law adds more with each level of its institution, and a [concept_power_bloc]'s Healthcare principle a little more with each level. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
@@ -5932,8 +6152,8 @@
   "es": "El porcentaje de la población de un estado por debajo del cual se elimina la [concept_homeland|l] de una cultura no principal. Los valores más altos facilitan perder tierras natales. Se modifica en cada estado mediante [Concept('concept_decree', 'decretos')] y edificios."
  },
  "state_infection_treatment_add": {
-  "en": "Treatment of Infection[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "es": "Tratamiento de las infecciones[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Treatment of Infection[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "es": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Tratamiento de las infecciones[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_infection_treatment_add_desc": {
   "en": "The share of deaths from infection and hunger that medicine can prevent where people can reach it. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
@@ -5956,40 +6176,40 @@
   "es": "La cantidad de [concept_infrastructure|l] del [concept_state|l] que se añade por cada unidad de [GetGoods('transportation').GetName] consumida por los [Concept('concept_pop', '$concept_pops|q$')|l] que viven allí"
  },
  "state_labor_participation_add": {
-  "en": "Census: People at Work[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "es": "Censo: personas que trabajan[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Census: People at Work[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "es": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Censo: personas que trabajan[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_labor_participation_add_desc": {
   "en": "The share of working-age women and men who work. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "es": "La proporción de mujeres y hombres en edad de trabajar que trabajan. Lo usa el censo en la pestaña de Demografía.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_late_marriage_farms_add": {
-  "en": "Late Marriage on the Farms[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "es": "Matrimonio tardío en las granjas[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Late Marriage on the Farms[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "es": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Matrimonio tardío en las granjas[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_late_marriage_farms_add_desc": {
   "en": "How much more common late marriage becomes, times the state's share of $peasants$ and $farmers$: where one heir takes the farm whole, the brothers and sisters who don't inherit wait to marry, or never do. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "es": "Cuánto más frecuente se vuelve el matrimonio tardío, multiplicado por la proporción de $peasants$ y $farmers$ del estado: donde un solo heredero se queda con la granja entera, los hermanos que no heredan esperan para casarse, o no se casan nunca. Lo usa el censo en la pestaña de Demografía.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_longevity_care_cover_add": {
-  "en": "Longevity Care Through the Health System[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "es": "Medicina de la longevidad a través del sistema sanitario[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Longevity Care Through the Health System[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "es": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Medicina de la longevidad a través del sistema sanitario[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_longevity_care_cover_add_desc": {
   "en": "The share of the people the health system reaches who are within reach of longevity care through it, at most 100%. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "es": "La proporción de las personas a las que llega el sistema sanitario que tienen al alcance la medicina de la longevidad a través de él, como máximo el 100%. Lo usa el censo en la pestaña de Demografía.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_longevity_care_floor_add": {
-  "en": "Minimum Longevity Care Reach[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "es": "Alcance mínimo de la medicina de la longevidad[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Minimum Longevity Care Reach[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "es": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Alcance mínimo de la medicina de la longevidad[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_longevity_care_floor_add_desc": {
   "en": "At least this share of the people are within reach of longevity care through the health system, however few it reaches. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "es": "Al menos esta proporción de las personas tiene al alcance la medicina de la longevidad a través del sistema sanitario, por pocas que sean las que este alcanza. Lo usa el censo en la pestaña de Demografía.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_longevity_care_market_reach_add": {
-  "en": "Longevity Care Market Reach[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "es": "Alcance de mercado de la medicina de la longevidad[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Longevity Care Market Reach[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "es": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Alcance de mercado de la medicina de la longevidad[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_longevity_care_market_reach_add_desc": {
   "en": "How many levels of wealth further down the market brings longevity care: people that much poorer can buy it. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
@@ -6004,56 +6224,56 @@
   "es": "Hasta qué punto se ha controlado el tributo que la malaria se cobra entre quienes viven con ella. En un estado con malaria, las muertes por infección aumentan en una proporción que esto elimina: toda ella con un 100%. Lo usa el censo en la pestaña de Demografía. También reduce la parte de malaria del coste del [concept_local_climate|l] de un estado, sea cual sea la regla de Demografía."
  },
  "state_male_labor_participation_add": {
-  "en": "Census: Men at Work[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "es": "Censo: hombres que trabajan[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Census: Men at Work[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "es": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Censo: hombres que trabajan[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_male_labor_participation_add_desc": {
   "en": "The share of working-age men who work. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "es": "La proporción de hombres en edad de trabajar que trabajan. Lo usa el censo en la pestaña de Demografía.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_maternal_mortality_mult": {
-  "en": "Maternal Deaths[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "es": "Muertes maternas[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Maternal Deaths[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "es": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Muertes maternas[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_maternal_mortality_mult_desc": {
   "en": "Deaths of women in pregnancy and childbirth, unsafe abortions among them. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "es": "Muertes de mujeres durante el embarazo y el parto, incluidos los abortos peligrosos. Lo usa el censo en la pestaña de Demografía.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_maternal_treatment_add": {
-  "en": "Treatment in Childbirth[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "es": "Atención en el parto[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Treatment in Childbirth[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "es": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Atención en el parto[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_maternal_treatment_add_desc": {
   "en": "The share of mothers' deaths in childbirth that medicine can prevent where people can reach it. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "es": "La proporción de muertes de madres en el parto que la medicina puede evitar allí donde la gente tiene acceso a ella. Lo usa el censo en la pestaña de Demografía.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_means_literacy_add": {
-  "en": "Family Planning Knowledge[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "es": "Conocimiento de planificación familiar[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Family Planning Knowledge[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "es": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Conocimiento de planificación familiar[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_means_literacy_add_desc": {
   "en": "Knowledge of how to plan a family, spread beyond those who can read: people use the means to plan a family as if [concept_literacy] were this much higher. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "es": "Conocimiento de cómo planificar la familia, extendido más allá de quienes saben leer: la gente usa los medios de planificación familiar como si la [concept_literacy|l] fuera tanto más alta. Lo usa el censo en la pestaña de Demografía.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_medical_diffusion_add": {
-  "en": "Spread of Medicine[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "es": "Difusión de la medicina[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Spread of Medicine[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "es": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Difusión de la medicina[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_medical_diffusion_add_desc": {
-  "en": "How fast new medicine reaches each state: the share of the gap between its [concept_health_care_access] and treatments and where they are heading that closes at each yearly count. 10% everywhere; communications, medical training, the World Health Organization and a [concept_power_bloc]'s Healthcare principle add more. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
-  "es": "Con qué rapidez llega la nueva medicina a cada estado: la parte de la distancia entre su [concept_health_care_access|l] y sus tratamientos y el punto al que se dirigen que se cierra en cada recuento anual. Un 10% en todas partes; las comunicaciones, la formación médica, la Organización Mundial de la Salud y el principio de Sanidad de un [concept_power_bloc|l] añaden más. Lo usa el censo en la pestaña de Demografía.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+  "en": "How fast new medicine reaches each state: the share of the gap between its [concept_health_care_access] and treatments and where they are heading that closes at each yearly count. The base is 10% everywhere. Communications, medical training, the World Health Organization and a [concept_power_bloc]'s Healthcare principle add more. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "es": "Con qué rapidez llega la nueva medicina a cada estado: la parte de la distancia entre su [concept_health_care_access|l] y sus tratamientos y el punto al que se dirigen que se cierra en cada recuento anual. La base es del 10% en todas partes. Las comunicaciones, la formación médica, la Organización Mundial de la Salud y el principio de Sanidad de un [concept_power_bloc|l] añaden más. Lo usa el censo en la pestaña de Demografía.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_medicine_reach_add": {
-  "en": "Reach of Medicine[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "es": "Alcance de la medicina[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Reach of Medicine[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "es": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Alcance de la medicina[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_medicine_reach_add_desc": {
   "en": "How much of the medicine for infection reaches the people the health system doesn't: vaccination campaigns, nurses and pharmacies. It counts as far as people read, since those who can read seek medicine out and take it up. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "es": "Cuánta medicina contra las infecciones llega a la gente que el sistema sanitario no alcanza: campañas de vacunación, enfermeras y farmacias. Cuenta en la medida en que la gente sabe leer, pues quienes saben leer buscan la medicina y la toman. Lo usa el censo en la pestaña de Demografía.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_metro_share_add": {
-  "en": "Metropolitan Share Target[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "es": "Objetivo de peso metropolitano[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Metropolitan Share Target[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "es": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Objetivo de peso metropolitano[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_metro_share_add_desc": {
   "en": "Points on the target of the share of a state's urban people who live in its largest city: green belts and new towns spread them over more places. Used by the census on a state's Demographics subtab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
@@ -6084,8 +6304,8 @@
   "es": "Proporción de la población que se convierte en [Concept('concept_loyalist','$concept_loyalists|q$')|l] cada mes, solo en [Concept('concept_state','$concept_states|q$')|l] incorporados."
  },
  "state_natural_fertility_mult": {
-  "en": "Natural Fertility[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "es": "Fertilidad natural[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Natural Fertility[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "es": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Fertilidad natural[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_natural_fertility_mult_desc": {
   "en": "How many children women have before any family planning, through their standing inside marriage. Women's legal standing and their work move it: where women work the fields, own property, hold jobs or vote, they have more say over how many children they have. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
@@ -6139,6 +6359,22 @@
   "en": "An increase or decrease to the share of [Concept('concept_pop', 'pops')] attracted to the $movement_civil_rights_name$.",
   "es": "Aumento o disminución de la proporción de [Concept('concept_pop', 'colectivos')] atraídos hacia $movement_civil_rights_name$."
  },
+ "state_pop_support_movement_environmental_mult": {
+  "en": "$movement_environmental_name$ [concept_pop] Attraction",
+  "es": "Atracción de [Concept('concept_pop', 'colectivos')] hacia $movement_environmental_name$"
+ },
+ "state_pop_support_movement_environmental_mult_desc": {
+  "en": "An increase or decrease to the share of [Concept('concept_pop', 'pops')] attracted to the $movement_environmental_name$.",
+  "es": "Aumento o disminución de la proporción de [Concept('concept_pop', 'colectivos')] atraídos hacia $movement_environmental_name$."
+ },
+ "state_pop_support_movement_technocratic_mult": {
+  "en": "$movement_technocratic_name$ [concept_pop] Attraction",
+  "es": "Atracción de [Concept('concept_pop', 'colectivos')] hacia $movement_technocratic_name$"
+ },
+ "state_pop_support_movement_technocratic_mult_desc": {
+  "en": "An increase or decrease to the share of [Concept('concept_pop', 'pops')] attracted to the $movement_technocratic_name$.",
+  "es": "Aumento o disminución de la proporción de [Concept('concept_pop', 'colectivos')] atraídos hacia $movement_technocratic_name$."
+ },
  "state_pop_support_movement_transhumanist_mult": {
   "en": "$movement_transhumanist_name$ [concept_pop] Attraction",
   "es": "Atracción de [Concept('concept_pop', 'colectivos')] hacia $movement_transhumanist_name$"
@@ -6148,16 +6384,16 @@
   "es": "Aumento o disminución de la proporción de [Concept('concept_pop', 'colectivos')] atraídos hacia $movement_transhumanist_name$."
  },
  "state_public_health_add": {
-  "en": "Public Health[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "es": "Salud pública[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Public Health[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "es": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Salud pública[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_public_health_add_desc": {
   "en": "The share of infection deaths that sewers, clean water and safe milk prevent, at most 50%. It builds up over decades, and a state gets all of it only where its urban share, the people who don't work the land or the mines, is 60% or more. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "es": "La proporción de muertes por infección que evitan las alcantarillas, el agua limpia y la leche segura, como máximo 50%. Se acumula a lo largo de décadas, y un estado la obtiene entera solo donde su proporción urbana, la gente que no trabaja la tierra ni las minas, es 60% o más. Lo usa el censo en la pestaña de Demografía.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_rejuvenation_add": {
-  "en": "Rejuvenation[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "es": "Rejuvenecimiento[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Rejuvenation[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "es": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Rejuvenecimiento[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_rejuvenation_add_desc": {
   "en": "Each year the bodies of people in longevity care who are biologically older than 35 close this share of the gap to 35. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
@@ -6188,8 +6424,8 @@
   "es": "Cuántas personas recluta para él cada mes la Autoridad de asentamiento de este estado, cuando se encuentran suficientes personas aptas. Quienes mueren en el trayecto nunca llegan."
  },
  "state_sex_ratio_at_birth_add": {
-  "en": "Boys per 100 Girls at Birth[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "es": "Niños por cada 100 niñas al nacer[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Boys per 100 Girls at Birth[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "es": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Niños por cada 100 niñas al nacer[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_sex_ratio_at_birth_add_desc": {
   "en": "How far a preference for sons raises the boys born per 100 girls above the natural 105. It counts only once prenatal sexing exists, with $microprocessor$. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
@@ -6212,8 +6448,8 @@
   "es": "Personas que forma la $building_space_forces_base$ de este estado para dotar las flotas de su propietario, combatir como sus infantes de marina y atender los módulos de personal de sus colonias: un punto de fuerza de flota necesita #v 100#!, un batallón de infantes de marina o un nivel de módulo #v 1 000#!. Cuentan también mientras el estado está ocupado, pues ya están en órbita."
  },
  "state_urban_fertility_relief_add": {
-  "en": "Family Housing in Cities[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "es": "Vivienda familiar en las ciudades[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Family Housing in Cities[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "es": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Vivienda familiar en las ciudades[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_urban_fertility_relief_add_desc": {
   "en": "How much of city life's pull toward smaller families is offset, as homes with room for children are built. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
@@ -6236,24 +6472,24 @@
   "es": "Mueve el objetivo de [concept_inheritance_concentration|l] de cada estado, multiplicado por su proporción de $peasants$ y $farmers$: los latifundios concentran la tierra en pocas manos, los minifundios la reparten."
  },
  "state_work_capacity_mult": {
-  "en": "Census: Fitness for Work[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "es": "Censo: aptitud para el trabajo[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Census: Fitness for Work[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "es": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Censo: aptitud para el trabajo[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_work_capacity_mult_desc": {
   "en": "How fit people are to work at each age, most of all past 60. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "es": "Cuán aptas son las personas para trabajar a cada edad, sobre todo pasados los 60 años. Lo usa el censo en la pestaña de Demografía.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_work_mortality_mult": {
-  "en": "Deaths at Work[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "es": "Muertes en el trabajo[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Deaths at Work[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "es": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Muertes en el trabajo[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_work_mortality_mult_desc": {
   "en": "Deaths in mines, mills and workshops, shared between women and men by their part of the workforce. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "es": "Muertes en minas, fábricas y talleres, repartidas entre mujeres y hombres según su parte de la población activa. Lo usa el censo en la pestaña de Demografía.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_work_safety_add": {
-  "en": "Safer Work[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "es": "Trabajo más seguro[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Safer Work[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "es": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Trabajo más seguro[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_work_safety_add_desc": {
   "en": "The share of deaths at work that safer machines and safer kinds of work prevent, whatever the labor laws: all of it at 100%, though never more than 95%. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",

@@ -42,7 +42,8 @@ TERMS = {
 }
 # The Space Program throughput kept, each a choice or a reward whose point is the output:
 # funding, the Mars orbital-first strategy, and the space-race-off investment event.
-THROUGHPUT_KEPT = {"sr_funding_throughput", "sr_mars_orbital_first", "space_race_achievement_modifier"}
+THROUGHPUT_KEPT = {"sr_funding_throughput", "sr_mars_orbital_first", "space_race_achievement_modifier",
+                   "sr_set_network"}
 
 VALUES = ("common", "script_values", "sr_colony_cost_values.txt")
 EFFECTS = ("common", "scripted_effects", "sr_colony_cost_effects.txt")

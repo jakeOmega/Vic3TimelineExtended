@@ -80,13 +80,55 @@ te_gc_un_global_monthly = {
 				has_global_variable = un_agency_ats
 				te_antarctic_lapse_condition = yes
 			}
-			te_antarctic_treaty_lapse = yes
+			# The treaty lapses: two or more great powers outside it hold Southern
+			# licences. Every party leaves it, the Southern basin opens to all (the
+			# seabed allocation reads te_seabed_southern_barred, false with no treaty in
+			# force), and the docket does not raise it again while the condition holds
+			# (un_docket_topic_open_antarctic).
+			# Scope: any
+			remove_global_variable = un_agency_ats
+			set_global_variable = te_antarctic_treaty_lapsed
+			every_country = {
+				limit = {
+					has_variable = un_antarctic_treaty_modifier_on
+				}
+				un_mirror_clear = { MIRROR = un_antarctic_treaty_modifier_on }
+				te_antarctic_reread_terms = yes
+			}
+			every_country = {
+				limit = {
+					OR = {
+						je:je_united_nations ?= { has_modifier = un_member_modifier }
+						te_antarctic_has_station = yes
+					}
+				}
+				post_notification = te_antarctic_treaty_lapsed_notice
+			}
 		}
 		# The Moratorium's cleaners count toward the Delivery pillar once a
 		# year.
 		if = {
 			limit = { has_global_variable = un_agency_unoda }
-			te_asat_moratorium_delivery_monthly = yes
+			# Once a year, every party running a debris-removal method books
+			# un_asat_cleaner_delivery_points toward the Delivery pillar, weighted by its
+			# weight in world affairs, as aid delivered is.
+			# Scope: any (the Moratorium in force)
+			if = {
+				limit = { NOT = { has_global_variable = te_asat_delivery_months } }
+				set_global_variable = { name = te_asat_delivery_months value = 0 }
+			}
+			change_global_variable = { name = te_asat_delivery_months add = 1 }
+			if = {
+				limit = { global_var:te_asat_delivery_months >= 12 }
+				set_global_variable = { name = te_asat_delivery_months value = 0 }
+				every_country = {
+					limit = {
+						je:je_united_nations ?= { has_modifier = un_member_modifier }
+						te_asat_moratorium_cleaner = yes
+					}
+					un_ledger_actor_entry = { PILLAR = delivery POINTS = un_asat_cleaner_delivery_points REASON = 40 }
+				}
+			}
 		}
 	}
 }
@@ -120,60 +162,6 @@ te_seabed_royalty_refresh = {
 }
 
 # ---- The Antarctic research station (§4) -----------------------------------------------
-
-# Open a station. Its research and its upkeep at once; the monthly refresh
-# keeps them. The decision's tooltip shows the research modifier and states
-# the upkeep in words: the upkeep's multiplier is a variable set in this
-# block, which a tooltip (which runs nothing) cannot read. The tooltip still
-# evaluates the multiplier inside hidden_effect, so the add waits on
-# has_variable: false while the tooltip is built, true once the set has run
-# (214 'none' lines in one hover, 2026-10-24). A party's terms are
-# re-read at its next monthly pulse, which gives it the treaty's station term.
-# The country's first station is docket business while the treaty is not in
-# force (un_docket_antarctic_candidate).
-# Scope: country
-te_antarctic_station_open = {
-	set_variable = { name = te_antarctic_station value = te_history_month_index }
-	if = {
-		limit = { NOT = { has_modifier = te_antarctic_station_modifier } }
-		add_modifier = { name = te_antarctic_station_modifier }
-	}
-	custom_tooltip = te_antarctic_station_upkeep_tt
-	hidden_effect = {
-		set_variable = { name = te_antarctic_station_upkeep_cached value = te_antarctic_station_upkeep_value }
-		if = {
-			limit = { has_modifier = te_antarctic_station_upkeep }
-			remove_modifier = te_antarctic_station_upkeep
-		}
-		if = {
-			limit = { has_variable = te_antarctic_station_upkeep_cached }
-			add_modifier = {
-				name = te_antarctic_station_upkeep
-				multiplier = var:te_antarctic_station_upkeep_cached
-			}
-		}
-	}
-	if = {
-		limit = { te_antarctic_treaty_party = yes }
-		custom_tooltip = te_antarctic_station_treaty_term_tt
-	}
-	hidden_effect = { te_antarctic_reread_terms = yes }
-}
-
-# Close it. The research, the upkeep and the treaty's station term go.
-# Scope: country
-te_antarctic_station_close = {
-	remove_variable = te_antarctic_station
-	if = {
-		limit = { has_modifier = te_antarctic_station_modifier }
-		remove_modifier = te_antarctic_station_modifier
-	}
-	if = {
-		limit = { has_modifier = te_antarctic_station_upkeep }
-		remove_modifier = te_antarctic_station_upkeep
-	}
-	hidden_effect = { te_antarctic_reread_terms = yes }
-}
 
 # The station's modifiers, from the variable: added while it runs (re-priced
 # every month), removed otherwise. Under the disabled Global Commons rule
@@ -231,7 +219,23 @@ te_antarctic_policy_refresh = {
 			limit = { NOT = { has_modifier = un_antarctic_policy_modifier } }
 			# The self-check reads the country's total before the add, which
 			# this block cannot see yet (te_gc_un_selfcheck_policy_start).
-			te_gc_un_selfcheck_policy_start = yes
+			# antarctic_policy_grant, once a game. The Policy pillar sums every country's
+			# country_un_authority_target_add, a script-only modifier type, and nobody has
+			# yet watched that sum in game (un_redesign_design.md §0.10's checklist). The
+			# first time a party gains un_antarctic_policy_modifier, its total before the
+			# add is stored; a week later (te_global_commons_un.1) the total should be
+			# 0.25 higher. OK when it is within 0.01, BROKEN otherwise, with the figures.
+			# A law change in that week moves the total too: the line prints both
+			# figures, so a BROKEN with a whole-step gap is that, not the engine.
+			# Scope: country (te_antarctic_policy_refresh, before the add)
+			if = {
+				limit = { NOT = { has_global_variable = te_gc_selfcheck_policy_done } }
+				set_global_variable = te_gc_selfcheck_policy_done
+				set_variable = { name = te_gc_chk_policy_before value = modifier:country_un_authority_target_add }
+				debug_log = "TE_SELF_CHECK START antarctic_policy_grant before=[THIS.ScriptValue('te_gc_chk_policy_before_value')|2] (the verdict follows in a week) date=[TimeKeeper.GetCurrentDate.GetString]"
+				debug_log_scopes = yes
+				trigger_event = { id = te_global_commons_un.1 days = 7 }
+			}
 			add_modifier = { name = un_antarctic_policy_modifier }
 		}
 	}
@@ -255,146 +259,9 @@ te_antarctic_treaty_on_passed = {
 	}
 }
 
-# Denounce the treaty: 10 infamy, 5 standing and 10 case strength (the
-# defiance record), and out of it. The denouncer is not brought back into it
-# by rejoining the UN or by un_events.36 (te_antarctic_denounced); a new
-# treaty, carried again, clears the mark.
-# Scope: country (a party)
-te_antarctic_treaty_denounce = {
-	custom_tooltip = te_antarctic_denounce_tt
-	change_infamy = te_antarctic_denounce_infamy
-	custom_tooltip = {
-		text = te_antarctic_denounce_standing_tt
-		un_standing_loss = { AMOUNT = te_antarctic_denounce_standing REASON = 49 }
-	}
-	custom_tooltip = te_antarctic_denounce_case_tt
-	un_dossier_record = { RECORD = defiance POINTS = te_antarctic_denounce_case }
-	un_mirror_clear = { MIRROR = un_antarctic_treaty_modifier_on }
-	set_variable = te_antarctic_denounced
-	if = {
-		limit = { has_modifier = un_antarctic_policy_modifier }
-		remove_modifier = un_antarctic_policy_modifier
-	}
-	hidden_effect = { te_antarctic_reread_terms = yes }
-}
-
-# The treaty lapses: two or more great powers outside it hold Southern
-# licences. Every party leaves it, the Southern basin opens to all (the
-# seabed allocation reads te_seabed_southern_barred, false with no treaty in
-# force), and the docket does not raise it again while the condition holds
-# (un_docket_topic_open_antarctic).
-# Scope: any
-te_antarctic_treaty_lapse = {
-	remove_global_variable = un_agency_ats
-	set_global_variable = te_antarctic_treaty_lapsed
-	every_country = {
-		limit = {
-			has_variable = un_antarctic_treaty_modifier_on
-		}
-		un_mirror_clear = { MIRROR = un_antarctic_treaty_modifier_on }
-		te_antarctic_reread_terms = yes
-	}
-	every_country = {
-		limit = {
-			OR = {
-				je:je_united_nations ?= { has_modifier = un_member_modifier }
-				te_antarctic_has_station = yes
-			}
-		}
-		post_notification = te_antarctic_treaty_lapsed_notice
-	}
-}
-
 # ---- The Moratorium on Destructive Anti-Satellite Tests (§6.5) ------------------------
-
-# Once a year, every party running a debris-removal method books
-# un_asat_cleaner_delivery_points toward the Delivery pillar, weighted by its
-# weight in world affairs, as aid delivered is.
-# Scope: any (the Moratorium in force)
-te_asat_moratorium_delivery_monthly = {
-	if = {
-		limit = { NOT = { has_global_variable = te_asat_delivery_months } }
-		set_global_variable = { name = te_asat_delivery_months value = 0 }
-	}
-	change_global_variable = { name = te_asat_delivery_months add = 1 }
-	if = {
-		limit = { global_var:te_asat_delivery_months >= 12 }
-		set_global_variable = { name = te_asat_delivery_months value = 0 }
-		every_country = {
-			limit = {
-				je:je_united_nations ?= { has_modifier = un_member_modifier }
-				te_asat_moratorium_cleaner = yes
-			}
-			un_ledger_actor_entry = { PILLAR = delivery POINTS = un_asat_cleaner_delivery_points REASON = 40 }
-		}
-	}
-}
 
 # ---- Self-check (CLAUDE.md "In-game checks") -------------------------------------------
 
-# antarctic_policy_grant, once a game. The Policy pillar sums every country's
-# country_un_authority_target_add, a script-only modifier type, and nobody has
-# yet watched that sum in game (un_redesign_design.md §0.10's checklist). The
-# first time a party gains un_antarctic_policy_modifier, its total before the
-# add is stored; a week later (te_global_commons_un.1) the total should be
-# 0.25 higher. OK when it is within 0.01, BROKEN otherwise, with the figures.
-# A law change in that week moves the total too: the line prints both
-# figures, so a BROKEN with a whole-step gap is that, not the engine.
-# Scope: country (te_antarctic_policy_refresh, before the add)
-te_gc_un_selfcheck_policy_start = {
-	if = {
-		limit = { NOT = { has_global_variable = te_gc_selfcheck_policy_done } }
-		set_global_variable = te_gc_selfcheck_policy_done
-		set_variable = { name = te_gc_chk_policy_before value = modifier:country_un_authority_target_add }
-		debug_log = "TE_SELF_CHECK START antarctic_policy_grant before=[THIS.ScriptValue('te_gc_chk_policy_before_value')|2] (the verdict follows in a week) date=[TimeKeeper.GetCurrentDate.GetString]"
-		debug_log_scopes = yes
-		trigger_event = { id = te_global_commons_un.1 days = 7 }
-	}
-}
-
 # ---- Display: Our Obligations (un_chamber_regime_lines) ---------------------------------
 
-# Our standing on the seabed under the Law of the Sea (§3), under the
-# convention's own line, once its seabed terms are awake: the regime, then our
-# part in it (royalties paid, the reserved half, a defection and its five
-# years). Read-only; it reads only modifiers and variables, since the chamber
-# re-renders it every frame (no level count here).
-# Scope: country (a member)
-un_chamber_seabed_lines = {
-	if = {
-		limit = {
-			te_seabed_terms_awake = yes
-			te_seabed_itlos_ratified = yes
-		}
-		if = {
-			limit = { te_seabed_regime_is_regulated = yes }
-			custom_tooltip_no_bullet = je_un_chamber_seabed_regulated
-		}
-		else_if = {
-			limit = { te_seabed_regime_is_scramble = yes }
-			custom_tooltip_no_bullet = je_un_chamber_seabed_scramble
-		}
-		else = {
-			custom_tooltip_no_bullet = je_un_chamber_seabed_open
-		}
-		if = {
-			limit = { te_seabed_royalty_paying = yes }
-			custom_tooltip_no_bullet = je_un_chamber_seabed_royalty
-		}
-		if = {
-			limit = { te_seabed_on_unilateral = yes }
-			custom_tooltip_no_bullet = je_un_chamber_seabed_defected
-		}
-		else_if = {
-			limit = { te_seabed_party_cooling = yes }
-			custom_tooltip_no_bullet = je_un_chamber_seabed_cooling
-		}
-		else_if = {
-			limit = {
-				te_seabed_regime_is_regulated = yes
-				te_seabed_reserved_half_eligible = yes
-			}
-			custom_tooltip_no_bullet = je_un_chamber_seabed_reserved
-		}
-	}
-}

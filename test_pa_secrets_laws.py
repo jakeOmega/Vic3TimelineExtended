@@ -153,7 +153,9 @@ class CarrierTest(unittest.TestCase):
 
     def test_the_weak_ip_laws_are_the_laboratorys_set(self):
         no_edge = set(re.findall(r"law_type:(\w+)", block(TECH_TRIGGERS, "te_pa_ip_no_edge")))
-        self.assertEqual(no_edge, set(CARRIERS[CEILING]))
+        # Creative Commons opens copyright and leaves patents alone (the owner, 2026-12-16): a laboratory keeps its
+        # edge there, but the law still weakens cartels ("Less strict IP laws should weaken cartels", 2026-12-04).
+        self.assertEqual(no_edge, set(CARRIERS[CEILING]) - {"law_creative_commons"})
         # the size is the laboratory's under the same laws
         lab = float(re.search(r"^te_pa_ceiling_lab_ip = (\d+)", text("common/script_values/te_pa_tech_values.txt"),
                               re.M).group(1))
@@ -280,15 +282,15 @@ class ReadTest(unittest.TestCase):
                 self.assertNotIn(REGULATOR, block(TRUST, name))
         self.assertEqual(int(re.search(r"^te_pa_expose_max = (\d+)", text(TRUST), re.M).group(1)), EXPOSE_MAX)
 
-    def test_the_ip_term_is_a_ceiling_term_outside_the_utilities_cap(self):
+    def test_the_ip_term_is_a_ceiling_term(self):
         # U3's four pieces (test_private_actors_ceiling_terms.py): the value, its add in the raw sum, its list line,
-        # its hover line; outside the cap: the cap's term is figured from Market Power alone
+        # its hover line. Regulated Utilities' cap and its term went on 2026-12-16 (every cartel illegal under it).
         raw = code(block(TRUST, "te_pa_ct_cartel_raw"))
         self.assertIn("add = te_pa_ct_cartel_ip_value", raw)
-        self.assertLess(raw.index("te_pa_ct_cartel_ru_value"), raw.index("te_pa_ct_cartel_ip_value"))
-        self.assertNotIn("ip", code(block(TRUST, "te_pa_ct_cartel_ru_value")))
+        self.assertNotIn("te_pa_ct_cartel_ru_value", raw)
         terms = block("common/scripted_effects/te_pa_strength_effects.txt", "te_pa_ct_terms_cartel")
-        self.assertLess(terms.index("T = ru }"), terms.index("T = ip }"))
+        self.assertNotIn("T = ru }", terms)
+        self.assertLess(terms.index("T = power }"), terms.index("T = ip }"))
         self.assertLess(terms.index("T = ip }"), terms.index("T = held }"))
 
 
@@ -375,21 +377,16 @@ class ArithmeticTest(unittest.TestCase):
     def test_the_cartels_ceiling(self):
         for ip in INTELLECTUAL_PROPERTY:
             for power in (0.0, 0.3, 0.5, 0.8, 1.0):
-                for capped, cap in ((False, 40), (True, 40), (True, 80)):
-                    laws = {ip}
-                    env = {**chance_env(laws), "te_pa_v_power": power, "te_pa_cartel_ru_capped": capped,
-                           "te_pa_cartel_ru_cap_now": cap}
-                    ev = OsaEval(env, laws)
-                    want = power * 100
-                    if capped:
-                        want = min(want, cap)
-                    want = max(0, min(100, want + law_sum(CEILING, laws)))
-                    with self.subTest(law=ip, power=power, capped=capped, cap=cap):
-                        self.assertAlmostEqual(ev.value("te_pa_cartel_ceiling_bare"), want)
-                        # the breakdown's terms add up to it: Market Power, the cap's, the IP law's, the bounds'
-                        terms = [ev.value(f"te_pa_ct_cartel_{t}_value") for t in ("power", "ru", "ip", "held")]
-                        self.assertAlmostEqual(sum(terms), want)
-                        self.assertEqual(terms[2], law_sum(CEILING, laws))
+                laws = {ip}
+                env = {**chance_env(laws), "te_pa_v_power": power}
+                ev = OsaEval(env, laws)
+                want = max(0, min(100, power * 100 + law_sum(CEILING, laws)))
+                with self.subTest(law=ip, power=power):
+                    self.assertAlmostEqual(ev.value("te_pa_cartel_ceiling_bare"), want)
+                    # the breakdown's terms add up to it: Market Power, the IP law's, the bounds'
+                    terms = [ev.value(f"te_pa_ct_cartel_{t}_value") for t in ("power", "ip", "held")]
+                    self.assertAlmostEqual(sum(terms), want)
+                    self.assertEqual(terms[1], law_sum(CEILING, laws))
 
 
 class DisplayTest(unittest.TestCase):
@@ -397,7 +394,8 @@ class DisplayTest(unittest.TestCase):
         keys = loc(LOC)
         hover = keys["te_pa_aw_ceil_cartel_tt"]
         self.assertIn("'te_pa_ct_cartel_ip'", hover)
-        self.assertLess(hover.index("'te_pa_ct_cartel_ru'"), hover.index("'te_pa_ct_cartel_ip'"))
+        self.assertNotIn("'te_pa_ct_cartel_ru'", hover)
+        self.assertLess(hover.index("'te_pa_ct_cartel_power'"), hover.index("'te_pa_ct_cartel_ip'"))
         self.assertLess(hover.index("'te_pa_ct_cartel_ip'"), hover.index("'te_pa_ct_cartel_held'"))
         self.assertIn("te_pa_r_ct_cartel_ip", keys["te_pa_ct_cartel_ip"])
         self.assertIn("$lawgroup_intellectual_property$", keys["te_pa_ct_cartel_ip"])
@@ -425,7 +423,7 @@ class DisplayTest(unittest.TestCase):
 
     def test_the_guides_figures_are_the_carriers(self):
         guide = " ".join(text(GUIDE).split())
-        self.assertIn("20 lower under No IP Protection, Creative Commons or Open Source Innovation", guide)
+        self.assertIn("20 lower under Minimal IP Protection, Creative Commons or Open Source Innovation", guide)
         self.assertEqual(set(CARRIERS[CEILING].values()), {-20})
         self.assertIn("more often under Freedom of Information (5 points) and Open Government (10), less often under "
                       "State Secrets (10)", guide)

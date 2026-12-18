@@ -1,0 +1,165 @@
+﻿# The organization and its movement (the owner, 2026-12-17): three links from an organization to its movement and
+# one back. docs/systems/mod_systems/private_actors.md § Organizations, "The movement link".
+#
+# - Mobilization: an organization pulls its movement's activism (vanilla's radicalism, 0 to 1) into a band set by its
+#   stage. Below the band's floor it adds the gap; above the ceiling an open organization holds its people back, by
+#   half the excess and at most te_pa_org_mob_restrain_max, so a movement with cause enough (a law it hates being
+#   enacted) still goes past its organization. The floor is scaled by the organization's reach, so a weak one barely
+#   lifts its movement. The mod's thresholds (common/defines/extra_defines.txt): activism moves law enactment from 0.1,
+#   protests from 0.5, militancy from 0.75, a civil war at 1.
+# - The recruitment drive: an organization with money to spare above a year's dues spends part of a quarter's dues on
+#   its movement's attraction each quarter.
+# - Volunteers: its movement's activism prices its open body's and its network's next point.
+
+# Political movement scope, an organization. Its movement's activism, 0 to 1.
+te_pa_org_link_act_value = { value = this.political_movement_radicalism }
+
+# The term its mobilization adds now (te_pa_org_mob_m, signed, 0 with none): the movement's activism without it is
+# what the band is read against, since the term itself is in the activism the engine reports.
+te_pa_org_mob_now = { value = 0 if = { limit = { has_variable = te_pa_org_mob_m } value = var:te_pa_org_mob_m } }
+te_pa_org_mob_base_value = {
+	value = te_pa_org_link_act_value
+	subtract = te_pa_org_mob_now
+	min = 0
+}
+
+# How strong it is to move its movement: the larger of its open body's and its network's reach (te_pa_org_reach_org,
+# te_pa_org_reach_cell: strength / 50, 0.2 to 1.5), held to 1, so an organization at strength 50 pulls the whole band.
+te_pa_org_mob_strength_value = {
+	value = te_pa_org_reach_org
+	if = { limit = { te_pa_org_reach_cell > te_pa_org_reach_org } value = te_pa_org_reach_cell }
+	max = 1
+}
+
+# The band's floor by stage, before its strength: Moderate 0.15 (above the 0.1 where activism moves laws), Militant 0.25,
+# Underground 0.35, Armed 0.4 plus 0.4 x militancy / 100 (up to 0.8, past the 0.75 of militancy, never the 1 of a civil
+# war by itself).
+te_pa_org_mob_floor_1 = 0.15
+te_pa_org_mob_floor_2 = 0.25
+te_pa_org_mob_floor_3 = 0.35
+te_pa_org_mob_floor_4 = 0.4
+te_pa_org_mob_floor_4_mil = 0.004
+te_pa_org_mob_floor_value = {
+	value = te_pa_org_mob_floor_1
+	if = { limit = { te_pa_v_stage = 2 } value = te_pa_org_mob_floor_2 }
+	else_if = { limit = { te_pa_v_stage = 3 } value = te_pa_org_mob_floor_3 }
+	else_if = {
+		limit = { te_pa_v_stage >= 4 }
+		value = te_pa_v_mil
+		multiply = te_pa_org_mob_floor_4_mil
+		add = te_pa_org_mob_floor_4
+	}
+	multiply = te_pa_org_mob_strength_value
+}
+
+# The band's ceiling, where an open organization holds its people back: Moderate 0.45 (short of the 0.5 of protest),
+# Militant 0.6; while Hold Back runs (te_pa_org_hold_until), 0.3 at either. Underground and Armed hold nobody back
+# (te_pa_org_mob_restrains).
+te_pa_org_mob_ceil_1 = 0.45
+te_pa_org_mob_ceil_2 = 0.6
+te_pa_org_mob_ceil_hold = 0.3
+te_pa_org_mob_ceil_value = {
+	value = te_pa_org_mob_ceil_1
+	if = { limit = { te_pa_v_stage = 2 } value = te_pa_org_mob_ceil_2 }
+	if = { limit = { te_pa_osa_v_hold > te_history_month_index } value = te_pa_org_mob_ceil_hold }
+}
+
+# The term, before its rung: the gap to the floor, at most te_pa_org_mob_push_max; or, an open organization above its
+# ceiling, minus half the excess x its strength, at most te_pa_org_mob_restrain_max; else 0.
+te_pa_org_mob_push_max = 0.4
+te_pa_org_mob_restrain_share = 0.5
+te_pa_org_mob_restrain_max = 0.14
+te_pa_org_mob_raw_value = {
+	value = 0
+	if = {
+		limit = { te_pa_org_mob_base_value < te_pa_org_mob_floor_value }
+		value = te_pa_org_mob_floor_value
+		subtract = te_pa_org_mob_base_value
+		max = te_pa_org_mob_push_max
+	}
+	else_if = {
+		limit = {
+			te_pa_osa_open_stage = yes
+			te_pa_org_mob_base_value > te_pa_org_mob_ceil_value
+		}
+		value = te_pa_org_mob_base_value
+		subtract = te_pa_org_mob_ceil_value
+		multiply = te_pa_org_mob_restrain_share
+		multiply = te_pa_org_mob_strength_value
+		max = te_pa_org_mob_restrain_max
+		multiply = -1
+	}
+}
+# Its rung: te_pa_org_mob_raw_value in steps of 0.02 (a movement modifier's multiplier resolves against ROOT, the
+# country, so te_pa_org_mob_apply places a literal one).
+te_pa_org_mob_step = 0.02
+te_pa_org_mob_rung_value = {
+	value = te_pa_org_mob_raw_value
+	divide = te_pa_org_mob_step
+	round = yes
+	multiply = te_pa_org_mob_step
+}
+
+# ---------------------------------------------------------------------------
+# The recruitment drive
+# ---------------------------------------------------------------------------
+
+# Political movement scope, an organization at its quarter, open. It keeps a year's dues (te_pa_ma_dues_year) in hand
+# and spends, of what is above it, a quarter's dues x te_pa_org_drive_share_value: 0.5, plus 0.25 x its Boldness (-1 to
+# 1), so 0.25 to 0.75. Under te_pa_org_drive_min of a quarter's dues it spends nothing.
+te_pa_org_drive_share_base = 0.5
+te_pa_org_drive_share_bold = 0.25
+te_pa_org_drive_min = 0.1
+te_pa_org_drive_share_value = {
+	value = te_pa_v_bold
+	multiply = te_pa_org_drive_share_bold
+	add = te_pa_org_drive_share_base
+}
+te_pa_org_drive_spare_value = {
+	value = te_pa_v_funds
+	subtract = te_pa_ma_dues_year
+	min = 0
+}
+te_pa_org_drive_amount_value = {
+	value = te_pa_funds_quarter
+	multiply = te_pa_org_drive_share_value
+	max = te_pa_org_drive_spare_value
+	min = 0
+}
+# The share of a quarter's dues spent (0 to 0.75); the drive runs at te_pa_org_drive_min or more.
+te_pa_org_drive_ratio_value = {
+	value = 0
+	if = {
+		limit = { te_pa_funds_quarter > 0 }
+		value = te_pa_org_drive_amount_value
+		divide = te_pa_funds_quarter
+	}
+}
+# Its rung, 1 to 9, each te_pa_org_drive's +2.5% attraction: the share spent x its open body's reach x 8, so a drive at
+# half its dues with reach 1 is +10% (Rally's own figure, which it stacks with) and at most +22.5%.
+te_pa_org_drive_rungs = 8
+te_pa_org_drive_rung_value = {
+	value = te_pa_org_drive_ratio_value
+	multiply = te_pa_org_reach_org
+	multiply = te_pa_org_drive_rungs
+	round = yes
+	min = 1
+	max = 9
+}
+
+# ---------------------------------------------------------------------------
+# Volunteers
+# ---------------------------------------------------------------------------
+
+# Political movement scope, an organization: what its open body's and its network's next point costs, by its
+# movement's activism: 1.25 at none, 1 at 0.25, 0.75 from 0.5 (te_pa_org_price_value, te_pa_cell_price_value). A movement
+# stirred up sends it people; a quiet one has to be paid for.
+te_pa_org_vol_base = 1.25
+te_pa_org_vol_min = 0.75
+te_pa_org_vol_max = 1.25
+te_pa_org_vol_value = {
+	value = te_pa_org_vol_base
+	subtract = te_pa_org_link_act_value
+	min = te_pa_org_vol_min
+	max = te_pa_org_vol_max
+}

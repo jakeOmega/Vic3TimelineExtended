@@ -250,21 +250,19 @@ te_pa_lc_rq_price = {
 	max = te_pa_favor_max
 }
 te_pa_fv_by_lc_rq = { value = te_pa_lc_rq_price multiply = -1 }
-# Country scope, the button's hover (te_pa_lc_rq_sgui's effect; scope:te_pa_lc_rq_arch and scope:te_pa_lc_rq_st the
-# GUI's): the price of the organization asked and its Favor, for the pay line (te_pa_lc_rq_pay_c_tt), read through the
-# organization as the click finds it (te_pa_lc_rq_is: one organization a type, so the sum is the one's).
+# Country scope, the button's hover (te_pa_lc_rq_sgui's effect; scope:te_pa_row the line's organization's row and
+# scope:te_pa_lc_rq_st the state, the GUI's): the price of that organization and its Favor, for the pay line
+# (te_pa_lc_rq_pay_c_tt), read through the row as the click reads it, so the price hovered is the price paid.
 te_pa_lc_rq_price_c = {
 	value = 0
-	every_political_movement = {
-		limit = { te_pa_lc_rq_is = yes }
-		add = te_pa_lc_rq_price
+	scope:te_pa_row ?= {
+		var:te_pa_r_firm ?= { add = te_pa_lc_rq_price }
 	}
 }
 te_pa_lc_rq_fv_c = {
 	value = 0
-	every_political_movement = {
-		limit = { te_pa_lc_rq_is = yes }
-		add = te_pa_v_fv
+	scope:te_pa_row ?= {
+		var:te_pa_r_firm ?= { add = te_pa_v_fv }
 	}
 }
 

@@ -7,7 +7,7 @@ gen_demographics.plan_outputs() writes these two files beside its own, so `gen_d
         te_demog_um_ic_at           a treated part's at its biological rate age te_dg_lx_rb
         te_demog_um_group_flush     the late sweep's treated infection-and-chronic sums for the age group te_dg_g
         te_demog_um_sex_sums        those sums over every group, women and men
-        te_demog_um_l100            Living to 100 counting uploads: the blended table less the uploads
+        te_demog_um_l100_read       Living to 100 counting uploads: the blended table less the uploads
     common/script_values/te_demog_um_generated_values.txt
         te_demog_k_um_* constants
 gen_demographics.medicine_effects calls backup_inputs (Mind Backups' restore x E in te_demog_cause_inputs_store). The
@@ -126,7 +126,7 @@ def l100(o):
     o("# THIS = a state, in te_demog_um_step after the late sweep (demographics_uploads.l100_counting): Living to 100 with an")
     o("# upload counting as living, the state's blended table (te_demog_lx_tables') with the treated's infection and chronic")
     o("# deaths x (1 - local te_dg_um_u, the share of them that uploaded); women's and men's averaged, into te_dg_um_l100.")
-    o("te_demog_um_l100 = {")
+    o("te_demog_um_l100_read = {")
     o("set_local_variable = { name = te_dg_um_lf value = 100000 }")
     o("set_local_variable = { name = te_dg_um_lm value = 100000 }")
     for g, _start, width in living:

@@ -1,0 +1,278 @@
+{
+ "ideology_anti_colonialist": {
+  "en": "Anti-Colonialist",
+  "ja": "反植民地主義者"
+ },
+ "ideology_anti_colonialist_desc": {
+  "en": "Anti-Colonialists believe that colonialism is wrong and that colonized peoples should be free to govern themselves.",
+  "ja": "反植民地主義者は、植民地主義は誤りであり、植民地化された人々は自らを統治する自由を持つべきだと考えている。"
+ },
+ "ideology_anti_colonialist_leader": {
+  "en": "Anti-Colonialist",
+  "ja": "反植民地主義者"
+ },
+ "ideology_anti_colonialist_leader_desc": {
+  "en": "This leader holds that colonial rule is wrong and that colonized peoples should govern themselves.",
+  "ja": "この指導者は、植民地支配は誤りであり、植民地化された人々は自らを統治すべきだと考えている。"
+ },
+ "ideology_corporate": {
+  "en": "Corpocrat",
+  "ja": "コーポクラット"
+ },
+ "ideology_corporate_desc": {
+  "en": "This leader believes in a system where corporations play a central role in governance and decision-making, shaping policy to benefit business interests. The state and corporations are closely intertwined, with the private sector exerting significant influence over public affairs.",
+  "ja": "この指導者は、企業が統治と意思決定で中心的な役割を担い、政策が企業の利益に沿って形づくられる体制を信じている。国家と企業は密接に結びつき、民間部門が公の問題に大きな影響力を及ぼす。"
+ },
+ "ideology_custom_religion_aristocratic_governance": {
+  "en": "Aristocracy",
+  "ja": "貴族制"
+ },
+ "ideology_custom_religion_aristocratic_governance_desc": {
+  "en": "This religion is governed by a hereditary elite, emphasizing the importance of noble birth, social status, and inherited privilege.",
+  "ja": "この宗教は世襲のエリートによって統治され、高貴な生まれ、社会的地位、受け継がれた特権の重要性を強調する。"
+ },
+ "ideology_custom_religion_corporate_governance": {
+  "en": "Corporate Rule",
+  "ja": "企業支配"
+ },
+ "ideology_custom_religion_corporate_governance_desc": {
+  "en": "This religion sees wealth and power as divinely apportioned and therefore corporations should have a key role in governance.",
+  "ja": "この宗教は富と権力を神が分け与えたものとみなし、したがって企業が統治において重要な役割を果たすべきだとする。"
+ },
+ "ideology_custom_religion_exploitative_outlook": {
+  "en": "Exploitation",
+  "ja": "搾取"
+ },
+ "ideology_custom_religion_exploitative_outlook_desc": {
+  "en": "This religion values the extraction of resources, labor, and wealth from others for the good of the faithful, emphasizing the importance of dominance, control, and the pursuit of material gain.",
+  "ja": "この宗教は、信者の利益のために他者から資源、労働力、富を搾取することを重んじ、支配、統制、物質的利益の追求の重要性を強調する。"
+ },
+ "ideology_custom_religion_free_market_economy": {
+  "en": "Divine Wealth",
+  "ja": "神聖なる富"
+ },
+ "ideology_custom_religion_free_market_economy_desc": {
+  "en": "This religion believes wealth is divinely apportioned and therefore government should not interfere with the economy.",
+  "ja": "この宗教は富を神が分け与えたものと信じ、したがって政府は経済に干渉すべきでないとする。"
+ },
+ "ideology_custom_religion_imperial_cult_economy": {
+  "en": "Enlightened Imperial Economy",
+  "ja": "啓蒙帝国経済"
+ },
+ "ideology_custom_religion_imperial_cult_economy_desc": {
+  "en": "This religion believes the economy should be regulated to ensure the prosperity of the empire.",
+  "ja": "この宗教は、帝国の繁栄を確保するために経済が規制されるべきだと信じている。"
+ },
+ "ideology_custom_religion_imperial_cult_governance": {
+  "en": "Imperial Cult",
+  "ja": "皇帝崇拝"
+ },
+ "ideology_custom_religion_imperial_cult_governance_desc": {
+  "en": "This religion believes the ruler is a divine figure and should be worshipped as such.",
+  "ja": "この宗教は、支配者を神聖な存在とみなし、そのように崇拝すべきだと信じている。"
+ },
+ "ideology_custom_religion_imperial_cult_society": {
+  "en": "Imperial Society",
+  "ja": "帝国社会"
+ },
+ "ideology_custom_religion_imperial_cult_society_desc": {
+  "en": "This religion believes in the divine right of the ruler and the importance of loyalty, obedience, and service to the empire.",
+  "ja": "この宗教は、支配者の神授王権と、帝国への忠誠、服従、奉仕の重要性を信じている。"
+ },
+ "ideology_custom_religion_imperialist_outlook": {
+  "en": "Imperialism",
+  "ja": "帝国主義"
+ },
+ "ideology_custom_religion_imperialist_outlook_desc": {
+  "en": "This religion values expansion, conquest, and the establishment of empires, emphasizing the importance of dominance, control, and the spread of faith and civilization.",
+  "ja": "この宗教は、拡張、征服、帝国の樹立を重んじ、支配、統制、信仰と文明の伝播の重要性を強調する。"
+ },
+ "ideology_custom_religion_inclusive_society": {
+  "en": "Inclusive Society",
+  "ja": "包摂的社会"
+ },
+ "ideology_custom_religion_inclusive_society_desc": {
+  "en": "This religion values diversity, equality, and social inclusion, emphasizing the importance of tolerance, acceptance, and respect for all individuals.",
+  "ja": "この宗教は、多様性、平等、社会的包摂を重んじ、すべての個人に対する寛容、受容、尊重の重要性を強調する。"
+ },
+ "ideology_custom_religion_isolationist_outlook": {
+  "en": "Isolationism",
+  "ja": "孤立主義"
+ },
+ "ideology_custom_religion_isolationist_outlook_desc": {
+  "en": "This religion values self-sufficiency, independence, and the avoidance of entanglements with other nations, emphasizing the importance of autonomy, sovereignty, and non-intervention.",
+  "ja": "この宗教は、自給自足、独立、他国とのしがらみの回避を重んじ、自律、主権、不干渉の重要性を強調する。"
+ },
+ "ideology_custom_religion_meritocratic_society": {
+  "en": "Meritocracy",
+  "ja": "能力主義"
+ },
+ "ideology_custom_religion_meritocratic_society_desc": {
+  "en": "This religion values talent, ability, and achievement, viewing these as divine gifts.",
+  "ja": "この宗教は、才能、能力、功績を重んじ、それらを神からの賜物とみなす。"
+ },
+ "ideology_custom_religion_militarist_outlook": {
+  "en": "Militarism",
+  "ja": "軍国主義"
+ },
+ "ideology_custom_religion_militarist_outlook_desc": {
+  "en": "This religion values strength, power, and the use of military force to achieve its goals, emphasizing the importance of expansion, security, and national power.",
+  "ja": "この宗教は、力、権力、目的達成のための軍事力の行使を重んじ、拡張、安全保障、国力の重要性を強調する。"
+ },
+ "ideology_custom_religion_pacifist_outlook": {
+  "en": "Pacifism",
+  "ja": "平和主義"
+ },
+ "ideology_custom_religion_pacifist_outlook_desc": {
+  "en": "This religion values peace, nonviolence, and the resolution of conflicts through peaceful means, emphasizing the importance of compassion, empathy, and understanding.",
+  "ja": "この宗教は、平和、非暴力、平和的手段による紛争解決を重んじ、思いやり、共感、理解の重要性を強調する。"
+ },
+ "ideology_custom_religion_republican_governance": {
+  "en": "Republicanism",
+  "ja": "共和主義"
+ },
+ "ideology_custom_religion_republican_governance_desc": {
+  "en": "This religion values representative government, popular sovereignty, and the rule of law, emphasizing the importance of citizen participation, accountability, and democratic [Concept('concept_power_bloc_principle', 'principles')].",
+  "ja": "この宗教は、代議制の政府、国民主権、法の支配を重んじ、市民の参加、説明責任、民主的な[Concept('concept_power_bloc_principle', '原則')]の重要性を強調する。"
+ },
+ "ideology_custom_religion_social_democratic_economy": {
+  "en": "Social Welfare",
+  "ja": "社会福祉"
+ },
+ "ideology_custom_religion_social_democratic_economy_desc": {
+  "en": "This religion believes the economy should be regulated to ensure social welfare and equality.",
+  "ja": "この宗教は、社会福祉と平等を確保するために経済が規制されるべきだと信じている。"
+ },
+ "ideology_custom_religion_socialist_economy": {
+  "en": "Divine Command Economy",
+  "ja": "神聖指令経済"
+ },
+ "ideology_custom_religion_socialist_economy_desc": {
+  "en": "This religion believes that the economy should be centrally planned and controlled by the government as a representative of the divine.",
+  "ja": "この宗教は、経済が、神の代理人としての政府によって中央で計画され、統制されるべきだと信じている。"
+ },
+ "ideology_custom_religion_technocratic_governance": {
+  "en": "Technocracy",
+  "ja": "技術家政治"
+ },
+ "ideology_custom_religion_technocratic_governance_desc": {
+  "en": "This religion envisages a society in which each person has a role based on their expertise, knowledge, and skills, and is given authority based on their competence.",
+  "ja": "この宗教は、各人が専門性、知識、技能に基づく役割を持ち、能力に応じて権限を与えられる社会を思い描く。"
+ },
+ "ideology_custom_religion_theocratic_economy": {
+  "en": "Theocratic Economy",
+  "ja": "神権経済"
+ },
+ "ideology_custom_religion_theocratic_economy_desc": {
+  "en": "This religion believes the economy should be regulated to ensure the prosperity of the church.",
+  "ja": "この宗教は、教会の繁栄を確保するために経済が規制されるべきだと信じている。"
+ },
+ "ideology_custom_religion_theocratic_governance": {
+  "en": "Theocracy",
+  "ja": "神権制"
+ },
+ "ideology_custom_religion_theocratic_governance_desc": {
+  "en": "This religion believes that the state should be governed by religious authorities, emphasizing the importance of divine law, spiritual guidance, and religious [Concept('concept_power_bloc_principle', 'principles')].",
+  "ja": "この宗教は、国家が宗教的権威によって統治されるべきだと信じ、神の法、精神的導き、宗教的な[Concept('concept_power_bloc_principle', '原則')]の重要性を強調する。"
+ },
+ "ideology_custom_religion_theocratic_outlook": {
+  "en": "Theocratic Expansion",
+  "ja": "神権的拡張"
+ },
+ "ideology_custom_religion_theocratic_outlook_desc": {
+  "en": "This religion believes that the faith should be spread to all corners of the world.",
+  "ja": "この宗教は、信仰が世界のあらゆる隅々に広められるべきだと信じている。"
+ },
+ "ideology_custom_religion_theocratic_society": {
+  "en": "Theocratic Society",
+  "ja": "神権社会"
+ },
+ "ideology_custom_religion_theocratic_society_desc": {
+  "en": "This religion believes that religion should take center-stage in society.",
+  "ja": "この宗教は、宗教が社会の中心に据えられるべきだと信じている。"
+ },
+ "ideology_custom_religion_totalitarian_society": {
+  "en": "Totalitarianism",
+  "ja": "全体主義"
+ },
+ "ideology_custom_religion_totalitarian_society_desc": {
+  "en": "This religion envisages a society where the state has absolute control over all aspects of public and private life, emphasizing obedience, conformity, and the suppression of dissent.",
+  "ja": "この宗教は、国家が公私のあらゆる面を絶対的に統制する社会を思い描き、服従、画一性、異論の抑圧を強調する。"
+ },
+ "ideology_custom_religion_traditionalist_economy": {
+  "en": "Traditionalism",
+  "ja": "伝統主義"
+ },
+ "ideology_custom_religion_traditionalist_economy_desc": {
+  "en": "This religion favors traditional economic practices, emphasizing stability, continuity, and adherence to established customs and norms.",
+  "ja": "この宗教は、伝統的な経済慣行を好み、安定、継続性、確立された慣習と規範の遵守を強調する。"
+ },
+ "ideology_custom_religion_traditionalist_society": {
+  "en": "Social Orthodoxy",
+  "ja": "社会的正統主義"
+ },
+ "ideology_custom_religion_traditionalist_society_desc": {
+  "en": "This religion values traditional social norms, customs, and institutions, emphasizing stability, continuity, and adherence to established practices.",
+  "ja": "この宗教は、伝統的な社会規範、慣習、制度を重んじ、安定、継続性、確立された慣行の遵守を強調する。"
+ },
+ "ideology_environmentalists": {
+  "en": "Environmentalist",
+  "ja": "環境保護主義者"
+ },
+ "ideology_environmentalists_desc": {
+  "en": "Environmentalists believe that the environment should be protected and that human activity is causing harm to the planet.",
+  "ja": "環境保護主義者は、環境は守られるべきであり、人間の活動が地球に害を及ぼしていると考えている。"
+ },
+ "ideology_islamic_inheritance": {
+  "en": "Islamic Inheritance",
+  "ja": "イスラーム的相続"
+ },
+ "ideology_islamic_inheritance_desc": {
+  "en": "Islamic inheritance law, as outlined in the Quran, mandates specific shares for family members.",
+  "ja": "イスラーム法の相続法は、クルアーンに示されるとおり、家族の各構成員に特定の取り分を定めている。"
+ },
+ "ideology_multicultural": {
+  "en": "Multiculturalist",
+  "ja": "多文化主義者"
+ },
+ "ideology_multicultural_desc": {
+  "en": "Multiculturalists believe that diversity is a strength and that different cultures should be celebrated.",
+  "ja": "多文化主義者は、多様性は強みであり、異なる文化は称えられるべきだと考えている。"
+ },
+ "ideology_multicultural_ig": {
+  "en": "Multiculturalist",
+  "ja": "多文化主義者"
+ },
+ "ideology_multicultural_ig_desc": {
+  "en": "Multiculturalists believe that diversity is a strength and that different cultures should be celebrated.",
+  "ja": "多文化主義者は、多様性は強みであり、異なる文化は称えられるべきだと考えている。"
+ },
+ "ideology_multicultural_inclusive": {
+  "en": "Inclusive Multiculturalist",
+  "ja": "包摂的多文化主義者"
+ },
+ "ideology_multicultural_inclusive_desc": {
+  "en": "Inclusive Multiculturalists champion diversity across all dimensions — cultural, ethnic, and LGBTQ+ — believing that true equality must be intersectional.",
+  "ja": "包摂的多文化主義者は、文化、民族、LGBTQ+を含むあらゆる面での多様性を擁護し、真の平等は交差的でなければならないと考えている。"
+ },
+ "ideology_optimist_transhumanist": {
+  "en": "Optimist Transhumanist",
+  "ja": "楽観的トランスヒューマニスト"
+ },
+ "ideology_optimist_transhumanist_desc": {
+  "en": "Optimist Transhumanists believe that technology can be used to improve the human condition and that the future is bright.",
+  "ja": "楽観主義的トランスヒューマニストは、技術は人間の状況を改善するために使えると信じ、未来は明るいと考えている。"
+ },
+ "ideology_pan_religious_movement": {
+  "en": "Pan-Religious",
+  "ja": "汎宗教"
+ },
+ "ideology_pan_religious_movement_desc": {
+  "en": "This movement wants its faith's place in the law: an established church, religious schools and, at its furthest, government by the faith. It speaks for the faithful across borders, abroad as well as at home.",
+  "ja": "この運動は、自らの信仰を法に位置づけることを求める。国教会、宗教学校、そして究極的には信仰による統治である。国境を越えて、国内でも国外でも、信者を代弁する。"
+ },
+ "ideology_technocratic_movement_desc": {
+  "en": "This movement wants the state run by experts: engineers, scientists and career officials chosen for what they know. It opposes rule by monarchs, by elites and by elections.",
+  "ja": "この運動は、国家が専門家によって運営されることを求める。知識を買われて選ばれた技師、科学者、職業官僚である。君主、エリート、選挙による統治には反対する。"
+ }
+}

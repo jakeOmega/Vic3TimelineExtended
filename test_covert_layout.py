@@ -187,6 +187,11 @@ class FlagTest(unittest.TestCase):
 
     def test_section_flags_say_their_default(self):
         flags = set(re.findall(r"GetVariableSystem\.Toggle\('(\w+)'\)", self.text))
+        # The investigation picker's open flag, not a section's: closed by default, its button's
+        # label and the list both read it bare, and nothing negates it.
+        self.assertIn("te_pa_di_pick", flags)
+        flags.discard("te_pa_di_pick")
+        self.assertEqual(len(re.findall(r"Not\(\s*GetVariableSystem\.Exists\('te_pa_di_pick'\)", self.text)), 0)
         self.assertEqual(flags, {"covert_ops_closed", "covert_nets_closed", "covert_funding_closed",
                                  "covert_counterintel_closed", "covert_known_closed"})
         for f in flags:
@@ -460,7 +465,9 @@ class NetworkTableTest(unittest.TestCase):
     headline), our operations there, the head start and the report's word.
     The Report head's hover says what each part of the report reveals."""
 
-    COLUMNS = [28, 120, 112, 40, 94, 66]
+    # 84 then an 8 px gap: Head Start and Report read as one column without it
+    # (GUI review 2026-12-18).
+    COLUMNS = [28, 120, 112, 40, 84, 8, 66]
 
     @classmethod
     def setUpClass(cls):

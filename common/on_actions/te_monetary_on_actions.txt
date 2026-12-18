@@ -337,7 +337,20 @@ te_monetary_arrangement_yearly_on_action = {
 			}
 			te_monetary_discover_arrangements = yes
 			# [5c] An overlord's seigniorage, re-summed (§15A.4); step 9b applies it.
-			te_monetary_update_board_seigniorage = yes
+			# The overlord's yearly re-sum. Scope: country (the yearly pulse; ROOT = this).
+			# Only DIRECT subjects whose board is in force AND anchored on this country —
+			# a subject whose stored anchor is somebody else (a moment after a transfer) is
+			# not ours to tax yet.
+			set_variable = { name = te_mon_board_seigniorage_pts value = 0 }
+			every_direct_subject = {
+				limit = {
+					te_mon_is_on_currency_board = yes
+					exists = var:te_mon_anchor
+					var:te_mon_anchor = root
+				}
+				save_scope_as = te_mon_arr_party
+				root = { change_variable = { name = te_mon_board_seigniorage_pts add = scope:te_mon_arr_party.te_mon_board_seigniorage_from_subject } }
+			}
 		}
 	}
 }

@@ -272,7 +272,7 @@ shows:
 
 | View | Shows | Above the rows |
 |---|---|---|
-| People (the default) | Each colony's people and room, its crews in use against the crews it has (green with crews to spare for the modules queued and on their way, yellow with just enough, red short) and its settler priority | Settlers a month, last month's settlers and their Launch Capacity a week, and your people off Earth |
+| People (the default) | Each colony's people and room (green while the people fill under 75% of the room, yellow from 95%, so you can see where a Habitat is wanted next), its crews in use against the crews it has (green with crews to spare for the modules queued and on their way, yellow with just enough, red short) and its settler priority | Settlers a month, last month's settlers and their Launch Capacity a week, and your people off Earth |
 | Modules | Each colony's crews against the crews it needs (red while short), its Habitats against their cap (red past it) and its Extraplanetary Mine room and grade, then every module's level with a button to queue one more | Fabrication, shipments, module upkeep, Extraplanetary Mine and Resort Colony room, and the queue in a box of its own with when its next module is built |
 | Autonomy | Each colony's autonomy, how much it moves a month (hover it for that colony's terms), what it is building of its own, its charter or garrison, and Abandon | Free colony trade; the free colonies are listed below the rows |
 | Defenses | Each colony's Defenses, integrity and marines, and what threatens it | |
@@ -650,7 +650,7 @@ Propulsion technology loosens the windows step by step:
 | Asteroid Mining, or Shackleton's Propellant Depot | In a window as before; outside one, at a premium of extra progress, when your approach judges it worth it. |
 | Nuclear Thermal Propulsion | Outside a window at a smaller premium, once Asteroid Mining or Shackleton's Propellant Depot lets you launch there at all. |
 | Compact Fusion Reactors | Any month, with no premium. |
-| Antimatter Production, with an Antimatter Containment Facility built | Any month, with no premium. |
+| Antimatter Production, with Space Command on Antimatter Yards | Any month, with no premium. |
 
 The premium is the extra propellant an off-window transfer needs, so it climbs
 fast away from the window: on Mars, about +40% the month after a window closes
@@ -714,7 +714,7 @@ reach its site, and claims it only when it lands. Your drive sets how long:
 | Chemical | (from the start) | In a launch window | 9 months | 33 months | 16 years | 51 years |
 | Fusion | Fusion Power | In a launch window | 2 to 3 months | 7 to 9 months | about 3 years | 11 to 25 years |
 | Fusion torch | Compact Fusion Reactors | Any month | 1 month | 2 months | 6 months | 1 year |
-| Antimatter | Antimatter Production, with an Antimatter Containment Facility built | Any month | 1 month | 1 month | 2 months | 4 months |
+| Antimatter | Antimatter Production, with Space Command on Antimatter Yards | Any month | 1 month | 1 month | 2 months | 4 months |
 
 Fusion's times are for a departure in the window; a fusion fleet that leaves
 outside one, at the premium, takes longer, much longer to the outer planets.
@@ -1147,7 +1147,15 @@ Self-Replicating Miners widen the margin, the best grade nearly always wins. A
 site's mine room hover in Solar System gives its type's figures, so you can
 weigh a site before you colonize or seize it.
 
-Levels past all of your room work at −75% and count as Mixed. Before Asteroid
+Io also yields Antimatter. Self-Replicating Miners levels working at Io harvest
+half a unit a week each from Jupiter's radiation belts, and levels anywhere
+else make none. A full base at Io makes about 50 a week, under half of one
+Antimatter Containment Facility level. Assign for the most profit counts it:
+Io's profit a level includes its antimatter at your market's price, about £3,800 a
+level more than Europa's at base price with every level on Self-Replicating Miners.
+The Bases view shows the antimatter on a line of its own under the totals.
+
+Levels past all of your room are Past Capacity: they work at −75% and count as Mixed. Before Asteroid
 Mining, a country with no colony has no room at all. One country modifier,
 Extraplanetary Mine Room, carries the average grade over all your levels, so
 only the levels past the room pay the penalty: with room for 10 and 20 levels
@@ -1169,6 +1177,8 @@ make. At the top are:
 
 - the Assign for the most profit checkbox;
 - your levels against your room;
+- what a level Past Capacity earns a week, as a profit a level at −75%, so you
+  can weigh queuing past your room;
 - what is moving and why: the pace, the two sites and the gain, or why levels
   stay where they are;
 - what your mines make of each good and their profit a week, before other
@@ -1195,8 +1205,8 @@ your levels are now as the starting point, a blockaded colony's levels counted
 as its own. + needs a level no site is assigned, up to the site's room: with
 the checkbox on every built level counts as assigned where it works, so free
 some with − elsewhere or queue more. A level you take off a site keeps working
-there until + assigns it somewhere else, and the view counts your unassigned
-levels above the rows. Queued levels you haven't assigned go to the best grade
+there until + assigns it somewhere else, and the view counts your levels
+pending reassignment above the rows. Queued levels you haven't assigned go to the best grade
 with room when they're built. Switching the checkbox back on drops your
 assignments.
 
@@ -1445,6 +1455,15 @@ supplying it brings it back in about two years; one that broke away starts at
 0. AI powers in the top three with money to spare supply up to two free
 colonies and accept a colony that asks.
 
+**Confederations.** When two or more colonies on the Moon, or on Mars, are free
+at once, they join in a confederation with a name of its own, such as the Lunar
+Compact or the Ares Compact, and every player in the race is told. The Autonomy
+view names it above the free colonies, and the Solar System list's Free hover
+names it for each member. While you supply one member, your ties with each
+member you don't supply rise 1 a month instead of falling, so supplying one
+colony of a confederation brings the others round slowly too. It dissolves when
+fewer than two of that world's colonies are free.
+
 Covert operations reach colonies too: Incite Colonial Autonomy raises the
 autonomy of every colony of 1,000 people or more the target holds, and needs one
 to start, Sabotage Colony kills a share of
@@ -1542,7 +1561,9 @@ first. Each level builds fleet strength every month, by its production method:
 | Torch Yards | Compact Fusion Reactors | 1.5 |
 | Antimatter Yards | Antimatter Production | 2 |
 
-The figure is scaled by staffing, and the method's tooltip shows it as Fleet
+Antimatter Yards buy 10 Antimatter a level a week where the others buy Advanced
+Materials, and a fleet flies on the antimatter drive only while Space Command
+runs them. The figure is scaled by staffing, and the method's tooltip shows it as Fleet
 Strength Built a Month. A Space Command in a state you don't control builds
 nothing. What a month builds is set in Space Command's Construction table,
 which has a row for each of five roles: your fleets' strength in it, what waits
@@ -1730,6 +1751,7 @@ one brings you back to the fleet.
 | Transfer | Opens a window to move ships and marines into a new fleet, or into another of your fleets at the same location. Each role and the marines start at half; − and + change an amount by 1, with Shift, Ctrl and Alt by 10, 100 and 1,000, and a right-click sets none or all. The marines stay within what the ships on each side can hold, so moving assault carriers or rapid response can change them too. Ships moved into another fleet give it the slower drive and the lower share of propellant and supply; moving all of a fleet merges the two. Colony ships' row starts at none and moves colony ship strength into any fleet (see [Colony ships by hand](#colony-ships-by-hand)) |
 | Stance | Avoid, Hit and Run, Engage or Fight to the Last: whom the fleet fights and when it breaks off, from the next week (see [Battles in space](#battles-in-space)). On the card one button shows the stance and a click sets the next, while the fleet flies and where its posture buttons show; in the Fleets window a button for each, always. A new fleet engages |
 | Pursue | In the Fleets window only, under the stances: whether the fleet keeps fighting an enemy fleet that breaks off, if it is faster (see [Battles in space](#battles-in-space)). A click turns it on or off, from the next week; a new fleet's is off |
+| Leg Out | In the Fleets window only, under Pursue, for a fleet of rapid response alone: Fast flies its faster trip whenever it carries the propellant, Ordinary always flies the slower trip of other fleets on its drive, to keep propellant for the way home. The destination list follows the setting at once; a fleet in flight keeps its trip. A new fleet's is Fast |
 | Land, Embark | Each opens Marines: your colonies at the fleet's location, with your marines at each and Due where a garrison you ordered waits for them, and an amount, which starts at every marine aboard for Land and at the room aboard for Embark (− and + as in Transfer). Land on a row puts up to that many of the marines aboard at that colony; Embark takes up to that many of yours there back aboard, as many as the fleet has room for. The window stays open, so you can split the marines between colonies. At Earth, your colonies on the Moon | <!-- style: allow ai-vocab -->
 | Found | On a fleet carrying colony ships: opens Found a Colony, the sites at the fleet's location, each with its stage, its holder and the colony ship strength founding it uses, its goal. Found on a row founds that site; the rest stays aboard (see [Colony ships by hand](#colony-ships-by-hand)). It is grayed while an enemy fleet is there or the fleet carries less than the goal |
 | Disband | In the Fleets window only, under Orders: Disband, then Confirm Disband, or Keep to back out. Its hover and the line under the buttons say what it would do. At Earth the fleet's sound ships go back into the ground reserve, counted in whole ships, and its damaged ones are scrapped; anywhere else every ship is scrapped. Any colony ship strength aboard is lost. Its crews and marines stand down at Earth or at your colony with a Spaceport, and die anywhere else. The slot is free at once. The reserve costs the same upkeep as a fleet, so only the ships scrapped cut it, and with Auto-launch on the ships put back launch again the next month. It is grayed while the fleet flies, while an enemy fleet is there and while the fleet closes in on a colony |
@@ -1803,7 +1825,8 @@ takes 5% of its strength in damage a month. When it carries too little propellan
 faster trip, it takes the slower trip of other fleets on its drive. By chemical
 rocket, a fast trip to Jupiter or Saturn leaves enough only for the slower trip
 home (about 33 months from Jupiter). A fast trip to Ceres leaves too little for
-any trip home, unless a Spaceport there refills its tanks. The fusion
+any trip home, unless a Spaceport there refills its tanks. Set the fleet's Leg Out to
+Ordinary to take the slower trip out and keep enough for the way home. The fusion
 torch and antimatter reach anywhere in about a year or less, so a fleet needs
 no tenders for supply. The trip home costs supply too, so a fleet needs supply
 for both legs unless it can refill at a Spaceport of yours at the destination.
@@ -2024,19 +2047,21 @@ overview's Hostile Fleet cell shows the first landing; hover it for each
 country's fleets on their way.
 
 Ground-to-orbit batteries are a government building, unlocked by Space
-Militarization and built in any state. Each level fires on every enemy fleet at
-Earth, a quarter of its month's fire each week, and takes no losses:
+Militarization: one in each state, of one level, so your fire grows with the
+states you build them in. Each fires on every enemy fleet at Earth, a quarter
+of its month's fire each week, and takes no losses:
 
-| Method | Technology | Each level a month |
+| Method | Technology | Each battery a month |
 |---|---|---|
 | Kinetic Interceptors | Space Militarization | 1 fire on enemy fleets at Earth; each point fired adds 0.02 to low-orbit debris |
 | Ground Lasers | Directed Energy Weapons, and electricity | 2 fire, no debris; in peace, 0.01 low-orbit debris swept away |
 
-The method's tooltip and the state's modifiers show both figures, scaled by
+Either method also adds 5% to its state's defense against a nuclear strike.
+The method's tooltip and the state's modifiers show these figures, scaled by
 staffing. A month of fire costs the enemy about a tenth of it in strength:
-twenty levels take 2 strength a month on Kinetic Interceptors, 4 on Ground
+twenty batteries take 2 strength a month on Kinetic Interceptors, 4 on Ground
 Lasers. The technologies that raise your fleets' fire don't raise the
-batteries'. Ten levels of lasers clear 0.1 low-orbit debris a month: a help
+batteries'. Ten batteries on lasers clear 0.1 low-orbit debris a month: a help
 against everyday clutter, no cure for a Kessler Cascade, which lives in the high
 orbits they can't reach.
 
@@ -2085,7 +2110,7 @@ builds Space Forces Bases while its fleets, its reserve, its carriers'
 empty room and its colony modules need more personnel than its built and queued base levels give,
 with a fifth to spare, and
 puts marines first at war and hulls first in peace. It builds batteries
-only while at war with a country that has fleets, up to five levels, and runs
+only while at war with a country that has fleets, up to five, and runs
 Ground Lasers at war, and in peace once debris is Cluttered. An AI in default,
 or in deficit while at peace, pauses Space Command's construction, and resumes
 once out of default with a surplus, or at war, after six months at least. It
@@ -2230,6 +2255,13 @@ relations. A handful tie the race to other systems: the SpaceX company, a
 Tourism Industry, the United Nations, the Extraplanetary Mine and the Space
 Elevator. They are listed in [Space race event
 list](19-appendix-events.md#space-race-event-list).
+
+Holding every colony site of a part of the solar system brings an event, once
+for each part: the Moon, Mars, the Asteroid Belt, the moons of Jupiter, of
+Saturn, of Uranus and of Neptune, the Kuiper Belt, and all forty sites at once.
+Each offers +5% prestige (Colonies Celebrated) or +10% Space Program throughput
+(Colonies Run as One) for ten years, or twenty for the whole system. A second
+such event renews the term rather than adding to it.
 
 ## How the AI races
 

@@ -128,3 +128,18 @@ site did not seed).
 Run through `python3 -m game_qa` on a fresh 1836 game; figures and run folders in `docs/testing/game-qa-results-2026-11-11.md`.
 
 `archaeology_site_region` OK on the first monthly pass.
+
+## Historical Only, the third Grand Monuments setting (2026-12-08)
+
+The owner, 2026-12-08: "Historical only grand monument rule (can't build more, archeology still happens)". The
+setting keeps the system on (`gm_system_enabled`) and stops new ones (`gm_new_monuments_allowed`): the site's
+`possible`, and `gm_com_can_offer`, which every opportunity reads.
+
+| Check | Expect | Fail if |
+|---|---|---|
+| **Start.** New game with Grand Monuments: Historical Only. | The 1836 monuments stand, the journal entry is there, the setting's name and description read in the rules screen. | A raw key; the journal entry missing. |
+| **No new sites.** Try to build a Grand Monument Site. | The build is greyed with "The Grand Monuments game rule allows new monuments…". | A site can be placed. |
+| **No offers.** Play twenty years through a war's end and a ruler's death. | No opportunity event offers a monument (war memorial, mausoleum, jubilee or historical one). | Any offer fires. |
+| **Archaeology.** Launch a dig with the method's technology. | It runs and can turn up a buried monument as under Enabled. | Digs are greyed or never find. |
+| **What stands still turns.** Change a regime, lose a war with a monument in the lost state. | Rededication, pulling down and trophies work as under Enabled. | |
+| **Switched mid-game.** From Enabled with a site half built, switch to Historical Only. | The site stays and can be dedicated, but can't be expanded or a new one placed. | The site vanishes, or keeps growing. |

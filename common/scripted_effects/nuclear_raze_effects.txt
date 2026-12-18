@@ -40,21 +40,6 @@
 #                    nd_salvo_seen_razed_nat for the events
 # ============================================================================
 
-# State scope, after the strike's deaths. A tooltip walk writes nothing, so the
-# razing runs only when the strike does (the click-only marker:
-# scripting_best_practices.md § "An Option's Tooltip Walks Its Effects").
-nuclear_strike_raze_city = {
-	custom_tooltip = {
-		text = nd_raze_city_tt
-		set_variable = nd_raze_click
-		if = {
-			limit = { has_variable = nd_raze_click }
-			remove_variable = nd_raze_click
-			nd_raze_city_run = yes
-		}
-	}
-}
-
 nd_raze_city_run = {
 	if = {
 		limit = { NOT = { has_variable = nd_razed_today } }
@@ -82,7 +67,23 @@ nd_raze_city_run = {
 		}
 		debug_log = "TE_NUCLEAR: type=raze; state=[THIS.GetState.GetNameNoFormatting]; share=[THIS.Var('nd_raze_share').GetValue|2]; lost=[THIS.Var('nd_raze_lost').GetValue|0]; nationalized=[THIS.Var('nd_raze_nat').GetValue|0]; date=[TimeKeeper.GetCurrentDate.GetString]; country=[SCOPE.sCountry('nd_raze_owner').GetNameNoFormatting]"
 		remove_variable = nd_raze_share
-		nd_raze_clear_working = yes
+		# State scope: the per-building working figures go.
+		if = {
+			limit = { has_variable = nd_raze_level }
+			remove_variable = nd_raze_level
+		}
+		if = {
+			limit = { has_variable = nd_raze_left_raw }
+			remove_variable = nd_raze_left_raw
+		}
+		if = {
+			limit = { has_variable = nd_raze_left }
+			remove_variable = nd_raze_left
+		}
+		if = {
+			limit = { has_variable = nd_raze_built }
+			remove_variable = nd_raze_built
+		}
 	}
 	if = {
 		limit = { has_variable = nd_raze_factor }
@@ -113,12 +114,48 @@ nd_raze_building = {
 	}
 	if = {
 		limit = { var:nd_raze_left < var:nd_raze_level }
-		nd_raze_tell_investors = { BUILDING = $BUILDING$ }
+		# State scope, before $BUILDING$ loses levels: tell each player country whose
+		# investors held part of it that the shares are gone (owner, 2026-11-19: a
+		# notice). Once a day each, so a salvo sends one; it names the first state.
+		# Players only: a notice to an AI does nothing, and the ownership test is the
+		# costly part.
+		every_country = {
+			limit = {
+				is_ai = no
+				NOT = { THIS = scope:nd_raze_owner }
+				NOT = { has_variable = nd_raze_told }
+				scope:nd_raze_owner = {
+					gdp_ownership_ratio = {
+						target = PREV
+						value > 0
+					}
+				}
+			}
+			save_scope_as = nd_raze_investor
+			if = {
+				limit = {
+					scope:nd_raze_state = {
+						b:$BUILDING$ ?= { nd_raze_investor_share > 0 }
+					}
+				}
+				set_variable = { name = nd_raze_told value = 1 days = 1 }
+				post_notification = nd_raze_foreign_assets_lost
+			}
+		}
 		set_variable = { name = nd_raze_built value = 0 }
 		if = {
 			limit = { var:nd_raze_left >= 1 }
 			$PMS$ = { MODE = record }
-			nd_raze_selfcheck_before = { BUILDING = $BUILDING$ }
+			# Before the removal: the government's share of the building as it stood (the
+			# fraction read from building scope, as te_demog_um_effects.txt reads it).
+			if = {
+				limit = { NOT = { has_global_variable = nd_raze_sc_armed } }
+				b:$BUILDING$ ?= {
+					scope:nd_raze_state = {
+						set_variable = { name = nd_raze_gov_before value = prev.country_ownership_fraction }
+					}
+				}
+			}
 			remove_building = $BUILDING$
 			$BUILD$ = { BUILDING = $BUILDING$ }
 			nd_raze_selfcheck_arm = { BUILDING = $BUILDING$ PMS = $PMS$ INDEX = $INDEX$ }
@@ -137,26 +174,6 @@ nd_raze_building = {
 	}
 }
 
-# State scope: the per-building working figures go.
-nd_raze_clear_working = {
-	if = {
-		limit = { has_variable = nd_raze_level }
-		remove_variable = nd_raze_level
-	}
-	if = {
-		limit = { has_variable = nd_raze_left_raw }
-		remove_variable = nd_raze_left_raw
-	}
-	if = {
-		limit = { has_variable = nd_raze_left }
-		remove_variable = nd_raze_left
-	}
-	if = {
-		limit = { has_variable = nd_raze_built }
-		remove_variable = nd_raze_built
-	}
-}
-
 # The production methods of a rebuilt building ($PMS$ = { MODE = ... }, one
 # list per building in nuclear_raze_generated.txt). A rebuilt building starts
 # on methods the engine picks, so the ones it ran are recorded first and
@@ -171,9 +188,9 @@ nd_raze_pm_record = {
 nd_raze_pm_restore = {
 	if = {
 		limit = { has_variable = nd_raze_pm_$PM$ }
-		activate_production_method = {
-			building_type = $BUILDING$
-			production_method = $PM$
+		te_activate_production_method = {
+			BUILDING = $BUILDING$
+			PM = $PM$
 		}
 		remove_variable = nd_raze_pm_$PM$
 	}
@@ -204,56 +221,6 @@ nd_raze_pm_sc_read = {
 	}
 }
 
-# State scope, before $BUILDING$ loses levels: tell each player country whose
-# investors held part of it that the shares are gone (owner, 2026-11-19: a
-# notice). Once a day each, so a salvo sends one; it names the first state.
-# Players only: a notice to an AI does nothing, and the ownership test is the
-# costly part.
-nd_raze_tell_investors = {
-	every_country = {
-		limit = {
-			is_ai = no
-			NOT = { THIS = scope:nd_raze_owner }
-			NOT = { has_variable = nd_raze_told }
-			scope:nd_raze_owner = {
-				gdp_ownership_ratio = {
-					target = PREV
-					value > 0
-				}
-			}
-		}
-		save_scope_as = nd_raze_investor
-		if = {
-			limit = {
-				scope:nd_raze_state = {
-					b:$BUILDING$ ?= { nd_raze_investor_share > 0 }
-				}
-			}
-			set_variable = { name = nd_raze_told value = 1 days = 1 }
-			post_notification = nd_raze_foreign_assets_lost
-		}
-	}
-}
-
-# State scope (a loose warhead's state, nuclear_loose_effects.txt), just before
-# its strike: a device carried in by hand is cruder than a missile's warhead,
-# so its share destroyed is multiplied by a factor from 0.1 to 1 (owner,
-# 2026-11-19). The strike's razing reads and removes it.
-nd_raze_roll_terror_factor = {
-	random_list = {
-		1 = { set_variable = { name = nd_raze_factor value = 0.1 } }
-		1 = { set_variable = { name = nd_raze_factor value = 0.2 } }
-		1 = { set_variable = { name = nd_raze_factor value = 0.3 } }
-		1 = { set_variable = { name = nd_raze_factor value = 0.4 } }
-		1 = { set_variable = { name = nd_raze_factor value = 0.5 } }
-		1 = { set_variable = { name = nd_raze_factor value = 0.6 } }
-		1 = { set_variable = { name = nd_raze_factor value = 0.7 } }
-		1 = { set_variable = { name = nd_raze_factor value = 0.8 } }
-		1 = { set_variable = { name = nd_raze_factor value = 0.9 } }
-		1 = { set_variable = { name = nd_raze_factor value = 1 } }
-	}
-}
-
 # ---- Self-check: nuclear_raze_rebuild ---------------------------------------
 # Once a game (docs/testing/nuclear-playtest.md, Self-checks): is a building
 # removed and rebuilt with add_ownership = { country = ... } in one effect
@@ -265,19 +232,6 @@ nd_raze_roll_terror_factor = {
 # three days later by nuclear_weapon_events.34, before construction or a sale
 # could move the figures. A state that changed hands or was struck again
 # meanwhile gives NO_VERDICT, and the check arms again.
-
-# Before the removal: the government's share of the building as it stood (the
-# fraction read from building scope, as te_demog_um_effects.txt reads it).
-nd_raze_selfcheck_before = {
-	if = {
-		limit = { NOT = { has_global_variable = nd_raze_sc_armed } }
-		b:$BUILDING$ ?= {
-			scope:nd_raze_state = {
-				set_variable = { name = nd_raze_gov_before value = prev.country_ownership_fraction }
-			}
-		}
-	}
-}
 
 # After the rebuild, before the methods are put back.
 nd_raze_selfcheck_arm = {

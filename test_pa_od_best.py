@@ -17,7 +17,7 @@ ideology rates highest above the law in force (te_pa_gen_od_best). Pinned here:
   movement most desires Universal Suffrage for a labor law, and an organization content with its cause asks nothing;
 - the turn writes the fallback only where the first choice left no Demand, and the page says when there is none;
 - Recognize's and Terms' cost, and the AI's count of it, read the Demand, not the movement's raw most desired law;
-- the self-check on has_ideology in a movement, and the play-test items.
+- the self-check on has_core_ideology in a movement, and the play-test items.
 
 Run: .venv/bin/python -m pytest test_pa_od_best.py -q
 """
@@ -30,6 +30,7 @@ from pathlib import Path
 from test_pa_org import block, cfg, items, text
 from test_pa_org_pt import (_STANCE, ORGV_EFFECTS, OSA_EFFECTS, PT_VALUES, barred, ideology_stances, law_groups,
                             law_parent, movement_ideologies, one_line)
+from gui_test_helpers import pa_gui
 
 ROOT = Path(__file__).resolve().parent
 GEN_VALUES = "common/script_values/te_pa_gen_values.txt"
@@ -82,14 +83,18 @@ def held_ideology(movement: str, held: set) -> str:
     return next((i for i in cores if i in held), own)
 
 
-def model(movement: str, held: set, in_force: set, available: set) -> int:
+def model(movement: str, held: set, in_force: set, available: set, entries: frozenset = frozenset()) -> int:
     """The Demand's number (0 none). A candidate is a law of the type's groups the country could move to (available,
     not in force), neutral or better: on a ladder the type has a way on, any broader law for a widening type (a
     narrowing type's, narrower); elsewhere one rated above the law in force in its group and above the group's lowest.
     The type's group order is its cause's priority (the coordinator's ruling of 2026-12-04): pass A takes the first
     group, in that order, with a ladder candidate or one rated approve or better; pass B, only where pass A finds none,
-    the first with a neutral one. Within the group, the higher stance, then the nearer rung, then the law's number."""
+    the first with a neutral one. Within the group, the higher stance, then the nearer rung, then the law's number.
+    A law its type's journal entry takes up while the entry runs is no candidate (ORG_DEMAND_ENTRY_EXCLUDES, slice D:
+    the Civil Rights entry's laws are the entry's to pass, not a league's Demand)."""
     ideology = held_ideology(movement, held)
+    entry, entry_laws = cfg.ORG_DEMAND_ENTRY_EXCLUDES.get(movement, (None, ()))
+    excluded = set(entry_laws) if entry in entries else set()
     found: dict = {}
     groups = cfg.ORG_DEMAND_GROUPS.get(movement, ((), ""))[0]
     for group in groups:
@@ -103,7 +108,7 @@ def model(movement: str, held: set, in_force: set, available: set) -> int:
         direction = way(movement, group)
         for law in laws:
             s = stance(ideology, law)
-            if law not in cfg.ORG_DEMAND_LAWS or s < 0:
+            if law not in cfg.ORG_DEMAND_LAWS or s < 0 or law in excluded:
                 continue
             if law in in_force or law not in available:
                 continue
@@ -146,12 +151,14 @@ def _parsed(rel: str, name: str):
 class Best:
     """te_pa_gen_od_best and the te_pa_gen_odb_* values it reads, evaluated for an organization of the type holding
     the ideologies, in a country with the laws in force and the laws available (law_is_available). Its forms: value,
-    if / else_if / else, modulo, is_political_movement_type, has_ideology, a value compared with >=, owner, has_law,
-    NOT of one trigger, OR, any_law with type and law_is_available, and te_pa_gen_law_open_<law> (the firms' open
-    test: not in force and available; its tech and mirror gates are te_pa_gen_od_open's own tests')."""
+    if / else_if / else, modulo, is_political_movement_type, has_core_ideology, a value compared with >=, owner, has_law,
+    has_journal_entry (the entries running), NOT of one trigger, OR, any_law with type and law_is_available, and
+    te_pa_gen_law_open_<law> (the firms' open test: not in force and available; its tech and mirror gates are
+    te_pa_gen_od_open's own tests')."""
 
-    def __init__(self, movement: str, held: set, in_force: set, available: set):
+    def __init__(self, movement: str, held: set, in_force: set, available: set, entries: frozenset = frozenset()):
         self.movement, self.held, self.in_force, self.available = movement, held, in_force, available
+        self.entries = entries
         self.read: set = set()
 
     def value(self, name: str) -> float:
@@ -191,7 +198,7 @@ class Best:
         for key, op, v in items(node):
             if key == "is_political_movement_type":
                 ok = v == self.movement
-            elif key == "has_ideology":
+            elif key == "has_core_ideology":
                 ok = v.removeprefix("ideology:") in self.held
             elif key.startswith("te_pa_gen_odb_") and op == ">=":
                 ok = self.value(key) >= float(v)
@@ -199,6 +206,8 @@ class Best:
                 ok = self.holds(v)
             elif key == "has_law":
                 ok = v.removeprefix("law_type:") in self.in_force
+            elif key == "has_journal_entry":
+                ok = v in self.entries
             elif key == "NOT":
                 assert len(list(items(v))) == 1, "a NOT of one trigger"
                 ok = not self.holds(v)
@@ -208,6 +217,9 @@ class Best:
                 body = dict((k, x) for k, o, x in items(v))
                 assert body.get("law_is_available") == "yes", body
                 ok = body["type"].removeprefix("law_type:") in self.available
+            elif key == "te_pa_said_no":
+                # Not Now and No (2026-12-17): no law the government said No to in these worked cases
+                ok = False
             elif key.startswith("te_pa_gen_law_open_") and v == "yes":
                 law = key.removeprefix("te_pa_gen_law_open_")
                 ok = law not in self.in_force and law in self.available
@@ -218,9 +230,9 @@ class Best:
         return True
 
 
-def best(movement: str, held: set, in_force: set, available=None) -> int:
+def best(movement: str, held: set, in_force: set, available=None, entries: frozenset = frozenset()) -> int:
     available = set(law_groups()) if available is None else available
-    return int(Best(movement, held, in_force, available).value("te_pa_gen_od_best"))
+    return int(Best(movement, held, in_force, available, entries).value("te_pa_gen_od_best"))
 
 
 def content(movement: str, ideology: str) -> set:
@@ -270,9 +282,13 @@ class ModelTest(unittest.TestCase):
                 for _ in range(12):
                     in_force = {rng.choice(laws) for laws in laws_by_group.values() if laws}
                     available = {law for law in every if rng.random() > 0.2}
-                    with self.subTest(movement=movement, ideology=ideology, in_force=sorted(in_force)):
-                        got = best(movement, held, in_force, available)
-                        self.assertEqual(got, model(movement, held, in_force, available),
+                    # half the countries run the type's journal entry, where it has one (slice D's exclusion)
+                    entry = cfg.ORG_DEMAND_ENTRY_EXCLUDES.get(movement, (None,))[0]
+                    entries = frozenset({entry}) if entry and rng.random() < 0.5 else frozenset()
+                    with self.subTest(movement=movement, ideology=ideology, in_force=sorted(in_force),
+                                      entries=sorted(entries)):
+                        got = best(movement, held, in_force, available, entries)
+                        self.assertEqual(got, model(movement, held, in_force, available, entries),
                                          law_of(got))
                         checked += 1
                         if got:
@@ -302,7 +318,7 @@ class ModelTest(unittest.TestCase):
     def test_the_choice_reads_no_people(self):
         # a Demand names a law, never a people (pa_identity_audit reads these definitions too)
         for name in ["te_pa_gen_od_best", *re.findall(r"^(te_pa_gen_odb_\w+) = \{", text(GEN_VALUES), re.M)]:
-            reads = re.sub(r"law_type:law_[\w-]+|ideology:ideology_\w+|te_pa_gen_odb_\w+|te_pa_gen_law_open_\w+", "",
+            reads = re.sub(r"te_pa_said_no = \{ LAW = law_[\w-]+ \}|law_type:law_[\w-]+|ideology:ideology_\w+|te_pa_gen_odb_\w+|te_pa_gen_law_open_\w+", "",
                            block(GEN_VALUES, name))
             with self.subTest(name=name):
                 self.assertIsNone(re.search(r"\b(?:cu|rel):|culture|religion|acceptance|homeland", reads))
@@ -422,12 +438,16 @@ class WorkedCaseTest(unittest.TestCase):
 class WiringTest(unittest.TestCase):
     def test_the_turn_falls_back_only_where_no_demand_counts(self):
         turn = one_line(ORGV_EFFECTS, "te_pa_orgv_turn")
-        gate = turn.index("te_pa_gen_od_barred = { VAR = te_pa_org_demand } } } te_pa_drop = { VAR = te_pa_org_demand }")
+        # slice D: a law its type's running journal entry settles drops out with the barred ones
+        # Not Now and No (2026-12-17): a law the government said No to drops out too
+        gate = turn.index("te_pa_gen_od_barred = { VAR = te_pa_org_demand } te_pa_gen_od_entry_barred = { VAR = "
+                          "te_pa_org_demand } te_pa_gen_od_said_no = { VAR = te_pa_org_demand } } } "
+                          "te_pa_drop = { VAR = te_pa_org_demand }")
         fallback = turn.index("if = { limit = { NOT = { has_variable = te_pa_org_demand } } set_variable = { name = "
                               "te_pa_org_demand value = te_pa_gen_od_best } if = { limit = { var:te_pa_org_demand < 1 "
                               "} te_pa_drop = { VAR = te_pa_org_demand } } }")
         self.assertLess(gate, fallback)
-        self.assertLess(fallback, turn.index("te_pa_orgv_od_selfcheck = yes"))
+        self.assertLess(fallback, turn.index("NOT = { has_global_variable = te_pa_sc_od_ideology }"))
         self.assertLess(fallback, turn.index("te_pa_orgv_choose_goal = yes"))
 
     def test_the_cost_reads_the_demand(self):
@@ -473,7 +493,7 @@ class WiringTest(unittest.TestCase):
                       text(ORGV_EFFECTS))
 
     def test_the_page_says_when_there_is_none(self):
-        gui = text("gui/te_pa_widgets.gui")
+        gui = pa_gui(ROOT)
         m = re.search(r"te_pa_line = \{\s*visible = \"([^\"]*)\"\s*text = \"te_pa_org_page_no_demand\"", gui)
         self.assertIsNotNone(m)
         self.assertIn("GetVariableValue('te_pa_r_ogoal'), '(CFixedPoint)0'", m.group(1))
@@ -493,9 +513,9 @@ class WiringTest(unittest.TestCase):
 
 class SelfCheckTest(unittest.TestCase):
     def test_the_self_check_can_fail(self):
-        body = one_line(ORGV_EFFECTS, "te_pa_orgv_od_selfcheck")
+        body = one_line(ORGV_EFFECTS, "te_pa_orgv_turn")
         self.assertIn("NOT = { has_global_variable = te_pa_sc_od_ideology } te_pa_gen_od_ideology_several = yes", body)
-        self.assertIn("te_pa_gen_od_ideology_read = yes NOT = { has_ideology = ideology:ideology_labor_movement }", body)
+        self.assertIn("te_pa_gen_od_ideology_read = yes NOT = { has_core_ideology = ideology:ideology_labor_movement }", body)
         self.assertIn("TE_SELF_CHECK OK od_movement_ideology", body)
         self.assertIn("TE_SELF_CHECK BROKEN od_movement_ideology", body)
         # the labor ideology, its false read, is held by no type the check reads
@@ -506,7 +526,7 @@ class SelfCheckTest(unittest.TestCase):
         pop = one_line(GEN_TRIGGERS, "te_pa_gen_od_ideology_several")
         for movement in several:
             with self.subTest(movement=movement):
-                tests = " ".join(f"has_ideology = ideology:{i}" for i in options(movement))
+                tests = " ".join(f"has_core_ideology = ideology:{i}" for i in options(movement))
                 self.assertIn(f"AND = {{ is_political_movement_type = {movement} OR = {{ {tests} }} }}", read)
                 self.assertIn(f"is_political_movement_type = {movement}", pop)
 

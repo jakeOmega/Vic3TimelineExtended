@@ -4,8 +4,9 @@
 Every intervention in force holds its cost in points
 (``country_banking_intervention_max_add``, negative on the tool's modifier),
 and ``banking_crash_check_overdrawn_interventions`` (banking_cycle_effects.txt,
-the banking entry's monthly pulse) lifts one a month while the sum is below
-zero. Until 2026-11-14 its chain ended at the five External & Currency tools,
+the banking entry's monthly pulse) lifts one a month while the budget is below
+zero (``banking_points_free``: a player's is counted from what is on, the AI's
+is the engine's sum; test_banking_points_live.py). Until 2026-11-14 its chain ended at the five External & Currency tools,
 so a budget cut left every other tool running on points the country no longer
 had: enact a generous banking law, switch the tools on, go back to Unregulated
 Banking and keep them. The points a common currency gives its issuer come and
@@ -150,7 +151,7 @@ def chain():
         "a marked pulse clears the mark and lifts nothing, whatever the budget reads"
     guard = body[1][2]
     limit = field(guard, "limit")
-    assert limit == [("modifier:country_banking_intervention_max_add", "<", "0")], limit
+    assert limit == [("banking_points_free", "<", "0")], limit
     triggers, disables = tool_triggers(), disable_effects()
     by_effect = {effect: modifier for modifier, (effect, _) in disables.items()}
     branches = []
@@ -529,6 +530,7 @@ class Pulse(Script):
     THE ENGINE'S RULE: a modifier removed in an effect is still there for the rest of that effect.
     So every `modifier:` sum is the one the pulse opened with, and with stale_has_modifier so is
     every has_modifier (the lessons disagree on how far that reaches; the fix must hold either way).
+    A sum can open the pulse older still: it takes in a press only after a day or two (`trailing`).
     """
 
     def __init__(self, stale_has_modifier):
@@ -569,6 +571,20 @@ class Pulse(Script):
         entry, own = self.opening if self.stale_has_modifier else (bank.entry, bank.own)
         return (entry if self.in_entry else own)[modifier] > 0
 
+    def value(self, body, scope, root, initial=0):
+        """A script value, which may step into the banking entry for some of its terms."""
+        n, rest = initial, []
+        for item in body:
+            if item[0] != "je:je_banking_cycle":
+                rest.append(item)
+                continue
+            n, rest, self.in_entry = super().value(rest, scope, root, n), [], True
+            try:
+                n = super().value(item[2], scope, root, n)
+            finally:
+                self.in_entry = False
+        return super().value(rest, scope, root, n)
+
     def number(self, value, scope, root):
         if isinstance(value, str):
             if value.startswith("modifier:"):
@@ -587,6 +603,11 @@ class Pulse(Script):
                 self.in_entry = False
         if key == "has_modifier":
             return self.has(scope, val)
+        if key == "has_journal_entry":
+            return val == "je_banking_cycle"
+        if key == "te_mon_mod_has":
+            entry, own = self.opening if self.stale_has_modifier else (scope.entry, scope.own)
+            return (entry + own)[field(val, "NAME")] > 0
         if key == "has_law":
             return val.removeprefix("law_type:") in scope.laws
         if key == "is_at_war":
@@ -630,9 +651,10 @@ class Pulse(Script):
         else:
             super().statement(key, val, scope, root)
 
-    def pulse(self, bank):
-        """One month: every step sees the modifiers the pulse opened with."""
-        self.opening = (Counter(bank.entry), Counter(bank.own))
+    def pulse(self, bank, trailing=None):
+        """One month: every step sees the modifiers the pulse opened with. `trailing`: the (entry, own) modifiers
+        the sums still stand on, when a press a day before has not reached them."""
+        self.opening = trailing or (Counter(bank.entry), Counter(bank.own))
         self.locals = {}
         for step in self.steps:
             self.run(step, bank)
@@ -752,14 +774,17 @@ class StalePulseTest(unittest.TestCase):
 
     def test_without_the_mark_the_model_shows_the_fault(self):
         # The harness can fail: the same pulse with the mark's effect emptied lifts Moral Suasion
-        # on a budget the cap had already balanced, as the game did.
+        # on a budget the cap had already balanced, as the game did. The AI's budget is the sum, stale
+        # in every case; a player's count is right by itself only if has_modifier is live mid-effect.
         for p in self.each():
             p.effects = dict(p.effects)
             p.effects[WAIT] = []
-            bank = Bank({self.UNIVERSAL}, ("banking_directed_credit_agriculture",
-                                           "banking_directed_credit_infrastructure", "banking_moral_suasion"))
-            p.pulse(bank)
-            self.assertEqual(sorted(bank.entry), ["banking_directed_credit_infrastructure"])
+            for ai in (True, False):
+                bank = Bank({self.UNIVERSAL}, ("banking_directed_credit_agriculture",
+                                               "banking_directed_credit_infrastructure", "banking_moral_suasion"), ai=ai)
+                p.pulse(bank)
+                kept = ["banking_moral_suasion"] if not ai and not p.stale_has_modifier else []
+                self.assertEqual(sorted(bank.entry), ["banking_directed_credit_infrastructure"] + kept)
 
 
 # --------------------------------------------------------------------------------------

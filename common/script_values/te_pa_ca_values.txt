@@ -1,0 +1,180 @@
+﻿# Private Actors Phase 1: the container host's readings (docs/superpowers/plans/2026-12-09-pa-container-host.md; spec
+# docs/superpowers/specs/2026-12-09-pa-subnational-criminal-corruption-design.md § 2.2; docs/systems/mod_systems/
+# private_actors.md § The Container Host). A container actor is a script container on its country that holds a Private
+# Actors record (te_pa_kind 3, te_pa_is_ca; te_pa_ca_effects.txt). Its type (te_pa_ca_type) chooses each reading here:
+# 1 the debug actor (te_pa_ca_debug_on), 2 kept for Phase 2's Regional Blocs, 3 for Phase 3's Criminal Network. A type
+# adds its branch to each reading when it is built.
+
+# The debug host's switch (the switch pattern of te_pa_ma_debug_on). 1: every country (but an uprising while its war
+# runs) holds one debug actor, for a soak of the host. 0 on main: none, so the host makes nothing and the tab and the
+# window show nothing new.
+te_pa_ca_debug_on = 0
+
+# ---------------------------------------------------------------------------
+# Income (te_pa_funds_year's container branch)
+# ---------------------------------------------------------------------------
+
+# The debug actor's income a year as a share of its country's GDP: the dues of a movement with a tenth of the
+# country's support (0.1 x te_pa_ma_dues_share 0.0025), so the soak's Funds sit where a mid-sized movement actor's do.
+# New money, debited from no one (second pass § 6.1: an actor that is not a firm never touches the investment pool).
+te_pa_ca_debug_income_share = 0.00025
+
+# Container actor scope. Its country's GDP a year (gdp is yearly), 0 with none. A container has no owner; its country
+# is its parent (set_parent moves it to a revolution's winner, te_pa_ca_cw_take).
+te_pa_ca_home_gdp = {
+	value = 0
+	parent ?= { add = gdp }
+	min = 0
+}
+
+# Container actor scope. Its own income a year at today's rate, by its type: te_pa_funds_year's container branch, so
+# the quarter's income, the Funds cap and the room under it, the starting Funds and every price sized as a year's
+# accrual read it.
+te_pa_ca_income_year = {
+	value = 0
+	if = {
+		limit = { var:te_pa_ca_type ?= 1 }
+		value = te_pa_ca_home_gdp
+		multiply = te_pa_ca_debug_income_share
+	}
+	# Phase 2's Regional Blocs: a share of its member states' GDP (te_rb_values.txt).
+	else_if = {
+		limit = { var:te_pa_ca_type ?= 2 }
+		value = te_rb_income_year
+	}
+	# Phase 3's Criminal Network: a share of its states' GDP at its country's Opportunity (te_crim_values.txt).
+	else_if = {
+		limit = { var:te_pa_ca_type ?= 3 }
+		value = te_crim_income_year
+	}
+	min = 0
+}
+
+# Container actor scope. A quarter's income (te_pa_ca_quarter_one), held to the room under its Funds cap, as a
+# movement actor's dues are (te_pa_ma_dues_quarter).
+te_pa_ca_income_quarter = {
+	value = te_pa_funds_quarter
+	max = te_pa_funds_room
+	min = 0
+}
+
+# ---------------------------------------------------------------------------
+# Standing (te_pa_stand_neutral_now's container branch)
+# ---------------------------------------------------------------------------
+
+# Container actor scope. The neutral value its Standing drifts to: the chassis's 50 until a type brings terms of its
+# own.
+te_pa_ca_stand_neutral = {
+	value = te_pa_stand_neutral
+	# a Regional Bloc's Regional Affairs Ministry (2026-12-11)
+	if = {
+		limit = {
+			var:te_pa_ca_type ?= 2
+			has_variable = te_pa_pv_min
+		}
+		add = te_rb_pv_min_stand
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The turn's readings
+# ---------------------------------------------------------------------------
+
+# Container actor scope. The home Banking Cycle, as a firm's turn writes it (te_pa_cycle_value, a country value).
+te_pa_ca_cycle_value = {
+	value = 0
+	parent ?= { add = te_pa_cycle_value }
+}
+
+# ---------------------------------------------------------------------------
+# The tab
+# ---------------------------------------------------------------------------
+
+# Country scope: the tab's Regional Blocs and Criminal Networks (the polish brief of 2026-12-12): how many of each the
+# country's rows hold (te_pa_r_ca_type 2 and 3), each section's count and gate and the overview's lines; and the
+# highest Regional Leverage among its blocs, the overview's "highest Leverage". Read from the rows' copies, as the
+# rows under them print them.
+te_pa_ov_rb_n = {
+	value = 0
+	if = {
+		limit = { has_variable_list = te_pa_ca_rows }
+		every_in_list = {
+			variable = te_pa_ca_rows
+			limit = { has_tag = te_pa_row var:te_pa_r_ca_type ?= 2 }
+			add = 1
+		}
+	}
+}
+te_pa_ov_crim_n = {
+	value = 0
+	if = {
+		limit = { has_variable_list = te_pa_ca_rows }
+		every_in_list = {
+			variable = te_pa_ca_rows
+			limit = { has_tag = te_pa_row var:te_pa_r_ca_type ?= 3 }
+			add = 1
+		}
+	}
+}
+te_pa_ov_rb_top_lev = {
+	value = 0
+	if = {
+		limit = { has_variable_list = te_pa_ca_rows }
+		ordered_in_list = {
+			variable = te_pa_ca_rows
+			limit = { has_tag = te_pa_row var:te_pa_r_ca_type ?= 2 has_variable = te_pa_r_rb_lev }
+			order_by = te_pa_ov_row_lev_order
+			position = 0
+			check_range_bounds = no
+			add = var:te_pa_r_rb_lev
+		}
+	}
+}
+# Container scope, a bloc's row: the order te_pa_ov_rb_top_lev finds the highest Regional Leverage by.
+te_pa_ov_row_lev_order = {
+	value = 0
+	if = { limit = { has_variable = te_pa_r_rb_lev } value = var:te_pa_r_rb_lev }
+}
+
+# Container scope, a container actor's row: the roster's order (te_pa_ov_rows_sort; the owner's brief of 2026-12-12:
+# "Regional Blocs: ... share of national weight"), highest first: a bloc's share of its country's weight
+# (te_pa_r_rb_share); any other type's row 0, so it keeps its place after the blocs.
+te_pa_ov_row_ca_order = {
+	value = 0
+	if = { limit = { has_variable = te_pa_r_rb_share } value = var:te_pa_r_rb_share }
+}
+
+# What Our Actors Want (the owner's polish brief of 2026-12-12). Container scope, a container actor's row: 1 while it is
+# a bloc pressing an aim (te_pa_r_rb_aim above 0), which the panel lists; else 0. Country scope: how many do, and the
+# panel's count and gate: the firms that want something (te_pa_fw_firms, stored monthly), the organizations
+# (te_pa_ov_aw_orgs) and the blocs.
+te_pa_ov_row_aw_bloc = {
+	value = 0
+	if = {
+		limit = {
+			var:te_pa_r_ca_type ?= 2
+			has_variable = te_pa_r_rb_aim
+			var:te_pa_r_rb_aim > 0
+		}
+		value = 1
+	}
+}
+te_pa_ov_aw_blocs = {
+	value = 0
+	if = {
+		limit = { has_variable_list = te_pa_ca_rows }
+		every_in_list = {
+			variable = te_pa_ca_rows
+			limit = { has_tag = te_pa_row }
+			add = te_pa_ov_row_aw_bloc
+		}
+	}
+}
+te_pa_ov_aw_n = {
+	value = te_pa_ov_aw_orgs
+	add = te_pa_ov_aw_blocs
+	if = {
+		limit = { has_variable = te_pa_fw_firms }
+		add = var:te_pa_fw_firms
+	}
+}

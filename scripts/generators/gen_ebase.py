@@ -72,7 +72,7 @@ SITES = {s.key: s for s in gss.SITES}
 GOOD_NAMES = {
     "iron": "Structural Metals", "tech_metals": "Tech-Critical Metals", "gold": "Gold",
     "copper": "Conductive Metals", "lead": "Base Metals", "sulfur": "Chemical and Industrial Minerals",
-    "glass": "Glass and Plastics",
+    "glass": "Glass and Plastics", "antimatter": "Antimatter",
 }
 
 # The month's counts (§ 8.1), a family of locals: `<fam>_at_<k>` the levels at each
@@ -156,6 +156,19 @@ def at(fam: str, k: str) -> str:
     return f"{fam}_at_{k}"
 
 
+def place_good_places() -> list[tuple[int, str]]:
+    """The places (places()) that keep a place good (ebase_ground.place_terms)."""
+    return [(i, k) for i, k in places() if eg.place_terms(k)]
+
+
+def _own_goods(k: str) -> str:
+    """A place's profit a level's own-goods term, (1 + grade) x sr_eb_place_margin_<k>,
+    or nothing for a place that keeps no place good."""
+    if not eg.place_terms(k):
+        return ""
+    return f" add = {{ value = sr_eb_place_margin_{k} multiply = {100 + grade_pct(k)} divide = 100 }}"
+
+
 def _cut_inputs(pm: str) -> tuple[str, ...]:
     """The inputs of mining method `pm` that the building's other method groups cut."""
     return tuple(g for g in eg.cut_goods() if g in eg.mining_methods()[pm].inputs)
@@ -236,10 +249,20 @@ def render_values() -> str:
                            f"multiply = {levels} }}")
         out += ["\tdivide = sr_eb_mining_divisor", "}"]
     out += ["",
-            "# ---- Each place's profit a level a week (§ 8.3): (1 + grade) x its type's margin ----"]
+            "# ---- A place's own goods (ebase_ground.place_terms): a level's value a week at grade 0",
+            "# of the place goods it keeps (Io's antimatter), at our market's price, terms as above ----"]
+    for _, k in place_good_places():
+        out += [f"sr_eb_place_margin_{k} = {{", "\tvalue = 0"]
+        for pm, row in eg.place_terms(k).items():
+            out += [f"\tadd = {{ value = sr_eb_price_rel_{g} add = 1 multiply = {num(v)} multiply = sr_eb_levels_{pm} }}"
+                    for g, v in row.items()]
+        out += ["\tdivide = sr_eb_mining_divisor", "}"]
+    out += ["",
+            "# ---- Each place's profit a level a week (§ 8.3): (1 + grade) x its type's margin, plus",
+            "# (1 + grade) x its own goods for a place that keeps any ----"]
     for _, k in places():
         out.append(f"sr_eb_profit_{k} = {{ value = sr_eb_margin_{eg.GROUND[k]} "
-                   f"multiply = {100 + grade_pct(k)} divide = 100 }}")
+                   f"multiply = {100 + grade_pct(k)} divide = 100{_own_goods(k)} }}")
     out += ["",
             "# The yardstick (§ 8.3): our methods' profit a level at grade 0 and base prices,",
             "# weighted by their levels, the input cuts counted as in the margins. A move must gain",
@@ -266,7 +289,7 @@ def render_control_values() -> list[str]:
            "# on Mixed ground, our mining methods weighted by their levels (ebase_ground.output_a_level).",
            "# sr_eb_totals multiplies it by each place's levels x (100 + grade) x (1 + mix) / 100."]
     methods = eg.mining_methods()
-    for g in eg.GOODS:
+    for g in eg.MIX_GOODS:
         out += [f"sr_eb_out_{g} = {{", "\tvalue = 0"]
         out += [f"\tadd = {{ value = sr_eb_levels_{pm} multiply = {num(m.outputs[g], 5)} }}"
                 for pm, m in methods.items() if m.outputs.get(g)]
@@ -431,7 +454,7 @@ def render_stored_profits() -> list[str]:
 
 def render_read_profits() -> list[str]:
     out = ["# The seven margins once (sr_eb_margin_<type>), then each place's profit a level,",
-           f"# (1 + grade) x its type's margin ({INPUTS}_p_<k>, as sr_eb_profit_<k> reads it); the",
+           f"# (1 + grade) x its type's margin, plus its own goods ({INPUTS}_p_<k>, as sr_eb_profit_<k> reads it); the",
            f"# yardstick ({INPUTS}_yard) and the move's margin, {num(eg.MARGIN)} of it ({INPUTS}_margin); a",
            f"# level's profit past all of the room ({OVER_PROFIT}).",
            "sr_eb_read_profits = {"]
@@ -440,7 +463,8 @@ def render_read_profits() -> list[str]:
     margin = f"{{ value = {lv(yard)} multiply = {num(eg.MARGIN)} }}"
     out += [f"\t{_setl(yard, 'sr_eb_yardstick')}", f"\t{_setl(f'{INPUTS}_margin', margin)}"]
     for _, k in places():
-        profit = f"{{ value = {lv(f'{INPUTS}_m_{eg.GROUND[k]}')} multiply = {100 + grade_pct(k)} divide = 100 }}"
+        profit = (f"{{ value = {lv(f'{INPUTS}_m_{eg.GROUND[k]}')} multiply = {100 + grade_pct(k)} "
+                  f"divide = 100{_own_goods(k)} }}")
         out.append(f"\t{_setl(_inputs(k)[3], profit)}")
     # A level past all of the room: Mixed ground at the overflow grade (the totals and the
     # Base Room cell, § 9.1, § 9.3).
@@ -1010,8 +1034,14 @@ def render_count_methods() -> list[str]:
 
 def mix_factor(k: str, good: str) -> float:
     """A level's output of `good` at place `k` against the method's at grade 0, × 100:
-    (100 + G)(1 + mix)."""
-    return (100 + grade_pct(k)) * (1 + eg.mix(eg.GROUND[k])[good])
+    (100 + G)(1 + mix), the place's mix for a place good (ebase_ground.place_mix)."""
+    return (100 + grade_pct(k)) * (1 + eg.place_mix(k, good))
+
+
+def over_factor(good: str) -> float:
+    """A level past the room's output of `good` x 100: OVER_FACTOR, x (1 + over_mix), so
+    none of a place good."""
+    return OVER_FACTOR * (1 + eg.over_mix(good))
 
 
 OVER_FACTOR = 100 + gss.OVERFLOW_GRADE  # a level past the room: (100 - 75) x Mixed
@@ -1048,12 +1078,12 @@ def render_compute_mix(effect: str = "sr_eb_compute_mix", fam: str = MONTH) -> l
             f"\t\t\tvalue = {over}", f"\t\t\tmultiply = {OVER_FACTOR}"]
     out += [f"\t\t\tadd = {{ value = local_var:{at(fam, k)} multiply = {100 + grade_pct(k)} }}" for _, k in places()]
     out += ["\t\t}", "\t}"]
-    for g in eg.GOODS:
+    for g in eg.MIX_GOODS:
         out += [f"\t# {GOOD_NAMES[g]}",
                 "\tset_local_variable = {", "\t\tname = sr_ebx_made", "\t\tvalue = {",
-                f"\t\t\tvalue = {over}", f"\t\t\tmultiply = {OVER_FACTOR}"]
+                f"\t\t\tvalue = {over}", f"\t\t\tmultiply = {num(over_factor(g), 5)}"]
         out += [f"\t\t\tadd = {{ value = local_var:{at(fam, k)} multiply = {num(mix_factor(k, g), 5)} }}"
-                for _, k in places()]
+                for _, k in places() if g in eg.GOODS or mix_factor(k, g)]
         out += ["\t\t}", "\t}",
                 f"\tset_variable = {{ name = sr_ebase_mix_{g} value = 0 }}",
                 "\tif = {",
@@ -1071,6 +1101,15 @@ def render_compute_mix(effect: str = "sr_eb_compute_mix", fam: str = MONTH) -> l
     return out
 
 
+def mix_sides(good: str) -> tuple[str, ...]:
+    """The mix modifiers a good has: a bonus and a penalty for a basket good; only the
+    penalty for a place good, whose mix is never above 0 anywhere, so D(g) never is."""
+    if good in eg.PLACE_GOODS:
+        assert max(eg.PLACE_GOODS[good].values()) <= 0, f"{good}: a place good's mix above 0 needs a bonus modifier"
+        return ("penalty",)
+    return ("bonus", "penalty")
+
+
 def render_mix_modifiers() -> list[str]:
     out = ["# The base's mix on every Extraplanetary Base building we own (§ 5.3): buildings",
            "# hold no variables, so the figures are the country's (root.var:). sr_eb_strip_mix",
@@ -1082,8 +1121,8 @@ def render_mix_modifiers() -> list[str]:
            "\tevery_scope_state = {",
            "\t\tevery_scope_building = {",
            f"\t\t\tlimit = {{ is_building_type = {BUILDING} }}"]
-    for g in eg.GOODS:
-        for side in ("bonus", "penalty"):
+    for g in eg.MIX_GOODS:
+        for side in mix_sides(g):
             m = f"sr_ebase_mix_{g}_{side}"
             out.append(f"\t\t\tif = {{ limit = {{ has_modifier = {m} }} remove_modifier = {m} }}")
     out += ["\t\t}", "\t}", "}",
@@ -1091,7 +1130,13 @@ def render_mix_modifiers() -> list[str]:
             "\tevery_scope_state = {",
             "\t\tevery_scope_building = {",
             f"\t\t\tlimit = {{ is_building_type = {BUILDING} }}"]
-    for g in eg.GOODS:
+    for g in eg.MIX_GOODS:
+        if "bonus" not in mix_sides(g):
+            out += ["\t\t\tif = {",
+                    f"\t\t\t\tlimit = {{ root.var:sr_ebase_mix_{g} < 0 }}",
+                    f"\t\t\t\tadd_modifier = {{ name = sr_ebase_mix_{g}_penalty multiplier = root.var:sr_ebase_mix_{g}_units }}",
+                    "\t\t\t}"]
+            continue
         out += ["\t\t\tif = {",
                 f"\t\t\t\tlimit = {{ root.var:sr_ebase_mix_{g} > 0 }}",
                 f"\t\t\t\tadd_modifier = {{ name = sr_ebase_mix_{g}_bonus multiplier = root.var:sr_ebase_mix_{g}_units }}",
@@ -1154,11 +1199,11 @@ def render_totals(effect: str = "sr_eb_totals") -> list[str]:
            f"{effect} = {{"]
     for fam, row in ((MONTH, "now"), (FORECAST, "end")):
         over = lv(f"{fam}_over")
-        for g in eg.GOODS:
+        for g in eg.MIX_GOODS:
             out += ["\tset_local_variable = {", f"\t\tname = {total}", "\t\tvalue = {",
-                    f"\t\t\tvalue = {over}", f"\t\t\tmultiply = {OVER_FACTOR}"]
+                    f"\t\t\tvalue = {over}", f"\t\t\tmultiply = {num(over_factor(g), 5)}"]
             out += [f"\t\t\tadd = {{ value = {lv(at(fam, k))} multiply = {num(mix_factor(k, g), 5)} }}"
-                    for _, k in places()]
+                    for _, k in places() if g in eg.GOODS or mix_factor(k, g)]
             out += ["\t\t}", "\t}",
                     f"\tset_variable = {{ name = sr_eb_{row}_{g} value = {{ value = {lv(total)} multiply = sr_eb_out_{g} "
                     "divide = 100 } }"]
@@ -1597,7 +1642,8 @@ def method_scale(pm: str) -> float:
     value at base prices (§ 7: the four share the basket's proportions, so a method's
     goods are the basket times this)."""
     m = eg.mining_methods()[pm]
-    value = sum(q * eg.good_base_price(g) for g, q in m.outputs.items())
+    # the basket's goods only: a place good (Io's antimatter) is no part of the basket
+    value = sum(q * eg.good_base_price(g) for g, q in m.outputs.items() if g in eg.GOODS)
     return value / sum(q * eg.good_base_price(g) for g, q in eg.BASKET.items())
 
 
@@ -1744,7 +1790,7 @@ def render_view_display() -> list[str]:
     out += [f"\tadd = sr_disp_eb_at_{k}" for _, k in places()]
     out += [f"\tdivide = {eg.PACE_MONTHS}", "\tceiling = yes", "\tmin = 1", "}"]
     for row in ("now", "end"):
-        for g in (*eg.GOODS, "profit"):
+        for g in (*eg.MIX_GOODS, "profit"):
             out += _guarded(f"sr_disp_eb_{row}_{g}", f"sr_eb_{row}_{g}")
     out += ["# Each place: its levels, its assignment and its levels away (§ 8.1); a level's profit a",
             "# week at the refresh's prices; 1 while its levels move toward an assignment that differs",
@@ -1767,6 +1813,14 @@ def render_view_display() -> list[str]:
                     "}"]
         out += [f"sr_disp_eb_out_{k}_{g} = {{ value = sr_eb_view_scale multiply = {num(output_factor(k, g))} }}"
                 for g in eg.GOODS]
+    out += ["# A level past all of our room (the Mines view's line under the room rows): Mixed ground at",
+            f"# the overflow grade, so a near-Earth level's profit x {OVER_FACTOR} / 100, as",
+            "# sr_eb_read_stored_profits has it (OVER_PROFIT). The stored figure, never the margins.",
+            "sr_disp_eb_profit_over = {",
+            "\tvalue = sr_disp_eb_profit_near_earth",
+            f"\tmultiply = {OVER_FACTOR}",
+            "\tdivide = 100",
+            "}"]
     out += ["# With the checkbox off, the levels the paced moves still have to carry toward our",
             "# assignments (§ 8.4): the levels above their places' assignments, as far as the places",
             "# below theirs have room serving us (each pass moves the lesser of the two).",

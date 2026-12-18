@@ -51,7 +51,7 @@ te_debug_cm.1 = { # REVIEWED 2026-11-07: console-only test event (event te_debug
 	}
 
 	# The dominance step, and the switch of every joined part at or over the threshold. Click-only like A: the step's
-	# tells send events and notices to the other human countries (te_cmg_<m>_tell), which a tooltip walk must not reach.
+	# tells send events and notices to the other human countries (each merge's tell), which a tooltip walk must not reach.
 	option = {
 		name = te_debug_cm.1.c
 		trigger = { te_cm_system_enabled = yes }

@@ -37,6 +37,14 @@ def _top_level_block(body, header):
     return block[: block.index("\n}\n") + 3]
 
 
+def _option_block(body, name):
+    """The event option named `name`: its `option = {` line through its closing
+    brace, one tab in (nested braces are always indented deeper)."""
+    at = body.index("\t\tname = %s\n" % name)
+    start = body.rindex("\n\toption = {", 0, at) + 1
+    return body[start: body.index("\n\t}\n", at) + 4]
+
+
 def _loc():
     out = {}
     for path in sorted(LOC_DIR.rglob("*.yml")):
@@ -326,7 +334,7 @@ class CultivateAssetsTests(unittest.TestCase):
 
 class DebugHarnessTests(unittest.TestCase):
     def test_seed_plants_all_four_new_codes(self):
-        block = _top_level_block(_text(DEBUG_EFFECTS), "te_debug_covert_seed_new_ops = {")
+        block = _option_block(_text(DEBUG_EVENTS), "te_debug_covert.4.a")
         self.assertEqual({int(c) for c in re.findall(r"CODE = (\d+)", block)}, {9, 10, 11, 12})
         self.assertIn("type = rivalry", block)
         self.assertIn("nuclear_program_is_proliferating = yes", block)

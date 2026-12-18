@@ -35,13 +35,17 @@ class CaptureGeneratorTest(unittest.TestCase):
                             classes = self.catalog[group][0]
                             self.assertIn(pm, classes[capture.fuel_recipe(self.methods[pm], pm)])
 
-    def choices(self, source, pm, technologies, mandate=False):
-        """Capture controls a building running source method `pm` may select."""
+    def choices(self, source, pm, technologies, mandate=False, law=None):
+        """Capture controls a building running source method `pm` may select
+        (`law`: one more law in force, such as a Capture Standard)."""
         group = capture.PREFIX + source.removeprefix("pmg_")
         valid = []
         for name in body(emissions.unwrap(self.groups[group]), "production_methods"):
             method = emissions.unwrap(self.methods[name])
-            if mandate and capture.MANDATE in emissions.unwrap(method.get("disallowing_laws", [])):
+            forbidden = emissions.unwrap(method.get("disallowing_laws", []))
+            if mandate and capture.MANDATE in forbidden:
+                continue
+            if law and law in forbidden:
                 continue
             gate = body(method, "unlocking_production_methods") if "unlocking_production_methods" in method else []
             needs = body(method, "unlocking_technologies") if "unlocking_technologies" in method else []
@@ -60,6 +64,24 @@ class CaptureGeneratorTest(unittest.TestCase):
                     self.assertEqual(len(valid), 1)
                     self.assertIn("_na_" if pm in exempt else "_2_", valid[0])
             self.assertEqual(set(source_pms), set(exempt) | {p for names in classes.values() for p in names})
+
+    def test_each_capture_standard_leaves_its_own_tier_and_up(self):
+        # Capture Standard n (te_capture_standard_laws.txt) forbids No Carbon
+        # Capture and every tier below n. With the technologies through tier n,
+        # each source method keeps a valid choice: tier n and above, or Not
+        # Applicable where nothing burns.
+        techs = [tier[3] for tier in capture.TIERS]
+        for n, law in enumerate(capture.STANDARDS, start=1):
+            known = set(techs[:n])
+            for source, (classes, exempt, _, _) in self.catalog.items():
+                for pm in body(emissions.unwrap(self.groups[source]), "production_methods"):
+                    valid = self.choices(source, pm, known, law=law)
+                    with self.subTest(law=law, source=source, pm=pm):
+                        if pm in exempt:
+                            self.assertEqual(len(valid), 1)
+                            self.assertIn("_na_", valid[0])
+                        else:
+                            self.assertEqual([v.split("_")[3] for v in valid], [str(n)])
 
     def test_no_capture_and_not_applicable_are_never_offered_together(self):
         # Without the mandate, an exempt source method offers only "Capture Not
@@ -160,7 +182,7 @@ class CaptureGeneratorTest(unittest.TestCase):
                 if energy_loss:
                     self.assertGreater(Decimal(body(capture.workforce(self.methods[pm]), "goods_output_electricity_add")) + energy_loss, 0)
             self.assertTrue(any(k.startswith("goods_input_") for k in workforce(method)))
-        self.assertEqual(tiers, 480)
+        self.assertEqual(tiers, 486)
 
     def test_modern_coal_tier_two_costs_follow_design_anchors(self):
         pm = self.methods["pm_carbon_capture_2_base_building_power_plant_coal20_oil0"]
@@ -215,8 +237,8 @@ class CaptureGeneratorTest(unittest.TestCase):
         self.assertIn("NOT = { has_technology_researched = carbon_capture_and_storage }", clause)
         self.assertEqual(law_gen._violation_clause(law, "", "law_other_legacy"), "")
         script = (ROOT / "common/scripted_effects/extra_law_consistency_generated.txt").read_text(encoding="utf-8-sig")
-        helper = script.split("te_fix_inconsistent_lawgroup_resource_transition = {", 1)[1]
-        self.assertIn("NOT = { has_technology_researched = carbon_capture_and_storage }", helper)
+        step = law_gen.group_section(script, "lawgroup_resource_transition")
+        self.assertIn("NOT = { has_technology_researched = carbon_capture_and_storage }", step)
 
 
 if __name__ == "__main__":

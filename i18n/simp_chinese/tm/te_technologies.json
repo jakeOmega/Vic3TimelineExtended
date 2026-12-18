@@ -1,0 +1,1534 @@
+{
+ "ICBMs": {
+  "en": "Intercontinental Ballistic Missiles",
+  "zh": "洲际弹道导弹"
+ },
+ "ICBMs_desc": {
+  "en": "What's the point of having the most powerful weapons in the world if you can't use them on anyone you want? By mounting our most devastating creations on top of rockets, no corner of the globe is safe from our righteous fury.",
+  "zh": "如果最强大的武器无法对任何想打击的目标使用，拥有它又有什么意义？将我们最具毁灭性的造物装上火箭顶端，世界上便没有一个角落能躲过我们正义的怒火。"
+ },
+ "LGBTQ_rights_movement": {
+  "en": "LGBTQ+ Rights Movement",
+  "zh": "LGBTQ+权利运动"
+ },
+ "LGBTQ_rights_movement_desc": {
+  "en": "A social movement advocating for the rights and acceptance of individuals with diverse sexual orientations and gender identities, challenging traditional norms and pushing for legal and social reform.",
+  "zh": "一场倡导多元性取向和性别认同者权利与接纳的社会运动，挑战传统规范，推动法律和社会改革。"
+ },
+ "abyssal_plain_mining": {
+  "en": "Abyssal Plain Mining",
+  "zh": "深海平原采矿"
+ },
+ "abyssal_plain_mining_desc": {
+  "en": "By mining the deep ocean floor, we can access valuable minerals and resources that are otherwise out of reach. This could be a game-changer for industries like electronics and renewable energy.",
+  "zh": "开采深海海底，我们便能获得原本遥不可及的珍贵矿物和资源。这可能会改变电子和可再生能源等行业的格局。"
+ },
+ "additive_manufacturing": {
+  "en": "Additive Manufacturing",
+  "zh": "增材制造"
+ },
+ "additive_manufacturing_desc": {
+  "en": "Also known as 3D printing, this process builds objects layer-by-layer. Now we can create complex and customized items on demand, transforming everything from healthcare to making trinkets for the home.",
+  "zh": "又称3D打印，这种工艺逐层构建物体。现在我们可以按需制造复杂的定制物品，从医疗保健到家居小饰品，一切都将因此改变。"
+ },
+ "advanced_agricultural_statistics": {
+  "en": "Advanced Agricultural Statistics",
+  "zh": "高级农业统计"
+ },
+ "advanced_agricultural_statistics_desc": {
+  "en": "By applying modern statistical methods to farming, we can make agriculture more efficient. This means bigger harvests and fatter livestock, all thanks to the magic of numbers.",
+  "zh": "将现代统计方法应用于农业，可以提高农业效率。这意味着更大的收成和更肥的牲畜，一切都要归功于数字的魔力。"
+ },
+ "advanced_assembly_lines": {
+  "en": "Advanced Assembly Lines",
+  "zh": "高级流水线"
+ },
+ "advanced_assembly_lines_desc": {
+  "en": "Further refining the assembly line with modular components and just-in-time production makes our factories even more efficient. We can now produce a wider variety of goods at lower costs, which is good for the economy, I suppose.",
+  "zh": "以模块化组件和准时生产进一步改进装配流水线，使我们的工厂效率更高。我们现在能以更低的成本生产种类更丰富的商品，我想这对经济是件好事。"
+ },
+ "advanced_body_armor": {
+  "en": "Advanced Body Armor",
+  "zh": "高级防弹衣"
+ },
+ "advanced_body_armor_desc": {
+  "en": "With new materials like lightweight composites and even exoskeletons, our soldiers are better protected and more mobile. This should improve their chances of surviving the unpleasantness of combat.",
+  "zh": "借助轻质复合材料乃至外骨骼等新材料，我们的士兵防护更好，机动性更强。这应当能提高他们在战斗这种不愉快的经历中生还的几率。"
+ },
+ "advanced_fission": {
+  "en": "Advanced Fission",
+  "zh": "先进核裂变"
+ },
+ "advanced_fission_desc": {
+  "en": "Molten-salt and thorium reactors run hotter, waste less of their fuel and cannot melt down the way the old light-water designs could. Our existing nuclear plants can be rebuilt around them for far more power from every level, if we can find the specialized alloys to keep the salt from eating through the pipes.",
+  "zh": "熔盐堆和钍反应堆运行温度更高，燃料浪费更少，也不会像旧式轻水堆那样发生熔毁。我们现有的核电站可以围绕它们重建，每级获得多得多的电力，前提是我们能找到专用合金，防止熔盐把管道腐蚀穿。"
+ },
+ "advanced_materials_armor": {
+  "en": "Advanced Materials Armor",
+  "zh": "先进材料装甲"
+ },
+ "advanced_materials_armor_desc": {
+  "en": "The use of advanced materials like Composite and Reactive Armor makes our military vehicles tougher. Hopefully, this will keep them from blowing up so easily.",
+  "zh": "复合装甲和反应装甲等先进材料的使用使我们的军用车辆更加坚固。但愿这能让它们不再那么容易爆炸。"
+ },
+ "advanced_military_aircraft": {
+  "en": "Advanced Military Aircraft",
+  "zh": "先进军用飞机"
+ },
+ "advanced_military_aircraft_desc": {
+  "en": "The latest military aircraft are faster, can fly farther, and carry more firepower. This makes them much better at the business of aerial combat and spying.",
+  "zh": "最新的军用飞机速度更快，航程更远，火力也更强。这使它们更擅长空战和侦察。"
+ },
+ "advanced_nanofabrication": {
+  "en": "Advanced Nanofabrication",
+  "zh": "先进纳米制造"
+ },
+ "advanced_nanofabrication_desc": {
+  "en": "We can now create incredibly small and precise structures. This level of control at the nanoscale is set to revolutionize everything from electronics to medicine.",
+  "zh": "我们现在能够制造极其微小而精确的结构。这种纳米尺度上的控制能力，必将彻底改变从电子到医药的方方面面。"
+ },
+ "advanced_structural_engineering": {
+  "en": "Advanced Structural Engineering",
+  "zh": "高级结构工程"
+ },
+ "advanced_structural_engineering_desc": {
+  "en": "By combining high-strength composites, new welding techniques, and tougher concrete, we can build things that are lighter, stronger, and last longer. A boon for all industries, really.",
+  "zh": "结合高强度复合材料、新的焊接技术和更坚韧的混凝土，我们可以建造更轻、更坚固、更耐久的结构。对各行各业都是一大福音。"
+ },
+ "advanced_submarine_technology": {
+  "en": "Advanced Submarine Technology",
+  "zh": "先进潜艇技术"
+ },
+ "advanced_submarine_technology_desc": {
+  "en": "Thanks to things like nuclear power, our new submarines can go farther, faster, and are much harder to detect. A useful tool for sneaking around underwater.",
+  "zh": "得益于核动力等技术，我们的新型潜艇航程更远、速度更快，也更难被发现。这是在水下潜行的有用工具。"
+ },
+ "advanced_workflow_optimization": {
+  "en": "Advanced Workflow Optimization",
+  "zh": "高级工作流优化"
+ },
+ "advanced_workflow_optimization_desc": {
+  "en": "Using the latest technology and data analysis, we can make our business processes more streamlined and automated. This cuts down on waste and should, in theory, make everyone more productive.",
+  "zh": "借助最新技术和数据分析，我们可以让业务流程更精简、更自动化。这能减少浪费，理论上也能让每个人更有生产力。"
+ },
+ "ai_agents": {
+  "en": "AI Agents",
+  "zh": "人工智能代理"
+ },
+ "ai_agents_desc": {
+  "en": "Software that doesn't just answer questions but gets things done: it plans the steps, uses the tools, checks its own work and comes back when the job is finished. Whole departments now supervise agents instead of doing the work themselves, and some are finding there is little left to supervise.",
+  "zh": "这种软件不只是回答问题，而是把事情办成：它规划步骤，使用工具，检查自己的工作，并在任务完成后回来汇报。许多部门现在只负责监督智能体，而不再亲自干活，有些部门还发现已经没有多少可监督的了。"
+ },
+ "ai_tutors": {
+  "en": "AI Tutors",
+  "zh": "人工智能导师"
+ },
+ "ai_tutors_desc": {
+  "en": "Every child gets a tutor of their own: endlessly patient, awake at midnight before the exam, and able to explain fractions a fourth way when the first three failed. Adults use them too, to learn a new trade in months rather than years. Whoever writes what the tutors teach now has the ear of a whole generation, and not everyone who wants that job is a teacher.",
+  "zh": "每个孩子都有自己的导师：永远耐心，考前深夜依然在线，前三种讲法行不通时还能换第四种方式讲解分数。成年人也在使用它们，几个月而不是几年就能学会一门新手艺。谁来编写这些导师所教的内容，谁就能影响整整一代人，而想干这份差事的人并不都是教师。"
+ },
+ "aluminum_mass_production": {
+  "en": "Aluminum Mass Production",
+  "zh": "铝的大规模生产"
+ },
+ "aluminum_mass_production_desc": {
+  "en": "We've figured out how to make aluminum on a large scale. This lightweight metal is useful in all sorts of industries, so expect to see it everywhere.",
+  "zh": "我们已经掌握了大规模生产铝的方法。这种轻质金属在各行各业都有用武之地，预计将随处可见。"
+ },
+ "aneutronic_fusion": {
+  "en": "Aneutronic Fusion",
+  "zh": "无中子聚变"
+ },
+ "aneutronic_fusion_desc": {
+  "en": "Fusing protons with boron releases its energy as charged particles instead of neutrons, so the current can be drawn straight from the plasma with no boiler and no turbine. The reactors barely irradiate their own walls and leave no radioactive waste behind, though the fuel has to burn at temperatures that make an ordinary fusion plant look lukewarm.",
+  "zh": "质子与硼聚变时，能量以带电粒子而非中子的形式释放，因此电流可以直接从等离子体中引出，无需锅炉和涡轮机。这类反应堆几乎不会使自身的炉壁产生辐射，也不会留下放射性废料，不过燃料必须在高温下燃烧，那温度会让普通聚变电站显得只是温吞。"
+ },
+ "animation": {
+  "en": "Animation",
+  "zh": "动画"
+ },
+ "animation_desc": {
+  "en": "By making drawings appear to move, we've created a new form of entertainment. It's a popular way to tell stories and express artistic ideas, for better or worse.",
+  "zh": "让图画动起来，我们创造了一种新的娱乐形式。它是讲述故事和表达艺术思想的流行方式，是好是坏，见仁见智。"
+ },
+ "anti_sub_warfare": {
+  "en": "Anti-Submarine Warfare",
+  "zh": "反潜战"
+ },
+ "anti_sub_warfare_desc": {
+  "en": "With better sonar and torpedoes that can find their own way, we've gotten much better at hunting down enemy submarines. Our waters are now a little safer.",
+  "zh": "有了更好的声呐和能自行寻路的鱼雷，我们猎杀敌方潜艇的本事大有长进。我们的海域现在安全了一些。"
+ },
+ "anti_war_movement": {
+  "en": "Anti-War Movement",
+  "zh": "反战运动"
+ },
+ "anti_war_movement_desc": {
+  "en": "It turns out that not everyone is a fan of war. These movements have a knack for shaping public opinion and can sometimes even force politicians to reconsider their military adventures.",
+  "zh": "事实证明，并非人人都喜欢战争。这些运动善于左右舆论，有时甚至能迫使政客重新考虑他们的军事冒险。"
+ },
+ "antibiotic_mass_production": {
+  "en": "Antibiotic Mass Production",
+  "zh": "抗生素大规模生产"
+ },
+ "antibiotic_mass_production_desc": {
+  "en": "Now that we can produce antibiotics in large quantities, bacterial infections are no longer a death sentence. This has done wonders for public health and makes surgery a bit less of a gamble.",
+  "zh": "既然我们能大量生产抗生素，细菌感染就不再是死刑判决。这对公共卫生大有裨益，也让外科手术少了几分赌博的意味。"
+ },
+ "antimatter_production": {
+  "en": "Antimatter Production",
+  "zh": "反物质生产"
+ },
+ "antimatter_production_desc": {
+  "en": "We can now create antimatter on a large scale, a fuel source with an incredible energy density. This unlocks unprecedented power for our spacecraft and military hardware, revolutionizing how we operate.",
+  "zh": "我们现在能大规模制造反物质，这种燃料的能量密度惊人。它为我们的航天器和军事装备提供了前所未有的动力，彻底改变我们的运作方式。"
+ },
+ "art_deco_architecture": {
+  "en": "Art Deco Architecture",
+  "zh": "装饰艺术建筑"
+ },
+ "art_deco_architecture_desc": {
+  "en": "A style defined by bold geometric shapes and lavish details. It's often used to show off wealth and [concept_prestige], making our cities look a bit more glamorous.",
+  "zh": "一种以大胆的几何形状和奢华的细节为特征的风格。它常被用来炫耀财富和[concept_prestige]，让我们的城市显得更加光鲜。"
+ },
+ "artificial_intelligence": {
+  "en": "Artificial General Intelligence",
+  "zh": "通用人工智能"
+ },
+ "artificial_intelligence_desc": {
+  "en": "We're creating machines that can think and reason like humans. While this could transform industries from healthcare to finance, it does raise some rather tricky questions about our new creations.",
+  "zh": "我们正在创造能像人类一样思考和推理的机器。这可能改变从医疗保健到金融的各个行业，但也确实引出了一些关于我们新造物的棘手问题。"
+ },
+ "asteroid_mining": {
+  "en": "Asteroid Mining",
+  "zh": "小行星采矿"
+ },
+ "asteroid_mining_desc": {
+  "en": "Why limit ourselves to the resources on Earth? By mining asteroids, we could find valuable metals and minerals, fuel our space missions, and maybe even get rich in the process.",
+  "zh": "为什么要把自己局限在地球的资源上？开采小行星，我们可以找到珍贵的金属和矿物，为太空任务提供燃料，说不定还能借此发家致富。"
+ },
+ "augmented_reality_warfare": {
+  "en": "Augmented Reality Warfare",
+  "zh": "增强现实作战"
+ },
+ "augmented_reality_warfare_desc": {
+  "en": "By overlaying digital information onto a soldier's view of the world, we can give them better situational awareness and targeting. It's a whole new way to experience the battlefield.",
+  "zh": "将数字信息叠加在士兵眼中的世界上，可以让他们拥有更好的态势感知和瞄准能力。这是体验战场的全新方式。"
+ },
+ "automated_surveillance": {
+  "en": "Automated Surveillance",
+  "zh": "自动化监控"
+ },
+ "automated_surveillance_desc": {
+  "en": "With ground sensors and aerial drones, we can keep an eye on things without having to send people out. This makes our military operations more effective, if a bit intrusive.",
+  "zh": "有了地面传感器和空中无人机，我们无需派人出去就能监视各处动静。这使我们的军事行动更有效，只是略显侵扰。"
+ },
+ "autonomous_vehicles": {
+  "en": "Autonomous Vehicles",
+  "zh": "自动驾驶车辆"
+ },
+ "autonomous_vehicles_desc": {
+  "en": "Vehicles that can drive themselves are no longer a fantasy. They could revolutionize transportation, make our roads safer, and perhaps even put an end to traffic jams.",
+  "zh": "能自己驾驶的车辆不再是幻想。它们可能彻底改变交通运输，让我们的道路更安全，甚至也许能终结交通堵塞。"
+ },
+ "autonomous_weapons": {
+  "en": "Autonomous Weapons",
+  "zh": "自主武器"
+ },
+ "autonomous_weapons_desc": {
+  "en": "Machines that find, select and engage their targets without waiting for a human to approve each shot. They react faster than any soldier and never tire, and the debate over who answers for their mistakes has not slowed their spread.",
+  "zh": "这些机器无需等待人类批准每一次射击，就能发现、选定并攻击目标。它们反应比任何士兵都快，也从不疲倦，而关于谁来为它们的失误负责的争论，并没有减缓它们的扩散。"
+ },
+ "barcodes_and_scanners": {
+  "en": "Barcodes and Scanners",
+  "zh": "条形码与扫描器"
+ },
+ "barcodes_and_scanners_desc": {
+  "en": "Those little black and white lines have changed the face of retail and logistics. Now we can track products and sales with a simple scan, making everything much more efficient.",
+  "zh": "那些黑白相间的小线条改变了零售和物流的面貌。现在，轻轻一扫就能追踪产品和销售，一切都高效得多。"
+ },
+ "bergius_process": {
+  "en": "Bergius Process",
+  "zh": "贝吉乌斯法"
+ },
+ "bergius_process_desc": {
+  "en": "By hydrogenating coal at high temperatures and pressures, we can create synthetic fuel. A useful trick to have up our sleeve when oil is scarce.",
+  "zh": "在高温高压下对煤进行氢化，我们就能制造合成燃料。石油稀缺时，这是一个有用的绝招。"
+ },
+ "bioenhanced_soldiers": {
+  "en": "Bioenhanced Soldiers",
+  "zh": "生物强化士兵"
+ },
+ "bioenhanced_soldiers_desc": {
+  "en": "Through biotechnology and genetic engineering, we can make our soldiers stronger and smarter. This does, however, open up a rather unsettling debate about the limits of human augmentation.",
+  "zh": "通过生物技术和基因工程，我们可以让士兵更强壮、更聪明。然而，这也引发了一场关于人体增强边界的令人不安的争论。"
+ },
+ "biohacking_and_human_augmentation": {
+  "en": "Human Augmentation",
+  "zh": "人体增强"
+ },
+ "biohacking_and_human_augmentation_desc": {
+  "en": "From gene editing to neuroprosthetics, we're pushing the boundaries of what it means to be human. This raises all sorts of ethical questions about who gets to be augmented and what we're becoming.",
+  "zh": "从基因编辑到神经假体，我们正在拓展“做人”的边界。这引发了各种伦理问题：谁有资格获得增强，我们又将变成什么。"
+ },
+ "biological_immortality": {
+  "en": "Biological Immortality",
+  "zh": "生物永生"
+ },
+ "biological_immortality_desc": {
+  "en": "The idea of living forever is no longer just a dream. Through advancements in medicine and genetic engineering, we might just be able to cheat death itself.",
+  "zh": "永生不再只是梦想。凭借医学和基因工程的进步，我们或许真的能够战胜死亡本身。"
+ },
+ "biotechnology": {
+  "en": "Biotechnology",
+  "zh": "生物技术"
+ },
+ "biotechnology_desc": {
+  "en": "With technologies like CRISPR, we can now edit genes with incredible precision. This is leading to breakthroughs in agriculture, medicine, and who knows what else.",
+  "zh": "借助CRISPR等技术，我们现在可以极其精确地编辑基因。这正在带来农业、医学以及其他未知领域的突破。"
+ },
+ "bombing_aircraft": {
+  "en": "Bombing Aircraft",
+  "zh": "轰炸机"
+ },
+ "bombing_aircraft_desc": {
+  "en": "These aircraft have changed the face of warfare. Now we can drop bombs on enemy targets and [concept_infrastructure] from a great distance, which is a very effective way to make a point.",
+  "zh": "这些飞机改变了战争的面貌。现在我们可以从远处对敌方目标和[concept_infrastructure]投下炸弹，这是一种表明立场的非常有效的方式。"
+ },
+ "brain_computer_interfaces": {
+  "en": "Brain-Computer Interfaces",
+  "zh": "脑机接口"
+ },
+ "brain_computer_interfaces_desc": {
+  "en": "We can now connect human brains directly to computers. This opens up amazing new possibilities for medicine, communication, and even enhancing our own abilities.",
+  "zh": "我们现在可以将人脑直接连接到计算机。这为医学、通信乃至增强我们自身的能力开辟了令人惊叹的新可能。"
+ },
+ "carbon_capture_and_storage": {
+  "en": "Carbon Capture and Storage",
+  "zh": "碳捕集与封存"
+ },
+ "carbon_capture_and_storage_desc": {
+  "en": "We can now catch the carbon dioxide in the flues of power plants, steelworks and other factories that burn coal and oil, compress it, and pump it into depleted oil fields and deep rock, where it stays. Machines with fans and chemical filters can also draw it straight out of the open air, though every ton taken that way costs far more power than catching it at the chimney.",
+  "zh": "我们现在能够捕集发电厂、钢铁厂和其他燃烧煤炭与石油的工厂烟道中的二氧化碳，将其压缩，再注入枯竭的油田和深层岩石中封存。带风扇和化学过滤器的机器也能直接从空气中提取，不过用这种方式每捕集一吨，所耗电力都远高于在烟囱处捕集。"
+ },
+ "cellular_networks": {
+  "en": "Cellular Networks",
+  "zh": "蜂窝网络"
+ },
+ "cellular_networks_desc": {
+  "en": "The rise of cellular networks has meant we can now make phone calls from almost anywhere. This has changed the way we live and do business, for better or worse.",
+  "zh": "蜂窝网络的兴起意味着我们几乎可以在任何地方打电话。这改变了我们的生活和经商方式，是好是坏，难以定论。"
+ },
+ "cislunar_infrastructure": {
+  "en": "Cislunar Infrastructure",
+  "zh": "地月空间基础设施"
+ },
+ "cislunar_infrastructure_desc": {
+  "en": "Relay satellites, orbital stations and landers that fly again and again turn the space between the Earth and the Moon into a working neighborhood. With them, settling other worlds becomes a question of cost rather than of daring.",
+  "zh": "中继卫星、轨道站和可反复飞行的着陆器，将地球与月球之间的空间变成了一片有人经营的近邻。有了它们，定居其他星球就从胆量问题变成了成本问题。"
+ },
+ "civil_rights_movement": {
+  "en": "Civil Rights Movement",
+  "zh": "民权运动"
+ },
+ "civil_rights_movement_desc": {
+  "en": "A movement aimed at ending racial segregation and [concept_discrimination]. It has fought for equal rights and opportunities for all, shaking the very foundations of society.",
+  "zh": "一场旨在终结种族隔离和[concept_discrimination]的运动。它为所有人争取平等的权利和机会，动摇了社会的根基。"
+ },
+ "clean_energy_technologies": {
+  "en": "Clean Energy Technologies",
+  "zh": "清洁能源技术"
+ },
+ "clean_energy_technologies_desc": {
+  "en": "With solar panels and wind turbines, we can generate electricity without burning fossil fuels. This should help reduce our impact on the environment, assuming we can build enough of them.",
+  "zh": "借助太阳能电池板和风力涡轮机，我们无需燃烧化石燃料就能发电。只要我们能建造足够多的设施，这应当有助于减少我们对环境的影响。"
+ },
+ "cloud_computing": {
+  "en": "Cloud Computing",
+  "zh": "云计算"
+ },
+ "cloud_computing_desc": {
+  "en": "By delivering computing services over the internet, we can now store and process data on a massive scale. It's a flexible and powerful tool for businesses and individuals alike.",
+  "zh": "通过互联网提供计算服务，我们现在可以大规模存储和处理数据。对企业和个人来说，这都是灵活而强大的工具。"
+ },
+ "combined_arms": {
+  "en": "Combined Arms",
+  "zh": "合成兵种"
+ },
+ "combined_arms_desc": {
+  "en": "Our infantry, artillery and armor have trained to fight their own battles. Planned as one force, each covers the others' weaknesses: the guns lift their fire just ahead of the advancing infantry, the tanks drive through the gaps the infantry opens, and the infantry follows to hold the ground.",
+  "zh": "我们的步兵、炮兵和装甲部队过去各自为战地训练。现在作为一支统一的力量来规划，各兵种互补短板：炮火在推进的步兵前方延伸射击，坦克从步兵打开的缺口中突进，步兵随后跟进守住阵地。"
+ },
+ "commercial_aviation": {
+  "en": "Commercial Aviation",
+  "zh": "商业航空"
+ },
+ "commercial_aviation_desc": {
+  "en": "The widespread use of airplanes for travel and cargo has made the world a much smaller place. Now we can get to the other side of the globe in a matter of hours, for a price.",
+  "zh": "飞机在旅行和货运中的广泛使用，让世界变得小得多。现在只需几个小时，只要付得起钱，就能到达地球的另一端。"
+ },
+ "compact_fusion_reactors": {
+  "en": "Compact Fusion Reactors",
+  "zh": "紧凑型聚变反应堆"
+ },
+ "compact_fusion_reactors_desc": {
+  "en": "These smaller, more efficient fusion reactors could be a game-changer. They promise to provide clean, cheap energy, if we can ever get them to work properly.",
+  "zh": "这些更小、更高效的聚变反应堆可能改变游戏规则。它们有望提供清洁廉价的能源，前提是我们能让它们正常运转。"
+ },
+ "computer_aided_design": {
+  "en": "Computer-Aided Design",
+  "zh": "计算机辅助设计"
+ },
+ "computer_aided_design_desc": {
+  "en": "CAD has revolutionized engineering and manufacturing. Now we can create more complex and accurate designs, all with the help of a computer.",
+  "zh": "CAD彻底改变了工程和制造业。现在借助计算机，我们可以创建更复杂、更精确的设计。"
+ },
+ "computer_networks": {
+  "en": "Computer Networks",
+  "zh": "计算机网络"
+ },
+ "computer_networks_desc": {
+  "en": "By connecting computers together, we can share data and resources. This simple idea laid the groundwork for the modern internet and all that comes with it.",
+  "zh": "将计算机连接在一起，我们就能共享数据和资源。这个简单的想法为现代互联网及其附带的一切奠定了基础。"
+ },
+ "computing_machines": {
+  "en": "Computing Machines",
+  "zh": "计算机器"
+ },
+ "computing_machines_desc": {
+  "en": "Early computers and calculating devices have changed the way we process information. They've automated all sorts of tasks and led to huge advancements in many fields.",
+  "zh": "早期的计算机和计算装置改变了我们处理信息的方式。它们将各种任务自动化，并推动了许多领域的巨大进步。"
+ },
+ "consumer_credit": {
+  "en": "Consumer Credit",
+  "zh": "消费信贷"
+ },
+ "consumer_credit_desc": {
+  "en": "A system that lets people buy things they can't afford. It's great for the economy, as long as everyone remembers to pay their bills.",
+  "zh": "一种让人们购买自己买不起的东西的制度。只要每个人都记得还账，这对经济就大有好处。"
+ },
+ "containerization": {
+  "en": "Containerization",
+  "zh": "集装箱化"
+ },
+ "containerization_desc": {
+  "en": "The simple act of putting goods in standardized containers has revolutionized global trade. Now we can move things around the world much more efficiently and cheaply.",
+  "zh": "把货物装进标准化集装箱这个简单的举动，彻底改变了全球贸易。现在我们可以更高效、更廉价地在世界各地运送货物。"
+ },
+ "contraceptive_pill": {
+  "en": "Contraceptive Pill",
+  "zh": "避孕药"
+ },
+ "contraceptive_pill_desc": {
+  "en": "This little pill has had a huge impact on society. By giving women more control over their fertility, it has played a key role in family planning and women's liberation.",
+  "zh": "这小小的药片对社会产生了巨大影响。它让女性对自己的生育有了更多掌控，在计划生育和妇女解放中发挥了关键作用。"
+ },
+ "cryptography": {
+  "en": "Cryptography",
+  "zh": "密码学"
+ },
+ "cryptography_desc": {
+  "en": "The art of writing and solving codes. It's a crucial tool for keeping our communications secret and for breaking into the enemy's.",
+  "zh": "编写和破解密码的艺术。它是保守我们通信机密、破译敌方通信的关键工具。"
+ },
+ "cyber_warfare": {
+  "en": "Cyber Warfare",
+  "zh": "网络战"
+ },
+ "cyber_warfare_desc": {
+  "en": "As our world becomes more digital, so does warfare. We're now developing the tools to attack and defend in cyberspace, a new and invisible battlefield.",
+  "zh": "随着我们的世界日益数字化，战争也是如此。我们正在开发在网络空间中进攻和防御的工具，这是一个新的、无形的战场。"
+ },
+ "cybersecurity": {
+  "en": "Cybersecurity",
+  "zh": "网络安全"
+ },
+ "cybersecurity_desc": {
+  "en": "With our increasing reliance on digital technologies, we need new ways to protect ourselves from new threats. Cybersecurity is all about keeping our information and systems safe.",
+  "zh": "随着我们越来越依赖数字技术，我们需要新的方法来抵御新的威胁。网络安全的全部意义就在于保护我们的信息和系统安全。"
+ },
+ "decline_of_organized_religion": {
+  "en": "Decline of Organized Religion",
+  "zh": "有组织宗教的衰落"
+ },
+ "decline_of_organized_religion_desc": {
+  "en": "It seems that fewer people are finding solace in organized religion these days. This trend towards secularism is changing our social norms, values, and even how we see ourselves.",
+  "zh": "如今似乎越来越少的人能在有组织的宗教中寻得慰藉。这种世俗化趋势正在改变我们的社会规范、价值观，甚至我们看待自己的方式。"
+ },
+ "decolonization_desc": {
+  "en": "The dismantling of colonial empires has led to the birth of new nations and a redrawing of the world map. A messy but necessary process of change.",
+  "zh": "殖民帝国的瓦解催生了新的国家，世界地图被重新划定。这是一个混乱但必要的变革过程。"
+ },
+ "digital_education": {
+  "en": "Digital Education",
+  "zh": "数字教育"
+ },
+ "digital_education_desc": {
+  "en": "With online learning and multimedia resources, education is going digital. This could make learning more accessible and collaborative, if you have a good internet connection.",
+  "zh": "借助在线学习和多媒体资源，教育正在走向数字化。这能让学习更便利、更具协作性，前提是你有一条良好的网络连接。"
+ },
+ "digital_entertainment": {
+  "en": "Digital Entertainment",
+  "zh": "数字娱乐"
+ },
+ "digital_entertainment_desc": {
+  "en": "From video games to streaming services, digital entertainment is reshaping how we spend our leisure time. There are now more ways than ever to be entertained, or distracted.",
+  "zh": "从电子游戏到流媒体服务，数字娱乐正在重塑我们度过闲暇时间的方式。如今获得娱乐，或者说分散注意力的方式比以往任何时候都多。"
+ },
+ "digital_telecommunications": {
+  "en": "Digital Telecommunications",
+  "zh": "数字电信"
+ },
+ "digital_telecommunications_desc": {
+  "en": "The switch from analog to digital has made our communication systems much more efficient and versatile. Now we can enjoy clearer calls and faster data, most of the time.",
+  "zh": "从模拟到数字的转变，让我们的通信系统效率更高、用途更广。现在我们大多数时候能享受更清晰的通话和更快的数据传输。"
+ },
+ "directed_energy_defenses": {
+  "en": "Directed Energy Defenses",
+  "zh": "定向能防御"
+ },
+ "directed_energy_defenses_desc": {
+  "en": "By using high-energy lasers, we can now shoot down incoming missiles and drones. It's a futuristic way to defend ourselves, and it looks impressive too.",
+  "zh": "借助高能激光，我们现在可以击落来袭的导弹和无人机。这是一种未来感十足的防御方式，看起来也很震撼。"
+ },
+ "directed_energy_weapons": {
+  "en": "Directed Energy Weapons",
+  "zh": "定向能武器"
+ },
+ "directed_energy_weapons_desc": {
+  "en": "We can now use high-energy lasers and microwaves as weapons. They offer a new level of precision for targeting and neutralizing threats.",
+  "zh": "我们现在可以把高能激光和微波用作武器。它们在瞄准和消除威胁方面提供了全新水平的精确度。"
+ },
+ "e-commerce": {
+  "en": "E-Commerce",
+  "zh": "电子商务"
+ },
+ "e-commerce_desc": {
+  "en": "Thanks to the internet, we can now buy and sell goods from anywhere in the world. It's a convenient way to shop, and a great way for businesses to reach new customers.",
+  "zh": "得益于互联网，我们现在可以在世界任何地方买卖商品。这是一种方便的购物方式，也是企业接触新客户的绝佳途径。"
+ },
+ "early_nanotechnology": {
+  "en": "Early Nanotechnology",
+  "zh": "早期纳米技术"
+ },
+ "early_nanotechnology_desc": {
+  "en": "We're just beginning to manipulate materials at the atomic level. This early work in nanotechnology could lead to some incredible breakthroughs in the future.",
+  "zh": "我们才刚刚开始在原子层面上操控材料。纳米技术的这些早期工作可能在未来带来一些令人难以置信的突破。"
+ },
+ "electric_vehicles": {
+  "en": "Electric Vehicles",
+  "zh": "电动汽车"
+ },
+ "electric_vehicles_desc": {
+  "en": "Battery-electric powertrains overtake internal combustion for passenger transport. Charging infrastructure, regenerative braking, and rare-earth supply chains reshape automotive manufacturing.",
+  "zh": "纯电动动力系统在乘用运输领域超越内燃机。充电基础设施、再生制动和稀土供应链重塑了汽车制造业。"
+ },
+ "electronic_warfare": {
+  "en": "Electronic Warfare",
+  "zh": "电子战"
+ },
+ "electronic_warfare_desc": {
+  "en": "By disrupting enemy communications and radar, we can gain a significant advantage in battle. Electronic warfare is a new and subtle way to fight.",
+  "zh": "通过干扰敌方的通信和雷达，我们可以在战斗中获得显著优势。电子战是一种新颖而微妙的作战方式。"
+ },
+ "environmental_movement": {
+  "en": "Environmental Movement",
+  "zh": "环保运动"
+ },
+ "environmental_movement_desc": {
+  "en": "A movement dedicated to protecting our planet. It raises awareness about ecological issues and pushes for more sustainable ways of living.",
+  "zh": "一场致力于保护我们星球的运动。它提高人们对生态问题的认识，并推动更可持续的生活方式。"
+ },
+ "fiber_optics": {
+  "en": "Fiber Optics",
+  "zh": "光纤"
+ },
+ "fiber_optics_desc": {
+  "en": "By sending data as pulses of light through thin glass strands, we can have faster and more efficient communication networks. It's the backbone of our modern digital world.",
+  "zh": "将数据以光脉冲的形式通过细玻璃纤维传送，我们可以拥有更快、更高效的通信网络。它是我们现代数字世界的骨干。"
+ },
+ "fluorescent_lamps": {
+  "en": "Fluorescent Lamps",
+  "zh": "荧光灯"
+ },
+ "fluorescent_lamps_desc": {
+  "en": "These new lamps are much more efficient than the old arc lamps. They've made electrical lighting more widespread, and our cities a lot brighter.",
+  "zh": "这些新灯具比旧式弧光灯高效得多。它们使电气照明更加普及，我们的城市也亮堂了许多。"
+ },
+ "fusion_batteries": {
+  "en": "Microfusion Cells",
+  "zh": "微型聚变电池"
+ },
+ "fusion_batteries_desc": {
+  "en": "Imagine a battery that never needs recharging, because it isn't a battery at all. Microfusion cells are fusion reactors made small and safe enough to sit where a battery once did, running our vehicles, motors and appliances for years on a sip of fuel.",
+  "zh": "想象一块永远不需要充电的电池，因为它根本不是电池。微型聚变电池是缩小到足够小巧安全、可以放在原来电池位置上的聚变反应堆，只需一点点燃料，就能让我们的车辆、电机和电器运转数年。"
+ },
+ "fusion_power": {
+  "en": "Fusion Power",
+  "zh": "聚变能源"
+ },
+ "fusion_power_desc": {
+  "en": "If we can harness the power of nuclear fusion, we could have a nearly limitless source of clean energy. It's the holy grail of energy production, but it's not quite here yet.",
+  "zh": "如果我们能驾驭核聚变的力量，就能拥有近乎无限的清洁能源。这是能源生产的圣杯，但我们还没有真正做到。"
+ },
+ "gene_splicing": {
+  "en": "Gene Splicing",
+  "zh": "基因拼接"
+ },
+ "gene_splicing_desc": {
+  "en": "By cutting and pasting DNA, we can now manipulate the very building blocks of life. This has opened up new possibilities for medicine and agriculture, as well as a host of ethical dilemmas.",
+  "zh": "通过剪切和粘贴DNA，我们现在可以操控生命本身的基本构件。这为医学和农业开辟了新的可能，也带来了一系列伦理困境。"
+ },
+ "generative_ai": {
+  "en": "Generative AI",
+  "zh": "生成式人工智能"
+ },
+ "generative_ai_desc": {
+  "en": "We now have AI that can create original content, from images to music to text. It's a powerful new tool for creativity, and it's getting better all the time.",
+  "zh": "我们现在拥有能创作原创内容的人工智能，从图像到音乐再到文字。它是强大的新创意工具，而且还在不断进步。"
+ },
+ "genetic_engineering": {
+  "en": "Genetic Engineering",
+  "zh": "基因工程"
+ },
+ "genetic_engineering_desc": {
+  "en": "By manipulating the genes of organisms, we can develop new medical treatments and improve our crops. It's a powerful technology, but one that we must wield with care.",
+  "zh": "通过操控生物体的基因，我们可以开发新的医疗手段，改良我们的作物。这是一项强大的技术，但我们必须谨慎地加以运用。"
+ },
+ "geoengineering": {
+  "en": "Geoengineering",
+  "zh": "地球工程"
+ },
+ "geoengineering_desc": {
+  "en": "We have been changing the climate by accident for two centuries. Nothing but our nerve stops us doing it on purpose: aircraft could fly sulfate aerosols into the stratosphere and veil the sun within a year, at a price any large economy could pay. The haze would hide the warming, not remove it, and it would have to be kept up for as long as the carbon stays in the air. Smaller arts come with it: seeding clouds to bring rain in a drought, and to turn hail to rain before it falls.",
+  "zh": "两个世纪以来，我们一直在无意中改变气候。如今阻止我们有意为之的，只剩胆量：飞机可以把硫酸盐气溶胶送入平流层，一年之内遮蔽阳光，其代价任何大型经济体都负担得起。这层薄雾只会掩盖变暖，而不会消除它，只要碳还留在空气中，就必须一直维持下去。随之而来的还有一些较小的技艺：播云以在干旱时降雨，以及让冰雹在落地前化为雨水。"
+ },
+ "globalization": {
+  "en": "Globalization",
+  "zh": "全球化"
+ },
+ "globalization_desc": {
+  "en": "The world is becoming more and more interconnected. This acceleration of trade, communication, and cultural exchange is bringing us closer together, for better or for worse.",
+  "zh": "世界正变得越来越紧密相连。贸易、通信和文化交流的加速让我们更加亲近，是福是祸，尚难断言。"
+ },
+ "green_revolution": {
+  "en": "Green Revolution",
+  "zh": "绿色革命"
+ },
+ "green_revolution_desc": {
+  "en": "A series of technological innovations in agriculture that have led to a huge increase in food production. It has helped to feed a growing world, but not without its own set of problems.",
+  "zh": "农业领域的一系列技术创新使粮食产量大幅增长。它帮助养活了不断增长的世界人口，但也带来了自己的一系列问题。"
+ },
+ "guided_missiles": {
+  "en": "Guided Missiles",
+  "zh": "制导导弹"
+ },
+ "guided_missiles_desc": {
+  "en": "Now our missiles can find their own way to the target. This makes them much more accurate and effective, which is bad news for the enemy.",
+  "zh": "现在我们的导弹可以自己找到前往目标的路。这使它们更加精确有效，对敌人来说可不是好消息。"
+ },
+ "humanoid_robotics": {
+  "en": "Humanoid Robotics",
+  "zh": "人形机器人"
+ },
+ "humanoid_robotics_desc": {
+  "en": "Robots built in our own shape can work in a world built for people: they climb stairs, open doors, stock shelves and fold laundry. Shops, warehouses and homes fill with tireless helpers, and the question of what the clerk and the porter will do next is no longer theoretical.",
+  "zh": "按我们自己的形状造出的机器人，可以在为人类建造的世界里工作：它们爬楼梯、开门、给货架补货、叠衣服。商店、仓库和家庭里满是不知疲倦的帮手，而店员和搬运工接下来该做什么的问题，已不再是纸上谈兵。"
+ },
+ "hydraulic_fracturing": {
+  "en": "Hydraulic Fracturing",
+  "zh": "水力压裂"
+ },
+ "hydraulic_fracturing_desc": {
+  "en": "A controversial but effective way to extract natural gas and oil from underground. It's a boon for the energy industry, but not so much for the environment.",
+  "zh": "一种有争议但有效的从地下开采天然气和石油的方法。它对能源行业是一大利好，对环境则不然。"
+ },
+ "hypersonic_weapons": {
+  "en": "Hypersonic Weapons",
+  "zh": "高超音速武器"
+ },
+ "hypersonic_weapons_desc": {
+  "en": "Weapons that can travel at more than five times the speed of sound. They're incredibly fast and precise, and a real headache for our existing defense systems.",
+  "zh": "速度超过音速五倍以上的武器。它们极其快速而精准，让我们现有的防御系统十分头疼。"
+ },
+ "in_situ_resource_utilization": {
+  "en": "In-Situ Resource Utilization",
+  "zh": "原位资源利用"
+ },
+ "in_situ_resource_utilization_desc": {
+  "en": "Every kilogram lifted from Earth is expensive. By drawing oxygen, metals and glass from the dust and rock where our crews land, we can build and supply bases beyond Earth from materials already there.",
+  "zh": "从地球上运出的每一公斤物资都价格不菲。从我们的乘组着陆处的尘土和岩石中提取氧气、金属和玻璃，我们就能用现成的材料建造和补给地外基地。"
+ },
+ "inertial_navigation_systems": {
+  "en": "Inertial Navigation Systems",
+  "zh": "惯性导航系统"
+ },
+ "inertial_navigation_systems_desc": {
+  "en": "Using gyroscopes and accelerometers, these systems can guide vehicles with incredible accuracy. They're especially useful for planes and ships, helping them to stay on course.",
+  "zh": "借助陀螺仪和加速度计，这些系统能以极高的精度引导载具。它们对飞机和船舶尤其有用，帮助它们保持航向。"
+ },
+ "infrared_night_vision": {
+  "en": "Infrared Night Vision",
+  "zh": "红外夜视"
+ },
+ "infrared_night_vision_desc": {
+  "en": "This technology allows us to see in the dark. It has changed the way we conduct military and security operations, turning night into day.",
+  "zh": "这项技术让我们能在黑暗中视物。它改变了我们开展军事和安保行动的方式，化夜为昼。"
+ },
+ "integrated_circuits": {
+  "en": "Integrated Circuits",
+  "zh": "集成电路"
+ },
+ "integrated_circuits_desc": {
+  "en": "By putting many electronic components onto a single chip, we can make our devices smaller, faster, and more powerful. It's the secret behind our modern electronics.",
+  "zh": "将许多电子元件集成到一块芯片上，我们可以让设备更小、更快、更强大。这是我们现代电子产品背后的奥秘。"
+ },
+ "intergovernmental_organizations": {
+  "en": "Intergovernmental Organizations",
+  "zh": "政府间组织"
+ },
+ "intergovernmental_organizations_desc": {
+  "en": "Formal organizations where countries can collaborate on specific issues. They're supposed to promote cooperation and make things more efficient, though that's not always the case.",
+  "zh": "各国可以就特定议题开展合作的正式组织。它们本应促进合作、提高效率，尽管情况并不总是如此。"
+ },
+ "internet_of_things": {
+  "en": "Internet of Things",
+  "zh": "物联网"
+ },
+ "internet_of_things_desc": {
+  "en": "Embedded sensors and connected devices weave a digital layer over physical [concept_infrastructure], generating continuous telemetry on factories, farms, transport, and homes.",
+  "zh": "嵌入式传感器和联网设备在实体[concept_infrastructure]之上编织出一层数字层，持续生成有关工厂、农场、交通和家庭的遥测数据。"
+ },
+ "isoprene": {
+  "en": "Isoprene",
+  "zh": "异戊二烯"
+ },
+ "isoprene_desc": {
+  "en": "A key ingredient in the production of synthetic rubber. It's a versatile material that's used in everything from tires to footwear.",
+  "zh": "生产合成橡胶的关键原料。它是一种用途广泛的材料，从轮胎到鞋类都有使用。"
+ },
+ "jadc2": {
+  "en": "Joint All-Domain Command and Control (JADC2)",
+  "zh": "全域联合指挥与控制（JADC2）"
+ },
+ "jadc2_desc": {
+  "en": "A military concept that aims to connect all of our forces across every domain. It's designed to improve our situational awareness and decision-making, making us a more effective fighting force.",
+  "zh": "一种旨在连接我们所有领域的全部兵力的军事概念。它旨在提高我们的态势感知和决策能力，使我们成为一支更有效的战斗力量。"
+ },
+ "jet_engine_technology": {
+  "en": "Jet Engine Technology",
+  "zh": "喷气发动机技术"
+ },
+ "jet_engine_technology_desc": {
+  "en": "The jet engine has revolutionized aviation. It has allowed us to fly faster, farther, and higher than ever before, changing the face of both military and commercial air travel.",
+  "zh": "喷气发动机彻底改变了航空。它让我们飞得比以往更快、更远、更高，改变了军用和民用航空旅行的面貌。"
+ },
+ "keynesian_economics": {
+  "en": "Keynesian Economics",
+  "zh": "凯恩斯经济学"
+ },
+ "keynesian_economics_desc": {
+  "en": "An economic theory that advocates for government intervention to manage the economy. It's all about using public spending to stimulate growth and reduce unemployment, a popular idea in times of crisis.",
+  "zh": "一种主张政府干预以管理经济的经济理论。其核心是运用公共支出刺激增长、降低失业，在危机时期是一种流行的主张。"
+ },
+ "knowledge_economy": {
+  "en": "Knowledge Economy",
+  "zh": "知识经济"
+ },
+ "knowledge_economy_desc": {
+  "en": "In this new economy, knowledge is the most valuable commodity. The creation and use of information are now the main drivers of growth, which means we all need to be a bit smarter.",
+  "zh": "在这种新经济中，知识是最有价值的商品。信息的创造和运用现在是增长的主要驱动力，这意味着我们都需要变得更聪明一点。"
+ },
+ "lab-grown_food": {
+  "en": "Lab-Grown Food",
+  "zh": "实验室培育食品"
+ },
+ "lab-grown_food_desc": {
+  "en": "We can now grow food in a lab, from cultured meat to other synthetic products. It could be a more sustainable and ethical way to feed the world, if people are willing to eat it.",
+  "zh": "我们现在可以在实验室里培育食物，从培养肉到其他合成产品。它可能是养活世界的更可持续、更合乎伦理的方式，前提是人们愿意吃。"
+ },
+ "laser_technology": {
+  "en": "Laser Technology",
+  "zh": "激光技术"
+ },
+ "laser_technology_desc": {
+  "en": "The laser has found its way into all sorts of applications, from telecommunications to medicine to manufacturing. It's a precise and powerful tool with a seemingly endless number of uses.",
+  "zh": "激光已经进入各种应用领域，从电信到医学再到制造。它是一种精确而强大的工具，用途似乎无穷无尽。"
+ },
+ "liquid_democracy": {
+  "en": "Liquid Democracy",
+  "zh": "流动民主"
+ },
+ "liquid_democracy_desc": {
+  "en": "With a secure digital identity for every citizen, a vote can be counted on any question at any time. Each voter decides an issue directly or lends the vote to someone they trust, and can take it back whenever they like. Trust still pools around a few popular delegates, but none of them keeps it a day longer than people allow.",
+  "zh": "每位公民都有安全的数字身份，任何问题随时都可以计票。每位选民可以直接决定一项议题，也可以把选票托付给自己信任的人，并能随时收回。信任仍会向少数受欢迎的代表聚集，但他们谁也不能比人们允许的时间多保有一天。"
+ },
+ "machine_learning": {
+  "en": "Machine Learning",
+  "zh": "机器学习"
+ },
+ "machine_learning_desc": {
+  "en": "We can now build computers that can learn from data. This has led to a host of new technologies and applications, and it's only going to get more powerful.",
+  "zh": "我们现在可以制造能从数据中学习的计算机。这催生了一系列新技术和新应用，而且它只会越来越强大。"
+ },
+ "mainframe_computers": {
+  "en": "Mainframe Computers",
+  "zh": "大型计算机"
+ },
+ "mainframe_computers_desc": {
+  "en": "These large, powerful computers are the workhorses of big business and government. They're reliable and can handle massive amounts of data, making them essential for large-scale operations.",
+  "zh": "这些庞大而强大的计算机是大企业和政府的主力。它们可靠，能处理海量数据，对大规模运作至关重要。"
+ },
+ "marketing_research": {
+  "en": "Marketing Research",
+  "zh": "市场研究"
+ },
+ "marketing_research_desc": {
+  "en": "By studying what consumers want, businesses can create more effective advertising and better products. It's all about understanding people's desires, and then selling them back to them.",
+  "zh": "通过研究消费者想要什么，企业可以打造更有效的广告和更好的产品。关键在于了解人们的欲望，然后再把它们卖回给人们。"
+ },
+ "mass_media": {
+  "en": "Mass Media",
+  "zh": "大众传媒"
+ },
+ "mass_media_desc": {
+  "en": "Through various platforms, we can now spread information, entertainment, and news to a massive audience. This gives the media a powerful influence over public opinion and culture.",
+  "zh": "通过各种平台，我们现在可以向庞大的受众传播信息、娱乐和新闻。这使媒体对公众舆论和文化拥有强大的影响力。"
+ },
+ "mental_health_awareness": {
+  "en": "Mental Health Awareness",
+  "zh": "心理健康意识"
+ },
+ "mental_health_awareness_desc": {
+  "en": "We're finally starting to understand the importance of mental well-being. This increased awareness is leading to better care, less stigma, and new ways to support those who are struggling.",
+  "zh": "我们终于开始认识到心理健康的重要性。这种意识的提高带来了更好的护理、更少的污名，以及支持那些正在挣扎的人的新方式。"
+ },
+ "microprocessor": {
+  "en": "Microprocessor",
+  "zh": "微处理器"
+ },
+ "microprocessor_desc": {
+  "en": "This tiny chip is the brain of our modern computers and electronic devices. Its invention has led to an explosion of technological innovation, changing the world in countless ways.",
+  "zh": "这块小小的芯片是我们现代计算机和电子设备的大脑。它的发明引发了技术创新的爆炸式增长，以无数种方式改变了世界。"
+ },
+ "military_grade_cybersecurity": {
+  "en": "Military-Grade Cybersecurity",
+  "zh": "军用级网络安全"
+ },
+ "military_grade_cybersecurity_desc": {
+  "en": "We're developing advanced techniques to protect our most sensitive information and systems from cyber threats. In the digital age, a strong defense is more important than ever.",
+  "zh": "我们正在开发先进技术，保护我们最敏感的信息和系统免受网络威胁。在数字时代，强大的防御比以往任何时候都更加重要。"
+ },
+ "mind_backups": {
+  "en": "Mind Backups",
+  "zh": "思维备份"
+ },
+ "mind_backups_desc": {
+  "en": "The ability to store our memories and consciousness in digital form. It's a path to a kind of immortality, allowing us to live on long after our physical bodies have failed.",
+  "zh": "以数字形式存储我们记忆和意识的能力。这是通向某种永生的道路，让我们在肉体衰亡之后依然长存。"
+ },
+ "missile_defense_systems": {
+  "en": "Missile Defense Systems",
+  "zh": "导弹防御系统"
+ },
+ "missile_defense_systems_desc": {
+  "en": "With anti-ballistic missiles and laser interceptors, we can now defend against incoming missile attacks. This should improve our security and strategic stability, in theory.",
+  "zh": "借助反弹道导弹和激光拦截器，我们现在可以抵御来袭的导弹攻击。理论上，这应当能提高我们的安全和战略稳定。"
+ },
+ "modern_automotive_technology": {
+  "en": "Advanced Automotive Production Techniques",
+  "zh": "先进汽车生产技术"
+ },
+ "modern_automotive_technology_desc": {
+  "en": "By combining precision machining with modern features like coil spring suspension and electric starters, we're making our cars more comfortable and reliable than ever before.",
+  "zh": "将精密机械加工与螺旋弹簧悬架和电动起动机等现代特性相结合，我们让汽车比以往任何时候都更舒适、更可靠。"
+ },
+ "modern_chemical_processes": {
+  "en": "Modern Chemical Processes",
+  "zh": "现代化学工艺"
+ },
+ "modern_chemical_processes_desc": {
+  "en": "New processes like the Ostwald and Haber methods have revolutionized the chemical industry. We can now produce important chemicals and synthetic materials on a massive scale.",
+  "zh": "奥斯特瓦尔德法和哈伯法等新工艺彻底改变了化学工业。我们现在可以大规模生产重要的化学品和合成材料。"
+ },
+ "modern_management_techniques": {
+  "en": "Modern Management Techniques",
+  "zh": "现代管理技术"
+ },
+ "modern_management_techniques_desc": {
+  "en": "New ways of organizing and managing our businesses and institutions are leading to greater efficiency and productivity. It's all about working smarter, not harder.",
+  "zh": "组织和管理企业与机构的新方法正在带来更高的效率和人均年产值。关键在于更聪明地工作，而不是更辛苦地工作。"
+ },
+ "modern_material_science": {
+  "en": "Modern Material Science",
+  "zh": "现代材料科学"
+ },
+ "modern_material_science_desc": {
+  "en": "From graphene to metamaterials, we're creating new substances with unique properties. These advanced materials are set to revolutionize everything from electronics to aerospace.",
+  "zh": "从石墨烯到超材料，我们正在创造具有独特性质的新物质。这些先进材料必将改变从电子到航空航天的一切。"
+ },
+ "modern_materials": {
+  "en": "Modern Materials",
+  "zh": "现代材料"
+ },
+ "modern_materials_desc": {
+  "en": "New materials like fiberglass, nylon, and Teflon are stronger, lighter, and more versatile than what we had before. They've changed the way we build and manufacture things.",
+  "zh": "玻璃纤维、尼龙和特氟龙等新材料比我们以前拥有的更坚固、更轻、用途更广。它们改变了我们建造和制造东西的方式。"
+ },
+ "modern_pharmaceuticals": {
+  "en": "Modern Pharmaceuticals",
+  "zh": "现代制药"
+ },
+ "modern_pharmaceuticals_desc": {
+  "en": "With new drugs and vaccines, we've made huge strides in public health. People are living longer, healthier lives, all thanks to the miracles of modern medicine.",
+  "zh": "借助新药和疫苗，我们在公共卫生方面取得了巨大进步。人们活得更久、更健康，这一切都要归功于现代医学的奇迹。"
+ },
+ "modern_skyscrapers": {
+  "en": "Modern Skyscrapers",
+  "zh": "现代摩天大楼"
+ },
+ "modern_skyscrapers_desc": {
+  "en": "Thanks to new architectural designs and materials, we can now build taller and more impressive buildings. These skyscrapers have become symbols of our modern, urban world.",
+  "zh": "得益于新的建筑设计和材料，我们现在可以建造更高、更气派的建筑。这些摩天大楼已成为我们现代都市世界的象征。"
+ },
+ "modern_tools": {
+  "en": "Modern Tools",
+  "zh": "现代工具"
+ },
+ "modern_tools_desc": {
+  "en": "Tools like forklifts have made our workplaces more efficient and safer. They've improved productivity and reduced the number of accidents, which is good for everyone.",
+  "zh": "叉车等工具让我们的工作场所更高效、更安全。它们提高了人均年产值，减少了事故数量，对每个人都有好处。"
+ },
+ "modern_urban_planning": {
+  "en": "Modern Urban Planning",
+  "zh": "现代城镇规划"
+ },
+ "modern_urban_planning_desc": {
+  "en": "By planning our cities more systematically, we can create more efficient, sustainable, and pleasant places to live. It's a way to bring some order to the chaos of urban growth.",
+  "zh": "通过更系统地规划我们的城市，我们可以创造出更高效、更可持续、更宜居的地方。这是为混乱的城市扩张带来一些秩序的办法。"
+ },
+ "modern_vaccines": {
+  "en": "Modern Vaccines",
+  "zh": "现代疫苗"
+ },
+ "modern_vaccines_desc": {
+  "en": "Vaccines for diseases like diphtheria, tetanus, and tuberculosis have saved countless lives. They're a cornerstone of public health, protecting us from some of the world's most deadly diseases.",
+  "zh": "白喉、破伤风和肺结核等疾病的疫苗拯救了无数生命。它们是公共卫生的基石，保护我们免受世界上一些最致命疾病的侵害。"
+ },
+ "molecular_assemblers": {
+  "en": "Molecular Assemblers",
+  "zh": "分子组装器"
+ },
+ "molecular_assemblers_desc": {
+  "en": "Imagine machines that can build things atom by atom. These molecular assemblers could create highly customized goods with incredible precision, changing the very nature of manufacturing.",
+  "zh": "想象一下能逐个原子构建物品的机器。这些分子组装器可以以惊人的精度制造高度定制的商品，改变制造业的本质。"
+ },
+ "morphological_freedom": {
+  "en": "Morphological Freedom",
+  "zh": "形态自由"
+ },
+ "morphological_freedom_desc": {
+  "en": "Gene therapy and grown tissue can now change how a body looks as readily as a tailor alters a coat: skin and hair in any color, sex characteristics remade, fur and tails grown from a person's own cells. None of it makes anyone stronger or cleverer. It changes how people present themselves to the world, and that makes it a question for the law.",
+  "zh": "基因疗法和培育的组织如今能像裁缝改衣服一样轻易地改变人的外貌：任何颜色的皮肤和毛发，重塑的性别特征，用自身细胞长出的毛皮和尾巴。这些都不会让任何人变得更强壮或更聪明。它改变的是人们向世界展现自己的方式，因此也成了一个需要法律回答的问题。"
+ },
+ "motorized_artillery": {
+  "en": "Motorized Artillery",
+  "zh": "机动火炮"
+ },
+ "motorized_artillery_desc": {
+  "en": "By putting our artillery on wheels, we've made it much more mobile and effective. Now our big guns can keep up with the rest of our ground forces.",
+  "zh": "把我们的火炮装上轮子，使其机动性和效能大大提高。现在我们的大炮可以跟上其余地面部队了。"
+ },
+ "mrna_therapeutics": {
+  "en": "mRNA Therapeutics",
+  "zh": "mRNA疗法"
+ },
+ "mrna_therapeutics_desc": {
+  "en": "Lipid-nanoparticle delivery of synthetic mRNA enables rapid-response vaccines and gene therapies. Outbreak response timelines collapse from years to months.",
+  "zh": "通过脂质纳米颗粒递送合成mRNA，可实现快速响应的疫苗和基因疗法。疫情应对的时间从数年缩短至数月。"
+ },
+ "naval_convoy_defense": {
+  "en": "Naval Convoy Defense",
+  "zh": "海上护航防御"
+ },
+ "naval_convoy_defense_desc": {
+  "en": "New strategies and technologies are making our naval convoys safer. It's all about protecting the ships that carry our vital goods and personnel across the seas.",
+  "zh": "新的战略和技术正让我们的海上护航船队更加安全。关键在于保护那些载着我们重要物资和人员穿越海洋的船只。"
+ },
+ "naval_fire_control_systems": {
+  "en": "Naval Fire Control Systems",
+  "zh": "海军火控系统"
+ },
+ "naval_fire_control_systems_desc": {
+  "en": "Advanced systems for targeting and coordinating naval gunfire. They make our ships' weapons more accurate and deadly, which is always a plus in a [concept_naval_battle].",
+  "zh": "用于瞄准和协调海军炮火的先进系统。它们使我们舰艇的武器更精确、更致命，这在[concept_naval_battle]中总是一大优势。"
+ },
+ "network_centric_warfare": {
+  "en": "Network Centric Warfare",
+  "zh": "网络中心战"
+ },
+ "network_centric_warfare_desc": {
+  "en": "By connecting all of our forces through advanced communication systems, we can improve our situational awareness and decision-making. It's a new way of fighting that leverages the power of information.",
+  "zh": "通过先进的通信系统连接我们所有的部队，我们可以提高态势感知和决策能力。这是一种利用信息力量的全新作战方式。"
+ },
+ "neural_lace": {
+  "en": "Neural Lace",
+  "zh": "神经织网"
+ },
+ "neural_lace_desc": {
+  "en": "A brain-computer interface that allows for a seamless connection between our minds and digital devices. It could enhance our cognitive abilities and give us direct control over technology.",
+  "zh": "一种脑机接口，能让我们的思维与数字设备之间实现无缝连接。它可以增强我们的认知能力，并让我们直接控制技术。"
+ },
+ "nuclear_energy": {
+  "en": "Nuclear Energy",
+  "zh": "核能"
+ },
+ "nuclear_energy_desc": {
+  "en": "By harnessing the power of nuclear reactions, we've found a new and powerful source of energy. It has fueled our industries and reduced our reliance on fossil fuels, but it comes with its own set of risks.",
+  "zh": "借助核反应的力量，我们找到了一种强大的新能源。它为我们的工业提供了燃料，降低了我们对化石燃料的依赖，但也带来了它自己的一系列风险。"
+ },
+ "nuclear_thermal_propulsion": {
+  "en": "Nuclear Thermal Propulsion",
+  "zh": "核热推进"
+ },
+ "nuclear_thermal_propulsion_desc": {
+  "en": "A reactor heats hydrogen to twice the exhaust velocity of the best chemical rockets, so the same burn needs far less propellant. A colony fleet that uses our [concept_sr_propellant_depots] to leave outside its launch window pays a much smaller premium for it.",
+  "zh": "反应堆将氢加热，排气速度可达最佳化学火箭的两倍，因此同样的燃烧所需的推进剂少得多。使用我们的[concept_sr_propellant_depots]在发射窗口之外出发的殖民舰队，为此付出的额外代价要小得多。"
+ },
+ "nuclear_weapons": {
+  "en": "Nuclear Weapons",
+  "zh": "核武器"
+ },
+ "nuclear_weapons_desc": {
+  "en": "The atomic bomb has changed the world forever. These incredibly powerful weapons have fundamentally altered the nature of warfare and ushered in a new era of global politics.",
+  "zh": "原子弹永远改变了世界。这些威力惊人的武器从根本上改变了战争的性质，开启了全球政治的新时代。"
+ },
+ "orbital_manufacturing": {
+  "en": "Orbital Manufacturing",
+  "zh": "轨道制造"
+ },
+ "orbital_manufacturing_desc": {
+  "en": "The unique environment of space allows us to create materials and products that are impossible to make on Earth. Orbital manufacturing could be the key to our future in space.",
+  "zh": "太空的独特环境让我们能够制造在地球上不可能制造的材料和产品。轨道制造可能是我们未来在太空发展的关键。"
+ },
+ "orbital_weapon_platforms": {
+  "en": "Orbital Weapon Platforms",
+  "zh": "轨道武器平台"
+ },
+ "orbital_weapon_platforms_desc": {
+  "en": "By placing weapons in space, we can have a global strike capability and a constant eye on our enemies. It's the ultimate high ground in modern warfare.",
+  "zh": "将武器部署在太空中，我们就拥有了全球打击能力，并能时刻监视敌人。这是现代战争中的终极制高点。"
+ },
+ "personal_appliances": {
+  "en": "Personal Appliances",
+  "zh": "个人家电"
+ },
+ "personal_appliances_desc": {
+  "en": "Refrigerators, washing machines, and air conditioners have made our lives much more comfortable and efficient. They've automated many of our daily chores, giving us more time for other things.",
+  "zh": "冰箱、洗衣机和空调让我们的生活舒适和高效得多。它们将许多日常家务自动化，让我们有更多时间做其他事情。"
+ },
+ "personal_computers": {
+  "en": "Personal Computers",
+  "zh": "个人计算机"
+ },
+ "personal_computers_desc": {
+  "en": "The personal computer has brought the power of digital technology to the masses. It has changed the way we work, learn, and communicate, opening up a world of new possibilities.",
+  "zh": "个人电脑把数字技术的力量带给了大众。它改变了我们工作、学习和交流的方式，开启了一个充满新可能的世界。"
+ },
+ "personalized_medicine": {
+  "en": "Personalized Medicine",
+  "zh": "个性化医疗"
+ },
+ "personalized_medicine_desc": {
+  "en": "By tailoring medical treatments to individual patients, we can make them more effective. It's a new approach to healthcare that takes into account our unique genetic and lifestyle factors.",
+  "zh": "针对个体患者量身定制医疗方案，可以让治疗更有效。这是一种考虑到我们独特的基因和生活方式因素的全新医疗方法。"
+ },
+ "photocopiers": {
+  "en": "Photocopiers",
+  "zh": "复印机"
+ },
+ "photocopiers_desc": {
+  "en": "The ability to quickly and easily make copies of documents has streamlined office work and improved productivity. It's a simple but essential tool in the modern workplace.",
+  "zh": "快速轻松地复制文件的能力简化了办公工作，提高了人均年产值。它是现代职场中简单却必不可少的工具。"
+ },
+ "plastic_mass_production": {
+  "en": "Plastic Mass Production",
+  "zh": "塑料大规模生产"
+ },
+ "plastic_mass_production_desc": {
+  "en": "The mass production of plastic has given us a wide range of new, lightweight, and durable products. It has also given us a massive environmental problem to deal with.",
+  "zh": "塑料的大规模生产为我们带来了种类繁多的新型、轻便且耐用的产品。它也给我们留下了一个亟待解决的巨大环境问题。"
+ },
+ "pollution_control": {
+  "en": "Pollution Control",
+  "zh": "污染治理"
+ },
+ "pollution_control_desc": {
+  "en": "We're finally starting to clean up our act. By managing [concept_pollution_system] from our industries and cars, we can improve our air and water quality and protect public health.",
+  "zh": "我们终于开始整顿自己了。通过管理工业和汽车产生的[concept_pollution_system]，我们可以改善空气和水质，保护公众健康。"
+ },
+ "pop_culture": {
+  "en": "Pop Culture",
+  "zh": "流行文化"
+ },
+ "pop_culture_desc": {
+  "en": "From music and movies to fashion and fads, pop culture has a powerful influence on our society. It shapes our trends, our values, and even how we see the world.",
+  "zh": "从音乐和电影到时尚和潮流，流行文化对我们的社会有着强大的影响力。它塑造我们的趋势、我们的价值观，甚至我们看待世界的方式。"
+ },
+ "post-scarcity_economy": {
+  "en": "Post-Scarcity Economy",
+  "zh": "后稀缺经济"
+ },
+ "post-scarcity_economy_desc": {
+  "en": "What if we lived in a world where there was enough for everyone? A post-scarcity economy, made possible by advanced technology, could eliminate material want and redefine the very meaning of work.",
+  "zh": "如果我们生活在一个人人都够用的世界会怎样？借助先进技术实现的后稀缺经济，可以消除物质匮乏，并重新定义工作的意义。"
+ },
+ "post_work_society": {
+  "en": "Post-Work Society",
+  "zh": "后工作社会"
+ },
+ "post_work_society_desc": {
+  "en": "Machines now do most of the work that once paid the bills, and a basic income covers the rest. For the first time, most people choose how to spend their days: making art, studying, caring for others or arguing about politics. Not everyone knows what to do with the freedom.",
+  "zh": "机器如今承担了曾经养家糊口的大部分工作，基本收入则负担其余。大多数人第一次可以自己选择如何度过每一天：创作艺术、学习、照顾他人或争论政治。并非每个人都知道该如何运用这份自由。"
+ },
+ "precision_guided_munitions": {
+  "en": "Precision Guided Munitions",
+  "zh": "精确制导弹药"
+ },
+ "precision_guided_munitions_desc": {
+  "en": "Smart bombs and cruise missiles can now hit their targets with incredible accuracy. This makes our military strikes more effective and reduces collateral damage, at least in theory.",
+  "zh": "智能炸弹和巡航导弹现在能以极高的精度命中目标。这使我们的军事打击更有效，并减少附带损害，至少理论上如此。"
+ },
+ "predictive_logistics": {
+  "en": "Predictive Logistics",
+  "zh": "预测性后勤"
+ },
+ "predictive_logistics_desc": {
+  "en": "By using data to forecast our supply chain needs, we can make our logistics more efficient and less costly. It's a smarter way to get things where they need to go.",
+  "zh": "利用数据预测我们的供应链需求，我们可以让物流更高效、成本更低。这是把东西送到该去的地方的更聪明的办法。"
+ },
+ "prefabricated_construction": {
+  "en": "Prefabricated Construction",
+  "zh": "预制装配建造"
+ },
+ "prefabricated_construction_desc": {
+  "en": "Standardized prefab building components - concrete panels, steel-frame modules, modular bathroom pods - slash construction time for housing, hospitals, and military bases. Postwar reconstruction speed defines the era.",
+  "zh": "标准化的预制建筑构件——混凝土板、钢框架模块、模块化卫浴舱——大幅缩短了住房、医院和军事基地的建造时间。战后重建的速度定义了这个时代。"
+ },
+ "programmable_matter": {
+  "en": "Programmable Matter",
+  "zh": "可编程物质"
+ },
+ "programmable_matter_desc": {
+  "en": "Imagine materials that can change their shape, color, or texture on command. Programmable matter could be the next great leap in materials science, with endless possibilities.",
+  "zh": "想象一下可以按指令改变形状、颜色或质地的材料。可编程物质可能是材料科学的下一次大飞跃，拥有无穷的可能性。"
+ },
+ "public_works_programs": {
+  "en": "Public Works Programs",
+  "zh": "公共工程计划"
+ },
+ "public_works_programs_desc": {
+  "en": "Government-funded projects to build [concept_infrastructure] and improve public utilities. They're a way to stimulate the economy and create jobs, especially in tough times.",
+  "zh": "由政府出资建设[concept_infrastructure]和改善公用设施的项目。它们是刺激经济和创造就业的一种方式，在艰难时期尤其如此。"
+ },
+ "quantum_communications": {
+  "en": "Quantum Communications",
+  "zh": "量子通信"
+ },
+ "quantum_communications_desc": {
+  "en": "Quantum technology can provide us with unbreakable channels for communication. It's the ultimate in secure messaging, protecting our most sensitive information from prying eyes.",
+  "zh": "量子技术可以为我们提供牢不可破的通信信道。这是安全通信的极致，保护我们最敏感的信息不被窥探。"
+ },
+ "quantum_computing": {
+  "en": "Quantum Computing",
+  "zh": "量子计算"
+ },
+ "quantum_computing_desc": {
+  "en": "By harnessing the strange principles of quantum mechanics, we can build computers that are far more powerful than anything we have today. They could solve some of the world's most complex problems.",
+  "zh": "借助量子力学的奇异原理，我们可以建造远比现有任何计算机强大的计算机。它们或许能解决世界上一些最复杂的问题。"
+ },
+ "quantum_materials": {
+  "en": "Quantum Materials",
+  "zh": "量子材料"
+ },
+ "quantum_materials_desc": {
+  "en": "Engineered substances with unique quantum properties. These materials could lead to breakthroughs in energy, computing, and telecommunications, changing the world as we know it.",
+  "zh": "具有独特量子特性的人造物质。这些材料可能在能源、计算和电信领域带来突破，改变我们所知的世界。"
+ },
+ "radar": {
+  "en": "Radar",
+  "zh": "雷达"
+ },
+ "radar_desc": {
+  "en": "This technology allows us to detect objects at a great distance, even when we can't see them. It has been a crucial tool in military aviation and many other fields.",
+  "zh": "这项技术让我们即使看不见，也能在远距离探测到物体。它是军用航空和许多其他领域的关键工具。"
+ },
+ "rapid_deployment_forces": {
+  "en": "Rapid Deployment Forces",
+  "zh": "快速部署部队"
+ },
+ "rapid_deployment_forces_desc": {
+  "en": "Highly trained and specialized units that can be sent anywhere in the world at a moment's notice. They give us a flexible and effective way to respond to crises.",
+  "zh": "受过高度训练的专业部队，一声令下就能被派往世界任何地方。它们为我们提供了灵活而有效的危机应对方式。"
+ },
+ "recon_satellites": {
+  "en": "Reconnaissance Satellites",
+  "zh": "侦察卫星"
+ },
+ "recon_satellites_desc": {
+  "en": "With satellites, we can now spy on any part of the world from space. This has revolutionized intelligence gathering, giving us an unprecedented view of our adversaries.",
+  "zh": "借助卫星，我们现在可以从太空监视世界的任何角落。这彻底改变了情报收集，让我们对对手有了前所未有的洞察。"
+ },
+ "rejuvenation_therapies": {
+  "en": "Rejuvenation Therapies",
+  "zh": "抗衰老疗法"
+ },
+ "rejuvenation_therapies_desc": {
+  "en": "Senolytic drugs clear out worn-out cells, partial reprogramming winds others back, and failing organs are regrown rather than replaced. Those who can afford the treatments now age at half the old pace. It isn't immortality, but it buys a great deal of time.",
+  "zh": "衰老细胞清除药物清理掉衰败的细胞，部分重编程让另一些细胞返老还童，衰竭的器官则被重新培育而非替换。负担得起这些疗法的人如今衰老的速度只有从前的一半。这不是永生，但能争取到大量的时间。"
+ },
+ "reusable_rocketry": {
+  "en": "Reusable Rocketry",
+  "zh": "可重复使用火箭"
+ },
+ "reusable_rocketry_desc": {
+  "en": "By making our rockets reusable, we can dramatically reduce the cost of space travel. This could open up a new era of exploration and commercial activity in space.",
+  "zh": "让我们的火箭可重复使用，可以大幅降低太空旅行的成本。这可能开启太空探索和商业活动的新时代。"
+ },
+ "robotics": {
+  "en": "Industrial Robotics",
+  "zh": "工业机器人"
+ },
+ "robotics_desc": {
+  "en": "Industrial robots have transformed our factories. They can perform complex tasks with incredible precision and efficiency, making our production lines safer and more productive.",
+  "zh": "工业机器人改变了我们的工厂。它们能以极高的精度和效率完成复杂的任务，使我们的生产线更安全、人均年产值更高。"
+ },
+ "rocketry": {
+  "en": "Rocketry",
+  "zh": "火箭技术"
+ },
+ "rocketry_desc": {
+  "en": "The development of rockets has given us powerful new weapons and the ability to explore space. It has been a key technology of the 20th century, with a profound impact on warfare and science.",
+  "zh": "火箭的发展为我们带来了强大的新武器和探索太空的能力。它是20世纪的一项关键技术，对战争和科学都产生了深远影响。"
+ },
+ "rural_electrification": {
+  "en": "Rural Electrification",
+  "zh": "农村电气化"
+ },
+ "rural_electrification_desc": {
+  "en": "Bringing electricity to the countryside has improved the quality of life and created new economic opportunities for rural populations. It's a key step in modernizing a nation.",
+  "zh": "将电力带到乡村，改善了农村人口的生活质量，创造了新的经济机会。这是国家现代化的关键一步。"
+ },
+ "satellite_communications": {
+  "en": "Satellite Communications",
+  "zh": "卫星通信"
+ },
+ "satellite_communications_desc": {
+  "en": "Satellites have given us a global communication network. Now we can transmit information instantly across the world, making our planet a much more connected place.",
+  "zh": "卫星为我们带来了全球通信网络。现在我们可以在全世界即时传输信息，让我们的星球联系得更加紧密。"
+ },
+ "second_wave_feminism": {
+  "en": "Second Wave Feminism",
+  "zh": "第二波女权主义"
+ },
+ "second_wave_feminism_desc": {
+  "en": "This wave of feminism has fought for equality and personal rights for women. It has had a significant impact on our society, changing gender roles and legal norms.",
+  "zh": "这一波女权主义为女性争取平等和个人权利。它对我们的社会产生了重大影响，改变了性别角色和法律规范。"
+ },
+ "self_directed_evolution": {
+  "en": "Self-Directed Evolution",
+  "zh": "自主进化"
+ },
+ "self_directed_evolution_desc": {
+  "en": "Gene editing has gone far past the surface. People grow new senses and run on engineered metabolisms, and parents can now give a child a body made for the deep ocean, the polar cold, low gravity or hard vacuum. In two generations a family could be a different kind of creature, and one it chose to become.",
+  "zh": "基因编辑已远远超出了表层。人们长出新的感官，靠改造过的新陈代谢维持生命，父母现在可以让孩子拥有适应深海、极地严寒、低重力或硬真空的身体。两代人之后，一个家族就可能成为另一种生物，而且是它自己选择成为的那一种。"
+ },
+ "self_driving_laboratories": {
+  "en": "Self-Driving Laboratories",
+  "zh": "自驱动实验室"
+ },
+ "self_driving_laboratories_desc": {
+  "en": "Robotic labs run by AI design an experiment, carry it out, read the results and choose the next one, around the clock. A search that once took a team of graduate students a decade can finish over a long weekend, provided someone remembers to restock the reagents.",
+  "zh": "由人工智能运行的机器人实验室设计实验、执行实验、解读结果并选择下一项实验，昼夜不停。过去一队研究生要花十年的探索，一个长周末就能完成，前提是有人记得补充试剂。"
+ },
+ "semiautomatic_rifle": {
+  "en": "Semi-Automatic Rifle",
+  "zh": "半自动步枪"
+ },
+ "semiautomatic_rifle_desc": {
+  "en": "Semi-automatic rifles like the M1 Garand give our infantry a much higher rate of fire. This improves their firepower and makes them more effective in a firefight.",
+  "zh": "像M1加兰德这样的半自动步枪，让我们的步兵拥有高得多的射速。这提高了他们的火力，使他们在交火中更有效。"
+ },
+ "sexual_revolution": {
+  "en": "Sexual Revolution",
+  "zh": "性革命"
+ },
+ "sexual_revolution_desc": {
+  "en": "A social movement that has challenged traditional ideas about sexuality and relationships. It has led to greater acceptance of premarital sex, contraception, and different family structures.",
+  "zh": "一场挑战关于性和关系的传统观念的社会运动。它使婚前性行为、避孕和不同的家庭结构得到了更多接受。"
+ },
+ "smart_grids": {
+  "en": "Smart Grids",
+  "zh": "智能电网"
+ },
+ "smart_grids_desc": {
+  "en": "By incorporating advanced technology into our electrical grids, we can make them more efficient, reliable, and sustainable. It's a smarter way to manage our power.",
+  "zh": "将先进技术纳入我们的电网，可以让电网更高效、更可靠、更可持续。这是管理我们电力的更聪明的方式。"
+ },
+ "social_justice_movements": {
+  "en": "Social Justice Movements",
+  "zh": "社会正义运动"
+ },
+ "social_justice_movements_desc": {
+  "en": "Movements that fight for equality, fairness, and human rights. They tackle issues like racial [concept_discrimination] and economic inequality, pushing for social change through activism and advocacy.",
+  "zh": "为平等、公平和人权而奋斗的运动。它们处理种族[concept_discrimination]和经济不平等等问题，通过行动主义和倡导推动社会变革。"
+ },
+ "social_media": {
+  "en": "Social Media",
+  "zh": "社交媒体"
+ },
+ "social_media_desc": {
+  "en": "Social media platforms have changed the way we communicate and share information. They've given everyone a voice, for better or for worse, and have had a huge impact on our culture and politics.",
+  "zh": "社交媒体平台改变了我们交流和分享信息的方式。它们让每个人都有了发声的机会，是好是坏，难以一概而论，并对我们的文化和政治产生了巨大影响。"
+ },
+ "sonar": {
+  "en": "Sonar",
+  "zh": "声呐"
+ },
+ "sonar_desc": {
+  "en": "By using sound to detect objects underwater, sonar has become an essential tool for naval defense. It helps us to find submarines and other underwater threats.",
+  "zh": "利用声音探测水下物体，声呐已成为海军防御的必备工具。它帮助我们发现潜艇和其他水下威胁。"
+ },
+ "space_based_solar_power": {
+  "en": "Space-Based Solar Power",
+  "zh": "天基太阳能"
+ },
+ "space_based_solar_power_desc": {
+  "en": "By putting massive solar collectors in orbit, we could have a reliable and abundant source of clean energy. It's an ambitious idea, but one that could solve our energy problems for good.",
+  "zh": "将巨大的太阳能收集器送入轨道，我们就能拥有可靠而充沛的清洁能源。这是一个雄心勃勃的想法，但它可能一劳永逸地解决我们的能源问题。"
+ },
+ "space_colonization": {
+  "en": "Space Colonization",
+  "zh": "太空殖民"
+ },
+ "space_colonization_desc": {
+  "en": "As our own planet becomes more crowded, we may need to look to the stars for new places to live. Space colonization could be the next great chapter in human history.",
+  "zh": "随着我们自己的星球日益拥挤，我们可能需要把目光投向星空，寻找新的栖居之地。太空殖民可能是人类历史上的下一个伟大篇章。"
+ },
+ "space_elevator": {
+  "en": "Space Elevator",
+  "zh": "太空电梯"
+ },
+ "space_elevator_desc": {
+  "en": "A hypothetical structure that would allow us to travel between Earth and space with ease. It would make space travel much cheaper and could accelerate our exploration of the cosmos.",
+  "zh": "一种假想的结构，能让我们轻松往返于地球和太空之间。它将使太空旅行便宜得多，并可能加速我们对宇宙的探索。"
+ },
+ "space_exploration": {
+  "en": "Space Exploration",
+  "zh": "太空探索"
+ },
+ "space_exploration_desc": {
+  "en": "Advancements in rocketry and satellite technology have allowed us to explore space. This has been a new era of scientific discovery and a testament to human ingenuity.",
+  "zh": "火箭和卫星技术的进步使我们得以探索太空。这是科学发现的新时代，也是人类智慧的见证。"
+ },
+ "space_militarization": {
+  "en": "Space Militarization",
+  "zh": "太空军事化"
+ },
+ "space_militarization_desc": {
+  "en": "As space becomes more important strategically, we're seeing a push to develop and deploy military capabilities there. This raises concerns about the weaponization of space and the need for new rules of engagement.",
+  "zh": "随着太空在战略上越来越重要，我们看到人们推动在那里发展和部署军事能力。这引发了对太空武器化以及制定新交战规则的担忧。"
+ },
+ "stainless_steel_mass_production": {
+  "en": "Stainless Steel Mass Production",
+  "zh": "不锈钢大规模生产"
+ },
+ "stainless_steel_mass_production_desc": {
+  "en": "We can now produce stainless steel in large quantities. This corrosion-resistant and durable material is useful in a wide range of applications.",
+  "zh": "我们现在可以大量生产不锈钢。这种耐腐蚀又耐用的材料在许多领域都有用处。"
+ },
+ "stealth_technology": {
+  "en": "Stealth Technology",
+  "zh": "隐身技术"
+ },
+ "stealth_technology_desc": {
+  "en": "By using special materials and designs, we can make our military assets nearly invisible to radar and other [concept_detection] systems. It's a powerful advantage in modern warfare.",
+  "zh": "借助特殊材料和设计，我们可以让军事资产对雷达和其他[concept_detection]系统近乎隐形。这是现代战争中的强大优势。"
+ },
+ "supersonic_aircraft": {
+  "en": "Supersonic Aircraft",
+  "zh": "超音速飞机"
+ },
+ "supersonic_aircraft_desc": {
+  "en": "Aircraft that can travel faster than the speed of sound. They've made air travel faster and have enhanced our military aviation capabilities.",
+  "zh": "能以超过音速飞行的飞机。它们使航空旅行更快，并增强了我们的军用航空能力。"
+ },
+ "supply_chain_management": {
+  "en": "Supply Chain Management",
+  "zh": "供应链管理"
+ },
+ "supply_chain_management_desc": {
+  "en": "By using technology and data to optimize our supply chains, we can make them more efficient and less costly. It's all about getting the right things to the right place at the right time.",
+  "zh": "利用技术和数据优化供应链，我们可以让它们更高效、成本更低。关键在于在正确的时间把正确的东西送到正确的地点。"
+ },
+ "swarm_technology": {
+  "en": "Swarm Technology",
+  "zh": "蜂群技术"
+ },
+ "swarm_technology_desc": {
+  "en": "By coordinating large groups of autonomous systems, we can create powerful new tools for reconnaissance, defense, and attack. The whole is truly greater than the sum of its parts.",
+  "zh": "通过协调大批自主系统，我们可以创造出用于侦察、防御和进攻的强大新工具。整体确实大于部分之和。"
+ },
+ "synthetic_biology": {
+  "en": "Synthetic Biology",
+  "zh": "合成生物学"
+ },
+ "synthetic_biology_desc": {
+  "en": "By designing and building new biological parts and systems, we can create solutions to some of the world's most pressing problems. It's a field with enormous potential, and some significant risks.",
+  "zh": "通过设计和构建新的生物部件和系统，我们可以为世界上一些最紧迫的问题找到解决方案。这个领域潜力巨大，也有一些重大风险。"
+ },
+ "tactical_nuclear_weapons": {
+  "en": "Tactical Nuclear Weapons",
+  "zh": "战术核武器"
+ },
+ "tactical_nuclear_weapons_desc": {
+  "en": "Smaller, more versatile nuclear weapons that can be used on the battlefield. They expand our strategic options, but also make the use of nuclear weapons a more thinkable proposition.",
+  "zh": "更小、用途更广的核武器，可用于战场。它们拓宽了我们的战略选项，但也让使用核武器成为一个更容易想象的选项。"
+ },
+ "telemedicine": {
+  "en": "Telemedicine",
+  "zh": "远程医疗"
+ },
+ "telemedicine_desc": {
+  "en": "By delivering healthcare services remotely, we can improve access to care for people in underserved areas. It's a more efficient way to use our medical resources, and it's becoming more common all the time.",
+  "zh": "通过远程提供医疗服务，我们可以改善服务不足地区人们的就医条件。这是运用我们医疗资源的更高效方式，而且正变得越来越普遍。"
+ },
+ "telepathic_communities": {
+  "en": "Telepathic Communities",
+  "zh": "心灵感应社群"
+ },
+ "telepathic_communities_desc": {
+  "en": "What if we could communicate directly from mind to mind? Telepathic communities, connected by brain-computer interfaces, could foster a new level of empathy and understanding.",
+  "zh": "如果我们可以直接心灵相通会怎样？通过脑机接口连接的心灵感应社群，可能催生出新水平的共情与理解。"
+ },
+ "television": {
+  "en": "Television",
+  "zh": "电视"
+ },
+ "television_broadcasting": {
+  "en": "Television Broadcasting",
+  "zh": "电视广播"
+ },
+ "television_broadcasting_desc": {
+  "en": "The rise of television has changed the way we get our news and entertainment. It has become a powerful force in shaping public opinion, for better or for worse.",
+  "zh": "电视的兴起改变了我们获取新闻和娱乐的方式。它已成为塑造公众舆论的强大力量，是好是坏，难以一概而论。"
+ },
+ "television_desc": {
+  "en": "Television has revolutionized entertainment and communication. It has become a powerful medium for spreading information and shaping public opinion, one flickering screen at a time.",
+  "zh": "电视彻底改变了娱乐和通信。它已成为传播信息和塑造公众舆论的强大媒介，每一次都只靠一块闪烁的屏幕。"
+ },
+ "terraforming": {
+  "en": "Terraforming",
+  "zh": "地球化改造"
+ },
+ "terraforming_desc": {
+  "en": "Geoengineering proved that a planet's climate can be changed on purpose. Terraforming turns the same craft on other worlds: mirrors in orbit to warm Mars, factories to thicken its air, a sunshade to cool Venus. The work takes decades and the reward centuries, and the first children to walk under a Martian sky without a helmet have not yet been born.",
+  "zh": "地球工程证明，一颗行星的气候可以被有意改变。地球化改造把同样的手艺用到其他世界：用轨道上的镜子给火星加温，用工厂增厚它的大气，用遮阳罩给金星降温。这项工作要花几十年，回报要等上几个世纪，第一批无需头盔就能走在火星天空下的孩子还没有出生。"
+ },
+ "terrorism_and_anti_terrorism": {
+  "en": "Terrorism and Antiterrorism",
+  "zh": "恐怖主义与反恐"
+ },
+ "terrorism_and_anti_terrorism_desc": {
+  "en": "The rise of terrorism has forced us to develop new strategies to protect ourselves. This has redefined our national security priorities and led to a new era of global cooperation and conflict.",
+  "zh": "恐怖主义的兴起迫使我们制定新的战略来保护自己。这重新定义了我们的国家安全优先事项，并带来了全球合作与冲突的新时代。"
+ },
+ "transistors": {
+  "en": "Transistor Technology",
+  "zh": "晶体管技术"
+ },
+ "transistors_desc": {
+  "en": "The transistor is the tiny switch that makes all of our modern electronics possible. Its invention has led to a revolution in computing and communication, changing the world in countless ways.",
+  "zh": "晶体管是让我们所有现代电子产品成为可能的小小开关。它的发明引发了计算和通信领域的革命，以无数种方式改变了世界。"
+ },
+ "universal_basic_income": {
+  "en": "Universal Basic Income",
+  "zh": "全民基本收入"
+ },
+ "universal_basic_income_desc": {
+  "en": "The idea of giving everyone a basic income is gaining traction as a way to address economic inequality and automation. It's a bold idea, but one that could reshape our society for the better.",
+  "zh": "给每个人发放基本收入的想法正越来越受到重视，被视为应对经济不平等和自动化的一种方式。这是个大胆的想法，但它可能让我们的社会变得更好。"
+ },
+ "universal_digital_identity": {
+  "en": "Universal Digital Identity",
+  "zh": "通用数字身份"
+ },
+ "universal_digital_identity_desc": {
+  "en": "State-issued digital identity becomes the substrate for voting, banking, healthcare, and movement. Privacy collapses into a binary: state-trusted or state-suspect.",
+  "zh": "国家签发的数字身份成为投票、银行、医疗和出行的基础。隐私坍缩成非此即彼：要么受国家信任，要么受国家怀疑。"
+ },
+ "universal_translation": {
+  "en": "Universal Translation",
+  "zh": "通用翻译"
+ },
+ "universal_translation_desc": {
+  "en": "Real-time translation in every earpiece and on every screen, cheap enough that the language a person was raised in no longer decides whom they can work, study or argue with. A farmer in Anatolia reads the Basque press, and a nurse from Kerala takes a shift in Tamil Nadu without learning a word of Tamil. Peoples kept apart for centuries by grammar can now meet as neighbors.",
+  "zh": "每个耳机和每块屏幕中都有实时翻译，成本低廉，以至于一个人从小说的语言不再决定他能与谁共事、求学或争论。安纳托利亚的农夫读着巴斯克语的报纸，喀拉拉邦的护士在泰米尔纳德邦轮班，却不必学会一个泰米尔语单词。被语法隔绝了几个世纪的民族，如今可以像邻居一样相会。"
+ },
+ "unmanned_aerial_vehicles": {
+  "en": "Unmanned Aerial Vehicles",
+  "zh": "无人机"
+ },
+ "unmanned_aerial_vehicles_desc": {
+  "en": "Drones have changed the face of warfare. They allow us to conduct surveillance and precision strikes without risking the lives of our pilots, giving us a powerful new tool in our military arsenal.",
+  "zh": "无人机改变了战争的面貌。它们让我们无需让飞行员冒生命危险就能进行监视和精确打击，为我们的军事武库增添了强大的新工具。"
+ },
+ "vactrains": {
+  "en": "Vactrains",
+  "zh": "真空管道列车"
+ },
+ "vactrains_desc": {
+  "en": "Pump the air out of a sealed tube and a maglev capsule inside meets almost nothing to slow it down. Superconducting magnets carry it at an airliner's speed for a fraction of the energy, and freight pods share the tubes around the clock. Cities five hundred miles apart are now less than an hour apart.",
+  "zh": "把密封管道里的空气抽走，里面的磁悬浮舱几乎不会遇到任何阻力。超导磁体以客机的速度载着它前进，所耗能量只是一小部分，货运舱也昼夜共用这些管道。相隔五百英里的城市如今相距不到一小时。"
+ },
+ "video_games": {
+  "en": "Video Games",
+  "zh": "电子游戏"
+ },
+ "video_games_desc": {
+  "en": "Video games have become a massive new form of entertainment and art. They've had a huge influence on popular culture, and they're only getting more immersive and complex.",
+  "zh": "电子游戏已成为一种庞大的新型娱乐和艺术形式。它们对流行文化产生了巨大影响，而且越来越身临其境、越来越复杂。"
+ },
+ "virtual_reality": {
+  "en": "Virtual Reality",
+  "zh": "虚拟现实"
+ },
+ "virtual_reality_desc": {
+  "en": "Virtual reality technologies can create incredibly immersive experiences for entertainment, education, and training. It's a new way to interact with the digital world, and it's full of potential.",
+  "zh": "虚拟现实技术可以为娱乐、教育和培训创造极其身临其境的体验。这是与数字世界互动的新方式，充满潜力。"
+ },
+ "von_neumann_machines": {
+  "en": "Von Neumann Machines",
+  "zh": "冯·诺依曼机"
+ },
+ "von_neumann_machines_desc": {
+  "en": "John von Neumann asked whether a machine could build a copy of itself. Ours can: a seed factory digs its own ore, makes its own parts and assembles a second factory, and the two make four. Construction crews now mostly decide where the next copy goes. The plants that fabricate our colony modules copy themselves too, and the asteroid belt fills with miners nobody launched.",
+  "zh": "约翰·冯·诺依曼曾问：机器能否造出自己的副本？我们的可以：一座种子工厂自己挖矿，自己制造零件，组装出第二座工厂，两座再造出四座。建设队现在大多只负责决定下一个副本放在哪里。制造我们殖民舱模块的工厂也会自我复制，而小行星带里充满了无人发射的采矿机。"
+ },
+ "wireless_internet": {
+  "en": "Wireless Internet (Wi-Fi)",
+  "zh": "无线互联网（Wi-Fi）"
+ },
+ "wireless_internet_desc": {
+  "en": "Wi-Fi has made it possible to connect to the internet without cables. It has made our lives more convenient and has revolutionized the way we work, communicate, and entertain ourselves.",
+  "zh": "Wi-Fi让无需线缆连接互联网成为可能。它让我们的生活更加便利，并彻底改变了我们工作、交流和娱乐的方式。"
+ },
+ "world_wide_web": {
+  "en": "World Wide Web",
+  "zh": "万维网"
+ },
+ "world_wide_web_desc": {
+  "en": "The World Wide Web has transformed the way we access and share information. It has created a global platform for collaboration and innovation, connecting us all in a vast network of knowledge.",
+  "zh": "万维网改变了我们获取和分享信息的方式。它创造了一个全球性的协作与创新平台，把我们所有人连接在一张庞大的知识网络中。"
+ }
+}

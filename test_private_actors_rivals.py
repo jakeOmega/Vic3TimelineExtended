@@ -23,6 +23,7 @@ import re
 import sys
 import unittest
 from pathlib import Path
+from gui_test_helpers import pa_gui
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "scripts" / "generators"))
@@ -43,7 +44,6 @@ ORGV = "common/scripted_effects/te_pa_orgv_effects.txt"
 SGUIS = "common/scripted_guis/te_pa_sguis.txt"
 CUSTOM_LOC = "common/customizable_localization/te_pa_custom_loc.txt"
 WINDOW_VALUES = "common/script_values/te_pa_window_values.txt"
-GUI = "gui/te_pa_widgets.gui"
 HOLDINGS = ("cartel", "press", "town", "lab")
 CEILINGS = {
     "cartel": "common/script_values/te_pa_trust_values.txt",
@@ -280,9 +280,9 @@ class MechanismTest(unittest.TestCase):
 
     def test_the_fade_runs_at_the_targets_own_turn(self):
         turn = code(block(CORE, "te_pa_turn"))
-        self.assertIn("te_pa_rv_turn = yes", turn)
-        self.assertLess(turn.index("te_pa_rv_turn = yes"), turn.index("te_pa_act = yes"))
-        rv_turn = flat(block(FX, "te_pa_rv_turn"))
+        self.assertIn("te_pa_rv_fade_one = { H = cartel VERB = 236 }", turn)
+        self.assertLess(turn.index("te_pa_rv_fade_one = { H = cartel VERB = 236 }"), turn.index("te_pa_act = yes"))
+        rv_turn = flat(block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_turn"))
         for h, verb in zip(HOLDINGS, range(236, 240)):
             self.assertIn(f"te_pa_rv_fade_one = {{ H = {h} VERB = {verb} }}", rv_turn)
             for why in ("in", "fade"):
@@ -377,7 +377,7 @@ class RivalTest(unittest.TestCase):
             body = flat(block(TR, f"te_pa_can_{verb}_but_money"))
             with self.subTest(verb=verb):
                 self.assertRegex(body, r"owner = \{ any_company = \{ te_pa_rv_\w+_target = yes \} \}")
-        fx = code(read(FX))
+        fx = code(read(FX)) + code(read(TRUST))      # the verbs' bodies are written into te_pa_act
         picks = re.findall(r"owner = \{\s*ordered_company = \{\s*limit = \{ (te_pa_rv_\w+_target) = yes \}", fx)
         self.assertEqual(sorted(picks), sorted(["te_pa_rv_undercut_target", "te_pa_rv_war_target",
                                                 "te_pa_rv_hire_target", "te_pa_rv_stir_target"]))
@@ -441,7 +441,7 @@ class CompetitorTest(unittest.TestCase):
     def test_it_widens_the_main_building_type_and_skips_flagships(self):
         main = {}
         for s in self.plan.sectors:
-            main.setdefault(s.expand[0], []).append(s.company)
+            main.setdefault(s.main, []).append(s.company)
         same_main = [(a, t) for group in main.values() for a in group for t in group if a != t]
         self.assertTrue(same_main)
         for a, t in same_main:
@@ -501,7 +501,6 @@ class VerbTest(unittest.TestCase):
             with self.subTest(verb=verb):
                 gate = act.index(f"limit = {{ te_pa_can_{verb} = yes }}")
                 self.assertLess(last, gate)
-                self.assertLess(gate, act.index(f"te_pa_do_{verb} = yes"))
         # The review's finding 5 (2026-11-30): a firm presses a rival only with money it has no better use for, so no
         # rival verb marks the turn short of Funds anywhere, and nothing of the rivals' sets the mark, which would hold
         # back the turn's roll-over to points while the firm saved up for a press.
@@ -541,7 +540,7 @@ class VerbTest(unittest.TestCase):
         # the year's use is tallied and reaches the row and the page
         self.assertIn("te_pa_tally_move = { K = out_rival }", code(block(CORE, "te_pa_tally_year")))
         self.assertIn("FROM = te_pa_out_rival_y TO = te_pa_r_out_rival", code(block(CORE, "te_pa_row_sync")))
-        self.assertIn("te_pa_r_out_rival", read(GUI))
+        self.assertIn("te_pa_r_out_rival", pa_gui(ROOT))
 
     def test_every_attack_needs_boldness_no_retrenching_owned_funds_a_year_and_no_request(self):
         may = flat(block(TR, "te_pa_rv_may_press"))
@@ -581,7 +580,7 @@ class VerbTest(unittest.TestCase):
                       "te_pa_rv_competitor = yes }", target)
         self.assertLess(target.index("te_pa_rv_pressable = { H = press }"), target.index("OR = {"))
         # the line's reason: the law or the petition where the attacker is willing for it, a competitor otherwise
-        do = flat(block(FX, "te_pa_do_press_war"))
+        do = flat(block("common/scripted_effects/te_pa_trust_effects.txt", "te_pa_act"))
         self.assertIn("set_variable = { name = te_pa_rv_kind value = 1 } if = { limit = { te_pa_rv_war_willing = yes "
                       "scope:te_pa_rv_target = { te_pa_rv_other_side_law = yes } } set_variable = { name = te_pa_rv_kind "
                       "value = 3 } } else_if = { limit = { te_pa_rv_war_willing = yes scope:te_pa_rv_target = { "
@@ -598,7 +597,7 @@ class VerbTest(unittest.TestCase):
         self.assertIn("te_pa_holds_harsh_town = yes", flat(tr["te_pa_rv_stir_target"]))
         self.assertIn("te_pa_v_bold >= te_pa_rv_town_bold", flat(tr["te_pa_can_stir_town_but_money"]))
         self.assertIn("name = te_pa_press_disc_month value = te_history_month_index",
-                      flat(block(POLITICS, "te_pa_press_discredit")))
+                      flat(block(POLITICS, "te_pa_press_discredit_apply")))
 
     def test_no_attack_is_paid_for_where_it_would_not_bite(self):
         self.assertEqual(flat(block(TR, "te_pa_rv_pressable")),
@@ -641,19 +640,19 @@ class VerbTest(unittest.TestCase):
             with self.subTest(file=rel):
                 self.assertNotIn("is_ai", code(read(rel)))
         ai = code(block(FV_FX, "te_pa_fv_ai_quarter"))
-        self.assertNotIn("te_pa_fv_req_leave", ai)
-        self.assertNotIn("is_ai", flat(block(FV_FX, "te_pa_fv_req_leave")))
+        self.assertNotIn("te_pa_fv_leave_until", ai)  # the AI never asks a firm to leave its rivals be
+        self.assertNotIn("is_ai", flat(block(SGUIS, "te_pa_fv_leave_sgui")))
 
 
 class SecrecyTest(unittest.TestCase):
     def test_the_lines_and_spends_of_each_attack(self):
-        fx = code(read(FX))
+        fx = code(read(FX)) + code(read(TRUST))      # the verbs' bodies are written into te_pa_act
         calls = re.findall(r"te_pa_rv_attack = \{ H = (\w+) VERB = (\d+) KNOWN = (\d) SECRET = (\w+) NAMED = (\w+) \}", fx)
         # pa7: a cartel is always known, so every undercut is open (230); the secret 231 is retired.
         self.assertEqual(sorted(calls), sorted([("cartel", "230", "1", "no", "yes"),
                                                 ("press", "232", "1", "no", "yes"), ("lab", "233", "1", "no", "yes"),
                                                 ("town", "234", "0", "yes", "yes")]))
-        undercut = flat(block(FX, "te_pa_do_undercut"))
+        undercut = flat(block("common/scripted_effects/te_pa_trust_effects.txt", "te_pa_act"))
         self.assertIn("te_pa_rv_attack = { H = cartel VERB = 230", undercut)
         self.assertNotIn("te_pa_cartel_known", undercut)
         attack = flat(block(FX, "te_pa_rv_attack"))
@@ -698,14 +697,14 @@ class SecrecyTest(unittest.TestCase):
         self.assertIn("NOT = { te_pa_st_hidden = { H = $H$ } }", flat(block(FX, "te_pa_rv_watch_try")))
 
     def test_a_secret_stirring_is_rolled_for_and_its_exposure_costs(self):
-        self.assertIn("te_pa_rv_expose_roll = yes", code(block(TRUST, "te_pa_expose_rolls")))
-        roll = flat(block(FX, "te_pa_rv_expose_roll"))
+        self.assertIn("chance = te_pa_rv_expose_value", code(block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_turn")))
+        roll = flat(block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_turn"))
         self.assertIn("limit = { te_pa_rv_stirs_secretly = yes } random = { chance = te_pa_rv_expose_value", roll)
         self.assertEqual(flat(block(VA, "te_pa_rv_expose_value")), "value = te_pa_expose_chance_value round = yes min = 0")
         stirs = flat(block(TR, "te_pa_rv_stirs_secretly"))
         self.assertIn("var:te_pa_rv_town_known ?= 0", stirs)
         self.assertIn("var:te_pa_rv_town_by ?= scope:te_pa_rv_stirrer_t", stirs)
-        expose = flat(block(FX, "te_pa_rv_expose_stir"))
+        expose = flat(block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_turn"))
         for need in ("te_pa_ledger_reveal = { WHICH = rv }", "set_variable = { name = te_pa_rv_town_known value = 1 }",
                      "te_pa_conn_set = { TO = te_pa_conn_after_rv_sympathy WHY = ev }",
                      "te_pa_ledger_add = { VERB = 235 KNOWN = 1 }", "te_pa_exposure_costs = yes",
@@ -736,7 +735,7 @@ class LeaveThemBeTest(unittest.TestCase):
         sgui = flat(block(SGUIS, "te_pa_fv_leave_sgui"))
         self.assertIn("ai_is_valid = { always = no }", sgui)
         self.assertIn("is_valid = { te_pa_fv_can_leave_row = yes }", sgui)
-        self.assertIn("te_pa_fv_req_leave = yes", sgui)
+        self.assertIn("save_scope_as = te_pa_home", sgui)
         row = flat(block(FV_TR, "te_pa_fv_can_leave_row"))
         for need in ("te_pa_sa_row_ours = yes", "te_pa_fv_owned_ok = yes", "text = te_pa_fv_leave_already_tt",
                      "te_pa_fv_affords = { PRICE = te_pa_fv_price_leave }"):
@@ -755,14 +754,15 @@ class LeaveThemBeTest(unittest.TestCase):
         users.add(4)  # Press War's own goal (te_pa_rv_war_willing)
         self.assertEqual({int(g) for g in re.findall(r"var:te_pa_goal \?= (\d)", verbs)}, users)
         self.assertIn("AND = { te_pa_v_press > 0 te_pa_rv_war_willing = yes }", verbs)
-        req = flat(block(FV_FX, "te_pa_fv_req_leave"))
+        req = flat(block(SGUIS, "te_pa_fv_leave_sgui"))
         self.assertLess(req.index("te_pa_fv_pay = { REQ = leave }"), req.index("name = te_pa_fv_leave_until"))
         self.assertIn("te_pa_fv_req_line = { VERB = 240 }", req)
-        self.assertIn("te_pa_ledger_firm = { VERB = 241 }", flat(block(FV_FX, "te_pa_fv_leave_turn")))
-        self.assertIn("te_pa_fv_leave_turn = yes", flat(block(FX, "te_pa_rv_turn")))
+        turn = flat(block(CORE, "te_pa_turn"))
+        self.assertIn("te_pa_ledger_firm = { VERB = 241 }", turn)
+        self.assertIn("has_variable = te_pa_fv_leave_until", turn)
         self.assertIn("te_pa_month_shift = { VAR = te_pa_fv_leave_until }", flat(block(FV_FX, "te_pa_favor_resume")))
         self.assertIn("te_pa_drop = { VAR = te_pa_fv_leave_until }", flat(block(FV_FX, "te_pa_favor_clear")))
-        gui = read(GUI)
+        gui = pa_gui(ROOT)
         self.assertIn("GetScriptedGui('te_pa_fv_leave_sgui')", gui)
         self.assertIn("te_pa_fv_row_leave_left", gui)
 
@@ -824,7 +824,7 @@ class GuardShapeTest(unittest.TestCase):
             for path in sorted((ROOT / folder).rglob("te_pa_*.txt")):
                 negated |= set(re.findall(r"\b(te_pa_\w+) = no\b", fast_code(path.read_text(encoding="utf-8-sig"))))
         checked = 0
-        for rel in (FV_TR, TR):
+        for rel in (FV_TR, TR, "common/scripted_triggers/te_pa_relief_triggers.txt"):
             for name, body in blocks(code(read(rel))):
                 if name not in negated:
                     continue
@@ -840,9 +840,9 @@ class GuardShapeTest(unittest.TestCase):
 
 class RuleTest(unittest.TestCase):
     def test_the_resume_moves_every_month_the_rivals_keep(self):
-        self.assertIn("te_pa_rv_resume = yes", code(block(CORE, "te_pa_resume")))
+        self.assertIn("te_pa_month_shift = { VAR = te_pa_rv_again }", code(block(CORE, "te_pa_resume")))
         shifted = set(re.findall(r"te_pa_month_shift = \{ VAR = (\w+) \}",
-                                 code(block(FX, "te_pa_rv_resume")) + code(block(FV_FX, "te_pa_favor_resume"))))
+                                 code(block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_resume")) + code(block(FV_FX, "te_pa_favor_resume"))))
         # Every variable the rivals' effects store a month in (te_history_month_index, or a value made from it, as a
         # "not before" month is), found in the code rather than named: the rivals' file, the press's discredit and
         # Leave Them Be's request.
@@ -852,7 +852,7 @@ class RuleTest(unittest.TestCase):
             return value == "te_history_month_index" or "te_history_month_index" in script.get(value, "")
 
         stored = set()
-        bodies = code(read(FX)) + block(POLITICS, "te_pa_press_discredit") + block(FV_FX, "te_pa_fv_req_leave")
+        bodies = code(read(FX)) + block(POLITICS, "te_pa_press_discredit_apply") + block(SGUIS, "te_pa_fv_leave_sgui")
         for name, value in re.findall(r"set_variable = \{ name = (\w+) value = (\w+) \}", bodies):
             if month_based(value):
                 stored.add(name)
@@ -867,7 +867,7 @@ class RuleTest(unittest.TestCase):
 
 class SurfaceTest(unittest.TestCase):
     def test_the_card_line_the_hover_and_the_watch(self):
-        gui = read(GUI)
+        gui = pa_gui(ROOT)
         self.assertIn('block "card_pressure" {}', gui)
         for h in HOLDINGS:
             with self.subTest(holding=h):
@@ -885,11 +885,13 @@ class SurfaceTest(unittest.TestCase):
         self.assertIn("AND = { has_variable = te_pa_r_out_rival var:te_pa_r_out_rival > 0 }",
                       flat(block(WINDOW_VALUES, "te_pa_page_funds_read")))
         self.assertIn("te_pa_r_watch_rv", flat(block(WINDOW_VALUES, "te_pa_page_watch_n")))
-        self.assertIn("te_pa_rv_watch_write = yes", code(block(CORE, "te_pa_watch_write")))
+        self.assertIn("set_variable = { name = te_pa_watch_rv value = 0 }", code(block(CORE, "te_pa_watch_write")))
         self.assertIn('text = "te_pa_watch_rv"', gui)
 
     def test_the_ledger_codes(self):
-        fx = code(read(FX)) + code(read(FV_FX))
+        # the verbs' bodies are written into te_pa_act, the turn's and the resume's rivals steps into the chassis's
+        fx = (code(read(FX)) + code(read(FV_FX)) + code(read(TRUST)) + code(read(CORE))
+              + code(block(SGUIS, "te_pa_fv_leave_sgui")))
         # the rivals' reserved 230-244 (pa4's Favor requests hold 245-254 in the same Favor file)
         # pa7: 231, the secret undercut, is retired (a cartel is always known) and its line with it
         live = set(range(230, 242)) - {231}

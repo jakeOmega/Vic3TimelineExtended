@@ -71,7 +71,30 @@ te_inh_yearly_update = {
 	}
 	te_inh_tidy_amendments = yes
 	te_inh_count_duty_years = yes
-	te_inh_count_endowment_years = yes
+	# Country scope. Years the Birthright Endowment has been in force, for The
+	# First Cohort (inheritance_events.16), which comes once a tenure: the flag
+	# it sets goes when the Endowment does, so a later Endowment pays a new
+	# first cohort.
+	if = {
+		limit = { te_inh_has_birthright_endowment = yes }
+		if = {
+			limit = { has_variable = te_inh_endowment_years }
+			change_variable = { name = te_inh_endowment_years add = 1 }
+		}
+		else = {
+			set_variable = { name = te_inh_endowment_years value = 1 }
+		}
+	}
+	else = {
+		if = {
+			limit = { has_variable = te_inh_endowment_years }
+			remove_variable = te_inh_endowment_years
+		}
+		if = {
+			limit = { has_variable = te_inh_first_cohort_paid }
+			remove_variable = te_inh_first_cohort_paid
+		}
+	}
 }
 
 # Country scope; ROOT the country (inheritance_events.1 at game start).
@@ -88,7 +111,10 @@ te_inh_game_start = {
 			te_demog_walks = yes
 		}
 		te_demog_wc_fortunes_measure = yes
-		te_demog_wc_seed_state = yes
+		# THIS = a state at game start, after its walk (te_inh_game_start): the score
+		# starts at its own target, so nothing drifts in 1836.
+		set_variable = { name = te_dg_wc value = te_demog_wc_target }
+		set_variable = { name = te_dg_wc_target value = var:te_dg_wc }
 	}
 	te_demog_wc_national = yes
 }
@@ -180,26 +206,6 @@ te_inh_tidy_amendments = {
 	}
 }
 
-# Country scope. Swap Estate Duties for the Birthright Endowment on the law
-# in force (the Endowment petition, amendment_petition_events.19). The
-# Endowment goes on first, so its `possible` (which does not ask about the
-# duty) is read with the duty still there; whether add_amendment sees a
-# removal made earlier in the same block is not known (spec §9), and this
-# order makes it not matter. SPONSOR is the sponsoring interest group.
-te_inh_swap_duties_for_endowment = {
-	active_law:lawgroup_inheritance ?= {
-		add_amendment = {
-			type = amendment_birthright_endowment
-			sponsor = $SPONSOR$
-			cooldown = 60
-		}
-		random_scope_amendment = {
-			limit = { amendment_type:amendment_estate_duties ?= this.type }
-			remove_amendment = yes
-		}
-	}
-}
-
 # Country scope. Years the estate duty has been in force, for the Great
 # Estates for Sale (inheritance_events.5).
 te_inh_count_duty_years = {
@@ -216,33 +222,6 @@ te_inh_count_duty_years = {
 	else_if = {
 		limit = { has_variable = te_inh_duty_years }
 		remove_variable = te_inh_duty_years
-	}
-}
-
-# Country scope. Years the Birthright Endowment has been in force, for The
-# First Cohort (inheritance_events.16), which comes once a tenure: the flag
-# it sets goes when the Endowment does, so a later Endowment pays a new
-# first cohort.
-te_inh_count_endowment_years = {
-	if = {
-		limit = { te_inh_has_birthright_endowment = yes }
-		if = {
-			limit = { has_variable = te_inh_endowment_years }
-			change_variable = { name = te_inh_endowment_years add = 1 }
-		}
-		else = {
-			set_variable = { name = te_inh_endowment_years value = 1 }
-		}
-	}
-	else = {
-		if = {
-			limit = { has_variable = te_inh_endowment_years }
-			remove_variable = te_inh_endowment_years
-		}
-		if = {
-			limit = { has_variable = te_inh_first_cohort_paid }
-			remove_variable = te_inh_first_cohort_paid
-		}
 	}
 }
 
@@ -406,7 +385,27 @@ inh_repair_after_civil_war = {
 		}
 		te_demog_wc_civil_war_inherit = yes
 	}
-	te_demog_wc_civil_war_won = yes
+	# THIS = ROOT = the winner of a civil war, from inh_repair_after_civil_war (in
+	# te_civil_war_on_won, between te_civil_war_resolve_sides and
+	# te_civil_war_clear). A left revolution that wins levels the great fortunes:
+	# -20 to every state. It reads te_cw_rebels_won, not te_cw_origin:
+	# te_civil_war_clear removes te_cw_origin, the order of two files'
+	# on_civil_war_won entries is undefined, and a loyalist winner can carry the
+	# rebels' te_cw_origin after the merge. The caller's national figure follows.
+	if = {
+		limit = {
+			has_variable = te_cw_rebels_won
+			var:te_cw_rebels_won = 1
+			OR = {
+				has_law = law_type:law_council_republic
+				any_interest_group = {
+					is_in_government = yes
+					is_interest_group_type = ig_trade_unions
+				}
+			}
+		}
+		te_demog_wc_jump = { AMOUNT = -20 }
+	}
 	te_demog_wc_national = yes
 	if = {
 		limit = {

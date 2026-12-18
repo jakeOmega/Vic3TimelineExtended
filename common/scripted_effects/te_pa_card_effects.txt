@@ -56,7 +56,34 @@
 # a trading post, a foreign firm's concession.
 te_pa_cards_refresh = {
 	save_scope_as = te_pa_k_c
-	te_pa_cards_clear = yes
+	# Country scope (scope:te_pa_k_c this country). The lines its last refresh made, and any in a state it holds now that a
+	# former owner's made, go, and their states leave the index.
+	# The organization page's rows: the kind-9 lines, destroyed with the rest below.
+	if = {
+		limit = { has_variable_list = te_pa_lc_rows }
+		clear_variable_list = te_pa_lc_rows
+	}
+	if = {
+		limit = { has_global_variable_list = te_pa_card_states }
+		every_in_global_list = {
+			variable = te_pa_card_states
+			limit = {
+				OR = {
+					var:te_pa_st_cards_by ?= scope:te_pa_k_c
+					owner ?= scope:te_pa_k_c
+				}
+			}
+			add_to_temporary_list = te_pa_k_clear_states
+		}
+		every_in_list = {
+			list = te_pa_k_clear_states
+			te_pa_k_state_clear = yes
+		}
+		every_in_list = {
+			list = te_pa_k_gone
+			destroy_container = yes
+		}
+	}
 	every_company = {
 		limit = { has_variable = te_pa_init }
 		te_pa_k_firm_lines = yes
@@ -99,7 +126,22 @@ te_pa_cards_refresh = {
 	}
 	# Holding requests step 5: its organizations' locals in its own states, a line each (kind 9), which are also the
 	# organization page's rows (te_pa_k_lc_lines, below).
-	te_pa_k_lc_lines = yes
+	# Country scope, te_pa_cards_refresh (scope:te_pa_k_c this country): a line on the state card for each local its
+	# organizations hold in its own states (kind 9, "Local of <organization>"), and the same line on the country's
+	# te_pa_lc_rows, the organization page's rows (a datamodel item's tooltip sees only the item, gotcha #24, so each row
+	# carries what its hovers read). Both go with the next refresh (te_pa_cards_clear). Each organization's row takes the
+	# Locals card's head here, from the rows it lists (te_pa_k_lc_mv), and the country's mark that a local opened or ended
+	# since the last refresh goes (te_pa_lc_cards_due, read at te_pa_monthly).
+	te_pa_drop = { VAR = te_pa_lc_cards_due }
+	every_political_movement = {
+		limit = {
+			te_pa_gen_lc_keyed = yes
+			has_variable = te_pa_init
+		}
+		te_pa_gen_lc_do = { DO = te_pa_k_lc_mv }
+	}
+	# Criminal Networks step 2: its network's rackets in the states it works, a line each (kind 10, te_pa_k_crim_lines).
+	te_pa_k_crim_lines = yes
 	# § 7 fact 4's self-check: the first state given lines, read a month on.
 	if = {
 		limit = {
@@ -110,7 +152,29 @@ te_pa_cards_refresh = {
 		random_in_global_list = {
 			variable = te_pa_card_states
 			limit = { var:te_pa_st_cards_by ?= scope:te_pa_k_c }
-			te_pa_debug_card_arm = yes
+			# state_card_list (the second pass's W3; spec § 7 fact 4), armed in state scope at the end of a country's
+			# te_pa_cards_refresh (scope:te_pa_k_c), on a state that refresh gave lines: the state, the country, the month its lines
+			# were made (te_pa_st_cards_q) and how many live lines its list holds now.
+			if = {
+				limit = {
+					NOT = { has_global_variable = te_pa_sc_card_done }
+					NOT = { has_global_variable = te_pa_sc_card_armed }
+					has_variable = te_pa_st_cards_q
+				}
+				set_global_variable = { name = te_pa_sc_card_armed value = 1 }
+				set_global_variable = { name = te_pa_sc_card_state value = this }
+				set_global_variable = { name = te_pa_sc_card_country value = scope:te_pa_k_c }
+				set_global_variable = { name = te_pa_sc_card_month value = var:te_pa_st_cards_q }
+				set_global_variable = { name = te_pa_sc_card_n value = 0 }
+				every_in_list = {
+					variable = te_pa_st_cards
+					limit = {
+						has_tag = te_pa_card
+						has_variable = te_pa_k_kind
+					}
+					change_global_variable = { name = te_pa_sc_card_n add = 1 }
+				}
+			}
 		}
 	}
 }
@@ -134,59 +198,6 @@ te_pa_cards_refresh_click = {
 			te_pa_debug_card_disarm = yes
 		}
 		te_pa_cards_refresh = yes
-	}
-}
-
-# Country scope (scope:te_pa_k_c this country). The lines its last refresh made, and any in a state it holds now that a
-# former owner's made, go, and their states leave the index.
-te_pa_cards_clear = {
-	# The organization page's rows: the kind-9 lines, destroyed with the rest below.
-	if = {
-		limit = { has_variable_list = te_pa_lc_rows }
-		clear_variable_list = te_pa_lc_rows
-	}
-	if = {
-		limit = { has_global_variable_list = te_pa_card_states }
-		every_in_global_list = {
-			variable = te_pa_card_states
-			limit = {
-				OR = {
-					var:te_pa_st_cards_by ?= scope:te_pa_k_c
-					owner ?= scope:te_pa_k_c
-				}
-			}
-			add_to_temporary_list = te_pa_k_clear_states
-		}
-		every_in_list = {
-			list = te_pa_k_clear_states
-			te_pa_k_state_clear = yes
-		}
-		every_in_list = {
-			list = te_pa_k_gone
-			destroy_container = yes
-		}
-	}
-}
-
-# Country scope, te_pa_teardown (the rule switched off). Every state's lines go and the index with them, once for the
-# world: the first country's teardown takes them all, and the next finds no index. The holdings' own records stay on the
-# states and the firms, so the rule back on lists them again at each country's next quarter.
-te_pa_cards_teardown = {
-	if = {
-		limit = { has_global_variable_list = te_pa_card_states }
-		every_in_global_list = {
-			variable = te_pa_card_states
-			add_to_temporary_list = te_pa_k_clear_states
-		}
-		every_in_list = {
-			list = te_pa_k_clear_states
-			te_pa_k_state_clear = yes
-		}
-		every_in_list = {
-			list = te_pa_k_gone
-			destroy_container = yes
-		}
-		clear_global_variable_list = te_pa_card_states
 	}
 }
 
@@ -393,22 +404,6 @@ te_pa_k_cn_line = {
 	}
 }
 
-# Country scope, te_pa_cards_refresh (scope:te_pa_k_c this country): a line on the state card for each local its
-# organizations hold in its own states (kind 9, "Local of <organization>"), and the same line on the country's
-# te_pa_lc_rows, the organization page's rows (a datamodel item's tooltip sees only the item, gotcha #24, so each row
-# carries what its hovers read). Both go with the next refresh (te_pa_cards_clear). Each organization's row takes the
-# Locals card's head here, from the rows it lists (te_pa_k_lc_mv), and the country's mark that a local opened or ended
-# since the last refresh goes (te_pa_lc_cards_due, read at te_pa_monthly).
-te_pa_k_lc_lines = {
-	te_pa_drop = { VAR = te_pa_lc_cards_due }
-	every_political_movement = {
-		limit = {
-			te_pa_gen_lc_keyed = yes
-			has_variable = te_pa_init
-		}
-		te_pa_gen_lc_do = { DO = te_pa_k_lc_mv }
-	}
-}
 # Political movement scope, a local's key MV: its locals' lines. Each carries the local's own figures as the quarter's
 # walk saved them on its state (strength, ceiling, price of a point, upkeep: te_pa_lc_save), the span its price and
 # upkeep are multiplied by (te_pa_lc_span_value, for the price's hover), the organization (te_pa_k_mv, for the page's
@@ -418,7 +413,18 @@ te_pa_k_lc_mv = {
 	save_scope_as = te_pa_l_actor
 	save_scope_value_as = { name = te_pa_k_lc_span value = te_pa_lc_span_value }
 	# The Locals card's head on its row, counted from the lines made here (te_pa_lc_head_zero, te_pa_lc_head_add).
-	te_pa_lc_head_zero = yes
+	# Political movement scope, te_pa_k_lc_mv at the card refresh, before its rows are listed: the Locals card's head on
+	# its row set to none (the interface review's F). The head's count, strongest and its state are taken where the rows
+	# are made, from the rows (te_pa_lc_head_add), so the head and the rows come from the same moment, even when both lag
+	# (a local ended at the state pulse keeps its row and its count until the country's next refresh, at most the next
+	# monthly pulse: te_pa_lc_cards_due). The row's other copies are its sync's (te_pa_lc_row_copy).
+	clear_saved_scope = te_pa_lc_rc_row
+	var:te_pa_row ?= {
+		save_scope_as = te_pa_lc_rc_row
+		set_variable = { name = te_pa_r_lc_n value = 0 }
+		te_pa_drop = { VAR = te_pa_r_lc_top }
+		te_pa_drop = { VAR = te_pa_r_lc_top_st }
+	}
 	scope:te_pa_k_c = {
 		if = {
 			limit = { has_variable_list = te_pa_lc_states }
@@ -451,13 +457,72 @@ te_pa_k_lc_mv = {
 					set_variable = { name = te_pa_k_lc_rad value = { value = var:te_pa_k_v1 multiply = -1 } }
 					scope:te_pa_k_c = { add_to_variable_list = { name = te_pa_lc_rows target = scope:te_pa_k_new } }
 					# the head counts the row it lists
-					te_pa_lc_head_add = { MV = $MV$ }
+					# Any scope, te_pa_k_lc_mv where a row joins te_pa_lc_rows (scope:te_pa_lc_rc_st its state, scope:te_pa_lc_rc_row the
+					# organization's row, if it has one): the head counts it, and keeps the strongest.
+					scope:te_pa_lc_rc_row ?= {
+						change_variable = { name = te_pa_r_lc_n add = 1 }
+						if = {
+							limit = {
+								OR = {
+									NOT = { has_variable = te_pa_r_lc_top }
+									var:te_pa_r_lc_top < scope:te_pa_lc_rc_st.var:te_pa_st_lc_$MV$_str
+								}
+							}
+							set_variable = { name = te_pa_r_lc_top value = scope:te_pa_lc_rc_st.var:te_pa_st_lc_$MV$_str }
+							set_variable = { name = te_pa_r_lc_top_st value = scope:te_pa_lc_rc_st }
+						}
+					}
 				}
 			}
 		}
 	}
 }
 
+
+# Country scope (scope:te_pa_k_c), Criminal Networks step 2: its network's rackets, a line in each state it works
+# (kind 10), Unlocated until exposed (step 3), never a secret holding (the Bought Officials stay off the card). Its
+# strength is the network's Rackets times the state's share (te_crim_st_rk_m); its name's pieces are the ledger's
+# (te_pa_l_ca_type 3, te_pa_l_ca_key its seat, te_pa_l_crim_kind its kind), so te_pa_ca_name names the network.
+te_pa_k_crim_lines = {
+	var:te_crim_net_actor ?= {
+		save_scope_as = te_pa_k_crim
+		if = {
+			limit = { has_variable_list = te_crim_states }
+			every_in_list = {
+				variable = te_crim_states
+				limit = {
+					owner ?= scope:te_pa_k_c
+					has_variable = te_crim_in
+				}
+				clear_saved_scope = te_pa_k_line_firm
+				clear_saved_scope = te_pa_k_hq
+				scope:te_pa_k_c = { save_scope_as = te_pa_k_line_home }
+				# its three modifiers' figures here, as the state pulse applies them (te_crim_line_*), staged on the
+				# state for the line to copy
+				set_variable = { name = te_crim_k_tax value = te_crim_line_tax }
+				set_variable = { name = te_crim_k_turmoil value = te_crim_line_turmoil }
+				set_variable = { name = te_crim_k_tariff value = te_crim_line_tariff }
+				te_pa_k_add = { KIND = 10 STR = te_crim_st_rk_pts V1 = 0 V2 = 0 TROUBLE = 0 HEAD = 1 }
+				scope:te_pa_k_new ?= {
+					set_variable = { name = te_pa_l_ca_type value = 3 }
+					te_pa_copy_from = { FIRM = te_pa_k_crim FROM = te_pa_seat TO = te_pa_l_ca_key }
+					te_pa_copy_from = { FIRM = te_pa_k_crim FROM = te_crim_kind TO = te_pa_l_crim_kind }
+					te_pa_copy_from = { FIRM = te_pa_k_st FROM = te_crim_k_tax TO = te_pa_k_crim_tax }
+					te_pa_copy_from = { FIRM = te_pa_k_st FROM = te_crim_k_turmoil TO = te_pa_k_crim_turmoil }
+					te_pa_copy_from = { FIRM = te_pa_k_st FROM = te_crim_k_tariff TO = te_pa_k_crim_tariff }
+					# step 3a: Located while a Task Force runs (te_pa_k_name's kind-10 branch)
+					if = {
+						limit = { scope:te_pa_k_crim = { te_crim_located = yes } }
+						set_variable = { name = te_pa_l_crim_loc value = 1 }
+					}
+				}
+				te_pa_drop = { VAR = te_crim_k_tax }
+				te_pa_drop = { VAR = te_crim_k_turmoil }
+				te_pa_drop = { VAR = te_crim_k_tariff }
+			}
+		}
+	}
+}
 
 # State scope (scope:te_pa_k_c the country making its cards; scope:te_pa_k_line_firm and scope:te_pa_k_line_home the
 # line's firm and home, each when it has one). A line of KIND on this state's list: its strength, its two figures and

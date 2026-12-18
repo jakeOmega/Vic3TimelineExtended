@@ -3681,7 +3681,22 @@ un_events.31 = {
 			change_relations = { country = scope:un_conference_convener value = -30 }
 		}
 		hidden_effect = {
-			un_conference_wreck = yes
+			# The leading power opposes the refounding: the conference collapses and no
+			# new one may be convened for ten years. The convener is told.
+			# Scope: the opposing country
+			set_global_variable = { name = un_conference_wrecked_by value = ROOT }
+			global_var:un_founding_conference ?= {
+				trigger_event = { id = un_events.32 }
+			}
+			set_global_variable = { name = un_refounding_cooldown days = 3650 }
+			set_global_variable = {
+				name = un_refounding_open_year
+				value = {
+					value = te_history_current_year
+					add = 10
+				}
+			}
+			un_conference_clear = yes
 		}
 	}
 }

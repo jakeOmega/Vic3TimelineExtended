@@ -26,7 +26,7 @@ Run: .venv/bin/python -m pytest test_private_actors_site.py -q
 import re
 import unittest
 
-from test_private_actors_basis import (EFFECTS, TRIGGERS, VALUES, ROOT, block, callers, chain, depth_at, get,
+from test_private_actors_basis import (EFFECTS, TRIGGERS, VALUES, ROOT, block, chain, depth_at, get,
                                        holds, items, mask, parse, parse_text, te_pa, text, walk)
 
 import gen_private_actors as gen
@@ -131,10 +131,10 @@ class SiteOrderTest(unittest.TestCase):
         effects = te_pa("common/scripted_effects")
         self.assertEqual({top for top, (_op, body) in effects.items()
                           if any(v == "te_pa_cn_site_order" for _k, _o, v in walk(body))},
-                         {"te_pa_cn_site_try"})
+                         {"te_pa_cn_site_weigh"})
         self.assertEqual({top for top, (_op, body) in effects.items()
                           if any(v == "te_pa_cn_ask_order" for _k, _o, v in walk(body))},
-                         {"te_pa_cn_ask_try"})
+                         {"te_pa_cn_site_weigh"})
 
     def test_the_tier_reads_hq_then_levels_then_goal(self):
         _op, body = self.values["te_pa_cn_site_tier"]
@@ -241,17 +241,20 @@ class AskTest(unittest.TestCase):
         branches = chain(weigh)
         self.assertEqual(len(branches), 2)
         (try_limit, tried), (ask_limit, asked) = branches
-        self.assertEqual([k for k, _o, _v in items(tried) if k != "limit"], ["te_pa_cn_site_try"])
-        self.assertEqual([k for k, _o, _v in items(asked) if k != "limit"], ["te_pa_cn_ask_try"])
+        # the first ranks the site as a site, the second as an ask, into its own best
+        self.assertIn(("set_variable", "te_pa_cn_site_order"),
+                      [(k, get(v, "value")) for k, _o, v in items(tried) if k == "set_variable"])
+        self.assertIn(("set_variable", "te_pa_cn_ask_order"),
+                      [(k, get(v, "value")) for k, _o, v in items(asked) if k == "set_variable"])
         self.assertEqual(ask_limit, {"var:te_pa_cn_basis_now": ("?=", "0"), "te_pa_cn_ask_ok": ("=", "yes")})
         # a site with any basis is never asked for, closed host or not
         for code in range(1, 7):
             self.assertFalse(holds({"var:te_pa_cn_basis_now": ("?=", "0")}, {"te_pa_cn_basis_now": code}))
-        self.assertEqual(callers(te_pa("common/scripted_effects"), "te_pa_cn_ask_try"), {"te_pa_cn_site_weigh"})
         body = block(self.text, "te_pa_cn_site_weigh")
-        self.assertLess(body.index("te_pa_cn_ask_try = yes"), body.index("remove_variable = te_pa_cn_basis_now"))
+        self.assertLess(body.index("set_variable = { name = te_pa_cn_try value = te_pa_cn_ask_order }"),
+                        body.index("remove_variable = te_pa_cn_basis_now"))
         # ranked as a site is, into its own best
-        ask = block(self.text, "te_pa_cn_ask_try")
+        ask = block(self.text, "te_pa_cn_site_weigh")
         for needed in ("set_variable = { name = te_pa_cn_try value = te_pa_cn_ask_order }",
                        "var:te_pa_cn_try > scope:te_pa_cn_firm.var:te_pa_cn_ask_best",
                        "save_scope_as = te_pa_cn_ask_pick",
@@ -323,16 +326,16 @@ class AskTest(unittest.TestCase):
         self.assertIn("value = te_pa_cn_site_order", order)
         self.assertIn("multiply = te_pa_cn_ask_reach", order)
         self.assertIn("set_variable = { name = te_pa_cn_try value = te_pa_cn_ask_order }",
-                      block(self.text, "te_pa_cn_ask_try"))
+                      block(self.text, "te_pa_cn_site_weigh"))
         self.assertIn("set_variable = { name = te_pa_cn_try value = te_pa_cn_site_order }",
-                      block(self.text, "te_pa_cn_site_try"))
+                      block(self.text, "te_pa_cn_site_weigh"))
         # the dearest tier-1 site within reach (100 / the dearest factor, at least 12.5) outranks the cheapest tier-3
         # site of a major power a great power's bloc shelters (reach 0.1: 0.5 x 0.2)
         step = number(parse(VALUES), "te_pa_cn_tier_step")
         self.assertGreater(1 * step + 12.5, (3 * step + 400) * 0.5 * 0.2)
 
     def test_the_ask_goes_with_its_firm(self):
-        clear = block(self.text, "te_pa_abroad_clear")
+        clear = block(text("common/scripted_effects/te_pa_core_effects.txt"), "te_pa_clear_firm")
         self.assertIn("te_pa_drop = { VAR = te_pa_cn_ask }", clear)
         self.assertIn("te_pa_drop = { VAR = te_pa_cn_ask_host }", clear)
         header = self.text[:self.text.index("te_pa_do_open_concession = {")]
@@ -385,7 +388,7 @@ class NoBasisTest(unittest.TestCase):
         self.assertIn("limit = { var:te_pa_c$N$_st ?= 0 }", source)
         # Review Focus 1: a host that breaks free reads no basis at the next quarter, before the step and Trouble
         slot = block(text(EFFECTS), "te_pa_cn_slot_quarter")
-        self.assertLess(slot.index("te_pa_cn_basis_read = { N = $N$ }"), slot.index("te_pa_cn_strength_step"))
+        self.assertLess(slot.index("te_pa_cn_basis_write = yes"), slot.index("te_pa_cn_strength_step"))
         self.assertLess(slot.index("te_pa_cn_strength_step"), slot.index("te_pa_cn_trouble_value"))
         # what the notice tells a player home is what the step does
         notes = (LOC / "te_notifications_l_english.yml").read_text(encoding="utf-8-sig")
@@ -447,9 +450,11 @@ class FirstVersionTest(unittest.TestCase):
                     self.assertIn(f"has_variable = {name}", masked[i:m.start()])
         self.assertGreater(seen, 5)
         # the basis is written each quarter before the step reads it, under no limit of its own
-        read = block(text(EFFECTS), "te_pa_cn_basis_read")
+        read = block(text(EFFECTS), "te_pa_cn_slot_quarter")
         at = read.index("set_variable = { name = te_pa_cn_w_basis value = var:te_pa_cn_basis_now }")
-        self.assertEqual(depth_at(read, at), 1)
+        # (in the slot's else branch, a held slot's quarter, and under no limit of its own there)
+        self.assertEqual(depth_at(read, at), 2)
+        self.assertGreater(read.rfind("\n\telse = {", 0, at), read.rfind("\n\tif = {", 0, at))
         self.assertIn("var:te_pa_cn_w_basis ?= 0", block(text(STRENGTH), "te_pa_cn_strength_step"))
 
     def test_the_search_looks_for_what_the_goal_needs(self):

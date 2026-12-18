@@ -37,7 +37,6 @@ WONDERS = ROOT / "common/buildings/08_zz_te_wonders.txt"
 PLACED_BY_SCRIPT = {
     "building_solar_collector": "generic_wonder_construction_base, when its construction site completes",
     "building_orbital_battlestation": "generic_wonder_construction_base, when its construction site completes",
-    "building_antimatter_facility": "generic_wonder_construction_base, when its construction site completes",
     "building_consciousness_network": "generic_wonder_construction_base, when its construction site completes",
     "building_space_program": "te_decision_found_space_program (its ai_chance carries the AI's conditions)",
 }
@@ -228,7 +227,9 @@ class GovernmentBuildingTests(unittest.TestCase):
                 self.assertEqual(field(field(block, "potential"), "has_building"), name)
                 self.assertEqual(field(block, "has_max_level"), "yes")
                 grants = re.findall(r"state_" + name + r"_max_level_add\s*=\s*(\S+)", methods)
-                self.assertEqual(grants, ["1"], "its only max level is the one its own method grants per level")
+                # one grant per level, from whichever of its base methods runs (the Antimatter Facility has two)
+                self.assertTrue(grants)
+                self.assertEqual(set(grants), {"1"}, "its only max level is the one its own method grants per level")
                 short = name.removeprefix("building_")
                 # raised by script alone, through the shared effect: called by the megaproject's own code in
                 # extra_on_actions.txt, or by a <wonder>_construction effect that does more than that one call (the

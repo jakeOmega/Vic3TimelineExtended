@@ -2005,3 +2005,25 @@ banking_overdraft_lifted_refund = {
 		localization_key = banking_overdraft_lifted_refund_none
 	}
 }
+
+# Over the Points Free tooltip's total, whose hover lists what each grant adds
+# and each tool holds: it is the engine's modifier sum, which takes in a switch a
+# day or two later, so on a paused game it trails the figure above it
+# (banking_points_free, extra_script_values.txt). Empty while the two agree.
+banking_dash_budget_total_note = {
+	type = country
+	random_valid = no
+
+	text = {
+		trigger = {
+			OR = {
+				banking_points_free < modifier:country_banking_intervention_max_add
+				banking_points_free > modifier:country_banking_intervention_max_add
+			}
+		}
+		localization_key = banking_dash_budget_total_behind
+	}
+	text = {
+		localization_key = banking_dash_empty
+	}
+}

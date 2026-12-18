@@ -8,6 +8,7 @@ te_gdpg_gen_all_goods = {
 	te_gdpg_good = { GOOD = advanced_materials }
 	te_gdpg_good = { GOOD = aeroplanes }
 	te_gdpg_good = { GOOD = ammunition }
+	te_gdpg_good = { GOOD = antimatter }
 	te_gdpg_good = { GOOD = artillery }
 	te_gdpg_good = { GOOD = automobiles }
 	te_gdpg_good = { GOOD = clippers }
@@ -72,4 +73,5 @@ te_gdpg_gen_all_goods = {
 	te_gdpg_good = { GOOD = transportation }
 	te_gdpg_good = { GOOD = wine }
 	te_gdpg_good = { GOOD = wood }
+	te_gdpg_good = { GOOD = works_investment }
 }

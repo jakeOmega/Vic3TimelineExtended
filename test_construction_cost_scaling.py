@@ -722,8 +722,8 @@ class TheSmallEconomyRule(unittest.TestCase):
             rules = f.read()
         # Each strength's name and description give its price with almost no GDP, and the description the GDP at
         # which the full price returns, from the constant the script reads.
-        words = {0.5: ("Half", "half the price"), 0.2: ("A Fifth", "a fifth of the price"),
-                 0.1: ("A Tenth", "a tenth of the price")}
+        words = {0.5: ("Half", "half the price"), 0.2: ("A Fifth", "20% of the price"),
+                 0.1: ("A Tenth", "10% of the price")}
         for strength, setting in (("mild", "mild"), ("standard", "standard"), ("strong", "enabled")):
             with self.subTest(strength=strength):
                 name_word, desc_words = words[constants["construction_cost_small_economy_%s_factor" % strength]]

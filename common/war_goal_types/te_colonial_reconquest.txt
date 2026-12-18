@@ -75,7 +75,23 @@ te_colonial_reconquest = {
 	on_enforced = {
 		# scopes here: root = holder, creator_country, target_country
 		root = {
-			decol_iw_record_enforced = yes
+			# Our goal was enforced against scope:target_country (te_colonial_reconquest's
+			# on_enforced): mark the record won, and settle the next day (.78), so the win
+			# shows at once rather than at the next monthly settle. Scope: us (the holder).
+			if = {
+				limit = { var:decol_iw_rebels_1 ?= scope:target_country }
+				set_variable = decol_iw_won_1
+			}
+			else_if = {
+				limit = { var:decol_iw_rebels_2 ?= scope:target_country }
+				set_variable = decol_iw_won_2
+			}
+			else_if = {
+				limit = { var:decol_iw_rebels_3 ?= scope:target_country }
+				set_variable = decol_iw_won_3
+			}
+			debug_log = "TE_DECOL_IW: reconquest enforced holder=[THIS.GetCountry.GetNameNoFormatting] target=[SCOPE.sCountry('target_country').GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
+			trigger_event = { id = decolonization_events.78 days = 1 }
 		}
 	}
 

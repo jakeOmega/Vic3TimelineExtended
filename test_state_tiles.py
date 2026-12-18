@@ -5,9 +5,11 @@
   as the value takes te_state_tile_word_row (52 + 4 + 114, wrapping), a culture's name as the label
   te_state_tile_culture_row (115 + 4 + 51); a line across the column is a te_state_tile_line. No instance sets
   widths of its own, so every tile's labels start at one x and its values end at one x.
-- Two columns (te_state_tiles), each a vertical flow fixed at 260, mounted once, after vanilla's grid and decrees;
-  the full-width cards (Grand Monument, construction site, trophies, then tourism) after them. Each tile is
-  mounted once, in the column the design gives it, the always-shown tile first.
+- Two columns (te_state_tiles), each a vertical flow fixed at 260, mounted once, after vanilla's grid and decrees,
+  and the Overview ends there: the full-width cards (Private Actors, Grand Monument and construction site,
+  trophies, tourism) are on the Local Affairs tab (owner's brief, 2026-12-13). Each tile is mounted once, in the
+  column the design gives it: the left opens with the two always-shown tiles, the right holds four conditional
+  ones, so neither column leaves a hole under it in the common state.
 - A width budget read off the game's own OpenSans at 14 (fontsize_medium): every English label fits its cell and
   every value its cell, each with 5% to spare. The glyph widths below were measured from the game's font files and
   matched the panel's screenshot (2026-11-24, 1.5 px a unit) to 2 units, so 5% is room, not guesswork.
@@ -71,10 +73,12 @@ FIGURE = {"0": "1234", "1": "123.4", "2": "12.34", "%0": "1000%", "K": "999.9K",
 CAPPED = {"te_dg_wc": "100", "te_demog_wc_target": "100", "te_homeland_project_progress_pct": "100.0",
           "un_state_mission_progress": "100"}
 
-# The design (PR body, gui/state-tiles): each column opens with its always-shown tile, then the conditional ones.
-LEFT = ["TE_STATE_ARABLE_TT", "TE_STATE_WEALTH_TT", "TE_STATE_SEABED_TT", "TE_STATE_SEABED_BASIN_TT",
-        "TE_STATE_SOLAR_TT", "TE_STATE_ANTIMATTER_TT", "TE_STATE_UN_MISSION_TT"]
-RIGHT = ["TE_STATE_CLIMATE_TT", "TE_STATE_CROWDING_TT", "TE_STATE_GRID_TT", "TE_STATE_HOMELAND_TT"]
+# The design (owner's brief, 2026-12-13): the left column opens with the two always-shown tiles, then Dynastic Wealth
+# and the later eras' tiles; the right holds the four that show in many states.
+LEFT = ["TE_STATE_CLIMATE_TT", "TE_STATE_ARABLE_TT", "TE_STATE_WEALTH_TT", "TE_STATE_SEABED_TT",
+        "TE_STATE_SEABED_BASIN_TT", "TE_STATE_SOLAR_TT", "TE_STATE_UN_MISSION_TT"]
+RIGHT = ["TE_STATE_RB_TT", "TE_STATE_GRID_TT", "TE_STATE_CROWDING_TT", "TE_STATE_HOMELAND_TT"]
+ALWAYS = {"TE_STATE_CLIMATE_TT", "TE_STATE_ARABLE_TT"}
 
 ROW_TYPES = {  # type: (label, value), each cell's width
     "te_state_tile_row": (92, 74),
@@ -82,7 +86,8 @@ ROW_TYPES = {  # type: (label, value), each cell's width
     "te_state_tile_culture_row": (115, 51),
     "te_state_vanilla_tile_row": (84, 72),
 }
-TILE_BODIES = ("te_state_climate_tile", "te_state_wealth_tile", "te_state_homeland_tracks", "te_state_homeland_project")
+TILE_BODIES = ("te_state_climate_tile", "te_state_wealth_tile", "te_state_homeland_tracks", "te_state_homeland_project",
+               "te_state_rb_tile")
 
 
 def strip_comments(text):
@@ -294,14 +299,25 @@ class LayoutTest(unittest.TestCase):
             self.assertIn("ignoreinvisible = yes", flat)
             self.assertIn("minimumsize = { 260 -1 }", flat)
 
-    def test_each_tile_in_its_column_in_order_the_always_shown_one_first(self):
+    def test_each_tile_in_its_column_in_order_the_always_shown_ones_first(self):
         for col, expected in zip(self.columns(), (LEFT, RIGHT)):
             tiles = instances(col, "te_state_tile")
             names = [re.search(r'tooltip = "(\w+)"', own(t)).group(1) for t in tiles]
             self.assertEqual(names, expected)
-            self.assertNotIn("visible", own(tiles[0]))
-            for tile in tiles[1:]:
-                self.assertIn("visible = ", own(tile))
+            for name, tile in zip(names, tiles):
+                with self.subTest(tile=name):
+                    if name in ALWAYS:
+                        self.assertNotIn("visible", own(tile))
+                    else:
+                        self.assertIn("visible = ", own(tile))
+        self.assertEqual(LEFT[:len(ALWAYS)], ["TE_STATE_CLIMATE_TT", "TE_STATE_ARABLE_TT"])
+
+    def test_the_overview_ends_with_the_tiles(self):
+        overview = gui_type(STATES_TEXT, "state_panel_overview_content")
+        self.assertTrue(overview.rstrip().rstrip("}").rstrip().endswith("te_state_tiles = {}"))
+        for name in ("te_state_tourism_card", "te_state_gm_card", "te_state_gm_site_card",
+                     "te_state_gm_trophy_card", "te_state_pa_card"):
+            self.assertNotIn(f"{name} = {{}}", STATES_TEXT, name)
 
     def test_every_tile_is_mounted_once(self):
         for key in LEFT + RIGHT:
@@ -310,20 +326,18 @@ class LayoutTest(unittest.TestCase):
                 self.assertNotIn(key, STATES_TEXT)
         self.assertEqual(WIDGETS_TEXT.count("te_state_tile = {"), len(LEFT) + len(RIGHT))
         self.assertNotIn("te_state_tile = {", STATES_TEXT)
-        for name in ("te_state_tiles", "te_state_tourism_card", "te_state_gm_card", "te_state_gm_site_card",
-                     "te_state_gm_trophy_card"):
-            self.assertEqual(STATES_TEXT.count(f"{name} = {{}}"), 1, name)
+        self.assertEqual(STATES_TEXT.count("te_state_tiles = {}"), 1)
+        local_affairs = gui_type(WIDGETS_TEXT, "te_state_local_affairs_content")
+        for name in ("te_state_tourism_card", "te_state_gm_card", "te_state_gm_site_card",
+                     "te_state_gm_trophy_card", "te_state_pa_card"):
+            self.assertEqual(local_affairs.count(f"{name} = {{}}"), 1, name)
 
     def test_the_mods_part_follows_vanillas_whole_overview(self):
         overview = gui_type(STATES_TEXT, "state_panel_overview_content")
         grid = overview.index("wrap_count = 2")
         decrees = overview.index('name = "tutorial_highlight_state_decrees"')
-        order = [overview.index(f"{name} = {{}}") for name in (
-            "te_state_tiles", "te_state_gm_card", "te_state_gm_site_card", "te_state_gm_trophy_card",
-            "te_state_tourism_card")]
         self.assertLess(grid, decrees)
-        self.assertLess(decrees, order[0])
-        self.assertEqual(order, sorted(order))
+        self.assertLess(decrees, overview.index("te_state_tiles = {}"))
         # Vanilla's grid holds no mod tile but GDP per Capita, at its head.
         opener = overview.rindex("flowcontainer = {", 0, grid)
         grid_block = block_at(overview, overview.index("{", opener))

@@ -63,6 +63,8 @@ class Runner:
         for n in nodes:
             if n.key == "has_variable":
                 ok = n.value in c.vars
+            elif n.key == "has_variable_list":
+                ok = n.value in getattr(c, "lists", {})        # a service holds no agent networks
             elif n.key == "NOT":
                 ok = not self.holds(n.children, c)
             elif n.op in Evaluator.OPS and n.children is None:
@@ -242,10 +244,10 @@ class HoldTests(unittest.TestCase):
         runner = Runner(self.ev)
         runner.at(c, 5)
         self.assertEqual(self.ev.value("covert_funding_charged_level", c), 5)
-        runner.call("covert_funding_clear_hold", c)
+        runner.call("covert_stop_for_rule", c)
         self.assertEqual(self.ev.value("covert_funding_charged_level", c), 0)
         stop = _top_level_block(code(EFFECTS) + "\n", "covert_stop_for_rule = {")
-        self.assertIn("covert_funding_clear_hold = yes", stop)
+        self.assertIn("remove_variable = iw_funding_raised_1", stop)
 
 
 class AiBranchTests(unittest.TestCase):
