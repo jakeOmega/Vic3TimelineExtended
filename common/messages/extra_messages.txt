@@ -2269,6 +2269,23 @@ irr_play_against_subject_notice = {
 	color = neutral
 }
 
+# Irredentism: a subject that refused its own overlord's demand for a state
+# (irredentism.2.a) hears the overlord's answer (irredentism.17): the state
+# taken, or the refusal left to stand.
+irr_overlord_compelled_cession_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/diplomatic_play.dds"
+	notification_type = feed
+	color = bad
+}
+
+irr_overlord_let_refusal_stand_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/diplomatic_play.dds"
+	notification_type = feed
+	color = good
+}
+
 nationalization_notice = {
 	type = country
 	texture = "gfx/interface/icons/notification_icons/interest_group_bad.dds"
