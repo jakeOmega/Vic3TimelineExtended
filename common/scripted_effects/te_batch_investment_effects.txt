@@ -5,7 +5,8 @@
 # after each: 1,000 decisions and 22 s of every weekly tick for the USA of 2050. Script cannot shorten a decision, but
 # it can make each one count for more. The engine fires on_start_expanding_building as it queues a level; when the
 # level is one the investors of a very large economy have just picked at home, te_bi_hook queues more levels of the
-# same building beside it, a hundred levels a pick at most and until a tenth of the building's size is queued. The
+# same building beside it, a hundred levels a pick at most until a tenth of the building's size is queued and a
+# hundredth of it a pick (ten levels at most) after that. The
 # engine finds its queue nearer full and makes fewer decisions: the investment AI picks a hundred levels at a time,
 # not one.
 #
@@ -35,7 +36,8 @@
 #   4 wrong  a watched country takes every foreign investor's level in its states for its own investors' and batches
 #            it; the play-test list has the row that reads it.
 # In every case script queues nothing past te_bi_ceiling by its own reading, a level that comes back through the hook
-# while a batch runs is never batched (te_bi_placing), and no building gets more queued than a tenth of its size.
+# while a batch runs is never batched (te_bi_placing), and past a tenth of its size queued a building gets ten levels a
+# pick at the most (a local good's building, held to a fiftieth, gets none).
 #
 # Who placed a level is read from the queue: script has no "who queued this". A watched country keeps the length of
 # its private queue as of the last hook call in one of its states (var:te_bi_seen); a call that finds it longer is a
@@ -127,7 +129,8 @@ te_bi_note_pick = {
 # Building scope: size the batch (te_bi_batch_extra), clip it to the room under the ceiling, and queue it if the
 # building can take that many more levels (a mine near its deposit's end, a farm out of arable land). A pick that gets
 # no batch is counted by why: no room (the queue is at the ceiling: the reserve's single levels), small (a new or small
-# building, or one with a tenth of its size queued already), capped.
+# building, a larger one under two hundred levels with its tenth queued already, or a local good's with its fiftieth),
+# capped.
 te_bi_try_batch = {
 	set_local_variable = { name = te_bi_n value = te_bi_batch_extra }
 	set_local_variable = { name = te_bi_level value = level }
