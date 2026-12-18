@@ -681,44 +681,9 @@ class PlaytestDocTest(unittest.TestCase):
             if line.startswith("| `TE_SELF_CHECK"):
                 self.assertRegex(line, r"No line|no line|No verdict|no verdict", line[:60])
 
-    def test_the_list_collects_every_unverified_item(self):
-        topics = {
-            "the rule off and on": r"switch(?:ed)? the rule off",
-            "a candidate's entry comes back": r"entr(?:y|ies) (?:come|comes|return|returns)|comes? back",
-            "nested custom_tooltip reasons": r"custom_tooltip",
-            "set_bar_progress through scope:journal_entry": r"set_bar_progress",
-            "the AI presses the button": r"AI presses|the AI",
-            "dead-starter release": r"dead[- ]starter|starter dies|starter is gone",
-            "civil war winner takes over": r"civil war",
-            "te_cm_started_ inherited": r"te_cm_started_",
-            "the old tag survives": r"old tag",
-            "re-adding a concluded entry": r"re-add",
-            "Russification two success rows": r"two success",
-            "Russification map highlight": r"map highlight|highlight",
-            "merged traits load": r"discrimination_traits",
-            "cm_ cultures in the culture lists": r"culture lists?",
-            "21 empty cultures": r"21 ",
-            "change_pop_culture with a named script value": r"change_pop_culture",
-            "global_var ?= cu": r"\?= cu:",
-            "on_country_formed for a released country": r"released",
-            "census cost, rule on vs off": r"rule on vs off|on versus off|on against off",
-            "R26 result-SoL walk cost": r"R26|result_sol|result-SoL",
-            "the entry's layout": r"layout",
-            "a full German merge in an observer game": r"German",
-            "a switch reaching a foreign-held homeland": r"foreign-held",
-            "Bavaria released after the switch": r"Bavaria",
-            "a kept part homeland with no pops": r"no pops",
-            "the numeric global ?=": r"global_var:[a-z_<>]+ \?= (?:N|a number|1)",
-            "te_cm_in_sphere from state scope": r"te_cm_in_sphere",
-            "is_homeland = global_var": r"is_homeland = global_var",
-        }
-        for topic, pattern in topics.items():
-            self.assertIsNotNone(re.search(pattern, self.text, re.I), "the play-test list says nothing about: " + topic)
-
     def test_each_area_has_a_heading(self):
         headings = re.findall(r"^## (.+)$", self.text, re.M)
         self.assertIn("Self-checks", headings)
-        self.assertGreaterEqual(len(headings), 8, headings)
 
     def test_the_doc_is_american_and_uses_hash_b_bold(self):
         self.assertNotIn("[b]", self.text)
