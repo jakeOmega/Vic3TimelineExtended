@@ -1583,6 +1583,38 @@
   "en": "Aerosol Injection",
   "de": "Aerosolinjektion"
  },
+ "GW_CAPTURE_STANDARD_1_DESC": {
+  "en": "Every eligible coal- or oil-burning source must capture #v 25%#! of its emissions, with #v Partial Carbon Capture#! or better. A building on a lower capture method switches up, and its owner pays the capture's running costs. Replaces any other Capture Standard.$te_pa_gen_ps_sys_capture_standard$",
+  "de": "Jede infrage kommende kohle- oder ölverbrennende Quelle muss #v 25%#! ihrer Emissionen abscheiden, mit #v Partieller CO2-Abscheidung#! oder besser. Ein Gebäude mit einer niedrigeren Abscheidungsmethode wechselt nach oben, und sein Eigentümer trägt die laufenden Kosten der Abscheidung. Ersetzt jeden anderen Abscheidungsstandard.$te_pa_gen_ps_sys_capture_standard$"
+ },
+ "GW_CAPTURE_STANDARD_1_ROW": {
+  "en": "Capture Standard I",
+  "de": "Abscheidungsstandard I"
+ },
+ "GW_CAPTURE_STANDARD_2_DESC": {
+  "en": "Every eligible coal- or oil-burning source must capture #v 50%#! of its emissions, with #v Carbon Capture and Storage#! or better. A building on a lower capture method switches up, and its owner pays the capture's running costs. Replaces any other Capture Standard.$te_pa_gen_ps_sys_capture_standard$",
+  "de": "Jede infrage kommende kohle- oder ölverbrennende Quelle muss #v 50%#! ihrer Emissionen abscheiden, mit #v CO2-Abscheidung und -Speicherung#! oder besser. Ein Gebäude mit einer niedrigeren Abscheidungsmethode wechselt nach oben, und sein Eigentümer trägt die laufenden Kosten der Abscheidung. Ersetzt jeden anderen Abscheidungsstandard.$te_pa_gen_ps_sys_capture_standard$"
+ },
+ "GW_CAPTURE_STANDARD_2_ROW": {
+  "en": "Capture Standard II",
+  "de": "Abscheidungsstandard II"
+ },
+ "GW_CAPTURE_STANDARD_3_DESC": {
+  "en": "Every eligible coal- or oil-burning source must capture #v 75%#! of its emissions, with #v Advanced Carbon Capture#!. A building on a lower capture method switches up, and its owner pays the capture's running costs. Replaces any other Capture Standard.$te_pa_gen_ps_sys_capture_standard$",
+  "de": "Jede infrage kommende kohle- oder ölverbrennende Quelle muss #v 75%#! ihrer Emissionen abscheiden, mit #v Fortgeschrittener CO2-Abscheidung#!. Ein Gebäude mit einer niedrigeren Abscheidungsmethode wechselt nach oben, und sein Eigentümer trägt die laufenden Kosten der Abscheidung. Ersetzt jeden anderen Abscheidungsstandard.$te_pa_gen_ps_sys_capture_standard$"
+ },
+ "GW_CAPTURE_STANDARD_3_ROW": {
+  "en": "Capture Standard III",
+  "de": "Abscheidungsstandard III"
+ },
+ "GW_CAPTURE_STANDARD_DESC": {
+  "en": "Raise the Capture Standard by one tier.",
+  "de": "Hebt den Abscheidungsstandard um eine Stufe an."
+ },
+ "GW_CAPTURE_STANDARD_ROW": {
+  "en": "Capture Standard",
+  "de": "Abscheidungsstandard"
+ },
  "GW_CARBON_REMOVAL_DESC": {
   "en": "Subsidize $building_synthetics_plant_coal$ to pull carbon dioxide out of the air.\\n[GetStaticModifier('carbon_removal_modifier').GetDesc]$te_pa_gen_ps_sys_carbon_removal$",
   "de": "Subventioniert $building_synthetics_plant_coal$, um der Luft Kohlendioxid zu entziehen.\\n[GetStaticModifier('carbon_removal_modifier').GetDesc]$te_pa_gen_ps_sys_carbon_removal$"
@@ -1666,6 +1698,14 @@
  "GW_REMOVE_AEROSOL_INJECTION_DESC": {
   "en": "Ends the policy and its running cost of 1% of GDP a year:\\n[GetStaticModifier('aerosol_injection_modifier').GetDesc]\\nIf no other country keeps its aircraft flying, the warming the haze hides comes back. 63% of it returns within one year, and 95% within three.$te_pa_gen_ps_sys_aerosol_injection$",
   "de": "Beendet die Maßnahme und ihre laufenden Kosten von 1% des BIP pro Jahr:\\n[GetStaticModifier('aerosol_injection_modifier').GetDesc]\\nHält kein anderes Land seine Flugzeuge in der Luft, kehrt die vom Dunst verborgene Erwärmung zurück. 63% davon kehren innerhalb eines Jahres zurück, 95% innerhalb von drei Jahren.$te_pa_gen_ps_sys_aerosol_injection$"
+ },
+ "GW_REMOVE_CAPTURE_STANDARD": {
+  "en": "Lower the Capture Standard",
+  "de": "Den Abscheidungsstandard senken"
+ },
+ "GW_REMOVE_CAPTURE_STANDARD_DESC": {
+  "en": "Ends the Capture Standard. Owners may again run eligible sources with any capture level, or none.$te_pa_gen_ps_sys_capture_standard$",
+  "de": "Beendet den Abscheidungsstandard. Eigentümer dürfen infrage kommende Quellen wieder mit beliebiger Abscheidung oder ohne sie betreiben.$te_pa_gen_ps_sys_capture_standard$"
  },
  "GW_REMOVE_CARBON_REMOVAL": {
   "en": "End Atmospheric Carbon Removal Support",
@@ -5880,8 +5920,8 @@
   "de": "Currency Board, angebunden an #v [Country.MakeScope.Var('te_mon_anchor').GetCountry.GetAltName('AKK')]#! — Zinssatz #v [Country.MakeScope.ScriptValue('te_mon_anchor_rate_display')|2]%#! + #v [Country.MakeScope.ScriptValue('te_mon_anchor_spread_display')|2]#!"
  },
  "banking_dash_mon_anchor_state_none": {
-  "en": "none — its money is its own",
-  "de": "keiner — sein Geld gehört ihm selbst"
+  "en": "None — its money is its own",
+  "de": "Keiner — sein Geld gehört ihm selbst"
  },
  "banking_dash_mon_anchor_state_peg": {
   "en": "pegged to #v [Country.MakeScope.Var('te_mon_anchor').GetCountry.GetName]#! — rate #v [Country.MakeScope.ScriptValue('te_mon_anchor_rate_display')|2]%#! + #v [Country.MakeScope.ScriptValue('te_mon_anchor_spread_display')|2]#!",
@@ -5944,8 +5984,8 @@
   "de": "#G −[Country.MakeScope.ScriptValue('te_mon_arr_recipient_display')|2]#! erhalten"
  },
  "banking_dash_mon_backstops_received_none": {
-  "en": "none received",
-  "de": "keine erhalten"
+  "en": "None received",
+  "de": "Keine erhalten"
  },
  "banking_dash_mon_backstops_received_small": {
   "en": "under 0.01 received",
@@ -9020,8 +9060,8 @@
   "de": "Verbot"
  },
  "concept_te_pa_pv_blk": {
-  "en": "Block Grants",
-  "de": "Pauschalzuweisungen"
+  "en": "Development Grants",
+  "de": "Entwicklungszuschüsse"
  },
  "concept_te_pa_pv_burden": {
   "en": "Burden",
@@ -9092,16 +9132,16 @@
   "de": "Bundesunterstellung der Garde"
  },
  "concept_te_pa_pv_gold": {
-  "en": "Golden Share",
-  "de": "Goldene Aktie"
+  "en": "State Golden Share",
+  "de": "Staatliche Goldene Aktie"
  },
  "concept_te_pa_pv_hrc": {
   "en": "Home Rule Charter",
   "de": "Selbstverwaltungscharta"
  },
  "concept_te_pa_pv_icp": {
-  "en": "Interstate Commerce Preemption",
-  "de": "Handelsvorrang des Bundes"
+  "en": "Internal Market Preemption",
+  "de": "Binnenmarkt-Vorrang"
  },
  "concept_te_pa_pv_imposed": {
   "en": "Imposed",
@@ -9168,8 +9208,8 @@
   "de": "Ausgehandelt"
  },
  "concept_te_pa_pv_neu": {
-  "en": "Political Neutrality Covenant",
-  "de": "Politische Neutralitätsverpflichtung"
+  "en": "Political Neutrality Clause",
+  "de": "Politische Neutralitätsklausel"
  },
  "concept_te_pa_pv_oversight": {
   "en": "Special Oversight",
@@ -9248,8 +9288,8 @@
   "de": "Besitzdauer"
  },
  "concept_te_pa_pv_thr": {
-  "en": "Targeted Throttling",
-  "de": "Gezielte Drosselung"
+  "en": "Media Blackout",
+  "de": "Medienblackout"
  },
  "concept_te_pa_pv_trc": {
   "en": "Informal Truce",
@@ -18095,6 +18135,10 @@
   "en": "Global warming has reached #v 1.0 °C#!",
   "de": "Die globale Erwärmung hat #v 1,0 °C#! erreicht"
  },
+ "gw_cs_set_on_climate_page_tt": {
+  "en": "Set from the Mitigation Policies of the Global Warming journal entry",
+  "de": "Festgelegt über die Minderungsmaßnahmen im Journaleintrag Globale Erwärmung"
+ },
  "gw_emis_aerosol_label": {
   "en": "Aerosol Mask",
   "de": "Aerosolmaske"
@@ -18152,16 +18196,16 @@
   "de": "Die Welt hat sich um 0,1 °C erwärmt, oder bei Ihnen gilt [GetLawType('law_fossil_expansion_moratorium').GetName] oder [GetLawType('law_managed_fossil_phaseout').GetName]"
  },
  "gw_hist_chart_share_legend": {
-  "en": "#lore per cent of world annual emissions, one bar a year#!",
-  "de": "#lore Prozent der weltweiten Jahresemissionen, ein Balken pro Jahr#!"
+  "en": "#lore Per cent of world annual emissions, one bar a year.#!",
+  "de": "#lore Prozent der weltweiten Jahresemissionen, ein Balken pro Jahr.#!"
  },
  "gw_hist_chart_share_title": {
   "en": "Our Share of World Emissions",
   "de": "Unser Anteil an den weltweiten Emissionen"
  },
  "gw_hist_chart_temp_legend": {
-  "en": "#lore °C above pre-industrial, 0-4, one bar a year#!",
-  "de": "#lore °C über vorindustriellem Niveau, 0–4, ein Balken pro Jahr#!"
+  "en": "#lore °C above pre-industrial, 0-4, one bar a year.#!",
+  "de": "#lore °C über vorindustriellem Niveau, 0–4, ein Balken pro Jahr.#!"
  },
  "gw_hist_chart_temp_title": {
   "en": "Global Temperature",
@@ -18276,8 +18320,8 @@
   "de": "Emissionssenkung #v [Country.MakeScope.ScriptValue('gw_emissions_cut_pct_display')|0]%#!"
  },
  "gw_ov_pie_cut_tt": {
-  "en": "The reduction to this country's remaining industrial [concept_greenhouse_gas_emissions]: its own climate policies, Ministry of the Environment and other reductions together.\\n#b [SelectLocalization( Country.IsLocalPlayer, 'gw_ov_cut_policies_ours', 'gw_ov_cut_policies_theirs' )]#! #v [Country.MakeScope.ScriptValue('gw_policies_active_count_display')|0]#! of 11\\n\\n#lore A live reading. Source capture, atmospheric removal and household reductions contribute separately to annual emissions. Tariffs grant no automatic emissions cut.#!",
-  "de": "Die Senkung der verbleibenden industriellen [concept_greenhouse_gas_emissions] dieses Landes: seine eigenen Klimapolitiken, das Umweltministerium und andere Senkungen zusammen.\\n#b [SelectLocalization( Country.IsLocalPlayer, 'gw_ov_cut_policies_ours', 'gw_ov_cut_policies_theirs' )]#! #v [Country.MakeScope.ScriptValue('gw_policies_active_count_display')|0]#! von 11\\n\\n#lore Eine Live-Anzeige. Abscheidung an der Quelle, Entnahme aus der Atmosphäre und Senkungen bei den Haushalten tragen gesondert zu den jährlichen Emissionen bei. Zölle bewirken keine automatische Emissionssenkung.#!"
+  "en": "The reduction to this country's remaining industrial [concept_greenhouse_gas_emissions]: its own climate policies, Ministry of the Environment and other reductions together.\\n#b [SelectLocalization( Country.IsLocalPlayer, 'gw_ov_cut_policies_ours', 'gw_ov_cut_policies_theirs' )]#! #v [Country.MakeScope.ScriptValue('gw_policies_active_count_display')|0]#! of 12\\n\\n#lore A live reading. Source capture, atmospheric removal and household reductions contribute separately to annual emissions. Tariffs grant no automatic emissions cut.#!",
+  "de": "Die Senkung der verbleibenden industriellen [concept_greenhouse_gas_emissions] dieses Landes: seine eigenen Klimapolitiken, das Umweltministerium und andere Senkungen zusammen.\\n#b [SelectLocalization( Country.IsLocalPlayer, 'gw_ov_cut_policies_ours', 'gw_ov_cut_policies_theirs' )]#! #v [Country.MakeScope.ScriptValue('gw_policies_active_count_display')|0]#! von 12\\n\\n#lore Eine Live-Anzeige. Abscheidung an der Quelle, Entnahme aus der Atmosphäre und Senkungen bei den Haushalten tragen gesondert zu den jährlichen Emissionen bei. Zölle bewirken keine automatische Emissionssenkung.#!"
  },
  "gw_ov_share_ours": {
   "en": "Our Share",
@@ -18500,48 +18544,52 @@
   "de": "Das Land, das seine Emissionen senkt, hat [GetTechnology('clean_energy_technologies').GetName], [GetTechnology('pollution_control').GetName] und [GetTechnology('modern_urban_planning').GetName] erforscht, die die Maßnahmen brauchen, zu deren Übernahme es gezwungen würde"
  },
  "gw_world_n_aerosol_injection": {
-  "en": "#v [Country.MakeScope.ScriptValue('gw_world_n_aerosol_injection_display')|0]#! nations",
-  "de": "#v [Country.MakeScope.ScriptValue('gw_world_n_aerosol_injection_display')|0]#! Nationen"
+  "en": "Nations: #v [Country.MakeScope.ScriptValue('gw_world_n_aerosol_injection_display')|0]#!",
+  "de": "Nationen: #v [Country.MakeScope.ScriptValue('gw_world_n_aerosol_injection_display')|0]#!"
+ },
+ "gw_world_n_capture_standard": {
+  "en": "Nations: #v [Country.MakeScope.ScriptValue('gw_world_n_capture_standard_display')|0]#!",
+  "de": "Nationen: #v [Country.MakeScope.ScriptValue('gw_world_n_capture_standard_display')|0]#!"
  },
  "gw_world_n_carbon_removal": {
-  "en": "#v [Country.MakeScope.ScriptValue('gw_world_n_carbon_removal_display')|0]#! nations",
-  "de": "#v [Country.MakeScope.ScriptValue('gw_world_n_carbon_removal_display')|0]#! Nationen"
+  "en": "Nations: #v [Country.MakeScope.ScriptValue('gw_world_n_carbon_removal_display')|0]#!",
+  "de": "Nationen: #v [Country.MakeScope.ScriptValue('gw_world_n_carbon_removal_display')|0]#!"
  },
  "gw_world_n_carbon_tax": {
-  "en": "#v [Country.MakeScope.ScriptValue('gw_world_n_carbon_tax_display')|0]#! nations",
-  "de": "#v [Country.MakeScope.ScriptValue('gw_world_n_carbon_tax_display')|0]#! Nationen"
+  "en": "Nations: #v [Country.MakeScope.ScriptValue('gw_world_n_carbon_tax_display')|0]#!",
+  "de": "Nationen: #v [Country.MakeScope.ScriptValue('gw_world_n_carbon_tax_display')|0]#!"
  },
  "gw_world_n_climate_adaptation": {
-  "en": "#v [Country.MakeScope.ScriptValue('gw_world_n_climate_adaptation_display')|0]#! nations",
-  "de": "#v [Country.MakeScope.ScriptValue('gw_world_n_climate_adaptation_display')|0]#! Nationen"
+  "en": "Nations: #v [Country.MakeScope.ScriptValue('gw_world_n_climate_adaptation_display')|0]#!",
+  "de": "Nationen: #v [Country.MakeScope.ScriptValue('gw_world_n_climate_adaptation_display')|0]#!"
  },
  "gw_world_n_emission_standards": {
-  "en": "#v [Country.MakeScope.ScriptValue('gw_world_n_emission_standards_display')|0]#! nations",
-  "de": "#v [Country.MakeScope.ScriptValue('gw_world_n_emission_standards_display')|0]#! Nationen"
+  "en": "Nations: #v [Country.MakeScope.ScriptValue('gw_world_n_emission_standards_display')|0]#!",
+  "de": "Nationen: #v [Country.MakeScope.ScriptValue('gw_world_n_emission_standards_display')|0]#!"
  },
  "gw_world_n_fossil_fuel_divestment": {
-  "en": "#v [Country.MakeScope.ScriptValue('gw_world_n_fossil_fuel_divestment_display')|0]#! nations",
-  "de": "#v [Country.MakeScope.ScriptValue('gw_world_n_fossil_fuel_divestment_display')|0]#! Nationen"
+  "en": "Nations: #v [Country.MakeScope.ScriptValue('gw_world_n_fossil_fuel_divestment_display')|0]#!",
+  "de": "Nationen: #v [Country.MakeScope.ScriptValue('gw_world_n_fossil_fuel_divestment_display')|0]#!"
  },
  "gw_world_n_fossil_fuel_tariffs": {
-  "en": "#v [Country.MakeScope.ScriptValue('gw_world_n_fossil_fuel_tariffs_display')|0]#! market leaders",
-  "de": "#v [Country.MakeScope.ScriptValue('gw_world_n_fossil_fuel_tariffs_display')|0]#! Marktführer"
+  "en": "Market Leaders: #v [Country.MakeScope.ScriptValue('gw_world_n_fossil_fuel_tariffs_display')|0]#!",
+  "de": "Marktführer: #v [Country.MakeScope.ScriptValue('gw_world_n_fossil_fuel_tariffs_display')|0]#!"
  },
  "gw_world_n_green_building_codes": {
-  "en": "#v [Country.MakeScope.ScriptValue('gw_world_n_green_building_codes_display')|0]#! nations",
-  "de": "#v [Country.MakeScope.ScriptValue('gw_world_n_green_building_codes_display')|0]#! Nationen"
+  "en": "Nations: #v [Country.MakeScope.ScriptValue('gw_world_n_green_building_codes_display')|0]#!",
+  "de": "Nationen: #v [Country.MakeScope.ScriptValue('gw_world_n_green_building_codes_display')|0]#!"
  },
  "gw_world_n_public_transit": {
-  "en": "#v [Country.MakeScope.ScriptValue('gw_world_n_public_transit_display')|0]#! nations",
-  "de": "#v [Country.MakeScope.ScriptValue('gw_world_n_public_transit_display')|0]#! Nationen"
+  "en": "Nations: #v [Country.MakeScope.ScriptValue('gw_world_n_public_transit_display')|0]#!",
+  "de": "Nationen: #v [Country.MakeScope.ScriptValue('gw_world_n_public_transit_display')|0]#!"
  },
  "gw_world_n_reforestation": {
-  "en": "#v [Country.MakeScope.ScriptValue('gw_world_n_reforestation_display')|0]#! nations",
-  "de": "#v [Country.MakeScope.ScriptValue('gw_world_n_reforestation_display')|0]#! Nationen"
+  "en": "Nations: #v [Country.MakeScope.ScriptValue('gw_world_n_reforestation_display')|0]#!",
+  "de": "Nationen: #v [Country.MakeScope.ScriptValue('gw_world_n_reforestation_display')|0]#!"
  },
  "gw_world_n_renewable_investment": {
-  "en": "#v [Country.MakeScope.ScriptValue('gw_world_n_renewable_investment_display')|0]#! nations",
-  "de": "#v [Country.MakeScope.ScriptValue('gw_world_n_renewable_investment_display')|0]#! Nationen"
+  "en": "Nations: #v [Country.MakeScope.ScriptValue('gw_world_n_renewable_investment_display')|0]#!",
+  "de": "Nationen: #v [Country.MakeScope.ScriptValue('gw_world_n_renewable_investment_display')|0]#!"
  },
  "hate_crime_investigation_modifier": {
   "en": "Hate Crime Investigation",
@@ -20696,43 +20744,43 @@
   "de": "#tooltip_header Belastung der Besatzungen#!\\n$TOOLTIP_DELIMITER$\\nOffiziere lehnen es ab, Besatzungen in Hoher Alarmbereitschaft zu halten, sobald ihre Belastung 50 erreicht."
  },
  "nd_home_view_1": {
-  "en": "[Concept('concept_posture_militarist', 'militarist')]",
-  "de": "[Concept('concept_posture_militarist', 'militaristisch')]"
+  "en": "[Concept('concept_posture_militarist', 'Militarist')]",
+  "de": "[Concept('concept_posture_militarist', 'Militaristisch')]"
  },
  "nd_home_view_10": {
-  "en": "[Concept('concept_posture_business', 'business')]",
+  "en": "[Concept('concept_posture_business', 'Business')]",
   "de": "[Concept('concept_posture_business', 'Geschäftswelt')]"
  },
  "nd_home_view_2": {
-  "en": "[Concept('concept_posture_militarist', 'militarist')] (mild)",
-  "de": "[Concept('concept_posture_militarist', 'militaristisch')] (mild)"
+  "en": "[Concept('concept_posture_militarist', 'Militarist')] (mild)",
+  "de": "[Concept('concept_posture_militarist', 'Militaristisch')] (mild)"
  },
  "nd_home_view_3": {
-  "en": "[Concept('concept_posture_restraint', 'restraint')]",
-  "de": "[Concept('concept_posture_restraint', 'zurückhaltend')]"
+  "en": "[Concept('concept_posture_restraint', 'Restraint')]",
+  "de": "[Concept('concept_posture_restraint', 'Zurückhaltend')]"
  },
  "nd_home_view_4": {
-  "en": "[Concept('concept_posture_restraint', 'restraint')] (mild)",
-  "de": "[Concept('concept_posture_restraint', 'zurückhaltend')] (mild)"
+  "en": "[Concept('concept_posture_restraint', 'Restraint')] (mild)",
+  "de": "[Concept('concept_posture_restraint', 'Zurückhaltend')] (mild)"
  },
  "nd_home_view_5": {
-  "en": "[Concept('concept_posture_officers', 'officers')], hawkish",
+  "en": "[Concept('concept_posture_officers', 'Officers')], hawkish",
   "de": "[Concept('concept_posture_officers', 'Offiziere')], falkenhaft"
  },
  "nd_home_view_6": {
-  "en": "[Concept('concept_posture_officers', 'officers')], restrained",
+  "en": "[Concept('concept_posture_officers', 'Officers')], restrained",
   "de": "[Concept('concept_posture_officers', 'Offiziere')], zurückhaltend"
  },
  "nd_home_view_7": {
-  "en": "[Concept('concept_posture_officers', 'officers')]",
+  "en": "[Concept('concept_posture_officers', 'Officers')]",
   "de": "[Concept('concept_posture_officers', 'Offiziere')]"
  },
  "nd_home_view_8": {
-  "en": "[Concept('concept_posture_business', 'business')], hawkish",
+  "en": "[Concept('concept_posture_business', 'Business')], hawkish",
   "de": "[Concept('concept_posture_business', 'Geschäftswelt')], falkenhaft"
  },
  "nd_home_view_9": {
-  "en": "[Concept('concept_posture_business', 'business')], restrained",
+  "en": "[Concept('concept_posture_business', 'Business')], restrained",
   "de": "[Concept('concept_posture_business', 'Geschäftswelt')], zurückhaltend"
  },
  "nd_host_accident_silence": {
@@ -21272,12 +21320,12 @@
   "de": "\\n\\nDemontage: noch #v [Country.MakeScope.ScriptValue('nd_disp_dismantle_months_left')|0]#! Monate, in diesem Monat werden #v [Country.MakeScope.ScriptValue('nd_disp_dismantle_per_month')|0]#! Sprengköpfe demontiert."
  },
  "nd_taboo_hist_legend": {
-  "en": "#lore 0-100, the year's lowest month, one bar a year#!",
-  "de": "#lore 0–100, der niedrigste Monat des Jahres, ein Balken pro Jahr#!"
+  "en": "#lore 0-100, the year's lowest month, one bar a year.#!",
+  "de": "#lore 0–100, der niedrigste Monat des Jahres, ein Balken pro Jahr.#!"
  },
  "nd_taboo_hist_target_legend": {
-  "en": "#lore where the world's state was pulling it, 0-100#!",
-  "de": "#lore wohin der Zustand der Welt es zog, 0–100#!"
+  "en": "#lore Where the world's state was pulling it, 0-100.#!",
+  "de": "#lore Wohin der Zustand der Welt es zog, 0–100.#!"
  },
  "nd_taboo_hist_target_title": {
   "en": "Where the Taboo Was Heading",
@@ -25935,6 +25983,62 @@
   "en": "Commercial Space Industry",
   "de": "Kommerzielle Raumfahrtindustrie"
  },
+ "sr_confed_formed_mars_tt": {
+  "en": "While we supply any of the free colonies on Mars, our ties with each of the others rise #v 1#! a month.",
+  "de": "Solange wir eine der freien Kolonien auf dem Mars versorgen, steigen unsere Beziehungen zu jeder der anderen um #v 1#! pro Monat."
+ },
+ "sr_confed_formed_moon_tt": {
+  "en": "While we supply any of the Moon's free colonies, our ties with each of the others rise #v 1#! a month.",
+  "de": "Solange wir eine der freien Kolonien des Mondes versorgen, steigen unsere Beziehungen zu jeder der anderen um #v 1#! pro Monat."
+ },
+ "sr_confed_member_mars_1": {
+  "en": "\\nIt belongs to the Martian Confederation, a confederation of free colonies.",
+  "de": "\\nEs gehört zur Marskonföderation, einer Konföderation freier Kolonien."
+ },
+ "sr_confed_member_mars_2": {
+  "en": "\\nIt belongs to the Ares Compact, a confederation of free colonies.",
+  "de": "\\nEs gehört zum Ares-Pakt, einer Konföderation freier Kolonien."
+ },
+ "sr_confed_member_mars_3": {
+  "en": "\\nIt belongs to the Free Settlements of Mars, a confederation of free colonies.",
+  "de": "\\nEs gehört zu den Freien Siedlungen des Mars, einer Konföderation freier Kolonien."
+ },
+ "sr_confed_member_moon_1": {
+  "en": "\\nIt belongs to the Lunar Compact, a confederation of free colonies.",
+  "de": "\\nEs gehört zum Mondpakt, einer Konföderation freier Kolonien."
+ },
+ "sr_confed_member_moon_2": {
+  "en": "\\nIt belongs to the Selene Accord, a confederation of free colonies.",
+  "de": "\\nEs gehört zum Selene-Abkommen, einer Konföderation freier Kolonien."
+ },
+ "sr_confed_member_moon_3": {
+  "en": "\\nIt belongs to the Free Lunar Assembly, a confederation of free colonies.",
+  "de": "\\nEs gehört zur Freien Mondversammlung, einer Konföderation freier Kolonien."
+ },
+ "sr_confed_name_mars_1": {
+  "en": "Martian Confederation",
+  "de": "Marskonföderation"
+ },
+ "sr_confed_name_mars_2": {
+  "en": "Ares Compact",
+  "de": "Ares-Pakt"
+ },
+ "sr_confed_name_mars_3": {
+  "en": "Free Settlements of Mars",
+  "de": "Freie Siedlungen des Mars"
+ },
+ "sr_confed_name_moon_1": {
+  "en": "Lunar Compact",
+  "de": "Mondpakt"
+ },
+ "sr_confed_name_moon_2": {
+  "en": "Selene Accord",
+  "de": "Selene-Abkommen"
+ },
+ "sr_confed_name_moon_3": {
+  "en": "Free Lunar Assembly",
+  "de": "Freie Mondversammlung"
+ },
  "sr_destroyed_notice_tt": {
   "en": "The site lies ruined: no colony can be founded there for #v 25#! years.",
   "de": "Der Standort liegt in Trümmern: Dort kann #v 25#! Jahre lang keine Kolonie gegründet werden."
@@ -26639,6 +26743,10 @@
   "en": "The fleet is not refitting",
   "de": "Die Flotte wird nicht umgerüstet"
  },
+ "sr_fl_req_all_rapid_tt": {
+  "en": "The fleet is rapid response ships alone, with no colony ships aboard",
+  "de": "Die Flotte besteht nur aus Schnellen Eingreifschiffen, ohne Kolonieschiffe an Bord"
+ },
  "sr_fl_req_colony_marines_tt": {
   "en": "Marines of ours stand at this colony",
   "de": "Marineinfanterie von uns steht in dieser Kolonie"
@@ -26766,6 +26874,18 @@
  "sr_fl_short_tt": {
   "en": "The fleet has at least the minimum strength, and carries the propellant the leg needs this month",
   "de": "Die Flotte hat mindestens die Mindeststärke und führt den Treibstoff mit, den die Etappe in diesem Monat braucht"
+ },
+ "sr_fl_slow_off_tt": {
+  "en": "Leg Out is #v Ordinary#!: the fleet flies its drive's ordinary leg, like any other fleet on that drive. $sr_fl_slow_rule$ A click sets it to Fast.",
+  "de": "Der Hinflug ist #v Normal#!: Die Flotte fliegt die normale Etappe ihres Antriebs, wie jede andere Flotte mit diesem Antrieb. $sr_fl_slow_rule$ Ein Klick stellt ihn auf „Schnell“."
+ },
+ "sr_fl_slow_on_tt": {
+  "en": "Leg Out is #v Fast#!: the fleet flies its rapid leg whenever it carries the propellant for it. $sr_fl_slow_rule$ A click sets it to Ordinary.",
+  "de": "Der Hinflug ist #v Schnell#!: Die Flotte fliegt ihre schnelle Etappe, wann immer sie den dafür nötigen Treibstoff mitführt. $sr_fl_slow_rule$ Ein Klick stellt ihn auf „Normal“."
+ },
+ "sr_fl_slow_rule": {
+  "en": "A fleet of rapid response ships alone carries twice its drive's propellant. The fast leg spends much of it to arrive sooner. The ordinary leg is slower and cheaper, and keeps propellant for the way home. A fleet in flight keeps the leg it is on.",
+  "de": "Eine Flotte nur aus Schnellen Eingreifschiffen führt das Doppelte des Treibstoffs ihres Antriebs mit. Die schnelle Etappe verbraucht davon viel, um früher anzukommen. Die normale Etappe ist langsamer und günstiger und lässt Treibstoff für den Rückweg übrig. Eine Flotte im Flug behält die Etappe, auf der sie sich befindet."
  },
  "sr_fl_stance_1_held_tt": {
   "en": "#header Avoid#!, the fleet's stance\\n$sr_fl_stance_1_rule$\\n$sr_fl_stance_break_note$",
@@ -28296,8 +28416,8 @@
   "de": "$sr_window_name_vesta$: Fenster in #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_vesta')|0]#! Monaten"
  },
  "sr_window_list_fusion": {
-  "en": "#G Fusion drives:#! no launch windows. Fleets leave as soon as they are ready.",
-  "de": "#G Fusionsantriebe:#! keine Startfenster. Flotten brechen auf, sobald sie bereit sind."
+  "en": "#G Fusion torch or antimatter drive:#! no launch windows. Fleets leave as soon as they are ready.",
+  "de": "#G Fusionsfackel oder Antimaterieantrieb:#! keine Startfenster. Flotten brechen auf, sobald sie bereit sind."
  },
  "sr_window_list_pending": {
   "en": "The launch windows are worked out on the first of the month.",
@@ -28500,8 +28620,8 @@
   "de": "Strategische Reserve: Getreidefreigabe"
  },
  "st_res_hist_legend": {
-  "en": "#lore one bar per month: the share of capacity filled. Building Silos lowers the share of the same stock.#!",
-  "de": "#lore ein Balken pro Monat: der Anteil der gefüllten Kapazität. Der Bau von Silos senkt den Anteil desselben Bestands.#!"
+  "en": "#lore One bar per month: the share of capacity filled. Building Silos lowers the share of the same stock.#!",
+  "de": "#lore Ein Balken pro Monat: der Anteil der gefüllten Kapazität. Der Bau von Silos senkt den Anteil desselben Bestands.#!"
  },
  "st_res_hist_title": {
   "en": "Fill by Month",
@@ -31252,8 +31372,8 @@
   "de": "Für das Netzwerk gilt noch nicht: [concept_te_pa_pv_vic]"
  },
  "te_crim_pv_revoke_cost_tt": {
-  "en": "Its Grievance rises and its Favor falls by the revocation cost above, which grows with the years it has held the privilege and with its other privileges.",
-  "de": "Sein Missstand steigt und seine Gunst sinkt um die oben genannten Widerrufskosten, die mit den Jahren wachsen, die es das Privileg innehat, und mit seinen anderen Privilegien."
+  "en": "Its Grievance rises and its Favor falls by the revocation cost above, which grows with the years it has held the privilege and with its other privileges. Favor it can't pay becomes Grievance instead, #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_rv_short_griev')|2]#! for each point short.",
+  "de": "Sein Missstand steigt und seine Gunst sinkt um die oben genannten Widerrufskosten, die mit den Jahren wachsen, die es das Privileg innehat, und mit seinen anderen Privilegien. Gunst, die es nicht zahlen kann, wird stattdessen zu Missstand, #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_rv_short_griev')|2]#! je fehlendem Punkt."
  },
  "te_crim_pv_trc_grant_btn": {
   "en": "Grant [GetPlayer.GetCustom('te_pa_gen_pv_name_trc')]",
@@ -31563,6 +31683,18 @@
   "en": "Build a new seat of government away from our great city, as Washington, Canberra, Brasília, Abuja and Astana were built. The ministries, the courts and the parliament move to a planned city, and builders, clerks and settlers follow them to a region the old metropolis left behind. It costs #v [GetPlayer.MakeScope.ScriptValue('te_demog_pc_money_shown')|D]#! at once and #v 100#! [concept_authority] for the five years of building, and the new capital grows faster for 20 years. Another can't be founded for 50 years.",
   "de": "Einen neuen Regierungssitz fern unserer großen Stadt errichten, so wie Washington, Canberra, Brasília, Abuja und Astana errichtet wurden. Die Ministerien, die Gerichte und das Parlament ziehen in eine Planstadt, und Bauleute, Beamte und Siedler folgen ihnen in eine Region, die die alte Metropole zurückgelassen hat. Es kostet sofort #v [GetPlayer.MakeScope.ScriptValue('te_demog_pc_money_shown')|D]#! und #v 100#! [concept_authority] für die fünf Jahre des Baus, und die neue Hauptstadt wächst 20 Jahre lang schneller. Eine weitere kann 50 Jahre lang nicht gegründet werden."
  },
+ "te_decision_restore_dar_al_islam": {
+  "en": "Restore the Name Dar al-Islam",
+  "de": "Den Namen Dar al-Islam wiederherstellen"
+ },
+ "te_decision_restore_dar_al_islam_desc": {
+  "en": "Our state holds to Islam once more, and the faithful ask that our [concept_power_bloc] take back its old name.",
+  "de": "Unser Staat bekennt sich wieder zum Islam, und die Gläubigen verlangen, dass unser [concept_power_bloc] seinen alten Namen zurückerhält."
+ },
+ "te_decision_restore_dar_al_islam_tt": {
+  "en": "Our [concept_power_bloc] is renamed $dar_al_islam$.",
+  "de": "Unser [concept_power_bloc] wird in $dar_al_islam$ umbenannt."
+ },
  "te_decision_restructure_debt": {
   "en": "Restructure the Public Debt",
   "de": "Staatsverschuldung umschulden"
@@ -31578,6 +31710,22 @@
  "te_decision_resume_solar_colonization_desc": {
   "en": "Every site beyond the Moon has been claimed, and sites on the Moon are still free. Settling them is now a choice, and our space agency proposes that we make it: our colonization program would run for the Moon until it is full.",
   "de": "Jeder Standort jenseits des Mondes ist beansprucht, und die Standorte auf dem Mond sind noch frei. Sie zu besiedeln ist nun eine Entscheidung, und unsere Raumfahrtbehörde schlägt vor, sie zu treffen: Unser Kolonisierungsprogramm würde für den Mond laufen, bis er voll ist."
+ },
+ "te_decision_secularize_bloc_name": {
+  "en": "Secularize the Bloc's Name",
+  "de": "Den Namen des Blocks säkularisieren"
+ },
+ "te_decision_secularize_bloc_name_crescent_tt": {
+  "en": "Our [concept_power_bloc] is renamed the $crescent_commonwealth$.",
+  "de": "Unser [concept_power_bloc] wird in $crescent_commonwealth$ umbenannt."
+ },
+ "te_decision_secularize_bloc_name_desc": {
+  "en": "Our [concept_power_bloc] still bears a name taken from the faith, though our state no longer holds to it. A name that speaks of the nations we lead, not of their religion, would suit us better.",
+  "de": "Unser [concept_power_bloc] trägt noch einen Namen, der dem Glauben entlehnt ist, obwohl unser Staat sich nicht mehr zu ihm bekennt. Ein Name, der von den Nationen spricht, die wir führen, nicht von ihrer Religion, würde besser zu uns passen."
+ },
+ "te_decision_secularize_bloc_name_sublime_tt": {
+  "en": "Our [concept_power_bloc] is renamed the $sublime_union$.",
+  "de": "Unser [concept_power_bloc] wird in $sublime_union$ umbenannt."
  },
  "te_decision_space_mission_deep_space": {
   "en": "Begin $pm_deep_space_exploration$",
@@ -32426,6 +32574,26 @@
  "te_demog_how_work": {
   "en": "The workforce is counted in the game's units, the share of all people at work. It is the share of working age, times the share of them at work, plus those still at work past the working ages. Working age runs from 15, with children of 10 to 14 working at a share under the child labor laws, to the pension age. With no pension age, it runs to where old age begins, the age at which people have fifteen years of life left, so it rises as lives lengthen. Under the Full setting the census sets each state's workforce from these figures, in place of the laws' and technologies' own workforce lines. The game's own count moves toward it over the years that follow.",
   "de": "Die Arbeitskräfte werden in den Einheiten des Spiels gezählt, dem Anteil aller Menschen bei der Arbeit. Es ist der Anteil im Erwerbsalter, mal dem Anteil von ihnen bei der Arbeit, plus jene, die über das Erwerbsalter hinaus noch arbeiten. Das Erwerbsalter reicht ab 15, wobei Kinder von 10 bis 14 nach den Kinderarbeitsgesetzen mit einem Anteil arbeiten, bis zum Rentenalter. Ohne Rentenalter reicht es bis dorthin, wo das hohe Alter beginnt, dem Alter, in dem Menschen noch fünfzehn Lebensjahre haben, sodass es steigt, wenn die Leben länger werden. In der Einstellung „Voll“ legt die Volkszählung die Arbeitskräfte jedes Staates anhand dieser Zahlen fest, anstelle der eigenen Arbeitskräftezeilen der Gesetze und Technologien. Die eigene Zählung des Spiels nähert sich ihr über die folgenden Jahre."
+ },
+ "te_demog_ineq_hh": {
+  "en": "#b Old Money.#! Incomes are far apart, and the great fortunes pass down whole. Heirs live on rents and dividends while most people live on wages, and the gap carries over from one generation to the next.",
+  "de": "#b Altes Geld.#! Die Einkommen liegen weit auseinander, und die großen Vermögen werden ungeteilt weitergegeben. Erben leben von Renten und Dividenden, während die meisten Menschen von Löhnen leben, und die Kluft setzt sich von einer Generation zur nächsten fort."
+ },
+ "te_demog_ineq_hl": {
+  "en": "#b New Money.#! Incomes are far apart, but fortunes do not last. Wealth is made and lost within a lifetime and split among heirs, so today's rich are seldom the children of yesterday's.",
+  "de": "#b Neues Geld.#! Die Einkommen liegen weit auseinander, aber die Vermögen halten nicht. Reichtum wird innerhalb eines Lebens gemacht und verloren und unter den Erben aufgeteilt, sodass die Reichen von heute selten die Kinder der Reichen von gestern sind."
+ },
+ "te_demog_ineq_lh": {
+  "en": "#b Quiet Dynasties.#! Incomes are close, yet a few families still hold much of the property. Wages are fair, but the great firms and estates stay in the same hands from one generation to the next.",
+  "de": "#b Stille Dynastien.#! Die Einkommen liegen nah beieinander, doch einige wenige Familien besitzen noch einen Großteil des Eigentums. Die Löhne sind fair, aber die großen Unternehmen und Güter bleiben von einer Generation zur nächsten in denselben Händen."
+ },
+ "te_demog_ineq_ll": {
+  "en": "#b Broad Middle.#! Incomes are close and property is spread widely. Few families stand far above the rest, and none stays there for long.",
+  "de": "#b Breite Mitte.#! Die Einkommen liegen nah beieinander, und das Eigentum ist breit gestreut. Nur wenige Familien stehen weit über den anderen, und keine bleibt lange dort."
+ },
+ "te_demog_ineq_tt": {
+  "en": "#b Inequality at a Glance#!\\nThe Gini and [concept_inheritance_concentration] read together. The Gini counts as high from 0.40, where it starts to raise the [concept_inheritance_concentration] target. [concept_inheritance_concentration] counts as high above 50, where its effects change sides.\\n• Old Money: a high Gini and high [concept_inheritance_concentration].\\n• New Money: a high Gini and low [concept_inheritance_concentration].\\n• Quiet Dynasties: a low Gini and high [concept_inheritance_concentration].\\n• Broad Middle: a low Gini and low [concept_inheritance_concentration].",
+  "de": "#b Ungleichheit auf einen Blick#!\\nDer Gini-Koeffizient und das [concept_inheritance_concentration] zusammen betrachtet. Der Gini zählt ab 0,40 als hoch, wo er beginnt, das Ziel des [Concept('concept_inheritance_concentration','Dynastischen Vermögens')] anzuheben. Das [concept_inheritance_concentration] zählt über 50 als hoch, wo seine Wirkungen die Seite wechseln.\\n• Altes Geld: ein hoher Gini und ein hohes [concept_inheritance_concentration].\\n• Neues Geld: ein hoher Gini und ein niedriges [concept_inheritance_concentration].\\n• Stille Dynastien: ein niedriger Gini und ein hohes [concept_inheritance_concentration].\\n• Breite Mitte: ein niedriger Gini und ein niedriges [concept_inheritance_concentration]."
  },
  "te_demog_line_births_down": {
   "en": "Laws and Institutions",
@@ -34351,6 +34519,10 @@
   "en": " by the body's age (longevity care keeps bodies young: here the average body, counting children and those outside care, is #v [State.MakeScope.ScriptValue('te_demog_lx_body_gap')|1]#! years younger than its age)",
   "de": " nach dem Alter des Körpers (Langlebigkeitsmedizin hält Körper jung: Hier ist der durchschnittliche Körper, Kinder und Menschen ohne Behandlung eingerechnet, #v [State.MakeScope.ScriptValue('te_demog_lx_body_gap')|1]#! Jahre jünger als sein Alter)"
  },
+ "te_demog_st_contra_moving": {
+  "en": "\\n Modern contraception still spreading: #v [State.MakeScope.ScriptValue('te_demog_contraception')|%0]#! of the #v [State.MakeScope.ScriptValue('te_demog_contraception_target')|%0]#! the state's technologies give",
+  "de": "\\n Moderne Empfängnisverhütung breitet sich noch aus: #v [State.MakeScope.ScriptValue('te_demog_contraception')|%0]#! der #v [State.MakeScope.ScriptValue('te_demog_contraception_target')|%0]#!, die die Technologien des Staates ermöglichen"
+ },
  "te_demog_st_dc_chr_deaths": {
   "en": "Last year: #v $te_demog_st_dc_chr_fig$#! deaths, #v [State.MakeScope.ScriptValue('te_demog_dc_share_chr')|%0]#! of all.[SelectLocalization( EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_demog_dc_top_code_chr'), '(CFixedPoint)1' ), 'te_demog_st_dc_chr_top_more', SelectLocalization( EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_demog_dc_top_code_chr'), '(CFixedPoint)2' ), 'te_demog_st_dc_chr_top_less', 'te_tt_blank' ) )]",
   "de": "Im Vorjahr: #v $te_demog_st_dc_chr_fig$#! Todesfälle, #v [State.MakeScope.ScriptValue('te_demog_dc_share_chr')|%0]#! aller Todesfälle.[SelectLocalization( EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_demog_dc_top_code_chr'), '(CFixedPoint)1' ), 'te_demog_st_dc_chr_top_more', SelectLocalization( EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_demog_dc_top_code_chr'), '(CFixedPoint)2' ), 'te_demog_st_dc_chr_top_less', 'te_tt_blank' ) )]"
@@ -34520,8 +34692,8 @@
   "de": "#b Gini-Koeffizient#!\\nWie ungleich das Einkommen auf die eigene Bevölkerung des Staates verteilt ist, von 0, alle gleich, in Richtung 1."
  },
  "te_demog_st_inf_adult_line": {
-  "en": "\\nAged 15–64, a further ×#v [State.MakeScope.ScriptValue('te_demog_infection_adult')|2]#!: medicine cures and prevents the tuberculosis, typhoid and pneumonia that killed adults, so it cuts their deaths twice over",
-  "de": "\\nIm Alter von 15–64 weitere ×#v [State.MakeScope.ScriptValue('te_demog_infection_adult')|2]#!: Medizin heilt und verhütet die Tuberkulose, den Typhus und die Lungenentzündung, die Erwachsene töteten, und senkt ihre Todesfälle so doppelt"
+  "en": "\\nAged 5–64, a further ×#v [State.MakeScope.ScriptValue('te_demog_infection_adult')|2]#!: medicine cures and prevents the tuberculosis, typhoid and pneumonia that killed schoolchildren and adults, so it cuts their deaths twice over",
+  "de": "\\nIm Alter von 5–64 weitere ×#v [State.MakeScope.ScriptValue('te_demog_infection_adult')|2]#!: Medizin heilt und verhütet die Tuberkulose, den Typhus und die Lungenentzündung, die Schulkinder und Erwachsene töteten, und senkt ihre Todesfälle so doppelt"
  },
  "te_demog_st_lead_pending_tt": {
   "en": "#b Leading Cause of Death#!\\nThe cause behind the most of last year's deaths in the state, from the census's next count.",
@@ -34992,8 +35164,8 @@
   "de": "#grey (letzte Volkszählung: [State.MakeScope.Var('te_dg_prev_tfr').GetValue|2])#!"
  },
  "te_demog_st_tfr_terms": {
-  "en": " Wealth alone: #v [State.MakeScope.Var('te_dg_wtfr').GetValue|2]#!\\n Women's legal standing: ×#v [State.MakeScope.ScriptValue('te_demog_natural_shown')|2]#!\\n Late marriage: ×#v [State.MakeScope.ScriptValue('te_demog_pr_term_lm')|2]#! (women marry at about #v [State.MakeScope.ScriptValue('te_demog_marriage_age')|0]#!)\\n Birth spacing: ×#v [State.MakeScope.ScriptValue('te_demog_pr_term_bs')|2]#!\\n Few men to marry: ×#v [State.MakeScope.ScriptValue('te_demog_tfr_sex')|2]#!\\n Education: ×#v [State.MakeScope.ScriptValue('te_demog_tfr_education')|2]#!\\n Child survival: ×#v [State.MakeScope.ScriptValue('te_demog_tfr_survival')|2]#!\\n Urban life: ×#v [State.MakeScope.ScriptValue('te_demog_tfr_urban')|2]#!\\n Family policy: ×#v [State.MakeScope.ScriptValue('te_demog_tfr_policy_shown')|2]#!\\n The cultural hegemon's example: ×#v [State.MakeScope.ScriptValue('te_demog_hegemon_used')|2]#!\\n Means to plan a family: #v [State.MakeScope.Var('te_dg_means').GetValue|%0]#!, family limitation's part #v +[State.MakeScope.ScriptValue('te_demog_fl_line_shown')|%0]#!\\n Births added on top of the census: ×#v [State.MakeScope.ScriptValue('te_demog_tfr_on_top')|2]#!",
-  "de": " Wohlstand allein: #v [State.MakeScope.Var('te_dg_wtfr').GetValue|2]#!\\n Rechtsstellung der Frau: ×#v [State.MakeScope.ScriptValue('te_demog_natural_shown')|2]#!\\n Späte Heirat: ×#v [State.MakeScope.ScriptValue('te_demog_pr_term_lm')|2]#! (Frauen heiraten mit etwa #v [State.MakeScope.ScriptValue('te_demog_marriage_age')|0]#!)\\n Geburtenabstände: ×#v [State.MakeScope.ScriptValue('te_demog_pr_term_bs')|2]#!\\n Wenige Männer zum Heiraten: ×#v [State.MakeScope.ScriptValue('te_demog_tfr_sex')|2]#!\\n Bildung: ×#v [State.MakeScope.ScriptValue('te_demog_tfr_education')|2]#!\\n Überleben der Kinder: ×#v [State.MakeScope.ScriptValue('te_demog_tfr_survival')|2]#!\\n Stadtleben: ×#v [State.MakeScope.ScriptValue('te_demog_tfr_urban')|2]#!\\n Familienpolitik: ×#v [State.MakeScope.ScriptValue('te_demog_tfr_policy_shown')|2]#!\\n Vorbild der Kulturhegemonialmacht: ×#v [State.MakeScope.ScriptValue('te_demog_hegemon_used')|2]#!\\n Mittel zur Familienplanung: #v [State.MakeScope.Var('te_dg_means').GetValue|%0]#!, Anteil der Familienbegrenzung #v +[State.MakeScope.ScriptValue('te_demog_fl_line_shown')|%0]#!\\n Zusätzlich zur Volkszählung hinzugefügte Geburten: ×#v [State.MakeScope.ScriptValue('te_demog_tfr_on_top')|2]#!"
+  "en": " Wealth alone: #v [State.MakeScope.Var('te_dg_wtfr').GetValue|2]#!\\n Women's legal standing: ×#v [State.MakeScope.ScriptValue('te_demog_natural_shown')|2]#!\\n Late marriage: ×#v [State.MakeScope.ScriptValue('te_demog_pr_term_lm')|2]#! (women marry at about #v [State.MakeScope.ScriptValue('te_demog_marriage_age')|0]#!)\\n Birth spacing: ×#v [State.MakeScope.ScriptValue('te_demog_pr_term_bs')|2]#!\\n Few men to marry: ×#v [State.MakeScope.ScriptValue('te_demog_tfr_sex')|2]#!\\n Education: ×#v [State.MakeScope.ScriptValue('te_demog_tfr_education')|2]#!\\n Child survival: ×#v [State.MakeScope.ScriptValue('te_demog_tfr_survival')|2]#!\\n Urban life: ×#v [State.MakeScope.ScriptValue('te_demog_tfr_urban')|2]#!\\n Family policy: ×#v [State.MakeScope.ScriptValue('te_demog_tfr_policy_shown')|2]#!\\n The cultural hegemon's example: ×#v [State.MakeScope.ScriptValue('te_demog_hegemon_used')|2]#!\\n Means to plan a family: #v [State.MakeScope.Var('te_dg_means').GetValue|%0]#!, family limitation's part #v +[State.MakeScope.ScriptValue('te_demog_fl_line_shown')|%0]#!$te_demog_st_contra$\\n Births added on top of the census: ×#v [State.MakeScope.ScriptValue('te_demog_tfr_on_top')|2]#!",
+  "de": " Wohlstand allein: #v [State.MakeScope.Var('te_dg_wtfr').GetValue|2]#!\\n Rechtsstellung der Frau: ×#v [State.MakeScope.ScriptValue('te_demog_natural_shown')|2]#!\\n Späte Heirat: ×#v [State.MakeScope.ScriptValue('te_demog_pr_term_lm')|2]#! (Frauen heiraten mit etwa #v [State.MakeScope.ScriptValue('te_demog_marriage_age')|0]#!)\\n Geburtenabstände: ×#v [State.MakeScope.ScriptValue('te_demog_pr_term_bs')|2]#!\\n Wenige Männer zum Heiraten: ×#v [State.MakeScope.ScriptValue('te_demog_tfr_sex')|2]#!\\n Bildung: ×#v [State.MakeScope.ScriptValue('te_demog_tfr_education')|2]#!\\n Überleben der Kinder: ×#v [State.MakeScope.ScriptValue('te_demog_tfr_survival')|2]#!\\n Stadtleben: ×#v [State.MakeScope.ScriptValue('te_demog_tfr_urban')|2]#!\\n Familienpolitik: ×#v [State.MakeScope.ScriptValue('te_demog_tfr_policy_shown')|2]#!\\n Vorbild der Kulturhegemonialmacht: ×#v [State.MakeScope.ScriptValue('te_demog_hegemon_used')|2]#!\\n Mittel zur Familienplanung: #v [State.MakeScope.Var('te_dg_means').GetValue|%0]#!, Anteil der Familienbegrenzung #v +[State.MakeScope.ScriptValue('te_demog_fl_line_shown')|%0]#!$te_demog_st_contra$\\n Zusätzlich zur Volkszählung hinzugefügte Geburten: ×#v [State.MakeScope.ScriptValue('te_demog_tfr_on_top')|2]#!"
  },
  "te_demog_st_tfr_tt": {
   "en": "#b Children per Woman#! [SelectLocalization( Not( EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_demog_trend_tfr'), '(CFixedPoint)2' ) ), 'te_demog_st_tfr_prev', '' )]\\nThe children a woman in this state would have over her life at this year's rates. Each × line below multiplies what wealth alone would give. The two customs that hold births down are late marriage and birth spacing.\\n$te_demog_st_tfr_terms$\\n[SelectLocalization( GetScriptedGui('te_demog_lx_state_mab_sgui').IsShown( GuiScope.SetRoot( State.MakeScope ).End ), 'te_demog_st_tfr_mab', 'te_demog_tfr_mab_pending' )]\\n\\n[SelectLocalization( GetScriptedGui('te_demog_state_stepped_sgui').IsShown( GuiScope.SetRoot( State.MakeScope ).End ), 'te_demog_st_births', 'te_demog_ov_births_pending' )]",
@@ -36188,8 +36360,8 @@
   "de": "Keine Station mit eigenem Kabel liegt in Reichweite dieser Station, oder keine, an die wir uns anschließen dürfen. Unsere eigenen Stationen in diesem [concept_market_area] sind bereits am Netz und werden nicht mitgezählt."
  },
  "te_grid_card_balance": {
-  "en": "Stations: @money![State.MakeScope.ScriptValue('te_grid_rec_balance_disp')|D+=] a week",
-  "de": "Stationen: @money![State.MakeScope.ScriptValue('te_grid_rec_balance_disp')|D+=] pro Woche"
+  "en": "Balance: @money![State.MakeScope.ScriptValue('te_grid_rec_balance_disp')|D+=] a week",
+  "de": "Saldo: @money![State.MakeScope.ScriptValue('te_grid_rec_balance_disp')|D+=] pro Woche"
  },
  "te_grid_card_balance_tt": {
   "en": "#b Stations' Balance#!\\nWhat the grid's stations made or lost in the week before the last monthly balancing, every owner's: #v @money![State.MakeScope.ScriptValue('te_grid_rec_balance_disp')|D+=]#!. Each government pays its own stations' losses as subsidies.\\nA station buys $electricity$ where it sends and is paid in $grid_power$ at the grid's price, so most come out about even. One that loses is usually paying more for its power than the grid's price, for example where a company's monopoly marks it up, or has too little to move to pay its staff.",
@@ -36976,8 +37148,8 @@
   "de": "Wie dieses System funktioniert: die Regeln hinter jeder Zahl und Schaltfläche."
  },
  "te_hist_chart_bank_bubble_legend": {
-  "en": "#lore one bar per month#!",
-  "de": "#lore ein Balken pro Monat#!"
+  "en": "#lore Each bar is one month.#!",
+  "de": "#lore Jeder Balken ist ein Monat.#!"
  },
  "te_hist_chart_bank_bubble_title": {
   "en": "Bubble Pressure",
@@ -36992,24 +37164,24 @@
   "de": "Bankendynamik"
  },
  "te_hist_chart_bank_value_legend": {
-  "en": "#lore one bar per month, colored by the phase the reading falls in#!",
-  "de": "#lore ein Balken pro Monat, eingefärbt nach der Phase, in die der Messwert fällt#!"
+  "en": "#lore Each bar is one month, colored by the phase the reading falls in.#!",
+  "de": "#lore Jeder Balken ist ein Monat, eingefärbt nach der Phase, in die der Messwert fällt.#!"
  },
  "te_hist_chart_bank_value_title": {
   "en": "Banking Cycle Value",
   "de": "Wert des Bankenzyklus"
  },
  "te_hist_chart_colonial_drift_legend": {
-  "en": "#lore one bar per month, above or below the line#!",
-  "de": "#lore ein Balken pro Monat, über oder unter der Linie#!"
+  "en": "#lore Each bar is one month, above or below the line.#!",
+  "de": "#lore Jeder Balken ist ein Monat, über oder unter der Linie.#!"
  },
  "te_hist_chart_colonial_drift_title": {
   "en": "Monthly Stability Change",
   "de": "Monatliche Stabilitätsänderung"
  },
  "te_hist_chart_colonial_stability_legend": {
-  "en": "#lore one bar per month, sampled to the nearest 5#!",
-  "de": "#lore ein Balken pro Monat, gerundet auf die nächsten 5#!"
+  "en": "#lore Each bar is one month, sampled to the nearest 5.#!",
+  "de": "#lore Jeder Balken ist ein Monat, gerundet auf die nächsten 5.#!"
  },
  "te_hist_chart_colonial_stability_title": {
   "en": "Colonial Stability",
@@ -37056,12 +37228,12 @@
   "de": "#lore Noch nichts erfasst. Der erste Balken erscheint beim nächsten monatlichen Tick.#!"
  },
  "te_hist_legend_crash": {
-  "en": "#lore a banking crash: the country's own, or one that reached it through contagion#!",
-  "de": "#lore ein Bankencrash: der eigene des Landes oder einer, der es durch Ansteckung erreicht hat#!"
+  "en": "#lore A banking crash: the country's own, or one that reached it through contagion.#!",
+  "de": "#lore Ein Bankencrash: der eigene des Landes oder einer, der es durch Ansteckung erreicht hat.#!"
  },
  "te_hist_legend_marker": {
-  "en": "#lore something was recorded this month — a policy, an action or a crash. Hover the bar.#!",
-  "de": "#lore in diesem Monat wurde etwas erfasst — eine Richtlinie, eine Aktion oder ein Crash. Fahren Sie mit der Maus über den Balken.#!"
+  "en": "#lore Something was recorded this month: a policy, an action or a crash. Hover the bar.#!",
+  "de": "#lore In diesem Monat wurde etwas erfasst: eine Richtlinie, eine Aktion oder ein Crash. Fahren Sie mit der Maus über den Balken.#!"
  },
  "te_hist_mk_action": {
   "en": "#v Action taken this month:#!",
@@ -40292,8 +40464,8 @@
   "de": "Unter [GetLawType('law_unitary_state').GetName] übernimmt ein Land #v [Country.MakeScope.ScriptValue('te_rb_law_unitary')|%0]#! der Wirkung seiner Regionalen Vielfalt, einer Bremse über [Country.MakeScope.ScriptValue('te_rb_div_neutral')|0] oder des Zusammenhalts darunter, ohne Entlastung durch seine Blöcke. Beim heutigen Wert: #v [Country.MakeScope.ScriptValue('te_np_div_under_unitary')|%1]#!."
  },
  "te_np_div_nat_row": {
-  "en": "Bureaucracy: [Country.MakeScope.ScriptValue('te_np_div_bur')|=%1], Movement Radicalism: [Country.MakeScope.ScriptValue('te_np_div_rad')|=-%1]",
-  "de": "Bürokratie: [Country.MakeScope.ScriptValue('te_np_div_bur')|=%1], Bewegungsradikalismus: [Country.MakeScope.ScriptValue('te_np_div_rad')|=-%1]"
+  "en": "Bureaucracy: [Country.MakeScope.ScriptValue('te_np_div_bur')|=%1]\\nMovement Radicalism: [Country.MakeScope.ScriptValue('te_np_div_rad')|=-%1]",
+  "de": "Bürokratie: [Country.MakeScope.ScriptValue('te_np_div_bur')|=%1]\\nBewegungsradikalismus: [Country.MakeScope.ScriptValue('te_np_div_rad')|=-%1]"
  },
  "te_np_div_nat_tt": {
   "en": "The country modifier Regional Diversity (a drag) or Regional Cohesion, at its size now. Hover it below for the full figures.",
@@ -40304,16 +40476,16 @@
   "de": "Regionale Vielfalt gehört zu den Privaten Akteuren, die in den Regeln dieses Spiels abgeschaltet sind."
  },
  "te_np_div_out_row": {
-  "en": "Outlying States: #v [Country.MakeScope.ScriptValue('te_np_div_outliers')|0]#!, Tax Capacity up to [Country.MakeScope.ScriptValue('te_np_div_out_tax')|=%1]",
-  "de": "Ausreißerstaaten: #v [Country.MakeScope.ScriptValue('te_np_div_outliers')|0]#!, Steuerkapazität bis zu [Country.MakeScope.ScriptValue('te_np_div_out_tax')|=%1]"
+  "en": "Outlying States: #v [Country.MakeScope.ScriptValue('te_np_div_outliers')|0]#!\\nTax Capacity There: up to [Country.MakeScope.ScriptValue('te_np_div_out_tax')|=%1]",
+  "de": "Ausreißerstaaten: #v [Country.MakeScope.ScriptValue('te_np_div_outliers')|0]#!\\nSteuerkapazität dort: bis zu [Country.MakeScope.ScriptValue('te_np_div_out_tax')|=%1]"
  },
  "te_np_div_out_tt": {
   "en": "Each incorporated state that scores over [Country.MakeScope.ScriptValue('te_np_div_out_line')|0] on its own carries Outlier Region. The modifier scales with how far the score is past [Country.MakeScope.ScriptValue('te_np_div_out_line')|0], measured against [Country.MakeScope.ScriptValue('te_np_div_out_line')|0], times the share its state-power law takes and what relief leaves. At a score of 100 under Unitary State, it gives tax capacity −20% and bureaucracy cost +20%, and more past that score. The most divergent state collects [Country.MakeScope.ScriptValue('te_np_div_out_tax')|=%1] tax and costs [Country.MakeScope.ScriptValue('te_np_div_out_cost')|=-%1] more bureaucracy to run.",
   "de": "Jeder inkorporierte Staat, der für sich allein über [Country.MakeScope.ScriptValue('te_np_div_out_line')|0] erreicht, trägt die Ausreißerregion. Der Modifikator skaliert damit, wie weit der Wert über [Country.MakeScope.ScriptValue('te_np_div_out_line')|0] liegt, gemessen an [Country.MakeScope.ScriptValue('te_np_div_out_line')|0], mal dem Anteil, den sein Staatsmachtgesetz übernimmt, und dem, was die Entlastung übrig lässt. Bei einem Wert von 100 unter Einheitsstaat gibt er Steuerkapazität −20% und Bürokratiekosten +20%, darüber hinaus mehr. Der am stärksten abweichende Staat erhebt [Country.MakeScope.ScriptValue('te_np_div_out_tax')|=%1] Steuern und kostet [Country.MakeScope.ScriptValue('te_np_div_out_cost')|=-%1] mehr Bürokratie in der Verwaltung."
  },
  "te_np_div_rel_row": {
-  "en": "States of Cooperative Regional Blocs: #v [Country.MakeScope.ScriptValue('te_np_div_relieved')|0]#!, Tax Capacity up to [Country.MakeScope.ScriptValue('te_np_div_rel_tax_unit')|=%0]",
-  "de": "Staaten kooperierender Regionalblöcke: #v [Country.MakeScope.ScriptValue('te_np_div_relieved')|0]#!, Steuerkapazität bis zu [Country.MakeScope.ScriptValue('te_np_div_rel_tax_unit')|=%0]"
+  "en": "States of Cooperative Regional Blocs: #v [Country.MakeScope.ScriptValue('te_np_div_relieved')|0]#!\\nTax Capacity There: up to [Country.MakeScope.ScriptValue('te_np_div_rel_tax_unit')|=%0]",
+  "de": "Staaten kooperierender Regionalblöcke: #v [Country.MakeScope.ScriptValue('te_np_div_relieved')|0]#!\\nSteuerkapazität dort: bis zu [Country.MakeScope.ScriptValue('te_np_div_rel_tax_unit')|=%0]"
  },
  "te_np_div_rel_tt": {
   "en": "Each state of a regional bloc that gives back bureaucracy collects more tax, by how far its bloc cooperates.",
@@ -40364,8 +40536,8 @@
   "de": "Bei 1 oder mehr können nativistische Unruhen gegen Neuankömmlinge ausbrechen."
  },
  "te_np_fric_mil_row": {
-  "en": "Organization Militancy: #v [Country.MakeScope.ScriptValue('te_np_fric_militancy')|=-0]#!",
-  "de": "Militanz der Organisationen: #v [Country.MakeScope.ScriptValue('te_np_fric_militancy')|=-0]#!"
+  "en": "Organization Militancy: #v [Country.MakeScope.ScriptValue('te_np_fric_militancy')|=-1]#!",
+  "de": "Militanz der Organisationen: #v [Country.MakeScope.ScriptValue('te_np_fric_militancy')|=-1]#!"
  },
  "te_np_fric_mil_tt": {
   "en": "Each organization of the cultural majority or fascist movements adds this to its militancy. Each point of friction adds 7, to 21 at most.",
@@ -40502,6 +40674,10 @@
  "te_np_ov_div_cap": {
   "en": "Diversity",
   "de": "Vielfalt"
+ },
+ "te_np_ov_div_fig_on": {
+  "en": "Score #v [Country.MakeScope.ScriptValue('te_np_div_value')|0]#!",
+  "de": "Punktzahl #v [Country.MakeScope.ScriptValue('te_np_div_value')|0]#!"
  },
  "te_np_ov_div_tt": {
   "en": "#header Regional Diversity#!\\n[SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_div_state'), '(CFixedPoint)3' ), 'te_np_div_drag_tt', SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_div_state'), '(CFixedPoint)0' ), 'te_np_div_off', SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_div_state'), '(CFixedPoint)1' ), 'te_np_div_few', 'te_np_div_unset' ) ) )]",
@@ -40874,6 +41050,10 @@
  "te_pa_aw_bd_griev_tt": {
   "en": "#b Grievance#!\\nUp for each time the state has ruled against the firm, and down as its Grievance fades, by #v [ScriptContainer.MakeScope.ScriptValue('te_pa_griev_fade')|%0]#! of itself a year.",
   "de": "#b Missstand#!\\nSteigt jedes Mal, wenn der Staat gegen das Unternehmen entschieden hat, und sinkt, wenn sein Missstand abklingt, um #v [ScriptContainer.MakeScope.ScriptValue('te_pa_griev_fade')|%0]#! seiner selbst pro Jahr."
+ },
+ "te_pa_aw_bd_marks": {
+  "en": "The terms add up to the Total, which is held between #v 0#! and #v 100#!. Lines: Keep It Quietly #v [ScriptContainer.MakeScope.ScriptValue('te_pa_ld_quiet_line')|0]#!, Defy #v [ScriptContainer.MakeScope.ScriptValue('te_pa_ld_defy_line')|0]#!, Seek a Protector #v [ScriptContainer.MakeScope.ScriptValue('te_pa_ld_protector_line')|0]#!",
+  "de": "Die Posten ergeben zusammen die Gesamtsumme, die zwischen #v 0#! und #v 100#! gehalten wird. Zeilen: Im Stillen halten #v [ScriptContainer.MakeScope.ScriptValue('te_pa_ld_quiet_line')|0]#!, Trotzen #v [ScriptContainer.MakeScope.ScriptValue('te_pa_ld_defy_line')|0]#!, Einen Beschützer suchen #v [ScriptContainer.MakeScope.ScriptValue('te_pa_ld_protector_line')|0]#!"
  },
  "te_pa_aw_bd_power_tt": {
   "en": "#b Market Power#!\\nUp with its Market Power: a firm that can set its own prices fears its government less.",
@@ -41284,8 +41464,8 @@
   "de": "Begünstigen"
  },
  "te_pa_aw_l_bd_gold": {
-  "en": "Golden Share",
-  "de": "Goldene Aktie"
+  "en": "State Golden Share",
+  "de": "Staatliche Goldene Aktie"
  },
  "te_pa_aw_l_bd_griev": {
   "en": "Grievance",
@@ -41634,6 +41814,10 @@
  "te_pa_aw_property": {
   "en": "Property",
   "de": "Besitz"
+ },
+ "te_pa_aw_property_levels": {
+  "en": "Levels",
+  "de": "Stufen"
  },
  "te_pa_aw_property_no_hq": {
   "en": "It has no headquarters.",
@@ -42276,8 +42460,8 @@
   "de": "Gewaltniveau: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_heat')|0]#! (Tendenz zu #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_target')|0]#!)"
  },
  "te_pa_ca_crim_heat_tt": {
-  "en": "#b Heat#!\\nHow much violence the network is using. Each year it moves 34% of the way toward its target:\\nEnforcers: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_cen')|=+1]#!\\nMilitarized Police: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_police')|=+1]#!\\nPunishing criminal justice: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_justice')|=+1]#!\\nTurf war from low Standing: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_turf')|=+1]#!\\nArmed: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_armed')|=+1]#!\\nLying low: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_low')|=+1]#!\\nIts privileges and liabilities: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_pv')|=+1]#!\\n\\nHeat raises turmoil in the states it works.",
-  "de": "#b Gewaltniveau#!\\nWie viel Gewalt das Netzwerk einsetzt. Jedes Jahr bewegt es sich um 34% des Weges auf sein Ziel zu:\\nVollstrecker: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_cen')|=+1]#!\\nMilitarisierte Polizei: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_police')|=+1]#!\\nStrafrecht mit harten Strafen: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_justice')|=+1]#!\\nRevierkrieg bei niedrigem Ansehen: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_turf')|=+1]#!\\nBewaffnet: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_armed')|=+1]#!\\nUntertauchen: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_low')|=+1]#!\\nSeine Privilegien und Auflagen: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_pv')|=+1]#!\\n\\nDas Gewaltniveau erhöht die Unruhen in den Staaten, in denen es tätig ist."
+  "en": "#b Heat#!\\nHow much violence the network is using. Each year it moves 34% of the way toward its target:\\nEnforcers: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_cen')|=+1]#!\\nMilitarized Police: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_police')|=+1]#!\\nPunishing criminal justice: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_justice')|=+1]#!\\nTurf war from low Standing: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_turf')|=+1]#!\\nArmed: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_armed')|=+1]#!\\n[concept_te_pa_grievance]: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_griev')|=+1]#!\\nLying low: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_low')|=+1]#!\\nIts privileges and liabilities: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_pv')|=+1]#!\\n\\nHeat raises turmoil in the states it works.",
+  "de": "#b Gewaltniveau#!\\nWie viel Gewalt das Netzwerk einsetzt. Jedes Jahr bewegt es sich um 34% des Weges auf sein Ziel zu:\\nVollstrecker: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_cen')|=+1]#!\\nMilitarisierte Polizei: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_police')|=+1]#!\\nStrafrecht mit harten Strafen: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_justice')|=+1]#!\\nRevierkrieg bei niedrigem Ansehen: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_turf')|=+1]#!\\nBewaffnet: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_armed')|=+1]#!\\n[concept_te_pa_grievance]: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_griev')|=+1]#!\\nUntertauchen: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_low')|=+1]#!\\nSeine Privilegien und Auflagen: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_pv')|=+1]#!\\n\\nDas Gewaltniveau erhöht die Unruhen in den Staaten, in denen es tätig ist."
  },
  "te_pa_ca_crim_hold_head": {
   "en": "Holdings",
@@ -42668,8 +42852,8 @@
   "de": "[concept_te_pa_pv_blk]: @money!#v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_money')|K]#! pro Woche"
  },
  "te_pa_ca_rb_fx_money_tt": {
-  "en": "#b Block Grants#!\\nThe treasury pays the bloc #v [ScriptContainer.MakeScope.ScriptValue('te_rb_pv_blk_share')|%0]#! of its member states' GDP a year while it holds [concept_te_pa_pv_blk].",
-  "de": "#b Pauschalzuweisungen#!\\nDie Staatskasse zahlt dem Block jedes Jahr #v [ScriptContainer.MakeScope.ScriptValue('te_rb_pv_blk_share')|%0]#! des BIP seiner Mitgliedsstaaten, solange er [concept_te_pa_pv_blk] erhält."
+  "en": "#b Development Grants#!\\nThe treasury pays the bloc #v [ScriptContainer.MakeScope.ScriptValue('te_rb_pv_blk_share')|%0]#! of its member states' GDP a year while it holds [concept_te_pa_pv_blk].",
+  "de": "#b Entwicklungszuschüsse#!\\nDie Staatskasse zahlt dem Block jedes Jahr #v [ScriptContainer.MakeScope.ScriptValue('te_rb_pv_blk_share')|%0]#! des BIP seiner Mitgliedsstaaten, solange er [concept_te_pa_pv_blk] erhält."
  },
  "te_pa_ca_rb_fx_relief": {
   "en": "Regional Diversity Relief: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_relief')|=+%0]#!",
@@ -42799,6 +42983,42 @@
   "en": "Incorporated.",
   "de": "Eingegliedert."
  },
+ "te_pa_ca_rb_l_lev_aim": {
+  "en": "Its Unmet Aim",
+  "de": "Sein unerfülltes Ziel"
+ },
+ "te_pa_ca_rb_l_lev_cau": {
+  "en": "Its Regional Caucus",
+  "de": "Seine Regionale Fraktion"
+ },
+ "te_pa_ca_rb_l_lev_cmp": {
+  "en": "Interstate Compact",
+  "de": "Zwischenstaatlicher Pakt"
+ },
+ "te_pa_ca_rb_l_lev_dir": {
+  "en": "Capital's Directive",
+  "de": "Weisung der Hauptstadt"
+ },
+ "te_pa_ca_rb_l_lev_drag": {
+  "en": "Drag on Its States",
+  "de": "Belastung seiner Staaten"
+ },
+ "te_pa_ca_rb_l_lev_fis": {
+  "en": "Fiscal Balance",
+  "de": "Finanzielles Gleichgewicht"
+ },
+ "te_pa_ca_rb_l_lev_held": {
+  "en": "The Bounds",
+  "de": "Die Grenzen"
+ },
+ "te_pa_ca_rb_l_lev_law": {
+  "en": "State-Power Law",
+  "de": "Gesetz zur Machtverteilung"
+ },
+ "te_pa_ca_rb_l_lev_pv": {
+  "en": "Its Privileges",
+  "de": "Seine Privilegien"
+ },
  "te_pa_ca_rb_lev_head": {
   "en": "Regional Leverage and Aim",
   "de": "Regionales Druckmittel und Ziel"
@@ -42872,8 +43092,8 @@
   "de": "Erhält zurück: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_s')|%0]#! der gesamtstaatlichen Ausgaben"
  },
  "te_pa_ca_rb_pm_s_tt": {
-  "en": "#b What It Gets Back#!\\nIts share of what the country spends, from:\\nGovernment-funded buildings in its states, by staffed level: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_ss')|%0]#! of the country's (#v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_pub')|0]#! points)\\nGovernment building and state-owned industry over about the last five years: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_rs')|%0]#! of the country's\\nThe buildings count for 70%, recent building for 30%. Block Grants add 25% of what it pays in.",
-  "de": "#b Was er zurückbekommt#!\\nSein Anteil an dem, was das Land ausgibt, aus:\\nStaatlich finanzierten Gebäuden in seinen Staaten, nach besetzter Stufe: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_ss')|%0]#! der Gebäude des Landes (#v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_pub')|0]#! Punkte)\\nStaatlichem Bau und staatseigener Industrie in den letzten etwa fünf Jahren: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_rs')|%0]#! des Landes\\nDie Gebäude zählen zu 70%, die jüngste Bautätigkeit zu 30%. Pauschalzuweisungen fügen 25% dessen hinzu, was er einzahlt."
+  "en": "#b What It Gets Back#!\\nIts share of what the country spends, from:\\nGovernment-funded buildings in its states, by staffed level: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_ss')|%0]#! of the country's (#v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_pub')|0]#! points)\\nGovernment building and state-owned industry over about the last five years: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_rs')|%0]#! of the country's\\nThe buildings count for 70%, recent building for 30%. Development Grants add 25% of what it pays in.",
+  "de": "#b Was er zurückbekommt#!\\nSein Anteil an dem, was das Land ausgibt, aus:\\nStaatlich finanzierten Gebäuden in seinen Staaten, nach besetzter Stufe: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_ss')|%0]#! der Gebäude des Landes (#v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_pub')|0]#! Punkte)\\nStaatlichem Bau und staatseigener Industrie in den letzten etwa fünf Jahren: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_rs')|%0]#! des Landes\\nDie Gebäude zählen zu 70%, die jüngste Bautätigkeit zu 30%. Entwicklungszuschüsse fügen 25% dessen hinzu, was er einzahlt."
  },
  "te_pa_ca_rb_pm_small_tt": {
   "en": "\\nIts states produce under 5% of the country's GDP, too little for the balance to count.",
@@ -43750,6 +43970,14 @@
  "te_pa_det_money": {
   "en": "Campaign Money: @money!#v [ScriptContainer.GetVariableValue('te_pa_r_cm_total')|K]#! in all, @money!#v [ScriptContainer.GetVariableValue('te_pa_r_side_spent')|K]#! on the law being enacted",
   "de": "Wahlkampfgeld: @money!#v [ScriptContainer.GetVariableValue('te_pa_r_cm_total')|K]#! insgesamt, @money!#v [ScriptContainer.GetVariableValue('te_pa_r_side_spent')|K]#! für das Gesetz in Verabschiedung"
+ },
+ "te_pa_det_money_all": {
+  "en": "Campaign Money: @money!#v [ScriptContainer.GetVariableValue('te_pa_r_cm_total')|K]#! in all",
+  "de": "Wahlkampfgeld: @money!#v [ScriptContainer.GetVariableValue('te_pa_r_cm_total')|K]#! insgesamt"
+ },
+ "te_pa_det_money_side": {
+  "en": "Campaign Money: @money!#v [ScriptContainer.GetVariableValue('te_pa_r_cm_total')|K]#! in all, @money!#v [ScriptContainer.GetVariableValue('te_pa_r_side_spent')|K]#! on the law being enacted",
+  "de": "Wahlkampfgeld: @money!#v [ScriptContainer.GetVariableValue('te_pa_r_cm_total')|K]#! insgesamt, @money!#v [ScriptContainer.GetVariableValue('te_pa_r_side_spent')|K]#! für das zu beschließende Gesetz"
  },
  "te_pa_det_money_tt": {
   "en": "#b Campaign Money#!\\nWhat the firm is known to have given to parties and interest groups out of its Funds, and how much of that backs its side of the law being enacted. Money given in secret counts here only once it is exposed. If the side the firm backed ends up in government, or the law goes its way, the firm gains Connections. If not, it loses them.",
@@ -47572,8 +47800,8 @@
   "de": "erhält von der Regierung Finanzautonomie"
  },
  "te_pa_ledger_verb_831": {
-  "en": "is granted Block Grants by the government",
-  "de": "erhält von der Regierung Pauschalzuweisungen"
+  "en": "is granted Development Grants by the government",
+  "de": "erhält von der Regierung Entwicklungszuschüsse"
  },
  "te_pa_ledger_verb_832": {
   "en": "is granted a Regulatory Carve-Out by the government",
@@ -47592,8 +47820,8 @@
   "de": "verliert seine Finanzautonomie"
  },
  "te_pa_ledger_verb_836": {
-  "en": "has its Block Grants revoked",
-  "de": "verliert seine Pauschalzuweisungen"
+  "en": "has its Development Grants revoked",
+  "de": "verliert seine Entwicklungszuschüsse"
  },
  "te_pa_ledger_verb_837": {
   "en": "has its Regulatory Carve-Out revoked",
@@ -47616,8 +47844,8 @@
   "de": "verliert seine Finanzautonomie unter einem Einheitsstaat"
  },
  "te_pa_ledger_verb_841": {
-  "en": "loses its Block Grants under a unitary state",
-  "de": "verliert seine Pauschalzuweisungen unter einem Einheitsstaat"
+  "en": "loses its Development Grants under a unitary state",
+  "de": "verliert seine Entwicklungszuschüsse unter einem Einheitsstaat"
  },
  "te_pa_ledger_verb_842": {
   "en": "loses its Regulatory Carve-Out under a unitary state",
@@ -47628,8 +47856,8 @@
   "de": "verliert seine Kommunale Polizeihoheit unter einem Einheitsstaat"
  },
  "te_pa_ledger_verb_845": {
-  "en": "is put under Interstate Commerce Preemption by the government",
-  "de": "wird von der Regierung dem Handelsvorrang des Bundes unterworfen"
+  "en": "is put under Internal Market Preemption by the government",
+  "de": "wird von der Regierung dem Binnenmarkt-Vorrang unterworfen"
  },
  "te_pa_ledger_verb_846": {
   "en": "is put under a Revenue Clawback by the government",
@@ -47648,8 +47876,8 @@
   "de": "wird dabei ertappt, Forschung zu [ScriptContainer.GetCustom('te_pa_ledger_tech')] von einem Unternehmen [ScriptContainer.MakeScope.Var('te_pa_l_target').GetCountry.GetAltName('GEN')] zu stehlen, #v +$te_pa_ledger_progress$#! Fortschritt"
  },
  "te_pa_ledger_verb_850": {
-  "en": "has its Interstate Commerce Preemption lifted",
-  "de": "wird vom Handelsvorrang des Bundes befreit"
+  "en": "has its Internal Market Preemption lifted",
+  "de": "wird vom Binnenmarkt-Vorrang befreit"
  },
  "te_pa_ledger_verb_851": {
   "en": "has its Revenue Clawback lifted",
@@ -49063,6 +49291,14 @@
   "en": "At an organization's call, many in this state have stopped paying their taxes.",
   "de": "Auf den Aufruf einer Organisation hin haben viele in diesem Staat aufgehört, ihre Steuern zu zahlen."
  },
+ "te_pa_org_drive": {
+  "en": "Recruitment Drive",
+  "de": "Mitgliederwerbung"
+ },
+ "te_pa_org_drive_desc": {
+  "en": "The movement's organization is paying for leaflets, halls and organizers to bring in new supporters.",
+  "de": "Die Organisation der Bewegung zahlt für Flugblätter, Säle und Organisatoren, um neue Anhänger zu gewinnen."
+ },
  "te_pa_org_ev_ban_tt": {
   "en": "It is not banned already",
   "de": "Sie ist nicht bereits verboten"
@@ -49315,6 +49551,38 @@
   "en": "Global warming",
   "de": "Globale Erwärmung"
  },
+ "te_pa_org_link_act": {
+  "en": "Its movement's activism: #v [ScriptContainer.GetVariableValue('te_pa_r_mv_act')|%0]#!",
+  "de": "Aktivismus ihrer Bewegung: #v [ScriptContainer.GetVariableValue('te_pa_r_mv_act')|%0]#!"
+ },
+ "te_pa_org_link_act_down": {
+  "en": "Its movement's activism: #v [ScriptContainer.GetVariableValue('te_pa_r_mv_act')|%0]#!, #v [ScriptContainer.GetVariableValue('te_pa_r_mob')|%0]#! held back by it",
+  "de": "Aktivismus ihrer Bewegung: #v [ScriptContainer.GetVariableValue('te_pa_r_mv_act')|%0]#!, #v [ScriptContainer.GetVariableValue('te_pa_r_mob')|%0]#! davon von ihr gebremst"
+ },
+ "te_pa_org_link_act_tt": {
+  "en": "#b The Movement's Activism#!\\nAn organization keeps its movement stirred up, and the movement's mood feeds the organization in turn.\\n\\nActivism moves law enactment from #v 10%#!, brings protests from #v 50%#!, turns militant from #v 75%#! and starts a revolution at #v 100%#!.\\n\\n[SelectLocalization( LessThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_stage'), '(CFixedPoint)3' ), 'te_pa_org_link_band_open', 'te_pa_org_link_band_hidden' )]\\n\\nVolunteers: the more stirred up its movement, the more people come to it unpaid. New strength for its open body and its network costs #v [ScriptContainer.GetVariableValue('te_pa_r_vol')|2]#! times the usual price, from #v 1.25#! with no activism to #v 0.75#! from 50%.",
+  "de": "#b Der Aktivismus der Bewegung#!\\nEine Organisation hält ihre Bewegung in Aufruhr, und die Stimmung der Bewegung speist wiederum die Organisation.\\n\\nAktivismus bringt ab #v 10%#! Gesetze voran, löst ab #v 50%#! Proteste aus, wird ab #v 75%#! militant und löst bei #v 100%#! eine Revolution aus.\\n\\n[SelectLocalization( LessThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_stage'), '(CFixedPoint)3' ), 'te_pa_org_link_band_open', 'te_pa_org_link_band_hidden' )]\\n\\nFreiwillige: Je aufgewühlter ihre Bewegung, desto mehr Menschen kommen unbezahlt zu ihr. Neue Stärke für ihren offenen Verband und ihr Netzwerk kostet das #v [ScriptContainer.GetVariableValue('te_pa_r_vol')|2]#!-Fache des üblichen Preises, von #v 1,25#! ohne Aktivismus bis #v 0,75#! ab 50%."
+ },
+ "te_pa_org_link_act_up": {
+  "en": "Its movement's activism: #v [ScriptContainer.GetVariableValue('te_pa_r_mv_act')|%0]#!, #G [ScriptContainer.GetVariableValue('te_pa_r_mob')|+%0]#! from its organizing",
+  "de": "Aktivismus ihrer Bewegung: #v [ScriptContainer.GetVariableValue('te_pa_r_mv_act')|%0]#!, #G [ScriptContainer.GetVariableValue('te_pa_r_mob')|+%0]#! durch ihre Organisation"
+ },
+ "te_pa_org_link_band_hidden": {
+  "en": "Driven underground, it lifts its movement's activism toward #v [ScriptContainer.GetVariableValue('te_pa_r_mob_floor')|%0]#! and holds nobody back. An armed organization's floor rises with its militancy, up to #v 80%#!. The stronger its network, the higher the floor.",
+  "de": "In den Untergrund getrieben, hebt sie den Aktivismus ihrer Bewegung in Richtung #v [ScriptContainer.GetVariableValue('te_pa_r_mob_floor')|%0]#! an und hält niemanden zurück. Die Untergrenze einer bewaffneten Organisation steigt mit ihrer Militanz, bis zu #v 80%#!. Je stärker ihr Netzwerk, desto höher die Untergrenze."
+ },
+ "te_pa_org_link_band_open": {
+  "en": "At its stage it lifts its movement's activism toward #v [ScriptContainer.GetVariableValue('te_pa_r_mob_floor')|%0]#! and holds it back above #v [ScriptContainer.GetVariableValue('te_pa_r_mob_ceil')|%0]#!, by up to #v 14%#!, so a movement with reason enough to be angry can still go past it. The stronger its open body or network, the higher the floor.",
+  "de": "Auf ihrer Stufe hebt sie den Aktivismus ihrer Bewegung in Richtung #v [ScriptContainer.GetVariableValue('te_pa_r_mob_floor')|%0]#! an und bremst ihn oberhalb von #v [ScriptContainer.GetVariableValue('te_pa_r_mob_ceil')|%0]#! um bis zu #v 14%#!, sodass eine Bewegung mit genug Grund zur Wut dennoch darüber hinausgehen kann. Je stärker ihr offener Verband oder ihr Netzwerk, desto höher die Untergrenze."
+ },
+ "te_pa_org_link_drive": {
+  "en": "Recruitment drive: #G [Multiply_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_drive'), '(CFixedPoint)0.025' )|+%1]#! attraction to its movement this quarter",
+  "de": "Mitgliederwerbung: #G [Multiply_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_drive'), '(CFixedPoint)0.025' )|+%1]#! Anziehungskraft auf ihre Bewegung in diesem Quartal"
+ },
+ "te_pa_org_link_drive_tt": {
+  "en": "#b Recruitment Drive#!\\nWith money to spare above a year's dues, the organization spends part of each quarter's dues bringing people to its movement. A bolder leadership spends more, and a stronger open body gets more out of each pound.",
+  "de": "#b Mitgliederwerbung#!\\nHat die Organisation über die Beiträge eines Jahres hinaus Geld übrig, gibt sie einen Teil der Beiträge jedes Quartals dafür aus, Menschen zu ihrer Bewegung zu bringen. Eine wagemutigere Führung gibt mehr aus, und ein stärkerer offener Verband holt aus jedem Pfund mehr heraus."
+ },
  "te_pa_org_march": {
   "en": "Militia on the March",
   "de": "Miliz im Aufmarsch"
@@ -49450,6 +49718,14 @@
  "te_pa_org_ml_name_warming": {
   "en": "global warming",
   "de": "Globale Erwärmung"
+ },
+ "te_pa_org_mobilize": {
+  "en": "Organized Mobilization",
+  "de": "Organisierte Mobilisierung"
+ },
+ "te_pa_org_mobilize_desc": {
+  "en": "The movement's organization keeps its supporters marching, meeting and signing.",
+  "de": "Die Organisation der Bewegung hält ihre Anhänger am Marschieren, Versammeln und Unterschreiben."
  },
  "te_pa_org_name_none": {
   "en": "Organization",
@@ -49738,6 +50014,14 @@
  "te_pa_org_regicide_shock_desc": {
   "en": "An armed organization has killed the head of state, and the government's orders are obeyed less readily while the country recovers.",
   "de": "Eine bewaffnete Organisation hat das Staatsoberhaupt getötet, und die Befehle der Regierung werden weniger bereitwillig befolgt, während sich das Land erholt."
+ },
+ "te_pa_org_restrain": {
+  "en": "Organization’s Restraint",
+  "de": "Zurückhaltung der Organisation"
+ },
+ "te_pa_org_restrain_desc": {
+  "en": "The movement's organization is keeping its supporters off the streets.",
+  "de": "Die Organisation der Bewegung hält ihre Anhänger von den Straßen fern."
  },
  "te_pa_org_revulsion": {
   "en": "Revulsion",
@@ -50284,8 +50568,8 @@
   "de": "#b $te_pa_osa_revoke_btn$#!\\nEin Widerruf kostet jetzt #v +[ScriptContainer.GetVariableValue('te_pa_r_pv_recog_rg')|1]#! Missstand und #v [ScriptContainer.GetVariableValue('te_pa_r_pv_recog_rf')|0]#! Gunst.\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
  },
  "te_pa_osa_revoke_does_tt": {
-  "en": "We withdraw its [concept_te_pa_pv_recog]. Its [concept_te_pa_grievance] rises and it loses Favor: #v [GetPlayer.MakeScope.ScriptValue('te_pa_osa_revoke_griev')|0]#! and #v [GetPlayer.MakeScope.ScriptValue('te_pa_osa_revoke_fv')|0]#! at first, up to twice that once it has been recognized fifteen years, and more with its other [concept_te_pa_pv_privilege]s.",
-  "de": "Wir entziehen ihr die [concept_te_pa_pv_recog]. Ihr [concept_te_pa_grievance] steigt, und sie verliert Gunst: zunächst #v [GetPlayer.MakeScope.ScriptValue('te_pa_osa_revoke_griev')|0]#! und #v [GetPlayer.MakeScope.ScriptValue('te_pa_osa_revoke_fv')|0]#!, bis zum Doppelten, sobald sie fünfzehn Jahre anerkannt war, und mehr bei ihren anderen [Concept('concept_te_pa_pv_privilege','Privilegien')]."
+  "en": "We withdraw its [concept_te_pa_pv_recog]. Its [concept_te_pa_grievance] rises and it loses Favor: #v [GetPlayer.MakeScope.ScriptValue('te_pa_osa_revoke_griev')|0]#! and #v [GetPlayer.MakeScope.ScriptValue('te_pa_osa_revoke_fv')|0]#! at first, up to twice that once it has been recognized fifteen years, and more with its other [concept_te_pa_pv_privilege]s. Favor it can't pay becomes Grievance instead, #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_rv_short_griev')|2]#! for each point short.",
+  "de": "Wir entziehen ihr die [concept_te_pa_pv_recog]. Ihr [concept_te_pa_grievance] steigt, und sie verliert Gunst: zunächst #v [GetPlayer.MakeScope.ScriptValue('te_pa_osa_revoke_griev')|0]#! und #v [GetPlayer.MakeScope.ScriptValue('te_pa_osa_revoke_fv')|0]#!, bis zum Doppelten, sobald sie fünfzehn Jahre anerkannt war, und mehr bei ihren anderen [Concept('concept_te_pa_pv_privilege','Privilegien')]. Gunst, die sie nicht zahlen kann, wird stattdessen zu Missstand, #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_rv_short_griev')|2]#! je fehlendem Punkt."
  },
  "te_pa_osa_sweep_auth": {
   "en": "Sweeps Under Way",
@@ -51030,6 +51314,18 @@
  "te_pa_ps_line": {
   "en": "Policies: #v [ScriptContainer.GetVariableValue('te_pa_r_ps_griev')|+2]#! Grievance and up to #v [ScriptContainer.GetVariableValue('te_pa_r_ps_fv')|+2]#! Favor a year",
   "de": "Politik: #v [ScriptContainer.GetVariableValue('te_pa_r_ps_griev')|+2]#! Missstand und bis zu #v [ScriptContainer.GetVariableValue('te_pa_r_ps_fv')|+2]#! Gunst im Jahr"
+ },
+ "te_pa_ps_line_both": {
+  "en": "Policies: [ScriptContainer.GetVariableValue('te_pa_r_ps_griev')|=-2] Grievance and up to [ScriptContainer.GetVariableValue('te_pa_r_ps_fv')|=+2] Favor a year",
+  "de": "Richtlinien: [ScriptContainer.GetVariableValue('te_pa_r_ps_griev')|=-2] Missstand und bis zu [ScriptContainer.GetVariableValue('te_pa_r_ps_fv')|=+2] Gunst pro Jahr"
+ },
+ "te_pa_ps_line_fv": {
+  "en": "Policies: up to [ScriptContainer.GetVariableValue('te_pa_r_ps_fv')|=+2] Favor a year",
+  "de": "Richtlinien: bis zu [ScriptContainer.GetVariableValue('te_pa_r_ps_fv')|=+2] Gunst pro Jahr"
+ },
+ "te_pa_ps_line_griev": {
+  "en": "Policies: [ScriptContainer.GetVariableValue('te_pa_r_ps_griev')|=-2] Grievance a year",
+  "de": "Richtlinien: [ScriptContainer.GetVariableValue('te_pa_r_ps_griev')|=-2] Missstand pro Jahr"
  },
  "te_pa_ps_line_tt": {
   "en": "#b Policies in force#!\\nThe government's standing policies outside its laws that this actor takes a side on, each from #v -2#! to #v +2#!. Each year, each point of opposition adds #v [ScriptContainer.MakeScope.ScriptValue('te_pa_gen_ps_griev_per_point')|2]#! Grievance, and each point of support earns #v [ScriptContainer.MakeScope.ScriptValue('te_pa_gen_ps_fv_per_point')|2]#! Favor while its Favor is below its resting level. At most #v [ScriptContainer.MakeScope.ScriptValue('te_pa_gen_ps_points_cap')|0]#! points of each count.$te_pa_gen_ps_lines$",
@@ -52039,41 +52335,17 @@
   "en": "The organization gains [concept_te_pa_pv_media].",
   "de": "Die Organisation erhält [concept_te_pa_pv_media]."
  },
- "te_pa_pv_name_acc_1": {
-  "en": "Commission of Inquiry into Corruption",
-  "de": "Untersuchungskommission zur Korruption"
- },
- "te_pa_pv_name_acc_2": {
+ "te_pa_pv_name_acc": {
   "en": "Anti-Corruption Commission",
   "de": "Antikorruptionskommission"
  },
- "te_pa_pv_name_acc_3": {
-  "en": "Independent Anti-Corruption Agency",
-  "de": "Unabhängige Antikorruptionsbehörde"
- },
- "te_pa_pv_name_adm_1": {
-  "en": "Communal Self-Administration",
-  "de": "Kommunale Selbstverwaltung"
- },
- "te_pa_pv_name_adm_2": {
+ "te_pa_pv_name_adm": {
   "en": "Delegated Administration",
   "de": "Übertragene Verwaltung"
  },
- "te_pa_pv_name_adm_3": {
-  "en": "Devolved Service Delivery",
-  "de": "Dezentrale Leistungserbringung"
- },
- "te_pa_pv_name_afo_1": {
-  "en": "Seizure of Criminal Property",
-  "de": "Beschlagnahme von Verbrechensgut"
- },
- "te_pa_pv_name_afo_2": {
+ "te_pa_pv_name_afo": {
   "en": "Asset Forfeiture",
   "de": "Vermögenseinziehung"
- },
- "te_pa_pv_name_afo_3": {
-  "en": "Civil Asset Forfeiture",
-  "de": "Zivilrechtliche Vermögenseinziehung"
  },
  "te_pa_pv_name_aml_1": {
   "en": "Banking Disclosure Act",
@@ -52083,31 +52355,11 @@
   "en": "Anti-Money-Laundering Mandate",
   "de": "Geldwäschebekämpfungsmandat"
  },
- "te_pa_pv_name_aml_3": {
-  "en": "Financial Intelligence Mandate",
-  "de": "Finanzaufklärungsmandat"
- },
- "te_pa_pv_name_apg_1": {
-  "en": "Crown Governors",
-  "de": "Kronstatthalter"
- },
- "te_pa_pv_name_apg_2": {
+ "te_pa_pv_name_apg": {
   "en": "Appointed Governors",
   "de": "Ernannte Gouverneure"
  },
- "te_pa_pv_name_apg_3": {
-  "en": "Appointed Prefects",
-  "de": "Ernannte Präfekten"
- },
- "te_pa_pv_name_asm_1": {
-  "en": "Prohibition of Drilling",
-  "de": "Exerzierverbot"
- },
- "te_pa_pv_name_asm_2": {
-  "en": "Political Uniforms Ban",
-  "de": "Verbot politischer Uniformen"
- },
- "te_pa_pv_name_asm_3": {
+ "te_pa_pv_name_asm": {
   "en": "Public Order Restrictions",
   "de": "Beschränkungen der öffentlichen Ordnung"
  },
@@ -52115,165 +52367,61 @@
   "en": "Proscription",
   "de": "Verbot"
  },
- "te_pa_pv_name_blk_1": {
-  "en": "Provincial Subsidy",
-  "de": "Provinzsubvention"
+ "te_pa_pv_name_blk": {
+  "en": "Development Grants",
+  "de": "Entwicklungszuschüsse"
  },
- "te_pa_pv_name_blk_2": {
-  "en": "Block Grants",
-  "de": "Pauschalzuweisungen"
- },
- "te_pa_pv_name_blk_3": {
-  "en": "Revenue Sharing",
-  "de": "Einnahmenbeteiligung"
- },
- "te_pa_pv_name_cgr_1": {
-  "en": "Conditional Subsidies",
-  "de": "Zweckgebundene Subventionen"
- },
- "te_pa_pv_name_cgr_2": {
+ "te_pa_pv_name_cgr": {
   "en": "Conditional Grants",
   "de": "Zweckgebundene Zuweisungen"
  },
- "te_pa_pv_name_cgr_3": {
-  "en": "Conditional Transfers",
-  "de": "Zweckgebundene Transfers"
- },
- "te_pa_pv_name_champ_1": {
-  "en": "Protected Enterprise",
-  "de": "Geschütztes Unternehmen"
- },
- "te_pa_pv_name_champ_2": {
+ "te_pa_pv_name_champ": {
   "en": "National Champion",
   "de": "Nationaler Vorzeigekonzern"
- },
- "te_pa_pv_name_champ_3": {
-  "en": "Strategic Enterprise",
-  "de": "Strategisches Unternehmen"
  },
  "te_pa_pv_name_charter": {
   "en": "Monopoly Charter",
   "de": "Monopolcharta"
  },
- "te_pa_pv_name_cor_1": {
-  "en": "Protected Smuggling Route",
-  "de": "Geschützte Schmuggelroute"
+ "te_pa_pv_name_cor": {
+  "en": "Smuggling Corridor",
+  "de": "Schmuggelkorridor"
  },
- "te_pa_pv_name_cor_2": {
-  "en": "Protected Smuggling Corridor",
-  "de": "Geschützter Schmuggelkorridor"
- },
- "te_pa_pv_name_cor_3": {
-  "en": "Protected Supply Line",
-  "de": "Geschützte Versorgungslinie"
- },
- "te_pa_pv_name_csp_1": {
-  "en": "Criminal Conspiracy Law",
-  "de": "Gesetz gegen kriminelle Verschwörung"
- },
- "te_pa_pv_name_csp_2": {
+ "te_pa_pv_name_csp": {
   "en": "Conspiracy Statute",
   "de": "Verschwörungsgesetz"
  },
- "te_pa_pv_name_csp_3": {
-  "en": "Racketeering Statute",
-  "de": "Gesetz gegen organisierte Erpressung"
- },
- "te_pa_pv_name_cus_1": {
-  "en": "Harbor Inspections",
-  "de": "Hafenkontrollen"
- },
- "te_pa_pv_name_cus_2": {
+ "te_pa_pv_name_cus": {
   "en": "Customs Inspection Regime",
   "de": "Zollkontrollregime"
  },
- "te_pa_pv_name_cus_3": {
-  "en": "Container Screening Regime",
-  "de": "Containerkontrollregime"
- },
- "te_pa_pv_name_dep_1": {
-  "en": "Special Constabulary",
-  "de": "Sonderpolizei"
- },
- "te_pa_pv_name_dep_2": {
+ "te_pa_pv_name_dep": {
   "en": "Auxiliary Police",
   "de": "Hilfspolizei"
  },
- "te_pa_pv_name_dep_3": {
-  "en": "Volunteer Security Auxiliary",
-  "de": "Freiwillige Sicherheitshilfe"
- },
- "te_pa_pv_name_dna_1": {
-  "en": "Smugglers in Service",
-  "de": "Schmuggler im Dienst"
- },
- "te_pa_pv_name_dna_2": {
+ "te_pa_pv_name_dna": {
   "en": "Deniable Asset",
   "de": "Abstreitbarer Handlanger"
  },
- "te_pa_pv_name_dna_3": {
-  "en": "Off-the-Books Operatives",
-  "de": "Agenten außerhalb der Bücher"
- },
- "te_pa_pv_name_excl_1": {
-  "en": "Sole Recognized Body",
-  "de": "Einzig anerkannter Verband"
- },
- "te_pa_pv_name_excl_2": {
+ "te_pa_pv_name_excl": {
   "en": "Exclusive Representation",
   "de": "Alleinvertretung"
  },
- "te_pa_pv_name_excl_3": {
-  "en": "Designated Social Partner",
-  "de": "Bestimmter Sozialpartner"
+ "te_pa_pv_name_ext": {
+  "en": "Overseas Charter",
+  "de": "Überseecharta"
  },
- "te_pa_pv_name_ext_1": {
-  "en": "Overseas Company Charter",
-  "de": "Überseehandelscharta"
- },
- "te_pa_pv_name_ext_2": {
-  "en": "Extraterritorial Concession",
-  "de": "Exterritoriale Konzession"
- },
- "te_pa_pv_name_ext_3": {
-  "en": "Special Economic Zone Charter",
-  "de": "Charta einer Sonderwirtschaftszone"
- },
- "te_pa_pv_name_fis_1": {
-  "en": "Provincial Revenue Rights",
-  "de": "Provinzielle Einnahmenrechte"
- },
- "te_pa_pv_name_fis_2": {
+ "te_pa_pv_name_fis": {
   "en": "Fiscal Autonomy",
   "de": "Finanzautonomie"
  },
- "te_pa_pv_name_fis_3": {
-  "en": "Fiscal Devolution",
-  "de": "Finanzielle Dezentralisierung"
- },
- "te_pa_pv_name_frz_1": {
-  "en": "Sequestration of Funds",
-  "de": "Beschlagnahme von Geldern"
- },
- "te_pa_pv_name_frz_2": {
+ "te_pa_pv_name_frz": {
   "en": "Asset Freeze",
   "de": "Vermögenssperre"
  },
- "te_pa_pv_name_frz_3": {
-  "en": "Payment Debanking Order",
-  "de": "Anordnung zur Zahlungskontosperre"
- },
- "te_pa_pv_name_fund_1": {
-  "en": "Grant-in-Aid",
-  "de": "Zuwendung"
- },
- "te_pa_pv_name_fund_2": {
-  "en": "State Subsidy",
-  "de": "Staatssubvention"
- },
- "te_pa_pv_name_fund_3": {
-  "en": "Core Public Funding",
-  "de": "Öffentliche Grundförderung"
+ "te_pa_pv_name_fund": {
+  "en": "Public Funding",
+  "de": "Öffentliche Förderung"
  },
  "te_pa_pv_name_gfd_1": {
   "en": "Militia Act",
@@ -52283,105 +52431,37 @@
   "en": "Guard Federalization",
   "de": "Bundesunterstellung der Garde"
  },
- "te_pa_pv_name_gfd_3": {
-  "en": "National Guard Integration",
-  "de": "Eingliederung der Nationalgarde"
+ "te_pa_pv_name_gold": {
+  "en": "State Golden Share",
+  "de": "Staatliche Goldene Aktie"
  },
- "te_pa_pv_name_gold_1": {
-  "en": "State Shareholding",
-  "de": "Staatsbeteiligung"
- },
- "te_pa_pv_name_gold_2": {
-  "en": "Golden Share",
-  "de": "Goldene Aktie"
- },
- "te_pa_pv_name_gold_3": {
-  "en": "Sovereign Equity Stake",
-  "de": "Souveräne Kapitalbeteiligung"
- },
- "te_pa_pv_name_hrc_1": {
-  "en": "Provincial Charter",
-  "de": "Provinzcharta"
- },
- "te_pa_pv_name_hrc_2": {
+ "te_pa_pv_name_hrc": {
   "en": "Home Rule Charter",
   "de": "Selbstverwaltungscharta"
  },
- "te_pa_pv_name_hrc_3": {
-  "en": "Devolved Assembly",
-  "de": "Dezentrale Versammlung"
+ "te_pa_pv_name_icp": {
+  "en": "Internal Market Preemption",
+  "de": "Binnenmarkt-Vorrang"
  },
- "te_pa_pv_name_icp_1": {
-  "en": "Commerce Clause Preemption",
-  "de": "Vorrang der Handelsklausel"
- },
- "te_pa_pv_name_icp_2": {
-  "en": "Interstate Commerce Preemption",
-  "de": "Handelsvorrang des Bundes"
- },
- "te_pa_pv_name_icp_3": {
-  "en": "Single Market Preemption",
-  "de": "Vorrang des Binnenmarkts"
- },
- "te_pa_pv_name_inf_1": {
-  "en": "Police Informers",
-  "de": "Polizeispitzel"
- },
- "te_pa_pv_name_inf_2": {
+ "te_pa_pv_name_inf": {
   "en": "Informant Network",
   "de": "Informantennetz"
  },
- "te_pa_pv_name_inf_3": {
-  "en": "Confidential Informant Program",
-  "de": "Programm für vertrauliche Informanten"
+ "te_pa_pv_name_inj": {
+  "en": "Direct-Action Injunction",
+  "de": "Verfügung gegen Direkte Aktionen"
  },
- "te_pa_pv_name_inj_1": {
-  "en": "Combination Injunction",
-  "de": "Koalitionsverbotsverfügung"
- },
- "te_pa_pv_name_inj_2": {
-  "en": "No-Strike Order",
-  "de": "Streikverbotsanordnung"
- },
- "te_pa_pv_name_inj_3": {
-  "en": "Emergency Action Injunction",
-  "de": "Notfallverfügung gegen Aktionen"
- },
- "te_pa_pv_name_ip_1": {
-  "en": "Patent Override",
-  "de": "Patentaufhebung"
- },
- "te_pa_pv_name_ip_2": {
+ "te_pa_pv_name_ip": {
   "en": "Compulsory License",
   "de": "Zwangslizenz"
  },
- "te_pa_pv_name_ip_3": {
-  "en": "Open Licensing Mandate",
-  "de": "Pflicht zur offenen Lizenzierung"
+ "te_pa_pv_name_lcd": {
+  "en": "Labor Inspection Order",
+  "de": "Arbeitsinspektionsanordnung"
  },
- "te_pa_pv_name_lcd_1": {
-  "en": "Factory Inspection Order",
-  "de": "Fabrikinspektionsanordnung"
- },
- "te_pa_pv_name_lcd_2": {
-  "en": "Workplace Compliance Monitor",
-  "de": "Kontrolleur für Arbeitsplatz-Compliance"
- },
- "te_pa_pv_name_lcd_3": {
-  "en": "Workplace Compliance Monitor",
-  "de": "Kontrolleur für Arbeitsplatz-Compliance"
- },
- "te_pa_pv_name_len_1": {
-  "en": "Pardons for Informers",
-  "de": "Begnadigung für Informanten"
- },
- "te_pa_pv_name_len_2": {
+ "te_pa_pv_name_len": {
   "en": "Leniency for Cooperation",
   "de": "Kronzeugenregelung"
- },
- "te_pa_pv_name_len_3": {
-  "en": "Plea Bargaining Program",
-  "de": "Absprachenprogramm"
  },
  "te_pa_pv_name_levy": {
   "en": "Cartel Rent Levy",
@@ -52392,268 +52472,100 @@
   "de": "Charta der beschränkten Haftung"
  },
  "te_pa_pv_name_llc_2": {
-  "en": "Statutory Indemnity",
-  "de": "Gesetzliche Haftungsfreistellung"
- },
- "te_pa_pv_name_llc_3": {
   "en": "Liability Safe Harbor",
-  "de": "Haftungsschutz"
+  "de": "Sicherer Hafen der Haftung"
  },
- "te_pa_pv_name_lpc_1": {
-  "en": "Provincial Constabulary",
-  "de": "Provinzpolizei"
- },
- "te_pa_pv_name_lpc_2": {
+ "te_pa_pv_name_lpc": {
   "en": "Local Police Control",
   "de": "Kommunale Polizeihoheit"
  },
- "te_pa_pv_name_lpc_3": {
-  "en": "Regional Policing Authority",
-  "de": "Regionale Polizeibehörde"
- },
- "te_pa_pv_name_mch_1": {
-  "en": "Ward Boss Arrangement",
-  "de": "Abmachung mit dem Bezirksboss"
- },
- "te_pa_pv_name_mch_2": {
+ "te_pa_pv_name_mch": {
   "en": "Political Machine Deal",
   "de": "Abkommen mit der Parteimaschine"
  },
- "te_pa_pv_name_mch_3": {
-  "en": "Vote-Brokering Pact",
-  "de": "Stimmenvermittlungspakt"
- },
- "te_pa_pv_name_mcr_1": {
-  "en": "Martial Law in the Slums",
-  "de": "Kriegsrecht in den Slums"
- },
- "te_pa_pv_name_mcr_2": {
+ "te_pa_pv_name_mcr": {
   "en": "Militarized Crackdown",
   "de": "Militarisiertes Durchgreifen"
- },
- "te_pa_pv_name_mcr_3": {
-  "en": "War on Organized Crime",
-  "de": "Krieg gegen das organisierte Verbrechen"
  },
  "te_pa_pv_name_media_1": {
   "en": "Official Gazette Access",
   "de": "Zugang zum Amtsblatt"
  },
  "te_pa_pv_name_media_2": {
-  "en": "Public Broadcast Access",
-  "de": "Zugang zum öffentlichen Rundfunk"
+  "en": "State Media Access",
+  "de": "Zugang zu Staatsmedien"
  },
- "te_pa_pv_name_media_3": {
-  "en": "Platform Priority",
-  "de": "Plattformvorrang"
- },
- "te_pa_pv_name_min_1": {
-  "en": "Office for the Provinces",
-  "de": "Amt für die Provinzen"
- },
- "te_pa_pv_name_min_2": {
+ "te_pa_pv_name_min": {
   "en": "Regional Affairs Ministry",
   "de": "Ministerium für Regionalangelegenheiten"
  },
- "te_pa_pv_name_min_3": {
-  "en": "Ministry of Regional Affairs",
-  "de": "Ministerium für Regionalangelegenheiten"
- },
- "te_pa_pv_name_mus_1": {
-  "en": "Hired Toughs",
-  "de": "Angeheuerte Schläger"
- },
- "te_pa_pv_name_mus_2": {
+ "te_pa_pv_name_mus": {
   "en": "Hired Muscle",
   "de": "Angeheuerte Schläger"
  },
- "te_pa_pv_name_mus_3": {
-  "en": "Private Security Contracts",
-  "de": "Private Sicherheitsverträge"
+ "te_pa_pv_name_neu": {
+  "en": "Neutrality Clause",
+  "de": "Neutralitätsklausel"
  },
- "te_pa_pv_name_neu_1": {
-  "en": "Non-Political Charter",
-  "de": "Unpolitische Charta"
- },
- "te_pa_pv_name_neu_2": {
-  "en": "Charitable-Status Covenant",
-  "de": "Gemeinnützigkeitsvereinbarung"
- },
- "te_pa_pv_name_neu_3": {
-  "en": "Electoral Activity Bar",
-  "de": "Sperre für Wahlkampfbeteiligung"
- },
- "te_pa_pv_name_ovo_1": {
+ "te_pa_pv_name_ovo": {
   "en": "Police Surveillance",
   "de": "Polizeiüberwachung"
  },
- "te_pa_pv_name_ovo_2": {
-  "en": "Watch-List Designation",
-  "de": "Einstufung auf der Beobachtungsliste"
+ "te_pa_pv_name_ovs": {
+  "en": "Appointed Monitor",
+  "de": "Ernannter Kontrolleur"
  },
- "te_pa_pv_name_ovo_3": {
-  "en": "Algorithmic Risk Flagging",
-  "de": "Algorithmische Risikomarkierung"
+ "te_pa_pv_name_pat": {
+  "en": "Patronage Appointments",
+  "de": "Ämterpatronage"
  },
- "te_pa_pv_name_ovs_1": {
-  "en": "Resident Auditor",
-  "de": "Ständiger Prüfer"
- },
- "te_pa_pv_name_ovs_2": {
-  "en": "Court-Appointed Monitor",
-  "de": "Gerichtlich bestellter Kontrolleur"
- },
- "te_pa_pv_name_ovs_3": {
-  "en": "Compliance Telemetry",
-  "de": "Compliance-Telemetrie"
- },
- "te_pa_pv_name_pat_1": {
-  "en": "Sinecures and Prefectures",
-  "de": "Pfründen und Präfekturen"
- },
- "te_pa_pv_name_pat_2": {
-  "en": "Civil-Service Quotas",
-  "de": "Beamtenquoten"
- },
- "te_pa_pv_name_pat_3": {
-  "en": "Directorate Appointments",
-  "de": "Ernennungen im Direktorat"
- },
- "te_pa_pv_name_pob_1": {
-  "en": "Disqualification from Office",
-  "de": "Amtsunfähigkeit"
- },
- "te_pa_pv_name_pob_2": {
+ "te_pa_pv_name_pob": {
   "en": "Public-Office Ban",
   "de": "Amtsverbot"
  },
- "te_pa_pv_name_pob_3": {
-  "en": "Security Clearance Denial",
-  "de": "Verweigerung der Sicherheitsfreigabe"
+ "te_pa_pv_name_pol": {
+  "en": "Political Activity Bar",
+  "de": "Politisches Betätigungsverbot"
  },
- "te_pa_pv_name_pol_1": {
-  "en": "Bar on Political Subscriptions",
-  "de": "Verbot politischer Beiträge"
+ "te_pa_pv_name_proc": {
+  "en": "State Contract",
+  "de": "Staatsvertrag"
  },
- "te_pa_pv_name_pol_2": {
-  "en": "Lobbying Prohibition",
-  "de": "Lobbyverbot"
- },
- "te_pa_pv_name_pol_3": {
-  "en": "Political Spending Ban",
-  "de": "Verbot politischer Ausgaben"
- },
- "te_pa_pv_name_proc_1": {
-  "en": "Purveyance Charter",
-  "de": "Lieferantencharta"
- },
- "te_pa_pv_name_proc_2": {
-  "en": "Standing State Contract",
-  "de": "Laufender Staatsauftrag"
- },
- "te_pa_pv_name_proc_3": {
-  "en": "Standing Procurement",
-  "de": "Laufende Beschaffung"
- },
- "te_pa_pv_name_rap_1": {
-  "en": "Redistricting Act",
-  "de": "Wahlkreisgesetz"
- },
- "te_pa_pv_name_rap_2": {
+ "te_pa_pv_name_rap": {
   "en": "Reapportionment",
   "de": "Wahlkreisneuzuschnitt"
  },
- "te_pa_pv_name_rap_3": {
-  "en": "Electoral Boundary Review",
-  "de": "Überprüfung der Wahlkreisgrenzen"
- },
- "te_pa_pv_name_rcl_1": {
-  "en": "Revenue Recall",
-  "de": "Einnahmenrückruf"
- },
- "te_pa_pv_name_rcl_2": {
+ "te_pa_pv_name_rcl": {
   "en": "Revenue Clawback",
   "de": "Einnahmenrückforderung"
  },
- "te_pa_pv_name_rcl_3": {
-  "en": "Fiscal Equalization Clawback",
-  "de": "Rückforderung beim Finanzausgleich"
- },
- "te_pa_pv_name_rco_1": {
-  "en": "Local Exemption",
-  "de": "Örtliche Ausnahme"
- },
- "te_pa_pv_name_rco_2": {
+ "te_pa_pv_name_rco": {
   "en": "Regulatory Carve-Out",
   "de": "Regulierungsausnahme"
  },
- "te_pa_pv_name_rco_3": {
-  "en": "Regulatory Opt-Out",
-  "de": "Regulierungsausstieg"
- },
- "te_pa_pv_name_rcv_1": {
+ "te_pa_pv_name_rcv": {
   "en": "Direct Rule",
-  "de": "Direktherrschaft"
- },
- "te_pa_pv_name_rcv_2": {
-  "en": "Federal Receivership",
-  "de": "Bundeszwangsverwaltung"
- },
- "te_pa_pv_name_rcv_3": {
-  "en": "Federal Administration",
-  "de": "Bundesverwaltung"
+  "de": "Direkte Herrschaft"
  },
  "te_pa_pv_name_recog": {
   "en": "Legal Recognition",
   "de": "Rechtliche Anerkennung"
  },
- "te_pa_pv_name_rsg_1": {
-  "en": "Trade Self-Regulation",
-  "de": "Selbstregulierung des Gewerbes"
+ "te_pa_pv_name_rsg": {
+  "en": "Self-Regulation",
+  "de": "Selbstregulierung"
  },
- "te_pa_pv_name_rsg_2": {
-  "en": "Self-Regulatory Body",
-  "de": "Selbstregulierungsorgan"
- },
- "te_pa_pv_name_rsg_3": {
-  "en": "Industry Code Authority",
-  "de": "Branchenkodex-Behörde"
- },
- "te_pa_pv_name_rsv_1": {
+ "te_pa_pv_name_rsv": {
   "en": "Reserved Seats",
   "de": "Reservierte Sitze"
  },
- "te_pa_pv_name_rsv_2": {
-  "en": "Functional Representation",
-  "de": "Funktionale Vertretung"
- },
- "te_pa_pv_name_rsv_3": {
-  "en": "Guaranteed Representation",
-  "de": "Garantierte Vertretung"
- },
- "te_pa_pv_name_scr_1": {
-  "en": "Foreign Trading License",
-  "de": "Auslandshandelslizenz"
- },
- "te_pa_pv_name_scr_2": {
+ "te_pa_pv_name_scr": {
   "en": "Capital Export Controls",
   "de": "Kapitalausfuhrkontrollen"
  },
- "te_pa_pv_name_scr_3": {
-  "en": "Investment Screening",
-  "de": "Investitionsprüfung"
- },
- "te_pa_pv_name_seat_1": {
-  "en": "Board of Trade Seat",
-  "de": "Sitz im Handelsrat"
- },
- "te_pa_pv_name_seat_2": {
-  "en": "Sectoral Advisory Board",
-  "de": "Branchenbeirat"
- },
- "te_pa_pv_name_seat_3": {
-  "en": "Policy Council Seat",
-  "de": "Sitz im Politikrat"
+ "te_pa_pv_name_seat": {
+  "en": "Council Seat",
+  "de": "Ratssitz"
  },
  "te_pa_pv_name_sez_1": {
   "en": "Free Port Charter",
@@ -52663,117 +52575,45 @@
   "en": "Special Economic Zone",
   "de": "Sonderwirtschaftszone"
  },
- "te_pa_pv_name_sez_3": {
-  "en": "Enterprise Zone",
-  "de": "Unternehmenszone"
- },
- "te_pa_pv_name_stf_1": {
-  "en": "Special Investigations Bureau",
-  "de": "Amt für Sonderermittlungen"
- },
- "te_pa_pv_name_stf_2": {
+ "te_pa_pv_name_stf": {
   "en": "Special Task Force",
   "de": "Sondereinsatzgruppe"
  },
- "te_pa_pv_name_stf_3": {
-  "en": "Joint Organized Crime Task Force",
-  "de": "Gemeinsame Sonderkommission gegen organisiertes Verbrechen"
- },
- "te_pa_pv_name_tax_1": {
-  "en": "Exemption from Duties",
-  "de": "Abgabenbefreiung"
- },
- "te_pa_pv_name_tax_2": {
-  "en": "Tax Abatement Agreement",
-  "de": "Steuererleichterungsabkommen"
- },
- "te_pa_pv_name_tax_3": {
-  "en": "Preferential Tax Ruling",
-  "de": "Steuerliche Vorzugsentscheidung"
+ "te_pa_pv_name_tax": {
+  "en": "Tax Exemption",
+  "de": "Steuerbefreiung"
  },
  "te_pa_pv_name_thr_1": {
-  "en": "Stamp-Duty Harassment",
-  "de": "Stempelsteuer-Schikanen"
+  "en": "Press Harassment",
+  "de": "Schikane gegen die Presse"
  },
  "te_pa_pv_name_thr_2": {
-  "en": "Broadcast Exclusion",
-  "de": "Sendeausschluss"
+  "en": "Media Blackout",
+  "de": "Medienblackout"
  },
- "te_pa_pv_name_thr_3": {
-  "en": "Shadow-Banning",
-  "de": "Shadow-Banning"
- },
- "te_pa_pv_name_trc_1": {
-  "en": "Looking the Other Way",
-  "de": "Wegsehen"
- },
- "te_pa_pv_name_trc_2": {
+ "te_pa_pv_name_trc": {
   "en": "Informal Truce",
   "de": "Informelle Waffenruhe"
  },
- "te_pa_pv_name_trc_3": {
-  "en": "Quiet Accord",
-  "de": "Stille Übereinkunft"
- },
- "te_pa_pv_name_ufm_1": {
-  "en": "Unfunded Obligations",
-  "de": "Unfinanzierte Verpflichtungen"
- },
- "te_pa_pv_name_ufm_2": {
+ "te_pa_pv_name_ufm": {
   "en": "Unfunded Mandates",
   "de": "Unfinanzierte Pflichtaufgaben"
  },
- "te_pa_pv_name_ufm_3": {
-  "en": "Unfunded Mandates",
-  "de": "Unfinanzierte Pflichtaufgaben"
+ "te_pa_pv_name_util": {
+  "en": "Public Utility Order",
+  "de": "Anordnung für Öffentliche Versorger"
  },
- "te_pa_pv_name_util_1": {
-  "en": "Common Carrier Obligation",
-  "de": "Pflicht zur allgemeinen Beförderung"
- },
- "te_pa_pv_name_util_2": {
-  "en": "Public Utility Rate Order",
-  "de": "Preisanordnung für öffentliche Versorger"
- },
- "te_pa_pv_name_util_3": {
-  "en": "Universal Service Mandate",
-  "de": "Grundversorgungsauftrag"
- },
- "te_pa_pv_name_veto_1": {
-  "en": "Provincial Veto",
-  "de": "Provinzveto"
- },
- "te_pa_pv_name_veto_2": {
-  "en": "Upper-House Veto",
-  "de": "Veto des Oberhauses"
- },
- "te_pa_pv_name_veto_3": {
+ "te_pa_pv_name_veto": {
   "en": "Regional Veto",
   "de": "Regionales Vetorecht"
  },
- "te_pa_pv_name_vic_1": {
-  "en": "Tolerated Vice Quarter",
-  "de": "Geduldetes Rotlichtviertel"
- },
- "te_pa_pv_name_vic_2": {
+ "te_pa_pv_name_vic": {
   "en": "Tolerated Vice Districts",
   "de": "Geduldete Rotlichtviertel"
  },
- "te_pa_pv_name_vic_3": {
-  "en": "Red-Light Zoning",
-  "de": "Rotlicht-Zonierung"
- },
- "te_pa_pv_name_wit_1": {
-  "en": "Crown Witness Protection",
-  "de": "Kronzeugenschutz"
- },
- "te_pa_pv_name_wit_2": {
+ "te_pa_pv_name_wit": {
   "en": "Witness Protection",
   "de": "Zeugenschutz"
- },
- "te_pa_pv_name_wit_3": {
-  "en": "Witness Security Program",
-  "de": "Zeugensicherheitsprogramm"
  },
  "te_pa_pv_neu_imp_btn": {
   "en": "Impose [GetPlayer.GetCustom('te_pa_gen_pv_name_neu')]",
@@ -53132,8 +52972,8 @@
   "de": "Diese Gruppe nimmt der Regierung die Zuwendungen übel, die sie manchen privaten Akteuren zukommen lässt: ein Punkt für jede Einheit ihres Gewichts, solange sie bestehen."
  },
  "te_pa_pv_revoke_cost_tt": {
-  "en": "Its [concept_te_pa_grievance] rises and its Favor falls by the revocation cost above, which grows with the years it has held the privilege and with its other privileges.",
-  "de": "Sein [concept_te_pa_grievance] steigt und seine Gunst sinkt um die oben genannten Entzugskosten, die mit den Jahren, die es das Privileg hält, und mit seinen anderen Privilegien wachsen."
+  "en": "Its [concept_te_pa_grievance] rises and its Favor falls by the revocation cost above, which grows with the years it has held the privilege and with its other privileges. Favor it can't pay becomes Grievance instead, #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_rv_short_griev')|2]#! for each point short.",
+  "de": "Sein [concept_te_pa_grievance] steigt und seine Gunst sinkt um die oben genannten Entzugskosten, die mit den Jahren, die es das Privileg hält, und mit seinen anderen Privilegien wachsen. Gunst, die es nicht zahlen kann, wird stattdessen zu Missstand, #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_rv_short_griev')|2]#! je fehlendem Punkt."
  },
  "te_pa_pv_role_1_l": {
   "en": "the group [ScriptContainer.GetCustom('te_pa_pv_side_1')]",
@@ -53507,17 +53347,13 @@
   "en": ", from earlier money, which is fading: its money goes elsewhere now",
   "de": ", von früherem Geld, das verblasst: Sein Geld geht jetzt anderswohin"
  },
- "te_pa_pvg_acc_ceil": {
-  "en": "Bought Officials ceiling",
-  "de": "Obergrenze der Bestochenen Beamten"
+ "te_pa_pvg_abroad": {
+  "en": "abroad",
+  "de": "im Ausland"
  },
  "te_pa_pvg_acc_ex": {
   "en": "Its Exposure",
   "de": "Seine Aufdeckung"
- },
- "te_pa_pvg_adm_ceil": {
-  "en": "[Concept('concept_te_pa_open_body','Open body')] ceiling",
-  "de": "Obergrenze: [Concept('concept_te_pa_open_body','Offener Verband')]"
  },
  "te_pa_pvg_adm_conn": {
   "en": "Connections a year",
@@ -53555,10 +53391,6 @@
   "en": "The Connections Money Laundering earns it, as a share of what it would earn.",
   "de": "Die Beziehungen, die ihr die Geldwäsche einbringt, als Anteil dessen, was sie sonst einbringen würde."
  },
- "te_pa_pvg_aml_ceil": {
-  "en": "Pipeline ceiling",
-  "de": "Obergrenze der Schmuggelrouten"
- },
  "te_pa_pvg_aml_income": {
   "en": "Its income",
   "de": "Ihr Einkommen"
@@ -53578,10 +53410,6 @@
  "te_pa_pvg_aml_launder_v": {
   "en": "#P None#!",
   "de": "#P Keine#!"
- },
- "te_pa_pvg_apg_ceil": {
-  "en": "[concept_te_pa_rb_admin] ceiling",
-  "de": "Obergrenze: [concept_te_pa_rb_admin]"
  },
  "te_pa_pvg_apg_coop": {
   "en": "Cooperation",
@@ -53611,10 +53439,6 @@
   "en": "None until Armed, then Unlocated",
   "de": "Keiner bis „Bewaffnet“, dann nicht aufgespürt"
  },
- "te_pa_pvg_asm_ceil": {
-  "en": "[Concept('concept_te_pa_open_body','Open body')] ceiling",
-  "de": "Obergrenze: [Concept('concept_te_pa_open_body','Offener Verband')]"
- },
  "te_pa_pvg_asm_ceil_v": {
   "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_asm_ceiling')|0]#! lower",
   "de": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_asm_ceiling')|0]#! niedriger"
@@ -53634,6 +53458,10 @@
  "te_pa_pvg_at_15": {
   "en": "at fifteen years",
   "de": "nach fünfzehn Jahren"
+ },
+ "te_pa_pvg_at_most": {
+  "en": "at most",
+  "de": "höchstens"
  },
  "te_pa_pvg_axis_auth": {
   "en": "authority",
@@ -53707,9 +53535,9 @@
   "en": "Met, adds no Regional Leverage",
   "de": "Erfüllt, bringt kein Regionales Druckmittel"
  },
- "te_pa_pvg_blk_ceil": {
-  "en": "[concept_te_pa_rb_devboard] ceiling",
-  "de": "Obergrenze: [concept_te_pa_rb_devboard]"
+ "te_pa_pvg_blocked": {
+  "en": "Blocked",
+  "de": "Gesperrt"
  },
  "te_pa_pvg_bmil_tt": {
   "en": "The organization's [Concept('concept_te_pa_militancy','militancy')] rises with its [concept_te_pa_pv_burden]. The first figure is today's, and the second is the figure with this liability imposed.",
@@ -53726,6 +53554,10 @@
  "te_pa_pvg_burden_tt": {
   "en": "The summed weight of the liabilities imposed on the actor against its will. The first figure is today's, and the second is the figure with this one imposed.",
   "de": "Das Gesamtgewicht der Auflagen, die dem Akteur gegen seinen Willen auferlegt werden. Die erste Zahl ist die heutige, die zweite gilt, wenn diese hier auferlegt wird."
+ },
+ "te_pa_pvg_by_agreement": {
+  "en": "by agreement",
+  "de": "per Vereinbarung"
  },
  "te_pa_pvg_cancel": {
   "en": "Cancel",
@@ -53815,10 +53647,6 @@
   "en": "$ig_petty_bourgeoisie$, #R -2#! approval, fading",
   "de": "$ig_petty_bourgeoisie$, #R -2#! Zustimmung, abklingend"
  },
- "te_pa_pvg_cor_ceil": {
-  "en": "Pipeline ceiling",
-  "de": "Obergrenze der Schmuggelrouten"
- },
  "te_pa_pvg_covert_no": {
   "en": "Open",
   "de": "Offen"
@@ -53846,10 +53674,6 @@
  "te_pa_pvg_csp_shield_tt": {
   "en": "How much its Bought Officials and Connections still shield it from Prosecute.",
   "de": "Wie sehr ihre Bestochenen Beamten und Beziehungen sie noch vor Anklagen schützen."
- },
- "te_pa_pvg_cus_ceil": {
-  "en": "Pipeline ceiling",
-  "de": "Obergrenze der Schmuggelrouten"
  },
  "te_pa_pvg_cus_ports": {
   "en": "Ports in its coastal states",
@@ -53879,17 +53703,13 @@
   "en": "Not open to us",
   "de": "Uns nicht zugänglich"
  },
- "te_pa_pvg_dep_others": {
-  "en": "Other organizations",
-  "de": "Andere Organisationen"
- },
- "te_pa_pvg_dep_others_tt": {
+ "te_pa_pvg_dep_oceil_cells_tt": {
   "en": "Every other organization in the country, of any interest group, has its cells' and armed wing's ceilings this much lower while the auxiliaries patrol.",
-  "de": "Bei jeder anderen Organisation im Land, gleich welcher Interessengruppe, liegen die Obergrenzen ihrer geheimen Zellen und ihres bewaffneten Arms um diesen Betrag niedriger, solange die Hilfspolizisten patrouillieren."
+  "de": "Jede andere Organisation im Land, gleich welcher Interessengruppe, hat die Obergrenzen ihrer Zellen und ihres bewaffneten Arms um diesen Betrag niedriger, solange die Hilfspolizisten Streife gehen."
  },
- "te_pa_pvg_dep_others_v": {
-  "en": "Cells and armed wing #N -[GetPlayer.MakeScope.ScriptValue('te_pa_pv_dep_other_ceiling')|0]#!",
-  "de": "Geheimes Netzwerk und Bewaffneter Arm #N -[GetPlayer.MakeScope.ScriptValue('te_pa_pv_dep_other_ceiling')|0]#!"
+ "te_pa_pvg_dep_open": {
+  "en": "Open at any stage",
+  "de": "Offen auf jeder Stufe"
  },
  "te_pa_pvg_dna_conn": {
   "en": "Its Connections a year",
@@ -53911,10 +53731,6 @@
   "en": "after fifteen years of [concept_te_pa_pv_tenure]. The first figure is today's [concept_te_pa_pv_entr], and the second is the figure with this privilege in force.",
   "de": "nach fünfzehn Jahren [concept_te_pa_pv_tenure]. Die erste Zahl ist die heutige [concept_te_pa_pv_entr], die zweite gilt, wenn dieses Privileg in Kraft ist."
  },
- "te_pa_pvg_excl_ceil": {
-  "en": "[Concept('concept_te_pa_open_body','Open body')] ceiling",
-  "de": "Obergrenze: [Concept('concept_te_pa_open_body','Offener Verband')]"
- },
  "te_pa_pvg_excl_ceil_tt": {
   "en": "As its group's one body, the organization can grow this much stronger in the open.",
   "de": "Als einziger Verband ihrer Gruppe kann die Organisation in der Öffentlichkeit um diesen Betrag stärker wachsen."
@@ -53931,17 +53747,13 @@
   "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_excl_mil')|0]#! lower",
   "de": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_excl_mil')|0]#! niedriger"
  },
- "te_pa_pvg_excl_rivals": {
-  "en": "Its group's other organizations",
-  "de": "Die anderen Organisationen ihrer Gruppe"
- },
- "te_pa_pvg_excl_rivals_tt": {
+ "te_pa_pvg_excl_rceil_tt": {
   "en": "Every other organization backing its interest group has its open body's ceiling this much lower, and we can't recognize any of them while the grant holds.",
-  "de": "Bei jeder anderen Organisation, die ihre Interessengruppe unterstützt, liegt die Obergrenze ihres Offenen Verbands um diesen Betrag niedriger, und wir können keine von ihnen anerkennen, solange die Gewährung besteht."
+  "de": "Jede andere Organisation, die ihre Interessengruppe unterstützt, hat die Obergrenze ihres offenen Verbands um diesen Betrag niedriger, und wir können keine von ihnen anerkennen, solange die Verleihung gilt."
  },
- "te_pa_pvg_excl_rivals_v": {
-  "en": "Ceilings #N -[GetPlayer.MakeScope.ScriptValue('te_pa_pv_excl_rival_ceiling')|0]#!, never recognized",
-  "de": "Obergrenzen #N -[GetPlayer.MakeScope.ScriptValue('te_pa_pv_excl_rival_ceiling')|0]#!, nie anerkannt"
+ "te_pa_pvg_excl_rrecog": {
+  "en": "Rivals' recognition",
+  "de": "Anerkennung der Rivalen"
  },
  "te_pa_pvg_ext_bold_v": {
   "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_bd_ext_points')|0]#! higher",
@@ -53954,10 +53766,6 @@
  "te_pa_pvg_ext_cap_v": {
   "en": "#P +[GetPlayer.MakeScope.ScriptValue('te_pa_pv_ext_cn_more')|0]#! over its size's limit",
   "de": "#P +[GetPlayer.MakeScope.ScriptValue('te_pa_pv_ext_cn_more')|0]#! über dem Limit ihrer Größe"
- },
- "te_pa_pvg_ext_ceil": {
-  "en": "Concession ceilings",
-  "de": "Obergrenzen der Konzessionen"
  },
  "te_pa_pvg_ext_ceil_tt": {
   "en": "Each of its concessions abroad can grow this much stronger.",
@@ -53986,10 +53794,6 @@
  "te_pa_pvg_fis_aim_v": {
   "en": "Met, adds no Regional Leverage",
   "de": "Erfüllt, bringt kein Regionales Druckmittel"
- },
- "te_pa_pvg_fis_ceil": {
-  "en": "[concept_te_pa_rb_admin] ceiling",
-  "de": "Obergrenze: [concept_te_pa_rb_admin]"
  },
  "te_pa_pvg_fis_tax": {
   "en": "Tax capacity in its states",
@@ -54034,10 +53838,6 @@
  "te_pa_pvg_fund_pay_v": {
   "en": "Half its dues again",
   "de": "Weitere 50% ihrer Beiträge"
- },
- "te_pa_pvg_gfd_ceil": {
-  "en": "[concept_te_pa_rb_guard] ceiling",
-  "de": "Obergrenze: [concept_te_pa_rb_guard]"
  },
  "te_pa_pvg_gfd_enf": {
   "en": "Federal Enforcement",
@@ -54099,10 +53899,6 @@
   "en": "Met, adds no Regional Leverage",
   "de": "Erfüllt, bringt kein Regionales Druckmittel"
  },
- "te_pa_pvg_hrc_ceil": {
-  "en": "[concept_te_pa_rb_admin] ceiling",
-  "de": "Obergrenze: [concept_te_pa_rb_admin]"
- },
  "te_pa_pvg_hrc_lobby": {
   "en": "Under a unitary law",
   "de": "Unter einem Einheitsgesetz"
@@ -54115,10 +53911,6 @@
   "en": "Administration and relief",
   "de": "Verwaltung und Entlastung"
  },
- "te_pa_pvg_icp_ceil": {
-  "en": "[concept_te_pa_rb_devboard] ceiling",
-  "de": "Obergrenze: [concept_te_pa_rb_devboard]"
- },
  "te_pa_pvg_imp_appr_firm_on": {
   "en": "#R -[ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_imp_appr')|0]#! from the [ScriptContainer.MakeScope.Var('te_pa_r_exec').GetCharacter.GetInterestGroup.GetName] for five years",
   "de": "#R -[ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_imp_appr')|0]#! bei der Gruppe [ScriptContainer.MakeScope.Var('te_pa_r_exec').GetCharacter.GetInterestGroup.GetName] für fünf Jahre"
@@ -54126,6 +53918,14 @@
  "te_pa_pvg_imp_appr_firm_tt": {
   "en": "Moving against a firm the public thinks well of costs us the approval of its executive's interest group for five years. The cost is up to #v [GetPlayer.MakeScope.ScriptValue('te_pa_sa_backers_max')|0]#! points, in proportion to the firm's Standing above #v [GetPlayer.MakeScope.ScriptValue('te_pa_sa_cost_line')|0]#!. Some people at its seat also turn radical. At or below that Standing the public dislikes the firm, so no group objects and the seat gains loyalists instead.",
   "de": "Ein Vorgehen gegen ein Unternehmen, von dem die Öffentlichkeit viel hält, kostet uns für fünf Jahre die Zustimmung der Interessengruppe seines Geschäftsführers. Die Kosten betragen bis zu #v [GetPlayer.MakeScope.ScriptValue('te_pa_sa_backers_max')|0]#! Punkte, im Verhältnis dazu, wie weit das Ansehen des Unternehmens über #v [GetPlayer.MakeScope.ScriptValue('te_pa_sa_cost_line')|0]#! liegt. Manche Menschen an seinem Sitz radikalisieren sich außerdem. Bei diesem Ansehen oder darunter lehnt die Öffentlichkeit das Unternehmen ab, sodass keine Gruppe Einspruch erhebt und der Sitz stattdessen Loyalisten gewinnt."
+ },
+ "te_pa_pvg_imp_appr_noexec": {
+  "en": "None, with no executive",
+  "de": "Keine, da es keine Exekutive gibt"
+ },
+ "te_pa_pvg_imp_appr_noig": {
+  "en": "None, as it speaks for no interest group",
+  "de": "Keine, da sie für keine Interessengruppe spricht"
  },
  "te_pa_pvg_imp_appr_off": {
   "en": "None, at its Standing",
@@ -54136,8 +53936,8 @@
   "de": "#R -[ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_imp_appr')|0]#! bei der Gruppe [ScriptContainer.MakeScope.Var('te_pa_r_ma_ig').GetInterestGroup.GetName] für fünf Jahre"
  },
  "te_pa_pvg_imp_appr_org_tt": {
-  "en": "Moving against an organization the public thinks well of costs us the approval of its own interest group for five years. The cost is up to #v [GetPlayer.MakeScope.ScriptValue('te_pa_sa_backers_max')|0]#! points, in proportion to its Standing above #v [GetPlayer.MakeScope.ScriptValue('te_pa_sa_cost_line')|0]#!. At or below that Standing no group objects.",
-  "de": "Ein Vorgehen gegen eine Organisation, von der die Öffentlichkeit viel hält, kostet uns für fünf Jahre die Zustimmung ihrer eigenen Interessengruppe. Die Kosten betragen bis zu #v [GetPlayer.MakeScope.ScriptValue('te_pa_sa_backers_max')|0]#! Punkte, im Verhältnis dazu, wie weit ihr Ansehen über #v [GetPlayer.MakeScope.ScriptValue('te_pa_sa_cost_line')|0]#! liegt. Bei diesem Ansehen oder darunter erhebt keine Gruppe Einspruch."
+  "en": "Moving against an organization the public thinks well of costs us the approval of its own interest group for five years. The cost is up to #v [GetPlayer.MakeScope.ScriptValue('te_pa_sa_backers_max')|0]#! points, in proportion to its Standing above #v [GetPlayer.MakeScope.ScriptValue('te_pa_sa_cost_line')|0]#!. At or below that Standing no group objects, and none does while its movement influences no interest group.",
+  "de": "Ein Vorgehen gegen eine Organisation, von der die Öffentlichkeit viel hält, kostet uns für fünf Jahre die Zustimmung ihrer eigenen Interessengruppe. Die Kosten betragen bis zu #v [GetPlayer.MakeScope.ScriptValue('te_pa_sa_backers_max')|0]#! Punkte, im Verhältnis dazu, wie weit ihr Ansehen über #v [GetPlayer.MakeScope.ScriptValue('te_pa_sa_cost_line')|0]#! liegt. Bei diesem Ansehen oder darunter erhebt keine Gruppe Einspruch, und ebenso keine, solange ihre Bewegung keine Interessengruppe beeinflusst."
  },
  "te_pa_pvg_imp_once_bloc_tt": {
   "en": "Imposed against its will, the liability raises the bloc's Grievance and costs Favor with it. The button's hover lists each cost.",
@@ -54203,14 +54003,6 @@
   "en": "None",
   "de": "Keine"
  },
- "te_pa_pvg_ip_ceil": {
-  "en": "Laboratory and cartel ceilings",
-  "de": "Obergrenzen für Labor und Kartell"
- },
- "te_pa_pvg_ip_ceil_v": {
-  "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ip_ceiling')|0]#! lower",
-  "de": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ip_ceiling')|0]#! niedriger"
- },
  "te_pa_pvg_ip_lab": {
   "en": "Its [Concept('concept_te_pa_laboratory','laboratory')]",
   "de": "Sein [Concept('concept_te_pa_laboratory','Labor')]"
@@ -54240,8 +54032,8 @@
   "de": "Zustimmung"
  },
  "te_pa_pvg_l_bgriev": {
-  "en": "Grievance a year from Burden",
-  "de": "Missstand pro Jahr durch Last"
+  "en": "[concept_te_pa_grievance] a year from Burden",
+  "de": "[concept_te_pa_grievance] pro Jahr durch Last"
  },
  "te_pa_pvg_l_bmil": {
   "en": "[Concept('concept_te_pa_militancy','Militancy')] from Burden",
@@ -54251,6 +54043,10 @@
   "en": "[concept_te_pa_boldness] from Entrenchment",
   "de": "[concept_te_pa_boldness] durch Verfestigung"
  },
+ "te_pa_pvg_l_ceil": {
+  "en": "Ceilings",
+  "de": "Obergrenzen"
+ },
  "te_pa_pvg_l_favor": {
   "en": "Favor",
   "de": "Gunst"
@@ -54258,6 +54054,10 @@
  "te_pa_pvg_l_gives_bur": {
   "en": "Gives",
   "de": "Bringt"
+ },
+ "te_pa_pvg_l_goal": {
+  "en": "Goal pressure",
+  "de": "Zieldruck"
  },
  "te_pa_pvg_l_held": {
   "en": "Years held",
@@ -54271,6 +54071,10 @@
   "en": "Favor a year",
   "de": "Gunst pro Jahr"
  },
+ "te_pa_pvg_l_oceil": {
+  "en": "Others' ceilings",
+  "de": "Obergrenzen anderer"
+ },
  "te_pa_pvg_l_once": {
   "en": "At once",
   "de": "Sofort"
@@ -54278,6 +54082,10 @@
  "te_pa_pvg_l_part": {
   "en": "Its part of [concept_te_pa_pv_entr]",
   "de": "Sein Anteil an der [concept_te_pa_pv_entr]"
+ },
+ "te_pa_pvg_l_rceil": {
+  "en": "Rivals' ceilings",
+  "de": "Obergrenzen der Rivalen"
  },
  "te_pa_pvg_l_resent": {
   "en": "Resented by",
@@ -54298,6 +54106,10 @@
  "te_pa_pvg_l_rv_now": {
   "en": "Revoke cost",
   "de": "Entzugskosten"
+ },
+ "te_pa_pvg_l_upk": {
+  "en": "Upkeep",
+  "de": "Unterhalt"
  },
  "te_pa_pvg_l_upk_auth": {
   "en": "Upkeep",
@@ -54423,14 +54235,6 @@
   "en": "A cooperative bloc's State Guard damps the turmoil in its states. Under the bloc's own police it damps it more.",
   "de": "Die Landesgarde eines kooperativen Blocks dämpft die Unruhen in seinen Staaten. Unter der eigenen Polizei des Blocks dämpft sie sie stärker."
  },
- "te_pa_pvg_lpc_ceil": {
-  "en": "[concept_te_pa_rb_guard] ceiling",
-  "de": "Obergrenze: [concept_te_pa_rb_guard]"
- },
- "te_pa_pvg_mch_ceil": {
-  "en": "Bought Officials ceiling",
-  "de": "Obergrenze der Bestochenen Beamten"
- },
  "te_pa_pvg_mch_legit": {
   "en": "Legitimacy",
   "de": "Legitimität"
@@ -54442,10 +54246,6 @@
  "te_pa_pvg_mch_legit_v": {
   "en": "#P +[GetPlayer.MakeScope.ScriptValue('te_crim_pv_mch_legit')|0]#! at most",
   "de": "#P höchstens +[GetPlayer.MakeScope.ScriptValue('te_crim_pv_mch_legit')|0]#!"
- },
- "te_pa_pvg_mcr_ceil": {
-  "en": "Enforcers ceiling",
-  "de": "Obergrenze der Vollstrecker"
  },
  "te_pa_pvg_mcr_heat": {
   "en": "Heat's target",
@@ -54483,10 +54283,6 @@
   "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_media_stand')|0]#! higher",
   "de": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_media_stand')|0]#! höher"
  },
- "te_pa_pvg_min_ceil": {
-  "en": "[concept_te_pa_rb_caucus] ceiling",
-  "de": "Obergrenze: [concept_te_pa_rb_caucus]"
- },
  "te_pa_pvg_min_coop": {
   "en": "Cooperation",
   "de": "Zusammenarbeit"
@@ -54514,6 +54310,22 @@
  "te_pa_pvg_mus_unions_tt": {
   "en": "Its toughs break strikes, which weakens the unions in our politics.",
   "de": "Ihre Schläger brechen Streiks, was die Gewerkschaften in unserer Politik schwächt."
+ },
+ "te_pa_pvg_n_enforcers": {
+  "en": "Enforcers",
+  "de": "Vollstrecker"
+ },
+ "te_pa_pvg_n_officials": {
+  "en": "Bought Officials",
+  "de": "Bestochene Beamte"
+ },
+ "te_pa_pvg_n_pipeline": {
+  "en": "Pipeline",
+  "de": "Schmuggelroute"
+ },
+ "te_pa_pvg_n_rackets": {
+  "en": "Rackets",
+  "de": "Erpressungsgeschäfte"
  },
  "te_pa_pvg_neg_burden_tt": {
   "en": "An agreed liability adds nothing to the [concept_te_pa_pv_burden].",
@@ -54566,14 +54378,6 @@
  "te_pa_pvg_over_v": {
   "en": "Yes, at #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_line')|0]#! [concept_te_pa_pv_entr] times size or more",
   "de": "Ja, bei #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_line')|0]#! [concept_te_pa_pv_entr] mal Größe oder mehr"
- },
- "te_pa_pvg_ovo_cells": {
-  "en": "[Concept('concept_te_pa_cells','Cells')] ceiling",
-  "de": "Obergrenze: [Concept('concept_te_pa_cells','Geheime Zellen')]"
- },
- "te_pa_pvg_ovo_cells_v": {
-  "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovo_cell_ceiling')|0]#! lower",
-  "de": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovo_cell_ceiling')|0]#! niedriger"
  },
  "te_pa_pvg_ovo_covert": {
   "en": "Under our laws",
@@ -54631,25 +54435,9 @@
   "en": "The chance of exposure builds to its full size",
   "de": "Das Aufdeckungsrisiko steigt bis zur vollen Höhe an"
  },
- "te_pa_pvg_ovs_reg": {
-  "en": "[Concept('concept_te_pa_regulator','Captured regulator')] ceiling",
-  "de": "Obergrenze: [Concept('concept_te_pa_regulator','Vereinnahmte Aufsicht')]"
- },
- "te_pa_pvg_ovs_reg_v": {
-  "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovs_reg_ceiling')|0]#! lower",
-  "de": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovs_reg_ceiling')|0]#! niedriger"
- },
- "te_pa_pvg_pat_ceil": {
-  "en": "Ceilings",
-  "de": "Obergrenzen"
- },
- "te_pa_pvg_pat_ceil_tt": {
+ "te_pa_pvg_pat_ceil_open_tt": {
   "en": "Its [Concept('concept_te_pa_open_body','open body')] can grow larger, while its [Concept('concept_te_pa_cells','cells')] and [Concept('concept_te_pa_armed_wing','armed wing')] shrink.",
-  "de": "Ihr [Concept('concept_te_pa_open_body','offener Verband')] kann größer werden, während ihre [Concept('concept_te_pa_cells','geheimen Zellen')] und ihr [Concept('concept_te_pa_armed_wing','bewaffneter Arm')] schrumpfen."
- },
- "te_pa_pvg_pat_ceil_v": {
-  "en": "Open body #P +10#!, cells and armed wing #P -10#!",
-  "de": "Offener Verband #P +10#!, geheime Zellen und bewaffneter Arm #P -10#!"
+  "de": "Ihr [Concept('concept_te_pa_open_body','offener Verband')] kann größer werden, während ihre [Concept('concept_te_pa_cells','Zellen')] und ihr [Concept('concept_te_pa_armed_wing','bewaffneter Arm')] schrumpfen."
  },
  "te_pa_pvg_pat_conn": {
   "en": "Connections a year",
@@ -54687,10 +54475,6 @@
   "en": "Shut out",
   "de": "Ausgeschlossen"
  },
- "te_pa_pvg_pol_law_v": {
-  "en": "Pressed half as hard",
-  "de": "Nur halb so stark verfolgt"
- },
  "te_pa_pvg_pol_money": {
   "en": "Campaign money",
   "de": "Wahlkampfgeld"
@@ -54711,29 +54495,13 @@
   "en": "None",
   "de": "Keine"
  },
- "te_pa_pvg_proc_goals": {
-  "en": "[concept_te_pa_goal_survival] and [concept_te_pa_goal_market]",
-  "de": "[concept_te_pa_goal_survival] und [concept_te_pa_goal_market]"
- },
- "te_pa_pvg_proc_goals_tt": {
+ "te_pa_pvg_proc_goal_surv_tt": {
   "en": "With the state as an assured buyer, the firm presses half as hard for these goals. The payments follow the firm's share of the country's buildings, and they are held to 0.25% of GDP a year.",
-  "de": "Da der Staat ein sicherer Abnehmer ist, drängt das Unternehmen nur halb so stark auf diese Ziele. Die Zahlungen richten sich nach dem Anteil des Unternehmens an den Gebäuden des Landes und sind auf 0,25% des BIP im Jahr begrenzt."
- },
- "te_pa_pvg_proc_goals_v": {
-  "en": "Pressed half as hard",
-  "de": "Nur halb so stark verfolgt"
- },
- "te_pa_pvg_rap_ceil": {
-  "en": "[concept_te_pa_rb_caucus] ceiling",
-  "de": "Obergrenze: [concept_te_pa_rb_caucus]"
+  "de": "Mit dem Staat als sicherem Abnehmer verfolgt das Unternehmen diese Ziele nur halb so stark. Die Zahlungen richten sich nach dem Anteil des Unternehmens an den Gebäuden des Landes und sind auf 0,25% des BIP im Jahr begrenzt."
  },
  "te_pa_pvg_rap_lev_tt": {
   "en": "Fewer seats are less weight to throw against the capital, so its Regional Leverage is lower while it holds.",
   "de": "Weniger Sitze sind weniger Gewicht gegenüber der Hauptstadt, sodass ihr Regionales Druckmittel niedriger ist, solange es besteht."
- },
- "te_pa_pvg_rcl_ceil": {
-  "en": "[concept_te_pa_rb_admin] ceiling",
-  "de": "Obergrenze: [concept_te_pa_rb_admin]"
  },
  "te_pa_pvg_rcl_tax": {
   "en": "Tax capacity in its states",
@@ -54751,9 +54519,9 @@
   "en": "Met, adds no Regional Leverage",
   "de": "Erfüllt, bringt kein Regionales Druckmittel"
  },
- "te_pa_pvg_rco_ceil": {
-  "en": "[concept_te_pa_rb_admin] ceiling",
-  "de": "Obergrenze: [concept_te_pa_rb_admin]"
+ "te_pa_pvg_rcv_ends": {
+  "en": "and one running ends",
+  "de": "und ein laufender endet"
  },
  "te_pa_pvg_rcv_hold": {
   "en": "Its holdings",
@@ -54778,10 +54546,6 @@
  "te_pa_pvg_rcv_mr_v": {
   "en": "Ended, cannot begin",
   "de": "Beendet, kann nicht beginnen"
- },
- "te_pa_pvg_recog_ceil": {
-  "en": "[Concept('concept_te_pa_open_body','Open body')] ceiling",
-  "de": "Obergrenze: [Concept('concept_te_pa_open_body','Offener Verband')]"
  },
  "te_pa_pvg_recog_ceil_v": {
   "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_org_recog')|0]#! higher",
@@ -54847,13 +54611,9 @@
   "en": "Not open to us",
   "de": "Uns nicht zugänglich"
  },
- "te_pa_pvg_rsg_reg": {
-  "en": "[Concept('concept_te_pa_regulator','Captured regulator')] ceiling",
-  "de": "Obergrenze: [Concept('concept_te_pa_regulator','Vereinnahmte Aufsicht')]"
- },
- "te_pa_pvg_rsg_reg_tt": {
+ "te_pa_pvg_rsg_ceil_tt": {
   "en": "With the industry writing its own rules, the firm's hold on the regulator can grow this much larger.",
-  "de": "Da die Branche ihre eigenen Regeln schreibt, kann der Einfluss des Unternehmens auf die Aufsicht um diesen Betrag größer werden."
+  "de": "Da die Branche ihre eigenen Regeln schreibt, kann der Einfluss des Unternehmens auf die Aufsicht um diesen Betrag wachsen."
  },
  "te_pa_pvg_rsv_clout": {
   "en": "Its interest group's clout",
@@ -54884,16 +54644,8 @@
   "de": "Nach fünfzehn Jahren:"
  },
  "te_pa_pvg_rv_tt": {
-  "en": "Revoking a privilege raises the actor's Grievance and costs its Favor, and its executive's interest group approves of us less for five years. The cost doubles over fifteen years of [concept_te_pa_pv_tenure], and it rises with the actor's other privileges. An [concept_te_pa_pv_entitled] firm also gains half its [concept_te_pa_pv_entr] in Grievance. The figure for fifteen years assumes nothing else changes.",
-  "de": "Der Entzug eines Privilegs erhöht den Missstand des Akteurs und kostet ihn Gunst, und die Zustimmung der Interessengruppe seiner Führung zu uns sinkt fünf Jahre lang. Die Kosten verdoppeln sich im Lauf von fünfzehn Jahren [concept_te_pa_pv_tenure] und steigen mit den anderen Privilegien des Akteurs. Hat das Unternehmen eine [concept_te_pa_pv_entitled], erhält es außerdem die Hälfte seiner [concept_te_pa_pv_entr] als Missstand hinzu. Der Wert für fünfzehn Jahre setzt voraus, dass sich sonst nichts ändert."
- },
- "te_pa_pvg_scr_abroad_v": {
-  "en": "Pressed half as hard",
-  "de": "Nur halb so stark verfolgt"
- },
- "te_pa_pvg_scr_ceil": {
-  "en": "Concession ceilings",
-  "de": "Obergrenzen der Konzessionen"
+  "en": "Revoking a privilege raises the actor's Grievance and costs its Favor, and its executive's interest group approves of us less for five years. The cost doubles over fifteen years of [concept_te_pa_pv_tenure], and it rises with the actor's other privileges. An [concept_te_pa_pv_entitled] firm also gains half its [concept_te_pa_pv_entr] in Grievance. Favor it can't pay becomes Grievance, #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_rv_short_griev')|2]#! a point. The figure for fifteen years assumes nothing else changes.",
+  "de": "Der Entzug eines Privilegs erhöht den Missstand des Akteurs und kostet ihn Gunst, und die Zustimmung der Interessengruppe seiner Führung zu uns sinkt fünf Jahre lang. Die Kosten verdoppeln sich im Lauf von fünfzehn Jahren [concept_te_pa_pv_tenure] und steigen mit den anderen Privilegien des Akteurs. Hat das Unternehmen eine [concept_te_pa_pv_entitled], erhält es außerdem die Hälfte seiner [concept_te_pa_pv_entr] als Missstand hinzu. Gunst, die es nicht zahlen kann, wird zu Missstand, #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_rv_short_griev')|2]#! je Punkt. Der Wert für fünfzehn Jahre setzt voraus, dass sich sonst nichts ändert."
  },
  "te_pa_pvg_scr_ceil_v": {
   "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_scr_cn_ceiling')|0]#! lower",
@@ -54911,25 +54663,17 @@
   "en": "None",
   "de": "Keine"
  },
- "te_pa_pvg_seat_ceil": {
-  "en": "Press and foundation ceilings",
-  "de": "Obergrenzen für Presse und Stiftung"
- },
- "te_pa_pvg_seat_ceil_tt": {
+ "te_pa_pvg_seat_ceil_press_tt": {
   "en": "Its [Concept('concept_te_pa_press','press')] and [Concept('concept_te_pa_foundation','foundation')] can grow this much larger.",
-  "de": "Seine [Concept('concept_te_pa_press','Presse')] und [Concept('concept_te_pa_foundation','Stiftung')] können um diesen Betrag größer werden."
+  "de": "Ihre [Concept('concept_te_pa_press','Presse')] und ihre [Concept('concept_te_pa_foundation','Stiftung')] können um diesen Betrag größer werden."
  },
  "te_pa_pvg_seat_conn": {
   "en": "Connections a year",
   "de": "Beziehungen pro Jahr"
  },
- "te_pa_pvg_seat_law_tt": {
+ "te_pa_pvg_seat_goal_law_tt": {
   "en": "With a seat where laws are made, the firm presses 25% less hard for the laws it wants.",
-  "de": "Mit einem Sitz, wo Gesetze gemacht werden, drängt das Unternehmen 25% weniger stark auf die Gesetze, die es will."
- },
- "te_pa_pvg_seat_law_v": {
-  "en": "Pressed 25% less",
-  "de": "25% weniger stark verfolgt"
+  "de": "Mit einem Sitz dort, wo Gesetze gemacht werden, verfolgt das Unternehmen die Gesetze, die es will, um 25% weniger stark."
  },
  "te_pa_pvg_sez_aim": {
   "en": "Regional Development aim",
@@ -54946,10 +54690,6 @@
  "te_pa_pvg_sez_build_tt": {
   "en": "Investors build faster where the rules are easier, in every member state of the bloc.",
   "de": "Investoren bauen dort schneller, wo die Regeln leichter sind, in jedem Mitgliedsstaat des Blocks."
- },
- "te_pa_pvg_sez_ceil": {
-  "en": "[concept_te_pa_rb_devboard] ceiling",
-  "de": "Obergrenze: [concept_te_pa_rb_devboard]"
  },
  "te_pa_pvg_side_liab_bloc": {
   "en": "A liability on #b [ScriptContainer.GetCustom('te_pa_ca_name')]#!.",
@@ -54999,6 +54739,10 @@
   "en": "Its Exposure",
   "de": "Seine Aufdeckung"
  },
+ "te_pa_pvg_tax_funds": {
+  "en": "[concept_te_pa_funds] growth",
+  "de": "Wachstum der [concept_te_pa_funds]"
+ },
  "te_pa_pvg_tax_funds_tt": {
   "en": "The treasury pays the firm #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_tax_funds_share')|%0]#! of what it keeps back from its earnings, each week, and the money reaches its Funds each quarter as state payments. The payments above are what it pays now.",
   "de": "Die Staatskasse zahlt dem Unternehmen jede Woche #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_tax_funds_share')|%0]#! dessen, was es von seinen Erträgen einbehält, und das Geld fließt jedes Quartal als Staatszahlungen in seine Mittel. Die oben genannten Zahlungen sind das, was sie derzeit zahlt."
@@ -55027,10 +54771,6 @@
   "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_media_attract')|%0]#! slower",
   "de": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_media_attract')|%0]#! langsamer"
  },
- "te_pa_pvg_thr_ceil": {
-  "en": "[Concept('concept_te_pa_open_body','Open body')] ceiling",
-  "de": "Obergrenze: [Concept('concept_te_pa_open_body','Offener Verband')]"
- },
  "te_pa_pvg_thr_ceil_v": {
   "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_thr_ceiling')|0]#! lower",
   "de": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_thr_ceiling')|0]#! niedriger"
@@ -55054,10 +54794,6 @@
  "te_pa_pvg_title": {
   "en": "Privileges and Liabilities",
   "de": "Privilegien und Auflagen"
- },
- "te_pa_pvg_trc_ceil": {
-  "en": "Rackets ceiling",
-  "de": "Obergrenze der Erpressungsgeschäfte"
  },
  "te_pa_pvg_trc_heat": {
   "en": "Heat's target",
@@ -55127,29 +54863,13 @@
   "en": "and our laws multiply it by",
   "de": "und unsere Gesetze multiplizieren ihn mit"
  },
- "te_pa_pvg_util_cartel": {
-  "en": "Cartel ceiling",
-  "de": "Obergrenze des Kartells"
- },
- "te_pa_pvg_util_cartel_tt": {
+ "te_pa_pvg_util_ceil_tt": {
   "en": "However the other terms add up, the firm's cartel can grow no stronger than this.",
-  "de": "Wie auch immer sich die übrigen Bedingungen summieren, das Kartell des Unternehmens kann nicht stärker werden als dies."
+  "de": "Wie auch immer die übrigen Bedingungen sich summieren, das Kartell des Unternehmens kann nicht stärker werden als dies."
  },
- "te_pa_pvg_util_cartel_v": {
-  "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_util_cartel_cap')|0]#! at most",
-  "de": "höchstens #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_util_cartel_cap')|0]#!"
- },
- "te_pa_pvg_util_dom_v": {
-  "en": "Pressed half as hard",
-  "de": "Nur halb so stark verfolgt"
- },
- "te_pa_pvg_util_surv_tt": {
+ "te_pa_pvg_util_goal_surv_tt": {
   "en": "Only by agreement: with a fair return assured, the firm fears failure half as much.",
-  "de": "Nur per Vereinbarung: Bei gesicherter angemessener Rendite fürchtet das Unternehmen das Scheitern nur halb so sehr."
- },
- "te_pa_pvg_util_surv_v": {
-  "en": "Pressed half as hard, by agreement",
-  "de": "Per Vereinbarung nur halb so stark unter Druck"
+  "de": "Nur per Vereinbarung: Mit einer gesicherten fairen Rendite fürchtet das Unternehmen den Zusammenbruch nur halb so sehr."
  },
  "te_pa_pvg_veto_aim": {
   "en": "Jurisdictional Autonomy aim",
@@ -55158,10 +54878,6 @@
  "te_pa_pvg_veto_aim_v": {
   "en": "Met, adds no Regional Leverage",
   "de": "Erfüllt, bringt kein Regionales Druckmittel"
- },
- "te_pa_pvg_veto_ceil": {
-  "en": "[concept_te_pa_rb_caucus] ceiling",
-  "de": "Obergrenze: [concept_te_pa_rb_caucus]"
  },
  "te_pa_pvg_veto_lev_tt": {
   "en": "A veto is power the bloc can use against the capital, so it adds to the bloc's Regional Leverage while it holds.",
@@ -55288,8 +55004,8 @@
   "de": "von #v [GetPlayer.MakeScope.ScriptValue('te_pa_pz_pv_max')|0]#!, die das Unternehmen übernehmen kann"
  },
  "te_pa_pz_amt_tt": {
-  "en": "#b Levels#!\\nHow many levels to hand over. Shift-click to change by five, Ctrl-click to go to the fewest or the most.",
-  "de": "#b Stufen#!\\nWie viele Stufen übergeben werden. Umschalt-Klick ändert um fünf, Strg-Klick springt zum Mindest- oder Höchstwert."
+  "en": "#b Levels#!\\nHow many levels to hand over. Shift-click to change by ten, Alt-click by a hundred, Ctrl-click to go to the fewest or the most.",
+  "de": "#b Stufen#!\\nWie viele Stufen übergeben werden. Umschalt-Klick ändert um zehn, Alt-Klick um hundert, Strg-Klick springt zum Mindest- oder Höchstwert."
  },
  "te_pa_pz_cf_disc": {
   "en": "Sell [SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_pz_pv_k'), '(CFixedPoint)1' ), 'te_pa_pz_one_level', 'te_pa_pz_pv_n_levels' )] at a discount for @money!#v [GetPlayer.MakeScope.ScriptValue('te_pa_pz_pv_pay')|K]#!, and the firm earns #v [GetPlayer.MakeScope.ScriptValue('te_pa_pz_pv_fv')|0]#! [concept_te_pa_favor].",
@@ -55364,8 +55080,8 @@
   "de": "Nicht unter $law_cooperative_ownership$, das private Beteiligungen kollektiviert."
  },
  "te_pa_pz_less_btn_tt": {
-  "en": "#b Fewer Levels#!\\nShift-click: five fewer. Ctrl-click: one.\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)1' ) ).End )]",
-  "de": "#b Weniger Stufen#!\\nUmschalt-Klick: fünf weniger. Strg-Klick: eine.\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
+  "en": "#b Fewer Levels#!\\nShift-click: ten fewer. Alt-click: a hundred fewer. Ctrl-click: one.\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)1' ) ).End )]",
+  "de": "#b Weniger Stufen#!\\nUmschalt-Klick: zehn weniger. Alt-Klick: hundert weniger. Strg-Klick: eine.\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
  },
  "te_pa_pz_line_tt": {
   "en": "#b [ScriptContainer.GetCustom('te_pa_pz_bt_name')]#!\\nOur government owns #v [ScriptContainer.GetVariableValue('te_pa_pz_g')|0]#! of its #v [ScriptContainer.GetVariableValue('te_pa_pz_lv')|0]#! levels. A level sells for @money!#v [ScriptContainer.GetVariableValue('te_pa_pz_cost')|K]#!, what private investors would pay to privatize it.\\n[GetScriptedGui('te_pa_pz_pick_sgui').IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_pz_line', ScriptContainer.MakeScope ).End )]",
@@ -55388,8 +55104,8 @@
   "de": "Verkaufen"
  },
  "te_pa_pz_more_btn_tt": {
-  "en": "#b More Levels#!\\nShift-click: five more. Ctrl-click: the most the firm can take.\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)4' ) ).End )]",
-  "de": "#b Mehr Stufen#!\\nUmschalt-Klick: fünf mehr. Strg-Klick: so viele, wie das Unternehmen übernehmen kann.\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
+  "en": "#b More Levels#!\\nShift-click: ten more. Alt-click: a hundred more. Ctrl-click: the most the firm can take.\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)4' ) ).End )]",
+  "de": "#b Mehr Stufen#!\\nUmschalt-Klick: zehn mehr. Alt-Klick: hundert mehr. Strg-Klick: so viele, wie das Unternehmen übernehmen kann.\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
  },
  "te_pa_pz_more_tt": {
   "en": "The firm can take another level on these terms.",
@@ -56314,6 +56030,10 @@
  "te_pa_sum_cartel_card": {
   "en": "Its card under Holdings gives its ceiling, upkeep and where its strength is heading, and the state's actions against it.",
   "de": "Seine Karte unter „Beteiligungen“ nennt seine Obergrenze, seinen Unterhalt, wohin sich seine Stärke entwickelt, und die Maßnahmen des Staates gegen es."
+ },
+ "te_pa_sum_cartel_ceil": {
+  "en": "$te_pa_holding_cartel$: #v [ScriptContainer.GetVariableValue('te_pa_r_cartel')|0]#! of #v [ScriptContainer.GetVariableValue('te_pa_r_cartel_ceil')|0]#!",
+  "de": "$te_pa_holding_cartel$: #v [ScriptContainer.GetVariableValue('te_pa_r_cartel')|0]#! von #v [ScriptContainer.GetVariableValue('te_pa_r_cartel_ceil')|0]#!"
  },
  "te_pa_sum_cartel_none": {
   "en": "$te_pa_holding_cartel$: None",
@@ -58092,8 +57812,8 @@
   "de": "Der Block erhält [concept_te_pa_pv_rco]."
  },
  "te_rb_pv_revoke_cost_tt": {
-  "en": "Its [concept_te_pa_grievance] rises and its Favor falls by the revocation cost above, which grows with the years it has held the privilege and with its other privileges.",
-  "de": "Sein [concept_te_pa_grievance] steigt und seine Gunst sinkt um die oben genannten Entzugskosten, die mit den Jahren, die es das Privileg hält, und mit seinen anderen Privilegien wachsen."
+  "en": "Its [concept_te_pa_grievance] rises and its Favor falls by the revocation cost above, which grows with the years it has held the privilege and with its other privileges. Favor it can't pay becomes Grievance instead, #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_rv_short_griev')|2]#! for each point short.",
+  "de": "Sein [concept_te_pa_grievance] steigt und seine Gunst sinkt um die oben genannten Entzugskosten, die mit den Jahren, die es das Privileg hält, und mit seinen anderen Privilegien wachsen. Gunst, die es nicht zahlen kann, wird stattdessen zu Missstand, #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_rv_short_griev')|2]#! je fehlendem Punkt."
  },
  "te_rb_pv_sez_grant_btn": {
   "en": "Grant [GetPlayer.GetCustom('te_pa_gen_pv_name_sez')]",
@@ -60772,8 +60492,8 @@
   "de": "Internationale UN-Ordnung"
  },
  "un_hist_chart_auth_legend": {
-  "en": "#lore 0-100, one bar a year#!",
-  "de": "#lore 0–100, ein Balken pro Jahr#!"
+  "en": "#lore 0-100, one bar a year.#!",
+  "de": "#lore 0–100, ein Balken pro Jahr.#!"
  },
  "un_hist_chart_auth_title": {
   "en": "UN Authority",

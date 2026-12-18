@@ -1006,6 +1006,76 @@ ch_yearly_global_update = {
 		}
 		set_global_variable = { name = ch_census_own_raw value = yes }
 		set_global_variable = { name = ch_cached_global_art value = global_fine_art_production }
+		# Self-check, once a game: the fine-art import correction reads the right
+		# market (docs/testing/cultural-hegemony-playtest.md, Self-checks). Inline:
+		# one caller, and the scripted-effect count is at its warning line.
+		# ch_art_market_gdp matches a market's members against `prev`, which has to be
+		# the country the value is read in, not the country that ran the census. This
+		# picks a country in another market than the caller's, sums both markets' GDP
+		# here with saved scopes (which an effect can trust), and compares the value
+		# read in that country:
+		#   TE_SELF_CHECK OK ch_art_market      it is the country's own market's GDP
+		#   TE_SELF_CHECK BROKEN ch_art_market  it is not (the caller's market's, if
+		#                                       got = caller)
+		# No verdict, and another try at the next census, while there is no second
+		# market or the two sums are within 1 of each other: OK could not tell them apart.
+		if = {
+			limit = {
+				NOT = { has_global_variable = te_selfcheck_ch_art_market_done }
+				exists = market
+			}
+			save_temporary_scope_as = ch_sc_caller
+			random_country = {
+				limit = {
+					exists = market
+					NOT = { market = scope:ch_sc_caller.market }
+				}
+				save_temporary_scope_as = ch_sc_other
+				set_global_variable = { name = ch_sc_art_own value = 0 }
+				set_global_variable = { name = ch_sc_art_caller value = 0 }
+				every_country = {
+					limit = { exists = market }
+					if = {
+						limit = { market = scope:ch_sc_other.market }
+						change_global_variable = { name = ch_sc_art_own add = gdp }
+					}
+					else_if = {
+						limit = { market = scope:ch_sc_caller.market }
+						change_global_variable = { name = ch_sc_art_caller add = gdp }
+					}
+				}
+				set_global_variable = { name = ch_sc_art_got value = ch_art_market_gdp }
+				set_global_variable = { name = ch_sc_art_gap value = global_var:ch_sc_art_own }
+				change_global_variable = { name = ch_sc_art_gap subtract = global_var:ch_sc_art_caller }
+				set_global_variable = { name = ch_sc_art_miss value = global_var:ch_sc_art_got }
+				change_global_variable = { name = ch_sc_art_miss subtract = global_var:ch_sc_art_own }
+				if = {
+					limit = {
+						global_var:ch_sc_art_own > 1
+						OR = {
+							global_var:ch_sc_art_gap > 1
+							global_var:ch_sc_art_gap < -1
+						}
+					}
+					set_global_variable = { name = te_selfcheck_ch_art_market_done value = yes }
+					if = {
+						limit = {
+							global_var:ch_sc_art_miss <= 1
+							global_var:ch_sc_art_miss >= -1
+						}
+						debug_log = "TE_SELF_CHECK OK ch_art_market country=[THIS.GetCountry.GetTagName] got=[GetGlobalVariable('ch_sc_art_got').GetValue|0] own=[GetGlobalVariable('ch_sc_art_own').GetValue|0] caller=[GetGlobalVariable('ch_sc_art_caller').GetValue|0] (ch_art_market_gdp read at the census in another market's country is that market's GDP) date=[TimeKeeper.GetCurrentDate.GetString]"
+					}
+					else = {
+						debug_log = "TE_SELF_CHECK BROKEN ch_art_market country=[THIS.GetCountry.GetTagName] got=[GetGlobalVariable('ch_sc_art_got').GetValue|0] own=[GetGlobalVariable('ch_sc_art_own').GetValue|0] caller=[GetGlobalVariable('ch_sc_art_caller').GetValue|0] (ch_art_market_gdp read at the census is not the country's own market's GDP: prev is not the reading country there; take the fallback in docs/testing/cultural-hegemony-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
+					}
+				}
+				remove_global_variable = ch_sc_art_own
+				remove_global_variable = ch_sc_art_caller
+				remove_global_variable = ch_sc_art_got
+				remove_global_variable = ch_sc_art_gap
+				remove_global_variable = ch_sc_art_miss
+			}
+		}
 
 		# Clear stale rank slots
 		remove_global_variable = ch_rank_1

@@ -128,7 +128,10 @@ Contraception's spread (#2272, 2026-12-17): the census reads a drifted te_dg_con
 in the means and in the practices' erosion (te_demog_means, te_demog_pr_erosion_contraception), and the seed and the
 step set it (te_demog_medicine_at_target, te_demog_medicine_drift; CONTRACEPTION_DIGESTS, CONTRACEPTION_VARS). Every
 case seeds at the target and steps once with the same technologies, so te_dg_contra is the target and no number
-changes."""
+changes.
+
+Medicine through a reseed (#2282, 2026-12-18): te_demog_medicine_at_target sets access and each treatment only where
+the state holds none (MEDICINE_RESEED_DIGESTS). Every case seeds a state with none, so no number changes."""
 
 import functools
 import hashlib
@@ -422,6 +425,11 @@ CONTRACEPTION_DIGESTS = {
         "2f3cc576084ca83f8de2df0adaae590c2081a4c68942488724528944c2faff1b",
 }
 CONTRACEPTION_VARS = {"te_dg_contra"}
+# Medicine through a reseed (#2282; the docstring)
+MEDICINE_RESEED_DIGESTS = {
+    ("generated_effects", "te_demog_medicine_at_target"):
+        "b324a2667567009a9d75059379a7265eb153aceae5121a1518201b31198a7d4f",
+}
 REACH_VARS = {"te_dg_in_reach"}
 
 
@@ -637,6 +645,7 @@ class TestStepOneChangesNoNumber(unittest.TestCase):
                 want = MORTALITY_2234_DIGESTS.get((key, name), want)
                 want = YOUNG_ADULTS_DIGESTS.get((key, name), want)
                 want = CONTRACEPTION_DIGESTS.get((key, name), want)
+                want = MEDICINE_RESEED_DIGESTS.get((key, name), want)
                 self.assertEqual(self.now["blocks"][key][name], want, f"{key}: {name} changed")
 
     def test_the_walk_changes_only_by_its_three_calls(self):

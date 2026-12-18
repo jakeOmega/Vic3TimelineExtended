@@ -321,7 +321,10 @@ AUDITS: tuple[Audit, ...] = (
         "iterated pop's own choosing a country, a list's element or its own organization), one of those names "
         "filled from anything but the acting organization (`c_fill`), a law of a group that acts "
         "by kind, or a modifier that acts by kind; and either line past its "
-        "bound or not a plain number. It fails closed on what it cannot read: an event the mod does not define "
+        "bound or not a plain number. In both, harm chosen by enslavement (`b_enslaved`, `c_enslaved`, #2294): a "
+        "removal, a move, radicals, a change of culture or religion, or a wealth, literacy or qualification cut "
+        "below a limit in which `is_pop_type = slaves` holds or with `pop_type = slaves` as its argument; what frees "
+        "or helps the enslaved passes. It fails closed on what it cannot read: an event the mod does not define "
         "(`v_unresolved`, the snapshot holds no events), a call that names nothing the mod, the snapshot or the "
         "engine has (an event's, a button's or a journal entry's own fields are not calls), an entity nothing "
         "defines or named through a scope, and a modifier name no static modifier has "
@@ -464,12 +467,16 @@ AUDITS: tuple[Audit, ...] = (
         "keeps set are left out.",
         where="trailing on the read line; for a read passed as a `$PARAM$` argument, on the line of the "
               "call that passes it",
-        tags=("tooltip_walk",),
+        tags=("tooltip_walk", "tooltip_walk_new"),
         post_load=False,
         report=None,
         note="`--root <scripted GUI, event id or decision>` lists one root's flags with their call chains, "
              "then its reads of names other code keeps set, each with the write that keeps it: such a read "
              "logs only where that code has not yet run, as on a save from before the name (#2394). "
+             "`--base <ref> --strict` is a second check, preflight's `new-kept-vars` (on a pull request, "
+             "against its base): it flags those reads for the kept names the branch adds, the only ones a "
+             "save can lack, and takes the `(tooltip_walk_new)` comment, which the audit itself ignores and "
+             "never calls stale (#2404). "
              "It reads `script_call_graph.py` to tell which effects run outside a tooltip. Not on reload: "
              "a run takes about 25 s cold and 13 to 15 s warm.",
     ),
@@ -528,14 +535,35 @@ AUDITS: tuple[Audit, ...] = (
         "in `visible` / `possible` (use root and `scope:other_country`), or `scope:other_country` in "
         "`can_ratify` / `requirement_to_maintain` / `can_propose` (use source / target; first / "
         "second on a mutual article); or `scope:treaty` in the AI's `inherent_accept_score`, which has "
-        "no treaty (read it, the binding period included, in `contextual_accept_score`).",
+        "no treaty (read it, the binding period included, in `contextual_accept_score`); or, in either "
+        "accept score, `scope:other_country` / first / second on a directed article (it binds source "
+        "and target: save the other party first) or source / target on a mutual one.",
         post_load=False,
         where="trailing on the flagged line, for a read in `visible`, `possible`, `can_ratify`, "
-              "`requirement_to_maintain` or `can_propose`; a read in `evaluation_chance` or "
-              "`inherent_accept_score` takes none",
+              "`requirement_to_maintain` or `can_propose`, or a party scope in an accept score; a read "
+              "in `evaluation_chance`, or of `scope:treaty` in `inherent_accept_score`, takes none",
         tags=("treaty_scope",),
         report=None,
         note="Direct reads only: it does not open a scripted trigger or value the block calls.",
+    ),
+    Audit(
+        "hidden_trigger_scope_audit",
+        "A scope saved (`save_temporary_scope_as`, `save_scope_as`) inside a `hidden_trigger` and read as "
+        "`scope:X` outside it in the same trigger block. The plain read that enables a button has the "
+        "scope; the pass that builds its tooltip does not, so the hovered tooltip logs script errors every "
+        "frame, lists a met line as unmet and passes clauses unjudged (#2320). Pass what the clauses need "
+        "as arguments, or reach it through a link in each clause; keep in `hidden_trigger` only tests "
+        "whose saves nothing outside reads.",
+        post_load=False,
+        where="trailing on the flagged line (the first read outside, or the call that reads it) or on "
+              "the save's line",
+        tags=("hidden_scope",),
+        report=None,
+        note="Reads every scripted trigger and every trigger block of `common/` and `events/` holding a "
+             "`hidden_trigger`, and follows the mod's scripted triggers to any depth (a save in one "
+             "called inside the `hidden_trigger`, a read in one called outside). A name saved outside a "
+             "`hidden_trigger` too is not judged: whether such a save survives the tooltip's pass is "
+             "unverified. Names with a `$PARAM$` in them and script values are not followed. About 2 s.",
     ),
     Audit(
         "principle_tier_audit",
@@ -592,6 +620,23 @@ AUDITS: tuple[Audit, ...] = (
               "(a method's comment covers every building that uses it)",
         note="Builds a ModState from vanilla_parsed/ (about 7 s). Also fails when a building is "
              "skipped for exceeding the combination cap, since it went unaudited (#681).",
+        builds_mod_state=True,
+    ),
+    Audit(
+        "good_unlock_order_audit",
+        "A production method, combat unit, mobilization option, ship type or ship modification that takes "
+        "a good and unlocks in an earlier technology era than the first building any country can put up "
+        "that makes it (a company flagship, a unique or unbuildable building and a script-placed one do "
+        "not count as makers), or a good nothing open makes at all. A country that picks it runs short of "
+        "an input almost nobody can supply: Arcologies took Advanced Materials an era before its "
+        "fabricator (#2344).",
+        where="trailing on the consumer's opening line (the production method, unit type, mobilization "
+              "option, ship type or ship modification); it covers every good that consumer is flagged for",
+        tags=("good_unlock_order",),
+        note="Builds a small ModState from vanilla_parsed/ (about 1 s). Era is the grain: a consumer and a "
+             "producer of one era pass. A consumer behind a gate the files do not date (a principle, a "
+             "bloc identity, a monument) is listed in the report as not judged, and a flag whose "
+             "consumer, buildings and good are all vanilla's is listed and never fails.",
         builds_mod_state=True,
     ),
     # --- localization --------------------------------------------------------
@@ -680,10 +725,14 @@ AUDITS: tuple[Audit, ...] = (
     ),
     Audit(
         "long_tooltip_audit",
-        "Live GUI text or a tooltip over 500 rendered characters outside a How section. The rules "
-        "belong in How, or in a concept the tooltip links.",
+        "Live GUI text or a tooltip over 500 rendered characters outside a How section, a `GetCustom` "
+        "counted as its entry's longest loc line and a concept link as its name. The rules belong in "
+        "How, or in a concept the tooltip links.",
         where="trailing on the key's loc line",
         tags=("long_tooltip",),
+        note="Keys over the limit only since custom loc is counted (#2293) sit in "
+             "docs/audits/long_tooltip_backlog.json: each passes while no longer than recorded there. "
+             "Trim one, then run `--prune-backlog`; never add to the list.",
     ),
     Audit(
         "modifier_name_audit",

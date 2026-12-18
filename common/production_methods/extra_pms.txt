@@ -4853,7 +4853,7 @@ pm_national_labs = {
 		workforce_scaled = {
 			# Input goods
 			goods_input_paper_add = 15                           # Price:   30, Total cost:   450.0 (45.00%)
-			goods_input_electronic_components_add = 5            # Price:   80, Total cost:   400.0 (40.00%)
+			goods_input_radios_add = 5                           # Price:   80, Total cost:   400.0 (40.00%)
 			goods_input_electricity_add = 5                      # Price:   30, Total cost:   150.0 (15.00%)
 			# Output goods
 			# Total input cost: 1000.0

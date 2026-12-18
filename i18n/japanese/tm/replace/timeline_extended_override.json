@@ -131,6 +131,18 @@
   "en": "Art and Entertainment",
   "ja": "芸術・娯楽"
  },
+ "fraction_of_country_levels_owned_by_zaibatsu_ge_to_10_tt": {
+  "en": "[Concept('concept_building_level','$concept_building_levels|q$')] owned by the [glossary_zaibatsu] are greater than or equal to [SCOPE.ScriptValue('je_zaibatsu_possible_fraction_threshold')|v%0] of the [ROOT.GetCountry.GetAdjective] $concept_building_levels$ in farms, mines, industry, power and private infrastructure (currently [SCOPE.ScriptValue('fraction_of_country_levels_owned_by_zaibatsu')|v%])",
+  "ja": "[Concept('concept_building_level','$concept_building_levels|q$')]のうち[glossary_zaibatsu]が所有する分が、農場、鉱山、工業、電力、民間インフラにおける[ROOT.GetCountry.GetAdjective]の$concept_building_levels$の[SCOPE.ScriptValue('je_zaibatsu_possible_fraction_threshold')|v%0]以上である（現在：[SCOPE.ScriptValue('fraction_of_country_levels_owned_by_zaibatsu')|v%]）"
+ },
+ "fraction_of_country_levels_owned_by_zaibatsu_ge_to_25_tt": {
+  "en": "[Concept('concept_building_level','$concept_building_levels|q$')] owned by the [glossary_zaibatsu] are greater than or equal to [SCOPE.ScriptValue('je_zaibatsu_complete_fraction_threshold')|v%0] of the [ROOT.GetCountry.GetAdjective] $concept_building_levels$ in farms, mines, industry, power and private infrastructure (currently [SCOPE.ScriptValue('fraction_of_country_levels_owned_by_zaibatsu')|v%])",
+  "ja": "[Concept('concept_building_level','$concept_building_levels|q$')]のうち[glossary_zaibatsu]が所有する分が、農場、鉱山、工業、電力、民間インフラにおける[ROOT.GetCountry.GetAdjective]の$concept_building_levels$の[SCOPE.ScriptValue('je_zaibatsu_complete_fraction_threshold')|v%0]以上である（現在：[SCOPE.ScriptValue('fraction_of_country_levels_owned_by_zaibatsu')|v%]）"
+ },
+ "fraction_of_country_levels_owned_by_zaibatsu_less_than_10_tt": {
+  "en": "[Concept('concept_building_level','$concept_building_levels|q$')] owned by the [glossary_zaibatsu] are less than [SCOPE.ScriptValue('je_zaibatsu_possible_fraction_threshold')|v%0] of the [ROOT.GetCountry.GetAdjective] $concept_building_levels$ in farms, mines, industry, power and private infrastructure (currently [SCOPE.ScriptValue('fraction_of_country_levels_owned_by_zaibatsu')|v%])",
+  "ja": "[Concept('concept_building_level','$concept_building_levels|q$')]のうち[glossary_zaibatsu]が所有する分が、農場、鉱山、工業、電力、民間インフラにおける[ROOT.GetCountry.GetAdjective]の$concept_building_levels$の[SCOPE.ScriptValue('je_zaibatsu_possible_fraction_threshold')|v%0]未満である（現在：[SCOPE.ScriptValue('fraction_of_country_levels_owned_by_zaibatsu')|v%]）"
+ },
  "glass": {
   "en": "Glass and Plastics",
   "ja": "ガラス・プラスチック"

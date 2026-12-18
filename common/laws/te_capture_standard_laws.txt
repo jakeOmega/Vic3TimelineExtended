@@ -21,7 +21,9 @@
 # Mitigation Policies, or the AI's buttons (gw_effect_capture_standard_<n>,
 # common/scripted_effects/global_warming_effects.txt), with activate_law, which
 # skips can_enact. The laws are hidden (is_visible) and refuse enactment
-# (can_enact), so the Laws panel cannot start one. Each tier needs its method's
+# (can_enact), so the Laws panel cannot start one. The active law would still
+# draw a row on the Laws tab, so gui/00_te_laws_list.gui leaves the group's row
+# out of that list. Each tier needs its method's
 # technology; the panel's possible checks it, since activate_law does not.
 #
 # A law, not a country variable like the other climate policies, because a

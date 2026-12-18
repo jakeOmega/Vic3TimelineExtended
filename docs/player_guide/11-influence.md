@@ -864,10 +864,14 @@ The Shadow War and The Spy Who Was Caught stand in for the operations; see
 
 ### How the AI runs covert operations
 
-AI countries set their funding each month: none while idle, level 1 to keep
-operations alive when bankrupt, borrowing with bankruptcy under half a year
-away, or without rivals (and for a major power with a rival), level 3 for a great power with a rival or a major power at war, and
-level 5 for a great power at war. They launch rarely. Peacetime operations come
+AI countries set their funding each month. A great power holds level 3 at
+peace and level 5 at war; a major power holds level 2 at peace and level 3 at
+war. A lesser country funds nothing while idle and level 1 while it runs an
+operation, or level 2 if it holds a peopled colony or runs a nuclear program.
+For five years after an operation is exposed on its soil, an AI funds one level
+higher, and at least level 2. An AI that is bankrupt, or borrowing with
+bankruptcy under half a year away, drops to level 1 to keep its operations
+alive, or to none. They launch rarely. Peacetime operations come
 mostly from major and great powers, aimed at rivals or countries they feel
 antagonistic or domineering toward; espionage goes to countries with technology
 to steal or ahead in space, and a funded AI at war or in a play uses the wartime

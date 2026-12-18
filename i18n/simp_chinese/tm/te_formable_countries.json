@@ -331,6 +331,14 @@
   "en": "American Technate",
   "zh": "美利坚专家国"
  },
+ "dyn_c_arab_commonwealth": {
+  "en": "Arab Commonwealth",
+  "zh": "阿拉伯共同体"
+ },
+ "dyn_c_arab_commonwealth_adj": {
+  "en": "Arab",
+  "zh": "阿拉伯"
+ },
  "dyn_c_associated_trusts_of_america": {
   "en": "Associated Trusts of America",
   "zh": "美利坚联合托拉斯"
@@ -486,6 +494,22 @@
  "dyn_c_cosmic_soviet_union": {
   "en": "Cosmic Soviet Union",
   "zh": "宇宙苏维埃联盟"
+ },
+ "dyn_c_crescent_adj": {
+  "en": "Crescent",
+  "zh": "新月"
+ },
+ "dyn_c_crescent_federation": {
+  "en": "Crescent Federation",
+  "zh": "新月联邦"
+ },
+ "dyn_c_crescent_league": {
+  "en": "Crescent League",
+  "zh": "新月同盟"
+ },
+ "dyn_c_crescent_socialist_union": {
+  "en": "Crescent Socialist Union",
+  "zh": "新月社会主义联盟"
  },
  "dyn_c_crown_of_saint_stephen": {
   "en": "Crown of Saint Stephen",
@@ -691,6 +715,10 @@
   "en": "Ottoman",
   "zh": "奥斯曼"
  },
+ "dyn_c_ottoman_commonwealth": {
+  "en": "Ottoman Commonwealth",
+  "zh": "奥斯曼共同体"
+ },
  "dyn_c_pan_african_socialist_federation": {
   "en": "Pan-African Socialist Federation",
   "zh": "泛非社会主义联邦"
@@ -718,6 +746,14 @@
  "dyn_c_peoples_republic_of_indonesia": {
   "en": "People's Republic of Indonesia",
   "zh": "印度尼西亚人民共和国"
+ },
+ "dyn_c_persian_commonwealth": {
+  "en": "Persian Commonwealth",
+  "zh": "波斯共同体"
+ },
+ "dyn_c_persian_commonwealth_adj": {
+  "en": "Persian",
+  "zh": "波斯"
  },
  "dyn_c_polish_lithuanian_commonwealth": {
   "en": "Polish-Lithuanian Commonwealth",
@@ -786,6 +822,14 @@
  "dyn_c_state_and_district_of_america": {
   "en": "State and District of America",
   "zh": "美利坚州与特区"
+ },
+ "dyn_c_sublime_union": {
+  "en": "Sublime Union",
+  "zh": "崇高联盟"
+ },
+ "dyn_c_sublime_union_adj": {
+  "en": "Sublime",
+  "zh": "崇高"
  },
  "dyn_c_technocratic_republic_of_china": {
   "en": "Technocratic Republic of China",

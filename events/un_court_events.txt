@@ -24,6 +24,9 @@
 #               defy (un_court_comply / un_court_defy); a holder that voted
 #               for the referral may only obey
 #   un_court.3  to either party: what the court found, or what the holder did
+#   un_court.4  to the direct overlord of a holder that is another country's
+#               subject and chose to obey: allow the cession or forbid it
+#               (#2357). It carries scope:un_crt_overlord, itself, on to .3
 # ============================================================================
 
 # The court sits.
@@ -86,6 +89,15 @@ un_court.2 = {
 		exists = scope:un_resolution
 	}
 
+	immediate = {
+		# Another country's subject: option A's cession goes to this overlord
+		# (un_court.4), whom the option's tooltip names.
+		if = {
+			limit = { un_court_cession_goes_to_overlord = yes }
+			overlord = { save_scope_as = un_crt_overlord }
+		}
+	}
+
 	# Option A: obey the court and cede the state
 	option = {
 		name = un_court.2.a
@@ -110,7 +122,27 @@ un_court.2 = {
 				add = 2
 			}
 		}
-		un_court_comply = yes
+		# Another country's subject agrees, but its overlord must consent
+		# (#2357): the cession goes to it as un_court.4, which carries the
+		# ruling out or forbids it and pays for the defiance itself. Before,
+		# the state changed hands with no word to the overlord. Asked again
+		# here, since the answer can come three months after the event
+		# arrived; a ruling already moot is struck off by un_court_comply.
+		if = {
+			limit = {
+				un_court_cession_can_proceed = yes
+				un_court_cession_goes_to_overlord = yes
+				exists = scope:un_crt_overlord
+				is_direct_subject_of = scope:un_crt_overlord
+			}
+			custom_tooltip = un_court.2.a.overlord_tt
+			scope:un_crt_overlord = {
+				trigger_event = { id = un_court.4 popup = yes }
+			}
+		}
+		else = {
+			un_court_comply = yes
+		}
 	}
 
 	# Option B: defy the court. Not open to a holder that voted for the
@@ -230,7 +262,30 @@ un_court.3 = {
 				desc = un_court.3.d_advisory_holder_won
 				trigger = { scope:un_resolution ?= { has_tag = un_res_vetoed } }
 			}
-			# A binding ruling for the claimant, and the holder's answer.
+			# A binding ruling for the claimant, and the holder's answer. A
+			# holder that is another country's subject hears what its
+			# overlord did with the cession it agreed to (un_court.4, which
+			# saved scope:un_crt_overlord): the obeying holder of any other
+			# case is never sent this event.
+			triggered_desc = {
+				desc = un_court.3.d_allowed_holder
+				trigger = {
+					scope:un_resolution ?= { un_court_response_is = { RESPONSE = 1 } }
+					scope:un_crt_holder ?= this
+					exists = scope:un_crt_overlord
+				}
+			}
+			triggered_desc = {
+				desc = un_court.3.d_forbidden_claimant
+				trigger = {
+					scope:un_resolution ?= { un_court_response_is = { RESPONSE = 3 } }
+					scope:un_crt_claimant ?= this
+				}
+			}
+			triggered_desc = {
+				desc = un_court.3.d_forbidden_holder
+				trigger = { scope:un_resolution ?= { un_court_response_is = { RESPONSE = 3 } } }
+			}
 			triggered_desc = {
 				desc = un_court.3.d_obeyed
 				trigger = { scope:un_resolution ?= { un_court_response_is = { RESPONSE = 1 } } }
@@ -291,6 +346,155 @@ un_court.3 = {
 		else_if = {
 			limit = { scope:un_resolution ?= { un_court_response_is = { RESPONSE = 2 } } }
 			custom_tooltip = un_court_mandate_open_tt
+		}
+		# The holder's overlord forbade the cession: the mandate opens against
+		# the holder all the same, and both parties are told.
+		else_if = {
+			limit = { scope:un_resolution ?= { un_court_response_is = { RESPONSE = 3 } } }
+			if = {
+				limit = { scope:un_crt_claimant ?= this }
+				custom_tooltip = un_court_mandate_open_tt
+			}
+			else = {
+				custom_tooltip = un_court_defied_mandate_tt
+			}
+		}
+	}
+}
+
+# Our subject would obey the court: allow the cession or forbid it (#2357).
+# Sent by un_court.2's option A to the direct overlord of a holder that is
+# another country's subject, never the claimant's own
+# (un_court_cession_goes_to_overlord), player and AI alike. The subject keeps
+# its own answer: one that defies answers alone, as before.
+#   A  ALLOW (default): the holder cedes as un_court_comply has it, with the
+#      standing it earns, and hears so (un_court.3). Where the holder is no
+#      longer ours the ruling is carried out all the same, and where it can no
+#      longer be carried out it is struck off as moot.
+#   B  FORBID, while the holder is still ours and still holds the state
+#      (un_court_overlord_may_forbid): the holder keeps the state, the price
+#      of defiance falls on us (un_court_defiance_price), and the mandate
+#      opens against the holder, whose state it is. Both parties hear
+#      (un_court.3).
+# An AI overlord weighs what the holder's own weights do in un_court.2, and
+# its subject's liberty desire and a rivalry with the claimant besides.
+un_court.4 = {
+	type = country_event
+	placement = scope:un_crt_state
+
+	event_image = { texture = "gfx/event_pictures/international_court_chamber.dds" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	title = un_court.4.t
+	desc = un_court.4.d
+	flavor = un_court.4.f
+
+	duration = 3
+	is_popup = yes
+
+	trigger = {
+		exists = scope:un_crt_claimant
+		exists = scope:un_crt_holder
+		exists = scope:un_crt_state
+		exists = scope:un_crt_region
+		exists = scope:un_resolution
+	}
+
+	immediate = {
+		save_scope_as = un_crt_overlord
+	}
+
+	# Option A: let the subject cede the state
+	option = {
+		name = un_court.4.a
+		default_option = yes
+		ai_chance = {
+			base = 4
+			modifier = {
+				trigger = { has_law = law_type:law_humanitarian_regulations }
+				add = 3
+			}
+			modifier = {
+				trigger = { un_tier_at_least_strong = yes }
+				add = 2
+			}
+			modifier = {
+				trigger = {
+					OR = {
+						un_standing_tier_respected = yes
+						un_standing_tier_exemplary = yes
+					}
+				}
+				add = 2
+			}
+			# A subject straining to leave is not worth defying the court for.
+			modifier = {
+				trigger = { scope:un_crt_holder = { liberty_desire >= 50 } }
+				add = 2
+			}
+		}
+		if = {
+			limit = { un_court_cession_can_proceed = yes }
+			scope:un_crt_holder = { un_court_comply = yes }
+			hidden_effect = {
+				scope:un_crt_holder = { trigger_event = { id = un_court.3 } }
+			}
+		}
+		else = {
+			custom_tooltip = un_court.4.moot_tt
+			hidden_effect = {
+				scope:un_resolution ?= { set_variable = { name = un_res_court_verdict value = 3 } }
+				scope:un_crt_claimant ?= { trigger_event = { id = un_court.3 } }
+			}
+		}
+	}
+
+	# Option B: forbid the cession and answer for the defiance
+	option = {
+		name = un_court.4.b
+		trigger = { un_court_overlord_may_forbid = yes }
+		ai_chance = {
+			base = 2
+			modifier = {
+				trigger = { has_law = law_type:law_total_war }
+				add = 4
+			}
+			modifier = {
+				trigger = { has_diplomatic_pact = { who = scope:un_crt_claimant type = rivalry } }
+				add = 2
+			}
+			modifier = {
+				trigger = { un_tier_at_least_established = no }
+				add = 2
+			}
+		}
+		# We pay the price of defiance, since the choice was ours. The holder
+		# keeps the state and carries the record that opens a mandate, which
+		# is read on the state's owner (un_court_defiance_opens_mandate; the
+		# two variables un_court_defy writes). The resolution records the
+		# answer as 3, and both parties hear.
+		un_court_defiance_price = yes
+		custom_tooltip = {
+			text = un_court_forbidden_mandate_tt
+			scope:un_crt_holder = {
+				set_variable = {
+					name = un_court_defied_claimant
+					value = scope:un_crt_claimant
+					days = un_court_defiance_days
+				}
+				set_variable = {
+					name = un_court_defied_region
+					value = scope:un_crt_region
+					days = un_court_defiance_days
+				}
+			}
+		}
+		hidden_effect = {
+			scope:un_resolution ?= { set_variable = { name = un_res_court_response value = 3 } }
+			un_court_notify_parties = yes
 		}
 	}
 }

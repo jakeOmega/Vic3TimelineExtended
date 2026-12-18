@@ -336,7 +336,10 @@ class StructureTest(unittest.TestCase):
         # the record: from the rows (so a concession kept quietly stays out), all three fields or none, after them
         fx = _no_comments(_read(os.path.join(REPO, "common", "scripted_effects", "te_pa_abroad_effects.txt")))
         refresh = _txt_block(fx, "te_pa_ab_refresh")
-        self.assertGreater(refresh.index("te_pa_ab_worst_clear = yes"), refresh.rindex("LIST = te_pa_ab_out"))
+        # (issue #2383: the rows abroad are made by one of two effects, from the firms' own indexes or the world's)
+        self.assertGreater(refresh.index("te_pa_ab_worst_clear = yes"), refresh.rindex("te_pa_ab_out_by_"))
+        for maker in ("te_pa_ab_out_one", "te_pa_ab_out_by_index"):
+            self.assertIn("LIST = te_pa_ab_out", _txt_block(fx, maker))
         write = _txt_block(fx, "te_pa_ab_refresh")
         self.assertIn("variable = te_pa_ab_out", write)
         self.assertIn("order_by = te_pa_ab_trouble_order", write)
@@ -555,6 +558,8 @@ class StructureTest(unittest.TestCase):
         # (step 2 of the holding requests: the records' list and a record's tags and firm, te_pa_rec_effects.txt)
         keys = {k for k in keys - values - {"te_pa_pol_view", "te_pa_mv_view", "te_pa_ab_here", "te_pa_ab_out",
                                             "te_pa_ab_row", "te_pa_rec_rows", "te_pa_rec_firm", "te_pa_rec_town",
+                                            # issue #2383: the firm's own lists its page's cards read
+                                            "te_pa_rec_list", "te_pa_ab_mine",
                                             "te_pa_rec_found", "te_pa_rec_lab",
                                             # holding requests step 5: the page's Locals rows (the state card's kind-9
                                             # lines, te_pa_k_lc_mv) and their fields

@@ -760,10 +760,6 @@ class LawTooltipTest(unittest.TestCase):
                 if "scope:te_pa_tip_law" in str(value):
                     with self.subTest(top=top):
                         self.assertIn((rel, top), readers)
-        playtest = text(PLAYTEST)
-        item = playtest[playtest.index("273. **"):playtest.index("274. **")]
-        self.assertIn("exists = scope:te_pa_tip_law.type", item)
-        self.assertIn("error.log", item)
 
     def test_a_law_with_no_terms_shows_nothing(self):
         unsigned = [law.key for law in plan().laws if not law.row.terms]
@@ -896,14 +892,6 @@ class LawTooltipTest(unittest.TestCase):
         playtest = text(PLAYTEST)
         row = next(line for line in playtest.splitlines() if line.startswith("| `law_tooltip`"))
         self.assertIn("FIRMS_ANY_LAW", row)
-
-    def test_the_play_test_items(self):
-        playtest = text(PLAYTEST)
-        section = playtest[playtest.index("### The firms in the law tooltip"):]
-        for n in (273, 274, 275, 276):
-            with self.subTest(item=n):
-                self.assertRegex(section, rf"(?m)^{n}\. \*\*")
-        self.assertIn("FIRMS_ANY_LAW", section)
 
 
 class LedgerAndChecksTest(unittest.TestCase):

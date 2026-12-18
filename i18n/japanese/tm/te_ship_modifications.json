@@ -191,6 +191,30 @@
   "en": "Provisioning sufficient for several weeks of bluewater operations away from a tender.",
   "ja": "補給艦から離れて数週間の外洋作戦を行うのに十分な備蓄。"
  },
+ "ship_mod_autonomous_swarm_submarine_range_high": {
+  "en": "Self-Servicing Swarm",
+  "ja": "自己整備型スウォーム"
+ },
+ "ship_mod_autonomous_swarm_submarine_range_high_desc": {
+  "en": "The drones repair one another at sea and recharge from seabed nodes. A patrol lasts until the swarm is recalled.",
+  "ja": "ドローンは海中で互いを修理し、海底ノードから充電します。哨戒は、群れが呼び戻されるまで続きます。"
+ },
+ "ship_mod_autonomous_swarm_submarine_range_light": {
+  "en": "Tender Recharging",
+  "ja": "母艦での充電"
+ },
+ "ship_mod_autonomous_swarm_submarine_range_light_desc": {
+  "en": "The swarm returns to a tender to recharge and be serviced. Adequate for patrols within friendly waters.",
+  "ja": "群れは充電と整備のため母艦に戻ります。友好水域内の哨戒には十分です。"
+ },
+ "ship_mod_autonomous_swarm_submarine_range_medium": {
+  "en": "Seabed Recharging Nodes",
+  "ja": "海底充電ノード"
+ },
+ "ship_mod_autonomous_swarm_submarine_range_medium_desc": {
+  "en": "Recharging stations laid on the seabed along the patrol routes. The swarm can stay on station for months, anywhere on Earth.",
+  "ja": "哨戒ルートに沿って海底に設置された充電ステーション。群れは地球上のどこでも、数か月にわたって持ち場にとどまれます。"
+ },
  "ship_mod_expeditionary_sea_base_armor_high": {
   "en": "Hardened Mission Hull",
   "ja": "強化任務船体"
@@ -552,12 +576,12 @@
   "ja": "冷却材ポンプの流れを静かにした第二世代原子炉。より速く、より追跡されにくい。"
  },
  "ship_mod_nuclear_submarine_range_high": {
-  "en": "Indefinite Patrol Provisioning",
-  "ja": "無期限哨戒補給"
+  "en": "Extended Patrol Provisioning",
+  "ja": "長期哨戒補給"
  },
  "ship_mod_nuclear_submarine_range_high_desc": {
-  "en": "Onboard mass-balance and food-printing systems. Patrol duration is limited only by crew morale.",
-  "ja": "艦内での物質収支管理と食料印刷システムを備える。哨戒期間を制限するのは乗組員の士気だけ。"
+  "en": "The reactor makes the boat's air and fresh water, and stores fill every spare space. A patrol lasts as long as the food and the crew do.",
+  "ja": "原子炉が艦の空気と真水を作り出し、予備の空間はすべて貯蔵品で埋められます。哨戒は、食料と乗組員が持つ限り続きます。"
  },
  "ship_mod_nuclear_submarine_range_light": {
   "en": "Patrol Provisioning",

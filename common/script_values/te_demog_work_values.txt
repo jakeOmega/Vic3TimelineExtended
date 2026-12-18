@@ -277,7 +277,7 @@ te_demog_country_unemployment = {
 			multiply = state_population
 		}
 	}
-	divide = { value = total_population min = 1 }
+	divide = { value = te_demog_total_population min = 1 }
 }
 
 # ---- The panel (te_demog_sec_work, te_state_demog_work, the overview's working age; gui/te_demographics_widgets.gui)
