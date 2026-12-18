@@ -554,6 +554,9 @@ types covert_operations_widget_types
 			visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_di_n'), '(CFixedPoint)0' )]"
 			text = "je_iw_te_pa_di_none"
 		}
+		te_pa_di_covert_head = {
+			visible = "[GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_di_n'), '(CFixedPoint)0' )]"
+		}
 		flowcontainer = {
 			direction = vertical
 			ignoreinvisible = yes
@@ -685,10 +688,44 @@ types covert_operations_widget_types
 		}
 	}
 
+	### The investigations' column heads, in te_pa_di_covert_row's cells.
+	type te_pa_di_covert_head = flowcontainer {
+		direction = horizontal
+		ignoreinvisible = yes
+		spacing = 6
+		minimumsize = { 480 24 }
+
+		textbox = {
+			size = { 244 24 }
+			parentanchor = vcenter
+			align = left|nobaseline
+			using = covert_fontsize_row
+			text = "je_iw_te_pa_di_col_target"
+		}
+		textbox = {
+			size = { 46 24 }
+			parentanchor = vcenter
+			align = right|nobaseline
+			using = covert_fontsize_row
+			text = "je_iw_te_pa_di_col_power"
+			tooltip = "je_iw_te_pa_di_col_power_tt"
+		}
+		textbox = {
+			size = { 80 24 }
+			parentanchor = vcenter
+			align = center|nobaseline
+			using = covert_fontsize_row
+			text = "je_iw_te_pa_di_col_pri"
+			tooltip = "je_iw_te_pa_di_col_pri_tt"
+		}
+	}
+
 	### One investigation in the Covert tab: the actor's name, its figure and
 	### priority, the two steps and Call Off. The instance gives the actor's
-	### row as its datacontext and its name in block "di_name". 480: 180 +
-	### 6 + 110 + 6 + 24 + 20 + 24 + 6 + 84.
+	### row as its datacontext and its name in block "di_name". The cells, under
+	### te_pa_di_covert_head's (GUI review A4: "Exposure" is said once, in the
+	### head, so no name ends in "..."): 244 + 46 + 24 + 20 + 24 + 84 and
+	### 5 x 6 spacing = 472.
 	type te_pa_di_covert_row = flowcontainer {
 		visible = "[GetScriptedGui('te_pa_di_stop_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
 		direction = horizontal
@@ -697,7 +734,7 @@ types covert_operations_widget_types
 		minimumsize = { 480 26 }
 
 		textbox = {
-			size = { 180 24 }
+			size = { 244 24 }
 			parentanchor = vcenter
 			align = left|nobaseline
 			elide = right
@@ -705,9 +742,9 @@ types covert_operations_widget_types
 			block "di_name" {}
 		}
 		textbox = {
-			size = { 110 24 }
+			size = { 46 24 }
 			parentanchor = vcenter
-			align = left|nobaseline
+			align = right|nobaseline
 			elide = right
 			using = covert_fontsize_row
 			text = "je_iw_te_pa_di_row_power"
@@ -1836,7 +1873,7 @@ types covert_operations_widget_types
 
 			flowcontainer = {
 				direction = horizontal
-				spacing = 2
+				spacing = 4
 				parentanchor = left|vcenter
 
 				widget = {
@@ -1854,7 +1891,7 @@ types covert_operations_widget_types
 					}
 				}
 				default_progressbar_horizontal = {
-					size = { 58 12 }
+					size = { 54 12 }
 					parentanchor = vcenter
 					blockoverride "values" {
 						value = "[FixedPointToFloat( ScriptContainer.MakeScope.ScriptValue('covert_disp_net_strength_frac') )]"

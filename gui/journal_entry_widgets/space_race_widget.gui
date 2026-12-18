@@ -1508,6 +1508,8 @@ types space_race_widget_types
 		ignoreinvisible = yes
 		spacing = 1
 		margin = { 4 3 }
+		### The box runs the 480 column's width whichever view is up (GUI review B4).
+		minimumsize = { 480 -1 }
 		block "colony_visible" {}
 
 		background = {

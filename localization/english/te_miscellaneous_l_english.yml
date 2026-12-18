@@ -11770,7 +11770,7 @@
  te_np_jud_unset:0 "The score starts at the first monthly update."
  te_np_ov_div_cap:0 "Diversity"
  te_np_ov_div_fig:0 "[SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_div_state'), '(CFixedPoint)3' ), 'te_np_ov_div_fig_on', 'te_np_empty' )]"
- te_np_ov_div_fig_on:0 "#v [Country.MakeScope.ScriptValue('te_np_div_value')|0]#!"
+ te_np_ov_div_fig_on:0 "Score #v [Country.MakeScope.ScriptValue('te_np_div_value')|0]#!"
  te_np_ov_div_tt:0 "#header Regional Diversity#!\n[SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_div_state'), '(CFixedPoint)3' ), 'te_np_div_drag_tt', SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_div_state'), '(CFixedPoint)0' ), 'te_np_div_off', SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_div_state'), '(CFixedPoint)1' ), 'te_np_div_few', 'te_np_div_unset' ) ) )]"
  te_np_ov_div_word:0 "[SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_div_state'), '(CFixedPoint)3' ), 'te_np_ov_div_word_on', SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_div_state'), '(CFixedPoint)0' ), 'te_np_fric_word_off', SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_div_state'), '(CFixedPoint)1' ), 'te_np_ov_div_word_few', 'te_np_fric_word_unset' ) ) )]"
  te_np_ov_div_word_coh:0 "Cohesion #v [Country.MakeScope.ScriptValue('te_np_div_drag_abs')|%0]#!"
