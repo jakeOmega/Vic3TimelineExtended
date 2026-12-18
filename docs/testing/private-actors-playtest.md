@@ -7232,3 +7232,9 @@ given as `te_pa_row.var:te_pa_r_firm`.
       drive's figure; below a year's dues, none.
 1405. **Volunteers.** Compare the open body's next point price (its strength hover) on a movement at 0% and one at 50%
       activism: 1.25 and 0.75 times the base, all else equal.
+
+## Imposition approval with no interest group (2026-12-18)
+
+1401. **No group.** Impose Public Order Restrictions on an organization whose page reads "Its Group: none": the
+      Approval row reads "None, as it speaks for no interest group", not "Politically Unaligned". With a group, it
+      names the group as before.
