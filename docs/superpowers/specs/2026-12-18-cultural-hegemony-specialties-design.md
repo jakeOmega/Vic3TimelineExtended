@@ -222,12 +222,15 @@ No choice in this section should be able to do nothing, or do harm, without the 
 
 ## 5. Reach
 
-### 5.1 A new pull term: the audience
+### 5.1 The audience
 
-A country's raw pull gains an **Audience** term: the population of other countries whose primary culture shares its
-language, as a share of the world outside it, worth up to +20 (a shared language group counts a third). It is counted
-at the recount, for the countries on the leaderboard and those at 2% share or more, so the cost is a few dozen passes
-over the country list twice a year.
+A country's raw pull is multiplied by its **Audience**: the population of other countries whose primary culture shares
+its language, as a share of the world outside it (a shared language group counts a third). A tenth of the world or
+more gives the full +25%, added beside the pull multiplier. It is counted at the recount for every country, one pass
+over the country list each.
+
+As built (2026-12-18) it is a multiplier, not the flat +20 of the first draft: a flat term would hand a small country
+that shares a large neighbor's language as much pull as the neighbor's whole art output.
 
 ### 5.2 Reach between two countries
 
@@ -533,6 +536,12 @@ icons, Soft Power, Foremost's laurel and the six tie icons. They are listed in a
 the first of them is used.
 
 ## 12. Build order
+
+**Status, 2026-12-18.** Slice 1 is built and not yet seen in game: art exports, the Audience, reach on the world
+leader's benchmark, the lingua franca. Its additions to the panel are hovers only (the Art row, the Pull Multiplier
+row, the Benchmark icon); Art stays one row with production and exports in its hover, since each row reads its
+value every frame and a second row would double the walk. Reach does not yet scale movement pressure.
+`docs/systems/mod_systems/cultural_hegemony.md` has the as-built detail.
 
 Each slice ships on its own and leaves the system working.
 

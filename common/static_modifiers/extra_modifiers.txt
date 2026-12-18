@@ -6940,7 +6940,6 @@ cultural_hegemony_effect = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
 	country_mass_migration_attraction_mult = 0.0025  # REVIEWED 2026-05-06: Multiplied by cultural hegemony score - need 4% of global cultural influence to get +1% migration attraction
 	goods_output_tourism_mult = 0.01
-	goods_trade_advantage_fine_art_mult = 0.01
 	country_loyalists_from_legitimacy_mult = 0.01
 	country_leverage_generation_mult = 0.01
 	country_diplomatic_reputation_add = 0.1  # multiplied by the cultural hegemony score: 10% of global cultural influence gives +1

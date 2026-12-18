@@ -55,7 +55,7 @@ The sections below all start open:
 |---|---|---|
 | Top Cultural Powers | Open | A table of the ten largest cultural shares at the last recount: rank, flag, country, share, its change since that country's own share at the recount before (with an arrow up or down), and its political model as a colored swatch (hover it for the model). An arrow marks your row; hover a row for that country's pull components. When you are outside the top ten, Our Rank below the table gives your place. |
 | Cultural Programs | Open | Program Funding with its − and + buttons (hover the level for where its cap comes from), then a row for each program with Running or Idle and its button (International Cultural Outreach's row reads International Outreach). Hover a program's name for what it gives while it runs, and a button for what is missing and what it would do. While you lack Ministry of Culture Established, a line above the rows says so. |
-| Where Our Pull Comes From | Open | A bar for each component of your pull, with zero in the middle: gains fill to the right in green, penalties to the left in red, each against that component's usual range. Hover a row for the working behind the number and the bar's range. Cultural Pull from Art sits under Art Production when it is not zero, the Pull Multiplier closes the components, and Raw Score stands under the rule. |
+| Where Our Pull Comes From | Open | A bar for each component of your pull, with zero in the middle: gains fill to the right in green, penalties to the left in red, each against that component's usual range. Hover a row for the working behind the number and the bar's range. Cultural Pull from Art sits under Art when it is not zero, the Pull Multiplier closes the components, and Raw Score stands under the rule. |
 | Political Models of the World | Open | The pie of the world's political models and its legend, by short name. Hover a model for its full name and the laws that put a country in it. |
 | History | Open | Each political model's share of world cultural influence, stacked to 100% in one bar per year, over 5, 20 or 100 years, its legend by short name. Hover a bar for its date and all fifteen model shares. Every country sees the same history. Existing saves begin collecting at the next cultural recount; up to 100 annual snapshots are kept. |
 
@@ -90,7 +90,7 @@ country as a bar.
 
 | Component | How it counts |
 |---|---|
-| Art Production | Your fine art output, capped at your percentage share of world production, with diminishing returns above a third of world output. Free Speech, Church and State, LGBTQ+ Rights and Bodily Autonomy laws, Romanticism, Realism and Film change it through the Cultural Pull from Art modifier. |
+| Art | Your fine art output and your fine art exports, each capped at your percentage share of the world's, with diminishing returns above a third. Output counts half and exports in full, so art sold abroad is worth three times art kept at home. A member of a shared market is credited with the market's exports in proportion to the art it makes. Free Speech, Church and State, LGBTQ+ Rights and Bodily Autonomy laws, Romanticism, Realism and Film change it through the Cultural Pull from Art modifier. |
 | Prestige | Your prestige divided by 5, capped at your percentage share of world prestige. Recognized countries only. |
 | Standard of Living | Your average standard of living minus the world average (−5 to +20): in full for great powers, half for major powers, a quarter for minor powers, nothing below. |
 | Tech Leadership | +2 each time you research a technology no other country has yet, up to 30, fading by a tenth at each recount. |
@@ -104,7 +104,10 @@ The multiplier comes from your rank (great power +25%, major power +10%), laws
 (free trade, open borders and inclusive citizenship raise it; isolationist,
 exclusionary and repressive laws lower it), technologies such as Romanticism,
 Realism, Film and Television, the Ministry of Culture institution, programs and
-events. Wonders, megaprojects and grand monuments are described in [The extended
+events. Your **Audience** adds to it: the share of the world's people, outside
+your country, who live in countries whose primary culture shares your language.
+The bonus reaches +25% when they are a tenth of the world; a country that shares
+only your language group counts a third as much. It is counted at each recount. Wonders, megaprojects and grand monuments are described in [The extended
 timeline](02-timeline.md).
 
 ### What cultural dominance gives
@@ -116,7 +119,6 @@ grows in step with your share:
 |---|---|---|
 | Mass migration attraction | +2.5% | +6% |
 | Tourism output | +10% | +25% |
-| Trade advantage for fine art | +10% | +25% |
 | Loyalists from high legitimacy | +10% | +25% |
 | Power bloc leverage generation | +10% | +25% |
 | Diplomatic reputation | +1 | +2.5 |
@@ -130,8 +132,23 @@ Tourism itself is covered in [State tourism](08-states.md#state-tourism).
 Every country with the journal entry whose share trails the hegemon's by more
 than about three points carries the Foreign Cultural Benchmark modifier: its
 people measure their government against the leading power's, and legitimacy
-falls. The penalty grows with the gap. With the hegemon at 30% and you at 5%, it
-costs about 4 legitimacy. The hegemon never carries it. Tier V of the Education
+falls. The penalty grows with the gap and with the hegemon's **Reach** into
+your country. Reach starts at ×0.6 and rises with the ties between you: +0.5
+for a shared language (+0.2 for a shared language group only), +0.1 each for
+a shared heritage and for following the hegemon's state religion, +0.15 in the
+same power bloc and +0.25 as its subject. Your own Cultural Protectionism takes
+0.3 off. With the hegemon at 30% and you at 5%, the benchmark costs about 2
+legitimacy with no ties and about 4 with a shared language. The hegemon never
+carries it.
+
+The hegemon's language also becomes the world's **Lingua Franca**. It gains a
+point each year while the leading power speaks it, up to 30, and each point
+adds 0.01 to that power's Reach everywhere. A new leader that speaks the same
+language inherits it. Under a leader of another language it loses half a point
+a year, and at zero the new leader's language takes its place. Hover the
+Benchmark icon for the hegemon's Reach into your country.
+
+Tier V of the Education
 power bloc principle shrinks the penalty, and so does being a party to the UN
 Convention on Cultural Diversity: a quarter off at Contested, half at
 Established, three quarters at Strong and all of it at Supranational. A

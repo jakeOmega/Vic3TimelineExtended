@@ -1188,7 +1188,8 @@ class HegemonyBonusTest(unittest.TestCase):
         cls.fields = {k: float(v) for k, v in re.findall(r"^\s*(\w+) = (-?[\d.]+)\s*$", body, re.M)}
 
     def test_the_modifier_has_fields(self):
-        self.assertGreaterEqual(len(self.fields), 8)
+        # seven since 2026-12-18: fine art trade advantage went when exports began to feed pull
+        self.assertGreaterEqual(len(self.fields), 7)
         self.assertIn("country_mass_migration_attraction_mult", self.fields)
 
     def test_each_unit_equals_its_modifier_field(self):

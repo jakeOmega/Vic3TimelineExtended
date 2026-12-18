@@ -60,6 +60,42 @@ cultural_hegemony_tech_firsts_decay_mult = 0.9 # ~6.5 year half-life
 
 # Art share above this percentage of global production enters diminishing returns
 cultural_pull_art_dr_threshold = 33
+
+# Art counts twice over: what the country makes, and what it sells abroad, each
+# on the same min(absolute, share of the world) pattern. Exports weigh double
+# (owner, 2026-12-18): a country that exports none of its art keeps half the
+# old term, one that exports all of it gets one and a half times it.
+cultural_pull_art_production_weight = 0.5
+cultural_pull_art_export_weight = 1
+
+# Audience: other countries whose primary culture shares our language, by
+# their share of the world's people outside us. A tenth of the world or more is
+# the full bonus, a raw-pull multiplier beside country_cultural_pull_mult; a
+# shared language group counts a third. Counted at the census
+# (ch_census_audience), stored as var:ch_audience.
+ch_audience_full_share = 0.1
+ch_audience_max_mult = 0.25
+ch_audience_group_factor = 0.33
+
+# Reach: how hard the leading cultural power's culture lands in a country, a
+# multiplier on the Foreign Cultural Benchmark. Language is the largest tie
+# (owner, 2026-12-18).
+ch_reach_base = 0.6
+ch_reach_language = 0.5
+ch_reach_language_group = 0.2
+ch_reach_heritage = 0.1
+ch_reach_religion = 0.1
+ch_reach_bloc = 0.15
+ch_reach_subject = 0.25
+ch_reach_protectionism = -0.3
+ch_reach_floor = 0.1
+# The lingua franca: progress 0-30, a census adds half a point while the
+# leader's language holds it and takes a quarter while another leads; each
+# point is +0.01 reach for every power of that language.
+ch_lf_progress_max = 30
+ch_lf_step_up = 0.5
+ch_lf_step_down = -0.25
+ch_lf_reach_per_point = 0.01
 # Steepness of the Möbius diminishing-returns curve applied above the threshold.
 # Equals 50/1139, chosen so f(100) = 50 with f(33) = 33 and f'(33) = 1 (C¹-continuous).
 # Asymptote of the diminished share as x → ∞ is 33 + 1/c ≈ 55.78.
@@ -168,6 +204,17 @@ global_fine_art_production = {
 	every_market = {
 		mg:fine_art = {
 			add = market_goods_production
+		}
+	}
+	min = 1		# avoid divide by zero
+}
+
+# Total fine art exports across all markets
+global_fine_art_exports = {
+	value = 0
+	every_market = {
+		mg:fine_art = {
+			add = market_goods_exports
 		}
 	}
 	min = 1		# avoid divide by zero
@@ -288,23 +335,105 @@ country_art_share_pct_diminished = {
 	}
 }
 
-# Art: min(absolute production, diminished share of global * 100)
+# This country's market's fine art production and exports. A country with no
+# market (decentralized, not yet created) has neither.
+market_fine_art_production = {
+	value = 0
+	if = {
+		limit = { exists = market }
+		market = {
+			mg:fine_art = {
+				add = market_goods_production
+			}
+		}
+	}
+}
+
+market_fine_art_exports = {
+	value = 0
+	if = {
+		limit = { exists = market }
+		market = {
+			mg:fine_art = {
+				add = market_goods_exports
+			}
+		}
+	}
+}
+
+# Fine art this country exports: its market's exports, by its share of the
+# market's production (at most all of it). Exports are a market figure, so a
+# shared market's are divided among its members, as production is counted by
+# state to avoid the same overcount.
+country_fine_art_exports = {
+	value = country_fine_art_production
+	divide = {
+		value = market_fine_art_production
+		min = 1
+	}
+	max = 1
+	multiply = market_fine_art_exports
+	min = 0
+}
+
+# Share of the world's fine art exports (0-100 scale)
+country_art_export_share_pct = {
+	value = country_fine_art_exports
+	divide = global_fine_art_exports
+	multiply = 100
+}
+
+# The two terms as named values, before the art multiplier: the hover and
+# test_cultural_hegemony_share.py read them. cultural_pull_from_art is the same
+# sum written to read each walk once.
+cultural_pull_from_art_production_term = {
+	value = country_art_share_pct_diminished
+	max = country_fine_art_production
+	multiply = cultural_pull_art_production_weight
+}
+
+cultural_pull_from_art_export_term = {
+	value = country_art_export_share_pct
+	save_temporary_value_as = ch_art_x_share_named
+	max = cultural_pull_art_dr_threshold
+	add = {
+		value = scope:ch_art_x_share_named
+		subtract = cultural_pull_art_dr_threshold
+		min = 0
+		divide = {
+			value = 1
+			add = {
+				value = scope:ch_art_x_share_named
+				subtract = cultural_pull_art_dr_threshold
+				min = 0
+				multiply = cultural_pull_art_dr_steepness
+			}
+		}
+	}
+	max = country_fine_art_exports
+	multiply = cultural_pull_art_export_weight
+}
+
+# Art: production and exports, each min(absolute, diminished share of the
+# world * 100), weighted (cultural_pull_art_production_weight, _export_weight).
 # Uses `max = share` as a ceiling to cap absolute at share
 # Early game: absolute limits (high share but tiny global market)
 # Late game: share limits (massive production but fractional global share)
 # Above 33% global share the share cap follows the diminishing-returns curve.
 #
 # The production is a walk over every country's GDP and the world's production
-# one over every market, so each is read once and saved
+# and exports one each over every market, so each is read once and saved
 # (save_temporary_value_as, vanilla's form in command_values.txt and
-# 00_diplomacy_values.txt). The block computes the share, then the cap,
+# 00_diplomacy_values.txt). Each term computes its share, then the cap,
 # country_art_share_pct_diminished written without a branch:
 #   min(x, 33) + d / (1 + 0.04390 * d),  d = max(x - 33, 0)
 # which is x up to the threshold and the curve above it, the same operations
-# in the same order; then min(cap, production), which is min(production, cap).
-# It used to read the production four times and the world's three per call,
-# and cultural_pull_raw reads it (docs/audits/late_game_performance.md,
-# item 12). test_cultural_hegemony_share.py checks it against the named values.
+# in the same order; then min(cap, absolute), which is min(absolute, cap).
+# The export term is built in a nested block from the saved production and
+# added to the production term. It used to read the production four times and
+# the world's three per call, and cultural_pull_raw reads it
+# (docs/audits/late_game_performance.md, item 12).
+# test_cultural_hegemony_share.py checks it against the named values.
 cultural_pull_from_art = {
 	value = country_fine_art_production
 	save_temporary_value_as = ch_art_production
@@ -330,6 +459,42 @@ cultural_pull_from_art = {
 	}
 	# min(production, cap)
 	max = scope:ch_art_production
+	multiply = cultural_pull_art_production_weight
+	# the export term (cultural_pull_from_art_export_term)
+	add = {
+		# our exports (country_fine_art_exports)
+		value = scope:ch_art_production
+		divide = {
+			value = market_fine_art_production
+			min = 1
+		}
+		max = 1
+		multiply = market_fine_art_exports
+		min = 0
+		save_temporary_value_as = ch_art_exports
+		# the share of the world's exports, 0-100
+		divide = global_fine_art_exports
+		multiply = 100
+		save_temporary_value_as = ch_art_export_share
+		max = cultural_pull_art_dr_threshold
+		add = {
+			value = scope:ch_art_export_share
+			subtract = cultural_pull_art_dr_threshold
+			min = 0
+			divide = {
+				value = 1
+				add = {
+					value = scope:ch_art_export_share
+					subtract = cultural_pull_art_dr_threshold
+					min = 0
+					multiply = cultural_pull_art_dr_steepness
+				}
+			}
+		}
+		# min(exports, cap)
+		max = scope:ch_art_exports
+		multiply = cultural_pull_art_export_weight
+	}
 	# Apply modifier hook for art contribution
 	multiply = {
 		value = 1
@@ -564,12 +729,136 @@ cultural_pull_raw = {
 	add = cultural_pull_from_infamy
 	add = cultural_pull_from_stability
 	min = 0
-	# Apply general multiplier hook
+	# Apply general multiplier hook, and the audience beside it
 	multiply = {
 		value = 1
 		add = modifier:country_cultural_pull_mult
+		add = ch_audience_mult
 	}
 	min = 0
+}
+
+# The audience bonus, as the last census counted it (ch_census_audience).
+ch_audience_mult = {
+	value = 0
+	if = {
+		limit = { has_variable = ch_audience }
+		add = var:ch_audience
+	}
+}
+
+# A country's share of the world's people, for the census's audience sum.
+ch_population_share = {
+	value = 1
+	multiply = total_population_share
+}
+
+# var:ch_audience from the local sum of kindred population shares the census
+# builds (local_var:ch_aud_sum, group members already at a third), read in the
+# country's own scope: the sum over the world outside us, against
+# ch_audience_full_share, times ch_audience_max_mult.
+ch_audience_from_sum = {
+	value = local_var:ch_aud_sum
+	divide = {
+		value = 1
+		subtract = ch_population_share
+		min = 0.01
+	}
+	divide = ch_audience_full_share
+	min = 0
+	max = 1
+	multiply = ch_audience_max_mult
+}
+
+# Reach of the world's leading cultural power into this country
+# (global_var:ch_rank_1), 1 when there is no leader. Read in the country's own
+# scope; nothing here reads root.
+ch_reach_from_leader = {
+	value = ch_reach_base
+	if = {
+		limit = { NOT = { exists = global_var:ch_rank_1 } }
+		add = {
+			value = 1
+			subtract = ch_reach_base
+		}
+	}
+	else = {
+		if = {
+			limit = {
+				any_primary_culture = { shares_language_trait_with_any_primary_culture = global_var:ch_rank_1 }
+			}
+			add = ch_reach_language
+		}
+		else_if = {
+			limit = {
+				any_primary_culture = { shares_language_trait_group_with_any_primary_culture = global_var:ch_rank_1 }
+			}
+			add = ch_reach_language_group
+		}
+		if = {
+			limit = {
+				any_primary_culture = { shares_heritage_trait_with_any_primary_culture = global_var:ch_rank_1 }
+			}
+			add = ch_reach_heritage
+		}
+		if = {
+			limit = { country_has_state_religion = global_var:ch_rank_1.religion }
+			add = ch_reach_religion
+		}
+		if = {
+			limit = { is_in_same_power_bloc = global_var:ch_rank_1 }
+			add = ch_reach_bloc
+		}
+		if = {
+			limit = { is_subject_of = global_var:ch_rank_1 }
+			add = ch_reach_subject
+		}
+		add = ch_reach_lingua_franca
+		if = {
+			limit = { ch_active_cultural_protectionism = yes }
+			add = ch_reach_protectionism
+		}
+		min = ch_reach_floor
+	}
+}
+
+# What the lingua franca adds to the leader's reach, everywhere: its progress
+# while the leader's language holds it (the leader is the holder, or shares the
+# holder's language).
+ch_reach_lingua_franca = {
+	value = 0
+	if = {
+		limit = {
+			has_global_variable = ch_lf_progress
+			ch_leader_speaks_lingua_franca = yes
+		}
+		add = global_var:ch_lf_progress
+		multiply = ch_lf_reach_per_point
+	}
+}
+
+ch_leader_reach_display = {
+	value = ch_reach_from_leader
+	multiply = 100
+	round = yes
+	divide = 100
+}
+
+ch_lf_progress_display = {
+	value = 0
+	if = {
+		limit = { has_global_variable = ch_lf_progress }
+		add = global_var:ch_lf_progress
+	}
+	multiply = 10
+	round = yes
+	divide = 10
+}
+
+ch_audience_pct_display = {
+	value = ch_audience_mult
+	multiply = 100
+	round = yes
 }
 
 # The world total a country's share is measured against: every OTHER country's
@@ -693,6 +982,9 @@ cultural_hegemony_benchmark_mult = {
 		min = 0
 		max = cultural_hegemony_foreign_benchmark_max
 		multiply = ch_ideology_resistance_factor
+		# how hard the leader's culture lands here; never past the maximum
+		multiply = ch_reach_from_leader
+		max = cultural_hegemony_foreign_benchmark_max
 	}
 }
 
@@ -739,7 +1031,6 @@ ch_bonus_strength_display = {
 # when the two differ or a field has no unit, display value and hover line.
 ch_bonus_unit_country_mass_migration_attraction_mult = 0.0025
 ch_bonus_unit_goods_output_tourism_mult = 0.01
-ch_bonus_unit_goods_trade_advantage_fine_art_mult = 0.01
 ch_bonus_unit_country_loyalists_from_legitimacy_mult = 0.01
 ch_bonus_unit_country_leverage_generation_mult = 0.01
 ch_bonus_unit_country_diplomatic_reputation_add = 0.1
@@ -754,11 +1045,6 @@ ch_bonus_country_mass_migration_attraction_mult_display = {
 ch_bonus_goods_output_tourism_mult_display = {
 	value = ch_bonus_strength_display
 	multiply = ch_bonus_unit_goods_output_tourism_mult
-}
-
-ch_bonus_goods_trade_advantage_fine_art_mult_display = {
-	value = ch_bonus_strength_display
-	multiply = ch_bonus_unit_goods_trade_advantage_fine_art_mult
 }
 
 ch_bonus_country_loyalists_from_legitimacy_mult_display = {
@@ -840,6 +1126,30 @@ country_art_share_pct_display = {
 
 country_art_share_pct_diminished_display = {
 	value = country_art_share_pct_diminished
+	multiply = 10
+	round = yes
+	divide = 10
+}
+
+country_fine_art_exports_display = {
+	value = country_fine_art_exports
+	round = yes
+}
+
+global_fine_art_exports_display = {
+	value = global_fine_art_exports
+	round = yes
+}
+
+cultural_pull_from_art_production_term_display = {
+	value = cultural_pull_from_art_production_term
+	multiply = 10
+	round = yes
+	divide = 10
+}
+
+cultural_pull_from_art_export_term_display = {
+	value = cultural_pull_from_art_export_term
 	multiply = 10
 	round = yes
 	divide = 10
@@ -935,6 +1245,14 @@ cultural_pull_from_modifiers_display = {
 }
 
 ch_pull_mult_pct_display = {
+	value = modifier:country_cultural_pull_mult
+	add = ch_audience_mult
+	multiply = 100
+	round = yes
+}
+
+# The modifier's part of the Pull Multiplier alone, for the row's hover
+ch_pull_mult_only_pct_display = {
 	value = modifier:country_cultural_pull_mult
 	multiply = 100
 	round = yes

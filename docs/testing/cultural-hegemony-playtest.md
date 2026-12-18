@@ -75,3 +75,19 @@ The movement and its creation weight: `cultural_hegemony.md` § The Technocratic
 | **It disbands.** Enact Technocracy (or Algorithmic Governance) in a country with the movement. | The movement disbands within the engine's next movement update and does not reform while the law holds. | It lingers: `has_law_or_variant` did not match; use `has_law` on both laws. |
 | **The hegemon's push.** Under a technocratic leader with 15% or more of world culture, open a Technocratic Movement abroad. | Its activism shows the Technocratic model pressure (`ch_hegemon_model_pressure`), and the positivists or the transhumanists get it only where this movement is absent. | The push lands on the positivists while this movement exists: `ch_apply_hegemon_movement_pressure`'s Technocratic branch. |
 | **Hereditary Bureaucrats.** A country under Hereditary Bureaucrats with the movement. | Its activism has a line "Has Hereditary Bureaucrats", +0.1. | |
+
+## Art exports, the Audience and reach (2026-12-18)
+
+Slice 1 of `docs/superpowers/specs/2026-12-18-cultural-hegemony-specialties-design.md`. Built offline; none of it has
+been seen in game, and it has no self-check line yet.
+
+| Check | Expect | If it fails |
+|---|---|---|
+| **Exports are read.** As a country that exports fine art, hover the Art row. | "Fine art made" and "Fine art exported" lines, the exports and the world's exports both above zero, and the two "This gives" figures adding up to the row's value before the art multiplier. | Exports at 0 for an exporter: `market_goods_exports` under `mg:fine_art` does not read from a script value; fall back to `market_goods_sell_orders` less consumption, or weight production alone. |
+| **How much art crosses borders.** In a late observer save, compare the world's fine art exports with its production (the same hover on a few countries). | Enough trade that the leading exporters' export term is limited by their share, not by the absolute figure. | Very little art traded: lower the export weight or give the export term a floor (spec § 9). |
+| **A shared market.** As a customs-union member that makes little of the market's art, hover Art. | Its exports are a small slice of the market's, not all of them. | |
+| **The Audience.** Hover the Pull Multiplier as Great Britain, as Spain and as Japan. | An Audience line: large for Britain and Spain once the Americas are independent, near zero for Japan. It changes only at a recount. | Zero everywhere: `ch_population_share` (`multiply = total_population_share`) read 0 inside `change_local_variable`; store the share in a variable first. |
+| **Reach.** As a country that shares the leader's language, and as one with no ties, hover the Benchmark icon. | "Reach of the leading cultural power here" near ×1.1 and ×0.6, and the legitimacy loss in the same proportion. | The same reach everywhere: one of the tie triggers does not take `global_var:ch_rank_1` as its target; save the leader as a scope in the pulse and read `scope:`. |
+| **The lingua franca.** Let ten years pass under one leader, then read `ch_lf_progress` (the Lingua Franca concept's figures; the Benchmark hover's reach rises with it). | About 10 points, +0.1 reach for that leader everywhere. | |
+| **Who leads.** In an observer game to 1936, note the leader's share and how many countries hold 10% or more, against a game from before this change. | The spec's § 12 targets: usually under 30%, three or more countries at 10%. | Tune the two art weights and the Audience's size first. |
+
