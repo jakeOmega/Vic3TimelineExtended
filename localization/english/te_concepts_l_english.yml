@@ -2497,7 +2497,7 @@
  outreach_bureaucracy_cost:0 "Outreach Bureaucracy Cost"
  outreach_bureaucracy_cost_desc:0 "Modifies the [concept_bureaucracy] cost of outreach activities."
  overinvestment_modifier:0 "Overinvestment"
- overinvestment_modifier_desc:0 "Investors hold more capital than they can put to work, so pops stop paying into the investment pool. While the pool holds more than twice the country's yearly GDP, and until it is back to one year's GDP, 25% of the pool above half a year's GDP leaves the country each year."
+ overinvestment_modifier_desc:0 "Investors hold more capital than they can put to work, so pops stop paying into the investment pool. It lasts until the pool is back down to one year's GDP."
  partition_accepted_borders_modifier_desc:0 "The decision to accept inherited borders has brought diplomatic stability and international goodwill."
  partition_territorial_claims_modifier_desc:0 "Territorial claims against a neighboring nation have raised our [concept_prestige] but increased diplomatic tension."
  party_aam_aadmi:0 "Aam Aadmi Party"

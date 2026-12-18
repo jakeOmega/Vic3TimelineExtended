@@ -1800,7 +1800,10 @@ excess_private_construction_on_action = {
 		# met it. The variable is the episode: set at the entry, kept until the
 		# pool is back at or under GDP (Overinvestment's own exit). It is read
 		# below in the same pulse, which a modifier could not be, and a
-		# revolution's winner inherits it.
+		# revolution's winner inherits it. Nothing drains the stock: what
+		# hurt was the pops' weekly payments into a pool
+		# nobody spends, which Overinvestment stops, and the money stays for
+		# when the country can build again.
 		if = {
 			limit = {
 				gdp > 0
@@ -1829,19 +1832,6 @@ excess_private_construction_on_action = {
 			add_modifier = {
 				name = overinvestment_modifier
 			}
-		}
-		# Overinvestment stops the pops' contributions, but nothing spends a
-		# stock the queue can't: Britain's pool spent 1.12M a week against
-		# 154B. While idle, a quarter of the pool above half of GDP leaves each
-		# year (capital sent abroad), so a pool 458 times GDP is back to GDP in
-		# 24 years. If the inflow then refills it past twice GDP, the next
-		# pulse starts a new episode, so the pool stays within about a year of
-		# its inflow.
-		if = {
-			limit = {
-				has_variable = te_idle_pool
-			}
-			add_investment_pool = te_idle_pool_drain
 		}
 	}
 }

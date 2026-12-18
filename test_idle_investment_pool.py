@@ -1,5 +1,5 @@
 """Idle capital (#2737): Overinvestment's second way in, for a pool far above GDP that the private queue
-doesn't spend, and the yearly drain of the stock above GDP. Rule: docs/systems/mod_systems/construction.md
+doesn't spend. It stops the pops' payments into the pool and leaves the stock alone. Rule: docs/systems/mod_systems/construction.md
 § Excess Private Construction, "Idle capital"."""
 
 import unittest
@@ -73,8 +73,6 @@ def pulse(pool, gdp, idle, values):
     elif idle and pool <= gdp:
         idle = False
     overinvested = pool > gdp and idle
-    if idle:
-        pool += evaluate("te_idle_pool_drain", values, {"gdp": gdp, "investment_pool": pool})
     return pool, idle, overinvested
 
 
@@ -97,12 +95,8 @@ class IdlePoolScriptTests(unittest.TestCase):
         self.assertIn("has_variable = te_idle_pool", add)
         self.assertRegex(add, r"var:too_much_private_construction_cached > 1000")
 
-    def test_drain_runs_while_idle(self):
-        self.assertRegex(self.body, r"has_variable = te_idle_pool\s+\}\s+add_investment_pool = te_idle_pool_drain")
-
-    def test_drain_is_a_quarter_of_the_excess_and_never_a_gain(self):
-        self.assertAlmostEqual(evaluate("te_idle_pool_drain", self.values, {"gdp": 100, "investment_pool": 450}), -100)
-        self.assertEqual(evaluate("te_idle_pool_drain", self.values, {"gdp": 100, "investment_pool": 40}), 0)
+    def test_nothing_drains_the_stock(self):
+        self.assertNotIn("add_investment_pool", self.body)
 
 
 class IdlePoolModelTests(unittest.TestCase):
@@ -112,19 +106,14 @@ class IdlePoolModelTests(unittest.TestCase):
     def setUpClass(cls):
         cls.values = parse(VALUES)
 
-    def test_britain_2062_returns_to_gdp_in_24_years(self):
+    def test_britain_2062_stops_paying_in(self):
+        # 154B on a 336M GDP: Overinvestment from the first pulse, held while the pool is above GDP.
         gdp, pool, idle = 336.2e6, 154.08e9, False
-        years = 0
-        while True:
+        for _ in range(5):
             pool, idle, overinvested = pulse(pool, gdp, idle, self.values)
-            years += 1
-            if not idle:
-                break
             self.assertTrue(overinvested)
-            self.assertLess(years, 40)
-        self.assertLessEqual(pool, gdp)
-        self.assertGreaterEqual(pool, 0)
-        self.assertEqual(years, 25)  # 24 years of drain, and the pulse that finds it at GDP
+        # Once investors can spend it down to GDP, the episode ends.
+        self.assertEqual(pulse(gdp, gdp, idle, self.values), (gdp, False, False))
 
     def test_an_ordinary_pool_is_untouched(self):
         # A pool the market spends settles near 24 weeks of gross income, a small share of GDP.
@@ -137,16 +126,6 @@ class IdlePoolModelTests(unittest.TestCase):
         self.assertTrue(idle)  # entered above 2x, still above 1x: the episode holds
         _, idle, _ = pulse(1.5e9, gdp, False, self.values)
         self.assertFalse(idle)  # never above 2x: no episode
-
-    def test_an_inflow_that_outruns_the_pulse_stays_bounded(self):
-        # Britain's foreign profits, about 6B a year, flow in only in a year out of Overinvestment.
-        gdp, pool, idle, peak = 336.2e6, 154.08e9, False, 0.0
-        for _ in range(200):
-            pool, idle, overinvested = pulse(pool, gdp, idle, self.values)
-            if not overinvested:
-                pool += 6.06e9
-            peak = max(peak, pool) if _ > 30 else peak
-        self.assertLess(peak, 6.06e9 + 2 * gdp)
 
     def test_no_gdp_never_enters(self):
         self.assertEqual(pulse(5e6, 0, False, self.values), (5e6, False, False))

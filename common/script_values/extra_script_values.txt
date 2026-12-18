@@ -2098,24 +2098,6 @@ te_idle_pool_entry = {
 	multiply = 2
 }
 
-# The year's drain while idle: a quarter of the pool above half of GDP, as the
-# negative add that takes it, never a gain. Half, not all of GDP: a quarter of
-# the pool above GDP would never bring it down to GDP, the episode's exit.
-te_idle_pool_drain_share = 0.25
-
-te_idle_pool_drain_floor = {
-	value = gdp
-	multiply = 0.5
-}
-
-te_idle_pool_drain = {
-	value = investment_pool
-	subtract = te_idle_pool_drain_floor
-	multiply = te_idle_pool_drain_share
-	multiply = -1
-	max = 0
-}
-
 negative_state_min_cultural_acceptance_delta_add = {
 	value = -40
 	add = modifier:state_min_cultural_acceptance_delta_add
