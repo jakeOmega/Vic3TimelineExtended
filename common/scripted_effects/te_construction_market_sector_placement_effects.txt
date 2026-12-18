@@ -39,9 +39,9 @@ te_construction_market_place_site = {
 }
 
 # Country scope, market games (te_construction_market_on_weekly_pulse, and
-# wherever a site is removed). The capital always has a site. Sites can be
-# downsized, because direct games need that, so the player or the AI can remove
-# a market site, the capital's too; this puts the capital's back. It runs after
+# wherever a site is removed). The capital always has a site. Nobody may
+# downsize a market site (the site's can_downsize), but a new country, a moved
+# capital or a capital won in a war has none; this places it. It runs after
 # the pulse has sized the sites; the new one takes its laborer in the week and
 # is counted at the next pulse (te_construction_market_site_crew). A state
 # whose site was downsized away keeps the crew's mark until a site stands there
