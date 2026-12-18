@@ -27,7 +27,7 @@ What it writes (the hand-written logic is in te_demog_effects.txt / te_demog_val
                                                 x local_var:te_dg_norm_e5, then / 100000 (two steps keep a
                                                 small state precise); slots, then bands, class sums, the pool's
                                                 sums (phase 2 step 4)
-        te_demog_life_table, te_demog_set_growth_factor
+        te_demog_life_table, te_demog_life_table_realized, te_demog_set_growth_factor
         te_demog_old_age_pass                   the old-age threshold (phase 2 step 1), at the life table's end
         te_demog_enter_cal_band, te_demog_enter_bio_band
                                                 the sweep's calendar band (the working-age start) and biological
@@ -357,6 +357,37 @@ def life_table(o):
     # the open last interval (2026-10-20): the survivors at 150 live on at the last group's rates, still in te_dg_q<f|m>
     o("te_demog_lt_finish = { QF = local_var:te_dg_qf QM = local_var:te_dg_qm }")
     o("te_demog_old_age_pass = yes")
+    o("}")
+    o("")
+
+
+def life_table_realized(o):
+    """#2273 (owner, 2026-12-18): the shown life expectancy, e65 and infant mortality at the step's scaled rates, so they
+    include the deaths the engine adds on top of the census (pollution, devastation, severe starvation, events), which
+    the ring already takes. te_demog_life_table's forward pass without its other outputs: the NRR's sum and the old-age
+    threshold stay the model's (desired fertility and the pension ages read them)."""
+    o("# THIS = a state, at the end of te_demog_on_top_scales, once each natural cause's multiplier has taken its scale")
+    o("# (#2273): te_demog_life_table's forward pass again at those rates, into te_dg_e0 (with _e0f, _e0m), te_dg_e65 and")
+    o("# te_dg_imr, so the panel's figures count the deaths added on top of the census. The NRR's sum and the old-age")
+    o("# threshold are left as the model's table set them.")
+    o("te_demog_life_table_realized = {")
+    o("set_local_variable = { name = te_dg_lf value = 100000 }")
+    o("set_local_variable = { name = te_dg_lm value = 100000 }")
+    o("set_local_variable = { name = te_dg_pyf value = 0 }")
+    o("set_local_variable = { name = te_dg_pym value = 0 }")
+    for g, (start, width) in enumerate(P.GROUPS):
+        o(f"set_local_variable = {{ name = te_dg_g value = {g} }}")
+        o("te_demog_enter_group = yes")
+        if start == 65:
+            o("set_local_variable = { name = te_dg_l65f value = local_var:te_dg_lf }")
+            o("set_local_variable = { name = te_dg_l65m value = local_var:te_dg_lm }")
+            o("set_local_variable = { name = te_dg_py65f value = local_var:te_dg_pyf }")
+            o("set_local_variable = { name = te_dg_py65m value = local_var:te_dg_pym }")
+        if g == 0:
+            o("set_variable = { name = te_dg_imr value = { value = local_var:te_dg_qf add = local_var:te_dg_qm "
+              "divide = 200 } }")
+        o(f"te_demog_lt_group = {{ N = {width} FERTILE = no }}")
+    o("te_demog_lt_finish = { QF = local_var:te_dg_qf QM = local_var:te_dg_qm }")
     o("}")
     o("")
 
@@ -1170,6 +1201,7 @@ def render_effects(root=ROOT):
     bands_and_classes(o)
     normalizers(o)
     life_table(o)
+    life_table_realized(o)
     old_age_pass(o)
     work_bands(o)
     slot_births(o)
@@ -1379,10 +1411,12 @@ def absorbed_terms(o, root, literacy, mild):
     o(f"multiply = {lit(literacy)}")
     _mild_starvation(o, "state_birth_rate_mult", mild)
     o("}")
+    o("# #2273: and its workplace's lines (te_demog_pop_workplace_deaths), which hold the famine reserves'")
+    o("# te_demog_pop_country_absorbed_deaths: the census's work cause counts those deaths.")
     o("te_demog_pop_absorbed_deaths = {")
     o("value = 0")
     _mild_starvation(o, "state_mortality_mult", mild)
-    o("add = te_demog_pop_country_absorbed_deaths")
+    o("add = te_demog_pop_workplace_deaths")
     o("}")
     o("")
 
@@ -1570,12 +1604,60 @@ def absorbed_walk(o, root):
     o("")
 
 
+def _workplace_reads(t, reg, pairs, parents):
+    """The lines te_demog_pop_death_mult adds for an employed pop of type t at its workplace: its type's building line
+    and its workplace's building groups' lines (which carry working_conditions at the building's scale), gated on
+    employment and each group. [] where the type has none."""
+    groups = sorted({g for (g, pt) in pairs if pt in (None, t)})
+    work = [f"add = workplace.modifier:building_{t}_mortality_mult"] if f"building_{t}_mortality_mult" in reg else []
+    gated = []
+    for g in groups:
+        adds = []
+        for pt in (None, t):
+            if (g, pt) in pairs:
+                adds.append(f"add = workplace.modifier:building_group_{g}{'_' + pt if pt else ''}_mortality_mult")
+        if adds:
+            gated.append((g, adds))
+    if not (work or gated):
+        return []
+    out = ["if = {", "limit = {", "is_employed = yes", "exists = workplace", "}"] + work
+    for g, adds in gated:
+        out += ["if = {", f"limit = {{ workplace = {{ {_group_gate(g, parents)} }} }}"] + adds + ["}"]
+    return out + ["}"]
+
+
+def workplace_terms(o, workplace):
+    """#2273 (owner, 2026-12-18): under Full the census absorbs a pop's workplace mortality lines (vanilla's mine,
+    plantation and construction methods, working conditions, companies' and executives' lines, the Landowners' famine
+    reserves). The census's own work cause (WORK_BASE, industrial and mining accidents over everyone aged 15-64) already
+    counts those deaths, so the lines on top counted a miner twice: 9.8% of Britain's deaths in 1882. M nets them out
+    through the walk's absorbed sum (te_demog_pop_absorbed_deaths), as it did the famine reserves alone before, so they
+    move deaths between a state's workers and the rest instead of adding to them."""
+    o("# Pop scope (#2273): the pop's workplace mortality lines, as te_demog_pop_death_mult reads them: its type's")
+    o("# building line and its workplace's building groups' lines (which carry working_conditions at the building's")
+    o("# scale, and the owner's famine reserves). Under Full the census absorbs them (te_demog_pop_absorbed_deaths):")
+    o("# its own work cause already counts the deaths of industrial and mining accidents.")
+    o("te_demog_pop_workplace_deaths = {")
+    o("value = 0")
+    first = True
+    for t, lines in workplace.items():
+        if not lines:
+            continue
+        o(f"{'if' if first else 'else_if'} = {{")
+        first = False
+        o(f"limit = {{ is_pop_type = {t} }}")
+        for line in lines:
+            o(line)
+        o("}")
+    o("}")
+    o("")
+
+
 def engine_rate_terms(o, root):
     reg = registered_modifier_types(root)
     literacy = static_modifier(root, "literacy_penalty")["state_birth_rate_mult"]
     assert literacy == P.LITERACY_BIRTH_PENALTY, "literacy_penalty changed: update LITERACY_BIRTH_PENALTY"
     mild, severe = static_modifier(root, "starvation_penalty"), static_modifier(root, "severe_starvation_penalty")
-    absorbed_terms(o, root, literacy, mild)
     conditions = static_modifier(root, "working_conditions")
     parents = building_group_parents(root)
     # vanilla's types and the mod's own (Spacers, common/pop_types/te_spacers.txt)
@@ -1591,6 +1673,9 @@ def engine_rate_terms(o, root):
                 group, ptype = group[: -len(t) - 1], t
         if group in parents:
             pairs.add((group, ptype))
+    workplace = {t: _workplace_reads(t, reg, pairs, parents) for t in types}
+    workplace_terms(o, workplace)
+    absorbed_terms(o, root, literacy, mild)
     # working_conditions reaches the pops through these reads: the engine applies the code static modifier to each
     # building at x (1 + building_working_conditions_mult), Workplace Safety's -0.2 a level taking it to 0 at five
     # (Wallonia's mine read the table's 0.1 in 1836; the growth probe's 1949 capital read 0 under Workplace Safety
@@ -1629,40 +1714,12 @@ def engine_rate_terms(o, root):
     o("add = state.modifier:state_mortality_mult")
     first = True
     for t in types:
-        groups = sorted({g for (g, pt) in pairs if pt in (None, t)})
-        own = [f"add = state.modifier:state_{t}_mortality_mult"] if f"state_{t}_mortality_mult" in reg else []
-        work = [f"add = workplace.modifier:building_{t}_mortality_mult"] if f"building_{t}_mortality_mult" in reg else []
-        gated = []
-        for g in groups:
-            adds = []
-            for pt in (None, t):
-                if (g, pt) in pairs:
-                    adds.append(f"add = workplace.modifier:building_group_{g}{'_' + pt if pt else ''}_mortality_mult")
-            if adds:
-                gated.append((g, adds))
-        if not (own or work or gated):
+        if f"state_{t}_mortality_mult" not in reg:
             continue
-        o(f"{'if' if first else 'else_if'} = {{")
+        o(f"{'if' if first else 'else_if'} = {{ limit = {{ is_pop_type = {t} }} "
+          f"add = state.modifier:state_{t}_mortality_mult }}")
         first = False
-        o(f"limit = {{ is_pop_type = {t} }}")
-        for line in own:
-            o(line)
-        if work or gated:
-            o("if = {")
-            o("limit = {")
-            o("is_employed = yes")
-            o("exists = workplace")
-            o("}")
-            for line in work:
-                o(line)
-            for g, adds in gated:
-                o("if = {")
-                o(f"limit = {{ workplace = {{ {_group_gate(g, parents)} }} }}")
-                for line in adds:
-                    o(line)
-                o("}")
-            o("}")
-        o("}")
+    o("add = te_demog_pop_workplace_deaths")
     _starvation(o, "state_mortality_mult", mild, severe)
     if "state_non_homeland_mortality_mult" in reg:
         o("if = {")

@@ -4005,32 +4005,39 @@ class TestAbsorbedScript(unittest.TestCase):
         self.assertEqual(run(1.0), (0.0, 0.0))
         self.assertEqual(run(0.12, full=False), (0.0, 0.0), "outside Full")
 
-    def test_the_landowners_famine_reserves_are_absorbed_per_farm_pop(self):
-        """Calibration step 3, call 1 (the spec's §2.1): a pop employed in an agriculture building (the group or a
-        descendant, as the walk reads the key) absorbs its owner's read of the agriculture mortality key, the trait at
-        the size its power gives it (a powerful group's -0.1 reads -0.2); a pop elsewhere, or with no workplace,
-        absorbs none of it; outside Full nothing is summed. The walk's own read of the key at the farm is the
-        self-check's other side."""
-        def run(workplace, full=True, owner=-0.2, farm=-0.2):
-            eng = _OwnerEngine({"literacy_rate": 0.0, "food_security": 1.0, "total_size": 1000.0,
-                                f"owner.modifier:{key}": owner, f"workplace.modifier:{key}": farm},
-                               pop_type="peasants", workplace=workplace,
+    def test_the_workplace_lines_are_absorbed_per_employed_pop(self):
+        """#2273 (owner, 2026-12-18): under Full a pop absorbs its workplace's mortality lines as the walk reads them
+        (te_demog_pop_workplace_deaths: its type's building line and its workplace's group lines), since the census's
+        own work cause counts industrial and mining accidents. A miner's production-method line and the mine's group
+        line are absorbed; so is the Landowners' famine reserves at a farm, at the farm's read (calibration step 3
+        absorbed the owner's read of it alone). A pop with no workplace absorbs none of it; outside Full nothing is
+        summed. The self-check's owner and walk reads (te_demog_pop_country_*) stay as they were."""
+        work = re.findall(r"workplace\.modifier:(\w+)",
+                          _block(_text(ROOT / "common" / "script_values" / "te_demog_generated_values.txt"),
+                                 "te_demog_pop_workplace_deaths"))
+        farm_key = "building_group_bg_agriculture_mortality_mult"
+
+        def run(workplace, pop_type="peasants", full=True, reads=None):
+            fixtures = {"literacy_rate": 0.0, "food_security": 1.0, "total_size": 1000.0,
+                        f"owner.modifier:{farm_key}": -0.2}
+            fixtures.update({f"workplace.modifier:{k}": 0.0 for k in work})
+            fixtures.update({f"workplace.modifier:{k}": v for k, v in (reads or {}).items()})
+            eng = _OwnerEngine(fixtures, pop_type=pop_type, workplace=workplace,
                                triggers={"is_in_severe_starvation": False, "is_in_mild_starvation": False,
                                          "te_demog_effects_run": full})
             eng.call("te_demog_absorbed_walk_init")
             eng.locals.update(te_dg_p_eb=self.P_EB, te_dg_p_ed=self.P_ED, te_dg_p_mb=1.0, te_dg_p_md=1.0)
             eng.call("te_demog_absorbed_walk_pop")
-            return eng.locals["te_dg_w_edr"] / self.P_ED, eng.value("te_demog_pop_country_line_walk_read")
+            return eng.locals["te_dg_w_edr"] / self.P_ED
 
-        key = "building_group_bg_agriculture_mortality_mult"
-        self.assertEqual(P.COUNTRY_ABSORBED_GROUPS, ("bg_agriculture",))
         for group in ("bg_subsistence_agriculture", "bg_agriculture", "bg_staple_crops"):
             with self.subTest(group=group):
-                self.assertAlmostEqual(run(group)[0], -0.2 * P.COUNTRY_ABSORBED_SCALE)
-                self.assertAlmostEqual(run(group, farm=-0.3)[1], -0.3, msg="the walk's read is the workplace's")
-        self.assertEqual(run("bg_mining"), (0.0, 0.0))
-        self.assertEqual(run(None), (0.0, 0.0))
-        self.assertEqual(run("bg_subsistence_agriculture", full=False)[0], 0.0)
+                self.assertAlmostEqual(run(group, reads={farm_key: -0.3}), -0.3, msg="the farm's read")
+        mine = {"building_laborers_mortality_mult": 0.3, "building_group_bg_mining_laborers_mortality_mult": 0.1}
+        self.assertAlmostEqual(run("bg_mining", pop_type="laborers", reads=mine), 0.4)
+        self.assertAlmostEqual(run("bg_mining", pop_type="laborers", reads=mine, full=False), 0.0)
+        self.assertEqual(run(None), 0.0)
+        self.assertEqual(run("bg_mining", reads={farm_key: -0.3}), 0.0, "the farm's key only at a farm")
 
     def test_literacy_and_mild_starvation_are_absorbed_per_pop(self):
         """Mild starvation (starvation_penalty x (0.4 - food security) x 2.5, read in 0.05 steps) is absorbed;

@@ -469,6 +469,21 @@ te_demog_on_top_scales = {
 		change_local_variable = { name = te_dg_ce_ext multiply = local_var:te_dg_sg_ext }
 		change_local_variable = { name = te_dg_ce_chr multiply = local_var:te_dg_sg_chr }
 		change_local_variable = { name = te_dg_ce_work multiply = local_var:te_dg_sg_work }
+		# #2273: the shown life expectancy, e65 and infant mortality at the scaled rates, so they count the deaths added
+		# on top of the census (pollution, devastation, severe starvation, events); the model's table (te_demog_prepare)
+		# keeps the NRR and the old-age threshold. Only where a scale moved a rate: outside Full every scale is 1. A
+		# late-game state's figures are its own tables' (te_demog_lx_tables).
+		if = {
+			limit = {
+				OR = {
+					NOT = { local_var:te_dg_sg_inf = 1 }
+					NOT = { local_var:te_dg_sg_ext = 1 }
+					NOT = { local_var:te_dg_sg_chr = 1 }
+					NOT = { local_var:te_dg_sg_work = 1 }
+				}
+			}
+			te_demog_life_table_realized = yes
+		}
 	}
 }
 

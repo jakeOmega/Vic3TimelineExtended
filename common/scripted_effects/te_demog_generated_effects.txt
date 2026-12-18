@@ -6141,6 +6141,116 @@ te_demog_life_table = {
 	te_demog_old_age_pass = yes
 }
 
+# THIS = a state, at the end of te_demog_on_top_scales, once each natural cause's multiplier has taken its scale
+# (#2273): te_demog_life_table's forward pass again at those rates, into te_dg_e0 (with _e0f, _e0m), te_dg_e65 and
+# te_dg_imr, so the panel's figures count the deaths added on top of the census. The NRR's sum and the old-age
+# threshold are left as the model's table set them.
+te_demog_life_table_realized = {
+	set_local_variable = { name = te_dg_lf value = 100000 }
+	set_local_variable = { name = te_dg_lm value = 100000 }
+	set_local_variable = { name = te_dg_pyf value = 0 }
+	set_local_variable = { name = te_dg_pym value = 0 }
+	set_local_variable = { name = te_dg_g value = 0 }
+	te_demog_enter_group = yes
+	set_variable = { name = te_dg_imr value = { value = local_var:te_dg_qf add = local_var:te_dg_qm divide = 200 } }
+	te_demog_lt_group = { N = 1 FERTILE = no }
+	set_local_variable = { name = te_dg_g value = 1 }
+	te_demog_enter_group = yes
+	te_demog_lt_group = { N = 4 FERTILE = no }
+	set_local_variable = { name = te_dg_g value = 2 }
+	te_demog_enter_group = yes
+	te_demog_lt_group = { N = 5 FERTILE = no }
+	set_local_variable = { name = te_dg_g value = 3 }
+	te_demog_enter_group = yes
+	te_demog_lt_group = { N = 5 FERTILE = no }
+	set_local_variable = { name = te_dg_g value = 4 }
+	te_demog_enter_group = yes
+	te_demog_lt_group = { N = 5 FERTILE = no }
+	set_local_variable = { name = te_dg_g value = 5 }
+	te_demog_enter_group = yes
+	te_demog_lt_group = { N = 5 FERTILE = no }
+	set_local_variable = { name = te_dg_g value = 6 }
+	te_demog_enter_group = yes
+	te_demog_lt_group = { N = 5 FERTILE = no }
+	set_local_variable = { name = te_dg_g value = 7 }
+	te_demog_enter_group = yes
+	te_demog_lt_group = { N = 5 FERTILE = no }
+	set_local_variable = { name = te_dg_g value = 8 }
+	te_demog_enter_group = yes
+	te_demog_lt_group = { N = 5 FERTILE = no }
+	set_local_variable = { name = te_dg_g value = 9 }
+	te_demog_enter_group = yes
+	te_demog_lt_group = { N = 5 FERTILE = no }
+	set_local_variable = { name = te_dg_g value = 10 }
+	te_demog_enter_group = yes
+	te_demog_lt_group = { N = 5 FERTILE = no }
+	set_local_variable = { name = te_dg_g value = 11 }
+	te_demog_enter_group = yes
+	te_demog_lt_group = { N = 5 FERTILE = no }
+	set_local_variable = { name = te_dg_g value = 12 }
+	te_demog_enter_group = yes
+	te_demog_lt_group = { N = 5 FERTILE = no }
+	set_local_variable = { name = te_dg_g value = 13 }
+	te_demog_enter_group = yes
+	te_demog_lt_group = { N = 5 FERTILE = no }
+	set_local_variable = { name = te_dg_g value = 14 }
+	te_demog_enter_group = yes
+	set_local_variable = { name = te_dg_l65f value = local_var:te_dg_lf }
+	set_local_variable = { name = te_dg_l65m value = local_var:te_dg_lm }
+	set_local_variable = { name = te_dg_py65f value = local_var:te_dg_pyf }
+	set_local_variable = { name = te_dg_py65m value = local_var:te_dg_pym }
+	te_demog_lt_group = { N = 5 FERTILE = no }
+	set_local_variable = { name = te_dg_g value = 15 }
+	te_demog_enter_group = yes
+	te_demog_lt_group = { N = 5 FERTILE = no }
+	set_local_variable = { name = te_dg_g value = 16 }
+	te_demog_enter_group = yes
+	te_demog_lt_group = { N = 5 FERTILE = no }
+	set_local_variable = { name = te_dg_g value = 17 }
+	te_demog_enter_group = yes
+	te_demog_lt_group = { N = 5 FERTILE = no }
+	set_local_variable = { name = te_dg_g value = 18 }
+	te_demog_enter_group = yes
+	te_demog_lt_group = { N = 5 FERTILE = no }
+	set_local_variable = { name = te_dg_g value = 19 }
+	te_demog_enter_group = yes
+	te_demog_lt_group = { N = 5 FERTILE = no }
+	set_local_variable = { name = te_dg_g value = 20 }
+	te_demog_enter_group = yes
+	te_demog_lt_group = { N = 5 FERTILE = no }
+	set_local_variable = { name = te_dg_g value = 21 }
+	te_demog_enter_group = yes
+	te_demog_lt_group = { N = 5 FERTILE = no }
+	set_local_variable = { name = te_dg_g value = 22 }
+	te_demog_enter_group = yes
+	te_demog_lt_group = { N = 5 FERTILE = no }
+	set_local_variable = { name = te_dg_g value = 23 }
+	te_demog_enter_group = yes
+	te_demog_lt_group = { N = 5 FERTILE = no }
+	set_local_variable = { name = te_dg_g value = 24 }
+	te_demog_enter_group = yes
+	te_demog_lt_group = { N = 5 FERTILE = no }
+	set_local_variable = { name = te_dg_g value = 25 }
+	te_demog_enter_group = yes
+	te_demog_lt_group = { N = 5 FERTILE = no }
+	set_local_variable = { name = te_dg_g value = 26 }
+	te_demog_enter_group = yes
+	te_demog_lt_group = { N = 5 FERTILE = no }
+	set_local_variable = { name = te_dg_g value = 27 }
+	te_demog_enter_group = yes
+	te_demog_lt_group = { N = 5 FERTILE = no }
+	set_local_variable = { name = te_dg_g value = 28 }
+	te_demog_enter_group = yes
+	te_demog_lt_group = { N = 5 FERTILE = no }
+	set_local_variable = { name = te_dg_g value = 29 }
+	te_demog_enter_group = yes
+	te_demog_lt_group = { N = 5 FERTILE = no }
+	set_local_variable = { name = te_dg_g value = 30 }
+	te_demog_enter_group = yes
+	te_demog_lt_group = { N = 5 FERTILE = no }
+	te_demog_lt_finish = { QF = local_var:te_dg_qf QM = local_var:te_dg_qm }
+}
+
 # THIS = a state, after te_demog_life_table's forward pass (phase 2 step 1; late-game §1.5): the age with
 # 15 years of life left (demographics_model.old_age_threshold), women's and men's averaged, into
 # te_dg_old_age. Remaining life at each group start from OLD_AGE_FROM; linear between starts.

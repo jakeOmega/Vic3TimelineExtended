@@ -56,10 +56,24 @@ class TestGenerated(unittest.TestCase):
         self.assertEqual(body.count("name = te_dg_next_group"), len(P.GROUPS))
 
     def test_life_table_calls_pass_both_arguments(self):
+        for name in ("te_demog_life_table", "te_demog_life_table_realized"):
+            body = re.search(rf"^{name} = \{{\n(.*?)^\}}", self.effects, re.M | re.S).group(1)
+            self.assertEqual(len(re.findall(r"te_demog_lt_group = \{", body)), len(P.GROUPS), name)
         calls = re.findall(r"te_demog_lt_group = \{ (.*?) \}", self.effects)
-        self.assertEqual(len(calls), len(P.GROUPS))
+        self.assertEqual(len(calls), 2 * len(P.GROUPS))
         for call in calls:
             self.assertRegex(call, r"^N = \d FERTILE = (yes|no)$")
+
+    def test_the_realized_table_writes_only_the_shown_figures(self):
+        """#2273: the second pass at the scaled rates writes e0, e65 and infant mortality, never the NRR's sum or the
+        old-age threshold, which stay the model's."""
+        body = re.search(r"^te_demog_life_table_realized = \{\n(.*?)^\}", self.effects, re.M | re.S).group(1)
+        self.assertNotIn("FERTILE = yes", body)
+        self.assertNotIn("te_dg_nrr_sum", body)
+        self.assertNotIn("te_demog_old_age_pass", body)
+        self.assertNotIn("te_dg_oal", body)
+        self.assertIn("name = te_dg_imr", body)
+        self.assertTrue(body.rstrip().endswith("te_demog_lt_finish = { QF = local_var:te_dg_qf QM = local_var:te_dg_qm }"))
 
     def test_engine_curves_match_the_defines(self):
         self.assertIn("te_demog_pop_engine_births = {", self.values)
@@ -351,12 +365,14 @@ class TestEngineRateTerms(unittest.TestCase):
         values = gen.plan_outputs()[gen.VALUES]
         cls.birth = values.split("te_demog_pop_birth_mult = {", 1)[1].split("\n}\n", 1)[0]
         cls.death = values.split("te_demog_pop_death_mult = {", 1)[1].split("\n}\n", 1)[0]
+        # #2273: the workplace lines sit in their own value, which the death multiplier adds and the census absorbs
+        cls.work = values.split("\nte_demog_pop_workplace_deaths = {", 1)[1].split("\n}\n", 1)[0]
         cls.registered = gen.registered_modifier_types(ROOT)
 
     def test_only_registered_modifier_types_are_read(self):
         """An unregistered key (modifiers.log lists ~1,100 mortality keys, 72 are registered) reads as 'none'
         on every pop: the growth probe's v3 and v4 runs flooded debug.log that way."""
-        for body in (self.birth, self.death):
+        for body in (self.birth, self.death, self.work):
             read = set(re.findall(r"modifier:(\w+)", body))
             self.assertTrue(read)
             self.assertEqual(sorted(read - self.registered), [])
@@ -402,7 +418,7 @@ class TestEngineRateTerms(unittest.TestCase):
     def test_working_conditions_reach_the_mods_construction_sector(self):
         """REPLACE:bg_construction re-parents construction under heavy industry, so its laborers read heavy industry's
         group keys, which carry its working_conditions (0.1), as well as their own group's."""
-        laborers = self.death.split("is_pop_type = laborers }", 1)[1].split("is_pop_type = machinists }", 1)[0]
+        laborers = self.work.split("is_pop_type = laborers }", 1)[1].split("is_pop_type = machinists }", 1)[0]
         heavy = re.search(r"limit = \{ workplace = \{ OR = \{ is_building_group = bg_heavy_industry ([^}]*)\} \} \}"
                           r"(.*?)\n\t*\}", laborers, re.S)
         self.assertIsNotNone(heavy)
@@ -421,13 +437,13 @@ class TestEngineRateTerms(unittest.TestCase):
         for key in rows:
             group, ptype = re.fullmatch(r"building_group_(bg_\w+?)_(laborers|machinists|engineers|slaves)_mortality_mult",
                                         key).groups()
-            branch = self.death.split(f"is_pop_type = {ptype} }}", 1)[1].split("is_pop_type = ", 1)[0]
+            branch = self.work.split(f"is_pop_type = {ptype} }}", 1)[1].split("is_pop_type = ", 1)[0]
             gate = re.search(rf"limit = \{{ workplace = \{{ (?:OR = \{{ )?is_building_group = {group}\b.*?\n(.*?)\n\t*\}}",
                              branch, re.S)
             self.assertIsNotNone(gate, key)
             self.assertIn(f"add = workplace.modifier:{key}", gate.group(1), key)
         # no literal in any workplace group's gate: every line there is a read
-        gates = re.findall(r"limit = \{ workplace = \{ [^\n]*\n(.*?)\n\t*\}", self.death, re.S)
+        gates = re.findall(r"limit = \{ workplace = \{ [^\n]*\n(.*?)\n\t*\}", self.work, re.S)
         self.assertGreater(len(gates), 30)
         for body in gates:
             self.assertNotRegex(body, r"add = -?[0-9.]+\s*$")
@@ -447,8 +463,10 @@ class TestEngineRateTerms(unittest.TestCase):
     def test_class_and_workplace_reads(self):
         laborers = self.death.split("is_pop_type = laborers }", 1)[1].split("is_pop_type = machinists }", 1)[0]
         self.assertIn("add = state.modifier:state_laborers_mortality_mult", laborers)       # child labor laws
-        self.assertIn("add = workplace.modifier:building_laborers_mortality_mult", laborers)  # production methods
-        self.assertIn("exists = workplace", laborers)
+        self.assertIn("add = te_demog_pop_workplace_deaths", self.death)
+        work = self.work.split("is_pop_type = laborers }", 1)[1].split("is_pop_type = machinists }", 1)[0]
+        self.assertIn("add = workplace.modifier:building_laborers_mortality_mult", work)  # production methods
+        self.assertIn("exists = workplace", work)
         self.assertNotIn("state_mortality_turmoil_mult", self.death)   # scaling unknown, measured about 0
         # the wealth line x the pop's own wealth (probe P6; 2026-10-20), once, inside the floor at 0
         line = "add = { value = state.modifier:state_mortality_wealth_mult multiply = wealth }"
@@ -515,7 +533,7 @@ class TestCalibrationStep3Generated(unittest.TestCase):
     def test_the_absorbed_deaths_add_the_owners_read_where_the_walk_reads_the_workplaces(self):
         absorbed = self._value("te_demog_pop_country_absorbed_deaths")
         walk = self._value("te_demog_pop_country_line_walk_read")
-        death = self._value("te_demog_pop_death_mult")
+        death = self._value("te_demog_pop_workplace_deaths")
         for group in P.COUNTRY_ABSORBED_GROUPS:
             key = f"building_group_{group}_mortality_mult"
             self.assertIn(f"add = owner.modifier:{key}", absorbed)
@@ -523,7 +541,9 @@ class TestCalibrationStep3Generated(unittest.TestCase):
             gate = absorbed.split(f"add = owner.modifier:{key}", 1)[0].rsplit("limit = ", 1)[1]
             self.assertIn(gate.strip(), death, "the same workplace gate the walk adds the key under")
         self.assertEqual(absorbed.replace("owner.", "workplace."), walk, "one gate, two readers")
-        self.assertIn("add = te_demog_pop_country_absorbed_deaths", self._value("te_demog_pop_absorbed_deaths"))
+        # #2273: the census absorbs the whole workplace read, the famine reserves' key with it
+        self.assertIn("add = te_demog_pop_workplace_deaths", self._value("te_demog_pop_absorbed_deaths"))
+        self.assertNotIn("te_demog_pop_country_absorbed_deaths", self._value("te_demog_pop_absorbed_deaths"))
         self.assertNotIn("te_demog_pop_country_absorbed_deaths", self._value("te_demog_pop_absorbed_births"))
 
     def test_the_listed_malaria_regions_are_the_maps(self):
