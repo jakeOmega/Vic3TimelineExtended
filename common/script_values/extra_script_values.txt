@@ -2088,6 +2088,16 @@ too_much_private_construction_script_value = {
 	}
 }
 
+# Idle capital (#2737), read by excess_private_construction_on_action: a pool
+# above twice GDP starts an idle-capital Overinvestment episode, which ends
+# with the pool at or under GDP. A pool the private market spends settles near
+# 24 weeks of gross income, a small share of GDP, so twice GDP is far outside
+# ordinary play; Britain's 458 times GDP (2062) was a pool nobody spent.
+te_idle_pool_entry = {
+	value = gdp
+	multiply = 2
+}
+
 negative_state_min_cultural_acceptance_delta_add = {
 	value = -40
 	add = modifier:state_min_cultural_acceptance_delta_add

@@ -348,6 +348,12 @@ Construction holds its strength, neither growing nor shrinking. Investors keep
 spending the pool on the private queue throughout, a 24th of it a week or as
 much as the queue can absorb, whichever is less.
 
+Overinvestment also comes without a long queue, once the pool holds more than
+twice your yearly GDP, and lasts until the pool is back down to a year's GDP.
+A country whose investors earn abroad but can't build at home, for want of
+workers, would otherwise keep paying into a pool nobody spends. What the pool
+already holds stays there for investors to spend once they can build again.
+
 Investors in an economy this large also build in bigger steps. Once a country's
 investors keep the private queue full and queue about 800 building levels a
 month in their own country, each building they choose to expand there grows by

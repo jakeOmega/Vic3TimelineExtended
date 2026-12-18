@@ -1793,11 +1793,41 @@ excess_private_construction_on_action = {
 			}
 		}
 		remove_modifier = overinvestment_modifier
+		# Idle capital (#2737): a pool above twice GDP that the private queue
+		# isn't spending. The queue route below needs a queue of over 500
+		# projects, so a country whose investors queue little while profits on
+		# holdings abroad flow in (Britain, 154B on a 336M GDP in 2062) never
+		# met it. The variable is the episode: set at the entry, kept until the
+		# pool is back at or under GDP (Overinvestment's own exit). It is read
+		# below in the same pulse, which a modifier could not be, and a
+		# revolution's winner inherits it. Nothing drains the stock: what
+		# hurt was the pops' weekly payments into a pool
+		# nobody spends, which Overinvestment stops, and the money stays for
+		# when the country can build again.
 		if = {
 			limit = {
-				has_variable = too_much_private_construction_cached
-				var:too_much_private_construction_cached > 1000
+				gdp > 0
+				investment_pool > te_idle_pool_entry
+			}
+			set_variable = te_idle_pool
+		}
+		else_if = {
+			limit = {
+				has_variable = te_idle_pool
+				investment_pool <= gdp
+			}
+			remove_variable = te_idle_pool
+		}
+		if = {
+			limit = {
 				investment_pool > gdp
+				OR = {
+					has_variable = te_idle_pool
+					AND = {
+						has_variable = too_much_private_construction_cached
+						var:too_much_private_construction_cached > 1000
+					}
+				}
 			}
 			add_modifier = {
 				name = overinvestment_modifier
