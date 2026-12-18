@@ -85,7 +85,7 @@ the things only the game can show. Strike a fixed item through with the commit t
 | **Protector mark survives.** One month after launch. | The ally still carries `iw_cis_protector`; a third country's launch there is still refused. | If the mark vanishes while the operation runs, `is_initiator = yes` reads the other way: walk the pacts from the protector instead (`any_scope_diplomatic_pact = { is_diplomatic_action_type = covert_counterintel_support_action first_country = <protector> … }`). |
 | **Stale mark.** Annex the protector, or remove the pact by console. | Within a month the mark is gone and a new protector can launch. | |
 | **Mutual protection.** A protects B. | Note whether B can protect A or the no-duplicate line blocks it. | If blocked and unwanted, give the no-duplicate check `is_initiator = yes` for this type. |
-| **AI.** Observer run, a bloc leader or overlord with a weaker friend. | It proposes at most one and keeps it at priority 1. Peaceful AIs with no rivals never fund a service, so never launch it. | |
+| **AI.** Observer run, a bloc leader or overlord with a weaker friend. | It proposes at most one and keeps it at priority 1. A peaceful AI below major power with no rivals never funds a service, so never launches it (majors and great powers hold funding since #2406). | |
 
 ## Panels after the GUI audit (COV-1 to COV-14, 2026-10-27)
 
@@ -241,3 +241,12 @@ Still unverified: the Budget's expense line, and the two figures the hovers prin
 | **The timer.** A save 31 days after a raise. | `iw_funding_raised_5` is gone (the engine's `days =` ran out). **Seen 2026-12-04** for `iw_funding_raised_4`, 35 days after its raise. | Still there: harmless, as the rule reads the date; note it. |
 | **An AI's raise.** A save in which an AI great power went to war (3 to 5). | It holds `iw_funding_raised_5` dated the 1st of that month. An AI under the early unlock's cap (Professional) never holds a stamp above 2. | |
 | **The Ministry's investment.** Raise and lower the Ministry of Intelligence and Security's investment level. | Note whether its efficiency (0.05 a level) changes at once. If it does, it can be toggled around the monthly roll the same way: record it for a follow-up; nothing is built for it. | |
+
+## The AI's funding floor (#2406)
+
+Not gates. Design: `docs/systems/mod_systems/covert_warfare.md` § AI Funding Management, **The AI's counterintelligence floor**. Two checks only, both of things a player never sees (another country's funding level) and no log reports.
+
+| Check | Expect | If it fails |
+|---|---|---|
+| **Levels at peace.** A late save played on two months; read `iw_funding_level` of the countries that hold the Covert Warfare entry (`scripts/analysis/save_country_probe.py --var iw_funding_level`). | Every solvent AI great power at 3 or more and every major power at 2 or more, rival or not; one with `iw_last_exposed_age` under 60 a level higher. Lesser countries at 0 or 1 unless they hold a peopled colony or run a nuclear programme (2). | A great power or major at 0 that is not in default or near bankruptcy: the floor's limit in `je_covert_warfare`'s pulse. |
+| **A decade of it.** An observer run through the 2020s; every few years read AI budgets, running operations and Tradecraft (`iw_tradecraft`). | No AI is pushed into borrowing by the upkeep (about 0.8 % of GDP a year for a great power at 3 with no operations, 0.5 % for a major at 2). More operators than before (unrivalled majors and great powers are funded, so can launch) and more exposures; Tradecraft does not collapse toward 0 across the AIs. | Deficits: lower `iw_ai_funding_floor_great_power` / `_major_power`. Tradecraft collapsing: `covert_tradecraft_burn_loss` (6), as in § Matched funding cancels. Too many operations: the operations' `evaluation_chance`. |

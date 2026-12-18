@@ -134,6 +134,8 @@ je_covert_warfare = {
 			# ---- AI Funding Management ----
 			# AI automatically manages funding level based on financial health,
 			# strategic need, active operations, and cost awareness.
+			# The branches pick a level for operations; the floor after them
+			# keeps a solvent service funded for counterintelligence.
 			# Player uses scripted buttons instead.
 			#
 			# Cost formula: (priority-weighted ops + 1) × funding_level × covert_operations_cost_scale
@@ -239,6 +241,25 @@ je_covert_warfare = {
 				# No rivals, no war, no active ops: no need to fund
 				else = {
 					set_variable = { name = iw_funding_level value = 0 }
+				}
+				# The counterintelligence floor (#2406): a solvent service is
+				# never left below covert_ai_funding_floor, by rank, by what
+				# the country has to lose, and a level more after an exposure
+				# on its soil. Not in default, bankrupt or borrowing toward
+				# bankruptcy: those keep the floors above.
+				if = {
+					limit = {
+						NOR = {
+							in_default = yes
+							has_modifier = declared_bankruptcy
+							AND = {
+								taking_loans = yes
+								weeks_until_bankruptcy < iw_ai_funding_bankruptcy_weeks
+							}
+						}
+						var:iw_funding_level < covert_ai_funding_floor
+					}
+					set_variable = { name = iw_funding_level value = covert_ai_funding_floor }
 				}
 			}
 
