@@ -331,8 +331,11 @@ Three recurring world events, awarded by bid and held four years after the award
   that event in the last twenty years, so the same country does not host every time. Anyone may bid: a small country's
   bid is a long shot, not a forbidden one.
 - **Losing.** Half the Soft Power and all the money come back.
-- **Building.** For four years the host pays a weekly cost. One event halfway: overruns, with a choice between paying,
-  cutting corners (a smaller spike) or leaning on the workers (interest group and movement effects).
+- **Building.** For four years the host pays a weekly cost. About half of builds pass without incident. The rest
+  draw one event from a pool of five or so, weighted by the host's circumstances: overruns (likelier with little
+  spare construction), a labor dispute (likelier with weak labor laws), a corruption scandal, residents displaced, or
+  a design the world admires (a larger spike). Each offers a choice with a cost, such as paying, cutting corners for
+  a smaller spike, or leaning on the workers. No host sees the same build event twice running.
 - **Hosting.** In the year itself: a raw pull bonus of +15 that fades over eight years, tourism output in the host
   state, prestige, and Soft Power income for a year. One event during it, drawn from triumph, scandal, protest and, if
   it was boycotted, empty stands.
