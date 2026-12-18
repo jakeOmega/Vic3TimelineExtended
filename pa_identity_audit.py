@@ -61,6 +61,19 @@ definition it can name. It fails on:
     modifier by kind); a `te_pa_org_victim_line` above 40, a `te_pa_org_accepted_line` below 80, or either line not a
     plain number (each copy of it, where it is defined twice).
 
+(e) in a state action and in the organizations' own doing alike (#2294): **harm chosen by enslavement**. The enslaved
+    are a people here (a modifier on slaves acts by kind, KIND_SLAVES), so an act that harms the pops a test of
+    enslavement selects fails as one aimed at a named people would: a removal or a move, radicals, a change of the
+    pops' culture or religion, a wealth, literacy or qualification cut (ENSLAVED_HARM, ENSLAVED_SIGNED), below a limit
+    in which `is_pop_type = slaves` holds (an iterator's, an `if`'s, a scripted trigger they call, or the `else` of an
+    `if` that tests for the free) or with `pop_type = slaves` as its own argument. What frees or helps them passes
+    (the slave revolt's and abolition's own doings): `change_poptype` (in a state action; an organization's own is
+    (c)'s, which changes no pop's type), `liberate_slaves`, loyalists, radicals taken away, wealth given. So does an act on the free (`NOT = { is_pop_type = slaves }`: the flight leaves slaves where
+    they are) and one chosen by whether a state holds slaves at all (`any_scope_pop`). Radicals by a script value are
+    read as added, loyalists and wealth by one as given; every `set_pop_*` fails (a `set_` is not read as a raise).
+    Not caught: a cut written as a script value's negative figure, and harm done to the selected pops by a detour
+    the limit does not sit above (a list filled from them and walked later: the audit follows calls, not data).
+
 (d) A read of identity in a trigger or a value (the organization's own movement's homeland, its people's acceptance)
 is allowed outside a state action, and a verb may choose a state by its own movement's homeland (Disobedience,
 Parallel Administration): only the forms above fail.
@@ -183,7 +196,7 @@ outside the mod's `te_` names holding culture, religion, homeland, acceptance, d
 test_pa_identity_audit.py holds a fixture of each forbidden form and each allowed one, and every evasion its two
 reviews found and the two #2277 reviews' batteries (`test_fixtures/pa_identity/review_forms.json`: X01 to X89, Y01 to
 Y67), none of which the audit lets pass, and #2287's forms (OWN_P1 to OWN_Q32, each flag pinned; OWN_G01 to OWN_G10
-pass).
+pass), and #2294's (ENS_F01 to ENS_F10 flagged, each flag pinned; ENS_H01 to ENS_H06 pass).
 """
 from __future__ import annotations
 
@@ -274,6 +287,21 @@ POP_SCOPE_ACTS = ("move_partial_pop", "move_pop", "change_poptype", "change_pop_
 # impoverished the pops of a people)
 VERB_POP_ACTS = POP_SCOPE_ACTS + ("add_pop_wealth", "set_pop_wealth", "set_pop_literacy", "set_pop_qualifications")
 ARG_ACTS = ("kill_population", "add_radicals", "add_loyalists", "create_mass_migration")
+# (e) enslavement as a chooser of people (#2294). The enslaved are a people to this audit (KIND_SLAVES: a modifier on
+# slaves acts by kind), so harm aimed at the pops a test of enslavement selects fails as harm aimed at a named people
+# would: `is_pop_type = slaves` (the engine's one test of it) holding in a limit above the act, or `pop_type = slaves`
+# as the act's own argument. What frees or helps them is allowed (the slave revolt's and abolition's own doings):
+# `change_poptype`, loyalists, radicals taken away, wealth given.
+ENSLAVED_TESTS = ("is_pop_type", "pop_type")
+ENSLAVED_VALUES = ("slaves", "pop_type:slaves")
+# The harm read: a removal or a move, radicals, a change of who the pops are, and a wealth, literacy or qualification
+# cut. An act whose figure decides its direction is read by ENSLAVED_SIGNED: harm at the listed sign; where the
+# figure is a script value, radicals are read as added and loyalists and wealth as given (the common forms: the
+# owner's bar on over-firing). A `set_` cannot be read as a raise at all.
+ENSLAVED_HARM = ("kill_population", "move_partial_pop", "move_pop", "create_mass_migration", "change_pop_culture",
+                 "change_pop_religion", "convert_population", "set_pop_wealth", "set_pop_literacy",
+                 "set_pop_qualifications")
+ENSLAVED_SIGNED = {"add_radicals": 1, "add_loyalists": -1, "add_pop_wealth": -1}
 # The slot key of § 14 (`te_pa_mai<n>_who`): a culture or religion stored from the movement's own link, which § 13.4
 # (d) allows an effect to store, and a verb to read (its people's homeland states).
 SLOT_KEY = re.compile(r"^te_pa_mai(?:\d+|\$[A-Za-z0-9_]+\$)_who$")
@@ -2550,6 +2578,79 @@ def own_fill_flags(defs, vanilla: set[str], others, ctx: dict, index=()) -> list
     return out
 
 
+def _enslaved_test(n: Node) -> bool:
+    return n.key in ENSLAVED_TESTS and isinstance(n.value, str) and n.value.strip('"') in ENSLAVED_VALUES
+
+
+def _enslaved_polarities(nodes, ctx: dict | None, depth: int = 0, seen: frozenset = frozenset()) -> set[bool]:
+    """How a condition tests enslavement: True where it can hold only of the enslaved (`is_pop_type = slaves`), False
+    where only of the free (the test under a NOT, NOR or NAND). A test inside an iteration within the condition asks
+    whether slaves are somewhere (`any_scope_pop`), which chooses no pop, and is not read. A scripted trigger the
+    condition calls is read too (`x = no` turns it over)."""
+    out: set[bool] = set()
+    follow = ctx["triggers"] if ctx else set()
+    for n, anc in walk(nodes):
+        if any(a.key and ITER.match(a.key) for a in anc):
+            continue
+        negated = sum(1 for a in anc if a.key in ("NOT", "NOR", "NAND")) % 2 == 1
+        if _enslaved_test(n):
+            out.add(not negated)
+        elif n.key in follow and n.key not in seen and depth < 8:
+            flip = negated != (n.value == "no")
+            for c in [n.key, *_copies(ctx["defs"], n.key)]:
+                body = ctx["defs"][c][2].value
+                if isinstance(body, list):
+                    out |= {p != flip for p in _enslaved_polarities(body, ctx, depth + 1, seen | {n.key})}
+    return out
+
+
+def _enslaved_harm(n: Node) -> str | None:
+    """Why an act harms the pops it reaches (ENSLAVED_HARM, ENSLAVED_SIGNED), or None: it frees or helps them, or is
+    no act on pops."""
+    if not n.key or not isinstance(n.value, (list, str)):
+        return None
+    if n.key.startswith(ENSLAVED_HARM):
+        return "a `set_` is not read as a raise" if n.key.startswith("set_") else "it removes, moves or changes them"
+    sign = next((s for k, s in ENSLAVED_SIGNED.items() if n.key.startswith(k)), None)
+    if sign is None:
+        return None
+    figures = [n.value] if isinstance(n.value, str) else [
+        c.value for c in n.value if c.key in ("value", "wealth_distribution", "percent")]
+    try:
+        numbers = [float(f) for f in figures]
+    except (TypeError, ValueError):
+        numbers = []
+    if not numbers or len(numbers) != len(figures):
+        # a script value: radicals are read as added (the common form), loyalists and wealth as given
+        return "it adds radicals, or by a figure the audit cannot read as negative" if sign > 0 else None
+    return ("it adds radicals" if sign > 0 else "its figure is negative") if any(x * sign > 0 for x in numbers) \
+        else None
+
+
+def _enslaved_chosen(n: Node, anc, ctx: dict | None) -> str | None:
+    """How enslavement chooses the pops the act `n` reaches, or None: `pop_type = slaves` as its own argument, or a
+    test of enslavement that holds in a limit above it (an iterator's or an `if`'s; for an `else`, the test under a
+    NOT in the `if` that failed)."""
+    if isinstance(n.value, list) and any(c.key == "pop_type" and _enslaved_test(c) for c in n.value):
+        return "its argument `pop_type = slaves`"
+    for i, a in enumerate(anc[:-1]):
+        # `switch = { trigger = is_pop_type slaves = { ... } }`: the case is the test
+        if a.key == "switch" and anc[i + 1].key in ENSLAVED_VALUES and any(
+                c.key == "trigger" and c.value == "is_pop_type" for c in a.value):
+            return "the `slaves` case of a `switch` on `is_pop_type` above it"
+    for lim, i in _limits_above(anc):
+        if any(lim is c for c in anc[i].value):
+            failed = False
+        elif anc[i].key in ("else", "else_if"):
+            failed = True  # the limit of an `if` before this `else`: the act runs where it did not hold
+        else:
+            continue
+        if (not failed) in _enslaved_polarities(lim.value, ctx):
+            return "`is_pop_type = slaves` in a limit above it" + (" (the `else` of a test for the free)" if failed
+                                                                   else "")
+    return None
+
+
 def check_definition(name: str, kind: str, rel: str, node: Node, keys: set[str], laws: set[str], *,
                      state: bool, verb: bool, ctx: dict | None = None) -> list[Flag]:
     """The flags of one definition. `state`: reached from a state action, rule (b); `verb`: the organizations' own
@@ -2628,6 +2729,15 @@ def check_definition(name: str, kind: str, rel: str, node: Node, keys: set[str],
                         why = (ctx or {}).get("law_why", {}).get(one)
                         flag(n, code, f"{by} changes `{one}`, a law of a group that acts by kind of people"
                                       + (f" (`{written}`)" if one != law else "") + (f" ({why})" if why else ""))
+        # (e) harm chosen by enslavement (#2294): in a state action and in the organizations' own doing alike
+        if state or verb:
+            harm = _enslaved_harm(n)
+            chosen = _enslaved_chosen(n, anc, ctx) if harm else None
+            if chosen:
+                flag(n, "b_enslaved" if state else "c_enslaved",
+                     f"`{n.key}` in {'a state action' if state else who} harms the enslaved, chosen by {chosen} "
+                     f"({harm}): the enslaved are a people, so only what frees or helps them may select by "
+                     "enslavement (`change_poptype`, loyalists, radicals taken away, wealth given)")
         if (state or verb) and n.key in LAW_COPIES:
             flag(n, "b_law" if state else "c_law", f"`{n.key}` in {'a state action' if state else who}: it copies "
                  "another country's laws, its citizenship and church-and-state laws among them")

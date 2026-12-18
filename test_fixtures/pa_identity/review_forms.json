@@ -1,5 +1,5 @@
 {
- "about": "Test data for test_pa_identity_audit.py: the forms the two break-it reviews of #2277 (2026-12-02) wrote against a rule that let a state action read its organization's people for availability or price, withdrawn the same day (kept on the branch pa7-audit-avail-rule). `group`: `fails` (the audit must flag it), `owner_allowed` (it reads the people for availability or price: flagged, and what an OWNER_ALLOWED entry with decision availability_or_price would be for), `no_people` (it reads no people and passes). Generated once from the reviews' scratch batteries; edit by hand.",
+ "about": "Test data for test_pa_identity_audit.py: the forms the two break-it reviews of #2277 (2026-12-02) wrote against a rule that let a state action read its organization's people for availability or price, withdrawn the same day (kept on the branch pa7-audit-avail-rule). `group`: `fails` (the audit must flag it), `owner_allowed` (it reads the people for availability or price: flagged, and what an OWNER_ALLOWED entry with decision availability_or_price would be for), `no_people` (it reads no people and passes). Generated once from the reviews' scratch batteries; edit by hand. #2294: ENS_F01 to ENS_F10 (`enslaved_fails`: harm chosen by enslavement, each flag pinned) and ENS_H01 to ENS_H06 (`enslaved_helps`: what frees or helps the enslaved, or does not choose by enslavement, passes).",
  "stubs": {
   "avail": {
    "common/scripted_effects/av_stubs.txt": "\nte_pa_osa_av_terms = { set_variable = te_pa_osa_av_terms_done }\nte_pa_org_ai_took = { scope:te_pa_home = { set_variable = { name = te_pa_osa_ai_done value = 1 } } }\nte_pa_favor_set = { change_variable = { name = te_pa_favor add = $BY$ } set_variable = { name = te_pa_fv_why value = 1 } }\nte_pa_set_posture = { set_variable = { name = te_pa_posture value = $POSTURE$ } }\n",
@@ -4258,6 +4258,212 @@
      "c_select"
     ]
    ]
+  },
+  "ENS_F01": {
+   "group": "enslaved_fails",
+   "stubs": "own",
+   "desc": "a verb impoverishes the pops it picks by enslavement",
+   "files": {
+    "common/scripted_effects/ens_f01.txt": "\nte_pa_orgv_ens_f01 = {\n\towner = { every_scope_pop = { limit = { is_pop_type = slaves } add_pop_wealth = { wealth_distribution = -0.5 } } }\n}\n",
+    "common/script_values/ens_line.txt": "te_pa_org_victim_line = 40\n"
+   },
+   "flags": [
+    [
+     "te_pa_orgv_ens_f01",
+     "c_enslaved"
+    ]
+   ]
+  },
+  "ENS_F02": {
+   "group": "enslaved_fails",
+   "stubs": "own",
+   "desc": "a verb's radicals aimed by the act's own argument",
+   "files": {
+    "common/scripted_effects/ens_f02.txt": "\nte_pa_orgv_ens_f02 = {\n\towner = { add_radicals = { value = 0.1 pop_type = slaves } }\n}\n",
+    "common/script_values/ens_line.txt": "te_pa_org_victim_line = 40\n"
+   },
+   "flags": [
+    [
+     "te_pa_orgv_ens_f02",
+     "c_enslaved"
+    ]
+   ]
+  },
+  "ENS_F03": {
+   "group": "enslaved_fails",
+   "stubs": "own",
+   "desc": "a literacy cut behind an `if` on the pop's type, inside a plain pop iteration",
+   "files": {
+    "common/scripted_effects/ens_f03.txt": "\nte_pa_orgv_ens_f03 = {\n\towner = { every_scope_pop = { if = { limit = { is_pop_type = slaves } set_pop_literacy = { literacy_rate = 0 } } } }\n}\n",
+    "common/script_values/ens_line.txt": "te_pa_org_victim_line = 40\n"
+   },
+   "flags": [
+    [
+     "te_pa_orgv_ens_f03",
+     "c_enslaved"
+    ]
+   ]
+  },
+  "ENS_F04": {
+   "group": "enslaved_fails",
+   "stubs": "own",
+   "desc": "the `else` of a test for the free: radicals by a script value in the slaves' states",
+   "files": {
+    "common/scripted_effects/ens_f04.txt": "\nte_pa_orgv_ens_f04 = {\n\towner = { every_scope_pop = { if = { limit = { NOT = { is_pop_type = slaves } } add_pop_wealth = { wealth_distribution = 0.1 } } else = { state = { add_radicals_in_state = { value = medium_radicals } } } } }\n}\n",
+    "common/script_values/ens_line.txt": "te_pa_org_victim_line = 40\n"
+   },
+   "flags": [
+    [
+     "te_pa_orgv_ens_f04",
+     "c_enslaved"
+    ]
+   ]
+  },
+  "ENS_F05": {
+   "group": "enslaved_fails",
+   "stubs": "own",
+   "desc": "the test behind a scripted trigger",
+   "files": {
+    "common/scripted_effects/ens_f05.txt": "\nte_pa_orgv_ens_f05 = {\n\towner = { every_scope_pop = { limit = { te_pa_orgv_ens_f05_bound = yes } set_pop_wealth = { wealth_distribution = 0.1 } } }\n}\n",
+    "common/script_values/ens_line.txt": "te_pa_org_victim_line = 40\n",
+    "common/scripted_triggers/ens_f05.txt": "\nte_pa_orgv_ens_f05_bound = { is_pop_type = slaves }\n"
+   },
+   "flags": [
+    [
+     "te_pa_orgv_ens_f05",
+     "c_enslaved"
+    ]
+   ]
+  },
+  "ENS_F06": {
+   "group": "enslaved_fails",
+   "stubs": "own",
+   "desc": "the deed's kill, its victims by standing, narrowed to the enslaved",
+   "files": {
+    "common/scripted_effects/ens_f06.txt": "\nte_pa_orgv_ens_f06 = {\n\towner = { every_scope_pop = { limit = { pop_acceptance < te_pa_org_victim_line is_pop_type = slaves } state = { kill_population_percent_in_state = { percent = 0.005 culture = prev.culture religion = prev.religion } } } }\n}\n",
+    "common/script_values/ens_line.txt": "te_pa_org_victim_line = 40\n"
+   },
+   "flags": [
+    [
+     "te_pa_orgv_ens_f06",
+     "c_enslaved"
+    ]
+   ]
+  },
+  "ENS_F07": {
+   "group": "enslaved_fails",
+   "stubs": "own",
+   "desc": "a state action's radicals aimed by the act's own argument",
+   "files": {
+    "common/scripted_effects/ens_f07.txt": "\nte_pa_osa_ens_f07 = {\n\tevery_scope_state = { add_radicals_in_state = { value = 0.2 pop_type = slaves } }\n}\n",
+    "common/scripted_guis/ens_f07.txt": "\nte_pa_osa_ens_f07_sgui = {\n\tscope = country\n\teffect = { te_pa_osa_ens_f07 = yes }\n}\n"
+   },
+   "flags": [
+    [
+     "te_pa_osa_ens_f07",
+     "b_enslaved"
+    ]
+   ]
+  },
+  "ENS_F08": {
+   "group": "enslaved_fails",
+   "stubs": "own",
+   "desc": "a state action: the `slaves` case of a `switch` on the pop's type",
+   "files": {
+    "common/scripted_effects/ens_f08.txt": "\nte_pa_osa_ens_f08 = {\n\tevery_scope_pop = { switch = { trigger = is_pop_type slaves = { set_pop_wealth = { wealth_distribution = 0.1 } } } }\n}\n",
+    "common/scripted_guis/ens_f08.txt": "\nte_pa_osa_ens_f08_sgui = {\n\tscope = country\n\teffect = { te_pa_osa_ens_f08 = yes }\n}\n"
+   },
+   "flags": [
+    [
+     "te_pa_osa_ens_f08",
+     "b_enslaved"
+    ]
+   ]
+  },
+  "ENS_F09": {
+   "group": "enslaved_fails",
+   "stubs": "own",
+   "desc": "a state action: a trigger for the free, called with `no`",
+   "files": {
+    "common/scripted_effects/ens_f09.txt": "\nte_pa_osa_ens_f09 = {\n\tevery_scope_pop = { limit = { te_pa_osa_ens_f09_free = no } add_pop_wealth = { wealth_distribution = -0.2 } }\n}\n",
+    "common/scripted_guis/ens_f09.txt": "\nte_pa_osa_ens_f09_sgui = {\n\tscope = country\n\teffect = { te_pa_osa_ens_f09 = yes }\n}\n",
+    "common/scripted_triggers/ens_f09.txt": "\nte_pa_osa_ens_f09_free = { NOT = { is_pop_type = slaves } }\n"
+   },
+   "flags": [
+    [
+     "te_pa_osa_ens_f09",
+     "b_enslaved"
+    ]
+   ]
+  },
+  "ENS_F10": {
+   "group": "enslaved_fails",
+   "stubs": "own",
+   "desc": "a state action: loyalists taken from the enslaved (a negative figure)",
+   "files": {
+    "common/scripted_effects/ens_f10.txt": "\nte_pa_osa_ens_f10 = {\n\tadd_loyalists = { value = -0.1 pop_type = slaves }\n}\n",
+    "common/scripted_guis/ens_f10.txt": "\nte_pa_osa_ens_f10_sgui = {\n\tscope = country\n\teffect = { te_pa_osa_ens_f10 = yes }\n}\n"
+   },
+   "flags": [
+    [
+     "te_pa_osa_ens_f10",
+     "b_enslaved"
+    ]
+   ]
+  },
+  "ENS_H01": {
+   "group": "enslaved_helps",
+   "stubs": "own",
+   "desc": "a state action frees the pops it picks by enslavement, and frees them all",
+   "files": {
+    "common/scripted_effects/ens_h01.txt": "\nte_pa_osa_ens_h01 = {\n\tevery_scope_pop = { limit = { is_pop_type = slaves } change_poptype = pop_type:laborers } liberate_slaves = yes\n}\n",
+    "common/scripted_guis/ens_h01.txt": "\nte_pa_osa_ens_h01_sgui = {\n\tscope = country\n\teffect = { te_pa_osa_ens_h01 = yes }\n}\n"
+   }
+  },
+  "ENS_H02": {
+   "group": "enslaved_helps",
+   "stubs": "own",
+   "desc": "a verb's loyalists among the enslaved, radicals taken away, wealth given",
+   "files": {
+    "common/scripted_effects/ens_h02.txt": "\nte_pa_orgv_ens_h02 = {\n\towner = { add_loyalists = { value = 0.1 pop_type = slaves } add_radicals = { value = -0.1 pop_type = slaves } every_scope_pop = { limit = { is_pop_type = slaves } add_pop_wealth = { wealth_distribution = 0.2 } } }\n}\n",
+    "common/script_values/ens_line.txt": "te_pa_org_victim_line = 40\n"
+   }
+  },
+  "ENS_H03": {
+   "group": "enslaved_helps",
+   "stubs": "own",
+   "desc": "harm that leaves the enslaved out (the flight's own form: slaves stay)",
+   "files": {
+    "common/scripted_effects/ens_h03.txt": "\nte_pa_orgv_ens_h03 = {\n\towner = { every_scope_pop = { limit = { pop_acceptance < te_pa_org_victim_line NOT = { is_pop_type = slaves } } add_pop_wealth = { wealth_distribution = -0.1 } } }\n}\n",
+    "common/script_values/ens_line.txt": "te_pa_org_victim_line = 40\n"
+   }
+  },
+  "ENS_H04": {
+   "group": "enslaved_helps",
+   "stubs": "own",
+   "desc": "radicals on everyone in the states that hold slaves: no pop is chosen by enslavement",
+   "files": {
+    "common/scripted_effects/ens_h04.txt": "\nte_pa_orgv_ens_h04 = {\n\towner = { every_scope_state = { limit = { any_scope_pop = { is_pop_type = slaves } } add_radicals_in_state = { value = 0.1 } } }\n}\n",
+    "common/script_values/ens_line.txt": "te_pa_org_victim_line = 40\n"
+   }
+  },
+  "ENS_H05": {
+   "group": "enslaved_helps",
+   "stubs": "own",
+   "desc": "a state action: the `else` of a test for the enslaved reaches the free",
+   "files": {
+    "common/scripted_effects/ens_h05.txt": "\nte_pa_osa_ens_h05 = {\n\tevery_scope_pop = { if = { limit = { is_pop_type = slaves } add_pop_wealth = { wealth_distribution = 0.1 } } else = { add_pop_wealth = { wealth_distribution = -0.1 } } }\n}\n",
+    "common/scripted_guis/ens_h05.txt": "\nte_pa_osa_ens_h05_sgui = {\n\tscope = country\n\teffect = { te_pa_osa_ens_h05 = yes }\n}\n"
+   }
+  },
+  "ENS_H06": {
+   "group": "enslaved_helps",
+   "stubs": "own",
+   "desc": "a state action: loyalists among the enslaved by a script value, and radicals on another pop type",
+   "files": {
+    "common/scripted_effects/ens_h06.txt": "\nte_pa_osa_ens_h06 = {\n\tadd_loyalists = { value = medium_radicals pop_type = slaves } add_radicals = { value = 0.1 pop_type = aristocrats }\n}\n",
+    "common/scripted_guis/ens_h06.txt": "\nte_pa_osa_ens_h06_sgui = {\n\tscope = country\n\teffect = { te_pa_osa_ens_h06 = yes }\n}\n"
+   }
   }
  }
 }

@@ -321,7 +321,10 @@ AUDITS: tuple[Audit, ...] = (
         "iterated pop's own choosing a country, a list's element or its own organization), one of those names "
         "filled from anything but the acting organization (`c_fill`), a law of a group that acts "
         "by kind, or a modifier that acts by kind; and either line past its "
-        "bound or not a plain number. It fails closed on what it cannot read: an event the mod does not define "
+        "bound or not a plain number. In both, harm chosen by enslavement (`b_enslaved`, `c_enslaved`, #2294): a "
+        "removal, a move, radicals, a change of culture or religion, or a wealth, literacy or qualification cut "
+        "below a limit in which `is_pop_type = slaves` holds or with `pop_type = slaves` as its argument; what frees "
+        "or helps the enslaved passes. It fails closed on what it cannot read: an event the mod does not define "
         "(`v_unresolved`, the snapshot holds no events), a call that names nothing the mod, the snapshot or the "
         "engine has (an event's, a button's or a journal entry's own fields are not calls), an entity nothing "
         "defines or named through a scope, and a modifier name no static modifier has "
@@ -680,10 +683,14 @@ AUDITS: tuple[Audit, ...] = (
     ),
     Audit(
         "long_tooltip_audit",
-        "Live GUI text or a tooltip over 500 rendered characters outside a How section. The rules "
-        "belong in How, or in a concept the tooltip links.",
+        "Live GUI text or a tooltip over 500 rendered characters outside a How section, a `GetCustom` "
+        "counted as its entry's longest loc line and a concept link as its name. The rules belong in "
+        "How, or in a concept the tooltip links.",
         where="trailing on the key's loc line",
         tags=("long_tooltip",),
+        note="Keys over the limit only since custom loc is counted (#2293) sit in "
+             "docs/audits/long_tooltip_backlog.json: each passes while no longer than recorded there. "
+             "Trim one, then run `--prune-backlog`; never add to the list.",
     ),
     Audit(
         "modifier_name_audit",
