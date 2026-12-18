@@ -2,6 +2,8 @@
 
 The overview at the top of the Cultural Hegemony panels has seven icons of its own and a pie pair. The overview is `te_ch_overview_panel` in `gui/journal_entry_widgets/cultural_hegemony_widget.gui`, shown in the journal entry and in the Society panel's Hegemony tab.
 
+The Specialties section (spec § 11.4) has nineteen more: one per specialty and the Foremost laurel. They are vanilla placeholders until the owner renders them; see [Specialties](#specialties-placeholders-until-rendered).
+
 During the style-guide pass these were vanilla placeholders: the entry's own icon for all six tiers, vanilla's warning mark, and two of the models pie's slice textures. PR #586 replaced them. The icons are in `gfx/interface/icons/ch_icons/`. The pie pair is beside the models pie in `gfx/interface/journal_entry_widgets/ch_model_pie/`.
 
 **Where each is set.** Every one is a literal `texture = "…"` line in `cultural_hegemony_widget.gui`, chosen by a display value's code (`ch_disp_tier_code`) or by a scripted GUI (`ch_benchmark_sgui`). No script reads the paths. `ChIconsTest` in `test_cultural_hegemony_layout.py` holds each code to its file and fails on any placeholder left in the overview.
@@ -45,6 +47,38 @@ Both textures use the pie format (`gui_modding_guide.md`, "Pie charts of script-
 |---|---|---|
 | Our share (fill) | an amber disc, `#d89a2b`. The proposed `#c79a4d` failed the validator's normal-vision floor against the grey. | `ch_share_fill.dds` |
 | The rest (disc) | a muted warm grey disc, `#8c8474`, the same grey as the UN's `pie_rest` | `ch_share_rest.dds` |
+
+## Specialties: placeholders until rendered
+
+The section's six slot tiles, the picker's rows and the World Specialties grid draw one icon per specialty, at 36 px on a tile and in the grid and at 34 px in the picker. A Foremost laurel, 20 px, marks a specialty whose Foremost the viewer is. Each is set once, in a template at the top of `cultural_hegemony_widget.gui`: `ch_sp_tex_<key>`, and `ch_sp_tex_foremost` for the laurel. Every tile, row and grid cell reads these templates. Swapping the art means changing one `texture` line per template.
+
+The subjects are in the icon pipeline's `ch` category as `specialty_<key>` and `foremost` (seed `None`: not rendered yet). The owner renders them on the GPU machine, then picks a seed per icon and writes it: `scripts/image_pipeline/generate_icons.py --stage render`, `compose`, `sheet`, `write`. Then point each template at its file. `SpecialtyIconsTest` in `test_cultural_hegemony_specialties.py` holds each template to the texture this table names, so change the row and the template together.
+
+The rule for the set is the overview's: one simple object each, readable at 36 px. No specialty borrows a religion's, a party's or a country's emblem.
+
+| Specialty | Template | Subject | Now (placeholder) | Final file |
+|---|---|---|---|---|
+| Art | `ch_sp_tex_art` | a painter's palette and brushes | placeholder: the Fine Art good, `gfx/interface/icons/goods_icons/fine_art.dds` | `specialty_art.dds` |
+| Language | `ch_sp_tex_language` | an open book and a quill | placeholder: the Romanticism technology, `gfx/interface/icons/invention_icons/romanticism.dds` | `specialty_language.dds` |
+| Cuisine | `ch_sp_tex_cuisine` | a wine bottle beside a round loaf | placeholder: the Groceries good, `gfx/interface/icons/goods_icons/groceries.dds` | `specialty_cuisine.dds` |
+| Tourism | `ch_sp_tex_tourism` | a travel trunk with luggage labels | placeholder: the Tourism good, `gfx/interface/icons/goods_icons/tourism.dds` | `specialty_tourism.dds` |
+| Faith | `ch_sp_tex_faith` | a lit candle in a brass holder, no one religion's emblem | placeholder: the Catholic religion, `gfx/interface/icons/religion_icons/catholic.dds` | `specialty_faith.dds` |
+| Science | `ch_sp_tex_science` | a brass microscope | placeholder: the University, `gfx/interface/icons/building_icons/building_university.dds` | `specialty_science.dds` |
+| Finance | `ch_sp_tex_finance` | a stack of gold coins on a ledger | placeholder: the Financial District, `gfx/interface/icons/building_icons/building_financial_district.dds` | `specialty_finance.dds` |
+| Commerce | `ch_sp_tex_commerce` | a balance scale | placeholder: the Trade Center, `gfx/interface/icons/building_icons/building_trade_center.dds` | `specialty_commerce.dds` |
+| Fashion | `ch_sp_tex_fashion` | a tailor's dress form | placeholder: the Luxury Clothes good, `gfx/interface/icons/goods_icons/luxury_clothes.dds` | `specialty_fashion.dds` |
+| Industry | `ch_sp_tex_industry` | a large gear and a hammer | placeholder: the Tools good, `gfx/interface/icons/goods_icons/tools.dds` | `specialty_industry.dds` |
+| Martial | `ch_sp_tex_martial` | crossed sabres | placeholder: the Small Arms good, `gfx/interface/icons/goods_icons/small_arms.dds` | `specialty_martial.dds` |
+| Ideology | `ch_sp_tex_ideology` | a raised flaming torch | placeholder: the Liberal ideology, `gfx/interface/icons/ideology_icons/liberal.dds` | `specialty_ideology.dds` |
+| Prosperity | `ch_sp_tex_prosperity` | a cornucopia | placeholder: the Luxury Housing good, `gfx/interface/icons/goods_icons/luxury_housing.dds` | `specialty_prosperity.dds` |
+| Sport | `ch_sp_tex_sport` | a leather football in a laurel wreath | placeholder: the Athletic production method of the mod's monuments, `gfx/interface/icons/production_method_icons/pm_monument_athletic.dds` | `specialty_sport.dds` |
+| Cinema | `ch_sp_tex_cinema` | a film reel and strip | placeholder: the Film technology, `gfx/interface/icons/invention_icons/film.dds` | `specialty_cinema.dds` |
+| Music | `ch_sp_tex_music` | a gramophone with a brass horn | placeholder: the Services good, `gfx/interface/icons/goods_icons/services.dds` | `specialty_music.dds` |
+| Digital Culture | `ch_sp_tex_digital` | a game controller | placeholder: the Digital Access good, `gfx/interface/icons/goods_icons/digital_access.dds` | `specialty_digital.dds` |
+| Space | `ch_sp_tex_space` | a rising rocket | placeholder: the Rocket good, `gfx/interface/icons/goods_icons/rocket.dds` | `specialty_space.dds` |
+| Foremost | `ch_sp_tex_foremost` | a closed gold laurel wreath tied with a red ribbon | placeholder: the Hegemon tier's icon, `gfx/interface/icons/ch_icons/tier_hegemon.dds` | `foremost.dds` |
+
+**Not placeholders.** A tile that is still locked shows the technology that opens it: Film, Mass Media, Television, Wireless Internet and Social Media. In an early start the Electric Telegraph opens Mass Media's slot as well, and the tile still shows Mass Media's icon. These are each technology's own icon, kept and dimmed: `gfx/interface/icons/invention_icons/film.dds`, `gfx/interface/icons/invention_icons/mass_media.dds`, `gfx/interface/icons/invention_icons/television.dds`, `gfx/interface/icons/invention_icons/wireless_internet.dds` and `gfx/interface/icons/invention_icons/social_media.dds`. The empty tile's plus and the tiles' × are vanilla's button marks. Our own Foremost in the World grid is ringed with vanilla's `round_frame_dec.dds`, as the overview's pie is framed.
 
 ## Not from the icon pipeline
 

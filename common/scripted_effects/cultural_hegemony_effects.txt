@@ -44,11 +44,14 @@ ch_monthly_country_update = {
 
 	# A player's own copy of the overview's leader flags, refreshed monthly so
 	# a new player, an entry that activated between recounts, a moved capital
-	# or an annexed leader show within a month (ch_leaders_display_write).
+	# or an annexed leader show within a month (ch_leaders_display_write), and
+	# its specialty rows, for the picker and World Specialties
+	# (ch_sp_picker_write).
 	if = {
 		limit = { is_player = yes }
 		ch_leaders_display_write = yes
 		ch_board_refresh_capitals = yes
+		ch_sp_picker_write = yes
 	}
 }
 
@@ -1214,10 +1217,12 @@ ch_yearly_global_update = {
 			}
 		}
 
-		# The overview's leader flags, for every player, now the ranks are set.
+		# The overview's leader flags and the specialty rows, for every player,
+		# now the ranks and the cuts are set.
 		every_country = {
 			limit = { is_player = yes }
 			ch_leaders_display_write = yes
+			ch_sp_picker_write = yes
 		}
 
 		# Rebuild the per-model world totals: classify every country, then turn

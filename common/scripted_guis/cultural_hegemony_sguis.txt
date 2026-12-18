@@ -488,10 +488,13 @@ ch_benchmark_sgui = {
 }
 
 # ============================================================================
-# Specialties: every control of the Specialties section. The op is the
+# Specialties: the slot row's tiles and the picker's Signature. The op is the
 # specialty's code (1 to 18, the order in ch_specialty_values.txt) times ten,
-# plus 0 to slot it, 1 to take it out, 2 to make it the Signature; 999 ends the
-# Signature. is_shown is scope-free, as ch_policy_sgui's is.
+# plus 1 to take it out, 2 to make it the Signature, 3 to open the picker to
+# replace it (ch_sp_replacing); 998 opens the picker for an empty slot and 999
+# ends the Signature. Each rewrites the player's rows (ch_sp_picker_write).
+# Slotting is the picker's own ch_sp_pick_sgui. is_shown is scope-free, as
+# ch_policy_sgui's is.
 # ============================================================================
 ch_specialty_sgui = {
 	scope = country
@@ -507,11 +510,7 @@ ch_specialty_sgui = {
 
 	is_valid = {
 		trigger_if = {
-			limit = { exists = scope:op scope:op = 10 }
-			ch_sp_possible_slot = { K = art }
-		}
-		trigger_else_if = {
-			limit = { scope:op = 11 }
+			limit = { exists = scope:op scope:op = 11 }
 			custom_tooltip = {
 				text = ch_sp_is_slotted_tt
 				has_variable = ch_sp_art_on
@@ -522,8 +521,11 @@ ch_specialty_sgui = {
 			ch_sp_possible_declare = { K = art }
 		}
 		trigger_else_if = {
-			limit = { scope:op = 20 }
-			ch_sp_possible_slot = { K = language }
+			limit = { scope:op = 13 }
+			custom_tooltip = {
+				text = ch_sp_is_slotted_tt
+				has_variable = ch_sp_art_on
+			}
 		}
 		trigger_else_if = {
 			limit = { scope:op = 21 }
@@ -537,8 +539,11 @@ ch_specialty_sgui = {
 			ch_sp_possible_declare = { K = language }
 		}
 		trigger_else_if = {
-			limit = { scope:op = 30 }
-			ch_sp_possible_slot = { K = cuisine }
+			limit = { scope:op = 23 }
+			custom_tooltip = {
+				text = ch_sp_is_slotted_tt
+				has_variable = ch_sp_language_on
+			}
 		}
 		trigger_else_if = {
 			limit = { scope:op = 31 }
@@ -552,8 +557,11 @@ ch_specialty_sgui = {
 			ch_sp_possible_declare = { K = cuisine }
 		}
 		trigger_else_if = {
-			limit = { scope:op = 40 }
-			ch_sp_possible_slot = { K = tourism }
+			limit = { scope:op = 33 }
+			custom_tooltip = {
+				text = ch_sp_is_slotted_tt
+				has_variable = ch_sp_cuisine_on
+			}
 		}
 		trigger_else_if = {
 			limit = { scope:op = 41 }
@@ -567,8 +575,11 @@ ch_specialty_sgui = {
 			ch_sp_possible_declare = { K = tourism }
 		}
 		trigger_else_if = {
-			limit = { scope:op = 50 }
-			ch_sp_possible_slot = { K = faith }
+			limit = { scope:op = 43 }
+			custom_tooltip = {
+				text = ch_sp_is_slotted_tt
+				has_variable = ch_sp_tourism_on
+			}
 		}
 		trigger_else_if = {
 			limit = { scope:op = 51 }
@@ -582,8 +593,11 @@ ch_specialty_sgui = {
 			ch_sp_possible_declare = { K = faith }
 		}
 		trigger_else_if = {
-			limit = { scope:op = 60 }
-			ch_sp_possible_slot = { K = science }
+			limit = { scope:op = 53 }
+			custom_tooltip = {
+				text = ch_sp_is_slotted_tt
+				has_variable = ch_sp_faith_on
+			}
 		}
 		trigger_else_if = {
 			limit = { scope:op = 61 }
@@ -597,8 +611,11 @@ ch_specialty_sgui = {
 			ch_sp_possible_declare = { K = science }
 		}
 		trigger_else_if = {
-			limit = { scope:op = 70 }
-			ch_sp_possible_slot = { K = finance }
+			limit = { scope:op = 63 }
+			custom_tooltip = {
+				text = ch_sp_is_slotted_tt
+				has_variable = ch_sp_science_on
+			}
 		}
 		trigger_else_if = {
 			limit = { scope:op = 71 }
@@ -612,8 +629,11 @@ ch_specialty_sgui = {
 			ch_sp_possible_declare = { K = finance }
 		}
 		trigger_else_if = {
-			limit = { scope:op = 80 }
-			ch_sp_possible_slot = { K = commerce }
+			limit = { scope:op = 73 }
+			custom_tooltip = {
+				text = ch_sp_is_slotted_tt
+				has_variable = ch_sp_finance_on
+			}
 		}
 		trigger_else_if = {
 			limit = { scope:op = 81 }
@@ -627,8 +647,11 @@ ch_specialty_sgui = {
 			ch_sp_possible_declare = { K = commerce }
 		}
 		trigger_else_if = {
-			limit = { scope:op = 90 }
-			ch_sp_possible_slot = { K = fashion }
+			limit = { scope:op = 83 }
+			custom_tooltip = {
+				text = ch_sp_is_slotted_tt
+				has_variable = ch_sp_commerce_on
+			}
 		}
 		trigger_else_if = {
 			limit = { scope:op = 91 }
@@ -642,8 +665,11 @@ ch_specialty_sgui = {
 			ch_sp_possible_declare = { K = fashion }
 		}
 		trigger_else_if = {
-			limit = { scope:op = 100 }
-			ch_sp_possible_slot = { K = industry }
+			limit = { scope:op = 93 }
+			custom_tooltip = {
+				text = ch_sp_is_slotted_tt
+				has_variable = ch_sp_fashion_on
+			}
 		}
 		trigger_else_if = {
 			limit = { scope:op = 101 }
@@ -657,8 +683,11 @@ ch_specialty_sgui = {
 			ch_sp_possible_declare = { K = industry }
 		}
 		trigger_else_if = {
-			limit = { scope:op = 110 }
-			ch_sp_possible_slot = { K = martial }
+			limit = { scope:op = 103 }
+			custom_tooltip = {
+				text = ch_sp_is_slotted_tt
+				has_variable = ch_sp_industry_on
+			}
 		}
 		trigger_else_if = {
 			limit = { scope:op = 111 }
@@ -672,8 +701,11 @@ ch_specialty_sgui = {
 			ch_sp_possible_declare = { K = martial }
 		}
 		trigger_else_if = {
-			limit = { scope:op = 120 }
-			ch_sp_possible_slot = { K = ideology }
+			limit = { scope:op = 113 }
+			custom_tooltip = {
+				text = ch_sp_is_slotted_tt
+				has_variable = ch_sp_martial_on
+			}
 		}
 		trigger_else_if = {
 			limit = { scope:op = 121 }
@@ -687,8 +719,11 @@ ch_specialty_sgui = {
 			ch_sp_possible_declare = { K = ideology }
 		}
 		trigger_else_if = {
-			limit = { scope:op = 130 }
-			ch_sp_possible_slot = { K = prosperity }
+			limit = { scope:op = 123 }
+			custom_tooltip = {
+				text = ch_sp_is_slotted_tt
+				has_variable = ch_sp_ideology_on
+			}
 		}
 		trigger_else_if = {
 			limit = { scope:op = 131 }
@@ -702,8 +737,11 @@ ch_specialty_sgui = {
 			ch_sp_possible_declare = { K = prosperity }
 		}
 		trigger_else_if = {
-			limit = { scope:op = 140 }
-			ch_sp_possible_slot = { K = sport }
+			limit = { scope:op = 133 }
+			custom_tooltip = {
+				text = ch_sp_is_slotted_tt
+				has_variable = ch_sp_prosperity_on
+			}
 		}
 		trigger_else_if = {
 			limit = { scope:op = 141 }
@@ -717,8 +755,11 @@ ch_specialty_sgui = {
 			ch_sp_possible_declare = { K = sport }
 		}
 		trigger_else_if = {
-			limit = { scope:op = 150 }
-			ch_sp_possible_slot = { K = cinema }
+			limit = { scope:op = 143 }
+			custom_tooltip = {
+				text = ch_sp_is_slotted_tt
+				has_variable = ch_sp_sport_on
+			}
 		}
 		trigger_else_if = {
 			limit = { scope:op = 151 }
@@ -732,8 +773,11 @@ ch_specialty_sgui = {
 			ch_sp_possible_declare = { K = cinema }
 		}
 		trigger_else_if = {
-			limit = { scope:op = 160 }
-			ch_sp_possible_slot = { K = music }
+			limit = { scope:op = 153 }
+			custom_tooltip = {
+				text = ch_sp_is_slotted_tt
+				has_variable = ch_sp_cinema_on
+			}
 		}
 		trigger_else_if = {
 			limit = { scope:op = 161 }
@@ -747,8 +791,11 @@ ch_specialty_sgui = {
 			ch_sp_possible_declare = { K = music }
 		}
 		trigger_else_if = {
-			limit = { scope:op = 170 }
-			ch_sp_possible_slot = { K = digital }
+			limit = { scope:op = 163 }
+			custom_tooltip = {
+				text = ch_sp_is_slotted_tt
+				has_variable = ch_sp_music_on
+			}
 		}
 		trigger_else_if = {
 			limit = { scope:op = 171 }
@@ -762,8 +809,11 @@ ch_specialty_sgui = {
 			ch_sp_possible_declare = { K = digital }
 		}
 		trigger_else_if = {
-			limit = { scope:op = 180 }
-			ch_sp_possible_slot = { K = space }
+			limit = { scope:op = 173 }
+			custom_tooltip = {
+				text = ch_sp_is_slotted_tt
+				has_variable = ch_sp_digital_on
+			}
 		}
 		trigger_else_if = {
 			limit = { scope:op = 181 }
@@ -775,6 +825,17 @@ ch_specialty_sgui = {
 		trigger_else_if = {
 			limit = { scope:op = 182 }
 			ch_sp_possible_declare = { K = space }
+		}
+		trigger_else_if = {
+			limit = { scope:op = 183 }
+			custom_tooltip = {
+				text = ch_sp_is_slotted_tt
+				has_variable = ch_sp_space_on
+			}
+		}
+		trigger_else_if = {
+			limit = { scope:op = 998 }
+			always = yes
 		}
 		trigger_else_if = {
 			limit = { scope:op = 999 }
@@ -790,11 +851,7 @@ ch_specialty_sgui = {
 
 	effect = {
 		if = {
-			limit = { exists = scope:op scope:op = 10 }
-			ch_sp_slot = { K = art }
-		}
-		else_if = {
-			limit = { scope:op = 11 }
+			limit = { exists = scope:op scope:op = 11 }
 			ch_sp_unslot = { K = art }
 		}
 		else_if = {
@@ -802,8 +859,8 @@ ch_specialty_sgui = {
 			ch_sp_declare_signature = { K = art }
 		}
 		else_if = {
-			limit = { scope:op = 20 }
-			ch_sp_slot = { K = language }
+			limit = { scope:op = 13 }
+			set_variable = { name = ch_sp_replacing value = 1 }
 		}
 		else_if = {
 			limit = { scope:op = 21 }
@@ -814,8 +871,8 @@ ch_specialty_sgui = {
 			ch_sp_declare_signature = { K = language }
 		}
 		else_if = {
-			limit = { scope:op = 30 }
-			ch_sp_slot = { K = cuisine }
+			limit = { scope:op = 23 }
+			set_variable = { name = ch_sp_replacing value = 2 }
 		}
 		else_if = {
 			limit = { scope:op = 31 }
@@ -826,8 +883,8 @@ ch_specialty_sgui = {
 			ch_sp_declare_signature = { K = cuisine }
 		}
 		else_if = {
-			limit = { scope:op = 40 }
-			ch_sp_slot = { K = tourism }
+			limit = { scope:op = 33 }
+			set_variable = { name = ch_sp_replacing value = 3 }
 		}
 		else_if = {
 			limit = { scope:op = 41 }
@@ -838,8 +895,8 @@ ch_specialty_sgui = {
 			ch_sp_declare_signature = { K = tourism }
 		}
 		else_if = {
-			limit = { scope:op = 50 }
-			ch_sp_slot = { K = faith }
+			limit = { scope:op = 43 }
+			set_variable = { name = ch_sp_replacing value = 4 }
 		}
 		else_if = {
 			limit = { scope:op = 51 }
@@ -850,8 +907,8 @@ ch_specialty_sgui = {
 			ch_sp_declare_signature = { K = faith }
 		}
 		else_if = {
-			limit = { scope:op = 60 }
-			ch_sp_slot = { K = science }
+			limit = { scope:op = 53 }
+			set_variable = { name = ch_sp_replacing value = 5 }
 		}
 		else_if = {
 			limit = { scope:op = 61 }
@@ -862,8 +919,8 @@ ch_specialty_sgui = {
 			ch_sp_declare_signature = { K = science }
 		}
 		else_if = {
-			limit = { scope:op = 70 }
-			ch_sp_slot = { K = finance }
+			limit = { scope:op = 63 }
+			set_variable = { name = ch_sp_replacing value = 6 }
 		}
 		else_if = {
 			limit = { scope:op = 71 }
@@ -874,8 +931,8 @@ ch_specialty_sgui = {
 			ch_sp_declare_signature = { K = finance }
 		}
 		else_if = {
-			limit = { scope:op = 80 }
-			ch_sp_slot = { K = commerce }
+			limit = { scope:op = 73 }
+			set_variable = { name = ch_sp_replacing value = 7 }
 		}
 		else_if = {
 			limit = { scope:op = 81 }
@@ -886,8 +943,8 @@ ch_specialty_sgui = {
 			ch_sp_declare_signature = { K = commerce }
 		}
 		else_if = {
-			limit = { scope:op = 90 }
-			ch_sp_slot = { K = fashion }
+			limit = { scope:op = 83 }
+			set_variable = { name = ch_sp_replacing value = 8 }
 		}
 		else_if = {
 			limit = { scope:op = 91 }
@@ -898,8 +955,8 @@ ch_specialty_sgui = {
 			ch_sp_declare_signature = { K = fashion }
 		}
 		else_if = {
-			limit = { scope:op = 100 }
-			ch_sp_slot = { K = industry }
+			limit = { scope:op = 93 }
+			set_variable = { name = ch_sp_replacing value = 9 }
 		}
 		else_if = {
 			limit = { scope:op = 101 }
@@ -910,8 +967,8 @@ ch_specialty_sgui = {
 			ch_sp_declare_signature = { K = industry }
 		}
 		else_if = {
-			limit = { scope:op = 110 }
-			ch_sp_slot = { K = martial }
+			limit = { scope:op = 103 }
+			set_variable = { name = ch_sp_replacing value = 10 }
 		}
 		else_if = {
 			limit = { scope:op = 111 }
@@ -922,8 +979,8 @@ ch_specialty_sgui = {
 			ch_sp_declare_signature = { K = martial }
 		}
 		else_if = {
-			limit = { scope:op = 120 }
-			ch_sp_slot = { K = ideology }
+			limit = { scope:op = 113 }
+			set_variable = { name = ch_sp_replacing value = 11 }
 		}
 		else_if = {
 			limit = { scope:op = 121 }
@@ -934,8 +991,8 @@ ch_specialty_sgui = {
 			ch_sp_declare_signature = { K = ideology }
 		}
 		else_if = {
-			limit = { scope:op = 130 }
-			ch_sp_slot = { K = prosperity }
+			limit = { scope:op = 123 }
+			set_variable = { name = ch_sp_replacing value = 12 }
 		}
 		else_if = {
 			limit = { scope:op = 131 }
@@ -946,8 +1003,8 @@ ch_specialty_sgui = {
 			ch_sp_declare_signature = { K = prosperity }
 		}
 		else_if = {
-			limit = { scope:op = 140 }
-			ch_sp_slot = { K = sport }
+			limit = { scope:op = 133 }
+			set_variable = { name = ch_sp_replacing value = 13 }
 		}
 		else_if = {
 			limit = { scope:op = 141 }
@@ -958,8 +1015,8 @@ ch_specialty_sgui = {
 			ch_sp_declare_signature = { K = sport }
 		}
 		else_if = {
-			limit = { scope:op = 150 }
-			ch_sp_slot = { K = cinema }
+			limit = { scope:op = 143 }
+			set_variable = { name = ch_sp_replacing value = 14 }
 		}
 		else_if = {
 			limit = { scope:op = 151 }
@@ -970,8 +1027,8 @@ ch_specialty_sgui = {
 			ch_sp_declare_signature = { K = cinema }
 		}
 		else_if = {
-			limit = { scope:op = 160 }
-			ch_sp_slot = { K = music }
+			limit = { scope:op = 153 }
+			set_variable = { name = ch_sp_replacing value = 15 }
 		}
 		else_if = {
 			limit = { scope:op = 161 }
@@ -982,8 +1039,8 @@ ch_specialty_sgui = {
 			ch_sp_declare_signature = { K = music }
 		}
 		else_if = {
-			limit = { scope:op = 170 }
-			ch_sp_slot = { K = digital }
+			limit = { scope:op = 163 }
+			set_variable = { name = ch_sp_replacing value = 16 }
 		}
 		else_if = {
 			limit = { scope:op = 171 }
@@ -994,8 +1051,8 @@ ch_specialty_sgui = {
 			ch_sp_declare_signature = { K = digital }
 		}
 		else_if = {
-			limit = { scope:op = 180 }
-			ch_sp_slot = { K = space }
+			limit = { scope:op = 173 }
+			set_variable = { name = ch_sp_replacing value = 17 }
 		}
 		else_if = {
 			limit = { scope:op = 181 }
@@ -1006,8 +1063,204 @@ ch_specialty_sgui = {
 			ch_sp_declare_signature = { K = space }
 		}
 		else_if = {
+			limit = { scope:op = 183 }
+			set_variable = { name = ch_sp_replacing value = 18 }
+		}
+		else_if = {
+			limit = { scope:op = 998 }
+			remove_variable = ch_sp_replacing
+		}
+		else_if = {
 			limit = { scope:op = 999 }
 			ch_sp_clear = { ALL = no }
+		}
+		# The picker and the tiles show the change at once: on the click only,
+		# past the tooltip's walk, which writes nothing (scripting_best_practices
+		# § "An Option's Tooltip Walks Its Effects").
+		set_variable = ch_sp_click
+		if = {
+			limit = { has_variable = ch_sp_click }
+			remove_variable = ch_sp_click
+			ch_sp_picker_write = yes
+		}
+	}
+}
+
+# The picker's Choose, or Replace when a tile opened it to replace a specialty
+# (te_ch_sp_picker_popup): slot the row's specialty. scope:ch_sp_row is the
+# row (ch_sp_row_write), its ch_spr_code the specialty; ch_sp_slot first
+# empties the slot of the one replaced.
+ch_sp_pick_sgui = {
+	scope = country
+	saved_scopes = { ch_sp_row }
+
+	is_shown = {
+		has_journal_entry = je_cultural_hegemony
+	}
+
+	ai_is_valid = {
+		always = no
+	}
+
+	is_valid = {
+		trigger_if = {
+			limit = { scope:ch_sp_row ?= { var:ch_spr_code ?= 1 } }
+			ch_sp_possible_slot = { K = art }
+		}
+		trigger_else_if = {
+			limit = { scope:ch_sp_row ?= { var:ch_spr_code ?= 2 } }
+			ch_sp_possible_slot = { K = language }
+		}
+		trigger_else_if = {
+			limit = { scope:ch_sp_row ?= { var:ch_spr_code ?= 3 } }
+			ch_sp_possible_slot = { K = cuisine }
+		}
+		trigger_else_if = {
+			limit = { scope:ch_sp_row ?= { var:ch_spr_code ?= 4 } }
+			ch_sp_possible_slot = { K = tourism }
+		}
+		trigger_else_if = {
+			limit = { scope:ch_sp_row ?= { var:ch_spr_code ?= 5 } }
+			ch_sp_possible_slot = { K = faith }
+		}
+		trigger_else_if = {
+			limit = { scope:ch_sp_row ?= { var:ch_spr_code ?= 6 } }
+			ch_sp_possible_slot = { K = science }
+		}
+		trigger_else_if = {
+			limit = { scope:ch_sp_row ?= { var:ch_spr_code ?= 7 } }
+			ch_sp_possible_slot = { K = finance }
+		}
+		trigger_else_if = {
+			limit = { scope:ch_sp_row ?= { var:ch_spr_code ?= 8 } }
+			ch_sp_possible_slot = { K = commerce }
+		}
+		trigger_else_if = {
+			limit = { scope:ch_sp_row ?= { var:ch_spr_code ?= 9 } }
+			ch_sp_possible_slot = { K = fashion }
+		}
+		trigger_else_if = {
+			limit = { scope:ch_sp_row ?= { var:ch_spr_code ?= 10 } }
+			ch_sp_possible_slot = { K = industry }
+		}
+		trigger_else_if = {
+			limit = { scope:ch_sp_row ?= { var:ch_spr_code ?= 11 } }
+			ch_sp_possible_slot = { K = martial }
+		}
+		trigger_else_if = {
+			limit = { scope:ch_sp_row ?= { var:ch_spr_code ?= 12 } }
+			ch_sp_possible_slot = { K = ideology }
+		}
+		trigger_else_if = {
+			limit = { scope:ch_sp_row ?= { var:ch_spr_code ?= 13 } }
+			ch_sp_possible_slot = { K = prosperity }
+		}
+		trigger_else_if = {
+			limit = { scope:ch_sp_row ?= { var:ch_spr_code ?= 14 } }
+			ch_sp_possible_slot = { K = sport }
+		}
+		trigger_else_if = {
+			limit = { scope:ch_sp_row ?= { var:ch_spr_code ?= 15 } }
+			ch_sp_possible_slot = { K = cinema }
+		}
+		trigger_else_if = {
+			limit = { scope:ch_sp_row ?= { var:ch_spr_code ?= 16 } }
+			ch_sp_possible_slot = { K = music }
+		}
+		trigger_else_if = {
+			limit = { scope:ch_sp_row ?= { var:ch_spr_code ?= 17 } }
+			ch_sp_possible_slot = { K = digital }
+		}
+		trigger_else_if = {
+			limit = { scope:ch_sp_row ?= { var:ch_spr_code ?= 18 } }
+			ch_sp_possible_slot = { K = space }
+		}
+		trigger_else = {
+			always = no
+		}
+	}
+
+	effect = {
+		if = {
+			limit = { scope:ch_sp_row ?= { var:ch_spr_code ?= 1 } }
+			ch_sp_slot = { K = art }
+		}
+		else_if = {
+			limit = { scope:ch_sp_row ?= { var:ch_spr_code ?= 2 } }
+			ch_sp_slot = { K = language }
+		}
+		else_if = {
+			limit = { scope:ch_sp_row ?= { var:ch_spr_code ?= 3 } }
+			ch_sp_slot = { K = cuisine }
+		}
+		else_if = {
+			limit = { scope:ch_sp_row ?= { var:ch_spr_code ?= 4 } }
+			ch_sp_slot = { K = tourism }
+		}
+		else_if = {
+			limit = { scope:ch_sp_row ?= { var:ch_spr_code ?= 5 } }
+			ch_sp_slot = { K = faith }
+		}
+		else_if = {
+			limit = { scope:ch_sp_row ?= { var:ch_spr_code ?= 6 } }
+			ch_sp_slot = { K = science }
+		}
+		else_if = {
+			limit = { scope:ch_sp_row ?= { var:ch_spr_code ?= 7 } }
+			ch_sp_slot = { K = finance }
+		}
+		else_if = {
+			limit = { scope:ch_sp_row ?= { var:ch_spr_code ?= 8 } }
+			ch_sp_slot = { K = commerce }
+		}
+		else_if = {
+			limit = { scope:ch_sp_row ?= { var:ch_spr_code ?= 9 } }
+			ch_sp_slot = { K = fashion }
+		}
+		else_if = {
+			limit = { scope:ch_sp_row ?= { var:ch_spr_code ?= 10 } }
+			ch_sp_slot = { K = industry }
+		}
+		else_if = {
+			limit = { scope:ch_sp_row ?= { var:ch_spr_code ?= 11 } }
+			ch_sp_slot = { K = martial }
+		}
+		else_if = {
+			limit = { scope:ch_sp_row ?= { var:ch_spr_code ?= 12 } }
+			ch_sp_slot = { K = ideology }
+		}
+		else_if = {
+			limit = { scope:ch_sp_row ?= { var:ch_spr_code ?= 13 } }
+			ch_sp_slot = { K = prosperity }
+		}
+		else_if = {
+			limit = { scope:ch_sp_row ?= { var:ch_spr_code ?= 14 } }
+			ch_sp_slot = { K = sport }
+		}
+		else_if = {
+			limit = { scope:ch_sp_row ?= { var:ch_spr_code ?= 15 } }
+			ch_sp_slot = { K = cinema }
+		}
+		else_if = {
+			limit = { scope:ch_sp_row ?= { var:ch_spr_code ?= 16 } }
+			ch_sp_slot = { K = music }
+		}
+		else_if = {
+			limit = { scope:ch_sp_row ?= { var:ch_spr_code ?= 17 } }
+			ch_sp_slot = { K = digital }
+		}
+		else_if = {
+			limit = { scope:ch_sp_row ?= { var:ch_spr_code ?= 18 } }
+			ch_sp_slot = { K = space }
+		}
+		# The picker and the tiles show the change at once: on the click only,
+		# past the tooltip's walk, which writes nothing (scripting_best_practices
+		# § "An Option's Tooltip Walks Its Effects").
+		set_variable = ch_sp_click
+		if = {
+			limit = { has_variable = ch_sp_click }
+			remove_variable = ch_sp_click
+			ch_sp_picker_write = yes
 		}
 	}
 }
