@@ -273,8 +273,6 @@ class TreatyArticleInputWidgetTests(unittest.TestCase):
         self.assertEqual(uncovered({"x": ["quantity"]}, text), [("x", "quantity")])
 
 
-if __name__ == "__main__":
-    unittest.main()
 
 
 ROOT = Path(REPO)
@@ -329,3 +327,7 @@ class QuantityPromptTests(unittest.TestCase):
             for branch in re.findall(r"'(TE_[A-Z_]+)'", self.loc[key]):
                 with self.subTest(key=key, branch=branch):
                     self.assertIn(branch, self.loc)
+
+
+if __name__ == "__main__":
+    unittest.main()
