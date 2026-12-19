@@ -188,9 +188,6 @@ class PopupTest(unittest.TestCase):
             self.assertIn(k, keys, k)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
 
 class PetitionSwitchTest(unittest.TestCase):
     """The owner's call of 2026-12-19: the doctrine may also answer petitions, as an opt-in switch, off by default."""
@@ -228,3 +225,7 @@ class PetitionSwitchTest(unittest.TestCase):
                   "notification_te_pa_move_doc_answered_name", "notification_te_pa_move_doc_answered_desc",
                   "notification_te_pa_move_doc_answered_tooltip"):
             self.assertIn(k, keys)
+
+
+if __name__ == "__main__":
+    unittest.main()
