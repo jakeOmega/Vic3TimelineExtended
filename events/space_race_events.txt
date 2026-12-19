@@ -638,19 +638,26 @@ space_race_events.8 = {
 		default_option = yes
 		ai_chance = { base = 5 }
 		sr_apply_milestone_reward_base = { MILESTONE = interstellar_probe }
-		# Fusion torch drive - proven technology, reliable thrust
+		# Fusion torch drive - proven technology, reliable thrust: the full transit
+		custom_tooltip = SR_PROBE_DRIVE_TORCH_TT
 		add_loyalists = { value = large_radicals pop_type = academics }
 		add_loyalists = { value = large_radicals }
+		# The target next (space_race_events.170)
+		trigger_event = { id = space_race_events.170 days = 1 }
 	}
 
 	option = {
 		name = space_race_events.8.b
 		ai_chance = { base = 3 }
 		sr_apply_milestone_reward_base = { MILESTONE = interstellar_probe }
-		# Antimatter catalyzed drive - experimental but faster
+		# Antimatter catalyzed drive - experimental but faster: a quarter off the
+		# transit, at a risk of losing the probe (sr_probe_loss_risk)
+		set_variable = { name = sr_probe_drive_antimatter value = yes }
+		custom_tooltip = SR_PROBE_DRIVE_ANTIMATTER_TT
 		add_loyalists = { value = large_radicals pop_type = academics }
 		add_loyalists = { value = medium_radicals pop_type = engineers }
 		add_radicals = { value = small_radicals strata = lower }
+		trigger_event = { id = space_race_events.170 days = 1 }
 	}
 
 	option = {
@@ -669,7 +676,218 @@ space_race_events.8 = {
 				change_relations = { country = ROOT value = 25 }
 			}
 		}
+		# The partners share the result at half strength (sr_grant_probe_data)
+		set_variable = { name = sr_probe_international value = yes }
+		custom_tooltip = SR_PROBE_DRIVE_INTERNATIONAL_TT
 		add_loyalists = { value = medium_radicals }
+		trigger_event = { id = space_race_events.170 days = 1 }
+	}
+}
+
+##############################################
+# THE INTERSTELLAR PROBE'S TARGET AND FLIGHT (170-174)
+# Owner's proposals, Space race 2 (2026-12-18). The target (170) follows the
+# drive (8). The flight's events fire from sr_probe_transit_month
+# (space_race_effects.txt), run monthly by je_space_race_interstellar_results.
+##############################################
+
+# Event 170: the target. Sets the transit's months and the odds of each kind
+# of result (sr_interstellar_transit_goal, sr_probe_weight_*).
+space_race_events.170 = {
+	type = country_event
+	placement = root
+
+	event_image = { texture = "gfx/event_pictures/interstellar_probe_departure.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+
+	title = space_race_events.170.t
+	desc = space_race_events.170.d
+	flavor = space_race_events.170.f
+
+	duration = 3
+
+	trigger = { }
+
+	option = {
+		name = space_race_events.170.a
+		default_option = yes
+		ai_chance = { base = 5 }
+		# Alpha Centauri A and B: the broad survey, as before
+		custom_tooltip = SR_PROBE_TARGET_ALPHA_TT
+		add_loyalists = { value = small_radicals pop_type = academics }
+	}
+
+	option = {
+		name = space_race_events.170.b
+		ai_chance = { base = 3 }
+		# Proxima b: a habitable-zone planet, life likelier, same wait
+		set_variable = { name = sr_probe_target_proxima value = yes }
+		custom_tooltip = SR_PROBE_TARGET_PROXIMA_TT
+		add_loyalists = { value = small_radicals pop_type = clergymen }
+	}
+
+	option = {
+		name = space_race_events.170.c
+		ai_chance = { base = 2 }
+		# Tau Ceti: farther, the best odds of a sign of intelligence
+		set_variable = { name = sr_probe_target_tau_ceti value = yes }
+		custom_tooltip = SR_PROBE_TARGET_TAU_CETI_TT
+		add_loyalists = { value = small_radicals pop_type = engineers }
+	}
+}
+
+# Event 171: crossing the heliopause, a year out.
+space_race_events.171 = {
+	type = country_event
+	placement = root
+
+	event_image = { texture = "gfx/event_pictures/colony_deep_kuiper.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+
+	title = space_race_events.171.t
+	desc = space_race_events.171.d
+	flavor = space_race_events.171.f
+
+	duration = 3
+
+	trigger = { }
+
+	option = {
+		name = space_race_events.171.a
+		default_option = yes
+		ai_chance = { base = 3 }
+		# Publish the measurements: goodwill with the spacefaring nations
+		custom_tooltip = {
+			text = SR_PROBE_HELIOPAUSE_RELATIONS_TT
+			every_country = {
+				limit = {
+					has_technology_researched = space_colonization
+					NOT = { THIS = ROOT }
+					has_diplomatic_relevance = ROOT
+				}
+				change_relations = { country = ROOT value = 10 }
+			}
+		}
+		add_loyalists = { value = small_radicals pop_type = academics }
+	}
+
+	option = {
+		name = space_race_events.171.b
+		ai_chance = { base = 2 }
+		# Keep them for our own institutes: a decaying research boost
+		add_modifier = { name = sr_heliopause_measurements days = normal_modifier_time is_decaying = yes }
+	}
+}
+
+# Event 172: a dust strike at 40% of the transit.
+space_race_events.172 = {
+	type = country_event
+	placement = root
+
+	event_image = { texture = "gfx/event_pictures/probe_asteroid_belts.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_fire.dds"
+
+	title = space_race_events.172.t
+	desc = space_race_events.172.d
+	flavor = space_race_events.172.f
+
+	duration = 3
+
+	trigger = { }
+
+	option = {
+		name = space_race_events.172.a
+		default_option = yes
+		ai_chance = { base = 3 }
+		# Slow down and repair: months added to the transit
+		set_variable = { name = sr_probe_extra_months value = sr_probe_repair_months }
+		custom_tooltip = SR_PROBE_REPAIR_TT
+	}
+
+	option = {
+		name = space_race_events.172.b
+		ai_chance = { base = 2 }
+		# Press on: a higher chance of losing the probe (sr_probe_loss_risk)
+		set_variable = { name = sr_probe_pressed_on value = yes }
+		custom_tooltip = SR_PROBE_PRESS_ON_TT
+		add_loyalists = { value = small_radicals pop_type = engineers }
+	}
+}
+
+# Event 173: the course trim, at 75% of the transit.
+space_race_events.173 = {
+	type = country_event
+	placement = root
+
+	event_image = { texture = "gfx/event_pictures/deep_space_probe_encounter.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+
+	title = space_race_events.173.t
+	desc = space_race_events.173.d
+	flavor = space_race_events.173.f
+
+	duration = 3
+
+	trigger = { }
+
+	option = {
+		name = space_race_events.173.a
+		default_option = yes
+		ai_chance = { base = 3 }
+		# A wide pass through the system: astrophysical wonders likelier
+		set_variable = { name = sr_probe_trim_wide value = yes }
+		custom_tooltip = SR_PROBE_TRIM_WIDE_TT
+		add_loyalists = { value = small_radicals pop_type = academics }
+	}
+
+	option = {
+		name = space_race_events.173.b
+		ai_chance = { base = 2 }
+		# A close pass by the planet: biological discovery likelier
+		set_variable = { name = sr_probe_trim_close value = yes }
+		custom_tooltip = SR_PROBE_TRIM_CLOSE_TT
+		add_loyalists = { value = small_radicals pop_type = clergymen }
+	}
+}
+
+# Event 174: the probe lost in flight (the loss roll, sr_probe_transit_month).
+# The waiting entry ends on its lost outcome; the milestone's reward stays.
+space_race_events.174 = {
+	type = country_event
+	placement = root
+
+	event_image = { texture = "gfx/event_pictures/deep_space_silence.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_fire.dds"
+
+	title = space_race_events.174.t
+	desc = space_race_events.174.d
+	flavor = space_race_events.174.f
+
+	duration = 3
+
+	trigger = { }
+
+	option = {
+		name = space_race_events.174.a
+		default_option = yes
+		ai_chance = { base = 3 }
+		# Honor the team and publish what it sent
+		custom_tooltip = SR_PROBE_LOST_TT
+		add_loyalists = { value = small_radicals pop_type = academics }
+	}
+
+	option = {
+		name = space_race_events.174.b
+		ai_chance = { base = 1 }
+		# Open an inquiry into the drive
+		custom_tooltip = SR_PROBE_LOST_TT
+		add_loyalists = { value = small_radicals }
+		add_radicals = { value = small_radicals pop_type = engineers }
 	}
 }
 
@@ -2892,31 +3110,53 @@ space_race_events.60 = {
 		# Two-stage random: first pick category, then pick specific result and fire sub-event
 		random_list = {
 			40 = {
+				# The target's odds and the course trim (sr_probe_weight_*); 40 is Alpha Centauri's
+				modifier = { value = sr_probe_weight_dead_worlds }
 				# Category I: Dead Worlds & Data
 				random_list = {
-					1 = { trigger_event = { id = space_race_events.601 } }
-					1 = { trigger_event = { id = space_race_events.602 } }
+					1 = {
+						# Proxima Centauri: not from Tau Ceti
+						trigger = { NOT = { has_variable = sr_probe_target_tau_ceti } }
+						trigger_event = { id = space_race_events.601 }
+					}
+					1 = {
+						# Names another star: the broad survey only
+						trigger = { sr_probe_broad_survey = yes }
+						trigger_event = { id = space_race_events.602 }
+					}
 					1 = { trigger_event = { id = space_race_events.603 } }
 					1 = { trigger_event = { id = space_race_events.604 } }
 					1 = { trigger_event = { id = space_race_events.605 } }
 					1 = { trigger_event = { id = space_race_events.606 } }
-					1 = { trigger_event = { id = space_race_events.607 } }
+					1 = {
+						# Names another star: the broad survey only
+						trigger = { sr_probe_broad_survey = yes }
+						trigger_event = { id = space_race_events.607 }
+					}
 					1 = { trigger_event = { id = space_race_events.608 } }
 				}
 			}
 			30 = {
+				# The target's odds and the course trim (sr_probe_weight_*); 30 is Alpha Centauri's
+				modifier = { value = sr_probe_weight_astro_wonders }
 				# Category II: Astrophysical Wonders
 				random_list = {
 					1 = { trigger_event = { id = space_race_events.609 } }
 					1 = { trigger_event = { id = space_race_events.610 } }
 					1 = { trigger_event = { id = space_race_events.611 } }
 					1 = { trigger_event = { id = space_race_events.612 } }
-					1 = { trigger_event = { id = space_race_events.613 } }
+					1 = {
+						# Names another star: the broad survey only
+						trigger = { sr_probe_broad_survey = yes }
+						trigger_event = { id = space_race_events.613 }
+					}
 					1 = { trigger_event = { id = space_race_events.614 } }
 					1 = { trigger_event = { id = space_race_events.615 } }
 				}
 			}
 			20 = {
+				# The target's odds and the course trim (sr_probe_weight_*); 20 is Alpha Centauri's
+				modifier = { value = sr_probe_weight_biological }
 				# Category III: Biological Discovery
 				random_list = {
 					1 = { trigger_event = { id = space_race_events.616 } }
@@ -2925,12 +3165,18 @@ space_race_events.60 = {
 					1 = { trigger_event = { id = space_race_events.619 } }
 					1 = { trigger_event = { id = space_race_events.620 } }
 					1 = { trigger_event = { id = space_race_events.621 } }
-					1 = { trigger_event = { id = space_race_events.622 } }
+					1 = {
+						# Names another star: the broad survey only
+						trigger = { sr_probe_broad_survey = yes }
+						trigger_event = { id = space_race_events.622 }
+					}
 					1 = { trigger_event = { id = space_race_events.623 } }
 					1 = { trigger_event = { id = space_race_events.624 } }
 				}
 			}
 			10 = {
+				# The target's odds and the course trim (sr_probe_weight_*); 10 is Alpha Centauri's
+				modifier = { value = sr_probe_weight_intelligence }
 				# Category IV: Intelligence & Tech-signatures
 				random_list = {
 					1 = { trigger_event = { id = space_race_events.625 } }

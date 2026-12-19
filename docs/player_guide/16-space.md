@@ -1,7 +1,7 @@
 # The space race
 
-The space race is a sequence of journal entries in which great and major powers
-compete to reach space milestones, from a first suborbital flight to colonies in
+The space race is a sequence of journal entries in which the world's
+recognized powers compete to reach space milestones, from a first suborbital flight to colonies in
 the Kuiper Belt. The first country to finish each of the six single-goal
 milestones, or to found a colony on the Moon, keeps a larger permanent reward
 than anyone who follows. The entries
@@ -24,14 +24,12 @@ Earth orbit (see [Space fleets](#space-fleets)).
 
 ## Joining the space race
 
-Only great powers and major powers can run a space program. If you drop below
-major power, your running milestones are frozen: they stop, cost nothing, and
-keep their progress, funding and approach, and they resume from there once you
-regain the rank. Solar System Colonization is the exception both ways: once you
-hold a colony it keeps running whatever your rank, and without one its progress
-toward the first colony is lost (fleets staged in orbit are kept). A player country of either rank always makes progress. An AI
-country makes progress only while it is in the top three of the global country
-ranking, so in practice you race against the AI powers that hold those places.
+Any recognized country can run a space program, but below major power it
+is slower and costlier. A minor power's milestones move 25% slower and cost 25%
+more innovation; an insignificant power's move 50% slower and cost 50% more.
+The penalty follows your rank as it changes, so climbing to major power lifts
+it at once. Every country running a milestone makes progress, AI or player, so
+you race against every AI whose budget can pay for a program.
 
 ### The Space Program building
 
@@ -81,8 +79,8 @@ as their budgets reach.
 You can switch the production method in the building panel at any time, but the
 decisions panel also offers each next mission when you are ready for it. A
 "Begin" decision appears once you research the method's technology, and you can
-take it once the milestones before it are complete, while you are a great or
-major power. It switches the Space Program to that method.
+take it once the milestones before it are complete, while you are a
+recognized country. It switches the Space Program to that method.
 
 | Decision | Appears while you run | Needs complete |
 |---|---|---|
@@ -124,7 +122,7 @@ Program runs a method that supports it.
 | Deep-Space Probe | Moon Landing | Space Exploration (era 7) | 150 | 6% | ×2 |
 | Mars Landing | Moon Landing | Knowledge Economy (era 9) | 450 | 9% | ×6 |
 | Interstellar Probe | Deep-Space Probe and Mars Landing | Aneutronic Fusion (era 13) | 600 | 9% | ×12 |
-| Interstellar Probe: Awaiting Data | Interstellar Probe | none | 132 months | none | none |
+| Interstellar Probe: Awaiting Data | Interstellar Probe | none | 99 to 185 months | none | none |
 | Solar System Colonization | Moon Landing (Mars Landing for the sites beyond the Moon) | Cislunar Infrastructure (era 10) | 300 to 800 per colony | 10% | ×8 (×5 before your Mars Landing) |
 
 The setback risk is the base chance each month; the cost factor scales the
@@ -285,7 +283,7 @@ where your colony modifiers come from. Under Races Only, Colonies lists your
 sites and their effects without the views.
 
 Interstellar Probe: Awaiting Data has nothing to control, so it has no Mission
-Control or Rivals. Its overview is the Transit bar ("40 / 132 months") and the
+Control or Rivals. Its overview is the Transit bar ("40 / 132 months" on the fusion torch to Alpha Centauri) and the
 Program row; hover the bar for the months to go and what the probe might
 find.
 
@@ -308,8 +306,8 @@ with its progress, as in "Moon Landing: 35%–85%". Your own progress is exact.
 Another power's is an estimate, in the same band as the Rivals rows, which an
 agent network in its country narrows. Hover an icon for that milestone's state
 and the name for the milestones achieved and colonies held. The other powers are
-listed afresh at the start of each month. Unlike Rivals, the list includes AI
-powers outside the top three of the world ranking, whose programs have stalled.
+listed afresh at the start of each month. Unlike Rivals, the list includes
+powers with no milestone under way.
 
 Orbit gathers what anti-satellite strikes and debris mean for you now:
 
@@ -468,8 +466,7 @@ a milestone's time at 5% risk and two fifths at 10%. Safe roughly halves that.
 Ambitious loses about as much time as Standard, at a pace 50% faster.
 
 A setback never ends a milestone; it only costs time. Losing the production
-method or building the milestone needs does, and its progress is lost. Dropping
-below major power only freezes it until you regain the rank.
+method or building the milestone needs does, and its progress is lost.
 
 ## First-to-finish rewards
 
@@ -503,18 +500,38 @@ cultural pull comes from](11-influence.md#where-cultural-pull-comes-from).
 
 ## Interstellar probe results
 
-Finishing the Interstellar Probe launches it toward Alpha Centauri and opens
-Interstellar Probe: Awaiting Data, which counts down 132 months (eleven years).
-Nothing you do shortens the wait. When it ends, the probe reports one of 30
-possible discoveries in four categories, and you keep that category's reward
-permanently.
+Finishing the Interstellar Probe launches it and opens Interstellar Probe:
+Awaiting Data, which counts down the probe's transit. At the launch you choose
+its drive, then its target.
 
-| Category | Chance | Discoveries | Reward |
-|---|---|---|---|
-| Dead worlds and data | 40% | 8 | +3% prestige, +5% research speed, +50 innovation cap |
-| Astrophysical wonders | 30% | 7 | +5% prestige, +8% research speed, +75 innovation cap, +10% cultural pull |
-| Biological discovery | 20% | 9 | +8% prestige, +12% research speed, +125 innovation cap, +20% cultural pull |
-| Intelligence detected | 10% | 6 | +12% prestige, +15% research speed, +200 innovation cap, +30% cultural pull |
+| Drive | Effect |
+|---|---|
+| Fusion torch | The full transit |
+| Antimatter | 25% shorter transit, and a 10% chance the probe is lost in flight |
+| International | The full transit; every spacefaring nation you have relations with gets the result at half strength |
+
+| Target | Transit | Dead worlds | Astrophysical wonders | Biological discovery | Intelligence detected |
+|---|---|---|---|---|---|
+| Alpha Centauri A and B | 132 months (99 antimatter) | 40% | 30% | 20% | 10% |
+| Proxima b | 132 months (99 antimatter) | 25% | 25% | 40% | 10% |
+| Tau Ceti | 185 months (139 antimatter) | 30% | 25% | 15% | 30% |
+
+Three events come during the flight. A year out, the probe crosses the
+heliopause: publish its measurements for relations, or keep them for a short
+research boost. At 40% of the way, a dust strike: repair (6 months later) or
+press on (5 points more chance of losing the probe). At 75%, the last course
+trim: a wide pass (astrophysical wonders 10 points likelier) or a close pass by
+the planet (biological discovery 10 points likelier). A lost probe sends no
+data; the Interstellar Probe's own reward stays. Otherwise, when the transit
+ends, the probe reports one of 30 possible discoveries in four categories, and
+you keep that category's reward permanently.
+
+| Category | Discoveries | Reward |
+|---|---|---|
+| Dead worlds and data | 8 | +3% prestige, +5% research speed, +50 innovation cap |
+| Astrophysical wonders | 7 | +5% prestige, +8% research speed, +75 innovation cap, +10% cultural pull |
+| Biological discovery | 9 | +8% prestige, +12% research speed, +125 innovation cap, +20% cultural pull |
+| Intelligence detected | 6 | +12% prestige, +15% research speed, +200 innovation cap, +30% cultural pull |
 
 Each discovery has its own event, from barren worlds and asteroid maps through
 ocean worlds and alien vegetation to the ruins of a dead civilization. If
@@ -870,7 +887,7 @@ take it, add room for more people (see [Colony modules](#colony-modules)).
 Your people off Earth give Off-World Population on Solar System Colonization:
 +1% prestige and +2% cultural pull for every 100,000 of them, up to a million.
 A colony's people go with it when it changes hands, stay on it when it becomes
-a free colony, and are lost if it is released. AI programs that hold a colony or are in the top three of the space race, with
+a free colony, and are lost if it is released. AI programs with
 money to spare, send as many settlers as their module fabrication's budget leaves
 room for, 500 at the least; others send 500; in default, or when their colonies
 are full, none.
@@ -1090,8 +1107,7 @@ mission nor funding changes it, and it adds nothing to the program's output,
 fabrication included.
 
 A colony's modules stay with it when it changes hands, and the Cede Colony AI
-values a colony more for each of them. An AI that holds a colony, or is in the
-top three, queues one module a year at each colony when it has money to spare:
+values a colony more for each of them. An AI that holds a colony queues one module a year at each colony when it has money to spare:
 a Habitat once its people fill three quarters of its room, within the cap, otherwise the next
 specialization level its crews can run, its founding specialization first, then
 a facility its crews can run: an Administration where autonomy has reached 25 and is heading for 45
@@ -1454,7 +1470,7 @@ reach 100, it asks to join you, once a year at most: welcome it and it is yours
 again at autonomy 20, with its people and modules; decline and your ties fall
 back to 50. A colony you let go or leave free starts at ties 50 with you, so
 supplying it brings it back in about two years; one that broke away starts at
-0. AI powers in the top three with money to spare supply up to two free
+0. AI powers with money to spare supply up to two free
 colonies and accept a colony that asks.
 
 **Confederations.** When two or more colonies on the Moon, or on Mars, are free
@@ -2267,19 +2283,16 @@ such event renews the term rather than adding to it.
 
 ## How the AI races
 
-AI great and major powers found their programs and move them up the missions
-through the same decisions you have. An AI takes them only while it is in the
-top three of the global ranking, out of default, and only if its weekly budget
-surplus covers what the step adds to the Launch Capacity bill. AI powers use
+AI countries found their programs and move them up the missions
+through the same decisions you have. An AI takes them only while it is out of
+default, and only if its weekly budget surplus covers what the step adds to the
+Launch Capacity bill. AI powers use
 the same entries, approaches and funding, and start each milestone on Standard
 as you do; only you can switch a milestone back
-to Standard. Only an
-AI in the top three of the global ranking makes progress; a weaker one can open
-an entry but its bar doesn't move, and the Rivals list leaves it
-out. Such an AI winds its funding down to 0 and pays nothing for the approach
-it has chosen until it climbs back into the top three. AI great powers prefer
+to Standard. Every AI that runs a milestone makes progress on it; its
+mission budget, not its rank, decides how far its program can climb. AI great powers prefer
 the Ambitious approach, more so when another country is running the same
-milestone; AI major powers lean toward Safe. The AI raises funding, never past
+milestone; other AI countries lean toward Safe. The AI raises funding, never past
 the cap, while it has innovation to spare and cuts it when innovation runs short. Launch windows bind
 the AI as they bind you, and its approach decides its launches outside a window
 the same way. Under Simple Colonies and Full Colonies the AI sends its colony

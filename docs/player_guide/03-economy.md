@@ -1068,13 +1068,18 @@ National Champion.
 ### Holdings and their strength
 
 Every holding a firm has (a cartel, a captured regulator, a press, a
-foundation, a laboratory, a company town, a concession) has a strength from 0
+foundation, a laboratory, a company town, a concession, a launch provider, a security contractor, a lobbying office, a data platform) has a strength from 0
 to 100, which the firm buys and keeps. Each point costs more than the last,
 five times the first at 50 and seventeen times at 100, and the upkeep each
-quarter rises with the strength; both rise as the world grows richer. Each
-quarter a firm pays its upkeep first, then buys up to three points a holding,
-the holding its goal needs first, with no more than half of that quarter's
-income and never into the year's upkeep it keeps in reserve. At its turn, a
+quarter rises with the strength. Both follow prices in the firm's own
+country: half its wages, which rise with its GDP per person, and half the
+goods an office needs, which rise with how developed the world's median person
+is. A firm in a rich country pays more, but its income grows faster, so it
+can still buy more than a poor country's firm. Each quarter a firm pays its
+upkeep first, then buys up to three points a holding, the holding its goal
+needs first, with no more than half of that quarter's income and never into
+the year's upkeep it keeps in reserve. A firm whose Funds have reached their
+cap spends everything above that reserve instead. At its turn, a
 firm that isn't saving up for a move puts what it holds above that reserve into
 points, up to 10 a holding. A holding left unpaid loses 5 a year. The captured
 regulator is bought and kept with Connections instead.
@@ -1091,7 +1096,31 @@ wears down 5 a year. The ceiling starts at 40, 20 higher for a Favored firm and
 | Foundation | Higher with an executive of a reforming, humanitarian or religious bent, lower with a market-liberal or authoritarian one; 20 higher in a state where fewer than half can read |
 | Laboratory | 20 higher with a Ministry of Science and under Strict IP Protection, 20 lower under Minimal IP Protection or Open Source Innovation |
 | Company Town | Up to 20 higher by the firm's share of the building levels in the town's state, the full 20 at half or more; a harsh one no more than 40 under Worker Protections or Right to Associate |
+| Launch Provider | 20 higher while you run a Space Program and 20 higher with Reusable Rocketry; 0 without a Space Program |
+| Security Contractor | 10 higher for each concession its firm holds, up to 20, and 10 higher while you are at war |
+| Lobbying Office | 20 higher with no electoral finance law, 10 under Unregulated Donations, 10 lower under Donation Limits, 20 lower under Publicly Funded Elections |
+| Data Platform | 20 higher under Intrusive Surveillance, 10 under Minimal Privacy Protection, 20 lower under Strong Privacy Rights; 10 lower under Net Neutrality |
 | Concession | 20 higher on your subject, Investment Rights or your power bloc's Foreign Investment, 10 on Corporate Concessions, and 4 higher where you have an interest in its region |
+
+A launch provider is a late-era holding: once you have Space Exploration and a
+Space Program, an aerospace, electronics or arms firm can found one, first among
+firms seeking A Technical Lead. Your strongest provider raises your Launch
+Capacity output by up to 20%, and while you run the program its firm's Funds
+grow up to 25% faster.
+
+A security contractor is another: once you have Rapid Deployment Forces, a
+firm that holds a concession or makes arms can found one, first among firms
+seeking Security of Its Assets Abroad. It cuts the Trouble at each of its
+firm's concessions by up to half.
+
+A lobbying office opens to any firm once you have Mass Media, first among firms
+seeking A Friendly Law. The firm's campaign money on a law, its own campaign or
+its side of the law you are enacting, buys up to twice as much.
+
+A data platform opens to media, finance and high-technology firms once you have
+Computer Networks, first among firms seeking Dominance. It adds up to 15 points
+to its firm's Market Power. Under Intrusive Surveillance your strongest platform
+also raises your Intelligence Capacity by up to 10%.
 
 The tooltip on a card's ceiling adds it up for that holding: the base, your
 posture, each law by name, the holding's own terms and any rivals' pressure, in

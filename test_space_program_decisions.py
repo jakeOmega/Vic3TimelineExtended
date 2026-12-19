@@ -141,7 +141,7 @@ class SpaceMissionDecisionsTest(unittest.TestCase):
         for name in MISSIONS:
             with self.subTest(decision=name):
                 possible = block(block(self.decisions, name), "possible")
-                self.assertRegex(possible, r"text\s*=\s*sr_unlock_rank_tt\s*is_great_or_major_power\s*=\s*yes")
+                self.assertRegex(possible, r"text\s*=\s*sr_unlock_rank_tt\s*sr_may_race\s*=\s*yes")
 
     def test_decision_waits_for_its_milestones_prerequisites(self):
         # Everything the target's milestones need beyond what the target

@@ -144,14 +144,15 @@ class WidthTest(_Budget, unittest.TestCase):
         self.assertIn("te_pa_row_power_points", row)
         self.assertIn('tooltip = "te_pa_det_share_tt"', row)
         self.assertIn("te_pa_page_power_read", row)
-        # the chips in one line under the goal: all seven at 16, 1 between, inside the cell
+        # the chips in one line under the goal: all eight at 16, 1 between, inside the cell (the seventh holding kind's,
+        # and one for all the late-era holdings)
         chip = _type_body(self.gui, "te_pa_holding_chip")
         self.assertIn("size = { 16 16 }", chip)
         chips = _type_body(self.gui, "te_pa_holding_chips")
         self.assertIn("spacing = 1", chips)
         self.assertNotIn("direction = vertical", chips)
-        self.assertEqual(chips.count("te_pa_holding_chip = {"), 7)
-        self.assertLessEqual(7 * 16 + 6 * 1, 138)
+        self.assertEqual(chips.count("te_pa_holding_chip = {"), 8)
+        self.assertLessEqual(8 * 16 + 7 * 1, 138)
         self.assertLessEqual(22 + 2 + 16, 44)
 
     def test_the_goal_and_its_keyword(self):
@@ -467,7 +468,7 @@ class StructureTest(unittest.TestCase):
                                                                                                         "stand", "fv")),
                                                                   *(f"te_pa_hold_{h}_open" for h in (
                                                                       "cartel", "reg", "press", "town", "lab", "found",
-                                                                      "cn", "lc")),
+                                                                      "cn", "lc", "lch", "sec", "lob", "dat")),
                                                                   # the owner, 2026-12-09: Goals, Market Power and
                                                                   # Boldness, and a movement's Aims and Militancy, each
                                                                   # close to a head line on a flag of its own
@@ -537,6 +538,9 @@ class StructureTest(unittest.TestCase):
         abroad = os.path.join(REPO, "common", "script_values", "te_pa_abroad_values.txt")
         values |= set(re.findall(r"(?m)^(te_pa_\w+) = ", _read(abroad)))
         # the frame's readers the petition box calls (te_pa_v_move_months, te_pa_moves_values.txt)
+        # the late-era holdings' card readers (te_pa_row_lch_*, te_pa_late_values.txt)
+        late = os.path.join(REPO, "common", "script_values", "te_pa_late_values.txt")
+        values |= set(re.findall(r"(?m)^(te_pa_\w+) = ", _read(late)))
         moves = os.path.join(REPO, "common", "script_values", "te_pa_moves_values.txt")
         values |= set(re.findall(r"(?m)^(te_pa_\w+) = ", _read(moves)))
         # the second pass's W2: the window's readers (te_pa_window_values.txt), and the holdings' and the ladder's

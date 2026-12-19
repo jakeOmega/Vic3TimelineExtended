@@ -76,13 +76,31 @@ sr_is_space_power = {
 	exists = capital
 }
 
-# AI participation gate: only the top ~3 countries by prestige should pursue space race
-# Players can always participate regardless
+# Who may run a space program (owner's proposals, Space race 5, approved
+# 2026-12-18): every recognized country, at a pace and cost that steepen below
+# major power (sr_rank_pace_factor, sr_rank_cost_factor), instead of the great-
+# or-major-power gate it replaced, by the soft-caps default (CLAUDE.md). Read by
+# every milestone's is_shown_when_inactive / possible (and their restatements
+# in sr_reentry_due_<m>), the founding and mission decisions and the tab's
+# checklist (sr_entry_unlocked). Unrecognized, decentralized and colonial
+# countries stay out. Country scope.
+sr_may_race = {
+	is_country_type = recognized
+}
+
+# Whether a country running a milestone moves it: everyone, since 2026-12-18
+# (owner's proposals, Space race 4). Until then an AI moved its milestones only
+# while in the world's top three by ranking, a rule older than the AI's
+# mission budget (2026-11-15; sr_ai_mission_budget_effects.txt), which now
+# holds what an AI's program costs to a share of its income and pulls a
+# program it can't pay for down. The yearly self-check sr_ai_space_solvency
+# (sr_ai_space_solvency_self_check) names any AI that keeps a program funded
+# in default or deep in debt. Kept as a trigger, read at about 80 sites (the
+# milestones' tick, the Rivals rows, the approach costs, the decisions' and
+# buttons' AI weights, Cede Colony), as the one place a later rule for who
+# races goes.
 sr_ai_should_participate = {
-	OR = {
-		is_player = yes
-		global_country_ranking <= 3
-	}
+	always = yes
 }
 
 # An AI that keeps up its colonies (colony management design § 3): a holder of
@@ -111,14 +129,14 @@ sr_milestone_followup_is_shown = {
 # (te_window_space_race_tab_unlock_sgui's is_valid, rendered by IsValidTooltip
 # on the greyed tab): when the first milestone, Suborbital Flight, starts. Its
 # `possible` in je_space_race.txt less the completion guard, one line per
-# condition. The OR in is_great_or_major_power sits inside a custom_tooltip, so
+# condition. sr_may_race sits inside a custom_tooltip, so
 # it prints as one line (TabUnlockTooltipTest in test_un_layout.py).
 # test_te_systems_window.py holds the three to the entry's `possible`.
 sr_entry_unlocked = {
 	has_technology_researched = rocketry
 	custom_tooltip = {
 		text = sr_unlock_rank_tt
-		is_great_or_major_power = yes
+		sr_may_race = yes
 	}
 	custom_tooltip = {
 		text = sr_unlock_earth_orbit_tt
@@ -555,14 +573,14 @@ sr_reentry_due_suborbital = {
 	sr_space_race_on = yes
 	has_technology_researched = rocketry
 	OR = {
-		is_great_or_major_power = yes
+		sr_may_race = yes
 		has_variable = sr_progress_suborbital
 	}
 	is_revolutionary = no
 	# its possible
 	has_technology_researched = rocketry
 	modifier:country_sr_earth_orbit_program_bool = yes
-	is_great_or_major_power = yes
+	sr_may_race = yes
 	NOT = { has_variable = sr_completed_suborbital }
 }
 
@@ -578,7 +596,7 @@ sr_reentry_due_orbital = {
 	has_technology_researched = guided_missiles
 	modifier:country_sr_earth_orbit_program_bool = yes
 	NOT = { has_variable = sr_completed_orbital }
-	is_great_or_major_power = yes
+	sr_may_race = yes
 }
 
 sr_reentry_due_moon_landing = {
@@ -593,7 +611,7 @@ sr_reentry_due_moon_landing = {
 	has_technology_researched = space_exploration
 	modifier:country_sr_moon_mission_program_bool = yes
 	NOT = { has_variable = sr_completed_moon_landing }
-	is_great_or_major_power = yes
+	sr_may_race = yes
 }
 
 sr_reentry_due_probe = {
@@ -609,7 +627,7 @@ sr_reentry_due_probe = {
 	modifier:country_sr_moon_mission_program_bool = yes
 	has_variable = sr_completed_moon_landing
 	NOT = { has_variable = sr_completed_probe }
-	is_great_or_major_power = yes
+	sr_may_race = yes
 }
 
 sr_reentry_due_mars_landing = {
@@ -625,7 +643,7 @@ sr_reentry_due_mars_landing = {
 	modifier:country_sr_mars_mission_program_bool = yes
 	has_variable = sr_completed_moon_landing
 	NOT = { has_variable = sr_completed_mars_landing }
-	is_great_or_major_power = yes
+	sr_may_race = yes
 }
 
 sr_reentry_due_interstellar_probe = {
@@ -644,7 +662,7 @@ sr_reentry_due_interstellar_probe = {
 	has_technology_researched = aneutronic_fusion
 	modifier:country_sr_interstellar_mission_program_bool = yes
 	NOT = { has_variable = sr_completed_interstellar_probe }
-	is_great_or_major_power = yes
+	sr_may_race = yes
 }
 
 # Solar colonization fails only while it holds no colony (its failure
@@ -699,7 +717,24 @@ sr_reentry_due_solar_colonization = {
 					has_variable = sr_colonization_resumed
 				}
 			}
-			is_great_or_major_power = yes
+			sr_may_race = yes
 		}
 	}
+}
+
+# A partner of an international interstellar probe (space_race_events.8 c):
+# the countries its launch courted, as that option's relations line reads them.
+# Scope: the country tested; scope:sr_probe_sharer the probe's owner.
+sr_probe_partner_of_sharer = {
+	has_technology_researched = space_colonization
+	NOT = { THIS = scope:sr_probe_sharer }
+	has_diplomatic_relevance = scope:sr_probe_sharer
+}
+
+# The interstellar probe's target is Alpha Centauri A and B, the broad survey
+# (space_race_events.170 a, neither target variable): the only target whose
+# results may name another nearby star (space_race_events.60). Country scope.
+sr_probe_broad_survey = {
+	NOT = { has_variable = sr_probe_target_proxima }
+	NOT = { has_variable = sr_probe_target_tau_ceti }
 }
