@@ -499,7 +499,7 @@ IMAGES = {
     "oil_spill_disaster": {
         "prompt": "An oil spill coating a coastline seen from above.",
         "style": "oil painting, landscape, dramatic sky",
-        "events": ["environmentalism_events.3"],
+        "events": ["environmentalism_events.3", "te_seabed.8"],
     },
     "deforestation_contrast": {
         "prompt": "An aerial view of rainforest next to cleared land.",
@@ -2311,6 +2311,23 @@ IMAGES = {
         "prompt": "A maritime law conference: legal experts examining nautical charts with drawn boundaries, delegations arguing over exclusive economic zones. Ship models on the table. The carving up of the world's oceans by bureaucratic fiat.",
         "style": "oil painting, academic art, institutional grandeur",
         "events": ["un_events.21", "te_seabed.3"],
+    },
+    # Seabed narrative events (te_seabed.4 to .7): pending, on interim art
+    # (a vanilla video, and law_of_sea_maritime for the survey pair).
+    "seabed_rich_field": {
+        "prompt": "At the left of the frame, engineers in orange work gear on the deck of a mining support ship lean over a steel hopper heaped with black, fist-sized metal nodules, one holding a nodule up to the light. A crane boom and a yellow deep-sea collector hang over the stern. The right of the frame is grey open ocean under low cloud.",
+        "style": "oil painting, industrial realism, overcast light",
+        "events": ["te_seabed.4"],
+    },
+    "seabed_tender_lost": {
+        "prompt": "At the left of the frame, an empty orange life raft rides a heavy grey swell, still tied to a broken length of ship's rail. A slick of oil spreads on the water around it. The right of the frame is storm cloud and open sea, with a search ship small on the horizon.",
+        "style": "oil painting, maritime, dramatic sky",
+        "events": ["te_seabed.5"],
+    },
+    "seabed_survey_ship": {
+        "prompt": "At the left of the frame, a white research ship with a tall A-frame on its stern lowers a sampling grab into a calm sea at dawn, a crewman watching the cable. No flag or lettering on the hull. The right of the frame is flat water and a distant mining ship on the horizon.",
+        "style": "oil painting, maritime, cool morning light",
+        "events": ["te_seabed.6", "te_seabed.7"],
     },
 
     # =========================================================================
