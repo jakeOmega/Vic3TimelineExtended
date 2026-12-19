@@ -1090,6 +1090,11 @@ PA_LEDGER = {
     289: ("opportunistic", "founds a data platform"),
     290: ("outcome", "no longer keeps a data platform"),
     291: ("routine", "stops paying for its data platform"),
+    292: ("opportunistic", "founds an offshore subsidiary"),
+    293: ("outcome", "no longer keeps an offshore subsidiary"),
+    294: ("routine", "stops paying for its offshore subsidiary"),
+    295: ("outcome", "is exposed as sheltering money in an offshore subsidiary"),
+    296: ("state", "has its offshore subsidiary closed by the government"),
 }
 # The counters Z2 prints (te_aip_n_pa_<name>), flows since the country's last report: one a tier, the lines of a code
 # PA_LEDGER lacks, and the secret lines (KNOWN 0) among all of them.

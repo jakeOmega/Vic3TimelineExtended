@@ -7,7 +7,8 @@ order and the reserve, its step from the firm's quarter, its row copy); retrench
 stage below the press's; its founding and its end write ledger lines that have text; the Launch Provider's modifier is
 written from one site and removed by the teardown; its Funds factor and its ceiling read the country's Space Program
 mark, which the quarter writes before the walk of the firms; the Security Contractor cuts its concessions' Trouble as
-the last factor of the Trouble value, and is first bought under Security of Its Assets Abroad.
+the last factor of the Trouble value, and is first bought under Security of Its Assets Abroad; the Offshore Subsidiary
+stays secret until exposed (its row 0, its lines KNOWN 0) and its shelter debits the home treasury.
 
 Run: .venv/bin/python -m pytest test_pa_late_holdings.py -q
 """
@@ -17,7 +18,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-LATE = ("lch", "sec", "lob", "dat")
+LATE = ("lch", "sec", "lob", "dat", "off")
 VALUES = "common/script_values/te_pa_late_values.txt"
 EFFECTS = "common/scripted_effects/te_pa_late_effects.txt"
 TRIGGERS = "common/scripted_triggers/te_pa_late_triggers.txt"
@@ -75,11 +76,16 @@ class PiecesTest(unittest.TestCase):
         for h in LATE:
             with self.subTest(holding=h):
                 # bought in every firm branch of the order, its trend measured, its upkeep in the reserve
-                self.assertEqual(order.count(f"te_pa_strength_buy = {{ H = {h} N = $N$ }}"), 6)
+                self.assertEqual(order.count(f"te_pa_strength_buy = {{ H = {h} N = $N$ }}"), 7)
                 self.assertIn(f"te_pa_strength_trend = {{ H = {h} }}", trend)
                 self.assertIn(f"add = te_pa_v_{h}_upk", reserve)
-                self.assertRegex(block(effects, "te_pa_late_firm_quarter"), rf"te_pa_late_quarter = \{{ H = {h} END = \d+ \}}")
-                self.assertIn(f"te_pa_late_row_one = {{ H = {h} }}", block(effects, "te_pa_late_row"))
+                if h == "off":
+                    # secret until exposed: its own quarter and row (te_pa_off_quarter, te_pa_off_row)
+                    self.assertIn("te_pa_off_quarter = yes", block(effects, "te_pa_late_firm_quarter"))
+                    self.assertIn("te_pa_off_row = yes", block(effects, "te_pa_late_row"))
+                else:
+                    self.assertRegex(block(effects, "te_pa_late_firm_quarter"), rf"te_pa_late_quarter = \{{ H = {h} END = \d+ \}}")
+                    self.assertIn(f"te_pa_late_row_one = {{ H = {h} }}", block(effects, "te_pa_late_row"))
                 self.assertIn(f"te_pa_holding_scale_one = {{ H = {h} KEEP = $KEEP$ }}", block(effects, "te_pa_late_scale"))
                 self.assertIn(f"te_pa_drop = {{ VAR = te_pa_{h} }}", block(effects, "te_pa_late_clear"))
                 self.assertIn(f"has_variable = te_pa_r_{h} var:te_pa_r_{h} > 0",
@@ -138,9 +144,9 @@ class LedgerTest(unittest.TestCase):
     def test_every_verb_has_a_line(self):
         effects, relief, custom = read(EFFECTS), read(RELIEF), read(CUSTOM_LOC)
         verbs = {int(v) for v in re.findall(r"VERB = (\d+)", effects + block(relief, "te_pa_retrench_step"))
-                 if 280 <= int(v) <= 294}
+                 if 280 <= int(v) <= 296}
         verbs |= {int(v) for v in re.findall(r"END = (\d+)", effects)}
-        self.assertEqual(verbs, set(range(280, 292)))
+        self.assertEqual(verbs, set(range(280, 297)))
         for v in verbs:
             self.assertIn(f"trigger = {{ var:te_pa_l_verb ?= {v} }}", custom)
 
@@ -241,6 +247,56 @@ class DataPlatformTest(unittest.TestCase):
         self.assertEqual(uses, 1)
         mod = block(read("common/static_modifiers/te_pa_modifiers.txt"), "te_pa_dat_home")
         self.assertIn("country_intelligence_capacity_mult = 1", mod)
+
+
+
+class OffshoreSubsidiaryTest(unittest.TestCase):
+    def test_it_is_secret_until_exposed(self):
+        trust = read("common/scripted_triggers/te_pa_trust_triggers.txt")
+        self.assertIn("te_pa_st_hidden_off = { NOT = { var:te_pa_off_known ?= 1 } }", trust)
+        effects = read(EFFECTS)
+        found = block(effects, "te_pa_off_found")
+        self.assertIn("USE = secret", found)
+        self.assertIn("set_variable = { name = te_pa_off_known value = 0 }", found)
+        self.assertIn("te_pa_off_ledger = { VERB = 292 }", found)
+        ledger = block(effects, "te_pa_off_ledger")
+        self.assertIn("KNOWN = 0", ledger)
+        # the row reads nothing of it while it is secret
+        row = block(effects, "te_pa_off_row")
+        hidden = row[row.index("else = {"):]
+        for f in ("te_pa_r_off", "te_pa_r_off_ceil", "te_pa_r_off_price", "te_pa_r_off_upk", "te_pa_r_off_q"):
+            self.assertIn(f"set_variable = {{ name = {f} value = 0 }}", hidden)
+        self.assertIn("te_pa_ct_terms_off = { DO = zero }", hidden)
+        # exposure reveals its lines and costs the firm
+        expose = block(effects, "te_pa_expose_off")
+        self.assertIn("te_pa_ledger_reveal = { WHICH = off }", expose)
+        self.assertIn("te_pa_exposure_costs = yes", expose)
+        reveal = block(read(TRIGGERS), "te_pa_ledger_verb_of_off")
+        self.assertEqual(sorted(re.findall(r"\?= (\d+)", reveal)), ["292", "293", "294"])
+        self.assertIn("chance = te_pa_expose_off_value", block(read(CORE), "te_pa_turn"))
+
+    def test_its_shelter_debits_the_home_treasury_under_a_cap(self):
+        effects = read(EFFECTS)
+        shelter = block(effects, "te_pa_off_shelter")
+        self.assertIn("te_pa_income = { AMOUNT = var:te_pa_off_q SRC = ret }", shelter)
+        self.assertIn("add_treasury = te_pa_off_treasury_hit", shelter)
+        self.assertIn("te_pa_bs_note = { K = off AMOUNT = var:te_pa_off_q }", shelter)
+        self.assertLess(shelter.index("var:te_pa_off_known ?= 1"), shelter.index("te_pa_bs_note"))
+        values = read(VALUES)
+        self.assertIn("max = te_pa_off_room_value", block(values, "te_pa_off_shelter_value"))
+        self.assertEqual(number(values, "te_pa_off_shelter_most"), 0.25)
+        self.assertEqual(number(values, "te_pa_off_gdp_most"), 0.005)
+        self.assertIn("te_pa_off_shelter = yes", block(read(CORE), "te_pa_retain_quarter"))
+        self.assertIn("set_variable = { name = te_pa_off_sum_q value = 0 }", block(read(CORE), "te_pa_quarter"))
+
+    def test_the_government_can_order_it_closed_once_known(self):
+        sgui = block(read("common/scripted_guis/te_pa_sguis.txt"), "te_pa_sa_close_off_sgui")
+        self.assertIn("te_pa_sa_can_close_off_row = yes", sgui)
+        self.assertIn("te_pa_sa_cost = { SIZE = full }", sgui)
+        self.assertIn("var:te_pa_off_known ?= 1", block(read(TRIGGERS), "te_pa_sa_can_close_off_row"))
+        close = block(read(EFFECTS), "te_pa_sa_close_off")
+        self.assertIn("te_pa_off_end = { VERB = 296 }", close)
+        self.assertIn("te_pa_fv_hostile = yes", close)
 
 
 if __name__ == "__main__":

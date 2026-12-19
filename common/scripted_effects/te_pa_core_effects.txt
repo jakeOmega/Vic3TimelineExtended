@@ -1030,6 +1030,17 @@ te_pa_turn = {
 			te_pa_expose_reg = yes
 		}
 	}
+	# The late-era holdings: an Offshore Subsidiary not yet known (te_pa_late_effects.txt).
+	if = {
+		limit = {
+			te_pa_v_off > 0
+			NOT = { var:te_pa_off_known ?= 1 }
+		}
+		random = {
+			chance = te_pa_expose_off_value
+			te_pa_expose_off = yes
+		}
+	}
 	if = {
 		limit = { te_pa_v_cm_secret > 0 }
 		random = {
@@ -1748,6 +1759,9 @@ te_pa_quarter = {
 	# te_pa_retain_quarter as each debit lands; the overview and the Funds concept read them (te_pa_kb_year_value).
 	set_variable = { name = te_pa_kb_q value = 0 }
 	set_variable = { name = te_pa_kb_rent_q value = 0 }
+	# The late-era holdings: what the Offshore Subsidiaries shelter this quarter, held under te_pa_off_gdp_most of GDP a
+	# year (te_pa_off_room_value).
+	set_variable = { name = te_pa_off_sum_q value = 0 }
 	# Task 5a: the sides checked and the presses' list rebuilt before the firms (te_pa_politics_effects.txt).
 	# Country scope, the quarter, before the firms (scope:te_pa_home): the sides checked (a law may have ended between
 	# two turns), the presses' list again.
@@ -2305,6 +2319,8 @@ te_pa_retain_quarter = {
 		# The firms' account (te_pa_brief_effects.txt): the quarter's sum kept back, rents included.
 		te_pa_bs_note = { K = kb AMOUNT = var:te_pa_ret_q }
 	}
+	# The late-era holdings: its Offshore Subsidiary's shelter (te_pa_late_effects.txt).
+	te_pa_off_shelter = yes
 }
 
 # Company scope, the turn (te_pa_turn, before the row's sync). Each tally of the year (te_pa_<K>_acc: Funds income by
@@ -4236,8 +4252,8 @@ te_pa_resume = {
 		te_pa_month_shift = { VAR = te_pa_lab_again }
 	}
 	# The late-era holdings (te_pa_late_effects.txt): the wait before a firm founds another Launch Provider
-	# (te_pa_lch_again), Security Contractor (te_pa_sec_again), Lobbying Office (te_pa_lob_again) or Data Platform
-	# (te_pa_dat_again) moves on by the gap, like the laboratory's.
+	# (te_pa_lch_again), Security Contractor (te_pa_sec_again), Lobbying Office (te_pa_lob_again), Data Platform
+	# (te_pa_dat_again) or Offshore Subsidiary (te_pa_off_again) moves on by the gap, like the laboratory's.
 	every_company = {
 		limit = {
 			OR = {
@@ -4245,12 +4261,14 @@ te_pa_resume = {
 				has_variable = te_pa_sec_again
 				has_variable = te_pa_lob_again
 				has_variable = te_pa_dat_again
+				has_variable = te_pa_off_again
 			}
 		}
 		te_pa_month_shift = { VAR = te_pa_lch_again }
 		te_pa_month_shift = { VAR = te_pa_sec_again }
 		te_pa_month_shift = { VAR = te_pa_lob_again }
 		te_pa_month_shift = { VAR = te_pa_dat_again }
+		te_pa_month_shift = { VAR = te_pa_off_again }
 	}
 	# Task 8: a relief line's term and payments, the wait before another petition, the Boldness swing
 	# (te_pa_relief_effects.txt).

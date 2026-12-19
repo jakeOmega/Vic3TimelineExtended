@@ -29,6 +29,8 @@ te_pa_can_found_lob_but_money = { te_pa_late_can_found_but_money = { H = lob } }
 te_pa_can_found_lob = { te_pa_late_can_found = { H = lob } }
 te_pa_can_found_dat_but_money = { te_pa_late_can_found_but_money = { H = dat } }
 te_pa_can_found_dat = { te_pa_late_can_found = { H = dat } }
+te_pa_can_found_off_but_money = { te_pa_late_can_found_but_money = { H = off } }
+te_pa_can_found_off = { te_pa_late_can_found = { H = off } }
 
 # Diversifying (te_pa_trust_triggers.txt § Diversifying): a first of the kind once every holding at home is full.
 te_pa_dv_can_lch = {
@@ -47,6 +49,10 @@ te_pa_dv_can_dat = {
 	te_pa_dv_first = { H = dat }
 	te_pa_can_found_dat = yes
 }
+te_pa_dv_can_off = {
+	te_pa_dv_first = { H = off }
+	te_pa_can_found_off = yes
+}
 # Any late kind open to diversifying (te_pa_can_diversify).
 te_pa_late_can_diversify = {
 	OR = {
@@ -54,6 +60,7 @@ te_pa_late_can_diversify = {
 		te_pa_dv_can_sec = yes
 		te_pa_dv_can_lob = yes
 		te_pa_dv_can_dat = yes
+		te_pa_dv_can_off = yes
 	}
 }
 
@@ -129,4 +136,37 @@ te_pa_dat_sector = {
 te_pa_late_open_dat = {
 	owner = { has_technology_researched = computer_networks }
 	te_pa_dat_sector = yes
+}
+
+# ---------------------------------------------------------------------------
+# The Offshore Subsidiary (off)
+# ---------------------------------------------------------------------------
+
+# Open to it: Globalization at home and Funds at half their capacity or more (money enough to move abroad).
+te_pa_late_open_off = {
+	owner = { has_technology_researched = globalization }
+	te_pa_funds_fill_value >= te_pa_off_funds_fill
+}
+# The ledger's lines about it while it was secret (te_pa_ledger_reveal, WHICH off): founded, ended, its upkeep cut.
+te_pa_ledger_verb_of_off = {
+	OR = {
+		var:te_pa_l_verb ?= 292
+		var:te_pa_l_verb ?= 293
+		var:te_pa_l_verb ?= 294
+	}
+}
+
+# The government may order an exposed subsidiary closed (te_pa_sa_close_off_sgui): country scope, the scripted GUI's
+# root, with scope:te_pa_row the row the button sits on.
+te_pa_sa_can_close_off_row = {
+	te_pa_sa_row_ours = yes
+	custom_tooltip = {
+		text = te_pa_sa_has_off_tt
+		scope:te_pa_row ?= {
+			var:te_pa_r_firm ?= {
+				te_pa_v_off > 0
+				var:te_pa_off_known ?= 1
+			}
+		}
+	}
 }

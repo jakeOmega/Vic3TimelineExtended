@@ -404,11 +404,13 @@ te_pa_brief_roll_one = {
 # levy   paid to the treasury: the Levy and the Golden Share   their quarter (te_pa_core_effects.txt)
 # rs     research progress funded (a gain, not money)          te_pa_rs_grant (te_pa_tech_effects.txt)
 # wk     levels built through Build Works (a gain)             te_pa_wk_finish (te_pa_wk_effects.txt)
+# off    tax lost to an Offshore Subsidiary once it is known    te_pa_off_shelter (te_pa_late_effects.txt)
+#        (cost)
 #
-# net, at the roll: levy less kb, tx and pay. The laboratories' throughput is read as the year ends (te_pa_lab_tp),
+# net, at the roll: levy less kb, tx, pay and off. The laboratories' throughput is read as the year ends (te_pa_lab_tp),
 # not summed. To add a kind: a row here, its writer's te_pa_bs_note, a te_pa_bs_roll_one line in te_pa_bs_roll and in te_pa_bs_firm_roll,
 # te_pa_bs_row_copy's, and its line on the tab (te_pa_bs_panel_lines, gui/te_pa_tab.gui).
-# test_private_actors_balance_sheet.py holds the five to this table.
+# test_private_actors_balance_sheet.py holds the kinds to this table.
 # ---------------------------------------------------------------------------
 
 # Company scope (a firm): AMOUNT (one token: a variable or a named value) onto its kind K, the firm's tally and its
@@ -451,6 +453,7 @@ te_pa_bs_roll = {
 	te_pa_bs_roll_one = { K = levy }
 	te_pa_bs_roll_one = { K = rs }
 	te_pa_bs_roll_one = { K = wk }
+	te_pa_bs_roll_one = { K = off }
 	set_variable = { name = te_pa_bs_net value = te_pa_bs_net_value }
 	set_variable = { name = te_pa_bs_lab_n value = 0 }
 	set_variable = { name = te_pa_bs_lab_max value = 0 }
@@ -480,6 +483,7 @@ te_pa_bs_firm_roll = {
 	te_pa_bs_roll_one = { K = levy }
 	te_pa_bs_roll_one = { K = rs }
 	te_pa_bs_roll_one = { K = wk }
+	te_pa_bs_roll_one = { K = off }
 	set_variable = { name = te_pa_bs_net value = te_pa_bs_net_value }
 	set_variable = { name = te_pa_bs_any value = te_pa_bs_any_value }
 	if = {
@@ -509,6 +513,7 @@ te_pa_bs_row_copy = {
 	te_pa_copy_from = { FIRM = $FIRM$ FROM = te_pa_bs_levy TO = te_pa_r_bs_levy }
 	te_pa_copy_from = { FIRM = $FIRM$ FROM = te_pa_bs_rs TO = te_pa_r_bs_rs }
 	te_pa_copy_from = { FIRM = $FIRM$ FROM = te_pa_bs_wk TO = te_pa_r_bs_wk }
+	te_pa_copy_from = { FIRM = $FIRM$ FROM = te_pa_bs_off TO = te_pa_r_bs_off }
 	te_pa_copy_from = { FIRM = $FIRM$ FROM = te_pa_bs_net TO = te_pa_r_bs_net }
 	te_pa_copy_from = { FIRM = $FIRM$ FROM = te_pa_bs_any TO = te_pa_r_bs_any }
 }

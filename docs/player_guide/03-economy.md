@@ -902,7 +902,8 @@ Under those lines, the firms' account sums what your firms cost and gave the
 country over the same year, each figure measured as the money or the work moved:
 what they kept back from the investment pool, what the treasury paid them
 through Tax Exemptions, relief lines and Guaranteed Procurement, what they paid
-it through the Levy and the Golden Share, and the net of those; then the
+it through the Levy and the Golden Share, the tax lost to offshore subsidiaries
+you have exposed, and the net of those; then the
 research they funded, the levels they built through Build Works, and how many
 ran a laboratory as the year ended. One line a firm gives its own net, with the
 rest in its hover. Compare a firm's line the year before and the year after you
@@ -1068,7 +1069,7 @@ National Champion.
 ### Holdings and their strength
 
 Every holding a firm has (a cartel, a captured regulator, a press, a
-foundation, a laboratory, a company town, a concession, a launch provider, a security contractor, a lobbying office, a data platform) has a strength from 0
+foundation, a laboratory, a company town, a concession, a launch provider, a security contractor, a lobbying office, a data platform, an offshore subsidiary) has a strength from 0
 to 100, which the firm buys and keeps. Each point costs more than the last,
 five times the first at 50 and seventeen times at 100, and the upkeep each
 quarter rises with the strength. Both follow prices in the firm's own
@@ -1100,6 +1101,7 @@ wears down 5 a year. The ceiling starts at 40, 20 higher for a Favored firm and
 | Security Contractor | 10 higher for each concession its firm holds, up to 20, and 10 higher while you are at war |
 | Lobbying Office | 20 higher with no electoral finance law, 10 under Unregulated Donations, 10 lower under Donation Limits, 20 lower under Publicly Funded Elections |
 | Data Platform | 20 higher under Intrusive Surveillance, 10 under Minimal Privacy Protection, 20 lower under Strong Privacy Rights; 10 lower under Net Neutrality |
+| Offshore Subsidiary | 20 higher under Laissez-Faire, 20 lower under Command Economy or Cooperative Ownership; 20 lower under Investment Screening, 10 lower under Special Oversight |
 | Concession | 20 higher on your subject, Investment Rights or your power bloc's Foreign Investment, 10 on Corporate Concessions, and 4 higher where you have an interest in its region |
 
 A launch provider is a late-era holding: once you have Space Exploration and a
@@ -1121,6 +1123,15 @@ A data platform opens to media, finance and high-technology firms once you have
 Computer Networks, first among firms seeking Dominance. It adds up to 15 points
 to its firm's Market Power. Under Intrusive Surveillance your strongest platform
 also raises your Intelligence Capacity by up to 10%.
+
+An offshore subsidiary opens to any firm whose Funds stand at half their
+capacity or more once you have Globalization, first among firms fighting for
+Survival. It is secret: you don't see it until it is exposed, by the same
+chances as the firm's other secrets. Meanwhile the firm keeps up to 25% more of
+each quarter's Funds, and your treasury loses the same sum, though all your
+firms' subsidiaries together cost no more than 0.5% of your GDP a year. Once one
+is exposed, its card shows the tax it costs you, the firms' account counts it,
+and you can Order It Closed at the cost of a hostile act.
 
 The tooltip on a card's ceiling adds it up for that holding: the base, your
 posture, each law by name, the holding's own terms and any rivals' pressure, in
