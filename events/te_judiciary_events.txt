@@ -72,12 +72,35 @@ te_judiciary_events.2 = {
 	hidden = yes
 
 	trigger = {
-		has_variable = te_jud_case_law
+		has_variable = te_jud_case_filed
 	}
 
 	immediate = {
+		# A tax bill forced through the tax code (te_jud_case_kind 2): heard
+		# while a rate it changed still stands.
 		if = {
+			limit = { var:te_jud_case_kind ?= 2 }
+			if = {
+				limit = {
+					te_jud_court_can_strike_laws = yes
+					te_jud_tax_case_live = yes
+					has_variable = te_judicial_independence
+				}
+				if = {
+					limit = { var:te_judicial_independence >= te_jud_strike_threshold }
+					trigger_event = { id = te_judiciary_events.3 }
+				}
+				else = {
+					trigger_event = { id = te_judiciary_events.4 }
+				}
+			}
+			else = {
+				te_jud_close_case = yes
+			}
+		}
+		else_if = {
 			limit = {
+				has_variable = te_jud_case_law
 				te_jud_court_can_strike_laws = yes
 				has_law = var:te_jud_case_law
 				has_variable = te_judicial_independence
@@ -104,7 +127,18 @@ te_judiciary_events.3 = {
 	placement = root
 
 	title = te_judiciary_events.3.t
-	desc = te_judiciary_events.3.d
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { exists = scope:te_jud_tax_case }
+				desc = te_judiciary_events.3.d_tax
+			}
+			triggered_desc = {
+				trigger = { always = yes }
+				desc = te_judiciary_events.3.d
+			}
+		}
+	}
 	flavor = te_judiciary_events.3.f
 
 	event_image = { video = "middleeast_courtroom_upheaval" }
@@ -116,11 +150,18 @@ te_judiciary_events.3 = {
 	duration = 3
 
 	immediate = {
-		random_active_law = {
-			limit = { type = root.var:te_jud_case_law }
-			save_scope_as = te_jud_struck_law
+		if = {
+			limit = { var:te_jud_case_kind ?= 2 }
+			save_scope_value_as = { name = te_jud_tax_case value = yes }
 		}
-		var:te_jud_case_replaced ?= { save_scope_as = te_jud_restored_type }
+		else_if = {
+			limit = { has_variable = te_jud_case_law }
+			random_active_law = {
+				limit = { type = root.var:te_jud_case_law }
+				save_scope_as = te_jud_struck_law
+			}
+			var:te_jud_case_replaced ?= { save_scope_as = te_jud_restored_type }
+		}
 		te_jud_close_case = yes
 	}
 
@@ -128,6 +169,18 @@ te_judiciary_events.3 = {
 		name = te_judiciary_events.3.a
 		default_option = yes
 		if = {
+			limit = { exists = scope:te_jud_tax_case }
+			custom_tooltip = {
+				text = te_jud_tax_reverse_tt
+				te_jud_tax_reverse_key = { KEY = wage }
+				te_jud_tax_reverse_key = { KEY = div }
+				te_jud_tax_reverse_key = { KEY = land }
+				te_jud_tax_reverse_key = { KEY = head }
+				te_jud_tax_reverse_key = { KEY = cons }
+				te_tax_recompute_next_month = yes
+			}
+		}
+		else_if = {
 			limit = { exists = scope:te_jud_restored_type }
 			activate_law = scope:te_jud_restored_type
 		}
@@ -191,8 +244,30 @@ te_judiciary_events.4 = {
 	placement = root
 
 	title = te_judiciary_events.4.t
-	desc = te_judiciary_events.4.d
-	flavor = te_judiciary_events.4.f
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { exists = scope:te_jud_tax_case }
+				desc = te_judiciary_events.4.d_tax
+			}
+			triggered_desc = {
+				trigger = { always = yes }
+				desc = te_judiciary_events.4.d
+			}
+		}
+	}
+	flavor = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { exists = scope:te_jud_tax_case }
+				desc = te_judiciary_events.4.f_tax
+			}
+			triggered_desc = {
+				trigger = { always = yes }
+				desc = te_judiciary_events.4.f
+			}
+		}
+	}
 
 	event_image = { video = "unspecific_signed_contract" }
 
@@ -203,9 +278,16 @@ te_judiciary_events.4 = {
 	duration = 3
 
 	immediate = {
-		random_active_law = {
-			limit = { type = root.var:te_jud_case_law }
-			save_scope_as = te_jud_struck_law
+		if = {
+			limit = { var:te_jud_case_kind ?= 2 }
+			save_scope_value_as = { name = te_jud_tax_case value = yes }
+		}
+		else_if = {
+			limit = { has_variable = te_jud_case_law }
+			random_active_law = {
+				limit = { type = root.var:te_jud_case_law }
+				save_scope_as = te_jud_struck_law
+			}
 		}
 		te_jud_close_case = yes
 	}

@@ -124,11 +124,15 @@ te_jud_overhaul_mult_value = {
 # Phase 2 (spec § 14.1): the score at or above which the court strikes down
 # a law forced through, by how hard it was forced (var:te_jud_case_tier, the
 # Forceful Legislation option: 1 Expedite, 2 Push decisively, 3 Force it
-# through). Read only where a case is filed (te_judiciary_events.2).
+# through), or 80 for a tax bill forced through the tax code. Read only where a case is filed (te_judiciary_events.2).
 te_jud_strike_threshold = {
 	value = 90
 	if = {
-		limit = { var:te_jud_case_tier = 2 }
+		limit = { var:te_jud_case_kind ?= 2 }
+		value = te_jud_tax_strike_threshold
+	}
+	else_if = {
+		limit = { var:te_jud_case_tier ?= 2 }
 		value = 60
 	}
 	else_if = {
@@ -136,6 +140,10 @@ te_jud_strike_threshold = {
 		value = 30
 	}
 }
+
+# A tax bill forced through (te_jud_case_kind 2): a high threshold, the
+# owner's ruling of 2026-12-18 on call 3 of spec § 14.4.
+te_jud_tax_strike_threshold = 80
 
 # The score for loc, 0 where there is none yet (the concept, the modifier's
 # description).
