@@ -150,7 +150,7 @@ Slice 2 of `docs/superpowers/specs/2026-12-18-cultural-hegemony-specialties-desi
 | `cinema` | Cinema | arts academy levels, once it has Film | `country_mass_migration_attraction_mult` 0.05, `country_prestige_mult` 0.02 |
 | `music` | Music | services made, once it has Mass Media | `country_loyalists_from_legitimacy_mult` 0.05, `country_mass_migration_attraction_mult` 0.05 |
 | `digital` | Digital Culture | digital assets and digital access made, once it has Video Games | `country_influence_mult` 0.05 |
-| `space` | Space | its Space Race firsts | `country_prestige_mult` 0.04, `country_military_tech_research_speed_mult` 0.03, `country_society_tech_research_speed_mult` 0.03 |
+| `space` | Space | its Space Race firsts, and a finished solar colonization | `country_prestige_mult` 0.04, `country_military_tech_research_speed_mult` 0.03, `country_society_tech_research_speed_mult` 0.03 |
 
 ### Soft Power
 
