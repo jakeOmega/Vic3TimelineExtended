@@ -400,6 +400,7 @@ open to it.
 |---|---|---|
 | Grant it independence | nothing | +1 stability a month for 8 months; the new country starts slightly less friendly. |
 | Round Table Conference | none of the territory's people severely unaccepted, and more than 200 authority; grayed with the reason otherwise | +1 stability a month for 12 months; Intelligentsia approve, Landowners disapprove; the new country starts friendlier. |
+| Home rule | you are no one's subject | The territory becomes a country under your protection, a protectorate: it counts as a colonial subject, so the entry runs on and the subject feels its pressure. +1 stability a month for 4 months; relations start 20 higher; your own people there stay. |
 | Planned Full Decolonization, under The Whole Empire | nothing | Every territory goes at once, after a popup that lists them; the new countries start resentful. |
 
 <!-- screenshot: the popup for one territory, with Grant it independence, the Round Table Conference grayed with its reason, and Reconsider -->
@@ -420,7 +421,8 @@ half of those who arrive come as radicals. A month later the new country
 decides what becomes of the rest, if 10,000 or more stayed: it can guarantee
 their place (relations with you rise by 20), push about half of them out
 (relations fall by 25) or let each family choose, which sends about one in five
-more home. Those it pushes out arrive as radicals too.
+more home. Those it pushes out arrive as radicals too. Under home rule they
+all stay.
 
 ### Freeing colonial subjects
 
@@ -537,6 +539,7 @@ when your own people are a tenth or more of the territory, its settlers.
 |---|---|
 | Let them go | The country forms now, as in Blood in the Colonies' release: Colonial War Weariness, the Armed Forces disapprove, the Intelligentsia approve, five months of +1 stability. |
 | Negotiate the handover | A Round Table release with the declared government as your partner, whatever its acceptance: +1 stability a month for 12 months and friendlier relations. It costs 100 authority, easing over a year. Under Neocolonialism it goes on your economic terms instead. |
+| Home rule | As the Home rule release above: the declared government rules the territory as your protectorate. Not open if you are yourself a subject. |
 | Send the army | The rebels form as a country with the territory and the neighboring states where its people are at home. The next day they open a diplomatic play against you, and about three weeks later you are at war. Until then you can still back down, which lets them go. You can fight three such wars at once; with three running the option is grayed. |
 
 ### Fighting a war of independence

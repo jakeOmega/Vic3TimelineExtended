@@ -240,3 +240,13 @@ own entry runs. Setup: an overlord with a Colony or Protectorate subject that ho
 |---|---|---|
 | **The census pairs the move.** Under Demographics Full, release a territory with 100,000 or more of our people (Algeria from France, Kenya from Britain), then `event te_debug_demog.120` before the capital's next census step. | The capital lists `te_dg_rs_in` about the people the notice names; the new country's state lists `te_dg_rs_out` the same. After the step, the capital's net migration in the Census panel is not about minus the arrivals. | The counters are missing: `te_demog_has_census` failed on a state that changed hands (the source) or the capital. The arrivals are counted twice: the residual also read them, and the step's `te_demog_rs_take` did not run on them. |
 
+## Home rule (2026-12-19, proposal Decolonization 4)
+
+`decolonization.md` § Home Rule. Release a territory as our protectorate, from `.402` or a declaration's `.70`.
+
+### Self-checks
+
+| Name | What it checks | Where | If BROKEN |
+|---|---|---|---|
+| `decol_home_rule` | Once a game, right after the pact: the new country is our subject and a protectorate. | `decol_home_rule`, `decolonization.txt` | Home rule frees the territory outright. Make the pact a day later, from a hidden event on the empire that reads `decol_home_rule_of` on the new country. |
+
