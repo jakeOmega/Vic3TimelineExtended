@@ -40,6 +40,8 @@ te_pa_st_hidden_press = { always = no }
 te_pa_st_hidden_found = { always = no }
 te_pa_st_hidden_town = { always = no }
 te_pa_st_hidden_lab = { always = no }
+# The late-era holdings (te_pa_late_triggers.txt): the Launch Provider is always known.
+te_pa_st_hidden_lch = { always = no }
 
 te_pa_cartel_lawful = {
 	te_pa_cartel_banned = no
@@ -438,6 +440,7 @@ te_pa_dv_full_one = {
 te_pa_dv_full = {
 	te_pa_dv_full_one = { H = cartel }
 	te_pa_dv_full_one = { H = press }
+	te_pa_dv_full_one = { H = lch }
 	te_pa_dv_full_h = { H = found }
 	te_pa_dv_full_h = { H = lab }
 	te_pa_dv_full_h = { H = town }
@@ -450,6 +453,7 @@ te_pa_dv_full = {
 te_pa_dv_built = {
 	te_pa_dv_full_one = { H = cartel }
 	te_pa_dv_full_one = { H = press }
+	te_pa_dv_full_one = { H = lch }
 	te_pa_rec_built_up = { H = found }
 	te_pa_rec_built_up = { H = lab }
 	te_pa_rec_built_up = { H = town }
@@ -539,5 +543,7 @@ te_pa_can_diversify = {
 		te_pa_dv_can_found = yes
 		te_pa_dv_can_town = yes
 		te_pa_dv_can_concession = yes
+		# The late-era holdings (te_pa_late_triggers.txt).
+		te_pa_late_can_diversify = yes
 	}
 }

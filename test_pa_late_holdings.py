@@ -1,0 +1,170 @@
+"""Private Actors, the late-era holdings (the "Private Actors: late-era holdings" design, approved 2026-12-19;
+docs/systems/mod_systems/private_actors.md § Late-era holdings): the shared plumbing and the Launch Provider.
+
+What is pinned here: each late holding has the strength module's pieces (its values, its trend, its place in the buy
+order and the reserve, its step from the firm's quarter, its row copy); retrenchment cuts it before the press, at a
+stage below the press's; its founding and its end write ledger lines that have text; the Launch Provider's modifier is
+written from one site and removed by the teardown; its Funds factor and its ceiling read the country's Space Program
+mark, which the quarter writes before the walk of the firms.
+
+Run: .venv/bin/python -m pytest test_pa_late_holdings.py -q
+"""
+
+import re
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+LATE = ("lch",)
+VALUES = "common/script_values/te_pa_late_values.txt"
+EFFECTS = "common/scripted_effects/te_pa_late_effects.txt"
+TRIGGERS = "common/scripted_triggers/te_pa_late_triggers.txt"
+STRENGTH = "common/scripted_effects/te_pa_strength_effects.txt"
+STRENGTH_VALUES = "common/script_values/te_pa_strength_values.txt"
+CORE = "common/scripted_effects/te_pa_core_effects.txt"
+CORE_VALUES = "common/script_values/te_pa_core_values.txt"
+RELIEF = "common/scripted_effects/te_pa_relief_effects.txt"
+RELIEF_VALUES = "common/script_values/te_pa_relief_values.txt"
+CUSTOM_LOC = "common/customizable_localization/te_pa_custom_loc.txt"
+
+
+def read(rel) -> str:
+    return (ROOT / rel).read_text(encoding="utf-8-sig")
+
+
+def block(text: str, name: str) -> str:
+    m = re.search(rf"^{re.escape(name)} = \{{", text, re.M)
+    if not m:
+        raise AssertionError(f"no {name} block")
+    depth, i = 0, m.end() - 1
+    while True:
+        depth += {"{": 1, "}": -1}.get(text[i], 0)
+        if depth == 0:
+            return text[m.end():i]
+        i += 1
+
+
+def number(text: str, name: str) -> float:
+    m = re.search(rf"^{re.escape(name)} = ([\d.]+)\s*$", text, re.M)
+    if not m:
+        raise AssertionError(f"no {name}")
+    return float(m.group(1))
+
+
+class PiecesTest(unittest.TestCase):
+    def test_each_has_the_strength_modules_values(self):
+        values = read(VALUES)
+        for h in LATE:
+            for name in (f"te_pa_v_{h}", f"te_pa_v_{h}_upk", f"te_pa_{h}_ceiling_value", f"te_pa_{h}_price_value",
+                         f"te_pa_{h}_upkeep_value", f"te_pa_{h}_unpaid_quarter", f"te_pa_ct_{h}_raw"):
+                with self.subTest(holding=h, value=name):
+                    block(values, name)
+            self.assertIn("te_pa_price_factor_value", block(values, f"te_pa_{h}_price_value"))
+            self.assertIn(f"STAGE = te_pa_retrench_{h}", block(values, f"te_pa_{h}_upkeep_value"))
+            self.assertRegex(values, rf"(?m)^te_pa_{h}_in_conn = 0$")
+            self.assertIn(f"te_pa_ct_terms_{h} = {{", read(STRENGTH))
+
+    def test_each_is_bought_kept_and_shown(self):
+        strength = read(STRENGTH)
+        order = block(strength, "te_pa_strength_buy_order")
+        trend = block(strength, "te_pa_strength_buy_quarter")
+        reserve = block(read(STRENGTH_VALUES), "te_pa_st_reserve_value")
+        effects = read(EFFECTS)
+        for h in LATE:
+            with self.subTest(holding=h):
+                # bought in every firm branch of the order, its trend measured, its upkeep in the reserve
+                self.assertEqual(order.count(f"te_pa_strength_buy = {{ H = {h} N = $N$ }}"), 4)
+                self.assertIn(f"te_pa_strength_trend = {{ H = {h} }}", trend)
+                self.assertIn(f"add = te_pa_v_{h}_upk", reserve)
+                self.assertRegex(block(effects, "te_pa_late_firm_quarter"), rf"te_pa_late_quarter = \{{ H = {h} END = \d+ \}}")
+                self.assertIn(f"te_pa_late_row_one = {{ H = {h} }}", block(effects, "te_pa_late_row"))
+                self.assertIn(f"te_pa_holding_scale_one = {{ H = {h} KEEP = $KEEP$ }}", block(effects, "te_pa_late_scale"))
+                self.assertIn(f"te_pa_drop = {{ VAR = te_pa_{h} }}", block(effects, "te_pa_late_clear"))
+                self.assertIn(f"has_variable = te_pa_r_{h} var:te_pa_r_{h} > 0",
+                              block(read(CORE_VALUES), "te_pa_row_holdings_count"))
+        # A Technical Lead's holding first under that goal
+        seven = order[order.index("var:te_pa_goal ?= 7"):]
+        self.assertTrue(seven.split("\n")[1].strip().startswith("te_pa_strength_buy = { H = lch"))
+
+    def test_the_quarter_runs_them_in_order(self):
+        quarter = block(read(CORE), "te_pa_quarter")
+        at = [quarter.index(s) for s in ("te_pa_late_country_start = yes", "te_pa_politics_firm_quarter = yes",
+                                         "te_pa_late_firm_quarter = yes", "te_pa_strength_buy_quarter = yes",
+                                         "te_pa_late_country_end = yes")]
+        self.assertEqual(at, sorted(at))
+        self.assertIn("te_pa_late_row = yes", block(read(CORE), "te_pa_row_sync"))
+        self.assertIn("te_pa_late_clear = yes", block(read(CORE), "te_pa_clear_firm"))
+        self.assertIn("te_pa_late_teardown = yes", block(read(CORE), "te_pa_teardown"))
+
+    def test_the_turn_founds_them(self):
+        trust = read("common/scripted_effects/te_pa_trust_effects.txt")
+        act = block(trust, "te_pa_act")
+        self.assertLess(act.index("te_pa_do_found_lab = yes"), act.index("te_pa_late_act = yes"))
+        self.assertIn("te_pa_late_diversify = yes", act)
+        triggers = read("common/scripted_triggers/te_pa_trust_triggers.txt")
+        self.assertIn("te_pa_late_can_diversify = yes", block(triggers, "te_pa_can_diversify"))
+        for h in LATE:
+            self.assertIn(f"te_pa_dv_full_one = {{ H = {h} }}", block(triggers, "te_pa_dv_full"))
+            self.assertIn(f"te_pa_dv_full_one = {{ H = {h} }}", block(triggers, "te_pa_dv_built"))
+            late = read(TRIGGERS)
+            self.assertIn(f"te_pa_can_found_{h}_but_money = {{", late)
+            self.assertIn(f"te_pa_late_open_{h} = {{", late)
+
+
+class RetrenchmentTest(unittest.TestCase):
+    def test_cut_first_below_the_press(self):
+        press = number(read(RELIEF_VALUES), "te_pa_retrench_press")
+        step = block(read(RELIEF), "te_pa_retrench_step")
+        for h in LATE:
+            stage = number(read(VALUES), f"te_pa_retrench_{h}")
+            with self.subTest(holding=h):
+                self.assertGreater(stage, 0)
+                self.assertLess(stage, press)
+                self.assertLess(step.index(f"te_pa_retrench_{h}"), step.index("te_pa_retrench_press"))
+        # the row's line for a late stage, shown between 1 and 2
+        custom = block(read(CUSTOM_LOC), "te_pa_row_retrench")
+        self.assertLess(custom.index("te_pa_retrench_line_late"), custom.index("te_pa_retrench_line_2"))
+
+
+class LedgerTest(unittest.TestCase):
+    def test_every_verb_has_a_line(self):
+        effects, relief, custom = read(EFFECTS), read(RELIEF), read(CUSTOM_LOC)
+        verbs = {int(v) for v in re.findall(r"VERB = (\d+)", effects + block(relief, "te_pa_retrench_step"))
+                 if 280 <= int(v) <= 294}
+        verbs |= {int(v) for v in re.findall(r"END = (\d+)", effects)}
+        self.assertEqual(verbs, {280, 281, 282})
+        for v in verbs:
+            self.assertIn(f"trigger = {{ var:te_pa_l_verb ?= {v} }}", custom)
+
+
+class LaunchProviderTest(unittest.TestCase):
+    def test_its_modifier_has_one_refresh_site_and_comes_off(self):
+        uses = []
+        for path in (ROOT / "common").rglob("*.txt"):
+            text = path.read_text(encoding="utf-8-sig")
+            uses += [path.name for _ in re.finditer(r"add_modifier = \{ name = te_pa_lch_home\b", text)]
+        self.assertEqual(uses, ["te_pa_late_effects.txt"])
+        end = block(read(EFFECTS), "te_pa_late_country_end")
+        self.assertLess(end.index("remove_modifier_if_exists_effect = { MODIFIER = te_pa_lch_home }"),
+                        end.index("add_modifier = { name = te_pa_lch_home"))
+        self.assertIn("remove_modifier_if_exists_effect = { MODIFIER = te_pa_lch_home }",
+                      block(read(EFFECTS), "te_pa_late_teardown"))
+        mod = block(read("common/static_modifiers/te_pa_modifiers.txt"), "te_pa_lch_home")
+        self.assertIn("goods_output_launch_capacity_mult = 1", mod)
+
+    def test_the_program_mark_drives_its_ceiling_and_funds(self):
+        triggers = read(TRIGGERS)
+        self.assertIn("var:te_pa_sp_on ?= 1", block(triggers, "te_pa_lch_has_program"))
+        start = block(read(EFFECTS), "te_pa_late_country_start")
+        self.assertIn("sr_has_space_program = yes", start)
+        self.assertIn("name = te_pa_sp_on", start)
+        values = read(VALUES)
+        self.assertIn("te_pa_lch_has_program = yes", block(values, "te_pa_lch_funds_factor"))
+        self.assertIn("te_pa_lch_has_program = no", block(values, "te_pa_ct_lch_noprog_value"))
+        self.assertIn("multiply = te_pa_lch_funds_factor", block(read(CORE_VALUES), "te_pa_funds_year_firm"))
+        self.assertIn("te_pa_lch_has_program = yes", block(triggers, "te_pa_late_open_lch"))
+        self.assertIn("has_technology_researched = space_exploration", block(triggers, "te_pa_late_open_lch"))
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -636,6 +636,8 @@ WALKS = {
     "te_pa_quarter": {"every_company": ["own", "S5", "S2", "S5"], "any_company": ["S5"], "random_company": ["S5"]},
     "te_pa_rows_check": {"any_company": ["S2"], "every_company": ["S2", "firm"]},
     "te_pa_teardown": {"every_company": ["firm", "firm", "firm", "firm", "S5", "S5", "S2"]},
+    # the late-era holdings (te_pa_late_effects.txt): the home's best Launch Provider, picked among its firms
+    "te_pa_late_country_end": {"ordered_company": ["firm"]},
     # S5: a shared module's walk, given a movement sibling when a movement actor joins the module (46 sites in 30
     # definitions on 2026-12-04, and the press list's walk)
     "te_pa_actions_resume": {"every_company": ["S5"]},
@@ -668,7 +670,7 @@ WALKS = {
     # the pledges' journal entries: a firm's law pledge takes a slot, an organization's beside it (S5); a firm's
     # pledges abroad, investment rights and protection, take theirs (own: the rights and protection modules')
     # pa7: each firm's own patronage records fade with the groups' totals (te_pa_gen_pu_quarter)
-    "te_pa_resume": {"every_company": ["S5", "S5", "firm", "firm", "S5", "firm", "firm", "firm", "firm", "firm", "firm"]},
+    "te_pa_resume": {"every_company": ["S5", "S5", "firm", "firm", "S5", "firm", "firm", "firm", "firm", "firm", "firm", "firm"]},
     "te_pa_press_rival_term": {"every_in_list:te_pa_presses": ["S5"]},
     "te_pa_pt_close": {"every_company": ["S5"]},
     "te_pa_pt_count_against": {"every_company": ["S5"]},

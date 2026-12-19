@@ -748,6 +748,8 @@ te_pa_funds_year_firm = {
 	# capacity below is this year's worth times five, so it grows with them). Its concessions abroad
 	# no longer raise it (the Concessions track, C3): their hosts pay their subsidy at each concession's quarter.
 	multiply = te_pa_cartel_funds_factor
+	# The late-era holdings: a Launch Provider's share of its home's Space Program contracts (te_pa_late_values.txt).
+	multiply = te_pa_lch_funds_factor
 	if = { limit = { owner = { te_pa_private_ownership_ended = yes } } value = 0 }
 	min = 0
 }
@@ -1352,6 +1354,8 @@ te_pa_row_holdings_count = {
 	if = { limit = { has_variable = te_pa_r_lab var:te_pa_r_lab > 0 } add = 1 }
 	if = { limit = { has_variable = te_pa_r_found var:te_pa_r_found > 0 } add = 1 }
 	if = { limit = { has_variable = te_pa_r_cn_n var:te_pa_r_cn_n > 0 } add = 1 }
+	# The late-era holdings (te_pa_late_effects.txt), whose cards follow the seven slots.
+	if = { limit = { has_variable = te_pa_r_lch var:te_pa_r_lch > 0 } add = 1 }
 }
 
 # ---------------------------------------------------------------------------

@@ -4058,6 +4058,18 @@
    "outcome",
    "stops its works, the unspent money refunded"
   ],
+  "280": [
+   "opportunistic",
+   "founds a launch provider"
+  ],
+  "281": [
+   "outcome",
+   "no longer keeps a launch provider"
+  ],
+  "282": [
+   "routine",
+   "stops paying for its launch provider"
+  ],
   "340": [
    "chassis",
    "is organized, and collects dues from its supporters"

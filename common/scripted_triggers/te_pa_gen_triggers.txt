@@ -45,6 +45,11 @@ te_pa_gen_is_manufacturing = { var:te_pa_g_f_manufacturing ?= 1 }
 # privileges spec § 10).
 te_pa_gen_is_military = { var:te_pa_g_f_military ?= 1 }
 
+# high_tech: bg_high_tech and below (aerospace, electronic components, software, robotics, advanced materials)
+# and the electrical industries: the firms that may found a Launch Provider (the late-era holdings design,
+# te_pa_late_triggers.txt), beside the arms makers.
+te_pa_gen_is_high_tech = { var:te_pa_g_f_high_tech ?= 1 }
+
 # extraction: bg_extraction and below (mines, logging, rubber, whaling, fishing, oil): what Extraction Economy
 # names.
 te_pa_gen_is_extraction = { var:te_pa_g_f_extraction ?= 1 }

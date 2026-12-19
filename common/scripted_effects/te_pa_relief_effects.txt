@@ -104,11 +104,20 @@ te_pa_relief_turn = {
 # Retrenchment (§ 11.1): routine, needing nothing of the state
 # ---------------------------------------------------------------------------
 
-# Company scope (scope:te_pa_home). It stops paying for the next holding it holds, in the fixed order: its press, its
+# Company scope (scope:te_pa_home). It stops paying for the next holding it holds, in the fixed order: its late-era
+# holdings (its Launch Provider), its press, its
 # foundation, its laboratory, then its weakest concession (Task 9's hook). The holding decays at its own rate from
 # its next quarter, and the ledger says why (one line a holding). A holding it doesn't hold is passed over.
 te_pa_retrench_step = {
+	# The late-era holdings first (te_pa_late_values.txt: their stages are fractions below the press's).
 	if = {
+		limit = {
+			var:te_pa_retrench < te_pa_retrench_lch
+			te_pa_v_lch > 0
+		}
+		te_pa_retrench_cut = { STAGE = te_pa_retrench_lch VERB = 282 }
+	}
+	else_if = {
 		limit = {
 			var:te_pa_retrench < te_pa_retrench_press
 			te_pa_v_press > 0
@@ -604,6 +613,7 @@ te_pa_holdings_scale = {
 	te_pa_holding_scale_one = { H = cartel KEEP = $KEEP$ }
 	te_pa_holding_scale_one = { H = reg KEEP = $KEEP$ }
 	te_pa_holding_scale_one = { H = press KEEP = $KEEP$ }
+	te_pa_late_scale = { KEEP = $KEEP$ }
 	# Step 3 of the holding requests: each of its towns, laboratories and foundations (te_pa_rec_walk), KEEP staged on
 	# the firm for the walk's effects, which take no parameter, and read through te_pa_rec_keep_value (1 where unset: a
 	# tooltip's walk of the relief's button writes no variable).
