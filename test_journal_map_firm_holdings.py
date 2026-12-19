@@ -48,7 +48,7 @@ class PickTest(unittest.TestCase):
         self.assertEqual((row["sel"], row["gate"], row["ready"]), (SEL, "te_pa_on = yes", "te_jmap_fp_ready = 1"))
         # beside Concessions, a row of their own, which hides with the rule
         economy = next(g for g in picks.GROUPS if g["key"] == "economy")
-        self.assertIn(["concessions", "firm_holdings"], economy["rows"])
+        self.assertIn(["concessions", "firm_holdings", "firm_leads"], economy["rows"])
 
     def test_the_scripted_gui_is_invalid_until_ready(self):
         body = " ".join(jm.block(jm.code(jm.PICK_SGUIS), "te_jmap_pick_firm_holdings_sgui").split())

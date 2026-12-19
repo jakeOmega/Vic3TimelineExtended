@@ -29,6 +29,11 @@ te_jmap_set_selector = {
 	# The player who picks is the maps' viewer, and the Map Room's area is drawn around the viewer (its market, its
 	# power bloc, its country), so the area is marked again before the range that reads the marks.
 	te_jmap_note_viewer = yes
+	# Leading Firms (brief item 6) stores, once the viewer is noted, each of the viewer's states' leading firm at the pick.
+	if = {
+		limit = { global_var:te_jmap_sel ?= 105 }
+		te_jmap_lf_store = yes
+	}
 	te_jmap_mark_area = yes
 	# The picked map's colors run over the area as it stands now (te_journal_map_ranges_generated.txt), measured
 	# here so the reopened page paints on them; the monthly pulse measures them again.
@@ -1425,6 +1430,193 @@ te_jmap_fp_monthly = {
 			remove_global_variable = te_jmap_fp_firm
 			remove_global_variable = te_jmap_fp_home
 		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# 105. Leading Firms (Private Actors, brief item 6: "who leads each state, the top few firms, one color each, counting
+# holdings"). A paint can't reach a firm, so, as One Firm's (93), the map is stored: at the pick
+# (te_jmap_set_selector) and each month while 105 is the pick (te_jmap_lf_monthly), cleared otherwise. For the viewer
+# (global_var:te_jmap_viewer), each of its firms' holdings in its own states counts one: its headquarters, its seat, a
+# regional headquarters, each laboratory, company town and foundation. A state's leader is the firm with the most
+# there (te_jmap_lf_firm, its count te_jmap_lf_best; a tie goes to the firm walked first). The six firms leading the
+# most states take a color each (te_jmap_lf_rank 1 to 6, most first); a state led by any other firm is 7. Concessions
+# are another country's firms' and show on the Concessions map (92), not here.
+#   On a state: te_jmap_lf_on (on te_jmap_lf_states), te_jmap_lf_firm, te_jmap_lf_best, te_jmap_lf_col (1 to 7);
+#     te_jmap_lf_t, one firm's count while its pass runs (on te_jmap_lf_tmp).
+#   On a firm: te_jmap_lf_led, the states it leads, and te_jmap_lf_rank (on te_jmap_lf_firms).
+# ---------------------------------------------------------------------------
+
+te_jmap_lf_store = {
+	# The click-only marker, as One Firm's: a pick's tooltip walks this while 105 is the pick and writes nothing.
+	set_global_variable = te_jmap_lf_running
+	if = {
+		limit = { has_global_variable = te_jmap_lf_running }
+		remove_global_variable = te_jmap_lf_running
+		te_jmap_lf_clear = yes
+		global_var:te_jmap_viewer ?= {
+			save_scope_as = te_jmap_lf_v
+			every_company = {
+				limit = { has_variable = te_pa_init }
+				te_jmap_lf_firm_pass = yes
+			}
+		}
+		if = {
+			limit = { has_global_variable_list = te_jmap_lf_states }
+			every_in_global_list = {
+				variable = te_jmap_lf_states
+				var:te_jmap_lf_firm ?= {
+					if = {
+						limit = { NOT = { has_variable = te_jmap_lf_led } }
+						set_variable = { name = te_jmap_lf_led value = 0 }
+						add_to_global_variable_list = { name = te_jmap_lf_firms target = this }
+					}
+					change_variable = { name = te_jmap_lf_led add = 1 }
+				}
+			}
+			set_global_variable = { name = te_jmap_lf_k value = 0 }
+			scope:te_jmap_lf_v = {
+				ordered_company = {
+					limit = { has_variable = te_jmap_lf_led }
+					order_by = var:te_jmap_lf_led
+					min = 0
+					max = 5
+					check_range_bounds = no
+					change_global_variable = { name = te_jmap_lf_k add = 1 }
+					set_variable = { name = te_jmap_lf_rank value = global_var:te_jmap_lf_k }
+				}
+			}
+			remove_global_variable = te_jmap_lf_k
+			every_in_global_list = {
+				variable = te_jmap_lf_states
+				set_variable = { name = te_jmap_lf_col value = 7 }
+				var:te_jmap_lf_firm ?= { save_scope_as = te_jmap_lf_lead }
+				if = {
+					limit = { exists = scope:te_jmap_lf_lead }
+					if = {
+						limit = { scope:te_jmap_lf_lead = { has_variable = te_jmap_lf_rank } }
+						set_variable = { name = te_jmap_lf_col value = scope:te_jmap_lf_lead.var:te_jmap_lf_rank }
+					}
+				}
+				clear_saved_scope = te_jmap_lf_lead
+			}
+		}
+	}
+}
+
+te_jmap_lf_clear = {
+	if = {
+		limit = { has_global_variable_list = te_jmap_lf_states }
+		every_in_global_list = {
+			variable = te_jmap_lf_states
+			remove_variable = te_jmap_lf_on
+			remove_variable = te_jmap_lf_firm
+			remove_variable = te_jmap_lf_best
+			remove_variable = te_jmap_lf_col
+		}
+		clear_global_variable_list = te_jmap_lf_states
+	}
+	if = {
+		limit = { has_global_variable_list = te_jmap_lf_firms }
+		every_in_global_list = {
+			variable = te_jmap_lf_firms
+			remove_variable = te_jmap_lf_led
+			remove_variable = te_jmap_lf_rank
+		}
+		clear_global_variable_list = te_jmap_lf_firms
+	}
+}
+
+# Company scope, one of the viewer's firms (scope:te_jmap_lf_v the viewer). Its holdings counted in each of the viewer's
+# states (te_jmap_lf_t), then each state it holds something in takes it as its leader where it holds more there than
+# the leader so far.
+te_jmap_lf_firm_pass = {
+	save_scope_as = te_jmap_lf_f
+	var:te_pa_hq_state ?= { te_jmap_lf_add = yes }
+	var:te_pa_seat ?= { te_jmap_lf_add = yes }
+	every_scope_regional_hqs = {
+		state ?= {
+			if = {
+				limit = { NOT = { scope:te_jmap_lf_f.var:te_pa_hq_state ?= this } }
+				te_jmap_lf_add = yes
+			}
+		}
+	}
+	te_jmap_lf_kind = { H = lab }
+	te_jmap_lf_kind = { H = town }
+	te_jmap_lf_kind = { H = found }
+	if = {
+		limit = { has_global_variable_list = te_jmap_lf_tmp }
+		every_in_global_list = {
+			variable = te_jmap_lf_tmp
+			if = {
+				limit = {
+					OR = {
+						NOT = { has_variable = te_jmap_lf_best }
+						var:te_jmap_lf_t > var:te_jmap_lf_best
+					}
+				}
+				set_variable = { name = te_jmap_lf_best value = var:te_jmap_lf_t }
+				set_variable = { name = te_jmap_lf_firm value = scope:te_jmap_lf_f }
+			}
+			remove_variable = te_jmap_lf_t
+		}
+		clear_global_variable_list = te_jmap_lf_tmp
+	}
+}
+
+# State scope, a state one of the firm's holdings stands in (scope:te_jmap_lf_f, scope:te_jmap_lf_v): one more for the
+# firm here, where the state is the viewer's.
+te_jmap_lf_add = {
+	if = {
+		limit = { owner ?= scope:te_jmap_lf_v }
+		if = {
+			limit = { NOT = { has_variable = te_jmap_lf_on } }
+			set_variable = te_jmap_lf_on
+			add_to_global_variable_list = { name = te_jmap_lf_states target = this }
+		}
+		if = {
+			limit = { NOT = { has_variable = te_jmap_lf_t } }
+			set_variable = { name = te_jmap_lf_t value = 0 }
+			add_to_global_variable_list = { name = te_jmap_lf_tmp target = this }
+		}
+		change_variable = { name = te_jmap_lf_t add = 1 }
+	}
+}
+
+# Company scope, the firm (scope:te_jmap_lf_f); H lab, town or found: each holding of kind H, as One Firm's
+# te_jmap_fp_mark_kind finds them.
+te_jmap_lf_kind = {
+	if = {
+		limit = {
+			te_pa_rec_many = { H = $H$ }
+			has_variable_list = te_pa_rec_list
+		}
+		every_in_list = {
+			variable = te_pa_rec_list
+			limit = {
+				has_tag = te_pa_rec_$H$
+				has_variable = te_pa_rec_s
+				var:te_pa_rec_s > 0
+			}
+			var:te_pa_rec_state ?= { te_jmap_lf_add = yes }
+		}
+	}
+	else_if = {
+		limit = { te_pa_v_$H$ > 0 }
+		var:te_pa_$H$_state ?= { te_jmap_lf_add = yes }
+	}
+}
+
+# Global monthly pulse: while 105 is the pick, stored again, so a holding gained or lost shows within a month;
+# otherwise the marks go.
+te_jmap_lf_monthly = {
+	if = {
+		limit = { te_jmap_selector = 105 }
+		te_jmap_lf_store = yes
+	}
+	else = {
+		te_jmap_lf_clear = yes
 	}
 }
 

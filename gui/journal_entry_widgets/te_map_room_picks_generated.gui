@@ -739,8 +739,8 @@ types te_map_room_picks_generated
 		# Economy: output (GDP, GDP per capita) and work (unemployment, the jobs open); how wealth is spread (the
 		# walk's Gini and Dynastic Wealth) and who owns the capital; where the companies keep their headquarters, what
 		# the owners invest and the trade a state can carry; its infrastructure to spare and the market access it
-		# buys; the firms' concessions abroad and one firm's holdings, while Private Actors runs; the power grids, and
-		# what each station sends or receives on them.
+		# buys; the firms' concessions abroad, one firm's holdings and the firm leading each state, while Private
+		# Actors runs; the power grids, and what each station sends or receives on them.
 		te_jmap_category_header = {
 			blockoverride "left_text" {
 				text = "te_jmap_cat_economy"
@@ -926,6 +926,15 @@ types te_map_room_picks_generated
 					onclick = "[GetScriptedGui('te_jmap_pick_firm_holdings_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 					onclick = "[PdxGuiTriggerAllAnimations('te_jmap_repaint')]"
 				}
+
+				te_jmap_pick_button = {
+					text = "te_jmap_pick_firm_leads"
+					tooltip = "te_jmap_pick_firm_leads_desc"
+					visible = "[GetScriptedGui('te_jmap_pick_firm_leads_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					down = "[Not( GetScriptedGui('te_jmap_pick_firm_leads_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
+					onclick = "[GetScriptedGui('te_jmap_pick_firm_leads_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					onclick = "[PdxGuiTriggerAllAnimations('te_jmap_repaint')]"
+				}
 			}
 
 			flowcontainer = {
@@ -955,10 +964,10 @@ types te_map_room_picks_generated
 		}
 
 		# Politics: turmoil, the loyalists against the radicals, and the people short of full acceptance; the
-		# newcomers' cultural distance, the organizations' locals and the criminal networks' rackets; then the
-		# political models the world follows, the United Nations and the colonial empires, each while its system's
-		# rule is on; and each country's Regional Blocs, what they put on their states and how far each state stands
-		# from its country, while Private Actors runs.
+		# newcomers' cultural distance, the organizations' locals, the stage each has reached and the criminal
+		# networks' rackets; then the political models the world follows, the United Nations and the colonial empires,
+		# each while its system's rule is on; and each country's Regional Blocs, what they put on their states and how
+		# far each state stands from its country, while Private Actors runs.
 		te_jmap_category_header = {
 			blockoverride "left_text" {
 				text = "te_jmap_cat_politics"
@@ -1033,6 +1042,23 @@ types te_map_room_picks_generated
 					onclick = "[GetScriptedGui('te_jmap_pick_org_locals_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 					onclick = "[PdxGuiTriggerAllAnimations('te_jmap_repaint')]"
 				}
+
+				te_jmap_pick_button = {
+					text = "te_jmap_pick_local_stages"
+					tooltip = "te_jmap_pick_local_stages_desc"
+					visible = "[GetScriptedGui('te_jmap_pick_local_stages_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					down = "[Not( GetScriptedGui('te_jmap_pick_local_stages_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
+					onclick = "[GetScriptedGui('te_jmap_pick_local_stages_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					onclick = "[PdxGuiTriggerAllAnimations('te_jmap_repaint')]"
+				}
+			}
+
+			flowcontainer = {
+				visible = "[GetScriptedGui('te_jmap_pick_illicit_activity_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+				direction = horizontal
+				parentanchor = hcenter
+				ignoreinvisible = yes
+				spacing = 4
 
 				te_jmap_pick_button = {
 					text = "te_jmap_pick_illicit_activity"
