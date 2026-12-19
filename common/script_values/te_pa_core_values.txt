@@ -1361,6 +1361,7 @@ te_pa_row_holdings_count = {
 	if = { limit = { has_variable = te_pa_r_sec var:te_pa_r_sec > 0 } add = 1 }
 	if = { limit = { has_variable = te_pa_r_lob var:te_pa_r_lob > 0 } add = 1 }
 	if = { limit = { has_variable = te_pa_r_dat var:te_pa_r_dat > 0 } add = 1 }
+	if = { limit = { has_variable = te_pa_r_off var:te_pa_r_off > 0 } add = 1 }
 }
 
 # ---------------------------------------------------------------------------

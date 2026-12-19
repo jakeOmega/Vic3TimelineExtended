@@ -33,7 +33,7 @@ LOC = "localization/english/te_miscellaneous_l_english.yml"
 
 FIRM = ("cartel", "reg", "press", "found", "town", "lab")
 # The late-era holdings (te_pa_late_values.txt): kept as the press is, their terms listed with the others.
-LATE = ("lch", "sec", "lob", "dat")
+LATE = ("lch", "sec", "lob", "dat", "off")
 ORG = ("org", "cell", "arm")
 # The terms that are not inputs to the sum: what the bounds do to it, its stage, its rivals' pressure.
 DERIVED = ("held", "stage", "rivals")
@@ -241,6 +241,12 @@ def sample(rng: random.Random):
         laws.add(privacy)
     if rng.random() < 0.5:
         laws.add("law_net_neutrality")
+    # the economic system, one at most (the Offshore Subsidiary's term)
+    econ = rng.choice((None, "law_laissez_faire", "law_command_economy", "law_cooperative_ownership"))
+    if econ:
+        laws.add(econ)
+    if econ in ("law_command_economy", "law_cooperative_ownership"):
+        triggers.add("te_pa_private_ownership_ended")
     if ip in ("law_no_ip_protection", "law_open_source_innovation"):
         triggers.add("te_pa_ip_no_edge")
     variables = {f"te_pa_rv_{h}" for h in ("cartel", "press", "town", "lab", "org", "cell") if rng.random() < 0.7}
@@ -248,6 +254,10 @@ def sample(rng: random.Random):
         variables.add("te_pa_org_recog")
     if rng.random() < 0.8:
         variables.add("te_pa_cn_w_basis")
+    # Investment Screening and Special Oversight (the Offshore Subsidiary's privileges term)
+    for pv in ("te_pa_pv_scr", "te_pa_pv_ovs"):
+        if rng.random() < 0.3:
+            variables.add(pv)
     open_ = {h for h in ORG if rng.random() < 0.7}
     facts = Facts(laws, triggers, variables, open_, interest=rng.random() < 0.5)
     env = {
@@ -291,7 +301,8 @@ def old_ceiling(h, f: Facts, e: dict) -> float:
         bare = clamp(bare + e["modifier:country_cartel_ceiling_add"], 0, 100)
         return bare - cut(rv, bare)
     if h == "reg":
-        return clamp(40 + post + 20 * ("te_pa_reg_fast" in f.triggers) + e["te_pa_v_conn"] / 5, 0, 100)
+        return clamp(40 + post + 20 * ("te_pa_reg_fast" in f.triggers) + e["te_pa_v_conn"] / 5
+                     - 15 * ("te_pa_pv_ovs" in f.vars), 0, 100)
     if h == "found":
         return clamp(40 + post + 20 * e["te_pa_v_patern"] + 20 * (e["literacy_rate"] < 0.5), 0, 100)
     if h == "press":
@@ -340,6 +351,11 @@ def old_ceiling(h, f: Facts, e: dict) -> float:
         privacy = (20 if "law_intrusive_surveillance" in laws else 10 if "law_minimal_privacy_protection" in laws
                    else -20 if "law_strong_privacy_rights" in laws else 0)
         return clamp(40 + post + privacy - 10 * ("law_net_neutrality" in laws), 0, 100)
+    if h == "off":
+        econ = (20 if "law_laissez_faire" in laws
+                else -20 if "te_pa_private_ownership_ended" in f.triggers else 0)
+        pv = -20 * ("te_pa_pv_scr" in f.vars) - 10 * ("te_pa_pv_ovs" in f.vars)
+        return clamp(40 + post + econ + pv, 0, 100)
     if h == "lob":
         law = (20 if "te_pa_ef_none" in f.triggers else 10 if "te_pa_ef_open" in f.triggers
                else -10 if "te_pa_ef_limits" in f.triggers else -20 if "te_pa_ef_public" in f.triggers else 0)
@@ -349,7 +365,7 @@ def old_ceiling(h, f: Facts, e: dict) -> float:
     if h == "cn":
         basis = e.get("te_pa_cn_w_basis", 0) if "te_pa_cn_w_basis" in f.vars else 0
         legal = 20 if 1 <= basis <= 3 else 10 if basis == 4 else 0
-        return clamp(40 + post + legal + 4 * f.interest, 0, 100)
+        return clamp(40 + post + legal + 4 * f.interest - 15 * ("te_pa_pv_scr" in f.vars), 0, 100)
     raise AssertionError(h)
 
 
@@ -531,6 +547,12 @@ class StorageTest(unittest.TestCase):
         late = read("common/scripted_effects/te_pa_late_effects.txt")
         self.assertIn("te_pa_ct_row = { H = $H$ }", block(late, "te_pa_late_row_one"))
         for h in LATE:
+            if h == "off":
+                # the Offshore Subsidiary's through te_pa_off_row: its terms copied once known, zero while secret
+                self.assertIn("te_pa_off_row = yes", block(late, "te_pa_late_row"))
+                self.assertIn("te_pa_late_row_one = { H = off }", block(late, "te_pa_off_row"))
+                self.assertIn("te_pa_ct_terms_off = { DO = zero }", block(late, "te_pa_off_row"))
+                continue
             self.assertIn(f"te_pa_late_row_one = {{ H = {h} }}", block(late, "te_pa_late_row"))
         org = read(ORG_EFFECTS)
         self.assertIn("te_pa_ct_terms_org = { DO = copy }", block(org, "te_pa_org_row_copy"))

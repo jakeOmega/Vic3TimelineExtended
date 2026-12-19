@@ -546,7 +546,7 @@ class EarlyAnswerTest(unittest.TestCase):
 class StateActionsTest(unittest.TestCase):
     # Task 8's End the Relief Line (end_relief) sits on its own row in the firm's group on its page (te_pa_page_firm),
     # under the same guards
-    ACTIONS = ("inquiry", "suit", "audit", "levy", "lift", "charter", "close_press", "end_relief")
+    ACTIONS = ("inquiry", "suit", "audit", "levy", "lift", "charter", "close_press", "end_relief", "close_off")
     # the grant picker's (the Levy and the Charter are grants, their buttons in its popup)
     PICKED = ("levy", "lift", "charter")
     # Task 5a's Close the Press costs through te_pa_sa_close_press_cost (te_pa_sa_cost, or nothing for a Restrained

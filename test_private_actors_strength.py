@@ -391,9 +391,9 @@ class BuyingTest(unittest.TestCase):
             buys = re.findall(r"te_pa_(?:strength|rec)_buy = \{ H = (\w+) N = \$N\$ \}", branch)
             with self.subTest(goal=goal):
                 self.assertEqual(buys[0], first)
-                self.assertEqual(sorted(buys), sorted(["cartel", "found", "press", "lab", "town", "lch", "sec", "lob", "dat"]))
+                self.assertEqual(sorted(buys), sorted(["cartel", "found", "press", "lab", "town", "lch", "sec", "lob", "dat", "off"]))
                 # after the first, the late ones close every branch in their fixed order
-                late = [h for h in ("lch", "sec", "lob", "dat") if h != first]
+                late = [h for h in ("lch", "sec", "lob", "dat", "off") if h != first]
                 self.assertEqual(buys[-len(late):], late)
                 if goal == 7:
                     self.assertEqual(buys[1], "lab")

@@ -435,6 +435,7 @@ TERMS = {
     "sec": ("te_pa_holding_sec", ("te_pa_sec_trouble_most",)),
     "lob": ("te_pa_holding_lob", ("te_pa_lob_cm_extra",)),
     "dat": ("te_pa_holding_dat", ("te_pa_dat_power_pts", "te_pa_dat_intel_most")),
+    "off": ("te_pa_holding_off", ("te_pa_off_shelter_most",)),
     "locals": ("te_pa_lc_page_title", ("te_pa_lc_support_step", "te_pa_lc_max", "te_pa_gen_lc_radicals",
                                        "te_pa_gen_lc_support")),
     # Actionable Secrecy (spec 2026-12-09-pa-subnational-criminal-corruption-design.md § 2.1): a network or armed wing we
@@ -1100,6 +1101,8 @@ ACTION_HOME = {
     # (gui/te_pa_grants_generated.gui), in a button slot of a shape that holds the guard and the observer test
     "te_pa_pv_popup_firm": ("levy", "lift", "charter"),
     "te_pa_card_press": ("close_press",),
+    # the late-era holdings' Offshore Subsidiary, once exposed
+    "te_pa_card_off": ("close_off",),
     "te_pa_card_town": ("break_town",),
     "te_pa_card_cn": ("enforce",),
     "te_pa_page_firm": ("inquiry", "audit", "troops", "arbitrate", "end_relief"),
@@ -2405,7 +2408,8 @@ CHIP_FIELDS = {"cartel": "te_pa_r_cartel", "reg": "te_pa_r_reg", "press": "te_pa
                "lab": "te_pa_r_lab", "found": "te_pa_r_found", "concession": "te_pa_r_cn_n"}
 # The late-era holdings: one compact chip for all of them (visible while any is held, its hover listing each), and no
 # expanded chip, since the expanded row's three lines are full (their cards on the firm's page show them).
-LATE_CHIP_FIELDS = {"lch": "te_pa_r_lch", "sec": "te_pa_r_sec", "lob": "te_pa_r_lob", "dat": "te_pa_r_dat"}
+LATE_CHIP_FIELDS = {"lch": "te_pa_r_lch", "sec": "te_pa_r_sec", "lob": "te_pa_r_lob", "dat": "te_pa_r_dat",
+                    "off": "te_pa_r_off"}
 # The expanded chips' three lines, each grouped so its widest chips fit the 472 inside the row.
 CHIP_LINES = (("cartel", "press", "concession"), ("reg", "town"), ("lab", "found"))
 ROW_H = 210

@@ -751,7 +751,7 @@ types te_pa_tab_types
 			### The late-era holdings (te_pa_late_effects.txt): one chip for all of them, whose hover lists each held,
 			### so the line keeps room under the goal as the five arrive.
 			te_pa_holding_chip = {
-				visible = "[Or( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_lch'), '(CFixedPoint)0' ), GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_sec'), '(CFixedPoint)0' ), GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_lob'), '(CFixedPoint)0' ), GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_dat'), '(CFixedPoint)0' ) )]"
+				visible = "[Or( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_lch'), '(CFixedPoint)0' ), GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_sec'), '(CFixedPoint)0' ), GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_lob'), '(CFixedPoint)0' ), GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_dat'), '(CFixedPoint)0' ), GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_off'), '(CFixedPoint)0' ) )]"
 				texture = "gfx/interface/icons/private_actors_icons/ov_largest.dds"
 				tooltip = "te_pa_chip_late_tt"
 			}
@@ -3147,6 +3147,11 @@ types te_pa_tab_types
 						visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_bs_fig_levy'), '(CFixedPoint)0' )]"
 						tooltip = "te_pa_bs_levy_tt"
 						text = "te_pa_bs_levy"
+					}
+					te_pa_line = {
+						visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_bs_fig_off'), '(CFixedPoint)0' )]"
+						tooltip = "te_pa_bs_off_tt"
+						text = "te_pa_bs_off"
 					}
 					te_pa_line = {
 						tooltip = "te_pa_bs_net_tt"
