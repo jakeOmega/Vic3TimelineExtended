@@ -237,6 +237,16 @@ te_tax_force_into = {
 		# Judicial Independence, as the Forceful Legislation option whose
 		# modifiers this applies (judiciary spec § 3.3).
 		te_jud_spend = { AMOUNT = 10 }
+		# A court that reviews forced laws hears the bill once it commences
+		# (judiciary spec § 14.4 call 3, ruled 2026-12-18), recorded before the
+		# pass closes the bill.
+		if = {
+			limit = { te_jud_court_can_strike_laws = yes }
+			custom_tooltip = {
+				text = te_jud_review_tax_tt
+				te_jud_tax_open_challenge = yes
+			}
+		}
 		if = {
 			limit = { is_ai = no }
 			debug_log = "TE_TAX forced_through legislative override used to pass the bill; month=[SCOPE.ScriptValue('te_history_month_index')|0] date=[TimeKeeper.GetCurrentDate.GetString] country=[THIS.GetCountry.GetNameNoFormatting]"

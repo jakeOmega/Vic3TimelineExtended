@@ -1,0 +1,25 @@
+﻿# ============================================================================
+# SEABED LICENCES: the narrative events' figures (te_seabed.4 to .8)
+# ============================================================================
+# docs/systems/mod_systems/global_commons.md § "Narrative events". Durations
+# are bare values in days, as add_modifier's days needs them
+# (.claude/rules/script.md).
+# ============================================================================
+
+# Worked levels a state's Deep-Sea Mine needs before a story can be about it.
+te_seabed_story_min_levels = 2
+
+# A Rich Field: +20% throughput on the mine for 2.5 years.
+te_seabed_rich_field_days = 913
+
+# Lost at Sea: the inquiry's -15% throughput for a year.
+te_seabed_tender_inquiry_days = 365
+
+# The survey data either side keeps (+3% innovation, decaying).
+te_seabed_survey_data_days = 913
+
+# Claims upheld by protest (+3% prestige, decaying).
+te_seabed_claims_upheld_days = 1825
+
+# The spill's fishing damage on the state's coast (decaying).
+te_seabed_spill_days = 1825
