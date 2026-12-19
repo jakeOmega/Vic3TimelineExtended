@@ -291,8 +291,10 @@ a state's Overview. Each level holds 10 missiles and a state takes up to 5. A
 level costs 0.5% of GDP and takes a year to build, and then about 0.05% of GDP
 a year to keep. Both double in a state outside your capital's strategic region
 with fewer than 500,000 people (each counts half). Dismantling a level is free.
-The program's first fields are placed for you; move them by dismantling in one
-state and building in another.
+When your ICBMs are first fielded you get one free level per 10 warheads (at
+least one), which Build Level places wherever you choose, ready at once and at
+no cost; the card shows how many are left. Until the first stands, the ICBMs
+cannot fly. Move a level by dismantling it in one state and building another.
 
 The ICBMs' global reach and the fast launch authorities need one ready level.
 Their added strike success, counterforce ratio and protection from a first

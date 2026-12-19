@@ -1036,6 +1036,10 @@ nd_delivery_remove_legs = {
 		remove_variable = nd_mf_building_total
 	}
 	if = {
+		limit = { has_variable = nd_mf_free_levels }
+		remove_variable = nd_mf_free_levels
+	}
+	if = {
 		limit = { has_variable = nd_subs_fielded }
 		remove_variable = nd_subs_fielded
 	}

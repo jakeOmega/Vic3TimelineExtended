@@ -3344,6 +3344,13 @@ nuclear_weapon_events.35 = {
 			triggered_desc = {
 				trigger = {
 					THIS = scope:nd_leg_fielder
+					nd_mf_free_levels_left > 0
+				}
+				desc = nuclear_weapon_events.35.d_own_place
+			}
+			triggered_desc = {
+				trigger = {
+					THIS = scope:nd_leg_fielder
 					nd_taboo_has_ceiling = yes
 					nd_stockpile >= nd_taboo_effective_ceiling_value
 				}
@@ -3377,6 +3384,10 @@ nuclear_weapon_events.35 = {
 	option = {
 		name = nuclear_weapon_events.35.a
 		trigger = { THIS = scope:nd_leg_fielder }
+		if = {
+			limit = { nd_mf_free_levels_left > 0 }
+			custom_tooltip = nuclear_weapon_events.35.a_place_tt
+		}
 		default_option = yes
 		ai_chance = { base = 1 }
 	}
