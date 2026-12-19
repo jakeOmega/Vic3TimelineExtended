@@ -676,3 +676,21 @@ come and a rate it changed still stands, the case is filed (`te_jud_case_kind` 2
 that changes no rate, or one that never commenced, is dropped. Struck down at a score of 80 or more: comply sets each
 rate that still stands to return next month to the rate in force when the bill was forced, through the code's own
 sunset; the bill's goods, relief and customs changes stand. Defy and pack are as for a forced law.
+
+### 15.3 A docket of the courts' own
+
+Item 3 of the 2026-12-18 proposals. A court that reviews forced laws also hears a law passed by an ordinary vote that
+cuts rights: its rank in a protected group is below the rank of the law it replaces (free speech, citizenship, women's
+rights, slavery, minority rights, LGBTQ rights, privacy; in Internal Security, only leaving Guaranteed Liberties). The
+case is filed once the law is in force and the score is at least 50, at most once every five years and only when no
+other case is before the court, and the court strikes the law down at 70; comply, defy and pack are § 14.1's. The
+numbers are this PR's calls. Late-era landmark cases fold in as the ruling's text for a surveillance law and a
+citizenship law; climate litigation and an automation case need hooks of their own and are left for later.
+
+### 15.4 Smarter AI court choices
+
+Item 4. The ruling's answers weigh the regime and the score: comply +4 under an elected government and +3 at a score
+of 70; defy +3 under an unelected government and halved at 80; pack +2 for an unelected government with authority
+over 500, halved for an elected one at 80. Constitutional Review and Judicial Supremacy weigh ×0.2 under a paper court;
+Constitutional Review and Statutory Courts +20 for a minor power in debt (`scaled_debt` > 0.25), which wants courts its
+lenders trust.
