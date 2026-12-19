@@ -528,7 +528,7 @@ types te_pa_window_types
 				elide = right
 				align = left|nobaseline
 				using = te_pa_fontsize_row
-				text = "[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_ord_row_exempt'), '(CFixedPoint)0' ), 'te_pa_page_ord_exempt', 'te_pa_page_ord_follow' )]"
+				text = "[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_ord_row_exempt'), '(CFixedPoint)1' ), 'te_pa_page_ord_hand', SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_ord_row_exempt'), '(CFixedPoint)0' ), 'te_pa_page_ord_exempt', 'te_pa_page_ord_follow' ) )]"
 			}
 		}
 		widget = {
@@ -568,7 +568,7 @@ types te_pa_window_types
 					}
 				}
 				button = {
-					visible = "[Not( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_ord_row_exempt'), '(CFixedPoint)0' ) )]"
+					visible = "[Not( EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_ord_row_exempt'), '(CFixedPoint)1' ) )]"
 					using = default_button_action
 					size = { 140 28 }
 					block "ord_exempt" {}
@@ -587,7 +587,7 @@ types te_pa_window_types
 				te_pa_current_mark = {
 					blockoverride "mark_size" { size = { 140 28 } }
 					block "ord_exempt" {}
-					visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_ord_row_exempt'), '(CFixedPoint)0' )]"
+					visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_ord_row_exempt'), '(CFixedPoint)1' )]"
 					blockoverride "mark_text" {
 						max_width = 132
 						text = "te_pa_ord_exempt_btn"
