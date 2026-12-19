@@ -34,7 +34,7 @@ te_demog_world_compare = {
 	every_country = {
 		limit = { te_demog_world_counted = yes }
 		# weights in millions, so a large country's e0 x people stays far inside the engine's range
-		set_local_variable = { name = te_dg_wd_cpm value = { value = total_population divide = 1000000 } }
+		set_local_variable = { name = te_dg_wd_cpm value = { value = te_demog_total_population divide = 1000000 } }
 		set_local_variable = { name = te_dg_wd_cwm value = { value = var:te_dg_w1549 divide = 1000000 } }
 		change_local_variable = { name = te_dg_wd_pm add = local_var:te_dg_wd_cpm }
 		change_local_variable = { name = te_dg_wd_wm add = local_var:te_dg_wd_cwm }
@@ -58,9 +58,9 @@ te_demog_world_compare = {
 			local_var:te_dg_wd_pm > 0
 			local_var:te_dg_wd_wm > 0
 		}
-		set_global_variable = { name = te_dg_world_e0 value = { value = local_var:te_dg_wd_e0 divide = local_var:te_dg_wd_pm } }
-		set_global_variable = { name = te_dg_world_median value = { value = local_var:te_dg_wd_med divide = local_var:te_dg_wd_pm } }
-		set_global_variable = { name = te_dg_world_tfr value = { value = local_var:te_dg_wd_tfr divide = local_var:te_dg_wd_wm } }
+		set_global_variable = { name = te_dg_world_e0 value = { value = local_var:te_dg_wd_e0 divide = { value = local_var:te_dg_wd_pm min = 0.00001 } } }
+		set_global_variable = { name = te_dg_world_median value = { value = local_var:te_dg_wd_med divide = { value = local_var:te_dg_wd_pm min = 0.00001 } } }
+		set_global_variable = { name = te_dg_world_tfr value = { value = local_var:te_dg_wd_tfr divide = { value = local_var:te_dg_wd_wm min = 0.00001 } } }
 	}
 	if = {
 		limit = {
@@ -68,9 +68,9 @@ te_demog_world_compare = {
 			local_var:te_dg_gp_wm > 0
 		}
 		set_global_variable = { name = te_dg_gp_n value = local_var:te_dg_gp_cnt }
-		set_global_variable = { name = te_dg_gp_e0 value = { value = local_var:te_dg_gp_e0w divide = local_var:te_dg_gp_pm } }
-		set_global_variable = { name = te_dg_gp_median value = { value = local_var:te_dg_gp_medw divide = local_var:te_dg_gp_pm } }
-		set_global_variable = { name = te_dg_gp_tfr value = { value = local_var:te_dg_gp_tfrw divide = local_var:te_dg_gp_wm } }
+		set_global_variable = { name = te_dg_gp_e0 value = { value = local_var:te_dg_gp_e0w divide = { value = local_var:te_dg_gp_pm min = 0.00001 } } }
+		set_global_variable = { name = te_dg_gp_median value = { value = local_var:te_dg_gp_medw divide = { value = local_var:te_dg_gp_pm min = 0.00001 } } }
+		set_global_variable = { name = te_dg_gp_tfr value = { value = local_var:te_dg_gp_tfrw divide = { value = local_var:te_dg_gp_wm min = 0.00001 } } }
 	}
 	else = {
 		set_global_variable = { name = te_dg_gp_n value = 0 }

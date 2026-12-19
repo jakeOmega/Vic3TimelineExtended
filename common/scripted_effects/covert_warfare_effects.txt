@@ -1909,7 +1909,15 @@ covert_ops_apply_all_phase_effects = {
 				je:je_ip4_coup ?= {
 					add_progress = { value = covert_regime_change_coup_push name = je_ip4_coup_progress_bar }
 					# the row's record: the coup progress this operation added
-					scope:iw_op = { change_variable = { name = iw_coup_pushed add = covert_regime_change_coup_push } }
+					scope:iw_op = {
+						if = {
+							limit = { has_variable = iw_coup_pushed }
+							change_variable = { name = iw_coup_pushed add = covert_regime_change_coup_push }
+						}
+						else = {
+							set_variable = { name = iw_coup_pushed value = covert_regime_change_coup_push }
+						}
+					}
 				}
 			}
 		}
@@ -1952,7 +1960,13 @@ covert_ops_apply_all_phase_effects = {
 				# the row's record: a warhead found (nd_loose_recover_from_line saves its owner only when it found one)
 				if = {
 					limit = { exists = scope:nd_loose_line_owner }
-					change_variable = { name = iw_secured add = 1 }
+					if = {
+						limit = { has_variable = iw_secured }
+						change_variable = { name = iw_secured add = 1 }
+					}
+					else = {
+						set_variable = { name = iw_secured value = 1 }
+					}
 				}
 				nd_loose_tell_recovery = { WHO = ROOT HOW = 2 }
 			}
@@ -3042,14 +3056,17 @@ covert_op_election_confidence_effect = {
 	# 11; un_mission_effects.txt): the mission is still active here, since it
 	# closes only at the next monthly update. Not by a Moribund UN's mission,
 	# which has no strength and does nothing else either.
+	set_local_variable = { name = iw_conf_lost value = 0 }
 	if = {
 		limit = { var:iw_election_worst_phase >= 3 }
 		if = {
 			limit = { un_mission_hosts_with_strength = { TYPE = electoral } }
 			add_electoral_confidence = -0.05
+			set_local_variable = { name = iw_conf_lost value = 0.05 }
 		}
 		else = {
 			add_electoral_confidence = -0.1
+			set_local_variable = { name = iw_conf_lost value = 0.1 }
 		}
 		post_notification = iw_election_interference_confidence
 	}
@@ -3058,9 +3075,11 @@ covert_op_election_confidence_effect = {
 		if = {
 			limit = { un_mission_hosts_with_strength = { TYPE = electoral } }
 			add_electoral_confidence = -0.025
+			set_local_variable = { name = iw_conf_lost value = 0.025 }
 		}
 		else = {
 			add_electoral_confidence = -0.05
+			set_local_variable = { name = iw_conf_lost value = 0.05 }
 		}
 		post_notification = iw_election_interference_confidence
 	}
@@ -3070,16 +3089,7 @@ covert_op_election_confidence_effect = {
 	# the confidence ROOT lost at it is noted on each. Only the worst phase's penalty applies, so two attackers at one
 	# election both show the same loss; the row says "the target lost", not "we took".
 	if = {
-		limit = { var:iw_election_worst_phase >= 2 }
-		set_local_variable = { name = iw_conf_lost value = 0.05 }
-		if = {
-			limit = { var:iw_election_worst_phase >= 3 }
-			set_local_variable = { name = iw_conf_lost value = 0.1 }
-		}
-		if = {
-			limit = { un_mission_hosts_with_strength = { TYPE = electoral } }
-			change_local_variable = { name = iw_conf_lost multiply = 0.5 }
-		}
+		limit = { local_var:iw_conf_lost > 0 }
 		every_scope_diplomatic_pact = {
 			limit = { is_diplomatic_action_type = covert_election_interference_action second_country = { this = ROOT } }
 			every_participant = {
@@ -3094,8 +3104,15 @@ covert_op_election_confidence_effect = {
 						var:iw_target ?= ROOT
 						covert_op_is_established = yes
 					}
-					change_variable = { name = iw_elections add = 1 }
-					change_variable = { name = iw_conf_taken add = local_var:iw_conf_lost }
+					if = {
+						limit = { has_variable = iw_elections }
+						change_variable = { name = iw_elections add = 1 }
+						change_variable = { name = iw_conf_taken add = local_var:iw_conf_lost }
+					}
+					else = {
+						set_variable = { name = iw_elections value = 1 }
+						set_variable = { name = iw_conf_taken value = local_var:iw_conf_lost }
+					}
 				}
 			}
 		}
