@@ -3389,11 +3389,27 @@ types te_pa_tab_types
 		}
 		te_pa_subheader = {
 			blockoverride "subheader_text" {
+				text = "te_pa_how_sub_doctrine"
+			}
+		}
+		te_pa_note = {
+			text = "te_pa_how_doctrine"
+		}
+		te_pa_subheader = {
+			blockoverride "subheader_text" {
 				text = "te_pa_how_sub_moves"
 			}
 		}
 		te_pa_note = {
 			text = "te_pa_how_moves"
+		}
+		te_pa_subheader = {
+			blockoverride "subheader_text" {
+				text = "te_pa_how_sub_favor"
+			}
+		}
+		te_pa_note = {
+			text = "te_pa_how_favor"
 		}
 		te_pa_subheader = {
 			blockoverride "subheader_text" {
