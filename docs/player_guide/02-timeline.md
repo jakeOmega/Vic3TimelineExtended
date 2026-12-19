@@ -389,6 +389,15 @@ pool of licenses. A coastal state belongs to the basin its sea lane opens onto.
 | Southern | 750 | Patagonia, the Cape of Good Hope, southern Australia and the Tasman Sea |
 | Arctic | 500 | the Barents Sea, Greenland and Hudson Bay |
 
+Each basin's ground also has a grade: its mines work a few percent faster or
+slower than the Pacific's. The Arctic leans richest (+8%), the Indian Ocean +3%,
+the Atlantic -3% and the Southern Ocean -5%, and at the start of each game every
+basin's grade moves by up to five points either way, so no two games match. You
+learn a basin's grade once you have Abyssal Plain Mining and coast there, or
+once you hold a license there; until then the basin's hover and the state's
+Ocean Basin tile say "unsurveyed". The grade shows on the mine as Rich or Poor
+Seabed Ground.
+
 Every January the pools are shared out by claim weight among every coastal
 country. A country without Abyssal Plain Mining counts at three quarters of
 its weight, and its share waits for it: no one can build on it. Researching the

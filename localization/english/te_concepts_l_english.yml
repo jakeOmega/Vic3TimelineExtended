@@ -3634,6 +3634,8 @@
  te_seabed_administer_claims_action_notification_break_desc:0 "[INITIATOR_COUNTRY.GetName] no longer administers our [concept_seabed_claim]s. We keep our own share again from the next sharing. Licenses it built on our claims still count against our share."
  te_seabed_administer_claims_action_notification_desc:0 "[INITIATOR_COUNTRY.GetName] has taken over our unused [concept_seabed_claim]s. They pass to it after every sharing for as long as it keeps the arrangement. Our licenses stay ours."
  te_seabed_administer_claims_desc:0 "An [concept_overlord] takes over its [concept_subject]'s unused [concept_seabed_claim]s. The claims pass to the overlord at once and again after every sharing, with no limit. The subject keeps its own [concept_seabed_licence]s.\n\nLicenses the overlord builds on the passed claims count against the subject's share at each sharing, even after the action ends. In a basin where the overlord has no coast, its levels on them are long-haul. While the action stands, the subject's liberty desire rises."
+ te_seabed_basin_grade_poor_desc:0 "The nodules on this basin's abyssal plain lie thinner or on harder ground than the Pacific's, so each level lifts less."
+ te_seabed_basin_grade_rich_desc:0 "The nodules on this basin's abyssal plain lie thicker than the Pacific's, so each level lifts more."
  te_seabed_claims_upheld_desc:0 "We protested a foreign survey of our seabed claims, and the protest was heard."
  te_seabed_disturbance:0 "Seabed Mining Disturbance"
  te_seabed_disturbance_desc:0 "$building_ocean_mine$ levels across this state's ocean basin stir up sediment plumes that settle on the fishing grounds. The more of the basin's licenses are in use, the larger the cut, whoever holds them."

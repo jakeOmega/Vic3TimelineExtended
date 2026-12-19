@@ -438,6 +438,9 @@ te_seabed_ai_lease_request_value_pacific = {
 			multiply = 40
 			max = 20
 		}
+		# The basin's grade, once surveyed (§ "Basin grades"): a point a percent.
+		add = te_seabed_grade_known_pacific
+		min = 0
 	}
 }
 
@@ -476,6 +479,9 @@ te_seabed_ai_lease_request_value_atlantic = {
 			multiply = 40
 			max = 20
 		}
+		# The basin's grade, once surveyed (§ "Basin grades"): a point a percent.
+		add = te_seabed_grade_known_atlantic
+		min = 0
 	}
 }
 
@@ -514,6 +520,9 @@ te_seabed_ai_lease_request_value_indian = {
 			multiply = 40
 			max = 20
 		}
+		# The basin's grade, once surveyed (§ "Basin grades"): a point a percent.
+		add = te_seabed_grade_known_indian
+		min = 0
 	}
 }
 
@@ -552,6 +561,9 @@ te_seabed_ai_lease_request_value_arctic = {
 			multiply = 40
 			max = 20
 		}
+		# The basin's grade, once surveyed (§ "Basin grades"): a point a percent.
+		add = te_seabed_grade_known_arctic
+		min = 0
 	}
 }
 
@@ -590,6 +602,9 @@ te_seabed_ai_lease_request_value_southern = {
 			multiply = 40
 			max = 20
 		}
+		# The basin's grade, once surveyed (§ "Basin grades"): a point a percent.
+		add = te_seabed_grade_known_southern
+		min = 0
 	}
 }
 

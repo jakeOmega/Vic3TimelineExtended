@@ -230,6 +230,7 @@ class Country:
     eligible: bool = False           # te_seabed_reserved_half_eligible (hook)
     barred: bool = False             # te_seabed_southern_barred (hook)
     station: bool = False            # has_variable = te_antarctic_station
+    surveyed: set = field(default_factory=set)   # te_seabed_surveyed_<basin>: basins whose grade it knows
     unbuilt: dict = field(default_factory=lambda: dict.fromkeys(BASINS, 0))
     held: dict = field(default_factory=lambda: dict.fromkeys(BASINS, 0))
     ent: dict = field(default_factory=lambda: dict.fromkeys(BASINS, 0))
@@ -1385,3 +1386,35 @@ def step_leases(world: World, rng: random.Random, *, start=0.05, end=0.03) -> No
                   if c.lease_src[b] is not None and (c.cid, b) not in world.leases_ended]
         if leases:
             end_lease(world, *rng.choice(leases))
+
+
+# ---------------------------------------------------------------------------
+# THE BASINS' GRADES (item 2 of the 2026-12-18 proposals; global_commons.md
+# § "Basin grades"). Each basin's ground is richer or poorer than the
+# Pacific's by a designed lean plus a roll at game start, in whole percent of
+# the Deep-Sea Mine's throughput (global_var:te_seabed_trait_<basin>). The
+# grade moves no licence, so the sharing above never reads it; it reaches the
+# mine as a building modifier and the AI's lease table once surveyed.
+# ---------------------------------------------------------------------------
+
+TRAIT_LEAN = {"pacific": 0, "atlantic": -3, "indian": 3, "arctic": 8, "southern": -5}  # te_seabed_trait_lean_<basin>
+TRAIT_ROLL = 5                       # te_seabed_roll_trait: a whole number from -5 to +5
+
+
+def roll_traits(rng) -> dict:
+    """te_seabed_roll_trait, once a game: lean plus a uniform roll."""
+    return {b: TRAIT_LEAN[b] + rng.randint(-TRAIT_ROLL, TRAIT_ROLL) for b in BASINS}
+
+
+def reveal_traits(c: Country, home: set, lic_now: dict) -> None:
+    """te_seabed_reveal_trait, monthly: a basin is surveyed once the country can
+    claim there from its own coast (the technology and a home coast there) or
+    holds a licence there. Never forgotten."""
+    for b in BASINS:
+        if (c.tech and b in home) or lic_now.get(b, 0) > 0:
+            c.surveyed.add(b)
+
+
+def grade_known(c: Country, traits: dict, b: str) -> int:
+    """te_seabed_grade_known_<basin>: the grade once surveyed, else 0."""
+    return traits[b] if b in c.surveyed else 0
