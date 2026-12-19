@@ -8318,3 +8318,25 @@ te_pa_doc_name = {
 		localization_key = te_pa_doc_none
 	}
 }
+
+# The Map Room's 106, Locals by Stage (brief item 6): the furthest stage of the organizations with a local in the
+# state (te_jmap_lc_stage), its word as the tab prints it.
+te_jmap_lcs_word = {
+	type = state
+	random_valid = no
+	text = {
+		trigger = { te_jmap_lc_stage >= 4 }
+		localization_key = te_pa_org_stage_4
+	}
+	text = {
+		trigger = { te_jmap_lc_stage >= 3 }
+		localization_key = te_pa_org_stage_3
+	}
+	text = {
+		trigger = { te_jmap_lc_stage >= 2 }
+		localization_key = te_pa_org_stage_2
+	}
+	text = {
+		localization_key = te_pa_org_stage_1
+	}
+}

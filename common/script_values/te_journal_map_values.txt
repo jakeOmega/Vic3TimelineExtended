@@ -1034,6 +1034,75 @@ te_jmap_lc_strength = {
 	value = te_jmap_lc_union_str
 	min = te_jmap_lc_reform_str
 }
+# Locals by Stage (brief item 6): the furthest stage (1 Moderate to 4 Armed) of the organizations whose locals stand
+# here, as each local's last quarter saved it (te_pa_st_lc_<MV>_stg); 0 with none. The same types as above.
+te_jmap_lc_stage = {
+	value = 0
+	if = {
+		limit = { te_jmap_lc_here = { MV = movement_anti_slavery } }
+		if = { limit = { has_variable = te_pa_st_lc_movement_anti_slavery_stg } min = var:te_pa_st_lc_movement_anti_slavery_stg }
+	}
+	if = {
+		limit = { te_jmap_lc_here = { MV = movement_anti_war } }
+		if = { limit = { has_variable = te_pa_st_lc_movement_anti_war_stg } min = var:te_pa_st_lc_movement_anti_war_stg }
+	}
+	if = {
+		limit = { te_jmap_lc_here = { MV = movement_civil_rights } }
+		if = { limit = { has_variable = te_pa_st_lc_movement_civil_rights_stg } min = var:te_pa_st_lc_movement_civil_rights_stg }
+	}
+	if = {
+		limit = { te_jmap_lc_here = { MV = movement_corporatist } }
+		if = { limit = { has_variable = te_pa_st_lc_movement_corporatist_stg } min = var:te_pa_st_lc_movement_corporatist_stg }
+	}
+	if = {
+		limit = { te_jmap_lc_here = { MV = movement_environmental } }
+		if = { limit = { has_variable = te_pa_st_lc_movement_environmental_stg } min = var:te_pa_st_lc_movement_environmental_stg }
+	}
+	if = {
+		limit = { te_jmap_lc_here = { MV = movement_feminist } }
+		if = { limit = { has_variable = te_pa_st_lc_movement_feminist_stg } min = var:te_pa_st_lc_movement_feminist_stg }
+	}
+	if = {
+		limit = { te_jmap_lc_here = { MV = movement_labor } }
+		if = { limit = { has_variable = te_pa_st_lc_movement_labor_stg } min = var:te_pa_st_lc_movement_labor_stg }
+	}
+	if = {
+		limit = { te_jmap_lc_here = { MV = movement_land_reform } }
+		if = { limit = { has_variable = te_pa_st_lc_movement_land_reform_stg } min = var:te_pa_st_lc_movement_land_reform_stg }
+	}
+	if = {
+		limit = { te_jmap_lc_here = { MV = movement_liberal } }
+		if = { limit = { has_variable = te_pa_st_lc_movement_liberal_stg } min = var:te_pa_st_lc_movement_liberal_stg }
+	}
+	if = {
+		limit = { te_jmap_lc_here = { MV = movement_modernizer } }
+		if = { limit = { has_variable = te_pa_st_lc_movement_modernizer_stg } min = var:te_pa_st_lc_movement_modernizer_stg }
+	}
+	if = {
+		limit = { te_jmap_lc_here = { MV = movement_positivist } }
+		if = { limit = { has_variable = te_pa_st_lc_movement_positivist_stg } min = var:te_pa_st_lc_movement_positivist_stg }
+	}
+	if = {
+		limit = { te_jmap_lc_here = { MV = movement_radical } }
+		if = { limit = { has_variable = te_pa_st_lc_movement_radical_stg } min = var:te_pa_st_lc_movement_radical_stg }
+	}
+	if = {
+		limit = { te_jmap_lc_here = { MV = movement_royalist_constitutional } }
+		if = { limit = { has_variable = te_pa_st_lc_movement_royalist_constitutional_stg } min = var:te_pa_st_lc_movement_royalist_constitutional_stg }
+	}
+	if = {
+		limit = { te_jmap_lc_here = { MV = movement_technocratic } }
+		if = { limit = { has_variable = te_pa_st_lc_movement_technocratic_stg } min = var:te_pa_st_lc_movement_technocratic_stg }
+	}
+	if = {
+		limit = { te_jmap_lc_here = { MV = movement_transhumanist } }
+		if = { limit = { has_variable = te_pa_st_lc_movement_transhumanist_stg } min = var:te_pa_st_lc_movement_transhumanist_stg }
+	}
+	if = {
+		limit = { te_jmap_lc_here = { MV = movement_utilitarian } }
+		if = { limit = { has_variable = te_pa_st_lc_movement_utilitarian_stg } min = var:te_pa_st_lc_movement_utilitarian_stg }
+	}
+}
 
 # Bloc Status: what the state's bloc membership puts on it, each a mark te_rb_state_pulse sets monthly: 1 Non-Compliance
 # (te_rb_mr), 2 a Revenue Clawback (te_rb_rcl), 3 a fiscal compact (te_rb_fc), 4 Fiscal Autonomy (te_rb_fis), 5 a

@@ -332,8 +332,9 @@ class MapRoomTest(unittest.TestCase):
         # Nuclear Reach (2026-11-26); 91 Grid Flows (2026-11-27); 92 Concessions (Private Actors, 2026-11-28); 93 One
         # Firm (Private Actors, 2026-12-07); 94 Regional Blocs (Private Actors, 2026-12-10); 95-99 the climate maps and
         # 100-103 Regional Diversity, Cultural Distance, Organizations' Locals and Bloc Status (2026-12-11)
-        # and 104 Illicit Activity (criminal networks, 2026-12-11)
-        self.assertEqual(sorted(picks.values()), list(range(1, 105)), "one pick per selector")
+        # and 104 Illicit Activity (criminal networks, 2026-12-11); 105-106 Leading Firms and Locals by Stage (Private
+        # Actors' map wave 2, 2026-12-19)
+        self.assertEqual(sorted(picks.values()), list(range(1, 107)), "one pick per selector")
         # the "no data" branch names the figure maps in an OR; a pick needs a branch of its own
         color = re.sub(r"\bOR\s*=\s*\{[^{}]*\}", "", block(self.room, "map_color"))
         tooltip = re.sub(r"\bOR\s*=\s*\{[^{}]*\}", "", block(self.room, "map_tooltip"))
@@ -1471,9 +1472,9 @@ class CategoriesTest(unittest.TestCase):
             "classes": tuple(f"class_{c['pop']}_{kind}" for c in class_table().CLASSES for kind in ("count", "share")),
             "economy": ("gdp", "gdp_per_capita", "unemployment", "vacant_jobs", "gini", "dynastic_wealth", "ownership",
                         "company_hqs", "investment", "trade_capacity", "infrastructure", "market_access",
-                        "concessions", "firm_holdings", "power_grids", "grid_flows"),
+                        "concessions", "firm_holdings", "firm_leads", "power_grids", "grid_flows"),
             "politics": ("turmoil", "radicals_loyalists", "discrimination", "cultural_distance", "org_locals",
-                         "illicit_activity", "political_models", "united_nations", "colonies", "regional_blocs", "bloc_status",
+                         "local_stages", "illicit_activity", "political_models", "united_nations", "colonies", "regional_blocs", "bloc_status",
                          "regional_diversity"),
             "military": ("armed_forces", "fighting_age_men", "war_dead", "devastation", "nuclear", "nuclear_reach",
                          "networks"),
