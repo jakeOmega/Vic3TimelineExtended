@@ -15,6 +15,17 @@ country_judicial_independence_ceiling_add = {
 	game_data = { ai_value = 0 }
 }
 
+# How far the score moves toward its ceiling each year (item 5 of the 2026-12-18
+# proposals): +4 on every court law, more with a free press, elected
+# government and a literate public, less under Secret Police or at war.
+# Below 0 the score erodes even under its ceiling. Read by te_jud_yearly_step.
+country_judicial_independence_growth_add = {
+	color = good
+	decimals = 1
+	script_only = yes
+	game_data = { ai_value = 0 }
+}
+
 # A regime whose executive answers to nobody earns its courts less trust:
 # Autocracy and its variants, Single-Party State, Algorithmic Governance.
 country_judicial_independence_ceiling_mult = {
