@@ -325,5 +325,12 @@ on_yearly_events = {
 
 		# Space elevator synergy
 		7 = space_race_events.55
+
+		# === Mission profile events (owner's proposals, Space race 3) ===
+		# The first spacewalk (Orbital Flight)
+		8 = space_race_events.175
+
+		# Asteroid sample return (Deep-Space Probe, asteroid target)
+		10 = space_race_events.176
 	}
 }
