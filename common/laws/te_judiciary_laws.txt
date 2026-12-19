@@ -18,6 +18,7 @@ law_executive_tribunals = {
 
 	modifier = {
 		country_judicial_independence_ceiling_add = 10
+		country_judicial_independence_growth_add = 4
 		country_legislative_override_capacity_add = 1
 		country_authority_add = 50
 		# Nobody frees a dissident on a writ.
@@ -56,6 +57,7 @@ law_religious_courts = {
 
 	modifier = {
 		country_judicial_independence_ceiling_add = 40
+		country_judicial_independence_growth_add = 4
 		interest_group_ig_devout_pol_str_mult = 0.15
 		# Clergy staff the courts, paid from fees and endowments.
 		state_bureaucracy_population_base_cost_factor_mult = -0.05
@@ -90,6 +92,7 @@ law_statutory_courts = {
 
 	modifier = {
 		country_judicial_independence_ceiling_add = 70
+		country_judicial_independence_growth_add = 4
 		country_suppression_cost_mult = 0.1
 		state_bureaucracy_population_base_cost_factor_mult = 0.05
 		# Whoever makes the law has the last word (spec § 2.3): an elected
@@ -127,6 +130,7 @@ law_constitutional_review = {
 
 	modifier = {
 		country_judicial_independence_ceiling_add = 100
+		country_judicial_independence_growth_add = 4
 		country_legislative_override_capacity_add = -2
 		country_suppression_cost_mult = 0.25
 		state_bureaucracy_population_base_cost_factor_mult = 0.05
@@ -163,6 +167,7 @@ law_judicial_supremacy = {
 
 	modifier = {
 		country_judicial_independence_ceiling_add = 100
+		country_judicial_independence_growth_add = 4
 		country_legislative_override_capacity_add = -3
 		country_suppression_cost_mult = 0.4
 		state_bureaucracy_population_base_cost_factor_mult = 0.05
@@ -209,6 +214,7 @@ law_algorithmic_jurisprudence = {
 
 	modifier = {
 		country_judicial_independence_ceiling_add = 60
+		country_judicial_independence_growth_add = 4
 		state_bureaucracy_population_base_cost_factor_mult = -0.1
 		# The capture (spec § 2.6): te_jud_refresh applies it while
 		# Algorithmic Governance is in force.
