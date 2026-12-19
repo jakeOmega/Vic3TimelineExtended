@@ -182,7 +182,10 @@ Intelligence Sharing Pact, Minority Protection and Cultural Exchange Program
 each have a good and a bad one, such as a foiled plot or a nationalist backlash.
 Joint Military Exercises, Education Aid, Security Aid, Nuclear Disarmament and
 Nuclear Program Freeze have one each, and Population Transfer has one that can
-fire while its disruption lasts.
+fire while its disruption lasts. The country that conceded a Free Port, a
+Demilitarized Zone, a Debt Receivership, Corporate Concessions or a dig
+(Archaeological Concession or Excavation Permit) gets one each too, a choice
+between the partner's goodwill and its own interest groups.
 
 ### Dynamic treaty names
 

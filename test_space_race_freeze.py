@@ -78,7 +78,7 @@ class EntryTests(unittest.TestCase):
                 self.assertIn(f" je_space_race_{m}_frozen_status:0 ", LOC)
 
     def test_suborbital_stays_shown_while_frozen(self):
-        frozen_or = "OR = { is_great_or_major_power = yes has_variable = sr_progress_suborbital }"
+        frozen_or = "OR = { sr_may_race = yes has_variable = sr_progress_suborbital }"
         self.assertIn(frozen_or, _norm(field(_entry("suborbital"), "is_shown_when_inactive")))
         self.assertIn(frozen_or, _norm(_defn(TRIGGERS, "sr_reentry_due_suborbital")))
 

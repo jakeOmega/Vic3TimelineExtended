@@ -65,9 +65,9 @@ The drive and target choices, the flight's three events and the loss roll (`docs
 
 ## Frozen below major power (2026-12-18)
 
-A running milestone whose country falls below major power is frozen, not wiped (`sr_freeze_or_cleanup_milestone_base`, `docs/systems/mod_systems/space_race.md` → *Frozen below major power*). On the list because a fall in rank and a return is rarely met in hours of play.
+A running milestone whose country can no longer race (since 2026-12-18, one no longer recognized) is frozen, not wiped (`sr_freeze_or_cleanup_milestone_base`, `docs/systems/mod_systems/space_race.md` → *Frozen below major power*). On the list because losing the status and regaining it is rarely met in hours of play.
 
-1. **Frozen and resumed.** With a milestone running at some progress, drop below major power (a save where it happens, or annex states away by console until the rank falls), wait two months: the entry is inactive and reads "Frozen at N%", with N the progress it had, and the innovation cost is gone. Regain the rank: within a month the entry runs again from N%, at its old funding and approach, and its bar fills from there to the goal (not past it, and not reading negative).
+1. **Frozen and resumed.** With a milestone running at some progress, make the country stop being recognized (a save where it happens; since the race opened below major power, rank alone no longer freezes), wait two months: the entry is inactive and reads "Frozen at N%", with N the progress it had, and the innovation cost is gone. Be recognized again: within a month the entry runs again from N%, at its old funding and approach, and its bar fills from there to the goal (not past it, and not reading negative).
 
 ## Every racer moves, and the solvency self-check (2026-12-18)
 
@@ -79,3 +79,11 @@ The AI's top-three rule is gone: every AI running a milestone moves it, held onl
 |---|---|---|---|
 | `sr_ai_space_solvency` | Yearly, every AI with a Space Program milestone funded: BROKEN once a game per country when it is in default or its debt is past 75% of its credit limit (`scaled_debt`), with its funding levels, mission, fixed income and bill share; OK once a game after 50 funded AI program-years with no BROKEN. A deficit alone doesn't count. | `TE_SELF_CHECK OK|BROKEN sr_ai_space_solvency` in `debug.log` | Give the mission budget a solvency test before it funds a mission: in `sr_ai_mission_budget_review`, hold the ceiling at Earth Orbit and fund nothing up (`sr_ai_space_fund_up_blocked`) while `scaled_debt` is past the line, as it already does in default. |
 
+
+## The race below major power (2026-12-18)
+
+Any recognized country may race, slower and costlier below major power (`docs/systems/mod_systems/space_race.md` → *The race below major power*). What minor AIs do with that shows only over decades.
+
+### Checklist
+
+- [ ] By 1980 in an AI-heavy game, count the AI minor and insignificant powers with a Space Program (the Space Race tab's Rivals rows). None means the AI never founds one below major power, and the opening only serves the player; dozens with a funded milestone and the `sr_ai_space_solvency` line BROKEN for several of them means the penalty is too light for the AI's budget.
