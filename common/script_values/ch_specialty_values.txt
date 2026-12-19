@@ -645,7 +645,7 @@ ch_sp_sport_field = {
 ch_sp_cinema_field = {
 	value = 0
 	every_scope_building = {
-		limit = { is_building_type = building_arts_academy }
+		limit = { is_building_type = building_art_academy }
 		add = level
 	}
 }
@@ -667,7 +667,8 @@ ch_sp_digital_field = {
 	}
 }
 
-# Space: its Space Race firsts
+# Space: its Space Race firsts, and a finished solar colonization (which has
+# no first to race for: it never sets sr_was_first_solar_colonization)
 ch_sp_space_field = {
 	value = 0
 	if = {
@@ -695,7 +696,7 @@ ch_sp_space_field = {
 		add = 1
 	}
 	if = {
-		limit = { has_variable = sr_was_first_solar_colonization }
+		limit = { has_variable = sr_completed_solar_colonization }
 		add = 1
 	}
 	if = {

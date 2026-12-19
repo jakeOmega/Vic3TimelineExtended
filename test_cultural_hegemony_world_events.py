@@ -113,7 +113,8 @@ class BidTests(unittest.TestCase):
     def test_the_draw_is_weighted_by_the_stored_weight(self):
         tick = block(read(EFFECTS), "ch_we_tick")
         self.assertRegex(tick, r"(?s)random_country = \{\s*limit = \{ has_variable = ch_we_\$E\$_bid \}\s*weight = \{\s*base = 1\s*"
-                               r"modifier = \{\s*add = var:ch_we_\$E\$_w\s*\}\s*\}\s*save_scope_as = ch_we_winner")
+                               r"modifier = \{\s*trigger = \{ has_variable = ch_we_\$E\$_w \}\s*add = var:ch_we_\$E\$_w\s*\}\s*\}\s*save_scope_as = ch_we_winner")
+        # a weight modifier needs its trigger, or the engine drops it at load (#2810)
 
     def test_quality_counts_the_suited_specialties_and_recent_hosting(self):
         values = read(VALUES)
