@@ -235,42 +235,56 @@ ch_sp_census_one = {
 	remove_global_variable = ch_sp_$K$_best
 
 	# The three largest cuts, and how many beyond them, for the picker's Rivals
-	# column and World Specialties (ch_sp_row_write).
+	# column and World Specialties (ch_sp_row_write). Place N is picked only when
+	# N countries cut in: past the end, position clamps to the last country and
+	# would show it twice (scripting_best_practices.md, "Clamps Out-of-Range").
 	remove_global_variable = ch_sp_$K$_r1
 	remove_global_variable = ch_sp_$K$_r2
 	remove_global_variable = ch_sp_$K$_r3
-	ordered_country = {
-		limit = {
-			has_variable = ch_sp_$K$_on
-			has_variable = ch_sp_$K$_cut
+	remove_global_variable = ch_sp_$K$_r1c
+	remove_global_variable = ch_sp_$K$_r2c
+	remove_global_variable = ch_sp_$K$_r3c
+	if = {
+		limit = { global_var:ch_sp_$K$_n >= 1 }
+		ordered_country = {
+			limit = {
+				has_variable = ch_sp_$K$_on
+				has_variable = ch_sp_$K$_cut
+			}
+			order_by = var:ch_sp_$K$_cut
+			position = 0
+			check_range_bounds = no
+			set_global_variable = { name = ch_sp_$K$_r1 value = this }
+			set_global_variable = { name = ch_sp_$K$_r1c value = var:ch_sp_$K$_cut }
 		}
-		order_by = var:ch_sp_$K$_cut
-		position = 0
-		check_range_bounds = no
-		set_global_variable = { name = ch_sp_$K$_r1 value = this }
-		set_global_variable = { name = ch_sp_$K$_r1c value = var:ch_sp_$K$_cut }
 	}
-	ordered_country = {
-		limit = {
-			has_variable = ch_sp_$K$_on
-			has_variable = ch_sp_$K$_cut
+	if = {
+		limit = { global_var:ch_sp_$K$_n >= 2 }
+		ordered_country = {
+			limit = {
+				has_variable = ch_sp_$K$_on
+				has_variable = ch_sp_$K$_cut
+			}
+			order_by = var:ch_sp_$K$_cut
+			position = 1
+			check_range_bounds = no
+			set_global_variable = { name = ch_sp_$K$_r2 value = this }
+			set_global_variable = { name = ch_sp_$K$_r2c value = var:ch_sp_$K$_cut }
 		}
-		order_by = var:ch_sp_$K$_cut
-		position = 1
-		check_range_bounds = no
-		set_global_variable = { name = ch_sp_$K$_r2 value = this }
-		set_global_variable = { name = ch_sp_$K$_r2c value = var:ch_sp_$K$_cut }
 	}
-	ordered_country = {
-		limit = {
-			has_variable = ch_sp_$K$_on
-			has_variable = ch_sp_$K$_cut
+	if = {
+		limit = { global_var:ch_sp_$K$_n >= 3 }
+		ordered_country = {
+			limit = {
+				has_variable = ch_sp_$K$_on
+				has_variable = ch_sp_$K$_cut
+			}
+			order_by = var:ch_sp_$K$_cut
+			position = 2
+			check_range_bounds = no
+			set_global_variable = { name = ch_sp_$K$_r3 value = this }
+			set_global_variable = { name = ch_sp_$K$_r3c value = var:ch_sp_$K$_cut }
 		}
-		order_by = var:ch_sp_$K$_cut
-		position = 2
-		check_range_bounds = no
-		set_global_variable = { name = ch_sp_$K$_r3 value = this }
-		set_global_variable = { name = ch_sp_$K$_r3c value = var:ch_sp_$K$_cut }
 	}
 	set_global_variable = {
 		name = ch_sp_$K$_more

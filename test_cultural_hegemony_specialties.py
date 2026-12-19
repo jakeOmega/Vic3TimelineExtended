@@ -271,5 +271,20 @@ class SpecialtyIconsTest(unittest.TestCase):
         self.assertIn('"foremost": {"subject": ', ch)
 
 
+class RivalsTests(unittest.TestCase):
+    def test_each_rival_place_waits_for_that_many_countries(self):
+        """`position = N` with `check_range_bounds = no` clamps to the last country past the end, so a specialty two
+        countries chose showed the second one again in third place (Jake's log, 2009-08-22)."""
+        census = block(read(EFFECTS), "ch_sp_census_one")
+        for pos in range(3):
+            with self.subTest(place=pos + 1):
+                self.assertRegex(
+                    census,
+                    rf"limit = \{{ global_var:ch_sp_\$K\$_n >= {pos + 1} \}}\n\t\tordered_country = \{{"
+                    rf"[^}}]*\}}[^}}]*position = {pos}\n")
+            self.assertIn(f"remove_global_variable = ch_sp_$K$_r{pos + 1}c", census)
+
+
 if __name__ == "__main__":
     unittest.main()
+

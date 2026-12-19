@@ -1549,6 +1549,7 @@ floor = yes
   - Unverified for `random` blocks: as of 2026-09-26 no mod or vanilla file puts an inline `add = { … }` in a weight or `random` modifier. The literal form is the one known to load (`te_mon_union_contagion_damp` shipped as a name, logged `Malformed token` every launch, and was inlined as `add = -6`).
 - **Valid (variable):** `modifier = { trigger = { always = yes } add = var:my_var }` (direct variable ref)
 - If the limit block already guarantees a variable exists, use `add = var:X` directly instead of referencing a named SV that wraps `var:X`.
+- **Not in a `random_country` weight, by the log:** `weight = { base = 1 modifier = { trigger = { has_variable = ch_we_$E$_w } add = var:ch_we_$E$_w } }` (Cultural Hegemony's world event host draw) was still rejected at load after its `trigger` went in (#2810, the 2026-12-19 log). Where each element's weight is its own variable, draw in turn instead: walk the candidates, each rolling `random = { chance = <named script value> }` on its weight's share of the weight not yet passed over (w1/W, then w2/(W − w1), …). Every element then wins with w/W, in any walk order (`ch_we_tick`, `ch_we_draw_chance`).
 
 ## `owner = {}` Pattern for JE-Scope Script Values
 

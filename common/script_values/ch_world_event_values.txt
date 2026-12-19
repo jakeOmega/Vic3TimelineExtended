@@ -366,3 +366,13 @@ ch_we_cup_chance_3 = {
 	}
 	multiply = 100
 }
+
+# The host draw's chance for the bidder in hand (ch_we_tick): its weight's share,
+# in percent, of the weight not yet passed over, written to ch_we_draw_pct just
+# before the roll. A named script value is the proven form for
+# `random = { chance = ... }`; `chance = var:` is not. Scope: country
+ch_we_draw_chance = {
+	value = var:ch_we_draw_pct
+	min = 0
+	max = 100
+}
