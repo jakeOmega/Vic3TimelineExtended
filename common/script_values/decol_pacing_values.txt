@@ -1,0 +1,28 @@
+﻿# ============================================================================
+# THE PACE OF DECOLONIZATION — the numbers (proposal "Decolonization 1", 2026-12-19)
+#
+# The play-test saves (evidence PR 2744, A4) met the design's total, a large
+# empire dissolving over decades, but not its shape: most of each empire's loss
+# fell on one day, through the AI's Planned Full Decolonization, while each
+# collapse freed 0 to 2 territories and an entry with no colonies still fell and
+# collapsed. The model of the bar and lockout cycle these numbers were set
+# against is scripts/analysis/decol_pacing_sim.py (target: about 40 to 50 years
+# for fifteen territories, no single day freeing more than a few).
+# docs/systems/mod_systems/decolonization.md § The Pace of Decolonization.
+# Every figure is a first proposal for the play-test.
+# ============================================================================
+
+# Planned Full Decolonization (decolonization_events.401.a) releases one
+# territory, the least loyal first (decol_iw_rise_order), then one more every
+# this many days: fifteen territories over about three and a half years.
+decol_planned_stage_days = 90
+
+# A collapse (.201 / .204) frees up to this many territories, those under the
+# most pressure first, 60 days apart (the wave, .77). Its declarations offer no
+# Fight: the empire that has just collapsed cannot hold them.
+decol_wave_size = 3
+
+# During the ten years after a collapse (colonial_empire_collapsed_recently),
+# with no entry running, a territory whose people are severely unaccepted
+# (decol_iw_can_declare) may still declare, at most once in this many days.
+decol_lockout_declaration_days = 1460

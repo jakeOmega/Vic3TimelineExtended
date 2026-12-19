@@ -2439,6 +2439,36 @@ decolonization_events_on_action = {
 				remove_variable = decol_iw_condemner_share
 			}
 		}
+		# Planned Full Decolonization's next stage (decol_planned_step), once the
+		# last one's wait has run out, whatever the entry's state.
+		if = {
+			limit = {
+				has_variable = decol_planned_running
+				NOT = { has_variable = decol_planned_wait }
+			}
+			decol_planned_step = yes
+		}
+		# The lockout after a collapse (proposal "Decolonization 1b",
+		# 2026-12-19): no entry runs, so the pool's declaration below (which
+		# needs the entry) cannot fire, and an empire kept its worst territories
+		# for ten years untouched. A territory whose people are severely
+		# unaccepted declares now and then, at most once in
+		# decol_lockout_declaration_days (set after .70, whose immediate sets
+		# the ordinary two years). Deterministic, so the pace is the one
+		# decol_pacing_sim.py models.
+		if = {
+			limit = {
+				has_game_rule = decolonization_enabled
+				has_variable = colonial_empire_collapsed_recently
+				NOT = { has_journal_entry = je_colonial_empire }
+				NOT = { has_variable = decol_iw_next_declaration }
+				colonial_empire_no_offer_pending = yes
+				NOT = { has_variable = decol_overlord_asked }
+				any_scope_state = { decol_iw_can_declare = yes }
+			}
+			trigger_event = { id = decolonization_events.70 }
+			set_variable = { name = decol_iw_next_declaration days = decol_lockout_declaration_days }
+		}
 		# A great power arming a colony's rebels pays them each month.
 		if = {
 			limit = { has_variable = decol_iw_arming }
