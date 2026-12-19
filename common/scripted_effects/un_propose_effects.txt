@@ -3,7 +3,7 @@
 # ============================================================================
 # What each of the seven member-initiated topics actually does when tabled:
 # the costs and cooldowns it takes, the target it names, and the
-# un_resolution_open call that opens the vote. The seventeen conventions follow at
+# un_resolution_open call that opens the vote. The eighteen conventions follow at
 # the bottom of the file, with their own header.
 #
 # Extracted word for word out of each scripted button's `effect` in
@@ -461,7 +461,7 @@ un_propose_lift_sanctions_effect = {
 }
 
 # ============================================================================
-# THE SEVENTEEN CONVENTIONS
+# THE EIGHTEEN CONVENTIONS
 # ============================================================================
 # Human rights, ICC, NPT, climate, pandemic, refugee, heritage,
 # decolonization, space, the law of the sea, the physical protection of
@@ -887,8 +887,18 @@ un_propose_colony_protection_table = {
 	}
 }
 
+# The Deep Seabed Conservation Convention (deep sea mining, item 3): the
+# intelligentsia for it, the industrialists against a halt on new licences.
+un_propose_seabed_conservation_table = {
+	ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+	ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+	hidden_effect = {
+		un_resolution_open = { TOPIC = seabed_conservation }
+	}
+}
+
 # Once a month, for a human member (je_united_nations' pulse): which of the
-# thirty-four topics have a case for us to table (un_propose_<key>_available,
+# thirty-five topics have a case for us to table (un_propose_<key>_available,
 # the test each proposal row's "No Case" reads), as a flag per topic and a
 # count. The overview's Motions cell and the proposal list's header read the
 # count, and the cell's hover the flags, so neither sweeps the topics' triggers
@@ -1203,6 +1213,15 @@ un_propose_ready_snapshot = {
 		limit = { has_variable = un_ready_colony_protection }
 		remove_variable = un_ready_colony_protection
 	}
+	if = {
+		limit = { un_propose_seabed_conservation_available = yes }
+		set_variable = un_ready_seabed_conservation
+		change_variable = { name = un_propose_ready_count add = 1 }
+	}
+	else_if = {
+		limit = { has_variable = un_ready_seabed_conservation }
+		remove_variable = un_ready_seabed_conservation
+	}
 }
 
 # A country that is no longer a human member drops the snapshot.
@@ -1347,5 +1366,9 @@ un_propose_ready_clear = {
 	if = {
 		limit = { has_variable = un_ready_colony_protection }
 		remove_variable = un_ready_colony_protection
+	}
+	if = {
+		limit = { has_variable = un_ready_seabed_conservation }
+		remove_variable = un_ready_seabed_conservation
 	}
 }

@@ -305,6 +305,7 @@ un_conventions_end = {
 	un_mirror_clear = { MIRROR = un_antarctic_treaty_modifier_on }
 	un_mirror_clear = { MIRROR = un_asat_moratorium_modifier_on }
 	un_mirror_clear = { MIRROR = un_colony_protection_modifier_on }
+	un_mirror_clear = { MIRROR = un_seabed_conservation_modifier_on }
 }
 
 # ---- The ordinary month: the mirror follows the modifier -------------------------------

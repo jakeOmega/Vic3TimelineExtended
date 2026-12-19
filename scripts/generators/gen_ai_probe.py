@@ -1077,6 +1077,19 @@ PA_LEDGER = {
     928: ("outcome", "wins a permanent truce"),
     929: ("outcome", "is refused a permanent truce"),
     930: ("state", "has its permanent truce broken by a raid"),
+    # The late-era holdings (te_pa_late_effects.txt), three a kind: founded, ended, cut by retrenchment
+    280: ("opportunistic", "founds a launch provider"),
+    281: ("outcome", "no longer keeps a launch provider"),
+    282: ("routine", "stops paying for its launch provider"),
+    283: ("opportunistic", "founds a security contractor"),
+    284: ("outcome", "no longer keeps a security contractor"),
+    285: ("routine", "stops paying for its security contractor"),
+    286: ("opportunistic", "founds a lobbying office"),
+    287: ("outcome", "no longer keeps a lobbying office"),
+    288: ("routine", "stops paying for its lobbying office"),
+    289: ("opportunistic", "founds a data platform"),
+    290: ("outcome", "no longer keeps a data platform"),
+    291: ("routine", "stops paying for its data platform"),
 }
 # The counters Z2 prints (te_aip_n_pa_<name>), flows since the country's last report: one a tier, the lines of a code
 # PA_LEDGER lacks, and the secret lines (KNOWN 0) among all of them.

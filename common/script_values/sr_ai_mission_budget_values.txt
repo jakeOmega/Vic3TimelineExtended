@@ -636,3 +636,22 @@ sr_ai_mission_throughput_read = {
 sr_ai_mission_fixed_income_read = {
 	value = fixed_income
 }
+
+# The self-check sr_ai_space_solvency (sr_ai_space_solvency_self_check): debt
+# past this share of the credit limit (scaled_debt) with a program funded is
+# BROKEN, as in default. 0.75 is the line banking's own debt triggers use
+# (banking_debt_values.txt). Owner's proposals, Space race 4, 2026-12-18.
+sr_ai_solvency_debt_share = {
+	value = 0.75
+}
+
+# The country's debt over its credit limit, for the self-check's line.
+sr_ai_solvency_debt_read = {
+	value = scaled_debt
+}
+
+# Funded AI program-years the self-check reads before it logs OK.
+sr_ai_solvency_ok_years = {
+	value = 50
+}
+

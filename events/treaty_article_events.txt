@@ -1096,3 +1096,378 @@ treaty_article_events.12 = {
 		}
 	}
 }
+
+# =================================================================
+# Event 13: Duty-Free Goods Inland (Free Port Concession, the conceding country)
+# Goods landed free at the port undersell tariffed goods inland.
+# =================================================================
+treaty_article_events.13 = {
+	type = country_event
+	placement = ROOT
+
+	title = treaty_article_events.13.t
+	desc = treaty_article_events.13.d
+	flavor = treaty_article_events.13.f
+
+	event_image = { texture = "gfx/event_pictures/trade_commerce_port.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+
+	duration = 3
+	cooldown = { days = long_modifier_time }
+
+	trigger = {
+		any_scope_treaty = {
+			any_scope_article = {
+				has_type = free_port_concession
+				source_country = ROOT
+				exists = input_state
+			}
+		}
+	}
+
+	immediate = {
+		random_scope_treaty = {
+			limit = {
+				any_scope_article = {
+					has_type = free_port_concession
+					source_country = ROOT
+					exists = input_state
+				}
+			}
+			random_scope_article = {
+				limit = {
+					has_type = free_port_concession
+					source_country = ROOT
+					exists = input_state
+				}
+				input_state = { save_scope_as = tae_free_port_state }
+				target_country = { save_scope_as = tae_free_port_partner }
+			}
+		}
+	}
+
+	option = {
+		name = treaty_article_events.13.a
+		add_treasury = {
+			value = sv_treasury_event_medium
+			multiply = -1
+		}
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		change_relations = {
+			country = scope:tae_free_port_partner
+			value = -15
+		}
+		ai_chance = { base = 5 }
+	}
+
+	option = {
+		name = treaty_article_events.13.b
+		default_option = yes
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		change_relations = {
+			country = scope:tae_free_port_partner
+			value = 5
+		}
+		ai_chance = { base = 5 }
+	}
+}
+
+# =================================================================
+# Event 14: Police in the Zone (Demilitarized Zone, the demilitarized country)
+# The other side protests armed police patrols in the zone.
+# =================================================================
+treaty_article_events.14 = {
+	type = country_event
+	placement = ROOT
+
+	title = treaty_article_events.14.t
+	desc = treaty_article_events.14.d
+	flavor = treaty_article_events.14.f
+
+	event_image = { texture = "gfx/event_pictures/border_skirmish_troops.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+	cooldown = { days = long_modifier_time }
+
+	trigger = {
+		any_scope_treaty = {
+			any_scope_article = {
+				has_type = demilitarized_zone
+				source_country = ROOT
+				exists = input_state
+			}
+		}
+	}
+
+	immediate = {
+		random_scope_treaty = {
+			limit = {
+				any_scope_article = {
+					has_type = demilitarized_zone
+					source_country = ROOT
+					exists = input_state
+				}
+			}
+			random_scope_article = {
+				limit = {
+					has_type = demilitarized_zone
+					source_country = ROOT
+					exists = input_state
+				}
+				input_state = { save_scope_as = tae_dmz_state }
+				target_country = { save_scope_as = tae_dmz_partner }
+			}
+		}
+	}
+
+	option = {
+		name = treaty_article_events.14.a
+		default_option = yes
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		change_relations = {
+			country = scope:tae_dmz_partner
+			value = 10
+		}
+		ai_chance = { base = 5 }
+	}
+
+	option = {
+		name = treaty_article_events.14.b
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		change_relations = {
+			country = scope:tae_dmz_partner
+			value = -20
+		}
+		change_infamy = 3
+		ai_chance = { base = 5 }
+	}
+}
+
+# =================================================================
+# Event 15: The Commissioners' Request (Debt Receivership, the debtor)
+# The receiver's commissioners want the first claim on the customs receipts.
+# =================================================================
+treaty_article_events.15 = {
+	type = country_event
+	placement = ROOT
+
+	title = treaty_article_events.15.t
+	desc = treaty_article_events.15.d
+	flavor = treaty_article_events.15.f
+
+	event_image = { texture = "gfx/event_pictures/state_bank_reserves.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+
+	duration = 3
+	cooldown = { days = long_modifier_time }
+
+	trigger = {
+		any_scope_treaty = {
+			any_scope_article = {
+				has_type = debt_receivership
+				source_country = ROOT
+			}
+		}
+	}
+
+	immediate = {
+		random_scope_treaty = {
+			limit = {
+				any_scope_article = {
+					has_type = debt_receivership
+					source_country = ROOT
+				}
+			}
+			random_scope_article = {
+				limit = {
+					has_type = debt_receivership
+					source_country = ROOT
+				}
+				target_country = { save_scope_as = tae_receiver }
+			}
+		}
+	}
+
+	option = {
+		name = treaty_article_events.15.a
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		change_relations = {
+			country = scope:tae_receiver
+			value = 15
+		}
+		ai_chance = { base = 5 }
+	}
+
+	option = {
+		name = treaty_article_events.15.b
+		default_option = yes
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		change_relations = {
+			country = scope:tae_receiver
+			value = -20
+		}
+		ai_chance = { base = 5 }
+	}
+}
+
+# =================================================================
+# Event 16: A Strike at the Licensed Firm (Corporate Concessions, the granting country)
+# Workers at the foreign firm's sites walk out over pay.
+# =================================================================
+treaty_article_events.16 = {
+	type = country_event
+	placement = ROOT
+
+	title = treaty_article_events.16.t
+	desc = treaty_article_events.16.d
+	flavor = treaty_article_events.16.f
+
+	event_image = { texture = "gfx/event_pictures/labor_strike_picket.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+
+	duration = 3
+	cooldown = { days = long_modifier_time }
+
+	trigger = {
+		any_scope_treaty = {
+			any_scope_article = {
+				has_type = corporate_concessions
+				source_country = ROOT
+				exists = input_company
+			}
+		}
+	}
+
+	immediate = {
+		random_scope_treaty = {
+			limit = {
+				any_scope_article = {
+					has_type = corporate_concessions
+					source_country = ROOT
+					exists = input_company
+				}
+			}
+			random_scope_article = {
+				limit = {
+					has_type = corporate_concessions
+					source_country = ROOT
+					exists = input_company
+				}
+				input_company = { save_scope_as = tae_cc_firm }  # REVIEWED 2026-12-19: the article scope's event target (docs/engine/event_targets_summary.txt, input_company), used as input_state is
+				target_country = { save_scope_as = tae_cc_home }
+			}
+		}
+	}
+
+	option = {
+		name = treaty_article_events.16.a
+		default_option = yes
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		change_relations = {
+			country = scope:tae_cc_home
+			value = 10
+		}
+		ai_chance = { base = 5 }
+	}
+
+	option = {
+		name = treaty_article_events.16.b
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		change_relations = {
+			country = scope:tae_cc_home
+			value = -15
+		}
+		ai_chance = { base = 5 }
+	}
+}
+
+# =================================================================
+# Event 17: Scholars at the Dig (Archaeological Concession or Excavation Permit, the host)
+# Our own scholars are turned away from the foreign dig.
+# =================================================================
+treaty_article_events.17 = {
+	type = country_event
+	placement = ROOT
+
+	title = treaty_article_events.17.t
+	desc = treaty_article_events.17.d
+	flavor = treaty_article_events.17.f
+
+	event_image = { texture = "gfx/event_pictures/heritage_site_monument.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	duration = 3
+	cooldown = { days = long_modifier_time }
+
+	trigger = {
+		any_scope_treaty = {
+			any_scope_article = {
+				OR = {
+					has_type = archaeological_concession
+					has_type = excavation_permit
+				}
+				source_country = ROOT
+				exists = input_state
+			}
+		}
+	}
+
+	immediate = {
+		random_scope_treaty = {
+			limit = {
+				any_scope_article = {
+					OR = {
+						has_type = archaeological_concession
+						has_type = excavation_permit
+					}
+					source_country = ROOT
+					exists = input_state
+				}
+			}
+			random_scope_article = {
+				limit = {
+					OR = {
+						has_type = archaeological_concession
+						has_type = excavation_permit
+					}
+					source_country = ROOT
+					exists = input_state
+				}
+				input_state = { save_scope_as = tae_dig_state }
+				target_country = { save_scope_as = tae_dig_partner }
+			}
+		}
+	}
+
+	option = {
+		name = treaty_article_events.17.a
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		change_relations = {
+			country = scope:tae_dig_partner
+			value = -10
+		}
+		ai_chance = { base = 5 }
+	}
+
+	option = {
+		name = treaty_article_events.17.b
+		default_option = yes
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		change_relations = {
+			country = scope:tae_dig_partner
+			value = 5
+		}
+		ai_chance = { base = 5 }
+	}
+}

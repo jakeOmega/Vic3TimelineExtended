@@ -285,6 +285,8 @@ class Script:
             return c.ai == yes
         if key == "is_player":
             return (not c.ai) == yes
+        if key == "always":
+            return yes
         if key == "trigger_if":
             rest = [p for p in value if p[0] != "limit"]
             return not self.check(field(value, "limit") or [], c) or self.check(rest, c)
@@ -881,31 +883,17 @@ class PassTest(unittest.TestCase):
         self.assertEqual(c.mission, 4, "Solar Colonization carries it again")
 
     # ---- the guard reads whether the milestone can move, with a three-year backstop ------------
-    def test_a_milestone_frozen_by_rank_is_not_guarded(self):
-        # Progress moves only in the global top three (sr_ai_should_participate), while the
-        # entries stay open for every great or major power.
+    def test_rank_no_longer_unguards_a_milestone(self):
+        # Every country that runs a milestone moves it since 2026-12-18 (owner's proposals,
+        # Space race 4: sr_ai_should_participate no longer reads the global top three), so an
+        # AI ranked fourth at 80% is guarded as one ranked first: the sixth review holds it.
         for tier, share, milestone in ((2, 0.50, "moon_landing"), (4, 3.00, "solar_colonization")):
             with self.subTest(milestone=milestone):
                 c = Country(income_for(share, self.units(tier)), mission=tier)
                 c.rank = 4
                 self.run_milestone(c, milestone, 0.80)
-                self.script.month(c, 5)
-                self.assertEqual(c.mission, tier)
-                self.script.month(c)
-                self.assertEqual((c.mission, c.ceiling), (1, 1), "at the review the count reaches six")
-                self.assertNotIn("sr_ai_mission_over_months", c.vars)
-                self.assertIn("sr_ai_mission_cooldown", c.vars)
-                self.script.month(c, 24)
-                self.assertIsNotNone(c.pms, "Earth Orbit within 20%: not pulled down")
-
-    def test_falling_out_of_the_top_three_ends_the_guard_at_the_next_review(self):
-        c = Country(income_for(0.50, self.units(2)), mission=2)
-        self.run_milestone(c, "moon_landing", 0.80)
-        self.script.month(c, 12)
-        self.assertEqual(c.mission, 2)
-        c.rank = 4
-        self.script.month(c)
-        self.assertEqual((c.mission, c.ceiling), (1, 1))
+                self.script.month(c, 6)
+                self.assertEqual(c.mission, tier, "guarded at the sixth review whatever the rank")
 
     def test_colonization_that_cannot_move_is_not_guarded(self):
         def setup(c):
