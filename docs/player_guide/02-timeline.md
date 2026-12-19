@@ -389,6 +389,15 @@ pool of licenses. A coastal state belongs to the basin its sea lane opens onto.
 | Southern | 750 | Patagonia, the Cape of Good Hope, southern Australia and the Tasman Sea |
 | Arctic | 500 | the Barents Sea, Greenland and Hudson Bay |
 
+Each basin's ground also has a grade: its mines work a few percent faster or
+slower than the Pacific's. The Arctic leans richest (+8%), the Indian Ocean +3%,
+the Atlantic -3% and the Southern Ocean -5%, and at the start of each game every
+basin's grade moves by up to five points either way, so no two games match. You
+learn a basin's grade once you have Abyssal Plain Mining and coast there, or
+once you hold a license there; until then the basin's hover and the state's
+Ocean Basin tile say "unsurveyed". The grade shows on the mine as Rich or Poor
+Seabed Ground.
+
 Every January the pools are shared out by claim weight among every coastal
 country. A country without Abyssal Plain Mining counts at three quarters of
 its weight, and its share waits for it: no one can build on it. Researching the
@@ -403,6 +412,16 @@ counts half, its ports in full. In any other basin it is a
 twentieth of that naval term, so you can claim far from home, but only a small
 share. Power projection rather than fleet size counts, so a modern fleet
 outweighs a larger obsolete one.
+
+Seabed mining has an environmental cost. The licenses in use in a basin cut
+fishing on every coast of that basin, your neighbors' as well as yours, in step
+with how much of the basin's pool is in use: -10% at a full pool, -15% in the
+Pacific, where the plumes reach the tuna grounds (Seabed Mining Disturbance in
+a fishing building's throughput). Each Deep-Sea Mine level also stirs carbon
+out of the seabed's sediment, which counts in your emissions. Once a basin's
+fishing cost reaches 5%, the UN can take up the Deep Seabed Conservation
+Convention, whose parties take no new licenses in such a basin (see
+[The seabed conservation convention](10-united-nations.md#the-seabed-conservation-convention)).
 
 An event announces the seabed rush when the first coastal country researches
 Abyssal Plain Mining. After that, a notification tells you when a country wins
@@ -519,7 +538,7 @@ the claimant lists, with Relinquish and Claim Again, are only on your own.
 
 | Policy | Influence held | Claim weight | When to use it |
 |---|---|---|---|
-| Scientific Survey (default) | none | ×0.75 | You aren't building Deep-Sea Mines yet, or you build your claims as fast as you get them and need no protection. |
+| Measured Claims (default) | none | ×0.75 | You aren't building Deep-Sea Mines yet, or you build your claims as fast as you get them and need no protection. |
 | Sponsor Contractors | 50, plus 0.1 for each unused claim | ×1, claims protected | You want licenses, and want to keep the claims you can't build on yet: the lawful route under the Law of the Sea. |
 | Unilateral Licensing | 1.5 times Sponsor Contractors' figure, at least 150 | ×1, naval power projection counted twice | A large navy and little coast. Relations fall by 10 a year with each other unilateral claimant in a basin where you both have coast, and while the Law of the Sea regulates the seabed, a party that licenses unilaterally defects from it ([The United Nations](10-united-nations.md)). |
 
@@ -527,9 +546,9 @@ A new policy holds its influence from the day you choose it; its weight counts
 from the next sharing. Any change holds your policy for five years, whichever
 way you change. Two changes are open sooner: Unilateral Licensing, once a rival
 in one of your home basins has switched to it since your last change, and
-Scientific Survey, while your influence is in deficit. Sponsor Contractors'
+Measured Claims, while your influence is in deficit. Sponsor Contractors'
 cost has no cap, so claiming a whole basin is expensive; to cut it, build on
-the claims, relinquish a basin, or drop to Scientific Survey when you can. AI
+the claims, relinquish a basin, or drop to Measured Claims when you can. AI
 countries take up Sponsor Contractors when it would bring them licenses and
 the Deep-Sea Mine's metals sell above base price, and more readily the more unused
 claims they hold. A few great powers, mostly those with poor UN standing or a

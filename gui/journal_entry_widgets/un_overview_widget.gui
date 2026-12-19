@@ -1177,6 +1177,19 @@ types un_overview_widget_types
 								visible = "[Not( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_agency_copuos'), '(CFixedPoint)1' ) )]"
 							}
 						}
+						# The seabed authority: its own file, a copy of ITLOS's until painted.
+						te_un_ov_agency = {
+							tooltip = "je_un_ov_agency_isa_tt"
+							blockoverride "agency_texture" {
+								texture = "gfx/interface/icons/un_icons/agency_isa.dds"
+							}
+							blockoverride "lit" {
+								visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_agency_isa'), '(CFixedPoint)1' )]"
+							}
+							blockoverride "unlit" {
+								visible = "[Not( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_agency_isa'), '(CFixedPoint)1' ) )]"
+							}
+						}
 					}
 				}
 

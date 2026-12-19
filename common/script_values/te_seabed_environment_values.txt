@@ -1,0 +1,190 @@
+﻿# ============================================================================
+# SEABED LICENCES: the environmental cost (item 3 of the 2026-12-18 proposals)
+# ============================================================================
+# docs/systems/mod_systems/global_commons.md § "The environmental cost".
+# ============================================================================
+
+# ---- Disturbance: fishing on the basin's coasts ----
+# A basin's licences in use trim fishing throughput on every coastal state of
+# that basin, in step with the share of its pool in use: at a full pool, -10%,
+# or -15% in the Pacific, whose mid-water plumes spread through the tuna
+# grounds. Read from the yearly world totals (global_var:te_seabed_records_<basin>),
+# so it moves once a year, with the sharing.
+te_seabed_disturb_max_pct = 10
+te_seabed_disturb_plume_pct = 5
+
+# State scope: the disturbance on its coast, in whole percent (0 with no
+# basin, before the first sharing, or with the rule off). The multiplier of
+# te_seabed_disturbance, kept on the state as te_seabed_disturb_x.
+te_seabed_state_disturb_pct = {
+	value = 0
+	if = {
+		limit = {
+			var:te_seabed_basin ?= 1
+			has_global_variable = te_seabed_records_pacific
+		}
+		value = global_var:te_seabed_records_pacific
+		divide = te_seabed_pool_pacific
+		max = 1
+		multiply = {
+			value = te_seabed_disturb_max_pct
+			add = te_seabed_disturb_plume_pct
+		}
+	}
+	else_if = {
+		limit = {
+			var:te_seabed_basin ?= 2
+			has_global_variable = te_seabed_records_atlantic
+		}
+		value = global_var:te_seabed_records_atlantic
+		divide = te_seabed_pool_atlantic
+		max = 1
+		multiply = te_seabed_disturb_max_pct
+	}
+	else_if = {
+		limit = {
+			var:te_seabed_basin ?= 3
+			has_global_variable = te_seabed_records_indian
+		}
+		value = global_var:te_seabed_records_indian
+		divide = te_seabed_pool_indian
+		max = 1
+		multiply = te_seabed_disturb_max_pct
+	}
+	else_if = {
+		limit = {
+			var:te_seabed_basin ?= 4
+			has_global_variable = te_seabed_records_arctic
+		}
+		value = global_var:te_seabed_records_arctic
+		divide = te_seabed_pool_arctic
+		max = 1
+		multiply = te_seabed_disturb_max_pct
+	}
+	else_if = {
+		limit = {
+			var:te_seabed_basin ?= 5
+			has_global_variable = te_seabed_records_southern
+		}
+		value = global_var:te_seabed_records_southern
+		divide = te_seabed_pool_southern
+		max = 1
+		multiply = te_seabed_disturb_max_pct
+	}
+	min = 0
+}
+
+# ---- The Deep Seabed Conservation Convention (un_agency_isa) ----
+# A basin's fishing cost at or over this many percent is "over the threshold":
+# the convention's docket item (18) opens, and its parties take no new
+# licences there (te_seabed_conservation_barred). Half the pool in use in most
+# basins, a third in the Pacific.
+te_seabed_conservation_threshold_pct = 5
+
+# No scope: basin <b>'s fishing cost in whole percent, as
+# te_seabed_state_disturb_pct gives it on the basin's coasts.
+te_seabed_basin_disturb_pct_pacific = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_seabed_records_pacific }
+		value = global_var:te_seabed_records_pacific
+		divide = te_seabed_pool_pacific
+		max = 1
+		multiply = {
+			value = te_seabed_disturb_max_pct
+			add = te_seabed_disturb_plume_pct
+		}
+	}
+	min = 0
+}
+
+te_seabed_basin_disturb_pct_atlantic = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_seabed_records_atlantic }
+		value = global_var:te_seabed_records_atlantic
+		divide = te_seabed_pool_atlantic
+		max = 1
+		multiply = te_seabed_disturb_max_pct
+	}
+	min = 0
+}
+
+te_seabed_basin_disturb_pct_indian = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_seabed_records_indian }
+		value = global_var:te_seabed_records_indian
+		divide = te_seabed_pool_indian
+		max = 1
+		multiply = te_seabed_disturb_max_pct
+	}
+	min = 0
+}
+
+te_seabed_basin_disturb_pct_arctic = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_seabed_records_arctic }
+		value = global_var:te_seabed_records_arctic
+		divide = te_seabed_pool_arctic
+		max = 1
+		multiply = te_seabed_disturb_max_pct
+	}
+	min = 0
+}
+
+te_seabed_basin_disturb_pct_southern = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_seabed_records_southern }
+		value = global_var:te_seabed_records_southern
+		divide = te_seabed_pool_southern
+		max = 1
+		multiply = te_seabed_disturb_max_pct
+	}
+	min = 0
+}
+
+# ---- Sediment carbon ----
+# Each worked Deep-Sea Mine level stirs carbon out of the seabed's sediment:
+# 0.3 a level in state_greenhouse_gas_emissions_add's units, a twentieth of a
+# Bessemer Process level's 6.0 (greenhouse_gas_generated_injects.txt). It
+# goes through the normal emissions path (gw_state_greenhouse_gas_emissions),
+# so it counts in the world's total and under the mining country in Top
+# Emitters, and the owner's emission cuts apply to it as to any industry.
+te_seabed_sediment_per_level = 0.3
+
+# State scope: the state's sediment carbon, the multiplier of
+# te_seabed_sediment_carbon (kept on the state as te_seabed_sediment_x).
+te_seabed_state_sediment = {
+	value = 0
+	if = {
+		limit = { exists = b:building_ocean_mine }
+		value = b:building_ocean_mine.level
+		multiply = te_seabed_sediment_per_level
+	}
+}
+
+# ---- The Arctic methane release (te_seabed.9) ----
+# Arctic licences a country needs before a slope collapse can happen to it.
+te_seabed_methane_min_licences = 10
+# The burst, as a share of a year's gross world emissions (global_var:gw_g_gross_emis).
+te_seabed_methane_share = 0.01
+
+# No scope: the burst's size in the world's emission units.
+te_seabed_methane_pulse = {
+	value = 0
+	if = {
+		limit = { has_global_variable = gw_g_gross_emis }
+		value = global_var:gw_g_gross_emis
+		multiply = te_seabed_methane_share
+		min = 0
+	}
+}
+
+# ---- Durations (days; bare values, as add_modifier's days needs) ----
+te_seabed_methane_days = 1825
+te_seabed_reserve_days = 1825
+te_seabed_ecosystem_lost_days = 1825
+te_seabed_gene_library_days = 913

@@ -7145,6 +7145,13 @@
 #
 # TE_SEABED
 #
+ te_seabed.10.a:0 "Close the rest of the field as a reserve."
+ te_seabed.10.a.tt:0 "Our $building_ocean_mine$ in [SCOPE.sState('te_sb_story_state').GetName], for 5 years: [GetStaticModifier('te_seabed_marine_reserve').GetDesc]"
+ te_seabed.10.b:0 "The mine keeps working. Record what was found."
+ te_seabed.10.c:0 "Sell the samples to our biotechnology firms."
+ te_seabed.10.d:0 "The collectors of our $building_ocean_mine$ off [SCOPE.sState('te_sb_story_state').GetName] have cut through a field of hydrothermal vents that no survey had marked. Biologists who studied the samples brought up with the nodules have found shrimp, snails and tube worms they cannot match to any known species. The vents are now buried in sediment, and the animals have not been found anywhere else. The biologists want the rest of the field closed to mining."
+ te_seabed.10.f:0 "\"I am the biologist who sorted the bycatch from the collectors' hoppers, and I want the ministry to hear it from me. In one haul I found a white crab with no eyes, the size of my thumb, that nobody has ever described. It lives on bacteria that live on the vent water. We have eleven of them in jars. The vent they came from is under a meter of mud now, and I have looked at the other three we know of in that field. If the collectors go over them, those jars are all there will ever be.\""
+ te_seabed.10.t:0 "A Lost Ecosystem"
  te_seabed.3.a:0 "Another frontier, another scramble."
  te_seabed.3.a.tt:0 "Once we take part in a sharing, the Seabed tab of the $te_systems_window_title$ window shows our claims and every claimant's share of each basin."
  te_seabed.3.a_first:0 "The deep sea is open for business."
@@ -7183,6 +7190,11 @@
  te_seabed.8.d:0 "A pipe at the plant that washes and crushes the nodules from our $building_ocean_mine$ off [SCOPE.sState('te_sb_story_state').GetName] split during the night. Metal-laden sludge ran into the harbor for several hours before the line was shut. Dead fish are washing up along the shore. The plant's insurers say the pipe was past its inspection date and that the spill is not theirs to pay for."
  te_seabed.8.f:0 "To the government, from the coast's fishers' association.\n\nOur boats have stayed in harbor since the spill, because the buyers will not take fish caught inside the bay. The sludge has settled on the inshore grounds where the young fish feed. We have asked the plant who will clean the grounds and have been sent to the insurers, who have sent us back to the plant. Our secretary will put the same question to the plant's manager at the end of the week and send the answer on."
  te_seabed.8.t:0 "A Spill at the Processing Plant"
+ te_seabed.9.a:0 "Publish the readings and pay for the monitoring."
+ te_seabed.9.b:0 "Our collectors were miles from the slope. Say so."
+ te_seabed.9.d:0 "Part of the continental slope above our Arctic claims has slumped. The collapse broke open the methane hydrates frozen into the sediment, and the gas has been rising to the surface over several square miles for days. Survey ships report the water fizzing and the air above it thick enough to smell. Every country with an Arctic coast has seen the satellite readings, and their governments have asked whether our collectors set it off."
+ te_seabed.9.f:0 "\"Did our collectors cause it?\"\n\n\"They worked the plain at the foot of the slope for three seasons. The slope was already unstable. The sediment we stirred up and the vibration may have been enough to tip it, or it may have gone anyway. Nobody can prove either.\"\n\n\"Then what do we tell them?\"\n\n\"That depends on whether you want to pay for the monitoring buoys or for the questions afterwards. The methane is in the air either way.\""
+ te_seabed.9.t:0 "Bubbles Over the Slope"
 
 #
 # TE_SINGLE_PARTY_STATE
@@ -7656,6 +7668,12 @@
  un_events.42.d_cause_seizure:0 "Marines of [SCOPE.sCountry('un_dkt_subject').GetName] have taken a colony by force, or its fleet has left one in ruins, and the delegations with colonies of their own are asking whose colony will be next.\n\n" # REVIEWED 2026-11-12 (loc_style): a fragment spliced in front of the description, so it ends in a paragraph break
  un_events.42.f:0 "\"Outer space, including the moon and other celestial bodies, is not subject to national appropriation by claim of sovereignty, by means of use or occupation, or by any other means.\"\n\n— The Outer Space Treaty, Article II"
  un_events.42.t:0 "A Convention on the Settlement of Outer Space"
+ un_events.44.a:0 "Table the convention."
+ un_events.44.c:0 "Keep the seabed open to our licenses."
+ un_events.44.d:0 "The delegates ask us to table a convention on the deep seabed. Its parties would take no new seabed licenses in any basin where mining has cost the fisheries more than a twentieth of their catch. The mines already built would keep working, and the parties would gain standing in the world for their restraint."
+ un_events.44.d_cause_basin:0 "The plumes from the deep-sea mines have reached the fishing grounds, and in one ocean basin the catch has fallen by a twentieth or more. The coastal delegations are asking who will pay for the next twentieth.\n\n" # REVIEWED 2026-12-19 (loc_style): a fragment spliced in front of the description, so it ends in a paragraph break
+ un_events.44.f:0 "\"The Area and its resources are the common heritage of mankind.\"\n\n— The United Nations Convention on the Law of the Sea, Article 136"
+ un_events.44.t:0 "A Convention on the Deep Seabed"
  un_events.5.a:0 "Enforce the sanctions strictly."
  un_events.5.b:0 "Partial compliance: the letter of the law."
  un_events.5.c:0 "Quietly profit from the gaps."
@@ -7788,6 +7806,7 @@
  un_vote.1.d_refugee:0 "[SCOPE.sCountry('un_vote_proposer').GetName] has brought a resolution before the General Assembly calling for a coordinated international response to the refugee crisis. A vote in favor commits our country to its terms: every party draws more migrants, the richest take in the most, and the poorest are relieved."
  un_vote.1.d_sanctions:0 "[SCOPE.sCountry('un_vote_proposer').GetName] has proposed international sanctions against [SCOPE.sCountry('un_vote_target').GetName] before the General Assembly. If they carry, [SCOPE.sCountry('un_vote_target').GetName] faces trade and diplomatic penalties until they are lifted, and [SCOPE.sCountry('un_vote_proposer').GetName] enforces them. How shall [ROOT.GetCountry.GetName] vote?"
  un_vote.1.d_sanctions_target:0 "[SCOPE.sCountry('un_vote_proposer').GetName] has proposed international sanctions against [ROOT.GetCountry.GetName] before the General Assembly. If they carry, we face trade and diplomatic penalties until they are lifted. We may vote against them, or vote for them and accept the censure: if they then carry, no sanctions are imposed, but accepting costs us prestige abroad and some approval at home."
+ un_vote.1.d_seabed_conservation:0 "[SCOPE.sCountry('un_vote_proposer').GetName] has proposed a convention on the deep seabed. A vote in favor commits our country to it: we would take no new seabed licenses in any basin whose fishing cost is over 5%, though our mines already built there would keep working, and our standing in the world would rise."
  un_vote.1.d_space:0 "[SCOPE.sCountry('un_vote_proposer').GetName] has proposed an international space cooperation agreement, pooling resources and sharing research for the peaceful exploration of outer space. A vote in favor commits our country to its terms: the leader of the space race shares its progress with those far behind, and an armed station in orbit is condemned."
  un_vote.1.d_standing_force:0 "[SCOPE.sCountry('un_vote_proposer').GetName] has asked the General Assembly to found a Standing UN Force: a body of troops under the UN flag, held ready and paid from the UN's budget, so that the Assembly's peacekeepers no longer depend on whichever members choose to send a contingent. Every peacekeeping and stabilization mission would count it as one of its contributors. At the Supranational tier a member could press no war goal on a country such a mission serves beyond the one its play opens with, and that one would cost it twice the usual infamy. The great powers lose some freedom of action; the countries the missions protect gain a guarantee. A [concept_un_permanent_member] can block it outright."
  un_vote.1.f:0 "In the corridor outside the General Assembly's chamber, in the last months before the ballot closes, the delegates talk.\n\n\"The sponsors have been to see us twice this month. Both times they brought a copy of the text and asked whether we had our instructions yet. We still do not.\"\n\n\"Count the delegations that have said how they will vote and you are nowhere near a majority either way. Most are waiting to see who moves first.\"\n\n\"My government asks me every week how it will go. Every week I tell it which delegations I have spoken to and what each of them said, and it asks me again the next week.\"\n\n\"The interpreters had the text in every working language before the debate opened. The booths were full for the speeches and half empty by the afternoon, when the delegates had gone out to talk among themselves.\""
@@ -7825,6 +7844,7 @@
  un_vote.1.t_reform:0 "Charter Reform Vote"
  un_vote.1.t_refugee:0 "International Refugee Resolution Vote"
  un_vote.1.t_sanctions:0 "International Sanctions Vote"
+ un_vote.1.t_seabed_conservation:0 "Deep Seabed Conservation Convention Vote"
  un_vote.1.t_space:0 "Space Cooperation Resolution Vote"
  un_vote.1.t_standing_force:0 "Standing UN Force Vote"
  un_vote.1.veto:0 "Cast our [concept_un_veto] (block the binding form)"
@@ -7908,6 +7928,8 @@
  un_vote.2.d_sanctions_failed:0 "The proposed sanctions against [SCOPE.sCountry('un_vote_target').GetName] have been rejected by the General Assembly. The vote failed [ROOT.GetCountry.MakeScope.Var('un_display_support').GetValue|0] to [ROOT.GetCountry.MakeScope.Var('un_display_oppose').GetValue|0]. The target nation escapes international censure."
  un_vote.2.d_sanctions_passed:0 "The General Assembly has voted to impose international sanctions on [SCOPE.sCountry('un_vote_target').GetName]. The resolution carried [ROOT.GetCountry.MakeScope.Var('un_display_support').GetValue|0] to [ROOT.GetCountry.MakeScope.Var('un_display_oppose').GetValue|0]. Trade restrictions and diplomatic penalties are now in effect."
  un_vote.2.d_sanctions_passed_vetoed:0 "The sanctions resolution carried the General Assembly by simple majority and was vetoed in the [concept_un_security_council]. What remains is voluntary: members may apply measures of their own, nobody enforces them for the Assembly, and [SCOPE.sCountry('un_vote_target').GetName]'s trade and standing suffer less, for five years."
+ un_vote.2.d_seabed_conservation_failed:0 "The Deep Seabed Conservation Convention has failed to pass the General Assembly. Every basin stays open to new seabed licenses, whatever the fisheries pay."
+ un_vote.2.d_seabed_conservation_passed:0 "The General Assembly has adopted the Deep Seabed Conservation Convention, under the International Seabed Authority. Ratifying members take no new seabed licenses in a basin whose fishing cost is over 5%."
  un_vote.2.d_space_failed:0 "The Space Cooperation Resolution has failed to pass the General Assembly. The leading power in space is under no obligation to share its progress."
  un_vote.2.d_space_passed:0 "The Space Cooperation Resolution has been adopted by the General Assembly. The UN Office for Outer Space Affairs is established to coordinate peaceful international cooperation in the exploration and use of outer space."
  un_vote.2.d_standing_force_failed:0 "The proposal for a Standing UN Force has been rejected by the General Assembly. The vote failed [ROOT.GetCountry.MakeScope.Var('un_display_support').GetValue|0] to [ROOT.GetCountry.MakeScope.Var('un_display_oppose').GetValue|0]. The Assembly's missions still depend on the members willing to send troops."

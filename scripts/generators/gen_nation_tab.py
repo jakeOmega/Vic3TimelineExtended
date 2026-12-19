@@ -361,6 +361,9 @@ NOT_ON_COUNTRY = {
     # The state's share taken back off each Resort Colony (#1953, sr_resort_state_refresh).
     "sr_resort_state_*": "a Resort Colony building",
     "te_seabed_long_haul": "a Deep-Sea Mine building (Long-Haul Seabed Operations)",
+    "te_seabed_disturbance": "a coastal state (seabed mining disturbance)",
+    "te_seabed_sediment_carbon": "a state with a Deep-Sea Mine (sediment carbon)",
+    "te_seabed_basin_grade_*": "a Deep-Sea Mine building (the basin's grade)",
     "un_bloc_vacuum_modifier": "power blocs", "un_sovereignty_*": "interest groups",
     "un_standing_*": "je_united_nations", "un_member_*": "je_united_nations",
     "un_founding_member_modifier": "je_united_nations", "un_headquarters_modifier": "je_united_nations",
@@ -372,7 +375,7 @@ NOT_ON_COUNTRY = {
     "un_sanctions_target_modifier": "je_united_nations",
     "un_arms_control_participant_modifier": "je_united_nations", "un_asat_moratorium_modifier": "je_united_nations",
     "un_champion_order_cost": "je_united_nations", "un_climate_binding_modifier": "je_united_nations",
-    "un_colony_protection_modifier": "je_united_nations", "un_cultural_diversity_modifier": "je_united_nations",
+    "un_colony_protection_modifier": "je_united_nations", "un_seabed_conservation_modifier": "je_united_nations", "un_cultural_diversity_modifier": "je_united_nations",
     "un_heritage_program_modifier": "je_united_nations", "un_icc_member_modifier": "je_united_nations",
     "un_law_of_sea_modifier": "je_united_nations", "un_membership_benefits_modifier": "je_united_nations",
     "un_narcotics_control_modifier": "je_united_nations", "un_nonproliferation_modifier": "je_united_nations",

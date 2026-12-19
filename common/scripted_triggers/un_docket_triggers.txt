@@ -765,3 +765,32 @@ un_docket_may_propose_colony_protection = {
 	un_docket_can_be_offered = yes
 	un_propose_colony_protection_qualifies = yes
 }
+
+# The Deep Seabed Conservation Convention (deep sea mining, item 3): under the
+# Global Commons rule, once some seabed basin's fishing cost is over the
+# threshold (te_seabed_over_<basin>, the seabed's yearly world totals). The
+# docket raises it when a basin first passes it (item 18).
+un_docket_topic_open_seabed_conservation = {
+	has_game_rule = global_commons_enabled
+	custom_tooltip = {
+		text = un_seabed_conservation_basin_over_tt
+		te_seabed_any_basin_over_threshold = yes
+	}
+	custom_tooltip = {
+		text = un_propose_not_in_force_tt
+		NOT = { un_propose_seabed_conservation_in_force = yes }
+	}
+	custom_tooltip = {
+		text = un_no_resolution_cooldown_tt
+		NOT = { un_resolution_topic_on_cooldown = { TOPIC = seabed_conservation } }
+	}
+	custom_tooltip = {
+		text = un_authority_at_least_30_tt
+		global_var:un_authority >= 30
+	}
+}
+
+un_docket_may_propose_seabed_conservation = {
+	un_docket_can_be_offered = yes
+	un_propose_seabed_conservation_qualifies = yes
+}
