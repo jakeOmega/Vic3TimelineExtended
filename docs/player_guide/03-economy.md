@@ -1397,6 +1397,11 @@ restraining rule wins over a favoring one, and a firm no rule covers is
 Tolerated. Paired with Oversight, Trust-Busting keeps every big firm under
 inquiry. Setting a firm's posture by hand on its page takes it out of the
 doctrine (its page reads Posture by Hand) until you press Follow Orders there.
+The window's **Let the doctrine answer petitions** switch, off by default, also
+hands the doctrine the petitions of the firms it governs: when one falls due,
+it is answered as an AI government would answer it, mostly by the posture the
+doctrine gave the firm, with no event, and a notice and the ledger say what was
+decided and why. You can still answer early from the petition box.
 
 The orders are the rule, and each firm's or organization's page can make an
 exception: under its posture, Follow Orders (the default) leaves it to the

@@ -1699,6 +1699,20 @@ te_pa_doc_sgui = {
 	}
 }
 
+# The switch that lets the doctrine answer petitions (te_pa_doc_answers): te_pa_doc_pt set or dropped. It is not a
+# rule, so it leaves the doctrine as it is.
+te_pa_doc_pt_sgui = {
+	scope = country
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	effect = {
+		custom_tooltip = {
+			text = te_pa_doc_pt_does_tt
+			te_pa_dr_flip = { VAR = te_pa_doc_pt }
+		}
+	}
+}
+
 te_pa_dr_sgui = {
 	scope = country
 	saved_scopes = { pick }

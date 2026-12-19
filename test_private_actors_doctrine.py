@@ -188,5 +188,44 @@ class PopupTest(unittest.TestCase):
             self.assertIn(k, keys, k)
 
 
+
+class PetitionSwitchTest(unittest.TestCase):
+    """The owner's call of 2026-12-19: the doctrine may also answer petitions, as an opt-in switch, off by default."""
+
+    MOVES = "common/scripted_effects/te_pa_moves_effects.txt"
+
+    def test_the_switch_needs_the_doctrine_to_govern(self):
+        t = block(read(TRIGGERS), "te_pa_doc_answers")
+        self.assertIn("owner = { has_variable = te_pa_doc_pt }", t)
+        self.assertIn("te_pa_doc_governs = yes", t)
+
+    def test_the_end_asks_the_player_only_without_it(self):
+        close = block(read(self.MOVES), "te_pa_move_close")
+        self.assertRegex(close, r"is_ai = no\s*scope:te_pa_mv_firm = \{ te_pa_doc_answers = no \}\s*\}\s*"
+                                r"trigger_event = \{ id = \$EVENT\$ popup = yes \}")
+        ai = close[close.index("else = {"):]
+        self.assertIn("te_pa_move_ai_answer = { KIND = $KIND$ }", ai)
+        self.assertIn("post_notification = te_pa_move_doc_answered", ai)
+
+    def test_the_switch_is_no_rule(self):
+        sgui = block(read(SGUIS), "te_pa_doc_pt_sgui")
+        self.assertIn("te_pa_dr_flip = { VAR = te_pa_doc_pt }", sgui)
+        self.assertNotIn("te_pa_doc value", sgui)
+        self.assertIn("ai_is_valid = { always = no }", sgui)
+        self.assertIn("GetScriptedGui('te_pa_doc_pt_sgui')", read(TAB))
+
+    def test_off_by_default(self):
+        for rel in ("common/history", "common/on_actions", "events"):
+            for f in (ROOT / rel).rglob("*.txt"):
+                self.assertNotIn("name = te_pa_doc_pt ", f.read_text(encoding="utf-8-sig", errors="ignore"), f)
+
+    def test_its_text_is_there(self):
+        keys = loc_keys()
+        for k in ("te_pa_doc_pop_pt", "te_pa_doc_pt", "te_pa_doc_pt_tt", "te_pa_doc_pt_does_tt",
+                  "notification_te_pa_move_doc_answered_name", "notification_te_pa_move_doc_answered_desc",
+                  "notification_te_pa_move_doc_answered_tooltip"):
+            self.assertIn(k, keys)
+
+
 if __name__ == "__main__":
     unittest.main()
