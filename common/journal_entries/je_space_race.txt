@@ -1949,14 +1949,17 @@ je_space_race_interstellar_results = {
 		if = { limit = { NOT = { has_variable = sr_interstellar_transit_progress } } set_variable = { name = sr_interstellar_transit_progress value = 0 } }
 	}
 
+	# In percent of the transit (sr_interstellar_transit_percent): the goal is
+	# frozen at activation, and the transit's months can change after it (the
+	# target event may still be open; a dust-strike repair adds months).
 	current_value = {
-		value = sr_interstellar_transit_value
+		value = sr_interstellar_transit_percent
 	}
 
-	# Pins the goal at 132 months: see the file header.
+	# Pins the goal at 100: see the file header.
 	goal_add_value = {
-		value = 132
-		subtract = sr_interstellar_transit_value
+		value = 100
+		subtract = sr_interstellar_transit_percent
 	}
 
 	# Kept for the journal list (the entry's own goal bar is hidden in the panel
@@ -1974,6 +1977,22 @@ je_space_race_interstellar_results = {
 		}
 	}
 
+	# The probe lost in flight (sr_probe_transit_month's roll, 2026-12-18):
+	# no data comes. The milestone's reward stays. Ahead of the data outcome.
+	outcome = {
+		header = je_space_race_interstellar_results_lost_header
+		effect_header = je_space_race_interstellar_results_on_lost_header
+		color = "blue_negative"
+		conclusion_desc = je_space_race_interstellar_results_lost_conclusion_desc
+		trigger = {
+			has_variable = sr_probe_lost
+		}
+		effect = {
+			set_variable = { name = sr_interstellar_results_received value = yes }
+			remove_variable = sr_active_interstellar_results
+		}
+	}
+
 	outcome = {
 		header = je_space_race_interstellar_results_completion_header
 		effect_header = je_space_race_interstellar_results_on_completion_header
@@ -1981,7 +2000,8 @@ je_space_race_interstellar_results = {
 		conclusion_desc = je_space_race_interstellar_results_complete_conclusion_desc
 		trigger = {
 			has_variable = sr_interstellar_transit_progress
-			var:sr_interstellar_transit_progress >= 132
+			var:sr_interstellar_transit_progress >= sr_interstellar_transit_goal
+			NOT = { has_variable = sr_probe_lost }
 		}
 		effect = {
 			set_variable = { name = sr_interstellar_results_received value = yes }
@@ -2006,6 +2026,8 @@ je_space_race_interstellar_results = {
 			if = {
 				limit = { sr_space_race_on = yes }
 				change_variable = { name = sr_interstellar_transit_progress add = 1 }
+				# The mid-flight events and the loss roll (space_race_effects.txt).
+				sr_probe_transit_month = yes
 			}
 		}
 	}

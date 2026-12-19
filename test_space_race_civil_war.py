@@ -133,7 +133,7 @@ class ImmediateTests(unittest.TestCase):
                 self.assertIn(f"value = sr_{entry}_goal", goal)
                 self.assertIn(f"subtract = sr_progress_{entry}_value", goal)
         goal = _block(_block(JE, "je_space_race_interstellar_results"), "goal_add_value")
-        self.assertIn("subtract = sr_interstellar_transit_value", goal)
+        self.assertIn("subtract = sr_interstellar_transit_percent", goal)
 
     def test_no_entry_modifier_is_rebuilt(self):
         """Each milestone entry declares its approach, choice, cost and funding
@@ -276,7 +276,9 @@ class RewardTests(unittest.TestCase):
         defined = set(re.findall(r"^(sr_probe_\w+_data) = \{", MODIFIERS, re.M))
         self.assertEqual(granted, defined)
         synced = set(re.findall(r"MODIFIER = (\w+)", _block(EFFECTS, "sr_sync_probe_data")))
-        self.assertEqual(synced, defined)
+        # An international probe's partners hold each result's half-strength
+        # twin (<modifier>_shared, sr_grant_probe_data), synced the same way.
+        self.assertEqual(synced, defined | {f"{m}_shared" for m in defined})
 
     def test_colony_modifiers_are_recorded(self):
         # Each option records its specialization (sr_site_choose_spec), and
