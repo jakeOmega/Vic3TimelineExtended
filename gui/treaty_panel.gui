@@ -1263,13 +1263,12 @@ types treaty_panel_types
 			}
 
 			textbox = {
-				visible = "[Article.HasType('nuclear_arms_limitation')]"
 				parentanchor = vcenter
 				autoresize = yes
 				align = nobaseline
 				max_width = 65
 				using = elide_fontsize_min
-				text = "TE_ARTICLE_QUANTITY_UNIT_WARHEADS"
+				text = "TE_ARTICLE_QUANTITY_UNIT_SIGNED"
 
 				block "text_format" {
 					default_format = "#black"

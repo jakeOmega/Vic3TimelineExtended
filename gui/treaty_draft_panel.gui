@@ -1248,13 +1248,12 @@ types treaty_draft_panel_types
 						}
 
 						textbox = {
-							visible = "[ArticleDraft.HasType('nuclear_arms_limitation')]"
 							parentanchor = vcenter
 							autoresize = yes
 							align = nobaseline
 							max_width = 55
 							using = elide_fontsize_min
-							text = "TE_ARTICLE_QUANTITY_UNIT_WARHEADS"
+							text = "TE_ARTICLE_QUANTITY_UNIT"
 						}
 					}
 				}
