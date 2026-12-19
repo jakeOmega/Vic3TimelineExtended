@@ -34,5 +34,15 @@ on_yearly_events = {
 		# Cultural Exchange
 		8 = treaty_article_events.11	# Cultural exchange triumph (positive)
 		6 = treaty_article_events.12	# Cultural exchange backlash (negative)
+		# Free Port Concession, the conceding country
+		6 = treaty_article_events.13	# Duty-free goods inland
+		# Demilitarized Zone, the demilitarized country
+		6 = treaty_article_events.14	# Police in the zone
+		# Debt Receivership, the debtor
+		6 = treaty_article_events.15	# The commissioners' request
+		# Corporate Concessions, the granting country
+		6 = treaty_article_events.16	# A strike at the licensed firm
+		# Archaeological Concession or Excavation Permit, the host
+		6 = treaty_article_events.17	# Scholars at the dig
 	}
 }
