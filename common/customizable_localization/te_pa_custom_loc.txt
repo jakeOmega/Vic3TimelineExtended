@@ -8301,3 +8301,32 @@ te_pa_brief_tt = {
 	}
 }
 
+# The posture doctrine's name (te_pa_actions_effects.txt § The posture doctrine), on the tab's Standing Orders.
+te_pa_doc_name = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_doc ?= 1 }
+		localization_key = te_pa_doc_hands_off
+	}
+	text = {
+		trigger = { var:te_pa_doc ?= 2 }
+		localization_key = te_pa_doc_trust
+	}
+	text = {
+		trigger = { var:te_pa_doc ?= 3 }
+		localization_key = te_pa_doc_champions
+	}
+	text = {
+		trigger = { var:te_pa_doc ?= 4 }
+		localization_key = te_pa_doc_bargain
+	}
+	text = {
+		trigger = { var:te_pa_doc ?= 5 }
+		localization_key = te_pa_doc_custom
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_pa_doc_none
+	}
+}

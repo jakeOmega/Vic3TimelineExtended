@@ -346,7 +346,14 @@ te_pa_ord_follow_row = {
 	te_pa_ord_ours_row = yes
 	custom_tooltip = {
 		text = te_pa_ord_now_exempt_tt
-		scope:te_pa_row ?= { var:te_pa_r_firm ?= { te_pa_ord_exempt_now = yes } }
+		scope:te_pa_row ?= {
+			var:te_pa_r_firm ?= {
+				OR = {
+					te_pa_ord_exempt_now = yes
+					te_pa_doc_hand_now = yes
+				}
+			}
+		}
 	}
 }
 te_pa_ord_exempt_row = {
@@ -366,5 +373,73 @@ te_pa_ord_ours_row = {
 				owner = root
 			}
 		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The posture doctrine (te_pa_actions_effects.txt § The posture doctrine)
+# ---------------------------------------------------------------------------
+
+# Company scope: its government's doctrine sets its posture this month. A doctrine stands, a player governs (an AI
+# government derives postures its own way, te_pa_ai_posture), and the firm follows the standing orders with its posture
+# not set by hand since.
+te_pa_doc_governs = {
+	owner = {
+		has_variable = te_pa_doc
+		is_ai = no
+	}
+	te_pa_ord_exempt_now = no
+	NOT = { has_variable = te_pa_doc_hand }
+}
+
+# Company scope: its posture was set by hand while a doctrine stands, so the doctrine passes it over until the
+# government presses Follow on its page. Only while a doctrine stands: with none, the mark means nothing.
+te_pa_doc_hand_now = {
+	has_variable = te_pa_doc_hand
+	owner = { has_variable = te_pa_doc }
+}
+
+# Company scope: a rule in force restrains it. The restraining rules come before the favoring ones, so a firm both would
+# touch is Restrained.
+te_pa_doc_restrains = {
+	OR = {
+		AND = {
+			owner = { has_variable = te_pa_dr_cartel }
+			te_pa_holds_cartel = yes
+		}
+		AND = {
+			owner = { has_variable = te_pa_dr_big }
+			te_pa_v_power >= te_pa_doc_big_line
+		}
+		AND = {
+			owner = { has_variable = te_pa_dr_marg }
+			var:te_pa_ig_marginal ?= 1
+		}
+	}
+}
+
+# Company scope: a rule in force favors it.
+te_pa_doc_favors = {
+	OR = {
+		AND = {
+			owner = { has_variable = te_pa_dr_champ }
+			te_pa_v_power >= te_pa_doc_champ_line
+		}
+		AND = {
+			owner = { has_variable = te_pa_dr_gov }
+			var:te_pa_ig_gov ?= 1
+		}
+	}
+}
+
+# Country scope, the doctrine's button (te_pa_doc_sgui, scope:pick): the doctrine it picks is the one in force.
+te_pa_doc_in_force = {
+	OR = {
+		AND = { scope:pick = 0 NOT = { has_variable = te_pa_doc } }
+		AND = { scope:pick = 1 var:te_pa_doc ?= 1 }
+		AND = { scope:pick = 2 var:te_pa_doc ?= 2 }
+		AND = { scope:pick = 3 var:te_pa_doc ?= 3 }
+		AND = { scope:pick = 4 var:te_pa_doc ?= 4 }
+		AND = { scope:pick = 5 var:te_pa_doc ?= 5 }
 	}
 }

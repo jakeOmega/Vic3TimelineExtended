@@ -142,6 +142,9 @@ widget = {
 	### The privatize popup (te_pa_window.gui), on the same key (te_pa_pv_pick =
 	### privatize), over the window.
 	te_pa_pz_popup = {}
+	### The posture doctrine's popup (te_pa_tab.gui), from the tab's Standing
+	### Orders.
+	te_pa_doc_popup = {}
 	### Organizations Abroad (te_pa_movement.gui): from another country's
 	### organization or a foreign-backing operation's row.
 	te_pa_fb_act_popup = {}
