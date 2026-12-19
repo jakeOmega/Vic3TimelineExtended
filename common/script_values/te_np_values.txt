@@ -6,29 +6,11 @@
 
 # ---------------------------------------------------------------------------
 # The Judiciary card (te_judiciary_values.txt, te_jud_yearly_update): the
-# score's change at the next yearly update, +4 toward a higher ceiling and -10
-# toward a lower one, never past it. 0 while unseeded or settled.
+# score's change at the next yearly update, te_jud_yearly_step. 0 while
+# unseeded or settled.
 # ---------------------------------------------------------------------------
 te_np_jud_next = {
-	value = 0
-	if = {
-		limit = {
-			has_variable = te_judicial_independence
-			var:te_judicial_independence < te_jud_ceiling
-		}
-		value = te_jud_ceiling
-		subtract = var:te_judicial_independence
-		max = 4
-	}
-	else_if = {
-		limit = {
-			has_variable = te_judicial_independence
-			var:te_judicial_independence > te_jud_ceiling
-		}
-		value = te_jud_ceiling
-		subtract = var:te_judicial_independence
-		min = -10
-	}
+	value = te_jud_yearly_step
 }
 
 # 1 while the courts can strike down a forced law (te_jud_court_can_strike_laws:
