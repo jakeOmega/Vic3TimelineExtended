@@ -129,6 +129,18 @@ decaying ones come back at the share of their term left, read off a ladder of li
    counter at the loser's value, and the modifier is on the winner with roughly that many months left (within three
    months above six). If it is missing: `te_mon_cw_restore_timed` / `_decaying` in `te_monetary_civil_war_effects.txt`.
 
+## A dollarized AI re-founds its currency after ten quiet years (2026-12-19, proposal item 2)
+
+An AI almost never enacts the monetary law that ends dollarization, so `te_mon_credibility_monthly` re-founds it after
+120 months with no war and no default (`te_monetary_credibility_effects.txt`).
+
+1. **Some AI countries leave.** In a save from a game run a decade or more past this change, count dollarized AI countries
+   (`te_mon_dollarised = 1`) and how many hold `te_mon_dollarised_quiet_months`. Some that were dollarized and solvent
+   ten years before now hold their own currency with Currency Reform on. If none ever leave while their counters reach
+   120: the re-founding did not run, so check `in_default` and `is_at_war` read as expected on them. If they leave and
+   fall straight back into hyperinflation within a few years, raise `te_mon_refound_quiet_months` or add a deficit test
+   to the quiet month.
+
 ## Every intervention costs a little to switch, and the same (2026-11-14)
 
 The owner's rule: switching any intervention on and off again costs something, Moral Suasion and the other economies'
