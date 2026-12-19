@@ -1,0 +1,53 @@
+\uFEFF# ============================================================================
+# A BACKER'S STAKE (decolonization_events.24-.26)
+# A great power that armed a colony's rebels (.74.b) keeps a stake when the war
+# ends, scaled by what it sent (var:decol_iw_stake_sent, counted by the monthly
+# payment). Docs: docs/systems/mod_systems/decolonization.md § A Backer's Stake.
+# ============================================================================
+
+# What counts as a full stake: about twenty months at the payment's cap
+# (decol_iw_arms_monthly's max of 100,000).
+decol_stake_arms_full = 2000000
+
+# The stake's scale, from what was sent against a full stake, 0.1 to 1.
+# SCOPE: the backer.
+decol_stake_scale = {
+	value = 0
+	if = {
+		limit = { has_variable = decol_iw_stake_sent }
+		value = var:decol_iw_stake_sent
+		divide = decol_stake_arms_full
+	}
+	min = 0.1
+	max = 1
+}
+
+# Relations with the new country: a backer whose politics are not opposed to
+# theirs (country_has_opposed_ideology), and one whose are.
+decol_stake_relations_aligned = 40
+decol_stake_relations_opposed = 15
+
+# The arms left in the region, at a full stake, for this many days: a te_crim
+# Opportunity term (te_crim_o_arms) in each country holding the rebels' capital
+# or a state beside it, and decol_arms_leak_modifier on those states, decaying.
+decol_stake_leak_opportunity = 15
+decol_stake_leak_days = 3650
+
+# The te_crim term a settling stake leaves. SCOPE: any; scope:decol_stake_backer.
+decol_stake_leak_now = {
+	value = decol_stake_leak_opportunity
+	multiply = scope:decol_stake_backer.var:decol_iw_stake_scale
+}
+
+# The chance, in percent at a full stake, that the new country is later asked
+# whether to turn on its patron (.25, then .26 if their politics are opposed by
+# then), after five, ten or fifteen years.
+decol_stake_blowback_chance_full = 50
+decol_stake_blowback_chance = {
+	value = decol_stake_blowback_chance_full
+	multiply = scope:decol_stake_backer.var:decol_iw_stake_scale
+	round = yes
+}
+decol_stake_blowback_days_short = 1825
+decol_stake_blowback_days_mid = 3650
+decol_stake_blowback_days_long = 5475
