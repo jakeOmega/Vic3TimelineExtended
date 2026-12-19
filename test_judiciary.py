@@ -52,6 +52,7 @@ PAPER_COURT_LAWS = (
 DISPLAY_TYPES = (
     "country_judicial_independence_ceiling_add",
     "country_judicial_independence_ceiling_mult",
+    "country_judicial_independence_growth_add",
     "country_court_challenges_ignored_bool",
     "country_constitutional_law_enactment_success_add",
     "country_rights_law_enactment_success_add",
@@ -69,6 +70,7 @@ SPEC_LAWS = {
         "tech": [],
         "modifier": {
             "country_judicial_independence_ceiling_add": "10",
+            "country_judicial_independence_growth_add": "4",
             "country_legislative_override_capacity_add": "1",
             "country_authority_add": "50",
             "country_suppression_cost_mult": "-0.1",
@@ -80,6 +82,7 @@ SPEC_LAWS = {
         "tech": [],
         "modifier": {
             "country_judicial_independence_ceiling_add": "40",
+            "country_judicial_independence_growth_add": "4",
             "interest_group_ig_devout_pol_str_mult": "0.15",
             "state_bureaucracy_population_base_cost_factor_mult": "-0.05",
             "country_credit_standing_add": "0.005",
@@ -90,6 +93,7 @@ SPEC_LAWS = {
         "tech": ["rationalism"],
         "modifier": {
             "country_judicial_independence_ceiling_add": "70",
+            "country_judicial_independence_growth_add": "4",
             "country_suppression_cost_mult": "0.1",
             "state_bureaucracy_population_base_cost_factor_mult": "0.05",
             "country_legitimacy_from_votes_if_elected_add": "10",
@@ -101,6 +105,7 @@ SPEC_LAWS = {
         "tech": ["human_rights"],
         "modifier": {
             "country_judicial_independence_ceiling_add": "100",
+            "country_judicial_independence_growth_add": "4",
             "country_legislative_override_capacity_add": "-2",
             "country_suppression_cost_mult": "0.25",
             "state_bureaucracy_population_base_cost_factor_mult": "0.05",
@@ -113,6 +118,7 @@ SPEC_LAWS = {
         "tech": ["civil_rights_movement"],
         "modifier": {
             "country_judicial_independence_ceiling_add": "100",
+            "country_judicial_independence_growth_add": "4",
             "country_legislative_override_capacity_add": "-3",
             "country_suppression_cost_mult": "0.4",
             "state_bureaucracy_population_base_cost_factor_mult": "0.05",
@@ -133,6 +139,7 @@ SPEC_LAWS = {
         "tech": ["generative_ai"],
         "modifier": {
             "country_judicial_independence_ceiling_add": "60",
+            "country_judicial_independence_growth_add": "4",
             "state_bureaucracy_population_base_cost_factor_mult": "-0.1",
             "country_override_with_algorithmic_governance_add": "2",
         },
@@ -317,6 +324,7 @@ class ScoreDefinitionsTest(unittest.TestCase):
     def test_loc(self):
         keys = _loc_keys()
         for key in ("concept_judicial_independence", "te_judicial_independence", "te_jud_votes_legitimacy",
+                    "te_jud_literate_public", "te_jud_wartime",
                     "te_jud_unelected_authority", "te_jud_algorithmic_capture", "te_jud_court_overhaul",
                     "te_jud_constitutional_challenge", "te_jud_supremacy_challenge"):
             self.assertIn(key, keys)
@@ -326,10 +334,19 @@ class ScoreDefinitionsTest(unittest.TestCase):
 EFFECTS = os.path.join(REPO, "common", "scripted_effects", "te_judiciary_effects.txt")
 ON_ACTIONS = os.path.join(REPO, "common", "on_actions", "te_judiciary_on_actions.txt")
 HISTORY = os.path.join(REPO, "common", "history", "extra_history.txt")
+NP_VALUES = os.path.join(REPO, "common", "script_values", "te_np_values.txt")
+# Item 5 of the 2026-12-18 proposals: the laws that move the score's growth.
+GROWTH_LINES = {
+    "law_protected_speech": "2", "law_right_of_assembly": "1", "law_censorship": "-1",
+    "law_outlawed_dissent": "-2", "law_landed_voting": "1", "law_wealth_voting": "1",
+    "law_census_voting": "1", "law_universal_suffrage": "1", "law_labour_suffrage": "1",
+    "law_guaranteed_liberties": "1", "law_secret_police": "-2", "law_shinsengumi": "-2",
+    "law_third_section": "-2", "law_okhrana": "-2", "law_extraordinary_commission": "-2",
+}
 SCALED = ("te_judicial_independence", "te_jud_votes_legitimacy", "te_jud_unelected_authority",
           "te_jud_algorithmic_capture")
 MULT_VARS = ("te_jud_modifier_mult", "te_jud_votes_mult", "te_jud_authority_mult", "te_jud_capture_mult",
-             "te_jud_overhaul_mult")
+             "te_jud_overhaul_mult", "te_jud_literacy_mult")
 
 
 def _script_files():
@@ -363,10 +380,36 @@ class ScoreScriptTest(unittest.TestCase):
         self.assertIn("has_law = law_type:law_algorithmic_governance", block)
 
     def test_yearly_step(self):
+        # Item 5 of the 2026-12-18 proposals: the step is the growth line,
+        # never past the ceiling going up, -10 (or the growth) above it, and
+        # never below 0.
         block = _block(_read(EFFECTS), "te_jud_yearly_update")
-        self.assertIn("add = 4", block)
-        self.assertIn("subtract = 10", block)
-        self.assertEqual(block.count("value = te_jud_ceiling"), 2, "both directions stop at the ceiling")
+        self.assertIn("add = te_jud_yearly_step", block)
+        values = _read(VALUES)
+        self.assertIn("value = modifier:country_judicial_independence_growth_add", _block(values, "te_jud_growth"))
+        step = _block(values, "te_jud_yearly_step")
+        self.assertIn("max = te_jud_growth", step)
+        self.assertIn("max = -10", step)
+        self.assertEqual(step.count("min = te_jud_erosion_floor"), 2, "erosion stops at 0")
+        self.assertIn("min = te_jud_overhaul_floor", step)
+        self.assertIn("value = te_jud_yearly_step", _block(_read(NP_VALUES), "te_np_jud_next"))
+
+    def test_growth_sources(self):
+        # The laws that move the growth, each on its own tooltip, and the two
+        # conditions te_jud_refresh applies.
+        injected = _parse(INJECTIONS)
+        for law, value in GROWTH_LINES.items():
+            body = _body(injected["INJECT:" + law])
+            with self.subTest(law=law):
+                self.assertEqual(_modifier(body).get("country_judicial_independence_growth_add"), value)
+        liquid = _modifier(_body(_parse(EXTRA_LAWS)["law_liquid_democracy"]))
+        self.assertEqual(liquid.get("country_judicial_independence_growth_add"), "1")
+        mods = {k: _body(v) for k, v in _parse(MODIFIERS).items()}
+        self.assertEqual(_body(mods["te_jud_literate_public"]["country_judicial_independence_growth_add"]), "1")
+        self.assertEqual(_body(mods["te_jud_wartime"]["country_judicial_independence_growth_add"]), "-2")
+        refresh = _block(_read(EFFECTS), "te_jud_refresh")
+        self.assertIn("multiplier = var:te_jud_literacy_mult", refresh)
+        self.assertIn("is_at_war = yes", refresh)
 
     def test_spend_floors_at_zero(self):
         block = _block(_read(EFFECTS), "te_jud_spend")

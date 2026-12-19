@@ -196,9 +196,11 @@ SECTIONS = {
 ROWS = {
     # The courts' standing and the court law's scaled lines (te_jud_refresh):
     # Statutory Courts' votes or authority line, Algorithmic Jurisprudence's
-    # capture of the override. The Court Overhaul is timed and stays in the list.
+    # capture of the override, and the score's growth from a literate public and
+    # a war. The Court Overhaul is timed and stays in the list.
     "judicial_independence": ("governance", ("te_judicial_independence", "te_jud_votes_legitimacy",
-                                             "te_jud_unelected_authority", "te_jud_algorithmic_capture")),
+                                             "te_jud_unelected_authority", "te_jud_algorithmic_capture",
+                                             "te_jud_literate_public", "te_jud_wartime")),
     "algorithmic_mandate": ("governance", ("algorithmic_mandate",)),
     "wealth_concentration": ("society", ("inh_great_fortunes", "inh_dispersed_wealth")),
     "construction_cost": ("economy", ("construction_cost_scaling*",)),
@@ -636,6 +638,8 @@ NOT_A_ROW = {
     "country_legislative_override_capacity_add": "row: Legislative Override Capacity, the section's first",
     "country_legitimacy_govt_total_votes_add": "row: Judicial Independence (Statutory Courts' votes line)",
     "political_movement_radicalism_from_enactment_disapproval_mult": "row: Judicial Independence",
+    "country_judicial_independence_growth_add": "row: Judicial Independence (the score's growth), and the National "
+                                                "Politics tab's Judiciary card",
     "country_max_weekly_construction_progress_add": "row: Private Construction",
     "state_*_investment_pool_contribution_add": "row: Private Construction (Overinvestment's pool contributions); the "
                                                 "Robot Tax's and the Automation Dividend's own lines in the Economy list",
