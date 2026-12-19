@@ -480,7 +480,7 @@ figure, such as legitimacy, still name every source.
 The Politics panel has a fifth tab, National Politics, also in the Timeline
 Extended window and, for any country, in National Info. It gives each of the
 country's national political systems a card: its score and where it is heading,
-what drives it, and what it does now. Two boxes at the top sum them up.
+what drives it, and what it does now. Boxes at the top sum them up.
 
 The Judiciary card shows [Judicial Independence](06-politics.md#the-mods-new-laws) heading
 for its ceiling, with next year's change, where the ceiling comes from, whether
@@ -495,7 +495,11 @@ nativist unrest. Under Private Actors, the Regional Diversity card shows your
 [Regional Diversity](03-economy.md#regional-blocs) with what each kind of
 difference adds, the states most unlike the rest and why, the drag or cohesion
 each state-power law would make of it, and what it does to you now, with any
-relief your cooperative regional blocs give.
+relief your cooperative regional blocs give. From Industrial Robotics, the
+Displaced Workers card shows your automated share, its rise so far this year,
+the workers machines have put out of work, and what moves them:
+unemployment, your [automation law](06-politics.md#automation-policy) and the
+pace at which the displaced find other work.
 
 ## How the guide is organized
 

@@ -13,11 +13,16 @@
 #      released country) counts its automated share. Everyone else skips the
 #      walk. The gate is the laws' technology so that Displaced Workers never
 #      runs where no law can answer it.
-#   2. Displacement's year: every twelfth count takes the share's rise since
-#      the count a year before (te_ap_disp_rise). The first count, in a new
-#      country or an old save, only sets the baseline, so what is already
-#      automated never counts as a rise. The multiplier is worked out every
-#      count, so a change of law shows within a month.
+#   2. Displaced Workers' pool (te_ap_disp_pool): the levels that switched
+#      to a robotic or AI-managed method since last month, the automated
+#      levels above their high-water mark (te_ap_disp_mark), over the
+#      automatable levels, scaled by the country's unemployment and by the
+#      law, join the pool; the pool drains each month. New buildings and
+#      conquered states raise the mark uncounted. The first count, in a new
+#      country or an old save, only sets the mark, so what is already
+#      automated never counts. The year's bookkeeping (te_ap_share_year_ago,
+#      te_ap_disp_months, te_ap_disp_rise, te_ap_disp_year_added) is for the
+#      readouts only: the National Politics tab's rise so far this year.
 #   3. Each modifier is removed, then re-added with its multiplier while its
 #      law holds. A same-name add_modifier stacks, so the removal comes first,
 #      every month.
@@ -34,15 +39,45 @@ te_ap_monthly_update = {
 				has_law = law_type:law_human_labor_quotas
 			}
 		}
-		# Last month's count, for the self-check's "before".
+		# Last month's count, for the self-check's "before" and the pool's
+		# switched levels.
 		if = {
 			limit = { has_variable = te_ap_automated }
 			set_variable = { name = te_ap_automated_prev value = var:te_ap_automated }
+		}
+		if = {
+			limit = { has_variable = te_ap_automatable }
+			set_variable = { name = te_ap_automatable_prev value = var:te_ap_automatable }
 		}
 		set_variable = { name = te_ap_automatable value = te_ap_automatable_levels }
 		set_variable = { name = te_ap_automated value = te_ap_automated_levels }
 		set_variable = { name = te_automation_share value = te_ap_share_value }
 		set_variable = { name = te_ap_dividend_scale value = te_ap_dividend_scale_value }
+		# Displaced Workers' pool.
+		set_variable = { name = te_ap_disp_unemp value = te_ap_unemp_share_value }
+		set_variable = { name = te_ap_disp_new value = 0 }
+		if = {
+			limit = {
+				has_variable = te_ap_disp_mark
+				has_variable = te_ap_automated_prev
+				has_variable = te_ap_automatable_prev
+			}
+			set_variable = { name = te_ap_disp_mark value = te_ap_disp_mark_grown_value }
+			set_variable = { name = te_ap_disp_switched value = te_ap_disp_switched_value }
+			set_variable = { name = te_ap_disp_new value = te_ap_disp_inflow_value }
+		}
+		else = {
+			# The first count: the baseline.
+			set_variable = { name = te_ap_disp_mark value = var:te_ap_automated }
+			set_variable = { name = te_ap_disp_switched value = 0 }
+		}
+		if = {
+			limit = { NOT = { has_variable = te_ap_disp_pool } }
+			set_variable = { name = te_ap_disp_pool value = te_ap_disp_pool_seed_value }
+		}
+		set_variable = { name = te_ap_disp_pool value = te_ap_disp_pool_next_value }
+		set_variable = { name = te_ap_disp_mark value = te_ap_disp_mark_next_value }
+		# The year, for the readouts.
 		if = {
 			limit = {
 				OR = {
@@ -53,14 +88,23 @@ te_ap_monthly_update = {
 			set_variable = { name = te_ap_share_year_ago value = var:te_automation_share }
 			set_variable = { name = te_ap_disp_months value = 0 }
 			set_variable = { name = te_ap_disp_rise value = 0 }
+			set_variable = { name = te_ap_disp_year_added value = 0 }
 		}
 		else = {
 			change_variable = { name = te_ap_disp_months add = 1 }
+			if = {
+				limit = { NOT = { has_variable = te_ap_disp_year_added } }
+				set_variable = { name = te_ap_disp_year_added value = 0 }
+			}
 			if = {
 				limit = { var:te_ap_disp_months >= 12 }
 				set_variable = { name = te_ap_disp_rise value = te_ap_disp_rise_value }
 				set_variable = { name = te_ap_share_year_ago value = var:te_automation_share }
 				set_variable = { name = te_ap_disp_months value = 0 }
+				set_variable = { name = te_ap_disp_year_added value = 0 }
+			}
+			else = {
+				change_variable = { name = te_ap_disp_year_added add = var:te_ap_disp_new }
 			}
 		}
 		set_variable = { name = te_ap_displacement_scale value = te_ap_displacement_scale_value }

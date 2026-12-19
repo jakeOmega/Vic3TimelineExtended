@@ -30,7 +30,12 @@ ahead, raised if they fall short.
 7. **The observer run** (spec § 7.1 sizes the magnitudes from it): for the
    leading great powers, the share at eras 11, 12 and 13, which Automation
    Policy law each holds, and its tax income and lower-strata standard of
-   living beside a country under Unrestricted Automation.
+   living beside a country under Unrestricted Automation. Also, from the same
+   run (2026-12-18): which AI countries hold Human Labor Quotas and their
+   automated share the month before they took it (the AI guard,
+   `te_ap_ai_quotas_weight`, should keep it to countries near 0), and each
+   great power's Displaced Workers pool (`te_ap_disp_pool`) at those eras, to
+   size `TE_AP_DISP_UNEMP_FULL` and the drain.
 
 ### Self-checks
 
