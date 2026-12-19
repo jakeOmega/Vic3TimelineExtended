@@ -61,6 +61,7 @@ MONETARY_FILES = [
     ("common", "scripted_effects", "te_monetary_fx_effects.txt"),
     ("common", "scripted_effects", "te_monetary_arrangement_effects.txt"),
     ("common", "scripted_effects", "te_monetary_union_effects.txt"),
+    ("common", "scripted_effects", "te_monetary_credibility_effects.txt"),
     ("common", "scripted_guis", "te_monetary_sguis.txt"),
     ("common", "on_actions", "te_monetary_on_actions.txt"),
     ("events", "te_peg_events.txt"),

@@ -671,6 +671,14 @@ Targeting to the Dual Mandate to Growth, expected inflation rises by half a
 point and the Looser Mandate modifier adds half a point of risk premium, fading
 over two years. A tighter rule earns nothing at once, and Inflation Targeting's
 extra credibility takes two years to build and is gone the month you leave it.
+
+Lenders also remember how your government has treated its bank. Where the bank
+sets its own rate, affirming its independence in the Central Bank Independence
+Debate builds credibility, which holds expected inflation nearer the target.
+Overriding the bank there, and each step of loosening the mandate, spends it.
+The record fades by half in about six years, and at its best or worst it is
+worth about a step of law: it adds up to 0.15 to the credibility your laws give,
+or takes up to 0.15 away.
 An AI bank moves to Growth at war or deep in debt and back to the Dual Mandate
 in peace, and waits out the same year between changes.
 
@@ -958,7 +966,7 @@ inherits](06-politics.md#who-inherits)) falls 5 when the crisis fires.
 | Option | Effect |
 |---|---|
 | Currency reform: "Call in every note. We begin again." | Inflation and expectations reset to 5%; printing stops; the investment pool is wiped out; Dynastic Wealth falls 5 more; middle and upper strata radicalize; Currency Reform adds 5 points of risk premium for ten years |
-| Dollarize: "Let them keep the foreign money. They already have." | A Dollarized Economy: inflation drops to the bank's target, but the dial and money printing are gone and minting falls 75%. Enacting any monetary law brings back your own currency, with inflation at 5% and ten years of Currency Reform; Command Economy ends it free |
+| Dollarize: "Let them keep the foreign money. They already have." | A Dollarized Economy: inflation drops to the bank's target, but the dial and money printing are gone and minting falls 75%. Enacting any monetary law brings back your own currency, with inflation at 5% and ten years of Currency Reform; Command Economy ends it free. An AI country does the same by itself after ten years with no war and no default |
 | Wait: "It will pass. Everything passes." | Nothing; if inflation is still 50% or more in two years, the crisis fires again and takes another 5 |
 
 ### Monetary treaty articles

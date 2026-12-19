@@ -108,6 +108,14 @@ te_monetary_monthly_on_action = {
 			}
 			remove_variable = te_mon_cw_bank_taken
 		}
+		# Credibility's stock fades, and a dollarized AI's quiet years count
+		# toward re-founding its currency (te_monetary_credibility_effects.txt).
+		# After the update: the re-founding writes inflation state, which the
+		# update must not see half-way.
+		if = {
+			limit = { te_mon_full_system = yes }
+			te_mon_credibility_monthly = yes
+		}
 	}
 }
 

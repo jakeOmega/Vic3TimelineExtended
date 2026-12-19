@@ -148,6 +148,8 @@ te_monetary_leave_full_system = {
 	te_mon_forget_variable = { VAR = te_cost_push }
 	te_mon_forget_variable = { VAR = te_inflation_band }
 	te_mon_forget_variable = { VAR = te_mon_dollarised }
+	te_mon_forget_variable = { VAR = te_mon_dollarised_quiet_months }
+	te_mon_forget_variable = { VAR = te_mon_cred_stock }
 	te_mon_forget_variable = { VAR = te_fx_index }
 	te_mon_forget_variable = { VAR = te_fx_shadow }
 	te_mon_forget_variable = { VAR = te_fx_avg }
