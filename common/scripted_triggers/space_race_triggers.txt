@@ -76,13 +76,19 @@ sr_is_space_power = {
 	exists = capital
 }
 
-# AI participation gate: only the top ~3 countries by prestige should pursue space race
-# Players can always participate regardless
+# Whether a country running a milestone moves it: everyone, since 2026-12-18
+# (owner's proposals, Space race 4). Until then an AI moved its milestones only
+# while in the world's top three by ranking, a rule older than the AI's
+# mission budget (2026-11-15; sr_ai_mission_budget_effects.txt), which now
+# holds what an AI's program costs to a share of its income and pulls a
+# program it can't pay for down. The yearly self-check sr_ai_space_solvency
+# (sr_ai_space_solvency_self_check) names any AI that keeps a program funded
+# in default or deep in debt. Kept as a trigger, read at about 80 sites (the
+# milestones' tick, the Rivals rows, the approach costs, the decisions' and
+# buttons' AI weights, Cede Colony), as the one place a later rule for who
+# races goes.
 sr_ai_should_participate = {
-	OR = {
-		is_player = yes
-		global_country_ranking <= 3
-	}
+	always = yes
 }
 
 # An AI that keeps up its colonies (colony management design § 3): a holder of
