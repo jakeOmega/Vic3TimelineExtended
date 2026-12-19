@@ -549,7 +549,9 @@ class StructureTest(unittest.TestCase):
         # box's reader, te_pa_campaign_values.txt
         # (organizations A1b: the row's chips and the page's actions, te_pa_osa_values.txt)
         # (the tab redesign's PR 4: the overview's movement and container lines, te_pa_ov_*, beside the rows' values)
-        for name in ("window", "trust", "tech", "protect", "core", "actions", "favor", "campaign", "osa", "ma", "ca", "pz"):
+        # (the national balance sheet: the firms' account's readers in the Year in Brief, te_pa_brief_values.txt)
+        for name in ("window", "trust", "tech", "protect", "core", "actions", "favor", "campaign", "osa", "ma", "ca", "pz",
+                     "brief"):
             path = os.path.join(REPO, "common", "script_values", f"te_pa_{name}_values.txt")
             values |= set(re.findall(r"(?m)^(te_pa_\w+) = ", _read(path)))
         # the customizable localizations the row's cells call (te_pa_row_goal_short, te_pa_reason_keyword)
@@ -618,11 +620,10 @@ class OverviewActorsTest(unittest.TestCase):
         self.assertIn("te_pa_tab_prospering", self.loc["te_pa_ov_cond_word"])
         self.assertIn("te_pa_tab_failing", self.loc["te_pa_ov_cond_fig"])
         self.assertIn("te_pa_ov_goal_short", self.loc["te_pa_ov_goal_line"])
-        # the firms' two lines under the grid, each only with a firm; the network's line apart
-        firms = "GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_tab_firms'), '(CFixedPoint)0' )"
-        for hover in ("te_pa_ov_kb_tt", "te_pa_ov_rs_tt"):
-            at = self.panel.index(f'tooltip = "{hover}"')
-            self.assertIn(f'visible = "[{firms}]"', self.panel[at - 200:at])
+        # the firms' two lines that stood under the grid moved to the firms' account (the Year in Brief); the network's
+        # line stays
+        for hover in ("te_pa_bs_kb_tt", "te_pa_ov_rs_tt"):
+            self.assertNotIn(f'tooltip = "{hover}"', self.panel)
         self.assertIn("ScriptValue('te_pa_ov_crim_n')", self.panel)
 
     def test_the_movement_line_reads_the_rows(self):

@@ -374,6 +374,7 @@ te_pa_relief_credit = {
 		if = {
 			limit = { var:te_pa_rl_credit > 0 }
 			te_pa_income = { AMOUNT = var:te_pa_rl_credit SRC = relief }
+			te_pa_bs_note = { K = pay AMOUNT = var:te_pa_rl_credit }
 			if = {
 				limit = { NOT = { has_variable = te_pa_rl_paid } }
 				set_variable = { name = te_pa_rl_paid value = 0 }

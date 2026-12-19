@@ -745,8 +745,8 @@ workers or a concession, is its own and takes nothing more from the pool, and a
 firm dissolved returns its Funds to the pool. What a firm keeps back is its
 Investment Reduction, money your pool does not invest: its Funds hover gives it
 at last quarter's rate, as a yearly sum and as a share of the pool's income, and
-the Investment Reduction line in the tab's overview gives the total for all your
-firms.
+the kept-back line of the firms' account in the Year in Brief gives the total for
+all your firms.
 Connections, from 0 to 100, are its reach into government: they grow with its
 years and while its executive's interest group is in government, fade a little
 each quarter, and pay for stalling or speeding a law and for a captured
@@ -795,9 +795,8 @@ firms and how many are prospering and failing; Market Power names the firm with
 the most and its figure, and the goal most of your firms pursue; Organizations
 counts your organizations and gives the furthest stage any has reached and the
 highest militancy among them; Regional Blocs counts your blocs and gives the
-highest Regional Leverage among them. Under the boxes, two lines give what your
-firms keep back from the investment pool and the research they funded over the
-last year, and another counts any criminal network. While one of your firms has a petition under way, the petition
+highest Regional Leverage among them. Under the boxes, a line counts any
+criminal network. While one of your firms has a petition under way, the petition
 box sits under the overview (see [Petitions and the state's
 actions](#petitions-and-the-states-actions)). Under it come the Year in Brief,
 Standing Orders, which holds the two policies that act on your firms each month
@@ -898,6 +897,17 @@ organization was found or barred. Each line names the actor that did
 the most of it and how much, and counts apart what was done by authors still
 unknown. The tax line adds an estimate of the revenue lost to tax refusals,
 parallel administrations and attacks on tax offices.
+
+Under those lines, the firms' account sums what your firms cost and gave the
+country over the same year, each figure measured as the money or the work moved:
+what they kept back from the investment pool, what the treasury paid them
+through Tax Exemptions, relief lines and Guaranteed Procurement, what they paid
+it through the Levy and the Golden Share, and the net of those; then the
+research they funded, the levels they built through Build Works, and how many
+ran a laboratory as the year ended. One line a firm gives its own net, with the
+rest in its hover. Compare a firm's line the year before and the year after you
+favor or restrain it to see whether the change paid off. Hovering the kept-back
+and research lines also gives their current rates.
 
 The Ledger, collapsed until you open it, lists the last 20 things your firms
 did, newest first: a new goal and why, a new executive, a firm failing or

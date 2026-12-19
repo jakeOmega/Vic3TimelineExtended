@@ -627,6 +627,8 @@ WALKS = {
     "te_pa_di_n1": {"every_in_list:te_pa_di_p1": ["di"]},
     "te_pa_di_n2": {"every_in_list:te_pa_di_p2": ["di"]},
     "te_pa_di_n3": {"every_in_list:te_pa_di_p3": ["di"]},
+    # the firms' account's roll (te_pa_brief_effects.txt): the country's own firms, with a record
+    "te_pa_bs_roll": {"every_company": ["firm"]},
     "te_pa_brief_roll_one": {"any_in_list:te_pa_br_who": ["brief"], "ordered_in_list:te_pa_br_who": ["brief"],
                              "every_in_list:te_pa_br_who": ["brief"]},
     # S2: the chassis walks a movement actor too (§ 7.3: 6 sites in 4 definitions; S2 wrote five siblings, each a root
