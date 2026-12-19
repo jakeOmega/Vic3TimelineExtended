@@ -102,7 +102,7 @@ class ActTests(unittest.TestCase):
                          r"limit = \{ has_variable = ch_act_renaissance \}\n\t\t\tmultiply = ch_renaissance_benchmark_mult")
         self.assertRegex(read(VALUES), r"(?m)^ch_renaissance_benchmark_mult = 0\.5$")
         census = block(read(SPECIALTY_EFFECTS), "ch_sp_census_one")
-        self.assertEqual(census.count("change_variable = { name = ch_sp_$K$_est add = ch_sp_est_step_up }"), 2)
+        self.assertEqual(census.count("change_variable = { name = ch_sp_$K$_est add = ch_sp_est_step }"), 2)
 
     def test_timed_modifiers_are_removed_before_they_are_added(self):
         """A same-name add_modifier stacks."""

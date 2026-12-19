@@ -3902,8 +3902,9 @@ types cultural_hegemony_widget_types
 	### Specialties (spec § 11.4): the slot row, then World Specialties. The
 	### row holds a tile for each chosen specialty (ch_sp_<k>_state 2, or 3
 	### for the Signature), in catalog order, then one for each free slot and
-	### one for each slot a medium has yet to open (ch_sp_lock_*): six in all
-	### once the Ministry of Culture is held. A tile's click on our own
+	### one for each slot a medium has yet to open (ch_sp_lock_*): six in all.
+	### Without the Ministry of Culture a line above them says establishment
+	### rises at half speed (ch_sp_est_step). A tile's click on our own
 	### country opens the picker (te_ch_sp_picker_popup) through
 	### ch_specialty_sgui, op k*10+3 to replace specialty k or 998 for an
 	### empty slot; its x takes the specialty out (k*10+1) or ends the
@@ -3942,12 +3943,11 @@ types cultural_hegemony_widget_types
 				maximumsize = { 480 -1 }
 				align = hcenter|nobaseline
 				using = ch_fontsize_row
-				text = "je_ch_sp_needs_ministry"
+				text = "je_ch_sp_no_ministry"
 			}
 
 			### The slot row: 6 x 76 + 5 x 4 = 476.
 			flowcontainer = {
-				visible = "[Not(GetScriptedGui('ch_ministry_missing_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ))]"
 				parentanchor = hcenter
 				direction = horizontal
 				ignoreinvisible = yes

@@ -361,6 +361,8 @@ je_cultural_hegemony = {
 		}
 		effect = {
 			ch_shut_down_programmes = yes
+			# specialties: every slot empties; establishment stays and fades
+			ch_sp_clear = { ALL = yes }
 			ch_remove_hegemon_model_pressure = yes
 			# For the net's log line (ended_before=yes), removed at the add.
 			set_variable = ch_reopen_at_gate
