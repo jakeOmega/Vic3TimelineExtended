@@ -165,7 +165,8 @@ HOST_OWN = {
     "te_pa_resume": {"te_pa_pl_back_until", "te_pa_pl_set_month", "te_pa_pl_speed_month", "te_pa_pl_until",
                      "te_pa_press_disc_month", "te_pa_rv_again",
                      # the late-era holdings' waits (te_pa_late_effects.txt)
-                     "te_pa_lch_again", "te_pa_sec_again", "te_pa_lob_again"},
+                     "te_pa_lch_again", "te_pa_sec_again", "te_pa_lob_again",
+                     "te_pa_dat_again"},
     "te_pa_resume_world": {"te_pa_st_cboy_until", "te_pa_st_csab_until", "te_pa_st_strike_until"},
 }
 

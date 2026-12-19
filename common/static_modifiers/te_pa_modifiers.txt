@@ -451,3 +451,11 @@ te_pa_lch_home = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
 	goods_output_launch_capacity_mult = 1
 }
+
+# The late-era holdings' Data Platform (te_pa_late_effects.txt, te_pa_late_country_end): under Intrusive Surveillance
+# the strongest platform among a country's firms raises its Intelligence Capacity, a unit of 1 with te_pa_dat_mod_mult
+# (up to te_pa_dat_intel_most at strength 100) as its multiplier. Removed by te_pa_late_teardown.
+te_pa_dat_home = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_intelligence_capacity_mult = 1
+}

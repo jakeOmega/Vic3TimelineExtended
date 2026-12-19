@@ -2900,6 +2900,9 @@ types te_pa_window_types
 		te_pa_card_lob = {
 			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_lob'), '(CFixedPoint)0' )]"
 		}
+		te_pa_card_dat = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_dat'), '(CFixedPoint)0' )]"
+		}
 	}
 
 	### The third pass's Favor (te_pa_favor_effects.txt, F3 and F5): calling in

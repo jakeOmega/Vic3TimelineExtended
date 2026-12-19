@@ -438,14 +438,14 @@ class RowsTest(unittest.TestCase):
         # (ten: holding requests step 4 added an organization's local's, lc, which no row copies: the page's Locals
         # rows are the state card's kind-9 lines, te_pa_k_lc_mv)
         # (eleven: the late-era holdings' Launch Provider, lch, te_pa_late_effects.txt; twelve: the Security
-        # Contractor, sec; thirteen: the Lobbying Office, lob)
-        assert len(terms) == 13, terms
+        # Contractor, sec; thirteen: the Lobbying Office, lob; fourteen: the Data Platform, dat)
+        assert len(terms) == 14, terms
         # the late-era holdings: the sync calls te_pa_late_row, which copies each through te_pa_late_row_one = { H }
         late_text = (ROOT / "common/scripted_effects/te_pa_late_effects.txt").read_text(encoding="utf-8-sig")
         p = ParadoxFileParser()
         late_parsed = p.parse_object(p.tokenize("{" + late_text + "}"))[0]
         late_hs = [dict(items(v))["H"] for k, v in walk(late_parsed["te_pa_late_row"][1]) if k == "te_pa_late_row_one"]
-        assert late_hs == ["lch", "sec", "lob"], late_hs
+        assert late_hs == ["lch", "sec", "lob", "dat"], late_hs
         for h in late_hs:
             p = ParadoxFileParser()
             bodies.append(p.parse_object(p.tokenize("{" + late_text.replace("$H$", h) + "}"))[0][

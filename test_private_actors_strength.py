@@ -384,24 +384,23 @@ class BuyingTest(unittest.TestCase):
         order = block(self.text, "te_pa_strength_buy_order")
         # the late-era holdings (te_pa_late_effects.txt): the Launch Provider first under A Technical Lead, before the
         # laboratory, the Security Contractor first under Security of Its Assets Abroad, and both last under the others
-        for goal, first in ((3, "sec"), (4, "lob"), (6, "town"), (7, "lch")):
+        for goal, first in ((3, "sec"), (4, "lob"), (5, "dat"), (6, "town"), (7, "lch")):
             at = order.index(f"var:te_pa_goal ?= {goal}")
             branch = inner(order, order.rfind("if = {", 0, at))
             # step 3 of the holding requests: a town, foundation and laboratory buy on each record (te_pa_rec_buy)
             buys = re.findall(r"te_pa_(?:strength|rec)_buy = \{ H = (\w+) N = \$N\$ \}", branch)
             with self.subTest(goal=goal):
                 self.assertEqual(buys[0], first)
-                self.assertEqual(sorted(buys), sorted(["cartel", "found", "press", "lab", "town", "lch", "sec", "lob"]))
+                self.assertEqual(sorted(buys), sorted(["cartel", "found", "press", "lab", "town", "lch", "sec", "lob", "dat"]))
+                # after the first, the late ones close every branch in their fixed order
+                late = [h for h in ("lch", "sec", "lob", "dat") if h != first]
+                self.assertEqual(buys[-len(late):], late)
                 if goal == 7:
                     self.assertEqual(buys[1], "lab")
-                    self.assertEqual(buys[-2:], ["sec", "lob"])
-                elif goal == 3:
-                    self.assertEqual(buys[-2:], ["lch", "lob"])
                 elif goal == 4:
                     self.assertEqual(buys[1], "press")
-                    self.assertEqual(buys[-2:], ["lch", "sec"])
-                else:
-                    self.assertEqual(buys[-3:], ["lch", "sec", "lob"])
+                elif goal == 5:
+                    self.assertEqual(buys[1], "cartel")
         self.assertNotIn("H = reg", order)
 
     def test_every_spend_names_its_use(self):

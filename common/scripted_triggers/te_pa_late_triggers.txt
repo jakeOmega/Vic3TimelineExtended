@@ -27,6 +27,8 @@ te_pa_can_found_sec_but_money = { te_pa_late_can_found_but_money = { H = sec } }
 te_pa_can_found_sec = { te_pa_late_can_found = { H = sec } }
 te_pa_can_found_lob_but_money = { te_pa_late_can_found_but_money = { H = lob } }
 te_pa_can_found_lob = { te_pa_late_can_found = { H = lob } }
+te_pa_can_found_dat_but_money = { te_pa_late_can_found_but_money = { H = dat } }
+te_pa_can_found_dat = { te_pa_late_can_found = { H = dat } }
 
 # Diversifying (te_pa_trust_triggers.txt § Diversifying): a first of the kind once every holding at home is full.
 te_pa_dv_can_lch = {
@@ -41,12 +43,17 @@ te_pa_dv_can_lob = {
 	te_pa_dv_first = { H = lob }
 	te_pa_can_found_lob = yes
 }
+te_pa_dv_can_dat = {
+	te_pa_dv_first = { H = dat }
+	te_pa_can_found_dat = yes
+}
 # Any late kind open to diversifying (te_pa_can_diversify).
 te_pa_late_can_diversify = {
 	OR = {
 		te_pa_dv_can_lch = yes
 		te_pa_dv_can_sec = yes
 		te_pa_dv_can_lob = yes
+		te_pa_dv_can_dat = yes
 	}
 }
 
@@ -102,4 +109,24 @@ te_pa_late_open_sec = {
 # Open to any firm once its home has Mass Media.
 te_pa_late_open_lob = {
 	owner = { has_technology_researched = mass_media }
+}
+
+# ---------------------------------------------------------------------------
+# The Data Platform (dat)
+# ---------------------------------------------------------------------------
+
+# A media firm (the creative feature: art academies, media headquarters), a financial one, or a high-technology one
+# (electronics, software): the generated sector features. No firm owns a services building (urban centers own
+# themselves), so media stands for services.
+te_pa_dat_sector = {
+	OR = {
+		te_pa_gen_is_creative = yes
+		te_pa_gen_is_financial = yes
+		te_pa_gen_is_high_tech = yes
+	}
+}
+# Open to it: Computer Networks at home and its sector.
+te_pa_late_open_dat = {
+	owner = { has_technology_researched = computer_networks }
+	te_pa_dat_sector = yes
 }

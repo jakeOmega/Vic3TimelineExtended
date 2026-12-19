@@ -105,7 +105,7 @@ te_pa_relief_turn = {
 # ---------------------------------------------------------------------------
 
 # Company scope (scope:te_pa_home). It stops paying for the next holding it holds, in the fixed order: its late-era
-# holdings (its Launch Provider, Security Contractor, then Lobbying Office), its press, its
+# holdings (its Launch Provider, Security Contractor, Lobbying Office, then Data Platform), its press, its
 # foundation, its laboratory, then its weakest concession (Task 9's hook). The holding decays at its own rate from
 # its next quarter, and the ledger says why (one line a holding). A holding it doesn't hold is passed over.
 te_pa_retrench_step = {
@@ -130,6 +130,13 @@ te_pa_retrench_step = {
 			te_pa_v_lob > 0
 		}
 		te_pa_retrench_cut = { STAGE = te_pa_retrench_lob VERB = 288 }
+	}
+	else_if = {
+		limit = {
+			var:te_pa_retrench < te_pa_retrench_dat
+			te_pa_v_dat > 0
+		}
+		te_pa_retrench_cut = { STAGE = te_pa_retrench_dat VERB = 291 }
 	}
 	else_if = {
 		limit = {
