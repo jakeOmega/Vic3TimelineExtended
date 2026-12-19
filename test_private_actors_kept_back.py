@@ -69,7 +69,7 @@ class PoolEngine(Engine):
         # In order, a run of ordinary statements at a time, so an if/else_if chain stays whole.
         rest = []
         for key, op, arg in pairs:
-            if (key == "add_investment_pool" or key.startswith("te_pa_debug_") or key == "te_pa_income"
+            if (key == "add_investment_pool" or key.startswith("te_pa_debug_") or key in ("te_pa_income", "te_pa_bs_note")
                     or _self_check(key, arg)):
                 if rest:
                     super().run(rest, s)
@@ -253,8 +253,10 @@ class TextTest(unittest.TestCase):
     def test_the_hovers_are_bound(self):
         widgets = pa_gui()
         self.assertIn('tooltip = "te_pa_row_funds_tt"', gui_type("te_pa_page_currencies"))
-        self.assertIn('tooltip = "te_pa_ov_kb_tt"', gui_type("te_pa_overview_panel"))
-        self.assertIn("text = \"[Country.GetCustom('te_pa_ov_kb_line')]\"", gui_type("te_pa_overview_panel"))
+        # the national balance sheet moved the overview's line into the firms' account (the Year in Brief): the year's
+        # kept-back line, whose hover gives the explanation and the current rate
+        self.assertIn('tooltip = "te_pa_bs_kb_tt"', gui_type("te_pa_brief_panel"))
+        self.assertIn("[Country.GetCustom('te_pa_ov_kb_line')]", loc(MISC)["te_pa_bs_kb_tt"])
         self.assertIn('tooltip = "te_pa_chip_cartel_tt"', gui_type("te_pa_card_cartel"))
         self.assertIn('tooltip = "te_pa_aw_cartel_funds_tt"', gui_type("te_pa_card_cartel"))
         self.assertIn('tooltip = "te_pa_sum_cartel_tt"', widgets)
@@ -264,7 +266,7 @@ class TextTest(unittest.TestCase):
         for key in ("te_pa_chip_cartel_tt", "te_pa_aw_cartel_funds_tt"):
             self.assertIn("[ScriptContainer.GetCustom('te_pa_cartel_pool_line')]", misc[key], key)
         self.assertIn("$te_pa_chip_cartel_tt$", misc["te_pa_sum_cartel_tt"])
-        self.assertIn("[Country.GetCustom('te_pa_ov_kb_rent_part')]", misc["te_pa_ov_kb_tt"])
+        self.assertIn("[Country.GetCustom('te_pa_ov_kb_rent_part')]", misc["te_pa_bs_kb_tt"])
         # the owner, 2026-12-02: "Maybe "Investment Reduction", with that as a new concept explaining it is money they
         # would normally invest that instead goes to their Funds?" The Funds concept points at it; it ends on the
         # player's firms together (a concept has no country of its own: the player's, named by its adjective)
@@ -286,9 +288,9 @@ class TextTest(unittest.TestCase):
             with self.subTest(key=key):
                 self.assertEqual(misc[key].count("[concept_te_pa_investment_reduction]"), 1, misc[key])
         self.assertIn("[concept_te_pa_investment_reduction]", misc["te_pa_how_currencies"])
-        self.assertIn("#b Investment Reduction#!", misc["te_pa_ov_kb_tt"])
-        self.assertIn("(they keep it rather than invest it)", misc["te_pa_ov_kb_tt"])
-        self.assertIn("A firm's Investment Reduction is zero once", misc["te_pa_ov_kb_tt"])
+        self.assertIn("#b Investment Reduction#!", misc["te_pa_bs_kb_tt"])
+        self.assertIn("(they keep it rather than invest it)", misc["te_pa_bs_kb_tt"])
+        self.assertIn("A firm's Investment Reduction is zero once", misc["te_pa_bs_kb_tt"])
         for key, value in misc.items():
             if key.startswith("te_pa_") or key.startswith("concept_te_pa_"):
                 self.assertNotIn("Kept Back", value, key)
@@ -338,7 +340,7 @@ class TextTest(unittest.TestCase):
         personal = re.compile(r"\b(you|your|yours|we|our|ours|us)\b", re.I)
         for key in ("te_pa_row_funds_tt", "te_pa_kb_line_share", "te_pa_kb_line_plain", "te_pa_kb_line_none",
                     "te_pa_kb_rent_some", "te_pa_cartel_pool_some", "te_pa_cartel_pool_none", "te_pa_ov_kb_share",
-                    "te_pa_ov_kb_plain", "te_pa_ov_kb_none", "te_pa_ov_kb_tt", "te_pa_ov_kb_rent_some",
+                    "te_pa_ov_kb_plain", "te_pa_ov_kb_none", "te_pa_bs_kb_tt", "te_pa_ov_kb_rent_some",
                     "te_pa_aw_cartel_funds_tt", "te_pa_aw_cartel_cut_tt", "te_pa_cut_desc", "te_pa_cartel_rents_desc",
                     "te_pa_cartel_status_unproven", "te_pa_chip_cartel_tt"):
             with self.subTest(key=key):

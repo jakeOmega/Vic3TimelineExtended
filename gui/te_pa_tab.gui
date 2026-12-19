@@ -287,24 +287,10 @@ types te_pa_tab_types
 							}
 						}
 					}
-					### The pa7 follow-up (the owner, 2026-12-02: "Maybe also in the
-					### firms summary box, in the left column of the full screen
-					### Private Actors page."): what all the firms keep back from the
-					### investment pool a year at last quarter's rate, and its share of
-					### the pool's income; the hover says what it is and how old.
-					te_pa_line = {
-						visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_tab_firms'), '(CFixedPoint)0' )]"
-						tooltip = "te_pa_ov_kb_tt"
-						text = "[Country.GetCustom('te_pa_ov_kb_line')]"
-					}
-					### F6 of the 2026-12-07 play-test feedback (the owner: "a
-					### total in the private actor page would be nice"): the
-					### progress the country's firms funded over the last year.
-					te_pa_line = {
-						visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_tab_firms'), '(CFixedPoint)0' )]"
-						tooltip = "te_pa_ov_rs_tt"
-						text = "te_pa_ov_rs"
-					}
+					### The keep-back and research lines that stood here (the pa7
+					### follow-up, F6 of 2026-12-07) moved into the firms' account,
+					### in the Year in Brief (te_pa_brief_panel), whose hovers give
+					### their current figures.
 				}
 				te_pa_line = {
 					visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ov_crim_n'), '(CFixedPoint)0' )]"
@@ -761,6 +747,13 @@ types te_pa_tab_types
 				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_cn_n'), '(CFixedPoint)0' )]"
 				texture = "gfx/interface/icons/private_actors_icons/hold_concession.dds"
 				tooltip = "te_pa_chip_concession_tt"
+			}
+			### The late-era holdings (te_pa_late_effects.txt): one chip for all of them, whose hover lists each held,
+			### so the line keeps room under the goal as the five arrive.
+			te_pa_holding_chip = {
+				visible = "[Or( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_lch'), '(CFixedPoint)0' ), GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_sec'), '(CFixedPoint)0' ), GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_lob'), '(CFixedPoint)0' ), GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_dat'), '(CFixedPoint)0' ) )]"
+				texture = "gfx/interface/icons/private_actors_icons/ov_largest.dds"
+				tooltip = "te_pa_chip_late_tt"
 			}
 		}
 	}
@@ -3107,6 +3100,91 @@ types te_pa_tab_types
 							te_pa_line = {
 								tooltip = "[ScriptContainer.GetCustom('te_pa_brief_tt')]"
 								text = "te_pa_brief_row"
+							}
+						}
+					}
+				}
+				### The firms' account (the national balance sheet; the owner,
+				### 2026-12-18: "we should do this, for sure";
+				### te_pa_brief_effects.txt § The firms' account): what the
+				### country's firms cost and gave it over the brief's year, each
+				### line measured where the money or the work moved and shown while
+				### above 0, the net always, then a line a firm with any figure (the
+				### row's te_pa_r_bs_*, in the roster's order). It replaces the
+				### overview's keep-back and research lines; their current figures
+				### are in the kept-back and research hovers.
+				flowcontainer = {
+					visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_bs_shown_value'), '(CFixedPoint)0' )]"
+					direction = vertical
+					ignoreinvisible = yes
+					spacing = 4
+
+					te_pa_subheader = {
+						blockoverride "subheader_text" {
+							text = "te_pa_bs_sub"
+						}
+					}
+					te_pa_note = {
+						tooltip = "te_pa_bs_intro_tt"
+						text = "te_pa_bs_intro"
+					}
+					te_pa_line = {
+						visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_bs_fig_kb'), '(CFixedPoint)0' )]"
+						tooltip = "te_pa_bs_kb_tt"
+						text = "te_pa_bs_kb"
+					}
+					te_pa_line = {
+						visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_bs_fig_tx'), '(CFixedPoint)0' )]"
+						tooltip = "te_pa_bs_tx_tt"
+						text = "te_pa_bs_tx"
+					}
+					te_pa_line = {
+						visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_bs_fig_pay'), '(CFixedPoint)0' )]"
+						tooltip = "te_pa_bs_pay_tt"
+						text = "te_pa_bs_pay"
+					}
+					te_pa_line = {
+						visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_bs_fig_levy'), '(CFixedPoint)0' )]"
+						tooltip = "te_pa_bs_levy_tt"
+						text = "te_pa_bs_levy"
+					}
+					te_pa_line = {
+						tooltip = "te_pa_bs_net_tt"
+						text = "te_pa_bs_net"
+					}
+					te_pa_line = {
+						visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_bs_fig_rs'), '(CFixedPoint)0' )]"
+						tooltip = "te_pa_bs_rs_tt"
+						text = "te_pa_bs_rs"
+					}
+					te_pa_line = {
+						visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_bs_fig_wk'), '(CFixedPoint)0' )]"
+						tooltip = "te_pa_bs_wk_tt"
+						text = "te_pa_bs_wk"
+					}
+					te_pa_line = {
+						visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_bs_fig_lab'), '(CFixedPoint)0' )]"
+						tooltip = "te_pa_bs_lab_tt"
+						text = "te_pa_bs_lab"
+					}
+					flowcontainer = {
+						direction = vertical
+						ignoreinvisible = yes
+						spacing = 2
+						margin_top = 4
+						datamodel = "[Country.MakeScope.GetList('te_pa_rows')]"
+
+						item = {
+							flowcontainer = {
+								datacontext = "[Scope.GetScriptContainer]"
+								direction = vertical
+								ignoreinvisible = yes
+
+								te_pa_line = {
+									visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_bs_any'), '(CFixedPoint)0' )]"
+									tooltip = "te_pa_bs_firm_tt"
+									text = "te_pa_bs_firm"
+								}
 							}
 						}
 					}

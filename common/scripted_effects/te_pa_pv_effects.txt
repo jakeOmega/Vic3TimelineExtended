@@ -707,6 +707,8 @@ te_pa_pv_pay_settle = {
 		if = {
 			limit = { var:te_pa_pv_$ID$_credit > 0 }
 			te_pa_income = { AMOUNT = var:te_pa_pv_$ID$_credit SRC = relief }
+			# The firms' account (te_pa_brief_effects.txt): the exemption's as tx, the contract's as pay.
+			te_pa_bs_pv_note_$ID$ = yes
 			if = {
 				limit = { NOT = { has_variable = te_pa_rl_cap_due } }
 				set_variable = { name = te_pa_rl_cap_due value = 0 }

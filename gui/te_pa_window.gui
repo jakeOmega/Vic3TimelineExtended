@@ -2890,6 +2890,19 @@ types te_pa_window_types
 				visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_holding_pos_cn'), '(CFixedPoint)7' )]"
 			}
 		}
+		### The late-era holdings (te_pa_late_effects.txt), after the seven slots in a fixed order.
+		te_pa_card_lch = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_lch'), '(CFixedPoint)0' )]"
+		}
+		te_pa_card_sec = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_sec'), '(CFixedPoint)0' )]"
+		}
+		te_pa_card_lob = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_lob'), '(CFixedPoint)0' )]"
+		}
+		te_pa_card_dat = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_dat'), '(CFixedPoint)0' )]"
+		}
 	}
 
 	### The third pass's Favor (te_pa_favor_effects.txt, F3 and F5): calling in

@@ -183,7 +183,8 @@ class CostTest(unittest.TestCase):
         for m in MILESTONES:
             with self.subTest(milestone=m):
                 self.assertEqual(_block(display, f"sr_disp_cost_safe_{m}").split(),
-                                 ["value", "=", "sr_innovation_per_cost_level", "multiply", "=", f"sr_cost_factor_{m}"])
+                                 ["value", "=", "sr_innovation_per_cost_level", "multiply", "=", f"sr_cost_factor_{m}",
+                                  "multiply", "=", "sr_rank_cost_factor"])
                 self.assertEqual(_block(display, f"sr_disp_cost_ambitious_{m}").split(),
                                  ["value", "=", f"sr_disp_cost_safe_{m}", "multiply", "=", "2"])
 

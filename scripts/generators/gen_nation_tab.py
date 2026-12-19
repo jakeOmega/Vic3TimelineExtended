@@ -156,7 +156,7 @@ SECTIONS = {
     "science_and_space": (
         # Space race milestones (first and later), the probe's data, the dividend
         "sr_first_*", "sr_suborbital", "sr_orbital", "sr_moon_landing", "sr_moon_base",
-        "sr_mars_landing", "sr_interstellar_probe", "sr_probe", "sr_probe_*_data",
+        "sr_mars_landing", "sr_interstellar_probe", "sr_probe", "sr_probe_*_data", "sr_probe_*_data_shared",
         "sr_commercial_space_dividend",
         # Orbital debris and its clearance
         "te_orbital_debris", "te_debris_*",
@@ -303,6 +303,11 @@ KEEP_IN_LIST = {
                          "run (building scope); the firm's page shows the works, and the building's modifiers this",
     "te_pa_wk_hq_output": "Private Actors' Build Works: the fixed-price output that pays a headquarters' construction "
                           "back (building scope); the building's modifiers show it",
+    "te_pa_lch_home": "Private Actors' late-era holdings: the Launch Capacity the strongest Launch Provider among the "
+                      "country's firms adds; its card on the firm's page shows it, and All Modifiers the modifier",
+    "te_pa_dat_home": "Private Actors' late-era holdings: the Intelligence Capacity the strongest Data Platform among "
+                      "the country's firms adds under Intrusive Surveillance; its card on the firm's page shows it, "
+                      "and All Modifiers the modifier",
     "te_pa_osa_protect_auth": "Private Actors' organizations: the authority the states under Protect hold, two "
                               "years each after an attack on civilians; the attack's event and the ledger name the "
                               "states, and All Modifiers the modifier",
