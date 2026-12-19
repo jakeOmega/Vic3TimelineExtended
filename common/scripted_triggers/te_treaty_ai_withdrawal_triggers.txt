@@ -177,4 +177,59 @@ te_tw_treaty_withdrawable = {
 	}
 	any_scope_article = { te_tw_root_pays_line = yes }
 	te_tw_withdraw_score >= te_tw_withdraw_threshold
+	# A player recipient hears first: root leaves only a recipient it warned
+	# in an earlier year (te_treaty_ai.3), who could renew.
+	any_scope_article = {
+		te_tw_root_pays_line = yes
+		target_country = { te_tw_recipient_was_warned = yes }
+	}
+}
+
+# Country scope (a recipient), root the donor: an AI recipient, or a player
+# root has warned (its te_tw_warned list).
+te_tw_recipient_was_warned = {
+	OR = {
+		is_ai = yes
+		root = { is_target_in_variable_list = { name = te_tw_warned target = prev } }
+	}
+}
+
+# Treaty scope, root the deciding AI country: a treaty whose line to a
+# player is nearing the withdrawal line and whose recipient has not been
+# warned yet. Same gates as te_tw_treaty_withdrawable, with the score from
+# te_tw_warn_threshold.
+te_tw_treaty_warnable = {
+	remaining_binding_period <= 0
+	is_enforced = no
+	NOT = {
+		any_scope_article = {
+			OR = {
+				has_type = alliance
+				has_type = defensive_pact
+			}
+		}
+	}
+	any_scope_article = {
+		te_tw_root_pays_line = yes
+		target_country = {
+			is_ai = no
+			NOT = { root = { is_target_in_variable_list = { name = te_tw_warned target = prev } } }
+		}
+	}
+	te_tw_withdraw_score >= te_tw_warn_threshold
+}
+
+# Country scope (a warned recipient), root the donor: root still pays it a
+# line whose treaty scores in the warning band or above, so the warning stands.
+te_tw_warning_still_due = {
+	save_temporary_scope_as = te_tw_warned_rcpt
+	root = {
+		any_scope_treaty = {
+			any_scope_article = {
+				te_tw_root_pays_line = yes
+				target_country ?= scope:te_tw_warned_rcpt
+			}
+			te_tw_withdraw_score >= te_tw_warn_threshold
+		}
+	}
 }

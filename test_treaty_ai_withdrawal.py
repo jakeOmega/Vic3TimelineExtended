@@ -104,6 +104,22 @@ class WiringTest(unittest.TestCase):
         self.assertIn("is_ai = yes", block(events, r"te_treaty_ai\.1"))
         self.assertIn("max = 1", block(events, r"te_treaty_ai\.1"))
 
+    def test_player_is_warned_before_withdrawal(self):
+        triggers = TRIGGERS.read_text(encoding="utf-8-sig")
+        self.assertIn("te_tw_recipient_was_warned = yes", block(triggers, "te_tw_treaty_withdrawable"))
+        events = EVENTS.read_text(encoding="utf-8-sig")
+        first = block(events, r"te_treaty_ai\.1")
+        self.assertIn("add_to_variable_list = { name = te_tw_warned", first)
+        self.assertIn("id = te_treaty_ai.3", first)
+        renew = block(events, r"te_treaty_ai\.3")
+        self.assertIn("remove_list_variable = { name = te_tw_warned target = root }", renew)
+
+    def test_warning_below_threshold(self):
+        values = VALUES.read_text(encoding="utf-8-sig")
+        warn = int(re.search(r"(?m)^te_tw_warn_threshold = (\d+)", values).group(1))
+        withdraw = int(re.search(r"(?m)^te_tw_withdraw_threshold = (\d+)", values).group(1))
+        self.assertLess(warn, withdraw)
+
     def test_values_defined(self):
         values = VALUES.read_text(encoding="utf-8-sig")
         for name in ("te_tw_withdraw_threshold", "te_tw_withdraw_score", "te_tw_partner_score",

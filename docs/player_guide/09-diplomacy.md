@@ -144,7 +144,9 @@ Swap Line or Lender of Last Resort once the recipient has left its bloc and its
 market. Aid to a member of its own bloc, to a friend or to its subject lasts
 longer, and so does a treaty that also gives the donor something in return. An
 AI never leaves a treaty that holds an alliance or a defensive pact this way,
-and it leaves at most one treaty a year.
+and it leaves at most one treaty a year. When you are the recipient, a year
+or more before it can leave you hear of it in "A Donor's Second Thoughts": you
+can pay 0.5% of your GDP for better relations with the donor, or let it decide.
 
 | Article | Offered by | What it does |
 |---|---|---|

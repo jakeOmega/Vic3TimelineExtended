@@ -16,6 +16,17 @@
 # Design: docs/systems/mod_systems/treaties.md § "AI Withdrawal From Costly Lines".
 
 te_tw_withdraw_threshold = 50
+# A player recipient is warned once the score reaches this (te_treaty_ai.3),
+# a year or more before it can reach the threshold.
+te_tw_warn_threshold = 35
+# Renewing (te_treaty_ai.3 option a): relations with the donor, enough to
+# take neutral relations past amicable (-20 on the score), and the cost, a
+# share of the recipient's GDP paid once.
+te_tw_renew_relations = 30
+te_tw_renew_cost = {
+	value = gdp
+	multiply = -0.005
+}
 
 # Each costly line root pays whose reason is gone (te_tw_line_need_met).
 te_tw_need_met_weight = 50

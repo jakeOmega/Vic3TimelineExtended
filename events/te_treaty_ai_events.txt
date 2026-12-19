@@ -22,10 +22,44 @@ te_treaty_ai.1 = {
 
 	trigger = {
 		is_ai = yes
-		any_scope_treaty = { te_tw_treaty_withdrawable = yes }
+		OR = {
+			any_scope_treaty = { te_tw_treaty_withdrawable = yes }
+			any_scope_treaty = { te_tw_treaty_warnable = yes }
+			has_variable_list = te_tw_warned
+		}
 	}
 
 	immediate = {
+		# A warning that no longer applies (the score fell back, or the line
+		# ended) is struck, so a later slide warns again.
+		if = {
+			limit = { has_variable_list = te_tw_warned }
+			every_in_list = {
+				variable = te_tw_warned
+				limit = { te_tw_warning_still_due = no }
+				root = { remove_list_variable = { name = te_tw_warned target = prev } }
+			}
+		}
+		# A player recipient whose line is nearing the withdrawal line hears
+		# first, and can renew (te_treaty_ai.3). One warning a year.
+		ordered_scope_treaty = {
+			limit = { te_tw_treaty_warnable = yes }
+			order_by = te_tw_withdraw_score
+			max = 1
+			random_scope_article = {
+				limit = {
+					te_tw_root_pays_line = yes
+					target_country = { is_ai = no }
+				}
+				target_country = { save_scope_as = te_tw_warn_rcpt }
+			}
+		}
+		if = {
+			limit = { exists = scope:te_tw_warn_rcpt }
+			add_to_variable_list = { name = te_tw_warned target = scope:te_tw_warn_rcpt }
+			save_scope_as = te_tw_donor
+			scope:te_tw_warn_rcpt = { trigger_event = { id = te_treaty_ai.3 days = 1 } }
+		}
 		ordered_scope_treaty = {
 			limit = { te_tw_treaty_withdrawable = yes }
 			order_by = te_tw_withdraw_score
@@ -87,5 +121,53 @@ te_treaty_ai.2 = {
 		}
 		remove_variable = te_tw_sc_partner
 		remove_variable = te_tw_sc_lines
+	}
+}
+
+# A player receives an aid, swap or lender line from an AI donor whose yearly
+# weighing (te_treaty_ai.1) has come within reach of withdrawing from it. The
+# donor leaves no sooner than its next weighing, a year on. scope:te_tw_donor
+# is the donor.
+te_treaty_ai.3 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_treaty_ai.3.t
+	desc = te_treaty_ai.3.d
+	flavor = te_treaty_ai.3.f
+
+	event_image = { texture = "gfx/event_pictures/diplomatic_meeting.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-19 (delayed_trigger): scope:te_tw_donor is saved by te_treaty_ai.1 before the call, so it holds when queued; a filter for a donor gone within the day
+		exists = scope:te_tw_donor
+	}
+
+	# Renew: pay to win the donor back.
+	option = {
+		name = te_treaty_ai.3.a
+		add_treasury = te_tw_renew_cost
+		change_relations = {
+			country = scope:te_tw_donor
+			value = te_tw_renew_relations
+		}
+		custom_tooltip = te_treaty_ai.3.a.tt
+		hidden_effect = {
+			scope:te_tw_donor = {
+				remove_list_variable = { name = te_tw_warned target = root }
+			}
+		}
+		ai_chance = { base = 1 }
+	}
+
+	# Let the donor decide.
+	option = {  # REVIEWED 2026-12-19 (no_effect_option): waiting is the choice; the donor's next yearly review decides, as the tooltip says
+		name = te_treaty_ai.3.b
+		default_option = yes
+		custom_tooltip = te_treaty_ai.3.b.tt
+		ai_chance = { base = 1 }
 	}
 }
