@@ -995,6 +995,11 @@ colonial_empire_possible_release_territory = {
 
 colonial_empire_possible_planned_decolonization = {
 	colonial_empire_no_offer_pending = yes
+	# Not again while one runs (decol_planned_step).
+	custom_tooltip = {
+		text = CE_PLANNED_ALREADY_RUNNING
+		NOT = { has_variable = decol_planned_running }
+	}
 	custom_tooltip = {
 		text = CE_NEEDS_COLONIAL_STATES
 		any_scope_state = {
@@ -1145,4 +1150,21 @@ colonial_empire_possible_dominion_subject = {
 			}
 		}
 	}
+}
+
+# Scope: state. A territory Planned Full Decolonization still has to release
+# (decol_planned_step): marked for its owner, and still one a release could take.
+decol_planned_due = {
+	has_variable = decol_planned_stage
+	var:decol_planned_stage = owner
+	is_decolonization_eligible_state = yes
+}
+
+# Scope: country. The entry holds no territory a collapse could free: no colony
+# and none a release could take, by the monthly refresh's counts. The bar does
+# not fall then (colonial_stability_drift_floor). False before the first
+# refresh, when neither count is set.
+colonial_empire_holds_no_territory = {
+	var:colonial_empire_colony_count ?= 0
+	var:colonial_empire_eligible_count ?= 0
 }
