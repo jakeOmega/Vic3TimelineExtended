@@ -608,6 +608,18 @@ defensive-pact partner, power bloc partner, subject or overlord, or one under a
 truce with you. A great power that backs colonial rule may send you arms
 instead, for two years, but never joins the war.
 
+A great power that armed the rebels keeps a stake once the war ends, and the
+more it sent, the larger the stake. Whoever wins, the arms stay behind. The
+rebels' capital and the states next to it get Arms Left by the War, up to −10%
+tax collection and +10% turmoil effects, fading over ten years. Under the
+Private Actors rule, the countries holding those states also have more
+Opportunity for crime for ten years, up to 15. If the rebels win, they owe
+their backer a favor, and relations rise by 40, or by 15 if their politics are
+opposed to the backer's. Up to half the time, five, ten or fifteen years later,
+if their politics are then opposed to the backer's, they face The Patron's
+Price. They can renounce the debt, carry the fight into the backer's own
+colonies, or keep the friendship.
+
 ## How a colonial empire ends
 
 The journal entry ends in one of four ways. The event you get when the empire

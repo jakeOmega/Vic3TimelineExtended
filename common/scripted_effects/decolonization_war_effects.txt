@@ -906,6 +906,15 @@ decol_iw_open_talks = {
 # scope:decol_iw_gp_rebels, scope:decol_iw_gp_metropole.
 decol_iw_begin_arming = {
 	set_variable = { name = decol_iw_arming value = scope:decol_iw_gp_rebels }
+	# The backer's stake (decolonization_events.24 settles it when the war ends):
+	# whom it armed, against whom, where, and what it has sent so far.
+	set_variable = { name = decol_iw_stake_in value = scope:decol_iw_gp_rebels }
+	set_variable = { name = decol_iw_stake_metropole value = scope:decol_iw_gp_metropole }
+	set_variable = { name = decol_iw_stake_sent value = 0 }
+	if = {
+		limit = { exists = scope:decol_iw_gp_rebels.capital }
+		set_variable = { name = decol_iw_stake_state value = scope:decol_iw_gp_rebels.capital }
+	}
 	scope:decol_iw_gp_rebels = {
 		if = {
 			limit = { has_variable = decol_iw_backer_count }
