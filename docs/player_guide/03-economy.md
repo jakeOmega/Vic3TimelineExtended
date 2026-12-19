@@ -1061,10 +1061,15 @@ Every holding a firm has (a cartel, a captured regulator, a press, a
 foundation, a laboratory, a company town, a concession) has a strength from 0
 to 100, which the firm buys and keeps. Each point costs more than the last,
 five times the first at 50 and seventeen times at 100, and the upkeep each
-quarter rises with the strength; both rise as the world grows richer. Each
-quarter a firm pays its upkeep first, then buys up to three points a holding,
-the holding its goal needs first, with no more than half of that quarter's
-income and never into the year's upkeep it keeps in reserve. At its turn, a
+quarter rises with the strength. Both follow prices in the firm's own
+country: half its wages, which rise with its GDP per person, and half the
+goods an office needs, which rise with how developed the world's median person
+is. A firm in a rich country pays more, but its income grows faster, so it
+can still buy more than a poor country's firm. Each quarter a firm pays its
+upkeep first, then buys up to three points a holding, the holding its goal
+needs first, with no more than half of that quarter's income and never into
+the year's upkeep it keeps in reserve. A firm whose Funds have reached their
+cap spends everything above that reserve instead. At its turn, a
 firm that isn't saving up for a move puts what it holds above that reserve into
 points, up to 10 a holding. A holding left unpaid loses 5 a year. The captured
 regulator is bought and kept with Connections instead.

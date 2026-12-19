@@ -162,7 +162,7 @@ class CurvesTest(unittest.TestCase):
                      "first run"):
             self.assertIn(word, header)
 
-    def test_prices_follow_the_world(self):
+    def test_prices_follow_the_home_price_level(self):
         values = {}
         for fname, _e, _q in HOLDINGS.values():
             values.update(parse(f"common/script_values/{fname}"))
@@ -175,13 +175,21 @@ class CurvesTest(unittest.TestCase):
                     self.assertIn(("multiply", "te_pa_point_factor" if kind == "price" else "te_pa_upkeep_factor"),
                                   list(items(body)))
                     if h == "reg":
+                        self.assertNotIn("te_pa_price_factor_value", str(body), "Connections take no price level")
                         self.assertNotIn("te_pa_world_factor_value", str(body), "Connections take no world factor")
                     else:
-                        self.assertIn(("multiply", "te_pa_world_factor_value"), list(items(body)))
+                        # #2747: the home's price level, not the world factor a dominant player sets.
+                        self.assertIn(("multiply", "te_pa_price_factor_value"), list(items(body)))
+                        self.assertNotIn("te_pa_world_factor_value", str(body))
                     self.assertIn("multiply", ops)
         factor = list(items(self.values["te_pa_world_factor_value"][1]))
         self.assertEqual(factor[0], ("value", "1"))
         self.assertIn("global_var:te_pa_world_factor", str(factor))
+        # The price factor reads the home saved for every turn, quarter and action (te_pa_price_lvl_value).
+        pf = str(self.values["te_pa_price_factor_value"][1])
+        self.assertIn("scope:te_pa_home", pf)
+        self.assertIn("te_pa_price_lvl_value", pf)
+        self.assertIn("te_pa_goods_factor_value", pf)
 
 
 class HoldingsTest(unittest.TestCase):
