@@ -1,0 +1,209 @@
+#!/usr/bin/env python3
+"""The pace of decolonization: a model of the stability bar and the lockout cycle (proposal "Decolonization 1").
+
+The play-test saves (docs/testing/system-proposals-evidence-2026-12-18.md, A4) met the design's total, a large empire
+dissolving over decades, but not its shape: Britain freed fifteen countries on one day through the AI's Planned Full
+Decolonization, each collapse freed 0 to 2 territories, and an entry with no colonies still fell and collapsed. The
+2026-12-19 changes, and this model of them:
+
+- Planned Full Decolonization releases one territory every decol_planned_stage_days, the least loyal first, and the AI
+  weighs it below a single release when it is a great power (here: off unless --planned-at is given).
+- A collapse frees up to decol_wave_size territories, those under the most pressure first, 60 days apart, and its
+  declarations offer no Fight. A territory that declared, or was won back, in the last ten years is still passed over
+  (decol_declared, Order Restored's promise).
+- During the ten-year lockout a severely unaccepted territory may declare, at most once in
+  decol_lockout_declaration_days.
+- An entry with no territory left doesn't fall (the bar's floor is 0 then).
+
+The bar falls at the monthly cap while the empire holds territories (a pressed empire: the saves' Britain collapsed
+every 12.9 years like clockwork). Below 40, the pool may roll a declaration (decolonization_events.70) at most once in
+two years. A declaration is answered as the AI's weights at .70 give: concede, negotiate or home rule free the
+territory; Fight (not in a wave) is a war that the rebels win half the time. The figures are read from the script
+(common/script_values/decol_pacing_values.txt and the others named below) where the script holds them.
+
+Usage:  python3 scripts/analysis/decol_pacing_sim.py [--territories 15] [--pressured 9] [--runs 2000] [--before]
+"""
+
+from __future__ import annotations
+
+import argparse
+import random
+import re
+import statistics
+from dataclasses import dataclass
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def _script_value(rel: str, name: str) -> float:
+    text = (ROOT / rel).read_text(encoding="utf-8-sig")
+    m = re.search(r"^" + re.escape(name) + r"\s*=\s*(-?[\d.]+)\s*$", text, re.M)
+    if not m:
+        raise KeyError(f"{name} in {rel}")
+    return float(m[1])
+
+
+@dataclass
+class Params:
+    cap: float = 1.5  # colonial_stability_drift_cap
+    bar_start: float = 50.0  # the entry's start value
+    lockout_days: int = 3650  # colonial_empire_collapsed_recently
+    wave_size: int = 3  # decol_wave_size
+    wave_spacing_days: int = 60  # .77's step
+    pool_spacing_days: int = 730  # decol_iw_next_declaration outside a wave
+    lockout_spacing_days: int = 1460  # decol_lockout_declaration_days
+    planned_stage_days: int = 90  # decol_planned_stage_days
+    # The pool's monthly chance of a declaration below 40 (weight 20, 40 below 20, over the pool's ~1,185 total).
+    pool_chance: float = 20 / 1185
+    pool_chance_crumbling: float = 40 / 1205
+    # The AI's chance to fight a declaration outside a wave (.70's weights for a great power with strong Armed Forces
+    # and no voting law: fight 1+4+3+2 = 10 against concede 4+3 (condemned once), negotiate 3, home rule 2+2;
+    # about 0.4), and the rebels' chance to win such a war.
+    fight_chance: float = 0.4
+    rebels_win: float = 0.5
+    # The old rules, for comparison (--before): the wave's declarations offered Fight, the lockout held no
+    # declarations, Planned Full Decolonization freed everything on one day.
+    before: bool = False
+
+    @classmethod
+    def from_script(cls, **kw) -> "Params":
+        p = cls(**kw)
+        p.cap = _script_value("common/script_values/colonial_empire_values.txt", "colonial_stability_drift_cap")
+        pace = "common/script_values/decol_pacing_values.txt"
+        p.wave_size = int(_script_value(pace, "decol_wave_size"))
+        p.lockout_spacing_days = int(_script_value(pace, "decol_lockout_declaration_days"))
+        p.planned_stage_days = int(_script_value(pace, "decol_planned_stage_days"))
+        return p
+
+
+@dataclass
+class Result:
+    years_to_free_all: float | None  # None: some territory still held at the horizon
+    freed_by_year: list[float]
+    max_freed_one_day: int
+    collapses: int
+
+
+def run(p: Params, territories: int, pressured: int, rng: random.Random, horizon_years: int = 120,
+        planned_at_year: float | None = None) -> Result:
+    """One empire, day by day in steps of a month (30 days). Territories are ordered worst first: the first
+    `pressured` are severely unaccepted (may declare), the rest only leave by a collapse or a release."""
+    held = list(range(territories))  # territory ids, worst first
+    pressured_ids = set(range(pressured))
+    declared_recently: dict[int, int] = {}  # id -> day it declared (the old wave's ten-year skip)
+    freed_days: list[int] = []
+    day = 0
+    bar = p.bar_start
+    entry = True
+    lockout_until = -1
+    next_declaration = 0
+    wave_days: list[int] = []  # days the wave's remaining declarations fall due
+    planned_next: int | None = None
+    collapses = 0
+
+    def free(tid: int) -> None:
+        held.remove(tid)
+        freed_days.append(day)
+
+    def answer_declaration(tid: int, in_wave: bool) -> None:
+        if in_wave and not p.before:
+            free(tid)
+            return
+        if rng.random() < p.fight_chance:
+            declared_recently[tid] = day
+            if rng.random() < p.rebels_win:
+                free(tid)
+        else:
+            free(tid)
+
+    while held and day < horizon_years * 365:
+        # Planned Full Decolonization, chosen once at a given year.
+        if planned_at_year is not None and planned_next is None and day >= planned_at_year * 365:
+            if p.before:
+                for tid in list(held):
+                    free(tid)
+                break
+            planned_next = day
+        if planned_next is not None and day >= planned_next and held:
+            free(held[0])  # the least loyal first
+            planned_next = day + p.planned_stage_days
+        # The collapse's wave.
+        while wave_days and day >= wave_days[0]:
+            wave_days.pop(0)
+            candidates = [t for t in held if day - declared_recently.get(t, -10**9) >= 3650]
+            if candidates:
+                answer_declaration(candidates[0], in_wave=True)
+        if entry:
+            if held:
+                bar -= p.cap
+            if bar <= 0:
+                collapses += 1
+                entry = False
+                lockout_until = day + p.lockout_days
+                wave_days = [day + i * p.wave_spacing_days for i in range(p.wave_size)]
+            elif bar < 40 and day >= next_declaration:
+                chance = p.pool_chance_crumbling if bar < 20 else p.pool_chance
+                can = [t for t in held if t in pressured_ids
+                       and day - declared_recently.get(t, -10**9) >= 3650]
+                if can and rng.random() < chance:
+                    next_declaration = day + p.pool_spacing_days
+                    answer_declaration(can[0], in_wave=False)
+        else:
+            if day >= lockout_until:
+                entry = True
+                bar = p.bar_start
+            elif not p.before and not wave_days and day >= next_declaration:
+                can = [t for t in held if t in pressured_ids
+                       and day - declared_recently.get(t, -10**9) >= 3650]
+                if can:
+                    next_declaration = day + p.lockout_spacing_days
+                    answer_declaration(can[0], in_wave=False)
+        day += 30
+
+    per_day: dict[int, int] = {}
+    for d in freed_days:
+        per_day[d] = per_day.get(d, 0) + 1
+    return Result(
+        years_to_free_all=(max(freed_days) / 365) if not held and freed_days else None,
+        freed_by_year=[d / 365 for d in freed_days],
+        max_freed_one_day=max(per_day.values(), default=0),
+        collapses=collapses,
+    )
+
+
+def summarize(p: Params, territories: int, pressured: int, runs: int, seed: int = 1,
+              planned_at_year: float | None = None) -> dict:
+    rng = random.Random(seed)
+    results = [run(p, territories, pressured, rng, planned_at_year=planned_at_year) for _ in range(runs)]
+    done = [r.years_to_free_all for r in results if r.years_to_free_all is not None]
+    return {
+        "runs": runs,
+        "all_freed": len(done),
+        "median_years": statistics.median(done) if done else None,
+        "p10_years": statistics.quantiles(done, n=10)[0] if len(done) >= 10 else None,
+        "p90_years": statistics.quantiles(done, n=10)[-1] if len(done) >= 10 else None,
+        "max_freed_one_day": max(r.max_freed_one_day for r in results),
+        "median_collapses": statistics.median(r.collapses for r in results),
+    }
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("--territories", type=int, default=15)
+    ap.add_argument("--pressured", type=int, default=9, help="how many are severely unaccepted (may declare)")
+    ap.add_argument("--runs", type=int, default=2000)
+    ap.add_argument("--planned-at", type=float, default=None, help="the AI takes Planned Full Decolonization in year N")
+    ap.add_argument("--before", action="store_true", help="the rules before 2026-12-19")
+    a = ap.parse_args()
+    p = Params.from_script(before=a.before)
+    s = summarize(p, a.territories, a.pressured, a.runs, planned_at_year=a.planned_at)
+    print(f"{'before' if a.before else 'after'}: {a.territories} territories, {a.pressured} severely unaccepted, "
+          f"{s['runs']} runs")
+    print(f"  all freed in {s['all_freed']} runs; years: median {s['median_years']}, "
+          f"10th {s['p10_years']}, 90th {s['p90_years']}")
+    print(f"  most freed on one day: {s['max_freed_one_day']}; median collapses: {s['median_collapses']}")
+
+
+if __name__ == "__main__":
+    main()

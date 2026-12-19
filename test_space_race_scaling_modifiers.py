@@ -95,6 +95,9 @@ class Country(Script):
             if key == "is_player":
                 if ctx.get("player", True) != (value == "yes"):
                     return False
+            elif key == "always":
+                if value != "yes":
+                    return False
             elif key == "global_country_ranking":
                 if not self.COMPARE[op](ctx.get("rank", 1), float(value)):
                     return False
@@ -265,21 +268,15 @@ class BilledValueTest(unittest.TestCase):
         ctx["vars"]["sr_completed_mars_landing"] = 1
         self.assertAlmostEqual(SCRIPT.evaluate(_value("solar_colonization", "sr_space_program_cost"), ctx), 16)
 
-    def test_an_ai_outside_the_top_three_pays_its_funding_not_its_approach(self):
-        """sr_<m>_cost gates the approach overhead on sr_ai_should_participate.
-        Until #1404 the monthly pulse caught a rank crossing 3 through
-        sr_cost_participation; the declaration reads it live."""
+    def test_every_ai_pays_its_approach_whatever_its_rank(self):
+        """Every racer moves since 2026-12-18 (sr_ai_should_participate is always
+        true), so an AI outside the top three pays its approach as one inside."""
         for m in MILESTONES:
             with self.subTest(milestone=m):
                 inside = _billed_ctx(m, 3, 7, "ambitious", player=False, rank=2)
                 outside = _billed_ctx(m, 3, 7, "ambitious", player=False, rank=4)
-                plain = _billed_ctx(m, 3, 7, None, player=False, rank=4)
                 cost = _value(m, "sr_space_program_cost")
-                self.assertGreater(SCRIPT.evaluate(cost, inside), SCRIPT.evaluate(cost, outside))
-                self.assertEqual(SCRIPT.evaluate(cost, outside), SCRIPT.evaluate(cost, plain))
-                # a player always participates
-                player = _billed_ctx(m, 3, 7, "ambitious", player=True, rank=9)
-                self.assertEqual(SCRIPT.evaluate(cost, player), SCRIPT.evaluate(cost, inside))
+                self.assertEqual(SCRIPT.evaluate(cost, inside), SCRIPT.evaluate(cost, outside))
 
     def test_the_pace_follows_the_live_cap(self):
         """The soft cap (lunar colonization design § 5.1): a moved cap moves the

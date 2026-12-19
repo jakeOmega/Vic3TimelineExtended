@@ -55,3 +55,27 @@ The AI telemetry probe (#1848) counts every production method change into its ow
 5. **A colony holder stepped down.** In the observer saves, find an AI country that holds a colony (`sr_colony_count` above 0) and whose mission the pass stepped down, or sent to Earth Orbit in default or bankruptcy. Expected: its Solar System Colonization entry still open, with its progress where it stood (`sr_progress_solar_colonization`) and no new colony founded; its colonies still held, still getting settlers and modules (their contact dates, `sr_site_contact_<world>`, within the last year unless the colony is full or the country is in default); and their autonomy near where it was. Note any holder whose colony autonomy climbs toward 50 after a step down, with its people, distance and war state.
 7. **A program pulled down.** Note each `TE_SR_AI_PROGRAM demolished` line in `debug.log`: the country, its fixed income and the Earth Orbit bill (expected over a fifth of it). In a later save, that country has no Space Program, and founds or builds none within five years (`sr_ai_program_demolished`), nor while Earth Orbit would be over a tenth of its income. A colony holder among them keeps its colonies until the autonomy ask, where it most often keeps a colony under a charter and otherwise lets it go as a free colony (`space_race_events.94`'s weights: 80, 61 and the garrison's 5 at peace); note which it picked. Note any AI country that builds a program it can't pay for, since the build menu's means test (`can_build_government`) is what stops the engine's construction AI.
 8. **A revolution after a pull-down.** Variables pass to a revolution's winner, which continues the nation, but nobody has checked that a timed one keeps its countdown. In a save where a country whose program was pulled down within five years has had a revolution won, read the winner's `sr_ai_program_demolished`: expected present, with the expiry it had before (five years from the `TE_SR_AI_PROGRAM demolished` line's date). If it is gone, the winner may found a program at once, still only with Earth Orbit within a tenth of its income: harmless, note it. If it is there with no expiry, or a fresh one, the fallback is to store the date instead, a `sr_ai_program_demolished_until` of `te_history_month_index` plus 60 that `sr_ai_may_found_space_program` compares.
+
+## The interstellar probe's drive, target and flight (2026-12-18)
+
+The drive and target choices, the flight's three events and the loss roll (`docs/systems/mod_systems/space_race.md` → *The interstellar probe's drive, target and flight*). On the list because the flight takes eight to fifteen years of game time, and the partners' share is invisible to the probe's owner.
+
+1. **A partner's share.** Launch the international probe and wait out the transit (or advance `sr_interstellar_transit_progress` by console). At the result, open a partner's modifiers (a country with Space Colonization we have relations with): it holds the `Shared Interstellar Data` modifier of our result's category, at half strength, and a country that already holds that category from its own probe does not.
+2. **The loss.** With the antimatter drive and Press on, the loss chance is 15%: over a few probes (reload a save before the 60% point), the probe is sometimes lost: `.174` fires, the waiting entry closes as Probe Lost, no result event follows, and the programme row's icon hover says the probe was lost.
+
+## Frozen below major power (2026-12-18)
+
+A running milestone whose country falls below major power is frozen, not wiped (`sr_freeze_or_cleanup_milestone_base`, `docs/systems/mod_systems/space_race.md` → *Frozen below major power*). On the list because a fall in rank and a return is rarely met in hours of play.
+
+1. **Frozen and resumed.** With a milestone running at some progress, drop below major power (a save where it happens, or annex states away by console until the rank falls), wait two months: the entry is inactive and reads "Frozen at N%", with N the progress it had, and the innovation cost is gone. Regain the rank: within a month the entry runs again from N%, at its old funding and approach, and its bar fills from there to the goal (not past it, and not reading negative).
+
+## Every racer moves, and the solvency self-check (2026-12-18)
+
+The AI's top-three rule is gone: every AI running a milestone moves it, held only by its mission budget (`docs/systems/mod_systems/space_race.md` → *Every racer moves*). Whether an AI over-spends shows only in the log and in what the AI does.
+
+### Self-checks
+
+| Name | What it checks | Where | If BROKEN |
+|---|---|---|---|
+| `sr_ai_space_solvency` | Yearly, every AI with a Space Program milestone funded: BROKEN once a game per country when it is in default or its debt is past 75% of its credit limit (`scaled_debt`), with its funding levels, mission, fixed income and bill share; OK once a game after 50 funded AI program-years with no BROKEN. A deficit alone doesn't count. | `TE_SELF_CHECK OK|BROKEN sr_ai_space_solvency` in `debug.log` | Give the mission budget a solvency test before it funds a mission: in `sr_ai_mission_budget_review`, hold the ceiling at Earth Orbit and fund nothing up (`sr_ai_space_fund_up_blocked`) while `scaled_debt` is past the line, as it already does in default. |
+

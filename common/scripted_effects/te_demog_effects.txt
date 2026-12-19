@@ -1517,7 +1517,8 @@ te_demog_flows = {
 			value = te_demog_k_family_base
 			add = te_demog_family_transport
 			add = { value = var:te_dg_inflow_years multiply = te_demog_k_chain_step max = te_demog_k_chain_cap }
-			max = { value = 1 subtract = local_var:te_dg_refugee }
+			# labour migrants keep their floor where refugees leave room for it (#1067)
+			max = { value = 1 subtract = local_var:te_dg_refugee subtract = te_demog_k_labour_floor min = 0 }
 			min = 0
 		}
 	}

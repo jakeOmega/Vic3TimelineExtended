@@ -76,13 +76,19 @@ sr_is_space_power = {
 	exists = capital
 }
 
-# AI participation gate: only the top ~3 countries by prestige should pursue space race
-# Players can always participate regardless
+# Whether a country running a milestone moves it: everyone, since 2026-12-18
+# (owner's proposals, Space race 4). Until then an AI moved its milestones only
+# while in the world's top three by ranking, a rule older than the AI's
+# mission budget (2026-11-15; sr_ai_mission_budget_effects.txt), which now
+# holds what an AI's program costs to a share of its income and pulls a
+# program it can't pay for down. The yearly self-check sr_ai_space_solvency
+# (sr_ai_space_solvency_self_check) names any AI that keeps a program funded
+# in default or deep in debt. Kept as a trigger, read at about 80 sites (the
+# milestones' tick, the Rivals rows, the approach costs, the decisions' and
+# buttons' AI weights, Cede Colony), as the one place a later rule for who
+# races goes.
 sr_ai_should_participate = {
-	OR = {
-		is_player = yes
-		global_country_ranking <= 3
-	}
+	always = yes
 }
 
 # An AI that keeps up its colonies (colony management design § 3): a holder of
@@ -554,7 +560,10 @@ sr_reentry_due_suborbital = {
 	# je_space_race_suborbital's is_shown_when_inactive
 	sr_space_race_on = yes
 	has_technology_researched = rocketry
-	is_great_or_major_power = yes
+	OR = {
+		is_great_or_major_power = yes
+		has_variable = sr_progress_suborbital
+	}
 	is_revolutionary = no
 	# its possible
 	has_technology_researched = rocketry
@@ -699,4 +708,21 @@ sr_reentry_due_solar_colonization = {
 			is_great_or_major_power = yes
 		}
 	}
+}
+
+# A partner of an international interstellar probe (space_race_events.8 c):
+# the countries its launch courted, as that option's relations line reads them.
+# Scope: the country tested; scope:sr_probe_sharer the probe's owner.
+sr_probe_partner_of_sharer = {
+	has_technology_researched = space_colonization
+	NOT = { THIS = scope:sr_probe_sharer }
+	has_diplomatic_relevance = scope:sr_probe_sharer
+}
+
+# The interstellar probe's target is Alpha Centauri A and B, the broad survey
+# (space_race_events.170 a, neither target variable): the only target whose
+# results may name another nearby star (space_race_events.60). Country scope.
+sr_probe_broad_survey = {
+	NOT = { has_variable = sr_probe_target_proxima }
+	NOT = { has_variable = sr_probe_target_tau_ceti }
 }

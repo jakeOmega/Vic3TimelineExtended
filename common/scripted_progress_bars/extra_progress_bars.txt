@@ -284,11 +284,11 @@ colonial_stability_bar = {
 			desc = "colonial_drift_cap_tt"
 			value = scope:colonial_drift_sum
 			max = colonial_stability_drift_cap
-			min = colonial_stability_drift_floor
+			min = owner.colonial_stability_drift_floor
 			subtract = scope:colonial_drift_sum
 		}
 		max = colonial_stability_drift_cap
-		min = colonial_stability_drift_floor
+		min = owner.colonial_stability_drift_floor
 	}
 }
 
