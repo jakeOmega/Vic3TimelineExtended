@@ -404,6 +404,13 @@ twentieth of that naval term, so you can claim far from home, but only a small
 share. Power projection rather than fleet size counts, so a modern fleet
 outweighs a larger obsolete one.
 
+Seabed mining has an environmental cost. The licenses in use in a basin cut
+fishing on every coast of that basin, your neighbors' as well as yours, in step
+with how much of the basin's pool is in use: -10% at a full pool, -15% in the
+Pacific, where the plumes reach the tuna grounds (Seabed Mining Disturbance in
+a fishing building's throughput). Each Deep-Sea Mine level also stirs carbon
+out of the seabed's sediment, which counts in your emissions.
+
 An event announces the seabed rush when the first coastal country researches
 Abyssal Plain Mining. After that, a notification tells you when a country wins
 its first share of five licenses or more in a basin on your coast where you

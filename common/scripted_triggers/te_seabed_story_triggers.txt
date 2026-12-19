@@ -55,3 +55,31 @@ te_seabed_story_survey_victim = {
 		te_seabed_story_actor_claims_here = yes
 	}
 }
+
+# Country scope. A biotechnology firm of this country could buy a lost
+# ecosystem's samples (te_seabed.10.c): the generic biotechnology company or
+# one of its flavored peers, InGen's de-extinction firm among them.
+te_seabed_has_biotech_company = {
+	any_company = {
+		OR = {
+			is_company_type = company_type:company_basic_biotechnology
+			is_company_type = company_type:company_genentech
+			is_company_type = company_type:company_monsanto
+			is_company_type = company_type:company_novo_nordisk
+			is_company_type = company_type:company_ajinomoto
+			is_company_type = company_type:company_biocon
+			is_company_type = company_type:company_bgi
+			is_company_type = company_type:company_biontech
+			is_company_type = company_type:company_ingen
+		}
+	}
+}
+
+# Country scope. Enough Arctic licences for a slope collapse to happen to it
+# (te_seabed.9), as of the last sharing, with the climate rule on so the
+# burst has somewhere to go.
+te_seabed_methane_eligible = {
+	has_game_rule = global_warming_enabled
+	has_variable = te_seabed_held_arctic
+	var:te_seabed_held_arctic >= te_seabed_methane_min_licences
+}

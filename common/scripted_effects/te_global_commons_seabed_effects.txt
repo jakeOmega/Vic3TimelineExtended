@@ -3604,3 +3604,20 @@ te_seabed_follow_watch = {
 	}
 }
 
+
+# Country scope, ROOT = the country whose Arctic slope released methane
+# (te_seabed.9's options): every other country with Arctic coast holds it
+# against us. te_seabed_coast_arctic is the yearly weight pass's coast count.
+te_seabed_methane_relations = {
+	every_country = {
+		limit = {
+			NOT = { this = root }
+			has_variable = te_seabed_coast_arctic
+			var:te_seabed_coast_arctic > 0
+		}
+		change_relations = {
+			country = root
+			value = $VALUE$
+		}
+	}
+}

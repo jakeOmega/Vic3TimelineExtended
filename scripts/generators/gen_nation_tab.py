@@ -350,6 +350,8 @@ NOT_ON_COUNTRY = {
     # The state's share taken back off each Resort Colony (#1953, sr_resort_state_refresh).
     "sr_resort_state_*": "a Resort Colony building",
     "te_seabed_long_haul": "a Deep-Sea Mine building (Long-Haul Seabed Operations)",
+    "te_seabed_disturbance": "a coastal state (seabed mining disturbance)",
+    "te_seabed_sediment_carbon": "a state with a Deep-Sea Mine (sediment carbon)",
     "un_bloc_vacuum_modifier": "power blocs", "un_sovereignty_*": "interest groups",
     "un_standing_*": "je_united_nations", "un_member_*": "je_united_nations",
     "un_founding_member_modifier": "je_united_nations", "un_headquarters_modifier": "je_united_nations",

@@ -7075,6 +7075,13 @@
 #
 # TE_SEABED
 #
+ te_seabed.10.a:0 "Close the rest of the field as a reserve."
+ te_seabed.10.a.tt:0 "Our $building_ocean_mine$ in [SCOPE.sState('te_sb_story_state').GetName], for 5 years: [GetStaticModifier('te_seabed_marine_reserve').GetDesc]"
+ te_seabed.10.b:0 "The mine keeps working. Record what was found."
+ te_seabed.10.c:0 "Sell the samples to our biotechnology firms."
+ te_seabed.10.d:0 "The collectors of our $building_ocean_mine$ off [SCOPE.sState('te_sb_story_state').GetName] have cut through a field of hydrothermal vents that no survey had marked. Biologists who studied the samples brought up with the nodules have found shrimp, snails and tube worms they cannot match to any known species. The vents are now buried in sediment, and the animals have not been found anywhere else. The biologists want the rest of the field closed to mining."
+ te_seabed.10.f:0 "\"I am the biologist who sorted the bycatch from the collectors' hoppers, and I want the ministry to hear it from me. In one haul I found a white crab with no eyes, the size of my thumb, that nobody has ever described. It lives on bacteria that live on the vent water. We have eleven of them in jars. The vent they came from is under a meter of mud now, and I have looked at the other three we know of in that field. If the collectors go over them, those jars are all there will ever be.\""
+ te_seabed.10.t:0 "A Lost Ecosystem"
  te_seabed.3.a:0 "Another frontier, another scramble."
  te_seabed.3.a.tt:0 "Once we take part in a sharing, the Seabed tab of the $te_systems_window_title$ window shows our claims and every claimant's share of each basin."
  te_seabed.3.a_first:0 "The deep sea is open for business."
@@ -7113,6 +7120,11 @@
  te_seabed.8.d:0 "A pipe at the plant that washes and crushes the nodules from our $building_ocean_mine$ off [SCOPE.sState('te_sb_story_state').GetName] split during the night. Metal-laden sludge ran into the harbor for several hours before the line was shut. Dead fish are washing up along the shore. The plant's insurers say the pipe was past its inspection date and that the spill is not theirs to pay for."
  te_seabed.8.f:0 "To the government, from the coast's fishers' association.\n\nOur boats have stayed in harbor since the spill, because the buyers will not take fish caught inside the bay. The sludge has settled on the inshore grounds where the young fish feed. We have asked the plant who will clean the grounds and have been sent to the insurers, who have sent us back to the plant. Our secretary will put the same question to the plant's manager at the end of the week and send the answer on."
  te_seabed.8.t:0 "A Spill at the Processing Plant"
+ te_seabed.9.a:0 "Publish the readings and pay for the monitoring."
+ te_seabed.9.b:0 "Our collectors were miles from the slope. Say so."
+ te_seabed.9.d:0 "Part of the continental slope above our Arctic claims has slumped. The collapse broke open the methane hydrates frozen into the sediment, and the gas has been rising to the surface over several square miles for days. Survey ships report the water fizzing and the air above it thick enough to smell. Every country with an Arctic coast has seen the satellite readings, and their governments have asked whether our collectors set it off."
+ te_seabed.9.f:0 "\"Did our collectors cause it?\"\n\n\"They worked the plain at the foot of the slope for three seasons. The slope was already unstable. The sediment we stirred up and the vibration may have been enough to tip it, or it may have gone anyway. Nobody can prove either.\"\n\n\"Then what do we tell them?\"\n\n\"That depends on whether you want to pay for the monitoring buoys or for the questions afterwards. The methane is in the air either way.\""
+ te_seabed.9.t:0 "Bubbles Over the Slope"
 
 #
 # TE_SINGLE_PARTY_STATE
