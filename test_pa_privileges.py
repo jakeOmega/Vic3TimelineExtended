@@ -2206,9 +2206,32 @@ class PickerGuiTest(unittest.TestCase):
             want = [g.id for g in cfg.PV_GRANTS if g.kind == kind]
             got = re.findall(r"Set\( 'te_pa_pv_pick', '(\w+)' \)", grid)
             self.assertEqual(sorted(got), sorted(want), kind)
-            # privileges first, then liabilities
-            self.assertEqual(got, [g.id for g in cfg.PV_GRANTS if g.kind == kind and g.side == "privilege"]
-                             + [g.id for g in cfg.PV_GRANTS if g.kind == kind and g.side == "liability"])
+            # privileges first, then liabilities: the grants shown at once, then those behind the More row (brief
+            # item 9, cfg.PV_GRID_SHOWN)
+            shown = cfg.PV_GRID_SHOWN.get(kind)
+            order = []
+            for part in (True, False):
+                mine = [g for g in cfg.PV_GRANTS if g.kind == kind and (shown is None or (g.id in shown) == part)]
+                if shown is None and not part:
+                    break
+                order += [g.id for g in mine if g.side == "privilege"] + [g.id for g in mine if g.side == "liability"]
+            self.assertEqual(got, order)
+
+    def test_the_firm_grid_hides_the_grants_no_ai_makes(self):
+        """Brief item 9: the firm's grants an AI government never makes sit behind the More row, which a held one
+        opens."""
+        gui = text(PICKER_GUI)
+        grid = gui[gui.index("type te_pa_pv_grid_firm = "):]
+        grid = grid[:grid.index("\n\t}\n")]
+        head, more = grid.split("te_pa_pv_more_row = {}")
+        shown = cfg.PV_GRID_SHOWN["firm"]
+        self.assertEqual(set(re.findall(r"Set\( 'te_pa_pv_pick', '(\w+)' \)", head)), set(shown))
+        rest = {g.id for g in cfg.PV_GRANTS if g.kind == "firm" and g.id not in shown}
+        self.assertEqual(set(re.findall(r"Set\( 'te_pa_pv_pick', '(\w+)' \)", more)), rest)
+        opens = more[:more.index("direction")]
+        self.assertIn("GetVariableSystem.Exists('te_pa_pv_more_open')", opens)
+        for gid in rest:
+            self.assertIn(f"'te_pa_r_pv_{gid}'", opens, gid)
 
     def test_each_section_shows_on_its_pick(self):
         gui = text(PICKER_GUI)
