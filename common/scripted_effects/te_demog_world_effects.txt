@@ -1,0 +1,78 @@
+﻿# ============================================================================
+# DEMOGRAPHICS — the world comparison (system proposals, Demography item 2; owner 2026-12-18)
+# ============================================================================
+# The Demographics tab's Life Expectancy, Children per Woman and Median Age hovers set the
+# country's figure beside the world's and the great powers'. Measured only, precomputed
+# once a year: on the first global monthly pulse of each calendar year, the figures every
+# country's latest census holds, averaged with the census's own weights:
+#   life expectancy and median age by people (in millions, as the country census weights them),
+#   children per woman by women aged 15 to 49 (in millions).
+# A country's census falls on its own yearly pulse, so January's average reads censuses
+# taken across the year before. The median is the people-weighted average of the countries'
+# medians, not the median of the world's people: the hover says so.
+# Globals (absent until the first average; te_demog_world_sgui gates the hover's line):
+#   te_dg_world_year                 the calendar year of the last average
+#   te_dg_world_e0, _tfr, _median    the world's
+#   te_dg_gp_n                       great powers with a census (0: the line leaves them out)
+#   te_dg_gp_e0, _tfr, _median       the great powers'
+# Rivals are left out on purpose: their own census window already shows their figures.
+# ============================================================================
+
+# No scope: the global monthly pulse (te_demog_world_on_action), once a calendar year, while the census runs.
+te_demog_world_compare = {
+	set_local_variable = { name = te_dg_wd_pm value = 0 }
+	set_local_variable = { name = te_dg_wd_wm value = 0 }
+	set_local_variable = { name = te_dg_wd_e0 value = 0 }
+	set_local_variable = { name = te_dg_wd_med value = 0 }
+	set_local_variable = { name = te_dg_wd_tfr value = 0 }
+	set_local_variable = { name = te_dg_gp_cnt value = 0 }
+	set_local_variable = { name = te_dg_gp_pm value = 0 }
+	set_local_variable = { name = te_dg_gp_wm value = 0 }
+	set_local_variable = { name = te_dg_gp_e0w value = 0 }
+	set_local_variable = { name = te_dg_gp_medw value = 0 }
+	set_local_variable = { name = te_dg_gp_tfrw value = 0 }
+	every_country = {
+		limit = { te_demog_world_counted = yes }
+		# weights in millions, so a large country's e0 x people stays far inside the engine's range
+		set_local_variable = { name = te_dg_wd_cpm value = { value = te_demog_total_population divide = 1000000 } }
+		set_local_variable = { name = te_dg_wd_cwm value = { value = var:te_dg_w1549 divide = 1000000 } }
+		change_local_variable = { name = te_dg_wd_pm add = local_var:te_dg_wd_cpm }
+		change_local_variable = { name = te_dg_wd_wm add = local_var:te_dg_wd_cwm }
+		change_local_variable = { name = te_dg_wd_e0 add = { value = var:te_dg_e0 multiply = local_var:te_dg_wd_cpm } }
+		change_local_variable = { name = te_dg_wd_med add = { value = var:te_dg_median multiply = local_var:te_dg_wd_cpm } }
+		change_local_variable = { name = te_dg_wd_tfr add = { value = var:te_dg_tfr multiply = local_var:te_dg_wd_cwm } }
+		if = {
+			limit = { country_rank >= rank_value:great_power }
+			change_local_variable = { name = te_dg_gp_cnt add = 1 }
+			change_local_variable = { name = te_dg_gp_pm add = local_var:te_dg_wd_cpm }
+			change_local_variable = { name = te_dg_gp_wm add = local_var:te_dg_wd_cwm }
+			change_local_variable = { name = te_dg_gp_e0w add = { value = var:te_dg_e0 multiply = local_var:te_dg_wd_cpm } }
+			change_local_variable = { name = te_dg_gp_medw add = { value = var:te_dg_median multiply = local_var:te_dg_wd_cpm } }
+			change_local_variable = { name = te_dg_gp_tfrw add = { value = var:te_dg_tfr multiply = local_var:te_dg_wd_cwm } }
+		}
+	}
+	set_global_variable = { name = te_dg_world_year value = te_history_current_year }
+	# no census anywhere yet (the first January of a game, before any country's pulse): no average, and the hover waits
+	if = {
+		limit = {
+			local_var:te_dg_wd_pm > 0
+			local_var:te_dg_wd_wm > 0
+		}
+		set_global_variable = { name = te_dg_world_e0 value = { value = local_var:te_dg_wd_e0 divide = { value = local_var:te_dg_wd_pm min = 0.00001 } } }
+		set_global_variable = { name = te_dg_world_median value = { value = local_var:te_dg_wd_med divide = { value = local_var:te_dg_wd_pm min = 0.00001 } } }
+		set_global_variable = { name = te_dg_world_tfr value = { value = local_var:te_dg_wd_tfr divide = { value = local_var:te_dg_wd_wm min = 0.00001 } } }
+	}
+	if = {
+		limit = {
+			local_var:te_dg_gp_pm > 0
+			local_var:te_dg_gp_wm > 0
+		}
+		set_global_variable = { name = te_dg_gp_n value = local_var:te_dg_gp_cnt }
+		set_global_variable = { name = te_dg_gp_e0 value = { value = local_var:te_dg_gp_e0w divide = { value = local_var:te_dg_gp_pm min = 0.00001 } } }
+		set_global_variable = { name = te_dg_gp_median value = { value = local_var:te_dg_gp_medw divide = { value = local_var:te_dg_gp_pm min = 0.00001 } } }
+		set_global_variable = { name = te_dg_gp_tfr value = { value = local_var:te_dg_gp_tfrw divide = { value = local_var:te_dg_gp_wm min = 0.00001 } } }
+	}
+	else = {
+		set_global_variable = { name = te_dg_gp_n value = 0 }
+	}
+}
