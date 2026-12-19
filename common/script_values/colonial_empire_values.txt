@@ -1089,9 +1089,20 @@ colonial_stability_drift_uncapped = {
 
 colonial_stability_drift_cap = 1.5
 
+# The lower limit: the cap, negative. With no territory left that a collapse
+# could free (no colony and none a release could take: the counts the monthly
+# refresh keeps, colonial_empire_refresh_display), it is 0, so an entry held
+# only by colonial subjects never falls to a collapse that frees nothing and
+# locks the country out for ten years (proposal "Decolonization 1c",
+# 2026-12-19; the owner's saves: France 1982, Bharat 2020, Russia 2031). The
+# bar reads it as owner.colonial_stability_drift_floor. SCOPE: country.
 colonial_stability_drift_floor = {
 	value = colonial_stability_drift_cap
 	multiply = -1
+	if = {
+		limit = { colonial_empire_holds_no_territory = yes }
+		value = 0
+	}
 }
 
 # Projected monthly change after the cap, identical by construction to what
