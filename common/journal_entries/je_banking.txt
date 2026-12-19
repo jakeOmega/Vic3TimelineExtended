@@ -829,6 +829,9 @@
 				banking_cycle_cleanup_capital_controls = yes
 				banking_directed_credit_enforce_cap = yes
 				banking_cycle_update_ce_pool_balance = yes
+				# The delegated regulator, if the player set a posture (banking_regulator_effects.txt).
+				# Before the chain: a lift here marks the pulse, as the steps above do.
+				banking_regulator_monthly = yes
 				banking_crash_check_overdrawn_interventions = yes
 			}
 		}

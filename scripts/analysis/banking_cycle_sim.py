@@ -799,6 +799,11 @@ class Config:
     # §25: a player who opens the Emergency Liquidity Program whenever it can be
     # opened and never closes it by hand; AI clicks off, like hold_tools.
     player_eliq: bool = False
+    # The delegated regulator (banking_regulator_effects.txt): a player who has handed the
+    # leaning tools to a posture, "lean" (Lean Early) or "crisis" (Crisis Only), with a yearly
+    # budget of paid switch-ons; AI clicks off, as with hold_tools. §30.
+    regulator: str = ""
+    reg_budget: int = 4
     pool: bool = False
     pool_spend_cap: float = 1.2  # weekly spending in units of gross income
     pool_weekly_income: float = 1000.0  # cash scale for treasury-button thresholds
@@ -966,6 +971,15 @@ class State:
     tool_months: int = 0
     tool_slot_months: float = 0.0
     tool_usage: dict[str, int] = field(default_factory=lambda: {k: 0 for k in TOOL_MODIFIERS})
+    # The delegated regulator's counts (banking_reg_*), and per run its paid switch-ons and the
+    # months its yearly budget stopped one.
+    reg_months: int = 0
+    reg_spent: int = 0
+    reg_above: int = 0
+    reg_below: int = 0
+    reg_held: list = field(default_factory=list)
+    reg_paid: int = 0
+    reg_blocked_months: int = 0
     # §18: the AI's lifts, and re-buys of a tool within FLIP_WINDOW_MONTHS of
     # the AI lifting it (a flip-flop: the toggle cost paid twice for nothing).
     tool_lifts: dict[str, int] = field(default_factory=lambda: {k: 0 for k in TOOL_MODIFIERS})
@@ -2046,11 +2060,59 @@ def cycle_pulse(cfg: Config, state: State, rng: random.Random, month: int) -> No
     # the dashboard tools: the AI's ai_chance blocks, once a month
     if cfg.player_eliq:
         player_opens_eliq(cfg, state)
+    elif cfg.regulator:
+        regulator_monthly(cfg, state)
     elif cfg.points > 0 and cfg.ai_tools and not cfg.hold_tools:
         consider_tools(cfg, state, rng, month)
     prune_overdrawn_tools(cfg, state)
 
     return crashed
+
+
+# The regulator's leaning tools, softest first (banking_regulator_monthly's order), and which
+# of them cost radicals to switch on, and so count against its yearly budget.
+REGULATOR_ORDER = ("moral_suasion", "reserve_requirements", "buffer", "margin")
+REGULATOR_FREE = ("moral_suasion",)
+
+
+def regulator_monthly(cfg: Config, state: State) -> None:
+    """banking_regulator_monthly: the delegated regulator's rules, read from its script values."""
+    lean = cfg.regulator == "lean"
+    on_line = K.sv("banking_reg_lean_on" if lean else "banking_reg_crisis_on")
+    off_line = K.sv("banking_reg_lean_off" if lean else "banking_reg_crisis_off")
+    state.reg_months += 1
+    if state.reg_months >= 12:
+        state.reg_months = 0
+        state.reg_spent = 0
+    state.reg_held = [t for t in state.reg_held if t in state.tools]
+    if cfg.economy != "market":
+        return
+    if state.bubble_pressure >= on_line:
+        state.reg_above += 1
+        state.reg_below = 0
+    elif state.bubble_pressure < off_line:
+        state.reg_below += 1
+        state.reg_above = 0
+    else:
+        state.reg_above = state.reg_below = 0
+    if state.reg_above >= K.sv("banking_reg_on_months"):
+        for tool in REGULATOR_ORDER:
+            if tool in state.tools or not tool_possible(cfg, state, tool):
+                continue
+            if tool not in REGULATOR_FREE:
+                if state.reg_spent >= cfg.reg_budget:
+                    state.reg_blocked_months += 1
+                    return
+                state.reg_spent += 1
+                state.reg_paid += 1
+            state.tools.add(tool)
+            state.tool_usage[tool] += 1
+            state.reg_held.append(tool)
+            on_tool_enabled(state, tool)
+            return
+    elif state.reg_below >= K.sv("banking_reg_off_months") and state.reg_held:
+        state.tools.discard(state.reg_held.pop())
+        state.overdraft_wait = True  # banking_overdraft_wait_a_pulse
 
 
 def fiscal_effect_size(cfg: Config, state: State) -> float:
@@ -3263,6 +3325,14 @@ def extension_summary(cfg: Config, states: list[State]) -> dict:
     if cfg.economy != "market" or cfg.pool or cfg.hold_tools or cfg.imported_crash_years:
         out["economy"] = cfg.economy
         out["hold_tools"] = list(cfg.hold_tools)
+    if cfg.regulator:
+        out["regulator"] = {
+            "posture": cfg.regulator,
+            "budget": cfg.reg_budget,
+            "paid_switch_ons_per_century": statistics.mean(s.reg_paid / cfg.years * 100 for s in states),
+            "blocked_months_per_century": statistics.mean(
+                s.reg_blocked_months / cfg.years * 100 for s in states),
+        }
     if cfg.imported_crash_years:
         out["imported_crash_years"] = cfg.imported_crash_years
         out["silenced_scares_per_century"] = sum(s.silenced_scares for s in states) / len(states) / cfg.years * 100
@@ -3928,6 +3998,11 @@ def main() -> int:
     ap.add_argument("--player-eliq", action="store_true",
                     help="a player who opens the Emergency Liquidity Program whenever it "
                          "can be opened and never closes it by hand (§25); disables AI clicks")
+    ap.add_argument("--regulator", choices=("lean", "crisis"), default="",
+                    help="a player who hands the leaning tools to the delegated regulator's posture "
+                         "(banking_regulator_effects.txt, §30); disables AI clicks")
+    ap.add_argument("--reg-budget", type=int, default=4,
+                    help="the regulator's yearly budget of paid switch-ons (default 4)")
     ap.add_argument("--pool", action="store_true", help="simulate a toy weekly investment pool")
     ap.add_argument("--pool-spend-cap", type=float, default=1.2,
                     help="private spending cap in units of weekly gross income (default 1.2)")
@@ -4131,6 +4206,8 @@ def main() -> int:
                     imported_crash_years=args.imported_crash_years,
                     hold_tools=held,
                     player_eliq=args.player_eliq,
+                    regulator=args.regulator,
+                    reg_budget=args.reg_budget,
                     pool=args.pool,
                     pool_spend_cap=args.pool_spend_cap,
                     pool_weekly_income=args.pool_weekly_income,

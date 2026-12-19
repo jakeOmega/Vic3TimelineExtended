@@ -429,6 +429,7 @@
  banking_moral_suasion_desc:0 "Applies the effects of the Moral Suasion banking policy."
  banking_open_market_ops_desc:0 "Applies the effects of the Open Market Operations banking policy."
  banking_raise_margin_requirements_desc:0 "Speculation on credit has become too common among the [concept_middle_strata]. By requiring higher upfront collateral for loans, we ensure that only stable ventures proceed, protecting the economy."
+ banking_reg_status:0 "This year: #v [Country.MakeScope.ScriptValue('banking_reg_spent_value')|0]#! of #v [Country.MakeScope.ScriptValue('banking_reg_budget_value')|0]#! paid switch-ons, #v [Country.MakeScope.ScriptValue('banking_reg_spent_cost_value')|1]%#! of pops radicalized. The budget refills in #v [Country.MakeScope.ScriptValue('banking_reg_months_left_value')|0]#! months."
  banking_rescue_programme:0 "Rescue Program"
  banking_rescue_programme_desc:0 "A foreign government is lending us money on conditions. The markets trust its backing. Our voters resent its terms."
  banking_rescue_programme_suspended_desc:0 "Our rescue program was suspended for breaking its conditions, and lenders charge for the broken promise."

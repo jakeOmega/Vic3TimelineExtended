@@ -886,3 +886,157 @@ banking_dash_disable_cb_emergency_import_financing = {
 	is_valid = { banking_tool_emergency_import_financing_active = yes }
 	effect = { banking_effect_cb_disable_emergency_import_financing = yes }
 }
+
+# ---------------------------------------------------------------------------
+# The delegated regulator (banking_regulator_effects.txt). One interactive
+# handler parameterised by an `op` saved scope, as banking_mon_control_sgui:
+#   0  posture Off           1  posture Crisis Only     2  posture Lean Early
+#   3  yearly budget -1      4  yearly budget +1
+# and four scope-free display handlers for the pressed posture and the
+# budget's line. A posture set from Off starts the regulator's year and its
+# counts; Off forgets which tools it switched on, which stay on as the
+# player's own.
+# ---------------------------------------------------------------------------
+banking_reg_sgui = {
+	scope = country
+	saved_scopes = { op }
+
+	is_shown = {
+		has_journal_entry = je_banking_cycle
+		is_player = yes
+	}
+
+	ai_is_valid = {
+		always = no
+	}
+
+	is_valid = {
+		trigger_if = {
+			limit = {
+				exists = scope:op
+				scope:op = 3
+			}
+			custom_tooltip = {
+				text = banking_reg_tt_budget_above_zero
+				banking_reg_budget_value > 0
+			}
+		}
+		trigger_else_if = {
+			limit = {
+				exists = scope:op
+				scope:op = 4
+			}
+			custom_tooltip = {
+				text = banking_reg_tt_budget_below_max
+				banking_reg_budget_value < banking_reg_budget_max
+			}
+		}
+		trigger_else_if = {
+			limit = { exists = scope:op }
+			always = yes
+		}
+		trigger_else = {
+			always = no
+		}
+	}
+
+	effect = {
+		if = {
+			limit = { scope:op = 0 }
+			custom_tooltip = banking_reg_tt_set_off
+			hidden_effect = {
+				if = { limit = { has_variable = banking_reg_posture } remove_variable = banking_reg_posture }
+				if = { limit = { has_variable = banking_reg_above } remove_variable = banking_reg_above }
+				if = { limit = { has_variable = banking_reg_below } remove_variable = banking_reg_below }
+				if = { limit = { has_variable = banking_reg_blocked } remove_variable = banking_reg_blocked }
+				if = { limit = { has_variable = banking_reg_held_banking_moral_suasion } remove_variable = banking_reg_held_banking_moral_suasion }
+				if = { limit = { has_variable = banking_reg_held_banking_reserve_requirements } remove_variable = banking_reg_held_banking_reserve_requirements }
+				if = { limit = { has_variable = banking_reg_held_banking_countercyclical_capital_buffer } remove_variable = banking_reg_held_banking_countercyclical_capital_buffer }
+				if = { limit = { has_variable = banking_reg_held_banking_raise_margin_requirements } remove_variable = banking_reg_held_banking_raise_margin_requirements }
+			}
+		}
+		else_if = {
+			limit = {
+				OR = {
+					scope:op = 1
+					scope:op = 2
+				}
+			}
+			if = {
+				limit = { scope:op = 1 }
+				custom_tooltip = banking_reg_tt_set_crisis
+			}
+			else = {
+				custom_tooltip = banking_reg_tt_set_lean
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_variable = banking_reg_posture } }
+					set_variable = { name = banking_reg_months value = 0 }
+					set_variable = { name = banking_reg_spent value = 0 }
+					set_variable = { name = banking_reg_above value = 0 }
+					set_variable = { name = banking_reg_below value = 0 }
+				}
+				if = {
+					limit = { scope:op = 1 }
+					set_variable = { name = banking_reg_posture value = 1 }
+				}
+				else = {
+					set_variable = { name = banking_reg_posture value = 2 }
+				}
+			}
+		}
+		else_if = {
+			limit = { scope:op = 3 }
+			custom_tooltip = banking_reg_tt_budget_down
+			hidden_effect = {
+				set_variable = { name = banking_reg_budget value = banking_reg_budget_value }
+				change_variable = { name = banking_reg_budget subtract = 1 }
+			}
+		}
+		else_if = {
+			limit = { scope:op = 4 }
+			custom_tooltip = banking_reg_tt_budget_up
+			hidden_effect = {
+				set_variable = { name = banking_reg_budget value = banking_reg_budget_value }
+				change_variable = { name = banking_reg_budget add = 1 }
+			}
+		}
+	}
+}
+
+banking_reg_is_off = {
+	scope = country
+	is_shown = { NOT = { has_variable = banking_reg_posture } }
+	ai_is_valid = { always = no }
+	is_valid = { always = no }
+	effect = { }
+}
+
+banking_reg_is_crisis = {
+	scope = country
+	is_shown = { has_variable = banking_reg_posture var:banking_reg_posture = 1 }
+	ai_is_valid = { always = no }
+	is_valid = { always = no }
+	effect = { }
+}
+
+banking_reg_is_lean = {
+	scope = country
+	is_shown = { has_variable = banking_reg_posture var:banking_reg_posture = 2 }
+	ai_is_valid = { always = no }
+	is_valid = { always = no }
+	effect = { }
+}
+
+# The year's budget has stopped a switch-on: the panel's red line.
+banking_reg_is_blocked = {
+	scope = country
+	is_shown = {
+		has_variable = banking_reg_posture
+		has_variable = banking_reg_blocked
+	}
+	ai_is_valid = { always = no }
+	is_valid = { always = no }
+	effect = { }
+}
