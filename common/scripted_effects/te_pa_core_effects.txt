@@ -674,6 +674,8 @@ te_pa_monthly = {
 		}
 		# The QoL pass: the government's standing orders, suits brought and Restrained firms kept under oversight
 		# (te_pa_actions_effects.txt), before the pressure's month so a suit an order brings is counted from it.
+		# The posture doctrine (te_pa_actions_effects.txt), first, so the orders below read the postures it sets.
+		te_pa_doc_month = yes
 		te_pa_orders_month = yes
 		# The cross-system plan's covert step: the Domestic Investigation's month, its actor checked and its figure staged
 		# (te_pa_di_effects.txt).
@@ -3757,6 +3759,12 @@ te_pa_cmd_set_posture = {
 		scope:te_pa_row = {
 			var:te_pa_r_firm ?= {
 				owner = { save_scope_as = te_pa_home }
+				# Under a posture doctrine the hand's posture holds: the doctrine passes this firm over until Follow on
+				# its page (te_pa_doc_hand, te_pa_actions_effects.txt § The posture doctrine).
+				if = {
+					limit = { te_pa_doc_governs = yes }
+					set_variable = { name = te_pa_doc_hand value = 1 }
+				}
 				te_pa_set_posture = { POSTURE = $POSTURE$ VERB = $VERB$ }
 				# Set by hand (Task 4b): a declared move this firm ends is answered as the player chose, so the
 				# top-bar alert stays yellow (te_pa_alerts.txt).

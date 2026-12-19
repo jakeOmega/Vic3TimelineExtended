@@ -803,7 +803,9 @@ class LedgerTest(unittest.TestCase):
         for rel in (MOVES_EFFECTS, ACTIONS_EFFECTS):
             verbs = {int(v) for v in re.findall(r"\bVERB = (\d+)", text(rel))}
             self.assertTrue(verbs)
-            self.assertLessEqual(verbs, set(range(30, 40)) | {18, 19}, rel)
+            # 14 to 16 are the chassis's posture lines, which the posture doctrine writes (te_pa_doc_month)
+            allowed = set(range(30, 40)) | {18, 19} | ({14, 15, 16} if rel == ACTIONS_EFFECTS else set())
+            self.assertLessEqual(verbs, allowed, rel)
 
     def test_the_charter_self_check_has_its_row(self):
         playtest = (ROOT / "docs/testing/private-actors-playtest.md").read_text(encoding="utf-8")

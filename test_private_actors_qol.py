@@ -295,8 +295,9 @@ class OrdersTest(unittest.TestCase):
                 self.assertIn(f"te_pa_ord_{name}_btn_tt", self.loc)
                 self.assertIn(f"te_pa_ord_{name}_does_tt", self.loc)
         panel = no_comments(gui_type(self.gui, "te_pa_orders_panel"))
-        self.assertEqual(panel.count("using = te_own_country_only"), 2)
-        self.assertEqual(panel.count("Not( GetMetaPlayer.IsObserver )"), 2)
+        # the two orders' rows and the posture doctrine's Settings
+        self.assertEqual(panel.count("using = te_own_country_only"), 3)
+        self.assertEqual(panel.count("Not( GetMetaPlayer.IsObserver )"), 3)
         for name in ("suit_off", "suit_low", "suit_high", "watch_off", "watch_on"):
             self.assertIn(f"GetScriptedGui('te_pa_ord_{name}_sgui')", panel)
         # another country's tab shows its orders in words, read from its Country
