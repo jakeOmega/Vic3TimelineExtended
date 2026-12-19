@@ -376,15 +376,17 @@ class ArithmeticTest(unittest.TestCase):
 
     def test_the_cartels_ceiling(self):
         for ip in INTELLECTUAL_PROPERTY:
-            for power in (0.0, 0.3, 0.5, 0.8, 1.0):
+            # the posture's term: 0 Tolerated, +20 Favored (a cartel takes none of it), -20 Restrained (the owner,
+            # 2026-12-19)
+            for power, post in [(x, 0) for x in (0.0, 0.3, 0.5, 0.8, 1.0)] + [(0.8, 20), (0.8, -20), (0.1, -20)]:
                 laws = {ip}
-                env = {**chance_env(laws), "te_pa_v_power": power}
+                env = {**chance_env(laws), "te_pa_v_power": power, "te_pa_ceiling_posture_term": post}
                 ev = OsaEval(env, laws)
-                want = max(0, min(100, power * 100 + law_sum(CEILING, laws)))
-                with self.subTest(law=ip, power=power):
+                want = max(0, min(100, power * 100 + law_sum(CEILING, laws) + min(post, 0)))
+                with self.subTest(law=ip, power=power, posture=post):
                     self.assertAlmostEqual(ev.value("te_pa_cartel_ceiling_bare"), want)
-                    # the breakdown's terms add up to it: Market Power, the IP law's, the bounds'
-                    terms = [ev.value(f"te_pa_ct_cartel_{t}_value") for t in ("power", "ip", "held")]
+                    # the breakdown's terms add up to it: Market Power, the IP law's, the posture's, the bounds'
+                    terms = [ev.value(f"te_pa_ct_cartel_{t}_value") for t in ("power", "ip", "posture", "held")]
                     self.assertAlmostEqual(sum(terms), want)
                     self.assertEqual(terms[1], law_sum(CEILING, laws))
 

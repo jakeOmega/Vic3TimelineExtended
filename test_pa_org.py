@@ -515,7 +515,8 @@ def model(r: dict) -> float:
     # speak against newcomers, 7 a point of it, at most 21
     if r["fric_kind"] and r["xe"] is not None:
         out += min(21.0, 7 * r["xe"])
-    out += min(35, (20 if r["banned"] else 0) + (5 if r["posture"] == -1 else 0) + (8 if r["suppressed"] else 0))
+    # the posture moves no militancy (the owner, 2026-12-19): repression is the acts, not the attitude
+    out += min(35, (20 if r["banned"] else 0) + (8 if r["suppressed"] else 0))
     # hardship: its sources and A2a's easings (a firm's welfare or arbitration in the last year, Keep the Peace asked of
     # a firm, 2 each, the Union's alone) added first, the sum then held to 0 to 10 (A2a's review, the coordinator's
     # reading of the design: an easing takes 2 off what the sources give, not off a figure already held to 10)
@@ -533,7 +534,6 @@ def model(r: dict) -> float:
     # ladder of 3, 8, 18 and 30 at 1, 2, 3 and 4
     burden = 2 if r["banned"] else 0
     out += 30 if burden >= 4 else 18 if burden >= 3 else 8 if burden >= 2 else 3 if burden >= 1 else 0
-    out -= 10 if r["posture"] == 1 else 0
     return out
 
 

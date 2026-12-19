@@ -111,15 +111,13 @@ te_pa_p_o_growth_value = {
 	max = 1
 	multiply = te_pa_p_o_growth_pts
 }
-# 304 Resistance (§ 10.6): banned 40, Restrained 15, a case or a Sweep in three years 20 (a case under way, a conviction
+# 304 Resistance (§ 10.6): banned 40, a case or a Sweep in three years 20 (a case under way, a conviction
 # in the last three years or an acquittal whose immunity began in them; a Sweep under way or ended in them).
 te_pa_p_o_resist_banned = 40
-te_pa_p_o_resist_restrained = 15
 te_pa_p_o_resist_case = 20
 te_pa_p_o_resist_value = {
 	value = 0
 	if = { limit = { has_variable = te_pa_org_banned } add = te_pa_p_o_resist_banned }
-	if = { limit = { var:te_pa_posture ?= -1 } add = te_pa_p_o_resist_restrained }
 	if = {
 		limit = {
 			OR = {
@@ -195,7 +193,6 @@ te_pa_p_o_defend_value = {
 # Restrained posture Resistance (first guesses, mine: half a weight an axis, half a weight for the posture).
 te_pa_w_o_bold = 0.5
 te_pa_w_o_force = 0.5
-te_pa_w_o_restrained = 0.5
 te_pa_w_o_demand_value = {
 	value = 1
 	add = { value = te_pa_v_bold_t multiply = te_pa_w_o_bold }
@@ -207,7 +204,6 @@ te_pa_w_o_growth_value = { value = 1 }
 te_pa_w_o_resist_value = {
 	value = 1
 	add = { value = te_pa_v_force multiply = te_pa_w_o_force }
-	if = { limit = { var:te_pa_posture ?= -1 } add = te_pa_w_o_restrained }
 	min = te_pa_weight_min
 	max = te_pa_weight_max
 }

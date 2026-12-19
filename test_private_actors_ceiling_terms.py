@@ -315,7 +315,7 @@ def old_ceiling(h, f: Facts, e: dict) -> float:
     if h == "cartel":
         bare = e["te_pa_v_power"] * 100
         # the weak IP laws' 20 off (the owner, 2026-12-04: "Less strict IP laws should weaken cartels")
-        bare = clamp(bare + e["modifier:country_cartel_ceiling_add"], 0, 100)
+        bare = clamp(bare + e["modifier:country_cartel_ceiling_add"] + min(post, 0), 0, 100)
         return bare - cut(rv, bare)
     if h == "reg":
         return clamp(40 + post + 20 * ("te_pa_reg_fast" in f.triggers) + e["te_pa_v_conn"] / 5

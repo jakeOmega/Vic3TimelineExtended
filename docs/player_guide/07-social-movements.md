@@ -370,7 +370,7 @@ being enacted, repression, outrage at bloodshed, hardship and the Burden of a
 ban or another liability you impose raise it (see [Privileges and
 liabilities](03-economy.md#privileges-and-liabilities)). Its group
 in government, recognition, patronage appointments and the other privileges
-you grant it, a deal with you, Favor and a Favored posture lower it. Your country's mood counts for every organization: loyalists among your
+you grant it, a deal with you and Favor lower it. Your country's mood counts for every organization: loyalists among your
 people hold it back and radicals drive it on, up to 35 points either way, and
 [cultural friction](#cultural-friction) drives a cultural majority or fascist
 organization, up to 21 points. Global warming drives the Environmental
@@ -669,7 +669,7 @@ While a culture's organization is Militant or above, every foreign concession
 in its homeland has 10 more Trouble, so a firm with a concession there feels a
 minority's unrest at once (see [Concessions
 abroad](03-economy.md#concessions-abroad)). Recognition, a deal and Favor calm
-it as they calm a Union; a ban, Sweeps and a Restrained posture push it toward
+it as they calm a Union; a ban and Sweeps push it toward
 arms.
 
 ### The Reform league

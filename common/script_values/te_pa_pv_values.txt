@@ -951,6 +951,7 @@ te_pa_pv_util_cartel_cut_value = {
 	value = te_pa_pv_util_cartel_cap
 	subtract = te_pa_ct_cartel_power_value
 	subtract = te_pa_ct_cartel_ip_value
+	subtract = te_pa_ct_cartel_posture_value
 	if = {
 		limit = { has_variable = te_pa_pv_ip }
 		add = te_pa_pv_ip_ceiling

@@ -692,10 +692,10 @@ class ReadingsTest(unittest.TestCase):
             with self.subTest(entrenchment=entr, favor=favor):
                 self.assertAlmostEqual(self.num("te_pa_pv_fv_drift_value", te_pa_gen_pv_entr_value=entr,
                                                 te_pa_v_fv=favor), gain, places=6)
-        # the Favored posture's point stays a point, and still reads the same level
+        # the Favored posture earns no Favor (the owner, 2026-12-19: a posture is no way to bank Favor)
         turn = flat(block(FAVOR_EFFECTS, "te_pa_fv_turn"))
-        self.assertIn("te_pa_favor_set = { BY = te_pa_favor_posture WHY = earned }", turn)
-        self.assertEqual(numbers(FAVOR_VALUES)["te_pa_favor_posture"], 1)
+        self.assertNotIn("te_pa_favor_posture", turn)
+        self.assertNotIn("te_pa_favor_posture", numbers(FAVOR_VALUES))
         # the drift stays quiet: it never restarts the fade's grace
         self.assertIn("te_pa_fv_quiet value = 1 } te_pa_favor_set = { BY = te_pa_pv_fv_drift_value", turn)
 

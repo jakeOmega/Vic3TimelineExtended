@@ -73,8 +73,8 @@ class HoldingTest(unittest.TestCase):
         for h in HOLDINGS:
             with self.subTest(holding=h):
                 terms = re.findall(r"T = (\w+)", self.effects[f"te_pa_ct_terms_{h}"])
-                # slice c3a: its privileges' term
-                self.assertEqual(terms, ["base", "law", "pv"])
+                # slice c3a: its privileges' term; the owner, 2026-12-19: the posture's
+                self.assertEqual(terms, ["base", "law", "pv", "posture"])
                 body = bare(self.values[f"te_pa_{h}_ceiling_value"])
                 for t in terms:
                     self.assertIn(f"te_pa_ct_{h}_{t}_value", body)
@@ -152,7 +152,7 @@ class StateModifierTest(unittest.TestCase):
     def test_the_administration_adds_to_cooperation(self):
         coop = bare(top_level(ROOT / "common/script_values/te_rb_values.txt")["te_rb_coop_now"])
         self.assertIn("te_pa_v_rba", coop)
-        self.assertAlmostEqual(w("coop_post") + w("coop_stand") + w("coop_griev") + w("coop_adm"), 1)
+        self.assertAlmostEqual(w("coop_base") + w("coop_stand") + w("coop_griev") + w("coop_adm"), 1)
 
 
 class LeverageTest(unittest.TestCase):
