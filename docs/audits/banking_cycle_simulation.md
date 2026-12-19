@@ -2543,9 +2543,49 @@ them in the stance too would charge them twice.
 .venv/bin/python scripts/analysis/banking_deflation_trap.py --playtest-only
 ```
 
+## 29. The crash event's responses switch on the dashboard's tools (2026-12-18)
+
+**Change.** `minor_events_timelineextended.6`'s responses used to leave a year-long modifier holding 1 to 4
+intervention points beside the dashboard's tools (F12). Now five of them switch their dashboard tool on where its
+gate holds (Deposit Guarantee, Directed Credit: Infrastructure, Emergency Liquidity from the Discount Window or the
+central bank's response, OMO where it is at its floor, Outflow Controls), and no response holds a point
+(`docs/systems/mod_systems/banking_cycle.md`, "The crash event's responses switch on the dashboard's tools").
+The port is `CRASH_RESPONSE_TOOLS` and `crash_response_tool`; `--tune pre_crash_tools` restores the old responses,
+and presets now combine (`--tune pre_1084,pre_crash_tools`).
+
+**Measured.** 200 centuries a cell, each law at its real budget (the law's points and a national bank), the AI's
+tools, every delegation mode averaged; before is `--tune pre_crash_tools`.
+
+| Law, points | Money | Crashes / century | Recession months % | Emergency Liquidity opened / century | Tools a crash response switched on / century |
+|---|---|---|---|---|---|
+| Universal (light), 5 | gold | 9.4 → 9.6 | 6.0 → 3.8 | 0.07 → 0.03 | 0.0 |
+| Universal (light), 5 | fiat | 16.8 → 16.3 | 7.7 → 3.7 | 0.21 → 0.09 | 0.0 |
+| Prudential, 8 | gold | 6.1 → 5.6 | 3.1 → 1.6 | 0.18 → 0.00 | 0.3 |
+| Prudential, 8 | fiat | 13.4 → 11.8 | 3.5 → 1.3 | 0.24 → 0.01 | 1.4 |
+| Directed credit, 6 | gold | 9.4 → 9.0 | 5.5 → 3.1 | 0.29 → 0.08 | 0.4 |
+| Directed credit, 6 | fiat | 17.0 → 15.9 | 6.1 → 3.1 | 0.49 → 0.13 | 1.3 |
+| Independence, 8 | gold | 7.5 → 6.9 | 3.2 → 1.1 | 0.24 → 0.35 | 0.3 |
+| Independence, 8 | fiat | 8.6 → 8.1 | 2.6 → 0.9 | 0.20 → 1.05 | 1.0 |
+
+**F35 — Recessions are about half as long; crashes are flat to slightly down.** The gain is mostly the points the
+responses no longer hold: after a crash the AI can afford its crisis tools at once, even under a law with no tool
+response (Universal Banking's recession months halve with no enactment at all). Under Independence the response is
+the lender of last resort, which is now opened about once a century on fiat, five times as often as before.
+
+**F36 — Under Prudential and Directed Credit, Emergency Liquidity is now crowded out by the standing tool the
+response switched on.** The deposit guarantee holds 4 points and Infrastructure credit 3 until the AI's hold gates
+lift them at the end of the downturn, so an 8- or 6-point country with a leaning tool still on cannot also afford
+Emergency Liquidity's 4. The tool that was bought is a crisis tool too and recessions still shorten, so this is
+left as it is; it is the place to look if a play-test finds a panic under those laws with no lender of last resort.
+
+```
+.venv/bin/python scripts/analysis/banking_cycle_sim.py --runs 200 --only fiat --points 8 \
+    --fin-law law_prudential_narrow_banking [--tune pre_crash_tools] --json out.json
+```
+
 ## 30. The delegated regulator (2026-12-19, proposal item 5)
 
-(§ 29, the crash responses that switch on the dashboard's tools, is in PR 2778.) The simulator ports
+The simulator ports
 `banking_regulator_monthly` as `regulator_monthly` (`--regulator lean|crisis --reg-budget N`): bubble pressure
 at or above the posture's on line for 2 months switches on the next leaning tool, softest first, one a month;
 under the off line for 3 months lifts one, last first, only its own. Paid switch-ons count against the budget

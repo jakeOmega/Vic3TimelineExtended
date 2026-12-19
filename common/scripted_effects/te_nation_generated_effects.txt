@@ -31,6 +31,7 @@ te_nation_refresh_source_flags = {
 	set_variable = { name = te_nation_src_space value = te_nation_src_space_count }
 	set_variable = { name = te_nation_src_commons value = te_nation_src_commons_count }
 	set_variable = { name = te_nation_src_foreign value = te_nation_src_foreign_count }
+	set_variable = { name = te_nation_src_treaty_aid value = te_nation_src_treaty_aid_count }
 	# Every flag above is set (_ready_limit)
-	set_variable = te_nation_src_set_ab5bb4b4
+	set_variable = te_nation_src_set_efef7e8e
 }

@@ -169,6 +169,13 @@ types un_layout_widget_types
 							visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_res_topic_code'), '(CFixedPoint)33' )]"
 							texture = "gfx/interface/icons/un_icons/topic_colony_protection.dds"
 						}
+						# The Deep Seabed Conservation Convention (deep sea mining,
+						# item 3): its own file, a copy of the Law of the Sea's until painted.
+						icon = {
+							size = { 40 40 }
+							visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_res_topic_code'), '(CFixedPoint)34' )]"
+							texture = "gfx/interface/icons/un_icons/topic_seabed_conservation.dds"
+						}
 						# Phase 7 (§0.12): each topic's own icon (docs/systems/un_gui_icons.md).
 						icon = {
 							size = { 40 40 }

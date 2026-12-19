@@ -227,6 +227,7 @@
  custom_lobby_movement:0 "Movement"
  custom_religion_fallback:0 "Custom Religion - No name selected yet"
  custom_religion_trait:0 "Custom Religion"
+ decolonization_confirm_planned_tt_header:0 "The following overseas colonial territories will be released as independent nations:"
  decolonization_events.9.d_neo:0 "Release on our terms."
  decree_autarky:0 "Autarky"
  decree_autarky_desc:0 "We can find ways to reduce the use of resources, at the cost of some inefficiency."

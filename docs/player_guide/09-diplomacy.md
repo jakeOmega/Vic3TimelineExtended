@@ -134,7 +134,20 @@ treaty](14-nuclear.md#the-nuclear-arms-limitation-treaty)).
 The aid and influence articles are how power blocs extend their reach. All but
 Request Influence and Reduce Subject Liberty need a principle in your bloc. In
 the aid articles the donor must outrank the recipient, pays a running cost and
-gains leverage over it, and relations improve.
+gains leverage over it, and relations improve. Where the draft sets an amount,
+the leverage and the relations are the same whatever it is.
+
+An AI donor doesn't pay for aid forever. Once a treaty's binding period is
+over, it may withdraw from a treaty whose aid has done its job (the
+recipient's need in the table below has gone), whose recipient it has fallen
+out with, or that it can no longer afford in influence. It does the same with a
+Swap Line or Lender of Last Resort once the recipient has left its bloc and its
+market. Aid to a member of its own bloc, to a friend or to its subject lasts
+longer, and so does a treaty that also gives the donor something in return. An
+AI never leaves a treaty that holds an alliance or a defensive pact this way,
+and it leaves at most one treaty a year. When you are the recipient, a year
+or more before it can leave you hear of it in "A Donor's Second Thoughts": you
+can pay 0.5% of your GDP for better relations with the donor, or let it decide.
 
 | Article | Offered by | What it does |
 |---|---|---|
@@ -144,9 +157,9 @@ gains leverage over it, and relations improve.
 | Education Aid | A more literate member | +10% education access for a recipient with a weak Ministry of Education or none. |
 | Healthcare Aid | A member with a Ministry of Health at level 3+ | For a recipient with a weak health system: +1 standard of living and, under Demographics' Full setting, 10 points of health care access, faster spread of medicine and some treatment of infection even without the technologies; without it, −5% mortality. |
 | Security Aid | A member with a Ministry of Public Safety at level 3+ | −20% turmoil effects and lower liberty desire for a recipient with weak policing. |
-| Development Assistance | A member | +2 standard of living for the lower strata of a recipient whose primary cultures average below 15. |
-| Modernization Aid | A member with more technologies and a Ministry of Science at level 2+ | The recipient gains technology spread; the donor loses weekly innovation. |
-| Extensive Modernization Aid | A member with a Ministry of Science at level 4+ | Four times Modernization Aid, which it requires. |
+| Development Assistance | A member | At an aid level of 1 to 5 set in the draft, +2 to +6 standard of living for the lower strata of a recipient whose primary cultures average below 15. Each level above 1 costs the donor 50 influence a week. |
+| Modernization Aid | A member with more technologies and a Ministry of Science at level 2+ | The donor gives 25 to 100 weekly innovation, set in the draft, and the recipient gains as much technology spread. |
+| Extensive Modernization Aid | A member with a Ministry of Science at level 4+ | The same at 100 to 400. It requires Modernization Aid. |
 | Reduce Subject Liberty | A subject, to its overlord | Lowers the subject's liberty desire. The overlord pays its influence. |
 
 The remaining articles belong to systems with chapters of their own.
@@ -169,7 +182,10 @@ Intelligence Sharing Pact, Minority Protection and Cultural Exchange Program
 each have a good and a bad one, such as a foiled plot or a nationalist backlash.
 Joint Military Exercises, Education Aid, Security Aid, Nuclear Disarmament and
 Nuclear Program Freeze have one each, and Population Transfer has one that can
-fire while its disruption lasts.
+fire while its disruption lasts. The country that conceded a Free Port, a
+Demilitarized Zone, a Debt Receivership, Corporate Concessions or a dig
+(Archaeological Concession or Excavation Permit) gets one each too, a choice
+between the partner's goodwill and its own interest groups.
 
 ### Dynamic treaty names
 

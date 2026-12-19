@@ -1,0 +1,14 @@
+﻿# Treaties 2 (2026-12-18): once a year an AI country leaves at most one
+# treaty whose costly aid, swap or lender lines no longer earn their keep
+# (te_treaty_ai.1, events/te_treaty_ai_events.txt).
+on_yearly_pulse_country = {
+	on_actions = {
+		te_treaty_ai_yearly
+	}
+}
+
+te_treaty_ai_yearly = {
+	events = {
+		te_treaty_ai.1
+	}
+}

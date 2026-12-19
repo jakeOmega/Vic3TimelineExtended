@@ -265,10 +265,32 @@ te_mon_swap_crisis_draw = {
 	multiply = 0.001
 }
 
-# The ceiling on the balance: twenty months of draw. Recipient scope.
+# The ceiling on the balance: the line's negotiated size (#544), in basis
+# points of the recipient's GDP, 50 to 500; 200 (2%, twenty months of draw)
+# when the line has no size, as one signed before it took one. Recipient scope.
 te_mon_swap_line_limit = {
 	value = gdp
-	multiply = 0.02
+	multiply = te_mon_swap_size_bp_or_default
+	divide = 10000
+}
+
+# The line's size in basis points, or the default. Recipient scope.
+te_mon_swap_size_bp_default = 200
+te_mon_swap_size_bp_min = 50
+te_mon_swap_size_bp_max = 500
+te_mon_swap_size_bp_or_default = {
+	value = te_mon_swap_size_bp_default
+	if = {
+		limit = { has_variable = te_mon_swap_size_bp }
+		value = var:te_mon_swap_size_bp
+	}
+}
+
+# The size against the default: what scales the provider's risk-premium
+# burden (te_mon_arr_swap_cost_to_root). 0.25 to 2.5. Recipient scope.
+te_mon_swap_size_factor = {
+	value = te_mon_swap_size_bp_or_default
+	divide = te_mon_swap_size_bp_default
 }
 
 # How much of the limit is still unused. Recipient scope.
@@ -445,6 +467,8 @@ te_mon_arr_gdp_ratio_to_root = {
 te_mon_arr_swap_cost_to_root = {
 	value = te_mon_swap_premium_cut
 	multiply = te_mon_arr_gdp_ratio_to_root
+	# A larger line puts more of the provider's reserves at call (#544).
+	multiply = te_mon_swap_size_factor
 }
 
 # What one guarantee costs ROOT. Ward scope.

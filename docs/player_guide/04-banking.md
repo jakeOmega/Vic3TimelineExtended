@@ -175,15 +175,35 @@ Banks; not the treaty article), a fiscal stimulus (Keynesian Economics) and
 emergency capital controls (Corporate Governance).
 
 Each response adds back 3 to 12 cycle value and up to 3 momentum, but never lifts
-either above where it stood before the crash. It costs a
-GDP-scaled treasury expense that fades over six months, holds 1 to 4
-intervention points for a year (see [the intervention
-budget](#the-intervention-budget)), and radicalizes some
-of the upper strata. If your intervention budget goes negative, for example
-after a law downgrade, the game switches off one crash response a month. Once
-those are gone, it lifts one of the five monetary interventions in External &
-Currency each month, and then your other tools, the cheapest first, until the
-budget balances. A notification names each tool as it goes. Lift a costlier
+either above where it stood before the crash.
+
+Five responses are dashboard tools, and choosing one switches that tool on:
+
+| Response | Tool it switches on |
+|---|---|
+| Activate the deposit guarantee scheme | Expand Deposit Guarantee |
+| Direct development banks to crisis lending | Directed Credit: Infrastructure |
+| Open the emergency discount window | Emergency Liquidity |
+| Open-market operations and discount window | Open-Market Operations, or Emergency Liquidity where Open-Market Operations is closed |
+| Impose emergency capital controls | Outflow Controls |
+
+The tool costs what its own button costs and holds its points of [the
+intervention budget](#the-intervention-budget) until you lift it, as if you had
+pressed it on the dashboard. If the tool is already running, the response costs
+nothing more. If the tool cannot be switched on, because you lack its technology,
+your law locks it or you are short of points, the response is a one-off instead.
+The central bank's own response includes the discount window, so under Central
+Bank Independence the Discount Window response is not offered.
+
+The other responses, and a tool response that falls back to a one-off, cost a
+GDP-scaled treasury expense that fades over six months, put a modifier on your
+country for a year, and radicalize some of the upper strata. They hold no
+intervention points.
+
+If your intervention budget goes negative, for example after a law downgrade,
+the game lifts one of the five monetary interventions in External & Currency
+each month, and then your other tools, the cheapest first, until the budget
+balances. A notification names each tool as it goes. Lift a costlier
 tool yourself if you would rather keep a cheap one. A Bank Holiday is left to
 run out. In a month when something else has already lifted a tool, such as a
 new banking law's cap on credit sectors or Emergency Liquidity winding down,
@@ -429,9 +449,8 @@ run Export Credit Facility from Stagnation down.
 
 Six tools help in a Downturn or Panic: the four in Crisis Response, Expand
 Deposit Guarantee from Prudential Regulation, and Open-Market Operations from
-Monetary Policy. They run alongside the crash event's responses (see
-[Responding to a banking crash](#responding-to-a-banking-crash)), which hold
-points of their own for a year. Emergency Liquidity needs Investment Banks,
+Monetary Policy. Some of the crash event's responses switch these tools on (see
+[Responding to a banking crash](#responding-to-a-banking-crash)). Emergency Liquidity needs Investment Banks,
 Asset Relief and Open-Market Operations Keynesian Economics, the bail-in
 Globalization and the deposit guarantee Consumer Credit.
 
@@ -996,7 +1015,7 @@ shows as overvaluation, which drains Peg Confidence. While overvaluation stays a
 | Article | Unlocked by | What it does |
 |---|---|---|
 | Currency Peg | International Exchange Standards | The weaker party pegs to the stronger at the anchor's rate plus half a point, and its credit standing improves |
-| Swap Line | Macroeconomics | Lowers the recipient's risk premium and steadies its peg; in a financial crisis it borrows from the provider, repaid interest-free |
+| Swap Line | Macroeconomics | Lowers the recipient's risk premium and steadies its peg; in a financial crisis it borrows from the provider, up to the line's agreed size, repaid interest-free |
 | Lender of Last Resort | Intergovernmental Organizations | Halves the ward's debt-load premium; if the ward defaults, the guarantor pays out or reneges at a cost in infamy and prestige |
 | Imposed Currency Peg | International Exchange Standards | A peg at the anchor's rate plus a point, with no credit benefit and −10 legitimacy, that the pegger cannot break |
 | Debt Receivership | International Exchange Standards | The debtor pays the creditor 0.1% of GDP a month, with −10 legitimacy, until its debt stays low for 12 months |
@@ -1020,7 +1039,7 @@ Each side signs for its own reasons:
 | Article | Why the weaker side takes it | Why the stronger side agrees |
 |---|---|---|
 | Currency Peg | A small economy that trades mostly inside a bigger country's market, or a fiat currency whose bank commands little trust (a rate set by hand, State-Owned Banking, inflation running high). It borrows more cheaply and takes on the anchor's credibility, but gives up its dial and money printing, and suffers when its inflation outruns the anchor's. | A great or major power, or a market leader, drawing trading partners into its monetary orbit at no risk to itself: +2% prestige, better relations, and cheaper borrowing as more of the world's GDP pegs to it, in credit standing or, once its standing is at the floor, in risk premium. A bloc leader also gains 200 leverage generation over the pegger. It pays the article's upkeep. |
-| Swap Line | A country with high borrowing costs, a shaky gold peg or a habit of financial crises: −1 point of risk premium at once, +2 Peg Confidence a month, and credit of up to 2% of its GDP in a crisis, repaid afterwards. | A larger economy backing a partner cheaply: +1% prestige and better relations, and as a bloc leader 150 leverage generation over the partner, for extra risk premium in proportion to the partner's size (a sliver when a great power backs a minor) and loans in a crisis. It pays the upkeep. |
+| Swap Line | A country with high borrowing costs, a shaky gold peg or a habit of financial crises: −1 point of risk premium at once, +2 Peg Confidence a month, and credit in a crisis, repaid afterwards, up to the line's size: 0.5% to 5% of its GDP, set in the draft (2% unless changed). | A larger economy backing a partner cheaply: +1% prestige and better relations, and as a bloc leader 150 leverage generation over the partner, for extra risk premium in proportion to the partner's size (a sliver when a great power backs a minor) and to the line's size against 2%, and loans in a crisis. It pays the upkeep. |
 | Lender of Last Resort | A heavily indebted country: its debt-load premium halves, imported panics start shallower, and a default brings a payout unless the guarantor refuses. Each payout makes the guarantee worth less. | A rich power sure of its ward: +2% prestige and better relations, and as a bloc leader 300 leverage generation over the ward, for extra risk premium in proportion to the ward's size. On a default it pays 5% to 15% of the ward's GDP, or refuses at a cost in infamy, prestige, relations and its own borrowing costs. |
 | Imposed Currency Peg | Nothing it would choose: it is forced on a country in default. | A major power or better that wants a defaulted country's money tied to its own for good; a bloc leader also gains 400 leverage generation over it. |
 | Debt Receivership | A defaulted country that needs cheaper credit more than it needs legitimacy, though it is usually forced. | A larger financial power facing a defaulted country: it collects 0.1% of the debtor's GDP a month until the debtor recovers, and takes on a little of its risk. A bloc leader also gains 500 leverage generation over the debtor. |

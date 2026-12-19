@@ -142,9 +142,9 @@ class Model:
 
 def slot(code, kind=1, s=50, levels=0, **more) -> dict:
     """The work variables of a loaded slot at strength s, with its strength staged for the upkeep curve, the home's
-    owned levels staged as pay_write stages them, and the world at 1836's size."""
+    owned levels staged as pay_write stages them, and the home at 1836's price level."""
     env = {"te_pa_cn_w_str": s, "te_pa_st_s": s, "te_pa_cn_w_kind": kind, "te_pa_cn_lv_now": levels,
-           "te_pa_world_factor_value": 1}
+           "te_pa_price_factor_value": 1}
     if code is not None:
         env["te_pa_cn_w_basis"] = code
     env.update(more)
@@ -239,8 +239,8 @@ class PrivilegeTest(unittest.TestCase):
                     self.assertAlmostEqual(pay, up * mult)
             self.assertGreater(self.at("te_pa_cn_priv_week_value", slot(1, s=s, levels=4)) * weeks, up)
             self.assertLess(self.at("te_pa_cn_priv_week_value", slot(1, s=s, levels=0)) * weeks, up)
-        # the world factor scales it as it scales the upkeep
-        self.assertAlmostEqual(self.at("te_pa_cn_priv_week_value", slot(1, levels=4, te_pa_world_factor_value=3)),
+        # the home's price level (#2747) scales it as it scales the upkeep
+        self.assertAlmostEqual(self.at("te_pa_cn_priv_week_value", slot(1, levels=4, te_pa_price_factor_value=3)),
                                3 * self.at("te_pa_cn_priv_week_value", slot(1, levels=4)))
         # the named first guesses
         header = text(VALUES)

@@ -187,7 +187,7 @@ class ChainTest(unittest.TestCase):
         cls.order = [modifier for modifier, _, _ in cls.chain]
 
     def test_every_tool_that_holds_points_is_in_the_chain(self):
-        self.assertGreater(len(self.holders), 45)
+        self.assertGreater(len(self.holders), 34)
         missing = sorted(set(self.holders) - set(self.order) - set(LEFT_OUT))
         self.assertEqual(missing, [], "these hold intervention points and are never lifted on an overdraft")
         self.assertEqual(sorted(set(self.order) - set(self.holders)), [], "in the chain, but holds no points")
@@ -277,9 +277,11 @@ class PulseTest(unittest.TestCase):
         self.assertEqual(total - sum(holders[m] for m in active), 0)
         self.assertIn("banking_expand_deposit_guarantee", active, "the dearest tool is the last to go")
 
-    def test_a_crash_intervention_goes_before_any_standing_tool(self):
+    def test_a_crash_response_is_never_lifted(self):
+        # The crash event's year-long responses hold no points since 2026-12-18 (owner's ruling),
+        # so an overdraft lifts a standing tool and leaves the response to run its year.
         active = {"banking_moral_suasion", "banking_crash_intervention_open_market"}
-        self.assertEqual(self.lifted(active, -1), "banking_crash_intervention_open_market")
+        self.assertEqual(self.lifted(active, -1), "banking_moral_suasion")
 
     def test_a_balanced_budget_lifts_nothing(self):
         self.assertIsNone(self.lifted({"banking_moral_suasion"}, 0))

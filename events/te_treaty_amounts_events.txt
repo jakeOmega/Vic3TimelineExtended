@@ -1,0 +1,64 @@
+﻿namespace = te_treaty_amounts
+
+# ============================================================================
+# NEGOTIATED AID AMOUNTS (#544, Treaties 3, first batch)
+# ============================================================================
+# Modernization Aid, Extensive Modernization Aid and Development Assistance
+# take an amount in the treaty draft. An article's modifier blocks are fixed,
+# so the part of the aid that scales with the amount comes from unit modifiers
+# (common/static_modifiers/te_treaty_amount_modifiers.txt) re-applied here,
+# the one refresh site, with the sums in
+# common/script_values/te_treaty_amount_values.txt. Monthly, and a day after
+# each article enters into force, so a new aid shows at once. Renegotiation
+# skips on_entry_into_force; the monthly pulse picks a changed amount up.
+# A revolution's winner inherits no modifiers and gets them back next month.
+# docs/systems/mod_systems/treaties.md § "Negotiated Amounts".
+# ============================================================================
+
+te_treaty_amounts.1 = {
+	type = country_event
+	hidden = yes
+
+	# A cheap no-op for a country with no aid article and no modifier left over.
+	trigger = {  # REVIEWED 2026-12-19 (delayed_trigger): queued from an aid article's on_entry_into_force, where a party already holds the article being signed or an older one; if the engine drops it, the monthly pulse applies the modifiers within a month, so nothing is lost but the day
+		OR = {
+			any_scope_treaty = {
+				any_scope_article = {
+					OR = {
+						has_type = science_aid
+						has_type = science_aid_2
+						has_type = development_assistance
+					}
+				}
+			}
+			has_modifier = te_ta_innovation_given
+			has_modifier = te_ta_tech_spread_received
+			has_modifier = te_ta_dev_aid_received
+			has_modifier = te_ta_dev_aid_influence
+		}
+	}
+
+	immediate = {
+		# Removed first, every time: a same-name add_modifier stacks.
+		remove_modifier = te_ta_innovation_given
+		remove_modifier = te_ta_tech_spread_received
+		remove_modifier = te_ta_dev_aid_received
+		remove_modifier = te_ta_dev_aid_influence
+		if = {
+			limit = { te_ta_science_aid_given > 0 }
+			add_modifier = { name = te_ta_innovation_given multiplier = te_ta_science_aid_given }
+		}
+		if = {
+			limit = { te_ta_science_aid_received > 0 }
+			add_modifier = { name = te_ta_tech_spread_received multiplier = te_ta_science_aid_received }
+		}
+		if = {
+			limit = { te_ta_dev_aid_steps_received > 0 }
+			add_modifier = { name = te_ta_dev_aid_received multiplier = te_ta_dev_aid_steps_received }
+		}
+		if = {
+			limit = { te_ta_dev_aid_influence_given > 0 }
+			add_modifier = { name = te_ta_dev_aid_influence multiplier = te_ta_dev_aid_influence_given }
+		}
+	}
+}

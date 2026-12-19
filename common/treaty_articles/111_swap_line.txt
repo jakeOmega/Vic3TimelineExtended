@@ -45,6 +45,23 @@ swap_line = {
 	maintenance_paid_by = source_country
 	usage_limit = once_per_side
 
+	# Negotiated amount (#544): the line's size, the most the recipient may
+	# have drawn at once, in basis points of its GDP: 50 to 500, 200 (2%) the
+	# old fixed limit. te_mon_swap_line_limit reads it through the recipient's
+	# te_mon_swap_size_bp, which the monthly discovery copies from the article;
+	# the provider's risk-premium burden scales with size ÷ 200
+	# (te_mon_arr_swap_cost_to_root). The draw rate, 0.1% of GDP a month, and
+	# the recipient's premium relief do not change with the size.
+	required_inputs = {
+		quantity
+	}
+	quantity_min_value = {
+		value = te_mon_swap_size_bp_min
+	}
+	quantity_max_value = {
+		value = te_mon_swap_size_bp_max
+	}
+
 	# TECH GATE: MACROECONOMICS (era 5), not central_banking. A standing line of
 	# credit between two central banks is a 20th-century instrument — the thing
 	# itself dates to 1962 — and it presupposes banks that think in aggregates.
@@ -254,6 +271,11 @@ swap_line = {
 			multiply = 0.25
 		}
 
+		# The AI asks for, and offers, the old fixed line: 2% of GDP.
+		quantity_input_value = {
+			value = te_mon_swap_size_bp_default
+		}
+
 		inherent_accept_score = {
 			value = 0
 
@@ -273,6 +295,13 @@ swap_line = {
 				add = {
 					desc = "te_ai_swap_base"
 					value = -10
+				}
+				# [#544] The size: -15 at the largest line, +7.5 at the smallest.
+				add = {
+					desc = "te_ta_ai_swap_size"
+					value = te_ta_draft_swap_size_bp
+					subtract = te_mon_swap_size_bp_default
+					multiply = -0.05
 				}
 				if = {
 					limit = { is_in_same_power_bloc = scope:target_country }
@@ -377,6 +406,13 @@ swap_line = {
 						desc = "te_ai_backstop_wanted"
 						value = 30
 					}
+				}
+				# [#544] ...and wants a larger line, +10 at the largest.
+				add = {
+					desc = "te_ta_ai_swap_size"
+					value = te_ta_draft_swap_size_bp
+					subtract = te_mon_swap_size_bp_default
+					multiply = 0.033
 				}
 			}
 

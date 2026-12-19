@@ -1,0 +1,143 @@
+﻿# ============================================================================
+# Negotiated aid amounts (#544). Country scope, ROOT = the country whose
+# modifiers te_treaty_amounts.1 refreshes. Each sums over every treaty the
+# country is party to, since a donor can give the same aid to several partners.
+# An article signed before it took an amount has no input_quantity; it counts
+# as the amount it fixed then (Modernization Aid 100, Extensive 400, Development
+# Assistance level 1).
+# ============================================================================
+
+# The range of each article's amount, and what the AI asks for or offers.
+te_ta_science_aid_min = 25
+te_ta_science_aid_max = 100
+te_ta_science_aid_2_min = 100
+te_ta_science_aid_2_max = 400
+te_ta_dev_aid_level_max = 5
+# Influence a week the donor pays for each Development Assistance level above 1.
+te_ta_dev_aid_influence_per_level = 50
+
+# Weekly innovation ROOT gives away in Modernization Aid of either size.
+te_ta_science_aid_given = {
+	value = 0
+	every_scope_treaty = {
+		every_scope_article = {
+			limit = {
+				OR = {
+					has_type = science_aid
+					has_type = science_aid_2
+				}
+				source_country ?= root
+			}
+			add = te_ta_article_science_aid_amount
+		}
+	}
+}
+
+# Technology spread ROOT receives from it.
+te_ta_science_aid_received = {
+	value = 0
+	every_scope_treaty = {
+		every_scope_article = {
+			limit = {
+				OR = {
+					has_type = science_aid
+					has_type = science_aid_2
+				}
+				target_country ?= root
+			}
+			add = te_ta_article_science_aid_amount
+		}
+	}
+}
+
+# Article scope: one Modernization Aid article's amount.
+te_ta_article_science_aid_amount = {
+	value = 100
+	if = {
+		limit = { has_type = science_aid_2 }
+		value = 400
+	}
+	if = {
+		limit = { exists = input_quantity }
+		value = input_quantity
+	}
+}
+
+# Article scope: one Development Assistance article's aid level, 1 to 5.
+te_ta_article_dev_aid_level = {
+	value = 1
+	if = {
+		limit = { exists = input_quantity }
+		value = input_quantity
+	}
+	min = 1
+	max = te_ta_dev_aid_level_max
+}
+
+# Lower-strata standard of living ROOT receives: level + 1 for each article,
+# so level 1 gives the +2 the article always gave and level 5 gives +6.
+te_ta_dev_aid_steps_received = {
+	value = 0
+	every_scope_treaty = {
+		every_scope_article = {
+			limit = {
+				has_type = development_assistance
+				target_country ?= root
+			}
+			add = {
+				value = te_ta_article_dev_aid_level
+				add = 1
+			}
+		}
+	}
+}
+
+# Influence a week ROOT pays for the levels above 1 it gives.
+te_ta_dev_aid_influence_given = {
+	value = 0
+	every_scope_treaty = {
+		every_scope_article = {
+			limit = {
+				has_type = development_assistance
+				source_country ?= root
+			}
+			add = {
+				value = te_ta_article_dev_aid_level
+				subtract = 1
+				multiply = te_ta_dev_aid_influence_per_level
+			}
+		}
+	}
+}
+
+# The draft's own amount, for the AI's accept scores: scope:article's input,
+# or the default when the draft has none yet. Read where scope:article is set.
+te_ta_draft_dev_aid_level = {
+	value = 1
+	if = {
+		limit = { scope:article ?= { exists = input_quantity } }
+		value = scope:article.input_quantity
+	}
+}
+te_ta_draft_science_aid_amount = {
+	value = te_ta_science_aid_max
+	if = {
+		limit = { scope:article ?= { exists = input_quantity } }
+		value = scope:article.input_quantity
+	}
+}
+te_ta_draft_science_aid_2_amount = {
+	value = te_ta_science_aid_2_max
+	if = {
+		limit = { scope:article ?= { exists = input_quantity } }
+		value = scope:article.input_quantity
+	}
+}
+# The swap line's draft size in basis points, or the default.
+te_ta_draft_swap_size_bp = {
+	value = te_mon_swap_size_bp_default
+	if = {
+		limit = { scope:article ?= { exists = input_quantity } }
+		value = scope:article.input_quantity
+	}
+}
