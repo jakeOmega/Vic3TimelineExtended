@@ -27,9 +27,9 @@ Earth orbit (see [Space fleets](#space-fleets)).
 Only great powers and major powers can run a space program. If you drop below
 major power, your running milestones stop and their progress is lost. The one
 exception is Solar System Colonization once you hold a colony: it keeps running
-whatever your rank. A player country of either rank always makes progress. An AI
-country makes progress only while it is in the top three of the global country
-ranking, so in practice you race against the AI powers that hold those places.
+whatever your rank. Every great and major power running a milestone makes
+progress, AI or player, so you race against every AI power whose budget can pay
+for a program.
 
 ### The Space Program building
 
@@ -306,8 +306,8 @@ with its progress, as in "Moon Landing: 35%–85%". Your own progress is exact.
 Another power's is an estimate, in the same band as the Rivals rows, which an
 agent network in its country narrows. Hover an icon for that milestone's state
 and the name for the milestones achieved and colonies held. The other powers are
-listed afresh at the start of each month. Unlike Rivals, the list includes AI
-powers outside the top three of the world ranking, whose programs have stalled.
+listed afresh at the start of each month. Unlike Rivals, the list includes
+powers with no milestone under way.
 
 Orbit gathers what anti-satellite strikes and debris mean for you now:
 
@@ -868,7 +868,7 @@ take it, add room for more people (see [Colony modules](#colony-modules)).
 Your people off Earth give Off-World Population on Solar System Colonization:
 +1% prestige and +2% cultural pull for every 100,000 of them, up to a million.
 A colony's people go with it when it changes hands, stay on it when it becomes
-a free colony, and are lost if it is released. AI programs that hold a colony or are in the top three of the space race, with
+a free colony, and are lost if it is released. AI programs with
 money to spare, send as many settlers as their module fabrication's budget leaves
 room for, 500 at the least; others send 500; in default, or when their colonies
 are full, none.
@@ -1088,8 +1088,7 @@ mission nor funding changes it, and it adds nothing to the program's output,
 fabrication included.
 
 A colony's modules stay with it when it changes hands, and the Cede Colony AI
-values a colony more for each of them. An AI that holds a colony, or is in the
-top three, queues one module a year at each colony when it has money to spare:
+values a colony more for each of them. An AI that holds a colony queues one module a year at each colony when it has money to spare:
 a Habitat once its people fill three quarters of its room, within the cap, otherwise the next
 specialization level its crews can run, its founding specialization first, then
 a facility its crews can run: an Administration where autonomy has reached 25 and is heading for 45
@@ -1452,7 +1451,7 @@ reach 100, it asks to join you, once a year at most: welcome it and it is yours
 again at autonomy 20, with its people and modules; decline and your ties fall
 back to 50. A colony you let go or leave free starts at ties 50 with you, so
 supplying it brings it back in about two years; one that broke away starts at
-0. AI powers in the top three with money to spare supply up to two free
+0. AI powers with money to spare supply up to two free
 colonies and accept a colony that asks.
 
 **Confederations.** When two or more colonies on the Moon, or on Mars, are free
@@ -2266,16 +2265,13 @@ such event renews the term rather than adding to it.
 ## How the AI races
 
 AI great and major powers found their programs and move them up the missions
-through the same decisions you have. An AI takes them only while it is in the
-top three of the global ranking, out of default, and only if its weekly budget
-surplus covers what the step adds to the Launch Capacity bill. AI powers use
+through the same decisions you have. An AI takes them only while it is out of
+default, and only if its weekly budget surplus covers what the step adds to the
+Launch Capacity bill. AI powers use
 the same entries, approaches and funding, and start each milestone on Standard
 as you do; only you can switch a milestone back
-to Standard. Only an
-AI in the top three of the global ranking makes progress; a weaker one can open
-an entry but its bar doesn't move, and the Rivals list leaves it
-out. Such an AI winds its funding down to 0 and pays nothing for the approach
-it has chosen until it climbs back into the top three. AI great powers prefer
+to Standard. Every AI that runs a milestone makes progress on it; its
+mission budget, not its rank, decides how far its program can climb. AI great powers prefer
 the Ambitious approach, more so when another country is running the same
 milestone; AI major powers lean toward Safe. The AI raises funding, never past
 the cap, while it has innovation to spare and cuts it when innovation runs short. Launch windows bind
