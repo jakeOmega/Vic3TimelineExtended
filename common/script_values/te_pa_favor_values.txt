@@ -1154,3 +1154,41 @@ te_pa_fv_price_drop = {
 te_pa_fv_by_drop = { value = te_pa_fv_price_drop multiply = -1 }
 te_pa_fv_act_price_drop = { value = 0 scope:te_pa_act_firm ?= { add = te_pa_fv_price_drop } }
 te_pa_fv_row_price_drop = { value = 0 var:te_pa_r_firm ?= { add = te_pa_fv_price_drop } }
+
+# Withdraw from a Concession (brief item 7): the firm gives up one of its concessions abroad at the government's
+# request, as a Forbid's Comply does (the Involvement it built taken back), with no ruling against it. The concession is
+# the button's row, scope:te_pa_ab_row (an Abroad row of the firm's own, te_pa_ab_mine); its strength raises the price,
+# a full concession's by te_pa_fv_wd_str of the base. Company scope.
+te_pa_fv_wd_base = 15
+te_pa_fv_wd_str = 1
+te_pa_fv_wd_str_term = {
+	value = 0
+	scope:te_pa_ab_row ?= {
+		if = {
+			limit = { has_variable = te_pa_ab_str }
+			add = var:te_pa_ab_str
+		}
+	}
+	multiply = 0.01
+	multiply = te_pa_fv_wd_str
+}
+te_pa_fv_wd_against = {
+	value = te_pa_fv_wd_str_term
+	add = te_pa_fv_griev_against
+	add = te_pa_pv_entr_against
+}
+te_pa_fv_price_wd_full = {
+	value = te_pa_fv_wd_against
+	add = 1
+	min = te_pa_fv_mult_floor
+	multiply = te_pa_fv_wd_base
+	multiply = te_pa_fv_law_factor
+	round = yes
+}
+te_pa_fv_price_wd = {
+	value = te_pa_fv_price_wd_full
+	min = te_pa_fv_price_least
+	max = te_pa_favor_max
+}
+te_pa_fv_by_wd = { value = te_pa_fv_price_wd multiply = -1 }
+te_pa_fv_act_price_wd = { value = 0 scope:te_pa_act_firm ?= { add = te_pa_fv_price_wd } }
