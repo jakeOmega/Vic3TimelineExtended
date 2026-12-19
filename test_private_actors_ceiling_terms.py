@@ -33,7 +33,7 @@ LOC = "localization/english/te_miscellaneous_l_english.yml"
 
 FIRM = ("cartel", "reg", "press", "found", "town", "lab")
 # The late-era holdings (te_pa_late_values.txt): kept as the press is, their terms listed with the others.
-LATE = ("lch", "sec")
+LATE = ("lch", "sec", "lob")
 ORG = ("org", "cell", "arm")
 # The terms that are not inputs to the sum: what the bounds do to it, its stage, its rivals' pressure.
 DERIVED = ("held", "stage", "rivals")
@@ -230,6 +230,10 @@ def sample(rng: random.Random):
                  "is_at_war"):
         if rng.random() < 0.5:
             triggers.add(name)
+    # the Electoral Finance law, one at most (the Lobbying Office's term)
+    ef = rng.choice((None, "te_pa_ef_none", "te_pa_ef_open", "te_pa_ef_limits", "te_pa_ef_public"))
+    if ef:
+        triggers.add(ef)
     if ip in ("law_no_ip_protection", "law_open_source_innovation"):
         triggers.add("te_pa_ip_no_edge")
     variables = {f"te_pa_rv_{h}" for h in ("cartel", "press", "town", "lab", "org", "cell") if rng.random() < 0.7}
@@ -325,6 +329,10 @@ def old_ceiling(h, f: Facts, e: dict) -> float:
         if "te_pa_lch_has_program" not in f.triggers:
             return 0
         return clamp(40 + post + 20 + 20 * ("te_pa_lch_reusable" in f.triggers), 0, 100)
+    if h == "lob":
+        law = (20 if "te_pa_ef_none" in f.triggers else 10 if "te_pa_ef_open" in f.triggers
+               else -10 if "te_pa_ef_limits" in f.triggers else -20 if "te_pa_ef_public" in f.triggers else 0)
+        return clamp(40 + post + law, 0, 100)
     if h == "sec":
         return clamp(40 + post + min(10 * e["te_pa_v_cn_n"], 20) + 10 * ("is_at_war" in f.triggers), 0, 100)
     if h == "cn":

@@ -157,7 +157,10 @@ te_pa_stake_pick = {
 
 # Company scope, the turn. A goal's campaign money on its law at stake, in full.
 te_pa_do_campaign = {
+	# On a law at stake: its Lobbying Office's lift applies (te_pa_lob_cm_factor, te_pa_late_values.txt).
+	set_variable = { name = te_pa_cm_on_law value = 1 }
 	te_pa_campaign_spend = { SIZE = full }
+	remove_variable = te_pa_cm_on_law
 }
 
 # Company scope, the turn, after the goal's verb (§ 8.2). Its money on its side of the law being enacted: its stake
@@ -175,6 +178,8 @@ te_pa_do_back_side = {
 		limit = { te_pa_gen_side_enacting < 0 }
 		set_variable = { name = te_pa_stake_sign value = -1 }
 	}
+	# On a law at stake: its Lobbying Office's lift applies (te_pa_lob_cm_factor, te_pa_late_values.txt).
+	set_variable = { name = te_pa_cm_on_law value = 1 }
 	if = {
 		limit = { te_pa_back_side_full = yes }
 		te_pa_campaign_spend = { SIZE = full }
@@ -182,6 +187,7 @@ te_pa_do_back_side = {
 	else = {
 		te_pa_campaign_spend = { SIZE = half }
 	}
+	remove_variable = te_pa_cm_on_law
 	if = {
 		limit = { var:te_pa_spent ?= 1 }
 		set_variable = { name = te_pa_side_of value = te_pa_side_law_now }

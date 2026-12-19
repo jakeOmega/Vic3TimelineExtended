@@ -433,6 +433,7 @@ TERMS = {
     # the late-era holdings (te_pa_late_values.txt)
     "lch": ("te_pa_holding_lch", ("te_pa_lch_launch_most", "te_pa_lch_funds_extra")),
     "sec": ("te_pa_holding_sec", ("te_pa_sec_trouble_most",)),
+    "lob": ("te_pa_holding_lob", ("te_pa_lob_cm_extra",)),
     "locals": ("te_pa_lc_page_title", ("te_pa_lc_support_step", "te_pa_lc_max", "te_pa_gen_lc_radicals",
                                        "te_pa_gen_lc_support")),
     # Actionable Secrecy (spec 2026-12-09-pa-subnational-criminal-corruption-design.md § 2.1): a network or armed wing we
@@ -2403,7 +2404,7 @@ CHIP_FIELDS = {"cartel": "te_pa_r_cartel", "reg": "te_pa_r_reg", "press": "te_pa
                "lab": "te_pa_r_lab", "found": "te_pa_r_found", "concession": "te_pa_r_cn_n"}
 # The late-era holdings: one compact chip for all of them (visible while any is held, its hover listing each), and no
 # expanded chip, since the expanded row's three lines are full (their cards on the firm's page show them).
-LATE_CHIP_FIELDS = {"lch": "te_pa_r_lch", "sec": "te_pa_r_sec"}
+LATE_CHIP_FIELDS = {"lch": "te_pa_r_lch", "sec": "te_pa_r_sec", "lob": "te_pa_r_lob"}
 # The expanded chips' three lines, each grouped so its widest chips fit the 472 inside the row.
 CHIP_LINES = (("cartel", "press", "concession"), ("reg", "town"), ("lab", "found"))
 ROW_H = 210

@@ -3206,6 +3206,9 @@ te_aip_pa_tier_of = {
 	else_if = { limit = { te_aip_pa_verb_now = 283 } value = 2 }
 	else_if = { limit = { te_aip_pa_verb_now = 284 } value = 7 }
 	else_if = { limit = { te_aip_pa_verb_now = 285 } value = 1 }
+	else_if = { limit = { te_aip_pa_verb_now = 286 } value = 2 }
+	else_if = { limit = { te_aip_pa_verb_now = 287 } value = 7 }
+	else_if = { limit = { te_aip_pa_verb_now = 288 } value = 1 }
 	else_if = { limit = { te_aip_pa_verb_now >= 340 te_aip_pa_verb_now <= 342 } value = 10 }
 	else_if = { limit = { te_aip_pa_verb_now = 343 } value = 3 }
 	else_if = { limit = { te_aip_pa_verb_now = 344 } value = 10 }

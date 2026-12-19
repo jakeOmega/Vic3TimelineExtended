@@ -107,7 +107,7 @@ class RetrenchmentTest(unittest.TestCase):
         cuts = re.findall(r"te_pa_retrench_cut(?:_rec)? = \{ (?:H = \w+ )?STAGE = te_pa_retrench_(\w+) VERB = (\d+) \}",
                           step)
         # the late-era holdings' cuts come first, at fractional stages below the press's (te_pa_late_values.txt)
-        self.assertEqual(cuts, [("lch", "282"), ("sec", "285"), ("press", "100"), ("found", "101"), ("lab", "102"),
+        self.assertEqual(cuts, [("lch", "282"), ("sec", "285"), ("lob", "288"), ("press", "100"), ("found", "101"), ("lab", "102"),
                                 ("concession", "103")])
         # Task 9's hook comes last and is the one named effect it fills
         self.assertGreater(step.index("set_variable = { name = te_pa_retrench_month value = te_history_month_index }"), step.index("STAGE = te_pa_retrench_lab"))

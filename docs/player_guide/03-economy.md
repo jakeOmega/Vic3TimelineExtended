@@ -1058,7 +1058,7 @@ National Champion.
 ### Holdings and their strength
 
 Every holding a firm has (a cartel, a captured regulator, a press, a
-foundation, a laboratory, a company town, a concession, a launch provider, a security contractor) has a strength from 0
+foundation, a laboratory, a company town, a concession, a launch provider, a security contractor, a lobbying office) has a strength from 0
 to 100, which the firm buys and keeps. Each point costs more than the last,
 five times the first at 50 and seventeen times at 100, and the upkeep each
 quarter rises with the strength. Both follow prices in the firm's own
@@ -1088,6 +1088,7 @@ wears down 5 a year. The ceiling starts at 40, 20 higher for a Favored firm and
 | Company Town | Up to 20 higher by the firm's share of the building levels in the town's state, the full 20 at half or more; a harsh one no more than 40 under Worker Protections or Right to Associate |
 | Launch Provider | 20 higher while you run a Space Program and 20 higher with Reusable Rocketry; 0 without a Space Program |
 | Security Contractor | 10 higher for each concession its firm holds, up to 20, and 10 higher while you are at war |
+| Lobbying Office | 20 higher with no electoral finance law, 10 under Unregulated Donations, 10 lower under Donation Limits, 20 lower under Publicly Funded Elections |
 | Concession | 20 higher on your subject, Investment Rights or your power bloc's Foreign Investment, 10 on Corporate Concessions, and 4 higher where you have an interest in its region |
 
 A launch provider is a late-era holding: once you have Space Exploration and a
@@ -1100,6 +1101,10 @@ A security contractor is another: once you have Rapid Deployment Forces, a
 firm that holds a concession or makes arms can found one, first among firms
 seeking Security of Its Assets Abroad. It cuts the Trouble at each of its
 firm's concessions by up to half.
+
+A lobbying office opens to any firm once you have Mass Media, first among firms
+seeking A Friendly Law. The firm's campaign money on a law, its own campaign or
+its side of the law you are enacting, buys up to twice as much.
 
 The tooltip on a card's ceiling adds it up for that holding: the base, your
 posture, each law by name, the holding's own terms and any rivals' pressure, in

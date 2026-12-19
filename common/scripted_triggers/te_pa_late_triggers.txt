@@ -25,6 +25,8 @@ te_pa_can_found_lch_but_money = { te_pa_late_can_found_but_money = { H = lch } }
 te_pa_can_found_lch = { te_pa_late_can_found = { H = lch } }
 te_pa_can_found_sec_but_money = { te_pa_late_can_found_but_money = { H = sec } }
 te_pa_can_found_sec = { te_pa_late_can_found = { H = sec } }
+te_pa_can_found_lob_but_money = { te_pa_late_can_found_but_money = { H = lob } }
+te_pa_can_found_lob = { te_pa_late_can_found = { H = lob } }
 
 # Diversifying (te_pa_trust_triggers.txt § Diversifying): a first of the kind once every holding at home is full.
 te_pa_dv_can_lch = {
@@ -35,11 +37,16 @@ te_pa_dv_can_sec = {
 	te_pa_dv_first = { H = sec }
 	te_pa_can_found_sec = yes
 }
+te_pa_dv_can_lob = {
+	te_pa_dv_first = { H = lob }
+	te_pa_can_found_lob = yes
+}
 # Any late kind open to diversifying (te_pa_can_diversify).
 te_pa_late_can_diversify = {
 	OR = {
 		te_pa_dv_can_lch = yes
 		te_pa_dv_can_sec = yes
+		te_pa_dv_can_lob = yes
 	}
 }
 
@@ -86,4 +93,13 @@ te_pa_sec_sector = {
 te_pa_late_open_sec = {
 	owner = { has_technology_researched = rapid_deployment_forces }
 	te_pa_sec_sector = yes
+}
+
+# ---------------------------------------------------------------------------
+# The Lobbying Office (lob)
+# ---------------------------------------------------------------------------
+
+# Open to any firm once its home has Mass Media.
+te_pa_late_open_lob = {
+	owner = { has_technology_researched = mass_media }
 }
