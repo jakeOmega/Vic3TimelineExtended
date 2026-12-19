@@ -1064,3 +1064,93 @@ te_pa_ps_weight = {
 	min = 0
 	max = 1
 }
+
+# ---------------------------------------------------------------------------
+# Two of the three requests the third pass left out (the system proposals' Private Actors 7; private_actors.md § Favor):
+# Share Your Research and Drop the Petition. Each a first guess, priced as every request is: base × (1 + against),
+# against a tenth a point of Grievance besides its own terms, at least half the base, at most Favor's most.
+# ---------------------------------------------------------------------------
+
+# Share Your Research: for five years its research grants, its laboratory's among them, go first to the technology the
+# country is researching (te_pa_rs_state_first, as a Favored firm's do). Dearer while its goal is A Technical Lead, the
+# goal whose own list it gives up, and under Strict IP Protection, the law that lets it keep what it learns.
+te_pa_fv_share_base = 15
+te_pa_fv_share_years = 5
+te_pa_fv_share_goal = 0.5
+te_pa_fv_share_ip = 0.5
+te_pa_fv_share_against = {
+	value = 0
+	if = {
+		limit = { var:te_pa_goal ?= 7 }
+		add = te_pa_fv_share_goal
+	}
+	if = {
+		limit = { owner = { has_law = law_type:law_strict_ip_protection } }
+		add = te_pa_fv_share_ip
+	}
+	add = te_pa_fv_griev_against
+	add = te_pa_pv_entr_against
+}
+te_pa_fv_price_share_full = {
+	value = te_pa_fv_share_against
+	add = 1
+	min = te_pa_fv_mult_floor
+	multiply = te_pa_fv_share_base
+	multiply = te_pa_fv_law_factor
+	round = yes
+}
+te_pa_fv_price_share = {
+	value = te_pa_fv_price_share_full
+	min = te_pa_fv_price_least
+	max = te_pa_favor_max
+}
+te_pa_fv_by_share = { value = te_pa_fv_price_share multiply = -1 }
+te_pa_fv_share_until_value = {
+	value = te_pa_fv_share_years
+	multiply = 12
+	add = te_history_month_index
+}
+# The term's end month, 0 while none (te_pa_fv_shares's guarded reader).
+te_pa_fv_v_share_until = { value = 0 if = { limit = { has_variable = te_pa_fv_share_until } value = var:te_pa_fv_share_until } }
+te_pa_fv_act_price_share = { value = 0 scope:te_pa_act_firm ?= { add = te_pa_fv_price_share } }
+te_pa_fv_row_price_share = { value = 0 var:te_pa_r_firm ?= { add = te_pa_fv_price_share } }
+# The months left on its term, for the Favors card.
+te_pa_fv_row_share_left = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_r_fv_share_until }
+		value = var:te_pa_r_fv_share_until
+		subtract = te_history_month_index
+	}
+	min = 0
+}
+
+# Drop the Petition: the firm withdraws the petition it has before the government, unanswered and with no ruling
+# against it. Dearer for a petition for relief, which it makes to survive.
+te_pa_fv_drop_base = 10
+te_pa_fv_drop_relief = 1
+te_pa_fv_drop_against = {
+	value = 0
+	if = {
+		limit = { owner = { var:te_pa_move_kind ?= 4 } }
+		add = te_pa_fv_drop_relief
+	}
+	add = te_pa_fv_griev_against
+	add = te_pa_pv_entr_against
+}
+te_pa_fv_price_drop_full = {
+	value = te_pa_fv_drop_against
+	add = 1
+	min = te_pa_fv_mult_floor
+	multiply = te_pa_fv_drop_base
+	multiply = te_pa_fv_law_factor
+	round = yes
+}
+te_pa_fv_price_drop = {
+	value = te_pa_fv_price_drop_full
+	min = te_pa_fv_price_least
+	max = te_pa_favor_max
+}
+te_pa_fv_by_drop = { value = te_pa_fv_price_drop multiply = -1 }
+te_pa_fv_act_price_drop = { value = 0 scope:te_pa_act_firm ?= { add = te_pa_fv_price_drop } }
+te_pa_fv_row_price_drop = { value = 0 var:te_pa_r_firm ?= { add = te_pa_fv_price_drop } }
