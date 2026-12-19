@@ -252,7 +252,11 @@ class OrderTest(unittest.TestCase):
                 status = _block(_block(je, f"je_space_race_{m}").replace("\n\t", "\n"), "status_desc")
                 self.assertIn(f"desc = je_space_race_{m}_status", status)
                 self.assertIn(f"trigger = {{ NOT = {{ has_journal_entry = je_space_race_{m} }} }}", status)
-                self.assertEqual(status.count("triggered_desc"), 1)
+                # Every line is for the inactive entry: the frozen one (a
+                # milestone below major power, 2026-12-18) and the plain one.
+                lines = status.count("triggered_desc")
+                self.assertEqual(lines, status.count(f"NOT = {{ has_journal_entry = je_space_race_{m} }}"))
+                self.assertLessEqual(lines, 2)
 
 
 class RootTest(unittest.TestCase):

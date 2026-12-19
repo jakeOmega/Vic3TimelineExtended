@@ -29,9 +29,9 @@ LEAF_LINE = re.compile(r'add = \{ desc = "\w+" value = owner\.(colonial_stabilit
 CAP_TAIL = [
     "save_temporary_value_as = colonial_drift_sum",
     'add = { desc = "colonial_drift_cap_tt" value = scope:colonial_drift_sum max = colonial_stability_drift_cap '
-    "min = colonial_stability_drift_floor subtract = scope:colonial_drift_sum }",
+    "min = owner.colonial_stability_drift_floor subtract = scope:colonial_drift_sum }",
     "max = colonial_stability_drift_cap",
-    "min = colonial_stability_drift_floor",
+    "min = owner.colonial_stability_drift_floor",
 ]
 
 
@@ -92,8 +92,11 @@ class ColonialBarCapClamp(unittest.TestCase):
 
     def test_the_floor_is_the_cap_negated(self):
         self.assertRegex(self.values, r"(?m)^colonial_stability_drift_cap = [\d.]+$")
+        # ... or 0 once no territory is left that a collapse could free (proposal "Decolonization 1c",
+        # 2026-12-19), which the bar reads on its owner: the floor is a country's.
         self.assertEqual(_flat(entry_text(self.values, "colonial_stability_drift_floor")),
-                         "value = colonial_stability_drift_cap multiply = -1")
+                         "value = colonial_stability_drift_cap multiply = -1 "
+                         "if = { limit = { colonial_empire_holds_no_territory = yes } value = 0 }")
 
     def test_the_totals_clamp_with_the_same_two_values(self):
         for name, uncapped in (("colonial_stability_drift_total", "colonial_stability_drift_uncapped"),
