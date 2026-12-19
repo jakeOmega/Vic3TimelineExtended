@@ -3138,6 +3138,13 @@ class PvPick:
     imp_appr: bool = True
 
 
+# The grants a kind's grid shows at once (brief item 9, the system proposals of 2026-12-18: "Move the grants the AI
+# seldom uses behind a 'More' row on the firm card"); the rest sit behind a More row, opened by a click or shown while
+# any of them is held. A firm's: the grants an AI government makes (te_pa_pv_ai_quarter: Champion, Council Seat,
+# Procurement, Special Oversight; te_pa_sa_ai_quarter: the Levy; a charter petition's answer: the charter). A kind not
+# listed shows every grant.
+PV_GRID_SHOWN: dict = {"firm": ("charter", "champ", "seat", "proc", "ovs", "levy")}
+
 _ICONS = "gfx/interface/icons/"
 PV_PICKER: tuple = (
     PvPick("charter", _ICONS + "private_actors_icons/pv_charter.dds",

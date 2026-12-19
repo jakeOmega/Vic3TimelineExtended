@@ -16526,6 +16526,8 @@
  te_pa_pvg_min_stand_v:0 "#P +[GetPlayer.MakeScope.ScriptValue('te_rb_pv_min_stand')|0]#!"
  te_pa_pvg_mode_imp:0 "[concept_te_pa_pv_imposed]"
  te_pa_pvg_mode_neg:0 "[concept_te_pa_pv_negotiated]"
+ te_pa_pvg_more:0 "More grants"
+ te_pa_pvg_more_tt:0 "#b More Grants#!\nThe privileges and liabilities a government seldom uses, those an AI government never makes. Any of them held here is shown whether this row is open or not."
  te_pa_pvg_mus_heat:0 "Heat's target"
  te_pa_pvg_mus_heat_v:0 "#R +[GetPlayer.MakeScope.ScriptValue('te_crim_pv_mus_heat')|0]#!"
  te_pa_pvg_mus_income:0 "Its income"
