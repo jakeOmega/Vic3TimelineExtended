@@ -1,0 +1,57 @@
+﻿# ============================================================================
+# SEABED LICENCES: the narrative events' triggers (te_seabed.4 to .8)
+# ============================================================================
+# The pool and its rate: common/on_actions/te_seabed_story_on_actions.txt.
+# docs/systems/mod_systems/global_commons.md § "Narrative events".
+# ============================================================================
+
+# State scope. A state whose Deep-Sea Mine has worked levels, so a story about
+# the mine has something to happen to.
+te_seabed_story_mine_state = {
+	b:building_ocean_mine ?= { level >= te_seabed_story_min_levels }
+}
+
+# State scope, ROOT = the country whose survey ship would work here (the
+# pool's roll and te_seabed.6 both run with the actor as ROOT). True when the
+# state's basin is one where the actor holds a share, so its survey is a
+# claimant's interest and not a stranger's.
+te_seabed_story_actor_claims_here = {
+	OR = {
+		AND = {
+			var:te_seabed_basin ?= 1
+			root = { has_variable = te_seabed_ent_pacific var:te_seabed_ent_pacific > 0 }
+		}
+		AND = {
+			var:te_seabed_basin ?= 2
+			root = { has_variable = te_seabed_ent_atlantic var:te_seabed_ent_atlantic > 0 }
+		}
+		AND = {
+			var:te_seabed_basin ?= 3
+			root = { has_variable = te_seabed_ent_indian var:te_seabed_ent_indian > 0 }
+		}
+		AND = {
+			var:te_seabed_basin ?= 4
+			root = { has_variable = te_seabed_ent_arctic var:te_seabed_ent_arctic > 0 }
+		}
+		AND = {
+			var:te_seabed_basin ?= 5
+			root = { has_variable = te_seabed_ent_southern var:te_seabed_ent_southern > 0 }
+		}
+	}
+}
+
+# Country scope, ROOT = the actor. A country whose claims the actor's survey
+# ship may work: not the actor, not its ally, subject or overlord, not
+# surveyed in the last ten years, and with a worked mine in a basin the actor
+# claims in.
+te_seabed_story_survey_victim = {
+	NOT = { this = root }
+	NOT = { has_variable = te_seabed_story_surveyed }
+	NOT = { has_diplomatic_pact = { who = root type = alliance } }
+	NOT = { is_subject_of = root }
+	NOT = { any_subject_or_below = { this = root } }
+	any_scope_state = {
+		te_seabed_story_mine_state = yes
+		te_seabed_story_actor_claims_here = yes
+	}
+}
