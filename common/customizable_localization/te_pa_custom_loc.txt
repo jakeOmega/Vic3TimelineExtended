@@ -3115,7 +3115,7 @@ te_pa_kb_concept_line = {
 	}
 }
 # Build Works: what the country's pool spent through its firms' works over the last year (te_pa_wk_pool_y), at the end
-# of the overview's Investment Reduction hover (te_pa_ov_kb_tt), while it spent any.
+# of the firms' account's Build Works hover (te_pa_bs_wk_tt), while it spent any.
 te_pa_wk_concept_line = {
 	type = country
 	random_valid = no

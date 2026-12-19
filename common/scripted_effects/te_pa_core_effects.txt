@@ -1901,6 +1901,7 @@ te_pa_quarter = {
 						add_treasury = var:te_pa_levy_take
 						remove_variable = te_pa_levy_take
 					}
+					te_pa_bs_note = { K = levy AMOUNT = var:te_pa_spend_amt }
 				}
 			}
 		}
@@ -1919,6 +1920,7 @@ te_pa_quarter = {
 					add_treasury = var:te_pa_pv_gold_take
 					remove_variable = te_pa_pv_gold_take
 				}
+				te_pa_bs_note = { K = levy AMOUNT = var:te_pa_spend_amt }
 			}
 		}
 		te_pa_reg_quarter = yes
@@ -2287,6 +2289,8 @@ te_pa_retain_quarter = {
 		}
 		te_pa_income = { AMOUNT = te_pa_ret_rent_value SRC = rent }
 		te_pa_income = { AMOUNT = te_pa_ret_own_value SRC = ret }
+		# The firms' account (te_pa_brief_effects.txt): the quarter's sum kept back, rents included.
+		te_pa_bs_note = { K = kb AMOUNT = var:te_pa_ret_q }
 	}
 }
 
@@ -2628,6 +2632,8 @@ te_pa_row_sync = {
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_out_abroad_y TO = te_pa_r_out_abroad }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_out_other_y TO = te_pa_r_out_other }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_out_works_y TO = te_pa_r_out_works }
+			# The firms' account (te_pa_brief_effects.txt): its figures for the last brief's year, for the tab's line.
+			te_pa_bs_row_copy = { FIRM = te_pa_sync_firm }
 			# Build Works: a works under way, for its page (te_pa_page_privatize): its building type, state and month.
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_wk_bt TO = te_pa_pz_bt }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_wk_st TO = te_pa_r_wk_st }

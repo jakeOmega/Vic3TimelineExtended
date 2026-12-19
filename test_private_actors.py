@@ -449,6 +449,10 @@ class RowsTest(unittest.TestCase):
         ca_text = (ROOT / "common/scripted_effects/te_pa_ca_effects.txt").read_text(encoding="utf-8-sig")
         p = ParadoxFileParser()
         bodies.append(p.parse_object(p.tokenize("{" + ca_text + "}"))[0]["te_pa_ca_row_copy"][1])
+        # the firms' account (the national balance sheet): the sync calls te_pa_bs_row_copy, the account's fields
+        brief_text = (ROOT / "common/scripted_effects/te_pa_brief_effects.txt").read_text(encoding="utf-8-sig")
+        p = ParadoxFileParser()
+        bodies.append(p.parse_object(p.tokenize("{" + brief_text + "}"))[0]["te_pa_bs_row_copy"][1])
         # Phase 2's Regional Blocs: the container branch calls te_rb_ca_row_copy, a bloc's own fields
         rb_text = (ROOT / "common/scripted_effects/te_rb_effects.txt").read_text(encoding="utf-8-sig")
         p = ParadoxFileParser()
