@@ -175,15 +175,35 @@ Banks; not the treaty article), a fiscal stimulus (Keynesian Economics) and
 emergency capital controls (Corporate Governance).
 
 Each response adds back 3 to 12 cycle value and up to 3 momentum, but never lifts
-either above where it stood before the crash. It costs a
-GDP-scaled treasury expense that fades over six months, holds 1 to 4
-intervention points for a year (see [the intervention
-budget](#the-intervention-budget)), and radicalizes some
-of the upper strata. If your intervention budget goes negative, for example
-after a law downgrade, the game switches off one crash response a month. Once
-those are gone, it lifts one of the five monetary interventions in External &
-Currency each month, and then your other tools, the cheapest first, until the
-budget balances. A notification names each tool as it goes. Lift a costlier
+either above where it stood before the crash.
+
+Five responses are dashboard tools, and choosing one switches that tool on:
+
+| Response | Tool it switches on |
+|---|---|
+| Activate the deposit guarantee scheme | Expand Deposit Guarantee |
+| Direct development banks to crisis lending | Directed Credit: Infrastructure |
+| Open the emergency discount window | Emergency Liquidity |
+| Open-market operations and discount window | Open-Market Operations, or Emergency Liquidity where Open-Market Operations is closed |
+| Impose emergency capital controls | Outflow Controls |
+
+The tool costs what its own button costs and holds its points of [the
+intervention budget](#the-intervention-budget) until you lift it, as if you had
+pressed it on the dashboard. If the tool is already running, the response costs
+nothing more. If the tool cannot be switched on, because you lack its technology,
+your law locks it or you are short of points, the response is a one-off instead.
+The central bank's own response includes the discount window, so under Central
+Bank Independence the Discount Window response is not offered.
+
+The other responses, and a tool response that falls back to a one-off, cost a
+GDP-scaled treasury expense that fades over six months, put a modifier on your
+country for a year, and radicalize some of the upper strata. They hold no
+intervention points.
+
+If your intervention budget goes negative, for example after a law downgrade,
+the game lifts one of the five monetary interventions in External & Currency
+each month, and then your other tools, the cheapest first, until the budget
+balances. A notification names each tool as it goes. Lift a costlier
 tool yourself if you would rather keep a cheap one. A Bank Holiday is left to
 run out. In a month when something else has already lifted a tool, such as a
 new banking law's cap on credit sectors or Emergency Liquidity winding down,
@@ -410,9 +430,8 @@ run Export Credit Facility from Stagnation down.
 
 Six tools help in a Downturn or Panic: the four in Crisis Response, Expand
 Deposit Guarantee from Prudential Regulation, and Open-Market Operations from
-Monetary Policy. They run alongside the crash event's responses (see
-[Responding to a banking crash](#responding-to-a-banking-crash)), which hold
-points of their own for a year. Emergency Liquidity needs Investment Banks,
+Monetary Policy. Some of the crash event's responses switch these tools on (see
+[Responding to a banking crash](#responding-to-a-banking-crash)). Emergency Liquidity needs Investment Banks,
 Asset Relief and Open-Market Operations Keynesian Economics, the bail-in
 Globalization and the deposit guarantee Consumer Credit.
 

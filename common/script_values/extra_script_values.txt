@@ -4324,18 +4324,6 @@ banking_points_held = {
 			if = { limit = { has_modifier = cooperative_worker_buyout } add = 3 }
 		}
 	}
-	# the crash events' interventions
-	if = { limit = { has_modifier = banking_crash_intervention_suspend_convertibility } add = 1 }
-	if = { limit = { has_modifier = banking_crash_intervention_mutual_clearing } add = 2 }
-	if = { limit = { has_modifier = banking_crash_intervention_correspondent_liquidity } add = 2 }
-	if = { limit = { has_modifier = banking_crash_intervention_deposit_guarantee } add = 3 }
-	if = { limit = { has_modifier = banking_crash_intervention_dev_bank_lending } add = 2 }
-	if = { limit = { has_modifier = banking_crash_intervention_open_market } add = 3 }
-	if = { limit = { has_modifier = banking_crash_intervention_nationalize } add = 4 }
-	if = { limit = { has_modifier = banking_crash_intervention_discount_window } add = 2 }
-	if = { limit = { has_modifier = banking_crash_intervention_swap_lines } add = 2 }
-	if = { limit = { has_modifier = banking_crash_intervention_keynesian_stimulus } add = 3 }
-	if = { limit = { has_modifier = banking_crash_intervention_capital_controls } add = 2 }
 }
 
 banking_display_points_free = {

@@ -564,8 +564,11 @@ CRASH_SOFTENING_BY_LAW = {
 }
 # Tech-gated options: (year unlocked, cycle_add, momentum_add, modifier, law gate).
 CRASH_SOFTENING_TECH = [
+    # Not beside the central bank's own response, which opens the discount window (2026-12-18);
+    # `--tune pre_crash_tools` offers both, as before.
     (10, 5, 1, "banking_crash_intervention_discount_window",
-     lambda law: law != "law_unregulated_banking"),
+     lambda law: law != "law_unregulated_banking"
+     and (law != "law_central_bank_independence" or TUNE.get("crash_tools") == "off")),
     (25, 4, 1, "banking_crash_intervention_swap_lines",
      lambda law: law in ("law_prudential_narrow_banking", "law_state_owned_banking",
                          "law_central_bank_independence")),
@@ -586,6 +589,37 @@ CRASH_INTERVENTION_COST = {
     n: -m.get("country_banking_intervention_max_add", 0.0)
     for n, m in CRASH_INTERVENTION_MODIFIERS.items()
 }
+# The responses that are a dashboard tool (owner, 2026-12-18; apply_banking_crash_tool_response_effect):
+# each switches its tool on where the tool's gate holds, tried in this order; already on, the
+# response is that tool; otherwise it is the one-off year of before. None of the year-long
+# modifiers holds points any more; `--tune pre_crash_tools` restores their old costs and the
+# one-off responses alone.
+CRASH_RESPONSE_TOOLS = {
+    "banking_crash_intervention_deposit_guarantee": ("deposit",),
+    "banking_crash_intervention_dev_bank_lending": ("directed",),
+    "banking_crash_intervention_discount_window": ("eliq",),
+    "banking_crash_intervention_open_market": ("omo", "eliq"),
+    "banking_crash_intervention_capital_controls": ("capital_controls",),
+}
+PRE_CRASH_TOOLS_COST = {
+    "banking_crash_intervention_suspend_convertibility": 1,
+    "banking_crash_intervention_mutual_clearing": 2,
+    "banking_crash_intervention_correspondent_liquidity": 2,
+    "banking_crash_intervention_deposit_guarantee": 3,
+    "banking_crash_intervention_dev_bank_lending": 2,
+    "banking_crash_intervention_open_market": 3,
+    "banking_crash_intervention_nationalize": 4,
+    "banking_crash_intervention_discount_window": 2,
+    "banking_crash_intervention_swap_lines": 2,
+    "banking_crash_intervention_keynesian_stimulus": 3,
+    "banking_crash_intervention_capital_controls": 2,
+}
+
+
+def crash_intervention_cost(name: str) -> float:
+    if TUNE.get("crash_tools") == "off":
+        return PRE_CRASH_TOOLS_COST[name]
+    return CRASH_INTERVENTION_COST[name]
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -701,6 +735,12 @@ PRE_1084 = {**PRE_DEFICIT_CAP, **PRE_RATE_REACH}
 PRE_OMO_SCALE = {
     "omo_per_pp": 0.0,
 }
+# The crash event's responses before 2026-12-18: each a year-long modifier holding 1 to 4
+# points, none switching a dashboard tool on, and the Discount Window offered beside the
+# central bank's response. `--tune pre_crash_tools`.
+PRE_CRASH_TOOLS = {
+    "crash_tools": "off",
+}
 PRESETS = {
     "pre_retune": PRE_RETUNE,
     "pre_boom_rescue": PRE_BOOM_RESCUE,
@@ -715,6 +755,7 @@ PRESETS = {
     "pre_rate_reach": PRE_RATE_REACH,
     "pre_1084": PRE_1084,
     "pre_omo_scale": PRE_OMO_SCALE,
+    "pre_crash_tools": PRE_CRASH_TOOLS,
 }
 # Measured but NOT shipped (§3): `crash_mult`, `stance_bubble`, `hyper_edge`,
 # `fiat_pull` (the last two contradict the documented fiat design), and
@@ -966,6 +1007,8 @@ class State:
     tool_months: int = 0
     tool_slot_months: float = 0.0
     tool_usage: dict[str, int] = field(default_factory=lambda: {k: 0 for k in TOOL_MODIFIERS})
+    # Tools a crash response switched on (apply_banking_crash_tool_response_effect), also in tool_usage.
+    crash_tool_enactments: dict[str, int] = field(default_factory=lambda: {k: 0 for k in TOOL_MODIFIERS})
     # §18: the AI's lifts, and re-buys of a tool within FLIP_WINDOW_MONTHS of
     # the AI lifting it (a flip-flop: the toggle cost paid twice for nothing).
     tool_lifts: dict[str, int] = field(default_factory=lambda: {k: 0 for k in TOOL_MODIFIERS})
@@ -1129,7 +1172,7 @@ def intervention_points(cfg: Config, state: State) -> float:
     independently of which law happens to grant it.
     """
     spent = sum(TOOL_COST[t] for t in state.tools)
-    spent += sum(CRASH_INTERVENTION_COST[n] for n in state.timed)
+    spent += sum(crash_intervention_cost(n) for n in state.timed)
     return cfg.points - spent
 
 
@@ -2211,9 +2254,31 @@ def apply_crash(cfg: Config, state: State, severity: float, month: int) -> None:
     choice = best_softening(cfg, state, month)
     if choice is not None:
         add_v, add_m, name = choice
+        enacted = crash_response_tool(cfg, state, name)
+        if enacted is not None:
+            # banking_effect_cb_<tool>, inside the response's bracket
+            state.tools.add(enacted)
+            state.tool_usage[enacted] += 1
+            state.crash_tool_enactments[enacted] += 1
+            on_tool_enabled(state, enacted)
+        elif not any(t in state.tools for t in CRASH_RESPONSE_TOOLS.get(name, ())) \
+                or TUNE.get("crash_tools") == "off":
+            state.timed[name] = 12  # the one-off response's `days = 365`
         state.finance_cycle_value = min(prior_value, state.finance_cycle_value + add_v)
         state.finance_cycle_momentum = min(prior_momentum, state.finance_cycle_momentum + add_m)
-        state.timed[name] = 12  # `days = 365` on the option
+
+
+def crash_response_tool(cfg: Config, state: State, name: str) -> str | None:
+    """The dashboard tool a response switches on, if its gate holds (banking_crash_tool_ready_*).
+
+    The tier has landed already, so tool_possible reads the crash's phase, as the script's
+    second read of the gate does."""
+    if TUNE.get("crash_tools") == "off" or cfg.economy != "market":
+        return None
+    for tool in CRASH_RESPONSE_TOOLS.get(name, ()):
+        if tool_possible(cfg, state, tool):
+            return tool
+    return None
 
 
 def apply_imported_effects(cfg: Config, state: State, severity: float | None) -> float | None:
@@ -2298,7 +2363,7 @@ def best_softening(cfg: Config, state: State, month: int) -> tuple[float, float,
         if year >= unlock_year and gate(cfg.fin_law):
             options.append((cyc, mom, name))
     budget = intervention_points(cfg, state)
-    affordable = [o for o in options if CRASH_INTERVENTION_COST[o[2]] <= budget]
+    affordable = [o for o in options if crash_intervention_cost(o[2]) <= budget]
     if not affordable:
         return None
     return max(affordable, key=lambda o: o[0])
@@ -3102,18 +3167,19 @@ def prune_overdrawn_tools(cfg: Config, state: State) -> None:
         state.overdraft_wait = False
         return
     if intervention_points(cfg, state) < 0:
-        # Family interventions are shed first (the timed crash modifiers), then
-        # the per-law base options — banking_crash_check_overdrawn_interventions.
-        for name in ("banking_crash_intervention_capital_controls",
-                     "banking_crash_intervention_swap_lines",
-                     "banking_crash_intervention_discount_window",
-                     "banking_crash_intervention_keynesian_stimulus"):
-            if name in state.timed:
+        # Before 2026-12-18 the crash responses held points and were shed first, family
+        # interventions, then the per-law base options. They hold none now.
+        if TUNE.get("crash_tools") == "off":
+            for name in ("banking_crash_intervention_capital_controls",
+                         "banking_crash_intervention_swap_lines",
+                         "banking_crash_intervention_discount_window",
+                         "banking_crash_intervention_keynesian_stimulus"):
+                if name in state.timed:
+                    del state.timed[name]
+                    return
+            for name in list(state.timed):
                 del state.timed[name]
                 return
-        for name in list(state.timed):
-            del state.timed[name]
-            return
         for tool in OVERDRAFT_SHED_ORDER[cfg.economy]:
             if tool in state.tools and tool not in cfg.hold_tools:
                 state.tools.discard(tool)
@@ -3430,6 +3496,11 @@ def summarise(cfg: Config, states: list[State]) -> dict:
         "dollarised_pct": statistics.mean(s.months_dollarised / months * 100 for s in states),
         "tool_usage": {
             t: statistics.mean(s.tool_usage[t] for s in states) for t in economy_tools(cfg.economy)
+        },
+        # Tools a crash response switched on (2026-12-18), per century
+        "crash_tool_enactments_per_century": {
+            t: statistics.mean(s.crash_tool_enactments[t] / cfg.years * 100 for s in states)
+            for t in ("deposit", "directed", "eliq", "omo", "capital_controls")
         },
         # §25: the Emergency Liquidity Program closing itself, per century
         "eliq_wind_downs_per_century": statistics.mean(
@@ -4015,10 +4086,16 @@ def main() -> int:
 
     if args.self_test:
         return self_test()
-    if args.tune.strip() in PRESETS:
-        preset = PRESETS[args.tune.strip()]
-        TUNE.update(preset)
-        args.tune = ",".join(f"{k}={v}" for k, v in preset.items())
+    # A preset's name expands to its keys, alone or beside others (`pre_1084,pre_crash_tools`).
+    parts = []
+    for part in args.tune.split(","):
+        preset = PRESETS.get(part.strip())
+        if preset is not None:
+            TUNE.update(preset)
+            parts.extend(f"{k}={v}" for k, v in preset.items())
+        else:
+            parts.append(part)
+    args.tune = ",".join(parts)
     for part in args.tune.split(","):
         if part.strip():
             k, _, v = part.partition("=")

@@ -455,7 +455,9 @@ minor_events_timelineextended.6 = {
 	option = {
 		name = minor_events_timelineextended.6.deposit_guarantee
 		trigger = { has_law = law_type:law_prudential_narrow_banking }
-		apply_banking_crash_softening_option_effect = {
+		apply_banking_crash_tool_response_effect = {
+			TOOL         = cb_expand_deposit_guarantee
+			ACTIVE       = banking_tool_deposit_active
 			TT_KEY       = CRASH_SOFTEN_DEPOSIT_GUARANTEE_DESC
 			CYCLE_ADD    = 10
 			MOMENTUM_ADD = 2
@@ -473,7 +475,9 @@ minor_events_timelineextended.6 = {
 	option = {
 		name = minor_events_timelineextended.6.dev_bank_lending
 		trigger = { has_law = law_type:law_directed_credit_development_banks }
-		apply_banking_crash_softening_option_effect = {
+		apply_banking_crash_tool_response_effect = {
+			TOOL         = cb_directed_credit_infrastructure
+			ACTIVE       = banking_tool_directed_active
 			TT_KEY       = CRASH_SOFTEN_DEV_BANK_LENDING_DESC
 			CYCLE_ADD    = 6
 			MOMENTUM_ADD = 1
@@ -509,14 +513,62 @@ minor_events_timelineextended.6 = {
 	option = {
 		name = minor_events_timelineextended.6.open_market
 		trigger = { has_law = law_type:law_central_bank_independence }
-		apply_banking_crash_softening_option_effect = {
-			TT_KEY       = CRASH_SOFTEN_OPEN_MARKET_DESC
-			CYCLE_ADD    = 10
-			MOMENTUM_ADD = 2
-			COST_SCALE   = banking_event_expense_large
-			INTERVENTION = banking_crash_intervention_open_market
-			RADICALS     = very_small
+		# Two tools, so written out rather than through apply_banking_crash_tool_response_effect,
+		# whose branches it follows: OMO where its gate holds (fiat or digital money, the policy rate
+		# at its floor), else the lender of last resort, Emergency Liquidity (the discount window
+		# the option names; so the Discount Window response is not offered beside it); else either
+		# already on; else the one-off response of before.
+		banking_crash_note_prior_state = yes
+		apply_banking_crash_origin_effects = yes
+		if = {
+			limit = { banking_crash_tool_ready_cb_open_market_ops = yes }
+			custom_tooltip = banking_crash_response_enacts_tool_tt
+			banking_effect_cb_open_market_ops = yes
+			custom_tooltip = {
+				text = CRASH_SOFTEN_OPEN_MARKET_DESC
+				change_variable = { name = finance_cycle_value    add = 10 }
+				change_variable = { name = finance_cycle_momentum add = 2 }
+			}
 		}
+		else_if = {
+			limit = { banking_crash_tool_ready_cb_emergency_liquidity_program = yes }
+			custom_tooltip = banking_crash_response_enacts_tool_tt
+			banking_effect_cb_emergency_liquidity_program = yes
+			custom_tooltip = {
+				text = CRASH_SOFTEN_OPEN_MARKET_DESC
+				change_variable = { name = finance_cycle_value    add = 10 }
+				change_variable = { name = finance_cycle_momentum add = 2 }
+			}
+		}
+		else_if = {
+			limit = {
+				OR = {
+					banking_tool_omo_active = yes
+					banking_tool_eliq_active = yes
+				}
+			}
+			custom_tooltip = banking_crash_response_tool_in_force_tt
+			custom_tooltip = {
+				text = CRASH_SOFTEN_OPEN_MARKET_DESC
+				change_variable = { name = finance_cycle_value    add = 10 }
+				change_variable = { name = finance_cycle_momentum add = 2 }
+			}
+			add_radicals = {
+				value = very_small_radicals
+				strata = upper
+			}
+		}
+		else = {
+			banking_crash_one_off_response = {
+				TT_KEY       = CRASH_SOFTEN_OPEN_MARKET_DESC
+				CYCLE_ADD    = 10
+				MOMENTUM_ADD = 2
+				COST_SCALE   = banking_event_expense_large
+				INTERVENTION = banking_crash_intervention_open_market
+				RADICALS     = very_small
+			}
+		}
+		banking_crash_hold_to_prior_state = yes
 		ai_chance = {
 			base = 60
 			modifier = { factor = 0.4  trigger = { gold_reserves <= 0.3 } }
@@ -533,8 +585,12 @@ minor_events_timelineextended.6 = {
 		trigger = {
 			has_technology_researched = central_banking
 			NOT = { has_law = law_type:law_unregulated_banking }
+			# The central bank's own response already opens the discount window (2026-12-18).
+			NOT = { has_law = law_type:law_central_bank_independence }
 		}
-		apply_banking_crash_softening_option_effect = {
+		apply_banking_crash_tool_response_effect = {
+			TOOL         = cb_emergency_liquidity_program
+			ACTIVE       = banking_tool_eliq_active
 			TT_KEY       = CRASH_SOFTEN_DISCOUNT_WINDOW_DESC
 			CYCLE_ADD    = 5
 			MOMENTUM_ADD = 1
@@ -608,33 +664,56 @@ minor_events_timelineextended.6 = {
 			NOT = { has_law = law_type:law_unregulated_banking }
 			NOT = { has_law = law_type:law_free_mutual_banking }
 		}
-		# Same bracket as apply_banking_crash_softening_option_effect: the
-		# softening add cannot lift cycle value above its pre-crash level.
+		# Outflow Controls, through apply_banking_crash_tool_response_effect's three branches
+		# written out: this response softens the cycle's value only, not its momentum.
 		banking_crash_note_prior_state = yes
 		apply_banking_crash_origin_effects = yes
-		custom_tooltip = {
-			text = CRASH_SOFTEN_CAPITAL_CONTROLS_DESC
-			change_variable = { name = finance_cycle_value    add = 5 }
+		if = {
+			limit = { banking_crash_tool_ready_cb_capital_controls_outflow = yes }
+			custom_tooltip = banking_crash_response_enacts_tool_tt
+			banking_effect_cb_capital_controls_outflow = yes
+			custom_tooltip = {
+				text = CRASH_SOFTEN_CAPITAL_CONTROLS_DESC
+				change_variable = { name = finance_cycle_value    add = 5 }
+			}
+		}
+		else_if = {
+			limit = { banking_tool_capital_controls_active = yes }
+			custom_tooltip = banking_crash_response_tool_in_force_tt
+			custom_tooltip = {
+				text = CRASH_SOFTEN_CAPITAL_CONTROLS_DESC
+				change_variable = { name = finance_cycle_value    add = 5 }
+			}
+			add_radicals = {
+				value = small_radicals
+				strata = upper
+			}
+		}
+		else = {
+			custom_tooltip = {
+				text = CRASH_SOFTEN_CAPITAL_CONTROLS_DESC
+				change_variable = { name = finance_cycle_value    add = 5 }
+			}
+			add_modifier = {
+				name = banking_crash_response_cost
+				multiplier = banking_event_expense_small
+				days = 180
+				is_decaying = yes
+			}
+			# One copy, as in banking_crash_one_off_response.
+			hidden_effect = {
+				remove_modifier_if_exists_effect = { MODIFIER = banking_crash_intervention_capital_controls }
+			}
+			add_modifier = {
+				name = banking_crash_intervention_capital_controls
+				days = 365
+			}
+			add_radicals = {
+				value = small_radicals
+				strata = upper
+			}
 		}
 		banking_crash_hold_to_prior_state = yes
-		add_modifier = {
-			name = banking_crash_response_cost
-			multiplier = banking_event_expense_small
-			days = 180
-			is_decaying = yes
-		}
-		# One copy, as in apply_banking_crash_softening_option_effect.
-		hidden_effect = {
-			remove_modifier_if_exists_effect = { MODIFIER = banking_crash_intervention_capital_controls }
-		}
-		add_modifier = {
-			name = banking_crash_intervention_capital_controls
-			days = 365
-		}
-		add_radicals = {
-			value = small_radicals
-			strata = upper
-		}
 		ai_chance = {
 			base = 35
 			modifier = { factor = 1.5  trigger = { var:crash_severity >= 60 } }

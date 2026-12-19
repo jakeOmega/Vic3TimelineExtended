@@ -1535,6 +1535,8 @@
  banking_crash_intervention_suspend_convertibility:0 "Suspended Convertibility"
  banking_crash_intervention_swap_lines:0 "International Swap Lines"
  banking_crash_response_cost:0 "Crisis Response Spending"
+ banking_crash_response_enacts_tool_tt:0 "Switches on the banking tool below. It holds its points of the [concept_banking_intervention_budget] and runs until it is lifted in the Banking tab."
+ banking_crash_response_tool_in_force_tt:0 "The banking tool for this response is already running, so the response costs nothing more."
  banking_crisis_capital_controls_modifier:0 "Targeted Capital Controls"
  banking_crisis_confidence_messaging_modifier:0 "Confidence Messaging"
  banking_crisis_monetary_stabilization_modifier:0 "Monetary Stabilization"
