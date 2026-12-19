@@ -1189,6 +1189,40 @@ types covert_operations_widget_types
 			tooltip = "je_iw_op_row_tech_stolen_tt"
 		}
 
+		# ---- What this achieved (system proposals, Covert item 2): measured
+		#      records only, written by covert_op_tally_month and where each
+		#      output happens. Every operation but cultivate assets: the months
+		#      its effects ran, and of them at full strength (a container from
+		#      before the record shows nothing until its first pulse). Then the
+		#      types with a figure of their own: elections reached and the
+		#      confidence the target lost there, coup progress pushed, loose
+		#      warheads secured, the network grown ----
+		widget_je_covert_operation_detail = {
+			visible = "[And( Not( ScriptContainer.HasTag('iw_op_cultivate_assets') ), ScriptContainer.HasVariable('iw_work_months') )]"
+			text = "je_iw_op_row_ach_months"
+			tooltip = "je_iw_op_row_ach_months_tt"
+		}
+		widget_je_covert_operation_detail = {
+			visible = "[ScriptContainer.HasTag('iw_op_election_interference')]"
+			text = "[SelectLocalization( ScriptContainer.HasVariable('iw_elections'), 'je_iw_op_row_ach_elections', 'je_iw_op_row_ach_elections_none' )]"
+			tooltip = "je_iw_op_row_ach_elections_tt"
+		}
+		widget_je_covert_operation_detail = {
+			visible = "[ScriptContainer.HasTag('iw_op_regime_change')]"
+			text = "[SelectLocalization( ScriptContainer.HasVariable('iw_coup_pushed'), 'je_iw_op_row_ach_coup', 'je_iw_op_row_ach_coup_none' )]"
+			tooltip = "je_iw_op_row_ach_coup_tt"
+		}
+		widget_je_covert_operation_detail = {
+			visible = "[ScriptContainer.HasTag('iw_op_secure_material')]"
+			text = "[SelectLocalization( ScriptContainer.HasVariable('iw_secured'), 'je_iw_op_row_ach_secured', 'je_iw_op_row_ach_secured_none' )]"
+			tooltip = "je_iw_op_row_ach_secured_tt"
+		}
+		widget_je_covert_operation_detail = {
+			visible = "[And( ScriptContainer.HasTag('iw_op_cultivate_assets'), ScriptContainer.HasVariable('iw_net_at_launch') )]"
+			text = "je_iw_op_row_ach_network"
+			tooltip = "je_iw_op_row_ach_network_tt"
+		}
+
 		# ---- Controls, centred under the row: the priority stepper, then
 		#      Stand down (one instance per type; only the row's own type is
 		#      ever visible) ----

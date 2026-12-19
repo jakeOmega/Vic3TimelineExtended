@@ -572,7 +572,10 @@ sr_reentry_due_suborbital = {
 	# je_space_race_suborbital's is_shown_when_inactive
 	sr_space_race_on = yes
 	has_technology_researched = rocketry
-	sr_may_race = yes
+	OR = {
+		sr_may_race = yes
+		has_variable = sr_progress_suborbital
+	}
 	is_revolutionary = no
 	# its possible
 	has_technology_researched = rocketry
@@ -717,4 +720,21 @@ sr_reentry_due_solar_colonization = {
 			sr_may_race = yes
 		}
 	}
+}
+
+# A partner of an international interstellar probe (space_race_events.8 c):
+# the countries its launch courted, as that option's relations line reads them.
+# Scope: the country tested; scope:sr_probe_sharer the probe's owner.
+sr_probe_partner_of_sharer = {
+	has_technology_researched = space_colonization
+	NOT = { THIS = scope:sr_probe_sharer }
+	has_diplomatic_relevance = scope:sr_probe_sharer
+}
+
+# The interstellar probe's target is Alpha Centauri A and B, the broad survey
+# (space_race_events.170 a, neither target variable): the only target whose
+# results may name another nearby star (space_race_events.60). Country scope.
+sr_probe_broad_survey = {
+	NOT = { has_variable = sr_probe_target_proxima }
+	NOT = { has_variable = sr_probe_target_tau_ceti }
 }

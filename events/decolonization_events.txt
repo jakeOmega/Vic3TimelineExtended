@@ -3493,6 +3493,330 @@ decolonization_events.22 = {
 	}
 }
 
+# Event 23: Those Who Stayed. The new country decides what becomes of the
+# empire's people still living here (settler exodus, decol_settler_effects.txt).
+# Queued a month after independence by decol_settler_exodus, once, when at least
+# decol_exodus_event_min_stayed stayed; no trigger, since it is queued with a
+# delay. decol_exodus_from names the empire; it may be gone by then, and the
+# options that send more home then send no one.
+decolonization_events.23 = {
+	type = country_event
+	placement = root
+
+	event_image = { texture = "gfx/event_pictures/colonial_departure.dds" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	title = decolonization_events.23.t
+	desc = decolonization_events.23.d
+	flavor = decolonization_events.23.f
+
+	duration = 3
+
+	immediate = {
+		save_scope_as = decolonized_new_country
+		var:decol_exodus_from ?= { save_scope_as = decolonizing_parent }
+	}
+
+	# Guarantee their place: they stay, with their skills and their land.
+	option = {
+		name = decolonization_events.23.a
+		default_option = yes
+		ai_chance = {
+			base = 2
+			modifier = {
+				trigger = { has_modifier = commonwealth_legacy_modifier }
+				add = 2
+			}
+		}
+		custom_tooltip = { text = decolonization_events.23.a_tt }
+		add_modifier = {
+			name = decol_settlers_stay_modifier
+			days = normal_modifier_time
+			is_decaying = yes
+		}
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_negative_modifier DAYS = 1095 }
+		if = {
+			limit = {
+				exists = scope:decolonizing_parent
+				scope:decolonizing_parent = { is_country_alive = yes }
+			}
+			scope:decolonizing_parent = {
+				change_relations = { country = scope:decolonized_new_country value = 20 }
+			}
+		}
+	}
+
+	# Our land, our people: about half of those still here are pushed out.
+	option = {
+		name = decolonization_events.23.b
+		ai_chance = {
+			base = 1
+			modifier = {
+				trigger = { has_modifier = bloody_decolonization_legacy_modifier }
+				add = 3
+			}
+		}
+		custom_tooltip = {
+			text = decolonization_events.23.b_tt
+			decol_settler_exodus = { SHARE = decol_exodus_share_pushed }
+		}
+		add_modifier = {
+			name = decol_settlers_driven_out_modifier
+			days = normal_modifier_time
+			is_decaying = yes
+		}
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_positive_modifier DAYS = 1095 }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_positive_modifier DAYS = 1095 }
+		if = {
+			limit = {
+				exists = scope:decolonizing_parent
+				scope:decolonizing_parent = { is_country_alive = yes }
+			}
+			scope:decolonizing_parent = {
+				change_relations = { country = scope:decolonized_new_country value = -25 }
+			}
+		}
+	}
+
+	# Let each choose: those who will not take our citizenship go.
+	option = {
+		name = decolonization_events.23.c
+		ai_chance = { base = 2 }
+		custom_tooltip = {
+			text = decolonization_events.23.c_tt
+			decol_settler_exodus = { SHARE = decol_exodus_share_choice }
+		}
+	}
+}
+
+# ============================================================================
+# A BACKER'S STAKE (.24-.26)
+# A great power that armed a colony's rebels (.74.b) keeps a stake when the war
+# ends, scaled by what it sent (decol_stake_scale): the arms left in the region
+# whoever won, and, if the rebels won, relations, an obligation and a chance
+# that years later the new country turns on it. Numbers:
+# decol_stake_values.txt. Docs: decolonization.md § A Backer's Stake.
+# ============================================================================
+
+# The stake settles, the month the backer's payments stop (extra_on_actions.txt).
+# Scope: the backer.
+decolonization_events.24 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		save_scope_as = decol_stake_backer
+		set_variable = { name = decol_iw_stake_scale value = decol_stake_scale }
+		var:decol_iw_stake_in ?= { save_scope_as = decol_stake_rebels }
+		var:decol_iw_stake_metropole ?= { save_scope_as = decol_stake_metropole }
+		# The arms left behind: on the rebels' capital and the states beside it,
+		# whoever holds them now.
+		var:decol_iw_stake_state ?= {
+			save_scope_as = decol_stake_state
+			remove_modifier = decol_arms_leak_modifier
+			add_modifier = {
+				name = decol_arms_leak_modifier
+				multiplier = scope:decol_stake_backer.var:decol_iw_stake_scale
+				days = decol_stake_leak_days
+				is_decaying = yes
+			}
+			owner = {
+				if = {
+					limit = {
+						OR = {
+							NOT = { has_variable = decol_arms_leak }
+							var:decol_arms_leak < decol_stake_leak_now
+						}
+					}
+					set_variable = { name = decol_arms_leak value = decol_stake_leak_now days = decol_stake_leak_days }
+				}
+			}
+			every_neighbouring_state = {
+				remove_modifier = decol_arms_leak_modifier
+				add_modifier = {
+					name = decol_arms_leak_modifier
+					multiplier = scope:decol_stake_backer.var:decol_iw_stake_scale
+					days = decol_stake_leak_days
+					is_decaying = yes
+				}
+				owner = {
+					if = {
+						limit = {
+							OR = {
+								NOT = { has_variable = decol_arms_leak }
+								var:decol_arms_leak < decol_stake_leak_now
+							}
+						}
+						set_variable = { name = decol_arms_leak value = decol_stake_leak_now days = decol_stake_leak_days }
+					}
+				}
+			}
+		}
+		# The rebels are free: alive, and neither at war with their old rulers nor
+		# their subject. Relations by how far apart our politics are, an
+		# obligation, and a chance of blowback by what we sent.
+		if = {
+			limit = {
+				exists = scope:decol_stake_rebels
+				scope:decol_stake_rebels = {
+					is_country_alive = yes
+					OR = {
+						NOT = { exists = scope:decol_stake_metropole }
+						NOT = { scope:decol_stake_metropole = { is_country_alive = yes } }
+						AND = {
+							NOT = { is_subject_of = scope:decol_stake_metropole }
+							NOT = { has_war_with = scope:decol_stake_metropole }
+						}
+					}
+				}
+			}
+			if = {
+				limit = { scope:decol_stake_rebels = { country_has_opposed_ideology = { TARGET = scope:decol_stake_backer } } }
+				change_relations = { country = scope:decol_stake_rebels value = decol_stake_relations_opposed }
+			}
+			else = {
+				change_relations = { country = scope:decol_stake_rebels value = decol_stake_relations_aligned }
+			}
+			scope:decol_stake_rebels = {
+				set_owes_obligation_to = { country = scope:decol_stake_backer setting = yes }
+				# One patron's reckoning at a time.
+				if = {
+					limit = { NOT = { has_variable = decol_patron } }
+					random = {
+						chance = decol_stake_blowback_chance
+						set_variable = { name = decol_patron value = scope:decol_stake_backer }
+						random_list = {
+							1 = { trigger_event = { id = decolonization_events.25 days = decol_stake_blowback_days_short } }
+							1 = { trigger_event = { id = decolonization_events.25 days = decol_stake_blowback_days_mid } }
+							1 = { trigger_event = { id = decolonization_events.25 days = decol_stake_blowback_days_long } }
+						}
+					}
+				}
+			}
+		}
+		# Self-check, once a game: a settled stake counted what was sent.
+		if = {
+			limit = { NOT = { has_global_variable = te_selfcheck_decol_stake_sent } }
+			set_global_variable = te_selfcheck_decol_stake_sent
+			if = {
+				limit = { var:decol_iw_stake_sent > 0 }
+				debug_log = "TE_SELF_CHECK OK decol_stake_sent backer=[THIS.GetCountry.GetNameNoFormatting] sent=[THIS.Var('decol_iw_stake_sent').GetValue|0] scale=[THIS.Var('decol_iw_stake_scale').GetValue|2] date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN decol_stake_sent backer=[THIS.GetCountry.GetNameNoFormatting] sent=0 (the monthly payment did not count into decol_iw_stake_sent, so every stake settles at the floor scale: docs/testing/colonial-wars-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+		}
+		remove_variable = decol_iw_stake_in
+		remove_variable = decol_iw_stake_metropole
+		remove_variable = decol_iw_stake_state
+		remove_variable = decol_iw_stake_sent
+		remove_variable = decol_iw_stake_scale
+	}
+}
+
+# The patron's reckoning comes due: .26's own trigger decides whether it opens
+# (a delayed event re-checks its trigger). Scope: the former colony.
+decolonization_events.25 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		trigger_event = { id = decolonization_events.26 }
+		remove_variable = decol_patron
+	}
+}
+
+# The Patron's Price: years after a great power armed our war of independence,
+# its politics stand opposed to ours. Scope: the former colony;
+# var:decol_patron, the backer.
+decolonization_events.26 = {
+	type = country_event
+	placement = root
+
+	event_image = { texture = "gfx/event_pictures/cold_war_proxy_competition.dds" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	title = decolonization_events.26.t
+	desc = decolonization_events.26.d
+	flavor = decolonization_events.26.f
+
+	duration = 3
+
+	trigger = {
+		has_game_rule = decolonization_enabled
+		var:decol_patron ?= {
+			is_country_alive = yes
+			save_temporary_scope_as = decol_patron_check
+		}
+		country_has_opposed_ideology = { TARGET = scope:decol_patron_check }
+	}
+
+	immediate = {
+		save_scope_as = decolonized_new_country
+		var:decol_patron = { save_scope_as = decol_patron }
+	}
+
+	# We owe them nothing: the debt is cancelled and the friendship with it.
+	option = {
+		name = decolonization_events.26.a
+		default_option = yes
+		ai_chance = { base = 3 }
+		custom_tooltip = decolonization_events.26.a_tt
+		set_owes_obligation_to = { country = scope:decol_patron setting = no }
+		change_relations = { country = scope:decol_patron value = -50 }
+		add_modifier = {
+			name = decol_patron_spurned_modifier
+			days = normal_modifier_time
+			is_decaying = yes
+		}
+		scope:decol_patron = { post_notification = decol_patron_turned_notice }
+	}
+
+	# Their own colonies deserve the freedom we won: our fighters and our arms
+	# go to the patron's subject peoples.
+	option = {
+		name = decolonization_events.26.b
+		trigger = {
+			scope:decol_patron = {
+				any_scope_state = { is_decolonization_eligible_state = yes }
+			}
+		}
+		ai_chance = {
+			base = 1
+			modifier = {
+				trigger = { has_modifier = bloody_decolonization_legacy_modifier }
+				add = 2
+			}
+		}
+		set_owes_obligation_to = { country = scope:decol_patron setting = no }
+		change_relations = { country = scope:decol_patron value = -80 }
+		change_infamy = 10
+		scope:decol_patron = {
+			add_modifier = { name = colonial_stability_negative_event days = 365 }
+			every_scope_state = {
+				limit = { is_decolonization_eligible_state = yes }
+				add_radicals_in_state = { value = medium_radicals }
+			}
+			post_notification = decol_patron_turned_notice
+		}
+	}
+
+	# They stood with us when no one else would: we keep faith with them.
+	option = {
+		name = decolonization_events.26.c
+		ai_chance = { base = 2 }
+		custom_tooltip = decolonization_events.26.c_tt
+		change_relations = { country = scope:decol_patron value = 10 }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = 1095 }
+	}
+}
+
 # ============================================================================
 # DELAYED RELAYS (#1596)
 # A delayed trigger_event seems to drop its event when the event's trigger is
@@ -4929,26 +5253,18 @@ decolonization_events.401 = {
 
 		debug_log = "DECOL_DEBUG: decolonization_events.401 option A (proceed) selected"  # DEBUG_DECOLONIZATION_TRACE
 
-		# Release EVERY marked state — fixes the original 3-cap bug. Wrapping
-		# in custom_tooltip with a header makes the option-hover preview show
-		# the auto-generated per-state list ("for each: form a country").
+		# In stages (proposal "Decolonization 1a", 2026-12-19): the least loyal
+		# territory goes now and one more every decol_planned_stage_days, through
+		# decol_planned_step. Until then every marked state went on this day.
 		custom_tooltip = {
-			text = decolonization_confirm_planned_tt_header
+			text = decolonization_events.401.a_tt
 			every_scope_state = {
 				limit = { has_variable = decolonization_marker }
-				# Checked again as each state comes up: an earlier state's new
-				# country may already have taken this one with its region (its
-				# on_created clears the marker), and forming again from it would
-				# make that new country the "parent" of another.
-				if = {
-					limit = {
-						has_variable = decolonization_marker
-						owner = ROOT
-					}
-					form_decolonized_country = yes
-					remove_variable = decolonization_marker
-				}
+				set_variable = { name = decol_planned_stage value = root }
+				remove_variable = decolonization_marker
 			}
+			set_variable = decol_planned_running
+			decol_planned_step = yes
 		}
 		decol_record_chosen_release = yes
 		add_modifier = {
@@ -5091,6 +5407,20 @@ decolonization_events.402 = {
 			limit = { has_journal_entry = je_colonial_empire }
 			colonial_empire_refresh_display = yes
 		}
+	}
+
+	# Home rule: it leaves as our protectorate (decol_home_rule).
+	option = {
+		name = decolonization_events.402.e
+		trigger = {
+			scope:decol_offer_state ?= { owner = root }
+			is_subject = no
+		}
+		ai_chance = { base = 1 }
+		custom_tooltip = decolonization_events.402.e_tt
+		scope:decol_offer_state = { save_scope_as = decol_hr_state }
+		decol_home_rule = yes
+		decol_offer_clear = yes
 	}
 
 	# Reconsider.
@@ -5401,6 +5731,11 @@ decolonization_events.406 = {
 				text = decolonization_events.406.c_slots_tt
 				scope:decol_iw_subject = { decol_iw_has_free_slot = yes }
 			}
+			# Not in a collapse's wave, as .70.c.
+			custom_tooltip = {
+				text = decolonization_events.70.c_wave_tt
+				scope:decol_iw_subject = { NOT = { has_variable = decol_wave_left } }
+			}
 		}
 		show_as_unavailable = { always = yes }
 		ai_chance = { base = 1 }
@@ -5567,6 +5902,12 @@ decolonization_events.70 = {
 				text = decolonization_events.70.c_slots_tt
 				decol_iw_has_free_slot = yes
 			}
+			# Not in a collapse's wave: the empire has just fallen and cannot hold
+			# its territories (proposal "Decolonization 1b", 2026-12-19).
+			custom_tooltip = {
+				text = decolonization_events.70.c_wave_tt
+				NOT = { has_variable = decol_wave_left }
+			}
 		}
 		show_as_unavailable = { always = yes }
 		ai_chance = {
@@ -5639,6 +5980,39 @@ decolonization_events.70 = {
 			}
 		}
 		decol_iw_choice_fight = yes
+	}
+
+	# Home rule: the declaration's leaders take self-government as our
+	# protectorate (decol_home_rule; D8 of the 2026-10-24 wars spec). Not for a
+	# country that is itself a subject. The AI takes it most under
+	# Neocolonialism and as a great power that wants to keep its sphere.
+	option = {
+		name = decolonization_events.70.g
+		trigger = { is_subject = no }
+		ai_chance = {
+			base = 2
+			modifier = {
+				trigger = { has_law = law_type:law_neocolonialism }
+				add = 3
+			}
+			modifier = {
+				trigger = { country_rank >= rank_value:great_power }
+				add = 2
+			}
+			modifier = {
+				trigger = { decol_iw_bar_crumbling = yes }
+				add = -1
+			}
+			# Not ours to answer: a player's AI subject sends it to its overlord (.70.e)
+			modifier = {
+				trigger = { decol_overlord_decides = yes }
+				factor = 0
+			}
+		}
+		custom_tooltip = decolonization_events.70.g_tt
+		scope:decol_iw_territory = { save_scope_as = decol_hr_state }
+		decol_home_rule = yes
+		decol_iw_after_choice = yes
 	}
 
 	# Await the overlord's word: a player's AI subject sends the declaration
@@ -5760,6 +6134,7 @@ decolonization_events.73 = {
 		name = decolonization_events.73.a
 		default_option = yes
 		ai_chance = { base = 1 }
+		custom_tooltip = decol_settler_exodus_war_tt
 		add_modifier = {
 			name = decol_iw_lost_modifier
 			days = 1825
@@ -5830,6 +6205,8 @@ decolonization_events.74 = {
 		name = decolonization_events.74.b
 		trigger = {
 			NOT = { has_variable = decol_iw_arming }
+			# a stake from an earlier war still to settle (.24, the next month)
+			NOT = { has_variable = decol_iw_stake_in }
 		}
 		ai_chance = {
 			base = 2
@@ -5859,6 +6236,7 @@ decolonization_events.74 = {
 			limit = { var:decol_iw_offer_for ?= scope:decol_iw_gp_rebels }
 			custom_tooltip = decolonization_events.74.b_arms_tt
 		}
+		custom_tooltip = decolonization_events.74.b_stake_tt
 		hidden_effect = { decol_iw_begin_arming = yes }
 		change_relations = {
 			country = scope:decol_iw_gp_metropole
@@ -6103,6 +6481,7 @@ decolonization_events.76 = {
 		name = decolonization_events.76.a
 		default_option = yes
 		ai_chance = { base = 1 }
+		custom_tooltip = decol_settler_exodus_release_tt
 		# The general's mandate makes the peace at no cost to legitimacy (.75.c).
 		if = {
 			limit = { has_variable = decol_iw_general_mandate }

@@ -90,11 +90,94 @@ sr_interstellar_transit_value = {
 	if = { limit = { has_variable = sr_interstellar_transit_progress } add = var:sr_interstellar_transit_progress }
 }
 
-# Months of the 132-month Alpha Centauri transit still to run, for the widget.
-sr_interstellar_months_left = {
+# ---- The interstellar probe's drive and target (system improvement proposals,
+# Space race 2, 2026-12-18) -------------------------------------------------
+# Chosen at launch: the drive in space_race_events.8 (sr_probe_drive_antimatter,
+# sr_probe_international; the fusion torch is neither), the target in
+# space_race_events.170 (sr_probe_target_proxima, sr_probe_target_tau_ceti;
+# Alpha Centauri A and B, the broad survey, is neither). The target sets the
+# wait and the odds of each kind of result; the drive the wait and the risk.
+
+# Months from launch to the data. Alpha Centauri and Proxima b 132, Tau Ceti
+# 185; the antimatter drive takes a quarter off (99, 139); a dust-strike repair
+# (space_race_events.172) adds its months. Country scope.
+sr_interstellar_transit_goal = {
 	value = 132
+	if = { limit = { has_variable = sr_probe_target_tau_ceti } value = 185 }
+	if = { limit = { has_variable = sr_probe_drive_antimatter } multiply = 0.75 }
+	round = yes
+	if = { limit = { has_variable = sr_probe_extra_months } add = var:sr_probe_extra_months }
+}
+
+# The months a dust-strike repair adds (space_race_events.172 a).
+sr_probe_repair_months = {
+	value = 6
+}
+
+# Percent chance of losing the probe, rolled once at 60% of the transit
+# (sr_probe_transit_month): 10 for the antimatter drive, 5 more for pressing on
+# after the dust strike (space_race_events.172 b).
+sr_probe_loss_risk = {
+	value = 0
+	if = { limit = { has_variable = sr_probe_drive_antimatter } add = 10 }
+	if = { limit = { has_variable = sr_probe_pressed_on } add = 5 }
+}
+
+# The four result categories' weights for space_race_events.60, out of 100
+# before the course trim (space_race_events.173) adds 10 to one.
+# Alpha Centauri 40/30/20/10 (as before), Proxima b 25/25/40/10, Tau Ceti
+# 30/25/15/30.
+sr_probe_weight_dead_worlds = {
+	value = 40
+	if = { limit = { has_variable = sr_probe_target_proxima } value = 25 }
+	if = { limit = { has_variable = sr_probe_target_tau_ceti } value = 30 }
+}
+sr_probe_weight_astro_wonders = {
+	value = 30
+	if = { limit = { has_variable = sr_probe_target_proxima } value = 25 }
+	if = { limit = { has_variable = sr_probe_target_tau_ceti } value = 25 }
+	if = { limit = { has_variable = sr_probe_trim_wide } add = 10 }
+}
+sr_probe_weight_biological = {
+	value = 20
+	if = { limit = { has_variable = sr_probe_target_proxima } value = 40 }
+	if = { limit = { has_variable = sr_probe_target_tau_ceti } value = 15 }
+	if = { limit = { has_variable = sr_probe_trim_close } add = 10 }
+}
+sr_probe_weight_intelligence = {
+	value = 10
+	if = { limit = { has_variable = sr_probe_target_tau_ceti } value = 30 }
+}
+
+# The transit months of the mid-flight points (sr_probe_transit_month).
+sr_probe_dust_month = {
+	value = sr_interstellar_transit_goal
+	multiply = 0.4
+}
+sr_probe_loss_month = {
+	value = sr_interstellar_transit_goal
+	multiply = 0.6
+}
+sr_probe_trim_month = {
+	value = sr_interstellar_transit_goal
+	multiply = 0.75
+}
+
+# Months of the transit still to run, for the widget.
+sr_interstellar_months_left = {
+	value = sr_interstellar_transit_goal
 	subtract = sr_interstellar_transit_value
 	min = 0
+}
+
+# The transit as a percent, the waiting entry's bar: its goal is frozen at
+# activation, and the months can change after (the target event may still be
+# open when the entry opens; a repair adds months), so the bar counts percent.
+sr_interstellar_transit_percent = {
+	value = sr_interstellar_transit_value
+	multiply = 100
+	divide = sr_interstellar_transit_goal
+	max = 100
 }
 
 # Monthly progress value, the same for every running milestone whatever its

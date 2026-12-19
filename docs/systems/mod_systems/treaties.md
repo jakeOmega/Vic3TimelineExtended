@@ -15,6 +15,7 @@ Key gotchas:
 - **Invalid triggers:** `is_owned_by_company` and `company` do NOT exist — use `exists = owning_company` + `owning_company = scope:article.input_company`.
 - **One-off articles** (#1407): an article whose work is done at entry into force, with nothing to revert, carries `is_one_time` and not `can_be_renegotiated`, as vanilla's transfers do: `disband_company`, `seize_company`, `return_cultural_property`, `surrender_monument`, `te_cede_colony`, `population_transfer`. The AI withdraws from a treaty of mostly one-offs once its binding period ends, so it stops paying their upkeep, and a renegotiation keeps them locked and doesn't re-run them. `test_treaty_one_time_articles.py` holds the list. The money transfer (vanilla's weekly payment, despite its involvement tag) and the seabed leases stay renegotiable. Every ongoing article carries `can_be_renegotiated`, since the engine counts one without it as one-time and the AI refuses any renegotiation of its treaty at -1000 (2026-12-12); only Nuclear Disarmament, Nuclear Program Freeze and Forced Disarmament stay locked, because their entry effects must not run twice.
 - Always guard `scope:article.input_company` with `exists = scope:article.input_company`.
+- **A quantity input's prompt and unit** come from loc, not the GUI: `TE_ARTICLE_QUANTITY_PROMPT`, `TE_ARTICLE_QUANTITY_UNIT` (draft) and `TE_ARTICLE_QUANTITY_UNIT_SIGNED` (signed row) in `te_miscellaneous_l_english.yml` each pick the article's own key by `HasType`. A new quantity article (#544) adds one link to each and its `_PROMPT_` and `_UNIT_` keys. Nuclear Arms Limitation (warheads) and the five seabed leases (claims) are on them.
 
 ### Emissions Reduction Treaty
 
@@ -142,3 +143,27 @@ Vanilla 1.15 makes some articles' AI score depend on how long the treaty binds, 
 - **Who commits** is read from each article's own script, not from who pays its upkeep: a guarantor pays and commits, while a law commitment's demander pays and the source commits. The aid donors, the guarantors, the pegger and the conceding side of each imposed restriction are sources. Extend Influence and Require UN Membership (`join_united_nations`) bind their target, so they take A_target.
 - **A new article is a decision.** `test_treaty_length_ai.py` holds every article in `common/treaty_articles/` to a declared pattern or to "none" with its reason, and the mod's values to vanilla's figures (`vanilla_parsed/`; B_long to the gain vanilla's A gives its target, with its rate and cap named), so a vanilla patch that changes them fails there.
 - **In game, unverified:** the AI's answer to a five-year and a fifteen-year proposal of the same articles, and to a five-year and a twenty-year Grid Interconnection; play-test list `docs/testing/vanilla-1-15-playtest.md` § "Treaty length in the AI's answer".
+
+## AI Withdrawal From Costly Lines
+
+The engine's AI never leaves an aid, swap or lender line it pays for: the play-test saves found AI donors holding them 50 to 116 years past their binding period (`docs/testing/system-proposals-evidence-2026-12-18.md` § A7). Since 2026-12-18 (Treaties 2) an AI country weighs each treaty it pays such a line in once a year (`on_yearly_pulse_country` → `te_treaty_ai.1`, `events/te_treaty_ai_events.txt`) and leaves at most one, the highest-scoring at or above the threshold.
+
+- **The lines** (`te_tw_is_costly_line`, `common/scripted_triggers/te_treaty_ai_withdrawal_triggers.txt`): the eight aid articles (Development Assistance, Education, Healthcare and Security Aid, both Modernization Aid tiers, Crisis Resolution, Nuclear Program Aid) and the two monetary backstops, the Swap Line and the Lender of Last Resort. All are directed with the source paying. Left out: the Nuclear Guarantee, Nuclear Security Assistance and Nuclear Basing (security commitments the nuclear AI answers for), the influence articles, and vanilla's own (Military Assistance included), left to the engine.
+- **A treaty may be left** (`te_tw_treaty_withdrawable`) once its binding period is over (`remaining_binding_period <= 0`, so no breaking penalties), if nobody enforced it, it holds no alliance or defensive pact, and the AI pays a costly line in it.
+- **The score** (`te_tw_withdraw_score`, `common/script_values/te_treaty_ai_withdrawal_values.txt`), threshold 50, all first guesses:
+
+| Term | Weight |
+|---|---|
+| Each paid line whose reason is gone (`te_tw_line_need_met`: the need its `possible` or acceptance asks of the recipient; for the backstops, the recipient has left the provider's bloc and market, or the provider can no longer backstop it) | +50 |
+| A money line where either side's scaled debt is 0.5 or more, or the recipient's GDP has reached half the provider's | +25 |
+| The donor's available influence is below zero | +50 |
+| A rivalry, or an antagonistic, domineering or belligerent attitude, toward the recipient | +100 |
+| The recipient's relations with the donor: poor or worse +40, below neutral +20, amicable −20, friendly −30 | |
+| Same power bloc | −15 |
+| The recipient is the donor's subject | −20 |
+| Each article in the treaty the donor receives (directed to it, or mutual) | −25 |
+
+- **A player recipient hears first** (2026-12-19, Treaties 4). Once a treaty with a line to a player scores 35 (`te_tw_warn_threshold`), the donor adds the player to its list `te_tw_warned` and sends `te_treaty_ai.3`, "A Donor's Second Thoughts", one a year; it withdraws from a player only one it has warned (`te_tw_recipient_was_warned`), so the warning comes at least a year ahead. Renew pays 0.5% of the player's GDP (`te_tw_renew_cost`) for +30 relations (`te_tw_renew_relations`, enough to take neutral relations past amicable, −20 on the score) and takes the player off the list, so a later slide warns again; letting it run does nothing. The yearly pass strikes a warning whose score has fallen back below 35 or whose line has ended (`te_tw_warning_still_due`). The list is lost to a donor's revolution, which only means a second warning.
+- **Withdrawal** is vanilla's `withdraw` treaty effect, as `te_peg.2` uses: the whole treaty goes, which is why received articles count against it. The backstops' `on_withdrawal` calls any balance outstanding.
+- **Self-check** `treaty_ai_withdraw`: a day after the first withdrawal of a game, the donor pays fewer costly lines to the recipient (`te_treaty_ai.2`). Each withdrawal also logs `TE_TREATY_AI withdraw` to `debug.log`. Play-test: `docs/testing/treaty-ai-withdrawal-playtest.md`.
+- `test_treaty_ai_withdrawal.py` holds the line list, the need branches and the wiring together.

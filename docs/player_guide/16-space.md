@@ -122,7 +122,7 @@ Program runs a method that supports it.
 | Deep-Space Probe | Moon Landing | Space Exploration (era 7) | 150 | 6% | ×2 |
 | Mars Landing | Moon Landing | Knowledge Economy (era 9) | 450 | 9% | ×6 |
 | Interstellar Probe | Deep-Space Probe and Mars Landing | Aneutronic Fusion (era 13) | 600 | 9% | ×12 |
-| Interstellar Probe: Awaiting Data | Interstellar Probe | none | 132 months | none | none |
+| Interstellar Probe: Awaiting Data | Interstellar Probe | none | 99 to 185 months | none | none |
 | Solar System Colonization | Moon Landing (Mars Landing for the sites beyond the Moon) | Cislunar Infrastructure (era 10) | 300 to 800 per colony | 10% | ×8 (×5 before your Mars Landing) |
 
 The setback risk is the base chance each month; the cost factor scales the
@@ -283,7 +283,7 @@ where your colony modifiers come from. Under Races Only, Colonies lists your
 sites and their effects without the views.
 
 Interstellar Probe: Awaiting Data has nothing to control, so it has no Mission
-Control or Rivals. Its overview is the Transit bar ("40 / 132 months") and the
+Control or Rivals. Its overview is the Transit bar ("40 / 132 months" on the fusion torch to Alpha Centauri) and the
 Program row; hover the bar for the months to go and what the probe might
 find.
 
@@ -466,7 +466,7 @@ a milestone's time at 5% risk and two fifths at 10%. Safe roughly halves that.
 Ambitious loses about as much time as Standard, at a pace 50% faster.
 
 A setback never ends a milestone; it only costs time. Losing the production
-method or building the milestone needs does.
+method or building the milestone needs does, and its progress is lost.
 
 ## First-to-finish rewards
 
@@ -500,18 +500,38 @@ cultural pull comes from](11-influence.md#where-cultural-pull-comes-from).
 
 ## Interstellar probe results
 
-Finishing the Interstellar Probe launches it toward Alpha Centauri and opens
-Interstellar Probe: Awaiting Data, which counts down 132 months (eleven years).
-Nothing you do shortens the wait. When it ends, the probe reports one of 30
-possible discoveries in four categories, and you keep that category's reward
-permanently.
+Finishing the Interstellar Probe launches it and opens Interstellar Probe:
+Awaiting Data, which counts down the probe's transit. At the launch you choose
+its drive, then its target.
 
-| Category | Chance | Discoveries | Reward |
-|---|---|---|---|
-| Dead worlds and data | 40% | 8 | +3% prestige, +5% research speed, +50 innovation cap |
-| Astrophysical wonders | 30% | 7 | +5% prestige, +8% research speed, +75 innovation cap, +10% cultural pull |
-| Biological discovery | 20% | 9 | +8% prestige, +12% research speed, +125 innovation cap, +20% cultural pull |
-| Intelligence detected | 10% | 6 | +12% prestige, +15% research speed, +200 innovation cap, +30% cultural pull |
+| Drive | Effect |
+|---|---|
+| Fusion torch | The full transit |
+| Antimatter | 25% shorter transit, and a 10% chance the probe is lost in flight |
+| International | The full transit; every spacefaring nation you have relations with gets the result at half strength |
+
+| Target | Transit | Dead worlds | Astrophysical wonders | Biological discovery | Intelligence detected |
+|---|---|---|---|---|---|
+| Alpha Centauri A and B | 132 months (99 antimatter) | 40% | 30% | 20% | 10% |
+| Proxima b | 132 months (99 antimatter) | 25% | 25% | 40% | 10% |
+| Tau Ceti | 185 months (139 antimatter) | 30% | 25% | 15% | 30% |
+
+Three events come during the flight. A year out, the probe crosses the
+heliopause: publish its measurements for relations, or keep them for a short
+research boost. At 40% of the way, a dust strike: repair (6 months later) or
+press on (5 points more chance of losing the probe). At 75%, the last course
+trim: a wide pass (astrophysical wonders 10 points likelier) or a close pass by
+the planet (biological discovery 10 points likelier). A lost probe sends no
+data; the Interstellar Probe's own reward stays. Otherwise, when the transit
+ends, the probe reports one of 30 possible discoveries in four categories, and
+you keep that category's reward permanently.
+
+| Category | Discoveries | Reward |
+|---|---|---|
+| Dead worlds and data | 8 | +3% prestige, +5% research speed, +50 innovation cap |
+| Astrophysical wonders | 7 | +5% prestige, +8% research speed, +75 innovation cap, +10% cultural pull |
+| Biological discovery | 9 | +8% prestige, +12% research speed, +125 innovation cap, +20% cultural pull |
+| Intelligence detected | 6 | +12% prestige, +15% research speed, +200 innovation cap, +30% cultural pull |
 
 Each discovery has its own event, from barren worlds and asteroid maps through
 ocean worlds and alien vegetation to the ruins of a dead civilization. If
