@@ -7146,6 +7146,17 @@
  te_single_party_state.1.t:0 "The Sole Legal Party"
 
 #
+# TE_TREATY_AI
+#
+ te_treaty_ai.3.a:0 "Remind them what the partnership is worth to them."
+ te_treaty_ai.3.a.tt:0 "Better relations make [SCOPE.sCountry('te_tw_donor').GetName] likelier to keep the treaty at its next yearly review. Whether it stays still depends on why it signed."
+ te_treaty_ai.3.b:0 "It is their money. Let them decide."
+ te_treaty_ai.3.b.tt:0 "[SCOPE.sCountry('te_tw_donor').GetName] decides at its next yearly review whether to keep the treaty. If it leaves, the whole treaty ends, including anything we give under it."
+ te_treaty_ai.3.d:0 "[SCOPE.sCountry('te_tw_donor').GetName] pays for its side of our treaty, and its envoys have begun asking our officials what the payments buy. The period it bound itself to is over, so it may leave the treaty whenever it chooses, and what it gives us under the treaty would end with it. Its government decides at its next yearly review. We can make our case, at some cost, or wait for its answer."
+ te_treaty_ai.3.f:0 "A dispatch from our mission in [SCOPE.sCountry('te_tw_donor').GetName] to the government. Their officials received us courteously this week and asked the same three questions at every meeting: what the treaty has achieved since it was signed, whether we still need it, and what we would offer to keep it. They have prepared figures on what it costs them each year and did not show them to us. One official said the matter will go before their government at its next review of foreign commitments. We have promised them an answer before then, and we await instructions."
+ te_treaty_ai.3.t:0 "A Donor's Second Thoughts"
+
+#
 # TE_UNION
 #
  te_union.1.a:0 "Our future is in the union."
