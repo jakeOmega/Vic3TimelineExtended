@@ -45,8 +45,13 @@ te_pa_pz_point_price = {
 # its country's private investors own (the country's and its investors' less the government's).
 # country_ownership_fraction counts every government's levels, not only ours (a 1978 game of the owner's, 2026-12-15:
 # it read 2 where our government held none, and the transfer's read found no block of ours). So it is held to the
-# levels our government must own: our country's and its investors' (levels_owned_by_country) less every private
-# level, which can't be ours. A low count only offers fewer levels; te_pa_pz_move reads the true count.
+# levels our government must own: our country's and its investors' (levels_owned_by_country) less every level no
+# government owns, private or self-owned, which can't be ours. levels_owned_by_country counts our self-owned levels
+# too, so a floor that took off only the private ones could offer a building whose only levels of ours were
+# self-owned (the owner's game, 2026-12-19: four buildings listed where the read found no block of ours, the likely
+# cause; the log didn't name them). Our country's levels other than the government's are all among those, so
+# what is left is a count our government must hold: a site is listed only where a block of ours stands, and the read
+# never makes one. A low count only offers fewer levels; te_pa_pz_move reads the true count.
 te_pa_pz_g_value = {
 	value = country_ownership_fraction
 	multiply = level
@@ -58,10 +63,20 @@ te_pa_pz_g_ours_floor = {
 	value = "levels_owned_by_country(scope:te_pa_home)"
 	subtract = {
 		value = private_ownership_fraction
+		add = self_ownership_fraction
+		# every level no government owns, whichever of the two shares holds a company's
+		min = {
+			value = 1
+			subtract = country_ownership_fraction
+		}
 		multiply = level
+		round = yes
 	}
-	round = yes
 	min = 0
+}
+# Our country's levels and its investors' (TE_PA_PZ_NO_BLOCK's log line).
+te_pa_pz_own_value = {
+	value = "levels_owned_by_country(scope:te_pa_home)"
 }
 te_pa_pz_queued_value = {
 	value = level_after_queued_constructions

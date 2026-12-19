@@ -332,7 +332,45 @@ class GovernmentCountTest(unittest.TestCase):
         floor = block(text(VALUES), "te_pa_pz_g_ours_floor")
         self.assertIn('value = "levels_owned_by_country(scope:te_pa_home)"', floor)
         self.assertIn("value = private_ownership_fraction", floor)
+        self.assertIn("add = self_ownership_fraction", floor)
+        self.assertIn("subtract = country_ownership_fraction", floor)
         self.assertIn("te_pa_pz_g_ours_floor", values)
+
+    def test_the_listed_count_never_passes_ours(self):
+        """The owner's game (2026-12-19): four buildings listed where the read found no block of ours, and each kept the
+        level the read made. The listed count must never pass our government's levels, whoever holds the rest:
+        levels_owned_by_country counts our government, our investors and our self-owned levels; the three fractions
+        split every level between governments (any country's), private owners and the building itself."""
+        def listed(ours=0, other_gov=0, priv_home=0, priv_abroad=0, self_home=0, self_old_floor=False):
+            level = ours + other_gov + priv_home + priv_abroad + self_home
+            c = (ours + other_gov) / level
+            p = (priv_home + priv_abroad) / level
+            s = self_home / level
+            own = ours + priv_home + self_home
+            taken = round(p * level) if self_old_floor else round(max(p + s, 1 - c) * level)
+            return min(round(c * level), max(own - taken, 0))
+
+        cases = [dict(ours=o, other_gov=g, priv_home=ph, priv_abroad=pa_, self_home=sh)
+                 for o in (0, 1, 4) for g in (0, 2, 7) for ph in (0, 3) for pa_ in (0, 2) for sh in (0, 1, 5)
+                 if o + g + ph + pa_ + sh]
+        for case in cases:
+            self.assertLessEqual(listed(**case), case["ours"], case)
+            # exact where every level is our country's (foreign owners make it read low, never high)
+            if case["other_gov"] == 0 and case["priv_abroad"] == 0:
+                self.assertEqual(listed(**case), case["ours"], case)
+        # the old floor, private levels only, listed a building with no block of ours
+        self.assertGreater(listed(other_gov=2, self_home=3, self_old_floor=True), 0)
+
+    def test_a_slip_through_is_logged_by_name(self):
+        src = block(text(EFFECTS), "te_pa_pz_move")
+        log = src[src.index('"TE_PA_PZ_NO_BLOCK'):]
+        log = log[:log.index('"', 1) + 1]
+        for needle in ("building=[THIS.Var('te_pa_pz_lg_bt').GetBuildingType.GetNameNoFormatting]",
+                       "state=[THIS.Var('te_pa_pz_lg_st').GetState.GetNameNoFormatting]"):
+            self.assertIn(needle, log)
+        # set before the read, removed after
+        self.assertLess(src.index("name = te_pa_pz_lg_bt value = bt:$B$"), src.index("te_pa_gen_pz_gov_write = yes"))
+        self.assertIn("remove_variable = te_pa_pz_lg_bt", src)
 
 
 class PricingAndFavorTest(unittest.TestCase):
