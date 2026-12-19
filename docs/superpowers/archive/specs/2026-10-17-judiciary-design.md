@@ -642,3 +642,28 @@ For review; each is a number or a choice the owner may want to move:
 6. Landmark cases once per country, and their triggers and chances (§ 14.3).
 7. A House of Justice and Courts for a New Code start the enactment of Statutory Courts (`start_enactment`) rather
    than adding a modifier to it; whether that effect starts an enactment from an event option is a play-test item.
+
+The owner's ruling (2026-12-18): calls 1, 2 and 4 to 7 stand, to be rebalanced later if play shows a need. Call 3
+changes: the tax code's Force Through opens a challenge, at a high strike-down threshold (built separately).
+
+## 15. Later work (2026-12-18 proposals)
+
+### 15.1 An earned score
+
+§ 3.1's flat +4 a year is now a growth line, `country_judicial_independence_growth_add`, a script-only modifier type
+whose sum `te_jud_growth` the yearly step reads (`te_jud_yearly_step`). Every court law gives +4, so a country with no
+other source moves as before. The sources, each on its own law's tooltip or in the country's modifier list:
+
+| Source | Growth |
+|---|---|
+| Every court law | +4 |
+| Protected Speech / Right of Assembly | +2 / +1 |
+| Censorship / Outlawed Dissent | −1 / −2 |
+| Each voting law (Landed, Wealth, Census, Universal, Labour Suffrage, Liquid Democracy) | +1 |
+| Guaranteed Liberties | +1 |
+| Secret Police and its variants, Extraordinary Commission | −2 |
+| A literate public (`te_jud_literate_public`) | twice the literacy rate, up to +2 |
+| At war (`te_jud_wartime`) | −2 |
+
+Below the ceiling the score grows by the line, never past the ceiling; above it, it falls 10 or by the line if lower.
+A negative line erodes the score under its ceiling too, never below 0. The sizes are this PR's calls.
