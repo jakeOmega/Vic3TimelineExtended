@@ -189,6 +189,10 @@ SECTIONS = {
         # supports a subject's empire (decol_support_refresh; its money is a
         # budget carrier)
         "decol_support_reputation_modifier",
+        # Negotiated treaty aid (#544): the scaled part of Modernization Aid and
+        # Development Assistance, given and received, refreshed monthly
+        # (te_treaty_amounts.1)
+        "te_ta_*",
     ),
 }
 
@@ -515,6 +519,8 @@ SOURCE_GROUPS = {
     "commons": ("te_antarctic_*", "un_antarctic_policy_modifier", "te_seabed_*"),
     # Intelligence sharing
     "foreign": ("intelligence_sharing_defense_shield_modifier",),
+    # Negotiated treaty aid (#544), given and received
+    "treaty_aid": ("te_ta_*",),
 }
 MAX_GROUP = 32
 
@@ -599,7 +605,8 @@ TYPE_ROWS = {
     },
     "science_and_space": {
         "research": (
-            "country_tech_research_speed_mult", "country_weekly_innovation_max_add", "country_weekly_innovation_mult",
+            "country_tech_research_speed_mult", "country_weekly_innovation_add", "country_weekly_innovation_max_add",
+            "country_weekly_innovation_mult",
         ),
         "space_and_seabed": (
             "country_space_race_progress_mult", "country_space_race_risk_mult", "building_space_mine_throughput_add",
@@ -611,7 +618,7 @@ TYPE_ROWS = {
     "international": {
         "standing": (
             "country_prestige_add", "country_prestige_mult",
-            "country_cultural_pull_mult", "country_influence_mult", "country_influence_cost_add",
+            "country_cultural_pull_mult", "country_influence_add", "country_influence_mult", "country_influence_cost_add",
             "country_diplomatic_reputation_add", "country_infamy_decay_mult",
             "country_leverage_generation_mult", "country_un_authority_target_add", "country_liberty_desire_add",
         ),

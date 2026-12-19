@@ -875,11 +875,32 @@ te_nation_src_foreign_count = {
 	}
 }
 
+# Used by: the monthly pulse, for te_nation_src_treaty_aid
+te_nation_src_treaty_aid_count = {
+	value = 0
+	if = {
+		limit = { has_modifier = te_ta_dev_aid_influence }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_ta_dev_aid_received }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_ta_innovation_given }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_ta_tech_spread_received }
+		add = 1
+	}
+}
+
 # Used by: the Nation tab's governance list (gui/te_nation_tab.gui)
 te_nation_list_governance_count = {
 	value = 0
 	if = {
-		limit = { has_variable = te_nation_src_set_ab5bb4b4 }
+		limit = { has_variable = te_nation_src_set_efef7e8e }
 		if = {
 			limit = { var:te_nation_src_governance > 0 }
 			add = te_nation_src_governance_count
@@ -895,7 +916,7 @@ te_nation_list_governance_count = {
 te_nation_list_society_count = {
 	value = 0
 	if = {
-		limit = { has_variable = te_nation_src_set_ab5bb4b4 }
+		limit = { has_variable = te_nation_src_set_efef7e8e }
 		if = {
 			limit = { var:te_nation_src_living_standards > 0 }
 			add = te_nation_src_living_standards_count
@@ -946,7 +967,7 @@ te_nation_list_society_count = {
 te_nation_list_economy_count = {
 	value = 0
 	if = {
-		limit = { has_variable = te_nation_src_set_ab5bb4b4 }
+		limit = { has_variable = te_nation_src_set_efef7e8e }
 		if = {
 			limit = { var:te_nation_src_construction > 0 }
 			add = te_nation_src_construction_count
@@ -990,7 +1011,7 @@ te_nation_list_economy_count = {
 te_nation_list_science_and_space_count = {
 	value = 0
 	if = {
-		limit = { has_variable = te_nation_src_set_ab5bb4b4 }
+		limit = { has_variable = te_nation_src_set_efef7e8e }
 		if = {
 			limit = { var:te_nation_src_transhumanism > 0 }
 			if = {
@@ -1013,7 +1034,7 @@ te_nation_list_science_and_space_count = {
 te_nation_list_international_count = {
 	value = 0
 	if = {
-		limit = { has_variable = te_nation_src_set_ab5bb4b4 }
+		limit = { has_variable = te_nation_src_set_efef7e8e }
 		if = {
 			limit = { var:te_nation_src_nuclear_order > 0 }
 			add = te_nation_src_nuclear_order_count
@@ -1029,6 +1050,10 @@ te_nation_list_international_count = {
 		if = {
 			limit = { var:te_nation_src_foreign > 0 }
 			add = te_nation_src_foreign_count
+		}
+		if = {
+			limit = { var:te_nation_src_treaty_aid > 0 }
+			add = te_nation_src_treaty_aid_count
 		}
 	}
 }
@@ -2690,6 +2715,10 @@ te_nation_types_society_count = {
 		limit = { has_modifier = te_mon_real_wage_dividend }
 		add = 1
 	}
+	if = {
+		limit = { has_modifier = te_ta_dev_aid_received }
+		add = 1
+	}
 }
 
 # Used by: the living_standards subheading
@@ -2731,6 +2760,10 @@ te_nation_group_living_standards_count = {
 		limit = { has_modifier = te_mon_real_wage_dividend }
 		add = 1
 	}
+	if = {
+		limit = { has_modifier = te_ta_dev_aid_received }
+		add = 1
+	}
 }
 
 # Used by: the state_lower_strata_standard_of_living_add row
@@ -2738,6 +2771,10 @@ te_nation_type_state_lower_strata_standard_of_living_add_count = {
 	value = 0
 	if = {
 		limit = { has_modifier = te_automation_dividend }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_ta_dev_aid_received }
 		add = 1
 	}
 }
@@ -3956,6 +3993,10 @@ te_nation_types_science_and_space_count = {
 		limit = { has_modifier = te_orbital_debris }
 		add = 1
 	}
+	if = {
+		limit = { has_modifier = te_ta_innovation_given }
+		add = 1
+	}
 }
 
 # Used by: the research subheading
@@ -4061,6 +4102,10 @@ te_nation_group_research_count = {
 		limit = { has_modifier = te_demog_um_research }
 		add = 1
 	}
+	if = {
+		limit = { has_modifier = te_ta_innovation_given }
+		add = 1
+	}
 }
 
 # Used by: the country_tech_research_speed_mult row
@@ -4144,6 +4189,15 @@ te_nation_type_country_tech_research_speed_mult_count = {
 	}
 	if = {
 		limit = { has_modifier = te_demog_um_research }
+		add = 1
+	}
+}
+
+# Used by: the country_weekly_innovation_add row
+te_nation_type_country_weekly_innovation_add_count = {
+	value = 0
+	if = {
+		limit = { has_modifier = te_ta_innovation_given }
 		add = 1
 	}
 }
@@ -4550,6 +4604,10 @@ te_nation_types_international_count = {
 		add = 1
 	}
 	if = {
+		limit = { has_modifier = te_ta_dev_aid_influence }
+		add = 1
+	}
+	if = {
 		limit = { has_modifier = un_antarctic_policy_modifier }
 		add = 1
 	}
@@ -4720,6 +4778,10 @@ te_nation_group_standing_count = {
 	}
 	if = {
 		limit = { has_modifier = te_seabed_policy_unilateral_cost }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_ta_dev_aid_influence }
 		add = 1
 	}
 	if = {
@@ -4943,6 +5005,15 @@ te_nation_type_country_cultural_pull_mult_count = {
 	}
 	if = {
 		limit = { has_modifier = sr_suborbital }
+		add = 1
+	}
+}
+
+# Used by: the country_influence_add row
+te_nation_type_country_influence_add_count = {
+	value = 0
+	if = {
+		limit = { has_modifier = te_ta_dev_aid_influence }
 		add = 1
 	}
 }
