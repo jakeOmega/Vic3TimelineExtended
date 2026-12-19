@@ -4410,17 +4410,17 @@ types banking_dashboard_widget_types
 				}
 			}
 
+			### The delegated regulator (banking_regulator_effects.txt): a posture that
+			### runs the four leaning tools below, and its yearly budget of paid
+			### switch-ons. Ops of banking_reg_sgui: 0 Off, 1 Crisis Only, 2 Lean
+			### Early, 3 / 4 the budget's stepper. The chosen posture is drawn pressed.
+			### The player's own country only; 460 wide, as the rows below. Beside the rows'
+			### container, not in it: that one holds rows alone (test_banking_layout's FlowedSlotTest).
 			flowcontainer = {
 				direction = vertical
 				ignoreinvisible = yes
-				spacing = 2
 				visible = "[Not(GetVariableSystem.Exists('banking_dash_prudential_closed'))]"
 
-				### The delegated regulator (banking_regulator_effects.txt): a posture that
-				### runs the four leaning tools below, and its yearly budget of paid
-				### switch-ons. Ops of banking_reg_sgui: 0 Off, 1 Crisis Only, 2 Lean
-				### Early, 3 / 4 the budget's stepper. The chosen posture is drawn pressed.
-				### The player's own country only; 460 wide, as the rows below.
 				flowcontainer = {
 					direction = vertical
 					ignoreinvisible = yes
@@ -4429,7 +4429,7 @@ types banking_dashboard_widget_types
 					using = te_own_country_only
 					datacontext = "[GetScriptedGui('banking_reg_sgui')]"
 
-					### Posture: 176 + 4 + 3 x 90 + 2 x 4 = 458
+					### Posture: 176 + 4 + 60 + 104 + 104 + 2 x 4 = 456
 					flowcontainer = {
 						direction = horizontal
 						ignoreinvisible = yes
@@ -4442,7 +4442,7 @@ types banking_dashboard_widget_types
 							}
 						}
 						banking_dash_mon_button = {
-							size = { 90 26 }
+							size = { 60 26 }
 							down = "[GetScriptedGui('banking_reg_is_off').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"
 							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)0' ) ).End )]"
 							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)0' ) ).End )]"
@@ -4450,7 +4450,7 @@ types banking_dashboard_widget_types
 							text = "banking_reg_btn_off"
 						}
 						banking_dash_mon_button = {
-							size = { 90 26 }
+							size = { 104 26 }
 							down = "[GetScriptedGui('banking_reg_is_crisis').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"
 							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
 							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
@@ -4458,7 +4458,7 @@ types banking_dashboard_widget_types
 							text = "banking_reg_btn_crisis"
 						}
 						banking_dash_mon_button = {
-							size = { 90 26 }
+							size = { 104 26 }
 							down = "[GetScriptedGui('banking_reg_is_lean').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"
 							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).End )]"
 							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).End )]"
@@ -4513,6 +4513,13 @@ types banking_dashboard_widget_types
 						text = "[SelectLocalization( GetScriptedGui('banking_reg_is_blocked').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), 'banking_reg_status_blocked', 'banking_reg_status' )]"
 					}
 				}
+			}
+
+			flowcontainer = {
+				direction = vertical
+				ignoreinvisible = yes
+				spacing = 2
+				visible = "[Not(GetVariableSystem.Exists('banking_dash_prudential_closed'))]"
 
 				### Softest first. Moral suasion is a lean on the banks against a
 				### boom, the same job the buffer and margin requirements do with

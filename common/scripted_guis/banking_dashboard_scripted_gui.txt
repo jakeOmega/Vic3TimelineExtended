@@ -902,7 +902,7 @@ banking_reg_sgui = {
 	saved_scopes = { op }
 
 	is_shown = {
-		has_journal_entry = je_banking_cycle
+		te_banking_cycle_running = yes
 		is_player = yes
 	}
 
