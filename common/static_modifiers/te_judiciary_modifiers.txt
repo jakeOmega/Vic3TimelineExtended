@@ -32,6 +32,19 @@ te_jud_algorithmic_capture = {
 	country_legislative_override_capacity_add = 1
 }
 
+# The score's growth (item 5 of the 2026-12-18 proposals), one unit each;
+# te_jud_refresh applies them. A literate public, with multiplier twice the
+# literacy rate (+2 at full literacy); a country at war, -2.
+te_jud_literate_public = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_judicial_independence_growth_add = 1
+}
+
+te_jud_wartime = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_judicial_independence_growth_add = -2
+}
+
 # The overhaul shock at a gap of 100 (spec § 3.5); te_judiciary_events.1
 # applies it for 5 years, decaying, with multiplier gap / 100.
 te_jud_court_overhaul = {
