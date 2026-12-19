@@ -1,0 +1,136 @@
+﻿# ============================================================================
+# AI WITHDRAWAL FROM COSTLY RECURRING ARTICLES: THE WEIGHTS (Treaties 2)
+# ============================================================================
+# Read in treaty scope with root the deciding AI country, by
+# te_tw_treaty_withdrawable (common/scripted_triggers/
+# te_treaty_ai_withdrawal_triggers.txt) and te_treaty_ai.1, which leaves the
+# highest-scoring treaty at or above te_tw_withdraw_threshold, one a year.
+# All first guesses (2026-12-18). Worked cases, with the threshold at 50:
+#   - the need met, outside the donor's bloc, neutral relations: 50, leaves;
+#   - the need met inside its bloc: 35, stays (a bloc leader's aid buys
+#     leverage) until relations cool or influence runs short;
+#   - the need still there and influence below zero: 50, leaves, unless the
+#     recipient is in its bloc or a friend;
+#   - a hostile attitude or a rivalry toward the recipient: 100, leaves;
+#   - a treaty that also gives the donor something: -25 for each such article.
+# Design: docs/systems/mod_systems/treaties.md § "AI Withdrawal From Costly Lines".
+
+te_tw_withdraw_threshold = 50
+
+# Each costly line root pays whose reason is gone (te_tw_line_need_met).
+te_tw_need_met_weight = 50
+# Each article root receives in the same treaty, lost with it.
+te_tw_received_keep_weight = -25
+# Root's available influence is below zero.
+te_tw_influence_short_weight = 50
+# A money line: root, or the recipient, is deep in debt (scaled debt 0.5 or
+# more, the articles' own te_ai_backstop_own_debt and _recipient_debt), or the
+# recipient's GDP has reached half root's (backing an equal, te_ai_backstop_cost).
+te_tw_money_line_risk_weight = 25
+
+# Treaty scope, root the deciding country.
+te_tw_withdraw_score = {
+	value = 0
+	every_scope_article = {
+		limit = { te_tw_root_pays_line = yes }
+		target_country = { save_temporary_scope_as = te_tw_partner }
+		if = {
+			limit = { te_tw_line_need_met = yes }
+			add = te_tw_need_met_weight
+		}
+		if = {
+			limit = {
+				te_tw_is_money_line = yes
+				OR = {
+					root = { scaled_debt >= 0.5 }
+					target_country = { scaled_debt >= 0.5 }
+					target_country = { gdp >= te_tw_root_half_gdp }
+				}
+			}
+			add = te_tw_money_line_risk_weight
+		}
+	}
+	every_scope_article = {
+		limit = { te_tw_root_receives = yes }
+		add = te_tw_received_keep_weight
+	}
+	if = {
+		limit = { root = { influence < 0 } }
+		add = te_tw_influence_short_weight
+	}
+	if = {
+		limit = { exists = scope:te_tw_partner }
+		add = te_tw_partner_score
+	}
+}
+
+# Half the deciding country's GDP: a recipient at or past it is an equal to
+# back.
+te_tw_root_half_gdp = {
+	value = root.gdp
+	multiply = 0.5
+}
+
+# Treaty scope, root the deciding country, scope:te_tw_partner the recipient:
+# how root stands with it. Read once per treaty.
+te_tw_partner_score = {
+	value = 0
+	# A rival or an enemy: the line ends whatever it was for (the articles'
+	# own acceptance gives these -1000 or -50).
+	if = {
+		limit = {
+			root = {
+				OR = {
+					has_diplomatic_pact = { who = scope:te_tw_partner type = rivalry }
+					has_attitude = { who = scope:te_tw_partner attitude = antagonistic }
+					has_attitude = { who = scope:te_tw_partner attitude = domineering }
+					has_attitude = { who = scope:te_tw_partner attitude = belligerent }
+				}
+			}
+		}
+		add = 100
+	}
+	# Relations, read from the recipient's side as the articles' possible do.
+	if = {
+		limit = { scope:te_tw_partner.relations:root <= relations_threshold:poor }
+		add = 40
+	}
+	else_if = {
+		limit = { scope:te_tw_partner.relations:root < relations_threshold:neutral }
+		add = 20
+	}
+	else_if = {
+		limit = { scope:te_tw_partner.relations:root >= relations_threshold:friendly }
+		add = -30
+	}
+	else_if = {
+		limit = { scope:te_tw_partner.relations:root >= relations_threshold:amicable }
+		add = -20
+	}
+	# A bloc leader's aid to its own members buys it leverage.
+	if = {
+		limit = { root = { is_in_same_power_bloc = scope:te_tw_partner } }
+		add = -15
+	}
+	# Root's own subject.
+	if = {
+		limit = { scope:te_tw_partner = { is_subject_of = root } }
+		add = -20
+	}
+}
+
+# Country scope: the costly lines this country pays to the recipient its last
+# withdrawal named (var:te_tw_sc_partner). The self-check in te_treaty_ai.2
+# reads it before and a day after the withdrawal.
+te_tw_paid_lines_to_sc_partner = {
+	value = 0
+	every_scope_treaty = {
+		every_scope_article = {
+			limit = {
+				te_tw_root_pays_line = yes
+				target_country ?= root.var:te_tw_sc_partner
+			}
+			add = 1
+		}
+	}
+}

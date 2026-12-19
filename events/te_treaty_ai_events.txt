@@ -1,0 +1,91 @@
+﻿namespace = te_treaty_ai
+
+# ============================================================================
+# TREATY AI: WITHDRAWAL FROM COSTLY RECURRING ARTICLES (Treaties 2)
+# ============================================================================
+# The engine's AI never leaves an aid, swap or lender line it pays for
+# (docs/testing/system-proposals-evidence-2026-12-18.md § A7). Once a year an
+# AI country leaves at most one treaty whose paid lines no longer earn their
+# keep. The rule: common/scripted_triggers/te_treaty_ai_withdrawal_triggers.txt;
+# the weights: common/script_values/te_treaty_ai_withdrawal_values.txt;
+# docs/systems/mod_systems/treaties.md § "AI Withdrawal From Costly Lines".
+# ============================================================================
+
+# Yearly, from on_yearly_pulse_country (te_treaty_ai_on_actions.txt): an AI
+# country leaves the treaty that scores highest at or above the threshold.
+# Leaving after the binding period runs the articles' on_withdrawal hooks
+# (the swap line and the lender line call any balance outstanding there),
+# with none of vanilla's penalties for breaking a binding treaty.
+te_treaty_ai.1 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		is_ai = yes
+		any_scope_treaty = { te_tw_treaty_withdrawable = yes }
+	}
+
+	immediate = {
+		ordered_scope_treaty = {
+			limit = { te_tw_treaty_withdrawable = yes }
+			order_by = te_tw_withdraw_score
+			max = 1
+			save_scope_as = te_tw_treaty
+		}
+		if = {
+			limit = { exists = scope:te_tw_treaty }
+			scope:te_tw_treaty = {
+				random_scope_article = {
+					limit = { te_tw_root_pays_line = yes }
+					target_country = { save_scope_as = te_tw_partner }
+				}
+			}
+			# The self-check's record, read a day on by te_treaty_ai.2.
+			if = {
+				limit = {
+					exists = scope:te_tw_partner
+					NOT = { has_global_variable = te_selfcheck_treaty_ai_withdraw_done }
+				}
+				set_variable = { name = te_tw_sc_partner value = scope:te_tw_partner }
+				set_variable = { name = te_tw_sc_lines value = te_tw_paid_lines_to_sc_partner }
+				trigger_event = { id = te_treaty_ai.2 days = 1 }
+			}
+			debug_log = "TE_TREATY_AI withdraw: [THIS.GetCountry.GetTagName] leaves a treaty with [SCOPE.sCountry('te_tw_partner').GetTagName] whose paid lines no longer earn their keep, date=[TimeKeeper.GetCurrentDate.GetString]"
+			scope:te_tw_treaty = {
+				withdraw = { country = root }
+			}
+		}
+	}
+}
+
+# Self-check treaty_ai_withdraw (docs/testing/treaty-ai-withdrawal-playtest.md):
+# a day after te_treaty_ai.1 withdrew, the country pays fewer costly lines to
+# the recipient than before. OK once a game; BROKEN each time it fails. The
+# record is cleared either way.
+te_treaty_ai.2 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = {
+				has_variable = te_tw_sc_partner
+				has_variable = te_tw_sc_lines
+				exists = var:te_tw_sc_partner
+			}
+			if = {
+				limit = { te_tw_paid_lines_to_sc_partner < var:te_tw_sc_lines }
+				if = {
+					limit = { NOT = { has_global_variable = te_selfcheck_treaty_ai_withdraw_done } }
+					set_global_variable = { name = te_selfcheck_treaty_ai_withdraw_done value = yes }
+					debug_log = "TE_SELF_CHECK OK treaty_ai_withdraw donor=[THIS.GetCountry.GetTagName] recipient=[THIS.Var('te_tw_sc_partner').GetCountry.GetTagName] lines_before=[THIS.Var('te_tw_sc_lines').GetValue|0] lines_after=[THIS.ScriptValue('te_tw_paid_lines_to_sc_partner')|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+				}
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN treaty_ai_withdraw donor=[THIS.GetCountry.GetTagName] recipient=[THIS.Var('te_tw_sc_partner').GetCountry.GetTagName] lines_before=[THIS.Var('te_tw_sc_lines').GetValue|0] lines_after=[THIS.ScriptValue('te_tw_paid_lines_to_sc_partner')|0] (a day after withdraw, the donor still pays as many lines) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+		}
+		remove_variable = te_tw_sc_partner
+		remove_variable = te_tw_sc_lines
+	}
+}

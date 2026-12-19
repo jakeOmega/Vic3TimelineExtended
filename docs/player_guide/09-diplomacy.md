@@ -136,6 +136,16 @@ Request Influence and Reduce Subject Liberty need a principle in your bloc. In
 the aid articles the donor must outrank the recipient, pays a running cost and
 gains leverage over it, and relations improve.
 
+An AI donor doesn't pay for aid forever. Once a treaty's binding period is
+over, it may withdraw from a treaty whose aid has done its job (the
+recipient's need in the table below has gone), whose recipient it has fallen
+out with, or that it can no longer afford in influence. It does the same with a
+Swap Line or Lender of Last Resort once the recipient has left its bloc and its
+market. Aid to a member of its own bloc, to a friend or to its subject lasts
+longer, and so does a treaty that also gives the donor something in return. An
+AI never leaves a treaty that holds an alliance or a defensive pact this way,
+and it leaves at most one treaty a year.
+
 | Article | Offered by | What it does |
 |---|---|---|
 | Request Influence | A country outside any bloc, to a bloc leader | The leader gains leverage over you very fast, so it can soon invite you into its bloc. It is the way for a player to join a bloc: an AI leader accepts readily, but an AI country essentially never agrees to be the one asking. |
