@@ -229,3 +229,14 @@ own entry runs. Setup: an overlord with a Colony or Protectorate subject that ho
 |---|---|---|
 | **The rule off.** Switch the Decolonization rule off mid-pact (inside the first 12 months, and once after). | The subject's term goes to 0 at once. The overlord's modifiers and its own term go within a month. After the first year the pact itself ends; inside it the pact may stay listed until the forced months run out, giving and costing nothing. | Costs stay: `decol_support_refresh_due` does not see them, or the on_action call moved under a rule gate. |
 | **An AI overlord.** Watch Britain or France in an observer run, 1950 to 1970. | An AI overlord offers support to a subject whose bar is under 50 when it can afford it, and ends it once the subject's bar is back at 80, or its own falls under 25. Supported subjects press their release buttons less often. A supported AI subject whose liberty desire reaches 75 breaks the pact (console `add_liberty_desire`). | Never offered: read `will_propose`'s gates against the overlord (income, infamy decay, its own bar). Offered and broken every year: the recovered line is too close to the offer's. |
+
+## Settler exodus (2026-12-18, proposal Decolonization 3)
+
+`decolonization.md` § Settler Exodus. A release or a lost war moves a share of the empire's people from the new country to the empire's capital, and the census books each move at both ends.
+
+### Checks
+
+| Check | Expect | If it fails |
+|---|---|---|
+| **The census pairs the move.** Under Demographics Full, release a territory with 100,000 or more of our people (Algeria from France, Kenya from Britain), then `event te_debug_demog.120` before the capital's next census step. | The capital lists `te_dg_rs_in` about the people the notice names; the new country's state lists `te_dg_rs_out` the same. After the step, the capital's net migration in the Census panel is not about minus the arrivals. | The counters are missing: `te_demog_has_census` failed on a state that changed hands (the source) or the capital. The arrivals are counted twice: the residual also read them, and the step's `te_demog_rs_take` did not run on them. |
+

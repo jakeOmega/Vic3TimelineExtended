@@ -414,6 +414,14 @@ Colonial Crisis, −1 stability a month. An empire carries one such year at a
 time: new countries formed before it runs out add nothing to it. A new country
 formed from one of your own subjects gives you no such year.
 
+Your own people living in a territory don't all stay when it goes. A quarter of
+them come home to your capital, half after a war of independence you lose, and
+half of those who arrive come as radicals. A month later the new country
+decides what becomes of the rest, if 10,000 or more stayed: it can guarantee
+their place (relations with you rise by 20), push about half of them out
+(relations fall by 25) or let each family choose, which sends about one in five
+more home. Those it pushes out arrive as radicals too.
+
 ### Freeing colonial subjects
 
 Every colonial subject in Colonial Holdings has a Release and a Dominion button.
