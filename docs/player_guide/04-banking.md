@@ -35,8 +35,10 @@ the game, a notice tells you the cycle has begun. It starts at Stable with no mo
 and keeps running for the rest of the game, even if the city later shrinks. If
 a revolution succeeds, the new government
 carries on the cycle and the central bank where the old one left them (see
-[After a revolution](06-politics.md#after-a-revolution)), but policies you had
-switched on are lost and must be enabled again.
+[After a revolution](06-politics.md#after-a-revolution)), with the policies you
+had switched on, at no new cost. A Bank Holiday ends, and a tool the new
+government's economic system or money can't use is dropped. Any your budget no
+longer covers are lifted, as after a law change.
 
 The same panels appear as a Banking tab in the Budget panel, and a change made
 in one shows in the other. The tab ends with an Open Journal Entry button,

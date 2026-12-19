@@ -1431,3 +1431,15 @@ banking_ai_core_cb_emergency_import_financing = {
 }
 
 te_mon_external_positive_carry = { banking_external_real_gap > 0 }
+
+# A revolution's winner gets Open-Market Operations back (banking_tool_restore,
+# banking_revolution_effects.txt) only where a law change would have left it:
+# a market economy, and under the full system money that may be created unbacked
+# (te_banking_law_change_cleanup, extra_on_actions.txt).
+banking_revolution_omo_allowed = {
+	banking_is_market_economy = yes
+	OR = {
+		te_mon_full_system = no
+		modifier:country_can_create_unbacked_money_bool = yes
+	}
+}

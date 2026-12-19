@@ -1,0 +1,147 @@
+﻿# A revolution's winner keeps its banking tools (Banking proposal item 3; civil-war audit F8).
+#
+# A revolution's winner inherits the loser's variables but no modifiers, and the inherited
+# je_banking_cycle arrives with an empty modifier list (scripting_best_practices.md, "What a
+# Civil War's Winner Inherits"). Every dashboard tool is a modifier on the entry, so until
+# this a win switched every tool off, though the owner's rule is that the winner continues
+# the nation. So:
+#
+#   - banking_tools_mirror_all, early in each monthly pulse of a running cycle, records each
+#     tool in force as a country variable, banking_kept_<modifier>, and drops the record of a
+#     tool that is off. A tool switched on or off since the last pulse is a month behind.
+#   - The entry's `immediate`, which runs again on the copy a winner inherits, sets
+#     banking_tools_restore_pending. On a first activation the country holds no records, so
+#     the mark restores nothing.
+#   - banking_tools_restore_all, first in the next pulse while the mark is there, adds back
+#     each recorded tool the entry lacks, at no cost and with no history marker, since the
+#     tool never ended. Only where the winner could still hold it: the economy's own family
+#     (a law change would strip the others, te_banking_economy_law_cleanup), and Open-Market
+#     Operations only where its money regime allows it (te_banking_law_change_cleanup). The
+#     rest of the pulse then does what it does to any tool: the directed-credit cap, the
+#     capital-controls cleanup, Emergency Liquidity's wind-down and the overdraft chain, which
+#     sheds what the winner's budget no longer covers.
+#
+# The Bank Holiday is left out: it is timed (90 days), the engine offers no read of the
+# time left, and the entry's `immediate` already clears its reopening mark. The crash
+# responses' modifiers are timed too, and hold no points.
+#
+# Variables, not modifiers, so nothing here is lost in the merge. The pulse runs the restore
+# or the mirror, never both: an add_modifier is not visible to a has_modifier in the same
+# block, so a mirror after the restore would drop the records it had just used. A tool the
+# winner may not hold keeps its record until the next month's mirror clears it.
+
+# First in the monthly pulse of a running cycle (je_banking.txt).
+banking_tools_revolution_monthly = {
+	if = {
+		limit = { has_variable = banking_tools_restore_pending }
+		banking_tools_restore_all = yes
+		remove_variable = banking_tools_restore_pending
+	}
+	else = {
+		banking_tools_mirror_all = yes
+	}
+}
+
+banking_tools_mirror_all = {
+	banking_tool_mirror = { MODIFIER = banking_open_market_ops                 }
+	banking_tool_mirror = { MODIFIER = banking_countercyclical_capital_buffer  }
+	banking_tool_mirror = { MODIFIER = banking_expand_deposit_guarantee        }
+	banking_tool_mirror = { MODIFIER = banking_directed_credit_infrastructure  }
+	banking_tool_mirror = { MODIFIER = banking_emergency_liquidity_program     }
+	banking_tool_mirror = { MODIFIER = banking_moral_suasion                   }
+	banking_tool_mirror = { MODIFIER = banking_raise_margin_requirements       }
+	banking_tool_mirror = { MODIFIER = banking_capital_controls_out            }
+	banking_tool_mirror = { MODIFIER = banking_export_credit_facility          }
+	banking_tool_mirror = { MODIFIER = banking_asset_relief_program            }
+	banking_tool_mirror = { MODIFIER = banking_directed_credit_heavy_industry  }
+	banking_tool_mirror = { MODIFIER = banking_directed_credit_agriculture     }
+	banking_tool_mirror = { MODIFIER = banking_directed_credit_armaments       }
+	banking_tool_mirror = { MODIFIER = banking_directed_credit_electrification }
+	banking_tool_mirror = { MODIFIER = banking_reserve_requirements            }
+	banking_tool_mirror = { MODIFIER = banking_bail_in_regime                  }
+	banking_tool_mirror = { MODIFIER = banking_restrict_inflows                }
+	banking_tool_mirror = { MODIFIER = banking_sterilize_inflows               }
+	banking_tool_mirror = { MODIFIER = banking_foreign_borrowing_limits        }
+	banking_tool_mirror = { MODIFIER = banking_fx_surrender                    }
+	banking_tool_mirror = { MODIFIER = banking_emergency_import_financing      }
+	banking_tool_mirror = { MODIFIER = planning_plan_revision                  }
+	banking_tool_mirror = { MODIFIER = planning_emergency_allocation           }
+	banking_tool_mirror = { MODIFIER = planning_target_reduction               }
+	banking_tool_mirror = { MODIFIER = planning_strategic_stockpile            }
+	banking_tool_mirror = { MODIFIER = planning_distribution_upgrade           }
+	banking_tool_mirror = { MODIFIER = planning_admin_campaign                 }
+	banking_tool_mirror = { MODIFIER = planning_coordination_protocol          }
+	banking_tool_mirror = { MODIFIER = planning_consolidation_order            }
+	banking_tool_mirror = { MODIFIER = cooperative_dividend_restraint          }
+	banking_tool_mirror = { MODIFIER = cooperative_mutual_aid                  }
+	banking_tool_mirror = { MODIFIER = cooperative_capital_plan                }
+	banking_tool_mirror = { MODIFIER = cooperative_solidarity_campaign         }
+	banking_tool_mirror = { MODIFIER = cooperative_credit_expansion            }
+	banking_tool_mirror = { MODIFIER = cooperative_consumption_ceiling         }
+	banking_tool_mirror = { MODIFIER = cooperative_council_directive           }
+	banking_tool_mirror = { MODIFIER = cooperative_worker_buyout               }
+}
+
+# Parameters: $MODIFIER$ = the tool's entry modifier
+banking_tool_mirror = {
+	if = {
+		limit = { je:je_banking_cycle ?= { has_modifier = $MODIFIER$ } }
+		set_variable = banking_kept_$MODIFIER$
+	}
+	else_if = {
+		limit = { has_variable = banking_kept_$MODIFIER$ }
+		remove_variable = banking_kept_$MODIFIER$
+	}
+}
+
+banking_tools_restore_all = {
+	banking_tool_restore = { MODIFIER = banking_open_market_ops                 GATE = banking_revolution_omo_allowed }
+	banking_tool_restore = { MODIFIER = banking_countercyclical_capital_buffer  GATE = banking_is_market_economy }
+	banking_tool_restore = { MODIFIER = banking_expand_deposit_guarantee        GATE = banking_is_market_economy }
+	banking_tool_restore = { MODIFIER = banking_directed_credit_infrastructure  GATE = banking_is_market_economy }
+	banking_tool_restore = { MODIFIER = banking_emergency_liquidity_program     GATE = banking_is_market_economy }
+	banking_tool_restore = { MODIFIER = banking_moral_suasion                   GATE = banking_is_market_economy }
+	banking_tool_restore = { MODIFIER = banking_raise_margin_requirements       GATE = banking_is_market_economy }
+	banking_tool_restore = { MODIFIER = banking_capital_controls_out            GATE = banking_is_market_economy }
+	banking_tool_restore = { MODIFIER = banking_export_credit_facility          GATE = banking_is_market_economy }
+	banking_tool_restore = { MODIFIER = banking_asset_relief_program            GATE = banking_is_market_economy }
+	banking_tool_restore = { MODIFIER = banking_directed_credit_heavy_industry  GATE = banking_is_market_economy }
+	banking_tool_restore = { MODIFIER = banking_directed_credit_agriculture     GATE = banking_is_market_economy }
+	banking_tool_restore = { MODIFIER = banking_directed_credit_armaments       GATE = banking_is_market_economy }
+	banking_tool_restore = { MODIFIER = banking_directed_credit_electrification GATE = banking_is_market_economy }
+	banking_tool_restore = { MODIFIER = banking_reserve_requirements            GATE = banking_is_market_economy }
+	banking_tool_restore = { MODIFIER = banking_bail_in_regime                  GATE = banking_is_market_economy }
+	banking_tool_restore = { MODIFIER = banking_restrict_inflows                GATE = banking_is_market_economy }
+	banking_tool_restore = { MODIFIER = banking_sterilize_inflows               GATE = banking_is_market_economy }
+	banking_tool_restore = { MODIFIER = banking_foreign_borrowing_limits        GATE = banking_is_market_economy }
+	banking_tool_restore = { MODIFIER = banking_fx_surrender                    GATE = banking_is_market_economy }
+	banking_tool_restore = { MODIFIER = banking_emergency_import_financing      GATE = banking_is_market_economy }
+	banking_tool_restore = { MODIFIER = planning_plan_revision                  GATE = banking_is_command_economy }
+	banking_tool_restore = { MODIFIER = planning_emergency_allocation           GATE = banking_is_command_economy }
+	banking_tool_restore = { MODIFIER = planning_target_reduction               GATE = banking_is_command_economy }
+	banking_tool_restore = { MODIFIER = planning_strategic_stockpile            GATE = banking_is_command_economy }
+	banking_tool_restore = { MODIFIER = planning_distribution_upgrade           GATE = banking_is_command_economy }
+	banking_tool_restore = { MODIFIER = planning_admin_campaign                 GATE = banking_is_command_economy }
+	banking_tool_restore = { MODIFIER = planning_coordination_protocol          GATE = banking_is_command_economy }
+	banking_tool_restore = { MODIFIER = planning_consolidation_order            GATE = banking_is_command_economy }
+	banking_tool_restore = { MODIFIER = cooperative_dividend_restraint          GATE = banking_is_cooperative_economy }
+	banking_tool_restore = { MODIFIER = cooperative_mutual_aid                  GATE = banking_is_cooperative_economy }
+	banking_tool_restore = { MODIFIER = cooperative_capital_plan                GATE = banking_is_cooperative_economy }
+	banking_tool_restore = { MODIFIER = cooperative_solidarity_campaign         GATE = banking_is_cooperative_economy }
+	banking_tool_restore = { MODIFIER = cooperative_credit_expansion            GATE = banking_is_cooperative_economy }
+	banking_tool_restore = { MODIFIER = cooperative_consumption_ceiling         GATE = banking_is_cooperative_economy }
+	banking_tool_restore = { MODIFIER = cooperative_council_directive           GATE = banking_is_cooperative_economy }
+	banking_tool_restore = { MODIFIER = cooperative_worker_buyout               GATE = banking_is_cooperative_economy }
+}
+
+# Parameters: $MODIFIER$ = the tool's entry modifier, $GATE$ = a trigger the winner must meet to hold it
+banking_tool_restore = {
+	if = {
+		limit = {
+			has_variable = banking_kept_$MODIFIER$
+			$GATE$ = yes
+			je:je_banking_cycle ?= { NOT = { has_modifier = $MODIFIER$ } }
+		}
+		je:je_banking_cycle = { add_modifier = { name = $MODIFIER$ } }
+	}
+}

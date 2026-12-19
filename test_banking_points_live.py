@@ -175,7 +175,10 @@ class HeldTest(unittest.TestCase):
             return found
 
         self.assertIn("banking_strip_tool", handed)
-        self.assertEqual({name for name in handed if name in effects and can_add(name, set())}, {CRASH_RESPONSE})
+        # banking_tool_restore puts a revolution's winner's tools back, only where the entry lacks the
+        # modifier (test_banking_revolution_tools.py), so it never makes a second copy.
+        self.assertEqual({name for name in handed if name in effects and can_add(name, set())},
+                         {CRASH_RESPONSE, "banking_tool_restore"})
 
     def test_the_count_comes_to_the_engines_sum(self):
         s, rng = Paused(), random.Random(20261211)
