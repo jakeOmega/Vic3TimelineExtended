@@ -3950,6 +3950,18 @@
    "state",
    "no longer eases its cartel: its firms keep no money of their own"
   ],
+  "219": [
+   "state",
+   "withdraws its petition at its government's request"
+  ],
+  "220": [
+   "state",
+   "shares its research at its government's request"
+  ],
+  "221": [
+   "state",
+   "keeps its research to its own list again: its five years are out"
+  ],
   "230": [
    "routine",
    "undercuts a rival's cartel"

@@ -2039,6 +2039,70 @@ te_pa_pv_frz_lift_sgui = {
 	}
 }
 
+# The system proposals' Private Actors 7: two of the requests the third pass left out (F3's pattern: country scope, ROOT
+# the government, scope:te_pa_act_firm the firm). Share Your Research: for five years its research goes to the
+# country's first (te_pa_rs_state_first reads te_pa_fv_shares). Drop the Petition: the petition it has before the
+# government lapses unanswered, no ruling against it (te_pa_fv_drop_do). No AI government asks either.
+te_pa_fv_share_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_fv_can_share_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		save_scope_as = te_pa_home
+		scope:te_pa_act_firm ?= {
+			custom_tooltip = te_pa_fv_share_t_base_tt
+			if = {
+				limit = { var:te_pa_goal ?= 7 }
+				custom_tooltip = te_pa_fv_share_t_goal_tt
+			}
+			if = {
+				limit = { owner = { has_law = law_type:law_strict_ip_protection } }
+				custom_tooltip = te_pa_fv_share_t_ip_tt
+			}
+			te_pa_fv_griev_tt = yes
+			te_pa_fv_cap_tt = { REQ = share }
+			te_pa_fv_pay = { REQ = share }
+			custom_tooltip = {
+				text = te_pa_fv_share_does_tt
+				set_variable = { name = te_pa_fv_share_until value = te_pa_fv_share_until_value }
+			}
+			te_pa_fv_req_line = { VERB = 220 }
+			te_pa_row_sync = yes
+		}
+	}
+}
+
+te_pa_fv_drop_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_fv_can_drop_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		save_scope_as = te_pa_home
+		scope:te_pa_act_firm ?= {
+			custom_tooltip = te_pa_fv_drop_t_base_tt
+			if = {
+				limit = { owner = { var:te_pa_move_kind ?= 4 } }
+				custom_tooltip = te_pa_fv_drop_t_relief_tt
+			}
+			te_pa_fv_griev_tt = yes
+			te_pa_fv_cap_tt = { REQ = drop }
+			te_pa_fv_pay = { REQ = drop }
+			custom_tooltip = {
+				text = te_pa_fv_drop_does_tt
+				te_pa_fv_drop_do = yes
+			}
+			te_pa_fv_req_line = { VERB = 219 }
+			te_pa_row_sync = yes
+		}
+	}
+}
+
 # Impose by agreement: the Direct-Action Injunction (the organization liabilities of 2026-12-09).
 te_pa_pv_inj_neg_sgui = {
 	scope = country

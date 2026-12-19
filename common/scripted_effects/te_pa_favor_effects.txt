@@ -1354,6 +1354,8 @@ te_pa_favor_resume = {
 		te_pa_month_shift = { VAR = te_pa_fv_touch }
 		# Issue #2160: Leave Them Be's five years.
 		te_pa_month_shift = { VAR = te_pa_fv_leave_until }
+		# The proposals' PA 7: Share Your Research's five years.
+		te_pa_month_shift = { VAR = te_pa_fv_share_until }
 		# P2 of the 2026-12-03 play-test notes: the export market's span and the technology's.
 		te_pa_month_shift = { VAR = te_pa_fv_mk_month }
 		te_pa_month_shift = { VAR = te_pa_fv_tw_month }
@@ -1406,6 +1408,8 @@ te_pa_favor_clear = {
 	te_pa_drop = { VAR = te_pa_fv_peace_until }
 	# Issue #2160: Leave Them Be's term.
 	te_pa_drop = { VAR = te_pa_fv_leave_until }
+	# The proposals' PA 7: Share Your Research's term.
+	te_pa_drop = { VAR = te_pa_fv_share_until }
 	# P2 of the 2026-12-03 play-test notes: its wants and the three routes' memory.
 	# Its records go with the firm (te_pa_favor_clear).
 	te_pa_drop = { VAR = te_pa_fv_wl_law }
@@ -2515,3 +2519,22 @@ te_pa_fv_rights_line = {
 # hosts by scope. What shows is decided live (te_pa_fw_*_on); these only name it.
 # ---------------------------------------------------------------------------
 
+# Company scope, the firm (scope:te_pa_home its country), Drop the Petition (te_pa_fv_drop_sgui): its petition goes
+# unanswered, as a lapse goes (te_pa_move_clear, which starts the gap before any next petition), with no ruling
+# against it: no Grievance, no wait of Not Now's or No's. A petition for a law or a tariff, or for relief, closes its
+# record (te_pa_pt_close) and the firm's ask; the alerts and the countdown go with the move.
+te_pa_fv_drop_do = {
+	scope:te_pa_home = {
+		if = {
+			limit = {
+				OR = {
+					var:te_pa_move_kind ?= 3
+					var:te_pa_move_kind ?= 4
+				}
+			}
+			te_pa_pt_close = yes
+		}
+		te_pa_move_clear = yes
+	}
+	te_pa_move_ask_clear = yes
+}
