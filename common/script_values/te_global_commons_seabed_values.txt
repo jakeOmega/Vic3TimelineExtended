@@ -93,10 +93,10 @@ te_seabed_policy_factor_unilateral = 1
 # owner 2026-10-27): every sharing weighs every coastal country, so the first
 # claimant wins only what its weight does against everyone's, at most
 # 1 / this times its share once all have the technology on one policy. The
-# race's dial, with Survey's factor beside it: 0 hands the first claimant
+# race's dial, with Measured Claims' factor beside it: 0 hands the first claimant
 # every pool, 1 leaves no head start. 0.75, not the first 0.25 (owner,
 # 2026-10-27: Sponsor Contractors' 4x over a waiting country was too large).
-# Survey's factor, so researching the technology moves nothing until a
+# Measured Claims' factor, so researching the technology moves nothing until a
 # policy is chosen.
 te_seabed_latent_factor = 0.75
 
@@ -147,7 +147,7 @@ te_seabed_long_haul_penalty_pct = 25
 
 # ---- The policy and the regime (contract defaults: absent = 1) ----
 
-# Country scope. 1 Scientific Survey, 2 Sponsor Contractors, 3 Unilateral
+# Country scope. 1 Measured Claims, 2 Sponsor Contractors, 3 Unilateral
 # Licensing.
 te_seabed_policy_value = {
 	value = 1
@@ -209,7 +209,7 @@ te_seabed_unilateral_cost_value = {
 	min = te_seabed_influence_unilateral
 }
 
-# Country scope: what the current policy holds (0 on Scientific Survey).
+# Country scope: what the current policy holds (0 on Measured Claims).
 te_seabed_policy_cost_value = {
 	value = 0
 	if = {

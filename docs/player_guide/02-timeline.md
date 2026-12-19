@@ -529,7 +529,7 @@ the claimant lists, with Relinquish and Claim Again, are only on your own.
 
 | Policy | Influence held | Claim weight | When to use it |
 |---|---|---|---|
-| Scientific Survey (default) | none | ×0.75 | You aren't building Deep-Sea Mines yet, or you build your claims as fast as you get them and need no protection. |
+| Measured Claims (default) | none | ×0.75 | You aren't building Deep-Sea Mines yet, or you build your claims as fast as you get them and need no protection. |
 | Sponsor Contractors | 50, plus 0.1 for each unused claim | ×1, claims protected | You want licenses, and want to keep the claims you can't build on yet: the lawful route under the Law of the Sea. |
 | Unilateral Licensing | 1.5 times Sponsor Contractors' figure, at least 150 | ×1, naval power projection counted twice | A large navy and little coast. Relations fall by 10 a year with each other unilateral claimant in a basin where you both have coast, and while the Law of the Sea regulates the seabed, a party that licenses unilaterally defects from it ([The United Nations](10-united-nations.md)). |
 
@@ -537,9 +537,9 @@ A new policy holds its influence from the day you choose it; its weight counts
 from the next sharing. Any change holds your policy for five years, whichever
 way you change. Two changes are open sooner: Unilateral Licensing, once a rival
 in one of your home basins has switched to it since your last change, and
-Scientific Survey, while your influence is in deficit. Sponsor Contractors'
+Measured Claims, while your influence is in deficit. Sponsor Contractors'
 cost has no cap, so claiming a whole basin is expensive; to cut it, build on
-the claims, relinquish a basin, or drop to Scientific Survey when you can. AI
+the claims, relinquish a basin, or drop to Measured Claims when you can. AI
 countries take up Sponsor Contractors when it would bring them licenses and
 the Deep-Sea Mine's metals sell above base price, and more readily the more unused
 claims they hold. A few great powers, mostly those with poor UN standing or a
