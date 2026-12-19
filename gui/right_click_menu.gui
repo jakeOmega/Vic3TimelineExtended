@@ -12581,14 +12581,16 @@ types article_input_types
 			direction = vertical
 			spacing = 5
 
+			# The prompt and the unit are chosen by article type in loc
+			# (TE_ARTICLE_QUANTITY_PROMPT / _UNIT, te_miscellaneous), so a new
+			# quantity article needs two keys and a link there, no GUI change.
 			textbox = {
-				visible = "[ArticleDraft.HasType('nuclear_arms_limitation')]"
 				parentanchor = hcenter
 				autoresize = yes
 				align = hcenter|nobaseline
 				using = elide_fontsize_min
 				max_width = 380
-				text = "TE_ARTICLE_QUANTITY_PROMPT_NUCLEAR_ARMS_LIMITATION"
+				text = "TE_ARTICLE_QUANTITY_PROMPT"
 			}
 
 			scrollbar = {
@@ -12654,13 +12656,12 @@ types article_input_types
 				}
 
 				textbox = {
-					visible = "[ArticleDraft.HasType('nuclear_arms_limitation')]"
 					parentanchor = vcenter
 					align = nobaseline
 					autoresize = yes
 					using = elide_fontsize_min
 					max_width = 100
-					text = "TE_ARTICLE_QUANTITY_UNIT_WARHEADS"
+					text = "TE_ARTICLE_QUANTITY_UNIT"
 				}
 			}
 		}

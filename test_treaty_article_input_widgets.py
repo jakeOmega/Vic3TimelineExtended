@@ -32,6 +32,7 @@ import glob
 import os
 import re
 import unittest
+from pathlib import Path
 
 from paradox_file_parser import ParadoxFileParser
 
@@ -274,3 +275,57 @@ class TreatyArticleInputWidgetTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+ROOT = Path(REPO)
+QUANTITY_KEYS = ("TE_ARTICLE_QUANTITY_PROMPT", "TE_ARTICLE_QUANTITY_UNIT", "TE_ARTICLE_QUANTITY_UNIT_SIGNED")
+# Vanilla's own quantity widgets cover these.
+VANILLA_QUANTITY = {"money_transfer", "bankroll", "goods_transfer"}
+
+
+def misc_loc():
+    path = ROOT / "localization" / "english" / "te_miscellaneous_l_english.yml"
+    out = {}
+    for line in path.read_text(encoding="utf-8-sig").splitlines():
+        m = re.match(r'^ ([A-Za-z0-9_.]+):\d* "(.*)"\s*$', line)
+        if m:
+            out[m.group(1)] = m.group(2)
+    return out
+
+
+class QuantityPromptTests(unittest.TestCase):
+    """The quantity field's prompt and unit are chosen by article type in loc
+    (2026-12-19, #544's GUI step): the three treaty GUI files show
+    TE_ARTICLE_QUANTITY_PROMPT / _UNIT / _UNIT_SIGNED, and each of those keys
+    is a SelectLocalization chain naming every mod article with a quantity
+    input. A new quantity article adds a link to each chain and its keys."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.loc = misc_loc()
+        cls.quantity_articles = sorted(
+            name for name, inputs in mod_article_inputs().items()
+            if "quantity" in inputs and "goods" not in inputs and name not in VANILLA_QUANTITY
+        )
+
+    def test_gui_uses_the_dispatchers(self):
+        for gui, key in (("right_click_menu.gui", "TE_ARTICLE_QUANTITY_PROMPT"),
+                         ("right_click_menu.gui", "TE_ARTICLE_QUANTITY_UNIT"),
+                         ("treaty_draft_panel.gui", "TE_ARTICLE_QUANTITY_UNIT"),
+                         ("treaty_panel.gui", "TE_ARTICLE_QUANTITY_UNIT_SIGNED")):
+            with self.subTest(gui=gui, key=key):
+                self.assertIn(f'text = "{key}"', (ROOT / "gui" / gui).read_text(encoding="utf-8-sig"))
+
+    def test_every_quantity_article_is_in_each_chain(self):
+        self.assertIn("nuclear_arms_limitation", self.quantity_articles)
+        for key in QUANTITY_KEYS:
+            chain = self.loc[key]
+            for name in self.quantity_articles:
+                with self.subTest(key=key, article=name):
+                    self.assertIn(f"HasType('{name}')", chain)
+
+    def test_chain_branches_exist(self):
+        for key in QUANTITY_KEYS:
+            for branch in re.findall(r"'(TE_[A-Z_]+)'", self.loc[key]):
+                with self.subTest(key=key, branch=branch):
+                    self.assertIn(branch, self.loc)
