@@ -3,7 +3,7 @@
 # its figures the strength module's (te_pa_<h>_ceil, _price, _upk, _st, _q0, _dy and the ceiling's terms), its wait
 # after one ended te_pa_<h>_again (a month index). Company scope (scope:te_pa_home its country) unless said.
 #
-# Where they join the rest (each with its holdings in a fixed order lch, sec, then the later three as they are
+# Where they join the rest (each with its holdings in a fixed order lch, sec, lob, then the later two as they are
 # built):
 #   te_pa_quarter (te_pa_core_effects.txt): te_pa_late_country_start before the walk of the firms, each firm's
 #     te_pa_late_firm_quarter after its press's, te_pa_late_country_end after the walk;
@@ -56,11 +56,12 @@ te_pa_late_quarter = {
 te_pa_late_firm_quarter = {
 	te_pa_late_quarter = { H = lch END = 281 }
 	te_pa_late_quarter = { H = sec END = 284 }
+	te_pa_late_quarter = { H = lob END = 287 }
 }
 
 # Company scope, the turn (te_pa_act, after the laboratory's founding): the holding its goal names, where it is open
 # to it and the firm can pay for it (the design: "founding follows the goal"): A Technical Lead's the Launch Provider,
-# Security of Its Assets Abroad's the Security Contractor.
+# Security of Its Assets Abroad's the Security Contractor, A Friendly Law's the Lobbying Office.
 # A move open to it but for money marks the turn short of Funds (te_pa_strength_rollover).
 te_pa_late_act = {
 	if = {
@@ -79,6 +80,14 @@ te_pa_late_act = {
 			te_pa_late_found = { H = sec VERB = 283 }
 		}
 	}
+	else_if = {
+		limit = { var:te_pa_goal ?= 4 }
+		te_pa_note_short = { VERB = found_lob }
+		if = {
+			limit = { te_pa_can_found_lob = yes }
+			te_pa_late_found = { H = lob VERB = 286 }
+		}
+	}
 }
 
 # Company scope, te_pa_do_diversify's turn: the first of the late kinds open to it, once every holding at home is full
@@ -92,11 +101,16 @@ te_pa_late_diversify = {
 		limit = { te_pa_dv_can_sec = yes }
 		te_pa_late_found = { H = sec VERB = 283 }
 	}
+	else_if = {
+		limit = { te_pa_dv_can_lob = yes }
+		te_pa_late_found = { H = lob VERB = 286 }
+	}
 }
 # Company scope (scope:te_pa_home), the relief's scaling of every holding (te_pa_holding_scale_all, KEEP the share kept).
 te_pa_late_scale = {
 	te_pa_holding_scale_one = { H = lch KEEP = $KEEP$ }
 	te_pa_holding_scale_one = { H = sec KEEP = $KEEP$ }
+	te_pa_holding_scale_one = { H = lob KEEP = $KEEP$ }
 }
 
 # Container scope, a row (te_pa_row_sync; scope:te_pa_sync_firm its firm). Each late holding's strength, figures,
@@ -104,6 +118,7 @@ te_pa_late_scale = {
 te_pa_late_row = {
 	te_pa_late_row_one = { H = lch }
 	te_pa_late_row_one = { H = sec }
+	te_pa_late_row_one = { H = lob }
 }
 te_pa_late_row_one = {
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_$H$ TO = te_pa_r_$H$ }
@@ -124,6 +139,9 @@ te_pa_late_clear = {
 	te_pa_drop = { VAR = te_pa_sec }
 	te_pa_drop = { VAR = te_pa_sec_again }
 	te_pa_strength_drop_figures = { H = sec }
+	te_pa_drop = { VAR = te_pa_lob }
+	te_pa_drop = { VAR = te_pa_lob_again }
+	te_pa_strength_drop_figures = { H = lob }
 }
 
 # ---------------------------------------------------------------------------

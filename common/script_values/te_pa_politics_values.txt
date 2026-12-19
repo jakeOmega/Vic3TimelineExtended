@@ -345,11 +345,14 @@ te_pa_cm_secret_units_value = {
 	value = var:te_pa_cm_hidden
 	if = { limit = { owner = { te_pa_ef_public = yes } } multiply = te_pa_cm_secret_public_mult }
 	multiply = te_pa_press_cm_factor
+	multiply = te_pa_lob_cm_factor
 	divide = { value = 0 owner = { add = te_pa_cm_unit } }
 }
 te_pa_cm_open_units_value = {
 	value = var:te_pa_cm_open
 	multiply = te_pa_press_cm_factor
+	# The late-era holdings' Lobbying Office: money on a law at stake counts up to twice over (te_pa_late_values.txt).
+	multiply = te_pa_lob_cm_factor
 	divide = { value = 0 owner = { add = te_pa_cm_unit } }
 }
 te_pa_cm_units_value = {

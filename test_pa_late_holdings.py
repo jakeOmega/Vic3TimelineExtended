@@ -17,7 +17,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-LATE = ("lch", "sec")
+LATE = ("lch", "sec", "lob")
 VALUES = "common/script_values/te_pa_late_values.txt"
 EFFECTS = "common/scripted_effects/te_pa_late_effects.txt"
 TRIGGERS = "common/scripted_triggers/te_pa_late_triggers.txt"
@@ -90,6 +90,9 @@ class PiecesTest(unittest.TestCase):
         # Security of Its Assets Abroad's first under that goal
         three = order[order.index("var:te_pa_goal ?= 3"):]
         self.assertTrue(three.split("\n")[1].strip().startswith("te_pa_strength_buy = { H = sec"))
+        # A Friendly Law's first under that goal, before the press
+        four = order[order.index("var:te_pa_goal ?= 4"):]
+        self.assertTrue(four.split("\n")[1].strip().startswith("te_pa_strength_buy = { H = lob"))
 
     def test_the_quarter_runs_them_in_order(self):
         quarter = block(read(CORE), "te_pa_quarter")
@@ -137,7 +140,7 @@ class LedgerTest(unittest.TestCase):
         verbs = {int(v) for v in re.findall(r"VERB = (\d+)", effects + block(relief, "te_pa_retrench_step"))
                  if 280 <= int(v) <= 294}
         verbs |= {int(v) for v in re.findall(r"END = (\d+)", effects)}
-        self.assertEqual(verbs, {280, 281, 282, 283, 284, 285})
+        self.assertEqual(verbs, set(range(280, 289)))
         for v in verbs:
             self.assertIn(f"trigger = {{ var:te_pa_l_verb ?= {v} }}", custom)
 
@@ -190,6 +193,32 @@ class SecurityContractorTest(unittest.TestCase):
         act = block(read(EFFECTS), "te_pa_late_act")
         self.assertIn("var:te_pa_goal ?= 3", act)
         self.assertIn("te_pa_late_found = { H = sec VERB = 283 }", act)
+
+
+class LobbyingOfficeTest(unittest.TestCase):
+    def test_its_lift_is_on_money_for_a_law_alone(self):
+        politics = read("common/script_values/te_pa_politics_values.txt")
+        for name in ("te_pa_cm_open_units_value", "te_pa_cm_secret_units_value"):
+            self.assertIn("multiply = te_pa_lob_cm_factor", block(politics, name))
+        self.assertIn("var:te_pa_cm_on_law ?= 1", block(read(VALUES), "te_pa_lob_cm_factor"))
+        effects = read("common/scripted_effects/te_pa_politics_effects.txt")
+        for name in ("te_pa_do_campaign", "te_pa_do_back_side"):
+            body = block(effects, name)
+            with self.subTest(verb=name):
+                set_at = body.index("set_variable = { name = te_pa_cm_on_law value = 1 }")
+                self.assertLess(set_at, body.index("te_pa_campaign_spend = {"))
+                self.assertGreater(body.index("remove_variable = te_pa_cm_on_law"), body.rindex("te_pa_campaign_spend = {"))
+        # set nowhere else, so the government backing and the organizations' spends are untouched
+        sets = sum(read(f"common/scripted_effects/{p.name}").count("name = te_pa_cm_on_law value = 1")
+                   for p in (ROOT / "common/scripted_effects").glob("te_pa_*.txt"))
+        self.assertEqual(sets, 2)
+        self.assertEqual(number(read(VALUES), "te_pa_lob_cm_extra"), 1)
+
+    def test_its_ceiling_reads_the_electoral_finance_law(self):
+        law = block(read(VALUES), "te_pa_ct_lob_law_value")
+        for t in ("te_pa_ef_none", "te_pa_ef_open", "te_pa_ef_limits", "te_pa_ef_public"):
+            self.assertIn(f"{t} = yes", law)
+        self.assertIn("has_technology_researched = mass_media", block(read(TRIGGERS), "te_pa_late_open_lob"))
 
 
 if __name__ == "__main__":

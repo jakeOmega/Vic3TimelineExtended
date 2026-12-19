@@ -41,6 +41,7 @@ te_pa_late_unpaid_quarter = { value = te_pa_late_decay_year divide = te_pa_quart
 # meaning.
 te_pa_retrench_lch = 0.1
 te_pa_retrench_sec = 0.2
+te_pa_retrench_lob = 0.3
 
 # ---------------------------------------------------------------------------
 # The Launch Provider (lch): Space Exploration; an aerospace, electronics or arms firm; A Technical Lead's
@@ -232,4 +233,94 @@ te_pa_sec_trouble_mult = {
 te_pa_row_sec_trouble = {
 	value = 0
 	if = { limit = { has_variable = te_pa_r_sec } value = var:te_pa_r_sec divide = 100 multiply = te_pa_sec_trouble_most }
+}
+
+# ---------------------------------------------------------------------------
+# The Lobbying Office (lob): Mass Media; any firm; A Friendly Law's
+# ---------------------------------------------------------------------------
+
+# Company scope: its strength, 0 while it holds none; and its upkeep a quarter as last written (the reserve's).
+te_pa_v_lob = { value = 0 if = { limit = { has_variable = te_pa_lob } value = var:te_pa_lob } }
+te_pa_v_lob_upk = { value = 0 if = { limit = { has_variable = te_pa_lob_upk } value = var:te_pa_lob_upk } }
+
+# At strength 100: its campaign money on a law at stake (its goal's campaign, its side of the law being enacted) buys
+# this much more (te_pa_cm_units_value), so it counts up to twice over. A press shapes opinion; the office makes money
+# count in the legislature.
+te_pa_lob_cm_extra = 1
+# The ceiling's own terms, by the Electoral Finance law: none +20, Unregulated Donations +10, Donation Limits -10,
+# Publicly Funded Elections -20 (so a Restrained firm's falls to 0 and anyone's to 20).
+te_pa_ceiling_lob_none = 20
+te_pa_ceiling_lob_open = 10
+te_pa_ceiling_lob_limits = -10
+te_pa_ceiling_lob_public = -20
+
+te_pa_lob_base_price = { value = te_pa_strength_base_price }
+te_pa_lob_base_upkeep = { value = te_pa_strength_base_upkeep }
+te_pa_lob_in_conn = 0
+te_pa_lob_unpaid_quarter = { value = te_pa_late_unpaid_quarter }
+
+# Company scope. Its ceiling: 40, +20 Favored / -20 Restrained, the Electoral Finance law's term, held to 0-100
+# (te_pa_ct_terms_lob, te_pa_strength_effects.txt § Ceiling terms).
+te_pa_ct_lob_base_value = { value = te_pa_ceiling_base }
+te_pa_ct_lob_posture_value = { value = te_pa_ceiling_posture_term }
+te_pa_ct_lob_law_value = {
+	value = 0
+	if = { limit = { owner = { te_pa_ef_none = yes } } value = te_pa_ceiling_lob_none }
+	else_if = { limit = { owner = { te_pa_ef_open = yes } } value = te_pa_ceiling_lob_open }
+	else_if = { limit = { owner = { te_pa_ef_limits = yes } } value = te_pa_ceiling_lob_limits }
+	else_if = { limit = { owner = { te_pa_ef_public = yes } } value = te_pa_ceiling_lob_public }
+}
+te_pa_ct_lob_raw = {
+	value = te_pa_ct_lob_base_value
+	add = te_pa_ct_lob_posture_value
+	add = te_pa_ct_lob_law_value
+}
+te_pa_lob_ceiling_value = {
+	value = te_pa_ct_lob_raw
+	max = 100
+	min = 0
+}
+te_pa_ct_lob_held_value = {
+	value = te_pa_lob_ceiling_value
+	subtract = te_pa_ct_lob_raw
+}
+
+# Company scope, te_pa_st_s staged: the next point's price and the quarter's upkeep at its home's prices (#2747); the
+# upkeep 0 once retrenchment has cut it.
+te_pa_lob_price_value = {
+	value = te_pa_lob_base_price
+	multiply = te_pa_point_factor
+	multiply = te_pa_price_factor_value
+}
+te_pa_lob_upkeep_value = {
+	value = te_pa_lob_base_upkeep
+	multiply = te_pa_upkeep_factor
+	multiply = te_pa_price_factor_value
+	if = { limit = { te_pa_retrench_cuts = { STAGE = te_pa_retrench_lob } } value = 0 }
+}
+
+# Company scope, inside te_pa_campaign_spend: the office's lift to what its money buys, 1 unless the spend is on a law
+# at stake (te_pa_cm_on_law, set by te_pa_do_campaign and te_pa_do_back_side around their spend), up to
+# 1 + te_pa_lob_cm_extra at strength 100. A movement actor holds no office (te_pa_is_ma: the organizations' spends
+# pass through te_pa_campaign_spend too).
+te_pa_lob_cm_factor = {
+	value = 1
+	if = {
+		limit = {
+			te_pa_is_ma = no
+			var:te_pa_cm_on_law ?= 1
+			te_pa_v_lob > 0
+		}
+		add = {
+			value = te_pa_v_lob
+			divide = 100
+			multiply = te_pa_lob_cm_extra
+		}
+	}
+}
+
+# Container scope, a row: the card's figure, from its strength (te_pa_r_lob): how much more its money on a law buys.
+te_pa_row_lob_cm = {
+	value = 0
+	if = { limit = { has_variable = te_pa_r_lob } value = var:te_pa_r_lob divide = 100 multiply = te_pa_lob_cm_extra }
 }
