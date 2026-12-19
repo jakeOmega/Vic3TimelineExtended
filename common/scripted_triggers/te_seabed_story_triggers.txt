@@ -47,7 +47,7 @@ te_seabed_story_actor_claims_here = {
 te_seabed_story_survey_victim = {
 	NOT = { this = root }
 	NOT = { has_variable = te_seabed_story_surveyed }
-	NOT = { has_diplomatic_pact = { who = root type = alliance } }
+	NOT = { has_treaty_alliance_with = { TARGET = root } }
 	NOT = { is_subject_of = root }
 	NOT = { any_subject_or_below = { this = root } }
 	any_scope_state = {
