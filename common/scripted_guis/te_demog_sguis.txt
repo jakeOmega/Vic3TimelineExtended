@@ -671,3 +671,24 @@ te_demog_state_pyr_split_sgui = {
 	is_valid = { always = no }
 	effect = { }
 }
+
+# The world comparison (te_demog_world_effects.txt): the Life Expectancy, Children per Woman and Median Age hovers show
+# the world's average once the first yearly average exists, and the great powers' once one of them has a census. The
+# globals are written together and never removed. Rooted at the country the panel shows, which neither reads.
+te_demog_world_sgui = {
+	scope = country
+	is_shown = { has_global_variable = te_dg_world_e0 }
+	ai_is_valid = { always = no }
+	is_valid = { always = no }
+	effect = { }
+}
+te_demog_world_gp_sgui = {
+	scope = country
+	is_shown = {
+		has_global_variable = te_dg_gp_e0
+		global_var:te_dg_gp_n > 0
+	}
+	ai_is_valid = { always = no }
+	is_valid = { always = no }
+	effect = { }
+}
