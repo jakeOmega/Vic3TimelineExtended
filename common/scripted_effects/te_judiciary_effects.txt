@@ -378,6 +378,42 @@ te_jud_challenge_monthly = {
 			trigger_event = { id = te_judiciary_events.2 days = 180 }
 		}
 	}
+	# The courts' own docket: a law that cut rights, enacted without force,
+	# once the enactment is over and it is in force. A strong court only
+	# (te_jud_docket_file_score), one case at a time and one of its own every
+	# five years. A forced law files first above, so it is never heard twice.
+	if = {
+		limit = {
+			has_variable = te_jud_docket_pending
+			NOT = { enacting_any_law = yes }
+		}
+		remove_variable = te_jud_docket_pending
+		if = {
+			limit = {
+				NOT = { has_variable = te_jud_case_filed }
+				NOT = { has_variable = te_jud_docket_cooldown }
+				has_variable = te_jud_docket_law
+				has_variable = te_jud_docket_replaced
+				has_law = var:te_jud_docket_law
+				te_jud_court_can_strike_laws = yes
+				has_variable = te_judicial_independence
+				var:te_judicial_independence >= te_jud_docket_file_score
+			}
+			set_variable = { name = te_jud_case_filed days = 270 }
+			set_variable = { name = te_jud_docket_cooldown days = 1825 }
+			set_variable = {
+				name = te_jud_case_law
+				value = var:te_jud_docket_law
+			}
+			set_variable = {
+				name = te_jud_case_replaced
+				value = var:te_jud_docket_replaced
+			}
+			set_variable = { name = te_jud_case_tier value = 0 }
+			set_variable = { name = te_jud_case_kind value = 3 }
+			trigger_event = { id = te_judiciary_events.2 days = 180 }
+		}
+	}
 }
 
 # The tax code's Force Through (te_tax_force_into, call 3 of spec § 14.4,
@@ -446,6 +482,48 @@ te_jud_tax_reverse_key = {
 		set_variable = {
 			name = te_tax_en_$KEY$_succ
 			value = var:te_jud_tax_old_$KEY$
+		}
+	}
+}
+
+# The courts' own docket (item 3 of the 2026-12-18 proposals). ROOT the
+# country, at on_law_enactment_started (te_jud_enactment_started). Under a
+# court that reviews forced laws, a law that cuts rights (its rank below the
+# rank of the law it replaces, te_jud_rank_of_new and te_jud_rank_of_old) is
+# noted, with the law it replaces, as law types. The monthly pulse files it
+# once it is in force (te_jud_challenge_monthly).
+#   te_jud_docket_pending   an enactment that cuts rights is under way
+#   te_jud_docket_law, te_jud_docket_replaced
+#   te_jud_docket_cooldown  five years after a case of the courts' own
+te_jud_docket_note = {
+	if = {
+		limit = {
+			te_jud_court_can_strike_laws = yes
+			exists = currently_enacting_law
+		}
+		currently_enacting_law = {
+			save_scope_as = te_jud_dk_new
+			law_type = { save_scope_as = te_jud_dk_new_type }
+			currently_active_law_in_group ?= {
+				save_scope_as = te_jud_dk_old
+				law_type = { save_scope_as = te_jud_dk_old_type }
+			}
+		}
+		if = {
+			limit = {
+				exists = scope:te_jud_dk_old_type
+				te_jud_rank_of_new > 0
+				te_jud_rank_of_new < te_jud_rank_of_old
+			}
+			set_variable = te_jud_docket_pending
+			set_variable = {
+				name = te_jud_docket_law
+				value = scope:te_jud_dk_new_type
+			}
+			set_variable = {
+				name = te_jud_docket_replaced
+				value = scope:te_jud_dk_old_type
+			}
 		}
 	}
 }
