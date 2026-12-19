@@ -275,3 +275,14 @@ te_pa_sc_size_ok = {
 		global_var:te_pa_sc_size_top < te_pa_sc_size_top_line
 	}
 }
+
+# An actor's scope (#2747): its Funds stand at its cap (te_pa_funds_cap, five years' income at today's rate), within
+# te_pa_st_cap_share of it, so the quarter kept back little or nothing; its buying budget is then what it holds above
+# its reserve (te_pa_st_budget_value).
+te_pa_st_at_cap = {
+	te_pa_funds_cap > 0
+	te_pa_v_funds >= {
+		value = te_pa_funds_cap
+		multiply = te_pa_st_cap_share
+	}
+}

@@ -1,0 +1,13 @@
+﻿# Negotiated aid amounts (#544): the monthly refresh of the aid articles'
+# scaled modifiers (te_treaty_amounts.1, events/te_treaty_amounts_events.txt).
+on_monthly_pulse_country = {
+	on_actions = {
+		te_treaty_amounts_monthly
+	}
+}
+
+te_treaty_amounts_monthly = {
+	events = {
+		te_treaty_amounts.1
+	}
+}

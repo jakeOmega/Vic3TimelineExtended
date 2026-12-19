@@ -154,6 +154,12 @@ CONVENTIONS = (
     Convention("colony_protection", "un_agency_copuos", "un_colony_protection_modifier", "country",
                33, 42, 1421, "un_colony_protection_refusal_modifier",
                (), ("sr_colonies_full_enabled", "un_chamber_colonies_full_rule_sgui"), True),
+    # Deep sea mining item 3 (2026-12-18 proposals): raised by a basin's
+    # fishing cost passing the threshold (docket item 18); parties take no new
+    # seabed licences in a basin over it, built levels grandfathered.
+    Convention("seabed_conservation", "un_agency_isa", "un_seabed_conservation_modifier", "country",
+               34, 44, 1441, "un_seabed_conservation_refusal_modifier",
+               (), ("global_commons_enabled", "un_chamber_global_commons_rule_sgui"), False),
 )
 
 KEYS = tuple(c.key for c in CONVENTIONS)

@@ -42,6 +42,7 @@ un_representation_monthly_update = {
 			un_rep_convention_mark = { AGENCY = ats }
 			un_rep_convention_mark = { AGENCY = unoda }
 			un_rep_convention_mark = { AGENCY = copuos }
+			un_rep_convention_mark = { AGENCY = isa }
 			# Redesign phase 7 (§0.12): a suspension of our credentials is
 			# the Assembly's verdict, not our subjection, and says so.
 			if = {
@@ -145,6 +146,7 @@ un_rep_convention_forget = {
 	un_rep_convention_unmark = { AGENCY = ats }
 	un_rep_convention_unmark = { AGENCY = unoda }
 	un_rep_convention_unmark = { AGENCY = copuos }
+	un_rep_convention_unmark = { AGENCY = isa }
 }
 
 # Parameters: $AGENCY$. Scope: country

@@ -282,6 +282,7 @@ te_crim_terms = {
 	set_variable = { name = te_crim_o_coast value = te_crim_o_coast_now }
 	set_variable = { name = te_crim_o_mr value = te_crim_o_mr_now }
 	set_variable = { name = te_crim_o_justice value = te_crim_o_justice_now }
+	set_variable = { name = te_crim_o_arms value = te_crim_o_arms_now }
 	set_variable = { name = te_crim_e_police value = te_crim_e_police_now }
 	set_variable = { name = te_crim_e_security value = te_crim_e_security_now }
 	set_variable = { name = te_crim_e_courts value = te_crim_e_courts_now }
@@ -297,6 +298,7 @@ te_crim_terms = {
 			add = var:te_crim_o_coast
 			add = var:te_crim_o_mr
 			add = var:te_crim_o_justice
+			add = var:te_crim_o_arms
 		}
 	}
 	set_variable = {
@@ -514,6 +516,7 @@ te_crim_ca_row_copy = {
 		te_crim_row_term = { FROM = te_crim_o_coast TO = te_pa_r_crim_o_coast }
 		te_crim_row_term = { FROM = te_crim_o_mr TO = te_pa_r_crim_o_mr }
 		te_crim_row_term = { FROM = te_crim_o_justice TO = te_pa_r_crim_o_justice }
+		te_crim_row_term = { FROM = te_crim_o_arms TO = te_pa_r_crim_o_arms }
 		te_crim_row_term = { FROM = te_crim_e_police TO = te_pa_r_crim_e_police }
 		te_crim_row_term = { FROM = te_crim_e_security TO = te_pa_r_crim_e_security }
 		te_crim_row_term = { FROM = te_crim_e_courts TO = te_pa_r_crim_e_courts }

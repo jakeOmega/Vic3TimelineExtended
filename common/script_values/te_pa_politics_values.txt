@@ -345,11 +345,14 @@ te_pa_cm_secret_units_value = {
 	value = var:te_pa_cm_hidden
 	if = { limit = { owner = { te_pa_ef_public = yes } } multiply = te_pa_cm_secret_public_mult }
 	multiply = te_pa_press_cm_factor
+	multiply = te_pa_lob_cm_factor
 	divide = { value = 0 owner = { add = te_pa_cm_unit } }
 }
 te_pa_cm_open_units_value = {
 	value = var:te_pa_cm_open
 	multiply = te_pa_press_cm_factor
+	# The late-era holdings' Lobbying Office: money on a law at stake counts up to twice over (te_pa_late_values.txt).
+	multiply = te_pa_lob_cm_factor
 	divide = { value = 0 owner = { add = te_pa_cm_unit } }
 }
 te_pa_cm_units_value = {
@@ -880,14 +883,14 @@ te_pa_ct_press_rivals_value = {
 te_pa_press_price_value = {
 	value = te_pa_press_base_price
 	multiply = te_pa_point_factor
-	multiply = te_pa_world_factor_value
+	multiply = te_pa_price_factor_value
 	# A Reform league's press under an Asset Freeze (2026-12-09) pays through frozen accounts, as its other holdings do.
 	if = { limit = { has_variable = te_pa_pv_frz } multiply = te_pa_pv_frz_price_mult }
 }
 te_pa_press_upkeep_value = {
 	value = te_pa_press_base_upkeep
 	multiply = te_pa_upkeep_factor
-	multiply = te_pa_world_factor_value
+	multiply = te_pa_price_factor_value
 	# Task 8: retrenchment stops paying for it (§ 11.1, first in the order): nothing spent, so it decays unpaid.
 	if = { limit = { te_pa_retrench_cuts = { STAGE = te_pa_retrench_press } } value = 0 }
 }

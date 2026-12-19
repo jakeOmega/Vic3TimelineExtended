@@ -2530,6 +2530,35 @@ commonwealth_legacy_modifier = {
 	character_loyalty_add = 2
 }
 
+# A backer's stake (decolonization_events.24): the arms a war of independence
+# left behind, on the rebels' capital and the states beside it, scaled by what
+# the backer sent (decol_stake_scale) and decaying over decol_stake_leak_days.
+decol_arms_leak_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	state_tax_collection_mult = -0.10
+	state_turmoil_effects_mult = 0.10
+}
+
+# The Patron's Price (decolonization_events.26.a): a former colony that
+# renounced the great power that armed it.
+decol_patron_spurned_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_legitimacy_base_add = 5
+}
+
+# Settler exodus (decolonization_events.23): the empire's people who stayed.
+decol_settlers_stay_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	state_pop_qualifications_mult = 0.05
+	country_tech_spread_mult = 0.05
+}
+
+decol_settlers_driven_out_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	state_pop_qualifications_mult = -0.05
+	country_tech_spread_mult = -0.05
+}
+
 assimilation_legacy_modifier = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
 	country_acceptance_state_religion_add = 5

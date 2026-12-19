@@ -106,14 +106,14 @@ te_pa_rbg_in_conn = 0
 
 # te_pa_st_s staged (te_pa_strength_effects.txt): the next point's price and the quarter's upkeep, in pounds of the day,
 # on the firms' curve; the loss a quarter unpaid.
-te_pa_rba_price_value = { value = te_pa_rba_base_price multiply = te_pa_point_factor multiply = te_pa_world_factor_value }
-te_pa_rbd_price_value = { value = te_pa_rbd_base_price multiply = te_pa_point_factor multiply = te_pa_world_factor_value }
-te_pa_rbc_price_value = { value = te_pa_rbc_base_price multiply = te_pa_point_factor multiply = te_pa_world_factor_value }
-te_pa_rbg_price_value = { value = te_pa_rbg_base_price multiply = te_pa_point_factor multiply = te_pa_world_factor_value }
-te_pa_rba_upkeep_value = { value = te_pa_rba_base_upkeep multiply = te_pa_upkeep_factor multiply = te_pa_world_factor_value }
-te_pa_rbd_upkeep_value = { value = te_pa_rbd_base_upkeep multiply = te_pa_upkeep_factor multiply = te_pa_world_factor_value }
-te_pa_rbc_upkeep_value = { value = te_pa_rbc_base_upkeep multiply = te_pa_upkeep_factor multiply = te_pa_world_factor_value }
-te_pa_rbg_upkeep_value = { value = te_pa_rbg_base_upkeep multiply = te_pa_upkeep_factor multiply = te_pa_world_factor_value }
+te_pa_rba_price_value = { value = te_pa_rba_base_price multiply = te_pa_point_factor multiply = te_pa_price_factor_value }
+te_pa_rbd_price_value = { value = te_pa_rbd_base_price multiply = te_pa_point_factor multiply = te_pa_price_factor_value }
+te_pa_rbc_price_value = { value = te_pa_rbc_base_price multiply = te_pa_point_factor multiply = te_pa_price_factor_value }
+te_pa_rbg_price_value = { value = te_pa_rbg_base_price multiply = te_pa_point_factor multiply = te_pa_price_factor_value }
+te_pa_rba_upkeep_value = { value = te_pa_rba_base_upkeep multiply = te_pa_upkeep_factor multiply = te_pa_price_factor_value }
+te_pa_rbd_upkeep_value = { value = te_pa_rbd_base_upkeep multiply = te_pa_upkeep_factor multiply = te_pa_price_factor_value }
+te_pa_rbc_upkeep_value = { value = te_pa_rbc_base_upkeep multiply = te_pa_upkeep_factor multiply = te_pa_price_factor_value }
+te_pa_rbg_upkeep_value = { value = te_pa_rbg_base_upkeep multiply = te_pa_upkeep_factor multiply = te_pa_price_factor_value }
 te_pa_rba_unpaid_quarter = { value = te_rb_h_decay_year divide = te_pa_quarters_a_year }
 te_pa_rbd_unpaid_quarter = { value = te_rb_h_decay_year divide = te_pa_quarters_a_year }
 te_pa_rbc_unpaid_quarter = { value = te_rb_h_decay_year divide = te_pa_quarters_a_year }

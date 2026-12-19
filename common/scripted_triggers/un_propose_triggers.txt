@@ -31,11 +31,11 @@
 # topic, un_propose_reform_*): it is also still raised by its proposer event,
 # un_events.6, under the same gates.
 #
-# THE SEVENTEEN CONVENTIONS (human rights, ICC, NPT, climate, pandemic, refugee,
+# THE EIGHTEEN CONVENTIONS (human rights, ICC, NPT, climate, pandemic, refugee,
 # heritage, decolonization, space, law of the sea, physical protection of
 # nuclear material, cultural diversity, the prohibition of nuclear weapons,
 # narcotic drugs, the Antarctic Treaty, the anti-satellite moratorium, the
-# settlement of outer space) are at the bottom of the file. The docket raises them for everyone through the proposer events in
+# settlement of outer space, deep seabed conservation) are at the bottom of the file. The docket raises them for everyone through the proposer events in
 # events/un_events.txt; a human member may also table one from the chamber on
 # its own motion. They have no scripted button: the AI reaches them only
 # through the docket, which paces the floor (un_docket_effects.txt), and a
@@ -652,9 +652,9 @@ un_propose_lift_sanctions_possible = {
 }
 
 # ============================================================================
-# THE SEVENTEEN CONVENTIONS
+# THE EIGHTEEN CONVENTIONS
 # ============================================================================
-# Tabled on our own motion from the chamber (ops 7-19, 29 and 31-33 of
+# Tabled on our own motion from the chamber (ops 7-19, 29 and 31-34 of
 # un_chamber_propose_sgui), or on the docket's offer through the proposer
 # events. Every topic below is recommendatory except the ICC, which is binding
 # and can be vetoed; all pass by simple majority.
@@ -710,7 +710,7 @@ un_propose_own_motion_gates = {
 # measurably change), and these gates refused nearly every tabling that got as
 # far as `possible`: a vote holds the floor for a year and a recess closes it
 # to the AI for three months after. Each
-# is a gate of every one of the seventeen buttons' `possible`, so asking it
+# is a gate of every one of the eighteen buttons' `possible`, so asking it
 # early refuses only what `possible` would have refused. No tooltips: a human
 # never sees these buttons. test_un_propose_ai_gates.py fails when a button's
 # `visible` asks a gate its `possible` does not.
@@ -1402,6 +1402,49 @@ un_propose_colony_protection_possible = {
 	un_propose_own_motion_possible = yes
 	un_docket_topic_open_colony_protection = yes
 	un_propose_colony_protection_qualifies = yes
+}
+
+# ---- The Deep Seabed Conservation Convention (ISA) ----
+# Deep sea mining, item 3 of the 2026-12-18 proposals
+# (docs/systems/mod_systems/global_commons.md). Raised by a seabed basin's
+# fishing cost passing the threshold (the docket's item 18). A party takes no
+# new seabed licences in a basin over the threshold (te_seabed_conservation_barred,
+# which the seabed allocation reads); built levels are grandfathered. The
+# Global Commons rule and a basin over the threshold are global gates
+# (un_docket_topic_open_seabed_conservation).
+# Scope: any
+un_propose_seabed_conservation_in_force = {
+	has_global_variable = un_agency_isa
+}
+
+# Scope: the prospective proposer: a coastal member, any.
+un_propose_seabed_conservation_qualifies = {
+	custom_tooltip = {
+		text = un_propose_seabed_conservation_coast_tt
+		any_scope_state = { is_coastal = yes }
+	}
+	custom_tooltip = {
+		text = un_propose_not_party_tt
+		NOT = { has_variable = un_seabed_conservation_modifier_on }
+	}
+	custom_tooltip = {
+		text = un_propose_not_refused_tt
+		NOT = { has_modifier = un_seabed_conservation_refusal_modifier }
+	}
+}
+
+# Scope: the proposing country
+un_propose_seabed_conservation_available = {
+	has_game_rule = global_commons_enabled
+	je:je_united_nations ?= { has_modifier = un_member_modifier }
+	NOT = { un_propose_seabed_conservation_in_force = yes }
+}
+
+# Scope: the proposing country
+un_propose_seabed_conservation_possible = {
+	un_propose_own_motion_possible = yes
+	un_docket_topic_open_seabed_conservation = yes
+	un_propose_seabed_conservation_qualifies = yes
 }
 
 # ---- The nearest candidate (the 2026-10-27 audit, UN-23) ---------------------------
