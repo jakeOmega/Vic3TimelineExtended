@@ -43,8 +43,8 @@ while its game rule is on; a group with none of its maps to show is hidden.
 | Families and Ages | Birth Rate, Death Rate, Natural Change, Fertility, Family Planning, Median Age, Aged 65 and Over, Sex Balance |
 | Living Conditions | Standard of Living, Wealth, SoL vs Wealth, SoL vs Expected, Below Expected SoL, Literacy, Life Expectancy, Infant Mortality, Leading Cause, Health Care |
 | Classes | Every pop type, from Aristocrats to Soldiers and the mod's Spacers |
-| Economy | GDP, GDP per Capita, Unemployment, Vacant Jobs, Gini Coefficient, Dynastic Wealth, Ownership, Company HQs, Investment, Trade Capacity, Infrastructure, Market Access, Concessions, Firm Holdings, Power Grids, Grid Flows |
-| Politics | Turmoil, Radicals/Loyalists, Discrimination, Cultural Distance, Locals, Illicit Activity, Political Models, United Nations, Colonies, Regional Blocs, Bloc Status, Regional Diversity |
+| Economy | GDP, GDP per Capita, Unemployment, Vacant Jobs, Gini Coefficient, Dynastic Wealth, Ownership, Company HQs, Investment, Trade Capacity, Infrastructure, Market Access, Concessions, Firm Holdings, Leading Firms, Power Grids, Grid Flows |
+| Politics | Turmoil, Radicals/Loyalists, Discrimination, Cultural Distance, Locals, Locals by Stage, Illicit Activity, Political Models, United Nations, Colonies, Regional Blocs, Bloc Status, Regional Diversity |
 | Military and Security | Armed Forces, Fighting-Age Men, War Dead, Devastation, Nuclear Weapons, Nuclear Reach, Agent Networks |
 | Climate | Base Comfort, Current Comfort, Comfort Change, Building Harshness, Farming Harshness, Farming Change, Extreme Heat, Emissions |
 | Land and Environment | Tourism Appeal, Pollution, Ocean Basins, Grandeur |
@@ -142,6 +142,10 @@ headquarters gold, and the rest of its country pale green. A holding is paler
 the weaker it is, and stripes mark a state with two kinds. The map button on a
 firm's page in the Private Actors window chooses the firm and opens the map;
 the Map Room's button shows the last firm chosen and is grayed until then.
+Leading Firms colors each of your states by the firm with the most holdings
+there (headquarters, seat, regional headquarters, laboratories, company towns and
+foundations): the six firms leading the most states each have a color, any
+other firm gray-brown, and the hover names the firm.
 Regional Blocs, also shown while Private Actors is on, colors each of your
 states by its [regional bloc](03-economy.md#regional-blocs), its anchor
 striped white. Bloc Status colors a bloc's states by what the bloc has won or
@@ -151,6 +155,9 @@ state by what sets it most apart from the rest of its country (farming,
 industry, town work, slaves, other cultures or other faiths), fuller the more it
 diverges. Locals colors a state where an organization keeps a local, the
 Union red and a Reform league teal, by the stronger, paler the weaker it is.
+Locals by Stage colors the same states by the furthest stage among the
+organizations holding a local there: Moderate slate, Militant yellow,
+Underground orange and Armed red.
 Illicit Activity colors each state a criminal network works by the strength of
 its rackets, striped orange where a task force has located it. It never shows
 the officials a network has bought.

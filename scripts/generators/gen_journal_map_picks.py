@@ -133,6 +133,10 @@ MAPS = [
     # Private Actors Phase 3's Illicit Activity (2026-12-11, step 3c): each state a criminal network works, by its
     # rackets, a located one striped
     dict(key="illicit_activity", sel=104, gate="te_pa_on = yes"),
+    # Private Actors' map wave 2 (brief item 6, 2026-12-19): the firm leading each of the viewer's states by its holdings
+    # there, the six leading the most states a color each; and each state's organizations' locals by their stage
+    dict(key="firm_leads", sel=105, gate="te_pa_on = yes"),
+    dict(key="local_stages", sel=106, gate="te_pa_on = yes"),
 ]
 # The class maps (#1975): two per pop type, its people and its share of the people, from journal_map_classes.py. The
 # Count/Share switch (te_jmap_class_mode) shows one of a class's two buttons, so `mode` joins the pick's is_shown.
@@ -178,24 +182,25 @@ GROUPS = [
          note="output (GDP, GDP per capita) and work (unemployment, the jobs open); how wealth is spread (the walk's "
               "Gini and Dynastic Wealth) and who owns the capital; where the companies keep their headquarters, what "
               "the owners invest and the trade a state can carry; its infrastructure to spare and the market access it "
-              "buys; the firms' concessions abroad and one firm's holdings, while Private Actors runs; the power "
+              "buys; the firms' concessions abroad, one firm's holdings and the firm leading each state, while Private Actors runs; the power "
               "grids, and what each station sends or receives on them",
          rows=[["gdp", "gdp_per_capita"],
                ["unemployment", "vacant_jobs"],
                ["gini", "dynastic_wealth", "ownership"],
                ["company_hqs", "investment", "trade_capacity"],
                ["infrastructure", "market_access"],
-               ["concessions", "firm_holdings"],
+               ["concessions", "firm_holdings", "firm_leads"],
                ["power_grids", "grid_flows"]]),
     dict(key="politics", name="Politics",
          note="turmoil, the loyalists against the radicals, and the people short of full acceptance; the "
-              "newcomers' cultural distance, the organizations' locals and the criminal networks' rackets; then the "
+              "newcomers' cultural distance, the organizations' locals, the stage each has reached and the criminal networks' rackets; then the "
               "political models the world "
               "follows, the United Nations and the colonial empires, each while its system's rule is on; and each "
               "country's Regional Blocs, what they put on their states and how far each state stands from its "
               "country, while Private Actors runs",
          rows=[["turmoil", "radicals_loyalists", "discrimination"],
-               ["cultural_distance", "org_locals", "illicit_activity"],
+               ["cultural_distance", "org_locals", "local_stages"],
+               ["illicit_activity"],
                ["political_models", "united_nations", "colonies"],
                ["regional_blocs", "bloc_status", "regional_diversity"]]),
     dict(key="military", name="Military and Security",

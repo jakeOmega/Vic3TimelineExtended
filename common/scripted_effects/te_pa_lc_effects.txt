@@ -18,6 +18,8 @@
 #   te_pa_st_lc_<MV>_rv         the rivals' pressure on this local alone (a firm's strikebreaking at its seat), and its
 #                               author and knownness (_rv_by, the firm; _rv_known), which go with it
 #   te_pa_st_lc_<MV>_ct_<t>     its ceiling's terms (private_actors_config.LC_CEILING_TERMS)
+#   te_pa_st_lc_<MV>_stg        its organization's stage (1 Moderate to 4 Armed) at its last save, for the Locals by
+#                               Stage map; saved only, never loaded (te_pa_lc_save)
 #   te_pa_st_lc_<MV>_mult       its state modifier's multiplier (te_pa_lc_mult_value: its strength over 100 while its
 #                               organization is open, else 0), written at each save, 0 at its movement's suspend; the
 #                               state pulse applies te_pa_local_<MV> with it (te_pa_lc_state_one, the one refresh site)
@@ -159,6 +161,9 @@ te_pa_lc_load = {
 te_pa_lc_save = {
 	set_variable = { name = te_pa_lc_mult value = te_pa_lc_mult_value }
 	te_pa_lc_fields = { DO = save MV = $MV$ }
+	# Its organization's stage, for the Locals by Stage map (brief item 6): saved only, never loaded, so a walk can't
+	# write it onto the organization.
+	te_pa_lc_fld_save = { S = te_pa_st_lc_$MV$_stg M = te_pa_stage }
 }
 te_pa_lc_fld_load = {
 	te_pa_copy_scope = { FIRM = te_pa_lc_st FROM = $S$ TO = $M$ }
@@ -203,6 +208,7 @@ te_pa_lc_end = {
 	remove_modifier = te_pa_local_$MV$
 	te_pa_drop = { VAR = te_pa_st_lc_$MV$_mult }
 	te_pa_drop = { VAR = te_pa_st_lc_$MV$_str }
+	te_pa_drop = { VAR = te_pa_st_lc_$MV$_stg }
 	te_pa_drop = { VAR = te_pa_st_lc_$MV$_by }
 	te_pa_drop = { VAR = te_pa_st_lc_$MV$_ceil }
 	te_pa_drop = { VAR = te_pa_st_lc_$MV$_price }
