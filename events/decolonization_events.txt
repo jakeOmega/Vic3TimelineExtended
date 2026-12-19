@@ -5192,6 +5192,20 @@ decolonization_events.402 = {
 		}
 	}
 
+	# Home rule: it leaves as our protectorate (decol_home_rule).
+	option = {
+		name = decolonization_events.402.e
+		trigger = {
+			scope:decol_offer_state ?= { owner = root }
+			is_subject = no
+		}
+		ai_chance = { base = 1 }
+		custom_tooltip = decolonization_events.402.e_tt
+		scope:decol_offer_state = { save_scope_as = decol_hr_state }
+		decol_home_rule = yes
+		decol_offer_clear = yes
+	}
+
 	# Reconsider.
 	option = {
 		name = decolonization_events.402.c
@@ -5738,6 +5752,39 @@ decolonization_events.70 = {
 			}
 		}
 		decol_iw_choice_fight = yes
+	}
+
+	# Home rule: the declaration's leaders take self-government as our
+	# protectorate (decol_home_rule; D8 of the 2026-10-24 wars spec). Not for a
+	# country that is itself a subject. The AI takes it most under
+	# Neocolonialism and as a great power that wants to keep its sphere.
+	option = {
+		name = decolonization_events.70.g
+		trigger = { is_subject = no }
+		ai_chance = {
+			base = 2
+			modifier = {
+				trigger = { has_law = law_type:law_neocolonialism }
+				add = 3
+			}
+			modifier = {
+				trigger = { country_rank >= rank_value:great_power }
+				add = 2
+			}
+			modifier = {
+				trigger = { decol_iw_bar_crumbling = yes }
+				add = -1
+			}
+			# Not ours to answer: a player's AI subject sends it to its overlord (.70.e)
+			modifier = {
+				trigger = { decol_overlord_decides = yes }
+				factor = 0
+			}
+		}
+		custom_tooltip = decolonization_events.70.g_tt
+		scope:decol_iw_territory = { save_scope_as = decol_hr_state }
+		decol_home_rule = yes
+		decol_iw_after_choice = yes
 	}
 
 	# Await the overlord's word: a player's AI subject sends the declaration
