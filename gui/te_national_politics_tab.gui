@@ -146,7 +146,8 @@ types te_national_politics_widget_types
 
 	### ----------------------------------------------------------------------
 	### JUDICIARY: Judicial Independence heading for its ceiling (the score
-	### rises 4 a year below it and falls 10 above), the ceiling's sources,
+	### rises by its growth below it and falls 10 above), the ceiling's and the
+	### growth's sources,
 	### whether the courts can strike down a forced law and a challenge before
 	### them, then the courts' modifiers at the score's current scale.
 	### ----------------------------------------------------------------------
@@ -192,6 +193,9 @@ types te_national_politics_widget_types
 				te_nation_row = {
 					visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_nation_jud_paper'), '(CFixedPoint)0' )]"
 					text = "te_nation_jud_ceiling_paper_row"
+				}
+				te_nation_row = {
+					text = "te_np_jud_growth_row"
 				}
 				te_nation_row = {
 					text = "te_np_jud_review_row"
