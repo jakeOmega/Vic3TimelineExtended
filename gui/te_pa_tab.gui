@@ -3797,6 +3797,24 @@ types te_pa_tab_types
 				te_pa_note = {
 					text = "te_pa_doc_pop_hand_note"
 				}
+				te_pa_subheader = {
+					blockoverride "subheader_text" {
+						text = "te_pa_doc_pop_pt"
+					}
+				}
+				te_pa_dr_check = {
+					onclick = "[GetScriptedGui('te_pa_doc_pt_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					tooltip = "te_pa_doc_pt_tt"
+					blockoverride "check_on" {
+						visible = "[GetPlayer.MakeScope.Var('te_pa_doc_pt').IsSet]"
+					}
+					blockoverride "check_off" {
+						visible = "[Not( GetPlayer.MakeScope.Var('te_pa_doc_pt').IsSet )]"
+					}
+					blockoverride "check_text" {
+						text = "te_pa_doc_pt"
+					}
+				}
 			}
 		}
 	}

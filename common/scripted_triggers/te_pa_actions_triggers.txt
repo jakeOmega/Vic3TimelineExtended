@@ -392,6 +392,15 @@ te_pa_doc_governs = {
 	NOT = { has_variable = te_pa_doc_hand }
 }
 
+# Company scope, the petitioner (te_pa_move_close): the player chose to let the doctrine answer petitions (te_pa_doc_pt,
+# the switch in the doctrine's popup, off by default) and the doctrine governs this firm. Its petition is then answered at
+# its end as an AI government answers one (te_pa_move_ai_answer), by the posture the doctrine gave it, with no event.
+# The early answer's buttons still work until then.
+te_pa_doc_answers = {
+	owner = { has_variable = te_pa_doc_pt }
+	te_pa_doc_governs = yes
+}
+
 # Company scope: its posture was set by hand while a doctrine stands, so the doctrine passes it over until the
 # government presses Follow on its page. Only while a doctrine stands: with none, the mark means nothing.
 te_pa_doc_hand_now = {

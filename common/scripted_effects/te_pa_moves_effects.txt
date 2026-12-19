@@ -254,11 +254,19 @@ te_pa_move_close = {
 		limit = { exists = scope:te_pa_mv_firm }
 		scope:te_pa_mv_firm = { te_pa_row_sync = yes }
 		if = {
-			limit = { is_ai = no }
+			limit = {
+				is_ai = no
+				scope:te_pa_mv_firm = { te_pa_doc_answers = no }
+			}
 			trigger_event = { id = $EVENT$ popup = yes }
 		}
 		else = {
 			scope:te_pa_mv_firm = { te_pa_move_ai_answer = { KIND = $KIND$ } }
+			# The doctrine answered for a player (te_pa_doc_answers): the answer is the AI's, and the notice says so.
+			if = {
+				limit = { is_ai = no }
+				post_notification = te_pa_move_doc_answered
+			}
 		}
 	}
 }
