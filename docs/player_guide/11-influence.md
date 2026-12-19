@@ -238,9 +238,9 @@ each other: while one runs, the other's button is grayed out.
 
 ### Specialties
 
-With the Ministry of Culture Established law you choose what your country is
-known for, from eighteen fields. The Specialties section shows your six slots
-as tiles. The Ministry opens one slot, and Film, Mass Media, Television,
+You choose what your country is known for, from eighteen fields. The
+Specialties section shows your six slots as tiles. Every country has one slot,
+and Film, Mass Media, Television,
 Wireless Internet and Social Media each open one more; a slot still locked
 shows its technology's icon, dimmed.
 
@@ -254,9 +254,10 @@ things:
   small country that makes one thing well can outweigh a large one that makes
   a little of everything.
 - Your **Establishment** is how long you have held the specialty. It rises 10
-  points at each recount, so a new choice takes about five years to pay in
-  full. Out of its slot it fades at a third of that speed, and is kept if you
-  choose the specialty again.
+  points at each recount with the Ministry of Culture Established law, so a new
+  choice takes about five years to pay in full; without the Ministry it rises
+  5 points, taking about ten. Out of its slot it fades about 3 points a
+  recount, and is kept if you choose the specialty again.
 
 Cuts are added to your raw score after the Pull Multiplier, and change only at
 a recount. A chosen specialty's tile shows its cut, with a bar beneath its icon
@@ -311,8 +312,6 @@ Choose a Specialty table, which says what your specialties win now; each
 Declare button's tooltip says what the Signature would win, and it reads
 Declare Anyway when that is less. The Signature's tile turns gold, and the
 other slots read Held until you end it with its ×.
-
-If you repeal the Ministry, every slot empties.
 
 ### Soft Power
 

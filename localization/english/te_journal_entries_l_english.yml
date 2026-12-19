@@ -115,7 +115,7 @@
  je_ch_softpower_running_scholarships:0 "Scholarships: [Country.MakeScope.Var('ch_act_scholarships_target').GetCountry.GetName]"
  je_ch_softpower_stock:0 "[concept_ch_soft_power]: #v [Country.MakeScope.ScriptValue('ch_soft_power_display')|0]#! of #v [Country.MakeScope.ScriptValue('ch_soft_power_cap_display')|0]#!, #v [Country.MakeScope.ScriptValue('ch_soft_power_income_display')|+=1]#! a month"
  je_ch_softpower_stock_tt:0 "#title [concept_ch_soft_power]#!\nMonthly income is 2 plus the cultural share in points. Art and Tourism each add 1 while chosen as a [concept_ch_specialty]. A [concept_ch_signature] doubles it. Infamy above 25 halves it.\nThe stock holds three years of income, and at least 100. A full stock earns nothing."
- je_ch_sp_needs_ministry:0 "Specialties require [GetLawType('law_ministry_of_culture').GetName]."
+ je_ch_sp_no_ministry:0 "Without [GetLawType('law_ministry_of_culture').GetName], [concept_ch_establishment] rises at half speed."
  je_ch_sp_world_header:0 "World Specialties"
  je_ch_we_boycott_label:0 "Call a Boycott"
  je_ch_we_boycott_label_tt:0 "A country at war, under a truce or in a rivalry with the host of a [concept_ch_world_event] can call a boycott of it."

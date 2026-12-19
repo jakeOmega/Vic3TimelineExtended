@@ -9,8 +9,10 @@
 # the countries. Run from ch_yearly_global_update once the world's GDP and the
 # prize are set.
 ch_sp_census_one = {
-	# The world's figure in this field. Only a country with the Ministry of
-	# Culture keeps its own (ch_sp_$K$_f), so the rest carry no variables.
+	# The world's figure in this field. Only a country whose Cultural Hegemony
+	# entry is active keeps its own (ch_sp_$K$_f), so the rest carry no
+	# variables. The Ministry of Culture is not needed: it speeds establishment
+	# (ch_sp_est_step).
 	set_global_variable = { name = ch_sp_$K$_world value = 0 }
 	every_country = {
 		if = {
@@ -23,7 +25,7 @@ ch_sp_census_one = {
 				has_variable = ch_sp_$K$_f
 				NAND = {
 					ch_sp_$K$_open = yes
-					has_law = law_type:law_ministry_of_culture
+					has_journal_entry = je_cultural_hegemony
 				}
 			}
 			remove_variable = ch_sp_$K$_f
@@ -55,11 +57,11 @@ ch_sp_census_one = {
 				limit = { NOT = { has_variable = ch_sp_$K$_est } }
 				set_variable = { name = ch_sp_$K$_est value = 0 }
 			}
-			change_variable = { name = ch_sp_$K$_est add = ch_sp_est_step_up }
+			change_variable = { name = ch_sp_$K$_est add = ch_sp_est_step }
 			# a Cultural Renaissance (Soft Power) doubles the step
 			if = {
 				limit = { has_variable = ch_act_renaissance }
-				change_variable = { name = ch_sp_$K$_est add = ch_sp_est_step_up }
+				change_variable = { name = ch_sp_$K$_est add = ch_sp_est_step }
 			}
 			if = {
 				limit = { var:ch_sp_$K$_est > 1 }
@@ -573,7 +575,7 @@ ch_sp_declare_signature = {
 }
 
 # End the Signature; its specialty stays slotted. Also empties every slot when
-# $ALL$ is yes (the Ministry's repeal).
+# $ALL$ is yes (the entry's end, with its rule switched off mid-game).
 ch_sp_clear = {
 	custom_tooltip = {
 		text = ch_sp_revoke_effect_tt
@@ -664,7 +666,7 @@ ch_sp_ai_choose = {
 	if = {
 		limit = {
 			is_ai = yes
-			has_law = law_type:law_ministry_of_culture
+			has_journal_entry = je_cultural_hegemony
 			NOT = { has_variable = ch_signature }
 		}
 		if = {
@@ -1249,13 +1251,13 @@ ch_sp_picker_write = {
 	}
 	# Self-check, once a game (docs/testing/cultural-hegemony-playtest.md): a
 	# player's eighteen rows were made and both lists hold them. Only for a
-	# player with the Ministry of Culture after a census that counted who
-	# chooses what, so OK cannot pass on rows that hold nothing.
+	# player whose entry is active, after a census that counted who chooses
+	# what, so OK cannot pass on rows that hold nothing.
 	if = {
 		limit = {
 			NOT = { has_global_variable = te_selfcheck_ch_sp_picker_done }
 			is_player = yes
-			has_law = law_type:law_ministry_of_culture
+			has_journal_entry = je_cultural_hegemony
 			has_global_variable = ch_sp_art_n
 		}
 		set_global_variable = { name = te_selfcheck_ch_sp_picker_done value = yes }

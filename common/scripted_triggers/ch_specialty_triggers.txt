@@ -8,10 +8,6 @@
 # prints with a tick or a cross. The slot a tile opened the picker to replace
 # counts as free (ch_sp_replacing_slotted).
 ch_sp_possible_slot = {
-	custom_tooltip = {
-		text = CH_REQUIRES_MINISTRY_TT
-		has_law = law_type:law_ministry_of_culture
-	}
 	ch_sp_$K$_open = yes
 	custom_tooltip = {
 		text = ch_sp_slot_free_tt
@@ -111,10 +107,6 @@ ch_sp_replacing_slotted = {
 
 # Can it make the slotted specialty $K$ its Signature?
 ch_sp_possible_declare = {
-	custom_tooltip = {
-		text = CH_REQUIRES_MINISTRY_TT
-		has_law = law_type:law_ministry_of_culture
-	}
 	custom_tooltip = {
 		text = ch_sp_is_slotted_tt
 		has_variable = ch_sp_$K$_on
