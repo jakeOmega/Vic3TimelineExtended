@@ -839,6 +839,36 @@ class TestMigrantProfile(unittest.TestCase):
                    for law in ("law_no_womens_rights", "law_womens_suffrage", "law_protected_class")}
         self.assertEqual(len(set(round(w, 12) for w in weights.values())), 1, weights)
 
+    def test_labour_migrants_keep_their_floor(self):
+        """#1067 (owner, 2026-12-18): families stop short of LABOUR_FLOOR, so a late-game state with every transport
+        tech and chain migration at its cap, or one at war, still books some workers; refugees past 1 - floor take the
+        rest."""
+        air = frozenset({"paddle_steamer", "railways", "combustion_engine", "commercial_aviation",
+                         "jet_engine_technology"})
+
+        def labour(inp):
+            # the labour kind's weight: what class 2 holds beyond the family and refugee kinds' shares of it
+            prof = M.migrant_profile(inp)
+            family, refugee = self._kinds(inp)
+            w = {kind: P.MIGRANT_PROFILE[kind]["weights"][2] for kind in P.MIGRANT_PROFILE}
+            return (prof[(2, "f")] + prof[(2, "m")] - family * w["family"] - refugee * w["refugee"]) / w["labour"]
+
+        late = scenario(techs=air, laws=frozenset({"law_no_womens_rights"}), inflow_years=20)
+        self.assertGreaterEqual(labour(late), P.LABOUR_FLOOR - 1e-9, "peace, every transport tech, chain at its cap")
+        late.crisis = P.CRISIS_AT_WAR
+        self.assertAlmostEqual(labour(late), P.LABOUR_FLOOR, msg="at war")
+        late.crisis = 0.95
+        self.assertAlmostEqual(labour(late), 0.05, msg="refugees past 1 - floor take the rest")
+        early = scenario(laws=frozenset({"law_no_womens_rights"}))
+        self.assertAlmostEqual(labour(early), 1 - P.FAMILY_BASE, msg="far from the floor: unchanged")
+
+    def _kinds(self, inp):
+        refugee = min(max(inp.crisis, 0.0), 1.0)
+        family = P.FAMILY_BASE + inp.mods.get(P.FAMILY_MIGRATION_TYPE, 0.0) + min(P.CHAIN_CAP,
+                                                                                  P.CHAIN_STEP * inp.inflow_years)
+        family = min(max(family, 0.0), max(0.0, 1 - refugee - P.LABOUR_FLOOR))
+        return family, refugee
+
     def test_the_labour_kinds_women_follow_the_jobs_and_women_at_work(self):
         """The labour kind's women's share: the minimum plus the women's job share x women's share of the workers over
         parity x the range (2026-10-25: the women's-rights laws' share over 0.48 before)."""
