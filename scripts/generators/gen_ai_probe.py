@@ -623,6 +623,11 @@ PA_LEDGER = {
     237: ("outcome", "is free of its rivals' pressure on its press"),
     238: ("outcome", "is free of its rivals' pressure on its company town"),
     239: ("outcome", "is free of its rivals' pressure on its laboratory"),
+    # The proposals' PA 7 (te_pa_favor_effects.txt): Drop the Petition, Share Your Research asked and ended.
+    219: ("state", "withdraws its petition at its government's request"),
+    220: ("state", "shares its research at its government's request"),
+    221: ("state", "keeps its research to its own list again: its five years are out"),
+    222: ("state", "withdraws from a concession at its government's request"),
     240: ("state", "leaves its rivals be at its government's request"),
     241: ("state", "may press its rivals again: its five years are out"),
     # pa4's Favor requests (te_pa_favor_effects.txt; 245-254): Invest Here and Keep the Peace, asked and ended.
