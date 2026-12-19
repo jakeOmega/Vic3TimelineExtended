@@ -45,6 +45,70 @@ te_jud_capture_mult_value = {
 	value = modifier:country_override_with_algorithmic_governance_add
 }
 
+# The literate public's multiplier (te_jud_refresh): twice the literacy
+# rate, so +2 growth at full literacy.
+te_jud_literacy_mult_value = {
+	value = literacy_rate
+	multiply = 2
+	min = 0
+}
+
+# The score's yearly growth (item 5 of the 2026-12-18 proposals): the laws'
+# and the scaled modifiers' lines, +4 from every court law.
+te_jud_growth = {
+	value = modifier:country_judicial_independence_growth_add
+}
+
+# The score's change at the next yearly update (te_jud_yearly_update, and the
+# National Politics card's "next year"). Below the ceiling it grows by
+# te_jud_growth, never past the ceiling. Above it, it falls 10, or by the
+# growth where that is lower, and stops at the ceiling unless the growth is
+# negative. Negative growth erodes the score under its ceiling too, never
+# below 0. 0 while unseeded.
+te_jud_yearly_step = {
+	value = 0
+	if = {
+		limit = { has_variable = te_judicial_independence }
+		if = {
+			limit = {
+				var:te_judicial_independence < te_jud_ceiling
+				te_jud_growth > 0
+			}
+			value = te_jud_ceiling
+			subtract = var:te_judicial_independence
+			max = te_jud_growth
+		}
+		else_if = {
+			limit = { var:te_judicial_independence > te_jud_ceiling }
+			value = te_jud_growth
+			max = -10
+			if = {
+				limit = { te_jud_growth >= 0 }
+				min = te_jud_overhaul_floor
+			}
+			else = {
+				min = te_jud_erosion_floor
+			}
+		}
+		else_if = {
+			limit = { te_jud_growth < 0 }
+			value = te_jud_growth
+			min = te_jud_erosion_floor
+		}
+	}
+}
+
+# The step's floors: no lower than the ceiling, and no lower than 0.
+te_jud_overhaul_floor = {
+	value = te_jud_ceiling
+	subtract = var:te_judicial_independence
+}
+
+te_jud_erosion_floor = {
+	value = 0
+	subtract = var:te_judicial_independence
+}
+
 # How far the score stands above the ceiling (spec § 3.5). Read only where
 # the score exists (te_judiciary_events.1's trigger).
 te_jud_overhaul_gap = {
@@ -60,11 +124,15 @@ te_jud_overhaul_mult_value = {
 # Phase 2 (spec § 14.1): the score at or above which the court strikes down
 # a law forced through, by how hard it was forced (var:te_jud_case_tier, the
 # Forceful Legislation option: 1 Expedite, 2 Push decisively, 3 Force it
-# through). Read only where a case is filed (te_judiciary_events.2).
+# through), or 80 for a tax bill forced through the tax code. Read only where a case is filed (te_judiciary_events.2).
 te_jud_strike_threshold = {
 	value = 90
 	if = {
-		limit = { var:te_jud_case_tier = 2 }
+		limit = { var:te_jud_case_kind ?= 2 }
+		value = te_jud_tax_strike_threshold
+	}
+	else_if = {
+		limit = { var:te_jud_case_tier ?= 2 }
 		value = 60
 	}
 	else_if = {
@@ -72,6 +140,10 @@ te_jud_strike_threshold = {
 		value = 30
 	}
 }
+
+# A tax bill forced through (te_jud_case_kind 2): a high threshold, the
+# owner's ruling of 2026-12-18 on call 3 of spec § 14.4.
+te_jud_tax_strike_threshold = 80
 
 # The score for loc, 0 where there is none yet (the concept, the modifier's
 # description).
