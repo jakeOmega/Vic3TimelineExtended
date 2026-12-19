@@ -184,6 +184,17 @@ te_crim_o_justice_now = {
 	}
 }
 
+# Arms left by a war of independence (decolonization_events.24): a backer's stake leaves var:decol_arms_leak, up to
+# decol_stake_leak_opportunity by what it sent, in each country holding the rebels' capital or a state beside it, for
+# decol_stake_leak_days.
+te_crim_o_arms_now = {
+	value = 0
+	if = {
+		limit = { has_variable = decol_arms_leak }
+		value = var:decol_arms_leak
+	}
+}
+
 # ---------------------------------------------------------------------------
 # Enforcement's terms (country scope; the refresh stores each as te_crim_e_<term>)
 # ---------------------------------------------------------------------------
