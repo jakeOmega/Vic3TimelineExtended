@@ -2329,6 +2329,11 @@ IMAGES = {
         "style": "oil painting, maritime, cool morning light",
         "events": ["te_seabed.6", "te_seabed.7"],
     },
+    "seabed_vent_field": {
+        "prompt": "At the left of the frame, a deep-sea hydrothermal vent chimney lit by a submersible's floodlight, its black smoke rising, crowded with white crabs, snails and red-tipped tube worms. A furrow cut by a mining collector runs across the sediment toward it. The right of the frame is dark water fading to black.",
+        "style": "oil painting, natural history illustration, deep blue darkness",
+        "events": ["te_seabed.10"],
+    },
 
     # =========================================================================
     # WONDER EVENTS — Space Elevator (1-7)

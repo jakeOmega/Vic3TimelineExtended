@@ -32,6 +32,14 @@ te_mon_fx_inflation_gap_clamp = { value = 10 }
 # sovereign. A negative cyclical premium buys nothing here.
 te_mon_fx_premium_weight = { value = 1.5 }
 
+# Safe-haven inflow (Banking proposal item 4, 2026-12-19): the flight term's
+# other side. What the distressed sovereigns' flight sends out, GDP-weighted,
+# lands on the havens in proportion to their GDP (te_monetary_refresh_safe_haven),
+# at the same 1.5 points per pp, to at most 10 index points.
+te_mon_fx_haven_cap = { value = 10 }
+# A haven's own cyclical premium is under this many pp: lenders are not pricing it as a risk.
+te_mon_haven_premium_max = { value = 1 }
+
 # The index closes 1/12 of the gap to its target each month (~1-year
 # adjustment), and a shock decays at the same speed — which is WHY A SHOCK
 # DELIVERS ONLY 38% OF ITS NOMINAL SIZE (§15.1): the index never catches it.
@@ -205,6 +213,22 @@ te_mon_fx_term_premium = {
 	multiply = -1
 }
 
+# Safe-haven inflow: written each month by te_monetary_refresh_safe_haven
+# (te_monetary_fx_effects.txt), 0 for any country that is not a haven. Floating
+# currencies only: on metal the target is the shadow a peg's overvaluation is
+# judged on, and money arriving would then drain Peg Confidence, the wrong way
+# round. A metallic haven still gets the entry's premium and bubble lines.
+te_mon_fx_term_haven = {
+	value = 0
+	if = {
+		limit = {
+			te_mon_fx_floats = yes
+			has_variable = te_mon_haven_inflow
+		}
+		add = var:te_mon_haven_inflow
+	}
+}
+
 # Confidence in the currency, as the target reads it. NOT double-counted against
 # the carry term, which also subtracts inflation: that one is the return on
 # holding the currency, this one is whether anyone trusts it. 12% policy and 10%
@@ -239,6 +263,7 @@ te_mon_fx_target_value = {
 	add = te_mon_fx_term_rate
 	add = te_mon_fx_term_confidence
 	add = te_mon_fx_term_premium
+	add = te_mon_fx_term_haven
 	# Foreign Exchange Surrender on a float (2026-11-14): 0 everywhere else.
 	add = banking_external_surrender_fx_term
 	if = {
@@ -456,4 +481,28 @@ te_mon_controls_months_display = {
 		limit = { has_variable = te_capital_controls_months }
 		value = var:te_capital_controls_months
 	}
+}
+
+# A haven's share of the world's flight this month: 1.5 points (the flight
+# term's own weight) per pp of GDP-weighted distress, over the havens' GDP, to
+# te_mon_fx_haven_cap. Global scope values; read by te_monetary_refresh_safe_haven.
+te_mon_haven_inflow_value = {
+	value = 0
+	if = {
+		limit = {
+			has_global_variable = te_mon_haven_gdp_m
+			global_var:te_mon_haven_gdp_m > 0.001
+			has_global_variable = te_mon_flight_gdp_m
+		}
+		add = global_var:te_mon_flight_gdp_m
+		multiply = te_mon_fx_premium_weight
+		divide = global_var:te_mon_haven_gdp_m
+		max = te_mon_fx_haven_cap
+	}
+}
+
+# A distressed sovereign's contribution: GDP (millions) x its positive cyclical premium.
+te_mon_flight_weighted = {
+	value = te_mon_world_rate_weight
+	multiply = var:te_premium_cyclical
 }

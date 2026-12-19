@@ -610,6 +610,11 @@ concept_te_pa_cartel = {}
 concept_te_pa_town = {}
 concept_te_pa_concession = {}
 concept_te_pa_locals = {}
+# The late-era holdings (te_pa_late_effects.txt), named from te_pa_holding_<h>.
+concept_te_pa_lch = {}
+concept_te_pa_sec = {}
+concept_te_pa_lob = {}
+concept_te_pa_dat = {}
 # Phase 2's Regional Blocs, slice c1: a bloc's fourth reading and its four holdings (te_rb_hold_values.txt).
 concept_te_pa_rb_leverage = {}
 concept_te_pa_rb_admin = {}

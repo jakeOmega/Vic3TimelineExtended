@@ -496,3 +496,59 @@ sr_ai_mission_self_check = {
 		remove_variable = sr_ai_mission_none_seen
 	}
 }
+
+# ============================================================================
+# Self-check sr_ai_space_solvency (owner's proposals, Space race 4,
+# 2026-12-18). Yearly, every country (sr_ai_solvency_on_action). Since the
+# top-three rule went (sr_ai_should_participate), every AI that runs a
+# milestone moves it, and more of them may fund one. BROKEN, once a game for
+# each country, names an AI that keeps a milestone funded
+# (sr_ai_program_funding_levels above 0) while in default or with its debt
+# past sr_ai_solvency_debt_share of its credit limit: the mission budget then
+# needs a solvency test before it funds a mission. Not a deficit: PR 2744 found
+# program holders in deficit from other spending in 6 of 7 saves, while no
+# program took more than 12.8% of its owner's revenue. OK once a game, after
+# sr_ai_solvency_ok_years funded AI program-years with no BROKEN. Play-test list:
+# docs/testing/space-race-playtest.md.
+# ============================================================================
+sr_ai_space_solvency_self_check = {
+	if = {
+		limit = {
+			is_ai = yes
+			sr_has_space_program = yes
+			sr_ai_program_funding_levels > 0
+		}
+		if = {
+			limit = {
+				OR = {
+					in_default = yes
+					scaled_debt > sr_ai_solvency_debt_share
+				}
+			}
+			set_global_variable = { name = sr_ai_solvency_broken_seen value = yes }
+			if = {
+				limit = { NOT = { has_variable = sr_ai_solvency_broken_logged } }
+				set_variable = { name = sr_ai_solvency_broken_logged value = yes }
+				debug_log = "TE_SELF_CHECK BROKEN sr_ai_space_solvency country=[THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString] scaled_debt=[THIS.ScriptValue('sr_ai_solvency_debt_read')|2] funding_levels=[THIS.ScriptValue('sr_ai_program_funding_levels')|0] mission_now=[THIS.ScriptValue('sr_ai_mission_tier_current')|0] fixed_income=[THIS.ScriptValue('sr_ai_mission_fixed_income_read')|0] bill_now=[THIS.ScriptValue('sr_ai_mission_bill_now')|0] share_now_pct=[THIS.ScriptValue('sr_ai_mission_share_now_pct')|1] (an AI keeps a Space Program milestone funded while in default or with its debt past 75% of its credit limit: the mission budget needs a solvency test before it funds a mission; docs/testing/space-race-playtest.md)"
+			}
+		}
+		else_if = {
+			limit = { has_global_variable = sr_ai_solvency_funded_years }
+			change_global_variable = { name = sr_ai_solvency_funded_years add = 1 }
+		}
+		else = {
+			set_global_variable = { name = sr_ai_solvency_funded_years value = 1 }
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = sr_ai_solvency_ok_logged }
+				NOT = { has_global_variable = sr_ai_solvency_broken_seen }
+				has_global_variable = sr_ai_solvency_funded_years
+				global_var:sr_ai_solvency_funded_years >= sr_ai_solvency_ok_years
+			}
+			set_global_variable = { name = sr_ai_solvency_ok_logged value = yes }
+			debug_log = "TE_SELF_CHECK OK sr_ai_space_solvency date=[TimeKeeper.GetCurrentDate.GetString] funded_program_years=[GetGlobalVariable('sr_ai_solvency_funded_years').GetValue|0] (in that many yearly checks of AI countries with a Space Program milestone funded, none was in default or past 75% of its credit limit)"
+		}
+	}
+}
+

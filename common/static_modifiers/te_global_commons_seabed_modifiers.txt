@@ -69,6 +69,21 @@ te_seabed_policy_unilateral_display = {
 	country_seabed_unilateral_relations_add = -10
 }
 
+# The basin's grade (item 2 of the 2026-12-18 proposals; global_commons.md
+# § "Basin grades"): a unit building modifier on the state's Deep-Sea Mine,
+# one for each sign, applied with multiplier = the grade as a fraction
+# (var:te_seabed_grade_x or its absolute value, kept on the state). Its one
+# refresh site is te_seabed_refresh_long_haul, beside Long-Haul.
+te_seabed_basin_grade_rich = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	building_throughput_add = 1
+}
+
+te_seabed_basin_grade_poor = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_negative.dds
+	building_throughput_add = -1
+}
+
 # The narrative events (te_seabed.4 to .8; docs/systems/mod_systems/
 # global_commons.md § "Narrative events"). Timed, from the events' options
 # only, so none needs a refresh site.
@@ -104,4 +119,50 @@ te_seabed_claims_upheld = {
 te_seabed_spill_damage = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
 	building_group_bg_fishing_throughput_add = -0.2
+}
+
+# The environmental cost (item 3 of the 2026-12-18 proposals; global_commons.md
+# § "The environmental cost").
+
+# A basin's licences in use trim fishing on every coastal state of the basin,
+# a mining country's or not. A unit state modifier, applied with multiplier =
+# the disturbance in whole percent (var:te_seabed_disturb_x); its one refresh
+# site is te_seabed_environment_state_on_action, monthly.
+te_seabed_disturbance = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_negative.dds
+	building_group_bg_fishing_throughput_add = -0.01
+}
+
+# Carbon stirred out of the seabed's sediment by a state's Deep-Sea Mine. A
+# unit state modifier, applied with multiplier = levels x
+# te_seabed_sediment_per_level (var:te_seabed_sediment_x); refreshed at the
+# same site. The emissions path reads it as any state's emissions.
+te_seabed_sediment_carbon = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
+	state_greenhouse_gas_emissions_add = 1
+}
+
+# The Arctic methane release (te_seabed.9.b): the burst denied.
+te_seabed_methane_denied = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_prestige_mult = -0.05
+}
+
+# A Lost Ecosystem (te_seabed.10.a): a marine reserve closes part of the
+# mine's ground, on the state's Deep-Sea Mine.
+te_seabed_marine_reserve = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_negative.dds
+	building_throughput_add = -0.1
+}
+
+# A Lost Ecosystem (te_seabed.10.b): the loss accepted.
+te_seabed_ecosystem_lost = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_prestige_mult = -0.03
+}
+
+# A Lost Ecosystem (te_seabed.10.c): the samples sold to a biotechnology firm.
+te_seabed_gene_library = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+	country_weekly_innovation_mult = 0.03
 }

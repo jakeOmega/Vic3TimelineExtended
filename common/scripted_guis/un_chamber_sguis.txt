@@ -2442,7 +2442,7 @@ un_chamber_vote_sgui = {
 #   op 5   request humanitarian aid
 #   op 6   charter reform (redesign phase 2)
 #
-#   The seventeen conventions, which the docket also raises (no scripted button):
+#   The eighteen conventions, which the docket also raises (no scripted button):
 #   op 7   Universal Declaration of Human Rights
 #   op 8   International Criminal Court
 #   op 9   Nuclear Non-Proliferation Treaty
@@ -2476,7 +2476,7 @@ un_chamber_vote_sgui = {
 # every effect is shared through common/scripted_triggers/un_propose_triggers.txt
 # and common/scripted_effects/un_propose_effects.txt: ops 0-6, 20-28 and 30
 # with the journal-entry buttons, so a human proposing here and an AI proposing
-# through the button grid run identical script; ops 7-19, 29 and 31-33 with the docket's
+# through the button grid run identical script; ops 7-19, 29 and 31-34 with the docket's
 # proposer events, which call the same un_propose_<key>_table the Propose
 # control does.
 #
@@ -2671,6 +2671,14 @@ un_chamber_propose_sgui = {
 				un_propose_colony_protection_available = yes
 			}
 			un_propose_colony_protection_possible = yes
+		}
+		trigger_else_if = {
+			limit = { exists = scope:op scope:op = 34 }
+			custom_tooltip = {
+				text = je_un_chamber_propose_need_seabed_conservation
+				un_propose_seabed_conservation_available = yes
+			}
+			un_propose_seabed_conservation_possible = yes
 		}
 		trigger_else_if = {
 			limit = { exists = scope:op scope:op = 18 }
@@ -2920,6 +2928,12 @@ un_chamber_propose_sgui = {
 			custom_tooltip = un_vote_initiated_tt
 			un_propose_own_motion_costs = yes
 			un_propose_colony_protection_table = yes
+		}
+		else_if = {
+			limit = { exists = scope:op scope:op = 34 }
+			custom_tooltip = un_vote_initiated_tt
+			un_propose_own_motion_costs = yes
+			un_propose_seabed_conservation_table = yes
 		}
 		else_if = {
 			limit = { exists = scope:op scope:op = 18 }
@@ -3346,6 +3360,20 @@ un_chamber_propose_row_sgui = {
 					BINDING = je_un_chamber_recommendatory
 					IN_FORCE = un_propose_colony_protection_in_force
 					AVAILABLE = un_propose_colony_protection_available
+					NO_CASE = je_un_chamber_topic_in_force
+				}
+			}
+			else_if = {
+				limit = { exists = scope:op scope:op = 34 }
+				# The Deep Seabed Conservation Convention (deep sea mining, item 3).
+				# The row is hidden under the disabled Global Commons rule
+				# (un_chamber_global_commons_rule_sgui).
+				un_chamber_propose_convention_row = {
+					NAME = je_un_chamber_propose_topic_seabed_conservation
+					TOPIC = seabed_conservation
+					BINDING = je_un_chamber_recommendatory
+					IN_FORCE = un_propose_seabed_conservation_in_force
+					AVAILABLE = un_propose_seabed_conservation_available
 					NO_CASE = je_un_chamber_topic_in_force
 				}
 			}
@@ -3866,6 +3894,10 @@ un_chamber_propose_ready_sgui = {
 			limit = { exists = scope:op scope:op = 33 }
 			un_propose_colony_protection_available = yes
 		}
+		trigger_else_if = {
+			limit = { exists = scope:op scope:op = 34 }
+			un_propose_seabed_conservation_available = yes
+		}
 		trigger_else = {
 			always = no
 		}
@@ -4035,6 +4067,11 @@ un_chamber_propose_shelved_sgui = {
 			NOT = { un_propose_colony_protection_available = yes }
 			NOT = { un_propose_colony_protection_in_force = yes }
 		}
+		trigger_else_if = {
+			limit = { exists = scope:op scope:op = 34 }
+			NOT = { un_propose_seabed_conservation_available = yes }
+			NOT = { un_propose_seabed_conservation_in_force = yes }
+		}
 		trigger_else = {
 			always = no
 		}
@@ -4187,7 +4224,7 @@ un_chamber_propose_intro_sgui = {
 				custom_tooltip_no_bullet = je_un_chamber_propose_next_unknown
 			}
 			# A held floor greys every row's button; it is said here, once,
-			# rather than on each of the thirty-four rows.
+			# rather than on each of the thirty-five rows.
 			if = {
 				limit = {
 					has_global_variable = un_vote_active

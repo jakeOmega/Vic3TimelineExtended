@@ -529,6 +529,16 @@
 			}
 		}
 	}
+	scaling_modifiers_while_active = {
+		modifier = un_seabed_conservation_modifier
+		value = {
+			value = 0
+			if = {
+				limit = { has_variable = un_seabed_conservation_modifier_on }
+				add = un_convention_multiplier
+			}
+		}
+	}
 	# The regime terms (un_regime_refresh_country decides them once an epoch
 	# and sets their presence variables): at E, the climate adaptation aid at
 	# the warming it offsets, intelligence sharing at the tier's steps above
@@ -975,7 +985,7 @@
 				}
 				# Which topics have a case for us, for a human member's overview
 				# and proposal list (un_propose_ready_snapshot): a snapshot, so
-				# the panel does not sweep thirty-four topics every frame.
+				# the panel does not sweep thirty-five topics every frame.
 				if = {
 					limit = {
 						is_player = yes

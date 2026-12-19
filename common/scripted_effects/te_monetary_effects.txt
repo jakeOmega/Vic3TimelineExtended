@@ -1740,6 +1740,8 @@ te_monetary_settle_mandate_change = {
 					max = 100
 				}
 			}
+			# ...and lenders remember it (te_mon_cred_stock, #801).
+			te_mon_cred_stock_change = { ADD = te_mon_cred_stock_loosen_cost }
 			if = {
 				limit = { te_mon_mandate_loosen_steps >= 2 }
 				add_modifier = {
@@ -3753,14 +3755,16 @@ te_mon_effect_bond_support = {
 # THE NEW-CURRENCY RESET (§9.2) — what a country pays for money it has just
 # issued
 # ----------------------------------------------------------------------------
-# Scope: country. Two call sites, and they are the only ones:
+# Scope: country. Three call sites, and they are the only ones:
 #
 #   * te_inflation.1's CURRENCY REFORM option (events/te_inflation_events.txt) —
-#     the old notes called in and reissued at a new value; and
+#     the old notes called in and reissued at a new value;
 #   * the P9 DOLLARISATION EXIT in te_banking_law_change_cleanup
 #     (common/on_actions/extra_on_actions.txt) — a dollarised country enacting a
 #     monetary-policy law, which IS the act of putting a currency of its own
-#     back into people's hands.
+#     back into people's hands; and
+#   * the AI's re-founding after ten quiet years (te_mon_ai_refound_currency,
+#     te_monetary_credibility_effects.txt), the same exit without the law.
 #
 # The same economic event from two directions, so it carries the same
 # credibility price: inflation and expectations start at

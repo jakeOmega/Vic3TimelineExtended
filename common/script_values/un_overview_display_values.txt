@@ -207,7 +207,7 @@ un_disp_record_code = {
 # resolution holds the floor; 2 we wait to table again (our own tabling marks,
 # un_ga_resolution_modifier and un_request_cooldown); 3 the floor is ours:
 # un_disp_propose_ready_count topics have a case. The count is the monthly
-# snapshot (un_propose_ready_snapshot), not a live sweep of the thirty-four
+# snapshot (un_propose_ready_snapshot), not a live sweep of the thirty-five
 # topics' triggers every frame the overview is open.
 un_disp_floor_code = {
 	value = 0
@@ -849,7 +849,8 @@ un_disp_res_supermajority = {
 # 23 standing_force, 24 observer_request, 25 food_reserve, 26 ceasefire,
 # 27 development_fund, 28 referendum, then 29 narcotics, (§0.12a)
 # 30 lift_sanctions, the Global Commons' 31 antarctic and 32 asat, and the
-# solar colonization fleets' 33 colony_protection. -1 with nothing in session.
+# solar colonization fleets' 33 colony_protection, and deep sea mining's 34
+# seabed_conservation. -1 with nothing in session.
 un_disp_res_topic_code = {
 	value = -1
 	if = { limit = { un_session_topic_is = { TOPIC = condemn } } value = 0 }
@@ -874,6 +875,7 @@ un_disp_res_topic_code = {
 	if = { limit = { un_session_topic_is = { TOPIC = antarctic } } value = 31 }
 	if = { limit = { un_session_topic_is = { TOPIC = asat } } value = 32 }
 	if = { limit = { un_session_topic_is = { TOPIC = colony_protection } } value = 33 }
+	if = { limit = { un_session_topic_is = { TOPIC = seabed_conservation } } value = 34 }
 	if = { limit = { un_session_topic_is = { TOPIC = cultural_diversity } } value = 18 }
 	if = { limit = { un_session_topic_is = { TOPIC = nuclear_ban } } value = 19 }
 	if = { limit = { un_session_topic_is = { TOPIC = court_referral } } value = 20 }
@@ -907,6 +909,12 @@ un_disp_agency_unoda = {
 un_disp_agency_copuos = {
 	value = 0
 	if = { limit = { has_global_variable = un_agency_copuos } value = 1 }
+}
+# The Deep Seabed Conservation Convention (deep sea mining, item 3 of the
+# 2026-12-18 proposals).
+un_disp_agency_isa = {
+	value = 0
+	if = { limit = { has_global_variable = un_agency_isa } value = 1 }
 }
 
 # How many topics are in force, so the proposal list can say so once above
@@ -994,6 +1002,10 @@ un_disp_topics_in_force = {
 	}
 	if = {
 		limit = { un_propose_colony_protection_in_force = yes }
+		add = 1
+	}
+	if = {
+		limit = { un_propose_seabed_conservation_in_force = yes }
 		add = 1
 	}
 }

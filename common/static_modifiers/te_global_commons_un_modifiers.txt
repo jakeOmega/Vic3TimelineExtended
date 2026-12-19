@@ -100,3 +100,22 @@ un_asat_refusal_modifier = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
 	country_prestige_mult = -0.03
 }
+
+# ---- The Deep Seabed Conservation Convention (un_agency_isa) ----
+# Deep sea mining, item 3 of the 2026-12-18 proposals
+# (docs/systems/mod_systems/global_commons.md § "The Deep Seabed Conservation
+# Convention"). Its real term is not here: a party takes no new seabed
+# licences in a basin whose fishing cost is over the threshold
+# (te_seabed_conservation_barred, which the seabed allocation reads; built
+# levels are grandfathered). je_united_nations declares it at the UN's
+# enforcement (un_convention_multiplier) while the mirror is set.
+un_seabed_conservation_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_prestige_mult = 0.03
+}
+
+# Decaying penalty for refusing to table it (un_events.44, option C).
+un_seabed_conservation_refusal_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_prestige_mult = -0.03
+}
