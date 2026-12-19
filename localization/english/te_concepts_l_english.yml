@@ -441,6 +441,7 @@
  banking_restructuring_reprofiled_desc:0 "The government has stretched its debts and written part of them off. Lenders charge a little more for the risk that it will do so again."
  banking_restructuring_shut_out_desc:0 "After the government's deep default, banks and firms hold far less cash at home, and the government's credit limit has shrunk with it."
  banking_restructuring_wary_lenders_desc:0 "After the government's haircut, banks and firms hold less cash at home, and the government can borrow less against it."
+ banking_safe_haven_inflow_desc:0 "Money fleeing distressed sovereigns abroad is parking here. Lenders ask a little less of us, and some of it finds its way into asset prices."
  banking_sterilize_inflows:0 "Sterilization"
  banking_sterilize_inflows_desc:0 "$CB_STERILIZE_INFLOWS_DESC$"
  bantu_union:0 "Bantu Union"

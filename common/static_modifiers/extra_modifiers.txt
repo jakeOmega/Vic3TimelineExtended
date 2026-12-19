@@ -535,6 +535,14 @@ financial_cycle_phase_frenzy = {
 	country_finance_momentum_monthly_add = -0.2
 }
 
+# Safe-haven inflow, per index point of inflow (je_banking.txt declares it, to 10):
+# -0.1pp risk premium and +0.05 bubble pressure a month. At the cap, -1pp and +0.5.
+banking_safe_haven_inflow = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	country_risk_premium_add = -0.001
+	country_bubble_pressure_monthly_add = 0.05
+}
+
 financial_cycle_government_fiscal_policy_effect = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
 	country_finance_value_monthly_add = 1

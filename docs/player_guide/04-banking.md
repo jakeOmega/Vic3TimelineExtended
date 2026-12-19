@@ -941,6 +941,15 @@ gives +1.25% export advantage and −1.25% import advantage, and above par the
 reverse. A weak currency adds risk premium, and a fall below its three-year
 average raises prices for a while.
 
+When other countries are in distress, a great power whose own money nobody is
+worried about becomes a safe haven: its risk premium is under 1%, it doesn't
+peg to another currency, and its banking cycle isn't in Downturn or Panic. The
+money fleeing the distressed countries lands on the havens in proportion to
+their GDP. It raises a floating haven's exchange-rate target by up to 10 points, and the
+Safe-Haven Inflow modifier on the Banking entry takes up to 1% off its risk
+premium and adds up to 0.5 bubble pressure a month. In a world-wide crisis, the
+havens' own boom is worth watching.
+
 Capital Controls, an External & Currency tool for 2 points, cut to a quarter
 how far the gap between your rate and the world's moves money across the
 border, in or out: the exchange rate on a floating currency, gold and Peg

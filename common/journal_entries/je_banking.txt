@@ -711,6 +711,26 @@
 		}
 	}
 
+	# Safe-haven inflow (Banking proposal item 4): while the distressed
+	# sovereigns' money lands here, lenders ask a little less and some of it
+	# feeds the bubble. One unit per index point of inflow, which
+	# te_monetary_refresh_safe_haven writes (te_monetary_fx_effects.txt) and the
+	# exchange-rate target also reads (te_mon_fx_term_haven).
+	scaling_modifiers_while_active = {
+		modifier = banking_safe_haven_inflow
+		value = {
+			value = 0
+			if = {
+				limit = {
+					te_mon_full_system = yes
+					has_variable = te_mon_haven_inflow
+					has_variable = finance_cycle_value
+				}
+				add = var:te_mon_haven_inflow
+			}
+		}
+	}
+
 	# `immediate` runs on the entry's first activation and again on every copy
 	# of it that a revolution's winner inherits. That second run comes after the
 	# loser's variables have been merged into the winner, and the inherited copy
