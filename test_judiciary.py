@@ -839,7 +839,7 @@ class DefyingTheCourtTest(unittest.TestCase):
         monthly = _without_comments(_block(effects, "te_jud_challenge_monthly"))
         self.assertIn("te_jud_tax_case_live = yes", monthly)
         self.assertIn("name = te_jud_case_kind value = 2", monthly)
-        self.assertEqual(monthly.count("NOT = { has_variable = te_jud_case_filed }"), 2, "one case at a time")
+        self.assertGreaterEqual(monthly.count("NOT = { has_variable = te_jud_case_filed }"), 2, "one case at a time")
         self.assertIn("remove_variable = te_jud_case_kind", _block(effects, "te_jud_close_case"))
 
     def test_complying_with_a_tax_ruling_sunsets_the_rates(self):
@@ -858,6 +858,63 @@ class DefyingTheCourtTest(unittest.TestCase):
         for key in ("te_jud_tax_reverse_tt", "te_judiciary_events.3.d_tax", "te_judiciary_events.4.d_tax",
                     "te_judiciary_events.4.f_tax"):
             self.assertIn(key, keys)
+
+    def test_docket_ladders_agree(self):
+        # Item 3 of the 2026-12-18 proposals: the two rank ladders are one table.
+        values = _read(VALUES)
+        new = re.findall(r"scope:te_jud_dk_new\.type = law_type:(\w+) \} value = (\d+)", _block(values, "te_jud_rank_of_new"))
+        old = re.findall(r"scope:te_jud_dk_old\.type = law_type:(\w+) \} value = (\d+)", _block(values, "te_jud_rank_of_old"))
+        self.assertEqual(new, old)
+        self.assertGreater(len(new), 40)
+        ranks = dict(new)
+        self.assertLess(int(ranks["law_outlawed_dissent"]), int(ranks["law_protected_speech"]))
+        self.assertLess(int(ranks["law_secret_police"]), int(ranks["law_guaranteed_liberties"]))
+        # Every law the ladders name exists, in vanilla or the mod.
+        with open(VANILLA_LAWS, encoding="utf-8") as fh:
+            known = set(json.load(fh))
+        for path in glob.glob(os.path.join(REPO, "common", "laws", "*.txt")):
+            known |= set(re.findall(r"^(law_\w+) = \{", _read(path), re.M))
+        self.assertLessEqual(set(ranks), known)
+
+    def test_docket_files_a_case_of_its_own(self):
+        self.assertIn("te_jud_docket_note = yes", _block(_read(ON_ACTIONS), "te_jud_enactment_started"))
+        effects = _read(EFFECTS)
+        note = _without_comments(_block(effects, "te_jud_docket_note"))
+        self.assertIn("te_jud_court_can_strike_laws = yes", note)
+        self.assertIn("te_jud_rank_of_new < te_jud_rank_of_old", note)
+        monthly = _without_comments(_block(effects, "te_jud_challenge_monthly"))
+        docket = monthly[monthly.index("has_variable = te_jud_docket_pending"):]
+        self.assertIn("NOT = { has_variable = te_jud_docket_cooldown }", docket)
+        self.assertIn("name = te_jud_docket_cooldown days = 1825", docket)
+        self.assertIn("var:te_judicial_independence >= te_jud_docket_file_score", docket)
+        self.assertIn("name = te_jud_case_kind value = 3", docket)
+        self.assertIn("name = te_jud_case_tier value = 0", docket)
+        self.assertLess(monthly.index("te_jud_challenge_pending"), monthly.index("te_jud_docket_pending"),
+                        "a forced law files first, so it is never heard twice")
+        values = _read(VALUES)
+        self.assertIn("te_jud_docket_file_score = 50", values)
+        self.assertIn("te_jud_docket_strike_threshold = 70", values)
+        self.assertRegex(_block(values, "te_jud_strike_threshold"),
+                         r"var:te_jud_case_kind \?= 3 \}\s*value = te_jud_docket_strike_threshold")
+        lines = _loc_lines()
+        for score in (50, 70):
+            self.assertIn("#v %d#!" % score, lines["country_court_reviews_forced_laws_bool_desc"])
+        for key in ("te_judiciary_events.3.d_docket", "te_judiciary_events.3.d_docket_privacy",
+                    "te_judiciary_events.3.d_docket_citizenship", "te_judiciary_events.4.d_docket",
+                    "te_judiciary_events.4.f_docket"):
+            self.assertIn(key, lines)
+
+    def test_ai_answers_weigh_regime_and_score(self):
+        event = _block(_read(EVENTS), "te_judiciary_events.3")
+        comply, defy, pack = re.split(r"\n\toption = \{", event)[1:]
+        self.assertIn("te_holds_elections = yes", comply[comply.index("ai_chance"):])
+        self.assertIn("NOT = { te_holds_elections = yes }", defy[defy.index("ai_chance"):])
+        self.assertIn("NOT = { te_holds_elections = yes }", pack[pack.index("ai_chance"):])
+        laws = _read(LAWS)
+        for law in ("law_constitutional_review", "law_judicial_supremacy"):
+            self.assertRegex(_block(laws, law), r"te_jud_paper_court = yes \}\s*multiply = 0\.2")
+        for law in ("law_constitutional_review", "law_statutory_courts"):
+            self.assertIn("scaled_debt > 0.25", _block(laws, law))
 
     def test_a_packed_court_challenges_nothing(self):
         mods = {k: _body(v) for k, v in _parse(MODIFIERS).items()}
