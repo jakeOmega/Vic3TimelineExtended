@@ -63,6 +63,8 @@ concept_fossil_transition = {}
 concept_nuclear_program = {}
 concept_nuclear_strike = {}
 concept_nuclear_stockpile = {}
+# Where a country keeps its ICBMs (nuclear_missile_field_values.txt, 2026-12-19).
+concept_missile_field = {}
 # Nuclear Weapons panel (je_nuclear_program): the terms its overview and How
 # Nuclear Weapons Work name.
 concept_nuclear_taboo = {}

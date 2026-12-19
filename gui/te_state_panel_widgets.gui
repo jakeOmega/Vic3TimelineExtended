@@ -2754,6 +2754,112 @@ types te_state_panel_widget_types
 				}
 			}
 
+			### MISSILE FIELD (2026-12-19, nuclear_missile_field_values.txt): the
+			### state's missile field, to its owner alone (hidden from every other
+			### country: docs/superpowers/specs/2026-12-19-nuclear-missile-fields-design.md
+			### § 5), while it has one or the owner fields the ICBM leg. Build and
+			### Dismantle add or take one level (nuclear_missile_field_sguis.txt).
+			te_state_tile = {
+				visible = "[And( State.GetOwner.IsLocalPlayer, GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('nd_mf_tile_shown'), '(CFixedPoint)0') )]"
+				tooltip = "TE_STATE_MISSILE_FIELD_TT"
+
+				blockoverride "texture" {
+					texture = "gfx/interface/icons/invention_icons/ICBMs.dds"
+				}
+
+				blockoverride "name" {
+					text = "TE_STATE_MISSILE_FIELD_STATUS"
+				}
+
+				blockoverride "rows" {
+					te_state_tile_row = {
+						blockoverride "row_label" {
+							text = "TE_STATE_MF_ROW_LEVELS"
+						}
+						blockoverride "row_value" {
+							raw_text = "#v [State.MakeScope.ScriptValue('nd_mf_state_levels')|0]#!"
+						}
+					}
+
+					te_state_tile_row = {
+						visible = "[GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('nd_mf_state_building'), '(CFixedPoint)0')]"
+						blockoverride "row_label" {
+							text = "TE_STATE_MF_ROW_BUILDING"
+						}
+						blockoverride "row_value" {
+							text = "TE_STATE_MF_ROW_BUILDING_VALUE"
+						}
+					}
+
+					te_state_tile_row = {
+						visible = "[GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('nd_mf_state_building'), '(CFixedPoint)0')]"
+						blockoverride "row_label" {
+							text = "TE_STATE_MF_ROW_READY_IN"
+						}
+						blockoverride "row_value" {
+							text = "TE_STATE_MF_ROW_READY_IN_VALUE"
+						}
+					}
+
+					te_state_tile_row = {
+						blockoverride "row_label" {
+							text = "TE_STATE_MF_ROW_CAPACITY"
+						}
+						blockoverride "row_value" {
+							raw_text = "#v [State.MakeScope.ScriptValue('nd_mf_state_capacity')|0]#!"
+						}
+					}
+
+					te_state_tile_row = {
+						blockoverride "row_label" {
+							text = "TE_STATE_MF_ROW_UPKEEP"
+						}
+						blockoverride "row_value" {
+							raw_text = "@money![State.MakeScope.ScriptValue('nd_mf_state_upkeep_year')|D]"
+						}
+					}
+
+					### The two buttons side by side in a fixed box (the rows
+					### block holds no flowcontainer of its own).
+					widget = {
+						size = { 170 26 }
+
+						button = {
+							using = default_button_action
+							size = { 82 26 }
+							enabled = "[GetScriptedGui('nd_mf_build_sgui').IsValid( GuiScope.SetRoot( State.MakeScope ).End )]"
+							onclick = "[GetScriptedGui('nd_mf_build_sgui').Execute( GuiScope.SetRoot( State.MakeScope ).End )]"
+							tooltip = "[Concatenate( GetScriptedGui('nd_mf_build_sgui').IsValidTooltip( GuiScope.SetRoot( State.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('nd_mf_build_sgui').ExecuteTooltip( GuiScope.SetRoot( State.MakeScope ).End ) ) )]"
+
+							textbox = {
+								parentanchor = center
+								align = center|nobaseline
+								autoresize = yes
+								max_width = 76
+								text = "TE_STATE_MF_BUILD"
+							}
+						}
+
+						button = {
+							using = default_button_action
+							position = { 88 0 }
+							size = { 82 26 }
+							enabled = "[GetScriptedGui('nd_mf_dismantle_sgui').IsValid( GuiScope.SetRoot( State.MakeScope ).End )]"
+							onclick = "[GetScriptedGui('nd_mf_dismantle_sgui').Execute( GuiScope.SetRoot( State.MakeScope ).End )]"
+							tooltip = "[Concatenate( GetScriptedGui('nd_mf_dismantle_sgui').IsValidTooltip( GuiScope.SetRoot( State.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('nd_mf_dismantle_sgui').ExecuteTooltip( GuiScope.SetRoot( State.MakeScope ).End ) ) )]"
+
+							textbox = {
+								parentanchor = center
+								align = center|nobaseline
+								autoresize = yes
+								max_width = 76
+								text = "TE_STATE_MF_DISMANTLE"
+							}
+						}
+					}
+				}
+			}
+
 			### UN MISSION (UN redesign phase 6; phase 7 added the electoral
 			### kind and the Standing UN Force's line in the tooltip)
 			### One tile while an active UN mission works in this state: its

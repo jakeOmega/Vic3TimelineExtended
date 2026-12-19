@@ -1,0 +1,27 @@
+﻿# Nuclear missile fields (nuclear_missile_field_values.txt explains them).
+
+# State scope: the field here is its owner's (built by the country that holds
+# the state now).
+nd_mf_owned_by_owner = {
+	has_variable = nd_mf_owner
+	exists = owner
+	owner = var:nd_mf_owner
+}
+
+# State scope: a field built by an earlier owner, which went with the state.
+# False with no field.
+nd_mf_left_by_other = {
+	trigger_if = {
+		limit = { has_variable = nd_mf_owner }
+		NOT = { owner = var:nd_mf_owner }
+	}
+	trigger_else = {
+		always = no
+	}
+}
+
+# Country scope: at least one ready level.
+nd_mf_has_ready_field = {
+	has_variable = nd_mf_cap
+	var:nd_mf_cap > 0
+}

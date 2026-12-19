@@ -784,7 +784,7 @@ nd_focus_grants_2 = {
 	random_valid = no
 
 	text = {
-		trigger = { nd_fields_icbms = yes }
+		trigger = { nd_has_icbm_leg = yes }
 		localization_key = nd_w_focus_grants_fielded
 	}
 	text = {

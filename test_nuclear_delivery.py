@@ -55,7 +55,7 @@ ALLOWED = {
     ("common/script_values/te_pa_gen_values.txt", "te_pa_gen_research_now"):
         "knowledge: which technology the country is researching, with its prerequisites named, so a firm's "
         "research grant can go there (Private Actors spec § 10.2; gen_private_actors.py)",
-    ("common/scripted_triggers/nuclear_deterrence_triggers.txt", "nd_fields_icbms"):
+    ("common/scripted_triggers/nuclear_deterrence_triggers.txt", "nd_has_icbm_leg"):
         "the trigger's bridge: until the delivery migration has run, a save's legs are its technologies "
         "(phase 2 plan D7)",
     ("common/scripted_triggers/nuclear_deterrence_triggers.txt", "nd_fields_missile_submarines"):
@@ -129,10 +129,14 @@ class TestDeliveryTriggers(unittest.TestCase):
     def test_icbm_trigger(self):
         # Phase 2 (plan D7): the fielded variable, or the technology until
         # the delivery migration has run.
-        body = squash(block(self.triggers, "nd_fields_icbms"))
+        body = squash(block(self.triggers, "nd_has_icbm_leg"))
         self.assertEqual("custom_tooltip = { text = nd_tt_fields_icbms OR = { has_variable = nd_icbms_fielded "
                          "AND = { NOT = { has_global_variable = nd_delivery_migrated } "
                          "has_technology_researched = ICBMs } } }", body)
+        # Ready to fire (missile fields, 2026-12-19): the leg and a ready field once the world's are seeded.
+        self.assertEqual(squash(block(self.triggers, "nd_fields_icbms")),
+                         "nd_has_icbm_leg = yes custom_tooltip = { text = nd_tt_fields_icbms_ready OR = { "
+                         "NOT = { has_global_variable = nd_mf_seeded } nd_mf_has_ready_field = yes } }")
 
     def test_submarine_trigger_needs_a_coast(self):
         # The coast stays outside the bridge: a fielded leg lapses without one
@@ -195,10 +199,11 @@ class TestIcbmReaders(unittest.TestCase):
             self.assertIn("nd_fields_icbms = yes", squash(block(self.triggers, name)), name)
 
     def test_values(self):
-        self.assertIn("limit = { nd_fields_icbms = yes } value = nd_exposure_factor_icbms_held",
-                      squash(block(self.values, "nd_exposure_factor_icbms")))
-        # The counterforce ratio's +0.5 comes through the declared force (Task 3).
-        self.assertIn("limit = { nd_fields_icbms = yes } value = 1", squash(block(self.values, "nd_icbm_force_value")))
+        self.assertIn("limit = { nd_fields_icbms = yes } value = 1 subtract = nd_exposure_factor_icbms_held "
+                      "multiply = nd_mf_cover", squash(block(self.values, "nd_exposure_factor_icbms")))
+        # The counterforce ratio's +0.5 comes through the declared force (Task 3), at the fields' cover.
+        self.assertIn("limit = { nd_fields_icbms = yes } value = nd_mf_cover",
+                      squash(block(self.values, "nd_icbm_force_value")))
 
     def test_incidents_and_the_attack_line(self):
         events = squash(strip_comments(read(INCIDENT_EVENTS)))
@@ -295,14 +300,15 @@ class TestPrecisionWeapons(unittest.TestCase):
         self.assertIn("scaling_modifiers_while_active = { modifier = nd_icbm_force "
                       "value = { value = nd_icbm_force_value } }", journal)
         self.assertEqual(squash(block(self.values, "nd_icbm_force_value")),
-                         "value = 0 if = { limit = { nd_fields_icbms = yes } value = 1 }")
+                         "value = 0 if = { limit = { nd_fields_icbms = yes } value = nd_mf_cover }")
 
     def test_fallback_is_one_switch(self):
         self.assertEqual(squash(block(self.triggers, "nd_icbm_force_declared_reads")), "always = yes")
         guard = "if = { limit = { NOT = { nd_icbm_force_declared_reads = yes } nd_fields_icbms = yes } add = %s }"
-        for text, name, value in ((self.values, "nd_k_ratio", "nd_icbm_force_k_ratio"),
-                                  (self.extra, "nuclear_strike_attack_rating", "nd_icbm_force_attack_success"),
-                                  (self.extra, "nuclear_program_display_attack_rating", "nd_icbm_force_attack_success")):
+        for text, name, value in ((self.values, "nd_k_ratio", "nd_icbm_force_k_ratio_now"),
+                                  (self.extra, "nuclear_strike_attack_rating", "nd_icbm_force_attack_success_now"),
+                                  (self.extra, "nuclear_program_display_attack_rating",
+                                   "nd_icbm_force_attack_success_now")):
             self.assertIn(guard % value, squash(block(text, name)), name)
 
     def test_every_vs_exposure_takes_its_enemys_accuracy(self):
@@ -319,9 +325,9 @@ class TestPrecisionWeapons(unittest.TestCase):
             body = squash(block(self.values, f"nd_accuracy_mult_{scope}"))
             self.assertEqual(body, "value = 1 if = { limit = { nd_fields_icbms = yes "
                                    f"{saved} = {{ modifier:country_nd_silo_penetration_add > 0 }} }} "
-                                   f"value = nd_exposure_factor_icbms {saved} = {{ "
+                                   f"value = nd_exposure_factor_icbms_held {saved} = {{ "
                                    "add = modifier:country_nd_silo_penetration_add } "
-                                   "divide = nd_exposure_factor_icbms }", scope)
+                                   "divide = nd_exposure_factor_icbms_held }", scope)
 
     def test_mirror_gives_the_spec_figures(self):
         # Spec §3.4: a full triad with missile defense goes from 17.9% to

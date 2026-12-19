@@ -210,7 +210,8 @@ weekly total, and each readiness choice and investment row its own weekly cost.
 | Hardening | About 0.16% per level |
 | Automatic Retaliation | About 0.16% |
 | Missile submarines | 0.12–0.3%, rising with arsenal size |
-| Cap | About 2.4% |
+| Missile Fields | About 0.05% per level, up to 0.1% in a remote state |
+| Cap | About 3.4% |
 
 ### Survivability, reliability and crew strain
 
@@ -282,6 +283,23 @@ counts your own forces as they are against the world's estimate of its arsenal:
 it reads "about", since a rival holding more than the estimate would destroy
 more.
 
+### Missile Fields
+
+Once your program has fielded ICBMs, its missiles stand in Missile Fields:
+silos built level by level in your own states, from the Missile Field card on
+a state's Overview. Each level holds 10 missiles and a state takes up to 5. A
+level costs 0.5% of GDP and takes a year to build, and then about 0.05% of GDP
+a year to keep. Both double in a state outside your capital's strategic region
+with fewer than 500,000 people (each counts half). Dismantling a level is free.
+The program's first fields are placed for you; move them by dismantling in one
+state and building in another.
+
+The ICBMs' global reach and the fast launch authorities need one ready level.
+Their added strike success, counterforce ratio and protection from a first
+strike grow with the share of your warheads the fields hold, shown as cover on
+the Missile Fields row in Forces. No other country can see your fields, and a
+state you lose takes its field with it.
+
 ### Delivery capability and home defense
 
 A strike lands with the attacker's delivery capability minus the target state's
@@ -290,7 +308,7 @@ defense, never below 5% and never above 100%.
 | Delivery | Bonus | Defense | Bonus |
 |---|---|---|---|
 | Nuclear Weapons | +100% | Military Aviation | +25% |
-| The ICBM force, while ICBMs are fielded | +50% | Radar | +25% |
+| The ICBM force, while ICBMs are fielded, by the fields' cover | +50% | Radar | +25% |
 | Hypersonic Weapons | +50% | Missile Defense Systems | +50% |
 | Orbital Weapon Platforms | +50% | Directed Energy Defenses | +50% |
 | Heightened readiness | +5% | Orbital Weapon Platforms | +50% |
