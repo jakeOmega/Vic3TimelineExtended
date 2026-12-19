@@ -1148,6 +1148,12 @@ te_seabed_weight_set = {
 		limit = { has_variable = te_seabed_relinq_$B$ }
 		set_variable = { name = te_seabed_w_$B$ value = 0 }
 	}
+	# A Deep Seabed Conservation Convention party, in a basin over the
+	# fishing-cost threshold: no weight there (built levels are grandfathered).
+	if = {
+		limit = { te_seabed_conservation_barred = { B = $B$ } }
+		set_variable = { name = te_seabed_w_$B$ value = 0 }
+	}
 }
 
 # Country scope: a coastal country that only waits (te_seabed_wpart, the
@@ -1530,6 +1536,12 @@ te_seabed_set_floor = {
 			multiply = te_seabed_floor_keep
 			floor = yes
 		}
+	}
+	# No floor keeps a conservation party's unbuilt claims in a basin over the
+	# fishing-cost threshold (te_seabed_conservation_barred).
+	if = {
+		limit = { te_seabed_conservation_barred = { B = $B$ } }
+		set_variable = { name = te_seabed_fprot_$B$ value = 0 }
 	}
 	set_variable = {
 		name = te_seabed_floor_$B$
@@ -3165,6 +3177,23 @@ te_seabed_world_totals = {
 	else_if = {
 		limit = { has_global_variable = te_seabed_full_$B$ }
 		remove_global_variable = te_seabed_full_$B$
+	}
+	# The basin over the fishing-cost threshold (te_seabed_over_$B$): the Deep
+	# Seabed Conservation Convention bars its parties' new licences here from
+	# the next sharing (te_seabed_conservation_barred), and a basin newly over
+	# it puts the convention on the UN's docket (item 18) while it is not in
+	# force.
+	if = {
+		limit = { te_seabed_basin_disturb_pct_$B$ >= te_seabed_conservation_threshold_pct }
+		if = {
+			limit = { NOT = { has_global_variable = te_seabed_over_$B$ } }
+			set_global_variable = te_seabed_over_$B$
+			te_seabed_un_on_threshold = yes
+		}
+	}
+	else_if = {
+		limit = { has_global_variable = te_seabed_over_$B$ }
+		remove_global_variable = te_seabed_over_$B$
 	}
 }
 

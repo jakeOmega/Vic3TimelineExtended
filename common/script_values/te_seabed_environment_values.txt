@@ -74,6 +74,78 @@ te_seabed_state_disturb_pct = {
 	min = 0
 }
 
+# ---- The Deep Seabed Conservation Convention (un_agency_isa) ----
+# A basin's fishing cost at or over this many percent is "over the threshold":
+# the convention's docket item (18) opens, and its parties take no new
+# licences there (te_seabed_conservation_barred). Half the pool in use in most
+# basins, a third in the Pacific.
+te_seabed_conservation_threshold_pct = 5
+
+# No scope: basin <b>'s fishing cost in whole percent, as
+# te_seabed_state_disturb_pct gives it on the basin's coasts.
+te_seabed_basin_disturb_pct_pacific = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_seabed_records_pacific }
+		value = global_var:te_seabed_records_pacific
+		divide = te_seabed_pool_pacific
+		max = 1
+		multiply = {
+			value = te_seabed_disturb_max_pct
+			add = te_seabed_disturb_plume_pct
+		}
+	}
+	min = 0
+}
+
+te_seabed_basin_disturb_pct_atlantic = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_seabed_records_atlantic }
+		value = global_var:te_seabed_records_atlantic
+		divide = te_seabed_pool_atlantic
+		max = 1
+		multiply = te_seabed_disturb_max_pct
+	}
+	min = 0
+}
+
+te_seabed_basin_disturb_pct_indian = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_seabed_records_indian }
+		value = global_var:te_seabed_records_indian
+		divide = te_seabed_pool_indian
+		max = 1
+		multiply = te_seabed_disturb_max_pct
+	}
+	min = 0
+}
+
+te_seabed_basin_disturb_pct_arctic = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_seabed_records_arctic }
+		value = global_var:te_seabed_records_arctic
+		divide = te_seabed_pool_arctic
+		max = 1
+		multiply = te_seabed_disturb_max_pct
+	}
+	min = 0
+}
+
+te_seabed_basin_disturb_pct_southern = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_seabed_records_southern }
+		value = global_var:te_seabed_records_southern
+		divide = te_seabed_pool_southern
+		max = 1
+		multiply = te_seabed_disturb_max_pct
+	}
+	min = 0
+}
+
 # ---- Sediment carbon ----
 # Each worked Deep-Sea Mine level stirs carbon out of the seabed's sediment:
 # 0.3 a level in state_greenhouse_gas_emissions_add's units, a twentieth of a

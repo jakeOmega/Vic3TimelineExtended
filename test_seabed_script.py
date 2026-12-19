@@ -773,7 +773,7 @@ class PanelDataTest(unittest.TestCase):
         loss = strip_comments(block(read(VALUES), "te_seabed_jan_loss_southern"))
         self.assertIn("multiply = te_seabed_floor_keep", loss)
         self.assertIn("te_seabed_southern_barred", loss)
-        self.assertIn("te_seabed_floor_void = yes", strip_comments(block(read(VALUES), "te_seabed_jan_loss_pacific")))
+        self.assertIn("te_seabed_floor_void_pacific = yes", strip_comments(block(read(VALUES), "te_seabed_jan_loss_pacific")))
 
     def test_recording_writes_queued_per_basin(self):
         rec = strip_comments(block(read(EFFECTS), "te_seabed_record_country"))

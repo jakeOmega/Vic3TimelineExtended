@@ -906,6 +906,20 @@ un_lean_interests = {
 		if = { limit = { sr_fl_strength_total >= 200 } add = -10 }
 	}
 	else_if = {
+		# The Deep Seabed Conservation Convention (deep sea mining, item 3): a
+		# country whose fisheries pay for the plumes wants it; one with no
+		# licences gives nothing up; a licence holder would rather keep
+		# claiming.
+		limit = { scope:un_resolution ?= { has_tag = un_topic_seabed_conservation } }
+		if = { limit = { te_seabed_conservation_fisheries_hurt = yes } add = 15 }
+		if = { limit = { has_global_variable = un_dkt_seabed_pending } add = 5 }
+		if = {
+			limit = { te_seabed_holds_licences = yes }
+			add = -20
+		}
+		else = { add = 5 }
+	}
+	else_if = {
 		# Physical protection of nuclear material (nuclear_crisis_design.md
 		# §0.10 step 5): whoever has had a loose warhead turned on it wants
 		# every stock guarded; armed states and those living with terrorism

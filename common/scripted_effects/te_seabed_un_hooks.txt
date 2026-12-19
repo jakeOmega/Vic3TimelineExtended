@@ -185,3 +185,21 @@ te_seabed_un_on_policy_change = {
 		custom_tooltip = te_seabed_party_cooldown_tt
 	}
 }
+
+# A basin has just passed the fishing-cost threshold (te_seabed_world_totals):
+# the situation "A seabed basin over its fishing cost" (the docket's item 18,
+# un_docket_effects.txt), which raises the Deep Seabed Conservation Convention
+# while it is not in force. The flag waits two years for a free floor, as the
+# anti-satellite strike's does.
+#   un_dkt_seabed_pending (global, 730 days)
+# Scope: any
+te_seabed_un_on_threshold = {
+	if = {
+		limit = {
+			has_global_variable = un_founded
+			te_global_commons_enabled = yes
+			NOT = { has_global_variable = un_agency_isa }
+		}
+		set_global_variable = { name = un_dkt_seabed_pending value = 1 days = 730 }
+	}
+}

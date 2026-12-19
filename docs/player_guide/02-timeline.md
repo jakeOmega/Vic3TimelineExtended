@@ -409,7 +409,10 @@ fishing on every coast of that basin, your neighbors' as well as yours, in step
 with how much of the basin's pool is in use: -10% at a full pool, -15% in the
 Pacific, where the plumes reach the tuna grounds (Seabed Mining Disturbance in
 a fishing building's throughput). Each Deep-Sea Mine level also stirs carbon
-out of the seabed's sediment, which counts in your emissions.
+out of the seabed's sediment, which counts in your emissions. Once a basin's
+fishing cost reaches 5%, the UN can take up the Deep Seabed Conservation
+Convention, whose parties take no new licenses in such a basin (see
+[The seabed conservation convention](10-united-nations.md#the-seabed-conservation-convention)).
 
 An event announces the seabed rush when the first coastal country researches
 Abyssal Plain Mining. After that, a notification tells you when a country wins

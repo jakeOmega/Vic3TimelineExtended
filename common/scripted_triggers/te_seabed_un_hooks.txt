@@ -51,3 +51,77 @@ te_seabed_reserved_half_eligible = {
 te_seabed_southern_barred = {
 	te_antarctic_treaty_party = yes
 }
+
+# ---- The Deep Seabed Conservation Convention (un_agency_isa) ----
+# Deep sea mining, item 3 of the 2026-12-18 proposals. A party holds no new
+# licences in a basin over the fishing-cost threshold
+# (te_seabed_over_<basin>, set by the yearly world totals): its weight there
+# is 0 at each sharing and no floor keeps its unbuilt claims, as the Antarctic
+# Treaty does for the Southern. Built levels are grandfathered by the
+# allocation. Non-parties are not bound. While the convention is not in force
+# nobody is barred.
+
+# A party to the convention in force: its member modifier, or its mirror.
+# Scope: country
+te_seabed_conservation_party = {
+	has_global_variable = un_agency_isa
+	has_variable = un_seabed_conservation_modifier_on
+}
+
+# No scope: basin $B$'s fishing cost is over the threshold.
+te_seabed_basin_over_threshold = {
+	has_global_variable = te_seabed_over_$B$
+}
+
+# A party, in basin $B$ over the threshold. Scope: country
+te_seabed_conservation_barred = {
+	te_seabed_basin_over_threshold = { B = $B$ }
+	te_seabed_conservation_party = yes
+}
+
+# Some basin is over the threshold. No scope.
+te_seabed_any_basin_over_threshold = {
+	OR = {
+		has_global_variable = te_seabed_over_pacific
+		has_global_variable = te_seabed_over_atlantic
+		has_global_variable = te_seabed_over_indian
+		has_global_variable = te_seabed_over_arctic
+		has_global_variable = te_seabed_over_southern
+	}
+}
+
+# The convention's AI lean (un_dossier_values.txt). Scope: country
+# A coastal state of ours on a basin over the threshold: our fisheries pay.
+te_seabed_conservation_fisheries_hurt = {
+	any_scope_state = {
+		is_coastal = yes
+		has_variable = te_seabed_disturb_x
+		var:te_seabed_disturb_x >= te_seabed_conservation_threshold_pct
+	}
+}
+
+# Licences held anywhere, as of the last sharing (te_seabed_held_<basin>).
+te_seabed_holds_licences = {
+	OR = {
+		AND = {
+			has_variable = te_seabed_held_pacific
+			var:te_seabed_held_pacific > 0
+		}
+		AND = {
+			has_variable = te_seabed_held_atlantic
+			var:te_seabed_held_atlantic > 0
+		}
+		AND = {
+			has_variable = te_seabed_held_indian
+			var:te_seabed_held_indian > 0
+		}
+		AND = {
+			has_variable = te_seabed_held_arctic
+			var:te_seabed_held_arctic > 0
+		}
+		AND = {
+			has_variable = te_seabed_held_southern
+			var:te_seabed_held_southern > 0
+		}
+	}
+}
