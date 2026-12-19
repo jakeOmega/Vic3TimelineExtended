@@ -401,7 +401,7 @@ open to it.
 | Grant it independence | nothing | +1 stability a month for 8 months; the new country starts slightly less friendly. |
 | Round Table Conference | none of the territory's people severely unaccepted, and more than 200 authority; grayed with the reason otherwise | +1 stability a month for 12 months; Intelligentsia approve, Landowners disapprove; the new country starts friendlier. |
 | Home rule | you are no one's subject | The territory becomes a country under your protection, a protectorate: it counts as a colonial subject, so the entry runs on and the subject feels its pressure. +1 stability a month for 4 months; relations start 20 higher; your own people there stay. |
-| Planned Full Decolonization, under The Whole Empire | nothing | Every territory goes at once, after a popup that lists them; the new countries start resentful. |
+| Planned Full Decolonization, under The Whole Empire | not already under way | Every territory goes, one every three months, the least loyal first, after a popup that lists them; a territory that has left your hands or can no longer be released by its turn is passed over. The new countries start resentful. |
 
 <!-- screenshot: the popup for one territory, with Grant it independence, the Round Table Conference grayed with its reason, and Reconsider -->
 
@@ -540,7 +540,7 @@ when your own people are a tenth or more of the territory, its settlers.
 | Let them go | The country forms now, as in Blood in the Colonies' release: Colonial War Weariness, the Armed Forces disapprove, the Intelligentsia approve, five months of +1 stability. |
 | Negotiate the handover | A Round Table release with the declared government as your partner, whatever its acceptance: +1 stability a month for 12 months and friendlier relations. It costs 100 authority, easing over a year. Under Neocolonialism it goes on your economic terms instead. |
 | Home rule | As the Home rule release above: the declared government rules the territory as your protectorate. Not open if you are yourself a subject. |
-| Send the army | The rebels form as a country with the territory and the neighboring states where its people are at home. The next day they open a diplomatic play against you, and about three weeks later you are at war. Until then you can still back down, which lets them go. You can fight three such wars at once; with three running the option is grayed. |
+| Send the army | The rebels form as a country with the territory and the neighboring states where its people are at home. The next day they open a diplomatic play against you, and about three weeks later you are at war. Until then you can still back down, which lets them go. You can fight three such wars at once; with three running the option is grayed, and in a collapse's declarations it is grayed too. |
 
 ### Fighting a war of independence
 
@@ -623,8 +623,12 @@ run, so you can see which one the empire is heading for.
 |---|---|---|
 | The empire holds | The bar stays at 100 for 60 consecutive months | Permanent Colonial Empire Solidified, plus a permanent modifier for your path if one program dominated. Overseas states where everyone is well accepted become homelands. After Quiet Assimilation every overseas state of 75,000 people or more does, whatever its acceptance; after The Iron Fist Holds none do, and you gain 25 infamy. You can never get the entry again. |
 | Federation | You take the Imperial Federation Act or the Civilizing Mission Compact | Imperial Federation from the decision, plus a permanent The Iron Fist (Act) or The Commonwealth Path (Compact). Well-accepted overseas states become homelands. You can never get the entry again. |
-| Collapse | The bar reaches 0 | Up to three of your territories declare independence, the one most likely to rise first, two months apart, and you can let each go, negotiate or [fight](#wars-of-independence); those that go inherit the legacy of your longest program (below). Every colonial subject gains Imperial Collapse Aftershock, a large liberty-desire increase for 20 years, and its relations with you drop by 50. The entry can't return for ten years; after that it starts again within two months if you still hold a colony or colonial subject. |
+| Collapse | The bar reaches 0 | Up to three of your territories declare independence, the one most likely to rise first, two months apart, and you can let each go, negotiate or offer home rule, but not fight: a territory that declared or that you won back in the last ten years is passed over. Those that go inherit the legacy of your longest program (below). Every colonial subject gains Imperial Collapse Aftershock, a large liberty-desire increase for 20 years, and its relations with you drop by 50. The entry can't return for ten years; after that it starts again within two months if you still hold a colony or colonial subject. During those ten years a territory with severely unaccepted people can still declare independence, at most once every four years. |
 | Voluntary end | You no longer hold any colony or colonial subject while the bar is above 0 | A decaying boost to diplomatic reputation; the event's wording depends on whether you freed colonies by choice. There is no ten-year lockout: after a year, the entry starts again within two months of your holding a colony or colonial subject. |
+
+Once you hold no territory that a collapse could free, only colonial subjects,
+the bar no longer falls: it can still rise, but it can't reach a collapse that
+would free nothing.
 
 As when it first starts, the entry doesn't start again during a civil war of
 your own. If you still hold a colony or colonial subject when the war ends, the
@@ -731,7 +735,8 @@ that isn't a great power is much less likely to fight, and one in default or
 already at war with a great power never does.
 
 An AI leans toward Planned Full Decolonization when three great powers condemn
-it or three of its colonies are badly unaccepted. One that isn't a great power
+it or three of its colonies are badly unaccepted, though a great power under that
+pressure would rather release one territory at a time. One that isn't a great power
 leans more strongly, and also when its bar is below 40, but never without one of
 those reasons. No AI plans full decolonization while two of its colonies are
 well accepted. No AI lets a colony go, by decision or in an event, during a

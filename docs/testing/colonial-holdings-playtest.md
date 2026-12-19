@@ -250,3 +250,13 @@ own entry runs. Setup: an overlord with a Colony or Protectorate subject that ho
 |---|---|---|---|
 | `decol_home_rule` | Once a game, right after the pact: the new country is our subject and a protectorate. | `decol_home_rule`, `decolonization.txt` | Home rule frees the territory outright. Make the pact a day later, from a hidden event on the empire that reads `decol_home_rule_of` on the new country. |
 
+## The pace of decolonization (2026-12-19, proposal Decolonization 1)
+
+`decolonization.md` § The Pace of Decolonization: Planned Full Decolonization in stages, a collapse's declarations with no Fight, declarations during the lockout, no fall with no territory left.
+
+### Checks
+
+| Check | Expect | If it fails |
+|---|---|---|
+| **The AI empires' shape.** An observer run, or the next play-test saves, 1930 to 1990: the release dates of the countries an empire frees (the evidence report's A4 reading: `recently_decolonized` days left). | No empire frees more than three countries on one day; Britain's and France's territories go over three or four decades; a collapse frees two or three; a country whose entry holds only subjects doesn't collapse. | One day with many: a stage of `decol_planned_step` forming several (a region), or a path this didn't touch (the Captains' Revolt's step-aside, `.75.a`). Faster than the model: the lockout's declarations, `decol_lockout_declaration_days`. |
+

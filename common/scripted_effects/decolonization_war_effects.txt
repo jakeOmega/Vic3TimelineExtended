@@ -1104,7 +1104,7 @@ decol_iw_on_secession_start = {
 # programme-month counters the successors' legacy reads stay until the wave
 # ends (decol_wave_end).
 decol_wave_start = {
-	set_variable = { name = decol_wave_left value = 3 days = 730 }
+	set_variable = { name = decol_wave_left value = decol_wave_size days = 730 }
 	trigger_event = { id = decolonization_events.77 }
 }
 

@@ -2021,10 +2021,11 @@ colonial_empire_effect_planned_decolonization = {
 			limit = { has_variable = decolonization_marker }
 			prev = { change_variable = { name = decolonization_planned_count add = 1 } }
 		}
-		# Save the largest marked state as a named scope for event placement.
+		# The first to go, the least loyal (decol_planned_step's order), as a
+		# named scope for event placement and the popup's text.
 		ordered_scope_state = {
 			limit = { has_variable = decolonization_marker }
-			order_by = state_population
+			order_by = decol_iw_rise_order
 			max = 1
 			save_scope_as = decolonization_target_state
 		}
@@ -2035,6 +2036,62 @@ colonial_empire_effect_planned_decolonization = {
 
 	# Refresh the widget's snapshot variables now rather than next month.
 	colonial_empire_refresh_display = yes
+}
+
+# Planned Full Decolonization in stages (proposal "Decolonization 1a",
+# 2026-12-19). .401.a marks each territory (decol_planned_stage, naming us) and
+# sets decol_planned_running; this releases the least loyal one now
+# (decol_iw_rise_order: the most severely unaccepted share, then the largest),
+# and the monthly on_action calls it again once decol_planned_wait
+# (decol_planned_stage_days) has run out, until none is left. Until 2026-12-19
+# .401.a released every territory on one day (Britain freed fifteen countries
+# on ~1946.3.18 in the owner's Ottoman game). A marked territory that has
+# changed hands or stopped being eligible is skipped. The decolonization rule
+# switched off ends the programme with nothing more released. Scope: the
+# empire.
+decol_planned_step = {
+	if = {
+		limit = {
+			has_game_rule = decolonization_enabled
+			any_scope_state = { decol_planned_due = yes }
+		}
+		ordered_scope_state = {
+			limit = { decol_planned_due = yes }
+			order_by = decol_iw_rise_order
+			max = 1
+			save_scope_as = decol_planned_next
+		}
+		# The release kind (relations -25 with each, decol_path_legacy), on us
+		# only while the country forms.
+		set_variable = decolonization_path_planned
+		scope:decol_planned_next = {
+			remove_variable = decol_planned_stage
+			set_variable = decolonization_marker
+			form_decolonized_country = yes
+		}
+		remove_variable = decolonization_path_planned
+		clear_saved_scope = decol_planned_next
+		set_variable = { name = decol_planned_wait days = decol_planned_stage_days }
+		if = {
+			limit = { has_journal_entry = je_colonial_empire }
+			colonial_empire_refresh_display = yes
+		}
+	}
+	# Nothing left (or the rule is off): the programme ends.
+	if = {
+		limit = {
+			OR = {
+				NOT = { has_game_rule = decolonization_enabled }
+				NOT = { any_scope_state = { decol_planned_due = yes } }
+			}
+		}
+		every_scope_state = {
+			limit = { has_variable = decol_planned_stage }
+			remove_variable = decol_planned_stage
+		}
+		remove_variable = decol_planned_running
+		remove_variable = decol_planned_wait
+	}
 }
 
 colonial_empire_effect_round_table = {

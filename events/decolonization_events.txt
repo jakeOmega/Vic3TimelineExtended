@@ -5028,26 +5028,18 @@ decolonization_events.401 = {
 
 		debug_log = "DECOL_DEBUG: decolonization_events.401 option A (proceed) selected"  # DEBUG_DECOLONIZATION_TRACE
 
-		# Release EVERY marked state — fixes the original 3-cap bug. Wrapping
-		# in custom_tooltip with a header makes the option-hover preview show
-		# the auto-generated per-state list ("for each: form a country").
+		# In stages (proposal "Decolonization 1a", 2026-12-19): the least loyal
+		# territory goes now and one more every decol_planned_stage_days, through
+		# decol_planned_step. Until then every marked state went on this day.
 		custom_tooltip = {
-			text = decolonization_confirm_planned_tt_header
+			text = decolonization_events.401.a_tt
 			every_scope_state = {
 				limit = { has_variable = decolonization_marker }
-				# Checked again as each state comes up: an earlier state's new
-				# country may already have taken this one with its region (its
-				# on_created clears the marker), and forming again from it would
-				# make that new country the "parent" of another.
-				if = {
-					limit = {
-						has_variable = decolonization_marker
-						owner = ROOT
-					}
-					form_decolonized_country = yes
-					remove_variable = decolonization_marker
-				}
+				set_variable = { name = decol_planned_stage value = root }
+				remove_variable = decolonization_marker
 			}
+			set_variable = decol_planned_running
+			decol_planned_step = yes
 		}
 		decol_record_chosen_release = yes
 		add_modifier = {
@@ -5514,6 +5506,11 @@ decolonization_events.406 = {
 				text = decolonization_events.406.c_slots_tt
 				scope:decol_iw_subject = { decol_iw_has_free_slot = yes }
 			}
+			# Not in a collapse's wave, as .70.c.
+			custom_tooltip = {
+				text = decolonization_events.70.c_wave_tt
+				scope:decol_iw_subject = { NOT = { has_variable = decol_wave_left } }
+			}
 		}
 		show_as_unavailable = { always = yes }
 		ai_chance = { base = 1 }
@@ -5679,6 +5676,12 @@ decolonization_events.70 = {
 			custom_tooltip = {
 				text = decolonization_events.70.c_slots_tt
 				decol_iw_has_free_slot = yes
+			}
+			# Not in a collapse's wave: the empire has just fallen and cannot hold
+			# its territories (proposal "Decolonization 1b", 2026-12-19).
+			custom_tooltip = {
+				text = decolonization_events.70.c_wave_tt
+				NOT = { has_variable = decol_wave_left }
 			}
 		}
 		show_as_unavailable = { always = yes }
