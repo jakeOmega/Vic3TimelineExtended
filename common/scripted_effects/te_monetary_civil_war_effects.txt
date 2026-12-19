@@ -315,6 +315,7 @@ te_monetary_inherit_central_bank = {
 	te_mon_cw_take = { VAR = te_mon_swap_recipient }
 	te_mon_cw_take_scope = { VAR = te_mon_swap_provider }
 	te_mon_cw_take = { VAR = te_mon_swap_drawn }
+	te_mon_cw_take = { VAR = te_mon_swap_size_bp }
 	te_mon_cw_take = { VAR = te_mon_lolr_ward }
 	te_mon_cw_take_scope = { VAR = te_mon_lolr_guarantor }
 	te_mon_cw_take = { VAR = te_mon_receivership }

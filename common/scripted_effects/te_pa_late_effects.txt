@@ -1,0 +1,245 @@
+﻿# Private Actors, the late-era holdings: the effects (te_pa_late_values.txt's header; docs/systems/mod_systems/
+# private_actors.md § Late-era holdings). Each holding is kept as the press is: te_pa_<h> its strength on the firm,
+# its figures the strength module's (te_pa_<h>_ceil, _price, _upk, _st, _q0, _dy and the ceiling's terms), its wait
+# after one ended te_pa_<h>_again (a month index). Company scope (scope:te_pa_home its country) unless said.
+#
+# Where they join the rest (each with its holdings in a fixed order lch, sec, lob, dat, then the Offshore Subsidiary
+# when it is built):
+#   te_pa_quarter (te_pa_core_effects.txt): te_pa_late_country_start before the walk of the firms, each firm's
+#     te_pa_late_firm_quarter after its press's, te_pa_late_country_end after the walk;
+#   the strength module (te_pa_strength_effects.txt): the buy order (first under the goal each serves, else after the
+#     others), the trends, the ceiling's terms (te_pa_ct_terms_<h>); the reserve (te_pa_strength_values.txt);
+#   the turn (te_pa_act, te_pa_trust_effects.txt): te_pa_late_act after the laboratory's founding, and diversifying;
+#   retrenchment (te_pa_retrench_step, te_pa_relief_effects.txt): each cut first, before the press; and the relief's
+#     scaling (te_pa_late_scale);
+#   the row (te_pa_row_sync, te_pa_late_row), the chips and the card (gui/te_pa_tab.gui, te_pa_cards.gui);
+#   the teardown (te_pa_late_teardown) and the clear (te_pa_late_clear).
+
+# ---------------------------------------------------------------------------
+# What they share
+# ---------------------------------------------------------------------------
+
+# Company scope, the turn. Founds one of kind H at strength te_pa_late_start, for its founding cost; the ledger says so
+# (VERB).
+te_pa_late_found = {
+	te_pa_spend_funds = { AMOUNT = te_pa_late_cost_value USE = found }
+	if = {
+		limit = { var:te_pa_spent ?= 1 }
+		set_variable = { name = te_pa_$H$ value = te_pa_late_start }
+		te_pa_ledger_firm = { VERB = $VERB$ }
+	}
+}
+
+# Company scope. Its holding of kind H has ended (decayed to 0): its record and figures go, and it founds no other of
+# the kind for te_pa_late_again_months; the ledger says so (VERB).
+te_pa_late_end = {
+	te_pa_drop = { VAR = te_pa_$H$ }
+	te_pa_strength_drop_figures = { H = $H$ }
+	set_variable = { name = te_pa_$H$_again value = te_pa_late_again_value }
+	te_pa_ledger_firm = { VERB = $VERB$ }
+}
+
+# Company scope, the quarter. Holding H's strength step (its ceiling, its upkeep paid or the holding worn unpaid, its
+# next point's price); at 0 it has ended (END its ledger verb).
+te_pa_late_quarter = {
+	if = {
+		limit = { te_pa_v_$H$ > 0 }
+		te_pa_strength_step = { H = $H$ }
+		if = {
+			limit = { te_pa_v_$H$ <= 0 }
+			te_pa_late_end = { H = $H$ VERB = $END$ }
+		}
+	}
+}
+
+# Company scope, te_pa_quarter's walk of the firms, after its press's quarter (te_pa_politics_firm_quarter).
+te_pa_late_firm_quarter = {
+	te_pa_late_quarter = { H = lch END = 281 }
+	te_pa_late_quarter = { H = sec END = 284 }
+	te_pa_late_quarter = { H = lob END = 287 }
+	te_pa_late_quarter = { H = dat END = 290 }
+}
+
+# Company scope, the turn (te_pa_act, after the laboratory's founding): the holding its goal names, where it is open
+# to it and the firm can pay for it (the design: "founding follows the goal"): A Technical Lead's the Launch Provider,
+# Security of Its Assets Abroad's the Security Contractor, A Friendly Law's the Lobbying Office, Dominance's the Data
+# Platform.
+# A move open to it but for money marks the turn short of Funds (te_pa_strength_rollover).
+te_pa_late_act = {
+	if = {
+		limit = { var:te_pa_goal ?= 7 }
+		te_pa_note_short = { VERB = found_lch }
+		if = {
+			limit = { te_pa_can_found_lch = yes }
+			te_pa_late_found = { H = lch VERB = 280 }
+		}
+	}
+	else_if = {
+		limit = { var:te_pa_goal ?= 3 }
+		te_pa_note_short = { VERB = found_sec }
+		if = {
+			limit = { te_pa_can_found_sec = yes }
+			te_pa_late_found = { H = sec VERB = 283 }
+		}
+	}
+	else_if = {
+		limit = { var:te_pa_goal ?= 4 }
+		te_pa_note_short = { VERB = found_lob }
+		if = {
+			limit = { te_pa_can_found_lob = yes }
+			te_pa_late_found = { H = lob VERB = 286 }
+		}
+	}
+	else_if = {
+		limit = { var:te_pa_goal ?= 5 }
+		te_pa_note_short = { VERB = found_dat }
+		if = {
+			limit = { te_pa_can_found_dat = yes }
+			te_pa_late_found = { H = dat VERB = 289 }
+		}
+	}
+}
+
+# Company scope, te_pa_do_diversify's turn: the first of the late kinds open to it, once every holding at home is full
+# (te_pa_dv_can_<h>). Called last in diversifying's list, after the laboratory, the foundation and the town.
+te_pa_late_diversify = {
+	if = {
+		limit = { te_pa_dv_can_lch = yes }
+		te_pa_late_found = { H = lch VERB = 280 }
+	}
+	else_if = {
+		limit = { te_pa_dv_can_sec = yes }
+		te_pa_late_found = { H = sec VERB = 283 }
+	}
+	else_if = {
+		limit = { te_pa_dv_can_lob = yes }
+		te_pa_late_found = { H = lob VERB = 286 }
+	}
+	else_if = {
+		limit = { te_pa_dv_can_dat = yes }
+		te_pa_late_found = { H = dat VERB = 289 }
+	}
+}
+# Company scope (scope:te_pa_home), the relief's scaling of every holding (te_pa_holding_scale_all, KEEP the share kept).
+te_pa_late_scale = {
+	te_pa_holding_scale_one = { H = lch KEEP = $KEEP$ }
+	te_pa_holding_scale_one = { H = sec KEEP = $KEEP$ }
+	te_pa_holding_scale_one = { H = lob KEEP = $KEEP$ }
+	te_pa_holding_scale_one = { H = dat KEEP = $KEEP$ }
+}
+
+# Container scope, a row (te_pa_row_sync; scope:te_pa_sync_firm its firm). Each late holding's strength, figures,
+# trend and ceiling's terms as the state knows them.
+te_pa_late_row = {
+	te_pa_late_row_one = { H = lch }
+	te_pa_late_row_one = { H = sec }
+	te_pa_late_row_one = { H = lob }
+	te_pa_late_row_one = { H = dat }
+}
+te_pa_late_row_one = {
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_$H$ TO = te_pa_r_$H$ }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_$H$_ceil TO = te_pa_r_$H$_ceil }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_$H$_price TO = te_pa_r_$H$_price }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_$H$_upk TO = te_pa_r_$H$_upk }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_$H$_st TO = te_pa_r_$H$_st }
+	te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_$H$_dy TO = te_pa_r_$H$_dy }
+	te_pa_ct_row = { H = $H$ }
+}
+
+# Company scope, te_pa_clear_firm (the company disbanded): its late holdings' records go. Their country-wide modifiers
+# are the country's, written afresh at its next quarter from the firms it still has (te_pa_late_country_end).
+te_pa_late_clear = {
+	te_pa_drop = { VAR = te_pa_lch }
+	te_pa_drop = { VAR = te_pa_lch_again }
+	te_pa_strength_drop_figures = { H = lch }
+	te_pa_drop = { VAR = te_pa_sec }
+	te_pa_drop = { VAR = te_pa_sec_again }
+	te_pa_strength_drop_figures = { H = sec }
+	te_pa_drop = { VAR = te_pa_lob }
+	te_pa_drop = { VAR = te_pa_lob_again }
+	te_pa_strength_drop_figures = { H = lob }
+	te_pa_drop = { VAR = te_pa_dat }
+	te_pa_drop = { VAR = te_pa_dat_again }
+	te_pa_strength_drop_figures = { H = dat }
+}
+
+# ---------------------------------------------------------------------------
+# The country's quarter (te_pa_quarter)
+# ---------------------------------------------------------------------------
+
+# Country scope, te_pa_quarter before the walk of its firms: whether it runs a Space Program (te_pa_sp_on, read by the
+# Launch Provider's ceiling and its Funds), read once here from its buildings, and only once it has Space Exploration.
+te_pa_late_country_start = {
+	if = {
+		limit = {
+			has_technology_researched = space_exploration
+			sr_has_space_program = yes
+		}
+		set_variable = { name = te_pa_sp_on value = 1 }
+	}
+	else = {
+		te_pa_drop = { VAR = te_pa_sp_on }
+	}
+}
+
+# Country scope, te_pa_quarter after the walk of its firms: the country-wide effects, each from the strongest holding
+# of the kind among its firms (the design: "so ten small firms don't stack"). The one refresh site of each modifier:
+# the old copy off, the new one on with its multiplier (dynamic_modifier_pattern.md).
+te_pa_late_country_end = {
+	set_variable = { name = te_pa_lch_best value = 0 }
+	clear_saved_scope = te_pa_lch_top
+	ordered_company = {
+		limit = { has_variable = te_pa_lch }
+		order_by = te_pa_v_lch
+		position = 0
+		check_range_bounds = no
+		save_scope_as = te_pa_lch_top
+	}
+	if = {
+		limit = { exists = scope:te_pa_lch_top }
+		set_variable = { name = te_pa_lch_best value = scope:te_pa_lch_top.var:te_pa_lch }
+	}
+	remove_modifier_if_exists_effect = { MODIFIER = te_pa_lch_home }
+	if = {
+		limit = { var:te_pa_lch_best > 0 }
+		add_modifier = { name = te_pa_lch_home multiplier = te_pa_lch_mod_mult }
+	}
+	else = {
+		remove_variable = te_pa_lch_best
+	}
+	# The Data Platform: under Intrusive Surveillance the strongest platform hands its government intelligence.
+	set_variable = { name = te_pa_dat_best value = 0 }
+	clear_saved_scope = te_pa_dat_top
+	if = {
+		limit = { has_law = law_type:law_intrusive_surveillance }
+		ordered_company = {
+			limit = { has_variable = te_pa_dat }
+			order_by = te_pa_v_dat
+			position = 0
+			check_range_bounds = no
+			save_scope_as = te_pa_dat_top
+		}
+	}
+	if = {
+		limit = { exists = scope:te_pa_dat_top }
+		set_variable = { name = te_pa_dat_best value = scope:te_pa_dat_top.var:te_pa_dat }
+	}
+	remove_modifier_if_exists_effect = { MODIFIER = te_pa_dat_home }
+	if = {
+		limit = { var:te_pa_dat_best > 0 }
+		add_modifier = { name = te_pa_dat_home multiplier = te_pa_dat_mod_mult }
+	}
+	else = {
+		remove_variable = te_pa_dat_best
+	}
+}
+
+# Country scope, te_pa_teardown (the rule switched off): the country-wide modifiers off, and their marks. The firms'
+# records stay, so the rule back on resumes from them.
+te_pa_late_teardown = {
+	remove_modifier_if_exists_effect = { MODIFIER = te_pa_lch_home }
+	te_pa_drop = { VAR = te_pa_lch_best }
+	remove_modifier_if_exists_effect = { MODIFIER = te_pa_dat_home }
+	te_pa_drop = { VAR = te_pa_dat_best }
+	te_pa_drop = { VAR = te_pa_sp_on }
+}

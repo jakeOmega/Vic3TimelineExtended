@@ -144,14 +144,15 @@ class WidthTest(_Budget, unittest.TestCase):
         self.assertIn("te_pa_row_power_points", row)
         self.assertIn('tooltip = "te_pa_det_share_tt"', row)
         self.assertIn("te_pa_page_power_read", row)
-        # the chips in one line under the goal: all seven at 16, 1 between, inside the cell
+        # the chips in one line under the goal: all eight at 16, 1 between, inside the cell (the seventh holding kind's,
+        # and one for all the late-era holdings)
         chip = _type_body(self.gui, "te_pa_holding_chip")
         self.assertIn("size = { 16 16 }", chip)
         chips = _type_body(self.gui, "te_pa_holding_chips")
         self.assertIn("spacing = 1", chips)
         self.assertNotIn("direction = vertical", chips)
-        self.assertEqual(chips.count("te_pa_holding_chip = {"), 7)
-        self.assertLessEqual(7 * 16 + 6 * 1, 138)
+        self.assertEqual(chips.count("te_pa_holding_chip = {"), 8)
+        self.assertLessEqual(8 * 16 + 7 * 1, 138)
         self.assertLessEqual(22 + 2 + 16, 44)
 
     def test_the_goal_and_its_keyword(self):
@@ -467,7 +468,7 @@ class StructureTest(unittest.TestCase):
                                                                                                         "stand", "fv")),
                                                                   *(f"te_pa_hold_{h}_open" for h in (
                                                                       "cartel", "reg", "press", "town", "lab", "found",
-                                                                      "cn", "lc")),
+                                                                      "cn", "lc", "lch", "sec", "lob", "dat")),
                                                                   # the owner, 2026-12-09: Goals, Market Power and
                                                                   # Boldness, and a movement's Aims and Militancy, each
                                                                   # close to a head line on a flag of its own
@@ -537,6 +538,9 @@ class StructureTest(unittest.TestCase):
         abroad = os.path.join(REPO, "common", "script_values", "te_pa_abroad_values.txt")
         values |= set(re.findall(r"(?m)^(te_pa_\w+) = ", _read(abroad)))
         # the frame's readers the petition box calls (te_pa_v_move_months, te_pa_moves_values.txt)
+        # the late-era holdings' card readers (te_pa_row_lch_*, te_pa_late_values.txt)
+        late = os.path.join(REPO, "common", "script_values", "te_pa_late_values.txt")
+        values |= set(re.findall(r"(?m)^(te_pa_\w+) = ", _read(late)))
         moves = os.path.join(REPO, "common", "script_values", "te_pa_moves_values.txt")
         values |= set(re.findall(r"(?m)^(te_pa_\w+) = ", _read(moves)))
         # the second pass's W2: the window's readers (te_pa_window_values.txt), and the holdings' and the ladder's
@@ -545,7 +549,9 @@ class StructureTest(unittest.TestCase):
         # box's reader, te_pa_campaign_values.txt
         # (organizations A1b: the row's chips and the page's actions, te_pa_osa_values.txt)
         # (the tab redesign's PR 4: the overview's movement and container lines, te_pa_ov_*, beside the rows' values)
-        for name in ("window", "trust", "tech", "protect", "core", "actions", "favor", "campaign", "osa", "ma", "ca", "pz"):
+        # (the national balance sheet: the firms' account's readers in the Year in Brief, te_pa_brief_values.txt)
+        for name in ("window", "trust", "tech", "protect", "core", "actions", "favor", "campaign", "osa", "ma", "ca", "pz",
+                     "brief"):
             path = os.path.join(REPO, "common", "script_values", f"te_pa_{name}_values.txt")
             values |= set(re.findall(r"(?m)^(te_pa_\w+) = ", _read(path)))
         # the customizable localizations the row's cells call (te_pa_row_goal_short, te_pa_reason_keyword)
@@ -614,11 +620,10 @@ class OverviewActorsTest(unittest.TestCase):
         self.assertIn("te_pa_tab_prospering", self.loc["te_pa_ov_cond_word"])
         self.assertIn("te_pa_tab_failing", self.loc["te_pa_ov_cond_fig"])
         self.assertIn("te_pa_ov_goal_short", self.loc["te_pa_ov_goal_line"])
-        # the firms' two lines under the grid, each only with a firm; the network's line apart
-        firms = "GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_tab_firms'), '(CFixedPoint)0' )"
-        for hover in ("te_pa_ov_kb_tt", "te_pa_ov_rs_tt"):
-            at = self.panel.index(f'tooltip = "{hover}"')
-            self.assertIn(f'visible = "[{firms}]"', self.panel[at - 200:at])
+        # the firms' two lines that stood under the grid moved to the firms' account (the Year in Brief); the network's
+        # line stays
+        for hover in ("te_pa_bs_kb_tt", "te_pa_ov_rs_tt"):
+            self.assertNotIn(f'tooltip = "{hover}"', self.panel)
         self.assertIn("ScriptValue('te_pa_ov_crim_n')", self.panel)
 
     def test_the_movement_line_reads_the_rows(self):

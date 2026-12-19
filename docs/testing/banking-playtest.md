@@ -129,6 +129,19 @@ decaying ones come back at the share of their term left, read off a ladder of li
    counter at the loser's value, and the modifier is on the winner with roughly that many months left (within three
    months above six). If it is missing: `te_mon_cw_restore_timed` / `_decaying` in `te_monetary_civil_war_effects.txt`.
 
+## A revolution's winner keeps its banking tools (2026-12-19, proposal item 3)
+
+The winner inherits no modifier, so a rebel win used to switch every dashboard tool off (civil-war audit F8). Each tool
+in force is now recorded monthly in `banking_kept_<modifier>`, and the inherited entry's first pulse adds back each
+recorded tool the winner may hold (`banking_revolution_effects.txt`).
+
+1. **The tools come back.** In a game where a country running two or three tools loses a revolution to its rebels, open
+   the Banking tab within a month of the win: the same tools are under Active Policies, with no new radicals. A save just
+   after the win and one a month later, compared with `save_country_probe.py --diff`, show the `banking_kept_*`
+   variables arriving with the merge and the modifiers on the entry by the second. If the variables arrive and the tools
+   do not: the entry's `immediate` did not set `banking_tools_restore_pending`, or ran before the merge; set the mark from
+   `te_civil_war_on_won` instead.
+
 ## A dollarized AI re-founds its currency after ten quiet years (2026-12-19, proposal item 2)
 
 An AI almost never enacts the monetary law that ends dollarization, so `te_mon_credibility_monthly` re-founds it after

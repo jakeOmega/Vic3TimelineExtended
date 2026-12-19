@@ -1,0 +1,50 @@
+﻿# ============================================================================
+# SEABED LICENCES: the environmental cost, refreshed (item 3 of the
+# 2026-12-18 proposals)
+# ============================================================================
+# docs/systems/mod_systems/global_commons.md § "The environmental cost".
+#
+#   on_monthly_pulse_state   te_seabed_disturbance (fishing on the basin's
+#                            coasts) and te_seabed_sediment_carbon (the mine's
+#                            emissions): their one refresh site
+# ============================================================================
+
+on_monthly_pulse_state = {
+	on_actions = {
+		te_seabed_environment_state_on_action
+	}
+}
+
+# ROOT = the state. Every coastal state with a basin, so a fishing coast
+# whose owner mines nothing pays its basin's disturbance too. With the rule
+# off both only come off.
+te_seabed_environment_state_on_action = {
+	trigger = {
+		has_variable = te_seabed_basin
+	}
+	effect = {
+		remove_modifier = te_seabed_disturbance
+		remove_modifier = te_seabed_sediment_carbon
+		set_variable = { name = te_seabed_disturb_x value = 0 }
+		set_variable = { name = te_seabed_sediment_x value = 0 }
+		if = {
+			limit = { te_global_commons_enabled = yes }
+			set_variable = { name = te_seabed_disturb_x value = te_seabed_state_disturb_pct }
+			set_variable = { name = te_seabed_sediment_x value = te_seabed_state_sediment }
+		}
+		if = {
+			limit = { var:te_seabed_disturb_x > 0 }
+			add_modifier = {
+				name = te_seabed_disturbance
+				multiplier = var:te_seabed_disturb_x
+			}
+		}
+		if = {
+			limit = { var:te_seabed_sediment_x > 0 }
+			add_modifier = {
+				name = te_seabed_sediment_carbon
+				multiplier = var:te_seabed_sediment_x
+			}
+		}
+	}
+}

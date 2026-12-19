@@ -47,7 +47,7 @@ te_seabed_itlos_governs = {
 }
 
 # The scoped country's seabed policy is Unilateral Licensing (3). The seabed
-# panel writes te_seabed_policy; absent is Scientific Survey (1).
+# panel writes te_seabed_policy; absent is Measured Claims (1).
 # Scope: country
 te_seabed_on_unilateral = {
 	has_variable = te_seabed_policy

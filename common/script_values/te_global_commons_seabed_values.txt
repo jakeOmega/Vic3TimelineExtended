@@ -93,10 +93,10 @@ te_seabed_policy_factor_unilateral = 1
 # owner 2026-10-27): every sharing weighs every coastal country, so the first
 # claimant wins only what its weight does against everyone's, at most
 # 1 / this times its share once all have the technology on one policy. The
-# race's dial, with Survey's factor beside it: 0 hands the first claimant
+# race's dial, with Measured Claims' factor beside it: 0 hands the first claimant
 # every pool, 1 leaves no head start. 0.75, not the first 0.25 (owner,
 # 2026-10-27: Sponsor Contractors' 4x over a waiting country was too large).
-# Survey's factor, so researching the technology moves nothing until a
+# Measured Claims' factor, so researching the technology moves nothing until a
 # policy is chosen.
 te_seabed_latent_factor = 0.75
 
@@ -147,7 +147,7 @@ te_seabed_long_haul_penalty_pct = 25
 
 # ---- The policy and the regime (contract defaults: absent = 1) ----
 
-# Country scope. 1 Scientific Survey, 2 Sponsor Contractors, 3 Unilateral
+# Country scope. 1 Measured Claims, 2 Sponsor Contractors, 3 Unilateral
 # Licensing.
 te_seabed_policy_value = {
 	value = 1
@@ -209,7 +209,7 @@ te_seabed_unilateral_cost_value = {
 	min = te_seabed_influence_unilateral
 }
 
-# Country scope: what the current policy holds (0 on Scientific Survey).
+# Country scope: what the current policy holds (0 on Measured Claims).
 te_seabed_policy_cost_value = {
 	value = 0
 	if = {
@@ -496,6 +496,166 @@ te_seabed_long_haul_mult = {
 	}
 	min = 0
 	max = 1
+}
+
+# ---- The basins' grades (item 2 of the 2026-12-18 proposals) ----
+# global_commons.md § "Basin grades". A basin's grade, in whole percent of
+# the Deep-Sea Mine's throughput: its designed lean below plus a roll of -5
+# to +5 at game start (te_seabed_roll_trait). The Pacific is the baseline,
+# the Arctic the richest ground, the Southern Ocean the hardest. The spread
+# stays small: royalties and the holding fee value a level at the fixed
+# te_seabed_level_output_value, so a wide spread would make them drift from
+# what a level makes. Mirrored in seabed_model.TRAIT_LEAN.
+te_seabed_trait_lean_pacific = 0
+te_seabed_trait_lean_atlantic = -3
+te_seabed_trait_lean_indian = 3
+te_seabed_trait_lean_arctic = 8
+te_seabed_trait_lean_southern = -5
+
+# State scope: the grade of the state's basin as a fraction (0.03 for +3%),
+# 0 with no basin or before the roll. Read by te_seabed_refresh_long_haul.
+te_seabed_state_grade = {
+	value = 0
+	if = {
+		limit = {
+			var:te_seabed_basin ?= 1
+			has_global_variable = te_seabed_trait_pacific
+		}
+		value = global_var:te_seabed_trait_pacific
+	}
+	if = {
+		limit = {
+			var:te_seabed_basin ?= 2
+			has_global_variable = te_seabed_trait_atlantic
+		}
+		value = global_var:te_seabed_trait_atlantic
+	}
+	if = {
+		limit = {
+			var:te_seabed_basin ?= 3
+			has_global_variable = te_seabed_trait_indian
+		}
+		value = global_var:te_seabed_trait_indian
+	}
+	if = {
+		limit = {
+			var:te_seabed_basin ?= 4
+			has_global_variable = te_seabed_trait_arctic
+		}
+		value = global_var:te_seabed_trait_arctic
+	}
+	if = {
+		limit = {
+			var:te_seabed_basin ?= 5
+			has_global_variable = te_seabed_trait_southern
+		}
+		value = global_var:te_seabed_trait_southern
+	}
+	divide = 100
+}
+
+# Country scope: a basin's grade as this country knows it, in whole percent:
+# the grade once surveyed (te_seabed_reveal_trait), else 0. The panel's hover
+# and the AI's lease table read it, so neither acts on what a player of the
+# same country couldn't see.
+te_seabed_grade_known_pacific = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_seabed_surveyed_pacific
+			has_global_variable = te_seabed_trait_pacific
+		}
+		value = global_var:te_seabed_trait_pacific
+	}
+}
+
+# 1 once this country has surveyed the basin, else 0 (the hover's switch).
+te_seabed_surveyed_disp_pacific = {
+	value = 0
+	if = {
+		limit = { has_variable = te_seabed_surveyed_pacific }
+		value = 1
+	}
+}
+
+te_seabed_grade_known_atlantic = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_seabed_surveyed_atlantic
+			has_global_variable = te_seabed_trait_atlantic
+		}
+		value = global_var:te_seabed_trait_atlantic
+	}
+}
+
+# 1 once this country has surveyed the basin, else 0 (the hover's switch).
+te_seabed_surveyed_disp_atlantic = {
+	value = 0
+	if = {
+		limit = { has_variable = te_seabed_surveyed_atlantic }
+		value = 1
+	}
+}
+
+te_seabed_grade_known_indian = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_seabed_surveyed_indian
+			has_global_variable = te_seabed_trait_indian
+		}
+		value = global_var:te_seabed_trait_indian
+	}
+}
+
+# 1 once this country has surveyed the basin, else 0 (the hover's switch).
+te_seabed_surveyed_disp_indian = {
+	value = 0
+	if = {
+		limit = { has_variable = te_seabed_surveyed_indian }
+		value = 1
+	}
+}
+
+te_seabed_grade_known_arctic = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_seabed_surveyed_arctic
+			has_global_variable = te_seabed_trait_arctic
+		}
+		value = global_var:te_seabed_trait_arctic
+	}
+}
+
+# 1 once this country has surveyed the basin, else 0 (the hover's switch).
+te_seabed_surveyed_disp_arctic = {
+	value = 0
+	if = {
+		limit = { has_variable = te_seabed_surveyed_arctic }
+		value = 1
+	}
+}
+
+te_seabed_grade_known_southern = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_seabed_surveyed_southern
+			has_global_variable = te_seabed_trait_southern
+		}
+		value = global_var:te_seabed_trait_southern
+	}
+}
+
+# 1 once this country has surveyed the basin, else 0 (the hover's switch).
+te_seabed_surveyed_disp_southern = {
+	value = 0
+	if = {
+		limit = { has_variable = te_seabed_surveyed_southern }
+		value = 1
+	}
 }
 
 # ---- Country reads (country scope) ----
@@ -1331,7 +1491,9 @@ te_seabed_state_coast_count = {
 # 1 where the owner's weight in this state's basin counts, 0 where
 # te_seabed_compute_weights gives it none there: the basin relinquished
 # (te_seabed_weight_set), or the Southern under the Antarctic Treaty
-# (te_seabed_southern_barred). An owner without the technology is weighed too,
+# (te_seabed_southern_barred), or a basin over the fishing-cost threshold for
+# a Deep Seabed Conservation Convention party (te_seabed_conservation_barred).
+# An owner without the technology is weighed too,
 # at te_seabed_latent_factor (te_seabed_state_owner_factor_disp).
 te_seabed_state_weight_counts = {
 	value = 0
@@ -1341,28 +1503,48 @@ te_seabed_state_weight_counts = {
 		if = {
 			limit = {
 				var:te_seabed_basin = 1
-				owner = { has_variable = te_seabed_relinq_pacific }
+				owner = {
+					OR = {
+						has_variable = te_seabed_relinq_pacific
+						te_seabed_conservation_barred = { B = pacific }
+					}
+				}
 			}
 			value = 0
 		}
 		else_if = {
 			limit = {
 				var:te_seabed_basin = 2
-				owner = { has_variable = te_seabed_relinq_atlantic }
+				owner = {
+					OR = {
+						has_variable = te_seabed_relinq_atlantic
+						te_seabed_conservation_barred = { B = atlantic }
+					}
+				}
 			}
 			value = 0
 		}
 		else_if = {
 			limit = {
 				var:te_seabed_basin = 3
-				owner = { has_variable = te_seabed_relinq_indian }
+				owner = {
+					OR = {
+						has_variable = te_seabed_relinq_indian
+						te_seabed_conservation_barred = { B = indian }
+					}
+				}
 			}
 			value = 0
 		}
 		else_if = {
 			limit = {
 				var:te_seabed_basin = 4
-				owner = { has_variable = te_seabed_relinq_arctic }
+				owner = {
+					OR = {
+						has_variable = te_seabed_relinq_arctic
+						te_seabed_conservation_barred = { B = arctic }
+					}
+				}
 			}
 			value = 0
 		}
@@ -1373,6 +1555,7 @@ te_seabed_state_weight_counts = {
 					OR = {
 						has_variable = te_seabed_relinq_southern
 						te_seabed_southern_barred = yes
+						te_seabed_conservation_barred = { B = southern }
 					}
 				}
 			}
@@ -1514,7 +1697,7 @@ te_seabed_jan_loss_pacific = {
 	value = te_seabed_unbuilt_disp_pacific
 	if = {
 		limit = {
-			NOT = { te_seabed_floor_void = yes }
+			NOT = { te_seabed_floor_void_pacific = yes }
 		}
 		subtract = {
 			value = te_seabed_unbuilt_disp_pacific
@@ -1643,7 +1826,7 @@ te_seabed_jan_loss_atlantic = {
 	value = te_seabed_unbuilt_disp_atlantic
 	if = {
 		limit = {
-			NOT = { te_seabed_floor_void = yes }
+			NOT = { te_seabed_floor_void_atlantic = yes }
 		}
 		subtract = {
 			value = te_seabed_unbuilt_disp_atlantic
@@ -1772,7 +1955,7 @@ te_seabed_jan_loss_indian = {
 	value = te_seabed_unbuilt_disp_indian
 	if = {
 		limit = {
-			NOT = { te_seabed_floor_void = yes }
+			NOT = { te_seabed_floor_void_indian = yes }
 		}
 		subtract = {
 			value = te_seabed_unbuilt_disp_indian
@@ -1901,7 +2084,7 @@ te_seabed_jan_loss_arctic = {
 	value = te_seabed_unbuilt_disp_arctic
 	if = {
 		limit = {
-			NOT = { te_seabed_floor_void = yes }
+			NOT = { te_seabed_floor_void_arctic = yes }
 		}
 		subtract = {
 			value = te_seabed_unbuilt_disp_arctic
@@ -2032,6 +2215,7 @@ te_seabed_jan_loss_southern = {
 		limit = {
 			NOT = { te_seabed_floor_void = yes }
 			NOT = { te_seabed_southern_barred = yes }
+			NOT = { te_seabed_conservation_barred = { B = southern } }
 		}
 		subtract = {
 			value = te_seabed_unbuilt_disp_southern

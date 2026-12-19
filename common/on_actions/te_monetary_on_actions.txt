@@ -71,6 +71,9 @@ te_monetary_world_monthly_on_action = {
 			# [P5] World GDP, and the GDP pegged to each anchor (§15A.2's
 			# reserve-currency cut).
 			te_monetary_refresh_anchored_gdp = yes
+			# Safe-haven inflow (Banking proposal item 4): the distressed
+			# sovereigns' flight lands on the great powers no one is pricing as a risk.
+			te_monetary_refresh_safe_haven = yes
 		}
 	}
 }

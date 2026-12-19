@@ -419,3 +419,157 @@ te_seabed.8 = {
 		}
 	}
 }
+
+# The Arctic methane release (item 3 of the proposals): a slope above our
+# Arctic claims has slumped and freed methane from the hydrates in it. Methane
+# hydrates lie under continental slopes and the Arctic shelf, not under the
+# abyssal plains, so this happens in the Arctic alone. The burst goes into the
+# world's emissions whatever we answer; the answers choose what else it costs.
+te_seabed.9 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_seabed.9.t
+	desc = te_seabed.9.d
+	flavor = te_seabed.9.f
+
+	event_image = { video = "unspecific_iceberg" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_fire.dds"
+
+	duration = 3
+
+	immediate = {
+		# The burst: into the world's stock and our own cumulative emissions,
+		# as the yearly accumulation books a country's year
+		# (extra_on_actions.txt; gw_accumulate_country_emissions_effect).
+		if = {
+			limit = { has_global_variable = greenhouse_gas_emissions }
+			change_global_variable = {
+				name = greenhouse_gas_emissions
+				add = te_seabed_methane_pulse
+			}
+			if = {
+				limit = { has_variable = gw_disp_country_emis_cum }
+				change_variable = {
+					name = gw_disp_country_emis_cum
+					add = te_seabed_methane_pulse
+				}
+			}
+		}
+	}
+
+	option = {
+		name = te_seabed.9.a
+		default_option = yes
+		add_treasury = {
+			value = sv_treasury_event_small
+			multiply = -1
+		}
+		te_seabed_methane_relations = { VALUE = -10 }
+		ai_chance = {
+			base = 10
+			modifier = {
+				trigger = { scaled_debt > 0.5 }
+				factor = 0.2
+			}
+		}
+	}
+
+	option = {
+		name = te_seabed.9.b
+		add_modifier = {
+			name = te_seabed_methane_denied
+			days = te_seabed_methane_days
+			is_decaying = yes
+		}
+		te_seabed_methane_relations = { VALUE = -10 }
+		ai_chance = {
+			base = 5
+		}
+	}
+}
+
+# A Lost Ecosystem (item 3 of the proposals): the mine's collectors have
+# destroyed a vent field and the animals found only there. A reserve saves
+# what is left at the cost of ground; otherwise the loss stands, and a
+# biotechnology firm of ours may buy the samples.
+te_seabed.10 = {
+	type = country_event
+	placement = scope:te_sb_story_state
+
+	title = te_seabed.10.t
+	desc = te_seabed.10.d
+	flavor = te_seabed.10.f
+
+	event_image = { texture = "gfx/event_pictures/climate_research_station.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	duration = 3
+
+	immediate = {
+		random_scope_state = {
+			limit = { te_seabed_story_mine_state = yes }
+			save_scope_as = te_sb_story_state
+		}
+	}
+
+	option = {
+		name = te_seabed.10.a
+		add_treasury = {
+			value = sv_treasury_event_small
+			multiply = -1
+		}
+		custom_tooltip = {
+			text = te_seabed.10.a.tt
+			scope:te_sb_story_state = {
+				b:building_ocean_mine ?= {
+					add_modifier = {
+						name = te_seabed_marine_reserve
+						days = te_seabed_reserve_days
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 5
+			modifier = {
+				trigger = { scaled_debt > 0.5 }
+				factor = 0.2
+			}
+		}
+	}
+
+	option = {
+		name = te_seabed.10.b
+		default_option = yes
+		add_modifier = {
+			name = te_seabed_ecosystem_lost
+			days = te_seabed_ecosystem_lost_days
+			is_decaying = yes
+		}
+		ai_chance = {
+			base = 10
+		}
+	}
+
+	option = {
+		name = te_seabed.10.c
+		trigger = { te_seabed_has_biotech_company = yes }
+		add_modifier = {
+			name = te_seabed_ecosystem_lost
+			days = te_seabed_ecosystem_lost_days
+			is_decaying = yes
+		}
+		add_modifier = {
+			name = te_seabed_gene_library
+			days = te_seabed_gene_library_days
+			is_decaying = yes
+		}
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = {
+			base = 10
+		}
+	}
+}

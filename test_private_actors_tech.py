@@ -505,9 +505,11 @@ class LabResearchTest(unittest.TestCase):
         self.assertIn("var:te_pa_rs_last_month > te_pa_rs_recent_cut", recent)
 
     def test_the_surfaces(self):
-        # the laboratory's card and the page's research hover name what it last funded; the overview gives the total
+        # the laboratory's card and the page's research hover name what it last funded; the firms' account's research
+        # line (the Year in Brief) gives the year's total, its hover the last twelve months'
         self.assertIn('text = "te_pa_aw_rs_last"', self.gui)
-        self.assertIn('text = "te_pa_ov_rs"', self.gui)
+        self.assertIn('tooltip = "te_pa_bs_rs_tt"', self.gui)
+        self.assertRegex(self.loc, r"(?m)^ te_pa_bs_rs_tt:0 .*\$te_pa_ov_rs_tt\$.*\$te_pa_ov_rs\$")
         self.assertRegex(self.loc, r"(?m)^ te_pa_aw_out_tech_tt:0 .*\$te_pa_aw_rs_last\$")
         self.assertRegex(self.loc, r"(?m)^ te_pa_aw_rs_last_some:0 .*GetCustom\('te_pa_rs_last_tech_name'\)")
         self.assertRegex(self.loc, r"(?m)^ te_pa_ov_rs_some:0 .*\$te_pa_ov_rs_amt\$")

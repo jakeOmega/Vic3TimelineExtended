@@ -520,6 +520,7 @@ te_monetary_discover_arrangements = {
 		}
 		set_variable = { name = te_mon_swap_recipient value = 1 }
 		set_variable = { name = te_mon_swap_provider value = var:te_mon_debug_swap_provider }
+		remove_variable = te_mon_swap_size_bp
 	}
 	else_if = {
 		limit = { te_mon_is_article_target = { TYPE = swap_line } }
@@ -539,6 +540,17 @@ te_monetary_discover_arrangements = {
 					target_country = root
 				}
 				source_country = { save_scope_as = te_mon_new_provider }
+				# [#544] The line's negotiated size, in basis points of the
+				# recipient's GDP (te_mon_swap_line_limit). Read here, each pass,
+				# because a renegotiation skips on_entry_into_force. A line signed
+				# before it took a size keeps the old 2%.
+				if = {
+					limit = { exists = input_quantity }
+					root = { set_variable = { name = te_mon_swap_size_bp value = prev.input_quantity } }
+				}
+				else = {
+					root = { remove_variable = te_mon_swap_size_bp }
+				}
 			}
 		}
 		set_variable = { name = te_mon_swap_provider value = scope:te_mon_new_provider }

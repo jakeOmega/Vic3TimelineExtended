@@ -253,6 +253,7 @@ te_pa_wk_finish = {
 	if = {
 		limit = { root.var:te_pa_wk_placed ?= 1 }
 		te_pa_wk_line = { VERB = 264 PAID = te_pa_wk_paid_total_value }
+		te_pa_bs_note = { K = wk AMOUNT = 1 }
 		te_pa_wk_clear = yes
 	}
 	else = {

@@ -116,6 +116,8 @@ NOT_COPIED = {
     "te_mon_world_inflation_now", "te_mon_world_own_num",
     "te_mon_world_own_den", "te_mon_world_infl_own_num",
     "te_mon_world_infl_own_den", "te_mon_anchored_gdp_m",
+    # The safe-haven pass's share (Banking proposal item 4), rewritten every month.
+    "te_mon_haven_inflow",
     # Scratch.
     "te_mon_work", "te_mon_work2", "te_mon_work_gdp", "te_mon_work_gdp_m",
     "te_mon_recap_work",

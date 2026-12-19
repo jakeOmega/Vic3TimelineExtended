@@ -104,14 +104,24 @@ ce_planned_decolonization = {
 
 	ai_chance = {
 		value = 0
-		# AI does this under moderate pressure now (lowered thresholds)
+		# Pressure makes it likelier, but a great power releases one territory
+		# at a time instead (ce_release_colonial_territory: 15 under both
+		# pressures, against 10 here), so it is not the main way great empires
+		# end. Until 2026-12-19 it weighed 60 for a great power under both,
+		# four times the single release, and Britain, the Dutch East Indies and
+		# Portugal each ended this way (evidence PR 2744, A4; proposal
+		# "Decolonization 1a"). It also runs in stages now (decol_planned_step).
 		if = {
 			limit = { colonial_gp_condemners_count >= 3 }
-			add = 30
+			add = 15
 		}
 		if = {
 			limit = { colonial_low_acceptance_count >= 3 }
-			add = 30
+			add = 15
+		}
+		if = {
+			limit = { country_rank >= rank_value:great_power }
+			add = -20
 		}
 		# A minor gives up its empire more readily, but only once something
 		# presses it. On its own this term gave the button a weight: Bornu

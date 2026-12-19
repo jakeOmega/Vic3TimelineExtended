@@ -87,13 +87,24 @@ def _block(text, name):
 class Country(Script):
     """soft_cap's evaluator, with the two country reads sr_ai_should_participate
     makes: `is_player` (ctx["player"], default a player) and
-    `global_country_ranking` (ctx["rank"])."""
+    `global_country_ranking` (ctx["rank"]), and the `country_rank` read of
+    sr_rank_penalty_steps (ctx["country_rank"], default a great power)."""
+
+    RANKS = {"rank_value:unrecognized_power": 0, "rank_value:insignificant_power": 1,
+             "rank_value:minor_power": 2, "rank_value:major_power": 3, "rank_value:great_power": 4}
 
     def check(self, body, ctx):
         rest = []
         for key, op, value in body:
             if key == "is_player":
                 if ctx.get("player", True) != (value == "yes"):
+                    return False
+            elif key == "always":
+                if value != "yes":
+                    return False
+            elif key == "country_rank":
+                own = self.RANKS[ctx.get("country_rank", "rank_value:great_power")]
+                if not self.COMPARE[op](own, self.RANKS[value]):
                     return False
             elif key == "global_country_ranking":
                 if not self.COMPARE[op](ctx.get("rank", 1), float(value)):
@@ -265,21 +276,30 @@ class BilledValueTest(unittest.TestCase):
         ctx["vars"]["sr_completed_mars_landing"] = 1
         self.assertAlmostEqual(SCRIPT.evaluate(_value("solar_colonization", "sr_space_program_cost"), ctx), 16)
 
-    def test_an_ai_outside_the_top_three_pays_its_funding_not_its_approach(self):
-        """sr_<m>_cost gates the approach overhead on sr_ai_should_participate.
-        Until #1404 the monthly pulse caught a rank crossing 3 through
-        sr_cost_participation; the declaration reads it live."""
+    def test_every_ai_pays_its_approach_whatever_its_rank(self):
+        """Every racer moves since 2026-12-18 (sr_ai_should_participate is always
+        true), so an AI outside the top three pays its approach as one inside."""
         for m in MILESTONES:
             with self.subTest(milestone=m):
                 inside = _billed_ctx(m, 3, 7, "ambitious", player=False, rank=2)
                 outside = _billed_ctx(m, 3, 7, "ambitious", player=False, rank=4)
-                plain = _billed_ctx(m, 3, 7, None, player=False, rank=4)
                 cost = _value(m, "sr_space_program_cost")
-                self.assertGreater(SCRIPT.evaluate(cost, inside), SCRIPT.evaluate(cost, outside))
-                self.assertEqual(SCRIPT.evaluate(cost, outside), SCRIPT.evaluate(cost, plain))
-                # a player always participates
-                player = _billed_ctx(m, 3, 7, "ambitious", player=True, rank=9)
-                self.assertEqual(SCRIPT.evaluate(cost, player), SCRIPT.evaluate(cost, inside))
+                self.assertEqual(SCRIPT.evaluate(cost, inside), SCRIPT.evaluate(cost, outside))
+
+    def test_below_major_power_the_program_costs_more(self):
+        """Opening the race below major power (2026-12-18): a minor power pays a
+        quarter more, an insignificant or unrecognized one half more."""
+        for m in MILESTONES:
+            with self.subTest(milestone=m):
+                cost = _value(m, "sr_space_program_cost")
+                base = _billed_ctx(m, 3, 7, "ambitious")
+                full = SCRIPT.evaluate(cost, base)
+                self.assertGreater(full, 0)
+                for rank, factor in (("rank_value:major_power", 1), ("rank_value:minor_power", 1.25),
+                                     ("rank_value:insignificant_power", 1.5)):
+                    ctx = _billed_ctx(m, 3, 7, "ambitious")
+                    ctx["country_rank"] = rank
+                    self.assertAlmostEqual(SCRIPT.evaluate(cost, ctx), full * factor, places=4)
 
     def test_the_pace_follows_the_live_cap(self):
         """The soft cap (lunar colonization design § 5.1): a moved cap moves the

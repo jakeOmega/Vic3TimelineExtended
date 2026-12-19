@@ -67,13 +67,20 @@ sr_refresh_milestone_statuses = {
 # Keeps live milestone state aligned with the JEs that own it.
 # This is permanent logic for intentionally deactivatable JEs, not a save-migration
 # cleanup.
+#
+# A milestone whose entry is inactive, not gone, is frozen (owner, 2026-12-18,
+# system improvement proposals, Space race 1): its `possible` failed, which for
+# a running milestone means the country fell below major power, so its
+# progress, funding and approach stay for when the entry re-activates
+# (sr_freeze_or_cleanup_milestone_base). Solar System Colonization still
+# restarts: its bar wraps at every colony (je_space_race.txt, file header).
 sr_cleanup_inactive_space_race_milestones = {
-	sr_cleanup_milestone_if_inactive_base = { MILESTONE = suborbital         }
-	sr_cleanup_milestone_if_inactive_base = { MILESTONE = orbital            }
-	sr_cleanup_milestone_if_inactive_base = { MILESTONE = moon_landing       }
-	sr_cleanup_milestone_if_inactive_base = { MILESTONE = probe              }
-	sr_cleanup_milestone_if_inactive_base = { MILESTONE = mars_landing       }
-	sr_cleanup_milestone_if_inactive_base = { MILESTONE = interstellar_probe }
+	sr_freeze_or_cleanup_milestone_base = { MILESTONE = suborbital         }
+	sr_freeze_or_cleanup_milestone_base = { MILESTONE = orbital            }
+	sr_freeze_or_cleanup_milestone_base = { MILESTONE = moon_landing       }
+	sr_freeze_or_cleanup_milestone_base = { MILESTONE = probe              }
+	sr_freeze_or_cleanup_milestone_base = { MILESTONE = mars_landing       }
+	sr_freeze_or_cleanup_milestone_base = { MILESTONE = interstellar_probe }
 	# Solar colonization's fleets staged in orbit wait for a deactivated
 	# programme to restart (sr_launch_bank_staged_fleets, sr_launch_window_effects.txt).
 	if = {
@@ -506,6 +513,48 @@ sr_boost_active_milestone_base = {
 	if = {
 		limit = { has_variable = sr_active_$MILESTONE$ }
 		sr_gain_progress_months = { MILESTONE = $MILESTONE$ MONTHS = $MONTHS$ }
+	}
+}
+
+# The six single-goal milestones' monthly cleanup. Country scope.
+#
+# Frozen: the record is held but inactive. Every milestone's entry has
+# `can_deactivate = yes`, so an entry whose `possible` fails drops back to
+# inactive and keeps its record; for a milestone under way that is the rank
+# (is_great_or_major_power), since a lost method or building fails the entry
+# through its failure outcome, which wipes it (sr_cleanup_milestone_variables_effect),
+# and completion and the rule switched off end it too. A frozen milestone keeps
+# sr_progress_, sr_funding_, sr_safe_ and sr_ambitious_; it loses the running
+# marker sr_active_, so nothing moves, boosts or rolls it (the pulse is the
+# entry's, and sr_boost_active_milestone_base reads the marker), and the status
+# refresh clears its status and setback count. When the rank returns the engine
+# re-activates the record, and the entry's `immediate` sets the marker again and
+# keeps the progress and funding (it creates only what is missing; the goal is
+# pinned, je_space_race.txt file header). Not billed while frozen: the entry
+# declares its cost only while active. The method lowered while frozen fails
+# nothing, since an inactive entry reaches no outcome: the milestone resumes
+# once both rank and method are back. Progress lost at a failure stays lost
+# (owner, 2026-11-06).
+#
+# Gone: no record at all (concluded and deleted), the old cleanup.
+sr_freeze_or_cleanup_milestone_base = {
+	if = {
+		limit = {
+			NOT = { has_journal_entry = je_space_race_$MILESTONE$ }
+			has_inactive_journal_entry = je_space_race_$MILESTONE$
+		}
+		if = {
+			limit = { has_variable = sr_active_$MILESTONE$ }
+			remove_variable = sr_active_$MILESTONE$
+			set_variable = { name = sr_space_race_cleanup_changed value = yes }
+		}
+		# The rivals estimate, as below: a frozen programme is no rival.
+		if = { limit = { has_variable = sr_fuzz_$MILESTONE$       } remove_variable = sr_fuzz_$MILESTONE$       }
+		if = { limit = { has_variable = sr_fuzz_until_$MILESTONE$ } remove_variable = sr_fuzz_until_$MILESTONE$ }
+		sr_clear_rival_slots = { MILESTONE = $MILESTONE$ }
+	}
+	else = {
+		sr_cleanup_milestone_if_inactive_base = { MILESTONE = $MILESTONE$ }
 	}
 }
 
@@ -1551,9 +1600,31 @@ sr_repair_after_civil_war = {
 # granted by every option of space_race_events.601-630. Recorded as
 # <modifier>_held in the same effect, so the record and the modifier cannot
 # disagree. Country scope.
+#
+# An international probe (space_race_events.8 c, sr_probe_international) also
+# shares the result: every partner (Space Colonization, relevant to us, as the
+# launch's relations) without the result gets its half-strength twin,
+# <modifier>_shared, recorded as <modifier>_shared_held (owner's proposals,
+# Space race 2, 2026-12-18).
 sr_grant_probe_data = {
 	add_modifier = { name = $MODIFIER$ }
 	set_variable = { name = $MODIFIER$_held value = yes }
+	if = {
+		limit = { has_variable = sr_probe_international }
+		save_temporary_scope_as = sr_probe_sharer
+		custom_tooltip = { # REVIEWED 2026-12-19 (hidden_modifier): the twin goes to the partners, not to us, and the line says what they get (this result at half strength)
+			text = SR_PROBE_SHARED_DATA_TT
+			every_country = {
+				limit = {
+					sr_probe_partner_of_sharer = yes
+					NOT = { has_variable = $MODIFIER$_held }
+					NOT = { has_variable = $MODIFIER$_shared_held }
+				}
+				add_modifier = { name = $MODIFIER$_shared }
+				set_variable = { name = $MODIFIER$_shared_held value = yes }
+			}
+		}
+	}
 }
 
 # Country scope. One probe result, both ways: a modifier with no record was
@@ -1586,6 +1657,72 @@ sr_sync_probe_data = {
 		sr_sync_probe_data_base = { MODIFIER = sr_probe_astro_wonders_data }
 		sr_sync_probe_data_base = { MODIFIER = sr_probe_biological_data    }
 		sr_sync_probe_data_base = { MODIFIER = sr_probe_intelligence_data  }
+	}
+	# A partner's share of an international probe's result (sr_grant_probe_data):
+	# put back for a revolution's winner. Never recorded without the record, so
+	# only the second branch of the base can fire.
+	if = {
+		limit = {
+			OR = {
+				has_variable = sr_probe_dead_worlds_data_shared_held
+				has_variable = sr_probe_astro_wonders_data_shared_held
+				has_variable = sr_probe_biological_data_shared_held
+				has_variable = sr_probe_intelligence_data_shared_held
+			}
+		}
+		sr_sync_probe_data_base = { MODIFIER = sr_probe_dead_worlds_data_shared   }
+		sr_sync_probe_data_base = { MODIFIER = sr_probe_astro_wonders_data_shared }
+		sr_sync_probe_data_base = { MODIFIER = sr_probe_biological_data_shared    }
+		sr_sync_probe_data_base = { MODIFIER = sr_probe_intelligence_data_shared  }
+	}
+}
+
+# ======= The interstellar probe in flight (owner's proposals, Space race 2,
+# 2026-12-18) =======
+# Country scope; run monthly by je_space_race_interstellar_results' pulse after
+# the transit's month is added. Once each, at a share of the transit's months
+# (sr_interstellar_transit_goal): the heliopause at month 12
+# (space_race_events.171), the dust strike at 40% (.172), the loss roll at 60%
+# (sr_probe_loss_risk: the antimatter drive's 10%, 5 more for pressing on after
+# the strike; .174), the course trim at 75% (.173), not for a lost probe. A
+# repair at the strike moves the later points with the months.
+sr_probe_transit_month = {
+	if = {
+		limit = {
+			NOT = { has_variable = sr_probe_mid_heliopause }
+			var:sr_interstellar_transit_progress >= 12
+		}
+		set_variable = { name = sr_probe_mid_heliopause value = yes }
+		trigger_event = { id = space_race_events.171 }
+	}
+	else_if = {
+		limit = {
+			NOT = { has_variable = sr_probe_mid_dust }
+			var:sr_interstellar_transit_progress >= sr_probe_dust_month
+		}
+		set_variable = { name = sr_probe_mid_dust value = yes }
+		trigger_event = { id = space_race_events.172 }
+	}
+	else_if = {
+		limit = {
+			NOT = { has_variable = sr_probe_loss_rolled }
+			var:sr_interstellar_transit_progress >= sr_probe_loss_month
+		}
+		set_variable = { name = sr_probe_loss_rolled value = yes }
+		random = {
+			chance = sr_probe_loss_risk
+			set_variable = { name = sr_probe_lost value = yes }
+			trigger_event = { id = space_race_events.174 }
+		}
+	}
+	else_if = {
+		limit = {
+			NOT = { has_variable = sr_probe_mid_trim }
+			NOT = { has_variable = sr_probe_lost }
+			var:sr_interstellar_transit_progress >= sr_probe_trim_month
+		}
+		set_variable = { name = sr_probe_mid_trim value = yes }
+		trigger_event = { id = space_race_events.173 }
 	}
 }
 

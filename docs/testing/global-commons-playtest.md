@@ -161,6 +161,14 @@ types, and every trigger, docket item and vote follows a pattern already seen in
 - [ ] A revolution's winner that was a party pays royalties again the month after the war, and
       keeps a defection's cooldown.
 
+### The Deep Seabed Conservation Convention (deep sea mining, item 3)
+
+- [ ] With the convention in force and a basin over 5% fishing cost, a party's unused claims in that
+      basin go at the next sharing and its built levels keep their licences (the hidden weight and
+      floor; nothing on screen fails if the bar is missed but the January loss figure).
+- [ ] An observer run where a basin passes 5%: the docket raises it (`un_events.44`), and coastal
+      fishing nations vote for it while licence holders vote against (the AI lean).
+
 ### The Antarctic research station and the Antarctic Treaty
 
 - [ ] The AI opens stations: great and major powers with the surplus, smaller powers only with a
