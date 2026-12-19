@@ -1,0 +1,337 @@
+﻿# Naval Administration trimming for the AI, and the self-checks of the military staffing methods (#2745).
+#
+# The trim. The AI builds Naval Administrations for the fleet it wants and never removes one when the fleet shrinks:
+# Britain held 560 levels in 2062 (532K workers) for crews of 23.1K. Monthly, an AI country at peace whose Naval
+# Administrations give more sailors than te_mil_sailors_keep (half again the crews its ships need, and 10,000 more),
+# with enough sailors now (has_sufficient_sailors) and none queued, loses its surplus levels, at most
+# te_mil_naval_trim_cap (15%, at least 5) at a time and then not for 90 days, so that the AI's construction never
+# sees a shortfall to rebuild. A trim takes whole buildings first, smallest first. What is left of it, 5 levels or
+# more, then shrinks the smallest building larger than it, rebuilt at the lower level (no effect removes part of a
+# building's levels: scripting_best_practices.md § Building Lifecycle Effect Gotchas), when the rest give the crews
+# needed and a tenth more while it rehires, and the new level is 200 or under
+# (te_construction_market_build_specified_level's reach).
+# A player's buildings are the player's.
+#
+# Self-checks (docs/testing/military-staffing-playtest.md § Self-checks), each logged once a game:
+#   military_staff_methods       whether the AI runs the staff-saving methods (the AI's choice among methods that
+#                                make nothing has never been observed)
+#   naval_crew_read              whether total_crew_needed reads (the trim leans on it, and skips a country whose
+#                                ships have crews while it reads 0)
+#   naval_sailors_from_modifier  whether crews come from the sailors' modifier, not from the staff's head count
+#   naval_trim_regrowth          whether the AI rebuilds the levels the trim removed
+
+on_monthly_pulse_country = {
+	on_actions = {
+		te_mil_naval_regrowth_watch
+		te_mil_naval_trim
+		te_mil_staff_selfcheck_watch
+	}
+}
+
+on_monthly_pulse = {
+	on_actions = {
+		te_mil_staff_selfcheck
+	}
+}
+
+# Country scope: levels gained since the last trim count as regrown (naval_trim_regrowth). Levels lost (a war, a
+# state ceded) lower the mark.
+te_mil_naval_regrowth_watch = {
+	trigger = {
+		has_variable = te_mil_naval_after_trim
+	}
+	effect = {
+		if = {
+			limit = { te_mil_naval_levels > var:te_mil_naval_after_trim }
+			change_global_variable = {
+				name = te_mil_trim_regrown
+				add = {
+					value = te_mil_naval_levels
+					subtract = var:te_mil_naval_after_trim
+				}
+			}
+		}
+		set_variable = { name = te_mil_naval_after_trim value = te_mil_naval_levels }
+	}
+}
+
+# Country scope: the trim.
+te_mil_naval_trim = {
+	trigger = {
+		is_ai = yes
+		is_at_war = no
+		NOT = { has_variable = te_mil_naval_trim_cooldown }
+		any_scope_state = { has_building = building_naval_administration }
+		has_sufficient_sailors = yes
+		# Levels queued: the AI wants more, so trimming would only feed its construction.
+		NOT = {
+			any_scope_building = {
+				is_building_type = building_naval_administration
+				level_after_queued_constructions > level
+			}
+		}
+		# A ship with a crew while the crews needed read 0 means the read failed (naval_crew_read): don't trim on it.
+		OR = {
+			te_mil_crew_needed > 0
+			NOT = { any_scope_ship = { crew > 0 } }
+		}
+		te_mil_naval_trim_budget >= 1
+	}
+	effect = {
+		set_local_variable = { name = te_mil_trim_before value = te_mil_naval_levels }
+		set_local_variable = { name = te_mil_trim_budget value = te_mil_naval_trim_budget }
+		set_local_variable = { name = te_mil_trim_left value = local_var:te_mil_trim_budget }
+		set_local_variable = { name = te_mil_trim_sailors_left value = te_mil_sailors_provided }
+		set_local_variable = { name = te_mil_trim_need value = { value = te_mil_crew_needed multiply = 1.1 } }
+		# Whole buildings, smallest first.
+		ordered_scope_state = {
+			limit = { has_building = building_naval_administration }
+			order_by = te_mil_naval_state_order
+			min = 0
+			max = 999
+			check_range_bounds = no
+			if = {
+				limit = { te_mil_naval_state_level <= local_var:te_mil_trim_left }
+				change_local_variable = { name = te_mil_trim_left subtract = te_mil_naval_state_level }
+				change_local_variable = { name = te_mil_trim_sailors_left subtract = te_mil_naval_state_sailors }
+				set_variable = { name = te_mil_naval_trimmed days = 1 }
+				remove_building = building_naval_administration
+			}
+		}
+		# Then the smallest building larger than what is left, rebuilt smaller, while the others carry the crews. Not for
+		# under 5 levels: a rebuild lays off the whole building's staff.
+		if = {
+			limit = { local_var:te_mil_trim_left >= 5 }
+			ordered_scope_state = {
+				limit = {
+					has_building = building_naval_administration
+					NOT = { has_variable = te_mil_naval_trimmed }
+					te_mil_naval_state_level > local_var:te_mil_trim_left
+				}
+				order_by = te_mil_naval_state_order
+				set_variable = {
+					name = te_mil_naval_new_level
+					value = {
+						value = te_mil_naval_state_level
+						subtract = local_var:te_mil_trim_left
+					}
+				}
+				# The sailors the others give over the crews needed and a tenth, while this one rehires.
+				set_local_variable = {
+					name = te_mil_trim_room
+					value = {
+						value = local_var:te_mil_trim_sailors_left
+						subtract = te_mil_naval_state_sailors
+						subtract = local_var:te_mil_trim_need
+					}
+				}
+				if = {
+					limit = {
+						var:te_mil_naval_new_level <= 200
+						owner = { has_technology_researched = admiralty }
+						local_var:te_mil_trim_room > 0
+					}
+					set_variable = { name = te_mil_naval_trimmed days = 1 }
+					nuclear_strike_pm_record = { BUILDING = building_naval_administration PM = pm_simple_sailor_recruitment }
+					nuclear_strike_pm_record = { BUILDING = building_naval_administration PM = pm_autonomous_ship_crews }
+					remove_building = building_naval_administration
+					te_construction_market_build_specified_level = {
+						SPEC_TYPE = building_naval_administration
+						SPEC_LEVEL = var:te_mil_naval_new_level
+					}
+					nuclear_strike_pm_restore = { BUILDING = building_naval_administration PM = pm_simple_sailor_recruitment }
+					nuclear_strike_pm_restore = { BUILDING = building_naval_administration PM = pm_autonomous_ship_crews }
+					set_local_variable = { name = te_mil_trim_left value = 0 }
+				}
+				remove_variable = te_mil_naval_new_level
+			}
+		}
+		set_local_variable = {
+			name = te_mil_trim_removed
+			value = {
+				value = local_var:te_mil_trim_budget
+				subtract = local_var:te_mil_trim_left
+			}
+		}
+		if = {
+			limit = { local_var:te_mil_trim_removed >= 1 }
+			set_variable = { name = te_mil_naval_trim_cooldown days = 90 }
+			set_variable = {
+				name = te_mil_naval_after_trim
+				value = {
+					value = local_var:te_mil_trim_before
+					subtract = local_var:te_mil_trim_removed
+				}
+			}
+			# naval_trim_regrowth's tally.
+			if = {
+				limit = { NOT = { has_global_variable = te_mil_trim_removed } }
+				set_global_variable = { name = te_mil_trim_removed value = 0 }
+				set_global_variable = { name = te_mil_trim_regrown value = 0 }
+				set_global_variable = { name = te_mil_trim_countries value = 0 }
+				set_global_variable = { name = te_mil_trim_young days = 1095 }
+			}
+			change_global_variable = { name = te_mil_trim_removed add = local_var:te_mil_trim_removed }
+			if = {
+				limit = { NOT = { has_variable = te_mil_naval_trimmed_once } }
+				set_variable = te_mil_naval_trimmed_once
+				change_global_variable = { name = te_mil_trim_countries add = 1 }
+			}
+		}
+	}
+}
+
+# Country scope: the self-checks' monthly reads.
+te_mil_staff_selfcheck_watch = {
+	trigger = {
+		is_ai = yes
+	}
+	effect = {
+		# naval_crew_read, once: the first AI country with 10 ships carrying crews.
+		if = {
+			limit = {
+				NOT = { has_global_variable = te_mil_ncr_checked }
+				any_scope_ship = {
+					count >= 10
+					crew > 0
+				}
+			}
+			set_global_variable = te_mil_ncr_checked
+			debug_log = "TE_SELF_CHECK START naval_crew_read (the verdict line follows; none after this one means the engine dropped the templated line)"
+			if = {
+				limit = { te_mil_crew_needed > 0 }
+				debug_log = "TE_SELF_CHECK OK naval_crew_read country=[THIS.GetCountry.GetTagName] need=[THIS.ScriptValue('te_mil_crew_needed')|0] sailors=[THIS.ScriptValue('te_mil_sailors_provided')|0] date=[TimeKeeper.GetCurrentDate.GetString] (total_crew_needed reads for a country whose ships have crews; the Naval Administration trim can size its keep from it)"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN naval_crew_read country=[THIS.GetCountry.GetTagName] need=[THIS.ScriptValue('te_mil_crew_needed')|0] sailors=[THIS.ScriptValue('te_mil_sailors_provided')|0] date=[TimeKeeper.GetCurrentDate.GetString] (total_crew_needed reads 0 for a country with 10 crewed ships: the trim skips every such country; fallback: sum each ship's crew, docs/testing/military-staffing-playtest.md)"
+			}
+		}
+		# naval_sailors_from_modifier: a country whose Naval Administrations' staff fall short of its crews while
+		# their sailors cover them, read once a country.
+		if = {
+			limit = {
+				NOT = { has_global_variable = te_mil_sfm_checked }
+				NOT = { has_variable = te_mil_sfm_read }
+				is_at_war = no
+				te_mil_crew_needed >= 5000
+				te_mil_naval_staff_cover < 0.9
+				te_mil_sailors_cover > 1.2
+			}
+			set_variable = te_mil_sfm_read
+			if = {
+				limit = { NOT = { has_global_variable = te_mil_sfm_n } }
+				set_global_variable = { name = te_mil_sfm_n value = 0 }
+				set_global_variable = { name = te_mil_sfm_short value = 0 }
+			}
+			change_global_variable = { name = te_mil_sfm_n add = 1 }
+			if = {
+				limit = { has_sufficient_sailors = no }
+				change_global_variable = { name = te_mil_sfm_short add = 1 }
+			}
+		}
+	}
+}
+
+# The verdicts, once each (the latch is the first thing each sets).
+te_mil_staff_selfcheck = {
+	effect = {
+		# military_staff_methods: when 10 AI countries with Army Logistics Centers have Network-Centric Warfare (era 9),
+		# two eras after the first staff-saving method.
+		if = {
+			limit = {
+				NOT = { has_global_variable = te_mil_sm_checked }
+				any_country = {
+					count >= 10
+					is_ai = yes
+					has_technology_researched = network_centric_warfare
+					any_scope_building = { is_building_type = building_army_logistics_center }
+				}
+			}
+			set_global_variable = te_mil_sm_checked
+			set_global_variable = { name = te_mil_sm_log_n value = 0 }
+			set_global_variable = { name = te_mil_sm_log_cut value = 0 }
+			every_country = {
+				limit = {
+					is_ai = yes
+					has_technology_researched = network_centric_warfare
+				}
+				if = {
+					limit = { any_scope_building = { is_building_type = building_army_logistics_center } }
+					change_global_variable = { name = te_mil_sm_log_n add = 1 }
+					if = {
+						limit = {
+							NOT = {
+								any_scope_building = {
+									is_building_type = building_army_logistics_center
+									has_active_production_method = pm_basic_army_logistics_center
+								}
+							}
+						}
+						change_global_variable = { name = te_mil_sm_log_cut add = 1 }
+					}
+				}
+			}
+			debug_log = "TE_SELF_CHECK START military_staff_methods (the verdict line follows; none after this one means the engine dropped the templated line)"
+			random_country = {
+				if = {
+					limit = { te_mil_sm_log_cut_share >= 0.7 }
+					debug_log = "TE_SELF_CHECK OK military_staff_methods logistics=[SCOPE.ScriptValue('te_mil_sm_log_cut_g')|0]/[SCOPE.ScriptValue('te_mil_sm_log_n_g')|0] date=[TimeKeeper.GetCurrentDate.GetString] (AI countries at era 9 run their Army Logistics Centers on a staff-saving method, none on vanilla's)"
+				}
+				else_if = {
+					limit = { te_mil_sm_log_cut_share < 0.3 }
+					debug_log = "TE_SELF_CHECK BROKEN military_staff_methods logistics=[SCOPE.ScriptValue('te_mil_sm_log_cut_g')|0]/[SCOPE.ScriptValue('te_mil_sm_log_n_g')|0] date=[TimeKeeper.GetCurrentDate.GetString] (most AI countries at era 9 keep vanilla's logistics method: the AI doesn't move to a method that makes nothing; fallback: switch the AI's buildings by script, docs/testing/military-staffing-playtest.md)"
+				}
+				else = {
+					debug_log = "TE_SELF_CHECK NO_VERDICT military_staff_methods logistics=[SCOPE.ScriptValue('te_mil_sm_log_cut_g')|0]/[SCOPE.ScriptValue('te_mil_sm_log_n_g')|0] date=[TimeKeeper.GetCurrentDate.GetString] (between 30% and 70% of AI countries at era 9 run a staff-saving logistics method: read a save, docs/testing/military-staffing-playtest.md)"
+				}
+			}
+		}
+		# naval_sailors_from_modifier: once 5 countries have been read.
+		if = {
+			limit = {
+				NOT = { has_global_variable = te_mil_sfm_checked }
+				has_global_variable = te_mil_sfm_n
+				global_var:te_mil_sfm_n >= 5
+			}
+			set_global_variable = te_mil_sfm_checked
+			debug_log = "TE_SELF_CHECK START naval_sailors_from_modifier (the verdict line follows; none after this one means the engine dropped the templated line)"
+			random_country = {
+				if = {
+					limit = { te_mil_sfm_short_g < 1 }
+					debug_log = "TE_SELF_CHECK OK naval_sailors_from_modifier short=[SCOPE.ScriptValue('te_mil_sfm_short_g')|0]/[SCOPE.ScriptValue('te_mil_sfm_n_g')|0] date=[TimeKeeper.GetCurrentDate.GetString] (AI countries whose Naval Administration staff fell under 90% of their crews, with sailors over 120% of them, all had sufficient sailors: crews come from the sailors' modifier, so Autonomous Ship Crews' 300 staff a level crew as many ships as 1,000)"
+				}
+				else_if = {
+					limit = { te_mil_sfm_short_g >= 3 }
+					debug_log = "TE_SELF_CHECK BROKEN naval_sailors_from_modifier short=[SCOPE.ScriptValue('te_mil_sfm_short_g')|0]/[SCOPE.ScriptValue('te_mil_sfm_n_g')|0] date=[TimeKeeper.GetCurrentDate.GetString] (AI countries with sailors over 120% of their crews but staff under 90% lacked sailors: crews follow the staff's head count; fallback: give pm_autonomous_ship_crews a ship crew cut (ship_crew_max_mult) in its country modifiers instead, docs/testing/military-staffing-playtest.md)"
+				}
+				else = {
+					debug_log = "TE_SELF_CHECK NO_VERDICT naval_sailors_from_modifier short=[SCOPE.ScriptValue('te_mil_sfm_short_g')|0]/[SCOPE.ScriptValue('te_mil_sfm_n_g')|0] date=[TimeKeeper.GetCurrentDate.GetString] (1 or 2 of the countries read lacked sailors: read a save, docs/testing/military-staffing-playtest.md)"
+				}
+			}
+		}
+		# naval_trim_regrowth: three years after the first trim, once 200 levels have been removed.
+		if = {
+			limit = {
+				NOT = { has_global_variable = te_mil_trim_checked }
+				has_global_variable = te_mil_trim_removed
+				NOT = { has_global_variable = te_mil_trim_young }
+				global_var:te_mil_trim_removed >= 200
+			}
+			set_global_variable = te_mil_trim_checked
+			debug_log = "TE_SELF_CHECK START naval_trim_regrowth (the verdict line follows; none after this one means the engine dropped the templated line)"
+			random_country = {
+				if = {
+					limit = { te_mil_trim_regrown_share < 0.25 }
+					debug_log = "TE_SELF_CHECK OK naval_trim_regrowth regrown=[SCOPE.ScriptValue('te_mil_trim_regrown_g')|0] removed=[SCOPE.ScriptValue('te_mil_trim_removed_g')|0] countries=[SCOPE.ScriptValue('te_mil_trim_countries_g')|0] date=[TimeKeeper.GetCurrentDate.GetString] (the AI rebuilt under a quarter of the Naval Administration levels the trim removed)"
+				}
+				else_if = {
+					limit = { te_mil_trim_regrown_share >= 0.5 }
+					debug_log = "TE_SELF_CHECK BROKEN naval_trim_regrowth regrown=[SCOPE.ScriptValue('te_mil_trim_regrown_g')|0] removed=[SCOPE.ScriptValue('te_mil_trim_removed_g')|0] countries=[SCOPE.ScriptValue('te_mil_trim_countries_g')|0] date=[TimeKeeper.GetCurrentDate.GetString] (the AI rebuilt half or more of the levels the trim removed: it pays to build what the trim takes; fallback: a larger keep or a slower trim, docs/testing/military-staffing-playtest.md)"
+				}
+				else = {
+					debug_log = "TE_SELF_CHECK NO_VERDICT naval_trim_regrowth regrown=[SCOPE.ScriptValue('te_mil_trim_regrown_g')|0] removed=[SCOPE.ScriptValue('te_mil_trim_removed_g')|0] countries=[SCOPE.ScriptValue('te_mil_trim_countries_g')|0] date=[TimeKeeper.GetCurrentDate.GetString] (the AI rebuilt a quarter to a half of the levels the trim removed, conquests included: read a save, docs/testing/military-staffing-playtest.md)"
+				}
+			}
+		}
+	}
+}
