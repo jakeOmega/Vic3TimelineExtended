@@ -8398,7 +8398,7 @@
  sr_supply_chain_disruption:0 "Supply Chain Disruption"
  sr_temporary_safety_review:0 "Temporary Safety Review"
  sr_unlock_earth_orbit_tt:0 "Your $building_space_program$ runs $pm_earth_orbit$ or a later method"
- sr_unlock_rank_tt:0 "You are a [concept_great_power] or a [concept_major_power]"
+ sr_unlock_rank_tt:0 "You are a recognized country (below [concept_major_power] the program moves slower and costs more)"
  sr_window_line_mercury:0 "Mercury: any month, no window needed"
  sr_window_line_moon:0 "The Moon: any month, founded the month a fleet leaves"
  sr_window_line_open_ceres:0 "$sr_window_name_ceres$: #G window open#!"

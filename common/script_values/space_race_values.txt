@@ -114,6 +114,38 @@ sr_progress = {
 		add = modifier:country_space_race_progress_mult
 	}
 	min = 0.5
+	# Below major power, after the floor so it bites at any pace (Space race 5)
+	multiply = sr_rank_pace_factor
+}
+
+# ======= The race below major power (owner's proposals, Space race 5,
+# approved 2026-12-18) =======
+# Every recognized country may race (sr_may_race), at a pace and cost that
+# steepen with lower rank, instead of a great-or-major-power gate (the
+# soft-caps default). Steps: 0 for a great or major power, 1 for a minor
+# power, 2 for an insignificant one. Each step takes 25% off the pace
+# (sr_progress) and adds 25% to each milestone's innovation cost
+# (sr_<m>_cost and the panel's approach-cost lines). Country scope.
+sr_rank_penalty_steps = {
+	value = 0
+	if = {
+		limit = { country_rank = rank_value:minor_power }
+		value = 1
+	}
+	else_if = {
+		limit = { country_rank <= rank_value:insignificant_power }
+		value = 2
+	}
+}
+sr_rank_pace_factor = {
+	value = sr_rank_penalty_steps
+	multiply = -0.25
+	add = 1
+}
+sr_rank_cost_factor = {
+	value = sr_rank_penalty_steps
+	multiply = 0.25
+	add = 1
 }
 
 # ======= Event progress, in months of the pace =======
@@ -610,6 +642,7 @@ sr_suborbital_cost = {
 		if = { limit = { has_variable = sr_ambitious_suborbital sr_ai_should_participate = yes } add = 2 }
 	}
 	multiply = sr_cost_factor_suborbital
+	multiply = sr_rank_cost_factor
 }
 sr_orbital_cost = {
 	value = 0
@@ -619,6 +652,7 @@ sr_orbital_cost = {
 		if = { limit = { has_variable = sr_ambitious_orbital sr_ai_should_participate = yes } add = 2 }
 	}
 	multiply = sr_cost_factor_orbital
+	multiply = sr_rank_cost_factor
 }
 sr_moon_landing_cost = {
 	value = 0
@@ -628,6 +662,7 @@ sr_moon_landing_cost = {
 		if = { limit = { has_variable = sr_ambitious_moon_landing sr_ai_should_participate = yes } add = 2 }
 	}
 	multiply = sr_cost_factor_moon_landing
+	multiply = sr_rank_cost_factor
 }
 sr_probe_cost = {
 	value = 0
@@ -644,6 +679,7 @@ sr_probe_cost = {
 		if = { limit = { has_variable = sr_probe_target_tour sr_ai_should_participate = yes } add = sr_tour_cost_levels_probe }
 	}
 	multiply = sr_cost_factor_probe
+	multiply = sr_rank_cost_factor
 }
 # The Grand Tour's overhead in cost levels: the Ambitious approach's two.
 sr_tour_cost_levels_probe = {
@@ -657,6 +693,7 @@ sr_mars_landing_cost = {
 		if = { limit = { has_variable = sr_ambitious_mars_landing sr_ai_should_participate = yes } add = 2 }
 	}
 	multiply = sr_cost_factor_mars_landing
+	multiply = sr_rank_cost_factor
 }
 sr_interstellar_probe_cost = {
 	value = 0
@@ -666,6 +703,7 @@ sr_interstellar_probe_cost = {
 		if = { limit = { has_variable = sr_ambitious_interstellar_probe sr_ai_should_participate = yes } add = 2 }
 	}
 	multiply = sr_cost_factor_interstellar_probe
+	multiply = sr_rank_cost_factor
 }
 sr_solar_colonization_cost = {
 	value = 0
@@ -675,6 +713,7 @@ sr_solar_colonization_cost = {
 		if = { limit = { has_variable = sr_ambitious_solar_colonization sr_ai_should_participate = yes } add = 2 }
 	}
 	multiply = sr_cost_factor_solar_colonization
+	multiply = sr_rank_cost_factor
 }
 
 # Per-JE progress display values (for current_value in each JE)

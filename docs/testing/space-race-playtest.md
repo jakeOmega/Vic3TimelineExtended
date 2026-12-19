@@ -66,3 +66,11 @@ The AI's top-three rule is gone: every AI running a milestone moves it, held onl
 |---|---|---|---|
 | `sr_ai_space_solvency` | Yearly, every AI with a Space Program milestone funded: BROKEN once a game per country when it is in default or its debt is past 75% of its credit limit (`scaled_debt`), with its funding levels, mission, fixed income and bill share; OK once a game after 50 funded AI program-years with no BROKEN. A deficit alone doesn't count. | `TE_SELF_CHECK OK|BROKEN sr_ai_space_solvency` in `debug.log` | Give the mission budget a solvency test before it funds a mission: in `sr_ai_mission_budget_review`, hold the ceiling at Earth Orbit and fund nothing up (`sr_ai_space_fund_up_blocked`) while `scaled_debt` is past the line, as it already does in default. |
 
+
+## The race below major power (2026-12-18)
+
+Any recognized country may race, slower and dearer below major power (`docs/systems/mod_systems/space_race.md` → *The race below major power*). What minor AIs do with that shows only over decades.
+
+### Checklist
+
+- [ ] By 1980 in an AI-heavy game, count the AI minor and insignificant powers with a Space Program (the Space Race tab's Rivals rows). None means the AI never founds one below major power, and the opening only serves the player; dozens with a funded milestone and the `sr_ai_space_solvency` line BROKEN for several of them means the penalty is too light for the AI's budget.

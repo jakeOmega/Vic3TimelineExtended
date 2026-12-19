@@ -1,7 +1,7 @@
 # The space race
 
-The space race is a sequence of journal entries in which great and major powers
-compete to reach space milestones, from a first suborbital flight to colonies in
+The space race is a sequence of journal entries in which the world's
+recognized powers compete to reach space milestones, from a first suborbital flight to colonies in
 the Kuiper Belt. The first country to finish each of the six single-goal
 milestones, or to found a colony on the Moon, keeps a larger permanent reward
 than anyone who follows. The entries
@@ -24,12 +24,12 @@ Earth orbit (see [Space fleets](#space-fleets)).
 
 ## Joining the space race
 
-Only great powers and major powers can run a space program. If you drop below
-major power, your running milestones stop and their progress is lost. The one
-exception is Solar System Colonization once you hold a colony: it keeps running
-whatever your rank. Every great and major power running a milestone makes
-progress, AI or player, so you race against every AI power whose budget can pay
-for a program.
+Any recognized country can run a space program, but below major power it
+is slower and dearer. A minor power's milestones move 25% slower and cost 25%
+more innovation; an insignificant power's move 50% slower and cost 50% more.
+The penalty follows your rank as it changes, so climbing to major power lifts
+it at once. Every country running a milestone makes progress, AI or player, so
+you race against every AI whose budget can pay for a program.
 
 ### The Space Program building
 
@@ -79,8 +79,8 @@ as their budgets reach.
 You can switch the production method in the building panel at any time, but the
 decisions panel also offers each next mission when you are ready for it. A
 "Begin" decision appears once you research the method's technology, and you can
-take it once the milestones before it are complete, while you are a great or
-major power. It switches the Space Program to that method.
+take it once the milestones before it are complete, while you are a
+recognized country. It switches the Space Program to that method.
 
 | Decision | Appears while you run | Needs complete |
 |---|---|---|
@@ -465,9 +465,8 @@ only because their risk is higher. On Standard, setbacks add roughly a sixth to
 a milestone's time at 5% risk and two fifths at 10%. Safe roughly halves that.
 Ambitious loses about as much time as Standard, at a pace 50% faster.
 
-A setback never ends a milestone; it only costs time. Two things do: dropping
-below major power, or losing the production method or building the milestone
-needs.
+A setback never ends a milestone; it only costs time. Losing the production
+method or building the milestone needs does.
 
 ## First-to-finish rewards
 
@@ -2264,7 +2263,7 @@ such event renews the term rather than adding to it.
 
 ## How the AI races
 
-AI great and major powers found their programs and move them up the missions
+AI countries found their programs and move them up the missions
 through the same decisions you have. An AI takes them only while it is out of
 default, and only if its weekly budget surplus covers what the step adds to the
 Launch Capacity bill. AI powers use
@@ -2273,7 +2272,7 @@ as you do; only you can switch a milestone back
 to Standard. Every AI that runs a milestone makes progress on it; its
 mission budget, not its rank, decides how far its program can climb. AI great powers prefer
 the Ambitious approach, more so when another country is running the same
-milestone; AI major powers lean toward Safe. The AI raises funding, never past
+milestone; other AI countries lean toward Safe. The AI raises funding, never past
 the cap, while it has innovation to spare and cuts it when innovation runs short. Launch windows bind
 the AI as they bind you, and its approach decides its launches outside a window
 the same way. Under Simple Colonies and Full Colonies the AI sends its colony

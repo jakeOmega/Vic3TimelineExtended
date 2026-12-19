@@ -79,7 +79,7 @@ je_space_race_suborbital = {
 	is_shown_when_inactive = {
 		sr_space_race_on = yes
 		has_technology_researched = rocketry
-		is_great_or_major_power = yes
+		sr_may_race = yes
 		# The rebels of a running revolution start no programme of their own.
 		# They hold none of the country's variables, so they would begin again
 		# from suborbital flight. If they won, their own progress and funding
@@ -95,7 +95,7 @@ je_space_race_suborbital = {
 	possible = {
 		has_technology_researched = rocketry
 		modifier:country_sr_earth_orbit_program_bool = yes
-		is_great_or_major_power = yes
+		sr_may_race = yes
 		NOT = { has_variable = sr_completed_suborbital }
 	}
 
@@ -367,7 +367,7 @@ je_space_race_orbital = {
 		has_technology_researched = guided_missiles
 		modifier:country_sr_earth_orbit_program_bool = yes
 		NOT = { has_variable = sr_completed_orbital }
-		is_great_or_major_power = yes
+		sr_may_race = yes
 	}
 
 	# The milestone's cost and funding (#1404; space_race_values.txt), each
@@ -673,7 +673,7 @@ je_space_race_moon_landing = {
 		has_technology_researched = space_exploration
 		modifier:country_sr_moon_mission_program_bool = yes
 		NOT = { has_variable = sr_completed_moon_landing }
-		is_great_or_major_power = yes
+		sr_may_race = yes
 	}
 
 	# The milestone's cost and funding (#1404; space_race_values.txt), each
@@ -993,7 +993,7 @@ je_space_race_probe = {
 		modifier:country_sr_moon_mission_program_bool = yes
 		has_variable = sr_completed_moon_landing
 		NOT = { has_variable = sr_completed_probe }
-		is_great_or_major_power = yes
+		sr_may_race = yes
 	}
 
 	# The milestone's cost and funding (#1404; space_race_values.txt), each
@@ -1313,7 +1313,7 @@ je_space_race_mars_landing = {
 		modifier:country_sr_mars_mission_program_bool = yes
 		has_variable = sr_completed_moon_landing
 		NOT = { has_variable = sr_completed_mars_landing }
-		is_great_or_major_power = yes
+		sr_may_race = yes
 	}
 
 	# The milestone's cost and funding (#1404; space_race_values.txt), each
@@ -1626,7 +1626,7 @@ je_space_race_interstellar_probe = {
 		has_technology_researched = aneutronic_fusion
 		modifier:country_sr_interstellar_mission_program_bool = yes
 		NOT = { has_variable = sr_completed_interstellar_probe }
-		is_great_or_major_power = yes
+		sr_may_race = yes
 	}
 
 	# The milestone's cost and funding (#1404; space_race_values.txt), each
@@ -2078,7 +2078,7 @@ je_space_race_solar_colonization = {
 						has_variable = sr_colonization_resumed
 					}
 				}
-				is_great_or_major_power = yes
+				sr_may_race = yes
 			}
 		}
 	}
