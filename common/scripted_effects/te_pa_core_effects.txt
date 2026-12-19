@@ -109,7 +109,13 @@ te_pa_monthly = {
 			limit = { te_pa_gen_ver_stale_global = { VAR = te_pa_world_cached } }
 			te_pa_gen_world_prod_cache = yes
 			set_global_variable = { name = te_pa_world_factor value = te_pa_world_factor_now }
+			te_pa_price_cache = yes
 			set_global_variable = { name = te_pa_world_cached value = te_pa_gen_version }
+		}
+		# The price level (#2747) once in a save from before it, whose latch above already holds this version.
+		if = {
+			limit = { NOT = { has_global_variable = te_pa_goods_factor } }
+			te_pa_price_cache = yes
 		}
 		# A mod update that renumbered the generated lists: the firms re-read, what an old number names lapses.
 		te_pa_gen_ver_check = yes
@@ -4894,3 +4900,50 @@ te_pa_repair_after_civil_war = {
 # Size (P4 of the play-test notes of 2026-12-04; te_pa_core_values.txt § Size)
 # ---------------------------------------------------------------------------
 
+# No scope: the price level's yearly cache (#2747, te_pa_core_values.txt § The price level), from the system's yearly
+# pulse and its first monthly pulse (te_pa_world_cached's latch, or a save with no te_pa_goods_factor yet). The
+# population-weighted median GDP per person: the countries richest first (ordered_country with no position, min or
+# max runs on every one), their people summed until half the world's are counted; the country that reaches half sets
+# it. Then every country's level (te_pa_price_lvl), which its actors' prices read through scope:te_pa_home.
+te_pa_price_cache = {
+	set_global_variable = { name = te_pa_pc_pop value = 0 }
+	set_global_variable = { name = te_pa_pc_cum value = 0 }
+	if = {
+		limit = { has_global_variable = te_pa_pc_med }
+		remove_global_variable = te_pa_pc_med
+	}
+	every_country = {
+		limit = {
+			total_population > 0
+			gdp > 0
+		}
+		change_global_variable = { name = te_pa_pc_pop add = total_population }
+	}
+	ordered_country = {
+		limit = {
+			total_population > 0
+			gdp > 0
+		}
+		order_by = te_pa_gdppc_now
+		check_range_bounds = no
+		change_global_variable = { name = te_pa_pc_cum add = total_population }
+		if = {
+			limit = {
+				NOT = { has_global_variable = te_pa_pc_med }
+				global_var:te_pa_pc_cum >= te_pa_pc_half_pop
+			}
+			set_global_variable = { name = te_pa_pc_med value = te_pa_gdppc_now }
+		}
+	}
+	set_global_variable = { name = te_pa_goods_factor value = te_pa_goods_factor_now }
+	every_country = {
+		set_variable = { name = te_pa_price_lvl value = te_pa_price_lvl_now }
+	}
+	te_pa_debug_price_base = yes
+	remove_global_variable = te_pa_pc_cum
+	remove_global_variable = te_pa_pc_pop
+	if = {
+		limit = { has_global_variable = te_pa_pc_med }
+		remove_global_variable = te_pa_pc_med
+	}
+}

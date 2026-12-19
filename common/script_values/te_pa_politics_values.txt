@@ -880,14 +880,14 @@ te_pa_ct_press_rivals_value = {
 te_pa_press_price_value = {
 	value = te_pa_press_base_price
 	multiply = te_pa_point_factor
-	multiply = te_pa_world_factor_value
+	multiply = te_pa_price_factor_value
 	# A Reform league's press under an Asset Freeze (2026-12-09) pays through frozen accounts, as its other holdings do.
 	if = { limit = { has_variable = te_pa_pv_frz } multiply = te_pa_pv_frz_price_mult }
 }
 te_pa_press_upkeep_value = {
 	value = te_pa_press_base_upkeep
 	multiply = te_pa_upkeep_factor
-	multiply = te_pa_world_factor_value
+	multiply = te_pa_price_factor_value
 	# Task 8: retrenchment stops paying for it (§ 11.1, first in the order): nothing spent, so it decays unpaid.
 	if = { limit = { te_pa_retrench_cuts = { STAGE = te_pa_retrench_press } } value = 0 }
 }
