@@ -2012,7 +2012,7 @@ te_pa_debug_strength = {
 					global_var:te_pa_sc_st_bought >= 1
 					global_var:te_pa_sc_st_unpaid < global_var:te_pa_sc_st_n
 				}
-				debug_log = "TE_SELF_CHECK OK strength_bought quarters=[GetGlobalVariable('te_pa_sc_st_n').GetValue|0] bought=[GetGlobalVariable('te_pa_sc_st_bought').GetValue|0] unpaid=[GetGlobalVariable('te_pa_sc_st_unpaid').GetValue|0] over=[GetGlobalVariable('te_pa_sc_st_over').GetValue|0] world_factor=[GetGlobalVariable('te_pa_world_factor').GetValue|2] first: budget=[GetGlobalVariable('te_pa_sc_st_budget').GetValue|0] reserve=[GetGlobalVariable('te_pa_sc_st_reserve').GetValue|0] funds=[GetGlobalVariable('te_pa_sc_st_funds').GetValue|0] price=[GetGlobalVariable('te_pa_sc_st_price').GetValue|0] (firms buy points from half their income at the world's prices) date=[TimeKeeper.GetCurrentDate.GetString]"
+				debug_log = "TE_SELF_CHECK OK strength_bought quarters=[GetGlobalVariable('te_pa_sc_st_n').GetValue|0] bought=[GetGlobalVariable('te_pa_sc_st_bought').GetValue|0] unpaid=[GetGlobalVariable('te_pa_sc_st_unpaid').GetValue|0] over=[GetGlobalVariable('te_pa_sc_st_over').GetValue|0] world_factor=[GetGlobalVariable('te_pa_world_factor').GetValue|2] first: budget=[GetGlobalVariable('te_pa_sc_st_budget').GetValue|0] reserve=[GetGlobalVariable('te_pa_sc_st_reserve').GetValue|0] funds=[GetGlobalVariable('te_pa_sc_st_funds').GetValue|0] price=[GetGlobalVariable('te_pa_sc_st_price').GetValue|0] (firms buy points from half their income at their home's prices, #2747) date=[TimeKeeper.GetCurrentDate.GetString]"
 			}
 			else = {
 				debug_log = "TE_SELF_CHECK BROKEN strength_bought quarters=[GetGlobalVariable('te_pa_sc_st_n').GetValue|0] bought=[GetGlobalVariable('te_pa_sc_st_bought').GetValue|0] unpaid=[GetGlobalVariable('te_pa_sc_st_unpaid').GetValue|0] over=[GetGlobalVariable('te_pa_sc_st_over').GetValue|0] world_factor=[GetGlobalVariable('te_pa_world_factor').GetValue|2] first: budget=[GetGlobalVariable('te_pa_sc_st_budget').GetValue|0] reserve=[GetGlobalVariable('te_pa_sc_st_reserve').GetValue|0] funds=[GetGlobalVariable('te_pa_sc_st_funds').GetValue|0] price=[GetGlobalVariable('te_pa_sc_st_price').GetValue|0] (bought=0: no Funds above the reserve or the while count reads 0, lower te_pa_strength_base_upkeep; unpaid=all: lower te_pa_strength_base_upkeep) date=[TimeKeeper.GetCurrentDate.GetString]"
@@ -2312,5 +2312,38 @@ te_pa_debug_size = {
 			remove_global_variable = te_pa_sc_size_until
 			remove_global_variable = te_pa_sc_size_early
 		}
+	}
+}
+
+# Self-check price_base (#2747), from te_pa_price_cache: once a game, at its first cache while the date is in 1836 (a
+# new game with the rule on), the world's population and the population-weighted median GDP per person against the
+# constants the price level rests on (te_pa_world_pop_1836, te_pa_median_gdppc_1836, te_pa_core_values.txt). OK: each
+# within 0.8 to 1.25 of its constant. BROKEN: set the constant to the figure logged (pop= and median=). A game started
+# later never reads it; nothing degenerate counts (no people counted, no median found).
+te_pa_debug_price_base = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_pa_sc_pb_done }
+			game_date < 1837.1.1
+			has_global_variable = te_pa_pc_med
+			global_var:te_pa_pc_pop > 0
+		}
+		set_global_variable = { name = te_pa_sc_pb_done value = 1 }
+		set_global_variable = { name = te_pa_sc_pb_pr value = te_pa_sc_pb_pop_ratio }
+		set_global_variable = { name = te_pa_sc_pb_mr value = te_pa_sc_pb_med_ratio }
+		if = {
+			limit = {
+				global_var:te_pa_sc_pb_pr >= te_pa_sc_pb_low
+				global_var:te_pa_sc_pb_pr <= te_pa_sc_pb_high
+				global_var:te_pa_sc_pb_mr >= te_pa_sc_pb_low
+				global_var:te_pa_sc_pb_mr <= te_pa_sc_pb_high
+			}
+			debug_log = "TE_SELF_CHECK OK price_base pop=[GetGlobalVariable('te_pa_pc_pop').GetValue|0] median=[GetGlobalVariable('te_pa_pc_med').GetValue|4] pop_ratio=[GetGlobalVariable('te_pa_sc_pb_pr').GetValue|2] median_ratio=[GetGlobalVariable('te_pa_sc_pb_mr').GetValue|2] world_factor=[GetGlobalVariable('te_pa_world_factor').GetValue|2] (the price level's 1836 constants match a new game) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN price_base pop=[GetGlobalVariable('te_pa_pc_pop').GetValue|0] median=[GetGlobalVariable('te_pa_pc_med').GetValue|4] pop_ratio=[GetGlobalVariable('te_pa_sc_pb_pr').GetValue|2] median_ratio=[GetGlobalVariable('te_pa_sc_pb_mr').GetValue|2] world_factor=[GetGlobalVariable('te_pa_world_factor').GetValue|2] (set te_pa_world_pop_1836 to pop= and te_pa_median_gdppc_1836 to median=, te_pa_core_values.txt) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		remove_global_variable = te_pa_sc_pb_pr
+		remove_global_variable = te_pa_sc_pb_mr
 	}
 }

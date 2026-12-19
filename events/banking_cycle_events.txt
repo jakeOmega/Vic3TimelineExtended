@@ -1739,6 +1739,16 @@ banking_cycle_events.16 = {
 			limit = { has_law = law_type:law_central_bank_independence }
 			banking_change_bubble_pressure = { ADD = -3 TEXT = BUBBLE_PRESSURE_MINUS_3_DESC }
 		}
+		# Lenders remember it (#801): credibility's stock, where the bank sets
+		# its own rate (te_monetary_credibility_effects.txt).
+		if = {
+			limit = {
+				te_mon_full_system = yes
+				te_mon_has_dial = yes
+			}
+			custom_tooltip = banking_cycle_events.16.a.cred_tt
+			te_mon_cred_stock_change = { ADD = te_mon_cred_stock_affirm }
+		}
 		add_radicals = {
 			value = small_radicals
 			pop_type = capitalists
@@ -1772,6 +1782,15 @@ banking_cycle_events.16 = {
 				}
 			}
 			te_mon_effect_set_mandate = { MANDATE = 2 TT = banking_cycle_events.16.b.mandate_tt }
+		}
+		# ...and remember this too (#801).
+		if = {
+			limit = {
+				te_mon_full_system = yes
+				te_mon_has_dial = yes
+			}
+			custom_tooltip = banking_cycle_events.16.b.cred_tt
+			te_mon_cred_stock_change = { ADD = te_mon_cred_stock_override }
 		}
 		add_loyalists = {
 			value = small_radicals

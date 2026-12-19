@@ -224,6 +224,10 @@ te_monetary_inherit_central_bank = {
 	te_mon_cw_take = { VAR = te_inflation_band }
 	te_mon_cw_take = { VAR = te_mon_hyper_cooldown }
 	te_mon_cw_take = { VAR = te_mon_dollarised }
+	# ...with its quiet months toward an AI's re-founding, and the nation's record
+	# with its bank (te_monetary_credibility_effects.txt, #801).
+	te_mon_cw_take = { VAR = te_mon_dollarised_quiet_months }
+	te_mon_cw_take = { VAR = te_mon_cred_stock }
 	# The neutral rate's two hidden walks (step 8 rebuilds te_neutral_rate from
 	# them), and the sustained-stance counter step 8b's politics key on.
 	te_mon_cw_take = { VAR = te_neutral_walk }
@@ -311,6 +315,7 @@ te_monetary_inherit_central_bank = {
 	te_mon_cw_take = { VAR = te_mon_swap_recipient }
 	te_mon_cw_take_scope = { VAR = te_mon_swap_provider }
 	te_mon_cw_take = { VAR = te_mon_swap_drawn }
+	te_mon_cw_take = { VAR = te_mon_swap_size_bp }
 	te_mon_cw_take = { VAR = te_mon_lolr_ward }
 	te_mon_cw_take_scope = { VAR = te_mon_lolr_guarantor }
 	te_mon_cw_take = { VAR = te_mon_receivership }

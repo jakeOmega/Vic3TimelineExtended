@@ -240,5 +240,6 @@ un_rep_any_convention_missed = {
 		}
 		un_rep_convention_missed = { AGENCY = unoda CONVENTION = asat_moratorium }
 		un_rep_convention_missed = { AGENCY = copuos CONVENTION = colony_protection }
+		un_rep_convention_missed = { AGENCY = isa CONVENTION = seabed_conservation }
 	}
 }

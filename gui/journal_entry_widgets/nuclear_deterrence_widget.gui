@@ -2234,6 +2234,21 @@ types nuclear_deterrence_widget_types
 						tooltip = "nd_w_survivability_target_tt"
 					}
 				}
+				### Missile fields (2026-12-19 missile fields spec § 6): the
+				### missiles the fields hold against the warheads, and the cover
+				### that scales the ICBM force. Shown while the ICBM leg is fielded.
+				nd_row = {
+					visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('nd_display_leg_icbms'), '(CFixedPoint)0' )]"
+					blockoverride "row_label" {
+						text = "nd_w_missile_fields_label"
+					}
+					blockoverride "row_value" {
+						text = "nd_w_missile_fields_value"
+					}
+					blockoverride "row_tooltip" {
+						tooltip = "nd_w_missile_fields_tt"
+					}
+				}
 				### Survivors against the main rival (rework spec §3.2, §10): how many
 				### warheads would be left after its whole arsenal, as we know it, is
 				### spent on ours. Shown while we have one.

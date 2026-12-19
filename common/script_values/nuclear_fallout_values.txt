@@ -1,0 +1,12 @@
+﻿# Nuclear fallout (nuclear_fallout_effects.txt explains it). State scope unless a value says otherwise.
+
+# Relations a neighbour's owner loses with the striker when fallout reaches it (once a day).
+nd_fallout_relations = -15
+
+# The people fallout kills in a neighbouring state: 1% of them, the share nd_fallout_spread's
+# kill_population_percent_in_state takes (test_nuclear_fallout.py holds the two together).
+nd_fallout_killed_population = {
+	value = state_population
+	multiply = 0.01
+	round = yes
+}

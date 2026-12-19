@@ -217,7 +217,7 @@ While a gap remains it carries Climate Dislocation: for each degree of gap,
 −4% throughput in every building, −15% farm and plantation output, and −5%
 construction and infrastructure, counting at most 2 °C. Steady warming holds the
 gap near 0.6 °C without Climate Adaptation and 0.3 °C with it. A sudden change,
-such as the aerosols ending, opens a wide gap that takes decades to close, and a
+such as the aerosols ending or a nuclear war's dust, opens a wide gap that takes decades to close, and a
 sudden cooling costs as much as a sudden warming. The Climate Dislocation box on
 the dashboard gives yours.
 
@@ -380,11 +380,20 @@ less the mask. Emissions keep accumulating underneath, and the recovery events
 wait for the warming beneath the haze to fall, not the masked reading.
 
 When no country runs it any more, the mask fades as fast as it built: two thirds
-of the hidden warming returns within a year, nearly all within three. If at least
-0.25 °C is coming back, every country gets Termination Shock, a modifier that
-fades over five years on top of the returning warming: for each degree returning,
-−5% farm throughput, heatwaves 25% worse and longer, and droughts 25% worse.
-Once you start, stopping is expensive unless others keep flying.
+of the hidden warming returns within a year, nearly all within three. The
+returning warming costs you through Climate Dislocation, since your country has
+spent the masked years adapting to a cooler climate. A country whose climate
+gets at least 0.25 °C warmer than it is adapted to within a year is told so by
+the Termination Shock event, whatever thinned the haze. Once you start, stopping
+is expensive unless others keep flying.
+
+A nuclear war's smoke and dust join the same haze
+([What a nuclear strike does](14-nuclear.md#what-a-nuclear-strike-does)). They
+are not limited by the warming there is, so a large exchange can cool the world
+below its 1836 climate for a year or two. The Climate Warming modifier and the
+tiers stop at no warming, but Climate Dislocation counts the whole cooling. A
+year of dust shocks little when it clears, because your country barely adapts
+to it in that time.
 
 The haze has two more costs. A country whose capital lies in South Asia, the
 Himalayas, Indochina, Indonesia, southern China or West Africa carries Weakened
@@ -584,7 +593,8 @@ Environment or of Consumer Protection funded to level 3. The Tide Comes In can
 leave you with Coastal Flooding or Coastal Population Relocation; while either
 lasts, a Settlement Authority on Managed Retreat can move people off your coasts
 ([Resettlement programs](08-states.md#resettlement-programs)). Termination Shock
-fires for every country when the last country flying aerosols stops
+tells a country that its climate has quickly become much warmer than it is
+adapted to, as when the aerosols stop
 ([Aerosol Injection](#aerosol-injection)). Both lists are in
 [Climate event list](19-appendix-events.md#climate-event-list).
 

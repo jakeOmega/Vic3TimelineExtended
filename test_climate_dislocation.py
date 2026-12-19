@@ -130,7 +130,7 @@ def block(path, name):
 
 
 def env(t_felt, t_adapted=None, adaptation=0.0, rule=True):
-    out = {"temperature_anomaly_display": t_felt, "modifier:country_climate_adaptation_rate_add": adaptation}
+    out = {"gw_felt_temperature_signed": t_felt, "modifier:country_climate_adaptation_rate_add": adaptation}
     if t_adapted is not None:
         out["var:gw_t_adapted"] = t_adapted
     if rule:
@@ -191,8 +191,15 @@ class Script(unittest.TestCase):
     def test_yearly_effect_snaps_when_rule_off(self):
         self.assertEqual(block(DISLOCATION_EFFECTS, "gw_dislocation_yearly_effect"),
                          "if = { limit = { NOT = { has_game_rule = global_warming_enabled } } "
-                         "set_variable = { name = gw_t_adapted value = temperature_anomaly_display } } "
-                         "else = { set_variable = { name = gw_t_adapted value = gw_t_adapted_next } }")
+                         "set_variable = { name = gw_t_adapted value = gw_felt_temperature_signed } "
+                         "if = { limit = { has_variable = gw_t_warm_gap_last } remove_variable = gw_t_warm_gap_last } } "
+                         "else = { if = { limit = { gw_dislocation_warm_gap >= gw_shock_min_gap "
+                         "gw_dislocation_warm_gap_rise >= gw_shock_min_rise NOT = { has_variable = gw_shock_announced } "
+                         "NOT = { is_country_type = decentralized } } "
+                         "set_variable = { name = gw_shock_announced value = yes days = gw_shock_cooldown_days } "
+                         "trigger_event = { id = environmentalism_events.24 } } "
+                         "set_variable = { name = gw_t_warm_gap_last value = gw_dislocation_warm_gap } "
+                         "set_variable = { name = gw_t_adapted value = gw_t_adapted_next } }")
 
     def test_rule_off_reset_snaps_every_country(self):
         """Review Focus 1, found writing Task 10's play-test row. With the rule off, the one global monthly pulse
@@ -211,7 +218,7 @@ class Script(unittest.TestCase):
     def test_monthly_seed_reads_the_felt_anomaly(self):
         from test_local_climate_comfort import squash
         self.assertEqual(block(DISLOCATION_EFFECTS, "gw_dislocation_seed_effect"),
-                         "set_variable = { name = gw_t_adapted value = temperature_anomaly_display }")
+                         "set_variable = { name = gw_t_adapted value = gw_felt_temperature_signed }")
         self.assertEqual(block(DISLOCATION_ON_ACTIONS, "gw_dislocation_seed_on_action"),
                          "trigger = { NOT = { has_variable = gw_t_adapted } } "
                          "effect = { gw_dislocation_seed_effect = yes }")
@@ -291,14 +298,14 @@ class Surface(unittest.TestCase):
         # direction nests in the false branch, the shape the tile's class chains use.
         self.assertIn(f"SelectLocalization(GreaterThan_CFixedPoint({entry_value('gw_dislocation_min_gap')}, "
                       f"{entry_value('gw_dislocation_gap')}), 'gw_cond_dislocation_adapted_line', "
-                      f"SelectLocalization(GreaterThan_CFixedPoint({entry_value('temperature_anomaly_display')}, "
+                      f"SelectLocalization(GreaterThan_CFixedPoint({entry_value('gw_felt_temperature_signed')}, "
                       f"{entry_value('gw_t_adapted_now')}), 'gw_cond_dislocation_warmer', "
                       "'gw_cond_dislocation_cooler'))", tooltip)
         self.assertIn("adapted", loc_value("gw_cond_dislocation_adapted_line"))
         self.assertNotIn("°C", loc_value("gw_cond_dislocation_adapted_line"))
         self.assertIn("warmer", loc_value("gw_cond_dislocation_warmer"))
         self.assertIn("cooler", loc_value("gw_cond_dislocation_cooler"))
-        for value in ("gw_t_adapted_now", "temperature_anomaly_display", "gw_dislocation_rate", "gw_dislocation_scale"):
+        for value in ("gw_t_adapted_now", "gw_felt_temperature_signed", "gw_dislocation_rate", "gw_dislocation_scale"):
             self.assertIn(entry_value(value), tooltip, value)
         self.assertIn("[GetStaticModifier('gw_climate_dislocation').GetDesc]", tooltip)
         # Without the policy, a line says it would double the rate.

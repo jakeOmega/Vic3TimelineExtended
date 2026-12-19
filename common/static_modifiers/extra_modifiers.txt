@@ -150,6 +150,17 @@ nuclear_strike_aftermath = {
 	building_throughput_add = -0.5
 }
 
+# A strike's fallout on each land neighbour of the struck state, whoever owns it
+# (nd_fallout_spread, nuclear_fallout_effects.txt): a lesser, shorter aftermath,
+# decaying over a year. Refreshed, not stacked, by a second strike.
+nuclear_fallout = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_negative.dds
+	state_mortality_mult = 0.05
+	state_death_cause_war_mult = 0.05
+	state_standard_of_living_add = -1
+	building_group_bg_agriculture_throughput_add = -0.15
+}
+
 tactical_nuke_aftermath = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_negative.dds
 	state_infrastructure_mult = -0.1
@@ -533,6 +544,14 @@ financial_cycle_phase_frenzy = {
 	# none (banking_cycle_simulation.md §10). _cmd / _coop scaled x0.4 alike.
 	country_bubble_pressure_monthly_add = 8
 	country_finance_momentum_monthly_add = -0.2
+}
+
+# Safe-haven inflow, per index point of inflow (je_banking.txt declares it, to 10):
+# -0.1pp risk premium and +0.05 bubble pressure a month. At the cap, -1pp and +0.5.
+banking_safe_haven_inflow = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	country_risk_premium_add = -0.001
+	country_bubble_pressure_monthly_add = 0.05
 }
 
 financial_cycle_government_fiscal_policy_effect = {
@@ -1271,7 +1290,6 @@ banking_crash_response_cost = {
 
 banking_crash_intervention_suspend_convertibility = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
-	country_banking_intervention_max_add = -1
 	# [P4] The -10% export line that sat here is gone (design §15.5): the option
 	# that grants this now sends a -13 te_fx_shock instead, and the exchange rate
 	# produces the trade effect itself — with the right sign.
@@ -1280,35 +1298,30 @@ banking_crash_intervention_suspend_convertibility = {
 
 banking_crash_intervention_mutual_clearing = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
-	country_banking_intervention_max_add = -2
 	country_risk_premium_add = 0.002
 	interest_group_ig_industrialists_approval_add = -2
 }
 
 banking_crash_intervention_correspondent_liquidity = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
-	country_banking_intervention_max_add = -2
 	country_risk_premium_add = -0.004
 	country_bubble_pressure_monthly_add = 0.2
 }
 
 banking_crash_intervention_deposit_guarantee = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
-	country_banking_intervention_max_add = -3
 	country_bubble_pressure_monthly_add = -0.5
 	state_tax_collection_mult = -0.03
 }
 
 banking_crash_intervention_dev_bank_lending = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
-	country_banking_intervention_max_add = -2
 	building_group_bg_infrastructure_construction_efficiency_add = 0.05
 	state_tax_collection_mult = -0.02
 }
 
 banking_crash_intervention_open_market = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
-	country_banking_intervention_max_add = -3
 	country_risk_premium_add = -0.01
 	country_bubble_pressure_monthly_add = 0.4
 	country_prestige_mult = 0.02
@@ -1316,7 +1329,6 @@ banking_crash_intervention_open_market = {
 
 banking_crash_intervention_nationalize = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
-	country_banking_intervention_max_add = -4
 	country_risk_premium_add = -0.012
 	interest_group_ig_industrialists_approval_add = -8
 	interest_group_ig_trade_unions_approval_add = 3
@@ -1327,14 +1339,12 @@ banking_crash_intervention_nationalize = {
 
 banking_crash_intervention_discount_window = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
-	country_banking_intervention_max_add = -2
 	country_risk_premium_add = -0.008
 	country_bubble_pressure_monthly_add = 0.3
 }
 
 banking_crash_intervention_swap_lines = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
-	country_banking_intervention_max_add = -2
 	state_import_advantage_mult = 0.05
 	country_influence_add = -100
 	country_banking_crash_chance_mult = -0.05
@@ -1342,7 +1352,6 @@ banking_crash_intervention_swap_lines = {
 
 banking_crash_intervention_keynesian_stimulus = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
-	country_banking_intervention_max_add = -3
 	building_group_bg_manufacturing_throughput_add = 0.05
 	state_tax_collection_mult = -0.03
 	country_bubble_pressure_monthly_add = 0.4
@@ -1350,7 +1359,6 @@ banking_crash_intervention_keynesian_stimulus = {
 
 banking_crash_intervention_capital_controls = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
-	country_banking_intervention_max_add = -2
 	state_trade_capacity_mult = -0.10
 	country_authority_add = 100
 	country_influence_add = -100
@@ -1543,9 +1551,11 @@ gw_aerosol_monsoon_modifier = {
 	state_harvest_condition_drought_duration_mult = 0.25
 }
 
-# Termination shock (environmentalism_events.24): the masked warming returns in
-# a few years instead of a century, faster than farms and cities can adjust.
-# Timed and decaying, with multiplier = the mask returning, in degrees.
+# Termination shock, retired 2026-12-18: the returning warming now costs through
+# Climate Dislocation (gw_climate_dislocation), whatever lifted the mask, and
+# environmentalism_events.24 only announces it. Nothing adds this any more; a
+# save from before keeps its copy until it decays (five years). PENDING REMOVAL
+# at the next save-breaking vanilla patch.
 gw_termination_shock_modifier = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
 	building_group_bg_agriculture_throughput_add = -0.05
@@ -2539,6 +2549,35 @@ commonwealth_legacy_modifier = {
 	country_tech_spread_mult = 0.05
 	country_diplomatic_reputation_add = 5
 	character_loyalty_add = 2
+}
+
+# A backer's stake (decolonization_events.24): the arms a war of independence
+# left behind, on the rebels' capital and the states beside it, scaled by what
+# the backer sent (decol_stake_scale) and decaying over decol_stake_leak_days.
+decol_arms_leak_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	state_tax_collection_mult = -0.10
+	state_turmoil_effects_mult = 0.10
+}
+
+# The Patron's Price (decolonization_events.26.a): a former colony that
+# renounced the great power that armed it.
+decol_patron_spurned_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_legitimacy_base_add = 5
+}
+
+# Settler exodus (decolonization_events.23): the empire's people who stayed.
+decol_settlers_stay_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	state_pop_qualifications_mult = 0.05
+	country_tech_spread_mult = 0.05
+}
+
+decol_settlers_driven_out_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	state_pop_qualifications_mult = -0.05
+	country_tech_spread_mult = -0.05
 }
 
 assimilation_legacy_modifier = {

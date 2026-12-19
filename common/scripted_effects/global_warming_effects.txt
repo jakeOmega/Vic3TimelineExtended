@@ -597,9 +597,13 @@ gw_effect_remove_aerosol_injection = {
 
 # The aerosol mask's monthly step, the one writer of gw_g_aerosol_mask: the
 # target from this month's counts (gw_refresh_global_counts_effect runs just
-# before), the mask a step towards it, then termination shock and, each
-# January, the objectors' relations. From global_warming_events_on_action,
-# under the climate rule. Scope: any (the global monthly pulse).
+# before), the mask a step towards it plus the month's nuclear dust
+# (global_var:gw_g_reflector_inflow, which the step empties), the dust's own
+# part for the panel, then, each January, the objectors' relations.
+# Termination shock is Climate Dislocation's now, for any cause, and its
+# announcement comes from gw_dislocation_yearly_effect. From
+# global_warming_events_on_action, under the climate rule. Scope: any (the
+# global monthly pulse).
 gw_aerosol_update_mask_effect = {
 	hidden_effect = {
 		if = {
@@ -608,26 +612,32 @@ gw_aerosol_update_mask_effect = {
 		}
 		set_global_variable = { name = gw_g_aerosol_target value = gw_aerosol_target_value }
 		set_global_variable = { name = gw_g_aerosol_mask value = gw_aerosol_mask_next }
-
-		# Termination shock: nobody is flying it any more, and enough of the
-		# warming it hid is coming back. Once until someone starts again.
+		# The dust's part: last month's, less its decay, plus the inflow, held
+		# under the mask just written. The inflow is emptied only after.
 		if = {
 			limit = {
-				gw_aerosol_deployers < 1
-				gw_aerosol_mask >= gw_aerosol_shock_min_mask
-				NOT = { has_global_variable = gw_g_aerosol_shock_fired }
+				OR = {
+					gw_nuclear_dust > 0
+					gw_reflector_inflow > 0
+				}
 			}
-			set_global_variable = { name = gw_g_aerosol_shock_fired value = 1 }
-			every_country = {
-				limit = { NOT = { is_country_type = decentralized } }
-				trigger_event = { id = environmentalism_events.24 }
-			}
+			set_global_variable = { name = gw_g_reflector_nuclear value = gw_nuclear_dust_next }
 		}
-		else_if = {
+		if = {
+			limit = { has_global_variable = gw_g_reflector_inflow }
+			remove_global_variable = gw_g_reflector_inflow
+		}
+		if = {
 			limit = {
-				gw_aerosol_deployers > 0
-				has_global_variable = gw_g_aerosol_shock_fired
+				has_global_variable = gw_g_reflector_nuclear
+				gw_nuclear_dust <= 0
 			}
+			remove_global_variable = gw_g_reflector_nuclear
+		}
+		# A save from before 2026-12-18 may hold the old world-level shock's
+		# once-flag; nothing reads it now.
+		if = {
+			limit = { has_global_variable = gw_g_aerosol_shock_fired }
 			remove_global_variable = gw_g_aerosol_shock_fired
 		}
 
@@ -663,6 +673,14 @@ gw_aerosol_clear_mask_effect = {
 	if = {
 		limit = { has_global_variable = gw_g_aerosol_target }
 		remove_global_variable = gw_g_aerosol_target
+	}
+	if = {
+		limit = { has_global_variable = gw_g_reflector_inflow }
+		remove_global_variable = gw_g_reflector_inflow
+	}
+	if = {
+		limit = { has_global_variable = gw_g_reflector_nuclear }
+		remove_global_variable = gw_g_reflector_nuclear
 	}
 }
 

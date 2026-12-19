@@ -669,6 +669,16 @@ un_vote_apply_treaty_modifier = {
 		un_convention_on = { CONVENTION = colony_protection }
 		custom_tooltip = un_colony_protection_terms_tt
 	}
+	# The Deep Seabed Conservation Convention: no new licences in a basin over
+	# the fishing-cost threshold (te_seabed_conservation_barred).
+	if = {
+		limit = {
+			scope:un_resolution ?= { has_tag = un_topic_seabed_conservation }
+			NOT = { has_variable = un_seabed_conservation_modifier_on }
+		}
+		un_convention_on = { CONVENTION = seabed_conservation }
+		custom_tooltip = un_seabed_conservation_terms_tt
+	}
 	# The convention regimes (redesign phase 5, §5.3): read our terms now —
 	# the member modifiers at the current E, and whatever the regimes make us
 	# win or pay (un_regime_effects.txt; the chamber's Our Obligations lists
@@ -822,6 +832,14 @@ un_apply_ratified_conventions = {
 			NOT = { has_variable = un_colony_protection_modifier_on }
 		}
 		un_convention_on = { CONVENTION = colony_protection }
+	}
+	# The Deep Seabed Conservation Convention (ISA in force).
+	if = {
+		limit = {
+			has_global_variable = un_agency_isa
+			NOT = { has_variable = un_seabed_conservation_modifier_on }
+		}
+		un_convention_on = { CONVENTION = seabed_conservation }
 	}
 	# The joiner's terms under the regimes in force (redesign phase 5).
 	un_regime_refresh_country = yes

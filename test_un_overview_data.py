@@ -291,9 +291,11 @@ TOPIC_ICONS = ["topic_condemn", "topic_sanctions", "topic_expulsion", "topic_man
                # The Global Commons (2026-10-16-global-commons-design.md §4, §6.5), codes 31-32.
                "topic_antarctic", "topic_asat",
                # Solar colonization's fleets (2026-10-26-solar-colonization-fleets-design.md § 13), code 33.
-               "topic_colony_protection"]
+               "topic_colony_protection",
+               # Deep sea mining's seabed convention (2026-12-19), code 34.
+               "topic_seabed_conservation"]
 AGENCY_KEYS = ["who", "unesco", "icj", "unhrc", "iaea", "unep", "unhcr", "unoosa", "itlos", "icc", "cppnm",
-               "ccd", "tpnw", "incb", "ats", "unoda", "copuos"]
+               "ccd", "tpnw", "incb", "ats", "unoda", "copuos", "isa"]
 # Icons the UN GUI uses as they are: vanilla's, used as vanilla uses them, and
 # the headquarters building's own. Everything else is the UN's own art.
 VANILLA_KEPT = {"generic_icons/transparent.dds", "generic_icons/trend_up.dds", "generic_icons/trend_down.dds",

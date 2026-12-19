@@ -938,7 +938,7 @@ DEATH_CAUSE_TAGS = {
         "modifier_frontier_raids", "algerian_state_raided", "crushing_the_cabaganem_modifier",
         "thus_unto_tyrants_modifier", "thus_unto_tyrants_capture_modifier", "mustard_gas",
         "war_wounded_civilian_assistance", "modifier_rebellion_horrific_reprisals", "zone_rouge",
-        "quilombo_destroyed_modifier", "nuclear_strike_aftermath", "tactical_nuke_aftermath",
+        "quilombo_destroyed_modifier", "nuclear_strike_aftermath", "tactical_nuke_aftermath", "nuclear_fallout",
         "ww_prolonged_war_exhaustion_modifier", "ww_devastation_modifier", "ww_ground_offensive_modifier",
     ),
 }
@@ -1004,6 +1004,11 @@ WOMEN_WORKER_PARITY = 0.5
 # more. The 0.0417 it gave No Women's Rights stays here, so a state under that law books families as before.
 FAMILY_BASE = 0.2417
 CHAIN_STEP, CHAIN_CAP = 0.02, 0.2  # per consecutive year of net inflow, at most
+# Labour migrants' least share of a migration, where refugees leave room for it (#1067, owner 2026-12-18: about 10%).
+# Families' weight stops short of it: with every transport tech and ten years of inflow it passed 1 - refugees, and at
+# war (CRISIS_AT_WAR) it did so from the first steamers, so a state's migrants had no workers at all. Refugees above
+# 1 - LABOUR_FLOOR still take the whole remainder.
+LABOUR_FLOOR = 0.1
 CRISIS_AT_WAR = 0.3               # refugees' weight while the owner is at war, before devastation and turmoil
 # ---- The residual's booking keeps the structure plausible (migrant booking, 2026-10-12) ---------------------------
 # docs/testing/demographics-migrant-booking-2026-10-12.md. The residual is the engine's own migration (its per-state

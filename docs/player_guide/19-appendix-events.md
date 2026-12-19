@@ -192,6 +192,8 @@ country that is made a subject and freed again can see them again.
 | Whose Country Is This? | A former colony bordering another newly freed country | Demand new borders (a claim on the neighbor's border state, and a lasting dispute), ask for mediation (the mediators may find for us, for the neighbor, or split the difference; the higher-ranked country is favored), or recognize the border and offer a five-year truce (the rewards come only if the neighbor accepts in The Line on the Map) |
 | The Strongman's Promise | A former colony with a revolutionary movement, primary cultures below half its population, or radical soldiers | Military rule, democracy or a one-party state |
 | The Non-Aligned Path | A former colony below great power rank while one great power condemns colonialism and another backs it | Non-alignment, or side with either power |
+| Those Who Stayed | A new country formed by a release or a war of independence, a month on, where 10,000 or more of its old ruler's people stayed | Guarantee their place (their skills stay, relations with the old ruler +20, the Petty Bourgeoisie disapprove), push about half of them out (relations −25, the Petty Bourgeoisie and Landowners approve, and their skills leave), or let each family choose (about one in five more leave) |
+| The Patron's Price | A former colony whose war of independence a great power armed, five, ten or fifteen years on (by chance, likelier the more was sent), once its politics are opposed to that power's | Renounce the debt (no more favor owed, relations −50, +5 legitimacy decaying over five years), send fighters into the patron's colonies (relations −80, 10 infamy, radicals and a year of falling stability in its colonies; only if it has any), or keep faith (relations +10, the Intelligentsia disapprove) |
 | Whose Language Do We Dream In? | A former colony with no homeland of its own cultures, whose capital is the homeland of a culture living there | Make the capital's native cultures your primary cultures, or keep the colonial-era identity |
 
 The Nationalization Question reaches every country formed by a release or a
@@ -274,7 +276,7 @@ passed:
 | Four Degrees | 4.0 °C |
 | Out of the Furnace, Off the Brink, The Heat Recedes, A Cooler Decade, Below the Line | Warming falls back below 4.0, 3.0, 2.0, 1.0 and 0.5 °C |
 | Near Baseline | Warming falls back below 0.1 °C, after having reached 0.5 °C |
-| Termination Shock | The last country running Aerosol Injection stops, with at least 0.25 °C of warming masked |
+| Termination Shock | Your climate is at least 0.25 °C warmer than you are adapted to, and got 0.25 °C warmer than that within a year (as when Aerosol Injection stops); at most once in ten years |
 
 The recovery events read the warming beneath any aerosol haze, so a mask alone
 never fires them.

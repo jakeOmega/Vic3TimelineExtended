@@ -588,6 +588,12 @@ nuclear_industrial_strike = {
 		is_decaying = yes
 	}
 	nuclear_strike_attribute = yes
+	# Fallout on the neighbours and the city's soot in the world's reflector
+	# stock (nuclear_fallout_effects.txt).
+	custom_tooltip = {
+		text = nd_fallout_tt
+		nd_fallout_spread = { DUST = gw_nuclear_dust_city }
+	}
 }
 
 # State scope, after a strike's damage: who struck the state and its owner,
@@ -653,6 +659,12 @@ nd_counterforce_strike_damage = {
 		is_decaying = yes
 	}
 	nuclear_strike_attribute = yes
+	# Fallout on the neighbours and the ground burst's dust in the world's reflector
+	# stock (nuclear_fallout_effects.txt).
+	custom_tooltip = {
+		text = nd_fallout_tt
+		nd_fallout_spread = { DUST = gw_nuclear_dust_counterforce }
+	}
 }
 
 nuclear_first_strike = { # Scope is target state

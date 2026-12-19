@@ -776,7 +776,7 @@ nuclear_program_display_attack_rating = {
 			NOT = { nd_icbm_force_declared_reads = yes }
 			nd_fields_icbms = yes
 		}
-		add = nd_icbm_force_attack_success
+		add = nd_icbm_force_attack_success_now
 	}
 	# The +1 nuclear_strike_attack_rating adds for an arsenal held without
 	# the technology, shown only to a country that holds one (the panel is
@@ -810,7 +810,7 @@ nuclear_strike_attack_rating = {
 			NOT = { nd_icbm_force_declared_reads = yes }
 			nd_fields_icbms = yes
 		}
-		add = nd_icbm_force_attack_success
+		add = nd_icbm_force_attack_success_now
 	}
 }
 
@@ -1322,6 +1322,16 @@ temperature_anomaly_display = {
 		subtract = gw_aerosol_mask
 		min = 0
 	}
+}
+
+# The same, without the floor: what Climate Dislocation reads
+# (climate_dislocation_values.txt). Injection alone never masks more than the
+# warming there is, so the two differ only once a nuclear war's dust pushes the
+# mask past it (gw_reflector_max): the world is then colder than 1836, which no
+# harm of warming should read as warming, but farms built for a warmer world do.
+gw_felt_temperature_signed = {
+	value = gw_unmasked_temperature
+	subtract = gw_aerosol_mask
 }
 
 gw_emission_multiplier_script_value = {
@@ -2675,6 +2685,79 @@ banking_medium_radicals_value = 0.03
 # Capital Controls pays in infamy and relations. test_banking_toggle_costs.py holds
 # every tool to this.
 banking_toggle_radicals_value = 0.005
+
+# ---- The delegated regulator (Banking proposal item 5, 2026-12-18) ----------------------
+# A posture the player sets in Prudential Regulation runs the four leaning tools for them
+# (banking_regulator_monthly, banking_regulator_effects.txt). It reads Bubble Pressure, the
+# gauge that sets how likely a crash is: the crash's own monthly chance stays near zero until
+# a boom is late, so a regulator keyed on it cut crashes only from 10 to 8.6 a century in
+# the simulator, where Bubble Pressure cut them to 1.6. It switches a tool on once the
+# reading has stood at or above the posture's on line for banking_reg_on_months, and lifts
+# one once it has stood under the off line for banking_reg_off_months; between the lines
+# both counts start again, so a reading that hovers moves nothing. Posture 1 is Crisis Only,
+# 2 Lean Early. Measured in docs/audits/banking_cycle_simulation.md § 30; the simulator
+# reads these (banking_cycle_sim.py --regulator).
+banking_reg_lean_on = { value = 25 }
+banking_reg_lean_off = { value = 10 }
+banking_reg_crisis_on = { value = 50 }
+banking_reg_crisis_off = { value = 25 }
+banking_reg_on_months = { value = 2 }
+banking_reg_off_months = { value = 3 }
+# The yearly budget, in paid switch-ons (each costs banking_toggle_radicals_value of radicals;
+# Moral Suasion is free and never counts). The player steps it between 0 and the max.
+banking_reg_budget_default = { value = 4 }
+banking_reg_budget_max = { value = 12 }
+banking_reg_on_threshold = {
+	value = banking_reg_crisis_on
+	if = {
+		limit = { has_variable = banking_reg_posture var:banking_reg_posture = 2 }
+		value = banking_reg_lean_on
+	}
+}
+banking_reg_off_threshold = {
+	value = banking_reg_crisis_off
+	if = {
+		limit = { has_variable = banking_reg_posture var:banking_reg_posture = 2 }
+		value = banking_reg_lean_off
+	}
+}
+banking_reg_budget_value = {
+	value = banking_reg_budget_default
+	if = {
+		limit = { has_variable = banking_reg_budget }
+		value = var:banking_reg_budget
+	}
+}
+banking_reg_spent_value = {
+	value = 0
+	if = {
+		limit = { has_variable = banking_reg_spent }
+		value = var:banking_reg_spent
+	}
+}
+# Months until the regulator's year starts again (its budget refills).
+banking_reg_months_left_value = {
+	value = 12
+	if = {
+		limit = { has_variable = banking_reg_months }
+		subtract = var:banking_reg_months
+	}
+}
+# What the year's switch-ons have cost, as a percentage of pops radicalized.
+banking_reg_toggle_cost_value = {
+	value = banking_toggle_radicals_value
+	multiply = 100
+}
+banking_reg_spent_cost_value = {
+	value = banking_reg_spent_value
+	multiply = banking_toggle_radicals_value
+	multiply = 100
+}
+banking_reg_budget_cost_value = {
+	value = banking_reg_budget_value
+	multiply = banking_toggle_radicals_value
+	multiply = 100
+}
 banking_toggle_paired_radicals_value = {
 	value = banking_small_radicals_value
 	add = banking_toggle_radicals_value
@@ -4324,18 +4407,6 @@ banking_points_held = {
 			if = { limit = { has_modifier = cooperative_worker_buyout } add = 3 }
 		}
 	}
-	# the crash events' interventions
-	if = { limit = { has_modifier = banking_crash_intervention_suspend_convertibility } add = 1 }
-	if = { limit = { has_modifier = banking_crash_intervention_mutual_clearing } add = 2 }
-	if = { limit = { has_modifier = banking_crash_intervention_correspondent_liquidity } add = 2 }
-	if = { limit = { has_modifier = banking_crash_intervention_deposit_guarantee } add = 3 }
-	if = { limit = { has_modifier = banking_crash_intervention_dev_bank_lending } add = 2 }
-	if = { limit = { has_modifier = banking_crash_intervention_open_market } add = 3 }
-	if = { limit = { has_modifier = banking_crash_intervention_nationalize } add = 4 }
-	if = { limit = { has_modifier = banking_crash_intervention_discount_window } add = 2 }
-	if = { limit = { has_modifier = banking_crash_intervention_swap_lines } add = 2 }
-	if = { limit = { has_modifier = banking_crash_intervention_keynesian_stimulus } add = 3 }
-	if = { limit = { has_modifier = banking_crash_intervention_capital_controls } add = 2 }
 }
 
 banking_display_points_free = {

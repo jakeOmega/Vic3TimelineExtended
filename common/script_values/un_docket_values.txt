@@ -77,6 +77,9 @@ un_docket_score_asat = { value = 55 }
 # Solar colonization's fleets (2026-10-26-solar-colonization-fleets-design.md
 # § 13): a colony seized or destroyed (item 17), as grave as a strike.
 un_docket_score_colony_protection = { value = 55 }
+# Deep sea mining (item 3 of the 2026-12-18 proposals): a seabed basin over
+# its fishing-cost threshold (item 18), slower harm than a strike.
+un_docket_score_seabed_conservation = { value = 45 }
 
 # Warming: a higher threshold is a graver summit.
 un_docket_score_warming = {

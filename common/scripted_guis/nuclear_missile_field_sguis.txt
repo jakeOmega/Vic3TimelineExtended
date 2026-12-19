@@ -1,0 +1,37 @@
+﻿# Nuclear missile fields: the state tile's two buttons (gui/te_state_panel_widgets.gui,
+# the Missile Field tile). Root: the state. Only its owner sees the tile
+# (nd_mf_tile_shown and State.GetOwner.IsLocalPlayer).
+
+nd_mf_build_sgui = {
+	scope = state
+	is_shown = { always = yes }
+	is_valid = {
+		owner = { nd_has_icbm_leg = yes }
+		is_incorporated = yes
+		custom_tooltip = {
+			text = nd_mf_build_room_tt
+			nd_mf_state_levels_and_orders < nd_mf_max_levels
+		}
+	}
+	ai_is_valid = { always = no }
+	effect = {
+		custom_tooltip = nd_mf_build_tt
+		hidden_effect = { nd_mf_add_level = { READY = no } }
+	}
+}
+
+nd_mf_dismantle_sgui = {
+	scope = state
+	is_shown = { always = yes }
+	is_valid = {
+		custom_tooltip = {
+			text = nd_mf_dismantle_none_tt
+			nd_mf_state_levels_and_orders > 0
+		}
+	}
+	ai_is_valid = { always = no }
+	effect = {
+		custom_tooltip = nd_mf_dismantle_tt
+		hidden_effect = { nd_mf_remove_level = yes }
+	}
+}

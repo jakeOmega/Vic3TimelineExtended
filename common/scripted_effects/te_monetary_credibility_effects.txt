@@ -1,0 +1,85 @@
+﻿# ============================================================================
+# Monetary credibility as a stock, and the AI's way out of dollarization
+# ============================================================================
+# Banking proposal item 2 (#801, the rest of #1084; owner's ruling 2026-12-19:
+# ten quiet years before an AI re-founds its currency).
+#
+# THE STOCK. te_mon_cred_stock, a country variable between -te_mon_cred_stock_max
+# and +te_mon_cred_stock_max, is added to the credibility the laws set
+# (te_mon_credibility_c_own, te_monetary_script_values.txt), where a bank sets
+# its own rate. Lenders and expectations remember how a government has treated
+# its bank: affirming independence builds it (banking_cycle_events.16 A), an
+# override spends it (.16 B), and so does each step of loosening the mandate
+# (te_monetary_settle_mandate_change). It fades by te_mon_cred_stock_decay a
+# month, so the record of a decade ago still counts for something and that of
+# a generation ago for little. It is a variable, so a revolution's winner keeps
+# the nation's record.
+#
+# THE WAY OUT. A dollarized country leaves by enacting a monetary-policy law
+# (te_banking_law_change_cleanup), which the AI almost never does, so in the
+# play-test saves no AI ever left. te_mon_dollarised_quiet_months counts the
+# months a dollarized country spends neither at war nor in default; once it
+# reaches te_mon_refound_quiet_months an AI re-founds its currency, paying the
+# same new-currency price as the law exit (te_mon_effect_new_currency). A war
+# or a default starts the count again. A human player keeps the law exit.
+# ============================================================================
+
+# Scope: country. From te_monetary_monthly_on_action, after the update.
+te_mon_credibility_monthly = {
+	if = {
+		limit = { has_variable = te_mon_cred_stock }
+		change_variable = { name = te_mon_cred_stock multiply = te_mon_cred_stock_decay }
+	}
+	if = {
+		limit = {
+			has_variable = te_mon_dollarised
+			var:te_mon_dollarised = 1
+		}
+		if = {
+			limit = {
+				is_at_war = no
+				in_default = no
+			}
+			change_variable = { name = te_mon_dollarised_quiet_months add = 1 }
+		}
+		else = {
+			set_variable = { name = te_mon_dollarised_quiet_months value = 0 }
+		}
+		if = {
+			limit = {
+				is_ai = yes
+				var:te_mon_dollarised_quiet_months >= te_mon_refound_quiet_months
+			}
+			te_mon_ai_refound_currency = yes
+		}
+	}
+	else_if = {
+		limit = { has_variable = te_mon_dollarised_quiet_months }
+		remove_variable = te_mon_dollarised_quiet_months
+	}
+}
+
+# The AI's re-founding: the law exit's flag and price, without the law.
+# te_mon_dollarised_modifier comes off at the next pulse's band swap (step 6c),
+# as it does after the law exit.
+te_mon_ai_refound_currency = {
+	set_variable = { name = te_mon_dollarised value = 0 }
+	remove_variable = te_mon_dollarised_quiet_months
+	te_mon_effect_new_currency = yes
+}
+
+# Add $ADD$ to the stock, within its bounds. $ADD$ is a literal or a named value.
+te_mon_cred_stock_change = {
+	hidden_effect = {
+		if = {
+			limit = { NOT = { has_variable = te_mon_cred_stock } }
+			set_variable = { name = te_mon_cred_stock value = 0 }
+		}
+		change_variable = { name = te_mon_cred_stock add = $ADD$ }
+		clamp_variable = {
+			name = te_mon_cred_stock
+			min = te_mon_cred_stock_min
+			max = te_mon_cred_stock_max
+		}
+	}
+}

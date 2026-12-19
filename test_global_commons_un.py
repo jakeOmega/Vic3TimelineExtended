@@ -101,14 +101,18 @@ class HookContractTest(unittest.TestCase):
 
     CONTRACT = {
         ("common", "scripted_triggers", "te_seabed_un_hooks.txt"):
-            {"te_seabed_reserved_half_eligible", "te_seabed_itlos_party", "te_seabed_southern_barred"},
+            {"te_seabed_reserved_half_eligible", "te_seabed_itlos_party", "te_seabed_southern_barred",
+             # The Deep Seabed Conservation Convention (deep sea mining, 2026-12-19).
+             "te_seabed_conservation_barred", "te_seabed_any_basin_over_threshold",
+             "te_seabed_conservation_fisheries_hurt", "te_seabed_holds_licences"},
         ("common", "scripted_effects", "te_seabed_un_hooks.txt"):
-            {"te_seabed_un_update_regime", "te_seabed_un_on_policy_change"},
+            {"te_seabed_un_update_regime", "te_seabed_un_on_policy_change", "te_seabed_un_on_threshold"},
         ("common", "scripted_triggers", "te_asat_un_hooks.txt"): {"te_asat_moratorium_party"},
         ("common", "scripted_effects", "te_asat_un_hooks.txt"): {"te_asat_un_on_strike"},
     }
     # Helpers a hook file may define beside its hooks.
-    HELPERS = {"te_seabed_un_set_regime", "te_seabed_un_regime_notices", "te_seabed_un_clear_scramble_clock"}
+    HELPERS = {"te_seabed_un_set_regime", "te_seabed_un_regime_notices", "te_seabed_un_clear_scramble_clock",
+               "te_seabed_conservation_party", "te_seabed_basin_over_threshold"}
 
     def test_each_hook_file_holds_the_contracts_names(self):
         for parts, names in self.CONTRACT.items():

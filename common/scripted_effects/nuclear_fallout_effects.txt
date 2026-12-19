@@ -1,0 +1,87 @@
+﻿# ============================================================================
+# NUCLEAR FALLOUT AND NUCLEAR DUST (system improvement proposals, Nuclear
+# weapons item 3; owner, 2026-12-18)
+# ============================================================================
+# What a warhead does beyond the state it lands on:
+#
+#   - FALLOUT. Every land neighbour of a struck state, whoever owns it, takes
+#     nuclear_fallout (extra_modifiers.txt): a lesser, shorter aftermath,
+#     decaying over a year, and 1% of its people (nd_fallout_killed_population), booked
+#     with the census's known kills (te_demog_note_kills). A second strike
+#     the same year refreshes the modifier rather than stacking it, but kills
+#     again. A neighbour owned by neither the striker nor the struck country
+#     loses nd_fallout_relations with the striker, once a day however many of
+#     its states the day's strikes reach. A terror detonation names no
+#     striker, so its fallout costs no one relations.
+#   - NUCLEAR DUST. Each strike adds to the world's reflector stock, the same
+#     stock Stratospheric Aerosol Injection feeds (global_warming_aerosol_values.txt
+#     explains it): gw_nuclear_dust_city for a city strike,
+#     gw_nuclear_dust_counterforce for a counterforce ground burst. Only under
+#     the Global Warming rule, which owns the stock.
+#
+# Callers: nuclear_industrial_strike and nd_counterforce_strike_damage
+# (extra_effects.txt), state scope, after the struck state's own deaths. Both
+# reach here inside a custom_tooltip, so an option's tooltip names the fallout
+# in one line and the effects run only when the strike does.
+# ============================================================================
+
+# Adds $DUST$ degrees to the reflector inflow, which the next monthly step
+# (gw_aerosol_update_mask_effect) pours into the mask. Scope: any.
+nd_reflector_add_dust = {
+	if = {
+		limit = { has_game_rule = global_warming_enabled }
+		if = {
+			limit = { NOT = { has_global_variable = gw_g_reflector_inflow } }
+			set_global_variable = { name = gw_g_reflector_inflow value = 0 }
+		}
+		change_global_variable = { name = gw_g_reflector_inflow add = $DUST$ }
+	}
+}
+
+# THIS = a struck state. Fallout on its land neighbours, and the dust. The
+# modifier is refreshed rather than stacked; the deaths are booked before they
+# happen, as a strike's are. A neighbour's owner that is neither the striker
+# nor the struck state's owner holds it against the striker, once a day.
+nd_fallout_spread = {
+	nd_reflector_add_dust = { DUST = $DUST$ }
+	save_temporary_scope_as = nd_fallout_source
+	every_neighbouring_state = {
+		limit = { exists = owner }
+		if = {
+			limit = { has_modifier = nuclear_fallout }
+			remove_modifier = nuclear_fallout
+		}
+		add_modifier = {
+			name = nuclear_fallout
+			days = very_short_modifier_time
+			is_decaying = yes
+		}
+		te_demog_note_kills = { VALUE = nd_fallout_killed_population }
+		kill_population_percent_in_state = {
+			percent = 0.01 # nd_fallout_killed_population's share; test_nuclear_fallout.py holds the two together
+		}
+		owner = {
+			if = {
+				limit = {
+					exists = scope:nd_current_strike_launcher
+					NOT = { THIS = scope:nd_current_strike_launcher }
+					NOT = { THIS = scope:nd_fallout_source.owner }
+					NOT = { has_variable = nd_fallout_grieved }
+				}
+				set_variable = { name = nd_fallout_grieved value = yes days = 1 }
+				change_relations = { country = scope:nd_current_strike_launcher value = nd_fallout_relations }
+			}
+			else_if = {
+				limit = {
+					NOT = { exists = scope:nd_current_strike_launcher }
+					exists = scope:attacking_country
+					NOT = { THIS = scope:attacking_country }
+					NOT = { THIS = scope:nd_fallout_source.owner }
+					NOT = { has_variable = nd_fallout_grieved }
+				}
+				set_variable = { name = nd_fallout_grieved value = yes days = 1 }
+				change_relations = { country = scope:attacking_country value = nd_fallout_relations }
+			}
+		}
+	}
+}

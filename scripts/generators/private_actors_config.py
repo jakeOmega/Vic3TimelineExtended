@@ -1341,6 +1341,14 @@ FEATURES = {
             "spec § 10).",
         groups=("bg_military_industry", "bg_ship_construction"),
     ),
+    "high_tech": Feature(
+        why="bg_high_tech and below (aerospace, electronic components, software, robotics, advanced materials) and the "
+            "electrical industries: the firms that may found a Launch Provider (the late-era holdings design, "
+            "te_pa_late_triggers.txt), beside the arms makers.",
+        groups=("bg_high_tech",),
+        buildings=("building_electrics_industry", "building_electrics_industry_appliances",
+                   "building_electrics_industry_radio"),
+    ),
     "extraction": Feature(
         why="bg_extraction and below (mines, logging, rubber, whaling, fishing, oil): what Extraction Economy names.",
         groups=("bg_extraction",),

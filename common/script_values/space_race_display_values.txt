@@ -102,10 +102,10 @@ sr_disp_progress_frac_solar_colonization = {
 	min = 0
 	max = 1
 }
-# The 132-month transit.
+# The transit, out of its months (sr_interstellar_transit_goal).
 sr_disp_progress_frac_interstellar_results = {
 	value = sr_interstellar_transit_value
-	divide = 132
+	divide = sr_interstellar_transit_goal
 	min = 0
 	max = 1
 }
@@ -663,6 +663,7 @@ sr_disp_colony_imbrium_kreep = {
 sr_disp_cost_safe_suborbital = {
 	value = sr_innovation_per_cost_level
 	multiply = sr_cost_factor_suborbital
+	multiply = sr_rank_cost_factor
 }
 sr_disp_cost_ambitious_suborbital = {
 	value = sr_disp_cost_safe_suborbital
@@ -671,6 +672,7 @@ sr_disp_cost_ambitious_suborbital = {
 sr_disp_cost_safe_orbital = {
 	value = sr_innovation_per_cost_level
 	multiply = sr_cost_factor_orbital
+	multiply = sr_rank_cost_factor
 }
 sr_disp_cost_ambitious_orbital = {
 	value = sr_disp_cost_safe_orbital
@@ -679,6 +681,7 @@ sr_disp_cost_ambitious_orbital = {
 sr_disp_cost_safe_moon_landing = {
 	value = sr_innovation_per_cost_level
 	multiply = sr_cost_factor_moon_landing
+	multiply = sr_rank_cost_factor
 }
 sr_disp_cost_ambitious_moon_landing = {
 	value = sr_disp_cost_safe_moon_landing
@@ -687,6 +690,7 @@ sr_disp_cost_ambitious_moon_landing = {
 sr_disp_cost_safe_probe = {
 	value = sr_innovation_per_cost_level
 	multiply = sr_cost_factor_probe
+	multiply = sr_rank_cost_factor
 }
 sr_disp_cost_ambitious_probe = {
 	value = sr_disp_cost_safe_probe
@@ -701,6 +705,7 @@ sr_disp_cost_tour_probe = {
 sr_disp_cost_safe_mars_landing = {
 	value = sr_innovation_per_cost_level
 	multiply = sr_cost_factor_mars_landing
+	multiply = sr_rank_cost_factor
 }
 sr_disp_cost_ambitious_mars_landing = {
 	value = sr_disp_cost_safe_mars_landing
@@ -709,6 +714,7 @@ sr_disp_cost_ambitious_mars_landing = {
 sr_disp_cost_safe_interstellar_probe = {
 	value = sr_innovation_per_cost_level
 	multiply = sr_cost_factor_interstellar_probe
+	multiply = sr_rank_cost_factor
 }
 sr_disp_cost_ambitious_interstellar_probe = {
 	value = sr_disp_cost_safe_interstellar_probe
@@ -717,6 +723,7 @@ sr_disp_cost_ambitious_interstellar_probe = {
 sr_disp_cost_safe_solar_colonization = {
 	value = sr_innovation_per_cost_level
 	multiply = sr_cost_factor_solar_colonization
+	multiply = sr_rank_cost_factor
 }
 sr_disp_cost_ambitious_solar_colonization = {
 	value = sr_disp_cost_safe_solar_colonization

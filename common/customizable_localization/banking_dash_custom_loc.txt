@@ -1795,50 +1795,6 @@ banking_overdraft_lifted_tool = {
 	random_valid = no
 
 	text = {
-		trigger = { has_variable = banking_overdraft_lifted var:banking_overdraft_lifted = flag:banking_crash_intervention_capital_controls }
-		localization_key = banking_crash_intervention_capital_controls
-	}
-	text = {
-		trigger = { has_variable = banking_overdraft_lifted var:banking_overdraft_lifted = flag:banking_crash_intervention_swap_lines }
-		localization_key = banking_crash_intervention_swap_lines
-	}
-	text = {
-		trigger = { has_variable = banking_overdraft_lifted var:banking_overdraft_lifted = flag:banking_crash_intervention_discount_window }
-		localization_key = banking_crash_intervention_discount_window
-	}
-	text = {
-		trigger = { has_variable = banking_overdraft_lifted var:banking_overdraft_lifted = flag:banking_crash_intervention_keynesian_stimulus }
-		localization_key = banking_crash_intervention_keynesian_stimulus
-	}
-	text = {
-		trigger = { has_variable = banking_overdraft_lifted var:banking_overdraft_lifted = flag:banking_crash_intervention_suspend_convertibility }
-		localization_key = banking_crash_intervention_suspend_convertibility
-	}
-	text = {
-		trigger = { has_variable = banking_overdraft_lifted var:banking_overdraft_lifted = flag:banking_crash_intervention_mutual_clearing }
-		localization_key = banking_crash_intervention_mutual_clearing
-	}
-	text = {
-		trigger = { has_variable = banking_overdraft_lifted var:banking_overdraft_lifted = flag:banking_crash_intervention_correspondent_liquidity }
-		localization_key = banking_crash_intervention_correspondent_liquidity
-	}
-	text = {
-		trigger = { has_variable = banking_overdraft_lifted var:banking_overdraft_lifted = flag:banking_crash_intervention_dev_bank_lending }
-		localization_key = banking_crash_intervention_dev_bank_lending
-	}
-	text = {
-		trigger = { has_variable = banking_overdraft_lifted var:banking_overdraft_lifted = flag:banking_crash_intervention_open_market }
-		localization_key = banking_crash_intervention_open_market
-	}
-	text = {
-		trigger = { has_variable = banking_overdraft_lifted var:banking_overdraft_lifted = flag:banking_crash_intervention_deposit_guarantee }
-		localization_key = banking_crash_intervention_deposit_guarantee
-	}
-	text = {
-		trigger = { has_variable = banking_overdraft_lifted var:banking_overdraft_lifted = flag:banking_crash_intervention_nationalize }
-		localization_key = banking_crash_intervention_nationalize
-	}
-	text = {
 		trigger = { has_variable = banking_overdraft_lifted var:banking_overdraft_lifted = flag:banking_emergency_import_financing }
 		localization_key = banking_emergency_import_financing
 	}
