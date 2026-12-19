@@ -110,18 +110,32 @@ class ScoreTests(unittest.TestCase):
 
     def test_six_slots_at_most(self):
         slots = block(read(VALUES), "ch_slots_open")
-        self.assertEqual(slots.count("add = 1"), 6)
+        # one for every country, no Ministry needed (Jake, 2026-12-19)
+        self.assertIn("value = 1", slots)
+        self.assertNotIn("law_ministry_of_culture", slots)
+        self.assertEqual(slots.count("add = 1"), 5)
         for tech in ("film", "mass_media", "television", "wireless_internet", "social_media"):
             self.assertIn(f"has_technology_researched = {tech}", slots)
 
 
 class RuleTests(unittest.TestCase):
+    def test_no_ministry_needed_and_the_ministry_speeds_establishment(self):
+        for name in ("ch_sp_possible_slot", "ch_sp_possible_declare"):
+            self.assertNotIn("law_ministry_of_culture", block(read(TRIGGERS), name))
+        step = block(read(VALUES), "ch_sp_est_step")
+        self.assertIn("NOT = { has_law = law_type:law_ministry_of_culture }", step)
+        self.assertIn("multiply = ch_sp_est_no_ministry_mult", step)
+        self.assertRegex(read(VALUES), r"(?m)^ch_sp_est_no_ministry_mult = 0\.5$")
+
     def test_a_signature_and_protectionism_exclude_each_other(self):
         self.assertIn("NOT = { has_variable = ch_signature }", block(read(MAIN_TRIGGERS), "ch_possible_cultural_protectionism"))
         self.assertIn("NOT = { ch_active_cultural_protectionism = yes }", block(read(TRIGGERS), "ch_sp_possible_declare"))
 
-    def test_repeal_empties_every_slot_and_keeps_establishment(self):
-        self.assertIn("ch_sp_clear = { ALL = yes }", block(read(MAIN_EFFECTS), "ch_shut_down_programmes"))
+    def test_entry_end_empties_every_slot_and_keeps_establishment(self):
+        # Specialties need no Ministry (Jake, 2026-12-19): its repeal keeps the
+        # slots, and the entry's invalid outcome empties them.
+        self.assertNotIn("ch_sp_clear", block(read(MAIN_EFFECTS), "ch_shut_down_programmes"))
+        self.assertIn("ch_sp_clear = { ALL = yes }", read(JE))
         clear = block(read(EFFECTS), "ch_sp_clear")
         for k in KEYS:
             self.assertIn(f"remove_variable = ch_sp_{k}_on", clear)

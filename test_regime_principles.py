@@ -73,6 +73,28 @@ class RegimePrincipleTests(unittest.TestCase):
             self.assertIn(f"principle_group:principle_group_regime_{family} ", body)
             self.assertIn(f"text = te_pb_regime_open_{family}_tt", body)
 
+    def test_each_tier_restates_and_grows_the_one_below(self):
+        # Tiers replace each other, so a line a tier carries must be in every tier above it,
+        # at least as large in size and with the same sign (owner's rebalance, 2026-12-19).
+        def lines(body):
+            out = {}
+            for block in ("member_modifier", "leader_modifier", "power_bloc_modifier"):
+                m = re.search(rf"{block} = \{{(.*?)\}}", body, re.S)
+                for k, v in re.findall(r"(\w+) = (\S+)", m.group(1) if m else ""):
+                    out[(block, k)] = v
+            return out
+        for fam in FAMILIES:
+            below = {}
+            for tier in range(1, 6):
+                here = lines(entry(self.principles, f"principle_regime_{fam}_{tier}"))
+                for key, v in below.items():
+                    self.assertIn(key, here, f"{fam} {tier}: {key} dropped")
+                    if v != "yes":
+                        lo, hi = float(v), float(here[key])
+                        self.assertTrue(lo * hi > 0 and abs(hi) >= abs(lo), f"{fam} {tier}: {key} {v} -> {here[key]}")
+                below = here
+            self.assertIn(("power_bloc_modifier", "power_bloc_cohesion_add"), below, fam)
+
     def test_swap_keeps_the_tier(self):
         body = entry(self.effects, "te_pb_regime_swap")
         for tier in range(1, 6):

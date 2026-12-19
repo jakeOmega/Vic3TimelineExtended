@@ -2004,14 +2004,13 @@ ch_remove_hegemon_model_pressure = {
 # declared modifiers, and the outreach's cost, come off. On losing the Ministry
 # of Culture (the entry's monthly pulse) and with the rule switched off
 # mid-game (its invalid outcome), so a re-added entry starts no paid programme.
+# Specialties need no Ministry, so they stay; the invalid outcome empties them.
 ch_shut_down_programmes = {
 	set_variable = { name = ch_program_funding_level value = 0 }
 	remove_variable = ch_world_exposition_on
 	remove_variable = ch_global_media_campaign_on
 	remove_variable = ch_cultural_protectionism_on
 	remove_variable = ch_sponsor_orgs_on
-	# specialties: every slot empties; establishment stays and fades
-	ch_sp_clear = { ALL = yes }
 }
 
 # ---- MODEL-CHANGE EVENTS ----

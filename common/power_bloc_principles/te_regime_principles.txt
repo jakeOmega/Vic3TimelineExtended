@@ -9,6 +9,9 @@
 # Tiers replace each other, so each restates the tier below. Tier III adds the
 # leader's right to impose Governance Principles, tier V Distribution of Power.
 # Tier IV needs Mass Media and tier V Social Media, as Ideological Truth does.
+# Values: the owner's rebalance of 2026-12-19. From tier III each group has a leader
+# bonus and adds bloc cohesion (power_bloc_modifier); test_regime_principles.py holds
+# each tier to restate and grow the one below.
 # The icon is vanilla's Ideological Truth until the groups have their own.
 # System doc: docs/systems/mod_systems/power_blocs.md § Regime principles.
 
@@ -29,7 +32,7 @@ principle_regime_communist_1 = {
 
 	member_modifier = {
 		interest_group_ig_trade_unions_pol_str_mult = 0.1
-		building_group_bg_heavy_industry_throughput_add = 0.02
+		building_group_bg_heavy_industry_throughput_add = 0.04
 	}
 
 	ai_weight = {
@@ -47,9 +50,9 @@ principle_regime_communist_2 = {
 	}
 
 	member_modifier = {
-		interest_group_ig_trade_unions_pol_str_mult = 0.15
-		building_group_bg_heavy_industry_throughput_add = 0.04
-		country_government_dividends_efficiency_add = 0.05
+		interest_group_ig_trade_unions_pol_str_mult = 0.2
+		building_group_bg_heavy_industry_throughput_add = 0.08
+		country_max_weekly_construction_progress_add = 20
 	}
 
 	ai_weight = {
@@ -67,14 +70,19 @@ principle_regime_communist_3 = {
 	}
 
 	member_modifier = {
-		interest_group_ig_trade_unions_pol_str_mult = 0.2
-		building_group_bg_heavy_industry_throughput_add = 0.06
-		country_government_dividends_efficiency_add = 0.1
+		interest_group_ig_trade_unions_pol_str_mult = 0.3
+		building_group_bg_heavy_industry_throughput_add = 0.12
+		country_max_weekly_construction_progress_add = 30
 		state_radicals_from_political_movements_mult = -0.1
 	}
 
 	leader_modifier = {
 		country_can_impose_same_lawgroup_governance_principles_in_power_bloc_bool = yes
+	}
+
+	power_bloc_modifier = {
+		power_bloc_cohesion_add = 5
+		power_bloc_leverage_generation_mult = 0.1
 	}
 
 	ai_weight = {
@@ -93,14 +101,19 @@ principle_regime_communist_4 = {
 	}
 
 	member_modifier = {
-		interest_group_ig_trade_unions_pol_str_mult = 0.25
-		building_group_bg_heavy_industry_throughput_add = 0.08
-		country_government_dividends_efficiency_add = 0.15
-		state_radicals_from_political_movements_mult = -0.15
+		interest_group_ig_trade_unions_pol_str_mult = 0.4
+		building_group_bg_heavy_industry_throughput_add = 0.16
+		country_max_weekly_construction_progress_add = 45
+		state_radicals_from_political_movements_mult = -0.2
 	}
 
 	leader_modifier = {
 		country_can_impose_same_lawgroup_governance_principles_in_power_bloc_bool = yes
+	}
+
+	power_bloc_modifier = {
+		power_bloc_cohesion_add = 10
+		power_bloc_leverage_generation_mult = 0.2
 	}
 
 	ai_weight = {
@@ -119,15 +132,20 @@ principle_regime_communist_5 = {
 	}
 
 	member_modifier = {
-		interest_group_ig_trade_unions_pol_str_mult = 0.3
-		building_group_bg_heavy_industry_throughput_add = 0.1
-		country_government_dividends_efficiency_add = 0.2
-		state_radicals_from_political_movements_mult = -0.2
+		interest_group_ig_trade_unions_pol_str_mult = 0.5
+		building_group_bg_heavy_industry_throughput_add = 0.2
+		country_max_weekly_construction_progress_add = 60
+		state_radicals_from_political_movements_mult = -0.3
 	}
 
 	leader_modifier = {
 		country_can_impose_same_lawgroup_governance_principles_in_power_bloc_bool = yes
 		country_can_impose_same_lawgroup_distribution_of_power_in_power_bloc_bool = yes
+	}
+
+	power_bloc_modifier = {
+		power_bloc_cohesion_add = 15
+		power_bloc_leverage_generation_mult = 0.3
 	}
 
 	ai_weight = {
@@ -151,9 +169,13 @@ principle_regime_socialist_1 = {
 	}
 
 	member_modifier = {
-		country_laborers_pol_str_mult = 0.1
-		country_machinists_pol_str_mult = 0.1
-		state_pop_qualifications_mult = 0.05
+		state_laborers_investment_pool_contribution_add = 0.03
+		state_machinists_investment_pool_contribution_add = 0.03
+		building_group_bg_light_industry_throughput_add = 0.04
+	}
+
+	leader_modifier = {
+		interest_group_ig_trade_unions_approval_add = 1
 	}
 
 	ai_weight = {
@@ -171,10 +193,14 @@ principle_regime_socialist_2 = {
 	}
 
 	member_modifier = {
-		country_laborers_pol_str_mult = 0.15
-		country_machinists_pol_str_mult = 0.15
-		state_pop_qualifications_mult = 0.1
-		state_dependent_wage_mult = 0.05
+		state_laborers_investment_pool_contribution_add = 0.06
+		state_machinists_investment_pool_contribution_add = 0.06
+		building_group_bg_light_industry_throughput_add = 0.08
+		country_loyalists_from_legitimacy_mult = 0.1
+	}
+
+	leader_modifier = {
+		interest_group_ig_trade_unions_approval_add = 2
 	}
 
 	ai_weight = {
@@ -192,15 +218,21 @@ principle_regime_socialist_3 = {
 	}
 
 	member_modifier = {
-		country_laborers_pol_str_mult = 0.2
-		country_machinists_pol_str_mult = 0.2
-		state_pop_qualifications_mult = 0.15
-		state_dependent_wage_mult = 0.1
-		country_loyalists_from_legitimacy_mult = 0.1
+		state_laborers_investment_pool_contribution_add = 0.09
+		state_machinists_investment_pool_contribution_add = 0.09
+		building_group_bg_light_industry_throughput_add = 0.12
+		country_loyalists_from_legitimacy_mult = 0.2
+		country_institution_cost_institution_social_security_mult = -0.15
+		country_institution_cost_institution_workplace_safety_mult = -0.15
 	}
 
 	leader_modifier = {
 		country_can_impose_same_lawgroup_governance_principles_in_power_bloc_bool = yes
+		interest_group_ig_trade_unions_approval_add = 3
+	}
+
+	power_bloc_modifier = {
+		power_bloc_cohesion_add = 5
 	}
 
 	ai_weight = {
@@ -219,15 +251,23 @@ principle_regime_socialist_4 = {
 	}
 
 	member_modifier = {
-		country_laborers_pol_str_mult = 0.25
-		country_machinists_pol_str_mult = 0.25
-		state_pop_qualifications_mult = 0.2
-		state_dependent_wage_mult = 0.15
-		country_loyalists_from_legitimacy_mult = 0.15
+		state_laborers_investment_pool_contribution_add = 0.12
+		state_machinists_investment_pool_contribution_add = 0.12
+		building_group_bg_light_industry_throughput_add = 0.16
+		country_loyalists_from_legitimacy_mult = 0.3
+		country_institution_cost_institution_social_security_mult = -0.2
+		country_institution_cost_institution_workplace_safety_mult = -0.2
+		state_laborers_mortality_mult = -0.1
+		state_machinists_mortality_mult = -0.1
 	}
 
 	leader_modifier = {
 		country_can_impose_same_lawgroup_governance_principles_in_power_bloc_bool = yes
+		interest_group_ig_trade_unions_approval_add = 4
+	}
+
+	power_bloc_modifier = {
+		power_bloc_cohesion_add = 10
 	}
 
 	ai_weight = {
@@ -246,16 +286,25 @@ principle_regime_socialist_5 = {
 	}
 
 	member_modifier = {
-		country_laborers_pol_str_mult = 0.3
-		country_machinists_pol_str_mult = 0.3
-		state_pop_qualifications_mult = 0.25
-		state_dependent_wage_mult = 0.2
-		country_loyalists_from_legitimacy_mult = 0.2
+		state_laborers_investment_pool_contribution_add = 0.15
+		state_machinists_investment_pool_contribution_add = 0.15
+		building_group_bg_light_industry_throughput_add = 0.2
+		country_loyalists_from_legitimacy_mult = 0.4
+		country_institution_cost_institution_social_security_mult = -0.25
+		country_institution_cost_institution_workplace_safety_mult = -0.25
+		state_laborers_mortality_mult = -0.15
+		state_machinists_mortality_mult = -0.15
+		state_education_access_add = 0.05
 	}
 
 	leader_modifier = {
 		country_can_impose_same_lawgroup_governance_principles_in_power_bloc_bool = yes
 		country_can_impose_same_lawgroup_distribution_of_power_in_power_bloc_bool = yes
+		interest_group_ig_trade_unions_approval_add = 5
+	}
+
+	power_bloc_modifier = {
+		power_bloc_cohesion_add = 15
 	}
 
 	ai_weight = {
@@ -279,8 +328,9 @@ principle_regime_fascist_1 = {
 	}
 
 	member_modifier = {
-		interest_group_ig_armed_forces_pol_str_mult = 0.1
+		state_pop_support_movement_fascist_mult = 0.1
 		state_conscription_rate_mult = 0.1
+		interest_group_ig_armed_forces_pol_str_mult = 0.05
 	}
 
 	ai_weight = {
@@ -298,9 +348,10 @@ principle_regime_fascist_2 = {
 	}
 
 	member_modifier = {
-		interest_group_ig_armed_forces_pol_str_mult = 0.15
-		state_conscription_rate_mult = 0.15
-		country_military_goods_cost_mult = -0.05
+		state_pop_support_movement_fascist_mult = 0.2
+		state_conscription_rate_mult = 0.2
+		interest_group_ig_armed_forces_pol_str_mult = 0.1
+		country_military_goods_cost_mult = -0.1
 	}
 
 	ai_weight = {
@@ -318,15 +369,22 @@ principle_regime_fascist_3 = {
 	}
 
 	member_modifier = {
-		interest_group_ig_armed_forces_pol_str_mult = 0.2
-		state_conscription_rate_mult = 0.2
-		country_military_goods_cost_mult = -0.075
-		country_authority_mult = 0.05
+		state_pop_support_movement_fascist_mult = 0.3
+		state_conscription_rate_mult = 0.3
+		interest_group_ig_armed_forces_pol_str_mult = 0.15
+		country_military_goods_cost_mult = -0.15
+		country_authority_mult = 0.1
 	}
 
 	leader_modifier = {
 		country_can_impose_same_lawgroup_governance_principles_in_power_bloc_bool = yes
 		country_can_impose_same_lawgroup_citizenship_in_power_bloc_bool = yes
+		military_formation_mobilization_speed_mult = 0.1
+		military_formation_organization_gain_mult = 0.1
+	}
+
+	power_bloc_modifier = {
+		power_bloc_cohesion_add = 5
 	}
 
 	ai_weight = {
@@ -345,15 +403,22 @@ principle_regime_fascist_4 = {
 	}
 
 	member_modifier = {
-		interest_group_ig_armed_forces_pol_str_mult = 0.25
-		state_conscription_rate_mult = 0.25
-		country_military_goods_cost_mult = -0.1
-		country_authority_mult = 0.1
+		state_pop_support_movement_fascist_mult = 0.4
+		state_conscription_rate_mult = 0.4
+		interest_group_ig_armed_forces_pol_str_mult = 0.2
+		country_military_goods_cost_mult = -0.2
+		country_authority_mult = 0.15
 	}
 
 	leader_modifier = {
 		country_can_impose_same_lawgroup_governance_principles_in_power_bloc_bool = yes
 		country_can_impose_same_lawgroup_citizenship_in_power_bloc_bool = yes
+		military_formation_mobilization_speed_mult = 0.2
+		military_formation_organization_gain_mult = 0.2
+	}
+
+	power_bloc_modifier = {
+		power_bloc_cohesion_add = 10
 	}
 
 	ai_weight = {
@@ -372,16 +437,23 @@ principle_regime_fascist_5 = {
 	}
 
 	member_modifier = {
-		interest_group_ig_armed_forces_pol_str_mult = 0.3
-		state_conscription_rate_mult = 0.3
-		country_military_goods_cost_mult = -0.125
-		country_authority_mult = 0.15
+		state_pop_support_movement_fascist_mult = 0.5
+		state_conscription_rate_mult = 0.5
+		interest_group_ig_armed_forces_pol_str_mult = 0.25
+		country_military_goods_cost_mult = -0.25
+		country_authority_mult = 0.25
 	}
 
 	leader_modifier = {
 		country_can_impose_same_lawgroup_governance_principles_in_power_bloc_bool = yes
 		country_can_impose_same_lawgroup_distribution_of_power_in_power_bloc_bool = yes
 		country_can_impose_same_lawgroup_citizenship_in_power_bloc_bool = yes
+		military_formation_mobilization_speed_mult = 0.3
+		military_formation_organization_gain_mult = 0.3
+	}
+
+	power_bloc_modifier = {
+		power_bloc_cohesion_add = 15
 	}
 
 	ai_weight = {
@@ -406,7 +478,7 @@ principle_regime_technocratic_1 = {
 
 	member_modifier = {
 		interest_group_ig_intelligentsia_pol_str_mult = 0.1
-		country_bureaucracy_mult = 0.04
+		country_bureaucracy_mult = 0.06
 	}
 
 	ai_weight = {
@@ -424,9 +496,10 @@ principle_regime_technocratic_2 = {
 	}
 
 	member_modifier = {
-		interest_group_ig_intelligentsia_pol_str_mult = 0.15
-		country_bureaucracy_mult = 0.08
-		country_production_tech_research_speed_mult = 0.03
+		interest_group_ig_intelligentsia_pol_str_mult = 0.2
+		country_bureaucracy_mult = 0.12
+		country_production_tech_research_speed_mult = 0.05
+		country_law_enactment_success_add = 0.03
 	}
 
 	ai_weight = {
@@ -444,14 +517,23 @@ principle_regime_technocratic_3 = {
 	}
 
 	member_modifier = {
-		interest_group_ig_intelligentsia_pol_str_mult = 0.2
-		country_bureaucracy_mult = 0.12
-		country_production_tech_research_speed_mult = 0.05
-		state_tax_capacity_mult = 0.05
+		interest_group_ig_intelligentsia_pol_str_mult = 0.3
+		country_bureaucracy_mult = 0.18
+		country_production_tech_research_speed_mult = 0.1
+		country_law_enactment_success_add = 0.05
+		country_legislative_override_capacity_add = 1
 	}
 
 	leader_modifier = {
 		country_can_impose_same_lawgroup_governance_principles_in_power_bloc_bool = yes
+		state_tax_waste_add = -0.05
+		country_institution_size_change_speed_mult = 0.1
+		country_legitimacy_base_add = 2
+		country_captured_regulator_exposure_add = 2
+	}
+
+	power_bloc_modifier = {
+		power_bloc_cohesion_add = 5
 	}
 
 	ai_weight = {
@@ -470,14 +552,23 @@ principle_regime_technocratic_4 = {
 	}
 
 	member_modifier = {
-		interest_group_ig_intelligentsia_pol_str_mult = 0.25
-		country_bureaucracy_mult = 0.16
-		country_production_tech_research_speed_mult = 0.08
-		state_tax_capacity_mult = 0.1
+		interest_group_ig_intelligentsia_pol_str_mult = 0.4
+		country_bureaucracy_mult = 0.24
+		country_production_tech_research_speed_mult = 0.15
+		country_law_enactment_success_add = 0.08
+		country_legislative_override_capacity_add = 1
 	}
 
 	leader_modifier = {
 		country_can_impose_same_lawgroup_governance_principles_in_power_bloc_bool = yes
+		state_tax_waste_add = -0.1
+		country_institution_size_change_speed_mult = 0.15
+		country_legitimacy_base_add = 3
+		country_captured_regulator_exposure_add = 3
+	}
+
+	power_bloc_modifier = {
+		power_bloc_cohesion_add = 10
 	}
 
 	ai_weight = {
@@ -496,15 +587,24 @@ principle_regime_technocratic_5 = {
 	}
 
 	member_modifier = {
-		interest_group_ig_intelligentsia_pol_str_mult = 0.3
-		country_bureaucracy_mult = 0.2
-		country_production_tech_research_speed_mult = 0.1
-		state_tax_capacity_mult = 0.15
+		interest_group_ig_intelligentsia_pol_str_mult = 0.5
+		country_bureaucracy_mult = 0.3
+		country_production_tech_research_speed_mult = 0.2
+		country_law_enactment_success_add = 0.1
+		country_legislative_override_capacity_add = 2
 	}
 
 	leader_modifier = {
 		country_can_impose_same_lawgroup_governance_principles_in_power_bloc_bool = yes
 		country_can_impose_same_lawgroup_distribution_of_power_in_power_bloc_bool = yes
+		state_tax_waste_add = -0.15
+		country_institution_size_change_speed_mult = 0.2
+		country_legitimacy_base_add = 5
+		country_captured_regulator_exposure_add = 5
+	}
+
+	power_bloc_modifier = {
+		power_bloc_cohesion_add = 15
 	}
 
 	ai_weight = {
@@ -529,7 +629,8 @@ principle_regime_theocratic_1 = {
 
 	member_modifier = {
 		interest_group_ig_devout_pol_str_mult = 0.1
-		state_conversion_mult = 0.1
+		state_conversion_mult = 0.2
+		country_acceptance_state_religion_add = 4
 	}
 
 	ai_weight = {
@@ -547,8 +648,9 @@ principle_regime_theocratic_2 = {
 	}
 
 	member_modifier = {
-		interest_group_ig_devout_pol_str_mult = 0.15
-		state_conversion_mult = 0.2
+		interest_group_ig_devout_pol_str_mult = 0.2
+		state_conversion_mult = 0.4
+		country_acceptance_state_religion_add = 8
 		country_authority_mult = 0.05
 	}
 
@@ -567,15 +669,19 @@ principle_regime_theocratic_3 = {
 	}
 
 	member_modifier = {
-		interest_group_ig_devout_pol_str_mult = 0.2
-		state_conversion_mult = 0.3
-		country_authority_mult = 0.075
-		state_birth_rate_mult = 0.02
+		interest_group_ig_devout_pol_str_mult = 0.3
+		state_conversion_mult = 0.6
+		country_acceptance_state_religion_add = 12
+		country_authority_mult = 0.1
 	}
 
 	leader_modifier = {
 		country_can_impose_same_lawgroup_governance_principles_in_power_bloc_bool = yes
 		country_can_impose_same_lawgroup_church_and_state_in_power_bloc_bool = yes
+	}
+
+	power_bloc_modifier = {
+		power_bloc_cohesion_add = 5
 	}
 
 	ai_weight = {
@@ -594,15 +700,19 @@ principle_regime_theocratic_4 = {
 	}
 
 	member_modifier = {
-		interest_group_ig_devout_pol_str_mult = 0.25
-		state_conversion_mult = 0.4
-		country_authority_mult = 0.1
-		state_birth_rate_mult = 0.03
+		interest_group_ig_devout_pol_str_mult = 0.4
+		state_conversion_mult = 0.8
+		country_acceptance_state_religion_add = 16
+		country_authority_mult = 0.15
 	}
 
 	leader_modifier = {
 		country_can_impose_same_lawgroup_governance_principles_in_power_bloc_bool = yes
 		country_can_impose_same_lawgroup_church_and_state_in_power_bloc_bool = yes
+	}
+
+	power_bloc_modifier = {
+		power_bloc_cohesion_add = 10
 	}
 
 	ai_weight = {
@@ -621,16 +731,21 @@ principle_regime_theocratic_5 = {
 	}
 
 	member_modifier = {
-		interest_group_ig_devout_pol_str_mult = 0.3
-		state_conversion_mult = 0.5
-		country_authority_mult = 0.125
-		state_birth_rate_mult = 0.04
+		interest_group_ig_devout_pol_str_mult = 0.5
+		state_conversion_mult = 1
+		country_acceptance_state_religion_add = 20
+		country_authority_mult = 0.25
 	}
 
 	leader_modifier = {
 		country_can_impose_same_lawgroup_governance_principles_in_power_bloc_bool = yes
 		country_can_impose_same_lawgroup_distribution_of_power_in_power_bloc_bool = yes
 		country_can_impose_same_lawgroup_church_and_state_in_power_bloc_bool = yes
+	}
+
+	power_bloc_modifier = {
+		power_bloc_cohesion_add = 15
+		power_bloc_leader_can_force_state_religion_bool = yes
 	}
 
 	ai_weight = {
@@ -654,8 +769,8 @@ principle_regime_monarchist_1 = {
 	}
 
 	member_modifier = {
-		interest_group_ig_landowners_pol_str_mult = 0.1
-		country_prestige_mult = 0.03
+		country_legitimacy_base_add = 6
+		country_prestige_mult = 0.05
 	}
 
 	ai_weight = {
@@ -673,9 +788,9 @@ principle_regime_monarchist_2 = {
 	}
 
 	member_modifier = {
-		interest_group_ig_landowners_pol_str_mult = 0.15
-		country_prestige_mult = 0.06
-		country_legitimacy_base_add = 3
+		country_legitimacy_base_add = 12
+		country_prestige_mult = 0.1
+		country_influence_mult = 0.05
 	}
 
 	ai_weight = {
@@ -693,14 +808,19 @@ principle_regime_monarchist_3 = {
 	}
 
 	member_modifier = {
-		interest_group_ig_landowners_pol_str_mult = 0.2
-		country_prestige_mult = 0.09
-		country_legitimacy_base_add = 5
-		country_influence_mult = 0.05
+		country_legitimacy_base_add = 18
+		country_prestige_mult = 0.15
+		country_influence_mult = 0.1
+		country_legitimacy_min_add = 10
 	}
 
 	leader_modifier = {
 		country_can_impose_same_lawgroup_governance_principles_in_power_bloc_bool = yes
+		country_prestige_mult = 0.1
+	}
+
+	power_bloc_modifier = {
+		power_bloc_cohesion_add = 5
 	}
 
 	ai_weight = {
@@ -719,14 +839,20 @@ principle_regime_monarchist_4 = {
 	}
 
 	member_modifier = {
-		interest_group_ig_landowners_pol_str_mult = 0.25
-		country_prestige_mult = 0.12
-		country_legitimacy_base_add = 8
-		country_influence_mult = 0.1
+		country_legitimacy_base_add = 24
+		country_prestige_mult = 0.2
+		country_influence_mult = 0.15
+		country_legitimacy_min_add = 15
+		country_legitimacy_headofstate_add = 5
 	}
 
 	leader_modifier = {
 		country_can_impose_same_lawgroup_governance_principles_in_power_bloc_bool = yes
+		country_prestige_mult = 0.2
+	}
+
+	power_bloc_modifier = {
+		power_bloc_cohesion_add = 10
 	}
 
 	ai_weight = {
@@ -745,15 +871,21 @@ principle_regime_monarchist_5 = {
 	}
 
 	member_modifier = {
-		interest_group_ig_landowners_pol_str_mult = 0.3
-		country_prestige_mult = 0.15
-		country_legitimacy_base_add = 10
-		country_influence_mult = 0.15
+		country_legitimacy_base_add = 30
+		country_prestige_mult = 0.25
+		country_influence_mult = 0.25
+		country_legitimacy_min_add = 20
+		country_legitimacy_headofstate_add = 10
 	}
 
 	leader_modifier = {
 		country_can_impose_same_lawgroup_governance_principles_in_power_bloc_bool = yes
 		country_can_impose_same_lawgroup_distribution_of_power_in_power_bloc_bool = yes
+		country_prestige_mult = 0.3
+	}
+
+	power_bloc_modifier = {
+		power_bloc_cohesion_add = 15
 	}
 
 	ai_weight = {
@@ -777,7 +909,7 @@ principle_regime_liberal_1 = {
 	}
 
 	member_modifier = {
-		state_migration_pull_mult = 0.05
+		state_migration_pull_mult = 0.1
 		state_loyalists_from_political_movements_mult = 0.1
 	}
 
@@ -796,8 +928,8 @@ principle_regime_liberal_2 = {
 	}
 
 	member_modifier = {
-		state_migration_pull_mult = 0.1
-		state_loyalists_from_political_movements_mult = 0.15
+		state_migration_pull_mult = 0.2
+		state_loyalists_from_political_movements_mult = 0.2
 		country_radicals_from_legitimacy_mult = -0.1
 	}
 
@@ -816,14 +948,19 @@ principle_regime_liberal_3 = {
 	}
 
 	member_modifier = {
-		state_migration_pull_mult = 0.15
-		state_loyalists_from_political_movements_mult = 0.2
-		country_radicals_from_legitimacy_mult = -0.15
-		country_tech_spread_mult = 0.05
+		state_migration_pull_mult = 0.3
+		state_loyalists_from_political_movements_mult = 0.3
+		country_radicals_from_legitimacy_mult = -0.2
+		country_tech_spread_mult = 0.1
 	}
 
 	leader_modifier = {
 		country_can_impose_same_lawgroup_governance_principles_in_power_bloc_bool = yes
+		country_influence_mult = 0.1
+	}
+
+	power_bloc_modifier = {
+		power_bloc_cohesion_add = 5
 	}
 
 	ai_weight = {
@@ -842,14 +979,19 @@ principle_regime_liberal_4 = {
 	}
 
 	member_modifier = {
-		state_migration_pull_mult = 0.2
-		state_loyalists_from_political_movements_mult = 0.25
-		country_radicals_from_legitimacy_mult = -0.2
-		country_tech_spread_mult = 0.1
+		state_migration_pull_mult = 0.4
+		state_loyalists_from_political_movements_mult = 0.4
+		country_radicals_from_legitimacy_mult = -0.3
+		country_tech_spread_mult = 0.2
 	}
 
 	leader_modifier = {
 		country_can_impose_same_lawgroup_governance_principles_in_power_bloc_bool = yes
+		country_influence_mult = 0.2
+	}
+
+	power_bloc_modifier = {
+		power_bloc_cohesion_add = 10
 	}
 
 	ai_weight = {
@@ -868,15 +1010,20 @@ principle_regime_liberal_5 = {
 	}
 
 	member_modifier = {
-		state_migration_pull_mult = 0.25
-		state_loyalists_from_political_movements_mult = 0.3
-		country_radicals_from_legitimacy_mult = -0.25
-		country_tech_spread_mult = 0.15
+		state_migration_pull_mult = 0.5
+		state_loyalists_from_political_movements_mult = 0.5
+		country_radicals_from_legitimacy_mult = -0.4
+		country_tech_spread_mult = 0.3
 	}
 
 	leader_modifier = {
 		country_can_impose_same_lawgroup_governance_principles_in_power_bloc_bool = yes
 		country_can_impose_same_lawgroup_distribution_of_power_in_power_bloc_bool = yes
+		country_influence_mult = 0.3
+	}
+
+	power_bloc_modifier = {
+		power_bloc_cohesion_add = 15
 	}
 
 	ai_weight = {
@@ -900,8 +1047,8 @@ principle_regime_authoritarian_1 = {
 	}
 
 	member_modifier = {
-		country_authority_mult = 0.05
 		state_turmoil_effects_mult = -0.1
+		country_suppression_cost_mult = -0.1
 	}
 
 	ai_weight = {
@@ -919,9 +1066,9 @@ principle_regime_authoritarian_2 = {
 	}
 
 	member_modifier = {
-		country_authority_mult = 0.1
-		state_turmoil_effects_mult = -0.15
-		interest_group_ig_armed_forces_pol_str_mult = 0.1
+		state_turmoil_effects_mult = -0.2
+		country_suppression_cost_mult = -0.2
+		state_radicals_from_political_movements_mult = -0.1
 	}
 
 	ai_weight = {
@@ -939,14 +1086,19 @@ principle_regime_authoritarian_3 = {
 	}
 
 	member_modifier = {
-		country_authority_mult = 0.15
-		state_turmoil_effects_mult = -0.2
-		interest_group_ig_armed_forces_pol_str_mult = 0.15
-		state_radicals_from_political_movements_mult = -0.1
+		state_turmoil_effects_mult = -0.3
+		country_suppression_cost_mult = -0.3
+		state_radicals_from_political_movements_mult = -0.15
+		interest_group_in_opposition_agitator_popularity_add = -10
+		country_legitimacy_min_add = 10
 	}
 
 	leader_modifier = {
 		country_can_impose_same_lawgroup_governance_principles_in_power_bloc_bool = yes
+	}
+
+	power_bloc_modifier = {
+		power_bloc_cohesion_add = 10
 	}
 
 	ai_weight = {
@@ -965,14 +1117,19 @@ principle_regime_authoritarian_4 = {
 	}
 
 	member_modifier = {
-		country_authority_mult = 0.2
-		state_turmoil_effects_mult = -0.25
-		interest_group_ig_armed_forces_pol_str_mult = 0.2
-		state_radicals_from_political_movements_mult = -0.15
+		state_turmoil_effects_mult = -0.4
+		country_suppression_cost_mult = -0.35
+		state_radicals_from_political_movements_mult = -0.2
+		interest_group_in_opposition_agitator_popularity_add = -20
+		country_legitimacy_min_add = 15
 	}
 
 	leader_modifier = {
 		country_can_impose_same_lawgroup_governance_principles_in_power_bloc_bool = yes
+	}
+
+	power_bloc_modifier = {
+		power_bloc_cohesion_add = 20
 	}
 
 	ai_weight = {
@@ -991,15 +1148,20 @@ principle_regime_authoritarian_5 = {
 	}
 
 	member_modifier = {
-		country_authority_mult = 0.25
-		state_turmoil_effects_mult = -0.3
-		interest_group_ig_armed_forces_pol_str_mult = 0.25
-		state_radicals_from_political_movements_mult = -0.2
+		state_turmoil_effects_mult = -0.5
+		country_suppression_cost_mult = -0.4
+		state_radicals_from_political_movements_mult = -0.3
+		interest_group_in_opposition_agitator_popularity_add = -30
+		country_legitimacy_min_add = 20
 	}
 
 	leader_modifier = {
 		country_can_impose_same_lawgroup_governance_principles_in_power_bloc_bool = yes
 		country_can_impose_same_lawgroup_distribution_of_power_in_power_bloc_bool = yes
+	}
+
+	power_bloc_modifier = {
+		power_bloc_cohesion_add = 30
 	}
 
 	ai_weight = {

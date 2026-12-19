@@ -531,21 +531,23 @@ swaps its regime principle for the new group's at the same tier within a month,
 at no cost in mandates. A leader whose model is Mixed / Other keeps the group it
 has.
 
-| Group | Leader's political model | What it does for members |
-|---|---|---|
-| World Revolution | Communist / Vanguardist | Trade unions' clout, heavy industry throughput, government dividends. |
-| Cooperative Commonwealth | Socialist / Cooperative, Anarchist | Laborers' and machinists' clout, faster qualifications, dependents' wages. |
-| National Rebirth | Fascist / Ethnonationalist, Corporatist | Armed forces' clout, conscription, cheaper military goods, authority. |
-| Rule of Experts | Technocratic | Intelligentsia's clout, bureaucracy, production research, tax capacity. |
-| Community of the Faithful | Theocratic / Religious | The devout's clout, conversion, authority, births. |
-| Concert of Crowns | Absolutist or Constitutional Monarchist | Landowners' clout, prestige, legitimacy, influence. |
-| Liberal Order | Liberal / Progressive Democratic, Republican | Migration pull, more loyalists and fewer radicals, technology spread. |
-| Order and Stability | Reactionary / Authoritarian, either junta | Authority, milder turmoil, armed forces' clout, fewer radicals. |
+| Group | Leader's political model | What it does for members | What it adds for the leader |
+|---|---|---|---|
+| World Revolution | Communist / Vanguardist | Trade unions' clout, heavy industry throughput, faster construction of each building, fewer radicals from movements. | Bloc leverage. |
+| Cooperative Commonwealth | Socialist / Cooperative, Anarchist | Laborers and machinists invest more of their income, light industry throughput, loyalists from legitimacy, cheaper Social Security and Workplace Safety, safer work, education. | Trade unions' approval, one per tier. |
+| National Rebirth | Fascist / Ethnonationalist, Corporatist | Support for the fascist movement, conscription, armed forces' clout, cheaper military goods, authority. | Faster mobilization and organization. |
+| Rule of Experts | Technocratic | Intelligentsia's clout, bureaucracy, production research, law enactment, Legislative Override Capacity. | Less tax waste, faster institution changes, legitimacy, captured regulators exposed more often. |
+| Community of the Faithful | Theocratic / Religious | The devout's clout, conversion, acceptance of the state religion's followers, authority. | At tier V, the right to force its state religion on members. |
+| Concert of Crowns | Absolutist or Constitutional Monarchist | Legitimacy, a legitimacy floor, prestige, influence. | Prestige. |
+| Liberal Order | Liberal / Progressive Democratic, Republican | Migration pull, more loyalists and fewer radicals, technology spread. | Influence. |
+| Order and Stability | Reactionary / Authoritarian, either junta | Milder turmoil, cheaper suppression, fewer radicals and agitators, a legitimacy floor. | Extra bloc cohesion. |
 
-From tier III the leader can impose its Governance Principles on members, and
-at tier V its Distribution of Power, rights an Ideological Union already has.
-National Rebirth adds Citizenship and Community of the Faithful adds Church and
-State.
+From tier III every group also adds bloc cohesion, and the leader can impose
+its Governance Principles on members, and at tier V its Distribution of Power,
+rights an Ideological Union already has. National Rebirth adds Citizenship and
+Community of the Faithful adds Church and State. National Rebirth's support for
+the fascist movement reaches every member, so it pulls members that are not yet
+fascist toward it.
 
 ### Principle tiers IV and V
 

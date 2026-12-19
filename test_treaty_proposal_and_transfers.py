@@ -1,5 +1,5 @@
 """#1440: partner-article requirements in can_propose, and show_in_lens on every
-mod treaty article with no required input. #1457: the cessions and reparations
+mod treaty article with no required input (and on none with one). #1457: the cessions and reparations
 go through the treaty helpers, whose create_treaty matches the gate they test,
 with a check that makes the direct transfer if the treaty does not."""
 import re
@@ -75,7 +75,17 @@ class ProposeAndLensTests(unittest.TestCase):
                 missing.append(name)
         self.assertEqual(missing, [])
         self.assertGreaterEqual(sum(1 for b in self.articles.values()
-                                    if 'show_in_lens' in (field(b, 'flags') or '')), 31)
+                                    if 'show_in_lens' in (field(b, 'flags') or '')), 27)
+
+    def test_no_article_with_inputs_shows_in_the_lens(self):
+        # The engine refuses an article with required_inputs in the map lens:
+        # it logs an error at startup and drops the article (PR 2787's four
+        # negotiated amounts did this).
+        bad = [name for name, body in self.articles.items()
+               if field(body, 'required_inputs') is not None
+               and ('show_in_lens' in (field(body, 'flags') or '').split()
+                    or field(body, 'show_in_lens') is not None)]
+        self.assertEqual(bad, [])
 
     def test_a_lens_trigger_comes_with_the_flag(self):
         for name, body in self.articles.items():

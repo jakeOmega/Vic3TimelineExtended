@@ -140,6 +140,7 @@ ch_we_tick = {
 					weight = {
 						base = 1
 						modifier = {
+							trigger = { has_variable = ch_we_$E$_w }
 							add = var:ch_we_$E$_w
 						}
 					}
@@ -230,7 +231,7 @@ ch_we_tick = {
 								trigger = { NOT = { var:ch_we_last_build ?= 1 } }
 								modifier = {
 									if = {
-										limit = { weekly_net_fixed_income < 0 }
+										limit = { net_fixed_income < 0 }
 										add = 10
 									}
 								}

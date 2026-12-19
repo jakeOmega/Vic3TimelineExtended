@@ -129,20 +129,22 @@ One of the two identities added on 2026-11-16, beside the Research Commons: memb
 
 ## Regime principles
 
-Eight principle groups about the ideology the bloc's leader adheres to, where the Ideological Union's own groups (Ideological Truth, Creative Legislature) are about unity and legislation (owner request, 2026-12-18). Files: `te_regime_principles.txt`, `te_regime_principle_groups.txt`, `te_regime_principle_triggers.txt`, `te_regime_principle_effects.txt`, `te_regime_principle_on_actions.txt`, `te_regime_principle_messages.txt`; test: `test_regime_principles.py`. Values are a first pass, awaiting a balance pass.
+Eight principle groups about the ideology the bloc's leader adheres to, where the Ideological Union's own groups (Ideological Truth, Creative Legislature) are about unity and legislation (owner request, 2026-12-18). Files: `te_regime_principles.txt`, `te_regime_principle_groups.txt`, `te_regime_principle_triggers.txt`, `te_regime_principle_effects.txt`, `te_regime_principle_on_actions.txt`, `te_regime_principle_messages.txt`; test: `test_regime_principles.py`.
 
 **Families.** A family is a set of the political models `ch_set_political_model` classifies a country into (`var:ch_model`, `cultural_hegemony_effects.txt`); Mixed / Other is in none.
 
-| Group (`principle_group_regime_<family>`) | Models | Members | Leader, from tier III |
+| Group (`principle_group_regime_<family>`) | Models | Members (tier V) | Leader and bloc, from tier III (tier V) |
 |---|---|---|---|
-| World Revolution (`communist`) | Communist | Trade unions' clout, heavy industry throughput, government dividends (II), fewer radicals from movements (III) | |
-| Cooperative Commonwealth (`socialist`) | Socialist, Anarchist | Laborers' and machinists' clout, qualifications, dependents' wages (II), loyalists from legitimacy (III) | |
-| National Rebirth (`fascist`) | Fascist, Corporatist | Armed forces' clout, conscription, cheaper military goods (II), authority (III) | Impose Citizenship |
-| Rule of Experts (`technocratic`) | Technocratic | Intelligentsia's clout, bureaucracy, production research (II), tax capacity (III) | |
-| Community of the Faithful (`theocratic`) | Theocratic | Devout's clout, conversion, authority (II), birth rate (III) | Impose Church and State |
-| Concert of Crowns (`monarchist`) | Absolutist and Constitutional Monarchist | Landowners' clout, prestige, legitimacy (II), influence (III) | |
-| Liberal Order (`liberal`) | Liberal, Republican | Migration pull, loyalists from movements, fewer radicals from legitimacy (II), technology spread (III) | |
-| Order and Stability (`authoritarian`) | Reactionary, both juntas | Authority, weaker turmoil effects, armed forces' clout (II), fewer radicals from movements (III) | |
+| World Revolution (`communist`) | Communist | Trade Unions clout +50%, heavy industry throughput +20%, max weekly construction progress +60 (from II), radicals from movements −30% (III) | Bloc leverage generation +30% |
+| Cooperative Commonwealth (`socialist`) | Socialist, Anarchist | Laborers' and machinists' investment pool contribution +15%, light industry throughput +20%, loyalists from legitimacy +40% (II), Social Security and Workplace Safety cost −25% (III), laborers' and machinists' mortality −15% (IV), education access +5% (V) | Trade Unions approval equal to the tier (from I) |
+| National Rebirth (`fascist`) | Fascist, Corporatist | Fascist movement support +50% (members not yet fascist are pushed toward it, owner: thematic), conscription +50%, Armed Forces clout +25%, military goods cost −25% (II), authority +25% (III) | Mobilization speed and organization gain +30% each; impose Citizenship |
+| Rule of Experts (`technocratic`) | Technocratic | Intelligentsia clout +50%, bureaucracy +30%, production research +20% (II), law enactment success +10% (II), Legislative Override Capacity +2 (+1 from III) | A well-run state: tax waste −15%, institution size change speed +20%, legitimacy +5, captured-regulator exposure +5 |
+| Community of the Faithful (`theocratic`) | Theocratic | Devout clout +50%, conversion +100%, acceptance of state-religion pops +20, authority +25% (II) | Impose Church and State; at V the bloc's leader can force its state religion (vanilla's Religious identity right) |
+| Concert of Crowns (`monarchist`) | Absolutist and Constitutional Monarchist | Legitimacy +30, prestige +25%, influence +25% (II), legitimacy floor +20 (III), head of state's legitimacy +10 (IV) | Prestige +30% |
+| Liberal Order (`liberal`) | Liberal, Republican | Migration pull +50%, loyalists from movements +50%, radicals from legitimacy −40% (II), technology spread +30% (III) | Influence +30% |
+| Order and Stability (`authoritarian`) | Reactionary, both juntas | Turmoil effects −50%, suppression cost −40%, radicals from movements −30% (II), opposition agitators' popularity −30 (III), legitimacy floor +20 (III) | Double the bloc cohesion (+30) |
+
+Values: owner's rebalance of 2026-12-19, about twice the first pass; each tier steps evenly to tier V (`test_regime_principles.py` holds the ladder). Every group's `power_bloc_modifier` adds cohesion +5 / +10 / +15 at III / IV / V. Left out on purpose: government dividends (the Command Economy stack already reaches about 109%, issue #2815), a banking intervention point for Rule of Experts (a grant outside the laws breaks the regulator rule `test_monetary_union_leader.py` holds), and flat standard-of-living or wage lines, which stop mattering as incomes grow.
 
 Every group also gives the leader the right to impose Governance Principles from tier III and Distribution of Power at tier V, which an Ideological Union has from its identity and other identities gain here. Tier IV needs Mass Media and tier V Social Media.
 

@@ -267,7 +267,7 @@ ch_world_events.10 = {
 		ai_chance = {
 			base = 5
 			modifier = {
-				trigger = { weekly_net_fixed_income < 0 }
+				trigger = { net_fixed_income < 0 }
 				add = -3
 			}
 		}
@@ -308,7 +308,7 @@ ch_world_events.11 = {
 		ai_chance = {
 			base = 5
 			modifier = {
-				trigger = { weekly_net_fixed_income < 0 }
+				trigger = { net_fixed_income < 0 }
 				add = -3
 			}
 		}
@@ -350,7 +350,7 @@ ch_world_events.12 = {
 		ai_chance = {
 			base = 5
 			modifier = {
-				trigger = { weekly_net_fixed_income < 0 }
+				trigger = { net_fixed_income < 0 }
 				add = -3
 			}
 		}
@@ -391,7 +391,7 @@ ch_world_events.13 = {
 		ai_chance = {
 			base = 5
 			modifier = {
-				trigger = { weekly_net_fixed_income < 0 }
+				trigger = { net_fixed_income < 0 }
 				add = -3
 			}
 		}
@@ -433,7 +433,7 @@ ch_world_events.14 = {
 		ai_chance = {
 			base = 5
 			modifier = {
-				trigger = { weekly_net_fixed_income < 0 }
+				trigger = { net_fixed_income < 0 }
 				add = -3
 			}
 		}

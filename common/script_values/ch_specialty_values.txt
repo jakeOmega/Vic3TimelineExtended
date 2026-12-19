@@ -28,9 +28,11 @@ ch_sp_prize_share = 0.03
 ch_sp_prize_min = 3
 ch_sp_total_floor = 0.1
 ch_sp_fit_full_weight = 0.1
-# Establishment: full in about five years of censuses, lost at a third of that
-# speed while unslotted, never reset.
+# Establishment: full in about five years of censuses with the Ministry of
+# Culture, ten without (ch_sp_est_no_ministry_mult), lost at a third of the
+# Ministry's speed while unslotted, never reset.
 ch_sp_est_step_up = 0.1
+ch_sp_est_no_ministry_mult = 0.5
 ch_sp_est_step_down = -0.033
 # The Signature: its scale counts as at least this much of the world, in full
 # under ch_sp_sig_share_full percent cultural share, none from
@@ -88,40 +90,46 @@ ch_sp_sig_dependence = {
 	add = 0.5
 }
 
-# Slots: one with the Ministry of Culture, one more for each medium.
-ch_slots_open = {
-	value = 0
+# Establishment's rise at a census while slotted: ch_sp_est_step_up with the
+# Ministry of Culture, half that without. Scope: country.
+ch_sp_est_step = {
+	value = ch_sp_est_step_up
 	if = {
-		limit = { has_law = law_type:law_ministry_of_culture }
+		limit = { NOT = { has_law = law_type:law_ministry_of_culture } }
+		multiply = ch_sp_est_no_ministry_mult
+	}
+}
+
+# Slots: one for every country, one more for each medium.
+ch_slots_open = {
+	value = 1
+	if = {
+		limit = { has_technology_researched = film }
 		add = 1
-		if = {
-			limit = { has_technology_researched = film }
-			add = 1
-		}
-		if = {
-			limit = {
-				OR = {
-					has_technology_researched = mass_media
-					AND = {
-						te_cultural_hegemony_early = yes
-						has_technology_researched = electric_telegraph
-					}
+	}
+	if = {
+		limit = {
+			OR = {
+				has_technology_researched = mass_media
+				AND = {
+					te_cultural_hegemony_early = yes
+					has_technology_researched = electric_telegraph
 				}
 			}
-			add = 1
 		}
-		if = {
-			limit = { has_technology_researched = television }
-			add = 1
-		}
-		if = {
-			limit = { has_technology_researched = wireless_internet }
-			add = 1
-		}
-		if = {
-			limit = { has_technology_researched = social_media }
-			add = 1
-		}
+		add = 1
+	}
+	if = {
+		limit = { has_technology_researched = television }
+		add = 1
+	}
+	if = {
+		limit = { has_technology_researched = wireless_internet }
+		add = 1
+	}
+	if = {
+		limit = { has_technology_researched = social_media }
+		add = 1
 	}
 }
 
@@ -645,7 +653,7 @@ ch_sp_sport_field = {
 ch_sp_cinema_field = {
 	value = 0
 	every_scope_building = {
-		limit = { is_building_type = building_arts_academy }
+		limit = { is_building_type = building_art_academy }
 		add = level
 	}
 }
@@ -667,7 +675,8 @@ ch_sp_digital_field = {
 	}
 }
 
-# Space: its Space Race firsts
+# Space: its Space Race firsts, and a finished solar colonization (which has
+# no first to race for: it never sets sr_was_first_solar_colonization)
 ch_sp_space_field = {
 	value = 0
 	if = {
@@ -695,7 +704,7 @@ ch_sp_space_field = {
 		add = 1
 	}
 	if = {
-		limit = { has_variable = sr_was_first_solar_colonization }
+		limit = { has_variable = sr_completed_solar_colonization }
 		add = 1
 	}
 	if = {
@@ -920,7 +929,6 @@ ch_sp_art_state = {
 	}
 	else_if = {
 		limit = {
-			has_law = law_type:law_ministry_of_culture
 			has_variable = ch_sp_art_would
 			ch_sp_art_open = yes
 		}
@@ -940,7 +948,6 @@ ch_sp_language_state = {
 	}
 	else_if = {
 		limit = {
-			has_law = law_type:law_ministry_of_culture
 			has_variable = ch_sp_language_would
 			ch_sp_language_open = yes
 		}
@@ -960,7 +967,6 @@ ch_sp_cuisine_state = {
 	}
 	else_if = {
 		limit = {
-			has_law = law_type:law_ministry_of_culture
 			has_variable = ch_sp_cuisine_would
 			ch_sp_cuisine_open = yes
 		}
@@ -980,7 +986,6 @@ ch_sp_tourism_state = {
 	}
 	else_if = {
 		limit = {
-			has_law = law_type:law_ministry_of_culture
 			has_variable = ch_sp_tourism_would
 			ch_sp_tourism_open = yes
 		}
@@ -1000,7 +1005,6 @@ ch_sp_faith_state = {
 	}
 	else_if = {
 		limit = {
-			has_law = law_type:law_ministry_of_culture
 			has_variable = ch_sp_faith_would
 			ch_sp_faith_open = yes
 		}
@@ -1020,7 +1024,6 @@ ch_sp_science_state = {
 	}
 	else_if = {
 		limit = {
-			has_law = law_type:law_ministry_of_culture
 			has_variable = ch_sp_science_would
 			ch_sp_science_open = yes
 		}
@@ -1040,7 +1043,6 @@ ch_sp_finance_state = {
 	}
 	else_if = {
 		limit = {
-			has_law = law_type:law_ministry_of_culture
 			has_variable = ch_sp_finance_would
 			ch_sp_finance_open = yes
 		}
@@ -1060,7 +1062,6 @@ ch_sp_commerce_state = {
 	}
 	else_if = {
 		limit = {
-			has_law = law_type:law_ministry_of_culture
 			has_variable = ch_sp_commerce_would
 			ch_sp_commerce_open = yes
 		}
@@ -1080,7 +1081,6 @@ ch_sp_fashion_state = {
 	}
 	else_if = {
 		limit = {
-			has_law = law_type:law_ministry_of_culture
 			has_variable = ch_sp_fashion_would
 			ch_sp_fashion_open = yes
 		}
@@ -1100,7 +1100,6 @@ ch_sp_industry_state = {
 	}
 	else_if = {
 		limit = {
-			has_law = law_type:law_ministry_of_culture
 			has_variable = ch_sp_industry_would
 			ch_sp_industry_open = yes
 		}
@@ -1120,7 +1119,6 @@ ch_sp_martial_state = {
 	}
 	else_if = {
 		limit = {
-			has_law = law_type:law_ministry_of_culture
 			has_variable = ch_sp_martial_would
 			ch_sp_martial_open = yes
 		}
@@ -1140,7 +1138,6 @@ ch_sp_ideology_state = {
 	}
 	else_if = {
 		limit = {
-			has_law = law_type:law_ministry_of_culture
 			has_variable = ch_sp_ideology_would
 			ch_sp_ideology_open = yes
 		}
@@ -1160,7 +1157,6 @@ ch_sp_prosperity_state = {
 	}
 	else_if = {
 		limit = {
-			has_law = law_type:law_ministry_of_culture
 			has_variable = ch_sp_prosperity_would
 			ch_sp_prosperity_open = yes
 		}
@@ -1180,7 +1176,6 @@ ch_sp_sport_state = {
 	}
 	else_if = {
 		limit = {
-			has_law = law_type:law_ministry_of_culture
 			has_variable = ch_sp_sport_would
 			ch_sp_sport_open = yes
 		}
@@ -1200,7 +1195,6 @@ ch_sp_cinema_state = {
 	}
 	else_if = {
 		limit = {
-			has_law = law_type:law_ministry_of_culture
 			has_variable = ch_sp_cinema_would
 			ch_sp_cinema_open = yes
 		}
@@ -1220,7 +1214,6 @@ ch_sp_music_state = {
 	}
 	else_if = {
 		limit = {
-			has_law = law_type:law_ministry_of_culture
 			has_variable = ch_sp_music_would
 			ch_sp_music_open = yes
 		}
@@ -1240,7 +1233,6 @@ ch_sp_digital_state = {
 	}
 	else_if = {
 		limit = {
-			has_law = law_type:law_ministry_of_culture
 			has_variable = ch_sp_digital_would
 			ch_sp_digital_open = yes
 		}
@@ -1260,7 +1252,6 @@ ch_sp_space_state = {
 	}
 	else_if = {
 		limit = {
-			has_law = law_type:law_ministry_of_culture
 			has_variable = ch_sp_space_would
 			ch_sp_space_open = yes
 		}
@@ -1736,14 +1727,13 @@ ch_sp_replacing_code = {
 }
 
 # A slot a medium has yet to open, for the slot row's locked tiles: 1 while the
-# Ministry of Culture is held and the medium is not (ch_slots_open).
+# medium is not held (ch_slots_open).
 
 # Film
 ch_sp_lock_film = {
 	value = 0
 	if = {
 		limit = {
-			has_law = law_type:law_ministry_of_culture
 			NOT = { has_technology_researched = film }
 		}
 		add = 1
@@ -1755,7 +1745,6 @@ ch_sp_lock_media = {
 	value = 0
 	if = {
 		limit = {
-			has_law = law_type:law_ministry_of_culture
 			te_cultural_hegemony_early = no
 			NOT = { has_technology_researched = mass_media }
 		}
@@ -1768,7 +1757,6 @@ ch_sp_lock_media_early = {
 	value = 0
 	if = {
 		limit = {
-			has_law = law_type:law_ministry_of_culture
 			te_cultural_hegemony_early = yes
 			NOT = { has_technology_researched = mass_media }
 			NOT = { has_technology_researched = electric_telegraph }
@@ -1782,7 +1770,6 @@ ch_sp_lock_television = {
 	value = 0
 	if = {
 		limit = {
-			has_law = law_type:law_ministry_of_culture
 			NOT = { has_technology_researched = television }
 		}
 		add = 1
@@ -1794,7 +1781,6 @@ ch_sp_lock_wireless = {
 	value = 0
 	if = {
 		limit = {
-			has_law = law_type:law_ministry_of_culture
 			NOT = { has_technology_researched = wireless_internet }
 		}
 		add = 1
@@ -1806,7 +1792,6 @@ ch_sp_lock_social = {
 	value = 0
 	if = {
 		limit = {
-			has_law = law_type:law_ministry_of_culture
 			NOT = { has_technology_researched = social_media }
 		}
 		add = 1

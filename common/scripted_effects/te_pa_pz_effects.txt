@@ -75,6 +75,10 @@ te_pa_pz_line_new = {
 # government held read G 0, wrote both new blocks back at 0, and the game crashed at the next daily tick.) Past that
 # check k is at least 1, or the firm already holds te_pa_pz_f_max, so the firm's block never ends at 0; the
 # government's ends at 0 only where it stood before, the in-place transfer read in game (scripting_best_practices.md).
+# The read must never find no block: the level it makes stays (the owner's game, 2026-12-19: four buildings each gained
+# a free level). te_pa_pz_site_ok asks for te_pa_pz_g_value 1 or more, held to te_pa_pz_g_ours_floor, a count our
+# government must own, so the read runs only where our block stands. TE_PA_PZ_NO_BLOCK names any building that still
+# gets through (its type, state, the count the list read and our country's levels), for the floor to be fixed.
 #
 # Self-check pa_privatize_transfer (once a game, the first transfer): read in the same effect, the building's level is
 # the one before and the government's levels are G - k. BROKEN names the counts; fallback: list only buildings the
@@ -87,8 +91,14 @@ te_pa_pz_move = {
 			te_pa_pz_site_ok = { B = $B$ }
 		}
 		b:$B$ = { save_scope_as = te_pa_pz_b }
+		save_scope_as = te_pa_pz_mv_st
 		root = {
 			set_variable = { name = te_pa_pz_l0 value = scope:te_pa_pz_b.level }
+			# what the list read, for TE_PA_PZ_NO_BLOCK: the site, our country's levels and the government's count
+			set_variable = { name = te_pa_pz_lg_bt value = bt:$B$ }
+			set_variable = { name = te_pa_pz_lg_st value = scope:te_pa_pz_mv_st }
+			set_variable = { name = te_pa_pz_lg_own value = scope:te_pa_pz_b.te_pa_pz_own_value }
+			set_variable = { name = te_pa_pz_lg_g value = scope:te_pa_pz_b.te_pa_pz_g_value }
 			set_variable = { name = te_pa_pz_gc value = 1 }
 			# the pair's and the building type's numbers, for the two writes (te_pa_gen_pz_firm_write, _gov_write)
 			set_variable = { name = te_pa_pz_fp value = $P$ }
@@ -127,7 +137,7 @@ te_pa_pz_move = {
 				set_variable = { name = te_pa_pz_gc value = 1 }
 			}
 			root = {
-				debug_log = "TE_PA_PZ_NO_BLOCK level=[THIS.Var('te_pa_pz_l0').GetValue|0]->[THIS.Var('te_pa_pz_l1').GetValue|0] (our government had no block in this building: the read made one of a level, left as it is; nothing moved) date=[TimeKeeper.GetCurrentDate.GetString]"
+				debug_log = "TE_PA_PZ_NO_BLOCK building=[THIS.Var('te_pa_pz_lg_bt').GetBuildingType.GetNameNoFormatting] state=[THIS.Var('te_pa_pz_lg_st').GetState.GetNameNoFormatting] level=[THIS.Var('te_pa_pz_l0').GetValue|0]->[THIS.Var('te_pa_pz_l1').GetValue|0] listed_gov=[THIS.Var('te_pa_pz_lg_g').GetValue|0] ours_and_investors=[THIS.Var('te_pa_pz_lg_own').GetValue|0] (the list offered a building where our government had no block: the read made one of a level, left as it is since writing it to 0 crashed the game; nothing moved. te_pa_pz_g_ours_floor let it through) date=[TimeKeeper.GetCurrentDate.GetString]"
 			}
 		}
 		# the self-check reads a transfer, not a read that found no block of ours
@@ -164,7 +174,14 @@ te_pa_pz_move = {
 			remove_global_variable = te_pa_sc_pz_c
 			remove_global_variable = te_pa_sc_pz_k
 		}
+		root = {
+			remove_variable = te_pa_pz_lg_bt
+			remove_variable = te_pa_pz_lg_st
+			remove_variable = te_pa_pz_lg_own
+			remove_variable = te_pa_pz_lg_g
+		}
 		clear_saved_scope = te_pa_pz_b
+		clear_saved_scope = te_pa_pz_mv_st
 	}
 }
 

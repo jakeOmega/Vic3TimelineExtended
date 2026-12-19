@@ -808,7 +808,9 @@ development_assistance = {
 		country_colonial_stability_drift_add = 0.1
 	}
 
-	flags = { show_in_lens can_be_renegotiated }
+	# No show_in_lens: the engine refuses an article with required_inputs in
+	# the map lens (logs an error and drops it).
+	flags = { can_be_renegotiated }
 
 	usage_limit = once_per_side
 
@@ -987,7 +989,9 @@ science_aid = {
 	max_target_involvement = 1000
 	target_involvement_applies_to = target_country
 
-	flags = { show_in_lens can_be_renegotiated }
+	# No show_in_lens: the engine refuses an article with required_inputs in
+	# the map lens (logs an error and drops it).
+	flags = { can_be_renegotiated }
 
 	usage_limit = once_per_side
 
@@ -1156,7 +1160,9 @@ science_aid_2 = {
 	max_target_involvement = 1000
 	target_involvement_applies_to = target_country
 
-	flags = { show_in_lens can_be_renegotiated }
+	# No show_in_lens: the engine refuses an article with required_inputs in
+	# the map lens (logs an error and drops it).
+	flags = { can_be_renegotiated }
 
 	usage_limit = once_per_side
 
