@@ -61,7 +61,8 @@ MODIFIERS = "common/static_modifiers/extra_modifiers.txt"
 EFFECT_FILES = ("common/scripted_effects/banking_cycle_effects.txt",
                 "common/scripted_effects/banking_policy_effects.txt",
                 "common/scripted_effects/banking_external_effects.txt",
-                "common/scripted_effects/extra_effects.txt")
+                "common/scripted_effects/extra_effects.txt",
+                "common/scripted_effects/banking_regulator_effects.txt")
 LEFT_OUT = {"banking_bank_holiday": "timed: it ends on its own within ninety days"}
 FAMILIES = (("banking_", "market"), ("planning_", "command"), ("cooperative_", "coop"))
 POLICY = "common/scripted_effects/banking_policy_effects.txt"
@@ -339,6 +340,8 @@ class LiftWalk:
         for key, _, val in body:
             if key in ("limit", "trigger", "modifier"):       # triggers and weights: no effects
                 continue
+            if key == "banking_tool_before_switch_on":         # a switch-on's one-copy guard: the add follows
+                continue
             if key == "remove_modifier" and val in self.holders:
                 found.append(trail + (f"remove_modifier = {val}",))
             elif key == "trigger_event":
@@ -396,7 +399,7 @@ class EarlierStepsTest(unittest.TestCase):
     """Whatever lifts a tool before the chain, in the same pulse, marks the pulse."""
 
     LIFTING = {"banking_cycle_eliq_wind_down", "banking_cycle_cleanup_capital_controls",
-               "banking_directed_credit_enforce_cap"}
+               "banking_directed_credit_enforce_cap", "banking_regulator_monthly"}
 
     @classmethod
     def setUpClass(cls):
@@ -413,7 +416,7 @@ class EarlierStepsTest(unittest.TestCase):
                        if "scripted_effects" in p.parts or "journal_entries" in p.parts or "on_actions" in p.parts)
         self.assertEqual(len(re.findall(rf"(?m)^\s*{EFFECT} = yes", text)), 1, "the chain has one caller")
 
-    def test_the_three_steps_that_lift_tools_are_found(self):
+    def test_the_steps_that_lift_tools_are_found(self):
         # With the marks ignored the walk must see the lifts, or the next test proves nothing.
         walk = LiftWalk(marks=False)
         lifting = {step for step in self.steps[:-1] if walk.uncovered(self.step_body(step), ())}
@@ -476,7 +479,7 @@ class EarlierStepsTest(unittest.TestCase):
                 for _, _, val in body:
                     if isinstance(val, list):
                         collect(val)
-            collect(parsed("common/scripted_effects/banking_cycle_effects.txt")[step])
+            collect(next(parsed(f)[step] for f in EFFECT_FILES if step in parsed(f)))
             with self.subTest(step=step):
                 self.assertTrue(blocks)
                 walk = LiftWalk(marks=False)
@@ -673,7 +676,8 @@ class StalePulseTest(unittest.TestCase):
 
     def test_the_steps_run_are_the_lifting_ones_then_the_chain(self):
         self.assertEqual(Pulse(False).steps, ["banking_cycle_eliq_wind_down", "banking_cycle_cleanup_capital_controls",
-                                              "banking_directed_credit_enforce_cap", EFFECT])
+                                              "banking_directed_credit_enforce_cap", "banking_regulator_monthly",
+                                              EFFECT])
 
     def test_the_budgets_the_cases_stand_on(self):
         p = Pulse(False)
