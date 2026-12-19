@@ -374,7 +374,13 @@ clout, enough authority to pay for it, and every other condition for passage.
 It costs authority and 5
 legitimacy, angers the opposition and spends override capacity, as forcing a
 law through does, with the effects fading over five years. It also lowers
-Judicial Independence by 10.
+Judicial Independence by 10. Under Constitutional Review or Judicial Supremacy
+a forced bill that changes a tax rate goes to the courts once it takes effect,
+and they rule six months later. They strike it down if Judicial Independence is
+at least 80. If you comply, each rate it changed goes back next month to what
+it was when you forced it, and its other changes stand; you may instead defy or
+pack the court, as for a forced law (see [Laws on state power and
+information](06-politics.md#laws-on-state-power-and-information)).
 
 ## Promises to interest groups
 

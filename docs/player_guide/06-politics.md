@@ -203,7 +203,7 @@ Under Constitutional Review and Judicial Supremacy a law you force through goes
 to the courts once it passes (see [Forceful Legislation](#forceful-legislation)),
 and they rule six months later. They strike it down if Judicial Independence is
 at least 90 when you only expedited it, 60 when you pushed it forward
-decisively, or 30 when you forced it through, and otherwise uphold it. Against a ruling you can comply, which puts the
+decisively, or 30 when you forced it through, and otherwise uphold it. A tax bill you force through the tax code goes to them too, struck down at 80. Against a ruling you can comply, which puts the
 old law back and earns legitimacy and 5 points of the score; defy the court,
 which costs 20 points and raises your risk premium for five years; or pack it,
 which costs 15 points and authority, and leaves a court that challenges nothing

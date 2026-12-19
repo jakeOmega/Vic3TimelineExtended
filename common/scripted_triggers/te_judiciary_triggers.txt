@@ -85,3 +85,26 @@ te_jud_enacting_rights_law = {
 		}
 	}
 }
+
+# A rate a forced tax bill changed still stands at the bill's index
+# (te_jud_tax_open_challenge): recorded, changed by the bill, and in force.
+te_jud_tax_key_live = {
+	has_variable = te_jud_tax_new_$KEY$
+	has_variable = te_jud_tax_old_$KEY$
+	has_variable = te_tax_en_$KEY$
+	var:te_jud_tax_new_$KEY$ >= 0
+	NOT = { var:te_jud_tax_new_$KEY$ = var:te_jud_tax_old_$KEY$ }
+	var:te_tax_en_$KEY$ = var:te_jud_tax_new_$KEY$
+}
+
+# The forced tax bill commenced and at least one rate it changed stands.
+te_jud_tax_case_live = {
+	te_tax_code_full = yes
+	OR = {
+		te_jud_tax_key_live = { KEY = wage }
+		te_jud_tax_key_live = { KEY = div }
+		te_jud_tax_key_live = { KEY = land }
+		te_jud_tax_key_live = { KEY = head }
+		te_jud_tax_key_live = { KEY = cons }
+	}
+}
