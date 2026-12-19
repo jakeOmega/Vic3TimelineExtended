@@ -1,0 +1,75 @@
+﻿# ============================================================================
+# SEABED LICENCES: the narrative events' pool (te_seabed.4 to .8)
+# ============================================================================
+# docs/systems/mod_systems/global_commons.md § "Narrative events".
+#
+# Once a year a country with a worked Deep-Sea Mine has a 15% chance of a
+# story, then none for ten years (te_seabed_story_cd, set however the story
+# ends). Each story comes once a nation (its _done flag), so a country sees
+# at most four of its own, and the survey ship's victim one more each ten
+# years (te_seabed_story_surveyed). Abyssal Plain Mining is era 11, so the
+# system runs for about 40 to 60 years of a game: about three stories
+# (event_creation_guide.md § "How Often a Recurring Event Fires").
+#
+# The survey ship's story is the precursor pattern (event_creation_guide.md
+# § "Agency and System Coherence"): te_seabed.6 asks the actor, a claimant in
+# the victim's basin, and only its choice sends te_seabed.7 to the victim.
+# ============================================================================
+
+on_yearly_pulse_country = {
+	on_actions = {
+		te_seabed_story_on_action
+	}
+}
+
+te_seabed_story_on_action = {
+	trigger = {
+		te_global_commons_enabled = yes
+		has_technology_researched = abyssal_plain_mining
+		NOT = { has_variable = te_seabed_story_cd }
+	}
+	effect = {
+		random = {
+			chance = 15
+			random_list = {
+				10 = {
+					trigger = {
+						NOT = { has_variable = te_seabed_story_rich_done }
+						any_scope_state = { te_seabed_story_mine_state = yes }
+					}
+					set_variable = { name = te_seabed_story_cd days = 3650 }
+					set_variable = te_seabed_story_rich_done
+					trigger_event = { id = te_seabed.4 }
+				}
+				10 = {
+					trigger = {
+						NOT = { has_variable = te_seabed_story_tender_done }
+						any_scope_state = { te_seabed_story_mine_state = yes }
+					}
+					set_variable = { name = te_seabed_story_cd days = 3650 }
+					set_variable = te_seabed_story_tender_done
+					trigger_event = { id = te_seabed.5 }
+				}
+				10 = {
+					trigger = {
+						NOT = { has_variable = te_seabed_story_survey_done }
+						te_seabed_is_claimant = yes
+						any_country = { te_seabed_story_survey_victim = yes }
+					}
+					set_variable = { name = te_seabed_story_cd days = 3650 }
+					set_variable = te_seabed_story_survey_done
+					trigger_event = { id = te_seabed.6 }
+				}
+				10 = {
+					trigger = {
+						NOT = { has_variable = te_seabed_story_spill_done }
+						any_scope_state = { te_seabed_story_mine_state = yes }
+					}
+					set_variable = { name = te_seabed_story_cd days = 3650 }
+					set_variable = te_seabed_story_spill_done
+					trigger_event = { id = te_seabed.8 }
+				}
+			}
+		}
+	}
+}
