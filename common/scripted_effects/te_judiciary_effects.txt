@@ -7,38 +7,17 @@
 #  the modifiers.
 # ======================================================================
 
-# The yearly step toward the ceiling (spec § 3.1): +4 below it, -10 above it,
-# stopping at it either way.
+# The yearly step (spec § 3.1, item 5 of the 2026-12-18 proposals): the
+# score moves by te_jud_yearly_step, which grows it toward the ceiling by the
+# growth line, erodes it above the ceiling, and erodes it under the ceiling
+# too where the growth is negative. The step itself stops at the ceiling and
+# at 0.
 te_jud_yearly_update = {
 	if = {
 		limit = { has_variable = te_judicial_independence }
-		if = {
-			limit = { var:te_judicial_independence < te_jud_ceiling }
-			change_variable = {
-				name = te_judicial_independence
-				add = 4
-			}
-			if = {
-				limit = { var:te_judicial_independence > te_jud_ceiling }
-				set_variable = {
-					name = te_judicial_independence
-					value = te_jud_ceiling
-				}
-			}
-		}
-		else_if = {
-			limit = { var:te_judicial_independence > te_jud_ceiling }
-			change_variable = {
-				name = te_judicial_independence
-				subtract = 10
-			}
-			if = {
-				limit = { var:te_judicial_independence < te_jud_ceiling }
-				set_variable = {
-					name = te_judicial_independence
-					value = te_jud_ceiling
-				}
-			}
+		change_variable = {
+			name = te_judicial_independence
+			add = te_jud_yearly_step
 		}
 	}
 }
@@ -144,6 +123,37 @@ te_jud_refresh = {
 			name = te_jud_unelected_authority
 			multiplier = var:te_jud_authority_mult
 		}
+	}
+	# The score's growth (item 5 of the 2026-12-18 proposals): a literate
+	# public, twice the literacy rate, and a country at war.
+	set_variable = {
+		name = te_jud_literacy_mult
+		value = te_jud_literacy_mult_value
+	}
+	if = {
+		limit = { has_modifier = te_jud_literate_public }
+		remove_modifier = te_jud_literate_public
+	}
+	if = {
+		limit = { var:te_jud_literacy_mult > 0 }
+		add_modifier = {
+			name = te_jud_literate_public
+			multiplier = var:te_jud_literacy_mult
+		}
+	}
+	if = {
+		limit = {
+			is_at_war = yes
+			NOT = { has_modifier = te_jud_wartime }
+		}
+		add_modifier = te_jud_wartime
+	}
+	else_if = {
+		limit = {
+			is_at_war = no
+			has_modifier = te_jud_wartime
+		}
+		remove_modifier = te_jud_wartime
 	}
 	# Algorithmic Jurisprudence's capture (spec § 2.6).
 	set_variable = {
