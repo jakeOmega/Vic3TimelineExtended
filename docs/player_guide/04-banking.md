@@ -356,6 +356,25 @@ of them while momentum reads Surging or Overheating. It keeps the buffer, reserv
 and margin requirements until the cycle is back below Expansion and no longer
 climbing, and drops Moral Suasion more freely, since switching it costs nothing.
 
+#### The regulator
+
+The Regulator row at the top of Prudential Regulation hands the four leaning
+tools to a regulator, which switches them on and off for you by bubble pressure.
+**Lean Early** switches on once bubble pressure has stood at 25 or more for 2
+months, and lifts once it has stood under 10 for 3 months. **Crisis Only** waits
+for 50 and lifts under 25. It switches on Moral Suasion first, then reserve
+requirements, the buffer and margin requirements, one a month while the reading
+holds, passing over any you lack the points or technology for, and lifts them
+in the reverse order. It only lifts tools it switched on
+itself, so a tool you switch on stays yours.
+
+The regulator pays the same price you would: each switch-on but Moral Suasion
+radicalizes 0.5% of pops. The **Yearly Budget** (4 by default, 0 to 12) caps how
+many paid switch-ons it makes a year. Once the year's budget is spent, the row
+says so and how many months are left, and the regulator switches nothing more on
+until the year turns, though it still lifts tools. Switching the regulator off
+leaves its tools running as your own.
+
 ### Directing credit into growth
 
 Directed credit steers cheap loans to one sector. Each sector builds its

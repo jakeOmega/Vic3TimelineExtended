@@ -2542,3 +2542,47 @@ them in the stance too would charge them twice.
 .venv/bin/python scripts/analysis/banking_deflation_trap.py --fiat-only [--fiat-runs 60]
 .venv/bin/python scripts/analysis/banking_deflation_trap.py --playtest-only
 ```
+
+## 30. The delegated regulator (2026-12-19, proposal item 5)
+
+(§ 29, the crash responses that switch on the dashboard's tools, is in PR 2778.) The simulator ports
+`banking_regulator_monthly` as `regulator_monthly` (`--regulator lean|crisis --reg-budget N`): bubble pressure
+at or above the posture's on line for 2 months switches on the next leaning tool, softest first, one a month;
+under the off line for 3 months lifts one, last first, only its own. Paid switch-ons count against the budget
+over a twelve-month year. With a posture set, the regulator replaces the AI's choices for the leaning tools.
+
+200 centuries a cell, Prudential Regulation, 8 points. Crashes a century, then recession months (%):
+
+| Money / mode | Passive | AI | Crisis Only, 4 | Lean Early, 1 | Lean Early, 2 | Lean Early, 4 |
+|---|---|---|---|---|---|---|
+| gold / peg | 11.5, 4.8 | 6.0, 4.1 | 8.7, 7.7 | 6.9, 5.4 | 4.1, 4.4 | 3.1, 4.0 |
+| gold / price | 9.2, 2.4 | 5.3, 1.5 | 6.1, 2.3 | 4.9, 1.5 | 2.5, 0.9 | 1.9, 0.7 |
+| gold / growth | 14.3, 2.7 | 8.7, 2.5 | 12.4, 5.0 | 11.1, 3.2 | 7.6, 2.8 | 6.4, 2.2 |
+| gold / no rate | 8.3, 8.1 | 4.0, 4.6 | 6.0, 10.2 | 4.9, 8.9 | 2.9, 8.2 | 2.1, 7.9 |
+| fiat / inflation | 11.6, 2.8 | 7.3, 2.6 | 10.4, 4.5 | 8.4, 2.8 | 4.7, 1.7 | 3.6, 1.2 |
+| fiat / price | 11.6, 2.5 | 5.7, 1.1 | 6.6, 1.7 | 5.8, 1.1 | 2.4, 0.5 | 1.7, 0.3 |
+| fiat / growth | 17.1, 3.2 | 10.3, 2.8 | 14.3, 5.0 | 12.1, 3.1 | 8.3, 2.6 | 7.2, 2.4 |
+| fiat / no rate | 41.2, 6.8 | 30.4, 7.5 | 34.7, 21.4 | 38.2, 8.2 | 32.4, 19.1 | 31.8, 18.1 |
+
+Paid switch-ons a century at budget 4: 20 to 41 (about one every three years; 72 to 94 under fiat with no rate
+policy). Months blocked by the budget a century: budget 1, 60 to 310; budget 2, 24 to 125; budget 4, none.
+Crash severity falls with leaning: Lean Early 4 averages 30 to 39 against the AI's 38 to 46 and passive 51 to 54.
+
+- **F37. Lean Early beats the AI's own leaning** at budget 2 or more in every mode with a rate policy: about half
+  the AI's crashes at budget 4 (gold/price 1.9 against 5.3, fiat/inflation 3.6 against 7.3), and no more
+  recession. The AI waits for Expansion or Surging momentum; the regulator acts on bubble pressure at 25, earlier.
+- **F38. Crisis Only is a weak posture**: a few crashes a century fewer than passive but more than the AI, and up to
+  twice the AI's recession months, because tools switched on at 50 stay on until the bubble falls under 25, which is
+  often after the crash. It is the cheap setting a player can leave on, not a match for leaning by hand.
+- **F39. Budget 1 starves Lean Early**: it is blocked one to three months in ten and ends little better than the AI.
+  The default of 4 is never reached in these runs, so it costs nothing it does not need; 2 is the lowest that keeps
+  most of the gain.
+- **F40. Fiat with no rate policy defeats every posture.** The bubble never falls under the off line, so the tools
+  stay on into the slump and recession months more than double at budget 2 or more (18 to 21% against 7.5%).
+  It is fiat money with no policy rate at all, the simulator's worst case; not fixed here.
+
+```
+S="--runs 200 --points 8 --fin-law law_prudential_narrow_banking"
+.venv/bin/python scripts/analysis/banking_cycle_sim.py $S --only gold --regulator lean --reg-budget 4
+.venv/bin/python scripts/analysis/banking_cycle_sim.py $S --only fiat --exclude-tool all   # passive
+```
