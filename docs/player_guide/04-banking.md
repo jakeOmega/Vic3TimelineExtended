@@ -35,8 +35,10 @@ the game, a notice tells you the cycle has begun. It starts at Stable with no mo
 and keeps running for the rest of the game, even if the city later shrinks. If
 a revolution succeeds, the new government
 carries on the cycle and the central bank where the old one left them (see
-[After a revolution](06-politics.md#after-a-revolution)), but policies you had
-switched on are lost and must be enabled again.
+[After a revolution](06-politics.md#after-a-revolution)), with the policies you
+had switched on, at no new cost. A Bank Holiday ends, and a tool the new
+government's economic system or money can't use is dropped. Any your budget no
+longer covers are lifted, as after a law change.
 
 The same panels appear as a Banking tab in the Budget panel, and a change made
 in one shows in the other. The tab ends with an Open Journal Entry button,
@@ -175,15 +177,35 @@ Banks; not the treaty article), a fiscal stimulus (Keynesian Economics) and
 emergency capital controls (Corporate Governance).
 
 Each response adds back 3 to 12 cycle value and up to 3 momentum, but never lifts
-either above where it stood before the crash. It costs a
-GDP-scaled treasury expense that fades over six months, holds 1 to 4
-intervention points for a year (see [the intervention
-budget](#the-intervention-budget)), and radicalizes some
-of the upper strata. If your intervention budget goes negative, for example
-after a law downgrade, the game switches off one crash response a month. Once
-those are gone, it lifts one of the five monetary interventions in External &
-Currency each month, and then your other tools, the cheapest first, until the
-budget balances. A notification names each tool as it goes. Lift a costlier
+either above where it stood before the crash.
+
+Five responses are dashboard tools, and choosing one switches that tool on:
+
+| Response | Tool it switches on |
+|---|---|
+| Activate the deposit guarantee scheme | Expand Deposit Guarantee |
+| Direct development banks to crisis lending | Directed Credit: Infrastructure |
+| Open the emergency discount window | Emergency Liquidity |
+| Open-market operations and discount window | Open-Market Operations, or Emergency Liquidity where Open-Market Operations is closed |
+| Impose emergency capital controls | Outflow Controls |
+
+The tool costs what its own button costs and holds its points of [the
+intervention budget](#the-intervention-budget) until you lift it, as if you had
+pressed it on the dashboard. If the tool is already running, the response costs
+nothing more. If the tool cannot be switched on, because you lack its technology,
+your law locks it or you are short of points, the response is a one-off instead.
+The central bank's own response includes the discount window, so under Central
+Bank Independence the Discount Window response is not offered.
+
+The other responses, and a tool response that falls back to a one-off, cost a
+GDP-scaled treasury expense that fades over six months, put a modifier on your
+country for a year, and radicalize some of the upper strata. They hold no
+intervention points.
+
+If your intervention budget goes negative, for example after a law downgrade,
+the game lifts one of the five monetary interventions in External & Currency
+each month, and then your other tools, the cheapest first, until the budget
+balances. A notification names each tool as it goes. Lift a costlier
 tool yourself if you would rather keep a cheap one. A Bank Holiday is left to
 run out. In a month when something else has already lifted a tool, such as a
 new banking law's cap on credit sectors or Emergency Liquidity winding down,
@@ -356,6 +378,25 @@ of them while momentum reads Surging or Overheating. It keeps the buffer, reserv
 and margin requirements until the cycle is back below Expansion and no longer
 climbing, and drops Moral Suasion more freely, since switching it costs nothing.
 
+#### The regulator
+
+The Regulator row at the top of Prudential Regulation hands the four leaning
+tools to a regulator, which switches them on and off for you by bubble pressure.
+**Lean Early** switches on once bubble pressure has stood at 25 or more for 2
+months, and lifts once it has stood under 10 for 3 months. **Crisis Only** waits
+for 50 and lifts under 25. It switches on Moral Suasion first, then reserve
+requirements, the buffer and margin requirements, one a month while the reading
+holds, passing over any you lack the points or technology for, and lifts them
+in the reverse order. It only lifts tools it switched on
+itself, so a tool you switch on stays yours.
+
+The regulator pays the same price you would: each switch-on but Moral Suasion
+radicalizes 0.5% of pops. The **Yearly Budget** (4 by default, 0 to 12) caps how
+many paid switch-ons it makes a year. Once the year's budget is spent, the row
+says so and how many months are left, and the regulator switches nothing more on
+until the year turns, though it still lifts tools. Switching the regulator off
+leaves its tools running as your own.
+
 ### Directing credit into growth
 
 Directed credit steers cheap loans to one sector. Each sector builds its
@@ -410,9 +451,8 @@ run Export Credit Facility from Stagnation down.
 
 Six tools help in a Downturn or Panic: the four in Crisis Response, Expand
 Deposit Guarantee from Prudential Regulation, and Open-Market Operations from
-Monetary Policy. They run alongside the crash event's responses (see
-[Responding to a banking crash](#responding-to-a-banking-crash)), which hold
-points of their own for a year. Emergency Liquidity needs Investment Banks,
+Monetary Policy. Some of the crash event's responses switch these tools on (see
+[Responding to a banking crash](#responding-to-a-banking-crash)). Emergency Liquidity needs Investment Banks,
 Asset Relief and Open-Market Operations Keynesian Economics, the bail-in
 Globalization and the deposit guarantee Consumer Credit.
 
@@ -671,6 +711,14 @@ Targeting to the Dual Mandate to Growth, expected inflation rises by half a
 point and the Looser Mandate modifier adds half a point of risk premium, fading
 over two years. A tighter rule earns nothing at once, and Inflation Targeting's
 extra credibility takes two years to build and is gone the month you leave it.
+
+Lenders also remember how your government has treated its bank. Where the bank
+sets its own rate, affirming its independence in the Central Bank Independence
+Debate builds credibility, which holds expected inflation nearer the target.
+Overriding the bank there, and each step of loosening the mandate, spends it.
+The record fades by half in about six years, and at its best or worst it is
+worth about a step of law: it adds up to 0.15 to the credibility your laws give,
+or takes up to 0.15 away.
 An AI bank moves to Growth at war or deep in debt and back to the Dual Mandate
 in peace, and waits out the same year between changes.
 
@@ -941,6 +989,15 @@ gives +1.25% export advantage and −1.25% import advantage, and above par the
 reverse. A weak currency adds risk premium, and a fall below its three-year
 average raises prices for a while.
 
+When other countries are in distress, a great power whose own money nobody is
+worried about becomes a safe haven: its risk premium is under 1%, it doesn't
+peg to another currency, and its banking cycle isn't in Downturn or Panic. The
+money fleeing the distressed countries lands on the havens in proportion to
+their GDP. It raises a floating haven's exchange-rate target by up to 10 points, and the
+Safe-Haven Inflow modifier on the Banking entry takes up to 1% off its risk
+premium and adds up to 0.5 bubble pressure a month. In a world-wide crisis, the
+havens' own boom is worth watching.
+
 Capital Controls, an External & Currency tool for 2 points, cut to a quarter
 how far the gap between your rate and the world's moves money across the
 border, in or out: the exchange rate on a floating currency, gold and Peg
@@ -958,7 +1015,7 @@ inherits](06-politics.md#who-inherits)) falls 5 when the crisis fires.
 | Option | Effect |
 |---|---|
 | Currency reform: "Call in every note. We begin again." | Inflation and expectations reset to 5%; printing stops; the investment pool is wiped out; Dynastic Wealth falls 5 more; middle and upper strata radicalize; Currency Reform adds 5 points of risk premium for ten years |
-| Dollarize: "Let them keep the foreign money. They already have." | A Dollarized Economy: inflation drops to the bank's target, but the dial and money printing are gone and minting falls 75%. Enacting any monetary law brings back your own currency, with inflation at 5% and ten years of Currency Reform; Command Economy ends it free |
+| Dollarize: "Let them keep the foreign money. They already have." | A Dollarized Economy: inflation drops to the bank's target, but the dial and money printing are gone and minting falls 75%. Enacting any monetary law brings back your own currency, with inflation at 5% and ten years of Currency Reform; Command Economy ends it free. An AI country does the same by itself after ten years with no war and no default |
 | Wait: "It will pass. Everything passes." | Nothing; if inflation is still 50% or more in two years, the crisis fires again and takes another 5 |
 
 ### Monetary treaty articles

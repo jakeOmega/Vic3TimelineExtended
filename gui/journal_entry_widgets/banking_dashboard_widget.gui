@@ -4410,6 +4410,111 @@ types banking_dashboard_widget_types
 				}
 			}
 
+			### The delegated regulator (banking_regulator_effects.txt): a posture that
+			### runs the four leaning tools below, and its yearly budget of paid
+			### switch-ons. Ops of banking_reg_sgui: 0 Off, 1 Crisis Only, 2 Lean
+			### Early, 3 / 4 the budget's stepper. The chosen posture is drawn pressed.
+			### The player's own country only; 460 wide, as the rows below. Beside the rows'
+			### container, not in it: that one holds rows alone (test_banking_layout's FlowedSlotTest).
+			flowcontainer = {
+				direction = vertical
+				ignoreinvisible = yes
+				visible = "[Not(GetVariableSystem.Exists('banking_dash_prudential_closed'))]"
+
+				flowcontainer = {
+					direction = vertical
+					ignoreinvisible = yes
+					spacing = 2
+					parentanchor = hcenter
+					using = te_own_country_only
+					datacontext = "[GetScriptedGui('banking_reg_sgui')]"
+
+					### Posture: 176 + 4 + 60 + 104 + 104 + 2 x 4 = 456
+					flowcontainer = {
+						direction = horizontal
+						ignoreinvisible = yes
+						spacing = 4
+						tooltip = "banking_reg_posture_tt"
+
+						banking_dash_mon_label = {
+							blockoverride "mon_label_text" {
+								text = "banking_reg_posture_label"
+							}
+						}
+						banking_dash_mon_button = {
+							size = { 60 26 }
+							down = "[GetScriptedGui('banking_reg_is_off').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)0' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)0' ) ).End )]"
+							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)0' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)0' ) ).End ) ) )]"
+							text = "banking_reg_btn_off"
+						}
+						banking_dash_mon_button = {
+							size = { 104 26 }
+							down = "[GetScriptedGui('banking_reg_is_crisis').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
+							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End ) ) )]"
+							text = "banking_reg_btn_crisis"
+						}
+						banking_dash_mon_button = {
+							size = { 104 26 }
+							down = "[GetScriptedGui('banking_reg_is_lean').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).End )]"
+							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).End ) ) )]"
+							text = "banking_reg_btn_lean"
+						}
+					}
+
+					### Yearly budget: 176 + 4 + 136 + 4 + 30 + 4 + 30 = 384
+					flowcontainer = {
+						direction = horizontal
+						ignoreinvisible = yes
+						spacing = 4
+						tooltip = "banking_reg_budget_tt"
+
+						banking_dash_mon_label = {
+							blockoverride "mon_label_text" {
+								text = "banking_reg_budget_label"
+							}
+						}
+
+						banking_dash_mon_value = {
+							blockoverride "mon_value_text" {
+								text = "banking_reg_budget_value_text"
+							}
+						}
+						banking_dash_mon_button = {
+							size = { 30 26 }
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).End )]"
+							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).End ) ) )]"
+							text = "banking_reg_btn_minus"
+						}
+						banking_dash_mon_button = {
+							size = { 30 26 }
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
+							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)4' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)4' ) ).End ) ) )]"
+							text = "banking_reg_btn_plus"
+						}
+					}
+
+					### This year's switch-ons, or the budget's stop: while a posture runs.
+					textbox = {
+						visible = "[Not( GetScriptedGui('banking_reg_is_off').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ) )]"
+						autoresize = yes
+						multiline = yes
+						max_width = 460
+						min_width = 460
+						align = left|nobaseline
+						using = banking_dash_fontsize_row
+						text = "[SelectLocalization( GetScriptedGui('banking_reg_is_blocked').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), 'banking_reg_status_blocked', 'banking_reg_status' )]"
+					}
+				}
+			}
+
 			flowcontainer = {
 				direction = vertical
 				ignoreinvisible = yes

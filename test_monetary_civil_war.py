@@ -61,6 +61,7 @@ MONETARY_FILES = [
     ("common", "scripted_effects", "te_monetary_fx_effects.txt"),
     ("common", "scripted_effects", "te_monetary_arrangement_effects.txt"),
     ("common", "scripted_effects", "te_monetary_union_effects.txt"),
+    ("common", "scripted_effects", "te_monetary_credibility_effects.txt"),
     ("common", "scripted_guis", "te_monetary_sguis.txt"),
     ("common", "on_actions", "te_monetary_on_actions.txt"),
     ("events", "te_peg_events.txt"),
@@ -115,6 +116,8 @@ NOT_COPIED = {
     "te_mon_world_inflation_now", "te_mon_world_own_num",
     "te_mon_world_own_den", "te_mon_world_infl_own_num",
     "te_mon_world_infl_own_den", "te_mon_anchored_gdp_m",
+    # The safe-haven pass's share (Banking proposal item 4), rewritten every month.
+    "te_mon_haven_inflow",
     # Scratch.
     "te_mon_work", "te_mon_work2", "te_mon_work_gdp", "te_mon_work_gdp_m",
     "te_mon_recap_work",

@@ -921,3 +921,21 @@ te_mon_fx_is_overvalued = {
 	te_mon_fx_overvaluation_for_peg > te_mon_fx_overvaluation_tolerance
 }
 
+
+# A safe haven (Banking proposal item 4): a great power issuing its own currency,
+# undistressed, its banking cycle out of a slump. Money fleeing the distressed
+# sovereigns lands on these (te_monetary_refresh_safe_haven).
+te_mon_is_safe_haven = {
+	country_rank >= rank_value:great_power
+	te_mon_is_command = no
+	te_mon_is_anchored = no
+	te_mon_is_dollarised = no
+	has_variable = te_premium_cyclical
+	var:te_premium_cyclical < te_mon_haven_premium_max
+	NOT = {
+		AND = {
+			te_banking_cycle_running = yes
+			banking_cycle_is_recession = yes
+		}
+	}
+}

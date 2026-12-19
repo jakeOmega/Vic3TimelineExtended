@@ -1429,21 +1429,21 @@ apply_banking_crash_origin_effects = {
 	custom_tooltip = { text = CRASH_NO_RAISE_DESC }
 }
 
-# Composite helper for the conforming softening options of
-# minor_events_timelineextended.6 (event 6). Posts the origin tier first to set
-# baseline cycle/momentum/bubble (must run before per-option additions because
-# origin uses set_variable, then per-option change_variable adds on top), then
-# applies the per-option softening tooltip, GDP-scaled treasury cost (6 months,
-# decaying), year-long intervention modifier, and upper-strata radicals.
+# Composite helper for the one-off responses of minor_events_timelineextended.6
+# (event 6): those with no dashboard tool behind them (Suspend Convertibility, the
+# Mutual Clearing-House, Correspondent Liquidity, Nationalize, Swap Lines, the
+# Keynesian Stimulus). Posts the origin tier first to set baseline
+# cycle/momentum/bubble (must run before per-option additions because origin
+# uses set_variable, then per-option change_variable adds on top), then the
+# one-off response (banking_crash_one_off_response): the softening tooltip,
+# GDP-scaled treasury cost (6 months, decaying), the year-long intervention
+# modifier, which holds no points since 2026-12-18, and upper-strata radicals.
+# The four responses that are a dashboard tool call
+# apply_banking_crash_tool_response_effect instead, and the central bank's
+# Open-Market Operations, which tries two tools, is written out in its option.
 #
 # Country scope. Trigger and ai_chance stay in each option block — they vary
 # unrelatedly per option (law/tech gating + AI weighting heuristics).
-#
-# 10 of 12 options of event 6 use this helper. Two outliers stay inline:
-#   - Option A (.6.a "weather the storm"): no softening, no intervention modifier,
-#     different radicals shape (medium upper + small middle).
-#   - Option .6.capital_controls: no momentum softening (only finance_cycle_value
-#     changes), so a $MOMENTUM_ADD$=0 call would emit an ugly "+0" tooltip line.
 #
 # Parameters:
 #   $TT_KEY$       — custom_tooltip text loc key (CRASH_SOFTEN_<X>_DESC)
@@ -1458,12 +1458,88 @@ apply_banking_crash_softening_option_effect = {
 	# stood before it, so the bracket holds both figures at that level.
 	banking_crash_note_prior_state = yes
 	apply_banking_crash_origin_effects = yes
+	banking_crash_one_off_response = {
+		TT_KEY       = $TT_KEY$
+		CYCLE_ADD    = $CYCLE_ADD$
+		MOMENTUM_ADD = $MOMENTUM_ADD$
+		COST_SCALE   = $COST_SCALE$
+		INTERVENTION = $INTERVENTION$
+		RADICALS     = $RADICALS$
+	}
+	banking_crash_hold_to_prior_state = yes
+}
+
+# The crash event's responses that are a dashboard tool (owner, 2026-12-18: one response
+# system, after the Bank Holiday's #428). Five of the ten: Activate the Deposit Guarantee
+# (Expanded Deposit Guarantee), Development-Bank Lending (Directed Credit: Infrastructure),
+# the Discount Window (Emergency Liquidity), Capital Controls (Outflow Controls), and the
+# central bank's Open-Market Operations (OMO where its gate holds, else Emergency
+# Liquidity; written out in the option, minor_events.txt). The response switches the tool on
+# through its own banking_effect_cb_*, with the tool's own price, and the tool then runs
+# like one pressed on the dashboard: it holds its points until it is lifted, and the AI
+# lifts it by its hold gates. The softening is the response's own and lands with it.
+#
+# Three branches, as banking_cycle_events.31 does for the holiday:
+#   - the tool can be switched on (banking_crash_tool_ready_<TOOL>, asked after the
+#     crash's tier lands, with a phase line that gives the same answer before it does):
+#     the tool, and the softening. The tool carries its own cost, so the response's
+#     treasury hit and radicals are not charged as well.
+#   - the tool is already on: the softening and the response's radicals; the standing
+#     tool is the response, already paid for.
+#   - neither (no technology, law lock, short of points, the week's mark): the one-off
+#     response of before, its year-long modifier holding no points since 2026-12-18.
+#
+# Parameters, as apply_banking_crash_softening_option_effect's, plus:
+#   $TOOL$   — the dashboard tool, cb_<name>: its banking_effect_ and readiness trigger
+#   $ACTIVE$ — the tool's banking_tool_*_active trigger
+apply_banking_crash_tool_response_effect = {
+	banking_crash_note_prior_state = yes
+	apply_banking_crash_origin_effects = yes
+	if = {
+		limit = { banking_crash_tool_ready_$TOOL$ = yes }
+		custom_tooltip = banking_crash_response_enacts_tool_tt
+		banking_effect_$TOOL$ = yes
+		custom_tooltip = {
+			text = $TT_KEY$
+			change_variable = { name = finance_cycle_value    add = $CYCLE_ADD$    }
+			change_variable = { name = finance_cycle_momentum add = $MOMENTUM_ADD$ }
+		}
+	}
+	else_if = {
+		limit = { $ACTIVE$ = yes }
+		custom_tooltip = banking_crash_response_tool_in_force_tt
+		custom_tooltip = {
+			text = $TT_KEY$
+			change_variable = { name = finance_cycle_value    add = $CYCLE_ADD$    }
+			change_variable = { name = finance_cycle_momentum add = $MOMENTUM_ADD$ }
+		}
+		add_radicals = {
+			value = $RADICALS$_radicals
+			strata = upper
+		}
+	}
+	else = {
+		banking_crash_one_off_response = {
+			TT_KEY       = $TT_KEY$
+			CYCLE_ADD    = $CYCLE_ADD$
+			MOMENTUM_ADD = $MOMENTUM_ADD$
+			COST_SCALE   = $COST_SCALE$
+			INTERVENTION = $INTERVENTION$
+			RADICALS     = $RADICALS$
+		}
+	}
+	banking_crash_hold_to_prior_state = yes
+}
+
+# The one-off response: the softening, a six-month treasury hit, the year-long
+# intervention modifier (no points since 2026-12-18) and upper-strata radicals.
+# Inside the caller's note/hold bracket.
+banking_crash_one_off_response = {
 	custom_tooltip = {
 		text = $TT_KEY$
 		change_variable = { name = finance_cycle_value    add = $CYCLE_ADD$    }
 		change_variable = { name = finance_cycle_momentum add = $MOMENTUM_ADD$ }
 	}
-	banking_crash_hold_to_prior_state = yes
 	add_modifier = {
 		name = banking_crash_response_cost
 		multiplier = $COST_SCALE$
@@ -1472,8 +1548,7 @@ apply_banking_crash_softening_option_effect = {
 	}
 	# One copy: a same-name add_modifier stacks, and a second crash inside the year, or two
 	# crash events open at once, can be answered the same way. The response starts its year
-	# again instead. Two copies would hold twice the points, and a player's count
-	# (banking_points_held) sees one.
+	# again instead.
 	hidden_effect = {
 		remove_modifier_if_exists_effect = { MODIFIER = $INTERVENTION$ }
 	}
@@ -1487,29 +1562,22 @@ apply_banking_crash_softening_option_effect = {
 	}
 }
 
-# Auto-disable crash interventions when total intervention points have gone negative
-# (e.g. because the player stacked emergency response modifiers from a crash event on top
-# of ongoing JE intervention buttons, or because their financial-regulation law was downgraded).
-#
-# Removes ONE crash-tagged modifier per monthly pulse, walking a fixed priority cascade:
-# tech-family interventions first (these are layered on top of the per-law base, so removing
-# them preserves the player's "core" emergency response), then per-law base options from
-# cheapest IP cost to most expensive (so the strongest emergency tool is shed last).
+# Lift a tool when the intervention budget has gone negative (a financial-regulation law
+# downgraded, a common currency's grant gone), one a month until it balances, cheapest
+# first, so the crisis programs are the last to go: the External & Currency tools, the
+# market tools, then the planning tools, then the council tools (a country runs one family
+# at a time). A player who would rather keep a cheap tool lifts a dearer one first.
 #
 # Only one removal per pulse: the engine doesn't refresh modifier:X reads inside the same
 # effect block (CLAUDE.md "modifier-after-effect read ordering"), so a tight loop would
 # fire on stale data. Spacing removals by month also gives the player visible feedback.
 #
-# THE STANDING TOOLS FOLLOW (2026-11-14), after everything above and in the same chain, so
-# the cases above shed exactly as they did. Until then the chain ended at the five External
-# & Currency tools, and a budget cut left every other tool running on points the country no
-# longer had: enact Prudential Banking, switch on a guarantee and the leaning tools, go back
-# to Unregulated Banking and keep them all. The points a common currency gives its issuer
-# (te_mon_union_issuer_bank) come and go with the bloc's tier, its leadership and its
-# adopters, so they would have run through the same hole. Now an overdrawn budget lifts one
-# tool a month until it balances, cheapest first, so the crisis programs are the last to
-# go: the market tools, then the planning tools, then the council tools (a country runs one
-# family at a time). A player who would rather keep a cheap tool lifts a dearer one first.
+# Until 2026-12-18 the chain opened with the crash event's eleven year-long responses,
+# which held 1 to 4 points each beside the tools. They hold none now (owner's ruling): a
+# response with a dashboard tool switches the tool on (apply_banking_crash_tool_response_effect),
+# and the rest are one-off acts. Until 2026-11-14 the chain ended at the five External &
+# Currency tools, and a budget cut left every other tool running on points the country no
+# longer had.
 #
 # Each is lifted as a law lifts it (banking_strip_tool, extra_effects.txt): the history
 # marker, and none of the manual Disable's radicals or loyalists. Emergency Liquidity goes
@@ -1568,64 +1636,9 @@ banking_crash_check_overdrawn_interventions = {
 	# overdraft already paid off.
 	else_if = {
 		limit = { banking_points_free < 0 }
-		# --- Family interventions (shed first) ---
+		# The crash event's responses hold no points since 2026-12-18 (owner's ruling): the five
+		# with a dashboard tool switch that tool on, and the tool is shed below like any other.
 		if = {
-			limit = { has_modifier = banking_crash_intervention_capital_controls }
-			remove_modifier = banking_crash_intervention_capital_controls
-			banking_overdraft_told = { TOOL = banking_crash_intervention_capital_controls }
-		}
-		else_if = {
-			limit = { has_modifier = banking_crash_intervention_swap_lines }
-			remove_modifier = banking_crash_intervention_swap_lines
-			banking_overdraft_told = { TOOL = banking_crash_intervention_swap_lines }
-		}
-		else_if = {
-			limit = { has_modifier = banking_crash_intervention_discount_window }
-			remove_modifier = banking_crash_intervention_discount_window
-			banking_overdraft_told = { TOOL = banking_crash_intervention_discount_window }
-		}
-		else_if = {
-			limit = { has_modifier = banking_crash_intervention_keynesian_stimulus }
-			remove_modifier = banking_crash_intervention_keynesian_stimulus
-			banking_overdraft_told = { TOOL = banking_crash_intervention_keynesian_stimulus }
-		}
-		# --- Per-law base options (one of these may be active; cheapest IP cost first) ---
-		else_if = {
-			limit = { has_modifier = banking_crash_intervention_suspend_convertibility }
-			remove_modifier = banking_crash_intervention_suspend_convertibility
-			banking_overdraft_told = { TOOL = banking_crash_intervention_suspend_convertibility }
-		}
-		else_if = {
-			limit = { has_modifier = banking_crash_intervention_mutual_clearing }
-			remove_modifier = banking_crash_intervention_mutual_clearing
-			banking_overdraft_told = { TOOL = banking_crash_intervention_mutual_clearing }
-		}
-		else_if = {
-			limit = { has_modifier = banking_crash_intervention_correspondent_liquidity }
-			remove_modifier = banking_crash_intervention_correspondent_liquidity
-			banking_overdraft_told = { TOOL = banking_crash_intervention_correspondent_liquidity }
-		}
-		else_if = {
-			limit = { has_modifier = banking_crash_intervention_dev_bank_lending }
-			remove_modifier = banking_crash_intervention_dev_bank_lending
-			banking_overdraft_told = { TOOL = banking_crash_intervention_dev_bank_lending }
-		}
-		else_if = {
-			limit = { has_modifier = banking_crash_intervention_open_market }
-			remove_modifier = banking_crash_intervention_open_market
-			banking_overdraft_told = { TOOL = banking_crash_intervention_open_market }
-		}
-		else_if = {
-			limit = { has_modifier = banking_crash_intervention_deposit_guarantee }
-			remove_modifier = banking_crash_intervention_deposit_guarantee
-			banking_overdraft_told = { TOOL = banking_crash_intervention_deposit_guarantee }
-		}
-		else_if = {
-			limit = { has_modifier = banking_crash_intervention_nationalize }
-			remove_modifier = banking_crash_intervention_nationalize
-			banking_overdraft_told = { TOOL = banking_crash_intervention_nationalize }
-		}
-		else_if = {
 			limit = { banking_tool_emergency_import_financing_active = yes }
 			banking_effect_cb_disable_emergency_import_financing = yes
 			banking_overdraft_told = { TOOL = banking_emergency_import_financing }

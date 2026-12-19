@@ -35,7 +35,11 @@ PRIOR_VARS = ("banking_crash_prior_value", "banking_crash_prior_momentum")
 EPS = 1e-9
 
 # Engine effects that never touch a variable, so an option may use them freely.
-INERT_EFFECTS = {"add_radicals", "add_modifier", "remove_modifier", "add_treasury"}
+INERT_EFFECTS = {"add_radicals", "add_modifier", "remove_modifier", "add_treasury",
+                 # what a dashboard tool's switch-on does besides the cycle (the crash responses
+                 # that switch one on, 2026-12-18): its modifier on the entry, loyalists, infamy,
+                 # the great powers' relations
+                 "je:je_banking_cycle", "add_loyalists", "change_infamy", "every_country"}
 # Keys of an option block that are not effects.
 OPTION_META = {"name", "default_option", "trigger", "ai_chance"}
 
@@ -78,7 +82,9 @@ def field(body, name):
 def substitute(node, params):
     """A copy of ``node`` with every ``$NAME$`` replaced, as the engine does for a call."""
     if isinstance(node, list):
-        return [(k, op, substitute(v, params)) for k, op, v in node]
+        return [(substitute(k, params), op, substitute(v, params)) for k, op, v in node]
+    if node is None:
+        return node
     for name, value in params.items():
         node = node.replace(f"${name}$", str(value))
     return node
@@ -123,6 +129,16 @@ class Registry:
         return False
 
 
+# The crash responses that switch a dashboard tool on (2026-12-18) ask whether it can be
+# (banking_crash_tool_ready_*) and whether it is on (banking_tool_*_active). Each option runs
+# with the tool ready, already on, and neither, so all three branches meet the grid.
+TOOL_STATE_TRIGGERS = ("banking_crash_tool_ready_", "banking_tool_")
+TOOL_STATES = (
+    {"banking_crash_tool_ready_": True, "banking_tool_": False},
+    {"banking_crash_tool_ready_": False, "banking_tool_": True},
+    {"banking_crash_tool_ready_": False, "banking_tool_": False},
+)
+
 REGISTRY = Registry()
 EFFECTS = definitions("common/scripted_effects/banking_cycle_effects.txt")
 MINOR_EVENTS = definitions("events/minor_events.txt")
@@ -131,7 +147,8 @@ TRIGGERS = definitions("common/scripted_triggers/banking_policy_triggers.txt")
 
 class Interp:
     def __init__(self, variables, laws=(), scopes=(), global_vars=(), overrides=None, values=None,
-                 global_values=None, picks=None, others=None, trigger_values=None, stateless=False):
+                 global_values=None, picks=None, others=None, trigger_values=None, stateless=False,
+                 tool_state=None):
         self.vars = dict(variables)
         # A country that has lost its last state: is_country_alive = no, and no market or
         # capital (#1871). Every other country of these runs holds land.
@@ -159,6 +176,7 @@ class Interp:
         self.others = dict(others or {})
         # Scripted triggers from outside banking_policy_triggers.txt that a test pins, name -> bool.
         self.trigger_values = dict(trigger_values or {})
+        self.tool_state = dict(tool_state or TOOL_STATES[0])
 
     def num(self, token):
         if isinstance(token, list):  # an inline script value: value, then arithmetic in order
@@ -197,6 +215,11 @@ class Interp:
                 answer = Interp(self.others.get(key.removeprefix("scope:"), {})).check(val)
             elif key in self.trigger_values:
                 answer = self.trigger_values[key] == (val == "yes")
+            elif key.startswith(TOOL_STATE_TRIGGERS):
+                # Whether a crash response's dashboard tool can be switched on, or is on: the
+                # state each run names (TOOL_STATES), so every branch runs over the grid.
+                prefix = next(p for p in TOOL_STATE_TRIGGERS if key.startswith(p))
+                answer = self.tool_state[prefix] == (val == "yes")
             elif key in TRIGGERS and val == "yes":
                 answer = self.check(TRIGGERS[key])
             elif key.startswith("var:"):
@@ -289,8 +312,8 @@ def option_bodies(event_id):
     return options
 
 
-def run_option(body, variables, laws=(), scopes=()):
-    it = Interp(variables, laws, scopes)
+def run_option(body, variables, laws=(), scopes=(), tool_state=None):
+    it = Interp(variables, laws, scopes, tool_state=tool_state)
     it.execute(copy.deepcopy(body))
     return it
 
@@ -305,10 +328,12 @@ def raises(body, **extra):
     for value, momentum in itertools.product(VALUES, MOMENTA):
         start = {"finance_cycle_value": value, "finance_cycle_momentum": momentum,
                  "bubble_pressure": 30, **extra}
-        end = run_option(body, start).vars
-        if (end["finance_cycle_value"] > value + EPS
-                or end["finance_cycle_momentum"] > momentum + EPS):
-            bad.append((value, momentum, end["finance_cycle_value"], end["finance_cycle_momentum"]))
+        for tool_state in TOOL_STATES:
+            end = run_option(body, start, tool_state=tool_state).vars
+            if (end["finance_cycle_value"] > value + EPS
+                    or end["finance_cycle_momentum"] > momentum + EPS):
+                bad.append((value, momentum, end["finance_cycle_value"], end["finance_cycle_momentum"],
+                            tool_state))
     return bad
 
 

@@ -711,6 +711,26 @@
 		}
 	}
 
+	# Safe-haven inflow (Banking proposal item 4): while the distressed
+	# sovereigns' money lands here, lenders ask a little less and some of it
+	# feeds the bubble. One unit per index point of inflow, which
+	# te_monetary_refresh_safe_haven writes (te_monetary_fx_effects.txt) and the
+	# exchange-rate target also reads (te_mon_fx_term_haven).
+	scaling_modifiers_while_active = {
+		modifier = banking_safe_haven_inflow
+		value = {
+			value = 0
+			if = {
+				limit = {
+					te_mon_full_system = yes
+					has_variable = te_mon_haven_inflow
+					has_variable = finance_cycle_value
+				}
+				add = var:te_mon_haven_inflow
+			}
+		}
+	}
+
 	# `immediate` runs on the entry's first activation and again on every copy
 	# of it that a revolution's winner inherits. That second run comes after the
 	# loser's variables have been merged into the winner, and the inherited copy
@@ -757,6 +777,13 @@
 			limit = { has_variable = banking_contagion_pending }
 			remove_variable = banking_contagion_pending # REVIEWED 2026-10-17: cleared on purpose; the contagion event this mark stands for did not survive the revolution, so the winner may be reached again
 		}
+
+		# The tools: an inherited copy has none of the loser's modifiers. Mark
+		# the pulse to add back the ones the loser held (banking_kept_*, which
+		# the merge does carry), item 3 of the banking proposals. On a first
+		# activation there are no records and the mark restores nothing
+		# (banking_revolution_effects.txt).
+		set_variable = banking_tools_restore_pending
 
 		# The four bars, drawn from the variables above by the monthly pulse's
 		# own effect (its momentum clamp, and its has_variable test on the
@@ -812,6 +839,9 @@
 				}
 			}
 			else = {
+				# A revolution's winner adds back the loser's tools; otherwise this
+				# records the month's (banking_revolution_effects.txt).
+				banking_tools_revolution_monthly = yes
 				banking_cycle_bank_holiday_reopen = yes
 				banking_cycle_advance_variables = yes
 				banking_cycle_check_and_execute_crash = yes
@@ -829,6 +859,9 @@
 				banking_cycle_cleanup_capital_controls = yes
 				banking_directed_credit_enforce_cap = yes
 				banking_cycle_update_ce_pool_balance = yes
+				# The delegated regulator, if the player set a posture (banking_regulator_effects.txt).
+				# Before the chain: a lift here marks the pulse, as the steps above do.
+				banking_regulator_monthly = yes
 				banking_crash_check_overdrawn_interventions = yes
 			}
 		}

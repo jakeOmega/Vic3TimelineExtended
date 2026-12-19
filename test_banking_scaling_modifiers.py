@@ -41,7 +41,8 @@ STANCE = tuple(f"banking_stance_band_{n}" for n in range(1, 6))
 POOL = "planning_treasury_pool_balance"
 CHARGES = {"banking_external_sterilization_charge": "sterilize_inflows",
            "banking_external_import_charge": "emergency_import_financing"}
-ROSTER = (FISCAL,) + INERTIA + PHASE_KEYS + STANCE + (POOL,) + tuple(CHARGES)
+HAVEN = "banking_safe_haven_inflow"     # Banking proposal item 4: one unit per index point of inflow
+ROSTER = (FISCAL,) + INERTIA + PHASE_KEYS + STANCE + (POOL,) + tuple(CHARGES) + (HAVEN,)
 
 # Gone with the refresh (design § 4.0 rule 5): the effects that removed and re-added the keys, and the stance
 # band's tracker and its one-time heal.
