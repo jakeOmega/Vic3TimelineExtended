@@ -531,7 +531,8 @@ CELLS = {
     "colony stage and location heading (te_sr_subheader)": (
         ("te_sr_subheader", 'block "subheader_text"'),
         r"je_space_race_widget_(ss_loc_\w+|powers_others|mq_header|free_header|sc_build_header|howc_sub_\w+"
-        r"|windows_header|eb_totals_header|effects_header)"),
+        # cf_costs_header: Founding a Colony's heading, under Full (the owner, 2026-12-05)
+        r"|windows_header|eb_totals_header|effects_header|cf_costs_header)"),
     "Program Effects' group captions (te_sr_program_effects)": (
         ("te_sr_program_effects", 'text = "je_space_race_widget_effects_ongoing"'),
         r"je_space_race_widget_effects_(ongoing|timed)"),
@@ -578,10 +579,6 @@ CELLS = {
     "colony fleets launched before colony ships (te_sr_sec_colony_fleets)": (
         ("te_sr_sec_colony_fleets", 'text = "je_space_race_widget_cf_legacy_label"'),
         r"je_space_race_widget_cf_legacy_label"),
-    # Founding a Colony's heading, under Full (the owner, 2026-12-05)
-    "what founding a colony takes (te_sr_sec_colony_fleets)": (
-        ("te_sr_sec_colony_fleets", 'text = "je_space_race_widget_cf_costs_header"'),
-        r"je_space_race_widget_cf_costs_header"),
     "a colony's priority (te_sr_colony_row)": (
         ("te_sr_colony_row", 'text = "je_space_race_widget_emig_prio_0"'),
         r"je_space_race_widget_emig_prio_\d"),
@@ -877,7 +874,7 @@ CELLS = {
         r"je_space_race_widget_win_wait_\w+"),
     "a destination's window with depots (te_sr_window_row)": (
         ("te_sr_window_row", 'block "win_paid"'),
-        r"je_space_race_widget_win_paid_\w+"),
+        r"je_space_race_widget_win_paid_(?!tt_)\w+"),
     # The colony target popup's window column (UI pass design § 5): Next
     # Windows' keys, in a narrower cell.
     "a site's window, any month (te_sr_site_window_cell)": (
@@ -891,7 +888,8 @@ CELLS = {
         r"je_space_race_widget_win_wait_\w+"),
     "a site's window with depots (te_sr_site_window_cell)": (
         ("te_sr_site_window_cell", 'block "win_paid"'),
-        r"je_space_race_widget_win_paid_\w+"),
+        # at the cap this narrower cell reads win_site_over, Next Windows' row win_paid_over
+        r"je_space_race_widget_win_(paid_(?!over_)\w+|site_over_\w+)"),
     "a destination's transit and its head (te_sr_window_row)": (
         ("te_sr_window_row", 'block "win_transit"'),
         r"je_space_race_widget_win_(col_transit|transit_\w+)"),
@@ -979,6 +977,8 @@ def _shown_keys(gui):
     keys |= set(re.findall(r"'(je_space_race_widget_funding_\w+)'", gui))
     # and the queue's next-module figure, which one picks among four
     keys |= set(re.findall(r"'(je_space_race_widget_mq_next_\w+)'", gui))
+    # and a window's premium cell, which one picks under and at the +999% cap
+    keys |= set(re.findall(r"'(je_space_race_widget_win_(?:paid|site_over)_\w+)'", gui))
     # and a shared world's people on a colony's page, which one picks under and at 1,000
     keys |= set(re.findall(r"'(je_space_race_widget_world_people_[nk]_\w+)'", gui))
     return sorted(keys)

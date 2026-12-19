@@ -1,5 +1,6 @@
-"""Regression coverage for issue #521's silent treaty proposal failures, and
-for #1026's party scopes read in a block that does not bind them."""
+"""Regression coverage for issue #521's silent treaty proposal failures, for
+#1026's party scopes read in a block that does not bind them, and for #2359's
+in the AI's accept scores."""
 import contextlib
 import io
 import json
@@ -10,7 +11,7 @@ from pathlib import Path
 from unittest import mock
 
 from paradox_file_parser import ParadoxFileParser
-from treaty_evaluation_scope_audit import UNBOUND, audit, main, scan_text, unreviewed
+from treaty_evaluation_scope_audit import ACCEPT_UNBOUND, UNBOUND, audit, main, scan_text, unreviewed
 
 
 class ScanTests(unittest.TestCase):
@@ -185,7 +186,7 @@ class BlockScopeTests(unittest.TestCase):
  state_valid_trigger = { scope:source_country = { is_ai = yes } }
  on_entry_into_force = { scope:other_country = { add_treasury = 1 } }
  wargoal = { possible = { scope:source_country = { is_ai = yes } } }
- ai = { inherent_accept_score = { value = scope:other_country.gdp }
+ ai = { proposal_weight = { value = scope:other_country.gdp }
   can_ratify = { scope:other_country = { is_ai = yes } } }
 }
 possible = { kind = directed scripted = { scope:source_country = { is_ai = yes } } }'''
@@ -228,7 +229,7 @@ class TreatyScopeTests(unittest.TestCase):
                 ' value = scope:treaty.binding_period # REVIEWED 2026-12-04 (treaty_scope): no\n} } }')
         self.assertEqual(len(found(text)), 1)
 
-    def test_contextual_accept_score_reads_are_left_alone(self):
+    def test_contextual_accept_score_may_read_the_treaty(self):
         # The length term's reads, as vanilla's guarantee and money transfer make them.
         text = '''a = {
  kind = directed
@@ -238,7 +239,7 @@ class TreatyScopeTests(unittest.TestCase):
    if = {
     limit = { NOT = { exists = scope:is_treaty_active } scope:treaty.binding_period > 1825 exists = scope:article.input_quantity }
     if = { limit = { scope:source_country ?= this } subtract = 1 }
-    else = { add = { value = scope:other_country.gdp } }
+    else = { add = { value = scope:source_country.gdp } }
    }
   }
  }
@@ -249,6 +250,69 @@ class TreatyScopeTests(unittest.TestCase):
         text = ('a = { ai = { inherent_accept_score = {\n any_scope_treaty = { save_temporary_scope_as = treaty }\n'
                 ' value = scope:treaty.binding_period\n} } }')
         self.assertEqual(found(text), [])
+
+
+class AcceptScoreTests(unittest.TestCase):
+    """Check 4: the accept scores bind source / target on a directed article
+    and first / second on a mutual one (vanilla's treaty_articles.md; #2359)."""
+
+    TEXT = ('a = {{\n kind = {kind}\n ai = {{\n  {field} = {{\n'
+            '   if = {{ limit = {{ has_attitude = {{ who = scope:{scope} attitude = genial }} }} add = 1 }}\n'
+            '  }}\n }}\n}}')
+
+    def test_each_kind_flags_the_scopes_it_does_not_bind(self):
+        for field in ('inherent_accept_score', 'contextual_accept_score'):
+            for kind, scope, flagged in (
+                    ('directed', 'other_country', True), ('directed', 'first_country', True),
+                    ('directed', 'second_country', True), ('directed', 'source_country', False),
+                    ('directed', 'target_country', False),
+                    ('mutual', 'source_country', True), ('mutual', 'target_country', True),
+                    ('mutual', 'first_country', False), ('mutual', 'second_country', False),
+                    # Undocumented, but vanilla's alliance and defensive pact read it.
+                    ('mutual', 'other_country', False)):
+                with self.subTest(field=field, kind=kind, scope=scope):
+                    text = self.TEXT.format(kind=kind, field=field, scope=scope)
+                    expected = [('a', f'ai.{field}', 5, f'scope:{scope}')] if flagged else []
+                    self.assertEqual(found(text), expected)
+
+    def test_the_message_names_what_the_kind_binds(self):
+        flag, = scan_text(self.TEXT.format(kind='directed', field='inherent_accept_score',
+                                           scope='other_country'), 't')
+        self.assertEqual(flag.message, 'scope:other_country in inherent_accept_score of a directed article, '
+                                       'which binds scope:source_country and scope:target_country')
+
+    def test_the_kind_may_follow_the_ai_block(self):
+        text = ('a = {\n ai = { inherent_accept_score = { value = scope:other_country.gdp } }\n'
+                ' kind = directed\n}')
+        self.assertEqual(found(text), [('a', 'ai.inherent_accept_score', 2, 'scope:other_country')])
+
+    def test_an_article_with_no_kind_is_left_alone(self):
+        text = 'INJECT:alliance = { ai = { inherent_accept_score = { value = scope:other_country.gdp } } }'
+        self.assertEqual(found(text), [])
+
+    def test_a_saved_partner_is_bound(self):
+        # The fix's form: root is either party, so the block saves the other one.
+        text = '''a = {
+ kind = directed
+ ai = {
+  inherent_accept_score = {
+   value = 0
+   if = {
+    limit = { scope:source_country ?= this }
+    scope:target_country = { save_temporary_scope_as = te_treaty_partner }
+   }
+   else = { scope:source_country = { save_temporary_scope_as = te_treaty_partner } }
+   if = { limit = { is_in_same_power_bloc = scope:te_treaty_partner } add = 10 }
+  }
+ }
+}'''
+        self.assertEqual(found(text), [])
+
+    def test_a_tagged_comment_suppresses_a_party_read(self):
+        text = ('a = {\n kind = directed\n ai = { inherent_accept_score = {\n'
+                '  value = scope:other_country.gdp # REVIEWED 2026-12-18 (treaty_scope): test\n} }\n}')
+        flag, = scan_text(text, 't')
+        self.assertTrue(flag.reviewed)
 
 
 class ReviewedTests(unittest.TestCase):
@@ -344,6 +408,28 @@ class VanillaEvidenceTests(unittest.TestCase):
                 self.assertEqual((reads - saved) & by_kind[kind], set(), f'{name}.{block} ({kind})')
         self.assertGreater(blocks, 60)
 
+    def test_vanilla_reads_no_party_scope_the_accept_table_calls_unbound(self):
+        """Check 4's evidence. Vanilla has 34 directed articles to hold the
+        directed row to, and two mutual ones for the mutual row."""
+        path = Path(__file__).resolve().parent / 'vanilla_parsed/common/treaty_articles.json'
+        articles = json.loads(path.read_text(encoding='utf-8'))
+        blocks, partner_reads = 0, set()
+        for name, (_, body) in articles.items():
+            kind = body['kind'][1]
+            ai = body.get('ai', ['=', {}])[1]
+            for field in ('inherent_accept_score', 'contextual_accept_score'):
+                if field not in ai:
+                    continue
+                blocks += 1
+                reads, saved = set(), set()
+                self.walk(ai[field], reads, saved)
+                self.assertEqual((reads - saved) & ACCEPT_UNBOUND[kind], set(), f'{name}.{field} ({kind})')
+                if 'other_country' in reads:
+                    partner_reads.add(kind)
+        self.assertGreater(blocks, 40)
+        # Why the mutual row leaves scope:other_country alone.
+        self.assertEqual(partner_reads, {'mutual'})
+
     def test_vanilla_reads_the_treaty_only_in_contextual_accept_score(self):
         """Check 3's evidence: vanilla reads `scope:treaty` in the AI's
         contextual_accept_score (its length terms) and never in
@@ -393,6 +479,18 @@ class ModTests(unittest.TestCase):
         with mock.patch('treaty_evaluation_scope_audit._INHERENT_UNBOUND', frozenset({'treaty', 'article'})):
             seen = {(f.block, f.scope) for f in audit(self.root)}
         self.assertIn(('ai.inherent_accept_score', 'scope:article'), seen)
+        # And check 4's: with every party scope called unbound in the accept scores.
+        with mock.patch.dict(ACCEPT_UNBOUND, {'directed': every, 'mutual': every}):
+            seen = {(f.block, f.scope) for f in audit(self.root)}
+        self.assertLessEqual({('ai.inherent_accept_score', 'scope:source_country'),
+                              ('ai.inherent_accept_score', 'scope:first_country'),
+                              ('ai.contextual_accept_score', 'scope:source_country')}, seen)
+
+    def test_no_directed_article_names_its_partner_other_country_in_an_accept_score(self):
+        """#2359: eleven did, and the terms never applied. The mutual pacts may
+        (vanilla's alliance does)."""
+        # `audit` returns suppressed flags too: none is wanted here.
+        self.assertEqual([f for f in audit(self.root) if f.block.endswith('accept_score')], [])
 
     def test_formerly_fatal_articles_have_positive_base_chances(self):
         for article in ('disband_company', 'seize_company', 'nuclear_disarmament',

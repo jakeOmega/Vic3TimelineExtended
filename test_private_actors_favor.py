@@ -442,6 +442,7 @@ class EarnTest(unittest.TestCase):
             ("common/scripted_effects/te_pa_actions_effects.txt", "te_pa_case_begin"): "te_pa_fv_sued = yes",
             ("common/scripted_effects/te_pa_actions_effects.txt", "te_pa_sa_levy"): "te_pa_fv_hostile = yes",
             ("common/scripted_effects/te_pa_politics_effects.txt", "te_pa_sa_close_press"): "te_pa_fv_hostile = yes",
+            ("common/scripted_effects/te_pa_late_effects.txt", "te_pa_sa_close_off"): "te_pa_fv_hostile = yes",
             ("common/scripted_effects/te_pa_workforce_effects.txt", "te_pa_sa_troops"): "te_pa_fv_hostile = yes",
             ("common/scripted_effects/te_pa_workforce_effects.txt", "te_pa_sa_break_town"): "te_pa_fv_hostile = yes",
         }
@@ -450,7 +451,7 @@ class EarnTest(unittest.TestCase):
                 self.assertEqual(flat(block(rel, name)).count(call), 1)
         # each hostile action's button says so on its hover, outside its own hidden does-tooltip
         for sgui in ("te_pa_sa_suit_sgui", "te_pa_sa_levy_sgui", "te_pa_sa_close_press_sgui", "te_pa_sa_troops_sgui",
-                     "te_pa_sa_break_town_sgui"):
+                     "te_pa_sa_break_town_sgui", "te_pa_sa_close_off_sgui"):
             with self.subTest(sgui=sgui):
                 self.assertIn("te_pa_fv_hostile_act_tt = yes", flat(block(SGUIS, sgui)))
         self.assertIn("te_pa_fv_broken_act_tt = yes", flat(block(SGUIS, "te_pa_sa_end_relief_sgui")))

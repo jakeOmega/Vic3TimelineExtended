@@ -1260,8 +1260,8 @@
   "zh": "每个拥有排他代表权的组织所占用的权威力增加或减少多少。"
  },
  "country_pv_gold_cost_mult": {
-  "en": "Golden Share Upkeep",
-  "zh": "黄金股维持费"
+  "en": "State Golden Share Upkeep",
+  "zh": "国有黄金股维持费"
  },
  "country_pv_gold_cost_mult_desc": {
   "en": "How much more or less bureaucracy each golden share the state holds in a firm takes.",

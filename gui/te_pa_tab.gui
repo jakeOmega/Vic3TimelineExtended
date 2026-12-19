@@ -287,24 +287,10 @@ types te_pa_tab_types
 							}
 						}
 					}
-					### The pa7 follow-up (the owner, 2026-12-02: "Maybe also in the
-					### firms summary box, in the left column of the full screen
-					### Private Actors page."): what all the firms keep back from the
-					### investment pool a year at last quarter's rate, and its share of
-					### the pool's income; the hover says what it is and how old.
-					te_pa_line = {
-						visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_tab_firms'), '(CFixedPoint)0' )]"
-						tooltip = "te_pa_ov_kb_tt"
-						text = "[Country.GetCustom('te_pa_ov_kb_line')]"
-					}
-					### F6 of the 2026-12-07 play-test feedback (the owner: "a
-					### total in the private actor page would be nice"): the
-					### progress the country's firms funded over the last year.
-					te_pa_line = {
-						visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_tab_firms'), '(CFixedPoint)0' )]"
-						tooltip = "te_pa_ov_rs_tt"
-						text = "te_pa_ov_rs"
-					}
+					### The keep-back and research lines that stood here (the pa7
+					### follow-up, F6 of 2026-12-07) moved into the firms' account,
+					### in the Year in Brief (te_pa_brief_panel), whose hovers give
+					### their current figures.
 				}
 				te_pa_line = {
 					visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ov_crim_n'), '(CFixedPoint)0' )]"
@@ -485,8 +471,8 @@ types te_pa_tab_types
 	### once and run each month, so a large economy's yearly round of suits,
 	### inquiries and audits runs itself (principle 10). A row an order, 480 x
 	### 30: its name and the setting in force at the left (188), then its
-	### buttons at the right, the setting in force grayed (the mode choice's
-	### "you are here"), own country only and not for an observer; another
+	### buttons at the right, the setting in force marked (te_pa_current_mark,
+	### the mode choice's "you are here"), own country only and not for an observer; another
 	### country's tab shows the words alone. Each button's hover gives why it
 	### is grayed and what it does (te_pa_ord_<x>_btn_tt: IsValidTooltip then
 	### ExecuteTooltip, as the state's actions' hovers are).
@@ -539,8 +525,10 @@ types te_pa_tab_types
 						visible = "[Not( GetMetaPlayer.IsObserver )]"
 						direction = horizontal
 						spacing = 4
+						ignoreinvisible = yes
 
 						te_pa_ord_button = {
+							visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ord_suit_now'), '(CFixedPoint)0' )]"
 							datacontext = "[GetScriptedGui('te_pa_ord_suit_off_sgui')]"
 							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
@@ -549,7 +537,17 @@ types te_pa_tab_types
 								text = "te_pa_ord_btn_off"
 							}
 						}
+						te_pa_current_mark = {
+							datacontext = "[GetScriptedGui('te_pa_ord_suit_off_sgui')]"
+							tooltip = "te_pa_ord_suit_off_btn_tt"
+							visible = "[Not( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ord_suit_now'), '(CFixedPoint)0' ) )]"
+							blockoverride "mark_text" {
+								max_width = 84
+								text = "te_pa_ord_btn_off"
+							}
+						}
 						te_pa_ord_button = {
+							visible = "[Not( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ord_suit_now'), Country.MakeScope.ScriptValue('te_pa_ord_suit_low') ) )]"
 							datacontext = "[GetScriptedGui('te_pa_ord_suit_low_sgui')]"
 							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
@@ -558,12 +556,31 @@ types te_pa_tab_types
 								text = "te_pa_ord_btn_low"
 							}
 						}
+						te_pa_current_mark = {
+							datacontext = "[GetScriptedGui('te_pa_ord_suit_low_sgui')]"
+							tooltip = "te_pa_ord_suit_low_btn_tt"
+							visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ord_suit_now'), Country.MakeScope.ScriptValue('te_pa_ord_suit_low') )]"
+							blockoverride "mark_text" {
+								max_width = 84
+								text = "te_pa_ord_btn_low"
+							}
+						}
 						te_pa_ord_button = {
+							visible = "[Not( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ord_suit_now'), Country.MakeScope.ScriptValue('te_pa_ord_suit_high') ) )]"
 							datacontext = "[GetScriptedGui('te_pa_ord_suit_high_sgui')]"
 							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 							tooltip = "te_pa_ord_suit_high_btn_tt"
 							blockoverride "ord_text" {
+								text = "te_pa_ord_btn_high"
+							}
+						}
+						te_pa_current_mark = {
+							datacontext = "[GetScriptedGui('te_pa_ord_suit_high_sgui')]"
+							tooltip = "te_pa_ord_suit_high_btn_tt"
+							visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ord_suit_now'), Country.MakeScope.ScriptValue('te_pa_ord_suit_high') )]"
+							blockoverride "mark_text" {
+								max_width = 84
 								text = "te_pa_ord_btn_high"
 							}
 						}
@@ -592,8 +609,10 @@ types te_pa_tab_types
 						visible = "[Not( GetMetaPlayer.IsObserver )]"
 						direction = horizontal
 						spacing = 4
+						ignoreinvisible = yes
 
 						te_pa_ord_button = {
+							visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ord_watch_now'), '(CFixedPoint)0' )]"
 							datacontext = "[GetScriptedGui('te_pa_ord_watch_off_sgui')]"
 							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
@@ -602,7 +621,17 @@ types te_pa_tab_types
 								text = "te_pa_ord_btn_off"
 							}
 						}
+						te_pa_current_mark = {
+							datacontext = "[GetScriptedGui('te_pa_ord_watch_off_sgui')]"
+							tooltip = "te_pa_ord_watch_off_btn_tt"
+							visible = "[Not( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ord_watch_now'), '(CFixedPoint)0' ) )]"
+							blockoverride "mark_text" {
+								max_width = 84
+								text = "te_pa_ord_btn_off"
+							}
+						}
 						te_pa_ord_button = {
+							visible = "[Not( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ord_watch_now'), '(CFixedPoint)0' ) )]"
 							datacontext = "[GetScriptedGui('te_pa_ord_watch_on_sgui')]"
 							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
@@ -610,6 +639,46 @@ types te_pa_tab_types
 							blockoverride "ord_text" {
 								text = "te_pa_ord_btn_on"
 							}
+						}
+						te_pa_current_mark = {
+							datacontext = "[GetScriptedGui('te_pa_ord_watch_on_sgui')]"
+							tooltip = "te_pa_ord_watch_on_btn_tt"
+							visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ord_watch_now'), '(CFixedPoint)0' )]"
+							blockoverride "mark_text" {
+								max_width = 84
+								text = "te_pa_ord_btn_on"
+							}
+						}
+					}
+				}
+			}
+			### The posture doctrine (te_pa_actions_effects.txt § The posture
+			### doctrine): its name, and Settings, which opens its popup
+			### (te_pa_doc_popup, te_popup = pa_doctrine).
+			widget = {
+				size = { 480 32 }
+
+				textbox = {
+					parentanchor = left|vcenter
+					autoresize = yes
+					max_width = 376
+					align = left|nobaseline
+					using = te_pa_fontsize_row
+					tooltip = "te_pa_doc_tt"
+					text = "te_pa_doc_row"
+				}
+				flowcontainer = {
+					using = te_own_country_only
+					parentanchor = right|vcenter
+					direction = horizontal
+					ignoreinvisible = yes
+
+					te_pa_ord_button = {
+						visible = "[Not( GetMetaPlayer.IsObserver )]"
+						onclick = "[GetVariableSystem.Set( 'te_popup', 'pa_doctrine' )]"
+						tooltip = "te_pa_doc_open_btn_tt"
+						blockoverride "ord_text" {
+							text = "te_pa_doc_open_btn"
 						}
 					}
 				}
@@ -710,6 +779,13 @@ types te_pa_tab_types
 				texture = "gfx/interface/icons/private_actors_icons/hold_concession.dds"
 				tooltip = "te_pa_chip_concession_tt"
 			}
+			### The late-era holdings (te_pa_late_effects.txt): one chip for all of them, whose hover lists each held,
+			### so the line keeps room under the goal as the five arrive.
+			te_pa_holding_chip = {
+				visible = "[Or( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_lch'), '(CFixedPoint)0' ), GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_sec'), '(CFixedPoint)0' ), GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_lob'), '(CFixedPoint)0' ), GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_dat'), '(CFixedPoint)0' ), GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_off'), '(CFixedPoint)0' ) )]"
+				texture = "gfx/interface/icons/private_actors_icons/ov_largest.dds"
+				tooltip = "te_pa_chip_late_tt"
+			}
 		}
 	}
 
@@ -793,7 +869,7 @@ types te_pa_tab_types
 				maximumsize = { 124 44 }
 				align = left|nobaseline
 				using = te_pa_fontsize_row
-				default_format = "#title"
+				default_format = "#header"
 				raw_text = "[Company.GetNameNoFormatting]"
 			}
 		}
@@ -977,8 +1053,9 @@ types te_pa_tab_types
 	### ----------------------------------------------------------------------
 
 	### A currency on the expanded card (the owner's brief of 2026-12-12): its
-	### label at the left and its figure at the right (label 104, figure 76:
-	### "Standing" and "100 → 99"), over a slim bar of 150 by 6 ("cur_bar"),
+	### label and its figure straight after it, 6 between (label 104, figure
+	### 76: "Standing" and "100 → 99"; the GUI pass of 2026-12-18: a figure
+	### at its cell's right edge read as the next cell's), over a slim bar of 150 by 6 ("cur_bar"),
 	### since Connections and Standing are scales of 0 to 100. Funds puts its
 	### own figure, the money itself, in place of a bar of its share of a cap
 	### (a small firm at its cap read as rich), so it overrides "cur_bar" with
@@ -990,21 +1067,25 @@ types te_pa_tab_types
 		widget = {
 			size = { 150 22 }
 
-			textbox = {
+			flowcontainer = {
 				parentanchor = left|vcenter
-				autoresize = yes
-				max_width = 104
-				align = left|nobaseline
-				using = te_pa_fontsize_row
-				block "cur_label" {}
-			}
-			textbox = {
-				parentanchor = right|vcenter
-				autoresize = yes
-				max_width = 76
-				align = right|nobaseline
-				using = te_pa_fontsize_row
-				block "cur_figure" {}
+				direction = horizontal
+				spacing = 6
+
+				textbox = {
+					autoresize = yes
+					max_width = 104
+					align = left|nobaseline
+					using = te_pa_fontsize_row
+					block "cur_label" {}
+				}
+				textbox = {
+					autoresize = yes
+					max_width = 76
+					align = left|nobaseline
+					using = te_pa_fontsize_row
+					block "cur_figure" {}
+				}
 			}
 		}
 		block "cur_bar" {
@@ -1024,7 +1105,8 @@ types te_pa_tab_types
 	}
 
 	### A headline figure on the expanded card: its label (a concept's link)
-	### at the left and its figure at the right, its hover the page's. The
+	### and its figure straight after it, 6 between (a figure at its cell's
+	### right edge read as the next label's), its hover the page's. The
 	### instance gives the size, the hover, the label and the figure.
 	type te_pa_rx_headline = widget {
 		block "hl_size" {
@@ -1032,22 +1114,26 @@ types te_pa_tab_types
 		}
 		block "hl_tooltip" {}
 
-		textbox = {
+		flowcontainer = {
 			parentanchor = left|vcenter
-			autoresize = yes
-			max_width = 114
-			align = left|nobaseline
-			using = te_pa_fontsize_row
-			block "hl_label" {}
-		}
-		textbox = {
-			parentanchor = right|vcenter
-			autoresize = yes
-			max_width = 40
-			align = right|nobaseline
-			using = te_pa_fontsize_row
-			default_format = "#v"
-			block "hl_figure" {}
+			direction = horizontal
+			spacing = 6
+
+			textbox = {
+				autoresize = yes
+				max_width = 114
+				align = left|nobaseline
+				using = te_pa_fontsize_row
+				block "hl_label" {}
+			}
+			textbox = {
+				autoresize = yes
+				max_width = 40
+				align = left|nobaseline
+				using = te_pa_fontsize_row
+				default_format = "#v"
+				block "hl_figure" {}
+			}
 		}
 	}
 
@@ -1388,7 +1474,7 @@ types te_pa_tab_types
 				elide = right
 				align = left|nobaseline
 				using = te_pa_fontsize_row
-				default_format = "#title"
+				default_format = "#header"
 				raw_text = "[Company.GetNameNoFormatting]"
 			}
 		}
@@ -1631,10 +1717,11 @@ types te_pa_tab_types
 
 	### A view of the roster, Compact or Expanded (the owner, 2026-11-29):
 	### a button each at the right of the Firms heading (gui_style_guide.md:
-	### a mode is chosen with visible buttons), the one in force greyed, as
-	### the charts' range buttons and the Grand Monuments' views are
-	### (te_history_range_button, gm_tr_view_button). 88 by 24, the label 80.
-	### The instance gives its enabled, onclick, hover and text.
+	### a mode is chosen with visible buttons), the one in force drawn
+	### pressed (the GUI pass of 2026-12-18: greyed, as the charts' range
+	### buttons and the Grand Monuments' views still are, it read as
+	### unavailable). 88 by 24, the label 80. The instance gives its down,
+	### onclick, hover and text.
 	type te_pa_view_button = button {
 		using = default_button_action
 		size = { 88 24 }
@@ -1708,7 +1795,7 @@ types te_pa_tab_types
 				te_pa_view_button = {
 					tooltip = "te_pa_roster_view_compact_tt"
 					blockoverride "view_button" {
-						enabled = "[GetVariableSystem.HasValue( 'te_pa_roster_view', 'expanded' )]"
+						down = "[Not( GetVariableSystem.HasValue( 'te_pa_roster_view', 'expanded' ) )]"
 						onclick = "[GetVariableSystem.Set( 'te_pa_roster_view', 'compact' )]"
 					}
 					blockoverride "view_button_text" {
@@ -1718,7 +1805,7 @@ types te_pa_tab_types
 				te_pa_view_button = {
 					tooltip = "te_pa_roster_view_expanded_tt"
 					blockoverride "view_button" {
-						enabled = "[Not( GetVariableSystem.HasValue( 'te_pa_roster_view', 'expanded' ) )]"
+						down = "[GetVariableSystem.HasValue( 'te_pa_roster_view', 'expanded' )]"
 						onclick = "[GetVariableSystem.Set( 'te_pa_roster_view', 'expanded' )]"
 					}
 					blockoverride "view_button_text" {
@@ -2768,7 +2855,7 @@ types te_pa_tab_types
 				maximumsize = { 352 26 }
 				align = left|nobaseline
 				using = te_pa_fontsize_row
-				default_format = "#title"
+				default_format = "#header"
 				raw_text = "[Company.GetNameNoFormatting]"
 			}
 		}
@@ -3048,6 +3135,96 @@ types te_pa_tab_types
 						}
 					}
 				}
+				### The firms' account (the national balance sheet; the owner,
+				### 2026-12-18: "we should do this, for sure";
+				### te_pa_brief_effects.txt § The firms' account): what the
+				### country's firms cost and gave it over the brief's year, each
+				### line measured where the money or the work moved and shown while
+				### above 0, the net always, then a line a firm with any figure (the
+				### row's te_pa_r_bs_*, in the roster's order). It replaces the
+				### overview's keep-back and research lines; their current figures
+				### are in the kept-back and research hovers.
+				flowcontainer = {
+					visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_bs_shown_value'), '(CFixedPoint)0' )]"
+					direction = vertical
+					ignoreinvisible = yes
+					spacing = 4
+
+					te_pa_subheader = {
+						blockoverride "subheader_text" {
+							text = "te_pa_bs_sub"
+						}
+					}
+					te_pa_note = {
+						tooltip = "te_pa_bs_intro_tt"
+						text = "te_pa_bs_intro"
+					}
+					te_pa_line = {
+						visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_bs_fig_kb'), '(CFixedPoint)0' )]"
+						tooltip = "te_pa_bs_kb_tt"
+						text = "te_pa_bs_kb"
+					}
+					te_pa_line = {
+						visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_bs_fig_tx'), '(CFixedPoint)0' )]"
+						tooltip = "te_pa_bs_tx_tt"
+						text = "te_pa_bs_tx"
+					}
+					te_pa_line = {
+						visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_bs_fig_pay'), '(CFixedPoint)0' )]"
+						tooltip = "te_pa_bs_pay_tt"
+						text = "te_pa_bs_pay"
+					}
+					te_pa_line = {
+						visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_bs_fig_levy'), '(CFixedPoint)0' )]"
+						tooltip = "te_pa_bs_levy_tt"
+						text = "te_pa_bs_levy"
+					}
+					te_pa_line = {
+						visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_bs_fig_off'), '(CFixedPoint)0' )]"
+						tooltip = "te_pa_bs_off_tt"
+						text = "te_pa_bs_off"
+					}
+					te_pa_line = {
+						tooltip = "te_pa_bs_net_tt"
+						text = "te_pa_bs_net"
+					}
+					te_pa_line = {
+						visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_bs_fig_rs'), '(CFixedPoint)0' )]"
+						tooltip = "te_pa_bs_rs_tt"
+						text = "te_pa_bs_rs"
+					}
+					te_pa_line = {
+						visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_bs_fig_wk'), '(CFixedPoint)0' )]"
+						tooltip = "te_pa_bs_wk_tt"
+						text = "te_pa_bs_wk"
+					}
+					te_pa_line = {
+						visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_bs_fig_lab'), '(CFixedPoint)0' )]"
+						tooltip = "te_pa_bs_lab_tt"
+						text = "te_pa_bs_lab"
+					}
+					flowcontainer = {
+						direction = vertical
+						ignoreinvisible = yes
+						spacing = 2
+						margin_top = 4
+						datamodel = "[Country.MakeScope.GetList('te_pa_rows')]"
+
+						item = {
+							flowcontainer = {
+								datacontext = "[Scope.GetScriptContainer]"
+								direction = vertical
+								ignoreinvisible = yes
+
+								te_pa_line = {
+									visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_bs_any'), '(CFixedPoint)0' )]"
+									tooltip = "te_pa_bs_firm_tt"
+									text = "te_pa_bs_firm"
+								}
+							}
+						}
+					}
+				}
 			}
 		}
 	}
@@ -3212,11 +3389,27 @@ types te_pa_tab_types
 		}
 		te_pa_subheader = {
 			blockoverride "subheader_text" {
+				text = "te_pa_how_sub_doctrine"
+			}
+		}
+		te_pa_note = {
+			text = "te_pa_how_doctrine"
+		}
+		te_pa_subheader = {
+			blockoverride "subheader_text" {
 				text = "te_pa_how_sub_moves"
 			}
 		}
 		te_pa_note = {
 			text = "te_pa_how_moves"
+		}
+		te_pa_subheader = {
+			blockoverride "subheader_text" {
+				text = "te_pa_how_sub_favor"
+			}
+		}
+		te_pa_note = {
+			text = "te_pa_how_favor"
 		}
 		te_pa_subheader = {
 			blockoverride "subheader_text" {
@@ -3253,6 +3446,379 @@ types te_pa_tab_types
 	}
 
 	### The Help page's popup, in te_popups (gui/te_popups.gui).
+	### ----------------------------------------------------------------------
+	### The posture doctrine's popup (te_popups.gui; te_popup = pa_doctrine,
+	### opened from Standing Orders on the tab): the doctrine, one of six, the
+	### one in force marked (te_pa_doc_sgui, scope pick 0 to 5); then its
+	### rules, three switches and two Market Power lines (te_pa_dr_sgui, scope
+	### pick the op: te_pa_actions_effects.txt § The posture doctrine), in
+	### the Strategic Reserve automation's manner; a rule changed makes the
+	### doctrine Custom. Reads GetPlayer only, as the Help page does.
+	### ----------------------------------------------------------------------
+	type te_pa_doc_choice = widget {
+		size = { 166 28 }
+
+		button = {
+			using = default_button_action
+			size = { 100% 100% }
+			block "choice_button" {}
+
+			textbox = {
+				parentanchor = center
+				align = center|nobaseline
+				autoresize = yes
+				max_width = 158
+				using = te_pa_fontsize_row
+				block "choice_text" {}
+			}
+		}
+		### The doctrine in force: drawn as te_pa_current_mark is (te_pa_widgets.gui),
+		### pressed under the selection frame, with no click.
+		button = {
+			using = default_button_action
+			size = { 100% 100% }
+			down = yes
+			block "choice_mark" {}
+
+			icon = {
+				using = highlighted_square_selection
+			}
+			textbox = {
+				parentanchor = center
+				align = center|nobaseline
+				autoresize = yes
+				max_width = 158
+				using = te_pa_fontsize_row
+				default_format = "#v"
+				block "choice_text" {}
+			}
+		}
+	}
+
+	### A rule switched on or off: a checkbox and its words, the whole row
+	### the button.
+	type te_pa_dr_check = button {
+		size = { 510 30 }
+		using = default_button
+
+		icon = {
+			block "check_off" {}
+			size = { 26 26 }
+			parentanchor = left|vcenter
+			position = { 4 0 }
+			texture = "gfx/interface/icons/generic_icons/checkbox_simple.dds"
+		}
+		icon = {
+			block "check_on" {}
+			size = { 26 26 }
+			parentanchor = left|vcenter
+			position = { 4 0 }
+			texture = "gfx/interface/icons/generic_icons/checkbox_greencheck.dds"
+		}
+		textbox = {
+			parentanchor = left|vcenter
+			position = { 38 0 }
+			autoresize = yes
+			max_width = 464
+			align = left|nobaseline
+			elide = right
+			using = te_pa_fontsize_row
+			block "check_text" {}
+		}
+	}
+
+	### A Market Power line: its words, minus, the line, plus. 330 + 24 + 120
+	### + 24 and three 3s: 507.
+	type te_pa_dr_stepper = flowcontainer {
+		direction = horizontal
+		spacing = 3
+
+		textbox = {
+			block "stepper_label" {}
+			size = { 330 28 }
+			align = left|nobaseline
+			using = te_pa_fontsize_row
+			parentanchor = vcenter
+			elide = right
+		}
+		button_icon_minus_action = {
+			size = { 24 24 }
+			parentanchor = vcenter
+			block "stepper_down" {}
+		}
+		textbox = {
+			block "stepper_value" {}
+			size = { 120 28 }
+			align = center|nobaseline
+			using = te_pa_fontsize_row
+			parentanchor = vcenter
+			elide = right
+		}
+		button_icon_plus_action = {
+			size = { 24 24 }
+			parentanchor = vcenter
+			block "stepper_up" {}
+		}
+	}
+
+	type te_pa_doc_popup = te_ui_popup {
+		blockoverride "popup_visible" {
+			visible = "[GetVariableSystem.HasValue('te_popup', 'pa_doctrine')]"
+		}
+		blockoverride "popup_title" {
+			text = "te_pa_doc_pop_title"
+		}
+		blockoverride "popup_size" {
+			size = { 600 640 }
+		}
+		blockoverride "popup_list" {
+			flowcontainer = {
+				visible = "[GetScriptedGui('te_window_private_actors_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+				direction = vertical
+				ignoreinvisible = yes
+				spacing = 6
+
+				te_pa_note = {
+					text = "te_pa_doc_pop_intro"
+				}
+				te_pa_subheader = {
+					blockoverride "subheader_text" {
+						text = "te_pa_doc_pop_pick"
+						tooltip = "te_pa_doc_tt"
+					}
+				}
+				flowcontainer = {
+					direction = vertical
+					spacing = 4
+
+					flowcontainer = {
+						direction = horizontal
+						spacing = 6
+
+						te_pa_doc_choice = {
+							blockoverride "choice_button" {
+								datacontext = "[GetScriptedGui('te_pa_doc_sgui')]"
+								visible = "[Not( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_doc_now'), '(CFixedPoint)0' ) )]"
+								enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)0' ) ).End )]"
+								onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)0' ) ).End )]"
+								tooltip = "te_pa_doc_none_btn_tt"
+							}
+							blockoverride "choice_mark" {
+								datacontext = "[GetScriptedGui('te_pa_doc_sgui')]"
+								visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_doc_now'), '(CFixedPoint)0' )]"
+								tooltip = "te_pa_doc_none_btn_tt"
+							}
+							blockoverride "choice_text" {
+								text = "te_pa_doc_none"
+							}
+						}
+						te_pa_doc_choice = {
+							blockoverride "choice_button" {
+								datacontext = "[GetScriptedGui('te_pa_doc_sgui')]"
+								visible = "[Not( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_doc_now'), '(CFixedPoint)1' ) )]"
+								enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
+								onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
+								tooltip = "te_pa_doc_hands_off_btn_tt"
+							}
+							blockoverride "choice_mark" {
+								datacontext = "[GetScriptedGui('te_pa_doc_sgui')]"
+								visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_doc_now'), '(CFixedPoint)1' )]"
+								tooltip = "te_pa_doc_hands_off_btn_tt"
+							}
+							blockoverride "choice_text" {
+								text = "te_pa_doc_hands_off"
+							}
+						}
+						te_pa_doc_choice = {
+							blockoverride "choice_button" {
+								datacontext = "[GetScriptedGui('te_pa_doc_sgui')]"
+								visible = "[Not( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_doc_now'), '(CFixedPoint)2' ) )]"
+								enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)2' ) ).End )]"
+								onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)2' ) ).End )]"
+								tooltip = "te_pa_doc_trust_btn_tt"
+							}
+							blockoverride "choice_mark" {
+								datacontext = "[GetScriptedGui('te_pa_doc_sgui')]"
+								visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_doc_now'), '(CFixedPoint)2' )]"
+								tooltip = "te_pa_doc_trust_btn_tt"
+							}
+							blockoverride "choice_text" {
+								text = "te_pa_doc_trust"
+							}
+						}
+					}
+					flowcontainer = {
+						direction = horizontal
+						spacing = 6
+
+						te_pa_doc_choice = {
+							blockoverride "choice_button" {
+								datacontext = "[GetScriptedGui('te_pa_doc_sgui')]"
+								visible = "[Not( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_doc_now'), '(CFixedPoint)3' ) )]"
+								enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)3' ) ).End )]"
+								onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)3' ) ).End )]"
+								tooltip = "te_pa_doc_champions_btn_tt"
+							}
+							blockoverride "choice_mark" {
+								datacontext = "[GetScriptedGui('te_pa_doc_sgui')]"
+								visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_doc_now'), '(CFixedPoint)3' )]"
+								tooltip = "te_pa_doc_champions_btn_tt"
+							}
+							blockoverride "choice_text" {
+								text = "te_pa_doc_champions"
+							}
+						}
+						te_pa_doc_choice = {
+							blockoverride "choice_button" {
+								datacontext = "[GetScriptedGui('te_pa_doc_sgui')]"
+								visible = "[Not( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_doc_now'), '(CFixedPoint)4' ) )]"
+								enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
+								onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
+								tooltip = "te_pa_doc_bargain_btn_tt"
+							}
+							blockoverride "choice_mark" {
+								datacontext = "[GetScriptedGui('te_pa_doc_sgui')]"
+								visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_doc_now'), '(CFixedPoint)4' )]"
+								tooltip = "te_pa_doc_bargain_btn_tt"
+							}
+							blockoverride "choice_text" {
+								text = "te_pa_doc_bargain"
+							}
+						}
+						te_pa_doc_choice = {
+							blockoverride "choice_button" {
+								datacontext = "[GetScriptedGui('te_pa_doc_sgui')]"
+								visible = "[Not( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_doc_now'), '(CFixedPoint)5' ) )]"
+								enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)5' ) ).End )]"
+								onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)5' ) ).End )]"
+								tooltip = "te_pa_doc_custom_btn_tt"
+							}
+							blockoverride "choice_mark" {
+								datacontext = "[GetScriptedGui('te_pa_doc_sgui')]"
+								visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_doc_now'), '(CFixedPoint)5' )]"
+								tooltip = "te_pa_doc_custom_btn_tt"
+							}
+							blockoverride "choice_text" {
+								text = "te_pa_doc_custom"
+							}
+						}
+					}
+				}
+				te_pa_subheader = {
+					blockoverride "subheader_text" {
+						text = "te_pa_doc_pop_rules"
+						tooltip = "te_pa_doc_pop_rules_tt"
+					}
+				}
+				te_pa_note = {
+					text = "te_pa_doc_pop_rules_note"
+				}
+				te_pa_dr_check = {
+					onclick = "[GetScriptedGui('te_pa_dr_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
+					tooltip = "te_pa_dr_cartel_tt"
+					blockoverride "check_on" {
+						visible = "[GetPlayer.MakeScope.Var('te_pa_dr_cartel').IsSet]"
+					}
+					blockoverride "check_off" {
+						visible = "[Not( GetPlayer.MakeScope.Var('te_pa_dr_cartel').IsSet )]"
+					}
+					blockoverride "check_text" {
+						text = "te_pa_dr_cartel"
+					}
+				}
+				te_pa_dr_stepper = {
+					blockoverride "stepper_label" {
+						text = "te_pa_dr_big"
+						tooltip = "te_pa_dr_big_tt"
+					}
+					blockoverride "stepper_down" {
+						datacontext = "[GetScriptedGui('te_pa_dr_sgui')]"
+						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)10' ) ).End )]"
+						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)10' ) ).End )]"
+						tooltip = "te_pa_dr_big_down_tt"
+					}
+					blockoverride "stepper_value" {
+						text = "[SelectLocalization( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_dr_big_now'), '(CFixedPoint)0' ), 'te_pa_dr_big_v', 'te_pa_dr_off_v' )]"
+					}
+					blockoverride "stepper_up" {
+						datacontext = "[GetScriptedGui('te_pa_dr_sgui')]"
+						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)11' ) ).End )]"
+						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)11' ) ).End )]"
+						tooltip = "te_pa_dr_big_up_tt"
+					}
+				}
+				te_pa_dr_check = {
+					onclick = "[GetScriptedGui('te_pa_dr_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)2' ) ).End )]"
+					tooltip = "te_pa_dr_marg_tt"
+					blockoverride "check_on" {
+						visible = "[GetPlayer.MakeScope.Var('te_pa_dr_marg').IsSet]"
+					}
+					blockoverride "check_off" {
+						visible = "[Not( GetPlayer.MakeScope.Var('te_pa_dr_marg').IsSet )]"
+					}
+					blockoverride "check_text" {
+						text = "te_pa_dr_marg"
+					}
+				}
+				te_pa_dr_stepper = {
+					blockoverride "stepper_label" {
+						text = "te_pa_dr_champ"
+						tooltip = "te_pa_dr_champ_tt"
+					}
+					blockoverride "stepper_down" {
+						datacontext = "[GetScriptedGui('te_pa_dr_sgui')]"
+						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)12' ) ).End )]"
+						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)12' ) ).End )]"
+						tooltip = "te_pa_dr_champ_down_tt"
+					}
+					blockoverride "stepper_value" {
+						text = "[SelectLocalization( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_dr_champ_now'), '(CFixedPoint)0' ), 'te_pa_dr_champ_v', 'te_pa_dr_off_v' )]"
+					}
+					blockoverride "stepper_up" {
+						datacontext = "[GetScriptedGui('te_pa_dr_sgui')]"
+						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)13' ) ).End )]"
+						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)13' ) ).End )]"
+						tooltip = "te_pa_dr_champ_up_tt"
+					}
+				}
+				te_pa_dr_check = {
+					onclick = "[GetScriptedGui('te_pa_dr_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)3' ) ).End )]"
+					tooltip = "te_pa_dr_gov_tt"
+					blockoverride "check_on" {
+						visible = "[GetPlayer.MakeScope.Var('te_pa_dr_gov').IsSet]"
+					}
+					blockoverride "check_off" {
+						visible = "[Not( GetPlayer.MakeScope.Var('te_pa_dr_gov').IsSet )]"
+					}
+					blockoverride "check_text" {
+						text = "te_pa_dr_gov"
+					}
+				}
+				te_pa_note = {
+					text = "te_pa_doc_pop_hand_note"
+				}
+				te_pa_subheader = {
+					blockoverride "subheader_text" {
+						text = "te_pa_doc_pop_pt"
+					}
+				}
+				te_pa_dr_check = {
+					onclick = "[GetScriptedGui('te_pa_doc_pt_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					tooltip = "te_pa_doc_pt_tt"
+					blockoverride "check_on" {
+						visible = "[GetPlayer.MakeScope.Var('te_pa_doc_pt').IsSet]"
+					}
+					blockoverride "check_off" {
+						visible = "[Not( GetPlayer.MakeScope.Var('te_pa_doc_pt').IsSet )]"
+					}
+					blockoverride "check_text" {
+						text = "te_pa_doc_pt"
+					}
+				}
+			}
+		}
+	}
+
 	type te_private_actors_help_popup = te_ui_help_popup {
 		blockoverride "popup_visible" {
 			visible = "[GetVariableSystem.HasValue('te_popup', 'help_private_actors')]"

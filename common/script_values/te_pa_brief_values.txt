@@ -70,3 +70,147 @@ te_pa_brief_order_value = {
 		value = var:te_pa_br_ord
 	}
 }
+
+# The firms' account (te_pa_brief_effects.txt § The firms' account). A country's or a firm's scope, its rolled
+# figures: what it paid the treasury less what it kept back from the investment pool and what the treasury paid it.
+te_pa_bs_net_value = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_bs_levy }
+		add = var:te_pa_bs_levy
+	}
+	if = {
+		limit = { has_variable = te_pa_bs_kb }
+		subtract = var:te_pa_bs_kb
+	}
+	if = {
+		limit = { has_variable = te_pa_bs_tx }
+		subtract = var:te_pa_bs_tx
+	}
+	if = {
+		limit = { has_variable = te_pa_bs_pay }
+		subtract = var:te_pa_bs_pay
+	}
+	if = {
+		limit = { has_variable = te_pa_bs_off }
+		subtract = var:te_pa_bs_off
+	}
+}
+
+# A firm's scope, at the roll: 1 when any of its account's figures is above 0 (its line on the tab shows), else 0.
+te_pa_bs_any_value = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				AND = { has_variable = te_pa_bs_kb var:te_pa_bs_kb > 0 }
+				AND = { has_variable = te_pa_bs_tx var:te_pa_bs_tx > 0 }
+				AND = { has_variable = te_pa_bs_pay var:te_pa_bs_pay > 0 }
+				AND = { has_variable = te_pa_bs_levy var:te_pa_bs_levy > 0 }
+				AND = { has_variable = te_pa_bs_rs var:te_pa_bs_rs > 0 }
+				AND = { has_variable = te_pa_bs_wk var:te_pa_bs_wk > 0 }
+				AND = { has_variable = te_pa_bs_off var:te_pa_bs_off > 0 }
+			}
+		}
+		value = 1
+	}
+}
+
+# Country scope, the tab: 1 once the account has been drawn up (its first roll) and any of its figures is above 0.
+te_pa_bs_shown_value = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_pa_bs_net
+			OR = {
+				AND = { has_variable = te_pa_bs_kb var:te_pa_bs_kb > 0 }
+				AND = { has_variable = te_pa_bs_tx var:te_pa_bs_tx > 0 }
+				AND = { has_variable = te_pa_bs_pay var:te_pa_bs_pay > 0 }
+				AND = { has_variable = te_pa_bs_levy var:te_pa_bs_levy > 0 }
+				AND = { has_variable = te_pa_bs_rs var:te_pa_bs_rs > 0 }
+				AND = { has_variable = te_pa_bs_wk var:te_pa_bs_wk > 0 }
+				AND = { has_variable = te_pa_bs_off var:te_pa_bs_off > 0 }
+				AND = { has_variable = te_pa_bs_lab_n var:te_pa_bs_lab_n > 0 }
+			}
+		}
+		value = 1
+	}
+}
+
+# Country scope, the tab's lines of the account: each rolled figure, 0 before the first roll. lab is how many firms ran
+# a laboratory as the year ended, lab_max the largest throughput edge among them.
+te_pa_bs_fig_kb = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_bs_kb }
+		value = var:te_pa_bs_kb
+	}
+}
+te_pa_bs_fig_tx = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_bs_tx }
+		value = var:te_pa_bs_tx
+	}
+}
+te_pa_bs_fig_pay = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_bs_pay }
+		value = var:te_pa_bs_pay
+	}
+}
+te_pa_bs_fig_levy = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_bs_levy }
+		value = var:te_pa_bs_levy
+	}
+}
+te_pa_bs_fig_off = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_bs_off }
+		value = var:te_pa_bs_off
+	}
+}
+te_pa_bs_fig_net = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_bs_net }
+		value = var:te_pa_bs_net
+	}
+}
+te_pa_bs_fig_rs = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_bs_rs }
+		value = var:te_pa_bs_rs
+	}
+}
+te_pa_bs_fig_wk = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_bs_wk }
+		value = var:te_pa_bs_wk
+	}
+}
+te_pa_bs_fig_lab = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_bs_lab_n }
+		value = var:te_pa_bs_lab_n
+	}
+}
+te_pa_bs_fig_lab_max = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_bs_lab_max }
+		value = var:te_pa_bs_lab_max
+	}
+}
+# Country scope: the year's research funded as a share of a year of its innovation at today's rate.
+te_pa_bs_rs_share = {
+	value = te_pa_bs_fig_rs
+	divide = te_pa_rs_year_innovation_value
+}

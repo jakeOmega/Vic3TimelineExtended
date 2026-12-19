@@ -893,13 +893,18 @@ te_pa_ord_watch_now = {
 }
 
 # Playtest notes P6, the second step. Script container scope, a row on a firm's or an organization's page: 1 while its
-# government has exempted its actor from the standing orders (te_pa_ord_exempt_now), 0 while it follows them. Read live
-# from the record, not from a copy on the row, so the page shows the setting the moment a button sets it.
+# government has exempted its actor from the standing orders (te_pa_ord_exempt_now), 2 while it follows them but its
+# posture was set by hand under a posture doctrine, which then passes it over (te_pa_doc_hand_now), 0 while it follows
+# them. Read live from the record, not from a copy on the row, so the page shows the setting the moment a button sets it.
 te_pa_ord_row_exempt = {
 	value = 0
 	if = {
 		limit = { var:te_pa_r_firm ?= { te_pa_ord_exempt_now = yes } }
 		value = 1
+	}
+	else_if = {
+		limit = { var:te_pa_r_firm ?= { te_pa_doc_hand_now = yes } }
+		value = 2
 	}
 }
 
@@ -921,4 +926,54 @@ te_pa_ord_exempt_n = {
 		}
 		add = 1
 	}
+}
+
+# ---------------------------------------------------------------------------
+# The posture doctrine (the system proposals' Private Actors 3, approved by the owner 2026-12-18 with a fifth choice,
+# Custom): a standing order that sets each firm's posture each month from what the firm is. te_pa_actions_effects.txt
+# § The posture doctrine has the rules; these are the presets' lines and the steppers' bounds.
+# ---------------------------------------------------------------------------
+
+# Trust-Busting restrains a firm at this Market Power or more (whole percent; the threshold notice's line, 40).
+te_pa_doc_tb_big = 40
+# National Champions favors a firm at this Market Power or more (whole percent).
+te_pa_doc_nc_champ = 30
+# The Custom steppers: a step, and the most. 0 is the rule switched off.
+te_pa_dr_step = 5
+te_pa_dr_most = 100
+
+# Country scope (the tab and the popup): the doctrine in force, 0 None (postures by hand), 1 Hands Off, 2 Trust-Busting,
+# 3 National Champions, 4 Corporatist Bargain, 5 Custom.
+te_pa_doc_now = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_doc }
+		value = var:te_pa_doc
+	}
+}
+# Country scope (the popup): the two Market Power lines, whole percent, 0 while the rule is off.
+te_pa_dr_big_now = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_dr_big }
+		value = var:te_pa_dr_big
+	}
+}
+te_pa_dr_champ_now = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_dr_champ }
+		value = var:te_pa_dr_champ
+	}
+}
+# Company scope: its government's lines as Market Power (0 to 1), for te_pa_doc_restrains and te_pa_doc_favors.
+te_pa_doc_big_line = {
+	value = 0
+	owner = { add = te_pa_dr_big_now }
+	multiply = 0.01
+}
+te_pa_doc_champ_line = {
+	value = 0
+	owner = { add = te_pa_dr_champ_now }
+	multiply = 0.01
 }

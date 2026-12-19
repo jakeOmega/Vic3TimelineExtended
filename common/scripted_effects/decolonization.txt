@@ -216,11 +216,29 @@ decol_path_legacy = {
 	else_if = {
 		limit = {
 			exists = scope:decolonizing_parent
+			scope:decolonizing_parent = { has_variable = decolonization_path_home_rule }
+		}
+		scope:decolonizing_parent = {
+			change_relations = { country = scope:decolonized_new_country value = 20 }
+		}
+	}
+	else_if = {
+		limit = {
+			exists = scope:decolonizing_parent
 			scope:decolonizing_parent = { has_variable = decolonization_path_planned }
 		}
 		scope:decolonizing_parent = {
 			change_relations = { country = scope:decolonized_new_country value = -25 }
 		}
+	}
+	# Settler exodus: a quarter of the empire's people here go home, as radicals;
+	# the new country answers for the rest (decol_settler_effects.txt, .23).
+	# Not under home rule: the territory stays under our flag (decol_home_rule).
+	if = {
+		limit = {
+			NOT = { scope:decolonizing_parent ?= { has_variable = decolonization_path_home_rule } }
+		}
+		decol_settler_exodus = { SHARE = decol_exodus_share_release }
 	}
 	# Private Actors, colonial step 3a: the parent's firms keep their holdings in the states the new country took as
 	# concessions there, under Neocolonialism on the neocolonial treaty (te_pa_ce_effects.txt; nothing with the rule off).
@@ -2003,10 +2021,11 @@ colonial_empire_effect_planned_decolonization = {
 			limit = { has_variable = decolonization_marker }
 			prev = { change_variable = { name = decolonization_planned_count add = 1 } }
 		}
-		# Save the largest marked state as a named scope for event placement.
+		# The first to go, the least loyal (decol_planned_step's order), as a
+		# named scope for event placement and the popup's text.
 		ordered_scope_state = {
 			limit = { has_variable = decolonization_marker }
-			order_by = state_population
+			order_by = decol_iw_rise_order
 			max = 1
 			save_scope_as = decolonization_target_state
 		}
@@ -2017,6 +2036,62 @@ colonial_empire_effect_planned_decolonization = {
 
 	# Refresh the widget's snapshot variables now rather than next month.
 	colonial_empire_refresh_display = yes
+}
+
+# Planned Full Decolonization in stages (proposal "Decolonization 1a",
+# 2026-12-19). .401.a marks each territory (decol_planned_stage, naming us) and
+# sets decol_planned_running; this releases the least loyal one now
+# (decol_iw_rise_order: the most severely unaccepted share, then the largest),
+# and the monthly on_action calls it again once decol_planned_wait
+# (decol_planned_stage_days) has run out, until none is left. Until 2026-12-19
+# .401.a released every territory on one day (Britain freed fifteen countries
+# on ~1946.3.18 in the owner's Ottoman game). A marked territory that has
+# changed hands or stopped being eligible is skipped. The decolonization rule
+# switched off ends the programme with nothing more released. Scope: the
+# empire.
+decol_planned_step = {
+	if = {
+		limit = {
+			has_game_rule = decolonization_enabled
+			any_scope_state = { decol_planned_due = yes }
+		}
+		ordered_scope_state = {
+			limit = { decol_planned_due = yes }
+			order_by = decol_iw_rise_order
+			max = 1
+			save_scope_as = decol_planned_next
+		}
+		# The release kind (relations -25 with each, decol_path_legacy), on us
+		# only while the country forms.
+		set_variable = decolonization_path_planned
+		scope:decol_planned_next = {
+			remove_variable = decol_planned_stage
+			set_variable = decolonization_marker
+			form_decolonized_country = yes
+		}
+		remove_variable = decolonization_path_planned
+		clear_saved_scope = decol_planned_next
+		set_variable = { name = decol_planned_wait days = decol_planned_stage_days }
+		if = {
+			limit = { has_journal_entry = je_colonial_empire }
+			colonial_empire_refresh_display = yes
+		}
+	}
+	# Nothing left (or the rule is off): the programme ends.
+	if = {
+		limit = {
+			OR = {
+				NOT = { has_game_rule = decolonization_enabled }
+				NOT = { any_scope_state = { decol_planned_due = yes } }
+			}
+		}
+		every_scope_state = {
+			limit = { has_variable = decol_planned_stage }
+			remove_variable = decol_planned_stage
+		}
+		remove_variable = decol_planned_running
+		remove_variable = decol_planned_wait
+	}
 }
 
 colonial_empire_effect_round_table = {
@@ -2344,6 +2419,61 @@ decol_offer_clear = {
 # chose its ending.
 # Scope: country (the empire). $DAYS$: the peaceful modifier's length (a named
 # duration); $MONTHS$: the stability boost's.
+# Home rule (proposal "Decolonization 4"; D8 of the 2026-10-24 wars spec):
+# the territory leaves as a new country and becomes our protectorate the same
+# day, rather than fully independent. Scope: the empire; scope:decol_hr_state
+# the territory (the one .402 or .70 names). A protectorate of a distinct
+# people far from our land is a colonial subject (is_qualifying_colonial_subject),
+# so it keeps the entry running and takes the band's liberty-desire pressure.
+# create_diplomatic_pact makes it a protectorate at once from an effect, with
+# no acceptance or delay (evidence PR 2744, B2); the decol_home_rule
+# self-check reads it once a game. No Peaceful Decolonization and no chosen
+# release: the territory has not gone. Four months of +1 stability, half a
+# grant's. Relations with it +20 (decol_path_legacy); its settlers stay
+# (no exodus: they are still under our flag).
+decol_home_rule = {
+	set_variable = decolonization_path_home_rule
+	scope:decol_hr_state = {
+		set_variable = decolonization_marker
+		form_decolonized_country = yes
+	}
+	remove_variable = decolonization_path_home_rule
+	if = {
+		limit = {
+			scope:decolonized_new_country ?= {
+				is_country_alive = yes
+				is_subject = no
+			}
+		}
+		create_diplomatic_pact = {
+			country = scope:decolonized_new_country
+			type = protectorate
+		}
+		scope:decolonized_new_country = { set_variable = { name = decol_home_rule_of value = root } }
+		if = {
+			limit = { NOT = { has_global_variable = te_selfcheck_decol_home_rule } }
+			set_global_variable = te_selfcheck_decol_home_rule
+			if = {
+				limit = {
+					scope:decolonized_new_country = {
+						is_subject_of = root
+						is_subject_type = subject_type_protectorate
+					}
+				}
+				debug_log = "TE_SELF_CHECK OK decol_home_rule empire=[ROOT.GetCountry.GetNameNoFormatting] (create_diplomatic_pact made the released territory our protectorate the same day) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN decol_home_rule empire=[ROOT.GetCountry.GetNameNoFormatting] (the released territory is not our protectorate after create_diplomatic_pact: home rule frees it outright. Fallback: make the pact a day later from a hidden event on the empire, docs/testing/colonial-holdings-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+		}
+	}
+	add_modifier = { name = colonial_stability_positive_event months = 4 }
+	if = {
+		limit = { has_journal_entry = je_colonial_empire }
+		colonial_empire_refresh_display = yes
+	}
+}
+
 decol_chosen_release_rewards = {
 	if = {
 		limit = { NOT = { has_modifier = peaceful_decolonization_modifier } }

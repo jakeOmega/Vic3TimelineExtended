@@ -18,6 +18,7 @@ law_executive_tribunals = {
 
 	modifier = {
 		country_judicial_independence_ceiling_add = 10
+		country_judicial_independence_growth_add = 4
 		country_legislative_override_capacity_add = 1
 		country_authority_add = 50
 		# Nobody frees a dissident on a writ.
@@ -56,6 +57,7 @@ law_religious_courts = {
 
 	modifier = {
 		country_judicial_independence_ceiling_add = 40
+		country_judicial_independence_growth_add = 4
 		interest_group_ig_devout_pol_str_mult = 0.15
 		# Clergy staff the courts, paid from fees and endowments.
 		state_bureaucracy_population_base_cost_factor_mult = -0.05
@@ -90,6 +92,7 @@ law_statutory_courts = {
 
 	modifier = {
 		country_judicial_independence_ceiling_add = 70
+		country_judicial_independence_growth_add = 4
 		country_suppression_cost_mult = 0.1
 		state_bureaucracy_population_base_cost_factor_mult = 0.05
 		# Whoever makes the law has the last word (spec § 2.3): an elected
@@ -106,6 +109,16 @@ law_statutory_courts = {
 			add = 750
 		}
 
+		# A minor power in debt wants courts lenders trust (the score lowers
+		# its credit standing premium).
+		if = {
+			limit = {
+				NOT = { te_jud_paper_court = yes }
+				country_rank < rank_value:major_power
+				scaled_debt > 0.25
+			}
+			add = 20
+		}
 		# Half while the country holds an unreformed social law (#1877 trap 4, te_ai_law_weight_values.txt).
 		multiply = te_ai_mod_law_group_factor
 		add = te_ai_mod_law_group_offset
@@ -127,6 +140,7 @@ law_constitutional_review = {
 
 	modifier = {
 		country_judicial_independence_ceiling_add = 100
+		country_judicial_independence_growth_add = 4
 		country_legislative_override_capacity_add = -2
 		country_suppression_cost_mult = 0.25
 		state_bureaucracy_population_base_cost_factor_mult = 0.05
@@ -143,6 +157,22 @@ law_constitutional_review = {
 			add = 750
 		}
 
+		# By regime (item 4 of the 2026-12-18 proposals): a government that
+		# answers to nobody wants no court that could strike its laws down.
+		if = {
+			limit = { te_jud_paper_court = yes }
+			multiply = 0.2
+		}
+		# A minor power in debt wants courts lenders trust (the score lowers
+		# its credit standing premium).
+		if = {
+			limit = {
+				NOT = { te_jud_paper_court = yes }
+				country_rank < rank_value:major_power
+				scaled_debt > 0.25
+			}
+			add = 20
+		}
 		# Half while the country holds an unreformed social law (#1877 trap 4, te_ai_law_weight_values.txt).
 		multiply = te_ai_mod_law_group_factor
 		add = te_ai_mod_law_group_offset
@@ -163,6 +193,7 @@ law_judicial_supremacy = {
 
 	modifier = {
 		country_judicial_independence_ceiling_add = 100
+		country_judicial_independence_growth_add = 4
 		country_legislative_override_capacity_add = -3
 		country_suppression_cost_mult = 0.4
 		state_bureaucracy_population_base_cost_factor_mult = 0.05
@@ -191,6 +222,12 @@ law_judicial_supremacy = {
 			add = 750
 		}
 
+		# By regime (item 4 of the 2026-12-18 proposals): a government that
+		# answers to nobody wants no court that could strike its laws down.
+		if = {
+			limit = { te_jud_paper_court = yes }
+			multiply = 0.2
+		}
 		# Half while the country holds an unreformed social law (#1877 trap 4, te_ai_law_weight_values.txt).
 		multiply = te_ai_mod_law_group_factor
 		add = te_ai_mod_law_group_offset
@@ -209,6 +246,7 @@ law_algorithmic_jurisprudence = {
 
 	modifier = {
 		country_judicial_independence_ceiling_add = 60
+		country_judicial_independence_growth_add = 4
 		state_bureaucracy_population_base_cost_factor_mult = -0.1
 		# The capture (spec § 2.6): te_jud_refresh applies it while
 		# Algorithmic Governance is in force.

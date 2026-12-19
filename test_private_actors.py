@@ -437,7 +437,24 @@ class RowsTest(unittest.TestCase):
             terms.setdefault(h, []).append(t)
         # (ten: holding requests step 4 added an organization's local's, lc, which no row copies: the page's Locals
         # rows are the state card's kind-9 lines, te_pa_k_lc_mv)
-        assert len(terms) == 10, terms
+        # (eleven: the late-era holdings' Launch Provider, lch, te_pa_late_effects.txt; twelve: the Security
+        # Contractor, sec; thirteen: the Lobbying Office, lob; fourteen: the Data Platform, dat; fifteen: the Offshore
+        # Subsidiary, off)
+        assert len(terms) == 15, terms
+        # the late-era holdings: the sync calls te_pa_late_row, which copies each through te_pa_late_row_one = { H }
+        late_text = (ROOT / "common/scripted_effects/te_pa_late_effects.txt").read_text(encoding="utf-8-sig")
+        p = ParadoxFileParser()
+        late_parsed = p.parse_object(p.tokenize("{" + late_text + "}"))[0]
+        late_hs = [dict(items(v))["H"] for k, v in walk(late_parsed["te_pa_late_row"][1]) if k == "te_pa_late_row_one"]
+        assert late_hs == ["lch", "sec", "lob", "dat"], late_hs
+        # the Offshore Subsidiary's through te_pa_off_row: te_pa_late_row_one once known, its own zeros while secret
+        assert "te_pa_off_row" in late_parsed, "te_pa_off_row"
+        bodies.append(late_parsed["te_pa_off_row"][1])
+        late_hs = late_hs + ["off"]
+        for h in late_hs:
+            p = ParadoxFileParser()
+            bodies.append(p.parse_object(p.tokenize("{" + late_text.replace("$H$", h) + "}"))[0][
+                "te_pa_late_row_one"][1])
         # the privileges spec: the sync's two branches call te_pa_gen_pv_row_copy, the grants card's fields
         gen_text = (ROOT / "common/scripted_effects/te_pa_gen_effects.txt").read_text(encoding="utf-8-sig")
         p = ParadoxFileParser()
@@ -449,6 +466,10 @@ class RowsTest(unittest.TestCase):
         ca_text = (ROOT / "common/scripted_effects/te_pa_ca_effects.txt").read_text(encoding="utf-8-sig")
         p = ParadoxFileParser()
         bodies.append(p.parse_object(p.tokenize("{" + ca_text + "}"))[0]["te_pa_ca_row_copy"][1])
+        # the firms' account (the national balance sheet): the sync calls te_pa_bs_row_copy, the account's fields
+        brief_text = (ROOT / "common/scripted_effects/te_pa_brief_effects.txt").read_text(encoding="utf-8-sig")
+        p = ParadoxFileParser()
+        bodies.append(p.parse_object(p.tokenize("{" + brief_text + "}"))[0]["te_pa_bs_row_copy"][1])
         # Phase 2's Regional Blocs: the container branch calls te_rb_ca_row_copy, a bloc's own fields
         rb_text = (ROOT / "common/scripted_effects/te_rb_effects.txt").read_text(encoding="utf-8-sig")
         p = ParadoxFileParser()
@@ -615,14 +636,14 @@ class LedgerTest(unittest.TestCase):
                 # laws track 180-199 (the campaign for a law, te_pa_campaign_effects.txt), its Favor 200-229; the
                 # rivals' pressure 230-244 (issue #2160, te_pa_rivals_effects.txt); pa4's Favor requests (Invest Here,
                 # Keep the Peace) 245-254; a law that forbids monopolies 255-257 (issue #2202, te_pa_trust_effects.txt);
-                # Directed Privatization and Build Works 258-279 (2026-12-14, te_pa_pz_effects.txt);
+                # Directed Privatization and Build Works 258-279 (2026-12-14, te_pa_pz_effects.txt); the late-era
+                # holdings 280-300 (2026-12-19, te_pa_late_effects.txt: 280-296 used);
                 # a movement actor's own lines 301-479 (the chassis design § 7.6: its goals from 301, the chassis's
                 # 340-359; the organizations' 360-479, the organizations design § 21.20: te_pa_org_effects.txt); the
                 # privileges spec's 480-699 (a firm's grants and an organization's, te_pa_pv_effects.txt; 559 until
                 # the eight-a-side grants of 2026-12-08); a container actor's 700-999 (Phase 1's container host,
                 # te_pa_ca_effects.txt: its own 700-719, then Phase 2's and Phase 3's types)
-                self.assertTrue(verb <= 199 or 200 <= verb <= 279 or 301 <= verb <= 999,
-                                f"codes run 1-279 and 301-999, not {verb}")
+                self.assertTrue(verb <= 300 or 301 <= verb <= 999, f"codes run 1-300 and 301-999, not {verb}")
                 self.assertIn(str(verb), lines)
                 self.assertIn(lines[str(verb)], self.loc)
         self.assertIn(lines["fallback"], self.loc)
@@ -697,6 +718,22 @@ class RemovalTest(unittest.TestCase):
 
 class VersionTest(unittest.TestCase):
     """Review A's 4 and C's 7: numbers the generator gives by position are re-derived or lapse after a mod update."""
+
+
+    def test_an_incompatible_version_lapses_what_names_a_law_before_the_fresh_pick(self):
+        """#2217: te_pa_camp_law was never lapsed, so a campaign named whatever law took its old number, and the
+        fresh law pick read the ask's and the pledge's stale laws before they were cleared. All three go first."""
+        check = block(CORE, "te_pa_gen_ver_check")
+        stale = check[check.index("te_pa_gen_ver_stale = { VAR = te_pa_gen_ver }"):]
+        firms = stale[stale.index("every_company = {"):]
+        fresh = firms.index("te_pa_gen_ver_firm = yes")
+        for call in ("te_pa_move_ask_clear = yes", "te_pa_pledge_drop = yes", "te_pa_camp_drop = yes"):
+            self.assertLess(firms.index(call), fresh, call)
+        self.assertRegex(firms[:fresh], r"if = \{\s*limit = \{ has_variable = te_pa_camp_law \}\s*te_pa_camp_drop = yes")
+        self.assertIn("te_pa_drop = { VAR = te_pa_camp_law }",
+                      block("common/scripted_effects/te_pa_campaign_effects.txt", "te_pa_camp_drop"))
+        # the compatible branch still lapses nothing
+        self.assertNotIn("te_pa_camp_drop", check[:check.index("te_pa_gen_ver_stale = { VAR = te_pa_gen_ver }")])
 
     def test_the_country_check_runs_before_the_turns(self):
         monthly = block(CORE, "te_pa_monthly")

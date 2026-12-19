@@ -826,10 +826,12 @@ STARVATION_MILD = {"births": -0.7, "deaths": 0.6}     # starvation_penalty (vani
 STARVATION_SEVERE = {"births": -0.9, "deaths": 1.0}   # severe_starvation_penalty, x the starvation value (0.5-1)
 STARVATION_MILD_CAP = 0.5     # (threshold - severe threshold) x scaling factor: vanilla's comment
 # Pollution Impact's mortality line (vanilla code static modifier state_region_pollution_health's 0.5 plus the mod's
-# INJECTed 0.05), at full pollution: predict takes it x the region's pollution / POLLUTION_MAX (vanilla define).
+# INJECTed -0.25; #2273: it was +0.05, a fully polluted state's deaths +55%, about an eighth of Britain's deaths in
+# 1976, cut to aim at 5-8% of a heavily polluted industrial country's deaths), at full pollution: predict takes it x
+# the region's pollution / POLLUTION_MAX (vanilla define).
 # An approximation (2026-10-11): the engine's impact isn't pollution / 255 exactly. Yorkshire at 49.4 showed +8%
 # (this gives +11%), West Bengal at about 167-176 showed +32% (+36% to +38%). The census reads the real line.
-POLLUTION_HEALTH_MORTALITY = 0.55
+POLLUTION_HEALTH_MORTALITY = 0.25
 POLLUTION_MAX = 255
 # Phase 2 step 4 (plan §3 (a), owner amendment 2026-10-10): carriers whose birth or mortality lines stay on top of the
 # census's term have them on the on-top family's script-only types (state_demog_ontop_*), which under Full the census
@@ -936,7 +938,7 @@ DEATH_CAUSE_TAGS = {
         "modifier_frontier_raids", "algerian_state_raided", "crushing_the_cabaganem_modifier",
         "thus_unto_tyrants_modifier", "thus_unto_tyrants_capture_modifier", "mustard_gas",
         "war_wounded_civilian_assistance", "modifier_rebellion_horrific_reprisals", "zone_rouge",
-        "quilombo_destroyed_modifier", "nuclear_strike_aftermath", "tactical_nuke_aftermath",
+        "quilombo_destroyed_modifier", "nuclear_strike_aftermath", "tactical_nuke_aftermath", "nuclear_fallout",
         "ww_prolonged_war_exhaustion_modifier", "ww_devastation_modifier", "ww_ground_offensive_modifier",
     ),
 }
@@ -1002,6 +1004,11 @@ WOMEN_WORKER_PARITY = 0.5
 # more. The 0.0417 it gave No Women's Rights stays here, so a state under that law books families as before.
 FAMILY_BASE = 0.2417
 CHAIN_STEP, CHAIN_CAP = 0.02, 0.2  # per consecutive year of net inflow, at most
+# Labour migrants' least share of a migration, where refugees leave room for it (#1067, owner 2026-12-18: about 10%).
+# Families' weight stops short of it: with every transport tech and ten years of inflow it passed 1 - refugees, and at
+# war (CRISIS_AT_WAR) it did so from the first steamers, so a state's migrants had no workers at all. Refugees above
+# 1 - LABOUR_FLOOR still take the whole remainder.
+LABOUR_FLOOR = 0.1
 CRISIS_AT_WAR = 0.3               # refugees' weight while the owner is at war, before devastation and turmoil
 # ---- The residual's booking keeps the structure plausible (migrant booking, 2026-10-12) ---------------------------
 # docs/testing/demographics-migrant-booking-2026-10-12.md. The residual is the engine's own migration (its per-state

@@ -39,11 +39,11 @@ weekly income, more when the pool has built up and less when it runs low, and
 they keep spending when the income stops.
 4. Construction Sites turn the purchased good into construction points. They
 appear on their own in every state where construction is under way, and one
-always stands in your capital. Nobody builds them. A new site starts working
-about a month after it appears, once it has settled on its one laborer, and the
-sites that are already at work deliver your whole purchase meanwhile. The
-capital's site stands idle while other sites are at work and the capital builds
-nothing.
+always stands in your capital. Nobody builds or downsizes them. A new site
+starts working about a month after it appears, once it has settled on its one
+laborer, and the sites that are already at work deliver your whole purchase
+meanwhile. The capital's site stands idle while other sites are at work and the
+capital builds nothing.
 
 Each purchase is capped at what its queue can use that week: at most one week's
 maximum progress for each level in the queue. Construction efficiency makes a
@@ -348,6 +348,12 @@ Construction holds its strength, neither growing nor shrinking. Investors keep
 spending the pool on the private queue throughout, a 24th of it a week or as
 much as the queue can absorb, whichever is less.
 
+Overinvestment also comes without a long queue, once the pool holds more than
+twice your yearly GDP, and lasts until the pool is back down to a year's GDP.
+A country whose investors earn abroad but can't build at home, for want of
+workers, would otherwise keep paying into a pool nobody spends. What the pool
+already holds stays there for investors to spend once they can build again.
+
 Investors in an economy this large also build in bigger steps. Once a country's
 investors keep the private queue full and queue about 800 building levels a
 month in their own country, each building they choose to expand there grows by
@@ -360,8 +366,8 @@ spends as much; the game only has far fewer investment decisions to work out
 each week, which is what makes late-game weeks pass faster. The cost is that
 these investors place fewer levels abroad and buy fewer government-owned levels,
 because both still go one at a time and the queue fills at home first. It stops
-when the investors queue fewer than 400 levels a month at home or no longer fill
-the queue, and the Batched Private Investment game rule turns it off.
+when the investors no longer fill the queue, and the Batched Private Investment
+game rule turns it off.
 
 ## Adaptive standard-of-living expectations
 
@@ -739,8 +745,8 @@ workers or a concession, is its own and takes nothing more from the pool, and a
 firm dissolved returns its Funds to the pool. What a firm keeps back is its
 Investment Reduction, money your pool does not invest: its Funds hover gives it
 at last quarter's rate, as a yearly sum and as a share of the pool's income, and
-the Investment Reduction line in the tab's overview gives the total for all your
-firms.
+the kept-back line of the firms' account in the Year in Brief gives the total for
+all your firms.
 Connections, from 0 to 100, are its reach into government: they grow with its
 years and while its executive's interest group is in government, fade a little
 each quarter, and pay for stalling or speeding a law and for a captured
@@ -758,7 +764,7 @@ an exposure costs it 15.
 Market Power, from 0 to 100, is how far a firm can set its own prices: its hold
 on your market times its reach. Hold is its share of what your market consumes
 of its good, the levels of its building types it owns over all such levels in
-your market, less what the market imports. A firm counts only its levels inside
+your market, less what the market imports beyond what it exports. A firm counts only its levels inside
 your market: no game figure says where a firm's levels stand, so its levels of
 each building type are split in and out of the market as your country's
 investors' levels of that type are. It never counts more of a type than your
@@ -789,12 +795,11 @@ firms and how many are prospering and failing; Market Power names the firm with
 the most and its figure, and the goal most of your firms pursue; Organizations
 counts your organizations and gives the furthest stage any has reached and the
 highest militancy among them; Regional Blocs counts your blocs and gives the
-highest Regional Leverage among them. Under the boxes, two lines give what your
-firms keep back from the investment pool and the research they funded over the
-last year, and another counts any criminal network. While one of your firms has a petition under way, the petition
+highest Regional Leverage among them. Under the boxes, a line counts any
+criminal network. While one of your firms has a petition under way, the petition
 box sits under the overview (see [Petitions and the state's
 actions](#petitions-and-the-states-actions)). Under it come the Year in Brief,
-Standing Orders, which holds the two policies that act on your firms each month
+Standing Orders, which holds the three policies that act on your firms each month
 without a click (also under that heading), and last What Our Actors Want, while
 an actor wants something. Then Firms lists one line per
 firm: its company's icon (hover for the company, click to open it), its name,
@@ -893,6 +898,18 @@ the most of it and how much, and counts apart what was done by authors still
 unknown. The tax line adds an estimate of the revenue lost to tax refusals,
 parallel administrations and attacks on tax offices.
 
+Under those lines, the firms' account sums what your firms cost and gave the
+country over the same year, each figure measured as the money or the work moved:
+what they kept back from the investment pool, what the treasury paid them
+through Tax Exemptions, relief lines and Guaranteed Procurement, what they paid
+it through the Levy and the Golden Share, the tax lost to offshore subsidiaries
+you have exposed, and the net of those; then the
+research they funded, the levels they built through Build Works, and how many
+ran a laboratory as the year ended. One line a firm gives its own net, with the
+rest in its hover. Compare a firm's line the year before and the year after you
+favor or restrain it to see whether the change paid off. Hovering the kept-back
+and research lines also gives their current rates.
+
 The Ledger, collapsed until you open it, lists the last 20 things your firms
 did, newest first: a new goal and why, a new executive, a firm failing or
 reaching Market Power 40, a firm founded or dissolved, a change of
@@ -910,8 +927,8 @@ petition box's and Standing Orders' buttons and the arrows to firms' pages. The 
 ### Posture toward a firm
 
 Three buttons at the head of each firm's page in the Private Actors window,
-Favor, Tolerate and Restrain, set your posture toward it. The posture in force is grayed, and a change goes in the
-ledger.
+Favor, Tolerate and Restrain, set your posture toward it. The button of the posture in force is drawn pressed inside a bright
+frame, and a change goes in the ledger.
 
 | Posture | What it does |
 |---|---|
@@ -935,7 +952,9 @@ A **privilege** is a standing arrangement that favors one firm or
 organization, and a **liability** one that restrains it. Each actor's page has
 a Privileges and Liabilities card with a tile for each grant, lit while the
 actor holds it and marked Available in green or Unavailable in red by whether
-you can act on it now. Click a tile to see what the grant would do under your laws, in
+you can act on it now. On a firm's card the grants an AI government
+never makes (ten of the sixteen) sit behind a More Grants row, which opens on a
+click and shows anyway while the firm holds any of them. Click a tile to see what the grant would do under your laws, in
 three parts (on granting, each year while it holds and as it ages), with
 today's figures beside the figures with the grant in force, and the buttons
 that grant, impose, revoke and lift it. A tile's name can differ from the
@@ -1052,13 +1071,18 @@ National Champion.
 ### Holdings and their strength
 
 Every holding a firm has (a cartel, a captured regulator, a press, a
-foundation, a laboratory, a company town, a concession) has a strength from 0
+foundation, a laboratory, a company town, a concession, a launch provider, a security contractor, a lobbying office, a data platform, an offshore subsidiary) has a strength from 0
 to 100, which the firm buys and keeps. Each point costs more than the last,
 five times the first at 50 and seventeen times at 100, and the upkeep each
-quarter rises with the strength; both rise as the world grows richer. Each
-quarter a firm pays its upkeep first, then buys up to three points a holding,
-the holding its goal needs first, with no more than half of that quarter's
-income and never into the year's upkeep it keeps in reserve. At its turn, a
+quarter rises with the strength. Both follow prices in the firm's own
+country: half its wages, which rise with its GDP per person, and half the
+goods an office needs, which rise with how developed the world's median person
+is. A firm in a rich country pays more, but its income grows faster, so it
+can still buy more than a poor country's firm. Each quarter a firm pays its
+upkeep first, then buys up to three points a holding, the holding its goal
+needs first, with no more than half of that quarter's income and never into
+the year's upkeep it keeps in reserve. A firm whose Funds have reached their
+cap spends everything above that reserve instead. At its turn, a
 firm that isn't saving up for a move puts what it holds above that reserve into
 points, up to 10 a holding. A holding left unpaid loses 5 a year. The captured
 regulator is bought and kept with Connections instead.
@@ -1074,8 +1098,42 @@ wears down 5 a year. The ceiling starts at 40, 20 higher for a Favored firm and
 | Press | 20 higher under Protected Speech, 10 under Right of Assembly, 20 lower under Censorship; higher the more its law at stake weighs on its sector |
 | Foundation | Higher with an executive of a reforming, humanitarian or religious bent, lower with a market-liberal or authoritarian one; 20 higher in a state where fewer than half can read |
 | Laboratory | 20 higher with a Ministry of Science and under Strict IP Protection, 20 lower under Minimal IP Protection or Open Source Innovation |
-| Company Town | Up to 20 higher by the firm's share of the building levels in the town's state, the full 20 at half or more; a harsh one no more than 40 under Worker Protections or Right to Associate |
-| Concession | 20 higher on your subject, Investment Rights or your power bloc's Foreign Investment, 10 on Corporate Concessions, and 4 higher where you have an interest in its region |
+| Company Town | Up to 20 higher by the firm's share of the building levels in the town's state, the full 20 at half or more; a harsh one no more than 40 under Worker Protections or Right to Associate; 10 lower for each of Mass Media, Computer Networks, Globalization, Rapid Deployment Forces and Space Exploration you have researched, up to 30 |
+| Launch Provider | 20 higher while you run a Space Program and 20 higher with Reusable Rocketry; 0 without a Space Program |
+| Security Contractor | 10 higher for each concession its firm holds, up to 20, and 10 higher while you are at war |
+| Lobbying Office | 20 higher with no electoral finance law, 10 under Unregulated Donations, 10 lower under Donation Limits, 20 lower under Publicly Funded Elections |
+| Data Platform | 20 higher under Intrusive Surveillance, 10 under Minimal Privacy Protection, 20 lower under Strong Privacy Rights; 10 lower under Net Neutrality |
+| Offshore Subsidiary | 20 higher under Laissez-Faire, 20 lower under Command Economy or Cooperative Ownership; 20 lower under Investment Screening, 10 lower under Special Oversight |
+| Concession | 20 higher on your subject, Investment Rights or your power bloc's Foreign Investment, 10 on Corporate Concessions, and 4 higher where you have an interest in its region; a trading post 10 lower for each of those five late technologies its firm's country has researched, up to 30 |
+
+A launch provider is a late-era holding: once you have Space Exploration and a
+Space Program, an aerospace, electronics or arms firm can found one, first among
+firms seeking A Technical Lead. Your strongest provider raises your Launch
+Capacity output by up to 20%, and while you run the program its firm's Funds
+grow up to 25% faster.
+
+A security contractor is another: once you have Rapid Deployment Forces, a
+firm that holds a concession or makes arms can found one, first among firms
+seeking Security of Its Assets Abroad. It cuts the Trouble at each of its
+firm's concessions by up to half.
+
+A lobbying office opens to any firm once you have Mass Media, first among firms
+seeking A Friendly Law. The firm's campaign money on a law, its own campaign or
+its side of the law you are enacting, buys up to twice as much.
+
+A data platform opens to media, finance and high-technology firms once you have
+Computer Networks, first among firms seeking Dominance. It adds up to 15 points
+to its firm's Market Power. Under Intrusive Surveillance your strongest platform
+also raises your Intelligence Capacity by up to 10%.
+
+An offshore subsidiary opens to any firm whose Funds stand at half their
+capacity or more once you have Globalization, first among firms fighting for
+Survival. It is secret: you don't see it until it is exposed, by the same
+chances as the firm's other secrets. Meanwhile the firm keeps up to 25% more of
+each quarter's Funds, and your treasury loses the same sum, though all your
+firms' subsidiaries together cost no more than 0.5% of your GDP a year. Once one
+is exposed, its card shows the tax it costs you, the firms' account counts it,
+and you can Order It Closed at the cost of a hostile act.
 
 The tooltip on a card's ceiling adds it up for that holding: the base, your
 posture, each law by name, the holding's own terms and any rivals' pressure, in
@@ -1313,12 +1371,13 @@ before its ten years are out. An AI government keeps its charters only when one
 of the chartered firms is Favored.
 
 Standing Orders, on the tab, carry two of these out every month so you don't
-have to. Each costs what its button costs, each line it adds to the ledger says
+have to, and a third sets your postures. Each costs what its button costs, each line it adds to the ledger says
 it came by standing order, and the verdicts and exposures come as usual.
 
 | Order | Settings | What it does |
 |---|---|---|
 | Bring Suits | Off, At 60%, At 75% | Sues every firm that isn't Favored and holds a proven cartel that your law forbids, once your chance in court reaches the setting. It skips a firm National Champion Exemption covers, one already in court and one still immune after winning. The suit starts at No Pressure; press the court yourself |
+| Posture Doctrine | Settings opens its window: None, Hands Off, Trust-Busting, National Champions, Corporatist Bargain, Custom | Sets the posture of every firm that follows the orders, each month (below) |
 | Oversight | Off, On | Keeps an inquiry open on every Restrained firm and organization, each at its own Inquiry's cost, and audits the regulator over each firm with a cartel whenever an audit can be made. Inquiry on those firms and organizations is closed meanwhile, since the order keeps one open |
 
 Bring Suits at 75% sues only the cases you will very likely win; at 60% it
@@ -1326,9 +1385,27 @@ also sues the closer ones, and loses more of them. Oversight suits a country
 that restrains many firms or organizations: each stays under inquiry, at an Inquiry's cost once a
 year.
 
+The Posture Doctrine sets your firms' postures by rule, for free. Under None
+(the default) you set every posture yourself. Hands Off tolerates every firm.
+Trust-Busting restrains every firm with a cartel or Market Power of 40 or more.
+National Champions favors every firm with Market Power of 30 or more. Corporatist
+Bargain favors firms whose executive's interest group is in government and
+restrains those whose group is marginalized, much as an AI government does.
+Custom lets you tick those rules on and off and set both Market Power lines
+yourself, in steps of 5; changing any rule switches the doctrine to Custom. A
+restraining rule wins over a favoring one, and a firm no rule covers is
+Tolerated. Paired with Oversight, Trust-Busting keeps every big firm under
+inquiry. Setting a firm's posture by hand on its page takes it out of the
+doctrine (its page reads Posture by Hand) until you press Follow Orders there.
+The window's **Let the doctrine answer petitions** switch, off by default, also
+hands the doctrine the petitions of the firms it governs: when one falls due,
+it is answered as an AI government would answer it, mostly by the posture the
+doctrine gave the firm, with no event, and a notice and the ledger say what was
+decided and why. You can still answer early from the petition box.
+
 The orders are the rule, and each firm's or organization's page can make an
 exception: under its posture, Follow Orders (the default) leaves it to the
-orders, and Exempt takes it out of both, so neither order acts on it and you can
+orders, and Exempt takes it out of all three, so no order acts on it and you can
 open an Inquiry into it by hand. A suit or an inquiry already under way runs its
 course either way. The tab counts how many you have exempted.
 
@@ -1455,6 +1532,9 @@ hold:
 | Keep the Peace | Pays a year's welfare at its works now, then for five years breaks no strike, openly or in secret, and builds no harsh company town nor turns its town harsh; a harsh town it holds stands. Grayed under Corporatized Unions or Factory Councils, where no firm breaks strikes | 15, plus half of that if its executive leans against paternalism, plus half where your Labor Associations law lets strikes be broken openly, less a quarter where only in secret or a court bars it |
 | Invest Here | Asked from a state's own card, where Ask a Firm's Invest button lists your firms that could build there. For ten years the investors weigh its building types in that state as they would where it holds a concession. One state a firm at a time; ends early, with no refund, if the state leaves your country | 20, plus half of that where the state has none of its buildings or the resources they need, plus half under Laissez-Faire, less a quarter under Interventionism or Dirigiste Policy |
 | Leave Them Be | For five years it presses none of its rivals' holdings; pressure it has already laid fades as usual. A way to shield the firms you favor from a rival you can name. Grayed for a firm that could press no one now | 10, twice that while its goal is Dominance |
+| Share Your Research | For five years its research, its laboratory's included, goes into the technology you are researching before any of its own choosing. Grayed for a firm that does no research, or whose research already goes to yours first (a Favored firm, or every firm under State Intellectual Property) | 15, plus half of that while its goal is A Technical Lead, plus half under Strict IP Protection |
+| Drop the Petition | The firm withdraws the petition it has before you. It goes unanswered with no ruling against the firm: no Grievance, and no wait beyond the usual year before any firm may petition again | 10, twice that for a petition for relief |
+| Withdraw from a Concession | Asked from the Withdraw button under one of its concessions on the firm's page. The firm gives that concession up as a firm that complies with a Forbid does, and the Involvement it built there is taken back, but no Grievance comes of it | 15, plus up to that again by the concession's strength (a full concession doubles it) |
 | A company town, a foundation or a laboratory on request | Asked from a state's own card, where Ask a Firm lists your firms for each kind. The firm founds the holding there and pays the cost from its own Funds; a town is always mild, and a new one comes with a year's welfare for its workers there. A town needs some of the firm's buildings in the state, and a state holds one town and one foundation. A firm that already keeps one of that kind founds another beside it. A firm can be asked for each kind once a year | 10 for a town or a foundation, 12 for a laboratory. Each of these adds a share of that base: 50% if the firm would not found one now on its own; up to 100% the fewer of its buildings the state has against the state of its works (for a foundation, the smaller of that and how far the state's literacy is above your least literate state without one; for a laboratory, half of it); 50% outside an incorporated state; 50% for each one of that kind the firm keeps at or above the number its size allows |
 | A concession on request | Asked from a foreign state's card, where your country holds a legal basis for the firm (investment rights, a subject, your power bloc, the open world, a frontier, or a Corporate Concessions article). The firm opens a concession there and pays the opening cost | 15. Each of these adds a share of that base: 50% if it would not open one now on its own; up to 100% the poorer the site against the best its own search has found; 50% where the state has none of the buildings it looks for; 50% for each concession on a legal basis at or over its size's limit |
 
@@ -1468,8 +1548,8 @@ the scandal is yours too: your legitimacy falls by 5 for five years, or 10 if
 you asked under Publicly Funded Elections, one scandal at a time; the hover
 warns of this beforehand. Under Command Economy or Cooperative Ownership your
 firms keep no money of their own, so Ease the Cartel, Back the Groups in
-Government, Keep the Peace, Invest Here, Leave Them Be and the holdings on
-request are grayed (and a term
+Government, Keep the Peace, Invest Here, Leave Them Be, Share Your Research
+and the holdings on request are grayed (and a term
 of Keep the Peace or Invest Here in force ends); Stand Down and Back This Law's
 stand-down and speed still work. An AI government asks at most once a quarter:
 it backs a law with the largest firm against it, eases a cartel whose good sells
@@ -1520,7 +1600,8 @@ on its page.
 
 A firm seeking Dominance, Cheaper Inputs or Security Abroad, or a large firm
 with its holdings built up, may build a level of one of its own building types
-that it will own, one your country has the technology for. Dominance looks at home and in its concessions' states, the
+that it will own, one your country has the technology for, and abroad one the
+host has the technology for too. Dominance looks at home and in its concessions' states, the
 other two only where it holds a concession, and a large firm at both. It pays
 10% of the cost from its Funds above a year's upkeep (15% while Restrained) and
 takes the rest from your investment pool, never more than half of the pool. The
@@ -2483,7 +2564,7 @@ button back to your own. The tab ends with an Open Journal Entry button.
 ![The Strategic Reserve tab of the Market panel: the overview (the hub, purchases and sales income) above the Reserve Inventory, with the Grain row expanded to its figures and its Fill by Month chart, then the other goods' rows.](images/strategic_reserve_tab.png)
 
 The overview at the top is always shown, as four boxes. Hub has the hub's
-icon at full color while the hub is fully staffed, marked Hub Operating, and
+icon at full color while the hub is fully staffed, marked Operating, and
 dimmed and marked Understaffed below that; hover it for the staffing. Under the
 word is the Cap, how many units of each good the hub may move in a week (hover
 it for where that comes from). Blocked counts the goods that are full, or empty

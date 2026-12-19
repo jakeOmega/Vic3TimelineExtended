@@ -2,30 +2,6 @@
 
 What the next play-test of the space race should look at. In-game checks don't gate the merge (CLAUDE.md, "In-game checks"). Launch windows and orbital debris have their own list in `docs/testing/global-commons-playtest.md`.
 
-## Progress in months (2026-10-25)
-
-Every event that moves a milestone's progress moves it by whole months of the programme's pace, recorded when the event fires (`docs/systems/mod_systems/space_race.md` → Space Race → *Progress in months*). Nothing here rests on an unverified engine fact (the pace is a `set_variable` of a script value, the amount an inline script value in `change_variable`), so there is no self-check; these are display and feel checks.
-
-1. **A setback's tooltip.** Run a milestone at a pace you can read on the overview (the headline's "+N/mo"), then fire a setback (`event te_debug_space_race.1` option j, or wait for the roll). Each option reads "Lose N months of this milestone's progress (-X)", with X = N × the pace to one decimal, and not 0. A minor setback (Safe or Standard) offers 1 to 4 months, an Ambitious failure 4 to 6. On Ambitious the pace, and so X, is half again as large.
-2. **The bar drops by what the tooltip said.** Pick an option and read the milestone's progress before and after: it falls by X, or to 0 when the milestone had less than X. On Solar System Colonization with fleets staged in orbit (more than one goal of progress), it falls by X and never by more than one goal.
-3. **Funding while the event waits.** With a setback open, cut every milestone's funding to 0, let a day pass, and pick an option: the tooltip and the loss still use the pace from when the setback struck. The same for a windfall (event `.49` or `.50`) after raising funding.
-4. **Windfalls.** An in-progress event (`.30`, `.40`, `.49`, `.55`, …) reads "+N months of mission progress (+X)" and every milestone it names gains X. The gambles (`.44.b`, `.46.b`, `.54.c`) show each outcome's months under its chance.
-5. **The notice.** When another power completes a milestone, the notice's first option reads "+1 month of mission progress" and moves every milestone we have under way by our pace.
-6. **The panel's text.** How the Space Race Works → Setbacks describes months, not percentages, and the Setback Risk concept says a setback loses some months of progress.
-
-## The Space Race tab between milestones (2026-10-25)
-
-The Timeline Extended window's Space Race tab stays open once the country is in the race, and opens with Space Powers and Orbit (`docs/systems/mod_systems/space_race.md` → Space Race → *The tab's own sections*). No self-check: everything here is display, and each item fails visibly (an empty row, a raw key, a blank name). Three accessors are new to the mod and are named with their fallback.
-
-1. **The tab stays open.** Complete Suborbital Flight with Orbital Flight not yet possible (no Guided Missiles): the tab stays enabled, its Milestones note shows, and How the Space Race Works is still at the foot. Start Orbital Flight: the note goes and the milestone's block appears.
-2. **Our row (`GetPlayer.GetCapital` as a datacontext: new).** The first Space Powers row names us, with our programme's eight icons matching the overview's Programme row and "<milestone>: N%" equal to that milestone's own progress. If the row is blank, store our capital in the monthly refresh (an `sr_power_self` slot) and read it like the others.
-3. **The other powers.** Before the first monthly pulse after the tab opens (or on a save from before this change), the note "listed from the start of next month" shows; after it, the rows. Each row's name, icons and hovers are that power's, in the third person ("achieved, first in the world"); the estimate's band is the Rivals rows' for the same rival and milestone (open a milestone we both run and compare). Since audit SPC-9 every power is a row (see the next section).
-4. **The debris row on the tab.** Its loc now roots on `GetPlayer` instead of `JournalEntry.GetCountry`: it reads the same in Mission Control and in Orbit, hover included.
-5. **The last strike (`global_var:<country> = { save_temporary_scope_as }` printed through `SCOPE.sCountry`: new).** Strike someone (at war, with Guided Missiles and a Space Program), then hover Anti-Satellite Strikes So Far: "The last: <us> struck the satellites of <them>, 0 months ago". If the names are blank, print each country from inside its own `global_var:` scope (`[THIS.GetCountry.GetName]`, the Cultural Hegemony leaderboard's form) on two lines.
-6. **Our satellites.** On the target's side (switch to it, or have an AI strike us): Disrupted, with the months left and the modifier's effects on hover; after the disruption, Intact with the cooldown's months; with no Space Program or orbital megaproject, None in Orbit.
-7. **Our strike (`IsValid` read from loc, where the window's tab tooltips read it from `.gui`).** Not Ready before Guided Missiles or with no Space Program, the hover listing what is missing with ticks and crosses; Ready after, the hover listing every enemy with something in orbit, a struck one marked with its months.
-8. **Cost.** Late game, with Space Powers and Orbit open, the frame rate holds (the rows read a code and the icons' values per frame; Our Satellites walks our buildings).
-
 ## The GUI audit wave (2026-10-27)
 
 The space race panel's share of the GUI and localization audit (`docs/audits/gui_audit/space_seabed.md`, SPC-1 to SPC-19). Colonization's own items are in `docs/testing/solar-colonies-playtest.md` under the same date, the Seabed tab's in `docs/testing/global-commons-playtest.md`.
@@ -36,38 +12,11 @@ The space race panel's share of the GUI and localization audit (`docs/audits/gui
 |---|---|---|---|---|
 | `TE_SELF_CHECK OK sr_powers_list country=… powers=N listed=N` | once a game, the first monthly refresh of a player in the race with 2 to 40 other powers | the Space Powers list holds every other power: `ordered_country` with `min = 0`, `max = 40`, `check_range_bounds = no` walked the whole field, so the Rivals lists, built the same way, do too | `listed` differs from `powers`: the walk stopped short (or went past) | go back to fixed slots filled one position at a time (`ordered_country` with `position = N`, the count checked first), as `sr_power_slot` / `sr_rival_slot` did before audit SPC-9 (git history), and draw them as rows again |
 
-### Checklist
-
-1. **Space Powers and Rivals as lists (datamodels of capitals, `Scope.GetState` then `State.GetCountry` on each item: new in this combination).** With three or more other powers in the race, Space Powers shows every one as a row, furthest along first, each with its name, its eight icons and its band; nothing reads "+N more". A milestone's Rivals lists every rival the same way, each with its bar, marker and band in words. If the rows are blank or show one power over and over, the accessor chain failed: go back to the slots (the self-check's fallback).
-2. **The rows' hovers (`GetPlayer` inside an item's tooltip).** Hover a rival's row: its name, the estimate concept, the band and the marker, with figures, not blanks. Hover a power's name and its icons: third-person states and the achieved count.
-3. **Before the first refresh.** On a save from before this change, or the first month of a milestone: Rivals reads "No other power is working on this milestone at the moment" until the next month, then the rows; Space Powers reads "listed from the start of next month".
-4. **The tab's order (owner, 2026-10-27).** The tab opens with the running milestones, each with its overview, Mission Control and Rivals, then Space Powers, Orbit and How. The debris row shows once, in Orbit, not in the tab's Mission Control; the journal entry's own Mission Control still has it.
-5. **Greyed buttons say why (`IsValidTooltip`, a break, `ExecuteTooltip`).** Hover a greyed Safe or Ambitious, Funding −/+, Emigration −/+ at its end, Launch with an empty reserve, Auto, a build-mix button: the requirements first, ticked or crossed, worded as requirements ("The fleet is not refitting"), never a raw trigger name; then what the button does.
-6. **Concepts.** In the colonization tooltips, the concept names (Module, Space Fleet, Ship Role, Space Command, Drive, Launch Window, Colony Autonomy, Free Colony, Blockade, Integrity, Marines, Program Estimate, Colony Fleet, Anti-Satellite Strike) are links; the Defenses tooltip leads to Space Fleet, then Ship Role, then each role (Warship, Rapid Response Ship, Siege Ship, Assault Carrier, Tender) and Space Command. Each build-mix button's hover names its role as a link, and a plural link ("Siege Ships") reads right.
-7. **Type sizes (17 rows, 20 headings, 16 overview).** Nothing elides at 100% UI scale in the overview (Safe and Ambitious now carry the weekly cost on a second line), the fleet and location rows, the module cells, the queue and the Colony Fleets rows. Note any "…" with the text it cut.
-
-## The GUI audit backlog: colors carried inline (2026-10-27)
-
-`unmarked_hover_audit` went into CI on 2026-10-27, and the Space Race's status words and figures with a hover took `default_format = "#tooltippable"` from their type, with their color moved inline into the loc or the generated row (`#R Blockaded#!`, `#v …#!`). On 2026-10-30 the owner retired the rule and the audit (`gui_style_guide.md` rule 3: vanilla underlines almost none of its hovers) and the Space Race panel lost its underlines; the colors stay inline.
-
-1. **Colors without underlines.** On the Solar System, Colonies (People, Defenses) and Fleets views, look at a red status word (Blockaded, Occupied, Battle), a grey Ruined, a highlighted figure (a colony's people, a fleet's strength) and a plain one (Δv, supply). Each keeps its color (red, grey, the value color) with no underline, and its hover still opens. If a word shows cream, its inline color lost to the textbox's format: put the color back in the textbox's `default_format`.
-2. **Approach tooltips.** Hover Safe and Ambitious on a running milestone: the line of framing, then the approach modifier's own lines (risk −50%, or progress +50%).
-
 ## The Space Program in the capital (2026-11-03)
 
 The Space Program now stands in its owner's capital (`sr_space_program_site`, `space_race_triggers.txt`: `owner.capital ?= THIS`), for every country. It was the market capital of a market the owner led, so a customs-union member could never found one.
 
 1. **Founding it as a customs-union member.** As a great or major power in another country's customs union, with Guided Missiles: Found a Space Program is possible, and the building appears in our capital, running Earth Orbit, and still stands two months later (the monthly `remove_invalid_buildings` sweep spares it).
-2. **A market capital that is not the capital.** As the USA (market capital New York, capital Washington), found one: it stands in Washington. The build menu lists only the capital, and the greyed reason on other states reads "This state is our capital".
-3. **Space Command's tie.** With two Space Commands of the same size after an annexation, the one in the capital stays.
-
-## One report per loss, one notice per achiever (#448, listed 2026-11-12)
-
-Two checks carried from #448 (the fixes of #441). Since 2026-11-06 a programme loss concludes the milestones it hits (the section below), but the report is still queued once (`sr_report_program_loss`), so the first check stands as it was written.
-
-1. **One Silent Gantry for one loss.** Run two milestones (Suborbital Flight and Orbital Flight), then remove the Space Program (`event te_debug_space_race.1`, option l). Exactly one The Silent Gantry opens, about five days after the first entry fails, and it lists both milestones. Two popups: the entries' failures fell more than five days apart, or `sr_program_loss_report_queued` did not hold.
-2. **Two named notices from a dotted list target.** `event te_debug_space_race.1`, option k: two other powers report Suborbital Flight. Fourteen days later two Eclipsed (`space_race_events.20`) open, each naming its own power. One popup, or a blank name: `add_to_variable_list`'s `target = scope:sr_achiever.capital` did not take the dotted chain (`sr_notify_milestone_achievement`); save the capital as a scope of its own first.
-
 ## An idle Solar System Colonization's approach (2026-11-06, #1472)
 
 Solar System Colonization's entry stays open for its colonies after its programme stops, and its approach declarations now also need the programme billed (`sr_milestone_billed_solar_colonization`), as its cost and funding declarations already did.
@@ -87,22 +36,7 @@ A lowered Space Program method or a lost building fails every milestone the laun
 
 ### Checklist
 
-1. **A lost building.** As a great or major power running Suborbital Flight (or Orbital Flight), push it to 90% (`event te_debug_space_race.1`, option a), then remove the Space Program (same event, option l). Within about nine days The Silent Gantry fires and lists the milestone as closed; the entry is gone from the journal. Found a Space Program again (the decision). Within two months the milestone is back in the journal at 0%, funding 1 and Standard, and `debug.log` has `TE_SELF_CHECK OK sr_closed_record milestone=suborbital` (at the add), then `TE_SELF_CHECK OK sr_reentry milestone=suborbital` a month later. If it is back within a month of the decision with no `sr_closed_record` line, read `TE_SELF_CHECK BROKEN sr_closed_record`: the engine brought it back itself.
-2. **A refit.** Running the Moon Landing (Moon Mission), switch the Space Program to Earth Orbit in the building panel: Program Discontinued fires and lists the Moon Landing (and the Deep-Space Probe if it ran). Switch back to Moon Mission (or take Begin the Moon Mission): within two months the Moon Landing runs again from 0%, and the landing-site choice is not asked a second time (`sr_moon_landing_choice_made`).
-3. **One entry, not two.** Drop below major power while a milestone runs (it deactivates and keeps its record, as before), then regain the rank: the milestone comes back within two weeks, as before, with no `sr_reentry` line and one entry in the journal. Two entries: the pass added on top of a record; its `has_inactive_journal_entry` test did not hold.
 4. **Colonization without a colony.** With no colony yet and Solar System Colonization running, lower the method below Solar Colonization: the programme closes (its whole staged fleets are kept, `sr_launch_banked_fleets`). Raise it again: within two months the programme runs again, and its next launch month restores the banked fleets.
-5. **The AI.** In an observer game into the 2000s, note any `TE_SELF_CHECK` line for `sr_reentry` or `sr_closed_record`: an AI that refits its Space Program down and back up should get its milestones back the same way.
-
-## First and later completion outcomes (2026-11-12, #1433)
-
-Each milestone from Suborbital Flight to the Interstellar Probe has two completion outcomes, first and later, ahead of the failure outcome (`je_space_race.txt`; `docs/systems/mod_systems/space_race.md` → *"The First" Bonus*). Offline checks cover the script; these need the game.
-
-1. **The panel.** Open a running Suborbital Flight before anyone has finished it: the outcomes list reads First into Space, Edge of Space Reached, then the failure. Each shows its trigger (the goal, then "No other country has achieved this milestone yet" or "Another country has already achieved this milestone") and its reward modifier under its effect header. The first outcome's trigger line is met and the later one's is not.
-2. **First.** Finish it first (`event te_debug_space_race.1` to push progress): the entry concludes through First into Space, the concluded page reads "... ahead of every other country", and the reward is `sr_first_suborbital`.
-3. **Later.** In another game, or as a second power, finish a milestone another country has already finished: the entry concludes through the later outcome with the old conclusion text, and the reward is `sr_<m>`.
-4. **A tie.** In an observer game, if two powers finish the same milestone on the same update, note which outcome each concluded through and which reward each holds. Expected: only one holds `sr_first_<m>`, whatever the outcomes say. If both concluded through first, the second's concluded page claims a first it did not win (its reward is still the later one); record how often, so the owner can judge whether that is worth a fix.
-
-
 ## The AI's Space Program budget (2026-11-15)
 
 An AI country's Space Program now runs the dearest mission whose bill is within 10% of its government's fixed income, is stepped down after six monthly reviews over 20%, drops to Earth Orbit in default or under the bankruptcy modifier, and waits five years after a step-down before it climbs again; a fifth production method group, Mission Limit, holds the engine's own method AI to that ceiling, and a mission the engine moves past it anyway is stepped back at the next monthly review. Since 2026-11-16 (owner) a milestone past 75% holds the six-month step down while its progress can move, for at most three years past the six months, an AI that can't pay even for Earth Orbit for a year pulls its program down, founding takes the same means test, and no panel shows the Mission Limit row (`docs/systems/mod_systems/ai.md` § Space Program Mission Budget). `test_ai_space_mission_budget.py` covers the script; these need the game.
@@ -117,86 +51,39 @@ The AI telemetry probe (#1848) counts every production method change into its ow
 
 ### Checklist
 
-1. **An existing save.** Back the save up first. Load a save from before this change with a Space Program running Moon Mission or higher, the player's or an AI's, and open the building's panel before unpausing: expected, the mission unchanged. The Mission Limit group is hidden from every panel, so read it from the save: `scripts/analysis/save_world_report.py buildings --type building_space_program --offline <save>` should show the program on Any Mission (`pm_sr_mission_ceiling_none`). Check again about a week into play, since the engine may re-check methods on the first tick, and the milestone entries notice a lost mission only on their four-day update. If the group is missing or a mission has dropped, quit without saving: the engine did not give the existing building the new group's default, and every running program above Earth Orbit would lose its milestones. Report it before playing that save on. The engine gave existing programs the defaults of the last two groups added to the building (#1002's Debris Removal, #1157's Module Fabrication, in the owner's saves), so this is expected to pass. A new game is not exposed.
-2. **A player's program.** As a great or major power with Cislunar Infrastructure, found a Space Program: no Mission Limit row in the building panel, the Buildings panel's type row, the construction panel or the goods-by-state card, and every mission your technology allows can be picked from the panel and the decisions as before. Your funding buttons are unchanged. An AI rival's program shows no Mission Limit row either.
 3. **The observer run.** In an observer game into the 1950s, at a few dates, run `scripts/analysis/save_world_report.py buildings --type building_space_program --offline <save>` and note each AI program's mission and Mission Limit ceiling, with the country's `country_building_budget` government goods for `building_space_program` against its revenue. Expected: no AI program on Any Mission, none above its ceiling, and none paying more than about 20% of its own revenue for long, beyond Earth Orbit in a country that can't afford even that. Note any AI country whose program steps down and climbs again more than once a decade, and how often its funding buttons move.
-4. **The self-check.** Note any `TE_SELF_CHECK` line for `sr_ai_mission_ceiling` in that run's `debug.log`.
 5. **A colony holder stepped down.** In the observer saves, find an AI country that holds a colony (`sr_colony_count` above 0) and whose mission the pass stepped down, or sent to Earth Orbit in default or bankruptcy. Expected: its Solar System Colonization entry still open, with its progress where it stood (`sr_progress_solar_colonization`) and no new colony founded; its colonies still held, still getting settlers and modules (their contact dates, `sr_site_contact_<world>`, within the last year unless the colony is full or the country is in default); and their autonomy near where it was. Note any holder whose colony autonomy climbs toward 50 after a step down, with its people, distance and war state.
-6. **The milestone guard.** In the observer saves, find an AI program over 20% of its revenue whose mission carries a running milestone past 75% (`sr_progress_<m>` against the milestone's goal). Expected: the mission held while the milestone runs and its progress moves (`sr_ai_mission_over_months` at 6 or more, rising a month at a time), and stepped down at the first review after it completes, fails or stops moving (the country out of the global top three), and at the latest when `sr_ai_mission_over_months` reaches 42. Note any program still held past 42, and any held program whose progress stood still between two saves a year apart.
 7. **A program pulled down.** Note each `TE_SR_AI_PROGRAM demolished` line in `debug.log`: the country, its fixed income and the Earth Orbit bill (expected over a fifth of it). In a later save, that country has no Space Program, and founds or builds none within five years (`sr_ai_program_demolished`), nor while Earth Orbit would be over a tenth of its income. A colony holder among them keeps its colonies until the autonomy ask, where it most often keeps a colony under a charter and otherwise lets it go as a free colony (`space_race_events.94`'s weights: 80, 61 and the garrison's 5 at peace); note which it picked. Note any AI country that builds a program it can't pay for, since the build menu's means test (`can_build_government`) is what stops the engine's construction AI.
 8. **A revolution after a pull-down.** Variables pass to a revolution's winner, which continues the nation, but nobody has checked that a timed one keeps its countdown. In a save where a country whose program was pulled down within five years has had a revolution won, read the winner's `sr_ai_program_demolished`: expected present, with the expiry it had before (five years from the `TE_SR_AI_PROGRAM demolished` line's date). If it is gone, the winner may found a program at once, still only with Earth Orbit within a tenth of its income: harmless, note it. If it is there with no expiry, or a fresh one, the fallback is to store the date instead, a `sr_ai_program_demolished_until` of `te_history_month_index` plus 60 that `sr_ai_may_found_space_program` compares.
 
-## Hulls or marines waiting for personnel (2026-12-03, play-test notes S1)
+## The interstellar probe's drive, target and flight (2026-12-18)
 
-Full Colonies, a player with a Space Forces Base, a fleet and an assault carrier. Fill the personnel to exactly the
-capacity first (the Crewed cell at a green 100%), then build more hulls or bring a carrier with room home to Earth.
+The drive and target choices, the flight's three events and the loss roll (`docs/systems/mod_systems/space_race.md` → *The interstellar probe's drive, target and flight*). On the list because the flight takes eight to fifteen years of game time, and the partners' share is invisible to the probe's owner.
 
-### Checklist
+1. **A partner's share.** Launch the international probe and wait out the transit (or advance `sr_interstellar_transit_progress` by console). At the result, open a partner's modifiers (a country with Space Colonization we have relations with): it holds the `Shared Interstellar Data` modifier of our result's category, at half strength, and a country that already holds that category from its own probe does not.
+2. **The loss.** With the antimatter drive and Press on, the loss chance is 15%: over a few probes (reload a save before the 60% point), the probe is sometimes lost: `.174` fires, the waiting entry closes as Probe Lost, no result event follows, and the programme row's icon hover says the probe was lost.
 
-1. **The alert.** At the next month's close, a yellow "Hulls or Marines Wait for Personnel" on the top bar, the Space
-   Command's crewman as its icon, framed by the round button's rim and yellow tint (not covering them). Its hover has no
-   figure. A click opens the Timeline Extended window's Space Race tab on Fleets, with Space Command unfolded.
-2. **It goes.** Launch the reserve with room to crew all of it, or add Space Forces Base levels until the hulls and the
-   marines are filled: the alert goes after the Launch click at once, and otherwise at the next month's close.
-3. **The red Reserve figure.** While hulls wait, the Space Command's Reserve figure is red, and its hover's "await crews"
-   count matches; with none waiting it reads in the usual color.
-4. **The red marines figure.** A fleet at Earth with room for marines while less than a battalion of personnel is spare:
-   its card's marines figure (now/full) is red, in the same place and size as the usual one, and so is the one in the
-   Fleets window. Away from Earth, or full, it reads in the usual color.
+## Frozen below major power (2026-12-18)
 
-## The Moon's and Mars's people, and the Marines concept (2026-12-03, play-test notes S2)
+A running milestone whose country can no longer race (since 2026-12-18, one no longer recognized) is frozen, not wiped (`sr_freeze_or_cleanup_milestone_base`, `docs/systems/mod_systems/space_race.md` → *Frozen below major power*). On the list because losing the status and regaining it is rarely met in hours of play.
 
-Full Colonies, a player with colonies on the Moon or Mars (two or more on one world shows the sum).
+1. **Frozen and resumed.** With a milestone running at some progress, make the country stop being recognized (a save where it happens; since the race opened below major power, rank alone no longer freezes), wait two months: the entry is inactive and reads "Frozen at N%", with N the progress it had, and the innovation cost is gone. Be recognized again: within a month the entry runs again from N%, at its old funding and approach, and its bar fills from there to the goal (not past it, and not reading negative).
 
-### Checklist
+## Every racer moves, and the solvency self-check (2026-12-18)
 
-1. **The map's hovers.** Hover the Moon's and Mars's columns on the system map: below the name, "Our people on the
-   Moon, at our colonies there not occupied:" and a whole figure with thousands separators, the sum of the colony
-   pages' people there. Other locations show no such line.
-2. **The colony page.** On a Moon or Mars colony's page, the Defenses' Marines tile reads the marines, then in grey the
-   world's people ("412K on the Moon"; under 1,000, the whole number), not elided. Its hover is the usual marines text,
-   then the people line and the battalions a hold of them all would take. A colony on another world shows neither.
-3. **Occupied.** With one of the world's colonies occupied, its people leave the figure.
-4. **The concept.** Hover Marines anywhere it is linked: after the Training Grounds sentence, the garrison (2
-   battalions, 12 months, −25 autonomy written as 25, ten years) and the hold (100 autonomy, a battalion for every
-   100,000) read as figures, no raw brackets.
+The AI's top-three rule is gone: every AI running a milestone moves it, held only by its mission budget (`docs/systems/mod_systems/space_race.md` → *Every racer moves*). Whether an AI over-spends shows only in the log and in what the AI does.
 
-## Whole hulls, and supply shortfall as damage (2026-12-05)
+### Self-checks
 
-Full Colonies. The owner's save of 2031-11-13 (fleet I: 86.755 rapid response; fleet II: 0.675 assault carriers, read
-as "0 / 0") is the case to load first.
+| Name | What it checks | Where | If BROKEN |
+|---|---|---|---|
+| `sr_ai_space_solvency` | Yearly, every AI with a Space Program milestone funded: BROKEN once a game per country when it is in default or its debt is past 75% of its credit limit (`scaled_debt`), with its funding levels, mission, fixed income and bill share; OK once a game after 50 funded AI program-years with no BROKEN. A deficit alone doesn't count. | `TE_SELF_CHECK OK|BROKEN sr_ai_space_solvency` in `debug.log` | Give the mission budget a solvency test before it funds a mission: in `sr_ai_mission_budget_review`, hold the ceiling at Earth Orbit and fund nothing up (`sr_ai_space_fund_up_blocked`) while `scaled_debt` is past the line, as it already does in default. |
+
+
+## The race below major power (2026-12-18)
+
+Any recognized country may race, slower and costlier below major power (`docs/systems/mod_systems/space_race.md` → *The race below major power*). What minor AIs do with that shows only over decades.
 
 ### Checklist
 
-1. **The save's fractions.** A month after loading, fleet I reads 86.7 (or 86.8) of 87 rapid response and fleet II 0.6
-   (or 0.7) of 1 assault carriers: the hulls are whole, the rest damage. Docked at Earth with Space Command running,
-   both repair to 87.0 / 87 and 1.0 / 1 within a few months and stay there (no "86.9 / 87" left for good).
-2. **Out of supply.** Send a fleet on a trip longer than its supply. Once the supply reads 0, each role's figure now
-   falls by 5% a month while its figure at full holds, and no Spacers are booked dead for it (the Personnel hover's
-   year's dead don't rise). Back at a dock, it repairs to full.
-3. **Launches.** With the yards building a fraction of a hull a month, the Reserve figure rises one hull at a time,
-   Launch greys ("The reserve holds hulls") until a whole hull is built, and the fleet it joins gains whole hulls only.
-   With personnel for one hull and two roles waiting, one hull goes up, not none.
-4. **Battles and Transfer.** After a battle, every role's figure at full is whole; a Transfer of a damaged role leaves
-   both fleets with whole figures at full, and the same total. Two battles of the same fleets lose different numbers of
-   hulls (each cut rolls for its share), about half the strength lost on average. Look in `debug.log` for script
-   errors at `sr_fl_cut_role`'s `random`, whose chance reads a named value (`sr_fl_wreck_chance`).
-5. **Strength to a tenth.** A damaged fleet's figures read now to a tenth beside whole figures at full ("86.7/87",
-   "0.6 / 1"): the card's gauge, brief and role cells, the Fleets window's tiles, gauge and list, Fleet Destination,
-   Transfer's rows and the Ships hover. A role of one damaged hull keeps its icon lit. Nothing is cut off at the
-   panel's widths, the Fleets window's list (44 pixels) above all.
-
-## Ground-to-Orbit Batteries, one level a state (2026-12-08)
-
-The owner, 2026-12-08: "Cap surface to orbit guns (one per state?)". The battery has `has_max_level`, and
-`base_values` gives every state `state_building_orbital_defense_battery_max_level_add = 1`.
-
-### Checklist
-
-1. **The cap.** With Space Militarization, queue a Ground-to-Orbit Battery in a state: one level builds, and the
-   build button then greys in that state with the engine's max-level reason. Another state takes its own.
-2. **The modifier's line.** The state's modifier list, or the building's max-level hover, reads "Ground-to-Orbit
-   Battery Max Level +1", not a raw key.
-3. **Old saves.** A save with a state holding two or more levels keeps them (the engine doesn't remove levels over a
-   cap); its build button stays greyed. Say if the engine does something else.
-4. **The AI.** An AI country at war in space builds at most one a state, spread over its states.
+- [ ] By 1980 in an AI-heavy game, count the AI minor and insignificant powers with a Space Program (the Space Race tab's Rivals rows). None means the AI never founds one below major power, and the opening only serves the player; dozens with a funded milestone and the `sr_ai_space_solvency` line BROKEN for several of them means the penalty is too light for the AI's budget.

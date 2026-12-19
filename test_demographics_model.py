@@ -839,6 +839,36 @@ class TestMigrantProfile(unittest.TestCase):
                    for law in ("law_no_womens_rights", "law_womens_suffrage", "law_protected_class")}
         self.assertEqual(len(set(round(w, 12) for w in weights.values())), 1, weights)
 
+    def test_labour_migrants_keep_their_floor(self):
+        """#1067 (owner, 2026-12-18): families stop short of LABOUR_FLOOR, so a late-game state with every transport
+        tech and chain migration at its cap, or one at war, still books some workers; refugees past 1 - floor take the
+        rest."""
+        air = frozenset({"paddle_steamer", "railways", "combustion_engine", "commercial_aviation",
+                         "jet_engine_technology"})
+
+        def labour(inp):
+            # the labour kind's weight: what class 2 holds beyond the family and refugee kinds' shares of it
+            prof = M.migrant_profile(inp)
+            family, refugee = self._kinds(inp)
+            w = {kind: P.MIGRANT_PROFILE[kind]["weights"][2] for kind in P.MIGRANT_PROFILE}
+            return (prof[(2, "f")] + prof[(2, "m")] - family * w["family"] - refugee * w["refugee"]) / w["labour"]
+
+        late = scenario(techs=air, laws=frozenset({"law_no_womens_rights"}), inflow_years=20)
+        self.assertGreaterEqual(labour(late), P.LABOUR_FLOOR - 1e-9, "peace, every transport tech, chain at its cap")
+        late.crisis = P.CRISIS_AT_WAR
+        self.assertAlmostEqual(labour(late), P.LABOUR_FLOOR, msg="at war")
+        late.crisis = 0.95
+        self.assertAlmostEqual(labour(late), 0.05, msg="refugees past 1 - floor take the rest")
+        early = scenario(laws=frozenset({"law_no_womens_rights"}))
+        self.assertAlmostEqual(labour(early), 1 - P.FAMILY_BASE, msg="far from the floor: unchanged")
+
+    def _kinds(self, inp):
+        refugee = min(max(inp.crisis, 0.0), 1.0)
+        family = P.FAMILY_BASE + inp.mods.get(P.FAMILY_MIGRATION_TYPE, 0.0) + min(P.CHAIN_CAP,
+                                                                                  P.CHAIN_STEP * inp.inflow_years)
+        family = min(max(family, 0.0), max(0.0, 1 - refugee - P.LABOUR_FLOOR))
+        return family, refugee
+
     def test_the_labour_kinds_women_follow_the_jobs_and_women_at_work(self):
         """The labour kind's women's share: the minimum plus the women's job share x women's share of the workers over
         parity x the range (2026-10-25: the women's-rights laws' share over 0.48 before)."""
@@ -1000,15 +1030,21 @@ class TestCausesOfDeath(unittest.TestCase):
         self.assertEqual(ring.medicine, M.medicine_targets(inp))
         self.assertEqual(M.medicine_drift(None, inp), M.medicine_targets(inp))
 
-    def test_a_seed_ignores_drifted_medicine(self):
-        # the script's seed sets medicine at its targets before its rates (te_demog_medicine_at_target, then
-        # te_demog_prepare), so a seed given drifted values (a harness reading a save's te_dg_acc) seeds as the script
-        # does (review of Tasks 4-5, minor 4)
+    def test_a_seed_keeps_drifted_medicine(self):
+        # the script's seed sets medicine at its targets only where the state holds none (te_demog_medicine_at_target,
+        # then te_demog_prepare), so a reseed after the rule was off keeps the drifted values and seeds at their rates
+        # (#2282: a snap to the targets paid the toggle the whole drift at once)
         inp = M.Inputs(sol=12, literacy=0.3, mods=dict(self.MODS))
-        held = dataclasses.replace(inp, medicine={"access": 0.41, "infection": 0.01, "maternal": 0.0, "chronic": 0.0})
+        medicine = {"access": 0.41, "infection": 0.01, "maternal": 0.0, "chronic": 0.0}
+        held = dataclasses.replace(inp, medicine=medicine)
         a, b = M.seed(inp, 1836, 1e6), M.seed(held, 1836, 1e6)
-        self.assertEqual(b.medicine, M.medicine_targets(inp))
-        self.assertEqual((b.f, b.m, b.scale), (a.f, a.m, a.scale))
+        self.assertEqual(a.medicine, M.medicine_targets(inp))
+        self.assertEqual(b.medicine, medicine)
+        self.assertIsNot(b.medicine, medicine)
+        self.assertNotEqual(b.f, a.f)
+        at_target = dataclasses.replace(inp, medicine=M.medicine_targets(inp))
+        c = M.seed(at_target, 1836, 1e6)
+        self.assertEqual((c.f, c.m, c.scale), (a.f, a.m, a.scale))
 
     def test_medicine_moves_a_share_of_the_gap_each_step(self):
         inp0 = M.Inputs(sol=12, literacy=0.3)

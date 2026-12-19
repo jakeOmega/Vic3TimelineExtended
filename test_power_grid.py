@@ -513,8 +513,11 @@ class BalancingTest(unittest.TestCase):
 
     def test_the_run_clears_the_price(self):
         clear = _code(_top_level(_read(EFFECTS), "te_grid_world_clear_effect"))
-        for name in ("te_grid_ratio", "te_grid_region_active", "te_grid_price", "te_grid_send_ratio"):
+        for name in ("te_grid_ratio", "te_grid_region_active", "te_grid_price"):
             self.assertIn(f"remove_global_variable = {name}\n", clear + "\n")
+        # Nothing sets te_grid_send_ratio since 2026-12-15, and a clear of it alone logged "is used
+        # but is never set" at every load (the 2026-12-18 log).
+        self.assertNotIn("te_grid_send_ratio", _code(_read(EFFECTS)))
 
     def test_a_large_sender_sells_at_the_receivers_price_less_their_losses(self):
         # The 2013 Byzantium grid in miniature: Attica makes 87.5M a week and

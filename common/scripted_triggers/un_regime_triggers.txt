@@ -245,6 +245,7 @@ un_regime_any_convention = {
 		has_global_variable = un_agency_ats
 		has_global_variable = un_agency_unoda
 		has_global_variable = un_agency_copuos
+		has_global_variable = un_agency_isa
 	}
 }
 
@@ -298,6 +299,7 @@ un_chamber_party_to_a_convention = {
 		has_variable = un_antarctic_treaty_modifier_on
 		has_variable = un_asat_moratorium_modifier_on
 		has_variable = un_colony_protection_modifier_on
+		has_variable = un_seabed_conservation_modifier_on
 		has_variable = un_regime_colonial_pressure_modifier_on
 		has_variable = un_regime_colony_liberty_modifier_on
 	}

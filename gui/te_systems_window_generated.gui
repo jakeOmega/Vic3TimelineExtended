@@ -631,8 +631,8 @@ types te_systems_window_generated_types
 			### demographics
 			blockoverride "first_button" {
 				text = "te_window_tab_demographics"
-				fontsize = 14
-				fontsize_min = 10
+				fontsize = 10
+				fontsize_min = 9
 			}
 			blockoverride "first_button_tooltip" {
 				tooltip = "[SelectLocalization( And( GetScriptedGui('te_pops_demog_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('te_pops_demog_tab_unlock_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), 'te_pops_tab_demog_tt', SelectLocalization( GetScriptedGui('te_pops_demog_tab_unlock_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'te_system_tab_met_tt', Concatenate( Localize( 'te_pops_tab_demog_locked_tt' ), GetScriptedGui('te_pops_demog_tab_unlock_sgui').IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) )]"
@@ -649,8 +649,8 @@ types te_systems_window_generated_types
 			}
 			blockoverride "first_button_selected" {
 				text = "te_window_tab_demographics"
-				fontsize = 14
-				fontsize_min = 10
+				fontsize = 10
+				fontsize_min = 9
 			}
 
 			### cultural_hegemony
@@ -1351,8 +1351,8 @@ types te_systems_window_generated_types
 				### demographics
 				blockoverride "first_button" {
 					text = "te_window_tab_demographics"
-					fontsize = 14
-					fontsize_min = 10
+					fontsize = 10
+					fontsize_min = 9
 				}
 				blockoverride "first_button_tooltip" {
 					tooltip = "[SelectLocalization( And( GetScriptedGui('te_pops_demog_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('te_pops_demog_tab_unlock_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), 'te_pops_tab_demog_tt', SelectLocalization( GetScriptedGui('te_pops_demog_tab_unlock_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'te_system_tab_met_tt', Concatenate( Localize( 'te_pops_tab_demog_locked_tt' ), GetScriptedGui('te_pops_demog_tab_unlock_sgui').IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) )]"
@@ -1369,8 +1369,8 @@ types te_systems_window_generated_types
 				}
 				blockoverride "first_button_selected" {
 					text = "te_window_tab_demographics"
-					fontsize = 14
-					fontsize_min = 10
+					fontsize = 10
+					fontsize_min = 9
 				}
 
 				### cultural_hegemony

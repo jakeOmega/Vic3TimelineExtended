@@ -5,7 +5,8 @@
 # after each: 1,000 decisions and 22 s of every weekly tick for the USA of 2050. Script cannot shorten a decision, but
 # it can make each one count for more. The engine fires on_start_expanding_building as it queues a level; when the
 # level is one the investors of a very large economy have just picked at home, te_bi_hook queues more levels of the
-# same building beside it, a hundred levels a pick at most and until a tenth of the building's size is queued. The
+# same building beside it, a hundred levels a pick at most until a tenth of the building's size is queued and a
+# hundredth of it a pick (ten levels at most) after that. The
 # engine finds its queue nearer full and makes fewer decisions: the investment AI picks a hundred levels at a time,
 # not one.
 #
@@ -35,7 +36,8 @@
 #   4 wrong  a watched country takes every foreign investor's level in its states for its own investors' and batches
 #            it; the play-test list has the row that reads it.
 # In every case script queues nothing past te_bi_ceiling by its own reading, a level that comes back through the hook
-# while a batch runs is never batched (te_bi_placing), and no building gets more queued than a tenth of its size.
+# while a batch runs is never batched (te_bi_placing), and past a tenth of its size queued a building gets ten levels a
+# pick at the most (a local good's building, held to a fiftieth, gets none).
 #
 # Who placed a level is read from the queue: script has no "who queued this". A watched country keeps the length of
 # its private queue as of the last hook call in one of its states (var:te_bi_seen); a call that finds it longer is a
@@ -127,7 +129,8 @@ te_bi_note_pick = {
 # Building scope: size the batch (te_bi_batch_extra), clip it to the room under the ceiling, and queue it if the
 # building can take that many more levels (a mine near its deposit's end, a farm out of arable land). A pick that gets
 # no batch is counted by why: no room (the queue is at the ceiling: the reserve's single levels), small (a new or small
-# building, or one with a tenth of its size queued already), capped.
+# building, a larger one under two hundred levels with its tenth queued already, or a local good's with its fiftieth),
+# capped.
 te_bi_try_batch = {
 	set_local_variable = { name = te_bi_n value = te_bi_batch_extra }
 	set_local_variable = { name = te_bi_level value = level }
@@ -412,7 +415,7 @@ te_bi_clear = {
 }
 
 # Country scope, a watched country at its monthly pulse: switch batching on or off, log, and start the next month's
-# count. Two tests each way:
+# count. Two tests to start, and the second alone to go on:
 # - Levels placed at home in the month (te_bi_placed: picks the hook saw, and the levels the batches added, so
 #   batching does not end itself by lowering the engine's picks). Picks abroad are left out: a country whose investors
 #   build mostly abroad would have its few home batches crowd the rest out.
@@ -421,6 +424,11 @@ te_bi_clear = {
 #   many. A country held under the limit by its pool's money or by the pass's own update count would have its queue
 #   lengthened by batches, and with it the construction the market buys for it and Excess Private Construction's
 #   entry test. The engine's last levels of a pass are single ones (the reserve), so the reading holds while batching.
+# A batching country is not stopped for a month of few placements while its queue is still full. The Logothesion of
+# March 2044 placed 288 levels in a month with 1,000 queued throughout; batching stopped (the rule then was under 400
+# placed), the engine placed 995 levels one decision each over the next month (weekly passes of 8.1, 3.8 and 1.3 s
+# against 1 to 2.6 s), and batching started again (#2438). A month with no pick at home at all reads te_bi_maxq 0 and
+# stops it.
 te_bi_month_end = {
 	# TEMPORARY self-check: does the hook see the investors' picks as they are made (assumption 1)? Read at a watched
 	# country's monthly pulse, batching or not.
@@ -514,13 +522,12 @@ te_bi_month_end = {
 		if = {
 			limit = {
 				OR = {
-					te_bi_placed < te_bi_off_levels
 					var:te_bi_maxq < te_bi_engine_queue_near
 					has_global_variable = te_bi_tripped
 				}
 			}
 			remove_variable = te_bi_on
-			debug_log = "TE_BI off country=[THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString] placed_home=[THIS.ScriptValue('te_bi_placed')|0] maxq=[THIS.Var('te_bi_maxq').GetValue|0] months_on=[THIS.Var('te_bi_months_on').GetValue|0] queue=[THIS.ScriptValue('te_bi_queue_now')|0] (under te_bi_off_levels levels placed at home in the month, or the queue no longer reached the engine's limit, or batching tripped)"
+			debug_log = "TE_BI off country=[THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString] placed_home=[THIS.ScriptValue('te_bi_placed')|0] maxq=[THIS.Var('te_bi_maxq').GetValue|0] months_on=[THIS.Var('te_bi_months_on').GetValue|0] queue=[THIS.ScriptValue('te_bi_queue_now')|0] (the queue no longer reached the engine's limit at a pick at home, or batching tripped)"
 		}
 	}
 	if = {

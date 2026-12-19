@@ -309,6 +309,8 @@ te_pa_brief_roll = {
 		limit = { has_variable_list = te_pa_br_who }
 		clear_variable_list = te_pa_br_who
 	}
+	# The firms' account, rolled with the brief (below).
+	te_pa_bs_roll = yes
 	change_variable = { name = te_pa_br_period add = 1 }
 	set_variable = { name = te_pa_br_from value = te_history_month_index }
 	set_variable = { name = te_pa_br_next value = te_pa_brief_next_january }
@@ -386,4 +388,132 @@ te_pa_brief_roll_one = {
 	te_pa_drop = { VAR = te_pa_br_$K$_n }
 	te_pa_drop = { VAR = te_pa_br_$K$_u }
 	te_pa_drop = { VAR = te_pa_br_$K$_x }
+}
+
+# ---------------------------------------------------------------------------
+# The firms' account (the national balance sheet; the owner, 2026-12-18, proposals doc PA 2: "we should do this, for
+# sure"): what the country's firms cost and gave it over the brief's period, measured where the money or the work
+# moves, never estimated, and rolled with the brief each January. The kinds, a firm's and its country's tallies
+# te_pa_bs_<K>_n through the period, te_pa_bs_<K> once rolled (the firm's copied to its row as te_pa_r_bs_<K>):
+#
+# K      what                                                  written at
+# kb     kept back from the investment pool (cost)             te_pa_retain_quarter's debit (te_pa_core_effects.txt)
+# tx     paid by the treasury as Tax Exemption (cost)          te_pa_pv_pay_settle, ID tax (te_pa_pv_effects.txt)
+# pay    paid by the treasury otherwise: the relief line and   te_pa_pv_pay_settle's other IDs; te_pa_relief_credit
+#        Guaranteed Procurement (cost)
+# levy   paid to the treasury: the Levy and the Golden Share   their quarter (te_pa_core_effects.txt)
+# rs     research progress funded (a gain, not money)          te_pa_rs_grant (te_pa_tech_effects.txt)
+# wk     levels built through Build Works (a gain)             te_pa_wk_finish (te_pa_wk_effects.txt)
+# off    tax lost to an Offshore Subsidiary once it is known    te_pa_off_shelter (te_pa_late_effects.txt)
+#        (cost)
+#
+# net, at the roll: levy less kb, tx, pay and off. The laboratories' throughput is read as the year ends (te_pa_lab_tp),
+# not summed. To add a kind: a row here, its writer's te_pa_bs_note, a te_pa_bs_roll_one line in te_pa_bs_roll and in te_pa_bs_firm_roll,
+# te_pa_bs_row_copy's, and its line on the tab (te_pa_bs_panel_lines, gui/te_pa_tab.gui).
+# test_private_actors_balance_sheet.py holds the kinds to this table.
+# ---------------------------------------------------------------------------
+
+# Company scope (a firm): AMOUNT (one token: a variable or a named value) onto its kind K, the firm's tally and its
+# owner's (owner, not scope:te_pa_home: a grant's settlement also runs from a button). Nothing for 0 or less, and
+# nothing on a movement actor's or a container actor's record.
+te_pa_bs_note = {
+	if = {
+		limit = {
+			te_pa_is_ma = no
+			te_pa_is_ca = no
+		}
+		set_local_variable = { name = te_pa_bs_amt value = $AMOUNT$ }
+		if = {
+			limit = { local_var:te_pa_bs_amt > 0 }
+			te_pa_brief_inc = { VAR = te_pa_bs_$K$_n AMOUNT = local_var:te_pa_bs_amt }
+			owner = {
+				te_pa_brief_init = yes
+				te_pa_brief_inc = { VAR = te_pa_bs_$K$_n AMOUNT = local_var:te_pa_bs_amt }
+			}
+		}
+	}
+}
+
+# Company scope, a grant the treasury pays weekly settled (te_pa_pv_pay_settle, te_pa_pv_<ID>_credit staged): Tax
+# Exemption's credit as tx, Guaranteed Procurement's as pay. One effect an ID the settlement takes.
+te_pa_bs_pv_note_tax = {
+	te_pa_bs_note = { K = tx AMOUNT = var:te_pa_pv_tax_credit }
+}
+te_pa_bs_pv_note_proc = {
+	te_pa_bs_note = { K = pay AMOUNT = var:te_pa_pv_proc_credit }
+}
+
+# Country scope, the brief's roll (te_pa_brief_roll): the period's tallies become the account, the country's and each
+# of its firms'; a kind with nothing in it reads 0. The laboratories as the year ends: how many firms run one and the
+# largest throughput edge among them.
+te_pa_bs_roll = {
+	te_pa_bs_roll_one = { K = kb }
+	te_pa_bs_roll_one = { K = tx }
+	te_pa_bs_roll_one = { K = pay }
+	te_pa_bs_roll_one = { K = levy }
+	te_pa_bs_roll_one = { K = rs }
+	te_pa_bs_roll_one = { K = wk }
+	te_pa_bs_roll_one = { K = off }
+	set_variable = { name = te_pa_bs_net value = te_pa_bs_net_value }
+	set_variable = { name = te_pa_bs_lab_n value = 0 }
+	set_variable = { name = te_pa_bs_lab_max value = 0 }
+	# every firm of the country, in no order
+	every_company = {
+		limit = { has_variable = te_pa_init }
+		te_pa_bs_firm_roll = yes
+	}
+}
+
+# Country or company scope (the roll's country and each of its firms): kind K's period tally made its account figure.
+te_pa_bs_roll_one = {
+	set_variable = { name = te_pa_bs_$K$ value = 0 }
+	if = {
+		limit = { has_variable = te_pa_bs_$K$_n }
+		set_variable = { name = te_pa_bs_$K$ value = var:te_pa_bs_$K$_n }
+		remove_variable = te_pa_bs_$K$_n
+	}
+}
+
+# Company scope, a firm of the rolling country (scope:te_pa_br_home): its own figures, the same way, then its row's copy,
+# and its laboratory onto the country's count.
+te_pa_bs_firm_roll = {
+	te_pa_bs_roll_one = { K = kb }
+	te_pa_bs_roll_one = { K = tx }
+	te_pa_bs_roll_one = { K = pay }
+	te_pa_bs_roll_one = { K = levy }
+	te_pa_bs_roll_one = { K = rs }
+	te_pa_bs_roll_one = { K = wk }
+	te_pa_bs_roll_one = { K = off }
+	set_variable = { name = te_pa_bs_net value = te_pa_bs_net_value }
+	set_variable = { name = te_pa_bs_any value = te_pa_bs_any_value }
+	if = {
+		limit = {
+			te_pa_v_lab > 0
+			has_variable = te_pa_lab_tp
+		}
+		set_local_variable = { name = te_pa_bs_tp value = var:te_pa_lab_tp }
+		scope:te_pa_br_home = {
+			change_variable = { name = te_pa_bs_lab_n add = 1 }
+			if = {
+				limit = { var:te_pa_bs_lab_max < local_var:te_pa_bs_tp }
+				set_variable = { name = te_pa_bs_lab_max value = local_var:te_pa_bs_tp }
+			}
+		}
+	}
+	save_scope_as = te_pa_bs_firm
+	var:te_pa_row ?= { te_pa_bs_row_copy = { FIRM = te_pa_bs_firm } }
+}
+
+# Container scope, a firm's row (scope:$FIRM$ the firm): its account, for the tab's per-firm lines. Written at the roll
+# and at each sync (te_pa_row_sync), so a row made since reads it too.
+te_pa_bs_row_copy = {
+	te_pa_copy_from = { FIRM = $FIRM$ FROM = te_pa_bs_kb TO = te_pa_r_bs_kb }
+	te_pa_copy_from = { FIRM = $FIRM$ FROM = te_pa_bs_tx TO = te_pa_r_bs_tx }
+	te_pa_copy_from = { FIRM = $FIRM$ FROM = te_pa_bs_pay TO = te_pa_r_bs_pay }
+	te_pa_copy_from = { FIRM = $FIRM$ FROM = te_pa_bs_levy TO = te_pa_r_bs_levy }
+	te_pa_copy_from = { FIRM = $FIRM$ FROM = te_pa_bs_rs TO = te_pa_r_bs_rs }
+	te_pa_copy_from = { FIRM = $FIRM$ FROM = te_pa_bs_wk TO = te_pa_r_bs_wk }
+	te_pa_copy_from = { FIRM = $FIRM$ FROM = te_pa_bs_off TO = te_pa_r_bs_off }
+	te_pa_copy_from = { FIRM = $FIRM$ FROM = te_pa_bs_net TO = te_pa_r_bs_net }
+	te_pa_copy_from = { FIRM = $FIRM$ FROM = te_pa_bs_any TO = te_pa_r_bs_any }
 }

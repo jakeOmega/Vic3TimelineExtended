@@ -862,6 +862,9 @@ decol_iw_aftermath_bloody = {
 	activate_law = law_type:law_minority_rights_discrimination
 	# Tell the former colony what it starts with (.22).
 	trigger_event = { id = decolonization_events.82 days = 1 }
+	# Settler exodus after a lost war: half the empire's people here go home
+	# (decol_settler_effects.txt).
+	decol_settler_exodus = { SHARE = decol_exodus_share_war }
 }
 
 # ---------------------------------------------------------------------------
@@ -903,6 +906,15 @@ decol_iw_open_talks = {
 # scope:decol_iw_gp_rebels, scope:decol_iw_gp_metropole.
 decol_iw_begin_arming = {
 	set_variable = { name = decol_iw_arming value = scope:decol_iw_gp_rebels }
+	# The backer's stake (decolonization_events.24 settles it when the war ends):
+	# whom it armed, against whom, where, and what it has sent so far.
+	set_variable = { name = decol_iw_stake_in value = scope:decol_iw_gp_rebels }
+	set_variable = { name = decol_iw_stake_metropole value = scope:decol_iw_gp_metropole }
+	set_variable = { name = decol_iw_stake_sent value = 0 }
+	if = {
+		limit = { exists = scope:decol_iw_gp_rebels.capital }
+		set_variable = { name = decol_iw_stake_state value = scope:decol_iw_gp_rebels.capital }
+	}
 	scope:decol_iw_gp_rebels = {
 		if = {
 			limit = { has_variable = decol_iw_backer_count }
@@ -1101,7 +1113,7 @@ decol_iw_on_secession_start = {
 # programme-month counters the successors' legacy reads stay until the wave
 # ends (decol_wave_end).
 decol_wave_start = {
-	set_variable = { name = decol_wave_left value = 3 days = 730 }
+	set_variable = { name = decol_wave_left value = decol_wave_size days = 730 }
 	trigger_event = { id = decolonization_events.77 }
 }
 

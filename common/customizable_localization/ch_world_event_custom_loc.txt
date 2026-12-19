@@ -1,0 +1,246 @@
+﻿# ============================================================================
+# CULTURAL HEGEMONY: WORLD EVENTS, the panel's and the events' branchy text
+# The World's Fair (fair), the Olympic Games (games) and the World Cup (cup),
+# awarded by bid. docs/systems/mod_systems/cultural_hegemony.md § World Events.
+# ============================================================================
+
+# The event an event window is about, from var:ch_we_event_code (ch_we_tick
+# sets it just before it fires the event).
+ch_we_event_name = {
+	type = country
+	random_valid = no
+
+	text = {
+		trigger = { var:ch_we_event_code ?= 2 }
+		localization_key = ch_we_games_name
+	}
+	text = {
+		trigger = { var:ch_we_event_code ?= 3 }
+		localization_key = ch_we_cup_name
+	}
+	text = {
+		localization_key = ch_we_fair_name
+	}
+}
+
+ch_we_fair_status = {
+	type = country
+	random_valid = no
+
+	text = {
+		trigger = { NOT = { has_global_variable = ch_we_fair_stage } }
+		localization_key = ch_we_fair_status_none
+	}
+	text = {
+		trigger = {
+			global_var:ch_we_fair_stage = 2
+			has_global_variable = ch_we_fair_host
+			exists = global_var:ch_we_fair_host
+			has_variable = ch_we_fair_boycott
+		}
+		localization_key = ch_we_fair_status_boycotted
+	}
+	text = {
+		trigger = {
+			global_var:ch_we_fair_stage = 2
+			has_global_variable = ch_we_fair_host
+			exists = global_var:ch_we_fair_host
+		}
+		localization_key = ch_we_fair_status_host
+	}
+	text = {
+		trigger = {
+			global_var:ch_we_fair_stage = 1
+			has_variable = ch_we_fair_bid
+		}
+		localization_key = ch_we_fair_status_bid
+	}
+	text = {
+		trigger = { global_var:ch_we_fair_stage = 1 }
+		localization_key = ch_we_fair_status_open
+	}
+	text = {
+		localization_key = ch_we_fair_status_wait
+	}
+}
+
+ch_we_fair_standing_text = {
+	type = country
+	random_valid = no
+
+	text = {
+		trigger = { var:ch_we_fair_standing ?= 1 }
+		localization_key = ch_we_standing_never
+	}
+	text = {
+		trigger = { var:ch_we_fair_standing ?= 2 }
+		localization_key = ch_we_standing_modest
+	}
+	text = {
+		localization_key = ch_we_standing_ask
+	}
+}
+
+ch_we_fair_last_host_text = {
+	type = country
+	random_valid = no
+
+	text = {
+		trigger = {
+			has_global_variable = ch_we_fair_last_host
+			exists = global_var:ch_we_fair_last_host
+		}
+		localization_key = ch_we_fair_last_host_line
+	}
+	text = {
+		localization_key = ch_we_no_last_host_line
+	}
+}
+
+ch_we_games_status = {
+	type = country
+	random_valid = no
+
+	text = {
+		trigger = { NOT = { has_global_variable = ch_we_games_stage } }
+		localization_key = ch_we_games_status_none
+	}
+	text = {
+		trigger = {
+			global_var:ch_we_games_stage = 2
+			has_global_variable = ch_we_games_host
+			exists = global_var:ch_we_games_host
+			has_variable = ch_we_games_boycott
+		}
+		localization_key = ch_we_games_status_boycotted
+	}
+	text = {
+		trigger = {
+			global_var:ch_we_games_stage = 2
+			has_global_variable = ch_we_games_host
+			exists = global_var:ch_we_games_host
+		}
+		localization_key = ch_we_games_status_host
+	}
+	text = {
+		trigger = {
+			global_var:ch_we_games_stage = 1
+			has_variable = ch_we_games_bid
+		}
+		localization_key = ch_we_games_status_bid
+	}
+	text = {
+		trigger = { global_var:ch_we_games_stage = 1 }
+		localization_key = ch_we_games_status_open
+	}
+	text = {
+		localization_key = ch_we_games_status_wait
+	}
+}
+
+ch_we_games_standing_text = {
+	type = country
+	random_valid = no
+
+	text = {
+		trigger = { var:ch_we_games_standing ?= 1 }
+		localization_key = ch_we_standing_never
+	}
+	text = {
+		trigger = { var:ch_we_games_standing ?= 2 }
+		localization_key = ch_we_standing_modest
+	}
+	text = {
+		localization_key = ch_we_standing_ask
+	}
+}
+
+ch_we_games_last_host_text = {
+	type = country
+	random_valid = no
+
+	text = {
+		trigger = {
+			has_global_variable = ch_we_games_last_host
+			exists = global_var:ch_we_games_last_host
+		}
+		localization_key = ch_we_games_last_host_line
+	}
+	text = {
+		localization_key = ch_we_no_last_host_line
+	}
+}
+
+ch_we_cup_status = {
+	type = country
+	random_valid = no
+
+	text = {
+		trigger = { NOT = { has_global_variable = ch_we_cup_stage } }
+		localization_key = ch_we_cup_status_none
+	}
+	text = {
+		trigger = {
+			global_var:ch_we_cup_stage = 2
+			has_global_variable = ch_we_cup_host
+			exists = global_var:ch_we_cup_host
+			has_variable = ch_we_cup_boycott
+		}
+		localization_key = ch_we_cup_status_boycotted
+	}
+	text = {
+		trigger = {
+			global_var:ch_we_cup_stage = 2
+			has_global_variable = ch_we_cup_host
+			exists = global_var:ch_we_cup_host
+		}
+		localization_key = ch_we_cup_status_host
+	}
+	text = {
+		trigger = {
+			global_var:ch_we_cup_stage = 1
+			has_variable = ch_we_cup_bid
+		}
+		localization_key = ch_we_cup_status_bid
+	}
+	text = {
+		trigger = { global_var:ch_we_cup_stage = 1 }
+		localization_key = ch_we_cup_status_open
+	}
+	text = {
+		localization_key = ch_we_cup_status_wait
+	}
+}
+
+ch_we_cup_standing_text = {
+	type = country
+	random_valid = no
+
+	text = {
+		trigger = { var:ch_we_cup_standing ?= 1 }
+		localization_key = ch_we_standing_never
+	}
+	text = {
+		trigger = { var:ch_we_cup_standing ?= 2 }
+		localization_key = ch_we_standing_modest
+	}
+	text = {
+		localization_key = ch_we_standing_ask
+	}
+}
+
+ch_we_cup_last_host_text = {
+	type = country
+	random_valid = no
+
+	text = {
+		trigger = {
+			has_global_variable = ch_we_cup_last_host
+			exists = global_var:ch_we_cup_last_host
+		}
+		localization_key = ch_we_cup_last_host_line
+	}
+	text = {
+		localization_key = ch_we_no_last_host_line
+	}
+}

@@ -1,0 +1,436 @@
+﻿# ============================================================================
+# CULTURAL HEGEMONY: SOFT POWER, the acts aimed at a country
+# See common/script_values/ch_soft_power_values.txt. root is the acting
+# country, scope:target_country the one it acts on.
+#
+# ch_cultural_institute_action is a pact: it stands until closed, takes 50
+# influence while it does, and the pact is the record of the institute. The
+# other four are acts: they pay Soft Power once, and one of each runs at a time
+# (var:ch_act_<key>_target, set for ch_act_days).
+# ============================================================================
+
+ch_cultural_institute_action = {
+	texture = "gfx/interface/icons/diplomatic_action_icons/knowledge_sharing.dds"
+	groups = { general }
+	requires_approval = no
+	show_confirmation_box = yes
+	show_effect_in_tooltip = yes
+	should_notify_third_parties = no
+
+	potential = {
+		te_cultural_hegemony_on = yes
+		has_journal_entry = je_cultural_hegemony
+		scope:target_country = {
+			NOT = { is_country_type = decentralized }
+		}
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = CH_REQUIRES_MINISTRY_TT
+			has_law = law_type:law_ministry_of_culture
+		}
+		custom_tooltip = {
+			text = ch_institute_slot_free_tt
+			ch_institute_count_value < ch_institute_slots
+		}
+		custom_tooltip = {
+			text = ch_act_institute_target_cost_tt
+			has_variable = ch_soft_power
+			var:ch_soft_power >= ch_cost_institute_target
+		}
+		custom_tooltip = {
+			text = ch_act_no_war_tt
+			NOT = { has_war_with = scope:target_country }
+		}
+		custom_tooltip = {
+			text = ch_institute_host_open_tt
+			scope:target_country = {
+				NOT = { ch_active_cultural_protectionism = yes }
+			}
+		}
+		custom_tooltip = {
+			text = DIPLO_ACTION_RELATIONS_POOR_OR_LESS_NOT
+			scope:target_country.relations:root > relations_threshold:poor
+		}
+	}
+
+	accept_effect = {
+		custom_tooltip = {
+			text = ch_act_institute_pay_tt
+			change_variable = { name = ch_soft_power subtract = ch_cost_institute_target }
+		}
+		custom_tooltip = { text = ch_institute_effect_tt }
+	}
+
+	pact = {
+		cost = 50
+
+		is_two_sided_pact = no
+		max_target_involvement = 1000
+		target_involvement_applies_to = source_country
+		show_in_outliner = yes
+
+		relations_progress_per_day = 2
+		relations_improvement_max = 50
+
+		requirement_to_maintain = {
+			trigger = {
+				custom_tooltip = {
+					text = CH_REQUIRES_MINISTRY_TT
+					has_law = law_type:law_ministry_of_culture
+				}
+			}
+		}
+		requirement_to_maintain = {
+			trigger = {
+				custom_tooltip = {
+					text = ch_act_no_war_tt
+					NOT = { has_war_with = scope:target_country }
+				}
+			}
+		}
+		requirement_to_maintain = {
+			trigger = {
+				custom_tooltip = {
+					text = ch_institute_host_open_tt
+					scope:target_country = {
+						NOT = { ch_active_cultural_protectionism = yes }
+					}
+				}
+			}
+		}
+
+		manual_break_effect = {
+			custom_tooltip = { text = ch_institute_close_tt }
+		}
+	}
+
+	ai = {
+		evaluation_chance = {
+			value = 0.05
+		}
+
+		will_propose = {
+			has_variable = ch_soft_power
+			var:ch_soft_power >= {
+				value = ch_soft_power_cap
+				multiply = 0.6
+			}
+			in_default = no
+			NOT = { has_war_with = scope:target_country }
+			scope:target_country = { country_rank >= rank_value:minor_power }
+			OR = {
+				any_primary_culture = { shares_language_trait_group_with_any_primary_culture = scope:target_country }
+				is_in_same_power_bloc = scope:target_country
+				scope:target_country = { is_subject_of = root }
+				country_rank >= rank_value:great_power
+			}
+			can_afford_diplomatic_action = {
+				target = scope:target_country
+				type = ch_cultural_institute_action
+			}
+			influence >= 150
+		}
+
+		will_break = {
+			influence < 0
+		}
+
+		propose_score = {
+			value = 5
+			if = {
+				limit = {
+					any_primary_culture = { shares_language_trait_with_any_primary_culture = scope:target_country }
+				}
+				add = 10
+			}
+			if = {
+				limit = { scope:target_country = { country_rank >= rank_value:major_power } }
+				add = 5
+			}
+		}
+	}
+}
+
+# Charm Offensive: relations with the target rise at once.
+ch_charm_offensive_action = {
+	texture = "gfx/interface/icons/diplomatic_action_icons/seek_royal_marriage.dds"
+	groups = { general }
+	requires_approval = no
+	show_confirmation_box = yes
+	show_effect_in_tooltip = yes
+	should_notify_third_parties = no
+
+	potential = {
+		te_cultural_hegemony_on = yes
+		has_journal_entry = je_cultural_hegemony
+		scope:target_country = {
+			NOT = { is_country_type = decentralized }
+		}
+	}
+
+	possible = {
+		ch_possible_soft_power_target_act = { KEY = charm }
+	}
+
+	accept_effect = {
+		custom_tooltip = {
+			text = ch_act_charm_pay_tt
+			change_variable = { name = ch_soft_power subtract = ch_cost_charm_target }
+			set_variable = { name = ch_act_charm_target value = scope:target_country days = ch_act_days }
+		}
+		change_relations = {
+			country = scope:target_country
+			value = ch_charm_relations
+		}
+	}
+
+	ai = {
+		evaluation_chance = {
+			value = 0.03
+		}
+
+		will_propose = {
+			has_variable = ch_soft_power
+			var:ch_soft_power >= {
+				value = ch_soft_power_cap
+				multiply = 0.6
+			}
+			in_default = no
+			NOT = { has_war_with = scope:target_country }
+			scope:target_country = { country_rank >= rank_value:major_power }
+			scope:target_country.relations:root < relations_threshold:cordial
+			scope:target_country.relations:root > relations_threshold:poor
+			NOT = { has_diplomatic_pact = { who = scope:target_country type = rivalry } }
+		}
+
+		propose_score = {
+			value = 5
+		}
+	}
+}
+
+# Champion a Movement: the movement our political model raises in the target
+# gains support, openly.
+ch_champion_movement_action = {
+	texture = "gfx/interface/icons/diplomatic_action_icons/support_regime.dds"
+	groups = { general }
+	requires_approval = no
+	show_confirmation_box = yes
+	show_effect_in_tooltip = yes
+	should_notify_third_parties = no
+	is_hostile = yes
+
+	potential = {
+		te_cultural_hegemony_on = yes
+		has_journal_entry = je_cultural_hegemony
+		scope:target_country = {
+			NOT = { is_country_type = decentralized }
+		}
+	}
+
+	possible = {
+		ch_possible_soft_power_target_act = { KEY = champion }
+		custom_tooltip = {
+			text = iw_target_has_movements_tt
+			scope:target_country = {
+				any_political_movement = { count >= 1 }
+			}
+		}
+	}
+
+	accept_effect = {
+		custom_tooltip = {
+			text = ch_act_champion_pay_tt
+			change_variable = { name = ch_soft_power subtract = ch_cost_champion_target }
+			set_variable = { name = ch_act_champion_target value = scope:target_country days = ch_act_days }
+		}
+		custom_tooltip = {
+			text = ch_act_champion_effect_tt
+			save_scope_as = cultural_hegemon
+			scope:target_country = {
+				ch_apply_hegemon_movement_pressure = { MODIFIER = ch_championed_movement FALLBACK_MODIFIER = ch_championed_movement MONTHS = 60 DECAYING = no MULT = 1 }
+			}
+		}
+		change_relations = {
+			country = scope:target_country
+			value = -10
+		}
+	}
+
+	ai = {
+		evaluation_chance = {
+			value = 0.02
+		}
+
+		will_propose = {
+			has_variable = ch_soft_power
+			var:ch_soft_power >= {
+				value = ch_soft_power_cap
+				multiply = 0.6
+			}
+			in_default = no
+			NOT = { has_war_with = scope:target_country }
+			country_rank >= rank_value:major_power
+			scope:target_country = {
+				any_political_movement = { count >= 1 }
+			}
+			OR = {
+				has_attitude = { who = scope:target_country attitude = antagonistic }
+				has_attitude = { who = scope:target_country attitude = domineering }
+				has_diplomatic_pact = { who = scope:target_country type = rivalry }
+			}
+		}
+
+		propose_score = {
+			value = 5
+		}
+	}
+}
+
+# Scholarships: technology spreads faster to the target, and we draw migrants
+# and a little innovation, while it runs.
+ch_scholarships_action = {
+	texture = "gfx/interface/icons/diplomatic_action_icons/knowledge_sharing.dds"
+	groups = { general }
+	requires_approval = no
+	show_confirmation_box = yes
+	show_effect_in_tooltip = yes
+	should_notify_third_parties = no
+
+	potential = {
+		te_cultural_hegemony_on = yes
+		has_journal_entry = je_cultural_hegemony
+		scope:target_country = {
+			NOT = { is_country_type = decentralized }
+		}
+	}
+
+	possible = {
+		ch_possible_soft_power_target_act = { KEY = scholarships }
+	}
+
+	accept_effect = {
+		custom_tooltip = {
+			text = ch_act_scholarships_pay_tt
+			change_variable = { name = ch_soft_power subtract = ch_cost_scholarships_target }
+			set_variable = { name = ch_act_scholarships_target value = scope:target_country days = ch_act_days }
+		}
+		scope:target_country = {
+			if = {
+				limit = { has_modifier = ch_scholarships_host }
+				remove_modifier = ch_scholarships_host
+			}
+			add_modifier = { name = ch_scholarships_host years = 5 }
+		}
+		if = {
+			limit = { has_modifier = ch_scholarships_sender }
+			remove_modifier = ch_scholarships_sender
+		}
+		add_modifier = { name = ch_scholarships_sender years = 5 }
+	}
+
+	ai = {
+		evaluation_chance = {
+			value = 0.03
+		}
+
+		will_propose = {
+			has_variable = ch_soft_power
+			var:ch_soft_power >= {
+				value = ch_soft_power_cap
+				multiply = 0.6
+			}
+			in_default = no
+			NOT = { has_war_with = scope:target_country }
+			scope:target_country.relations:root >= relations_threshold:cordial
+			OR = {
+				scope:target_country = { is_subject_of = root }
+				is_in_same_power_bloc = scope:target_country
+				any_primary_culture = { shares_language_trait_group_with_any_primary_culture = scope:target_country }
+			}
+		}
+
+		propose_score = {
+			value = 5
+		}
+	}
+}
+
+# Court a Bloc Member: our power bloc gains leverage over a country outside it.
+ch_court_bloc_member_action = {
+	texture = "gfx/interface/icons/diplomatic_action_icons/da_grant_investment_rights.dds"
+	groups = { general }
+	requires_approval = no
+	show_confirmation_box = yes
+	show_effect_in_tooltip = yes
+	should_notify_third_parties = no
+
+	potential = {
+		te_cultural_hegemony_on = yes
+		has_journal_entry = je_cultural_hegemony
+		is_in_power_bloc = yes
+		scope:target_country = {
+			NOT = { is_country_type = decentralized }
+		}
+	}
+
+	possible = {
+		ch_possible_soft_power_target_act = { KEY = court }
+		custom_tooltip = {
+			text = ch_act_court_leader_tt
+			is_power_bloc_leader = yes
+		}
+		custom_tooltip = {
+			text = ch_act_court_outside_tt
+			NOT = { is_in_same_power_bloc = scope:target_country }
+		}
+	}
+
+	accept_effect = {
+		custom_tooltip = {
+			text = ch_act_court_pay_tt
+			change_variable = { name = ch_soft_power subtract = ch_cost_court_target }
+			set_variable = { name = ch_act_court_target value = scope:target_country days = ch_act_days }
+		}
+		custom_tooltip = {
+			text = ch_act_court_effect_tt
+			power_bloc ?= {
+				add_leverage = {
+					target = scope:target_country
+					value = ch_court_leverage
+				}
+			}
+		}
+		if = {
+			limit = { has_modifier = ch_courting_bloc_member }
+			remove_modifier = ch_courting_bloc_member
+		}
+		add_modifier = { name = ch_courting_bloc_member years = 5 }
+	}
+
+	ai = {
+		evaluation_chance = {
+			value = 0.03
+		}
+
+		will_propose = {
+			has_variable = ch_soft_power
+			var:ch_soft_power >= {
+				value = ch_soft_power_cap
+				multiply = 0.6
+			}
+			in_default = no
+			NOT = { has_war_with = scope:target_country }
+			is_power_bloc_leader = yes
+			NOT = { is_in_same_power_bloc = scope:target_country }
+			scope:target_country = { country_rank >= rank_value:minor_power }
+			scope:target_country.relations:root >= relations_threshold:amicable
+		}
+
+		propose_score = {
+			value = 5
+		}
+	}
+}

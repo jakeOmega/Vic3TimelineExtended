@@ -1,0 +1,48 @@
+﻿# ============================================================================
+# CULTURAL HEGEMONY: SOFT POWER, the modifiers its acts and institutes give
+# See common/script_values/ch_soft_power_values.txt.
+# ============================================================================
+
+# Declared on je_cultural_hegemony once for each institute standing
+# (ch_institute_count_value).
+ch_institutes_standing = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_cultural_pull_mult = 0.03
+}
+
+# Scholarships, on the country whose students we take, and on us.
+ch_scholarships_host = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_tech_spread_mult = 0.1
+}
+
+ch_scholarships_sender = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_mass_migration_attraction_mult = 0.05
+	country_weekly_innovation_mult = 0.02
+}
+
+# Court a Bloc Member, on us while it runs.
+ch_courting_bloc_member = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_leverage_generation_mult = 0.1
+}
+
+# Rehabilitation, on us while it runs.
+ch_rehabilitation = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_infamy_decay_mult = 0.25
+}
+
+# Rally the Assembly, on us while it runs.
+ch_rally_assembly = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_un_lobbying_mult = 0.3
+}
+
+# Champion a Movement, on the movement our model raises in the target.
+ch_championed_movement = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	political_movement_radicalism_add = 0.05
+	political_movement_pop_attraction_mult = 0.2
+}

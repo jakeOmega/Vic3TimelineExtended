@@ -62,6 +62,14 @@ class SelectionTests(unittest.TestCase):
                          ["test_query.py", "test_server_routes.py", "test_server_split.py"])
         self.assertEqual(tests_run(["paths.py"]), ["test_paths.py"])
 
+    def test_a_run_beside_the_game_caps_itself(self):
+        import game_running
+        cap = game_running.workers_beside_game()
+        self.assertEqual(preflight.jobs_beside_game(None, False, running=lambda: True), cap)
+        self.assertIsNone(preflight.jobs_beside_game(None, False, running=lambda: False))
+        self.assertEqual(preflight.jobs_beside_game(32, False, running=lambda: True), 32, "--jobs wins")
+        self.assertIsNone(preflight.jobs_beside_game(None, True, running=lambda: True), "never in CI")
+
     def test_jobs_caps_the_test_workers_and_the_audits(self):
         # #1803: several preflights on one machine each ran one pytest worker per CPU.
         def argv_of(check, jobs):
@@ -275,6 +283,46 @@ class Compile311Tests(unittest.TestCase):
         checks = workflow[workflow.index("\n  checks:"):workflow.index("\n  tests:")]
         self.assertRegex(checks, r"python-version: '3\.11'")
         self.assertIn("--only python", checks)
+
+
+class TooltipNewVarsTests(unittest.TestCase):
+    """#2404: the one audit that needs the branch's base, so a check of its own."""
+
+    def run_check(self, base):
+        calls = []
+
+        def fake_sh(context, argv, **kwargs):
+            calls.append(argv)
+            return preflight.Result(True)
+
+        context = preflight.Ctx(env=dict(os.environ), ci=False, changed=None, base=base)
+        with mock.patch.object(preflight, "sh", fake_sh):
+            return preflight.check_tooltip_new_vars(context), calls
+
+    def test_it_passes_the_base_to_the_audit(self):
+        result, calls = self.run_check("HEAD")
+        self.assertTrue(result.ok)
+        self.assertEqual(calls, [[preflight.PY, "tooltip_walk_variable_audit.py", "--base", "HEAD", "--strict"]])
+
+    def test_no_merge_base_skips_and_says_so(self):
+        result, calls = self.run_check("origin/no-such-branch")
+        self.assertTrue(result.ok)
+        self.assertIn("no merge base with origin/no-such-branch", result.skipped)
+        self.assertEqual(calls, [])
+
+    def test_it_is_in_the_audits_group_and_runs_when_script_changes(self):
+        check = next(c for c in preflight.CHECKS if c.id == "new-kept-vars")
+        self.assertEqual(check.group, "audits")
+        self.assertTrue(any(preflight.matches("common/scripted_effects/x.txt", (t,)) for t in check.triggers))
+        self.assertFalse(any(preflight.matches("localization/english/x_l_english.yml", (t,))
+                             for t in check.triggers))
+
+    def test_a_pull_request_gives_the_audits_step_its_base(self):
+        with open(os.path.join(ROOT, ".github", "workflows", "ci.yml"), encoding="utf-8") as fh:
+            workflow = fh.read()
+        checks = workflow[workflow.index("\n  checks:"):workflow.index("\n  tests:")]
+        self.assertIn("--only audits --base HEAD^1", checks)
+        self.assertIn("fetch-depth: 2", checks, "HEAD^1 needs the merge commit's first parent")
 
 
 class LineEndingTests(unittest.TestCase):

@@ -1,0 +1,194 @@
+﻿# ============================================================================
+# CULTURAL HEGEMONY: SOFT POWER, the acts on ourselves
+# op 1 Cultural Renaissance, 2 Rehabilitation, 3 Rally the Assembly. Acts aimed
+# at a country are diplomatic actions (ch_soft_power_actions.txt).
+# ============================================================================
+ch_soft_power_sgui = {
+	scope = country
+	saved_scopes = { op }
+
+	is_shown = {
+		has_journal_entry = je_cultural_hegemony
+	}
+
+	ai_is_valid = {
+		always = no
+	}
+
+	is_valid = {
+		trigger_if = {
+			limit = { exists = scope:op scope:op = 1 }
+			ch_possible_soft_power_act = { ACT = renaissance }
+		}
+		trigger_else_if = {
+			limit = { scope:op = 2 }
+			ch_possible_soft_power_act = { ACT = rehabilitation }
+		}
+		trigger_else_if = {
+			limit = { scope:op = 3 }
+			ch_possible_soft_power_act = { ACT = rally }
+		}
+		trigger_else = {
+			always = no
+		}
+	}
+
+	effect = {
+		if = {
+			limit = { exists = scope:op scope:op = 1 }
+			ch_soft_power_act = { ACT = renaissance }
+		}
+		else_if = {
+			limit = { scope:op = 2 }
+			ch_soft_power_act = { ACT = rehabilitation }
+			change_infamy = {
+				value = infamy
+				multiply = ch_rehabilitation_infamy_share
+			}
+			if = {
+				limit = { has_modifier = ch_rehabilitation }
+				remove_modifier = ch_rehabilitation
+			}
+			add_modifier = { name = ch_rehabilitation years = 5 }
+		}
+		else_if = {
+			limit = { scope:op = 3 }
+			ch_soft_power_act = { ACT = rally }
+			if = {
+				limit = { has_modifier = ch_rally_assembly }
+				remove_modifier = ch_rally_assembly
+			}
+			add_modifier = { name = ch_rally_assembly years = 5 }
+		}
+	}
+}
+
+# Is each act running? Display gates, scope-free.
+ch_act_renaissance_running_sgui = {
+	scope = country
+
+	is_shown = {
+		has_variable = ch_act_renaissance
+	}
+
+	is_valid = {
+		always = no
+	}
+
+	ai_is_valid = {
+		always = no
+	}
+}
+
+ch_act_rehabilitation_running_sgui = {
+	scope = country
+
+	is_shown = {
+		has_variable = ch_act_rehabilitation
+	}
+
+	is_valid = {
+		always = no
+	}
+
+	ai_is_valid = {
+		always = no
+	}
+}
+
+ch_act_rally_running_sgui = {
+	scope = country
+
+	is_shown = {
+		has_variable = ch_act_rally
+	}
+
+	is_valid = {
+		always = no
+	}
+
+	ai_is_valid = {
+		always = no
+	}
+}
+
+ch_act_charm_target_running_sgui = {
+	scope = country
+
+	is_shown = {
+		has_variable = ch_act_charm_target
+	}
+
+	is_valid = {
+		always = no
+	}
+
+	ai_is_valid = {
+		always = no
+	}
+}
+
+ch_act_champion_target_running_sgui = {
+	scope = country
+
+	is_shown = {
+		has_variable = ch_act_champion_target
+	}
+
+	is_valid = {
+		always = no
+	}
+
+	ai_is_valid = {
+		always = no
+	}
+}
+
+ch_act_scholarships_target_running_sgui = {
+	scope = country
+
+	is_shown = {
+		has_variable = ch_act_scholarships_target
+	}
+
+	is_valid = {
+		always = no
+	}
+
+	ai_is_valid = {
+		always = no
+	}
+}
+
+ch_act_court_target_running_sgui = {
+	scope = country
+
+	is_shown = {
+		has_variable = ch_act_court_target
+	}
+
+	is_valid = {
+		always = no
+	}
+
+	ai_is_valid = {
+		always = no
+	}
+}
+
+# Is the United Nations rule on? The Rally the Assembly row shows only then.
+ch_act_rally_shown_sgui = {
+	scope = country
+
+	is_shown = {
+		te_united_nations_on = yes
+	}
+
+	is_valid = {
+		always = no
+	}
+
+	ai_is_valid = {
+		always = no
+	}
+}

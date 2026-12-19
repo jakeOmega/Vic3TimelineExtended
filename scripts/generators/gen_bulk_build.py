@@ -40,6 +40,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from pathlib import Path
+import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -335,6 +336,28 @@ def row_type():
     return lines + ["\t}"]
 
 
+CONSTANT = re.compile(r"@\w+")
+
+
+def constants(lines, panel):
+    """Vanilla's definitions of the `@name` constants the copied panel uses.
+
+    A `@name` is known only in the file that defines it, so the copy needs its own: without one the engine logs
+    "Malformed token: @panel_width" at load and drops the property that named it (the 2026-12-18 log).
+    """
+    defined = {}
+    for line in lines:
+        m = re.match(r"\s*(@\w+)\s*=\s*([^\s#]+)", line)
+        if m:
+            defined.setdefault(m.group(1), m.group(2))
+    used = sorted({name for line in panel for name in CONSTANT.findall(line.split("#")[0])})
+    missing = [name for name in used if name not in defined]
+    if missing:
+        raise ValueError(f"vanilla's {PANEL_TYPE} uses {missing}, which map_list_panel.gui does not define: "
+                         "update gen_bulk_build.py")
+    return [f"{name} = {defined[name]}" for name in used]
+
+
 def gui(vanilla_text=None):
     text = VANILLA.read_text(encoding="utf-8-sig") if vanilla_text is None else vanilla_text
     lines = text.splitlines()
@@ -348,9 +371,10 @@ def gui(vanilla_text=None):
         "### test_fixtures/vanilla_gui/map_list_panel.gui; only its",
         f"### `{MOD_OPEN}` block differs.",
         "",
-        f"types {GROUP} {{",
     ]
-    out += redefined_panel(lines) + [""]
+    panel = redefined_panel(lines)
+    out += constants(lines, panel) + ["", f"types {GROUP} {{"]
+    out += panel + [""]
     out += bar_type() + [""]
     out += row_type()
     return "\n".join(out + ["}"]) + "\n"

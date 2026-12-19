@@ -1,0 +1,256 @@
+﻿# ============================================================================
+# NUCLEAR MISSILE FIELDS (docs/superpowers/specs/2026-12-19-nuclear-missile-fields-design.md)
+# ============================================================================
+# A field is a hidden state variable, nd_mf_levels (1 to nd_mf_max_levels), on a
+# state of the country that built it (nd_mf_owner). Each ready level holds
+# nd_mf_capacity_per_level missiles. Levels on order are nd_mf_building, ready
+# when the state's nd_mf_build_weeks runs out. The weekly tick
+# (nd_mf_weekly, nuclear_missile_field_effects.txt) sums a country's fields into
+# nd_mf_cap (ready capacity), nd_mf_levels_total, nd_mf_building_total and
+# nd_mf_units (upkeep units), which everything else reads. Hidden from every
+# other country (TRUE_VARS).
+# ============================================================================
+
+# ---- Constants (spec § 8 call C: first figures, to tune in play) ----------
+nd_mf_max_levels = 5
+nd_mf_capacity_per_level = 10
+nd_mf_build_weeks_total = 52
+
+# Upkeep units a level (one unit is 1/100,000 of GDP a week, about 0.05% of GDP
+# a year), times the state's remoteness factor.
+nd_mf_units_per_level = 1
+
+# The remoteness factor's two parts: outside the capital's strategic region, and
+# a state with too few people to staff a field.
+nd_mf_remote_region = 0.5
+nd_mf_remote_sparse = 0.5
+nd_mf_sparse_population = 500000
+
+# A level's one-off cost, as a share of GDP, times the remoteness factor.
+nd_mf_build_cost_gdp_share = 0.005
+
+# The most a country's fields can add to the upkeep, for the upkeep's cap.
+nd_mf_units_cap = 20
+
+# ---- State scope ----------------------------------------------------------
+
+# Levels standing (ready) in this state for its owner; 0 when none, or when the
+# field belongs to an earlier owner.
+nd_mf_state_levels = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = nd_mf_levels
+			nd_mf_owned_by_owner = yes
+		}
+		value = var:nd_mf_levels
+	}
+}
+
+# Levels on order in this state for its owner.
+nd_mf_state_building = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = nd_mf_building
+			nd_mf_owned_by_owner = yes
+		}
+		value = var:nd_mf_building
+	}
+}
+
+# Weeks until the levels on order are ready.
+nd_mf_state_weeks_left = {
+	value = 0
+	if = {
+		limit = { has_variable = nd_mf_build_weeks }
+		value = var:nd_mf_build_weeks
+	}
+}
+
+nd_mf_state_capacity = {
+	value = nd_mf_state_levels
+	multiply = nd_mf_capacity_per_level
+}
+
+# 1, +0.5 outside the capital's strategic region, +0.5 under 500,000 people.
+nd_mf_remoteness = {
+	value = 1
+	if = {
+		limit = {
+			exists = owner.capital
+			owner.capital.region = { save_temporary_scope_as = nd_mf_cap_region }
+			NOT = { region = scope:nd_mf_cap_region }
+		}
+		add = nd_mf_remote_region
+	}
+	if = {
+		limit = { state_population < nd_mf_sparse_population }
+		add = nd_mf_remote_sparse
+	}
+}
+
+# Levels ready and on order: what the level cap counts.
+nd_mf_state_levels_and_orders = {
+	value = nd_mf_state_levels
+	add = nd_mf_state_building
+}
+
+# Upkeep units of this state's levels, ready and on order.
+nd_mf_state_units = {
+	value = nd_mf_state_levels
+	add = nd_mf_state_building
+	multiply = nd_mf_units_per_level
+	multiply = nd_mf_remoteness
+}
+
+# One more level's upkeep units here, for the Build button's text.
+nd_mf_level_units = {
+	value = nd_mf_units_per_level
+	multiply = nd_mf_remoteness
+}
+
+# One more level's one-off cost here, in money (scope: the state).
+nd_mf_level_cost = {
+	value = owner.gdp
+	multiply = nd_mf_build_cost_gdp_share
+	multiply = nd_mf_remoteness
+}
+
+# Its upkeep a year in money, for the tile (units are 1/100,000 of GDP a week).
+nd_mf_state_upkeep_year = {
+	value = nd_mf_state_units
+	multiply = owner.gdp
+	multiply = 0.00052
+}
+
+# The AI's site score (spec § 4): a sparse state soaks a strike; the capital's
+# region is cheap; a border state is dispute bait and short warning; never the
+# capital. Higher is better. Only states with room for a level are asked.
+nd_mf_ai_site_score = {
+	value = 100
+	add = {
+		value = state_population
+		divide = 1000000
+		max = 1
+		multiply = -50
+	}
+	if = {
+		limit = { nd_mf_remoteness < 1.25 }
+		add = 30
+	}
+	if = {
+		limit = {
+			any_neighbouring_state = {
+				exists = owner
+				NOT = { owner = prev.owner }
+			}
+		}
+		add = -60
+	}
+	if = {
+		limit = { is_capital = yes }
+		add = -80
+	}
+}
+
+# The Missile Field tile (gui/te_state_panel_widgets.gui) shows, to the owner
+# alone, in a state with a field or orders, or anywhere while it fields the ICBM
+# leg. 1 or 0.
+nd_mf_tile_shown = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				nd_mf_state_levels_and_orders > 0
+				owner ?= { nd_has_icbm_leg = yes }
+			}
+		}
+		value = 1
+	}
+}
+
+# ---- Country scope ----------------------------------------------------------
+
+# Ready capacity, from the weekly tick.
+nd_mf_capacity = {
+	value = 0
+	if = {
+		limit = { has_variable = nd_mf_cap }
+		value = var:nd_mf_cap
+	}
+}
+
+nd_mf_building_count = {
+	value = 0
+	if = {
+		limit = { has_variable = nd_mf_building_total }
+		value = var:nd_mf_building_total
+	}
+}
+
+# How much of the arsenal the fields hold, 0 to 1; 1 with fields and no
+# warheads. Before fields were seeded (nd_mf_seeded), a fielded ICBM leg counts
+# as covered, as it did before fields existed.
+nd_mf_cover = {
+	value = 0
+	if = {
+		limit = { NOT = { has_global_variable = nd_mf_seeded } }
+		value = 1
+	}
+	else_if = {
+		limit = { nd_mf_capacity > 0 }
+		value = 1
+		if = {
+			limit = { nd_stockpile > nd_mf_capacity }
+			value = nd_mf_capacity
+			divide = nd_stockpile
+		}
+	}
+}
+
+# The fields' upkeep, in the nuclear upkeep's units (nd_upkeep_units_fixed).
+nd_upkeep_units_fields = {
+	value = 0
+	if = {
+		limit = { has_variable = nd_mf_units }
+		value = var:nd_mf_units
+		max = nd_mf_units_cap
+	}
+}
+
+# Capacity the AI wants: its stockpile, at least one level.
+nd_mf_ai_capacity_wanted = {
+	value = nd_stockpile
+	min = nd_mf_capacity_per_level
+}
+
+# The AI dismantles a level once its ready capacity is above this: two levels
+# more than it wants.
+nd_mf_ai_capacity_surplus_line = {
+	value = nd_mf_capacity_per_level
+	multiply = 2
+	add = nd_mf_ai_capacity_wanted
+}
+
+# Capacity ready and on order, for the AI.
+nd_mf_capacity_ordered = {
+	value = nd_mf_building_count
+	multiply = nd_mf_capacity_per_level
+	add = nd_mf_capacity
+}
+
+# Levels the seeding places: enough for the stockpile, at least one.
+nd_mf_seed_levels = {
+	value = nd_stockpile
+	divide = nd_mf_capacity_per_level
+	ceiling = yes
+	min = 1
+}
+
+# The Forces row (nuclear panel): the cover as a whole percent.
+nd_mf_display_cover_pct = {
+	value = nd_mf_cover
+	multiply = 100
+	round = yes
+}

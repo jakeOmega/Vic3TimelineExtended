@@ -91,6 +91,38 @@
   "en": "LGBTQ+ individuals have basic legal protections, such as decriminalization of same-sex relationships. However, [concept_lgbtq_rights_movement] protections may be limited in scope and not fully enforced.",
   "ru": "Лица ЛГБТК+ имеют базовую правовую защиту, например декриминализацию однополых отношений. Однако защита [Concept('concept_lgbtq_rights_movement','ЛГБТК+')] может быть ограничена по объёму и соблюдаться не полностью."
  },
+ "law_capture_standard_1": {
+  "en": "Capture Standard I",
+  "ru": "Норматив улавливания I"
+ },
+ "law_capture_standard_1_desc": {
+  "en": "Every eligible coal- or oil-burning source must run at least Partial Carbon Capture.",
+  "ru": "Каждый подходящий источник, сжигающий уголь или нефть, должен использовать как минимум частичное улавливание углерода."
+ },
+ "law_capture_standard_2": {
+  "en": "Capture Standard II",
+  "ru": "Норматив улавливания II"
+ },
+ "law_capture_standard_2_desc": {
+  "en": "Every eligible coal- or oil-burning source must run at least Carbon Capture and Storage.",
+  "ru": "Каждый подходящий источник, сжигающий уголь или нефть, должен использовать как минимум «Улавливание и хранение углерода»."
+ },
+ "law_capture_standard_3": {
+  "en": "Capture Standard III",
+  "ru": "Норматив улавливания III"
+ },
+ "law_capture_standard_3_desc": {
+  "en": "Every eligible coal- or oil-burning source must run Advanced Carbon Capture.",
+  "ru": "Каждый подходящий источник, сжигающий уголь или нефть, должен использовать «Усовершенствованное улавливание углерода»."
+ },
+ "law_capture_standard_none": {
+  "en": "No Capture Standard",
+  "ru": "Нет норматива улавливания"
+ },
+ "law_capture_standard_none_desc": {
+  "en": "Owners decide for themselves whether their furnaces and boilers capture any of the carbon they burn.",
+  "ru": "Владельцы сами решают, улавливают ли их печи и котлы хоть сколько-нибудь углерода, который они сжигают."
+ },
  "law_central_bank_independence": {
   "en": "Central Bank Independence",
   "ru": "Независимость центрального банка"
@@ -1386,6 +1418,14 @@
  "lawgroup_bodily_autonomy_desc": {
   "en": "How far people may change the way their bodies look, from skin and sex characteristics to fur and tails. At the far end, the question is whether a change may be passed on to children, who are then born citizens in a body of their own. What a body can do is a separate question, for the [concept_human_augmentation_system] laws.",
   "ru": "Насколько люди могут менять внешний вид своего тела, от кожи и половых признаков до меха и хвостов. В пределе встаёт вопрос, можно ли передавать изменение детям, которые затем рождаются гражданами с собственным телом. Что тело способно делать, является отдельным вопросом, для законов об [Concept('concept_human_augmentation_system','аугментации человека')]."
+ },
+ "lawgroup_capture_standard": {
+  "en": "Capture Standard",
+  "ru": "Норматив улавливания"
+ },
+ "lawgroup_capture_standard_desc": {
+  "en": "How much of their carbon the country's coal- and oil-burning sources must capture. Set from the Mitigation Policies of the Global Warming journal entry.",
+  "ru": "Какую долю своего углерода должны улавливать угольные и нефтяные источники страны. Устанавливается в разделе «Меры смягчения» записи журнала «Глобальное потепление»."
  },
  "lawgroup_criminal_justice": {
   "en": "Criminal Justice",

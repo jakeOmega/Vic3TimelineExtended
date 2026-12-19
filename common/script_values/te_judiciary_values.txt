@@ -45,6 +45,70 @@ te_jud_capture_mult_value = {
 	value = modifier:country_override_with_algorithmic_governance_add
 }
 
+# The literate public's multiplier (te_jud_refresh): twice the literacy
+# rate, so +2 growth at full literacy.
+te_jud_literacy_mult_value = {
+	value = literacy_rate
+	multiply = 2
+	min = 0
+}
+
+# The score's yearly growth (item 5 of the 2026-12-18 proposals): the laws'
+# and the scaled modifiers' lines, +4 from every court law.
+te_jud_growth = {
+	value = modifier:country_judicial_independence_growth_add
+}
+
+# The score's change at the next yearly update (te_jud_yearly_update, and the
+# National Politics card's "next year"). Below the ceiling it grows by
+# te_jud_growth, never past the ceiling. Above it, it falls 10, or by the
+# growth where that is lower, and stops at the ceiling unless the growth is
+# negative. Negative growth erodes the score under its ceiling too, never
+# below 0. 0 while unseeded.
+te_jud_yearly_step = {
+	value = 0
+	if = {
+		limit = { has_variable = te_judicial_independence }
+		if = {
+			limit = {
+				var:te_judicial_independence < te_jud_ceiling
+				te_jud_growth > 0
+			}
+			value = te_jud_ceiling
+			subtract = var:te_judicial_independence
+			max = te_jud_growth
+		}
+		else_if = {
+			limit = { var:te_judicial_independence > te_jud_ceiling }
+			value = te_jud_growth
+			max = -10
+			if = {
+				limit = { te_jud_growth >= 0 }
+				min = te_jud_overhaul_floor
+			}
+			else = {
+				min = te_jud_erosion_floor
+			}
+		}
+		else_if = {
+			limit = { te_jud_growth < 0 }
+			value = te_jud_growth
+			min = te_jud_erosion_floor
+		}
+	}
+}
+
+# The step's floors: no lower than the ceiling, and no lower than 0.
+te_jud_overhaul_floor = {
+	value = te_jud_ceiling
+	subtract = var:te_judicial_independence
+}
+
+te_jud_erosion_floor = {
+	value = 0
+	subtract = var:te_judicial_independence
+}
+
 # How far the score stands above the ceiling (spec § 3.5). Read only where
 # the score exists (te_judiciary_events.1's trigger).
 te_jud_overhaul_gap = {
@@ -60,11 +124,20 @@ te_jud_overhaul_mult_value = {
 # Phase 2 (spec § 14.1): the score at or above which the court strikes down
 # a law forced through, by how hard it was forced (var:te_jud_case_tier, the
 # Forceful Legislation option: 1 Expedite, 2 Push decisively, 3 Force it
-# through). Read only where a case is filed (te_judiciary_events.2).
+# through), 80 for a tax bill forced through the tax code, or 70 for a case
+# of the courts' own (te_jud_case_kind 3). Read only where a case is filed (te_judiciary_events.2).
 te_jud_strike_threshold = {
 	value = 90
 	if = {
-		limit = { var:te_jud_case_tier = 2 }
+		limit = { var:te_jud_case_kind ?= 2 }
+		value = te_jud_tax_strike_threshold
+	}
+	else_if = {
+		limit = { var:te_jud_case_kind ?= 3 }
+		value = te_jud_docket_strike_threshold
+	}
+	else_if = {
+		limit = { var:te_jud_case_tier ?= 2 }
 		value = 60
 	}
 	else_if = {
@@ -72,6 +145,10 @@ te_jud_strike_threshold = {
 		value = 30
 	}
 }
+
+# A tax bill forced through (te_jud_case_kind 2): a high threshold, the
+# owner's ruling of 2026-12-18 on call 3 of spec § 14.4.
+te_jud_tax_strike_threshold = 80
 
 # The score for loc, 0 where there is none yet (the concept, the modifier's
 # description).
@@ -82,3 +159,140 @@ te_jud_display = {
 		value = var:te_judicial_independence
 	}
 }
+
+# ======================================================================
+#  The courts' own docket (item 3 of the 2026-12-18 proposals): a reviewing
+#  court hears an ordinarily enacted law that cuts rights. A law cuts rights
+#  when its rank in its group is lower than the rank of the law it replaces;
+#  0 for a law outside these groups. The two ladders are the same table over
+#  the two saved laws (te_jud_docket_note); test_judiciary.py holds them
+#  together.
+# ======================================================================
+# The rank of the law being enacted (scope:te_jud_dk_new, a law).
+te_jud_rank_of_new = {
+	value = 0
+	if = {
+		limit = { exists = scope:te_jud_dk_new }
+		# Free speech
+		if = { limit = { scope:te_jud_dk_new.type = law_type:law_outlawed_dissent } value = 1 }
+		else_if = { limit = { scope:te_jud_dk_new.type = law_type:law_censorship } value = 2 }
+		else_if = { limit = { scope:te_jud_dk_new.type = law_type:law_right_of_assembly } value = 3 }
+		else_if = { limit = { scope:te_jud_dk_new.type = law_type:law_protected_speech } value = 4 }
+		# Citizenship
+		else_if = { limit = { scope:te_jud_dk_new.type = law_type:law_ethnostate } value = 1 }
+		else_if = { limit = { scope:te_jud_dk_new.type = law_type:law_national_supremacy } value = 2 }
+		else_if = { limit = { scope:te_jud_dk_new.type = law_type:law_racial_segregation } value = 2 }
+		else_if = { limit = { scope:te_jud_dk_new.type = law_type:law_subjecthood } value = 3 }
+		else_if = { limit = { scope:te_jud_dk_new.type = law_type:law_official_nationality } value = 3 }
+		else_if = { limit = { scope:te_jud_dk_new.type = law_type:law_cultural_exclusion } value = 3 }
+		else_if = { limit = { scope:te_jud_dk_new.type = law_type:law_multicultural } value = 4 }
+		# Women's rights
+		else_if = { limit = { scope:te_jud_dk_new.type = law_type:law_no_womens_rights } value = 1 }
+		else_if = { limit = { scope:te_jud_dk_new.type = law_type:law_women_in_the_fields } value = 1 }
+		else_if = { limit = { scope:te_jud_dk_new.type = law_type:law_women_own_property } value = 2 }
+		else_if = { limit = { scope:te_jud_dk_new.type = law_type:law_women_in_the_workplace } value = 3 }
+		else_if = { limit = { scope:te_jud_dk_new.type = law_type:law_womens_suffrage } value = 4 }
+		else_if = { limit = { scope:te_jud_dk_new.type = law_type:law_protected_class } value = 5 }
+		# Slavery
+		else_if = { limit = { scope:te_jud_dk_new.type = law_type:law_debt_slavery } value = 1 }
+		else_if = { limit = { scope:te_jud_dk_new.type = law_type:law_slave_trade } value = 1 }
+		else_if = { limit = { scope:te_jud_dk_new.type = law_type:law_legacy_slavery } value = 1 }
+		else_if = { limit = { scope:te_jud_dk_new.type = law_type:law_colonial_slavery } value = 1 }
+		else_if = { limit = { scope:te_jud_dk_new.type = law_type:law_slavery_banned } value = 2 }
+		# Minority rights
+		else_if = { limit = { scope:te_jud_dk_new.type = law_type:law_minority_rights_violent_hostility } value = 1 }
+		else_if = { limit = { scope:te_jud_dk_new.type = law_type:law_minority_rights_ghettoization } value = 2 }
+		else_if = { limit = { scope:te_jud_dk_new.type = law_type:law_minority_rights_discrimination } value = 3 }
+		else_if = { limit = { scope:te_jud_dk_new.type = law_type:law_minority_rights_cultural_assimilation } value = 4 }
+		else_if = { limit = { scope:te_jud_dk_new.type = law_type:law_minority_rights_indifference } value = 4 }
+		else_if = { limit = { scope:te_jud_dk_new.type = law_type:law_minority_rights_protection } value = 5 }
+		else_if = { limit = { scope:te_jud_dk_new.type = law_type:law_minority_rights_affirmative_action } value = 6 }
+		# Lgbtq rights
+		else_if = { limit = { scope:te_jud_dk_new.type = law_type:law_active_persecution } value = 1 }
+		else_if = { limit = { scope:te_jud_dk_new.type = law_type:law_legal_limbo } value = 2 }
+		else_if = { limit = { scope:te_jud_dk_new.type = law_type:law_basic_protections } value = 3 }
+		else_if = { limit = { scope:te_jud_dk_new.type = law_type:law_comprehensive_rights } value = 4 }
+		else_if = { limit = { scope:te_jud_dk_new.type = law_type:law_full_equality_and_protection } value = 5 }
+		# Privacy
+		else_if = { limit = { scope:te_jud_dk_new.type = law_type:law_intrusive_surveillance } value = 1 }
+		else_if = { limit = { scope:te_jud_dk_new.type = law_type:law_minimal_privacy_protection } value = 2 }
+		else_if = { limit = { scope:te_jud_dk_new.type = law_type:law_moderate_data_privacy } value = 3 }
+		else_if = { limit = { scope:te_jud_dk_new.type = law_type:law_strong_privacy_rights } value = 4 }
+		# Internal security: only leaving guaranteed liberties cuts rights
+		else_if = { limit = { scope:te_jud_dk_new.type = law_type:law_no_home_affairs } value = 1 }
+		else_if = { limit = { scope:te_jud_dk_new.type = law_type:law_national_guard } value = 1 }
+		else_if = { limit = { scope:te_jud_dk_new.type = law_type:law_secret_police } value = 1 }
+		else_if = { limit = { scope:te_jud_dk_new.type = law_type:law_shinsengumi } value = 1 }
+		else_if = { limit = { scope:te_jud_dk_new.type = law_type:law_third_section } value = 1 }
+		else_if = { limit = { scope:te_jud_dk_new.type = law_type:law_okhrana } value = 1 }
+		else_if = { limit = { scope:te_jud_dk_new.type = law_type:law_extraordinary_commission } value = 1 }
+		else_if = { limit = { scope:te_jud_dk_new.type = law_type:law_guaranteed_liberties } value = 2 }
+	}
+}
+
+# The rank of the law it replaces (scope:te_jud_dk_old, a law).
+te_jud_rank_of_old = {
+	value = 0
+	if = {
+		limit = { exists = scope:te_jud_dk_old }
+		# Free speech
+		if = { limit = { scope:te_jud_dk_old.type = law_type:law_outlawed_dissent } value = 1 }
+		else_if = { limit = { scope:te_jud_dk_old.type = law_type:law_censorship } value = 2 }
+		else_if = { limit = { scope:te_jud_dk_old.type = law_type:law_right_of_assembly } value = 3 }
+		else_if = { limit = { scope:te_jud_dk_old.type = law_type:law_protected_speech } value = 4 }
+		# Citizenship
+		else_if = { limit = { scope:te_jud_dk_old.type = law_type:law_ethnostate } value = 1 }
+		else_if = { limit = { scope:te_jud_dk_old.type = law_type:law_national_supremacy } value = 2 }
+		else_if = { limit = { scope:te_jud_dk_old.type = law_type:law_racial_segregation } value = 2 }
+		else_if = { limit = { scope:te_jud_dk_old.type = law_type:law_subjecthood } value = 3 }
+		else_if = { limit = { scope:te_jud_dk_old.type = law_type:law_official_nationality } value = 3 }
+		else_if = { limit = { scope:te_jud_dk_old.type = law_type:law_cultural_exclusion } value = 3 }
+		else_if = { limit = { scope:te_jud_dk_old.type = law_type:law_multicultural } value = 4 }
+		# Women's rights
+		else_if = { limit = { scope:te_jud_dk_old.type = law_type:law_no_womens_rights } value = 1 }
+		else_if = { limit = { scope:te_jud_dk_old.type = law_type:law_women_in_the_fields } value = 1 }
+		else_if = { limit = { scope:te_jud_dk_old.type = law_type:law_women_own_property } value = 2 }
+		else_if = { limit = { scope:te_jud_dk_old.type = law_type:law_women_in_the_workplace } value = 3 }
+		else_if = { limit = { scope:te_jud_dk_old.type = law_type:law_womens_suffrage } value = 4 }
+		else_if = { limit = { scope:te_jud_dk_old.type = law_type:law_protected_class } value = 5 }
+		# Slavery
+		else_if = { limit = { scope:te_jud_dk_old.type = law_type:law_debt_slavery } value = 1 }
+		else_if = { limit = { scope:te_jud_dk_old.type = law_type:law_slave_trade } value = 1 }
+		else_if = { limit = { scope:te_jud_dk_old.type = law_type:law_legacy_slavery } value = 1 }
+		else_if = { limit = { scope:te_jud_dk_old.type = law_type:law_colonial_slavery } value = 1 }
+		else_if = { limit = { scope:te_jud_dk_old.type = law_type:law_slavery_banned } value = 2 }
+		# Minority rights
+		else_if = { limit = { scope:te_jud_dk_old.type = law_type:law_minority_rights_violent_hostility } value = 1 }
+		else_if = { limit = { scope:te_jud_dk_old.type = law_type:law_minority_rights_ghettoization } value = 2 }
+		else_if = { limit = { scope:te_jud_dk_old.type = law_type:law_minority_rights_discrimination } value = 3 }
+		else_if = { limit = { scope:te_jud_dk_old.type = law_type:law_minority_rights_cultural_assimilation } value = 4 }
+		else_if = { limit = { scope:te_jud_dk_old.type = law_type:law_minority_rights_indifference } value = 4 }
+		else_if = { limit = { scope:te_jud_dk_old.type = law_type:law_minority_rights_protection } value = 5 }
+		else_if = { limit = { scope:te_jud_dk_old.type = law_type:law_minority_rights_affirmative_action } value = 6 }
+		# Lgbtq rights
+		else_if = { limit = { scope:te_jud_dk_old.type = law_type:law_active_persecution } value = 1 }
+		else_if = { limit = { scope:te_jud_dk_old.type = law_type:law_legal_limbo } value = 2 }
+		else_if = { limit = { scope:te_jud_dk_old.type = law_type:law_basic_protections } value = 3 }
+		else_if = { limit = { scope:te_jud_dk_old.type = law_type:law_comprehensive_rights } value = 4 }
+		else_if = { limit = { scope:te_jud_dk_old.type = law_type:law_full_equality_and_protection } value = 5 }
+		# Privacy
+		else_if = { limit = { scope:te_jud_dk_old.type = law_type:law_intrusive_surveillance } value = 1 }
+		else_if = { limit = { scope:te_jud_dk_old.type = law_type:law_minimal_privacy_protection } value = 2 }
+		else_if = { limit = { scope:te_jud_dk_old.type = law_type:law_moderate_data_privacy } value = 3 }
+		else_if = { limit = { scope:te_jud_dk_old.type = law_type:law_strong_privacy_rights } value = 4 }
+		# Internal security: only leaving guaranteed liberties cuts rights
+		else_if = { limit = { scope:te_jud_dk_old.type = law_type:law_no_home_affairs } value = 1 }
+		else_if = { limit = { scope:te_jud_dk_old.type = law_type:law_national_guard } value = 1 }
+		else_if = { limit = { scope:te_jud_dk_old.type = law_type:law_secret_police } value = 1 }
+		else_if = { limit = { scope:te_jud_dk_old.type = law_type:law_shinsengumi } value = 1 }
+		else_if = { limit = { scope:te_jud_dk_old.type = law_type:law_third_section } value = 1 }
+		else_if = { limit = { scope:te_jud_dk_old.type = law_type:law_okhrana } value = 1 }
+		else_if = { limit = { scope:te_jud_dk_old.type = law_type:law_extraordinary_commission } value = 1 }
+		else_if = { limit = { scope:te_jud_dk_old.type = law_type:law_guaranteed_liberties } value = 2 }
+	}
+}
+
+# The score at which the court takes up a case of its own, and at which it
+# strikes the law down (te_jud_strike_threshold, case kind 3).
+te_jud_docket_file_score = 50
+te_jud_docket_strike_threshold = 70

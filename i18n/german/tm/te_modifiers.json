@@ -1260,8 +1260,8 @@
   "de": "Wie viel mehr oder weniger Autorität jede Organisation mit Alleinvertretung beansprucht."
  },
  "country_pv_gold_cost_mult": {
-  "en": "Golden Share Upkeep",
-  "de": "Unterhalt der Goldenen Aktie"
+  "en": "State Golden Share Upkeep",
+  "de": "Unterhalt der Staatlichen Goldenen Aktie"
  },
  "country_pv_gold_cost_mult_desc": {
   "en": "How much more or less bureaucracy each golden share the state holds in a firm takes.",

@@ -2208,7 +2208,8 @@ class EnterGameTest(SessionTestCase):
         self.assertEqual(error.info["cause"], "helper: connect_failed")
         self.assertEqual([step["outcome"] for step in self.steps() if step["verb"] == "reattach"],
                          ["helper: connect_failed"])
-        self.assertEqual(self.session_error(self.session.console, "money 1000").code, "debugger")
+        # A verb that runs script is refused for left_running before the debugger is looked at (#2738).
+        self.assertEqual(self.session_error(self.session.console, "money 1000").code, "left_running")
         self.assertEqual(self.session_error(self.session.shot).code, "debugger")      # maybe_stopped is set now
         self.assertEqual(len(self.game.steps), steps)
         self.assertEqual(self.session.stop()["outcome"], "restored")
@@ -4831,6 +4832,41 @@ class PauseTest(SessionTestCase):
         self.assertEqual(self.session_error(self.session.enter_game).code, "left_running")
         self.assertEqual((self.order.count("space"), len(self.game.clicks)), (spaces, clicks))
         self.assertTrue(self.session.status()["left_running"])
+
+    def test_left_running_refuses_every_verb_that_runs_script_before_typing(self):
+        # #2738: after advance answered left_running, a `read` typed into the game running on crashed a 2009 save.
+        self.started()
+        self.session.enter_game()
+        keys = self.game.keys
+        armed = [True]
+
+        def keys_then_fail(pid, steps):
+            keys(pid, steps)
+            if armed[0] and {"scan": SPACE} in steps:
+                armed[0] = False
+                raise HelperError("helper_gone", "the pipe broke after the key went out")
+        self.game.keys = keys_then_fail
+        self.assertEqual(self.session_error(self.session.advance, 5).code, "left_running")
+        self.game.keys = keys
+        ran, run = [], self.game._run
+
+        def record(text):
+            ran.append(text)
+            run(text)
+        self.game._run = record
+        refused = [(self.session.read, ["is_player = yes"]), (self.session.console, "money 1000"),
+                   (self.session.run_setup, "step"), (self.session.add_setup, "late", "add_treasury = 1"),
+                   (self.session.events,), (self.session.pick, 0), (self.session.try_event, "te_x.1", None, [])]
+        for fn, *args in refused:
+            error = self.session_error(fn, *args)
+            self.assertEqual(error.code, "left_running", fn.__name__)
+            self.assertEqual(error.info["next"], session.STOP_NEXT)
+        found = self.session.self_checks()
+        self.assertFalse(found["flushed"])
+        self.assertEqual(found["not_flushed"]["refused"], "left_running")
+        self.assertEqual(ran, [])                               # nothing reached the game
+        self.session.tag("FRA")                                 # a command that runs no script still goes
+        self.assertIn("tag FRA", ran)
 
     def test_a_pause_that_did_not_take_is_sent_once_more_and_proved(self):
         self.started()

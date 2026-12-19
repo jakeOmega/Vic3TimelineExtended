@@ -89,7 +89,23 @@ te_pa_do_works = {
 te_pa_wk_try = {
 	if = {
 		limit = { NOT = { exists = scope:te_pa_wk_s } }
+		# Issue #2383: its own index of its concessions where it is whole (te_pa_cn_is_listed), else the world's.
 		if = {
+			limit = {
+				te_pa_wk_abroad_ok = yes
+				te_pa_cn_is_listed = yes
+			}
+			random_in_list = {
+				variable = te_pa_cn_states
+				limit = {
+					te_pa_wk_cn_here = yes
+					NOT = { owner ?= scope:te_pa_home }
+					te_pa_wk_site_ok = { B = $B$ }
+				}
+				save_scope_as = te_pa_wk_s
+			}
+		}
+		else_if = {
 			limit = {
 				te_pa_wk_abroad_ok = yes
 				has_global_variable_list = te_pa_concession_states
@@ -181,6 +197,13 @@ te_pa_wk_monthly = {
 		te_pa_wk_finish = yes
 	}
 	else = {
+		# #2760: whether its headquarters carried the input last month (none at a works' first refresh), for the
+		# self-check, which reads only a refresh that adds the input where there was none.
+		set_local_variable = { name = te_pa_wk_had_in value = 0 }
+		if = {
+			limit = { has_variable = te_pa_wk_hq }
+			set_local_variable = { name = te_pa_wk_had_in value = 1 }
+		}
 		te_pa_wk_hq_off = yes
 		if = {
 			limit = {
@@ -230,6 +253,7 @@ te_pa_wk_finish = {
 	if = {
 		limit = { root.var:te_pa_wk_placed ?= 1 }
 		te_pa_wk_line = { VERB = 264 PAID = te_pa_wk_paid_total_value }
+		te_pa_bs_note = { K = wk AMOUNT = 1 }
 		te_pa_wk_clear = yes
 	}
 	else = {
@@ -258,19 +282,23 @@ te_pa_wk_stop = {
 }
 
 # Company scope: the works' ledger line (VERB 263, 264 or 265; PAID the sum it names), at home, naming the state and
-# the building.
+# the building. The entry's own fields are read from scope:te_pa_wk_line_firm: te_pa_ledger_add clears
+# scope:te_pa_l_actor when it is done, so the three reads below found nothing and every works line printed
+# "a building type", no money and 0 months (seen 2026-12-18 on a firm's Recent list).
 te_pa_wk_line = {
 	save_scope_as = te_pa_l_actor
+	save_scope_as = te_pa_wk_line_firm
 	save_scope_value_as = { name = te_pa_l_size value = 1 }
 	var:te_pa_wk_st ?= { save_scope_as = te_pa_l_target }
 	set_variable = { name = te_pa_wk_line_paid value = $PAID$ }
 	set_variable = { name = te_pa_wk_line_left value = te_pa_wk_left_value }
 	scope:te_pa_home = { te_pa_ledger_add = { VERB = $VERB$ KNOWN = 1 } }
 	scope:te_pa_l_new ?= {
-		set_variable = { name = te_pa_pz_bt value = scope:te_pa_l_actor.var:te_pa_wk_bt }
-		set_variable = { name = te_pa_pz_paid value = scope:te_pa_l_actor.var:te_pa_wk_line_paid }
-		set_variable = { name = te_pa_wk_months value = scope:te_pa_l_actor.var:te_pa_wk_months }
+		set_variable = { name = te_pa_pz_bt value = scope:te_pa_wk_line_firm.var:te_pa_wk_bt }
+		set_variable = { name = te_pa_pz_paid value = scope:te_pa_wk_line_firm.var:te_pa_wk_line_paid }
+		set_variable = { name = te_pa_wk_months value = scope:te_pa_wk_line_firm.var:te_pa_wk_months }
 	}
+	clear_saved_scope = te_pa_wk_line_firm
 	te_pa_drop = { VAR = te_pa_wk_line_paid }
 	te_pa_drop = { VAR = te_pa_wk_line_left }
 	clear_saved_scope = te_pa_l_target
@@ -368,11 +396,17 @@ te_pa_wk_place_at = {
 	}
 }
 
-# Company scope, a works' monthly refresh (scope:te_pa_wk_hq_b its headquarters, scope:te_pa_home). Self-check
-# pa_works_hq_input: armed at the first refresh under Free Market Construction, with the construction good's buy orders
-# in the headquarters' market and what the headquarters should add; read at that firm's next refresh. OK when the buy
-# orders rose by half of it or more (other buyers move them too: read the numbers). BROKEN: the input modifier did not
-# reach the market (fallback: a timed country modifier of construction demand on the home, as the brief names).
+# Company scope, a works' monthly refresh (scope:te_pa_wk_hq_b its headquarters, scope:te_pa_home; local
+# te_pa_wk_had_in 1 where its headquarters carried the input last month). Self-check pa_works_hq_input: armed at a
+# works' first refresh under Free Market Construction, where the input goes on a headquarters that had none, with the
+# construction good's buy orders in the headquarters' market and what the headquarters should add; read at that firm's
+# next refresh, when the input has stood a month. #2760: the first readings (a 1952 save) armed at a works already
+# under way, whose input was in both readings, and the market's other buyers moved 7 to 13 times the input in the
+# month. So the verdict has three ways, on the change against the input (want): OK, a rise of half of it or more;
+# BROKEN, a change smaller than half of it either way (a quiet market where the input did not arrive); swamped, a fall
+# larger than half of it, other buyers hiding the input, logged as TE_PA_INFO and armed again at the next works'
+# first refresh, up to te_pa_sc_wk_in_tries readings, then a last INCONCLUSIVE line. BROKEN's fallback: a timed
+# country modifier of construction demand on the home, as the brief names.
 te_pa_wk_sc_input = {
 	if = {
 		limit = {
@@ -380,30 +414,55 @@ te_pa_wk_sc_input = {
 			global_var:te_pa_sc_wk_in_firm ?= this
 		}
 		set_global_variable = { name = te_pa_sc_wk_in_after value = scope:te_pa_wk_hq_b.state.market.mg:construction.market_goods_buy_orders }
+		set_global_variable = { name = te_pa_sc_wk_in_d value = global_var:te_pa_sc_wk_in_after }
+		change_global_variable = { name = te_pa_sc_wk_in_d subtract = global_var:te_pa_sc_wk_in_before }
+		set_global_variable = { name = te_pa_sc_wk_in_half value = { value = global_var:te_pa_sc_wk_in_want multiply = 0.5 } }
+		change_global_variable = { name = te_pa_sc_wk_in_n add = 1 }
 		if = {
+			limit = { global_var:te_pa_sc_wk_in_d >= global_var:te_pa_sc_wk_in_half }
+			debug_log = "TE_SELF_CHECK OK pa_works_hq_input buy_before=[GetGlobalVariable('te_pa_sc_wk_in_before').GetValue|2] buy_after=[GetGlobalVariable('te_pa_sc_wk_in_after').GetValue|2] want=[GetGlobalVariable('te_pa_sc_wk_in_want').GetValue|2] reading=[GetGlobalVariable('te_pa_sc_wk_in_n').GetValue|0] (the headquarters' construction input reached its market) date=[TimeKeeper.GetCurrentDate.GetString]"
+			set_global_variable = { name = te_pa_sc_wk_in_done value = 1 }
+		}
+		else_if = {
 			limit = {
-				global_var:te_pa_sc_wk_in_after >= {
-					value = global_var:te_pa_sc_wk_in_before
-					add = { value = global_var:te_pa_sc_wk_in_want multiply = 0.5 }
+				global_var:te_pa_sc_wk_in_d > {
+					value = global_var:te_pa_sc_wk_in_half
+					multiply = -1
 				}
 			}
-			debug_log = "TE_SELF_CHECK OK pa_works_hq_input buy_before=[GetGlobalVariable('te_pa_sc_wk_in_before').GetValue|2] buy_after=[GetGlobalVariable('te_pa_sc_wk_in_after').GetValue|2] want=[GetGlobalVariable('te_pa_sc_wk_in_want').GetValue|2] (the headquarters' construction input reached its market) date=[TimeKeeper.GetCurrentDate.GetString]"
+			debug_log = "TE_SELF_CHECK BROKEN pa_works_hq_input buy_before=[GetGlobalVariable('te_pa_sc_wk_in_before').GetValue|2] buy_after=[GetGlobalVariable('te_pa_sc_wk_in_after').GetValue|2] want=[GetGlobalVariable('te_pa_sc_wk_in_want').GetValue|2] reading=[GetGlobalVariable('te_pa_sc_wk_in_n').GetValue|0] (a quiet month, buy orders moving less than half the headquarters' input either way, and the input not among them: the building modifier missed its market. Fallback: a timed country construction-demand modifier) date=[TimeKeeper.GetCurrentDate.GetString]"
+			set_global_variable = { name = te_pa_sc_wk_in_done value = 1 }
+		}
+		else_if = {
+			limit = { global_var:te_pa_sc_wk_in_n >= te_pa_sc_wk_in_tries }
+			debug_log = "TE_SELF_CHECK INCONCLUSIVE pa_works_hq_input buy_before=[GetGlobalVariable('te_pa_sc_wk_in_before').GetValue|2] buy_after=[GetGlobalVariable('te_pa_sc_wk_in_after').GetValue|2] want=[GetGlobalVariable('te_pa_sc_wk_in_want').GetValue|2] readings=[GetGlobalVariable('te_pa_sc_wk_in_n').GetValue|0] (every reading's market fell by more than half the headquarters' input: other buyers hid it each time; no verdict) date=[TimeKeeper.GetCurrentDate.GetString]"
+			set_global_variable = { name = te_pa_sc_wk_in_done value = 1 }
 		}
 		else = {
-			debug_log = "TE_SELF_CHECK BROKEN pa_works_hq_input buy_before=[GetGlobalVariable('te_pa_sc_wk_in_before').GetValue|2] buy_after=[GetGlobalVariable('te_pa_sc_wk_in_after').GetValue|2] want=[GetGlobalVariable('te_pa_sc_wk_in_want').GetValue|2] (the buy orders did not rise by half the headquarters' input: the building modifier missed, or other buyers fell. Fallback: a timed country construction-demand modifier) date=[TimeKeeper.GetCurrentDate.GetString]"
+			debug_log = "TE_PA_INFO pa_works_hq_input swamped buy_before=[GetGlobalVariable('te_pa_sc_wk_in_before').GetValue|2] buy_after=[GetGlobalVariable('te_pa_sc_wk_in_after').GetValue|2] want=[GetGlobalVariable('te_pa_sc_wk_in_want').GetValue|2] reading=[GetGlobalVariable('te_pa_sc_wk_in_n').GetValue|0] (other buyers fell by more than half the input: armed again at the next works' first refresh) date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 		remove_global_variable = te_pa_sc_wk_in_armed
 		remove_global_variable = te_pa_sc_wk_in_firm
 		remove_global_variable = te_pa_sc_wk_in_before
 		remove_global_variable = te_pa_sc_wk_in_after
 		remove_global_variable = te_pa_sc_wk_in_want
-		set_global_variable = { name = te_pa_sc_wk_in_done value = 1 }
+		remove_global_variable = te_pa_sc_wk_in_d
+		remove_global_variable = te_pa_sc_wk_in_half
+		if = {
+			limit = { has_global_variable = te_pa_sc_wk_in_done }
+			remove_global_variable = te_pa_sc_wk_in_n
+		}
 	}
 	else_if = {
 		limit = {
 			NOT = { has_global_variable = te_pa_sc_wk_in_done }
 			NOT = { has_global_variable = te_pa_sc_wk_in_armed }
+			local_var:te_pa_wk_had_in ?= 0
 			scope:te_pa_wk_hq_b = { level >= 1 }
+		}
+		if = {
+			limit = { NOT = { has_global_variable = te_pa_sc_wk_in_n } }
+			set_global_variable = { name = te_pa_sc_wk_in_n value = 0 }
 		}
 		set_global_variable = { name = te_pa_sc_wk_in_armed value = 1 }
 		set_global_variable = { name = te_pa_sc_wk_in_firm value = this }

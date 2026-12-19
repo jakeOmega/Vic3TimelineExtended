@@ -42,6 +42,11 @@ te_pa_posture_favored_sgui = {
 	ai_is_valid = { always = no }
 	is_valid = { te_pa_can_set_posture = { POSTURE = 1 NAME = favored } }
 	effect = {
+		# Under a posture doctrine the hand's posture takes the firm out of it (te_pa_cmd_set_posture).
+		if = {
+			limit = { scope:te_pa_row ?= { var:te_pa_r_firm ?= { te_pa_doc_governs = yes } } }
+			custom_tooltip = te_pa_posture_doc_hand_tt
+		}
 		custom_tooltip = {
 			text = te_pa_posture_favored_does_tt
 			te_pa_cmd_set_posture = { POSTURE = 1 VERB = 14 }
@@ -56,6 +61,11 @@ te_pa_posture_tolerated_sgui = {
 	ai_is_valid = { always = no }
 	is_valid = { te_pa_can_set_posture = { POSTURE = 0 NAME = tolerated } }
 	effect = {
+		# Under a posture doctrine the hand's posture takes the firm out of it (te_pa_cmd_set_posture).
+		if = {
+			limit = { scope:te_pa_row ?= { var:te_pa_r_firm ?= { te_pa_doc_governs = yes } } }
+			custom_tooltip = te_pa_posture_doc_hand_tt
+		}
 		custom_tooltip = {
 			text = te_pa_posture_tolerated_does_tt
 			te_pa_cmd_set_posture = { POSTURE = 0 VERB = 15 }
@@ -70,6 +80,11 @@ te_pa_posture_restrained_sgui = {
 	ai_is_valid = { always = no }
 	is_valid = { te_pa_can_set_posture = { POSTURE = -1 NAME = restrained } }
 	effect = {
+		# Under a posture doctrine the hand's posture takes the firm out of it (te_pa_cmd_set_posture).
+		if = {
+			limit = { scope:te_pa_row ?= { var:te_pa_r_firm ?= { te_pa_doc_governs = yes } } }
+			custom_tooltip = te_pa_posture_doc_hand_tt
+		}
 		custom_tooltip = {
 			text = te_pa_posture_restrained_does_tt
 			te_pa_cmd_set_posture = { POSTURE = -1 VERB = 16 }
@@ -1251,6 +1266,25 @@ te_pa_sa_close_press_sgui = {
 	}
 }
 
+# Order It Closed (the late-era holdings' Offshore Subsidiary, te_pa_late_effects.txt): once the subsidiary is exposed.
+# Its cost is the full action's by the firm's Standing (te_pa_sa_cost), and the firm counts it hostile.
+te_pa_sa_close_off_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_sa_can_close_off_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = {
+			text = te_pa_sa_close_off_does_tt
+			te_pa_sa_close_off = yes
+		}
+		te_pa_sa_cost = { SIZE = full }
+		te_pa_fv_hostile_act_tt = yes
+	}
+}
+
 # The workforce (Task 6, § 9.4; te_pa_workforce_effects.txt): Send Troops (its price te_pa_troops_cost: the Trade
 # Unions' approval down, the Industrialists' up, radicals at the seat), Arbitrate (its price te_pa_arb_cost: 5 of the
 # firm's Connections, nothing if it is Favored) and Break the Town (te_pa_sa_cost, by the firm's Standing).
@@ -1642,6 +1676,94 @@ te_pa_ord_exempt_sgui = {
 	}
 }
 
+# The posture doctrine (te_pa_actions_effects.txt § The posture doctrine), in its popup (te_pa_doc_popup, opened from the
+# tab's Standing Orders), rooted on the player. te_pa_doc_sgui picks the doctrine (scope:pick 0 None, 1 Hands Off,
+# 2 Trust-Busting, 3 National Champions, 4 Corporatist Bargain, 5 Custom), the one in force grayed; te_pa_dr_sgui sets
+# a rule by hand (scope:pick the op, te_pa_dr_cmd), which makes the doctrine Custom. None is ever the AI's.
+te_pa_doc_sgui = {
+	scope = country
+	saved_scopes = { pick }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = {
+		custom_tooltip = {
+			text = te_pa_ord_in_force_tt
+			te_pa_doc_in_force = no
+		}
+	}
+	effect = {
+		custom_tooltip = {
+			text = te_pa_doc_does_tt
+			te_pa_doc_cmd_set = yes
+		}
+	}
+}
+
+# The switch that lets the doctrine answer petitions (te_pa_doc_answers): te_pa_doc_pt set or dropped. It is not a
+# rule, so it leaves the doctrine as it is.
+te_pa_doc_pt_sgui = {
+	scope = country
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	effect = {
+		custom_tooltip = {
+			text = te_pa_doc_pt_does_tt
+			te_pa_dr_flip = { VAR = te_pa_doc_pt }
+		}
+	}
+}
+
+te_pa_dr_sgui = {
+	scope = country
+	saved_scopes = { pick }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = {
+		trigger_if = {
+			limit = {
+				OR = {
+					scope:pick = 10
+					scope:pick = 12
+				}
+			}
+			custom_tooltip = {
+				text = te_pa_dr_at_off_tt
+				trigger_if = {
+					limit = { scope:pick = 10 }
+					has_variable = te_pa_dr_big
+				}
+				trigger_else = {
+					has_variable = te_pa_dr_champ
+				}
+			}
+		}
+		trigger_else_if = {
+			limit = {
+				OR = {
+					scope:pick = 11
+					scope:pick = 13
+				}
+			}
+			custom_tooltip = {
+				text = te_pa_dr_at_most_tt
+				trigger_if = {
+					limit = { scope:pick = 11 }
+					te_pa_dr_big_now < te_pa_dr_most
+				}
+				trigger_else = {
+					te_pa_dr_champ_now < te_pa_dr_most
+				}
+			}
+		}
+	}
+	effect = {
+		custom_tooltip = {
+			text = te_pa_dr_does_tt
+			te_pa_dr_cmd = yes
+		}
+	}
+}
+
 # ============================================================================
 # Cross-links (the QoL pass): another country's firm opened in the Private Actors window, read-only. The arrow beside
 # its name (te_pa_firm_view_button) passes where the firm is named, never the company itself (Company.MakeScope is
@@ -1931,6 +2053,99 @@ te_pa_pv_frz_lift_sgui = {
 	}
 }
 
+# The system proposals' Private Actors 7: two of the requests the third pass left out (F3's pattern: country scope, ROOT
+# the government, scope:te_pa_act_firm the firm). Share Your Research: for five years its research goes to the
+# country's first (te_pa_rs_state_first reads te_pa_fv_shares). Drop the Petition: the petition it has before the
+# government lapses unanswered, no ruling against it (te_pa_fv_drop_do). No AI government asks either.
+te_pa_fv_share_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_fv_can_share_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		save_scope_as = te_pa_home
+		scope:te_pa_act_firm ?= {
+			custom_tooltip = te_pa_fv_share_t_base_tt
+			if = {
+				limit = { var:te_pa_goal ?= 7 }
+				custom_tooltip = te_pa_fv_share_t_goal_tt
+			}
+			if = {
+				limit = { owner = { has_law = law_type:law_strict_ip_protection } }
+				custom_tooltip = te_pa_fv_share_t_ip_tt
+			}
+			te_pa_fv_griev_tt = yes
+			te_pa_fv_cap_tt = { REQ = share }
+			te_pa_fv_pay = { REQ = share }
+			custom_tooltip = {
+				text = te_pa_fv_share_does_tt
+				set_variable = { name = te_pa_fv_share_until value = te_pa_fv_share_until_value }
+			}
+			te_pa_fv_req_line = { VERB = 220 }
+			te_pa_row_sync = yes
+		}
+	}
+}
+
+te_pa_fv_drop_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_fv_can_drop_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		save_scope_as = te_pa_home
+		scope:te_pa_act_firm ?= {
+			custom_tooltip = te_pa_fv_drop_t_base_tt
+			if = {
+				limit = { owner = { var:te_pa_move_kind ?= 4 } }
+				custom_tooltip = te_pa_fv_drop_t_relief_tt
+			}
+			te_pa_fv_griev_tt = yes
+			te_pa_fv_cap_tt = { REQ = drop }
+			te_pa_fv_pay = { REQ = drop }
+			custom_tooltip = {
+				text = te_pa_fv_drop_does_tt
+				te_pa_fv_drop_do = yes
+			}
+			te_pa_fv_req_line = { VERB = 219 }
+			te_pa_row_sync = yes
+		}
+	}
+}
+
+# Withdraw from a Concession (brief item 7): on a concession's row on the firm's page (te_pa_card_cn_row, the row as
+# scope:te_pa_ab_row). The firm gives the concession up, as a Forbid's Comply does, with no ruling against it.
+te_pa_fv_wd_sgui = {
+	scope = country
+	saved_scopes = { te_pa_ab_row }
+	is_shown = { te_pa_on = yes te_pa_fv_wd_shown = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_fv_can_wd_row = yes }
+	effect = {
+		scope:te_pa_ab_row = { var:te_pa_ab_firm ?= { save_scope_as = te_pa_act_firm } }
+		save_scope_as = te_pa_home
+		scope:te_pa_act_firm ?= {
+			custom_tooltip = te_pa_fv_wd_t_base_tt
+			custom_tooltip = te_pa_fv_wd_t_str_tt
+			te_pa_fv_griev_tt = yes
+			te_pa_fv_cap_tt = { REQ = wd }
+			te_pa_fv_pay = { REQ = wd }
+			custom_tooltip = {
+				text = te_pa_fv_wd_does_tt
+				te_pa_fv_wd_do = yes
+			}
+			te_pa_fv_req_line = { VERB = 222 }
+			te_pa_row_sync = yes
+		}
+		te_pa_ab_refresh = yes
+		te_pa_cards_refresh_click = yes
+	}
+}
+
 # Impose by agreement: the Direct-Action Injunction (the organization liabilities of 2026-12-09).
 te_pa_pv_inj_neg_sgui = {
 	scope = country
@@ -2020,10 +2235,16 @@ te_pa_pv_neu_lift_sgui = {
 # would charge. The _ig ones test one group (scope:te_pa_ig) and show its name; the _any ones show the none line while
 # no group would. An organization's (demand_hostile): the governing groups below neutral on its Demand, the row's
 # organization read as te_pa_row.var:te_pa_r_firm. A firm's (business_hostile): te_pa_gen_ig_business_hostile.
+# Each is_shown tests that its saved scopes arrived before it reads them: the engine also runs a scripted GUI's
+# is_shown on the country alone, with no saved scope, and an unguarded read logged there on every one of
+# te_pa_gen_od_ig_hostile's 206 branches (8,500 lines in eleven minutes, the 2026-12-18 log). Without them a
+# test is false: no group is named.
 te_pa_resent_dem_ig_sgui = {
 	scope = country
 	saved_scopes = { te_pa_row te_pa_ig }
 	is_shown = {
+		exists = scope:te_pa_row
+		exists = scope:te_pa_ig
 		scope:te_pa_ig = {
 			is_in_government = yes
 			te_pa_gen_od_ig_hostile = { MV = te_pa_row.var:te_pa_r_firm }
@@ -2036,6 +2257,7 @@ te_pa_resent_dem_any_sgui = {
 	scope = country
 	saved_scopes = { te_pa_row }
 	is_shown = {
+		exists = scope:te_pa_row
 		any_interest_group = {
 			is_in_government = yes
 			te_pa_gen_od_ig_hostile = { MV = te_pa_row.var:te_pa_r_firm }
@@ -2048,6 +2270,7 @@ te_pa_resent_biz_ig_sgui = {
 	scope = country
 	saved_scopes = { te_pa_ig }
 	is_shown = {
+		exists = scope:te_pa_ig
 		scope:te_pa_ig = { te_pa_gen_ig_business_hostile = yes }
 	}
 	ai_is_valid = { always = no }

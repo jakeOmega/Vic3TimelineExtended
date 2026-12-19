@@ -448,6 +448,21 @@ colors = {
 	te_jmap_lc_union_pale = hsv360 { 2 18 98 }
 	te_jmap_lc_reform = hsv360 { 178 72 58 }
 	te_jmap_lc_reform_pale = hsv360 { 178 16 94 }
+	# 105. Leading Firms (brief item 6): the six firms leading the most states, one color each, far apart in hue; any
+	# other firm a muted grey-brown.
+	te_jmap_lf_1 = hsv360 { 214 70 78 }
+	te_jmap_lf_2 = hsv360 { 28 82 92 }
+	te_jmap_lf_3 = hsv360 { 140 60 62 }
+	te_jmap_lf_4 = hsv360 { 340 62 80 }
+	te_jmap_lf_5 = hsv360 { 268 46 74 }
+	te_jmap_lf_6 = hsv360 { 52 72 88 }
+	te_jmap_lf_other = hsv360 { 30 14 62 }
+	# 106. Locals by Stage (brief item 6): Moderate slate, Militant yellow, Underground orange, Armed red, as the
+	# stage's word is colored on the tab (te_pa_org_stage_<n>).
+	te_jmap_lcs_moderate = hsv360 { 210 22 72 }
+	te_jmap_lcs_militant = hsv360 { 54 80 92 }
+	te_jmap_lcs_underground = hsv360 { 30 84 88 }
+	te_jmap_lcs_armed = hsv360 { 2 82 74 }
 
 	# je_te_map_room: Bloc Status (2026-12-11), what a state's regional bloc puts on it: Non-Compliance crimson, a
 	# Revenue Clawback violet, a fiscal compact amber, Fiscal Autonomy gold, a Special Economic Zone teal, a member with

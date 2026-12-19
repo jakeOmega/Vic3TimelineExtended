@@ -1341,6 +1341,14 @@ FEATURES = {
             "spec § 10).",
         groups=("bg_military_industry", "bg_ship_construction"),
     ),
+    "high_tech": Feature(
+        why="bg_high_tech and below (aerospace, electronic components, software, robotics, advanced materials) and the "
+            "electrical industries: the firms that may found a Launch Provider (the late-era holdings design, "
+            "te_pa_late_triggers.txt), beside the arms makers.",
+        groups=("bg_high_tech",),
+        buildings=("building_electrics_industry", "building_electrics_industry_appliances",
+                   "building_electrics_industry_radio"),
+    ),
     "extraction": Feature(
         why="bg_extraction and below (mines, logging, rubber, whaling, fishing, oil): what Extraction Economy names.",
         groups=("bg_extraction",),
@@ -3129,6 +3137,13 @@ class PvPick:
     # full size: te_pa_sa_backers_pts). False where imposing it costs approval by a rule of its own (the ban's).
     imp_appr: bool = True
 
+
+# The grants a kind's grid shows at once (brief item 9, the system proposals of 2026-12-18: "Move the grants the AI
+# seldom uses behind a 'More' row on the firm card"); the rest sit behind a More row, opened by a click or shown while
+# any of them is held. A firm's: the grants an AI government makes (te_pa_pv_ai_quarter: Champion, Council Seat,
+# Procurement, Special Oversight; te_pa_sa_ai_quarter: the Levy; a charter petition's answer: the charter). A kind not
+# listed shows every grant.
+PV_GRID_SHOWN: dict = {"firm": ("charter", "champ", "seat", "proc", "ovs", "levy")}
 
 _ICONS = "gfx/interface/icons/"
 PV_PICKER: tuple = (

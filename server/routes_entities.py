@@ -1212,6 +1212,109 @@ class EntityRoutes:
                        for state, rec in sorted(states.items())},
         }
 
+    @staticmethod
+    def _state_trait_mod_files(trait: str) -> list[str]:
+        """The mod files that define `trait` or INJECT / REPLACE it."""
+        srv = server_state()
+        directory = srv.mod_paths.get("State Traits")
+        files = []
+        for path in iter_script_files(directory) if directory and os.path.isdir(directory) else ():
+            parser = ParadoxFileParser()
+            try:
+                parser.parse_file(path, apply_directives=False)
+            except Exception as exc:
+                srv.logger.warning("State trait provenance scan skipped %s: %s", path, exc)
+                continue
+            if any(key.split(":", 1)[-1] == trait for key in parser.data):
+                files.append(os.path.relpath(path, srv.mod_path).replace(os.sep, "/"))
+        return sorted(files)
+
+    def _state_traits(self, parts, params):
+        """GET /state-traits/<trait>, GET /state-traits[?modifier=<name>]
+        (#2487): what a state trait does once the mod's INJECTs and REPLACEs
+        are merged in, and the state regions that carry it."""
+        srv = server_state()
+        traits = srv.ms.get_data("State Traits") if srv.ms is not None else None
+        if not traits:
+            raise srv.DataNotLoaded("State Traits")
+        base = srv.ms.base_parsers.get("State Traits")
+        vanilla = (base.data if base is not None else None) or {}
+        regions_rel = state_history.STATE_REGIONS_REL_DIR.split("/")
+        regions = state_history.state_regions(
+            os.path.join(srv.base_game_path, "game", *regions_rel) if srv._vanilla_tree_present() else None,
+            os.path.join(srv.mod_path, *regions_rel),
+        )
+        carried: dict[str, list[str]] = defaultdict(list)
+        for state, region in sorted(regions.items()):
+            for trait in region.get("traits", ()):
+                carried[trait].append(state)
+
+        def number(value):
+            try:
+                return round(float(value), 6)
+            except (TypeError, ValueError):
+                return value
+
+        def fields(block) -> dict:
+            block = srv.get_entity_data(block)
+            return {k: number(srv.get_field(block, k)) for k in block} if isinstance(block, dict) else {}
+
+        def modifier(body) -> dict:
+            return fields(srv.get_field(srv.get_entity_data(body), "modifier") or {})
+
+        def tech_modifiers(body) -> list[dict]:
+            value = srv.get_field(srv.get_entity_data(body), "technology_modifier")
+            # One block is a dict; a repeated key parses as a list of them.
+            blocks = [value] if isinstance(value, dict) else [srv.get_entity_data(v) for v in value or ()]
+            return [{"technologies": [t.strip('"') for t in _listed(srv.get_field(b, "technologies"))],
+                     "modifier": fields(srv.get_field(b, "modifier") or {})}
+                    for b in blocks if isinstance(b, dict)]
+
+        if parts:
+            trait = parts[0]
+            if trait not in traits:
+                raise srv.NotFound(trait, did_you_mean=difflib.get_close_matches(trait, list(traits), n=5))
+            body = srv.get_entity_data(traits[trait])
+            source = _entity_source("State Traits", trait)
+            out = {
+                "trait": trait, "localized": srv.ms.localize(trait), "source": source,
+                "icon": (srv.get_field(body, "icon") or "").strip('"') or None,
+                "modifier": modifier(traits[trait]),
+                "technology_modifier": tech_modifiers(traits[trait]),
+            }
+            for key in ("disabling_technologies", "required_techs_for_colonization"):
+                if key in body:
+                    out[key] = [t.strip('"') for t in _listed(srv.get_field(body, key))]
+            if source == "modified":
+                out["vanilla_modifier"] = modifier(vanilla[trait])
+            if source != "vanilla":
+                out["mod_files"] = self._state_trait_mod_files(trait)
+            out["state_regions"] = carried.get(trait, [])
+            return out
+
+        wanted = (params.get("modifier") or [None])[0]
+        rows = []
+        for trait in sorted(traits):
+            row = {"trait": trait, "source": _entity_source("State Traits", trait),
+                   "state_regions": len(carried.get(trait, ()))}
+            if wanted:
+                base_mod = modifier(traits[trait])
+                with_tech = [{"technologies": t["technologies"], "value": t["modifier"][wanted]}
+                             for t in tech_modifiers(traits[trait]) if wanted in t["modifier"]]
+                if wanted not in base_mod and not with_tech:
+                    continue
+                row["value"] = base_mod.get(wanted)
+                if with_tech:
+                    row["technology_modifier"] = with_tech
+            rows.append(row)
+        out = {"count": len(rows), "traits": rows}
+        if wanted:
+            out["modifier"] = wanted
+        else:
+            # A region can name a trait no file defines; the engine drops it in silence.
+            out["undefined_traits"] = {t: s for t, s in sorted(carried.items()) if t not in traits}
+        return out
+
     def _prestige_goods(self, params):
         """GET /prestige-goods[?base_good=<good>] (#749): the prestige goods
         that share each base good, who defines them and which companies list

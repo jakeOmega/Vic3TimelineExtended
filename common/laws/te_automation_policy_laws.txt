@@ -122,6 +122,13 @@ law_human_labor_quotas = {
 	ai_enact_weight_modifier = {
 		value = 0
 
+		# The AI guard (2026-12-18): a country that already runs robotic or
+		# AI-managed methods weighs against giving them up, more the more it
+		# runs, so a union-led government doesn't withdraw the 44 methods and
+		# wreck its output (te_ap_ai_quotas_weight). A country with nothing
+		# automated is untouched.
+		add = te_ap_ai_quotas_weight
+
 		# Half while the country holds an unreformed social law (#1877 trap 4, te_ai_law_weight_values.txt).
 		multiply = te_ai_mod_law_group_factor
 		add = te_ai_mod_law_group_offset

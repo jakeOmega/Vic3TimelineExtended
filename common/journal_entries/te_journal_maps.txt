@@ -1973,6 +1973,102 @@ je_te_map_room = {
 			}
 			value = "te_jmap_none"
 		}
+		# 105. Leading Firms (Private Actors, brief item 6): each of the viewer's states in the color of the firm with the
+		# most holdings there (te_jmap_lf_col: the six firms leading the most states, one color each, 1 to 6; any other
+		# firm 7), as the click and the month store them (te_jmap_lf_store, te_journal_map_effects.txt). Every other state
+		# te_jmap_none.
+		else_if = {
+			limit = {
+				te_jmap_selector = 105
+				var:te_jmap_lf_col ?= 1
+			}
+			value = "te_jmap_lf_1"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 105
+				var:te_jmap_lf_col ?= 2
+			}
+			value = "te_jmap_lf_2"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 105
+				var:te_jmap_lf_col ?= 3
+			}
+			value = "te_jmap_lf_3"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 105
+				var:te_jmap_lf_col ?= 4
+			}
+			value = "te_jmap_lf_4"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 105
+				var:te_jmap_lf_col ?= 5
+			}
+			value = "te_jmap_lf_5"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 105
+				var:te_jmap_lf_col ?= 6
+			}
+			value = "te_jmap_lf_6"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 105
+				var:te_jmap_lf_col ?= 7
+			}
+			value = "te_jmap_lf_other"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 105
+			}
+			value = "te_jmap_none"
+		}
+		# 106. Locals by Stage (Private Actors, brief item 6): each state holding an organization's local in its own country,
+		# by the furthest stage among those organizations (te_jmap_lc_stage, as each local's last quarter saved it): Moderate
+		# slate, Militant yellow, Underground orange, Armed red. Every other state te_jmap_none.
+		else_if = {
+			limit = {
+				te_jmap_selector = 106
+				te_jmap_lc_stage = 4
+			}
+			value = "te_jmap_lcs_armed"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 106
+				te_jmap_lc_stage = 3
+			}
+			value = "te_jmap_lcs_underground"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 106
+				te_jmap_lc_stage = 2
+			}
+			value = "te_jmap_lcs_militant"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 106
+				te_jmap_lc_stage = 1
+			}
+			value = "te_jmap_lcs_moderate"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 106
+			}
+			value = "te_jmap_none"
+		}
 		# 103. Bloc Status (Regional Blocs): what the state's bloc puts on it, the first of Non-Compliance, a Revenue Clawback,
 		# a fiscal compact, Fiscal Autonomy and a Special Economic Zone (te_jmap_rbs_lead), the next striped
 		# (map_color_second); a member with none of these pale blue, a state in no bloc te_jmap_none. Regional Blocs keeps
@@ -4388,6 +4484,34 @@ je_te_map_room = {
 		else_if = {
 			limit = {
 				te_jmap_selector = 102
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_lc_none
+		}
+		# 105. Leading Firms: the firm with the most holdings here, and how many; a state none leads, that it has none.
+		else_if = {
+			limit = {
+				te_jmap_selector = 105
+				has_variable = te_jmap_lf_firm
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_lf_head
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 105
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_lf_none
+		}
+		# 106. Locals by Stage: the furthest stage among the organizations holding a local here.
+		else_if = {
+			limit = {
+				te_jmap_selector = 106
+				te_jmap_lc_stage > 0
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_lcs_head
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 106
 			}
 			custom_tooltip_no_bullet = te_jmap_tt_lc_none
 		}

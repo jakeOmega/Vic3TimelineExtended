@@ -435,6 +435,22 @@ te_demog_hist_war_mark_floor = {
 	multiply = total_population
 }
 
+# THIS = a country: its people, as a named value for a nested block to read (divide = { value = te_demog_total_population
+# min = 1 }): total_population itself is a trigger, read here at the value's own top level (#2362).
+te_demog_total_population = { value = total_population }
+
+# The share of the people a year's war dead must pass for the Dynastic Wealth war shock (te_demog_country_yearly):
+# 0.2%, a year of mass mobilisation.
+te_demog_wc_war_shock_share = { value = 0.002 }
+
+# THIS = a country: the war dead a year at war needs for the shock. The bareword multiply, as above: until #2362 the
+# pulse built this floor inline as { value = total_population multiply = 0.002 }, the nested read that may give
+# nothing, which would put the floor at 0 and let any war dead at all count as a year of mass mobilisation.
+te_demog_wc_war_shock_floor = {
+	value = te_demog_wc_war_shock_share
+	multiply = total_population
+}
+
 # State scope: how much of a migration is refugees (spec §2.5): devastation,
 # turmoil and the owner being at war. A state's devastation reads as a 0-1 share,
 # as turmoil does (vanilla compares devastation > 0.1, >= 0.5), though

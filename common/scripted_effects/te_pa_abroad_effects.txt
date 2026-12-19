@@ -55,6 +55,14 @@
 #   (the state of the most troubled), te_pa_cn_worst_n (its slot), te_pa_cn_worst_trouble, te_pa_cn_rivals (rivalries)
 #   and the list te_pa_cn_rival_firms (te_pa_rival_firm reads it), te_pa_cn_again (no new look before this month),
 #   te_pa_cn_based_n (those on a legal basis: the cap by size counts these, te_pa_v_cn_based_n).
+#   Its own index (issue #2383): the list te_pa_cn_states, the states it holds a slot in, and te_pa_cn_listed 1 while
+#   that list is whole (te_pa_cn_is_listed). Its quarter and every other walk of its concessions read this list and not
+#   the world's index, so a firm's cost follows its own concessions and not everyone's. Made from the index once
+#   (te_pa_cn_list_check: a save from before the list, or a list lost), added to at an opening (te_pa_cn_list_add),
+#   rebuilt without a state it no longer holds a slot in at its quarter's end (te_pa_cn_list_prune), dropped with its
+#   tallies (te_pa_cn_drop_firm). A walk outside its quarter reads the world's index while the firm is not listed.
+#   Its rows (issue #2383): the list te_pa_ab_mine, its own entries of its home's te_pa_ab_out, which its page's
+#   concessions card and that card's head read (te_pa_ab_refresh makes it, te_pa_ab_clear lets it go).
 #   Its ask (second pass § 6.5, the Concessions track's C2; the petition for investment rights reads it): te_pa_cn_ask
 #   the state, te_pa_cn_ask_host its owner then. First the strongest of its own concessions whose basis has ended, in a
 #   host that could grant one, written by its quarter (te_pa_cn_held_ask_write) with te_pa_cn_ask_held 1, which its
@@ -281,7 +289,9 @@ te_pa_cn_open = {
 		limit = { NOT = { is_target_in_global_variable_list = { name = te_pa_concession_states target = this } } }
 		add_to_global_variable_list = { name = te_pa_concession_states target = this }
 	}
+	save_scope_as = te_pa_cn_list_state
 	scope:te_pa_cn_firm = {
+		te_pa_cn_list_add = yes
 		if = {
 			limit = { NOT = { has_variable = te_pa_cn_n } }
 			set_variable = { name = te_pa_cn_n value = 0 }
@@ -659,6 +669,7 @@ te_pa_abroad_firm_quarter = {
 		limit = { te_pa_v_cn_n > 0 }
 		save_scope_as = te_pa_cn_firm
 		te_pa_cn_index_check = yes
+		te_pa_cn_list_check = yes
 		set_variable = { name = te_pa_cn_n value = 0 }
 		set_variable = { name = te_pa_cn_based_n value = 0 }
 		set_variable = { name = te_pa_cn_shown_n value = 0 }
@@ -678,10 +689,11 @@ te_pa_abroad_firm_quarter = {
 		}
 		set_variable = { name = te_pa_cn_hask_best value = 0 }
 		clear_saved_scope = te_pa_cn_hask_pick
+		# Its own list, not the world's index (issue #2383): the walk is as long as its concessions are many.
 		if = {
-			limit = { has_global_variable_list = te_pa_concession_states }
-			every_in_global_list = {
-				variable = te_pa_concession_states
+			limit = { has_variable_list = te_pa_cn_states }
+			every_in_list = {
+				variable = te_pa_cn_states
 				limit = { te_pa_cn_holds_firm = yes }
 				if = {
 					limit = { te_pa_cn_slot_of = { N = 1 } }
@@ -693,6 +705,7 @@ te_pa_abroad_firm_quarter = {
 				}
 			}
 		}
+		te_pa_cn_list_prune = yes
 		# Company scope, the end of its quarter's walk. Its ask (te_pa_cn_ask, te_pa_cn_ask_host) is the strongest of its
 		# concessions whose basis has ended (te_pa_cn_held_ask_try), ahead of any new site its search finds, so a petition for
 		# investment rights can name the place it most wants a basis in (the search excludes a state it holds already, so only
@@ -719,6 +732,90 @@ te_pa_abroad_firm_quarter = {
 		if = {
 			limit = { var:te_pa_cn_n <= 0 }
 			te_pa_cn_drop_firm = yes
+		}
+	}
+}
+
+# Company scope, scope:te_pa_cn_firm the firm and scope:te_pa_home its country (its quarter, before its walk; issue
+# #2383). Its own index, te_pa_cn_states, made from the world's where it is not whole (te_pa_cn_is_listed: a save from
+# before the list, or a list its company lost): one walk of the world's index, once, where every quarter made one.
+te_pa_cn_list_check = {
+	if = {
+		limit = { te_pa_cn_is_listed = no }
+		if = {
+			limit = { has_variable_list = te_pa_cn_states }
+			clear_variable_list = te_pa_cn_states
+		}
+		if = {
+			limit = { has_global_variable_list = te_pa_concession_states }
+			every_in_global_list = {
+				variable = te_pa_concession_states
+				limit = { te_pa_cn_holds_firm = yes }
+				save_scope_as = te_pa_cn_list_state
+				scope:te_pa_cn_firm = { add_to_variable_list = { name = te_pa_cn_states target = scope:te_pa_cn_list_state } }
+			}
+		}
+		set_variable = { name = te_pa_cn_listed value = 1 }
+	}
+}
+
+# Company scope, scope:te_pa_cn_list_state the state its concession just opened in (te_pa_cn_open, before its count
+# rises).
+# The state joins its own index: where the list is whole, and where the firm held none, which starts the list. A firm
+# that holds some and is not listed (a save from before the list) is left to its next quarter, which makes the list
+# from the world's index, this state with the others: a list started here would pass for whole without them (so too
+# a firm whose mark stands and whose list is gone).
+te_pa_cn_list_add = {
+	if = {
+		limit = {
+			te_pa_cn_is_listed = no
+			te_pa_v_cn_n <= 0
+		}
+		if = {
+			limit = { has_variable_list = te_pa_cn_states }
+			clear_variable_list = te_pa_cn_states
+		}
+		set_variable = { name = te_pa_cn_listed value = 1 }
+		add_to_variable_list = { name = te_pa_cn_states target = scope:te_pa_cn_list_state }
+	}
+	else_if = {
+		limit = {
+			te_pa_cn_is_listed = yes
+			NOT = { is_target_in_variable_list = { name = te_pa_cn_states target = scope:te_pa_cn_list_state } }
+		}
+		add_to_variable_list = { name = te_pa_cn_states target = scope:te_pa_cn_list_state }
+	}
+}
+
+# Company scope, scope:te_pa_cn_firm the firm and scope:te_pa_home its country (the end of its quarter's walk). A state
+# it no longer holds a slot in (the state pulse cleared a concession that ended) leaves its list: the list is rebuilt
+# from the states it does hold one in, through te_pa_cn_keep, cleared after, so the order stays the order they opened
+# in (remove_list_variable would move the last entry into the gap) and a state the engine removed goes too, whether a
+# walk visits its dead entry or not. Only in a quarter with such a state; otherwise one read of the list.
+te_pa_cn_list_prune = {
+	if = {
+		limit = {
+			has_variable_list = te_pa_cn_states
+			any_in_list = {
+				variable = te_pa_cn_states
+				te_pa_cn_holds_firm = no
+			}
+		}
+		every_in_list = {
+			variable = te_pa_cn_states
+			limit = { te_pa_cn_holds_firm = yes }
+			save_scope_as = te_pa_cn_list_state
+			scope:te_pa_cn_firm = { add_to_variable_list = { name = te_pa_cn_keep target = scope:te_pa_cn_list_state } }
+		}
+		clear_variable_list = te_pa_cn_states
+		if = {
+			limit = { has_variable_list = te_pa_cn_keep }
+			every_in_list = {
+				variable = te_pa_cn_keep
+				save_scope_as = te_pa_cn_list_state
+				scope:te_pa_cn_firm = { add_to_variable_list = { name = te_pa_cn_states target = scope:te_pa_cn_list_state } }
+			}
+			clear_variable_list = te_pa_cn_keep
 		}
 	}
 }
@@ -1394,6 +1491,12 @@ te_pa_cn_drop_firm = {
 		limit = { has_variable_list = te_pa_cn_rival_firms }
 		clear_variable_list = te_pa_cn_rival_firms
 	}
+	# Its own index goes with its tallies (issue #2383): its next concession starts the list anew.
+	te_pa_drop = { VAR = te_pa_cn_listed }
+	if = {
+		limit = { has_variable_list = te_pa_cn_states }
+		clear_variable_list = te_pa_cn_states
+	}
 }
 
 # ---------------------------------------------------------------------------
@@ -1963,6 +2066,19 @@ te_pa_ex_clear = {
 	else = {
 		var:te_pa_ex_state ?= { te_pa_drop = { VAR = te_pa_c2_expel } }
 	}
+	# The marks this expulsion left abroad (te_pa_fm_*, kind 7) go with it (#2250; te_pa_move_clear).
+	hidden_effect = {
+		clear_saved_scope = te_pa_fm_end_firm
+		var:te_pa_ex_firm ?= { save_scope_as = te_pa_fm_end_firm }
+		every_country = {
+			limit = {
+				exists = scope:te_pa_fm_end_firm
+				var:te_pa_fm_firm ?= scope:te_pa_fm_end_firm
+				var:te_pa_fm_kind ?= 7
+			}
+			te_pa_fm_clear = yes
+		}
+	}
 	te_pa_drop = { VAR = te_pa_ex_state }
 	te_pa_drop = { VAR = te_pa_ex_n }
 	te_pa_drop = { VAR = te_pa_ex_months }
@@ -2069,48 +2185,26 @@ te_pa_ab_refresh = {
 			has_global_variable_list = te_pa_concession_states
 			NOT = { is_country_type = decentralized }
 		}
-		# One walk of the index for the concessions here and the hosts of this country's firms' concessions; then one
-		# more a host, so the rows abroad come by host (a country with none abroad walks the index once).
+		# One walk of the index for the concessions here.
 		every_in_global_list = {
 			variable = te_pa_concession_states
-			limit = { exists = owner }
-			if = {
-				limit = { owner = scope:te_pa_ab_home }
-				te_pa_ab_here_one = { N = 1 }
-				te_pa_ab_here_one = { N = 2 }
-			}
-			else_if = {
-				limit = {
-					OR = {
-						te_pa_ab_out_of = { N = 1 }
-						te_pa_ab_out_of = { N = 2 }
-					}
-				}
-				owner = {
-					if = {
-						limit = { NOT = { is_in_list = te_pa_ab_hosts } }
-						add_to_temporary_list = te_pa_ab_hosts
-					}
-				}
-			}
+			limit = { owner ?= scope:te_pa_ab_home }
+			te_pa_ab_here_one = { N = 1 }
+			te_pa_ab_here_one = { N = 2 }
 		}
-		every_in_list = {
-			list = te_pa_ab_hosts
-			save_scope_as = te_pa_ab_host_now
-			every_in_global_list = {
-				variable = te_pa_concession_states
-				limit = { owner ?= scope:te_pa_ab_host_now }
-				if = {
-					limit = { te_pa_ab_out_of = { N = 1 } }
-					te_pa_ab_row_make = { N = 1 LIST = te_pa_ab_out }
-				}
-				if = {
-					limit = { te_pa_ab_out_of = { N = 2 } }
-					te_pa_ab_row_make = { N = 2 LIST = te_pa_ab_out }
-				}
-			}
+		# Its firms' concessions abroad, by host. Issue #2383: from its firms' own indexes of them (te_pa_cn_states), a
+		# walk as long as its concessions are many, once for their hosts and once more a host; from the world's index, as
+		# before the firms kept one, only while a firm of its that holds some is not listed yet (a save from before the
+		# list, until that firm's first quarter).
+		if = {
+			limit = { te_pa_ab_firms_listed = yes }
+			te_pa_ab_out_by_lists = yes
+		}
+		else = {
+			te_pa_ab_out_by_index = yes
 		}
 	}
+	te_pa_ab_mine_make = yes
 	# Country scope (scope:te_pa_ab_home the country), after the rows. U4 (the play-test notes of 2026-12-03): the list of
 	# this country's concessions abroad starts collapsed, and while closed a line names the most troubled of them, so the
 	# closed list still warns: its state, firm and Trouble (te_pa_ab_worst_state, _firm, _tr, all three or none, so the
@@ -2134,6 +2228,135 @@ te_pa_ab_refresh = {
 				set_variable = { name = te_pa_ab_worst_tr value = scope:te_pa_ab_worst_row.var:te_pa_ab_trouble }
 				set_variable = { name = te_pa_ab_worst_state value = scope:te_pa_ab_worst_row.var:te_pa_ab_state }
 				set_variable = { name = te_pa_ab_worst_firm value = scope:te_pa_ab_worst_row.var:te_pa_ab_firm }
+			}
+		}
+	}
+}
+
+# Country scope, te_pa_ab_refresh (scope:te_pa_ab_home this country), every firm of its with concessions listed
+# (te_pa_ab_firms_listed). The rows of te_pa_ab_out from its firms' own indexes: their hosts first (the temporary list
+# te_pa_ab_hosts; another country's hosts on it from the same pulse add walks that find nothing), then each host's
+# concessions in turn, so the rows come by host.
+te_pa_ab_out_by_lists = {
+	every_company = {
+		limit = { te_pa_cn_is_listed = yes }
+		every_in_list = {
+			variable = te_pa_cn_states
+			limit = {
+				exists = owner
+				OR = {
+					te_pa_ab_out_of = { N = 1 }
+					te_pa_ab_out_of = { N = 2 }
+				}
+			}
+			owner = {
+				if = {
+					limit = { NOT = { is_in_list = te_pa_ab_hosts } }
+					add_to_temporary_list = te_pa_ab_hosts
+				}
+			}
+		}
+	}
+	every_in_list = {
+		list = te_pa_ab_hosts
+		save_scope_as = te_pa_ab_host_now
+		scope:te_pa_ab_home = {
+			every_company = {
+				limit = { te_pa_cn_is_listed = yes }
+				save_scope_as = te_pa_ab_firm_now
+				every_in_list = {
+					variable = te_pa_cn_states
+					limit = { owner ?= scope:te_pa_ab_host_now }
+					te_pa_ab_out_one = { N = 1 }
+					te_pa_ab_out_one = { N = 2 }
+				}
+			}
+		}
+	}
+}
+
+# State scope (scope:te_pa_ab_home the viewing country, scope:te_pa_ab_firm_now one of its firms, whose index names
+# this state): slot N's row where it is that firm's concession abroad. The firm is asked for, since a state can hold
+# two firms of one home, each of which names it, and the row is made once.
+te_pa_ab_out_one = {
+	if = {
+		limit = {
+			te_pa_ab_out_of = { N = $N$ }
+			te_pa_ab_out_firm = { N = $N$ }
+		}
+		te_pa_ab_row_make = { N = $N$ LIST = te_pa_ab_out }
+	}
+}
+
+# Country scope, te_pa_ab_refresh (scope:te_pa_ab_home this country), the world's index there
+# (te_pa_concession_states). The rows of te_pa_ab_out as they were made before the firms kept their own indexes: one
+# walk of the world's index for the hosts, then one more a host.
+te_pa_ab_out_by_index = {
+	every_in_global_list = {
+		variable = te_pa_concession_states
+		limit = {
+			exists = owner
+			NOT = { owner = scope:te_pa_ab_home }
+			OR = {
+				te_pa_ab_out_of = { N = 1 }
+				te_pa_ab_out_of = { N = 2 }
+			}
+		}
+		owner = {
+			if = {
+				limit = { NOT = { is_in_list = te_pa_ab_hosts } }
+				add_to_temporary_list = te_pa_ab_hosts
+			}
+		}
+	}
+	every_in_list = {
+		list = te_pa_ab_hosts
+		save_scope_as = te_pa_ab_host_now
+		every_in_global_list = {
+			variable = te_pa_concession_states
+			limit = { owner ?= scope:te_pa_ab_host_now }
+			if = {
+				limit = { te_pa_ab_out_of = { N = 1 } }
+				te_pa_ab_row_make = { N = 1 LIST = te_pa_ab_out }
+			}
+			if = {
+				limit = { te_pa_ab_out_of = { N = 2 } }
+				te_pa_ab_row_make = { N = 2 LIST = te_pa_ab_out }
+			}
+		}
+	}
+}
+
+# Country scope, te_pa_ab_refresh, after the rows (issue #2383). Each of its firms' own rows of te_pa_ab_out on the
+# firm's list te_pa_ab_mine, which the firm's page reads (the concessions' card's rows and its head's script values,
+# te_pa_window_values.txt), so a page reads its firm's rows and not its country's every row. Each firm's list is let
+# go first (te_pa_ab_mine_clear), so a list from an earlier refresh never holds a row that was destroyed.
+te_pa_ab_mine_make = {
+	if = {
+		limit = { has_variable_list = te_pa_ab_out }
+		te_pa_ab_mine_clear = yes
+		every_in_list = {
+			variable = te_pa_ab_out
+			limit = { has_variable = te_pa_ab_firm }
+			save_scope_as = te_pa_ab_mine_row
+			var:te_pa_ab_firm ?= { add_to_variable_list = { name = te_pa_ab_mine target = scope:te_pa_ab_mine_row } }
+		}
+	}
+}
+
+# Country scope. The list te_pa_ab_mine of each firm with a row on te_pa_ab_out goes (before the rows are made again,
+# or destroyed: te_pa_ab_clear).
+te_pa_ab_mine_clear = {
+	if = {
+		limit = { has_variable_list = te_pa_ab_out }
+		every_in_list = {
+			variable = te_pa_ab_out
+			limit = { has_variable = te_pa_ab_firm }
+			var:te_pa_ab_firm ?= {
+				if = {
+					limit = { has_variable_list = te_pa_ab_mine }
+					clear_variable_list = te_pa_ab_mine
+				}
 			}
 		}
 	}
@@ -2324,6 +2547,7 @@ te_pa_ab_clear = {
 		}
 		clear_variable_list = te_pa_ab_here
 	}
+	te_pa_ab_mine_clear = yes
 	if = {
 		limit = { has_variable_list = te_pa_ab_out }
 		every_in_list = {
@@ -2341,6 +2565,35 @@ te_pa_ab_clear = {
 # ---------------------------------------------------------------------------
 # Retrenchment's cut (Task 8's hook), a failing firm's Let it fail, decolonization (§ 7.6)
 # ---------------------------------------------------------------------------
+
+# State scope, one that holds a slot of scope:te_pa_cn_firm (te_pa_clear_firm's walk of its concessions, the company
+# disbanded). Each slot of its own reads strength 0, so the state pulse takes its modifier off and clears it; probe 3's
+# second reading arms on the first.
+te_pa_cn_gone_here = {
+	if = {
+		limit = { te_pa_cn_slot_of = { N = 1 } }
+		te_pa_debug_shc_gone_arm = { N = 1 }
+		set_variable = { name = te_pa_c1_str value = 0 }
+	}
+	if = {
+		limit = { te_pa_cn_slot_of = { N = 2 } }
+		te_pa_debug_shc_gone_arm = { N = 2 }
+		set_variable = { name = te_pa_c2_str value = 0 }
+	}
+}
+
+# State scope, one that holds a slot of scope:te_pa_cn_firm (te_pa_holdings_scale's walk of its concessions). Each slot
+# of its own keeps KEEP of its strength (a script value, 0 to 1).
+te_pa_cn_scale_here = {
+	if = {
+		limit = { te_pa_cn_slot_of = { N = 1 } }
+		set_variable = { name = te_pa_c1_str value = { value = var:te_pa_c1_str multiply = $KEEP$ } }
+	}
+	if = {
+		limit = { te_pa_cn_slot_of = { N = 2 } }
+		set_variable = { name = te_pa_c2_str value = { value = var:te_pa_c2_str multiply = $KEEP$ } }
+	}
+}
 
 # State scope. Slot N, the firm's and still paid, becomes the weakest so far. One with no legal basis pays no upkeep
 # (second pass § 6.5), and one whose privilege or trade covers its upkeep (te_pa_c<N>_sf, its last quarter's) costs its

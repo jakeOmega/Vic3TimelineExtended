@@ -317,8 +317,16 @@ class TestSiteEvent(unittest.TestCase):
             self.assertEqual(_find(option, "te_demog_pc_build"), [("SITE", "=", f"te_pc_site_{n}")])
             self.assertNotIn("default_option", {k for k, _, _ in option})
         immediate = _find(self.event, "immediate")
-        saved = [_find(v, "save_scope_as") for k, _, v in immediate if k == "ordered_scope_state"]
-        self.assertEqual(saved, ["te_pc_site_1", "te_pc_site_2", "te_pc_site_3"])
+        self.assertEqual([k for k, _, _ in immediate], ["ordered_scope_state", "if", "if"])
+        self.assertEqual(_find(immediate[0][2], "save_scope_as"), "te_pc_site_1")
+        # A position past the list's end is capped to its last state, so the second and third picks each stand
+        # behind a count of the candidates (#2173): with one candidate the event offers one site, not one three times.
+        for n, (_, _, later) in enumerate(immediate[1:], 2):
+            self.assertEqual(_find(later, "limit"), [("any_scope_state", "=", [
+                ("te_demog_pc_candidate", "=", "yes"), ("count", ">=", str(n))])])
+            pick = _find(later, "ordered_scope_state")
+            self.assertEqual(_find(pick, "position"), str(n - 1))
+            self.assertEqual(_find(pick, "save_scope_as"), f"te_pc_site_{n}")
 
     def test_not_now_is_the_default_costs_nothing_and_the_ai_never_takes_it(self):
         """Decline is the default (event_creation_guide.md): a lapsed event moves nothing."""

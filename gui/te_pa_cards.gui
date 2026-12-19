@@ -686,6 +686,665 @@ types te_pa_card_types
 		}
 	}
 
+	### The late-era holdings' cards (te_pa_late_effects.txt), on the press's layout: no rivals press them, and the
+	### state's one action on them is the Offshore Subsidiary's (below). The Launch Provider's: its Launch Capacity and its contracts. Its icon is
+	### the Launch Capacity good's until it has its own.
+	type te_pa_card_lch = te_pa_holding_card {
+		blockoverride "card_toggle" {
+			te_pa_expand_toggle = {
+				onclick = "[GetVariableSystem.Toggle('te_pa_hold_lch_open')]"
+				tooltip = "te_pa_hold_expand_tt"
+				blockoverride "toggle_closed" {
+					visible = "[Not( GetVariableSystem.Exists('te_pa_hold_lch_open') )]"
+				}
+				blockoverride "toggle_open" {
+					visible = "[GetVariableSystem.Exists('te_pa_hold_lch_open')]"
+				}
+			}
+		}
+		blockoverride "card_body_shown" {
+			visible = "[GetVariableSystem.Exists('te_pa_hold_lch_open')]"
+		}
+		blockoverride "card_icon" {
+			texture = "gfx/interface/icons/goods_icons/rocket.dds"
+		}
+		blockoverride "card_name" {
+			tooltip = "te_pa_chip_lch_tt"
+			text = "te_pa_link_lch"
+		}
+		blockoverride "card_head_figure" {
+			tooltip = "te_pa_chip_lch_tt"
+			text = "te_pa_aw_str_lch"
+		}
+		blockoverride "card_status" {
+			text = "[SelectLocalization( GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_row_holding_rank_lch'), '(CFixedPoint)4' ), 'te_pa_aw_status_action', SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_lch_st'), '(CFixedPoint)2' ), 'te_pa_aw_status_above', SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_lch_st'), '(CFixedPoint)1' ), 'te_pa_aw_status_unpaid', 'te_pa_empty' ) ) )]"
+		}
+		blockoverride "card_strength_text" {
+			tooltip = "te_pa_chip_lch_tt"
+			text = "te_pa_aw_str_lch"
+		}
+		blockoverride "card_strength_values" {
+			value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_lch') )]"
+		}
+		blockoverride "card_ceiling_mark" {
+			te_pa_page_mark = {
+				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_lch_ceil'), '(CFixedPoint)0' )]"
+				size = { 136 22 }
+				value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_lch_ceil') )]"
+				max = 100
+				blockoverride "mark_tooltip" {
+					tooltip = "te_pa_aw_ceil_lch_tt"
+				}
+			}
+		}
+		blockoverride "card_ceiling_text" {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_lch_ceil'), '(CFixedPoint)0' )]"
+			tooltip = "te_pa_aw_ceil_lch_tt"
+			text = "te_pa_aw_ceil_lch"
+		}
+		blockoverride "card_trend_text" {
+			visible = "[ScriptContainer.HasVariable('te_pa_r_lch_dy')]"
+			tooltip = "te_pa_aw_dy_tt"
+			text = "[SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_lch_dy'), '(CFixedPoint)0' ), 'te_pa_aw_dy_flat', 'te_pa_aw_dy_lch' )]"
+		}
+		blockoverride "card_effects" {
+			flowcontainer = {
+				direction = horizontal
+				ignoreinvisible = yes
+				spacing = 8
+
+				te_pa_card_kv = {
+					blockoverride "kv_tooltip" {
+						tooltip = "te_pa_aw_lch_launch_tt"
+					}
+					blockoverride "kv_label" {
+						text = "te_pa_aw_l_lch_launch"
+					}
+					blockoverride "kv_value" {
+						raw_text = "#G +[ScriptContainer.MakeScope.ScriptValue('te_pa_row_lch_launch')|%0]#!"
+					}
+				}
+				te_pa_card_kv = {
+					blockoverride "kv_tooltip" {
+						tooltip = "te_pa_aw_lch_funds_tt"
+					}
+					blockoverride "kv_label" {
+						text = "te_pa_aw_l_lch_funds"
+					}
+					blockoverride "kv_value" {
+						raw_text = "+[ScriptContainer.MakeScope.ScriptValue('te_pa_row_lch_funds')|%0]"
+					}
+				}
+			}
+		}
+		blockoverride "card_money" {
+			flowcontainer = {
+				visible = "[Or( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_lch_price'), '(CFixedPoint)0' ), GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_lch_upk'), '(CFixedPoint)0' ) )]"
+				direction = horizontal
+				ignoreinvisible = yes
+				spacing = 8
+
+				te_pa_card_kv = {
+					blockoverride "kv_tooltip" {
+						tooltip = "te_pa_aw_price_tt"
+					}
+					blockoverride "kv_label" {
+						text = "te_pa_aw_l_point"
+					}
+					blockoverride "kv_value" {
+						raw_text = "@money![ScriptContainer.GetVariableValue('te_pa_r_lch_price')|D0]"
+					}
+				}
+				te_pa_card_kv = {
+					blockoverride "kv_tooltip" {
+						tooltip = "te_pa_aw_upk_tt"
+					}
+					blockoverride "kv_label" {
+						text = "te_pa_aw_l_upkeep"
+					}
+					blockoverride "kv_value" {
+						raw_text = "@money![ScriptContainer.GetVariableValue('te_pa_r_lch_upk')|D0]"
+					}
+				}
+			}
+			te_pa_card_line = {
+				visible = "[Not( Or( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_lch_price'), '(CFixedPoint)0' ), GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_lch_upk'), '(CFixedPoint)0' ) ) )]"
+				default_format = "#lore"
+				tooltip = "te_pa_aw_not_read_tt"
+				text = "te_pa_aw_money_not_read"
+			}
+		}
+	}
+
+
+	### The Security Contractor's: the share of Trouble it takes off its concessions. Its icon is the armed wing's
+	### until it has its own.
+	type te_pa_card_sec = te_pa_holding_card {
+		blockoverride "card_toggle" {
+			te_pa_expand_toggle = {
+				onclick = "[GetVariableSystem.Toggle('te_pa_hold_sec_open')]"
+				tooltip = "te_pa_hold_expand_tt"
+				blockoverride "toggle_closed" {
+					visible = "[Not( GetVariableSystem.Exists('te_pa_hold_sec_open') )]"
+				}
+				blockoverride "toggle_open" {
+					visible = "[GetVariableSystem.Exists('te_pa_hold_sec_open')]"
+				}
+			}
+		}
+		blockoverride "card_body_shown" {
+			visible = "[GetVariableSystem.Exists('te_pa_hold_sec_open')]"
+		}
+		blockoverride "card_icon" {
+			texture = "gfx/interface/icons/private_actors_icons/ohold_arm.dds"
+		}
+		blockoverride "card_name" {
+			tooltip = "te_pa_chip_sec_tt"
+			text = "te_pa_link_sec"
+		}
+		blockoverride "card_head_figure" {
+			tooltip = "te_pa_chip_sec_tt"
+			text = "te_pa_aw_str_sec"
+		}
+		blockoverride "card_status" {
+			text = "[SelectLocalization( GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_row_holding_rank_sec'), '(CFixedPoint)4' ), 'te_pa_aw_status_action', SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_sec_st'), '(CFixedPoint)2' ), 'te_pa_aw_status_above', SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_sec_st'), '(CFixedPoint)1' ), 'te_pa_aw_status_unpaid', 'te_pa_empty' ) ) )]"
+		}
+		blockoverride "card_strength_text" {
+			tooltip = "te_pa_chip_sec_tt"
+			text = "te_pa_aw_str_sec"
+		}
+		blockoverride "card_strength_values" {
+			value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_sec') )]"
+		}
+		blockoverride "card_ceiling_mark" {
+			te_pa_page_mark = {
+				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_sec_ceil'), '(CFixedPoint)0' )]"
+				size = { 136 22 }
+				value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_sec_ceil') )]"
+				max = 100
+				blockoverride "mark_tooltip" {
+					tooltip = "te_pa_aw_ceil_sec_tt"
+				}
+			}
+		}
+		blockoverride "card_ceiling_text" {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_sec_ceil'), '(CFixedPoint)0' )]"
+			tooltip = "te_pa_aw_ceil_sec_tt"
+			text = "te_pa_aw_ceil_sec"
+		}
+		blockoverride "card_trend_text" {
+			visible = "[ScriptContainer.HasVariable('te_pa_r_sec_dy')]"
+			tooltip = "te_pa_aw_dy_tt"
+			text = "[SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_sec_dy'), '(CFixedPoint)0' ), 'te_pa_aw_dy_flat', 'te_pa_aw_dy_sec' )]"
+		}
+		blockoverride "card_effects" {
+			flowcontainer = {
+				direction = horizontal
+				ignoreinvisible = yes
+				spacing = 8
+
+				te_pa_card_kv = {
+					blockoverride "kv_tooltip" {
+						tooltip = "te_pa_aw_sec_trouble_tt"
+					}
+					blockoverride "kv_label" {
+						text = "te_pa_aw_l_sec_trouble"
+					}
+					blockoverride "kv_value" {
+						raw_text = "#G -[ScriptContainer.MakeScope.ScriptValue('te_pa_row_sec_trouble')|%0]#!"
+					}
+				}
+			}
+		}
+		blockoverride "card_money" {
+			flowcontainer = {
+				visible = "[Or( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_sec_price'), '(CFixedPoint)0' ), GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_sec_upk'), '(CFixedPoint)0' ) )]"
+				direction = horizontal
+				ignoreinvisible = yes
+				spacing = 8
+
+				te_pa_card_kv = {
+					blockoverride "kv_tooltip" {
+						tooltip = "te_pa_aw_price_tt"
+					}
+					blockoverride "kv_label" {
+						text = "te_pa_aw_l_point"
+					}
+					blockoverride "kv_value" {
+						raw_text = "@money![ScriptContainer.GetVariableValue('te_pa_r_sec_price')|D0]"
+					}
+				}
+				te_pa_card_kv = {
+					blockoverride "kv_tooltip" {
+						tooltip = "te_pa_aw_upk_tt"
+					}
+					blockoverride "kv_label" {
+						text = "te_pa_aw_l_upkeep"
+					}
+					blockoverride "kv_value" {
+						raw_text = "@money![ScriptContainer.GetVariableValue('te_pa_r_sec_upk')|D0]"
+					}
+				}
+			}
+			te_pa_card_line = {
+				visible = "[Not( Or( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_sec_price'), '(CFixedPoint)0' ), GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_sec_upk'), '(CFixedPoint)0' ) ) )]"
+				default_format = "#lore"
+				tooltip = "te_pa_aw_not_read_tt"
+				text = "te_pa_aw_money_not_read"
+			}
+		}
+	}
+
+
+	### The Lobbying Office's: how much more its campaign money on a law buys. Its icon is A Friendly Law's until it has
+	### its own.
+	type te_pa_card_lob = te_pa_holding_card {
+		blockoverride "card_toggle" {
+			te_pa_expand_toggle = {
+				onclick = "[GetVariableSystem.Toggle('te_pa_hold_lob_open')]"
+				tooltip = "te_pa_hold_expand_tt"
+				blockoverride "toggle_closed" {
+					visible = "[Not( GetVariableSystem.Exists('te_pa_hold_lob_open') )]"
+				}
+				blockoverride "toggle_open" {
+					visible = "[GetVariableSystem.Exists('te_pa_hold_lob_open')]"
+				}
+			}
+		}
+		blockoverride "card_body_shown" {
+			visible = "[GetVariableSystem.Exists('te_pa_hold_lob_open')]"
+		}
+		blockoverride "card_icon" {
+			texture = "gfx/interface/icons/private_actors_icons/goal_law.dds"
+		}
+		blockoverride "card_name" {
+			tooltip = "te_pa_chip_lob_tt"
+			text = "te_pa_link_lob"
+		}
+		blockoverride "card_head_figure" {
+			tooltip = "te_pa_chip_lob_tt"
+			text = "te_pa_aw_str_lob"
+		}
+		blockoverride "card_status" {
+			text = "[SelectLocalization( GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_row_holding_rank_lob'), '(CFixedPoint)4' ), 'te_pa_aw_status_action', SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_lob_st'), '(CFixedPoint)2' ), 'te_pa_aw_status_above', SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_lob_st'), '(CFixedPoint)1' ), 'te_pa_aw_status_unpaid', 'te_pa_empty' ) ) )]"
+		}
+		blockoverride "card_strength_text" {
+			tooltip = "te_pa_chip_lob_tt"
+			text = "te_pa_aw_str_lob"
+		}
+		blockoverride "card_strength_values" {
+			value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_lob') )]"
+		}
+		blockoverride "card_ceiling_mark" {
+			te_pa_page_mark = {
+				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_lob_ceil'), '(CFixedPoint)0' )]"
+				size = { 136 22 }
+				value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_lob_ceil') )]"
+				max = 100
+				blockoverride "mark_tooltip" {
+					tooltip = "te_pa_aw_ceil_lob_tt"
+				}
+			}
+		}
+		blockoverride "card_ceiling_text" {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_lob_ceil'), '(CFixedPoint)0' )]"
+			tooltip = "te_pa_aw_ceil_lob_tt"
+			text = "te_pa_aw_ceil_lob"
+		}
+		blockoverride "card_trend_text" {
+			visible = "[ScriptContainer.HasVariable('te_pa_r_lob_dy')]"
+			tooltip = "te_pa_aw_dy_tt"
+			text = "[SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_lob_dy'), '(CFixedPoint)0' ), 'te_pa_aw_dy_flat', 'te_pa_aw_dy_lob' )]"
+		}
+		blockoverride "card_effects" {
+			flowcontainer = {
+				direction = horizontal
+				ignoreinvisible = yes
+				spacing = 8
+
+				te_pa_card_kv = {
+					blockoverride "kv_tooltip" {
+						tooltip = "te_pa_aw_lob_cm_tt"
+					}
+					blockoverride "kv_label" {
+						text = "te_pa_aw_l_lob_cm"
+					}
+					blockoverride "kv_value" {
+						raw_text = "#G +[ScriptContainer.MakeScope.ScriptValue('te_pa_row_lob_cm')|%0]#!"
+					}
+				}
+			}
+		}
+		blockoverride "card_money" {
+			flowcontainer = {
+				visible = "[Or( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_lob_price'), '(CFixedPoint)0' ), GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_lob_upk'), '(CFixedPoint)0' ) )]"
+				direction = horizontal
+				ignoreinvisible = yes
+				spacing = 8
+
+				te_pa_card_kv = {
+					blockoverride "kv_tooltip" {
+						tooltip = "te_pa_aw_price_tt"
+					}
+					blockoverride "kv_label" {
+						text = "te_pa_aw_l_point"
+					}
+					blockoverride "kv_value" {
+						raw_text = "@money![ScriptContainer.GetVariableValue('te_pa_r_lob_price')|D0]"
+					}
+				}
+				te_pa_card_kv = {
+					blockoverride "kv_tooltip" {
+						tooltip = "te_pa_aw_upk_tt"
+					}
+					blockoverride "kv_label" {
+						text = "te_pa_aw_l_upkeep"
+					}
+					blockoverride "kv_value" {
+						raw_text = "@money![ScriptContainer.GetVariableValue('te_pa_r_lob_upk')|D0]"
+					}
+				}
+			}
+			te_pa_card_line = {
+				visible = "[Not( Or( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_lob_price'), '(CFixedPoint)0' ), GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_lob_upk'), '(CFixedPoint)0' ) ) )]"
+				default_format = "#lore"
+				tooltip = "te_pa_aw_not_read_tt"
+				text = "te_pa_aw_money_not_read"
+			}
+		}
+	}
+
+
+	### The Data Platform's: its Market Power and, under Intrusive Surveillance, the government's intelligence. Its icon
+	### is Dominance's until it has its own.
+	type te_pa_card_dat = te_pa_holding_card {
+		blockoverride "card_toggle" {
+			te_pa_expand_toggle = {
+				onclick = "[GetVariableSystem.Toggle('te_pa_hold_dat_open')]"
+				tooltip = "te_pa_hold_expand_tt"
+				blockoverride "toggle_closed" {
+					visible = "[Not( GetVariableSystem.Exists('te_pa_hold_dat_open') )]"
+				}
+				blockoverride "toggle_open" {
+					visible = "[GetVariableSystem.Exists('te_pa_hold_dat_open')]"
+				}
+			}
+		}
+		blockoverride "card_body_shown" {
+			visible = "[GetVariableSystem.Exists('te_pa_hold_dat_open')]"
+		}
+		blockoverride "card_icon" {
+			texture = "gfx/interface/icons/private_actors_icons/goal_dominance.dds"
+		}
+		blockoverride "card_name" {
+			tooltip = "te_pa_chip_dat_tt"
+			text = "te_pa_link_dat"
+		}
+		blockoverride "card_head_figure" {
+			tooltip = "te_pa_chip_dat_tt"
+			text = "te_pa_aw_str_dat"
+		}
+		blockoverride "card_status" {
+			text = "[SelectLocalization( GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_row_holding_rank_dat'), '(CFixedPoint)4' ), 'te_pa_aw_status_action', SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_dat_st'), '(CFixedPoint)2' ), 'te_pa_aw_status_above', SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_dat_st'), '(CFixedPoint)1' ), 'te_pa_aw_status_unpaid', 'te_pa_empty' ) ) )]"
+		}
+		blockoverride "card_strength_text" {
+			tooltip = "te_pa_chip_dat_tt"
+			text = "te_pa_aw_str_dat"
+		}
+		blockoverride "card_strength_values" {
+			value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_dat') )]"
+		}
+		blockoverride "card_ceiling_mark" {
+			te_pa_page_mark = {
+				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_dat_ceil'), '(CFixedPoint)0' )]"
+				size = { 136 22 }
+				value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_dat_ceil') )]"
+				max = 100
+				blockoverride "mark_tooltip" {
+					tooltip = "te_pa_aw_ceil_dat_tt"
+				}
+			}
+		}
+		blockoverride "card_ceiling_text" {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_dat_ceil'), '(CFixedPoint)0' )]"
+			tooltip = "te_pa_aw_ceil_dat_tt"
+			text = "te_pa_aw_ceil_dat"
+		}
+		blockoverride "card_trend_text" {
+			visible = "[ScriptContainer.HasVariable('te_pa_r_dat_dy')]"
+			tooltip = "te_pa_aw_dy_tt"
+			text = "[SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_dat_dy'), '(CFixedPoint)0' ), 'te_pa_aw_dy_flat', 'te_pa_aw_dy_dat' )]"
+		}
+		blockoverride "card_effects" {
+			flowcontainer = {
+				direction = horizontal
+				ignoreinvisible = yes
+				spacing = 8
+
+				te_pa_card_kv = {
+					blockoverride "kv_tooltip" {
+						tooltip = "te_pa_aw_dat_power_tt"
+					}
+					blockoverride "kv_label" {
+						text = "te_pa_aw_l_dat_power"
+					}
+					blockoverride "kv_value" {
+						raw_text = "#G +[ScriptContainer.MakeScope.ScriptValue('te_pa_row_dat_power')|0]#!"
+					}
+				}
+				te_pa_card_kv = {
+					blockoverride "kv_tooltip" {
+						tooltip = "te_pa_aw_dat_intel_tt"
+					}
+					blockoverride "kv_label" {
+						text = "te_pa_aw_l_dat_intel"
+					}
+					blockoverride "kv_value" {
+						raw_text = "+[ScriptContainer.MakeScope.ScriptValue('te_pa_row_dat_intel')|%0]"
+					}
+				}
+			}
+		}
+		blockoverride "card_money" {
+			flowcontainer = {
+				visible = "[Or( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_dat_price'), '(CFixedPoint)0' ), GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_dat_upk'), '(CFixedPoint)0' ) )]"
+				direction = horizontal
+				ignoreinvisible = yes
+				spacing = 8
+
+				te_pa_card_kv = {
+					blockoverride "kv_tooltip" {
+						tooltip = "te_pa_aw_price_tt"
+					}
+					blockoverride "kv_label" {
+						text = "te_pa_aw_l_point"
+					}
+					blockoverride "kv_value" {
+						raw_text = "@money![ScriptContainer.GetVariableValue('te_pa_r_dat_price')|D0]"
+					}
+				}
+				te_pa_card_kv = {
+					blockoverride "kv_tooltip" {
+						tooltip = "te_pa_aw_upk_tt"
+					}
+					blockoverride "kv_label" {
+						text = "te_pa_aw_l_upkeep"
+					}
+					blockoverride "kv_value" {
+						raw_text = "@money![ScriptContainer.GetVariableValue('te_pa_r_dat_upk')|D0]"
+					}
+				}
+			}
+			te_pa_card_line = {
+				visible = "[Not( Or( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_dat_price'), '(CFixedPoint)0' ), GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_dat_upk'), '(CFixedPoint)0' ) ) )]"
+				default_format = "#lore"
+				tooltip = "te_pa_aw_not_read_tt"
+				text = "te_pa_aw_money_not_read"
+			}
+		}
+	}
+
+
+	### The Offshore Subsidiary's card (te_pa_late_effects.txt): drawn only once it is exposed (its row reads 0 while it
+	### is secret). Its share of the quarter's Funds sheltered, the tax that cost a year, and Order It Closed.
+	type te_pa_card_off = te_pa_holding_card {
+		blockoverride "card_toggle" {
+			te_pa_expand_toggle = {
+				onclick = "[GetVariableSystem.Toggle('te_pa_hold_off_open')]"
+				tooltip = "te_pa_hold_expand_tt"
+				blockoverride "toggle_closed" {
+					visible = "[Not( GetVariableSystem.Exists('te_pa_hold_off_open') )]"
+				}
+				blockoverride "toggle_open" {
+					visible = "[GetVariableSystem.Exists('te_pa_hold_off_open')]"
+				}
+			}
+		}
+		blockoverride "card_body_shown" {
+			visible = "[GetVariableSystem.Exists('te_pa_hold_off_open')]"
+		}
+		blockoverride "card_icon" {
+			texture = "gfx/interface/icons/private_actors_icons/goal_survival.dds"
+		}
+		blockoverride "card_name" {
+			tooltip = "te_pa_chip_off_tt"
+			text = "te_pa_link_off"
+		}
+		blockoverride "card_head_figure" {
+			tooltip = "te_pa_chip_off_tt"
+			text = "te_pa_aw_str_off"
+		}
+		blockoverride "card_status" {
+			text = "[SelectLocalization( GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_row_holding_rank_off'), '(CFixedPoint)4' ), 'te_pa_aw_status_action', SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_off_st'), '(CFixedPoint)2' ), 'te_pa_aw_status_above', SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_off_st'), '(CFixedPoint)1' ), 'te_pa_aw_status_unpaid', 'te_pa_empty' ) ) )]"
+		}
+		blockoverride "card_strength_text" {
+			tooltip = "te_pa_chip_off_tt"
+			text = "te_pa_aw_str_off"
+		}
+		blockoverride "card_strength_values" {
+			value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_off') )]"
+		}
+		blockoverride "card_ceiling_mark" {
+			te_pa_page_mark = {
+				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_off_ceil'), '(CFixedPoint)0' )]"
+				size = { 136 22 }
+				value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_off_ceil') )]"
+				max = 100
+				blockoverride "mark_tooltip" {
+					tooltip = "te_pa_aw_ceil_off_tt"
+				}
+			}
+		}
+		blockoverride "card_ceiling_text" {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_off_ceil'), '(CFixedPoint)0' )]"
+			tooltip = "te_pa_aw_ceil_off_tt"
+			text = "te_pa_aw_ceil_off"
+		}
+		blockoverride "card_trend_text" {
+			visible = "[ScriptContainer.HasVariable('te_pa_r_off_dy')]"
+			tooltip = "te_pa_aw_dy_tt"
+			text = "[SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_off_dy'), '(CFixedPoint)0' ), 'te_pa_aw_dy_flat', 'te_pa_aw_dy_off' )]"
+		}
+		blockoverride "card_effects" {
+			flowcontainer = {
+				direction = horizontal
+				ignoreinvisible = yes
+				spacing = 8
+
+				te_pa_card_kv = {
+					blockoverride "kv_tooltip" {
+						tooltip = "te_pa_aw_off_shelter_tt"
+					}
+					blockoverride "kv_label" {
+						text = "te_pa_aw_l_off_shelter"
+					}
+					blockoverride "kv_value" {
+						raw_text = "+[ScriptContainer.MakeScope.ScriptValue('te_pa_row_off_shelter')|%0]"
+					}
+				}
+				te_pa_card_kv = {
+					blockoverride "kv_tooltip" {
+						tooltip = "te_pa_aw_off_year_tt"
+					}
+					blockoverride "kv_label" {
+						text = "te_pa_aw_l_off_year"
+					}
+					blockoverride "kv_value" {
+						raw_text = "#N @money![ScriptContainer.MakeScope.ScriptValue('te_pa_row_off_year')|D0]#!"
+					}
+				}
+			}
+		}
+		blockoverride "card_money" {
+			flowcontainer = {
+				visible = "[Or( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_off_price'), '(CFixedPoint)0' ), GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_off_upk'), '(CFixedPoint)0' ) )]"
+				direction = horizontal
+				ignoreinvisible = yes
+				spacing = 8
+
+				te_pa_card_kv = {
+					blockoverride "kv_tooltip" {
+						tooltip = "te_pa_aw_price_tt"
+					}
+					blockoverride "kv_label" {
+						text = "te_pa_aw_l_point"
+					}
+					blockoverride "kv_value" {
+						raw_text = "@money![ScriptContainer.GetVariableValue('te_pa_r_off_price')|D0]"
+					}
+				}
+				te_pa_card_kv = {
+					blockoverride "kv_tooltip" {
+						tooltip = "te_pa_aw_upk_tt"
+					}
+					blockoverride "kv_label" {
+						text = "te_pa_aw_l_upkeep"
+					}
+					blockoverride "kv_value" {
+						raw_text = "@money![ScriptContainer.GetVariableValue('te_pa_r_off_upk')|D0]"
+					}
+				}
+			}
+			te_pa_card_line = {
+				visible = "[Not( Or( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_off_price'), '(CFixedPoint)0' ), GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_off_upk'), '(CFixedPoint)0' ) ) )]"
+				default_format = "#lore"
+				tooltip = "te_pa_aw_not_read_tt"
+				text = "te_pa_aw_money_not_read"
+			}
+		}
+		blockoverride "card_actions" {
+			flowcontainer = {
+				using = te_own_country_only
+				direction = vertical
+				ignoreinvisible = yes
+
+				flowcontainer = {
+					visible = "[Not( GetMetaPlayer.IsObserver )]"
+					direction = vertical
+					ignoreinvisible = yes
+					spacing = 6
+					margin_top = 2
+
+					flowcontainer = {
+						direction = horizontal
+						ignoreinvisible = yes
+						spacing = 8
+
+						te_pa_card_button = {
+							datacontext = "[GetScriptedGui('te_pa_sa_close_off_sgui')]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+							tooltip = "te_pa_sa_close_off_btn_tt"
+							blockoverride "action_text" {
+								text = "te_pa_sa_close_off_btn"
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
 	### The company town's card: a harsh town's throughput and Connections, or a mild one's cuts to
 	### radicalism, its migration pull and Connections; its state; Break the Town.
 	type te_pa_card_town = te_pa_holding_card {
@@ -858,7 +1517,7 @@ types te_pa_card_types
 				ignoreinvisible = yes
 
 				flowcontainer = {
-					datamodel = "[Country.MakeScope.GetList('te_pa_rec_rows')]"
+					datamodel = "[ScriptContainer.MakeScope.Var('te_pa_r_firm').GetList('te_pa_rec_list')]"
 					direction = vertical
 					ignoreinvisible = yes
 
@@ -1147,7 +1806,7 @@ types te_pa_card_types
 				ignoreinvisible = yes
 
 				flowcontainer = {
-					datamodel = "[Country.MakeScope.GetList('te_pa_rec_rows')]"
+					datamodel = "[ScriptContainer.MakeScope.Var('te_pa_r_firm').GetList('te_pa_rec_list')]"
 					direction = vertical
 					ignoreinvisible = yes
 
@@ -1386,7 +2045,7 @@ types te_pa_card_types
 				ignoreinvisible = yes
 
 				flowcontainer = {
-					datamodel = "[Country.MakeScope.GetList('te_pa_rec_rows')]"
+					datamodel = "[ScriptContainer.MakeScope.Var('te_pa_r_firm').GetList('te_pa_rec_list')]"
 					direction = vertical
 					ignoreinvisible = yes
 
@@ -1533,7 +2192,9 @@ types te_pa_card_types
 	### (te_pa_page_cn_above, te_pa_page_cn_unpaid). With two or more, the
 	### strongest one's strength and how many, and the most troubled; with one,
 	### neither, since its own row says it. Then each concession its home knows
-	### of (te_pa_ab_out, the firm's own and not kept quietly) with its own
+	### of (te_pa_ab_mine on the firm, its own rows of its country's
+	### te_pa_ab_out, none kept quietly: issue #2383, so the card builds an
+	### item for each of its own and none for the other firms') with its own
 	### figures; defiance and a protector while either runs; Enforce the Order
 	### while the firm defies its government. P4 of the play-test notes of
 	### 2026-12-04: first among its lines, how many it holds of its limit by
@@ -1602,7 +2263,7 @@ types te_pa_card_types
 				ignoreinvisible = yes
 
 				flowcontainer = {
-					datamodel = "[Country.MakeScope.GetList('te_pa_ab_out')]"
+					datamodel = "[ScriptContainer.MakeScope.Var('te_pa_r_firm').GetList('te_pa_ab_mine')]"
 					direction = vertical
 					ignoreinvisible = yes
 
@@ -1877,6 +2538,38 @@ types te_pa_card_types
 			visible = "[Or( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_ab_expel'), '(CFixedPoint)1' ), And( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_cn_row_many'), '(CFixedPoint)0' ), GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_ab_st'), '(CFixedPoint)0' ) ) )]"
 			default_format = "#R"
 			text = "[SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_ab_expel'), '(CFixedPoint)1' ), 'te_pa_aw_cn_row_expel', SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_ab_st'), '(CFixedPoint)2' ), 'te_pa_aw_status_above', SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_ab_st'), '(CFixedPoint)3' ), 'te_pa_aw_status_no_basis', 'te_pa_aw_status_unpaid' ) ) )]"
+		}
+		### Brief item 7: Withdraw from a Concession, a Favor request, on the
+		### government's own firm's concession (te_pa_fv_wd_sgui).
+		flowcontainer = {
+			using = te_own_country_only
+			direction = vertical
+			ignoreinvisible = yes
+
+			flowcontainer = {
+				visible = "[Not( GetMetaPlayer.IsObserver )]"
+				direction = vertical
+				ignoreinvisible = yes
+
+				button = {
+					using = default_button_action
+					size = { 160 24 }
+					datacontext = "[GetScriptedGui('te_pa_fv_wd_sgui')]"
+					visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_ab_row', ScriptContainer.MakeScope ).End )]"
+					enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_ab_row', ScriptContainer.MakeScope ).End )]"
+					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_ab_row', ScriptContainer.MakeScope ).End )]"
+					tooltip = "te_pa_fv_wd_btn_tt"
+
+					textbox = {
+						parentanchor = center
+						align = center|nobaseline
+						autoresize = yes
+						max_width = 152
+						using = te_pa_fontsize_row
+						text = "te_pa_fv_wd_btn"
+					}
+				}
+			}
 		}
 	}
 }

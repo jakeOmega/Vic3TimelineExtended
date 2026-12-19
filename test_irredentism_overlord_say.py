@@ -385,7 +385,9 @@ class OtherPathsStillSpareAThirdPartysSubject(unittest.TestCase):
 
     def test_voluntary_union_needs_an_independent_target_or_our_own_subject(self):
         gate = squeeze(block(TRIGGERS, "voluntary_union_eligible"))
-        self.assertIn("OR = { is_subject = no is_subject_of = ROOT }", gate)
+        self.assertIn("scope:target_country = { irr_union_offer_target = yes", gate)
+        self.assertIn("OR = { is_subject = no is_subject_of = ROOT }",
+                      squeeze(block(TRIGGERS, "irr_union_offer_target")))
         action = strip_comments(read("common/diplomatic_actions/extra_diplo_actions.txt"))
         self.assertIn("voluntary_union_eligible = yes", inner(block(action, "voluntary_union"), "possible = {"))
 

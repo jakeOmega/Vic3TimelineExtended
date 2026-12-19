@@ -702,6 +702,22 @@ te_pa_ledger_line = {
 		localization_key = te_pa_ledger_verb_240
 	}
 	text = {
+		trigger = { var:te_pa_l_verb ?= 219 }
+		localization_key = te_pa_ledger_verb_219
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 220 }
+		localization_key = te_pa_ledger_verb_220
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 221 }
+		localization_key = te_pa_ledger_verb_221
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 222 }
+		localization_key = te_pa_ledger_verb_222
+	}
+	text = {
 		trigger = { var:te_pa_l_verb ?= 241 }
 		localization_key = te_pa_ledger_verb_241
 	}
@@ -2345,6 +2361,74 @@ te_pa_ledger_line = {
 		localization_key = te_pa_ledger_verb_930
 	}
 	text = {
+		trigger = { var:te_pa_l_verb ?= 280 }
+		localization_key = te_pa_ledger_verb_280
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 281 }
+		localization_key = te_pa_ledger_verb_281
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 282 }
+		localization_key = te_pa_ledger_verb_282
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 283 }
+		localization_key = te_pa_ledger_verb_283
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 284 }
+		localization_key = te_pa_ledger_verb_284
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 285 }
+		localization_key = te_pa_ledger_verb_285
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 286 }
+		localization_key = te_pa_ledger_verb_286
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 287 }
+		localization_key = te_pa_ledger_verb_287
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 288 }
+		localization_key = te_pa_ledger_verb_288
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 289 }
+		localization_key = te_pa_ledger_verb_289
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 290 }
+		localization_key = te_pa_ledger_verb_290
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 291 }
+		localization_key = te_pa_ledger_verb_291
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 292 }
+		localization_key = te_pa_ledger_verb_292
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 293 }
+		localization_key = te_pa_ledger_verb_293
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 294 }
+		localization_key = te_pa_ledger_verb_294
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 295 }
+		localization_key = te_pa_ledger_verb_295
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 296 }
+		localization_key = te_pa_ledger_verb_296
+	}
+	text = {
 		localization_key = te_pa_ledger_verb_unknown
 	}
 }
@@ -3115,7 +3199,7 @@ te_pa_kb_concept_line = {
 	}
 }
 # Build Works: what the country's pool spent through its firms' works over the last year (te_pa_wk_pool_y), at the end
-# of the overview's Investment Reduction hover (te_pa_ov_kb_tt), while it spent any.
+# of the firms' account's Build Works hover (te_pa_bs_wk_tt), while it spent any.
 te_pa_wk_concept_line = {
 	type = country
 	random_valid = no
@@ -5061,6 +5145,41 @@ te_pa_pol_pt_ask_text = {
 te_pa_row_retrench = {
 	type = container
 	random_valid = no
+	# The late-era holdings' stages are fractions below the press's (te_pa_late_values.txt), shown between 1 and 2:
+	# the Launch Provider's 0.1, the Security Contractor's 0.2, the Lobbying Office's 0.3, then the Data Platform's 0.4.
+	# The Offshore Subsidiary's 0.5 reads as the Data Platform's (late_4), so a secret subsidiary is not given away.
+	text = {
+		trigger = {
+			has_variable = te_pa_r_retrench
+			var:te_pa_r_retrench > 1
+			var:te_pa_r_retrench < 1.15
+		}
+		localization_key = te_pa_retrench_line_late
+	}
+	text = {
+		trigger = {
+			has_variable = te_pa_r_retrench
+			var:te_pa_r_retrench >= 1.15
+			var:te_pa_r_retrench < 1.25
+		}
+		localization_key = te_pa_retrench_line_late_2
+	}
+	text = {
+		trigger = {
+			has_variable = te_pa_r_retrench
+			var:te_pa_r_retrench >= 1.25
+			var:te_pa_r_retrench < 1.35
+		}
+		localization_key = te_pa_retrench_line_late_3
+	}
+	text = {
+		trigger = {
+			has_variable = te_pa_r_retrench
+			var:te_pa_r_retrench >= 1.35
+			var:te_pa_r_retrench < 2
+		}
+		localization_key = te_pa_retrench_line_late_4
+	}
 	text = {
 		trigger = { var:te_pa_r_retrench ?= 2 }
 		localization_key = te_pa_retrench_line_2
@@ -8186,3 +8305,54 @@ te_pa_brief_tt = {
 	}
 }
 
+# The posture doctrine's name (te_pa_actions_effects.txt § The posture doctrine), on the tab's Standing Orders.
+te_pa_doc_name = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_doc ?= 1 }
+		localization_key = te_pa_doc_hands_off
+	}
+	text = {
+		trigger = { var:te_pa_doc ?= 2 }
+		localization_key = te_pa_doc_trust
+	}
+	text = {
+		trigger = { var:te_pa_doc ?= 3 }
+		localization_key = te_pa_doc_champions
+	}
+	text = {
+		trigger = { var:te_pa_doc ?= 4 }
+		localization_key = te_pa_doc_bargain
+	}
+	text = {
+		trigger = { var:te_pa_doc ?= 5 }
+		localization_key = te_pa_doc_custom
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_pa_doc_none
+	}
+}
+
+# The Map Room's 106, Locals by Stage (brief item 6): the furthest stage of the organizations with a local in the
+# state (te_jmap_lc_stage), its word as the tab prints it.
+te_jmap_lcs_word = {
+	type = state
+	random_valid = no
+	text = {
+		trigger = { te_jmap_lc_stage >= 4 }
+		localization_key = te_pa_org_stage_4
+	}
+	text = {
+		trigger = { te_jmap_lc_stage >= 3 }
+		localization_key = te_pa_org_stage_3
+	}
+	text = {
+		trigger = { te_jmap_lc_stage >= 2 }
+		localization_key = te_pa_org_stage_2
+	}
+	text = {
+		localization_key = te_pa_org_stage_1
+	}
+}

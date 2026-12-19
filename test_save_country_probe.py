@@ -23,7 +23,7 @@ import tempfile
 import unittest
 import unittest.mock
 import zipfile
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / 'scripts' / 'analysis'))
@@ -56,11 +56,12 @@ def string(text):
     return STR + struct.pack('<H', len(raw)) + raw
 
 
-def variable(name, value):
+def variable(name, value, days=None):
     """One entry of a country's variable block.
 
     value: a number (script value), ('country', id), 'flag', or 0 (saved with no value); and, worked out
     2026-10-19, 'flag:x' (a flag value), True (a bool) and ('container' | 'state' | 'character', id).
+    days: the days left on a timed variable, saved as 0x0385 beside the name (#2742); None leaves the key out.
     """
     if value == 'flag':
         wrapper = tok(scp.KEY_KIND) + EQ + tok(0x0500)
@@ -80,6 +81,7 @@ def variable(name, value):
         )
     return (
         OPEN + tok(scp.KEY_NAME) + EQ + string(name)
+        + (tok(scp.KEY_DAYS_LEFT) + EQ + I32 + struct.pack('<i', days) if days is not None else b'')
         + tok(scp.KEY_DATA) + EQ + OPEN + wrapper + CLOSE + CLOSE
     )
 
@@ -98,23 +100,23 @@ def variable_list(name, kind, ids):
     return OPEN + tok(scp.KEY_LIST_NAME) + EQ + string(name) + items + tok(0x006D) + EQ + OPEN + I32 + struct.pack('<i', 1) + CLOSE + CLOSE
 
 
-def variable_block(variables=None, lists=None):
-    """A country's or a state's 0x0555 block, or nothing when it has neither."""
+def variable_block(variables=None, lists=None, days=None):
+    """A country's or a state's 0x0555 block, or nothing when it has neither. days: {name: days left}."""
     if not (variables or lists):
         return b''
     body = tok(scp.KEY_VARS) + EQ + OPEN
     if variables:
-        body += tok(scp.KEY_DATA) + EQ + OPEN + b''.join(variable(k, v) for k, v in variables.items()) + CLOSE
+        body += tok(scp.KEY_DATA) + EQ + OPEN + b''.join(variable(k, v, (days or {}).get(k)) for k, v in variables.items()) + CLOSE
     if lists:
         body += tok(scp.KEY_LIST) + EQ + OPEN + b''.join(variable_list(k, *v) for k, v in lists.items()) + CLOSE
     return body + CLOSE
 
 
-def country(cid, tag, flags=(), variables=None, modifiers=(), lists=None):
+def country(cid, tag, flags=(), variables=None, modifiers=(), lists=None, days=None):
     """lists: {name: (kind, [ids])}; they sit in the variable block beside the data, as in real saves."""
     body = b''.join(tok(f) + EQ + BOOL + bytes([1]) for f in flags)
     body += tok(scp.KEY_DEF) + EQ + string(tag)
-    body += variable_block(variables, lists)
+    body += variable_block(variables, lists, days)
     if modifiers:
         body += modifier_block(modifiers)
     return U32 + struct.pack('<I', cid) + EQ + OPEN + body + CLOSE
@@ -190,12 +192,13 @@ def hours(year, month, day):
     return days * 24
 
 
-def write_save(countries, records=(), date=(2003, 11, 18), meta=True):
-    """meta=False writes an autosave: no meta entry, the date at the head of the gamestate instead."""
+def write_save(countries, records=(), date=(2003, 11, 18), meta=True, head=b''):
+    """meta=False writes an autosave: no meta entry, the date at the head of the gamestate instead. `head` goes
+    before the countries, where a real gamestate keeps its global variables block."""
     buf = io.BytesIO()
     stamp = b'\x45\x32' + EQ + I32 + struct.pack('<i', hours(*date))
     with zipfile.ZipFile(buf, 'w', zipfile.ZIP_DEFLATED) as archive:
-        archive.writestr('gamestate', (b'' if meta else stamp) + b''.join(countries) + b''.join(records))
+        archive.writestr('gamestate', (b'' if meta else stamp) + head + b''.join(countries) + b''.join(records))
         if meta:
             archive.writestr('meta', stamp)
     handle = tempfile.NamedTemporaryFile(suffix='.v3', delete=False, dir=_SAVES.name)
@@ -271,6 +274,59 @@ class DecodingTests(unittest.TestCase):
 
     def test_save_date(self):
         self.assertEqual(scp.save_date(self.path), '2003.11.18')
+
+
+class TimedVariableTests(unittest.TestCase):
+    """0x0385 beside a variable's name is its days left, 0 for one that never expires (inferred, #2742)."""
+
+    def setUp(self):
+        self.path = write_save([country(ORIGINAL, 'GBR', variables={
+            'colonial_empire_collapsed_recently': True, 'recently_decolonized': 'flag', 'te_untimed': 3,
+            'te_computed': 'flag'}, days={
+            'colonial_empire_collapsed_recently': 3000, 'recently_decolonized': 7300, 'te_untimed': 0,
+            'te_computed': 12})])
+        self.addCleanup(Path(self.path).unlink)
+
+    def test_days_left_decode(self):
+        rec = scp.Save(self.path, scp.Filters()).select()[ORIGINAL]
+        self.assertEqual(rec['timers'], {'colonial_empire_collapsed_recently': 3000, 'recently_decolonized': 7300,
+                                         'te_computed': 12}, 'a 0 is a variable that never expires')
+        self.assertEqual(rec['vars']['colonial_empire_collapsed_recently'], 'yes', 'the value still decodes')
+
+    def test_report_dates_the_start_from_the_duration(self):
+        durations = {'colonial_empire_collapsed_recently': 3650, 'recently_decolonized': 7300, 'te_computed': None}
+        out = io.StringIO()
+        with unittest.mock.patch.object(scp, 'timed_variable_durations', lambda: durations), redirect_stdout(out):
+            scp.report(self.path, scp.Filters())
+        text = out.getvalue()
+        start = scp.fmt_hours(hours(2003, 11, 18) - 650 * 24)
+        self.assertIn(f'colonial_empire_collapsed_recently = yes  (3000 days left of 3650, set ~{start})', text)
+        self.assertIn('recently_decolonized = flag  (7300 days left of 7300, set ~2003.11.18)', text)
+        self.assertIn('te_computed = flag  (12 days left)', text, 'no literal duration: days left alone')
+        self.assertIn('te_untimed = 3', text)
+        self.assertNotIn('te_untimed = 3 ', text)
+
+    def test_durations_from_the_mod_files(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'common' / 'scripted_effects').mkdir(parents=True)
+            (root / 'events').mkdir()
+            (root / 'common' / 'scripted_effects' / 'a.txt').write_text(
+                '\ufeffx = {\n\tset_variable = { name = te_a days = 7300 }\n\tset_variable = {\n\t\tname = te_b\n'
+                '\t\tvalue = yes\n\t\tyears = 10\n\t}\n\t# set_variable = { name = te_a days = 5 }\n}\n',
+                encoding='utf-8')
+            (root / 'events' / 'e.txt').write_text(
+                'set_variable = { name = te_c days = 30 }\nset_variable = { name = te_c days = 60 }\n'
+                'set_global_variable = { name = te_d months = 12 }\nset_variable = { name = te_e days = te_sv }\n'
+                'set_variable = { name = te_f value = 1 }\n', encoding='utf-8')
+            found = scp.timed_variable_durations(root)
+        self.assertEqual(found, {'te_a': 7300, 'te_b': 3650, 'te_c': None, 'te_d': 365, 'te_e': None},
+                         'a comment is not a site; two lengths or a script value give no duration')
+
+    def test_this_checkout(self):
+        found = scp.timed_variable_durations()
+        self.assertEqual(found.get('colonial_empire_collapsed_recently'), 3650)
+        self.assertEqual(found.get('recently_decolonized'), 7300)
 
 
 class VariableListTests(unittest.TestCase):
@@ -983,15 +1039,20 @@ def company(cid, owner, ctype, variables, lists=None, raw=b''):
 
 
 def container(kid, tag, parent, variables, kind='country', lists=None, raw=b''):
-    """A script container: its variables first, then its parent (id 0 saved with no value) and its tag."""
+    """A script container: its variables first, then its parent (id 0 saved with no value) and its tag, or its
+    tags when `tag` is a tuple of them."""
     body = var_block(variables, lists, raw)
     if parent is not None:
         token = {v: k for k, v in scp.LIST_KINDS.items()}[kind]
         value = tok(scp.KEY_VAL) + EQ + U32 + struct.pack('<I', parent) if parent else b''
         body += tok(0x0087) + EQ + OPEN + tok(scp.KEY_KIND) + EQ + tok(token) + value + CLOSE
     if tag:
-        body += tok(0x01CF) + EQ + OPEN + string(tag) + CLOSE
+        body += tok(0x01CF) + EQ + OPEN + b''.join(string(t) for t in tag_tuple(tag)) + CLOSE
     return U32 + struct.pack('<I', kid) + EQ + OPEN + body + CLOSE
+
+
+def tag_tuple(tag):
+    return (tag,) if isinstance(tag, str) else tuple(tag)
 
 
 def database(key, *records):
@@ -1024,12 +1085,14 @@ def zero_refs(names):
     return b''.join(ref_without_value(n, 'company') for n in names)
 
 
-def binary_world(companies=WORLD_COMPANIES, containers=WORLD_CONTAINERS, date=(1882, 9, 16), lists=None):
+def binary_world(companies=WORLD_COMPANIES, containers=WORLD_CONTAINERS, date=(1882, 9, 16), lists=None,
+                 global_vars=None, global_lists=None):
+    """global_vars / global_lists: the global scope's block, written at the gamestate's head as a real save's is."""
     return write_save(
         [country(cid, tag, lists=(lists or {}).get(tag)) for cid, tag in WORLD_COUNTRIES],
         records=[database(0x5C81, *(company(i, o, t, v, ls, zero_refs(z)) for i, o, t, v, ls, z in companies)),
                  database(0x6553, *(container(i, tag, p, v, raw=zero_refs(z)) for i, tag, p, v, z in containers))],
-        date=date)
+        date=date, head=variable_block(global_vars, global_lists))
 
 
 def text_entry(name, value):
@@ -1042,19 +1105,22 @@ def text_entry(name, value):
     return '\n'.join(lines + ['\t\t\t}'])
 
 
-def text_variables(variables, zeros=(), lists=None):
-    """A record's `variables={ }`: `zeros` names company references to id 0 (saved with no identity)."""
+def text_variables(variables, zeros=(), lists=None, indent='\t'):
+    """A record's `variables={ }`: `zeros` names company references to id 0 (saved with no identity). With
+    indent='' it is the top-level block, the global scope's."""
     entries = [text_entry(k, v) for k, v in variables.items()] + [text_entry(n, ('company', None)) for n in zeros]
-    out = '\tvariables={\n\t\tdata={ {\n' + '\n\t\t} {\n'.join(entries) + '\n\t\t} }\n'
+    out = indent + 'variables={\n\t\tdata={ {\n' + '\n\t\t} {\n'.join(entries) + '\n\t\t} }\n'
     for name, (kind, ids) in (lists or {}).items():
         items = ''.join('\t\t\t\titem={\n' + f'\t\t\t\t\ttype={kind}\n' + (f'\t\t\t\t\tidentity={i}\n' if i else '')
                         + '\t\t\t\t}\n' for i in ids)
         out += f'\t\tlist={{ {{\n\t\t\t\tname="{name}"\n{items}\t\t\t\tduration={{ 1 0=0 }}\n\t\t\t}} }}\n'
-    return out + '\t}\n'
+    return out + indent + '}\n'
 
 
-def text_world(name='world_text.v3'):
+def text_world(name='world_text.v3', containers=WORLD_CONTAINERS, global_vars=None, global_lists=None):
     text = 'SAV0100c0103046000007b9\nmeta_data={\n\tgame_date=1882.9.16\n}\ndate=1882.9.16\n'
+    if global_vars or global_lists:
+        text += text_variables(global_vars or {}, lists=global_lists, indent='')
     text += 'country_manager={\n\tdatabase={\n' + ''.join(
         f'{cid}={{\n\tdefinition="{tag}"\n' + text_variables({'te_other': 1}) + '}\n' for cid, tag in WORLD_COUNTRIES)
     text += '\t}\n}\ncompanies={\n\tdatabase={\n' + ''.join(
@@ -1062,7 +1128,8 @@ def text_world(name='world_text.v3'):
         for i, o, t, v, ls, z in WORLD_COMPANIES)
     text += '7=none\n\t}\n}\nscript_container_manager={\n\tdatabase={\n' + ''.join(
         f'{i}={{\n' + text_variables(v, z) + f'\tparent={{\n\t\ttype=ctry\n\t\tidentity={p}\n\t}}\n'
-        + (f'\ttags={{ "{tag}" }}\n' if tag else '') + '}\n' for i, tag, p, v, z in WORLD_CONTAINERS)
+        + ('\ttags={ ' + ' '.join(f'"{t}"' for t in tag_tuple(tag)) + ' }\n' if tag else '') + '}\n'
+        for i, tag, p, v, z in containers)
     text += '\t}\n}\n'
     path = Path(_SAVES.name) / name
     path.write_text(text, encoding='utf-8')
@@ -1204,7 +1271,7 @@ class ContainerTests(unittest.TestCase):
         lines = text.splitlines()
         self.assertIn('4 containers, 2 shown', lines[0])
         self.assertEqual([c.strip() for c in lines[1].split('|')],
-                         ['parent', 'tag', 'id', 'te_pa_l_actor', 'te_pa_l_seq', 'te_pa_l_size', 'te_pa_l_verb'])
+                         ['parent', 'tags', 'id', 'te_pa_l_actor', 'te_pa_l_seq', 'te_pa_l_size', 'te_pa_l_verb'])
         self.assertEqual([c.strip() for c in lines[2].split('|')],
                          ['GER', 'te_pa_ledger', '2', 'company#0(company_krupp/GER)', '7', '0', '44'])
 
@@ -1213,7 +1280,7 @@ class ContainerTests(unittest.TestCase):
         self.assertIn('container#4 te_pa_row, parent country#37(SPA)', text)
         self.assertIn('te_pa_r_firm = company#1(company_basic_fabrics/SPA)', text)
         data = json.loads(run_probe(self.path, '--containers', '--tag-re', '^te_pa_row$', '--json')[1])
-        self.assertEqual(data['containers'], [{'id': 4, 'tag': 'te_pa_row', 'parent': SPA, 'parent_kind': 'country',
+        self.assertEqual(data['containers'], [{'id': 4, 'tag': 'te_pa_row', 'tags': ['te_pa_row'], 'parent': SPA, 'parent_kind': 'country',
                                                'parent_tag': 'SPA', 'lists': {}, 'vars': {
                                                    'te_pa_r_favor': -3.25,
                                                    'te_pa_r_firm': 'company#1(company_basic_fabrics/SPA)'}}])
@@ -1227,6 +1294,178 @@ class ContainerTests(unittest.TestCase):
         path = write_save([country(0, 'BEL')], records=[database(0x6553, container(1, 'te_pa_row', 0, {'x': 1}))])
         rec = scp.ScriptWorld(path).containers[1]
         self.assertEqual((rec['parent'], rec['parent_tag']), (0, 'BEL'))
+
+
+# A covert operation's container holds two tags, iw_op and iw_op_<type> (#2395): every one is read, printed and matched.
+OP_CONTAINERS = [
+    (7, ('iw_op', 'iw_op_incite_autonomy'), GER, {'iw_type_code': 4, 'iw_progress': 12.5}, ()),
+    (8, ('iw_op', 'iw_op_sabotage'), SPA, {'iw_type_code': 2}, ()),
+    (9, 'te_pa_row', SPA, {'te_pa_r_favor': 1}, ()),
+]
+
+
+class ContainerTagsTests(unittest.TestCase):
+    """#2395: a container's tags past the first."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.path = binary_world(containers=OP_CONTAINERS)
+
+    def test_every_tag_is_read_in_saved_order(self):
+        w = scp.ScriptWorld(self.path)
+        self.assertEqual({k: (c['tag'], c['tags']) for k, c in w.containers.items()}, {
+            7: ('iw_op', ['iw_op', 'iw_op_incite_autonomy']), 8: ('iw_op', ['iw_op', 'iw_op_sabotage']),
+            9: ('te_pa_row', ['te_pa_row'])})
+
+    def test_tag_re_matches_any_tag(self):
+        w = scp.ScriptWorld(self.path)
+        ids = lambda tag_re: [r['id'] for r in w.select('containers', scp.WorldFilters(tag_re=tag_re))]  # noqa: E731
+        self.assertEqual(ids('^iw_op_incite_autonomy$'), [7], 'the second tag alone finds it')
+        self.assertEqual(ids('^iw_op$'), [7, 8])
+        self.assertEqual(ids('_sabotage$|^te_pa_row$'), [8, 9])
+        self.assertEqual(ids('^incite'), [], 'each tag is matched on its own, not the joined text')
+
+    def test_the_header_the_table_and_json_show_them_all(self):
+        text = run_probe(self.path, '--containers', '--tag-re', 'iw_op_incite_autonomy')[1]
+        self.assertIn('3 containers, 1 shown', text)
+        self.assertIn('container#7 iw_op iw_op_incite_autonomy, parent country#5(GER)', text)
+        lines = run_probe(self.path, '--containers', '--tag-re', '^iw_op$', '--var', '^iw_type_code$')[1].splitlines()
+        self.assertEqual([[c.strip() for c in line.split('|')] for line in lines[1:]],
+                         [['parent', 'tags', 'id', 'iw_type_code'], ['GER', 'iw_op iw_op_incite_autonomy', '7', '4'],
+                          ['SPA', 'iw_op iw_op_sabotage', '8', '2']])
+        data = json.loads(run_probe(self.path, '--containers', '--tag-re', 'sabotage', '--json')[1])
+        self.assertEqual([(c['tag'], c['tags']) for c in data['containers']], [('iw_op', ['iw_op', 'iw_op_sabotage'])])
+
+    def test_a_diff_follows_a_container_found_by_its_second_tag(self):
+        later = binary_world(containers=[(7, ('iw_op', 'iw_op_incite_autonomy'), GER, {'iw_progress': 30}, ()),
+                                         (8, ('iw_op', 'iw_op_bribe'), SPA, {'iw_type_code': 2}, ())])
+        text = run_probe('--diff', self.path, later, '--containers', '--tag-re', '^iw_op_')[1]
+        self.assertIn('== container#7 iw_op iw_op_incite_autonomy, parent country#5(GER)\n'
+                      '     iw_progress: 12.5 -> 30\n     iw_type_code: 4 -> -', text)
+        self.assertIn('     tags: iw_op iw_op_sabotage -> iw_op iw_op_bribe', text)
+        self.assertIn('2 containers compared: 2 changed, 0 gone, 0 new', text)
+
+    def test_a_plain_text_save_reads_the_same(self):
+        path = text_world('ops_text.v3', containers=OP_CONTAINERS)
+        self.assertEqual(scp.ScriptWorld(path).containers, scp.ScriptWorld(self.path).containers)
+        w = scp.ScriptWorld(path, companies=False, tag_re=re.compile('^iw_op_sabotage$'))
+        self.assertEqual((list(w.containers), w.count['containers']), ([8], 3))
+        self.assertIn('container#8 iw_op iw_op_sabotage, parent country#37(SPA)',
+                      run_probe(path, '--containers', '--tag-re', '^iw_op_sabotage$')[1])
+
+    def test_pa_save_scan_keeps_a_container_by_any_tag(self):
+        import pa_save_scan as pss
+        blob = scp.read_gamestate(self.path)
+        got = pss.read_containers(blob, {GER: 'GER', SPA: 'SPA'}, [], prefix='iw_op_')
+        self.assertEqual({k: (c['tag'], c['tags']) for k, c in got.items()}, {
+            '7': ('iw_op', ['iw_op', 'iw_op_incite_autonomy']), '8': ('iw_op', ['iw_op', 'iw_op_sabotage'])})
+        text = pss.extract_text(text_world('ops_extract.v3', containers=OP_CONTAINERS), prefix='iw_op_')
+        self.assertEqual({k: c['tags'] for k, c in text['containers'].items()},
+                         {k: c['tags'] for k, c in got.items()})
+
+
+# The global scope (#2395): the Space Race's per-world state. GER and container 2 hold a variable of a global's name,
+# which a reader of the global block itself never returns.
+GLOBAL_VARS = {'sr_site_autonomy_mars': 37.5, 'sr_site_pop_mars': 1200, 'sr_site_holder_mars': ('country', GER),
+               'sr_window_transit_open_mars': 0, 'te_pa_world_factor': 2.66907, 'sr_site_firm_mars': ('company', 1)}
+GLOBAL_LISTS = {'sr_site_list': ('container', [3, 2])}
+SHADOW_CONTAINERS = [(2, 'te_pa_ledger', GER, {'sr_site_autonomy_mars': 99}, ())]
+
+
+def globals_world(global_vars=GLOBAL_VARS, global_lists=GLOBAL_LISTS, **kw):
+    return binary_world(containers=SHADOW_CONTAINERS, lists={'GER': {'sr_site_list': ('container', [77])}},
+                        global_vars=global_vars, global_lists=global_lists, **kw)
+
+
+class GlobalsTests(unittest.TestCase):
+    """--globals (#2395): the global variables and lists, from the global store's own block."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.path = globals_world()
+
+    def test_the_scope_decodes_by_kind(self):
+        w = scp.ScriptWorld(self.path, containers=False)
+        self.assertEqual(w.globals['vars'], {
+            'sr_site_autonomy_mars': 37.5, 'sr_site_pop_mars': 1200.0, 'sr_site_holder_mars': 'country#5',
+            'sr_window_transit_open_mars': 0.0, 'te_pa_world_factor': 2.66907, 'sr_site_firm_mars': 'company#1'})
+        self.assertEqual(w.globals['lists'], {'sr_site_list': ['container#3', 'container#2']})
+
+    def test_the_report_prints_name_and_value(self):
+        code, text = run_probe(self.path, '--globals', '--var', '^sr_site_')
+        self.assertEqual(code, 0)
+        lines = text.splitlines()
+        self.assertTrue(lines[0].endswith('[1882.9.16]  6 global variables and 1 global lists, 4 and 1 shown'), lines[0])
+        self.assertEqual(lines[1:], [
+            '  variables (4):',
+            '    sr_site_autonomy_mars = 37.5',
+            '    sr_site_firm_mars = company#1(company_basic_fabrics/SPA)',
+            '    sr_site_holder_mars = country#5(GER)',
+            '    sr_site_pop_mars = 1200',
+            '  variable lists (1):',
+            '    sr_site_list = container#3 container#2'])
+        everything = run_probe(self.path, '--globals')[1]
+        self.assertIn('6 and 1 shown', everything)
+        self.assertIn('    sr_window_transit_open_mars = 0\n', everything)
+
+    def test_a_same_named_variable_elsewhere_is_not_a_global(self):
+        """The fallback's regex found any variable by name; the block's reader returns the global alone."""
+        text = run_probe(self.path, '--globals', '--var', '^sr_site_autonomy_mars$')[1]
+        self.assertIn('sr_site_autonomy_mars = 37.5', text)
+        # Not a bare '99': the header prints the temp save's random name, which can hold one.
+        self.assertNotIn('sr_site_autonomy_mars = 99', text)
+        only_elsewhere = globals_world(global_vars={'te_pa_world_factor': 1}, global_lists=None)
+        text = run_probe(only_elsewhere, '--globals', '--var', '^sr_site')[1]
+        self.assertIn('1 global variables and 0 global lists, 0 and 0 shown', text)
+
+    def test_json(self):
+        data = json.loads(run_probe(self.path, '--globals', '--var', 'mars$', '--json')[1])
+        self.assertEqual((data['kind'], data['format'], data['date'], data['in_save'], data['warnings']),
+                         ('globals', 'binary', '1882.9.16', {'vars': 6, 'lists': 1}, []))
+        self.assertEqual(data['vars']['sr_site_pop_mars'], 1200.0)
+        self.assertEqual(data['vars']['sr_site_holder_mars'], 'country#5(GER)')
+        self.assertEqual(data['lists'], {})
+
+    def test_diff(self):
+        later = globals_world(global_vars={**{k: v for k, v in GLOBAL_VARS.items() if k != 'sr_site_pop_mars'},
+                                           'sr_site_autonomy_mars': 41.25, 'sr_site_holder_mars': ('country', SPA),
+                                           'sr_site_new_mars': 1},
+                              global_lists={'sr_site_list': ('container', [3])}, date=(1883, 1, 1))
+        code, text = run_probe('--diff', self.path, later, '--globals')
+        self.assertEqual(code, 0)
+        self.assertIn('[1882.9.16]', text)
+        self.assertIn('[1883.1.1]', text)
+        changes = [line for line in text.splitlines() if line.startswith('  ')]
+        self.assertEqual(changes, [
+            '  sr_site_autonomy_mars: 37.5 -> 41.25',
+            '  sr_site_holder_mars: country#5(GER) -> country#37(SPA)',
+            '  sr_site_new_mars: - -> 1',
+            '  sr_site_pop_mars: 1200 -> -',
+            '  list sr_site_list: container#3 container#2 -> container#3'])
+        self.assertTrue(text.rstrip().endswith('8 globals compared: 5 changed'), text)
+        narrowed = run_probe('--diff', self.path, later, '--globals', '--var', '^sr_site_pop_')[1]
+        self.assertTrue(narrowed.rstrip().endswith('1 globals compared: 1 changed'), narrowed)
+
+    def test_a_plain_text_save_reads_the_same(self):
+        path = text_world('globals_text.v3', global_vars=GLOBAL_VARS, global_lists=GLOBAL_LISTS)
+        text = scp.ScriptWorld(path, containers=False)
+        self.assertEqual(text.globals, scp.ScriptWorld(self.path, containers=False).globals)
+        self.assertEqual(text.warnings, [])
+        self.assertIn('sr_site_holder_mars = country#5(GER)', run_probe(path, '--globals', '--var', 'holder')[1])
+
+    def test_a_save_with_no_global_block_warns(self):
+        for path in (binary_world(), text_world('no_globals_text.v3')):
+            code, text = run_probe(path, '--globals')
+            self.assertEqual(code, 0)
+            self.assertIn('0 global variables and 0 global lists', text)
+            self.assertIn('WARNING: no global variables block in the save; globals not read', text)
+
+    def test_flags_that_do_not_go_with_it(self):
+        for argv in (('--globals', '--tag', 'GER'), ('--globals', '--containers'), ('--globals', '--states'),
+                     ('--globals', '--tag-re', 'x'), ('--globals', '--sort', 'x'), ('--globals', '--expand'),
+                     ('--globals', '--diff', '--json', 'a', 'b'), ('--globals', '--diff', 'a')):
+            with self.assertRaises(SystemExit, msg=argv), redirect_stderr(io.StringIO()):
+                scp.main(list(argv))
 
 
 class PlainTextWorldTests(unittest.TestCase):
@@ -1340,7 +1579,7 @@ class WorldArgumentTests(unittest.TestCase):
     def test_a_plain_text_save_in_a_country_mode_points_at_the_flags_that_read_it(self):
         code, text = run_probe(text_world('country_mode_text.v3'), '--tag', 'GER')
         self.assertEqual(code, 1)
-        self.assertIn('--companies and --containers read plain-text saves', text)
+        self.assertIn('--companies, --containers and --globals read plain-text saves', text)
 
 
 class GoodsOrderTests(unittest.TestCase):

@@ -19,6 +19,11 @@ misbehaved quietly at run time:
   then `Data error in loc string`), so a self-check's verdict never reaches
   the log: Space Command's ship_construction check was lost this way on
   2026-10-31. `[THIS.ScriptValue('x')|N]` is the working form.
+- `GetVariable(` or `Var(` with no scope before it inside a `debug_log`
+  string. Neither is a global promote (`Could not find promote for
+  'GetVariable'`), so the line is dropped whole: TE_PA_PZ_NO_BLOCK never
+  printed (the crash folder of 2026-12-17 kept its `Data error` line).
+  `[THIS.Var('x').GetValue|0]` reads the current scope's variable.
 
 docs/guides/scripting_best_practices.md has the background for each.
 """
@@ -39,6 +44,7 @@ _TOKEN = re.compile(r'"[^"\n]*"|[{}]|>=|<=|\?=|!=|[=<>]|[^\s{}=<>!?"]+')
 _LONG_DECIMAL = re.compile(r"-?\d+\.\d{6,}")
 _NUMBER = re.compile(r"-?\d+(\.\d+)?")
 _SCOPE_MAKESCOPE = re.compile(r"\[(?:THIS|SCOPE|ROOT|PREV)\.MakeScope\.")
+_BARE_VARIABLE = re.compile(r"\[(?:GetVariable|Var)\(")
 
 
 def script_files():
@@ -126,6 +132,14 @@ class TestEngineLiteralForms(unittest.TestCase):
                and _SCOPE_MAKESCOPE.search(toks[i + 2][0])]
         self.assertEqual(bad, [], "debug_log can't render .MakeScope on a scope: write [THIS.ScriptValue('x')|N]")
 
+    def test_debug_log_strings_read_a_variable_from_a_scope(self):
+        bad = [f"{rel}:{toks[i][1]}"
+               for rel, toks in self.files.items()
+               for i in range(len(toks) - 2)
+               if toks[i][0] == "debug_log" and toks[i + 1][0] == "="
+               and _BARE_VARIABLE.search(toks[i + 2][0])]
+        self.assertEqual(bad, [], "debug_log has no bare GetVariable or Var: write [THIS.Var('x').GetValue|0]")
+
     def test_the_checks_see_the_forms_they_reject(self):
         with tempfile.TemporaryDirectory() as tmp:
             sample = Path(tmp) / "sample.txt"
@@ -147,6 +161,11 @@ class TestEngineLiteralForms(unittest.TestCase):
                             '"c=[THIS.GetCountry.MakeScope.ScriptValue(\'x\')|0]"', '"s=[SCOPE.MakeScope.Var(\'x\')]"')
                 if _SCOPE_MAKESCOPE.search(t)]
         self.assertEqual(len(logs), 2, logs)
+        bare = [t for t in ('"l=[GetVariable(\'x\').GetValue|0]"', '"l=[Var(\'x\').GetValue]"',
+                            '"l=[THIS.GetVariable(\'x\').GetValue]"', '"l=[THIS.Var(\'x\').GetValue|0]"',
+                            '"g=[GetGlobalVariable(\'x\').GetValue|0]"')
+                if _BARE_VARIABLE.search(t)]
+        self.assertEqual(len(bare), 2, bare)
 
 
 if __name__ == "__main__":

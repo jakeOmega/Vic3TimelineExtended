@@ -187,7 +187,8 @@ class ModelNamesTest(unittest.TestCase):
                   "te_seabed_lease_unused", "te_seabed_subj_unused", "te_seabed_pass_built",
                   "te_seabed_pass_unused", "te_seabed_own_claims", "te_seabed_lease_past",
                   "te_seabed_pass_to", "te_seabed_part", "te_seabed_wait", "te_seabed_local_only",
-                  "te_seabed_local_room"}
+                  "te_seabed_local_room", "te_seabed_surveyed", "te_seabed_trait", "te_seabed_trait_lean",
+                  "te_seabed_grade_known"}
         named = {n.rstrip("_") for n in named}
         everything = (defined("scripted_effects") | defined("scripted_triggers") | defined("script_values")
                       | defined("diplomatic_actions"))
@@ -773,7 +774,7 @@ class PanelDataTest(unittest.TestCase):
         loss = strip_comments(block(read(VALUES), "te_seabed_jan_loss_southern"))
         self.assertIn("multiply = te_seabed_floor_keep", loss)
         self.assertIn("te_seabed_southern_barred", loss)
-        self.assertIn("te_seabed_floor_void = yes", strip_comments(block(read(VALUES), "te_seabed_jan_loss_pacific")))
+        self.assertIn("te_seabed_floor_void_pacific = yes", strip_comments(block(read(VALUES), "te_seabed_jan_loss_pacific")))
 
     def test_recording_writes_queued_per_basin(self):
         rec = strip_comments(block(read(EFFECTS), "te_seabed_record_country"))

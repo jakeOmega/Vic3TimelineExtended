@@ -96,7 +96,9 @@ nd_upkeep_size_factor = {
 #   hardening      3 per level (0–3)                       ≤  9 units
 #   automatic retaliation (authority 4)                      3 units
 #   missile submarines  6 × size factor (fielded, a coast)  ≤  6 units
-#   cap            46 units ≈ 2.4 % of GDP a year: the sum of the parts, so
+#   missile fields 1 a level × remoteness (1 to 2)         ≤ 20 units
+#                  (nuclear_missile_field_values.txt)
+#   cap            66 units ≈ 3.4 % of GDP a year: the sum of the parts, so
 #                  no part is ever free (phase 2 plan D9)
 nd_upkeep_units_custody = {
 	value = nd_stockpile_capped
@@ -112,7 +114,7 @@ nd_upkeep_units_custody_recessed = {
 # The upkeep's ceiling, in units: the sum of every part at its dearest. It
 # rose from 40 with the submarine leg (phase 2 plan D9): at 40, the dearest
 # posture's submarines would have cost nothing.
-nd_upkeep_units_cap = 46
+nd_upkeep_units_cap = 66
 
 # The missile submarine leg, the dearest to keep: crews at sea and their boats
 # on patrol (2026-11-20 delivery spec §4.3; owner call 11: a first figure, to
@@ -138,6 +140,7 @@ nd_upkeep_units_submarines_fielded = {
 nd_upkeep_units_fixed = {
 	value = 0
 	add = nd_upkeep_units_submarines
+	add = nd_upkeep_units_fields
 	if = {
 		limit = { nd_authority_automatic = yes }
 		add = 3
@@ -253,10 +256,26 @@ nd_exposure_factor_icbms_held = 0.70            # hardened silos
 
 nd_exposure_factor_submarines_held = 0.50       # missile submarines at sea
 
+# Scaled by how much of the arsenal the missile fields hold (nd_mf_cover,
+# nuclear_missile_field_values.txt): a force half in silos takes half the
+# factor's cut.
 nd_exposure_factor_icbms = {
 	value = 1
 	if = {
 		limit = { nd_fields_icbms = yes }
+		value = 1
+		subtract = nd_exposure_factor_icbms_held
+		multiply = nd_mf_cover
+		multiply = -1
+		add = 1
+	}
+}
+
+# The ICBM factor as the world sees it: the leg is public, its cover is not.
+nd_exposure_factor_icbms_public = {
+	value = 1
+	if = {
+		limit = { nd_has_icbm_leg = yes }
 		value = nd_exposure_factor_icbms_held
 	}
 }
@@ -972,18 +991,20 @@ nd_k_ratio = {
 			NOT = { nd_icbm_force_declared_reads = yes }
 			nd_fields_icbms = yes
 		}
-		add = nd_icbm_force_k_ratio
+		add = nd_icbm_force_k_ratio_now
 	}
 }
 
-# The ICBM force (nd_icbm_force, nuclear_deterrence_modifiers.txt): 1 while
-# this country fields ICBMs, for je_nuclear_program's declaration. Its two
-# figures, which the fallback adds by script and the self-check expects.
+# The ICBM force (nd_icbm_force, nuclear_deterrence_modifiers.txt): while
+# this country fields ICBMs, the share of its arsenal the missile fields hold
+# (nd_mf_cover, 1 before the fields were seeded), for je_nuclear_program's
+# declaration. Its two figures at full cover, which the fallback adds by script
+# and the self-check expects, scaled the same way.
 nd_icbm_force_value = {
 	value = 0
 	if = {
 		limit = { nd_fields_icbms = yes }
-		value = 1
+		value = nd_mf_cover
 	}
 }
 
@@ -991,16 +1012,22 @@ nd_icbm_force_k_ratio = 0.5
 
 nd_icbm_force_attack_success = 0.5
 
+nd_icbm_force_k_ratio_now = {
+	value = nd_icbm_force_k_ratio
+	multiply = nd_icbm_force_value
+}
+
+nd_icbm_force_attack_success_now = {
+	value = nd_icbm_force_attack_success
+	multiply = nd_icbm_force_value
+}
+
 # The counterforce ratio's parts, for the panel (2026-11-20 delivery spec
 # §5.4): the ICBM force's share while fielded, and the rest of
 # country_nd_k_ratio_add, which is Precision-Guided Munitions'. The rest is
 # held at 0 or more for the days the declared force takes to read.
 nd_k_ratio_force_part = {
-	value = 0
-	if = {
-		limit = { nd_fields_icbms = yes }
-		value = nd_icbm_force_k_ratio
-	}
+	value = nd_icbm_force_k_ratio_now
 }
 
 nd_k_ratio_tech_part = {
@@ -1013,16 +1040,24 @@ nd_k_ratio_tech_part = {
 # Self-check nd_icbm_force_sum (nd_icbm_force_selfcheck, TEMPORARY): what the
 # parts should give. The technologies' figures are their own (era_8.txt's
 # Precision-Guided Munitions, era_6.txt's Nuclear Weapons); the test holds them.
+# Also the force's scale (its cover, a hundredth at a time), so the check reads
+# only after three weeks with both unchanged.
 nd_sc_icbm_pgm_now = {
 	value = 0
 	if = {
 		limit = { has_technology_researched = precision_guided_munitions }
 		value = 1
 	}
+	add = {
+		value = nd_icbm_force_value
+		multiply = 100
+		round = yes
+		multiply = 10
+	}
 }
 
 nd_sc_icbm_k_expected = {
-	value = nd_icbm_force_k_ratio
+	value = nd_icbm_force_k_ratio_now
 	if = {
 		limit = { has_technology_researched = precision_guided_munitions }
 		add = 0.5
@@ -1035,7 +1070,7 @@ nd_sc_icbm_k_gap = {
 }
 
 nd_sc_icbm_attack_floor = {
-	value = nd_icbm_force_attack_success
+	value = nd_icbm_force_attack_success_now
 	if = {
 		limit = { has_technology_researched = nuclear_weapons }
 		add = 1
@@ -1286,7 +1321,9 @@ nd_warning_penalty_target = {
 # Precision weapons against silos (2026-11-20 delivery spec §3.4, owner call
 # 7): against an enemy whose silo penetration (country_nd_silo_penetration_add,
 # +0.15 from Precision-Guided Munitions) is above 0, our silos leave
-# nd_exposure_factor_icbms + that penetration exposed. Each reader that
+# nd_exposure_factor_icbms_held + that penetration exposed (the silos' own
+# factor, whatever share of the arsenal the fields hold: how full they are is
+# hidden from the enemy). Each reader that
 # compares us with the enemy multiplies its exposed share by (factor +
 # penetration) / factor, after the warning penalty, and holds the share at 1
 # or less: exact at the target, close on a survivability still climbing. 1
@@ -1299,11 +1336,11 @@ nd_accuracy_mult_saved = {
 			nd_fields_icbms = yes
 			scope:nd_sv_enemy = { modifier:country_nd_silo_penetration_add > 0 }
 		}
-		value = nd_exposure_factor_icbms
+		value = nd_exposure_factor_icbms_held
 		scope:nd_sv_enemy = {
 			add = modifier:country_nd_silo_penetration_add
 		}
-		divide = nd_exposure_factor_icbms
+		divide = nd_exposure_factor_icbms_held
 	}
 }
 
@@ -1314,11 +1351,11 @@ nd_accuracy_mult_issuer = {
 			nd_fields_icbms = yes
 			scope:nd_issuer = { modifier:country_nd_silo_penetration_add > 0 }
 		}
-		value = nd_exposure_factor_icbms
+		value = nd_exposure_factor_icbms_held
 		scope:nd_issuer = {
 			add = modifier:country_nd_silo_penetration_add
 		}
-		divide = nd_exposure_factor_icbms
+		divide = nd_exposure_factor_icbms_held
 	}
 }
 
@@ -1329,11 +1366,11 @@ nd_accuracy_mult_target = {
 			nd_fields_icbms = yes
 			scope:nd_target = { modifier:country_nd_silo_penetration_add > 0 }
 		}
-		value = nd_exposure_factor_icbms
+		value = nd_exposure_factor_icbms_held
 		scope:nd_target = {
 			add = modifier:country_nd_silo_penetration_add
 		}
-		divide = nd_exposure_factor_icbms
+		divide = nd_exposure_factor_icbms_held
 	}
 }
 
@@ -1616,8 +1653,18 @@ nd_seen_stockpile = {
 	value = nd_shown_public_estimate
 }
 
+# The world reads the ICBM leg as fully in its fields: how much of an arsenal
+# the missile fields hold is hidden (nd_mf_cover reads the true stockpile;
+# docs/superpowers/specs/2026-12-19-nuclear-missile-fields-design.md § 5).
 nd_seen_survivability = {
-	value = nd_survivability_target
+	value = nd_exposure_factor_bombers
+	multiply = nd_exposure_factor_radar
+	multiply = nd_exposure_factor_icbms_public
+	multiply = nd_exposure_factor_submarines
+	multiply = nd_exposure_factor_missile_defense
+	multiply = -1
+	add = 1
+	multiply = 100
 }
 
 nd_seen_launch_credit = {
@@ -1629,7 +1676,8 @@ nd_seen_launch_credit = {
 # authority's credit. A figure the script decides by takes the cautious end
 # above, never these.
 nd_seen_survivability_floor = {
-	value = nd_survivability_floor
+	value = nd_seen_survivability
+	multiply = 0.3	# nd_survivability_floor's share
 }
 
 nd_seen_launch_credit_low = {
@@ -3830,7 +3878,7 @@ nd_display_authority_code = {
 nd_display_leg_icbms = {
 	value = 0
 	if = {
-		limit = { nd_fields_icbms = yes }
+		limit = { nd_has_icbm_leg = yes }
 		value = 1
 	}
 }

@@ -123,6 +123,9 @@ covert_op_create = {
 			# Head start from the target's network, fixed now (slice 4). Set
 			# before the phase is derived, which reads it.
 			set_variable = { name = iw_net_head_start value = 0 }
+			# What this achieved (covert_op_tally_month): the row's record starts at 0
+			set_variable = { name = iw_work_months value = 0 }
+			set_variable = { name = iw_full_months value = 0 }
 		}
 		if = {
 			limit = { scope:iw_new_op = { covert_op_is_hostile = yes } }
@@ -132,6 +135,26 @@ covert_op_create = {
 					variable = iw_nets
 					limit = { var:iw_target ?= $TARGET$ }
 					scope:iw_new_op = { set_variable = { name = iw_net_head_start value = PREV.var:iw_net_head_start_offer } }
+				}
+			}
+			# Cultivate assets' record: the network's strength on the day it starts (0 with none yet), against which
+			# its row reads what it has grown since (covert_op_tally_month)
+			if = {
+				limit = { scope:iw_new_op = { has_tag = iw_op_cultivate_assets } }
+				scope:iw_new_op = {
+					set_variable = { name = iw_net_at_launch value = 0 }
+					set_variable = { name = iw_net_now value = 0 }
+				}
+				if = {
+					limit = { has_variable_list = iw_nets }
+					random_in_list = {
+						variable = iw_nets
+						limit = { var:iw_target ?= $TARGET$ }
+						scope:iw_new_op = {
+							set_variable = { name = iw_net_at_launch value = PREV.var:iw_net_strength }
+							set_variable = { name = iw_net_now value = PREV.var:iw_net_strength }
+						}
+					}
 				}
 			}
 			# The network row appears on the day the first operation starts,
@@ -1706,6 +1729,59 @@ covert_ops_steal_tech_all = {
 	}
 }
 
+# What each operation achieved, the row's record (system proposals, Covert item 2; measured only). Once a month, from
+# the pulse that applies the operations' effects (covert_ops_apply_all_phase_effects, which runs only while funding is
+# above 0), so a month counts only when the operation's effects were applied:
+#   iw_work_months  months established or fully operational: the months it had an effect (cultivate assets has no
+#                   phase; its record is the network instead)
+#   iw_full_months  of them, fully operational (phase x priority's full column)
+#   iw_net_now      cultivate assets: the network's strength now, against iw_net_at_launch (covert_op_create)
+# The type-specific records are written where the output happens: iw_conf_taken and iw_elections
+# (covert_op_election_confidence_effect), iw_coup_pushed (regime change's push), iw_secured (secure loose material),
+# iw_stolen_total (technology theft). A container from before this record starts at 0 at its first pulse, so its row
+# counts from then.
+# Scope: operator country
+covert_op_tally_month = {
+	every_in_list = {
+		variable = iw_ops
+		if = {
+			limit = { NOT = { has_variable = iw_work_months } }
+			set_variable = { name = iw_work_months value = 0 }
+			set_variable = { name = iw_full_months value = 0 }
+		}
+		if = {
+			limit = {
+				NOT = { has_tag = iw_op_cultivate_assets }
+				covert_op_is_established = yes
+			}
+			change_variable = { name = iw_work_months add = 1 }
+			if = {
+				limit = { covert_op_is_fully_operational = yes }
+				change_variable = { name = iw_full_months add = 1 }
+			}
+		}
+		if = {
+			limit = { has_tag = iw_op_cultivate_assets }
+			if = {
+				limit = { NOT = { has_variable = iw_net_at_launch } }
+				set_variable = { name = iw_net_at_launch value = 0 }
+				set_variable = { name = iw_net_now value = 0 }
+			}
+			save_scope_as = iw_tally_op
+			ROOT = {
+				if = {
+					limit = { has_variable_list = iw_nets }
+					random_in_list = {
+						variable = iw_nets
+						limit = { var:iw_target ?= scope:iw_tally_op.var:iw_target }
+						scope:iw_tally_op = { set_variable = { name = iw_net_now value = PREV.var:iw_net_strength } }
+					}
+				}
+			}
+		}
+	}
+}
+
 # Master effect: apply every operation type's phase-based effects (cultivate assets has none).
 # Only runs if funding > 0, after covert_ops_sync_all. Called monthly from the
 # JE pulse (a priority step deliberately does not call it — see
@@ -1730,6 +1806,9 @@ covert_ops_apply_all_phase_effects = {
 				set_variable = { name = iw_priority_applied value = 1 }
 			}
 		}
+
+		# What each operation achieved, for its row (system proposals, Covert item 2)
+		covert_op_tally_month = yes
 
 		# ---- Election Interference: country modifier on TARGET ----
 		covert_op_apply_target_effect = { TYPE = election_interference MODIFIER = covert_election_interference }
@@ -1825,9 +1904,20 @@ covert_ops_apply_all_phase_effects = {
 				has_tag = iw_op_regime_change
 				covert_op_is_fully_operational = yes
 			}
+			save_scope_as = iw_op
 			var:iw_target ?= {
 				je:je_ip4_coup ?= {
 					add_progress = { value = covert_regime_change_coup_push name = je_ip4_coup_progress_bar }
+					# the row's record: the coup progress this operation added
+					scope:iw_op = {
+						if = {
+							limit = { has_variable = iw_coup_pushed }
+							change_variable = { name = iw_coup_pushed add = covert_regime_change_coup_push }
+						}
+						else = {
+							set_variable = { name = iw_coup_pushed value = covert_regime_change_coup_push }
+						}
+					}
 				}
 			}
 		}
@@ -1866,6 +1956,17 @@ covert_ops_apply_all_phase_effects = {
 				chance = covert_secure_material_chance
 				var:iw_target ?= {
 					nd_loose_recover_from_line = { HOW = 2 }
+				}
+				# the row's record: a warhead found (nd_loose_recover_from_line saves its owner only when it found one)
+				if = {
+					limit = { exists = scope:nd_loose_line_owner }
+					if = {
+						limit = { has_variable = iw_secured }
+						change_variable = { name = iw_secured add = 1 }
+					}
+					else = {
+						set_variable = { name = iw_secured value = 1 }
+					}
 				}
 				nd_loose_tell_recovery = { WHO = ROOT HOW = 2 }
 			}
@@ -2955,14 +3056,17 @@ covert_op_election_confidence_effect = {
 	# 11; un_mission_effects.txt): the mission is still active here, since it
 	# closes only at the next monthly update. Not by a Moribund UN's mission,
 	# which has no strength and does nothing else either.
+	set_local_variable = { name = iw_conf_lost value = 0 }
 	if = {
 		limit = { var:iw_election_worst_phase >= 3 }
 		if = {
 			limit = { un_mission_hosts_with_strength = { TYPE = electoral } }
 			add_electoral_confidence = -0.05
+			set_local_variable = { name = iw_conf_lost value = 0.05 }
 		}
 		else = {
 			add_electoral_confidence = -0.1
+			set_local_variable = { name = iw_conf_lost value = 0.1 }
 		}
 		post_notification = iw_election_interference_confidence
 	}
@@ -2971,13 +3075,48 @@ covert_op_election_confidence_effect = {
 		if = {
 			limit = { un_mission_hosts_with_strength = { TYPE = electoral } }
 			add_electoral_confidence = -0.025
+			set_local_variable = { name = iw_conf_lost value = 0.025 }
 		}
 		else = {
 			add_electoral_confidence = -0.05
+			set_local_variable = { name = iw_conf_lost value = 0.05 }
 		}
 		post_notification = iw_election_interference_confidence
 	}
 	# Phase 1 (prep): no effect
+
+	# What this achieved (each operation's row): every established operation against ROOT reached this election, and
+	# the confidence ROOT lost at it is noted on each. Only the worst phase's penalty applies, so two attackers at one
+	# election both show the same loss; the row says "the target lost", not "we took".
+	if = {
+		limit = { local_var:iw_conf_lost > 0 }
+		every_scope_diplomatic_pact = {
+			limit = { is_diplomatic_action_type = covert_election_interference_action second_country = { this = ROOT } }
+			every_participant = {
+				limit = {
+					NOT = { this = ROOT }
+					has_variable_list = iw_ops
+				}
+				every_in_list = {
+					variable = iw_ops
+					limit = {
+						has_tag = iw_op_election_interference
+						var:iw_target ?= ROOT
+						covert_op_is_established = yes
+					}
+					if = {
+						limit = { has_variable = iw_elections }
+						change_variable = { name = iw_elections add = 1 }
+						change_variable = { name = iw_conf_taken add = local_var:iw_conf_lost }
+					}
+					else = {
+						set_variable = { name = iw_elections value = 1 }
+						set_variable = { name = iw_conf_taken value = local_var:iw_conf_lost }
+					}
+				}
+			}
+		}
+	}
 
 	remove_variable = iw_election_worst_phase
 }

@@ -1,0 +1,37 @@
+﻿# ============================================================================
+# CULTURAL HEGEMONY: WORLD EVENTS, the modifiers
+# The World's Fair (fair), the Olympic Games (games) and the World Cup (cup),
+# awarded by bid. docs/systems/mod_systems/cultural_hegemony.md § World Events.
+# ============================================================================
+
+# On a host while it builds, at ch_we_weekly_cost.
+ch_we_fair_building = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+	country_te_budget_expense_culture_add = 1
+}
+
+ch_we_games_building = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+	country_te_budget_expense_culture_add = 1
+}
+
+ch_we_cup_building = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+	country_te_budget_expense_culture_add = 1
+}
+
+# On a host for the year of its event. ch_soft_power_income reads it too.
+ch_we_hosting = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_prestige_mult = 0.05
+	goods_output_tourism_mult = 0.25
+}
+
+# On a country that sent a team to the Games or the Cup, at ch_we_part_score.
+ch_we_took_part = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_prestige_mult = 0.02
+}

@@ -4,7 +4,7 @@ What the mod's panels should look like. This is the default for every new or rew
 
 They are defaults, not laws. Break one when a panel has a real reason to, and say why in a comment next to the exception. That should be rare.
 
-How to build each piece (widget types, data binding, scripted GUIs, the engine's gotchas) is in [`gui_modding_guide.md`](gui_modding_guide.md). This guide says what to aim for and points there for the how. Banking and Cultural Hegemony got their tabs before these rules were written down. The owner was happy with both, so they only need bringing in line when they are reworked for other reasons.
+How to build each piece (widget types, data binding, scripted GUIs, the engine's gotchas) is in [`gui_modding_guide.md`](gui_modding_guide.md). How to review an existing panel against these rules and vanilla, and the faults a full review found, is in [`gui_review_lessons.md`](gui_review_lessons.md). This guide says what to aim for and points there for the how. Banking and Cultural Hegemony got their tabs before these rules were written down. The owner was happy with both, so they only need bringing in line when they are reworked for other reasons.
 
 ## Who a panel is for
 

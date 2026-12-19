@@ -1,0 +1,172 @@
+﻿# Private Actors, the late-era holdings: the triggers (te_pa_late_values.txt's header; docs/systems/mod_systems/
+# private_actors.md § Late-era holdings). Company scope unless said.
+
+# ---------------------------------------------------------------------------
+# What they share
+# ---------------------------------------------------------------------------
+
+# A firm may found one of kind H but for money: it holds none, it is not retrenching (a retrenching firm founds nothing
+# it would stop paying for), private ownership stands at home, the kind's wait after its last one ended is over, and
+# the kind is open to it (te_pa_late_open_<h>: the technology, its sector, the kind's own conditions).
+te_pa_late_can_found_but_money = {
+	te_pa_v_$H$ <= 0
+	te_pa_retrenching = no
+	owner = { te_pa_private_ownership_ended = no }
+	te_pa_wait_over = { VAR = te_pa_$H$_again }
+	te_pa_late_open_$H$ = yes
+}
+te_pa_late_can_found = {
+	te_pa_late_can_found_but_money = { H = $H$ }
+	te_pa_v_funds >= te_pa_late_spare_value
+}
+
+# Each kind's founding, as te_pa_note_short reads a verb (te_pa_can_<verb>_but_money, te_pa_can_<verb>).
+te_pa_can_found_lch_but_money = { te_pa_late_can_found_but_money = { H = lch } }
+te_pa_can_found_lch = { te_pa_late_can_found = { H = lch } }
+te_pa_can_found_sec_but_money = { te_pa_late_can_found_but_money = { H = sec } }
+te_pa_can_found_sec = { te_pa_late_can_found = { H = sec } }
+te_pa_can_found_lob_but_money = { te_pa_late_can_found_but_money = { H = lob } }
+te_pa_can_found_lob = { te_pa_late_can_found = { H = lob } }
+te_pa_can_found_dat_but_money = { te_pa_late_can_found_but_money = { H = dat } }
+te_pa_can_found_dat = { te_pa_late_can_found = { H = dat } }
+te_pa_can_found_off_but_money = { te_pa_late_can_found_but_money = { H = off } }
+te_pa_can_found_off = { te_pa_late_can_found = { H = off } }
+
+# Diversifying (te_pa_trust_triggers.txt § Diversifying): a first of the kind once every holding at home is full.
+te_pa_dv_can_lch = {
+	te_pa_dv_first = { H = lch }
+	te_pa_can_found_lch = yes
+}
+te_pa_dv_can_sec = {
+	te_pa_dv_first = { H = sec }
+	te_pa_can_found_sec = yes
+}
+te_pa_dv_can_lob = {
+	te_pa_dv_first = { H = lob }
+	te_pa_can_found_lob = yes
+}
+te_pa_dv_can_dat = {
+	te_pa_dv_first = { H = dat }
+	te_pa_can_found_dat = yes
+}
+te_pa_dv_can_off = {
+	te_pa_dv_first = { H = off }
+	te_pa_can_found_off = yes
+}
+# Any late kind open to diversifying (te_pa_can_diversify).
+te_pa_late_can_diversify = {
+	OR = {
+		te_pa_dv_can_lch = yes
+		te_pa_dv_can_sec = yes
+		te_pa_dv_can_lob = yes
+		te_pa_dv_can_dat = yes
+		te_pa_dv_can_off = yes
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The Launch Provider (lch)
+# ---------------------------------------------------------------------------
+
+# Its home runs a Space Program: the country's mark, written each quarter before the walk of its firms
+# (te_pa_late_country_start), so neither its ceiling nor its Funds read the buildings.
+te_pa_lch_has_program = {
+	owner = { var:te_pa_sp_on ?= 1 }
+}
+te_pa_lch_reusable = {
+	owner = { has_technology_researched = reusable_rocketry }
+}
+# An aerospace or electronics firm (bg_high_tech, the electrical industries) or an arms maker (bg_military_industry,
+# bg_ship_construction): the generated sector features, te_pa_gen_triggers.txt.
+te_pa_lch_sector = {
+	OR = {
+		te_pa_gen_is_high_tech = yes
+		te_pa_gen_is_military = yes
+	}
+}
+# Open to it: Space Exploration at home, its sector, and a Space Program at home (without one its ceiling is 0).
+te_pa_late_open_lch = {
+	owner = { has_technology_researched = space_exploration }
+	te_pa_lch_sector = yes
+	te_pa_lch_has_program = yes
+}
+
+# ---------------------------------------------------------------------------
+# The Security Contractor (sec)
+# ---------------------------------------------------------------------------
+
+# A firm holding a concession abroad (te_pa_cn_n), or an arms maker (bg_military_industry, bg_ship_construction: the
+# generated sector feature).
+te_pa_sec_sector = {
+	OR = {
+		te_pa_v_cn_n > 0
+		te_pa_gen_is_military = yes
+	}
+}
+# Open to it: Rapid Deployment Forces at home and its sector.
+te_pa_late_open_sec = {
+	owner = { has_technology_researched = rapid_deployment_forces }
+	te_pa_sec_sector = yes
+}
+
+# ---------------------------------------------------------------------------
+# The Lobbying Office (lob)
+# ---------------------------------------------------------------------------
+
+# Open to any firm once its home has Mass Media.
+te_pa_late_open_lob = {
+	owner = { has_technology_researched = mass_media }
+}
+
+# ---------------------------------------------------------------------------
+# The Data Platform (dat)
+# ---------------------------------------------------------------------------
+
+# A media firm (the creative feature: art academies, media headquarters), a financial one, or a high-technology one
+# (electronics, software): the generated sector features. No firm owns a services building (urban centers own
+# themselves), so media stands for services.
+te_pa_dat_sector = {
+	OR = {
+		te_pa_gen_is_creative = yes
+		te_pa_gen_is_financial = yes
+		te_pa_gen_is_high_tech = yes
+	}
+}
+# Open to it: Computer Networks at home and its sector.
+te_pa_late_open_dat = {
+	owner = { has_technology_researched = computer_networks }
+	te_pa_dat_sector = yes
+}
+
+# ---------------------------------------------------------------------------
+# The Offshore Subsidiary (off)
+# ---------------------------------------------------------------------------
+
+# Open to it: Globalization at home and Funds at half their capacity or more (money enough to move abroad).
+te_pa_late_open_off = {
+	owner = { has_technology_researched = globalization }
+	te_pa_funds_fill_value >= te_pa_off_funds_fill
+}
+# The ledger's lines about it while it was secret (te_pa_ledger_reveal, WHICH off): founded, ended, its upkeep cut.
+te_pa_ledger_verb_of_off = {
+	OR = {
+		var:te_pa_l_verb ?= 292
+		var:te_pa_l_verb ?= 293
+		var:te_pa_l_verb ?= 294
+	}
+}
+
+# The government may order an exposed subsidiary closed (te_pa_sa_close_off_sgui): country scope, the scripted GUI's
+# root, with scope:te_pa_row the row the button sits on.
+te_pa_sa_can_close_off_row = {
+	te_pa_sa_row_ours = yes
+	custom_tooltip = {
+		text = te_pa_sa_has_off_tt
+		scope:te_pa_row ?= {
+			var:te_pa_r_firm ?= {
+				te_pa_v_off > 0
+				var:te_pa_off_known ?= 1
+			}
+		}
+	}
+}

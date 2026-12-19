@@ -150,6 +150,10 @@ un_vote.1 = {
 				trigger = { scope:un_resolution ?= { has_tag = un_topic_colony_protection } }
 			}
 			triggered_desc = {
+				desc = un_vote.1.t_seabed_conservation
+				trigger = { scope:un_resolution ?= { has_tag = un_topic_seabed_conservation } }
+			}
+			triggered_desc = {
 				desc = un_vote.1.t_icc
 				trigger = { scope:un_resolution ?= { has_tag = un_topic_icc } }
 			}
@@ -313,6 +317,10 @@ un_vote.1 = {
 			triggered_desc = {
 				desc = un_vote.1.d_colony_protection
 				trigger = { scope:un_resolution ?= { has_tag = un_topic_colony_protection } }
+			}
+			triggered_desc = {
+				desc = un_vote.1.d_seabed_conservation
+				trigger = { scope:un_resolution ?= { has_tag = un_topic_seabed_conservation } }
 			}
 			triggered_desc = {
 				desc = un_vote.1.d_icc
@@ -833,6 +841,14 @@ un_vote.2 = {
 			triggered_desc = {
 				trigger = { scope:un_resolution ?= { has_tag = un_topic_colony_protection } }
 				desc = un_vote.2.d_colony_protection_failed
+			}
+			triggered_desc = {
+				trigger = { scope:un_resolution ?= { has_tag = un_topic_seabed_conservation has_tag = un_res_passed } }
+				desc = un_vote.2.d_seabed_conservation_passed
+			}
+			triggered_desc = {
+				trigger = { scope:un_resolution ?= { has_tag = un_topic_seabed_conservation } }
+				desc = un_vote.2.d_seabed_conservation_failed
 			}
 			# International Criminal Court - Passed (vetoed: symbolic censure only)
 			triggered_desc = {
@@ -1875,6 +1891,16 @@ un_vote.2 = {
 				set_global_variable = un_agency_copuos
 			}
 
+			# ---- The Deep Seabed Conservation Convention (deep sea mining,
+			#      item 3): parties take no new seabed licences in a basin over
+			#      the fishing-cost threshold, from the next sharing ----
+			if = {
+				limit = { scope:un_resolution ?= { has_tag = un_topic_seabed_conservation } }
+				custom_tooltip = un_vote_seabed_conservation_passed_tt
+				un_ledger_entry = { PILLAR = credibility POINTS = 1 REASON = 1 }
+				set_global_variable = un_agency_isa
+			}
+
 			# ---- Convention on Cultural Diversity (redesign phase 7, §0.12
 			#      item 5): parties' minorities assimilate and lose their
 			#      homelands more slowly, trailing parties feel the hegemon's
@@ -2569,6 +2595,15 @@ un_vote.3 = {
 					has_variable = un_dkt_colony_actor
 				}
 				add = 50
+			}
+			# The seabed convention: a power mining a basin over the threshold
+			# would rather keep claiming there
+			modifier = {
+				trigger = {
+					scope:un_resolution ?= { has_tag = un_topic_seabed_conservation }
+					te_seabed_holds_licences = yes
+				}
+				add = 30
 			}
 			# The nuclear ban: an armed power will not ratify its own disarmament
 			modifier = {

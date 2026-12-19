@@ -332,8 +332,9 @@ class MapRoomTest(unittest.TestCase):
         # Nuclear Reach (2026-11-26); 91 Grid Flows (2026-11-27); 92 Concessions (Private Actors, 2026-11-28); 93 One
         # Firm (Private Actors, 2026-12-07); 94 Regional Blocs (Private Actors, 2026-12-10); 95-99 the climate maps and
         # 100-103 Regional Diversity, Cultural Distance, Organizations' Locals and Bloc Status (2026-12-11)
-        # and 104 Illicit Activity (criminal networks, 2026-12-11)
-        self.assertEqual(sorted(picks.values()), list(range(1, 105)), "one pick per selector")
+        # and 104 Illicit Activity (criminal networks, 2026-12-11); 105-106 Leading Firms and Locals by Stage (Private
+        # Actors' map wave 2, 2026-12-19)
+        self.assertEqual(sorted(picks.values()), list(range(1, 107)), "one pick per selector")
         # the "no data" branch names the figure maps in an OR; a pick needs a branch of its own
         color = re.sub(r"\bOR\s*=\s*\{[^{}]*\}", "", block(self.room, "map_color"))
         tooltip = re.sub(r"\bOR\s*=\s*\{[^{}]*\}", "", block(self.room, "map_tooltip"))
@@ -1471,9 +1472,9 @@ class CategoriesTest(unittest.TestCase):
             "classes": tuple(f"class_{c['pop']}_{kind}" for c in class_table().CLASSES for kind in ("count", "share")),
             "economy": ("gdp", "gdp_per_capita", "unemployment", "vacant_jobs", "gini", "dynastic_wealth", "ownership",
                         "company_hqs", "investment", "trade_capacity", "infrastructure", "market_access",
-                        "concessions", "firm_holdings", "power_grids", "grid_flows"),
+                        "concessions", "firm_holdings", "firm_leads", "power_grids", "grid_flows"),
             "politics": ("turmoil", "radicals_loyalists", "discrimination", "cultural_distance", "org_locals",
-                         "illicit_activity", "political_models", "united_nations", "colonies", "regional_blocs", "bloc_status",
+                         "local_stages", "illicit_activity", "political_models", "united_nations", "colonies", "regional_blocs", "bloc_status",
                          "regional_diversity"),
             "military": ("armed_forces", "fighting_age_men", "war_dead", "devastation", "nuclear", "nuclear_reach",
                          "networks"),
@@ -2182,11 +2183,6 @@ class ColorTest(_RoomBranches, unittest.TestCase):
         self.assertEqual(values["te_jmap_color_own"], "$te_jmap_scale_own$")
         self.assertEqual(values["te_jmap_scale_own"], "Map Default")
         self.assertEqual((values["te_jmap_color_safe"], values["te_jmap_color_grey"]), ("Colorblind-Safe", "Grayscale"))
-        # nothing of the look can be checked here: the play-test list says what to look at, and what to do instead
-        check = next(line for line in read(PLAYTEST).splitlines() if line.startswith("| 31 | Map Options: Color"))
-        for words in ("Colorblind-Safe", "Grayscale", "GDP per Capita", "Fertility", "Company HQs", "All defaults",
-                      "Odd hues between two stops", "Stripes missing under Grayscale", "Grayscale should mark the midpoint"):
-            self.assertIn(words, check)
 
     def custom_text(self, name, options, depth=0):
         """A custom localization's text under `options`, its own splices and custom localizations resolved."""
@@ -2672,7 +2668,7 @@ class MapModeTest(unittest.TestCase):
 class DocsTest(unittest.TestCase):
     def test_playtest_names_every_test_piece(self):
         doc = read(PLAYTEST)
-        for piece in ("TE_JMAP", "te_jmap_repaint", "te_je_see_through"):
+        for piece in ("TE_JMAP", "te_jmap_repaint"):
             self.assertIn(piece, doc)
 
 

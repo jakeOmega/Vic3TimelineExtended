@@ -228,13 +228,15 @@ class HeadquartersTest(unittest.TestCase):
             r' \} add = "country_has_building_type_levels\(bt:(\w+)\)" \} \} \}\n\t+'
             r'set_variable = \{ name = te_pa_ho value = \{ value = 0 scope:te_pa_hq = \{ add = '
             r'"num_building_assets_of_type\((\w+)\)" \} \} \}\n\t+'
+            r'set_variable = \{ name = te_pa_hc value = 0 \}\n\t+'
             r'set_variable = \{ name = te_pa_hi value = 0 \}\n\t+set_variable = \{ name = te_pa_hw value = 0 \}\n\t+'
             r'if = \{\n\t+limit = \{ var:te_pa_ho > 0 \}\n\t+'
-            r'set_variable = \{ name = te_pa_hi value = \{ value = 0 every_country = \{ limit = \{ ' + in_market + r' \} ' +
-            owned + r' \} \} \}\n\t+'
+            r'set_variable = \{ name = te_pa_hc value = \{ value = 0 scope:te_pa_home = \{ ' + owned + r' \} \} \}\n\t+'
+            r'set_variable = \{ name = te_pa_hi value = \{ value = var:te_pa_hc every_country = \{ limit = \{ ' + in_market +
+            r' NOT = \{ this = scope:te_pa_home \} \} ' + owned + r' \} \} \}\n\t+'
             r'set_variable = \{ name = te_pa_hw value = \{ value = var:te_pa_hi every_country = \{ limit = \{ NOT = \{ AND = '
             r'\{ ' + in_market + r' \} \} \} ' + owned + r' \} \} \}\n\t+\}\n\t+'
-            r'te_pa_hold_type = \{ HELD = te_pa_hh_(\w+) SUM = te_pa_hs_(\w+) \}')
+            r'te_pa_hold_type = \{ HELD = te_pa_hh_(\w+) SUM = te_pa_hs_(\w+) HOME = te_pa_hf_(\w+) \}')
         cleared = set(re.findall(r"te_pa_drop = \{ VAR = te_pa_hs_(\w+) \}", clear))
         for company, s in self.sectors.items():
             with self.subTest(company=company):
@@ -547,6 +549,9 @@ class PowerTest(unittest.TestCase):
         imports = block(values, "te_pa_gen_imp_share")
         self.assertIn("market_goods_consumption > 0", imports)
         self.assertIn("divide = { value = market_goods_consumption min = 1 }", imports)
+        # issue #2740: net imports, so a market that makes most of a good and trades it both ways is not read as
+        # importing all it consumes
+        self.assertIn("value = market_goods_imports subtract = market_goods_exports min = 0 divide =", imports)
         world = block(values, "te_pa_gen_world_share")
         for g in goods:
             self.assertIn(f"has_global_variable = te_pa_wp_{g} global_var:te_pa_wp_{g} > 0", world)
@@ -968,7 +973,9 @@ class DominanceEaseTest(unittest.TestCase):
         # long-tooltip audit allows)
         hover = next(ln for ln in read("localization/english/te_miscellaneous_l_english.yml").split("\n")
                      if ln.startswith(" te_pa_aw_goal_5_tt:"))
-        self.assertIn("When its cartel stands at its ceiling, the firm turns from Dominance to its other goals.", hover)
+        self.assertIn("When its [Concept('concept_te_pa_cartel','cartel')] stands at its "
+                      "[Concept('concept_te_pa_ceiling','ceiling')], the firm turns from Dominance to its other goals.",
+                      hover)
 
     def test_the_factor(self):
         self.assertEqual(self.factor(0, 60), 1)

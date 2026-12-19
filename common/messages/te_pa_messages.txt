@@ -29,6 +29,15 @@ te_pa_move_declared = {
 	color = neutral
 }
 
+# A petition the posture doctrine answered (te_pa_move_close, te_pa_doc_answers): the player let the doctrine answer
+# petitions, so the end ran the AI's answer; scope:te_pa_mv_firm the firm. The ledger line gives the answer and why.
+te_pa_move_doc_answered = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = neutral
+}
+
 # The campaign-money threshold (spec §§ 4.6, 8.3; te_pa_cmp_add_one, te_pa_politics_effects.txt): once a campaign,
 # the firms together have bought one party more momentum than a medium election event; scope:te_pa_note_party the
 # party.

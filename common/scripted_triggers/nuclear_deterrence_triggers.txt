@@ -805,7 +805,25 @@ nd_command_intact = {
 # force in the weeks before the first monthly pulse. test_nuclear_delivery.py
 # fails on a technology read outside its short list of knowledge sites. The
 # custom tooltips give a greyed option one readable line.
+#
+# Since the missile fields (2026-12-19, nuclear_missile_field_effects.txt):
+# nd_fields_icbms is the leg ready to fire, nd_has_icbm_leg the leg alone. Once
+# the world's fields are seeded (nd_mf_seeded), ready means at least one ready
+# field level; the ICBM force's figures scale with how much of the arsenal the
+# fields hold (nd_mf_cover). What the world sees of a country's delivery (its
+# National Info, Nuclear Powers) reads the leg, so a field's absence never shows.
 nd_fields_icbms = {
+	nd_has_icbm_leg = yes
+	custom_tooltip = {
+		text = nd_tt_fields_icbms_ready
+		OR = {
+			NOT = { has_global_variable = nd_mf_seeded }
+			nd_mf_has_ready_field = yes
+		}
+	}
+}
+
+nd_has_icbm_leg = {
 	custom_tooltip = {
 		text = nd_tt_fields_icbms
 		OR = {

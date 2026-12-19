@@ -1,0 +1,368 @@
+﻿# ============================================================================
+# CULTURAL HEGEMONY: WORLD EVENTS, the figures
+# The World's Fair (fair), the Olympic Games (games) and the World Cup (cup),
+# awarded by bid. docs/systems/mod_systems/cultural_hegemony.md § World Events.
+# ============================================================================
+
+# A bid costs Soft Power at once; half returns to a loser.
+ch_we_bid_cost_1 = 100
+ch_we_bid_cost_2 = 250
+ch_we_bid_cost_3 = 500
+ch_we_refund_1 = 50
+ch_we_refund_2 = 125
+ch_we_refund_3 = 250
+# What a bid weighs in the draw, before the bidder's quality. The scale keeps
+# the draw's base weight of 1 negligible.
+ch_we_bid_weight_1 = 20
+ch_we_bid_weight_2 = 50
+ch_we_bid_weight_3 = 100
+# The winner pays this share of GDP at once, by its bid, and a weekly share
+# while it builds.
+ch_we_lump_share_1 = 0.004
+ch_we_lump_share_2 = 0.008
+ch_we_lump_share_3 = 0.016
+ch_we_weekly_share = 0.0002
+ch_we_incident_share = 0.002
+# The raw Cultural Pull a host gains in its year, the least boycotts and
+# setbacks can leave of it, and what each recount takes off.
+ch_we_spike_base = 15
+ch_we_spike_floor = 5
+ch_we_pull_decay = 2
+# Months: a call stays open, a host builds, an unanswered call waits.
+ch_we_call_months = 2
+ch_we_build_months = 45
+ch_we_retry_months = 12
+# A country that hosted this event in the last twenty years.
+ch_we_repeat_factor = 0.25
+ch_we_hosted_days = 7300
+# Soft Power a boycott's caller gives up, and the income a host's year adds.
+ch_we_boycott_cost = 10
+ch_we_hosting_income = 2
+# Boycotters at which the stands are empty.
+ch_we_empty_stands_at = 3
+
+# Infamy thins a bid.
+ch_we_reputation_factor = {
+	value = 1
+	if = {
+		limit = { infamy >= 100 }
+		multiply = 0.15
+	}
+	else_if = {
+		limit = { infamy >= 50 }
+		multiply = 0.4
+	}
+	else_if = {
+		limit = { infamy >= 25 }
+		multiply = 0.7
+	}
+}
+
+ch_we_lump_1 = {
+	value = gdp
+	multiply = ch_we_lump_share_1
+}
+
+ch_we_lump_2 = {
+	value = gdp
+	multiply = ch_we_lump_share_2
+}
+
+ch_we_lump_3 = {
+	value = gdp
+	multiply = ch_we_lump_share_3
+}
+
+ch_we_weekly_cost = {
+	value = gdp
+	multiply = ch_we_weekly_share
+}
+
+ch_we_incident_cost = {
+	value = gdp
+	multiply = ch_we_incident_share
+}
+
+# The raw pull left from the events a country has hosted (cultural_pull_raw
+# adds it after the multiplier).
+ch_we_pull_value = {
+	value = 0
+	if = {
+		limit = { has_variable = ch_we_pull }
+		add = var:ch_we_pull
+	}
+}
+
+# What taking part is worth, 0.2 to 1: people, their standard of living and
+# the Sport specialty.
+ch_we_part_score = {
+	value = 0.2
+	add = {
+		value = total_population_share
+		multiply = 4
+		max = 0.3
+	}
+	add = {
+		value = average_sol
+		divide = 60
+		max = 0.3
+	}
+	add = {
+		value = ch_sp_sport_fit_value
+		multiply = 0.3
+	}
+	max = 1
+}
+
+# ---- fair --------------------------------------------------------------------
+
+# A bidder's quality: its share of world culture, the suited specialties' fit,
+# its name abroad, and whether it hosted lately.
+ch_we_fair_quality = {
+	value = 1
+	if = {
+		limit = { has_variable = ch_total }
+		add = {
+			value = var:ch_total
+			divide = 10
+		}
+	}
+	add = ch_sp_industry_fit_value
+	add = ch_sp_science_fit_value
+	add = ch_sp_art_fit_value
+	multiply = ch_we_reputation_factor
+	if = {
+		limit = { has_variable = ch_we_fair_hosted }
+		multiply = ch_we_repeat_factor
+	}
+}
+
+ch_we_fair_wsum = {
+	value = 0
+	if = {
+		limit = { has_global_variable = ch_we_fair_wsum }
+		add = global_var:ch_we_fair_wsum
+	}
+}
+
+# The chance of the bid a country has placed, in percent.
+ch_we_fair_chance_now = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = ch_we_fair_w
+			ch_we_fair_wsum > 0
+		}
+		add = var:ch_we_fair_w
+		divide = ch_we_fair_wsum
+		multiply = 100
+		max = 100
+	}
+}
+
+# The chance a bid of tier 1 would have against the bids already in, in percent.
+ch_we_fair_chance_1 = {
+	value = ch_we_fair_quality
+	multiply = ch_we_bid_weight_1
+	divide = {
+		value = ch_we_fair_quality
+		multiply = ch_we_bid_weight_1
+		add = ch_we_fair_wsum
+		min = 0.01
+	}
+	multiply = 100
+}
+
+# The chance a bid of tier 2 would have against the bids already in, in percent.
+ch_we_fair_chance_2 = {
+	value = ch_we_fair_quality
+	multiply = ch_we_bid_weight_2
+	divide = {
+		value = ch_we_fair_quality
+		multiply = ch_we_bid_weight_2
+		add = ch_we_fair_wsum
+		min = 0.01
+	}
+	multiply = 100
+}
+
+# The chance a bid of tier 3 would have against the bids already in, in percent.
+ch_we_fair_chance_3 = {
+	value = ch_we_fair_quality
+	multiply = ch_we_bid_weight_3
+	divide = {
+		value = ch_we_fair_quality
+		multiply = ch_we_bid_weight_3
+		add = ch_we_fair_wsum
+		min = 0.01
+	}
+	multiply = 100
+}
+
+# ---- games --------------------------------------------------------------------
+
+# A bidder's quality: its share of world culture, the suited specialties' fit,
+# its name abroad, and whether it hosted lately.
+ch_we_games_quality = {
+	value = 1
+	if = {
+		limit = { has_variable = ch_total }
+		add = {
+			value = var:ch_total
+			divide = 10
+		}
+	}
+	add = ch_sp_sport_fit_value
+	add = ch_sp_prosperity_fit_value
+	multiply = ch_we_reputation_factor
+	if = {
+		limit = { has_variable = ch_we_games_hosted }
+		multiply = ch_we_repeat_factor
+	}
+}
+
+ch_we_games_wsum = {
+	value = 0
+	if = {
+		limit = { has_global_variable = ch_we_games_wsum }
+		add = global_var:ch_we_games_wsum
+	}
+}
+
+# The chance of the bid a country has placed, in percent.
+ch_we_games_chance_now = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = ch_we_games_w
+			ch_we_games_wsum > 0
+		}
+		add = var:ch_we_games_w
+		divide = ch_we_games_wsum
+		multiply = 100
+		max = 100
+	}
+}
+
+# The chance a bid of tier 1 would have against the bids already in, in percent.
+ch_we_games_chance_1 = {
+	value = ch_we_games_quality
+	multiply = ch_we_bid_weight_1
+	divide = {
+		value = ch_we_games_quality
+		multiply = ch_we_bid_weight_1
+		add = ch_we_games_wsum
+		min = 0.01
+	}
+	multiply = 100
+}
+
+# The chance a bid of tier 2 would have against the bids already in, in percent.
+ch_we_games_chance_2 = {
+	value = ch_we_games_quality
+	multiply = ch_we_bid_weight_2
+	divide = {
+		value = ch_we_games_quality
+		multiply = ch_we_bid_weight_2
+		add = ch_we_games_wsum
+		min = 0.01
+	}
+	multiply = 100
+}
+
+# The chance a bid of tier 3 would have against the bids already in, in percent.
+ch_we_games_chance_3 = {
+	value = ch_we_games_quality
+	multiply = ch_we_bid_weight_3
+	divide = {
+		value = ch_we_games_quality
+		multiply = ch_we_bid_weight_3
+		add = ch_we_games_wsum
+		min = 0.01
+	}
+	multiply = 100
+}
+
+# ---- cup --------------------------------------------------------------------
+
+# A bidder's quality: its share of world culture, the suited specialties' fit,
+# its name abroad, and whether it hosted lately.
+ch_we_cup_quality = {
+	value = 1
+	if = {
+		limit = { has_variable = ch_total }
+		add = {
+			value = var:ch_total
+			divide = 10
+		}
+	}
+	add = ch_sp_sport_fit_value
+	add = ch_sp_music_fit_value
+	multiply = ch_we_reputation_factor
+	if = {
+		limit = { has_variable = ch_we_cup_hosted }
+		multiply = ch_we_repeat_factor
+	}
+}
+
+ch_we_cup_wsum = {
+	value = 0
+	if = {
+		limit = { has_global_variable = ch_we_cup_wsum }
+		add = global_var:ch_we_cup_wsum
+	}
+}
+
+# The chance of the bid a country has placed, in percent.
+ch_we_cup_chance_now = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = ch_we_cup_w
+			ch_we_cup_wsum > 0
+		}
+		add = var:ch_we_cup_w
+		divide = ch_we_cup_wsum
+		multiply = 100
+		max = 100
+	}
+}
+
+# The chance a bid of tier 1 would have against the bids already in, in percent.
+ch_we_cup_chance_1 = {
+	value = ch_we_cup_quality
+	multiply = ch_we_bid_weight_1
+	divide = {
+		value = ch_we_cup_quality
+		multiply = ch_we_bid_weight_1
+		add = ch_we_cup_wsum
+		min = 0.01
+	}
+	multiply = 100
+}
+
+# The chance a bid of tier 2 would have against the bids already in, in percent.
+ch_we_cup_chance_2 = {
+	value = ch_we_cup_quality
+	multiply = ch_we_bid_weight_2
+	divide = {
+		value = ch_we_cup_quality
+		multiply = ch_we_bid_weight_2
+		add = ch_we_cup_wsum
+		min = 0.01
+	}
+	multiply = 100
+}
+
+# The chance a bid of tier 3 would have against the bids already in, in percent.
+ch_we_cup_chance_3 = {
+	value = ch_we_cup_quality
+	multiply = ch_we_bid_weight_3
+	divide = {
+		value = ch_we_cup_quality
+		multiply = ch_we_bid_weight_3
+		add = ch_we_cup_wsum
+		min = 0.01
+	}
+	multiply = 100
+}

@@ -1,0 +1,214 @@
+﻿# ============================================================================
+# CULTURAL HEGEMONY: SPECIALTIES, the triggers
+# See common/script_values/ch_specialty_values.txt.
+# ============================================================================
+
+# Can the country slot specialty $K$? The picker's Choose and Replace
+# (ch_sp_pick_sgui) is_valid, so each condition is a custom_tooltip the button
+# prints with a tick or a cross. The slot a tile opened the picker to replace
+# counts as free (ch_sp_replacing_slotted).
+ch_sp_possible_slot = {
+	custom_tooltip = {
+		text = CH_REQUIRES_MINISTRY_TT
+		has_law = law_type:law_ministry_of_culture
+	}
+	ch_sp_$K$_open = yes
+	custom_tooltip = {
+		text = ch_sp_slot_free_tt
+		OR = {
+			ch_slots_free >= 1
+			ch_sp_replacing_slotted = yes
+		}
+	}
+	custom_tooltip = {
+		text = ch_sp_no_signature_tt
+		NOT = { has_variable = ch_signature }
+	}
+	custom_tooltip = {
+		text = ch_sp_not_slotted_tt
+		NOT = { has_variable = ch_sp_$K$_on }
+	}
+}
+
+# Does the specialty a tile opened the picker to replace (ch_sp_replacing, its
+# code) still hold its slot? Then choosing another frees it (ch_sp_slot).
+ch_sp_replacing_slotted = {
+	OR = {
+		AND = {
+			var:ch_sp_replacing ?= 1
+			has_variable = ch_sp_art_on
+		}
+		AND = {
+			var:ch_sp_replacing ?= 2
+			has_variable = ch_sp_language_on
+		}
+		AND = {
+			var:ch_sp_replacing ?= 3
+			has_variable = ch_sp_cuisine_on
+		}
+		AND = {
+			var:ch_sp_replacing ?= 4
+			has_variable = ch_sp_tourism_on
+		}
+		AND = {
+			var:ch_sp_replacing ?= 5
+			has_variable = ch_sp_faith_on
+		}
+		AND = {
+			var:ch_sp_replacing ?= 6
+			has_variable = ch_sp_science_on
+		}
+		AND = {
+			var:ch_sp_replacing ?= 7
+			has_variable = ch_sp_finance_on
+		}
+		AND = {
+			var:ch_sp_replacing ?= 8
+			has_variable = ch_sp_commerce_on
+		}
+		AND = {
+			var:ch_sp_replacing ?= 9
+			has_variable = ch_sp_fashion_on
+		}
+		AND = {
+			var:ch_sp_replacing ?= 10
+			has_variable = ch_sp_industry_on
+		}
+		AND = {
+			var:ch_sp_replacing ?= 11
+			has_variable = ch_sp_martial_on
+		}
+		AND = {
+			var:ch_sp_replacing ?= 12
+			has_variable = ch_sp_ideology_on
+		}
+		AND = {
+			var:ch_sp_replacing ?= 13
+			has_variable = ch_sp_prosperity_on
+		}
+		AND = {
+			var:ch_sp_replacing ?= 14
+			has_variable = ch_sp_sport_on
+		}
+		AND = {
+			var:ch_sp_replacing ?= 15
+			has_variable = ch_sp_cinema_on
+		}
+		AND = {
+			var:ch_sp_replacing ?= 16
+			has_variable = ch_sp_music_on
+		}
+		AND = {
+			var:ch_sp_replacing ?= 17
+			has_variable = ch_sp_digital_on
+		}
+		AND = {
+			var:ch_sp_replacing ?= 18
+			has_variable = ch_sp_space_on
+		}
+	}
+}
+
+# Can it make the slotted specialty $K$ its Signature?
+ch_sp_possible_declare = {
+	custom_tooltip = {
+		text = CH_REQUIRES_MINISTRY_TT
+		has_law = law_type:law_ministry_of_culture
+	}
+	custom_tooltip = {
+		text = ch_sp_is_slotted_tt
+		has_variable = ch_sp_$K$_on
+	}
+	custom_tooltip = {
+		text = ch_sp_no_signature_tt
+		NOT = { has_variable = ch_signature }
+	}
+	custom_tooltip = {
+		text = ch_sp_no_protectionism_tt
+		NOT = { ch_active_cultural_protectionism = yes }
+	}
+}
+
+# ---- Is each specialty on offer to this country at all? ---------------------
+
+ch_sp_art_open = {
+	always = yes
+}
+
+ch_sp_language_open = {
+	always = yes
+}
+
+ch_sp_cuisine_open = {
+	always = yes
+}
+
+ch_sp_tourism_open = {
+	always = yes
+}
+
+ch_sp_faith_open = {
+	custom_tooltip = {
+		text = ch_sp_faith_open_tt
+		NOR = {
+			has_law = law_type:law_state_atheism
+			has_law = law_type:law_total_separation
+		}
+	}
+}
+
+ch_sp_science_open = {
+	always = yes
+}
+
+ch_sp_finance_open = {
+	always = yes
+}
+
+ch_sp_commerce_open = {
+	always = yes
+}
+
+ch_sp_fashion_open = {
+	always = yes
+}
+
+ch_sp_industry_open = {
+	always = yes
+}
+
+ch_sp_martial_open = {
+	always = yes
+}
+
+ch_sp_ideology_open = {
+	always = yes
+}
+
+ch_sp_prosperity_open = {
+	always = yes
+}
+
+ch_sp_sport_open = {
+	always = yes
+}
+
+ch_sp_cinema_open = {
+	has_technology_researched = film
+}
+
+ch_sp_music_open = {
+	has_technology_researched = mass_media
+}
+
+ch_sp_digital_open = {
+	has_technology_researched = video_games
+}
+
+ch_sp_space_open = {
+	custom_tooltip = {
+		text = ch_sp_space_open_tt
+		sr_space_race_on = yes
+	}
+}
+

@@ -842,7 +842,10 @@ Contraceptive Pill, State-Sponsored Family Planning, vaccines and antibiotics,
 mild starvation, Primogeniture's larger farm families, which late marriage replaces, and Forced Heirship's smaller ones, which Family Limitation replaces. The late medical technologies' cuts to deaths become part of its rates too (see [Life extension](#life-extension)). The rest, such as Communal Child-Rearing, the State Eugenics Program, the Sexual Revolution and the family-policy laws, it applies at its own rate, as it does an effect on the whole state, such as pollution, devastation or a decree. Either way, a new law
 or technology takes effect at the state's next census step, up to a year later.
 An effect on some of a state's people, such as severe starvation, applies to
-their rate in the base game. Private Health Insurance's cut for the wealthy
+their rate in the base game. The deaths that mines, plantations, construction
+sites and working conditions add for their workers are part of the census's
+work deaths instead: those workers still die more often than their neighbors,
+but the state's total follows the census. Private Health Insurance's cut for the wealthy
 works at the census's rate, and no pop's deaths fall below half of it. A state's
 birth rate and mortality tooltips show the census's part as Census: Births and
 Census: Deaths. The Birth Rate and Mortality lines it takes over, on most laws and
@@ -946,7 +949,7 @@ them, and some break the figure down for your capital.
 
 | Section | What it shows |
 |---|---|
-| Overview | Eight readings, each with an icon and a figure beneath: natural change (births less deaths per 1,000 people), net migration, life expectancy (over 10,000 past 10,000 years; the share of infants who die), the leading cause of death and its share of deaths, children per woman, median age (the share aged 65 and over), the working-age share (the dependency ratio) and the Gini coefficient (Dynastic Wealth and its target). Hover a reading for more. |
+| Overview | Eight readings, each with an icon and a figure beneath: natural change (births less deaths per 1,000 people), net migration, life expectancy (over 10,000 past 10,000 years; the share of infants who die), the leading cause of death and its share of deaths, children per woman, median age (the share aged 65 and over), the working-age share (the dependency ratio) and the Gini coefficient (Dynastic Wealth and its target). Hover a reading for more; the life expectancy, children per woman and median age hovers also give the world's average and the great powers', worked out each January from every country's latest census. |
 | Causes of Death | Last year's deaths per 1,000 people and a pie of those deaths by cause; see below. |
 | Population pyramid | Men per 100 women aged 20 to 59 (the figure the sex balance's effects follow) and at all ages, then people by five-year age band (wider rows past 85 where many live past 100), with an outline twenty years ahead; once longevity care exists, a button shows the people in care at their biological ages. |
 | Work and Retirement | The workforce as the working-age share times the share of them at work, plus those still working past the working ages; old age from (the age with fifteen years of life left; None when no age has); under Old Age Pension the pension age with its five buttons, the pensioners and, under Full, the pension bill; then health need against 1836's, the men of fighting age with the conscription they give, and young adults where they are many while work is short, with up to ten of the states where they are, strongest first. |
@@ -1038,7 +1041,9 @@ modifiers. Under Full, too, where a cultural hegemon's culture outweighs yours
 a little toward it: a few percent at most, shown as the cultural hegemon's
 example in the children-per-woman tooltip. Life expectancy follows five
 causes of death, which standard of living, medicine, health laws and institutions
-bring down. Medicine saves lives only as far as health care reaches. Markets and
+bring down. Under Full it also counts the deaths added on top of the census,
+such as pollution's (up to a quarter more deaths in a fully polluted state),
+devastation's and severe starvation's. Medicine saves lives only as far as health care reaches. Markets and
 charity give some care everywhere; a health law adds more with each level of the
 Ministry of Health, in incorporated states only, up to four in five people under
 Charity Hospitals, nine in ten under Private Health Insurance and everyone

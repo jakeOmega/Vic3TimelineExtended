@@ -241,6 +241,7 @@ te_pa_rs_grant = {
 		set_variable = { name = te_pa_rs_last_tech value = var:te_pa_rs_tech }
 		set_variable = { name = te_pa_rs_last_amt value = var:te_pa_rs_amt }
 		set_variable = { name = te_pa_rs_last_month value = te_history_month_index }
+		te_pa_bs_note = { K = rs AMOUNT = var:te_pa_rs_amt }
 	}
 }
 

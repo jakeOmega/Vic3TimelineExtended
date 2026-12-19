@@ -430,6 +430,12 @@ TERMS = {
     "town": ("te_pa_holding_town", ("te_pa_gen_town_sol", "te_pa_gen_town_migration", "te_pa_gen_town_throughput",
                                     "te_pa_town_conn_year", "te_pa_town_to_mild")),
     "concession": ("te_pa_holding_concession", ("te_pa_cn_trouble_wear_line",)),
+    # the late-era holdings (te_pa_late_values.txt)
+    "lch": ("te_pa_holding_lch", ("te_pa_lch_launch_most", "te_pa_lch_funds_extra")),
+    "sec": ("te_pa_holding_sec", ("te_pa_sec_trouble_most",)),
+    "lob": ("te_pa_holding_lob", ("te_pa_lob_cm_extra",)),
+    "dat": ("te_pa_holding_dat", ("te_pa_dat_power_pts", "te_pa_dat_intel_most")),
+    "off": ("te_pa_holding_off", ("te_pa_off_shelter_most",)),
     "locals": ("te_pa_lc_page_title", ("te_pa_lc_support_step", "te_pa_lc_max", "te_pa_gen_lc_radicals",
                                        "te_pa_gen_lc_support")),
     # Actionable Secrecy (spec 2026-12-09-pa-subnational-criminal-corruption-design.md § 2.1): a network or armed wing we
@@ -1074,7 +1080,7 @@ CARDS = ("cartel", "reg", "press", "town", "lab", "found", "cn")
 COLUMNS = [["te_pa_page_header", "te_pa_page_currencies", "te_pa_page_holdings"],
            ["te_pa_page_petition", "te_pa_page_favors", "te_pa_page_privatize", "te_pa_page_firm", "te_pa_page_ties", "te_pa_page_goals",
             "te_pa_page_boldness", "te_pa_page_power"],
-           ["te_pa_page_grants", "te_pa_page_property", "te_pa_page_recent"]]
+           ["te_pa_page_grants", "te_pa_page_recent", "te_pa_page_property"]]
 # A movement's page in kind (the owner, 2026-12-09, the firm's order): its actions, its ties, its Aims, its Militancy.
 MA_COLUMNS = [["te_pa_ma_page_header", "te_pa_ma_page_org", "te_pa_ma_page_currencies", "te_pa_ma_page_holdings",
                "te_pa_ma_page_locals"],
@@ -1095,6 +1101,8 @@ ACTION_HOME = {
     # (gui/te_pa_grants_generated.gui), in a button slot of a shape that holds the guard and the observer test
     "te_pa_pv_popup_firm": ("levy", "lift", "charter"),
     "te_pa_card_press": ("close_press",),
+    # the late-era holdings' Offshore Subsidiary, once exposed
+    "te_pa_card_off": ("close_off",),
     "te_pa_card_town": ("break_town",),
     "te_pa_card_cn": ("enforce",),
     "te_pa_page_firm": ("inquiry", "audit", "troops", "arbitrate", "end_relief"),
@@ -1166,7 +1174,9 @@ class WindowTest(unittest.TestCase):
         self.assertRegex(body, r"te_pa_actor_switch_row = \{\s*datacontext = \"\[Scope\.GetScriptContainer\]\"")
         row = _type_body(self.gui, "te_pa_actor_switch_row")
         self.assertIn("minimumsize = { 212 44 }", row)
-        self.assertIn(f'enabled = "[Not( {FOCUS} )]"', row)
+        # the open actor's row keeps its brightness and takes the selection frame (the GUI pass of 2026-12-18)
+        self.assertNotIn("enabled =", row)
+        self.assertIn(f'using = highlighted_square_selection\n\t\t\tvisible = "[{FOCUS}]"', row)
         self.assertIn("onclick = \"[GetVariableSystem.Set( 'te_pa_actor_focus', "
                       "ScriptContainer.MakeScope.Var('te_pa_r_firm').GetCompany.GetNameNoFormatting )]\"", row)
         # the petition mark, read live from the country's move, as the roster's row reads it
@@ -1264,7 +1274,8 @@ class WindowTest(unittest.TestCase):
         bodies = "\n".join(t.body for t in self.types.values())
         sguis = re.findall(r"GetScriptedGui\('(\w+)'\)", bodies)
         for posture in POSTURES:
-            self.assertEqual(sguis.count(f"te_pa_posture_{posture}_sgui"), 1, posture)
+            # the button, and its stand-in while the posture is in force (te_pa_current_mark, for its hover)
+            self.assertEqual(sguis.count(f"te_pa_posture_{posture}_sgui"), 2, posture)
         for shape in SHAPES:
             self.assertIn(f"te_pa_move_{shape}_sgui", sguis)
         picker = _read(os.path.join(REPO, "gui", "te_pa_grants_generated.gui"))
@@ -1820,7 +1831,9 @@ class WindowWidthTest(unittest.TestCase):
             self.assertIn(f"private_actors_icons/posture_{posture}.dds", head)
         self.assertIn("size = { 284 28 }", head)
         self.assertEqual(head.count("size = { 92 28 }"), 3)
-        self.assertEqual(head.count("max_width = 84"), 3)
+        # each button's text and its "in force" mark's (te_pa_current_mark)
+        self.assertEqual(head.count("max_width = 84"), 6)
+        self.assertEqual(head.count("te_pa_current_mark = {"), 3)
         self.assertEqual(192 + 4 + 284, 480)
         self.assertEqual(3 * 92 + 2 * 4, 284)
         for posture in POSTURES:
@@ -1842,8 +1855,9 @@ class WindowWidthTest(unittest.TestCase):
         row = _type_body(self.gui, "te_pa_ord_row")
         self.assertIn("size = { 192 28 }", row)
         self.assertIn("fontsize_min = 15", row)
-        self.assertEqual(row.count("size = { 140 28 }"), 2)
-        self.assertEqual(row.count("max_width = 132"), 2)
+        # each button, and the stand-in that shows in its place while its setting is in force (te_pa_current_mark)
+        self.assertEqual(row.count("size = { 140 28 }"), 4)
+        self.assertEqual(row.count("max_width = 132"), 4)
         self.assertEqual(2 * 140 + 4, 284)
         for key in ("te_pa_ord_follow_btn", "te_pa_ord_exempt_btn"):
             self.fits(key, 132)
@@ -2392,6 +2406,10 @@ VIEW_KEY = "te_pa_roster_view"
 # Each holding's compact chip and the expanded chip in its place: the strength the row copies, as the state knows it.
 CHIP_FIELDS = {"cartel": "te_pa_r_cartel", "reg": "te_pa_r_reg", "press": "te_pa_r_press", "town": "te_pa_r_town",
                "lab": "te_pa_r_lab", "found": "te_pa_r_found", "concession": "te_pa_r_cn_n"}
+# The late-era holdings: one compact chip for all of them (visible while any is held, its hover listing each), and no
+# expanded chip, since the expanded row's three lines are full (their cards on the firm's page show them).
+LATE_CHIP_FIELDS = {"lch": "te_pa_r_lch", "sec": "te_pa_r_sec", "lob": "te_pa_r_lob", "dat": "te_pa_r_dat",
+                    "off": "te_pa_r_off"}
 # The expanded chips' three lines, each grouped so its widest chips fit the 472 inside the row.
 CHIP_LINES = (("cartel", "press", "concession"), ("reg", "town"), ("lab", "found"))
 ROW_H = 210
@@ -2458,11 +2476,13 @@ class RosterViewTest(unittest.TestCase):
         buttons = _instances(head, "te_pa_view_button")
         self.assertEqual(len(buttons), 2)
         compact, expanded = buttons
-        # each sets the key; the one in force is greyed, as the charts' range buttons are
+        # each sets the key; the one in force is drawn pressed (the GUI pass of 2026-12-18: greyed, it read as
+        # unavailable), and neither is disabled
         self.assertIn(f"onclick = \"[GetVariableSystem.Set( '{VIEW_KEY}', 'compact' )]\"", compact)
-        self.assertIn(f"enabled = \"[GetVariableSystem.HasValue( '{VIEW_KEY}', 'expanded' )]\"", compact)
+        self.assertIn(f"down = \"[Not( GetVariableSystem.HasValue( '{VIEW_KEY}', 'expanded' ) )]\"", compact)
         self.assertIn(f"onclick = \"[GetVariableSystem.Set( '{VIEW_KEY}', 'expanded' )]\"", expanded)
-        self.assertIn(f"enabled = \"[Not( GetVariableSystem.HasValue( '{VIEW_KEY}', 'expanded' ) )]\"", expanded)
+        self.assertIn(f"down = \"[GetVariableSystem.HasValue( '{VIEW_KEY}', 'expanded' )]\"", expanded)
+        self.assertNotIn("enabled =", compact + expanded)
         for button, view in ((compact, "compact"), (expanded, "expanded")):
             with self.subTest(view=view):
                 self.assertIn(f'text = "te_pa_roster_view_{view}"', button)
@@ -2563,7 +2583,14 @@ class RosterViewTest(unittest.TestCase):
         compact = _type_body(self.gui, "te_pa_holding_chips")
         chips = _instances(_type_body(self.gui, "te_pa_rx_chips"), "te_pa_rx_chip")
         self.assertEqual(len(chips), len(CHIP_FIELDS))
-        self.assertEqual(len(_instances(compact, "te_pa_holding_chip")), len(CHIP_FIELDS))
+        self.assertEqual(len(_instances(compact, "te_pa_holding_chip")), len(CHIP_FIELDS) + 1)
+        late = [c for c in _instances(compact, "te_pa_holding_chip") if 'tooltip = "te_pa_chip_late_tt"' in c]
+        self.assertEqual(len(late), 1)
+        hover = _all_loc()["te_pa_chip_late_tt"]
+        for h, field in LATE_CHIP_FIELDS.items():
+            with self.subTest(holding=h):
+                self.assertIn(f"GetVariableValue('{field}')", _head(late[0]))
+                self.assertIn(f"'te_pa_chip_late_{h}'", hover)
         for h, field in CHIP_FIELDS.items():
             shown = f"visible = \"[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('{field}'), '(CFixedPoint)0' )]\""
             hover = f'tooltip = "te_pa_chip_{h}_tt"'

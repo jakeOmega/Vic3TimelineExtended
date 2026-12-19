@@ -81,7 +81,7 @@ te_seabed_regime_scramble = {
 	global_var:te_seabed_regime = 3
 }
 
-# Country scope. The policy (§ 2.5), from te_seabed_policy (absent = Survey).
+# Country scope. The policy (§ 2.5), from te_seabed_policy (absent = Measured Claims).
 te_seabed_policy_survey = {
 	te_seabed_policy_value = 1
 }
@@ -373,7 +373,9 @@ te_seabed_first_sharing_of_year = {
 
 # Country scope. Model: floor_in_force. A stored floor counts for nothing off
 # Sponsor Contractors, in a Scramble, or for a country no longer a claimant;
-# in the Southern Ocean also where the Antarctic Treaty bars it.
+# in the Southern Ocean also where the Antarctic Treaty bars it, and in any
+# basin over the fishing-cost threshold for a Deep Seabed Conservation
+# Convention party (te_seabed_conservation_barred).
 te_seabed_floor_void = {
 	OR = {
 		NOT = { te_seabed_policy_sponsor = yes }
@@ -383,25 +385,38 @@ te_seabed_floor_void = {
 }
 
 te_seabed_floor_void_pacific = {
-	te_seabed_floor_void = yes
+	OR = {
+		te_seabed_floor_void = yes
+		te_seabed_conservation_barred = { B = pacific }
+	}
 }
 
 te_seabed_floor_void_atlantic = {
-	te_seabed_floor_void = yes
+	OR = {
+		te_seabed_floor_void = yes
+		te_seabed_conservation_barred = { B = atlantic }
+	}
 }
 
 te_seabed_floor_void_indian = {
-	te_seabed_floor_void = yes
+	OR = {
+		te_seabed_floor_void = yes
+		te_seabed_conservation_barred = { B = indian }
+	}
 }
 
 te_seabed_floor_void_arctic = {
-	te_seabed_floor_void = yes
+	OR = {
+		te_seabed_floor_void = yes
+		te_seabed_conservation_barred = { B = arctic }
+	}
 }
 
 te_seabed_floor_void_southern = {
 	OR = {
 		te_seabed_floor_void = yes
 		te_seabed_southern_barred = yes
+		te_seabed_conservation_barred = { B = southern }
 	}
 }
 
@@ -423,7 +438,7 @@ te_seabed_tab_unlocked = {
 # A claimant may change to a policy it doesn't hold; one that holds influence
 # needs that much available, as the UN's stances do.
 # The five-year lock (seabed claims spec § 2.4): any change holds the policy
-# for te_seabed_policy_lock_months. Scientific Survey stays open while our
+# for te_seabed_policy_lock_months. Measured Claims stays open while our
 # influence is in deficit; Unilateral Licensing while a rival in a home basin
 # has switched to it since our last change. ROOT = the country choosing (the
 # button's country, or the AI's yearly pulse).
@@ -580,11 +595,20 @@ te_seabed_can_lease = {
 			}
 		}
 	}
+	custom_tooltip = {
+		text = te_seabed_lease_conservation_tt
+		NOT = { te_seabed_conservation_barred = { B = $B$ } }
+		scope:other_country ?= {
+			NOT = { te_seabed_conservation_barred = { B = $B$ } }
+		}
+	}
 }
 
 # The article's requirement_to_maintain (ROOT the article): both sides still
 # claim, and in the Southern Ocean neither is barred. A lease whose article
-# breaks ends at the next sharing (te_seabed_lease_shift_basin).
+# breaks ends at the next sharing (te_seabed_lease_shift_basin). Neither may
+# be a conservation party in a basin over the fishing-cost threshold
+# (te_seabed_conservation_barred).
 te_seabed_lease_maintained = {
 	custom_tooltip = {
 		text = te_seabed_lease_maintain_tt
@@ -603,6 +627,15 @@ te_seabed_lease_maintained = {
 			}
 		}
 	}
+	custom_tooltip = {
+		text = te_seabed_lease_conservation_tt
+		scope:source_country ?= {
+			NOT = { te_seabed_conservation_barred = { B = $B$ } }
+		}
+		scope:target_country ?= {
+			NOT = { te_seabed_conservation_barred = { B = $B$ } }
+		}
+	}
 }
 
 # Country scope, the lessee, its lessor saved as scope:te_sb_lessor
@@ -618,6 +651,10 @@ te_seabed_lease_stands = {
 		scope:te_sb_lessor = {
 			NOT = { te_seabed_southern_barred = yes }
 		}
+	}
+	NOT = { te_seabed_conservation_barred = { B = $B$ } }
+	scope:te_sb_lessor = {
+		NOT = { te_seabed_conservation_barred = { B = $B$ } }
 	}
 }
 
@@ -657,6 +694,10 @@ te_seabed_pact_ok = {
 		scope:te_sb_over = {
 			NOT = { te_seabed_southern_barred = yes }
 		}
+	}
+	NOT = { te_seabed_conservation_barred = { B = $B$ } }
+	scope:te_sb_over = {
+		NOT = { te_seabed_conservation_barred = { B = $B$ } }
 	}
 }
 

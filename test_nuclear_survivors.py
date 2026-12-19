@@ -118,6 +118,11 @@ class TestSurvivabilityTarget(unittest.TestCase):
                 named = f"nd_exposure_factor_{part}_held"
                 self.assertIn(f"{named} = {figure}", self.values, part)
                 figure = named
+            if part == "icbms":
+                # Scaled by the missile fields' cover (2026-12-19): 1 - (1 - held) x cover.
+                self.assertEqual(body, f"value = 1 if = {{ limit = {{ {held} }} value = 1 subtract = {figure} "
+                                       "multiply = nd_mf_cover multiply = -1 add = 1 }", part)
+                continue
             self.assertEqual(body, f"value = 1 if = {{ limit = {{ {held} }} value = {figure} }}", part)
 
     def test_target_is_one_less_the_product(self):
@@ -522,7 +527,14 @@ class TestWorldsView(unittest.TestCase):
 
     def test_the_seen_figures(self):
         self.assertEqual(squash(block(self.values, "nd_seen_stockpile")), "value = nd_shown_public_estimate")
-        self.assertEqual(squash(block(self.values, "nd_seen_survivability")), "value = nd_survivability_target")
+        # The world reads the ICBM leg as fully in its fields: their cover reads the true stockpile (missile
+        # fields spec § 5), so the seen target is the target's product with the public factor in its place.
+        target = squash(block(self.values, "nd_survivability_exposed_share"))
+        self.assertEqual(squash(block(self.values, "nd_seen_survivability")),
+                         target.replace("nd_exposure_factor_icbms ", "nd_exposure_factor_icbms_public ")
+                         + " multiply = -1 add = 1 multiply = 100")
+        self.assertEqual(squash(block(self.values, "nd_exposure_factor_icbms_public")),
+                         "value = 1 if = { limit = { nd_has_icbm_leg = yes } value = nd_exposure_factor_icbms_held }")
         for authority, credit in ((1, 0), (2, 0.25), (3, 0.6), (4, 0)):
             for safeguards in (0, 3):
                 p = Posture(authority=authority, safeguards=safeguards)
@@ -703,7 +715,9 @@ class TestStrikePreview(unittest.TestCase):
     def test_the_other_end_is_the_floor_and_every_safeguard(self):
         self.assertEqual(squash(block(self.values, "nd_survivability_floor")),
                          f"value = nd_survivability_target multiply = {FLOOR_SHARE}")
-        self.assertEqual(squash(block(self.values, "nd_seen_survivability_floor")), "value = nd_survivability_floor")
+        # The world's floor is its own target's (the leg read as fully in its fields, 2026-12-19).
+        self.assertEqual(squash(block(self.values, "nd_seen_survivability_floor")),
+                         f"value = nd_seen_survivability multiply = {FLOOR_SHARE}")
         self.assertEqual(squash(block(self.values, "nd_seen_launch_credit_low")),
                          "value = nd_seen_launch_credit subtract = { value = nd_launch_credit_safeguards_cut "
                          "multiply = 3 } min = 0")

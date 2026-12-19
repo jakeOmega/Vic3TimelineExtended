@@ -31,9 +31,8 @@
 #     levels an AI country removes (te_direct_construction_keep_ai_sites), and
 #     script gives every country a flat base of construction
 #     (te_direct_construction_base_modifier, te_direct_construction_ensure_base),
-#     so a country without sites can still build one. In a market game a player or the AI can remove a site. Capacity is spread over the remaining staffed sites
-#     at each weekly pulse, and the pulse re-places a capital site if none is
-#     left (te_construction_market_ensure_site).
+#     so a country without sites can still build one. In a market game
+#     can_downsize (below) keeps the player and the AI from removing a site.
 #   - te_construction_market_bg: no economy of scale (as vanilla's sector), no
 #     infrastructure or urbanization, hidden from the outliner.
 #   - Throughput bonuses aimed at building_construction_sector or bg_construction
@@ -70,6 +69,23 @@ te_construction_market_site = {
 
 	can_build_private = {
 		always = no
+	}
+
+	# Market games: script alone places and removes a site, so nobody may
+	# downsize one. Until 2026-12-18 anyone could, and the AI did: Peru's
+	# capital site was placed again at each weekly pulse
+	# (te_construction_market_ensure_site) and gone by the next, so for at least
+	# 15 months Peru never kept a site long enough to hire its laborer and built
+	# almost nothing (#1787). A broke AI government sheds its empty government
+	# buildings, and a new site is empty for its first week. Whether the AI's
+	# downsizing reads this trigger is TE_SELF_CHECK construction_capital_site_kept
+	# (te_cm_capital_site_selfcheck). Direct games downsize their sectors as
+	# vanilla's.
+	can_downsize = {
+		custom_tooltip = {
+			text = te_construction_market_site_no_downsize_tt
+			te_free_market_construction_off = yes
+		}
 	}
 
 	# Direct games: vanilla's Construction Sector needs Urbanization. Market

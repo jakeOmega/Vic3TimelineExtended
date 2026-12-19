@@ -546,7 +546,7 @@ class EarlyAnswerTest(unittest.TestCase):
 class StateActionsTest(unittest.TestCase):
     # Task 8's End the Relief Line (end_relief) sits on its own row in the firm's group on its page (te_pa_page_firm),
     # under the same guards
-    ACTIONS = ("inquiry", "suit", "audit", "levy", "lift", "charter", "close_press", "end_relief")
+    ACTIONS = ("inquiry", "suit", "audit", "levy", "lift", "charter", "close_press", "end_relief", "close_off")
     # the grant picker's (the Levy and the Charter are grants, their buttons in its popup)
     PICKED = ("levy", "lift", "charter")
     # Task 5a's Close the Press costs through te_pa_sa_close_press_cost (te_pa_sa_cost, or nothing for a Restrained
@@ -803,7 +803,9 @@ class LedgerTest(unittest.TestCase):
         for rel in (MOVES_EFFECTS, ACTIONS_EFFECTS):
             verbs = {int(v) for v in re.findall(r"\bVERB = (\d+)", text(rel))}
             self.assertTrue(verbs)
-            self.assertLessEqual(verbs, set(range(30, 40)) | {18, 19}, rel)
+            # 14 to 16 are the chassis's posture lines, which the posture doctrine writes (te_pa_doc_month)
+            allowed = set(range(30, 40)) | {18, 19} | ({14, 15, 16} if rel == ACTIONS_EFFECTS else set())
+            self.assertLessEqual(verbs, allowed, rel)
 
     def test_the_charter_self_check_has_its_row(self):
         playtest = (ROOT / "docs/testing/private-actors-playtest.md").read_text(encoding="utf-8")
@@ -837,6 +839,30 @@ class ReviewFixesTest(unittest.TestCase):
         move = block(CUSTOM_LOC, "te_pa_ledger_move")
         self.assertLess(move.index("te_pa_ledger_move_31_moot"), move.index("te_pa_ledger_move_31_1"))
         self.assertIn("var:te_pa_l_why ?= 16", move)
+
+    def test_a_move_abroad_that_ends_early_takes_its_marks(self):
+        """#2250: a mark (te_pa_fm_*) ran its own six months whatever became of the move, so the alert counted down
+        a move already answered. Each of the three ends clears the marks of its firm and kind, before it drops the
+        firm's name, and hidden, since the home's answer is a button with a tooltip."""
+        ends = (
+            (MOVES_EFFECTS, "te_pa_move_clear", "te_pa_move_firm", ("5", "8")),
+            ("common/scripted_effects/te_pa_protect_effects.txt", "te_pa_pp_clear", "te_pa_pp_firm", ("6",)),
+            ("common/scripted_effects/te_pa_abroad_effects.txt", "te_pa_ex_clear", "te_pa_ex_firm", ("7",)),
+        )
+        for rel, name, firm, kinds in ends:
+            with self.subTest(effect=name):
+                body = block(rel, name)
+                walk = body[body.index("hidden_effect = {"):body.index("te_pa_fm_clear = yes")]
+                self.assertIn(f"var:{firm} ?= {{ save_scope_as = te_pa_fm_end_firm }}", walk)
+                self.assertIn("exists = scope:te_pa_fm_end_firm", walk)
+                self.assertIn("var:te_pa_fm_firm ?= scope:te_pa_fm_end_firm", walk)
+                self.assertEqual(tuple(re.findall(r"var:te_pa_fm_kind \?= (\d)", walk)), kinds)
+                self.assertLess(body.index("te_pa_fm_clear = yes"), body.index(f"te_pa_drop = {{ VAR = {firm} }}"))
+        # the marks' kinds as they are written: protection 5 and 6, an expulsion 7, investment rights 8
+        written = set()
+        for path in sorted((ROOT / "common" / "scripted_effects").glob("te_pa_*.txt")):
+            written |= set(re.findall(r"te_pa_fm_mark_all = \{ KIND = (\d) \}", path.read_text(encoding="utf-8-sig")))
+        self.assertEqual(written, {"5", "6", "7", "8"})
 
     def test_a_cleared_firm_ends_what_names_it(self):
         # A7, E9: one clear path for a firm's moves: a suit against it lapses with its own line, a candidate naming

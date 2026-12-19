@@ -521,6 +521,8 @@ te_pa_act = {
 		limit = { te_pa_can_found_lab = yes }
 		te_pa_do_found_lab = yes
 	}
+	# The late-era holdings (te_pa_late_effects.txt): the one its goal names, after the laboratory.
+	te_pa_late_act = yes
 	# F6 of the 2026-12-07 play-test feedback (te_pa_tech_effects.txt): a laboratory funds a quarter grant whatever the
 	# goal; A Technical Lead's list above funds the full one.
 	te_pa_lab_research_turn = yes
@@ -559,6 +561,11 @@ te_pa_act = {
 		else_if = {
 			limit = { te_pa_dv_can_town = yes }
 			te_pa_do_welfare = yes
+		}
+		# The late-era holdings, last (te_pa_late_effects.txt).
+		else_if = {
+			limit = { te_pa_late_can_diversify = yes }
+			te_pa_late_diversify = yes
 		}
 		if = {
 			limit = { te_pa_dv_can_concession = yes }

@@ -22,12 +22,44 @@
 # everyone.
 TE_AP_DIVIDEND_WELFARE_FACTOR = 1.5
 
-# Displacement (owner, 2026-11-04): a rise of this much of the automated share
-# in one year gives te_automation_displacement at full size, and a faster rise
-# more, up to three times (the literal max in te_ap_displacement_scale_value).
-# Robot Tax pays for some of the workers' cost: half the displacement.
-TE_AP_DISPLACEMENT_FULL_RISE = 0.1
+# Displaced Workers (owner, 2026-11-04; a pool since 2026-12-18): each month the
+# levels that switched to a robotic or AI-managed method, over the automatable
+# levels, join a pool of displaced workers, scaled by unemployment and by the
+# law; the pool drains each month as the displaced find other work.
+# te_automation_displacement is at full size at a pool of this much of the
+# automated share (10 points), and grows up to three times (the literal max in
+# te_ap_displacement_scale_value).
+TE_AP_DISPLACEMENT_FULL_POOL = 0.1
+# Robot Tax pays for some of the workers' cost: half the inflow.
 TE_AP_DISPLACEMENT_ROBOT_TAX_FACTOR = 0.5
+# Unemployment at which a switch displaces in full: a tenth of the workforce,
+# the mod's usual line for high unemployment (te_state_unemployment_share
+# > 0.1 in the decrees and resettlement). Below it a switch displaces in
+# proportion, so a country short of workers is barely charged for automating.
+TE_AP_DISP_UNEMP_FULL = 0.1
+# The share of the pool that finds other work each month: about an
+# eleven-month half-life, faster with schools and retraining.
+TE_AP_DISP_DRAIN_BASE = 0.06
+TE_AP_DISP_DRAIN_PUBLIC_SCHOOLS = 0.02
+TE_AP_DISP_DRAIN_OTHER_SCHOOLS = 0.01
+TE_AP_DISP_DRAIN_RETRAINING = 0.02
+# How fast the high-water mark of automated levels follows them down, a month:
+# a building that leaves a robotic method and returns within months displaces
+# almost no one a second time.
+TE_AP_DISP_MARK_RELAX = 0.083
+# A pool below this is emptied (0.1 points).
+TE_AP_DISP_POOL_FLOOR = 0.001
+
+# The AI guard on Human Labor Quotas (2026-12-18): the law's AI weight falls by
+# this much for each whole automated share (so -100 at a share of 0.05, -500 at
+# 0.25), to the floor below. The engine's own weight for a law is in the low
+# hundreds (te_ai_law_weight_values.txt), so a country with a tenth of its
+# automatable levels automated weighs against the law about as much as one
+# favoured interest group backs it, and one at half or more all but never
+# takes it. The law's te_ai_mod_law_group_factor halves it while a social law
+# is unreformed.
+TE_AP_AI_QUOTAS_WEIGHT_PER_SHARE = -2000
+TE_AP_AI_QUOTAS_WEIGHT_FLOOR = -1000
 
 # ----------------------------------------------------------------------------
 # The walk. Scope: country.
@@ -131,12 +163,178 @@ te_ap_share_display = {
 }
 
 # ----------------------------------------------------------------------------
-# Displacement. Scope: country. O(1).
+# Displacement: the pool. Scope: country. te_ap_monthly_update reads these at
+# its count, in this order: the mark's new-building step, the switched levels,
+# the inflow, the pool.
 # ----------------------------------------------------------------------------
 
-# The automated share's rise since the count a year ago (te_ap_share_year_ago),
-# 0 when it fell or stayed. Read by te_ap_monthly_update at every twelfth
-# count, into te_ap_disp_rise.
+# The country's unemployment, 0-1: each state's te_state_unemployment_share
+# weighted by its workforce at its last yearly walk (te_unemp_share_refresh).
+# Iterates every state: read from the pulse only, which stores it in
+# te_ap_disp_unemp for the panels.
+te_ap_unemp_share_value = {
+	value = 0
+	every_scope_state = {
+		limit = { has_variable = te_unemp_slack_count }
+		add = {
+			value = te_state_unemployment_share
+			multiply = var:te_unemp_wf_count
+		}
+	}
+	divide = { value = te_country_walked_workforce min = 1 }
+	max = 1
+	min = 0
+}
+
+# How much of a switch displaces anyone, 0-1: unemployment over
+# TE_AP_DISP_UNEMP_FULL.
+te_ap_disp_unemp_factor_value = {
+	value = 0
+	if = {
+		limit = { has_variable = te_ap_disp_unemp }
+		value = var:te_ap_disp_unemp
+		divide = TE_AP_DISP_UNEMP_FULL
+	}
+	max = 1
+	min = 0
+}
+
+# The law's share of the inflow: all of it under Unrestricted Automation, half
+# under Robot Tax, none under the Dividend or the quotas.
+te_ap_disp_law_factor_value = {
+	value = 0
+	if = {
+		limit = { has_law = law_type:law_unrestricted_automation }
+		value = 1
+	}
+	else_if = {
+		limit = { has_law = law_type:law_robot_tax }
+		value = TE_AP_DISPLACEMENT_ROBOT_TAX_FACTOR
+	}
+}
+
+# The automated levels' high-water mark raised by new buildings, before the
+# count: when the automatable levels grew (construction, conquest), the
+# automated part of the new levels, at most the growth, raises the mark
+# uncounted, so new automated buildings and conquered automated states never
+# count as workers put out of work.
+te_ap_disp_mark_grown_value = {
+	value = var:te_ap_disp_mark
+	if = {
+		limit = { var:te_ap_automatable > var:te_ap_automatable_prev }
+		if = {
+			limit = { var:te_ap_automated > var:te_ap_automated_prev }
+			add = {
+				value = var:te_ap_automated
+				subtract = var:te_ap_automated_prev
+				max = {
+					value = var:te_ap_automatable
+					subtract = var:te_ap_automatable_prev
+				}
+			}
+		}
+	}
+}
+
+# Levels that switched to a robotic or AI-managed method this month: the
+# automated levels above the mark.
+te_ap_disp_switched_value = {
+	value = var:te_ap_automated
+	subtract = var:te_ap_disp_mark
+	min = 0
+}
+
+# This month's inflow to the pool, in share (0.01 a point): the switched levels
+# over the automatable ones, times the unemployment and law factors.
+te_ap_disp_inflow_value = {
+	value = var:te_ap_disp_switched
+	divide = { value = var:te_ap_automatable min = 1 }
+	multiply = te_ap_disp_unemp_factor_value
+	multiply = te_ap_disp_law_factor_value
+}
+
+# The share of the pool that drains each month: TE_AP_DISP_DRAIN_BASE, more
+# under a schools law and while a retraining programme runs. Law and modifier
+# checks only, so the panels may read it.
+te_ap_disp_drain_value = {
+	value = TE_AP_DISP_DRAIN_BASE
+	add = te_ap_disp_drain_schools_value
+	add = te_ap_disp_drain_retraining_value
+}
+
+te_ap_disp_drain_schools_value = {
+	value = 0
+	if = {
+		limit = { has_law = law_type:law_public_schools }
+		value = TE_AP_DISP_DRAIN_PUBLIC_SCHOOLS
+	}
+	else_if = {
+		limit = {
+			OR = {
+				has_law = law_type:law_private_schools
+				has_law = law_type:law_religious_schools
+			}
+		}
+		value = TE_AP_DISP_DRAIN_OTHER_SCHOOLS
+	}
+}
+
+te_ap_disp_drain_retraining_value = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				has_modifier = workforce_retraining_modifier
+				has_modifier = re_automation_retraining
+			}
+		}
+		value = TE_AP_DISP_DRAIN_RETRAINING
+	}
+}
+
+# Next month's pool: what is left after the drain, plus the inflow.
+te_ap_disp_pool_next_value = {
+	value = 1
+	subtract = te_ap_disp_drain_value
+	multiply = var:te_ap_disp_pool
+	add = var:te_ap_disp_new
+	if = {
+		limit = {
+			var:te_ap_disp_new <= 0
+			var:te_ap_disp_pool < TE_AP_DISP_POOL_FLOOR
+		}
+		value = 0
+	}
+	min = 0
+}
+
+# A save from before the pool: the last counted year's rise, times the law's
+# factor, seeds it, so a held Displaced Workers carries on and then drains.
+te_ap_disp_pool_seed_value = {
+	value = 0
+	if = {
+		limit = { has_variable = te_ap_disp_rise }
+		value = var:te_ap_disp_rise
+		multiply = te_ap_disp_law_factor_value
+	}
+}
+
+# The mark after the count: up to the automated levels, then relaxed toward
+# them by TE_AP_DISP_MARK_RELAX.
+te_ap_disp_mark_next_value = {
+	value = var:te_ap_disp_mark
+	max = var:te_ap_automated
+	subtract = {
+		value = var:te_ap_disp_mark
+		max = var:te_ap_automated
+		subtract = var:te_ap_automated
+		multiply = TE_AP_DISP_MARK_RELAX
+	}
+}
+
+# The automated share's rise since the cycle's first count a year ago
+# (te_ap_share_year_ago), 0 when it fell or stayed. Stored at every twelfth
+# count in te_ap_disp_rise; read live, it is the rise so far this year.
 te_ap_disp_rise_value = {
 	value = 0
 	if = {
@@ -150,37 +348,130 @@ te_ap_disp_rise_value = {
 	min = 0
 }
 
-# te_automation_displacement's multiplier: the last counted year's rise over a
-# full one (TE_AP_DISPLACEMENT_FULL_RISE), at most 3, times the law's factor. Worked out monthly, so a change of law shows at the
-# next count, while the rise itself is counted once a year.
+# te_automation_displacement's multiplier: the pool over a full one
+# (TE_AP_DISPLACEMENT_FULL_POOL), at most 3. The law acts on the inflow, so a
+# pool built under Unrestricted Automation drains on after a change of law.
 te_ap_displacement_scale_value = {
 	value = 0
 	if = {
 		limit = {
-			has_variable = te_ap_disp_rise
-			var:te_ap_disp_rise > 0
-			OR = {
-				has_law = law_type:law_unrestricted_automation
-				has_law = law_type:law_robot_tax
-			}
+			has_variable = te_ap_disp_pool
+			var:te_ap_disp_pool > 0
 		}
-		value = var:te_ap_disp_rise
-		divide = TE_AP_DISPLACEMENT_FULL_RISE
+		value = var:te_ap_disp_pool
+		divide = TE_AP_DISPLACEMENT_FULL_POOL
 		max = 3
-		if = {
-			limit = { has_law = law_type:law_robot_tax }
-			multiply = TE_AP_DISPLACEMENT_ROBOT_TAX_FACTOR
-		}
 	}
 }
 
-# The last counted year's rise for loc, in points of the automated share: 0
-# before the first year is counted.
+# ---- For loc and the National Politics tab (stored figures; O(1)) ----
+
+# The last counted year's rise, in points of the automated share: 0 before the
+# first year is counted.
 te_ap_disp_rise_display = {
 	value = 0
 	if = {
 		limit = { has_variable = te_ap_disp_rise }
 		value = var:te_ap_disp_rise
 		multiply = 100
+	}
+}
+
+# The pool, in points of the automated share.
+te_ap_disp_pool_display = {
+	value = 0
+	if = {
+		limit = { has_variable = te_ap_disp_pool }
+		value = var:te_ap_disp_pool
+		multiply = 100
+	}
+}
+
+# A full pool, in points, for loc.
+te_ap_disp_full_display = {
+	value = TE_AP_DISPLACEMENT_FULL_POOL
+	multiply = 100
+}
+
+# The automated share's rise so far this year, in points, and the months it
+# covers.
+te_ap_disp_year_rise_display = {
+	value = te_ap_disp_rise_value
+	multiply = 100
+}
+
+te_ap_disp_year_months = {
+	value = 0
+	if = {
+		limit = { has_variable = te_ap_disp_months }
+		value = var:te_ap_disp_months
+	}
+}
+
+# Points added to the pool so far this year, and last month.
+te_ap_disp_year_added_display = {
+	value = 0
+	if = {
+		limit = { has_variable = te_ap_disp_year_added }
+		value = var:te_ap_disp_year_added
+		multiply = 100
+	}
+}
+
+te_ap_disp_new_display = {
+	value = 0
+	if = {
+		limit = { has_variable = te_ap_disp_new }
+		value = var:te_ap_disp_new
+		multiply = 100
+	}
+}
+
+# The country's unemployment at the last count, 0-1, and how much of a switch
+# it lets displace (0-1).
+te_ap_disp_unemp_display = {
+	value = 0
+	if = {
+		limit = { has_variable = te_ap_disp_unemp }
+		value = var:te_ap_disp_unemp
+	}
+}
+
+# The drain a month, as a share, and the pool's half-life it gives, in months
+# (ln 2 over the drain, near enough for drains of 0.06 to 0.1).
+te_ap_disp_halflife_display = {
+	value = 0.693
+	divide = te_ap_disp_drain_value
+}
+
+# Which card body the National Politics tab shows: 0 not counted (no
+# Industrial Robotics and no law of the group), 1 counted.
+te_np_auto_state = {
+	value = 0
+	if = {
+		limit = { has_variable = te_automation_share }
+		value = 1
+	}
+}
+
+# The drain's base, for the card's breakdown.
+te_ap_disp_drain_base = {
+	value = TE_AP_DISP_DRAIN_BASE
+}
+
+# ----------------------------------------------------------------------------
+# AI. Scope: country. O(1).
+# ----------------------------------------------------------------------------
+
+# Human Labor Quotas' AI guard: TE_AP_AI_QUOTAS_WEIGHT_PER_SHARE x the
+# automated share, at least TE_AP_AI_QUOTAS_WEIGHT_FLOOR; 0 before the first
+# count.
+te_ap_ai_quotas_weight = {
+	value = 0
+	if = {
+		limit = { has_variable = te_automation_share }
+		value = var:te_automation_share
+		multiply = TE_AP_AI_QUOTAS_WEIGHT_PER_SHARE
+		min = TE_AP_AI_QUOTAS_WEIGHT_FLOOR
 	}
 }

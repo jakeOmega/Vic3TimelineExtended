@@ -111,7 +111,8 @@
 # and te_grid_price hold the grid being balanced's supply against its demand,
 # whether it has demand and its sending price (te_grid_send_ratio, the
 # sell/buy ratio senders ended at, went when each sender's came to depend on
-# its markup, 2026-12-15; the run still clears it from older saves), and te_grid_cable_range_max the
+# its markup, 2026-12-15; nothing reads or clears it, so a save from before
+# keeps the stale value), and te_grid_cable_range_max the
 # longest Undersea Cable Range of any station this run. Country variable
 # lists, refreshed each run: te_grid_partners, each station owner's grid
 # partners (its agreement partners and its bloc partners, rebuilt from empty
@@ -706,10 +707,6 @@ te_grid_world_clear_effect = {
 	if = {
 		limit = { has_global_variable = te_grid_price }
 		remove_global_variable = te_grid_price
-	}
-	if = {
-		limit = { has_global_variable = te_grid_send_ratio }
-		remove_global_variable = te_grid_send_ratio
 	}
 	if = {
 		limit = { has_global_variable = te_grid_cable_range_max }

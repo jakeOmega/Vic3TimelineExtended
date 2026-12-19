@@ -11,7 +11,7 @@
 #   nd_doctrine_mod_*        1 while var:nd_doctrine is its number
 #   nd_readiness_mod_*       1 while var:nd_readiness is its number
 #   nd_upkeep_cost           var:nd_upkeep_weekly_cached (nd_apply_posture_modifiers)
-#   nd_icbm_force            1 while nd_fields_icbms holds (nd_icbm_force_value)
+#   nd_icbm_force            the missile fields' cover while nd_fields_icbms holds (nd_icbm_force_value)
 # One family is *managed*: exactly one member is on at a time and a tracking
 # variable records which, because add_modifier / remove_modifier are invisible
 # to has_modifier inside the block that ran them (scripting_best_practices.md

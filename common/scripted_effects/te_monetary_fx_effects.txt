@@ -376,3 +376,49 @@ te_mon_effect_fx_reseed_average = {
 		set_variable = { name = te_fx_imported value = 0 }
 	}
 }
+
+
+# ----------------------------------------------------------------------------
+# Safe-haven inflow — global pulse, after the world GDP (Banking proposal item 4)
+# ----------------------------------------------------------------------------
+# Scope: none. Flight from a distressed sovereign already moves its own index
+# (te_mon_fx_term_premium: 1.5 points per pp of positive cyclical premium). This
+# is where that money goes: the GDP-weighted sum of every other country's
+# positive premium, at the same 1.5 points, spread over the havens' GDP
+# (te_mon_is_safe_haven), to te_mon_fx_haven_cap. Each haven's share is written
+# to te_mon_haven_inflow, which the exchange-rate target reads
+# (te_mon_fx_term_haven) and the banking entry declares as Safe-Haven Inflow:
+# a slightly lower premium and some bubble pressure (je_banking.txt).
+#
+# Reads last month's premiums (step 5 runs in each country's own pulse), the
+# same one-month lag the index-into-premium loop already carries. Every country
+# that held an inflow is set back to 0 first, so one that stops being a haven
+# drops out the same month.
+te_monetary_refresh_safe_haven = {
+	set_global_variable = { name = te_mon_flight_gdp_m value = 0 }
+	set_global_variable = { name = te_mon_haven_gdp_m value = 0 }
+	every_country = {
+		limit = {
+			has_variable = te_mon_haven_inflow
+			var:te_mon_haven_inflow > 0
+		}
+		set_variable = { name = te_mon_haven_inflow value = 0 }
+	}
+	every_country = {
+		limit = {
+			te_mon_is_command = no
+			has_variable = te_premium_cyclical
+			var:te_premium_cyclical > 0
+			te_mon_is_safe_haven = no
+		}
+		change_global_variable = { name = te_mon_flight_gdp_m add = te_mon_flight_weighted }
+	}
+	every_country = {
+		limit = { te_mon_is_safe_haven = yes }
+		change_global_variable = { name = te_mon_haven_gdp_m add = te_mon_world_rate_weight }
+	}
+	every_country = {
+		limit = { te_mon_is_safe_haven = yes }
+		set_variable = { name = te_mon_haven_inflow value = te_mon_haven_inflow_value }
+	}
+}

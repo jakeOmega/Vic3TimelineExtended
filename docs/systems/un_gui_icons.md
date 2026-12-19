@@ -61,6 +61,7 @@ One drawn disc (UN-blue enamel, a gold rim) under one warm or light symbol each.
 | ATS (the Antarctic Treaty) | an emperor penguin | `agency_ats.dds` |
 | UNODA (the anti-satellite moratorium) | a gold-foil satellite with blue solar panels | `agency_unoda.dds` |
 | COPUOS (the Outer Space Settlement Convention) | a glass-domed habitat on a grey moon rock | `agency_copuos.dds` |
+| ISA (the Deep Seabed Conservation Convention) | for now a byte copy of ITLOS's anchor; to paint: a kelp frond around a manganese nodule | `agency_isa.dds` |
 
 ## General Assembly: resolution topics
 
@@ -102,6 +103,7 @@ The session strip, one per `un_disp_res_topic_code`, at 40 px. The same disc as 
 | 31 | Antarctic Treaty | ATS's penguin + the scroll | `topic_antarctic.dds` |
 | 32 | Anti-satellite moratorium | UNODA's satellite + the scroll | `topic_asat.dds` |
 | 33 | Convention on the Settlement of Outer Space | COPUOS's domed moon rock + the scroll | `topic_colony_protection.dds` |
+| 34 | Deep Seabed Conservation Convention | for now a byte copy of the Law of the Sea's; to paint: ISA's disc + the scroll | `topic_seabed_conservation.dds` |
 
 The Global Commons and solar colonization icons (ATS, UNODA, COPUOS and their topics, and Lift Sanctions) were byte copies of older art under their own names until icon batch 6 (2026-10-27) painted them; their entries are in `icon_prompts.py`'s `un_disc` category.
 

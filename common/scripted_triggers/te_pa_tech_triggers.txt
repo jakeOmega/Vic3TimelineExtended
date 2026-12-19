@@ -55,6 +55,8 @@ te_pa_rs_state_first = {
 		var:te_pa_posture ?= 1
 		owner = { has_law = law_type:law_state_intellectual_property }
 		has_variable = te_pa_pv_ip
+		# Share Your Research, a Favor request for five years (te_pa_favor_triggers.txt)
+		te_pa_fv_shares = yes
 	}
 }
 

@@ -642,3 +642,55 @@ For review; each is a number or a choice the owner may want to move:
 6. Landmark cases once per country, and their triggers and chances (§ 14.3).
 7. A House of Justice and Courts for a New Code start the enactment of Statutory Courts (`start_enactment`) rather
    than adding a modifier to it; whether that effect starts an enactment from an event option is a play-test item.
+
+The owner's ruling (2026-12-18): calls 1, 2 and 4 to 7 stand, to be rebalanced later if play shows a need. Call 3
+changes: the tax code's Force Through opens a challenge, at a high strike-down threshold (§ 15.2).
+
+## 15. Later work (2026-12-18 proposals)
+
+### 15.1 An earned score
+
+§ 3.1's flat +4 a year is now a growth line, `country_judicial_independence_growth_add`, a script-only modifier type
+whose sum `te_jud_growth` the yearly step reads (`te_jud_yearly_step`). Every court law gives +4, so a country with no
+other source moves as before. The sources, each on its own law's tooltip or in the country's modifier list:
+
+| Source | Growth |
+|---|---|
+| Every court law | +4 |
+| Protected Speech / Right of Assembly | +2 / +1 |
+| Censorship / Outlawed Dissent | −1 / −2 |
+| Each voting law (Landed, Wealth, Census, Universal, Labour Suffrage, Liquid Democracy) | +1 |
+| Guaranteed Liberties | +1 |
+| Secret Police and its variants, Extraordinary Commission | −2 |
+| A literate public (`te_jud_literate_public`) | twice the literacy rate, up to +2 |
+| At war (`te_jud_wartime`) | −2 |
+
+Below the ceiling the score grows by the line, never past the ceiling; above it, it falls 10 or by the line if lower.
+A negative line erodes the score under its ceiling too, never below 0. The sizes are this PR's calls.
+
+### 15.2 The tax code's Force Through opens a challenge
+
+Call 3 of § 14.4, ruled 2026-12-18 at a threshold of 80. Under a court that reviews forced laws, Force Through
+(`te_tax_force_into`) records the rates the bill changes and the rates in force, and once the bill's due month has
+come and a rate it changed still stands, the case is filed (`te_jud_case_kind` 2) and ruled on 180 days later. A bill
+that changes no rate, or one that never commenced, is dropped. Struck down at a score of 80 or more: comply sets each
+rate that still stands to return next month to the rate in force when the bill was forced, through the code's own
+sunset; the bill's goods, relief and customs changes stand. Defy and pack are as for a forced law.
+
+### 15.3 A docket of the courts' own
+
+Item 3 of the 2026-12-18 proposals. A court that reviews forced laws also hears a law passed by an ordinary vote that
+cuts rights: its rank in a protected group is below the rank of the law it replaces (free speech, citizenship, women's
+rights, slavery, minority rights, LGBTQ rights, privacy; in Internal Security, only leaving Guaranteed Liberties). The
+case is filed once the law is in force and the score is at least 50, at most once every five years and only when no
+other case is before the court, and the court strikes the law down at 70; comply, defy and pack are § 14.1's. The
+numbers are this PR's calls. Late-era landmark cases fold in as the ruling's text for a surveillance law and a
+citizenship law; climate litigation and an automation case need hooks of their own and are left for later.
+
+### 15.4 Smarter AI court choices
+
+Item 4. The ruling's answers weigh the regime and the score: comply +4 under an elected government and +3 at a score
+of 70; defy +3 under an unelected government and halved at 80; pack +2 for an unelected government with authority
+over 500, halved for an elected one at 80. Constitutional Review and Judicial Supremacy weigh ×0.2 under a paper court;
+Constitutional Review and Statutory Courts +20 for a minor power in debt (`scaled_debt` > 0.25), which wants courts its
+lenders trust.

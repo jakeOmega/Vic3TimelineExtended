@@ -16,6 +16,7 @@
  annex_subject_peaceful_proposal_notification_desc:0 "[INITIATOR_COUNTRY.GetName] wishes to peacefully integrate with us."
  annex_subject_peaceful_proposal_notification_effects_desc:0 "$annex_subject_peaceful_desc$"
  annex_subject_peaceful_proposal_notification_name:0 "Proposal for Peaceful Integration"
+ ch_cultural_institute_action_pact_desc:0 "Raises our reach into the host and our cultural pull, and slowly improves relations."
  colonial_collapse_subject_unrest_modifier:0 "Imperial Collapse Aftershock"
  colonial_collapse_subject_unrest_modifier_desc:0 "The colonial empire this country belonged to has collapsed: its [concept_colonial_stability] ran out."
  colonial_overlord_collapsing_subject_ld_modifier:0 "Subject on the Brink"

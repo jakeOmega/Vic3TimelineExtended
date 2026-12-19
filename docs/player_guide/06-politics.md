@@ -181,8 +181,11 @@ In Judiciary, each law sets a ceiling for **Judicial Independence**, a score
 from 0 to 100: 10 for Executive Tribunals, 40 for Religious Courts, 60 for
 Algorithmic Jurisprudence, 70 for Statutory Courts and 100 for Constitutional
 Review and Judicial Supremacy, halved under Autocracy, Single-Party State and
-Algorithmic Governance. The score rises 4 a year toward the ceiling and falls
-10 a year above it. At 100 it gives +10 legitimacy, half a point off credit
+Algorithmic Governance. Each year the score rises toward the ceiling by its
+growth and falls 10 above it. Every court law gives a growth of 4; a free press,
+a voting law, Guaranteed Liberties and a literate public add to it, while
+censorship, a secret police and war take from it. Below zero growth the score
+falls even under its ceiling. At 100 it gives +10 legitimacy, half a point off credit
 standing, 10% more Capitalist investment and calmer losers of law changes.
 Executive Tribunals give authority and override capacity. Statutory Courts give
 an elected government legitimacy from votes and an unelected one authority.
@@ -200,7 +203,11 @@ Under Constitutional Review and Judicial Supremacy a law you force through goes
 to the courts once it passes (see [Forceful Legislation](#forceful-legislation)),
 and they rule six months later. They strike it down if Judicial Independence is
 at least 90 when you only expedited it, 60 when you pushed it forward
-decisively, or 30 when you forced it through, and otherwise uphold it. Against a ruling you can comply, which puts the
+decisively, or 30 when you forced it through, and otherwise uphold it. A tax bill you force through the tax code goes to them too, struck down at 80. The courts also take up cases of their own: a law passed by an ordinary vote
+that cuts rights (free speech, citizenship, women's rights, slavery, minority,
+LGBTQ or privacy rights, or leaving Guaranteed Liberties) goes to them when
+Judicial Independence is at least 50, at most once every five years, and they
+strike it down at 70. Against a ruling you can comply, which puts the
 old law back and earns legitimacy and 5 points of the score; defy the court,
 which costs 20 points and raises your risk premium for five years; or pack it,
 which costs 15 points and authority, and leaves a court that challenges nothing
@@ -318,8 +325,8 @@ Robotic Barns on ranches. Each one says Robotic or AI-Managed in its tooltip.
 
 | Law | At an automated share of 100% | You pay |
 |---|---|---|
-| Unrestricted Automation | Nothing changes. | Displaced Workers when the share rises (below) |
-| Robot Tax | +10% taxes collected from pops | Capitalists invest 5% less of their profits; Displaced Workers at half size |
+| Unrestricted Automation | Nothing changes. | Displaced Workers when buildings automate (below) |
+| Robot Tax | +10% taxes collected from pops | Capitalists invest 5% less of their profits; half as many Displaced Workers |
 | Human Labor Quotas | The Trade Unions gain 10% political strength and movements create 10% fewer radicals; the methods above can't be used, so the buildings on them keep their workers; the event The New Luddites can't fire | The output those methods add |
 | Automation Dividend | +2 standard of living for the lower strata and +1 for the middle strata, or +3 and +1.5 with Universal Basic Income or Post-Scarcity Economy | Capitalists invest 10% less of their profits, or 15% less with either of those laws |
 
@@ -329,13 +336,20 @@ Under the quotas, buildings on a withdrawn method change to one still allowed.
 The Trade Unions back Human Labor Quotas and the Industrialists Unrestricted
 Automation.
 
-Displaced Workers is the cost of automating fast. Once a year the game compares
-your automated share with a year before. For the next year, a rise of 10
-points gives −3 Trade Unions approval and +10% radicals from movements, and a
-faster rise more, up to three times as much. Robot Tax halves it, and the
-Dividend and the quotas end it within a month. A slow change costs little, and
-a share that holds still, however high, costs nothing. The law group's tooltip
-shows last year's rise.
+Displaced Workers is the cost of automating while people need work. Each
+month, the building levels that switched to a robotic or AI-managed method
+join a pool of displaced workers, as points of your automated share. A switch
+counts in full at 10% unemployment and in proportion below it, so a country
+short of workers barely pays. New buildings and conquered states displace
+nobody. Each month about 6% of the pool finds other work, 8% under Public
+Schools and 7% under the other schools laws, and 2 points more while a
+retraining program runs. A pool of 10 points gives −3 Trade Unions approval
+and +10% radicals from movements, and a larger pool more, up to three times as
+much. Robot Tax halves what each switch adds, and under the Dividend or the
+quotas a switch adds nothing, while workers already displaced drain away at
+the usual pace. The Displaced Workers card on the [National Politics
+tab](01-introduction.md#the-national-politics-tab) shows the pool, the rise so
+far this year and what moves it.
 
 ### New laws in base-game law groups
 
@@ -661,7 +675,7 @@ stronger option also needs authority income above its own cost.
 | Force the law through, consequences be damned | 4 | 750 | +50 amenability, +25% success, three quarters fewer stalls, two more setbacks, 35% faster, jumps one enactment phase | Opposition −5 approval, −10 legitimacy, more radicals, some upper-strata radicals at once, capacity −3 |
 
 Each option also lowers Judicial Independence by 5, 10 or 20. That loss
-doesn't fade: the score climbs back at its usual 4 a year. Under Constitutional
+doesn't fade: the score climbs back at its usual yearly growth. Under Constitutional
 Review or Judicial Supremacy the law then goes to the courts, which may strike
 it down (see [Laws on state power and information](#laws-on-state-power-and-information)).
 

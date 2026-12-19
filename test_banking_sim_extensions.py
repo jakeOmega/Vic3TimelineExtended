@@ -356,19 +356,21 @@ class Extensions(unittest.TestCase):
         # Keys added to every row since then are dropped before hashing; the
         # sample never opens the Emergency Liquidity Program, so §25 moves nothing
         # else in it.
-        added_since_capture = ('eliq_wind_downs_per_century',)
+        added_since_capture = ('eliq_wind_downs_per_century', 'crash_tool_enactments_per_century')
         # Cells added since then are dropped too: the inflation-targeting
         # mandate (#799) adds a mode, and leaves every older cell unchanged.
         modes_added_since_capture = ('inflation',)
         # #1084 moved the dial on purpose (a 60 ceiling, a step of a sixth of
         # the distance, the stance term's own tight clamp, the deficit cap);
         # its pre_1084 preset restores the script as captured, so the
-        # extensions are still measured against the same baseline.
+        # extensions are still measured against the same baseline. The crash
+        # responses that switch a dashboard tool on (2026-12-18) moved it on
+        # purpose too, and pre_crash_tools restores them.
         with tempfile.TemporaryDirectory() as temp:
             result = Path(temp) / 'baseline.json'
             subprocess.run([sys.executable, str(ROOT / 'scripts/analysis/banking_cycle_sim.py'),
                             '--runs', '2', '--years', '10', '--only', 'fiat',
-                            '--points', '0,4,8', '--jobs', '1', '--tune', 'pre_1084',
+                            '--points', '0,4,8', '--jobs', '1', '--tune', 'pre_1084,pre_crash_tools',
                             '--json', str(result)],
                            env={**os.environ, 'PYTHONHASHSEED': '0'}, check=True,
                            capture_output=True)

@@ -764,13 +764,13 @@ nd_delivery_word = {
 	random_valid = no
 	text = {
 		trigger = {
-			nd_fields_icbms = yes
+			nd_has_icbm_leg = yes
 			nd_fields_missile_submarines = yes
 		}
 		localization_key = nd_delivery_word_triad
 	}
 	text = {
-		trigger = { nd_fields_icbms = yes }
+		trigger = { nd_has_icbm_leg = yes }
 		localization_key = nd_delivery_word_icbms
 	}
 	text = {
@@ -787,7 +787,7 @@ nd_delivery_reach = {
 	type = country
 	random_valid = no
 	text = {
-		trigger = { nd_fields_icbms = yes }
+		trigger = { nd_has_icbm_leg = yes }
 		localization_key = nd_delivery_reach_every
 	}
 	text = {
@@ -804,7 +804,7 @@ nd_delivery_icbm_line = {
 	type = country
 	random_valid = no
 	text = {
-		trigger = { nd_fields_icbms = yes }
+		trigger = { nd_has_icbm_leg = yes }
 		localization_key = nd_delivery_icbm_line_yes
 	}
 	text = {

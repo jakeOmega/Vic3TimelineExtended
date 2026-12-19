@@ -113,7 +113,7 @@ te_demog_wave_unemployment = {
 			multiply = state_population
 		}
 	}
-	divide = { value = total_population min = 1 }
+	divide = { value = te_demog_total_population min = 1 }
 }
 
 # Boys born per 100 girls in the capital's census (the natural 105 plus the sex ratio's add in force, which needs

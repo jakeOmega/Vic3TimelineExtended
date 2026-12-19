@@ -3,7 +3,7 @@
  "game_version": "1.15.3",
  "game_version_source": "launcher-settings.json",
  "parser_fingerprint": "514ae4d688553886",
- "built_at": "2026-12-14T03:55:30+00:00",
+ "built_at": "2026-12-18T07:35:15+00:00",
  "entity_types": {
   "Building Groups": {
    "dir": "game/common/building_groups",
@@ -254,6 +254,11 @@
    "dir": "game/common/power_bloc_identities",
    "file": "common/power_bloc_identities.json",
    "entities": 6
+  },
+  "State Traits": {
+   "dir": "game/common/state_traits",
+   "file": "common/state_traits.json",
+   "entities": 243
   },
   "Cultures": {
    "dir": "game/common/cultures",
@@ -5167,6 +5172,58 @@
   "game/common/ship_types/00_ship_types.txt": {
    "size": 63938,
    "sha256": "24866f72923eb02f76c7183a7472219cf26a59846b133dea249bba890a232340"
+  },
+  "game/common/state_traits/00_generic_traits.txt": {
+   "size": 1820,
+   "sha256": "2c65b30dbd9043a029eb51f7d1443c631fc2a0ccf3155a19385fbca7b00a9fca"
+  },
+  "game/common/state_traits/01_scandinavia_traits.txt": {
+   "size": 2292,
+   "sha256": "fca9f5c01c91425221fd6dcb1208071c213ed911f19e4247a93e91ddd5f58ec4"
+  },
+  "game/common/state_traits/02_british_isles_traits.txt": {
+   "size": 1587,
+   "sha256": "f1e09a83e603a6eb520510f112202ebb2c97c486115a502bc671164890e62c65"
+  },
+  "game/common/state_traits/03_north_america_traits.txt": {
+   "size": 8885,
+   "sha256": "8ee37d851643fe692be6dae03f38e120d23682a0c79711b837dd0733ef0f76e9"
+  },
+  "game/common/state_traits/04_south_america_traits.txt": {
+   "size": 5896,
+   "sha256": "7be14b7e161a50ac4891594aec5875839f145b6eb42b45b7fd2a09598b2e6613"
+  },
+  "game/common/state_traits/05_western_europe_traits.txt": {
+   "size": 7455,
+   "sha256": "a4a4f2fa15327558ed22732625eaa2e86f7baf1c378a39e52272f8ecb95467d4"
+  },
+  "game/common/state_traits/06_eastern_europe_traits.txt": {
+   "size": 3955,
+   "sha256": "66b3115b47d4ee325d8bd375d37668472b2006c39b7bb7d16d0cf3f12e751b2a"
+  },
+  "game/common/state_traits/07_africa_traits.txt": {
+   "size": 3460,
+   "sha256": "d7333850dd22b04c356627813aac345b7d5ff903359fa475b10672f56b387159"
+  },
+  "game/common/state_traits/08_near_east_traits.txt": {
+   "size": 4431,
+   "sha256": "3b21e3c6e393027a7acdf63ac4ace54b41f9c883d297f47fbea292380fb59027"
+  },
+  "game/common/state_traits/09_india_traits.txt": {
+   "size": 2924,
+   "sha256": "e0e2f7f0819b02dc5e7051404290d064e0af087967c2db34799213dd9b9848bc"
+  },
+  "game/common/state_traits/10_south_east_asia_traits.txt": {
+   "size": 2901,
+   "sha256": "0a94e02d62eece0ea16baf0b7a745607743fce8aa2ac7a27d36323719536751f"
+  },
+  "game/common/state_traits/11_far_east_asia_traits.txt": {
+   "size": 6760,
+   "sha256": "bd6af02907bdc9ca25d8cbcee6b323788fcac174d3e89ebf28dad7fe4e78e8c3"
+  },
+  "game/common/state_traits/12_oceania_traits.txt": {
+   "size": 1860,
+   "sha256": "3ee4c55ec3e83f4d9058216bb2147f25a361d878d4fa9c8d90a83e60056b3155"
   },
   "game/common/static_modifiers/00_code_static_modifiers.txt": {
    "size": 33991,

@@ -28,7 +28,7 @@
 #                                         (yearly; absent for a claimant)
 #            te_seabed_w_<basin>          claim weight (yearly)
 #            te_seabed_home_<basin>       flag: borders the basin
-#            te_seabed_policy(_prev)      1 Survey, 2 Sponsor, 3 Unilateral
+#            te_seabed_policy(_prev)      1 Measured, 2 Sponsor, 3 Unilateral
 #                                         (absent = 1; never seeded, so a
 #                                         revolution's winner inherits it)
 #            te_seabed_floor_<basin>      Sponsor's floor: the share a sharing
@@ -131,7 +131,7 @@
 # ============================================================================
 
 # Country scope. The country's variables, at its first recording; never the
-# policy (absent reads as Survey, so a revolution's winner inherits the
+# policy (absent reads as Measured Claims, so a revolution's winner inherits the
 # nation's own choice rather than a seeded 1).
 te_seabed_init_country = {
 	if = {
@@ -692,6 +692,19 @@ te_seabed_on_state_owner_change = {
 # No scope (on_monthly_pulse). The rush event, once a game; the sharing when
 # due (te_seabed_pass_due); the second half of the follow-state self-check.
 te_seabed_global_monthly = {
+	# The basins' grades (item 2 of the 2026-12-18 proposals): rolled once a
+	# game, the first month the system runs, into global variables, so a
+	# revolution or a save changes nothing. Rolled whatever the rule, so a
+	# rule switched on later finds them.
+	if = {
+		limit = { NOT = { has_global_variable = te_seabed_traits_rolled } }
+		set_global_variable = te_seabed_traits_rolled
+		te_seabed_roll_trait = { B = pacific }
+		te_seabed_roll_trait = { B = atlantic }
+		te_seabed_roll_trait = { B = indian }
+		te_seabed_roll_trait = { B = arctic }
+		te_seabed_roll_trait = { B = southern }
+	}
 	# The rule switched off after the system ran, then on again: levels built
 	# while it was off take a licence like an old save's (§ 2.9), so the
 	# stamps go and the next recording grandfathers them instead of leaving
@@ -1148,6 +1161,12 @@ te_seabed_weight_set = {
 		limit = { has_variable = te_seabed_relinq_$B$ }
 		set_variable = { name = te_seabed_w_$B$ value = 0 }
 	}
+	# A Deep Seabed Conservation Convention party, in a basin over the
+	# fishing-cost threshold: no weight there (built levels are grandfathered).
+	if = {
+		limit = { te_seabed_conservation_barred = { B = $B$ } }
+		set_variable = { name = te_seabed_w_$B$ value = 0 }
+	}
 }
 
 # Country scope: a coastal country that only waits (te_seabed_wpart, the
@@ -1530,6 +1549,12 @@ te_seabed_set_floor = {
 			multiply = te_seabed_floor_keep
 			floor = yes
 		}
+	}
+	# No floor keeps a conservation party's unbuilt claims in a basin over the
+	# fishing-cost threshold (te_seabed_conservation_barred).
+	if = {
+		limit = { te_seabed_conservation_barred = { B = $B$ } }
+		set_variable = { name = te_seabed_fprot_$B$ value = 0 }
 	}
 	set_variable = {
 		name = te_seabed_floor_$B$
@@ -3166,6 +3191,23 @@ te_seabed_world_totals = {
 		limit = { has_global_variable = te_seabed_full_$B$ }
 		remove_global_variable = te_seabed_full_$B$
 	}
+	# The basin over the fishing-cost threshold (te_seabed_over_$B$): the Deep
+	# Seabed Conservation Convention bars its parties' new licences here from
+	# the next sharing (te_seabed_conservation_barred), and a basin newly over
+	# it puts the convention on the UN's docket (item 18) while it is not in
+	# force.
+	if = {
+		limit = { te_seabed_basin_disturb_pct_$B$ >= te_seabed_conservation_threshold_pct }
+		if = {
+			limit = { NOT = { has_global_variable = te_seabed_over_$B$ } }
+			set_global_variable = te_seabed_over_$B$
+			te_seabed_un_on_threshold = yes
+		}
+	}
+	else_if = {
+		limit = { has_global_variable = te_seabed_over_$B$ }
+		remove_global_variable = te_seabed_over_$B$
+	}
 }
 
 # No scope. Each newcomer in basin $B$ in turn is saved as te_seabed_newcomer,
@@ -3226,9 +3268,20 @@ te_seabed_mark_claimed = {
 te_seabed_refresh_long_haul = {
 	remove_modifier = te_seabed_long_haul
 	set_variable = { name = te_seabed_long_haul_x value = 0 }
+	set_variable = { name = te_seabed_grade_x value = 0 }
+	set_variable = { name = te_seabed_grade_abs_x value = 0 }
 	if = {
 		limit = { te_global_commons_enabled = yes }
 		set_variable = { name = te_seabed_long_haul_x value = te_seabed_long_haul_mult }
+		set_variable = { name = te_seabed_grade_x value = te_seabed_state_grade }
+		set_variable = {
+			name = te_seabed_grade_abs_x
+			value = {
+				value = var:te_seabed_grade_x
+				multiply = -1
+				min = var:te_seabed_grade_x
+			}
+		}
 	}
 	every_scope_building = {
 		limit = { is_building_type = building_ocean_mine }
@@ -3240,6 +3293,24 @@ te_seabed_refresh_long_haul = {
 				multiplier = root.var:te_seabed_long_haul_x
 			}
 		}
+		# The basin's grade (§ "Basin grades"): one unit modifier for each
+		# sign, so the multiplier is never negative. Its one refresh site.
+		remove_modifier = te_seabed_basin_grade_rich
+		remove_modifier = te_seabed_basin_grade_poor
+		if = {
+			limit = { root.var:te_seabed_grade_x > 0 }
+			add_modifier = {
+				name = te_seabed_basin_grade_rich
+				multiplier = root.var:te_seabed_grade_x
+			}
+		}
+		else_if = {
+			limit = { root.var:te_seabed_grade_x < 0 }
+			add_modifier = {
+				name = te_seabed_basin_grade_poor
+				multiplier = root.var:te_seabed_grade_abs_x
+			}
+		}
 	}
 }
 
@@ -3248,8 +3319,8 @@ te_seabed_refresh_long_haul = {
 # ============================================================================
 
 # Country scope. The one policy change, from the panel's buttons, the AI and
-# the yearly pass (a non-claimant drops to Survey). $POLICY$: 1 Scientific
-# Survey, 2 Sponsor Contractors, 3 Unilateral Licensing. Influence is held by
+# the yearly pass (a non-claimant drops to Measured Claims). $POLICY$: 1 Measured
+# Claims, 2 Sponsor Contractors, 3 Unilateral Licensing. Influence is held by
 # a modifier while the policy stands; the weights follow at the next sharing.
 te_seabed_set_policy = {
 	set_variable = { name = te_seabed_policy_prev value = te_seabed_policy_value }
@@ -3264,11 +3335,11 @@ te_seabed_set_policy = {
 # modifiers, pays from its next monthly pulse); the two modifiers' one refresh
 # site. Unit modifiers with the cost as multiplier (seabed claims spec § 2.3),
 # cached so the monthly check can tell when it moves (the cache stays on
-# Survey, as the royalty's does: a multiplier's variable is never removed
+# Measured Claims, as the royalty's does: a multiplier's variable is never removed
 # where its modifier is applied). A multiplier reads ROOT:
 # every caller that adds one has ROOT = this country (its monthly pulse, the
 # policy buttons, the AI's yearly pulse); the yearly pass's forced reset to
-# Survey only removes.
+# Measured Claims only removes.
 te_seabed_refresh_policy_cost = {
 	remove_modifier = te_seabed_policy_sponsor_cost
 	remove_modifier = te_seabed_policy_unilateral_cost
@@ -3334,6 +3405,11 @@ te_seabed_monthly_country = {
 		te_seabed_record_country = yes
 		te_seabed_policy_cost_check = yes
 		te_seabed_fee_refresh = yes
+		te_seabed_reveal_trait = { B = pacific }
+		te_seabed_reveal_trait = { B = atlantic }
+		te_seabed_reveal_trait = { B = indian }
+		te_seabed_reveal_trait = { B = arctic }
+		te_seabed_reveal_trait = { B = southern }
 		if = {
 			limit = {
 				te_seabed_is_claimant = yes
@@ -3347,6 +3423,55 @@ te_seabed_monthly_country = {
 		limit = { has_variable = te_seabed_country }
 		te_seabed_policy_cost_check = yes
 		te_seabed_fee_refresh = yes
+	}
+}
+
+# ---- The basins' grades (item 2 of the 2026-12-18 proposals) ----
+# docs/systems/mod_systems/global_commons.md § "Basin grades". Each basin's
+# grade is its designed lean (te_seabed_trait_lean_<basin>) plus a roll of
+# -5 to +5, in whole percent of the Deep-Sea Mine's throughput, kept in
+# global_var:te_seabed_trait_<basin>. Model: seabed_model.roll_traits.
+
+# No scope (te_seabed_global_monthly, once a game).
+te_seabed_roll_trait = {
+	random_list = {
+		1 = { set_global_variable = { name = te_seabed_trait_$B$ value = -5 } }
+		1 = { set_global_variable = { name = te_seabed_trait_$B$ value = -4 } }
+		1 = { set_global_variable = { name = te_seabed_trait_$B$ value = -3 } }
+		1 = { set_global_variable = { name = te_seabed_trait_$B$ value = -2 } }
+		1 = { set_global_variable = { name = te_seabed_trait_$B$ value = -1 } }
+		1 = { set_global_variable = { name = te_seabed_trait_$B$ value = 0 } }
+		1 = { set_global_variable = { name = te_seabed_trait_$B$ value = 1 } }
+		1 = { set_global_variable = { name = te_seabed_trait_$B$ value = 2 } }
+		1 = { set_global_variable = { name = te_seabed_trait_$B$ value = 3 } }
+		1 = { set_global_variable = { name = te_seabed_trait_$B$ value = 4 } }
+		1 = { set_global_variable = { name = te_seabed_trait_$B$ value = 5 } }
+	}
+	change_global_variable = { name = te_seabed_trait_$B$ add = te_seabed_trait_lean_$B$ }
+}
+
+# Country scope (the monthly recording). A country learns a basin's grade
+# once it can claim there from its own coast (Abyssal Plain Mining and a home
+# coast in the basin) or once it holds a licence there; until then the panel
+# and the state's basin tile say "unsurveyed", and the AI's table leaves the
+# grade out. A variable, so a revolution's winner keeps what the nation knew.
+# Model: seabed_model.reveal_traits.
+te_seabed_reveal_trait = {
+	if = {
+		limit = {
+			NOT = { has_variable = te_seabed_surveyed_$B$ }
+			OR = {
+				AND = {
+					te_seabed_is_claimant = yes
+					has_variable = te_seabed_home_$B$
+				}
+				AND = {
+					has_variable = te_seabed_lic_now_$B$
+					var:te_seabed_lic_now_$B$ > 0
+				}
+			}
+		}
+		set_variable = te_seabed_surveyed_$B$
 	}
 }
 
@@ -3604,3 +3729,20 @@ te_seabed_follow_watch = {
 	}
 }
 
+
+# Country scope, ROOT = the country whose Arctic slope released methane
+# (te_seabed.9's options): every other country with Arctic coast holds it
+# against us. te_seabed_coast_arctic is the yearly weight pass's coast count.
+te_seabed_methane_relations = {
+	every_country = {
+		limit = {
+			NOT = { this = root }
+			has_variable = te_seabed_coast_arctic
+			var:te_seabed_coast_arctic > 0
+		}
+		change_relations = {
+			country = root
+			value = $VALUE$
+		}
+	}
+}

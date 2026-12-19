@@ -18,40 +18,10 @@ what only the game can show.
 
 ### In the building panel
 
-1. Research Muon-Catalyzed Fusion Reactors (era 12) and own an Extraplanetary Base. Its Transport in Space group offers
-   Fusion Tugs. Switch to it. The Launch Capacity line of the input tooltip shows −30%, and the input drops by 30%
-   (a level on Asteroid Mine buys 120 Launch Capacity a week at full staff and base throughput, 84 with Fusion Tugs).
-2. Research Space Elevator. Tethered Launch appears in the Launch to Orbit group without an elevator of your own. With
-   both upgrades the input is 40% of the base method's (48 a level on Asteroid Mine, 192 on Mining Colony).
 3. AI: in an observer run past 2100, AI Extraplanetary Bases take each upgrade within a few years of its technology and
    don't switch back. A base flipping between the two methods of a group means the default `most_profitable` scores
    them by something other than profit; give the groups `ai_selection = most_productive` and an `ai_value` ladder
    (`pmg_emissions_control`'s pattern).
-4. The Deep-Sea Mine's new figures: a level on Deep-Sea Mining at full staff employs 500 machinists, 400 engineers and
-   100 academics, and produces 320 Structural Metals, 230 Conductive Metals, 70 Tech-Critical Metals, 50 Base Metals,
-   50 Gold and 50 Chemical and Industrial Minerals a week at base throughput (the deposit mix of 2026-11-15). Its
-   profit tooltip at prices near base reads about £15,100 a level a week, against about £7,250 for an Extraplanetary
-   Base on Asteroid Mine in the same market.
-5. Saves from before the change: existing Deep-Sea Mines keep their levels and change outputs on load, and lay off
-   the half of their staff the new method no longer employs. Existing Extraplanetary Bases start on Chemical
-   Launch and Chemical Tugs, the groups' defaults. Watch for a base left with no method in a new group.
-6. Deep-Sea Mine support vessels: a mine on any extraction method shows a Support Vessels group on Motor Ship
-   Tenders, buying 40 Motor Ships a level a week at full staff and base throughput and no ships through its
-   extraction method. Research Modern Material Science: Magnetic Drive Tenders appear, and switching buys 20 Magnetic
-   Drive Ships instead and adds the Production Method Retooling modifier. A save from before the group starts its
-   mines on Motor Ship Tenders, the default; watch for a mine left with no method in it.
-7. AI: in an observer run past 2100, AI Deep-Sea Mines move to Magnetic Drive Tenders within a few years of Modern
-   Material Science and don't switch back. Mines that never move mean `most_productive` with `ai_value` 1000 / 3000
-   doesn't rank cost-only methods as `pmg_emissions_control` assumes (record it there too); mines flipping back and
-   forth mean the stickiness doesn't hold them.
-8. Building Registry (2026-11-24): with every Deep-Sea Mine on Deep-Sea Mining and Advanced Nanofabrication researched,
-   click the Deep-Sea Mine group in the mine's Registry row. A dropdown opens that offers Advanced Deep-Sea Mining,
-   and picking it switches every mine. Before the fix the group showed no dropdown until one mine had switched from
-   its own panel. Do it with a mine in a state without Digital Access too: the method is offered there as well.
-   Since 2026-12-05 the button also shows whenever the badge counts two methods or more, which brought back the
-   Construction Site's in a direct game (`scripting_best_practices.md` § "The Switch-All Button Misses a Method
-   That Hides When Unavailable"), so a missing dropdown here now means the badge reads 1.
-
 ## Seabed licences (§ 2)
 
 Spec: `docs/superpowers/archive/specs/2026-10-16-global-commons-design.md` § 2, and for the claims, the
@@ -88,106 +58,6 @@ even in that save, and the scale comes from those lines.
 
 ### Play-test list
 
-1. **The State Panel tile.** A coastal state of a country with Abyssal Plain Mining, the month after
-   the research (the first sharing): a **Seabed Licences** tile beside the Solar Collector and
-   Antimatter Facility tiles. Its rows are this state's (2026-10-17): Basin (its ocean by name; check
-   a Pacific, an Arctic and a Southern state against the Seabed tab's Free hover, which lists each
-   basin's states), Licences (the licences on its Deep-Sea Mine levels), Long-haul in red while any
-   of them is another basin's, Claims (our unused claims in its basin, the Seabed tab's Free figure
-   for that basin) and Weight. Each row's hover: the levels built and queued with local and distant
-   licences, and a "wait for a licence" line only when a level has none; the long-haul penalty
-   (matching Long-Haul Seabed Operations on the state's Deep-Sea Mine); the weight's coast (2, or 1 unincorporated),
-   port levels, naval share and policy factor, with our weight in the basin at the last sharing.
-   Check the basin's name renders in the Basin, Claims and Weight hovers (they splice it in), and
-   that the "wait for a licence" line renders its number (it reads the state inside a key named by
-   `AddLocalizationIf`, as the Grand Monument card's lines do). The Weight rows of our coastal states in a
-   basin should add up to about our weight there in the tile's hover (the basin line's "weight"), less
-   an Antarctic station's 5 in the Southern, and about the Weight row's own last line; under Unilateral Licensing or a scramble the naval share doubles. A
-   relinquished basin, or the Southern for an Antarctic Treaty party, reads 0 with a red line saying
-   why. A state just conquered has no basin until the next monthly update: Basin, Claims and Weight
-   are hidden until then. Tile hover (since the 2026-10-27 GUI audit, VAN-8): the country's licences
-   in use, its share and long-haul ones, and the room to build, then a pointer to the Seabed tab for
-   each basin's figures. The rows with a hover of their own show that row's text, not the tile's, with no
-   underline (2026-10-30).
-   No "Failed to fetch variable" in `debug.log` while hovering, on a coastal state that never had a
-   mine. **At 1080p no row ends in "…"**: "Southern" in the Basin row's 96 px value column, "Long-haul"
-   in the 96 px label column.
-1a. **The Ocean Basin tile (VAN-8b, owner 2026-10-27).** With Abyssal Plain Mining researched, open a
-   coastal state of another country (a participant in a sharing too, #1352), and one of a country that never took part in a sharing: an
-   **Ocean Basin: Pacific** (or the state's basin) tile, its hover naming "the Pacific Ocean" as the
-   Seabed tab names it. Before the research, and on a landlocked state, no tile. Your own coastal state,
-   once you have taken part, shows the full Seabed Licences tile instead, never both; another
-   participant's state never shows the Licences tile, whose words are written for you. A landlocked country with the
-   research and no coastal claimant anywhere still sees the basins the month it researches it
-   (`te_seabed_basins_set`, `te_seabed_global_monthly`). **Observer:** start an observer game (or
-   switch to observer) with a state panel open on a coastal state: no Ocean Basin tile, and no
-   `Scoped object of type 'country' is not valid` lines in `error.log` from `states_panel.gui`
-   (the tile tests `Not( GetMetaPlayer.IsObserver )` before its `GetPlayer` gate). In multiplayer,
-   a player without the research sees no tile even when another player has it.
-2. **The gate.** Build a Deep-Sea Mine in a coastal state: the building's requirements list
-   "Seabed Licences to spare: N (unbuilt: …)" with a tick, and a second line saying whether the next
-   level takes the state's own basin's licence or another's at -25%. Queue levels until the room is
-   0: the button greys with the line crossed, and a level already under construction keeps building.
-   An AI country stops queueing at its room (its government builder obeys `can_build_government`).
-   **Since 2026-11-22 the gate is the mine's `can_build_government`, not its `possible`** (the private
-   investment pass read `possible` 306,315 times a week, `docs/audits/late_game_performance.md`
-   § "The USA of 2024"). Check that both lines still show in the state's building list, and what the
-   production lens does at room 0: it hides a building whose `can_build_government` fails, so the mine
-   should drop out of the lens while the state's own list shows it grey with the reason. With the rule
-   on, private investors queue no Deep-Sea Mine (`can_build_private`), and auto-expand on a mine
-   should add no level if it builds through them (unverified); with the rule off they build as before.
-   **The deciding unknown for the gate's second branch** (a state with a level under construction
-   passes at room 0): does the engine re-check the building's rules for construction already queued,
-   and halt or cancel it when they fail? Test it: at room 0 with one level under construction, use
-   the console to take the country's last unbuilt share away (or watch a country whose share shrinks
-   at a January sharing) and see whether the queued level keeps building. If construction under way
-   is never halted, the branch is unnecessary and can go (`te_seabed_gate`). While it stays, it lets
-   one extra level in at room 0, in a state already under construction: that level must **wait
-   unlicensed** (the tile's In use doesn't count it, Room to build reads 0, and the button stays grey
-   everywhere, branch 2 included) until a share pays for it, never be recorded against no share. Check
-   that the same state can't take a third level the month after, and that the Arctic (or whichever
-   basin) never shows more licences than its pool in the Seabed tab's pool bar (its hover).
-3. **A level on a distant licence, the penalty and the swap.** Use up a basin's share (or build in
-   a basin where the country has only a distant claim): the next level records another basin's
-   licence, and within a month the state carries **Long-Haul Seabed Operations** at -25% × the
-   distant share of its licences (the Deep-Sea Mine's throughput breakdown shows it). When a local
-   licence frees up (a level demolished in the same basin, or a larger share at the January sharing),
-   the next monthly recording swaps it and the next monthly state pulse lowers or removes the
-   modifier.
-4. **A conquered state's licences arriving with it.** Take a state with Deep-Sea Mine levels in a
-   war: its records stay on it (variable inspector: `te_seabed_lic_*`), `te_seabed_holder` names
-   the conqueror, the conqueror's tile counts them as in use, and the loser's unbuilt shares are
-   untouched until the next sharing. Then demolish one of the conquered levels: its licence goes to
-   the conqueror's unbuilt share at the next monthly recording. The self-check above logs its
-   verdict on the first such conquest.
-5. **A level finished and conquered before its recording.** Queue a level, let it finish, and lose
-   the state in the same month: the loser's unbuilt share pays for it (it falls by one), not the
-   conqueror's.
-6. **The yearly sharing.** On 1 January (the first global monthly pulse of the year) every
-   claimant's share is worked out again: the Seabed tab's rows and the tile update. A country that
-   researches Abyssal Plain Mining mid-year gets its share at the next monthly pulse, not in January.
-   A country over its new share keeps every level it has (its room is 0), and builds again only when
-   it falls back under. No error in `debug.log` from the pass (`while`, `ordered_country`,
-   `change_relations`). A new claimant's mid-year sharing re-divides every pool, but charges no
-   Unilateral relations (they fall on the year's first sharing only).
-7. **The Seabed tab (layout A).** The Timeline Extended window shows a Seabed tab, the strip's fifth,
-   after the Colonial Empire, greyed (with its checklist) until the
-   country has taken part in a sharing. Choosing it shows the overview's six boxes two to a row (Room
-   to build, Our licences, Long-haul, Unused claims, Policy, Regime), each with its icon in an inset,
-   the three short policy buttons (Survey, Sponsor, Unilateral), the Ocean Basins table with "as of
-   <month year>" (all five basins: Free, the pool bar, Weight, +1 licence) and its legend, and How
-   Seabed Licences Work, collapsed. Check that switching tabs keeps exactly one tab shown. **At
-   1080p, no label ends in "…" or overflows its box**, the buttons and the overview's third lines
-   included; hover every cell and check each figure against the variable inspector. The pool bar's
-   five segments read left to right: our built mines (gold), queued (lighter gold), our claims
-   (green), rivals' mines (red), rivals' claims (the dark background).
-8. **The policy buttons and influence.** Sponsor Contractors needs and holds 50 influence plus 0.1
-   per unused claim (the country's influence breakdown lists "Seabed Policy: Sponsor Contractors" at
-   that figure, and it follows the claims month by month); Unilateral Licensing 1.5 times that, at
-   least 150. The current policy's button is greyed with "This is not already our policy" crossed. The new policy's weight shows at the next January sharing. Under
-   Unilateral Licensing, two claimants that both have coast in a basin lose 10 relations a year with each other
-   (−5 from each side of the pair: check that `change_relations` from each side moves the one
-   figure, so the year's loss is 10, not 20 or 5).
 9. **The AI's policy.** Over a few decades of an observer game past era 11: AI claimants move to
    Sponsor Contractors once the Deep-Sea Mine's metals (Structural, Conductive and Tech-Critical,
    weighted by its sales) sell above base price at home; Unilateral Licensing
@@ -205,78 +75,16 @@ even in that save, and the scale comes from those lines.
     influence modifier comes back at its first monthly pulse; the conquered and rebel-held states'
     records stay with the states. The month after the war ends a sharing runs (`on_civil_war_won`),
     so the winner's unbuilt shares are the nation's again, not the rebel claimant's.
-12. **Rule off.** A new game with `global_commons_disabled`: the Deep-Sea Mine builds without limit,
-    no tile, no Seabed tab, no Long-Haul modifier.
-13. **The rivals.** Click a basin's chevron: its claimants open under the row, largest share first,
-    each with a tiny flag (hover: the country's name; click: it opens) and a line of mines, claims
-    and weight share; six at most, then "and N other claimants"; our own row last with Relinquish
-    (or Claim Again). The rows fill at the first sharing after the update and change at each
-    sharing. No "Failed to fetch variable" while the list is open, in a basin with fewer than six
-    claimants (the empty rows hide, and their flags read no seat). Close it again: the flag is
-    `te_seabed_rivals_<basin>_open`, so every basin starts collapsed.
-14. **The holding fee after its grace.** Queue a Deep-Sea Mine level and keep it unbuilt (pause the
-    construction, or queue past your construction speed) across two January sharings: no fee after
-    the first, the fee from the month after the second (Our licences' third line turns red,
-    "−¤N.Nk a week"; the budget's expenses list "Seabed Holding Fee" and the Budget Breakdown counts
-    it under United Nations). Let the level finish: the fee stops at the next monthly pulse. A party
-    under the Regulated regime: its fee joins the World Development Fund's (or the UN budget's)
-    weekly total with its royalties.
-15. **Sponsor's protection.** On Sponsor Contractors, with unused claims in a basin a rival's
-    buildup is about to take: the next January leaves you at least three quarters of them (rounded
-    down); the overview's "Jan: lose ≤N" said so beforehand. Off Sponsor, they are divided again in
-    full ("Jan: re-divided"). A new claimant's mid-year sharing leaves a Sponsor country's January
-    figure unchanged. In a Scramble, protection lapses.
-16. **Relinquish and Claim Again.** Relinquish a basin from our own row: our claims there read 0 at
-    once, Sponsor Contractors' influence falls at the next monthly pulse, nothing is shared before
-    the next sharing (no mid-year sharing starts), and at that sharing the other claimants divide
-    them. Claim Again: our weight there counts from the sharing after; the licences on our levels
-    there are untouched throughout.
-17. **The five-year lock and its carve-outs.** Change policy: every other policy button greys with
-    "Five years have passed since we last changed our seabed policy" crossed and the year changes
-    are allowed from; the overview's Policy box reads "next change <year>". Then (a) let a rival
-    with coast in one of our home basins switch to Unilateral Licensing: our Unilateral button opens
-    at once; (b) run the influence into deficit: our Survey button opens. A revolution's winner
-    inherits the lock (the variable). The AI's yearly choice keeps to it.
-18. **The "+1 licence" readout and the Free hover.** In a basin where we claim, "+N" (navy) under +1
-    licence; build that much navy (or note a rival's change) and check the next sharing gives at least
-    one more licence there, all else equal. "full" in a basin with nothing left to win, "—" where we
-    claim nothing. Hover a basin's Free figure: "Build at full throughput in:" and up to five of our
-    incorporated coastal states there by name, then "and N more" (no stray header line, no state
-    listed twice), or the no-coast line where we have none.
 19. **AI holding fees, observer run.** Over a few decades of an observer game past era 11, read the
     AI countries' Seabed Holding Fee (budget, or `te_seabed_fee_cached`): it should stay small. The
     engine's builder knows nothing of the fee, so if AIs queue far ahead of their construction and pay
     much, lower the rate or lengthen the grace, never add an `is_ai` rule (spec § 8).
-20. **Sponsor's cost at scale.** In a late-game save, a great power on Sponsor Contractors with most
-    of a basin's claims: its influence bill (50 + 0.1 a claim, on pools of 500 to 1,500) should be noticeable but affordable;
-    tune `te_seabed_influence_per_claim` from the figures.
 21. **A lease at entry and at the sharing.** Sign a treaty with Lease Pacific Seabed Claims for 20
     claims to us: a day later our Pacific claims rise by up to 20 and the lessor's fall as much, and
     the overview's claims hover says how many are leased. Queue levels past our own claims: the
     leased count falls and the licences hover counts those built on the lease. At the next sharing
     the lease is topped back up to 20 less what we built on it, from the lessor's new share, and the
     lessor's own share is short by those licences, not ours.
-22. **An enforced lease from a war.** Win a war with Lease <Basin> Seabed Claims as a war goal: the
-    loser's claims pass at once. An AI presses it only against a country with claims there, and
-    only when it is short of claims itself.
-23. **A lease ends.** Break the treaty, or let it lapse: our unused leased claims stay until the
-    next sharing, then go back; the levels we built on it keep their licences, and the lessor's
-    share at that sharing still pays for them (a third party's share doesn't move). A new lease from
-    the same lessor is offered; one from another lessor in that basin is refused, with the tooltip
-    naming the old lease. A lessor annexed by a third country clears the record at the next
-    sharing. Re-sign with the same lessor before the next sharing: check the new lease's claims
-    arrive (the old lease's licences may still count against the new total until that sharing).
-24. **Administer Seabed Claims.** As an overlord with Abyssal Plain Mining, take the action on a
-    puppet or dominion that claims: its claims read 0 and ours rise by them, its liberty desire
-    rises and relations fall. A protectorate or personal union isn't offered it; Raise Subject
-    Payments' DLC isn't needed. Build on the passed claims: the subject's share at the next sharing
-    pays for those licences. End it: the passed claims stay until the next sharing, then the
-    subject keeps its own, less the licences built on them; take it again and nothing is lost or
-    gained.
-25. **Unincorporated coast.** A country whose only coast in a basin is unincorporated: the basin is
-    home, its weight hover shows the coast at half ("1.5 coast" for one incorporated and one
-    unincorporated state) with the ports in full, and the Free hover lists the unincorporated states
-    too: a level there works at full throughput.
 26. **AI leases and pacts, observer run.** Over a few decades past era 11, AIs lease out claims they
     aren't using and ask for them when short; a lessor shouldn't lease away claims it then needs
     (if it does, raise `te_seabed_ai_lease_margin`). AI overlords take Administer Seabed Claims on
@@ -284,11 +92,6 @@ even in that save, and the scale comes from those lines.
     returning it on the same subject year after year (will_propose below 25 liberty desire,
     will_break at 50): it should now cost a third party nothing, but it churns. Watch, too, AIs
     leasing out almost all their claims as soon as they have the technology (nothing queued yet).
-27. **Naval power projection in the claim weight** (seabed claims spec § 6.1). Hover a home basin's
-    weight: the naval term's figure is the military panel's naval power projection (twice it under
-    Unilateral Licensing or a scramble), divided by the scale (300). The "+1 licence" cell reads in the
-    same units. Build or modernise ships: the term rises at the next sharing; a large obsolete fleet
-    should now weigh less than a smaller modern one. Read the `seabed_power_projection` lines first.
 28. **A blockade cuts the Deep-Sea Mine** (seabed claims spec § 6.2). The building is now
     `city_type = port`, the field every blockade-affected vanilla building shares (fishing wharf,
     whaling station, shipyard, port, the naval buildings); nothing documents that it is the switch.
@@ -304,118 +107,8 @@ even in that save, and the scale comes from those lines.
     `blockade_level` is documented only as a comparison trigger, so if it can't be read as a value
     step the multiplier through an `if` chain (`blockade_level >= 0.25`, `0.5`, `0.75`, `1`).
     If (b) fails alone, keep the port and look for a mesh-free `city_type`.
-29. **The rush, announced** (seabed claims spec § 7: an event, `te_seabed.3`, then two feed
-    notifications, `common/messages/te_global_commons_seabed_messages.txt`). (a) A new game, the
-    month after the first coastal country researches Abyssal Plain Mining: every player gets "The
-    Seabed Rush Begins" as a pop-up, naming that country (that country's own text if it is us; a
-    landlocked country's if we have no coast), and no "turning to the ocean floor" headline for the
-    research. With the Global Commons rule off the headline comes as before and no event. An old
-    save past its first sharing gets nothing. (b) A later country's first share in
-    a basin on our coast where we have one: "A New Claimant in the <Basin> Ocean", naming it;
-    nothing for a basin we only claim from afar, nothing at the game's first sharing, nor when a
-    country wins back a share it lost. Message Settings lists both notices under Seabed Licences,
-    and muting them works. When two countries win their
-    first share at one sharing, check each notice names its own country (the scope is saved again
-    for each). (c) A basin's licences all held: "The <Basin> Ocean Is Fully Licensed" to each
-    player with a share there or coast on it (one with coast and no mines there too), once; destroy or downsize a level and refill it for the second.
-30. **Countries without the technology wait for their share** (owner, 2026-10-27; model:
-    `WaitingShareTest`). The month after the first country researches Abyssal Plain Mining, open its
-    Seabed tab: its share in each basin is what its weight wins against every coastal country's,
-    not the whole pool, and each basin's pool hover lists "Waiting for countries without Abyssal
-    Plain Mining" beside rivals' claims; the figures, with our mines and claims, add up to the pool.
-    The Weight % reads our weight against everyone's, those waiting included. A coastal country
-    without the technology gets no Seabed tab, no State Panel tile and no new-claimant notice; when
-    it researches the technology, the next month's sharing turns its waiting share into claims (its
-    tab opens, and a notice names it to the players already in the basin). Under the Regulated
-    regime, with the poorer parties still without the technology, the first claimant's share stays
-    within the open half. Check the yearly sharing's month doesn't hitch: it now weighs and
-    water-fills every coastal country, not only the claimants. Scientific Survey and the waiting
-    countries weigh at ×0.75 (the owner, 2026-10-27: ×0.25 gave Sponsor Contractors a 4× edge).
-31. **Long-Haul Seabed Operations on the building** (owner, 2026-10-27). A Deep-Sea Mine with
-    distant licences: the modifier is on the building, in its throughput breakdown, at -25% times
-    the state's share of distant licences (the tile's Long-haul row gives the figure), and no
-    longer on the state; the building's throughput falls by that much against a mine with none.
-    A save from before the move loses the state's copy at the next monthly update. The
-    multiplier is a state variable read through `root` (`resettlement_refresh_destination_readout`'s
-    pattern): check the figure stays right between monthly updates, not only on the day of one.
-32. **Build only on local claims** (the Seabed tab's checkbox, owner 2026-11-14; `te_seabed_local_only`,
-    `global_commons.md` § the gate). (a) **The checkbox.** The overview shows "Build only on local
-    claims", centred between the Long-haul / Unused claims row and the Policy / Regime row, unticked in a
-    new game and in an old save. Hover: what ticking does. Tick it: the box shows ticked at once (its
-    `checked` reads `te_seabed_local_only_disp`, vanilla's `button_checkbox_label` used in a mod panel
-    for the first time: if the tick never shows, the binding is the suspect) and the hover says it is on
-    and what unticking does. Another country's National Info Seabed tab has no checkbox and no blank
-    row where it would be (the overview's flow ignores the hidden slot). At 1080p the
-    label doesn't elide. (b) **The blocked build's line.** Ticked, in a coastal state whose basin has no
-    claim of ours to spare while another basin has some: the build button is greyed; the requirements
-    read "Seabed Licenses to spare: N" ticked and "No local claim to spare in the <Basin> Ocean, and Build
-    only on local claims is on. Untick it on the Seabed tab ..." crossed, the basin's name the one the
-    state's tile shows, and no "takes another basin's license" line. A state in a basin with local
-    claims reads "Local claims to spare in the <Basin> Ocean: N" ticked and the own-basin line. The
-    numbers render (they read `GetPlayer`, as the room line does). Untick: the first state builds again,
-    with the distant line. (c) **Private investment respects it.** Ticked, with one basin at local room
-    0 and claims elsewhere, watch a year of the investment pool's construction (and a Deep-Sea Mine set
-    to auto-expand): it queues no level in that basin's states, except at most one in a state with a
-    level already under construction (the gate's second branch). That one takes another basin's license
-    and shows in the Long-haul box, and after it nothing more is queued there until a local claim frees
-    up and replaces it. More than one such level in a basin at a time means the local room's distant
-    term isn't holding (compare `te_seabed_local_room_<basin>` with the basin's claims, levels and
-    distant licenses in the variable inspector). (d) **Nothing built or queued changes.** Tick and
-    untick with long-haul mines standing: the tile's licenses and the Long-haul box read the same at the
-    next monthly update. With distant licenses in a basin's states and no claim left there, no new level
-    is let in there until freed claims have replaced them (the line says none to spare while the Free
-    column shows claims: those go to the long-haul levels first). If construction already under way in
-    that basin stops while the box is ticked, the engine re-checks the gate (item 2's unknown): the
-    local room is then below 0 there, as the national room is under a waiting level. (e) A revolution's
-    winner keeps the setting (a variable); a country the player leaves to the AI builds as it did
-    before, ticked or not (the gate reads it only while the country isn't AI). (f) The setting can still
-    be beaten by a claim moving after a level was queued and before the monthly recording: a lease of
-    our claims entering force, Administer Seabed Claims taken on us, or a level in another basin with no
-    claim left (queued before the box was ticked) taking this basin's claim first. Such a level takes
-    another basin's license; it is expected, and the swap replaces it when a local claim frees up.
-33. **The pools at five times their size, and the deposit mix** (owner, 2026-11-15). (a) **An existing
-    save's first sharing.** Load a save with Deep-Sea Mines from before the change and pass a January:
-    every basin's pool on the Seabed tab reads five times what it did (Pacific 1,500, Atlantic 1,250,
-    Indian 1,000, Southern 750, Arctic 500), our licenses are unchanged, and our claims and the
-    waiting shares are about five times larger. No `TE_SELF_CHECK BROKEN seabed_cap` at that sharing
-    (its OK logs once a game, so a save that has passed a sharing before shows nothing). A standing
-    lease keeps its total: it is now a fifth of the share it was. (b) **The cost of
-    a share.** On Sponsor Contractors the influence held is about what it was for the same share of
-    a basin (50 + 0.1 a claim). (c) **Figures fit.** With four-digit pools, claims and licenses, no
-    figure on the Seabed tab, the State Panel tile or the rivals' rows elides or wraps
-    (`test_seabed_layout.py` sizes the boxes; this is the look). (d) **The mine.** Item 4 of the
-    rebalance list above; an old save's mines change output on load. (e) **AI, observer run past era
-    11.** AI claimants still take up Sponsor Contractors and ask for leases when the mine's metals
-    sell above base, now reading Structural and Conductive Metals as well as Tech-Critical. With five
-    times the claims, check they don't all sit on Sponsor Contractors for the protection term alone,
-    or lease claims out and ask for them back every year. (f) **The market at scale.** With several
-    countries building, watch Structural and Conductive Metals' prices: 5,000 levels on the era-12
-    methods make about 3.2M and 2.3M a week before throughput. (g) **Small shares.** A claimant with
-    fewer than five licenses' share in a basin (`te_seabed_share_min`) is not in the basin's claimant
-    list and raises no New Claimant notice; the first sharing under the new pools in an existing save
-    should not bring a burst of those notices. With many claimants, check the list still shows the
-    largest (it holds 40 at most). (h) **AI on Sponsor Contractors in an existing save.** If AIs that
-    held Sponsor Contractors drop to Scientific Survey in the January the pools change, the yearly
-    country pulse ran before the sharing (`global_commons.md`, Pools).
-
-### The Seabed tab after the GUI audit (2026-10-27)
-
-The Seabed tab's share of the GUI and localization audit (`docs/audits/gui_audit/space_seabed.md`, SEA-1 to SEA-6). No self-check: each item fails visibly.
-
-1. **The policy buttons as modifier lines (`GetStaticModifier('te_seabed_policy_<policy>_display').GetDesc` inside a scripted GUI's effect tooltip; four `script_only` modifier types: new).** Hover each of the three policy buttons: a short line, then engine-rendered modifier lines (Scientific Survey: claim weight −25%; Sponsor Contractors: the claim floor, +75%; Unilateral Licensing: naval weight +100% and relations −10), then the influence it holds and the five-year lock. Each line has its name and a sign-colored figure, not a raw key. The figures must match the table in the player guide (`02-timeline.md`, Seabed licences).
-2. **The overview's Policy and Regime boxes.** Policy says what ours does to us now (its weight factor, the influence it holds) and when it can next change, with an exception (a newly binding Law of the Sea, a Scramble) only while one applies. Regime gives the regime in force in one line and links the new Seabed Regime concept, whose description holds all three regimes.
-3. **The claimant list (a datamodel of the player's `te_seabed_rk_list_<basin>`, each item a capital whose `State.GetCountry` reads the rival's own script values: new; audit SEA-3's later step, the owner, 2026-10-27).** Open a basin with three or more claimants: every other claimant has a row, largest share first, with no "and N other claimants" line: its flag (hover: the name; click: the country), its name elided at the column's edge, then Mines, Claims and Weight under the heads, matching what the rival's own Seabed tab shows (switch to it, or compare the basin's totals); our row follows, reading "Us" with our figures and Relinquish or Claim Again in the last cell. On a save from before the change, the lists fill at the next sharing (January, or the month after a new claimant appears or a civil war is won). If the figures read 0 for every rival, the values are being evaluated in our scope, not the rival's; if the rows are blank or repeat one country, the datamodel chain failed: in either case go back to the six fixed seats and their scripted lines (git history before audit SEA-3's later step).
-4. **Basin hovers.** The +1 licence column's per-basin hover no longer repeats "often more than needed" (the head's hover says it once); the Pool head's hover names what the legend lacks; the state panel's weight line reads "the Southern Ocean".
-
 ### Engine facts the build assumes, unverified
 
-- `level_after_queued_constructions` counts a Deep-Sea Mine that is queued but has no level yet (a
-  new building under construction), and `every_scope_building` sees it (the Solar Power Receiver's
-  slots assume the same).
-- A state keeps its variables across a change of owner (self-check above).
-- `ordered_country` with `position = 0` takes the highest `order_by` value (the largest remainder
-  first).
-- `change_relations` changes the pair's one relations figure from either side (item 8).
 - Answered 2026-11-22 (the owner's USA of 2024, `docs/audits/late_game_performance.md` § "The USA of
   2024"): the room walk was not affordable in `possible`, which the weekly private investment pass read
   306,315 times in a week, 779 s of the week's tick. The gate is now the mine's `can_build_government`,
@@ -430,44 +123,6 @@ The Seabed tab's share of the GUI and localization audit (`docs/audits/gui_audit
   basin whose states hold more distant licenses than its claims, and the fallback is to count only
   unrecorded levels in the second branch's room, which leaks one long-haul level a month while a
   construction runs there (`test_seabed_local_only.py`'s plain-count control).
-- The engine's government builders (the player's, the AI's) obey `can_build_government`, as vanilla's
-  Skyscraper relies on for its site rule, and `is_ai = no` reads false for a country the player has
-  left (item 32).
-- `is_revolutionary` reads true for a revolution's side in a civil war (the AI's policy choice skips
-  it).
-- The rivals list rests on four reads nothing in the mod has shown for this shape: an
-  `ordered_country` with `check_range_bounds = no` and no `max` visits every match (Cultural
-  Hegemony's leaderboard relies on it); a custom tooltip printed in a ranked country's scope reads
-  that country's figures through `THIS.GetCountry.MakeScope.ScriptValue` (the Space Race launch
-  windows' lines use it); `var:x > root.var:x` compares two countries' variables in a trigger (the
-  Unilateral carve-out); and a state saved with `save_temporary_scope_as` inside a tooltip-only
-  `ordered_scope_state` prints through `SCOPE.sState(...)` (the UN mission list's pattern, used for
-  countries). Items 13, 17 and 18 test them.
-- A Lease Seabed Claims article's `on_entry_into_force` runs with `scope:article_options`'
-  `source_country` and `target_country` bound (the guard skips the designer's preview pass), and a
-  day later the lessee's `every_scope_treaty` / `every_scope_article` walk finds the article with
-  `target_country = scope:x` and reads `input_quantity` (self-check `seabed_lease_entry`).
-- `quantity_max_value` reads ROOT as the source, as vanilla Money Transfer's `fixed_income` does.
-- A notification keeps the saved scopes as they were when it was posted, so
-  `te_seabed_claimant_notice`, which saves `te_seabed_newcomer` again for each newcomer of a
-  sharing, names the right one in each (item 29 b).
-- `city_type = port` is what makes a building blockade-affected (item 28). The defines speak of
-  "buildings affected by blockades (such as fisheries and shipyards)"; the six vanilla
-  `city_type = port` buildings include both, across four building groups.
-- `naval_power_projection` reads as a number in a script value (`value = naval_power_projection`).
-  The engine docs list it only as a comparison trigger (`docs/engine/triggers_parsed.txt`) and
-  `event_targets_summary.txt` lists `navy_size` but not it; vanilla reads it only as a
-  comparison's right-hand side (`naval_power_projection > root.naval_power_projection`,
-  `brazil_navy.txt`; `c:JAP.naval_power_projection`, `ryukyu_rivalry_buttons.txt`), which suggests
-  a value link (self-check `seabed_power_projection`).
-- A no-approval pact action's `accept_effect` runs with ROOT the overlord and
-  `scope:target_country` the subject, as vanilla Rivalry's does, and `has_diplomatic_pact` sees the
-  pact from the subject's side (self-check `seabed_pact_read`); `every_direct_subject` visits an
-  overlord's direct subjects.
-- The policy cost's multiplier, `var:te_seabed_policy_cost_cached`, reads the variable on ROOT, and
-  every caller that adds the modifier has ROOT = the country (item 8: the figure in the influence
-  breakdown).
-
 ## The UN layer: the Law of the Sea, the Antarctic Treaty and the anti-satellite moratorium (§ 3, § 4, § 6.5)
 
 The UN's part of the Global Commons (`docs/superpowers/archive/specs/2026-10-16-global-commons-design.md`
@@ -501,69 +156,25 @@ types, and every trigger, docket item and vote follows a pattern already seen in
 
 ### The Law of the Sea and the seabed
 
-- [ ] With the Law of the Sea in force and nobody holding Abyssal Plain Mining, the Seabed section
-      reads the regime as Open, and Our Obligations shows no seabed lines under the convention.
-- [ ] The first country researches Abyssal Plain Mining; at the next yearly pass the regime is
-      Regulated and every country with the technology gets "The Law of the Sea Regulates the Seabed".
-- [ ] The convention's hover (Table a Resolution, Our Obligations, the ITLOS icon) lists the seabed
-      terms.
-- [ ] A party with Deep-Sea Mines pays royalties: Our Obligations shows "Royalties: N a week",
-      N ≈ 1,484 × its levels, and the Budget panel's Breakdown counts them under United Nations.
 - [ ] With the World Development Fund standing, its pot (the chamber's Fund row) grows by the
       royalties; without it, the UN budget does.
-- [ ] A poorer party sees "Reserved half" in Our Obligations; a richer one does not.
-- [ ] A party switches to Unilateral Licensing: +10 infamy, −5 standing (Our Record: "we licensed
-      seabed mining on our own terms"), +10 case strength, and "Defected" in Our Obligations; no
-      royalties from the next month.
-- [ ] It switches back to Sponsor Contractors: "Returning: a party again in 60 months", counting down;
-      switching to Scientific Survey in between does not restart it.
-- [ ] A member that refused the convention switches to Unilateral Licensing: no infamy, standing or
-      case cost.
-- [ ] Two great powers on Unilateral Licensing: at the next yearly pass the regime is a Scramble
-      ("A Scramble for the Seabed"), and royalties stop. One leaves: two yearly passes later the
-      regime is Regulated again.
-- [ ] Under the disabled United Nations rule the regime stays Open.
 - [ ] A revolution's winner that was a party pays royalties again the month after the war, and
       keeps a defection's cooldown.
 
+### The Deep Seabed Conservation Convention (deep sea mining, item 3)
+
+- [ ] With the convention in force and a basin over 5% fishing cost, a party's unused claims in that
+      basin go at the next sharing and its built levels keep their licences (the hidden weight and
+      floor; nothing on screen fails if the bar is missed but the January loss figure).
+- [ ] An observer run where a basin passes 5%: the docket raises it (`un_events.44`), and coastal
+      fishing nations vote for it while licence holders vote against (the AI lean).
+
 ### The Antarctic research station and the Antarctic Treaty
 
-- [ ] With Space Exploration, the decision Open an Antarctic Research Station is offered (under the
-      Global Commons rule only); taking it shows +2% research speed and +25 innovation cap, and an
-      upkeep of 0.1% of GDP a year, at least 1,000 a week, under Space Race in the Breakdown.
 - [ ] The AI opens stations: great and major powers with the surplus, smaller powers only with a
       coast south of the tropics or as treaty parties, none in default. About thirty countries is the
       target (the real number); far more means the weights in `te_decision_open_antarctic_station`
       need lowering.
-- [ ] The first station puts the Antarctic Treaty on the docket (the chamber's last item: "the first
-      Antarctic research station of X, and the Antarctic Treaty"); a human member with Space
-      Exploration is offered it first.
-- [ ] The treaty carries: the ATS icon lights, parties gain +2% prestige (×E), a party with a station
-      gains "Station science shared" (+3% research speed) at its next monthly UN review, and the
-      Policy row of Why Authority Is Moving rises by about 0.25 × each party's weight.
-- [ ] A party holds no new Southern seabed licences in the seabed section; its built Southern levels
-      keep theirs.
-- [ ] A party denounces it by decision: +10 infamy, −5 standing ("we denounced the Antarctic Treaty"),
-      +10 case; the treaty's line leaves Our Obligations; leaving and rejoining the UN does not
-      re-ratify it.
-- [ ] Two great powers outside the treaty hold Southern licences: within a month the treaty lapses,
-      every member gets "The Antarctic Treaty Lapses", the ATS icon goes dark, and the docket does not
-      raise it again while the condition holds.
-- [ ] Closing the station removes its modifiers and the treaty's station term at the next review.
-- [ ] A revolution's winner keeps its station (research and upkeep back the month after the war).
-
-### The Moratorium on Destructive Anti-Satellite Tests
-
-- [ ] Before any strike the moratorium's chamber row says a strike must have been made.
-- [ ] After a strike the docket takes it up (score 55; "a destructive anti-satellite strike by X, and
-      the Moratorium on Destructive Anti-Satellite Tests"); the striker is never offered it and cannot
-      table it for two years.
-- [ ] It carries: the UNODA icon lights, parties gain +5% prestige (×E).
-- [ ] A party's own strike costs twice the infamy and twice the case strength (the strike's tooltip).
-- [ ] Once a year a party with a debris-removal method books "a party to the anti-satellite
-      moratorium kept orbit clean" in Recent Entries, and the Delivery pillar rises by about
-      0.25 × its weight.
-- [ ] Under the disabled Space Race rule the row is hidden and the docket never raises it.
 
 ## Launch windows (§ 5)
 
@@ -597,27 +208,6 @@ Logged once a game each. Nothing logged means the premise never came up (no chem
 
 ### Checklist
 
-1. **The panel before a window.** With the bar below the goal: no Staged in Orbit line; Mission Control's Next Windows lists
-   Mars and the five asteroids with "window in N months" (or "window open"), in that order, and nothing for a world already
-   claimed. With Muon-Catalyzed Fusion Reactors it reads one line, "Fusion drives: no launch windows". The months agree with the
-   report (Mars) and with option b's `wait_by_date`.
-2. **Fleets staged in orbit departing when the window opens.** Option a, with every stage-1 window closed (option b says which):
-   the overview shows Staged in Orbit: 2.5 fleets, its hover lists each destination's next window, one fleet a month while open,
-   and what Asteroid Mining and fusion drives change. Nothing is founded while every window is closed. When the first window
-   opens, one colony is founded that month and the bar drops by one goal; the next month another, while the window stays open
-   and a goal is left; what is left waits. Founded worlds belong to the open body only.
-3. **A setback while fleets are staged.** With 2.5 fleets staged, fire a setback (`event te_debug_space_race.1` option j while
-   solar colonization is the most advanced running milestone, or wait for the roll): the bar loses the option's months of
-   progress at the recorded pace, as its tooltip says, and never more than one goal, so the staged fleets survive.
-4. **An off-window launch after Asteroid Mining.** Research Asteroid Mining, Standard approach, every stage-1 window closed and
-   staged progress above one goal. Next Windows gives each closed destination today's premium and the verdict, months saved (to
-   the stage's next window, option b's `stage_wait`) against months cost (goal × premium ÷ pace). A colony is founded off-window
-   exactly when a line says "our approach would launch now", at the cheapest such destination, and the bar drops by goal × (1 +
-   its premium). The month after a Mars window closes, Mars is about +43%; with the next asteroid window more than a year away,
-   a pace above about 8 a month launches there on Standard (about 4 on Ambitious). On Safe every line says the Safe approach
-   waits, and nothing launches off-window.
-5. **Fusion drives end the windows.** With Muon-Catalyzed Fusion Reactors a full bar founds a colony in its first month, any
-   month, at the plain goal.
 6. **Stage change with fleets staged.** Let a rival take the stage's last world while fleets are staged: the staged progress
    carries into the next stage, whose goal is higher, and leaves in that stage's windows. When the last of the 34 worlds goes,
    any staged progress is gone and the entry finishes.
@@ -625,25 +215,8 @@ Logged once a game each. Nothing logged means the premise never came up (no chem
    switch the Space Program off Solar Colonization (the entry fails) and back on. The entry reopens with an empty bar; on its
    first running month the bar holds 2 goals (the half-built colony is gone). The same after a revolution's winner inherits
    the programme, and after dropping below major power and back.
-7. **Mercury.** In stage 3 with Mercury unclaimed and Saturn closed, a full bar founds Mercury at once; Saturn's sites wait for
-   their window.
 8. **The AI.** An AI power in the top three running colonization founds colonies only in windows before Asteroid Mining (check
    its colony months against option b's log or the report); its funding doesn't drop to zero while a bar waits.
-9. **Old save.** Load a save from before launch windows with colonization running: the panel shows no destination lines until the
-   1st of the next month (the cache is built then), and nothing errors in `error.log` about `sr_window_*` globals.
-10. **Optional flavour skipped.** The colony events don't mention the arrival month (spec § 5.3's "the fleet reached Mars in
-    November"); nothing to check.
-
-### Engine facts this rests on, unverified
-
-- The global `on_monthly_pulse` reads the new month's `te_history_month_index` (inferred in `scripting_best_practices.md`);
-  if not, the entry's own refresh still corrects the cache before any launch (`sr_launch_windows_ensure_cache`). The
-  `window_gate` self-check reads the date directly and would show a stale cache.
-- `floor = yes` and two-decimal literals (`24395.26`) in script values decode exactly; `test_launch_windows.py` reads the
-  generated chains back for every month 1900–2136 with the same arithmetic.
-- `ExecuteTooltip` as a textbox's text, with `custom_tooltip_no_bullet` lines reading `THIS.GetCountry.MakeScope.ScriptValue`
-  (the Cultural Hegemony leaderboard does the former; the line format is the UN chamber's).
-
 ## Orbital debris and the anti-satellite strike (§ 6)
 
 Spec: `docs/superpowers/archive/specs/2026-10-16-global-commons-design.md` § 6.1–6.4 and § 7's
@@ -665,15 +238,6 @@ decision Begin Orbital Debris Removal and wait a month.
 
 ### Play-test items
 
-1. **The Mission Control row.** On any running milestone's panel, in the journal and on the
-   Timeline Extended window's Space Race tab: "Orbital Debris: N (tier)" below the Estimate.
-   Hover: the two pools, the costs at this level, the ribbon line from Hazardous, the cascade
-   line from Kessler Cascade, and the cleanup line (the world's removal, how many countries,
-   the largest cleaner's name, ours), or the "Nobody is removing debris" line. Check the
-   largest cleaner's name renders (it reads the global `te_debris_top_cleaner` through
-   `GetGlobalVariable(...).GetCountry.GetName`, a form proven in loc but not in this row), and
-   that the row never pushes the panel wider. In solar colonization's passive mode the row
-   is the first thing in Mission Control: check the section doesn't look cramped.
 2. **The penalty.** With the console at Hazardous (60): a country with a Space Program shows
    Orbital Debris in its modifiers at multiplier 60 (setback risk +60%, pace −18%), the
    panel's risk and pace move with it, and an Extraplanetary Base, Space Elevator, Orbital
@@ -683,37 +247,6 @@ decision Begin Orbital Debris Removal and wait a month.
    country modifiers scale with throughput; if they don't, the Battlestation's penalty only
    saves upkeep, and should move to a unit modifier instead). A country with none of those
    buildings has no Orbital Debris modifier.
-3. **A ribbon strike** (play-test list of the spec). Own a Space Elevator, console to
-   Hazardous, option g: the event Ribbon Strike, its picture, both option tooltips stating the
-   −50% for 6 or 2 months, the repair option showing its treasury cost. After either option
-   the elevator building shows Ribbon Strike, and option g again does nothing until it ends.
-   Each option's effects give Ribbon Strike for 182 or 61 days, not 0, and it ends about six or
-   two months on (both were `{ value = N }` script values, which `add_modifier` reads as 0 days,
-   until 2026-10-23).
-4. **A Kessler cascade cleared by Fusion Sweepers** (play-test list of the spec). Console to
-   Kessler Cascade (90), research Muon-Catalyzed Fusion Reactors, own a Space Elevator of ten
-   levels, take Begin Orbital Debris Removal: the Space Program switches to Fusion Sweepers,
-   the hover shows our removal near 1.0 a month, the index falls under 75 within about
-   15 months and to near the background level within about 8 years, and Orbital Cleanup gives
-   about +10% prestige. With Active Debris Removal alone the index must stay at 75 or above.
-5. **The ceiling.** Console to Kessler Cascade, then strike several times (or option c again):
-   the index stops at 100, and the high pool keeps its share (the low pool gives way).
-6. **The anti-satellite strike.** At war with a country that has a Space Program: the action
-   Anti-Satellite Strike appears in its diplomatic actions (and in the lens bar, with its
-   missile-and-satellite icon), greyed with each failing requirement's line until all hold. The
-   confirmation box lists the network penalty (and its six-month and half-strength cases),
-   the infamy, the case strength, the relations and the debris. After the strike: the target
-   holds Orbital Network Disrupted for a year (half strength with a Battlestation, six months
-   on the Mars Mission or higher), we gain 5 infamy, Our Record on the UN tab shows
-   Anti-satellite strikes 15 (with a UN), every other country in orbit likes us 30 less, the
-   index rises by 12, both notifications read correctly (ours and the third party's), and the
-   action is greyed against that target for 12 months for every country. Hover the target's
-   Orbital Network Disrupted: it expires a year on (six months on the Mars Mission), not at once
-   and not never (its duration was a `{ value = N }` script value until 2026-10-23).
-   As the target (2026-11-10, #1559): Our Satellites Destroyed (`te_orbital_debris.2`) opens at
-   once, names the striker, and its option's tooltip shows Orbital Network Disrupted with the
-   length and strength the modifier list shows. Note whether the action's own message also
-   reached us as the target; if it did, the event can drop to a card (remove `popup = yes`).
 7. **The AI and the strike.** In an observer run with a late war between space powers: an AI
    strikes only an enemy with more in orbit than itself, rarely, and almost never once the
    index is 50 or more unless it is losing. An AI should never strike a country with no
@@ -724,26 +257,9 @@ decision Begin Orbital Debris Removal and wait a month.
    most_productive` with cost-only methods is unobserved), or turns removal on by itself at
    a low index. Either flip-back or always-on is survivable; flip-back with re-taking every
    month is the one to fix (a `cooldown` on the decision, or `ai_value` on the methods).
-9. **Event `.31`** (The Kessler Threshold) at Cluttered or above, for a programme outside
-   Orbital Flight: the description names the tier, and its options add progress to every
-   running milestone.
-10. **The game rule off.** Space Race disabled: no Orbital Debris row (no panels), no strike
-    action, no decision, and the Space Program's Debris Removal methods other than None are
-    unavailable (the rule's `disable_pm_*` flags; the mod's first use of them).
 11. **A revolution.** A country holding Orbital Debris and Orbital Cleanup loses a civil war
     to its rebels: the winner has both back after its next monthly pulse, and a struck
     country's 12-month cooldown carries over. A country still under Orbital Network Disrupted
     that loses one has it back the next month, at the strike's strength, expiring within a month
     of when the strike's would have (`te_asat_rebuild_disruption`'s ladder of 30-day literals;
     it passed a computed duration, read as 0 days, until 2026-10-23).
-
-### Art
-
-Painted in icon batch 6 (2026-10-27); until then each borrowed another icon or a `cat_*` glyph.
-
-| Where | Shows | File |
-|---|---|---|
-| `te_asat_strike_action`'s `texture`, and the lens bar's copy | an interceptor missile striking a gold-foil satellite in a burst of fire | `gfx/interface/icons/diplomatic_action_icons/te_asat_strike_action.dds`, `lens_toolbar_icons/te_asat_strike_action.dds` |
-| `pm_debris_active_removal` | a spacecraft gripping a dead satellite with a jointed arm | `gfx/interface/icons/production_method_icons/pm_debris_active_removal.dds` |
-| `pm_debris_laser_broom` | an observatory dome, its tube aimed at a small fragment | `gfx/interface/icons/production_method_icons/pm_debris_laser_broom.dds` |
-| `pm_debris_fusion_sweepers` | a rocket towing a net of rocks | `gfx/interface/icons/production_method_icons/pm_debris_fusion_sweepers.dds` |

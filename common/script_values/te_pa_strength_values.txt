@@ -4,8 +4,9 @@
 #
 # A point of a holding at strength s costs its base price x (1 + (s/25)^2): x1 at 0, x2 at 25, x5 at 50, x10 at 75, x17
 # at 100. Its upkeep a quarter is its base upkeep x (1 + s/25): x1 at 0 to x5 at 100. Prices and upkeeps are sums in
-# 1836 pounds times how many times richer the world is than in 1836 (te_pa_world_factor_value); the captured regulator's
-# are Connections and take no factor. Each holding names its te_pa_<h>_ceiling_value, te_pa_<h>_base_price and
+# 1836 pounds times the price level of the actor's home (te_pa_price_factor_value, #2747: half its GDP per person over
+# the world's in 1836, half the world's median GDP per person over 1836's); the captured regulator's are Connections
+# and take no factor. Each holding names its te_pa_<h>_ceiling_value, te_pa_<h>_base_price and
 # te_pa_<h>_base_upkeep in its own values file; the concession's are te_pa_cn_* in te_pa_abroad_values.txt.
 #
 # Base prices and upkeeps: the working (§ 6.3's target, from /mnt/d/vic3te-data/pa-balance-2026-11-28/data/
@@ -29,6 +30,12 @@
 #   | median (707)               | 30                                   | ~20                | ~140                |
 #   | upper quartile (7,767)     | 100 (its ceilings bind first)        | ~1.8               | ~13                 |
 #   | top twentieth (42,056)     | 100                                  | ~0.3               | 8.3 (3 a quarter)   |
+#
+#   Re-checked for the price level (#2747, 2026-12-18, the owner's saves): the 1882 save's world GDP over 1836's is
+#   2.56, not 3. Its 84 AI firms' incomes over their homes' price levels give a median of 742 1836 pounds (25th 200,
+#   75th 5,445, 95th 65,749), against 722 over the world factor and the 707 above, so the base price and upkeep stand.
+#   The share of AI firms whose income keeps one holding at 40: 71% in 1909, 57% in 1994, 47% in 2009, 37% in 2062
+#   (63%, 35%, 14% and 5% at the world factor).
 
 # A first guess (§ 6.3, the owner's table): the point price's curve, 1 + (s / this)^2.
 te_pa_point_curve_div = 25
@@ -40,6 +47,8 @@ te_pa_buy_income_share = 0.5
 te_pa_buy_reserve_years = 1
 # A first guess (§ 6.3, mine): at most this many points a holding a quarter.
 te_pa_buy_points_quarter = 3
+# A first guess (#2747): Funds at this share of the cap or more count as at it (te_pa_st_at_cap).
+te_pa_st_cap_share = 0.95
 # A first guess (mine): at most this many points a holding at the turn's roll-over (te_pa_strength_rollover).
 te_pa_rollover_points = 10
 # A first guess (§ 6.3): a holding above its ceiling loses this many points a year until it is at it.
@@ -72,6 +81,20 @@ te_pa_world_factor_value = {
 	if = {
 		limit = { has_global_variable = te_pa_world_factor }
 		value = global_var:te_pa_world_factor
+	}
+}
+
+# Any scope, scope:te_pa_home the actor's home country (every turn, quarter and action saves it): the multiple its
+# prices and upkeeps take on their 1836 pounds, its home's price level (te_pa_price_lvl_value, #2747). With no home
+# saved, the goods half's multiple alone (te_pa_goods_factor_value), the world's development.
+te_pa_price_factor_value = {
+	value = 0
+	if = {
+		limit = { exists = scope:te_pa_home }
+		scope:te_pa_home = { add = te_pa_price_lvl_value }
+	}
+	else = {
+		value = te_pa_goods_factor_value
 	}
 }
 
@@ -166,10 +189,17 @@ te_pa_st_income_quarter = {
 	min = 0
 }
 
-# The quarter's buying budget in Funds: half of that income.
+# The quarter's buying budget in Funds: half of that income. At its Funds cap (#2747, the owner's ruling of 2026-12-18:
+# "if they are at cap, they should spend all their money, not none of it"), nothing is kept back, so half of the
+# quarter's income read 0 however much it held: there it spends what it holds above its reserve, as the roll-over does
+# (te_pa_st_pay_value holds every step to its Funds less the reserve), within the points a quarter and the ceilings.
 te_pa_st_budget_value = {
 	value = te_pa_st_income_quarter
 	multiply = te_pa_buy_income_share
+	if = {
+		limit = { te_pa_st_at_cap = yes }
+		value = te_pa_v_funds
+	}
 	min = 0
 }
 
@@ -188,6 +218,12 @@ te_pa_st_reserve_value = {
 	value = 0
 	if = { limit = { te_pa_v_cartel > 0 } add = te_pa_v_cartel_upk }
 	if = { limit = { te_pa_v_press > 0 } add = te_pa_v_press_upk }
+	# The late-era holdings (te_pa_late_values.txt).
+	if = { limit = { te_pa_v_lch > 0 } add = te_pa_v_lch_upk }
+	if = { limit = { te_pa_v_sec > 0 } add = te_pa_v_sec_upk }
+	if = { limit = { te_pa_v_lob > 0 } add = te_pa_v_lob_upk }
+	if = { limit = { te_pa_v_dat > 0 } add = te_pa_v_dat_upk }
+	if = { limit = { te_pa_v_off > 0 } add = te_pa_v_off_upk }
 	# Step 3: a town's, foundation's and laboratory's are every record's (te_pa_rec_<h>_upk, the kind's sum, written
 	# after each walk while it holds several), else the loaded record's.
 	if = { limit = { te_pa_v_found > 0 } add = te_pa_rec_upk_found_value }

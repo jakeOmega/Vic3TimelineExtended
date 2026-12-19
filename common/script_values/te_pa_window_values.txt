@@ -6,9 +6,10 @@
 # ScriptContainer.MakeScope.ScriptValue('<name>'). Every read is the row's own copy of its firm, which is the state's
 # view of it: a secret holding's strength is 0 on the row (a captured regulator's, te_pa_reg_shown_value; pa7: a cartel
 # is always known, so its own strength is copied), so it ranks 0 and draws no card.
-# Four values read the country's lists the page shows already, each line of them public: its concessions abroad
-# (te_pa_ab_out, a concession kept quietly left out) and its ledger lines (te_pa_ledger_view, a line still secret left
-# out). The cartel suit's (te_pa_page_case_*) read the row's firm itself, since a chance the player acts on is read
+# Four values read lists the page shows already, each line of them public: its concessions abroad (the firm's own
+# rows of its country's te_pa_ab_out, te_pa_ab_mine: issue #2383; a concession kept quietly left out) and its ledger
+# lines (te_pa_ledger_view, a line still secret left out). The cartel suit's (te_pa_page_case_*) read the row's firm
+# itself, since a chance the player acts on is read
 # live (gui_style_guide.md), and only its values as the state can know them. Nothing here is stored; the page reads
 # each while it is shown.
 #
@@ -100,6 +101,64 @@ te_pa_row_holding_rank_press = {
 		value = 1
 		if = {
 			limit = { has_variable = te_pa_r_press_st var:te_pa_r_press_st >= 1 }
+			value = 2
+		}
+	}
+}
+
+# The late-era holdings (te_pa_late_effects.txt): their cards follow the seven slots, so their rank is only the card's
+# status (1 held, 2 unpaid or above its ceiling).
+te_pa_row_holding_rank_lch = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_r_lch var:te_pa_r_lch > 0 }
+		value = 1
+		if = {
+			limit = { has_variable = te_pa_r_lch_st var:te_pa_r_lch_st >= 1 }
+			value = 2
+		}
+	}
+}
+te_pa_row_holding_rank_off = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_r_off var:te_pa_r_off > 0 }
+		value = 1
+		if = {
+			limit = { has_variable = te_pa_r_off_st var:te_pa_r_off_st >= 1 }
+			value = 2
+		}
+	}
+}
+te_pa_row_holding_rank_dat = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_r_dat var:te_pa_r_dat > 0 }
+		value = 1
+		if = {
+			limit = { has_variable = te_pa_r_dat_st var:te_pa_r_dat_st >= 1 }
+			value = 2
+		}
+	}
+}
+te_pa_row_holding_rank_lob = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_r_lob var:te_pa_r_lob > 0 }
+		value = 1
+		if = {
+			limit = { has_variable = te_pa_r_lob_st var:te_pa_r_lob_st >= 1 }
+			value = 2
+		}
+	}
+}
+te_pa_row_holding_rank_sec = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_r_sec var:te_pa_r_sec > 0 }
+		value = 1
+		if = {
+			limit = { has_variable = te_pa_r_sec_st var:te_pa_r_sec_st >= 1 }
 			value = 2
 		}
 	}
@@ -284,17 +343,14 @@ te_pa_page_cn_unsound = {
 	if = {
 		limit = {
 			var:te_pa_r_firm ?= {
-				owner = {
-					has_variable_list = te_pa_ab_out
-					any_in_list = {
-						variable = te_pa_ab_out
-						var:te_pa_ab_firm ?= root.var:te_pa_r_firm
-						var:te_pa_ab_quiet ?= 0
-						OR = {
-							var:te_pa_ab_st ?= 1
-							var:te_pa_ab_st ?= 2
-							var:te_pa_ab_st ?= 3
-						}
+				has_variable_list = te_pa_ab_mine
+				any_in_list = {
+					variable = te_pa_ab_mine
+					var:te_pa_ab_quiet ?= 0
+					OR = {
+						var:te_pa_ab_st ?= 1
+						var:te_pa_ab_st ?= 2
+						var:te_pa_ab_st ?= 3
 					}
 				}
 			}
@@ -307,14 +363,11 @@ te_pa_page_cn_expelled = {
 	if = {
 		limit = {
 			var:te_pa_r_firm ?= {
-				owner = {
-					has_variable_list = te_pa_ab_out
-					any_in_list = {
-						variable = te_pa_ab_out
-						var:te_pa_ab_firm ?= root.var:te_pa_r_firm
-						var:te_pa_ab_quiet ?= 0
-						var:te_pa_ab_expel ?= 1
-					}
+				has_variable_list = te_pa_ab_mine
+				any_in_list = {
+					variable = te_pa_ab_mine
+					var:te_pa_ab_quiet ?= 0
+					var:te_pa_ab_expel ?= 1
 				}
 			}
 		}
@@ -330,14 +383,11 @@ te_pa_page_cn_above = {
 	if = {
 		limit = {
 			var:te_pa_r_firm ?= {
-				owner = {
-					has_variable_list = te_pa_ab_out
-					any_in_list = {
-						variable = te_pa_ab_out
-						var:te_pa_ab_firm ?= root.var:te_pa_r_firm
-						var:te_pa_ab_quiet ?= 0
-						var:te_pa_ab_st ?= 2
-					}
+				has_variable_list = te_pa_ab_mine
+				any_in_list = {
+					variable = te_pa_ab_mine
+					var:te_pa_ab_quiet ?= 0
+					var:te_pa_ab_st ?= 2
 				}
 			}
 		}
@@ -349,14 +399,11 @@ te_pa_page_cn_unpaid = {
 	if = {
 		limit = {
 			var:te_pa_r_firm ?= {
-				owner = {
-					has_variable_list = te_pa_ab_out
-					any_in_list = {
-						variable = te_pa_ab_out
-						var:te_pa_ab_firm ?= root.var:te_pa_r_firm
-						var:te_pa_ab_quiet ?= 0
-						var:te_pa_ab_st ?= 1
-					}
+				has_variable_list = te_pa_ab_mine
+				any_in_list = {
+					variable = te_pa_ab_mine
+					var:te_pa_ab_quiet ?= 0
+					var:te_pa_ab_st ?= 1
 				}
 			}
 		}
@@ -370,14 +417,11 @@ te_pa_page_cn_no_basis = {
 	if = {
 		limit = {
 			var:te_pa_r_firm ?= {
-				owner = {
-					has_variable_list = te_pa_ab_out
-					any_in_list = {
-						variable = te_pa_ab_out
-						var:te_pa_ab_firm ?= root.var:te_pa_r_firm
-						var:te_pa_ab_quiet ?= 0
-						var:te_pa_ab_st ?= 3
-					}
+				has_variable_list = te_pa_ab_mine
+				any_in_list = {
+					variable = te_pa_ab_mine
+					var:te_pa_ab_quiet ?= 0
+					var:te_pa_ab_st ?= 3
 				}
 			}
 		}
@@ -941,22 +985,18 @@ te_pa_page_recent_n = {
 	}
 }
 
-# How many of its concessions abroad the Abroad rows list (te_pa_ab_out), its home's view: the concessions' card lists
+# How many of its concessions abroad the Abroad rows list (te_pa_ab_out; its own of them, te_pa_ab_mine), its home's
+# view: the concessions' card lists
 # them while this is above 0.
 te_pa_page_cn_rows = {
 	value = 0
 	if = {
-		limit = { var:te_pa_r_firm ?= { owner = { has_variable_list = te_pa_ab_out } } }
+		limit = { var:te_pa_r_firm ?= { has_variable_list = te_pa_ab_mine } }
 		var:te_pa_r_firm = {
-			owner = {
-				every_in_list = {
-					variable = te_pa_ab_out
-					limit = {
-						var:te_pa_ab_firm ?= root.var:te_pa_r_firm
-						var:te_pa_ab_quiet ?= 0
-					}
-					add = 1
-				}
+			every_in_list = {
+				variable = te_pa_ab_mine
+				limit = { var:te_pa_ab_quiet ?= 0 }
+				add = 1
 			}
 		}
 	}

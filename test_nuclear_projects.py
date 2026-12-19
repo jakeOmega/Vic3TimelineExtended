@@ -491,7 +491,7 @@ class TestSubmarineUpkeep(unittest.TestCase):
         self.assertIn("add = nd_upkeep_units_submarines", squash(block(self.values, "nd_upkeep_units_fixed")))
 
     def test_the_cap(self):
-        self.assertEqual(constant(self.values, "nd_upkeep_units_cap"), 46)
+        self.assertEqual(constant(self.values, "nd_upkeep_units_cap"), 66)
         names = ["nd_upkeep_units", "nd_upkeep_weekly_at_ceiling_lowered", "nd_upkeep_weekly_at_ceiling_raised"]
         names += [f"nd_upkeep_weekly_at_readiness_{r}" for r in range(4)]
         for name in names:
@@ -502,7 +502,7 @@ class TestSubmarineUpkeep(unittest.TestCase):
     def test_the_unit_table(self):
         header = read(DETERRENCE_VALUES)
         self.assertRegex(header, r"#\s+missile submarines\s+6 × size factor")
-        self.assertRegex(header, r"#\s+cap\s+46 units")
+        self.assertRegex(header, r"#\s+cap\s+66 units")
 
     def test_a_ceiling_counts_its_own_size(self):
         # The submarines' part scales with the arsenal, so a ceiling's preview
@@ -1231,7 +1231,9 @@ class TestFocusTermsMatchScript(unittest.TestCase):
     def test_the_factors_are_named(self):
         self.assertEqual(constant(self.values, "nd_exposure_factor_icbms_held"), 0.70)
         self.assertEqual(constant(self.values, "nd_exposure_factor_submarines_held"), 0.50)
-        self.assertIn("limit = { nd_fields_icbms = yes } value = nd_exposure_factor_icbms_held",
+        # The ICBM factor scales the held share by the missile fields' cover.
+        self.assertIn("limit = { nd_fields_icbms = yes } value = 1 subtract = nd_exposure_factor_icbms_held "
+                      "multiply = nd_mf_cover multiply = -1 add = 1",
                       squash(block(self.values, "nd_exposure_factor_icbms")))
         self.assertIn("limit = { nd_fields_missile_submarines = yes } value = nd_exposure_factor_submarines_held",
                       squash(block(self.values, "nd_exposure_factor_submarines")))
@@ -1331,7 +1333,7 @@ class TestFocusHovers(unittest.TestCase):
     def test_the_figures_before_and_after(self):
         grants = dict((key, trig) for trig, key in custom_targets("nd_focus_grants_2"))
         self.assertEqual(list(grants)[-1], "nd_w_focus_grants_2")
-        self.assertEqual(grants["nd_w_focus_grants_fielded"], "nd_fields_icbms = yes")
+        self.assertEqual(grants["nd_w_focus_grants_fielded"], "nd_has_icbm_leg = yes")
         text = self.loc["nd_w_focus_grants_2"]
         for value in ("nd_display_survivability_target", "nd_survivability_target_with_icbms",
                       "nd_display_reach_count_now", "nd_display_reach_count_every", "nd_proj_forgone_warheads_2"):

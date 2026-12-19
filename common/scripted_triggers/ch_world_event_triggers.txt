@@ -1,0 +1,44 @@
+﻿# ============================================================================
+# CULTURAL HEGEMONY: WORLD EVENTS, the triggers
+# The World's Fair (fair), the Olympic Games (games) and the World Cup (cup),
+# awarded by bid. docs/systems/mod_systems/cultural_hegemony.md § World Events.
+# ============================================================================
+
+# Country scope. $E$ is fair, games or cup. A host stands, and it is not us.
+ch_we_has_other_host = {
+	has_global_variable = ch_we_$E$_stage
+	global_var:ch_we_$E$_stage = 2
+	has_global_variable = ch_we_$E$_host
+	exists = global_var:ch_we_$E$_host
+	NOT = { this = global_var:ch_we_$E$_host }
+}
+
+# Country scope, behind ch_we_has_other_host. May we call a boycott?
+ch_we_can_boycott = {
+	custom_tooltip = {
+		text = ch_we_boycott_cause_tt
+		OR = {
+			has_war_with = global_var:ch_we_$E$_host
+			has_truce_with = global_var:ch_we_$E$_host
+			has_diplomatic_pact = {
+				who = global_var:ch_we_$E$_host
+				type = rivalry
+			}
+		}
+	}
+	custom_tooltip = {
+		text = ch_we_boycott_once_tt
+		NOT = { has_variable = ch_we_$E$_boycott }
+	}
+}
+
+# Any country. Mass Media, or its stand-in under the early start.
+ch_we_knows_mass_media = {
+	OR = {
+		has_technology_researched = mass_media
+		AND = {
+			te_cultural_hegemony_early = yes
+			has_technology_researched = electric_telegraph
+		}
+	}
+}

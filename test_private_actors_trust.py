@@ -578,7 +578,8 @@ class CartelCutTest(unittest.TestCase):
 
     def test_the_held_levels_hold_each_type_to_the_countrys(self):
         # #2288: te_pa_gen_held_levels sums, over the firm type's building types, the headquarters' asset count of the
-        # type held to the country's levels of it; levels abroad of one type never fill another.
+        # type held to the country's levels of it; one type's levels never fill another. #2289: the count is worldwide,
+        # so it is taken times the part at home its last turn kept (te_pa_hf_<type>), where it kept one.
         values = (ROOT / "common/script_values/te_pa_gen_values.txt").read_text(encoding="utf-8-sig")
         held = values.split("\nte_pa_gen_held_levels = {")[1].split("\n}\n")[0]
         self.assertIn("limit = { exists = scope:te_pa_hq }", held)
@@ -587,7 +588,8 @@ class CartelCutTest(unittest.TestCase):
             with self.subTest(company=s.company):
                 for b in s.buildings:
                     self.assertIn(f'add = {{ value = 0 owner = {{ add = "country_has_building_type_levels(bt:{b})" }}'
-                                  f' max = {{ value = 0 scope:te_pa_hq = {{ add = "num_building_assets_of_type({b})" }} }} }}',
+                                  f' max = {{ value = 0 scope:te_pa_hq = {{ add = "num_building_assets_of_type({b})" }}'
+                                  f' if = {{ limit = {{ has_variable = te_pa_hf_{b} }} multiply = var:te_pa_hf_{b} }} }} }}',
                                   branch)
                 self.assertEqual(branch.count("add = { value = 0 owner"), len(s.buildings))
         trust = (ROOT / "common/script_values/te_pa_trust_values.txt").read_text(encoding="utf-8-sig")
@@ -772,7 +774,9 @@ class CartelCutTest(unittest.TestCase):
         is never more than the bonus; never more than the combined firm's at the parts' highest strength where the
         firms' levels of the type, each held to the country's, sum to no more than the country's (always so at home,
         where each level has one owner); and past that, which only levels abroad allow, by at most the bonus times
-        one less the highest strength (#2289: a true home count would close it)."""
+        one less the highest strength. That is the read of a firm before its first turn with the split at home
+        (#2289: te_pa_hf_<type> unset, the worldwide count); with it, no cut passes
+        (test_with_the_count_at_home_no_cut_passes_the_combined_firm)."""
         bonus, home = 0.3, {"A": 100, "B": 100}
         lists = (("A", "B"), ("A",), ("B",))
         worst = 0.0
@@ -892,12 +896,59 @@ class CartelCutTest(unittest.TestCase):
         self.assertNotIn("te_pa_cartel_bonus_line", chip)
         self.assertNotIn("te_pa_cartel_bonus_", misc)
 
+    def home_count(self, own, inv_home, inv_world):
+        """Issue #2289: te_pa_gen_held_levels' and te_pa_gen_cut_add's count of a type at home, the worldwide asset
+        count times te_pa_hf_<type> (te_pa_hold_type: the country's investors' levels of the type at home over their
+        levels anywhere, 0 to 1); the worldwide count where the turn kept none (the investors read no levels)."""
+        return own * min(max(inv_home / inv_world, 0.0), 1.0) if inv_world > 0 else own
+
+    def test_the_count_at_home_is_the_asset_count_split_as_the_investors_levels(self):
+        """Issue #2289's evidence, the 1900 soak save: Bolckow Vaughan's 1,097 levels, 380 at home and 715 abroad
+        (the two sum to 1,095: the save's own difference). With its country's investors' levels split the same way
+        the count at home is 1,097 x 380 / 1,095 = 381, not the country's levels the cap alone read."""
+        self.assertAlmostEqual(self.home_count(1097, 380, 1095), 380.7, places=1)
+        # other investors of the country (no firm's) move the split only as far as their own differs
+        self.assertAlmostEqual(self.home_count(100, 60 + 30, 100 + 30), 100 * 90 / 130)
+        # nothing abroad: all of it; nothing read: the worldwide count, as before the split
+        self.assertEqual(self.home_count(50, 80, 80), 50)
+        self.assertEqual(self.home_count(50, 0, 0), 50)
+        self.assertEqual(self.home_count(50, 0, 40), 0)
+        step = (ROOT / "common/scripted_effects/te_pa_core_effects.txt").read_text(encoding="utf-8-sig")
+        step = step.split("\nte_pa_hold_type = {")[1].split("\n}\n")[0]
+        self.assertIn("limit = { var:te_pa_hw > 0 }\n\t\tset_variable = { name = $HOME$ value = { value = var:te_pa_hc "
+                      "divide = var:te_pa_hw min = 0 max = 1 } }\n\t}\n\telse = {\n\t\tte_pa_drop = { VAR = $HOME$ }", step)
+
+    def test_with_the_count_at_home_no_cut_passes_the_combined_firm(self):
+        """Issue #2289 closed for the cut: with each firm's levels of a type counted at home (the split exact, every
+        level of the country's investors a firm's), the firms' counts of a type sum to no more than the country's, so
+        on the grid of test_a_types_cut_passes_the_combined_firm_only_by_levels_abroad no type's cut passes the
+        combined firm's at the highest strength, whatever the firms own abroad."""
+        bonus, home = 0.3, {"A": 100, "B": 100}
+        lists = (("A", "B"), ("A",), ("B",))
+        for l1 in lists:
+            for l2 in lists:
+                for h1 in range(0, 101, 20):
+                    for h2 in range(0, 101 - h1, 20):
+                        for a1 in (0, 40, 120):
+                            for a2 in (0, 40, 120):
+                                if h1 + a1 == 0 or h2 + a2 == 0:
+                                    continue
+                                f1 = {t: self.home_count(h1 + a1, h1, h1 + a1) for t in l1}
+                                f2 = {t: self.home_count(h2 + a2, h2, h2 + a2) for t in l2}
+                                for s1 in (0.5, 0.75, 1.0):
+                                    for s2 in (0.5, 0.75, 1.0):
+                                        cuts = self.cut_on(bonus, home, [(s1, f1), (s2, f2)])
+                                        both = {t: f1.get(t, 0) + f2.get(t, 0) for t in set(f1) | set(f2)}
+                                        whole = self.cut_on(bonus, home, [(max(s1, s2), both)])
+                                        for t in home:
+                                            self.assertLessEqual(cuts[t], whole[t] + 1e-9)
+
     def test_where_the_rents_pass_the_combined_firm(self):
         """Accepted, the coordinator's call on #2285 (2026-12-02): the rents follow each firm's one share, its levels of
         its types over the country's levels of those types, so two cartels earn more than a combined firm would where
         their types differ (each share has its own denominator; the combined firm's covers both: two cartels are two
-        cartels) or their levels abroad sum past the country's (each reads the whole country; the residual stays with
-        #2289). With the same types at home they never do
+        cartels) or, before their first turn with the split at home (#2289), their levels abroad sum past the
+        country's (each reads the whole country). With the same types at home they never do
         (test_split_firms_with_the_same_types_never_pass_the_combined_firm)."""
         e = self.Engine()
         home = {"A": 100, "B": 100}
@@ -951,8 +1002,11 @@ class CartelCutTest(unittest.TestCase):
                                   f"{{ name = {var} value = 0 }} }}", add)
                     self.assertIn(f'change_variable = {{ name = {var} add = {{ value = 0 add = '
                                   f'"country_has_building_type_levels(bt:{b})" max = {{ value = 0 scope:te_pa_hq = '
-                                  f'{{ add = "num_building_assets_of_type({b})" }} }} multiply = scope:te_pa_cut_s }} }}',
+                                  f'{{ add = "num_building_assets_of_type({b})" }} if = {{ limit = {{ '
+                                  f'scope:te_pa_cut_firm = {{ has_variable = te_pa_hf_{b} }} }} multiply = '
+                                  f'scope:te_pa_cut_firm.var:te_pa_hf_{b} }} }} multiply = scope:te_pa_cut_s }} }}',
                                   add)
+        self.assertIn("save_scope_as = te_pa_cut_firm", add.split("is_company_type")[0])
         # the apply: one remove and one add a type, the multiplier its own variable, the cut at most the bonus
         cut = effects.split("\nte_pa_gen_cut_apply = {")[1].split("\n}")[0]
         types = plan().cut_types()

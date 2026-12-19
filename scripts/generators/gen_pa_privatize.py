@@ -282,9 +282,10 @@ def render_triggers(techs: dict[str, list[str]]) -> str:
     lines = [HEADER.rstrip("\n")]
     lines += gpa._comment(
         "Country scope: the country has researched every technology the building type's unlocking_technologies "
-        "names, te_pa_gen_bt_tech_<type>. Build Works asks it of the firm's home in te_pa_wk_cap_ok, at the site "
-        "search and again when the level is placed: can_construct_building let a firm start a level its home had "
-        "not unlocked (the owner, 2026-12-16).")
+        "names, te_pa_gen_bt_tech_<type>. Build Works asks it of the firm's home and of the site's owner in "
+        "te_pa_wk_cap_ok, at the site search and again when the level is placed: can_construct_building let a firm "
+        "start a level its home had not unlocked (the owner, 2026-12-16), and create_building refuses a state whose "
+        "owner lacks it (issue #2739).")
     for b, ts in techs.items():
         body = " ".join(f"has_technology_researched = {t}" for t in ts) or "always = yes"
         lines += [f"te_pa_gen_bt_tech_{b} = {{ {body} }}"]

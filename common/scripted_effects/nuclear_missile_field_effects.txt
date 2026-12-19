@@ -1,0 +1,198 @@
+﻿# ============================================================================
+# NUCLEAR MISSILE FIELDS (nuclear_missile_field_values.txt explains the
+# variables; docs/superpowers/specs/2026-12-19-nuclear-missile-fields-design.md)
+# ============================================================================
+
+# State scope: order one level here for the state's owner, at nd_mf_level_cost
+# from the treasury; ready in nd_mf_build_weeks_total weeks, or at once with
+# READY = yes (the seeding, and the ICBM project's first field). Another
+# order in the same state restarts its countdown. A field left by an earlier
+# owner is cleared first.
+nd_mf_add_level = {
+	if = {
+		limit = { nd_mf_left_by_other = yes }
+		remove_variable = nd_mf_levels
+		remove_variable = nd_mf_building
+		remove_variable = nd_mf_build_weeks
+		remove_variable = nd_mf_owner
+	}
+	set_variable = { name = nd_mf_owner value = owner }
+	save_temporary_scope_as = nd_mf_site
+	if = {
+		limit = { always = $READY$ }
+		if = {
+			limit = { NOT = { has_variable = nd_mf_levels } }
+			set_variable = { name = nd_mf_levels value = 0 }
+		}
+		change_variable = { name = nd_mf_levels add = 1 }
+	}
+	else = {
+		owner = {
+			add_treasury = {
+				value = scope:nd_mf_site.nd_mf_level_cost
+				multiply = -1
+			}
+		}
+		if = {
+			limit = { NOT = { has_variable = nd_mf_building } }
+			set_variable = { name = nd_mf_building value = 0 }
+		}
+		change_variable = { name = nd_mf_building add = 1 }
+		set_variable = { name = nd_mf_build_weeks value = nd_mf_build_weeks_total }
+	}
+}
+
+# State scope: take one level down, a level on order first, at no cost and at
+# once. The field's variables go with its last level.
+nd_mf_remove_level = {
+	if = {
+		limit = { nd_mf_state_building > 0 }
+		change_variable = { name = nd_mf_building subtract = 1 }
+	}
+	else_if = {
+		limit = { nd_mf_state_levels > 0 }
+		change_variable = { name = nd_mf_levels subtract = 1 }
+	}
+	if = {
+		limit = {
+			nd_mf_state_levels <= 0
+			nd_mf_state_building <= 0
+		}
+		remove_variable = nd_mf_levels
+		remove_variable = nd_mf_building
+		remove_variable = nd_mf_build_weeks
+		remove_variable = nd_mf_owner
+	}
+	else_if = {
+		limit = { nd_mf_state_building <= 0 }
+		remove_variable = nd_mf_building
+		remove_variable = nd_mf_build_weeks
+	}
+}
+
+# Country scope, weekly, first in nd_weekly_update (before reach reads
+# nd_fields_icbms): finish the orders that are due, then sum the fields into
+# nd_mf_cap, nd_mf_levels_total, nd_mf_building_total and nd_mf_units. Seeds
+# the world's fields once (spec § 2), and lets the AI place them (spec § 4).
+nd_mf_weekly = {
+	# Once a game, the first week this runs anywhere: every country that
+	# fields the ICBM leg gets fields for its stockpile, ready.
+	if = {
+		limit = { NOT = { has_global_variable = nd_mf_seeded } }
+		set_global_variable = { name = nd_mf_seeded value = yes }
+		every_country = {
+			limit = { nd_has_icbm_leg = yes }
+			nd_mf_place = { COUNT = nd_mf_seed_levels READY = yes }
+		}
+	}
+	set_variable = { name = nd_mf_cap value = 0 }
+	set_variable = { name = nd_mf_levels_total value = 0 }
+	set_variable = { name = nd_mf_building_total value = 0 }
+	set_variable = { name = nd_mf_units value = 0 }
+	every_scope_state = {
+		limit = {
+			OR = {
+				has_variable = nd_mf_levels
+				has_variable = nd_mf_building
+			}
+		}
+		if = {
+			limit = { nd_mf_left_by_other = yes }
+			# Taken from an earlier owner: the field went with it.
+			remove_variable = nd_mf_levels
+			remove_variable = nd_mf_building
+			remove_variable = nd_mf_build_weeks
+			remove_variable = nd_mf_owner
+		}
+		else = {
+			if = {
+				limit = { nd_mf_state_building > 0 }
+				change_variable = { name = nd_mf_build_weeks subtract = 1 }
+				if = {
+					limit = { var:nd_mf_build_weeks <= 0 }
+					if = {
+						limit = { NOT = { has_variable = nd_mf_levels } }
+						set_variable = { name = nd_mf_levels value = 0 }
+					}
+					set_variable = {
+						name = nd_mf_levels
+						value = {
+							value = var:nd_mf_levels
+							add = var:nd_mf_building
+						}
+					}
+					remove_variable = nd_mf_building
+					remove_variable = nd_mf_build_weeks
+				}
+			}
+			save_temporary_scope_as = nd_mf_site
+			owner = {
+				set_variable = { name = nd_mf_cap value = { value = var:nd_mf_cap add = scope:nd_mf_site.nd_mf_state_capacity } }
+				set_variable = { name = nd_mf_levels_total value = { value = var:nd_mf_levels_total add = scope:nd_mf_site.nd_mf_state_levels } }
+				set_variable = { name = nd_mf_building_total value = { value = var:nd_mf_building_total add = scope:nd_mf_site.nd_mf_state_building } }
+				set_variable = { name = nd_mf_units value = { value = var:nd_mf_units add = scope:nd_mf_site.nd_mf_state_units } }
+			}
+		}
+	}
+	# The AI (spec § 4): one more level while its fields, ready and on order,
+	# fall short of its stockpile and fewer than two are on order; one level
+	# fewer, from its worst site, once they hold two levels more than it needs.
+	if = {
+		limit = {
+			is_ai = yes
+			nd_has_icbm_leg = yes
+			NOT = { in_default = yes }
+		}
+		if = {
+			limit = {
+				nd_mf_capacity_ordered < nd_mf_ai_capacity_wanted
+				nd_mf_building_count < 2
+			}
+			nd_mf_place = { COUNT = 1 READY = no }
+			debug_log = "TE_NUCLEAR: type=ai_field; action=build; country=[THIS.GetCountry.GetNameNoFormatting]; capacity=[THIS.Var('nd_mf_cap').GetValue|0]; stockpile=[SCOPE.ScriptValue('nd_stockpile')|0]; date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else_if = {
+			limit = {
+				nd_mf_building_count <= 0
+				nd_mf_capacity > nd_mf_ai_capacity_surplus_line
+			}
+			ordered_scope_state = {
+				limit = { nd_mf_state_levels > 0 }
+				order_by = {
+					value = nd_mf_ai_site_score
+					multiply = -1
+				}
+				max = 1
+				nd_mf_remove_level = yes
+			}
+			debug_log = "TE_NUCLEAR: type=ai_field; action=dismantle; country=[THIS.GetCountry.GetNameNoFormatting]; capacity=[THIS.Var('nd_mf_cap').GetValue|0]; stockpile=[SCOPE.ScriptValue('nd_stockpile')|0]; date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+	}
+}
+
+# Country scope: place $COUNT$ levels, one at a time, each in the best site by
+# nd_mf_ai_site_score among the incorporated states with room (READY as in
+# nd_mf_add_level). The AI's placement, the seeding and the ICBM project's
+# first field.
+nd_mf_place = {
+	set_local_variable = { name = nd_mf_left value = $COUNT$ }
+	while = {
+		limit = {
+			local_var:nd_mf_left > 0
+			any_scope_state = {
+				is_incorporated = yes
+				nd_mf_state_levels_and_orders < nd_mf_max_levels
+			}
+		}
+		change_local_variable = { name = nd_mf_left subtract = 1 }
+		ordered_scope_state = {
+			limit = {
+				is_incorporated = yes
+				nd_mf_state_levels_and_orders < nd_mf_max_levels
+			}
+			order_by = nd_mf_ai_site_score
+			max = 1
+			nd_mf_add_level = { READY = $READY$ }
+		}
+	}
+}

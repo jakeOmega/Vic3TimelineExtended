@@ -109,7 +109,13 @@ te_pa_monthly = {
 			limit = { te_pa_gen_ver_stale_global = { VAR = te_pa_world_cached } }
 			te_pa_gen_world_prod_cache = yes
 			set_global_variable = { name = te_pa_world_factor value = te_pa_world_factor_now }
+			te_pa_price_cache = yes
 			set_global_variable = { name = te_pa_world_cached value = te_pa_gen_version }
+		}
+		# The price level (#2747) once in a save from before it, whose latch above already holds this version.
+		if = {
+			limit = { NOT = { has_global_variable = te_pa_goods_factor } }
+			te_pa_price_cache = yes
 		}
 		# A mod update that renumbered the generated lists: the firms re-read, what an old number names lapses.
 		te_pa_gen_ver_check = yes
@@ -668,6 +674,8 @@ te_pa_monthly = {
 		}
 		# The QoL pass: the government's standing orders, suits brought and Restrained firms kept under oversight
 		# (te_pa_actions_effects.txt), before the pressure's month so a suit an order brings is counted from it.
+		# The posture doctrine (te_pa_actions_effects.txt), first, so the orders below read the postures it sets.
+		te_pa_doc_month = yes
 		te_pa_orders_month = yes
 		# The cross-system plan's covert step: the Domestic Investigation's month, its actor checked and its figure staged
 		# (te_pa_di_effects.txt).
@@ -987,6 +995,15 @@ te_pa_turn = {
 		te_pa_drop = { VAR = te_pa_fv_leave_until }
 		te_pa_ledger_firm = { VERB = 241 }
 	}
+	# Share Your Research's five years out (the proposals' PA 7): its research goes to its own list again (221).
+	if = {
+		limit = {
+			has_variable = te_pa_fv_share_until
+			te_pa_fv_shares = no
+		}
+		te_pa_drop = { VAR = te_pa_fv_share_until }
+		te_pa_ledger_firm = { VERB = 221 }
+	}
 	# Second pass § 6.3: the lists mark a move open to it but for money (te_pa_note_short); what its moves leave rolls
 	# over to points when no such move was (te_pa_strength_effects.txt).
 	te_pa_short_clear = yes
@@ -1022,6 +1039,17 @@ te_pa_turn = {
 		random = {
 			chance = te_pa_expose_reg_value
 			te_pa_expose_reg = yes
+		}
+	}
+	# The late-era holdings: an Offshore Subsidiary not yet known (te_pa_late_effects.txt).
+	if = {
+		limit = {
+			te_pa_v_off > 0
+			NOT = { var:te_pa_off_known ?= 1 }
+		}
+		random = {
+			chance = te_pa_expose_off_value
+			te_pa_expose_off = yes
 		}
 	}
 	if = {
@@ -1353,6 +1381,10 @@ te_pa_read_power = {
 # h: te_pa_hsum starts at -1, so a read of owner.var that fails shows), te_pa_hold_share_flat (a type shared out whose
 # count did not fall, with S a hundredth and a level over m) and te_pa_hold_inv_short (its country's investors read
 # fewer levels of the type than its headquarters owns: levels_owned_by_country does not count them as its country's).
+# Keeps hc / hw, the part of its country's investors' levels of the type that is in the home country itself (var:te_pa_hc,
+# read in the same walk), as $HOME$ (te_pa_hf_<building type>) for its cartel's share of the sector and its part of the
+# cut (issue #2289: te_pa_gen_held_levels and te_pa_gen_cut_add take the worldwide asset count times it at the cartel's
+# quarter, so the count is the quarter's and the split the last turn's).
 te_pa_hold_type = {
 	set_variable = { name = te_pa_hin value = var:te_pa_ho }
 	if = {
@@ -1362,6 +1394,15 @@ te_pa_hold_type = {
 	if = {
 		limit = { var:te_pa_hw < te_pa_hold_inv_line }
 		change_variable = { name = te_pa_hold_inv_short add = 1 }
+	}
+	# Issue #2289, the cartel's share: the part of its levels of the type that is at home, as its country's investors'
+	# are; with hw 0 none is kept, and the share reads the worldwide count.
+	if = {
+		limit = { var:te_pa_hw > 0 }
+		set_variable = { name = $HOME$ value = { value = var:te_pa_hc divide = var:te_pa_hw min = 0 max = 1 } }
+	}
+	else = {
+		te_pa_drop = { VAR = $HOME$ }
 	}
 	set_variable = { name = te_pa_hh value = var:te_pa_hin }
 	if = {
@@ -1660,10 +1701,10 @@ te_pa_notices = {
 				# te_pa_ledger_add instead, as un_ledger_log_add stages its amount.
 				if = {
 					limit = {
-						NOT = { has_global_variable = te_pa_sc_size_done }
+						NOT = { has_global_variable = te_pa_sc_lsize_done }
 						exists = scope:te_pa_l_new
 					}
-					set_global_variable = { name = te_pa_sc_size_done value = 1 }
+					set_global_variable = { name = te_pa_sc_lsize_done value = 1 }
 					set_global_variable = { name = te_pa_sc_size_want value = te_pa_v_power }
 					set_global_variable = { name = te_pa_sc_size_got value = -1 }
 					scope:te_pa_l_new = {
@@ -1729,6 +1770,9 @@ te_pa_quarter = {
 	# te_pa_retain_quarter as each debit lands; the overview and the Funds concept read them (te_pa_kb_year_value).
 	set_variable = { name = te_pa_kb_q value = 0 }
 	set_variable = { name = te_pa_kb_rent_q value = 0 }
+	# The late-era holdings: what the Offshore Subsidiaries shelter this quarter, held under te_pa_off_gdp_most of GDP a
+	# year (te_pa_off_room_value).
+	set_variable = { name = te_pa_off_sum_q value = 0 }
 	# Task 5a: the sides checked and the presses' list rebuilt before the firms (te_pa_politics_effects.txt).
 	# Country scope, the quarter, before the firms (scope:te_pa_home): the sides checked (a law may have ended between
 	# two turns), the presses' list again.
@@ -1759,6 +1803,8 @@ te_pa_quarter = {
 	# The policy-stance table, for the AI: the quarter's sums of every actor's stances (te_pa_gen_ps_ai_*, generated;
 	# read by the climate will's actors signal), zeroed here, added by each actor below, held to -1..1 after the last.
 	te_pa_gen_ps_ai_start = yes
+	# The late-era holdings: whether the country runs a Space Program, for its Launch Providers (te_pa_late_effects.txt).
+	te_pa_late_country_start = yes
 	# The colonial hooks' sums (te_pa_ce_effects.txt), read by the Colonial Empire's bar: zeroed here, added by each
 	# firm and organization below, held to their caps after the last.
 	# Country scope, te_pa_quarter before the walks.
@@ -1888,6 +1934,7 @@ te_pa_quarter = {
 						add_treasury = var:te_pa_levy_take
 						remove_variable = te_pa_levy_take
 					}
+					te_pa_bs_note = { K = levy AMOUNT = var:te_pa_spend_amt }
 				}
 			}
 		}
@@ -1906,6 +1953,7 @@ te_pa_quarter = {
 					add_treasury = var:te_pa_pv_gold_take
 					remove_variable = te_pa_pv_gold_take
 				}
+				te_pa_bs_note = { K = levy AMOUNT = var:te_pa_spend_amt }
 			}
 		}
 		te_pa_reg_quarter = yes
@@ -1925,6 +1973,8 @@ te_pa_quarter = {
 			te_pa_do_stall = yes
 		}
 		te_pa_politics_firm_quarter = yes
+		# The late-era holdings' steps (te_pa_late_effects.txt), after the press's.
+		te_pa_late_firm_quarter = yes
 		# Task 7: its laboratory's step and modifier (te_pa_tech_effects.txt).
 		te_pa_tech_firm_quarter = yes
 		# Task 6: arbitration's welfare and its company town's step (te_pa_workforce_effects.txt).
@@ -1960,6 +2010,9 @@ te_pa_quarter = {
 	}
 	# #2288: the cartels' cut on each building type, once every cartel has added its part (te_pa_trust_effects.txt).
 	te_pa_cut_refresh = yes
+	# The late-era holdings' country-wide modifiers, from the strongest of each kind now that every firm has bought
+	# (te_pa_late_effects.txt).
+	te_pa_late_country_end = yes
 	# The chassis (S2, § 7.3): each movement actor's quarter, after the firms' (te_pa_ma_quarter_one, te_pa_ma_effects.txt:
 	# its dues, Connections, Standing, strength and row), so the firms' walk order is as it was.
 	every_political_movement = {
@@ -2274,7 +2327,11 @@ te_pa_retain_quarter = {
 		}
 		te_pa_income = { AMOUNT = te_pa_ret_rent_value SRC = rent }
 		te_pa_income = { AMOUNT = te_pa_ret_own_value SRC = ret }
+		# The firms' account (te_pa_brief_effects.txt): the quarter's sum kept back, rents included.
+		te_pa_bs_note = { K = kb AMOUNT = var:te_pa_ret_q }
 	}
+	# The late-era holdings: its Offshore Subsidiary's shelter (te_pa_late_effects.txt).
+	te_pa_off_shelter = yes
 }
 
 # Company scope, the turn (te_pa_turn, before the row's sync). Each tally of the year (te_pa_<K>_acc: Funds income by
@@ -2615,6 +2672,8 @@ te_pa_row_sync = {
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_out_abroad_y TO = te_pa_r_out_abroad }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_out_other_y TO = te_pa_r_out_other }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_out_works_y TO = te_pa_r_out_works }
+			# The firms' account (te_pa_brief_effects.txt): its figures for the last brief's year, for the tab's line.
+			te_pa_bs_row_copy = { FIRM = te_pa_sync_firm }
 			# Build Works: a works under way, for its page (te_pa_page_privatize): its building type, state and month.
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_wk_bt TO = te_pa_pz_bt }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_wk_st TO = te_pa_r_wk_st }
@@ -2790,6 +2849,8 @@ te_pa_row_sync = {
 			te_pa_ct_row = { H = found }
 			te_pa_ct_row = { H = town }
 			te_pa_ct_row = { H = lab }
+			# The late-era holdings: strength, figures, trend and terms (te_pa_late_effects.txt).
+			te_pa_late_row = yes
 			# The QoL pass's holding deltas: each holding's trend, the change a year at its last quarter's pace
 			# (te_pa_strength_trend); the regulator's as the state knows it.
 			# Unset on the row until a quarter on this build has measured it, so the card can say "not read yet".
@@ -3012,6 +3073,7 @@ te_pa_row_sync = {
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_watch_rv_h TO = te_pa_r_watch_rv_h }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_watch_rv_gap TO = te_pa_r_watch_rv_gap }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_fv_leave_until TO = te_pa_r_fv_leave_until }
+			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_fv_share_until TO = te_pa_r_fv_share_until }
 			# pa4: Invest Here's state and end month, Keep the Peace's end month.
 			te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_fv_inv_state TO = te_pa_r_fv_inv_state }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_fv_inv_until TO = te_pa_r_fv_inv_until }
@@ -3697,6 +3759,12 @@ te_pa_cmd_set_posture = {
 		scope:te_pa_row = {
 			var:te_pa_r_firm ?= {
 				owner = { save_scope_as = te_pa_home }
+				# Under a posture doctrine the hand's posture holds: the doctrine passes this firm over until Follow on
+				# its page (te_pa_doc_hand, te_pa_actions_effects.txt § The posture doctrine).
+				if = {
+					limit = { te_pa_doc_governs = yes }
+					set_variable = { name = te_pa_doc_hand value = 1 }
+				}
 				te_pa_set_posture = { POSTURE = $POSTURE$ VERB = $VERB$ }
 				# Set by hand (Task 4b): a declared move this firm ends is answered as the player chose, so the
 				# top-bar alert stays yellow (te_pa_alerts.txt).
@@ -3796,6 +3864,8 @@ te_pa_teardown = {
 	# holdings' records stay, so switching the rule back on re-applies them at the next quarter and state pulse.
 	te_pa_gen_cartel_remove_all = yes
 	te_pa_gen_cut_clear = yes
+	# The late-era holdings' country-wide modifiers (te_pa_late_effects.txt).
+	te_pa_late_teardown = yes
 	if = {
 		limit = { has_variable_list = te_pa_cartels }
 		clear_variable_list = te_pa_cartels
@@ -4199,6 +4269,25 @@ te_pa_resume = {
 		limit = { has_variable = te_pa_lab_again }
 		te_pa_month_shift = { VAR = te_pa_lab_again }
 	}
+	# The late-era holdings (te_pa_late_effects.txt): the wait before a firm founds another Launch Provider
+	# (te_pa_lch_again), Security Contractor (te_pa_sec_again), Lobbying Office (te_pa_lob_again), Data Platform
+	# (te_pa_dat_again) or Offshore Subsidiary (te_pa_off_again) moves on by the gap, like the laboratory's.
+	every_company = {
+		limit = {
+			OR = {
+				has_variable = te_pa_lch_again
+				has_variable = te_pa_sec_again
+				has_variable = te_pa_lob_again
+				has_variable = te_pa_dat_again
+				has_variable = te_pa_off_again
+			}
+		}
+		te_pa_month_shift = { VAR = te_pa_lch_again }
+		te_pa_month_shift = { VAR = te_pa_sec_again }
+		te_pa_month_shift = { VAR = te_pa_lob_again }
+		te_pa_month_shift = { VAR = te_pa_dat_again }
+		te_pa_month_shift = { VAR = te_pa_off_again }
+	}
 	# Task 8: a relief line's term and payments, the wait before another petition, the Boldness swing
 	# (te_pa_relief_effects.txt).
 	# Country scope, te_pa_resume (scope:te_pa_home saved, te_pa_off_gap the months the rule was off; issue #2168). Off
@@ -4405,6 +4494,8 @@ te_pa_clear_firm = {
 	te_pa_trust_clear = yes
 	# Task 5a: its press, its side, its money and its wager (te_pa_politics_effects.txt).
 	te_pa_politics_clear = yes
+	# The late-era holdings' records (te_pa_late_effects.txt).
+	te_pa_late_clear = yes
 	# The third pass's Favor: its Favor and every record of it (te_pa_favor_effects.txt).
 	te_pa_favor_clear = yes
 	# Task 7: its laboratory's modifier and its laboratory and research records (te_pa_tech_effects.txt).
@@ -4492,18 +4583,20 @@ te_pa_clear_firm = {
 			has_global_variable_list = te_pa_concession_states
 		}
 		save_scope_as = te_pa_cn_firm
-		every_in_global_list = {
-			variable = te_pa_concession_states
-			limit = { te_pa_cn_holds_firm = yes }
-			if = {
-				limit = { te_pa_cn_slot_of = { N = 1 } }
-				te_pa_debug_shc_gone_arm = { N = 1 }
-				set_variable = { name = te_pa_c1_str value = 0 }
+		# Issue #2383: its own index of them where it is whole (te_pa_cn_is_listed), else the world's.
+		if = {
+			limit = { te_pa_cn_is_listed = yes }
+			every_in_list = {
+				variable = te_pa_cn_states
+				limit = { te_pa_cn_holds_firm = yes }
+				te_pa_cn_gone_here = yes
 			}
-			if = {
-				limit = { te_pa_cn_slot_of = { N = 2 } }
-				te_pa_debug_shc_gone_arm = { N = 2 }
-				set_variable = { name = te_pa_c2_str value = 0 }
+		}
+		else = {
+			every_in_global_list = {
+				variable = te_pa_concession_states
+				limit = { te_pa_cn_holds_firm = yes }
+				te_pa_cn_gone_here = yes
 			}
 		}
 	}
@@ -4630,8 +4723,8 @@ te_pa_gen_ver_firm = {
 # use current numbers. What a firm or the country holds by an old number lapses, with no cost to anyone:
 #   - the move under way, if it asks for a law or a good by number (Task 5b's and Task 8's asks), with its line (19),
 #     and the petition's record;
-#   - a firm's staged ask, its pledge (Task 5b), its law at stake (Task 5a), its research and theft aims (Task 7),
-#     and the reason its row gives, each rewritten at its next turn;
+#   - a firm's staged ask, its pledge (Task 5b), its campaign for a law (#2217), its law at stake (Task 5a), its
+#     research and theft aims (Task 7), and the reason its row gives, each rewritten at its next turn;
 #   - the country's marks of the last stalled and sped law (Task 5a), and the sides' law: renumbered while a law is
 #     being enacted (the sides are on it), dropped with the sides otherwise;
 #   - the ledger's names of goods, laws and technologies, which read "a good", "a law", "a technology" after;
@@ -4675,7 +4768,10 @@ te_pa_gen_ver_check = {
 		}
 		every_company = {
 			limit = { has_variable = te_pa_init }
-			te_pa_gen_ver_firm = yes
+			# Its staged ask, its pledge and its campaign's law go before it is assessed afresh (#2217): the
+			# assessment's law pick (te_pa_gen_law_pick) reads the ask's and the pledge's laws, and the campaign's
+			# keep rule holds a law it already names, each by a number that now names another law. The campaign
+			# lapses with no line, as the ledger's would name the wrong law; the firm may begin one again at its turn.
 			if = {
 				limit = {
 					OR = {
@@ -4694,6 +4790,11 @@ te_pa_gen_ver_check = {
 				}
 				te_pa_pledge_drop = yes
 			}
+			if = {
+				limit = { has_variable = te_pa_camp_law }
+				te_pa_camp_drop = yes
+			}
+			te_pa_gen_ver_firm = yes
 			te_pa_gen_ver_zero = { VAR = te_pa_stake_law }
 			te_pa_gen_ver_zero = { VAR = te_pa_rs_tech }
 			te_pa_gen_ver_zero = { VAR = te_pa_sp_tech }
@@ -4871,3 +4972,51 @@ te_pa_repair_after_civil_war = {
 # Size (P4 of the play-test notes of 2026-12-04; te_pa_core_values.txt § Size)
 # ---------------------------------------------------------------------------
 
+# No scope: the price level's yearly cache (#2747, te_pa_core_values.txt § The price level), from the system's yearly
+# pulse and its first monthly pulse (te_pa_world_cached's latch, or a save with no te_pa_goods_factor yet). The
+# population-weighted median GDP per person: the countries richest first (ordered_country with no position, min or
+# max runs on every one), their people summed until half the world's are counted; the country that reaches half sets
+# it. Then every country's level (te_pa_price_lvl), which its actors' prices read through scope:te_pa_home.
+te_pa_price_cache = {
+	set_global_variable = { name = te_pa_pc_pop value = 0 }
+	set_global_variable = { name = te_pa_pc_cum value = 0 }
+	if = {
+		limit = { has_global_variable = te_pa_pc_med }
+		remove_global_variable = te_pa_pc_med
+	}
+	every_country = {
+		limit = {
+			total_population > 0
+			gdp > 0
+		}
+		change_global_variable = { name = te_pa_pc_pop add = total_population }
+	}
+	# Walks every element, richest first: the running sum finds the median, so no position, min or max.
+	ordered_country = {
+		limit = {
+			total_population > 0
+			gdp > 0
+		}
+		order_by = te_pa_gdppc_now
+		check_range_bounds = no
+		change_global_variable = { name = te_pa_pc_cum add = total_population }
+		if = {
+			limit = {
+				NOT = { has_global_variable = te_pa_pc_med }
+				global_var:te_pa_pc_cum >= te_pa_pc_half_pop
+			}
+			set_global_variable = { name = te_pa_pc_med value = te_pa_gdppc_now }
+		}
+	}
+	set_global_variable = { name = te_pa_goods_factor value = te_pa_goods_factor_now }
+	every_country = {
+		set_variable = { name = te_pa_price_lvl value = te_pa_price_lvl_now }
+	}
+	te_pa_debug_price_base = yes
+	remove_global_variable = te_pa_pc_cum
+	remove_global_variable = te_pa_pc_pop
+	if = {
+		limit = { has_global_variable = te_pa_pc_med }
+		remove_global_variable = te_pa_pc_med
+	}
+}

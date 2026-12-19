@@ -94,13 +94,25 @@ types, the country blocks and laws.)
                          0x32cf = u32:<country>         first_country
                          0x32d0 = u32:<country>         second_country
                          [0x60cb = <date hours>]        entered_into_force_on
-                         [0x6488 = <date hours>]        binding_started_on
-                         0x60ca = <days> }              binding_period
+                         [0x6791 = <date hours>]        binding_started_on (0x6488 on 1.14.5)
+                         0x60ca = <days>                binding_period
+                         [0x60d6 = { <country> ... }]   frozen_by_countries
+                         [0x60d5 = { <country> ... }]   withdrawn_countries
+                         [0x60e2 = u32:<country>]       enforced_on_country
+                         [0x60e3 = { ... }]             obligations_owed
+                         [0x62ab = bool] }              are_obligations_effectuated
             Found by `\x14\x00 <id> \x01\x00 \x03\x00 \x1b\x00 \x01\x00 \x03\x00`
             (2,584 hits on the observer save, other databases open the same way)
             keeping the records with a 0x32cf: exactly the 272 ids the articles
             name. An id the pass misses is searched for by its own bytes, and
-            one still missing is a WARNING.
+            one still missing is a WARNING. The binding start moved from 0x6488
+            (1.14.5) to 0x6791 (1.15.3); both are read, the newer first. It and
+            the last five keys were matched by key order against the 1.15.1
+            text save autosave_s2_0300.v3 (#2742), so they are inferred, but
+            they fit every treaty read in 12 of the owner's 1.15.3 saves. A
+            country list is read from its bare values and its keys alike, as
+            the shape of obligations_owed is not pinned: its countries are
+            what is kept.
 
   technology  (text: technology={ database={ ... } }; one record per country)
             u32:<id> = { 0x2840 = u32:<country>         country
@@ -176,7 +188,11 @@ RETOOLING = ("pm_retooling", "te_pm_retooling")
 ARTICLE_KEYS = {0x2F11: "article", 0x57D6: "treaty", 0x60C9: "source_country", 0x321F: "target_country",
                 0x60D4: "current_contraventions", 0x081B: "inputs"}
 TREATY_KEYS = {0x001B: "name", 0x32CF: "first_country", 0x32D0: "second_country", 0x60CB: "entered_into_force_on",
-               0x6488: "binding_started_on", 0x60CA: "binding_period"}
+               0x6791: "binding_started_on", 0x6488: "binding_started_on_1_14", 0x60CA: "binding_period",
+               0x60D6: "frozen_by_countries", 0x60D5: "withdrawn_countries", 0x60E2: "enforced_on_country",
+               0x60E3: "obligations_owed", 0x62AB: "are_obligations_effectuated"}
+# The text-save keys a treaty is read from (the binary 1.14 alias has no text name of its own).
+TREATY_TEXT_KEYS = {name.encode() for name in TREATY_KEYS.values() if name not in ("name", "binding_started_on_1_14")}
 TECH_KEYS = {0x2840: "country", 0x53B1: "research_technology", 0x5B2A: "research_queue",
              0x5BAC: "progressed_technologies", 0x31A9: "technology", 0x2A4F: "progress", 0x5443: "is_researched",
              0x5BAD: "acquired_technologies", 0x5546: "currently_spreading_technologies"}
@@ -249,6 +265,32 @@ def words(value):
     return [v for k, v in value if k is None and not isinstance(v, list)] if isinstance(value, list) else []
 
 
+def countries_in(value):
+    """The country ids a treaty's country list names, from its bare values (`{ 3 7 }`) or its keys (`{ 3=0 }`),
+    sorted; a single country id reads as itself."""
+    if not isinstance(value, list):
+        cid = as_country(value)
+        return [] if cid is None else [cid]
+    found = set()
+    for k, v in value:
+        if k is not None:
+            cid = as_country(k)  # `{ 3=0 }`; a token key reads `0x....`, which is no id
+        elif isinstance(v, list):
+            found.update(countries_in(v))
+            continue
+        else:
+            cid = as_country(v)
+        if cid is not None:
+            found.add(cid)
+    return sorted(found)
+
+
+def as_bool(value):
+    if isinstance(value, bool):
+        return value
+    return {"yes": True, "no": False}.get(value)
+
+
 def date_hours(value):
     """Hours since year -5000 (as fmt_hours reads them) from a binary i32 or a text `Y.M.D[.H]`."""
     if isinstance(value, int) and not isinstance(value, bool):
@@ -298,7 +340,13 @@ def decode_treaty(tid, items):
         "first": as_country(field(items, "first_country")),
         "second": as_country(field(items, "second_country")),
         "in_force": date_hours(field(items, "entered_into_force_on")),
+        "binding_since": date_hours(field(items, "binding_started_on", field(items, "binding_started_on_1_14"))),
         "binding_days": as_int(field(items, "binding_period")),
+        "frozen_by": countries_in(field(items, "frozen_by_countries")),
+        "withdrawn": countries_in(field(items, "withdrawn_countries")),
+        "enforced_on": as_country(field(items, "enforced_on_country")),
+        "obligations_owed": countries_in(field(items, "obligations_owed")),
+        "obligations_effectuated": as_bool(field(items, "are_obligations_effectuated")),
     }
 
 
@@ -519,8 +567,8 @@ class TextSave:
                 if a["type"]]
 
     def treaties(self, wanted, warnings):
-        keep = {b"first_country", b"second_country", b"entered_into_force_on", b"binding_period"}
-        out = {tid: decode_treaty(tid, items) for tid, items in text_entries(self.mapped, b"treaty_manager", keep)
+        out = {tid: decode_treaty(tid, items) for tid, items in text_entries(self.mapped, b"treaty_manager",
+                                                                             TREATY_TEXT_KEYS)
                if tid in wanted}
         missing = set(wanted) - set(out)
         if missing:
@@ -725,6 +773,31 @@ class Reference:
 
 
 # ---------------------------------------------------------------- reports
+def treaty_status(world, treaties, by_treaty, top):
+    """How many treaties have begun their binding period, are frozen, have a party withdrawn, were enforced on a
+    country or carry obligations; and the frozen, withdrawn and enforced ones themselves, the longest-held first (#2742).
+    """
+    def row(tid, t):
+        label = world.label
+        return {"treaty": tid, "first": label(t["first"]), "second": label(t["second"]),
+                "in_force": fmt_hours(t["in_force"]) if t["in_force"] is not None else None,
+                "frozen_by": [label(c) for c in t["frozen_by"]], "withdrawn": [label(c) for c in t["withdrawn"]],
+                "enforced_on": label(t["enforced_on"]) if t["enforced_on"] is not None else None,
+                "articles": sorted(by_treaty.get(tid, []))}
+
+    held = {tid: t for tid, t in treaties.items() if tid in by_treaty}
+    oldest = sorted(held.items(), key=lambda kv: (kv[1]["in_force"] is None, kv[1]["in_force"] or 0, kv[0]))
+    return {
+        "binding_started": sum(1 for t in held.values() if t["binding_since"] is not None),
+        "frozen": sum(1 for t in held.values() if t["frozen_by"]),
+        "withdrawn": sum(1 for t in held.values() if t["withdrawn"]),
+        "enforced": sum(1 for t in held.values() if t["enforced_on"] is not None),
+        "obligations_owed": sum(1 for t in held.values() if t["obligations_owed"]),
+        "obligations_effectuated": sum(1 for t in held.values() if t["obligations_effectuated"]),
+        "list": [row(tid, t) for tid, t in oldest if t["frozen_by"] or t["withdrawn"] or t["enforced_on"] is not None][:top],
+    }
+
+
 def treaties_report(world, ref, articles_wanted=(), top=10):
     articles = world.source.articles(world.warnings)
     treaties = world.source.treaties({a["treaty"] for a in articles}, world.warnings)
@@ -756,6 +829,7 @@ def treaties_report(world, ref, articles_wanted=(), top=10):
         "countries": len({c for t in treaties.values() for c in (t["first"], t["second"]) if c is not None}),
         "types": rows,
         "compositions": [{"articles": list(k), "treaties": n} for k, n in compositions.most_common(top)],
+        "status": treaty_status(world, treaties, by_treaty, top),
         "holders": {},
     }
     for typ in articles_wanted:
@@ -1008,6 +1082,18 @@ def render_treaties(r, top):
     for c in r["compositions"]:
         parts = Counter(c["articles"])
         print(f"  {c['treaties']:6d}  " + " + ".join(f"{a}{f' x{n}' if n > 1 else ''}" for a, n in sorted(parts.items())))
+    st = r["status"]
+    print(f"\n  treaty status: {st['binding_started']} binding period begun, {st['frozen']} frozen,"
+          f" {st['withdrawn']} with a party withdrawn, {st['enforced']} enforced on a country,"
+          f" {st['obligations_owed']} with obligations owed ({st['obligations_effectuated']} effectuated)")
+    if st["list"]:
+        print(f"  frozen, withdrawn or enforced, oldest first, top {top}:")
+    for t in st["list"]:
+        notes = [f"frozen by {' '.join(t['frozen_by'])}" if t["frozen_by"] else "",
+                 f"withdrawn: {' '.join(t['withdrawn'])}" if t["withdrawn"] else "",
+                 f"enforced on {t['enforced_on']}" if t["enforced_on"] else ""]
+        print(f"  {t['treaty']:8d} {t['first']}-{t['second']} since {t['in_force'] or '?'}: "
+              + "; ".join(n for n in notes if n) + f"  [{', '.join(t['articles'])}]")
     for typ, holders in r["holders"].items():
         if not holders:
             print(f"\n  {typ}: no such article in this save")

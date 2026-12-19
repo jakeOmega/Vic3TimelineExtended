@@ -1,0 +1,272 @@
+﻿# ============================================================================
+# CULTURAL HEGEMONY: SOFT POWER AND PLACED INSTITUTES
+# docs/systems/mod_systems/cultural_hegemony.md § Soft Power; the design is
+# docs/superpowers/specs/2026-12-18-cultural-hegemony-specialties-design.md
+# §§ 6, 7.
+#
+# Soft Power is a country stock (var:ch_soft_power) that the monthly update
+# fills (ch_soft_power_monthly) and acts spend. A Cultural Institute is a
+# diplomatic pact (ch_cultural_institute_action), so "who has an institute
+# where" is the pact itself, and ch_institute_count_value counts them.
+#
+# One of each timed act runs at a time per country: the act's variable
+# (ch_act_<key>_target, or ch_act_<key> for an act on ourselves) is set for
+# ch_act_days and lapses on its own.
+# ============================================================================
+
+ch_soft_power_income_base = 2
+ch_soft_power_cap_months = 36
+ch_soft_power_cap_min = 100
+ch_soft_power_infamy_line = 25
+ch_act_days = 1825
+
+# Costs in Soft Power. An act aimed at a country costs its base divided by our
+# reach into the target, and a quarter less where we have an institute.
+ch_cost_institute = 100
+ch_cost_charm = 150
+ch_cost_champion = 200
+ch_cost_scholarships = 150
+ch_cost_court = 200
+ch_cost_rally = 150
+ch_cost_renaissance = 250
+ch_cost_rehabilitation = 300
+ch_cost_institute_discount = 0.75
+
+# Institutes: influence each takes while it stands is the pact's own cost (50,
+# in ch_soft_power_actions.txt); each adds this much to the Pull Multiplier
+# (ch_institutes_standing, extra_modifiers) and this much reach into its host.
+ch_institute_reach = 0.4
+ch_charm_relations = 30
+ch_court_leverage = 100
+ch_rehabilitation_infamy_share = -0.1
+ch_renaissance_benchmark_mult = 0.5
+
+ch_soft_power_value = {
+	value = 0
+	if = {
+		limit = { has_variable = ch_soft_power }
+		add = var:ch_soft_power
+	}
+}
+
+# Monthly income: the base, plus the cultural share in points; one more each
+# for Art and Tourism while slotted; doubled under a Signature; halved while
+# infamy is above ch_soft_power_infamy_line.
+ch_soft_power_income = {
+	value = ch_soft_power_income_base
+	if = {
+		limit = { has_variable = ch_total }
+		add = var:ch_total
+	}
+	if = {
+		limit = { has_variable = ch_sp_art_on }
+		add = 1
+	}
+	if = {
+		limit = { has_variable = ch_sp_tourism_on }
+		add = 1
+	}
+	# the year a country hosts a world event
+	if = {
+		limit = { has_modifier = ch_we_hosting }
+		add = ch_we_hosting_income
+	}
+	if = {
+		limit = { has_variable = ch_signature }
+		multiply = 2
+	}
+	if = {
+		limit = { infamy > ch_soft_power_infamy_line }
+		multiply = 0.5
+	}
+	min = 0
+}
+
+ch_soft_power_cap = {
+	value = ch_soft_power_income
+	multiply = ch_soft_power_cap_months
+	min = ch_soft_power_cap_min
+}
+
+ch_soft_power_display = {
+	value = ch_soft_power_value
+	round = yes
+}
+
+ch_soft_power_cap_display = {
+	value = ch_soft_power_cap
+	round = yes
+}
+
+ch_soft_power_income_display = {
+	value = ch_soft_power_income
+	multiply = 10
+	round = yes
+	divide = 10
+}
+
+# Institutes: two with the Ministry of Culture, one more at each of its
+# institution's levels 3 and 5.
+ch_institute_slots = {
+	value = 0
+	if = {
+		limit = { has_law = law_type:law_ministry_of_culture }
+		add = 2
+		if = {
+			limit = {
+				institution_investment_level = {
+					institution = institution_ministry_of_culture
+					value >= 3
+				}
+			}
+			add = 1
+		}
+		if = {
+			limit = {
+				institution_investment_level = {
+					institution = institution_ministry_of_culture
+					value >= 5
+				}
+			}
+			add = 1
+		}
+	}
+}
+
+# The institutes this country has standing, counted from the pacts themselves
+# (the way covert_operations_active counts operations).
+ch_institute_count_value = {
+	value = 0
+	every_scope_diplomatic_pact = {
+		limit = {
+			first_country = prev
+			is_diplomatic_action_type = ch_cultural_institute_action
+		}
+		add = 1
+	}
+}
+
+# Our reach into scope:target_country, for an act's cost. Read only from a
+# diplomatic action, where root is the acting country: a script value's root
+# is the event's, so this is wrong anywhere else.
+ch_reach_into_target = {
+	value = ch_reach_base
+	if = {
+		limit = {
+			any_primary_culture = { shares_language_trait_with_any_primary_culture = scope:target_country }
+		}
+		add = ch_reach_language
+	}
+	else_if = {
+		limit = {
+			any_primary_culture = { shares_language_trait_group_with_any_primary_culture = scope:target_country }
+		}
+		add = ch_reach_language_group
+	}
+	if = {
+		limit = {
+			any_primary_culture = { shares_heritage_trait_with_any_primary_culture = scope:target_country }
+		}
+		add = ch_reach_heritage
+	}
+	if = {
+		limit = { scope:target_country = { country_has_state_religion = root.religion } }
+		add = ch_reach_religion
+	}
+	if = {
+		limit = { is_in_same_power_bloc = scope:target_country }
+		add = ch_reach_bloc
+	}
+	if = {
+		limit = { scope:target_country = { is_subject_of = root } }
+		add = ch_reach_subject
+	}
+	if = {
+		limit = {
+			has_diplomatic_pact = {
+				who = scope:target_country
+				type = ch_cultural_institute_action
+			}
+		}
+		add = ch_institute_reach
+	}
+	if = {
+		limit = { scope:target_country = { ch_active_cultural_protectionism = yes } }
+		add = ch_reach_protectionism
+	}
+	min = ch_reach_floor
+}
+
+ch_reach_into_target_display = {
+	value = ch_reach_into_target
+	multiply = 100
+	round = yes
+	divide = 100
+}
+
+ch_cost_institute_target = {
+	value = ch_cost_institute
+	divide = ch_reach_into_target
+	round = yes
+}
+
+ch_cost_charm_target = {
+	value = ch_cost_charm
+	divide = ch_reach_into_target
+	if = {
+		limit = {
+			has_diplomatic_pact = {
+				who = scope:target_country
+				type = ch_cultural_institute_action
+			}
+		}
+		multiply = ch_cost_institute_discount
+	}
+	round = yes
+}
+
+ch_cost_champion_target = {
+	value = ch_cost_champion
+	divide = ch_reach_into_target
+	if = {
+		limit = {
+			has_diplomatic_pact = {
+				who = scope:target_country
+				type = ch_cultural_institute_action
+			}
+		}
+		multiply = ch_cost_institute_discount
+	}
+	round = yes
+}
+
+ch_cost_scholarships_target = {
+	value = ch_cost_scholarships
+	divide = ch_reach_into_target
+	if = {
+		limit = {
+			has_diplomatic_pact = {
+				who = scope:target_country
+				type = ch_cultural_institute_action
+			}
+		}
+		multiply = ch_cost_institute_discount
+	}
+	round = yes
+}
+
+ch_cost_court_target = {
+	value = ch_cost_court
+	divide = ch_reach_into_target
+	if = {
+		limit = {
+			has_diplomatic_pact = {
+				who = scope:target_country
+				type = ch_cultural_institute_action
+			}
+		}
+		multiply = ch_cost_institute_discount
+	}
+	round = yes
+}
+

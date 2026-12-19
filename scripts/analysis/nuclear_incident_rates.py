@@ -154,6 +154,14 @@ class RiskModel:
         if value == "nd_ai_disarm_hit_share_vs_saved":
             # The victim's view of the same chance: the attacker (its enemy) on its capital.
             return posture.enemy.capital_hit_share
+        if value == "nd_mf_cover":
+            # The missile fields' cover (nuclear_missile_field_values.txt): the
+            # benchmarks' ICBM powers keep their whole arsenal in fields.
+            return 1.0
+        if value == "nd_upkeep_units_fields":
+            # The fields' upkeep units: the benchmarks count no fields (their
+            # cost is the fields' own line, not the posture's).
+            return 0.0
         if value == "sr_mod_units_bunker":
             return posture.command_center  # the benchmarks hold no colonies: 0
         if value.startswith("modifier:"):
@@ -196,6 +204,7 @@ class RiskModel:
             # The delivery legs (2026-11-20 delivery spec §4): answered from the
             # posture, since the submarine leg's coast is a state walk.
             "nd_fields_icbms": lambda: p.icbms,
+            "nd_has_icbm_leg": lambda: p.icbms,
             "nd_fields_missile_submarines": lambda: p.missile_submarines,
             # Reach (rework spec §7): the benchmarks are within it.
             "nd_reaches_country": lambda: p.in_reach,

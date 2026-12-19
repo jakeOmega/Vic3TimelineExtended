@@ -1102,7 +1102,7 @@ def migrant_profile(inp, balance=None, sign=0):
     women = women_worker_share(inp) / P.WOMEN_WORKER_PARITY
     family = P.FAMILY_BASE + inp.mods.get(P.FAMILY_MIGRATION_TYPE, 0.0)   # the transport technologies' line
     family += min(P.CHAIN_CAP, P.CHAIN_STEP * inp.inflow_years)
-    family = clamp(family, 0.0, 1.0 - refugee)
+    family = clamp(family, 0.0, max(0.0, 1.0 - refugee - P.LABOUR_FLOOR))   # labour keeps its floor (#1067)
     labour = max(0.0, 1.0 - family - refugee)
     labour_f = clamp(P.LABOUR_FEMALE_SHARE_MIN + inp.female_job_share * women
                      * (P.LABOUR_FEMALE_SHARE_MAX - P.LABOUR_FEMALE_SHARE_MIN),
@@ -1278,18 +1278,17 @@ def seed(inp, year, engine_pop):
 
     The women's survivorship includes maternal deaths, so the seed is the step's own
     equilibrium; nrr and life_table leave them out (a documented approximation). Medicine starts at its targets,
-    as the script's seed sets it (te_demog_medicine_at_target before te_demog_prepare), whatever inp.medicine holds.
-    Public health (#2234) starts at its target too, but a share the state already holds (inp.public_health) stays:
-    a reseed after the rule was off keeps it, so switching the rule off and on pays nothing. Contraception (#2272) the
-    same: its target, or the figure the state holds (inp.contraception).
+    as the script's seed sets it (te_demog_medicine_at_target before te_demog_prepare), but the figures the state
+    already holds (inp.medicine) stay (#2282): a reseed after the rule was off keeps them, so switching the rule off
+    and on pays nothing. Public health (#2234) the same: its target, or the share the state holds
+    (inp.public_health). Contraception (#2272) too (inp.contraception).
     """
-    inp = replace(inp, medicine=None)
     qf, qm, mmr = group_rates(inp)
     e0 = life_table(qf)["e0"] * 0.5 + life_table(qm)["e0"] * 0.5
     tfr = fertility(inp, e0)["tfr"]
     d = growth_factor(nrr(tfr, qf))
     ring = Ring(year=year)
-    ring.medicine = medicine_targets(inp)
+    ring.medicine = dict(inp.medicine) if inp.medicine is not None else medicine_targets(inp)
     ring.public_health = inp.public_health if inp.public_health is not None else public_health_target(inp)
     ring.contraception = inp.contraception if inp.contraception is not None else contraception_target(inp)
     lf = lm = 100000.0

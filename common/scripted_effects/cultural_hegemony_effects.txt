@@ -38,13 +38,20 @@ ch_monthly_country_update = {
 
 	ch_set_display_state = yes
 
+	# Soft Power: the month's income, and the AI's acts on itself
+	# (ch_soft_power_effects.txt).
+	ch_soft_power_monthly = yes
+
 	# A player's own copy of the overview's leader flags, refreshed monthly so
 	# a new player, an entry that activated between recounts, a moved capital
-	# or an annexed leader show within a month (ch_leaders_display_write).
+	# or an annexed leader show within a month (ch_leaders_display_write), and
+	# its specialty rows, for the picker and World Specialties
+	# (ch_sp_picker_write).
 	if = {
 		limit = { is_player = yes }
 		ch_leaders_display_write = yes
 		ch_board_refresh_capitals = yes
+		ch_sp_picker_write = yes
 	}
 }
 
@@ -285,7 +292,7 @@ ch_board_refresh_capitals = {
 #
 #   ch_tier        0 negligible, 1 minor, 2 moderate, 3 significant,
 #                  4 major, 5 hegemon
-#   ch_prog_count  how many of the five cultural programmes are running
+#   ch_prog_count  how many of the four cultural programmes are running
 #
 # Called from ch_monthly_country_update (the monthly on-action, which runs for
 # every country from game start) AND from the tail of every ch_effect_<button>,
@@ -322,10 +329,6 @@ ch_set_display_state = {
 	set_variable = { name = ch_prog_count value = 0 }
 	if = {
 		limit = { ch_active_world_exposition = yes }
-		change_variable = { name = ch_prog_count add = 1 }
-	}
-	if = {
-		limit = { ch_active_cultural_institutes = yes }
 		change_variable = { name = ch_prog_count add = 1 }
 	}
 	if = {
@@ -440,46 +443,14 @@ ch_effect_disable_sponsor_orgs = {
 	}
 }
 
-ch_effect_cultural_institutes = {
-	show_as_tooltip = {
-		je:je_cultural_hegemony ?= { add_modifier = { name = ch_cultural_institutes_program } }
-	}
-	hidden_effect = {
-		set_variable = { name = ch_cultural_institutes_on value = yes }
-		# Its influence use reaches the country within a few days (the entry
-		# declares it, #1404); until then the influence gates count it here.
-		if = {
-			limit = { has_variable = ch_influence_pending }
-			set_variable = {
-				name = ch_influence_pending
-				value = { value = var:ch_influence_pending add = ch_cultural_institutes_influence_cost }
-				days = 7
-			}
-		}
-		else = {
-			set_variable = { name = ch_influence_pending value = ch_cultural_institutes_influence_cost days = 7 }
-		}
-		ch_set_display_state = yes
-	}
-}
-
-ch_effect_disable_cultural_institutes = {
-	custom_tooltip = {
-		text = ch_policy_institutes_end_tt
-		hidden_effect = { remove_variable = ch_cultural_institutes_on }
-	}
-	hidden_effect = {
-		ch_set_display_state = yes
-	}
-}
-
 ch_effect_global_media_campaign = {
 	show_as_tooltip = {
 		je:je_cultural_hegemony ?= { add_modifier = { name = ch_global_media_campaign } }
 	}
 	hidden_effect = {
 		set_variable = { name = ch_global_media_campaign_on value = yes }
-		# As Cultural Institutes: the gates count the cost until it lands.
+		# Its influence use reaches the country within a few days (the entry
+		# declares it, #1404); until then the influence gate counts it here.
 		if = {
 			limit = { has_variable = ch_influence_pending }
 			set_variable = {
@@ -944,9 +915,91 @@ ch_yearly_global_update = {
 		# pull (ch_world_raw_live). Summed in a scratch global so the cached
 		# total changes once, after the sweep. Floored at 1, as it always was.
 		set_global_variable = { name = ch_census_raw_sum value = 0 }
+		# For the specialties' census below: the world's GDP, and the world's raw
+		# pull before specialties, which sets what each prize is worth.
+		set_global_variable = { name = ch_world_gdp value = 0 }
+		set_global_variable = { name = ch_census_base_sum value = 0 }
 		every_country = {
+			change_global_variable = { name = ch_world_gdp add = gdp }
+			# The audience first, since the raw pull below is multiplied by it: the share
+			# of the world's people, outside
+			# it, who live in countries whose primary culture shares its language (a shared
+			# language group counts ch_audience_group_factor). Stored as var:ch_audience,
+			# the bonus itself (ch_audience_from_sum), which cultural_pull_raw multiplies
+			# by. One pass over the countries per country, at the census only. Written as
+			# an effect, not a value: a script value's `root` is the event's, not the
+			# country it is read in.
+			save_temporary_scope_as = ch_aud_home
+			set_local_variable = { name = ch_aud_sum value = 0 }
+			every_country = {
+				limit = {
+					NOT = { this = scope:ch_aud_home }
+					any_primary_culture = { shares_language_trait_group_with_any_primary_culture = scope:ch_aud_home }
+				}
+				if = {
+					limit = {
+						any_primary_culture = { shares_language_trait_with_any_primary_culture = scope:ch_aud_home }
+					}
+					change_local_variable = { name = ch_aud_sum add = ch_population_share }
+				}
+				else = {
+					change_local_variable = {
+						name = ch_aud_sum
+						add = {
+							value = ch_population_share
+							multiply = ch_audience_group_factor
+						}
+					}
+				}
+			}
+			set_variable = { name = ch_audience value = ch_audience_from_sum }
+			remove_local_variable = ch_aud_sum
 			set_variable = { name = ch_raw_at_census value = cultural_pull_raw }
 			change_global_variable = { name = ch_census_raw_sum add = var:ch_raw_at_census }
+			change_global_variable = {
+				name = ch_census_base_sum
+				add = {
+					value = var:ch_raw_at_census
+					subtract = cultural_pull_from_specialties
+					min = 0
+				}
+			}
+		}
+		# Specialties (ch_specialty_effects.txt): each prize is ch_sp_prize_share of
+		# the world's raw pull before specialties, split among the countries that
+		# slot it. The cuts join each country's raw pull from here on, so the
+		# world total cached below is one census behind them, as it is behind
+		# every other change between censuses.
+		set_global_variable = {
+			name = ch_sp_prize
+			value = {
+				value = global_var:ch_census_base_sum
+				multiply = ch_sp_prize_share
+				min = ch_sp_prize_min
+			}
+		}
+		remove_global_variable = ch_census_base_sum
+		ch_sp_census_one = { K = art }
+		ch_sp_census_one = { K = language }
+		ch_sp_census_one = { K = cuisine }
+		ch_sp_census_one = { K = tourism }
+		ch_sp_census_one = { K = faith }
+		ch_sp_census_one = { K = science }
+		ch_sp_census_one = { K = finance }
+		ch_sp_census_one = { K = commerce }
+		ch_sp_census_one = { K = fashion }
+		ch_sp_census_one = { K = industry }
+		ch_sp_census_one = { K = martial }
+		ch_sp_census_one = { K = ideology }
+		ch_sp_census_one = { K = prosperity }
+		ch_sp_census_one = { K = sport }
+		ch_sp_census_one = { K = cinema }
+		ch_sp_census_one = { K = music }
+		ch_sp_census_one = { K = digital }
+		ch_sp_census_one = { K = space }
+		every_country = {
+			limit = { is_ai = yes }
+			ch_sp_ai_choose = yes
 		}
 		set_global_variable = { name = ch_cached_global_raw value = global_var:ch_census_raw_sum }
 		remove_global_variable = ch_census_raw_sum
@@ -956,6 +1009,76 @@ ch_yearly_global_update = {
 		}
 		set_global_variable = { name = ch_census_own_raw value = yes }
 		set_global_variable = { name = ch_cached_global_art value = global_fine_art_production }
+		# Self-check, once a game: the fine-art import correction reads the right
+		# market (docs/testing/cultural-hegemony-playtest.md, Self-checks). Inline:
+		# one caller, and the scripted-effect count is at its warning line.
+		# ch_art_market_gdp matches a market's members against `prev`, which has to be
+		# the country the value is read in, not the country that ran the census. This
+		# picks a country in another market than the caller's, sums both markets' GDP
+		# here with saved scopes (which an effect can trust), and compares the value
+		# read in that country:
+		#   TE_SELF_CHECK OK ch_art_market      it is the country's own market's GDP
+		#   TE_SELF_CHECK BROKEN ch_art_market  it is not (the caller's market's, if
+		#                                       got = caller)
+		# No verdict, and another try at the next census, while there is no second
+		# market or the two sums are within 1 of each other: OK could not tell them apart.
+		if = {
+			limit = {
+				NOT = { has_global_variable = te_selfcheck_ch_art_market_done }
+				exists = market
+			}
+			save_temporary_scope_as = ch_sc_caller
+			random_country = {
+				limit = {
+					exists = market
+					NOT = { market = scope:ch_sc_caller.market }
+				}
+				save_temporary_scope_as = ch_sc_other
+				set_global_variable = { name = ch_sc_art_own value = 0 }
+				set_global_variable = { name = ch_sc_art_caller value = 0 }
+				every_country = {
+					limit = { exists = market }
+					if = {
+						limit = { market = scope:ch_sc_other.market }
+						change_global_variable = { name = ch_sc_art_own add = gdp }
+					}
+					else_if = {
+						limit = { market = scope:ch_sc_caller.market }
+						change_global_variable = { name = ch_sc_art_caller add = gdp }
+					}
+				}
+				set_global_variable = { name = ch_sc_art_got value = ch_art_market_gdp }
+				set_global_variable = { name = ch_sc_art_gap value = global_var:ch_sc_art_own }
+				change_global_variable = { name = ch_sc_art_gap subtract = global_var:ch_sc_art_caller }
+				set_global_variable = { name = ch_sc_art_miss value = global_var:ch_sc_art_got }
+				change_global_variable = { name = ch_sc_art_miss subtract = global_var:ch_sc_art_own }
+				if = {
+					limit = {
+						global_var:ch_sc_art_own > 1
+						OR = {
+							global_var:ch_sc_art_gap > 1
+							global_var:ch_sc_art_gap < -1
+						}
+					}
+					set_global_variable = { name = te_selfcheck_ch_art_market_done value = yes }
+					if = {
+						limit = {
+							global_var:ch_sc_art_miss <= 1
+							global_var:ch_sc_art_miss >= -1
+						}
+						debug_log = "TE_SELF_CHECK OK ch_art_market country=[THIS.GetCountry.GetTagName] got=[GetGlobalVariable('ch_sc_art_got').GetValue|0] own=[GetGlobalVariable('ch_sc_art_own').GetValue|0] caller=[GetGlobalVariable('ch_sc_art_caller').GetValue|0] (ch_art_market_gdp read at the census in another market's country is that market's GDP) date=[TimeKeeper.GetCurrentDate.GetString]"
+					}
+					else = {
+						debug_log = "TE_SELF_CHECK BROKEN ch_art_market country=[THIS.GetCountry.GetTagName] got=[GetGlobalVariable('ch_sc_art_got').GetValue|0] own=[GetGlobalVariable('ch_sc_art_own').GetValue|0] caller=[GetGlobalVariable('ch_sc_art_caller').GetValue|0] (ch_art_market_gdp read at the census is not the country's own market's GDP: prev is not the reading country there; take the fallback in docs/testing/cultural-hegemony-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
+					}
+				}
+				remove_global_variable = ch_sc_art_own
+				remove_global_variable = ch_sc_art_caller
+				remove_global_variable = ch_sc_art_got
+				remove_global_variable = ch_sc_art_gap
+				remove_global_variable = ch_sc_art_miss
+			}
+		}
 
 		# Clear stale rank slots
 		remove_global_variable = ch_rank_1
@@ -1056,10 +1179,50 @@ ch_yearly_global_update = {
 		}
 		set_global_variable = { name = ch_ranked_total value = global_var:ch_ldr_idx }
 
-		# The overview's leader flags, for every player, now the ranks are set.
+		# The lingua franca, now the leader is known. One language holds it at a time, kept as
+		# the country that earned it (global_var:ch_lf_holder) with its progress
+		# (global_var:ch_lf_progress, 0 to ch_lf_progress_max). While the leader is the
+		# holder or shares its language, progress rises and the leader becomes the
+		# holder, so a successor of the same language inherits it and the holder is a
+		# country that still exists. While another language leads, it falls; at zero,
+		# or when the holder is gone, the leader's language starts from nothing.
+		if = {
+			limit = { exists = global_var:ch_rank_1 }
+			if = {
+				limit = { NOT = { has_global_variable = ch_lf_progress } }
+				set_global_variable = { name = ch_lf_progress value = 0 }
+				set_global_variable = { name = ch_lf_holder value = global_var:ch_rank_1 }
+			}
+			if = {
+				limit = { ch_leader_speaks_lingua_franca = yes }
+				set_global_variable = { name = ch_lf_holder value = global_var:ch_rank_1 }
+				change_global_variable = { name = ch_lf_progress add = ch_lf_step_up }
+				if = {
+					limit = { global_var:ch_lf_progress > ch_lf_progress_max }
+					set_global_variable = { name = ch_lf_progress value = ch_lf_progress_max }
+				}
+			}
+			else = {
+				change_global_variable = { name = ch_lf_progress add = ch_lf_step_down }
+				if = {
+					limit = {
+						OR = {
+							global_var:ch_lf_progress <= 0
+							NOT = { exists = global_var:ch_lf_holder }
+						}
+					}
+					set_global_variable = { name = ch_lf_progress value = 0 }
+					set_global_variable = { name = ch_lf_holder value = global_var:ch_rank_1 }
+				}
+			}
+		}
+
+		# The overview's leader flags and the specialty rows, for every player,
+		# now the ranks and the cuts are set.
 		every_country = {
 			limit = { is_player = yes }
 			ch_leaders_display_write = yes
+			ch_sp_picker_write = yes
 		}
 
 		# Rebuild the per-model world totals: classify every country, then turn
@@ -1112,6 +1275,152 @@ ch_yearly_global_update = {
 		ch_finish_model_bucket = { MODEL = republican }
 		ch_finish_model_bucket = { MODEL = developmentalist_junta }
 		# The Top Cultural Powers board, now the ranks and models are set.
+		# Each country's benchmark power: of the top five, the one whose share times
+		# its reach into the country is largest (ch_reach_from_src), among those
+		# holding a larger share than the country (so never itself, and the world's
+		# leader has none). The Foreign Cultural Benchmark, the model pressure below
+		# and a Signature's dependence read it (var:ch_benchmark_power, with its
+		# share and reach as of this census in var:ch_bm_share and var:ch_bm_reach).
+		# Five reach evaluations per country per census.
+		every_country = {
+			remove_variable = ch_benchmark_power
+			remove_variable = ch_bm_share
+			remove_variable = ch_bm_reach
+			set_local_variable = { name = ch_bm_best value = 0 }
+			# only a power ahead of the country is a candidate
+			set_local_variable = { name = ch_bm_own value = 0 }
+			if = {
+				limit = { has_variable = ch_total }
+				set_local_variable = { name = ch_bm_own value = var:ch_total }
+			}
+			if = {
+				limit = {
+					exists = global_var:ch_rank_1
+					NOT = { this = global_var:ch_rank_1 }
+					global_var:ch_rank_1 = {
+						has_variable = ch_total
+						var:ch_total > local_var:ch_bm_own
+					}
+				}
+				global_var:ch_rank_1 = { save_temporary_scope_as = ch_reach_src }
+				set_local_variable = {
+					name = ch_bm_try
+					value = {
+						value = scope:ch_reach_src.var:ch_total
+						multiply = ch_reach_from_src
+					}
+				}
+				if = {
+					limit = { local_var:ch_bm_try > local_var:ch_bm_best }
+					set_local_variable = { name = ch_bm_best value = local_var:ch_bm_try }
+					set_variable = { name = ch_benchmark_power value = scope:ch_reach_src }
+					set_variable = { name = ch_bm_share value = scope:ch_reach_src.var:ch_total }
+					set_variable = { name = ch_bm_reach value = ch_reach_from_src }
+				}
+			}
+			if = {
+				limit = {
+					exists = global_var:ch_rank_2
+					NOT = { this = global_var:ch_rank_2 }
+					global_var:ch_rank_2 = {
+						has_variable = ch_total
+						var:ch_total > local_var:ch_bm_own
+					}
+				}
+				global_var:ch_rank_2 = { save_temporary_scope_as = ch_reach_src }
+				set_local_variable = {
+					name = ch_bm_try
+					value = {
+						value = scope:ch_reach_src.var:ch_total
+						multiply = ch_reach_from_src
+					}
+				}
+				if = {
+					limit = { local_var:ch_bm_try > local_var:ch_bm_best }
+					set_local_variable = { name = ch_bm_best value = local_var:ch_bm_try }
+					set_variable = { name = ch_benchmark_power value = scope:ch_reach_src }
+					set_variable = { name = ch_bm_share value = scope:ch_reach_src.var:ch_total }
+					set_variable = { name = ch_bm_reach value = ch_reach_from_src }
+				}
+			}
+			if = {
+				limit = {
+					exists = global_var:ch_rank_3
+					NOT = { this = global_var:ch_rank_3 }
+					global_var:ch_rank_3 = {
+						has_variable = ch_total
+						var:ch_total > local_var:ch_bm_own
+					}
+				}
+				global_var:ch_rank_3 = { save_temporary_scope_as = ch_reach_src }
+				set_local_variable = {
+					name = ch_bm_try
+					value = {
+						value = scope:ch_reach_src.var:ch_total
+						multiply = ch_reach_from_src
+					}
+				}
+				if = {
+					limit = { local_var:ch_bm_try > local_var:ch_bm_best }
+					set_local_variable = { name = ch_bm_best value = local_var:ch_bm_try }
+					set_variable = { name = ch_benchmark_power value = scope:ch_reach_src }
+					set_variable = { name = ch_bm_share value = scope:ch_reach_src.var:ch_total }
+					set_variable = { name = ch_bm_reach value = ch_reach_from_src }
+				}
+			}
+			if = {
+				limit = {
+					exists = global_var:ch_rank_4
+					NOT = { this = global_var:ch_rank_4 }
+					global_var:ch_rank_4 = {
+						has_variable = ch_total
+						var:ch_total > local_var:ch_bm_own
+					}
+				}
+				global_var:ch_rank_4 = { save_temporary_scope_as = ch_reach_src }
+				set_local_variable = {
+					name = ch_bm_try
+					value = {
+						value = scope:ch_reach_src.var:ch_total
+						multiply = ch_reach_from_src
+					}
+				}
+				if = {
+					limit = { local_var:ch_bm_try > local_var:ch_bm_best }
+					set_local_variable = { name = ch_bm_best value = local_var:ch_bm_try }
+					set_variable = { name = ch_benchmark_power value = scope:ch_reach_src }
+					set_variable = { name = ch_bm_share value = scope:ch_reach_src.var:ch_total }
+					set_variable = { name = ch_bm_reach value = ch_reach_from_src }
+				}
+			}
+			if = {
+				limit = {
+					exists = global_var:ch_rank_5
+					NOT = { this = global_var:ch_rank_5 }
+					global_var:ch_rank_5 = {
+						has_variable = ch_total
+						var:ch_total > local_var:ch_bm_own
+					}
+				}
+				global_var:ch_rank_5 = { save_temporary_scope_as = ch_reach_src }
+				set_local_variable = {
+					name = ch_bm_try
+					value = {
+						value = scope:ch_reach_src.var:ch_total
+						multiply = ch_reach_from_src
+					}
+				}
+				if = {
+					limit = { local_var:ch_bm_try > local_var:ch_bm_best }
+					set_local_variable = { name = ch_bm_best value = local_var:ch_bm_try }
+					set_variable = { name = ch_benchmark_power value = scope:ch_reach_src }
+					set_variable = { name = ch_bm_share value = scope:ch_reach_src.var:ch_total }
+					set_variable = { name = ch_bm_reach value = ch_reach_from_src }
+				}
+			}
+			remove_local_variable = ch_bm_best
+			remove_local_variable = ch_bm_try
+		}
 		ch_board_rebuild = yes
 		# One immutable global snapshot per calendar year, even after wars.
 		te_history_record_cultural_hegemony_models = yes
@@ -1159,20 +1468,55 @@ ch_yearly_global_update = {
 			ch_remove_hegemon_model_pressure = yes
 			if = {
 				limit = {
-					exists = scope:cultural_hegemon
-					NOT = { this = scope:cultural_hegemon }
+					exists = global_var:ch_rank_1
+					NOT = { this = global_var:ch_rank_1 }
 					has_journal_entry = je_cultural_hegemony
 					ch_trails_hegemon = yes
+					# its benchmark power is the world's leader
+					var:ch_benchmark_power ?= global_var:ch_rank_1
 					# A trigger needs the variable on the LEFT; the threshold is the
 					# same script value ch_model_pressure_mult tests.
 					has_global_variable = ch_rank_1_ideology_share
 					global_var:ch_rank_1_ideology_share >= ch_model_pressure_min_share
 				}
+				# the helper reads scope:cultural_hegemon, which the other branch re-saves
+				global_var:ch_rank_1 = { save_scope_as = cultural_hegemon }
 				ch_apply_hegemon_movement_pressure = { MODIFIER = ch_hegemon_model_pressure FALLBACK_MODIFIER = ch_hegemon_model_pressure_weak MONTHS = 13 DECAYING = no MULT = ch_model_pressure_mult }
+			}
+			# A country whose benchmark power is another of the top five is pressed
+			# by that power's model instead, at the weaker strength: the world
+			# share of the leader's model does not describe it.
+			else_if = {
+				limit = {
+					has_journal_entry = je_cultural_hegemony
+					ch_trails_hegemon = yes
+					has_variable = ch_benchmark_power
+					exists = var:ch_benchmark_power
+					NOT = { this = var:ch_benchmark_power }
+					NOT = { var:ch_benchmark_power ?= global_var:ch_rank_1 }
+				}
+				var:ch_benchmark_power = { save_scope_as = cultural_hegemon }
+				ch_apply_hegemon_movement_pressure = { MODIFIER = ch_hegemon_model_pressure_weak FALLBACK_MODIFIER = ch_hegemon_model_pressure_weak MONTHS = 13 DECAYING = no MULT = 1 }
 			}
 		}
 
+		# scope:cultural_hegemon is the world's leader again for what follows
+		if = {
+			limit = { exists = global_var:ch_rank_1 }
+			global_var:ch_rank_1 = { save_scope_as = cultural_hegemon }
+		}
+
 		ch_fire_model_change_events = yes
+
+		# What a hosted world event added to raw pull fades a little each recount
+		every_country = {
+			limit = { has_variable = ch_we_pull }
+			change_variable = { name = ch_we_pull subtract = ch_we_pull_decay }
+			if = {
+				limit = { var:ch_we_pull <= 0 }
+				remove_variable = ch_we_pull
+			}
+		}
 
 		# Decay tech firsts counter for all countries (inside lock guard so it
 		# runs exactly once per cycle, even when triggered by war-end recalc)
@@ -1663,10 +2007,11 @@ ch_remove_hegemon_model_pressure = {
 ch_shut_down_programmes = {
 	set_variable = { name = ch_program_funding_level value = 0 }
 	remove_variable = ch_world_exposition_on
-	remove_variable = ch_cultural_institutes_on
 	remove_variable = ch_global_media_campaign_on
 	remove_variable = ch_cultural_protectionism_on
 	remove_variable = ch_sponsor_orgs_on
+	# specialties: every slot empties; establishment stays and fades
+	ch_sp_clear = { ALL = yes }
 }
 
 # ---- MODEL-CHANGE EVENTS ----

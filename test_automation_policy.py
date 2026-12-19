@@ -7,8 +7,8 @@ withdraws exactly the marked methods and leaves every group a method, the
 share's base is exactly the buildings those methods can run in, the three scaled
 modifiers have one writer that removes them before re-adding them, the preview
 lines quote the modifiers' figures, Human Labor Quotas carries its political
-lines and ends Displaced Workers, and every ideology stance names all four
-laws.
+lines and ends Displaced Workers, Displaced Workers' pool, the Quotas' AI
+guard, and every ideology stance names all four laws.
 
 Run: python3 test_automation_policy.py
 """
@@ -472,51 +472,151 @@ class QuotasPoliticsTest(unittest.TestCase):
         self.assertIn(f"NOT = {{ has_law = law_type:{QUOTAS} }}", trigger)
 
 
+def _const(name):
+    return float(re.search(rf"(?m)^{name} = (-?[\d.]+)", _read(VALUES)).group(1))
+
+
+class _Pool:
+    """A Python twin of te_ap_monthly_update's pool step (te_ap_disp_*_value),
+    for the scenarios below: levels in, the pool out."""
+
+    def __init__(self, automated, automatable, unemp=0.1, law=1.0, drain=None):
+        self.a, self.b = automated, automatable
+        self.mark = automated
+        self.pool = 0.0
+        self.unemp, self.law = unemp, law
+        self.drain = _const("TE_AP_DISP_DRAIN_BASE") if drain is None else drain
+
+    def month(self, automated, automatable):
+        a0, b0 = self.a, self.b
+        self.a, self.b = automated, automatable
+        if self.b > b0 and self.a > a0:
+            self.mark += min(self.a - a0, self.b - b0)
+        switched = max(0, self.a - self.mark)
+        factor = min(1.0, self.unemp / _const("TE_AP_DISP_UNEMP_FULL"))
+        new = switched / max(self.b, 1) * factor * self.law
+        self.pool = max(0.0, (1 - self.drain) * self.pool + new)
+        if new <= 0 and self.pool < _const("TE_AP_DISP_POOL_FLOOR"):
+            self.pool = 0.0
+        top = max(self.mark, self.a)
+        self.mark = top - (top - self.a) * _const("TE_AP_DISP_MARK_RELAX")
+        return new
+
+
 class DisplacementTest(unittest.TestCase):
-    """Displaced Workers: the cost of a fast rise in the automated share, by
-    law (owner, 2026-11-04)."""
+    """Displaced Workers: a pool the switches to robotic and AI-managed methods
+    fill, scaled by unemployment and the law, that drains each month (owner,
+    2026-11-04; the pool 2026-12-18)."""
 
-    def test_the_rise_is_counted_once_a_year_from_a_baseline(self):
+    def test_the_first_count_only_sets_the_mark(self):
         update = _code(_top_level(_read(EFFECTS), "te_ap_monthly_update"))
-        # The first count only sets the baseline, so what is already automated
-        # in an old save never counts as a rise.
-        first = update.index("NOT = { has_variable = te_ap_share_year_ago }")
-        self.assertLess(first, update.index("set_variable = { name = te_ap_disp_rise value = 0 }"))
-        self.assertIn("var:te_ap_disp_months >= 12", update)
-        self.assertIn("set_variable = { name = te_ap_disp_rise value = te_ap_disp_rise_value }", update)
-        rise = _code(_top_level(_read(VALUES), "te_ap_disp_rise_value"))
-        self.assertIn("min = 0", rise)
+        first = update.index("set_variable = { name = te_ap_disp_mark value = var:te_ap_automated }")
+        self.assertLess(update.index("has_variable = te_ap_automatable_prev"), first)
+        self.assertIn("set_variable = { name = te_ap_disp_new value = te_ap_disp_inflow_value }", update)
+        # the steps in the values' order: grow the mark, switched, inflow, pool, relax the mark
+        order = [update.index(f"value = te_ap_disp_{v}_value") for v in
+                 ("mark_grown", "switched", "inflow", "pool_next", "mark_next")]
+        self.assertEqual(order, sorted(order))
+        # the count saves last month's automatable levels before recounting
+        self.assertLess(update.index("name = te_ap_automatable_prev"), update.index("value = te_ap_automatable_levels"))
 
-    def test_the_law_sets_the_size(self):
+    def test_the_inflow_reads_unemployment_and_the_law(self):
+        inflow = _code(_top_level(_read(VALUES), "te_ap_disp_inflow_value"))
+        self.assertIn("multiply = te_ap_disp_unemp_factor_value", inflow)
+        self.assertIn("multiply = te_ap_disp_law_factor_value", inflow)
+        unemp = _code(_top_level(_read(VALUES), "te_ap_unemp_share_value"))
+        self.assertIn("te_state_unemployment_share", unemp)
+        law = _code(_top_level(_read(VALUES), "te_ap_disp_law_factor_value"))
+        self.assertIn("has_law = law_type:law_unrestricted_automation", law)
+        self.assertIn("value = TE_AP_DISPLACEMENT_ROBOT_TAX_FACTOR", law)
+        for other in ("law_automation_dividend", QUOTAS):
+            self.assertNotIn(other, law)
+
+    def test_the_multiplier_is_the_pool(self):
         scale = _code(_top_level(_read(VALUES), "te_ap_displacement_scale_value"))
-        self.assertIn("has_law = law_type:law_unrestricted_automation", scale)
-        self.assertIn("has_law = law_type:law_robot_tax", scale)
-        for law in ("law_automation_dividend", QUOTAS):
-            self.assertNotIn(law, scale)
-        self.assertIn("divide = TE_AP_DISPLACEMENT_FULL_RISE", scale)
+        self.assertIn("divide = TE_AP_DISPLACEMENT_FULL_POOL", scale)
         self.assertIn("max = 3", scale)
-        self.assertIn("multiply = TE_AP_DISPLACEMENT_ROBOT_TAX_FACTOR", scale)
+        self.assertNotIn("has_law", scale, "the law acts on the inflow, so a pool drains on after a change")
+
+    def test_scenarios(self):
+        # a switch of a tenth of the levels at 10% unemployment: a full pool
+        p = _Pool(0, 1000)
+        p.month(100, 1000)
+        self.assertAlmostEqual(p.pool, _const("TE_AP_DISPLACEMENT_FULL_POOL"))
+        # it halves in about eleven months
+        for _ in range(11):
+            p.month(100, 1000)
+        self.assertAlmostEqual(p.pool, 0.05, delta=0.005)
+        # new automated buildings and a conquered automated state displace nobody
+        p = _Pool(100, 1000)
+        p.month(200, 1100)
+        p.month(260, 1200)
+        self.assertEqual(p.pool, 0)
+        # a country short of workers is barely charged
+        p = _Pool(0, 1000, unemp=0.01)
+        p.month(100, 1000)
+        self.assertAlmostEqual(p.pool, 0.01)
+        # Robot Tax halves the inflow, the Dividend and the quotas stop it
+        p = _Pool(0, 1000, law=_const("TE_AP_DISPLACEMENT_ROBOT_TAX_FACTOR"))
+        p.month(100, 1000)
+        self.assertAlmostEqual(p.pool, 0.05)
+        # a building that leaves its robotic method and comes back next month
+        # displaces almost no one a second time
+        p = _Pool(100, 1000)
+        p.month(0, 1000)
+        p.month(100, 1000)
+        self.assertLess(p.pool, 0.01)
 
     def test_the_preview_lines_quote_the_modifier(self):
-        values = _read(VALUES)
-        full = float(re.search(r"(?m)^TE_AP_DISPLACEMENT_FULL_RISE = ([\d.]+)", values).group(1))
-        half = float(re.search(r"(?m)^TE_AP_DISPLACEMENT_ROBOT_TAX_FACTOR = ([\d.]+)", values).group(1))
+        full = _const("TE_AP_DISPLACEMENT_FULL_POOL")
         block = _top_level(_read(MODIFIERS), "te_automation_displacement")
         approval = _number(block, "interest_group_ig_trade_unions_approval_add")
         radicals = _number(block, "state_radicals_from_political_movements_mult")
-        text = _loc_value("te_ap_law_displacement_tt")
-        self.assertIn(f"a rise of {full * 100:g} points", text)
-        self.assertIn(f"#R −{abs(approval):g}#!", text)
-        self.assertIn(f"#R +{_percent(radicals)}#!", text)
-        self.assertIn("up to three times", text)
-        text = _loc_value("te_ap_law_displacement_half_tt")
-        self.assertIn(f"#R −{abs(approval) * half:g}#!", text)
-        self.assertIn(f"#R +{_percent(radicals * half)}#!", text)
+        for key in ("te_ap_law_displacement_tt", "te_np_auto_pool_tt"):
+            text = _loc_value(key)
+            self.assertIn(f"#R −{abs(approval):g}#!", text, key)
+            self.assertIn(f"#R +{_percent(radicals)}#!", text, key)
+            self.assertIn("up to three times", text, key)
+        self.assertIn(f"At {full * 100:g} points", _loc_value("te_ap_law_displacement_tt"))
+        unemp = _const("TE_AP_DISP_UNEMP_FULL")
+        for key in ("te_ap_law_displacement_tt", "te_np_auto_t_unemp_tt", "te_automation_displacement_desc"):
+            self.assertIn(f"{_percent(unemp)} unemployment", _loc_value(key), key)
+        drains = _loc_value("te_np_auto_drain_tt")
+        self.assertIn(f"adds {_const('TE_AP_DISP_DRAIN_PUBLIC_SCHOOLS') * 100:g} points", drains)
+        self.assertIn(f"add {_const('TE_AP_DISP_DRAIN_OTHER_SCHOOLS') * 100:g}.", drains)
+        self.assertIn(f"adds {_const('TE_AP_DISP_DRAIN_RETRAINING') * 100:g} while", drains)
+        self.assertIn("half as many", _loc_value("te_ap_law_displacement_half_tt"))
         laws = _read(LAWS)
         self.assertIn("te_ap_law_displacement_tt", _top_level(laws, "law_unrestricted_automation"))
         self.assertIn("te_ap_law_displacement_half_tt", _top_level(laws, "law_robot_tax"))
         for law in ("law_automation_dividend", QUOTAS):
             self.assertIn("te_ap_law_displacement_none_tt", _top_level(laws, law))
+
+    def test_the_card_bar_is_three_full_pools(self):
+        gui = _read(os.path.join(REPO, "gui", "te_national_politics_tab.gui"))
+        card = gui[gui.index("type te_np_card_automation"):gui.index("type te_national_politics_help_body")]
+        full = _const("TE_AP_DISPLACEMENT_FULL_POOL") * 100
+        self.assertIn(f"max = {full * 3:g}", card)
+        self.assertIn(f"position = {{ {480 / 3:g} -2 }}", card)
+
+
+class AiGuardTest(unittest.TestCase):
+    """Human Labor Quotas weighs against itself in an AI country that runs
+    robotic or AI-managed methods (2026-12-18)."""
+
+    def test_the_quotas_carry_the_guard_before_the_group_factor(self):
+        block = _code(_sub(_top_level(_read(LAWS), QUOTAS), "ai_enact_weight_modifier"))
+        self.assertLess(block.index("add = te_ap_ai_quotas_weight"), block.index("multiply = te_ai_mod_law_group_factor"))
+        for law in ("law_unrestricted_automation", "law_robot_tax", "law_automation_dividend"):
+            self.assertNotIn("te_ap_ai_quotas_weight", _top_level(_read(LAWS), law))
+
+    def test_the_weight_scales_with_the_share_to_a_floor(self):
+        weight = _code(_top_level(_read(VALUES), "te_ap_ai_quotas_weight"))
+        self.assertIn("value = var:te_automation_share", weight)
+        self.assertIn("multiply = TE_AP_AI_QUOTAS_WEIGHT_PER_SHARE", weight)
+        self.assertIn("min = TE_AP_AI_QUOTAS_WEIGHT_FLOOR", weight)
+        self.assertLess(_const("TE_AP_AI_QUOTAS_WEIGHT_PER_SHARE"), 0)
+        self.assertLess(_const("TE_AP_AI_QUOTAS_WEIGHT_FLOOR"), 0)
 
 
 class StanceTest(unittest.TestCase):

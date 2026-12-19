@@ -532,13 +532,6 @@ class SelfCheckTest(unittest.TestCase):
 
     def test_the_play_test_items(self):
         source = text("docs/testing/private-actors-playtest.md")
-        self.assertIn("(items 626 to 630; 2026-12-04)", source)
-        for item, words in ((626, "te_pa_gen_od_best"), (627, "Devolved Administration"), (628, "Assimilatory or Universal"),
-                            (629, "has no Demand"), (630, "Recognize")):
-            with self.subTest(item=item):
-                entry = re.search(rf"(?ms)^{item}\. (.*?)(?=^\d+\. |^#|\Z)", source)
-                self.assertIsNotNone(entry)
-                self.assertIn(words, entry.group(1))
         self.assertIn("od_movement_ideology", source)
 
 

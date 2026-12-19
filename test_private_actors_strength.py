@@ -162,7 +162,7 @@ class CurvesTest(unittest.TestCase):
                      "first run"):
             self.assertIn(word, header)
 
-    def test_prices_follow_the_world(self):
+    def test_prices_follow_the_home_price_level(self):
         values = {}
         for fname, _e, _q in HOLDINGS.values():
             values.update(parse(f"common/script_values/{fname}"))
@@ -175,13 +175,21 @@ class CurvesTest(unittest.TestCase):
                     self.assertIn(("multiply", "te_pa_point_factor" if kind == "price" else "te_pa_upkeep_factor"),
                                   list(items(body)))
                     if h == "reg":
+                        self.assertNotIn("te_pa_price_factor_value", str(body), "Connections take no price level")
                         self.assertNotIn("te_pa_world_factor_value", str(body), "Connections take no world factor")
                     else:
-                        self.assertIn(("multiply", "te_pa_world_factor_value"), list(items(body)))
+                        # #2747: the home's price level, not the world factor a dominant player sets.
+                        self.assertIn(("multiply", "te_pa_price_factor_value"), list(items(body)))
+                        self.assertNotIn("te_pa_world_factor_value", str(body))
                     self.assertIn("multiply", ops)
         factor = list(items(self.values["te_pa_world_factor_value"][1]))
         self.assertEqual(factor[0], ("value", "1"))
         self.assertIn("global_var:te_pa_world_factor", str(factor))
+        # The price factor reads the home saved for every turn, quarter and action (te_pa_price_lvl_value).
+        pf = str(self.values["te_pa_price_factor_value"][1])
+        self.assertIn("scope:te_pa_home", pf)
+        self.assertIn("te_pa_price_lvl_value", pf)
+        self.assertIn("te_pa_goods_factor_value", pf)
 
 
 class HoldingsTest(unittest.TestCase):
@@ -374,14 +382,25 @@ class BuyingTest(unittest.TestCase):
 
     def test_the_goal_holding_buys_first(self):
         order = block(self.text, "te_pa_strength_buy_order")
-        for goal, first in ((4, "press"), (6, "town"), (7, "lab")):
+        # the late-era holdings (te_pa_late_effects.txt): the Launch Provider first under A Technical Lead, before the
+        # laboratory, the Security Contractor first under Security of Its Assets Abroad, and both last under the others
+        for goal, first in ((3, "sec"), (4, "lob"), (5, "dat"), (6, "town"), (7, "lch")):
             at = order.index(f"var:te_pa_goal ?= {goal}")
             branch = inner(order, order.rfind("if = {", 0, at))
             # step 3 of the holding requests: a town, foundation and laboratory buy on each record (te_pa_rec_buy)
             buys = re.findall(r"te_pa_(?:strength|rec)_buy = \{ H = (\w+) N = \$N\$ \}", branch)
             with self.subTest(goal=goal):
                 self.assertEqual(buys[0], first)
-                self.assertEqual(sorted(buys), sorted(["cartel", "found", "press", "lab", "town"]))
+                self.assertEqual(sorted(buys), sorted(["cartel", "found", "press", "lab", "town", "lch", "sec", "lob", "dat", "off"]))
+                # after the first, the late ones close every branch in their fixed order
+                late = [h for h in ("lch", "sec", "lob", "dat", "off") if h != first]
+                self.assertEqual(buys[-len(late):], late)
+                if goal == 7:
+                    self.assertEqual(buys[1], "lab")
+                elif goal == 4:
+                    self.assertEqual(buys[1], "press")
+                elif goal == 5:
+                    self.assertEqual(buys[1], "cartel")
         self.assertNotIn("H = reg", order)
 
     def test_every_spend_names_its_use(self):

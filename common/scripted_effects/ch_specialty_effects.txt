@@ -1,0 +1,1469 @@
+﻿# ============================================================================
+# CULTURAL HEGEMONY: SPECIALTIES, the effects
+# See common/script_values/ch_specialty_values.txt. Eight effects, each taking
+# the specialty's key where it needs one: a parameterized effect counts once
+# against the scripted-effect budget.
+# ============================================================================
+
+# One specialty's census: $K$. Any scope; it reads and writes globals and walks
+# the countries. Run from ch_yearly_global_update once the world's GDP and the
+# prize are set.
+ch_sp_census_one = {
+	# The world's figure in this field. Only a country with the Ministry of
+	# Culture keeps its own (ch_sp_$K$_f), so the rest carry no variables.
+	set_global_variable = { name = ch_sp_$K$_world value = 0 }
+	every_country = {
+		if = {
+			limit = { ch_sp_$K$_open = yes }
+			set_variable = { name = ch_sp_$K$_f value = ch_sp_$K$_field }
+			change_global_variable = { name = ch_sp_$K$_world add = var:ch_sp_$K$_f }
+		}
+		if = {
+			limit = {
+				has_variable = ch_sp_$K$_f
+				NAND = {
+					ch_sp_$K$_open = yes
+					has_law = law_type:law_ministry_of_culture
+				}
+			}
+			remove_variable = ch_sp_$K$_f
+			# a specialty that has closed under the country leaves its slot
+			if = {
+				limit = { has_variable = ch_sp_$K$_sig }
+				remove_variable = ch_sp_$K$_sig
+				remove_variable = ch_signature
+			}
+			remove_variable = ch_sp_$K$_on
+			remove_variable = ch_sp_$K$_cut
+			remove_variable = ch_sp_$K$_fit
+			remove_variable = ch_sp_$K$_would
+			remove_variable = ch_sp_$K$_sigwould
+			remove_variable = ch_sp_$K$_scale
+			remove_variable = ch_sp_$K$_spec
+			remove_variable = ch_sp_$K$_now
+		}
+	}
+
+	# Weights.
+	set_global_variable = { name = ch_sp_$K$_total value = 0 }
+	every_country = {
+		limit = { has_variable = ch_sp_$K$_f }
+		# establishment
+		if = {
+			limit = { has_variable = ch_sp_$K$_on }
+			if = {
+				limit = { NOT = { has_variable = ch_sp_$K$_est } }
+				set_variable = { name = ch_sp_$K$_est value = 0 }
+			}
+			change_variable = { name = ch_sp_$K$_est add = ch_sp_est_step_up }
+			# a Cultural Renaissance (Soft Power) doubles the step
+			if = {
+				limit = { has_variable = ch_act_renaissance }
+				change_variable = { name = ch_sp_$K$_est add = ch_sp_est_step_up }
+			}
+			if = {
+				limit = { var:ch_sp_$K$_est > 1 }
+				set_variable = { name = ch_sp_$K$_est value = 1 }
+			}
+		}
+		else_if = {
+			limit = { has_variable = ch_sp_$K$_est }
+			change_variable = { name = ch_sp_$K$_est add = ch_sp_est_step_down }
+			if = {
+				limit = { var:ch_sp_$K$_est <= 0 }
+				remove_variable = ch_sp_$K$_est
+			}
+		}
+		# scale, and specialization from it
+		set_variable = { name = ch_sp_$K$_scale value = 0 }
+		if = {
+			limit = { global_var:ch_sp_$K$_world > 0 }
+			set_variable = {
+				name = ch_sp_$K$_scale
+				value = {
+					value = var:ch_sp_$K$_f
+					divide = global_var:ch_sp_$K$_world
+				}
+			}
+		}
+		set_variable = {
+			name = ch_sp_$K$_spec
+			value = {
+				value = var:ch_sp_$K$_scale
+				divide = ch_gdp_share
+				divide = 2
+				min = 0
+				max = 1
+			}
+		}
+		# the weight at full establishment, as slotted and as the Signature
+		set_variable = {
+			name = ch_sp_$K$_wfull
+			value = {
+				value = var:ch_sp_$K$_spec
+				add = 0.5
+				multiply = var:ch_sp_$K$_scale
+			}
+		}
+		set_variable = {
+			name = ch_sp_$K$_wsig
+			value = {
+				value = var:ch_sp_$K$_spec
+				add = 0.5
+				multiply = {
+					value = var:ch_sp_$K$_scale
+					min = ch_sp_sig_standin
+				}
+			}
+		}
+		# the weight in play
+		set_variable = { name = ch_sp_$K$_w value = 0 }
+		if = {
+			limit = {
+				has_variable = ch_sp_$K$_on
+				has_variable = ch_sp_$K$_est
+			}
+			if = {
+				limit = { has_variable = ch_sp_$K$_sig }
+				set_variable = { name = ch_sp_$K$_w value = var:ch_sp_$K$_wsig }
+			}
+			else = {
+				set_variable = { name = ch_sp_$K$_w value = var:ch_sp_$K$_wfull }
+			}
+			change_variable = { name = ch_sp_$K$_w multiply = var:ch_sp_$K$_est }
+			change_global_variable = { name = ch_sp_$K$_total add = var:ch_sp_$K$_w }
+		}
+	}
+
+	# Cuts, what each country would win, and the foremost. How many choose it
+	# and how much of the prize their cuts claim are counted on the way, for
+	# the picker and World Specialties (ch_sp_row_write).
+	remove_global_variable = ch_sp_$K$_first
+	set_global_variable = { name = ch_sp_$K$_best value = 0 }
+	set_global_variable = { name = ch_sp_$K$_n value = 0 }
+	set_global_variable = { name = ch_sp_$K$_claimed value = 0 }
+	every_country = {
+		limit = { has_variable = ch_sp_$K$_f }
+		# the others' weight
+		set_variable = { name = ch_sp_$K$_rest value = global_var:ch_sp_$K$_total }
+		change_variable = { name = ch_sp_$K$_rest subtract = var:ch_sp_$K$_w }
+		if = {
+			limit = { has_variable = ch_sp_$K$_on }
+			set_variable = {
+				name = ch_sp_$K$_cut
+				value = {
+					value = var:ch_sp_$K$_w
+					divide = {
+						value = global_var:ch_sp_$K$_total
+						min = ch_sp_total_floor
+					}
+					multiply = global_var:ch_sp_prize
+				}
+			}
+			if = {
+				limit = { has_variable = ch_sp_$K$_sig }
+				change_variable = { name = ch_sp_$K$_cut multiply = ch_sp_sig_dependence }
+			}
+			change_global_variable = { name = ch_sp_$K$_n add = 1 }
+			change_global_variable = { name = ch_sp_$K$_claimed add = var:ch_sp_$K$_cut }
+			set_variable = {
+				name = ch_sp_$K$_fit
+				value = {
+					value = var:ch_sp_$K$_w
+					divide = ch_sp_fit_full_weight
+					max = 1
+				}
+			}
+			if = {
+				limit = { var:ch_sp_$K$_w > global_var:ch_sp_$K$_best }
+				set_global_variable = { name = ch_sp_$K$_best value = var:ch_sp_$K$_w }
+				set_global_variable = { name = ch_sp_$K$_first value = this }
+			}
+		}
+		set_variable = {
+			name = ch_sp_$K$_would
+			value = {
+				value = var:ch_sp_$K$_wfull
+				divide = {
+					value = var:ch_sp_$K$_rest
+					add = var:ch_sp_$K$_wfull
+					min = ch_sp_total_floor
+				}
+				multiply = global_var:ch_sp_prize
+			}
+		}
+		set_variable = {
+			name = ch_sp_$K$_sigwould
+			value = {
+				value = var:ch_sp_$K$_wsig
+				divide = {
+					value = var:ch_sp_$K$_rest
+					add = var:ch_sp_$K$_wsig
+					min = ch_sp_total_floor
+				}
+				multiply = global_var:ch_sp_prize
+				multiply = ch_sp_sig_dependence
+			}
+		}
+		# what it would win today, from where its establishment stands (the
+		# picker's figure in brackets)
+		set_variable = { name = ch_sp_$K$_now value = 0 }
+		if = {
+			limit = { has_variable = ch_sp_$K$_est }
+			set_variable = {
+				name = ch_sp_$K$_now
+				value = {
+					value = var:ch_sp_$K$_wfull
+					multiply = var:ch_sp_$K$_est
+					divide = {
+						value = var:ch_sp_$K$_wfull
+						multiply = var:ch_sp_$K$_est
+						add = var:ch_sp_$K$_rest
+						min = ch_sp_total_floor
+					}
+					multiply = global_var:ch_sp_prize
+				}
+			}
+		}
+		remove_variable = ch_sp_$K$_rest
+		remove_variable = ch_sp_$K$_wfull
+		remove_variable = ch_sp_$K$_wsig
+		remove_variable = ch_sp_$K$_w
+	}
+	remove_global_variable = ch_sp_$K$_best
+
+	# The three largest cuts, and how many beyond them, for the picker's Rivals
+	# column and World Specialties (ch_sp_row_write).
+	remove_global_variable = ch_sp_$K$_r1
+	remove_global_variable = ch_sp_$K$_r2
+	remove_global_variable = ch_sp_$K$_r3
+	ordered_country = {
+		limit = {
+			has_variable = ch_sp_$K$_on
+			has_variable = ch_sp_$K$_cut
+		}
+		order_by = var:ch_sp_$K$_cut
+		position = 0
+		check_range_bounds = no
+		set_global_variable = { name = ch_sp_$K$_r1 value = this }
+		set_global_variable = { name = ch_sp_$K$_r1c value = var:ch_sp_$K$_cut }
+	}
+	ordered_country = {
+		limit = {
+			has_variable = ch_sp_$K$_on
+			has_variable = ch_sp_$K$_cut
+		}
+		order_by = var:ch_sp_$K$_cut
+		position = 1
+		check_range_bounds = no
+		set_global_variable = { name = ch_sp_$K$_r2 value = this }
+		set_global_variable = { name = ch_sp_$K$_r2c value = var:ch_sp_$K$_cut }
+	}
+	ordered_country = {
+		limit = {
+			has_variable = ch_sp_$K$_on
+			has_variable = ch_sp_$K$_cut
+		}
+		order_by = var:ch_sp_$K$_cut
+		position = 2
+		check_range_bounds = no
+		set_global_variable = { name = ch_sp_$K$_r3 value = this }
+		set_global_variable = { name = ch_sp_$K$_r3c value = var:ch_sp_$K$_cut }
+	}
+	set_global_variable = {
+		name = ch_sp_$K$_more
+		value = {
+			value = global_var:ch_sp_$K$_n
+			subtract = 3
+			min = 0
+		}
+	}
+}
+
+# Slot specialty $K$. Scope: country. It counts from the next recount, where
+# its establishment starts to rise from where it stood. Chosen in the picker
+# opened on a chosen specialty's tile (ch_specialty_sgui op k*10+3, which sets
+# ch_sp_replacing to k), it takes that specialty's slot: k leaves first.
+ch_sp_slot = {
+	if = {
+		limit = { has_variable = ch_sp_replacing }
+		if = {
+			limit = { is_player = yes }
+			custom_tooltip = {
+				text = ch_sp_replace_effect_tt
+				if = {
+					limit = { var:ch_sp_replacing ?= 1 }
+					ch_sp_unslot = { K = art }
+				}
+				if = {
+					limit = { var:ch_sp_replacing ?= 2 }
+					ch_sp_unslot = { K = language }
+				}
+				if = {
+					limit = { var:ch_sp_replacing ?= 3 }
+					ch_sp_unslot = { K = cuisine }
+				}
+				if = {
+					limit = { var:ch_sp_replacing ?= 4 }
+					ch_sp_unslot = { K = tourism }
+				}
+				if = {
+					limit = { var:ch_sp_replacing ?= 5 }
+					ch_sp_unslot = { K = faith }
+				}
+				if = {
+					limit = { var:ch_sp_replacing ?= 6 }
+					ch_sp_unslot = { K = science }
+				}
+				if = {
+					limit = { var:ch_sp_replacing ?= 7 }
+					ch_sp_unslot = { K = finance }
+				}
+				if = {
+					limit = { var:ch_sp_replacing ?= 8 }
+					ch_sp_unslot = { K = commerce }
+				}
+				if = {
+					limit = { var:ch_sp_replacing ?= 9 }
+					ch_sp_unslot = { K = fashion }
+				}
+				if = {
+					limit = { var:ch_sp_replacing ?= 10 }
+					ch_sp_unslot = { K = industry }
+				}
+				if = {
+					limit = { var:ch_sp_replacing ?= 11 }
+					ch_sp_unslot = { K = martial }
+				}
+				if = {
+					limit = { var:ch_sp_replacing ?= 12 }
+					ch_sp_unslot = { K = ideology }
+				}
+				if = {
+					limit = { var:ch_sp_replacing ?= 13 }
+					ch_sp_unslot = { K = prosperity }
+				}
+				if = {
+					limit = { var:ch_sp_replacing ?= 14 }
+					ch_sp_unslot = { K = sport }
+				}
+				if = {
+					limit = { var:ch_sp_replacing ?= 15 }
+					ch_sp_unslot = { K = cinema }
+				}
+				if = {
+					limit = { var:ch_sp_replacing ?= 16 }
+					ch_sp_unslot = { K = music }
+				}
+				if = {
+					limit = { var:ch_sp_replacing ?= 17 }
+					ch_sp_unslot = { K = digital }
+				}
+				if = {
+					limit = { var:ch_sp_replacing ?= 18 }
+					ch_sp_unslot = { K = space }
+				}
+			}
+		}
+		remove_variable = ch_sp_replacing
+	}
+	custom_tooltip = {
+		text = ch_sp_slot_effect_tt
+		set_variable = ch_sp_$K$_on
+		if = {
+			limit = { NOT = { has_variable = ch_sp_$K$_est } }
+			set_variable = { name = ch_sp_$K$_est value = 0 }
+		}
+		if = {
+			limit = { NOT = { has_variable = ch_sp_$K$_cut } }
+			set_variable = { name = ch_sp_$K$_cut value = 0 }
+		}
+		if = {
+			limit = { NOT = { has_variable = ch_sp_$K$_fit } }
+			set_variable = { name = ch_sp_$K$_fit value = 0 }
+		}
+	}
+}
+
+# Take specialty $K$ out of its slot. Its establishment stays and fades.
+ch_sp_unslot = {
+	custom_tooltip = {
+		text = ch_sp_unslot_effect_tt
+		remove_variable = ch_sp_$K$_on
+		remove_variable = ch_sp_$K$_cut
+		remove_variable = ch_sp_$K$_fit
+		if = {
+			limit = { has_variable = ch_sp_$K$_sig }
+			remove_variable = ch_sp_$K$_sig
+			remove_variable = ch_signature
+		}
+	}
+}
+
+# Make the slotted specialty $K$ the Signature: every other specialty leaves
+# its slot.
+ch_sp_declare_signature = {
+	custom_tooltip = {
+		text = ch_sp_declare_effect_tt
+		set_variable = ch_signature
+		set_variable = ch_sp_$K$_sig
+		if = {
+			limit = {
+				has_variable = ch_sp_art_on
+				NOT = { has_variable = ch_sp_art_sig }
+			}
+			remove_variable = ch_sp_art_on
+			remove_variable = ch_sp_art_cut
+			remove_variable = ch_sp_art_fit
+		}
+		if = {
+			limit = {
+				has_variable = ch_sp_language_on
+				NOT = { has_variable = ch_sp_language_sig }
+			}
+			remove_variable = ch_sp_language_on
+			remove_variable = ch_sp_language_cut
+			remove_variable = ch_sp_language_fit
+		}
+		if = {
+			limit = {
+				has_variable = ch_sp_cuisine_on
+				NOT = { has_variable = ch_sp_cuisine_sig }
+			}
+			remove_variable = ch_sp_cuisine_on
+			remove_variable = ch_sp_cuisine_cut
+			remove_variable = ch_sp_cuisine_fit
+		}
+		if = {
+			limit = {
+				has_variable = ch_sp_tourism_on
+				NOT = { has_variable = ch_sp_tourism_sig }
+			}
+			remove_variable = ch_sp_tourism_on
+			remove_variable = ch_sp_tourism_cut
+			remove_variable = ch_sp_tourism_fit
+		}
+		if = {
+			limit = {
+				has_variable = ch_sp_faith_on
+				NOT = { has_variable = ch_sp_faith_sig }
+			}
+			remove_variable = ch_sp_faith_on
+			remove_variable = ch_sp_faith_cut
+			remove_variable = ch_sp_faith_fit
+		}
+		if = {
+			limit = {
+				has_variable = ch_sp_science_on
+				NOT = { has_variable = ch_sp_science_sig }
+			}
+			remove_variable = ch_sp_science_on
+			remove_variable = ch_sp_science_cut
+			remove_variable = ch_sp_science_fit
+		}
+		if = {
+			limit = {
+				has_variable = ch_sp_finance_on
+				NOT = { has_variable = ch_sp_finance_sig }
+			}
+			remove_variable = ch_sp_finance_on
+			remove_variable = ch_sp_finance_cut
+			remove_variable = ch_sp_finance_fit
+		}
+		if = {
+			limit = {
+				has_variable = ch_sp_commerce_on
+				NOT = { has_variable = ch_sp_commerce_sig }
+			}
+			remove_variable = ch_sp_commerce_on
+			remove_variable = ch_sp_commerce_cut
+			remove_variable = ch_sp_commerce_fit
+		}
+		if = {
+			limit = {
+				has_variable = ch_sp_fashion_on
+				NOT = { has_variable = ch_sp_fashion_sig }
+			}
+			remove_variable = ch_sp_fashion_on
+			remove_variable = ch_sp_fashion_cut
+			remove_variable = ch_sp_fashion_fit
+		}
+		if = {
+			limit = {
+				has_variable = ch_sp_industry_on
+				NOT = { has_variable = ch_sp_industry_sig }
+			}
+			remove_variable = ch_sp_industry_on
+			remove_variable = ch_sp_industry_cut
+			remove_variable = ch_sp_industry_fit
+		}
+		if = {
+			limit = {
+				has_variable = ch_sp_martial_on
+				NOT = { has_variable = ch_sp_martial_sig }
+			}
+			remove_variable = ch_sp_martial_on
+			remove_variable = ch_sp_martial_cut
+			remove_variable = ch_sp_martial_fit
+		}
+		if = {
+			limit = {
+				has_variable = ch_sp_ideology_on
+				NOT = { has_variable = ch_sp_ideology_sig }
+			}
+			remove_variable = ch_sp_ideology_on
+			remove_variable = ch_sp_ideology_cut
+			remove_variable = ch_sp_ideology_fit
+		}
+		if = {
+			limit = {
+				has_variable = ch_sp_prosperity_on
+				NOT = { has_variable = ch_sp_prosperity_sig }
+			}
+			remove_variable = ch_sp_prosperity_on
+			remove_variable = ch_sp_prosperity_cut
+			remove_variable = ch_sp_prosperity_fit
+		}
+		if = {
+			limit = {
+				has_variable = ch_sp_sport_on
+				NOT = { has_variable = ch_sp_sport_sig }
+			}
+			remove_variable = ch_sp_sport_on
+			remove_variable = ch_sp_sport_cut
+			remove_variable = ch_sp_sport_fit
+		}
+		if = {
+			limit = {
+				has_variable = ch_sp_cinema_on
+				NOT = { has_variable = ch_sp_cinema_sig }
+			}
+			remove_variable = ch_sp_cinema_on
+			remove_variable = ch_sp_cinema_cut
+			remove_variable = ch_sp_cinema_fit
+		}
+		if = {
+			limit = {
+				has_variable = ch_sp_music_on
+				NOT = { has_variable = ch_sp_music_sig }
+			}
+			remove_variable = ch_sp_music_on
+			remove_variable = ch_sp_music_cut
+			remove_variable = ch_sp_music_fit
+		}
+		if = {
+			limit = {
+				has_variable = ch_sp_digital_on
+				NOT = { has_variable = ch_sp_digital_sig }
+			}
+			remove_variable = ch_sp_digital_on
+			remove_variable = ch_sp_digital_cut
+			remove_variable = ch_sp_digital_fit
+		}
+		if = {
+			limit = {
+				has_variable = ch_sp_space_on
+				NOT = { has_variable = ch_sp_space_sig }
+			}
+			remove_variable = ch_sp_space_on
+			remove_variable = ch_sp_space_cut
+			remove_variable = ch_sp_space_fit
+		}
+	}
+}
+
+# End the Signature; its specialty stays slotted. Also empties every slot when
+# $ALL$ is yes (the Ministry's repeal).
+ch_sp_clear = {
+	custom_tooltip = {
+		text = ch_sp_revoke_effect_tt
+		remove_variable = ch_signature
+		remove_variable = ch_sp_art_sig
+		remove_variable = ch_sp_language_sig
+		remove_variable = ch_sp_cuisine_sig
+		remove_variable = ch_sp_tourism_sig
+		remove_variable = ch_sp_faith_sig
+		remove_variable = ch_sp_science_sig
+		remove_variable = ch_sp_finance_sig
+		remove_variable = ch_sp_commerce_sig
+		remove_variable = ch_sp_fashion_sig
+		remove_variable = ch_sp_industry_sig
+		remove_variable = ch_sp_martial_sig
+		remove_variable = ch_sp_ideology_sig
+		remove_variable = ch_sp_prosperity_sig
+		remove_variable = ch_sp_sport_sig
+		remove_variable = ch_sp_cinema_sig
+		remove_variable = ch_sp_music_sig
+		remove_variable = ch_sp_digital_sig
+		remove_variable = ch_sp_space_sig
+	}
+	if = {
+		limit = { always = $ALL$ }
+		remove_variable = ch_sp_art_on
+		remove_variable = ch_sp_art_cut
+		remove_variable = ch_sp_art_fit
+		remove_variable = ch_sp_language_on
+		remove_variable = ch_sp_language_cut
+		remove_variable = ch_sp_language_fit
+		remove_variable = ch_sp_cuisine_on
+		remove_variable = ch_sp_cuisine_cut
+		remove_variable = ch_sp_cuisine_fit
+		remove_variable = ch_sp_tourism_on
+		remove_variable = ch_sp_tourism_cut
+		remove_variable = ch_sp_tourism_fit
+		remove_variable = ch_sp_faith_on
+		remove_variable = ch_sp_faith_cut
+		remove_variable = ch_sp_faith_fit
+		remove_variable = ch_sp_science_on
+		remove_variable = ch_sp_science_cut
+		remove_variable = ch_sp_science_fit
+		remove_variable = ch_sp_finance_on
+		remove_variable = ch_sp_finance_cut
+		remove_variable = ch_sp_finance_fit
+		remove_variable = ch_sp_commerce_on
+		remove_variable = ch_sp_commerce_cut
+		remove_variable = ch_sp_commerce_fit
+		remove_variable = ch_sp_fashion_on
+		remove_variable = ch_sp_fashion_cut
+		remove_variable = ch_sp_fashion_fit
+		remove_variable = ch_sp_industry_on
+		remove_variable = ch_sp_industry_cut
+		remove_variable = ch_sp_industry_fit
+		remove_variable = ch_sp_martial_on
+		remove_variable = ch_sp_martial_cut
+		remove_variable = ch_sp_martial_fit
+		remove_variable = ch_sp_ideology_on
+		remove_variable = ch_sp_ideology_cut
+		remove_variable = ch_sp_ideology_fit
+		remove_variable = ch_sp_prosperity_on
+		remove_variable = ch_sp_prosperity_cut
+		remove_variable = ch_sp_prosperity_fit
+		remove_variable = ch_sp_sport_on
+		remove_variable = ch_sp_sport_cut
+		remove_variable = ch_sp_sport_fit
+		remove_variable = ch_sp_cinema_on
+		remove_variable = ch_sp_cinema_cut
+		remove_variable = ch_sp_cinema_fit
+		remove_variable = ch_sp_music_on
+		remove_variable = ch_sp_music_cut
+		remove_variable = ch_sp_music_fit
+		remove_variable = ch_sp_digital_on
+		remove_variable = ch_sp_digital_cut
+		remove_variable = ch_sp_digital_fit
+		remove_variable = ch_sp_space_on
+		remove_variable = ch_sp_space_cut
+		remove_variable = ch_sp_space_fit
+	}
+}
+
+# The AI's choices, at the census. Scope: country. It fills one free slot with
+# the specialty that would win most, and under ch_sp_ai_sig_share percent share
+# makes its best specialty a Signature when that would win
+# ch_sp_ai_sig_margin times what its slots do.
+ch_sp_ai_choose = {
+	if = {
+		limit = {
+			is_ai = yes
+			has_law = law_type:law_ministry_of_culture
+			NOT = { has_variable = ch_signature }
+		}
+		if = {
+			limit = { ch_slots_free >= 1 }
+			set_local_variable = { name = ch_ai_best value = 0 }
+			set_local_variable = { name = ch_ai_code value = 0 }
+			if = {
+				limit = {
+					ch_sp_art_open = yes
+					NOT = { has_variable = ch_sp_art_on }
+					has_variable = ch_sp_art_would
+					var:ch_sp_art_would > local_var:ch_ai_best
+				}
+				set_local_variable = { name = ch_ai_best value = var:ch_sp_art_would }
+				set_local_variable = { name = ch_ai_code value = 1 }
+			}
+			if = {
+				limit = {
+					ch_sp_language_open = yes
+					NOT = { has_variable = ch_sp_language_on }
+					has_variable = ch_sp_language_would
+					var:ch_sp_language_would > local_var:ch_ai_best
+				}
+				set_local_variable = { name = ch_ai_best value = var:ch_sp_language_would }
+				set_local_variable = { name = ch_ai_code value = 2 }
+			}
+			if = {
+				limit = {
+					ch_sp_cuisine_open = yes
+					NOT = { has_variable = ch_sp_cuisine_on }
+					has_variable = ch_sp_cuisine_would
+					var:ch_sp_cuisine_would > local_var:ch_ai_best
+				}
+				set_local_variable = { name = ch_ai_best value = var:ch_sp_cuisine_would }
+				set_local_variable = { name = ch_ai_code value = 3 }
+			}
+			if = {
+				limit = {
+					ch_sp_tourism_open = yes
+					NOT = { has_variable = ch_sp_tourism_on }
+					has_variable = ch_sp_tourism_would
+					var:ch_sp_tourism_would > local_var:ch_ai_best
+				}
+				set_local_variable = { name = ch_ai_best value = var:ch_sp_tourism_would }
+				set_local_variable = { name = ch_ai_code value = 4 }
+			}
+			if = {
+				limit = {
+					ch_sp_faith_open = yes
+					NOT = { has_variable = ch_sp_faith_on }
+					has_variable = ch_sp_faith_would
+					var:ch_sp_faith_would > local_var:ch_ai_best
+				}
+				set_local_variable = { name = ch_ai_best value = var:ch_sp_faith_would }
+				set_local_variable = { name = ch_ai_code value = 5 }
+			}
+			if = {
+				limit = {
+					ch_sp_science_open = yes
+					NOT = { has_variable = ch_sp_science_on }
+					has_variable = ch_sp_science_would
+					var:ch_sp_science_would > local_var:ch_ai_best
+				}
+				set_local_variable = { name = ch_ai_best value = var:ch_sp_science_would }
+				set_local_variable = { name = ch_ai_code value = 6 }
+			}
+			if = {
+				limit = {
+					ch_sp_finance_open = yes
+					NOT = { has_variable = ch_sp_finance_on }
+					has_variable = ch_sp_finance_would
+					var:ch_sp_finance_would > local_var:ch_ai_best
+				}
+				set_local_variable = { name = ch_ai_best value = var:ch_sp_finance_would }
+				set_local_variable = { name = ch_ai_code value = 7 }
+			}
+			if = {
+				limit = {
+					ch_sp_commerce_open = yes
+					NOT = { has_variable = ch_sp_commerce_on }
+					has_variable = ch_sp_commerce_would
+					var:ch_sp_commerce_would > local_var:ch_ai_best
+				}
+				set_local_variable = { name = ch_ai_best value = var:ch_sp_commerce_would }
+				set_local_variable = { name = ch_ai_code value = 8 }
+			}
+			if = {
+				limit = {
+					ch_sp_fashion_open = yes
+					NOT = { has_variable = ch_sp_fashion_on }
+					has_variable = ch_sp_fashion_would
+					var:ch_sp_fashion_would > local_var:ch_ai_best
+				}
+				set_local_variable = { name = ch_ai_best value = var:ch_sp_fashion_would }
+				set_local_variable = { name = ch_ai_code value = 9 }
+			}
+			if = {
+				limit = {
+					ch_sp_industry_open = yes
+					NOT = { has_variable = ch_sp_industry_on }
+					has_variable = ch_sp_industry_would
+					var:ch_sp_industry_would > local_var:ch_ai_best
+				}
+				set_local_variable = { name = ch_ai_best value = var:ch_sp_industry_would }
+				set_local_variable = { name = ch_ai_code value = 10 }
+			}
+			if = {
+				limit = {
+					ch_sp_martial_open = yes
+					NOT = { has_variable = ch_sp_martial_on }
+					has_variable = ch_sp_martial_would
+					var:ch_sp_martial_would > local_var:ch_ai_best
+				}
+				set_local_variable = { name = ch_ai_best value = var:ch_sp_martial_would }
+				set_local_variable = { name = ch_ai_code value = 11 }
+			}
+			if = {
+				limit = {
+					ch_sp_ideology_open = yes
+					NOT = { has_variable = ch_sp_ideology_on }
+					has_variable = ch_sp_ideology_would
+					var:ch_sp_ideology_would > local_var:ch_ai_best
+				}
+				set_local_variable = { name = ch_ai_best value = var:ch_sp_ideology_would }
+				set_local_variable = { name = ch_ai_code value = 12 }
+			}
+			if = {
+				limit = {
+					ch_sp_prosperity_open = yes
+					NOT = { has_variable = ch_sp_prosperity_on }
+					has_variable = ch_sp_prosperity_would
+					var:ch_sp_prosperity_would > local_var:ch_ai_best
+				}
+				set_local_variable = { name = ch_ai_best value = var:ch_sp_prosperity_would }
+				set_local_variable = { name = ch_ai_code value = 13 }
+			}
+			if = {
+				limit = {
+					ch_sp_sport_open = yes
+					NOT = { has_variable = ch_sp_sport_on }
+					has_variable = ch_sp_sport_would
+					var:ch_sp_sport_would > local_var:ch_ai_best
+				}
+				set_local_variable = { name = ch_ai_best value = var:ch_sp_sport_would }
+				set_local_variable = { name = ch_ai_code value = 14 }
+			}
+			if = {
+				limit = {
+					ch_sp_cinema_open = yes
+					NOT = { has_variable = ch_sp_cinema_on }
+					has_variable = ch_sp_cinema_would
+					var:ch_sp_cinema_would > local_var:ch_ai_best
+				}
+				set_local_variable = { name = ch_ai_best value = var:ch_sp_cinema_would }
+				set_local_variable = { name = ch_ai_code value = 15 }
+			}
+			if = {
+				limit = {
+					ch_sp_music_open = yes
+					NOT = { has_variable = ch_sp_music_on }
+					has_variable = ch_sp_music_would
+					var:ch_sp_music_would > local_var:ch_ai_best
+				}
+				set_local_variable = { name = ch_ai_best value = var:ch_sp_music_would }
+				set_local_variable = { name = ch_ai_code value = 16 }
+			}
+			if = {
+				limit = {
+					ch_sp_digital_open = yes
+					NOT = { has_variable = ch_sp_digital_on }
+					has_variable = ch_sp_digital_would
+					var:ch_sp_digital_would > local_var:ch_ai_best
+				}
+				set_local_variable = { name = ch_ai_best value = var:ch_sp_digital_would }
+				set_local_variable = { name = ch_ai_code value = 17 }
+			}
+			if = {
+				limit = {
+					ch_sp_space_open = yes
+					NOT = { has_variable = ch_sp_space_on }
+					has_variable = ch_sp_space_would
+					var:ch_sp_space_would > local_var:ch_ai_best
+				}
+				set_local_variable = { name = ch_ai_best value = var:ch_sp_space_would }
+				set_local_variable = { name = ch_ai_code value = 18 }
+			}
+			if = {
+				limit = { local_var:ch_ai_code = 1 }
+				ch_sp_slot = { K = art }
+			}
+			if = {
+				limit = { local_var:ch_ai_code = 2 }
+				ch_sp_slot = { K = language }
+			}
+			if = {
+				limit = { local_var:ch_ai_code = 3 }
+				ch_sp_slot = { K = cuisine }
+			}
+			if = {
+				limit = { local_var:ch_ai_code = 4 }
+				ch_sp_slot = { K = tourism }
+			}
+			if = {
+				limit = { local_var:ch_ai_code = 5 }
+				ch_sp_slot = { K = faith }
+			}
+			if = {
+				limit = { local_var:ch_ai_code = 6 }
+				ch_sp_slot = { K = science }
+			}
+			if = {
+				limit = { local_var:ch_ai_code = 7 }
+				ch_sp_slot = { K = finance }
+			}
+			if = {
+				limit = { local_var:ch_ai_code = 8 }
+				ch_sp_slot = { K = commerce }
+			}
+			if = {
+				limit = { local_var:ch_ai_code = 9 }
+				ch_sp_slot = { K = fashion }
+			}
+			if = {
+				limit = { local_var:ch_ai_code = 10 }
+				ch_sp_slot = { K = industry }
+			}
+			if = {
+				limit = { local_var:ch_ai_code = 11 }
+				ch_sp_slot = { K = martial }
+			}
+			if = {
+				limit = { local_var:ch_ai_code = 12 }
+				ch_sp_slot = { K = ideology }
+			}
+			if = {
+				limit = { local_var:ch_ai_code = 13 }
+				ch_sp_slot = { K = prosperity }
+			}
+			if = {
+				limit = { local_var:ch_ai_code = 14 }
+				ch_sp_slot = { K = sport }
+			}
+			if = {
+				limit = { local_var:ch_ai_code = 15 }
+				ch_sp_slot = { K = cinema }
+			}
+			if = {
+				limit = { local_var:ch_ai_code = 16 }
+				ch_sp_slot = { K = music }
+			}
+			if = {
+				limit = { local_var:ch_ai_code = 17 }
+				ch_sp_slot = { K = digital }
+			}
+			if = {
+				limit = { local_var:ch_ai_code = 18 }
+				ch_sp_slot = { K = space }
+			}
+		}
+		else_if = {
+			limit = {
+				has_variable = ch_total
+				var:ch_total < ch_sp_ai_sig_share
+				NOT = { ch_active_cultural_protectionism = yes }
+				ch_sp_best_sigwould > {
+					value = cultural_pull_from_specialties
+					multiply = ch_sp_ai_sig_margin
+					add = 1
+				}
+			}
+			set_local_variable = { name = ch_ai_best value = 0 }
+			set_local_variable = { name = ch_ai_code value = 0 }
+			if = {
+				limit = {
+					has_variable = ch_sp_art_on
+					has_variable = ch_sp_art_sigwould
+					var:ch_sp_art_sigwould > local_var:ch_ai_best
+				}
+				set_local_variable = { name = ch_ai_best value = var:ch_sp_art_sigwould }
+				set_local_variable = { name = ch_ai_code value = 1 }
+			}
+			if = {
+				limit = {
+					has_variable = ch_sp_language_on
+					has_variable = ch_sp_language_sigwould
+					var:ch_sp_language_sigwould > local_var:ch_ai_best
+				}
+				set_local_variable = { name = ch_ai_best value = var:ch_sp_language_sigwould }
+				set_local_variable = { name = ch_ai_code value = 2 }
+			}
+			if = {
+				limit = {
+					has_variable = ch_sp_cuisine_on
+					has_variable = ch_sp_cuisine_sigwould
+					var:ch_sp_cuisine_sigwould > local_var:ch_ai_best
+				}
+				set_local_variable = { name = ch_ai_best value = var:ch_sp_cuisine_sigwould }
+				set_local_variable = { name = ch_ai_code value = 3 }
+			}
+			if = {
+				limit = {
+					has_variable = ch_sp_tourism_on
+					has_variable = ch_sp_tourism_sigwould
+					var:ch_sp_tourism_sigwould > local_var:ch_ai_best
+				}
+				set_local_variable = { name = ch_ai_best value = var:ch_sp_tourism_sigwould }
+				set_local_variable = { name = ch_ai_code value = 4 }
+			}
+			if = {
+				limit = {
+					has_variable = ch_sp_faith_on
+					has_variable = ch_sp_faith_sigwould
+					var:ch_sp_faith_sigwould > local_var:ch_ai_best
+				}
+				set_local_variable = { name = ch_ai_best value = var:ch_sp_faith_sigwould }
+				set_local_variable = { name = ch_ai_code value = 5 }
+			}
+			if = {
+				limit = {
+					has_variable = ch_sp_science_on
+					has_variable = ch_sp_science_sigwould
+					var:ch_sp_science_sigwould > local_var:ch_ai_best
+				}
+				set_local_variable = { name = ch_ai_best value = var:ch_sp_science_sigwould }
+				set_local_variable = { name = ch_ai_code value = 6 }
+			}
+			if = {
+				limit = {
+					has_variable = ch_sp_finance_on
+					has_variable = ch_sp_finance_sigwould
+					var:ch_sp_finance_sigwould > local_var:ch_ai_best
+				}
+				set_local_variable = { name = ch_ai_best value = var:ch_sp_finance_sigwould }
+				set_local_variable = { name = ch_ai_code value = 7 }
+			}
+			if = {
+				limit = {
+					has_variable = ch_sp_commerce_on
+					has_variable = ch_sp_commerce_sigwould
+					var:ch_sp_commerce_sigwould > local_var:ch_ai_best
+				}
+				set_local_variable = { name = ch_ai_best value = var:ch_sp_commerce_sigwould }
+				set_local_variable = { name = ch_ai_code value = 8 }
+			}
+			if = {
+				limit = {
+					has_variable = ch_sp_fashion_on
+					has_variable = ch_sp_fashion_sigwould
+					var:ch_sp_fashion_sigwould > local_var:ch_ai_best
+				}
+				set_local_variable = { name = ch_ai_best value = var:ch_sp_fashion_sigwould }
+				set_local_variable = { name = ch_ai_code value = 9 }
+			}
+			if = {
+				limit = {
+					has_variable = ch_sp_industry_on
+					has_variable = ch_sp_industry_sigwould
+					var:ch_sp_industry_sigwould > local_var:ch_ai_best
+				}
+				set_local_variable = { name = ch_ai_best value = var:ch_sp_industry_sigwould }
+				set_local_variable = { name = ch_ai_code value = 10 }
+			}
+			if = {
+				limit = {
+					has_variable = ch_sp_martial_on
+					has_variable = ch_sp_martial_sigwould
+					var:ch_sp_martial_sigwould > local_var:ch_ai_best
+				}
+				set_local_variable = { name = ch_ai_best value = var:ch_sp_martial_sigwould }
+				set_local_variable = { name = ch_ai_code value = 11 }
+			}
+			if = {
+				limit = {
+					has_variable = ch_sp_ideology_on
+					has_variable = ch_sp_ideology_sigwould
+					var:ch_sp_ideology_sigwould > local_var:ch_ai_best
+				}
+				set_local_variable = { name = ch_ai_best value = var:ch_sp_ideology_sigwould }
+				set_local_variable = { name = ch_ai_code value = 12 }
+			}
+			if = {
+				limit = {
+					has_variable = ch_sp_prosperity_on
+					has_variable = ch_sp_prosperity_sigwould
+					var:ch_sp_prosperity_sigwould > local_var:ch_ai_best
+				}
+				set_local_variable = { name = ch_ai_best value = var:ch_sp_prosperity_sigwould }
+				set_local_variable = { name = ch_ai_code value = 13 }
+			}
+			if = {
+				limit = {
+					has_variable = ch_sp_sport_on
+					has_variable = ch_sp_sport_sigwould
+					var:ch_sp_sport_sigwould > local_var:ch_ai_best
+				}
+				set_local_variable = { name = ch_ai_best value = var:ch_sp_sport_sigwould }
+				set_local_variable = { name = ch_ai_code value = 14 }
+			}
+			if = {
+				limit = {
+					has_variable = ch_sp_cinema_on
+					has_variable = ch_sp_cinema_sigwould
+					var:ch_sp_cinema_sigwould > local_var:ch_ai_best
+				}
+				set_local_variable = { name = ch_ai_best value = var:ch_sp_cinema_sigwould }
+				set_local_variable = { name = ch_ai_code value = 15 }
+			}
+			if = {
+				limit = {
+					has_variable = ch_sp_music_on
+					has_variable = ch_sp_music_sigwould
+					var:ch_sp_music_sigwould > local_var:ch_ai_best
+				}
+				set_local_variable = { name = ch_ai_best value = var:ch_sp_music_sigwould }
+				set_local_variable = { name = ch_ai_code value = 16 }
+			}
+			if = {
+				limit = {
+					has_variable = ch_sp_digital_on
+					has_variable = ch_sp_digital_sigwould
+					var:ch_sp_digital_sigwould > local_var:ch_ai_best
+				}
+				set_local_variable = { name = ch_ai_best value = var:ch_sp_digital_sigwould }
+				set_local_variable = { name = ch_ai_code value = 17 }
+			}
+			if = {
+				limit = {
+					has_variable = ch_sp_space_on
+					has_variable = ch_sp_space_sigwould
+					var:ch_sp_space_sigwould > local_var:ch_ai_best
+				}
+				set_local_variable = { name = ch_ai_best value = var:ch_sp_space_sigwould }
+				set_local_variable = { name = ch_ai_code value = 18 }
+			}
+			if = {
+				limit = { local_var:ch_ai_code = 1 }
+				ch_sp_declare_signature = { K = art }
+			}
+			if = {
+				limit = { local_var:ch_ai_code = 2 }
+				ch_sp_declare_signature = { K = language }
+			}
+			if = {
+				limit = { local_var:ch_ai_code = 3 }
+				ch_sp_declare_signature = { K = cuisine }
+			}
+			if = {
+				limit = { local_var:ch_ai_code = 4 }
+				ch_sp_declare_signature = { K = tourism }
+			}
+			if = {
+				limit = { local_var:ch_ai_code = 5 }
+				ch_sp_declare_signature = { K = faith }
+			}
+			if = {
+				limit = { local_var:ch_ai_code = 6 }
+				ch_sp_declare_signature = { K = science }
+			}
+			if = {
+				limit = { local_var:ch_ai_code = 7 }
+				ch_sp_declare_signature = { K = finance }
+			}
+			if = {
+				limit = { local_var:ch_ai_code = 8 }
+				ch_sp_declare_signature = { K = commerce }
+			}
+			if = {
+				limit = { local_var:ch_ai_code = 9 }
+				ch_sp_declare_signature = { K = fashion }
+			}
+			if = {
+				limit = { local_var:ch_ai_code = 10 }
+				ch_sp_declare_signature = { K = industry }
+			}
+			if = {
+				limit = { local_var:ch_ai_code = 11 }
+				ch_sp_declare_signature = { K = martial }
+			}
+			if = {
+				limit = { local_var:ch_ai_code = 12 }
+				ch_sp_declare_signature = { K = ideology }
+			}
+			if = {
+				limit = { local_var:ch_ai_code = 13 }
+				ch_sp_declare_signature = { K = prosperity }
+			}
+			if = {
+				limit = { local_var:ch_ai_code = 14 }
+				ch_sp_declare_signature = { K = sport }
+			}
+			if = {
+				limit = { local_var:ch_ai_code = 15 }
+				ch_sp_declare_signature = { K = cinema }
+			}
+			if = {
+				limit = { local_var:ch_ai_code = 16 }
+				ch_sp_declare_signature = { K = music }
+			}
+			if = {
+				limit = { local_var:ch_ai_code = 17 }
+				ch_sp_declare_signature = { K = digital }
+			}
+			if = {
+				limit = { local_var:ch_ai_code = 18 }
+				ch_sp_declare_signature = { K = space }
+			}
+		}
+	}
+}
+
+# ---- The picker and World Specialties (spec § 11.4) ------------------------
+# A player's own rows, one parentless container a specialty, made once and
+# rewritten in place as the board's are (ch_board_rebuild), so nothing is
+# destroyed. Each is held in the player's var:ch_spr_<k>, listed in catalog
+# order in ch_sp_rows (World Specialties' grid) and by what it would win in
+# ch_sp_picker (the picker's table, te_ch_sp_picker_popup). A row holds:
+#
+#   ch_spr_code    the specialty's code, 1-18 (the GUI's icon and name)
+#   ch_spr_state   its state here, ch_sp_<k>_state (0 closed, 1 on offer,
+#                  2 chosen, 3 the Signature)
+#   ch_spr_open    1 when it is open to this country (ch_sp_<k>_open)
+#   ch_spr_share   our share of the world's figure in its field (_scale)
+#   ch_spr_fit     the fit it would reach at full establishment
+#   ch_spr_est     its establishment here, in percent
+#   ch_spr_win     what it would win at full establishment (_would, or
+#                  _sigwould for the Signature)
+#   ch_spr_now     what it wins now when chosen (_cut), else what it would
+#                  win today from where its establishment stands (_now)
+#   ch_spr_sort    the picker's order: ch_spr_win, -1 when it is closed
+#   ch_spr_n       how many countries choose it; ch_spr_more, those beyond
+#                  the three seats
+#   ch_spr_r1..3   the capitals of the countries with the three largest cuts,
+#   ch_spr_r1c..3c and those cuts; ch_spr_rk how many seats are filled, in
+#                  order (gotcha #15: the GUI reads a country through its
+#                  capital)
+#   ch_spr_fcap    the capital of its Foremost country; ch_spr_first_us, 1
+#                  when that is this country
+#   ch_spr_prize   the prize; ch_spr_free, the part no cut claims
+#
+# Written for each player monthly and after each census, and when the player
+# picks or opens the picker (ch_specialty_sgui, ch_sp_pick_sgui). Display only.
+# Scope: country
+ch_sp_picker_write = {
+	save_scope_as = ch_sp_viewer
+	if = {
+		limit = { has_variable_list = ch_sp_rows }
+		clear_variable_list = ch_sp_rows
+	}
+	if = {
+		limit = { has_variable_list = ch_sp_picker }
+		clear_variable_list = ch_sp_picker
+	}
+	ch_sp_row_write = { K = art CODE = 1 }
+	ch_sp_row_write = { K = language CODE = 2 }
+	ch_sp_row_write = { K = cuisine CODE = 3 }
+	ch_sp_row_write = { K = tourism CODE = 4 }
+	ch_sp_row_write = { K = faith CODE = 5 }
+	ch_sp_row_write = { K = science CODE = 6 }
+	ch_sp_row_write = { K = finance CODE = 7 }
+	ch_sp_row_write = { K = commerce CODE = 8 }
+	ch_sp_row_write = { K = fashion CODE = 9 }
+	ch_sp_row_write = { K = industry CODE = 10 }
+	ch_sp_row_write = { K = martial CODE = 11 }
+	ch_sp_row_write = { K = ideology CODE = 12 }
+	ch_sp_row_write = { K = prosperity CODE = 13 }
+	ch_sp_row_write = { K = sport CODE = 14 }
+	ch_sp_row_write = { K = cinema CODE = 15 }
+	ch_sp_row_write = { K = music CODE = 16 }
+	ch_sp_row_write = { K = digital CODE = 17 }
+	ch_sp_row_write = { K = space CODE = 18 }
+	# every element, largest first: the eighteen in the picker's order
+	ordered_in_list = {
+		variable = ch_sp_rows
+		order_by = var:ch_spr_sort
+		min = 0
+		max = 17
+		check_range_bounds = no
+		save_scope_as = ch_spr_moved
+		scope:ch_sp_viewer = {
+			add_to_variable_list = { name = ch_sp_picker target = scope:ch_spr_moved }
+		}
+	}
+	# Self-check, once a game (docs/testing/cultural-hegemony-playtest.md): a
+	# player's eighteen rows were made and both lists hold them. Only for a
+	# player with the Ministry of Culture after a census that counted who
+	# chooses what, so OK cannot pass on rows that hold nothing.
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_selfcheck_ch_sp_picker_done }
+			is_player = yes
+			has_law = law_type:law_ministry_of_culture
+			has_global_variable = ch_sp_art_n
+		}
+		set_global_variable = { name = te_selfcheck_ch_sp_picker_done value = yes }
+		if = {
+			limit = {
+				has_variable_list = ch_sp_picker
+				any_in_list = { variable = ch_sp_picker count >= 18 }
+				any_in_list = { variable = ch_sp_rows count >= 18 }
+			}
+			debug_log = "TE_SELF_CHECK OK ch_sp_picker (a player's eighteen specialty rows are made and listed in both orders) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN ch_sp_picker (a player with the Ministry of Culture has fewer than eighteen specialty rows listed: the picker and World Specialties draw short or empty; take the fallback in docs/testing/cultural-hegemony-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+	}
+}
+
+# Specialty $K$'s row (code $CODE$), from the viewer's own figures and the
+# census's globals, appended to ch_sp_rows.
+# Scope: the viewer, saved as scope:ch_sp_viewer
+ch_sp_row_write = {
+	if = {
+		limit = { NOT = { has_variable = ch_spr_$K$ } }
+		create_container = {
+			tags = { ch_sp_row }
+			save_scope_as = ch_spr_new_$K$
+		}
+		if = {
+			limit = { exists = scope:ch_spr_new_$K$ }
+			set_variable = { name = ch_spr_$K$ value = scope:ch_spr_new_$K$ }
+		}
+	}
+	if = {
+		limit = { has_variable = ch_spr_$K$ }
+		var:ch_spr_$K$ = {
+			set_variable = { name = ch_spr_code value = $CODE$ }
+			set_variable = { name = ch_spr_state value = scope:ch_sp_viewer.ch_sp_$K$_state }
+			set_variable = { name = ch_spr_est value = scope:ch_sp_viewer.ch_sp_$K$_est_pct }
+			set_variable = { name = ch_spr_open value = 0 }
+			if = {
+				limit = {
+					scope:ch_sp_viewer = { ch_sp_$K$_open = yes }
+				}
+				set_variable = { name = ch_spr_open value = 1 }
+			}
+			set_variable = { name = ch_spr_share value = 0 }
+			set_variable = { name = ch_spr_fit value = 0 }
+			if = {
+				limit = {
+					scope:ch_sp_viewer = {
+						has_variable = ch_sp_$K$_scale
+						has_variable = ch_sp_$K$_spec
+					}
+				}
+				set_variable = { name = ch_spr_share value = scope:ch_sp_viewer.var:ch_sp_$K$_scale }
+				set_variable = {
+					name = ch_spr_fit
+					value = {
+						value = scope:ch_sp_viewer.var:ch_sp_$K$_spec
+						add = 0.5
+						multiply = scope:ch_sp_viewer.var:ch_sp_$K$_scale
+						divide = ch_sp_fit_full_weight
+						max = 1
+					}
+				}
+			}
+			set_variable = { name = ch_spr_win value = 0 }
+			if = {
+				limit = {
+					scope:ch_sp_viewer = {
+						has_variable = ch_sp_$K$_sig
+						has_variable = ch_sp_$K$_sigwould
+					}
+				}
+				set_variable = { name = ch_spr_win value = scope:ch_sp_viewer.var:ch_sp_$K$_sigwould }
+			}
+			else_if = {
+				limit = {
+					scope:ch_sp_viewer = { has_variable = ch_sp_$K$_would }
+				}
+				set_variable = { name = ch_spr_win value = scope:ch_sp_viewer.var:ch_sp_$K$_would }
+			}
+			set_variable = { name = ch_spr_now value = 0 }
+			if = {
+				limit = {
+					scope:ch_sp_viewer = {
+						has_variable = ch_sp_$K$_on
+						has_variable = ch_sp_$K$_cut
+					}
+				}
+				set_variable = { name = ch_spr_now value = scope:ch_sp_viewer.var:ch_sp_$K$_cut }
+			}
+			else_if = {
+				limit = {
+					scope:ch_sp_viewer = { has_variable = ch_sp_$K$_now }
+				}
+				set_variable = { name = ch_spr_now value = scope:ch_sp_viewer.var:ch_sp_$K$_now }
+			}
+			set_variable = { name = ch_spr_sort value = var:ch_spr_win }
+			if = {
+				limit = { var:ch_spr_open = 0 }
+				set_variable = { name = ch_spr_sort value = -1 }
+			}
+			# who else chooses it, as of the census
+			set_variable = { name = ch_spr_n value = 0 }
+			if = {
+				limit = { has_global_variable = ch_sp_$K$_n }
+				set_variable = { name = ch_spr_n value = global_var:ch_sp_$K$_n }
+			}
+			set_variable = { name = ch_spr_more value = 0 }
+			if = {
+				limit = { has_global_variable = ch_sp_$K$_more }
+				set_variable = { name = ch_spr_more value = global_var:ch_sp_$K$_more }
+			}
+			set_variable = { name = ch_spr_rk value = 0 }
+			remove_variable = ch_spr_r1
+			remove_variable = ch_spr_r2
+			remove_variable = ch_spr_r3
+			set_variable = { name = ch_spr_r1c value = 0 }
+			set_variable = { name = ch_spr_r2c value = 0 }
+			set_variable = { name = ch_spr_r3c value = 0 }
+			if = {
+				limit = {
+					has_global_variable = ch_sp_$K$_r1
+					global_var:ch_sp_$K$_r1 ?= { exists = capital }
+				}
+				global_var:ch_sp_$K$_r1 = {
+					capital = { save_scope_as = ch_spr_cap }
+				}
+				change_variable = { name = ch_spr_rk add = 1 }
+				set_variable = { name = ch_spr_r1 value = scope:ch_spr_cap }
+				set_variable = { name = ch_spr_r1c value = global_var:ch_sp_$K$_r1c }
+			}
+			if = {
+				limit = {
+					has_global_variable = ch_sp_$K$_r2
+					global_var:ch_sp_$K$_r2 ?= { exists = capital }
+				}
+				global_var:ch_sp_$K$_r2 = {
+					capital = { save_scope_as = ch_spr_cap }
+				}
+				change_variable = { name = ch_spr_rk add = 1 }
+				if = {
+					limit = { var:ch_spr_rk = 1 }
+					set_variable = { name = ch_spr_r1 value = scope:ch_spr_cap }
+					set_variable = { name = ch_spr_r1c value = global_var:ch_sp_$K$_r2c }
+				}
+				else = {
+					set_variable = { name = ch_spr_r2 value = scope:ch_spr_cap }
+					set_variable = { name = ch_spr_r2c value = global_var:ch_sp_$K$_r2c }
+				}
+			}
+			if = {
+				limit = {
+					has_global_variable = ch_sp_$K$_r3
+					global_var:ch_sp_$K$_r3 ?= { exists = capital }
+				}
+				global_var:ch_sp_$K$_r3 = {
+					capital = { save_scope_as = ch_spr_cap }
+				}
+				change_variable = { name = ch_spr_rk add = 1 }
+				if = {
+					limit = { var:ch_spr_rk = 1 }
+					set_variable = { name = ch_spr_r1 value = scope:ch_spr_cap }
+					set_variable = { name = ch_spr_r1c value = global_var:ch_sp_$K$_r3c }
+				}
+				else_if = {
+					limit = { var:ch_spr_rk = 2 }
+					set_variable = { name = ch_spr_r2 value = scope:ch_spr_cap }
+					set_variable = { name = ch_spr_r2c value = global_var:ch_sp_$K$_r3c }
+				}
+				else = {
+					set_variable = { name = ch_spr_r3 value = scope:ch_spr_cap }
+					set_variable = { name = ch_spr_r3c value = global_var:ch_sp_$K$_r3c }
+				}
+			}
+			remove_variable = ch_spr_fcap
+			set_variable = { name = ch_spr_first_us value = 0 }
+			if = {
+				limit = {
+					has_global_variable = ch_sp_$K$_first
+					global_var:ch_sp_$K$_first ?= { exists = capital }
+				}
+				global_var:ch_sp_$K$_first = {
+					capital = { save_scope_as = ch_spr_cap }
+				}
+				set_variable = { name = ch_spr_fcap value = scope:ch_spr_cap }
+				if = {
+					limit = { scope:ch_sp_viewer = global_var:ch_sp_$K$_first }
+					set_variable = { name = ch_spr_first_us value = 1 }
+				}
+			}
+			set_variable = { name = ch_spr_prize value = 0 }
+			set_variable = { name = ch_spr_free value = 0 }
+			if = {
+				limit = { has_global_variable = ch_sp_prize }
+				set_variable = { name = ch_spr_prize value = global_var:ch_sp_prize }
+				set_variable = { name = ch_spr_free value = global_var:ch_sp_prize }
+				if = {
+					limit = { has_global_variable = ch_sp_$K$_claimed }
+					change_variable = { name = ch_spr_free subtract = global_var:ch_sp_$K$_claimed }
+				}
+				if = {
+					limit = { var:ch_spr_free < 0 }
+					set_variable = { name = ch_spr_free value = 0 }
+				}
+			}
+		}
+		add_to_variable_list = { name = ch_sp_rows target = var:ch_spr_$K$ }
+	}
+}

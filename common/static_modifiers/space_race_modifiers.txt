@@ -228,6 +228,41 @@ sr_probe_intelligence_data = {
 	country_weekly_innovation_max_add = 200
 	country_cultural_pull_mult = 0.30
 }
+# The heliopause measurements kept for our own institutes
+# (space_race_events.171 b): decaying.
+sr_heliopause_measurements = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+	country_tech_research_speed_mult = 0.05
+}
+# An international probe's partners: each result at half strength
+# (sr_grant_probe_data; owner's proposals, Space race 2, 2026-12-18).
+sr_probe_dead_worlds_data_shared = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+	country_prestige_mult = 0.015
+	country_tech_research_speed_mult = 0.025
+	country_weekly_innovation_max_add = 25
+}
+sr_probe_astro_wonders_data_shared = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+	country_prestige_mult = 0.025
+	country_tech_research_speed_mult = 0.04
+	country_weekly_innovation_max_add = 38
+	country_cultural_pull_mult = 0.05
+}
+sr_probe_biological_data_shared = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+	country_prestige_mult = 0.04
+	country_tech_research_speed_mult = 0.06
+	country_weekly_innovation_max_add = 63
+	country_cultural_pull_mult = 0.10
+}
+sr_probe_intelligence_data_shared = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+	country_prestige_mult = 0.06
+	country_tech_research_speed_mult = 0.075
+	country_weekly_innovation_max_add = 100
+	country_cultural_pull_mult = 0.15
+}
 sr_solar_system_trade = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
 	country_prestige_mult = 0.10
@@ -1199,4 +1234,23 @@ sr_set_celebration = {
 sr_set_network = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
 	building_space_program_throughput_add = 0.1
+}
+
+# The first spacewalk (space_race_events.175) and the asteroid sample return
+# (.176): owner's proposals, Space race 3, 2026-12-18. Modest, decaying.
+sr_spacewalk_broadcast = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_prestige_mult = 0.05
+}
+sr_spacewalk_experiments = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+	country_tech_research_speed_mult = 0.03
+}
+sr_sample_return_data = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+	country_tech_research_speed_mult = 0.04
+}
+sr_sample_return_prospects = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	building_group_bg_mining_throughput_add = 0.05
 }

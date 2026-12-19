@@ -20339,6 +20339,186 @@
   "en": "Two Altitudes",
   "zh": "两个高度"
  },
+ "space_race_events.150.a": {
+  "en": "Announce it. Let the whole country look up tonight.",
+  "zh": "宣布这一消息。让全国今晚一同仰望夜空。"
+ },
+ "space_race_events.150.b": {
+  "en": "Merge the six schedules into one.",
+  "zh": "把六套日程合并为一套。"
+ },
+ "space_race_events.150.d": {
+  "en": "All six colony sites on the Moon are ours: $sr_site_name_shackleton$, $sr_site_name_peary$, $sr_site_name_tranquility$, $sr_site_name_marius_hills$, $sr_site_name_daedalus$ and $sr_site_name_imbrium$. No other country holds ground there. The space program can now run the Moon's landings, power and supply as a single network.",
+  "zh": "月球上的六处殖民地点全部归我们所有：$sr_site_name_shackleton$、$sr_site_name_peary$、$sr_site_name_tranquility$、$sr_site_name_marius_hills$、$sr_site_name_daedalus$和$sr_site_name_imbrium$。没有其他国家在那里占有一寸土地。太空计划现在可以把月球的着陆、电力和补给作为单一网络来运作。"
+ },
+ "space_race_events.150.f": {
+  "en": "To the space program's directorate, from the lunar traffic office. With all six sites now ours, we propose one landing schedule for the Moon in place of six. Landers would no longer wait in orbit while another site's controllers clear their pads, and spare parts could go to whichever site needs them first. The draft schedule and the radio rules it needs are enclosed. It can start with next month's landings once the directorate signs it.",
+  "zh": "致太空计划理事会，来自月球交通办公室。六处地点现已全归我们所有，我们建议用一套月球着陆日程取代六套。着陆器不必再在轨道上等待另一处地点的控制员清空发射台，备件也可以先送往最需要的地点。日程草案及所需的无线电规则一并附上。理事会一经签署，即可从下个月的着陆开始实行。"
+ },
+ "space_race_events.150.t": {
+  "en": "One Flag on the Moon",
+  "zh": "月球上的一面旗帜"
+ },
+ "space_race_events.151.a": {
+  "en": "Raise our flag over all five sites.",
+  "zh": "在全部五处地点升起我们的旗帜。"
+ },
+ "space_race_events.151.b": {
+  "en": "One command for all of Mars.",
+  "zh": "整个火星，一个指挥部。"
+ },
+ "space_race_events.151.d": {
+  "en": "$sr_site_name_valles_marineris$, $sr_site_name_olympus_mons$, $sr_site_name_hellas_planitia$, $sr_site_name_utopia_planitia$ and $sr_site_name_arcadia_planitia$ all answer to us. Every colony site on Mars is now ours, and the planet's traffic, relays and stores can be planned from one desk.",
+  "zh": "$sr_site_name_valles_marineris$、$sr_site_name_olympus_mons$、$sr_site_name_hellas_planitia$、$sr_site_name_utopia_planitia$和$sr_site_name_arcadia_planitia$全都听命于我们。火星上的每一处殖民地点现在都归我们所有，这颗星球的交通、中继站和储备都可以由一张办公桌统一规划。"
+ },
+ "space_race_events.151.f": {
+  "en": "The duty controller at the Mars desk had five consoles to watch, one for each site. On the morning the last transfer went through, a technician came in with a screwdriver and took down the placards that had named each site's operator. She put up a single card in their place with the five site names on it. Then she went back to her own console and checked the relay timings for the day's passes.",
+  "zh": "火星值班控制员面前有五台控制台，每处地点一台。最后一笔移交完成的那天早晨，一名技术员拿着螺丝刀走进来，取下了标着各地点运营方的铭牌。她在原处挂上一张卡片，上面写着五个地点的名称。然后她回到自己的控制台前，核对当天各次过境的中继时间。"
+ },
+ "space_race_events.151.t": {
+  "en": "All Five Martian Sites",
+  "zh": "火星五处地点"
+ },
+ "space_race_events.152.a": {
+  "en": "Name the season's first shipment for the occasion.",
+  "zh": "以此为契机，为本季第一批货运命名。"
+ },
+ "space_race_events.152.b": {
+  "en": "Pool the Belt's repair crews.",
+  "zh": "把小行星带的维修人员合并成一个池。"
+ },
+ "space_race_events.152.d": {
+  "en": "$sr_site_name_ceres$, $sr_site_name_vesta$, $sr_site_name_psyche$, $sr_site_name_pallas$ and $sr_site_name_hygiea$ are all ours. The sites of the Asteroid Belt no longer compete with a foreign program for cargo, crews or launch slots.",
+  "zh": "$sr_site_name_ceres$、$sr_site_name_vesta$、$sr_site_name_psyche$、$sr_site_name_pallas$和$sr_site_name_hygiea$全都归我们所有。小行星带的各处地点不再与外国的计划争夺货物、人员或发射档期。"
+ },
+ "space_race_events.152.f": {
+  "en": "Items on the asteroid office's agenda for the first week all five Belt sites answered to us:\\n\\nOne register for the five sites' supply contracts, so that no site bids against another for the same cargo.\\nA single shipping schedule to Earth, since the sites no longer compete for space in the same holds.\\nA shared pool of repair crews, because a crew at Ceres is months from Hygiea and each site has been training its own.\\nNew names for the routes between the sites, which until now were named after whoever flew them first.",
+  "zh": "小行星带办公室在小行星带五处地点全部听命于我们的第一周里，议程上有这些事项：\\n\\n五处地点的补给合同共用一本登记册，这样就不会有地点为同一批货物互相竞价。\\n一份通往地球的统一货运日程，因为各地点不必再争夺同一批货舱的空间。\\n一个共用的维修人员池，因为谷神星的人员到健神星要几个月的路程，而每处地点都在培训自己的人员。\\n为各地点之间的航线起新名字，这些航线至今仍以最先飞过的人命名。"
+ },
+ "space_race_events.152.t": {
+  "en": "The Belt in One Hand",
+  "zh": "小行星带归于一手"
+ },
+ "space_race_events.153.a": {
+  "en": "Tell the world: six moons, one flag.",
+  "zh": "昭告天下：六颗卫星，一面旗帜。"
+ },
+ "space_race_events.153.b": {
+  "en": "Time every crossing to our own ships.",
+  "zh": "让每一次穿越都按我们自己的飞船来安排时间。"
+ },
+ "space_race_events.153.d": {
+  "en": "Every colony site among Jupiter's moons is ours: $sr_site_name_io$, $sr_site_name_europa$, $sr_site_name_ganymede$, $sr_site_name_callisto$, $sr_site_name_himalia$ and $sr_site_name_amalthea$. No other country holds a site among them.",
+  "zh": "木星卫星上的每一处殖民地点都归我们所有：$sr_site_name_io$、$sr_site_name_europa$、$sr_site_name_ganymede$、$sr_site_name_callisto$、$sr_site_name_himalia$和$sr_site_name_amalthea$。没有其他国家在其中占有地点。"
+ },
+ "space_race_events.153.f": {
+  "en": "A flight director of our Jovian program, to the press office:\\n\\\"You asked what changes now that all six moons are ours. Mostly the timing. Every crossing between them used to be timed around other countries' traffic, and their controllers had a say in when our ships could leave. Now there is only our traffic. We can send a ship from Callisto to Io when it is loaded, and the only schedule it has to fit is our own.\\\"",
+  "zh": "我国木星计划的一位飞行主任对新闻办公室说：\\n“您问六颗卫星全归我们之后有什么变化。主要是时间安排。以前它们之间的每一次穿越都要围绕其他国家的航运来安排，他们的控制员对我们的飞船何时能出发也有发言权。现在只剩我们自己的航运了。飞船装好货就能从卡利斯托飞往伊奥，它要配合的只有我们自己的日程。”"
+ },
+ "space_race_events.153.t": {
+  "en": "Jupiter's Six Moons",
+  "zh": "木星六卫"
+ },
+ "space_race_events.154.a": {
+  "en": "Put the pictures from Titan on every front page.",
+  "zh": "把泰坦传回的照片登上每家报纸的头版。"
+ },
+ "space_race_events.154.b": {
+  "en": "Put Saturn's traffic on one relay.",
+  "zh": "把土星的航运并入同一个中继站。"
+ },
+ "space_race_events.154.d": {
+  "en": "$sr_site_name_titan$, $sr_site_name_enceladus$, $sr_site_name_rhea$, $sr_site_name_mimas$ and $sr_site_name_iapetus$ all answer to us. Saturn's moons are ours alone, a billion kilometers and more from Earth.",
+  "zh": "$sr_site_name_titan$、$sr_site_name_enceladus$、$sr_site_name_rhea$、$sr_site_name_mimas$和$sr_site_name_iapetus$全都听命于我们。土星的卫星由我们独占，距地球十亿公里以上。"
+ },
+ "space_race_events.154.f": {
+  "en": "Remarks heard around the space program's offices the week Saturn's last moon came under our flag.\\n\\n\\\"Cargo from Titan and Enceladus can go out on one manifest now. Until this month they needed two sets of landing permits.\\\"\\n\\n\\\"The relay at Rhea can carry all five sites' traffic. We can switch off two of the backups.\\\"\\n\\n\\\"We still have to fly between the moons. Holding all five does not make the distances shorter, and the crews will want more ships.\\\"",
+  "zh": "土星最后一颗卫星升起我们的旗帜的那一周，太空计划各办公室里听到的议论。\\n\\n“泰坦和恩克拉多斯的货物现在可以用一份货单发运了。到这个月之前，它们需要两套着陆许可。”\\n\\n“瑞亚的中继站可以承载全部五处地点的通信。我们可以关掉两个备用站。”\\n\\n“卫星之间我们还是得飞。拥有五颗并不会让距离变短，机组人员会想要更多飞船。”"
+ },
+ "space_race_events.154.t": {
+  "en": "The Saturn System",
+  "zh": "土星系统"
+ },
+ "space_race_events.155.a": {
+  "en": "Mark the day.",
+  "zh": "铭记这一天。"
+ },
+ "space_race_events.155.b": {
+  "en": "Pool the four sites' power reserves.",
+  "zh": "把四处地点的电力储备合并起来。"
+ },
+ "space_race_events.155.d": {
+  "en": "$sr_site_name_titania$, $sr_site_name_oberon$, $sr_site_name_miranda$ and $sr_site_name_ariel$ are all ours. No other country holds a site in the Uranus system.",
+  "zh": "$sr_site_name_titania$、$sr_site_name_oberon$、$sr_site_name_miranda$和$sr_site_name_ariel$全都归我们所有。没有其他国家在天王星系统中占有地点。"
+ },
+ "space_race_events.155.f": {
+  "en": "A memorandum from the space program's outer planets office to the government. Titania, Oberon, Miranda and Ariel now all answer to us. Uranus lies on its side, so for long stretches each of its moons spends years in daylight or in darkness. The four sites have kept separate power reserves against the dark years. We propose to pool them, so that a site coming into daylight can carry one going into darkness. The engineers' plan is enclosed.",
+  "zh": "太空计划外行星办公室致政府的备忘录。泰坦尼亚、奥伯龙、米兰达和艾瑞尔现在全都听命于我们。天王星侧躺着自转，因此它的每颗卫星都要在漫长的岁月里，一连多年处于白昼或黑夜之中。这四处地点各自保有独立的电力储备，以备黑暗的年头。我们建议把它们合并起来，让进入白昼的地点可以支撑进入黑夜的地点。工程师的方案一并附上。"
+ },
+ "space_race_events.155.t": {
+  "en": "Uranus and Its Moons",
+  "zh": "天王星及其卫星"
+ },
+ "space_race_events.156.a": {
+  "en": "Send a message to Triton: well done.",
+  "zh": "给特里同发一条消息：干得好。"
+ },
+ "space_race_events.156.b": {
+  "en": "Merge the two logs into one.",
+  "zh": "把两本日志合并成一本。"
+ },
+ "space_race_events.156.d": {
+  "en": "Both colony sites at Neptune, $sr_site_name_triton$ and $sr_site_name_proteus$, are ours. No other country holds a site at the last of the giant planets.",
+  "zh": "海王星的两处殖民地点，$sr_site_name_triton$和$sr_site_name_proteus$，都归我们所有。没有其他国家在这颗最后的巨行星上占有地点。"
+ },
+ "space_race_events.156.f": {
+  "en": "The receiving room for the Neptune relay was small and cold, and its two operators sat back to back, one for Triton and one for Proteus. When the second site came over to us, they turned their chairs around and moved both consoles onto one desk. A signal took about four hours to arrive from either moon. They spent the afternoon keeping a single log for both, one line an hour, until the first combined report came in.",
+  "zh": "海王星中继站的接收室又小又冷，两名操作员背靠背而坐，一个负责特里同，一个负责海卫八。第二处地点转到我们手中后，他们把椅子转过来，把两台控制台挪到了同一张桌子上。两颗卫星的信号都要约四个小时才能到达。他们整个下午都在为两处地点记同一本日志，每小时一行，直到第一份合并报告送到。"
+ },
+ "space_race_events.156.t": {
+  "en": "Triton and Proteus",
+  "zh": "特里同与海卫八"
+ },
+ "space_race_events.157.a": {
+  "en": "Publish the register.",
+  "zh": "公布登记册。"
+ },
+ "space_race_events.157.b": {
+  "en": "Run the outer sites as one office.",
+  "zh": "把外围地点作为一个办公室来运作。"
+ },
+ "space_race_events.157.d": {
+  "en": "$sr_site_name_pluto$, $sr_site_name_eris$, $sr_site_name_makemake$, $sr_site_name_haumea$ and $sr_site_name_sedna$ are all ours. Every colony site in the Kuiper Belt and beyond answers to our program.",
+  "zh": "$sr_site_name_pluto$、$sr_site_name_eris$、$sr_site_name_makemake$、$sr_site_name_haumea$和$sr_site_name_sedna$全都归我们所有。柯伊伯带及更远处的每一处殖民地点都听命于我们的计划。"
+ },
+ "space_race_events.157.f": {
+  "en": "The outer office's register of its Kuiper Belt sites, as entered on the day the last one came over:\\n\\nPluto-Charon: a double world, Charon more than half Pluto's width. Ours.\\nEris: about Pluto's size, and heavier. Ours.\\nMakemake: frozen methane at the surface, and one small moon. Ours.\\nHaumea: it turns once in about four hours and is stretched long by the spin. Ours.\\nSedna: one orbit of the Sun takes it more than ten thousand years. Ours.",
+  "zh": "外围办公室的柯伊伯带地点登记册，记于最后一处转到我们手中的那一天：\\n\\n冥王星—卡戎：双星世界，卡戎的宽度超过冥王星的一半。归我们所有。\\n阋神星：大小与冥王星相近，质量更大。归我们所有。\\n鸟神星：地表是冻结的甲烷，有一颗小卫星。归我们所有。\\n妊神星：约四小时自转一周，被自转拉成长形。归我们所有。\\n赛德娜：绕太阳公转一周需要一万多年。归我们所有。"
+ },
+ "space_race_events.157.t": {
+  "en": "The Edge of the System",
+  "zh": "太阳系的边缘"
+ },
+ "space_race_events.158.a": {
+  "en": "Declare a national holiday.",
+  "zh": "宣布全国放假一天。"
+ },
+ "space_race_events.158.b": {
+  "en": "Back to work. The shipments go out on time.",
+  "zh": "回去工作。货运照常准时发出。"
+ },
+ "space_race_events.158.d": {
+  "en": "Every colony site in the solar system is ours, from the Moon to Sedna. No other country holds a single world beyond Earth.",
+  "zh": "太阳系中的每一处殖民地点，从月球到赛德娜，全都归我们所有。地球之外没有任何一个世界被其他国家占有。"
+ },
+ "space_race_events.158.f": {
+  "en": "The chief of mission planning, to the morning briefing:\\n\\\"I opened the map of the solar system this morning to check a shipment, and every site on it was ours, forty of them from the Moon to Sedna. I have worked this desk since we held none. I checked the shipment. It leaves on schedule.\\\"",
+  "zh": "任务规划主管在晨间简报会上说：\\n“今天早上我打开太阳系地图去查一批货运，上面每一处地点都是我们的，从月球到赛德娜一共四十处。这张办公桌我从我们一处都没有的时候就一直坐着。我查了那批货运。它按时出发。”"
+ },
+ "space_race_events.158.t": {
+  "en": "Every World in the System",
+  "zh": "系内每一个世界"
+ },
  "space_race_events.16.a": {
   "en": "Find out why the bolts failed before we fly again.",
   "zh": "查明螺栓失效的原因后再飞行。"
@@ -20362,6 +20542,38 @@
  "space_race_events.16.t": {
   "en": "The Bolts That Didn't Fire",
   "zh": "没有起爆的螺栓"
+ },
+ "space_race_events.160.a": {
+  "en": "Note it in our charts.",
+  "zh": "把它记入我们的星图。"
+ },
+ "space_race_events.160.d": {
+  "en": "The free colonies on the Moon have signed a common charter and now call themselves the [ROOT.GetCountry.GetCustom('sr_confed_name_moon')]. Each keeps its own council, but they now deal with Earth together. A country that supplies any one of them earns the goodwill of all.",
+  "zh": "月球上的自由殖民地已签署共同宪章，现称[ROOT.GetCountry.GetCustom('sr_confed_name_moon')]。各殖民地仍保有自己的议事会，但如今将联合与地球打交道。向其中任何一处提供补给的国家，都会赢得所有殖民地的好感。"
+ },
+ "space_race_events.160.f": {
+  "en": "A delegate of the lunar colonies, reading the charter to their councils:\\n\\\"Each colony keeps its own council, its own stores and its own name. No colony will sign a supply contract that leaves another without air or power. When a ship from Earth brings parts that one colony cannot use, it will offer them to the others before it sends them back. Any free colony on the Moon may join by a vote of its council, and may leave the same way.\\\"",
+  "zh": "一位月球殖民地的代表向各议事会宣读宪章：\\n“每个殖民地保留自己的议事会、自己的储备和自己的名字。任何殖民地都不会签署使另一个殖民地缺少空气或电力的补给合同。当地球来的飞船运来某个殖民地用不上的零件时，它会先把零件提供给其他殖民地，再考虑送回。月球上任何自由殖民地都可经议事会投票加入，也可经同样的方式退出。”"
+ },
+ "space_race_events.160.t": {
+  "en": "The [ROOT.GetCountry.GetCustom('sr_confed_name_moon')]",
+  "zh": "[ROOT.GetCountry.GetCustom('sr_confed_name_moon')]"
+ },
+ "space_race_events.161.a": {
+  "en": "Note it in our charts.",
+  "zh": "把它记入我们的星图。"
+ },
+ "space_race_events.161.d": {
+  "en": "The free colonies on Mars have joined in a confederation, the [ROOT.GetCountry.GetCustom('sr_confed_name_mars')]. They govern themselves as before, but they now deal with Earth together. A country that supplies any one of them earns the goodwill of all.",
+  "zh": "火星上的自由殖民地已结成邦联，称为[ROOT.GetCountry.GetCustom('sr_confed_name_mars')]。它们仍像从前一样自治，但如今将联合与地球打交道。向其中任何一处提供补给的国家，都会赢得所有殖民地的好感。"
+ },
+ "space_race_events.161.f": {
+  "en": "To the governments of Earth, from the council of the free settlements of Mars. The settlements have agreed to act together in their dealings with Earth. A supply offer may be made to any one of us, and it will be reported to all. No settlement will trade away another's water or power. The council meets at each settlement in turn, and its next session will hear the offers already made.",
+  "zh": "致地球各国政府，来自火星自由定居点议事会。各定居点已同意在与地球打交道时共同行动。补给提议可向我们任何一处提出，并将通报全体。任何定居点都不会出卖另一处的水源或电力。议事会轮流在各定居点开会，下一次会议将听取已经提出的各项提议。"
+ },
+ "space_race_events.161.t": {
+  "en": "The [ROOT.GetCountry.GetCustom('sr_confed_name_mars')]",
+  "zh": "[ROOT.GetCountry.GetCustom('sr_confed_name_mars')]"
  },
  "space_race_events.17.a": {
   "en": "Evacuate the crew member immediately.",

@@ -528,6 +528,7 @@ situation and offers it to the countries it concerns. Roughly from gravest down:
 | A severe covert operation exposed | The target first | An Appeal to the Assembly |
 | A destructive anti-satellite strike | A proposer, never the striker | A Moratorium on Anti-Satellite Tests |
 | A colony in space seized or destroyed | A proposer that holds a colony, never the country that did it | A Convention on the Settlement of Outer Space |
+| A seabed basin's fishing cost passing 5% | A coastal proposer | A Convention on the Deep Seabed |
 | A state collapse | Up to three peacekeeping powers | A State Has Collapsed |
 | The charter outgrown | A great power | The Charter Has Been Outgrown |
 | A famine | Up to three donor powers | An Appeal for Relief |
@@ -667,6 +668,13 @@ finds for you, the holder chooses in The World Court Rules Against Us:
 
 A holder that voted for the referral accepted the verdict in advance: it may
 only abide by the ruling.
+
+A holder that is another country's subject still makes this choice itself, but
+it cannot cede the state without its overlord's consent. If it abides, its
+overlord is asked, in a window titled with the subject's name and Accepts the
+Court's Ruling, whether to let the ruling be carried out or forbid it. An overlord that forbids it takes the
+costs of defiance in the holder's place. The holder keeps the state, and the
+ten-year mandate opening is against the holder.
 
 If the court finds for the holder, your claim on the region is withdrawn, and
 for twenty years each diplomatic play in which you take a war goal there costs
@@ -857,6 +865,7 @@ changes and once a year, and their strength follows enforcement as it moves.
 | Antarctic Treaty (ATS) | Authority 30; a country running an Antarctic research station; a proposer with Space Exploration; the Global Commons rule | Prestige +2%; +0.25 toward UN Authority's target, not scaled | Parties hold no new Southern seabed licenses. A party with a research station gains +3% research speed. |
 | Moratorium on Destructive Anti-Satellite Tests (UNODA) | Authority 30; a destructive anti-satellite strike somewhere; a proposer with Space Exploration that has not struck in two years; the Space Race rule | Prestige +5% | A party's own strike costs twice the infamy and twice the case strength. A party running a debris-removal method counts toward the Delivery pillar each year. |
 | Convention on the Settlement of Outer Space (COPUOS) | Authority 30; a colony held somewhere; a proposer that holds a colony and has not seized or destroyed one in two years; the Space Race rule's Full Colonies | Prestige +2% | A party that destroys a colony, or closes in on a free one, pays twice the infamy and twice the case strength. It forbids nothing. |
+| Deep Seabed Conservation Convention (ISA) | Authority 30; a seabed basin whose fishing cost is 5% or more; a coastal proposer; the Global Commons rule | Prestige +3% | A party takes no new seabed licenses in a basin whose fishing cost is 5% or more. |
 
 Four member modifiers also carry a cost: the NPT raises infamy generation and
 lowers your units' kill rate, the Climate Accord lowers bureaucracy, the ICC
@@ -921,7 +930,7 @@ that switches to Unilateral Licensing while the convention governs the seabed
 defects: 10 infamy once, 5 standing and 10 case strength. It loses its place in
 the reserved half and pays no royalties. It becomes a party again five years
 after it defected, once it has left Unilateral Licensing for Sponsor
-Contractors or Scientific Survey. A member that refused the convention, or a country outside the UN,
+Contractors or Measured Claims. A member that refused the convention, or a country outside the UN,
 claims in the open half only and pays nothing. Unilateral Licensing costs it
 nothing extra. The AI weighs the seabed terms when it votes on the convention:
 poorer coastal members lean for it, great powers with Deep-Sea Mines against.
@@ -972,6 +981,22 @@ what they cost anyone. A colony holder leans for it, and every member leans
 further for it while a seizure or destruction is on the docket; a power whose
 fleets have just seized or destroyed a colony leans hard against it, and one
 with a large fleet leans a little against it.
+
+### The seabed conservation convention
+
+Deep-sea mining costs a basin's fisheries up to 10% (15% in the Pacific) as its
+pool fills (see [Seabed licenses](02-timeline.md#seabed-licenses)). When a
+basin's fishing cost first reaches 5%, judged once a year at the sharing, the
+docket offers the Deep Seabed Conservation Convention to a coastal member; a
+coastal member may also table it from the chamber while any basin is over 5%.
+From the next sharing, a party has no claim weight in a basin over 5% and no
+floor keeps its unused claims there, so it takes no new licenses in that
+basin. The levels it has built keep their licenses, and it can still claim in
+the other basins. Neither side of a seabed lease or a subject's claims pact
+may be a party in such a basin. Countries outside the convention are not
+bound. A basin that falls back under 5% opens to the parties again. A member
+whose fisheries pay leans for it, and so does one with no licenses; one with
+licenses leans against it.
 
 ## UN military mandates
 

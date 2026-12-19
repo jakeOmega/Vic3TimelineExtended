@@ -623,6 +623,11 @@ PA_LEDGER = {
     237: ("outcome", "is free of its rivals' pressure on its press"),
     238: ("outcome", "is free of its rivals' pressure on its company town"),
     239: ("outcome", "is free of its rivals' pressure on its laboratory"),
+    # The proposals' PA 7 (te_pa_favor_effects.txt): Drop the Petition, Share Your Research asked and ended.
+    219: ("state", "withdraws its petition at its government's request"),
+    220: ("state", "shares its research at its government's request"),
+    221: ("state", "keeps its research to its own list again: its five years are out"),
+    222: ("state", "withdraws from a concession at its government's request"),
     240: ("state", "leaves its rivals be at its government's request"),
     241: ("state", "may press its rivals again: its five years are out"),
     # pa4's Favor requests (te_pa_favor_effects.txt; 245-254): Invest Here and Keep the Peace, asked and ended.
@@ -1077,6 +1082,24 @@ PA_LEDGER = {
     928: ("outcome", "wins a permanent truce"),
     929: ("outcome", "is refused a permanent truce"),
     930: ("state", "has its permanent truce broken by a raid"),
+    # The late-era holdings (te_pa_late_effects.txt), three a kind: founded, ended, cut by retrenchment
+    280: ("opportunistic", "founds a launch provider"),
+    281: ("outcome", "no longer keeps a launch provider"),
+    282: ("routine", "stops paying for its launch provider"),
+    283: ("opportunistic", "founds a security contractor"),
+    284: ("outcome", "no longer keeps a security contractor"),
+    285: ("routine", "stops paying for its security contractor"),
+    286: ("opportunistic", "founds a lobbying office"),
+    287: ("outcome", "no longer keeps a lobbying office"),
+    288: ("routine", "stops paying for its lobbying office"),
+    289: ("opportunistic", "founds a data platform"),
+    290: ("outcome", "no longer keeps a data platform"),
+    291: ("routine", "stops paying for its data platform"),
+    292: ("opportunistic", "founds an offshore subsidiary"),
+    293: ("outcome", "no longer keeps an offshore subsidiary"),
+    294: ("routine", "stops paying for its offshore subsidiary"),
+    295: ("outcome", "is exposed as sheltering money in an offshore subsidiary"),
+    296: ("state", "has its offshore subsidiary closed by the government"),
 }
 # The counters Z2 prints (te_aip_n_pa_<name>), flows since the country's last report: one a tier, the lines of a code
 # PA_LEDGER lacks, and the secret lines (KNOWN 0) among all of them.
