@@ -119,6 +119,17 @@ te_pa_row_holding_rank_lch = {
 		}
 	}
 }
+te_pa_row_holding_rank_off = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_r_off var:te_pa_r_off > 0 }
+		value = 1
+		if = {
+			limit = { has_variable = te_pa_r_off_st var:te_pa_r_off_st >= 1 }
+			value = 2
+		}
+	}
+}
 te_pa_row_holding_rank_dat = {
 	value = 0
 	if = {

@@ -615,6 +615,7 @@ concept_te_pa_lch = {}
 concept_te_pa_sec = {}
 concept_te_pa_lob = {}
 concept_te_pa_dat = {}
+concept_te_pa_off = {}
 # Phase 2's Regional Blocs, slice c1: a bloc's fourth reading and its four holdings (te_rb_hold_values.txt).
 concept_te_pa_rb_leverage = {}
 concept_te_pa_rb_admin = {}

@@ -2393,6 +2393,26 @@ te_pa_ledger_line = {
 		localization_key = te_pa_ledger_verb_291
 	}
 	text = {
+		trigger = { var:te_pa_l_verb ?= 292 }
+		localization_key = te_pa_ledger_verb_292
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 293 }
+		localization_key = te_pa_ledger_verb_293
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 294 }
+		localization_key = te_pa_ledger_verb_294
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 295 }
+		localization_key = te_pa_ledger_verb_295
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 296 }
+		localization_key = te_pa_ledger_verb_296
+	}
+	text = {
 		localization_key = te_pa_ledger_verb_unknown
 	}
 }
@@ -5111,6 +5131,7 @@ te_pa_row_retrench = {
 	random_valid = no
 	# The late-era holdings' stages are fractions below the press's (te_pa_late_values.txt), shown between 1 and 2:
 	# the Launch Provider's 0.1, the Security Contractor's 0.2, the Lobbying Office's 0.3, then the Data Platform's 0.4.
+	# The Offshore Subsidiary's 0.5 reads as the Data Platform's (late_4), so a secret subsidiary is not given away.
 	text = {
 		trigger = {
 			has_variable = te_pa_r_retrench

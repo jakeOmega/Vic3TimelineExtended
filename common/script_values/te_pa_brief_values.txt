@@ -91,6 +91,10 @@ te_pa_bs_net_value = {
 		limit = { has_variable = te_pa_bs_pay }
 		subtract = var:te_pa_bs_pay
 	}
+	if = {
+		limit = { has_variable = te_pa_bs_off }
+		subtract = var:te_pa_bs_off
+	}
 }
 
 # A firm's scope, at the roll: 1 when any of its account's figures is above 0 (its line on the tab shows), else 0.
@@ -105,6 +109,7 @@ te_pa_bs_any_value = {
 				AND = { has_variable = te_pa_bs_levy var:te_pa_bs_levy > 0 }
 				AND = { has_variable = te_pa_bs_rs var:te_pa_bs_rs > 0 }
 				AND = { has_variable = te_pa_bs_wk var:te_pa_bs_wk > 0 }
+				AND = { has_variable = te_pa_bs_off var:te_pa_bs_off > 0 }
 			}
 		}
 		value = 1
@@ -124,6 +129,7 @@ te_pa_bs_shown_value = {
 				AND = { has_variable = te_pa_bs_levy var:te_pa_bs_levy > 0 }
 				AND = { has_variable = te_pa_bs_rs var:te_pa_bs_rs > 0 }
 				AND = { has_variable = te_pa_bs_wk var:te_pa_bs_wk > 0 }
+				AND = { has_variable = te_pa_bs_off var:te_pa_bs_off > 0 }
 				AND = { has_variable = te_pa_bs_lab_n var:te_pa_bs_lab_n > 0 }
 			}
 		}
@@ -159,6 +165,13 @@ te_pa_bs_fig_levy = {
 	if = {
 		limit = { has_variable = te_pa_bs_levy }
 		value = var:te_pa_bs_levy
+	}
+}
+te_pa_bs_fig_off = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_bs_off }
+		value = var:te_pa_bs_off
 	}
 }
 te_pa_bs_fig_net = {

@@ -41,11 +41,13 @@ te_pa_st_hidden_found = { always = no }
 te_pa_st_hidden_town = { always = no }
 te_pa_st_hidden_lab = { always = no }
 # The late-era holdings (te_pa_late_triggers.txt): the Launch Provider, the Security Contractor, the Lobbying Office and
-# the Data Platform are always known.
+# the Data Platform are always known; an Offshore Subsidiary is secret until exposed (te_pa_off_known, as the captured
+# regulator's mark: its own trigger alone reads it).
 te_pa_st_hidden_lch = { always = no }
 te_pa_st_hidden_sec = { always = no }
 te_pa_st_hidden_lob = { always = no }
 te_pa_st_hidden_dat = { always = no }
+te_pa_st_hidden_off = { NOT = { var:te_pa_off_known ?= 1 } }
 
 te_pa_cartel_lawful = {
 	te_pa_cartel_banned = no
@@ -448,6 +450,7 @@ te_pa_dv_full = {
 	te_pa_dv_full_one = { H = sec }
 	te_pa_dv_full_one = { H = lob }
 	te_pa_dv_full_one = { H = dat }
+	te_pa_dv_full_one = { H = off }
 	te_pa_dv_full_h = { H = found }
 	te_pa_dv_full_h = { H = lab }
 	te_pa_dv_full_h = { H = town }
@@ -464,6 +467,7 @@ te_pa_dv_built = {
 	te_pa_dv_full_one = { H = sec }
 	te_pa_dv_full_one = { H = lob }
 	te_pa_dv_full_one = { H = dat }
+	te_pa_dv_full_one = { H = off }
 	te_pa_rec_built_up = { H = found }
 	te_pa_rec_built_up = { H = lab }
 	te_pa_rec_built_up = { H = town }

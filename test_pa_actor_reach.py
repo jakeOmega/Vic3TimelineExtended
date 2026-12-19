@@ -638,8 +638,9 @@ WALKS = {
     "te_pa_quarter": {"every_company": ["own", "S5", "S2", "S5"], "any_company": ["S5"], "random_company": ["S5"]},
     "te_pa_rows_check": {"any_company": ["S2"], "every_company": ["S2", "firm"]},
     "te_pa_teardown": {"every_company": ["firm", "firm", "firm", "firm", "S5", "S5", "S2"]},
-    # the late-era holdings (te_pa_late_effects.txt): the home's best Launch Provider and Data Platform, picked among its firms
-    "te_pa_late_country_end": {"ordered_company": ["firm", "firm"]},
+    # the late-era holdings (te_pa_late_effects.txt): the home's best Launch Provider and Data Platform, and an AI
+    # government's pick of an exposed Offshore Subsidiary to close, among its firms
+    "te_pa_late_country_end": {"ordered_company": ["firm", "firm", "firm"], "any_company": ["firm"]},
     # S5: a shared module's walk, given a movement sibling when a movement actor joins the module (46 sites in 30
     # definitions on 2026-12-04, and the press list's walk)
     "te_pa_actions_resume": {"every_company": ["S5"]},

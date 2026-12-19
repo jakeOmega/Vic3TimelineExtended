@@ -201,11 +201,17 @@ te_pa_ct_town_law_value = {
 		max = 0
 	}
 }
+# The late-era holdings' fade (te_pa_late_values.txt): 10 lower for each of their technologies its home holds, up to 30.
+te_pa_ct_town_fade_value = {
+	value = 0
+	owner = { add = te_pa_ceiling_fade_value }
+}
 te_pa_ct_town_raw = {
 	value = te_pa_ct_town_base_value
 	add = te_pa_ct_town_posture_value
 	add = te_pa_ct_town_employ_value
 	add = te_pa_ct_town_law_value
+	add = te_pa_ct_town_fade_value
 }
 te_pa_town_ceiling_bare = {
 	value = te_pa_ct_town_raw

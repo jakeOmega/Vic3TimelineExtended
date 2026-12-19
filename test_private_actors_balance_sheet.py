@@ -50,6 +50,7 @@ KINDS = {
     "levy": [("te_pa_core_effects.txt", "te_pa_bs_note = { K = levy AMOUNT = var:te_pa_spend_amt }")],
     "rs": [("te_pa_tech_effects.txt", "te_pa_bs_note = { K = rs AMOUNT = var:te_pa_rs_amt }")],
     "wk": [("te_pa_wk_effects.txt", "te_pa_bs_note = { K = wk AMOUNT = 1 }")],
+    "off": [("te_pa_late_effects.txt", "te_pa_bs_note = { K = off AMOUNT = var:te_pa_off_q }")],
 }
 
 
