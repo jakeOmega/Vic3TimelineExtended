@@ -20,8 +20,9 @@
 #   and goal are copied, not evaluated again (German-revolution saves,
 #   2026-09-25: the winner's je_global_warming kept baseline 0.1 and goal 4.0
 #   with the anomaly at 1.18).
-# - Re-activated before the next monthly pulse, which clears a deactivated
-#   milestone's progress (sr_cleanup_inactive_space_race_milestones): the goal
+# - Re-activated, its progress kept: a milestone whose entry deactivates (the
+#   country fell below major power) is frozen, not cleared
+#   (sr_freeze_or_cleanup_milestone_base; owner, 2026-12-18): the goal
 #   is evaluated again, as current_value + goal_add_value, with the progress
 #   in current_value. So goal_add_value subtracts the progress, which pins the
 #   goal at sr_<m>_goal, and the bar fills from there. This reads like a bug
@@ -79,7 +80,13 @@ je_space_race_suborbital = {
 	is_shown_when_inactive = {
 		sr_space_race_on = yes
 		has_technology_researched = rocketry
-		is_great_or_major_power = yes
+		# Or below major power with the milestone frozen, so its progress
+		# stays in sight (sr_freeze_or_cleanup_milestone_base). The later
+		# milestones' entries are shown whatever the rank already.
+		OR = {
+			is_great_or_major_power = yes
+			has_variable = sr_progress_suborbital
+		}
 		# The rebels of a running revolution start no programme of their own.
 		# They hold none of the country's variables, so they would begin again
 		# from suborbital flight. If they won, their own progress and funding
@@ -190,6 +197,15 @@ je_space_race_suborbital = {
 	# state, and the reason text below repeats the rest.
 	status_desc = {
 		first_valid = {
+			# Frozen below major power: the progress waits for the rank
+			# (sr_freeze_or_cleanup_milestone_base).
+			triggered_desc = {
+				desc = je_space_race_suborbital_frozen_status
+				trigger = {
+					NOT = { has_journal_entry = je_space_race_suborbital }
+					has_variable = sr_progress_suborbital
+				}
+			}
 			triggered_desc = {
 				desc = je_space_race_suborbital_status
 				trigger = { NOT = { has_journal_entry = je_space_race_suborbital } }
@@ -507,6 +523,15 @@ je_space_race_orbital = {
 	# state, and the reason text below repeats the rest.
 	status_desc = {
 		first_valid = {
+			# Frozen below major power: the progress waits for the rank
+			# (sr_freeze_or_cleanup_milestone_base).
+			triggered_desc = {
+				desc = je_space_race_orbital_frozen_status
+				trigger = {
+					NOT = { has_journal_entry = je_space_race_orbital }
+					has_variable = sr_progress_orbital
+				}
+			}
 			triggered_desc = {
 				desc = je_space_race_orbital_status
 				trigger = { NOT = { has_journal_entry = je_space_race_orbital } }
@@ -826,6 +851,15 @@ je_space_race_moon_landing = {
 	# state, and the reason text below repeats the rest.
 	status_desc = {
 		first_valid = {
+			# Frozen below major power: the progress waits for the rank
+			# (sr_freeze_or_cleanup_milestone_base).
+			triggered_desc = {
+				desc = je_space_race_moon_landing_frozen_status
+				trigger = {
+					NOT = { has_journal_entry = je_space_race_moon_landing }
+					has_variable = sr_progress_moon_landing
+				}
+			}
 			triggered_desc = {
 				desc = je_space_race_moon_landing_status
 				trigger = { NOT = { has_journal_entry = je_space_race_moon_landing } }
@@ -1146,6 +1180,15 @@ je_space_race_probe = {
 	# state, and the reason text below repeats the rest.
 	status_desc = {
 		first_valid = {
+			# Frozen below major power: the progress waits for the rank
+			# (sr_freeze_or_cleanup_milestone_base).
+			triggered_desc = {
+				desc = je_space_race_probe_frozen_status
+				trigger = {
+					NOT = { has_journal_entry = je_space_race_probe }
+					has_variable = sr_progress_probe
+				}
+			}
 			triggered_desc = {
 				desc = je_space_race_probe_status
 				trigger = { NOT = { has_journal_entry = je_space_race_probe } }
@@ -1453,6 +1496,15 @@ je_space_race_mars_landing = {
 	# state, and the reason text below repeats the rest.
 	status_desc = {
 		first_valid = {
+			# Frozen below major power: the progress waits for the rank
+			# (sr_freeze_or_cleanup_milestone_base).
+			triggered_desc = {
+				desc = je_space_race_mars_landing_frozen_status
+				trigger = {
+					NOT = { has_journal_entry = je_space_race_mars_landing }
+					has_variable = sr_progress_mars_landing
+				}
+			}
 			triggered_desc = {
 				desc = je_space_race_mars_landing_status
 				trigger = { NOT = { has_journal_entry = je_space_race_mars_landing } }
@@ -1720,6 +1772,15 @@ je_space_race_interstellar_probe = {
 	# state, and the reason text below repeats the rest.
 	status_desc = {
 		first_valid = {
+			# Frozen below major power: the progress waits for the rank
+			# (sr_freeze_or_cleanup_milestone_base).
+			triggered_desc = {
+				desc = je_space_race_interstellar_probe_frozen_status
+				trigger = {
+					NOT = { has_journal_entry = je_space_race_interstellar_probe }
+					has_variable = sr_progress_interstellar_probe
+				}
+			}
 			triggered_desc = {
 				desc = je_space_race_interstellar_probe_status
 				trigger = { NOT = { has_journal_entry = je_space_race_interstellar_probe } }

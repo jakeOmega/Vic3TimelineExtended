@@ -67,13 +67,20 @@ sr_refresh_milestone_statuses = {
 # Keeps live milestone state aligned with the JEs that own it.
 # This is permanent logic for intentionally deactivatable JEs, not a save-migration
 # cleanup.
+#
+# A milestone whose entry is inactive, not gone, is frozen (owner, 2026-12-18,
+# system improvement proposals, Space race 1): its `possible` failed, which for
+# a running milestone means the country fell below major power, so its
+# progress, funding and approach stay for when the entry re-activates
+# (sr_freeze_or_cleanup_milestone_base). Solar System Colonization still
+# restarts: its bar wraps at every colony (je_space_race.txt, file header).
 sr_cleanup_inactive_space_race_milestones = {
-	sr_cleanup_milestone_if_inactive_base = { MILESTONE = suborbital         }
-	sr_cleanup_milestone_if_inactive_base = { MILESTONE = orbital            }
-	sr_cleanup_milestone_if_inactive_base = { MILESTONE = moon_landing       }
-	sr_cleanup_milestone_if_inactive_base = { MILESTONE = probe              }
-	sr_cleanup_milestone_if_inactive_base = { MILESTONE = mars_landing       }
-	sr_cleanup_milestone_if_inactive_base = { MILESTONE = interstellar_probe }
+	sr_freeze_or_cleanup_milestone_base = { MILESTONE = suborbital         }
+	sr_freeze_or_cleanup_milestone_base = { MILESTONE = orbital            }
+	sr_freeze_or_cleanup_milestone_base = { MILESTONE = moon_landing       }
+	sr_freeze_or_cleanup_milestone_base = { MILESTONE = probe              }
+	sr_freeze_or_cleanup_milestone_base = { MILESTONE = mars_landing       }
+	sr_freeze_or_cleanup_milestone_base = { MILESTONE = interstellar_probe }
 	# Solar colonization's fleets staged in orbit wait for a deactivated
 	# programme to restart (sr_launch_bank_staged_fleets, sr_launch_window_effects.txt).
 	if = {
@@ -506,6 +513,48 @@ sr_boost_active_milestone_base = {
 	if = {
 		limit = { has_variable = sr_active_$MILESTONE$ }
 		sr_gain_progress_months = { MILESTONE = $MILESTONE$ MONTHS = $MONTHS$ }
+	}
+}
+
+# The six single-goal milestones' monthly cleanup. Country scope.
+#
+# Frozen: the record is held but inactive. Every milestone's entry has
+# `can_deactivate = yes`, so an entry whose `possible` fails drops back to
+# inactive and keeps its record; for a milestone under way that is the rank
+# (is_great_or_major_power), since a lost method or building fails the entry
+# through its failure outcome, which wipes it (sr_cleanup_milestone_variables_effect),
+# and completion and the rule switched off end it too. A frozen milestone keeps
+# sr_progress_, sr_funding_, sr_safe_ and sr_ambitious_; it loses the running
+# marker sr_active_, so nothing moves, boosts or rolls it (the pulse is the
+# entry's, and sr_boost_active_milestone_base reads the marker), and the status
+# refresh clears its status and setback count. When the rank returns the engine
+# re-activates the record, and the entry's `immediate` sets the marker again and
+# keeps the progress and funding (it creates only what is missing; the goal is
+# pinned, je_space_race.txt file header). Not billed while frozen: the entry
+# declares its cost only while active. The method lowered while frozen fails
+# nothing, since an inactive entry reaches no outcome: the milestone resumes
+# once both rank and method are back. Progress lost at a failure stays lost
+# (owner, 2026-11-06).
+#
+# Gone: no record at all (concluded and deleted), the old cleanup.
+sr_freeze_or_cleanup_milestone_base = {
+	if = {
+		limit = {
+			NOT = { has_journal_entry = je_space_race_$MILESTONE$ }
+			has_inactive_journal_entry = je_space_race_$MILESTONE$
+		}
+		if = {
+			limit = { has_variable = sr_active_$MILESTONE$ }
+			remove_variable = sr_active_$MILESTONE$
+			set_variable = { name = sr_space_race_cleanup_changed value = yes }
+		}
+		# The rivals estimate, as below: a frozen programme is no rival.
+		if = { limit = { has_variable = sr_fuzz_$MILESTONE$       } remove_variable = sr_fuzz_$MILESTONE$       }
+		if = { limit = { has_variable = sr_fuzz_until_$MILESTONE$ } remove_variable = sr_fuzz_until_$MILESTONE$ }
+		sr_clear_rival_slots = { MILESTONE = $MILESTONE$ }
+	}
+	else = {
+		sr_cleanup_milestone_if_inactive_base = { MILESTONE = $MILESTONE$ }
 	}
 }
 

@@ -25,9 +25,11 @@ Earth orbit (see [Space fleets](#space-fleets)).
 ## Joining the space race
 
 Only great powers and major powers can run a space program. If you drop below
-major power, your running milestones stop and their progress is lost. The one
-exception is Solar System Colonization once you hold a colony: it keeps running
-whatever your rank. A player country of either rank always makes progress. An AI
+major power, your running milestones are frozen: they stop, cost nothing, and
+keep their progress, funding and approach, and they resume from there once you
+regain the rank. Solar System Colonization is the exception both ways: once you
+hold a colony it keeps running whatever your rank, and without one its progress
+toward the first colony is lost (fleets staged in orbit are kept). A player country of either rank always makes progress. An AI
 country makes progress only while it is in the top three of the global country
 ranking, so in practice you race against the AI powers that hold those places.
 
@@ -465,9 +467,9 @@ only because their risk is higher. On Standard, setbacks add roughly a sixth to
 a milestone's time at 5% risk and two fifths at 10%. Safe roughly halves that.
 Ambitious loses about as much time as Standard, at a pace 50% faster.
 
-A setback never ends a milestone; it only costs time. Two things do: dropping
-below major power, or losing the production method or building the milestone
-needs.
+A setback never ends a milestone; it only costs time. Losing the production
+method or building the milestone needs does, and its progress is lost. Dropping
+below major power only freezes it until you regain the rank.
 
 ## First-to-finish rewards
 

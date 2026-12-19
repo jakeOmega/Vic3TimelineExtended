@@ -62,3 +62,9 @@ The drive and target choices, the flight's three events and the loss roll (`docs
 
 1. **A partner's share.** Launch the international probe and wait out the transit (or advance `sr_interstellar_transit_progress` by console). At the result, open a partner's modifiers (a country with Space Colonization we have relations with): it holds the `Shared Interstellar Data` modifier of our result's category, at half strength, and a country that already holds that category from its own probe does not.
 2. **The loss.** With the antimatter drive and Press on, the loss chance is 15%: over a few probes (reload a save before the 60% point), the probe is sometimes lost: `.174` fires, the waiting entry closes as Probe Lost, no result event follows, and the programme row's icon hover says the probe was lost.
+
+## Frozen below major power (2026-12-18)
+
+A running milestone whose country falls below major power is frozen, not wiped (`sr_freeze_or_cleanup_milestone_base`, `docs/systems/mod_systems/space_race.md` → *Frozen below major power*). On the list because a fall in rank and a return is rarely met in hours of play.
+
+1. **Frozen and resumed.** With a milestone running at some progress, drop below major power (a save where it happens, or annex states away by console until the rank falls), wait two months: the entry is inactive and reads "Frozen at N%", with N the progress it had, and the innovation cost is gone. Regain the rank: within a month the entry runs again from N%, at its old funding and approach, and its bar fills from there to the goal (not past it, and not reading negative).

@@ -226,3 +226,12 @@ te_demog_pension_is_linked = {
 te_demog_pension_can_change = {
 	te_demog_pension_term_left <= 0
 }
+
+# THIS = a country: its census holds every figure the world comparison averages (te_demog_world_compare).
+te_demog_world_counted = {
+	has_variable = te_dg_census_year
+	has_variable = te_dg_e0
+	has_variable = te_dg_tfr
+	has_variable = te_dg_median
+	has_variable = te_dg_w1549
+}

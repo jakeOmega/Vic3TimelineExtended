@@ -554,7 +554,10 @@ sr_reentry_due_suborbital = {
 	# je_space_race_suborbital's is_shown_when_inactive
 	sr_space_race_on = yes
 	has_technology_researched = rocketry
-	is_great_or_major_power = yes
+	OR = {
+		is_great_or_major_power = yes
+		has_variable = sr_progress_suborbital
+	}
 	is_revolutionary = no
 	# its possible
 	has_technology_researched = rocketry
