@@ -938,7 +938,7 @@ DEATH_CAUSE_TAGS = {
         "modifier_frontier_raids", "algerian_state_raided", "crushing_the_cabaganem_modifier",
         "thus_unto_tyrants_modifier", "thus_unto_tyrants_capture_modifier", "mustard_gas",
         "war_wounded_civilian_assistance", "modifier_rebellion_horrific_reprisals", "zone_rouge",
-        "quilombo_destroyed_modifier", "nuclear_strike_aftermath", "tactical_nuke_aftermath",
+        "quilombo_destroyed_modifier", "nuclear_strike_aftermath", "tactical_nuke_aftermath", "nuclear_fallout",
         "ww_prolonged_war_exhaustion_modifier", "ww_devastation_modifier", "ww_ground_offensive_modifier",
     ),
 }

@@ -150,6 +150,17 @@ nuclear_strike_aftermath = {
 	building_throughput_add = -0.5
 }
 
+# A strike's fallout on each land neighbour of the struck state, whoever owns it
+# (nd_fallout_spread, nuclear_fallout_effects.txt): a lesser, shorter aftermath,
+# decaying over a year. Refreshed, not stacked, by a second strike.
+nuclear_fallout = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_negative.dds
+	state_mortality_mult = 0.05
+	state_death_cause_war_mult = 0.05
+	state_standard_of_living_add = -1
+	building_group_bg_agriculture_throughput_add = -0.15
+}
+
 tactical_nuke_aftermath = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_negative.dds
 	state_infrastructure_mult = -0.1
@@ -1543,9 +1554,11 @@ gw_aerosol_monsoon_modifier = {
 	state_harvest_condition_drought_duration_mult = 0.25
 }
 
-# Termination shock (environmentalism_events.24): the masked warming returns in
-# a few years instead of a century, faster than farms and cities can adjust.
-# Timed and decaying, with multiplier = the mask returning, in degrees.
+# Termination shock, retired 2026-12-18: the returning warming now costs through
+# Climate Dislocation (gw_climate_dislocation), whatever lifted the mask, and
+# environmentalism_events.24 only announces it. Nothing adds this any more; a
+# save from before keeps its copy until it decays (five years). PENDING REMOVAL
+# at the next save-breaking vanilla patch.
 gw_termination_shock_modifier = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
 	building_group_bg_agriculture_throughput_add = -0.05

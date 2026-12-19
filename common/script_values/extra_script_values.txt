@@ -1324,6 +1324,16 @@ temperature_anomaly_display = {
 	}
 }
 
+# The same, without the floor: what Climate Dislocation reads
+# (climate_dislocation_values.txt). Injection alone never masks more than the
+# warming there is, so the two differ only once a nuclear war's dust pushes the
+# mask past it (gw_reflector_max): the world is then colder than 1836, which no
+# harm of warming should read as warming, but farms built for a warmer world do.
+gw_felt_temperature_signed = {
+	value = gw_unmasked_temperature
+	subtract = gw_aerosol_mask
+}
+
 gw_emission_multiplier_script_value = {
 	# Country scope: industrial reductions belong to the state owner's country.
 	# Each market sums its members after their own reductions have applied.

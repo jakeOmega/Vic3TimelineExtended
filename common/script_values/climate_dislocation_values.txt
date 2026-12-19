@@ -5,12 +5,22 @@
 # share of the way toward the felt anomaly (gw_dislocation_yearly_effect), and the Global Warming entry declares
 # gw_climate_dislocation at the gap between them, capped (gw_dislocation_scale). A steady warming leaves a steady
 # gap; a sudden one, or a sudden cooling, a large one that fades over decades. Climate Adaptation doubles the rate.
+# The felt anomaly here is gw_felt_temperature_signed, which a nuclear war's dust can take below 0.
+# Termination shock is this gap, whatever opened it (owner, 2026-12-18): the shock modifier is retired, and
+# environmentalism_events.24 only announces a warm gap that opened quickly (gw_dislocation_yearly_effect).
 # Country scope throughout.
 
 gw_dislocation_rate_base = 0.05 # the share of the gap a country closes each year
 gw_dislocation_gap_max = 2 # °C: the scale's cap (-8% throughput, -30% farms)
 gw_dislocation_min_gap = 0.01 # °C: under it the modifier stays off
 gw_dislocation_rate_adaptation = 0.05 # climate_adaptation_modifier's country_climate_adaptation_rate_add, for its text
+
+# The termination shock announcement (environmentalism_events.24, from the yearly step): a warm gap of at least
+# gw_shock_min_gap that has grown by at least gw_shock_min_rise since last year's step, at most once in
+# gw_shock_cooldown_days. Steady warming grows the gap by hundredths a year; the end of a degree's mask, by most of it.
+gw_shock_min_gap = 0.25 # °C
+gw_shock_min_rise = 0.25 # °C in a year
+gw_shock_cooldown_days = 3650
 
 # The rate under Climate Adaptation, for the policy's text (GW_CLIMATE_ADAPTATION_DESC).
 gw_dislocation_rate_with_adaptation = {
@@ -28,7 +38,7 @@ gw_dislocation_rate = {
 
 # The adapted temperature, or the felt anomaly while unset (a country not yet seeded reads no gap).
 gw_t_adapted_now = {
-	value = temperature_anomaly_display
+	value = gw_felt_temperature_signed
 	if = {
 		limit = { has_variable = gw_t_adapted }
 		value = var:gw_t_adapted
@@ -37,7 +47,7 @@ gw_t_adapted_now = {
 
 # The yearly step: T_adapted + rate x (T_felt - T_adapted). Unset, it seeds at the felt anomaly.
 gw_t_adapted_next = {
-	value = temperature_anomaly_display
+	value = gw_felt_temperature_signed
 	subtract = gw_t_adapted_now
 	multiply = gw_dislocation_rate
 	add = gw_t_adapted_now
@@ -51,12 +61,36 @@ gw_dislocation_gap = {
 			has_game_rule = global_warming_enabled
 			has_variable = gw_t_adapted
 		}
-		value = temperature_anomaly_display
+		value = gw_felt_temperature_signed
 		subtract = var:gw_t_adapted
 		if = {
-			limit = { temperature_anomaly_display < var:gw_t_adapted }
+			limit = { gw_felt_temperature_signed < var:gw_t_adapted }
 			multiply = -1
 		}
+	}
+}
+
+# T_felt - T_adapted with its sign: above 0 the climate is warmer than the country is built for. 0 unset or with the
+# climate rule off. Read by the shock announcement and stored by the yearly step as gw_t_warm_gap_last.
+gw_dislocation_warm_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_game_rule = global_warming_enabled
+			has_variable = gw_t_adapted
+		}
+		value = gw_felt_temperature_signed
+		subtract = var:gw_t_adapted
+	}
+}
+
+# How far the warm gap grew since last year's step; 0 the first year.
+gw_dislocation_warm_gap_rise = {
+	value = 0
+	if = {
+		limit = { has_variable = gw_t_warm_gap_last }
+		value = gw_dislocation_warm_gap
+		subtract = var:gw_t_warm_gap_last
 	}
 }
 

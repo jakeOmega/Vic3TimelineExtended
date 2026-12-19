@@ -274,7 +274,7 @@ passed:
 | Four Degrees | 4.0 °C |
 | Out of the Furnace, Off the Brink, The Heat Recedes, A Cooler Decade, Below the Line | Warming falls back below 4.0, 3.0, 2.0, 1.0 and 0.5 °C |
 | Near Baseline | Warming falls back below 0.1 °C, after having reached 0.5 °C |
-| Termination Shock | The last country running Aerosol Injection stops, with at least 0.25 °C of warming masked |
+| Termination Shock | Your climate is at least 0.25 °C warmer than you are adapted to, and got 0.25 °C warmer than that within a year (as when Aerosol Injection stops); at most once in ten years |
 
 The recovery events read the warming beneath any aerosol haze, so a mask alone
 never fires them.

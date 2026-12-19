@@ -4,18 +4,38 @@
 # from gw_dislocation_seed_on_action, monthly, on a country that has none; and for every country from the rule-off
 # branch of global_warming_events_on_action (extra_on_actions.txt), right after it zeroes the warming.
 gw_dislocation_seed_effect = {
-	set_variable = { name = gw_t_adapted value = temperature_anomaly_display }
+	set_variable = { name = gw_t_adapted value = gw_felt_temperature_signed }
 }
 
 # The yearly step. With the climate rule off the warming is held at 0, and the adapted temperature follows it: the
 # monthly global pulse snaps every country as it zeroes the warming, and this branch does the same, so switching
 # the rule back on starts with no gap.
+#
+# Before the step, the termination shock announcement (environmentalism_events.24): a warm gap of gw_shock_min_gap
+# or more that grew by gw_shock_min_rise or more since last year, whatever opened it (the injection ending, a mask
+# thinning as deployers drop out). A nuclear war's dust is a cooling, and as it clears the felt temperature returns
+# to about where the country is still adapted, so it announces nothing. The gap is stored for next year's step.
 gw_dislocation_yearly_effect = {
 	if = {
 		limit = { NOT = { has_game_rule = global_warming_enabled } }
-		set_variable = { name = gw_t_adapted value = temperature_anomaly_display }
+		set_variable = { name = gw_t_adapted value = gw_felt_temperature_signed }
+		if = {
+			limit = { has_variable = gw_t_warm_gap_last }
+			remove_variable = gw_t_warm_gap_last
+		}
 	}
 	else = {
+		if = {
+			limit = {
+				gw_dislocation_warm_gap >= gw_shock_min_gap
+				gw_dislocation_warm_gap_rise >= gw_shock_min_rise
+				NOT = { has_variable = gw_shock_announced }
+				NOT = { is_country_type = decentralized }
+			}
+			set_variable = { name = gw_shock_announced value = yes days = gw_shock_cooldown_days }
+			trigger_event = { id = environmentalism_events.24 }
+		}
+		set_variable = { name = gw_t_warm_gap_last value = gw_dislocation_warm_gap }
 		set_variable = { name = gw_t_adapted value = gw_t_adapted_next }
 	}
 }

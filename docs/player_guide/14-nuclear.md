@@ -815,6 +815,16 @@ districts, company headquarters and military buildings are spared. The strike's
 popup gives the levels destroyed and the levels taken over. A Forces salvo's
 warheads and a tactical strike destroy none of these buildings.
 
+Fallout from a strategic strike, a city strike or a Forces salvo's warhead alike,
+settles on every state bordering the struck one, whoever owns it: it kills 1% of
+the state's people and leaves Nuclear Fallout for a year (decaying): +5%
+mortality, −1 standard of living and −15% farm throughput. A country that owns
+one of those states and is neither you nor your target loses 15 relations with
+you. The smoke and dust also cool the whole world for a year or two, about a
+degree for every twenty cities at the peak, which costs every country through
+[Climate Dislocation](15-climate.md#the-climate-warming-modifier) while the Global Warming
+setting is on. A tactical strike spreads no fallout.
+
 A tactical strike that lands kills half the soldiers and officers in the state
 and a few civilians, and stops unit training there for a while. As a first use
 it costs infamy equal to four tenths of the taboo, and relations with every other

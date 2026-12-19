@@ -190,15 +190,22 @@ class MaskStepTest(unittest.TestCase):
         cls.rate = float(cls.values["gw_aerosol_mask_rate"])
         cls.cap = float(cls.values["gw_aerosol_max_mask"])
         cls.per_gdp = float(cls.values["gw_aerosol_degrees_per_world_gdp"])
+        cls.stock_cap = float(cls.values["gw_reflector_max"])
+        cls.dust_city = float(cls.values["gw_nuclear_dust_city"])
 
-    def step(self, mask, target):
+    def step(self, mask, target, inflow=0.0):
         gap = target - mask
         move = gap * self.rate
         if gap > 0:
             move = min(max(move, 0.01), gap)
         elif gap < 0:
             move = max(min(move, -0.01), gap)
-        return max(_round((mask + move) * 100) / 100, 0)
+        return min(max(_round((mask + move + inflow) * 100) / 100, 0), self.stock_cap)
+
+    def dust_step(self, dust, new_mask, inflow=0.0):
+        if dust > 0:
+            dust -= max(dust * self.rate, 0.01)
+        return min(max(_round((dust + inflow) * 100) / 100, 0), new_mask)
 
     def target(self, share, unmasked):
         return _round(min(share * self.per_gdp, self.cap, unmasked) * 100) / 100
@@ -212,7 +219,13 @@ class MaskStepTest(unittest.TestCase):
         self.assertIn("value = gw_aerosol_mask_gap multiply = gw_aerosol_mask_rate "
                       "if = { limit = { gw_aerosol_mask_gap > 0 } min = 0.01 max = gw_aerosol_mask_gap } "
                       "else_if = { limit = { gw_aerosol_mask_gap < 0 } max = -0.01 min = gw_aerosol_mask_gap } "
-                      "add = gw_aerosol_mask multiply = 100 round = yes divide = 100 min = 0", nxt)
+                      "add = gw_aerosol_mask add = gw_reflector_inflow multiply = 100 round = yes divide = 100 "
+                      "min = 0 max = gw_reflector_max", nxt)
+        dust = text[text.index("gw_nuclear_dust_next = {"):]
+        dust = re.sub(r"\s+", " ", dust[: dust.index("\n}")])
+        self.assertIn("value = gw_nuclear_dust if = { limit = { gw_nuclear_dust > 0 } subtract = { value = gw_nuclear_dust "
+                      "multiply = gw_aerosol_mask_rate min = 0.01 } } add = gw_reflector_inflow multiply = 100 round = yes "
+                      "divide = 100 min = 0 max = gw_aerosol_mask", dust)
         self.assertEqual(self.values["gw_aerosol_mask_gap"], {"value": "gw_aerosol_target", "subtract": "gw_aerosol_mask"})
         target = text[text.index("gw_aerosol_target_value = {"):]
         target = re.sub(r"\s+", " ", target[: target.index("\n}")])
@@ -251,6 +264,31 @@ class MaskStepTest(unittest.TestCase):
                 self.assertLess(mask, 1.5 * 0.1)   # nearly all within three
         self.assertLess(months, 72)
 
+    def test_twenty_cities_cool_a_degree_for_a_year_or_two(self):
+        """A war's dust rides the same stock and decays at the haze's rate."""
+        mask = self.step(0.0, 0.0, inflow=20 * self.dust_city)
+        dust = self.dust_step(0.0, mask, inflow=20 * self.dust_city)
+        self.assertEqual((mask, dust), (1.0, 1.0))
+        for month in range(1, 37):
+            mask = self.step(mask, 0.0)
+            dust = self.dust_step(dust, mask)
+            self.assertLessEqual(dust, mask)
+            if month == 12:
+                self.assertLess(mask, 0.4)
+            if month == 24:
+                self.assertLess(mask, 0.2)
+        self.assertLess(mask, 0.1)
+
+    def test_dust_adds_to_a_haze_and_the_stock_is_capped(self):
+        mask = 1.0
+        for _ in range(3):
+            mask = self.step(mask, 1.0, inflow=1.5)
+        self.assertEqual(mask, self.stock_cap)
+        # Once the war's dust clears, the deployers' haze settles back at its target.
+        for _ in range(120):
+            mask = self.step(mask, 1.0)
+        self.assertEqual(mask, 1.0)
+
     def test_the_mask_always_moves(self):
         """Without the hundredth floor a small gap rounds to no step at all."""
         for mask, target in ((0.97, 1.0), (1.0, 0.98), (0.0, 0.01), (0.02, 0.0)):
@@ -276,25 +314,34 @@ class UpdateWiringTest(unittest.TestCase):
                      "name = gw_g_n_aerosol_injection add = 1"):
             self.assertIn(line, counts)
 
-    def test_termination_shock_fires_once_when_nobody_runs_it(self):
+    def test_the_update_pours_in_the_dust_and_fires_no_shock(self):
         text = _text(EFFECTS)
         update = text[text.index("gw_aerosol_update_mask_effect = {"):]
         update = re.sub(r"\s+", " ", update[: update.index("\n}")])
-        self.assertIn("limit = { gw_aerosol_deployers < 1 gw_aerosol_mask >= gw_aerosol_shock_min_mask "
-                      "NOT = { has_global_variable = gw_g_aerosol_shock_fired } } "
-                      "set_global_variable = { name = gw_g_aerosol_shock_fired value = 1 }", update)
-        self.assertIn("trigger_event = { id = environmentalism_events.24 }", update)
-        # Cleared once someone flies it again, so a second ending shocks again.
-        self.assertIn("else_if = { limit = { gw_aerosol_deployers > 0 has_global_variable = gw_g_aerosol_shock_fired } "
-                      "remove_global_variable = gw_g_aerosol_shock_fired }", update)
+        self.assertNotIn("environmentalism_events.24", update)
+        # The mask first, then the dust's part (which reads the inflow), then the inflow emptied.
+        order = [update.index(x) for x in ("name = gw_g_aerosol_mask value = gw_aerosol_mask_next",
+                                            "name = gw_g_reflector_nuclear value = gw_nuclear_dust_next",
+                                            "remove_global_variable = gw_g_reflector_inflow")]
+        self.assertEqual(order, sorted(order))
+        clear = text[text.index("gw_aerosol_clear_mask_effect = {"):]
+        clear = clear[: clear.index("\n}")]
+        for var in ("gw_g_aerosol_mask", "gw_g_reflector_inflow", "gw_g_reflector_nuclear"):
+            self.assertIn(f"remove_global_variable = {var}", clear)
+
+    def test_termination_shock_is_an_announcement(self):
         events = load(EVENTS)
         event = events["environmentalism_events.24"]
         self.assertEqual(event["event_image"]["texture"].strip('"'), "gfx/event_pictures/heatwave.dds")
-        modifier = event["option"]["add_modifier"]
-        self.assertEqual((modifier["name"], modifier["days"], modifier["multiplier"]),
-                         ("gw_termination_shock_modifier", "normal_modifier_time", "gw_aerosol_mask"))
-        for key in ("t", "d", "f", "a"):
+        self.assertNotIn("add_modifier", event["option"])
+        self.assertEqual(event["option"]["custom_tooltip"], "environmentalism_events.24.a_tt")
+        for key in ("t", "d", "f", "a", "a_tt"):
             self.assertTrue(_loc(f"environmentalism_events.24.{key}"))
+        adders = [p.name for p in (ROOT / "common").rglob("*.txt")
+                  if "name = gw_termination_shock_modifier" in p.read_text(encoding="utf-8-sig")]
+        adders += [p.name for p in (ROOT / "events").rglob("*.txt")
+                   if "name = gw_termination_shock_modifier" in p.read_text(encoding="utf-8-sig")]
+        self.assertEqual(adders, [])
 
     def test_objectors_relations_match_the_tooltip(self):
         values = load(AEROSOL)

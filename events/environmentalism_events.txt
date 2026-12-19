@@ -1659,13 +1659,13 @@ environmentalism_events.23 = {
 	}
 }
 
-# Event 24: Termination Shock (Geoengineering, era 13 spec § 7.5). Every country,
-# once, when the last country running Stratospheric Aerosol Injection stops
-# and at least gw_aerosol_shock_min_mask of masked warming is coming back
-# (gw_aerosol_update_mask_effect). A forced crisis with one option: the
-# returning warming is the world's, so no government's choice changes it here;
-# a country able to restart the injections does so from the policy row. The
-# modifier stands for the speed of the change, on top of the warming itself.
+# Event 24: Termination Shock (Geoengineering, era 13 spec § 7.5; systemic
+# since 2026-12-18, owner). A country, at its yearly Climate Dislocation step,
+# whose climate is at least gw_shock_min_gap warmer than it is adapted to and
+# got gw_shock_min_rise warmer than that in a year, whatever lifted the mask
+# (gw_dislocation_yearly_effect); at most once in gw_shock_cooldown_days. The
+# event only announces it: the cost is Climate Dislocation's, which the option
+# names. A country able to restart the injections does so from the policy row.
 environmentalism_events.24 = {
 	type = country_event
 	placement = root
@@ -1683,7 +1683,7 @@ environmentalism_events.24 = {
 	duration = 3
 
 	trigger = {
-		# triggered by gw_aerosol_update_mask_effect when aerosol injection ends
+		# triggered by gw_dislocation_yearly_effect (climate_dislocation_effects.txt)
 	}
 
 	immediate = {
@@ -1692,11 +1692,6 @@ environmentalism_events.24 = {
 	option = {
 		name = environmentalism_events.24.a
 		default_option = yes
-		add_modifier = {
-			name = gw_termination_shock_modifier
-			days = normal_modifier_time
-			is_decaying = yes
-			multiplier = gw_aerosol_mask
-		}
+		custom_tooltip = environmentalism_events.24.a_tt
 	}
 }

@@ -316,9 +316,9 @@ te_debug_gw.1 = { # REVIEWED 2026-09-18: console-only test event (`event te_debu
 	option = {
 		name = te_debug_gw.1.n
 		# Run twelve months of the aerosol mask at once: the real counts and the real
-		# monthly step, so the mask, the overview's Aerosol Mask line, termination
-		# shock and the objectors' January relations can be checked without waiting a
-		# year (relations move only if the twelve steps cross a January, which they do
+		# monthly step, so the mask, the overview's Aerosol Mask line, a nuclear
+		# war's dust (option p) and the objectors' January relations can be checked
+		# without waiting a year (relations move only if the twelve steps cross a January, which they do
 		# not: `month` stays what it is). Scope: country (the player).
 		gw_refresh_global_counts_effect = yes
 		gw_aerosol_update_mask_effect = yes
@@ -333,7 +333,7 @@ te_debug_gw.1 = { # REVIEWED 2026-09-18: console-only test event (`event te_debu
 		gw_aerosol_update_mask_effect = yes
 		gw_aerosol_update_mask_effect = yes
 		gw_aerosol_update_mask_effect = yes
-		debug_log = "GW_AEROSOL: mask=[GetGlobalVariable('gw_g_aerosol_mask').GetValue] target=[GetGlobalVariable('gw_g_aerosol_target').GetValue] deployers=[GetGlobalVariable('gw_g_n_aerosol_injection').GetValue] world_gdp=[GetGlobalVariable('gw_g_gdp_sum').GetValue] their_gdp=[GetGlobalVariable('gw_g_aerosol_gdp').GetValue]"
+		debug_log = "GW_AEROSOL: mask=[GetGlobalVariable('gw_g_aerosol_mask').GetValue] target=[GetGlobalVariable('gw_g_aerosol_target').GetValue] deployers=[GetGlobalVariable('gw_g_n_aerosol_injection').GetValue] world_gdp=[GetGlobalVariable('gw_g_gdp_sum').GetValue] their_gdp=[GetGlobalVariable('gw_g_aerosol_gdp').GetValue] nuclear_dust=[SCOPE.ScriptValue('gw_nuclear_dust')|2]"
 	}
 
 	# ---- Climate Dislocation ----------------------------------------------
@@ -343,7 +343,7 @@ te_debug_gw.1 = { # REVIEWED 2026-09-18: console-only test event (`event te_debu
 		# climate (gw_t_adapted set to the felt anomaly), so the gap and the modifier read 0 from the next day. The
 		# te_dbg_gw_* variables exist only for the length of the log line.
 		# Scope: country (the player)
-		set_variable = { name = te_dbg_gw_felt value = temperature_anomaly_display }
+		set_variable = { name = te_dbg_gw_felt value = gw_felt_temperature_signed }
 		set_variable = { name = te_dbg_gw_adapted value = gw_t_adapted_now }
 		set_variable = { name = te_dbg_gw_rate value = gw_dislocation_rate }
 		set_variable = { name = te_dbg_gw_scale value = gw_dislocation_scale }
@@ -355,5 +355,15 @@ te_debug_gw.1 = { # REVIEWED 2026-09-18: console-only test event (`event te_debu
 		every_country = {
 			gw_dislocation_seed_effect = yes
 		}
+	}
+
+	# ---- Nuclear dust -----------------------------------------------------
+	option = {
+		name = te_debug_gw.1.p
+		# Option p: twenty city strikes' dust (nd_reflector_add_dust's city figure, twenty times) into the reflector
+		# inflow, which the next monthly step pours into the mask. Then option n runs a year of it, and option o
+		# reads the cooling gap it opens. Scope: country (the player).
+		nd_reflector_add_dust = { DUST = gw_nuclear_dust_debug_twenty_cities }
+		debug_log = "GW_AEROSOL: debug dust added, inflow=[SCOPE.ScriptValue('gw_reflector_inflow')|2]"
 	}
 }
