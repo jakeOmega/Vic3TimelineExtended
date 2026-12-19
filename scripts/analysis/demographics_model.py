@@ -1102,7 +1102,7 @@ def migrant_profile(inp, balance=None, sign=0):
     women = women_worker_share(inp) / P.WOMEN_WORKER_PARITY
     family = P.FAMILY_BASE + inp.mods.get(P.FAMILY_MIGRATION_TYPE, 0.0)   # the transport technologies' line
     family += min(P.CHAIN_CAP, P.CHAIN_STEP * inp.inflow_years)
-    family = clamp(family, 0.0, 1.0 - refugee)
+    family = clamp(family, 0.0, max(0.0, 1.0 - refugee - P.LABOUR_FLOOR))   # labour keeps its floor (#1067)
     labour = max(0.0, 1.0 - family - refugee)
     labour_f = clamp(P.LABOUR_FEMALE_SHARE_MIN + inp.female_job_share * women
                      * (P.LABOUR_FEMALE_SHARE_MAX - P.LABOUR_FEMALE_SHARE_MIN),
