@@ -1,0 +1,235 @@
+﻿# ============================================================================
+# AI WITHDRAWAL FROM COSTLY RECURRING ARTICLES (Treaties 2, 2026-12-18)
+# ============================================================================
+# The engine's AI never leaves an aid, swap or lender line it pays for: the
+# play-test saves found AI donors holding them for 50 to 116 years
+# (docs/testing/system-proposals-evidence-2026-12-18.md § A7). Once a year an
+# AI country that pays for such a line weighs what it costs against its
+# relations with the recipient and against the reason it signed, and leaves at
+# most one treaty whose lines no longer earn their keep (te_treaty_ai.1,
+# events/te_treaty_ai_events.txt). The weights are te_tw_withdraw_score
+# (common/script_values/te_treaty_ai_withdrawal_values.txt). Design:
+# docs/systems/mod_systems/treaties.md § "AI Withdrawal From Costly Lines".
+#
+# Only lines the donor pays and gets nothing for count: the eight aid
+# articles and the two monetary backstops. The nuclear guarantee, security
+# assistance and basing are security commitments the nuclear AI answers for;
+# vanilla's own articles are left to the engine.
+
+# Article scope: one of the costly recurring lines, all directed, with the
+# source the donor that pays its upkeep (maintenance_paid_by = source_country).
+# test_treaty_ai_withdrawal.py keeps this list equal to TW_COSTLY_LINES and to
+# te_tw_line_need_met's branches.
+te_tw_is_costly_line = {
+	OR = {
+		has_type = development_assistance
+		has_type = education_aid
+		has_type = healthcare_aid
+		has_type = security_aid
+		has_type = science_aid
+		has_type = science_aid_2
+		has_type = crisis_resolution
+		has_type = nuclear_program_aid
+		has_type = swap_line
+		has_type = lender_of_last_resort
+	}
+}
+
+# Article scope, root the deciding country: a costly line root pays for.
+te_tw_root_pays_line = {
+	te_tw_is_costly_line = yes
+	source_country ?= root
+}
+
+# Article scope, root the deciding country: an article that gives root
+# something, so leaving the treaty would lose it too. A directed article whose
+# target is root, or any mutual one.
+te_tw_root_receives = {
+	OR = {
+		is_directed = no
+		target_country ?= root
+	}
+}
+
+# Money lines: the two monetary backstops, whose provider also carries the
+# recipient's crisis draws and calls, so its own debt and the recipient's
+# count against them.
+te_tw_is_money_line = {
+	OR = {
+		has_type = swap_line
+		has_type = lender_of_last_resort
+	}
+}
+
+# Article scope: the reason the donor signed is gone. Each branch reads the
+# need its article's `possible` or its AI acceptance asks of the recipient,
+# so a line ends once it has done what it was for.
+te_tw_line_need_met = {
+	target_country = { save_temporary_scope_as = te_tw_rcpt }
+	source_country = { save_temporary_scope_as = te_tw_donor }
+	OR = {
+		# Development Assistance is signed for a recipient whose people live
+		# below standard of living 15 (its `possible`).
+		AND = {
+			has_type = development_assistance
+			scope:te_tw_rcpt = { average_sol_for_primary_cultures >= 15 }
+		}
+		# Education Aid: the recipient now runs schools above level 3, or has
+		# caught up with the donor's literacy.
+		AND = {
+			has_type = education_aid
+			OR = {
+				scope:te_tw_rcpt = {
+					NOT = { has_law = law_type:law_no_schools }
+					institution_investment_level = {
+						institution = institution_schools
+						value > 3
+					}
+				}
+				scope:te_tw_donor = { literacy_rate <= scope:te_tw_rcpt.literacy_rate }
+			}
+		}
+		# Healthcare Aid: the recipient's health system is above level 3.
+		AND = {
+			has_type = healthcare_aid
+			scope:te_tw_rcpt = {
+				NOT = { has_law = law_type:law_no_health_system }
+				institution_investment_level = {
+					institution = institution_health_system
+					value > 3
+				}
+			}
+		}
+		# Security Aid: the recipient's police are above level 3.
+		AND = {
+			has_type = security_aid
+			scope:te_tw_rcpt = {
+				NOT = { has_law = law_type:law_no_police }
+				institution_investment_level = {
+					institution = institution_police
+					value > 3
+				}
+			}
+		}
+		# Science Aid, either tier: the recipient knows as many technologies.
+		AND = {
+			OR = {
+				has_type = science_aid
+				has_type = science_aid_2
+			}
+			scope:te_tw_donor = { techs_researched <= scope:te_tw_rcpt.techs_researched }
+		}
+		# Crisis Resolution: none of the three needs its acceptance weighs is
+		# left (a state above 25% turmoil, legitimacy under 50, a revolution).
+		AND = {
+			has_type = crisis_resolution
+			scope:te_tw_rcpt = {
+				NOT = { any_scope_state = { turmoil > 0.25 } }
+				legitimacy >= 50
+				has_revolution = no
+			}
+		}
+		# Nuclear Program Aid: the recipient has the bomb.
+		AND = {
+			has_type = nuclear_program_aid
+			scope:te_tw_rcpt = { has_modifier = nuclear_power }
+		}
+		# The swap line and the lender of last resort: the provider signed for
+		# a recipient in its market or its bloc (te_ai_peg_shared_market,
+		# AI_SAME_POWER_BLOC), and while it could stand behind it
+		# (te_mon_can_backstop, the articles' can_ratify).
+		AND = {
+			te_tw_is_money_line = yes
+			OR = {
+				scope:te_tw_donor = {
+					NOT = { te_mon_can_backstop = { OTHER = scope:te_tw_rcpt } }
+				}
+				AND = {
+					NOT = { scope:te_tw_donor = { is_in_same_power_bloc = scope:te_tw_rcpt } }
+					NOT = {
+						scope:te_tw_rcpt = {
+							exists = market.owner
+							market.owner = scope:te_tw_donor
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+# Treaty scope, root the deciding AI country: a treaty root may leave this
+# year. Its binding period is over (leaving earlier breaks the treaty, with
+# vanilla's infamy and relations penalties), nobody enforced it, it holds no
+# alliance or defensive pact, root pays at least one costly line in it, and
+# the lines no longer earn their keep (te_tw_withdraw_score at or above
+# te_tw_withdraw_threshold).
+te_tw_treaty_withdrawable = {
+	remaining_binding_period <= 0
+	is_enforced = no
+	NOT = {
+		any_scope_article = {
+			OR = {
+				has_type = alliance
+				has_type = defensive_pact
+			}
+		}
+	}
+	any_scope_article = { te_tw_root_pays_line = yes }
+	te_tw_withdraw_score >= te_tw_withdraw_threshold
+	# A player recipient hears first: root leaves only a recipient it warned
+	# in an earlier year (te_treaty_ai.3), who could renew.
+	any_scope_article = {
+		te_tw_root_pays_line = yes
+		target_country = { te_tw_recipient_was_warned = yes }
+	}
+}
+
+# Country scope (a recipient), root the donor: an AI recipient, or a player
+# root has warned (its te_tw_warned list).
+te_tw_recipient_was_warned = {
+	OR = {
+		is_ai = yes
+		root = { is_target_in_variable_list = { name = te_tw_warned target = prev } }
+	}
+}
+
+# Treaty scope, root the deciding AI country: a treaty whose line to a
+# player is nearing the withdrawal line and whose recipient has not been
+# warned yet. Same gates as te_tw_treaty_withdrawable, with the score from
+# te_tw_warn_threshold.
+te_tw_treaty_warnable = {
+	remaining_binding_period <= 0
+	is_enforced = no
+	NOT = {
+		any_scope_article = {
+			OR = {
+				has_type = alliance
+				has_type = defensive_pact
+			}
+		}
+	}
+	any_scope_article = {
+		te_tw_root_pays_line = yes
+		target_country = {
+			is_ai = no
+			NOT = { root = { is_target_in_variable_list = { name = te_tw_warned target = prev } } }
+		}
+	}
+	te_tw_withdraw_score >= te_tw_warn_threshold
+}
+
+# Country scope (a warned recipient), root the donor: root still pays it a
+# line whose treaty scores in the warning band or above, so the warning stands.
+te_tw_warning_still_due = {
+	save_temporary_scope_as = te_tw_warned_rcpt
+	root = {
+		any_scope_treaty = {
+			any_scope_article = {
+				te_tw_root_pays_line = yes
+				target_country ?= scope:te_tw_warned_rcpt
+			}
+			te_tw_withdraw_score >= te_tw_warn_threshold
+		}
+	}
+}
