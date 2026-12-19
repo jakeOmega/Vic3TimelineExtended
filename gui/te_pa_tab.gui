@@ -652,6 +652,37 @@ types te_pa_tab_types
 					}
 				}
 			}
+			### The posture doctrine (te_pa_actions_effects.txt § The posture
+			### doctrine): its name, and Settings, which opens its popup
+			### (te_pa_doc_popup, te_popup = pa_doctrine).
+			widget = {
+				size = { 480 32 }
+
+				textbox = {
+					parentanchor = left|vcenter
+					autoresize = yes
+					max_width = 376
+					align = left|nobaseline
+					using = te_pa_fontsize_row
+					tooltip = "te_pa_doc_tt"
+					text = "te_pa_doc_row"
+				}
+				flowcontainer = {
+					using = te_own_country_only
+					parentanchor = right|vcenter
+					direction = horizontal
+					ignoreinvisible = yes
+
+					te_pa_ord_button = {
+						visible = "[Not( GetMetaPlayer.IsObserver )]"
+						onclick = "[GetVariableSystem.Set( 'te_popup', 'pa_doctrine' )]"
+						tooltip = "te_pa_doc_open_btn_tt"
+						blockoverride "ord_text" {
+							text = "te_pa_doc_open_btn"
+						}
+					}
+				}
+			}
 			### Playtest notes P6, the second step: how many firms and
 			### organizations are exempt on their pages, read live
 			### (te_pa_ord_exempt_n), while any is.
@@ -3394,6 +3425,361 @@ types te_pa_tab_types
 	}
 
 	### The Help page's popup, in te_popups (gui/te_popups.gui).
+	### ----------------------------------------------------------------------
+	### The posture doctrine's popup (te_popups.gui; te_popup = pa_doctrine,
+	### opened from Standing Orders on the tab): the doctrine, one of six, the
+	### one in force marked (te_pa_doc_sgui, scope pick 0 to 5); then its
+	### rules, three switches and two Market Power lines (te_pa_dr_sgui, scope
+	### pick the op: te_pa_actions_effects.txt § The posture doctrine), in
+	### the Strategic Reserve automation's manner; a rule changed makes the
+	### doctrine Custom. Reads GetPlayer only, as the Help page does.
+	### ----------------------------------------------------------------------
+	type te_pa_doc_choice = widget {
+		size = { 166 28 }
+
+		button = {
+			using = default_button_action
+			size = { 100% 100% }
+			block "choice_button" {}
+
+			textbox = {
+				parentanchor = center
+				align = center|nobaseline
+				autoresize = yes
+				max_width = 158
+				using = te_pa_fontsize_row
+				block "choice_text" {}
+			}
+		}
+		### The doctrine in force: drawn as te_pa_current_mark is (te_pa_widgets.gui),
+		### pressed under the selection frame, with no click.
+		button = {
+			using = default_button_action
+			size = { 100% 100% }
+			down = yes
+			block "choice_mark" {}
+
+			icon = {
+				using = highlighted_square_selection
+			}
+			textbox = {
+				parentanchor = center
+				align = center|nobaseline
+				autoresize = yes
+				max_width = 158
+				using = te_pa_fontsize_row
+				default_format = "#v"
+				block "choice_text" {}
+			}
+		}
+	}
+
+	### A rule switched on or off: a checkbox and its words, the whole row
+	### the button.
+	type te_pa_dr_check = button {
+		size = { 510 30 }
+		using = default_button
+
+		icon = {
+			block "check_off" {}
+			size = { 26 26 }
+			parentanchor = left|vcenter
+			position = { 4 0 }
+			texture = "gfx/interface/icons/generic_icons/checkbox_simple.dds"
+		}
+		icon = {
+			block "check_on" {}
+			size = { 26 26 }
+			parentanchor = left|vcenter
+			position = { 4 0 }
+			texture = "gfx/interface/icons/generic_icons/checkbox_greencheck.dds"
+		}
+		textbox = {
+			parentanchor = left|vcenter
+			position = { 38 0 }
+			autoresize = yes
+			max_width = 464
+			align = left|nobaseline
+			elide = right
+			using = te_pa_fontsize_row
+			block "check_text" {}
+		}
+	}
+
+	### A Market Power line: its words, minus, the line, plus. 330 + 24 + 120
+	### + 24 and three 3s: 507.
+	type te_pa_dr_stepper = flowcontainer {
+		direction = horizontal
+		spacing = 3
+
+		textbox = {
+			block "stepper_label" {}
+			size = { 330 28 }
+			align = left|nobaseline
+			using = te_pa_fontsize_row
+			parentanchor = vcenter
+			elide = right
+		}
+		button_icon_minus_action = {
+			size = { 24 24 }
+			parentanchor = vcenter
+			block "stepper_down" {}
+		}
+		textbox = {
+			block "stepper_value" {}
+			size = { 120 28 }
+			align = center|nobaseline
+			using = te_pa_fontsize_row
+			parentanchor = vcenter
+			elide = right
+		}
+		button_icon_plus_action = {
+			size = { 24 24 }
+			parentanchor = vcenter
+			block "stepper_up" {}
+		}
+	}
+
+	type te_pa_doc_popup = te_ui_popup {
+		blockoverride "popup_visible" {
+			visible = "[GetVariableSystem.HasValue('te_popup', 'pa_doctrine')]"
+		}
+		blockoverride "popup_title" {
+			text = "te_pa_doc_pop_title"
+		}
+		blockoverride "popup_size" {
+			size = { 600 640 }
+		}
+		blockoverride "popup_list" {
+			flowcontainer = {
+				visible = "[GetScriptedGui('te_window_private_actors_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+				direction = vertical
+				ignoreinvisible = yes
+				spacing = 6
+
+				te_pa_note = {
+					text = "te_pa_doc_pop_intro"
+				}
+				te_pa_subheader = {
+					blockoverride "subheader_text" {
+						text = "te_pa_doc_pop_pick"
+						tooltip = "te_pa_doc_tt"
+					}
+				}
+				flowcontainer = {
+					direction = vertical
+					spacing = 4
+
+					flowcontainer = {
+						direction = horizontal
+						spacing = 6
+
+						te_pa_doc_choice = {
+							blockoverride "choice_button" {
+								datacontext = "[GetScriptedGui('te_pa_doc_sgui')]"
+								visible = "[Not( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_doc_now'), '(CFixedPoint)0' ) )]"
+								enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)0' ) ).End )]"
+								onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)0' ) ).End )]"
+								tooltip = "te_pa_doc_none_btn_tt"
+							}
+							blockoverride "choice_mark" {
+								datacontext = "[GetScriptedGui('te_pa_doc_sgui')]"
+								visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_doc_now'), '(CFixedPoint)0' )]"
+								tooltip = "te_pa_doc_none_btn_tt"
+							}
+							blockoverride "choice_text" {
+								text = "te_pa_doc_none"
+							}
+						}
+						te_pa_doc_choice = {
+							blockoverride "choice_button" {
+								datacontext = "[GetScriptedGui('te_pa_doc_sgui')]"
+								visible = "[Not( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_doc_now'), '(CFixedPoint)1' ) )]"
+								enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
+								onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
+								tooltip = "te_pa_doc_hands_off_btn_tt"
+							}
+							blockoverride "choice_mark" {
+								datacontext = "[GetScriptedGui('te_pa_doc_sgui')]"
+								visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_doc_now'), '(CFixedPoint)1' )]"
+								tooltip = "te_pa_doc_hands_off_btn_tt"
+							}
+							blockoverride "choice_text" {
+								text = "te_pa_doc_hands_off"
+							}
+						}
+						te_pa_doc_choice = {
+							blockoverride "choice_button" {
+								datacontext = "[GetScriptedGui('te_pa_doc_sgui')]"
+								visible = "[Not( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_doc_now'), '(CFixedPoint)2' ) )]"
+								enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)2' ) ).End )]"
+								onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)2' ) ).End )]"
+								tooltip = "te_pa_doc_trust_btn_tt"
+							}
+							blockoverride "choice_mark" {
+								datacontext = "[GetScriptedGui('te_pa_doc_sgui')]"
+								visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_doc_now'), '(CFixedPoint)2' )]"
+								tooltip = "te_pa_doc_trust_btn_tt"
+							}
+							blockoverride "choice_text" {
+								text = "te_pa_doc_trust"
+							}
+						}
+					}
+					flowcontainer = {
+						direction = horizontal
+						spacing = 6
+
+						te_pa_doc_choice = {
+							blockoverride "choice_button" {
+								datacontext = "[GetScriptedGui('te_pa_doc_sgui')]"
+								visible = "[Not( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_doc_now'), '(CFixedPoint)3' ) )]"
+								enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)3' ) ).End )]"
+								onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)3' ) ).End )]"
+								tooltip = "te_pa_doc_champions_btn_tt"
+							}
+							blockoverride "choice_mark" {
+								datacontext = "[GetScriptedGui('te_pa_doc_sgui')]"
+								visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_doc_now'), '(CFixedPoint)3' )]"
+								tooltip = "te_pa_doc_champions_btn_tt"
+							}
+							blockoverride "choice_text" {
+								text = "te_pa_doc_champions"
+							}
+						}
+						te_pa_doc_choice = {
+							blockoverride "choice_button" {
+								datacontext = "[GetScriptedGui('te_pa_doc_sgui')]"
+								visible = "[Not( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_doc_now'), '(CFixedPoint)4' ) )]"
+								enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
+								onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
+								tooltip = "te_pa_doc_bargain_btn_tt"
+							}
+							blockoverride "choice_mark" {
+								datacontext = "[GetScriptedGui('te_pa_doc_sgui')]"
+								visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_doc_now'), '(CFixedPoint)4' )]"
+								tooltip = "te_pa_doc_bargain_btn_tt"
+							}
+							blockoverride "choice_text" {
+								text = "te_pa_doc_bargain"
+							}
+						}
+						te_pa_doc_choice = {
+							blockoverride "choice_button" {
+								datacontext = "[GetScriptedGui('te_pa_doc_sgui')]"
+								visible = "[Not( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_doc_now'), '(CFixedPoint)5' ) )]"
+								enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)5' ) ).End )]"
+								onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)5' ) ).End )]"
+								tooltip = "te_pa_doc_custom_btn_tt"
+							}
+							blockoverride "choice_mark" {
+								datacontext = "[GetScriptedGui('te_pa_doc_sgui')]"
+								visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_doc_now'), '(CFixedPoint)5' )]"
+								tooltip = "te_pa_doc_custom_btn_tt"
+							}
+							blockoverride "choice_text" {
+								text = "te_pa_doc_custom"
+							}
+						}
+					}
+				}
+				te_pa_subheader = {
+					blockoverride "subheader_text" {
+						text = "te_pa_doc_pop_rules"
+						tooltip = "te_pa_doc_pop_rules_tt"
+					}
+				}
+				te_pa_note = {
+					text = "te_pa_doc_pop_rules_note"
+				}
+				te_pa_dr_check = {
+					onclick = "[GetScriptedGui('te_pa_dr_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
+					tooltip = "te_pa_dr_cartel_tt"
+					blockoverride "check_on" {
+						visible = "[GetPlayer.MakeScope.Var('te_pa_dr_cartel').IsSet]"
+					}
+					blockoverride "check_off" {
+						visible = "[Not( GetPlayer.MakeScope.Var('te_pa_dr_cartel').IsSet )]"
+					}
+					blockoverride "check_text" {
+						text = "te_pa_dr_cartel"
+					}
+				}
+				te_pa_dr_stepper = {
+					blockoverride "stepper_label" {
+						text = "te_pa_dr_big"
+						tooltip = "te_pa_dr_big_tt"
+					}
+					blockoverride "stepper_down" {
+						datacontext = "[GetScriptedGui('te_pa_dr_sgui')]"
+						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)10' ) ).End )]"
+						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)10' ) ).End )]"
+						tooltip = "te_pa_dr_big_down_tt"
+					}
+					blockoverride "stepper_value" {
+						text = "[SelectLocalization( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_dr_big_now'), '(CFixedPoint)0' ), 'te_pa_dr_big_v', 'te_pa_dr_off_v' )]"
+					}
+					blockoverride "stepper_up" {
+						datacontext = "[GetScriptedGui('te_pa_dr_sgui')]"
+						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)11' ) ).End )]"
+						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)11' ) ).End )]"
+						tooltip = "te_pa_dr_big_up_tt"
+					}
+				}
+				te_pa_dr_check = {
+					onclick = "[GetScriptedGui('te_pa_dr_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)2' ) ).End )]"
+					tooltip = "te_pa_dr_marg_tt"
+					blockoverride "check_on" {
+						visible = "[GetPlayer.MakeScope.Var('te_pa_dr_marg').IsSet]"
+					}
+					blockoverride "check_off" {
+						visible = "[Not( GetPlayer.MakeScope.Var('te_pa_dr_marg').IsSet )]"
+					}
+					blockoverride "check_text" {
+						text = "te_pa_dr_marg"
+					}
+				}
+				te_pa_dr_stepper = {
+					blockoverride "stepper_label" {
+						text = "te_pa_dr_champ"
+						tooltip = "te_pa_dr_champ_tt"
+					}
+					blockoverride "stepper_down" {
+						datacontext = "[GetScriptedGui('te_pa_dr_sgui')]"
+						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)12' ) ).End )]"
+						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)12' ) ).End )]"
+						tooltip = "te_pa_dr_champ_down_tt"
+					}
+					blockoverride "stepper_value" {
+						text = "[SelectLocalization( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_dr_champ_now'), '(CFixedPoint)0' ), 'te_pa_dr_champ_v', 'te_pa_dr_off_v' )]"
+					}
+					blockoverride "stepper_up" {
+						datacontext = "[GetScriptedGui('te_pa_dr_sgui')]"
+						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)13' ) ).End )]"
+						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)13' ) ).End )]"
+						tooltip = "te_pa_dr_champ_up_tt"
+					}
+				}
+				te_pa_dr_check = {
+					onclick = "[GetScriptedGui('te_pa_dr_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)3' ) ).End )]"
+					tooltip = "te_pa_dr_gov_tt"
+					blockoverride "check_on" {
+						visible = "[GetPlayer.MakeScope.Var('te_pa_dr_gov').IsSet]"
+					}
+					blockoverride "check_off" {
+						visible = "[Not( GetPlayer.MakeScope.Var('te_pa_dr_gov').IsSet )]"
+					}
+					blockoverride "check_text" {
+						text = "te_pa_dr_gov"
+					}
+				}
+				te_pa_note = {
+					text = "te_pa_doc_pop_hand_note"
+				}
+			}
+		}
+	}
+
 	type te_private_actors_help_popup = te_ui_help_popup {
 		blockoverride "popup_visible" {
 			visible = "[GetVariableSystem.HasValue('te_popup', 'help_private_actors')]"

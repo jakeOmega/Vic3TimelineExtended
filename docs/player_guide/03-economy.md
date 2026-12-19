@@ -799,7 +799,7 @@ highest Regional Leverage among them. Under the boxes, a line counts any
 criminal network. While one of your firms has a petition under way, the petition
 box sits under the overview (see [Petitions and the state's
 actions](#petitions-and-the-states-actions)). Under it come the Year in Brief,
-Standing Orders, which holds the two policies that act on your firms each month
+Standing Orders, which holds the three policies that act on your firms each month
 without a click (also under that heading), and last What Our Actors Want, while
 an actor wants something. Then Firms lists one line per
 firm: its company's icon (hover for the company, click to open it), its name,
@@ -1358,12 +1358,13 @@ before its ten years are out. An AI government keeps its charters only when one
 of the chartered firms is Favored.
 
 Standing Orders, on the tab, carry two of these out every month so you don't
-have to. Each costs what its button costs, each line it adds to the ledger says
+have to, and a third sets your postures. Each costs what its button costs, each line it adds to the ledger says
 it came by standing order, and the verdicts and exposures come as usual.
 
 | Order | Settings | What it does |
 |---|---|---|
 | Bring Suits | Off, At 60%, At 75% | Sues every firm that isn't Favored and holds a proven cartel that your law forbids, once your chance in court reaches the setting. It skips a firm National Champion Exemption covers, one already in court and one still immune after winning. The suit starts at No Pressure; press the court yourself |
+| Posture Doctrine | Settings opens its window: None, Hands Off, Trust-Busting, National Champions, Corporatist Bargain, Custom | Sets the posture of every firm that follows the orders, each month (below) |
 | Oversight | Off, On | Keeps an inquiry open on every Restrained firm and organization, each at its own Inquiry's cost, and audits the regulator over each firm with a cartel whenever an audit can be made. Inquiry on those firms and organizations is closed meanwhile, since the order keeps one open |
 
 Bring Suits at 75% sues only the cases you will very likely win; at 60% it
@@ -1371,9 +1372,22 @@ also sues the closer ones, and loses more of them. Oversight suits a country
 that restrains many firms or organizations: each stays under inquiry, at an Inquiry's cost once a
 year.
 
+The Posture Doctrine sets your firms' postures by rule, for free. Under None
+(the default) you set every posture yourself. Hands Off tolerates every firm.
+Trust-Busting restrains every firm with a cartel or Market Power of 40 or more.
+National Champions favors every firm with Market Power of 30 or more. Corporatist
+Bargain favors firms whose executive's interest group is in government and
+restrains those whose group is marginalized, much as an AI government does.
+Custom lets you tick those rules on and off and set both Market Power lines
+yourself, in steps of 5; changing any rule switches the doctrine to Custom. A
+restraining rule wins over a favoring one, and a firm no rule covers is
+Tolerated. Paired with Oversight, Trust-Busting keeps every big firm under
+inquiry. Setting a firm's posture by hand on its page takes it out of the
+doctrine (its page reads Posture by Hand) until you press Follow Orders there.
+
 The orders are the rule, and each firm's or organization's page can make an
 exception: under its posture, Follow Orders (the default) leaves it to the
-orders, and Exempt takes it out of both, so neither order acts on it and you can
+orders, and Exempt takes it out of all three, so no order acts on it and you can
 open an Inquiry into it by hand. A suit or an inquiry already under way runs its
 course either way. The tab counts how many you have exempted.
 

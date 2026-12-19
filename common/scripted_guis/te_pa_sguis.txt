@@ -42,6 +42,11 @@ te_pa_posture_favored_sgui = {
 	ai_is_valid = { always = no }
 	is_valid = { te_pa_can_set_posture = { POSTURE = 1 NAME = favored } }
 	effect = {
+		# Under a posture doctrine the hand's posture takes the firm out of it (te_pa_cmd_set_posture).
+		if = {
+			limit = { scope:te_pa_row ?= { var:te_pa_r_firm ?= { te_pa_doc_governs = yes } } }
+			custom_tooltip = te_pa_posture_doc_hand_tt
+		}
 		custom_tooltip = {
 			text = te_pa_posture_favored_does_tt
 			te_pa_cmd_set_posture = { POSTURE = 1 VERB = 14 }
@@ -56,6 +61,11 @@ te_pa_posture_tolerated_sgui = {
 	ai_is_valid = { always = no }
 	is_valid = { te_pa_can_set_posture = { POSTURE = 0 NAME = tolerated } }
 	effect = {
+		# Under a posture doctrine the hand's posture takes the firm out of it (te_pa_cmd_set_posture).
+		if = {
+			limit = { scope:te_pa_row ?= { var:te_pa_r_firm ?= { te_pa_doc_governs = yes } } }
+			custom_tooltip = te_pa_posture_doc_hand_tt
+		}
 		custom_tooltip = {
 			text = te_pa_posture_tolerated_does_tt
 			te_pa_cmd_set_posture = { POSTURE = 0 VERB = 15 }
@@ -70,6 +80,11 @@ te_pa_posture_restrained_sgui = {
 	ai_is_valid = { always = no }
 	is_valid = { te_pa_can_set_posture = { POSTURE = -1 NAME = restrained } }
 	effect = {
+		# Under a posture doctrine the hand's posture takes the firm out of it (te_pa_cmd_set_posture).
+		if = {
+			limit = { scope:te_pa_row ?= { var:te_pa_r_firm ?= { te_pa_doc_governs = yes } } }
+			custom_tooltip = te_pa_posture_doc_hand_tt
+		}
 		custom_tooltip = {
 			text = te_pa_posture_restrained_does_tt
 			te_pa_cmd_set_posture = { POSTURE = -1 VERB = 16 }
@@ -1638,6 +1653,80 @@ te_pa_ord_exempt_sgui = {
 		custom_tooltip = {
 			text = te_pa_ord_exempt_does_tt
 			te_pa_ord_cmd_exempt = yes
+		}
+	}
+}
+
+# The posture doctrine (te_pa_actions_effects.txt § The posture doctrine), in its popup (te_pa_doc_popup, opened from the
+# tab's Standing Orders), rooted on the player. te_pa_doc_sgui picks the doctrine (scope:pick 0 None, 1 Hands Off,
+# 2 Trust-Busting, 3 National Champions, 4 Corporatist Bargain, 5 Custom), the one in force grayed; te_pa_dr_sgui sets
+# a rule by hand (scope:pick the op, te_pa_dr_cmd), which makes the doctrine Custom. None is ever the AI's.
+te_pa_doc_sgui = {
+	scope = country
+	saved_scopes = { pick }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = {
+		custom_tooltip = {
+			text = te_pa_ord_in_force_tt
+			te_pa_doc_in_force = no
+		}
+	}
+	effect = {
+		custom_tooltip = {
+			text = te_pa_doc_does_tt
+			te_pa_doc_cmd_set = yes
+		}
+	}
+}
+
+te_pa_dr_sgui = {
+	scope = country
+	saved_scopes = { pick }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = {
+		trigger_if = {
+			limit = {
+				OR = {
+					scope:pick = 10
+					scope:pick = 12
+				}
+			}
+			custom_tooltip = {
+				text = te_pa_dr_at_off_tt
+				trigger_if = {
+					limit = { scope:pick = 10 }
+					has_variable = te_pa_dr_big
+				}
+				trigger_else = {
+					has_variable = te_pa_dr_champ
+				}
+			}
+		}
+		trigger_else_if = {
+			limit = {
+				OR = {
+					scope:pick = 11
+					scope:pick = 13
+				}
+			}
+			custom_tooltip = {
+				text = te_pa_dr_at_most_tt
+				trigger_if = {
+					limit = { scope:pick = 11 }
+					te_pa_dr_big_now < te_pa_dr_most
+				}
+				trigger_else = {
+					te_pa_dr_champ_now < te_pa_dr_most
+				}
+			}
+		}
+	}
+	effect = {
+		custom_tooltip = {
+			text = te_pa_dr_does_tt
+			te_pa_dr_cmd = yes
 		}
 	}
 }
