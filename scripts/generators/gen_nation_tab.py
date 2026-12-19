@@ -303,6 +303,8 @@ KEEP_IN_LIST = {
                          "run (building scope); the firm's page shows the works, and the building's modifiers this",
     "te_pa_wk_hq_output": "Private Actors' Build Works: the fixed-price output that pays a headquarters' construction "
                           "back (building scope); the building's modifiers show it",
+    "te_pa_lch_home": "Private Actors' late-era holdings: the Launch Capacity the strongest Launch Provider among the "
+                      "country's firms adds; its card on the firm's page shows it, and All Modifiers the modifier",
     "te_pa_osa_protect_auth": "Private Actors' organizations: the authority the states under Protect hold, two "
                               "years each after an attack on civilians; the attack's event and the ledger name the "
                               "states, and All Modifiers the modifier",

@@ -106,6 +106,20 @@ te_pa_row_holding_rank_press = {
 	}
 }
 
+# The late-era holdings (te_pa_late_effects.txt): their cards follow the seven slots, so their rank is only the card's
+# status (1 held, 2 unpaid or above its ceiling).
+te_pa_row_holding_rank_lch = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_r_lch var:te_pa_r_lch > 0 }
+		value = 1
+		if = {
+			limit = { has_variable = te_pa_r_lch_st var:te_pa_r_lch_st >= 1 }
+			value = 2
+		}
+	}
+}
+
 te_pa_row_holding_rank_town = {
 	value = 0
 	if = {

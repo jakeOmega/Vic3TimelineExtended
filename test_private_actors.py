@@ -437,7 +437,18 @@ class RowsTest(unittest.TestCase):
             terms.setdefault(h, []).append(t)
         # (ten: holding requests step 4 added an organization's local's, lc, which no row copies: the page's Locals
         # rows are the state card's kind-9 lines, te_pa_k_lc_mv)
-        assert len(terms) == 10, terms
+        # (eleven: the late-era holdings' Launch Provider, lch, te_pa_late_effects.txt)
+        assert len(terms) == 11, terms
+        # the late-era holdings: the sync calls te_pa_late_row, which copies each through te_pa_late_row_one = { H }
+        late_text = (ROOT / "common/scripted_effects/te_pa_late_effects.txt").read_text(encoding="utf-8-sig")
+        p = ParadoxFileParser()
+        late_parsed = p.parse_object(p.tokenize("{" + late_text + "}"))[0]
+        late_hs = [dict(items(v))["H"] for k, v in walk(late_parsed["te_pa_late_row"][1]) if k == "te_pa_late_row_one"]
+        assert late_hs == ["lch"], late_hs
+        for h in late_hs:
+            p = ParadoxFileParser()
+            bodies.append(p.parse_object(p.tokenize("{" + late_text.replace("$H$", h) + "}"))[0][
+                "te_pa_late_row_one"][1])
         # the privileges spec: the sync's two branches call te_pa_gen_pv_row_copy, the grants card's fields
         gen_text = (ROOT / "common/scripted_effects/te_pa_gen_effects.txt").read_text(encoding="utf-8-sig")
         p = ParadoxFileParser()
@@ -615,14 +626,14 @@ class LedgerTest(unittest.TestCase):
                 # laws track 180-199 (the campaign for a law, te_pa_campaign_effects.txt), its Favor 200-229; the
                 # rivals' pressure 230-244 (issue #2160, te_pa_rivals_effects.txt); pa4's Favor requests (Invest Here,
                 # Keep the Peace) 245-254; a law that forbids monopolies 255-257 (issue #2202, te_pa_trust_effects.txt);
-                # Directed Privatization and Build Works 258-279 (2026-12-14, te_pa_pz_effects.txt);
+                # Directed Privatization and Build Works 258-279 (2026-12-14, te_pa_pz_effects.txt); the late-era
+                # holdings 280-294 (2026-12-19, te_pa_late_effects.txt);
                 # a movement actor's own lines 301-479 (the chassis design § 7.6: its goals from 301, the chassis's
                 # 340-359; the organizations' 360-479, the organizations design § 21.20: te_pa_org_effects.txt); the
                 # privileges spec's 480-699 (a firm's grants and an organization's, te_pa_pv_effects.txt; 559 until
                 # the eight-a-side grants of 2026-12-08); a container actor's 700-999 (Phase 1's container host,
                 # te_pa_ca_effects.txt: its own 700-719, then Phase 2's and Phase 3's types)
-                self.assertTrue(verb <= 199 or 200 <= verb <= 279 or 301 <= verb <= 999,
-                                f"codes run 1-279 and 301-999, not {verb}")
+                self.assertTrue(verb <= 294 or 301 <= verb <= 999, f"codes run 1-294 and 301-999, not {verb}")
                 self.assertIn(str(verb), lines)
                 self.assertIn(lines[str(verb)], self.loc)
         self.assertIn(lines["fallback"], self.loc)

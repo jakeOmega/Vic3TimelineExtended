@@ -1,0 +1,62 @@
+﻿# Private Actors, the late-era holdings: the triggers (te_pa_late_values.txt's header; docs/systems/mod_systems/
+# private_actors.md § Late-era holdings). Company scope unless said.
+
+# ---------------------------------------------------------------------------
+# What they share
+# ---------------------------------------------------------------------------
+
+# A firm may found one of kind H but for money: it holds none, it is not retrenching (a retrenching firm founds nothing
+# it would stop paying for), private ownership stands at home, the kind's wait after its last one ended is over, and
+# the kind is open to it (te_pa_late_open_<h>: the technology, its sector, the kind's own conditions).
+te_pa_late_can_found_but_money = {
+	te_pa_v_$H$ <= 0
+	te_pa_retrenching = no
+	owner = { te_pa_private_ownership_ended = no }
+	te_pa_wait_over = { VAR = te_pa_$H$_again }
+	te_pa_late_open_$H$ = yes
+}
+te_pa_late_can_found = {
+	te_pa_late_can_found_but_money = { H = $H$ }
+	te_pa_v_funds >= te_pa_late_spare_value
+}
+
+# Each kind's founding, as te_pa_note_short reads a verb (te_pa_can_<verb>_but_money, te_pa_can_<verb>).
+te_pa_can_found_lch_but_money = { te_pa_late_can_found_but_money = { H = lch } }
+te_pa_can_found_lch = { te_pa_late_can_found = { H = lch } }
+
+# Diversifying (te_pa_trust_triggers.txt § Diversifying): a first of the kind once every holding at home is full.
+te_pa_dv_can_lch = {
+	te_pa_dv_first = { H = lch }
+	te_pa_can_found_lch = yes
+}
+# Any late kind open to diversifying (te_pa_can_diversify).
+te_pa_late_can_diversify = {
+	te_pa_dv_can_lch = yes
+}
+
+# ---------------------------------------------------------------------------
+# The Launch Provider (lch)
+# ---------------------------------------------------------------------------
+
+# Its home runs a Space Program: the country's mark, written each quarter before the walk of its firms
+# (te_pa_late_country_start), so neither its ceiling nor its Funds read the buildings.
+te_pa_lch_has_program = {
+	owner = { var:te_pa_sp_on ?= 1 }
+}
+te_pa_lch_reusable = {
+	owner = { has_technology_researched = reusable_rocketry }
+}
+# An aerospace or electronics firm (bg_high_tech, the electrical industries) or an arms maker (bg_military_industry,
+# bg_ship_construction): the generated sector features, te_pa_gen_triggers.txt.
+te_pa_lch_sector = {
+	OR = {
+		te_pa_gen_is_high_tech = yes
+		te_pa_gen_is_military = yes
+	}
+}
+# Open to it: Space Exploration at home, its sector, and a Space Program at home (without one its ceiling is 0).
+te_pa_late_open_lch = {
+	owner = { has_technology_researched = space_exploration }
+	te_pa_lch_sector = yes
+	te_pa_lch_has_program = yes
+}

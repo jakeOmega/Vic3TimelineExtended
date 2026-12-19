@@ -430,6 +430,8 @@ TERMS = {
     "town": ("te_pa_holding_town", ("te_pa_gen_town_sol", "te_pa_gen_town_migration", "te_pa_gen_town_throughput",
                                     "te_pa_town_conn_year", "te_pa_town_to_mild")),
     "concession": ("te_pa_holding_concession", ("te_pa_cn_trouble_wear_line",)),
+    # the late-era holdings (te_pa_late_values.txt)
+    "lch": ("te_pa_holding_lch", ("te_pa_lch_launch_most", "te_pa_lch_funds_extra")),
     "locals": ("te_pa_lc_page_title", ("te_pa_lc_support_step", "te_pa_lc_max", "te_pa_gen_lc_radicals",
                                        "te_pa_gen_lc_support")),
     # Actionable Secrecy (spec 2026-12-09-pa-subnational-criminal-corruption-design.md § 2.1): a network or armed wing we
@@ -2398,6 +2400,9 @@ VIEW_KEY = "te_pa_roster_view"
 # Each holding's compact chip and the expanded chip in its place: the strength the row copies, as the state knows it.
 CHIP_FIELDS = {"cartel": "te_pa_r_cartel", "reg": "te_pa_r_reg", "press": "te_pa_r_press", "town": "te_pa_r_town",
                "lab": "te_pa_r_lab", "found": "te_pa_r_found", "concession": "te_pa_r_cn_n"}
+# The late-era holdings: a compact chip each, and no expanded chip, since the expanded row's three lines are full (their
+# cards on the firm's page show them).
+LATE_CHIP_FIELDS = {"lch": "te_pa_r_lch"}
 # The expanded chips' three lines, each grouped so its widest chips fit the 472 inside the row.
 CHIP_LINES = (("cartel", "press", "concession"), ("reg", "town"), ("lab", "found"))
 ROW_H = 210
@@ -2571,7 +2576,11 @@ class RosterViewTest(unittest.TestCase):
         compact = _type_body(self.gui, "te_pa_holding_chips")
         chips = _instances(_type_body(self.gui, "te_pa_rx_chips"), "te_pa_rx_chip")
         self.assertEqual(len(chips), len(CHIP_FIELDS))
-        self.assertEqual(len(_instances(compact, "te_pa_holding_chip")), len(CHIP_FIELDS))
+        self.assertEqual(len(_instances(compact, "te_pa_holding_chip")), len(CHIP_FIELDS) + len(LATE_CHIP_FIELDS))
+        for h, field in LATE_CHIP_FIELDS.items():
+            theirs = [c for c in _instances(compact, "te_pa_holding_chip") if f'tooltip = "te_pa_chip_{h}_tt"' in c]
+            self.assertEqual(len(theirs), 1, h)
+            self.assertIn(f"GetVariableValue('{field}')", theirs[0])
         for h, field in CHIP_FIELDS.items():
             shown = f"visible = \"[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('{field}'), '(CFixedPoint)0' )]\""
             hover = f'tooltip = "te_pa_chip_{h}_tt"'

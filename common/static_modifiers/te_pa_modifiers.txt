@@ -443,3 +443,11 @@ te_pa_wk_hq_output = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
 	goods_output_works_investment_add = 1
 }
+
+# On a country, from te_pa_late_country_end only (te_pa_late_effects.txt; the late-era holdings design): the strongest
+# Launch Provider among its firms raises its Launch Capacity output, a unit of 1 with te_pa_lch_mod_mult (up to
+# te_pa_lch_launch_most at strength 100) as its multiplier. Removed by te_pa_late_teardown.
+te_pa_lch_home = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	goods_output_launch_capacity_mult = 1
+}

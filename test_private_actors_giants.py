@@ -358,7 +358,7 @@ class KeepWhatYouHaveTest(unittest.TestCase):
 class DiversifyTest(unittest.TestCase):
     """Rich firms diversify: a new kind only when the kinds it holds are full."""
 
-    FUNDS_HOLDINGS = ("cartel", "press", "found", "lab", "town")
+    FUNDS_HOLDINGS = ("cartel", "press", "lch", "found", "lab", "town")
 
     @classmethod
     def setUpClass(cls):
@@ -392,7 +392,7 @@ class DiversifyTest(unittest.TestCase):
         self.assertEqual(re.findall(r"te_pa_dv_full_(?:h|one) = \{ H = (\w+) \}", full), list(self.FUNDS_HOLDINGS))
         # The cartel and the press are one to a firm: their check reads no tally of records (te_pa_rec_<h>_open), which
         # nothing writes for them. The others are te_pa_dv_full_h's, which does.
-        self.assertEqual(re.findall(r"te_pa_dv_full_one = \{ H = (\w+) \}", full), ["cartel", "press"])
+        self.assertEqual(re.findall(r"te_pa_dv_full_one = \{ H = (\w+) \}", full), ["cartel", "press", "lch"])
         one = block(self.triggers, "te_pa_dv_full_one")
         self.assertNotIn("te_pa_rec_none_open", one)
         h = block(self.triggers, "te_pa_dv_full_h")
@@ -410,7 +410,7 @@ class DiversifyTest(unittest.TestCase):
                      "te_pa_private_ownership_ended = no"):
             self.assertIn(line, ready)
         built = block(self.triggers, "te_pa_dv_built")
-        self.assertEqual(re.findall(r"te_pa_dv_full_one = \{ H = (\w+) \}", built), ["cartel", "press"])
+        self.assertEqual(re.findall(r"te_pa_dv_full_one = \{ H = (\w+) \}", built), ["cartel", "press", "lch"])
         self.assertEqual(re.findall(r"te_pa_rec_built_up = \{ H = (\w+) \}", built), ["found", "lab", "town"])
         self.assertIn("te_pa_dv_full = yes", block(self.triggers, "te_pa_dv_first"))
         for kind in ("lab", "found", "town"):

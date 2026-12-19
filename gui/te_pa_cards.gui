@@ -686,6 +686,137 @@ types te_pa_card_types
 		}
 	}
 
+	### The late-era holdings' cards (te_pa_late_effects.txt), on the press's layout: no rivals press them and the
+	### state has no action on them yet. The Launch Provider's: its Launch Capacity and its contracts. Its icon is
+	### the Launch Capacity good's until it has its own.
+	type te_pa_card_lch = te_pa_holding_card {
+		blockoverride "card_toggle" {
+			te_pa_expand_toggle = {
+				onclick = "[GetVariableSystem.Toggle('te_pa_hold_lch_open')]"
+				tooltip = "te_pa_hold_expand_tt"
+				blockoverride "toggle_closed" {
+					visible = "[Not( GetVariableSystem.Exists('te_pa_hold_lch_open') )]"
+				}
+				blockoverride "toggle_open" {
+					visible = "[GetVariableSystem.Exists('te_pa_hold_lch_open')]"
+				}
+			}
+		}
+		blockoverride "card_body_shown" {
+			visible = "[GetVariableSystem.Exists('te_pa_hold_lch_open')]"
+		}
+		blockoverride "card_icon" {
+			texture = "gfx/interface/icons/goods_icons/rocket.dds"
+		}
+		blockoverride "card_name" {
+			tooltip = "te_pa_chip_lch_tt"
+			text = "te_pa_link_lch"
+		}
+		blockoverride "card_head_figure" {
+			tooltip = "te_pa_chip_lch_tt"
+			text = "te_pa_aw_str_lch"
+		}
+		blockoverride "card_status" {
+			text = "[SelectLocalization( GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_row_holding_rank_lch'), '(CFixedPoint)4' ), 'te_pa_aw_status_action', SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_lch_st'), '(CFixedPoint)2' ), 'te_pa_aw_status_above', SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_lch_st'), '(CFixedPoint)1' ), 'te_pa_aw_status_unpaid', 'te_pa_empty' ) ) )]"
+		}
+		blockoverride "card_strength_text" {
+			tooltip = "te_pa_chip_lch_tt"
+			text = "te_pa_aw_str_lch"
+		}
+		blockoverride "card_strength_values" {
+			value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_lch') )]"
+		}
+		blockoverride "card_ceiling_mark" {
+			te_pa_page_mark = {
+				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_lch_ceil'), '(CFixedPoint)0' )]"
+				size = { 136 22 }
+				value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_lch_ceil') )]"
+				max = 100
+				blockoverride "mark_tooltip" {
+					tooltip = "te_pa_aw_ceil_lch_tt"
+				}
+			}
+		}
+		blockoverride "card_ceiling_text" {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_lch_ceil'), '(CFixedPoint)0' )]"
+			tooltip = "te_pa_aw_ceil_lch_tt"
+			text = "te_pa_aw_ceil_lch"
+		}
+		blockoverride "card_trend_text" {
+			visible = "[ScriptContainer.HasVariable('te_pa_r_lch_dy')]"
+			tooltip = "te_pa_aw_dy_tt"
+			text = "[SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_lch_dy'), '(CFixedPoint)0' ), 'te_pa_aw_dy_flat', 'te_pa_aw_dy_lch' )]"
+		}
+		blockoverride "card_effects" {
+			flowcontainer = {
+				direction = horizontal
+				ignoreinvisible = yes
+				spacing = 8
+
+				te_pa_card_kv = {
+					blockoverride "kv_tooltip" {
+						tooltip = "te_pa_aw_lch_launch_tt"
+					}
+					blockoverride "kv_label" {
+						text = "te_pa_aw_l_lch_launch"
+					}
+					blockoverride "kv_value" {
+						raw_text = "#G +[ScriptContainer.MakeScope.ScriptValue('te_pa_row_lch_launch')|%0]#!"
+					}
+				}
+				te_pa_card_kv = {
+					blockoverride "kv_tooltip" {
+						tooltip = "te_pa_aw_lch_funds_tt"
+					}
+					blockoverride "kv_label" {
+						text = "te_pa_aw_l_lch_funds"
+					}
+					blockoverride "kv_value" {
+						raw_text = "+[ScriptContainer.MakeScope.ScriptValue('te_pa_row_lch_funds')|%0]"
+					}
+				}
+			}
+		}
+		blockoverride "card_money" {
+			flowcontainer = {
+				visible = "[Or( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_lch_price'), '(CFixedPoint)0' ), GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_lch_upk'), '(CFixedPoint)0' ) )]"
+				direction = horizontal
+				ignoreinvisible = yes
+				spacing = 8
+
+				te_pa_card_kv = {
+					blockoverride "kv_tooltip" {
+						tooltip = "te_pa_aw_price_tt"
+					}
+					blockoverride "kv_label" {
+						text = "te_pa_aw_l_point"
+					}
+					blockoverride "kv_value" {
+						raw_text = "@money![ScriptContainer.GetVariableValue('te_pa_r_lch_price')|D0]"
+					}
+				}
+				te_pa_card_kv = {
+					blockoverride "kv_tooltip" {
+						tooltip = "te_pa_aw_upk_tt"
+					}
+					blockoverride "kv_label" {
+						text = "te_pa_aw_l_upkeep"
+					}
+					blockoverride "kv_value" {
+						raw_text = "@money![ScriptContainer.GetVariableValue('te_pa_r_lch_upk')|D0]"
+					}
+				}
+			}
+			te_pa_card_line = {
+				visible = "[Not( Or( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_lch_price'), '(CFixedPoint)0' ), GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_lch_upk'), '(CFixedPoint)0' ) ) )]"
+				default_format = "#lore"
+				tooltip = "te_pa_aw_not_read_tt"
+				text = "te_pa_aw_money_not_read"
+			}
+		}
+	}
+
+
 	### The company town's card: a harsh town's throughput and Connections, or a mild one's cuts to
 	### radicalism, its migration pull and Connections; its state; Break the Town.
 	type te_pa_card_town = te_pa_holding_card {

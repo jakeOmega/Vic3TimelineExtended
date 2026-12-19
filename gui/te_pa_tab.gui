@@ -762,6 +762,12 @@ types te_pa_tab_types
 				texture = "gfx/interface/icons/private_actors_icons/hold_concession.dds"
 				tooltip = "te_pa_chip_concession_tt"
 			}
+			### The late-era holdings (te_pa_late_effects.txt).
+			te_pa_holding_chip = {
+				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_lch'), '(CFixedPoint)0' )]"
+				texture = "gfx/interface/icons/goods_icons/rocket.dds"
+				tooltip = "te_pa_chip_lch_tt"
+			}
 		}
 	}
 
