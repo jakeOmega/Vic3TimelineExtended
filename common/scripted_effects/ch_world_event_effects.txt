@@ -134,18 +134,56 @@ ch_we_tick = {
 				limit = {
 					any_country = { has_variable = ch_we_$E$_bid }
 				}
-				# a draw weighted by each bid's weight (var:ch_we_$E$_w)
-				random_country = {
+				# A draw weighted by each bid's weight (var:ch_we_$E$_w). A
+				# random_country weight takes only a fixed number (the game
+				# rejects var: there, PR 2810's log), so each bidder in turn
+				# wins with its weight's share of the weight not yet passed
+				# over: w1/W, then w2/(W - w1), ..., and the last takes the
+				# rest. That is the same chance, w/W, for every bidder.
+				set_global_variable = { name = ch_we_draw_left value = 0 }
+				every_country = {
 					limit = { has_variable = ch_we_$E$_bid }
-					weight = {
-						base = 1
-						modifier = {
-							trigger = { has_variable = ch_we_$E$_w }
-							add = var:ch_we_$E$_w
-						}
+					if = {
+						limit = { has_variable = ch_we_$E$_w }
+						change_global_variable = { name = ch_we_draw_left add = var:ch_we_$E$_w }
 					}
-					save_scope_as = ch_we_winner
 				}
+				every_country = {
+					limit = { has_variable = ch_we_$E$_bid }
+					if = {
+						limit = {
+							NOT = { has_global_variable = ch_we_draw_pick }
+							has_variable = ch_we_$E$_w
+							var:ch_we_$E$_w > 0
+							global_var:ch_we_draw_left > 0
+						}
+						set_variable = {
+							name = ch_we_draw_pct
+							value = {
+								value = var:ch_we_$E$_w
+								divide = global_var:ch_we_draw_left
+								multiply = 100
+							}
+						}
+						random = {
+							chance = ch_we_draw_chance
+							set_global_variable = { name = ch_we_draw_pick value = this }
+						}
+						remove_variable = ch_we_draw_pct
+						change_global_variable = { name = ch_we_draw_left subtract = var:ch_we_$E$_w }
+					}
+				}
+				# no weight at all among the bidders: an even draw
+				if = {
+					limit = { NOT = { has_global_variable = ch_we_draw_pick } }
+					random_country = {
+						limit = { has_variable = ch_we_$E$_bid }
+						set_global_variable = { name = ch_we_draw_pick value = this }
+					}
+				}
+				global_var:ch_we_draw_pick = { save_scope_as = ch_we_winner }
+				remove_global_variable = ch_we_draw_pick
+				remove_global_variable = ch_we_draw_left
 				scope:ch_we_winner = {
 					set_global_variable = { name = ch_we_$E$_host value = this }
 					set_variable = { name = ch_we_$E$_spike value = ch_we_spike_base }

@@ -124,35 +124,6 @@ types te_pa_grant_types
 		block "label_text" {}
 	}
 
-	### Brief item 9: the More row under a grid's first grants, opening the
-	### rest (those an AI government never makes, private_actors_config
-	### PV_GRID_SHOWN). The client-side key te_pa_pv_more_open keeps it open
-	### from page to page; the rest show anyway while any of them is held.
-	type te_pa_pv_more_row = flowcontainer {
-		direction = horizontal
-		ignoreinvisible = yes
-		spacing = 4
-		tooltip = "te_pa_pvg_more_tt"
-
-		te_pa_expand_toggle = {
-			onclick = "[GetVariableSystem.Toggle('te_pa_pv_more_open')]"
-			tooltip = "te_pa_pvg_more_tt"
-			blockoverride "toggle_closed" {
-				visible = "[Not( GetVariableSystem.Exists('te_pa_pv_more_open') )]"
-			}
-			blockoverride "toggle_open" {
-				visible = "[GetVariableSystem.Exists('te_pa_pv_more_open')]"
-			}
-		}
-		textbox = {
-			autoresize = yes
-			align = left|nobaseline
-			using = te_pa_fontsize_row
-			default_format = "#lore"
-			text = "te_pa_pvg_more"
-		}
-	}
-
 	### The popup's head: the grant's icon at 64 in a 72 inset box, its name
 	### for this era at 20 (its hover the concept), whether it is a privilege
 	### or a liability and the actor's name, and its status here.
