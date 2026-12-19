@@ -17,7 +17,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-LATE = ("lch", "sec", "lob")
+LATE = ("lch", "sec", "lob", "dat")
 VALUES = "common/script_values/te_pa_late_values.txt"
 EFFECTS = "common/scripted_effects/te_pa_late_effects.txt"
 TRIGGERS = "common/scripted_triggers/te_pa_late_triggers.txt"
@@ -75,7 +75,7 @@ class PiecesTest(unittest.TestCase):
         for h in LATE:
             with self.subTest(holding=h):
                 # bought in every firm branch of the order, its trend measured, its upkeep in the reserve
-                self.assertEqual(order.count(f"te_pa_strength_buy = {{ H = {h} N = $N$ }}"), 5)
+                self.assertEqual(order.count(f"te_pa_strength_buy = {{ H = {h} N = $N$ }}"), 6)
                 self.assertIn(f"te_pa_strength_trend = {{ H = {h} }}", trend)
                 self.assertIn(f"add = te_pa_v_{h}_upk", reserve)
                 self.assertRegex(block(effects, "te_pa_late_firm_quarter"), rf"te_pa_late_quarter = \{{ H = {h} END = \d+ \}}")
@@ -140,7 +140,7 @@ class LedgerTest(unittest.TestCase):
         verbs = {int(v) for v in re.findall(r"VERB = (\d+)", effects + block(relief, "te_pa_retrench_step"))
                  if 280 <= int(v) <= 294}
         verbs |= {int(v) for v in re.findall(r"END = (\d+)", effects)}
-        self.assertEqual(verbs, set(range(280, 289)))
+        self.assertEqual(verbs, set(range(280, 292)))
         for v in verbs:
             self.assertIn(f"trigger = {{ var:te_pa_l_verb ?= {v} }}", custom)
 
@@ -219,6 +219,28 @@ class LobbyingOfficeTest(unittest.TestCase):
         for t in ("te_pa_ef_none", "te_pa_ef_open", "te_pa_ef_limits", "te_pa_ef_public"):
             self.assertIn(f"{t} = yes", law)
         self.assertIn("has_technology_researched = mass_media", block(read(TRIGGERS), "te_pa_late_open_lob"))
+
+
+class DataPlatformTest(unittest.TestCase):
+    def test_it_adds_to_market_power_before_the_cap(self):
+        power = block(read(CORE_VALUES), "te_pa_power_value")
+        self.assertLess(power.index("add = te_pa_dat_power_add"), power.index("max = 1"))
+        self.assertGreater(power.index("add = te_pa_dat_power_add"), power.index("multiply = te_pa_v_reach"))
+        self.assertEqual(number(read(VALUES), "te_pa_dat_power_most"), 0.15)
+
+    def test_its_intelligence_is_one_modifier_from_one_site_under_intrusive_surveillance(self):
+        end = block(read(EFFECTS), "te_pa_late_country_end")
+        dat = end[end.index("te_pa_dat_best"):]
+        self.assertIn("has_law = law_type:law_intrusive_surveillance", dat)
+        self.assertLess(dat.index("remove_modifier_if_exists_effect = { MODIFIER = te_pa_dat_home }"),
+                        dat.index("add_modifier = { name = te_pa_dat_home"))
+        self.assertIn("remove_modifier_if_exists_effect = { MODIFIER = te_pa_dat_home }",
+                      block(read(EFFECTS), "te_pa_late_teardown"))
+        uses = sum(read(f"common/scripted_effects/{p.name}").count("add_modifier = { name = te_pa_dat_home")
+                   for p in (ROOT / "common/scripted_effects").glob("*.txt"))
+        self.assertEqual(uses, 1)
+        mod = block(read("common/static_modifiers/te_pa_modifiers.txt"), "te_pa_dat_home")
+        self.assertIn("country_intelligence_capacity_mult = 1", mod)
 
 
 if __name__ == "__main__":

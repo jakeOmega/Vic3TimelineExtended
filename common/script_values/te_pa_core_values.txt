@@ -473,10 +473,12 @@ te_pa_reach_value = {
 	max = 1
 }
 
-# Company scope. Market Power: Hold times Reach.
+# Company scope. Market Power: Hold times Reach, and a Data Platform's network effects on top (te_pa_dat_power_add,
+# te_pa_late_values.txt).
 te_pa_power_value = {
 	value = te_pa_v_hold
 	multiply = te_pa_v_reach
+	add = te_pa_dat_power_add
 	min = 0
 	max = 1
 }
@@ -1358,6 +1360,7 @@ te_pa_row_holdings_count = {
 	if = { limit = { has_variable = te_pa_r_lch var:te_pa_r_lch > 0 } add = 1 }
 	if = { limit = { has_variable = te_pa_r_sec var:te_pa_r_sec > 0 } add = 1 }
 	if = { limit = { has_variable = te_pa_r_lob var:te_pa_r_lob > 0 } add = 1 }
+	if = { limit = { has_variable = te_pa_r_dat var:te_pa_r_dat > 0 } add = 1 }
 }
 
 # ---------------------------------------------------------------------------

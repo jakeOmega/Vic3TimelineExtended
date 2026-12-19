@@ -305,6 +305,9 @@ KEEP_IN_LIST = {
                           "back (building scope); the building's modifiers show it",
     "te_pa_lch_home": "Private Actors' late-era holdings: the Launch Capacity the strongest Launch Provider among the "
                       "country's firms adds; its card on the firm's page shows it, and All Modifiers the modifier",
+    "te_pa_dat_home": "Private Actors' late-era holdings: the Intelligence Capacity the strongest Data Platform among "
+                      "the country's firms adds under Intrusive Surveillance; its card on the firm's page shows it, "
+                      "and All Modifiers the modifier",
     "te_pa_osa_protect_auth": "Private Actors' organizations: the authority the states under Protect hold, two "
                               "years each after an attack on civilians; the attack's event and the ledger name the "
                               "states, and All Modifiers the modifier",

@@ -33,7 +33,7 @@ LOC = "localization/english/te_miscellaneous_l_english.yml"
 
 FIRM = ("cartel", "reg", "press", "found", "town", "lab")
 # The late-era holdings (te_pa_late_values.txt): kept as the press is, their terms listed with the others.
-LATE = ("lch", "sec", "lob")
+LATE = ("lch", "sec", "lob", "dat")
 ORG = ("org", "cell", "arm")
 # The terms that are not inputs to the sum: what the bounds do to it, its stage, its rivals' pressure.
 DERIVED = ("held", "stage", "rivals")
@@ -234,6 +234,13 @@ def sample(rng: random.Random):
     ef = rng.choice((None, "te_pa_ef_none", "te_pa_ef_open", "te_pa_ef_limits", "te_pa_ef_public"))
     if ef:
         triggers.add(ef)
+    # the Privacy Rights law, one at most, and Net Neutrality (the Data Platform's terms)
+    privacy = rng.choice((None, "law_intrusive_surveillance", "law_minimal_privacy_protection",
+                          "law_strong_privacy_rights"))
+    if privacy:
+        laws.add(privacy)
+    if rng.random() < 0.5:
+        laws.add("law_net_neutrality")
     if ip in ("law_no_ip_protection", "law_open_source_innovation"):
         triggers.add("te_pa_ip_no_edge")
     variables = {f"te_pa_rv_{h}" for h in ("cartel", "press", "town", "lab", "org", "cell") if rng.random() < 0.7}
@@ -329,6 +336,10 @@ def old_ceiling(h, f: Facts, e: dict) -> float:
         if "te_pa_lch_has_program" not in f.triggers:
             return 0
         return clamp(40 + post + 20 + 20 * ("te_pa_lch_reusable" in f.triggers), 0, 100)
+    if h == "dat":
+        privacy = (20 if "law_intrusive_surveillance" in laws else 10 if "law_minimal_privacy_protection" in laws
+                   else -20 if "law_strong_privacy_rights" in laws else 0)
+        return clamp(40 + post + privacy - 10 * ("law_net_neutrality" in laws), 0, 100)
     if h == "lob":
         law = (20 if "te_pa_ef_none" in f.triggers else 10 if "te_pa_ef_open" in f.triggers
                else -10 if "te_pa_ef_limits" in f.triggers else -20 if "te_pa_ef_public" in f.triggers else 0)
