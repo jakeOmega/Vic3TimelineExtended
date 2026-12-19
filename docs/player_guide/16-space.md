@@ -25,7 +25,7 @@ Earth orbit (see [Space fleets](#space-fleets)).
 ## Joining the space race
 
 Any recognized country can run a space program, but below major power it
-is slower and dearer. A minor power's milestones move 25% slower and cost 25%
+is slower and costlier. A minor power's milestones move 25% slower and cost 25%
 more innovation; an insignificant power's move 50% slower and cost 50% more.
 The penalty follows your rank as it changes, so climbing to major power lifts
 it at once. Every country running a milestone makes progress, AI or player, so

@@ -69,7 +69,7 @@ The AI's top-three rule is gone: every AI running a milestone moves it, held onl
 
 ## The race below major power (2026-12-18)
 
-Any recognized country may race, slower and dearer below major power (`docs/systems/mod_systems/space_race.md` → *The race below major power*). What minor AIs do with that shows only over decades.
+Any recognized country may race, slower and costlier below major power (`docs/systems/mod_systems/space_race.md` → *The race below major power*). What minor AIs do with that shows only over decades.
 
 ### Checklist
 

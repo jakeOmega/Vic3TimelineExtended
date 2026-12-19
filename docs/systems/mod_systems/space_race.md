@@ -4,7 +4,7 @@ Part of the [mod systems reference](../mod_systems.md), which indexes every syst
 
 ## Space Race (`je_space_race_*`)
 
-Multi-stage competition system simulating a space race between recognized countries (slower and dearer below major power). Nine journal entries: seven milestones with a progress bar, the repeatable Solar System Colonization entry (34 globally-claimed colonies across 5 stages), and a passive entry that waits out the interstellar probe's transit. Semi-parallel progression, "The First" bonuses, Safe/Ambitious approach choices, and failure mechanics. Cross-system connections to the UN, private companies, buildings, and tourism. The per-entry table of techs and prerequisites is in `docs/systems/journal_entry_systems.md` → Space Race.
+Multi-stage competition system simulating a space race between recognized countries (slower and costlier below major power). Nine journal entries: seven milestones with a progress bar, the repeatable Solar System Colonization entry (34 globally-claimed colonies across 5 stages), and a passive entry that waits out the interstellar probe's transit. Semi-parallel progression, "The First" bonuses, Safe/Ambitious approach choices, and failure mechanics. Cross-system connections to the UN, private companies, buildings, and tourism. The per-entry table of techs and prerequisites is in `docs/systems/journal_entry_systems.md` → Space Race.
 
 ### Files
 - **Journal Entries:** `common/journal_entries/je_space_race.txt` — 9 JEs (suborbital → interstellar probe, plus interstellar results passive JE, plus repeatable solar colonization with 5 stages)
