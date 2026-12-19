@@ -7,38 +7,17 @@
 #  the modifiers.
 # ======================================================================
 
-# The yearly step toward the ceiling (spec § 3.1): +4 below it, -10 above it,
-# stopping at it either way.
+# The yearly step (spec § 3.1, item 5 of the 2026-12-18 proposals): the
+# score moves by te_jud_yearly_step, which grows it toward the ceiling by the
+# growth line, erodes it above the ceiling, and erodes it under the ceiling
+# too where the growth is negative. The step itself stops at the ceiling and
+# at 0.
 te_jud_yearly_update = {
 	if = {
 		limit = { has_variable = te_judicial_independence }
-		if = {
-			limit = { var:te_judicial_independence < te_jud_ceiling }
-			change_variable = {
-				name = te_judicial_independence
-				add = 4
-			}
-			if = {
-				limit = { var:te_judicial_independence > te_jud_ceiling }
-				set_variable = {
-					name = te_judicial_independence
-					value = te_jud_ceiling
-				}
-			}
-		}
-		else_if = {
-			limit = { var:te_judicial_independence > te_jud_ceiling }
-			change_variable = {
-				name = te_judicial_independence
-				subtract = 10
-			}
-			if = {
-				limit = { var:te_judicial_independence < te_jud_ceiling }
-				set_variable = {
-					name = te_judicial_independence
-					value = te_jud_ceiling
-				}
-			}
+		change_variable = {
+			name = te_judicial_independence
+			add = te_jud_yearly_step
 		}
 	}
 }
@@ -144,6 +123,37 @@ te_jud_refresh = {
 			name = te_jud_unelected_authority
 			multiplier = var:te_jud_authority_mult
 		}
+	}
+	# The score's growth (item 5 of the 2026-12-18 proposals): a literate
+	# public, twice the literacy rate, and a country at war.
+	set_variable = {
+		name = te_jud_literacy_mult
+		value = te_jud_literacy_mult_value
+	}
+	if = {
+		limit = { has_modifier = te_jud_literate_public }
+		remove_modifier = te_jud_literate_public
+	}
+	if = {
+		limit = { var:te_jud_literacy_mult > 0 }
+		add_modifier = {
+			name = te_jud_literate_public
+			multiplier = var:te_jud_literacy_mult
+		}
+	}
+	if = {
+		limit = {
+			is_at_war = yes
+			NOT = { has_modifier = te_jud_wartime }
+		}
+		add_modifier = te_jud_wartime
+	}
+	else_if = {
+		limit = {
+			is_at_war = no
+			has_modifier = te_jud_wartime
+		}
+		remove_modifier = te_jud_wartime
 	}
 	# Algorithmic Jurisprudence's capture (spec § 2.6).
 	set_variable = {
@@ -347,6 +357,97 @@ te_jud_challenge_monthly = {
 			trigger_event = { id = te_judiciary_events.2 days = 180 }
 		}
 	}
+	# The tax code's Force Through (call 3 of spec § 14.4, ruled 2026-12-18):
+	# filed once the package's due month has come, if it commenced and a rate
+	# it changed still stands (te_jud_tax_case_live). One case at a time.
+	if = {
+		limit = {
+			has_variable = te_jud_tax_challenge_pending
+			has_variable = te_jud_tax_due
+			te_history_month_index >= var:te_jud_tax_due
+		}
+		remove_variable = te_jud_tax_challenge_pending
+		if = {
+			limit = {
+				NOT = { has_variable = te_jud_case_filed }
+				te_jud_court_can_strike_laws = yes
+				te_jud_tax_case_live = yes
+			}
+			set_variable = { name = te_jud_case_filed days = 270 }
+			set_variable = { name = te_jud_case_kind value = 2 }
+			trigger_event = { id = te_judiciary_events.2 days = 180 }
+		}
+	}
+}
+
+# The tax code's Force Through (te_tax_force_into, call 3 of spec § 14.4,
+# ruled 2026-12-18): under a court that reviews forced laws, a forced bill
+# that changes a rate goes to the courts once it commences, and they strike
+# it down at a score of 80 or more (te_jud_strike_threshold). Called inside a
+# custom_tooltip naming the review, before the pass closes the bill. Records,
+# per rate, the bill's new index (-1 untouched) and the index in force now,
+# which compliance restores. A tax bill is not a law, so te_jud_case_kind 2
+# marks the case.
+#   te_jud_tax_challenge_pending   a forced bill waits for its due month
+#   te_jud_tax_due                 that month (te_history_month_index)
+#   te_jud_tax_new_<key>, te_jud_tax_old_<key>
+#                                  per rate (wage div land head cons)
+te_jud_tax_open_challenge = {
+	if = {
+		limit = {
+			te_jud_court_can_strike_laws = yes
+			has_variable = te_tax_bl_due
+		}
+		te_jud_tax_record_key = { KEY = wage }
+		te_jud_tax_record_key = { KEY = div }
+		te_jud_tax_record_key = { KEY = land }
+		te_jud_tax_record_key = { KEY = head }
+		te_jud_tax_record_key = { KEY = cons }
+		set_variable = {
+			name = te_jud_tax_due
+			value = var:te_tax_bl_due
+		}
+		set_variable = te_jud_tax_challenge_pending
+	}
+}
+
+te_jud_tax_record_key = {
+	set_variable = { name = te_jud_tax_new_$KEY$ value = -1 }
+	if = {
+		limit = { has_variable = te_tax_bl_$KEY$ }
+		set_variable = {
+			name = te_jud_tax_new_$KEY$
+			value = var:te_tax_bl_$KEY$
+		}
+	}
+	set_variable = { name = te_jud_tax_old_$KEY$ value = -1 }
+	if = {
+		limit = { has_variable = te_tax_en_$KEY$ }
+		set_variable = {
+			name = te_jud_tax_old_$KEY$
+			value = var:te_tax_en_$KEY$
+		}
+	}
+}
+
+# Compliance with a ruling against a forced tax bill (te_judiciary_events.3):
+# each rate the bill changed that still stands at its new index goes back to
+# the index in force when the bill was forced, next month, through the code's
+# own sunset (te_tax_gen_sunset; history kind 2). Its goods, relief and
+# customs changes stand. A sunset the bill or a later one set on that rate
+# gives way to this one.
+te_jud_tax_reverse_key = {
+	if = {
+		limit = { te_jud_tax_key_live = { KEY = $KEY$ } }
+		set_variable = {
+			name = te_tax_en_$KEY$_exp
+			value = te_tax_due_earliest
+		}
+		set_variable = {
+			name = te_tax_en_$KEY$_succ
+			value = var:te_jud_tax_old_$KEY$
+		}
+	}
 }
 
 # The case is decided, or can no longer be (te_judiciary_events.2-.4).
@@ -366,6 +467,10 @@ te_jud_close_case = {
 	if = {
 		limit = { has_variable = te_jud_case_tier }
 		remove_variable = te_jud_case_tier
+	}
+	if = {
+		limit = { has_variable = te_jud_case_kind }
+		remove_variable = te_jud_case_kind
 	}
 }
 

@@ -6188,6 +6188,9 @@ law_liquid_democracy = {
 		country_sol_expectations_lower_offset_add = 1
 		country_colonial_stability_drift_add = -0.2
 		country_colonial_invest_effectiveness_add = 0.3
+		# Courts trusted faster under an elected government
+		# (te_judiciary_law_injections.txt).
+		country_judicial_independence_growth_add = 1
 		# Every question goes to the voters, so nothing is forced past them
 		# (Universal Suffrage and Anarchy -3, legislative_override_capacity.txt).
 		country_legislative_override_capacity_add = -3

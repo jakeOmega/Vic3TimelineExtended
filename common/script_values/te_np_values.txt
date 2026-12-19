@@ -6,29 +6,11 @@
 
 # ---------------------------------------------------------------------------
 # The Judiciary card (te_judiciary_values.txt, te_jud_yearly_update): the
-# score's change at the next yearly update, +4 toward a higher ceiling and -10
-# toward a lower one, never past it. 0 while unseeded or settled.
+# score's change at the next yearly update, te_jud_yearly_step. 0 while
+# unseeded or settled.
 # ---------------------------------------------------------------------------
 te_np_jud_next = {
-	value = 0
-	if = {
-		limit = {
-			has_variable = te_judicial_independence
-			var:te_judicial_independence < te_jud_ceiling
-		}
-		value = te_jud_ceiling
-		subtract = var:te_judicial_independence
-		max = 4
-	}
-	else_if = {
-		limit = {
-			has_variable = te_judicial_independence
-			var:te_judicial_independence > te_jud_ceiling
-		}
-		value = te_jud_ceiling
-		subtract = var:te_judicial_independence
-		min = -10
-	}
+	value = te_jud_yearly_step
 }
 
 # 1 while the courts can strike down a forced law (te_jud_court_can_strike_laws:
@@ -41,12 +23,18 @@ te_np_jud_strike = {
 	}
 }
 
-# 1 while a forced law's challenge waits for the courts' ruling
-# (te_jud_open_challenge).
+# 1 while a forced law or tax bill waits to go to the courts, or its case is
+# before them (te_jud_open_challenge, te_jud_tax_open_challenge).
 te_np_jud_challenge = {
 	value = 0
 	if = {
-		limit = { has_variable = te_jud_challenge_pending }
+		limit = {
+			OR = {
+				has_variable = te_jud_challenge_pending
+				has_variable = te_jud_tax_challenge_pending
+				has_variable = te_jud_case_filed
+			}
+		}
 		value = 1
 	}
 }
