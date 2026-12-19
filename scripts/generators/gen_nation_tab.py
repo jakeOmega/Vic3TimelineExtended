@@ -365,7 +365,7 @@ NOT_ON_COUNTRY = {
     "un_sanctions_target_modifier": "je_united_nations",
     "un_arms_control_participant_modifier": "je_united_nations", "un_asat_moratorium_modifier": "je_united_nations",
     "un_champion_order_cost": "je_united_nations", "un_climate_binding_modifier": "je_united_nations",
-    "un_colony_protection_modifier": "je_united_nations", "un_cultural_diversity_modifier": "je_united_nations",
+    "un_colony_protection_modifier": "je_united_nations", "un_seabed_conservation_modifier": "je_united_nations", "un_cultural_diversity_modifier": "je_united_nations",
     "un_heritage_program_modifier": "je_united_nations", "un_icc_member_modifier": "je_united_nations",
     "un_law_of_sea_modifier": "je_united_nations", "un_membership_benefits_modifier": "je_united_nations",
     "un_narcotics_control_modifier": "je_united_nations", "un_nonproliferation_modifier": "je_united_nations",
