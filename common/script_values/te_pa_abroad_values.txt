@@ -512,13 +512,13 @@ te_pa_ct_cn_held_value = {
 te_pa_cn_price_value = {
 	value = te_pa_cn_base_price
 	multiply = te_pa_point_factor
-	multiply = te_pa_world_factor_value
+	multiply = te_pa_price_factor_value
 	if = { limit = { te_pa_cn_rights = yes } multiply = te_pa_cn_rights_price }
 }
 te_pa_cn_upkeep_gross_value = {
 	value = te_pa_cn_base_upkeep
 	multiply = te_pa_upkeep_factor
-	multiply = te_pa_world_factor_value
+	multiply = te_pa_price_factor_value
 }
 te_pa_cn_upkeep_value = {
 	value = te_pa_cn_upkeep_gross_value
@@ -896,6 +896,18 @@ te_pa_cn_trouble_value = {
 	if = {
 		limit = { scope:te_pa_cn_firm ?= { has_variable = te_pa_pv_ext } }
 		multiply = te_pa_pv_ext_trouble_mult
+	}
+	# The late-era holdings: its firm's Security Contractor takes up to half off (te_pa_sec_trouble_mult's terms,
+	# te_pa_late_values.txt, read here on the firm's strength).
+	if = {
+		limit = { scope:te_pa_cn_firm ?= { te_pa_v_sec > 0 } }
+		multiply = {
+			value = scope:te_pa_cn_firm.var:te_pa_sec
+			divide = 100
+			multiply = te_pa_sec_trouble_most
+			multiply = -1
+			add = 1
+		}
 	}
 	min = 0
 	max = 100

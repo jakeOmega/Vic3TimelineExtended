@@ -156,7 +156,7 @@ SECTIONS = {
     "science_and_space": (
         # Space race milestones (first and later), the probe's data, the dividend
         "sr_first_*", "sr_suborbital", "sr_orbital", "sr_moon_landing", "sr_moon_base",
-        "sr_mars_landing", "sr_interstellar_probe", "sr_probe", "sr_probe_*_data",
+        "sr_mars_landing", "sr_interstellar_probe", "sr_probe", "sr_probe_*_data", "sr_probe_*_data_shared",
         "sr_commercial_space_dividend",
         # Orbital debris and its clearance
         "te_orbital_debris", "te_debris_*",
@@ -189,6 +189,10 @@ SECTIONS = {
         # supports a subject's empire (decol_support_refresh; its money is a
         # budget carrier)
         "decol_support_reputation_modifier",
+        # Negotiated treaty aid (#544): the scaled part of Modernization Aid and
+        # Development Assistance, given and received, refreshed monthly
+        # (te_treaty_amounts.1)
+        "te_ta_*",
     ),
 }
 
@@ -303,6 +307,11 @@ KEEP_IN_LIST = {
                          "run (building scope); the firm's page shows the works, and the building's modifiers this",
     "te_pa_wk_hq_output": "Private Actors' Build Works: the fixed-price output that pays a headquarters' construction "
                           "back (building scope); the building's modifiers show it",
+    "te_pa_lch_home": "Private Actors' late-era holdings: the Launch Capacity the strongest Launch Provider among the "
+                      "country's firms adds; its card on the firm's page shows it, and All Modifiers the modifier",
+    "te_pa_dat_home": "Private Actors' late-era holdings: the Intelligence Capacity the strongest Data Platform among "
+                      "the country's firms adds under Intrusive Surveillance; its card on the firm's page shows it, "
+                      "and All Modifiers the modifier",
     "te_pa_osa_protect_auth": "Private Actors' organizations: the authority the states under Protect hold, two "
                               "years each after an attack on civilians; the attack's event and the ledger name the "
                               "states, and All Modifiers the modifier",
@@ -512,6 +521,8 @@ SOURCE_GROUPS = {
     "commons": ("te_antarctic_*", "un_antarctic_policy_modifier", "te_seabed_*"),
     # Intelligence sharing
     "foreign": ("intelligence_sharing_defense_shield_modifier",),
+    # Negotiated treaty aid (#544), given and received
+    "treaty_aid": ("te_ta_*",),
 }
 MAX_GROUP = 32
 
@@ -596,7 +607,8 @@ TYPE_ROWS = {
     },
     "science_and_space": {
         "research": (
-            "country_tech_research_speed_mult", "country_weekly_innovation_max_add", "country_weekly_innovation_mult",
+            "country_tech_research_speed_mult", "country_weekly_innovation_add", "country_weekly_innovation_max_add",
+            "country_weekly_innovation_mult",
         ),
         "space_and_seabed": (
             "country_space_race_progress_mult", "country_space_race_risk_mult", "building_space_mine_throughput_add",
@@ -608,7 +620,7 @@ TYPE_ROWS = {
     "international": {
         "standing": (
             "country_prestige_add", "country_prestige_mult",
-            "country_cultural_pull_mult", "country_influence_mult", "country_influence_cost_add",
+            "country_cultural_pull_mult", "country_influence_add", "country_influence_mult", "country_influence_cost_add",
             "country_diplomatic_reputation_add", "country_infamy_decay_mult",
             "country_leverage_generation_mult", "country_un_authority_target_add", "country_liberty_desire_add",
         ),

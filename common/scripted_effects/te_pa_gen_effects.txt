@@ -61,6 +61,7 @@ te_pa_gen_assess = {
 	set_variable = { name = te_pa_g_f_automatable value = 0 }
 	set_variable = { name = te_pa_g_f_manufacturing value = 0 }
 	set_variable = { name = te_pa_g_f_military value = 0 }
+	set_variable = { name = te_pa_g_f_high_tech value = 0 }
 	set_variable = { name = te_pa_g_f_extraction value = 0 }
 	set_variable = { name = te_pa_g_f_agriculture value = 0 }
 	set_variable = { name = te_pa_g_f_plantation value = 0 }
@@ -135,7 +136,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_airbus }
-		# aerospace_industry, motor_industry, airbus_lagardere_plant | in steel | out engines | automatable, manufacturing, collectivizable, rm_industry_banned, rm_extraction_economy
+		# aerospace_industry, motor_industry, airbus_lagardere_plant | in steel | out engines | automatable, manufacturing, high_tech, collectivizable, rm_industry_banned, rm_extraction_economy
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 2 }
 		set_variable = {
@@ -177,6 +178,7 @@ te_pa_gen_assess = {
 		}
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_high_tech value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
@@ -207,7 +209,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_ajinomoto }
-		# food_industry, synthetics_plant_sugar, synthetics_plant_drinks, electronic_components_and_semiconductor_industry, ajinomoto_kawasaki_plant | in grain | out groceries | automatable, manufacturing, consumer_good, collectivizable
+		# food_industry, synthetics_plant_sugar, synthetics_plant_drinks, electronic_components_and_semiconductor_industry, ajinomoto_kawasaki_plant | in grain | out groceries | automatable, manufacturing, high_tech, consumer_good, collectivizable
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 3 }
 		set_variable = {
@@ -279,6 +281,7 @@ te_pa_gen_assess = {
 		}
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_high_tech value = 1 }
 		set_variable = { name = te_pa_g_f_consumer_good value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_tech_count value = 27 }
@@ -381,7 +384,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_alibaba }
-		# network_infrastructure, software_industry, alibaba_cainiao_park | in consumer_appliances, electronic_components | out digital_assets | automatable, manufacturing, infrastructure, consumer_good, collectivizable
+		# network_infrastructure, software_industry, alibaba_cainiao_park | in consumer_appliances, electronic_components | out digital_assets | automatable, manufacturing, high_tech, infrastructure, consumer_good, collectivizable
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 5 }
 		set_variable = {
@@ -426,6 +429,7 @@ te_pa_gen_assess = {
 		}
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_high_tech value = 1 }
 		set_variable = { name = te_pa_g_f_infrastructure value = 1 }
 		set_variable = { name = te_pa_g_f_consumer_good value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
@@ -883,7 +887,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_apple }
-		# electrics_industry_appliances, software_industry, electrics_industry_radio, apple_park | in iron, rubber | out radios | automatable, manufacturing, consumer_good, collectivizable
+		# electrics_industry_appliances, software_industry, electrics_industry_radio, apple_park | in iron, rubber | out radios | automatable, manufacturing, high_tech, consumer_good, collectivizable
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 13 }
 		set_variable = {
@@ -941,6 +945,7 @@ te_pa_gen_assess = {
 		}
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_high_tech value = 1 }
 		set_variable = { name = te_pa_g_f_consumer_good value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_tech_count value = 17 }
@@ -1087,7 +1092,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_asml }
-		# tooling_workshop, electronic_components_and_semiconductor_industry, asml_veldhoven_campus | in steel, rubber | out tools | automatable, manufacturing, collectivizable
+		# tooling_workshop, electronic_components_and_semiconductor_industry, asml_veldhoven_campus | in steel, rubber | out tools | automatable, manufacturing, high_tech, collectivizable
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 16 }
 		set_variable = {
@@ -1130,6 +1135,7 @@ te_pa_gen_assess = {
 		}
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_high_tech value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_tech_count value = 23 }
 		te_pa_gen_tech_check = { TECH = steelworking N = 150 R = 332 }
@@ -1190,7 +1196,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_axiom_space }
-		# aerospace_industry, tourism_industry, space_mine, space_resort, axiom_space_hq | in fine_art | out tourism | automatable, manufacturing, consumer_good, collectivizable
+		# aerospace_industry, tourism_industry, space_mine, space_resort, axiom_space_hq | in fine_art | out tourism | automatable, manufacturing, high_tech, consumer_good, collectivizable
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 18 }
 		set_variable = {
@@ -1262,6 +1268,7 @@ te_pa_gen_assess = {
 		}
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_high_tech value = 1 }
 		set_variable = { name = te_pa_g_f_consumer_good value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_tech_count value = 21 }
@@ -1397,7 +1404,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_bae_systems }
-		# aerospace_industry, arms_industry, artillery_foundry, shipyard, bae_samlesbury_aerodrome | in steel, engines | out clippers | automatable, manufacturing, military, collectivizable
+		# aerospace_industry, arms_industry, artillery_foundry, shipyard, bae_samlesbury_aerodrome | in steel, engines | out clippers | automatable, manufacturing, military, high_tech, collectivizable
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 21 }
 		set_variable = {
@@ -1471,6 +1478,7 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
 		set_variable = { name = te_pa_g_f_military value = 1 }
+		set_variable = { name = te_pa_g_f_high_tech value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_tech_count value = 34 }
 		te_pa_gen_tech_check = { TECH = artillery N = 17 R = 35 }
@@ -1575,7 +1583,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_basic_advanced_materials }
-		# advanced_material_fabricator, generic_materials_lab | in fertilizer, electronic_components | out advanced_materials | manufacturing, collectivizable
+		# advanced_material_fabricator, generic_materials_lab | in fertilizer, electronic_components | out advanced_materials | manufacturing, high_tech, collectivizable
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 23 }
 		set_variable = {
@@ -1596,6 +1604,7 @@ te_pa_gen_assess = {
 		te_pa_gen_read_good = { SLOT = in2 GOOD = electronic_components IDX = 17 }
 		te_pa_gen_read_good = { SLOT = out GOOD = advanced_materials IDX = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_high_tech value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_tech_count value = 5 }
 		te_pa_gen_tech_check = { TECH = synthetic_biology N = 154 R = 339 }
@@ -1606,7 +1615,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_basic_aerospace }
-		# aerospace_industry, generic_proving_grounds | in engines, tech_metals | out aeroplanes | automatable, manufacturing, collectivizable
+		# aerospace_industry, generic_proving_grounds | in engines, tech_metals | out aeroplanes | automatable, manufacturing, high_tech, collectivizable
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 24 }
 		set_variable = {
@@ -1628,6 +1637,7 @@ te_pa_gen_assess = {
 		te_pa_gen_read_good = { SLOT = out GOOD = aeroplanes IDX = 2 }
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_high_tech value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_tech_count value = 14 }
 		te_pa_gen_tech_check = { TECH = modern_management_techniques N = 96 R = 215 }
@@ -1816,7 +1826,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_basic_biotechnology }
-		# synthetics_plant_sugar, synthetics_plant_meat, synthetics_plant_fruit, synthetics_plant_drinks, synthetics_plant_biomass, generic_rd_complex | in grain, fertilizer | out sugar | automatable, manufacturing, consumer_good, collectivizable
+		# synthetics_plant_sugar, synthetics_plant_meat, synthetics_plant_fruit, synthetics_plant_drinks, synthetics_plant_biomass, generic_rd_complex | in grain, fertilizer | out sugar | automatable, manufacturing, high_tech, consumer_good, collectivizable
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 28 }
 		set_variable = {
@@ -1903,6 +1913,7 @@ te_pa_gen_assess = {
 		}
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_high_tech value = 1 }
 		set_variable = { name = te_pa_g_f_consumer_good value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_tech_count value = 7 }
@@ -1916,7 +1927,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_basic_chemicals }
-		# chemical_plant, synthetics_plant, synthetics_plant_biomass, generic_chem_works | in sulfur, iron | out fertilizer | automatable, manufacturing, collectivizable, rm_industry_banned, rm_extraction_economy
+		# chemical_plant, synthetics_plant, synthetics_plant_biomass, generic_chem_works | in sulfur, iron | out fertilizer | automatable, manufacturing, high_tech, collectivizable, rm_industry_banned, rm_extraction_economy
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 29 }
 		set_variable = {
@@ -1973,6 +1984,7 @@ te_pa_gen_assess = {
 		}
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_high_tech value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
@@ -2107,7 +2119,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_basic_electrics }
-		# electrics_industry, electrics_industry_radio, electrics_industry_appliances, generic_electronics_lab | in iron, rubber | out radios | automatable, manufacturing, consumer_good, collectivizable, rm_industry_banned, rm_extraction_economy
+		# electrics_industry, electrics_industry_radio, electrics_industry_appliances, generic_electronics_lab | in iron, rubber | out radios | automatable, manufacturing, high_tech, consumer_good, collectivizable, rm_industry_banned, rm_extraction_economy
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 32 }
 		set_variable = {
@@ -2165,6 +2177,7 @@ te_pa_gen_assess = {
 		}
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_high_tech value = 1 }
 		set_variable = { name = te_pa_g_f_consumer_good value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
@@ -2189,7 +2202,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_basic_electronics }
-		# electronic_components_and_semiconductor_industry, generic_robotics_institute | in fertilizer, rubber | out electronic_components | automatable, manufacturing, collectivizable
+		# electronic_components_and_semiconductor_industry, generic_robotics_institute | in fertilizer, rubber | out electronic_components | automatable, manufacturing, high_tech, collectivizable
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 33 }
 		set_variable = {
@@ -2211,6 +2224,7 @@ te_pa_gen_assess = {
 		te_pa_gen_read_good = { SLOT = out GOOD = electronic_components IDX = 17 }
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_high_tech value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_tech_count value = 8 }
 		te_pa_gen_tech_check = { TECH = personal_appliances N = 113 R = 255 }
@@ -3382,7 +3396,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_basic_software }
-		# software_industry, generic_data_fortress | in consumer_appliances, electronic_components | out digital_assets | automatable, manufacturing, consumer_good, collectivizable
+		# software_industry, generic_data_fortress | in consumer_appliances, electronic_components | out digital_assets | automatable, manufacturing, high_tech, consumer_good, collectivizable
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 51 }
 		set_variable = {
@@ -3404,6 +3418,7 @@ te_pa_gen_assess = {
 		te_pa_gen_read_good = { SLOT = out GOOD = digital_assets IDX = 14 }
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_high_tech value = 1 }
 		set_variable = { name = te_pa_g_f_consumer_good value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_tech_count value = 8 }
@@ -3751,7 +3766,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_bayer }
-		# chemical_plant, synthetics_plant, synthetics_plant_silk, synthetics_plant_biomass, bayer_leverkusen_plant | in sulfur, iron | out fertilizer | automatable, manufacturing, collectivizable, rm_industry_banned, rm_extraction_economy
+		# chemical_plant, synthetics_plant, synthetics_plant_silk, synthetics_plant_biomass, bayer_leverkusen_plant | in sulfur, iron | out fertilizer | automatable, manufacturing, high_tech, collectivizable, rm_industry_banned, rm_extraction_economy
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 58 }
 		set_variable = {
@@ -3823,6 +3838,7 @@ te_pa_gen_assess = {
 		}
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_high_tech value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
@@ -3895,7 +3911,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_bgi }
-		# synthetics_plant_opium, synthetics_plant_fruit, software_industry, bgi_national_genebank | in fertilizer, glass | out opium | automatable, manufacturing, consumer_good, collectivizable
+		# synthetics_plant_opium, synthetics_plant_fruit, software_industry, bgi_national_genebank | in fertilizer, glass | out opium | automatable, manufacturing, high_tech, consumer_good, collectivizable
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 60 }
 		set_variable = {
@@ -3953,6 +3969,7 @@ te_pa_gen_assess = {
 		}
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_high_tech value = 1 }
 		set_variable = { name = te_pa_g_f_consumer_good value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_tech_count value = 18 }
@@ -3977,7 +3994,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_bhp_group }
-		# iron_mine, coal_mine, copper_mine, potash_mine, nickel_cobalt_mine, ocean_mine, bhp_mount_whaleback_mine | in tools | out iron | fossil, automatable, manufacturing, extraction, collectivizable
+		# iron_mine, coal_mine, copper_mine, potash_mine, nickel_cobalt_mine, ocean_mine, bhp_mount_whaleback_mine | in tools | out iron | fossil, automatable, manufacturing, high_tech, extraction, collectivizable
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 61 }
 		set_variable = {
@@ -4076,6 +4093,7 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_f_fossil value = 1 }
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_high_tech value = 1 }
 		set_variable = { name = te_pa_g_f_extraction value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_tech_count value = 22 }
@@ -4104,7 +4122,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_biocon }
-		# synthetics_plant_opium, synthetics_plant_biomass, chemical_plant, biocon_park | in sulfur, iron | out fertilizer | automatable, manufacturing, consumer_good, collectivizable, rm_industry_banned, rm_extraction_economy
+		# synthetics_plant_opium, synthetics_plant_biomass, chemical_plant, biocon_park | in sulfur, iron | out fertilizer | automatable, manufacturing, high_tech, consumer_good, collectivizable, rm_industry_banned, rm_extraction_economy
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 62 }
 		set_variable = {
@@ -4161,6 +4179,7 @@ te_pa_gen_assess = {
 		}
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_high_tech value = 1 }
 		set_variable = { name = te_pa_g_f_consumer_good value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
@@ -4187,7 +4206,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_biontech }
-		# synthetics_plant_opium, chemical_plant, biontech_mainz_campus | in sulfur, iron | out fertilizer | automatable, manufacturing, consumer_good, collectivizable, rm_industry_banned, rm_extraction_economy
+		# synthetics_plant_opium, chemical_plant, biontech_mainz_campus | in sulfur, iron | out fertilizer | automatable, manufacturing, high_tech, consumer_good, collectivizable, rm_industry_banned, rm_extraction_economy
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 63 }
 		set_variable = {
@@ -4230,6 +4249,7 @@ te_pa_gen_assess = {
 		}
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_high_tech value = 1 }
 		set_variable = { name = te_pa_g_f_consumer_good value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
@@ -4256,7 +4276,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_blackberry }
-		# network_infrastructure, electrics_industry, software_industry, electrics_industry_appliances, blackberry_rim_campus | in iron, rubber | out telephones | automatable, manufacturing, infrastructure, consumer_good, collectivizable, rm_industry_banned, rm_extraction_economy
+		# network_infrastructure, electrics_industry, software_industry, electrics_industry_appliances, blackberry_rim_campus | in iron, rubber | out telephones | automatable, manufacturing, high_tech, infrastructure, consumer_good, collectivizable, rm_industry_banned, rm_extraction_economy
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 64 }
 		set_variable = {
@@ -4331,6 +4351,7 @@ te_pa_gen_assess = {
 		}
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_high_tech value = 1 }
 		set_variable = { name = te_pa_g_f_infrastructure value = 1 }
 		set_variable = { name = te_pa_g_f_consumer_good value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
@@ -4364,7 +4385,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_boeing }
-		# aerospace_industry, motor_industry, boeing_everett_factory | in steel | out engines | automatable, manufacturing, collectivizable, rm_industry_banned, rm_extraction_economy
+		# aerospace_industry, motor_industry, boeing_everett_factory | in steel | out engines | automatable, manufacturing, high_tech, collectivizable, rm_industry_banned, rm_extraction_economy
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 65 }
 		set_variable = {
@@ -4406,6 +4427,7 @@ te_pa_gen_assess = {
 		}
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_high_tech value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
@@ -4622,7 +4644,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_boston_dynamics }
-		# robotics_industry, boston_dynamics_ai_institute | in electronic_components, tech_metals | out robotics | automatable, manufacturing, collectivizable
+		# robotics_industry, boston_dynamics_ai_institute | in electronic_components, tech_metals | out robotics | automatable, manufacturing, high_tech, collectivizable
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 69 }
 		set_variable = {
@@ -4644,6 +4666,7 @@ te_pa_gen_assess = {
 		te_pa_gen_read_good = { SLOT = out GOOD = robotics IDX = 49 }
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_high_tech value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_tech_count value = 5 }
 		te_pa_gen_tech_check = { TECH = personal_appliances N = 113 R = 255 }
@@ -4907,7 +4930,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_bytedance }
-		# art_academy, software_industry, bytedance_data_fortress | in paper | out fine_art | automatable, manufacturing, creative, consumer_good, collectivizable
+		# art_academy, software_industry, bytedance_data_fortress | in paper | out fine_art | automatable, manufacturing, high_tech, creative, consumer_good, collectivizable
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 74 }
 		set_variable = {
@@ -4949,6 +4972,7 @@ te_pa_gen_assess = {
 		}
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_high_tech value = 1 }
 		set_variable = { name = te_pa_g_f_creative value = 1 }
 		set_variable = { name = te_pa_g_f_consumer_good value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
@@ -5054,7 +5078,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_catl }
-		# advanced_material_fabricator, chemical_plant, catl_gigafactory | in sulfur, iron | out fertilizer | automatable, manufacturing, collectivizable, rm_industry_banned, rm_extraction_economy
+		# advanced_material_fabricator, chemical_plant, catl_gigafactory | in sulfur, iron | out fertilizer | automatable, manufacturing, high_tech, collectivizable, rm_industry_banned, rm_extraction_economy
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 77 }
 		set_variable = {
@@ -5097,6 +5121,7 @@ te_pa_gen_assess = {
 		}
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_high_tech value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
@@ -5352,7 +5377,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_cochlear }
-		# chemical_plant, electrics_industry_appliances, cochlear_global_hq | in sulfur, iron | out fertilizer | automatable, manufacturing, consumer_good, collectivizable, rm_industry_banned, rm_extraction_economy
+		# chemical_plant, electrics_industry_appliances, cochlear_global_hq | in sulfur, iron | out fertilizer | automatable, manufacturing, high_tech, consumer_good, collectivizable, rm_industry_banned, rm_extraction_economy
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 82 }
 		set_variable = {
@@ -5395,6 +5420,7 @@ te_pa_gen_assess = {
 		}
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_high_tech value = 1 }
 		set_variable = { name = te_pa_g_f_consumer_good value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
@@ -5739,7 +5765,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_dassault_aviation }
-		# aerospace_industry, arms_industry, artillery_foundry, dassault_merignac_plant | in steel, tools | out small_arms | automatable, manufacturing, military, collectivizable
+		# aerospace_industry, arms_industry, artillery_foundry, dassault_merignac_plant | in steel, tools | out small_arms | automatable, manufacturing, military, high_tech, collectivizable
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 89 }
 		set_variable = {
@@ -5798,6 +5824,7 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
 		set_variable = { name = te_pa_g_f_military value = 1 }
+		set_variable = { name = te_pa_g_f_high_tech value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_tech_count value = 30 }
 		te_pa_gen_tech_check = { TECH = artillery N = 17 R = 35 }
@@ -6726,7 +6753,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_ericsson }
-		# electrics_industry, ericsson_telefonplan | in iron, rubber | out telephones | automatable, manufacturing, consumer_good, collectivizable, rm_industry_banned, rm_extraction_economy
+		# electrics_industry, ericsson_telefonplan | in iron, rubber | out telephones | automatable, manufacturing, high_tech, consumer_good, collectivizable, rm_industry_banned, rm_extraction_economy
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 105 }
 		set_variable = {
@@ -6748,6 +6775,7 @@ te_pa_gen_assess = {
 		te_pa_gen_read_good = { SLOT = out GOOD = telephones IDX = 61 }
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_high_tech value = 1 }
 		set_variable = { name = te_pa_g_f_consumer_good value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
@@ -7125,7 +7153,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_fanuc }
-		# robotics_industry, tooling_workshop, fanuc_forest | in steel, rubber | out tools | automatable, manufacturing, collectivizable
+		# robotics_industry, tooling_workshop, fanuc_forest | in steel, rubber | out tools | automatable, manufacturing, high_tech, collectivizable
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 111 }
 		set_variable = {
@@ -7168,6 +7196,7 @@ te_pa_gen_assess = {
 		}
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_high_tech value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_tech_count value = 19 }
 		te_pa_gen_tech_check = { TECH = steelworking N = 150 R = 332 }
@@ -7265,7 +7294,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_ferranti_ltd }
-		# power_plant, electrics_industry, electrics_industry_radio, ferranti_hollinwood_works | in engines, coal | out electricity | fossil, automatable, manufacturing, power, consumer_good, collectivizable, rm_industry_banned, rm_extraction_economy
+		# power_plant, electrics_industry, electrics_industry_radio, ferranti_hollinwood_works | in engines, coal | out electricity | fossil, automatable, manufacturing, high_tech, power, consumer_good, collectivizable, rm_industry_banned, rm_extraction_economy
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 113 }
 		set_variable = {
@@ -7326,6 +7355,7 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_f_fossil value = 1 }
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_high_tech value = 1 }
 		set_variable = { name = te_pa_g_f_power value = 1 }
 		set_variable = { name = te_pa_g_f_consumer_good value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
@@ -8126,7 +8156,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_genentech }
-		# synthetics_plant_opium, chemical_plant, synthetics_plant_biomass, genentech_dna_way_campus | in sulfur, iron | out fertilizer | automatable, manufacturing, consumer_good, collectivizable, rm_industry_banned, rm_extraction_economy
+		# synthetics_plant_opium, chemical_plant, synthetics_plant_biomass, genentech_dna_way_campus | in sulfur, iron | out fertilizer | automatable, manufacturing, high_tech, consumer_good, collectivizable, rm_industry_banned, rm_extraction_economy
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 125 }
 		set_variable = {
@@ -8183,6 +8213,7 @@ te_pa_gen_assess = {
 		}
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_high_tech value = 1 }
 		set_variable = { name = te_pa_g_f_consumer_good value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
@@ -8209,7 +8240,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_general_electric }
-		# electrics_industry, power_plant, electrics_industry_radio, electrics_industry_appliances, ge_schenectady_works | in engines, coal | out electricity | fossil, automatable, manufacturing, power, consumer_good, collectivizable, rm_industry_banned, rm_extraction_economy
+		# electrics_industry, power_plant, electrics_industry_radio, electrics_industry_appliances, ge_schenectady_works | in engines, coal | out electricity | fossil, automatable, manufacturing, high_tech, power, consumer_good, collectivizable, rm_industry_banned, rm_extraction_economy
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 126 }
 		set_variable = {
@@ -8285,6 +8316,7 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_f_fossil value = 1 }
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_high_tech value = 1 }
 		set_variable = { name = te_pa_g_f_power value = 1 }
 		set_variable = { name = te_pa_g_f_consumer_good value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
@@ -8393,7 +8425,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_google }
-		# network_infrastructure, software_industry, googleplex | in consumer_appliances, electronic_components | out digital_assets | automatable, manufacturing, infrastructure, consumer_good, collectivizable
+		# network_infrastructure, software_industry, googleplex | in consumer_appliances, electronic_components | out digital_assets | automatable, manufacturing, high_tech, infrastructure, consumer_good, collectivizable
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 128 }
 		set_variable = {
@@ -8438,6 +8470,7 @@ te_pa_gen_assess = {
 		}
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_high_tech value = 1 }
 		set_variable = { name = te_pa_g_f_infrastructure value = 1 }
 		set_variable = { name = te_pa_g_f_consumer_good value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
@@ -8836,7 +8869,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_hanka_precision }
-		# electronic_components_and_semiconductor_industry, software_industry, nanofabrication_center, hanka_precision_hq | in digital_assets, launch_capacity | out advanced_materials | automatable, manufacturing, infrastructure, collectivizable
+		# electronic_components_and_semiconductor_industry, software_industry, nanofabrication_center, hanka_precision_hq | in digital_assets, launch_capacity | out advanced_materials | automatable, manufacturing, high_tech, infrastructure, collectivizable
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 136 }
 		set_variable = {
@@ -8894,6 +8927,7 @@ te_pa_gen_assess = {
 		}
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_high_tech value = 1 }
 		set_variable = { name = te_pa_g_f_infrastructure value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_tech_count value = 15 }
@@ -9167,7 +9201,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_hp }
-		# electrics_industry_appliances, electronic_components_and_semiconductor_industry, hp_labs | in steel, copper | out consumer_appliances | automatable, manufacturing, consumer_good, collectivizable
+		# electrics_industry_appliances, electronic_components_and_semiconductor_industry, hp_labs | in steel, copper | out consumer_appliances | automatable, manufacturing, high_tech, consumer_good, collectivizable
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 141 }
 		set_variable = {
@@ -9210,6 +9244,7 @@ te_pa_gen_assess = {
 		}
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_high_tech value = 1 }
 		set_variable = { name = te_pa_g_f_consumer_good value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_tech_count value = 13 }
@@ -9229,7 +9264,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_huawei }
-		# network_infrastructure, electrics_industry_appliances, electrics_industry, huawei_ox_horn_campus | in iron, rubber | out telephones | automatable, manufacturing, infrastructure, consumer_good, collectivizable, rm_industry_banned, rm_extraction_economy
+		# network_infrastructure, electrics_industry_appliances, electrics_industry, huawei_ox_horn_campus | in iron, rubber | out telephones | automatable, manufacturing, high_tech, infrastructure, consumer_good, collectivizable, rm_industry_banned, rm_extraction_economy
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 142 }
 		set_variable = {
@@ -9289,6 +9324,7 @@ te_pa_gen_assess = {
 		}
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_high_tech value = 1 }
 		set_variable = { name = te_pa_g_f_infrastructure value = 1 }
 		set_variable = { name = te_pa_g_f_consumer_good value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
@@ -9763,7 +9799,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_infosys }
-		# software_industry, infosys_mysore_campus | in consumer_appliances, electronic_components | out digital_assets | automatable, manufacturing, consumer_good, collectivizable
+		# software_industry, infosys_mysore_campus | in consumer_appliances, electronic_components | out digital_assets | automatable, manufacturing, high_tech, consumer_good, collectivizable
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 150 }
 		set_variable = {
@@ -9785,6 +9821,7 @@ te_pa_gen_assess = {
 		te_pa_gen_read_good = { SLOT = out GOOD = digital_assets IDX = 14 }
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_high_tech value = 1 }
 		set_variable = { name = te_pa_g_f_consumer_good value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_tech_count value = 8 }
@@ -10009,7 +10046,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_intel }
-		# electronic_components_and_semiconductor_industry, intel_ronler_acres | in fertilizer, rubber | out electronic_components | automatable, manufacturing, collectivizable
+		# electronic_components_and_semiconductor_industry, intel_ronler_acres | in fertilizer, rubber | out electronic_components | automatable, manufacturing, high_tech, collectivizable
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 154 }
 		set_variable = {
@@ -10031,6 +10068,7 @@ te_pa_gen_assess = {
 		te_pa_gen_read_good = { SLOT = out GOOD = electronic_components IDX = 17 }
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_high_tech value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_tech_count value = 8 }
 		te_pa_gen_tech_check = { TECH = personal_appliances N = 113 R = 255 }
@@ -11880,7 +11918,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_lockheed_martin }
-		# arms_industry, artillery_foundry, aerospace_industry, lockheed_skunk_works | in steel, tools | out small_arms | automatable, manufacturing, military, collectivizable
+		# arms_industry, artillery_foundry, aerospace_industry, lockheed_skunk_works | in steel, tools | out small_arms | automatable, manufacturing, military, high_tech, collectivizable
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 183 }
 		set_variable = {
@@ -11939,6 +11977,7 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
 		set_variable = { name = te_pa_g_f_military value = 1 }
+		set_variable = { name = te_pa_g_f_high_tech value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_tech_count value = 30 }
 		te_pa_gen_tech_check = { TECH = artillery N = 17 R = 35 }
@@ -12819,7 +12858,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_megastructure_consortium }
-		# aerospace_industry, advanced_material_fabricator, megastructure_consortium_hq | in engines, tech_metals | out aeroplanes | automatable, manufacturing, collectivizable
+		# aerospace_industry, advanced_material_fabricator, megastructure_consortium_hq | in engines, tech_metals | out aeroplanes | automatable, manufacturing, high_tech, collectivizable
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 197 }
 		set_variable = {
@@ -12862,6 +12901,7 @@ te_pa_gen_assess = {
 		}
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_high_tech value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_tech_count value = 19 }
 		te_pa_gen_tech_check = { TECH = modern_management_techniques N = 96 R = 215 }
@@ -12942,7 +12982,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_microsoft }
-		# software_industry, microsoft_redmond_campus | in consumer_appliances, electronic_components | out digital_assets | automatable, manufacturing, consumer_good, collectivizable
+		# software_industry, microsoft_redmond_campus | in consumer_appliances, electronic_components | out digital_assets | automatable, manufacturing, high_tech, consumer_good, collectivizable
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 199 }
 		set_variable = {
@@ -12964,6 +13004,7 @@ te_pa_gen_assess = {
 		te_pa_gen_read_good = { SLOT = out GOOD = digital_assets IDX = 14 }
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_high_tech value = 1 }
 		set_variable = { name = te_pa_g_f_consumer_good value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_tech_count value = 8 }
@@ -13684,7 +13725,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_neurovault }
-		# software_industry, electronic_components_and_semiconductor_industry, mind_upload_nexus, neurovault_hq | in consumer_appliances, electronic_components | out digital_assets | automatable, manufacturing, infrastructure, consumer_good, collectivizable
+		# software_industry, electronic_components_and_semiconductor_industry, mind_upload_nexus, neurovault_hq | in consumer_appliances, electronic_components | out digital_assets | automatable, manufacturing, high_tech, infrastructure, consumer_good, collectivizable
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 211 }
 		set_variable = {
@@ -13744,6 +13785,7 @@ te_pa_gen_assess = {
 		}
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_high_tech value = 1 }
 		set_variable = { name = te_pa_g_f_infrastructure value = 1 }
 		set_variable = { name = te_pa_g_f_consumer_good value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
@@ -13861,7 +13903,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_nintendo }
-		# art_academy, electrics_industry_appliances, software_industry, nintendo_development_center | in paper | out fine_art | automatable, manufacturing, creative, consumer_good, collectivizable
+		# art_academy, electrics_industry_appliances, software_industry, nintendo_development_center | in paper | out fine_art | automatable, manufacturing, high_tech, creative, consumer_good, collectivizable
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 214 }
 		set_variable = {
@@ -13918,6 +13960,7 @@ te_pa_gen_assess = {
 		}
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_high_tech value = 1 }
 		set_variable = { name = te_pa_g_f_creative value = 1 }
 		set_variable = { name = te_pa_g_f_consumer_good value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
@@ -13993,7 +14036,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_nokia }
-		# paper_mill, logging_camp, power_plant, software_industry, nokia_cable_works | in - | out wood | fossil, automatable, manufacturing, extraction, power, consumer_good, collectivizable, rm_industry_banned
+		# paper_mill, logging_camp, power_plant, software_industry, nokia_cable_works | in - | out wood | fossil, automatable, manufacturing, high_tech, extraction, power, consumer_good, collectivizable, rm_industry_banned
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 216 }
 		set_variable = {
@@ -14064,6 +14107,7 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_f_fossil value = 1 }
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_high_tech value = 1 }
 		set_variable = { name = te_pa_g_f_extraction value = 1 }
 		set_variable = { name = te_pa_g_f_power value = 1 }
 		set_variable = { name = te_pa_g_f_consumer_good value = 1 }
@@ -14178,7 +14222,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_novo_nordisk }
-		# synthetics_plant_opium, synthetics_plant_biomass, synthetics_plant_sugar, novo_nordisk_kalundborg_plant | in fertilizer, glass | out opium | automatable, manufacturing, consumer_good, collectivizable
+		# synthetics_plant_opium, synthetics_plant_biomass, synthetics_plant_sugar, novo_nordisk_kalundborg_plant | in fertilizer, glass | out opium | automatable, manufacturing, high_tech, consumer_good, collectivizable
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 218 }
 		set_variable = {
@@ -14235,6 +14279,7 @@ te_pa_gen_assess = {
 		}
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_high_tech value = 1 }
 		set_variable = { name = te_pa_g_f_consumer_good value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_tech_count value = 15 }
@@ -14256,7 +14301,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_nvidia }
-		# electronic_components_and_semiconductor_industry, software_industry, nvidia_endeavor_campus | in fertilizer, rubber | out electronic_components | automatable, manufacturing, collectivizable
+		# electronic_components_and_semiconductor_industry, software_industry, nvidia_endeavor_campus | in fertilizer, rubber | out electronic_components | automatable, manufacturing, high_tech, collectivizable
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 219 }
 		set_variable = {
@@ -14299,6 +14344,7 @@ te_pa_gen_assess = {
 		}
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_high_tech value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_tech_count value = 15 }
 		te_pa_gen_tech_check = { TECH = personal_appliances N = 113 R = 255 }
@@ -14578,7 +14624,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_openai }
-		# software_industry, openai_research_lab | in consumer_appliances, electronic_components | out digital_assets | automatable, manufacturing, consumer_good, collectivizable
+		# software_industry, openai_research_lab | in consumer_appliances, electronic_components | out digital_assets | automatable, manufacturing, high_tech, consumer_good, collectivizable
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 224 }
 		set_variable = {
@@ -14600,6 +14646,7 @@ te_pa_gen_assess = {
 		te_pa_gen_read_good = { SLOT = out GOOD = digital_assets IDX = 14 }
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_high_tech value = 1 }
 		set_variable = { name = te_pa_g_f_consumer_good value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_tech_count value = 8 }
@@ -14645,7 +14692,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_oracle }
-		# software_industry, network_infrastructure, oracle_cloud_data_center | in consumer_appliances, electronic_components | out digital_assets | automatable, manufacturing, infrastructure, consumer_good, collectivizable
+		# software_industry, network_infrastructure, oracle_cloud_data_center | in consumer_appliances, electronic_components | out digital_assets | automatable, manufacturing, high_tech, infrastructure, consumer_good, collectivizable
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 226 }
 		set_variable = {
@@ -14690,6 +14737,7 @@ te_pa_gen_assess = {
 		}
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_high_tech value = 1 }
 		set_variable = { name = te_pa_g_f_infrastructure value = 1 }
 		set_variable = { name = te_pa_g_f_consumer_good value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
@@ -14955,7 +15003,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_paradox }
-		# art_academy, electrics_industry, paradox_kvarnholmen_studio | in paper | out fine_art | automatable, manufacturing, creative, consumer_good, collectivizable, rm_industry_banned, rm_extraction_economy
+		# art_academy, electrics_industry, paradox_kvarnholmen_studio | in paper | out fine_art | automatable, manufacturing, high_tech, creative, consumer_good, collectivizable, rm_industry_banned, rm_extraction_economy
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 232 }
 		set_variable = {
@@ -14997,6 +15045,7 @@ te_pa_gen_assess = {
 		}
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_high_tech value = 1 }
 		set_variable = { name = te_pa_g_f_creative value = 1 }
 		set_variable = { name = te_pa_g_f_consumer_good value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
@@ -15265,7 +15314,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_pfizer }
-		# chemical_plant, synthetics_plant_opium, pfizer_rd_campus | in sulfur, iron | out fertilizer | automatable, manufacturing, consumer_good, collectivizable, rm_industry_banned, rm_extraction_economy
+		# chemical_plant, synthetics_plant_opium, pfizer_rd_campus | in sulfur, iron | out fertilizer | automatable, manufacturing, high_tech, consumer_good, collectivizable, rm_industry_banned, rm_extraction_economy
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 239 }
 		set_variable = {
@@ -15308,6 +15357,7 @@ te_pa_gen_assess = {
 		}
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_high_tech value = 1 }
 		set_variable = { name = te_pa_g_f_consumer_good value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
@@ -15334,7 +15384,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_philips }
-		# electrics_industry, electrics_industry_radio, electrics_industry_appliances, philips_eindhoven_natlab | in iron, rubber | out radios | automatable, manufacturing, consumer_good, collectivizable, rm_industry_banned, rm_extraction_economy
+		# electrics_industry, electrics_industry_radio, electrics_industry_appliances, philips_eindhoven_natlab | in iron, rubber | out radios | automatable, manufacturing, high_tech, consumer_good, collectivizable, rm_industry_banned, rm_extraction_economy
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 240 }
 		set_variable = {
@@ -15392,6 +15442,7 @@ te_pa_gen_assess = {
 		}
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_high_tech value = 1 }
 		set_variable = { name = te_pa_g_f_consumer_good value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
@@ -15764,7 +15815,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_rejoovenesense }
-		# synthetics_plant_opium, synthetics_plant_biomass, rejoovenesense_compound | in fertilizer, glass | out opium | automatable, manufacturing, consumer_good, collectivizable
+		# synthetics_plant_opium, synthetics_plant_biomass, rejoovenesense_compound | in fertilizer, glass | out opium | automatable, manufacturing, high_tech, consumer_good, collectivizable
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 247 }
 		set_variable = {
@@ -15806,6 +15857,7 @@ te_pa_gen_assess = {
 		}
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_high_tech value = 1 }
 		set_variable = { name = te_pa_g_f_consumer_good value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_tech_count value = 12 }
@@ -15824,7 +15876,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_rekal }
-		# software_industry, mind_upload_nexus, network_infrastructure, rekal_hq | in consumer_appliances, electronic_components | out digital_assets | automatable, manufacturing, infrastructure, consumer_good, collectivizable
+		# software_industry, mind_upload_nexus, network_infrastructure, rekal_hq | in consumer_appliances, electronic_components | out digital_assets | automatable, manufacturing, high_tech, infrastructure, consumer_good, collectivizable
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 248 }
 		set_variable = {
@@ -15886,6 +15938,7 @@ te_pa_gen_assess = {
 		}
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_high_tech value = 1 }
 		set_variable = { name = te_pa_g_f_infrastructure value = 1 }
 		set_variable = { name = te_pa_g_f_consumer_good value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
@@ -16307,7 +16360,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_roche }
-		# chemical_plant, synthetics_plant_opium, roche_tower | in sulfur, iron | out fertilizer | automatable, manufacturing, consumer_good, collectivizable, rm_industry_banned, rm_extraction_economy
+		# chemical_plant, synthetics_plant_opium, roche_tower | in sulfur, iron | out fertilizer | automatable, manufacturing, high_tech, consumer_good, collectivizable, rm_industry_banned, rm_extraction_economy
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 254 }
 		set_variable = {
@@ -16350,6 +16403,7 @@ te_pa_gen_assess = {
 		}
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_high_tech value = 1 }
 		set_variable = { name = te_pa_g_f_consumer_good value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
@@ -16410,7 +16464,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_rolls_royce }
-		# automotive_industry, motor_industry, aerospace_industry, rolls_royce_derby_works | in steel | out engines | automatable, manufacturing, consumer_good, collectivizable, rm_industry_banned, rm_extraction_economy
+		# automotive_industry, motor_industry, aerospace_industry, rolls_royce_derby_works | in steel | out engines | automatable, manufacturing, high_tech, consumer_good, collectivizable, rm_industry_banned, rm_extraction_economy
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 256 }
 		set_variable = {
@@ -16467,6 +16521,7 @@ te_pa_gen_assess = {
 		}
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_high_tech value = 1 }
 		set_variable = { name = te_pa_g_f_consumer_good value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
@@ -16543,7 +16598,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_rosatom }
-		# nuclear_plant, power_plant, advanced_material_fabricator, rosatom_mayak_association | in engines, coal | out electricity | fossil, automatable, manufacturing, power, consumer_good, collectivizable, rm_industry_banned
+		# nuclear_plant, power_plant, advanced_material_fabricator, rosatom_mayak_association | in engines, coal | out electricity | fossil, automatable, manufacturing, high_tech, power, consumer_good, collectivizable, rm_industry_banned
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 258 }
 		set_variable = {
@@ -16606,6 +16661,7 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_f_fossil value = 1 }
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_high_tech value = 1 }
 		set_variable = { name = te_pa_g_f_power value = 1 }
 		set_variable = { name = te_pa_g_f_consumer_good value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
@@ -16629,7 +16685,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_roscosmos }
-		# aerospace_industry, roscosmos_vostochny_cosmodrome | in engines, tech_metals | out aeroplanes | automatable, manufacturing, collectivizable
+		# aerospace_industry, roscosmos_vostochny_cosmodrome | in engines, tech_metals | out aeroplanes | automatable, manufacturing, high_tech, collectivizable
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 259 }
 		set_variable = {
@@ -16651,6 +16707,7 @@ te_pa_gen_assess = {
 		te_pa_gen_read_good = { SLOT = out GOOD = aeroplanes IDX = 2 }
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_high_tech value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_tech_count value = 14 }
 		te_pa_gen_tech_check = { TECH = modern_management_techniques N = 96 R = 215 }
@@ -16670,7 +16727,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_rosen_association }
-		# synthetics_plant_meat, synthetics_plant_biomass, robotics_industry, livestock_ranch, rosen_association_hq | in - | out meat | automatable, manufacturing, agriculture, consumer_good, collectivizable
+		# synthetics_plant_meat, synthetics_plant_biomass, robotics_industry, livestock_ranch, rosen_association_hq | in - | out meat | automatable, manufacturing, high_tech, agriculture, consumer_good, collectivizable
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 260 }
 		set_variable = {
@@ -16738,6 +16795,7 @@ te_pa_gen_assess = {
 		}
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_high_tech value = 1 }
 		set_variable = { name = te_pa_g_f_agriculture value = 1 }
 		set_variable = { name = te_pa_g_f_consumer_good value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
@@ -17036,7 +17094,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_samsung }
-		# electrics_industry_appliances, electrics_industry_radio, shipyard, samsung_digital_city | in steel, engines | out clippers | automatable, manufacturing, military, consumer_good, collectivizable
+		# electrics_industry_appliances, electrics_industry_radio, shipyard, samsung_digital_city | in steel, engines | out clippers | automatable, manufacturing, military, high_tech, consumer_good, collectivizable
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 265 }
 		set_variable = {
@@ -17095,6 +17153,7 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
 		set_variable = { name = te_pa_g_f_military value = 1 }
+		set_variable = { name = te_pa_g_f_high_tech value = 1 }
 		set_variable = { name = te_pa_g_f_consumer_good value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_tech_count value = 20 }
@@ -17206,7 +17265,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_sap }
-		# software_industry, railway, sap_headquarters | in engines, coal | out transportation | automatable, manufacturing, infrastructure, consumer_good, collectivizable
+		# software_industry, railway, sap_headquarters | in engines, coal | out transportation | automatable, manufacturing, high_tech, infrastructure, consumer_good, collectivizable
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 268 }
 		set_variable = {
@@ -17251,6 +17310,7 @@ te_pa_gen_assess = {
 		}
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_high_tech value = 1 }
 		set_variable = { name = te_pa_g_f_infrastructure value = 1 }
 		set_variable = { name = te_pa_g_f_consumer_good value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
@@ -17758,7 +17818,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_shopify }
-		# software_industry, network_infrastructure, highway, shopify_fulfillment_hub | in oil, automobiles | out transportation | automatable, manufacturing, infrastructure, consumer_good, collectivizable, subsidized
+		# software_industry, network_infrastructure, highway, shopify_fulfillment_hub | in oil, automobiles | out transportation | automatable, manufacturing, high_tech, infrastructure, consumer_good, collectivizable, subsidized
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 277 }
 		set_variable = {
@@ -17820,6 +17880,7 @@ te_pa_gen_assess = {
 		}
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_high_tech value = 1 }
 		set_variable = { name = te_pa_g_f_infrastructure value = 1 }
 		set_variable = { name = te_pa_g_f_consumer_good value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
@@ -17976,7 +18037,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_siemens_and_halske }
-		# electrics_industry, electrics_industry_appliances, siemens_erlangen_campus | in iron, rubber | out telephones | automatable, manufacturing, consumer_good, collectivizable, rm_industry_banned, rm_extraction_economy
+		# electrics_industry, electrics_industry_appliances, siemens_erlangen_campus | in iron, rubber | out telephones | automatable, manufacturing, high_tech, consumer_good, collectivizable, rm_industry_banned, rm_extraction_economy
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 280 }
 		set_variable = {
@@ -18019,6 +18080,7 @@ te_pa_gen_assess = {
 		}
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_high_tech value = 1 }
 		set_variable = { name = te_pa_g_f_consumer_good value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
@@ -18308,7 +18370,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_sony }
-		# electrics_industry_appliances, electronic_components_and_semiconductor_industry, art_academy, sony_pictures_studios | in paper | out fine_art | automatable, manufacturing, creative, consumer_good, collectivizable
+		# electrics_industry_appliances, electronic_components_and_semiconductor_industry, art_academy, sony_pictures_studios | in paper | out fine_art | automatable, manufacturing, high_tech, creative, consumer_good, collectivizable
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 285 }
 		set_variable = {
@@ -18365,6 +18427,7 @@ te_pa_gen_assess = {
 		}
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_high_tech value = 1 }
 		set_variable = { name = te_pa_g_f_creative value = 1 }
 		set_variable = { name = te_pa_g_f_consumer_good value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
@@ -18394,7 +18457,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_spacex }
-		# aerospace_industry, space_mine, spacex_starbase | in engines, tech_metals | out aeroplanes | automatable, manufacturing, collectivizable
+		# aerospace_industry, space_mine, spacex_starbase | in engines, tech_metals | out aeroplanes | automatable, manufacturing, high_tech, collectivizable
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 286 }
 		set_variable = {
@@ -18437,6 +18500,7 @@ te_pa_gen_assess = {
 		}
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_high_tech value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_tech_count value = 18 }
 		te_pa_gen_tech_check = { TECH = modern_management_techniques N = 96 R = 215 }
@@ -19091,7 +19155,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_tencent }
-		# software_industry, art_academy, network_infrastructure, tencent_seafront_towers | in paper | out fine_art | automatable, manufacturing, creative, infrastructure, consumer_good, collectivizable
+		# software_industry, art_academy, network_infrastructure, tencent_seafront_towers | in paper | out fine_art | automatable, manufacturing, high_tech, creative, infrastructure, consumer_good, collectivizable
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 297 }
 		set_variable = {
@@ -19150,6 +19214,7 @@ te_pa_gen_assess = {
 		}
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_high_tech value = 1 }
 		set_variable = { name = te_pa_g_f_creative value = 1 }
 		set_variable = { name = te_pa_g_f_infrastructure value = 1 }
 		set_variable = { name = te_pa_g_f_consumer_good value = 1 }
@@ -19182,7 +19247,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_tessier_ashpool }
-		# software_industry, network_infrastructure, mind_upload_nexus, tessier_ashpool_hq | in consumer_appliances, electronic_components | out digital_assets | automatable, manufacturing, infrastructure, consumer_good, collectivizable
+		# software_industry, network_infrastructure, mind_upload_nexus, tessier_ashpool_hq | in consumer_appliances, electronic_components | out digital_assets | automatable, manufacturing, high_tech, infrastructure, consumer_good, collectivizable
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 298 }
 		set_variable = {
@@ -19244,6 +19309,7 @@ te_pa_gen_assess = {
 		}
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_high_tech value = 1 }
 		set_variable = { name = te_pa_g_f_infrastructure value = 1 }
 		set_variable = { name = te_pa_g_f_consumer_good value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
@@ -19386,7 +19452,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_toyota }
-		# automotive_industry, robotics_industry, toyota_kaikan_plant | in engines, oil | out automobiles | automatable, manufacturing, consumer_good, collectivizable, rm_industry_banned, rm_extraction_economy
+		# automotive_industry, robotics_industry, toyota_kaikan_plant | in engines, oil | out automobiles | automatable, manufacturing, high_tech, consumer_good, collectivizable, rm_industry_banned, rm_extraction_economy
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 301 }
 		set_variable = {
@@ -19429,6 +19495,7 @@ te_pa_gen_assess = {
 		}
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_high_tech value = 1 }
 		set_variable = { name = te_pa_g_f_consumer_good value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
@@ -19527,7 +19594,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_tsmc }
-		# electronic_components_and_semiconductor_industry, advanced_material_fabricator, tsmc_fab_18 | in fertilizer, rubber | out electronic_components | automatable, manufacturing, collectivizable
+		# electronic_components_and_semiconductor_industry, advanced_material_fabricator, tsmc_fab_18 | in fertilizer, rubber | out electronic_components | automatable, manufacturing, high_tech, collectivizable
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 303 }
 		set_variable = {
@@ -19570,6 +19637,7 @@ te_pa_gen_assess = {
 		}
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_high_tech value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_tech_count value = 12 }
 		te_pa_gen_tech_check = { TECH = personal_appliances N = 113 R = 255 }
@@ -19626,7 +19694,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_tycho_manufacturing }
-		# aerospace_industry, space_elevator, advanced_material_fabricator, tycho_manufacturing_hq | in advanced_materials, electronic_components | out launch_capacity | automatable, manufacturing, infrastructure, collectivizable
+		# aerospace_industry, space_elevator, advanced_material_fabricator, tycho_manufacturing_hq | in advanced_materials, electronic_components | out launch_capacity | automatable, manufacturing, high_tech, infrastructure, collectivizable
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 305 }
 		set_variable = {
@@ -19684,6 +19752,7 @@ te_pa_gen_assess = {
 		}
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_high_tech value = 1 }
 		set_variable = { name = te_pa_g_f_infrastructure value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_tech_count value = 19 }
@@ -20058,7 +20127,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_vale }
-		# iron_mine, nickel_cobalt_mine, manganese_mine, bauxite_mine, copper_mine, potash_mine, ocean_mine, steel_mill, vale_carajas_mine | in tools | out iron | automatable, manufacturing, extraction, collectivizable, rm_industry_banned, rm_extraction_economy
+		# iron_mine, nickel_cobalt_mine, manganese_mine, bauxite_mine, copper_mine, potash_mine, ocean_mine, steel_mill, vale_carajas_mine | in tools | out iron | automatable, manufacturing, high_tech, extraction, collectivizable, rm_industry_banned, rm_extraction_economy
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 312 }
 		set_variable = {
@@ -20185,6 +20254,7 @@ te_pa_gen_assess = {
 		}
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_high_tech value = 1 }
 		set_variable = { name = te_pa_g_f_extraction value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
@@ -20317,7 +20387,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_verizon }
-		# network_infrastructure, electrics_industry, verizon_building | in iron, rubber | out telephones | automatable, manufacturing, infrastructure, consumer_good, collectivizable, rm_industry_banned, rm_extraction_economy
+		# network_infrastructure, electrics_industry, verizon_building | in iron, rubber | out telephones | automatable, manufacturing, high_tech, infrastructure, consumer_good, collectivizable, rm_industry_banned, rm_extraction_economy
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 314 }
 		set_variable = {
@@ -20362,6 +20432,7 @@ te_pa_gen_assess = {
 		}
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_high_tech value = 1 }
 		set_variable = { name = te_pa_g_f_infrastructure value = 1 }
 		set_variable = { name = te_pa_g_f_consumer_good value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
@@ -21056,7 +21127,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_yoyodyne_propulsion }
-		# aerospace_industry, antimatter_engine, antimatter_facility, yoyodyne_propulsion_hq | in advanced_materials, electronic_components | out antimatter | automatable, manufacturing, infrastructure, collectivizable
+		# aerospace_industry, antimatter_engine, antimatter_facility, yoyodyne_propulsion_hq | in advanced_materials, electronic_components | out antimatter | automatable, manufacturing, high_tech, infrastructure, collectivizable
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 325 }
 		set_variable = {
@@ -21114,6 +21185,7 @@ te_pa_gen_assess = {
 		}
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_high_tech value = 1 }
 		set_variable = { name = te_pa_g_f_infrastructure value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_tech_count value = 15 }

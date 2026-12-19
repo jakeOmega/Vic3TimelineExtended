@@ -473,10 +473,12 @@ te_pa_reach_value = {
 	max = 1
 }
 
-# Company scope. Market Power: Hold times Reach.
+# Company scope. Market Power: Hold times Reach, and a Data Platform's network effects on top (te_pa_dat_power_add,
+# te_pa_late_values.txt).
 te_pa_power_value = {
 	value = te_pa_v_hold
 	multiply = te_pa_v_reach
+	add = te_pa_dat_power_add
 	min = 0
 	max = 1
 }
@@ -569,6 +571,100 @@ te_pa_world_factor_now = {
 }
 
 # ---------------------------------------------------------------------------
+# The price level (#2747, the owner's rulings of 2026-12-18): what a point and an upkeep cost an actor, as a multiple of
+# their sums in 1836 pounds. Half is labour, at the actor's home country's price level (its GDP per person over the
+# world's in 1836); half is goods, at the world's development (the population-weighted median GDP per person over
+# 1836's), since an office of 2000 needs goods one of 1836 did not. The world factor (world GDP over 1836's) priced
+# every actor at the world's level, which a player holding 96-98% of world GDP late in a game set alone, so AI firms
+# were priced out of their holdings. A rich country's firm still buys more: its home level is far above the goods
+# half, so its income buys up to 1 / te_pa_price_labour_share times what the same income buys at the world's level.
+# The median moves only with the economies that hold half the world's people. Cached by the system's yearly pulse
+# (te_pa_price_cache): the median global (te_pa_goods_factor), each country's level a country variable
+# (te_pa_price_lvl). The world factor stays for a firm's size, its share of the world's GDP (te_pa_size_now).
+# ---------------------------------------------------------------------------
+
+# The owner's first guess ("half, but we can decide when we implement"): the labour share of the price.
+te_pa_price_labour_share = 0.5
+# The world's population at a new game's start, read from the owner's save of February 1, 1836 (1.14.5; the January
+# saves lack many countries' GDP): 1,023M, so 1836's world GDP per person (gm_world_gdp_1836 over it) is 0.395, as
+# the save's own 0.3944. Self-check price_base (te_pa_debug_price_base) logs the figure a new game reads.
+te_pa_world_pop_1836 = 1023000000
+# The population-weighted median GDP per person at a new game's start, from the same save: 0.2938 (Kandy; March's
+# 0.2957). Self-check price_base logs the figure a new game reads.
+te_pa_median_gdppc_1836 = 0.294
+
+# No scope: 1836's world GDP per person.
+te_pa_world_gdppc_1836 = {
+	value = gm_world_gdp_1836
+	divide = te_pa_world_pop_1836
+}
+
+# Country scope: its GDP per person now, 0 with no people.
+te_pa_gdppc_now = {
+	value = 0
+	if = {
+		limit = { total_population > 0 }
+		value = gdp
+		divide = total_population
+	}
+}
+
+# No scope: the goods half's multiple, the median GDP per person over 1836's (te_pa_price_cache's global
+# te_pa_goods_factor), 1 while unset.
+te_pa_goods_factor_value = {
+	value = 1
+	if = {
+		limit = { has_global_variable = te_pa_goods_factor }
+		value = global_var:te_pa_goods_factor
+	}
+}
+
+# No scope, te_pa_price_cache's median staged (te_pa_pc_med): it over 1836's, at least te_pa_world_factor_min.
+te_pa_goods_factor_now = {
+	value = 1
+	if = {
+		limit = { has_global_variable = te_pa_pc_med }
+		value = global_var:te_pa_pc_med
+		divide = te_pa_median_gdppc_1836
+	}
+	min = te_pa_world_factor_min
+}
+
+# No scope, te_pa_price_cache: half the people it counts (te_pa_pc_pop), 0 while unset.
+te_pa_pc_half_pop = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_pa_pc_pop }
+		value = global_var:te_pa_pc_pop
+		multiply = 0.5
+	}
+}
+
+# Country scope: its price level now, the labour half at its GDP per person over 1836's world figure and the goods
+# half at the world's, at least te_pa_world_factor_min.
+te_pa_price_lvl_now = {
+	value = te_pa_gdppc_now
+	divide = te_pa_world_gdppc_1836
+	multiply = te_pa_price_labour_share
+	add = {
+		value = 1
+		subtract = te_pa_price_labour_share
+		multiply = te_pa_goods_factor_value
+	}
+	min = te_pa_world_factor_min
+}
+
+# Country scope: its price level as the yearly pulse cached it (te_pa_price_lvl), or now for a country that has none
+# yet (one released since).
+te_pa_price_lvl_value = {
+	value = te_pa_price_lvl_now
+	if = {
+		limit = { has_variable = te_pa_price_lvl }
+		value = var:te_pa_price_lvl
+	}
+}
+
+# ---------------------------------------------------------------------------
 # Funds (company scope)
 # ---------------------------------------------------------------------------
 
@@ -654,6 +750,8 @@ te_pa_funds_year_firm = {
 	# capacity below is this year's worth times five, so it grows with them). Its concessions abroad
 	# no longer raise it (the Concessions track, C3): their hosts pay their subsidy at each concession's quarter.
 	multiply = te_pa_cartel_funds_factor
+	# The late-era holdings: a Launch Provider's share of its home's Space Program contracts (te_pa_late_values.txt).
+	multiply = te_pa_lch_funds_factor
 	if = { limit = { owner = { te_pa_private_ownership_ended = yes } } value = 0 }
 	min = 0
 }
@@ -1258,6 +1356,11 @@ te_pa_row_holdings_count = {
 	if = { limit = { has_variable = te_pa_r_lab var:te_pa_r_lab > 0 } add = 1 }
 	if = { limit = { has_variable = te_pa_r_found var:te_pa_r_found > 0 } add = 1 }
 	if = { limit = { has_variable = te_pa_r_cn_n var:te_pa_r_cn_n > 0 } add = 1 }
+	# The late-era holdings (te_pa_late_effects.txt), whose cards follow the seven slots.
+	if = { limit = { has_variable = te_pa_r_lch var:te_pa_r_lch > 0 } add = 1 }
+	if = { limit = { has_variable = te_pa_r_sec var:te_pa_r_sec > 0 } add = 1 }
+	if = { limit = { has_variable = te_pa_r_lob var:te_pa_r_lob > 0 } add = 1 }
+	if = { limit = { has_variable = te_pa_r_dat var:te_pa_r_dat > 0 } add = 1 }
 }
 
 # ---------------------------------------------------------------------------

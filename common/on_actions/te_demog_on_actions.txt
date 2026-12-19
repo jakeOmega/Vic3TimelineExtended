@@ -360,6 +360,24 @@ te_demog_country_monthly_on_action = {
 on_monthly_pulse = {
 	on_actions = {
 		te_demog_clock_on_action
+		te_demog_world_on_action
+	}
+}
+
+# No ROOT, the 1st of every calendar month: the world comparison, the first pulse of each calendar year while the
+# census runs (te_demog_world_effects.txt).
+te_demog_world_on_action = {
+	effect = {
+		if = {
+			limit = {
+				te_demog_cohorts_run = yes
+				OR = {
+					NOT = { has_global_variable = te_dg_world_year }
+					global_var:te_dg_world_year < te_history_current_year
+				}
+			}
+			te_demog_world_compare = yes
+		}
 	}
 }
 

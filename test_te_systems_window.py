@@ -813,7 +813,7 @@ class StripTest(unittest.TestCase):
         possible = _txt_block(_read(os.path.join(JE_DIR, "je_space_race.txt")).replace("\n\t", "\n"), "je_space_race_suborbital")
         possible = _txt_block(possible, "possible")
         for cond in ("has_technology_researched = rocketry", "modifier:country_sr_earth_orbit_program_bool = yes",
-                     "is_great_or_major_power = yes"):
+                     "sr_may_race = yes"):
             self.assertIn(cond, possible)
             self.assertIn(cond, sr)
         # The colonial entry's technology and its `possible`.

@@ -229,3 +229,34 @@ own entry runs. Setup: an overlord with a Colony or Protectorate subject that ho
 |---|---|---|
 | **The rule off.** Switch the Decolonization rule off mid-pact (inside the first 12 months, and once after). | The subject's term goes to 0 at once. The overlord's modifiers and its own term go within a month. After the first year the pact itself ends; inside it the pact may stay listed until the forced months run out, giving and costing nothing. | Costs stay: `decol_support_refresh_due` does not see them, or the on_action call moved under a rule gate. |
 | **An AI overlord.** Watch Britain or France in an observer run, 1950 to 1970. | An AI overlord offers support to a subject whose bar is under 50 when it can afford it, and ends it once the subject's bar is back at 80, or its own falls under 25. Supported subjects press their release buttons less often. A supported AI subject whose liberty desire reaches 75 breaks the pact (console `add_liberty_desire`). | Never offered: read `will_propose`'s gates against the overlord (income, infamy decay, its own bar). Offered and broken every year: the recovered line is too close to the offer's. |
+
+## Settler exodus (2026-12-18, proposal Decolonization 3)
+
+`decolonization.md` § Settler Exodus. A release or a lost war moves a share of the empire's people from the new country to the empire's capital, and the census books each move at both ends.
+
+### Checks
+
+| Check | Expect | If it fails |
+|---|---|---|
+| **The census pairs the move.** Under Demographics Full, release a territory with 100,000 or more of our people (Algeria from France, Kenya from Britain), then `event te_debug_demog.120` before the capital's next census step. | The capital lists `te_dg_rs_in` about the people the notice names; the new country's state lists `te_dg_rs_out` the same. After the step, the capital's net migration in the Census panel is not about minus the arrivals. | The counters are missing: `te_demog_has_census` failed on a state that changed hands (the source) or the capital. The arrivals are counted twice: the residual also read them, and the step's `te_demog_rs_take` did not run on them. |
+
+## Home rule (2026-12-19, proposal Decolonization 4)
+
+`decolonization.md` § Home Rule. Release a territory as our protectorate, from `.402` or a declaration's `.70`.
+
+### Self-checks
+
+| Name | What it checks | Where | If BROKEN |
+|---|---|---|---|
+| `decol_home_rule` | Once a game, right after the pact: the new country is our subject and a protectorate. | `decol_home_rule`, `decolonization.txt` | Home rule frees the territory outright. Make the pact a day later, from a hidden event on the empire that reads `decol_home_rule_of` on the new country. |
+
+## The pace of decolonization (2026-12-19, proposal Decolonization 1)
+
+`decolonization.md` § The Pace of Decolonization: Planned Full Decolonization in stages, a collapse's declarations with no Fight, declarations during the lockout, no fall with no territory left.
+
+### Checks
+
+| Check | Expect | If it fails |
+|---|---|---|
+| **The AI empires' shape.** An observer run, or the next play-test saves, 1930 to 1990: the release dates of the countries an empire frees (the evidence report's A4 reading: `recently_decolonized` days left). | No empire frees more than three countries on one day; Britain's and France's territories go over three or four decades; a collapse frees two or three; a country whose entry holds only subjects doesn't collapse. | One day with many: a stage of `decol_planned_step` forming several (a region), or a path this didn't touch (the Captains' Revolt's step-aside, `.75.a`). Faster than the model: the lockout's declarations, `decol_lockout_declaration_days`. |
+

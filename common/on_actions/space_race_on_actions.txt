@@ -3,6 +3,19 @@
 # Once a month per country (not per journal entry): the inactive-milestone
 # cleanup, the revolution backstop, the post-race dividend and a player's Space
 # Powers standings.
+# The yearly self-check sr_ai_space_solvency (sr_ai_mission_budget_effects.txt).
+on_yearly_pulse_country = {
+	on_actions = {
+		sr_ai_solvency_on_action
+	}
+}
+
+sr_ai_solvency_on_action = {
+	effect = {
+		sr_ai_space_solvency_self_check = yes
+	}
+}
+
 on_monthly_pulse_country = {
 	on_actions = {
 		space_race_on_action
@@ -325,5 +338,12 @@ on_yearly_events = {
 
 		# Space elevator synergy
 		7 = space_race_events.55
+
+		# === Mission profile events (owner's proposals, Space race 3) ===
+		# The first spacewalk (Orbital Flight)
+		8 = space_race_events.175
+
+		# Asteroid sample return (Deep-Space Probe, asteroid target)
+		10 = space_race_events.176
 	}
 }

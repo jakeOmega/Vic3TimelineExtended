@@ -1,0 +1,59 @@
+﻿# ============================================================================
+# SETTLER EXODUS — the numbers (proposal "Decolonization 3", approved 2026-12-18)
+#
+# When a territory leaves an empire, some of the empire's own people living there
+# go home: decol_settler_exodus in common/scripted_effects/decol_settler_effects.txt.
+# The rest are the new country's to answer for (decolonization_events.23).
+# Every figure is a first proposal for the play-test.
+# ============================================================================
+
+# The share of the empire's people in the new country's states who leave at
+# independence. A release (a grant, a Round Table, Planned Full
+# Decolonization, a collapse's concession, talks) sends a quarter home; a war
+# of independence the empire lost sends half (Algeria 1962: some nine in ten of
+# the pieds-noirs left within the year; Kenya and Rhodesia's settlers mostly
+# stayed for years after a negotiated end).
+decol_exodus_share_release = 0.25
+decol_exodus_share_war = 0.5
+
+# What the new country's answer (decolonization_events.23) sends on top, as a
+# share of those still there: "Our land, our people" a half, "Let each choose" a
+# fifth, "Guarantee their place" none.
+decol_exodus_share_pushed = 0.5
+decol_exodus_share_choice = 0.2
+
+# The share of those who arrive home who arrive as radicals: they lost homes,
+# land and jobs, and they blame the government that gave the territory away.
+decol_exodus_radical_share = 0.5
+
+# A pop moves only if this many of it would go: below it, a few people are left
+# where they are rather than made into a pop of a dozen at home.
+decol_exodus_min_take = 100
+
+# The new country hears of those who stayed (decolonization_events.23) only if
+# at least this many did.
+decol_exodus_event_min_stayed = 10000
+
+# Pop scope, inside decol_settler_exodus: the people of this pop who go now.
+# $SHARE$ is passed in as local decol_ex_share.
+decol_exodus_take = {
+	value = total_size
+	multiply = local_var:decol_ex_share
+	round = yes
+}
+
+# State scope (the empire's capital), inside decol_settler_exodus once a pop has
+# moved: the share of this culture's people here to make radicals, so that
+# about decol_exodus_radical_share of the arrivals turn radical. Locals
+# decol_ex_take (the arrivals) and decol_ex_at_home (this culture's people here
+# after the move).
+decol_exodus_radical_fraction = {
+	value = local_var:decol_ex_take
+	multiply = decol_exodus_radical_share
+	divide = {
+		value = local_var:decol_ex_at_home
+		min = 1
+	}
+	min = 0
+	max = 1
+}

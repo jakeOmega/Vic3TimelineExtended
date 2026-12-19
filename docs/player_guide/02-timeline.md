@@ -226,7 +226,7 @@ view. Each system also needs its game rule, and some have further conditions.
 | Intergovernmental Organizations | 6 | The United Nations journal entry; the Power Bloc Headquarters and the Peace Palace | [The United Nations](10-united-nations.md) |
 | Decolonization | 6 | The colonial empire journal entry | [Colonial empires and decolonization](12-decolonization.md) |
 | Nuclear Weapons | 6 | The nuclear program | [Nuclear weapons](14-nuclear.md) |
-| Rocketry | 6 | The first space race milestone, for great and major powers | [The space race](16-space.md) |
+| Rocketry | 6 | The first space race milestone, for every recognized country | [The space race](16-space.md) |
 | Combined Arms | 6 | The Gathering Storm, the world war journal entry, for great powers | [Military and war](13-military.md) |
 | Civil Rights Movement | 7 | The civil rights journal entry | [Social movements](07-social-movements.md) |
 | Automated Surveillance or Cybersecurity | 9 | The digital rights journal entry | [Social movements](07-social-movements.md) |

@@ -369,3 +369,30 @@ te_pa_sc_size_share_now = {
 	multiply = 1000
 	divide = gm_world_gdp_1836
 }
+
+# Self-check price_base (#2747, te_pa_debug_price_base): a new game's first price cache, in 1836, against the two
+# first-guess constants the price level rests on (te_pa_world_pop_1836, te_pa_median_gdppc_1836). Each read's ratio
+# to its constant; OK while both lie from te_pa_sc_pb_low to te_pa_sc_pb_high.
+te_pa_sc_pb_low = 0.8
+te_pa_sc_pb_high = 1.25
+# No scope, inside te_pa_price_cache (te_pa_pc_pop and te_pa_pc_med staged): the world's population read over the
+# constant, and the median read over its constant; 0 while unstaged.
+te_pa_sc_pb_pop_ratio = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_pa_pc_pop }
+		value = global_var:te_pa_pc_pop
+		divide = te_pa_world_pop_1836
+	}
+}
+te_pa_sc_pb_med_ratio = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_pa_pc_med }
+		value = global_var:te_pa_pc_med
+		divide = te_pa_median_gdppc_1836
+	}
+}
+# Self-check pa_works_hq_input (#2760, te_pa_wk_sc_input): readings a market's other buyers swamp before the check
+# gives up with INCONCLUSIVE.
+te_pa_sc_wk_in_tries = 5
