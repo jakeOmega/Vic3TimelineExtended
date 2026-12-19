@@ -561,3 +561,31 @@ te_pa_sc_off_gap = {
 		if = { limit = { global_var:te_pa_sc_off_fell < global_var:te_pa_sc_off_sum } multiply = -1 }
 	}
 }
+
+# ---------------------------------------------------------------------------
+# The fade of company towns and trading posts (the design's § "Company towns and trading posts fade"): each loses this
+# much ceiling for each of the five late holdings' technologies its home holds, up to te_pa_ceiling_fade_most. A
+# term of its own in each ceiling (te_pa_ct_town_fade_value, te_pa_workforce_values.txt; te_pa_ct_cn_fade_value,
+# te_pa_abroad_values.txt), so the hover names it; one above its new ceiling wears down as any holding does.
+# ---------------------------------------------------------------------------
+
+te_pa_ceiling_fade_step = 10
+te_pa_ceiling_fade_most = 30
+
+# Country scope: how many of the five technologies it holds (Mass Media, Computer Networks, Globalization, Rapid
+# Deployment Forces, Space Exploration).
+te_pa_late_tech_count = {
+	value = 0
+	if = { limit = { has_technology_researched = mass_media } add = 1 }
+	if = { limit = { has_technology_researched = computer_networks } add = 1 }
+	if = { limit = { has_technology_researched = globalization } add = 1 }
+	if = { limit = { has_technology_researched = rapid_deployment_forces } add = 1 }
+	if = { limit = { has_technology_researched = space_exploration } add = 1 }
+}
+# Country scope: the term, 0 or less.
+te_pa_ceiling_fade_value = {
+	value = te_pa_late_tech_count
+	multiply = te_pa_ceiling_fade_step
+	max = te_pa_ceiling_fade_most
+	multiply = -1
+}

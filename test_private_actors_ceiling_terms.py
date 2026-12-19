@@ -184,6 +184,8 @@ class Evaluator:
             return v.split(":", 1)[1] in f.laws
         if key == "has_variable":
             return v in f.vars
+        if key == "has_technology_researched":
+            return f"tech:{v}" in f.triggers
         if key == "te_pa_org_h_open":
             return dict((k, vv) for k, _o, vv in items(v))["H"] in f.open
         if key == "any_scope_held_interest_marker":
@@ -206,6 +208,15 @@ class Evaluator:
 
 def clamp(x, lo, hi):
     return max(lo, min(hi, x))
+
+
+# The late-era holdings' technologies: each the home holds takes 10 off a company town's and a trading post's ceiling,
+# up to 30 (te_pa_ceiling_fade_value, te_pa_late_values.txt).
+LATE_TECHS = ("mass_media", "computer_networks", "globalization", "rapid_deployment_forces", "space_exploration")
+
+
+def fade(f) -> float:
+    return -min(10 * sum(f"tech:{t}" in f.triggers for t in LATE_TECHS), 30)
 
 
 def cut(pressure, bare):
@@ -247,6 +258,10 @@ def sample(rng: random.Random):
         laws.add(econ)
     if econ in ("law_command_economy", "law_cooperative_ownership"):
         triggers.add("te_pa_private_ownership_ended")
+    # the late-era holdings' five technologies, which fade towns and trading posts
+    for tech in LATE_TECHS:
+        if rng.random() < 0.4:
+            triggers.add(f"tech:{tech}")
     if ip in ("law_no_ip_protection", "law_open_source_innovation"):
         triggers.add("te_pa_ip_no_edge")
     variables = {f"te_pa_rv_{h}" for h in ("cartel", "press", "town", "lab", "org", "cell") if rng.random() < 0.7}
@@ -278,6 +293,8 @@ def sample(rng: random.Random):
         "te_pa_found_state": 1,
         # the Security Contractor's concessions held (te_pa_ct_sec_cn_value)
         "te_pa_v_cn_n": rng.choice((0, 1, 2, 3)),
+        # a concession (1) or a trading post (2), the slot's kind
+        "te_pa_cn_w_kind": rng.choice((1, 2)),
         # the actor's Entrenchment: an organization's clout raises its open body's ceiling 3 a point (the privileges
         # spec § 8.2, te_pa_pv_clout_ceiling_value)
         "te_pa_gen_pv_entr_value": rng.choice((0, 0, 1, 2, 2.5, 3.25)),
@@ -314,7 +331,7 @@ def old_ceiling(h, f: Facts, e: dict) -> float:
         bare = 40 + post + e["te_pa_v_town_emp"]
         if e["te_pa_town_harsh"] == 1 and "te_pa_town_capped_law" in f.triggers:
             bare = min(bare, 40)
-        bare = clamp(bare, 0, 100)
+        bare = clamp(bare + fade(f), 0, 100)
         return bare - cut(rv, bare)
     if h == "lab":
         ip = 20 if "law_strict_ip_protection" in laws else -20 if "te_pa_ip_no_edge" in f.triggers else 0
@@ -365,7 +382,8 @@ def old_ceiling(h, f: Facts, e: dict) -> float:
     if h == "cn":
         basis = e.get("te_pa_cn_w_basis", 0) if "te_pa_cn_w_basis" in f.vars else 0
         legal = 20 if 1 <= basis <= 3 else 10 if basis == 4 else 0
-        return clamp(40 + post + legal + 4 * f.interest - 15 * ("te_pa_pv_scr" in f.vars), 0, 100)
+        post_fade = fade(f) if e.get("te_pa_cn_w_kind") == 2 else 0
+        return clamp(40 + post + legal + 4 * f.interest - 15 * ("te_pa_pv_scr" in f.vars) + post_fade, 0, 100)
     raise AssertionError(h)
 
 

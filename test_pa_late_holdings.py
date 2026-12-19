@@ -299,5 +299,33 @@ class OffshoreSubsidiaryTest(unittest.TestCase):
         self.assertIn("te_pa_fv_hostile = yes", close)
 
 
+class FadeTest(unittest.TestCase):
+    """Company towns and trading posts lose 10 ceiling a late technology held, up to 30."""
+
+    def test_the_fade_value(self):
+        values = read(VALUES)
+        self.assertEqual(number(values, "te_pa_ceiling_fade_step"), 10)
+        self.assertEqual(number(values, "te_pa_ceiling_fade_most"), 30)
+        techs = re.findall(r"has_technology_researched = (\w+)", block(values, "te_pa_late_tech_count"))
+        self.assertEqual(
+            sorted(techs),
+            sorted(["mass_media", "computer_networks", "globalization", "rapid_deployment_forces", "space_exploration"]),
+        )
+        fade = block(values, "te_pa_ceiling_fade_value")
+        self.assertIn("max = te_pa_ceiling_fade_most", fade)
+        self.assertLess(fade.index("max ="), fade.index("multiply = -1"))
+
+    def test_the_town_and_the_trading_post_carry_the_term(self):
+        town = read("common/script_values/te_pa_workforce_values.txt")
+        self.assertIn("add = te_pa_ct_town_fade_value", block(town, "te_pa_ct_town_raw"))
+        abroad = read("common/script_values/te_pa_abroad_values.txt")
+        self.assertIn("add = te_pa_ct_cn_fade_value", block(abroad, "te_pa_ct_cn_raw"))
+        # a trading post only, not a concession
+        self.assertIn("var:te_pa_cn_w_kind ?= 2", block(abroad, "te_pa_ct_cn_fade_value"))
+        strength = read(STRENGTH)
+        self.assertIn("H = town T = fade", block(strength, "te_pa_ct_terms_town"))
+        self.assertIn("T = fade", block(strength, "te_pa_ct_cn_terms"))
+
+
 if __name__ == "__main__":
     unittest.main()

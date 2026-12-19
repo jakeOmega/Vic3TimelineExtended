@@ -1096,13 +1096,13 @@ wears down 5 a year. The ceiling starts at 40, 20 higher for a Favored firm and
 | Press | 20 higher under Protected Speech, 10 under Right of Assembly, 20 lower under Censorship; higher the more its law at stake weighs on its sector |
 | Foundation | Higher with an executive of a reforming, humanitarian or religious bent, lower with a market-liberal or authoritarian one; 20 higher in a state where fewer than half can read |
 | Laboratory | 20 higher with a Ministry of Science and under Strict IP Protection, 20 lower under Minimal IP Protection or Open Source Innovation |
-| Company Town | Up to 20 higher by the firm's share of the building levels in the town's state, the full 20 at half or more; a harsh one no more than 40 under Worker Protections or Right to Associate |
+| Company Town | Up to 20 higher by the firm's share of the building levels in the town's state, the full 20 at half or more; a harsh one no more than 40 under Worker Protections or Right to Associate; 10 lower for each of Mass Media, Computer Networks, Globalization, Rapid Deployment Forces and Space Exploration you have researched, up to 30 |
 | Launch Provider | 20 higher while you run a Space Program and 20 higher with Reusable Rocketry; 0 without a Space Program |
 | Security Contractor | 10 higher for each concession its firm holds, up to 20, and 10 higher while you are at war |
 | Lobbying Office | 20 higher with no electoral finance law, 10 under Unregulated Donations, 10 lower under Donation Limits, 20 lower under Publicly Funded Elections |
 | Data Platform | 20 higher under Intrusive Surveillance, 10 under Minimal Privacy Protection, 20 lower under Strong Privacy Rights; 10 lower under Net Neutrality |
 | Offshore Subsidiary | 20 higher under Laissez-Faire, 20 lower under Command Economy or Cooperative Ownership; 20 lower under Investment Screening, 10 lower under Special Oversight |
-| Concession | 20 higher on your subject, Investment Rights or your power bloc's Foreign Investment, 10 on Corporate Concessions, and 4 higher where you have an interest in its region |
+| Concession | 20 higher on your subject, Investment Rights or your power bloc's Foreign Investment, 10 on Corporate Concessions, and 4 higher where you have an interest in its region; a trading post 10 lower for each of those five late technologies its firm's country has researched, up to 30 |
 
 A launch provider is a late-era holding: once you have Space Exploration and a
 Space Program, an aerospace, electronics or arms firm can found one, first among
