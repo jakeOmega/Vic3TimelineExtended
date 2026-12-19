@@ -34,7 +34,7 @@ template te_nation_list_international {
 
 ### What the judicial_independence row's score gives now.
 template te_nation_row_judicial_independence {
-	visible = "[Or(Or(EqualTo_string(TimedModifier.GetName, Localize('te_jud_algorithmic_capture')), EqualTo_string(TimedModifier.GetName, Localize('te_jud_unelected_authority'))), Or(EqualTo_string(TimedModifier.GetName, Localize('te_jud_votes_legitimacy')), EqualTo_string(TimedModifier.GetName, Localize('te_judicial_independence'))))]"
+	visible = "[Or(Or(EqualTo_string(TimedModifier.GetName, Localize('te_jud_algorithmic_capture')), Or(EqualTo_string(TimedModifier.GetName, Localize('te_jud_literate_public')), EqualTo_string(TimedModifier.GetName, Localize('te_jud_unelected_authority')))), Or(EqualTo_string(TimedModifier.GetName, Localize('te_jud_votes_legitimacy')), Or(EqualTo_string(TimedModifier.GetName, Localize('te_jud_wartime')), EqualTo_string(TimedModifier.GetName, Localize('te_judicial_independence')))))]"
 }
 
 ### What the algorithmic_mandate row's score gives now.

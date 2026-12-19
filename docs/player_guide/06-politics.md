@@ -181,8 +181,11 @@ In Judiciary, each law sets a ceiling for **Judicial Independence**, a score
 from 0 to 100: 10 for Executive Tribunals, 40 for Religious Courts, 60 for
 Algorithmic Jurisprudence, 70 for Statutory Courts and 100 for Constitutional
 Review and Judicial Supremacy, halved under Autocracy, Single-Party State and
-Algorithmic Governance. The score rises 4 a year toward the ceiling and falls
-10 a year above it. At 100 it gives +10 legitimacy, half a point off credit
+Algorithmic Governance. Each year the score rises toward the ceiling by its
+growth and falls 10 above it. Every court law gives a growth of 4; a free press,
+a voting law, Guaranteed Liberties and a literate public add to it, while
+censorship, a secret police and war take from it. Below zero growth the score
+falls even under its ceiling. At 100 it gives +10 legitimacy, half a point off credit
 standing, 10% more Capitalist investment and calmer losers of law changes.
 Executive Tribunals give authority and override capacity. Statutory Courts give
 an elected government legitimacy from votes and an unelected one authority.
@@ -661,7 +664,7 @@ stronger option also needs authority income above its own cost.
 | Force the law through, consequences be damned | 4 | 750 | +50 amenability, +25% success, three quarters fewer stalls, two more setbacks, 35% faster, jumps one enactment phase | Opposition −5 approval, −10 legitimacy, more radicals, some upper-strata radicals at once, capacity −3 |
 
 Each option also lowers Judicial Independence by 5, 10 or 20. That loss
-doesn't fade: the score climbs back at its usual 4 a year. Under Constitutional
+doesn't fade: the score climbs back at its usual yearly growth. Under Constitutional
 Review or Judicial Supremacy the law then goes to the courts, which may strike
 it down (see [Laws on state power and information](#laws-on-state-power-and-information)).
 
