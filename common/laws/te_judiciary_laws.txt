@@ -109,6 +109,16 @@ law_statutory_courts = {
 			add = 750
 		}
 
+		# A minor power in debt wants courts lenders trust (the score lowers
+		# its credit standing premium).
+		if = {
+			limit = {
+				NOT = { te_jud_paper_court = yes }
+				country_rank < rank_value:major_power
+				scaled_debt > 0.25
+			}
+			add = 20
+		}
 		# Half while the country holds an unreformed social law (#1877 trap 4, te_ai_law_weight_values.txt).
 		multiply = te_ai_mod_law_group_factor
 		add = te_ai_mod_law_group_offset
@@ -147,6 +157,22 @@ law_constitutional_review = {
 			add = 750
 		}
 
+		# By regime (item 4 of the 2026-12-18 proposals): a government that
+		# answers to nobody wants no court that could strike its laws down.
+		if = {
+			limit = { te_jud_paper_court = yes }
+			multiply = 0.2
+		}
+		# A minor power in debt wants courts lenders trust (the score lowers
+		# its credit standing premium).
+		if = {
+			limit = {
+				NOT = { te_jud_paper_court = yes }
+				country_rank < rank_value:major_power
+				scaled_debt > 0.25
+			}
+			add = 20
+		}
 		# Half while the country holds an unreformed social law (#1877 trap 4, te_ai_law_weight_values.txt).
 		multiply = te_ai_mod_law_group_factor
 		add = te_ai_mod_law_group_offset
@@ -196,6 +222,12 @@ law_judicial_supremacy = {
 			add = 750
 		}
 
+		# By regime (item 4 of the 2026-12-18 proposals): a government that
+		# answers to nobody wants no court that could strike its laws down.
+		if = {
+			limit = { te_jud_paper_court = yes }
+			multiply = 0.2
+		}
 		# Half while the country holds an unreformed social law (#1877 trap 4, te_ai_law_weight_values.txt).
 		multiply = te_ai_mod_law_group_factor
 		add = te_ai_mod_law_group_offset
