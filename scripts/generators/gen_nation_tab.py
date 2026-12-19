@@ -156,7 +156,7 @@ SECTIONS = {
     "science_and_space": (
         # Space race milestones (first and later), the probe's data, the dividend
         "sr_first_*", "sr_suborbital", "sr_orbital", "sr_moon_landing", "sr_moon_base",
-        "sr_mars_landing", "sr_interstellar_probe", "sr_probe", "sr_probe_*_data",
+        "sr_mars_landing", "sr_interstellar_probe", "sr_probe", "sr_probe_*_data", "sr_probe_*_data_shared",
         "sr_commercial_space_dividend",
         # Orbital debris and its clearance
         "te_orbital_debris", "te_debris_*",
