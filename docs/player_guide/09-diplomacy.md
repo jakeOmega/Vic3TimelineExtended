@@ -134,7 +134,8 @@ treaty](14-nuclear.md#the-nuclear-arms-limitation-treaty)).
 The aid and influence articles are how power blocs extend their reach. All but
 Request Influence and Reduce Subject Liberty need a principle in your bloc. In
 the aid articles the donor must outrank the recipient, pays a running cost and
-gains leverage over it, and relations improve.
+gains leverage over it, and relations improve. Where the draft sets an amount,
+the leverage and the relations are the same whatever it is.
 
 | Article | Offered by | What it does |
 |---|---|---|
@@ -144,9 +145,9 @@ gains leverage over it, and relations improve.
 | Education Aid | A more literate member | +10% education access for a recipient with a weak Ministry of Education or none. |
 | Healthcare Aid | A member with a Ministry of Health at level 3+ | For a recipient with a weak health system: +1 standard of living and, under Demographics' Full setting, 10 points of health care access, faster spread of medicine and some treatment of infection even without the technologies; without it, −5% mortality. |
 | Security Aid | A member with a Ministry of Public Safety at level 3+ | −20% turmoil effects and lower liberty desire for a recipient with weak policing. |
-| Development Assistance | A member | +2 standard of living for the lower strata of a recipient whose primary cultures average below 15. |
-| Modernization Aid | A member with more technologies and a Ministry of Science at level 2+ | The recipient gains technology spread; the donor loses weekly innovation. |
-| Extensive Modernization Aid | A member with a Ministry of Science at level 4+ | Four times Modernization Aid, which it requires. |
+| Development Assistance | A member | At an aid level of 1 to 5 set in the draft, +2 to +6 standard of living for the lower strata of a recipient whose primary cultures average below 15. Each level above 1 costs the donor 50 influence a week. |
+| Modernization Aid | A member with more technologies and a Ministry of Science at level 2+ | The donor gives 25 to 100 weekly innovation, set in the draft, and the recipient gains as much technology spread. |
+| Extensive Modernization Aid | A member with a Ministry of Science at level 4+ | The same at 100 to 400. It requires Modernization Aid. |
 | Reduce Subject Liberty | A subject, to its overlord | Lowers the subject's liberty desire. The overlord pays its influence. |
 
 The remaining articles belong to systems with chapters of their own.
