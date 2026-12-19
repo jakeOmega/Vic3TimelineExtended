@@ -5,7 +5,8 @@
 
 # State scope: order one level here for the state's owner, at nd_mf_level_cost
 # from the treasury; ready in nd_mf_build_weeks_total weeks, or at once with
-# READY = yes (the seeding, and the ICBM project's first field). Another
+# READY = yes (the seeding, the ICBM project's first fields, and a player's
+# free levels). Another
 # order in the same state restarts its countdown. A field left by an earlier
 # owner is cleared first.
 nd_mf_add_level = {
@@ -82,8 +83,18 @@ nd_mf_weekly = {
 		set_global_variable = { name = nd_mf_seeded value = yes }
 		every_country = {
 			limit = { nd_has_icbm_leg = yes }
-			nd_mf_place = { COUNT = nd_mf_seed_levels READY = yes }
+			nd_mf_first_fields = yes
 		}
+	}
+	# A player's free levels left unplaced when an AI takes the country over:
+	# the AI's rule places them.
+	if = {
+		limit = {
+			is_ai = yes
+			has_variable = nd_mf_free_levels
+		}
+		nd_mf_place = { COUNT = var:nd_mf_free_levels READY = yes }
+		remove_variable = nd_mf_free_levels
 	}
 	set_variable = { name = nd_mf_cap value = 0 }
 	set_variable = { name = nd_mf_levels_total value = 0 }
@@ -194,5 +205,20 @@ nd_mf_place = {
 			max = 1
 			nd_mf_add_level = { READY = $READY$ }
 		}
+	}
+}
+
+# Country scope: a country's first fields, ready, at the seeding or when its
+# ICBM project fields the leg: nd_mf_seed_levels levels (one per 10 warheads,
+# at least one). The AI's rule places an AI's; a player gets them as free
+# levels to place where it chooses (owner, 2026-12-19): each Build on a state's
+# Missile Field tile spends one, ready at once and at no cost.
+nd_mf_first_fields = {
+	if = {
+		limit = { is_ai = yes }
+		nd_mf_place = { COUNT = nd_mf_seed_levels READY = yes }
+	}
+	else = {
+		set_variable = { name = nd_mf_free_levels value = nd_mf_seed_levels }
 	}
 }
