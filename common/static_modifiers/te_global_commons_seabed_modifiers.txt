@@ -68,3 +68,40 @@ te_seabed_policy_unilateral_display = {
 	country_seabed_naval_weight_mult = 1
 	country_seabed_unilateral_relations_add = -10
 }
+
+# The narrative events (te_seabed.4 to .8; docs/systems/mod_systems/
+# global_commons.md § "Narrative events"). Timed, from the events' options
+# only, so none needs a refresh site.
+
+# A Rich Field (te_seabed.4.a): on the state's Deep-Sea Mine.
+te_seabed_rich_field = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	building_throughput_add = 0.2
+}
+
+# Lost at Sea (te_seabed.5.a): the fleet stood down for the inquiry, on the
+# state's Deep-Sea Mine.
+te_seabed_tender_inquiry = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_negative.dds
+	building_throughput_add = -0.15
+}
+
+# A survey of another country's claims (te_seabed.6.a, te_seabed.7.c): the
+# survey's data, on each side that keeps it.
+te_seabed_survey_data = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+	country_weekly_innovation_mult = 0.03
+}
+
+# A protest at a survey of our claims (te_seabed.7.a).
+te_seabed_claims_upheld = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_prestige_mult = 0.03
+}
+
+# A spill at a nodule-processing plant left to its insurers (te_seabed.8.b):
+# on the state.
+te_seabed_spill_damage = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
+	building_group_bg_fishing_throughput_add = -0.2
+}
