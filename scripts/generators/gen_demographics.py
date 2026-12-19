@@ -2041,7 +2041,7 @@ def constants(o):
         "residual_noise_share": P.RESIDUAL_NOISE_SHARE,
         "labour_female_min": P.LABOUR_FEMALE_SHARE_MIN, "labour_female_max": P.LABOUR_FEMALE_SHARE_MAX,
         "family_base": P.FAMILY_BASE, "women_worker_parity": P.WOMEN_WORKER_PARITY,
-        "chain_step": P.CHAIN_STEP, "chain_cap": P.CHAIN_CAP,
+        "chain_step": P.CHAIN_STEP, "chain_cap": P.CHAIN_CAP, "labour_floor": P.LABOUR_FLOOR,
         "crisis_at_war": P.CRISIS_AT_WAR,
         "on_top_scale_min": P.ON_TOP_SCALE_MIN, "on_top_factor_min": P.ON_TOP_FACTOR_MIN,
         "window_start_weight": P.WINDOW_START_WEIGHT,
