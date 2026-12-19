@@ -644,7 +644,7 @@ For review; each is a number or a choice the owner may want to move:
    than adding a modifier to it; whether that effect starts an enactment from an event option is a play-test item.
 
 The owner's ruling (2026-12-18): calls 1, 2 and 4 to 7 stand, to be rebalanced later if play shows a need. Call 3
-changes: the tax code's Force Through opens a challenge, at a high strike-down threshold (built separately).
+changes: the tax code's Force Through opens a challenge, at a high strike-down threshold (§ 15.2).
 
 ## 15. Later work (2026-12-18 proposals)
 
@@ -667,3 +667,12 @@ other source moves as before. The sources, each on its own law's tooltip or in t
 
 Below the ceiling the score grows by the line, never past the ceiling; above it, it falls 10 or by the line if lower.
 A negative line erodes the score under its ceiling too, never below 0. The sizes are this PR's calls.
+
+### 15.2 The tax code's Force Through opens a challenge
+
+Call 3 of § 14.4, ruled 2026-12-18 at a threshold of 80. Under a court that reviews forced laws, Force Through
+(`te_tax_force_into`) records the rates the bill changes and the rates in force, and once the bill's due month has
+come and a rate it changed still stands, the case is filed (`te_jud_case_kind` 2) and ruled on 180 days later. A bill
+that changes no rate, or one that never commenced, is dropped. Struck down at a score of 80 or more: comply sets each
+rate that still stands to return next month to the rate in force when the bill was forced, through the code's own
+sunset; the bill's goods, relief and customs changes stand. Defy and pack are as for a forced law.
