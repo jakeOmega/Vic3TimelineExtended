@@ -68,3 +68,18 @@ te_seabed_policy_unilateral_display = {
 	country_seabed_naval_weight_mult = 1
 	country_seabed_unilateral_relations_add = -10
 }
+
+# The basin's grade (item 2 of the 2026-12-18 proposals; global_commons.md
+# § "Basin grades"): a unit building modifier on the state's Deep-Sea Mine,
+# one for each sign, applied with multiplier = the grade as a fraction
+# (var:te_seabed_grade_x or its absolute value, kept on the state). Its one
+# refresh site is te_seabed_refresh_long_haul, beside Long-Haul.
+te_seabed_basin_grade_rich = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	building_throughput_add = 1
+}
+
+te_seabed_basin_grade_poor = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_negative.dds
+	building_throughput_add = -1
+}

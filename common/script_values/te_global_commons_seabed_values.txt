@@ -498,6 +498,166 @@ te_seabed_long_haul_mult = {
 	max = 1
 }
 
+# ---- The basins' grades (item 2 of the 2026-12-18 proposals) ----
+# global_commons.md § "Basin grades". A basin's grade, in whole percent of
+# the Deep-Sea Mine's throughput: its designed lean below plus a roll of -5
+# to +5 at game start (te_seabed_roll_trait). The Pacific is the baseline,
+# the Arctic the richest ground, the Southern Ocean the hardest. The spread
+# stays small: royalties and the holding fee value a level at the fixed
+# te_seabed_level_output_value, so a wide spread would make them drift from
+# what a level makes. Mirrored in seabed_model.TRAIT_LEAN.
+te_seabed_trait_lean_pacific = 0
+te_seabed_trait_lean_atlantic = -3
+te_seabed_trait_lean_indian = 3
+te_seabed_trait_lean_arctic = 8
+te_seabed_trait_lean_southern = -5
+
+# State scope: the grade of the state's basin as a fraction (0.03 for +3%),
+# 0 with no basin or before the roll. Read by te_seabed_refresh_long_haul.
+te_seabed_state_grade = {
+	value = 0
+	if = {
+		limit = {
+			var:te_seabed_basin ?= 1
+			has_global_variable = te_seabed_trait_pacific
+		}
+		value = global_var:te_seabed_trait_pacific
+	}
+	if = {
+		limit = {
+			var:te_seabed_basin ?= 2
+			has_global_variable = te_seabed_trait_atlantic
+		}
+		value = global_var:te_seabed_trait_atlantic
+	}
+	if = {
+		limit = {
+			var:te_seabed_basin ?= 3
+			has_global_variable = te_seabed_trait_indian
+		}
+		value = global_var:te_seabed_trait_indian
+	}
+	if = {
+		limit = {
+			var:te_seabed_basin ?= 4
+			has_global_variable = te_seabed_trait_arctic
+		}
+		value = global_var:te_seabed_trait_arctic
+	}
+	if = {
+		limit = {
+			var:te_seabed_basin ?= 5
+			has_global_variable = te_seabed_trait_southern
+		}
+		value = global_var:te_seabed_trait_southern
+	}
+	divide = 100
+}
+
+# Country scope: a basin's grade as this country knows it, in whole percent:
+# the grade once surveyed (te_seabed_reveal_trait), else 0. The panel's hover
+# and the AI's lease table read it, so neither acts on what a player of the
+# same country couldn't see.
+te_seabed_grade_known_pacific = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_seabed_surveyed_pacific
+			has_global_variable = te_seabed_trait_pacific
+		}
+		value = global_var:te_seabed_trait_pacific
+	}
+}
+
+# 1 once this country has surveyed the basin, else 0 (the hover's switch).
+te_seabed_surveyed_disp_pacific = {
+	value = 0
+	if = {
+		limit = { has_variable = te_seabed_surveyed_pacific }
+		value = 1
+	}
+}
+
+te_seabed_grade_known_atlantic = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_seabed_surveyed_atlantic
+			has_global_variable = te_seabed_trait_atlantic
+		}
+		value = global_var:te_seabed_trait_atlantic
+	}
+}
+
+# 1 once this country has surveyed the basin, else 0 (the hover's switch).
+te_seabed_surveyed_disp_atlantic = {
+	value = 0
+	if = {
+		limit = { has_variable = te_seabed_surveyed_atlantic }
+		value = 1
+	}
+}
+
+te_seabed_grade_known_indian = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_seabed_surveyed_indian
+			has_global_variable = te_seabed_trait_indian
+		}
+		value = global_var:te_seabed_trait_indian
+	}
+}
+
+# 1 once this country has surveyed the basin, else 0 (the hover's switch).
+te_seabed_surveyed_disp_indian = {
+	value = 0
+	if = {
+		limit = { has_variable = te_seabed_surveyed_indian }
+		value = 1
+	}
+}
+
+te_seabed_grade_known_arctic = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_seabed_surveyed_arctic
+			has_global_variable = te_seabed_trait_arctic
+		}
+		value = global_var:te_seabed_trait_arctic
+	}
+}
+
+# 1 once this country has surveyed the basin, else 0 (the hover's switch).
+te_seabed_surveyed_disp_arctic = {
+	value = 0
+	if = {
+		limit = { has_variable = te_seabed_surveyed_arctic }
+		value = 1
+	}
+}
+
+te_seabed_grade_known_southern = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_seabed_surveyed_southern
+			has_global_variable = te_seabed_trait_southern
+		}
+		value = global_var:te_seabed_trait_southern
+	}
+}
+
+# 1 once this country has surveyed the basin, else 0 (the hover's switch).
+te_seabed_surveyed_disp_southern = {
+	value = 0
+	if = {
+		limit = { has_variable = te_seabed_surveyed_southern }
+		value = 1
+	}
+}
+
 # ---- Country reads (country scope) ----
 
 # Unbuilt shares, summed.
