@@ -184,6 +184,9 @@ nd_apply_posture_modifiers = {
 # PULSES
 # ----------------------------------------------------------------------------
 nd_weekly_update = {
+	# ---- missile fields: orders due, the sums nd_fields_icbms and the
+	# upkeep read (nuclear_missile_field_effects.txt) ------------------------
+	nd_mf_weekly = yes
 	# ---- reach (rework spec §7): rebuilt before anything reads it ------------
 	nd_reach_refresh = yes
 	save_scope_as = nd_bn_self
@@ -1016,6 +1019,21 @@ nd_delivery_remove_legs = {
 	if = {
 		limit = { has_variable = nd_icbms_fielded }
 		remove_variable = nd_icbms_fielded
+	}
+	# The missile fields go with the leg (nuclear_missile_field_effects.txt).
+	every_scope_state = {
+		limit = { has_variable = nd_mf_owner }
+		while = {
+			limit = { has_variable = nd_mf_owner }
+			nd_mf_remove_level = yes
+		}
+	}
+	if = {
+		limit = { has_variable = nd_mf_cap }
+		remove_variable = nd_mf_cap
+		remove_variable = nd_mf_units
+		remove_variable = nd_mf_levels_total
+		remove_variable = nd_mf_building_total
 	}
 	if = {
 		limit = { has_variable = nd_subs_fielded }

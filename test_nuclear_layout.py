@@ -1297,7 +1297,7 @@ class TestForcesDisplay(unittest.TestCase):
             self.assertEqual(" ".join(_value_body(name).split()),
                              f"value = 0 scope:nd_sv_enemy = {{ add = {inner} }}", name)
         self.assertEqual(" ".join(gh._strip_comments(_value_body("nd_k_ratio_force_part")).split()),
-                         "value = 0 if = { limit = { nd_fields_icbms = yes } value = nd_icbm_force_k_ratio }")
+                         "value = nd_icbm_force_k_ratio_now")
         self.assertEqual(" ".join(gh._strip_comments(_value_body("nd_k_ratio_tech_part")).split()),
                          "value = nd_k_ratio subtract = 1 subtract = nd_k_ratio_force_part min = 0")
 
@@ -1391,7 +1391,9 @@ class TestOthersDelivery(unittest.TestCase):
         cls.markup = {n: _drawn(cls.view, cls.types, n) for n in cls.view.open}
 
     def test_the_display_values_read_only_the_triggers(self):
-        for leg, trigger in (("icbms", "nd_fields_icbms"), ("subs", "nd_fields_missile_submarines")):
+        # The ICBM display reads the leg, not whether a missile field stands:
+        # a field's existence stays secret (2026-12-19 missile fields spec § 5).
+        for leg, trigger in (("icbms", "nd_has_icbm_leg"), ("subs", "nd_fields_missile_submarines")):
             with self.subTest(leg=leg):
                 body = _value_body(f"nd_display_leg_{leg}")
                 self.assertRegex(body, rf"value = 0\s+if = \{{\s+limit = \{{ {trigger} = yes \}}\s+value = 1\s+\}}")
@@ -1485,8 +1487,12 @@ class TestProjectsArePrivate(unittest.TestCase):
         derived = _true_state()
         for name in ("nd_focus_is_warheads", "nd_focus_is_icbms", "nd_focus_is_submarines"):
             self.assertIn(name, derived, name)
-        for name in ("nd_fields_icbms", "nd_fields_missile_submarines", "nd_display_leg_icbms", "nd_display_leg_subs"):
+        for name in ("nd_has_icbm_leg", "nd_fields_missile_submarines", "nd_display_leg_icbms",
+                     "nd_display_leg_subs"):
             self.assertNotIn(name, derived, name)
+        # Whether the ICBMs are ready reads the missile fields, which are private
+        # (2026-12-19 missile fields spec § 5): the public displays read the leg.
+        self.assertIn("nd_fields_icbms", derived)
 
 
 class WideTest(unittest.TestCase):
@@ -1593,7 +1599,7 @@ TRUE_VARS = re.compile(
     r"\b(nuclear_weapon_stockpile|nuclear_weapon_program_progress|nuclear_weapons_program_funding"
     r"|nd_readiness\w*|nd_survivability|nd_reliability|nd_strain|nd_upkeep_weekly_cached"
     r"|nd_warhead_ceiling|nd_dismantle_\w+|nd_safeguards|nd_hardening|nd_loose_\w+|nd_custody_\w+|nd_ar_\w+"
-    r"|nd_prog_focus|nd_proj_\w+)\b")
+    r"|nd_prog_focus|nd_proj_\w+|nd_mf_\w+)\b")
 # A bare name in a script body: a script value, trigger or scripted GUI it may call (not var:x, x.y).
 _NAME_REF = re.compile(r"(?<![:.\w])([a-z_]\w*)\b")
 # A key another country's panel renders that may name one of the estimate's two script values, and

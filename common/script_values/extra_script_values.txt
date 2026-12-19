@@ -776,7 +776,7 @@ nuclear_program_display_attack_rating = {
 			NOT = { nd_icbm_force_declared_reads = yes }
 			nd_fields_icbms = yes
 		}
-		add = nd_icbm_force_attack_success
+		add = nd_icbm_force_attack_success_now
 	}
 	# The +1 nuclear_strike_attack_rating adds for an arsenal held without
 	# the technology, shown only to a country that holds one (the panel is
@@ -810,7 +810,7 @@ nuclear_strike_attack_rating = {
 			NOT = { nd_icbm_force_declared_reads = yes }
 			nd_fields_icbms = yes
 		}
-		add = nd_icbm_force_attack_success
+		add = nd_icbm_force_attack_success_now
 	}
 }
 
@@ -1322,6 +1322,16 @@ temperature_anomaly_display = {
 		subtract = gw_aerosol_mask
 		min = 0
 	}
+}
+
+# The same, without the floor: what Climate Dislocation reads
+# (climate_dislocation_values.txt). Injection alone never masks more than the
+# warming there is, so the two differ only once a nuclear war's dust pushes the
+# mask past it (gw_reflector_max): the world is then colder than 1836, which no
+# harm of warming should read as warming, but farms built for a warmer world do.
+gw_felt_temperature_signed = {
+	value = gw_unmasked_temperature
+	subtract = gw_aerosol_mask
 }
 
 gw_emission_multiplier_script_value = {

@@ -104,7 +104,7 @@ class TestStrikeOddsWithoutTheTechnology(unittest.TestCase):
             rating,
             f"value = {RAW_MODIFIER} if = {{ limit = {{ nd_lacks_weapon_technology = yes }} add = 1 }} "
             "if = { limit = { NOT = { nd_icbm_force_declared_reads = yes } nd_fields_icbms = yes } "
-            "add = nd_icbm_force_attack_success }")
+            "add = nd_icbm_force_attack_success_now }")
         self.assertEqual(squash(block(self.triggers, "nd_lacks_weapon_technology")),
                          "NOT = { has_technology_researched = nuclear_weapons }",
                          "with the technology the value is the modifier unchanged")
