@@ -1,4 +1,4 @@
-\uFEFF# ============================================================================
+﻿# ============================================================================
 # A BACKER'S STAKE (decolonization_events.24-.26)
 # A great power that armed a colony's rebels (.74.b) keeps a stake when the war
 # ends, scaled by what it sent (var:decol_iw_stake_sent, counted by the monthly
