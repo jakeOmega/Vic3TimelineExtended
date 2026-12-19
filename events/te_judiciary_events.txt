@@ -134,6 +134,24 @@ te_judiciary_events.3 = {
 				desc = te_judiciary_events.3.d_tax
 			}
 			triggered_desc = {
+				trigger = {
+					exists = scope:te_jud_docket_case
+					scope:te_jud_struck_law ?= { law_type = { is_same_law_group_as = law_type:law_moderate_data_privacy } }
+				}
+				desc = te_judiciary_events.3.d_docket_privacy
+			}
+			triggered_desc = {
+				trigger = {
+					exists = scope:te_jud_docket_case
+					scope:te_jud_struck_law ?= { law_type = { is_same_law_group_as = law_type:law_multicultural } }
+				}
+				desc = te_judiciary_events.3.d_docket_citizenship
+			}
+			triggered_desc = {
+				trigger = { exists = scope:te_jud_docket_case }
+				desc = te_judiciary_events.3.d_docket
+			}
+			triggered_desc = {
 				trigger = { always = yes }
 				desc = te_judiciary_events.3.d
 			}
@@ -161,6 +179,11 @@ te_judiciary_events.3 = {
 				save_scope_as = te_jud_struck_law
 			}
 			var:te_jud_case_replaced ?= { save_scope_as = te_jud_restored_type }
+		}
+		# A case of the courts' own (te_jud_docket_note): a law that cut rights.
+		if = {
+			limit = { var:te_jud_case_kind ?= 3 }
+			save_scope_value_as = { name = te_jud_docket_case value = yes }
 		}
 		te_jud_close_case = yes
 	}
@@ -192,8 +215,19 @@ te_judiciary_events.3 = {
 			text = te_jud_gain_5_tt
 			te_jud_gain = { AMOUNT = 5 }
 		}
+		# The AI's answers (item 4 of the 2026-12-18 proposals) weigh the regime
+		# and the score: an elected government and a strong court comply; an
+		# unelected one defies or, with authority to spare, packs.
 		ai_chance = {
 			base = 3
+			modifier = {
+				trigger = { te_holds_elections = yes }
+				add = 4
+			}
+			modifier = {
+				trigger = { te_jud_display >= 70 }
+				add = 3
+			}
 		}
 	}
 
@@ -217,6 +251,14 @@ te_judiciary_events.3 = {
 				trigger = { legitimacy > 75 }
 				add = 1
 			}
+			modifier = {
+				trigger = { NOT = { te_holds_elections = yes } }
+				add = 3
+			}
+			modifier = {
+				trigger = { te_jud_display >= 80 }
+				factor = 0.5
+			}
 		}
 	}
 
@@ -232,6 +274,20 @@ te_judiciary_events.3 = {
 			modifier = {
 				trigger = { authority > 1000 }
 				add = 2
+			}
+			modifier = {
+				trigger = {
+					NOT = { te_holds_elections = yes }
+					authority > 500
+				}
+				add = 2
+			}
+			modifier = {
+				trigger = {
+					te_holds_elections = yes
+					te_jud_display >= 80
+				}
+				factor = 0.5
 			}
 		}
 	}
@@ -251,6 +307,10 @@ te_judiciary_events.4 = {
 				desc = te_judiciary_events.4.d_tax
 			}
 			triggered_desc = {
+				trigger = { exists = scope:te_jud_docket_case }
+				desc = te_judiciary_events.4.d_docket
+			}
+			triggered_desc = {
 				trigger = { always = yes }
 				desc = te_judiciary_events.4.d
 			}
@@ -261,6 +321,10 @@ te_judiciary_events.4 = {
 			triggered_desc = {
 				trigger = { exists = scope:te_jud_tax_case }
 				desc = te_judiciary_events.4.f_tax
+			}
+			triggered_desc = {
+				trigger = { exists = scope:te_jud_docket_case }
+				desc = te_judiciary_events.4.f_docket
 			}
 			triggered_desc = {
 				trigger = { always = yes }
@@ -288,6 +352,10 @@ te_judiciary_events.4 = {
 				limit = { type = root.var:te_jud_case_law }
 				save_scope_as = te_jud_struck_law
 			}
+		}
+		if = {
+			limit = { var:te_jud_case_kind ?= 3 }
+			save_scope_value_as = { name = te_jud_docket_case value = yes }
 		}
 		te_jud_close_case = yes
 	}
