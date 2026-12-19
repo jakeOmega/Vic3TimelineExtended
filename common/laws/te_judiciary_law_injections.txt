@@ -34,3 +34,106 @@ INJECT:law_single_party_state = {
 		country_court_challenges_ignored_bool = yes
 	}
 }
+
+# ======================================================================
+#  JUDICIARY — the score's yearly growth (item 5 of the 2026-12-18
+#  proposals). Every court law gives +4 (te_judiciary_laws.txt); these
+#  laws move it, and te_jud_refresh adds the literate public and the war
+#  (te_jud_literate_public, te_jud_wartime). Liquid Democracy, a mod law,
+#  carries its line inline (extra_laws.txt).
+# ======================================================================
+
+# A free press.
+INJECT:law_protected_speech = {
+	modifier = {
+		country_judicial_independence_growth_add = 2
+	}
+}
+
+INJECT:law_right_of_assembly = {
+	modifier = {
+		country_judicial_independence_growth_add = 1
+	}
+}
+
+INJECT:law_censorship = {
+	modifier = {
+		country_judicial_independence_growth_add = -1
+	}
+}
+
+INJECT:law_outlawed_dissent = {
+	modifier = {
+		country_judicial_independence_growth_add = -2
+	}
+}
+
+
+# Elected government: every voting law (te_holds_elections, less Anarchy, which elects no one).
+INJECT:law_landed_voting = {
+	modifier = {
+		country_judicial_independence_growth_add = 1
+	}
+}
+
+INJECT:law_wealth_voting = {
+	modifier = {
+		country_judicial_independence_growth_add = 1
+	}
+}
+
+INJECT:law_census_voting = {
+	modifier = {
+		country_judicial_independence_growth_add = 1
+	}
+}
+
+INJECT:law_universal_suffrage = {
+	modifier = {
+		country_judicial_independence_growth_add = 1
+	}
+}
+
+INJECT:law_labour_suffrage = {
+	modifier = {
+		country_judicial_independence_growth_add = 1
+	}
+}
+
+
+# Internal security: liberties guaranteed, or a political police. Variants carry their own modifier blocks, so each is injected.
+INJECT:law_guaranteed_liberties = {
+	modifier = {
+		country_judicial_independence_growth_add = 1
+	}
+}
+
+INJECT:law_secret_police = {
+	modifier = {
+		country_judicial_independence_growth_add = -2
+	}
+}
+
+INJECT:law_shinsengumi = {
+	modifier = {
+		country_judicial_independence_growth_add = -2
+	}
+}
+
+INJECT:law_third_section = {
+	modifier = {
+		country_judicial_independence_growth_add = -2
+	}
+}
+
+INJECT:law_okhrana = {
+	modifier = {
+		country_judicial_independence_growth_add = -2
+	}
+}
+
+INJECT:law_extraordinary_commission = {
+	modifier = {
+		country_judicial_independence_growth_add = -2
+	}
+}
