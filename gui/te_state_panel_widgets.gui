@@ -2773,6 +2773,16 @@ types te_state_panel_widget_types
 
 				blockoverride "rows" {
 					te_state_tile_row = {
+						visible = "[GreaterThan_CFixedPoint(State.GetOwner.MakeScope.ScriptValue('nd_mf_free_levels_left'), '(CFixedPoint)0')]"
+						blockoverride "row_label" {
+							text = "TE_STATE_MF_ROW_FREE"
+						}
+						blockoverride "row_value" {
+							text = "TE_STATE_MF_ROW_FREE_VALUE"
+						}
+					}
+
+					te_state_tile_row = {
 						blockoverride "row_label" {
 							text = "TE_STATE_MF_ROW_LEVELS"
 						}

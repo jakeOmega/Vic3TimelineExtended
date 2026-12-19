@@ -248,6 +248,15 @@ nd_mf_seed_levels = {
 	min = 1
 }
 
+# A player's free levels still to place (nd_mf_first_fields).
+nd_mf_free_levels_left = {
+	value = 0
+	if = {
+		limit = { has_variable = nd_mf_free_levels }
+		value = var:nd_mf_free_levels
+	}
+}
+
 # The Forces row (nuclear panel): the cover as a whole percent.
 nd_mf_display_cover_pct = {
 	value = nd_mf_cover

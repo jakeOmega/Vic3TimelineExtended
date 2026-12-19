@@ -15,8 +15,26 @@ nd_mf_build_sgui = {
 	}
 	ai_is_valid = { always = no }
 	effect = {
-		custom_tooltip = nd_mf_build_tt
-		hidden_effect = { nd_mf_add_level = { READY = no } }
+		# A player's free levels (nd_mf_first_fields) go first: ready at once,
+		# at no cost.
+		if = {
+			limit = { owner = { nd_mf_free_levels_left > 0 } }
+			custom_tooltip = nd_mf_build_free_tt
+			hidden_effect = {
+				nd_mf_add_level = { READY = yes }
+				owner = {
+					change_variable = { name = nd_mf_free_levels subtract = 1 }
+					if = {
+						limit = { nd_mf_free_levels_left <= 0 }
+						remove_variable = nd_mf_free_levels
+					}
+				}
+			}
+		}
+		else = {
+			custom_tooltip = nd_mf_build_tt
+			hidden_effect = { nd_mf_add_level = { READY = no } }
+		}
 	}
 }
 
