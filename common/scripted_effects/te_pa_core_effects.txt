@@ -4919,6 +4919,7 @@ te_pa_price_cache = {
 		}
 		change_global_variable = { name = te_pa_pc_pop add = total_population }
 	}
+	# Walks every element, richest first: the running sum finds the median, so no position, min or max.
 	ordered_country = {
 		limit = {
 			total_population > 0
