@@ -430,12 +430,12 @@ nd_field_leg = {
 # deployment isn't use. ROOT is the fielder.
 nd_leg_notices_icbms = {
 	save_scope_as = nd_leg_fielder
-	# The project's first missile fields, ready, where the AI's rule puts them
-	# (nuclear_missile_field_effects.txt); a player can move them. Before the
-	# world's fields are seeded, the seeding places them.
+	# The project's first missile fields, ready: the AI's rule places an AI's,
+	# a player gets them as free levels to place (nd_mf_first_fields). Before
+	# the world's fields are seeded, the seeding gives them.
 	if = {
 		limit = { has_global_variable = nd_mf_seeded }
-		nd_mf_place = { COUNT = nd_mf_seed_levels READY = yes }
+		nd_mf_first_fields = yes
 	}
 	if = {
 		limit = { NOT = { has_global_variable = nd_headline_icbms_fielded } }
