@@ -369,3 +369,7 @@ te_pa_sc_size_share_now = {
 	multiply = 1000
 	divide = gm_world_gdp_1836
 }
+
+# Self-check pa_works_hq_input (#2760, te_pa_wk_sc_input): readings a market's other buyers swamp before the check
+# gives up with INCONCLUSIVE.
+te_pa_sc_wk_in_tries = 5
