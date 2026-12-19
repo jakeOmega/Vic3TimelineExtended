@@ -4230,10 +4230,16 @@ te_pa_resume = {
 		te_pa_month_shift = { VAR = te_pa_lab_again }
 	}
 	# The late-era holdings (te_pa_late_effects.txt): the wait before a firm founds another Launch Provider
-	# (te_pa_lch_again) moves on by the gap, like the laboratory's.
+	# (te_pa_lch_again) or Security Contractor (te_pa_sec_again) moves on by the gap, like the laboratory's.
 	every_company = {
-		limit = { has_variable = te_pa_lch_again }
+		limit = {
+			OR = {
+				has_variable = te_pa_lch_again
+				has_variable = te_pa_sec_again
+			}
+		}
 		te_pa_month_shift = { VAR = te_pa_lch_again }
+		te_pa_month_shift = { VAR = te_pa_sec_again }
 	}
 	# Task 8: a relief line's term and payments, the wait before another petition, the Boldness swing
 	# (te_pa_relief_effects.txt).

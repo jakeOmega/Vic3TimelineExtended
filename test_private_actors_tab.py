@@ -145,7 +145,7 @@ class WidthTest(_Budget, unittest.TestCase):
         self.assertIn('tooltip = "te_pa_det_share_tt"', row)
         self.assertIn("te_pa_page_power_read", row)
         # the chips in one line under the goal: all eight at 16, 1 between, inside the cell (the seventh holding kind's,
-        # and the late-era holdings' Launch Provider)
+        # and one for all the late-era holdings)
         chip = _type_body(self.gui, "te_pa_holding_chip")
         self.assertIn("size = { 16 16 }", chip)
         chips = _type_body(self.gui, "te_pa_holding_chips")
@@ -468,7 +468,7 @@ class StructureTest(unittest.TestCase):
                                                                                                         "stand", "fv")),
                                                                   *(f"te_pa_hold_{h}_open" for h in (
                                                                       "cartel", "reg", "press", "town", "lab", "found",
-                                                                      "cn", "lc", "lch")),
+                                                                      "cn", "lc", "lch", "sec")),
                                                                   # the owner, 2026-12-09: Goals, Market Power and
                                                                   # Boldness, and a movement's Aims and Militancy, each
                                                                   # close to a head line on a flag of its own

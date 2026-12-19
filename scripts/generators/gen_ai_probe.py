@@ -1081,6 +1081,9 @@ PA_LEDGER = {
     280: ("opportunistic", "founds a launch provider"),
     281: ("outcome", "no longer keeps a launch provider"),
     282: ("routine", "stops paying for its launch provider"),
+    283: ("opportunistic", "founds a security contractor"),
+    284: ("outcome", "no longer keeps a security contractor"),
+    285: ("routine", "stops paying for its security contractor"),
 }
 # The counters Z2 prints (te_aip_n_pa_<name>), flows since the country's last report: one a tier, the lines of a code
 # PA_LEDGER lacks, and the secret lines (KNOWN 0) among all of them.

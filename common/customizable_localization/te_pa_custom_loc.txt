@@ -2357,6 +2357,18 @@ te_pa_ledger_line = {
 		localization_key = te_pa_ledger_verb_282
 	}
 	text = {
+		trigger = { var:te_pa_l_verb ?= 283 }
+		localization_key = te_pa_ledger_verb_283
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 284 }
+		localization_key = te_pa_ledger_verb_284
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 285 }
+		localization_key = te_pa_ledger_verb_285
+	}
+	text = {
 		localization_key = te_pa_ledger_verb_unknown
 	}
 }
@@ -5073,14 +5085,23 @@ te_pa_pol_pt_ask_text = {
 te_pa_row_retrench = {
 	type = container
 	random_valid = no
-	# The late-era holdings' stages are fractions below the press's (te_pa_late_values.txt), shown between 1 and 2.
+	# The late-era holdings' stages are fractions below the press's (te_pa_late_values.txt), shown between 1 and 2:
+	# the Launch Provider's 0.1, then the Security Contractor's 0.2.
 	text = {
 		trigger = {
 			has_variable = te_pa_r_retrench
 			var:te_pa_r_retrench > 1
-			var:te_pa_r_retrench < 2
+			var:te_pa_r_retrench < 1.15
 		}
 		localization_key = te_pa_retrench_line_late
+	}
+	text = {
+		trigger = {
+			has_variable = te_pa_r_retrench
+			var:te_pa_r_retrench >= 1.15
+			var:te_pa_r_retrench < 2
+		}
+		localization_key = te_pa_retrench_line_late_2
 	}
 	text = {
 		trigger = { var:te_pa_r_retrench ?= 2 }
