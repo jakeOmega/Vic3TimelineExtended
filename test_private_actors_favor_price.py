@@ -45,7 +45,7 @@ CARRIERS = {NEOCAM: carried("common/laws/*.txt", NEOCAM, FIELD),
 # each request's base value and the value of its own terms (te_pa_fv_<req>_against)
 BASES = {"ease": "te_pa_fv_ease_base_value", "down": "te_pa_fv_down_base", "back": "te_pa_fv_back_base",
          "gov": "te_pa_fv_gov_base", "inv": "te_pa_fv_inv_base", "peace": "te_pa_fv_peace_base",
-         "leave": "te_pa_fv_leave_base", "share": "te_pa_fv_share_base", "drop": "te_pa_fv_drop_base"}
+         "leave": "te_pa_fv_leave_base", "share": "te_pa_fv_share_base", "drop": "te_pa_fv_drop_base", "wd": "te_pa_fv_wd_base"}
 LAW_SETS = {"none": (), "Neocameralism": (NEOCAM,), "Contracted Administration": (CONTRACTED,),
             "both": (NEOCAM, CONTRACTED)}
 

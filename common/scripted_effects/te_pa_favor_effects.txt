@@ -2538,3 +2538,26 @@ te_pa_fv_drop_do = {
 	}
 	te_pa_move_ask_clear = yes
 }
+
+# Withdraw from a Concession (company scope, the firm; scope:te_pa_home the government, scope:te_pa_ab_row the
+# concession's row). Only on the concession the row names, read again at the click (te_pa_ab_row_stands): the
+# Involvement it built is taken back and it closes (line 121 in both ledgers), as a Forbid's Comply does, with no
+# Grievance and no ladder.
+te_pa_fv_wd_do = {
+	if = {
+		limit = { te_pa_ab_row_stands = yes }
+		scope:te_pa_ab_row = {
+			var:te_pa_ab_state ?= {
+				if = {
+					limit = { scope:te_pa_ab_row = { var:te_pa_ab_n ?= 1 } }
+					te_pa_pr_take_back = { N = 1 }
+					te_pa_cn_close = { N = 1 VERB = 121 }
+				}
+				else = {
+					te_pa_pr_take_back = { N = 2 }
+					te_pa_cn_close = { N = 2 VERB = 121 }
+				}
+			}
+		}
+	}
+}

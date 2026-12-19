@@ -2539,5 +2539,37 @@ types te_pa_card_types
 			default_format = "#R"
 			text = "[SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_ab_expel'), '(CFixedPoint)1' ), 'te_pa_aw_cn_row_expel', SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_ab_st'), '(CFixedPoint)2' ), 'te_pa_aw_status_above', SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_ab_st'), '(CFixedPoint)3' ), 'te_pa_aw_status_no_basis', 'te_pa_aw_status_unpaid' ) ) )]"
 		}
+		### Brief item 7: Withdraw from a Concession, a Favor request, on the
+		### government's own firm's concession (te_pa_fv_wd_sgui).
+		flowcontainer = {
+			using = te_own_country_only
+			direction = vertical
+			ignoreinvisible = yes
+
+			flowcontainer = {
+				visible = "[Not( GetMetaPlayer.IsObserver )]"
+				direction = vertical
+				ignoreinvisible = yes
+
+				button = {
+					using = default_button_action
+					size = { 160 24 }
+					datacontext = "[GetScriptedGui('te_pa_fv_wd_sgui')]"
+					visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_ab_row', ScriptContainer.MakeScope ).End )]"
+					enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_ab_row', ScriptContainer.MakeScope ).End )]"
+					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_ab_row', ScriptContainer.MakeScope ).End )]"
+					tooltip = "te_pa_fv_wd_btn_tt"
+
+					textbox = {
+						parentanchor = center
+						align = center|nobaseline
+						autoresize = yes
+						max_width = 152
+						using = te_pa_fontsize_row
+						text = "te_pa_fv_wd_btn"
+					}
+				}
+			}
+		}
 	}
 }
