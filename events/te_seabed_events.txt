@@ -103,3 +103,319 @@ te_seabed.3 = {
 		custom_tooltip = te_seabed.3.a.tt
 	}
 }
+
+# ============================================================================
+# Narrative events (docs/systems/mod_systems/global_commons.md § "Narrative
+# events"). Drawn from te_seabed_story_on_action, once a year at 15% with a
+# ten-year shared cooldown, each once a nation; the pool's trigger reads the
+# rule, the technology and a worked mine, so the events carry no trigger.
+# ============================================================================
+
+# A Rich Field: the mine's crews have found ground well above the survey's
+# grade. Work it for a temporary throughput bonus, or sell the survey.
+te_seabed.4 = {
+	type = country_event
+	placement = scope:te_sb_story_state
+
+	title = te_seabed.4.t
+	desc = te_seabed.4.d
+	flavor = te_seabed.4.f
+
+	event_image = { video = "middleeast_engineer_blueprint" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+
+	duration = 3
+
+	immediate = {
+		random_scope_state = {
+			limit = { te_seabed_story_mine_state = yes }
+			save_scope_as = te_sb_story_state
+		}
+	}
+
+	option = {
+		name = te_seabed.4.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_seabed.4.a.tt
+			scope:te_sb_story_state = {
+				b:building_ocean_mine ?= {
+					add_modifier = {
+						name = te_seabed_rich_field
+						days = te_seabed_rich_field_days
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 10
+		}
+	}
+
+	option = {
+		name = te_seabed.4.b
+		add_treasury = sv_treasury_event_medium
+		ai_chance = {
+			base = 5
+			modifier = {
+				trigger = { scaled_debt > 0.5 }
+				add = 10
+			}
+		}
+	}
+}
+
+# Lost at Sea: a support vessel of the mine went down with her crew. Every
+# answer costs: output while the fleet stands down, or the trade unions'
+# approval.
+te_seabed.5 = {
+	type = country_event
+	placement = scope:te_sb_story_state
+
+	title = te_seabed.5.t
+	desc = te_seabed.5.d
+	flavor = te_seabed.5.f
+
+	event_image = { video = "unspecific_steam_ship" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	duration = 3
+
+	immediate = {
+		random_scope_state = {
+			limit = { te_seabed_story_mine_state = yes }
+			save_scope_as = te_sb_story_state
+		}
+	}
+
+	option = {
+		name = te_seabed.5.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_seabed.5.a.tt
+			scope:te_sb_story_state = {
+				b:building_ocean_mine ?= {
+					add_modifier = {
+						name = te_seabed_tender_inquiry
+						days = te_seabed_tender_inquiry_days
+					}
+				}
+			}
+		}
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ai_chance = {
+			base = 10
+		}
+	}
+
+	option = {
+		name = te_seabed.5.b
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = {
+			base = 5
+		}
+	}
+}
+
+# Their Claims on Our Charts: the precursor (the actor chooses first). A
+# claimant may send a research ship to chart another country's worked field
+# in a basin where it claims too. Charting gives it the survey's data and
+# costs relations; only that choice sends te_seabed.7 to the field's owner.
+te_seabed.6 = {
+	type = country_event
+	placement = scope:te_sb_story_state
+
+	title = te_seabed.6.t
+	desc = te_seabed.6.d
+	flavor = te_seabed.6.f
+
+	event_image = { texture = "gfx/event_pictures/law_of_sea_maritime.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	duration = 3
+
+	immediate = {
+		random_country = {
+			limit = { te_seabed_story_survey_victim = yes }
+			save_scope_as = te_sb_story_victim
+			# Held from the asking, whatever the answer (event_creation_guide.md,
+			# the precursor pattern's cooldowns), so two actors can't pick it.
+			set_variable = { name = te_seabed_story_surveyed days = 3650 }
+			random_scope_state = {
+				limit = {
+					te_seabed_story_mine_state = yes
+					te_seabed_story_actor_claims_here = yes
+				}
+				save_scope_as = te_sb_story_state
+			}
+		}
+		save_scope_as = te_sb_story_actor
+	}
+
+	option = {
+		name = te_seabed.6.a
+		remove_modifier = te_seabed_survey_data
+		add_modifier = {
+			name = te_seabed_survey_data
+			days = te_seabed_survey_data_days
+			is_decaying = yes
+		}
+		change_relations = {
+			country = scope:te_sb_story_victim
+			value = -10
+		}
+		scope:te_sb_story_victim = {
+			trigger_event = { id = te_seabed.7 days = 3 }
+		}
+		ai_chance = {
+			base = 10
+			modifier = {
+				trigger = { has_diplomatic_pact = { who = scope:te_sb_story_victim type = rivalry } }
+				add = 10
+			}
+			modifier = {
+				trigger = { scope:te_sb_story_victim = { is_in_same_power_bloc = root } }
+				factor = 0.2
+			}
+		}
+	}
+
+	option = {
+		name = te_seabed.6.b
+		# REVIEWED 2026-12-18 (no_effect_option): declining is the choice; the tooltip says nothing changes
+		default_option = yes
+		custom_tooltip = te_seabed.6.b.tt
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+# A Survey Ship Off Our Claims: the field's owner hears of the actor's
+# charting (te_seabed.6.a). Protest, let it be, or share the survey.
+te_seabed.7 = {
+	type = country_event
+	placement = scope:te_sb_story_state
+
+	title = te_seabed.7.t
+	desc = te_seabed.7.d
+	flavor = te_seabed.7.f
+
+	event_image = { texture = "gfx/event_pictures/law_of_sea_maritime.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	duration = 3
+
+	option = {
+		name = te_seabed.7.a
+		change_relations = {
+			country = scope:te_sb_story_actor
+			value = -20
+		}
+		add_modifier = {
+			name = te_seabed_claims_upheld
+			days = te_seabed_claims_upheld_days
+			is_decaying = yes
+		}
+		ai_chance = {
+			base = 10
+			modifier = {
+				trigger = { has_diplomatic_pact = { who = scope:te_sb_story_actor type = rivalry } }
+				add = 10
+			}
+		}
+	}
+
+	option = {
+		name = te_seabed.7.b
+		# REVIEWED 2026-12-18 (no_effect_option): letting the survey be is the choice; the tooltip says nothing changes
+		default_option = yes
+		custom_tooltip = te_seabed.7.b.tt
+		ai_chance = {
+			base = 10
+		}
+	}
+
+	option = {
+		name = te_seabed.7.c
+		add_treasury = {
+			value = sv_treasury_event_small
+			multiply = -1
+		}
+		change_relations = {
+			country = scope:te_sb_story_actor
+			value = 15
+		}
+		remove_modifier = te_seabed_survey_data
+		add_modifier = {
+			name = te_seabed_survey_data
+			days = te_seabed_survey_data_days
+			is_decaying = yes
+		}
+		ai_chance = {
+			base = 5
+			modifier = {
+				trigger = { scaled_debt > 0.5 }
+				factor = 0.2
+			}
+		}
+	}
+}
+
+# A Spill at the Processing Plant: an accident, so both answers cost: the
+# cleanup's bill, or the fishing on the state's coast for some years.
+te_seabed.8 = {
+	type = country_event
+	placement = scope:te_sb_story_state
+
+	title = te_seabed.8.t
+	desc = te_seabed.8.d
+	flavor = te_seabed.8.f
+
+	event_image = { texture = "gfx/event_pictures/oil_spill_disaster.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_fire.dds"
+
+	duration = 3
+
+	immediate = {
+		random_scope_state = {
+			limit = { te_seabed_story_mine_state = yes }
+			save_scope_as = te_sb_story_state
+		}
+	}
+
+	option = {
+		name = te_seabed.8.a
+		add_treasury = {
+			value = sv_treasury_event_medium
+			multiply = -1
+		}
+		ai_chance = {
+			base = 10
+			modifier = {
+				trigger = { scaled_debt > 0.5 }
+				factor = 0.2
+			}
+		}
+	}
+
+	option = {
+		name = te_seabed.8.b
+		default_option = yes
+		scope:te_sb_story_state = {
+			add_modifier = {
+				name = te_seabed_spill_damage
+				days = te_seabed_spill_days
+				is_decaying = yes
+			}
+		}
+		ai_chance = {
+			base = 10
+		}
+	}
+}
