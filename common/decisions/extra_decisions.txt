@@ -511,7 +511,7 @@ te_decision_found_space_program = {
 	is_shown = {
 		sr_space_race_on = yes
 		has_technology_researched = rocketry
-		is_great_or_major_power = yes
+		sr_may_race = yes
 		is_revolutionary = no
 		NOT = { is_country_type = decentralized }
 		sr_has_space_program = no
@@ -622,7 +622,7 @@ te_decision_space_mission_moon = {
 		# below it a mission would be paid for and never used.
 		custom_tooltip = {
 			text = sr_unlock_rank_tt
-			is_great_or_major_power = yes
+			sr_may_race = yes
 		}
 		custom_tooltip = {
 			text = te_decision_tt_completed_orbital
@@ -675,7 +675,7 @@ te_decision_space_mission_mars = {
 		# below it a mission would be paid for and never used.
 		custom_tooltip = {
 			text = sr_unlock_rank_tt
-			is_great_or_major_power = yes
+			sr_may_race = yes
 		}
 		custom_tooltip = {
 			text = te_decision_tt_completed_moon_landing
@@ -762,7 +762,7 @@ te_decision_space_mission_solar = {
 		# below it a mission would be paid for and never used.
 		custom_tooltip = {
 			text = sr_unlock_rank_tt
-			is_great_or_major_power = yes
+			sr_may_race = yes
 		}
 		custom_tooltip = {
 			text = te_decision_tt_completed_moon_landing
@@ -833,7 +833,7 @@ te_decision_resume_solar_colonization = {
 	possible = {
 		custom_tooltip = {
 			text = sr_unlock_rank_tt
-			is_great_or_major_power = yes
+			sr_may_race = yes
 		}
 		custom_tooltip = {
 			text = te_decision_tt_completed_moon_landing
@@ -890,7 +890,7 @@ te_decision_space_mission_deep_space = {
 		# below it a mission would be paid for and never used.
 		custom_tooltip = {
 			text = sr_unlock_rank_tt
-			is_great_or_major_power = yes
+			sr_may_race = yes
 		}
 		custom_tooltip = {
 			text = te_decision_tt_completed_mars_landing
@@ -944,7 +944,7 @@ te_decision_space_mission_interstellar = {
 		# below it a mission would be paid for and never used.
 		custom_tooltip = {
 			text = sr_unlock_rank_tt
-			is_great_or_major_power = yes
+			sr_may_race = yes
 		}
 		custom_tooltip = {
 			text = te_decision_tt_completed_probe
