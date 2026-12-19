@@ -759,7 +759,7 @@ class DefyingTheCourtTest(unittest.TestCase):
     def test_thresholds_match_what_the_tooltips_say(self):
         block = _block(_read(VALUES), "te_jud_strike_threshold")
         self.assertRegex(block, r"value = 90")
-        self.assertRegex(block, r"var:te_jud_case_tier = 2 \}\s*value = 60")
+        self.assertRegex(block, r"var:te_jud_case_tier \?= 2 \}\s*value = 60")
         self.assertRegex(block, r"var:te_jud_case_tier >= 3 \}\s*value = 30")
         lines = _loc_lines()
         for (size, _), score in STRIKE.items():
@@ -817,6 +817,47 @@ class DefyingTheCourtTest(unittest.TestCase):
         self.assertRegex(pack, r"text = te_jud_spend_pack_tt\s*te_jud_spend = \{ AMOUNT = 15 \}")
         self.assertIn("te_jud_pack_court = yes", pack)
         self.assertIn("#N -15#!", _loc_lines()["te_jud_spend_pack_tt"])
+
+    def test_tax_force_through_opens_a_challenge(self):
+        # Call 3 of spec § 14.4, ruled 2026-12-18: a high threshold, 80.
+        block = _block(_read(TAX_OFFER), "te_tax_force_into")
+        self.assertRegex(block, r"limit = \{ te_jud_court_can_strike_laws = yes \}\s*custom_tooltip = \{\s*"
+                                r"text = te_jud_review_tax_tt\s*te_jud_tax_open_challenge = yes")
+        self.assertLess(block.index("te_jud_tax_open_challenge"), block.index("te_tax_pass_into"),
+                        "recorded before the pass closes the bill")
+        values = _read(VALUES)
+        self.assertIn("te_jud_tax_strike_threshold = 80", values)
+        self.assertRegex(_block(values, "te_jud_strike_threshold"),
+                         r"var:te_jud_case_kind \?= 2 \}\s*value = te_jud_tax_strike_threshold")
+        lines = _loc_lines()
+        self.assertIn("#v 80#!", lines["te_jud_review_tax_tt"])
+        self.assertIn("#v 80#!", lines["country_court_reviews_forced_laws_bool_desc"])
+        effects = _read(EFFECTS)
+        opened = _block(effects, "te_jud_tax_open_challenge")
+        for key in ("wage", "div", "land", "head", "cons"):
+            self.assertIn("te_jud_tax_record_key = { KEY = %s }" % key, opened)
+        monthly = _without_comments(_block(effects, "te_jud_challenge_monthly"))
+        self.assertIn("te_jud_tax_case_live = yes", monthly)
+        self.assertIn("name = te_jud_case_kind value = 2", monthly)
+        self.assertEqual(monthly.count("NOT = { has_variable = te_jud_case_filed }"), 2, "one case at a time")
+        self.assertIn("remove_variable = te_jud_case_kind", _block(effects, "te_jud_close_case"))
+
+    def test_complying_with_a_tax_ruling_sunsets_the_rates(self):
+        events = _read(EVENTS)
+        ruling = _block(events, "te_judiciary_events.2")
+        self.assertIn("te_jud_tax_case_live = yes", ruling)
+        comply = re.split(r"\n\toption = \{", _block(events, "te_judiciary_events.3"))[1]
+        for key in ("wage", "div", "land", "head", "cons"):
+            self.assertIn("te_jud_tax_reverse_key = { KEY = %s }" % key, comply)
+        self.assertIn("te_tax_recompute_next_month = yes", comply)
+        reverse = _block(_read(EFFECTS), "te_jud_tax_reverse_key")
+        self.assertIn("te_jud_tax_key_live = { KEY = $KEY$ }", reverse)
+        self.assertRegex(reverse, r"name = te_tax_en_\$KEY\$_exp\s*value = te_tax_due_earliest")
+        self.assertRegex(reverse, r"name = te_tax_en_\$KEY\$_succ\s*value = var:te_jud_tax_old_\$KEY\$")
+        keys = _loc_keys()
+        for key in ("te_jud_tax_reverse_tt", "te_judiciary_events.3.d_tax", "te_judiciary_events.4.d_tax",
+                    "te_judiciary_events.4.f_tax"):
+            self.assertIn(key, keys)
 
     def test_a_packed_court_challenges_nothing(self):
         mods = {k: _body(v) for k, v in _parse(MODIFIERS).items()}
