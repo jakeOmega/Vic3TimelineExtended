@@ -133,6 +133,11 @@ un_vote_cast_yes = {
 				custom_tooltip = un_colony_protection_terms_tt
 			}
 			if = {
+				limit = { scope:un_resolution ?= { has_tag = un_topic_seabed_conservation } }
+				je:je_united_nations ?= { add_modifier = { name = un_seabed_conservation_modifier multiplier = un_convention_multiplier } }
+				custom_tooltip = un_seabed_conservation_terms_tt
+			}
+			if = {
 				limit = { scope:un_resolution ?= { has_tag = un_topic_cultural_diversity } }
 				je:je_united_nations ?= { add_modifier = { name = un_cultural_diversity_modifier multiplier = un_convention_multiplier } }
 				un_cultural_diversity_terms_tt = yes

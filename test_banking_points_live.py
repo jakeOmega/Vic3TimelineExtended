@@ -178,7 +178,7 @@ class HeldTest(unittest.TestCase):
         # banking_tool_restore puts a revolution's winner's tools back, only where the entry lacks the
         # modifier (test_banking_revolution_tools.py), so it never makes a second copy.
         self.assertEqual({name for name in handed if name in effects and can_add(name, set())},
-                         {CRASH_RESPONSE, "banking_tool_restore"})
+                         {"banking_tool_restore"})
 
     def test_the_count_comes_to_the_engines_sum(self):
         s, rng = Paused(), random.Random(20261211)
@@ -186,7 +186,7 @@ class HeldTest(unittest.TestCase):
         grants = ("te_mon_union_banking_union", "te_mon_union_issuer_bank")
         for law, _ in itertools.product(LAWS, range(40)):
             bank = Bank({law}, rng.sample(sorted(entry), rng.randint(0, 6)))
-            bank.own.update(rng.sample(sorted(own), rng.randint(0, 2)))
+            bank.own.update(rng.sample(sorted(own), rng.randint(0, min(2, len(own)))))
             bank.entry.update(rng.sample(grants, rng.randint(0, 2)))
             bank.vars["te_mon_union_issuer_bank_applied"] = 1     # one point a copy, as the modifier's own line
             s.pause(bank)

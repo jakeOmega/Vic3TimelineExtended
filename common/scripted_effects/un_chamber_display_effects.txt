@@ -127,6 +127,10 @@ un_chamber_topic_line = {
 		custom_tooltip_no_bullet = je_un_chamber_topic_colony_protection
 	}
 	else_if = {
+		limit = { has_tag = un_topic_seabed_conservation }
+		custom_tooltip_no_bullet = je_un_chamber_topic_seabed_conservation
+	}
+	else_if = {
 		limit = { has_tag = un_topic_icc }
 		custom_tooltip_no_bullet = je_un_chamber_topic_icc
 	}
@@ -425,6 +429,10 @@ un_chamber_consequences_line = {
 	else_if = {
 		limit = { has_tag = un_topic_colony_protection }
 		custom_tooltip_no_bullet = je_un_chamber_conseq_colony_protection
+	}
+	else_if = {
+		limit = { has_tag = un_topic_seabed_conservation }
+		custom_tooltip_no_bullet = je_un_chamber_conseq_seabed_conservation
 	}
 	else_if = {
 		limit = { has_tag = un_topic_icc }
@@ -1192,7 +1200,7 @@ un_chamber_propose_reform_line = {
 	}
 }
 
-# The seventeen conventions and declarations (ops 7-19, 29 and 31-33). The docket raises them for
+# The eighteen conventions and declarations (ops 7-19, 29 and 31-34). The docket raises them for
 # everyone (redesign phase 4, un_docket_effects.txt), and a member may table
 # one on its own motion. Each row says what the topic is, whether it binds,
 # its passage rule (when the docket raises it anyway is on hover over the
@@ -1354,6 +1362,10 @@ un_chamber_docket_last_line = {
 			has_global_variable = un_dkt_last_subject
 		}
 		custom_tooltip_no_bullet = je_un_chamber_docket_last_17
+	}
+	else_if = {
+		limit = { global_var:un_dkt_last_type = 18 }
+		custom_tooltip_no_bullet = je_un_chamber_docket_last_18
 	}
 	else = {
 		custom_tooltip_no_bullet = je_un_chamber_docket_last_other
@@ -1619,6 +1631,7 @@ un_chamber_regime_lines = {
 	un_chamber_regime_line = { TERM = antarctic_station LINE = je_un_chamber_regime_antarctic_station }
 	un_chamber_convention_line = { CONVENTION = asat_moratorium LINE = je_un_chamber_conv_asat }
 	un_chamber_convention_line = { CONVENTION = colony_protection LINE = je_un_chamber_conv_colony_protection }
+	un_chamber_convention_line = { CONVENTION = seabed_conservation LINE = je_un_chamber_conv_seabed_conservation }
 	un_chamber_convention_line = { CONVENTION = nuclear_ban LINE = je_un_chamber_conv_nuclear_ban }
 	# The ban's ceiling on our arsenal (nd_taboo_refresh_ban_ceiling): its
 	# terms are a variable, not a regime modifier, so the line is its own.
@@ -2155,5 +2168,9 @@ un_ov_ready_lines = {
 	if = {
 		limit = { has_variable = un_ready_colony_protection }
 		custom_tooltip = je_un_chamber_propose_topic_colony_protection
+	}
+	if = {
+		limit = { has_variable = un_ready_seabed_conservation }
+		custom_tooltip = je_un_chamber_propose_topic_seabed_conservation
 	}
 }

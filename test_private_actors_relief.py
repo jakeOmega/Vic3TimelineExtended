@@ -106,7 +106,9 @@ class RetrenchmentTest(unittest.TestCase):
         # (te_pa_retrench_cut_rec, which falls back on te_pa_retrench_cut with one record)
         cuts = re.findall(r"te_pa_retrench_cut(?:_rec)? = \{ (?:H = \w+ )?STAGE = te_pa_retrench_(\w+) VERB = (\d+) \}",
                           step)
-        self.assertEqual(cuts, [("press", "100"), ("found", "101"), ("lab", "102"), ("concession", "103")])
+        # the late-era holdings' cuts come first, at fractional stages below the press's (te_pa_late_values.txt)
+        self.assertEqual(cuts, [("lch", "282"), ("sec", "285"), ("lob", "288"), ("dat", "291"), ("press", "100"), ("found", "101"), ("lab", "102"),
+                                ("concession", "103")])
         # Task 9's hook comes last and is the one named effect it fills
         self.assertGreater(step.index("set_variable = { name = te_pa_retrench_month value = te_history_month_index }"), step.index("STAGE = te_pa_retrench_lab"))
         self.assertIn("te_pa_retrench_has_concession = yes", step)
@@ -462,7 +464,8 @@ class LedgerAndTeardownTest(unittest.TestCase):
     def test_task_8s_codes_sit_in_its_block(self):
         verbs = {int(v) for v in re.findall(r"\bVERB = (\d+)", text(RELIEF_EFFECTS))}
         self.assertTrue(verbs)
-        self.assertLessEqual(verbs, set(range(100, 120)))
+        # the late-era holdings' retrenchment cuts are theirs, 280-294 (te_pa_late_values.txt)
+        self.assertLessEqual(verbs, set(range(100, 120)) | set(range(280, 295)))
         custom = text("common/customizable_localization/te_pa_custom_loc.txt")
         for verb in verbs:
             self.assertIn(f"localization_key = te_pa_ledger_verb_{verb}\n", custom)

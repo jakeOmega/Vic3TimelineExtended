@@ -32,6 +32,8 @@ ABROAD_EFFECTS = "common/scripted_effects/te_pa_abroad_effects.txt"
 LOC = "localization/english/te_miscellaneous_l_english.yml"
 
 FIRM = ("cartel", "reg", "press", "found", "town", "lab")
+# The late-era holdings (te_pa_late_values.txt): kept as the press is, their terms listed with the others.
+LATE = ("lch", "sec", "lob", "dat")
 ORG = ("org", "cell", "arm")
 # The terms that are not inputs to the sum: what the bounds do to it, its stage, its rivals' pressure.
 DERIVED = ("held", "stage", "rivals")
@@ -78,7 +80,7 @@ def term_lists() -> dict:
     """Each holding's terms in its list's order (te_pa_ct_terms_<h>; a concession's te_pa_ct_cn_terms)."""
     text = read(STRENGTH_EFFECTS)
     out = {}
-    for h in FIRM + ORG:
+    for h in FIRM + LATE + ORG:
         body = block(text, f"te_pa_ct_terms_{h}")
         out[h] = [t for hh, t in re.findall(r"te_pa_ct_do_\$DO\$ = \{ H = (\w+) T = (\w+) \}", body) if hh == h]
         assert len(out[h]) == body.count("te_pa_ct_do_$DO$"), h
@@ -224,9 +226,21 @@ def sample(rng: random.Random):
     if rng.random() < 0.5:
         laws.add("law_ministry_of_science")
     triggers = set()
-    for name in ("te_pa_reg_fast", "te_pa_town_capped_law"):
+    for name in ("te_pa_reg_fast", "te_pa_town_capped_law", "te_pa_lch_has_program", "te_pa_lch_reusable",
+                 "is_at_war"):
         if rng.random() < 0.5:
             triggers.add(name)
+    # the Electoral Finance law, one at most (the Lobbying Office's term)
+    ef = rng.choice((None, "te_pa_ef_none", "te_pa_ef_open", "te_pa_ef_limits", "te_pa_ef_public"))
+    if ef:
+        triggers.add(ef)
+    # the Privacy Rights law, one at most, and Net Neutrality (the Data Platform's terms)
+    privacy = rng.choice((None, "law_intrusive_surveillance", "law_minimal_privacy_protection",
+                          "law_strong_privacy_rights"))
+    if privacy:
+        laws.add(privacy)
+    if rng.random() < 0.5:
+        laws.add("law_net_neutrality")
     if ip in ("law_no_ip_protection", "law_open_source_innovation"):
         triggers.add("te_pa_ip_no_edge")
     variables = {f"te_pa_rv_{h}" for h in ("cartel", "press", "town", "lab", "org", "cell") if rng.random() < 0.7}
@@ -252,6 +266,8 @@ def sample(rng: random.Random):
         "te_pa_gen_org_arch": rng.choice((1, 2, 3)),
         "te_pa_cn_w_basis": rng.choice((0, 1, 2, 3, 4, 5, 6)),
         "te_pa_found_state": 1,
+        # the Security Contractor's concessions held (te_pa_ct_sec_cn_value)
+        "te_pa_v_cn_n": rng.choice((0, 1, 2, 3)),
         # the actor's Entrenchment: an organization's clout raises its open body's ceiling 3 a point (the privileges
         # spec § 8.2, te_pa_pv_clout_ceiling_value)
         "te_pa_gen_pv_entr_value": rng.choice((0, 0, 1, 2, 2.5, 3.25)),
@@ -316,6 +332,20 @@ def old_ceiling(h, f: Facts, e: dict) -> float:
         if "arm" not in f.open:
             return 0
         return clamp(20 + post + e["te_pa_v_mil"] / 4 - 5 * e["te_pa_org_police_above_local"], 0, 100)
+    if h == "lch":
+        if "te_pa_lch_has_program" not in f.triggers:
+            return 0
+        return clamp(40 + post + 20 + 20 * ("te_pa_lch_reusable" in f.triggers), 0, 100)
+    if h == "dat":
+        privacy = (20 if "law_intrusive_surveillance" in laws else 10 if "law_minimal_privacy_protection" in laws
+                   else -20 if "law_strong_privacy_rights" in laws else 0)
+        return clamp(40 + post + privacy - 10 * ("law_net_neutrality" in laws), 0, 100)
+    if h == "lob":
+        law = (20 if "te_pa_ef_none" in f.triggers else 10 if "te_pa_ef_open" in f.triggers
+               else -10 if "te_pa_ef_limits" in f.triggers else -20 if "te_pa_ef_public" in f.triggers else 0)
+        return clamp(40 + post + law, 0, 100)
+    if h == "sec":
+        return clamp(40 + post + min(10 * e["te_pa_v_cn_n"], 20) + 10 * ("is_at_war" in f.triggers), 0, 100)
     if h == "cn":
         basis = e.get("te_pa_cn_w_basis", 0) if "te_pa_cn_w_basis" in f.vars else 0
         legal = 20 if 1 <= basis <= 3 else 10 if basis == 4 else 0
@@ -339,7 +369,7 @@ class ArithmeticTest(unittest.TestCase):
 
     def test_the_terms_add_up_to_the_ceiling(self):
         rng = random.Random(20261204)
-        for h in FIRM + ORG + ("cn",):
+        for h in FIRM + LATE + ORG + ("cn",):
             seen_held = seen_rivals = 0
             for i in range(600):
                 facts, env = sample(rng)
@@ -474,7 +504,7 @@ class StorageTest(unittest.TestCase):
                          {f"te_pa_ct_cndo_{m}" for m in ("write", "copy", "drop")})
         # holding requests step 4: an organization's local's (te_pa_lc_values.txt; test_pa_locals.py works its terms)
         self.assertEqual({n for n in names if n.startswith("te_pa_ct_terms_")},
-                         {f"te_pa_ct_terms_{h}" for h in FIRM + ORG + ("lc",)})
+                         {f"te_pa_ct_terms_{h}" for h in FIRM + LATE + ORG + ("lc",)})
 
     def test_the_step_writes_them_beside_the_ceiling(self):
         step = block(self.strength, "te_pa_strength_step")
@@ -496,6 +526,12 @@ class StorageTest(unittest.TestCase):
         sync = block(read(CORE_EFFECTS), "te_pa_row_sync")
         for h in FIRM:
             self.assertIn(f"te_pa_ct_row = {{ H = {h} }}", sync)
+        # the late-era holdings' through te_pa_late_row (te_pa_late_effects.txt), each te_pa_late_row_one's
+        self.assertIn("te_pa_late_row = yes", sync)
+        late = read("common/scripted_effects/te_pa_late_effects.txt")
+        self.assertIn("te_pa_ct_row = { H = $H$ }", block(late, "te_pa_late_row_one"))
+        for h in LATE:
+            self.assertIn(f"te_pa_late_row_one = {{ H = {h} }}", block(late, "te_pa_late_row"))
         org = read(ORG_EFFECTS)
         self.assertIn("te_pa_ct_terms_org = { DO = copy }", block(org, "te_pa_org_row_copy"))
         # Actionable Secrecy: an organization's network and wing are never secret, so their terms are always copied

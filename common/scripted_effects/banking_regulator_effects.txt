@@ -1,0 +1,150 @@
+﻿# The delegated regulator (Banking proposal item 5; owner's rulings 2026-12-18).
+#
+# The player picks a posture in Prudential Regulation (banking_reg_sgui), and the regulator
+# runs the four leaning tools the crash-risk alert names, Moral Suasion, Reserve Requirements,
+# the Countercyclical Buffer and Margin Requirements, so a player need not switch them by hand
+# every boom. The tool buttons' ai_chance weights are the AI's only, so this is a rule set of
+# its own, deterministic:
+#
+#   - The reading is Bubble Pressure (the script values' header says why not the crash chance).
+#   - At or above the posture's on line (banking_reg_on_threshold) for banking_reg_on_months
+#     in a row, it switches on the next tool, softest first, one a month: a tool already on,
+#     or one the dashboard would refuse (banking_possible_cb_*: points, technology, the week's
+#     mark), is passed over.
+#   - Under the off line for banking_reg_off_months in a row, it lifts one tool a month, the
+#     last it switched on first, and only tools it switched on itself (banking_reg_held_*).
+#   - Between the lines both counts start again: the gap between the lines is what keeps it
+#     from switching back and forth.
+#   - It pays the 2026-11-14 toggle costs as the player would (the tools' own
+#     banking_effect_cb_*), and the player sets a yearly budget of paid switch-ons. Once the
+#     year's are spent it switches nothing on until its year starts again, and the panel says
+#     so (banking_reg_blocked). Lifting is free, as it is for the player.
+#
+# Its year is twelve of its monthly pulses from when a posture was first set, not the
+# calendar year: the budget refills every twelve months.
+#
+# Variables, all on the country, so a revolution's winner keeps the posture, the budget
+# and the marks (the tools themselves are modifiers, which it does not).
+#   banking_reg_posture  1 Crisis Only, 2 Lean Early; absent = Off
+#   banking_reg_budget   the yearly budget; absent = banking_reg_budget_default
+#   banking_reg_spent    paid switch-ons this year
+#   banking_reg_months   months into its year
+#   banking_reg_above / banking_reg_below   months in a row past the on / under the off line
+#   banking_reg_blocked  set while the year's budget has stopped a switch-on
+#   banking_reg_held_<modifier>  the regulator switched this tool on
+#
+# Called from je_banking_cycle's monthly pulse, after the crash check and the Emergency
+# Liquidity wind-down, just before the overdraft chain. A lift here calls
+# banking_overdraft_wait_a_pulse, as every step before the chain that lifts a tool must.
+banking_regulator_monthly = {
+	if = {
+		limit = { has_variable = banking_reg_posture }
+		change_variable = { name = banking_reg_months add = 1 }
+		if = {
+			limit = { var:banking_reg_months >= 12 }
+			set_variable = { name = banking_reg_months value = 0 }
+			set_variable = { name = banking_reg_spent value = 0 }
+			if = { limit = { has_variable = banking_reg_blocked } remove_variable = banking_reg_blocked }
+		}
+		# A tool lifted by someone else (the player, a law, the overdraft chain) is no longer the regulator's.
+		if = { limit = { has_variable = banking_reg_held_banking_moral_suasion banking_tool_moral_suasion_active = no } remove_variable = banking_reg_held_banking_moral_suasion }
+		if = { limit = { has_variable = banking_reg_held_banking_reserve_requirements banking_tool_reserve_requirements_active = no } remove_variable = banking_reg_held_banking_reserve_requirements }
+		if = { limit = { has_variable = banking_reg_held_banking_countercyclical_capital_buffer banking_tool_buffer_active = no } remove_variable = banking_reg_held_banking_countercyclical_capital_buffer }
+		if = { limit = { has_variable = banking_reg_held_banking_raise_margin_requirements banking_tool_margin_req_active = no } remove_variable = banking_reg_held_banking_raise_margin_requirements }
+		if = {
+			limit = {
+				te_banking_cycle_running = yes
+				banking_is_market_economy = yes
+			}
+			if = {
+				limit = { var:bubble_pressure >= banking_reg_on_threshold }
+				change_variable = { name = banking_reg_above add = 1 }
+				set_variable = { name = banking_reg_below value = 0 }
+			}
+			else_if = {
+				limit = { var:bubble_pressure < banking_reg_off_threshold }
+				change_variable = { name = banking_reg_below add = 1 }
+				set_variable = { name = banking_reg_above value = 0 }
+			}
+			else = {
+				set_variable = { name = banking_reg_above value = 0 }
+				set_variable = { name = banking_reg_below value = 0 }
+			}
+			if = {
+				limit = { var:banking_reg_above >= banking_reg_on_months }
+				if = {
+					limit = {
+						banking_tool_moral_suasion_active = no
+						banking_possible_cb_moral_suasion = yes
+					}
+					# Free to switch, so it never counts against the budget.
+					banking_effect_cb_moral_suasion = yes
+					set_variable = banking_reg_held_banking_moral_suasion
+				}
+				else_if = {
+					limit = {
+						banking_tool_reserve_requirements_active = no
+						banking_possible_cb_reserve_requirements = yes
+					}
+					banking_regulator_paid_switch_on = { TOOL = cb_reserve_requirements MODIFIER = banking_reserve_requirements }
+				}
+				else_if = {
+					limit = {
+						banking_tool_buffer_active = no
+						banking_possible_cb_countercyclical_buffer = yes
+					}
+					banking_regulator_paid_switch_on = { TOOL = cb_countercyclical_buffer MODIFIER = banking_countercyclical_capital_buffer }
+				}
+				else_if = {
+					limit = {
+						banking_tool_margin_req_active = no
+						banking_possible_cb_raise_margin_requirements = yes
+					}
+					banking_regulator_paid_switch_on = { TOOL = cb_raise_margin_requirements MODIFIER = banking_raise_margin_requirements }
+				}
+			}
+			else_if = {
+				limit = { var:banking_reg_below >= banking_reg_off_months }
+				if = {
+					limit = { has_variable = banking_reg_held_banking_raise_margin_requirements }
+					banking_effect_tool_off = { TOOL = cb_raise_margin_requirements MODIFIER = banking_raise_margin_requirements }
+					remove_variable = banking_reg_held_banking_raise_margin_requirements
+					banking_overdraft_wait_a_pulse = yes
+				}
+				else_if = {
+					limit = { has_variable = banking_reg_held_banking_countercyclical_capital_buffer }
+					banking_effect_tool_off = { TOOL = cb_countercyclical_buffer MODIFIER = banking_countercyclical_capital_buffer }
+					remove_variable = banking_reg_held_banking_countercyclical_capital_buffer
+					banking_overdraft_wait_a_pulse = yes
+				}
+				else_if = {
+					limit = { has_variable = banking_reg_held_banking_reserve_requirements }
+					banking_effect_tool_off = { TOOL = cb_reserve_requirements MODIFIER = banking_reserve_requirements }
+					remove_variable = banking_reg_held_banking_reserve_requirements
+					banking_overdraft_wait_a_pulse = yes
+				}
+				else_if = {
+					limit = { has_variable = banking_reg_held_banking_moral_suasion }
+					banking_effect_tool_off = { TOOL = cb_moral_suasion MODIFIER = banking_moral_suasion }
+					remove_variable = banking_reg_held_banking_moral_suasion
+					banking_overdraft_wait_a_pulse = yes
+				}
+			}
+		}
+	}
+}
+
+# A leaning tool that costs radicals to switch on: within the year's budget, the tool's own
+# switch-on and one more counted; past it, nothing, and the panel's line.
+# Parameters: $TOOL$ = cb_<tool>, $MODIFIER$ = its entry modifier
+banking_regulator_paid_switch_on = {
+	if = {
+		limit = { banking_reg_spent_value < banking_reg_budget_value }
+		banking_effect_$TOOL$ = yes
+		change_variable = { name = banking_reg_spent add = 1 }
+		set_variable = banking_reg_held_$MODIFIER$
+	}
+	else = {
+		set_variable = banking_reg_blocked
+	}
+}

@@ -132,7 +132,7 @@ te_seabed_un_clear_scramble_clock = {
 #     § 2.4): at once if the five years have run, as the policy lock lets it
 #     leave no sooner. An old save's defection, stored as a flag with no month,
 #     keeps the old rule, five years from leaving. Leaving for Scientific
-#     Survey or Sponsor Contractors counts alike, and a later switch between
+#     Measured Claims or Sponsor Contractors counts alike, and a later switch between
 #     the two never restarts the clock;
 #   - a non-party (it refused the convention, or is outside the UN) pays
 #     nothing extra for Unilateral Licensing: the seabed's own relations
@@ -183,5 +183,23 @@ te_seabed_un_on_policy_change = {
 		}
 		remove_variable = te_seabed_defected
 		custom_tooltip = te_seabed_party_cooldown_tt
+	}
+}
+
+# A basin has just passed the fishing-cost threshold (te_seabed_world_totals):
+# the situation "A seabed basin over its fishing cost" (the docket's item 18,
+# un_docket_effects.txt), which raises the Deep Seabed Conservation Convention
+# while it is not in force. The flag waits two years for a free floor, as the
+# anti-satellite strike's does.
+#   un_dkt_seabed_pending (global, 730 days)
+# Scope: any
+te_seabed_un_on_threshold = {
+	if = {
+		limit = {
+			has_global_variable = un_founded
+			te_global_commons_enabled = yes
+			NOT = { has_global_variable = un_agency_isa }
+		}
+		set_global_variable = { name = un_dkt_seabed_pending value = 1 days = 730 }
 	}
 }

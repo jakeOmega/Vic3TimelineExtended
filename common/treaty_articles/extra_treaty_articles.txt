@@ -800,9 +800,10 @@ development_assistance = {
 
 	# The target's poor benefit, the regime is stabilised, and the source gains
 	# leverage from the client's growing dependence.
+	# The standard of living scales with the aid level, from te_treaty_amounts.1
+	# (te_ta_dev_aid_received: level + 1, so level 1 is the +2 this block gave).
 	target_modifier = {
 		country_treaty_leverage_generation_add = 200
-		state_lower_strata_standard_of_living_add = 2
 		country_liberty_desire_add = -0.1
 		country_colonial_stability_drift_add = 0.1
 	}
@@ -810,6 +811,19 @@ development_assistance = {
 	flags = { show_in_lens can_be_renegotiated }
 
 	usage_limit = once_per_side
+
+	# Negotiated amount (#544): the aid level, 1 to 5. Each level above 1 adds
+	# +1 lower-strata standard of living for the recipient and costs the donor
+	# 50 influence a week (te_ta_dev_aid_influence).
+	required_inputs = {
+		quantity
+	}
+	quantity_min_value = {
+		value = 1
+	}
+	quantity_max_value = {
+		value = te_ta_dev_aid_level_max
+	}
 
 	visible = {
 		power_bloc ?= {
@@ -831,9 +845,40 @@ development_assistance = {
 		}
 	}
 
+	on_entry_into_force = {
+		custom_tooltip_no_bullet = development_assistance_effects_desc
+		# The scaled modifiers a day later, not at the next month's refresh.
+		hidden_effect = {
+			scope:article_options ?= {
+				source_country = { trigger_event = { id = te_treaty_amounts.1 days = 1 } }
+				target_country = { trigger_event = { id = te_treaty_amounts.1 days = 1 } }
+			}
+		}
+	}
+
 	ai = {
 		treaty_categories = { other }
 		article_ai_usage = { offer }
+		# The AI offers (offer only): level 1, one more for a bloc partner and
+		# one more for a recipient in real poverty.
+		quantity_input_value = {
+			value = 1
+			if = {
+				limit = {
+					exists = scope:other_country
+					is_in_same_power_bloc = scope:other_country
+				}
+				add = 1
+			}
+			if = {
+				limit = {
+					exists = scope:other_country
+					scope:other_country = { average_sol_for_primary_cultures < 10 }
+				}
+				add = 1
+			}
+		}
+
 		evaluation_chance = {
 			value = 0.1
 			if = {
@@ -855,6 +900,25 @@ development_assistance = {
 			}
 			else = {
 				scope:source_country = { save_temporary_scope_as = te_treaty_partner }
+			}
+			# The aid level (#544): the donor weighs its influence, -8 a level
+			# above 1; the recipient values it, +5 a level above 1.
+			if = {
+				limit = { scope:source_country ?= this }
+				add = {
+					desc = "te_ta_ai_aid_amount_cost"
+					value = te_ta_draft_dev_aid_level
+					subtract = 1
+					multiply = -8
+				}
+			}
+			else = {
+				add = {
+					desc = "te_ta_ai_aid_amount_value"
+					value = te_ta_draft_dev_aid_level
+					subtract = 1
+					multiply = 5
+				}
 			}
 			# Don't help hostile countries
 			if = {
@@ -927,12 +991,23 @@ science_aid = {
 
 	usage_limit = once_per_side
 
-	source_modifier = {
-		country_weekly_innovation_add = -100
+	# Negotiated amount (#544): the weekly innovation given, 25 to 100
+	# (it was a fixed 100). The innovation and the technology
+	# spread scale with it, from te_treaty_amounts.1's monthly refresh
+	# (te_ta_innovation_given / te_ta_tech_spread_received); the leverage
+	# stays fixed in target_modifier.
+	required_inputs = {
+		quantity
 	}
+	quantity_min_value = {
+		value = te_ta_science_aid_min
+	}
+	quantity_max_value = {
+		value = te_ta_science_aid_max
+	}
+
 	target_modifier = {
 		country_treaty_leverage_generation_add = 200
-		country_tech_spread_add = 100
 	}
 
 	visible = {
@@ -962,10 +1037,26 @@ science_aid = {
 		}
 	}
 
+	on_entry_into_force = {
+		custom_tooltip_no_bullet = science_aid_effects_desc
+		# The scaled modifiers a day later, not at the next month's refresh.
+		hidden_effect = {
+			scope:article_options ?= {
+				source_country = { trigger_event = { id = te_treaty_amounts.1 days = 1 } }
+				target_country = { trigger_event = { id = te_treaty_amounts.1 days = 1 } }
+			}
+		}
+	}
+
 	ai = {
 		treaty_categories = { none }
 		article_ai_usage = {
 			request
+		}
+
+		# The AI asks (request only): for the most it can get.
+		quantity_input_value = {
+			value = te_ta_science_aid_max
 		}
 
 		evaluation_chance = {
@@ -989,6 +1080,15 @@ science_aid = {
 			}
 			else = {
 				scope:source_country = { save_temporary_scope_as = te_treaty_partner }
+			}
+			# The donor weighs the innovation it gives up (#544): -10 at 100.
+			if = {
+				limit = { scope:source_country ?= this }
+				add = {
+					desc = "te_ta_ai_aid_amount_cost"
+					value = te_ta_draft_science_aid_amount
+					multiply = -0.1
+				}
 			}
 			# Don't help hostile countries
 			if = {
@@ -1060,12 +1160,23 @@ science_aid_2 = {
 
 	usage_limit = once_per_side
 
-	source_modifier = {
-		country_weekly_innovation_add = -400
+	# Negotiated amount (#544): the weekly innovation given, 100 to 400
+	# (it was a fixed 400). The innovation and the technology
+	# spread scale with it, from te_treaty_amounts.1's monthly refresh
+	# (te_ta_innovation_given / te_ta_tech_spread_received); the leverage
+	# stays fixed in target_modifier.
+	required_inputs = {
+		quantity
 	}
+	quantity_min_value = {
+		value = te_ta_science_aid_2_min
+	}
+	quantity_max_value = {
+		value = te_ta_science_aid_2_max
+	}
+
 	target_modifier = {
 		country_treaty_leverage_generation_add = 400
-		country_tech_spread_add = 400
 	}
 
 	visible = {
@@ -1135,9 +1246,25 @@ science_aid_2 = {
 		}
 	}
 
+	on_entry_into_force = {
+		custom_tooltip_no_bullet = science_aid_2_effects_desc
+		# The scaled modifiers a day later, not at the next month's refresh.
+		hidden_effect = {
+			scope:article_options ?= {
+				source_country = { trigger_event = { id = te_treaty_amounts.1 days = 1 } }
+				target_country = { trigger_event = { id = te_treaty_amounts.1 days = 1 } }
+			}
+		}
+	}
+
 	ai = {
 		treaty_categories = { other }
 		article_ai_usage = { offer }
+		# The AI offers: half the range's top, a generous but affordable line.
+		quantity_input_value = {
+			value = 200
+		}
+
 		evaluation_chance = {
 			value = 0.1
 			if = {
@@ -1159,6 +1286,15 @@ science_aid_2 = {
 			}
 			else = {
 				scope:source_country = { save_temporary_scope_as = te_treaty_partner }
+			}
+			# The donor weighs the innovation it gives up (#544): -20 at 400.
+			if = {
+				limit = { scope:source_country ?= this }
+				add = {
+					desc = "te_ta_ai_aid_amount_cost"
+					value = te_ta_draft_science_aid_2_amount
+					multiply = -0.05
+				}
 			}
 			# Don't help hostile countries
 			if = {

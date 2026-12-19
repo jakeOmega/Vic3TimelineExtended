@@ -1412,7 +1412,8 @@ class GlobalsTests(unittest.TestCase):
         """The fallback's regex found any variable by name; the block's reader returns the global alone."""
         text = run_probe(self.path, '--globals', '--var', '^sr_site_autonomy_mars$')[1]
         self.assertIn('sr_site_autonomy_mars = 37.5', text)
-        self.assertNotIn('99', text)
+        # Not a bare '99': the header prints the temp save's random name, which can hold one.
+        self.assertNotIn('sr_site_autonomy_mars = 99', text)
         only_elsewhere = globals_world(global_vars={'te_pa_world_factor': 1}, global_lists=None)
         text = run_probe(only_elsewhere, '--globals', '--var', '^sr_site')[1]
         self.assertIn('1 global variables and 0 global lists, 0 and 0 shown', text)

@@ -415,6 +415,7 @@ un_dissolve_quiet = {
 	un_dissolve_remove_global = { NAME = un_agency_ats }
 	un_dissolve_remove_global = { NAME = un_agency_unoda }
 	un_dissolve_remove_global = { NAME = un_agency_copuos }
+	un_dissolve_remove_global = { NAME = un_agency_isa }
 
 	# 8b. The charter's new business (redesign phase 7, §0.12): its
 	#     institutions lapse and its standing orders end
@@ -489,6 +490,7 @@ un_dissolve_quiet = {
 	un_dissolve_remove_global = { NAME = un_dkt_asat_pending }
 	# The outer-space convention's docket business (sr_colony_un_hooks.txt).
 	un_dissolve_remove_global = { NAME = un_dkt_colony_pending }
+	un_dissolve_remove_global = { NAME = un_dkt_seabed_pending }
 	un_dissolve_remove_global = { NAME = te_asat_delivery_months }
 	un_dissolve_remove_global = { NAME = un_ledger_credibility }
 	un_dissolve_remove_global = { NAME = un_ledger_delivery }

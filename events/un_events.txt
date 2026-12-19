@@ -4237,6 +4237,10 @@ un_events.36 = {
 			limit = { un_rep_convention_missed = { AGENCY = copuos CONVENTION = colony_protection } }
 			un_convention_on = { CONVENTION = colony_protection }
 		}
+		if = {
+			limit = { un_rep_convention_missed = { AGENCY = isa CONVENTION = seabed_conservation } }
+			un_convention_on = { CONVENTION = seabed_conservation }
+		}
 		# Our terms under the regimes now in force, as a joiner's.
 		un_regime_refresh_country = yes
 		hidden_effect = { un_rep_convention_forget = yes }
@@ -4662,6 +4666,111 @@ un_events.42 = {
 		un_vote_release = yes
 		hidden_effect = {
 			un_docket_offer_topic_next = { TOPIC = colony_protection EVENT = un_events.42 }
+		}
+	}
+}
+
+# Event 44: The Deep Seabed Conservation Convention (deep sea mining, item 3
+# of the 2026-12-18 proposals; docs/systems/mod_systems/global_commons.md).
+# Raised by the docket when a seabed basin's fishing cost first passes the
+# threshold (item 18), under the Global Commons rule. Offered to a coastal
+# member. A party takes no new licences in a basin over the threshold.
+un_events.44 = {
+	type = country_event
+	placement = root
+
+	event_image = { texture = "gfx/event_pictures/un_assembly_hall_vote.dds" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	title = un_events.44.t
+	desc = {
+		# Why the docket raised it now (un_docket_effects.txt, item 18).
+		first_valid = {
+			triggered_desc = {
+				desc = un_events.44.d_cause_basin
+				trigger = {
+					global_var:un_dkt_last_type ?= 18
+				}
+			}
+		}
+		desc = un_events.44.d
+	}
+	flavor = un_events.44.f
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-19 (delayed_trigger): cancels: the docket offers it only to a member that passes un_docket_may_propose_<topic>, these conditions, and the vote lock is free (a re-offer releases it first); a vote opened or membership lost in the day cancels the offer
+		has_game_rule = global_commons_enabled
+		je:je_united_nations ?= { has_modifier = un_member_modifier }
+		un_docket_topic_open_seabed_conservation = yes
+		any_scope_state = { is_coastal = yes }
+		NOT = { has_variable = un_seabed_conservation_modifier_on }
+		NOT = { has_modifier = un_seabed_conservation_refusal_modifier }
+		NOT = { has_global_variable = un_vote_active }
+	}
+
+	immediate = {
+		un_vote_reserve = yes
+	}
+
+	# Option A: Table the convention.
+	option = {
+		name = un_events.44.a
+		default_option = yes
+		ai_chance = {
+			base = 5
+			modifier = {
+				trigger = { te_seabed_conservation_fisheries_hurt = yes }
+				add = 3
+			}
+			modifier = {
+				trigger = { te_seabed_holds_licences = yes }
+				add = -3
+			}
+		}
+		custom_tooltip = un_vote_initiated_tt
+		# What tabling it does is the chamber's Propose control's script too
+		# (un_propose_seabed_conservation_table, un_propose_effects.txt).
+		un_propose_seabed_conservation_table = yes
+	}
+
+	# Option B: Leave it to another delegation.
+	option = {
+		name = un_docket_option_pass
+		ai_chance = {
+			base = 3
+		}
+		custom_tooltip = un_docket_pass_tt
+		un_vote_release = yes
+		hidden_effect = {
+			un_docket_offer_topic_next = { TOPIC = seabed_conservation EVENT = un_events.44 }
+		}
+	}
+
+	# Option C: Keep the seabed open to our licences.
+	option = {
+		name = un_events.44.c
+		ai_chance = {
+			base = 2
+			modifier = {
+				trigger = { te_seabed_holds_licences = yes }
+				add = 3
+			}
+		}
+		add_modifier = {
+			name = un_seabed_conservation_refusal_modifier
+			days = normal_modifier_time
+			is_decaying = yes
+		}
+		custom_tooltip = un_ledger_tt_credibility_down_1
+		un_ledger_actor_entry = { PILLAR = credibility POINTS = -1 REASON = 1441 }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		un_vote_release = yes
+		hidden_effect = {
+			un_docket_offer_topic_next = { TOPIC = seabed_conservation EVENT = un_events.44 }
 		}
 	}
 }

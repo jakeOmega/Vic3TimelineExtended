@@ -323,7 +323,8 @@ class BankingOverdraft(unittest.TestCase):
         chain = block(effects, "banking_crash_check_overdrawn_interventions")
         lifts = len(re.findall(r"remove_modifier = \w+|banking_strip_tool = \{|banking_effect_cb_disable_\w+ = yes"
                                r"|banking_effect_tool_off = \{", chain))
-        self.assertGreater(lifts, 45)
+        # 37 since the crash responses stopped holding points (#2778): they left the chain.
+        self.assertGreater(lifts, 34)
         self.assertEqual(chain.count("banking_overdraft_told = { TOOL = "), lifts)
         desc = KEYS["notification_banking_overdraft_lift_notice_desc"]
         self.assertIn("GetCustom('banking_overdraft_lifted_tool')", desc)

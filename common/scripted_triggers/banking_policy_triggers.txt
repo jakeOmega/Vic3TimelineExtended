@@ -1118,6 +1118,62 @@ banking_can_enact_cb_bank_holiday = {
 	banking_possible_cb_bank_holiday = yes
 }
 
+# The crash event's responses that switch on a dashboard tool
+# (minor_events_timelineextended.6, apply_banking_crash_tool_response_effect; owner, 2026-12-18:
+# one response system). A response switches its tool on only while the dashboard's
+# own button could: the tool off, and its banking_possible_* whole, points included,
+# since the tool's own modifier holds them. A market economy only, as the dashboard's
+# market tools are.
+#
+# Each is asked twice: in the option's tooltip, before the crash's tier lands (the
+# option runs apply_banking_crash_origin_effects), and when the option is picked,
+# after it. Only Emergency Liquidity's gate reads the phase. A crash of severity 20
+# or more puts the cycle under 40, a downturn or panic; a milder one lowers it to 40
+# at most, so it is in one afterwards only if it already was. "That, or already in a
+# downturn or panic" is therefore true at both reads or at neither, and the tooltip
+# names the branch the pick takes. test_banking_crash_tool_responses.py holds the
+# restated lines to banking_possible_cb_emergency_liquidity_program.
+banking_crash_tool_ready_cb_emergency_liquidity_program = {
+	banking_is_market_economy = yes
+	banking_tool_eliq_active = no
+	te_banking_cycle_started_tt = yes
+	banking_tool_not_pending = { MODIFIER = banking_emergency_liquidity_program }
+	modifier:country_can_use_emergency_liquidity_bool = yes
+	banking_points_free >= 4
+	te_banking_cycle_running = yes
+	OR = {
+		AND = {
+			has_variable = crash_severity
+			var:crash_severity >= 20
+		}
+		banking_cycle_is_recession = yes
+	}
+}
+
+banking_crash_tool_ready_cb_open_market_ops = {
+	banking_is_market_economy = yes
+	banking_tool_omo_active = no
+	banking_possible_cb_open_market_ops = yes
+}
+
+banking_crash_tool_ready_cb_expand_deposit_guarantee = {
+	banking_is_market_economy = yes
+	banking_tool_deposit_active = no
+	banking_possible_cb_expand_deposit_guarantee = yes
+}
+
+banking_crash_tool_ready_cb_directed_credit_infrastructure = {
+	banking_is_market_economy = yes
+	banking_tool_directed_active = no
+	banking_possible_cb_directed_credit_infrastructure = yes
+}
+
+banking_crash_tool_ready_cb_capital_controls_outflow = {
+	banking_is_market_economy = yes
+	banking_tool_capital_controls_active = no
+	banking_possible_cb_capital_controls_outflow = yes
+}
+
 # banking_cycle_events.39 (the quantitative easing debate). Buying bonds with
 # new money is open-market operations, so it never fires while OMO is already
 # running. Under the full monetary system option A enacts cb_open_market_ops,

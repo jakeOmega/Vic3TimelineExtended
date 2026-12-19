@@ -32,8 +32,8 @@ te_pa_state_monthly_on_action = {
 
 # Once a year: which of the sectors' technologies some country holds (te_pa_gen_tech_cache, generated), read by
 # every firm's technology gap; the world's production of each good Market Power reads (te_pa_gen_world_prod_cache,
-# generated: the global te_pa_wp_<good>, second pass § 6.2) and how many times richer the world is than in 1836
-# (te_pa_world_factor, § 6.3). The first monthly pulse with the rule on fills each once (te_pa_monthly).
+# generated: the global te_pa_wp_<good>, second pass § 6.2), how many times richer the world is than in 1836
+# (te_pa_world_factor, § 6.3) and the price level actors pay at (te_pa_price_cache, #2747). The first monthly pulse with the rule on fills each once (te_pa_monthly).
 on_yearly_pulse = {
 	on_actions = {
 		te_pa_yearly_on_action
@@ -49,6 +49,8 @@ te_pa_yearly_on_action = {
 		set_global_variable = { name = te_pa_tech_cached value = te_pa_gen_version }
 		te_pa_gen_world_prod_cache = yes
 		set_global_variable = { name = te_pa_world_factor value = te_pa_world_factor_now }
+		# The price level (#2747): the world's median GDP per person and each country's level.
+		te_pa_price_cache = yes
 		set_global_variable = { name = te_pa_world_cached value = te_pa_gen_version }
 		# Step 2 of the holding requests: a town's, foundation's or laboratory's record no firm holds ends
 		# (te_pa_rec_effects.txt).

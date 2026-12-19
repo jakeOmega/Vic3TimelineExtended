@@ -1,0 +1,173 @@
+﻿namespace = te_treaty_ai
+
+# ============================================================================
+# TREATY AI: WITHDRAWAL FROM COSTLY RECURRING ARTICLES (Treaties 2)
+# ============================================================================
+# The engine's AI never leaves an aid, swap or lender line it pays for
+# (docs/testing/system-proposals-evidence-2026-12-18.md § A7). Once a year an
+# AI country leaves at most one treaty whose paid lines no longer earn their
+# keep. The rule: common/scripted_triggers/te_treaty_ai_withdrawal_triggers.txt;
+# the weights: common/script_values/te_treaty_ai_withdrawal_values.txt;
+# docs/systems/mod_systems/treaties.md § "AI Withdrawal From Costly Lines".
+# ============================================================================
+
+# Yearly, from on_yearly_pulse_country (te_treaty_ai_on_actions.txt): an AI
+# country leaves the treaty that scores highest at or above the threshold.
+# Leaving after the binding period runs the articles' on_withdrawal hooks
+# (the swap line and the lender line call any balance outstanding there),
+# with none of vanilla's penalties for breaking a binding treaty.
+te_treaty_ai.1 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		is_ai = yes
+		OR = {
+			any_scope_treaty = { te_tw_treaty_withdrawable = yes }
+			any_scope_treaty = { te_tw_treaty_warnable = yes }
+			has_variable_list = te_tw_warned
+		}
+	}
+
+	immediate = {
+		# A warning that no longer applies (the score fell back, or the line
+		# ended) is struck, so a later slide warns again.
+		if = {
+			limit = { has_variable_list = te_tw_warned }
+			every_in_list = {
+				variable = te_tw_warned
+				limit = { te_tw_warning_still_due = no }
+				root = { remove_list_variable = { name = te_tw_warned target = prev } }
+			}
+		}
+		# A player recipient whose line is nearing the withdrawal line hears
+		# first, and can renew (te_treaty_ai.3). One warning a year.
+		ordered_scope_treaty = {
+			limit = { te_tw_treaty_warnable = yes }
+			order_by = te_tw_withdraw_score
+			max = 1
+			random_scope_article = {
+				limit = {
+					te_tw_root_pays_line = yes
+					target_country = { is_ai = no }
+				}
+				target_country = { save_scope_as = te_tw_warn_rcpt }
+			}
+		}
+		if = {
+			limit = { exists = scope:te_tw_warn_rcpt }
+			add_to_variable_list = { name = te_tw_warned target = scope:te_tw_warn_rcpt }
+			save_scope_as = te_tw_donor
+			scope:te_tw_warn_rcpt = { trigger_event = { id = te_treaty_ai.3 days = 1 } }
+		}
+		ordered_scope_treaty = {
+			limit = { te_tw_treaty_withdrawable = yes }
+			order_by = te_tw_withdraw_score
+			max = 1
+			save_scope_as = te_tw_treaty
+		}
+		if = {
+			limit = { exists = scope:te_tw_treaty }
+			scope:te_tw_treaty = {
+				random_scope_article = {
+					limit = { te_tw_root_pays_line = yes }
+					target_country = { save_scope_as = te_tw_partner }
+				}
+			}
+			# The self-check's record, read a day on by te_treaty_ai.2.
+			if = {
+				limit = {
+					exists = scope:te_tw_partner
+					NOT = { has_global_variable = te_selfcheck_treaty_ai_withdraw_done }
+				}
+				set_variable = { name = te_tw_sc_partner value = scope:te_tw_partner }
+				set_variable = { name = te_tw_sc_lines value = te_tw_paid_lines_to_sc_partner }
+				trigger_event = { id = te_treaty_ai.2 days = 1 }
+			}
+			debug_log = "TE_TREATY_AI withdraw: [THIS.GetCountry.GetTagName] leaves a treaty with [SCOPE.sCountry('te_tw_partner').GetTagName] whose paid lines no longer earn their keep, date=[TimeKeeper.GetCurrentDate.GetString]"
+			scope:te_tw_treaty = {
+				withdraw = { country = root }
+			}
+		}
+	}
+}
+
+# Self-check treaty_ai_withdraw (docs/testing/treaty-ai-withdrawal-playtest.md):
+# a day after te_treaty_ai.1 withdrew, the country pays fewer costly lines to
+# the recipient than before. OK once a game; BROKEN each time it fails. The
+# record is cleared either way.
+te_treaty_ai.2 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = {
+				has_variable = te_tw_sc_partner
+				has_variable = te_tw_sc_lines
+				exists = var:te_tw_sc_partner
+			}
+			if = {
+				limit = { te_tw_paid_lines_to_sc_partner < var:te_tw_sc_lines }
+				if = {
+					limit = { NOT = { has_global_variable = te_selfcheck_treaty_ai_withdraw_done } }
+					set_global_variable = { name = te_selfcheck_treaty_ai_withdraw_done value = yes }
+					debug_log = "TE_SELF_CHECK OK treaty_ai_withdraw donor=[THIS.GetCountry.GetTagName] recipient=[THIS.Var('te_tw_sc_partner').GetCountry.GetTagName] lines_before=[THIS.Var('te_tw_sc_lines').GetValue|0] lines_after=[THIS.ScriptValue('te_tw_paid_lines_to_sc_partner')|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+				}
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN treaty_ai_withdraw donor=[THIS.GetCountry.GetTagName] recipient=[THIS.Var('te_tw_sc_partner').GetCountry.GetTagName] lines_before=[THIS.Var('te_tw_sc_lines').GetValue|0] lines_after=[THIS.ScriptValue('te_tw_paid_lines_to_sc_partner')|0] (a day after withdraw, the donor still pays as many lines) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+		}
+		remove_variable = te_tw_sc_partner
+		remove_variable = te_tw_sc_lines
+	}
+}
+
+# A player receives an aid, swap or lender line from an AI donor whose yearly
+# weighing (te_treaty_ai.1) has come within reach of withdrawing from it. The
+# donor leaves no sooner than its next weighing, a year on. scope:te_tw_donor
+# is the donor.
+te_treaty_ai.3 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_treaty_ai.3.t
+	desc = te_treaty_ai.3.d
+	flavor = te_treaty_ai.3.f
+
+	event_image = { texture = "gfx/event_pictures/diplomatic_meeting.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-19 (delayed_trigger): scope:te_tw_donor is saved by te_treaty_ai.1 before the call, so it holds when queued; a filter for a donor gone within the day
+		exists = scope:te_tw_donor
+	}
+
+	# Renew: pay to win the donor back.
+	option = {
+		name = te_treaty_ai.3.a
+		add_treasury = te_tw_renew_cost
+		change_relations = {
+			country = scope:te_tw_donor
+			value = te_tw_renew_relations
+		}
+		custom_tooltip = te_treaty_ai.3.a.tt
+		hidden_effect = {
+			scope:te_tw_donor = {
+				remove_list_variable = { name = te_tw_warned target = root }
+			}
+		}
+		ai_chance = { base = 1 }
+	}
+
+	# Let the donor decide.
+	option = {  # REVIEWED 2026-12-19 (no_effect_option): waiting is the choice; the donor's next yearly review decides, as the tooltip says
+		name = te_treaty_ai.3.b
+		default_option = yes
+		custom_tooltip = te_treaty_ai.3.b.tt
+		ai_chance = { base = 1 }
+	}
+}
