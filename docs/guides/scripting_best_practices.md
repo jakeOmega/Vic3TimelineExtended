@@ -7097,3 +7097,7 @@ A construction element's weekly progress (`construction_speed` in the save) is t
 ## A Government Building With No Owner Earns Its Country Nothing From What It Sells
 
 A building with `ownership_type = no_ownership` that produces a good (a megaproject on `bg_megastructure_capped`, say) sells its output on the market, but the money is not credited to the treasury (the owner, 2026-12-16). A building meant to pay for what it makes needs an owner: `ownership_type = self` on an owned group, as the Nanofabrication Center (`bg_private_infrastructure`) and, from 2026-12, the Antimatter Containment Facility do. An owned megaproject must then level up through `REBUILD = yes` in `generic_wonder_construction_base` (`test_megastructure_level_up.py`).
+
+## A Treaty Article With `required_inputs` Cannot Carry `show_in_lens`
+
+The diplomatic lens lists articles with no inputs only. An article that has `required_inputs` (a negotiated amount, a good, a state) and the `show_in_lens` flag logs an error at startup and is dropped from the lens; it still works in the treaty screen. PR 2787 gave Development Assistance, the Swap Line and both Science Aid articles a negotiated amount and kept the flag, and Jake's next game logged all four (2026-12-19). Take the flag, and any `show_in_lens = { }` trigger, off when an article gains an input. `test_treaty_proposal_and_transfers.py` checks it.
