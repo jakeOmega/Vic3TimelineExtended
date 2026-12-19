@@ -129,6 +129,8 @@ te_jud_enactment_started = {
 			add_enactment_modifier = { name = te_jud_constitutional_challenge }
 		}
 		te_jud_selfcheck_enacting_scope = yes
+		# The courts' own docket: a law that cuts rights is noted.
+		te_jud_docket_note = yes
 	}
 }
 
