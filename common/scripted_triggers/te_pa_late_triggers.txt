@@ -23,15 +23,24 @@ te_pa_late_can_found = {
 # Each kind's founding, as te_pa_note_short reads a verb (te_pa_can_<verb>_but_money, te_pa_can_<verb>).
 te_pa_can_found_lch_but_money = { te_pa_late_can_found_but_money = { H = lch } }
 te_pa_can_found_lch = { te_pa_late_can_found = { H = lch } }
+te_pa_can_found_sec_but_money = { te_pa_late_can_found_but_money = { H = sec } }
+te_pa_can_found_sec = { te_pa_late_can_found = { H = sec } }
 
 # Diversifying (te_pa_trust_triggers.txt § Diversifying): a first of the kind once every holding at home is full.
 te_pa_dv_can_lch = {
 	te_pa_dv_first = { H = lch }
 	te_pa_can_found_lch = yes
 }
+te_pa_dv_can_sec = {
+	te_pa_dv_first = { H = sec }
+	te_pa_can_found_sec = yes
+}
 # Any late kind open to diversifying (te_pa_can_diversify).
 te_pa_late_can_diversify = {
-	te_pa_dv_can_lch = yes
+	OR = {
+		te_pa_dv_can_lch = yes
+		te_pa_dv_can_sec = yes
+	}
 }
 
 # ---------------------------------------------------------------------------
@@ -59,4 +68,22 @@ te_pa_late_open_lch = {
 	owner = { has_technology_researched = space_exploration }
 	te_pa_lch_sector = yes
 	te_pa_lch_has_program = yes
+}
+
+# ---------------------------------------------------------------------------
+# The Security Contractor (sec)
+# ---------------------------------------------------------------------------
+
+# A firm holding a concession abroad (te_pa_cn_n), or an arms maker (bg_military_industry, bg_ship_construction: the
+# generated sector feature).
+te_pa_sec_sector = {
+	OR = {
+		te_pa_v_cn_n > 0
+		te_pa_gen_is_military = yes
+	}
+}
+# Open to it: Rapid Deployment Forces at home and its sector.
+te_pa_late_open_sec = {
+	owner = { has_technology_researched = rapid_deployment_forces }
+	te_pa_sec_sector = yes
 }

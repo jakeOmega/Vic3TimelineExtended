@@ -119,6 +119,17 @@ te_pa_row_holding_rank_lch = {
 		}
 	}
 }
+te_pa_row_holding_rank_sec = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_r_sec var:te_pa_r_sec > 0 }
+		value = 1
+		if = {
+			limit = { has_variable = te_pa_r_sec_st var:te_pa_r_sec_st >= 1 }
+			value = 2
+		}
+	}
+}
 
 te_pa_row_holding_rank_town = {
 	value = 0

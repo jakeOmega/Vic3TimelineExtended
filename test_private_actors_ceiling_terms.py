@@ -33,7 +33,7 @@ LOC = "localization/english/te_miscellaneous_l_english.yml"
 
 FIRM = ("cartel", "reg", "press", "found", "town", "lab")
 # The late-era holdings (te_pa_late_values.txt): kept as the press is, their terms listed with the others.
-LATE = ("lch",)
+LATE = ("lch", "sec")
 ORG = ("org", "cell", "arm")
 # The terms that are not inputs to the sum: what the bounds do to it, its stage, its rivals' pressure.
 DERIVED = ("held", "stage", "rivals")
@@ -226,7 +226,8 @@ def sample(rng: random.Random):
     if rng.random() < 0.5:
         laws.add("law_ministry_of_science")
     triggers = set()
-    for name in ("te_pa_reg_fast", "te_pa_town_capped_law", "te_pa_lch_has_program", "te_pa_lch_reusable"):
+    for name in ("te_pa_reg_fast", "te_pa_town_capped_law", "te_pa_lch_has_program", "te_pa_lch_reusable",
+                 "is_at_war"):
         if rng.random() < 0.5:
             triggers.add(name)
     if ip in ("law_no_ip_protection", "law_open_source_innovation"):
@@ -254,6 +255,8 @@ def sample(rng: random.Random):
         "te_pa_gen_org_arch": rng.choice((1, 2, 3)),
         "te_pa_cn_w_basis": rng.choice((0, 1, 2, 3, 4, 5, 6)),
         "te_pa_found_state": 1,
+        # the Security Contractor's concessions held (te_pa_ct_sec_cn_value)
+        "te_pa_v_cn_n": rng.choice((0, 1, 2, 3)),
         # the actor's Entrenchment: an organization's clout raises its open body's ceiling 3 a point (the privileges
         # spec § 8.2, te_pa_pv_clout_ceiling_value)
         "te_pa_gen_pv_entr_value": rng.choice((0, 0, 1, 2, 2.5, 3.25)),
@@ -322,6 +325,8 @@ def old_ceiling(h, f: Facts, e: dict) -> float:
         if "te_pa_lch_has_program" not in f.triggers:
             return 0
         return clamp(40 + post + 20 + 20 * ("te_pa_lch_reusable" in f.triggers), 0, 100)
+    if h == "sec":
+        return clamp(40 + post + min(10 * e["te_pa_v_cn_n"], 20) + 10 * ("is_at_war" in f.triggers), 0, 100)
     if h == "cn":
         basis = e.get("te_pa_cn_w_basis", 0) if "te_pa_cn_w_basis" in f.vars else 0
         legal = 20 if 1 <= basis <= 3 else 10 if basis == 4 else 0

@@ -383,19 +383,22 @@ class BuyingTest(unittest.TestCase):
     def test_the_goal_holding_buys_first(self):
         order = block(self.text, "te_pa_strength_buy_order")
         # the late-era holdings (te_pa_late_effects.txt): the Launch Provider first under A Technical Lead, before the
-        # laboratory, and last under the others
-        for goal, first in ((4, "press"), (6, "town"), (7, "lch")):
+        # laboratory, the Security Contractor first under Security of Its Assets Abroad, and both last under the others
+        for goal, first in ((3, "sec"), (4, "press"), (6, "town"), (7, "lch")):
             at = order.index(f"var:te_pa_goal ?= {goal}")
             branch = inner(order, order.rfind("if = {", 0, at))
             # step 3 of the holding requests: a town, foundation and laboratory buy on each record (te_pa_rec_buy)
             buys = re.findall(r"te_pa_(?:strength|rec)_buy = \{ H = (\w+) N = \$N\$ \}", branch)
             with self.subTest(goal=goal):
                 self.assertEqual(buys[0], first)
-                self.assertEqual(sorted(buys), sorted(["cartel", "found", "press", "lab", "town", "lch"]))
+                self.assertEqual(sorted(buys), sorted(["cartel", "found", "press", "lab", "town", "lch", "sec"]))
                 if goal == 7:
                     self.assertEqual(buys[1], "lab")
-                else:
+                    self.assertEqual(buys[-1], "sec")
+                elif goal == 3:
                     self.assertEqual(buys[-1], "lch")
+                else:
+                    self.assertEqual(buys[-2:], ["lch", "sec"])
         self.assertNotIn("H = reg", order)
 
     def test_every_spend_names_its_use(self):

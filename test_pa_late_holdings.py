@@ -1,11 +1,13 @@
 """Private Actors, the late-era holdings (the "Private Actors: late-era holdings" design, approved 2026-12-19;
-docs/systems/mod_systems/private_actors.md § Late-era holdings): the shared plumbing and the Launch Provider.
+docs/systems/mod_systems/private_actors.md § Late-era holdings): the shared plumbing, the Launch Provider and the
+Security Contractor.
 
 What is pinned here: each late holding has the strength module's pieces (its values, its trend, its place in the buy
 order and the reserve, its step from the firm's quarter, its row copy); retrenchment cuts it before the press, at a
 stage below the press's; its founding and its end write ledger lines that have text; the Launch Provider's modifier is
 written from one site and removed by the teardown; its Funds factor and its ceiling read the country's Space Program
-mark, which the quarter writes before the walk of the firms.
+mark, which the quarter writes before the walk of the firms; the Security Contractor cuts its concessions' Trouble as
+the last factor of the Trouble value, and is first bought under Security of Its Assets Abroad.
 
 Run: .venv/bin/python -m pytest test_pa_late_holdings.py -q
 """
@@ -15,7 +17,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-LATE = ("lch",)
+LATE = ("lch", "sec")
 VALUES = "common/script_values/te_pa_late_values.txt"
 EFFECTS = "common/scripted_effects/te_pa_late_effects.txt"
 TRIGGERS = "common/scripted_triggers/te_pa_late_triggers.txt"
@@ -73,7 +75,7 @@ class PiecesTest(unittest.TestCase):
         for h in LATE:
             with self.subTest(holding=h):
                 # bought in every firm branch of the order, its trend measured, its upkeep in the reserve
-                self.assertEqual(order.count(f"te_pa_strength_buy = {{ H = {h} N = $N$ }}"), 4)
+                self.assertEqual(order.count(f"te_pa_strength_buy = {{ H = {h} N = $N$ }}"), 5)
                 self.assertIn(f"te_pa_strength_trend = {{ H = {h} }}", trend)
                 self.assertIn(f"add = te_pa_v_{h}_upk", reserve)
                 self.assertRegex(block(effects, "te_pa_late_firm_quarter"), rf"te_pa_late_quarter = \{{ H = {h} END = \d+ \}}")
@@ -85,6 +87,9 @@ class PiecesTest(unittest.TestCase):
         # A Technical Lead's holding first under that goal
         seven = order[order.index("var:te_pa_goal ?= 7"):]
         self.assertTrue(seven.split("\n")[1].strip().startswith("te_pa_strength_buy = { H = lch"))
+        # Security of Its Assets Abroad's first under that goal
+        three = order[order.index("var:te_pa_goal ?= 3"):]
+        self.assertTrue(three.split("\n")[1].strip().startswith("te_pa_strength_buy = { H = sec"))
 
     def test_the_quarter_runs_them_in_order(self):
         quarter = block(read(CORE), "te_pa_quarter")
@@ -132,7 +137,7 @@ class LedgerTest(unittest.TestCase):
         verbs = {int(v) for v in re.findall(r"VERB = (\d+)", effects + block(relief, "te_pa_retrench_step"))
                  if 280 <= int(v) <= 294}
         verbs |= {int(v) for v in re.findall(r"END = (\d+)", effects)}
-        self.assertEqual(verbs, {280, 281, 282})
+        self.assertEqual(verbs, {280, 281, 282, 283, 284, 285})
         for v in verbs:
             self.assertIn(f"trigger = {{ var:te_pa_l_verb ?= {v} }}", custom)
 
@@ -164,6 +169,27 @@ class LaunchProviderTest(unittest.TestCase):
         self.assertIn("multiply = te_pa_lch_funds_factor", block(read(CORE_VALUES), "te_pa_funds_year_firm"))
         self.assertIn("te_pa_lch_has_program = yes", block(triggers, "te_pa_late_open_lch"))
         self.assertIn("has_technology_researched = space_exploration", block(triggers, "te_pa_late_open_lch"))
+
+
+class SecurityContractorTest(unittest.TestCase):
+    def test_it_cuts_its_concessions_trouble_last(self):
+        trouble = block(read("common/script_values/te_pa_abroad_values.txt"), "te_pa_cn_trouble_value")
+        self.assertIn("scope:te_pa_cn_firm ?= { te_pa_v_sec > 0 }", trouble)
+        self.assertIn("value = scope:te_pa_cn_firm.var:te_pa_sec", trouble)
+        # after every term that adds Trouble, so the organizations' boycott and sabotage are cut by the same share
+        self.assertGreater(trouble.index("te_pa_v_sec > 0"), trouble.index("te_pa_cn_t_org_sabotage"))
+        self.assertLess(trouble.index("te_pa_v_sec > 0"), trouble.index("min = 0"))
+        self.assertEqual(number(read(VALUES), "te_pa_sec_trouble_most"), 0.5)
+
+    def test_it_is_open_to_concession_holders_and_arms_makers(self):
+        triggers = read(TRIGGERS)
+        self.assertIn("has_technology_researched = rapid_deployment_forces", block(triggers, "te_pa_late_open_sec"))
+        sector = block(triggers, "te_pa_sec_sector")
+        self.assertIn("te_pa_v_cn_n > 0", sector)
+        self.assertIn("te_pa_gen_is_military = yes", sector)
+        act = block(read(EFFECTS), "te_pa_late_act")
+        self.assertIn("var:te_pa_goal ?= 3", act)
+        self.assertIn("te_pa_late_found = { H = sec VERB = 283 }", act)
 
 
 if __name__ == "__main__":

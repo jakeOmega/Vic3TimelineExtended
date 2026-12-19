@@ -1356,6 +1356,7 @@ te_pa_row_holdings_count = {
 	if = { limit = { has_variable = te_pa_r_cn_n var:te_pa_r_cn_n > 0 } add = 1 }
 	# The late-era holdings (te_pa_late_effects.txt), whose cards follow the seven slots.
 	if = { limit = { has_variable = te_pa_r_lch var:te_pa_r_lch > 0 } add = 1 }
+	if = { limit = { has_variable = te_pa_r_sec var:te_pa_r_sec > 0 } add = 1 }
 }
 
 # ---------------------------------------------------------------------------
