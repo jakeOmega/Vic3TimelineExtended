@@ -147,6 +147,12 @@ types te_pa_window_types
 						spacing = 2
 						minimumsize = { 212 -1 }
 
+						### The Markets page (§ The Markets Page), above the actors:
+						### the player's own, and not an observer's.
+						flowcontainer = {
+							visible = "[Not( GetMetaPlayer.IsObserver )]"
+							te_pa_mk_switch_row = {}
+						}
 						### The owner's polish brief of 2026-12-12: the list in the tab's
 						### order, Firms, Organizations, Regional Blocs, then Criminal
 						### Networks.
@@ -305,6 +311,15 @@ types te_pa_window_types
 									te_pa_actor_page = {}
 								}
 							}
+						}
+						### The Markets page, while the focus is 'te_pa_markets' (no
+						### actor's name).
+						flowcontainer = {
+							visible = "[And( Not( GetMetaPlayer.IsObserver ), And( Not( GetVariableSystem.Exists('te_pa_actor_foreign') ), GetVariableSystem.HasValue( 'te_pa_actor_focus', 'te_pa_markets' ) ) )]"
+							direction = vertical
+							ignoreinvisible = yes
+
+							te_pa_mk_page = {}
 						}
 						### The chassis S3: a movement actor's page, from its own list
 						### (te_pa_ma_rows), built only while the focus names its
@@ -3938,6 +3953,313 @@ types te_pa_window_types
 					}
 				}
 			}
+		}
+	}
+
+	### ----------------------------------------------------------------------
+	### THE MARKETS PAGE (docs/systems/mod_systems/private_actors.md § The
+	### Markets Page; the owner, 2026-12-19: a per-good view of the firms'
+	### market power and cartels, to choose which firm to give or sell new
+	### buildings to). Shown while te_pa_actor_focus is 'te_pa_markets' (the
+	### list's Markets button, which makes the rows: te_pa_mk_open_sgui). A
+	### card a building type the country's firms may run and the country
+	### holds levels of (the player's te_pa_mk_rows, three to a row), its
+	### firms under it safest first: no cartel and the least Market Power.
+	### Every figure is the card's or the entry's copy, made at the click and
+	### again after a transfer.
+	type te_pa_mk_page = flowcontainer {
+		using = te_own_country_only
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 6
+
+		widget = {
+			size = { 1500 30 }
+
+			textbox = {
+				parentanchor = left|vcenter
+				autoresize = yes
+				max_width = 600
+				align = left|nobaseline
+				using = te_pa_fontsize_heading
+				default_format = "#title"
+				text = "te_pa_mk_title"
+			}
+			button = {
+				using = default_button_action
+				size = { 160 28 }
+				parentanchor = right|vcenter
+				datacontext = "[GetScriptedGui('te_pa_mk_open_sgui')]"
+				onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+				tooltip = "te_pa_mk_refresh_tt"
+
+				textbox = {
+					parentanchor = center
+					align = center|nobaseline
+					autoresize = yes
+					max_width = 152
+					using = te_pa_fontsize_row
+					text = "te_pa_mk_refresh_btn"
+				}
+			}
+		}
+		textbox = {
+			autoresize = yes
+			multiline = yes
+			maximumsize = { 1500 -1 }
+			minimumsize = { 1500 -1 }
+			align = left|nobaseline
+			using = te_pa_fontsize_row
+			default_format = "#lore"
+			text = "te_pa_mk_intro"
+		}
+		textbox = {
+			visible = "[IsDataModelEmpty( GetPlayer.MakeScope.GetList('te_pa_mk_rows') )]"
+			autoresize = yes
+			multiline = yes
+			maximumsize = { 1500 -1 }
+			align = left|nobaseline
+			using = te_pa_fontsize_row
+			default_format = "#lore"
+			text = "te_pa_mk_none"
+		}
+		dynamicgridbox = {
+			datamodel = "[GetPlayer.MakeScope.GetList('te_pa_mk_rows')]"
+			datamodel_wrap = 3
+			flipdirection = yes
+
+			item = {
+				widget = {
+					size = { 510 10 }
+					resizeparent = yes
+
+					te_pa_mk_card = {
+						datacontext = "[Scope.GetScriptContainer]"
+					}
+				}
+			}
+		}
+	}
+
+	### One building type's card, 480 wide: its icon and name, the country's
+	### levels and the government's, its Cartel Control and the cut, then a
+	### line a firm that may run it.
+	type te_pa_mk_card = flowcontainer {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 2
+		margin_bottom = 14
+		resizeparent = yes
+
+		widget = {
+			size = { 480 36 }
+
+			icon = {
+				size = { 32 32 }
+				parentanchor = left|vcenter
+				texture = "[ScriptContainer.MakeScope.Var('te_pa_mk_btype').GetBuildingType.GetIcon]"
+			}
+			textbox = {
+				position = { 38 0 }
+				parentanchor = left|vcenter
+				autoresize = yes
+				max_width = 250
+				elide = right
+				align = left|nobaseline
+				using = te_pa_fontsize_heading
+				default_format = "#title"
+				text = "te_pa_mk_card_name"
+			}
+			textbox = {
+				parentanchor = right|vcenter
+				autoresize = yes
+				max_width = 186
+				elide = right
+				align = right|nobaseline
+				using = te_pa_fontsize_row
+				tooltip = "te_pa_mk_card_levels_tt"
+				text = "te_pa_mk_card_levels"
+			}
+		}
+		textbox = {
+			autoresize = yes
+			multiline = yes
+			minimumsize = { 480 -1 }
+			maximumsize = { 480 -1 }
+			align = left|nobaseline
+			using = te_pa_fontsize_row
+			tooltip = "te_pa_mk_card_cc_tt"
+			text = "te_pa_mk_card_cc"
+		}
+		divider_clean = {
+			blockoverride "size" {
+				size = { 480 2 }
+			}
+		}
+		### The columns' names, each with its hover.
+		widget = {
+			size = { 480 22 }
+
+			te_pa_mk_head = {
+				position = { 28 0 }
+				size = { 150 22 }
+				align = left|nobaseline
+				text = "te_pa_mk_h_firm"
+				tooltip = "te_pa_mk_h_firm_tt"
+			}
+			te_pa_mk_head = {
+				position = { 180 0 }
+				text = "te_pa_mk_h_share"
+				tooltip = "te_pa_mk_h_share_tt"
+			}
+			te_pa_mk_head = {
+				position = { 232 0 }
+				text = "te_pa_mk_h_here"
+				tooltip = "te_pa_mk_h_here_tt"
+			}
+			te_pa_mk_head = {
+				position = { 284 0 }
+				text = "te_pa_mk_h_power"
+				tooltip = "te_pa_mk_h_power_tt"
+			}
+			te_pa_mk_head = {
+				position = { 336 0 }
+				text = "te_pa_mk_h_cartel"
+				tooltip = "te_pa_mk_h_cartel_tt"
+			}
+		}
+		flowcontainer = {
+			datamodel = "[ScriptContainer.MakeScope.GetList('te_pa_mk_firms')]"
+			direction = vertical
+			ignoreinvisible = yes
+			spacing = 2
+
+			item = {
+				te_pa_mk_entry = {
+					datacontext = "[Scope.GetScriptContainer]"
+				}
+			}
+		}
+	}
+
+	type te_pa_mk_head = textbox {
+		size = { 50 22 }
+		align = right|nobaseline
+		using = te_pa_fontsize_row
+		default_format = "#weak"
+		elide = right
+	}
+
+	### A firm under a card, 480 x 30: its icon and name (a click opens its
+	### page), its share of the type's levels, its Market Power on the type,
+	### its Market Power (red at the line its cartel forms at), its cartel's
+	### strength, and Grant (the privatize popup, only this building type).
+	type te_pa_mk_entry = widget {
+		size = { 480 30 }
+		tooltip = "te_pa_mk_entry_tt"
+
+		button = {
+			using = clean_button
+			size = { 176 30 }
+			onclick = "[GetVariableSystem.Set( 'te_pa_actor_focus', ScriptContainer.MakeScope.Var('te_pa_mke_firm').GetCompany.GetNameNoFormatting )]"
+			onclick = "[GetVariableSystem.Clear( 'te_pa_pv_pick' )]"
+			tooltip = "te_pa_mk_open_firm_tt"
+
+			icon = {
+				datacontext = "[ScriptContainer.MakeScope.Var('te_pa_mke_firm').GetCompany]"
+				size = { 24 24 }
+				parentanchor = left|vcenter
+				texture = "[Company.GetCompanyType.GetIcon]"
+			}
+			textbox = {
+				datacontext = "[ScriptContainer.MakeScope.Var('te_pa_mke_firm').GetCompany]"
+				position = { 28 0 }
+				size = { 148 30 }
+				parentanchor = left|vcenter
+				align = left|nobaseline
+				using = te_pa_fontsize_row
+				elide = right
+				raw_text = "[Company.GetNameNoFormatting]"
+			}
+		}
+		te_pa_mk_cell = {
+			position = { 180 0 }
+			text = "[ScriptContainer.GetVariableValue('te_pa_mke_share')|%0]"
+		}
+		te_pa_mk_cell = {
+			position = { 232 0 }
+			text = "[ScriptContainer.MakeScope.ScriptValue('te_pa_mke_tp_points')|0]"
+		}
+		te_pa_mk_cell = {
+			position = { 284 0 }
+			text = "te_pa_mk_power_cell"
+		}
+		te_pa_mk_cell = {
+			position = { 336 0 }
+			text = "te_pa_mk_cartel_cell"
+		}
+		button = {
+			using = default_button_action
+			position = { 396 1 }
+			size = { 84 28 }
+			datacontext = "[GetScriptedGui('te_pa_mk_grant_sgui')]"
+			enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_mk_entry', ScriptContainer.MakeScope ).End )]"
+			onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_mk_entry', ScriptContainer.MakeScope ).End )]"
+			onclick = "[GetVariableSystem.Set( 'te_pa_pv_pick', 'privatize' )]"
+			tooltip = "te_pa_mk_grant_btn_tt"
+
+			textbox = {
+				parentanchor = center
+				align = center|nobaseline
+				autoresize = yes
+				max_width = 78
+				using = te_pa_fontsize_row
+				text = "te_pa_mk_grant_btn"
+			}
+		}
+	}
+
+	type te_pa_mk_cell = textbox {
+		size = { 50 30 }
+		parentanchor = left|vcenter
+		align = right|nobaseline
+		using = te_pa_fontsize_row
+		elide = right
+	}
+
+	### The Markets button at the head of the window's list, as an actor's
+	### row (te_pa_actor_switch_row): the selection's frame while the page is
+	### open.
+	type te_pa_mk_switch_row = button {
+		using = clean_button
+		using = te_own_country_only
+		size = { 212 36 }
+		datacontext = "[GetScriptedGui('te_pa_mk_open_sgui')]"
+		onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+		onclick = "[GetVariableSystem.Clear( 'te_pa_actor_foreign' )]"
+		onclick = "[GetVariableSystem.Set( 'te_pa_actor_focus', 'te_pa_markets' )]"
+		onclick = "[GetVariableSystem.Clear( 'te_pa_pv_pick' )]"
+		tooltip = "te_pa_mk_switch_tt"
+
+		icon = {
+			using = highlighted_square_selection
+			visible = "[GetVariableSystem.HasValue( 'te_pa_actor_focus', 'te_pa_markets' )]"
+		}
+		icon = {
+			position = { 4 0 }
+			size = { 28 28 }
+			parentanchor = left|vcenter
+			texture = "gfx/interface/icons/private_actors_icons/power.dds"
+		}
+		textbox = {
+			position = { 36 0 }
+			parentanchor = left|vcenter
+			autoresize = yes
+			max_width = 170
+			align = left|nobaseline
+			using = te_pa_fontsize_heading
+			default_format = "#title"
+			text = "te_pa_mk_switch"
 		}
 	}
 }

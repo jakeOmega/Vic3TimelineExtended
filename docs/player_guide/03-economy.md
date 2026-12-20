@@ -1605,6 +1605,17 @@ would be finished as the government's. Under Cooperative Ownership nothing can b
 transfer goes in the ledger, and the firm's spending on it shows as Buildings
 on its page.
 
+To choose which firm should get the levels, open Markets at the top of the
+Private Actors window's list. It shows a card for each building type your firms
+may run and your country holds levels of: how many levels there are, how many
+your government owns, and the type's Cartel Control with the throughput cut it
+causes. Under it, each firm that may run the type shows its share of the type's
+levels, its Market Power on the type, its overall Market Power (red once it has
+reached the figure where it may form a cartel) and its cartel's strength. The
+firms are listed safest first: no cartel and the least Market Power. Grant on a
+firm's line opens the privatize window for that firm, showing only that building
+type.
+
 ### Build Works
 
 A firm seeking Dominance, Cheaper Inputs or Security Abroad, or a large firm

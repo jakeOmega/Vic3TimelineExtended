@@ -193,6 +193,9 @@ te_pa_pz_confirm_sgui = {
 	}
 	effect = {
 		custom_tooltip = te_pa_pz_confirm_does_tt
-		hidden_effect = { te_pa_pz_confirm = yes }
+		hidden_effect = {
+			te_pa_pz_confirm = yes
+			te_pa_mk_refresh = yes
+		}
 	}
 }

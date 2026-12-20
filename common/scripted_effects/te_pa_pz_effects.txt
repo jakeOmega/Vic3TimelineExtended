@@ -203,6 +203,25 @@ te_pa_pz_list_open = {
 			}
 			set_variable = { name = te_pa_pz_open_firm value = scope:te_pa_act_firm }
 			te_pa_gen_pz_scan = yes
+			# The Markets page's Grant (te_pa_mk_grant): only the lines of the building type it names.
+			if = {
+				limit = {
+					has_variable = te_pa_pz_only_bt
+					has_variable_list = te_pa_pz_rows
+				}
+				every_in_list = {
+					variable = te_pa_pz_rows
+					limit = { NOT = { var:te_pa_pz_bt = root.var:te_pa_pz_only_bt } }
+					add_to_temporary_list = te_pa_pz_off
+				}
+				every_in_list = {
+					list = te_pa_pz_off
+					save_scope_as = te_pa_pz_off_line
+					root = { remove_list_variable = { name = te_pa_pz_rows target = scope:te_pa_pz_off_line } }
+					destroy_container = yes
+				}
+				clear_saved_scope = te_pa_pz_off_line
+			}
 		}
 	}
 }
