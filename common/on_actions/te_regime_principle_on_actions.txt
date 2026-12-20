@@ -1,0 +1,149 @@
+﻿# Regime principles (common/power_bloc_principles/te_regime_principles.txt):
+# the monthly pulse. Every country is classified (ch_set_political_model writes
+# var:ch_model; Cultural Hegemony runs the same effect, so the two never
+# disagree), since a principle's possible reads the variable of a country that
+# may found a bloc next month. A bloc leader's bloc then has any regime
+# principle of another family replaced by its own family's at the same tier.
+# A leader that counts as Mixed / Other is in no family and keeps what it holds.
+#
+# Self-check regime_principle_swap, once a game: nobody has seen
+# remove_principle followed by add_principle in one effect leave the new
+# principle in place. The pulse after a swap, if the leader's model is still
+# the one it swapped to:
+#   OK      the bloc holds its leader's family's group
+#   BROKEN  it doesn't: the add didn't take (the removal may have)
+# Fallback for BROKEN: add the new principle from the next day's pulse, or drop
+# the swap and only close the old group's upgrades.
+# Play-test row: docs/testing/power-bloc-identities-playtest.md § Regime principles.
+on_monthly_pulse_country = {
+	on_actions = {
+		te_pb_regime_monthly
+	}
+}
+
+te_pb_regime_monthly = {
+	effect = {
+		ch_set_political_model = yes
+		if = {
+			limit = { is_power_bloc_leader = yes }
+			if = {
+				limit = { has_variable = te_pb_regime_swapped }
+				if = {
+					limit = {
+						NOT = { has_global_variable = te_pb_regime_swap_checked }
+						var:te_pb_regime_swapped = var:ch_model
+					}
+					set_global_variable = te_pb_regime_swap_checked
+					if = {
+						limit = { te_pb_regime_bloc_matches_leader = yes }
+						debug_log = "TE_SELF_CHECK OK regime_principle_swap (a month after a swap the bloc holds its leader's regime group; leader model=[THIS.Var('ch_model').GetValue|0])"
+					}
+					else = {
+						debug_log = "TE_SELF_CHECK BROKEN regime_principle_swap (a month after a swap the bloc does not hold its leader's regime group: add_principle after remove_principle did not take; leader model=[THIS.Var('ch_model').GetValue|0]; see docs/testing/power-bloc-identities-playtest.md)"
+					}
+				}
+				remove_variable = te_pb_regime_swapped
+			}
+			if = {
+				limit = { te_pb_regime_is_communist = yes }
+				power_bloc = {
+					te_pb_regime_swap = { OLD = socialist NEW = communist }
+					te_pb_regime_swap = { OLD = fascist NEW = communist }
+					te_pb_regime_swap = { OLD = technocratic NEW = communist }
+					te_pb_regime_swap = { OLD = theocratic NEW = communist }
+					te_pb_regime_swap = { OLD = monarchist NEW = communist }
+					te_pb_regime_swap = { OLD = liberal NEW = communist }
+					te_pb_regime_swap = { OLD = authoritarian NEW = communist }
+				}
+			}
+			else_if = {
+				limit = { te_pb_regime_is_socialist = yes }
+				power_bloc = {
+					te_pb_regime_swap = { OLD = communist NEW = socialist }
+					te_pb_regime_swap = { OLD = fascist NEW = socialist }
+					te_pb_regime_swap = { OLD = technocratic NEW = socialist }
+					te_pb_regime_swap = { OLD = theocratic NEW = socialist }
+					te_pb_regime_swap = { OLD = monarchist NEW = socialist }
+					te_pb_regime_swap = { OLD = liberal NEW = socialist }
+					te_pb_regime_swap = { OLD = authoritarian NEW = socialist }
+				}
+			}
+			else_if = {
+				limit = { te_pb_regime_is_fascist = yes }
+				power_bloc = {
+					te_pb_regime_swap = { OLD = communist NEW = fascist }
+					te_pb_regime_swap = { OLD = socialist NEW = fascist }
+					te_pb_regime_swap = { OLD = technocratic NEW = fascist }
+					te_pb_regime_swap = { OLD = theocratic NEW = fascist }
+					te_pb_regime_swap = { OLD = monarchist NEW = fascist }
+					te_pb_regime_swap = { OLD = liberal NEW = fascist }
+					te_pb_regime_swap = { OLD = authoritarian NEW = fascist }
+				}
+			}
+			else_if = {
+				limit = { te_pb_regime_is_technocratic = yes }
+				power_bloc = {
+					te_pb_regime_swap = { OLD = communist NEW = technocratic }
+					te_pb_regime_swap = { OLD = socialist NEW = technocratic }
+					te_pb_regime_swap = { OLD = fascist NEW = technocratic }
+					te_pb_regime_swap = { OLD = theocratic NEW = technocratic }
+					te_pb_regime_swap = { OLD = monarchist NEW = technocratic }
+					te_pb_regime_swap = { OLD = liberal NEW = technocratic }
+					te_pb_regime_swap = { OLD = authoritarian NEW = technocratic }
+				}
+			}
+			else_if = {
+				limit = { te_pb_regime_is_theocratic = yes }
+				power_bloc = {
+					te_pb_regime_swap = { OLD = communist NEW = theocratic }
+					te_pb_regime_swap = { OLD = socialist NEW = theocratic }
+					te_pb_regime_swap = { OLD = fascist NEW = theocratic }
+					te_pb_regime_swap = { OLD = technocratic NEW = theocratic }
+					te_pb_regime_swap = { OLD = monarchist NEW = theocratic }
+					te_pb_regime_swap = { OLD = liberal NEW = theocratic }
+					te_pb_regime_swap = { OLD = authoritarian NEW = theocratic }
+				}
+			}
+			else_if = {
+				limit = { te_pb_regime_is_monarchist = yes }
+				power_bloc = {
+					te_pb_regime_swap = { OLD = communist NEW = monarchist }
+					te_pb_regime_swap = { OLD = socialist NEW = monarchist }
+					te_pb_regime_swap = { OLD = fascist NEW = monarchist }
+					te_pb_regime_swap = { OLD = technocratic NEW = monarchist }
+					te_pb_regime_swap = { OLD = theocratic NEW = monarchist }
+					te_pb_regime_swap = { OLD = liberal NEW = monarchist }
+					te_pb_regime_swap = { OLD = authoritarian NEW = monarchist }
+				}
+			}
+			else_if = {
+				limit = { te_pb_regime_is_liberal = yes }
+				power_bloc = {
+					te_pb_regime_swap = { OLD = communist NEW = liberal }
+					te_pb_regime_swap = { OLD = socialist NEW = liberal }
+					te_pb_regime_swap = { OLD = fascist NEW = liberal }
+					te_pb_regime_swap = { OLD = technocratic NEW = liberal }
+					te_pb_regime_swap = { OLD = theocratic NEW = liberal }
+					te_pb_regime_swap = { OLD = monarchist NEW = liberal }
+					te_pb_regime_swap = { OLD = authoritarian NEW = liberal }
+				}
+			}
+			else_if = {
+				limit = { te_pb_regime_is_authoritarian = yes }
+				power_bloc = {
+					te_pb_regime_swap = { OLD = communist NEW = authoritarian }
+					te_pb_regime_swap = { OLD = socialist NEW = authoritarian }
+					te_pb_regime_swap = { OLD = fascist NEW = authoritarian }
+					te_pb_regime_swap = { OLD = technocratic NEW = authoritarian }
+					te_pb_regime_swap = { OLD = theocratic NEW = authoritarian }
+					te_pb_regime_swap = { OLD = monarchist NEW = authoritarian }
+					te_pb_regime_swap = { OLD = liberal NEW = authoritarian }
+				}
+			}
+			if = {
+				limit = { has_variable = te_pb_regime_swapped }
+				post_notification = te_pb_regime_swapped
+			}
+		}
+	}
+}

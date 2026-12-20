@@ -1,0 +1,100 @@
+﻿# Regime principle groups: primary for the Ideological Union, with no
+# unlocking_identity, so every identity can adopt them. Tiers and the rule that
+# ties a group to the leader's political model:
+# common/power_bloc_principles/te_regime_principles.txt.
+
+principle_group_regime_communist = {
+	primary_for_identity = identity_ideological_union
+
+	levels = {
+		principle_regime_communist_1
+		principle_regime_communist_2
+		principle_regime_communist_3
+		principle_regime_communist_4
+		principle_regime_communist_5
+	}
+}
+
+principle_group_regime_socialist = {
+	primary_for_identity = identity_ideological_union
+
+	levels = {
+		principle_regime_socialist_1
+		principle_regime_socialist_2
+		principle_regime_socialist_3
+		principle_regime_socialist_4
+		principle_regime_socialist_5
+	}
+}
+
+principle_group_regime_fascist = {
+	primary_for_identity = identity_ideological_union
+
+	levels = {
+		principle_regime_fascist_1
+		principle_regime_fascist_2
+		principle_regime_fascist_3
+		principle_regime_fascist_4
+		principle_regime_fascist_5
+	}
+}
+
+principle_group_regime_technocratic = {
+	primary_for_identity = identity_ideological_union
+
+	levels = {
+		principle_regime_technocratic_1
+		principle_regime_technocratic_2
+		principle_regime_technocratic_3
+		principle_regime_technocratic_4
+		principle_regime_technocratic_5
+	}
+}
+
+principle_group_regime_theocratic = {
+	primary_for_identity = identity_ideological_union
+
+	levels = {
+		principle_regime_theocratic_1
+		principle_regime_theocratic_2
+		principle_regime_theocratic_3
+		principle_regime_theocratic_4
+		principle_regime_theocratic_5
+	}
+}
+
+principle_group_regime_monarchist = {
+	primary_for_identity = identity_ideological_union
+
+	levels = {
+		principle_regime_monarchist_1
+		principle_regime_monarchist_2
+		principle_regime_monarchist_3
+		principle_regime_monarchist_4
+		principle_regime_monarchist_5
+	}
+}
+
+principle_group_regime_liberal = {
+	primary_for_identity = identity_ideological_union
+
+	levels = {
+		principle_regime_liberal_1
+		principle_regime_liberal_2
+		principle_regime_liberal_3
+		principle_regime_liberal_4
+		principle_regime_liberal_5
+	}
+}
+
+principle_group_regime_authoritarian = {
+	primary_for_identity = identity_ideological_union
+
+	levels = {
+		principle_regime_authoritarian_1
+		principle_regime_authoritarian_2
+		principle_regime_authoritarian_3
+		principle_regime_authoritarian_4
+		principle_regime_authoritarian_5
+	}
+}

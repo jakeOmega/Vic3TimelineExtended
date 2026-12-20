@@ -1,0 +1,8 @@
+﻿# Regime principles: the bloc leader's notice that the monthly pulse replaced
+# its bloc's regime principle (te_regime_principle_on_actions.txt).
+te_pb_regime_swapped = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = neutral
+}
