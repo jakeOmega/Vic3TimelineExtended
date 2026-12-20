@@ -572,7 +572,30 @@ def cut(raw: Image.Image, spec: dict) -> Image.Image:
         obj = Image.fromarray(out, "RGBA")
     if spec.get("see_through"):
         obj = see_through(obj, raw, spec["see_through"])
+    if spec.get("foot"):
+        obj = trim_foot(obj, spec["foot"])
     return obj
+
+
+def trim_foot(obj: Image.Image, foot) -> Image.Image:
+    """The cast shadow round a round-footed object's base trimmed away along the base's own curve.
+
+    rembg can keep a pale shadow on the ground as part of the object: on the
+    game's dark panels it is a puddle under the column. `foot` is (cx, cy,
+    rx, ry, top), shares of the side. Below `top` only the base is kept: the
+    straight sides rx either side of cx down to cy, then the lower half of the
+    ellipse (rx, ry) round (cx, cy). The new edge is soft; above `top`
+    nothing changes.
+    """
+    cx, cy, rx, ry, top = foot
+    out = np.asarray(obj.convert("RGBA")).copy()
+    h, w = out.shape[:2]
+    y, x = np.mgrid[0:h, 0:w]
+    x, y = x / w, y / h
+    d = np.where(y < cy, np.abs(x - cx) / rx, np.hypot((x - cx) / rx, (y - cy) / ry))
+    soft = np.clip((1 - d) * rx * w / 1.5 + 0.5, 0, 1)
+    out[..., 3] = np.where(y > top, out[..., 3] * soft, out[..., 3]).astype(np.uint8)
+    return Image.fromarray(out, "RGBA")
 
 
 def see_through(obj: Image.Image, raw: Image.Image, box) -> Image.Image:

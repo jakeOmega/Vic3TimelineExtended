@@ -52,7 +52,9 @@ the chart-open button's two vanilla arrows). "solid": True fills back any hole t
 object (rembg took a crate's front boards for background); only for
 objects with no real holes. "see_through": (x0, y0, x1, y1), shares of the side, does the
 reverse inside that box: the light backdrop the cut-out kept there (the white between a
-gate's bars) goes transparent. A `part` category is reviewed like icons but never written; it
+gate's bars) goes transparent. "foot": (cx, cy, rx, ry, top), shares of the side, trims a
+cast shadow the cut-out kept round a round base: below `top` only the base is left, its
+sides rx either side of cx and its bottom edge the ellipse (rx, ry) round (cx, cy). A `part` category is reviewed like icons but never written; it
 supplies derived icons and marks (the UN's emblem and scroll badge).
 A subject describes one physical object, with its material and colour. FLUX
 fills in whatever a subject leaves open, and review kept catching the same
@@ -2003,7 +2005,7 @@ ICONS: dict[str, dict[str, dict]] = {
         "principle_regime_monarchist_2": {"use": f"{_GI}/principles_icons/principle_regime_monarchist_1.dds"},
         "principle_regime_monarchist_3": {"use": f"{_GI}/principles_icons/principle_regime_monarchist_1.dds"},
         "principle_regime_monarchist_4": {"use": f"{_GI}/principles_icons/principle_regime_monarchist_1.dds"},
-        "principle_regime_liberal_1": {"subject": "a short white marble classical column with a gold laurel wreath around its top, a parchment scroll leaning against it", "seed": None, "solid": True},
+        "principle_regime_liberal_1": {"subject": "a short white marble classical column with a gold laurel wreath around its top, a parchment scroll leaning against it", "seed": 3, "solid": True, "foot": (0.5128, 0.834, 0.1665, 0.0525, 0.802)},
         "principle_regime_liberal_2": {"use": f"{_GI}/principles_icons/principle_regime_liberal_1.dds"},
         "principle_regime_liberal_3": {"use": f"{_GI}/principles_icons/principle_regime_liberal_1.dds"},
         "principle_regime_liberal_4": {"use": f"{_GI}/principles_icons/principle_regime_liberal_1.dds"},
