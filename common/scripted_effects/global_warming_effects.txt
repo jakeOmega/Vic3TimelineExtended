@@ -853,7 +853,38 @@ gw_effect_lower_capture_standard = {
 # with their modifiers, so the standard lifts too: a held tier would otherwise
 # lock the capture methods with no way to repeal it. Monthly, from
 # global_warming_events_on_action. Scope: any.
+#
+# It also gives None to any country that holds no law in the group, with the
+# rule on or off. The engine gave the hidden group no default: in the AI-only
+# 1836-1900 run of 2026-12-20 (main 7ed537515) error.log held 536,912 lines of
+# "This Law group lawgroup_capture_standard has no active law for some reason"
+# (political_movement.cpp:731) from the first day on. History seeds None
+# (common/history/extra_history.txt); this mends saves from before that and
+# countries made mid-game (releases, revolutions, formations). No gameplay
+# change: None is what a country without a standard means.
 gw_refresh_capture_standard_effect = {
+	every_country = {
+		limit = {
+			NOR = {
+				has_law = law_type:law_capture_standard_none
+				has_law = law_type:law_capture_standard_1
+				has_law = law_type:law_capture_standard_2
+				has_law = law_type:law_capture_standard_3
+			}
+		}
+		activate_law = law_type:law_capture_standard_none
+	}
+	every_decentralized_country = {
+		limit = {
+			NOR = {
+				has_law = law_type:law_capture_standard_none
+				has_law = law_type:law_capture_standard_1
+				has_law = law_type:law_capture_standard_2
+				has_law = law_type:law_capture_standard_3
+			}
+		}
+		activate_law = law_type:law_capture_standard_none
+	}
 	if = {
 		limit = { NOT = { has_game_rule = global_warming_enabled } }
 		every_country = {
