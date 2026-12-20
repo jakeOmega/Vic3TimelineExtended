@@ -197,12 +197,10 @@ ch_program_funding_total_cost_mult = {
 # programme's cost at its current level.
 ch_program_funding_step_cost_display = {
 	value = ch_program_funding_cost_mult
-	round = yes
 }
 
 ch_program_funding_total_cost_display = {
 	value = ch_program_funding_total_cost_mult
-	round = yes
 }
 
 ch_program_funding_level_display = {

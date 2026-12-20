@@ -269,9 +269,11 @@ te_mon_swap_crisis_draw = {
 # points of the recipient's GDP, 50 to 500; 200 (2%, twenty months of draw)
 # when the line has no size, as one signed before it took one. Recipient scope.
 te_mon_swap_line_limit = {
+	# The division first: GDP times 200 passes what a value can hold once GDP
+	# passes £461B (scripting_best_practices.md, "A Large Number Wraps").
 	value = gdp
-	multiply = te_mon_swap_size_bp_or_default
 	divide = 10000
+	multiply = te_mon_swap_size_bp_or_default
 }
 
 # The line's size in basis points, or the default. Recipient scope.

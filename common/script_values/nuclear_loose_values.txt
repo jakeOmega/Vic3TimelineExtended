@@ -188,7 +188,6 @@ nd_loose_compensation_value = {
 	multiply = 0.1
 	max = nd_loose_compensation_cap
 	min = 0
-	round = yes
 }
 
 nd_loose_compensation_cap = {
