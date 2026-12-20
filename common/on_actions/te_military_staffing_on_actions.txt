@@ -236,11 +236,14 @@ te_mil_staff_selfcheck_watch = {
 # The verdicts, once each (the latch is the first thing each sets).
 te_mil_staff_selfcheck = {
 	effect = {
-		# military_staff_methods: when 10 AI countries with Army Logistics Centers have Network-Centric Warfare (era 9),
-		# two eras after the first staff-saving method.
+		# military_staff_methods: a year after 10 AI countries with Army Logistics Centers first have Network-Centric
+		# Warfare (era 9), two eras after the first staff-saving method. The year is for a save that gains the methods
+		# already past era 9: judged at once, it read 3 of 40 three weeks after they arrived (2026-12-19). That verdict
+		# set te_mil_sm_checked, so the latch is now te_mil_sm_judged and the save reports again.
 		if = {
 			limit = {
-				NOT = { has_global_variable = te_mil_sm_checked }
+				NOT = { has_global_variable = te_mil_sm_judged }
+				NOT = { has_global_variable = te_mil_sm_started }
 				any_country = {
 					count >= 10
 					is_ai = yes
@@ -248,7 +251,23 @@ te_mil_staff_selfcheck = {
 					any_scope_building = { is_building_type = building_army_logistics_center }
 				}
 			}
-			set_global_variable = te_mil_sm_checked
+			set_global_variable = te_mil_sm_started
+			set_global_variable = { name = te_mil_sm_wait days = 365 }
+		}
+		else_if = {
+			limit = {
+				NOT = { has_global_variable = te_mil_sm_judged }
+				has_global_variable = te_mil_sm_started
+				NOT = { has_global_variable = te_mil_sm_wait }
+				any_country = {
+					count >= 10
+					is_ai = yes
+					has_technology_researched = network_centric_warfare
+					any_scope_building = { is_building_type = building_army_logistics_center }
+				}
+			}
+			set_global_variable = te_mil_sm_judged
+			remove_global_variable = te_mil_sm_started
 			set_global_variable = { name = te_mil_sm_log_n value = 0 }
 			set_global_variable = { name = te_mil_sm_log_cut value = 0 }
 			every_country = {

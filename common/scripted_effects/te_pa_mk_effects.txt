@@ -1,0 +1,241 @@
+﻿# Private Actors: the Markets page (docs/systems/mod_systems/private_actors.md § The Markets Page; the owner,
+# 2026-12-19: "a per good cartel score or market power score ... so if I build a bunch of robotics factories and I'm
+# trying to limit the cartel power of any firm, then I would want to give or sell them to firm B preferentially").
+# One row a building type that the country's firms may run and the country holds levels of, each with the firms of
+# the country whose types list it, safest to hand levels to first. Made at the click (te_pa_mk_open_sgui) and again
+# after a transfer while it is open, so it describes the country as it was then.
+#
+# A row is a script container (tag te_pa_mk, parent the country) on the country's list te_pa_mk_rows: te_pa_pz_bt (the
+# building type's number, its name through te_pa_pz_bt_name), te_pa_mk_btype (the type, for its icon), te_pa_mk_lv
+# (the country's levels of it), te_pa_mk_gov (the levels its government holds there, as the privatize list counts
+# them), te_pa_mk_cc (its Cartel Control, 0 to 1: the cartels' count over the country's levels, te_pa_cl_<type>),
+# te_pa_mk_cut (the cartels' throughput cut on it, a fraction), te_pa_mk_n (its firms) and the list te_pa_mk_firms.
+# An entry is a script container (tag te_pa_mke, parent the country) on its row's list: te_pa_mke_firm, te_pa_pz_bt and
+# te_pa_mke_gov (its row's, for Grant), te_pa_mke_row
+# (the firm's row, for the page and Grant), te_pa_mke_lv (its levels of the type in the country: its headquarters'
+# worldwide count times the part at home its last turn read, te_pa_hf_<type>, held to the country's), te_pa_mke_share
+# (those over the country's), te_pa_mke_tp (its Market Power on the type at its last turn, te_pa_hp_<type>),
+# te_pa_mke_power (its Market Power), te_pa_mke_line (the Market Power its cartel forms at), te_pa_mke_cartel (its
+# cartel's strength, 0 for none), te_pa_mke_cc (its part of the type's Cartel Control: strength / 100 x its share) and
+# te_pa_mke_risk (the order: Market Power, plus 1 and the cartel's strength over 100 while it holds one, so a firm with
+# no cartel and the least Market Power comes first).
+
+# Country scope (the player). The page's rows, made afresh.
+te_pa_mk_build = {
+	te_pa_mk_clear = yes
+	save_scope_as = te_pa_home
+	set_variable = te_pa_mk_open
+	every_in_list = {
+		variable = te_pa_rows
+		limit = { var:te_pa_r_firm ?= { has_variable = te_pa_init } }
+		var:te_pa_r_firm = {
+			save_scope_as = te_pa_mk_firm
+			te_pa_hq_locate = yes
+			te_pa_gen_mk_scan = yes
+			te_pa_drop = { VAR = te_pa_mk_own }
+			clear_saved_scope = te_pa_hq
+			clear_saved_scope = te_pa_hq_seat
+		}
+	}
+	clear_saved_scope = te_pa_mk_firm
+	if = {
+		limit = { has_variable_list = te_pa_mk_rows }
+		every_in_list = {
+			variable = te_pa_mk_rows
+			te_pa_mk_sort = { LIST = te_pa_mk_firms ORDER = te_pa_mke_order }
+		}
+		te_pa_mk_sort = { LIST = te_pa_mk_rows ORDER = te_pa_mk_order }
+	}
+}
+
+# Company scope, the firm (scope:te_pa_mk_firm; ROOT and scope:te_pa_home its country), from te_pa_gen_mk_scan, which
+# has read var:te_pa_mk_lv (the country's levels of building type B) and var:te_pa_mk_ow (its headquarters' count of
+# it). Nothing for a type the country holds no level of.
+te_pa_mk_one = {
+	if = {
+		# has_variable first: a tooltip walk sets nothing, so the walk stops here rather than read it unset
+		limit = {
+			has_variable = te_pa_mk_lv
+			var:te_pa_mk_lv > 0
+		}
+		set_variable = { name = te_pa_mk_own value = var:te_pa_mk_ow }
+		if = {
+			limit = { has_variable = te_pa_hf_$B$ }
+			set_variable = { name = te_pa_mk_own value = { value = var:te_pa_mk_ow multiply = var:te_pa_hf_$B$ } }
+		}
+		if = {
+			limit = { var:te_pa_mk_own > var:te_pa_mk_lv }
+			set_variable = { name = te_pa_mk_own value = var:te_pa_mk_lv }
+		}
+		clear_saved_scope = te_pa_mk_type
+		root = {
+			random_in_list = {
+				variable = te_pa_mk_rows
+				limit = { var:te_pa_pz_bt ?= $N$ }
+				save_scope_as = te_pa_mk_type
+			}
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_mk_type } }
+			te_pa_mk_type_new = { B = $B$ N = $N$ }
+		}
+		if = {
+			limit = { exists = scope:te_pa_mk_type }
+			te_pa_mk_entry_new = { B = $B$ N = $N$ }
+		}
+		clear_saved_scope = te_pa_mk_type
+	}
+}
+
+# Company scope, from te_pa_mk_one: the row of building type B, numbered N, saved as scope:te_pa_mk_type.
+te_pa_mk_type_new = {
+	create_container = {
+		tags = { te_pa_mk }
+		parent = root
+		save_scope_as = te_pa_mk_type
+	}
+	scope:te_pa_mk_type ?= {
+		set_variable = { name = te_pa_pz_bt value = $N$ }
+		set_variable = { name = te_pa_mk_btype value = bt:$B$ }
+		set_variable = { name = te_pa_mk_lv value = scope:te_pa_mk_firm.var:te_pa_mk_lv }
+		set_variable = { name = te_pa_mk_gov value = { value = 0 root = { every_scope_state = { b:$B$ ?= { add = te_pa_pz_g_value } } } } }
+		set_variable = { name = te_pa_mk_cc value = 0 }
+		if = {
+			limit = { root = { has_variable = te_pa_cl_$B$ } }
+			set_variable = { name = te_pa_mk_cc value = { value = root.var:te_pa_cl_$B$ divide = { value = var:te_pa_mk_lv min = 1 } min = 0 max = 1 } }
+		}
+		set_variable = { name = te_pa_mk_cut value = 0 }
+		if = {
+			limit = { root = { has_variable = te_pa_cc_$B$ } }
+			set_variable = { name = te_pa_mk_cut value = { value = root.var:te_pa_cc_$B$ multiply = te_pa_gen_cartel_cut_unit } }
+		}
+		set_variable = { name = te_pa_mk_n value = 0 }
+		root = { add_to_variable_list = { name = te_pa_mk_rows target = scope:te_pa_mk_type } }
+	}
+}
+
+# Company scope, from te_pa_mk_one: the firm's entry under scope:te_pa_mk_type (building type B, numbered N), var:te_pa_mk_own its
+# levels of the type in the country.
+te_pa_mk_entry_new = {
+	clear_saved_scope = te_pa_mk_e
+	create_container = {
+		tags = { te_pa_mke }
+		parent = root
+		save_scope_as = te_pa_mk_e
+	}
+	scope:te_pa_mk_e ?= {
+		set_variable = { name = te_pa_mke_firm value = scope:te_pa_mk_firm }
+		set_variable = { name = te_pa_pz_bt value = $N$ }
+		set_variable = { name = te_pa_mke_gov value = scope:te_pa_mk_type.var:te_pa_mk_gov }
+		if = {
+			limit = { scope:te_pa_mk_firm = { has_variable = te_pa_row } }
+			set_variable = { name = te_pa_mke_row value = scope:te_pa_mk_firm.var:te_pa_row }
+		}
+		set_variable = { name = te_pa_mke_lv value = scope:te_pa_mk_firm.var:te_pa_mk_own }
+		set_variable = { name = te_pa_mke_share value = { value = var:te_pa_mke_lv divide = { value = scope:te_pa_mk_type.var:te_pa_mk_lv min = 1 } min = 0 max = 1 } }
+		set_variable = { name = te_pa_mke_tp value = 0 }
+		if = {
+			limit = { scope:te_pa_mk_firm = { has_variable = te_pa_hp_$B$ } }
+			set_variable = { name = te_pa_mke_tp value = scope:te_pa_mk_firm.var:te_pa_hp_$B$ }
+		}
+		set_variable = { name = te_pa_mke_power value = scope:te_pa_mk_firm.te_pa_v_power }
+		set_variable = { name = te_pa_mke_line value = scope:te_pa_mk_firm.te_pa_cartel_threshold_value }
+		set_variable = { name = te_pa_mke_cartel value = scope:te_pa_mk_firm.te_pa_v_cartel }
+		set_variable = { name = te_pa_mke_cc value = { value = var:te_pa_mke_cartel divide = 100 multiply = var:te_pa_mke_share } }
+		set_variable = { name = te_pa_mke_risk value = var:te_pa_mke_power }
+		if = {
+			limit = { var:te_pa_mke_cartel > 0 }
+			change_variable = { name = te_pa_mke_risk add = { value = var:te_pa_mke_cartel divide = 100 add = 1 } }
+		}
+		scope:te_pa_mk_type = {
+			add_to_variable_list = { name = te_pa_mk_firms target = scope:te_pa_mk_e }
+			change_variable = { name = te_pa_mk_n add = 1 }
+		}
+	}
+	clear_saved_scope = te_pa_mk_e
+}
+
+# Any scope holding the list LIST: its items again, the largest ORDER first (ordered_in_list's position 0, taken one
+# at a time, as te_pa_ov_rows_sort does).
+te_pa_mk_sort = {
+	save_scope_as = te_pa_mk_sort_on
+	if = {
+		limit = { has_variable_list = te_pa_mk_tmp }
+		clear_variable_list = te_pa_mk_tmp
+	}
+	if = {
+		limit = { has_variable_list = $LIST$ }
+		every_in_list = {
+			variable = $LIST$
+			save_scope_as = te_pa_mk_sort_x
+			scope:te_pa_mk_sort_on = { add_to_variable_list = { name = te_pa_mk_tmp target = scope:te_pa_mk_sort_x } }
+		}
+		clear_variable_list = $LIST$
+		while = {
+			limit = { has_variable_list = te_pa_mk_tmp any_in_list = { variable = te_pa_mk_tmp count >= 1 always = yes } }
+			ordered_in_list = {
+				variable = te_pa_mk_tmp
+				order_by = $ORDER$
+				position = 0
+				save_scope_as = te_pa_mk_sort_x
+			}
+			scope:te_pa_mk_sort_on = {
+				add_to_variable_list = { name = $LIST$ target = scope:te_pa_mk_sort_x }
+				remove_list_variable = { name = te_pa_mk_tmp target = scope:te_pa_mk_sort_x }
+			}
+		}
+		if = {
+			limit = { has_variable_list = te_pa_mk_tmp }
+			clear_variable_list = te_pa_mk_tmp
+		}
+	}
+	clear_saved_scope = te_pa_mk_sort_x
+	clear_saved_scope = te_pa_mk_sort_on
+}
+
+# Country scope. The rows and their entries go: onto a temporary list, then destroyed (a list is never edited while
+# it is walked). The page's close, a new build, and the rule's teardown.
+te_pa_mk_clear = {
+	if = {
+		limit = { has_variable_list = te_pa_mk_rows }
+		every_in_list = {
+			variable = te_pa_mk_rows
+			add_to_temporary_list = te_pa_mk_gone
+			if = {
+				limit = { has_variable_list = te_pa_mk_firms }
+				every_in_list = {
+					variable = te_pa_mk_firms
+					add_to_temporary_list = te_pa_mk_gone
+				}
+			}
+		}
+		clear_variable_list = te_pa_mk_rows
+		every_in_list = {
+			list = te_pa_mk_gone
+			destroy_container = yes
+		}
+	}
+	te_pa_drop = { VAR = te_pa_mk_open }
+}
+
+# Country scope, Grant on an entry (te_pa_mk_grant_sgui, scope:te_pa_mk_entry): the firm's privatize list
+# (te_pa_pz_list_open, the entry's firm's row as scope:te_pa_row), kept to the entry's building type
+# (te_pa_pz_only_bt, read and dropped there).
+te_pa_mk_grant = {
+	clear_saved_scope = te_pa_row
+	scope:te_pa_mk_entry ?= { var:te_pa_mke_row ?= { save_scope_as = te_pa_row } }
+	if = {
+		limit = { exists = scope:te_pa_row }
+		set_variable = { name = te_pa_pz_only_bt value = scope:te_pa_mk_entry.var:te_pa_pz_bt }
+		te_pa_pz_list_open = yes
+		te_pa_drop = { VAR = te_pa_pz_only_bt }
+	}
+}
+
+# Country scope, after a transfer (te_pa_pz_do): the page again while it is open, so the transfer shows.
+te_pa_mk_refresh = {
+	if = {
+		limit = { has_variable = te_pa_mk_open }
+		te_pa_mk_build = yes
+	}
+}
