@@ -28,6 +28,7 @@ LOC = ROOT / "localization" / "english"
 
 MOD_BLOCK = re.compile(r"\n[ \t]*### MOD: Cross-heritage assimilation\n(.*?)[ \t]*### END MOD ###\n", re.S)
 TOOLTIP_KEY = "te_hc_pop_joining_tt"
+LANGUAGE_KEY = "te_hc_pop_language_tt"
 
 
 def loc_value(key):
@@ -86,24 +87,38 @@ class PopDetailsTest(unittest.TestCase):
         self.assertIn("### MOD: Cross-heritage assimilation", row)
         self.assertLess(row.index("Pop.GetPopAssimilationDesc"), row.index("### MOD: Cross-heritage assimilation"))
 
-    def test_the_icon_reads_the_record_the_pass_writes_and_hides_under_the_engines(self):
+    def test_each_icon_gates_on_the_live_values_and_hides_under_the_engines(self):
         block = MOD_BLOCK.search(self.ours).group(1)
-        visible = re.search(r'visible = "\[(.*)\]"', block).group(1)
-        self.assertIn("Not( Pop.IsAssimilating )", visible)
-        self.assertIn("Pop.MakeScope.Var('te_hc_into').IsSet", visible)
-        effects = EFFECTS.read_text(encoding="utf-8-sig")
-        self.assertIn("set_variable = { name = te_hc_into ", effects)
-        self.assertIn("set_variable = { name = te_hc_frac ", effects)
-        self.assertIn(f'tooltip = "{TOOLTIP_KEY}"', block)
+        icons = re.findall(r'visible = "\[(.*)\]"\n(?:.*\n)*?\s*tooltip = "(\w+)"', block)
+        self.assertEqual([t for _, t in icons], [TOOLTIP_KEY, LANGUAGE_KEY])
+        for visible, key in icons:
+            with self.subTest(tooltip=key):
+                self.assertIn("Not( Pop.IsAssimilating )", visible)
+                self.assertIn("ScriptValue('te_hc_gui_people'), '(CFixedPoint)0' )", visible)
+                self.assertIn("AddScope( 'te_hc_state', Pop.GetState.MakeScope )", visible)
+                self.assertIn("AddScope( 'te_hc_owner', Pop.GetState.GetOwner.MakeScope )", visible)
+                self.assertIn("ScriptValue('te_hc_gui_lang')", visible)
+        # The joining icon shows only where the language icon does not.
+        self.assertIn("Not( GreaterThan_CFixedPoint(", icons[0][0])
+        self.assertNotIn("Not( GreaterThan_CFixedPoint(", icons[1][0])
 
-    def test_the_tooltip_reads_the_record_and_a_value_that_exists(self):
-        text = loc_value(TOOLTIP_KEY)
-        self.assertIsNotNone(text, f"{TOOLTIP_KEY} has no English text")
-        self.assertIn("Pop.MakeScope.Var('te_hc_into').GetCulture.GetName", text)
-        self.assertIn("Pop.MakeScope.Var('te_hc_frac').GetValue", text)
-        for value in re.findall(r"ScriptValue\('(\w+)'\)", text):
-            with self.subTest(value=value):
-                self.assertRegex(VALUES.read_text(encoding="utf-8-sig"), rf"(?m)^{value} = \{{")
+    def test_the_record_lives_on_the_state_never_on_a_pop(self):
+        effects = EFFECTS.read_text(encoding="utf-8-sig")
+        self.assertIn("set_variable = { name = te_hc_host_rec ", effects)
+        self.assertIn("set_variable = { name = te_hc_rec_share ", effects)
+        self.assertNotIn("Pop.MakeScope.Var(", self.ours)
+
+    def test_the_tooltips_read_the_state_record_and_values_that_exist(self):
+        values = VALUES.read_text(encoding="utf-8-sig")
+        for key in (TOOLTIP_KEY, LANGUAGE_KEY):
+            with self.subTest(key=key):
+                text = loc_value(key)
+                self.assertIsNotNone(text, f"{key} has no English text")
+                self.assertIn("Pop.GetState.MakeScope.Var('te_hc_host_rec').GetCulture.GetName", text)
+                self.assertIn("ScriptValue('te_hc_gui_people')", text)
+                self.assertNotIn("Pop.MakeScope.Var(", text)
+                for value in re.findall(r"ScriptValue\('(\w+)'\)", text):
+                    self.assertRegex(values, rf"(?m)^{value} = \{{")
 
 
 if __name__ == "__main__":

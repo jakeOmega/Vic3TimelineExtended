@@ -324,7 +324,8 @@ class BridgePassTest(unittest.TestCase):
             with self.subTest(mode=mode, blocked=blocked):
                 # A list left by an earlier pass (there should be none) is emptied before anything reads it.
                 interp = run_pass(bridge_world(mode=mode, blocked=blocked), stale=["SERB"])
-                self.assertEqual(interp.lists, {})
+                # Only the panel's record (te_hc_shown, te_hc_shown_lang) outlives the pass.
+                self.assertEqual({k: v for k, v in interp.lists.items() if k[1] not in ("te_hc_shown", "te_hc_shown_lang")}, {})
                 if mode == 1:
                     self.assertEqual(conversions_of(interp, "P_SERB"), [hybrid("european")])
 

@@ -10,10 +10,12 @@
 ### American state showed none, and a Workshop player read it as never
 ### assimilating (2026-12-20).
 ###
-### HOW. Vanilla's type, and one marked block: a second icon in the same place,
-### shown when the engine is not assimilating the pop and the pass left its
-### record on it (te_hc_into and te_hc_frac, te_hc_mark_pop), with a tooltip
-### naming the culture and the people a year (te_hc_pop_joining_tt).
+### HOW. Vanilla's type, and one marked block: an icon in the same place,
+### shown when the engine is not assimilating the pop and the pass's record on
+### its state lists the pop's culture (te_hc_mark_pop; a pop takes no
+### variables), with a tooltip naming the culture and the people a year
+### (te_hc_pop_joining_tt), or the language step under Hybrid Cultures
+### (te_hc_pop_language_tt). The figure is read live (te_hc_gui_people).
 ###
 ### WHY A 00_ FILE. A type's name is global, and the engine keeps the first
 ### definition it reads; a 00_ mod file is read before vanilla's (gotcha #30
@@ -365,12 +367,20 @@ types te_pop_details_types
 										}
 										### MOD: Cross-heritage assimilation
 										icon = {
-											visible = "[And( Not( Pop.IsAssimilating ), Pop.MakeScope.Var('te_hc_into').IsSet )]"
+											visible = "[And( Not( Pop.IsAssimilating ), And( GreaterThan_CFixedPoint( GuiScope.SetRoot( Pop.MakeScope ).AddScope( 'te_hc_state', Pop.GetState.MakeScope ).AddScope( 'te_hc_owner', Pop.GetState.GetOwner.MakeScope ).ScriptValue('te_hc_gui_people'), '(CFixedPoint)0' ), Not( GreaterThan_CFixedPoint( GuiScope.SetRoot( Pop.MakeScope ).AddScope( 'te_hc_state', Pop.GetState.MakeScope ).AddScope( 'te_hc_owner', Pop.GetState.GetOwner.MakeScope ).ScriptValue('te_hc_gui_lang'), '(CFixedPoint)0' ) ) ) )]"
 											position = { 5 0 }
 											size = { 25 25 }
 											parentanchor = vcenter
 											texture = "gfx/interface/icons/generic_icons/assimilation.dds"
 											tooltip = "te_hc_pop_joining_tt"
+										}
+										icon = {
+											visible = "[And( Not( Pop.IsAssimilating ), And( GreaterThan_CFixedPoint( GuiScope.SetRoot( Pop.MakeScope ).AddScope( 'te_hc_state', Pop.GetState.MakeScope ).AddScope( 'te_hc_owner', Pop.GetState.GetOwner.MakeScope ).ScriptValue('te_hc_gui_people'), '(CFixedPoint)0' ), GreaterThan_CFixedPoint( GuiScope.SetRoot( Pop.MakeScope ).AddScope( 'te_hc_state', Pop.GetState.MakeScope ).AddScope( 'te_hc_owner', Pop.GetState.GetOwner.MakeScope ).ScriptValue('te_hc_gui_lang'), '(CFixedPoint)0' ) ) )]"
+											position = { 5 0 }
+											size = { 25 25 }
+											parentanchor = vcenter
+											texture = "gfx/interface/icons/generic_icons/assimilation.dds"
+											tooltip = "te_hc_pop_language_tt"
 										}
 										### END MOD ###
 										textbox = {

@@ -207,14 +207,62 @@ te_hc_lift_delta = {
 	value = "cultural_acceptance_delta(scope:te_hc_lift)"
 }
 
-# te_hc_gui_people (pop scope): the people a year the pass's last step moves out
-# of this pop, for the pop panel's line (gui/00_te_pop_details.gui): the
-# fraction te_hc_mark_pop recorded times the pop's people now. 0 with no record.
+# te_hc_gui_people (pop root, with scope:te_hc_state and scope:te_hc_owner
+# added by the panel: gui/00_te_pop_details.gui, te_hc_pop_joining_tt): about
+# how many of this pop's people the yearly pass moves in a year, read live from
+# the state's record (te_hc_mark_pop): 0 unless the pop is one the pass takes
+# and its culture is on a list the last pass made there. On te_hc_shown (into
+# the host) the rate times te_hc_rec_share, and never for a slave; on
+# te_hc_shown_lang (the language step) the rate. The pass's one-person floor
+# and the redirect's own fraction are left out: this is the panel's figure.
 te_hc_gui_people = {
 	value = 0
 	if = {
-		limit = { has_variable = te_hc_frac }
-		value = var:te_hc_frac
+		limit = {
+			te_hc_pop_taken = yes
+			NOT = { is_pop_type = slaves }
+			scope:te_hc_state = {
+				has_variable_list = te_hc_shown
+				is_target_in_variable_list = { name = te_hc_shown target = root.culture }
+				has_variable = te_hc_rec_share
+			}
+		}
+		value = te_hc_pop_rate
+		multiply = scope:te_hc_state.var:te_hc_rec_share
 		multiply = total_size
+	}
+	else_if = {
+		limit = {
+			te_hc_pop_taken = yes
+			scope:te_hc_state = {
+				has_variable_list = te_hc_shown_lang
+				is_target_in_variable_list = { name = te_hc_shown_lang target = root.culture }
+			}
+		}
+		value = te_hc_pop_rate
+		multiply = total_size
+	}
+	min = 0
+}
+
+# te_hc_gui_lang (pop root, scopes as te_hc_gui_people): 1 where the people
+# te_hc_gui_people counts take the language step (Hybrid Cultures), so the
+# panel names that step instead of the host.
+te_hc_gui_lang = {
+	value = 0
+	if = {
+		limit = {
+			NOT = {
+				scope:te_hc_state = {
+					has_variable_list = te_hc_shown
+					is_target_in_variable_list = { name = te_hc_shown target = root.culture }
+				}
+			}
+			scope:te_hc_state = {
+				has_variable_list = te_hc_shown_lang
+				is_target_in_variable_list = { name = te_hc_shown_lang target = root.culture }
+			}
+		}
+		value = 1
 	}
 }
