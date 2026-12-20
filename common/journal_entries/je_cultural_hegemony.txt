@@ -290,6 +290,17 @@ je_cultural_hegemony = {
 			}
 		}
 	}
+	# and its influence
+	scaling_modifiers_while_active = {
+		modifier = ch_sponsor_orgs_influence
+		value = {
+			value = 0
+			if = {
+				limit = { ch_active_sponsor_orgs = yes }
+				add = 1
+			}
+		}
+	}
 	scaling_modifiers_while_active = {
 		modifier = ch_global_media_campaign
 		value = {

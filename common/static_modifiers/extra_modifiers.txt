@@ -7276,6 +7276,8 @@ ch_cultural_program_funding = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
 	country_cultural_pull_add = 1
 	country_cultural_pull_mult = 0.05
+	# per step; ch_program_funding_influence_cost restates it for the gate
+	country_influence_cost_add = 75
 }
 
 # Cultural Hegemony JE funding ladder: GDP-scaled recurring cost
@@ -7310,6 +7312,8 @@ ch_world_exposition = {
 	country_cultural_pull_mult = 0.10
 	country_prestige_mult = 0.05
 	country_mass_migration_attraction_mult = 0.10
+	# ch_program_influence_cost restates it for the gate
+	country_influence_cost_add = 50
 }
 
 # Cultural Hegemony active button: recurring cost of staging a world exposition
@@ -9152,4 +9156,11 @@ ch_sponsor_orgs_cost = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	country_expenses_add = 1
 	country_te_budget_expense_culture_add = 1
+}
+
+# Sponsor Kindred Organizations' influence, declared at 1 while it runs;
+# ch_program_influence_cost restates it for the gate.
+ch_sponsor_orgs_influence = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_influence_cost_add = 50
 }
