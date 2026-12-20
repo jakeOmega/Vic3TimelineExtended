@@ -445,6 +445,7 @@ class Interp:
         self.walks = []         # (iterator, scope walked, effects running, scope stack)
         self.callstack = []
         self.after = {}         # effect name -> fn(interp, stack), run when that effect returns
+        self.pop_vars = {}      # (pop, name) -> (the scope it names or the value it held when set, days)
 
     # -- entry points --
 
@@ -533,6 +534,8 @@ class Interp:
             item = self.resolve(target.value, stack, reading=True)
             if item not in members:
                 members.append(item)
+        elif k == "set_variable":
+            self.set_variable(n, stack)
         elif k == "clear_variable_list":
             if (cur, n.value) not in self.lists:
                 raise ScriptBug(f"clear_variable_list = {n.value} on a {self.ent(cur).kind} with no such list")
@@ -565,6 +568,22 @@ class Interp:
                 or target.children is not None or value.children is not None or not target.value.startswith("scope:")):
             raise NotModeled(f"change_pop_culture in a form other than {{ target = scope:X value = <value name> }}: {n!r}")
         self.conversions.append((cur, target.value, self.saved.get(target.value[len("scope:"):]), value.value))
+
+    def set_variable(self, n, stack):
+        """Only the pass's one record: a timed variable on a pop (te_hc_mark_pop), holding a saved culture or a
+        named value, read as it stands when set."""
+        cur = stack[-1]
+        if self.ent(cur).kind != "pop":
+            raise NotModeled(f"set_variable in {self.ent(cur).kind} scope")
+        name, value, days = n.child("name"), n.child("value"), n.child("days")
+        if (n.children is None or len(n.children) != 3 or None in (name, value, days)
+                or value.children is not None):
+            raise NotModeled(f"set_variable in a form other than {{ name = X value = Y days = N }}: {n!r}")
+        if value.value.startswith("scope:"):
+            held = self.resolve(value.value, stack, reading=True)
+        else:
+            held = self.read_value(value.value, stack)
+        self.pop_vars[(cur, name.value)] = (held, int(days.value))
 
     def add_acceptance(self, n, stack):
         cur = stack[-1]
@@ -2346,6 +2365,57 @@ class NamesNoCultureTest(unittest.TestCase):
                     text = text.replace(f"cu:{cfg.SENTINEL}", "the_sentinel")
                 self.assertNotIn("cu:", text)
                 self.assertEqual(named_cultures(text), set())
+
+
+class PopRecordTest(unittest.TestCase):
+    """The pass's record for the pop panel (te_hc_mark_pop; gui/00_te_pop_details.gui). The define keeps the engine
+    from naming a target across heritage groups, so the panel's assimilation line never shows the yearly step: a
+    Workshop player (2026-12-20) read Vietnamese and Gujarati pops in the United States as never becoming American.
+    Each pop the pass converts in part carries te_hc_into (the culture its people join) and te_hc_frac (the fraction
+    a year) for 400 days, and the panel draws them."""
+
+    def usa(self, acceptance=50.0, size=30000, homeland=False, allowed=STATUSES, state_mult=-0.5):
+        w = World(mode=2)
+        w.culture("C_AM", "european", "l_english")
+        w.culture("C_VN", "southeast_asian", "l_vietnamese", homelands={"R_S1"} if homeland else {"R_VN"})
+        w.country("OWNER", ["C_AM"], capital="S1", modifiers=country_modifiers(allowed=allowed))
+        w.state("S1", "OWNER", modifiers={STATE_MULT: state_mult})
+        w.pop("AM", "S1", "C_AM", size=100000)
+        w.pop("VN", "S1", "C_VN", size=size, acceptance=acceptance)
+        interp = Interp(script(), w)
+        interp.run_effect("te_hc_yearly_country", ["OWNER"])
+        return interp
+
+    def test_every_conversion_is_marked_with_its_own_target_and_value(self):
+        lines = code(EFFECTS).splitlines()
+        calls = [i for i, line in enumerate(lines) if "change_pop_culture" in line]
+        self.assertTrue(calls)
+        for i in calls:
+            convert = re.search(r"target = scope:(\S+) value = (\S+) \}", lines[i])
+            mark = re.search(r"^\s*te_hc_mark_pop = \{ TARGET = (\S+) VALUE = (\S+) \}$", lines[i - 1])
+            with self.subTest(line=lines[i].strip()):
+                self.assertIsNotNone(mark, "the line before a conversion is its te_hc_mark_pop")
+                self.assertEqual(mark.groups(), convert.groups())
+
+    def test_a_vietnamese_pop_in_an_american_state_records_american_and_its_rate(self):
+        interp = self.usa()
+        self.assertEqual([(who, saved) for who, _, saved, _ in interp.conversions], [("VN", "C_AM")])
+        self.assertEqual(interp.pop_vars[("VN", "te_hc_into")], ("C_AM", 400))
+        frac, days = interp.pop_vars[("VN", "te_hc_frac")]
+        self.assertAlmostEqual(frac, 0.012)
+        self.assertEqual(days, 400)
+
+    def test_a_whole_pop_converting_records_nothing(self):
+        interp = self.usa(size=1)
+        self.assertEqual(len(interp.conversions), 1)
+        self.assertEqual(interp.pop_vars, {})
+
+    def test_a_pop_the_pass_does_not_take_records_nothing(self):
+        for kwargs in (dict(homeland=True), dict(acceptance=10.0, allowed=STATUSES[1:])):
+            with self.subTest(**kwargs):
+                interp = self.usa(**kwargs)
+                self.assertEqual(interp.conversions, [])
+                self.assertEqual(interp.pop_vars, {})
 
 
 if __name__ == "__main__":

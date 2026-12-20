@@ -206,3 +206,15 @@ te_hc_redirect_step = {
 te_hc_lift_delta = {
 	value = "cultural_acceptance_delta(scope:te_hc_lift)"
 }
+
+# te_hc_gui_people (pop scope): the people a year the pass's last step moves out
+# of this pop, for the pop panel's line (gui/00_te_pop_details.gui): the
+# fraction te_hc_mark_pop recorded times the pop's people now. 0 with no record.
+te_hc_gui_people = {
+	value = 0
+	if = {
+		limit = { has_variable = te_hc_frac }
+		value = var:te_hc_frac
+		multiply = total_size
+	}
+}

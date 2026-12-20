@@ -34,7 +34,7 @@
  setting_assimilation_cultures_none:0 "None"
  setting_assimilation_cultures_none_desc:0 "No hybrid cultures form, and no [concept_pop] joins a [concept_culture] of another heritage group unless a $lawgroup_bodily_autonomy$ law allows it or the two are of neighboring heritage groups and share a homeland you hold. Within a heritage group pops assimilate as before. Hybrid pops from another setting stay as they are."
  setting_assimilation_cultures_unrestricted:0 "Unrestricted"
- setting_assimilation_cultures_unrestricted_desc:0 "A [concept_pop] can join the largest primary [concept_culture] in its state whatever its heritage, as in the base game. For a pop of another heritage group the mod does this once a year, so the pop's panel does not show it. Hybrid pops from another setting join the majority at the usual rate."
+ setting_assimilation_cultures_unrestricted_desc:0 "A [concept_pop] can join the largest primary [concept_culture] in its state whatever its heritage, as in the base game. For a pop of another heritage group the mod does this once a year, shown on the pop's Culture row by an icon of its own. Hybrid pops from another setting join the majority at the usual rate."
  setting_banking_system_disabled:0 "Banking System Disabled"
  setting_banking_system_disabled_desc:0 "The [concept_banking_cycle] [concept_journal_entry] is disabled. [concept_financial_regulation] laws keep their general economic effects, such as Urban Center [concept_throughput], [concept_investment_pool] contributions, innovation, and government [concept_dividends], but banking-specific modifiers are inactive."
  setting_banking_system_enabled:0 "Banking System Enabled"

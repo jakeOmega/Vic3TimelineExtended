@@ -91,6 +91,12 @@
 #                         receivers from then until te_hc_redirect_flows clears it
 #   te_hc_acc, te_hc_flow, te_hc_pool   working values of the receivers and the redirect
 #   te_hc_best, te_hc_cnt, te_hc_here, te_hc_done   working values of the helpers
+# Pop variables, the pass's one record (te_hc_mark_pop): te_hc_into, the
+# culture the pop's people join, and te_hc_frac, the fraction of it that
+# joins a year, set on each pop the pass converts in part, for 400 days so
+# the next year's pass renews them before they lapse. The pop panel reads
+# them (gui/00_te_pop_details.gui), since the engine's own assimilation line
+# never shows this step.
 # Temporary scopes: te_hc_owner (country), te_hc_state, te_hc_host,
 # te_hc_capital, te_hc_capital_host, te_hc_cand, te_hc_shared_state,
 # te_hc_bridge_from and te_hc_bridge_to (a culture and the primary culture it is
@@ -461,6 +467,21 @@ te_hc_keep_local = {
 		set_local_variable = { name = te_hc_has_local_$G$ value = local_var:te_hc_here }
 	}
 }
+# te_hc_mark_pop (pop scope; TARGET, a saved scope holding the culture the
+# pop's people join; VALUE, the named fraction the conversion is given): the
+# record the pop panel shows (gui/00_te_pop_details.gui), set just before
+# each change_pop_culture the pass calls. Left off where the whole pop
+# converts, since the pop is then of the target culture and nothing is left
+# to show. 400 days, so the next yearly pass renews it before it lapses and a
+# pop the pass stops taking loses it within about a year.
+te_hc_mark_pop = {
+	if = {
+		limit = { $VALUE$ < 1 }
+		set_variable = { name = te_hc_into value = scope:$TARGET$ days = 400 }
+		set_variable = { name = te_hc_frac value = $VALUE$ days = 400 }
+	}
+}
+
 
 # ---- The conversion ----
 
@@ -484,6 +505,7 @@ te_hc_convert_pop = {
 				local_var:te_hc_has_bridged = 1
 				te_hc_pop_bridged = yes
 			}
+			te_hc_mark_pop = { TARGET = te_hc_host VALUE = te_hc_pop_step }
 			change_pop_culture = { target = scope:te_hc_host value = te_hc_pop_step }
 			set_local_variable = { name = te_hc_done value = 1 }
 		}
@@ -553,10 +575,12 @@ te_hc_convert_pop = {
 			}
 			if = {
 				limit = { local_var:te_hc_mode = 2 }
+				te_hc_mark_pop = { TARGET = te_hc_host VALUE = te_hc_pop_step }
 				change_pop_culture = { target = scope:te_hc_host value = te_hc_pop_step }
 			}
 			else_if = {
 				limit = { local_var:te_hc_cross > 0 }
+				te_hc_mark_pop = { TARGET = te_hc_host VALUE = te_hc_pop_cross_step }
 				change_pop_culture = { target = scope:te_hc_host value = te_hc_pop_cross_step }
 			}
 		}
@@ -579,6 +603,7 @@ te_hc_language_step = {
 		}
 		if = {
 			limit = { local_var:te_hc_has_local_$G$ > 0 }
+			te_hc_mark_pop = { TARGET = te_hc_l_$G$ VALUE = te_hc_pop_step }
 			change_pop_culture = { target = scope:te_hc_l_$G$ value = te_hc_pop_step }
 			set_local_variable = { name = te_hc_done value = 1 }
 			set_local_variable = { name = te_hc_into_$G$ value = 1 }
@@ -589,6 +614,7 @@ te_hc_language_step = {
 				exists = scope:te_hc_t_$G$
 				scope:te_hc_t_$G$ = { shares_language_trait_with_culture = scope:te_hc_host }
 			}
+			te_hc_mark_pop = { TARGET = te_hc_t_$G$ VALUE = te_hc_pop_step }
 			change_pop_culture = { target = scope:te_hc_t_$G$ value = te_hc_pop_step }
 			set_local_variable = { name = te_hc_done value = 1 }
 			set_local_variable = { name = te_hc_into_$G$ value = 2 }
@@ -825,6 +851,7 @@ te_hc_redirect = {
 					NOT = { is_pop_type = slaves }
 					te_hc_pop_receives = { G = $G$ }
 				}
+				te_hc_mark_pop = { TARGET = te_hc_host VALUE = te_hc_redirect_step }
 				change_pop_culture = { target = scope:te_hc_host value = te_hc_redirect_step }
 			}
 		}
