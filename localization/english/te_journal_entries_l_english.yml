@@ -95,7 +95,7 @@
  je_ch_prog_needs_ministry:0 "Funding and every program require [GetLawType('law_ministry_of_culture').GetName]."
  je_ch_prog_outreach_tt:0 "#title International Cultural Outreach#!\nWhile it runs:\n[GetStaticModifier('ch_world_exposition').GetDesc]\nCost: @money!#R [Country.MakeScope.ScriptValue('ch_program_funding_step_cost_display')|D]#!/week, the price of one funding step"
  je_ch_prog_protectionism_tt:0 "#title $je_ch_widget_prog_protectionism$#!\nWhile it runs:\n[GetStaticModifier('ch_cultural_protectionism_program').GetDesc]"
- je_ch_prog_sponsor_orgs_tt:0 "#title $je_ch_widget_prog_sponsor_orgs$#!\n$ch_policy_sponsor_orgs_does_tt$\nOrganizations backed now: #v [Country.MakeScope.ScriptValue('ch_sponsor_orgs_count')|0]#!\nRequires the Private Actors rule. Costs one funding step's money a week while it runs."
+ je_ch_prog_sponsor_orgs_tt:0 "#title $je_ch_widget_prog_sponsor_orgs$#!\n$ch_policy_sponsor_orgs_does_tt$\nOrganizations backed now: #v [Country.MakeScope.ScriptValue('ch_sponsor_orgs_count')|0]#!\nRequires the Private Actors rule. While it runs it costs one funding step's money a week and:\n[GetStaticModifier('ch_sponsor_orgs_influence').GetDesc]"
  je_ch_softpower_abroad_note:0 "#lore Charm Offensive, Champion a Movement, Scholarships and Court a Bloc Member are launched from the target country's diplomatic actions. One of each runs at a time, for five years.#!"
  je_ch_softpower_act_rally:0 "Rally the Assembly"
  je_ch_softpower_act_rally_status:0 "[SelectLocalization( GetScriptedGui('ch_act_rally_running_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), 'ch_policy_status_active', 'ch_policy_status_idle' )]"
