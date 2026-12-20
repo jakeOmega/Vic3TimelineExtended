@@ -551,6 +551,7 @@ te_crim_ca_row_copy = {
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_crk_opp TO = te_pa_r_ct_crk_opp }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_crk_enf TO = te_pa_r_ct_crk_enf }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_crk_pv TO = te_pa_r_ct_crk_pv }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_crk_posture TO = te_pa_r_ct_crk_posture }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_crk_bloc TO = te_pa_r_ct_crk_bloc }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cpl TO = te_pa_r_cpl }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cpl_ceil TO = te_pa_r_cpl_ceil }
@@ -560,6 +561,7 @@ te_crim_ca_row_copy = {
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_cpl_opp TO = te_pa_r_ct_cpl_opp }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_cpl_enf TO = te_pa_r_ct_cpl_enf }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_cpl_pv TO = te_pa_r_ct_cpl_pv }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_cpl_posture TO = te_pa_r_ct_cpl_posture }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_cpl_bloc TO = te_pa_r_ct_cpl_bloc }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cen TO = te_pa_r_cen }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cen_ceil TO = te_pa_r_cen_ceil }
@@ -569,6 +571,7 @@ te_crim_ca_row_copy = {
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_cen_stage TO = te_pa_r_ct_cen_stage }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_cen_enf TO = te_pa_r_ct_cen_enf }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_cen_pv TO = te_pa_r_ct_cen_pv }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_cen_posture TO = te_pa_r_ct_cen_posture }
 	if = {
 		limit = { scope:te_pa_sync_firm = { var:te_crim_cbo_known ?= 1 } }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cbo TO = te_pa_r_cbo }
@@ -579,6 +582,7 @@ te_crim_ca_row_copy = {
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_cbo_law TO = te_pa_r_ct_cbo_law }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_cbo_enf TO = te_pa_r_ct_cbo_enf }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_cbo_pv TO = te_pa_r_ct_cbo_pv }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_cbo_posture TO = te_pa_r_ct_cbo_posture }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_cbo_bloc TO = te_pa_r_ct_cbo_bloc }
 	}
 	else = {
@@ -590,6 +594,7 @@ te_crim_ca_row_copy = {
 		te_pa_drop = { VAR = te_pa_r_ct_cbo_law }
 		te_pa_drop = { VAR = te_pa_r_ct_cbo_enf }
 		te_pa_drop = { VAR = te_pa_r_ct_cbo_pv }
+		te_pa_drop = { VAR = te_pa_r_ct_cbo_posture }
 		te_pa_drop = { VAR = te_pa_r_ct_cbo_bloc }
 	}
 	# step 3a: Exposure and its terms, the search, the Task Force and the actions' waits and strength
@@ -1011,6 +1016,7 @@ te_pa_ct_terms_crk = {
 	te_pa_ct_do_$DO$ = { H = crk T = opp }
 	te_pa_ct_do_$DO$ = { H = crk T = enf }
 	te_pa_ct_do_$DO$ = { H = crk T = pv }
+	te_pa_ct_do_$DO$ = { H = crk T = posture }
 	te_pa_ct_do_$DO$ = { H = crk T = bloc }
 }
 te_pa_ct_terms_cpl = {
@@ -1018,6 +1024,7 @@ te_pa_ct_terms_cpl = {
 	te_pa_ct_do_$DO$ = { H = cpl T = opp }
 	te_pa_ct_do_$DO$ = { H = cpl T = enf }
 	te_pa_ct_do_$DO$ = { H = cpl T = pv }
+	te_pa_ct_do_$DO$ = { H = cpl T = posture }
 	te_pa_ct_do_$DO$ = { H = cpl T = bloc }
 }
 te_pa_ct_terms_cen = {
@@ -1025,12 +1032,14 @@ te_pa_ct_terms_cen = {
 	te_pa_ct_do_$DO$ = { H = cen T = stage }
 	te_pa_ct_do_$DO$ = { H = cen T = enf }
 	te_pa_ct_do_$DO$ = { H = cen T = pv }
+	te_pa_ct_do_$DO$ = { H = cen T = posture }
 }
 te_pa_ct_terms_cbo = {
 	te_pa_ct_do_$DO$ = { H = cbo T = base }
 	te_pa_ct_do_$DO$ = { H = cbo T = law }
 	te_pa_ct_do_$DO$ = { H = cbo T = enf }
 	te_pa_ct_do_$DO$ = { H = cbo T = pv }
+	te_pa_ct_do_$DO$ = { H = cbo T = posture }
 	te_pa_ct_do_$DO$ = { H = cbo T = bloc }
 }
 

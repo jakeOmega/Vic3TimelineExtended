@@ -286,7 +286,6 @@ te_pa_org_mil_write = {
 	set_variable = { name = te_pa_ml_grant value = te_pa_ml_grant_value }
 	set_variable = { name = te_pa_ml_deal value = te_pa_ml_deal_value }
 	set_variable = { name = te_pa_ml_favor value = te_pa_ml_favor_value }
-	set_variable = { name = te_pa_ml_posture value = te_pa_ml_posture_value }
 	set_variable = { name = te_pa_ml_defeat value = te_pa_ml_defeat_value }
 	set_variable = { name = te_pa_ml_convict value = te_pa_ml_convict_value }
 	set_variable = { name = te_pa_ml_warming value = te_pa_ml_warming_value }
@@ -1138,7 +1137,6 @@ te_pa_org_row_copy = {
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ml_grant TO = te_pa_r_ml_grant }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ml_deal TO = te_pa_r_ml_deal }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ml_favor TO = te_pa_r_ml_favor }
-	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ml_posture TO = te_pa_r_ml_posture }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ml_defeat TO = te_pa_r_ml_defeat }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ml_convict TO = te_pa_r_ml_convict }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ml_warming TO = te_pa_r_ml_warming }
@@ -1312,11 +1310,10 @@ te_pa_org_row_top_terms = {
 		te_pa_org_row_top_one = { V = te_pa_r_ml_grant CODE = 17 }
 		te_pa_org_row_top_one = { V = te_pa_r_ml_deal CODE = 18 }
 		te_pa_org_row_top_one = { V = te_pa_r_ml_favor CODE = 19 }
-		te_pa_org_row_top_one = { V = te_pa_r_ml_posture CODE = 20 }
-		te_pa_org_row_top_one = { V = te_pa_r_ml_defeat CODE = 21 }
-		te_pa_org_row_top_one = { V = te_pa_r_ml_convict CODE = 22 }
-		te_pa_org_row_top_one = { V = te_pa_r_ml_warming CODE = 23 }
-		te_pa_org_row_top_one = { V = te_pa_r_ml_foreign CODE = 24 }
+		te_pa_org_row_top_one = { V = te_pa_r_ml_defeat CODE = 20 }
+		te_pa_org_row_top_one = { V = te_pa_r_ml_convict CODE = 21 }
+		te_pa_org_row_top_one = { V = te_pa_r_ml_warming CODE = 22 }
+		te_pa_org_row_top_one = { V = te_pa_r_ml_foreign CODE = 23 }
 	}
 	remove_variable = te_pa_r_ml_top1_v
 	remove_variable = te_pa_r_ml_top2_v

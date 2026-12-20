@@ -204,9 +204,12 @@ te_pa_org_talks_ask_amnesty = {
 	multiply = -1
 	min = 0
 }
+# The Restrained posture dropped: an ask of its own size (it cuts the organization's ceilings, though it no longer moves
+# militancy, the owner 2026-12-19).
+te_pa_org_talks_posture_pts = 5
 te_pa_org_talks_ask_posture = {
 	value = 0
-	if = { limit = { var:te_pa_posture ?= -1 } value = te_pa_ml_repress_restrained }
+	if = { limit = { var:te_pa_posture ?= -1 } value = te_pa_org_talks_posture_pts }
 }
 # A counter (§ 10.8): Favor 10 for the ask dropped, or with too little Favor its acceptance -15 (te_pa_org_talks_pen,
 # the counters' unpaid part). Its answer to a counter, a month after it: te_pa_org_terms_value (whose Demand and

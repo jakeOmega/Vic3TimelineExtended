@@ -96,9 +96,6 @@ te_pa_favor_rescue = 20
 te_pa_favor_back = 20
 # A suit brought against the cartel that sells its input, to each buyer seeking Cheaper Inputs.
 te_pa_favor_suit = 5
-# Favored: a point a year while it holds less than its resting level (te_pa_fv_rest_value: F3's 20 raised by its
-# privileges' Entrenchment, the privileges spec § 5.4, call 8). Until the spec it built to a fixed 20.
-te_pa_favor_posture = 1
 # Against farming: a law once per law group, a tariff once per good, a charter and a suit once, in this many years.
 te_pa_favor_again_years = 10
 # Any scope: the month the span began (a stamp after it is within the span).

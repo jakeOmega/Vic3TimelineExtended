@@ -695,6 +695,7 @@
  te_pa_det_reg:0 "$te_pa_holding_reg$: #v [ScriptContainer.GetVariableValue('te_pa_r_reg')|0]#!"
  te_pa_det_weight_head:0 "Weight"
  te_pa_mv_word:0 "Movement"
+ te_pa_org_ml_name_posture:0 "the posture toward it"
  te_pa_org_page_name_who:0 "Name: #v [ScriptContainer.GetCustom('te_pa_org_name_c')]#!"
  te_pa_ov_ca:0 "Regional Blocs: #v [Country.MakeScope.ScriptValue('te_pa_ov_rb_n')|0]#! (highest Leverage: #v [Country.MakeScope.ScriptValue('te_pa_ov_rb_top_lev')|0]#!)"
  te_pa_ov_cond_cap:0 "Condition"

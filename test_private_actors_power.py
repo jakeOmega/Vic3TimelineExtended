@@ -1020,7 +1020,7 @@ class ReadersTest(unittest.TestCase):
                 self.assert_power(name, defs[name])
         # te_pa_cartel_threshold_value is the line: every test against it in the trust's triggers reads power.
         triggers = read("common/scripted_triggers/te_pa_trust_triggers.txt")
-        lines = re.findall(r"^\s*(\S+) [<>]=? te_pa_cartel_threshold_value", triggers, re.M)
+        lines = re.findall(r"^\s*(\S+) [<>]=? te_pa_cartel_(?:threshold|form_line)_value", triggers, re.M)
         self.assertGreaterEqual(len(lines), 2)
         self.assertEqual(set(lines), {"te_pa_v_power"})
         # The cartel's end test, in its quarter.

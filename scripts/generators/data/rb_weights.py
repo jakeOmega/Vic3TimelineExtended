@@ -84,7 +84,8 @@ WEIGHTS = {
     "law_devolution": (0.35, "under Devolution"),
     "law_feudal": (0, "under Feudal Contracts: neither drag nor cohesion, the regions run by their own lords (owner, 2026-12-11, replacing the full drag of 2026-12-10); the law's other effects keep it the worst of the four"),
     "relief_max": (0.8, "the most a federal or devolved country's cooperative blocs relieve of the drag"),
-    "coop_post": (0.3, "a bloc's cooperation from a posture other than Restrained"),
+    "coop_base": (0.3, "a bloc's base cooperation, whatever its posture (the owner, 2026-12-19: posture moves its "
+                         "holding ceilings instead)"),
     "coop_stand": (0.25, "from Standing of 50 or more"),
     "coop_griev": (0.2, "from Grievance under 2"),
     "coop_adm": (0.25, "from its Regional Administration, in proportion to its strength (slice c1)"),

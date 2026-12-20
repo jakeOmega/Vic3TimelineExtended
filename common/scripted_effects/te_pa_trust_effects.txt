@@ -1123,27 +1123,12 @@ te_pa_ledger_reveal = {
 # The foundation (§ 5.5)
 # ---------------------------------------------------------------------------
 
-# Company scope, the turn. Endows a foundation: a Favored firm's where literacy is lowest (§ 4.7), another's at its
-# seat, or, when another firm's foundation is there, the next state by the seat's measure (§ 4.5). It pays the
-# founding cost; the state pulse gives the state its yield from te_pa_st_found_str.
+# Company scope, the turn. Endows a foundation at its seat or, when another firm's foundation is there, the next state
+# by the seat's measure (§ 4.5); posture no longer moves it to the least literate state (the owner, 2026-12-19). It
+# pays the founding cost; the state pulse gives the state its yield from te_pa_st_found_str.
 te_pa_do_endow = {
 	clear_saved_scope = te_pa_found_pick
 	if = {
-		limit = { var:te_pa_posture ?= 1 }
-		owner = {
-			ordered_scope_state = {
-				limit = {
-					is_incorporated = yes
-					NOT = { has_variable = te_pa_st_found_str }
-				}
-				order_by = te_pa_found_low_literacy_order
-				position = 0
-				check_range_bounds = no
-				save_scope_as = te_pa_found_pick
-			}
-		}
-	}
-	else_if = {
 		limit = {
 			var:te_pa_seat ?= {
 				exists = owner
