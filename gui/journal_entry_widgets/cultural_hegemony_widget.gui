@@ -185,7 +185,7 @@ template ch_sp_tex_martial {
 }
 
 template ch_sp_tex_ideology {
-	texture = "gfx/interface/icons/ideology_icons/liberal.dds"
+	texture = "gfx/interface/icons/ch_icons/specialty_ideology.dds"
 }
 
 template ch_sp_tex_prosperity {
@@ -193,7 +193,7 @@ template ch_sp_tex_prosperity {
 }
 
 template ch_sp_tex_sport {
-	texture = "gfx/interface/icons/production_method_icons/pm_monument_athletic.dds"
+	texture = "gfx/interface/icons/ch_icons/specialty_sport.dds"
 }
 
 template ch_sp_tex_cinema {

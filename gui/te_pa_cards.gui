@@ -955,7 +955,7 @@ types te_pa_card_types
 			visible = "[GetVariableSystem.Exists('te_pa_hold_lob_open')]"
 		}
 		blockoverride "card_icon" {
-			texture = "gfx/interface/icons/private_actors_icons/goal_law.dds"
+			texture = "gfx/interface/icons/private_actors_icons/hold_lobby.dds"
 		}
 		blockoverride "card_name" {
 			tooltip = "te_pa_chip_lob_tt"
@@ -1204,7 +1204,7 @@ types te_pa_card_types
 			visible = "[GetVariableSystem.Exists('te_pa_hold_off_open')]"
 		}
 		blockoverride "card_icon" {
-			texture = "gfx/interface/icons/private_actors_icons/goal_survival.dds"
+			texture = "gfx/interface/icons/private_actors_icons/hold_offshore.dds"
 		}
 		blockoverride "card_name" {
 			tooltip = "te_pa_chip_off_tt"
