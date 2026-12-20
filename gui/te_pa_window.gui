@@ -315,7 +315,7 @@ types te_pa_window_types
 						### The Markets page, while the focus is 'te_pa_markets' (no
 						### actor's name).
 						flowcontainer = {
-							visible = "[And( Not( GetMetaPlayer.IsObserver ), Not( GetVariableSystem.Exists('te_pa_actor_foreign') ), GetVariableSystem.HasValue( 'te_pa_actor_focus', 'te_pa_markets' ) )]"
+							visible = "[And( Not( GetMetaPlayer.IsObserver ), And( Not( GetVariableSystem.Exists('te_pa_actor_foreign') ), GetVariableSystem.HasValue( 'te_pa_actor_focus', 'te_pa_markets' ) ) )]"
 							direction = vertical
 							ignoreinvisible = yes
 
