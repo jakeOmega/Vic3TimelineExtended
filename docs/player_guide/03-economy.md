@@ -687,7 +687,7 @@ one-state country builds one only once it has an agreement with a neighbor.
 
 ## Private actors
 
-With the Private Actors game rule on (it is on by default, and experimental),
+With the Private Actors game rule on (it is on by default),
 every company is a firm: an actor with an aim of its own, chosen each year from
 its position, three currencies, and holdings it builds: cartels, captured
 regulators, foundations, presses, laboratories, company towns and concessions

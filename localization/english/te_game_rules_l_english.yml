@@ -140,7 +140,7 @@
  setting_te_private_actors_disabled:0 "$te_pa_system_name$ Disabled"
  setting_te_private_actors_disabled_desc:0 "Companies take no part of their own, as in the base game."
  setting_te_private_actors_enabled:0 "$te_pa_system_name$ Enabled"
- setting_te_private_actors_enabled_desc:0 "Experimental. Every company becomes a firm with an aim of its own, read each year from its markets, the laws and its workers. AI countries' firms play the same way. Switched off in a running game, the firms stop and pick up again when it is switched back on."
+ setting_te_private_actors_enabled_desc:0 "Every company becomes a firm with an aim of its own, read each year from its markets, the laws and its workers. AI countries' firms play the same way. Switched off in a running game, the firms stop and pick up again when it is switched back on."
  setting_te_small_economy_construction_disabled:0 "Full Cost for Every Country"
  setting_te_small_economy_construction_disabled_desc:0 "Every country pays the same price for construction, raised only by $construction_cost_scaling$ for rich countries with few idle workers."
  setting_te_small_economy_construction_enabled:0 "A Tenth of the Cost for Small Economies"

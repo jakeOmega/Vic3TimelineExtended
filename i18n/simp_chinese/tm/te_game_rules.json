@@ -544,8 +544,8 @@
   "zh": "$te_pa_system_name$：启用"
  },
  "setting_te_private_actors_enabled_desc": {
-  "en": "Experimental. Every company becomes a firm with an aim of its own, read each year from its markets, the laws and its workers. AI countries' firms play the same way. Switched off in a running game, the firms stop and pick up again when it is switched back on.",
-  "zh": "实验性功能。每家公司都成为拥有自身目标的企业，目标每年根据其市场、法律和工人状况确定。AI国家的企业行动方式相同。在进行中的游戏里关闭后，企业会停止运作，重新开启时再恢复。"
+  "en": "Every company becomes a firm with an aim of its own, read each year from its markets, the laws and its workers. AI countries' firms play the same way. Switched off in a running game, the firms stop and pick up again when it is switched back on.",
+  "zh": "每家公司都成为拥有自身目标的企业，目标每年根据其市场、法律和工人状况确定。AI国家的企业行动方式相同。在进行中的游戏里关闭后，企业会停止运作，重新开启时再恢复。"
  },
  "setting_te_small_economy_construction_disabled": {
   "en": "Full Cost for Every Country",
