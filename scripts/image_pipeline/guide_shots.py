@@ -416,6 +416,12 @@ SHOTS = {
         depends_on=["common/game_rules/*", LOC + "*game_rule*"],
         shows="the mod's rules on the Game Rules screen, with the Cultural Hegemony tooltip open",
         note="the lobby's Game Rules screen: a session starts on a save, so this one is taken by hand"),
+    "assimilation_icon": dict(
+        out=IMG + "assimilation_icon.png", used_by=[G + "08-states.md"], status="manual",
+        depends_on=["gui/00_te_pop_details.gui"],
+        shows="a pop panel's Culture row with the cross-heritage assimilation icon and its tooltip open",
+        note="taken by hand on 2026-12-20 for PR 2846 (a Vietnamese pop in New York under Unrestricted); the "
+             "tooltip needs a hover on a pop whose culture was moved by the yearly step"),
     # ---- the Workshop carousel (out under workshop/: kept in the capture folder, never in the repo; the annotator
     # reads them with --src <capture folder>). Ids are the specs' names in workshop_screenshot_specs.py.
     "ws_01_state_panel": dict(
