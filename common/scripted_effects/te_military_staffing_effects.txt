@@ -1,0 +1,77 @@
+﻿# The AI's yearly switch of its Army Logistics Centers to staff-saving methods
+# (common/on_actions/te_military_staffing_on_actions.txt; docs/systems/mod_systems/ai.md § AI Military Staffing).
+
+# Country scope, yearly, AI only. Reads what last year's switches became, then puts every center on the method with the
+# fewest workers the country has researched.
+te_mil_logistics_switch = {
+	# TE_SELF_CHECK military_staff_switch: each center switched last year, once.
+	every_scope_state = {
+		limit = { has_variable = te_mil_logistics_switched }
+		remove_variable = te_mil_logistics_switched
+		if = {
+			limit = {
+				any_scope_building = {
+					is_building_type = building_army_logistics_center
+					level >= 1
+				}
+			}
+			te_mil_ls_count = { NAME = te_mil_ls_n }
+			if = {
+				limit = {
+					any_scope_building = {
+						is_building_type = building_army_logistics_center
+						has_active_production_method = pm_basic_army_logistics_center
+					}
+				}
+				te_mil_ls_count = { NAME = te_mil_ls_back }
+			}
+		}
+	}
+	# The fewest workers first.
+	if = {
+		limit = { has_technology_researched = compact_fusion_reactors }
+		te_mil_logistics_switch_to = { PM = pm_autonomous_supply_chains }
+	}
+	else_if = {
+		limit = { has_technology_researched = hypersonic_weapons }
+		te_mil_logistics_switch_to = { PM = pm_automated_supply_depots }
+	}
+	else_if = {
+		limit = { has_technology_researched = predictive_logistics }
+		te_mil_logistics_switch_to = { PM = pm_predictive_logistics }
+	}
+	else_if = {
+		limit = { has_technology_researched = guided_missiles }
+		te_mil_logistics_switch_to = { PM = pm_computerized_logistics }
+	}
+}
+
+# Country scope: every Army Logistics Center not on method PM onto it. Built ones only (level 1 or more): a switch does
+# not hold on a building at level 0 (scripting_best_practices.md § "`activate_production_method` Does Not Hold on a
+# Building Still at Level 0"), and next year's pass finds it open. The wrapper keeps Retooling from being charged.
+te_mil_logistics_switch_to = {
+	every_scope_state = {
+		limit = {
+			any_scope_building = {
+				is_building_type = building_army_logistics_center
+				level >= 1
+				NOT = { has_active_production_method = $PM$ }
+			}
+		}
+		te_activate_production_method = {
+			BUILDING = building_army_logistics_center
+			PM = $PM$
+		}
+		set_variable = te_mil_logistics_switched
+	}
+}
+
+# Adds 1 to the global counter NAME, starting both of the self-check's counters at 0.
+te_mil_ls_count = {
+	if = {
+		limit = { NOT = { has_global_variable = te_mil_ls_n } }
+		set_global_variable = { name = te_mil_ls_n value = 0 }
+		set_global_variable = { name = te_mil_ls_back value = 0 }
+	}
+	change_global_variable = { name = $NAME$ add = 1 }
+}

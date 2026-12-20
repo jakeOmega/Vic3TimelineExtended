@@ -1,0 +1,56 @@
+"""The AI's yearly switch of its Army Logistics Centers (ai.md § AI Military Staffing): it offers every staff-saving
+method at the technology that unlocks it, the fewest workers first, and only to the AI's built centers."""
+from __future__ import annotations
+
+import re
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+EFFECTS = "common/scripted_effects/te_military_staffing_effects.txt"
+HOOK = "common/on_actions/te_military_staffing_on_actions.txt"
+METHODS = "common/production_methods/te_military_staffing_pms.txt"
+GROUPS = "common/production_method_groups/te_military_staffing_pm_groups.txt"
+
+
+def text(path: str) -> str:
+    return re.sub(r"#.*", "", (ROOT / path).read_text(encoding="utf-8-sig"))
+
+
+def block(source: str, name: str) -> str:
+    match = re.search(rf"^{name} = \{{\n(.*?)^\}}", source, re.S | re.M)
+    assert match, name
+    return match.group(1)
+
+
+class LogisticsSwitchTest(unittest.TestCase):
+    def test_every_method_at_its_technology_fewest_workers_first(self):
+        group = re.search(r"pmg_army_logistics_center = \{(.*?)\n\}", text(GROUPS), re.S).group(1)
+        methods = text(METHODS)
+        ladder = []
+        for name in re.findall(r"\bpm_\w+", group):
+            if name == "pm_basic_army_logistics_center":
+                continue
+            body = block(methods, name)
+            tech = re.search(r"unlocking_technologies = \{\s*(\w+)\s*\}", body).group(1)
+            workers = sum(int(n) for n in re.findall(r"building_employment_\w+_add = (\d+)", body))
+            ladder.append((workers, tech, name))
+        self.assertEqual(len(ladder), 4)
+        pairs = re.findall(r"has_technology_researched = (\w+) \}\s*te_mil_logistics_switch_to = \{ PM = (\w+) \}",
+                           block(text(EFFECTS), "te_mil_logistics_switch"))
+        self.assertEqual(pairs, [(tech, name) for _, tech, name in sorted(ladder)])
+
+    def test_ai_only_once_a_year_and_built_centers_only(self):
+        hook = text(HOOK)
+        self.assertIn("te_mil_logistics_yearly", block(hook, "on_yearly_pulse_country"))
+        self.assertIn("is_ai = yes", block(hook, "te_mil_logistics_yearly"))
+        self.assertIn("level >= 1", block(text(EFFECTS), "te_mil_logistics_switch_to"))
+
+    def test_last_years_switches_are_read_before_this_years(self):
+        switch = block(text(EFFECTS), "te_mil_logistics_switch")
+        self.assertLess(switch.index("remove_variable = te_mil_logistics_switched"),
+                        switch.index("te_mil_logistics_switch_to"))
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -12,9 +12,14 @@
 # (te_construction_market_build_specified_level's reach).
 # A player's buildings are the player's.
 #
+# The logistics switch (te_mil_logistics_switch, te_military_staffing_effects.txt). Once a year an AI country puts its
+# Army Logistics Centers on the best staff-saving method it has researched. Left alone, the AI moved only some: 12 of
+# 40 AI countries a year after the methods arrived, with China, Chile, Shandong and Japan still at vanilla's 100
+# workers a level (the owner's game of 2012, read 2026-12-20).
+#
 # Self-checks (docs/testing/military-staffing-playtest.md § Self-checks), each logged once a game:
-#   military_staff_methods       whether the AI runs the staff-saving methods (the AI's choice among methods that
-#                                make nothing has never been observed)
+#   military_staff_switch        whether the centers the yearly switch moved are still on a staff-saving method a year
+#                                later
 #   naval_crew_read              whether total_crew_needed reads (the trim leans on it, and skips a country whose
 #                                ships have crews while it reads 0)
 #   naval_sailors_from_modifier  whether crews come from the sailors' modifier, not from the staff's head count
@@ -28,9 +33,25 @@ on_monthly_pulse_country = {
 	}
 }
 
+on_yearly_pulse_country = {
+	on_actions = {
+		te_mil_logistics_yearly
+	}
+}
+
 on_monthly_pulse = {
 	on_actions = {
 		te_mil_staff_selfcheck
+	}
+}
+
+# Country scope: the logistics switch.
+te_mil_logistics_yearly = {
+	trigger = {
+		is_ai = yes
+	}
+	effect = {
+		te_mil_logistics_switch = yes
 	}
 }
 
@@ -236,73 +257,26 @@ te_mil_staff_selfcheck_watch = {
 # The verdicts, once each (the latch is the first thing each sets).
 te_mil_staff_selfcheck = {
 	effect = {
-		# military_staff_methods: a year after 10 AI countries with Army Logistics Centers first have Network-Centric
-		# Warfare (era 9), two eras after the first staff-saving method. The year is for a save that gains the methods
-		# already past era 9: judged at once, it read 3 of 40 three weeks after they arrived (2026-12-19). That verdict
-		# set te_mil_sm_checked, so the latch is now te_mil_sm_judged and the save reports again.
+		# military_staff_switch: once 20 centers the yearly switch moved have been read at the next year's pass.
 		if = {
 			limit = {
-				NOT = { has_global_variable = te_mil_sm_judged }
-				NOT = { has_global_variable = te_mil_sm_started }
-				any_country = {
-					count >= 10
-					is_ai = yes
-					has_technology_researched = network_centric_warfare
-					any_scope_building = { is_building_type = building_army_logistics_center }
-				}
+				NOT = { has_global_variable = te_mil_ls_checked }
+				has_global_variable = te_mil_ls_n
+				global_var:te_mil_ls_n >= 20
 			}
-			set_global_variable = te_mil_sm_started
-			set_global_variable = { name = te_mil_sm_wait days = 365 }
-		}
-		else_if = {
-			limit = {
-				NOT = { has_global_variable = te_mil_sm_judged }
-				has_global_variable = te_mil_sm_started
-				NOT = { has_global_variable = te_mil_sm_wait }
-				any_country = {
-					count >= 10
-					is_ai = yes
-					has_technology_researched = network_centric_warfare
-					any_scope_building = { is_building_type = building_army_logistics_center }
-				}
-			}
-			set_global_variable = te_mil_sm_judged
-			remove_global_variable = te_mil_sm_started
-			set_global_variable = { name = te_mil_sm_log_n value = 0 }
-			set_global_variable = { name = te_mil_sm_log_cut value = 0 }
-			every_country = {
-				limit = {
-					is_ai = yes
-					has_technology_researched = network_centric_warfare
-				}
-				if = {
-					limit = { any_scope_building = { is_building_type = building_army_logistics_center } }
-					change_global_variable = { name = te_mil_sm_log_n add = 1 }
-					if = {
-						limit = {
-							NOT = {
-								any_scope_building = {
-									is_building_type = building_army_logistics_center
-									has_active_production_method = pm_basic_army_logistics_center
-								}
-							}
-						}
-						change_global_variable = { name = te_mil_sm_log_cut add = 1 }
-					}
-				}
-			}
-			debug_log = "TE_SELF_CHECK START military_staff_methods (the verdict line follows; none after this one means the engine dropped the templated line)"
+			set_global_variable = te_mil_ls_checked
+			debug_log = "TE_SELF_CHECK START military_staff_switch (the verdict line follows; none after this one means the engine dropped the templated line)"
 			random_country = {
 				if = {
-					limit = { te_mil_sm_log_cut_share >= 0.7 }
-					debug_log = "TE_SELF_CHECK OK military_staff_methods logistics=[SCOPE.ScriptValue('te_mil_sm_log_cut_g')|0]/[SCOPE.ScriptValue('te_mil_sm_log_n_g')|0] date=[TimeKeeper.GetCurrentDate.GetString] (AI countries at era 9 run their Army Logistics Centers on a staff-saving method, none on vanilla's)"
+					limit = { te_mil_ls_back_share < 0.25 }
+					debug_log = "TE_SELF_CHECK OK military_staff_switch back=[SCOPE.ScriptValue('te_mil_ls_back_g')|0]/[SCOPE.ScriptValue('te_mil_ls_n_g')|0] date=[TimeKeeper.GetCurrentDate.GetString] (Army Logistics Centers the AI's yearly switch moved to a staff-saving method, back on vanilla's a year later: the AI leaves the switch alone)"
 				}
 				else_if = {
-					limit = { te_mil_sm_log_cut_share < 0.3 }
-					debug_log = "TE_SELF_CHECK BROKEN military_staff_methods logistics=[SCOPE.ScriptValue('te_mil_sm_log_cut_g')|0]/[SCOPE.ScriptValue('te_mil_sm_log_n_g')|0] date=[TimeKeeper.GetCurrentDate.GetString] (most AI countries at era 9 keep vanilla's logistics method: the AI doesn't move to a method that makes nothing; fallback: switch the AI's buildings by script, docs/testing/military-staffing-playtest.md)"
+					limit = { te_mil_ls_back_share >= 0.5 }
+					debug_log = "TE_SELF_CHECK BROKEN military_staff_switch back=[SCOPE.ScriptValue('te_mil_ls_back_g')|0]/[SCOPE.ScriptValue('te_mil_ls_n_g')|0] date=[TimeKeeper.GetCurrentDate.GetString] (Army Logistics Centers the AI's yearly switch moved to a staff-saving method, back on vanilla's a year later: the switch didn't take, or the AI undoes it; docs/testing/military-staffing-playtest.md)"
 				}
 				else = {
-					debug_log = "TE_SELF_CHECK NO_VERDICT military_staff_methods logistics=[SCOPE.ScriptValue('te_mil_sm_log_cut_g')|0]/[SCOPE.ScriptValue('te_mil_sm_log_n_g')|0] date=[TimeKeeper.GetCurrentDate.GetString] (between 30% and 70% of AI countries at era 9 run a staff-saving logistics method: read a save, docs/testing/military-staffing-playtest.md)"
+					debug_log = "TE_SELF_CHECK NO_VERDICT military_staff_switch back=[SCOPE.ScriptValue('te_mil_ls_back_g')|0]/[SCOPE.ScriptValue('te_mil_ls_n_g')|0] date=[TimeKeeper.GetCurrentDate.GetString] (between a quarter and half of the switched centers were back on vanilla's method: read a save, docs/testing/military-staffing-playtest.md)"
 				}
 			}
 		}
