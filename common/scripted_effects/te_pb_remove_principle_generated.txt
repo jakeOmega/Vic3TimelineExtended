@@ -665,6 +665,166 @@ te_pb_remove_principle_in_scope = {
 		remove_principle = principle_police_coordination_5
 	}
 	else_if = {
+		limit = { scope:te_principle ?= principle:principle_regime_authoritarian_1 }
+		remove_principle = principle_regime_authoritarian_1
+	}
+	else_if = {
+		limit = { scope:te_principle ?= principle:principle_regime_authoritarian_2 }
+		remove_principle = principle_regime_authoritarian_2
+	}
+	else_if = {
+		limit = { scope:te_principle ?= principle:principle_regime_authoritarian_3 }
+		remove_principle = principle_regime_authoritarian_3
+	}
+	else_if = {
+		limit = { scope:te_principle ?= principle:principle_regime_authoritarian_4 }
+		remove_principle = principle_regime_authoritarian_4
+	}
+	else_if = {
+		limit = { scope:te_principle ?= principle:principle_regime_authoritarian_5 }
+		remove_principle = principle_regime_authoritarian_5
+	}
+	else_if = {
+		limit = { scope:te_principle ?= principle:principle_regime_communist_1 }
+		remove_principle = principle_regime_communist_1
+	}
+	else_if = {
+		limit = { scope:te_principle ?= principle:principle_regime_communist_2 }
+		remove_principle = principle_regime_communist_2
+	}
+	else_if = {
+		limit = { scope:te_principle ?= principle:principle_regime_communist_3 }
+		remove_principle = principle_regime_communist_3
+	}
+	else_if = {
+		limit = { scope:te_principle ?= principle:principle_regime_communist_4 }
+		remove_principle = principle_regime_communist_4
+	}
+	else_if = {
+		limit = { scope:te_principle ?= principle:principle_regime_communist_5 }
+		remove_principle = principle_regime_communist_5
+	}
+	else_if = {
+		limit = { scope:te_principle ?= principle:principle_regime_fascist_1 }
+		remove_principle = principle_regime_fascist_1
+	}
+	else_if = {
+		limit = { scope:te_principle ?= principle:principle_regime_fascist_2 }
+		remove_principle = principle_regime_fascist_2
+	}
+	else_if = {
+		limit = { scope:te_principle ?= principle:principle_regime_fascist_3 }
+		remove_principle = principle_regime_fascist_3
+	}
+	else_if = {
+		limit = { scope:te_principle ?= principle:principle_regime_fascist_4 }
+		remove_principle = principle_regime_fascist_4
+	}
+	else_if = {
+		limit = { scope:te_principle ?= principle:principle_regime_fascist_5 }
+		remove_principle = principle_regime_fascist_5
+	}
+	else_if = {
+		limit = { scope:te_principle ?= principle:principle_regime_liberal_1 }
+		remove_principle = principle_regime_liberal_1
+	}
+	else_if = {
+		limit = { scope:te_principle ?= principle:principle_regime_liberal_2 }
+		remove_principle = principle_regime_liberal_2
+	}
+	else_if = {
+		limit = { scope:te_principle ?= principle:principle_regime_liberal_3 }
+		remove_principle = principle_regime_liberal_3
+	}
+	else_if = {
+		limit = { scope:te_principle ?= principle:principle_regime_liberal_4 }
+		remove_principle = principle_regime_liberal_4
+	}
+	else_if = {
+		limit = { scope:te_principle ?= principle:principle_regime_liberal_5 }
+		remove_principle = principle_regime_liberal_5
+	}
+	else_if = {
+		limit = { scope:te_principle ?= principle:principle_regime_monarchist_1 }
+		remove_principle = principle_regime_monarchist_1
+	}
+	else_if = {
+		limit = { scope:te_principle ?= principle:principle_regime_monarchist_2 }
+		remove_principle = principle_regime_monarchist_2
+	}
+	else_if = {
+		limit = { scope:te_principle ?= principle:principle_regime_monarchist_3 }
+		remove_principle = principle_regime_monarchist_3
+	}
+	else_if = {
+		limit = { scope:te_principle ?= principle:principle_regime_monarchist_4 }
+		remove_principle = principle_regime_monarchist_4
+	}
+	else_if = {
+		limit = { scope:te_principle ?= principle:principle_regime_monarchist_5 }
+		remove_principle = principle_regime_monarchist_5
+	}
+	else_if = {
+		limit = { scope:te_principle ?= principle:principle_regime_socialist_1 }
+		remove_principle = principle_regime_socialist_1
+	}
+	else_if = {
+		limit = { scope:te_principle ?= principle:principle_regime_socialist_2 }
+		remove_principle = principle_regime_socialist_2
+	}
+	else_if = {
+		limit = { scope:te_principle ?= principle:principle_regime_socialist_3 }
+		remove_principle = principle_regime_socialist_3
+	}
+	else_if = {
+		limit = { scope:te_principle ?= principle:principle_regime_socialist_4 }
+		remove_principle = principle_regime_socialist_4
+	}
+	else_if = {
+		limit = { scope:te_principle ?= principle:principle_regime_socialist_5 }
+		remove_principle = principle_regime_socialist_5
+	}
+	else_if = {
+		limit = { scope:te_principle ?= principle:principle_regime_technocratic_1 }
+		remove_principle = principle_regime_technocratic_1
+	}
+	else_if = {
+		limit = { scope:te_principle ?= principle:principle_regime_technocratic_2 }
+		remove_principle = principle_regime_technocratic_2
+	}
+	else_if = {
+		limit = { scope:te_principle ?= principle:principle_regime_technocratic_3 }
+		remove_principle = principle_regime_technocratic_3
+	}
+	else_if = {
+		limit = { scope:te_principle ?= principle:principle_regime_technocratic_4 }
+		remove_principle = principle_regime_technocratic_4
+	}
+	else_if = {
+		limit = { scope:te_principle ?= principle:principle_regime_technocratic_5 }
+		remove_principle = principle_regime_technocratic_5
+	}
+	else_if = {
+		limit = { scope:te_principle ?= principle:principle_regime_theocratic_1 }
+		remove_principle = principle_regime_theocratic_1
+	}
+	else_if = {
+		limit = { scope:te_principle ?= principle:principle_regime_theocratic_2 }
+		remove_principle = principle_regime_theocratic_2
+	}
+	else_if = {
+		limit = { scope:te_principle ?= principle:principle_regime_theocratic_3 }
+		remove_principle = principle_regime_theocratic_3
+	}
+	else_if = {
+		limit = { scope:te_principle ?= principle:principle_regime_theocratic_4 }
+		remove_principle = principle_regime_theocratic_4
+	}
+	else_if = {
+		limit = { scope:te_principle ?= principle:principle_regime_theocratic_5 }
+		remove_principle = principle_regime_theocratic_5
+	}
+	else_if = {
 		limit = { scope:te_principle ?= principle:principle_rural_1 }
 		remove_principle = principle_rural_1
 	}

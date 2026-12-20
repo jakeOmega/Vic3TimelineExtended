@@ -1257,7 +1257,8 @@ Regulated Utilities, Dirigiste Policy) captures the regulator for 5
 Connections, then buys and keeps its strength with Connections. The captured
 regulator cuts the chance of finding proof against the cartel by its strength in
 percent; it is secret, and is exposed much the same way, more often under
-Freedom of Information (5 points) and Open Government (10), less often under
+Freedom of Information (5 points) and Open Government (10), and for the
+leader of a bloc with Rule of Experts III to V (2 to 5), less often under
 State Secrets (10). While you enact a law that would
 outlaw its cartel, the firm spends 20 Connections a year to give the enactment
 a setback, never the setback that would make it fail.

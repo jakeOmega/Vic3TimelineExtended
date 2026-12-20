@@ -1,0 +1,55 @@
+﻿# Regime principles: the swap. Scope: power bloc. Parameters: $OLD$, $NEW$
+# (family keys). Replaces the bloc's $OLD$ regime principle with $NEW$'s at the
+# same tier and marks the leader (var:te_pb_regime_swapped, the leader's model
+# code) for the pulse's notification and self-check. add_principle and
+# remove_principle take only literal keys, hence the ladder. If the bloc
+# already holds $NEW$ (adopted by hand in the month before the pulse), the old
+# principle is only removed.
+te_pb_regime_swap = {
+	if = {
+		limit = { has_principle_group = principle_group:principle_group_regime_$OLD$ }
+		if = {
+			limit = { has_principle = principle:principle_regime_$OLD$_1 }
+			remove_principle = principle_regime_$OLD$_1
+			if = {
+				limit = { NOT = { has_principle_group = principle_group:principle_group_regime_$NEW$ } }
+				add_principle = principle_regime_$NEW$_1
+			}
+		}
+		else_if = {
+			limit = { has_principle = principle:principle_regime_$OLD$_2 }
+			remove_principle = principle_regime_$OLD$_2
+			if = {
+				limit = { NOT = { has_principle_group = principle_group:principle_group_regime_$NEW$ } }
+				add_principle = principle_regime_$NEW$_2
+			}
+		}
+		else_if = {
+			limit = { has_principle = principle:principle_regime_$OLD$_3 }
+			remove_principle = principle_regime_$OLD$_3
+			if = {
+				limit = { NOT = { has_principle_group = principle_group:principle_group_regime_$NEW$ } }
+				add_principle = principle_regime_$NEW$_3
+			}
+		}
+		else_if = {
+			limit = { has_principle = principle:principle_regime_$OLD$_4 }
+			remove_principle = principle_regime_$OLD$_4
+			if = {
+				limit = { NOT = { has_principle_group = principle_group:principle_group_regime_$NEW$ } }
+				add_principle = principle_regime_$NEW$_4
+			}
+		}
+		else_if = {
+			limit = { has_principle = principle:principle_regime_$OLD$_5 }
+			remove_principle = principle_regime_$OLD$_5
+			if = {
+				limit = { NOT = { has_principle_group = principle_group:principle_group_regime_$NEW$ } }
+				add_principle = principle_regime_$NEW$_5
+			}
+		}
+		power_bloc_leader = {
+			set_variable = { name = te_pb_regime_swapped value = var:ch_model }
+		}
+	}
+}
