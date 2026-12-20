@@ -329,7 +329,7 @@ class RuleTest(unittest.TestCase):
     def test_the_rule_and_its_settings(self):
         rules = parse("common/game_rules/extra_game_rules.txt")["te_private_actors_rule"][1]
         body = dict(items(rules))
-        self.assertEqual(body["default"], "te_private_actors_disabled")
+        self.assertEqual(body["default"], "te_private_actors_enabled")
         self.assertEqual({k for k in body if k != "default"}, {"te_private_actors_disabled", "te_private_actors_enabled"})
 
     def test_the_monthly_pulse_runs_the_teardown_alone_when_the_rule_is_off(self):
