@@ -62,6 +62,17 @@ te_pa_cartel_threshold_value = {
 	}
 }
 
+# Company scope. The Market Power a cartel forms at (te_pa_can_form_cartel): the line, and te_pa_cartel_restrained_add
+# above it while the firm is Restrained (the owner, 2026-12-19). Its end and the expansion gate keep the bare line, so a
+# cartel formed before the posture is not ended by it (its ceiling falls instead).
+te_pa_cartel_restrained_add = 0.1
+# The tooltips' Market Power points a Restrained firm forms a cartel at.
+te_pa_cartel_restrained_points = { value = te_pa_cartel_share add = te_pa_cartel_restrained_add multiply = 100 }
+te_pa_cartel_form_line_value = {
+	value = te_pa_cartel_threshold_value
+	if = { limit = { var:te_pa_posture ?= -1 } add = te_pa_cartel_restrained_add }
+}
+
 # Company scope. The Market Power below which its cartel ends.
 te_pa_cartel_end_value = {
 	value = te_pa_cartel_threshold_value
@@ -87,9 +98,17 @@ te_pa_ct_cartel_ip_value = {
 	value = 0
 	owner = { add = modifier:country_cartel_ceiling_add }
 }
+# Restraint's term (the owner, 2026-12-19: Restrain should rein in a firm's market power): a Restrained firm's cartel
+# ceiling falls by the posture's step, as its other holdings' do. Favored adds nothing here: the ceiling stays its
+# Market Power at most.
+te_pa_ct_cartel_posture_value = {
+	value = te_pa_ceiling_posture_term
+	max = 0
+}
 te_pa_ct_cartel_raw = {
 	value = te_pa_ct_cartel_power_value
 	add = te_pa_ct_cartel_ip_value
+	add = te_pa_ct_cartel_posture_value
 	add = te_pa_ct_cartel_pv_value
 }
 te_pa_cartel_ceiling_bare = {
@@ -672,12 +691,6 @@ te_pa_st_found_after_month = {
 	subtract = { value = te_pa_found_decay_year divide = te_pa_months_a_year }
 	min = 0
 }
-# State scope: a Favored firm's foundation goes where literacy is lowest (§ 4.7); ordered_* takes the highest first.
-te_pa_found_low_literacy_order = {
-	value = literacy_rate
-	multiply = -1
-}
-
 # ---------------------------------------------------------------------------
 # The tab (container scope, a row): the holdings' yields as the hover shows them
 # ---------------------------------------------------------------------------

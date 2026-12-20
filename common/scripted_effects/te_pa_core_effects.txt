@@ -967,7 +967,7 @@ te_pa_turn = {
 		}
 		te_pa_move_ask_clear = yes
 	}
-	# The third pass's Favor: the year's fade, Favored's point, a tariff moved its way (te_pa_favor_effects.txt).
+	# The third pass's Favor: the year's fade, a tariff moved its way (te_pa_favor_effects.txt).
 	te_pa_fv_turn = yes
 	# Issue #2160: the pressure rivals laid on its holdings fades (te_pa_rivals_effects.txt).
 	# Company scope, te_pa_turn (scope:te_pa_home): each holding's pressure falls by te_pa_rv_fade, and one gone to

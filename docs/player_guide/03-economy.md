@@ -937,9 +937,15 @@ frame, and a change goes in the ledger.
 
 | Posture | What it does |
 |---|---|
-| Favored | Its Connections grow 50% faster, it supports Dirigiste Policy, counting on being named a National Champion, it endows its foundation in your state with the lowest literacy, and its research goes first to the technology you are researching. Your other firms in its sector lose 2 Connections a quarter while it is Favored. A petition you leave unanswered is granted |
-| Tolerated (the default) | Its Connections grow at the usual pace, and it opposes Dirigiste Policy. You say Not Now to a petition you leave unanswered |
-| Restrained | Its Connections grow at half the pace, its Grievance rises by one every five years, and it opposes Dirigiste Policy. You say No to a petition you leave unanswered. Under Censorship it may keep no press, and closing its press costs you nothing |
+| Favored | Its Connections grow 50% faster, and its holdings' ceilings, all but its cartel's, are 20 higher. Your other firms in its sector lose 2 Connections a quarter while it is Favored. A petition you leave unanswered is granted |
+| Tolerated (the default) | Its Connections grow at the usual pace. You say Not Now to a petition you leave unanswered |
+| Restrained | Its Connections grow at half the pace, its holdings' ceilings, its cartel's included, are 20 lower, it forms a cartel only at Market Power 60 rather than 50, the investment pool funds no new seats for it, and its Grievance rises by one every five years. You say No to a petition you leave unanswered. Under Censorship it may keep no press, and closing its press costs you nothing |
+
+Posture is meant for one choice: whether you want the firm to do well or to
+rein it in. It no longer steers a firm's research, where it endows its
+foundation, or its view of Dirigiste Policy, which a firm backs while it is a
+National Champion, holds a procurement contract or a council seat, and opposes
+otherwise.
 
 An AI government sets its posture toward each of its firms at the firm's turn:
 Favored while the firm's executive's interest group is in government or the
@@ -1092,11 +1098,11 @@ regulator is bought and kept with Connections instead.
 
 Each holding also has a ceiling set by your laws and your posture, and above it
 wears down 5 a year. The ceiling starts at 40, 20 higher for a Favored firm and
-20 lower for a Restrained one, and then:
+20 lower for a Restrained one (the cartel's is only lowered), and then:
 
 | Holding | Its ceiling |
 |---|---|
-| Cartel | Its Market Power, whatever your posture; 20 lower under Minimal IP Protection, Creative Commons or Open Source Innovation |
+| Cartel | Its Market Power, 20 lower while Restrained; 20 lower under Minimal IP Protection, Creative Commons or Open Source Innovation |
 | Captured Regulator | 20 higher under Contracted Administration or the Spoils System, and higher with the firm's Connections |
 | Press | 20 higher under Protected Speech, 10 under Right of Assembly, 20 lower under Censorship; higher the more its law at stake weighs on its sector |
 | Foundation | Higher with an executive of a reforming, humanitarian or religious bent, lower with a market-liberal or authoritarian one; 20 higher in a state where fewer than half can read |
@@ -1271,8 +1277,7 @@ a setback, never the setback that would make it fail.
 A firm with Standing under 60 (as high as 80 for an executive with a
 reforming, humanitarian or religious bent, as low as 40 for a market-liberal or
 authoritarian one) and Funds to spare endows a foundation in its seat, or in
-the next state if another firm's foundation is there; a Favored firm's goes where literacy is
-lowest. The state gets education access and lower mortality, up to +10% and
+the next state if another firm's foundation is there. The state gets education access and lower mortality, up to +10% and
 −5% at strength 100, and the firm gains 2 Standing a year up to the
 foundation's strength. Unpaid, the foundation decays 5 a year, as it does once
 its firm is gone. Each holding you know of shows as an icon on the firm's row,
@@ -1449,9 +1454,9 @@ naming the firm with the largest one.
 
 Favor is what your government has in hand with a firm, from 0 to 100. It
 starts at 0. Its resting level is 20, raised by its Entrenchment up to 44 (see
-[Privileges and liabilities](#privileges-and-liabilities)). A Favored firm adds
-1 a year while it holds less than that level, and so does a firm with a
-privilege, the two adding up. Favor at or below the resting level never fades.
+[Privileges and liabilities](#privileges-and-liabilities)). A firm with a
+privilege adds 1 a year while it holds less than that level; a posture adds
+none. Favor at or below the resting level never fades.
 Above it, a twentieth of the excess fades each year, but only once ten years have passed since you last earned or spent
 Favor with the firm; any loss of Favor ends that wait at once. So Favor you
 earn well ahead of a request is still there when you need it. An
@@ -1499,8 +1504,8 @@ Fossil-Fuel Divestment, Emission Standards and Fossil-Fuel Tariffs. A colonial
 program counts a third of its side for each level it runs at. Each year a
 policy is in force, each point of support earns the actor 0.25 Favor while it
 is below its resting level, and each point of opposition adds 0.05 Grievance;
-at most 4 points of each count, so the whole set weighs no more than a
-Favored or Restrained posture. Firms, organizations and regional blocs all use
+at most 4 points of each count, so the whole set's Grievance weighs no more
+than a Restrained posture's. Firms, organizations and regional blocs all use
 the same rule. The actor's page shows a **Policies** line whose tooltip lists
 each policy it takes a side on, and each such policy's tooltip names the
 actors for and against it. An AI government also weighs its actors' sides
@@ -1536,7 +1541,7 @@ hold:
 | Keep the Peace | Pays a year's welfare at its works now, then for five years breaks no strike, openly or in secret, and builds no harsh company town nor turns its town harsh; a harsh town it holds stands. Grayed under Corporatized Unions or Factory Councils, where no firm breaks strikes | 15, plus half of that if its executive leans against paternalism, plus half where your Labor Associations law lets strikes be broken openly, less a quarter where only in secret or a court bars it |
 | Invest Here | Asked from a state's own card, where Ask a Firm's Invest button lists your firms that could build there. For ten years the investors weigh its building types in that state as they would where it holds a concession. One state a firm at a time; ends early, with no refund, if the state leaves your country | 20, plus half of that where the state has none of its buildings or the resources they need, plus half under Laissez-Faire, less a quarter under Interventionism or Dirigiste Policy |
 | Leave Them Be | For five years it presses none of its rivals' holdings; pressure it has already laid fades as usual. A way to shield the firms you favor from a rival you can name. Grayed for a firm that could press no one now | 10, twice that while its goal is Dominance |
-| Share Your Research | For five years its research, its laboratory's included, goes into the technology you are researching before any of its own choosing. Grayed for a firm that does no research, or whose research already goes to yours first (a Favored firm, or every firm under State Intellectual Property) | 15, plus half of that while its goal is A Technical Lead, plus half under Strict IP Protection |
+| Share Your Research | For five years its research, its laboratory's included, goes into the technology you are researching before any of its own choosing. Grayed for a firm that does no research, or whose research already goes to yours first (every firm under State Intellectual Property) | 15, plus half of that while its goal is A Technical Lead, plus half under Strict IP Protection |
 | Drop the Petition | The firm withdraws the petition it has before you. It goes unanswered with no ruling against the firm: no Grievance, and no wait beyond the usual year before any firm may petition again | 10, twice that for a petition for relief |
 | Withdraw from a Concession | Asked from the Withdraw button under one of its concessions on the firm's page. The firm gives that concession up as a firm that complies with a Forbid does, and the Involvement it built there is taken back, but no Grievance comes of it | 15, plus up to that again by the concession's strength (a full concession doubles it) |
 | A company town, a foundation or a laboratory on request | Asked from a state's own card, where Ask a Firm lists your firms for each kind. The firm founds the holding there and pays the cost from its own Funds; a town is always mild, and a new one comes with a year's welfare for its workers there. A town needs some of the firm's buildings in the state, and a state holds one town and one foundation. A firm that already keeps one of that kind founds another beside it. A firm can be asked for each kind once a year | 10 for a town or a foundation, 12 for a laboratory. Each of these adds a share of that base: 50% if the firm would not found one now on its own; up to 100% the fewer of its buildings the state has against the state of its works (for a foundation, the smaller of that and how far the state's literacy is above your least literate state without one; for a laboratory, half of it); 50% outside an incorporated state; 50% for each one of that kind the firm keeps at or above the number its size allows |
@@ -1784,9 +1789,8 @@ year's Funds buys up to 5% of a technology's cost in progress, which your
 country keeps, and a firm short of that buys half as much at half the price.
 The research goes to the technology you are researching if it is one the firm's
 buildings use; otherwise to the earliest of its own that you can research, so a
-firm may push a technology you did not choose. A Favored firm puts it into your
-current research whatever it is, and under State Intellectual Property every
-firm does. The ledger names the technology and the progress.
+firm may push a technology you did not choose. Under State Intellectual
+Property every firm puts it into your current research whatever it is. The ledger names the technology and the progress.
 
 With Funds to spare such a firm founds a laboratory in its seat, at strength 5,
 which a Ministry of Science lets grow stronger (see [Holdings and their
@@ -2241,8 +2245,8 @@ centralized state and a country of unlike regions suffers most from one.
 Traditional Vassalage takes none of it, neither drag nor cohesion, and has no
 outlying states: its regions are run by their own lords. Under Federal System and Devolved Administration, each
 regional bloc relieves the drag (never the cohesion) by its share of the
-country and how far it cooperates: a bloc cooperates while you do not restrain
-it, its Standing is 50 or more, its Grievance is under 2 and its Regional
+country and how far it cooperates: a bloc cooperates in part whatever you do,
+and more while its Standing is 50 or more, its Grievance is under 2 and its Regional
 Administration is strong, and the relief reaches at most 80%. A bloc that
 cooperates at least halfway also runs part of the administration, giving back
 bureaucracy, and its states collect up to 10% more tax.
@@ -2255,6 +2259,8 @@ voting block in the legislature; and a State Guard, which damps turmoil in its
 states while the bloc cooperates. Under Federal System, Devolved Administration
 and Traditional Vassalage a bloc may hold all four. Under Unitary State a bloc
 is only a provincial lobby: it keeps its Caucus, at a third of the ceiling.
+A Favored posture raises each holding's ceiling by 20 and a Restrained one
+lowers it by 20; posture does not change how far the bloc cooperates.
 
 Once a year a bloc picks an aim: a larger fiscal share where its states bear
 the drag, development where its wealth lags its weight, autonomy where its
@@ -2409,7 +2415,8 @@ Room's Illicit Activity map. The lasting cures are structural:
 lift a ban, lower high tariffs, or invest in policing and the courts.
 
 A network spends its income on four holdings, each up to a ceiling that
-Opportunity raises and Enforcement lowers. Rackets cut tax capacity in the
+Opportunity raises and Enforcement lowers; a Favored posture raises each by 20
+and a Restrained one lowers each by 20. Rackets cut tax capacity in the
 states it works by up to 10%. A Smuggling Pipeline lowers the import tariff in
 its coastal states by up to 15 points. Enforcers appear only once it is armed.
 Bought Officials stay hidden: you see them only as Unexplained Leakage, up to 5%

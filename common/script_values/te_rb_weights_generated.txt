@@ -166,8 +166,8 @@ te_rb_law_feudal = 0
 # the most a federal or devolved country's cooperative blocs relieve of the drag
 te_rb_relief_max = 0.8
 
-# a bloc's cooperation from a posture other than Restrained
-te_rb_coop_post = 0.3
+# a bloc's base cooperation, whatever its posture (the owner, 2026-12-19: posture moves its holding ceilings instead)
+te_rb_coop_base = 0.3
 
 # from Standing of 50 or more
 te_rb_coop_stand = 0.25

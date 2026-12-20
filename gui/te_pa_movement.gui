@@ -2103,22 +2103,6 @@ types te_pa_movement_types
 				}
 			}
 			te_pa_page_signed_row = {
-				visible = "[Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ml_posture'), '(CFixedPoint)0' ) )]"
-				tooltip = "te_pa_org_mil_tt"
-				blockoverride "bar_label" {
-					text = "te_pa_org_l_ml_posture"
-				}
-				blockoverride "bar_left" {
-					value = "[FixedPointToFloat( Min_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ml_posture'), '(CFixedPoint)0' ) )]"
-				}
-				blockoverride "bar_right" {
-					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ml_posture'), '(CFixedPoint)0' ) )]"
-				}
-				blockoverride "bar_value" {
-					text = "[ScriptContainer.GetVariableValue('te_pa_r_ml_posture')|+=0]"
-				}
-			}
-			te_pa_page_signed_row = {
 				visible = "[Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ml_defeat'), '(CFixedPoint)0' ) )]"
 				tooltip = "te_pa_org_mil_tt"
 				blockoverride "bar_label" {

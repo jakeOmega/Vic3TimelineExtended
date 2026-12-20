@@ -292,7 +292,8 @@ ch_board_refresh_capitals = {
 #
 #   ch_tier        0 negligible, 1 minor, 2 moderate, 3 significant,
 #                  4 major, 5 hegemon
-#   ch_prog_count  how many of the four cultural programmes are running
+#   ch_prog_count  how many of the four cultural programmes are running (at
+#                  most three: Media and Protectionism exclude each other)
 #
 # Called from ch_monthly_country_update (the monthly on-action, which runs for
 # every country from game start) AND from the tail of every ch_effect_<button>,

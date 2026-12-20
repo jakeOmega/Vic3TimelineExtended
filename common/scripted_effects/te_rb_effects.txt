@@ -1951,7 +1951,7 @@ te_rb_ent_cau_one = {
 	}
 }
 
-# Country scope, te_rb_drag_refresh: bloc N's cooperation te_rb_coop (0-1: a posture other than Restrained, Standing
+# Country scope, te_rb_drag_refresh: bloc N's cooperation te_rb_coop (0-1: a base share, Standing
 # of 50 or more, Grievance under 2; slice c1 adds its Regional Administration), its weighted part of the relief and,
 # at te_rb_coop_giveback or more under a relief law, its give-back (741 when it starts).
 te_rb_coop_one = {
@@ -2881,6 +2881,7 @@ te_rb_ca_row_copy = {
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_rba_base TO = te_pa_r_ct_rba_base }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_rba_law TO = te_pa_r_ct_rba_law }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_rba_pv TO = te_pa_r_ct_rba_pv }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_rba_posture TO = te_pa_r_ct_rba_posture }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_rbd TO = te_pa_r_rbd }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_rbd_ceil TO = te_pa_r_rbd_ceil }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_rbd_dy TO = te_pa_r_rbd_dy }
@@ -2888,6 +2889,7 @@ te_rb_ca_row_copy = {
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_rbd_base TO = te_pa_r_ct_rbd_base }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_rbd_law TO = te_pa_r_ct_rbd_law }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_rbd_pv TO = te_pa_r_ct_rbd_pv }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_rbd_posture TO = te_pa_r_ct_rbd_posture }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_rbc TO = te_pa_r_rbc }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_rbc_ceil TO = te_pa_r_rbc_ceil }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_rbc_dy TO = te_pa_r_rbc_dy }
@@ -2895,6 +2897,7 @@ te_rb_ca_row_copy = {
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_rbc_base TO = te_pa_r_ct_rbc_base }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_rbc_law TO = te_pa_r_ct_rbc_law }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_rbc_pv TO = te_pa_r_ct_rbc_pv }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_rbc_posture TO = te_pa_r_ct_rbc_posture }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_rbg TO = te_pa_r_rbg }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_rbg_ceil TO = te_pa_r_rbg_ceil }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_rbg_dy TO = te_pa_r_rbg_dy }
@@ -2902,6 +2905,7 @@ te_rb_ca_row_copy = {
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_rbg_base TO = te_pa_r_ct_rbg_base }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_rbg_law TO = te_pa_r_ct_rbg_law }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_rbg_pv TO = te_pa_r_ct_rbg_pv }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_rbg_posture TO = te_pa_r_ct_rbg_posture }
 	if = {
 		limit = { has_variable_list = te_pa_r_rb_swings }
 		clear_variable_list = te_pa_r_rb_swings
@@ -3330,21 +3334,25 @@ te_pa_ct_terms_rba = {
 	te_pa_ct_do_$DO$ = { H = rba T = base }
 	te_pa_ct_do_$DO$ = { H = rba T = law }
 	te_pa_ct_do_$DO$ = { H = rba T = pv }
+	te_pa_ct_do_$DO$ = { H = rba T = posture }
 }
 te_pa_ct_terms_rbd = {
 	te_pa_ct_do_$DO$ = { H = rbd T = base }
 	te_pa_ct_do_$DO$ = { H = rbd T = law }
 	te_pa_ct_do_$DO$ = { H = rbd T = pv }
+	te_pa_ct_do_$DO$ = { H = rbd T = posture }
 }
 te_pa_ct_terms_rbc = {
 	te_pa_ct_do_$DO$ = { H = rbc T = base }
 	te_pa_ct_do_$DO$ = { H = rbc T = law }
 	te_pa_ct_do_$DO$ = { H = rbc T = pv }
+	te_pa_ct_do_$DO$ = { H = rbc T = posture }
 }
 te_pa_ct_terms_rbg = {
 	te_pa_ct_do_$DO$ = { H = rbg T = base }
 	te_pa_ct_do_$DO$ = { H = rbg T = law }
 	te_pa_ct_do_$DO$ = { H = rbg T = pv }
+	te_pa_ct_do_$DO$ = { H = rbg T = posture }
 }
 
 # ---------------------------------------------------------------------------

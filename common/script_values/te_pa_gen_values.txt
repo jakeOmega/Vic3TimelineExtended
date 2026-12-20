@@ -615,14 +615,15 @@ te_pa_gen_stance_law_regulated_utilities = {
 }
 
 # 28. law_dirigisme (lawgroup_antitrust): A cartel legal for a National Champion only, others as under
-# Antitrust Enforcement (§ 6.2; the privileges spec § 4.5); a Favored firm counts on being named one.
-# Government dividends +10% taken from every company, export advantage +10%.
+# Antitrust Enforcement (§ 6.2; the privileges spec § 4.5); a firm the state already ties to itself (National
+# Champion, procurement contract, council seat) backs it. Government dividends +10% taken from every company,
+# export advantage +10%.
 te_pa_gen_stance_law_dirigisme = {
 	value = 0
-	if = { limit = { te_pa_v_power >= te_pa_gen_big_share OR = { var:te_pa_posture ?= 1 has_variable = te_pa_pv_champ } } add = 2 }
-	if = { limit = { te_pa_v_power < te_pa_gen_big_share OR = { var:te_pa_posture ?= 1 has_variable = te_pa_pv_champ } } add = 1 }
-	if = { limit = { te_pa_v_power >= te_pa_gen_big_share NOT = { var:te_pa_posture ?= 1 } NOT = { has_variable = te_pa_pv_champ } } add = -2 }
-	if = { limit = { te_pa_v_power < te_pa_gen_big_share NOT = { var:te_pa_posture ?= 1 } NOT = { has_variable = te_pa_pv_champ } } add = -1 }
+	if = { limit = { te_pa_v_power >= te_pa_gen_big_share OR = { has_variable = te_pa_pv_champ has_variable = te_pa_pv_proc has_variable = te_pa_pv_seat } } add = 2 }
+	if = { limit = { te_pa_v_power < te_pa_gen_big_share OR = { has_variable = te_pa_pv_champ has_variable = te_pa_pv_proc has_variable = te_pa_pv_seat } } add = 1 }
+	if = { limit = { te_pa_v_power >= te_pa_gen_big_share NOT = { has_variable = te_pa_pv_champ } NOT = { has_variable = te_pa_pv_proc } NOT = { has_variable = te_pa_pv_seat } } add = -2 }
+	if = { limit = { te_pa_v_power < te_pa_gen_big_share NOT = { has_variable = te_pa_pv_champ } NOT = { has_variable = te_pa_pv_proc } NOT = { has_variable = te_pa_pv_seat } } add = -1 }
 	min = -2
 	max = 2
 }
