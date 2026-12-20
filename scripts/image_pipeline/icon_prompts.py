@@ -1036,7 +1036,7 @@ ICONS: dict[str, dict[str, dict]] = {
         "ch_charm_offensive_action": {"subject": "a bouquet of red roses tied with a gold ribbon lying across a small open box of chocolates", "seed": None},
         "ch_cultural_institute_action": {"subject": "a small honey-stone classical building with a portico of four columns, a gilded lyre carved in its pediment", "seed": None},
         "ch_scholarships_action": {"subject": "a black graduation mortarboard cap with a gold tassel resting on a stack of three leather-bound books", "seed": None},
-        "ch_champion_movement_action": {"subject": "a brass speaking trumpet held up by a raised hand, a crowd's small red and blue pennants around it", "seed": None},
+        "ch_champion_movement_action": {"subject": "a wooden soapbox crate with a brass hand bell standing on it, round red and blue cloth rosettes pinned to its side", "seed": None},
         "ch_court_bloc_member_action": {"subject": "a gloved hand offering a gold laurel wreath on a red velvet cushion", "seed": None},
         # The covert operations (pacts) had no icon at all; a black glove or mask marks the series.
         "covert_election_interference_action": {"subject": "a black-gloved hand slipping a folded paper ballot into a wooden ballot box", "seed": 0},
@@ -1991,7 +1991,7 @@ ICONS: dict[str, dict[str, dict]] = {
         "principle_regime_fascist_2": {"use": f"{_GI}/principles_icons/principle_regime_fascist_1.dds"},
         "principle_regime_fascist_3": {"use": f"{_GI}/principles_icons/principle_regime_fascist_1.dds"},
         "principle_regime_fascist_4": {"use": f"{_GI}/principles_icons/principle_regime_fascist_1.dds"},
-        "principle_regime_technocratic_1": {"subject": "a brass slide rule lying across a rolled blue blueprint, a pair of round wire spectacles on top", "seed": None},
+        "principle_regime_technocratic_1": {"subject": "a brass drafting compass standing open on a thick rolled blue blueprint, a small steel gear lying beside the roll", "seed": None},
         "principle_regime_technocratic_2": {"use": f"{_GI}/principles_icons/principle_regime_technocratic_1.dds"},
         "principle_regime_technocratic_3": {"use": f"{_GI}/principles_icons/principle_regime_technocratic_1.dds"},
         "principle_regime_technocratic_4": {"use": f"{_GI}/principles_icons/principle_regime_technocratic_1.dds"},
@@ -2415,7 +2415,7 @@ ICONS: dict[str, dict[str, dict]] = {
                                "seed": None, "now": f"{_GI}/ideology_icons/liberal.dds"},
         "specialty_prosperity": {"subject": "a woven wicker horn of plenty spilling red apples, grapes and golden "
                                             "wheat", "seed": None, "now": f"{_GI}/goods_icons/luxury_housing.dds"},
-        "specialty_sport": {"subject": "a brown laced leather football lying inside a round green laurel wreath",
+        "specialty_sport": {"subject": "an old-fashioned round brown leather soccer ball sewn from many panels, lying inside a round green laurel wreath",
                             "seed": None, "now": f"{_GI}/production_method_icons/pm_monument_athletic.dds"},
         "specialty_cinema": {"subject": "a round silver film reel with a short strip of dark film curling out of it",
                              "seed": None, "now": f"{_GI}/invention_icons/film.dds"},
@@ -3444,8 +3444,8 @@ ICONS: dict[str, dict[str, dict]] = {
         "hold_security": {"subject": "a sand-tan armoured vest with a gold shield-shaped badge on its chest and a black radio "
                                      "clipped to its shoulder", "seed": None,
                           "now": f"{_GI}/private_actors_icons/ohold_arm.dds"},
-        "hold_lobby": {"subject": "a brown leather briefcase with brass clasps standing on red-carpeted steps before a small "
-                                  "white domed capitol building", "seed": None,
+        "hold_lobby": {"subject": "a brown leather briefcase with brass clasps standing on grey granite steps before a small "
+                                  "sandstone domed capitol building", "seed": None,
                        "now": f"{_GI}/private_actors_icons/goal_law.dds"},
         "hold_data": {"subject": "a tall dark blue server cabinet with rows of small glowing green and blue lights and bundles "
                                  "of thick cables at its side", "seed": None,

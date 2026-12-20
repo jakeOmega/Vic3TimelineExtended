@@ -71,7 +71,7 @@ The rule for the set is the overview's: one simple object each, readable at 36 p
 | Martial | `ch_sp_tex_martial` | crossed sabres | placeholder: the Small Arms good, `gfx/interface/icons/goods_icons/small_arms.dds` | `specialty_martial.dds` |
 | Ideology | `ch_sp_tex_ideology` | a raised flaming torch | placeholder: the Liberal ideology, `gfx/interface/icons/ideology_icons/liberal.dds` | `specialty_ideology.dds` |
 | Prosperity | `ch_sp_tex_prosperity` | a cornucopia | placeholder: the Luxury Housing good, `gfx/interface/icons/goods_icons/luxury_housing.dds` | `specialty_prosperity.dds` |
-| Sport | `ch_sp_tex_sport` | a leather football in a laurel wreath | placeholder: the Athletic production method of the mod's monuments, `gfx/interface/icons/production_method_icons/pm_monument_athletic.dds` | `specialty_sport.dds` |
+| Sport | `ch_sp_tex_sport` | a round leather soccer ball in a laurel wreath | placeholder: the Athletic production method of the mod's monuments, `gfx/interface/icons/production_method_icons/pm_monument_athletic.dds` | `specialty_sport.dds` |
 | Cinema | `ch_sp_tex_cinema` | a film reel and strip | placeholder: the Film technology, `gfx/interface/icons/invention_icons/film.dds` | `specialty_cinema.dds` |
 | Music | `ch_sp_tex_music` | a gramophone with a brass horn | placeholder: the Services good, `gfx/interface/icons/goods_icons/services.dds` | `specialty_music.dds` |
 | Digital Culture | `ch_sp_tex_digital` | a game controller | placeholder: the Digital Access good, `gfx/interface/icons/goods_icons/digital_access.dds` | `specialty_digital.dds` |
