@@ -32999,6 +32999,14 @@
   "en": "Bring the wintering party home. The station's research and its upkeep end.",
   "ru": "Вернуть зимовщиков домой. Исследования станции и её содержание прекращаются."
  },
+ "te_decision_close_space_program": {
+  "en": "Close the $building_space_program$",
+  "ru": "Закрыть: $building_space_program$"
+ },
+ "te_decision_close_space_program_desc": {
+  "en": "Shut down the national space agency and take its launch complex apart. The weekly bill for $launch_capacity$ ends, and so does every program the complex was carrying.",
+  "ru": "Распустить национальное космическое агентство и разобрать его стартовый комплекс. Еженедельные расходы на $launch_capacity$ прекращаются, как и все программы, которые вёл комплекс."
+ },
  "te_decision_cred_end_receivership": {
   "en": "End the Consortium's Receivership",
   "ru": "Прекратить внешнее управление консорциума"
@@ -33166,6 +33174,10 @@
  "te_decision_tt_begin_solar_mission": {
   "en": "Our $building_space_program$ switches to the #b $pm_solar_colonization$#! [concept_production_method], which lets $je_space_race_solar_colonization$ claim the sites on the Moon. After our $je_space_race_mars_landing$ it also reaches those of stages 1 and 2, and those of every stage once we hold a colony beyond the Moon. Fully staffed, it buys 10,000 $launch_capacity$ a week.",
   "ru": "Наша $building_space_program$ переходит на [concept_production_method|l] #b $pm_solar_colonization$#!, что позволяет записи $je_space_race_solar_colonization$ занимать места на Луне. После выполнения записи $je_space_race_mars_landing$ она достаёт и до мест этапов 1 и 2, а когда у нас есть колония за пределами Луны, — до мест любого этапа. При полном укомплектовании она закупает товар $launch_capacity$ в количестве 10 000 в неделю."
+ },
+ "te_decision_tt_close_space_program": {
+  "en": "Our #b $building_space_program$#! is removed, and its staff lose their jobs. Every milestone in progress fails and loses its progress; milestones we have completed stay completed. If we hold a colony beyond Earth, $je_space_race_solar_colonization$ pauses instead. We can found a new program later.",
+  "ru": "Наше здание #b $building_space_program$#! сносится, а его сотрудники теряют работу. Каждая незавершённая веха проваливается и теряет прогресс; завершённые вехи остаются завершёнными. Если у нас есть колония за пределами Земли, вместо этого приостанавливается $je_space_race_solar_colonization$. Позже мы сможем основать новую программу."
  },
  "te_decision_tt_completed_mars_landing": {
   "en": "We have completed the $je_space_race_mars_landing$",

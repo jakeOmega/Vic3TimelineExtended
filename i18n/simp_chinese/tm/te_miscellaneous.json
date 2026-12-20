@@ -32927,6 +32927,14 @@
   "en": "Bring the wintering party home. The station's research and its upkeep end.",
   "zh": "接回越冬队员。科考站的科研和维持费用就此终止。"
  },
+ "te_decision_close_space_program": {
+  "en": "Close the $building_space_program$",
+  "zh": "关闭$building_space_program$"
+ },
+ "te_decision_close_space_program_desc": {
+  "en": "Shut down the national space agency and take its launch complex apart. The weekly bill for $launch_capacity$ ends, and so does every program the complex was carrying.",
+  "zh": "解散国家航天机构并拆除其发射场。每周用于$launch_capacity$的开支随之结束，该发射场承载的所有项目也一并终止。"
+ },
  "te_decision_cred_end_receivership": {
   "en": "End the Consortium's Receivership",
   "zh": "终止联合体的破产托管"
@@ -33094,6 +33102,10 @@
  "te_decision_tt_begin_solar_mission": {
   "en": "Our $building_space_program$ switches to the #b $pm_solar_colonization$#! [concept_production_method], which lets $je_space_race_solar_colonization$ claim the sites on the Moon. After our $je_space_race_mars_landing$ it also reaches those of stages 1 and 2, and those of every stage once we hold a colony beyond the Moon. Fully staffed, it buys 10,000 $launch_capacity$ a week.",
   "zh": "我们的$building_space_program$切换为#b $pm_solar_colonization$#![concept_production_method]，这使$je_space_race_solar_colonization$可以占据月球上的地点。完成我们的$je_space_race_mars_landing$之后，它还能覆盖第1和第2阶段的地点；一旦我们在月球以外持有殖民地，则覆盖所有阶段的地点。满员运转时，每周购入10,000$launch_capacity$。"
+ },
+ "te_decision_tt_close_space_program": {
+  "en": "Our #b $building_space_program$#! is removed, and its staff lose their jobs. Every milestone in progress fails and loses its progress; milestones we have completed stay completed. If we hold a colony beyond Earth, $je_space_race_solar_colonization$ pauses instead. We can found a new program later.",
+  "zh": "我们的#b $building_space_program$#!将被移除，其员工失去工作。所有进行中的里程碑都将失败并失去进度；已完成的里程碑保持完成。若我们拥有地球以外的殖民地，则改为暂停$je_space_race_solar_colonization$。我们日后可以重新建立航天项目。"
  },
  "te_decision_tt_completed_mars_landing": {
   "en": "We have completed the $je_space_race_mars_landing$",

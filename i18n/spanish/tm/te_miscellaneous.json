@@ -33043,6 +33043,14 @@
   "en": "Bring the wintering party home. The station's research and its upkeep end.",
   "es": "Traer de vuelta a la expedición invernante. La investigación de la estación y su mantenimiento terminan."
  },
+ "te_decision_close_space_program": {
+  "en": "Close the $building_space_program$",
+  "es": "Cerrar: $building_space_program$"
+ },
+ "te_decision_close_space_program_desc": {
+  "en": "Shut down the national space agency and take its launch complex apart. The weekly bill for $launch_capacity$ ends, and so does every program the complex was carrying.",
+  "es": "Disolver la agencia espacial nacional y desmantelar su complejo de lanzamiento. Termina el gasto semanal en $launch_capacity$, y con él todos los programas que el complejo llevaba."
+ },
  "te_decision_cred_end_receivership": {
   "en": "End the Consortium's Receivership",
   "es": "Poner fin a la intervención del consorcio"
@@ -33210,6 +33218,10 @@
  "te_decision_tt_begin_solar_mission": {
   "en": "Our $building_space_program$ switches to the #b $pm_solar_colonization$#! [concept_production_method], which lets $je_space_race_solar_colonization$ claim the sites on the Moon. After our $je_space_race_mars_landing$ it also reaches those of stages 1 and 2, and those of every stage once we hold a colony beyond the Moon. Fully staffed, it buys 10,000 $launch_capacity$ a week.",
   "es": "Nuestro $building_space_program$ pasa al [concept_production_method|l] #b $pm_solar_colonization$#!, que permite a la $je_space_race_solar_colonization$ reclamar los emplazamientos de la Luna. Tras nuestro $je_space_race_mars_landing$ alcanza también los de las etapas 1 y 2, y los de todas las etapas una vez que tengamos una colonia más allá de la Luna. Con la plantilla completa, compra 10 000 $launch_capacity$ a la semana."
+ },
+ "te_decision_tt_close_space_program": {
+  "en": "Our #b $building_space_program$#! is removed, and its staff lose their jobs. Every milestone in progress fails and loses its progress; milestones we have completed stay completed. If we hold a colony beyond Earth, $je_space_race_solar_colonization$ pauses instead. We can found a new program later.",
+  "es": "Se elimina nuestro edificio #b $building_space_program$#! y su personal pierde el empleo. Todos los hitos en curso fracasan y pierden su progreso; los hitos ya completados siguen completados. Si tenemos una colonia más allá de la Tierra, $je_space_race_solar_colonization$ queda en pausa. Podremos fundar un nuevo programa más adelante."
  },
  "te_decision_tt_completed_mars_landing": {
   "en": "We have completed the $je_space_race_mars_landing$",

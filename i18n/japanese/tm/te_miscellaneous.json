@@ -32927,6 +32927,14 @@
   "en": "Bring the wintering party home. The station's research and its upkeep end.",
   "ja": "越冬隊を帰国させる。基地の研究と維持費は終了する。"
  },
+ "te_decision_close_space_program": {
+  "en": "Close the $building_space_program$",
+  "ja": "$building_space_program$の閉鎖"
+ },
+ "te_decision_close_space_program_desc": {
+  "en": "Shut down the national space agency and take its launch complex apart. The weekly bill for $launch_capacity$ ends, and so does every program the complex was carrying.",
+  "ja": "国家宇宙機関を解散し、その発射施設を解体する。$launch_capacity$にかかる毎週の費用はなくなり、施設が担っていたすべての計画も終わる。"
+ },
  "te_decision_cred_end_receivership": {
   "en": "End the Consortium's Receivership",
   "ja": "協議団の管財を終了"
@@ -33094,6 +33102,10 @@
  "te_decision_tt_begin_solar_mission": {
   "en": "Our $building_space_program$ switches to the #b $pm_solar_colonization$#! [concept_production_method], which lets $je_space_race_solar_colonization$ claim the sites on the Moon. After our $je_space_race_mars_landing$ it also reaches those of stages 1 and 2, and those of every stage once we hold a colony beyond the Moon. Fully staffed, it buys 10,000 $launch_capacity$ a week.",
   "ja": "我々の$building_space_program$が#b $pm_solar_colonization$#!の[concept_production_method]に切り替わる。これにより、$je_space_race_solar_colonization$が月の拠点を領有できる。我々が$je_space_race_mars_landing$を達成した後は、ステージ1と2の拠点にも届き、月より先の植民地を保有すれば、すべてのステージの拠点に届く。人員が充足していれば、週に10,000の$launch_capacity$を購入する。"
+ },
+ "te_decision_tt_close_space_program": {
+  "en": "Our #b $building_space_program$#! is removed, and its staff lose their jobs. Every milestone in progress fails and loses its progress; milestones we have completed stay completed. If we hold a colony beyond Earth, $je_space_race_solar_colonization$ pauses instead. We can found a new program later.",
+  "ja": "我が国の#b $building_space_program$#!は撤去され、職員は職を失う。進行中のマイルストーンはすべて失敗して進捗を失う。達成済みのマイルストーンはそのまま残る。地球外に植民地を保有している場合は、代わりに$je_space_race_solar_colonization$が一時停止する。後で新たな計画を立ち上げることができる。"
  },
  "te_decision_tt_completed_mars_landing": {
   "en": "We have completed the $je_space_race_mars_landing$",
