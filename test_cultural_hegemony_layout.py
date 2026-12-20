@@ -806,7 +806,7 @@ DYNAMIC_LABELS = (
        ("ch_board_row_rank", 22, "row", ("10",)), ("ch_board_row_share", 58, "row", ("100.0",)),
        ("ch_board_row_change", 48, "row", ("+12.3",)),
        # The programs cell's word and funding line.
-       ("je_ch_ov_prog_running", 154, "overview", ("4",)), ("je_ch_ov_prog_funding", 154, "overview", ("10", "10")),
+       ("je_ch_ov_prog_running", 154, "overview", ("3", "3")), ("je_ch_ov_prog_funding", 154, "overview", ("10", "10")),
        ("je_ch_ov_bonus_strength", 154, "overview", ("100.0",))]
     + [(f"je_ch_widget_models_share_{m}", 60, "row", ("100.0",)) for m in MODEL_KEYS]
 )
@@ -1175,7 +1175,8 @@ class ProgramsCellTest(unittest.TestCase):
         for p in ("outreach", "media", "protectionism"):
             self.assertIn(f"$je_ch_widget_prog_{p}_status$", listing)
         self.assertNotIn("institutes", listing)  # the world-wide programme went on 2026-12-18
-        self.assertIn("#! of 4 Running", loc["je_ch_ov_prog_running"])
+        # Media and Protectionism exclude each other, so at most three run (two without Private Actors).
+        self.assertIn("ScriptValue('ch_prog_max_display')|0]#! Running", loc["je_ch_ov_prog_running"])
         # Below the leaders: the owner's board-first order and leader flags stand.
         self.assertLess(ov.index("ch_leader_seat_3"), ov.index("te_banking_ov_cell = {"))
 

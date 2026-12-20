@@ -786,7 +786,7 @@ def asks_model(banned=False, demand_open=False, recognizes=False, convict_value=
 class TalksTest(unittest.TestCase):
     def test_each_asks_size(self):
         base = {"te_pa_ml_repress_banned": 20, "te_pa_org_terms_demand": 15, "te_pa_ml_recog_pts": 15,
-                "te_pa_ml_repress_restrained": 5}
+                "te_pa_org_talks_posture_pts": 5}
         self.assertEqual(val("te_pa_org_talks_ask_lift", dict(base, **{"var:te_pa_org_banned": 1})), 20)
         self.assertEqual(val("te_pa_org_talks_ask_lift", base), 0)
         self.assertEqual(val("te_pa_org_talks_ask_recog", dict(base, te_pa_osa_terms_recognizes=True)), 15)
