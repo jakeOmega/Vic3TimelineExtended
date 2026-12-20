@@ -1648,6 +1648,17 @@ ch_prog_count_display = {
 	round = yes
 }
 
+# How many programs can run at once, the overview's "n of m Running": Outreach,
+# one of the Global Media Campaign and Cultural Protectionism (they exclude
+# each other), and Sponsor Kindred Organizations under the Private Actors rule.
+ch_prog_max_display = {
+	value = 2
+	if = {
+		limit = { te_pa_on = yes }
+		add = 1
+	}
+}
+
 # How much of the world runs the hegemon's political model, from the yearly
 # ideology census in ch_cache_rank_1_ideology_alignment_summary. Read through
 # script values rather than GetGlobalVariable so the widget does not depend on a
