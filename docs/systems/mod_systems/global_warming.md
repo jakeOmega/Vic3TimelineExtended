@@ -1,4 +1,4 @@
-﻿# Global Warming and Resource Transition
+# Global Warming and Resource Transition
 
 Part of the [mod systems reference](../mod_systems.md), which indexes every system.
 

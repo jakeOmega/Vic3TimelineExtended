@@ -1,4 +1,4 @@
-﻿# Scripting Best Practices & Debugging
+# Scripting Best Practices & Debugging
 
 Lessons learned from developing the Vic3TimelineExtended mod. Covers modifier validation, scope issues, debugging, and common engine quirks.
 
