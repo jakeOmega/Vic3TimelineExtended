@@ -174,7 +174,8 @@ ch_program_funding_cost_mult = {
 	value = 0
 	add = gdp
 	# halved 2026-12-20, when the programmes took influence as well
-	multiply = 0.000025
+	multiply = 0.00005
+	divide = 2
 	min = 0
 }
 
