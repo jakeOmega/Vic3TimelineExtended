@@ -394,14 +394,14 @@ def stage_render(cat: str, only: set[str], work: Path, seeds: int, offload: str)
 # Per-entry settings that change how an entry's render is composed. An embossed
 # entry's own colours ("color", "color_bottom") let one category hold several
 # (the Demographics pips: an amber famine, a red war).
-ENTRY_SPEC_KEYS = ("solid", "see_through", "color", "color_bottom")
+ENTRY_SPEC_KEYS = ("solid", "see_through", "foot", "color", "color_bottom")
 # A derived entry's settings added after the UN's (tint, layout, size,
 # marks); recorded only when set, so the UN's manifest entries stay valid.
 DERIVED_KEYS = ("damage", "tilt", "base", "turn", "flip")
 
 
 def entry_spec(cat: str, e: dict) -> dict:
-    """The category's spec with the entry's own compose settings (`solid`, `see_through`) over it."""
+    """The category's spec with the entry's own compose settings (`solid`, `see_through`, `foot`) over it."""
     own = {k: e[k] for k in ENTRY_SPEC_KEYS if k in e}
     return dict(CATEGORIES[cat], **own) if own else CATEGORIES[cat]
 

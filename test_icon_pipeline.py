@@ -868,6 +868,49 @@ class DerivedIconTests(unittest.TestCase):
         self.assertEqual(tuple(solid[30, 30, :3]), (120, 80, 40))         # the raw's colours
         self.assertEqual(solid[5, 5, 3], 0)                               # outside stays clear
 
+    def test_solid_fills_a_holes_soft_rim_but_keeps_the_outer_edge_soft(self):
+        # Liberal Order's column (2026-12-20): a slit's half-transparent rim showed as a dark streak.
+        try:
+            import scipy  # noqa: F401
+        except ImportError:
+            self.skipTest("scipy is not installed")
+        raw = Image.new("RGB", (60, 60), (200, 200, 190))
+        col = Image.new("RGBA", (60, 60), (0, 0, 0, 0))
+        col.paste((200, 200, 190, 160), (9, 9, 51, 51))                   # the soft outer edge
+        col.paste((200, 200, 190, 255), (10, 10, 50, 50))
+        col.paste((200, 200, 190, 200), (27, 15, 33, 45))                 # the slit's rim
+        col.paste((0, 0, 0, 0), (29, 17, 31, 43))                         # the slit
+        saved = self.r.cut_out
+        self.r.cut_out = lambda im: col
+        try:
+            solid = np.asarray(self.r.cut(raw, {"solid": True}))
+        finally:
+            self.r.cut_out = saved
+        self.assertEqual(solid[30, 30, 3], 255)                           # the slit
+        self.assertEqual(solid[30, 28, 3], 255)                           # its rim
+        self.assertEqual(solid[30, 9, 3], 160)                            # the outer edge stays soft
+
+    def test_foot_trims_the_shadow_round_a_base_along_its_curve(self):
+        # Liberal Order's column (2026-12-20): the cut-out kept its pale shadow on the ground.
+        raw = Image.new("RGB", (100, 100), (255, 255, 255))
+        kept = Image.new("RGBA", (100, 100), (0, 0, 0, 0))
+        kept.paste((230, 230, 235, 255), (10, 75, 90, 95))                # the pale slab
+        kept.paste((180, 170, 160, 255), (30, 10, 70, 90))                # the column
+        kept.paste((200, 150, 80, 255), (70, 40, 85, 70))                 # a scroll beside it
+        saved = self.r.cut_out
+        self.r.cut_out = lambda im: kept
+        try:
+            out = np.asarray(self.r.cut(raw, {"foot": (0.5, 0.8, 0.2, 0.1, 0.72)}))
+        finally:
+            self.r.cut_out = saved
+        self.assertEqual(out[78, 15, 3], 0)                               # the slab, left
+        self.assertEqual(out[78, 85, 3], 0)                               # and right
+        self.assertEqual(out[93, 50, 3], 0)                               # and under the base
+        self.assertEqual(out[88, 33, 3], 0)                               # and in the curve's corner
+        self.assertEqual(out[85, 50, 3], 255)                             # the base stays
+        self.assertTrue((out[:73] == np.asarray(kept)[:73]).all())        # nothing above `top` changes
+        self.assertTrue(((out[..., 3] > 0) & (out[..., 3] < 255)).any())  # the new edge is soft
+
     def test_see_through_clears_the_backdrop_inside_its_box_only(self):
         try:
             import scipy  # noqa: F401  (icon_render.see_through's binary_dilation)

@@ -555,19 +555,47 @@ def cut(raw: Image.Image, spec: dict) -> Image.Image:
     through. `solid` makes every transparent region the object encloses
     opaque again, in the raw render's colours. Only for objects with no
     real holes: an anchor's ring or a wreath's gaps would be filled too.
+    Everything more than 6 px inside the outline is made opaque too: the
+    half-transparent band round a slit is wider than the slit, and left
+    alone it showed as dark streaks down Liberal Order's column (2026-12-20;
+    a 2 px rim was not enough). The object's outer edge keeps its soft alpha.
     """
     obj = cut_out(raw)
     if spec.get("solid"):
-        from scipy.ndimage import binary_fill_holes
+        from scipy.ndimage import binary_erosion, binary_fill_holes
         alpha = np.asarray(obj.getchannel("A"))
-        holes = binary_fill_holes(alpha > 128) & (alpha <= 128)
+        inside = binary_fill_holes(alpha > 128)
+        holes = (inside & (alpha <= 128)) | (binary_erosion(inside, iterations=6) & (alpha < 255))
         out = np.asarray(obj.convert("RGBA")).copy()
         out[holes, :3] = np.asarray(raw.convert("RGB"))[holes]
         out[holes, 3] = 255
         obj = Image.fromarray(out, "RGBA")
     if spec.get("see_through"):
         obj = see_through(obj, raw, spec["see_through"])
+    if spec.get("foot"):
+        obj = trim_foot(obj, spec["foot"])
     return obj
+
+
+def trim_foot(obj: Image.Image, foot) -> Image.Image:
+    """The cast shadow round a round-footed object's base trimmed away along the base's own curve.
+
+    rembg can keep a pale shadow on the ground as part of the object: on the
+    game's dark panels it is a puddle under the column. `foot` is (cx, cy,
+    rx, ry, top), shares of the side. Below `top` only the base is kept: the
+    straight sides rx either side of cx down to cy, then the lower half of the
+    ellipse (rx, ry) round (cx, cy). The new edge is soft; above `top`
+    nothing changes.
+    """
+    cx, cy, rx, ry, top = foot
+    out = np.asarray(obj.convert("RGBA")).copy()
+    h, w = out.shape[:2]
+    y, x = np.mgrid[0:h, 0:w]
+    x, y = x / w, y / h
+    d = np.where(y < cy, np.abs(x - cx) / rx, np.hypot((x - cx) / rx, (y - cy) / ry))
+    soft = np.clip((1 - d) * rx * w / 1.5 + 0.5, 0, 1)
+    out[..., 3] = np.where(y > top, out[..., 3] * soft, out[..., 3]).astype(np.uint8)
+    return Image.fromarray(out, "RGBA")
 
 
 def see_through(obj: Image.Image, raw: Image.Image, box) -> Image.Image:

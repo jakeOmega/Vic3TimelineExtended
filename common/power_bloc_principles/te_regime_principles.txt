@@ -18,7 +18,7 @@
 ### communist
 
 principle_regime_communist_1 = {
-	icon = "gfx/interface/icons/principles_icons/ideological_truth.dds"
+	icon = "gfx/interface/icons/principles_icons/principle_regime_communist_1.dds"
 	background = "gfx/interface/icons/principles_icons/principle_tier_1.dds"
 
 	possible = {
@@ -41,7 +41,7 @@ principle_regime_communist_1 = {
 }
 
 principle_regime_communist_2 = {
-	icon = "gfx/interface/icons/principles_icons/ideological_truth.dds"
+	icon = "gfx/interface/icons/principles_icons/principle_regime_communist_1.dds"
 	background = "gfx/interface/icons/principles_icons/principle_tier_2.dds"
 
 	possible = {
@@ -61,7 +61,7 @@ principle_regime_communist_2 = {
 }
 
 principle_regime_communist_3 = {
-	icon = "gfx/interface/icons/principles_icons/ideological_truth.dds"
+	icon = "gfx/interface/icons/principles_icons/principle_regime_communist_1.dds"
 	background = "gfx/interface/icons/principles_icons/principle_tier_3.dds"
 
 	possible = {
@@ -91,7 +91,7 @@ principle_regime_communist_3 = {
 }
 
 principle_regime_communist_4 = {
-	icon = "gfx/interface/icons/principles_icons/ideological_truth.dds"
+	icon = "gfx/interface/icons/principles_icons/principle_regime_communist_1.dds"
 	background = "gfx/interface/icons/principles_icons/principle_tier_4.dds"
 
 	possible = {
@@ -615,7 +615,7 @@ principle_regime_technocratic_5 = {
 ### theocratic
 
 principle_regime_theocratic_1 = {
-	icon = "gfx/interface/icons/principles_icons/ideological_truth.dds"
+	icon = "gfx/interface/icons/principles_icons/principle_regime_theocratic_1.dds"
 	background = "gfx/interface/icons/principles_icons/principle_tier_1.dds"
 
 	possible = {
@@ -639,7 +639,7 @@ principle_regime_theocratic_1 = {
 }
 
 principle_regime_theocratic_2 = {
-	icon = "gfx/interface/icons/principles_icons/ideological_truth.dds"
+	icon = "gfx/interface/icons/principles_icons/principle_regime_theocratic_1.dds"
 	background = "gfx/interface/icons/principles_icons/principle_tier_2.dds"
 
 	possible = {
@@ -660,7 +660,7 @@ principle_regime_theocratic_2 = {
 }
 
 principle_regime_theocratic_3 = {
-	icon = "gfx/interface/icons/principles_icons/ideological_truth.dds"
+	icon = "gfx/interface/icons/principles_icons/principle_regime_theocratic_1.dds"
 	background = "gfx/interface/icons/principles_icons/principle_tier_3.dds"
 
 	possible = {
@@ -690,7 +690,7 @@ principle_regime_theocratic_3 = {
 }
 
 principle_regime_theocratic_4 = {
-	icon = "gfx/interface/icons/principles_icons/ideological_truth.dds"
+	icon = "gfx/interface/icons/principles_icons/principle_regime_theocratic_1.dds"
 	background = "gfx/interface/icons/principles_icons/principle_tier_4.dds"
 
 	possible = {
@@ -896,7 +896,7 @@ principle_regime_monarchist_5 = {
 ### liberal
 
 principle_regime_liberal_1 = {
-	icon = "gfx/interface/icons/principles_icons/ideological_truth.dds"
+	icon = "gfx/interface/icons/principles_icons/principle_regime_liberal_1.dds"
 	background = "gfx/interface/icons/principles_icons/principle_tier_1.dds"
 
 	possible = {
@@ -919,7 +919,7 @@ principle_regime_liberal_1 = {
 }
 
 principle_regime_liberal_2 = {
-	icon = "gfx/interface/icons/principles_icons/ideological_truth.dds"
+	icon = "gfx/interface/icons/principles_icons/principle_regime_liberal_1.dds"
 	background = "gfx/interface/icons/principles_icons/principle_tier_2.dds"
 
 	possible = {
@@ -939,7 +939,7 @@ principle_regime_liberal_2 = {
 }
 
 principle_regime_liberal_3 = {
-	icon = "gfx/interface/icons/principles_icons/ideological_truth.dds"
+	icon = "gfx/interface/icons/principles_icons/principle_regime_liberal_1.dds"
 	background = "gfx/interface/icons/principles_icons/principle_tier_3.dds"
 
 	possible = {
@@ -969,7 +969,7 @@ principle_regime_liberal_3 = {
 }
 
 principle_regime_liberal_4 = {
-	icon = "gfx/interface/icons/principles_icons/ideological_truth.dds"
+	icon = "gfx/interface/icons/principles_icons/principle_regime_liberal_1.dds"
 	background = "gfx/interface/icons/principles_icons/principle_tier_4.dds"
 
 	possible = {

@@ -52,7 +52,9 @@ the chart-open button's two vanilla arrows). "solid": True fills back any hole t
 object (rembg took a crate's front boards for background); only for
 objects with no real holes. "see_through": (x0, y0, x1, y1), shares of the side, does the
 reverse inside that box: the light backdrop the cut-out kept there (the white between a
-gate's bars) goes transparent. A `part` category is reviewed like icons but never written; it
+gate's bars) goes transparent. "foot": (cx, cy, rx, ry, top), shares of the side, trims a
+cast shadow the cut-out kept round a round base: below `top` only the base is left, its
+sides rx either side of cx and its bottom edge the ellipse (rx, ry) round (cx, cy). A `part` category is reviewed like icons but never written; it
 supplies derived icons and marks (the UN's emblem and scroll badge).
 A subject describes one physical object, with its material and colour. FLUX
 fills in whatever a subject leaves open, and review kept catching the same
@@ -1036,8 +1038,8 @@ ICONS: dict[str, dict[str, dict]] = {
         "ch_charm_offensive_action": {"subject": "a bouquet of red roses tied with a gold ribbon lying across a small open box of chocolates", "seed": 2},
         "ch_cultural_institute_action": {"subject": "a small honey-stone classical building with a portico of four columns, a gilded lyre carved in its pediment", "seed": 3},
         "ch_scholarships_action": {"subject": "a black graduation mortarboard cap with a gold tassel resting on a stack of three leather-bound books", "seed": 2},
-        "ch_champion_movement_action": {"subject": "a wooden soapbox crate with a brass hand bell standing on it, round red and blue cloth rosettes pinned to its side", "seed": None},
-        "ch_court_bloc_member_action": {"subject": "a gloved hand offering a gold laurel wreath on a red velvet cushion", "seed": None},
+        "ch_champion_movement_action": {"subject": "a wooden soapbox crate with a brass hand bell standing on it, round red and blue cloth rosettes pinned to its side", "seed": 1},
+        "ch_court_bloc_member_action": {"subject": "a gold laurel wreath resting on a red velvet cushion with gold tassels, a small brass key lying beside it", "seed": 1},
         # The covert operations (pacts) had no icon at all; a black glove or mask marks the series.
         "covert_election_interference_action": {"subject": "a black-gloved hand slipping a folded paper ballot into a wooden ballot box", "seed": 0},
         "covert_financial_subversion_action": {"subject": "a black-gloved hand pulling a coin from the bottom of a teetering stack of gold coins", "seed": 1},
@@ -1979,7 +1981,7 @@ ICONS: dict[str, dict[str, dict]] = {
         **{f"principle_technology_controls_{t}": {"use": f"{_GI}/principles_icons/principle_technology_controls_1.dds"} for t in range(2, 6)},
         # The eight regime principle groups (te_regime_principles.txt, PR 2700), all on vanilla's Ideological
         # Truth until 2026-12-20. One object each for the group's fantasy; tiers share it, as vanilla's do.
-        "principle_regime_communist_1": {"subject": "a globe of blue oceans and green continents with a broad red sash wrapped around its middle, a small gold star pinned on the sash", "seed": None},
+        "principle_regime_communist_1": {"subject": "a big red five-pointed star with a thick gold rim lying on a heap of grey steel cogwheels", "seed": 1},
         "principle_regime_communist_2": {"use": f"{_GI}/principles_icons/principle_regime_communist_1.dds"},
         "principle_regime_communist_3": {"use": f"{_GI}/principles_icons/principle_regime_communist_1.dds"},
         "principle_regime_communist_4": {"use": f"{_GI}/principles_icons/principle_regime_communist_1.dds"},
@@ -1991,11 +1993,11 @@ ICONS: dict[str, dict[str, dict]] = {
         "principle_regime_fascist_2": {"use": f"{_GI}/principles_icons/principle_regime_fascist_1.dds"},
         "principle_regime_fascist_3": {"use": f"{_GI}/principles_icons/principle_regime_fascist_1.dds"},
         "principle_regime_fascist_4": {"use": f"{_GI}/principles_icons/principle_regime_fascist_1.dds"},
-        "principle_regime_technocratic_1": {"subject": "a brass drafting compass standing open on a thick rolled blue blueprint, a small steel gear lying beside the roll", "seed": None},
+        "principle_regime_technocratic_1": {"subject": "a squat brass mechanical calculating engine of stacked brass cogwheels on a dark wooden base, a crank handle at its side, no numbers", "seed": None},
         "principle_regime_technocratic_2": {"use": f"{_GI}/principles_icons/principle_regime_technocratic_1.dds"},
         "principle_regime_technocratic_3": {"use": f"{_GI}/principles_icons/principle_regime_technocratic_1.dds"},
         "principle_regime_technocratic_4": {"use": f"{_GI}/principles_icons/principle_regime_technocratic_1.dds"},
-        "principle_regime_theocratic_1": {"subject": "a large bronze bell standing on the ground beside three small lit brass oil lamps", "seed": None},
+        "principle_regime_theocratic_1": {"subject": "a heavy golden incense censer on three short legs beside a closed thick red leather-bound book with gold corners", "seed": 3},
         "principle_regime_theocratic_2": {"use": f"{_GI}/principles_icons/principle_regime_theocratic_1.dds"},
         "principle_regime_theocratic_3": {"use": f"{_GI}/principles_icons/principle_regime_theocratic_1.dds"},
         "principle_regime_theocratic_4": {"use": f"{_GI}/principles_icons/principle_regime_theocratic_1.dds"},
@@ -2003,7 +2005,7 @@ ICONS: dict[str, dict[str, dict]] = {
         "principle_regime_monarchist_2": {"use": f"{_GI}/principles_icons/principle_regime_monarchist_1.dds"},
         "principle_regime_monarchist_3": {"use": f"{_GI}/principles_icons/principle_regime_monarchist_1.dds"},
         "principle_regime_monarchist_4": {"use": f"{_GI}/principles_icons/principle_regime_monarchist_1.dds"},
-        "principle_regime_liberal_1": {"subject": "a short white marble classical column with a gold laurel wreath around its top, a parchment scroll leaning against it", "seed": None},
+        "principle_regime_liberal_1": {"subject": "a short white marble classical column with a gold laurel wreath around its top, a parchment scroll leaning against it", "seed": 3, "solid": True, "foot": (0.5128, 0.834, 0.1665, 0.0525, 0.802)},
         "principle_regime_liberal_2": {"use": f"{_GI}/principles_icons/principle_regime_liberal_1.dds"},
         "principle_regime_liberal_3": {"use": f"{_GI}/principles_icons/principle_regime_liberal_1.dds"},
         "principle_regime_liberal_4": {"use": f"{_GI}/principles_icons/principle_regime_liberal_1.dds"},
@@ -2411,12 +2413,12 @@ ICONS: dict[str, dict[str, dict]] = {
                                "seed": 2, "now": f"{_GI}/goods_icons/tools.dds"},
         "specialty_martial": {"subject": "two curved steel cavalry sabres with brass hilts crossed in an X",
                               "seed": 0, "now": f"{_GI}/goods_icons/small_arms.dds"},
-        "specialty_ideology": {"subject": "a raised bronze torch held upright, a big orange flame burning at its top",
-                               "seed": None, "now": f"{_GI}/ideology_icons/liberal.dds"},
+        "specialty_ideology": {"subject": "a short thick bronze torch lying at a diagonal, its wide cup holding a big orange flame",
+                               "seed": 1, "now": f"{_GI}/ideology_icons/liberal.dds"},
         "specialty_prosperity": {"subject": "a woven wicker horn of plenty spilling red apples, grapes and golden "
                                             "wheat", "seed": 1, "now": f"{_GI}/goods_icons/luxury_housing.dds"},
         "specialty_sport": {"subject": "an old-fashioned round brown leather soccer ball sewn from many panels, lying inside a round green laurel wreath",
-                            "seed": None, "now": f"{_GI}/production_method_icons/pm_monument_athletic.dds"},
+                            "seed": 0, "now": f"{_GI}/production_method_icons/pm_monument_athletic.dds"},
         "specialty_cinema": {"subject": "a round silver film reel with a short strip of dark film curling out of it",
                              "seed": 3, "now": f"{_GI}/invention_icons/film.dds"},
         "specialty_music": {"subject": "a wooden gramophone with a large flared brass horn",
@@ -3445,13 +3447,13 @@ ICONS: dict[str, dict[str, dict]] = {
                                      "clipped to its shoulder", "seed": 1,
                           "now": f"{_GI}/private_actors_icons/ohold_arm.dds"},
         "hold_lobby": {"subject": "a brown leather briefcase with brass clasps standing on grey granite steps before a small "
-                                  "sandstone domed capitol building", "seed": None,
+                                  "sandstone domed capitol building", "seed": 3,
                        "now": f"{_GI}/private_actors_icons/goal_law.dds"},
         "hold_data": {"subject": "a tall dark blue server cabinet with rows of small glowing green and blue lights and bundles "
                                  "of thick cables at its side", "seed": 0,
                       "now": f"{_GI}/private_actors_icons/goal_dominance.dds"},
-        "hold_offshore": {"subject": "a small sandy island with one palm tree and a heavy steel strongbox half buried in the "
-                                     "sand, turquoise water around it", "seed": None,
+        "hold_offshore": {"subject": "a heavy steel strongbox with brass corners sitting on a small round patch of yellow sand, "
+                                     "one short palm tree leaning over it", "seed": 3,
                           "now": f"{_GI}/private_actors_icons/goal_survival.dds"},
         "hold_late": {"subject": "a modern glass and steel office tower with a small satellite dish on its roof", "seed": 3,
                       "now": f"{_GI}/private_actors_icons/ov_largest.dds"},

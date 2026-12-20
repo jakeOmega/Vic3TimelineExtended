@@ -214,7 +214,7 @@ ch_charm_offensive_action = {
 # Champion a Movement: the movement our political model raises in the target
 # gains support, openly.
 ch_champion_movement_action = {
-	texture = "gfx/interface/icons/diplomatic_action_icons/support_regime.dds"
+	texture = "gfx/interface/icons/diplomatic_action_icons/ch_champion_movement_action.dds"
 	groups = { general }
 	requires_approval = no
 	show_confirmation_box = yes
@@ -360,7 +360,7 @@ ch_scholarships_action = {
 
 # Court a Bloc Member: our power bloc gains leverage over a country outside it.
 ch_court_bloc_member_action = {
-	texture = "gfx/interface/icons/diplomatic_action_icons/da_grant_investment_rights.dds"
+	texture = "gfx/interface/icons/diplomatic_action_icons/ch_court_bloc_member_action.dds"
 	groups = { general }
 	requires_approval = no
 	show_confirmation_box = yes

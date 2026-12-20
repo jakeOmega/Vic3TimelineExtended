@@ -63,7 +63,8 @@ two on the expanded chip and the card, as the overview box's `icons` block once 
 | Security Contractor (late era) | `hold_security` | a sand-tan armoured vest with a gold shield badge and a radio; its card's icon (2026-12-20) | `private_actors_icons/ohold_arm.dds`, the armed wing's |
 | Data Platform (late era) | `hold_data` | a dark blue server cabinet of green and blue lights; its card's icon (2026-12-20) | `private_actors_icons/goal_dominance.dds` |
 | Late-era holdings, together | `hold_late` | a glass and steel office tower with a satellite dish; the one chip on the tab's row for all five (`te_pa_chip_late_tt`) (2026-12-20) | `private_actors_icons/ov_largest.dds`, the Market Power box's |
-| Lobbying Office, Offshore Subsidiary (late era) | `hold_lobby`, `hold_offshore` | still their placeholders: no render of the first round passed review; new subjects wait for the next render | `goal_law.dds`, `goal_survival.dds` |
+| Lobbying Office (late era) | `hold_lobby` | a brown leather briefcase with brass clasps before a small sandstone domed capitol; its card's icon (2026-12-20) | `private_actors_icons/goal_law.dds` |
+| Offshore Subsidiary (late era) | `hold_offshore` | a brass-cornered steel strongbox on a patch of sand under a short palm; its card's icon (2026-12-20) | `private_actors_icons/goal_survival.dds` |
 
 ## A firm's page
 

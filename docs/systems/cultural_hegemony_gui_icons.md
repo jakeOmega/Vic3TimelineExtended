@@ -2,7 +2,7 @@
 
 The overview at the top of the Cultural Hegemony panels has seven icons of its own and a pie pair. The overview is `te_ch_overview_panel` in `gui/journal_entry_widgets/cultural_hegemony_widget.gui`, shown in the journal entry and in the Society panel's Hegemony tab.
 
-The Specialties section (spec § 11.4) has nineteen more: one per specialty and the Foremost laurel. Seventeen have their own art since 2026-12-20; Ideology and Sport are still vanilla placeholders. See [Specialties](#specialties).
+The Specialties section (spec § 11.4) has nineteen more: one per specialty and the Foremost laurel. All nineteen have their own art since 2026-12-20. See [Specialties](#specialties).
 
 During the style-guide pass these were vanilla placeholders: the entry's own icon for all six tiers, vanilla's warning mark, and two of the models pie's slice textures. PR #586 replaced them. The icons are in `gfx/interface/icons/ch_icons/`. The pie pair is beside the models pie in `gfx/interface/journal_entry_widgets/ch_model_pie/`.
 
@@ -52,7 +52,7 @@ Both textures use the pie format (`gui_modding_guide.md`, "Pie charts of script-
 
 The section's six slot tiles, the picker's rows and the World Specialties grid draw one icon per specialty, at 36 px on a tile and in the grid and at 34 px in the picker. A Foremost laurel, 20 px, marks a specialty whose Foremost the viewer is. Each is set once, in a template at the top of `cultural_hegemony_widget.gui`: `ch_sp_tex_<key>`, and `ch_sp_tex_foremost` for the laurel. Every tile, row and grid cell reads these templates. Swapping the art means changing one `texture` line per template.
 
-The subjects are in the icon pipeline's `ch` category as `specialty_<key>` and `foremost`. Seventeen were rendered, picked by two independent reviews and written on 2026-12-20; Ideology (a severed hand, or a sliver at icon size) and Sport (every seed an American football; the subject now names a soccer ball) are seed `None` and wait for the next render. To redo one, render it on the GPU machine, then pick a seed and write it: `scripts/image_pipeline/generate_icons.py --stage render`, `compose`, `sheet`, `write`. Then point each template at its file. `SpecialtyIconsTest` in `test_cultural_hegemony_specialties.py` holds each template to the texture this table names, so change the row and the template together.
+The subjects are in the icon pipeline's `ch` category as `specialty_<key>` and `foremost`. All were rendered, picked by two independent reviews and written on 2026-12-20 (Ideology and Sport in a second round with new subjects). To redo one, render it on the GPU machine, then pick a seed and write it: `scripts/image_pipeline/generate_icons.py --stage render`, `compose`, `sheet`, `write`. Then point each template at its file. `SpecialtyIconsTest` in `test_cultural_hegemony_specialties.py` holds each template to the texture this table names, so change the row and the template together.
 
 The rule for the set is the overview's: one simple object each, readable at 36 px. No specialty borrows a religion's, a party's or a country's emblem.
 
@@ -69,9 +69,9 @@ The rule for the set is the overview's: one simple object each, readable at 36 p
 | Fashion | `ch_sp_tex_fashion` | a tailor's dress form | final: `gfx/interface/icons/ch_icons/specialty_fashion.dds` | `specialty_fashion.dds` |
 | Industry | `ch_sp_tex_industry` | a large gear and a hammer | final: `gfx/interface/icons/ch_icons/specialty_industry.dds` | `specialty_industry.dds` |
 | Martial | `ch_sp_tex_martial` | crossed sabres | final: `gfx/interface/icons/ch_icons/specialty_martial.dds` | `specialty_martial.dds` |
-| Ideology | `ch_sp_tex_ideology` | a raised flaming torch | placeholder: the Liberal ideology, `gfx/interface/icons/ideology_icons/liberal.dds` | `specialty_ideology.dds` |
+| Ideology | `ch_sp_tex_ideology` | a raised flaming torch | final: `gfx/interface/icons/ch_icons/specialty_ideology.dds` | `specialty_ideology.dds` |
 | Prosperity | `ch_sp_tex_prosperity` | a cornucopia | final: `gfx/interface/icons/ch_icons/specialty_prosperity.dds` | `specialty_prosperity.dds` |
-| Sport | `ch_sp_tex_sport` | a round leather soccer ball in a laurel wreath | placeholder: the Athletic production method of the mod's monuments, `gfx/interface/icons/production_method_icons/pm_monument_athletic.dds` | `specialty_sport.dds` |
+| Sport | `ch_sp_tex_sport` | a round leather soccer ball in a laurel wreath | final: `gfx/interface/icons/ch_icons/specialty_sport.dds` | `specialty_sport.dds` |
 | Cinema | `ch_sp_tex_cinema` | a film reel and strip | final: `gfx/interface/icons/ch_icons/specialty_cinema.dds` | `specialty_cinema.dds` |
 | Music | `ch_sp_tex_music` | a gramophone with a brass horn | final: `gfx/interface/icons/ch_icons/specialty_music.dds` | `specialty_music.dds` |
 | Digital Culture | `ch_sp_tex_digital` | a game controller | final: `gfx/interface/icons/ch_icons/specialty_digital.dds` | `specialty_digital.dds` |
