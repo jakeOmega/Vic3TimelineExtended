@@ -1,200 +1,200 @@
 {
  "UN_lobbying": {
-  "commit": "019b4e80ceae3ef75a66d3e204d37232404f655b",
-  "taken": "2026-12-02",
+  "commit": "59886476e776adb5a93eeca5f3622ec5913fb221",
+  "taken": "2026-12-20",
   "window": [
    3840,
    2160
   ],
   "ui_scale": 1.5,
   "save": "te_qa_copy_iua2050_20261126",
-  "sha256": "c329a8ff5388e5a9ae90f2a75499cff8cf840b328beb21ef3c0d83a38e8b82b3"
+  "sha256": "5bc4ed069b7981200224ead0e8742a35e8fadbbd365e349bfb4e68c9930a7911"
  },
  "banking_rate": {
-  "commit": "019b4e80ceae3ef75a66d3e204d37232404f655b",
-  "taken": "2026-12-02",
+  "commit": "59886476e776adb5a93eeca5f3622ec5913fb221",
+  "taken": "2026-12-20",
   "window": [
    3840,
    2160
   ],
   "ui_scale": 1.5,
   "save": "te_qa_copy_iua2050_20261126",
-  "sha256": "dc3f50ab99060695439dab8a2db79654c11497467833e819cae5866eb2c67adf"
+  "sha256": "d5de652fedbb735335693313964626abd2914510513bfefd1d3a16f1100e4ee8"
  },
  "banking_tab": {
-  "commit": "019b4e80ceae3ef75a66d3e204d37232404f655b",
-  "taken": "2026-12-02",
+  "commit": "59886476e776adb5a93eeca5f3622ec5913fb221",
+  "taken": "2026-12-20",
   "window": [
    3840,
    2160
   ],
   "ui_scale": 1.5,
   "save": "te_qa_copy_iua2050_20261126",
-  "sha256": "10d37bf2f22b8e96d06f7d989d22285ea214aea215f88002faf1985f30398145"
+  "sha256": "aa62d3f58e3cc2bcf4ea33584fcd8f43ea147ac4feed7b9cb9daba51d17627ba"
  },
  "civil_rights_movement": {
-  "commit": "019b4e80ceae3ef75a66d3e204d37232404f655b",
-  "taken": "2026-12-02",
+  "commit": "59886476e776adb5a93eeca5f3622ec5913fb221",
+  "taken": "2026-12-20",
   "window": [
    3840,
    2160
   ],
   "ui_scale": 1.5,
   "save": "te_qa_copy_usa1964_20261126",
-  "sha256": "8fcf25d6076ea90e28f19ec0ec9d2bb976a5f3015b996edddb75a2342fc749f1"
+  "sha256": "ab558412a67f3479291d8130f9a57da0ad6404dc1584f407f8676080eb8538dd"
  },
  "colonial_empire_overview": {
-  "commit": "019b4e80ceae3ef75a66d3e204d37232404f655b",
-  "taken": "2026-12-02",
+  "commit": "59886476e776adb5a93eeca5f3622ec5913fb221",
+  "taken": "2026-12-20",
   "window": [
    3840,
    2160
   ],
   "ui_scale": 1.5,
   "save": "te_qa_copy_usa1964_20261126",
-  "sha256": "d2efa42432a34ee180f9254195e2fdf1c22fff8850b515b940a9fbb389a7e173"
+  "sha256": "5fc14fce59ac380ebfc0d9b12b476114366574c7e10092126602513a56442650"
  },
  "construction_market": {
-  "commit": "019b4e80ceae3ef75a66d3e204d37232404f655b",
-  "taken": "2026-12-02",
+  "commit": "59886476e776adb5a93eeca5f3622ec5913fb221",
+  "taken": "2026-12-20",
   "window": [
    3840,
    2160
   ],
   "ui_scale": 1.5,
   "save": "te_qa_copy_iua2050_20261126",
-  "sha256": "5897e4398922f2b390a3dba0725c2c9d6e6169ed34ccf907a5ead0ea8c349b39"
+  "sha256": "af1a1e37b58d0126cc42e71d6c3d7d9df73cb6b8d55a5bec04f02504c017bcc7"
  },
  "demographics_pyramid": {
-  "commit": "019b4e80ceae3ef75a66d3e204d37232404f655b",
-  "taken": "2026-12-02",
+  "commit": "59886476e776adb5a93eeca5f3622ec5913fb221",
+  "taken": "2026-12-20",
   "window": [
    3840,
    2160
   ],
   "ui_scale": 1.5,
   "save": "te_qa_copy_usa1964_20261126",
-  "sha256": "2e7fb0908cad34e52002b95c9b35d9aa80502f4007c81b587ffe89e2b3e54ceb"
+  "sha256": "838c968cf7845ea90b6bbaa6e8675380aba780ef9d908a149fc6bb689a1b4e85"
  },
  "global_warming_tab": {
-  "commit": "019b4e80ceae3ef75a66d3e204d37232404f655b",
-  "taken": "2026-12-02",
+  "commit": "59886476e776adb5a93eeca5f3622ec5913fb221",
+  "taken": "2026-12-20",
   "window": [
    3840,
    2160
   ],
   "ui_scale": 1.5,
   "save": "te_qa_copy_iua2043_20261125",
-  "sha256": "e9822f4bae8bf9deec9d634044932150c127ec1cb506091d36e67a5e1994b0a3"
+  "sha256": "c6d5e30735e6fb586ab253276a5673b53cba9e303374646730762ef96a4d9fc8"
  },
  "grand_monuments_tab": {
-  "commit": "019b4e80ceae3ef75a66d3e204d37232404f655b",
-  "taken": "2026-12-02",
+  "commit": "59886476e776adb5a93eeca5f3622ec5913fb221",
+  "taken": "2026-12-20",
   "window": [
    3840,
    2160
   ],
   "ui_scale": 1.5,
   "save": "te_qa_copy_iua2050_20261126",
-  "sha256": "d7259aac5f5349f856b9de189e81e47fdad38e24a544f2fb199f1bd85a35ecb5"
+  "sha256": "d47571885cd5c01caa7bedb7a4d26d25f30e00d72d8238a7939b32301b1ae2e1"
  },
  "hegemony_tab": {
-  "commit": "019b4e80ceae3ef75a66d3e204d37232404f655b",
-  "taken": "2026-12-02",
+  "commit": "59886476e776adb5a93eeca5f3622ec5913fb221",
+  "taken": "2026-12-20",
   "window": [
    3840,
    2160
   ],
   "ui_scale": 1.5,
   "save": "te_qa_copy_iua2050_20261126",
-  "sha256": "50c286c33f9d0d6f9866cee9473f69a477dbb11c41e9114c461904627a2a18bf"
+  "sha256": "76083a24659cd4195f4d146bd5c180108ebe84d16351a84451a9a2a108ce11c6"
  },
  "nuclear_tab_armed": {
-  "commit": "019b4e80ceae3ef75a66d3e204d37232404f655b",
-  "taken": "2026-12-02",
+  "commit": "59886476e776adb5a93eeca5f3622ec5913fb221",
+  "taken": "2026-12-20",
   "window": [
    3840,
    2160
   ],
   "ui_scale": 1.5,
   "save": "te_qa_copy_iua2050_20261126",
-  "sha256": "9816b50cc758390cd625e8f49f00a66a48ed0e870cc8e151aa023e61d677e96f"
+  "sha256": "823255796fb84477ab7c61b32f7d605e4d2e9264c84a50f0c89e9eed3bcc4b0e"
  },
  "solar_system_colonization_tab": {
-  "commit": "019b4e80ceae3ef75a66d3e204d37232404f655b",
-  "taken": "2026-12-02",
+  "commit": "59886476e776adb5a93eeca5f3622ec5913fb221",
+  "taken": "2026-12-20",
   "window": [
    3840,
    2160
   ],
   "ui_scale": 1.5,
   "save": "te_qa_copy_iua2043_20261125",
-  "sha256": "715a4cb70be431b20200c332fe54b922363557290807035a417451950f4fb963"
+  "sha256": "94f8e79c586ef5ff800d4b9cf303527d8dc5f3a383d0cd0b82c0ac149bd6c84a"
  },
  "state_panel": {
-  "commit": "019b4e80ceae3ef75a66d3e204d37232404f655b",
-  "taken": "2026-12-02",
+  "commit": "59886476e776adb5a93eeca5f3622ec5913fb221",
+  "taken": "2026-12-20",
   "window": [
    3840,
    2160
   ],
   "ui_scale": 1.5,
   "save": "te_qa_copy_iua2050_20261126",
-  "sha256": "492246f3bca0ee70dc34329a81cfa22e317f9dad4df7b967fe2c97e34a064242"
+  "sha256": "b9a1068c7efe986602a769beb14afb883535088ab390c802c14eea9810e5f59a"
  },
  "strategic_reserve_tab": {
-  "commit": "019b4e80ceae3ef75a66d3e204d37232404f655b",
-  "taken": "2026-12-02",
+  "commit": "59886476e776adb5a93eeca5f3622ec5913fb221",
+  "taken": "2026-12-20",
   "window": [
    3840,
    2160
   ],
   "ui_scale": 1.5,
   "save": "te_qa_copy_iua2050_20261126",
-  "sha256": "67916ea403190915ee3b24fa5dd8671f5132d561e6076fd8c3e55b2a2c74f77e"
+  "sha256": "bbad95561dbcb1a2652f2cc36c2670939204648c43326947dd9c22e8f9553650"
  },
  "tech_tree_production_era_6_7_8": {
-  "commit": "019b4e80ceae3ef75a66d3e204d37232404f655b",
-  "taken": "2026-12-02",
+  "commit": "59886476e776adb5a93eeca5f3622ec5913fb221",
+  "taken": "2026-12-20",
   "window": [
    3840,
    2160
   ],
   "ui_scale": 1.5,
   "save": "te_qa_copy_iua2050_20261126",
-  "sha256": "2b6a03c55390705547f856eecfc8e721444fdb619ed7dddf5245b7187933019f"
+  "sha256": "04ed80bee22caef16b118183db39a7f6f1028a6c525211b0d785cda912cb91fa"
  },
  "un_authority_moving": {
-  "commit": "019b4e80ceae3ef75a66d3e204d37232404f655b",
-  "taken": "2026-12-02",
+  "commit": "59886476e776adb5a93eeca5f3622ec5913fb221",
+  "taken": "2026-12-20",
   "window": [
    3840,
    2160
   ],
   "ui_scale": 1.5,
   "save": "te_qa_copy_iua2050_20261126",
-  "sha256": "81450440981acabe1abc07c894e6fcdd67469b4ef3c207eaace5e2463925b848"
+  "sha256": "b9d7e8a1e073ae369d38dd46378c3d1354ae6f4f45a4d724639f30a281fd9ec1"
  },
  "un_general_assembly": {
-  "commit": "019b4e80ceae3ef75a66d3e204d37232404f655b",
-  "taken": "2026-12-02",
+  "commit": "59886476e776adb5a93eeca5f3622ec5913fb221",
+  "taken": "2026-12-20",
   "window": [
    3840,
    2160
   ],
   "ui_scale": 1.5,
   "save": "te_qa_copy_iua2050_20261126",
-  "sha256": "804c2121445372d330a66d49eb9d6c57fad998d8178df06dfdade3405b21490a"
+  "sha256": "2088aae4ed6854f26dd88327d79113c7666d848710aa67ed1f39641e76acd39a"
  },
  "un_tab_overview": {
-  "commit": "019b4e80ceae3ef75a66d3e204d37232404f655b",
-  "taken": "2026-12-02",
+  "commit": "59886476e776adb5a93eeca5f3622ec5913fb221",
+  "taken": "2026-12-20",
   "window": [
    3840,
    2160
   ],
   "ui_scale": 1.5,
   "save": "te_qa_copy_iua2050_20261126",
-  "sha256": "958ff24a6d8096d79a715b06e9ac3111e6ab33f9e8c869b3d757afcbd17d6aaf"
+  "sha256": "70145310e2b4201de45ed07963c408f530f859586cd30e7fee7fa75bc1a5a798"
  }
 }
