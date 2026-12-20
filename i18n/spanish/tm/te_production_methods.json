@@ -463,6 +463,10 @@
   "en": "Automated Routing Protocols",
   "es": "Protocolos de enrutamiento automatizados"
  },
+ "pm_automated_supply_depots": {
+  "en": "Automated Supply Depots",
+  "es": "Depósitos de suministro automatizados"
+ },
  "pm_automated_trading": {
   "en": "Automated Trading",
   "es": "Negociación automatizada"
@@ -486,6 +490,14 @@
  "pm_autonomous_networks": {
   "en": "Autonomous Networks",
   "es": "Redes autónomas"
+ },
+ "pm_autonomous_ship_crews": {
+  "en": "Autonomous Ship Crews",
+  "es": "Tripulaciones de barco autónomas"
+ },
+ "pm_autonomous_supply_chains": {
+  "en": "Autonomous Supply Chains",
+  "es": "Cadenas de suministro autónomas"
  },
  "pm_autonomous_trains": {
   "en": "Autonomous Trains",
@@ -5139,6 +5151,10 @@
   "en": "Patterns are laid out on a screen to waste as little cloth as possible, and a computer-guided blade cuts a whole stack of layers at once. Each bolt of fabric yields more garments than when cutters traced the patterns by hand.",
   "es": "Los patrones se disponen en una pantalla para desperdiciar la menor tela posible, y una cuchilla guiada por ordenador corta de una vez toda una pila de capas. Cada pieza de tela da más prendas que cuando los cortadores trazaban los patrones a mano."
  },
+ "pm_computerized_logistics": {
+  "en": "Computerized Logistics",
+  "es": "Logística informatizada"
+ },
  "pm_computerized_process_control": {
   "en": "Computerized Process Control",
   "es": "Control de procesos informatizado"
@@ -8450,6 +8466,10 @@
  "pm_precision_guided_shells": {
   "en": "Precision-Guided Shells",
   "es": "Proyectiles de precisión"
+ },
+ "pm_predictive_logistics": {
+  "en": "Predictive Logistics",
+  "es": "Logística predictiva"
  },
  "pm_predictive_maintenance_systems": {
   "en": "Predictive Maintenance Systems",

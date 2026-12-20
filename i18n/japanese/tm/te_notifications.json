@@ -687,6 +687,22 @@
   "en": "Independence Spreads",
   "ja": "独立の波及"
  },
+ "notification_decol_patron_turned_notice_desc": {
+  "en": "[SCOPE.sCountry('decolonized_new_country').GetName], whose war of independence we armed, has turned against us. It no longer owes us a favor.",
+  "ja": "我々が独立戦争に武器を提供した[SCOPE.sCountry('decolonized_new_country').GetName]が、我々に背を向けた。もはや我々に恩義はない。"
+ },
+ "notification_decol_patron_turned_notice_name": {
+  "en": "A Client Turns",
+  "ja": "被庇護国の離反"
+ },
+ "notification_decol_settler_exodus_notice_desc": {
+  "en": "[SCOPE.sCountry('decolonized_new_country').MakeScope.Var('decol_exodus_last').GetValue|Kv] of our people have left [SCOPE.sCountry('decolonized_new_country').GetName] for our capital. Half of them arrive as radicals: they lost their homes and land, and they blame us for giving the territory up.",
+  "ja": "[SCOPE.sCountry('decolonized_new_country').MakeScope.Var('decol_exodus_last').GetValue|Kv]の人々が[SCOPE.sCountry('decolonized_new_country').GetName]を離れ、我が国の首都に移った。そのうち半数は急進派として到着する。家と土地を失い、領土を手放した我々を恨んでいるのだ。"
+ },
+ "notification_decol_settler_exodus_notice_name": {
+  "en": "Settlers Come Home",
+  "ja": "入植者の帰還"
+ },
  "notification_decol_truce_proposal_accepted_notice_desc": {
   "en": "[SCOPE.sCountry('truce_responder').GetName] has accepted our offer: a five-year truce now binds both our nations.",
   "ja": "[SCOPE.sCountry('truce_responder').GetName]が我々の提案を受け入れました。5年間の停戦協定が両国を拘束します。"
@@ -2255,6 +2271,14 @@
   "en": "Cession Allowed",
   "ja": "割譲の容認"
  },
+ "notification_irr_overlord_compelled_cession_notice_desc": {
+  "en": "[SCOPE.sCountry('irr_unifier').GetName], our overlord, has taken [SCOPE.sState('irr_demanded_state').GetName] from us after we refused to cede it.",
+  "ja": "我々の宗主国である[SCOPE.sCountry('irr_unifier').GetName]が、我々が割譲を拒否した後、[SCOPE.sState('irr_demanded_state').GetName]を我々から奪った。"
+ },
+ "notification_irr_overlord_compelled_cession_notice_name": {
+  "en": "Cession Compelled",
+  "ja": "割譲の強制"
+ },
  "notification_irr_overlord_forbade_cession_no_play_notice_desc": {
   "en": "[SCOPE.sCountry('irr_overlord').GetName] has forbidden its subject [SCOPE.sCountry('target_country').GetName] to cede [SCOPE.sState('irr_demanded_state').GetName] to [SCOPE.sCountry('irr_unifier').GetName]. No diplomatic play over [SCOPE.sState('irr_demanded_state').GetName] could open, since one of the two countries is in another play.",
   "ja": "[SCOPE.sCountry('irr_overlord').GetName]は、従属国の[SCOPE.sCountry('target_country').GetName]が[SCOPE.sState('irr_demanded_state').GetName]を[SCOPE.sCountry('irr_unifier').GetName]に割譲することを禁じました。両国のどちらかがすでに別の外交戦に入っているため、[SCOPE.sState('irr_demanded_state').GetName]をめぐる外交戦は始まりませんでした。"
@@ -2270,6 +2294,14 @@
  "notification_irr_overlord_forbade_cession_notice_name": {
   "en": "Cession Forbidden",
   "ja": "割譲の禁止"
+ },
+ "notification_irr_overlord_let_refusal_stand_notice_desc": {
+  "en": "[SCOPE.sCountry('irr_unifier').GetName], our overlord, has let our refusal to cede [SCOPE.sState('irr_demanded_state').GetName] stand.",
+  "ja": "我々の宗主国である[SCOPE.sCountry('irr_unifier').GetName]は、[SCOPE.sState('irr_demanded_state').GetName]の割譲を拒否した我々の態度を容認した。"
+ },
+ "notification_irr_overlord_let_refusal_stand_notice_name": {
+  "en": "Refusal Stands",
+  "ja": "拒否の容認"
  },
  "notification_irr_play_against_subject_notice_desc": {
   "en": "[SCOPE.sCountry('irr_unifier').GetName], which claims lands of its own culture in [SCOPE.sCountry('target_country').GetName], has opened a diplomatic play against [SCOPE.sCountry('target_country').GetName], our subject. We are in another diplomatic play and cannot join it.",
@@ -2899,6 +2931,14 @@
   "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] Petitions the Government",
   "ja": "[SCOPE.sCompany('te_pa_mv_firm').GetName]が政府に請願"
  },
+ "notification_te_pa_move_doc_answered_desc": {
+  "en": "Our posture doctrine answered [SCOPE.sCompany('te_pa_mv_firm').GetName]'s petition. The ledger on the firm's page gives the answer and why.",
+  "ja": "我々の姿勢方針が[SCOPE.sCompany('te_pa_mv_firm').GetName]の請願に回答した。会社のページの台帳に、回答とその理由が記されている。"
+ },
+ "notification_te_pa_move_doc_answered_name": {
+  "en": "The Doctrine Answers [SCOPE.sCompany('te_pa_mv_firm').GetName]",
+  "ja": "姿勢方針が[SCOPE.sCompany('te_pa_mv_firm').GetName]に回答"
+ },
  "notification_te_pa_org_assn_failed_desc": {
   "en": "Members of the armed wing of the [GetPlayer.GetCustom('te_pa_org_name_cn')] tried to kill the head of [SCOPE.sCompany('te_pa_note_firm').GetName] and failed. We now know who leads its armed wing.",
   "ja": "[GetPlayer.GetCustom('te_pa_org_name_cn')]の武装部門の構成員が[SCOPE.sCompany('te_pa_note_firm').GetName]の社長を殺そうとして失敗しました。これで、その武装部門の指導者が誰かが判明しました。"
@@ -3258,6 +3298,14 @@
  "notification_te_pa_rights_due_name": {
   "en": "Rights Pledged to [SCOPE.sCompany('te_pa_note_firm').GetName] Fall Due",
   "ja": "[SCOPE.sCompany('te_pa_note_firm').GetName]に約束した権利の期限"
+ },
+ "notification_te_pb_regime_swapped_desc": {
+  "en": "Our form of government has changed, and our [concept_power_bloc] has replaced its regime principle with the new government's own at the same tier.",
+  "ja": "我々の政体が変わり、[concept_power_bloc]は体制原則を、新しい政府固有の同じ段階の原則に置き換えた。"
+ },
+ "notification_te_pb_regime_swapped_name": {
+  "en": "Bloc Principle Follows the New Government",
+  "ja": "ブロックの原則が新政府に追随"
  },
  "notification_te_seabed_basin_full_notice_arctic_desc": {
   "en": "Every [concept_seabed_licence] in the $te_seabed_basin_arctic$ Ocean is held by a $building_ocean_mine$ level, built or queued. No one has a [concept_seabed_claim] left there until a level is downsized or destroyed. A new $building_ocean_mine$ of ours on the ocean's coasts takes a license from another basin where we have claims, at reduced throughput. See the Seabed tab of the $te_systems_window_title$ window.",

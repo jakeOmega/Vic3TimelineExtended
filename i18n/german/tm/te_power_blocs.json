@@ -287,6 +287,70 @@
   "en": "The [concept_power_bloc] anchors itself in the international order, building up the United Nations and binding its members through a web of treaties and institutions.",
   "de": "Der [concept_power_bloc] verankert sich in der internationalen Ordnung, baut die Vereinten Nationen aus und bindet seine Mitglieder durch ein Geflecht aus Verträgen und Institutionen."
  },
+ "principle_group_regime_authoritarian": {
+  "en": "Order and Stability",
+  "de": "Ordnung und Stabilität"
+ },
+ "principle_group_regime_authoritarian_desc": {
+  "en": "The [concept_power_bloc] stands for a firm hand. Governments hold more [concept_authority] in every member, turmoil does less harm and the armed forces gain clout.\\n\\n$te_pb_regime_swap_note$",
+  "de": "Der [concept_power_bloc] steht für eine harte Hand. Regierungen haben in jedem Mitglied mehr [concept_authority], Unruhen schaden weniger, und die Streitkräfte gewinnen an Gewicht.\\n\\n$te_pb_regime_swap_note$"
+ },
+ "principle_group_regime_communist": {
+  "en": "World Revolution",
+  "de": "Weltrevolution"
+ },
+ "principle_group_regime_communist_desc": {
+  "en": "The [concept_power_bloc] stands for the workers' state. Trade unions gain clout in every member, heavy industry produces more and state enterprises pay more to the treasury.\\n\\n$te_pb_regime_swap_note$",
+  "de": "Der [concept_power_bloc] steht für den Arbeiterstaat. Gewerkschafter gewinnen in jedem Mitglied an Gewicht, die Schwerindustrie produziert mehr, und Staatsbetriebe zahlen mehr in die Staatskasse.\\n\\n$te_pb_regime_swap_note$"
+ },
+ "principle_group_regime_fascist": {
+  "en": "National Rebirth",
+  "de": "Nationale Wiedergeburt"
+ },
+ "principle_group_regime_fascist_desc": {
+  "en": "The [concept_power_bloc] stands for the nation in arms. The armed forces gain clout in every member, more men can be conscripted and arms cost the state less.\\n\\n$te_pb_regime_swap_note$",
+  "de": "Der [concept_power_bloc] steht für die Nation in Waffen. Die Streitkräfte gewinnen in jedem Mitglied an Gewicht, mehr Männer können eingezogen werden, und Waffen kosten den Staat weniger.\\n\\n$te_pb_regime_swap_note$"
+ },
+ "principle_group_regime_liberal": {
+  "en": "Liberal Order",
+  "de": "Liberale Ordnung"
+ },
+ "principle_group_regime_liberal_desc": {
+  "en": "The [concept_power_bloc] stands for government by consent. Members draw more migrants, their political movements make more loyalists and a weak government angers fewer people.\\n\\n$te_pb_regime_swap_note$",
+  "de": "Der [concept_power_bloc] steht für Regieren mit Zustimmung. Mitglieder ziehen mehr Migranten an, ihre Protestbewegungen schaffen mehr Loyalisten, und eine schwache Regierung verärgert weniger Menschen.\\n\\n$te_pb_regime_swap_note$"
+ },
+ "principle_group_regime_monarchist": {
+  "en": "Concert of Crowns",
+  "de": "Konzert der Kronen"
+ },
+ "principle_group_regime_monarchist_desc": {
+  "en": "The [concept_power_bloc] stands for the legitimacy of thrones. Landowners gain clout in every member, and courts lend their countries [concept_prestige] and [concept_legitimacy].\\n\\n$te_pb_regime_swap_note$",
+  "de": "Der [concept_power_bloc] steht für die Legitimität der Throne. Grundbesitzer gewinnen in jedem Mitglied an Gewicht, und Höfe verleihen ihren Ländern [concept_prestige] und [concept_legitimacy].\\n\\n$te_pb_regime_swap_note$"
+ },
+ "principle_group_regime_socialist": {
+  "en": "Cooperative Commonwealth",
+  "de": "Genossenschaftliches Gemeinwesen"
+ },
+ "principle_group_regime_socialist_desc": {
+  "en": "The [concept_power_bloc] stands for an economy run by those who work in it. Laborers and machinists gain clout in every member, workers qualify for better jobs faster and dependents are paid more.\\n\\n$te_pb_regime_swap_note$",
+  "de": "Der [concept_power_bloc] steht für eine Wirtschaft, die von denen geführt wird, die in ihr arbeiten. Arbeiter und Maschinisten gewinnen in jedem Mitglied an Gewicht, Arbeitskräfte qualifizieren sich schneller für bessere Stellen, und Abhängige erhalten mehr.\\n\\n$te_pb_regime_swap_note$"
+ },
+ "principle_group_regime_technocratic": {
+  "en": "Rule of Experts",
+  "de": "Herrschaft der Experten"
+ },
+ "principle_group_regime_technocratic_desc": {
+  "en": "The [concept_power_bloc] stands for government by those trained to govern. The intelligentsia gains clout in every member, administrations produce more [concept_bureaucracy] and production research goes faster.\\n\\n$te_pb_regime_swap_note$",
+  "de": "Der [concept_power_bloc] steht für Regierung durch jene, die zum Regieren ausgebildet sind. Die Intelligenzija gewinnt in jedem Mitglied an Gewicht, Verwaltungen erzeugen mehr [concept_bureaucracy], und die Produktionsforschung geht schneller.\\n\\n$te_pb_regime_swap_note$"
+ },
+ "principle_group_regime_theocratic": {
+  "en": "Community of the Faithful",
+  "de": "Gemeinschaft der Gläubigen"
+ },
+ "principle_group_regime_theocratic_desc": {
+  "en": "The [concept_power_bloc] stands for rule under one faith. The devout gain clout in every member, conversion to the state religion goes faster and governments hold more [concept_authority].\\n\\n$te_pb_regime_swap_note$",
+  "de": "Der [concept_power_bloc] steht für die Herrschaft unter einem Glauben. Die Gläubigen gewinnen in jedem Mitglied an Gewicht, die Bekehrung zur Staatsreligion geht schneller, und Regierungen haben mehr [concept_authority].\\n\\n$te_pb_regime_swap_note$"
+ },
  "principle_group_rural": {
   "en": "Rural Development",
   "de": "Ländliche Entwicklung"

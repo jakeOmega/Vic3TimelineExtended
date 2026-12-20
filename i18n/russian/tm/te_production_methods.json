@@ -399,6 +399,10 @@
   "en": "Automated Routing Protocols",
   "ru": "Автоматизированные протоколы маршрутизации"
  },
+ "pm_automated_supply_depots": {
+  "en": "Automated Supply Depots",
+  "ru": "Автоматизированные склады снабжения"
+ },
  "pm_automated_trading": {
   "en": "Automated Trading",
   "ru": "Автоматизированная торговля"
@@ -422,6 +426,14 @@
  "pm_autonomous_networks": {
   "en": "Autonomous Networks",
   "ru": "Автономные сети"
+ },
+ "pm_autonomous_ship_crews": {
+  "en": "Autonomous Ship Crews",
+  "ru": "Автономные экипажи судов"
+ },
+ "pm_autonomous_supply_chains": {
+  "en": "Autonomous Supply Chains",
+  "ru": "Автономные цепочки поставок"
  },
  "pm_autonomous_trains": {
   "en": "Autonomous Trains",
@@ -5075,6 +5087,10 @@
   "en": "Patterns are laid out on a screen to waste as little cloth as possible, and a computer-guided blade cuts a whole stack of layers at once. Each bolt of fabric yields more garments than when cutters traced the patterns by hand.",
   "ru": "Выкройки раскладывают на экране так, чтобы тратить как можно меньше ткани, а лезвие под управлением компьютера режет сразу целую стопку слоёв. Из каждого рулона ткани выходит больше одежды, чем когда закройщики обводили выкройки вручную."
  },
+ "pm_computerized_logistics": {
+  "en": "Computerized Logistics",
+  "ru": "Компьютеризированная логистика"
+ },
  "pm_computerized_process_control": {
   "en": "Computerized Process Control",
   "ru": "Компьютерное управление процессом"
@@ -7898,6 +7914,10 @@
  "pm_precision_guided_shells": {
   "en": "Precision-Guided Shells",
   "ru": "Снаряды с точным наведением"
+ },
+ "pm_predictive_logistics": {
+  "en": "Predictive Logistics",
+  "ru": "Предиктивная логистика"
  },
  "pm_predictive_maintenance_systems": {
   "en": "Predictive Maintenance Systems",

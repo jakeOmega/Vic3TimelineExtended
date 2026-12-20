@@ -1447,9 +1447,17 @@
   "en": "Affirm central bank independence",
   "es": "Reafirmar la independencia del banco central"
  },
+ "banking_cycle_events.16.a.cred_tt": {
+  "en": "Lenders will remember this: the central bank's word counts for more for years, and inflation expectations hold closer to its target.",
+  "es": "Los prestamistas lo recordarán: la palabra del banco central pesará más durante años, y las expectativas de inflación se mantendrán más cerca de su objetivo."
+ },
  "banking_cycle_events.16.b": {
   "en": "Override the central bank",
   "es": "Imponerse al banco central"
+ },
+ "banking_cycle_events.16.b.cred_tt": {
+  "en": "Lenders will remember this: the central bank's word counts for less for years, and inflation expectations drift further from its target.",
+  "es": "Los prestamistas lo recordarán: la palabra del banco central pesará menos durante años, y las expectativas de inflación se alejarán más de su objetivo."
  },
  "banking_cycle_events.16.b.mandate_tt": {
   "en": "The central bank is put on the #v $banking_dash_mon_mandate_growth$#! mandate: it runs about a point looser, reacts only half as hard to the cycle, and ignores inflation until it passes about four percent. It takes effect at the next monthly update, when lenders price the looser rule: expected inflation and the risk premium each rise by half a point (a full point from $banking_dash_mon_mandate_inflation$), the premium fading over two years. The mandate is then fixed for a year.",
@@ -3639,6 +3647,238 @@
   "en": "Venture capital funds are driving innovation and industrial growth.",
   "es": "Los fondos de capital riesgo impulsan la innovación y el crecimiento industrial."
  },
+ "ch_world_events.1.d": {
+  "en": "The committee for the next World's Fair has asked the governments of the world to name their cities. The winner will have four years to raise halls, lay out grounds and fill them with the best that its workshops and studios can make. Rival capitals are already preparing their cases.",
+  "es": "El comité de la próxima Exposición Universal ha pedido a los gobiernos del mundo que propongan sus ciudades. La ganadora tendrá cuatro años para levantar pabellones, trazar recintos y llenarlos con lo mejor que puedan producir sus talleres y estudios. Las capitales rivales ya preparan sus candidaturas."
+ },
+ "ch_world_events.1.f": {
+  "en": "To the government, from the committee formed to consider the World's Fair. The organizers ask each country to name a city, a site and the sum it will pledge before the vote. We have walked three sites and found one that the railways already reach. The manufacturers' association will fill two halls at its own expense if the government builds them. The painters and the instrument makers have asked for a third. We attach the surveyor's plan and the builders' first figures, which we do not expect to be the last. We ask for a decision before the delegates sail.",
+  "es": "Al gobierno, del comité formado para estudiar la Exposición Universal. Los organizadores piden a cada país que proponga una ciudad, un emplazamiento y la suma que se compromete a aportar antes de la votación. Hemos recorrido tres emplazamientos y hemos hallado uno al que ya llega el ferrocarril. La asociación de fabricantes llenará dos pabellones a su costa si el gobierno los construye. Los pintores y los fabricantes de instrumentos han pedido un tercero. Adjuntamos el plano del agrimensor y las primeras cifras de los constructores, que no esperamos que sean las últimas. Pedimos una decisión antes de que zarpen los delegados."
+ },
+ "ch_world_events.1.t": {
+  "en": "The Call for the World's Fair",
+  "es": "La convocatoria de la Exposición Universal"
+ },
+ "ch_world_events.10.a": {
+  "en": "Pay what it takes.",
+  "es": "Pagar lo que haga falta."
+ },
+ "ch_world_events.10.b": {
+  "en": "Cut the plans to fit the money.",
+  "es": "Recortar los planes al dinero disponible."
+ },
+ "ch_world_events.10.d": {
+  "en": "The works for the [ROOT.GetCountry.GetCustom('ch_we_event_name')] have run past every estimate. Foundations had to be dug twice, steel arrived late and at a higher price, and the contractors now say the grounds cannot open on time without more money. The treasury can find it, or the plans can shrink.",
+  "es": "Las obras de [ROOT.GetCountry.GetCustom('ch_we_event_name')] han superado todas las estimaciones. Hubo que excavar los cimientos dos veces, el acero llegó tarde y a mayor precio, y los contratistas dicen ahora que el recinto no puede abrir a tiempo sin más dinero. El Tesoro puede encontrarlo, o los planes pueden reducirse."
+ },
+ "ch_world_events.10.f": {
+  "en": "From the works office, the items added to the estimate this quarter:\\n\\nThe ground on the east side proved soft, and the foundations there were dug a second time.\\nThe steel came six weeks late and at a higher price, because the first mill could not roll the long spans.\\nThe night shift now draws extra pay, since without it the roofs will not be closed before the rains.\\nThe drains were laid for the crowds first planned for and must be doubled for the crowds now expected.\\nThe contractors have been told that no further items will be accepted without a minister's signature.",
+  "es": "De la oficina de obras, las partidas añadidas al presupuesto este trimestre:\\n\\nEl terreno del lado este resultó blando, y allí se excavaron los cimientos por segunda vez.\\nEl acero llegó con seis semanas de retraso y a un precio más alto, porque el primer taller no podía laminar los tramos largos.\\nEl turno de noche cobra ahora un plus, pues sin él los tejados no estarán cerrados antes de las lluvias.\\nLos desagües se tendieron para las multitudes previstas al principio y hay que duplicarlos para las que se esperan ahora.\\nSe ha dicho a los contratistas que no se aceptará ninguna otra partida sin la firma de un ministro."
+ },
+ "ch_world_events.10.t": {
+  "en": "The Bill Grows",
+  "es": "La factura crece"
+ },
+ "ch_world_events.11.a": {
+  "en": "Meet their terms.",
+  "es": "Aceptar sus condiciones."
+ },
+ "ch_world_events.11.b": {
+  "en": "Bring in new crews and press on.",
+  "es": "Traer nuevas cuadrillas y seguir adelante."
+ },
+ "ch_world_events.11.d": {
+  "en": "The crews building for the [ROOT.GetCountry.GetCustom('ch_we_event_name')] have stopped work. They want shorter shifts and better pay, and they know the opening date as well as the ministers do. Every idle week brings that date closer.",
+  "es": "Las cuadrillas que construyen [ROOT.GetCountry.GetCustom('ch_we_event_name')] han dejado de trabajar. Quieren turnos más cortos y mejor paga, y conocen la fecha de apertura tan bien como los ministros. Cada semana parada acerca esa fecha."
+ },
+ "ch_world_events.11.f": {
+  "en": "\\\"I speak for the crews on the main site, and I am saying this to the works committee because nobody else will come to the gate. We have poured that concrete in twelve-hour shifts since the spring. Three men have gone off the scaffolds. The wage was set before the price of bread went up, and it has not moved. We are not against the thing we are building. Most of us want to bring our children to see it. Give us ten hours and the rate the dockers get, and the cranes will be turning on Monday.\\\"",
+  "es": "«Hablo en nombre de las cuadrillas del emplazamiento principal, y se lo digo al comité de obras porque nadie más vendrá a la puerta. Hemos vertido ese hormigón en turnos de doce horas desde la primavera. Tres hombres se han caído de los andamios. El jornal se fijó antes de que subiera el pan, y no se ha movido. No estamos en contra de lo que construimos. La mayoría queremos traer a nuestros hijos a verlo. Dennos diez horas y la tarifa que cobran los estibadores, y las grúas girarán el lunes.»"
+ },
+ "ch_world_events.11.t": {
+  "en": "Tools Down at the Site",
+  "es": "Paro en las obras"
+ },
+ "ch_world_events.12.a": {
+  "en": "Hold an open inquiry.",
+  "es": "Abrir una investigación pública."
+ },
+ "ch_world_events.12.b": {
+  "en": "Deny it and carry on.",
+  "es": "Negarlo y seguir adelante."
+ },
+ "ch_world_events.12.d": {
+  "en": "A newspaper has printed the names of officials who steered contracts for the [ROOT.GetCountry.GetCustom('ch_we_event_name')] to their friends, with the sums. Foreign papers have picked the story up. An open inquiry would delay the works and embarrass the government. Silence would cost our name abroad.",
+  "es": "Un periódico ha publicado los nombres de los funcionarios que dieron a sus amigos los contratos de [ROOT.GetCountry.GetCustom('ch_we_event_name')], con las cantidades. La prensa extranjera se ha hecho eco de la noticia. Una investigación pública retrasaría las obras y avergonzaría al gobierno. El silencio perjudicaría nuestra reputación en el extranjero."
+ },
+ "ch_world_events.12.f": {
+  "en": "To the minister, from the auditor attached to the works. I have compared the tenders received with the contracts signed. In eleven cases the contract went to a bidder who was neither the cheapest nor the best equipped. In seven of those the winning firm is owned by a relative of an official on the awarding board. The sums paid above the lowest tender are set out on the second sheet. A newspaper has some of these figures already, and I do not know from whom. I hold the ledgers under seal and await your instructions.",
+  "es": "Al ministro, del auditor adscrito a las obras. He comparado las ofertas recibidas con los contratos firmados. En once casos el contrato fue a un licitador que no era ni el más barato ni el mejor equipado. En siete de ellos, la empresa ganadora pertenece a un pariente de un funcionario de la mesa de adjudicación. Las sumas pagadas por encima de la oferta más baja figuran en la segunda hoja. Un periódico ya tiene algunas de estas cifras, y no sé de quién. Guardo los libros de cuentas bajo sello y espero sus instrucciones."
+ },
+ "ch_world_events.12.t": {
+  "en": "Contracts Under a Cloud",
+  "es": "Contratos bajo sospecha"
+ },
+ "ch_world_events.13.a": {
+  "en": "Pay them fairly to move.",
+  "es": "Pagarles bien para que se vayan."
+ },
+ "ch_world_events.13.b": {
+  "en": "Clear the quarter.",
+  "es": "Despejar el barrio."
+ },
+ "ch_world_events.13.d": {
+  "en": "The grounds for the [ROOT.GetCountry.GetCustom('ch_we_event_name')] are to stand where several thousand people live. They have been offered little to leave and have refused it. Their case is now in the foreign press, alongside drawings of the halls that will replace their streets.",
+  "es": "El recinto de [ROOT.GetCountry.GetCustom('ch_we_event_name')] se levantará donde viven varios miles de personas. Les han ofrecido poco por marcharse y lo han rechazado. Su caso ya está en la prensa extranjera, junto a los dibujos de los pabellones que sustituirán sus calles."
+ },
+ "ch_world_events.13.f": {
+  "en": "Remarks heard in the quarter that is to be cleared.\\n\\n\\\"The notice gives us sixty days. My mother has lived in this house for sixty years.\\\"\\n\\n\\\"They offered me the price of the bricks. I sell from this doorway. Where is the doorway in their offer?\\\"\\n\\n\\\"A foreign gentleman came with a camera and asked us to stand by the well. He was very polite about it.\\\"\\n\\n\\\"I would go tomorrow for a fair sum and a room near the tram line. Nobody has asked me what a fair sum would be.\\\"",
+  "es": "Comentarios oídos en el barrio que será despejado.\\n\\n«El aviso nos da sesenta días. Mi madre ha vivido en esta casa sesenta años.»\\n\\n«Me ofrecieron el precio de los ladrillos. Yo vendo desde esta puerta. ¿Dónde está la puerta en su oferta?»\\n\\n«Vino un caballero extranjero con una cámara y nos pidió que nos pusiéramos junto al pozo. Fue muy amable.»\\n\\n«Me iría mañana por una suma justa y una habitación cerca de la línea del tranvía. Nadie me ha preguntado cuánto sería una suma justa.»"
+ },
+ "ch_world_events.13.t": {
+  "en": "The Quarter in the Way",
+  "es": "El barrio en el camino"
+ },
+ "ch_world_events.14.a": {
+  "en": "Build it as drawn.",
+  "es": "Construirlo según el diseño."
+ },
+ "ch_world_events.14.b": {
+  "en": "Keep the outline and trim the rest.",
+  "es": "Mantener el perfil y recortar el resto."
+ },
+ "ch_world_events.14.d": {
+  "en": "The drawings for the centerpiece of the [ROOT.GetCountry.GetCustom('ch_we_event_name')] have been published abroad, and architects from three continents have written to praise them. Built as drawn, it would be the thing visitors remember. It would also cost a good deal more than the plain hall first planned.",
+  "es": "Los dibujos de la pieza central de [ROOT.GetCountry.GetCustom('ch_we_event_name')] se han publicado en el extranjero, y arquitectos de tres continentes han escrito para elogiarlos. Construida según el diseño, sería lo que los visitantes recordarían. También costaría bastante más que el pabellón sencillo previsto al principio."
+ },
+ "ch_world_events.14.f": {
+  "en": "\\\"I drew the building, minister, so let me explain what the journals abroad are praising and what it would cost you. The great hall stands on four feet and nothing else. There is not a column inside it, and a visitor at one end can see the whole of the other. That span needs steel of a quality we would have to order specially, and riggers who have done such work before. I can draw you a smaller hall with columns for a good deal less money. It would keep the rain off just as well, and the journals would not print it.\\\"",
+  "es": "«Yo dibujé el edificio, ministro, así que déjeme explicarle qué elogian las revistas del extranjero y cuánto le costaría. La gran nave se sostiene sobre cuatro apoyos y nada más. No hay ni una columna en su interior, y un visitante en un extremo puede ver todo el otro. Esa luz exige un acero de una calidad que tendríamos que encargar especialmente, y montadores que hayan hecho antes ese trabajo. Puedo dibujarle una nave más pequeña, con columnas, por bastante menos dinero. Protegería de la lluvia igual de bien, y las revistas no la publicarían.»"
+ },
+ "ch_world_events.14.t": {
+  "en": "A Design the World Admires",
+  "es": "Un diseño que admira el mundo"
+ },
+ "ch_world_events.2.d": {
+  "en": "The organizers of the Olympic Games have opened the contest to host the next ones. A host must promise a stadium, lodging for the athletes of every nation and order in its streets for a fortnight. In return its capital will be the one place every newspaper writes about.",
+  "es": "Los organizadores de los Juegos Olímpicos han abierto el concurso para albergar los próximos. Una sede debe prometer un estadio, alojamiento para los atletas de todas las naciones y orden en sus calles durante quince días. A cambio, su capital será el único lugar sobre el que escriban todos los periódicos."
+ },
+ "ch_world_events.2.f": {
+  "en": "\\\"I ran for this country at the last Games, minister, and you asked what I saw there, so I will tell you. I saw a city that had been swept and painted for a year. Every signboard was in four languages. The boys who carried our bags knew the names of our runners. I lost my race, and I still talk about that fortnight more than about any race I won. People who had never heard of that city can now find it on a map. If you want to know what a stadium is worth, ask anyone who has stood in one that was not their own.\\\"",
+  "es": "«Corrí por este país en los últimos Juegos, ministro, y usted preguntó qué vi allí, así que se lo diré. Vi una ciudad barrida y pintada durante un año. Todos los letreros estaban en cuatro idiomas. Los chicos que nos llevaban las maletas sabían los nombres de nuestros corredores. Perdí mi carrera, y aún hablo de esas dos semanas más que de cualquier carrera que gané. Gente que nunca había oído hablar de esa ciudad ahora puede encontrarla en un mapa. Si quiere saber cuánto vale un estadio, pregunte a cualquiera que haya estado en uno que no era el suyo.»"
+ },
+ "ch_world_events.2.t": {
+  "en": "Bids for the Olympic Games",
+  "es": "Candidaturas a los Juegos Olímpicos"
+ },
+ "ch_world_events.20.a": {
+  "en": "A triumph.",
+  "es": "Un triunfo."
+ },
+ "ch_world_events.20.b": {
+  "en": "Admit it and apologize.",
+  "es": "Admitirlo y pedir disculpas."
+ },
+ "ch_world_events.20.c": {
+  "en": "Deny everything.",
+  "es": "Negarlo todo."
+ },
+ "ch_world_events.20.d": {
+  "en": "Let them march.",
+  "es": "Que marchen."
+ },
+ "ch_world_events.20.d_empty": {
+  "en": "The [ROOT.GetCountry.GetCustom('ch_we_event_name')] opened to rows of empty seats. The countries that stayed away took their crowds and their correspondents with them, and those who came could not fill the gap. The ceremonies went ahead as planned.",
+  "es": "[ROOT.GetCountry.GetCustom('ch_we_event_name')] se inauguró ante filas de asientos vacíos. Los países que no acudieron se llevaron consigo a sus multitudes y a sus corresponsales, y quienes vinieron no pudieron llenar el vacío. Las ceremonias siguieron adelante según lo previsto."
+ },
+ "ch_world_events.20.d_protest": {
+  "en": "The world's correspondents came for the [ROOT.GetCountry.GetCustom('ch_we_event_name')] and found a march. Thousands have filled the avenue outside the grounds with their grievances against the government, knowing that for once they cannot be ignored.",
+  "es": "Los corresponsales del mundo vinieron a cubrir [ROOT.GetCountry.GetCustom('ch_we_event_name')] y se encontraron con una marcha. Miles de personas han llenado la avenida que da al recinto con sus agravios contra el gobierno, sabiendo que por una vez no se las puede ignorar."
+ },
+ "ch_world_events.20.d_scandal": {
+  "en": "The [ROOT.GetCountry.GetCustom('ch_we_event_name')] will be remembered for the wrong reason. A result was bought, and the proof reached the papers before the closing ceremony. Our guests are asking whether the hosts knew.",
+  "es": "De [ROOT.GetCountry.GetCustom('ch_we_event_name')] se hablará por el motivo equivocado. Se compró un resultado, y la prueba llegó a los periódicos antes de la ceremonia de clausura. Nuestros invitados se preguntan si los anfitriones lo sabían."
+ },
+ "ch_world_events.20.d_triumph": {
+  "en": "The [ROOT.GetCountry.GetCustom('ch_we_event_name')] has gone better than its planners dared to hope. The crowds came, the trains ran and the foreign correspondents ran out of complaints. For a season our capital has been the center of the world, and the world has noticed.",
+  "es": "[ROOT.GetCountry.GetCustom('ch_we_event_name')] ha salido mejor de lo que sus organizadores se atrevían a esperar. Llegaron las multitudes, circularon los trenes y los corresponsales extranjeros se quedaron sin quejas. Durante una temporada nuestra capital ha sido el centro del mundo, y el mundo se ha dado cuenta."
+ },
+ "ch_world_events.20.e": {
+  "en": "Clear the avenue.",
+  "es": "Despejar la avenida."
+ },
+ "ch_world_events.20.f": {
+  "en": "The gates opened at eight. By nine the trams from the station were running full and coming back empty, and the stalls along the avenue had sold out of bread. A policeman at the main crossing gave directions in three languages and with his hands in several more. Inside the grounds the flags of the visiting countries hung in a row, and a boy went along beneath them reading out the names to his sister. In the press room the correspondents wrote with their coats still on, since the boy who carried their copy to the telegraph office would not wait.",
+  "es": "Las puertas se abrieron a las ocho. A las nueve, los tranvías de la estación iban llenos y volvían vacíos, y los puestos de la avenida habían agotado el pan. Un policía del cruce principal daba indicaciones en tres idiomas, y con las manos en varios más. Dentro del recinto, las banderas de los países visitantes colgaban en fila, y un niño pasaba bajo ellas leyendo los nombres a su hermana. En la sala de prensa los corresponsales escribían con el abrigo puesto, pues el chico que llevaba sus crónicas a la oficina de telégrafos no esperaba."
+ },
+ "ch_world_events.20.g": {
+  "en": "The show goes on.",
+  "es": "El espectáculo continúa."
+ },
+ "ch_world_events.20.t": {
+  "en": "The Year of the [ROOT.GetCountry.GetCustom('ch_we_event_name')]",
+  "es": "El año de [ROOT.GetCountry.GetCustom('ch_we_event_name')]"
+ },
+ "ch_world_events.3.d": {
+  "en": "The football federations have called for bids to stage the next World Cup. The tournament needs grounds in several cities and cameras in every one of them, since most of its audience will watch from another continent. The host's name will be spoken in every language for a month.",
+  "es": "Las federaciones de fútbol han convocado candidaturas para organizar el próximo Mundial. El torneo necesita estadios en varias ciudades y cámaras en cada una, pues la mayor parte de su público lo verá desde otro continente. El nombre de la sede se pronunciará en todos los idiomas durante un mes."
+ },
+ "ch_world_events.3.f": {
+  "en": "Remarks heard in the week the federations called for bids.\\n\\n\\\"We have four grounds that would do and two that would need new stands. The roads between them are another matter.\\\"\\n\\n\\\"The broadcasters want to know which hours the matches would be played. They have asked twice now.\\\"\\n\\n\\\"My brother says he will take his leave that month whoever hosts it, so it may as well be here.\\\"\\n\\n\\\"The hotels are for it. The treasury has not said anything yet.\\\"",
+  "es": "Comentarios oídos la semana en que las federaciones convocaron candidaturas.\\n\\n«Tenemos cuatro estadios que servirían y dos que necesitarían gradas nuevas. Las carreteras entre ellos son otro asunto.»\\n\\n«Las televisiones quieren saber a qué horas se jugarían los partidos. Ya lo han preguntado dos veces.»\\n\\n«Mi hermano dice que se tomará vacaciones ese mes la organice quien la organice, así que más vale que sea aquí.»\\n\\n«Los hoteles están a favor. El Tesoro todavía no ha dicho nada.»"
+ },
+ "ch_world_events.3.t": {
+  "en": "Bids for the World Cup",
+  "es": "Candidaturas al Mundial"
+ },
+ "ch_world_events.5.a": {
+  "en": "To work.",
+  "es": "A trabajar."
+ },
+ "ch_world_events.5.b": {
+  "en": "Next time.",
+  "es": "La próxima vez."
+ },
+ "ch_world_events.5.c": {
+  "en": "We will send our best.",
+  "es": "Enviaremos a los mejores."
+ },
+ "ch_world_events.5.d": {
+  "en": "[SCOPE.sCountry('ch_we_winner').GetName] has been chosen to host the next [ROOT.GetCountry.GetCustom('ch_we_event_name')]. Its capital has four years to make ready.",
+  "es": "Se ha elegido a [SCOPE.sCountry('ch_we_winner').GetName] para organizar la próxima edición de [ROOT.GetCountry.GetCustom('ch_we_event_name')]. Su capital tiene cuatro años para prepararse."
+ },
+ "ch_world_events.5.d_lost": {
+  "en": "The vote went to [SCOPE.sCountry('ch_we_winner').GetName]. Our delegation came home with polite words and half of what the campaign cost. There will be another call.",
+  "es": "La votación fue para [SCOPE.sCountry('ch_we_winner').GetName]. Nuestra delegación volvió a casa con palabras corteses y la mitad de lo que costó la campaña. Habrá otra convocatoria."
+ },
+ "ch_world_events.5.d_won": {
+  "en": "The vote went our way. [SCOPE.sCountry('ch_we_winner').GetName] will host the [ROOT.GetCountry.GetCustom('ch_we_event_name')], and the first contracts were signed within the week. Four years is not long to build what we promised.",
+  "es": "La votación nos fue favorable. [SCOPE.sCountry('ch_we_winner').GetName] será la sede de la próxima edición de [ROOT.GetCountry.GetCustom('ch_we_event_name')], y los primeros contratos se firmaron en una semana. Cuatro años no son muchos para construir lo que prometimos."
+ },
+ "ch_world_events.5.f": {
+  "en": "The delegates filed out of the hall a little after noon. The clerks were already taking the losing cities' models down from their stands and packing them in straw. One delegation stood on the steps having its photograph taken, with a crowd of reporters around it. The others went to find their coats. At the telegraph office across the square the queue ran out of the door, and the forms on the counter were used up before the first dozen men had sent their news home.",
+  "es": "Los delegados salieron de la sala poco después del mediodía. Los empleados ya estaban retirando de sus soportes las maquetas de las ciudades perdedoras y envolviéndolas en paja. Una delegación posaba en las escaleras para una fotografía, rodeada de reporteros. Las demás fueron a buscar sus abrigos. En la oficina de telégrafos al otro lado de la plaza la cola salía por la puerta, y los impresos del mostrador se agotaron antes de que la primera docena de hombres enviara su noticia a casa."
+ },
+ "ch_world_events.5.t": {
+  "en": "A Host for the [ROOT.GetCountry.GetCustom('ch_we_event_name')]",
+  "es": "Sede de [ROOT.GetCountry.GetCustom('ch_we_event_name')]"
+ },
+ "ch_world_events.call.a": {
+  "en": "We will not bid.",
+  "es": "No pujaremos."
+ },
+ "ch_world_events.call.b": {
+  "en": "Enter a modest bid.",
+  "es": "Presentar una puja modesta."
+ },
+ "ch_world_events.call.c": {
+  "en": "Make a serious bid.",
+  "es": "Hacer una puja seria."
+ },
+ "ch_world_events.call.d": {
+  "en": "Spare nothing.",
+  "es": "No escatimar nada."
+ },
  "colonial_stability_negative_event": {
   "en": "Colonial Crisis",
   "es": "Crisis colonial"
@@ -3654,6 +3894,14 @@
  "colonial_stability_positive_event_desc": {
   "en": "Recent events have improved the stability of our colonial holdings.",
   "es": "Acontecimientos recientes han mejorado la estabilidad de nuestras posesiones coloniales."
+ },
+ "concept_ch_world_event": {
+  "en": "World Event",
+  "es": "Evento mundial"
+ },
+ "concept_ch_world_event_desc": {
+  "en": "The World Events are the World's Fair, the Olympic Games and the World Cup. Each is awarded by a draw among the countries that bid [concept_ch_soft_power] for it, and held about four years later.\\n\\nA larger bid, a larger share of world [concept_cultural_pull] and [concept_ch_fit] in the event's specialties raise a bidder's chance. Infamy lowers it, and so does having hosted the event in the last twenty years. A loser gets half its bid back.\\n\\nThe winner pays a sum at once and a weekly cost while it builds. Its year adds 15 raw Cultural Pull, less after boycotts and setbacks, and that fades over about eight years.",
+  "es": "Los Eventos mundiales son la Exposición Universal, los Juegos Olímpicos y la Copa Mundial. Cada uno se concede mediante un sorteo entre los países que pujan con [concept_ch_soft_power|l] por él, y se celebra unos cuatro años después.\\n\\nUna puja mayor, una mayor cuota del [concept_cultural_pull|l] mundial y la [concept_ch_fit|l] en las especialidades del evento aumentan la probabilidad de quien puja. La infamia la reduce, y también haber sido anfitrión del evento en los últimos veinte años. Quien pierde recupera la mitad de su puja.\\n\\nEl ganador paga una suma de inmediato y un coste semanal mientras construye. Su año suma 15 de atractivo cultural bruto, menos tras boicots y contratiempos, y eso se desvanece en unos ocho años."
  },
  "covert_warfare.1.a": {
   "en": "Recall our operatives and apologize through back-channels",
@@ -4771,6 +5019,74 @@
   "en": "What the Empire Left",
   "es": "Lo que dejó el imperio"
  },
+ "decolonization_events.23.a": {
+  "en": "They are citizens like anyone else.",
+  "es": "Son ciudadanos como cualquier otro."
+ },
+ "decolonization_events.23.a_tt": {
+  "en": "Those who stayed keep their homes, their land and their work.",
+  "es": "Quienes se quedaron conservan sus hogares, sus tierras y su trabajo."
+ },
+ "decolonization_events.23.b": {
+  "en": "The land goes back to our people.",
+  "es": "La tierra vuelve a nuestro pueblo."
+ },
+ "decolonization_events.23.b_tt": {
+  "en": "About half of the [SCOPE.sCountry('decolonizing_parent').GetAdjective] people still here leave for [SCOPE.sCountry('decolonizing_parent').GetName], and half of those who arrive there arrive as radicals.",
+  "es": "Cerca de la mitad del pueblo [SCOPE.sCountry('decolonizing_parent').GetAdjective] que sigue aquí se marcha a [SCOPE.sCountry('decolonizing_parent').GetName], y la mitad de quienes llegan allí llegan como radicales."
+ },
+ "decolonization_events.23.c": {
+  "en": "Each family may choose its citizenship.",
+  "es": "Cada familia podrá elegir su ciudadanía."
+ },
+ "decolonization_events.23.c_tt": {
+  "en": "About one in five of the [SCOPE.sCountry('decolonizing_parent').GetAdjective] people still here choose to leave for [SCOPE.sCountry('decolonizing_parent').GetName], and half of those who arrive there arrive as radicals.",
+  "es": "Aproximadamente uno de cada cinco habitantes del pueblo [SCOPE.sCountry('decolonizing_parent').GetAdjective] que sigue aquí decide marcharse a [SCOPE.sCountry('decolonizing_parent').GetName], y la mitad de quienes llegan allí llegan como radicales."
+ },
+ "decolonization_events.23.d": {
+  "en": "[ROOT.GetCountry.MakeScope.Var('decol_exodus_left').GetValue|Kv] [SCOPE.sCountry('decolonizing_parent').GetAdjective] settlers left with the old administration. [ROOT.GetCountry.MakeScope.Var('decol_exodus_stayed').GetValue|Kv] are still here: farmers on the best land in the valleys, the doctors and engineers, the owners of half the shops in the capital. Some were born here and know no other home. Our own people did not fight and wait for independence so that the same families could keep the same land. Others in the government say that the country cannot run its hospitals and railways without them this year or next.",
+  "es": "[ROOT.GetCountry.MakeScope.Var('decol_exodus_left').GetValue|Kv] colonos del pueblo [SCOPE.sCountry('decolonizing_parent').GetAdjective] se marcharon con la antigua administración. [ROOT.GetCountry.MakeScope.Var('decol_exodus_stayed').GetValue|Kv] siguen aquí: agricultores en las mejores tierras de los valles, los médicos y los ingenieros, los dueños de la mitad de las tiendas de la capital. Algunos nacieron aquí y no conocen otro hogar. Nuestro propio pueblo no luchó ni esperó la independencia para que las mismas familias conservaran las mismas tierras. Otros en el gobierno dicen que el país no puede mantener sus hospitales y ferrocarriles sin ellos este año ni el próximo."
+ },
+ "decolonization_events.23.f": {
+  "en": "\\\"My grandfather cleared this farm, and I have never seen [SCOPE.sCountry('decolonizing_parent').GetName]. They tell me I am going home. Which home is that?\\\"",
+  "es": "«Mi abuelo desbrozó esta granja, y yo nunca he visto [SCOPE.sCountry('decolonizing_parent').GetName]. Me dicen que vuelvo a casa. ¿Qué casa es esa?»"
+ },
+ "decolonization_events.23.t": {
+  "en": "Those Who Stayed",
+  "es": "Los que se quedaron"
+ },
+ "decolonization_events.26.a": {
+  "en": "We owe them nothing.",
+  "es": "No les debemos nada."
+ },
+ "decolonization_events.26.a_tt": {
+  "en": "We no longer owe [SCOPE.sCountry('decol_patron').GetName] a favor, and it will not forgive us.",
+  "es": "Ya no le debemos un favor a [SCOPE.sCountry('decol_patron').GetName] y no nos lo perdonará."
+ },
+ "decolonization_events.26.b": {
+  "en": "Their own colonies deserve what we won.",
+  "es": "Sus propias colonias merecen lo que nosotros ganamos."
+ },
+ "decolonization_events.26.c": {
+  "en": "They stood with us when no one else would.",
+  "es": "Estuvieron con nosotros cuando nadie más lo estuvo."
+ },
+ "decolonization_events.26.c_tt": {
+  "en": "We still owe [SCOPE.sCountry('decol_patron').GetName] a favor, and we keep its friendship.",
+  "es": "Aún le debemos un favor a [SCOPE.sCountry('decol_patron').GetName] y conservamos su amistad."
+ },
+ "decolonization_events.26.d": {
+  "en": "When we fought for our freedom, [SCOPE.sCountry('decol_patron').GetName] sent us rifles and money, and we promised not to forget it. Its ambassador has come to remind us. But [SCOPE.sCountry('decol_patron').GetName] wants a world that looks nothing like the one we want to build, and many of our officers and writers now say its help was never a gift. It was an investment, and the bill has come due.",
+  "es": "Cuando luchamos por nuestra libertad, [SCOPE.sCountry('decol_patron').GetName] nos envió fusiles y dinero, y prometimos no olvidarlo. Su embajador ha venido a recordárnoslo. Pero [SCOPE.sCountry('decol_patron').GetName] quiere un mundo que no se parece en nada al que queremos construir, y muchos de nuestros oficiales y escritores dicen ahora que su ayuda nunca fue un regalo. Fue una inversión, y ha llegado la factura."
+ },
+ "decolonization_events.26.f": {
+  "en": "They armed us to weaken our old masters, not to see us free.",
+  "es": "Nos armaron para debilitar a nuestros antiguos amos, no para vernos libres."
+ },
+ "decolonization_events.26.t": {
+  "en": "The Patron's Price",
+  "es": "El precio del patrocinador"
+ },
  "decolonization_events.3.a": {
   "en": "Withdraw our forces and recognize independence.",
   "es": "Retirar nuestras fuerzas y reconocer la independencia."
@@ -4891,13 +5207,17 @@
   "en": "Proceed with the orderly withdrawal.",
   "es": "Proceder con la retirada ordenada."
  },
+ "decolonization_events.401.a_tt": {
+  "en": "[SCOPE.sState('decolonization_target_state').GetName] goes now. Every three months after it, the next territory goes, the least loyal first, until none is left. A territory that has left our hands or can no longer be released by then is passed over.",
+  "es": "[SCOPE.sState('decolonization_target_state').GetName] se va ahora. Cada tres meses después, se va el siguiente territorio, empezando por el menos leal, hasta que no quede ninguno. Se omite un territorio que haya salido de nuestras manos o que ya no pueda ser liberado."
+ },
  "decolonization_events.401.b": {
   "en": "Reconsider. The empire stays as it is.",
   "es": "Reconsideremos. El imperio sigue como está."
  },
  "decolonization_events.401.d": {
-  "en": "The government has drawn up a schedule for releasing every territory we hold: all [ROOT.GetVariable('decolonization_planned_count').GetValue] of them, beginning with the largest, [SCOPE.sState('decolonization_target_state').GetName]. Each will form a new nation with the neighboring states of ours where its people are at home. Once we proceed, the releases cannot be undone.",
-  "es": "El gobierno ha elaborado un calendario para liberar todos los territorios que poseemos: los [ROOT.GetVariable('decolonization_planned_count').GetValue], empezando por el mayor, [SCOPE.sState('decolonization_target_state').GetName]. Cada uno formará una nueva nación con los estados vecinos nuestros donde su pueblo está en casa. Una vez que sigamos adelante, las liberaciones no podrán deshacerse."
+  "en": "The government has drawn up a schedule for releasing every territory we hold: all [ROOT.GetVariable('decolonization_planned_count').GetValue] of them, one every three months, beginning with the least loyal, [SCOPE.sState('decolonization_target_state').GetName]. Each will form a new nation with the neighboring states of ours where its people are at home. Once we proceed, the releases cannot be undone.",
+  "es": "El gobierno ha elaborado un calendario para liberar todos los territorios que poseemos, [ROOT.GetVariable('decolonization_planned_count').GetValue] en total, uno cada tres meses, empezando por el menos leal, [SCOPE.sState('decolonization_target_state').GetName]. Cada uno formará una nueva nación con los estados vecinos nuestros donde su pueblo está en casa. Una vez que sigamos adelante, las liberaciones no podrán deshacerse."
  },
  "decolonization_events.401.f": {
   "en": "The colonial administration's instructions to every governor, sent with the schedule of releases:\\n\\nThe handover in each territory takes place on the date in the schedule and not before, so that no territory's leaders can say another was favored.\\nThe treasury of each territory is counted in front of the incoming government's representatives and handed over with the count signed by both sides, so that neither can dispute it later.\\nOfficials who wish to stay in the new government's service may do so. Their pensions will be paid from here either way, because they earned them in ours.\\nThe records of the police and the courts come home under seal. Copies of the land and birth registers stay behind, because the new governments will need them on their first day.\\nEach governor leaves after the handover, not before, so that someone with authority is present until it is complete.",
@@ -4930,6 +5250,14 @@
  "decolonization_events.402.d_region": {
   "en": "The file on [SCOPE.sState('decol_offer_state').GetName] has come up from our colonial administration. Its leaders want a date, and our governors want an answer. If it goes, its [SCOPE.sCulture('culture_for_region_1').GetName] people form the new nation, and it takes with it every neighboring state of ours where they are at home: [ROOT.GetVariable('decolonization_region_1_count').GetValue|0] states in all.\\n\\nWe can grant it independence by our own act, or, if its people and our government are ready to negotiate, seat its leaders at a round table and agree the handover with them.",
   "es": "El expediente de [SCOPE.sState('decol_offer_state').GetName] ha llegado desde nuestra administración colonial. Sus dirigentes quieren una fecha, y nuestros gobernadores quieren una respuesta. Si se marcha, su pueblo [SCOPE.sCulture('culture_for_region_1').GetName] forma la nueva nación, y se lleva consigo todos los estados vecinos nuestros donde esa gente está en casa: [ROOT.GetVariable('decolonization_region_1_count').GetValue|0] estados en total.\\n\\nPodemos concederle la independencia por decisión propia o, si su pueblo y nuestro gobierno están dispuestos a negociar, sentar a sus dirigentes a una mesa redonda y acordar con ellos el traspaso."
+ },
+ "decolonization_events.402.e": {
+  "en": "Offer it home rule under our protection.",
+  "es": "Ofrecerle autonomía bajo nuestra protección."
+ },
+ "decolonization_events.402.e_tt": {
+  "en": "[SCOPE.sState('decol_offer_state').GetName] governs itself as our protectorate. It still counts as a colonial subject, so our Colonial Empire runs on and its pressure falls on the new government. Our own people there stay.",
+  "es": "[SCOPE.sState('decol_offer_state').GetName] se gobierna a sí mismo como nuestro protectorado. Sigue contando como súbdito colonial, así que nuestro Imperio colonial continúa y su presión recae en el nuevo gobierno. Nuestra propia gente allí se queda."
  },
  "decolonization_events.402.f": {
   "en": "\\\"Our district officers in [SCOPE.sState('decol_offer_state').GetName] have been asked the same question in every village for months,\\\" the head of the colonial administration told the council. \\\"When. They have run out of ways to say that the capital has not decided.\\\"\\n\\n\\\"Then the capital should decide on its own timetable, not the villages'. A date given because people shouted for it teaches them to shout for the next thing.\\\"\\n\\n\\\"A date given late teaches them that shouting is all that works. I have their leaders' letters here. They are still polite, and I would like to answer them while they are.\\\"\\n\\n\\\"Answer them, then. Tell them the government will decide within the month, and that whatever it decides, their leaders will hear it from us before they read it anywhere else.\\\"",
@@ -5343,6 +5671,10 @@
   "en": "#header A war of independence#!\\nThe rebels form as a nation, with the territory and every neighboring state of ours where their people are at home. The next day they open a [concept_diplomatic_play] against us, and some three weeks later we are at war to take it back. Holding their land does not end the war: they must capitulate, or a peace leaves them free. Each month it drains [concept_colonial_stability], our [concept_legitimacy] falls the longer it runs, and the great powers take sides. Win, and the territory is ours again and quiet for ten years. Lose, and it leaves on the worst terms.",
   "es": "#header Una guerra de independencia#!\\nLos rebeldes se constituyen en nación, con el territorio y todos los estados vecinos nuestros donde su pueblo está en casa. Al día siguiente abren una [concept_diplomatic_play|l] contra nosotros, y unas tres semanas después estamos en guerra para recuperarlo. Ocupar su tierra no pone fin a la guerra: deben capitular, o una paz los deja libres. Cada mes desgasta la [concept_colonial_stability|l], nuestra [concept_legitimacy|l] cae cuanto más dura, y las grandes potencias toman partido. Si ganamos, el territorio vuelve a ser nuestro y queda en calma durante diez años. Si perdemos, se marcha en las peores condiciones."
  },
+ "decolonization_events.70.c_wave_tt": {
+  "en": "Our empire has just collapsed: we cannot hold its territories by force",
+  "es": "Nuestro imperio acaba de derrumbarse: no podemos mantener sus territorios por la fuerza"
+ },
  "decolonization_events.70.d": {
   "en": "A congress in [SCOPE.sState('decol_iw_territory').GetName] has declared independence and named a provisional government. [SCOPE.sCulture('decol_iw_culture').GetName] fighters hold the countryside outside our garrison towns, and the congress has sent word to our capital that it will discuss the date of our withdrawal and nothing else.\\n\\nWe can let it go, negotiate the handover with those who signed the declaration, or send the army to put it down.",
   "es": "Un congreso en [SCOPE.sState('decol_iw_territory').GetName] ha declarado la independencia y ha nombrado un gobierno provisional. Los combatientes [SCOPE.sCulture('decol_iw_culture').GetName] controlan el campo fuera de nuestras ciudades de guarnición, y el congreso ha hecho saber a nuestra capital que discutirá la fecha de nuestra retirada y nada más.\\n\\nPodemos dejarlo marchar, negociar el traspaso con quienes firmaron la declaración o enviar al ejército a sofocarlo."
@@ -5358,6 +5690,14 @@
  "decolonization_events.70.f": {
   "en": "To the colonial administration and to the government it answers to, from the national congress of [SCOPE.sState('decol_iw_territory').GetName]. The congress, meeting with delegates from every district, has today declared this territory independent and appointed a provisional government until elections can be held. The officials of the colonial administration may leave with their families and their property. Its soldiers may leave with their personal arms, by routes the provisional government will name. Our delegates are ready to meet yours to settle the date and the terms of the withdrawal. They have no authority to discuss anything else, and they will not attend any meeting at which independence itself is put in question.",
   "es": "A la administración colonial y al gobierno del que depende, de parte del congreso nacional de [SCOPE.sState('decol_iw_territory').GetName]. El congreso, reunido con delegados de todos los distritos, ha declarado hoy independiente este territorio y ha designado un gobierno provisional hasta que puedan celebrarse elecciones. Los funcionarios de la administración colonial pueden marcharse con sus familias y sus bienes. Sus soldados pueden marcharse con sus armas personales, por las rutas que indique el gobierno provisional. Nuestros delegados están listos para reunirse con los suyos y fijar la fecha y los términos de la retirada. No tienen autoridad para discutir nada más, y no asistirán a ninguna reunión en la que se ponga en duda la independencia misma."
+ },
+ "decolonization_events.70.g": {
+  "en": "Offer them home rule under our flag.",
+  "es": "Ofrecerles autonomía bajo nuestra bandera."
+ },
+ "decolonization_events.70.g_tt": {
+  "en": "The provisional government rules [SCOPE.sState('decol_iw_territory').GetName] as our protectorate. It still counts as a colonial subject, so our Colonial Empire runs on and its pressure falls on the new government. Our own people there stay.",
+  "es": "El gobierno provisional rige [SCOPE.sState('decol_iw_territory').GetName] como nuestro protectorado. Sigue contando como súbdito colonial, así que nuestro Imperio colonial continúa y su presión recae en el nuevo gobierno. Nuestra propia gente allí se queda."
  },
  "decolonization_events.70.t": {
   "en": "Declaration in [SCOPE.sState('decol_iw_territory').GetName]",
@@ -5418,6 +5758,10 @@
  "decolonization_events.74.b_arms_tt": {
   "en": "With ours, their Foreign Arms give #v [ROOT.GetCountry.MakeScope.Var('decol_iw_offer_with').GetValue|+%0]#! offense and defense, up from #v [ROOT.GetCountry.MakeScope.Var('decol_iw_offer_now').GetValue|+%0]#!. A great power's arms count by its economy against [SCOPE.sCountry('decol_iw_gp_metropole').GetName]'s, from ×0.25 to ×4, and ours count #v ×[ROOT.GetCountry.MakeScope.Var('decol_iw_offer_weight').GetValue|2]#!. Each adds less than the last, with no limit.",
   "es": "Con las nuestras, sus Armas extranjeras dan #v [ROOT.GetCountry.MakeScope.Var('decol_iw_offer_with').GetValue|+%0]#! de ataque y defensa, frente a #v [ROOT.GetCountry.MakeScope.Var('decol_iw_offer_now').GetValue|+%0]#!. Las armas de una gran potencia cuentan según su economía frente a la de [SCOPE.sCountry('decol_iw_gp_metropole').GetName], de ×0,25 a ×4, y las nuestras cuentan #v ×[ROOT.GetCountry.MakeScope.Var('decol_iw_offer_weight').GetValue|2]#!. Cada una añade menos que la anterior, sin límite."
+ },
+ "decolonization_events.74.b_stake_tt": {
+  "en": "If they win, they will owe us a favor and remember who armed them, more warmly if their politics are close to ours. If their politics turn against ours, they may one day turn against us. Whoever wins, the arms we send outlast the war: crime and unrest rise in their land and the lands beside it for years, the more so the more we send.",
+  "es": "Si ganan, nos deberán un favor y recordarán quién los armó, más cálidamente si su política se parece a la nuestra. Si su política se vuelve contra la nuestra, algún día podrían volverse contra nosotros. Gane quien gane, las armas que enviamos sobreviven a la guerra: el crimen y la agitación aumentan en su tierra y en las vecinas durante años, tanto más cuanto más enviemos."
  },
  "decolonization_events.74.b_tt": {
   "en": "#header Arms for the rebels#!\\nWhile the war lasts, they fight harder and their resolve holds, and we pay them a sum from our [concept_treasury] each month.",
@@ -5991,9 +6335,13 @@
   "en": "Brace for the heat.",
   "es": "Preparémonos para el calor."
  },
+ "environmentalism_events.24.a_tt": {
+  "en": "The cost comes through #b Climate Dislocation#!, which grows with the gap and eases as we adapt to the warmer climate.",
+  "es": "El coste llega a través del #b Desajuste climático#!, que crece con la brecha y se atenúa a medida que nos adaptamos al clima más cálido."
+ },
  "environmentalism_events.24.d": {
-  "en": "No country is flying aerosols into the stratosphere anymore. The haze will thin within months, and the #v [SCOPE.GetRootScope.ScriptValue('gw_aerosol_mask')|2]#! °C of warming it was hiding will return far faster than the world warmed the first time. In [ROOT.GetCountry.GetName], farmers and engineers must prepare in a few years for a change that the first warming took decades to bring.",
-  "es": "Ningún país lanza ya aerosoles a la estratosfera. La bruma se disipará en cuestión de meses, y los #v [SCOPE.GetRootScope.ScriptValue('gw_aerosol_mask')|2]#! °C de calentamiento que ocultaba volverán mucho más rápido de lo que se calentó el mundo la primera vez. En [ROOT.GetCountry.GetName], los agricultores y los ingenieros deben prepararse en pocos años para un cambio que el primer calentamiento tardó décadas en traer."
+  "en": "The haze that was cooling the world is thinning faster than our farms and towns can follow it back. The warming it was hiding is returning within a few years, and [ROOT.GetCountry.GetName] is now #v [ROOT.GetCountry.MakeScope.ScriptValue('gw_dislocation_gap')|2] °C#! warmer than the climate it is built for. The first warming took decades to come; this one is arriving in a few seasons.",
+  "es": "La bruma que enfriaba el mundo se está disipando más deprisa de lo que nuestras granjas y ciudades pueden seguirla de vuelta. El calentamiento que ocultaba vuelve en pocos años, y el clima de [ROOT.GetCountry.GetName] está ahora #v [ROOT.GetCountry.MakeScope.ScriptValue('gw_dislocation_gap')|2] °C#! por encima del clima para el que se levantaron sus granjas y ciudades. El primer calentamiento tardó décadas en llegar; este llega en pocas estaciones."
  },
  "environmentalism_events.24.f": {
   "en": "The old farmer had kept a sky diary since she was a girl: one word each morning for the color of the sky. For years the word had been white. This season she had begun writing blue again. She showed the pages to her grandson when he came out from the town, and he said that blue was good, surely. \\\"Blue is what it was before they put the haze up,\\\" she told him. \\\"The heat the haze was keeping off is still up there, and now it is coming down all at once. Help me move the seedlings into the shade house.\\\"",
@@ -9215,6 +9563,10 @@
   "en": "[SCOPE.sCountry('target_country').GetName] is a subject of [SCOPE.sCountry('irr_target_overlord').GetName]. Therefore, if [SCOPE.sCountry('target_country').GetName] agrees to cede [SCOPE.sState('irr_demanded_state').GetName], [SCOPE.sCountry('irr_target_overlord').GetName] must agree as well. If [SCOPE.sCountry('irr_target_overlord').GetName] forbids the cession, we will open a diplomatic play to take [SCOPE.sState('irr_demanded_state').GetName] by force.",
   "es": "[SCOPE.sCountry('target_country').GetName] es súbdito de [SCOPE.sCountry('irr_target_overlord').GetName]. Por tanto, si [SCOPE.sCountry('target_country').GetName] accede a ceder [SCOPE.sState('irr_demanded_state').GetName], [SCOPE.sCountry('irr_target_overlord').GetName] también debe acceder. Si [SCOPE.sCountry('irr_target_overlord').GetName] prohíbe la cesión, abriremos una jugada diplomática para tomar [SCOPE.sState('irr_demanded_state').GetName] por la fuerza."
  },
+ "irredentism.1.c.own_subject_tt": {
+  "en": "[SCOPE.sCountry('target_country').GetName] is our subject and will be asked to cede [SCOPE.sState('irr_demanded_state').GetName]. If [SCOPE.sCountry('target_country').GetName] refuses, its [concept_liberty_desire] rises, and we then choose whether to compel the cession or to let the refusal stand.",
+  "es": "[SCOPE.sCountry('target_country').GetName] es nuestro súbdito y se le pedirá que ceda [SCOPE.sState('irr_demanded_state').GetName]. Si [SCOPE.sCountry('target_country').GetName] se niega, su [concept_liberty_desire|l] aumenta, y entonces elegimos si imponer la cesión o dejar que prevalezca la negativa."
+ },
  "irredentism.1.c.tt": {
   "en": "[SCOPE.sCountry('target_country').GetName] will be asked to return [SCOPE.sState('irr_demanded_state').GetName]. If they refuse, we will open a diplomatic play to take it by force",
   "es": "Se pedirá a [SCOPE.sCountry('target_country').GetName] que devuelva [SCOPE.sState('irr_demanded_state').GetName]. Si se niega, abriremos una jugada diplomática para tomar el territorio por la fuerza"
@@ -9387,9 +9739,45 @@
   "en": "[SCOPE.sCountry('irr_unifier').GetName] Moves Against [SCOPE.sCountry('target_country').GetName]",
   "es": "[SCOPE.sCountry('irr_unifier').GetName] se mueve contra [SCOPE.sCountry('target_country').GetName]"
  },
+ "irredentism.17.a": {
+  "en": "Compel the cession",
+  "es": "Imponer la cesión"
+ },
+ "irredentism.17.b": {
+  "en": "Let the refusal stand",
+  "es": "Dejar que prevalezca la negativa"
+ },
+ "irredentism.17.b.last_state_tt": {
+  "en": "[SCOPE.sState('irr_demanded_state').GetName] is the last state of [SCOPE.sCountry('target_country').GetName]. Therefore we cannot compel its cession.",
+  "es": "[SCOPE.sState('irr_demanded_state').GetName] es el último estado de [SCOPE.sCountry('target_country').GetName]. Por tanto, no podemos imponer su cesión."
+ },
+ "irredentism.17.b.tt": {
+  "en": "[SCOPE.sCountry('target_country').GetName] keeps [SCOPE.sState('irr_demanded_state').GetName].",
+  "es": "[SCOPE.sCountry('target_country').GetName] conserva [SCOPE.sState('irr_demanded_state').GetName]."
+ },
+ "irredentism.17.d": {
+  "en": "[SCOPE.sCountry('target_country').GetName], our subject, has refused our demand for [SCOPE.sState('irr_demanded_state').GetName]. We cannot open a diplomatic play against our own subject, so the refusal comes back to us. If we compel the cession, [SCOPE.sState('irr_demanded_state').GetName] passes to us at once, and [SCOPE.sCountry('target_country').GetName] will resent it. If we let the refusal stand, [SCOPE.sCountry('target_country').GetName] keeps the state.",
+  "es": "[SCOPE.sCountry('target_country').GetName], nuestro súbdito, ha rechazado nuestra exigencia de [SCOPE.sState('irr_demanded_state').GetName]. No podemos abrir una jugada diplomática contra nuestro propio súbdito, así que la negativa vuelve a nosotros. Si imponemos la cesión, [SCOPE.sState('irr_demanded_state').GetName] pasa a nosotros de inmediato, y [SCOPE.sCountry('target_country').GetName] se lo tomará a mal. Si dejamos que prevalezca la negativa, [SCOPE.sCountry('target_country').GetName] conserva el estado."
+ },
+ "irredentism.17.f": {
+  "en": "The envoy of [SCOPE.sCountry('target_country').GetName], to our foreign minister:\\n\\n\\\"My government has read your note and declines it. The people of [SCOPE.sState('irr_demanded_state').GetName] are of your nation and of ours. They are divided on the question, and those who wish to stay under our government have asked us not to sign. We ask that the demand be withdrawn.\\\"",
+  "es": "El enviado de [SCOPE.sCountry('target_country').GetName], a nuestro ministro de Exteriores:\\n\\n«Mi gobierno ha leído su nota y la rechaza. El pueblo de [SCOPE.sState('irr_demanded_state').GetName] es de su nación y de la nuestra. Está dividido sobre la cuestión, y quienes desean seguir bajo nuestro gobierno nos han pedido que no firmemos. Pedimos que se retire la exigencia.»"
+ },
+ "irredentism.17.lapsed_tt": {
+  "en": "The demand has lapsed. [SCOPE.sCountry('target_country').GetName] is no longer our subject, or [SCOPE.sState('irr_demanded_state').GetName] has changed hands.",
+  "es": "La exigencia ha caducado. [SCOPE.sCountry('target_country').GetName] ya no es súbdito nuestro, o [SCOPE.sState('irr_demanded_state').GetName] ha cambiado de manos."
+ },
+ "irredentism.17.t": {
+  "en": "[SCOPE.sCountry('target_country').GetName] Refuses to Cede [SCOPE.sState('irr_demanded_state').GetName]",
+  "es": "[SCOPE.sCountry('target_country').GetName] se niega a ceder [SCOPE.sState('irr_demanded_state').GetName]"
+ },
  "irredentism.2.a": {
   "en": "Refuse. They will have to take it by force.",
   "es": "Negarnos. Tendrán que tomarlo por la fuerza."
+ },
+ "irredentism.2.a.overlord_tt": {
+  "en": "[SCOPE.sCountry('irr_unifier').GetName] will decide whether to take [SCOPE.sState('irr_demanded_state').GetName] against our will or to let our refusal stand.",
+  "es": "[SCOPE.sCountry('irr_unifier').GetName] decidirá si toma [SCOPE.sState('irr_demanded_state').GetName] contra nuestra voluntad o deja que prevalezca nuestra negativa."
  },
  "irredentism.2.a.tt": {
   "en": "[SCOPE.sCountry('irr_unifier').GetName] will open a diplomatic play to seize [SCOPE.sState('irr_demanded_state').GetName] by force",
@@ -9406,6 +9794,10 @@
  "irredentism.2.d": {
   "en": "[SCOPE.sCountry('irr_unifier').GetName], which shares a culture with us, has formally demanded that we hand over [SCOPE.sState('irr_demanded_state').GetName], where people of that culture live. If we cede the state, it passes to [SCOPE.sCountry('irr_unifier').GetName] without a war. If we refuse, [SCOPE.sCountry('irr_unifier').GetName] will open a diplomatic play to take it.",
   "es": "[SCOPE.sCountry('irr_unifier').GetName], que comparte cultura con nosotros, ha exigido formalmente que le entreguemos [SCOPE.sState('irr_demanded_state').GetName], donde vive gente de esa cultura. Si cedemos el estado, pasa a [SCOPE.sCountry('irr_unifier').GetName] sin guerra. Si nos negamos, [SCOPE.sCountry('irr_unifier').GetName] iniciará una jugada diplomática para tomarlo."
+ },
+ "irredentism.2.d_overlord": {
+  "en": "[SCOPE.sCountry('irr_unifier').GetName], our overlord, which shares a culture with us, has formally demanded that we hand over [SCOPE.sState('irr_demanded_state').GetName], where people of that culture live. If we cede the state, it passes to [SCOPE.sCountry('irr_unifier').GetName] by agreement. If we refuse, [SCOPE.sCountry('irr_unifier').GetName] must decide whether to take the state against our will or to let our refusal stand.",
+  "es": "[SCOPE.sCountry('irr_unifier').GetName], nuestro soberano, que comparte cultura con nosotros, ha exigido formalmente que le entreguemos [SCOPE.sState('irr_demanded_state').GetName], donde vive gente de esa cultura. Si cedemos el estado, pasa a [SCOPE.sCountry('irr_unifier').GetName] por acuerdo. Si nos negamos, [SCOPE.sCountry('irr_unifier').GetName] debe decidir si toma el estado contra nuestra voluntad o deja que prevalezca nuestra negativa."
  },
  "irredentism.2.f": {
   "en": "To the government of [ROOT.GetCountry.GetName], from the government of [SCOPE.sCountry('irr_unifier').GetName]. The people of [SCOPE.sState('irr_demanded_state').GetName] are of our nation. They speak our language and keep our customs, and the land they live on is part of our homeland. We ask that [SCOPE.sState('irr_demanded_state').GetName] be transferred to our government by agreement, and we are ready to discuss the terms of the transfer and the rights of those who live there who are not of our nation. If it is not transferred by agreement, we will press our claim by other means. We await your reply.",
@@ -16235,6 +16627,10 @@
   "en": "Keep the crews at their posts.",
   "es": "Que las dotaciones sigan en sus puestos."
  },
+ "nuclear_weapon_events.35.a_place_tt": {
+  "en": "We can place #v [ROOT.GetCountry.MakeScope.ScriptValue('nd_mf_free_levels_left')|0]#! [concept_missile_field] levels at no cost, ready at once, with Build Level on a state's Overview",
+  "es": "Podemos colocar #v [ROOT.GetCountry.MakeScope.ScriptValue('nd_mf_free_levels_left')|0]#! niveles de [concept_missile_field|l] sin coste y listos de inmediato, con Construir nivel en la vista general de un estado"
+ },
  "nuclear_weapon_events.35.b": {
   "en": "Have our planners work out what this means for us.",
   "es": "Que nuestros planificadores calculen qué significa esto para nosotros."
@@ -16246,6 +16642,10 @@
  "nuclear_weapon_events.35.d_own_held": {
   "en": "Our first intercontinental missiles are in their silos. A warhead launched from one can reach any country in the world, and with warheads in silos our arsenal is harder to destroy in a first strike. The program's focus returns to warheads, but while our arsenal is at its ceiling the program builds none. Our rivals, our neighbors and every country thought to hold nuclear weapons will hear of the missiles within a week.",
   "es": "Nuestros primeros misiles intercontinentales están en sus silos. Una ojiva lanzada desde uno puede alcanzar cualquier país del mundo, y con las ojivas en silos nuestro arsenal es más difícil de destruir en un primer ataque. El programa vuelve a centrarse en las ojivas, pero mientras nuestro arsenal esté en su tope el programa no construye ninguna. Nuestros rivales, nuestros vecinos y todos los países que se cree que tienen armas nucleares sabrán de los misiles en el plazo de una semana."
+ },
+ "nuclear_weapon_events.35.d_own_place": {
+  "en": "Our first intercontinental missiles are built, and the silos for them are ours to site. A warhead launched from one can reach any country in the world, and with warheads in silos our arsenal is harder to destroy in a first strike, but none can fly until a [concept_missile_field] stands. The program's focus returns to warheads. Our rivals, our neighbors and every country thought to hold nuclear weapons will hear of the missiles within a week.",
+  "es": "Nuestros primeros misiles intercontinentales están construidos, y nos corresponde a nosotros emplazar los silos. Una ojiva lanzada desde uno puede alcanzar cualquier país del mundo, y con las ojivas en silos nuestro arsenal es más difícil de destruir en un primer ataque, pero ninguno puede volar hasta que se erija un [concept_missile_field|l]. El programa vuelve a centrarse en las ojivas. Nuestros rivales, nuestros vecinos y todos los países que se cree que poseen armas nucleares se enterarán de los misiles en una semana."
  },
  "nuclear_weapon_events.35.d_world": {
   "en": "[SCOPE.sCountry('nd_leg_fielder').GetName] has put intercontinental missiles in silos. A warhead launched from one can reach any country in the world, ours among them, and with warheads in silos its arsenal is harder to destroy in a first strike.",
@@ -20599,6 +20999,158 @@
   "en": "Heart of the Mission",
   "es": "El corazón de la misión"
  },
+ "space_race_events.170.a": {
+  "en": "Alpha Centauri A and B: survey the whole system.",
+  "es": "Alfa Centauri A y B: estudiar todo el sistema."
+ },
+ "space_race_events.170.b": {
+  "en": "Proxima b: look for life.",
+  "es": "Próxima b: buscar vida."
+ },
+ "space_race_events.170.c": {
+  "en": "Tau Ceti: go farther, and listen.",
+  "es": "Tau Ceti: ir más lejos y escuchar."
+ },
+ "space_race_events.170.d": {
+  "en": "The drive is settled, and the mission planners now ask where the probe should go. Alpha Centauri is the nearest system and the safest survey, with two Sun-like stars and the red dwarf Proxima beside them. Proxima b, a planet in its star's habitable zone, is the likeliest place in reach to hold life, although the flares of its star may have stripped it bare. Tau Ceti is more than twice as far, but it has several planets, and some of our astronomers believe it is the best place to listen for a civilization.",
+  "es": "El motor está resuelto, y los planificadores de la misión preguntan ahora adónde debe ir la sonda. Alfa Centauri es el sistema más cercano y el estudio más seguro, con dos estrellas como el Sol y la enana roja Próxima a su lado. Próxima b, un planeta en la zona habitable de su estrella, es el lugar al alcance más probable para albergar vida, aunque las llamaradas de su estrella pueden haberlo dejado desnudo. Tau Ceti está a más del doble de distancia, pero tiene varios planetas, y algunos de nuestros astrónomos creen que es el mejor lugar para escuchar a una civilización."
+ },
+ "space_race_events.170.f": {
+  "en": "The planning committee's table is covered in star charts, each pinned at the corners with coffee cups. Three of them have been marked up so often that the paper has gone soft along the folds. At the end of the afternoon the chairman gathers the three into a pile, squares the edges, and sends them upstairs with a note of one line.",
+  "es": "La mesa del comité de planificación está cubierta de cartas estelares, cada una sujeta en las esquinas con tazas de café. Tres de ellas se han anotado tantas veces que el papel se ha ablandado por los pliegues. Al final de la tarde el presidente reúne las tres en una pila, iguala los bordes y las envía arriba con una nota de una sola línea."
+ },
+ "space_race_events.170.t": {
+  "en": "A Star to Aim At",
+  "es": "Una estrella a la que apuntar"
+ },
+ "space_race_events.171.a": {
+  "en": "Publish the measurements for every observatory.",
+  "es": "Publicar las mediciones para todos los observatorios."
+ },
+ "space_race_events.171.b": {
+  "en": "Keep them for our own institutes for now.",
+  "es": "Reservarlas por ahora para nuestros institutos."
+ },
+ "space_race_events.171.d": {
+  "en": "A year after launch, our interstellar probe has crossed the heliopause, where the wind of charged particles from the Sun gives way to the thin gas between the stars. Its instruments are sending back the first direct measurements of interstellar space taken by a probe moving this fast.",
+  "es": "Un año después del lanzamiento, nuestra sonda interestelar ha cruzado la heliopausa, donde el viento de partículas cargadas del Sol cede ante el tenue gas entre las estrellas. Sus instrumentos envían las primeras mediciones directas del espacio interestelar tomadas por una sonda que se mueve tan deprisa."
+ },
+ "space_race_events.171.f": {
+  "en": "The plot on the wall of the operations room is a single line, flat for months and then climbing in a step over three days, where the count of particles from the Sun falls away and the count from outside rises. A controller has written the date under the step in pencil, and nobody has rubbed it out.",
+  "es": "El gráfico de la pared de la sala de operaciones es una sola línea, plana durante meses y que luego sube de golpe en tres días, cuando el recuento de partículas del Sol cae y el de las de fuera sube. Un controlador ha escrito la fecha a lápiz bajo el escalón, y nadie la ha borrado."
+ },
+ "space_race_events.171.t": {
+  "en": "Beyond the Sun's Wind",
+  "es": "Más allá del viento del Sol"
+ },
+ "space_race_events.172.a": {
+  "en": "Slow down and repair the shield.",
+  "es": "Reducir la velocidad y reparar el escudo."
+ },
+ "space_race_events.172.b": {
+  "en": "Press on at full speed.",
+  "es": "Seguir a toda velocidad."
+ },
+ "space_race_events.172.d": {
+  "en": "A grain of interstellar dust, smaller than a grain of sand, has struck our probe at a fraction of the speed of light. The forward shield held, but the impact damaged its outer layer and a power coupling behind it. The engineers can slow the probe while it repairs itself, which will delay its arrival, or let it press on with a weakened shield.",
+  "es": "Un grano de polvo interestelar, más pequeño que un grano de arena, ha golpeado nuestra sonda a una fracción de la velocidad de la luz. El escudo delantero aguantó, pero el impacto dañó su capa exterior y un acoplamiento de potencia situado detrás. Los ingenieros pueden frenar la sonda mientras se repara sola, lo que retrasará su llegada, o dejar que siga con un escudo debilitado."
+ },
+ "space_race_events.172.f": {
+  "en": "The damage report runs to four pages, most of it figures. On the last page the engineers have drawn the shield as a circle and shaded the struck patch in pencil, small against the whole. Beside it, in the same pencil, someone has drawn a second, larger patch with a question mark.",
+  "es": "El informe de daños ocupa cuatro páginas, casi todo cifras. En la última página los ingenieros han dibujado el escudo como un círculo y han sombreado a lápiz la zona golpeada, pequeña frente al conjunto. A su lado, con el mismo lápiz, alguien ha dibujado una segunda zona, mayor, con un signo de interrogación."
+ },
+ "space_race_events.172.t": {
+  "en": "Struck in the Dark",
+  "es": "Golpeados en la oscuridad"
+ },
+ "space_race_events.173.a": {
+  "en": "Take the wide pass and survey the system.",
+  "es": "Tomar el pasaje amplio y estudiar el sistema."
+ },
+ "space_race_events.173.b": {
+  "en": "Take the close pass by the planet.",
+  "es": "Tomar el pasaje cercano junto al planeta."
+ },
+ "space_race_events.173.d": {
+  "en": "Our probe is three quarters of the way to its target, and the last course correction it can make must be sent now. A wide pass through the system will let its instruments take in the stars, the planets and everything between them. A close pass by the most promising planet will tell us far more about that one world, and less about the rest.",
+  "es": "Nuestra sonda ha recorrido tres cuartas partes del camino hacia su objetivo, y hay que enviar ahora la última corrección de rumbo que puede hacer. Un pasaje amplio por el sistema permitirá que sus instrumentos abarquen las estrellas, los planetas y todo lo que hay entre ellos. Un pasaje cercano junto al planeta más prometedor nos dirá mucho más sobre ese mundo, y menos sobre el resto."
+ },
+ "space_race_events.173.f": {
+  "en": "The correction itself will be a burn of a few minutes, years from now, ordered by a message that leaves the dish tonight. The flight team has run both trajectories through the simulator a hundred times. Neither is wrong, and the choice of which question to ask cannot be left to the probe.",
+  "es": "La corrección será una ignición de unos minutos, dentro de años, ordenada por un mensaje que sale de la antena esta noche. El equipo de vuelo ha pasado las dos trayectorias por el simulador cien veces. Ninguna es errónea, y la elección de qué pregunta hacer no puede dejarse a la sonda."
+ },
+ "space_race_events.173.t": {
+  "en": "The Final Course",
+  "es": "El rumbo final"
+ },
+ "space_race_events.174.a": {
+  "en": "Publish what it sent, and honor the team.",
+  "es": "Publicar lo que envió y honrar al equipo."
+ },
+ "space_race_events.174.b": {
+  "en": "Order an inquiry into the drive.",
+  "es": "Ordenar una investigación sobre el motor."
+ },
+ "space_race_events.174.d": {
+  "en": "Our interstellar probe has stopped transmitting. The last signal received showed a fault in the drive, and nothing has been heard since. The dishes will go on listening for some months, but the flight team does not expect the probe to speak again. The launch still counts as an achievement, but its data will never arrive.",
+  "es": "Nuestra sonda interestelar ha dejado de transmitir. La última señal recibida mostraba un fallo en el motor, y no se ha sabido nada desde entonces. Las antenas seguirán escuchando algunos meses, pero el equipo de vuelo no espera que la sonda vuelva a hablar. El lanzamiento sigue contando como un logro, pero sus datos nunca llegarán."
+ },
+ "space_race_events.174.f": {
+  "en": "The receivers were left on the probe's frequency for six months after the last signal, and the night shift went on logging the empty band every hour. The last entry in the log is a single line in the same hand as all the others: carrier not found.",
+  "es": "Los receptores se dejaron en la frecuencia de la sonda durante seis meses tras la última señal, y el turno de noche siguió anotando la banda vacía cada hora. La última entrada del registro es una sola línea con la misma letra que todas las demás: portadora no encontrada."
+ },
+ "space_race_events.174.t": {
+  "en": "Silence",
+  "es": "Silencio"
+ },
+ "space_race_events.175.a": {
+  "en": "Keep to the flight plan and learn what we can.",
+  "es": "Ceñirnos al plan de vuelo y aprender lo que podamos."
+ },
+ "space_race_events.175.b": {
+  "en": "Broadcast the walk live to the whole country.",
+  "es": "Retransmitir el paseo en directo a todo el país."
+ },
+ "space_race_events.175.c": {
+  "en": "Let our scientist run experiments outside.",
+  "es": "Dejar que nuestro científico haga experimentos fuera."
+ },
+ "space_race_events.175.d": {
+  "en": "For the first time, one of our astronauts has opened the hatch in orbit and stepped outside, held to the capsule by a tether. The suit has kept its pressure, the radio link is clear, and the walk has gone as planned so far. The flight directors must decide what the rest of it is for.",
+  "es": "Por primera vez, uno de nuestros astronautas ha abierto la escotilla en órbita y ha salido al exterior, sujeto a la cápsula por un cable. El traje ha mantenido la presión, el enlace de radio es claro y el paseo ha salido como estaba previsto hasta ahora. Los directores de vuelo deben decidir para qué sirve el resto."
+ },
+ "space_race_events.175.f": {
+  "en": "The camera on the capsule's hull shows a white figure against the black, one glove on the handrail and the Earth sliding past below, blue and very bright. The figure does not move for some seconds. Then the voice on the loop asks for permission to let go of the rail, and the flight director, after a pause, gives it.",
+  "es": "La cámara del casco de la cápsula muestra una figura blanca contra el negro, con un guante en el pasamanos y la Tierra deslizándose abajo, azul y muy brillante. La figura no se mueve durante unos segundos. Entonces la voz del canal pide permiso para soltar el pasamanos, y el director de vuelo, tras una pausa, se lo da."
+ },
+ "space_race_events.175.t": {
+  "en": "Outside the Capsule",
+  "es": "Fuera de la cápsula"
+ },
+ "space_race_events.176.a": {
+  "en": "Keep the samples in our own laboratories.",
+  "es": "Guardar las muestras en nuestros propios laboratorios."
+ },
+ "space_race_events.176.b": {
+  "en": "Lend pieces to laboratories abroad.",
+  "es": "Prestar fragmentos a laboratorios del extranjero."
+ },
+ "space_race_events.176.c": {
+  "en": "Show the mining companies what is out there.",
+  "es": "Mostrar a las empresas mineras lo que hay ahí fuera."
+ },
+ "space_race_events.176.d": {
+  "en": "The capsule from our asteroid probe has come down on its parachute, and the recovery team has brought it in sealed. Inside are a few grams of material scooped from the surface of an asteroid older than the Earth. Every laboratory in the country wants a piece, and so do several abroad.",
+  "es": "La cápsula de nuestra sonda a un asteroide ha descendido en su paracaídas, y el equipo de recuperación la ha traído sellada. Dentro hay unos gramos de material recogido de la superficie de un asteroide más antiguo que la Tierra. Todos los laboratorios del país quieren un trozo, y varios del extranjero también."
+ },
+ "space_race_events.176.f": {
+  "en": "The sample container sits in a nitrogen glove box in the clean room, still closed. Around the room, technicians in white suits check the tools they will use for the first time on Monday. A label on the box gives the asteroid's catalog number and the date of collection, written in the careful capitals of someone who knew the label would be photographed.",
+  "es": "El contenedor de muestras está en una cámara de guantes de nitrógeno en la sala blanca, aún cerrado. Por la sala, técnicos con trajes blancos comprueban las herramientas que usarán por primera vez el lunes. Una etiqueta en la caja da el número de catálogo del asteroide y la fecha de recogida, escritos con las mayúsculas cuidadosas de quien sabía que la etiqueta sería fotografiada."
+ },
+ "space_race_events.176.t": {
+  "en": "Stones From the Sky",
+  "es": "Piedras del cielo"
+ },
  "space_race_events.18.a": {
   "en": "Launch a public inquiry and restore trust.",
   "es": "Abrir una investigación pública y recuperar la confianza."
@@ -23000,8 +23552,8 @@
   "es": "Consorcio de acreedores: lectura de prueba"
  },
  "te_debug_ch.1.a": {
-  "en": "A — Set up: Ministry of Culture, funding cap 4, funding at 2, Outreach + Institutes + Protectionism running",
-  "es": "A — Preparar: Ministerio de Cultura, tope de financiación 4, financiación en 2, Difusión + Institutos + Proteccionismo en marcha"
+  "en": "A — Set up: Ministry of Culture, funding cap 4, funding at 2, Outreach + Protectionism running",
+  "es": "A — Preparar: Ministerio de Cultura, tope de financiación 4, financiación en 2, Difusión + Proteccionismo en marcha"
  },
  "te_debug_ch.1.b": {
   "en": "B — Put us at rank 1 on the board",
@@ -23934,6 +24486,10 @@
  "te_debug_gw.1.o": {
   "en": "Log your Climate Dislocation to debug.log (search GW_DISLOCATION), then adapt every country to today's climate",
   "es": "Registrar tu Dislocación climática en debug.log (busca GW_DISLOCATION) y adaptar luego todos los países al clima de hoy"
+ },
+ "te_debug_gw.1.p": {
+  "en": "Add twenty city strikes' nuclear dust to the reflector stock (next monthly step)",
+  "es": "Añadir el polvo nuclear de veinte ataques a ciudades a la reserva de reflectores (próximo paso mensual)"
  },
  "te_debug_gw.1.t": {
   "en": "Climate Test Console",
@@ -25719,6 +26275,22 @@
   "en": "We forced [SCOPE.sLaw('te_jud_struck_law').GetName] through without the legislature's consent, and the challenge to it has reached the highest court. Today the court struck the act down. Our opponents have welcomed the ruling. Our own supporters say the judges have set themselves above the government, and they want to know what we will do about it.",
   "es": "Forzamos [SCOPE.sLaw('te_jud_struck_law').GetName] sin el consentimiento de la legislatura, y la impugnación ha llegado al tribunal supremo. Hoy el tribunal ha anulado la ley. Nuestros opositores han acogido con satisfacción el fallo. Nuestros propios partidarios dicen que los jueces se han puesto por encima del gobierno, y quieren saber qué vamos a hacer al respecto."
  },
+ "te_judiciary_events.3.d_docket": {
+  "en": "The legislature passed [SCOPE.sLaw('te_jud_struck_law').GetName] by the ordinary vote, and no one forced it through. The highest court took up a challenge from those it harmed all the same, and today the judges struck it down: a right the constitution protects, they said, is not the legislature's to take away. Our opponents have welcomed the ruling. Our own supporters say a majority has been overruled by a handful of judges.",
+  "es": "El legislativo aprobó [SCOPE.sLaw('te_jud_struck_law').GetName] por votación ordinaria, sin que nadie forzara su aprobación. El tribunal supremo admitió igualmente un recurso de los perjudicados, y hoy los jueces han anulado la ley: un derecho que protege la constitución, dijeron, no es algo que el legislativo pueda quitar. Nuestros opositores han celebrado la sentencia. Nuestros propios partidarios dicen que una mayoría ha sido desautorizada por un puñado de jueces."
+ },
+ "te_judiciary_events.3.d_docket_citizenship": {
+  "en": "The legislature passed [SCOPE.sLaw('te_jud_struck_law').GetName] by the ordinary vote, and it took from many residents rights they had held for years. Families who would lose their standing brought the challenge, and today the highest court struck the law down: equal protection, the judges said, does not end where a majority wants it to. Crowds have gathered on both sides of the court's steps. Our own supporters want to know what we will do about the judges.",
+  "es": "El legislativo aprobó [SCOPE.sLaw('te_jud_struck_law').GetName] por votación ordinaria, y con ella muchos residentes perdieron derechos que tenían desde hacía años. Las familias que perderían su condición presentaron el recurso, y hoy el tribunal supremo ha anulado la ley: la igual protección, dijeron los jueces, no termina donde una mayoría quiere. Hay multitudes a ambos lados de las escaleras del tribunal. Nuestros propios partidarios quieren saber qué haremos con los jueces."
+ },
+ "te_judiciary_events.3.d_docket_privacy": {
+  "en": "The legislature passed [SCOPE.sLaw('te_jud_struck_law').GetName] by the ordinary vote, and with it the power to watch and record the citizens wholesale. The highest court heard a challenge brought by a journalist whose sources were exposed, and today the judges struck the law down: a government that can see everything, they said, answers to no one. The security services warn of what they will no longer see. Our own supporters want to know what we will do about the judges.",
+  "es": "El legislativo aprobó [SCOPE.sLaw('te_jud_struck_law').GetName] por votación ordinaria, y con ella el poder de vigilar y registrar a los ciudadanos en masa. El tribunal supremo vio un recurso presentado por un periodista cuyas fuentes quedaron expuestas, y hoy los jueces han anulado la ley: un gobierno que lo ve todo, dijeron, no responde ante nadie. Los servicios de seguridad advierten de lo que dejarán de ver. Nuestros propios partidarios quieren saber qué haremos con los jueces."
+ },
+ "te_judiciary_events.3.d_tax": {
+  "en": "We forced a tax bill past the legislature, and the taxpayers who sued over it have reached the highest court. Today the court struck the bill down: a tax the legislature never voted for, the judges said, is no tax at all. Our opponents have welcomed the ruling. The treasury wants to know whether it may go on collecting, and our own supporters want to know what we will do about the judges.",
+  "es": "Impusimos un proyecto de ley fiscal al legislativo, y los contribuyentes que lo demandaron han llegado al tribunal supremo. Hoy el tribunal ha anulado el proyecto: un impuesto que el legislativo nunca votó, dijeron los jueces, no es impuesto en absoluto. Nuestros opositores han celebrado la sentencia. El Tesoro quiere saber si puede seguir recaudando, y nuestros propios partidarios quieren saber qué haremos con los jueces."
+ },
  "te_judiciary_events.3.f": {
   "en": "\\\"It is emphatically the province and duty of the judicial department to say what the law is.\\\"\\n\\n— John Marshall, Marbury v. Madison",
   "es": "«Es enfáticamente competencia y deber del poder judicial decir cuál es la ley.»\\n\\n— John Marshall, Marbury contra Madison"
@@ -25887,9 +26459,25 @@
   "en": "The challenge to [SCOPE.sLaw('te_jud_struck_law').GetName], which we forced past the legislature, has reached the highest court. The judges found that the government acted within its powers. The act stands, and it now carries the court's approval as well as ours.",
   "es": "La impugnación de [SCOPE.sLaw('te_jud_struck_law').GetName], que impusimos sin contar con la legislatura, ha llegado al tribunal supremo. Los jueces han determinado que el gobierno actuó dentro de sus competencias. La ley se mantiene y cuenta ahora con la aprobación del tribunal además de la nuestra."
  },
+ "te_judiciary_events.4.d_docket": {
+  "en": "The highest court took up a challenge to [SCOPE.sLaw('te_jud_struck_law').GetName], which the legislature passed by the ordinary vote, from those who say it cut rights the constitution protects. The judges found that the legislature acted within its powers. The law stands, and it now carries the court's approval as well as ours.",
+  "es": "El tribunal supremo admitió un recurso contra [SCOPE.sLaw('te_jud_struck_law').GetName], que el legislativo aprobó por votación ordinaria, de quienes dicen que recortaba derechos que protege la constitución. Los jueces han concluido que el legislativo actuó dentro de sus competencias. La ley sigue en pie, y ahora cuenta con la aprobación del tribunal además de la nuestra."
+ },
+ "te_judiciary_events.4.d_tax": {
+  "en": "The taxpayers who sued over the bill we forced past the legislature have had their answer from the highest court. The judges found that the government acted within its powers, and the new rates stand. The bill now carries the court's approval as well as ours.",
+  "es": "Los contribuyentes que demandaron por el proyecto de ley que impusimos al legislativo han recibido respuesta del tribunal supremo. Los jueces han concluido que el gobierno actuó dentro de sus competencias, y los nuevos tipos siguen en vigor. El proyecto cuenta ahora con la aprobación del tribunal además de la nuestra."
+ },
  "te_judiciary_events.4.f": {
   "en": "From the judgment of the highest court, in the challenge to [SCOPE.sLaw('te_jud_struck_law').GetName]. The applicants say that the act was passed without the consent the constitution requires, and that it is therefore void. We have heard them at length, and we have heard counsel for the government. This court does not sit to decide whether the act was wise, and it has not tried to. It asks only whether the government had the power to do what it did. We find that it had. The application is dismissed, and the act remains in force.",
   "es": "De la sentencia del tribunal supremo, en el recurso contra [SCOPE.sLaw('te_jud_struck_law').GetName]. Los demandantes alegan que la ley se aprobó sin el consentimiento que exige la constitución y que, por tanto, es nula. Les hemos escuchado largamente, y hemos escuchado también al letrado del gobierno. Este tribunal no se reúne para decidir si la ley fue sensata, y no ha intentado hacerlo. Solo se pregunta si el gobierno tenía poder para hacer lo que hizo. Concluimos que lo tenía. Se desestima la demanda y la ley sigue en vigor."
+ },
+ "te_judiciary_events.4.f_docket": {
+  "en": "From the judgment of the highest court, in the challenge to [SCOPE.sLaw('te_jud_struck_law').GetName]. The applicants say that the law takes away rights the constitution places beyond the reach of an ordinary vote. We have heard them at length. This court does not sit to decide whether the law was wise. It asks only whether the legislature had the power to make it. We find that it had. The application is dismissed.",
+  "es": "De la sentencia del tribunal supremo en el recurso contra [SCOPE.sLaw('te_jud_struck_law').GetName]. Los demandantes dicen que la ley quita derechos que la constitución sitúa fuera del alcance de una votación ordinaria. Los hemos escuchado largamente. Este tribunal no se reúne para decidir si la ley era sensata. Solo pregunta si el legislativo tenía la facultad de dictarla. Concluimos que la tenía. Se desestima la demanda."
+ },
+ "te_judiciary_events.4.f_tax": {
+  "en": "From the judgment of the highest court. The applicants say that the tax was levied without the consent of the legislature, and that they owe nothing under it. This court does not sit to decide whether the rate is fair. It asks only whether the government had the power to levy it. We find that it had. The application is dismissed.",
+  "es": "De la sentencia del tribunal supremo. Los demandantes dicen que el impuesto se estableció sin el consentimiento del legislativo, y que no deben nada en virtud de él. Este tribunal no se reúne para decidir si el tipo es justo. Solo pregunta si el gobierno tenía la facultad de establecerlo. Concluimos que la tenía. Se desestima la demanda."
  },
  "te_judiciary_events.4.t": {
   "en": "Within Its Powers",
@@ -27331,6 +27919,34 @@
   "en": "The Suspension Lapses",
   "es": "La suspensión caduca"
  },
+ "te_seabed.10.a": {
+  "en": "Close the rest of the field as a reserve.",
+  "es": "Cerrar el resto del campo como reserva."
+ },
+ "te_seabed.10.a.tt": {
+  "en": "Our $building_ocean_mine$ in [SCOPE.sState('te_sb_story_state').GetName], for 5 years: [GetStaticModifier('te_seabed_marine_reserve').GetDesc]",
+  "es": "Nuestra $building_ocean_mine$ en [SCOPE.sState('te_sb_story_state').GetName], durante 5 años: [GetStaticModifier('te_seabed_marine_reserve').GetDesc]"
+ },
+ "te_seabed.10.b": {
+  "en": "The mine keeps working. Record what was found.",
+  "es": "La mina sigue funcionando. Dejar constancia de lo hallado."
+ },
+ "te_seabed.10.c": {
+  "en": "Sell the samples to our biotechnology firms.",
+  "es": "Vender las muestras a nuestras empresas de biotecnología."
+ },
+ "te_seabed.10.d": {
+  "en": "The collectors of our $building_ocean_mine$ off [SCOPE.sState('te_sb_story_state').GetName] have cut through a field of hydrothermal vents that no survey had marked. Biologists who studied the samples brought up with the nodules have found shrimp, snails and tube worms they cannot match to any known species. The vents are now buried in sediment, and the animals have not been found anywhere else. The biologists want the rest of the field closed to mining.",
+  "es": "Los colectores de nuestra $building_ocean_mine$ frente a [SCOPE.sState('te_sb_story_state').GetName] han abierto paso a través de un campo de fuentes hidrotermales que ningún estudio había señalado. Los biólogos que han examinado las muestras subidas junto con los nódulos han encontrado gambas, caracoles y gusanos tubícolas que no logran asociar con ninguna especie conocida. Las fuentes están ahora enterradas bajo sedimentos y los animales no se han hallado en ningún otro lugar. Los biólogos piden que se cierre a la minería el resto del campo."
+ },
+ "te_seabed.10.f": {
+  "en": "\\\"I am the biologist who sorted the bycatch from the collectors' hoppers, and I want the ministry to hear it from me. In one haul I found a white crab with no eyes, the size of my thumb, that nobody has ever described. It lives on bacteria that live on the vent water. We have eleven of them in jars. The vent they came from is under a meter of mud now, and I have looked at the other three we know of in that field. If the collectors go over them, those jars are all there will ever be.\\\"",
+  "es": "«Soy el biólogo que clasificó la captura accesoria de las tolvas de los colectores y quiero que el ministerio lo oiga de mí. En una sola tanda encontré un cangrejo blanco, sin ojos, del tamaño de mi pulgar, que nadie ha descrito jamás. Vive de bacterias que viven del agua de la fuente. Tenemos once en frascos. La fuente de la que salieron está ahora bajo un metro de barro, y he examinado las otras tres que conocemos en ese campo. Si los colectores pasan por encima, esos frascos serán todo lo que quede.»"
+ },
+ "te_seabed.10.t": {
+  "en": "A Lost Ecosystem",
+  "es": "Un ecosistema perdido"
+ },
  "te_seabed.3.a": {
   "en": "Another frontier, another scramble.",
   "es": "Otra frontera, otra pugna."
@@ -27363,6 +27979,146 @@
   "en": "The Seabed Rush Begins",
   "es": "Comienza la fiebre del lecho marino"
  },
+ "te_seabed.4.a": {
+  "en": "Keep the collectors on the rich ground.",
+  "es": "Mantener los colectores en el terreno rico."
+ },
+ "te_seabed.4.a.tt": {
+  "en": "Our $building_ocean_mine$ in [SCOPE.sState('te_sb_story_state').GetName], for 2.5 years: [GetStaticModifier('te_seabed_rich_field').GetDesc]",
+  "es": "Nuestra $building_ocean_mine$ en [SCOPE.sState('te_sb_story_state').GetName], durante 2,5 años: [GetStaticModifier('te_seabed_rich_field').GetDesc]"
+ },
+ "te_seabed.4.b": {
+  "en": "Sell the survey while it is worth something.",
+  "es": "Vender el estudio mientras valga algo."
+ },
+ "te_seabed.4.d": {
+  "en": "The crews of our $building_ocean_mine$ off [SCOPE.sState('te_sb_story_state').GetName] have moved onto ground the survey graded as ordinary and found nodules lying far thicker than anywhere else on our claims. The engineers want the lifting gear kept on the new ground for as long as it lasts. A foreign mining concern has asked to buy the survey and the core samples, and will pay at once.",
+  "es": "Las tripulaciones de nuestra $building_ocean_mine$ frente a [SCOPE.sState('te_sb_story_state').GetName] se han trasladado a un terreno que el estudio calificaba de corriente y han encontrado nódulos mucho más abundantes que en cualquier otro punto de nuestras concesiones. Los ingenieros quieren mantener el equipo de extracción en el nuevo terreno mientras dure. Una empresa minera extranjera ha pedido comprar el estudio y las muestras de sondeo, y pagará de inmediato."
+ },
+ "te_seabed.4.f": {
+  "en": "From the mine's shift log, copied to the ministry.\\n\\nCollector run 14 aborted at 0340 on a full hopper, two hours ahead of schedule. Run 15 the same at 0610. Grab samples from the new ground weigh well above the field average. Manganese and nickel assays to follow from the plant. The night crew asks whether the next three runs should stay on the new ground or go back to the planned track. Awaiting instructions before run 16.",
+  "es": "Del diario de turnos de la mina, copiado para el ministerio.\\n\\nLa pasada de colectores 14 se interrumpió a las 03:40 con la tolva llena, dos horas antes de lo previsto. La 15, igual, a las 06:10. Las muestras de arrastre del nuevo terreno pesan bastante por encima de la media del campo. La planta enviará después los análisis de manganeso y níquel. El turno de noche pregunta si las próximas tres pasadas deben seguir en el nuevo terreno o volver a la ruta prevista. A la espera de instrucciones antes de la pasada 16."
+ },
+ "te_seabed.4.t": {
+  "en": "A Rich Field",
+  "es": "Un campo rico"
+ },
+ "te_seabed.5.a": {
+  "en": "Stand the fleet down until the inquiry reports.",
+  "es": "Retirar la flota hasta que concluya la investigación."
+ },
+ "te_seabed.5.a.tt": {
+  "en": "Our $building_ocean_mine$ in [SCOPE.sState('te_sb_story_state').GetName], for a year: [GetStaticModifier('te_seabed_tender_inquiry').GetDesc]",
+  "es": "Nuestra $building_ocean_mine$ en [SCOPE.sState('te_sb_story_state').GetName], durante un año: [GetStaticModifier('te_seabed_tender_inquiry').GetDesc]"
+ },
+ "te_seabed.5.b": {
+  "en": "The fleet keeps working. The inquiry can sit meanwhile.",
+  "es": "La flota sigue trabajando. La investigación puede esperar."
+ },
+ "te_seabed.5.d": {
+  "en": "A support vessel serving our $building_ocean_mine$ off [SCOPE.sState('te_sb_story_state').GetName] has gone down in heavy weather with all her crew. She was carrying spares for the lifting gear and turned for port late. The crews of the other ships say the operators keep the fleet out past safe limits to meet the quota. They ask that it stand down until an inquiry has reported.",
+  "es": "Un buque de apoyo que prestaba servicio a nuestra $building_ocean_mine$ frente a [SCOPE.sState('te_sb_story_state').GetName] se ha hundido con mal tiempo con toda su tripulación. Llevaba repuestos para el equipo de extracción y puso rumbo a puerto tarde. Las tripulaciones de los demás barcos dicen que los operadores mantienen la flota en el mar más allá de los límites seguros para cumplir la cuota. Piden que permanezca en puerto hasta que concluya una investigación."
+ },
+ "te_seabed.5.f": {
+  "en": "The search ship worked a square pattern over the last reported position for two days. On the first morning it found a life raft, empty and still tied to a length of rail. On the second it found an oil sheen a mile long and a cargo net with a crate of lifting-cable clamps in it. The officer of the watch logged each find with its bearing and the time. At dusk on the second day the ship turned for port with the raft lashed to its deck.",
+  "es": "El buque de búsqueda rastreó en cuadrícula la última posición conocida durante dos días. La primera mañana encontró una balsa salvavidas, vacía y aún atada a un tramo de barandilla. La segunda, una mancha de aceite de una milla de largo y una red de carga con una caja de abrazaderas de cable de izado. El oficial de guardia anotó cada hallazgo con su rumbo y su hora. Al anochecer del segundo día el buque puso rumbo a puerto con la balsa amarrada en cubierta."
+ },
+ "te_seabed.5.t": {
+  "en": "Lost at Sea",
+  "es": "Perdidos en el mar"
+ },
+ "te_seabed.6.a": {
+  "en": "Send the ship. The water is open.",
+  "es": "Enviar el buque. El agua es libre."
+ },
+ "te_seabed.6.b": {
+  "en": "Keep our ships on our own claims.",
+  "es": "Mantener nuestros barcos en nuestras concesiones."
+ },
+ "te_seabed.6.b.tt": {
+  "en": "Nothing changes.",
+  "es": "No cambia nada."
+ },
+ "te_seabed.6.d": {
+  "en": "Our survey ships have charted every claim we hold in the basin. Their captains report that [SCOPE.sCountry('te_sb_story_victim').GetName] is working a field off [SCOPE.sState('te_sb_story_state').GetName], a few days' sailing from our own claims. A research ship outside territorial waters breaks no law by charting it. The charts would show our engineers what a worked field looks like before we pay to work our own. [SCOPE.sCountry('te_sb_story_victim').GetName] will take it badly if it finds out, and it is likely to.",
+  "es": "Nuestros buques de estudio han cartografiado todas las concesiones que tenemos en la cuenca. Sus capitanes informan de que [SCOPE.sCountry('te_sb_story_victim').GetName] explota un campo frente a [SCOPE.sState('te_sb_story_state').GetName], a pocos días de navegación de nuestras concesiones. Un buque de investigación fuera de aguas territoriales no infringe ninguna ley al cartografiarlo. Las cartas mostrarían a nuestros ingenieros cómo es un campo en explotación antes de que paguemos por explotar el nuestro. [SCOPE.sCountry('te_sb_story_victim').GetName] se lo tomará mal si se entera, y es probable que se entere."
+ },
+ "te_seabed.6.f": {
+  "en": "What the survey office says the charts of the field would give us:\\n\\nThe depth and slope of the ground the collectors work, which tells us what gear the plain needs.\\nThe tracks the collectors have already cut, which show how fast a field is worked out.\\nThe spread of the sediment plumes behind them, which the fisheries office has asked for twice.\\nThe grade of the nodules left between the tracks, from grab samples taken outside their licensed area.",
+  "es": "Lo que, según la oficina de prospección, nos darían las cartas del campo:\\n\\nLa profundidad y la pendiente del terreno que trabajan los colectores, que nos dice qué equipo necesita la llanura.\\nLas pistas que los colectores ya han abierto, que muestran con qué rapidez se agota un campo.\\nLa dispersión de las columnas de sedimento tras ellos, que la oficina de pesquerías nos ha pedido dos veces.\\nLa ley de los nódulos que quedan entre las pistas, a partir de muestras de arrastre tomadas fuera de su área concesionada."
+ },
+ "te_seabed.6.t": {
+  "en": "Their Field on Our Charts",
+  "es": "Su campo en nuestras cartas"
+ },
+ "te_seabed.7.a": {
+  "en": "Protest. Our claims are not theirs to chart.",
+  "es": "Protestar. Nuestras concesiones no son suyas para cartografiarlas."
+ },
+ "te_seabed.7.b": {
+  "en": "Let them chart it. They will learn nothing we can stop.",
+  "es": "Dejar que lo cartografíen. No aprenderán nada que podamos impedir."
+ },
+ "te_seabed.7.b.tt": {
+  "en": "Nothing changes.",
+  "es": "No cambia nada."
+ },
+ "te_seabed.7.c": {
+  "en": "Propose a joint survey and share the cost.",
+  "es": "Proponer un estudio conjunto y repartir el coste."
+ },
+ "te_seabed.7.d": {
+  "en": "A research ship of [SCOPE.sCountry('te_sb_story_actor').GetName] has spent three weeks charting the seabed over our claims off [SCOPE.sState('te_sb_story_state').GetName]. It kept outside our territorial waters and answered every signal with its name and nothing else. Its crew took grab samples between our collectors' tracks. [SCOPE.sCountry('te_sb_story_actor').GetName] made no request and gave no notice.",
+  "es": "Un buque de investigación de [SCOPE.sCountry('te_sb_story_actor').GetName] ha pasado tres semanas cartografiando el lecho marino sobre nuestras concesiones frente a [SCOPE.sState('te_sb_story_state').GetName]. Se mantuvo fuera de nuestras aguas territoriales y respondió a cada señal con su nombre y nada más. Su tripulación tomó muestras de arrastre entre las pistas de nuestros colectores. [SCOPE.sCountry('te_sb_story_actor').GetName] no presentó ninguna petición ni dio ningún aviso."
+ },
+ "te_seabed.7.f": {
+  "en": "Remarks heard after the ship was sighted.\\n\\n\\\"It sat over the north end of the field for nine days. Our collectors had to work around its sample lines.\\\"\\n\\n\\\"They will know our grades better than our own buyers do.\\\"\\n\\n\\\"Charting open water is lawful. Taking samples from a licensed field is another matter, and the lawyers say so.\\\"\\n\\n\\\"If they want the charts that badly, sell them a copy and split the cost of the next survey.\\\"",
+  "es": "Comentarios oídos tras avistarse el buque.\\n\\n«Estuvo nueve días sobre el extremo norte del campo. Nuestros colectores tuvieron que rodear sus cables de muestreo.»\\n\\n«Conocerán nuestras leyes mejor que nuestros propios compradores.»\\n\\n«Cartografiar aguas abiertas es lícito. Tomar muestras de un campo con licencia es otra cosa, y los abogados lo dicen.»\\n\\n«Si quieren tanto las cartas, véndanles una copia y repartan el coste del próximo estudio.»"
+ },
+ "te_seabed.7.t": {
+  "en": "A Survey Ship Off Our Claims",
+  "es": "Un buque de estudio frente a nuestras concesiones"
+ },
+ "te_seabed.8.a": {
+  "en": "Pay for the cleanup ourselves.",
+  "es": "Pagar la limpieza nosotros mismos."
+ },
+ "te_seabed.8.b": {
+  "en": "The insurers and the courts can settle it.",
+  "es": "Que lo resuelvan las aseguradoras y los tribunales."
+ },
+ "te_seabed.8.d": {
+  "en": "A pipe at the plant that washes and crushes the nodules from our $building_ocean_mine$ off [SCOPE.sState('te_sb_story_state').GetName] split during the night. Metal-laden sludge ran into the harbor for several hours before the line was shut. Dead fish are washing up along the shore. The plant's insurers say the pipe was past its inspection date and that the spill is not theirs to pay for.",
+  "es": "Durante la noche se partió una tubería de la planta que lava y tritura los nódulos de nuestra $building_ocean_mine$ frente a [SCOPE.sState('te_sb_story_state').GetName]. Un lodo cargado de metales corrió hacia el puerto durante varias horas antes de cerrar la línea. Los peces muertos llegan a la orilla. Las aseguradoras de la planta dicen que la tubería había pasado su fecha de inspección y que el vertido no les corresponde pagarlo."
+ },
+ "te_seabed.8.f": {
+  "en": "To the government, from the coast's fishers' association.\\n\\nOur boats have stayed in harbor since the spill, because the buyers will not take fish caught inside the bay. The sludge has settled on the inshore grounds where the young fish feed. We have asked the plant who will clean the grounds and have been sent to the insurers, who have sent us back to the plant. Our secretary will put the same question to the plant's manager at the end of the week and send the answer on.",
+  "es": "Al gobierno, de parte de la asociación de pescadores de la costa.\\n\\nNuestros barcos están en puerto desde el vertido, porque los compradores no aceptan pescado capturado dentro de la bahía. El lodo se ha depositado en los fondos cercanos a la costa donde se alimentan los peces jóvenes. Hemos preguntado a la planta quién limpiará los fondos y nos ha remitido a las aseguradoras, que nos han devuelto a la planta. Nuestro secretario hará la misma pregunta al director de la planta a finales de semana y nos transmitirá la respuesta."
+ },
+ "te_seabed.8.t": {
+  "en": "A Spill at the Processing Plant",
+  "es": "Un vertido en la planta de procesamiento"
+ },
+ "te_seabed.9.a": {
+  "en": "Publish the readings and pay for the monitoring.",
+  "es": "Publicar las mediciones y costear el seguimiento."
+ },
+ "te_seabed.9.b": {
+  "en": "Our collectors were miles from the slope. Say so.",
+  "es": "Nuestros colectores estaban a millas de la pendiente. Decirlo."
+ },
+ "te_seabed.9.d": {
+  "en": "Part of the continental slope above our Arctic claims has slumped. The collapse broke open the methane hydrates frozen into the sediment, and the gas has been rising to the surface over several square miles for days. Survey ships report the water fizzing and the air above it thick enough to smell. Every country with an Arctic coast has seen the satellite readings, and their governments have asked whether our collectors set it off.",
+  "es": "Parte del talud continental sobre nuestras concesiones árticas se ha desprendido. El derrumbe ha roto los hidratos de metano congelados en el sedimento y el gas lleva días ascendiendo a la superficie en varias millas cuadradas. Los buques de estudio informan de que el agua burbujea y de que el aire sobre ella es tan denso que se huele. Todos los países con costa ártica han visto las lecturas por satélite y sus gobiernos preguntan si nuestros colectores lo provocaron."
+ },
+ "te_seabed.9.f": {
+  "en": "\\\"Did our collectors cause it?\\\"\\n\\n\\\"They worked the plain at the foot of the slope for three seasons. The slope was already unstable. The sediment we stirred up and the vibration may have been enough to tip it, or it may have gone anyway. Nobody can prove either.\\\"\\n\\n\\\"Then what do we tell them?\\\"\\n\\n\\\"That depends on whether you want to pay for the monitoring buoys or for the questions afterwards. The methane is in the air either way.\\\"",
+  "es": "«¿Lo causaron nuestros colectores?»\\n\\n«Trabajaron la llanura al pie del talud durante tres temporadas. El talud ya era inestable. El sedimento que removimos y la vibración pueden haber bastado para desprenderlo, o puede que se hubiera desprendido igualmente. Nadie puede demostrar ninguna de las dos cosas.»\\n\\n«Entonces, ¿qué les decimos?»\\n\\n«Eso depende de si quiere pagar las boyas de seguimiento o las preguntas de después. El metano está en el aire de todos modos.»"
+ },
+ "te_seabed.9.t": {
+  "en": "Bubbles Over the Slope",
+  "es": "Burbujas sobre el talud"
+ },
  "te_single_party_state.1.a": {
   "en": "The [SCOPE.sParty('sps_green_party').GetName].",
   "es": "[SCOPE.sParty('sps_green_party').GetName]."
@@ -27390,6 +28146,34 @@
  "te_single_party_state.1.t": {
   "en": "The Sole Legal Party",
   "es": "El partido único legal"
+ },
+ "te_treaty_ai.3.a": {
+  "en": "Remind them what the partnership is worth to them.",
+  "es": "Recordarles lo que les aporta la alianza."
+ },
+ "te_treaty_ai.3.a.tt": {
+  "en": "Better relations make [SCOPE.sCountry('te_tw_donor').GetName] likelier to keep the treaty at its next yearly review. Whether it stays still depends on why it signed.",
+  "es": "Unas mejores relaciones hacen más probable que [SCOPE.sCountry('te_tw_donor').GetName] mantenga el tratado en su próxima revisión anual. Que siga dependiendo aún de por qué lo firmó."
+ },
+ "te_treaty_ai.3.b": {
+  "en": "It is their money. Let them decide.",
+  "es": "Es su dinero. Que decidan ellos."
+ },
+ "te_treaty_ai.3.b.tt": {
+  "en": "[SCOPE.sCountry('te_tw_donor').GetName] decides at its next yearly review whether to keep the treaty. If it leaves, the whole treaty ends, including anything we give under it.",
+  "es": "[SCOPE.sCountry('te_tw_donor').GetName] decide en su próxima revisión anual si mantiene el tratado. Si se marcha, todo el tratado termina, incluido lo que damos en virtud de él."
+ },
+ "te_treaty_ai.3.d": {
+  "en": "[SCOPE.sCountry('te_tw_donor').GetName] pays for its side of our treaty, and its envoys have begun asking our officials what the payments buy. The period it bound itself to is over, so it may leave the treaty whenever it chooses, and what it gives us under the treaty would end with it. Its government decides at its next yearly review. We can make our case, at some cost, or wait for its answer.",
+  "es": "[SCOPE.sCountry('te_tw_donor').GetName] paga su parte de nuestro tratado y sus enviados han empezado a preguntar a nuestros funcionarios qué compran esos pagos. El plazo al que se comprometió ha terminado, así que puede abandonar el tratado cuando quiera, y lo que nos da en virtud de él terminaría con ello. Su gobierno decide en su próxima revisión anual. Podemos defender nuestro caso, con cierto coste, o esperar su respuesta."
+ },
+ "te_treaty_ai.3.f": {
+  "en": "A dispatch from our mission in [SCOPE.sCountry('te_tw_donor').GetName] to the government. Their officials received us courteously this week and asked the same three questions at every meeting: what the treaty has achieved since it was signed, whether we still need it, and what we would offer to keep it. They have prepared figures on what it costs them each year and did not show them to us. One official said the matter will go before their government at its next review of foreign commitments. We have promised them an answer before then, and we await instructions.",
+  "es": "Un despacho de nuestra misión en [SCOPE.sCountry('te_tw_donor').GetName] al gobierno. Sus funcionarios nos recibieron con cortesía esta semana y plantearon las mismas tres preguntas en cada reunión: qué ha logrado el tratado desde que se firmó, si aún lo necesitamos y qué ofreceríamos por mantenerlo. Han preparado cifras de lo que les cuesta cada año y no nos las mostraron. Un funcionario dijo que el asunto pasará a su gobierno en su próxima revisión de compromisos exteriores. Les hemos prometido una respuesta antes de entonces y esperamos instrucciones."
+ },
+ "te_treaty_ai.3.t": {
+  "en": "A Donor's Second Thoughts",
+  "es": "Las dudas de un donante"
  },
  "te_union.1.a": {
   "en": "Our future is in the union.",
@@ -27530,6 +28314,106 @@
  "treaty_article_events.12.t": {
   "en": "The Culture Wars",
   "es": "Las guerras culturales"
+ },
+ "treaty_article_events.13.a": {
+  "en": "Post customs officers at the port's edge.",
+  "es": "Apostar aduaneros en el límite del puerto."
+ },
+ "treaty_article_events.13.b": {
+  "en": "The treaty made the port free. Let it trade.",
+  "es": "El tratado hizo libre el puerto. Que comercie."
+ },
+ "treaty_article_events.13.d": {
+  "en": "Goods landed without duty at the free port in [SCOPE.sState('tae_free_port_state').GetName] are leaving it for our markets inland, where they undersell goods that paid our tariffs. Shopkeepers and merchants outside the port want the traffic stopped at the port's edge. [SCOPE.sCountry('tae_free_port_partner').GetName], whose merchants hold the port's privileges under our treaty, says a cordon would break the treaty's purpose if not its letter.",
+  "es": "Las mercancías desembarcadas sin aranceles en el puerto franco de [SCOPE.sState('tae_free_port_state').GetName] salen de él hacia nuestros mercados del interior, donde se venden más baratas que las que pagaron nuestros aranceles. Los comerciantes y mercaderes de fuera del puerto quieren que se detenga el tráfico en el límite del puerto. [SCOPE.sCountry('tae_free_port_partner').GetName], cuyos mercaderes tienen los privilegios del puerto en virtud de nuestro tratado, dice que un cordón vulneraría el propósito del tratado, si no su letra."
+ },
+ "treaty_article_events.13.f": {
+  "en": "Remarks heard in the market towns along the road from the free port.\\n\\n\\\"I pay the tariff on every bolt I bring in. The man across the square buys his at the port and sells it for less than I paid.\\\"\\n\\n\\\"My customers come from three villages away now, because my prices are the port's prices. Nobody asked them whether they wanted the old ones back.\\\"\\n\\n\\\"The inspectors count the carts going in at the port and never the ones coming out.\\\"\\n\\n\\\"If they shut the road, I will go to the port myself on market days and carry back what I can.\\\"",
+  "es": "Comentarios oídos en las ciudades de mercado a lo largo del camino que sale del puerto franco.\\n\\n«Yo pago el arancel por cada pieza de tela que traigo. El hombre de enfrente compra las suyas en el puerto y las vende por menos de lo que yo pagué.»\\n\\n«Mis clientes vienen ahora de tres pueblos más allá, porque mis precios son los del puerto. Nadie les preguntó si querían volver a los antiguos.»\\n\\n«Los inspectores cuentan los carros que entran al puerto y nunca los que salen.»\\n\\n«Si cierran el camino, iré yo mismo al puerto los días de mercado y traeré lo que pueda.»"
+ },
+ "treaty_article_events.13.t": {
+  "en": "Duty-Free Goods Inland",
+  "es": "Mercancías sin aranceles tierra adentro"
+ },
+ "treaty_article_events.14.a": {
+  "en": "Disarm the patrols. We keep our word in full.",
+  "es": "Desarmar las patrullas. Cumplimos nuestra palabra por completo."
+ },
+ "treaty_article_events.14.b": {
+  "en": "Police are not soldiers. The patrols stay.",
+  "es": "La policía no son soldados. Las patrullas se quedan."
+ },
+ "treaty_article_events.14.d": {
+  "en": "[SCOPE.sCountry('tae_dmz_partner').GetName] has protested that our armed police patrol the demilitarized zone in [SCOPE.sState('tae_dmz_state').GetName], and calls them soldiers in other uniforms. The treaty forbids military buildings there, not police. But the patrols carry arms, march in formation and are commanded by officers on loan from the army. Our commanders say the zone cannot be kept in order by constables alone.",
+  "es": "[SCOPE.sCountry('tae_dmz_partner').GetName] ha protestado porque nuestra policía armada patrulla la zona desmilitarizada de [SCOPE.sState('tae_dmz_state').GetName] y la llama soldados con otro uniforme. El tratado prohíbe allí los edificios militares, no la policía. Pero las patrullas llevan armas, marchan en formación y las mandan oficiales cedidos por el ejército. Nuestros mandos dicen que la zona no puede mantenerse en orden solo con agentes."
+ },
+ "treaty_article_events.14.f": {
+  "en": "The patrol came down the hill road at the same hour as every morning, twelve of them in two files, with their arms slung. At the crossroads their officer halted them and checked his watch. Across the valley, on the far side of the line, two men in civilian coats stood beside a parked wagon and wrote in a notebook. One of them watched the patrol through a glass. The officer gave an order, and the patrol turned along the line and went on at the same pace.",
+  "es": "La patrulla bajó por el camino de la colina a la misma hora que cada mañana, doce hombres en dos filas, con las armas al hombro. En el cruce su oficial los detuvo y miró el reloj. Al otro lado del valle, más allá de la línea, dos hombres con abrigos de civil estaban junto a un carro aparcado y anotaban en una libreta. Uno de ellos observaba la patrulla con un catalejo. El oficial dio una orden y la patrulla giró a lo largo de la línea y siguió al mismo paso."
+ },
+ "treaty_article_events.14.t": {
+  "en": "Police in the Zone",
+  "es": "Policía en la zona"
+ },
+ "treaty_article_events.15.a": {
+  "en": "Give them the first claim on the receipts.",
+  "es": "Darles prioridad sobre los ingresos."
+ },
+ "treaty_article_events.15.b": {
+  "en": "Our ministries are paid first. This is still our treasury.",
+  "es": "Nuestros ministerios cobran primero. Esta sigue siendo nuestra tesorería."
+ },
+ "treaty_article_events.15.d": {
+  "en": "The commissioners [SCOPE.sCountry('tae_receiver').GetName] keeps in our treasury want the customs receipts paid to them before our own ministries see them, so that the remittance comes first in every bad month. Our ministers say that would leave the civil service unpaid whenever trade falls. The commissioners say that our creditors will lend to us again sooner once they see the remittance always paid first.",
+  "es": "Los comisionados que [SCOPE.sCountry('tae_receiver').GetName] mantiene en nuestra tesorería quieren que los ingresos de aduanas se les paguen antes de que nuestros ministerios los vean, de modo que la remesa vaya primero en cada mal mes. Nuestros ministros dicen que eso dejaría sin pagar al funcionariado cada vez que caiga el comercio. Los comisionados dicen que nuestros acreedores volverán a prestarnos antes si ven que la remesa se paga siempre primero."
+ },
+ "treaty_article_events.15.f": {
+  "en": "The order of payments from the customs receipts, in the order the commissioners have drafted it:\\n\\nThe remittance to the receiver, in full, on the first day of each month, so that no month's shortfall falls on the creditors.\\nThe commission's own costs, its clerks and its offices, which the treaty charges to our treasury.\\nThe interest on our older loans, in the order in which they were made.\\nWhatever remains, to our ministries, in the proportions our government sets.",
+  "es": "El orden de pagos de los ingresos de aduanas, tal como lo han redactado los comisionados:\\n\\nLa remesa al administrador, íntegra, el primer día de cada mes, para que el déficit de ningún mes recaiga sobre los acreedores.\\nLos gastos propios de la comisión, sus empleados y sus oficinas, que el tratado carga a nuestra tesorería.\\nLos intereses de nuestros préstamos más antiguos, en el orden en que se concedieron.\\nLo que quede, para nuestros ministerios, en las proporciones que fije nuestro gobierno."
+ },
+ "treaty_article_events.15.t": {
+  "en": "The Commissioners' Request",
+  "es": "La petición de los comisionados"
+ },
+ "treaty_article_events.16.a": {
+  "en": "Clear the gates. The license was a promise.",
+  "es": "Despejar las puertas. La licencia era una promesa."
+ },
+ "treaty_article_events.16.b": {
+  "en": "The firm will pay what our own firms pay.",
+  "es": "La empresa pagará lo que pagan nuestras propias empresas."
+ },
+ "treaty_article_events.16.d": {
+  "en": "Workers at the sites [SCOPE.sCompany('tae_cc_firm').GetName] runs here under its license have walked out. They say the firm pays them less than our own employers pay for the same work. The firm's managers have asked our government to clear the gates, and [SCOPE.sCountry('tae_cc_home').GetName] has told us that it is following how its company is treated.",
+  "es": "Los trabajadores de los emplazamientos que [SCOPE.sCompany('tae_cc_firm').GetName] explota aquí con su licencia han abandonado el trabajo. Dicen que la empresa les paga menos que nuestros propios empleadores por el mismo trabajo. Los directivos de la empresa han pedido a nuestro gobierno que despeje las puertas, y [SCOPE.sCountry('tae_cc_home').GetName] nos ha dicho que sigue de cerca cómo se trata a su empresa."
+ },
+ "treaty_article_events.16.f": {
+  "en": "A striker, to the government's inspector at the gate:\\n\\n\\\"You have come to count us, so count this as well. I do the same work here that my brother does at the works across the river, and he takes home a fifth more. When we asked why, the manager told us the firm pays what it paid at home and that the license says nothing about our wages. Then he said the license was signed by our own government. So I am asking you, since you are from the government, which of you is meant to answer us.\\\"",
+  "es": "Un huelguista, al inspector del gobierno en la puerta:\\n\\n«Han venido a contarnos, así que cuenten esto también. Hago aquí el mismo trabajo que mi hermano en la fábrica de la otra orilla del río, y él se lleva a casa una quinta parte más. Cuando preguntamos por qué, el director nos dijo que la empresa paga lo que pagaba en su país y que la licencia no dice nada de nuestros salarios. Luego dijo que la licencia la firmó nuestro propio gobierno. Así que les pregunto, ya que son del gobierno, a cuál de ustedes le corresponde respondernos.»"
+ },
+ "treaty_article_events.16.t": {
+  "en": "A Strike at the Licensed Firm",
+  "es": "Una huelga en la empresa con licencia"
+ },
+ "treaty_article_events.17.a": {
+  "en": "Insist our scholars work beside theirs.",
+  "es": "Insistir en que nuestros eruditos trabajen junto a los suyos."
+ },
+ "treaty_article_events.17.b": {
+  "en": "Their dig, their staff. We will read the report.",
+  "es": "Su excavación, su personal. Leeremos el informe."
+ },
+ "treaty_article_events.17.d": {
+  "en": "Our own scholars have asked to work at the dig [SCOPE.sCountry('tae_dig_partner').GetName] runs in [SCOPE.sState('tae_dig_state').GetName] under our treaty, and have been turned away. The foreign team says it has the staff it needs and will publish what it finds in due course. Our scholars want the government to make a place for them at the site, and to say so to [SCOPE.sCountry('tae_dig_partner').GetName] as a condition of the treaty.",
+  "es": "Nuestros propios eruditos han pedido trabajar en la excavación que [SCOPE.sCountry('tae_dig_partner').GetName] dirige en [SCOPE.sState('tae_dig_state').GetName] en virtud de nuestro tratado, y los han rechazado. El equipo extranjero dice que tiene el personal que necesita y que publicará lo que encuentre a su debido tiempo. Nuestros eruditos quieren que el gobierno les haga un hueco en el yacimiento y que se lo diga a [SCOPE.sCountry('tae_dig_partner').GetName] como condición del tratado."
+ },
+ "treaty_article_events.17.f": {
+  "en": "A report to the government by the senior scholars of our national academy, on their visit to the dig. We went to the site with letters of introduction and were received politely by the director of the foreign team. He showed us the trenches from the edge and would not allow us into them or to see the register of finds. He told us the register will be published with the excavation report and that his staff is complete. We know the ground and the language of the people who live on it, and we can read the inscriptions his team is sending home to be read. We enclose a list of the six scholars who are ready to join the work.",
+  "es": "Un informe al gobierno de los eruditos veteranos de nuestra academia nacional sobre su visita a la excavación. Fuimos al yacimiento con cartas de presentación y el director del equipo extranjero nos recibió con cortesía. Nos mostró las zanjas desde el borde y no nos permitió entrar en ellas ni ver el registro de hallazgos. Nos dijo que el registro se publicará con el informe de excavación y que su personal está completo. Conocemos el terreno y la lengua de las gentes que viven en él, y podemos leer las inscripciones que su equipo envía a casa para que las lean. Adjuntamos una lista de los seis eruditos que están listos para unirse a la labor."
+ },
+ "treaty_article_events.17.t": {
+  "en": "Scholars at the Dig",
+  "es": "Eruditos en la excavación"
  },
  "treaty_article_events.2.a": {
   "en": "Blame our partners in public",
@@ -27835,6 +28719,10 @@
   "en": "We abide by the ruling.",
   "es": "Acatamos el fallo."
  },
+ "un_court.2.a.overlord_tt": {
+  "en": "Our overlord, [SCOPE.sCountry('un_crt_overlord').GetName], must agree to the cession. If [SCOPE.sCountry('un_crt_overlord').GetName] forbids it, we keep the state and [SCOPE.sCountry('un_crt_overlord').GetName] answers for the defiance. For ten years [SCOPE.sCountry('un_crt_claimant').GetName] may then move for a military mandate over [SCOPE.sStateRegion('un_crt_region').GetName] against us without the case of 60 a mandate otherwise needs.",
+  "es": "Nuestro soberano, [SCOPE.sCountry('un_crt_overlord').GetName], debe aprobar la cesión. Si [SCOPE.sCountry('un_crt_overlord').GetName] la prohíbe, conservamos el estado y [SCOPE.sCountry('un_crt_overlord').GetName] responde del desacato. Durante diez años, [SCOPE.sCountry('un_crt_claimant').GetName] podrá entonces solicitar un mandato militar sobre [SCOPE.sStateRegion('un_crt_region').GetName] contra nosotros sin el caso de 60 que un mandato requiere por lo demás."
+ },
  "un_court.2.b": {
   "en": "The court has no say over our soil.",
   "es": "El tribunal no tiene nada que decir sobre nuestro suelo."
@@ -27879,6 +28767,10 @@
   "en": "The [concept_un_world_court] has given its advisory opinion on [SCOPE.sCountry('un_crt_claimant').GetName]'s claim to [SCOPE.sStateRegion('un_crt_region').GetName], and it is for us. The referral was vetoed, so the opinion binds no one, but the claim has been heard and found wanting.",
   "es": "El [concept_un_world_court] ha emitido su dictamen consultivo sobre la reclamación de [SCOPE.sCountry('un_crt_claimant').GetName] a [SCOPE.sStateRegion('un_crt_region').GetName], y es favorable a nosotros. La remisión fue vetada, así que el dictamen no obliga a nadie, pero la reclamación ha sido oída y considerada insuficiente."
  },
+ "un_court.3.d_allowed_holder": {
+  "en": "[SCOPE.sCountry('un_crt_overlord').GetName], our overlord, has allowed the cession the [concept_un_world_court] ordered. The state we held in [SCOPE.sStateRegion('un_crt_region').GetName] has passed to [SCOPE.sCountry('un_crt_claimant').GetName], and we are counted as having complied with a binding decision.",
+  "es": "[SCOPE.sCountry('un_crt_overlord').GetName], nuestro soberano, ha permitido la cesión que ordenó el [concept_un_world_court]. El estado que poseíamos en [SCOPE.sStateRegion('un_crt_region').GetName] ha pasado a [SCOPE.sCountry('un_crt_claimant').GetName], y se considera que hemos acatado una decisión vinculante."
+ },
  "un_court.3.d_claimant_lost": {
   "en": "The [concept_un_world_court] has found for [SCOPE.sCountry('un_crt_holder').GetName]. The judges gave our case #v [GetGlobalVariable('un_court_ruled_odds').GetValue|0]%#! and hold that [SCOPE.sStateRegion('un_crt_region').GetName] stays where it is. Our claim on the region is withdrawn, and for twenty years any war goal we add there will cost us extra [concept_infamy].",
   "es": "El [concept_un_world_court] ha fallado a favor de [SCOPE.sCountry('un_crt_holder').GetName]. Los jueces dieron a nuestro caso un #v [GetGlobalVariable('un_court_ruled_odds').GetValue|0]%#! y sostienen que [SCOPE.sStateRegion('un_crt_region').GetName] se queda donde está. Nuestra reclamación sobre la región queda retirada y, durante veinte años, cualquier objetivo de guerra que añadamos allí nos costará un extra de [concept_infamy|l]."
@@ -27886,6 +28778,14 @@
  "un_court.3.d_defied": {
   "en": "[SCOPE.sCountry('un_crt_holder').GetName] has defied the [concept_un_world_court]. The judges found that [SCOPE.sStateRegion('un_crt_region').GetName] should be ours, and [SCOPE.sCountry('un_crt_holder').GetName] refuses to hand it over. The defiance is on the Assembly's record, and for ten years we may move for a military mandate over the region against them without first making the case against their record that a mandate usually needs.",
   "es": "[SCOPE.sCountry('un_crt_holder').GetName] ha desafiado al [concept_un_world_court]. Los jueces consideraron que [SCOPE.sStateRegion('un_crt_region').GetName] debería ser nuestra, y [SCOPE.sCountry('un_crt_holder').GetName] se niega a entregarla. El desafío consta en el acta de la Asamblea, y durante diez años podremos proponer un mandato militar sobre la región contra ellos sin tener que presentar antes el caso contra su historial que suele exigir un mandato."
+ },
+ "un_court.3.d_forbidden_claimant": {
+  "en": "The [concept_un_world_court] found that [SCOPE.sStateRegion('un_crt_region').GetName] should be ours, and [SCOPE.sCountry('un_crt_holder').GetName] agreed to hand it over. Its overlord, [SCOPE.sCountry('un_crt_overlord').GetName], has forbidden the cession. The defiance is on the Assembly's record against [SCOPE.sCountry('un_crt_overlord').GetName]. For ten years we may move for a military mandate over the region against [SCOPE.sCountry('un_crt_holder').GetName] without first making the case against its record that a mandate usually needs.",
+  "es": "El [concept_un_world_court] determinó que [SCOPE.sStateRegion('un_crt_region').GetName] debía ser nuestra, y [SCOPE.sCountry('un_crt_holder').GetName] aceptó entregarla. Su soberano, [SCOPE.sCountry('un_crt_overlord').GetName], ha prohibido la cesión. El desacato queda en el registro de la Asamblea contra [SCOPE.sCountry('un_crt_overlord').GetName]. Durante diez años podemos solicitar un mandato militar sobre la región contra [SCOPE.sCountry('un_crt_holder').GetName] sin tener que presentar primero el caso contra su historial que un mandato suele requerir."
+ },
+ "un_court.3.d_forbidden_holder": {
+  "en": "[SCOPE.sCountry('un_crt_overlord').GetName], our overlord, has forbidden us to cede the state in [SCOPE.sStateRegion('un_crt_region').GetName] that the [concept_un_world_court] awarded to [SCOPE.sCountry('un_crt_claimant').GetName]. We keep the state, and the defiance is on the Assembly's record against [SCOPE.sCountry('un_crt_overlord').GetName]. For ten years [SCOPE.sCountry('un_crt_claimant').GetName] may move for a military mandate over the region against us without first making the case that a mandate usually needs.",
+  "es": "[SCOPE.sCountry('un_crt_overlord').GetName], nuestro soberano, nos ha prohibido ceder el estado de [SCOPE.sStateRegion('un_crt_region').GetName] que el [concept_un_world_court] adjudicó a [SCOPE.sCountry('un_crt_claimant').GetName]. Conservamos el estado, y el desacato queda en el registro de la Asamblea contra [SCOPE.sCountry('un_crt_overlord').GetName]. Durante diez años, [SCOPE.sCountry('un_crt_claimant').GetName] puede solicitar un mandato militar sobre la región contra nosotros sin tener que presentar primero el caso que un mandato suele requerir."
  },
  "un_court.3.d_holder_won": {
   "en": "The [concept_un_world_court] has found for us. [SCOPE.sCountry('un_crt_claimant').GetName]'s claim on [SCOPE.sStateRegion('un_crt_region').GetName] is struck down and withdrawn, and for twenty years a war goal it adds against that region costs it extra [concept_infamy].",
@@ -27922,6 +28822,30 @@
  "un_court.3.t_moot": {
   "en": "A Case Struck Off",
   "es": "Un caso archivado"
+ },
+ "un_court.4.a": {
+  "en": "Let the ruling be carried out.",
+  "es": "Que se cumpla la sentencia."
+ },
+ "un_court.4.b": {
+  "en": "Our subject's land is not the court's to give away.",
+  "es": "La tierra de nuestro súbdito no es del tribunal para regalarla."
+ },
+ "un_court.4.d": {
+  "en": "The [concept_un_world_court] has found for [SCOPE.sCountry('un_crt_claimant').GetName] in its case against our subject, [SCOPE.sCountry('un_crt_holder').GetName]: the state [SCOPE.sCountry('un_crt_holder').GetName] holds in [SCOPE.sStateRegion('un_crt_region').GetName] should pass to [SCOPE.sCountry('un_crt_claimant').GetName]. [SCOPE.sCountry('un_crt_holder').GetName] has agreed to cede it, and the cession needs our consent. If we allow it, the state changes hands and [SCOPE.sCountry('un_crt_holder').GetName] is counted as having complied. If we forbid it, [SCOPE.sCountry('un_crt_holder').GetName] keeps the state and the defiance is ours. We lose standing and relations with [SCOPE.sCountry('un_crt_claimant').GetName], and for ten years [SCOPE.sCountry('un_crt_claimant').GetName] may move for a military mandate over the region against [SCOPE.sCountry('un_crt_holder').GetName] without the case it would otherwise need.",
+  "es": "El [concept_un_world_court] ha fallado a favor de [SCOPE.sCountry('un_crt_claimant').GetName] en su caso contra nuestro súbdito, [SCOPE.sCountry('un_crt_holder').GetName]: el estado que [SCOPE.sCountry('un_crt_holder').GetName] posee en [SCOPE.sStateRegion('un_crt_region').GetName] debe pasar a [SCOPE.sCountry('un_crt_claimant').GetName]. [SCOPE.sCountry('un_crt_holder').GetName] ha aceptado cederlo, y la cesión necesita nuestro consentimiento. Si lo permitimos, el estado cambia de manos y se considera que [SCOPE.sCountry('un_crt_holder').GetName] ha acatado la sentencia. Si lo prohibimos, [SCOPE.sCountry('un_crt_holder').GetName] conserva el estado y el desacato es nuestro. Perdemos posición y relaciones con [SCOPE.sCountry('un_crt_claimant').GetName], y durante diez años [SCOPE.sCountry('un_crt_claimant').GetName] puede solicitar un mandato militar sobre la región contra [SCOPE.sCountry('un_crt_holder').GetName] sin el caso que de otro modo necesitaría."
+ },
+ "un_court.4.f": {
+  "en": "\\\"I am the ambassador of [SCOPE.sCountry('un_crt_holder').GetName], and my government has sent me to tell yours what it has decided. The World Court found against us over [SCOPE.sStateRegion('un_crt_region').GetName]. My government does not mean to fight the judgment. It will hand the state to [SCOPE.sCountry('un_crt_claimant').GetName] and take the credit the Assembly gives for obeying. Under our arrangement with you, it cannot sign the transfer without your consent. If you refuse, the court's registry will write your country's name beside the defiance and not ours, but [SCOPE.sCountry('un_crt_claimant').GetName] may still ask the Assembly to authorize a war for land we hold. I am to wait here for your answer and take it to the registry.\\\"",
+  "es": "«Soy el embajador de [SCOPE.sCountry('un_crt_holder').GetName], y mi gobierno me ha enviado a comunicar al suyo lo que ha decidido. El Tribunal Mundial falló en nuestra contra sobre [SCOPE.sStateRegion('un_crt_region').GetName]. Mi gobierno no pretende combatir la sentencia. Entregará el estado a [SCOPE.sCountry('un_crt_claimant').GetName] y se llevará el crédito que la Asamblea concede por obedecer. Según nuestro acuerdo con ustedes, no puede firmar el traspaso sin su consentimiento. Si se niegan, el registro del tribunal escribirá el nombre de su país junto al desacato y no el nuestro, pero [SCOPE.sCountry('un_crt_claimant').GetName] aún podrá pedir a la Asamblea que autorice una guerra por una tierra que poseemos. Debo esperar aquí su respuesta y llevarla al registro.»"
+ },
+ "un_court.4.moot_tt": {
+  "en": "The ruling is moot: the disputed state in [SCOPE.sStateRegion('un_crt_region').GetName] has changed hands or become its holder's capital, or one of the parties no longer exists. Nothing changes hands, and the court strikes the case off its list.",
+  "es": "La sentencia carece de objeto: el estado en disputa de [SCOPE.sStateRegion('un_crt_region').GetName] ha cambiado de manos o se ha convertido en la capital de quien lo posee, o una de las partes ya no existe. Nada cambia de manos, y el tribunal retira el caso de su lista."
+ },
+ "un_court.4.t": {
+  "en": "[SCOPE.sCountry('un_crt_holder').GetName] Accepts the Court's Ruling",
+  "es": "[SCOPE.sCountry('un_crt_holder').GetName] acepta la sentencia del Tribunal"
  },
  "un_events.1.a": {
   "en": "Sign the Charter. We believe in this vision.",
@@ -28975,6 +29899,30 @@
   "en": "A Convention on the Settlement of Outer Space",
   "es": "Una convención sobre el asentamiento en el espacio exterior"
  },
+ "un_events.44.a": {
+  "en": "Table the convention.",
+  "es": "Presentar la convención."
+ },
+ "un_events.44.c": {
+  "en": "Keep the seabed open to our licenses.",
+  "es": "Mantener el lecho marino abierto a nuestras licencias."
+ },
+ "un_events.44.d": {
+  "en": "The delegates ask us to table a convention on the deep seabed. Its parties would take no new seabed licenses in any basin where mining has cost the fisheries more than a twentieth of their catch. The mines already built would keep working, and the parties would gain standing in the world for their restraint.",
+  "es": "Los delegados nos piden que presentemos una convención sobre los fondos marinos profundos. Sus partes no tomarían nuevas licencias del lecho marino en ninguna cuenca donde la minería haya costado a las pesquerías más de una veinteava parte de su captura. Las minas ya construidas seguirían funcionando, y las partes ganarían posición en el mundo por su contención."
+ },
+ "un_events.44.d_cause_basin": {
+  "en": "The plumes from the deep-sea mines have reached the fishing grounds, and in one ocean basin the catch has fallen by a twentieth or more. The coastal delegations are asking who will pay for the next twentieth.\\n\\n",
+  "es": "Las columnas de sedimento de las minas de aguas profundas han llegado a los caladeros, y en una cuenca oceánica la captura ha caído una veinteava parte o más. Las delegaciones costeras preguntan quién pagará la próxima veinteava parte.\\n\\n"
+ },
+ "un_events.44.f": {
+  "en": "\\\"The Area and its resources are the common heritage of mankind.\\\"\\n\\n— The United Nations Convention on the Law of the Sea, Article 136",
+  "es": "«La Zona y sus recursos son patrimonio común de la humanidad.»\\n\\n— Convención de las Naciones Unidas sobre el Derecho del Mar, artículo 136"
+ },
+ "un_events.44.t": {
+  "en": "A Convention on the Deep Seabed",
+  "es": "Una convención sobre los fondos marinos profundos"
+ },
  "un_events.5.a": {
   "en": "Enforce the sanctions strictly.",
   "es": "Aplicar las sanciones con rigor."
@@ -29455,6 +30403,10 @@
   "en": "[SCOPE.sCountry('un_vote_proposer').GetName] has proposed international sanctions against [ROOT.GetCountry.GetName] before the General Assembly. If they carry, we face trade and diplomatic penalties until they are lifted. We may vote against them, or vote for them and accept the censure: if they then carry, no sanctions are imposed, but accepting costs us prestige abroad and some approval at home.",
   "es": "[SCOPE.sCountry('un_vote_proposer').GetName] ha propuesto ante la Asamblea General sanciones internacionales contra [ROOT.GetCountry.GetName]. Si se aprueban, nos enfrentamos a penalizaciones comerciales y diplomáticas hasta que se levanten. Podemos votar en contra, o votar a favor y aceptar la censura: si entonces se aprueban, no se nos impone ninguna sanción, pero aceptarlas nos cuesta prestigio en el exterior y algo de aprobación en casa."
  },
+ "un_vote.1.d_seabed_conservation": {
+  "en": "[SCOPE.sCountry('un_vote_proposer').GetName] has proposed a convention on the deep seabed. A vote in favor commits our country to it: we would take no new seabed licenses in any basin whose fishing cost is over 5%, though our mines already built there would keep working, and our standing in the world would rise.",
+  "es": "[SCOPE.sCountry('un_vote_proposer').GetName] ha propuesto una convención sobre los fondos marinos profundos. Un voto a favor compromete a nuestro país: no tomaríamos nuevas licencias del lecho marino en ninguna cuenca cuyo coste pesquero supere el 5%, aunque nuestras minas ya construidas allí seguirían funcionando, y nuestra posición en el mundo subiría."
+ },
  "un_vote.1.d_space": {
   "en": "[SCOPE.sCountry('un_vote_proposer').GetName] has proposed an international space cooperation agreement, pooling resources and sharing research for the peaceful exploration of outer space. A vote in favor commits our country to its terms: the leader of the space race shares its progress with those far behind, and an armed station in orbit is condemned.",
   "es": "[SCOPE.sCountry('un_vote_proposer').GetName] ha propuesto un acuerdo internacional de cooperación espacial, que ponga en común recursos y comparta investigaciones para la exploración pacífica del espacio exterior. Un voto a favor compromete a nuestro país con sus términos: el líder de la carrera espacial comparte sus avances con quienes van muy por detrás, y se condena toda estación armada en órbita."
@@ -29602,6 +30554,10 @@
  "un_vote.1.t_sanctions": {
   "en": "International Sanctions Vote",
   "es": "Votación sobre sanciones internacionales"
+ },
+ "un_vote.1.t_seabed_conservation": {
+  "en": "Deep Seabed Conservation Convention Vote",
+  "es": "Votación de la Convención sobre la conservación de los fondos marinos profundos"
  },
  "un_vote.1.t_space": {
   "en": "Space Cooperation Resolution Vote",
@@ -29934,6 +30890,14 @@
  "un_vote.2.d_sanctions_passed_vetoed": {
   "en": "The sanctions resolution carried the General Assembly by simple majority and was vetoed in the [concept_un_security_council]. What remains is voluntary: members may apply measures of their own, nobody enforces them for the Assembly, and [SCOPE.sCountry('un_vote_target').GetName]'s trade and standing suffer less, for five years.",
   "es": "La resolución de sanciones salió adelante por mayoría simple en la Asamblea General y fue vetada en el [concept_un_security_council]. Lo que queda es voluntario: los miembros pueden aplicar medidas propias, nadie las hace cumplir en nombre de la Asamblea, y el comercio y la posición de [SCOPE.sCountry('un_vote_target').GetName] sufren menos, durante cinco años."
+ },
+ "un_vote.2.d_seabed_conservation_failed": {
+  "en": "The Deep Seabed Conservation Convention has failed to pass the General Assembly. Every basin stays open to new seabed licenses, whatever the fisheries pay.",
+  "es": "La Convención sobre la conservación de los fondos marinos profundos no ha obtenido la aprobación de la Asamblea General. Todas las cuencas siguen abiertas a nuevas licencias del lecho marino, sin importar lo que paguen las pesquerías."
+ },
+ "un_vote.2.d_seabed_conservation_passed": {
+  "en": "The General Assembly has adopted the Deep Seabed Conservation Convention, under the International Seabed Authority. Ratifying members take no new seabed licenses in a basin whose fishing cost is over 5%.",
+  "es": "La Asamblea General ha adoptado la Convención sobre la conservación de los fondos marinos profundos, bajo la Autoridad Internacional de los Fondos Marinos. Los miembros que la ratifican no toman nuevas licencias del lecho marino en una cuenca cuyo coste pesquero supera el 5%."
  },
  "un_vote.2.d_space_failed": {
   "en": "The Space Cooperation Resolution has failed to pass the General Assembly. The leading power in space is under no obligation to share its progress.",
