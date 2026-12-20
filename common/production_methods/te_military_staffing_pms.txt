@@ -14,8 +14,10 @@
 # (country_sailors_max_add is workforce_scaled, so it follows the share of the method's jobs filled). The surplus
 # levels the AI keeps are trimmed by te_military_staffing_on_actions.txt.
 #
-# The AI's choice among methods that make nothing is unobserved (scripting_best_practices.md § AI and Cost-Only
-# Buildings); TE_SELF_CHECK military_staff_methods reads it (docs/testing/military-staffing-playtest.md).
+# The AI takes up a method that makes nothing slowly and in part (scripting_best_practices.md § AI and Cost-Only
+# Buildings), so it is put on the best logistics method once a year (te_mil_logistics_switch,
+# te_military_staffing_effects.txt); TE_SELF_CHECK military_staff_switch reads whether the switch lasts
+# (docs/testing/military-staffing-playtest.md).
 
 # Army Logistics Center (pmg_army_logistics_center): vanilla's pm_basic_army_logistics_center is 60 laborers,
 # 30 bureaucrats and 10 officers a level.

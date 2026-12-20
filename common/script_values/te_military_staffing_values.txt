@@ -119,12 +119,12 @@ te_mil_naval_state_sailors = {
 
 # ---- Global, for the self-checks' log lines ----
 
-te_mil_sm_log_n_g = { value = global_var:te_mil_sm_log_n }
-te_mil_sm_log_cut_g = { value = global_var:te_mil_sm_log_cut }
-te_mil_sm_log_cut_share = {
-	value = te_mil_sm_log_cut_g
+te_mil_ls_n_g = { value = global_var:te_mil_ls_n }
+te_mil_ls_back_g = { value = global_var:te_mil_ls_back }
+te_mil_ls_back_share = {
+	value = te_mil_ls_back_g
 	divide = {
-		value = te_mil_sm_log_n_g
+		value = te_mil_ls_n_g
 		min = 1
 	}
 }
