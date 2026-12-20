@@ -7633,34 +7633,6 @@ def _pv_tile(g, pick) -> list:
     ]
 
 
-def _pv_or(exprs: list) -> str:
-    """One GUI Or over every expression, nested two at a time."""
-    expr = exprs[-1]
-    for e in reversed(exprs[:-1]):
-        expr = f"Or( {e}, {expr} )"
-    return expr
-
-
-def _pv_grid_sides(kind: str, grants: list, picks: dict, ind: str) -> list:
-    """A grid's privileges, then its liabilities, each under its label in rows of PV_TILES_A_ROW, at indent ind."""
-    out = []
-    for side, word in (("privilege", "priv"), ("liability", "liab")):
-        mine = [g for g in grants if g.side == side]
-        if not mine:
-            # a kind with grants of one side only (a bloc's before slice c3b) draws no empty label
-            continue
-        # a bloc's label is its own (te_rb_pvg_row_*): the frame's links the firms' concept of a privilege, which a
-        # container actor's page may not reach (test_pa_actor_reach.py, TextTest)
-        label = {"bloc": f"te_rb_pvg_row_{word}", "crim": f"te_crim_pvg_row_{word}"}.get(kind, f"te_pa_pvg_row_{word}")
-        out.append(f'{ind}te_pa_pv_grid_label = {{ blockoverride "label_text" {{ text = "{label}" }} }}')
-        for at in range(0, len(mine), PV_TILES_A_ROW):
-            out += [f"{ind}flowcontainer = {{", f"{ind}\tdirection = horizontal", f"{ind}\tspacing = 8", ""]
-            for g in mine[at:at + PV_TILES_A_ROW]:
-                out += [ind[2:] + line if line else line for line in _pv_tile(g, picks[g.id])]
-            out.append(f"{ind}}}")
-    return out
-
-
 # Tiles a row of the grant picker: the card is 480 wide, four tiles of 114 with 8 between (te_pa_pv_tile). Eight
 # privileges a side (the owner, 2026-12-08) take two rows.
 PV_TILES_A_ROW = 4
@@ -7680,18 +7652,20 @@ def render_pv_picker_gui() -> str:
                 f"{PV_TILES_A_ROW}.",
                 f"\ttype te_pa_pv_grid_{kind} = flowcontainer {{", "\t\tdirection = vertical", "\t\tignoreinvisible = yes",
                 "\t\tspacing = 4", ""]
-        shown = cfg.PV_GRID_SHOWN.get(kind)
-        first = [g for g in grants if shown is None or g.id in shown]
-        rest = [g for g in grants if shown is not None and g.id not in shown]
-        out += _pv_grid_sides(kind, first, picks, "\t\t")
-        if rest:
-            # brief item 9: the rest behind a More row, open on a click or while any of them is held
-            held_any = _pv_or([_pv_tile_held(g) for g in rest])
-            out += ["", "\t\tte_pa_pv_more_row = {}", "\t\tflowcontainer = {",
-                    f"\t\t\tvisible = \"[Or( GetVariableSystem.Exists('te_pa_pv_more_open'), {held_any} )]\"",
-                    "\t\t\tdirection = vertical", "\t\t\tignoreinvisible = yes", "\t\t\tspacing = 4", ""]
-            out += _pv_grid_sides(kind, rest, picks, "\t\t\t")
-            out.append("\t\t}")
+        for side, word in (("privilege", "priv"), ("liability", "liab")):
+            mine = [g for g in grants if g.side == side]
+            if not mine:
+                # a kind with grants of one side only (a bloc's before slice c3b) draws no empty label
+                continue
+            # a bloc's label is its own (te_rb_pvg_row_*): the frame's links the firms' concept of a privilege, which a
+            # container actor's page may not reach (test_pa_actor_reach.py, TextTest)
+            label = {"bloc": f"te_rb_pvg_row_{word}", "crim": f"te_crim_pvg_row_{word}"}.get(kind, f"te_pa_pvg_row_{word}")
+            out.append(f'\t\tte_pa_pv_grid_label = {{ blockoverride "label_text" {{ text = "{label}" }} }}')
+            for at in range(0, len(mine), PV_TILES_A_ROW):
+                out += ["\t\tflowcontainer = {", "\t\t\tdirection = horizontal", "\t\t\tspacing = 8", ""]
+                for g in mine[at:at + PV_TILES_A_ROW]:
+                    out += _pv_tile(g, picks[g.id])
+                out.append("\t\t}")
         out += ["\t}", ""]
         out += [f"\t### The popup's sections for a {kind}'s grants: the one the key names shows.",
                 f"\ttype te_pa_pv_popup_{kind} = flowcontainer {{", "\t\tdirection = vertical", "\t\tignoreinvisible = yes",

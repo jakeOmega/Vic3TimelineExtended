@@ -957,9 +957,7 @@ A **privilege** is a standing arrangement that favors one firm or
 organization, and a **liability** one that restrains it. Each actor's page has
 a Privileges and Liabilities card with a tile for each grant, lit while the
 actor holds it and marked Available in green or Unavailable in red by whether
-you can act on it now. On a firm's card the grants an AI government
-never makes (ten of the sixteen) sit behind a More Grants row, which opens on a
-click and shows anyway while the firm holds any of them. Click a tile to see what the grant would do under your laws, in
+you can act on it now. Click a tile to see what the grant would do under your laws, in
 three parts (on granting, each year while it holds and as it ages), with
 today's figures beside the figures with the grant in force, and the buttons
 that grant, impose, revoke and lift it. A tile's name can differ from the
@@ -1264,7 +1262,8 @@ Regulated Utilities, Dirigiste Policy) captures the regulator for 5
 Connections, then buys and keeps its strength with Connections. The captured
 regulator cuts the chance of finding proof against the cartel by its strength in
 percent; it is secret, and is exposed much the same way, more often under
-Freedom of Information (5 points) and Open Government (10), less often under
+Freedom of Information (5 points) and Open Government (10), and for the
+leader of a bloc with Rule of Experts III to V (2 to 5), less often under
 State Secrets (10). While you enact a law that would
 outlaw its cartel, the firm spends 20 Connections a year to give the enactment
 a setback, never the setback that would make it fail.

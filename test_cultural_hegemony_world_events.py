@@ -111,10 +111,19 @@ class BidTests(unittest.TestCase):
         self.assertEqual(bid.count("value = ch_we_$E$_quality\n"), 2)
 
     def test_the_draw_is_weighted_by_the_stored_weight(self):
+        """A random_country weight rejects var: (Jake's log after #2810), so each bidder rolls its share of the weight
+        not yet passed over: w1/W, w2/(W - w1), ... gives every bidder w/W."""
         tick = block(read(EFFECTS), "ch_we_tick")
-        self.assertRegex(tick, r"(?s)random_country = \{\s*limit = \{ has_variable = ch_we_\$E\$_bid \}\s*weight = \{\s*base = 1\s*"
-                               r"modifier = \{\s*trigger = \{ has_variable = ch_we_\$E\$_w \}\s*add = var:ch_we_\$E\$_w\s*\}\s*\}\s*save_scope_as = ch_we_winner")
-        # a weight modifier needs its trigger, or the engine drops it at load (#2810)
+        self.assertNotIn("weight = {", tick)
+        self.assertIn("change_global_variable = { name = ch_we_draw_left add = var:ch_we_$E$_w }", tick)
+        self.assertRegex(tick, r"(?s)name = ch_we_draw_pct\s*value = \{\s*value = var:ch_we_\$E\$_w\s*"
+                               r"divide = global_var:ch_we_draw_left\s*multiply = 100\s*\}")
+        self.assertRegex(tick, r"(?s)random = \{\s*chance = ch_we_draw_chance\s*"
+                               r"set_global_variable = \{ name = ch_we_draw_pick value = this \}\s*\}")
+        self.assertIn("change_global_variable = { name = ch_we_draw_left subtract = var:ch_we_$E$_w }", tick)
+        self.assertIn("global_var:ch_we_draw_pick = { save_scope_as = ch_we_winner }", tick)
+        chance = block(read(VALUES), "ch_we_draw_chance")
+        self.assertIn("value = var:ch_we_draw_pct", chance)
 
     def test_quality_counts_the_suited_specialties_and_recent_hosting(self):
         values = read(VALUES)
