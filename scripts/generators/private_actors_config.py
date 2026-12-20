@@ -410,7 +410,7 @@ ORG_RECORD_STATE_FLAGS: tuple = ("te_pa_org_ban_free", "te_pa_org_ai_supp")
 # row as te_pa_r_ml_<term>, so the hover adds up to te_pa_mil before its 0-100 clamp.
 ORG_MIL_TERMS: tuple = (
     "base", "temper", "voice_ideo", "griev", "lockout", "activism", "loyalty", "friction", "enacting", "repress",
-    "outrage", "hardship", "share", "demand", "recog", "burden", "grant", "deal", "favor", "posture", "defeat",
+    "outrage", "hardship", "share", "demand", "recog", "burden", "grant", "deal", "favor", "defeat",
     "convict", "warming", "foreign",
 )
 # An organization's holdings' ceiling terms (the play-test notes' U3), in the order of their lists te_pa_ct_terms_<h>
@@ -640,7 +640,7 @@ MA_DERIVED_FIELDS: tuple = (
 # in the same definition).
 MA_STAGED_FIELDS: tuple = (
     "te_pa_conn_new", "te_pa_fv_new", "te_pa_inc_amt", "te_pa_st_q0",
-    # Favor's grace (F3 of the 2026-12-07 play-test feedback): Favored's point, which doesn't restart it (te_pa_fv_turn)
+    # Favor's grace (F3 of the 2026-12-07 play-test feedback): the privileges' drift, which doesn't restart it (te_pa_fv_turn)
     "te_pa_fv_quiet",
     # organizations (A1a): the stage a change moves from and to, its reason and its ledger line's code, while
     # te_pa_org_stage_set runs
@@ -1423,10 +1423,14 @@ CONDITIONS = {
     "utility": "OR = { var:te_pa_g_f_infrastructure ?= 1 var:te_pa_g_f_power ?= 1 }",
     "favored": "var:te_pa_posture ?= 1",
     "not_favored": "NOT = { var:te_pa_posture ?= 1 }",
-    # the privileges spec § 4.5: the Dirigiste stance row counts a National Champion as Favored, so a Restrained
-    # champion still supports the law that makes its cartel lawful
-    "favored_or_champ": "OR = { var:te_pa_posture ?= 1 has_variable = te_pa_pv_champ }",
-    "neither_favored_nor_champ": "NOT = { var:te_pa_posture ?= 1 } NOT = { has_variable = te_pa_pv_champ }",
+    # the Dirigiste stance row: a firm tied to the state by a privilege (a National Champion, a procurement contract
+    # or a council seat) backs the law that favors such firms, whatever its posture (the owner, 2026-12-19: posture
+    # stays one-dimensional, so it no longer moves a firm's stance)
+    "state_tied": "OR = { has_variable = te_pa_pv_champ has_variable = te_pa_pv_proc has_variable = te_pa_pv_seat }",
+    "not_state_tied": (
+        "NOT = { has_variable = te_pa_pv_champ } NOT = { has_variable = te_pa_pv_proc } "
+        "NOT = { has_variable = te_pa_pv_seat }"
+    ),
     "lab": "has_variable = te_pa_lab var:te_pa_lab > 0",
     "patent_pool": "has_variable = te_pa_lab var:te_pa_lab >= te_pa_gen_patent_pool_lab",
     "behind_no_lab": (
@@ -1912,11 +1916,12 @@ LAW_TABLE = {
             ),
         ),
         "law_dirigisme": row(
-            when(("big", "favored_or_champ"), 2), when(("small", "favored_or_champ"), 1),
-            when(("big", "neither_favored_nor_champ"), -2), when(("small", "neither_favored_nor_champ"), -1),
+            when(("big", "state_tied"), 2), when(("small", "state_tied"), 1),
+            when(("big", "not_state_tied"), -2), when(("small", "not_state_tied"), -1),
             why=(
                 "A cartel legal for a National Champion only, others as under Antitrust Enforcement (§ 6.2; the "
-                "privileges spec § 4.5); a Favored firm counts on being named one. Government dividends +10% taken "
+                "privileges spec § 4.5); a firm the state already ties to itself (National Champion, procurement "
+                "contract, council seat) backs it. Government dividends +10% taken "
                 "from every company, export advantage +10%."
             ),
         ),

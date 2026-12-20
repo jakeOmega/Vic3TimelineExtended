@@ -186,14 +186,14 @@ class WriterTest(unittest.TestCase):
         self.assertIn("FROM = te_pa_fv TO = te_pa_r_fv ", sync)
         self.assertIn("te_pa_tally_move = { K = fv_earned }", flat(block(CORE_EFFECTS, "te_pa_tally_year")))
 
-    def test_the_fade_and_favoreds_point_at_the_turn(self):
+    def test_the_fade_at_the_turn_and_no_point_for_favored(self):
         n = numbers()
         self.assertEqual(n["te_pa_favor_fade"], 0.05)
-        self.assertEqual(n["te_pa_favor_posture"], 1)
         turn = flat(block(FX, "te_pa_fv_turn"))
         self.assertIn("te_pa_favor_set = { BY = te_pa_fv_by_fade WHY = fade }", turn)
-        # the privileges spec (§ 5.4): Favored's point builds to the actor's own resting level
-        self.assertIn("var:te_pa_posture ?= 1 te_pa_v_fv < te_pa_fv_rest_value", turn)
+        # the owner, 2026-12-19: the Favored posture earns no Favor, so no one favors an actor to bank it
+        self.assertNotIn("te_pa_favor_posture", n)
+        self.assertNotIn("var:te_pa_posture", turn)
         core_turn = flat(block(CORE_EFFECTS, "te_pa_turn"))
         self.assertLess(core_turn.index("te_pa_drop = { VAR = te_pa_cm_open_year }"), core_turn.index("te_pa_fv_turn = yes"))
 
@@ -204,8 +204,7 @@ class FadeGraceTest(unittest.TestCase):
     def test_the_numbers(self):
         n = numbers()
         self.assertEqual((n["te_pa_favor_rest"], n["te_pa_favor_grace_years"]), (20, 10))
-        # the resting level is the level Favored's point builds to, so a Favored firm's point never fades away; the
-        # privileges spec (§ 5.4) raises an actor's own by its Entrenchment, from F3's 20 with none
+        # the resting level is the level the privileges' drift builds to; the privileges spec (§ 5.4) raises an actor's own by its Entrenchment, from F3's 20 with none
         own = flat(block("common/script_values/te_pa_pv_values.txt", "te_pa_fv_rest_value"))
         self.assertTrue(own.endswith("add = te_pa_favor_rest"), own)
         self.assertIn("limit = { te_pa_gen_pv_entr_value <= 1 } multiply = 15", own)
@@ -237,11 +236,10 @@ class FadeGraceTest(unittest.TestCase):
         # the stamp comes after Favor is written, so the grace never reads a half-made change
         self.assertLess(writer.index("name = te_pa_fv value ="), writer.index("name = te_pa_fv_touch"))
 
-    def test_favoreds_point_does_not_restart_the_grace(self):
+    def test_the_drift_does_not_restart_the_grace(self):
         turn = flat(block(FX, "te_pa_fv_turn"))
         self.assertIn("set_variable = { name = te_pa_fv_quiet value = 1 } "
-                      "te_pa_favor_set = { BY = te_pa_favor_posture WHY = earned } "
-                      "remove_variable = te_pa_fv_quiet", turn)
+                      "te_pa_favor_set = { BY = te_pa_pv_fv_drift_value", turn)
         # the flag is set nowhere else, so every other earn restarts the grace
         sets = [p.name for p in te_files("common", "events") if "name = te_pa_fv_quiet" in read(p.relative_to(ROOT))]
         self.assertEqual(sets, ["te_pa_favor_effects.txt", "te_pa_pv_effects.txt"])
@@ -1020,7 +1018,7 @@ class RuleAndClearTest(unittest.TestCase):
         written = {w.replace("$S$", "out") for w in written if "$WHY$" not in w}
         transient = {"te_pa_fv_new", "te_pa_fv_g", "te_pa_fv_law", "te_pa_fv_lg", "te_pa_fv_n", "te_pa_fv_line_law",
                      "te_pa_fv_paid"}
-        # F3 of the 2026-12-07 play-test feedback: Favored's point's flag, removed in the same effect (te_pa_fv_turn)
+        # F3 of the 2026-12-07 play-test feedback: the quiet-earn flag, removed in the same effect (te_pa_fv_turn)
         transient |= {"te_pa_fv_quiet"}
         # the scandal's two are the country's, not the firm's: its refresh drops them once its month has passed
         # (MarkAndScandalTest), and a rule-off keeps them for the resume

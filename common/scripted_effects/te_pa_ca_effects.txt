@@ -212,7 +212,7 @@ te_pa_ca_seat = {
 # Container actor scope, te_pa_ca_monthly's walk (scope:te_pa_home its country), once a year as a firm's turn.
 # Grievance's year of fading; the home Banking Cycle and the seat written to the record; an AI government's posture
 # (te_pa_ai_posture, shared: it reads te_pa_ig_gov and te_pa_ig_marginal, 0 until a type gives it a group); Favor's
-# turn (its fade and Favored's point: the tariffs a firm earns Favor by are the firm's, te_pa_fv_turn); the turn
+# turn (its fade: the tariffs a firm earns Favor by are the firm's, te_pa_fv_turn); the turn
 # counted; the year's tallies moved (te_pa_tally_year, its own income among them); the row. A type's own turn (its
 # condition, goal and verb) goes at the mark below.
 te_pa_ca_turn = {

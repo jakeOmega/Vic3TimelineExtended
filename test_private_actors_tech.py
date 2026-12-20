@@ -596,15 +596,17 @@ class WeightAndPostureTest(unittest.TestCase):
         self.assertEqual(set(re.findall(r"has_law = law_type:(\w+)", trig)),
                          {"law_no_ip_protection", "law_state_intellectual_property"})
 
-    def test_the_state_first_is_favored_or_state_ip(self):
+    def test_the_state_first_is_state_ip_not_posture(self):
+        """The owner, 2026-12-19: posture stays one-dimensional, so a Favored firm's research no longer goes to the
+        state's technology first."""
         text = (ROOT / TECH_TRIGGERS).read_text(encoding="utf-8-sig")
         body = text[text.index("te_pa_rs_state_first = {"):]
         body = body[:body.index("\n}\n")]
-        self.assertIn("var:te_pa_posture ?= 1", body)
+        self.assertNotIn("te_pa_posture", body)
         self.assertIn("law_state_intellectual_property", body)
         loc = (ROOT / "localization/english/te_miscellaneous_l_english.yml").read_text(encoding="utf-8-sig")
         favored = re.search(r"(?m)^ te_pa_posture_favored_does_tt:0 (.*)$", loc).group(1)
-        self.assertIn("research", favored)
+        self.assertNotIn("research", favored)
 
 
 class ChecksTest(unittest.TestCase):

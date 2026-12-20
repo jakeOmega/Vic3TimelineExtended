@@ -19396,22 +19396,18 @@ te_pa_org_ml_top1_c = {
 	}
 	text = {
 		trigger = { var:te_pa_r_ml_top1 ?= 20 }
-		localization_key = te_pa_org_ml_name_posture
-	}
-	text = {
-		trigger = { var:te_pa_r_ml_top1 ?= 21 }
 		localization_key = te_pa_org_ml_name_defeat
 	}
 	text = {
-		trigger = { var:te_pa_r_ml_top1 ?= 22 }
+		trigger = { var:te_pa_r_ml_top1 ?= 21 }
 		localization_key = te_pa_org_ml_name_convict
 	}
 	text = {
-		trigger = { var:te_pa_r_ml_top1 ?= 23 }
+		trigger = { var:te_pa_r_ml_top1 ?= 22 }
 		localization_key = te_pa_org_ml_name_warming
 	}
 	text = {
-		trigger = { var:te_pa_r_ml_top1 ?= 24 }
+		trigger = { var:te_pa_r_ml_top1 ?= 23 }
 		localization_key = te_pa_org_ml_name_foreign
 	}
 	text = {
@@ -19498,22 +19494,18 @@ te_pa_org_ml_top2_c = {
 	}
 	text = {
 		trigger = { var:te_pa_r_ml_top2 ?= 20 }
-		localization_key = te_pa_org_ml_name_posture
-	}
-	text = {
-		trigger = { var:te_pa_r_ml_top2 ?= 21 }
 		localization_key = te_pa_org_ml_name_defeat
 	}
 	text = {
-		trigger = { var:te_pa_r_ml_top2 ?= 22 }
+		trigger = { var:te_pa_r_ml_top2 ?= 21 }
 		localization_key = te_pa_org_ml_name_convict
 	}
 	text = {
-		trigger = { var:te_pa_r_ml_top2 ?= 23 }
+		trigger = { var:te_pa_r_ml_top2 ?= 22 }
 		localization_key = te_pa_org_ml_name_warming
 	}
 	text = {
-		trigger = { var:te_pa_r_ml_top2 ?= 24 }
+		trigger = { var:te_pa_r_ml_top2 ?= 23 }
 		localization_key = te_pa_org_ml_name_foreign
 	}
 	text = {

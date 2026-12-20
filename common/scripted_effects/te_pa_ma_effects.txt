@@ -32,7 +32,7 @@
 
 # Political movement scope, te_pa_monthly's movement walk (scope:te_pa_home its country), once a year as a firm's turn.
 # Grievance's year of fading; the readings above written to the record; an AI government's posture (te_pa_ai_posture,
-# shared: it reads te_pa_ig_gov and te_pa_ig_marginal as a firm's); Favor's turn (its fade and Favored's point; the
+# shared: it reads te_pa_ig_gov and te_pa_ig_marginal as a firm's); Favor's turn (its fade; the
 # tariff a firm earns Favor by is the firm's, te_pa_fv_turn); no goal and no verb yet (S5 brings labor's, with goal
 # codes from 301); what its moves leave rolled over to points (te_pa_strength_rollover: it holds no holding yet, so it
 # buys none); the turn counted; the year's tallies moved (te_pa_tally_year, its dues among them); the row. Its own

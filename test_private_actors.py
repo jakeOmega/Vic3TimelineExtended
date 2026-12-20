@@ -895,7 +895,12 @@ class FavoredRivalTest(unittest.TestCase):
         self.assertEqual(slow, 0.5)
         self.assertIn("the firm's Connections grow at half the pace", restrained)
         self.assertIn(f"every holding except its cartel is {ceiling} higher", favored)
-        self.assertIn(f"every holding except its cartel is {ceiling} lower", restrained)
+        self.assertIn(f"every holding, its cartel's included, is {ceiling} lower", restrained)
+        # the cartel's line, and a Restrained firm's above it (the owner, 2026-12-19)
+        trust = (ROOT / "common/script_values/te_pa_trust_values.txt").read_text(encoding="utf-8-sig")
+        share = float(re.search(r"(?m)^te_pa_cartel_share = ([\d.]+)", trust).group(1))
+        add = float(re.search(r"(?m)^te_pa_cartel_restrained_add = ([\d.]+)", trust).group(1))
+        self.assertIn(f"only at Market Power {round((share + add) * 100)}, not {round(share * 100)}", restrained)
 
 
 class OrderByTest(unittest.TestCase):
