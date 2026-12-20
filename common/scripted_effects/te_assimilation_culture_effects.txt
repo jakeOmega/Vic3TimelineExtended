@@ -91,6 +91,19 @@
 #                         receivers from then until te_hc_redirect_flows clears it
 #   te_hc_acc, te_hc_flow, te_hc_pool   working values of the receivers and the redirect
 #   te_hc_best, te_hc_cnt, te_hc_here, te_hc_done   working values of the helpers
+# State variables, the pass's one record, for the pop panel
+# (gui/00_te_pop_details.gui), since the engine's own assimilation icon never
+# shows this step and a pop takes no variables. Each state the pass walks is
+# cleared first (te_hc_clear_record), as is every incorporated state of the
+# country where nothing can convert; then, where the state has a host:
+#   te_hc_host_rec        the host (culture)
+#   te_hc_rec_share       the share of the rate a pop joining the host gets:
+#                         1 under Unrestricted, te_hc_cross otherwise
+#   te_hc_shown           list: the cultures with pops the pass moved into the
+#                         host this year (bridges, the heritage step, the redirect)
+#   te_hc_shown_lang      list: those with pops it moved by the language step
+# te_hc_mark_pop adds a converted pop's culture to one list. The panel reads
+# the rate live (te_hc_gui_people).
 # Temporary scopes: te_hc_owner (country), te_hc_state, te_hc_host,
 # te_hc_capital, te_hc_capital_host, te_hc_cand, te_hc_shared_state,
 # te_hc_bridge_from and te_hc_bridge_to (a culture and the primary culture it is
@@ -192,6 +205,18 @@ te_hc_yearly_country = {
 			}
 			set_local_variable = { name = te_hc_can value = 0 }
 		}
+		# Last year's record goes from every state; the walk below writes this
+		# year's (te_hc_clear_record).
+		every_scope_state = {
+			limit = {
+				OR = {
+					has_variable_list = te_hc_shown
+					has_variable_list = te_hc_shown_lang
+					has_variable = te_hc_host_rec
+				}
+			}
+			te_hc_clear_record = yes
+		}
 		if = {
 			limit = { local_var:te_hc_can = 1 }
 			every_scope_state = {
@@ -252,9 +277,11 @@ te_hc_state_pass = {
 	save_temporary_scope_as = te_hc_state
 	set_local_variable = { name = te_hc_has_host value = 0 }
 	set_local_variable = { name = te_hc_has_targets value = 0 }
+	te_hc_clear_record = yes
 	te_hc_pick_host = yes
 	if = {
 		limit = { local_var:te_hc_has_host = 1 }
+		te_hc_record_host = yes
 		if = {
 			limit = { local_var:te_hc_mode = 1 }
 			te_hcg_save_targets = yes
@@ -461,6 +488,58 @@ te_hc_keep_local = {
 		set_local_variable = { name = te_hc_has_local_$G$ value = local_var:te_hc_here }
 	}
 }
+# te_hc_mark_pop (pop scope; LIST, te_hc_shown or te_hc_shown_lang): the
+# pop's culture onto that list of the state's record, once, just before the
+# pass converts some of its people.
+te_hc_mark_pop = {
+	culture = { save_temporary_scope_as = te_hc_mark_c }
+	scope:te_hc_state = {
+		if = {
+			limit = {
+				NAND = {
+					has_variable_list = $LIST$
+					is_target_in_variable_list = { name = $LIST$ target = scope:te_hc_mark_c }
+				}
+			}
+			add_to_variable_list = { name = $LIST$ target = scope:te_hc_mark_c }
+		}
+	}
+}
+
+# te_hc_clear_record (state scope): the record of te_hc_mark_pop and
+# te_hc_record_host removed, before a state's pass and in every state of a
+# country where nothing converts, so the panel never shows a past year's.
+te_hc_clear_record = {
+	if = {
+		limit = { has_variable_list = te_hc_shown }
+		clear_variable_list = te_hc_shown
+	}
+	if = {
+		limit = { has_variable_list = te_hc_shown_lang }
+		clear_variable_list = te_hc_shown_lang
+	}
+	if = {
+		limit = { has_variable = te_hc_host_rec }
+		remove_variable = te_hc_host_rec
+	}
+	if = {
+		limit = { has_variable = te_hc_rec_share }
+		remove_variable = te_hc_rec_share
+	}
+}
+
+# te_hc_record_host (state scope, a host found): the host and the share of the
+# rate a pop joining it gets, for the panel.
+te_hc_record_host = {
+	set_variable = { name = te_hc_host_rec value = scope:te_hc_host }
+	set_variable = { name = te_hc_rec_share value = 1 }
+	if = {
+		limit = { NOT = { local_var:te_hc_mode = 2 } }
+		set_variable = { name = te_hc_rec_share value = local_var:te_hc_cross }
+	}
+}
+
+
 
 # ---- The conversion ----
 
@@ -484,6 +563,7 @@ te_hc_convert_pop = {
 				local_var:te_hc_has_bridged = 1
 				te_hc_pop_bridged = yes
 			}
+			te_hc_mark_pop = { LIST = te_hc_shown }
 			change_pop_culture = { target = scope:te_hc_host value = te_hc_pop_step }
 			set_local_variable = { name = te_hc_done value = 1 }
 		}
@@ -553,10 +633,12 @@ te_hc_convert_pop = {
 			}
 			if = {
 				limit = { local_var:te_hc_mode = 2 }
+				te_hc_mark_pop = { LIST = te_hc_shown }
 				change_pop_culture = { target = scope:te_hc_host value = te_hc_pop_step }
 			}
 			else_if = {
 				limit = { local_var:te_hc_cross > 0 }
+				te_hc_mark_pop = { LIST = te_hc_shown }
 				change_pop_culture = { target = scope:te_hc_host value = te_hc_pop_cross_step }
 			}
 		}
@@ -579,6 +661,7 @@ te_hc_language_step = {
 		}
 		if = {
 			limit = { local_var:te_hc_has_local_$G$ > 0 }
+			te_hc_mark_pop = { LIST = te_hc_shown_lang }
 			change_pop_culture = { target = scope:te_hc_l_$G$ value = te_hc_pop_step }
 			set_local_variable = { name = te_hc_done value = 1 }
 			set_local_variable = { name = te_hc_into_$G$ value = 1 }
@@ -589,6 +672,7 @@ te_hc_language_step = {
 				exists = scope:te_hc_t_$G$
 				scope:te_hc_t_$G$ = { shares_language_trait_with_culture = scope:te_hc_host }
 			}
+			te_hc_mark_pop = { LIST = te_hc_shown_lang }
 			change_pop_culture = { target = scope:te_hc_t_$G$ value = te_hc_pop_step }
 			set_local_variable = { name = te_hc_done value = 1 }
 			set_local_variable = { name = te_hc_into_$G$ value = 2 }
@@ -825,6 +909,7 @@ te_hc_redirect = {
 					NOT = { is_pop_type = slaves }
 					te_hc_pop_receives = { G = $G$ }
 				}
+				te_hc_mark_pop = { LIST = te_hc_shown }
 				change_pop_culture = { target = scope:te_hc_host value = te_hc_redirect_step }
 			}
 		}

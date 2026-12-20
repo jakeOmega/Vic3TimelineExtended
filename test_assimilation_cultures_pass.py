@@ -445,6 +445,7 @@ class Interp:
         self.walks = []         # (iterator, scope walked, effects running, scope stack)
         self.callstack = []
         self.after = {}         # effect name -> fn(interp, stack), run when that effect returns
+        self.vars = {}          # (state, name) -> the scope it names or the value it held when set
 
     # -- entry points --
 
@@ -533,6 +534,12 @@ class Interp:
             item = self.resolve(target.value, stack, reading=True)
             if item not in members:
                 members.append(item)
+        elif k == "set_variable":
+            self.set_variable(n, stack)
+        elif k == "remove_variable":
+            if (cur, n.value) not in self.vars:
+                raise ScriptBug(f"remove_variable = {n.value} on a {self.ent(cur).kind} with no such variable")
+            del self.vars[(cur, n.value)]
         elif k == "clear_variable_list":
             if (cur, n.value) not in self.lists:
                 raise ScriptBug(f"clear_variable_list = {n.value} on a {self.ent(cur).kind} with no such list")
@@ -565,6 +572,21 @@ class Interp:
                 or target.children is not None or value.children is not None or not target.value.startswith("scope:")):
             raise NotModeled(f"change_pop_culture in a form other than {{ target = scope:X value = <value name> }}: {n!r}")
         self.conversions.append((cur, target.value, self.saved.get(target.value[len("scope:"):]), value.value))
+
+    def set_variable(self, n, stack):
+        """Only the pass's record for the pop panel: a variable on a state (te_hc_record_host), holding a saved
+        culture, a local or a number, read as it stands when set. The engine refuses variables on a pop."""
+        cur = stack[-1]
+        if self.ent(cur).kind != "state":
+            raise ScriptBug(f"set_variable in {self.ent(cur).kind} scope (a pop takes no variables)")
+        name, value = n.child("name"), n.child("value")
+        if n.children is None or len(n.children) != 2 or None in (name, value) or value.children is not None:
+            raise NotModeled(f"set_variable in a form other than {{ name = X value = Y }}: {n!r}")
+        if value.value.startswith("scope:"):
+            held = self.resolve(value.value, stack, reading=True)
+        else:
+            held = self.operand(value, stack)
+        self.vars[(cur, name.value)] = held
 
     def add_acceptance(self, n, stack):
         cur = stack[-1]
@@ -695,6 +717,8 @@ class Interp:
             return True
         if k == "has_variable_list":
             return (stack[-1], n.value) in self.lists
+        if k == "has_variable":
+            return (stack[-1], n.value) in self.vars
         if k == "is_target_in_variable_list":
             name, target = (n.child("name"), n.child("target")) if n.children else (None, None)
             if name is None or target is None or len(n.children) != 2:
@@ -865,7 +889,7 @@ class Interp:
         *path, last = token.split(".")
         if path and not is_scope_path(".".join(path)):
             return False
-        return last.startswith("modifier:") or last in VALUE_READS or self.is_value_name(last)
+        return last.startswith(("modifier:", "var:")) or last in VALUE_READS or self.is_value_name(last)
 
     def read_value(self, token, stack):
         if token is None:
@@ -901,6 +925,13 @@ class Interp:
             return vanilla_values()[name]
         if name.startswith("modifier:"):
             return self.world.modifier(e.id, name[len("modifier:"):])
+        if name.startswith("var:"):
+            key = (e.id, name[len("var:"):])
+            if e.kind != "state":
+                raise ScriptBug(f"{name} read on a {e.kind}, which takes no variables")
+            if key not in self.vars:
+                raise ScriptBug(f"a read of the unset variable {name} on {e.id}")
+            return float(self.vars[key])
         m = _DELTA_READ.fullmatch(name)
         if m:
             if e.kind != "state":
@@ -2346,6 +2377,80 @@ class NamesNoCultureTest(unittest.TestCase):
                     text = text.replace(f"cu:{cfg.SENTINEL}", "the_sentinel")
                 self.assertNotIn("cu:", text)
                 self.assertEqual(named_cultures(text), set())
+
+
+class StateRecordTest(unittest.TestCase):
+    """The pass's record for the pop panel (gui/00_te_pop_details.gui). The define keeps the engine from naming a
+    target across heritage groups, so the panel's assimilation icon never showed the yearly step: a Workshop player
+    (2026-12-20) read Vietnamese and Gujarati pops in the United States as never becoming American. A pop takes no
+    variables (in game, 2026-12-20: "This scope doesn't support variables. Scope: Pop"), so each state the pass walks
+    keeps the host (te_hc_host_rec), the share of the rate for joining it (te_hc_rec_share) and two lists of the
+    cultures it moved this year, into the host (te_hc_shown) or by the language step (te_hc_shown_lang). Every state
+    of the country loses last year's record first."""
+
+    def usa(self, acceptance=50.0, size=30000, homeland=False, allowed=STATUSES, state_mult=-0.5, mode=2):
+        w = World(mode=mode)
+        w.culture("C_AM", "european", "l_english")
+        w.culture("C_VN", "southeast_asian", "l_vietnamese", homelands={"R_S1"} if homeland else {"R_VN"})
+        w.country("OWNER", ["C_AM"], capital="S1", modifiers=country_modifiers(allowed=allowed))
+        w.state("S1", "OWNER", modifiers={STATE_MULT: state_mult})
+        w.pop("AM", "S1", "C_AM", size=100000)
+        w.pop("VN", "S1", "C_VN", size=size, acceptance=acceptance)
+        return w
+
+    def run_pass(self, world, before=None):
+        interp = Interp(script(), world)
+        interp.lists.update(before or {})
+        interp.run_effect("te_hc_yearly_country", ["OWNER"])
+        return interp
+
+    def test_every_conversion_marks_the_pops_culture_first(self):
+        lines = code(EFFECTS).splitlines()
+        calls = [i for i, line in enumerate(lines) if "change_pop_culture" in line]
+        self.assertTrue(calls)
+        for i in calls:
+            target = re.search(r"target = scope:(\S+) ", lines[i]).group(1)
+            mark = re.search(r"^\s*te_hc_mark_pop = \{ LIST = (\S+) \}$", lines[i - 1])
+            with self.subTest(line=lines[i].strip()):
+                self.assertIsNotNone(mark, "the line before a conversion is its te_hc_mark_pop")
+                want = "te_hc_shown" if target == "te_hc_host" else "te_hc_shown_lang"
+                self.assertEqual(mark.group(1), want)
+
+    def test_no_variable_is_set_on_a_pop(self):
+        self.assertNotRegex(code(EFFECTS), r"te_hc_into\b(?!_)|te_hc_frac")
+        interp = self.run_pass(self.usa())
+        self.assertTrue(all(interp.ent(e).kind == "state" for e, _ in interp.vars))
+
+    def test_a_vietnamese_pop_in_an_american_state_is_recorded_under_the_host(self):
+        interp = self.run_pass(self.usa())
+        self.assertEqual([(who, saved) for who, _, saved, _ in interp.conversions], [("VN", "C_AM")])
+        self.assertEqual(interp.lists[("S1", "te_hc_shown")], ["C_VN"])
+        self.assertNotIn(("S1", "te_hc_shown_lang"), interp.lists)
+        self.assertEqual(interp.vars[("S1", "te_hc_host_rec")], "C_AM")
+        self.assertEqual(interp.vars[("S1", "te_hc_rec_share")], 1)
+
+    def test_the_panels_figure_is_the_rate_times_the_people(self):
+        world = self.usa()
+        interp = self.run_pass(world)
+        stack = ["VN"]
+        interp.saved.update({"te_hc_state": "S1", "te_hc_owner": "OWNER"})
+        self.assertAlmostEqual(interp.value("te_hc_gui_people", stack), 0.012 * 30000)
+        self.assertEqual(interp.value("te_hc_gui_lang", stack), 0)
+        self.assertEqual(interp.value("te_hc_gui_people", ["AM"]), 0)
+
+    def test_a_pop_the_pass_does_not_take_leaves_no_list(self):
+        for kwargs in (dict(homeland=True), dict(acceptance=10.0, allowed=STATUSES[1:])):
+            with self.subTest(**kwargs):
+                interp = self.run_pass(self.usa(**kwargs))
+                self.assertEqual(interp.conversions, [])
+                self.assertNotIn(("S1", "te_hc_shown"), interp.lists)
+
+    def test_last_years_record_goes_from_a_state_the_pass_no_longer_walks(self):
+        world = self.usa()
+        world.state("S2", "OWNER")
+        world.pop("AM2", "S2", "C_AM")
+        interp = self.run_pass(world, before={("S2", "te_hc_shown"): ["C_VN"]})
+        self.assertNotIn(("S2", "te_hc_shown"), interp.lists)
 
 
 if __name__ == "__main__":

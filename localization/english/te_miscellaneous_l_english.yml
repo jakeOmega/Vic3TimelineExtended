@@ -11336,6 +11336,8 @@
  te_grid_why_short_7:0 "Price close to the grid's"
  te_grid_why_short_8:0 "Joins on the 1st"
  te_grid_why_short_9:0 "Cut off by a disruption"
+ te_hc_pop_joining_tt:0 "#header [concept_assimilation] Across Heritages#!\nEach year about @population! #v [GuiScope.SetRoot( Pop.MakeScope ).AddScope( 'te_hc_state', Pop.GetState.MakeScope ).AddScope( 'te_hc_owner', Pop.GetState.GetOwner.MakeScope ).ScriptValue('te_hc_gui_people')|D]#! of these [Pop.GetName] join the [Pop.GetState.MakeScope.Var('te_hc_host_rec').GetCulture.GetName] [concept_culture].\n$TOOLTIP_DELIMITER$\nNo primary [concept_culture] shares their heritage group, so they don't show as $concept_assimilating$ in the usual way. They change [concept_culture] once a year instead, at a rate set by the same things as other [concept_assimilation]."
+ te_hc_pop_language_tt:0 "#header [concept_assimilation] Across Heritages#!\nEach year about @population! #v [GuiScope.SetRoot( Pop.MakeScope ).AddScope( 'te_hc_state', Pop.GetState.MakeScope ).AddScope( 'te_hc_owner', Pop.GetState.GetOwner.MakeScope ).ScriptValue('te_hc_gui_people')|D]#! of these [Pop.GetName] take up the language of the [Pop.GetState.MakeScope.Var('te_hc_host_rec').GetCulture.GetName] [concept_culture], in a [concept_culture] that keeps their own heritage.\n$TOOLTIP_DELIMITER$\nNo primary [concept_culture] shares their heritage group, so they don't show as $concept_assimilating$ in the usual way. They change [concept_culture] once a year instead, at a rate set by the same things as other [concept_assimilation]."
  te_help_button_tt:0 "How this system works: the rules behind each figure and button."
  te_hist_chart_bank_bubble_legend:0 "#lore Each bar is one month.#!"
  te_hist_chart_bank_bubble_title:0 "Bubble Pressure"

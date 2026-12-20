@@ -379,8 +379,10 @@ decides which pops can assimilate, here as everywhere: under Ghettoization only
 those at Provisional or Full Acceptance; under Violent Hostility, Open Prejudice
 and above; under Discrimination and Indifference, Latent Hostility and above;
 under Cultural Assimilation, Protection and Affirmative Action, everyone. Since
-the mod does the moving, a pop's panel never shows it assimilating into your
-culture. It may show the pop assimilating into another culture of its own
+the mod does the moving, a pop's panel doesn't show the base game's
+assimilation line for it. After the mod's yearly step has taken people from a
+pop, its Culture row shows an assimilation icon whose tooltip names the
+culture they join and how many people a year. It may also show the pop assimilating into another culture of its own
 heritage group that lives in the state, which the mod still allows. Under
 Unrestricted the mod then moves as many people of that culture to your majority
 culture each year, so the result is the base game's. AI countries follow the

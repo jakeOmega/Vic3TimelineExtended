@@ -7133,3 +7133,7 @@ A building with `ownership_type = no_ownership` that produces a good (a megaproj
 ## A Treaty Article With `required_inputs` Cannot Carry `show_in_lens`
 
 The diplomatic lens lists articles with no inputs only. An article that has `required_inputs` (a negotiated amount, a good, a state) and the `show_in_lens` flag logs an error at startup and is dropped from the lens; it still works in the treaty screen. PR 2787 gave Development Assistance, the Swap Line and both Science Aid articles a negotiated amount and kept the flag, and Jake's next game logged all four (2026-12-19). Take the flag, and any `show_in_lens = { }` trigger, off when an article gains an input. `test_treaty_proposal_and_transfers.py` checks it.
+
+## A Pop Takes No Variables
+
+`set_variable` in pop scope logs `This scope doesn't support variables. Scope: Pop …` to `error.log` and sets nothing; a GUI's `Pop.MakeScope.Var(...)` then never reads a value. Seen on 1.15.3, 2026-12-20, the first in-game test of the pop panel's cross-heritage icon. Keep a pop's record on its state (a variable list of cultures, say) and read it from the pop with `GuiScope.SetRoot( Pop.MakeScope ).AddScope( 'name', Pop.GetState.MakeScope ).ScriptValue('...')`, a script value that reads `scope:name`. Example: `te_hc_mark_pop` and `te_hc_gui_people`.
