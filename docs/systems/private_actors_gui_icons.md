@@ -59,6 +59,11 @@ two on the expanded chip and the card, as the overview box's `icons` block once 
 | Concession | `hold_concession` | a small globe with a dark red pennant planted in its top; one chip for all a firm's concessions, and the state card's line of a concession kept quietly (kind 6) | `diplomatic_treaties_articles_icons/foreign_investment_agreement_treaties.dds` |
 | Trading post | `hold_post` | a small log cabin with a barrel, four fox furs hung on a rail beside it; the state card's line of a trading post whose firm is gone (kind 7) | the concession's placeholder, on one line for kinds 6 and 7 |
 | Headquarters | `hold_hq` | a grey stone office building with a short clock tower; the state card's mark on a firm's line where it is run from (kind 8), 20 px | `generic_icons/privately_owned_building_icon.dds` |
+| Launch Provider (late era) | `hold_launch` | a silver rocket with orange bands on a red wheeled transporter; its card's icon, 22 px (2026-12-20) | `goods_icons/rocket.dds` |
+| Security Contractor (late era) | `hold_security` | a sand-tan armoured vest with a gold shield badge and a radio; its card's icon (2026-12-20) | `private_actors_icons/ohold_arm.dds`, the armed wing's |
+| Data Platform (late era) | `hold_data` | a dark blue server cabinet of green and blue lights; its card's icon (2026-12-20) | `private_actors_icons/goal_dominance.dds` |
+| Late-era holdings, together | `hold_late` | a glass and steel office tower with a satellite dish; the one chip on the tab's row for all five (`te_pa_chip_late_tt`) (2026-12-20) | `private_actors_icons/ov_largest.dds`, the Market Power box's |
+| Lobbying Office, Offshore Subsidiary (late era) | `hold_lobby`, `hold_offshore` | still their placeholders: no render of the first round passed review; new subjects wait for the next render | `goal_law.dds`, `goal_survival.dds` |
 
 ## A firm's page
 
