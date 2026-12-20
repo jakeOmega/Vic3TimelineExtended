@@ -40,8 +40,9 @@ What it writes:
   home (``te_pa_wk_cap_ok``).
 
 Which building types: each firm type's types that are not a company flagship (``Sector.plain``), less ``EXCLUDED``
-(megastructures, the construction sector, and what Batched Private Investment leaves out). A building type in a
-megastructure group stops the generator unless it is excluded.
+(megastructures, the construction sector, and what Batched Private Investment leaves out but for its room-capped
+types, which only Build Works leaves out: ``WORKS_EXCLUDED``). A building type in a megastructure group stops the
+generator unless it is excluded.
 
 Re-runs on every full ``/reload``; ``test_pa_privatize.py`` fails CI when the files are stale.
 """
@@ -92,13 +93,27 @@ EXCLUDED = {
     "building_mind_upload_nexus": "a megastructure (a canal's cost, built once)",
     "building_nanofabrication_center": "a megastructure (a canal's cost, built once)",
     "building_space_elevator": "a megastructure (a canal's cost, built once)",
-    **{b: f"Batched Private Investment's: {why}" for b, why in gen_batch_investment.EXCLUDED.items()},
+    **{b: f"Batched Private Investment's: {why}" for b, why in gen_batch_investment.EXCLUDED.items()
+       if b not in gen_batch_investment.EXCLUDED_BUILD_ONLY},
 }
 
-# Building types a firm may be handed (Directed Privatization) but never builds (Build Works), and why.
+# Building types a firm may be handed (Directed Privatization) but never builds (Build Works), and why. Batched Private
+# Investment's room-capped types are here rather than in EXCLUDED: a hand-over moves levels that stand, so the room
+# they fill is the same before and after, but a works would place a level past the room (create_building passes every
+# cap). Until 2026-12-20 they were in EXCLUDED, and Axiom Space could not be handed an Extraplanetary Mine (the owner).
 WORKS_EXCLUDED = {
     "building_antimatter_facility": "a megaproject: its levels come only from its construction site",
+    **{b: f"Batched Private Investment's: {why}" for b, why in gen_batch_investment.EXCLUDED.items()
+       if b in gen_batch_investment.EXCLUDED_BUILD_ONLY},
 }
+
+# Building types added to privatize's list after its numbering was first saved (te_pa_wk_bt, te_pa_pz_bt on a line, a
+# ledger entry or a Markets row), numbered after gen_private_actors' BUILDINGS_APPENDED in this order, so no number a
+# save holds moves.
+PZ_BUILDINGS_APPENDED = (
+    "building_space_mine",  # 2026-12-20: room-capped, so built by no firm, but handed over (WORKS_EXCLUDED)
+    "building_space_resort",  # 2026-12-20, likewise
+)
 
 # Building groups whose types may also be built in an unincorporated home state (Build Works' third tier of sites).
 RURAL_ROOTS = {"bg_extraction", "bg_agriculture", "bg_plantations", "bg_ranching"}
@@ -126,7 +141,8 @@ def sectors_and_buildings(state):
     # Numbered as gen_private_actors numbers them: a type appended later goes last, so a works under way keeps its
     # building's number (te_pa_wk_bt).
     listed = {b for _, types in out for b in types}
-    buildings = sorted(listed - set(gpa.cfg.BUILDINGS_APPENDED)) + [b for b in gpa.cfg.BUILDINGS_APPENDED if b in listed]
+    appended = list(gpa.cfg.BUILDINGS_APPENDED) + list(PZ_BUILDINGS_APPENDED)
+    buildings = sorted(listed - set(appended)) + [b for b in appended if b in listed]
     rural = {b for b in buildings if RURAL_ROOTS & set(data.group_chain(b))}
     return out, buildings, rural
 

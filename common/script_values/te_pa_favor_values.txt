@@ -187,6 +187,12 @@ te_pa_favor_hostile = 5
 te_pa_fv_by_broken = { value = te_pa_favor_broken multiply = -1 }
 te_pa_fv_by_refused = { value = te_pa_favor_refused multiply = -1 }
 te_pa_fv_by_hostile = { value = te_pa_favor_hostile multiply = -1 }
+# The owner's no-loop rule of 2026-12-20 (with Mend Fences): a loss of Favor the firm can't cover, Favor stopping at
+# 0, becomes Grievance at the revocation shortfall's rate (te_pa_pv_rv_short_griev), so spending Favor just before a
+# refusal, a broken pledge or a hostile act dodges nothing. Company scope, read before the Favor is taken.
+te_pa_fv_short_refused = { value = te_pa_favor_refused subtract = te_pa_v_fv min = 0 multiply = te_pa_pv_rv_short_griev }
+te_pa_fv_short_broken = { value = te_pa_favor_broken subtract = te_pa_v_fv min = 0 multiply = te_pa_pv_rv_short_griev }
+te_pa_fv_short_hostile = { value = te_pa_favor_hostile subtract = te_pa_v_fv min = 0 multiply = te_pa_pv_rv_short_griev }
 
 # ---------------------------------------------------------------------------
 # F3 and F8, the requests: price = base x (1 + against), against its goal or stance, the law that governs what it

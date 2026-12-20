@@ -13869,6 +13869,7 @@
  te_pa_fv_share_t_goal_tt:0 "Its goal is $te_pa_goal_7$, whose own list it gives up: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_share_goal')|+=%0]#!"
  te_pa_fv_share_t_ip_tt:0 "Under $law_strict_ip_protection$ what it learns is its own to keep: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_share_ip')|+=%0]#!"
  te_pa_fv_share_worth_tt:0 "It does research: it keeps a laboratory, or its own list holds a technology we lack"
+ te_pa_fv_short_tt:0 "It holds too little [concept_te_pa_favor] to lose all of it, so its [concept_te_pa_grievance] rises by #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_rv_short_griev')|2]#! for each point short."
  te_pa_fv_stand_tt:0 "[concept_te_pa_favor]: no change either way."
  te_pa_fv_suit_asked_tt:0 "[concept_te_pa_favor] #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_pts_suit')|0]#! with [SCOPE.sCompany('te_pa_mv_firm').GetName]. That is twice the #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_suit')|0]#! we earn with a buyer when we sue its input's cartel unasked."
  te_pa_fv_t_griev_tt:0 "Its [concept_te_pa_grievance]: #v [SCOPE.ScriptValue('te_pa_fv_act_griev')|+=%0]#! (#v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_griev_step')|%0]#! a point)"

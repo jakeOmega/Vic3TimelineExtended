@@ -1799,8 +1799,9 @@ te_pa_ch_monthly = {
 
 # Country scope: te_pa.5's "The law applies to all" (its default, and what a player who lets it lapse gets), and an AI
 # government's choice unless a chartered firm is Favored. Every charter undecided ends at once (te_pa_charter_end, line
-# 255 a firm); a charter already grandfathered keeps its own ten years. No Favor is lost and no Grievance added: the
-# firm fought the law already (its side on it was against, te_pa_gen_side_<law>, issue #2188).
+# 255 a firm); a charter already grandfathered keeps its own ten years. No Favor is lost and no Grievance added for the
+# ruling: the firm fought the law already (its side on it was against, te_pa_gen_side_<law>, issue #2188). Only the
+# unearned share of the Favor the charter paid goes back (te_pa_pv_lapse_claw).
 te_pa_ch_end_all = {
 	save_scope_as = te_pa_home
 	custom_tooltip = te_pa_ch_end_tt
@@ -1809,6 +1810,9 @@ te_pa_ch_end_all = {
 		set_variable = { name = te_pa_ch_law value = te_pa_gen_forbidding_law_index }
 		every_company = {
 			limit = { te_pa_ch_undecided = yes }
+			# The Favor its charter paid, the share of ten years not yet served, goes back (the owner's no-loop rule of
+			# 2026-12-20, te_pa_pv_lapse_claw).
+			te_pa_pv_lapse_claw = { STAMP = te_pa_fv_charter_month DUE = te_pa_fv_charter_due }
 			te_pa_charter_end = { VERB = 255 }
 		}
 		remove_variable = te_pa_ch_law
@@ -1911,6 +1915,7 @@ te_pa_ch_keep_all = {
 te_pa_charter_end = {
 	te_pa_gen_charter_remove = yes
 	te_pa_drop = { VAR = te_pa_charter }
+	te_pa_drop = { VAR = te_pa_fv_charter_due }
 	te_pa_drop = { VAR = te_pa_ch_bt }
 	te_pa_drop = { VAR = te_pa_ch_until }
 	te_pa_ledger_firm = { VERB = $VERB$ }

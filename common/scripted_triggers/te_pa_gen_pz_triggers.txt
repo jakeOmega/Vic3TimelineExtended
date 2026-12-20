@@ -91,3 +91,5 @@ te_pa_gen_bt_tech_building_vineyard = { has_technology_researched = enclosure }
 te_pa_gen_bt_tech_building_whaling_station = { has_technology_researched = navigation }
 te_pa_gen_bt_tech_building_wheat_farm = { has_technology_researched = enclosure }
 te_pa_gen_bt_tech_building_antimatter_facility = { always = yes }
+te_pa_gen_bt_tech_building_space_mine = { has_technology_researched = in_situ_resource_utilization }
+te_pa_gen_bt_tech_building_space_resort = { has_technology_researched = space_colonization }

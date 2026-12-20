@@ -451,7 +451,8 @@ class ReadersTest(unittest.TestCase):
         month = flat(block(PV_EFFECTS, "te_pa_pv_month"))
         self.assertIn("te_pa_pv_champ_law = no any_company = { has_variable = te_pa_pv_champ }", month)
         # the champion's end (te_pa_pv_champ_end's body)
-        self.assertIn("te_pa_drop = { VAR = te_pa_pv_champ } te_pa_ledger_firm = { VERB = 483 }", month)
+        self.assertIn("te_pa_drop = { VAR = te_pa_pv_champ } te_pa_drop = { VAR = te_pa_pv_champ_fv_due } "
+                      "te_pa_ledger_firm = { VERB = 483 }", month)
         self.assertTrue(month.endswith("te_pa_pv_refresh_now = yes"))
         laws = flat(text("common/laws/extra_laws.txt"))
         self.assertIn("country_pv_champ_cost_mult = -0.25", laws)
@@ -909,7 +910,7 @@ class PackageTwoTest(unittest.TestCase):
                          "NOT = { has_law = law_type:law_cooperative_ownership }")
         month = flat(block(PV_EFFECTS, "te_pa_pv_month"))
         self.assertIn("te_pa_pv_seat_law = no } every_company = { limit = { has_variable = te_pa_pv_seat } "
-                      "te_pa_pv_grant_end = { VAR = te_pa_pv_seat VERB = 489 } }", month)
+                      "te_pa_pv_grant_lapse = { VAR = te_pa_pv_seat VERB = 489 } }", month)
         self.assertIn("te_pa_pv_proc_end = { VERB = 490 }", month)
         self.assertIn("VAR = te_pa_pv_pat VERB = 493", month)
         self.assertIn("te_pa_pv_grant_end = { VAR = te_pa_pv_pat VERB = 493 }", flat(block("common/scripted_effects/te_pa_osa_effects.txt",

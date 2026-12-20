@@ -1026,7 +1026,11 @@ the higher level also climbs faster. Revoking a privilege costs Grievance, Favor
 executive's interest group (an organization's own group), twice as much after
 fifteen years, and more the more Entrenchment the actor's other privileges
 hold. Favor the actor can't pay becomes Grievance instead, 0.05 for each point
-short, so an actor with no Favor left takes half as much Grievance again.
+short, so an actor with no Favor left takes half as much Grievance again. The
+same holds for a firm's refusals, broken pledges and hostile acts. A firm's
+grant, or a charter, that a law change ends within ten years of paying Favor
+takes back the share of that Favor for the years it did not serve, on the same
+terms.
 
 An organization's Entrenchment is also its **clout**: each point raises its
 open body's ceiling, and its locals', by 3, and its Connections grow 2 a year
