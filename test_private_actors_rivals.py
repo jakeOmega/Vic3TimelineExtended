@@ -850,7 +850,8 @@ class SurfaceTest(unittest.TestCase):
             with self.subTest(code=n):
                 self.assertIn(f"var:te_pa_l_verb ?= {n} }}\n\t\tlocalization_key = te_pa_ledger_verb_{n}", cl)
                 self.assertIn(n, gen_ai_probe.PA_LEDGER)
-        self.assertFalse({n for n in gen_ai_probe.PA_LEDGER if 240 <= n <= 244})
+        # 240-241 (Leave Them Be's, retired 2026-12-20) stay in the probe's table so its log fields keep their order
+        self.assertEqual({n for n in gen_ai_probe.PA_LEDGER if 240 <= n <= 244}, {240, 241})
 
 
 if __name__ == "__main__":

@@ -801,35 +801,31 @@ te_aip_law_enacting = {
 	else_if = { limit = { is_enacting_law = law_type:law_unrestricted_extraction } value = 287 }
 	else_if = { limit = { is_enacting_law = law_type:law_fossil_expansion_moratorium } value = 288 }
 	else_if = { limit = { is_enacting_law = law_type:law_managed_fossil_phaseout } value = 289 }
-	else_if = { limit = { is_enacting_law = law_type:law_capture_standard_none } value = 290 }
-	else_if = { limit = { is_enacting_law = law_type:law_capture_standard_1 } value = 291 }
-	else_if = { limit = { is_enacting_law = law_type:law_capture_standard_2 } value = 292 }
-	else_if = { limit = { is_enacting_law = law_type:law_capture_standard_3 } value = 293 }
-	else_if = { limit = { is_enacting_law = law_type:law_unrestricted_automation } value = 294 }
-	else_if = { limit = { is_enacting_law = law_type:law_robot_tax } value = 295 }
-	else_if = { limit = { is_enacting_law = law_type:law_human_labor_quotas } value = 296 }
-	else_if = { limit = { is_enacting_law = law_type:law_automation_dividend } value = 297 }
-	else_if = { limit = { is_enacting_law = law_type:law_no_ministry_of_culture } value = 298 }
-	else_if = { limit = { is_enacting_law = law_type:law_ministry_of_culture } value = 299 }
-	else_if = { limit = { is_enacting_law = law_type:law_no_ministry_of_labor } value = 300 }
-	else_if = { limit = { is_enacting_law = law_type:law_pro_labor_ministry_of_labor } value = 301 }
-	else_if = { limit = { is_enacting_law = law_type:law_pro_capital_ministry_of_labor } value = 302 }
-	else_if = { limit = { is_enacting_law = law_type:law_no_ministry_of_refugee_affairs } value = 303 }
-	else_if = { limit = { is_enacting_law = law_type:law_ministry_of_refugee_affairs } value = 304 }
-	else_if = { limit = { is_enacting_law = law_type:law_no_ministry_of_propaganda } value = 305 }
-	else_if = { limit = { is_enacting_law = law_type:law_ministry_of_propaganda } value = 306 }
-	else_if = { limit = { is_enacting_law = law_type:law_no_ministry_of_science } value = 307 }
-	else_if = { limit = { is_enacting_law = law_type:law_ministry_of_science } value = 308 }
-	else_if = { limit = { is_enacting_law = law_type:law_no_ministry_of_thought_control } value = 309 }
-	else_if = { limit = { is_enacting_law = law_type:law_ministry_of_thought_control } value = 310 }
-	else_if = { limit = { is_enacting_law = law_type:law_no_ministry_of_consumer_protection } value = 311 }
-	else_if = { limit = { is_enacting_law = law_type:law_ministry_of_consumer_protection } value = 312 }
-	else_if = { limit = { is_enacting_law = law_type:law_no_ministry_of_urban_planning } value = 313 }
-	else_if = { limit = { is_enacting_law = law_type:law_ministry_of_urban_planning } value = 314 }
-	else_if = { limit = { is_enacting_law = law_type:law_no_ministry_of_religion } value = 315 }
-	else_if = { limit = { is_enacting_law = law_type:law_ministry_of_religion } value = 316 }
-	else_if = { limit = { is_enacting_law = law_type:law_no_ministry_of_international_aid } value = 317 }
-	else_if = { limit = { is_enacting_law = law_type:law_ministry_of_international_aid } value = 318 }
+	else_if = { limit = { is_enacting_law = law_type:law_unrestricted_automation } value = 290 }
+	else_if = { limit = { is_enacting_law = law_type:law_robot_tax } value = 291 }
+	else_if = { limit = { is_enacting_law = law_type:law_human_labor_quotas } value = 292 }
+	else_if = { limit = { is_enacting_law = law_type:law_automation_dividend } value = 293 }
+	else_if = { limit = { is_enacting_law = law_type:law_no_ministry_of_culture } value = 294 }
+	else_if = { limit = { is_enacting_law = law_type:law_ministry_of_culture } value = 295 }
+	else_if = { limit = { is_enacting_law = law_type:law_no_ministry_of_labor } value = 296 }
+	else_if = { limit = { is_enacting_law = law_type:law_pro_labor_ministry_of_labor } value = 297 }
+	else_if = { limit = { is_enacting_law = law_type:law_pro_capital_ministry_of_labor } value = 298 }
+	else_if = { limit = { is_enacting_law = law_type:law_no_ministry_of_refugee_affairs } value = 299 }
+	else_if = { limit = { is_enacting_law = law_type:law_ministry_of_refugee_affairs } value = 300 }
+	else_if = { limit = { is_enacting_law = law_type:law_no_ministry_of_propaganda } value = 301 }
+	else_if = { limit = { is_enacting_law = law_type:law_ministry_of_propaganda } value = 302 }
+	else_if = { limit = { is_enacting_law = law_type:law_no_ministry_of_science } value = 303 }
+	else_if = { limit = { is_enacting_law = law_type:law_ministry_of_science } value = 304 }
+	else_if = { limit = { is_enacting_law = law_type:law_no_ministry_of_thought_control } value = 305 }
+	else_if = { limit = { is_enacting_law = law_type:law_ministry_of_thought_control } value = 306 }
+	else_if = { limit = { is_enacting_law = law_type:law_no_ministry_of_consumer_protection } value = 307 }
+	else_if = { limit = { is_enacting_law = law_type:law_ministry_of_consumer_protection } value = 308 }
+	else_if = { limit = { is_enacting_law = law_type:law_no_ministry_of_urban_planning } value = 309 }
+	else_if = { limit = { is_enacting_law = law_type:law_ministry_of_urban_planning } value = 310 }
+	else_if = { limit = { is_enacting_law = law_type:law_no_ministry_of_religion } value = 311 }
+	else_if = { limit = { is_enacting_law = law_type:law_ministry_of_religion } value = 312 }
+	else_if = { limit = { is_enacting_law = law_type:law_no_ministry_of_international_aid } value = 313 }
+	else_if = { limit = { is_enacting_law = law_type:law_ministry_of_international_aid } value = 314 }
 }
 te_aip_tech_researching = {
 	value = 0
@@ -1657,13 +1653,6 @@ te_aip_lw_resource_transition = {
 	if = { limit = { has_law = law_type:law_unrestricted_extraction } value = 1 }
 	else_if = { limit = { has_law = law_type:law_fossil_expansion_moratorium } value = 2 }
 	else_if = { limit = { has_law = law_type:law_managed_fossil_phaseout } value = 3 }
-}
-te_aip_lw_capture_standard = {
-	value = 0
-	if = { limit = { has_law = law_type:law_capture_standard_none } value = 1 }
-	else_if = { limit = { has_law = law_type:law_capture_standard_1 } value = 2 }
-	else_if = { limit = { has_law = law_type:law_capture_standard_2 } value = 3 }
-	else_if = { limit = { has_law = law_type:law_capture_standard_3 } value = 4 }
 }
 te_aip_lw_automation_policy = {
 	value = 0
@@ -3204,6 +3193,7 @@ te_aip_pa_tier_of = {
 	else_if = { limit = { te_aip_pa_verb_now = 230 } value = 1 }
 	else_if = { limit = { te_aip_pa_verb_now >= 232 te_aip_pa_verb_now <= 234 } value = 1 }
 	else_if = { limit = { te_aip_pa_verb_now >= 235 te_aip_pa_verb_now <= 239 } value = 7 }
+	else_if = { limit = { te_aip_pa_verb_now >= 240 te_aip_pa_verb_now <= 241 } value = 6 }
 	else_if = { limit = { te_aip_pa_verb_now >= 245 te_aip_pa_verb_now <= 251 } value = 6 }
 	else_if = { limit = { te_aip_pa_verb_now >= 255 te_aip_pa_verb_now <= 256 } value = 6 }
 	else_if = { limit = { te_aip_pa_verb_now = 257 } value = 7 }
