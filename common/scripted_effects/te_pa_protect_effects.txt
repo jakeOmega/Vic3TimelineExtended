@@ -1332,7 +1332,9 @@ te_pa_gp_break = {
 			te_pa_conn_set = { TO = te_pa_conn_after_broken WHY = ev }
 		}
 	}
-	# Company scope, a protection pledge broken (te_pa_gp_break): -30, and the record goes.
+	# Company scope, a protection pledge broken (te_pa_gp_break): -30 (what it can't cover as Grievance), and the record
+	# goes.
+	te_pa_fv_short_griev = { WHAT = broken }
 	te_pa_favor_set = { BY = te_pa_fv_by_broken WHY = lost }
 	te_pa_fv_back_drop = yes
 	te_pa_gp_line = { VERB = 152 BOTH = no }

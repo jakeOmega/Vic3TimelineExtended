@@ -268,7 +268,9 @@ te_pa_pv_month = {
 			limit = { has_variable = te_pa_pv_champ }
 			# Company scope. The grant's end, at no cost: the law no longer names champions (483), or the record is cleared. Its
 			# line, its row. The country's refresh is the caller's.
+			te_pa_pv_lapse_claw = { STAMP = te_pa_pv_champ_fv_month DUE = te_pa_pv_champ_fv_due }
 			te_pa_drop = { VAR = te_pa_pv_champ }
+			te_pa_drop = { VAR = te_pa_pv_champ_fv_due }
 			te_pa_ledger_firm = { VERB = 483 }
 			te_pa_row_sync = yes
 		}
@@ -279,13 +281,14 @@ te_pa_pv_month = {
 		limit = { te_pa_pv_seat_law = no }
 		every_company = {
 			limit = { has_variable = te_pa_pv_seat }
-			te_pa_pv_grant_end = { VAR = te_pa_pv_seat VERB = 489 }
+			te_pa_pv_grant_lapse = { VAR = te_pa_pv_seat VERB = 489 }
 		}
 	}
 	if = {
 		limit = { te_pa_pv_proc_law = no }
 		every_company = {
 			limit = { has_variable = te_pa_pv_proc }
+			te_pa_pv_lapse_claw = { STAMP = te_pa_pv_proc_fv_month DUE = te_pa_pv_proc_fv_due }
 			te_pa_pv_proc_end = { VERB = 490 }
 		}
 	}
@@ -306,7 +309,7 @@ te_pa_pv_month = {
 		limit = { te_pa_law_has_regulator = no }
 		every_company = {
 			limit = { has_variable = te_pa_pv_rsg }
-			te_pa_pv_grant_end = { VAR = te_pa_pv_rsg VERB = 552 }
+			te_pa_pv_grant_lapse = { VAR = te_pa_pv_rsg VERB = 552 }
 		}
 	}
 	every_company = {
@@ -314,17 +317,18 @@ te_pa_pv_month = {
 			has_variable = te_pa_pv_ext
 			te_pa_pv_ext_fits = no
 		}
-		te_pa_pv_grant_end = { VAR = te_pa_pv_ext VERB = 555 }
+		te_pa_pv_grant_lapse = { VAR = te_pa_pv_ext VERB = 555 }
 	}
 	if = {
 		limit = { te_pa_pv_proc_law = no }
 		every_company = {
 			limit = { has_variable = te_pa_pv_tax }
+			te_pa_pv_lapse_claw = { STAMP = te_pa_pv_tax_fv_month DUE = te_pa_pv_tax_fv_due }
 			te_pa_pv_tax_end = { VERB = 559 }
 		}
 		every_company = {
 			limit = { has_variable = te_pa_pv_llc }
-			te_pa_pv_grant_end = { VAR = te_pa_pv_llc VERB = 562 }
+			te_pa_pv_grant_lapse = { VAR = te_pa_pv_llc VERB = 562 }
 		}
 	}
 	# The firm liabilities of 2026-12-08: a utility designation where the firm is no utility or the law lets the state
@@ -589,14 +593,58 @@ te_pa_pv_grant_pay = {
 			}
 		}
 		set_variable = { name = $VAR$_fv_month value = te_history_month_index }
+		# What it paid, for a lapse's claw (te_pa_pv_lapse_claw); dropped at any end (te_pa_pv_grant_end).
+		set_variable = { name = $VAR$_fv_due value = te_pa_gen_pv_gfv_$ID$ }
 		te_pa_favor_set = { BY = te_pa_gen_pv_gfv_$ID$ WHY = earned }
 	}
+}
+
+# Actor scope (a firm). The owner, 2026-12-20, with Mend Fences: no cycle may leave the government better off. A grant
+# that paid Favor and then ends at no cost because the government changed a law (or, for the charter abroad, let its
+# concessions go) within te_pa_favor_again_years of the payment gives back the unearned share of it: the payment (DUE)
+# x the share of the ten years not yet served since STAMP. Taken as Favor lost, and what the firm's Favor can't cover
+# becomes Grievance at the revocation shortfall's rate (te_pa_pv_rv_short_griev), as a revocation's does. Before the
+# fix, naming every firm champion (+20 each) and repealing the amendment kept all the Favor. Called only at the
+# firm lapses of te_pa_pv_month and the charters' "The law applies to all" (te_pa_ch_end_all); a revocation has its own
+# dearer cost. DUE goes either way. Old saves' grants have no DUE and give nothing back.
+te_pa_pv_lapse_claw = {
+	if = {
+		limit = {
+			has_variable = $DUE$
+			has_variable = $STAMP$
+			var:$STAMP$ > te_pa_fv_again_cut
+		}
+		set_variable = {
+			name = te_pa_pv_claw
+			value = {
+				value = te_history_month_index
+				subtract = var:$STAMP$
+				divide = te_pa_pv_claw_months
+				max = 1
+				min = 0
+				multiply = -1
+				add = 1
+				multiply = var:$DUE$
+			}
+		}
+		te_pa_pv_griev_add = { BY = te_pa_pv_claw_short }
+		te_pa_favor_set = { BY = te_pa_pv_claw_by WHY = lost }
+		remove_variable = te_pa_pv_claw
+	}
+	te_pa_drop = { VAR = $DUE$ }
+}
+
+# Actor scope. A grant that lapses at no cost (te_pa_pv_month): the claw, then its end.
+te_pa_pv_grant_lapse = {
+	te_pa_pv_lapse_claw = { STAMP = $VAR$_fv_month DUE = $VAR$_fv_due }
+	te_pa_pv_grant_end = { VAR = $VAR$ VERB = $VERB$ }
 }
 
 # Actor scope. A grant ends at no cost (a law, a ban, or after its revocation's cost): its stamp, its line, its row.
 # The country's refresh is the caller's.
 te_pa_pv_grant_end = {
 	te_pa_drop = { VAR = $VAR$ }
+	te_pa_drop = { VAR = $VAR$_fv_due }
 	te_pa_ledger_firm = { VERB = $VERB$ }
 	te_pa_row_sync = yes
 }
