@@ -701,12 +701,6 @@ cultural_pull_from_modifiers = {
 cultural_pull_from_infamy = {
 	value = infamy
 	multiply = cultural_pull_infamy_factor
-	# Martial, while slotted: a reputation built on arms is hurt twice as much
-	# by infamy.
-	if = {
-		limit = { has_variable = ch_sp_martial_on }
-		multiply = 2
-	}
 	max = 0
 }
 

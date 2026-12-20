@@ -58,14 +58,8 @@ ch_soft_power_income = {
 		limit = { has_variable = ch_total }
 		add = var:ch_total
 	}
-	if = {
-		limit = { has_variable = ch_sp_art_on }
-		add = 1
-	}
-	if = {
-		limit = { has_variable = ch_sp_tourism_on }
-		add = 1
-	}
+	# Art, Tourism and Digital Culture, at their Fit (ch_specialty_modifiers.txt)
+	add = modifier:country_ch_soft_power_income_add
 	# the year a country hosts a world event
 	if = {
 		limit = { has_modifier = ch_we_hosting }

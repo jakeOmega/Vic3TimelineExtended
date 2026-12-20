@@ -141,9 +141,9 @@ class RuleTests(unittest.TestCase):
             self.assertIn(f"remove_variable = ch_sp_{k}_on", clear)
         self.assertNotIn("_est", clear)
 
-    def test_martial_doubles_the_infamy_term(self):
-        self.assertRegex(block(read(MAIN_VALUES), "cultural_pull_from_infamy"),
-                         r"limit = \{ has_variable = ch_sp_martial_on \}\n\t\tmultiply = 2")
+    def test_martial_no_longer_doubles_the_infamy_term(self):
+        """Dropped in the 2026-12-20 rebalance: Martial got war support lines instead."""
+        self.assertNotIn("ch_sp_martial_on", block(read(MAIN_VALUES), "cultural_pull_from_infamy"))
 
     def test_the_sgui_ops_are_code_times_ten_plus_action(self):
         """1 empties the slot, 2 declares it the Signature, 3 marks it as the one the picker replaces."""
