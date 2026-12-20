@@ -3,7 +3,7 @@
 # See common/script_values/ch_soft_power_values.txt. The acts aimed at a
 # country are diplomatic actions and keep their effects there
 # (common/diplomatic_actions/ch_soft_power_actions.txt); these are the monthly
-# income and the three acts on ourselves, which the panel and the AI share.
+# income and the five acts on ourselves, which the panel and the AI share.
 # ============================================================================
 
 # Monthly, for every country with the Ministry of Culture. Scope: country.
@@ -24,7 +24,8 @@ ch_soft_power_monthly = {
 		}
 		# The AI spends on itself once its stock is nearly full: a trailing
 		# country on a Cultural Renaissance, an infamous one at peace on
-		# Rehabilitation. Its acts abroad are the diplomatic actions' own.
+		# Rehabilitation, any other bloc member on a Bloc Cultural Festival. Its acts
+		# abroad are the diplomatic actions' own.
 		if = {
 			limit = {
 				is_ai = yes
@@ -56,12 +57,25 @@ ch_soft_power_monthly = {
 				}
 				ch_soft_power_act = { ACT = renaissance }
 			}
+			else_if = {
+				limit = { ch_possible_soft_power_act = { ACT = festival } }
+				ch_soft_power_festival = yes
+			}
+		}
+		# A bloc leader takes the Cultural Accord whenever it can: a mandate
+		# is worth more to it than anything else the stock buys.
+		if = {
+			limit = {
+				is_ai = yes
+				ch_possible_soft_power_act = { ACT = accord }
+			}
+			ch_soft_power_accord = yes
 		}
 	}
 }
 
-# An act on ourselves: $ACT$ is renaissance, rehabilitation or rally. Scope:
-# country. It pays the cost and starts the act's clock; what Rehabilitation and
+# An act on ourselves: $ACT$ is renaissance, rehabilitation, rally, festival or
+# accord. Scope: country. It pays the cost and starts the act's clock; what Rehabilitation and
 # Rally the Assembly do at once is written at their two callers (the panel's
 # ch_soft_power_sgui and the AI above).
 ch_soft_power_act = {
@@ -69,5 +83,47 @@ ch_soft_power_act = {
 		text = ch_act_$ACT$_effect_tt
 		change_variable = { name = ch_soft_power subtract = ch_cost_$ACT$ }
 		set_variable = { name = ch_act_$ACT$ value = yes days = ch_act_days }
+	}
+}
+
+# Bloc Cultural Festival (op 4), for the panel and the AI. Scope: country, in a
+# power bloc. The bloc's copy is refreshed, not stacked (a same-name
+# add_modifier stacks), so a second member's festival restarts the five years.
+# The tooltip line is ours: vanilla's add_modifier line on a power bloc prints
+# no subject (te_pb_summit_grant_bloc_initiative).
+ch_soft_power_festival = {
+	ch_soft_power_act = { ACT = festival }
+	power_bloc ?= {
+		hidden_effect = {
+			if = {
+				limit = { has_modifier = ch_bloc_festival }
+				remove_modifier = ch_bloc_festival
+			}
+		}
+		custom_tooltip = {
+			text = ch_bloc_festival_grant_tt
+			add_modifier = { name = ch_bloc_festival years = 5 }
+		}
+	}
+	capital ?= {
+		if = {
+			limit = { has_modifier = ch_festival_capital }
+			remove_modifier = ch_festival_capital
+		}
+		add_modifier = { name = ch_festival_capital years = 2 }
+	}
+}
+
+# Cultural Accord (op 5), for the panel and the AI. Scope: country, a bloc
+# leader whose bloc has room for a mandate. The clock ch_soft_power_act starts
+# is lengthened to ch_act_accord_days.
+ch_soft_power_accord = {
+	ch_soft_power_act = { ACT = accord }
+	hidden_effect = {
+		set_variable = { name = ch_act_accord value = yes days = ch_act_accord_days }
+	}
+	custom_tooltip = {
+		text = ch_accord_grant_tt
+		power_bloc ?= { add_power_bloc_mandate = 1 }
 	}
 }

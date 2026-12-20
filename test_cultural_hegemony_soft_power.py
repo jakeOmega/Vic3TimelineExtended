@@ -20,7 +20,9 @@ WIDGET = ROOT / "gui/journal_entry_widgets/cultural_hegemony_widget.gui"
 
 TARGET_ACTS = {"charm": "ch_charm_offensive_action", "champion": "ch_champion_movement_action",
                "scholarships": "ch_scholarships_action", "court": "ch_court_bloc_member_action"}
-SELF_ACTS = ("renaissance", "rehabilitation", "rally")   # the scripted GUI's ops 1 to 3
+SELF_ACTS = ("renaissance", "rehabilitation", "rally", "festival", "accord")   # the scripted GUI's ops 1 to 5
+# The bloc acts do more than pay and start the clock, in one effect each that the panel and the AI share.
+BLOC_ACTS = ("festival", "accord")
 INSTITUTE = "ch_cultural_institute_action"
 
 
@@ -91,7 +93,11 @@ class ActTests(unittest.TestCase):
         sgui = block(read(SGUIS), "ch_soft_power_sgui")
         for op, name in enumerate(SELF_ACTS, 1):
             self.assertRegex(sgui, rf"scope:op = {op} \}}\n\t\t\tch_possible_soft_power_act = \{{ ACT = {name} \}}")
-            self.assertRegex(sgui, rf"scope:op = {op} \}}\n\t\t\tch_soft_power_act = \{{ ACT = {name} \}}")
+            if name in BLOC_ACTS:
+                self.assertRegex(sgui, rf"scope:op = {op} \}}\n\t\t\tch_soft_power_{name} = yes")
+                self.assertIn(f"ch_soft_power_act = {{ ACT = {name} }}", block(read(EFFECTS), f"ch_soft_power_{name}"))
+            else:
+                self.assertRegex(sgui, rf"scope:op = {op} \}}\n\t\t\tch_soft_power_act = \{{ ACT = {name} \}}")
             self.assertRegex(read(VALUES), rf"(?m)^ch_cost_{name} = \d+$")
             self.assertIn(f"'(CFixedPoint){op}'", re.search(r"(?ms)^\ttype te_ch_sec_softpower = .*?^\t\}", read(WIDGET)).group(0))
 
@@ -114,7 +120,40 @@ class ActTests(unittest.TestCase):
         """A same-name add_modifier stacks."""
         for text in (read(ACTIONS), read(SGUIS), read(EFFECTS)):
             for name in re.findall(r"add_modifier = \{ name = (\w+) years = 5 \}", text):
-                self.assertRegex(text, rf"limit = \{{ has_modifier = {name} \}}\n\t+remove_modifier = {name}\n\t+\}}\n\t+add_modifier = \{{ name = {name} ", name)
+                # The removal may sit in a hidden_effect beside a custom_tooltip (the bloc's copy).
+                self.assertRegex(text, rf"limit = \{{ has_modifier = {name} \}}\n\t+remove_modifier = {name}\n"
+                                       rf"(?:\t+\}}\n)+(?:\t+custom_tooltip = \{{\n\t+text = \w+\n)?"
+                                       rf"\t+add_modifier = \{{ name = {name} ", name)
+
+
+class BlocActTests(unittest.TestCase):
+    """The Bloc Cultural Festival and the Cultural Accord (owner, 2026-12-20)."""
+
+    def test_costs_and_the_accords_wait(self):
+        values = read(VALUES)
+        self.assertRegex(values, r"(?m)^ch_cost_festival = 200$")
+        self.assertRegex(values, r"(?m)^ch_cost_accord = 400$")
+        self.assertRegex(values, r"(?m)^ch_act_accord_days = 3650$")
+        self.assertIn("set_variable = { name = ch_act_accord value = yes days = ch_act_accord_days }",
+                      block(read(EFFECTS), "ch_soft_power_accord"))
+
+    def test_the_accord_stays_under_the_mandate_cap(self):
+        defines = read(ROOT / "common/defines/extra_defines.txt")
+        cap = re.search(r"MAX_MANDATES = (\d+)", defines).group(1)
+        self.assertRegex(read(VALUES), rf"(?m)^ch_accord_mandate_max = {cap}$")
+        extra = block(read(TRIGGERS), "ch_act_accord_extra")
+        self.assertIn("is_power_bloc_leader = yes", extra)
+        self.assertIn("num_mandates < ch_accord_mandate_max", extra)
+        self.assertIn("add_power_bloc_mandate = 1", block(read(EFFECTS), "ch_soft_power_accord"))
+
+    def test_the_festival_lands_on_the_bloc_and_the_capital(self):
+        festival = block(read(EFFECTS), "ch_soft_power_festival")
+        self.assertIn("add_modifier = { name = ch_bloc_festival years = 5 }", festival)
+        self.assertIn("add_modifier = { name = ch_festival_capital years = 2 }", festival)
+        self.assertIn("is_in_power_bloc = yes", block(read(TRIGGERS), "ch_act_festival_extra"))
+        mods = read(MODIFIERS)
+        self.assertIn("power_bloc_mandate_progress_mult = 0.25", block(mods, "ch_bloc_festival"))
+        self.assertIn("state_migration_pull_mult = 0.25", block(mods, "ch_festival_capital"))
 
 
 class InstituteTests(unittest.TestCase):

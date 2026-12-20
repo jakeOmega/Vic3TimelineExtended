@@ -339,6 +339,8 @@ you have a Cultural Institute.
 | Cultural Renaissance | Yourself | 250 | The Foreign Cultural Benchmark costs half the legitimacy, and Establishment in your specialties rises twice as fast. |
 | Rehabilitation | Yourself | 300 | 10% of your infamy goes at once, and infamy decays 25% faster. Not while at war. |
 | Rally the Assembly | Yourself | 150 | Your lobbying at the United Nations is 30% more effective. Needs the United Nations rule. |
+| Bloc Cultural Festival | Your power bloc | 200 | Your bloc's mandate progress is 25% faster, and your capital draws 25% more migrants for two years. Any bloc member; another member's festival restarts the five years instead of adding to them. |
+| Cultural Accord | Your power bloc | 400 | Your bloc gains a mandate at once, while it holds fewer than 5. You must lead the bloc, and the next Accord waits ten years. |
 
 A **Cultural Institute** is opened in another country and stands until you
 close it. Each takes 50 influence while it stands, adds 3% to your Pull
