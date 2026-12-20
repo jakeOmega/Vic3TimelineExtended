@@ -560,7 +560,7 @@ te_pa_debug_type_power = {
 		if = {
 			limit = { global_var:te_pa_sc_tp_lines < te_pa_sc_blend_lines }
 			change_global_variable = { name = te_pa_sc_tp_lines add = 1 }
-			debug_log = "TE_PA_INFO type_power firm=[THIS.GetCompany.GetNameNoFormatting] country=[THIS.GetCompany.GetOwner.GetTagName] old=[THIS.Var('te_pa_bl_old').GetValue|2] new=[THIS.Var('te_pa_power').GetValue|2] hold=[THIS.Var('te_pa_hold').GetValue|2] reach=[THIS.Var('te_pa_reach').GetValue|2] held=[THIS.Var('te_pa_held_levels').GetValue|0] local_main=[THIS.Var('te_pa_reach_local').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+			debug_log = "TE_PA_INFO type_power firm=[THIS.GetCompany.GetNameNoFormatting] country=[THIS.GetCompany.GetCountry.GetTagName] old=[THIS.Var('te_pa_bl_old').GetValue|2] new=[THIS.Var('te_pa_power').GetValue|2] hold=[THIS.Var('te_pa_hold').GetValue|2] reach=[THIS.Var('te_pa_reach').GetValue|2] held=[THIS.Var('te_pa_held_levels').GetValue|0] local_main=[THIS.Var('te_pa_reach_local').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 		if = {
 			limit = { NOT = { has_global_variable = te_pa_sc_tp_done } }
