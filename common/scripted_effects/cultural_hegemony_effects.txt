@@ -382,6 +382,7 @@ ch_effect_increase_program_funding = {
 			change_variable = { name = ch_program_funding_level add = 1 }
 			clamp_variable = { name = ch_program_funding_level min = 0 max = ch_program_funding_max_level }
 		}
+		ch_add_influence_pending = { COST = ch_program_funding_influence_cost }
 
 		ch_set_display_state = yes
 	}
@@ -409,6 +410,7 @@ ch_effect_world_exposition = {
 	}
 	hidden_effect = {
 		set_variable = { name = ch_world_exposition_on value = yes }
+		ch_add_influence_pending = { COST = ch_program_influence_cost }
 		ch_set_display_state = yes
 	}
 }
@@ -427,9 +429,11 @@ ch_effect_sponsor_orgs = {
 	custom_tooltip = ch_policy_sponsor_orgs_does_tt
 	show_as_tooltip = {
 		add_modifier = { name = ch_sponsor_orgs_cost multiplier = ch_program_funding_cost_mult }
+		add_modifier = { name = ch_sponsor_orgs_influence }
 	}
 	hidden_effect = {
 		set_variable = { name = ch_sponsor_orgs_on value = yes }
+		ch_add_influence_pending = { COST = ch_program_influence_cost }
 		ch_set_display_state = yes
 	}
 }
@@ -444,25 +448,30 @@ ch_effect_disable_sponsor_orgs = {
 	}
 }
 
+# A programme's influence use reaches the country within a few days (the entry
+# declares it, #1404); until then the influence gates count it here, for a
+# week. COST is a script value: the programme's influence figure.
+ch_add_influence_pending = {
+	if = {
+		limit = { has_variable = ch_influence_pending }
+		set_variable = {
+			name = ch_influence_pending
+			value = { value = var:ch_influence_pending add = $COST$ }
+			days = 7
+		}
+	}
+	else = {
+		set_variable = { name = ch_influence_pending value = $COST$ days = 7 }
+	}
+}
+
 ch_effect_global_media_campaign = {
 	show_as_tooltip = {
 		je:je_cultural_hegemony ?= { add_modifier = { name = ch_global_media_campaign } }
 	}
 	hidden_effect = {
 		set_variable = { name = ch_global_media_campaign_on value = yes }
-		# Its influence use reaches the country within a few days (the entry
-		# declares it, #1404); until then the influence gate counts it here.
-		if = {
-			limit = { has_variable = ch_influence_pending }
-			set_variable = {
-				name = ch_influence_pending
-				value = { value = var:ch_influence_pending add = ch_global_media_influence_cost }
-				days = 7
-			}
-		}
-		else = {
-			set_variable = { name = ch_influence_pending value = ch_global_media_influence_cost days = 7 }
-		}
+		ch_add_influence_pending = { COST = ch_global_media_influence_cost }
 		ch_set_display_state = yes
 	}
 }

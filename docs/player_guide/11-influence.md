@@ -224,11 +224,11 @@ at the next monthly update.
 
 | Program | Controls | Effect | Cost |
 |---|---|---|---|
-| Program Funding | − and + | Each step adds +1 cultural pull and +5% pull. | A weekly expense per step that grows with your GDP, so the bill rises with every step. The tooltip shows the cost of one step and of your current level. |
-| International Cultural Outreach | Begin / End | +10% pull, +5% prestige, +10% mass migration attraction. Needs Mass Media (the Electric Telegraph under *Early Unlock*). | The weekly cost of one funding step. |
+| Program Funding | − and + | Each step adds +1 cultural pull and +5% pull. | 75 influence per step, and a weekly expense per step that grows with your GDP, so going to the cap is a large investment. The tooltip shows the cost of one step and of your current level. |
+| International Cultural Outreach | Begin / End | +10% pull, +5% prestige, +10% mass migration attraction. Needs Mass Media (the Electric Telegraph under *Early Unlock*). | 50 influence and the weekly cost of one funding step. |
 | Global Media Campaign | Launch / End | +15% pull, +5% prestige. Needs Mass Media. | 200 influence. |
 | Cultural Protectionism | Enact / End | +10% pull, +100 authority. | −5% society research speed, −10% mass migration attraction. |
-| Sponsor Kindred Organizations | Begin / End | While you rank first in culture, each organization abroad whose movement your political model raises gets money from you every quarter, in each country under your benchmark: 0.0125% of that country's GDP a year per step of its Foreign Cultural Benchmark, up to three. The backing is public. Needs the Private Actors rule. | The weekly cost of one funding step. |
+| Sponsor Kindred Organizations | Begin / End | While you rank first in culture, each organization abroad whose movement your political model raises gets money from you every quarter, in each country under your benchmark: 0.0125% of that country's GDP a year per step of its Foreign Cultural Benchmark, up to three. The backing is public. Needs the Private Actors rule. | 50 influence and the weekly cost of one funding step. |
 
 The funding cap is one step per level of the Ministry of Culture institution,
 plus one each from Mass Media and Television; the panel shows it. The four
@@ -393,11 +393,12 @@ share or less. Four more events follow the political models. All of them are in
 ### How the AI competes for culture
 
 AI countries use the same programs. Those with a share of 10% or more begin
-outreach and launch media campaigns, a campaign or institutes only with 200
-influence to spare beyond the cost, and they end either when their influence
-runs into deficit. An AI raises funding at a share of 10% or
-more, or below 5%, but only while it is out of default and its weekly surplus
-covers one more step; below 2% it is more likely to cut funding. Small
+outreach and launch media campaigns, each only with 200 influence to spare
+beyond its cost, and they end either when their influence runs into deficit.
+An AI raises funding at a share of 10% or more, or below 5%, but only while it
+is out of default, its weekly surplus covers one more step and it has 200
+influence to spare beyond the step's; below 2%, or in an influence deficit, it
+is more likely to cut funding. Small
 countries under the benchmark enact Cultural Protectionism and end media
 campaigns, and drop protectionism once their share passes 10%. The leading
 cultural power sponsors kindred organizations while its weekly surplus covers

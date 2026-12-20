@@ -330,7 +330,7 @@ NOT_ON_COUNTRY = {
     "banking_*": "je_banking_cycle", "cooperative_*": "je_banking_cycle",
     "planning_*": "je_banking_cycle",
     "ch_cultural_*": "je_cultural_hegemony", "ch_global_media_campaign": "je_cultural_hegemony",
-    "ch_world_exposition": "je_cultural_hegemony",
+    "ch_world_exposition": "je_cultural_hegemony", "ch_sponsor_orgs_influence": "je_cultural_hegemony",
     "civil_rights_phase_*": "je_civil_rights",
     "colonial_crumbling_movement_radicalism": "political movements",
     "colonial_pressure_movement_radicalism": "political movements",

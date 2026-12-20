@@ -42,6 +42,8 @@ ch_increase_program_funding_button = {
 			limit = {
 				in_default = no
 				net_fixed_income > ch_program_funding_cost_mult
+				# and influence to spare after the step's (2026-12-20)
+				influence >= ch_program_funding_ai_influence_start
 			}
 			if = {
 				limit = { has_variable = ch_total var:ch_total >= 10 }
@@ -84,6 +86,11 @@ ch_decrease_program_funding_button = {
 			limit = { has_variable = ch_total var:ch_total >= 15 }
 			add = -20
 		}
+		# each step costs influence (2026-12-20)
+		if = {
+			limit = { influence < 0 }
+			add = te_ai_influence_deficit_repeal_weight
+		}
 	}
 
 	possible = {
@@ -118,6 +125,11 @@ ch_world_exposition_button = {
 			limit = { has_variable = ch_total var:ch_total >= 15 }
 			add = 15
 		}
+		# Only with influence to spare after its cost (2026-12-20)
+		if = {
+			limit = { influence < ch_program_ai_influence_start }
+			multiply = 0
+		}
 	}
 
 	possible = {
@@ -151,6 +163,11 @@ ch_disable_world_exposition_button = {
 		if = {
 			limit = { NOT = { has_law = law_type:law_ministry_of_culture } }
 			add = 100
+		}
+		# It costs influence (2026-12-20)
+		if = {
+			limit = { influence < 0 }
+			add = te_ai_influence_deficit_repeal_weight
 		}
 	}
 
@@ -329,6 +346,7 @@ ch_sponsor_orgs_button = {
 				global_var:ch_rank_1 = root
 				in_default = no
 				net_fixed_income > ch_program_funding_cost_mult
+				influence >= ch_program_ai_influence_start
 			}
 			add = 25
 		}
@@ -363,6 +381,7 @@ ch_disable_sponsor_orgs_button = {
 					NOT = { global_var:ch_rank_1 = root }
 					in_default = yes
 					net_fixed_income < 0
+					influence < 0
 				}
 			}
 			add = 100
