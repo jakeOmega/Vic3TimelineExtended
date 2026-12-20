@@ -24,7 +24,6 @@ decol_reparations_value = {
 	multiply = decol_reparations_income_share
 	max = decol_reparations_cap
 	min = 0
-	round = yes
 }
 
 decol_reparations_income_share = {

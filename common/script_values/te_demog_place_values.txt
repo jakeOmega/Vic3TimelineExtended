@@ -160,12 +160,10 @@ te_demog_pc_money_cost = {
 	value = root.gdp
 	multiply = te_demog_k_pc_gdp_share
 	multiply = -1
-	round = yes
 }
 te_demog_pc_money_shown = {
 	value = gdp
 	multiply = te_demog_k_pc_gdp_share
-	round = yes
 }
 
 # Country scope: the years since the last planned capital, 999 before one (the cooldown, the panel and the civil-war

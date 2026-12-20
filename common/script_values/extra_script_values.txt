@@ -2591,7 +2591,6 @@ great_depression_gdp_threshold = {
 emergency_liquidity_program_activation_cost = {
 	value = root.gdp
 	multiply = -0.012 # 1.2% of GDP
-	round = yes
 }
 
 # The country in scope, not root: the law-change strip pays it too
@@ -2599,7 +2598,6 @@ emergency_liquidity_program_activation_cost = {
 emergency_liquidity_program_deactivation_refund = {
 	value = gdp
 	multiply = 0.01 # 1% of GDP
-	round = yes
 }
 
 # Months the cycle must hold at stable or above (value 40+) before the
@@ -2660,7 +2658,6 @@ banking_dc_ai_candidates = {
 banking_asset_relief_activation_cost = {
 	value = root.gdp
 	multiply = -0.025 # 2.5% of GDP — TARP-scale bailout
-	round = yes
 }
 
 # Banking-cycle radicals magnitudes, defined separately so banking-button costs can be tuned
@@ -2766,7 +2763,6 @@ banking_toggle_paired_radicals_value = {
 banking_toggle_treasury_cost = {
 	value = gdp
 	multiply = -0.002 # 0.2% of GDP
-	round = yes
 }
 
 # Bank Holiday radicals (banking_effect_cb_bank_holiday), one per stratum, middle hardest: a
@@ -2795,7 +2791,6 @@ ce_pool_transfer_amount = {
 	value = root.gdp
 	multiply = 0.002
 	min = 1000
-	round = yes
 }
 
 # Negative version for deducting from treasury
