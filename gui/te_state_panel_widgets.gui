@@ -2764,7 +2764,7 @@ types te_state_panel_widget_types
 				tooltip = "TE_STATE_MISSILE_FIELD_TT"
 
 				blockoverride "texture" {
-					texture = "gfx/interface/icons/invention_icons/ICBMs.dds"
+					texture = "gfx/interface/icons/state_status_icons/missile_field.dds"
 				}
 
 				blockoverride "name" {

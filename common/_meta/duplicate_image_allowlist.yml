@@ -35,21 +35,6 @@ buildings:
   - building_construction_sector
   - te_construction_market_site
   reason: the Construction Site is a construction camp; kept in the building icon review (2026-09-27)
-- image: gfx/interface/icons/building_icons/skyscraper.dds
-  entities:
-  - building_generic_corporate_university
-  - building_generic_exhibition_centre
-  - building_generic_financial_center
-  - building_generic_hq_skyscraper
-  - building_generic_industrial_city
-  - building_generic_mega_factory
-  - building_generic_monument_to_industry
-  - building_generic_pipeline_terminus
-  - building_generic_rail_nexus
-  - building_generic_shipping_terminal
-  - building_generic_spaceport
-  - building_skyscraper
-  reason: the eleven retired generic flagships (removed by the monthly company-building cleanup) keep vanilla's skyscraper; icon batch 3 (2026-10-07 and 2026-10-08) gave the other 34 their own
 - image: gfx/interface/icons/building_icons/synthetics_plants.dds
   entities:
   - building_synthetics_plant

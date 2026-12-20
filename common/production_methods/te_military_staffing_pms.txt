@@ -1,0 +1,103 @@
+﻿# Staff-saving methods for two engine-sized military buildings (#2745, the owner's options 1 and 4).
+#
+# Army Logistics Center. The engine adds one level per 10 base supply its formations consume
+# (LOGISTICS_CENTER_SUPPLY_PER_LEVEL), and a battalion's base supply is its goods upkeep: 15 for vanilla's heavy tank,
+# 106 to 797 for the mod's era 7 to 12 units. At vanilla's 100 workers a level a DEW tank battalion (763) brought
+# about 7,600 workers, and Britain's centers held 23% of its workforce in 2062. Each method below is unlocked with the
+# technology of the units whose upkeep makes the levels, and keeps a battalion of that era near vanilla's heavy
+# tank's 150 workers: 15 a level against the main battle tank (106), 8 against the reactive armor tank (181), 3
+# against the railgun tank (508), 2 against the DEW tank (763) and the orbital weapons platforms (797). None adds an
+# input, so each costs less than the one before.
+#
+# Naval Administration. The staff stand for the ships' crews, so only machine-run ships, very late, cut them: one
+# method at Artificial Intelligence (era 12), whose level still gives 1,000 sailors at full staff
+# (country_sailors_max_add is workforce_scaled, so it follows the share of the method's jobs filled). The surplus
+# levels the AI keeps are trimmed by te_military_staffing_on_actions.txt.
+#
+# The AI's choice among methods that make nothing is unobserved (scripting_best_practices.md § AI and Cost-Only
+# Buildings); TE_SELF_CHECK military_staff_methods reads it (docs/testing/military-staffing-playtest.md).
+
+# Army Logistics Center (pmg_army_logistics_center): vanilla's pm_basic_army_logistics_center is 60 laborers,
+# 30 bureaucrats and 10 officers a level.
+pm_computerized_logistics = {
+	texture = "gfx/interface/icons/production_method_icons/cat_train_gold_p1.dds"
+	unlocking_technologies = {
+		guided_missiles
+	}
+
+	building_modifiers = {
+		level_scaled = {
+			building_employment_laborers_add = 9
+			building_employment_bureaucrats_add = 4
+			building_employment_officers_add = 2
+		}
+	}
+}
+
+pm_predictive_logistics = {
+	texture = "gfx/interface/icons/production_method_icons/cat_train_gold_p2.dds"
+	unlocking_technologies = {
+		predictive_logistics
+	}
+
+	building_modifiers = {
+		level_scaled = {
+			building_employment_laborers_add = 4
+			building_employment_bureaucrats_add = 3
+			building_employment_officers_add = 1
+		}
+	}
+}
+
+pm_automated_supply_depots = {
+	texture = "gfx/interface/icons/production_method_icons/cat_train_gold_p3.dds"
+	unlocking_technologies = {
+		hypersonic_weapons
+	}
+
+	building_modifiers = {
+		level_scaled = {
+			building_employment_laborers_add = 1
+			building_employment_bureaucrats_add = 1
+			building_employment_officers_add = 1
+		}
+	}
+}
+
+pm_autonomous_supply_chains = {
+	texture = "gfx/interface/icons/production_method_icons/cat_train_gold_p4.dds"
+	unlocking_technologies = {
+		compact_fusion_reactors
+	}
+
+	building_modifiers = {
+		level_scaled = {
+			building_employment_bureaucrats_add = 1
+			building_employment_officers_add = 1
+		}
+	}
+}
+
+# Naval Administration (pmg_base_building_naval_administration): vanilla's pm_simple_sailor_recruitment is
+# 900 soldiers and 100 officers a level, for 1,000 sailors. The staff stand for the ships' crews, so the one cut
+# comes late, with Artificial Intelligence (era 12): ships run largely by machines, a crew of 300 doing the work of
+# 1,000 (the owner, 2026-12-19).
+pm_autonomous_ship_crews = {
+	texture = "gfx/interface/icons/production_method_icons/cat_ship_gold_p1.dds"
+	unlocking_technologies = {
+		artificial_intelligence
+	}
+
+	building_modifiers = {
+		level_scaled = {
+			building_employment_soldiers_add = 270
+			building_employment_officers_add = 30
+		}
+	}
+
+	country_modifiers = {
+		workforce_scaled = {
+			country_sailors_max_add = 1000
+		}
+	}
+}

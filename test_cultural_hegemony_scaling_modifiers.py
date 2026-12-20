@@ -47,6 +47,7 @@ KEYS = {
     "ch_world_exposition_cost": ("ch_active_world_exposition", "ch_program_funding_cost_mult"),
     # Sponsor Kindred Organizations has no modifier of its own, only its running cost.
     "ch_sponsor_orgs_cost": ("ch_active_sponsor_orgs", "ch_program_funding_cost_mult"),
+    "ch_sponsor_orgs_influence": ("ch_active_sponsor_orgs", "1"),
 }
 KEYS.update({modifier: (f"ch_active_{prog}", "1") for prog, (modifier, _, _) in PROGRAMMES.items()})
 # The eighteen specialties, each at its fit (ch_sp_<k>_fit_value): test_cultural_hegemony_specialties.py.
@@ -322,13 +323,19 @@ class LateCostTests(unittest.TestCase):
     the influence gates count what was started in the last week (review of PR 3, #1404)."""
 
     def test_the_influence_programme_books_its_cost(self):
-        # Global Media Campaign is the one left: the world-wide Cultural Institutes went on 2026-12-18.
+        # Every programme that costs influence books it through ch_add_influence_pending
+        # (the funding step, Outreach and Sponsor Kindred Organizations since 2026-12-20).
         effects = _text(EFFECTS)
-        for prog, cost in (("global_media_campaign", "ch_global_media_influence_cost"),):
+        helper = _top_level_block(effects, "ch_add_influence_pending = {")
+        self.assertIn("value = { value = var:ch_influence_pending add = $COST$ }", helper)
+        self.assertIn("set_variable = { name = ch_influence_pending value = $COST$ days = 7 }", helper)
+        for prog, cost in (("global_media_campaign", "ch_global_media_influence_cost"),
+                           ("increase_program_funding", "ch_program_funding_influence_cost"),
+                           ("world_exposition", "ch_program_influence_cost"),
+                           ("sponsor_orgs", "ch_program_influence_cost")):
             with self.subTest(programme=prog):
                 block = _top_level_block(effects, f"ch_effect_{prog} = {{")
-                self.assertIn(f"value = {{ value = var:ch_influence_pending add = {cost} }}", block)
-                self.assertIn(f"set_variable = {{ name = ch_influence_pending value = {cost} days = 7 }}", block)
+                self.assertIn(f"ch_add_influence_pending = {{ COST = {cost} }}", block)
 
 
 if __name__ == "__main__":

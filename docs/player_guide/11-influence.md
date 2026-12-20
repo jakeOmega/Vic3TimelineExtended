@@ -224,11 +224,11 @@ at the next monthly update.
 
 | Program | Controls | Effect | Cost |
 |---|---|---|---|
-| Program Funding | − and + | Each step adds +1 cultural pull and +5% pull. | A weekly expense per step that grows with your GDP, so the bill rises with every step. The tooltip shows the cost of one step and of your current level. |
-| International Cultural Outreach | Begin / End | +10% pull, +5% prestige, +10% mass migration attraction. Needs Mass Media (the Electric Telegraph under *Early Unlock*). | The weekly cost of one funding step. |
+| Program Funding | − and + | Each step adds +1 cultural pull and +5% pull. | 75 influence per step, and a weekly expense per step that grows with your GDP, so going to the cap is a large investment. The tooltip shows the cost of one step and of your current level. |
+| International Cultural Outreach | Begin / End | +10% pull, +5% prestige, +10% mass migration attraction. Needs Mass Media (the Electric Telegraph under *Early Unlock*). | 50 influence and the weekly cost of one funding step. |
 | Global Media Campaign | Launch / End | +15% pull, +5% prestige. Needs Mass Media. | 200 influence. |
 | Cultural Protectionism | Enact / End | +10% pull, +100 authority. | −5% society research speed, −10% mass migration attraction. |
-| Sponsor Kindred Organizations | Begin / End | While you rank first in culture, each organization abroad whose movement your political model raises gets money from you every quarter, in each country under your benchmark: 0.0125% of that country's GDP a year per step of its Foreign Cultural Benchmark, up to three. The backing is public. Needs the Private Actors rule. | The weekly cost of one funding step. |
+| Sponsor Kindred Organizations | Begin / End | While you rank first in culture, each organization abroad whose movement your political model raises gets money from you every quarter, in each country under your benchmark: 0.0125% of that country's GDP a year per step of its Foreign Cultural Benchmark, up to three. The backing is public. Needs the Private Actors rule. | 50 influence and the weekly cost of one funding step. |
 
 The funding cap is one step per level of the Ministry of Culture institution,
 plus one each from Mass Media and Television; the panel shows it. The four
@@ -283,23 +283,23 @@ to match. The largest holder of a specialty is its **Foremost**, a title only.
 
 | Specialty | What it counts | At full Fit |
 |---|---|---|
-| Art | Fine art made | +5% prestige |
+| Art | Fine art made | +5% prestige, +1 Soft Power a month |
 | Language | Literate people, more where the language is spoken abroad | +25% assimilation |
-| Cuisine | Wine, liquor, groceries, coffee and tea made | +10% tourism output |
-| Tourism | Tourism provided, and monuments | +20% tourism output |
-| Faith | Population. Needs a state that keeps a religion | +15% loyalists from legitimacy |
-| Science | Universities and recent technology firsts | +15% technology spread, +3% innovation |
-| Finance | Financial districts | +15% leverage generation |
-| Commerce | Trade centers | +25% improve-relations speed |
-| Fashion | Luxury clothes, luxury furniture and porcelain made | +4% prestige |
+| Cuisine | Wine, liquor, groceries, coffee and tea made | +10% output of tourism and of the five goods it counts |
+| Tourism | Tourism provided, and monuments | +20% tourism output, +1 Soft Power a month |
+| Faith | Population. Needs a state that keeps a religion | +15% loyalists from legitimacy, +25% conversion |
+| Science | Universities and recent technology firsts | +15% technology spread, +5% research speed |
+| Finance | Financial districts | +15% leverage generation, +5% investment pool efficiency of capitalists, aristocrats and shopkeepers |
+| Commerce | Trade centers | +25% improve-relations speed, +10% trade advantage |
+| Fashion | Luxury clothes, luxury furniture and porcelain made | +4% prestige, +10% output of those three goods |
 | Industry | Tools, engines and automobiles made | +5% manufacturing throughput |
-| Martial | Army and navy power projection. Infamy costs twice the pull while chosen | +15% prestige from army power projection |
+| Martial | Army and navy power projection | +15% prestige from army and from navy power projection, war support falls 15% slower from casualties and lost battles |
 | Ideology | Cultural share, weighed by legitimacy | +5 legitimacy |
 | Prosperity | Lead in standard of living over the world's average, across the population | +10% mass migration attraction |
-| Sport | Population, weighed by standard of living | −10% radicals from low legitimacy |
-| Cinema | Arts academies. Needs Film | +5% mass migration attraction, +2% prestige |
-| Music | Services provided. Needs Mass Media | +5% loyalists from legitimacy, +5% mass migration attraction |
-| Digital Culture | Digital assets and digital access made. Needs Video Games | +5% influence |
+| Sport | Population, weighed by standard of living | −15% radicals from low legitimacy, +5% morale recovery |
+| Cinema | Arts academies. Needs Film | +5% mass migration attraction, +2% prestige, +10% arts throughput |
+| Music | Services provided. Needs Mass Media | +5% loyalists from legitimacy, +5% mass migration attraction, +5% services output |
+| Digital Culture | Digital assets and digital access made. Needs Video Games | +5% influence, +10% software output, +1 Soft Power a month |
 | Space | Space Race firsts | +4% prestige, +3% military research speed, +3% society research speed |
 
 A small country can declare one chosen specialty its **Signature**. Every other
@@ -318,7 +318,8 @@ other slots read Held until you end it with its ×.
 With the Ministry of Culture you also earn **Soft Power**, a stock shown in
 the Soft Power section of the panel. Each month it grows by 2 plus your
 cultural share in points, so a country with 10% of world culture earns 12.
-Art and Tourism each add 1 while chosen as a specialty, a Signature doubles
+Art, Tourism and Digital Culture each add up to 1 while chosen as a
+specialty, by their Fit. A Signature doubles
 the income, and infamy above 25 halves it. The stock holds three years of
 income, and at least 100. A full stock earns nothing, so spend it.
 
@@ -392,11 +393,12 @@ share or less. Four more events follow the political models. All of them are in
 ### How the AI competes for culture
 
 AI countries use the same programs. Those with a share of 10% or more begin
-outreach and launch media campaigns, a campaign or institutes only with 200
-influence to spare beyond the cost, and they end either when their influence
-runs into deficit. An AI raises funding at a share of 10% or
-more, or below 5%, but only while it is out of default and its weekly surplus
-covers one more step; below 2% it is more likely to cut funding. Small
+outreach and launch media campaigns, each only with 200 influence to spare
+beyond its cost, and they end either when their influence runs into deficit.
+An AI raises funding at a share of 10% or more, or below 5%, but only while it
+is out of default, its weekly surplus covers one more step and it has 200
+influence to spare beyond the step's; below 2%, or in an influence deficit, it
+is more likely to cut funding. Small
 countries under the benchmark enact Cultural Protectionism and end media
 campaigns, and drop protectionism once their share passes 10%. The leading
 cultural power sponsors kindred organizations while its weekly surplus covers

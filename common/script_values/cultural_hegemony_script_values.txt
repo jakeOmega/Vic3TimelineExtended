@@ -121,6 +121,35 @@ ch_global_media_influence_gate = {
 # it straight back up.
 ch_global_media_ai_influence_start = 400
 
+# Influence the other programmes take (owner, 2026-12-20: going to the funding
+# cap should be a large investment). Each figure restates its modifier's
+# country_influence_cost_add (extra_modifiers.txt) and its refusal tooltip;
+# test_international_influence_costs.py pins the three together.
+# Per funding step: ch_cultural_program_funding, declared at the level.
+ch_program_funding_influence_cost = 75
+# International Cultural Outreach (ch_world_exposition) and Sponsor Kindred
+# Organizations (ch_sponsor_orgs_influence), each while it runs.
+ch_program_influence_cost = 50
+# The gates: the cost plus a start in the last week the entry's declaration may
+# not carry yet (ch_influence_pending), as for the media campaign.
+ch_program_funding_influence_gate = {
+	value = ch_program_funding_influence_cost
+	if = {
+		limit = { has_variable = ch_influence_pending }
+		add = var:ch_influence_pending
+	}
+}
+ch_program_influence_gate = {
+	value = ch_program_influence_cost
+	if = {
+		limit = { has_variable = ch_influence_pending }
+		add = var:ch_influence_pending
+	}
+}
+# The AI starts one only with 200 to spare after its cost, as for the campaign.
+ch_program_funding_ai_influence_start = 275
+ch_program_ai_influence_start = 250
+
 # Cultural program funding cap and live level
 ch_program_funding_max_level = {
 	value = 0
@@ -144,7 +173,9 @@ ch_program_funding_level_value = {
 ch_program_funding_cost_mult = {
 	value = 0
 	add = gdp
+	# halved 2026-12-20, when the programmes took influence as well
 	multiply = 0.00005
+	divide = 2
 	min = 0
 }
 
@@ -701,12 +732,6 @@ cultural_pull_from_modifiers = {
 cultural_pull_from_infamy = {
 	value = infamy
 	multiply = cultural_pull_infamy_factor
-	# Martial, while slotted: a reputation built on arms is hurt twice as much
-	# by infamy.
-	if = {
-		limit = { has_variable = ch_sp_martial_on }
-		multiply = 2
-	}
 	max = 0
 }
 

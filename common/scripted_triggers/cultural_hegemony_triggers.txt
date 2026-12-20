@@ -121,6 +121,10 @@ ch_possible_increase_program_funding = {
 			var:ch_program_funding_level < ch_program_funding_max_level
 		}
 	}
+	custom_tooltip = {
+		text = CH_PROGRAM_FUNDING_INFLUENCE_TT
+		influence >= ch_program_funding_influence_gate
+	}
 }
 
 ch_possible_decrease_program_funding = {
@@ -137,6 +141,10 @@ ch_possible_world_exposition = {
 		has_law = law_type:law_ministry_of_culture
 	}
 	ch_world_exposition_tech = yes
+	custom_tooltip = {
+		text = CH_PROGRAM_INFLUENCE_TT
+		influence >= ch_program_influence_gate
+	}
 }
 
 # The four ch_possible_disable_<programme> below test the programme's variable
@@ -161,6 +169,10 @@ ch_possible_sponsor_orgs = {
 	custom_tooltip = {
 		text = CH_REQUIRES_PRIVATE_ACTORS_TT
 		te_pa_on = yes
+	}
+	custom_tooltip = {
+		text = CH_PROGRAM_INFLUENCE_TT
+		influence >= ch_program_influence_gate
 	}
 }
 
