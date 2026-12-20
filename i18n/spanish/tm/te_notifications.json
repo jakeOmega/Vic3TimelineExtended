@@ -691,6 +691,22 @@
   "en": "Independence Spreads",
   "es": "La independencia se extiende"
  },
+ "notification_decol_patron_turned_notice_desc": {
+  "en": "[SCOPE.sCountry('decolonized_new_country').GetName], whose war of independence we armed, has turned against us. It no longer owes us a favor.",
+  "es": "[SCOPE.sCountry('decolonized_new_country').GetName], cuya guerra de independencia armamos, se ha vuelto contra nosotros. Ya no nos debe ningún favor."
+ },
+ "notification_decol_patron_turned_notice_name": {
+  "en": "A Client Turns",
+  "es": "Un cliente se vuelve en contra"
+ },
+ "notification_decol_settler_exodus_notice_desc": {
+  "en": "[SCOPE.sCountry('decolonized_new_country').MakeScope.Var('decol_exodus_last').GetValue|Kv] of our people have left [SCOPE.sCountry('decolonized_new_country').GetName] for our capital. Half of them arrive as radicals: they lost their homes and land, and they blame us for giving the territory up.",
+  "es": "[SCOPE.sCountry('decolonized_new_country').MakeScope.Var('decol_exodus_last').GetValue|Kv] de nuestros compatriotas han abandonado [SCOPE.sCountry('decolonized_new_country').GetName] rumbo a nuestra capital. La mitad llega como radicales: perdieron sus hogares y sus tierras, y nos culpan por haber cedido el territorio."
+ },
+ "notification_decol_settler_exodus_notice_name": {
+  "en": "Settlers Come Home",
+  "es": "Los colonos vuelven a casa"
+ },
  "notification_decol_truce_proposal_accepted_notice_desc": {
   "en": "[SCOPE.sCountry('truce_responder').GetName] has accepted our offer: a five-year truce now binds both our nations.",
   "es": "[SCOPE.sCountry('truce_responder').GetName] ha aceptado nuestra oferta: una tregua de cinco años vincula ahora a nuestras dos naciones."
@@ -2259,6 +2275,14 @@
   "en": "Cession Allowed",
   "es": "Cesión permitida"
  },
+ "notification_irr_overlord_compelled_cession_notice_desc": {
+  "en": "[SCOPE.sCountry('irr_unifier').GetName], our overlord, has taken [SCOPE.sState('irr_demanded_state').GetName] from us after we refused to cede it.",
+  "es": "[SCOPE.sCountry('irr_unifier').GetName], nuestro soberano, nos ha arrebatado [SCOPE.sState('irr_demanded_state').GetName] tras negarnos a cederlo."
+ },
+ "notification_irr_overlord_compelled_cession_notice_name": {
+  "en": "Cession Compelled",
+  "es": "Cesión forzada"
+ },
  "notification_irr_overlord_forbade_cession_no_play_notice_desc": {
   "en": "[SCOPE.sCountry('irr_overlord').GetName] has forbidden its subject [SCOPE.sCountry('target_country').GetName] to cede [SCOPE.sState('irr_demanded_state').GetName] to [SCOPE.sCountry('irr_unifier').GetName]. No diplomatic play over [SCOPE.sState('irr_demanded_state').GetName] could open, since one of the two countries is in another play.",
   "es": "[SCOPE.sCountry('irr_overlord').GetName] ha prohibido a su súbdito [SCOPE.sCountry('target_country').GetName] ceder [SCOPE.sState('irr_demanded_state').GetName] a [SCOPE.sCountry('irr_unifier').GetName]. No se pudo abrir ninguna jugada diplomática por [SCOPE.sState('irr_demanded_state').GetName], ya que uno de los dos países está en otra jugada."
@@ -2274,6 +2298,14 @@
  "notification_irr_overlord_forbade_cession_notice_name": {
   "en": "Cession Forbidden",
   "es": "Cesión prohibida"
+ },
+ "notification_irr_overlord_let_refusal_stand_notice_desc": {
+  "en": "[SCOPE.sCountry('irr_unifier').GetName], our overlord, has let our refusal to cede [SCOPE.sState('irr_demanded_state').GetName] stand.",
+  "es": "[SCOPE.sCountry('irr_unifier').GetName], nuestro soberano, ha dejado en pie nuestra negativa a ceder [SCOPE.sState('irr_demanded_state').GetName]."
+ },
+ "notification_irr_overlord_let_refusal_stand_notice_name": {
+  "en": "Refusal Stands",
+  "es": "La negativa se mantiene"
  },
  "notification_irr_play_against_subject_notice_desc": {
   "en": "[SCOPE.sCountry('irr_unifier').GetName], which claims lands of its own culture in [SCOPE.sCountry('target_country').GetName], has opened a diplomatic play against [SCOPE.sCountry('target_country').GetName], our subject. We are in another diplomatic play and cannot join it.",
@@ -2903,6 +2935,14 @@
   "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] Petitions the Government",
   "es": "[SCOPE.sCompany('te_pa_mv_firm').GetName] presenta una petición al gobierno"
  },
+ "notification_te_pa_move_doc_answered_desc": {
+  "en": "Our posture doctrine answered [SCOPE.sCompany('te_pa_mv_firm').GetName]'s petition. The ledger on the firm's page gives the answer and why.",
+  "es": "Nuestra doctrina de postura respondió a la petición de [SCOPE.sCompany('te_pa_mv_firm').GetName]. El libro mayor de la página de la empresa da la respuesta y el motivo."
+ },
+ "notification_te_pa_move_doc_answered_name": {
+  "en": "The Doctrine Answers [SCOPE.sCompany('te_pa_mv_firm').GetName]",
+  "es": "La doctrina responde a [SCOPE.sCompany('te_pa_mv_firm').GetName]"
+ },
  "notification_te_pa_org_assn_failed_desc": {
   "en": "Members of the armed wing of the [GetPlayer.GetCustom('te_pa_org_name_cn')] tried to kill the head of [SCOPE.sCompany('te_pa_note_firm').GetName] and failed. We now know who leads its armed wing.",
   "es": "Miembros del brazo armado de [GetPlayer.GetCustom('te_pa_org_name_cn')] intentaron matar al máximo responsable de [SCOPE.sCompany('te_pa_note_firm').GetName] y fracasaron. Ahora sabemos quién dirige su brazo armado."
@@ -3262,6 +3302,14 @@
  "notification_te_pa_rights_due_name": {
   "en": "Rights Pledged to [SCOPE.sCompany('te_pa_note_firm').GetName] Fall Due",
   "es": "Vencen los derechos comprometidos con [SCOPE.sCompany('te_pa_note_firm').GetName]"
+ },
+ "notification_te_pb_regime_swapped_desc": {
+  "en": "Our form of government has changed, and our [concept_power_bloc] has replaced its regime principle with the new government's own at the same tier.",
+  "es": "Nuestra forma de gobierno ha cambiado, y nuestro [concept_power_bloc|l] ha sustituido su principio de régimen por el del nuevo gobierno en el mismo nivel."
+ },
+ "notification_te_pb_regime_swapped_name": {
+  "en": "Bloc Principle Follows the New Government",
+  "es": "El principio del bloque sigue al nuevo gobierno"
  },
  "notification_te_seabed_basin_full_notice_arctic_desc": {
   "en": "Every [concept_seabed_licence] in the $te_seabed_basin_arctic$ Ocean is held by a $building_ocean_mine$ level, built or queued. No one has a [concept_seabed_claim] left there until a level is downsized or destroyed. A new $building_ocean_mine$ of ours on the ocean's coasts takes a license from another basin where we have claims, at reduced throughput. See the Seabed tab of the $te_systems_window_title$ window.",

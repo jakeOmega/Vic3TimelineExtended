@@ -455,6 +455,22 @@
   "en": "Base Metals",
   "zh": "基础金属"
  },
+ "movement_royalist_absolutist": {
+  "en": "$movement_royalist_absolutist_short$ Movement",
+  "zh": "$movement_royalist_absolutist_short$运动"
+ },
+ "movement_royalist_absolutist_name": {
+  "en": "[COUNTRY.GetCustom('absolutist_or_tsarist_movement')] Movement",
+  "zh": "[COUNTRY.GetCustom('absolutist_or_tsarist_movement')]运动"
+ },
+ "movement_royalist_constitutional": {
+  "en": "$movement_royalist_constitutional_short$ Movement",
+  "zh": "$movement_royalist_constitutional_short$运动"
+ },
+ "movement_royalist_constitutional_name": {
+  "en": "[COUNTRY.GetCustom('royalist_or_tsarist_movement')] Movement",
+  "zh": "[COUNTRY.GetCustom('royalist_or_tsarist_movement')]运动"
+ },
  "no_veterancy": {
   "en": "Recruit",
   "zh": "新兵"

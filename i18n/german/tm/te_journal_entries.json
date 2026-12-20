@@ -64,8 +64,8 @@
   "de": "Modell"
  },
  "je_ch_board_head_model_tt": {
-  "en": "Its political model at the last recount, in the colors of Political Models of the World below. Hover a swatch for the model's name and the laws behind it.",
-  "de": "Sein politisches Modell bei der letzten Neuzählung, in den Farben von „Politische Modelle der Welt“ unten. Der Mauszeiger über einem Farbfeld zeigt den Namen des Modells und die Gesetze dahinter."
+  "en": "Its political model at the last recount, in the colors of the Political Models section. Hover a swatch for the model's name and the laws behind it.",
+  "de": "Sein politisches Modell bei der letzten Neuzählung, in den Farben des Abschnitts „Politische Modelle“. Der Mauszeiger über einem Farbfeld zeigt den Namen des Modells und die Gesetze dahinter."
  },
  "je_ch_board_head_rank_tt": {
   "en": "Place at the last recount. The arrow marks the country's own row.",
@@ -76,8 +76,8 @@
   "de": "[Concept('concept_cultural_pull_share','Anteil')]"
  },
  "je_ch_how_benchmark": {
-  "en": "A country with this journal entry whose share trails the leading cultural power's by more than a few points carries the [concept_foreign_cultural_benchmark]: its people measure their government against the leader's, and [concept_legitimacy] falls. The wider the gap, the larger the loss. The leader never carries it. While we do, the overview shows it.",
-  "de": "Ein Land mit diesem Journaleintrag, dessen Anteil um mehr als ein paar Punkte hinter dem der führenden Kulturmacht zurückbleibt, trägt den [Concept('concept_foreign_cultural_benchmark', 'Ausländischen Kultur-Vergleichswert')]: Seine Bevölkerung misst die eigene Regierung an der des Spitzenreiters, und die [concept_legitimacy] sinkt. Je größer der Abstand, desto größer der Verlust. Der Spitzenreiter trägt ihn nie. Solange wir ihn tragen, zeigt die Übersicht ihn an."
+  "en": "A country with this journal entry whose share trails that of its [concept_ch_benchmark_power] by more than a few points carries the [concept_foreign_cultural_benchmark]: its people measure their government against that power's, and [concept_legitimacy] falls. The wider the gap, the larger the loss. The world's leader never carries it. While we do, the overview shows it. The loss is multiplied by that power's [concept_ch_reach] into the country, which a shared language raises most.",
+  "de": "Ein Land mit diesem Journaleintrag, dessen Anteil um mehr als ein paar Punkte hinter dem seiner [concept_ch_benchmark_power] zurückbleibt, trägt den [Concept('concept_foreign_cultural_benchmark', 'Ausländischen Kultur-Vergleichswert')]: Seine Bevölkerung misst die eigene Regierung an der dieser Macht, und die [concept_legitimacy] sinkt. Je größer der Abstand, desto größer der Verlust. Der Spitzenreiter der Welt trägt ihn nie. Solange wir ihn tragen, zeigt die Übersicht ihn an. Der Verlust wird mit der [concept_ch_reach] dieser Macht in das Land multipliziert, die eine gemeinsame Sprache am stärksten erhöht."
  },
  "je_ch_how_board": {
   "en": "The ten countries with the largest [concept_cultural_pull_share] are listed here. The list is recounted about twice a year and after every war. Each row shows the country's share, its change since its own share at the recount before, and its political model as a swatch whose hover names it. Hover a row for that country's components at the recount, which add up to its Raw Score. The arrow marks us. Outside the top ten, our own rank follows the list.",
@@ -100,8 +100,8 @@
   "de": "Finanzierung und jedes Programm erfordern [GetLawType('law_ministry_of_culture').GetName]. Wird das Gesetz aufgehoben, sinkt die Finanzierung auf null, und jedes Programm endet beim nächsten Monatsupdate. Jede Finanzierungsstufe erhöht die Anziehungskraft gegen wöchentliche Kosten, die mit unserem BIP wachsen, bis zu einer Obergrenze, die jede Investitionsstufe in das [GetInstitutionType('institution_ministry_of_culture').GetName] um eins anhebt, ebenso wie [GetTechnology('mass_media').GetName] und [GetTechnology('television').GetName]. Die Programme laufen, bis wir sie beenden, und Globale Medienkampagne und Kultureller Protektionismus schließen einander aus. Der Mauszeiger über dem Namen eines Programms zeigt, was es während seiner Laufzeit bringt, und über einer Schaltfläche, was sie ändern würde und was noch fehlt."
  },
  "je_ch_how_pull": {
-  "en": "Each line is one of the [concept_cultural_pull_components]. Hover its name for how it is scored. Lines that add nothing are left out. Their sum, raised by the [Concept('concept_ch_modifier_bonus','Pull Multiplier')], is our [concept_cultural_pull_raw_score].",
-  "de": "Jede Zeile ist einer der [concept_cultural_pull_components]. Der Mauszeiger über ihrem Namen zeigt, wie sie bewertet wird. Zeilen, die nichts beitragen, entfallen. Ihre Summe, erhöht um den [Concept('concept_ch_modifier_bonus', 'Anziehungsmultiplikator')], ist unser [concept_cultural_pull_raw_score]."
+  "en": "Each line is one of the [concept_cultural_pull_components]. Hover its name for how it is scored. Lines that add nothing are left out. Their sum, raised by the [Concept('concept_ch_modifier_bonus','Pull Multiplier')], is our [concept_cultural_pull_raw_score]. The multiplier includes our [concept_ch_audience].",
+  "de": "Jede Zeile ist einer der [concept_cultural_pull_components]. Der Mauszeiger über ihrem Namen zeigt, wie sie bewertet wird. Zeilen, die nichts beitragen, entfallen. Ihre Summe, erhöht um den [Concept('concept_ch_modifier_bonus', 'Multiplikator der Anziehungskraft')], ist unser [concept_cultural_pull_raw_score]. Der Multiplikator schließt unser [concept_ch_audience] ein."
  },
  "je_ch_how_share": {
   "en": "Our [concept_cultural_pull_share] is our raw [concept_cultural_pull] as a percentage of every country's raw pull added together, so it stays meaningful as the world grows. Other countries' pull is recounted about twice a year and after every war, while ours counts as it stands, so the share can step without our own output changing. The share sets our [concept_ch_influence_tier] and the strength of the Cultural Hegemony modifier. The arrow beside it compares this month's reading with last month's.",
@@ -139,9 +139,13 @@
   "en": "#R Benchmark#!",
   "de": "#R Vergleichswert#!"
  },
+ "je_ch_ov_benchmark_power_line": {
+  "en": "[concept_ch_benchmark_power]: #v [Country.MakeScope.Var('ch_benchmark_power').GetCountry.GetName]#!, with #v [Country.MakeScope.ScriptValue('ch_benchmark_share')|1]%#! of world culture",
+  "de": "[concept_ch_benchmark_power]: #v [Country.MakeScope.Var('ch_benchmark_power').GetCountry.GetAltName('NOM')]#!, mit #v [Country.MakeScope.ScriptValue('ch_benchmark_share')|1]%#! der Weltkultur"
+ },
  "je_ch_ov_benchmark_tt": {
-  "en": "#title [concept_foreign_cultural_benchmark]#!\\nThe country trails the leading cultural power, and its people measure their government against it.\\nStrength: #v ×[Country.MakeScope.ScriptValue('ch_benchmark_applied_display')|2]#!\\n#R -[Country.MakeScope.ScriptValue('ch_benchmark_legitimacy_display')|2]#! [concept_legitimacy]",
-  "de": "#title [concept_foreign_cultural_benchmark]#!\\nDas Land liegt hinter der führenden Kulturmacht zurück, und seine Bevölkerung misst die eigene Regierung an ihr.\\nStärke: #v ×[Country.MakeScope.ScriptValue('ch_benchmark_applied_display')|2]#!\\n#R -[Country.MakeScope.ScriptValue('ch_benchmark_legitimacy_display')|2]#! [concept_legitimacy]"
+  "en": "#title [concept_foreign_cultural_benchmark]#!\\nThe country trails its [concept_ch_benchmark_power], and its people measure their government against it.[AddLocalizationIf( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_has_benchmark_power'), '(CFixedPoint)1' ), 'te_tt_newline' )][AddLocalizationIf( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_has_benchmark_power'), '(CFixedPoint)1' ), 'je_ch_ov_benchmark_power_line' )]\\nStrength: #v ×[Country.MakeScope.ScriptValue('ch_benchmark_applied_display')|2]#!\\n#R -[Country.MakeScope.ScriptValue('ch_benchmark_legitimacy_display')|2]#! [concept_legitimacy]\\n[concept_ch_reach] of that power here: #v ×[Country.MakeScope.ScriptValue('ch_benchmark_reach_display')|2]#!",
+  "de": "#title [concept_foreign_cultural_benchmark]#!\\nDas Land liegt hinter seiner [concept_ch_benchmark_power] zurück, und seine Bevölkerung misst die eigene Regierung an ihr.[AddLocalizationIf( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_has_benchmark_power'), '(CFixedPoint)1' ), 'te_tt_newline' )][AddLocalizationIf( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_has_benchmark_power'), '(CFixedPoint)1' ), 'je_ch_ov_benchmark_power_line' )]\\nStärke: #v ×[Country.MakeScope.ScriptValue('ch_benchmark_applied_display')|2]#!\\n#R -[Country.MakeScope.ScriptValue('ch_benchmark_legitimacy_display')|2]#! [concept_legitimacy]\\n[concept_ch_reach] dieser Macht hier: #v ×[Country.MakeScope.ScriptValue('ch_benchmark_reach_display')|2]#!"
  },
  "je_ch_ov_bonus_active": {
   "en": "Active",
@@ -164,8 +168,8 @@
   "de": "Stärke #v ×[Country.MakeScope.ScriptValue('ch_bonus_strength_display')|1]#!"
  },
  "je_ch_ov_bonus_tt_list": {
-  "en": "#title $je_ch_ov_bonus_label$#!\\nThe $cultural_hegemony_effect$ modifier at #v ×[Country.MakeScope.ScriptValue('ch_bonus_strength_display')|1]#!, the country's [concept_cultural_pull_share] at the last monthly update:\\n$country_mass_migration_attraction_mult$: [Country.MakeScope.ScriptValue('ch_bonus_country_mass_migration_attraction_mult_display')|+=1%]\\n$goods_output_tourism_mult$: [Country.MakeScope.ScriptValue('ch_bonus_goods_output_tourism_mult_display')|+=1%]\\n$goods_trade_advantage_fine_art_mult$: [Country.MakeScope.ScriptValue('ch_bonus_goods_trade_advantage_fine_art_mult_display')|+=1%]\\n$country_loyalists_from_legitimacy_mult$: [Country.MakeScope.ScriptValue('ch_bonus_country_loyalists_from_legitimacy_mult_display')|+=1%]\\n$country_leverage_generation_mult$: [Country.MakeScope.ScriptValue('ch_bonus_country_leverage_generation_mult_display')|+=1%]\\n$country_diplomatic_reputation_add$: [Country.MakeScope.ScriptValue('ch_bonus_country_diplomatic_reputation_add_display')|+=1]\\n$country_infamy_decay_mult$: [Country.MakeScope.ScriptValue('ch_bonus_country_infamy_decay_mult_display')|+=1%]\\n$state_assimilation_mult$: [Country.MakeScope.ScriptValue('ch_bonus_state_assimilation_mult_display')|+=1%]",
-  "de": "#title $je_ch_ov_bonus_label$#!\\nDer Modifikator $cultural_hegemony_effect$ mit #v ×[Country.MakeScope.ScriptValue('ch_bonus_strength_display')|1]#!, entsprechend dem [Concept('concept_cultural_pull_share', 'Kulturellen Anteil')] des Landes beim letzten Monatsupdate:\\n$country_mass_migration_attraction_mult$: [Country.MakeScope.ScriptValue('ch_bonus_country_mass_migration_attraction_mult_display')|+=1%]\\n$goods_output_tourism_mult$: [Country.MakeScope.ScriptValue('ch_bonus_goods_output_tourism_mult_display')|+=1%]\\n$goods_trade_advantage_fine_art_mult$: [Country.MakeScope.ScriptValue('ch_bonus_goods_trade_advantage_fine_art_mult_display')|+=1%]\\n$country_loyalists_from_legitimacy_mult$: [Country.MakeScope.ScriptValue('ch_bonus_country_loyalists_from_legitimacy_mult_display')|+=1%]\\n$country_leverage_generation_mult$: [Country.MakeScope.ScriptValue('ch_bonus_country_leverage_generation_mult_display')|+=1%]\\n$country_diplomatic_reputation_add$: [Country.MakeScope.ScriptValue('ch_bonus_country_diplomatic_reputation_add_display')|+=1]\\n$country_infamy_decay_mult$: [Country.MakeScope.ScriptValue('ch_bonus_country_infamy_decay_mult_display')|+=1%]\\n$state_assimilation_mult$: [Country.MakeScope.ScriptValue('ch_bonus_state_assimilation_mult_display')|+=1%]"
+  "en": "#title $je_ch_ov_bonus_label$#!\\nThe $cultural_hegemony_effect$ modifier at #v ×[Country.MakeScope.ScriptValue('ch_bonus_strength_display')|1]#!, the country's [concept_cultural_pull_share] at the last monthly update:\\n$country_mass_migration_attraction_mult$: [Country.MakeScope.ScriptValue('ch_bonus_country_mass_migration_attraction_mult_display')|+=1%]\\n$goods_output_tourism_mult$: [Country.MakeScope.ScriptValue('ch_bonus_goods_output_tourism_mult_display')|+=1%]\\n$country_loyalists_from_legitimacy_mult$: [Country.MakeScope.ScriptValue('ch_bonus_country_loyalists_from_legitimacy_mult_display')|+=1%]\\n$country_leverage_generation_mult$: [Country.MakeScope.ScriptValue('ch_bonus_country_leverage_generation_mult_display')|+=1%]\\n$country_diplomatic_reputation_add$: [Country.MakeScope.ScriptValue('ch_bonus_country_diplomatic_reputation_add_display')|+=1]\\n$country_infamy_decay_mult$: [Country.MakeScope.ScriptValue('ch_bonus_country_infamy_decay_mult_display')|+=1%]\\n$state_assimilation_mult$: [Country.MakeScope.ScriptValue('ch_bonus_state_assimilation_mult_display')|+=1%]",
+  "de": "#title $je_ch_ov_bonus_label$#!\\nDer Modifikator $cultural_hegemony_effect$ mit #v ×[Country.MakeScope.ScriptValue('ch_bonus_strength_display')|1]#!, entsprechend dem [Concept('concept_cultural_pull_share', 'Kulturellen Anteil')] des Landes beim letzten Monatsupdate:\\n$country_mass_migration_attraction_mult$: [Country.MakeScope.ScriptValue('ch_bonus_country_mass_migration_attraction_mult_display')|+=1%]\\n$goods_output_tourism_mult$: [Country.MakeScope.ScriptValue('ch_bonus_goods_output_tourism_mult_display')|+=1%]\\n$country_loyalists_from_legitimacy_mult$: [Country.MakeScope.ScriptValue('ch_bonus_country_loyalists_from_legitimacy_mult_display')|+=1%]\\n$country_leverage_generation_mult$: [Country.MakeScope.ScriptValue('ch_bonus_country_leverage_generation_mult_display')|+=1%]\\n$country_diplomatic_reputation_add$: [Country.MakeScope.ScriptValue('ch_bonus_country_diplomatic_reputation_add_display')|+=1]\\n$country_infamy_decay_mult$: [Country.MakeScope.ScriptValue('ch_bonus_country_infamy_decay_mult_display')|+=1%]\\n$state_assimilation_mult$: [Country.MakeScope.ScriptValue('ch_bonus_state_assimilation_mult_display')|+=1%]"
  },
  "je_ch_ov_bonus_tt_none": {
   "en": "#title $je_ch_ov_bonus_label$#!\\nNone until the country's [concept_cultural_pull_share] reaches 1%.",
@@ -256,12 +260,12 @@
   "de": "#R Kein Ministerium#!"
  },
  "je_ch_ov_prog_running": {
-  "en": "#v [Country.MakeScope.ScriptValue('ch_prog_count_display')|0]#! of 5 Running",
-  "de": "#v [Country.MakeScope.ScriptValue('ch_prog_count_display')|0]#! von 5 laufend"
+  "en": "#v [Country.MakeScope.ScriptValue('ch_prog_count_display')|0]#! of #v [Country.MakeScope.ScriptValue('ch_prog_max_display')|0]#! Running",
+  "de": "#v [Country.MakeScope.ScriptValue('ch_prog_count_display')|0]#! von #v [Country.MakeScope.ScriptValue('ch_prog_max_display')|0]#! laufend"
  },
  "je_ch_ov_prog_tt_list": {
-  "en": "#title $je_ch_widget_programmes_header$#!\\n$je_ch_widget_prog_outreach$: $je_ch_widget_prog_outreach_status$\\n$je_ch_widget_prog_institutes$: $je_ch_widget_prog_institutes_status$\\n$je_ch_widget_prog_media$: $je_ch_widget_prog_media_status$\\n$je_ch_widget_prog_protectionism$: $je_ch_widget_prog_protectionism_status$\\n$je_ch_widget_prog_sponsor_orgs$: $je_ch_widget_prog_sponsor_orgs_status$\\nFunding: #v [Country.MakeScope.ScriptValue('ch_program_funding_level_display')|0]#! of #v [Country.MakeScope.ScriptValue('ch_program_funding_cap_display')|0]#!, @money!#R [Country.MakeScope.ScriptValue('ch_program_funding_total_cost_display')|D]#!/week",
-  "de": "#title $je_ch_widget_programmes_header$#!\\n$je_ch_widget_prog_outreach$: $je_ch_widget_prog_outreach_status$\\n$je_ch_widget_prog_institutes$: $je_ch_widget_prog_institutes_status$\\n$je_ch_widget_prog_media$: $je_ch_widget_prog_media_status$\\n$je_ch_widget_prog_protectionism$: $je_ch_widget_prog_protectionism_status$\\n$je_ch_widget_prog_sponsor_orgs$: $je_ch_widget_prog_sponsor_orgs_status$\\nFinanzierung: #v [Country.MakeScope.ScriptValue('ch_program_funding_level_display')|0]#! von #v [Country.MakeScope.ScriptValue('ch_program_funding_cap_display')|0]#!, @money!#R [Country.MakeScope.ScriptValue('ch_program_funding_total_cost_display')|D]#!/Woche"
+  "en": "#title $je_ch_widget_programmes_header$#!\\n$je_ch_widget_prog_outreach$: $je_ch_widget_prog_outreach_status$\\n$je_ch_widget_prog_media$: $je_ch_widget_prog_media_status$\\n$je_ch_widget_prog_protectionism$: $je_ch_widget_prog_protectionism_status$\\n$je_ch_widget_prog_sponsor_orgs$: $je_ch_widget_prog_sponsor_orgs_status$\\nFunding: #v [Country.MakeScope.ScriptValue('ch_program_funding_level_display')|0]#! of #v [Country.MakeScope.ScriptValue('ch_program_funding_cap_display')|0]#!, @money!#R [Country.MakeScope.ScriptValue('ch_program_funding_total_cost_display')|D]#!/week",
+  "de": "#title $je_ch_widget_programmes_header$#!\\n$je_ch_widget_prog_outreach$: $je_ch_widget_prog_outreach_status$\\n$je_ch_widget_prog_media$: $je_ch_widget_prog_media_status$\\n$je_ch_widget_prog_protectionism$: $je_ch_widget_prog_protectionism_status$\\n$je_ch_widget_prog_sponsor_orgs$: $je_ch_widget_prog_sponsor_orgs_status$\\nFinanzierung: #v [Country.MakeScope.ScriptValue('ch_program_funding_level_display')|0]#! von #v [Country.MakeScope.ScriptValue('ch_program_funding_cap_display')|0]#!, @money!#R [Country.MakeScope.ScriptValue('ch_program_funding_total_cost_display')|D]#!/Woche"
  },
  "je_ch_ov_rank_label": {
   "en": "World Rank",
@@ -307,10 +311,6 @@
   "en": "The highest tier.",
   "de": "Die höchste Stufe."
  },
- "je_ch_prog_institutes_tt": {
-  "en": "#title $je_ch_widget_prog_institutes$#!\\nWhile it runs:\\n[GetStaticModifier('ch_cultural_institutes_program').GetDesc]",
-  "de": "#title $je_ch_widget_prog_institutes$#!\\nSolange es läuft:\\n[GetStaticModifier('ch_cultural_institutes_program').GetDesc]"
- },
  "je_ch_prog_media_tt": {
   "en": "#title $je_ch_widget_prog_media$#!\\nWhile it runs:\\n[GetStaticModifier('ch_global_media_campaign').GetDesc]",
   "de": "#title $je_ch_widget_prog_media$#!\\nSolange es läuft:\\n[GetStaticModifier('ch_global_media_campaign').GetDesc]"
@@ -328,20 +328,144 @@
   "de": "#title $je_ch_widget_prog_protectionism$#!\\nSolange es läuft:\\n[GetStaticModifier('ch_cultural_protectionism_program').GetDesc]"
  },
  "je_ch_prog_sponsor_orgs_tt": {
-  "en": "#title $je_ch_widget_prog_sponsor_orgs$#!\\n$ch_policy_sponsor_orgs_does_tt$\\nOrganizations backed now: #v [Country.MakeScope.ScriptValue('ch_sponsor_orgs_count')|0]#!\\nRequires the Private Actors rule. Costs one funding step's money a week while it runs.",
-  "de": "#title $je_ch_widget_prog_sponsor_orgs$#!\\n$ch_policy_sponsor_orgs_does_tt$\\nAktuell unterstützte Organisationen: #v [Country.MakeScope.ScriptValue('ch_sponsor_orgs_count')|0]#!\\nErfordert die Regel „Private Akteure“. Kostet pro Woche, solange es läuft, das Geld für einen Finanzierungsschritt."
+  "en": "#title $je_ch_widget_prog_sponsor_orgs$#!\\n$ch_policy_sponsor_orgs_does_tt$\\nOrganizations backed now: #v [Country.MakeScope.ScriptValue('ch_sponsor_orgs_count')|0]#!\\nRequires the Private Actors rule. While it runs it costs one funding step's money a week and:\\n[GetStaticModifier('ch_sponsor_orgs_influence').GetDesc]",
+  "de": "#title $je_ch_widget_prog_sponsor_orgs$#!\\n$ch_policy_sponsor_orgs_does_tt$\\nAktuell unterstützte Organisationen: #v [Country.MakeScope.ScriptValue('ch_sponsor_orgs_count')|0]#!\\nErfordert die Regel „Private Akteure“. Solange es läuft, kostet es pro Woche das Geld für einen Finanzierungsschritt und:\\n[GetStaticModifier('ch_sponsor_orgs_influence').GetDesc]"
+ },
+ "je_ch_softpower_abroad_note": {
+  "en": "#lore Charm Offensive, Champion a Movement, Scholarships and Court a Bloc Member are launched from the target country's diplomatic actions. One of each runs at a time, for five years.#!",
+  "de": "#lore Charmeoffensive, Eine Bewegung fördern, Stipendien und Blockmitglied umwerben werden über die Diplomatenaktionen des Ziellandes gestartet. Von jeder läuft jeweils eine, fünf Jahre lang.#!"
+ },
+ "je_ch_softpower_act_accord": {
+  "en": "Cultural Accord",
+  "de": "Kulturabkommen"
+ },
+ "je_ch_softpower_act_accord_tt": {
+  "en": "#title Cultural Accord#!\\nThe [concept_power_bloc] gains #v 1#! [concept_power_bloc_mandate] at once, while it holds fewer than #v 5#!.\\nOnly the bloc's leader can sign one, and the next waits ten years.\\nCosts #v 400#! [concept_ch_soft_power].",
+  "de": "#title Kulturabkommen#!\\nDer [concept_power_bloc] erhält sofort #v 1#! [concept_power_bloc_mandate], solange er weniger als #v 5#! besitzt.\\nNur der Anführer des Blocks kann eines unterzeichnen, und das nächste muss zehn Jahre warten.\\nKostet #v 400#! [concept_ch_soft_power]."
+ },
+ "je_ch_softpower_act_festival": {
+  "en": "Bloc Cultural Festival",
+  "de": "Kulturfestival des Blocks"
+ },
+ "je_ch_softpower_act_festival_tt": {
+  "en": "#title Bloc Cultural Festival#!\\nFor five years, on the [concept_power_bloc]:\\n[GetStaticModifier('ch_bloc_festival').GetDesc]\\nFor two years, in the capital:\\n[GetStaticModifier('ch_festival_capital').GetDesc]\\nAny member of a bloc can hold one. Another member's festival restarts the five years rather than adding to them.\\nCosts #v 200#! [concept_ch_soft_power].",
+  "de": "#title Kulturfestival des Blocks#!\\nFünf Jahre lang, für den [concept_power_bloc]:\\n[GetStaticModifier('ch_bloc_festival').GetDesc]\\nZwei Jahre lang, in der Hauptstadt:\\n[GetStaticModifier('ch_festival_capital').GetDesc]\\nJedes Mitglied eines Blocks kann eines abhalten. Das Festival eines anderen Mitglieds startet die fünf Jahre neu, statt sie zu verlängern.\\nKostet #v 200#! [concept_ch_soft_power]."
+ },
+ "je_ch_softpower_act_rally": {
+  "en": "Rally the Assembly",
+  "de": "Die Versammlung mobilisieren"
+ },
+ "je_ch_softpower_act_rally_tt": {
+  "en": "#title Rally the Assembly#!\\nFor five years:\\n[GetStaticModifier('ch_rally_assembly').GetDesc]\\nCosts #v 150#! [concept_ch_soft_power].",
+  "de": "#title Die Versammlung mobilisieren#!\\nFünf Jahre lang:\\n[GetStaticModifier('ch_rally_assembly').GetDesc]\\nKostet #v 150#! [concept_ch_soft_power]."
+ },
+ "je_ch_softpower_act_rehabilitation": {
+  "en": "Rehabilitation",
+  "de": "Rehabilitierung"
+ },
+ "je_ch_softpower_act_rehabilitation_tt": {
+  "en": "#title Rehabilitation#!\\n10% of current infamy goes at once.\\nFor five years:\\n[GetStaticModifier('ch_rehabilitation').GetDesc]\\nCosts #v 300#! [concept_ch_soft_power].",
+  "de": "#title Rehabilitierung#!\\n10% der aktuellen Verrufenheit entfallen sofort.\\nFünf Jahre lang:\\n[GetStaticModifier('ch_rehabilitation').GetDesc]\\nKostet #v 300#! [concept_ch_soft_power]."
+ },
+ "je_ch_softpower_act_renaissance": {
+  "en": "Cultural Renaissance",
+  "de": "Kulturelle Renaissance"
+ },
+ "je_ch_softpower_act_renaissance_tt": {
+  "en": "#title Cultural Renaissance#!\\nFor five years the [concept_foreign_cultural_benchmark] costs half the legitimacy, and [concept_ch_establishment] rises twice as fast.\\nCosts #v 250#! [concept_ch_soft_power].",
+  "de": "#title Kulturelle Renaissance#!\\nFünf Jahre lang kostet der [concept_foreign_cultural_benchmark] nur die Hälfte der Legitimität, und die [concept_ch_establishment] steigt doppelt so schnell.\\nKostet #v 250#! [concept_ch_soft_power]."
+ },
+ "je_ch_softpower_institutes": {
+  "en": "[Concept('concept_ch_institute','Cultural Institutes')] abroad: #v [Country.MakeScope.ScriptValue('ch_institute_count_value')|0]#! of #v [Country.MakeScope.ScriptValue('ch_institute_slots')|0]#!",
+  "de": "[Concept('concept_ch_institute','Kulturinstitute')] im Ausland: #v [Country.MakeScope.ScriptValue('ch_institute_count_value')|0]#! von #v [Country.MakeScope.ScriptValue('ch_institute_slots')|0]#!"
+ },
+ "je_ch_softpower_institutes_tt": {
+  "en": "#title [Concept('concept_ch_institute','Cultural Institutes')]#!\\nOpen one from another country's diplomatic actions. Each takes 50 [concept_influence] while it stands and adds 3% to the Pull Multiplier.\\nThe [GetLawType('law_ministry_of_culture').GetName] allows two, and its institution one more at each of levels 3 and 5.",
+  "de": "#title [Concept('concept_ch_institute','Kulturinstitute')]#!\\nEines über die Diplomatenaktionen eines anderen Landes eröffnen. Jedes kostet 50 [concept_influence], solange es besteht, und erhöht den Multiplikator der Anziehungskraft um 3%.\\n[GetLawType('law_ministry_of_culture').GetName] erlaubt zwei, und seine Institution je eines mehr bei Stufe 3 und bei Stufe 5."
+ },
+ "je_ch_softpower_needs_ministry": {
+  "en": "Soft Power requires [GetLawType('law_ministry_of_culture').GetName].",
+  "de": "Soft Power erfordert [GetLawType('law_ministry_of_culture').GetName]."
+ },
+ "je_ch_softpower_running_champion": {
+  "en": "Champion a Movement: [Country.MakeScope.Var('ch_act_champion_target').GetCountry.GetName]",
+  "de": "Eine Bewegung fördern: [Country.MakeScope.Var('ch_act_champion_target').GetCountry.GetName]"
+ },
+ "je_ch_softpower_running_charm": {
+  "en": "Charm Offensive: [Country.MakeScope.Var('ch_act_charm_target').GetCountry.GetName]",
+  "de": "Charmeoffensive: [Country.MakeScope.Var('ch_act_charm_target').GetCountry.GetName]"
+ },
+ "je_ch_softpower_running_court": {
+  "en": "Court a Bloc Member: [Country.MakeScope.Var('ch_act_court_target').GetCountry.GetName]",
+  "de": "Blockmitglied umwerben: [Country.MakeScope.Var('ch_act_court_target').GetCountry.GetName]"
+ },
+ "je_ch_softpower_running_scholarships": {
+  "en": "Scholarships: [Country.MakeScope.Var('ch_act_scholarships_target').GetCountry.GetName]",
+  "de": "Stipendien: [Country.MakeScope.Var('ch_act_scholarships_target').GetCountry.GetName]"
+ },
+ "je_ch_softpower_stock": {
+  "en": "[concept_ch_soft_power]: #v [Country.MakeScope.ScriptValue('ch_soft_power_display')|0]#! of #v [Country.MakeScope.ScriptValue('ch_soft_power_cap_display')|0]#!, #v [Country.MakeScope.ScriptValue('ch_soft_power_income_display')|+=1]#! a month",
+  "de": "[concept_ch_soft_power]: #v [Country.MakeScope.ScriptValue('ch_soft_power_display')|0]#! von #v [Country.MakeScope.ScriptValue('ch_soft_power_cap_display')|0]#!, #v [Country.MakeScope.ScriptValue('ch_soft_power_income_display')|+=1]#! im Monat"
+ },
+ "je_ch_softpower_stock_tt": {
+  "en": "#title [concept_ch_soft_power]#!\\nMonthly income is 2 plus the cultural share in points. Art, Tourism and Digital Culture each add up to 1 while chosen as a [concept_ch_specialty], by their [concept_ch_fit]. A [concept_ch_signature] doubles it. Infamy above 25 halves it.\\nThe stock holds three years of income, and at least 100. A full stock earns nothing.",
+  "de": "#title [concept_ch_soft_power]#!\\nDas monatliche Einkommen beträgt 2 plus den Kulturanteil in Punkten. Kunst, Tourismus und Digitalkultur bringen je bis zu 1 hinzu, solange sie als [concept_ch_specialty] gewählt sind, entsprechend ihrer [concept_ch_fit]. Ein [concept_ch_signature] verdoppelt es. Verrufenheit über 25 halbiert es.\\nDer Vorrat fasst drei Jahre Einkommen, mindestens aber 100. Ein voller Vorrat bringt nichts ein."
+ },
+ "je_ch_sp_no_ministry": {
+  "en": "Without [GetLawType('law_ministry_of_culture').GetName], [concept_ch_establishment] rises at half speed.",
+  "de": "Ohne [GetLawType('law_ministry_of_culture').GetName] steigt die [concept_ch_establishment] nur halb so schnell."
+ },
+ "je_ch_sp_world_header": {
+  "en": "World Specialties",
+  "de": "Weltweite Schwerpunkte"
+ },
+ "je_ch_we_boycott_label": {
+  "en": "Call a Boycott",
+  "de": "Boykott ausrufen"
+ },
+ "je_ch_we_boycott_label_tt": {
+  "en": "A country at war, under a truce or in a rivalry with the host of a [concept_ch_world_event] can call a boycott of it.",
+  "de": "Ein Land im Krieg, unter einem Waffenstillstand oder in einer Rivalität mit dem Ausrichter eines [concept_ch_world_event] kann einen Boykott dagegen ausrufen."
+ },
+ "je_ch_we_cup_row_tt": {
+  "en": "#title $ch_we_cup_name$#!\\nA [concept_ch_world_event], called every 4 years once any country knows Television, two years off the Olympic Games. [concept_ch_fit] in Sport and Music strengthens a bid.\\nEvery country that sends a team gains a little [concept_prestige] for four years.\\n[Country.GetCustom('ch_we_cup_last_host_text')]",
+  "de": "#title $ch_we_cup_name$#!\\nEin [concept_ch_world_event], ausgerufen alle 4 Jahre, sobald ein Land das Fernsehen kennt, zwei Jahre versetzt zu den Olympischen Spielen. [concept_ch_fit] in Sport und Musik stärkt ein Gebot.\\nJedes Land, das eine Mannschaft schickt, erhält vier Jahre lang ein wenig [concept_prestige].\\n[Country.GetCustom('ch_we_cup_last_host_text')]"
+ },
+ "je_ch_we_fair_row_tt": {
+  "en": "#title $ch_we_fair_name$#!\\nA [concept_ch_world_event], called every 5 years. [concept_ch_fit] in Industry, Science and Art strengthens a bid.\\n[Country.GetCustom('ch_we_fair_last_host_text')]",
+  "de": "#title $ch_we_fair_name$#!\\nEin [concept_ch_world_event], ausgerufen alle 5 Jahre. [concept_ch_fit] in Industrie, Wissenschaft und Kunst stärkt ein Gebot.\\n[Country.GetCustom('ch_we_fair_last_host_text')]"
+ },
+ "je_ch_we_games_row_tt": {
+  "en": "#title $ch_we_games_name$#!\\nA [concept_ch_world_event], called every 4 years once any country knows Mass Media. [concept_ch_fit] in Sport and Prosperity strengthens a bid.\\nEvery country that sends a team gains a little [concept_prestige] for four years.\\n[Country.GetCustom('ch_we_games_last_host_text')]",
+  "de": "#title $ch_we_games_name$#!\\nEin [concept_ch_world_event], ausgerufen alle 4 Jahre, sobald ein Land die Massenmedien kennt. [concept_ch_fit] in Sport und Wohlstand stärkt ein Gebot.\\nJedes Land, das eine Mannschaft schickt, erhält vier Jahre lang ein wenig [concept_prestige].\\n[Country.GetCustom('ch_we_games_last_host_text')]"
+ },
+ "je_ch_we_pull_line": {
+  "en": "Raw [concept_cultural_pull] from events hosted: #v +[Country.MakeScope.ScriptValue('ch_we_pull_value')|1]#!",
+  "de": "Rohe [concept_cultural_pull] aus ausgerichteten Ereignissen: #v +[Country.MakeScope.ScriptValue('ch_we_pull_value')|1]#!"
+ },
+ "je_ch_we_pull_line_tt": {
+  "en": "A host's year adds raw [concept_cultural_pull]: 15, less after boycotts and setbacks. Each recount takes 2 off what is left.",
+  "de": "Das Jahr eines Ausrichters bringt rohe [concept_cultural_pull]: 15, nach Boykotten und Rückschlägen weniger. Jede Neuzählung zieht 2 vom Rest ab."
+ },
+ "je_ch_we_standing_label": {
+  "en": "Standing Instruction",
+  "de": "Standardanweisung"
+ },
+ "je_ch_we_standing_label_tt": {
+  "en": "What the country does when bids are called for this event. Under Ask Me an event offers the choice. Under Modest Bid a modest bid is placed whenever the [concept_ch_soft_power] is there. Under Never the call passes.",
+  "de": "Was das Land tut, wenn für dieses Ereignis Gebote verlangt werden. Bei „Nachfragen“ bietet ein Ereignis die Wahl an. Bei „Bescheidenes Gebot“ wird ein bescheidenes Gebot abgegeben, sobald die [concept_ch_soft_power] vorhanden ist. Bei „Nie“ verstreicht der Aufruf."
  },
  "je_ch_widget_bd_art_dr_tt": {
-  "en": "#title [concept_ch_art_production]#!\\nShare of the world's fine-art output, #v [Country.MakeScope.ScriptValue('country_art_share_pct_display')|1]%#!, counts as #v [Country.MakeScope.ScriptValue('country_art_share_pct_diminished_display')|1]%#! after [concept_ch_art_diminishing_returns].\\n$country_cultural_hegemony_art_mult$: [Country.MakeScope.ScriptValue('ch_art_mult_pct_display')|+=0]%\\n#lore The bar is full at [Country.MakeScope.ScriptValue('ch_bar_art_max')|0].#!",
-  "de": "#title [concept_ch_art_production]#!\\nAnteil an der weltweiten Feinkunstproduktion, #v [Country.MakeScope.ScriptValue('country_art_share_pct_display')|1]%#!, zählt nach [Concept('concept_ch_art_diminishing_returns', 'Abnehmendem Grenzertrag')] als #v [Country.MakeScope.ScriptValue('country_art_share_pct_diminished_display')|1]%#!.\\n$country_cultural_hegemony_art_mult$: [Country.MakeScope.ScriptValue('ch_art_mult_pct_display')|+=0]%\\n#lore Der Balken ist bei [Country.MakeScope.ScriptValue('ch_bar_art_max')|0] voll.#!"
+  "en": "#title [concept_ch_art_production]#!\\nFine art made: [Country.MakeScope.ScriptValue('country_fine_art_production_display')|K] of the world's [Country.MakeScope.ScriptValue('global_fine_art_production_display')|K], a share of #v [Country.MakeScope.ScriptValue('country_art_share_pct_display')|1]%#!. It counts as #v [Country.MakeScope.ScriptValue('country_art_share_pct_diminished_display')|1]%#! after [concept_ch_art_diminishing_returns]. This gives #v [Country.MakeScope.ScriptValue('cultural_pull_from_art_production_term_display')|1]#!.\\nFine art exported: [Country.MakeScope.ScriptValue('country_fine_art_exports_display')|K] of the world's [Country.MakeScope.ScriptValue('global_fine_art_exports_display')|K], a share of #v [Country.MakeScope.ScriptValue('country_art_export_share_pct_display')|1]%#!. This gives #v [Country.MakeScope.ScriptValue('cultural_pull_from_art_export_term_display')|1]#!.\\n$country_cultural_hegemony_art_mult$: [Country.MakeScope.ScriptValue('ch_art_mult_pct_display')|+=0]%\\n#lore The bar is full at [Country.MakeScope.ScriptValue('ch_bar_art_max')|0].#!",
+  "de": "#title [concept_ch_art_production]#!\\nHergestellte Kunstwerke: [Country.MakeScope.ScriptValue('country_fine_art_production_display')|K] von weltweit [Country.MakeScope.ScriptValue('global_fine_art_production_display')|K], ein Anteil von #v [Country.MakeScope.ScriptValue('country_art_share_pct_display')|1]%#!. Nach [Concept('concept_ch_art_diminishing_returns', 'Abnehmendem Grenzertrag')] zählt er als #v [Country.MakeScope.ScriptValue('country_art_share_pct_diminished_display')|1]%#!. Das ergibt #v [Country.MakeScope.ScriptValue('cultural_pull_from_art_production_term_display')|1]#!.\\nExportierte Kunstwerke: [Country.MakeScope.ScriptValue('country_fine_art_exports_display')|K] von weltweit [Country.MakeScope.ScriptValue('global_fine_art_exports_display')|K], ein Anteil von #v [Country.MakeScope.ScriptValue('country_art_export_share_pct_display')|1]%#!. Das ergibt #v [Country.MakeScope.ScriptValue('cultural_pull_from_art_export_term_display')|1]#!.\\n$country_cultural_hegemony_art_mult$: [Country.MakeScope.ScriptValue('ch_art_mult_pct_display')|+=0]%\\n#lore Der Balken ist bei [Country.MakeScope.ScriptValue('ch_bar_art_max')|0] voll.#!"
  },
  "je_ch_widget_bd_art_mult_tt": {
-  "en": "#title $country_cultural_hegemony_art_mult$#!\\n$country_cultural_hegemony_art_mult_desc$ It scales the Art Production line above.",
-  "de": "#title $country_cultural_hegemony_art_mult$#!\\n$country_cultural_hegemony_art_mult_desc$ Dies skaliert die Zeile Kunstproduktion oben."
+  "en": "#title $country_cultural_hegemony_art_mult$#!\\n$country_cultural_hegemony_art_mult_desc$ It scales the Art line above.",
+  "de": "#title $country_cultural_hegemony_art_mult$#!\\n$country_cultural_hegemony_art_mult_desc$ Dies skaliert die Zeile Kunst oben."
  },
  "je_ch_widget_bd_art_tt": {
-  "en": "#title [concept_ch_art_production]#!\\nShare of the world's fine-art output: [Country.MakeScope.ScriptValue('country_fine_art_production_display')|0] of [Country.MakeScope.ScriptValue('global_fine_art_production_display')|0] = #v [Country.MakeScope.ScriptValue('country_art_share_pct_display')|1]%#!.\\n$country_cultural_hegemony_art_mult$: [Country.MakeScope.ScriptValue('ch_art_mult_pct_display')|+=0]%\\nA dominant share runs into [concept_ch_art_diminishing_returns].\\n#lore The bar is full at [Country.MakeScope.ScriptValue('ch_bar_art_max')|0].#!",
-  "de": "#title [concept_ch_art_production]#!\\nAnteil an der weltweiten Feinkunstproduktion: [Country.MakeScope.ScriptValue('country_fine_art_production_display')|0] von [Country.MakeScope.ScriptValue('global_fine_art_production_display')|0] = #v [Country.MakeScope.ScriptValue('country_art_share_pct_display')|1]%#!.\\n$country_cultural_hegemony_art_mult$: [Country.MakeScope.ScriptValue('ch_art_mult_pct_display')|+=0]%\\nEin dominanter Anteil stößt auf [Concept('concept_ch_art_diminishing_returns', 'Abnehmenden Grenzertrag')].\\n#lore Der Balken ist bei [Country.MakeScope.ScriptValue('ch_bar_art_max')|0] voll.#!"
+  "en": "#title [concept_ch_art_production]#!\\nFine art made: [Country.MakeScope.ScriptValue('country_fine_art_production_display')|K] of the world's [Country.MakeScope.ScriptValue('global_fine_art_production_display')|K], a share of #v [Country.MakeScope.ScriptValue('country_art_share_pct_display')|1]%#!. This gives #v [Country.MakeScope.ScriptValue('cultural_pull_from_art_production_term_display')|1]#!.\\nFine art exported: [Country.MakeScope.ScriptValue('country_fine_art_exports_display')|K] of the world's [Country.MakeScope.ScriptValue('global_fine_art_exports_display')|K], a share of #v [Country.MakeScope.ScriptValue('country_art_export_share_pct_display')|1]%#!. This gives #v [Country.MakeScope.ScriptValue('cultural_pull_from_art_export_term_display')|1]#!.\\nA dominant share runs into [concept_ch_art_diminishing_returns].\\n$country_cultural_hegemony_art_mult$: [Country.MakeScope.ScriptValue('ch_art_mult_pct_display')|+=0]%\\n#lore The bar is full at [Country.MakeScope.ScriptValue('ch_bar_art_max')|0].#!",
+  "de": "#title [concept_ch_art_production]#!\\nHergestellte Kunstwerke: [Country.MakeScope.ScriptValue('country_fine_art_production_display')|K] von weltweit [Country.MakeScope.ScriptValue('global_fine_art_production_display')|K], ein Anteil von #v [Country.MakeScope.ScriptValue('country_art_share_pct_display')|1]%#!. Das ergibt #v [Country.MakeScope.ScriptValue('cultural_pull_from_art_production_term_display')|1]#!.\\nExportierte Kunstwerke: [Country.MakeScope.ScriptValue('country_fine_art_exports_display')|K] von weltweit [Country.MakeScope.ScriptValue('global_fine_art_exports_display')|K], ein Anteil von #v [Country.MakeScope.ScriptValue('country_art_export_share_pct_display')|1]%#!. Das ergibt #v [Country.MakeScope.ScriptValue('cultural_pull_from_art_export_term_display')|1]#!.\\nEin dominanter Anteil stößt auf [Concept('concept_ch_art_diminishing_returns', 'Abnehmenden Grenzertrag')].\\n$country_cultural_hegemony_art_mult$: [Country.MakeScope.ScriptValue('ch_art_mult_pct_display')|+=0]%\\n#lore Der Balken ist bei [Country.MakeScope.ScriptValue('ch_bar_art_max')|0] voll.#!"
  },
  "je_ch_widget_bd_infamy_tt": {
   "en": "#title [concept_ch_infamy]#!\\n#lore The bar is full at [Country.MakeScope.ScriptValue('ch_bar_infamy_min')|0], an infamy of 100.#!",
@@ -365,11 +489,11 @@
  },
  "je_ch_widget_bd_mult_label": {
   "en": "[Concept('concept_ch_modifier_bonus','Pull Multiplier')]",
-  "de": "[Concept('concept_ch_modifier_bonus','Anziehungsmultiplikator')]"
+  "de": "[Concept('concept_ch_modifier_bonus','Multiplikator der Anziehungskraft')]"
  },
  "je_ch_widget_bd_mult_tt": {
-  "en": "#title [Concept('concept_ch_modifier_bonus','Pull Multiplier')]#!\\nThis raises the sum of the components above by this much. The result is the [concept_cultural_pull_raw_score].",
-  "de": "#title [Concept('concept_ch_modifier_bonus', 'Anziehungsmultiplikator')]#!\\nDieser Wert erhöht die Summe der Bestandteile darüber. Das Ergebnis ist der [concept_cultural_pull_raw_score]."
+  "en": "#title [Concept('concept_ch_modifier_bonus','Pull Multiplier')]#!\\nThis raises the sum of the components above by this much. The result is the [concept_cultural_pull_raw_score].\\n$country_cultural_pull_mult$: [Country.MakeScope.ScriptValue('ch_pull_mult_only_pct_display')|+=0]%\\n[concept_ch_audience]: [Country.MakeScope.ScriptValue('ch_audience_pct_display')|+=0]%",
+  "de": "#title [Concept('concept_ch_modifier_bonus', 'Multiplikator der Anziehungskraft')]#!\\nDieser Wert erhöht die Summe der Bestandteile darüber. Das Ergebnis ist der [concept_cultural_pull_raw_score].\\n$country_cultural_pull_mult$: [Country.MakeScope.ScriptValue('ch_pull_mult_only_pct_display')|+=0]%\\n[concept_ch_audience]: [Country.MakeScope.ScriptValue('ch_audience_pct_display')|+=0]%"
  },
  "je_ch_widget_bd_prestige_tt": {
   "en": "#title [concept_ch_prestige]#!\\nPrestige: [Country.MakeScope.ScriptValue('prestige_display')|0] of [Country.MakeScope.ScriptValue('global_prestige_total_display')|0] worldwide.\\n#lore The bar is full at [Country.MakeScope.ScriptValue('ch_bar_prestige_max')|0].#!",
@@ -382,6 +506,14 @@
  "je_ch_widget_bd_sol_tt": {
   "en": "#title [concept_ch_sol]#!\\nStandard of living: [Country.MakeScope.ScriptValue('sol_display')|1] against a world average of [Country.MakeScope.ScriptValue('global_average_sol_display')|1].\\nCounted at #v ×[Country.MakeScope.ScriptValue('ch_sol_rank_factor')|2]#! for the country's [Concept('concept_rank','rank')].\\n#lore The bar runs from [Country.MakeScope.ScriptValue('ch_bar_sol_min')|0] to [Country.MakeScope.ScriptValue('ch_bar_sol_max')|0], zero at the center line.#!",
   "de": "#title [concept_ch_sol]#!\\nLebensstandard: [Country.MakeScope.ScriptValue('sol_display')|1] gegenüber einem Weltdurchschnitt von [Country.MakeScope.ScriptValue('global_average_sol_display')|1].\\nGezählt mit #v ×[Country.MakeScope.ScriptValue('ch_sol_rank_factor')|2]#! für den [Concept('concept_rank', 'Rang')] des Landes.\\n#lore Der Balken reicht von [Country.MakeScope.ScriptValue('ch_bar_sol_min')|0] bis [Country.MakeScope.ScriptValue('ch_bar_sol_max')|0], null liegt auf der Mittellinie.#!"
+ },
+ "je_ch_widget_bd_specialties_label": {
+  "en": "[Concept('concept_ch_specialty','Specialties')]",
+  "de": "[Concept('concept_ch_specialty','Schwerpunkte')]"
+ },
+ "je_ch_widget_bd_specialties_tt": {
+  "en": "#title [Concept('concept_ch_specialty','Specialties')]#!\\nThe cuts the chosen specialties win of their world [Concept('concept_ch_prize','prizes')], as of the last recount. They are added after the Pull Multiplier.",
+  "de": "#title [Concept('concept_ch_specialty','Schwerpunkte')]#!\\nDie Anteile, die die gewählten Schwerpunkte von ihren weltweiten [Concept('concept_ch_prize','Preisen')] gewinnen, Stand der letzten Neuzählung. Sie werden nach dem Multiplikator der Anziehungskraft addiert."
  },
  "je_ch_widget_bd_tech_tt": {
   "en": "#title [concept_ch_tech_leadership]#!\\nWorld firsts, decaying each year.\\n#lore The bar is full at [Country.MakeScope.ScriptValue('ch_bar_tech_max')|0].#!",
@@ -419,13 +551,9 @@
   "en": "#title Funding Level#!\\nMaximum: #v [Country.MakeScope.ScriptValue('ch_program_funding_cap_display')|0]#!\\nEach level of investment in the [GetInstitutionType('institution_ministry_of_culture').GetName] raises it by one, as do [GetTechnology('mass_media').GetName] and [GetTechnology('television').GetName].\\n[Country.GetModifier.GetValueWithBreakdownFor('country_cultural_program_max_funding_add')]",
   "de": "#title Finanzierungsstufe#!\\nHöchstwert: #v [Country.MakeScope.ScriptValue('ch_program_funding_cap_display')|0]#!\\nJede Investitionsstufe in das [GetInstitutionType('institution_ministry_of_culture').GetName] erhöht ihn um eins, ebenso wie [GetTechnology('mass_media').GetName] und [GetTechnology('television').GetName].\\n[Country.GetModifier.GetValueWithBreakdownFor('country_cultural_program_max_funding_add')]"
  },
- "je_ch_widget_history_header": {
-  "en": "History",
-  "de": "Verlauf"
- },
  "je_ch_widget_models_header": {
-  "en": "Political Models of the World",
-  "de": "Politische Modelle der Welt"
+  "en": "Political Models",
+  "de": "Politische Modelle"
  },
  "je_ch_widget_models_legend": {
   "en": "Every country's political model, weighted by its cultural pull. Slices run clockwise from the top in the order listed. Models with under 0.5% are left off the list.",
@@ -438,10 +566,6 @@
  "je_ch_widget_models_pie_tt": {
   "en": "Share of world culture by political model: the combined cultural pull of every country running each one. Slices run clockwise from the top, in the legend's order.",
   "de": "Anteil an der Weltkultur nach politischem Modell: die kombinierte kulturelle Anziehungskraft jedes Landes, das jeweils eines betreibt. Die Segmente laufen im Uhrzeigersinn von oben, in der Reihenfolge der Legende."
- },
- "je_ch_widget_prog_institutes": {
-  "en": "Cultural Institutes",
-  "de": "Kulturinstitute"
  },
  "je_ch_widget_prog_media": {
   "en": "Global Media Campaign",
@@ -466,6 +590,18 @@
  "je_ch_widget_rank_tt": {
   "en": "Place among every country with any [concept_cultural_pull] at all, as of the last recount. Countries with none are not counted.",
   "de": "Platz unter allen Ländern mit überhaupt einer [Concept('concept_cultural_pull', 'Kulturellen Anziehungskraft')], Stand der letzten Zählung. Länder ohne jede werden nicht mitgezählt."
+ },
+ "je_ch_widget_softpower_header": {
+  "en": "Soft Power",
+  "de": "Soft Power"
+ },
+ "je_ch_widget_specialties_header": {
+  "en": "Specialties",
+  "de": "Schwerpunkte"
+ },
+ "je_ch_widget_worldevents_header": {
+  "en": "World Events",
+  "de": "Weltereignisse"
  },
  "je_civil_rights": {
   "en": "Civil Rights Movement",
@@ -2619,6 +2755,62 @@
   "en": "Launch [concept_covert_operations] from another country's [Concept('concept_diplomatic_action', 'diplomatic actions')], where each is listed with Covert before its name. Each needs a free [Concept('concept_operation_slots', 'operation slot')] and [concept_covert_funding] of at least 1.",
   "de": "[concept_covert_operations] werden über die [Concept('concept_diplomatic_action', 'Diplomatenaktionen')] eines anderen Landes gestartet, wo jede mit „Verdeckt“ vor ihrem Namen aufgeführt ist. Jede braucht einen freien [Concept('concept_operation_slots', 'Operationsplatz')] und [concept_covert_funding] von mindestens 1."
  },
+ "je_iw_op_row_ach_coup": {
+  "en": "Coup progress pushed: #v +[ScriptContainer.GetVariableValue('iw_coup_pushed')|0]#!",
+  "de": "Putschfortschritt vorangetrieben: #v +[ScriptContainer.GetVariableValue('iw_coup_pushed')|0]#!"
+ },
+ "je_iw_op_row_ach_coup_none": {
+  "en": "Coup progress pushed: #grey none yet#!",
+  "de": "Putschfortschritt vorangetrieben: #grey noch keiner#!"
+ },
+ "je_iw_op_row_ach_coup_tt": {
+  "en": "Once fully operational, this operation pushes on a coup already under way in the target each month. This is the progress it has added. With no coup under way, it adds none.",
+  "de": "Sobald die Operation voll einsatzfähig ist, treibt sie jeden Monat einen im Ziel bereits laufenden Putsch voran. Dies ist der Fortschritt, den sie hinzugefügt hat. Ohne laufenden Putsch fügt sie keinen hinzu."
+ },
+ "je_iw_op_row_ach_elections": {
+  "en": "Elections reached: #v [ScriptContainer.GetVariableValue('iw_elections')|0]#!, where the target lost #v [ScriptContainer.GetVariableValue('iw_conf_taken')|%1]#! [concept_electoral_confidence]",
+  "de": "Erreichte Wahlen: #v [ScriptContainer.GetVariableValue('iw_elections')|0]#!, bei denen das Ziel #v [ScriptContainer.GetVariableValue('iw_conf_taken')|%1]#! [concept_electoral_confidence] verlor"
+ },
+ "je_iw_op_row_ach_elections_none": {
+  "en": "Elections reached: #grey none yet#!",
+  "de": "Erreichte Wahlen: #grey noch keine#!"
+ },
+ "je_iw_op_row_ach_elections_tt": {
+  "en": "Elections the target held while this operation was established, and the [concept_electoral_confidence] it lost at them. Only the strongest interference at an election counts, so where two services interfere at once both rows show the same loss.",
+  "de": "Wahlen, die das Ziel abhielt, während diese Operation etabliert war, und das [concept_electoral_confidence], das es bei ihnen verlor. Es zählt nur die stärkste Einmischung bei einer Wahl, sodass bei gleichzeitiger Einmischung zweier Dienste beide Zeilen denselben Verlust zeigen."
+ },
+ "je_iw_op_row_ach_months_none": {
+  "en": "Achieved: #grey nothing yet, still preparing#!",
+  "de": "Erreicht: #grey noch nichts, noch in Vorbereitung#!"
+ },
+ "je_iw_op_row_ach_months_some": {
+  "en": "Achieved: working for #v [ScriptContainer.GetVariableValue('iw_work_months')|0]#! months, #v [ScriptContainer.GetVariableValue('iw_full_months')|0]#! of them at full strength",
+  "de": "Erreicht: seit #v [ScriptContainer.GetVariableValue('iw_work_months')|0]#! Monaten aktiv, davon #v [ScriptContainer.GetVariableValue('iw_full_months')|0]#! mit voller Stärke"
+ },
+ "je_iw_op_row_ach_months_tt": {
+  "en": "#bold What This Achieved#!\\nThe months this operation's effects ran: at base strength once established, then at full strength once fully operational. A month without funding doesn't count.\\n\\nWhere an operation's output can be counted, its row gives the figure too. Otherwise its effects are modifiers on its target, and the record is how long they ran.",
+  "de": "#bold Was erreicht wurde#!\\nDie Monate, in denen die Effekte dieser Operation wirkten: mit Grundstärke, sobald sie etabliert ist, dann mit voller Stärke, sobald sie voll einsatzfähig ist. Ein Monat ohne Finanzierung zählt nicht.\\n\\nWo sich das Ergebnis einer Operation zählen lässt, gibt ihre Zeile auch die Zahl an. Andernfalls sind ihre Effekte Modifikatoren auf ihr Ziel, und die Bilanz ist, wie lange sie wirkten."
+ },
+ "je_iw_op_row_ach_network": {
+  "en": "Our network there: #v [ScriptContainer.GetVariableValue('iw_net_at_launch')|0]#! at launch, #v [ScriptContainer.GetVariableValue('iw_net_now')|0]#! now",
+  "de": "Unser Netzwerk dort: #v [ScriptContainer.GetVariableValue('iw_net_at_launch')|0]#! beim Start, #v [ScriptContainer.GetVariableValue('iw_net_now')|0]#! jetzt"
+ },
+ "je_iw_op_row_ach_network_tt": {
+  "en": "The strength of our agent network in the target when this operation began, and at the last monthly update. Other operations there and counterintelligence move it too.",
+  "de": "Die Stärke unseres Agentennetzwerks im Ziel bei Beginn dieser Operation und beim letzten Monatsupdate. Andere Operationen dort und die Spionageabwehr verändern sie ebenfalls."
+ },
+ "je_iw_op_row_ach_secured": {
+  "en": "Loose warheads secured: #v [ScriptContainer.GetVariableValue('iw_secured')|0]#!",
+  "de": "Gesicherte herrenlose Sprengköpfe: #v [ScriptContainer.GetVariableValue('iw_secured')|0]#!"
+ },
+ "je_iw_op_row_ach_secured_none": {
+  "en": "Loose warheads secured: #grey none found yet#!",
+  "de": "Gesicherte herrenlose Sprengköpfe: #grey noch keine gefunden#!"
+ },
+ "je_iw_op_row_ach_secured_tt": {
+  "en": "Warheads missing from the target's arsenal that this operation found and destroyed.",
+  "de": "Sprengköpfe, die im Arsenal des Ziels fehlten und die diese Operation gefunden und zerstört hat."
+ },
  "je_iw_op_row_comms_disruption": {
   "en": "$iw_op_name_comms_disruption$ vs [ScriptContainer.MakeScope.Var('iw_target_capital').GetState.GetCountry.GetNameNoFlag]",
   "de": "$iw_op_name_comms_disruption$ gegen [ScriptContainer.MakeScope.Var('iw_target_capital').GetState.GetCountry.GetAltNameNoFlag('AKK')]"
@@ -3675,6 +3867,10 @@
   "en": "An interstellar mission resets the ceiling for [concept_prestige] and innovation. It brings lasting research [concept_throughput], lasting influence and a long shadow of [concept_cultural_pull].",
   "de": "Eine interstellare Mission setzt die Obergrenze für [concept_prestige] und Innovation zurück. Sie bringt dauerhaften [concept_throughput] bei der Forschung, dauerhaften Einfluss und einen langen Schatten der [Concept('concept_cultural_pull', 'Kulturellen Anziehungskraft')]."
  },
+ "je_space_race_interstellar_probe_frozen_status": {
+  "en": "Frozen at #v [ROOT.GetCountry.MakeScope.ScriptValue('sr_disp_progress_frac_interstellar_probe')|%0]#!. We are no longer a recognized country, so the interstellar probe has stopped where it stood. When we are recognized again, it resumes from there.",
+  "de": "Eingefroren bei #v [ROOT.GetCountry.MakeScope.ScriptValue('sr_disp_progress_frac_interstellar_probe')|%0]#!. Wir sind kein anerkanntes Land mehr, daher ist die Interstellare Sonde dort stehen geblieben, wo sie stand. Sobald wir wieder anerkannt sind, geht es von dort aus weiter."
+ },
  "je_space_race_interstellar_probe_on_completion_header": {
   "en": "Our probe sails beyond the Sun",
   "de": "Unsere Sonde segelt hinaus, weit jenseits der Sonne"
@@ -3727,25 +3923,37 @@
   "en": "Signal From the Stars",
   "de": "Signal von den Sternen"
  },
+ "je_space_race_interstellar_results_lost_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with the probe #b lost in flight#!",
+  "de": "Der $concept_journal_entry$ endete damit, dass die Sonde #b im Flug verloren ging#!"
+ },
+ "je_space_race_interstellar_results_lost_header": {
+  "en": "Probe Lost",
+  "de": "Sonde verloren"
+ },
  "je_space_race_interstellar_results_on_completion_header": {
   "en": "Our probe sends back its findings",
   "de": "Unsere Sonde sendet ihre Erkenntnisse zurück"
+ },
+ "je_space_race_interstellar_results_on_lost_header": {
+  "en": "Our probe falls silent in flight",
+  "de": "Unsere Sonde verstummt im Flug"
  },
  "je_space_race_interstellar_results_outcome_header": {
   "en": "What the probe finds is yet to be known",
   "de": "Was die Sonde findet, ist noch unbekannt"
  },
  "je_space_race_interstellar_results_outcome_tt": {
-  "en": "After 132 months in transit, the probe transmits its first scientific data. What it finds is uncertain: dead worlds, astrophysical wonders, anomalous signals, or even, rarely, contact. Whatever the discovery is, it will reshape our research and our place in the world.",
-  "de": "Nach 132 Monaten Flugzeit übermittelt die Sonde ihre ersten wissenschaftlichen Daten. Was sie findet, ist ungewiss: tote Welten, astrophysikalische Wunder, anomale Signale oder sogar, selten, Kontakt. Was auch immer die Entdeckung ist, sie wird unsere Forschung und unseren Platz in der Welt neu gestalten."
+  "en": "When its transit ends, the probe transmits its first scientific data. What it finds is uncertain: dead worlds, astrophysical wonders, anomalous signals, or even, rarely, contact. Whatever the discovery is, it will reshape our research and our place in the world.",
+  "de": "Sobald ihr Flug endet, übermittelt die Sonde ihre ersten wissenschaftlichen Daten. Was sie findet, ist ungewiss: tote Welten, astrophysikalische Wunder, anomale Signale oder sogar, selten, Kontakt. Was auch immer die Entdeckung ist, sie wird unsere Forschung und unseren Platz in der Welt neu gestalten."
  },
  "je_space_race_interstellar_results_reason": {
   "en": "Our interstellar probe is transmitting data from the void between stars. The results could reshape our understanding of the universe.",
   "de": "Unsere interstellare Sonde überträgt Daten aus der Leere zwischen den Sternen. Die Ergebnisse könnten unser Verständnis des Universums neu gestalten."
  },
  "je_space_race_interstellar_results_status": {
-  "en": "Our probe is en route to Alpha Centauri. At best speed, the journey will take five to six years. Electromagnetic transmissions must then cross 4.37 light-years back to Earth. We wait.",
-  "de": "Unsere Sonde ist auf dem Weg nach Alpha Centauri. Bei bester Geschwindigkeit wird die Reise fünf bis sechs Jahre dauern. Elektromagnetische Übertragungen müssen dann 4,37 Lichtjahre zurück zur Erde überbrücken. Wir warten."
+  "en": "Our probe is on its way to another star. The crossing takes years, and its signal takes years more to come back. We wait.",
+  "de": "Unsere Sonde ist zu einem anderen Stern unterwegs. Die Überquerung dauert Jahre, und ihr Signal braucht weitere Jahre zurück. Wir warten."
  },
  "je_space_race_invalid_conclusion_desc": {
   "en": "The $concept_journal_entry$ ended when the Space Race game rule was switched off",
@@ -3782,6 +3990,10 @@
  "je_space_race_mars_landing_first_outcome_tt": {
   "en": "The first crewed Mars landing is the achievement of the century. [concept_prestige], research speed, and [concept_cultural_pull] all leap forward.",
   "de": "Die erste bemannte Marslandung ist die Errungenschaft des Jahrhunderts. [concept_prestige], Forschungstempo und [concept_cultural_pull] machen allesamt einen großen Sprung."
+ },
+ "je_space_race_mars_landing_frozen_status": {
+  "en": "Frozen at #v [ROOT.GetCountry.MakeScope.ScriptValue('sr_disp_progress_frac_mars_landing')|%0]#!. We are no longer a recognized country, so the Mars landing has stopped where it stood. When we are recognized again, it resumes from there.",
+  "de": "Eingefroren bei #v [ROOT.GetCountry.MakeScope.ScriptValue('sr_disp_progress_frac_mars_landing')|%0]#!. Wir sind kein anerkanntes Land mehr, daher ist die Marslandung dort stehen geblieben, wo sie stand. Sobald wir wieder anerkannt sind, geht es von dort aus weiter."
  },
  "je_space_race_mars_landing_on_completion_header": {
   "en": "Humanity walks on Mars",
@@ -3866,6 +4078,10 @@
  "je_space_race_moon_landing_first_outcome_tt": {
   "en": "Boots on lunar regolith, broadcast worldwide, becomes the defining national achievement of the era. Massive [concept_prestige], research [concept_throughput], and [concept_cultural_pull] follow.",
   "de": "Stiefel auf dem Mondregolith, weltweit übertragen, wird zur prägenden nationalen Errungenschaft der Epoche. Gewaltiges [concept_prestige], [concept_throughput] bei der Forschung und [concept_cultural_pull] folgen."
+ },
+ "je_space_race_moon_landing_frozen_status": {
+  "en": "Frozen at #v [ROOT.GetCountry.MakeScope.ScriptValue('sr_disp_progress_frac_moon_landing')|%0]#!. We are no longer a recognized country, so the Moon landing has stopped where it stood. When we are recognized again, it resumes from there.",
+  "de": "Eingefroren bei #v [ROOT.GetCountry.MakeScope.ScriptValue('sr_disp_progress_frac_moon_landing')|%0]#!. Wir sind kein anerkanntes Land mehr, daher ist die Mondlandung dort stehen geblieben, wo sie stand. Sobald wir wieder anerkannt sind, geht es von dort aus weiter."
  },
  "je_space_race_moon_landing_on_completion_header": {
   "en": "Humanity walks on the Moon",
@@ -3955,6 +4171,10 @@
   "en": "Putting the first spacecraft into orbit reframes our nation as the leading scientific power. [concept_prestige], innovation, and [concept_cultural_pull] all surge.",
   "de": "Das erste Raumfahrzeug in die Umlaufbahn zu bringen, stellt unsere Nation als führende Wissenschaftsmacht dar. [concept_prestige], Innovation und [concept_cultural_pull] steigen allesamt stark an."
  },
+ "je_space_race_orbital_frozen_status": {
+  "en": "Frozen at #v [ROOT.GetCountry.MakeScope.ScriptValue('sr_disp_progress_frac_orbital')|%0]#!. We are no longer a recognized country, so the orbital flight has stopped where it stood. When we are recognized again, it resumes from there.",
+  "de": "Eingefroren bei #v [ROOT.GetCountry.MakeScope.ScriptValue('sr_disp_progress_frac_orbital')|%0]#!. Wir sind kein anerkanntes Land mehr, daher ist der Orbitalflug dort stehen geblieben, wo er stand. Sobald wir wieder anerkannt sind, geht es von dort aus weiter."
+ },
  "je_space_race_orbital_on_completion_header": {
   "en": "Our spacecraft circles the Earth",
   "de": "Unser Raumschiff umkreist die Erde"
@@ -4038,6 +4258,10 @@
  "je_space_race_probe_first_outcome_tt": {
   "en": "Returning the first interplanetary data is a generational scientific coup. Our research culture surges and our [concept_prestige] carries the discovery.",
   "de": "Die ersten interplanetaren Daten zurückzusenden, ist ein wissenschaftlicher Coup von historischem Rang. Unsere Forschungskultur macht einen großen Sprung, und unser [concept_prestige] trägt die Entdeckung."
+ },
+ "je_space_race_probe_frozen_status": {
+  "en": "Frozen at #v [ROOT.GetCountry.MakeScope.ScriptValue('sr_disp_progress_frac_probe')|%0]#!. We are no longer a recognized country, so the deep-space probe has stopped where it stood. When we are recognized again, it resumes from there.",
+  "de": "Eingefroren bei #v [ROOT.GetCountry.MakeScope.ScriptValue('sr_disp_progress_frac_probe')|%0]#!. Wir sind kein anerkanntes Land mehr, daher ist die Tiefraumsonde dort stehen geblieben, wo sie stand. Sobald wir wieder anerkannt sind, geht es von dort aus weiter."
  },
  "je_space_race_probe_on_completion_header": {
   "en": "Our probe sends back data from another world",
@@ -4174,6 +4398,10 @@
  "je_space_race_suborbital_first_outcome_tt": {
   "en": "Our nation will be remembered as the first to touch space. The flight brings a propaganda coup for a generation, faster innovation and a strong pull on the world's imagination.",
   "de": "Unsere Nation wird als die Erste in Erinnerung bleiben, die den Weltraum berührt hat. Der Flug bringt einen propagandistischen Coup für eine Generation, schnellere Innovation und eine starke Anziehungskraft auf die Vorstellungskraft der Welt."
+ },
+ "je_space_race_suborbital_frozen_status": {
+  "en": "Frozen at #v [ROOT.GetCountry.MakeScope.ScriptValue('sr_disp_progress_frac_suborbital')|%0]#!. We are no longer a recognized country, so the suborbital flight has stopped where it stood. When we are recognized again, it resumes from there.",
+  "de": "Eingefroren bei #v [ROOT.GetCountry.MakeScope.ScriptValue('sr_disp_progress_frac_suborbital')|%0]#!. Wir sind kein anerkanntes Land mehr, daher ist der Suborbitalflug dort stehen geblieben, wo er stand. Sobald wir wieder anerkannt sind, geht es von dort aus weiter."
  },
  "je_space_race_suborbital_on_completion_header": {
   "en": "We have flown to the edge of space",
@@ -7032,8 +7260,8 @@
   "de": "Der Reiter „Wettlauf ins All“ im Fenster „Timeline Extended“ öffnet sich mit unserem ersten Meilenstein. Er bleibt offen, ob ein Meilenstein läuft oder nicht. Sein Abschnitt „Raumfahrtmächte“ zeigt unser Programm, dann jede andere Macht im Wettlauf, die am weitesten Fortgeschrittenen zuerst. Wie in der Programmzeile ist jeder Eintrag hell, sobald er erreicht ist, halbhell, solange er läuft, und sonst blass. Die Zeile jeder Macht zeigt ihren am weitesten fortgeschrittenen laufenden Meilenstein mit seinem Fortschritt. Unser eigener Fortschritt ist exakt. Der eines Rivalen ist eine Schätzung im selben Band wie in der Liste „Rivalen“. Die anderen Mächte werden zu Beginn jedes Monats neu aufgeführt."
  },
  "je_space_race_widget_how_programme": {
-  "en": "The row at the foot of the overview is the whole program. Hover over its heading for what lit, half-lit and faint mean. Each entry appears in the journal once the one before it is finished and its technology is researched. Finishing the Interstellar Probe opens Interstellar Probe: Awaiting Data, which counts down the probe's 132-month transit. Nothing hurries the probe. The probe and its wait share one icon in the row. The icon changes when the probe is launched, and again when its data arrives.",
-  "de": "Die Zeile am Fuß der Übersicht ist das gesamte Programm. Die Bedeutung von hell, halbhell und blass zeigt der Mauszeiger über ihrer Überschrift. Jeder Eintrag erscheint im Journal, sobald der vorherige abgeschlossen und seine Technologie erforscht ist. Mit dem Abschluss der Interstellaren Sonde beginnt der Eintrag „Interstellare Sonde: Daten werden erwartet“, der die 132 Monate des Flugs der Sonde herunterzählt. Nichts beschleunigt die Sonde. Die Sonde und ihre Wartezeit teilen sich in der Zeile ein Symbol. Das Symbol ändert sich, wenn die Sonde gestartet wird, und noch einmal, wenn ihre Daten eintreffen."
+  "en": "The row at the foot of the overview is the whole program. Hover over its heading for what lit, half-lit and faint mean. Each entry appears in the journal once the one before it is finished and its technology is researched. Finishing the Interstellar Probe opens Interstellar Probe: Awaiting Data, which counts down the probe's transit: 132 months to Alpha Centauri or Proxima b, 185 to Tau Ceti, 25% less on the antimatter drive. Nothing hurries the probe. The probe and its wait share one icon in the row. The icon changes when the probe is launched, and again when its data arrives.",
+  "de": "Die Zeile am Fuß der Übersicht ist das gesamte Programm. Die Bedeutung von hell, halbhell und blass zeigt der Mauszeiger über ihrer Überschrift. Jeder Eintrag erscheint im Journal, sobald der vorherige abgeschlossen und seine Technologie erforscht ist. Mit dem Abschluss der Interstellaren Sonde beginnt der Eintrag „Interstellare Sonde: Daten werden erwartet“, der den Flug der Sonde herunterzählt: 132 Monate bis Alpha Centauri oder Proxima b, 185 bis Tau Ceti, 25% weniger mit dem Antimaterieantrieb. Nichts beschleunigt die Sonde. Die Sonde und ihre Wartezeit teilen sich in der Zeile ein Symbol. Das Symbol ändert sich, wenn die Sonde gestartet wird, und noch einmal, wenn ihre Daten eintreffen."
  },
  "je_space_race_widget_how_rivals": {
   "en": "Rivals lists every other power running the same milestone and moving it, furthest along first. It lists players, and AI powers in the top three of the world ranking. An AI power outside the top three can hold a program that never advances. Therefore, such a power is left out. Each rival gets an estimate of its progress: a band around a marker. Programs are announced, but their schedules are not. The band is ±25% of the goal, and the true figure is always inside it. The marker's place in the band is drawn again once a year. An intelligence network in the rival's country narrows the band to ±10% at strength 50 and ±5% at 75. The list is drawn afresh at the start of each month.",
@@ -8280,12 +8508,12 @@
   "de": "#bold Interstellare Sonde#! — [Country.GetCustom('sr_power_prog_interstellar')]"
  },
  "je_space_race_widget_prog_interstellar_1": {
-  "en": "#bold Interstellar Probe#! — $sr_prog_state_running$\\nOnce launched, the probe coasts for 132 months before its data reaches us.",
-  "de": "#bold Interstellare Sonde#! — $sr_prog_state_running$\\nSobald gestartet, treibt die Sonde 132 Monate im freien Flug, bevor uns ihre Daten erreichen."
+  "en": "#bold Interstellar Probe#! — $sr_prog_state_running$\\nOnce launched, the probe coasts for 99 to 185 months, by its drive and target, before its data reaches us.",
+  "de": "#bold Interstellare Sonde#! — $sr_prog_state_running$\\nSobald gestartet, treibt die Sonde je nach Antrieb und Ziel 99 bis 185 Monate im freien Flug, bevor uns ihre Daten erreichen."
  },
  "je_space_race_widget_prog_interstellar_1_ni": {
-  "en": "#bold Interstellar Probe#! — $sr_prog_state_running$\\nOnce launched, the probe coasts for 132 months before its data comes back.",
-  "de": "#bold Interstellare Sonde#! — $sr_prog_state_running$\\nSobald gestartet, fliegt die Sonde 132 Monate lang antriebslos, bevor ihre Daten zurückkommen."
+  "en": "#bold Interstellar Probe#! — $sr_prog_state_running$\\nOnce launched, the probe coasts for 99 to 185 months, by its drive and target, before its data comes back.",
+  "de": "#bold Interstellare Sonde#! — $sr_prog_state_running$\\nSobald gestartet, fliegt die Sonde je nach Antrieb und Ziel 99 bis 185 Monate lang antriebslos, bevor ihre Daten zurückkommen."
  },
  "je_space_race_widget_prog_interstellar_2": {
   "en": "#bold Interstellar Probe#! — #bold;yellow launched, awaiting data#!\\nIts data reaches us in [Country.MakeScope.ScriptValue('sr_interstellar_months_left')|0] months.",
@@ -8296,12 +8524,16 @@
   "de": "#bold Interstellare Sonde#! — #bold;yellow gestartet, Daten werden erwartet#!\\nIhre Daten kommen in [Country.MakeScope.ScriptValue('sr_interstellar_months_left')|0] Monaten zurück."
  },
  "je_space_race_widget_prog_interstellar_3": {
-  "en": "#bold Interstellar Probe#! — $sr_prog_state_signal_received$",
-  "de": "#bold Interstellare Sonde#! — $sr_prog_state_signal_received$"
+  "en": "#bold Interstellar Probe#! — $sr_prog_state_signal_received$[AddLocalizationIf(Country.MakeScope.Var('sr_probe_lost').IsSet, 'je_space_race_widget_prog_interstellar_lost')]",
+  "de": "#bold Interstellare Sonde#! — $sr_prog_state_signal_received$[AddLocalizationIf(Country.MakeScope.Var('sr_probe_lost').IsSet, 'je_space_race_widget_prog_interstellar_lost')]"
  },
  "je_space_race_widget_prog_interstellar_3_ni": {
-  "en": "#bold Interstellar Probe#! — $sr_power_state_data_received$",
-  "de": "#bold Interstellare Sonde#! — $sr_power_state_data_received$"
+  "en": "#bold Interstellar Probe#! — $sr_power_state_data_received$[AddLocalizationIf(Country.MakeScope.Var('sr_probe_lost').IsSet, 'je_space_race_widget_prog_interstellar_lost')]",
+  "de": "#bold Interstellare Sonde#! — $sr_power_state_data_received$[AddLocalizationIf(Country.MakeScope.Var('sr_probe_lost').IsSet, 'je_space_race_widget_prog_interstellar_lost')]"
+ },
+ "je_space_race_widget_prog_interstellar_lost": {
+  "en": " (lost in flight: its data never came)",
+  "de": " (im Flug verloren: ihre Daten kamen nie an)"
  },
  "je_space_race_widget_prog_mars_landing": {
   "en": "#bold Mars Landing#! — [Country.GetCustom('sr_prog_mars_landing')]",
@@ -8364,8 +8596,8 @@
   "de": "#v [Country.MakeScope.ScriptValue('sr_progress_interstellar_probe_value')|0]#! / [Country.MakeScope.ScriptValue('sr_interstellar_probe_goal')|0] (+[Country.MakeScope.ScriptValue('sr_pace_rate_interstellar_probe')|1]/Monat)"
  },
  "je_space_race_widget_progress_interstellar_results": {
-  "en": "#v [Country.MakeScope.ScriptValue('sr_interstellar_transit_value')|0]#! / 132 months",
-  "de": "#v [Country.MakeScope.ScriptValue('sr_interstellar_transit_value')|0]#! / 132 Monate"
+  "en": "#v [Country.MakeScope.ScriptValue('sr_interstellar_transit_value')|0]#! / [Country.MakeScope.ScriptValue('sr_interstellar_transit_goal')|0] months",
+  "de": "#v [Country.MakeScope.ScriptValue('sr_interstellar_transit_value')|0]#! / [Country.MakeScope.ScriptValue('sr_interstellar_transit_goal')|0] Monate"
  },
  "je_space_race_widget_progress_mars_landing": {
   "en": "#v [Country.MakeScope.ScriptValue('sr_progress_mars_landing_value')|0]#! / [Country.MakeScope.ScriptValue('sr_mars_landing_goal')|0] (+[Country.MakeScope.ScriptValue('sr_pace_rate_mars_landing')|1]/mo)",
@@ -10987,6 +11219,10 @@
   "en": "  #bold If it carries:#! the veto leaves voluntary partial sanctions, with milder penalties. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_un_terms_sanctions_tt #bold Its terms#!#!",
   "de": "  #bold Bei Annahme:#! Das Veto lässt freiwillige Teilsanktionen mit milderen Strafen übrig. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_un_terms_sanctions_tt #bold Bedingungen#!#!"
  },
+ "je_un_chamber_conseq_seabed_conservation": {
+  "en": "  #bold If it carries:#! a party takes no new seabed licenses in a basin whose fishing cost is over 5%. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_un_terms_seabed_conservation_tt #bold Its terms#!#!",
+  "de": "  #bold Bei Annahme:#! Eine Vertragspartei vergibt in einem Becken, dessen Fischereikosten über 5% liegen, keine neuen Meeresbodenlizenzen. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_un_terms_seabed_conservation_tt #bold Seine Bedingungen#!#!"
+ },
  "je_un_chamber_conseq_space": {
   "en": "  #bold If it carries:#! the Space Cooperation Resolution binds its parties and founds UNOOSA. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_un_terms_space_tt #bold Its terms#!#!",
   "de": "  #bold Bei Annahme:#! Die Resolution zur Weltraumkooperation bindet ihre Vertragsparteien und gründet das UNOOSA. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_un_terms_space_tt #bold Bedingungen#!#!"
@@ -11106,6 +11342,10 @@
  "je_un_chamber_conv_refugee_tt": {
   "en": "[GetStaticModifier('un_refugee_program_modifier').GetName|v]\\n[GetStaticModifier('un_refugee_program_modifier').GetDesc]\\n#lore Shown at ×1: ours is scaled by [concept_un_enforcement].#!",
   "de": "[GetStaticModifier('un_refugee_program_modifier').GetName|v]\\n[GetStaticModifier('un_refugee_program_modifier').GetDesc]\\n#lore Dargestellt bei ×1: unser Wert wird mit der [concept_un_enforcement] skaliert.#!"
+ },
+ "je_un_chamber_conv_seabed_conservation": {
+  "en": "#tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_un_chamber_conv_seabed_conservation_tt #bold $je_un_conv_name_seabed_conservation$#!#!",
+  "de": "#tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_un_chamber_conv_seabed_conservation_tt #bold $je_un_conv_name_seabed_conservation$#!#!"
  },
  "je_un_chamber_conv_space": {
   "en": "#tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_un_chamber_conv_space_tt #bold $je_un_conv_name_space$#!#!",
@@ -11434,6 +11674,10 @@
  "je_un_chamber_docket_last_17": {
   "en": "Last taken up, #v [GetGlobalVariable('un_dkt_last_age').GetValue|0]#! month(s) ago: #bold a colony in space seized or destroyed by [GetGlobalVariable('un_dkt_last_subject').GetCountry.GetName]#!, and the Convention on the Settlement of Outer Space.",
   "de": "Zuletzt behandelt vor #v [GetGlobalVariable('un_dkt_last_age').GetValue|0]#! Monat(en): #bold eine Kolonie im All, eingenommen oder zerstört [GetGlobalVariable('un_dkt_last_subject').GetCountry.GetAltName('VON')]#!, und das Übereinkommen über die Besiedlung des Weltraums."
+ },
+ "je_un_chamber_docket_last_18": {
+  "en": "Last taken up, #v [GetGlobalVariable('un_dkt_last_age').GetValue|0]#! month(s) ago: #bold a seabed basin whose fishing cost passed 5%#!, and the Deep Seabed Conservation Convention.",
+  "de": "Zuletzt behandelt vor #v [GetGlobalVariable('un_dkt_last_age').GetValue|0]#! Monat(en): #bold ein Meeresbecken, dessen Fischereikosten 5% überschritten haben#!, und das Tiefseebodenschutz-Übereinkommen."
  },
  "je_un_chamber_docket_last_2": {
   "en": "Last taken up, #v [GetGlobalVariable('un_dkt_last_age').GetValue|0]#! month(s) ago: #bold a war of aggression#! waged by [GetGlobalVariable('un_dkt_last_subject').GetCountry.GetName].",
@@ -12227,6 +12471,10 @@
   "en": "We do not already enforce a sanctions regime, and a rival's record supports sanctions (case strength 50 or more)",
   "de": "Wir setzen noch kein Sanktionsregime durch, und die Bilanz eines Rivalen stützt Sanktionen (Fallstärke 50 oder mehr)"
  },
+ "je_un_chamber_propose_need_seabed_conservation": {
+  "en": "The Deep Seabed Conservation Convention is not already in force",
+  "de": "Das Tiefseebodenschutz-Übereinkommen ist nicht bereits in Kraft"
+ },
  "je_un_chamber_propose_need_space": {
   "en": "The space cooperation program is not already in force",
   "de": "Das Weltraumkooperationsprogramm ist noch nicht in Kraft"
@@ -12731,6 +12979,14 @@
   "en": "#tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_un_chamber_propose_topic_sanctions_tt #bold International Sanctions#!#!",
   "de": "#tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_un_chamber_propose_topic_sanctions_tt #bold Internationale Sanktionen#!#!"
  },
+ "je_un_chamber_propose_topic_seabed_conservation": {
+  "en": "#tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_un_chamber_propose_topic_seabed_conservation_tt #bold $je_un_conv_name_seabed_conservation$#!#!",
+  "de": "#tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_un_chamber_propose_topic_seabed_conservation_tt #bold $je_un_conv_name_seabed_conservation$#!#!"
+ },
+ "je_un_chamber_propose_topic_seabed_conservation_tt": {
+  "en": "Founds the International Seabed Authority (ISA).\\n\\n$je_un_terms_seabed_conservation_tt$\\n\\n$je_un_chamber_raised_seabed_conservation$",
+  "de": "Gründet die Internationale Meeresbodenbehörde (ISA).\\n\\n$je_un_terms_seabed_conservation_tt$\\n\\n$je_un_chamber_raised_seabed_conservation$"
+ },
  "je_un_chamber_propose_topic_space": {
   "en": "#tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_un_chamber_propose_topic_space_tt #bold $je_un_conv_name_space$#!#!",
   "de": "#tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_un_chamber_propose_topic_space_tt #bold $je_un_conv_name_space$#!#!"
@@ -12798,6 +13054,10 @@
  "je_un_chamber_raised_physical_protection": {
   "en": "The docket also offers it, as Assembly business, once nuclear warheads have gone missing anywhere in the world.",
   "de": "Die Tagesordnung bietet es außerdem als Angelegenheit der Versammlung an, sobald irgendwo auf der Welt Atomsprengköpfe verschwunden sind."
+ },
+ "je_un_chamber_raised_seabed_conservation": {
+  "en": "The docket also offers it, to a coastal member, when a seabed basin's fishing cost first passes 5%.",
+  "de": "Die Tagesordnung bietet es auch einem Küstenmitglied an, wenn die Fischereikosten eines Meeresbeckens erstmals 5% überschreiten."
  },
  "je_un_chamber_raised_space": {
   "en": "The docket also offers it when humanity first lands on the Moon or founds a colony.",
@@ -13287,6 +13547,10 @@
   "en": "#bold [concept_un_sanctions]#! (Resolution No. [THIS.Var('un_res_seq').GetValue|0])",
   "de": "#bold [concept_un_sanctions]#! (Resolution Nr. [THIS.Var('un_res_seq').GetValue|0])"
  },
+ "je_un_chamber_topic_seabed_conservation": {
+  "en": "#bold Deep Seabed Conservation Convention#! (Resolution No. [THIS.Var('un_res_seq').GetValue|0])",
+  "de": "#bold Tiefseebodenschutz-Übereinkommen#! (Resolution Nr. [THIS.Var('un_res_seq').GetValue|0])"
+ },
  "je_un_chamber_topic_space": {
   "en": "#bold International Space Cooperation#! (Resolution No. [THIS.Var('un_res_seq').GetValue|0])",
   "de": "#bold Internationale Weltraumkooperation#! (Resolution Nr. [THIS.Var('un_res_seq').GetValue|0])"
@@ -13446,6 +13710,10 @@
  "je_un_conv_name_refugee": {
   "en": "International Refugee Resolution",
   "de": "Internationale Flüchtlingsresolution"
+ },
+ "je_un_conv_name_seabed_conservation": {
+  "en": "Deep Seabed Conservation Convention",
+  "de": "Tiefseebodenschutz-Übereinkommen"
  },
  "je_un_conv_name_space": {
   "en": "International Space Cooperation",
@@ -14043,6 +14311,10 @@
   "en": "      #lore refused to table the outer-space convention: it keeps its fleets' hands free#!",
   "de": "      #lore weigerte sich, das Weltraum-Übereinkommen einzubringen: Es hält seinen Flotten die Hände frei#!"
  },
+ "je_un_led_reason_1441": {
+  "en": "      #lore refused to table the seabed convention: it keeps the seabed open to its licenses#!",
+  "de": "      #lore weigerte sich, das Meeresbodenübereinkommen einzubringen: Es hält den Meeresboden für seine Lizenzen offen#!"
+ },
  "je_un_led_reason_15": {
   "en": "      #lore a member dropped the embargo the Assembly imposed#!",
   "de": "      #lore ein Mitglied hob das von der Versammlung verhängte Embargo auf#!"
@@ -14391,6 +14663,10 @@
   "en": "        International Refugee Resolution",
   "de": "        Internationale Flüchtlingsresolution"
  },
+ "je_un_led_topic_seabed_conservation": {
+  "en": "        Deep Seabed Conservation Convention",
+  "de": "        Tiefseebodenschutz-Übereinkommen"
+ },
  "je_un_led_topic_space": {
   "en": "        International Space Cooperation",
   "de": "        Internationale Weltraumkooperation"
@@ -14470,6 +14746,10 @@
  "je_un_ov_agency_incb_tt": {
   "en": "#b INCB#!: International Narcotics Control Board, for the Single Convention on Narcotic Drugs[SelectLocalization( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_agency_incb'), '(CFixedPoint)1' ), 'je_un_ov_agency_founded', 'je_un_ov_agency_not_founded' )]\\n#tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_un_terms_narcotics #bold Its terms#!#!",
   "de": "#b INCB#!: Internationaler Suchtstoffkontrollrat, für das Einheits-Übereinkommen über Suchtstoffe[SelectLocalization( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_agency_incb'), '(CFixedPoint)1' ), 'je_un_ov_agency_founded', 'je_un_ov_agency_not_founded' )]\\n#tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_un_terms_narcotics #bold Bedingungen#!#!"
+ },
+ "je_un_ov_agency_isa_tt": {
+  "en": "#b ISA#!: the International Seabed Authority, for the Deep Seabed Conservation Convention[SelectLocalization( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_agency_isa'), '(CFixedPoint)1' ), 'je_un_ov_agency_founded', 'je_un_ov_agency_not_founded' )]\\n#tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_un_terms_seabed_conservation #bold Its terms#!#!",
+  "de": "#b ISA#!: die Internationale Meeresbodenbehörde, für das Tiefseebodenschutz-Übereinkommen[SelectLocalization( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_agency_isa'), '(CFixedPoint)1' ), 'je_un_ov_agency_founded', 'je_un_ov_agency_not_founded' )]\\n#tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_un_terms_seabed_conservation #bold Seine Bedingungen#!#!"
  },
  "je_un_ov_agency_itlos_tt": {
   "en": "#b ITLOS#!: tribunal for the Convention on the Law of the Sea[SelectLocalization( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_agency_itlos'), '(CFixedPoint)1' ), 'je_un_ov_agency_founded', 'je_un_ov_agency_not_founded' )]\\n#tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_un_terms_law_of_sea #bold Its terms#!#!",
@@ -15400,8 +15680,8 @@
   "de": "$je_un_terms_condemn$\\n\\n#lore Dazu kommt, was jede [concept_un_resolution] ihrem Antragsteller und den Mitgliedern einbringt.#!"
  },
  "je_un_terms_court_referral": {
-  "en": "#bold Carried:#! the [concept_un_world_court] rules about a month later, on the odds as they stand then. The case is dropped if the state has changed hands or become the holder's capital.\\n#bold For the claimant#!, the holder must choose. Comply: the state passes to the claimant, the holder gains 2 standing and #G 10#! [concept_relations] with it, and the International Court of Justice is founded. Defy (not open to a holder that voted for the referral): the holder loses 5 standing and 20 relations with the claimant, and gains a [Concept('concept_un_defiance_record', 'defiance record')] of 6. The defiance also costs the UN credibility, and the holder carries for five years:\\n[GetStaticModifier('un_court_defiance_modifier').GetDesc]\\nFor ten years after a defiance, the claimant may move for a military mandate over the region without the usual case.\\n#bold For the holder#!: the claimant's claim on the region is withdrawn, and for twenty years every [concept_diplomatic_play] in which it presses a goal to take a state in that region costs it 10 [concept_infamy], scaled.\\n#bold Vetoed:#! the court gives an advisory opinion, the [Concept('concept_un_graduated_form', 'graduated form')] of a ruling. Nothing changes hands, but an opinion against the holder costs it 2 standing.\\n$je_un_terms_scaled$",
-  "de": "#bold Angenommen:#! Der [concept_un_world_court] entscheidet etwa einen Monat später nach den dann geltenden Chancen. Der Fall wird fallen gelassen, wenn der Staat den Besitzer gewechselt hat oder zur Hauptstadt des Inhabers geworden ist.\\n#bold Zugunsten des Klägers#! muss der Inhaber wählen. Befolgen: Der Staat geht an den Kläger über, der Inhaber gewinnt 2 Ansehen und #G 10#! [concept_relations] mit ihm, und der Internationale Gerichtshof (IGH) wird gegründet. Widersetzen (einem Inhaber, der für die Verweisung gestimmt hat, nicht möglich): Der Inhaber verliert 5 Ansehen und 20 Beziehungen zum Kläger und erhält eine [Concept('concept_un_defiance_record','Missachtungsbilanz')] von 6. Die Missachtung kostet die UN außerdem Glaubwürdigkeit, und der Inhaber trägt fünf Jahre lang:\\n[GetStaticModifier('un_court_defiance_modifier').GetDesc]\\nZehn Jahre nach einer Missachtung kann der Kläger ohne den üblichen Fall ein Militärmandat über die Region beantragen.\\n#bold Zugunsten des Inhabers#!: Der Anspruch des Klägers auf die Region wird zurückgezogen, und zwanzig Jahre lang kostet ihn jedes [concept_diplomatic_play], in dem er ein Kriegsziel zur Einnahme eines Staates in dieser Region verfolgt, 10 [concept_infamy], skaliert.\\n#bold Mit Veto belegt:#! Das Gericht gibt ein Gutachten ab, die [Concept('concept_un_graduated_form','gestufte Form')] eines Urteils. Nichts wechselt den Besitzer, aber ein Gutachten gegen den Inhaber kostet ihn 2 Ansehen.\\n$je_un_terms_scaled$"
+  "en": "#bold Carried:#! the [concept_un_world_court] rules about a month later, on the odds as they stand then. The case is dropped if the state has changed hands or become the holder's capital.\\n#bold For the claimant#!, the holder must choose. Comply: the state passes to the claimant, the holder gains 2 standing and #G 10#! [concept_relations] with it, and the International Court of Justice is founded. Defy (not open to a holder that voted for the referral): the holder loses 5 standing and 20 relations with the claimant, and gains a [Concept('concept_un_defiance_record', 'defiance record')] of 6. The defiance also costs the UN credibility, and the holder carries for five years:\\n[GetStaticModifier('un_court_defiance_modifier').GetDesc]\\nFor ten years after a defiance, the claimant may move for a military mandate over the region without the usual case.\\n#bold A holder that is another country's subject#! needs its overlord's consent to comply. An overlord that forbids the cession takes the costs of the defiance in the holder's place. The mandate still opens against the holder.\\n#bold For the holder#!: the claimant's claim on the region is withdrawn, and for twenty years every [concept_diplomatic_play] in which it presses a goal to take a state in that region costs it 10 [concept_infamy], scaled.\\n#bold Vetoed:#! the court gives an advisory opinion, the [Concept('concept_un_graduated_form', 'graduated form')] of a ruling. Nothing changes hands, but an opinion against the holder costs it 2 standing.\\n$je_un_terms_scaled$",
+  "de": "#bold Angenommen:#! Der [concept_un_world_court] entscheidet etwa einen Monat später nach den dann geltenden Chancen. Der Fall wird fallen gelassen, wenn der Staat den Besitzer gewechselt hat oder zur Hauptstadt des Inhabers geworden ist.\\n#bold Zugunsten des Klägers#! muss der Inhaber wählen. Befolgen: Der Staat geht an den Kläger über, der Inhaber gewinnt 2 Ansehen und #G 10#! [concept_relations] mit ihm, und der Internationale Gerichtshof (IGH) wird gegründet. Widersetzen (einem Inhaber, der für die Verweisung gestimmt hat, nicht möglich): Der Inhaber verliert 5 Ansehen und 20 Beziehungen zum Kläger und erhält eine [Concept('concept_un_defiance_record','Missachtungsbilanz')] von 6. Die Missachtung kostet die UN außerdem Glaubwürdigkeit, und der Inhaber trägt fünf Jahre lang:\\n[GetStaticModifier('un_court_defiance_modifier').GetDesc]\\nZehn Jahre nach einer Missachtung kann der Kläger ohne den üblichen Fall ein Militärmandat über die Region beantragen.\\n#bold Ein Inhaber, der Klientelstaat eines anderen Landes ist#!, braucht zur Befolgung die Zustimmung seines Suzeräns. Ein Suzerän, der die Abtretung untersagt, trägt anstelle des Inhabers die Kosten der Missachtung. Das Mandat öffnet sich weiterhin gegen den Inhaber.\\n#bold Zugunsten des Inhabers#!: Der Anspruch des Klägers auf die Region wird zurückgezogen, und zwanzig Jahre lang kostet ihn jedes [concept_diplomatic_play], in dem er ein Kriegsziel zur Einnahme eines Staates in dieser Region verfolgt, 10 [concept_infamy], skaliert.\\n#bold Mit Veto belegt:#! Das Gericht gibt ein Gutachten ab, die [Concept('concept_un_graduated_form','gestufte Form')] eines Urteils. Nichts wechselt den Besitzer, aber ein Gutachten gegen den Inhaber kostet ihn 2 Ansehen.\\n$je_un_terms_scaled$"
  },
  "je_un_terms_court_referral_tt": {
   "en": "$je_un_terms_court_referral$\\n\\n#lore Plus what every [concept_un_resolution] brings its proposer and the members.#!",
@@ -15614,6 +15894,14 @@
  "je_un_terms_scaled": {
   "en": "#lore Shown at ×1. Terms marked scaled follow [concept_un_enforcement].#!",
   "de": "#lore Dargestellt bei ×1. Als skaliert gekennzeichnete Bedingungen folgen der [concept_un_enforcement].#!"
+ },
+ "je_un_terms_seabed_conservation": {
+  "en": "#bold Every party#! (scaled):\\n[GetStaticModifier('un_seabed_conservation_modifier').GetDesc]\\n#bold A party, in a seabed basin whose fishing cost is over 5%#! (not scaled): from the next sharing it has no claim weight there, and no floor keeps its unused claims. It takes #R no new licenses#! in that basin. Its built levels keep their licenses. It cannot lease claims there, either way. A basin is judged once a year, at the sharing.",
+  "de": "#bold Jede Vertragspartei#! (skaliert):\\n[GetStaticModifier('un_seabed_conservation_modifier').GetDesc]\\n#bold Eine Vertragspartei, in einem Meeresbecken, dessen Fischereikosten über 5% liegen#! (nicht skaliert): Ab der nächsten Verteilung hat sie dort kein Anspruchsgewicht, und keine Untergrenze erhält ihre ungenutzten Claims. Sie vergibt in diesem Becken #R keine neuen Lizenzen#!. Ihre gebauten Stufen behalten ihre Lizenzen. Sie kann dort auch keine Claims pachten oder verpachten. Ein Becken wird einmal im Jahr bei der Verteilung beurteilt."
+ },
+ "je_un_terms_seabed_conservation_tt": {
+  "en": "$je_un_terms_seabed_conservation$\\n\\n#lore Plus what every [concept_un_resolution] brings its proposer and the members.#!",
+  "de": "$je_un_terms_seabed_conservation$\\n\\n#lore Dazu kommt, was jede [concept_un_resolution] ihrem Antragsteller und den Mitgliedern einbringt.#!"
  },
  "je_un_terms_space": {
   "en": "#bold Every party#! (scaled):\\n[GetStaticModifier('un_space_partnership_modifier').GetDesc]\\nOnce a party has finished the [concept_space_race], its progress bonus counts toward its commercial space dividend instead.\\n#bold The leader#! (scaled): a party with as many of the eight main [Concept('concept_space_milestone','milestones')] as any country in the world, members or not, once that is three or more:\\n[GetStaticModifier('un_regime_space_leader_modifier').GetDesc]\\n#bold A laggard#! (scaled): a party three or more milestones behind:\\n[GetStaticModifier('un_regime_space_laggard_modifier').GetDesc]\\n#bold A party with an $building_orbital_battlestation$#! (scaled). The treaty condemns the battlestation but does not forbid it:\\n[GetStaticModifier('un_regime_space_weapon_modifier').GetDesc]\\n$je_un_terms_scaled$",

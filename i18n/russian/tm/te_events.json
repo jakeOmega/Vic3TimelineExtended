@@ -1447,9 +1447,17 @@
   "en": "Affirm central bank independence",
   "ru": "Подтвердить независимость центрального банка"
  },
+ "banking_cycle_events.16.a.cred_tt": {
+  "en": "Lenders will remember this: the central bank's word counts for more for years, and inflation expectations hold closer to its target.",
+  "ru": "Кредиторы это запомнят: слово центрального банка будет весить больше на годы, а инфляционные ожидания будут держаться ближе к его цели."
+ },
  "banking_cycle_events.16.b": {
   "en": "Override the central bank",
   "ru": "Отменить решения центрального банка"
+ },
+ "banking_cycle_events.16.b.cred_tt": {
+  "en": "Lenders will remember this: the central bank's word counts for less for years, and inflation expectations drift further from its target.",
+  "ru": "Кредиторы это запомнят: слово центрального банка будет весить меньше на годы, а инфляционные ожидания будут отклоняться дальше от его цели."
  },
  "banking_cycle_events.16.b.mandate_tt": {
   "en": "The central bank is put on the #v $banking_dash_mon_mandate_growth$#! mandate: it runs about a point looser, reacts only half as hard to the cycle, and ignores inflation until it passes about four percent. It takes effect at the next monthly update, when lenders price the looser rule: expected inflation and the risk premium each rise by half a point (a full point from $banking_dash_mon_mandate_inflation$), the premium fading over two years. The mandate is then fixed for a year.",
@@ -3639,6 +3647,238 @@
   "en": "Venture capital funds are driving innovation and industrial growth.",
   "ru": "Фонды венчурного капитала стимулируют инновации и промышленный рост."
  },
+ "ch_world_events.1.d": {
+  "en": "The committee for the next World's Fair has asked the governments of the world to name their cities. The winner will have four years to raise halls, lay out grounds and fill them with the best that its workshops and studios can make. Rival capitals are already preparing their cases.",
+  "ru": "Комитет по подготовке следующей Всемирной выставки просит правительства мира назвать свои города. У победителя будет четыре года, чтобы возвести павильоны, разбить территорию и заполнить её лучшим, что могут создать его мастерские и студии. Столицы-соперницы уже готовят свои доводы."
+ },
+ "ch_world_events.1.f": {
+  "en": "To the government, from the committee formed to consider the World's Fair. The organizers ask each country to name a city, a site and the sum it will pledge before the vote. We have walked three sites and found one that the railways already reach. The manufacturers' association will fill two halls at its own expense if the government builds them. The painters and the instrument makers have asked for a third. We attach the surveyor's plan and the builders' first figures, which we do not expect to be the last. We ask for a decision before the delegates sail.",
+  "ru": "Правительству от комитета, созданного для рассмотрения вопроса о Всемирной выставке. Организаторы просят каждую страну назвать город, площадку и сумму, которую она обязуется внести до голосования. Мы обошли три площадки и нашли одну, до которой уже доходят железные дороги. Союз промышленников за свой счёт заполнит два павильона, если правительство их построит. Художники и мастера, делающие инструменты, попросили третий. Прилагаем план землемера и первые расчёты строителей, которые, как мы полагаем, не будут последними. Просим решения до отплытия делегатов."
+ },
+ "ch_world_events.1.t": {
+  "en": "The Call for the World's Fair",
+  "ru": "Призыв на Всемирную выставку"
+ },
+ "ch_world_events.10.a": {
+  "en": "Pay what it takes.",
+  "ru": "Заплатить столько, сколько нужно."
+ },
+ "ch_world_events.10.b": {
+  "en": "Cut the plans to fit the money.",
+  "ru": "Урезать планы по деньгам."
+ },
+ "ch_world_events.10.d": {
+  "en": "The works for the [ROOT.GetCountry.GetCustom('ch_we_event_name')] have run past every estimate. Foundations had to be dug twice, steel arrived late and at a higher price, and the contractors now say the grounds cannot open on time without more money. The treasury can find it, or the plans can shrink.",
+  "ru": "Работы для мероприятия «[ROOT.GetCountry.GetCustom('ch_we_event_name')]» вышли за все сметы. Фундаменты пришлось копать дважды, сталь пришла поздно и дороже, а подрядчики теперь говорят, что без новых денег территория не откроется вовремя. Казна может найти их, или планы можно сократить."
+ },
+ "ch_world_events.10.f": {
+  "en": "From the works office, the items added to the estimate this quarter:\\n\\nThe ground on the east side proved soft, and the foundations there were dug a second time.\\nThe steel came six weeks late and at a higher price, because the first mill could not roll the long spans.\\nThe night shift now draws extra pay, since without it the roofs will not be closed before the rains.\\nThe drains were laid for the crowds first planned for and must be doubled for the crowds now expected.\\nThe contractors have been told that no further items will be accepted without a minister's signature.",
+  "ru": "Из управления работ, статьи, добавленные в смету за квартал:\\n\\nГрунт на восточной стороне оказался мягким, и фундаменты там копали во второй раз.\\nСталь пришла на шесть недель позже и по более высокой цене, потому что первый завод не смог прокатать длинные пролёты.\\nНочная смена теперь получает доплату, иначе крыши не закроют до дождей.\\nСтоки были проложены на первоначально ожидаемые толпы и должны быть удвоены на ожидаемые теперь.\\nПодрядчикам сказали, что новые статьи без подписи министра приниматься не будут."
+ },
+ "ch_world_events.10.t": {
+  "en": "The Bill Grows",
+  "ru": "Счёт растёт"
+ },
+ "ch_world_events.11.a": {
+  "en": "Meet their terms.",
+  "ru": "Принять их условия."
+ },
+ "ch_world_events.11.b": {
+  "en": "Bring in new crews and press on.",
+  "ru": "Привести новые бригады и продолжить."
+ },
+ "ch_world_events.11.d": {
+  "en": "The crews building for the [ROOT.GetCountry.GetCustom('ch_we_event_name')] have stopped work. They want shorter shifts and better pay, and they know the opening date as well as the ministers do. Every idle week brings that date closer.",
+  "ru": "Бригады, строящие для мероприятия «[ROOT.GetCountry.GetCustom('ch_we_event_name')]», прекратили работу. Они хотят более коротких смен и лучшей оплаты и знают дату открытия так же хорошо, как министры. Каждая простаивающая неделя приближает эту дату."
+ },
+ "ch_world_events.11.f": {
+  "en": "\\\"I speak for the crews on the main site, and I am saying this to the works committee because nobody else will come to the gate. We have poured that concrete in twelve-hour shifts since the spring. Three men have gone off the scaffolds. The wage was set before the price of bread went up, and it has not moved. We are not against the thing we are building. Most of us want to bring our children to see it. Give us ten hours and the rate the dockers get, and the cranes will be turning on Monday.\\\"",
+  "ru": "«Я говорю от имени бригад на главной площадке и говорю это комитету по работам, потому что больше никто не придёт к воротам. С весны мы заливаем этот бетон двенадцатичасовыми сменами. Трое мужчин упали с лесов. Ставку установили до того, как подорожал хлеб, и с тех пор она не сдвинулась. Мы не против того, что строим. Большинство из нас хочет привести сюда своих детей. Дайте нам десять часов и ставку, которую получают докеры, и в понедельник краны заработают.»"
+ },
+ "ch_world_events.11.t": {
+  "en": "Tools Down at the Site",
+  "ru": "Инструменты брошены на площадке"
+ },
+ "ch_world_events.12.a": {
+  "en": "Hold an open inquiry.",
+  "ru": "Провести открытое расследование."
+ },
+ "ch_world_events.12.b": {
+  "en": "Deny it and carry on.",
+  "ru": "Отрицать и продолжать."
+ },
+ "ch_world_events.12.d": {
+  "en": "A newspaper has printed the names of officials who steered contracts for the [ROOT.GetCountry.GetCustom('ch_we_event_name')] to their friends, with the sums. Foreign papers have picked the story up. An open inquiry would delay the works and embarrass the government. Silence would cost our name abroad.",
+  "ru": "Газета напечатала имена чиновников, которые направляли контракты на подготовку мероприятия «[ROOT.GetCountry.GetCustom('ch_we_event_name')]» своим друзьям, с суммами. Иностранные газеты подхватили историю. Открытое расследование задержит работы и поставит правительство в неловкое положение. Молчание обойдётся нам репутацией за рубежом."
+ },
+ "ch_world_events.12.f": {
+  "en": "To the minister, from the auditor attached to the works. I have compared the tenders received with the contracts signed. In eleven cases the contract went to a bidder who was neither the cheapest nor the best equipped. In seven of those the winning firm is owned by a relative of an official on the awarding board. The sums paid above the lowest tender are set out on the second sheet. A newspaper has some of these figures already, and I do not know from whom. I hold the ledgers under seal and await your instructions.",
+  "ru": "Министру от аудитора при строительных работах. Я сравнил полученные заявки с заключёнными контрактами. В одиннадцати случаях контракт достался участнику, который не был ни самым дешёвым, ни самым подготовленным. В семи из них победившая фирма принадлежит родственнику чиновника из комиссии по присуждению. Суммы, уплаченные сверх самой низкой заявки, указаны на втором листе. У газеты уже есть часть этих цифр, и я не знаю, от кого. Бухгалтерские книги я держу под печатью и жду ваших указаний."
+ },
+ "ch_world_events.12.t": {
+  "en": "Contracts Under a Cloud",
+  "ru": "Контракты под подозрением"
+ },
+ "ch_world_events.13.a": {
+  "en": "Pay them fairly to move.",
+  "ru": "Заплатить им достойно, чтобы они уехали."
+ },
+ "ch_world_events.13.b": {
+  "en": "Clear the quarter.",
+  "ru": "Расчистить квартал."
+ },
+ "ch_world_events.13.d": {
+  "en": "The grounds for the [ROOT.GetCountry.GetCustom('ch_we_event_name')] are to stand where several thousand people live. They have been offered little to leave and have refused it. Their case is now in the foreign press, alongside drawings of the halls that will replace their streets.",
+  "ru": "Территория для мероприятия «[ROOT.GetCountry.GetCustom('ch_we_event_name')]» должна встать там, где живут несколько тысяч человек. Им предложили мало за отъезд, и они отказались. Их дело уже в иностранной прессе рядом с чертежами павильонов, которые заменят их улицы."
+ },
+ "ch_world_events.13.f": {
+  "en": "Remarks heard in the quarter that is to be cleared.\\n\\n\\\"The notice gives us sixty days. My mother has lived in this house for sixty years.\\\"\\n\\n\\\"They offered me the price of the bricks. I sell from this doorway. Where is the doorway in their offer?\\\"\\n\\n\\\"A foreign gentleman came with a camera and asked us to stand by the well. He was very polite about it.\\\"\\n\\n\\\"I would go tomorrow for a fair sum and a room near the tram line. Nobody has asked me what a fair sum would be.\\\"",
+  "ru": "Замечания, услышанные в квартале, который предстоит расчистить.\\n\\n«В уведомлении нам дают шестьдесят дней. Моя мать живёт в этом доме шестьдесят лет.»\\n\\n«Мне предложили цену кирпичей. Я торгую из этого дверного проёма. Где в их предложении дверной проём?»\\n\\n«Приехал иностранный господин с камерой и попросил нас встать у колодца. Он был очень вежлив.»\\n\\n«Я бы уехал завтра за справедливую сумму и комнату у трамвайной линии. Никто не спросил меня, какая сумма справедлива.»"
+ },
+ "ch_world_events.13.t": {
+  "en": "The Quarter in the Way",
+  "ru": "Квартал на пути"
+ },
+ "ch_world_events.14.a": {
+  "en": "Build it as drawn.",
+  "ru": "Построить, как нарисовано."
+ },
+ "ch_world_events.14.b": {
+  "en": "Keep the outline and trim the rest.",
+  "ru": "Сохранить контур и урезать остальное."
+ },
+ "ch_world_events.14.d": {
+  "en": "The drawings for the centerpiece of the [ROOT.GetCountry.GetCustom('ch_we_event_name')] have been published abroad, and architects from three continents have written to praise them. Built as drawn, it would be the thing visitors remember. It would also cost a good deal more than the plain hall first planned.",
+  "ru": "Чертежи главного сооружения мероприятия «[ROOT.GetCountry.GetCustom('ch_we_event_name')]» опубликованы за рубежом, и архитекторы с трёх континентов написали, чтобы их похвалить. Построенное по чертежам, оно стало бы тем, что запомнят посетители. Оно также обошлось бы заметно дороже простого павильона, запланированного первоначально."
+ },
+ "ch_world_events.14.f": {
+  "en": "\\\"I drew the building, minister, so let me explain what the journals abroad are praising and what it would cost you. The great hall stands on four feet and nothing else. There is not a column inside it, and a visitor at one end can see the whole of the other. That span needs steel of a quality we would have to order specially, and riggers who have done such work before. I can draw you a smaller hall with columns for a good deal less money. It would keep the rain off just as well, and the journals would not print it.\\\"",
+  "ru": "«Я рисовал здание, господин министр, поэтому позвольте объяснить, что хвалят иностранные журналы и во что это вам обойдётся. Главный зал стоит на четырёх опорах и больше ни на чём. Внутри нет ни одной колонны, и посетитель с одного конца видит весь другой. Для такого пролёта нужна сталь такого качества, которую пришлось бы заказывать особо, и монтажники, уже делавшие такую работу. Я могу нарисовать вам зал поменьше, с колоннами, заметно дешевле. Он так же хорошо защитит от дождя, но журналы о нём не напишут.»"
+ },
+ "ch_world_events.14.t": {
+  "en": "A Design the World Admires",
+  "ru": "Проект, которым восхищается мир"
+ },
+ "ch_world_events.2.d": {
+  "en": "The organizers of the Olympic Games have opened the contest to host the next ones. A host must promise a stadium, lodging for the athletes of every nation and order in its streets for a fortnight. In return its capital will be the one place every newspaper writes about.",
+  "ru": "Организаторы Олимпийских игр открыли конкурс на право принять следующие. Принимающая сторона должна пообещать стадион, жильё для спортсменов каждой нации и порядок на улицах на две недели. Взамен её столица станет единственным местом, о котором пишут все газеты."
+ },
+ "ch_world_events.2.f": {
+  "en": "\\\"I ran for this country at the last Games, minister, and you asked what I saw there, so I will tell you. I saw a city that had been swept and painted for a year. Every signboard was in four languages. The boys who carried our bags knew the names of our runners. I lost my race, and I still talk about that fortnight more than about any race I won. People who had never heard of that city can now find it on a map. If you want to know what a stadium is worth, ask anyone who has stood in one that was not their own.\\\"",
+  "ru": "«Я бежал за эту страну на прошлых Играх, господин министр, и вы спросили, что я там увидел, поэтому скажу. Я увидел город, который год подметали и красили. Каждая вывеска была на четырёх языках. Мальчишки, носившие наши сумки, знали имена наших бегунов. Я проиграл свой забег, и всё же об этих двух неделях я рассказываю чаще, чем о любом забеге, который выиграл. Люди, никогда не слышавшие об этом городе, теперь найдут его на карте. Если хотите знать, чего стоит стадион, спросите любого, кто стоял на чужом.»"
+ },
+ "ch_world_events.2.t": {
+  "en": "Bids for the Olympic Games",
+  "ru": "Заявки на Олимпийские игры"
+ },
+ "ch_world_events.20.a": {
+  "en": "A triumph.",
+  "ru": "Триумф."
+ },
+ "ch_world_events.20.b": {
+  "en": "Admit it and apologize.",
+  "ru": "Признать и извиниться."
+ },
+ "ch_world_events.20.c": {
+  "en": "Deny everything.",
+  "ru": "Всё отрицать."
+ },
+ "ch_world_events.20.d": {
+  "en": "Let them march.",
+  "ru": "Пусть маршируют."
+ },
+ "ch_world_events.20.d_empty": {
+  "en": "The [ROOT.GetCountry.GetCustom('ch_we_event_name')] opened to rows of empty seats. The countries that stayed away took their crowds and their correspondents with them, and those who came could not fill the gap. The ceremonies went ahead as planned.",
+  "ru": "Мероприятие «[ROOT.GetCountry.GetCustom('ch_we_event_name')]» открылось перед рядами пустых мест. Страны, которые не приехали, увезли с собой свои толпы и корреспондентов, а приехавшие не смогли восполнить пробел. Церемонии прошли, как планировалось."
+ },
+ "ch_world_events.20.d_protest": {
+  "en": "The world's correspondents came for the [ROOT.GetCountry.GetCustom('ch_we_event_name')] and found a march. Thousands have filled the avenue outside the grounds with their grievances against the government, knowing that for once they cannot be ignored.",
+  "ru": "Корреспонденты со всего мира приехали на мероприятие «[ROOT.GetCountry.GetCustom('ch_we_event_name')]» и нашли марш. Тысячи людей заполнили проспект у территории со своими претензиями к правительству, зная, что на этот раз их нельзя будет игнорировать."
+ },
+ "ch_world_events.20.d_scandal": {
+  "en": "The [ROOT.GetCountry.GetCustom('ch_we_event_name')] will be remembered for the wrong reason. A result was bought, and the proof reached the papers before the closing ceremony. Our guests are asking whether the hosts knew.",
+  "ru": "О мероприятии «[ROOT.GetCountry.GetCustom('ch_we_event_name')]» запомнят по неправильной причине. Результат был куплен, и доказательства попали в газеты до церемонии закрытия. Наши гости спрашивают, знали ли хозяева."
+ },
+ "ch_world_events.20.d_triumph": {
+  "en": "The [ROOT.GetCountry.GetCustom('ch_we_event_name')] has gone better than its planners dared to hope. The crowds came, the trains ran and the foreign correspondents ran out of complaints. For a season our capital has been the center of the world, and the world has noticed.",
+  "ru": "Мероприятие «[ROOT.GetCountry.GetCustom('ch_we_event_name')]» прошло лучше, чем смели надеяться его организаторы. Толпы пришли, поезда ходили, а иностранные корреспонденты исчерпали жалобы. Целый сезон наша столица была центром мира, и мир это заметил."
+ },
+ "ch_world_events.20.e": {
+  "en": "Clear the avenue.",
+  "ru": "Очистить проспект."
+ },
+ "ch_world_events.20.f": {
+  "en": "The gates opened at eight. By nine the trams from the station were running full and coming back empty, and the stalls along the avenue had sold out of bread. A policeman at the main crossing gave directions in three languages and with his hands in several more. Inside the grounds the flags of the visiting countries hung in a row, and a boy went along beneath them reading out the names to his sister. In the press room the correspondents wrote with their coats still on, since the boy who carried their copy to the telegraph office would not wait.",
+  "ru": "Ворота открылись в восемь. К девяти трамваи от вокзала шли полными и возвращались пустыми, а лотки вдоль проспекта распродали весь хлеб. Полицейский на главном перекрёстке объяснял дорогу на трёх языках и ещё на нескольких жестами. Внутри территории флаги стран-гостей висели рядом, и мальчик шёл под ними, читая имена сестре. В пресс-зале корреспонденты писали, не снимая пальто, потому что мальчик, носивший их тексты на телеграф, не желал ждать."
+ },
+ "ch_world_events.20.g": {
+  "en": "The show goes on.",
+  "ru": "Представление продолжается."
+ },
+ "ch_world_events.20.t": {
+  "en": "The Year of the [ROOT.GetCountry.GetCustom('ch_we_event_name')]",
+  "ru": "Год «[ROOT.GetCountry.GetCustom('ch_we_event_name')]»"
+ },
+ "ch_world_events.3.d": {
+  "en": "The football federations have called for bids to stage the next World Cup. The tournament needs grounds in several cities and cameras in every one of them, since most of its audience will watch from another continent. The host's name will be spoken in every language for a month.",
+  "ru": "Футбольные федерации объявили приём заявок на проведение следующего чемпионата мира. Турниру нужны площадки в нескольких городах и камеры в каждом из них, поскольку большая часть зрителей будет смотреть с другого континента. Имя принимающей стороны будет звучать на всех языках целый месяц."
+ },
+ "ch_world_events.3.f": {
+  "en": "Remarks heard in the week the federations called for bids.\\n\\n\\\"We have four grounds that would do and two that would need new stands. The roads between them are another matter.\\\"\\n\\n\\\"The broadcasters want to know which hours the matches would be played. They have asked twice now.\\\"\\n\\n\\\"My brother says he will take his leave that month whoever hosts it, so it may as well be here.\\\"\\n\\n\\\"The hotels are for it. The treasury has not said anything yet.\\\"",
+  "ru": "Замечания, услышанные в неделю, когда федерации объявили приём заявок.\\n\\n«У нас четыре площадки, которые подойдут, и две, которым понадобятся новые трибуны. Дороги между ними — отдельный вопрос.»\\n\\n«Телекомпании хотят знать, в какие часы будут играться матчи. Они спрашивали уже дважды.»\\n\\n«Брат говорит, что возьмёт отпуск в тот месяц, где бы это ни проходило, так что пусть уж здесь.»\\n\\n«Гостиницы за. Казначейство пока ничего не сказало.»"
+ },
+ "ch_world_events.3.t": {
+  "en": "Bids for the World Cup",
+  "ru": "Заявки на чемпионат мира"
+ },
+ "ch_world_events.5.a": {
+  "en": "To work.",
+  "ru": "За работу."
+ },
+ "ch_world_events.5.b": {
+  "en": "Next time.",
+  "ru": "В другой раз."
+ },
+ "ch_world_events.5.c": {
+  "en": "We will send our best.",
+  "ru": "Мы пошлём лучших."
+ },
+ "ch_world_events.5.d": {
+  "en": "[SCOPE.sCountry('ch_we_winner').GetName] has been chosen to host the next [ROOT.GetCountry.GetCustom('ch_we_event_name')]. Its capital has four years to make ready.",
+  "ru": "Страна [SCOPE.sCountry('ch_we_winner').GetName] выбрана для проведения следующего мероприятия «[ROOT.GetCountry.GetCustom('ch_we_event_name')]». У её столицы четыре года на подготовку."
+ },
+ "ch_world_events.5.d_lost": {
+  "en": "The vote went to [SCOPE.sCountry('ch_we_winner').GetName]. Our delegation came home with polite words and half of what the campaign cost. There will be another call.",
+  "ru": "Голосование выиграла страна [SCOPE.sCountry('ch_we_winner').GetName]. Наша делегация вернулась домой с вежливыми словами и половиной того, во что обошлась кампания. Будет ещё один призыв."
+ },
+ "ch_world_events.5.d_won": {
+  "en": "The vote went our way. [SCOPE.sCountry('ch_we_winner').GetName] will host the [ROOT.GetCountry.GetCustom('ch_we_event_name')], and the first contracts were signed within the week. Four years is not long to build what we promised.",
+  "ru": "Голосование прошло в нашу пользу. Страна [SCOPE.sCountry('ch_we_winner').GetName] проведёт мероприятие «[ROOT.GetCountry.GetCustom('ch_we_event_name')]», и первые контракты были подписаны в течение недели. Четыре года — немного, чтобы построить то, что мы обещали."
+ },
+ "ch_world_events.5.f": {
+  "en": "The delegates filed out of the hall a little after noon. The clerks were already taking the losing cities' models down from their stands and packing them in straw. One delegation stood on the steps having its photograph taken, with a crowd of reporters around it. The others went to find their coats. At the telegraph office across the square the queue ran out of the door, and the forms on the counter were used up before the first dozen men had sent their news home.",
+  "ru": "Делегаты вышли из зала чуть позже полудня. Клерки уже снимали с подставок макеты проигравших городов и упаковывали их в солому. Одна делегация стояла на ступенях, фотографируясь в окружении толпы репортёров. Остальные пошли за пальто. На телеграфе через площадь очередь выходила за дверь, а бланки на стойке закончились раньше, чем первая дюжина человек отправила вести домой."
+ },
+ "ch_world_events.5.t": {
+  "en": "A Host for the [ROOT.GetCountry.GetCustom('ch_we_event_name')]",
+  "ru": "Хозяин мероприятия «[ROOT.GetCountry.GetCustom('ch_we_event_name')]»"
+ },
+ "ch_world_events.call.a": {
+  "en": "We will not bid.",
+  "ru": "Мы не будем делать ставку."
+ },
+ "ch_world_events.call.b": {
+  "en": "Enter a modest bid.",
+  "ru": "Сделать скромную ставку."
+ },
+ "ch_world_events.call.c": {
+  "en": "Make a serious bid.",
+  "ru": "Сделать серьёзную ставку."
+ },
+ "ch_world_events.call.d": {
+  "en": "Spare nothing.",
+  "ru": "Не жалеть ничего."
+ },
  "colonial_stability_negative_event": {
   "en": "Colonial Crisis",
   "ru": "Колониальный кризис"
@@ -3654,6 +3894,14 @@
  "colonial_stability_positive_event_desc": {
   "en": "Recent events have improved the stability of our colonial holdings.",
   "ru": "Недавние события укрепили стабильность наших колониальных владений."
+ },
+ "concept_ch_world_event": {
+  "en": "World Event",
+  "ru": "Мировое событие"
+ },
+ "concept_ch_world_event_desc": {
+  "en": "The World Events are the World's Fair, the Olympic Games and the World Cup. Each is awarded by a draw among the countries that bid [concept_ch_soft_power] for it, and held about four years later.\\n\\nA larger bid, a larger share of world [concept_cultural_pull] and [concept_ch_fit] in the event's specialties raise a bidder's chance. Infamy lowers it, and so does having hosted the event in the last twenty years. A loser gets half its bid back.\\n\\nThe winner pays a sum at once and a weekly cost while it builds. Its year adds 15 raw Cultural Pull, less after boycotts and setbacks, and that fades over about eight years.",
+  "ru": "Мировые события — это Всемирная выставка, Олимпийские игры и чемпионат мира. Каждое присуждается жребием среди стран, поставивших на него [Concept('concept_ch_soft_power','мягкую силу')], и проводится примерно через четыре года.\\n\\nШансы претендента повышают более крупная ставка, более высокая доля мирового [Concept('concept_cultural_pull','культурного притяжения')] и [concept_ch_fit|l] в профилях события. Дурная слава их снижает, как и проведение этого события в последние двадцать лет. Проигравший получает назад половину ставки.\\n\\nПобедитель сразу платит сумму, а пока строит — еженедельные расходы. Его год добавляет 15 ед. исходного культурного притяжения, меньше после бойкотов и неудач, и это затухает примерно за восемь лет."
  },
  "covert_warfare.1.a": {
   "en": "Recall our operatives and apologize through back-channels",
@@ -4771,6 +5019,74 @@
   "en": "What the Empire Left",
   "ru": "Что оставила империя"
  },
+ "decolonization_events.23.a": {
+  "en": "They are citizens like anyone else.",
+  "ru": "Они такие же граждане, как все."
+ },
+ "decolonization_events.23.a_tt": {
+  "en": "Those who stayed keep their homes, their land and their work.",
+  "ru": "Те, кто остался, сохраняют дома, землю и работу."
+ },
+ "decolonization_events.23.b": {
+  "en": "The land goes back to our people.",
+  "ru": "Земля возвращается нашему народу."
+ },
+ "decolonization_events.23.b_tt": {
+  "en": "About half of the [SCOPE.sCountry('decolonizing_parent').GetAdjective] people still here leave for [SCOPE.sCountry('decolonizing_parent').GetName], and half of those who arrive there arrive as radicals.",
+  "ru": "Остающийся здесь [SCOPE.sCountry('decolonizing_parent').GetAdjective] народ: около половины уезжает в страну [SCOPE.sCountry('decolonizing_parent').GetName], и половина из прибывших туда становятся радикалами."
+ },
+ "decolonization_events.23.c": {
+  "en": "Each family may choose its citizenship.",
+  "ru": "Каждая семья может выбрать гражданство."
+ },
+ "decolonization_events.23.c_tt": {
+  "en": "About one in five of the [SCOPE.sCountry('decolonizing_parent').GetAdjective] people still here choose to leave for [SCOPE.sCountry('decolonizing_parent').GetName], and half of those who arrive there arrive as radicals.",
+  "ru": "Остающийся здесь [SCOPE.sCountry('decolonizing_parent').GetAdjective] народ: около каждого пятого решает уехать в страну [SCOPE.sCountry('decolonizing_parent').GetName], и половина из прибывших туда становятся радикалами."
+ },
+ "decolonization_events.23.d": {
+  "en": "[ROOT.GetCountry.MakeScope.Var('decol_exodus_left').GetValue|Kv] [SCOPE.sCountry('decolonizing_parent').GetAdjective] settlers left with the old administration. [ROOT.GetCountry.MakeScope.Var('decol_exodus_stayed').GetValue|Kv] are still here: farmers on the best land in the valleys, the doctors and engineers, the owners of half the shops in the capital. Some were born here and know no other home. Our own people did not fight and wait for independence so that the same families could keep the same land. Others in the government say that the country cannot run its hospitals and railways without them this year or next.",
+  "ru": "[SCOPE.sCountry('decolonizing_parent').GetAdjective] народ, поселившийся здесь, разделился. Уехали вместе со старой администрацией: [ROOT.GetCountry.MakeScope.Var('decol_exodus_left').GetValue|Kv]. Остались: [ROOT.GetCountry.MakeScope.Var('decol_exodus_stayed').GetValue|Kv] — фермеры на лучших землях в долинах, врачи и инженеры, владельцы половины магазинов в столице. Некоторые родились здесь и не знают другого дома. Наш народ не боролся и не ждал независимости ради того, чтобы те же семьи сохранили ту же землю. Другие в правительстве говорят, что в этом и следующем году страна не сможет управлять больницами и железными дорогами без них."
+ },
+ "decolonization_events.23.f": {
+  "en": "\\\"My grandfather cleared this farm, and I have never seen [SCOPE.sCountry('decolonizing_parent').GetName]. They tell me I am going home. Which home is that?\\\"",
+  "ru": "«Мой дед расчистил эту ферму, а я никогда не видел страну [SCOPE.sCountry('decolonizing_parent').GetName]. Мне говорят, что я еду домой. Какой это дом?»"
+ },
+ "decolonization_events.23.t": {
+  "en": "Those Who Stayed",
+  "ru": "Те, кто остался"
+ },
+ "decolonization_events.26.a": {
+  "en": "We owe them nothing.",
+  "ru": "Мы им ничего не должны."
+ },
+ "decolonization_events.26.a_tt": {
+  "en": "We no longer owe [SCOPE.sCountry('decol_patron').GetName] a favor, and it will not forgive us.",
+  "ru": "Мы больше не должны стране [SCOPE.sCountry('decol_patron').GetName] одолжение, и она нас не простит."
+ },
+ "decolonization_events.26.b": {
+  "en": "Their own colonies deserve what we won.",
+  "ru": "Их собственные колонии заслуживают того, что мы завоевали."
+ },
+ "decolonization_events.26.c": {
+  "en": "They stood with us when no one else would.",
+  "ru": "Они стояли с нами, когда не стоял никто."
+ },
+ "decolonization_events.26.c_tt": {
+  "en": "We still owe [SCOPE.sCountry('decol_patron').GetName] a favor, and we keep its friendship.",
+  "ru": "Мы по-прежнему должны стране [SCOPE.sCountry('decol_patron').GetName] одолжение и сохраняем её дружбу."
+ },
+ "decolonization_events.26.d": {
+  "en": "When we fought for our freedom, [SCOPE.sCountry('decol_patron').GetName] sent us rifles and money, and we promised not to forget it. Its ambassador has come to remind us. But [SCOPE.sCountry('decol_patron').GetName] wants a world that looks nothing like the one we want to build, and many of our officers and writers now say its help was never a gift. It was an investment, and the bill has come due.",
+  "ru": "Когда мы боролись за свободу, страна [SCOPE.sCountry('decol_patron').GetName] присылала нам винтовки и деньги, и мы обещали этого не забывать. Её посол пришёл напомнить нам. Но страна [SCOPE.sCountry('decol_patron').GetName] хочет мир, совсем не похожий на тот, который хотим построить мы, и многие наши офицеры и писатели теперь говорят, что её помощь никогда не была даром. Это было вложение, и счёт пришёл."
+ },
+ "decolonization_events.26.f": {
+  "en": "They armed us to weaken our old masters, not to see us free.",
+  "ru": "Они вооружили нас, чтобы ослабить наших прежних хозяев, а не чтобы мы были свободны."
+ },
+ "decolonization_events.26.t": {
+  "en": "The Patron's Price",
+  "ru": "Цена покровителя"
+ },
  "decolonization_events.3.a": {
   "en": "Withdraw our forces and recognize independence.",
   "ru": "Вывести войска и признать независимость."
@@ -4891,13 +5207,17 @@
   "en": "Proceed with the orderly withdrawal.",
   "ru": "Приступить к упорядоченному выводу."
  },
+ "decolonization_events.401.a_tt": {
+  "en": "[SCOPE.sState('decolonization_target_state').GetName] goes now. Every three months after it, the next territory goes, the least loyal first, until none is left. A territory that has left our hands or can no longer be released by then is passed over.",
+  "ru": "Область [SCOPE.sState('decolonization_target_state').GetName] уходит сейчас. Каждые три месяца после неё уходит следующая территория, сначала наименее лояльная, пока не останется ни одной. Территория, которая уже ушла из наших рук или которую к тому времени нельзя освободить, пропускается."
+ },
  "decolonization_events.401.b": {
   "en": "Reconsider. The empire stays as it is.",
   "ru": "Пересмотреть решение. Империя остаётся как есть."
  },
  "decolonization_events.401.d": {
-  "en": "The government has drawn up a schedule for releasing every territory we hold: all [ROOT.GetVariable('decolonization_planned_count').GetValue] of them, beginning with the largest, [SCOPE.sState('decolonization_target_state').GetName]. Each will form a new nation with the neighboring states of ours where its people are at home. Once we proceed, the releases cannot be undone.",
-  "ru": "Правительство составило график освобождения каждой нашей территории: всех [ROOT.GetVariable('decolonization_planned_count').GetValue], начиная с крупнейшей — области [SCOPE.sState('decolonization_target_state').GetName]. Каждая образует новую нацию вместе с соседними нашими областями, где её народ чувствует себя как дома. Когда мы приступим, освобождение нельзя будет отменить."
+  "en": "The government has drawn up a schedule for releasing every territory we hold: all [ROOT.GetVariable('decolonization_planned_count').GetValue] of them, one every three months, beginning with the least loyal, [SCOPE.sState('decolonization_target_state').GetName]. Each will form a new nation with the neighboring states of ours where its people are at home. Once we proceed, the releases cannot be undone.",
+  "ru": "Правительство составило график освобождения каждой нашей территории: всех [ROOT.GetVariable('decolonization_planned_count').GetValue], по одной каждые три месяца, начиная с наименее лояльной — области [SCOPE.sState('decolonization_target_state').GetName]. Каждая образует новую нацию вместе с соседними нашими областями, где её народ чувствует себя как дома. Когда мы приступим, освобождение нельзя будет отменить."
  },
  "decolonization_events.401.f": {
   "en": "The colonial administration's instructions to every governor, sent with the schedule of releases:\\n\\nThe handover in each territory takes place on the date in the schedule and not before, so that no territory's leaders can say another was favored.\\nThe treasury of each territory is counted in front of the incoming government's representatives and handed over with the count signed by both sides, so that neither can dispute it later.\\nOfficials who wish to stay in the new government's service may do so. Their pensions will be paid from here either way, because they earned them in ours.\\nThe records of the police and the courts come home under seal. Copies of the land and birth registers stay behind, because the new governments will need them on their first day.\\nEach governor leaves after the handover, not before, so that someone with authority is present until it is complete.",
@@ -4930,6 +5250,14 @@
  "decolonization_events.402.d_region": {
   "en": "The file on [SCOPE.sState('decol_offer_state').GetName] has come up from our colonial administration. Its leaders want a date, and our governors want an answer. If it goes, its [SCOPE.sCulture('culture_for_region_1').GetName] people form the new nation, and it takes with it every neighboring state of ours where they are at home: [ROOT.GetVariable('decolonization_region_1_count').GetValue|0] states in all.\\n\\nWe can grant it independence by our own act, or, if its people and our government are ready to negotiate, seat its leaders at a round table and agree the handover with them.",
   "ru": "Дело области [SCOPE.sState('decol_offer_state').GetName] поступило из нашей колониальной администрации. Её лидеры хотят дату, а наши губернаторы ждут ответа. Если область уйдёт, население культуры [SCOPE.sCulture('culture_for_region_1').GetName] образует новую нацию, и она заберёт с собой все соседние наши области, где это население чувствует себя как дома: всего областей: [ROOT.GetVariable('decolonization_region_1_count').GetValue|0].\\n\\nМы можем даровать ей независимость собственным актом или, если её народ и наше правительство готовы к переговорам, усадить её лидеров за круглый стол и согласовать с ними передачу."
+ },
+ "decolonization_events.402.e": {
+  "en": "Offer it home rule under our protection.",
+  "ru": "Предложить ей самоуправление под нашей защитой."
+ },
+ "decolonization_events.402.e_tt": {
+  "en": "[SCOPE.sState('decol_offer_state').GetName] governs itself as our protectorate. It still counts as a colonial subject, so our Colonial Empire runs on and its pressure falls on the new government. Our own people there stay.",
+  "ru": "Область [SCOPE.sState('decol_offer_state').GetName] управляет собой как наш протекторат. Она по-прежнему считается колониальным зависимым государством, поэтому наша Колониальная империя продолжает существовать, а её давление ложится на новое правительство. Наши люди там остаются."
  },
  "decolonization_events.402.f": {
   "en": "\\\"Our district officers in [SCOPE.sState('decol_offer_state').GetName] have been asked the same question in every village for months,\\\" the head of the colonial administration told the council. \\\"When. They have run out of ways to say that the capital has not decided.\\\"\\n\\n\\\"Then the capital should decide on its own timetable, not the villages'. A date given because people shouted for it teaches them to shout for the next thing.\\\"\\n\\n\\\"A date given late teaches them that shouting is all that works. I have their leaders' letters here. They are still polite, and I would like to answer them while they are.\\\"\\n\\n\\\"Answer them, then. Tell them the government will decide within the month, and that whatever it decides, their leaders will hear it from us before they read it anywhere else.\\\"",
@@ -5343,6 +5671,10 @@
   "en": "#header A war of independence#!\\nThe rebels form as a nation, with the territory and every neighboring state of ours where their people are at home. The next day they open a [concept_diplomatic_play] against us, and some three weeks later we are at war to take it back. Holding their land does not end the war: they must capitulate, or a peace leaves them free. Each month it drains [concept_colonial_stability], our [concept_legitimacy] falls the longer it runs, and the great powers take sides. Win, and the territory is ours again and quiet for ten years. Lose, and it leaves on the worst terms.",
   "ru": "#header Война за независимость#!\\nПовстанцы образуют государство вместе с территорией и каждой нашей соседней областью, где живёт их народ. На следующий день они начинают против нас [Concept('concept_diplomatic_play', 'дипломатическую игру')], а примерно три недели спустя мы оказываемся в состоянии войны за возвращение этих земель. Захват их земли не завершает войну: они должны капитулировать, иначе мир оставит их свободными. Каждый месяц она подрывает [Concept('concept_colonial_stability', 'колониальную стабильность')], наша [concept_legitimacy|l] падает тем сильнее, чем дольше длится война, а великие державы занимают чью-либо сторону. Победа вернёт нам территорию и принесёт десять лет спокойствия. Поражение — и она уходит на худших условиях."
  },
+ "decolonization_events.70.c_wave_tt": {
+  "en": "Our empire has just collapsed: we cannot hold its territories by force",
+  "ru": "Наша империя только что рухнула: мы не можем удерживать её территории силой"
+ },
  "decolonization_events.70.d": {
   "en": "A congress in [SCOPE.sState('decol_iw_territory').GetName] has declared independence and named a provisional government. [SCOPE.sCulture('decol_iw_culture').GetName] fighters hold the countryside outside our garrison towns, and the congress has sent word to our capital that it will discuss the date of our withdrawal and nothing else.\\n\\nWe can let it go, negotiate the handover with those who signed the declaration, or send the army to put it down.",
   "ru": "Конгресс в области [SCOPE.sState('decol_iw_territory').GetName] объявил независимость и назвал временное правительство. Бойцы культуры [SCOPE.sCulture('decol_iw_culture').GetName] удерживают сельскую местность за пределами наших гарнизонных городов, а конгресс сообщил нашей столице, что обсудит дату нашего ухода и ничего другого.\\n\\nМы можем отпустить эту землю, договориться о передаче власти с теми, кто подписал декларацию, или послать армию, чтобы подавить восстание."
@@ -5358,6 +5690,14 @@
  "decolonization_events.70.f": {
   "en": "To the colonial administration and to the government it answers to, from the national congress of [SCOPE.sState('decol_iw_territory').GetName]. The congress, meeting with delegates from every district, has today declared this territory independent and appointed a provisional government until elections can be held. The officials of the colonial administration may leave with their families and their property. Its soldiers may leave with their personal arms, by routes the provisional government will name. Our delegates are ready to meet yours to settle the date and the terms of the withdrawal. They have no authority to discuss anything else, and they will not attend any meeting at which independence itself is put in question.",
   "ru": "Колониальной администрации и правительству, которому она подчиняется, от национального конгресса области [SCOPE.sState('decol_iw_territory').GetName]. Конгресс, собравшийся с делегатами от каждого округа, сегодня объявил эту территорию независимой и назначил временное правительство до проведения выборов. Чиновники колониальной администрации могут покинуть её вместе с семьями и имуществом. Её солдаты могут уйти с личным оружием по маршрутам, которые назовёт временное правительство. Наши делегаты готовы встретиться с вашими, чтобы согласовать дату и условия ухода. Они не уполномочены обсуждать ничего другого и не придут ни на одну встречу, на которой сама независимость ставится под вопрос."
+ },
+ "decolonization_events.70.g": {
+  "en": "Offer them home rule under our flag.",
+  "ru": "Предложить им самоуправление под нашим флагом."
+ },
+ "decolonization_events.70.g_tt": {
+  "en": "The provisional government rules [SCOPE.sState('decol_iw_territory').GetName] as our protectorate. It still counts as a colonial subject, so our Colonial Empire runs on and its pressure falls on the new government. Our own people there stay.",
+  "ru": "Временное правительство управляет областью [SCOPE.sState('decol_iw_territory').GetName] как наш протекторат. Оно по-прежнему считается колониальным зависимым государством, поэтому наша Колониальная империя продолжает существовать, а её давление ложится на новое правительство. Наши люди там остаются."
  },
  "decolonization_events.70.t": {
   "en": "Declaration in [SCOPE.sState('decol_iw_territory').GetName]",
@@ -5418,6 +5758,10 @@
  "decolonization_events.74.b_arms_tt": {
   "en": "With ours, their Foreign Arms give #v [ROOT.GetCountry.MakeScope.Var('decol_iw_offer_with').GetValue|+%0]#! offense and defense, up from #v [ROOT.GetCountry.MakeScope.Var('decol_iw_offer_now').GetValue|+%0]#!. A great power's arms count by its economy against [SCOPE.sCountry('decol_iw_gp_metropole').GetName]'s, from ×0.25 to ×4, and ours count #v ×[ROOT.GetCountry.MakeScope.Var('decol_iw_offer_weight').GetValue|2]#!. Each adds less than the last, with no limit.",
   "ru": "С нашим вкладом их «Иностранное оружие» даёт #v [ROOT.GetCountry.MakeScope.Var('decol_iw_offer_with').GetValue|+%0]#! к наступлению и обороне вместо #v [ROOT.GetCountry.MakeScope.Var('decol_iw_offer_now').GetValue|+%0]#! сейчас. Оружие великой державы засчитывается по размеру её экономики относительно экономики страны [SCOPE.sCountry('decol_iw_gp_metropole').GetName], от ×0,25 до ×4; наше засчитывается с весом #v ×[ROOT.GetCountry.MakeScope.Var('decol_iw_offer_weight').GetValue|2]#!. Каждая следующая поставка прибавляет меньше предыдущей, без предела."
+ },
+ "decolonization_events.74.b_stake_tt": {
+  "en": "If they win, they will owe us a favor and remember who armed them, more warmly if their politics are close to ours. If their politics turn against ours, they may one day turn against us. Whoever wins, the arms we send outlast the war: crime and unrest rise in their land and the lands beside it for years, the more so the more we send.",
+  "ru": "Если они победят, они будут нам должны услугу и будут помнить, кто их вооружил, тем теплее, чем ближе их политика к нашей. Если их политика обернётся против нашей, однажды они могут обернуться против нас. Кто бы ни победил, оружие, которое мы отправим, переживёт войну: преступность и беспорядки в их стране и в соседних странах будут расти годами, тем сильнее, чем больше мы отправим."
  },
  "decolonization_events.74.b_tt": {
   "en": "#header Arms for the rebels#!\\nWhile the war lasts, they fight harder and their resolve holds, and we pay them a sum from our [concept_treasury] each month.",
@@ -5991,9 +6335,13 @@
   "en": "Brace for the heat.",
   "ru": "Приготовиться к жаре."
  },
+ "environmentalism_events.24.a_tt": {
+  "en": "The cost comes through #b Climate Dislocation#!, which grows with the gap and eases as we adapt to the warmer climate.",
+  "ru": "Цена проявляется через #b Климатическое смещение#!, которое растёт с разрывом и ослабевает по мере того, как мы приспосабливаемся к более тёплому климату."
+ },
  "environmentalism_events.24.d": {
-  "en": "No country is flying aerosols into the stratosphere anymore. The haze will thin within months, and the #v [SCOPE.GetRootScope.ScriptValue('gw_aerosol_mask')|2]#! °C of warming it was hiding will return far faster than the world warmed the first time. In [ROOT.GetCountry.GetName], farmers and engineers must prepare in a few years for a change that the first warming took decades to bring.",
-  "ru": "Ни одна страна больше не запускает аэрозоли в стратосферу. Дымка рассеется за несколько месяцев, и #v [SCOPE.GetRootScope.ScriptValue('gw_aerosol_mask')|2]#! °C потепления, которые она скрывала, вернутся намного быстрее, чем мир теплел в первый раз. В стране [ROOT.GetCountry.GetName] фермеры и инженеры должны за несколько лет подготовиться к перемене, на которую первому потеплению потребовались десятилетия."
+  "en": "The haze that was cooling the world is thinning faster than our farms and towns can follow it back. The warming it was hiding is returning within a few years, and [ROOT.GetCountry.GetName] is now #v [ROOT.GetCountry.MakeScope.ScriptValue('gw_dislocation_gap')|2] °C#! warmer than the climate it is built for. The first warming took decades to come; this one is arriving in a few seasons.",
+  "ru": "Дымка, охлаждавшая мир, редеет быстрее, чем наши фермы и города успевают за ней вернуться. Потепление, которое она скрывала, возвращается за несколько лет, и страна [ROOT.GetCountry.GetName] теперь на #v [ROOT.GetCountry.MakeScope.ScriptValue('gw_dislocation_gap')|2] °C#! теплее, чем климат, под который она построена. Первое потепление шло десятилетиями; это приходит за несколько сезонов."
  },
  "environmentalism_events.24.f": {
   "en": "The old farmer had kept a sky diary since she was a girl: one word each morning for the color of the sky. For years the word had been white. This season she had begun writing blue again. She showed the pages to her grandson when he came out from the town, and he said that blue was good, surely. \\\"Blue is what it was before they put the haze up,\\\" she told him. \\\"The heat the haze was keeping off is still up there, and now it is coming down all at once. Help me move the seedlings into the shade house.\\\"",
@@ -9215,6 +9563,10 @@
   "en": "[SCOPE.sCountry('target_country').GetName] is a subject of [SCOPE.sCountry('irr_target_overlord').GetName]. Therefore, if [SCOPE.sCountry('target_country').GetName] agrees to cede [SCOPE.sState('irr_demanded_state').GetName], [SCOPE.sCountry('irr_target_overlord').GetName] must agree as well. If [SCOPE.sCountry('irr_target_overlord').GetName] forbids the cession, we will open a diplomatic play to take [SCOPE.sState('irr_demanded_state').GetName] by force.",
   "ru": "Страна [SCOPE.sCountry('target_country').GetName] — зависимое государство страны [SCOPE.sCountry('irr_target_overlord').GetName]. Поэтому, если страна [SCOPE.sCountry('target_country').GetName] согласится уступить область [SCOPE.sState('irr_demanded_state').GetName], с этим должна согласиться и страна [SCOPE.sCountry('irr_target_overlord').GetName]. Если страна [SCOPE.sCountry('irr_target_overlord').GetName] запретит уступку, мы начнём дипломатическую игру, чтобы забрать область [SCOPE.sState('irr_demanded_state').GetName] силой."
  },
+ "irredentism.1.c.own_subject_tt": {
+  "en": "[SCOPE.sCountry('target_country').GetName] is our subject and will be asked to cede [SCOPE.sState('irr_demanded_state').GetName]. If [SCOPE.sCountry('target_country').GetName] refuses, its [concept_liberty_desire] rises, and we then choose whether to compel the cession or to let the refusal stand.",
+  "ru": "Страна [SCOPE.sCountry('target_country').GetName] — наше зависимое государство, и от неё потребуют уступить область [SCOPE.sState('irr_demanded_state').GetName]. Если страна [SCOPE.sCountry('target_country').GetName] откажется, её [concept_liberty_desire|l] вырастет, и тогда мы выберем: принудить к уступке или оставить отказ в силе."
+ },
  "irredentism.1.c.tt": {
   "en": "[SCOPE.sCountry('target_country').GetName] will be asked to return [SCOPE.sState('irr_demanded_state').GetName]. If they refuse, we will open a diplomatic play to take it by force",
   "ru": "Страну [SCOPE.sCountry('target_country').GetName] попросят вернуть область [SCOPE.sState('irr_demanded_state').GetName]. Если она откажется, мы начнём дипломатическую игру, чтобы взять её силой"
@@ -9387,9 +9739,45 @@
   "en": "[SCOPE.sCountry('irr_unifier').GetName] Moves Against [SCOPE.sCountry('target_country').GetName]",
   "ru": "Страна [SCOPE.sCountry('irr_unifier').GetName] выступает против страны [SCOPE.sCountry('target_country').GetName]"
  },
+ "irredentism.17.a": {
+  "en": "Compel the cession",
+  "ru": "Принудить к уступке"
+ },
+ "irredentism.17.b": {
+  "en": "Let the refusal stand",
+  "ru": "Оставить отказ в силе"
+ },
+ "irredentism.17.b.last_state_tt": {
+  "en": "[SCOPE.sState('irr_demanded_state').GetName] is the last state of [SCOPE.sCountry('target_country').GetName]. Therefore we cannot compel its cession.",
+  "ru": "Область [SCOPE.sState('irr_demanded_state').GetName] — последняя область страны [SCOPE.sCountry('target_country').GetName]. Поэтому мы не можем принудить к её уступке."
+ },
+ "irredentism.17.b.tt": {
+  "en": "[SCOPE.sCountry('target_country').GetName] keeps [SCOPE.sState('irr_demanded_state').GetName].",
+  "ru": "Страна [SCOPE.sCountry('target_country').GetName] сохраняет область [SCOPE.sState('irr_demanded_state').GetName]."
+ },
+ "irredentism.17.d": {
+  "en": "[SCOPE.sCountry('target_country').GetName], our subject, has refused our demand for [SCOPE.sState('irr_demanded_state').GetName]. We cannot open a diplomatic play against our own subject, so the refusal comes back to us. If we compel the cession, [SCOPE.sState('irr_demanded_state').GetName] passes to us at once, and [SCOPE.sCountry('target_country').GetName] will resent it. If we let the refusal stand, [SCOPE.sCountry('target_country').GetName] keeps the state.",
+  "ru": "Страна [SCOPE.sCountry('target_country').GetName], наше зависимое государство, отказалась удовлетворить наше требование об области [SCOPE.sState('irr_demanded_state').GetName]. Мы не можем начать дипломатическую игру против собственного зависимого государства, поэтому отказ возвращается к нам. Если мы принудим к уступке, область [SCOPE.sState('irr_demanded_state').GetName] перейдёт к нам немедленно, и страна [SCOPE.sCountry('target_country').GetName] затаит обиду. Если мы оставим отказ в силе, страна [SCOPE.sCountry('target_country').GetName] сохранит область."
+ },
+ "irredentism.17.f": {
+  "en": "The envoy of [SCOPE.sCountry('target_country').GetName], to our foreign minister:\\n\\n\\\"My government has read your note and declines it. The people of [SCOPE.sState('irr_demanded_state').GetName] are of your nation and of ours. They are divided on the question, and those who wish to stay under our government have asked us not to sign. We ask that the demand be withdrawn.\\\"",
+  "ru": "Посланник страны [SCOPE.sCountry('target_country').GetName] нашему министру иностранных дел:\\n\\n«Моё правительство прочитало вашу ноту и отклоняет её. Жители области [SCOPE.sState('irr_demanded_state').GetName] принадлежат и к вашей нации, и к нашей. Они расколоты в этом вопросе, а те, кто хочет остаться под нашим правительством, просили нас не подписывать. Просим отозвать требование.»"
+ },
+ "irredentism.17.lapsed_tt": {
+  "en": "The demand has lapsed. [SCOPE.sCountry('target_country').GetName] is no longer our subject, or [SCOPE.sState('irr_demanded_state').GetName] has changed hands.",
+  "ru": "Требование утратило силу. Страна [SCOPE.sCountry('target_country').GetName] больше не наше зависимое государство, или область [SCOPE.sState('irr_demanded_state').GetName] сменила владельца."
+ },
+ "irredentism.17.t": {
+  "en": "[SCOPE.sCountry('target_country').GetName] Refuses to Cede [SCOPE.sState('irr_demanded_state').GetName]",
+  "ru": "Отказ страны [SCOPE.sCountry('target_country').GetName] уступить область [SCOPE.sState('irr_demanded_state').GetName]"
+ },
  "irredentism.2.a": {
   "en": "Refuse. They will have to take it by force.",
   "ru": "Отказать. Им придётся взять её силой."
+ },
+ "irredentism.2.a.overlord_tt": {
+  "en": "[SCOPE.sCountry('irr_unifier').GetName] will decide whether to take [SCOPE.sState('irr_demanded_state').GetName] against our will or to let our refusal stand.",
+  "ru": "Страна [SCOPE.sCountry('irr_unifier').GetName] решит, забрать ли область [SCOPE.sState('irr_demanded_state').GetName] против нашей воли или оставить наш отказ в силе."
  },
  "irredentism.2.a.tt": {
   "en": "[SCOPE.sCountry('irr_unifier').GetName] will open a diplomatic play to seize [SCOPE.sState('irr_demanded_state').GetName] by force",
@@ -9406,6 +9794,10 @@
  "irredentism.2.d": {
   "en": "[SCOPE.sCountry('irr_unifier').GetName], which shares a culture with us, has formally demanded that we hand over [SCOPE.sState('irr_demanded_state').GetName], where people of that culture live. If we cede the state, it passes to [SCOPE.sCountry('irr_unifier').GetName] without a war. If we refuse, [SCOPE.sCountry('irr_unifier').GetName] will open a diplomatic play to take it.",
   "ru": "Страна [SCOPE.sCountry('irr_unifier').GetName], разделяющая с нами культуру, официально потребовала, чтобы мы передали область [SCOPE.sState('irr_demanded_state').GetName], где живут люди этой культуры. Если мы уступим область, она перейдёт к стране [SCOPE.sCountry('irr_unifier').GetName] без войны. Если откажем, страна [SCOPE.sCountry('irr_unifier').GetName] начнёт дипломатическую игру, чтобы её взять."
+ },
+ "irredentism.2.d_overlord": {
+  "en": "[SCOPE.sCountry('irr_unifier').GetName], our overlord, which shares a culture with us, has formally demanded that we hand over [SCOPE.sState('irr_demanded_state').GetName], where people of that culture live. If we cede the state, it passes to [SCOPE.sCountry('irr_unifier').GetName] by agreement. If we refuse, [SCOPE.sCountry('irr_unifier').GetName] must decide whether to take the state against our will or to let our refusal stand.",
+  "ru": "Страна [SCOPE.sCountry('irr_unifier').GetName], наш сюзерен, с которой у нас общая культура, официально потребовала, чтобы мы передали область [SCOPE.sState('irr_demanded_state').GetName], где живут люди этой культуры. Если мы уступим область, она перейдёт к стране [SCOPE.sCountry('irr_unifier').GetName] по соглашению. Если откажемся, страна [SCOPE.sCountry('irr_unifier').GetName] должна будет решить, забрать область против нашей воли или оставить наш отказ в силе."
  },
  "irredentism.2.f": {
   "en": "To the government of [ROOT.GetCountry.GetName], from the government of [SCOPE.sCountry('irr_unifier').GetName]. The people of [SCOPE.sState('irr_demanded_state').GetName] are of our nation. They speak our language and keep our customs, and the land they live on is part of our homeland. We ask that [SCOPE.sState('irr_demanded_state').GetName] be transferred to our government by agreement, and we are ready to discuss the terms of the transfer and the rights of those who live there who are not of our nation. If it is not transferred by agreement, we will press our claim by other means. We await your reply.",
@@ -16235,6 +16627,10 @@
   "en": "Keep the crews at their posts.",
   "ru": "Оставить экипажи на постах."
  },
+ "nuclear_weapon_events.35.a_place_tt": {
+  "en": "We can place #v [ROOT.GetCountry.MakeScope.ScriptValue('nd_mf_free_levels_left')|0]#! [concept_missile_field] levels at no cost, ready at once, with Build Level on a state's Overview",
+  "ru": "Мы можем разместить бесплатно уровни [Concept('concept_missile_field','ракетного поля')], готовые сразу: #v [ROOT.GetCountry.MakeScope.ScriptValue('nd_mf_free_levels_left')|0]#!, кнопкой «Построить уровень» на обзоре области"
+ },
  "nuclear_weapon_events.35.b": {
   "en": "Have our planners work out what this means for us.",
   "ru": "Пусть наши планировщики выяснят, что это значит для нас."
@@ -16246,6 +16642,10 @@
  "nuclear_weapon_events.35.d_own_held": {
   "en": "Our first intercontinental missiles are in their silos. A warhead launched from one can reach any country in the world, and with warheads in silos our arsenal is harder to destroy in a first strike. The program's focus returns to warheads, but while our arsenal is at its ceiling the program builds none. Our rivals, our neighbors and every country thought to hold nuclear weapons will hear of the missiles within a week.",
   "ru": "Наши первые межконтинентальные ракеты стоят в шахтах. Боезаряд, запущенный с любой из них, способен достичь любой страны мира, а при боезарядах в шахтах наш арсенал труднее уничтожить первым ударом. Основное внимание программы возвращается к боезарядам, но пока наш арсенал на потолке, программа их не строит. Наши соперники, соседи и все страны, которые считаются обладающими ядерным оружием, узнают о ракетах в течение недели."
+ },
+ "nuclear_weapon_events.35.d_own_place": {
+  "en": "Our first intercontinental missiles are built, and the silos for them are ours to site. A warhead launched from one can reach any country in the world, and with warheads in silos our arsenal is harder to destroy in a first strike, but none can fly until a [concept_missile_field] stands. The program's focus returns to warheads. Our rivals, our neighbors and every country thought to hold nuclear weapons will hear of the missiles within a week.",
+  "ru": "Наши первые межконтинентальные ракеты построены, и шахты для них нам предстоит разместить самим. Боезаряд, пущенный с одной из них, может достичь любой страны мира, а при боезарядах в шахтах наш арсенал труднее уничтожить первым ударом, но ни одна ракета не полетит, пока не появится [Concept('concept_missile_field','ракетное поле')]. Внимание программы возвращается к боезарядам. Наши соперники, соседи и все страны, которые считаются обладателями ядерного оружия, узнают о ракетах в течение недели."
  },
  "nuclear_weapon_events.35.d_world": {
   "en": "[SCOPE.sCountry('nd_leg_fielder').GetName] has put intercontinental missiles in silos. A warhead launched from one can reach any country in the world, ours among them, and with warheads in silos its arsenal is harder to destroy in a first strike.",
@@ -20599,6 +20999,158 @@
   "en": "Heart of the Mission",
   "ru": "Сердце миссии"
  },
+ "space_race_events.170.a": {
+  "en": "Alpha Centauri A and B: survey the whole system.",
+  "ru": "Альфа Центавра A и B: обследовать всю систему."
+ },
+ "space_race_events.170.b": {
+  "en": "Proxima b: look for life.",
+  "ru": "Проксима b: искать жизнь."
+ },
+ "space_race_events.170.c": {
+  "en": "Tau Ceti: go farther, and listen.",
+  "ru": "Тау Кита: лететь дальше и слушать."
+ },
+ "space_race_events.170.d": {
+  "en": "The drive is settled, and the mission planners now ask where the probe should go. Alpha Centauri is the nearest system and the safest survey, with two Sun-like stars and the red dwarf Proxima beside them. Proxima b, a planet in its star's habitable zone, is the likeliest place in reach to hold life, although the flares of its star may have stripped it bare. Tau Ceti is more than twice as far, but it has several planets, and some of our astronomers believe it is the best place to listen for a civilization.",
+  "ru": "Двигатель выбран, и планировщики миссии теперь спрашивают, куда должен лететь зонд. Альфа Центавра — ближайшая система и самый безопасный объект обследования: две звезды, подобные Солнцу, и красный карлик Проксима рядом с ними. Проксима b, планета в обитаемой зоне своей звезды, — вероятнее всего достижимое место, где может быть жизнь, хотя вспышки её звезды могли оставить её голой. Тау Кита более чем вдвое дальше, но у неё несколько планет, и некоторые наши астрономы считают её лучшим местом, чтобы слушать цивилизацию."
+ },
+ "space_race_events.170.f": {
+  "en": "The planning committee's table is covered in star charts, each pinned at the corners with coffee cups. Three of them have been marked up so often that the paper has gone soft along the folds. At the end of the afternoon the chairman gathers the three into a pile, squares the edges, and sends them upstairs with a note of one line.",
+  "ru": "Стол комитета по планированию завален звёздными картами, придавленными по углам кофейными чашками. Три из них исчёрканы так часто, что бумага стала мягкой на сгибах. К концу дня председатель собирает три карты в стопку, выравнивает края и отправляет наверх с запиской в одну строку."
+ },
+ "space_race_events.170.t": {
+  "en": "A Star to Aim At",
+  "ru": "Звезда для прицела"
+ },
+ "space_race_events.171.a": {
+  "en": "Publish the measurements for every observatory.",
+  "ru": "Опубликовать измерения для всех обсерваторий."
+ },
+ "space_race_events.171.b": {
+  "en": "Keep them for our own institutes for now.",
+  "ru": "Пока оставить их для наших институтов."
+ },
+ "space_race_events.171.d": {
+  "en": "A year after launch, our interstellar probe has crossed the heliopause, where the wind of charged particles from the Sun gives way to the thin gas between the stars. Its instruments are sending back the first direct measurements of interstellar space taken by a probe moving this fast.",
+  "ru": "Через год после запуска наш межзвёздный зонд пересёк гелиопаузу, где солнечный ветер заряженных частиц уступает место разреженному газу между звёздами. Его приборы присылают первые прямые измерения межзвёздного пространства, выполненные зондом, движущимся так быстро."
+ },
+ "space_race_events.171.f": {
+  "en": "The plot on the wall of the operations room is a single line, flat for months and then climbing in a step over three days, where the count of particles from the Sun falls away and the count from outside rises. A controller has written the date under the step in pencil, and nobody has rubbed it out.",
+  "ru": "График на стене операционного зала — одна линия, ровная месяцами, а затем шагом поднимающаяся за три дня, когда счёт частиц от Солнца падает, а счёт частиц извне растёт. Диспетчер подписал под шагом дату карандашом, и никто её не стёр."
+ },
+ "space_race_events.171.t": {
+  "en": "Beyond the Sun's Wind",
+  "ru": "За солнечным ветром"
+ },
+ "space_race_events.172.a": {
+  "en": "Slow down and repair the shield.",
+  "ru": "Замедлиться и починить щит."
+ },
+ "space_race_events.172.b": {
+  "en": "Press on at full speed.",
+  "ru": "Идти дальше на полной скорости."
+ },
+ "space_race_events.172.d": {
+  "en": "A grain of interstellar dust, smaller than a grain of sand, has struck our probe at a fraction of the speed of light. The forward shield held, but the impact damaged its outer layer and a power coupling behind it. The engineers can slow the probe while it repairs itself, which will delay its arrival, or let it press on with a weakened shield.",
+  "ru": "Пылинка межзвёздной пыли, меньше песчинки, ударила по нашему зонду на доле скорости света. Передний щит выдержал, но удар повредил его внешний слой и силовое соединение за ним. Инженеры могут замедлить зонд, пока он чинит себя, что отложит его прибытие, или позволить ему идти дальше с ослабленным щитом."
+ },
+ "space_race_events.172.f": {
+  "en": "The damage report runs to four pages, most of it figures. On the last page the engineers have drawn the shield as a circle and shaded the struck patch in pencil, small against the whole. Beside it, in the same pencil, someone has drawn a second, larger patch with a question mark.",
+  "ru": "Отчёт о повреждениях занимает четыре страницы, в основном цифры. На последней странице инженеры нарисовали щит кругом и заштриховали карандашом пострадавший участок, маленький на фоне целого. Рядом, тем же карандашом, кто-то нарисовал второй, больший участок со знаком вопроса."
+ },
+ "space_race_events.172.t": {
+  "en": "Struck in the Dark",
+  "ru": "Удар в темноте"
+ },
+ "space_race_events.173.a": {
+  "en": "Take the wide pass and survey the system.",
+  "ru": "Пройти широко и обследовать систему."
+ },
+ "space_race_events.173.b": {
+  "en": "Take the close pass by the planet.",
+  "ru": "Пройти близко у планеты."
+ },
+ "space_race_events.173.d": {
+  "en": "Our probe is three quarters of the way to its target, and the last course correction it can make must be sent now. A wide pass through the system will let its instruments take in the stars, the planets and everything between them. A close pass by the most promising planet will tell us far more about that one world, and less about the rest.",
+  "ru": "Наш зонд прошёл три четверти пути к цели, и последнюю коррекцию курса, которую он может выполнить, нужно отправить сейчас. Широкий проход через систему позволит его приборам охватить звёзды, планеты и всё между ними. Близкий проход мимо самой многообещающей планеты расскажет гораздо больше об этом мире и меньше об остальном."
+ },
+ "space_race_events.173.f": {
+  "en": "The correction itself will be a burn of a few minutes, years from now, ordered by a message that leaves the dish tonight. The flight team has run both trajectories through the simulator a hundred times. Neither is wrong, and the choice of which question to ask cannot be left to the probe.",
+  "ru": "Сама коррекция будет включением двигателя на несколько минут, через годы, по команде, которая уйдёт с антенны сегодня вечером. Лётная группа сто раз прогнала обе траектории на тренажёре. Ни одна не ошибочна, и выбор, какой вопрос задать, нельзя оставить зонду."
+ },
+ "space_race_events.173.t": {
+  "en": "The Final Course",
+  "ru": "Последний курс"
+ },
+ "space_race_events.174.a": {
+  "en": "Publish what it sent, and honor the team.",
+  "ru": "Опубликовать то, что он прислал, и почтить группу."
+ },
+ "space_race_events.174.b": {
+  "en": "Order an inquiry into the drive.",
+  "ru": "Назначить расследование по двигателю."
+ },
+ "space_race_events.174.d": {
+  "en": "Our interstellar probe has stopped transmitting. The last signal received showed a fault in the drive, and nothing has been heard since. The dishes will go on listening for some months, but the flight team does not expect the probe to speak again. The launch still counts as an achievement, but its data will never arrive.",
+  "ru": "Наш межзвёздный зонд перестал передавать. Последний принятый сигнал показал неисправность двигателя, и с тех пор ничего не слышно. Антенны будут слушать ещё несколько месяцев, но лётная группа не ждёт, что зонд заговорит снова. Запуск по-прежнему считается достижением, но его данные никогда не придут."
+ },
+ "space_race_events.174.f": {
+  "en": "The receivers were left on the probe's frequency for six months after the last signal, and the night shift went on logging the empty band every hour. The last entry in the log is a single line in the same hand as all the others: carrier not found.",
+  "ru": "Приёмники оставались на частоте зонда шесть месяцев после последнего сигнала, а ночная смена продолжала записывать пустой диапазон каждый час. Последняя запись в журнале — одна строка тем же почерком, что и все остальные: несущая не найдена."
+ },
+ "space_race_events.174.t": {
+  "en": "Silence",
+  "ru": "Тишина"
+ },
+ "space_race_events.175.a": {
+  "en": "Keep to the flight plan and learn what we can.",
+  "ru": "Придерживаться плана полёта и узнать, что можем."
+ },
+ "space_race_events.175.b": {
+  "en": "Broadcast the walk live to the whole country.",
+  "ru": "Транслировать выход в прямом эфире на всю страну."
+ },
+ "space_race_events.175.c": {
+  "en": "Let our scientist run experiments outside.",
+  "ru": "Позволить нашему учёному поставить опыты снаружи."
+ },
+ "space_race_events.175.d": {
+  "en": "For the first time, one of our astronauts has opened the hatch in orbit and stepped outside, held to the capsule by a tether. The suit has kept its pressure, the radio link is clear, and the walk has gone as planned so far. The flight directors must decide what the rest of it is for.",
+  "ru": "Впервые один из наших космонавтов открыл люк на орбите и вышел наружу, удерживаемый у капсулы тросом. Скафандр держит давление, радиосвязь чёткая, и выход пока идёт по плану. Руководителям полёта предстоит решить, для чего послужит всё остальное время выхода."
+ },
+ "space_race_events.175.f": {
+  "en": "The camera on the capsule's hull shows a white figure against the black, one glove on the handrail and the Earth sliding past below, blue and very bright. The figure does not move for some seconds. Then the voice on the loop asks for permission to let go of the rail, and the flight director, after a pause, gives it.",
+  "ru": "Камера на корпусе капсулы показывает белую фигуру на чёрном фоне, одна перчатка на поручне, а внизу скользит Земля, голубая и очень яркая. Фигура несколько секунд не двигается. Затем голос в канале просит разрешения отпустить поручень, и руководитель полёта после паузы его даёт."
+ },
+ "space_race_events.175.t": {
+  "en": "Outside the Capsule",
+  "ru": "За пределами капсулы"
+ },
+ "space_race_events.176.a": {
+  "en": "Keep the samples in our own laboratories.",
+  "ru": "Оставить образцы в наших лабораториях."
+ },
+ "space_race_events.176.b": {
+  "en": "Lend pieces to laboratories abroad.",
+  "ru": "Передать фрагменты лабораториям за рубежом."
+ },
+ "space_race_events.176.c": {
+  "en": "Show the mining companies what is out there.",
+  "ru": "Показать горнодобывающим компаниям, что там есть."
+ },
+ "space_race_events.176.d": {
+  "en": "The capsule from our asteroid probe has come down on its parachute, and the recovery team has brought it in sealed. Inside are a few grams of material scooped from the surface of an asteroid older than the Earth. Every laboratory in the country wants a piece, and so do several abroad.",
+  "ru": "Капсула от нашего астероидного зонда опустилась на парашюте, и группа возвращения доставила её запечатанной. Внутри несколько граммов вещества, зачерпнутого с поверхности астероида старше Земли. Каждая лаборатория в стране хочет кусочек, как и несколько за рубежом."
+ },
+ "space_race_events.176.f": {
+  "en": "The sample container sits in a nitrogen glove box in the clean room, still closed. Around the room, technicians in white suits check the tools they will use for the first time on Monday. A label on the box gives the asteroid's catalog number and the date of collection, written in the careful capitals of someone who knew the label would be photographed.",
+  "ru": "Контейнер с образцами стоит в азотном перчаточном боксе в чистой комнате, всё ещё закрытый. По комнате техники в белых костюмах проверяют инструменты, которые впервые применят в понедельник. На ярлыке контейнера указаны каталожный номер астероида и дата сбора, написанные аккуратными заглавными буквами человека, знавшего, что ярлык сфотографируют."
+ },
+ "space_race_events.176.t": {
+  "en": "Stones From the Sky",
+  "ru": "Камни с неба"
+ },
  "space_race_events.18.a": {
   "en": "Launch a public inquiry and restore trust.",
   "ru": "Начать публичное расследование и восстановить доверие."
@@ -23000,8 +23552,8 @@
   "ru": "Консорциум кредиторов: тестовый вывод"
  },
  "te_debug_ch.1.a": {
-  "en": "A — Set up: Ministry of Culture, funding cap 4, funding at 2, Outreach + Institutes + Protectionism running",
-  "ru": "A — Подготовка: Министерство культуры, предел финансирования 4, финансирование 2, работают программы «Охват», «Институты» и «Протекционизм»"
+  "en": "A — Set up: Ministry of Culture, funding cap 4, funding at 2, Outreach + Protectionism running",
+  "ru": "A — Подготовка: Министерство культуры, предел финансирования 4, финансирование 2, работают программы «Охват» и «Протекционизм»"
  },
  "te_debug_ch.1.b": {
   "en": "B — Put us at rank 1 on the board",
@@ -23934,6 +24486,10 @@
  "te_debug_gw.1.o": {
   "en": "Log your Climate Dislocation to debug.log (search GW_DISLOCATION), then adapt every country to today's climate",
   "ru": "Записать ваше климатическое смещение в debug.log (искать GW_DISLOCATION), затем приспособить все страны к сегодняшнему климату"
+ },
+ "te_debug_gw.1.p": {
+  "en": "Add twenty city strikes' nuclear dust to the reflector stock (next monthly step)",
+  "ru": "Добавить ядерную пыль двадцати ударов по городам в запас отражателей (следующий месячный шаг)"
  },
  "te_debug_gw.1.t": {
   "en": "Climate Test Console",
@@ -25719,6 +26275,22 @@
   "en": "We forced [SCOPE.sLaw('te_jud_struck_law').GetName] through without the legislature's consent, and the challenge to it has reached the highest court. Today the court struck the act down. Our opponents have welcomed the ruling. Our own supporters say the judges have set themselves above the government, and they want to know what we will do about it.",
   "ru": "Мы провели «[SCOPE.sLaw('te_jud_struck_law').GetName]» без согласия законодательного органа, и оспаривание дошло до верховного суда. Сегодня суд отменил этот акт. Наши противники приветствовали решение. Наши же сторонники говорят, что судьи поставили себя выше правительства, и хотят знать, что мы намерены предпринять."
  },
+ "te_judiciary_events.3.d_docket": {
+  "en": "The legislature passed [SCOPE.sLaw('te_jud_struck_law').GetName] by the ordinary vote, and no one forced it through. The highest court took up a challenge from those it harmed all the same, and today the judges struck it down: a right the constitution protects, they said, is not the legislature's to take away. Our opponents have welcomed the ruling. Our own supporters say a majority has been overruled by a handful of judges.",
+  "ru": "Законодательный орган принял закон «[SCOPE.sLaw('te_jud_struck_law').GetName]» обычным голосованием, и никто не проталкивал его силой. Высший суд всё же принял жалобу от тех, кому закон навредил, и сегодня судьи отменили его: право, защищаемое конституцией, сказали они, не во власти законодательного органа отнимать. Наши противники приветствовали решение. Наши сторонники говорят, что большинство отменено горсткой судей."
+ },
+ "te_judiciary_events.3.d_docket_citizenship": {
+  "en": "The legislature passed [SCOPE.sLaw('te_jud_struck_law').GetName] by the ordinary vote, and it took from many residents rights they had held for years. Families who would lose their standing brought the challenge, and today the highest court struck the law down: equal protection, the judges said, does not end where a majority wants it to. Crowds have gathered on both sides of the court's steps. Our own supporters want to know what we will do about the judges.",
+  "ru": "Законодательный орган принял закон «[SCOPE.sLaw('te_jud_struck_law').GetName]» обычным голосованием, и он лишил многих жителей прав, которые они имели годами. Семьи, которые потеряли бы свой статус, подали жалобу, и сегодня высший суд отменил закон: равная защита, сказали судьи, не заканчивается там, где этого хочет большинство. По обе стороны ступеней суда собрались толпы. Наши сторонники хотят знать, что мы сделаем с судьями."
+ },
+ "te_judiciary_events.3.d_docket_privacy": {
+  "en": "The legislature passed [SCOPE.sLaw('te_jud_struck_law').GetName] by the ordinary vote, and with it the power to watch and record the citizens wholesale. The highest court heard a challenge brought by a journalist whose sources were exposed, and today the judges struck the law down: a government that can see everything, they said, answers to no one. The security services warn of what they will no longer see. Our own supporters want to know what we will do about the judges.",
+  "ru": "Законодательный орган принял закон «[SCOPE.sLaw('te_jud_struck_law').GetName]» обычным голосованием, а вместе с ним — право наблюдать за гражданами и записывать всё о них оптом. Высший суд рассмотрел жалобу журналиста, чьи источники были раскрыты, и сегодня судьи отменили закон: правительство, которое видит всё, сказали они, ни перед кем не отвечает. Службы безопасности предупреждают о том, чего они больше не увидят. Наши сторонники хотят знать, что мы сделаем с судьями."
+ },
+ "te_judiciary_events.3.d_tax": {
+  "en": "We forced a tax bill past the legislature, and the taxpayers who sued over it have reached the highest court. Today the court struck the bill down: a tax the legislature never voted for, the judges said, is no tax at all. Our opponents have welcomed the ruling. The treasury wants to know whether it may go on collecting, and our own supporters want to know what we will do about the judges.",
+  "ru": "Мы провели налоговый законопроект в обход законодательного органа, и налогоплательщики, подавшие иск, дошли до высшего суда. Сегодня суд отменил законопроект: налог, за который законодательный орган не голосовал, сказали судьи, вообще не налог. Наши противники приветствовали решение. Казначейство хочет знать, можно ли продолжать сбор, а наши сторонники — что мы сделаем с судьями."
+ },
  "te_judiciary_events.3.f": {
   "en": "\\\"It is emphatically the province and duty of the judicial department to say what the law is.\\\"\\n\\n— John Marshall, Marbury v. Madison",
   "ru": "«Определять, что есть закон, — прямая обязанность и прерогатива судебной власти».\\n\\n— Джон Маршалл, Марбери против Мэдисона"
@@ -25887,9 +26459,25 @@
   "en": "The challenge to [SCOPE.sLaw('te_jud_struck_law').GetName], which we forced past the legislature, has reached the highest court. The judges found that the government acted within its powers. The act stands, and it now carries the court's approval as well as ours.",
   "ru": "Оспаривание «[SCOPE.sLaw('te_jud_struck_law').GetName]», проведённого нами мимо законодательного органа, дошло до верховного суда. Судьи признали, что правительство действовало в пределах своих полномочий. Акт остаётся в силе, и теперь он одобрен не только нами, но и судом."
  },
+ "te_judiciary_events.4.d_docket": {
+  "en": "The highest court took up a challenge to [SCOPE.sLaw('te_jud_struck_law').GetName], which the legislature passed by the ordinary vote, from those who say it cut rights the constitution protects. The judges found that the legislature acted within its powers. The law stands, and it now carries the court's approval as well as ours.",
+  "ru": "Высший суд рассмотрел жалобу на закон «[SCOPE.sLaw('te_jud_struck_law').GetName]», который законодательный орган принял обычным голосованием, от тех, кто говорит, что он урезал права, защищаемые конституцией. Судьи признали, что законодательный орган действовал в пределах своих полномочий. Закон остаётся в силе и теперь несёт одобрение суда наряду с нашим."
+ },
+ "te_judiciary_events.4.d_tax": {
+  "en": "The taxpayers who sued over the bill we forced past the legislature have had their answer from the highest court. The judges found that the government acted within its powers, and the new rates stand. The bill now carries the court's approval as well as ours.",
+  "ru": "Налогоплательщики, подавшие иск против законопроекта, который мы провели в обход законодательного органа, получили ответ высшего суда. Судьи признали, что правительство действовало в пределах своих полномочий, и новые ставки остаются. Законопроект теперь несёт одобрение суда наряду с нашим."
+ },
  "te_judiciary_events.4.f": {
   "en": "From the judgment of the highest court, in the challenge to [SCOPE.sLaw('te_jud_struck_law').GetName]. The applicants say that the act was passed without the consent the constitution requires, and that it is therefore void. We have heard them at length, and we have heard counsel for the government. This court does not sit to decide whether the act was wise, and it has not tried to. It asks only whether the government had the power to do what it did. We find that it had. The application is dismissed, and the act remains in force.",
   "ru": "Из решения верховного суда по оспариванию «[SCOPE.sLaw('te_jud_struck_law').GetName]». Заявители утверждают, что акт принят без согласия, требуемого конституцией, и потому недействителен. Мы подробно выслушали их и выслушали защитника правительства. Этот суд не заседает для того, чтобы решать, был ли акт мудрым, и не пытался этого делать. Он лишь выясняет, обладало ли правительство полномочием совершить содеянное. Мы находим, что обладало. Заявление отклонено, акт остаётся в силе."
+ },
+ "te_judiciary_events.4.f_docket": {
+  "en": "From the judgment of the highest court, in the challenge to [SCOPE.sLaw('te_jud_struck_law').GetName]. The applicants say that the law takes away rights the constitution places beyond the reach of an ordinary vote. We have heard them at length. This court does not sit to decide whether the law was wise. It asks only whether the legislature had the power to make it. We find that it had. The application is dismissed.",
+  "ru": "Из решения высшего суда по жалобе на закон «[SCOPE.sLaw('te_jud_struck_law').GetName]». Заявители говорят, что закон отнимает права, которые конституция ставит вне досягаемости обычного голосования. Мы выслушали их подробно. Этот суд заседает не для того, чтобы решать, был ли закон разумным. Он спрашивает лишь, имел ли законодательный орган полномочие его принять. Мы находим, что имел. Заявление отклоняется."
+ },
+ "te_judiciary_events.4.f_tax": {
+  "en": "From the judgment of the highest court. The applicants say that the tax was levied without the consent of the legislature, and that they owe nothing under it. This court does not sit to decide whether the rate is fair. It asks only whether the government had the power to levy it. We find that it had. The application is dismissed.",
+  "ru": "Из решения высшего суда. Заявители говорят, что налог был взыскан без согласия законодательного органа и что они ничего не должны по нему. Этот суд заседает не для того, чтобы решать, справедлива ли ставка. Он спрашивает лишь, имело ли правительство полномочие её взыскать. Мы находим, что имело. Заявление отклоняется."
  },
  "te_judiciary_events.4.t": {
   "en": "Within Its Powers",
@@ -27331,6 +27919,34 @@
   "en": "The Suspension Lapses",
   "ru": "Приостановка истекает"
  },
+ "te_seabed.10.a": {
+  "en": "Close the rest of the field as a reserve.",
+  "ru": "Закрыть остальную часть поля как заповедный участок."
+ },
+ "te_seabed.10.a.tt": {
+  "en": "Our $building_ocean_mine$ in [SCOPE.sState('te_sb_story_state').GetName], for 5 years: [GetStaticModifier('te_seabed_marine_reserve').GetDesc]",
+  "ru": "Здание $building_ocean_mine$ в области [SCOPE.sState('te_sb_story_state').GetName], на 5 лет: [GetStaticModifier('te_seabed_marine_reserve').GetDesc]"
+ },
+ "te_seabed.10.b": {
+  "en": "The mine keeps working. Record what was found.",
+  "ru": "Шахта продолжает работать. Записать, что было найдено."
+ },
+ "te_seabed.10.c": {
+  "en": "Sell the samples to our biotechnology firms.",
+  "ru": "Продать образцы нашим биотехнологическим компаниям."
+ },
+ "te_seabed.10.d": {
+  "en": "The collectors of our $building_ocean_mine$ off [SCOPE.sState('te_sb_story_state').GetName] have cut through a field of hydrothermal vents that no survey had marked. Biologists who studied the samples brought up with the nodules have found shrimp, snails and tube worms they cannot match to any known species. The vents are now buried in sediment, and the animals have not been found anywhere else. The biologists want the rest of the field closed to mining.",
+  "ru": "Сборщики здания $building_ocean_mine$ у побережья области [SCOPE.sState('te_sb_story_state').GetName] прорезали поле гидротермальных источников, не отмеченное ни на одной карте. Биологи, изучившие образцы, поднятые вместе с конкрециями, обнаружили креветок, улиток и трубчатых червей, которых не могут отнести ни к одному известному виду. Источники теперь погребены под осадком, а эти животные нигде больше не найдены. Биологи требуют закрыть для добычи остальную часть поля."
+ },
+ "te_seabed.10.f": {
+  "en": "\\\"I am the biologist who sorted the bycatch from the collectors' hoppers, and I want the ministry to hear it from me. In one haul I found a white crab with no eyes, the size of my thumb, that nobody has ever described. It lives on bacteria that live on the vent water. We have eleven of them in jars. The vent they came from is under a meter of mud now, and I have looked at the other three we know of in that field. If the collectors go over them, those jars are all there will ever be.\\\"",
+  "ru": "«Я биолог, который разбирал прилов из бункеров сборщиков, и хочу, чтобы министерство услышало это от меня. За один подъём я нашёл белого краба без глаз размером с мой палец, которого никто никогда не описывал. Он питается бактериями, живущими в воде источников. У нас их одиннадцать в банках. Источник, где они жили, теперь под метровым слоем ила, и я осмотрел остальные три известных нам источника на этом поле. Если сборщики пройдут над ними, эти банки — всё, что останется»."
+ },
+ "te_seabed.10.t": {
+  "en": "A Lost Ecosystem",
+  "ru": "Утраченная экосистема"
+ },
  "te_seabed.3.a": {
   "en": "Another frontier, another scramble.",
   "ru": "Новый рубеж, новая гонка."
@@ -27363,6 +27979,146 @@
   "en": "The Seabed Rush Begins",
   "ru": "Начинается гонка за морское дно"
  },
+ "te_seabed.4.a": {
+  "en": "Keep the collectors on the rich ground.",
+  "ru": "Оставить сборщиков на богатом участке."
+ },
+ "te_seabed.4.a.tt": {
+  "en": "Our $building_ocean_mine$ in [SCOPE.sState('te_sb_story_state').GetName], for 2.5 years: [GetStaticModifier('te_seabed_rich_field').GetDesc]",
+  "ru": "Здание $building_ocean_mine$ в области [SCOPE.sState('te_sb_story_state').GetName], на 2,5 года: [GetStaticModifier('te_seabed_rich_field').GetDesc]"
+ },
+ "te_seabed.4.b": {
+  "en": "Sell the survey while it is worth something.",
+  "ru": "Продать съёмку, пока она чего-то стоит."
+ },
+ "te_seabed.4.d": {
+  "en": "The crews of our $building_ocean_mine$ off [SCOPE.sState('te_sb_story_state').GetName] have moved onto ground the survey graded as ordinary and found nodules lying far thicker than anywhere else on our claims. The engineers want the lifting gear kept on the new ground for as long as it lasts. A foreign mining concern has asked to buy the survey and the core samples, and will pay at once.",
+  "ru": "Экипажи здания $building_ocean_mine$ у побережья области [SCOPE.sState('te_sb_story_state').GetName] перешли на участок, который съёмка оценила как обычный, и обнаружили конкреции, лежащие намного плотнее, чем где-либо на наших участках. Инженеры хотят держать подъёмное оборудование на новом участке, пока он не иссякнет. Иностранная горнодобывающая компания предложила купить съёмку и образцы керна и готова заплатить немедленно."
+ },
+ "te_seabed.4.f": {
+  "en": "From the mine's shift log, copied to the ministry.\\n\\nCollector run 14 aborted at 0340 on a full hopper, two hours ahead of schedule. Run 15 the same at 0610. Grab samples from the new ground weigh well above the field average. Manganese and nickel assays to follow from the plant. The night crew asks whether the next three runs should stay on the new ground or go back to the planned track. Awaiting instructions before run 16.",
+  "ru": "Из сменного журнала шахты, копия для министерства.\\n\\nЗаход сборщика 14 прерван в 03:40 из-за полного бункера, на два часа раньше срока. Заход 15 — то же в 06:10. Пробы грунта с нового участка весят заметно выше среднего по полю. Анализы на марганец и никель пришлёт завод. Ночная смена спрашивает, оставаться ли следующим трём заходам на новом участке или вернуться на плановый маршрут. Ждём указаний перед заходом 16."
+ },
+ "te_seabed.4.t": {
+  "en": "A Rich Field",
+  "ru": "Богатое поле"
+ },
+ "te_seabed.5.a": {
+  "en": "Stand the fleet down until the inquiry reports.",
+  "ru": "Остановить флот до завершения расследования."
+ },
+ "te_seabed.5.a.tt": {
+  "en": "Our $building_ocean_mine$ in [SCOPE.sState('te_sb_story_state').GetName], for a year: [GetStaticModifier('te_seabed_tender_inquiry').GetDesc]",
+  "ru": "Здание $building_ocean_mine$ в области [SCOPE.sState('te_sb_story_state').GetName], на год: [GetStaticModifier('te_seabed_tender_inquiry').GetDesc]"
+ },
+ "te_seabed.5.b": {
+  "en": "The fleet keeps working. The inquiry can sit meanwhile.",
+  "ru": "Флот продолжает работать. Расследование подождёт."
+ },
+ "te_seabed.5.d": {
+  "en": "A support vessel serving our $building_ocean_mine$ off [SCOPE.sState('te_sb_story_state').GetName] has gone down in heavy weather with all her crew. She was carrying spares for the lifting gear and turned for port late. The crews of the other ships say the operators keep the fleet out past safe limits to meet the quota. They ask that it stand down until an inquiry has reported.",
+  "ru": "Судно снабжения, обслуживавшее здание $building_ocean_mine$ у побережья области [SCOPE.sState('te_sb_story_state').GetName], затонуло в шторм со всем экипажем. Оно везло запчасти для подъёмного оборудования и поздно повернуло к порту. Экипажи других судов говорят, что операторы держат флот в море сверх безопасных пределов ради выполнения плана. Они просят остановить его до завершения расследования."
+ },
+ "te_seabed.5.f": {
+  "en": "The search ship worked a square pattern over the last reported position for two days. On the first morning it found a life raft, empty and still tied to a length of rail. On the second it found an oil sheen a mile long and a cargo net with a crate of lifting-cable clamps in it. The officer of the watch logged each find with its bearing and the time. At dusk on the second day the ship turned for port with the raft lashed to its deck.",
+  "ru": "Поисковое судно два дня прочёсывало квадраты вокруг последней известной позиции. Утром первого дня оно нашло спасательный плот, пустой, всё ещё привязанный к куску поручня. На второй день — нефтяное пятно длиной в милю и грузовую сеть с ящиком зажимов для подъёмного троса. Вахтенный офицер записал каждую находку с пеленгом и временем. К вечеру второго дня судно повернуло к порту с плотом, закреплённым на палубе."
+ },
+ "te_seabed.5.t": {
+  "en": "Lost at Sea",
+  "ru": "Потеряны в море"
+ },
+ "te_seabed.6.a": {
+  "en": "Send the ship. The water is open.",
+  "ru": "Отправить судно. Вода открыта."
+ },
+ "te_seabed.6.b": {
+  "en": "Keep our ships on our own claims.",
+  "ru": "Держать наши суда на собственных участках."
+ },
+ "te_seabed.6.b.tt": {
+  "en": "Nothing changes.",
+  "ru": "Ничего не меняется."
+ },
+ "te_seabed.6.d": {
+  "en": "Our survey ships have charted every claim we hold in the basin. Their captains report that [SCOPE.sCountry('te_sb_story_victim').GetName] is working a field off [SCOPE.sState('te_sb_story_state').GetName], a few days' sailing from our own claims. A research ship outside territorial waters breaks no law by charting it. The charts would show our engineers what a worked field looks like before we pay to work our own. [SCOPE.sCountry('te_sb_story_victim').GetName] will take it badly if it finds out, and it is likely to.",
+  "ru": "Наши исследовательские суда нанесли на карту все участки, которыми мы владеем в бассейне. Их капитаны докладывают, что страна [SCOPE.sCountry('te_sb_story_victim').GetName] разрабатывает поле у побережья области [SCOPE.sState('te_sb_story_state').GetName], в нескольких днях пути от наших участков. Исследовательское судно за пределами территориальных вод не нарушает закон, нанося это поле на карту. Карты показали бы нашим инженерам, как выглядит разрабатываемое поле, прежде чем мы начнём платить за разработку своего. Страна [SCOPE.sCountry('te_sb_story_victim').GetName] воспримет это болезненно, если узнает, а вероятнее всего, узнает."
+ },
+ "te_seabed.6.f": {
+  "en": "What the survey office says the charts of the field would give us:\\n\\nThe depth and slope of the ground the collectors work, which tells us what gear the plain needs.\\nThe tracks the collectors have already cut, which show how fast a field is worked out.\\nThe spread of the sediment plumes behind them, which the fisheries office has asked for twice.\\nThe grade of the nodules left between the tracks, from grab samples taken outside their licensed area.",
+  "ru": "Что, по словам геодезической службы, дадут нам карты поля:\\n\\nГлубину и уклон грунта, на котором работают сборщики: это покажет, какое оборудование нужно нашей равнине.\\nСледы, уже проложенные сборщиками: по ним видно, как быстро поле вырабатывается.\\nРаспространение шлейфов осадка за ними, о котором рыбное ведомство просило дважды.\\nСодержание конкреций между следами, по пробам, взятым за пределами их лицензированной площади."
+ },
+ "te_seabed.6.t": {
+  "en": "Their Field on Our Charts",
+  "ru": "Их поле на наших картах"
+ },
+ "te_seabed.7.a": {
+  "en": "Protest. Our claims are not theirs to chart.",
+  "ru": "Заявить протест. Наши участки им не положено наносить на карту."
+ },
+ "te_seabed.7.b": {
+  "en": "Let them chart it. They will learn nothing we can stop.",
+  "ru": "Пусть наносят. Они не узнают ничего, чему мы могли бы помешать."
+ },
+ "te_seabed.7.b.tt": {
+  "en": "Nothing changes.",
+  "ru": "Ничего не меняется."
+ },
+ "te_seabed.7.c": {
+  "en": "Propose a joint survey and share the cost.",
+  "ru": "Предложить совместную съёмку с разделом расходов."
+ },
+ "te_seabed.7.d": {
+  "en": "A research ship of [SCOPE.sCountry('te_sb_story_actor').GetName] has spent three weeks charting the seabed over our claims off [SCOPE.sState('te_sb_story_state').GetName]. It kept outside our territorial waters and answered every signal with its name and nothing else. Its crew took grab samples between our collectors' tracks. [SCOPE.sCountry('te_sb_story_actor').GetName] made no request and gave no notice.",
+  "ru": "Исследовательское судно страны [SCOPE.sCountry('te_sb_story_actor').GetName] три недели картографировало морское дно над нашими участками у побережья области [SCOPE.sState('te_sb_story_state').GetName]. Оно держалось за пределами наших территориальных вод и на каждый сигнал отвечало только своим названием. Его экипаж брал пробы грунта между следами наших сборщиков. Страна [SCOPE.sCountry('te_sb_story_actor').GetName] не обращалась с просьбой и не давала уведомления."
+ },
+ "te_seabed.7.f": {
+  "en": "Remarks heard after the ship was sighted.\\n\\n\\\"It sat over the north end of the field for nine days. Our collectors had to work around its sample lines.\\\"\\n\\n\\\"They will know our grades better than our own buyers do.\\\"\\n\\n\\\"Charting open water is lawful. Taking samples from a licensed field is another matter, and the lawyers say so.\\\"\\n\\n\\\"If they want the charts that badly, sell them a copy and split the cost of the next survey.\\\"",
+  "ru": "Замечания, услышанные после того, как судно заметили.\\n\\n«Оно девять дней простояло над северной частью поля. Нашим сборщикам приходилось обходить его пробоотборные линии».\\n\\n«Они будут знать наши показатели лучше наших собственных покупателей».\\n\\n«Картографировать открытую воду законно. Брать пробы с лицензированного поля — другое дело, и юристы так и говорят».\\n\\n«Если им так нужны карты, продайте им копию и поделите расходы на следующую съёмку»."
+ },
+ "te_seabed.7.t": {
+  "en": "A Survey Ship Off Our Claims",
+  "ru": "Съёмочное судно у наших участков"
+ },
+ "te_seabed.8.a": {
+  "en": "Pay for the cleanup ourselves.",
+  "ru": "Оплатить очистку самим."
+ },
+ "te_seabed.8.b": {
+  "en": "The insurers and the courts can settle it.",
+  "ru": "Пусть страховщики и суды разбираются."
+ },
+ "te_seabed.8.d": {
+  "en": "A pipe at the plant that washes and crushes the nodules from our $building_ocean_mine$ off [SCOPE.sState('te_sb_story_state').GetName] split during the night. Metal-laden sludge ran into the harbor for several hours before the line was shut. Dead fish are washing up along the shore. The plant's insurers say the pipe was past its inspection date and that the spill is not theirs to pay for.",
+  "ru": "Труба на заводе, где промывают и дробят конкреции из здания $building_ocean_mine$ у побережья области [SCOPE.sState('te_sb_story_state').GetName], лопнула ночью. Несколько часов в гавань стекал шлам с тяжёлыми металлами, прежде чем линию перекрыли. Вдоль берега прибивает дохлую рыбу. Страховщики завода говорят, что срок осмотра трубы истёк и платить за разлив не им."
+ },
+ "te_seabed.8.f": {
+  "en": "To the government, from the coast's fishers' association.\\n\\nOur boats have stayed in harbor since the spill, because the buyers will not take fish caught inside the bay. The sludge has settled on the inshore grounds where the young fish feed. We have asked the plant who will clean the grounds and have been sent to the insurers, who have sent us back to the plant. Our secretary will put the same question to the plant's manager at the end of the week and send the answer on.",
+  "ru": "Правительству, от ассоциации рыбаков побережья.\\n\\nНаши лодки стоят в гавани с момента разлива, потому что покупатели не берут рыбу, выловленную в заливе. Шлам осел на прибрежных отмелях, где кормится молодь. Мы спросили завод, кто очистит отмели, и нас отправили к страховщикам, а те отправили нас обратно к заводу. Наш секретарь задаст тот же вопрос управляющему завода в конце недели и сообщит ответ."
+ },
+ "te_seabed.8.t": {
+  "en": "A Spill at the Processing Plant",
+  "ru": "Разлив на обогатительном заводе"
+ },
+ "te_seabed.9.a": {
+  "en": "Publish the readings and pay for the monitoring.",
+  "ru": "Опубликовать показания и оплатить мониторинг."
+ },
+ "te_seabed.9.b": {
+  "en": "Our collectors were miles from the slope. Say so.",
+  "ru": "Наши сборщики были в милях от склона. Так и заявить."
+ },
+ "te_seabed.9.d": {
+  "en": "Part of the continental slope above our Arctic claims has slumped. The collapse broke open the methane hydrates frozen into the sediment, and the gas has been rising to the surface over several square miles for days. Survey ships report the water fizzing and the air above it thick enough to smell. Every country with an Arctic coast has seen the satellite readings, and their governments have asked whether our collectors set it off.",
+  "ru": "Часть континентального склона над нашими арктическими участками обрушилась. Обвал вскрыл метановые гидраты, замёрзшие в осадке, и уже несколько дней газ поднимается к поверхности на площади в несколько квадратных миль. Исследовательские суда сообщают, что вода шипит, а воздух над ней настолько насыщен, что запах чувствуется. Все страны с арктическим побережьем видели спутниковые данные, и их правительства спрашивают, не наши ли сборщики это вызвали."
+ },
+ "te_seabed.9.f": {
+  "en": "\\\"Did our collectors cause it?\\\"\\n\\n\\\"They worked the plain at the foot of the slope for three seasons. The slope was already unstable. The sediment we stirred up and the vibration may have been enough to tip it, or it may have gone anyway. Nobody can prove either.\\\"\\n\\n\\\"Then what do we tell them?\\\"\\n\\n\\\"That depends on whether you want to pay for the monitoring buoys or for the questions afterwards. The methane is in the air either way.\\\"",
+  "ru": "«Это сделали наши сборщики?»\\n\\n«Они три сезона работали на равнине у подножия склона. Склон и так был неустойчив. Взбаламученный нами осадок и вибрация могли его подтолкнуть, а мог и сам сойти. Доказать ни то ни другое нельзя».\\n\\n«Тогда что мы им скажем?»\\n\\n«Зависит от того, за что вы хотите платить: за буи мониторинга или за вопросы потом. Метан в воздухе в любом случае»."
+ },
+ "te_seabed.9.t": {
+  "en": "Bubbles Over the Slope",
+  "ru": "Пузыри над склоном"
+ },
  "te_single_party_state.1.a": {
   "en": "The [SCOPE.sParty('sps_green_party').GetName].",
   "ru": "[SCOPE.sParty('sps_green_party').GetName]."
@@ -27390,6 +28146,34 @@
  "te_single_party_state.1.t": {
   "en": "The Sole Legal Party",
   "ru": "Единственная легальная партия"
+ },
+ "te_treaty_ai.3.a": {
+  "en": "Remind them what the partnership is worth to them.",
+  "ru": "Напомнить им, чего стоит для них это партнёрство."
+ },
+ "te_treaty_ai.3.a.tt": {
+  "en": "Better relations make [SCOPE.sCountry('te_tw_donor').GetName] likelier to keep the treaty at its next yearly review. Whether it stays still depends on why it signed.",
+  "ru": "Улучшение отношений повышает вероятность того, что страна [SCOPE.sCountry('te_tw_donor').GetName] сохранит договор на ближайшем ежегодном пересмотре. Останется ли она в нём, всё равно зависит от того, почему она его подписала."
+ },
+ "te_treaty_ai.3.b": {
+  "en": "It is their money. Let them decide.",
+  "ru": "Это их деньги. Пусть решают."
+ },
+ "te_treaty_ai.3.b.tt": {
+  "en": "[SCOPE.sCountry('te_tw_donor').GetName] decides at its next yearly review whether to keep the treaty. If it leaves, the whole treaty ends, including anything we give under it.",
+  "ru": "Страна [SCOPE.sCountry('te_tw_donor').GetName] решает на ближайшем ежегодном пересмотре, сохранять ли договор. Если она выйдет, весь договор прекратится, включая всё, что мы даём по нему."
+ },
+ "te_treaty_ai.3.d": {
+  "en": "[SCOPE.sCountry('te_tw_donor').GetName] pays for its side of our treaty, and its envoys have begun asking our officials what the payments buy. The period it bound itself to is over, so it may leave the treaty whenever it chooses, and what it gives us under the treaty would end with it. Its government decides at its next yearly review. We can make our case, at some cost, or wait for its answer.",
+  "ru": "Страна [SCOPE.sCountry('te_tw_donor').GetName] платит свою часть по нашему договору, и её посланники начали спрашивать наших чиновников, что дают эти платежи. Срок, которым она себя связала, истёк, поэтому она может выйти из договора, когда захочет, и всё, что она даёт нам по договору, прекратится вместе с ней. Её правительство решит это на ближайшем ежегодном пересмотре. Мы можем изложить свои доводы, с некоторыми затратами, или ждать её ответа."
+ },
+ "te_treaty_ai.3.f": {
+  "en": "A dispatch from our mission in [SCOPE.sCountry('te_tw_donor').GetName] to the government. Their officials received us courteously this week and asked the same three questions at every meeting: what the treaty has achieved since it was signed, whether we still need it, and what we would offer to keep it. They have prepared figures on what it costs them each year and did not show them to us. One official said the matter will go before their government at its next review of foreign commitments. We have promised them an answer before then, and we await instructions.",
+  "ru": "Донесение нашей миссии в стране [SCOPE.sCountry('te_tw_donor').GetName] правительству. На этой неделе их чиновники приняли нас любезно и на каждой встрече задавали одни и те же три вопроса: чего достиг договор с момента подписания, нужен ли он нам по-прежнему и что мы предложим, чтобы его сохранить. Они подготовили цифры о том, во что он обходится им каждый год, и нам их не показали. Один чиновник сказал, что вопрос будет вынесен на рассмотрение их правительства при ближайшем пересмотре внешних обязательств. Мы пообещали ответ до этого срока и ждём указаний."
+ },
+ "te_treaty_ai.3.t": {
+  "en": "A Donor's Second Thoughts",
+  "ru": "Сомнения донора"
  },
  "te_union.1.a": {
   "en": "Our future is in the union.",
@@ -27530,6 +28314,106 @@
  "treaty_article_events.12.t": {
   "en": "The Culture Wars",
   "ru": "Культурные войны"
+ },
+ "treaty_article_events.13.a": {
+  "en": "Post customs officers at the port's edge.",
+  "ru": "Выставить таможенников на границе порта."
+ },
+ "treaty_article_events.13.b": {
+  "en": "The treaty made the port free. Let it trade.",
+  "ru": "Договор сделал порт свободным. Пусть торгует."
+ },
+ "treaty_article_events.13.d": {
+  "en": "Goods landed without duty at the free port in [SCOPE.sState('tae_free_port_state').GetName] are leaving it for our markets inland, where they undersell goods that paid our tariffs. Shopkeepers and merchants outside the port want the traffic stopped at the port's edge. [SCOPE.sCountry('tae_free_port_partner').GetName], whose merchants hold the port's privileges under our treaty, says a cordon would break the treaty's purpose if not its letter.",
+  "ru": "Товары, ввезённые без пошлин в свободный порт в области [SCOPE.sState('tae_free_port_state').GetName], уходят оттуда на наши внутренние рынки, где продаются дешевле товаров, оплативших наши пошлины. Лавочники и торговцы за пределами порта хотят остановить поток на границе порта. Страна [SCOPE.sCountry('tae_free_port_partner').GetName], купцы которой владеют привилегиями порта по нашему договору, говорит, что кордон нарушит цель договора, если не его букву."
+ },
+ "treaty_article_events.13.f": {
+  "en": "Remarks heard in the market towns along the road from the free port.\\n\\n\\\"I pay the tariff on every bolt I bring in. The man across the square buys his at the port and sells it for less than I paid.\\\"\\n\\n\\\"My customers come from three villages away now, because my prices are the port's prices. Nobody asked them whether they wanted the old ones back.\\\"\\n\\n\\\"The inspectors count the carts going in at the port and never the ones coming out.\\\"\\n\\n\\\"If they shut the road, I will go to the port myself on market days and carry back what I can.\\\"",
+  "ru": "Замечания, услышанные в торговых городках вдоль дороги от свободного порта.\\n\\n«Я плачу пошлину за каждый рулон, что ввожу. Человек через площадь покупает такой же в порту и продаёт дешевле, чем я заплатил».\\n\\n«Мои покупатели теперь приходят из-за трёх деревень, потому что мои цены — цены порта. Их никто не спрашивал, хотят ли они вернуть прежние».\\n\\n«Инспекторы считают телеги, которые въезжают в порт, и никогда — те, что выезжают».\\n\\n«Если закроют дорогу, я сам буду ездить в порт по базарным дням и привозить, сколько смогу унести»."
+ },
+ "treaty_article_events.13.t": {
+  "en": "Duty-Free Goods Inland",
+  "ru": "Беспошлинные товары в глубине страны"
+ },
+ "treaty_article_events.14.a": {
+  "en": "Disarm the patrols. We keep our word in full.",
+  "ru": "Разоружить патрули. Мы держим слово полностью."
+ },
+ "treaty_article_events.14.b": {
+  "en": "Police are not soldiers. The patrols stay.",
+  "ru": "Полиция — не солдаты. Патрули остаются."
+ },
+ "treaty_article_events.14.d": {
+  "en": "[SCOPE.sCountry('tae_dmz_partner').GetName] has protested that our armed police patrol the demilitarized zone in [SCOPE.sState('tae_dmz_state').GetName], and calls them soldiers in other uniforms. The treaty forbids military buildings there, not police. But the patrols carry arms, march in formation and are commanded by officers on loan from the army. Our commanders say the zone cannot be kept in order by constables alone.",
+  "ru": "Страна [SCOPE.sCountry('tae_dmz_partner').GetName] заявила протест: наши вооружённые полицейские патрулируют демилитаризованную зону в области [SCOPE.sState('tae_dmz_state').GetName], и она называет их солдатами в другой форме. Договор запрещает там военные здания, но не полицию. Однако патрули вооружены, ходят строем и подчиняются офицерам, откомандированным из армии. Наши командиры говорят, что одними констеблями порядок в зоне не поддержать."
+ },
+ "treaty_article_events.14.f": {
+  "en": "The patrol came down the hill road at the same hour as every morning, twelve of them in two files, with their arms slung. At the crossroads their officer halted them and checked his watch. Across the valley, on the far side of the line, two men in civilian coats stood beside a parked wagon and wrote in a notebook. One of them watched the patrol through a glass. The officer gave an order, and the patrol turned along the line and went on at the same pace.",
+  "ru": "Патруль спустился по горной дороге в тот же час, что и каждое утро, двенадцать человек двумя цепочками, оружие на ремнях. На перекрёстке офицер остановил их и посмотрел на часы. По ту сторону долины, за линией, двое мужчин в гражданских пальто стояли у брошенной повозки и что-то записывали в блокнот. Один из них разглядывал патруль в подзорную трубу. Офицер отдал приказ, и патруль повернул вдоль линии и пошёл дальше тем же шагом."
+ },
+ "treaty_article_events.14.t": {
+  "en": "Police in the Zone",
+  "ru": "Полиция в зоне"
+ },
+ "treaty_article_events.15.a": {
+  "en": "Give them the first claim on the receipts.",
+  "ru": "Дать им первоочередное право на поступления."
+ },
+ "treaty_article_events.15.b": {
+  "en": "Our ministries are paid first. This is still our treasury.",
+  "ru": "Наши министерства получают первыми. Это по-прежнему наша казна."
+ },
+ "treaty_article_events.15.d": {
+  "en": "The commissioners [SCOPE.sCountry('tae_receiver').GetName] keeps in our treasury want the customs receipts paid to them before our own ministries see them, so that the remittance comes first in every bad month. Our ministers say that would leave the civil service unpaid whenever trade falls. The commissioners say that our creditors will lend to us again sooner once they see the remittance always paid first.",
+  "ru": "Комиссары, которых страна [SCOPE.sCountry('tae_receiver').GetName] держит в нашей казне, хотят, чтобы таможенные поступления выплачивались им раньше, чем их увидят наши министерства, чтобы перевод был первым в каждый плохой месяц. Наши министры говорят, что тогда государственная служба останется без жалованья всякий раз, когда торговля упадёт. Комиссары говорят, что наши кредиторы снова дадут нам взаймы тем скорее, чем яснее увидят, что перевод всегда выплачивается первым."
+ },
+ "treaty_article_events.15.f": {
+  "en": "The order of payments from the customs receipts, in the order the commissioners have drafted it:\\n\\nThe remittance to the receiver, in full, on the first day of each month, so that no month's shortfall falls on the creditors.\\nThe commission's own costs, its clerks and its offices, which the treaty charges to our treasury.\\nThe interest on our older loans, in the order in which they were made.\\nWhatever remains, to our ministries, in the proportions our government sets.",
+  "ru": "Порядок выплат из таможенных поступлений в том виде, в каком его составили комиссары:\\n\\nПеревод получателю, в полном объёме, в первый день каждого месяца, чтобы нехватка какого-либо месяца не ложилась на кредиторов.\\nРасходы самой комиссии, её клерков и контор, которые договор возлагает на нашу казну.\\nПроценты по нашим более старым займам, в порядке их получения.\\nОстаток — нашим министерствам, в пропорциях, которые определит наше правительство."
+ },
+ "treaty_article_events.15.t": {
+  "en": "The Commissioners' Request",
+  "ru": "Просьба комиссаров"
+ },
+ "treaty_article_events.16.a": {
+  "en": "Clear the gates. The license was a promise.",
+  "ru": "Освободить ворота. Лицензия была обещанием."
+ },
+ "treaty_article_events.16.b": {
+  "en": "The firm will pay what our own firms pay.",
+  "ru": "Компания будет платить столько же, сколько платят наши компании."
+ },
+ "treaty_article_events.16.d": {
+  "en": "Workers at the sites [SCOPE.sCompany('tae_cc_firm').GetName] runs here under its license have walked out. They say the firm pays them less than our own employers pay for the same work. The firm's managers have asked our government to clear the gates, and [SCOPE.sCountry('tae_cc_home').GetName] has told us that it is following how its company is treated.",
+  "ru": "Рабочие на объектах, которыми компания [SCOPE.sCompany('tae_cc_firm').GetName] управляет здесь по лицензии, ушли с работы. Они говорят, что компания платит им меньше, чем наши работодатели за ту же работу. Управляющие компании просят наше правительство освободить ворота, а страна [SCOPE.sCountry('tae_cc_home').GetName] сообщила нам, что следит за тем, как обращаются с её компанией."
+ },
+ "treaty_article_events.16.f": {
+  "en": "A striker, to the government's inspector at the gate:\\n\\n\\\"You have come to count us, so count this as well. I do the same work here that my brother does at the works across the river, and he takes home a fifth more. When we asked why, the manager told us the firm pays what it paid at home and that the license says nothing about our wages. Then he said the license was signed by our own government. So I am asking you, since you are from the government, which of you is meant to answer us.\\\"",
+  "ru": "Забастовщик — инспектору правительства у ворот:\\n\\n«Вы пришли нас считать, так посчитайте и это. Я делаю здесь ту же работу, что мой брат на заводе за рекой, а он приносит домой на пятую часть больше. Когда мы спросили, почему, управляющий ответил, что компания платит то, что платила дома, и что лицензия ничего не говорит о наших зарплатах. А потом сказал, что лицензию подписало наше же правительство. Так что я спрашиваю вас, раз вы от правительства: кто из вас должен нам ответить»."
+ },
+ "treaty_article_events.16.t": {
+  "en": "A Strike at the Licensed Firm",
+  "ru": "Забастовка в лицензированной компании"
+ },
+ "treaty_article_events.17.a": {
+  "en": "Insist our scholars work beside theirs.",
+  "ru": "Настоять, чтобы наши учёные работали рядом с ними."
+ },
+ "treaty_article_events.17.b": {
+  "en": "Their dig, their staff. We will read the report.",
+  "ru": "Их раскопки, их персонал. Мы прочтём отчёт."
+ },
+ "treaty_article_events.17.d": {
+  "en": "Our own scholars have asked to work at the dig [SCOPE.sCountry('tae_dig_partner').GetName] runs in [SCOPE.sState('tae_dig_state').GetName] under our treaty, and have been turned away. The foreign team says it has the staff it needs and will publish what it finds in due course. Our scholars want the government to make a place for them at the site, and to say so to [SCOPE.sCountry('tae_dig_partner').GetName] as a condition of the treaty.",
+  "ru": "Наши учёные просили допустить их к раскопкам, которые страна [SCOPE.sCountry('tae_dig_partner').GetName] ведёт в области [SCOPE.sState('tae_dig_state').GetName] по нашему договору, и получили отказ. Иностранная команда говорит, что у неё достаточно персонала и что она опубликует найденное в своё время. Наши учёные хотят, чтобы правительство добилось для них места на объекте и заявило об этом стране [SCOPE.sCountry('tae_dig_partner').GetName] как об условии договора."
+ },
+ "treaty_article_events.17.f": {
+  "en": "A report to the government by the senior scholars of our national academy, on their visit to the dig. We went to the site with letters of introduction and were received politely by the director of the foreign team. He showed us the trenches from the edge and would not allow us into them or to see the register of finds. He told us the register will be published with the excavation report and that his staff is complete. We know the ground and the language of the people who live on it, and we can read the inscriptions his team is sending home to be read. We enclose a list of the six scholars who are ready to join the work.",
+  "ru": "Доклад правительству от старших учёных нашей национальной академии о посещении раскопок. Мы прибыли на объект с рекомендательными письмами, и директор иностранной команды принял нас вежливо. Он показал нам траншеи с края и не позволил ни войти в них, ни увидеть реестр находок. Он сказал, что реестр будет опубликован вместе с отчётом о раскопках и что его штат укомплектован. Мы знаем землю и язык людей, живущих на ней, и можем читать надписи, которые его команда отправляет домой для прочтения. Прилагаем список шести учёных, готовых присоединиться к работе."
+ },
+ "treaty_article_events.17.t": {
+  "en": "Scholars at the Dig",
+  "ru": "Учёные на раскопках"
  },
  "treaty_article_events.2.a": {
   "en": "Blame our partners in public",
@@ -27835,6 +28719,10 @@
   "en": "We abide by the ruling.",
   "ru": "Мы подчиняемся решению."
  },
+ "un_court.2.a.overlord_tt": {
+  "en": "Our overlord, [SCOPE.sCountry('un_crt_overlord').GetName], must agree to the cession. If [SCOPE.sCountry('un_crt_overlord').GetName] forbids it, we keep the state and [SCOPE.sCountry('un_crt_overlord').GetName] answers for the defiance. For ten years [SCOPE.sCountry('un_crt_claimant').GetName] may then move for a military mandate over [SCOPE.sStateRegion('un_crt_region').GetName] against us without the case of 60 a mandate otherwise needs.",
+  "ru": "Наш сюзерен, страна [SCOPE.sCountry('un_crt_overlord').GetName], должен согласиться на уступку. Если страна [SCOPE.sCountry('un_crt_overlord').GetName] запретит её, область остаётся у нас, а за неповиновение отвечает страна [SCOPE.sCountry('un_crt_overlord').GetName]. Тогда в течение десяти лет страна [SCOPE.sCountry('un_crt_claimant').GetName] сможет ходатайствовать о военном мандате на регион [SCOPE.sStateRegion('un_crt_region').GetName] против нас без обоснования (60), которого мандат обычно требует."
+ },
  "un_court.2.b": {
   "en": "The court has no say over our soil.",
   "ru": "Суд не вправе решать судьбу нашей земли."
@@ -27879,6 +28767,10 @@
   "en": "The [concept_un_world_court] has given its advisory opinion on [SCOPE.sCountry('un_crt_claimant').GetName]'s claim to [SCOPE.sStateRegion('un_crt_region').GetName], and it is for us. The referral was vetoed, so the opinion binds no one, but the claim has been heard and found wanting.",
   "ru": "[concept_un_world_court] вынес консультативное заключение по притязаниям страны [SCOPE.sCountry('un_crt_claimant').GetName] на область [SCOPE.sStateRegion('un_crt_region').GetName], и оно в нашу пользу. Передача дела была заблокирована вето, поэтому заключение никого не связывает, но притязания были выслушаны и признаны несостоятельными."
  },
+ "un_court.3.d_allowed_holder": {
+  "en": "[SCOPE.sCountry('un_crt_overlord').GetName], our overlord, has allowed the cession the [concept_un_world_court] ordered. The state we held in [SCOPE.sStateRegion('un_crt_region').GetName] has passed to [SCOPE.sCountry('un_crt_claimant').GetName], and we are counted as having complied with a binding decision.",
+  "ru": "Наш сюзерен, страна [SCOPE.sCountry('un_crt_overlord').GetName], разрешил уступку, предписанную [Concept('concept_un_world_court','всемирным судом')]. Область, которую мы держали в регионе [SCOPE.sStateRegion('un_crt_region').GetName], перешла к стране [SCOPE.sCountry('un_crt_claimant').GetName], и нас считают выполнившими обязывающее решение."
+ },
  "un_court.3.d_claimant_lost": {
   "en": "The [concept_un_world_court] has found for [SCOPE.sCountry('un_crt_holder').GetName]. The judges gave our case #v [GetGlobalVariable('un_court_ruled_odds').GetValue|0]%#! and hold that [SCOPE.sStateRegion('un_crt_region').GetName] stays where it is. Our claim on the region is withdrawn, and for twenty years any war goal we add there will cost us extra [concept_infamy].",
   "ru": "[concept_un_world_court] признал правоту страны [SCOPE.sCountry('un_crt_holder').GetName]. Судьи оценили наше дело в #v [GetGlobalVariable('un_court_ruled_odds').GetValue|0]%#! и постановили, что область [SCOPE.sStateRegion('un_crt_region').GetName] остаётся там, где она есть. Наши притязания на регион сняты, и в течение двадцати лет любая цель войны, которую мы добавим там, будет стоить нам дополнительной [Concept('concept_infamy','дурной славы')]."
@@ -27886,6 +28778,14 @@
  "un_court.3.d_defied": {
   "en": "[SCOPE.sCountry('un_crt_holder').GetName] has defied the [concept_un_world_court]. The judges found that [SCOPE.sStateRegion('un_crt_region').GetName] should be ours, and [SCOPE.sCountry('un_crt_holder').GetName] refuses to hand it over. The defiance is on the Assembly's record, and for ten years we may move for a military mandate over the region against them without first making the case against their record that a mandate usually needs.",
   "ru": "Страна [SCOPE.sCountry('un_crt_holder').GetName] не подчинилась [Concept('concept_un_world_court','Всемирному суду')]. Судьи постановили, что область [SCOPE.sStateRegion('un_crt_region').GetName] должна принадлежать нам, а страна [SCOPE.sCountry('un_crt_holder').GetName] отказывается её передать. Неповиновение занесено в протокол Ассамблеи, и в течение десяти лет мы можем добиваться военного мандата на этот регион против неё, не доказывая сначала её вину, как обычно требуется для мандата."
+ },
+ "un_court.3.d_forbidden_claimant": {
+  "en": "The [concept_un_world_court] found that [SCOPE.sStateRegion('un_crt_region').GetName] should be ours, and [SCOPE.sCountry('un_crt_holder').GetName] agreed to hand it over. Its overlord, [SCOPE.sCountry('un_crt_overlord').GetName], has forbidden the cession. The defiance is on the Assembly's record against [SCOPE.sCountry('un_crt_overlord').GetName]. For ten years we may move for a military mandate over the region against [SCOPE.sCountry('un_crt_holder').GetName] without first making the case against its record that a mandate usually needs.",
+  "ru": "[concept_un_world_court] постановил, что регион [SCOPE.sStateRegion('un_crt_region').GetName] должен принадлежать нам, и страна [SCOPE.sCountry('un_crt_holder').GetName] согласилась его передать. Её сюзерен, страна [SCOPE.sCountry('un_crt_overlord').GetName], запретил уступку. Неповиновение занесено в протокол Ассамблеи против страны [SCOPE.sCountry('un_crt_overlord').GetName]. В течение десяти лет мы можем ходатайствовать о военном мандате на этот регион против страны [SCOPE.sCountry('un_crt_holder').GetName], не обосновывая сначала дело против её записи, как того обычно требует мандат."
+ },
+ "un_court.3.d_forbidden_holder": {
+  "en": "[SCOPE.sCountry('un_crt_overlord').GetName], our overlord, has forbidden us to cede the state in [SCOPE.sStateRegion('un_crt_region').GetName] that the [concept_un_world_court] awarded to [SCOPE.sCountry('un_crt_claimant').GetName]. We keep the state, and the defiance is on the Assembly's record against [SCOPE.sCountry('un_crt_overlord').GetName]. For ten years [SCOPE.sCountry('un_crt_claimant').GetName] may move for a military mandate over the region against us without first making the case that a mandate usually needs.",
+  "ru": "Наш сюзерен, страна [SCOPE.sCountry('un_crt_overlord').GetName], запретил нам уступить область в регионе [SCOPE.sStateRegion('un_crt_region').GetName], присуждённую [Concept('concept_un_world_court','всемирным судом')] стране [SCOPE.sCountry('un_crt_claimant').GetName]. Область остаётся за нами, а неповиновение занесено в протокол Ассамблеи против страны [SCOPE.sCountry('un_crt_overlord').GetName]. В течение десяти лет страна [SCOPE.sCountry('un_crt_claimant').GetName] может ходатайствовать о военном мандате на этот регион против нас, не обосновывая сначала дело, которого обычно требует мандат."
  },
  "un_court.3.d_holder_won": {
   "en": "The [concept_un_world_court] has found for us. [SCOPE.sCountry('un_crt_claimant').GetName]'s claim on [SCOPE.sStateRegion('un_crt_region').GetName] is struck down and withdrawn, and for twenty years a war goal it adds against that region costs it extra [concept_infamy].",
@@ -27922,6 +28822,30 @@
  "un_court.3.t_moot": {
   "en": "A Case Struck Off",
   "ru": "Дело снято"
+ },
+ "un_court.4.a": {
+  "en": "Let the ruling be carried out.",
+  "ru": "Позволить исполнить решение."
+ },
+ "un_court.4.b": {
+  "en": "Our subject's land is not the court's to give away.",
+  "ru": "Землю нашего зависимого государства суд не вправе отдавать."
+ },
+ "un_court.4.d": {
+  "en": "The [concept_un_world_court] has found for [SCOPE.sCountry('un_crt_claimant').GetName] in its case against our subject, [SCOPE.sCountry('un_crt_holder').GetName]: the state [SCOPE.sCountry('un_crt_holder').GetName] holds in [SCOPE.sStateRegion('un_crt_region').GetName] should pass to [SCOPE.sCountry('un_crt_claimant').GetName]. [SCOPE.sCountry('un_crt_holder').GetName] has agreed to cede it, and the cession needs our consent. If we allow it, the state changes hands and [SCOPE.sCountry('un_crt_holder').GetName] is counted as having complied. If we forbid it, [SCOPE.sCountry('un_crt_holder').GetName] keeps the state and the defiance is ours. We lose standing and relations with [SCOPE.sCountry('un_crt_claimant').GetName], and for ten years [SCOPE.sCountry('un_crt_claimant').GetName] may move for a military mandate over the region against [SCOPE.sCountry('un_crt_holder').GetName] without the case it would otherwise need.",
+  "ru": "[concept_un_world_court] вынес решение в пользу страны [SCOPE.sCountry('un_crt_claimant').GetName] по её делу против нашего зависимого государства, страны [SCOPE.sCountry('un_crt_holder').GetName]: область, которой страна [SCOPE.sCountry('un_crt_holder').GetName] владеет в регионе [SCOPE.sStateRegion('un_crt_region').GetName], должна перейти к стране [SCOPE.sCountry('un_crt_claimant').GetName]. Страна [SCOPE.sCountry('un_crt_holder').GetName] согласилась её уступить, но для уступки требуется наше согласие. Если мы позволим, область сменит владельца, и страну [SCOPE.sCountry('un_crt_holder').GetName] сочтут выполнившей решение. Если запретим, страна [SCOPE.sCountry('un_crt_holder').GetName] сохранит область, а неповиновение ляжет на нас. Мы потеряем международный авторитет и отношения со страной [SCOPE.sCountry('un_crt_claimant').GetName], и в течение десяти лет страна [SCOPE.sCountry('un_crt_claimant').GetName] сможет ходатайствовать о военном мандате на этот регион против страны [SCOPE.sCountry('un_crt_holder').GetName] без обоснования, которого ей иначе потребовалось бы."
+ },
+ "un_court.4.f": {
+  "en": "\\\"I am the ambassador of [SCOPE.sCountry('un_crt_holder').GetName], and my government has sent me to tell yours what it has decided. The World Court found against us over [SCOPE.sStateRegion('un_crt_region').GetName]. My government does not mean to fight the judgment. It will hand the state to [SCOPE.sCountry('un_crt_claimant').GetName] and take the credit the Assembly gives for obeying. Under our arrangement with you, it cannot sign the transfer without your consent. If you refuse, the court's registry will write your country's name beside the defiance and not ours, but [SCOPE.sCountry('un_crt_claimant').GetName] may still ask the Assembly to authorize a war for land we hold. I am to wait here for your answer and take it to the registry.\\\"",
+  "ru": "«Я посол страны [SCOPE.sCountry('un_crt_holder').GetName], и моё правительство послало меня сообщить вашему, что оно решило. Всемирный суд вынес решение против нас по региону [SCOPE.sStateRegion('un_crt_region').GetName]. Моё правительство не намерено оспаривать решение. Оно передаст область стране [SCOPE.sCountry('un_crt_claimant').GetName] и получит зачёт, который Ассамблея даёт за повиновение. По нашему соглашению с вами оно не может подписать передачу без вашего согласия. Если вы откажете, реестр суда запишет неповиновение рядом с названием вашей страны, а не нашей, но страна [SCOPE.sCountry('un_crt_claimant').GetName] всё равно сможет просить Ассамблею санкционировать войну за землю, которую держим мы. Мне велено ждать здесь вашего ответа и отвезти его в реестр»."
+ },
+ "un_court.4.moot_tt": {
+  "en": "The ruling is moot: the disputed state in [SCOPE.sStateRegion('un_crt_region').GetName] has changed hands or become its holder's capital, or one of the parties no longer exists. Nothing changes hands, and the court strikes the case off its list.",
+  "ru": "Решение утратило смысл: спорная область в регионе [SCOPE.sStateRegion('un_crt_region').GetName] сменила владельца или стала столицей своего держателя, либо одной из сторон больше не существует. Ничего не переходит из рук в руки, и суд снимает дело с рассмотрения."
+ },
+ "un_court.4.t": {
+  "en": "[SCOPE.sCountry('un_crt_holder').GetName] Accepts the Court's Ruling",
+  "ru": "[SCOPE.sCountry('un_crt_holder').GetName] принимает решение суда"
  },
  "un_events.1.a": {
   "en": "Sign the Charter. We believe in this vision.",
@@ -28975,6 +29899,30 @@
   "en": "A Convention on the Settlement of Outer Space",
   "ru": "Конвенция о заселении космического пространства"
  },
+ "un_events.44.a": {
+  "en": "Table the convention.",
+  "ru": "Внести конвенцию на рассмотрение."
+ },
+ "un_events.44.c": {
+  "en": "Keep the seabed open to our licenses.",
+  "ru": "Оставить морское дно открытым для наших лицензий."
+ },
+ "un_events.44.d": {
+  "en": "The delegates ask us to table a convention on the deep seabed. Its parties would take no new seabed licenses in any basin where mining has cost the fisheries more than a twentieth of their catch. The mines already built would keep working, and the parties would gain standing in the world for their restraint.",
+  "ru": "Делегаты просят нас внести на рассмотрение конвенцию о глубоководном морском дне. Её участники не будут принимать новых лицензий на морское дно ни в одном бассейне, где добыча обошлась рыболовству более чем в двадцатую часть улова. Уже построенные шахты продолжат работать, а участники получат международный авторитет за свою сдержанность."
+ },
+ "un_events.44.d_cause_basin": {
+  "en": "The plumes from the deep-sea mines have reached the fishing grounds, and in one ocean basin the catch has fallen by a twentieth or more. The coastal delegations are asking who will pay for the next twentieth.\\n\\n",
+  "ru": "Шлейфы от глубоководных шахт дошли до рыбопромысловых районов, и в одном океаническом бассейне улов упал на двадцатую часть или больше. Прибрежные делегации спрашивают, кто заплатит за следующую двадцатую.\\n\\n"
+ },
+ "un_events.44.f": {
+  "en": "\\\"The Area and its resources are the common heritage of mankind.\\\"\\n\\n— The United Nations Convention on the Law of the Sea, Article 136",
+  "ru": "«Район и его ресурсы являются общим наследием человечества».\\n\\n— Конвенция Организации Объединённых Наций по морскому праву, статья 136"
+ },
+ "un_events.44.t": {
+  "en": "A Convention on the Deep Seabed",
+  "ru": "Конвенция о глубоководном морском дне"
+ },
  "un_events.5.a": {
   "en": "Enforce the sanctions strictly.",
   "ru": "Строго обеспечивать санкции."
@@ -29455,6 +30403,10 @@
   "en": "[SCOPE.sCountry('un_vote_proposer').GetName] has proposed international sanctions against [ROOT.GetCountry.GetName] before the General Assembly. If they carry, we face trade and diplomatic penalties until they are lifted. We may vote against them, or vote for them and accept the censure: if they then carry, no sanctions are imposed, but accepting costs us prestige abroad and some approval at home.",
   "ru": "Страна [SCOPE.sCountry('un_vote_proposer').GetName] предложила Генеральной Ассамблее ввести международные санкции против страны [ROOT.GetCountry.GetName]. Если они будут приняты, мы столкнёмся с торговыми и дипломатическими ограничениями, пока они не будут сняты. Мы можем проголосовать против или проголосовать за и принять порицание: если санкции тогда будут приняты, они не вводятся, но принятие обойдётся нам в престиже за рубежом и в некотором одобрении внутри страны."
  },
+ "un_vote.1.d_seabed_conservation": {
+  "en": "[SCOPE.sCountry('un_vote_proposer').GetName] has proposed a convention on the deep seabed. A vote in favor commits our country to it: we would take no new seabed licenses in any basin whose fishing cost is over 5%, though our mines already built there would keep working, and our standing in the world would rise.",
+  "ru": "Страна [SCOPE.sCountry('un_vote_proposer').GetName] предложила конвенцию о глубоководном морском дне. Голос «за» обяжет нас её соблюдать: мы не будем принимать новых лицензий на морское дно ни в одном бассейне, где ущерб рыболовству превышает 5%, хотя уже построенные там шахты продолжат работать, а наш международный авторитет вырастет."
+ },
  "un_vote.1.d_space": {
   "en": "[SCOPE.sCountry('un_vote_proposer').GetName] has proposed an international space cooperation agreement, pooling resources and sharing research for the peaceful exploration of outer space. A vote in favor commits our country to its terms: the leader of the space race shares its progress with those far behind, and an armed station in orbit is condemned.",
   "ru": "Страна [SCOPE.sCountry('un_vote_proposer').GetName] предложила международное соглашение о космическом сотрудничестве, объединяющее ресурсы и делящееся исследованиями ради мирного освоения космоса. Голосование «за» обязывает нашу страну к его условиям: лидер космической гонки делится успехами с теми, кто далеко позади, а вооружённая станция на орбите осуждается."
@@ -29602,6 +30554,10 @@
  "un_vote.1.t_sanctions": {
   "en": "International Sanctions Vote",
   "ru": "Голосование о международных санкциях"
+ },
+ "un_vote.1.t_seabed_conservation": {
+  "en": "Deep Seabed Conservation Convention Vote",
+  "ru": "Голосование по Конвенции о сохранении глубоководного морского дна"
  },
  "un_vote.1.t_space": {
   "en": "Space Cooperation Resolution Vote",
@@ -29934,6 +30890,14 @@
  "un_vote.2.d_sanctions_passed_vetoed": {
   "en": "The sanctions resolution carried the General Assembly by simple majority and was vetoed in the [concept_un_security_council]. What remains is voluntary: members may apply measures of their own, nobody enforces them for the Assembly, and [SCOPE.sCountry('un_vote_target').GetName]'s trade and standing suffer less, for five years.",
   "ru": "Резолюция о санкциях прошла в Генеральной Ассамблее простым большинством и была заблокирована вето в [Concept('concept_un_security_council','Совете Безопасности')]. Остаются добровольные меры: члены могут применять свои собственные, никто не обеспечивает их от имени Ассамблеи, и торговля и положение страны [SCOPE.sCountry('un_vote_target').GetName] страдают меньше, в течение пяти лет."
+ },
+ "un_vote.2.d_seabed_conservation_failed": {
+  "en": "The Deep Seabed Conservation Convention has failed to pass the General Assembly. Every basin stays open to new seabed licenses, whatever the fisheries pay.",
+  "ru": "Конвенция о сохранении глубоководного морского дна не прошла в Генеральной Ассамблее. Все бассейны остаются открытыми для новых лицензий на морское дно, чего бы ни стоило рыболовству."
+ },
+ "un_vote.2.d_seabed_conservation_passed": {
+  "en": "The General Assembly has adopted the Deep Seabed Conservation Convention, under the International Seabed Authority. Ratifying members take no new seabed licenses in a basin whose fishing cost is over 5%.",
+  "ru": "Генеральная Ассамблея приняла Конвенцию о сохранении глубоководного морского дна под эгидой Международного органа по морскому дну. Ратифицировавшие её члены не принимают новых лицензий на морское дно в бассейне, где ущерб рыболовству превышает 5%."
  },
  "un_vote.2.d_space_failed": {
   "en": "The Space Cooperation Resolution has failed to pass the General Assembly. The leading power in space is under no obligation to share its progress.",

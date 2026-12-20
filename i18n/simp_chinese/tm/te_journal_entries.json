@@ -64,8 +64,8 @@
   "zh": "模式"
  },
  "je_ch_board_head_model_tt": {
-  "en": "Its political model at the last recount, in the colors of Political Models of the World below. Hover a swatch for the model's name and the laws behind it.",
-  "zh": "该国在上一次重新统计时的政治模式，以下方“世界政治模式”的颜色表示。将鼠标悬停在色块上可查看模式名称及其背后的法律。"
+  "en": "Its political model at the last recount, in the colors of the Political Models section. Hover a swatch for the model's name and the laws behind it.",
+  "zh": "该国在上一次重新统计时的政治模式，以“政治模式”部分的颜色表示。将鼠标悬停在色块上可查看模式名称及其背后的法律。"
  },
  "je_ch_board_head_rank_tt": {
   "en": "Place at the last recount. The arrow marks the country's own row.",
@@ -76,8 +76,8 @@
   "zh": "[Concept('concept_cultural_pull_share','份额')]"
  },
  "je_ch_how_benchmark": {
-  "en": "A country with this journal entry whose share trails the leading cultural power's by more than a few points carries the [concept_foreign_cultural_benchmark]: its people measure their government against the leader's, and [concept_legitimacy] falls. The wider the gap, the larger the loss. The leader never carries it. While we do, the overview shows it.",
-  "zh": "拥有此日志条目的国家，若份额落后于领先文化强国数个百分点以上，就会背负[concept_foreign_cultural_benchmark]：其人民会拿本国政府与领先者的政府相比，[concept_legitimacy]随之下降。差距越大，损失越大。领先者自身不会背负。当我们背负它时，概览会显示出来。"
+  "en": "A country with this journal entry whose share trails that of its [concept_ch_benchmark_power] by more than a few points carries the [concept_foreign_cultural_benchmark]: its people measure their government against that power's, and [concept_legitimacy] falls. The wider the gap, the larger the loss. The world's leader never carries it. While we do, the overview shows it. The loss is multiplied by that power's [concept_ch_reach] into the country, which a shared language raises most.",
+  "zh": "拥有此日志条目的国家，若份额落后于其[concept_ch_benchmark_power]数个百分点以上，就会背负[concept_foreign_cultural_benchmark]：其人民会拿本国政府与该强国的政府相比，[concept_legitimacy]随之下降。差距越大，损失越大。世界领先者自身不会背负。当我们背负它时，概览会显示出来。损失会乘以该强国对本国的[concept_ch_reach]，共同语言对其提升最大。"
  },
  "je_ch_how_board": {
   "en": "The ten countries with the largest [concept_cultural_pull_share] are listed here. The list is recounted about twice a year and after every war. Each row shows the country's share, its change since its own share at the recount before, and its political model as a swatch whose hover names it. Hover a row for that country's components at the recount, which add up to its Raw Score. The arrow marks us. Outside the top ten, our own rank follows the list.",
@@ -100,8 +100,8 @@
   "zh": "经费和每一个项目都需要[GetLawType('law_ministry_of_culture').GetName]。如果它被废除，经费会降为零，所有项目将在下一次月度更新时停止。每增加一档经费，就增加吸引力，并带来每周成本，该成本随我们的GDP增长，上限则随[GetInstitutionType('institution_ministry_of_culture').GetName]每提高一级投入等级而提高一点，[GetTechnology('mass_media').GetName]和[GetTechnology('television').GetName]同样如此。项目会一直运行，直到我们终止它们，全球媒体宣传和文化保护主义互相排斥。将鼠标悬停在项目名称上可查看其运行期间的收益，悬停在按钮上可查看它会带来什么变化以及还缺少什么。"
  },
  "je_ch_how_pull": {
-  "en": "Each line is one of the [concept_cultural_pull_components]. Hover its name for how it is scored. Lines that add nothing are left out. Their sum, raised by the [Concept('concept_ch_modifier_bonus','Pull Multiplier')], is our [concept_cultural_pull_raw_score].",
-  "zh": "每一行是一项[concept_cultural_pull_components]。悬停其名称可查看它的评分方式。没有贡献的行不会显示。它们的总和乘以[Concept('concept_ch_modifier_bonus','吸引力倍率')]，就是我们的[concept_cultural_pull_raw_score]。"
+  "en": "Each line is one of the [concept_cultural_pull_components]. Hover its name for how it is scored. Lines that add nothing are left out. Their sum, raised by the [Concept('concept_ch_modifier_bonus','Pull Multiplier')], is our [concept_cultural_pull_raw_score]. The multiplier includes our [concept_ch_audience].",
+  "zh": "每一行是一项[concept_cultural_pull_components]。悬停其名称可查看它的评分方式。没有贡献的行不会显示。它们的总和乘以[Concept('concept_ch_modifier_bonus','吸引力倍率')]，就是我们的[concept_cultural_pull_raw_score]。该倍率包含我们的[concept_ch_audience]。"
  },
  "je_ch_how_share": {
   "en": "Our [concept_cultural_pull_share] is our raw [concept_cultural_pull] as a percentage of every country's raw pull added together, so it stays meaningful as the world grows. Other countries' pull is recounted about twice a year and after every war, while ours counts as it stands, so the share can step without our own output changing. The share sets our [concept_ch_influence_tier] and the strength of the Cultural Hegemony modifier. The arrow beside it compares this month's reading with last month's.",
@@ -139,9 +139,13 @@
   "en": "#R Benchmark#!",
   "zh": "#R 基准#!"
  },
+ "je_ch_ov_benchmark_power_line": {
+  "en": "[concept_ch_benchmark_power]: #v [Country.MakeScope.Var('ch_benchmark_power').GetCountry.GetName]#!, with #v [Country.MakeScope.ScriptValue('ch_benchmark_share')|1]%#! of world culture",
+  "zh": "[concept_ch_benchmark_power]：#v [Country.MakeScope.Var('ch_benchmark_power').GetCountry.GetName]#!，占世界文化的#v [Country.MakeScope.ScriptValue('ch_benchmark_share')|1]%#!"
+ },
  "je_ch_ov_benchmark_tt": {
-  "en": "#title [concept_foreign_cultural_benchmark]#!\\nThe country trails the leading cultural power, and its people measure their government against it.\\nStrength: #v ×[Country.MakeScope.ScriptValue('ch_benchmark_applied_display')|2]#!\\n#R -[Country.MakeScope.ScriptValue('ch_benchmark_legitimacy_display')|2]#! [concept_legitimacy]",
-  "zh": "#title [concept_foreign_cultural_benchmark]#!\\n该国落后于领先文化强国，其人民拿本国政府与之相比。\\n强度：#v ×[Country.MakeScope.ScriptValue('ch_benchmark_applied_display')|2]#!\\n#R -[Country.MakeScope.ScriptValue('ch_benchmark_legitimacy_display')|2]#! [concept_legitimacy]"
+  "en": "#title [concept_foreign_cultural_benchmark]#!\\nThe country trails its [concept_ch_benchmark_power], and its people measure their government against it.[AddLocalizationIf( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_has_benchmark_power'), '(CFixedPoint)1' ), 'te_tt_newline' )][AddLocalizationIf( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_has_benchmark_power'), '(CFixedPoint)1' ), 'je_ch_ov_benchmark_power_line' )]\\nStrength: #v ×[Country.MakeScope.ScriptValue('ch_benchmark_applied_display')|2]#!\\n#R -[Country.MakeScope.ScriptValue('ch_benchmark_legitimacy_display')|2]#! [concept_legitimacy]\\n[concept_ch_reach] of that power here: #v ×[Country.MakeScope.ScriptValue('ch_benchmark_reach_display')|2]#!",
+  "zh": "#title [concept_foreign_cultural_benchmark]#!\\n该国落后于其[concept_ch_benchmark_power]，其人民拿本国政府与之相比。[AddLocalizationIf( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_has_benchmark_power'), '(CFixedPoint)1' ), 'te_tt_newline' )][AddLocalizationIf( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_has_benchmark_power'), '(CFixedPoint)1' ), 'je_ch_ov_benchmark_power_line' )]\\n强度：#v ×[Country.MakeScope.ScriptValue('ch_benchmark_applied_display')|2]#!\\n#R -[Country.MakeScope.ScriptValue('ch_benchmark_legitimacy_display')|2]#! [concept_legitimacy]\\n该强国在此的[concept_ch_reach]：#v ×[Country.MakeScope.ScriptValue('ch_benchmark_reach_display')|2]#!"
  },
  "je_ch_ov_bonus_active": {
   "en": "Active",
@@ -164,8 +168,8 @@
   "zh": "强度 #v ×[Country.MakeScope.ScriptValue('ch_bonus_strength_display')|1]#!"
  },
  "je_ch_ov_bonus_tt_list": {
-  "en": "#title $je_ch_ov_bonus_label$#!\\nThe $cultural_hegemony_effect$ modifier at #v ×[Country.MakeScope.ScriptValue('ch_bonus_strength_display')|1]#!, the country's [concept_cultural_pull_share] at the last monthly update:\\n$country_mass_migration_attraction_mult$: [Country.MakeScope.ScriptValue('ch_bonus_country_mass_migration_attraction_mult_display')|+=1%]\\n$goods_output_tourism_mult$: [Country.MakeScope.ScriptValue('ch_bonus_goods_output_tourism_mult_display')|+=1%]\\n$goods_trade_advantage_fine_art_mult$: [Country.MakeScope.ScriptValue('ch_bonus_goods_trade_advantage_fine_art_mult_display')|+=1%]\\n$country_loyalists_from_legitimacy_mult$: [Country.MakeScope.ScriptValue('ch_bonus_country_loyalists_from_legitimacy_mult_display')|+=1%]\\n$country_leverage_generation_mult$: [Country.MakeScope.ScriptValue('ch_bonus_country_leverage_generation_mult_display')|+=1%]\\n$country_diplomatic_reputation_add$: [Country.MakeScope.ScriptValue('ch_bonus_country_diplomatic_reputation_add_display')|+=1]\\n$country_infamy_decay_mult$: [Country.MakeScope.ScriptValue('ch_bonus_country_infamy_decay_mult_display')|+=1%]\\n$state_assimilation_mult$: [Country.MakeScope.ScriptValue('ch_bonus_state_assimilation_mult_display')|+=1%]",
-  "zh": "#title $je_ch_ov_bonus_label$#!\\n$cultural_hegemony_effect$修正，强度为#v ×[Country.MakeScope.ScriptValue('ch_bonus_strength_display')|1]#!，取自该国上一次月度更新时的[concept_cultural_pull_share]：\\n$country_mass_migration_attraction_mult$：[Country.MakeScope.ScriptValue('ch_bonus_country_mass_migration_attraction_mult_display')|+=1%]\\n$goods_output_tourism_mult$：[Country.MakeScope.ScriptValue('ch_bonus_goods_output_tourism_mult_display')|+=1%]\\n$goods_trade_advantage_fine_art_mult$：[Country.MakeScope.ScriptValue('ch_bonus_goods_trade_advantage_fine_art_mult_display')|+=1%]\\n$country_loyalists_from_legitimacy_mult$：[Country.MakeScope.ScriptValue('ch_bonus_country_loyalists_from_legitimacy_mult_display')|+=1%]\\n$country_leverage_generation_mult$：[Country.MakeScope.ScriptValue('ch_bonus_country_leverage_generation_mult_display')|+=1%]\\n$country_diplomatic_reputation_add$：[Country.MakeScope.ScriptValue('ch_bonus_country_diplomatic_reputation_add_display')|+=1]\\n$country_infamy_decay_mult$：[Country.MakeScope.ScriptValue('ch_bonus_country_infamy_decay_mult_display')|+=1%]\\n$state_assimilation_mult$：[Country.MakeScope.ScriptValue('ch_bonus_state_assimilation_mult_display')|+=1%]"
+  "en": "#title $je_ch_ov_bonus_label$#!\\nThe $cultural_hegemony_effect$ modifier at #v ×[Country.MakeScope.ScriptValue('ch_bonus_strength_display')|1]#!, the country's [concept_cultural_pull_share] at the last monthly update:\\n$country_mass_migration_attraction_mult$: [Country.MakeScope.ScriptValue('ch_bonus_country_mass_migration_attraction_mult_display')|+=1%]\\n$goods_output_tourism_mult$: [Country.MakeScope.ScriptValue('ch_bonus_goods_output_tourism_mult_display')|+=1%]\\n$country_loyalists_from_legitimacy_mult$: [Country.MakeScope.ScriptValue('ch_bonus_country_loyalists_from_legitimacy_mult_display')|+=1%]\\n$country_leverage_generation_mult$: [Country.MakeScope.ScriptValue('ch_bonus_country_leverage_generation_mult_display')|+=1%]\\n$country_diplomatic_reputation_add$: [Country.MakeScope.ScriptValue('ch_bonus_country_diplomatic_reputation_add_display')|+=1]\\n$country_infamy_decay_mult$: [Country.MakeScope.ScriptValue('ch_bonus_country_infamy_decay_mult_display')|+=1%]\\n$state_assimilation_mult$: [Country.MakeScope.ScriptValue('ch_bonus_state_assimilation_mult_display')|+=1%]",
+  "zh": "#title $je_ch_ov_bonus_label$#!\\n$cultural_hegemony_effect$修正，强度为#v ×[Country.MakeScope.ScriptValue('ch_bonus_strength_display')|1]#!，取自该国上一次月度更新时的[concept_cultural_pull_share]：\\n$country_mass_migration_attraction_mult$：[Country.MakeScope.ScriptValue('ch_bonus_country_mass_migration_attraction_mult_display')|+=1%]\\n$goods_output_tourism_mult$：[Country.MakeScope.ScriptValue('ch_bonus_goods_output_tourism_mult_display')|+=1%]\\n$country_loyalists_from_legitimacy_mult$：[Country.MakeScope.ScriptValue('ch_bonus_country_loyalists_from_legitimacy_mult_display')|+=1%]\\n$country_leverage_generation_mult$：[Country.MakeScope.ScriptValue('ch_bonus_country_leverage_generation_mult_display')|+=1%]\\n$country_diplomatic_reputation_add$：[Country.MakeScope.ScriptValue('ch_bonus_country_diplomatic_reputation_add_display')|+=1]\\n$country_infamy_decay_mult$：[Country.MakeScope.ScriptValue('ch_bonus_country_infamy_decay_mult_display')|+=1%]\\n$state_assimilation_mult$：[Country.MakeScope.ScriptValue('ch_bonus_state_assimilation_mult_display')|+=1%]"
  },
  "je_ch_ov_bonus_tt_none": {
   "en": "#title $je_ch_ov_bonus_label$#!\\nNone until the country's [concept_cultural_pull_share] reaches 1%.",
@@ -256,12 +260,12 @@
   "zh": "#R 没有部门#!"
  },
  "je_ch_ov_prog_running": {
-  "en": "#v [Country.MakeScope.ScriptValue('ch_prog_count_display')|0]#! of 5 Running",
-  "zh": "运行中：#v [Country.MakeScope.ScriptValue('ch_prog_count_display')|0]#!/5"
+  "en": "#v [Country.MakeScope.ScriptValue('ch_prog_count_display')|0]#! of #v [Country.MakeScope.ScriptValue('ch_prog_max_display')|0]#! Running",
+  "zh": "运行中：#v [Country.MakeScope.ScriptValue('ch_prog_count_display')|0]#!/#v [Country.MakeScope.ScriptValue('ch_prog_max_display')|0]#!"
  },
  "je_ch_ov_prog_tt_list": {
-  "en": "#title $je_ch_widget_programmes_header$#!\\n$je_ch_widget_prog_outreach$: $je_ch_widget_prog_outreach_status$\\n$je_ch_widget_prog_institutes$: $je_ch_widget_prog_institutes_status$\\n$je_ch_widget_prog_media$: $je_ch_widget_prog_media_status$\\n$je_ch_widget_prog_protectionism$: $je_ch_widget_prog_protectionism_status$\\n$je_ch_widget_prog_sponsor_orgs$: $je_ch_widget_prog_sponsor_orgs_status$\\nFunding: #v [Country.MakeScope.ScriptValue('ch_program_funding_level_display')|0]#! of #v [Country.MakeScope.ScriptValue('ch_program_funding_cap_display')|0]#!, @money!#R [Country.MakeScope.ScriptValue('ch_program_funding_total_cost_display')|D]#!/week",
-  "zh": "#title $je_ch_widget_programmes_header$#!\\n$je_ch_widget_prog_outreach$：$je_ch_widget_prog_outreach_status$\\n$je_ch_widget_prog_institutes$：$je_ch_widget_prog_institutes_status$\\n$je_ch_widget_prog_media$：$je_ch_widget_prog_media_status$\\n$je_ch_widget_prog_protectionism$：$je_ch_widget_prog_protectionism_status$\\n$je_ch_widget_prog_sponsor_orgs$：$je_ch_widget_prog_sponsor_orgs_status$\\n经费：#v [Country.MakeScope.ScriptValue('ch_program_funding_level_display')|0]#!／#v [Country.MakeScope.ScriptValue('ch_program_funding_cap_display')|0]#!，@money!#R [Country.MakeScope.ScriptValue('ch_program_funding_total_cost_display')|D]#!/周"
+  "en": "#title $je_ch_widget_programmes_header$#!\\n$je_ch_widget_prog_outreach$: $je_ch_widget_prog_outreach_status$\\n$je_ch_widget_prog_media$: $je_ch_widget_prog_media_status$\\n$je_ch_widget_prog_protectionism$: $je_ch_widget_prog_protectionism_status$\\n$je_ch_widget_prog_sponsor_orgs$: $je_ch_widget_prog_sponsor_orgs_status$\\nFunding: #v [Country.MakeScope.ScriptValue('ch_program_funding_level_display')|0]#! of #v [Country.MakeScope.ScriptValue('ch_program_funding_cap_display')|0]#!, @money!#R [Country.MakeScope.ScriptValue('ch_program_funding_total_cost_display')|D]#!/week",
+  "zh": "#title $je_ch_widget_programmes_header$#!\\n$je_ch_widget_prog_outreach$：$je_ch_widget_prog_outreach_status$\\n$je_ch_widget_prog_media$：$je_ch_widget_prog_media_status$\\n$je_ch_widget_prog_protectionism$：$je_ch_widget_prog_protectionism_status$\\n$je_ch_widget_prog_sponsor_orgs$：$je_ch_widget_prog_sponsor_orgs_status$\\n经费：#v [Country.MakeScope.ScriptValue('ch_program_funding_level_display')|0]#!／#v [Country.MakeScope.ScriptValue('ch_program_funding_cap_display')|0]#!，@money!#R [Country.MakeScope.ScriptValue('ch_program_funding_total_cost_display')|D]#!/周"
  },
  "je_ch_ov_rank_label": {
   "en": "World Rank",
@@ -307,10 +311,6 @@
   "en": "The highest tier.",
   "zh": "最高层级。"
  },
- "je_ch_prog_institutes_tt": {
-  "en": "#title $je_ch_widget_prog_institutes$#!\\nWhile it runs:\\n[GetStaticModifier('ch_cultural_institutes_program').GetDesc]",
-  "zh": "#title $je_ch_widget_prog_institutes$#!\\n运行期间：\\n[GetStaticModifier('ch_cultural_institutes_program').GetDesc]"
- },
  "je_ch_prog_media_tt": {
   "en": "#title $je_ch_widget_prog_media$#!\\nWhile it runs:\\n[GetStaticModifier('ch_global_media_campaign').GetDesc]",
   "zh": "#title $je_ch_widget_prog_media$#!\\n运行期间：\\n[GetStaticModifier('ch_global_media_campaign').GetDesc]"
@@ -328,20 +328,144 @@
   "zh": "#title $je_ch_widget_prog_protectionism$#!\\n运行期间：\\n[GetStaticModifier('ch_cultural_protectionism_program').GetDesc]"
  },
  "je_ch_prog_sponsor_orgs_tt": {
-  "en": "#title $je_ch_widget_prog_sponsor_orgs$#!\\n$ch_policy_sponsor_orgs_does_tt$\\nOrganizations backed now: #v [Country.MakeScope.ScriptValue('ch_sponsor_orgs_count')|0]#!\\nRequires the Private Actors rule. Costs one funding step's money a week while it runs.",
-  "zh": "#title $je_ch_widget_prog_sponsor_orgs$#!\\n$ch_policy_sponsor_orgs_does_tt$\\n当前资助的组织：#v [Country.MakeScope.ScriptValue('ch_sponsor_orgs_count')|0]#!\\n需要启用民间势力规则。运行期间每周花费相当于一档经费的资金。"
+  "en": "#title $je_ch_widget_prog_sponsor_orgs$#!\\n$ch_policy_sponsor_orgs_does_tt$\\nOrganizations backed now: #v [Country.MakeScope.ScriptValue('ch_sponsor_orgs_count')|0]#!\\nRequires the Private Actors rule. While it runs it costs one funding step's money a week and:\\n[GetStaticModifier('ch_sponsor_orgs_influence').GetDesc]",
+  "zh": "#title $je_ch_widget_prog_sponsor_orgs$#!\\n$ch_policy_sponsor_orgs_does_tt$\\n当前资助的组织：#v [Country.MakeScope.ScriptValue('ch_sponsor_orgs_count')|0]#!\\n需要启用民间势力规则。运行期间每周花费相当于一档经费的资金，并且：\\n[GetStaticModifier('ch_sponsor_orgs_influence').GetDesc]"
+ },
+ "je_ch_softpower_abroad_note": {
+  "en": "#lore Charm Offensive, Champion a Movement, Scholarships and Court a Bloc Member are launched from the target country's diplomatic actions. One of each runs at a time, for five years.#!",
+  "zh": "#lore “魅力攻势”“扶持运动”“奖学金”和“拉拢集团成员”均通过目标国的外交行动发起。每种同一时间只能进行一项，持续五年。#!"
+ },
+ "je_ch_softpower_act_accord": {
+  "en": "Cultural Accord",
+  "zh": "文化协定"
+ },
+ "je_ch_softpower_act_accord_tt": {
+  "en": "#title Cultural Accord#!\\nThe [concept_power_bloc] gains #v 1#! [concept_power_bloc_mandate] at once, while it holds fewer than #v 5#!.\\nOnly the bloc's leader can sign one, and the next waits ten years.\\nCosts #v 400#! [concept_ch_soft_power].",
+  "zh": "#title 文化协定#!\\n[concept_power_bloc]立即获得#v 1#!项[concept_power_bloc_mandate]，前提是其持有的不足#v 5#!项。\\n只有集团领袖才能签订，下一次要等十年。\\n花费#v 400#!点[concept_ch_soft_power]。"
+ },
+ "je_ch_softpower_act_festival": {
+  "en": "Bloc Cultural Festival",
+  "zh": "集团文化节"
+ },
+ "je_ch_softpower_act_festival_tt": {
+  "en": "#title Bloc Cultural Festival#!\\nFor five years, on the [concept_power_bloc]:\\n[GetStaticModifier('ch_bloc_festival').GetDesc]\\nFor two years, in the capital:\\n[GetStaticModifier('ch_festival_capital').GetDesc]\\nAny member of a bloc can hold one. Another member's festival restarts the five years rather than adding to them.\\nCosts #v 200#! [concept_ch_soft_power].",
+  "zh": "#title 集团文化节#!\\n五年内，对[concept_power_bloc]：\\n[GetStaticModifier('ch_bloc_festival').GetDesc]\\n两年内，对首都：\\n[GetStaticModifier('ch_festival_capital').GetDesc]\\n任何集团成员都可以举办。另一成员举办的文化节会使这五年重新计时，而不是叠加。\\n花费#v 200#!点[concept_ch_soft_power]。"
+ },
+ "je_ch_softpower_act_rally": {
+  "en": "Rally the Assembly",
+  "zh": "召集议会"
+ },
+ "je_ch_softpower_act_rally_tt": {
+  "en": "#title Rally the Assembly#!\\nFor five years:\\n[GetStaticModifier('ch_rally_assembly').GetDesc]\\nCosts #v 150#! [concept_ch_soft_power].",
+  "zh": "#title 召集议会#!\\n五年内：\\n[GetStaticModifier('ch_rally_assembly').GetDesc]\\n花费#v 150#!点[concept_ch_soft_power]。"
+ },
+ "je_ch_softpower_act_rehabilitation": {
+  "en": "Rehabilitation",
+  "zh": "平反昭雪"
+ },
+ "je_ch_softpower_act_rehabilitation_tt": {
+  "en": "#title Rehabilitation#!\\n10% of current infamy goes at once.\\nFor five years:\\n[GetStaticModifier('ch_rehabilitation').GetDesc]\\nCosts #v 300#! [concept_ch_soft_power].",
+  "zh": "#title 平反昭雪#!\\n立即消除当前恶名的10%。\\n五年内：\\n[GetStaticModifier('ch_rehabilitation').GetDesc]\\n花费#v 300#!点[concept_ch_soft_power]。"
+ },
+ "je_ch_softpower_act_renaissance": {
+  "en": "Cultural Renaissance",
+  "zh": "文化复兴"
+ },
+ "je_ch_softpower_act_renaissance_tt": {
+  "en": "#title Cultural Renaissance#!\\nFor five years the [concept_foreign_cultural_benchmark] costs half the legitimacy, and [concept_ch_establishment] rises twice as fast.\\nCosts #v 250#! [concept_ch_soft_power].",
+  "zh": "#title 文化复兴#!\\n五年内，[concept_foreign_cultural_benchmark]造成的合法性损失减半，[concept_ch_establishment]上升速度翻倍。\\n花费#v 250#!点[concept_ch_soft_power]。"
+ },
+ "je_ch_softpower_institutes": {
+  "en": "[Concept('concept_ch_institute','Cultural Institutes')] abroad: #v [Country.MakeScope.ScriptValue('ch_institute_count_value')|0]#! of #v [Country.MakeScope.ScriptValue('ch_institute_slots')|0]#!",
+  "zh": "海外[Concept('concept_ch_institute','文化机构')]：#v [Country.MakeScope.ScriptValue('ch_institute_count_value')|0]#!／#v [Country.MakeScope.ScriptValue('ch_institute_slots')|0]#!"
+ },
+ "je_ch_softpower_institutes_tt": {
+  "en": "#title [Concept('concept_ch_institute','Cultural Institutes')]#!\\nOpen one from another country's diplomatic actions. Each takes 50 [concept_influence] while it stands and adds 3% to the Pull Multiplier.\\nThe [GetLawType('law_ministry_of_culture').GetName] allows two, and its institution one more at each of levels 3 and 5.",
+  "zh": "#title [Concept('concept_ch_institute','文化机构')]#!\\n从另一国的外交行动中开设。每家存续期间占用50点[concept_influence]，并使吸引力倍率提高3%。\\n[GetLawType('law_ministry_of_culture').GetName]允许开设两家，其机构在3级和5级时各多允许一家。"
+ },
+ "je_ch_softpower_needs_ministry": {
+  "en": "Soft Power requires [GetLawType('law_ministry_of_culture').GetName].",
+  "zh": "软实力需要[GetLawType('law_ministry_of_culture').GetName]。"
+ },
+ "je_ch_softpower_running_champion": {
+  "en": "Champion a Movement: [Country.MakeScope.Var('ch_act_champion_target').GetCountry.GetName]",
+  "zh": "扶持运动：[Country.MakeScope.Var('ch_act_champion_target').GetCountry.GetName]"
+ },
+ "je_ch_softpower_running_charm": {
+  "en": "Charm Offensive: [Country.MakeScope.Var('ch_act_charm_target').GetCountry.GetName]",
+  "zh": "魅力攻势：[Country.MakeScope.Var('ch_act_charm_target').GetCountry.GetName]"
+ },
+ "je_ch_softpower_running_court": {
+  "en": "Court a Bloc Member: [Country.MakeScope.Var('ch_act_court_target').GetCountry.GetName]",
+  "zh": "拉拢集团成员：[Country.MakeScope.Var('ch_act_court_target').GetCountry.GetName]"
+ },
+ "je_ch_softpower_running_scholarships": {
+  "en": "Scholarships: [Country.MakeScope.Var('ch_act_scholarships_target').GetCountry.GetName]",
+  "zh": "奖学金：[Country.MakeScope.Var('ch_act_scholarships_target').GetCountry.GetName]"
+ },
+ "je_ch_softpower_stock": {
+  "en": "[concept_ch_soft_power]: #v [Country.MakeScope.ScriptValue('ch_soft_power_display')|0]#! of #v [Country.MakeScope.ScriptValue('ch_soft_power_cap_display')|0]#!, #v [Country.MakeScope.ScriptValue('ch_soft_power_income_display')|+=1]#! a month",
+  "zh": "[concept_ch_soft_power]：#v [Country.MakeScope.ScriptValue('ch_soft_power_display')|0]#!/#v [Country.MakeScope.ScriptValue('ch_soft_power_cap_display')|0]#!，每月#v [Country.MakeScope.ScriptValue('ch_soft_power_income_display')|+=1]#!"
+ },
+ "je_ch_softpower_stock_tt": {
+  "en": "#title [concept_ch_soft_power]#!\\nMonthly income is 2 plus the cultural share in points. Art, Tourism and Digital Culture each add up to 1 while chosen as a [concept_ch_specialty], by their [concept_ch_fit]. A [concept_ch_signature] doubles it. Infamy above 25 halves it.\\nThe stock holds three years of income, and at least 100. A full stock earns nothing.",
+  "zh": "#title [concept_ch_soft_power]#!\\n每月收入为2加上文化份额的百分点数。艺术、旅游和数字文化被选为[concept_ch_specialty]时，各依其[concept_ch_fit]最多再加1。[concept_ch_signature]使其翻倍。恶名高于25时减半。\\n储备上限为三年的收入，且至少为100。储备已满则不再增加。"
+ },
+ "je_ch_sp_no_ministry": {
+  "en": "Without [GetLawType('law_ministry_of_culture').GetName], [concept_ch_establishment] rises at half speed.",
+  "zh": "没有[GetLawType('law_ministry_of_culture').GetName]时，[concept_ch_establishment]以半速上升。"
+ },
+ "je_ch_sp_world_header": {
+  "en": "World Specialties",
+  "zh": "世界专长"
+ },
+ "je_ch_we_boycott_label": {
+  "en": "Call a Boycott",
+  "zh": "发起抵制"
+ },
+ "je_ch_we_boycott_label_tt": {
+  "en": "A country at war, under a truce or in a rivalry with the host of a [concept_ch_world_event] can call a boycott of it.",
+  "zh": "与[concept_ch_world_event]的主办国处于战争、停战协议或敌对关系中的国家，可以发起对其的抵制。"
+ },
+ "je_ch_we_cup_row_tt": {
+  "en": "#title $ch_we_cup_name$#!\\nA [concept_ch_world_event], called every 4 years once any country knows Television, two years off the Olympic Games. [concept_ch_fit] in Sport and Music strengthens a bid.\\nEvery country that sends a team gains a little [concept_prestige] for four years.\\n[Country.GetCustom('ch_we_cup_last_host_text')]",
+  "zh": "#title $ch_we_cup_name$#!\\n一项[concept_ch_world_event]，任何国家掌握电视科技后每4年召开一次，与奥林匹克运动会错开两年。体育和音乐方面的[concept_ch_fit]会提高竞标的几率。\\n每个派出队伍的国家会在四年内获得少量[concept_prestige]。\\n[Country.GetCustom('ch_we_cup_last_host_text')]"
+ },
+ "je_ch_we_fair_row_tt": {
+  "en": "#title $ch_we_fair_name$#!\\nA [concept_ch_world_event], called every 5 years. [concept_ch_fit] in Industry, Science and Art strengthens a bid.\\n[Country.GetCustom('ch_we_fair_last_host_text')]",
+  "zh": "#title $ch_we_fair_name$#!\\n一项[concept_ch_world_event]，每5年召开一次。工业、科学和艺术方面的[concept_ch_fit]会提高竞标的几率。\\n[Country.GetCustom('ch_we_fair_last_host_text')]"
+ },
+ "je_ch_we_games_row_tt": {
+  "en": "#title $ch_we_games_name$#!\\nA [concept_ch_world_event], called every 4 years once any country knows Mass Media. [concept_ch_fit] in Sport and Prosperity strengthens a bid.\\nEvery country that sends a team gains a little [concept_prestige] for four years.\\n[Country.GetCustom('ch_we_games_last_host_text')]",
+  "zh": "#title $ch_we_games_name$#!\\n一项[concept_ch_world_event]，任何国家掌握大众传媒科技后每4年召开一次。体育和繁荣方面的[concept_ch_fit]会提高竞标的几率。\\n每个派出队伍的国家会在四年内获得少量[concept_prestige]。\\n[Country.GetCustom('ch_we_games_last_host_text')]"
+ },
+ "je_ch_we_pull_line": {
+  "en": "Raw [concept_cultural_pull] from events hosted: #v +[Country.MakeScope.ScriptValue('ch_we_pull_value')|1]#!",
+  "zh": "举办事件带来的原始[concept_cultural_pull]：#v +[Country.MakeScope.ScriptValue('ch_we_pull_value')|1]#!"
+ },
+ "je_ch_we_pull_line_tt": {
+  "en": "A host's year adds raw [concept_cultural_pull]: 15, less after boycotts and setbacks. Each recount takes 2 off what is left.",
+  "zh": "主办国举办之年增加原始[concept_cultural_pull]：15，抵制和挫折会使其减少。每次重新统计会从剩余部分中扣除2。"
+ },
+ "je_ch_we_standing_label": {
+  "en": "Standing Instruction",
+  "zh": "常设指令"
+ },
+ "je_ch_we_standing_label_tt": {
+  "en": "What the country does when bids are called for this event. Under Ask Me an event offers the choice. Under Modest Bid a modest bid is placed whenever the [concept_ch_soft_power] is there. Under Never the call passes.",
+  "zh": "该国在召集这一事件竞标时的做法。选择“询问我”时，事件会提供选项。选择“适度出价”时，只要有[concept_ch_soft_power]，就会出一份适度的标价。选择“从不”时，则直接放弃。"
  },
  "je_ch_widget_bd_art_dr_tt": {
-  "en": "#title [concept_ch_art_production]#!\\nShare of the world's fine-art output, #v [Country.MakeScope.ScriptValue('country_art_share_pct_display')|1]%#!, counts as #v [Country.MakeScope.ScriptValue('country_art_share_pct_diminished_display')|1]%#! after [concept_ch_art_diminishing_returns].\\n$country_cultural_hegemony_art_mult$: [Country.MakeScope.ScriptValue('ch_art_mult_pct_display')|+=0]%\\n#lore The bar is full at [Country.MakeScope.ScriptValue('ch_bar_art_max')|0].#!",
-  "zh": "#title [concept_ch_art_production]#!\\n占世界艺术产出的份额为#v [Country.MakeScope.ScriptValue('country_art_share_pct_display')|1]%#!，经[concept_ch_art_diminishing_returns]后按#v [Country.MakeScope.ScriptValue('country_art_share_pct_diminished_display')|1]%#!计算。\\n$country_cultural_hegemony_art_mult$：[Country.MakeScope.ScriptValue('ch_art_mult_pct_display')|+=0]%\\n#lore 进度条在[Country.MakeScope.ScriptValue('ch_bar_art_max')|0]时满格。#!"
+  "en": "#title [concept_ch_art_production]#!\\nFine art made: [Country.MakeScope.ScriptValue('country_fine_art_production_display')|K] of the world's [Country.MakeScope.ScriptValue('global_fine_art_production_display')|K], a share of #v [Country.MakeScope.ScriptValue('country_art_share_pct_display')|1]%#!. It counts as #v [Country.MakeScope.ScriptValue('country_art_share_pct_diminished_display')|1]%#! after [concept_ch_art_diminishing_returns]. This gives #v [Country.MakeScope.ScriptValue('cultural_pull_from_art_production_term_display')|1]#!.\\nFine art exported: [Country.MakeScope.ScriptValue('country_fine_art_exports_display')|K] of the world's [Country.MakeScope.ScriptValue('global_fine_art_exports_display')|K], a share of #v [Country.MakeScope.ScriptValue('country_art_export_share_pct_display')|1]%#!. This gives #v [Country.MakeScope.ScriptValue('cultural_pull_from_art_export_term_display')|1]#!.\\n$country_cultural_hegemony_art_mult$: [Country.MakeScope.ScriptValue('ch_art_mult_pct_display')|+=0]%\\n#lore The bar is full at [Country.MakeScope.ScriptValue('ch_bar_art_max')|0].#!",
+  "zh": "#title [concept_ch_art_production]#!\\n所产艺术品：[Country.MakeScope.ScriptValue('country_fine_art_production_display')|K]，占世界的[Country.MakeScope.ScriptValue('global_fine_art_production_display')|K]，份额为#v [Country.MakeScope.ScriptValue('country_art_share_pct_display')|1]%#!。经[concept_ch_art_diminishing_returns]后，按#v [Country.MakeScope.ScriptValue('country_art_share_pct_diminished_display')|1]%#!计算。由此获得#v [Country.MakeScope.ScriptValue('cultural_pull_from_art_production_term_display')|1]#!。\\n出口艺术品：[Country.MakeScope.ScriptValue('country_fine_art_exports_display')|K]，占世界的[Country.MakeScope.ScriptValue('global_fine_art_exports_display')|K]，份额为#v [Country.MakeScope.ScriptValue('country_art_export_share_pct_display')|1]%#!。由此获得#v [Country.MakeScope.ScriptValue('cultural_pull_from_art_export_term_display')|1]#!。\\n$country_cultural_hegemony_art_mult$：[Country.MakeScope.ScriptValue('ch_art_mult_pct_display')|+=0]%\\n#lore 进度条在[Country.MakeScope.ScriptValue('ch_bar_art_max')|0]时满格。#!"
  },
  "je_ch_widget_bd_art_mult_tt": {
-  "en": "#title $country_cultural_hegemony_art_mult$#!\\n$country_cultural_hegemony_art_mult_desc$ It scales the Art Production line above.",
-  "zh": "#title $country_cultural_hegemony_art_mult$#!\\n$country_cultural_hegemony_art_mult_desc$ 它会放大上方的艺术产出一行。"
+  "en": "#title $country_cultural_hegemony_art_mult$#!\\n$country_cultural_hegemony_art_mult_desc$ It scales the Art line above.",
+  "zh": "#title $country_cultural_hegemony_art_mult$#!\\n$country_cultural_hegemony_art_mult_desc$ 它会放大上方的艺术一行。"
  },
  "je_ch_widget_bd_art_tt": {
-  "en": "#title [concept_ch_art_production]#!\\nShare of the world's fine-art output: [Country.MakeScope.ScriptValue('country_fine_art_production_display')|0] of [Country.MakeScope.ScriptValue('global_fine_art_production_display')|0] = #v [Country.MakeScope.ScriptValue('country_art_share_pct_display')|1]%#!.\\n$country_cultural_hegemony_art_mult$: [Country.MakeScope.ScriptValue('ch_art_mult_pct_display')|+=0]%\\nA dominant share runs into [concept_ch_art_diminishing_returns].\\n#lore The bar is full at [Country.MakeScope.ScriptValue('ch_bar_art_max')|0].#!",
-  "zh": "#title [concept_ch_art_production]#!\\n占世界艺术产出的份额：[Country.MakeScope.ScriptValue('country_fine_art_production_display')|0]／[Country.MakeScope.ScriptValue('global_fine_art_production_display')|0] = #v [Country.MakeScope.ScriptValue('country_art_share_pct_display')|1]%#!。\\n$country_cultural_hegemony_art_mult$：[Country.MakeScope.ScriptValue('ch_art_mult_pct_display')|+=0]%\\n占据主导的份额会遭遇[concept_ch_art_diminishing_returns]。\\n#lore 进度条在[Country.MakeScope.ScriptValue('ch_bar_art_max')|0]时满格。#!"
+  "en": "#title [concept_ch_art_production]#!\\nFine art made: [Country.MakeScope.ScriptValue('country_fine_art_production_display')|K] of the world's [Country.MakeScope.ScriptValue('global_fine_art_production_display')|K], a share of #v [Country.MakeScope.ScriptValue('country_art_share_pct_display')|1]%#!. This gives #v [Country.MakeScope.ScriptValue('cultural_pull_from_art_production_term_display')|1]#!.\\nFine art exported: [Country.MakeScope.ScriptValue('country_fine_art_exports_display')|K] of the world's [Country.MakeScope.ScriptValue('global_fine_art_exports_display')|K], a share of #v [Country.MakeScope.ScriptValue('country_art_export_share_pct_display')|1]%#!. This gives #v [Country.MakeScope.ScriptValue('cultural_pull_from_art_export_term_display')|1]#!.\\nA dominant share runs into [concept_ch_art_diminishing_returns].\\n$country_cultural_hegemony_art_mult$: [Country.MakeScope.ScriptValue('ch_art_mult_pct_display')|+=0]%\\n#lore The bar is full at [Country.MakeScope.ScriptValue('ch_bar_art_max')|0].#!",
+  "zh": "#title [concept_ch_art_production]#!\\n所产艺术品：[Country.MakeScope.ScriptValue('country_fine_art_production_display')|K]，占世界的[Country.MakeScope.ScriptValue('global_fine_art_production_display')|K]，份额为#v [Country.MakeScope.ScriptValue('country_art_share_pct_display')|1]%#!。由此获得#v [Country.MakeScope.ScriptValue('cultural_pull_from_art_production_term_display')|1]#!。\\n出口艺术品：[Country.MakeScope.ScriptValue('country_fine_art_exports_display')|K]，占世界的[Country.MakeScope.ScriptValue('global_fine_art_exports_display')|K]，份额为#v [Country.MakeScope.ScriptValue('country_art_export_share_pct_display')|1]%#!。由此获得#v [Country.MakeScope.ScriptValue('cultural_pull_from_art_export_term_display')|1]#!。\\n占据主导的份额会遭遇[concept_ch_art_diminishing_returns]。\\n$country_cultural_hegemony_art_mult$：[Country.MakeScope.ScriptValue('ch_art_mult_pct_display')|+=0]%\\n#lore 进度条在[Country.MakeScope.ScriptValue('ch_bar_art_max')|0]时满格。#!"
  },
  "je_ch_widget_bd_infamy_tt": {
   "en": "#title [concept_ch_infamy]#!\\n#lore The bar is full at [Country.MakeScope.ScriptValue('ch_bar_infamy_min')|0], an infamy of 100.#!",
@@ -368,8 +492,8 @@
   "zh": "[Concept('concept_ch_modifier_bonus','吸引力倍率')]"
  },
  "je_ch_widget_bd_mult_tt": {
-  "en": "#title [Concept('concept_ch_modifier_bonus','Pull Multiplier')]#!\\nThis raises the sum of the components above by this much. The result is the [concept_cultural_pull_raw_score].",
-  "zh": "#title [Concept('concept_ch_modifier_bonus','吸引力倍率')]#!\\n它按此幅度提高上方各项构成的总和。结果就是[concept_cultural_pull_raw_score]。"
+  "en": "#title [Concept('concept_ch_modifier_bonus','Pull Multiplier')]#!\\nThis raises the sum of the components above by this much. The result is the [concept_cultural_pull_raw_score].\\n$country_cultural_pull_mult$: [Country.MakeScope.ScriptValue('ch_pull_mult_only_pct_display')|+=0]%\\n[concept_ch_audience]: [Country.MakeScope.ScriptValue('ch_audience_pct_display')|+=0]%",
+  "zh": "#title [Concept('concept_ch_modifier_bonus','吸引力倍率')]#!\\n它按此幅度提高上方各项构成的总和。结果就是[concept_cultural_pull_raw_score]。\\n$country_cultural_pull_mult$：[Country.MakeScope.ScriptValue('ch_pull_mult_only_pct_display')|+=0]%\\n[concept_ch_audience]：[Country.MakeScope.ScriptValue('ch_audience_pct_display')|+=0]%"
  },
  "je_ch_widget_bd_prestige_tt": {
   "en": "#title [concept_ch_prestige]#!\\nPrestige: [Country.MakeScope.ScriptValue('prestige_display')|0] of [Country.MakeScope.ScriptValue('global_prestige_total_display')|0] worldwide.\\n#lore The bar is full at [Country.MakeScope.ScriptValue('ch_bar_prestige_max')|0].#!",
@@ -382,6 +506,14 @@
  "je_ch_widget_bd_sol_tt": {
   "en": "#title [concept_ch_sol]#!\\nStandard of living: [Country.MakeScope.ScriptValue('sol_display')|1] against a world average of [Country.MakeScope.ScriptValue('global_average_sol_display')|1].\\nCounted at #v ×[Country.MakeScope.ScriptValue('ch_sol_rank_factor')|2]#! for the country's [Concept('concept_rank','rank')].\\n#lore The bar runs from [Country.MakeScope.ScriptValue('ch_bar_sol_min')|0] to [Country.MakeScope.ScriptValue('ch_bar_sol_max')|0], zero at the center line.#!",
   "zh": "#title [concept_ch_sol]#!\\n生活水平：[Country.MakeScope.ScriptValue('sol_display')|1]，世界平均为[Country.MakeScope.ScriptValue('global_average_sol_display')|1]。\\n按该国[Concept('concept_rank','国际地位')]以#v ×[Country.MakeScope.ScriptValue('ch_sol_rank_factor')|2]#!计算。\\n#lore 进度条从[Country.MakeScope.ScriptValue('ch_bar_sol_min')|0]延伸到[Country.MakeScope.ScriptValue('ch_bar_sol_max')|0]，零位于中线。#!"
+ },
+ "je_ch_widget_bd_specialties_label": {
+  "en": "[Concept('concept_ch_specialty','Specialties')]",
+  "zh": "[Concept('concept_ch_specialty','专长')]"
+ },
+ "je_ch_widget_bd_specialties_tt": {
+  "en": "#title [Concept('concept_ch_specialty','Specialties')]#!\\nThe cuts the chosen specialties win of their world [Concept('concept_ch_prize','prizes')], as of the last recount. They are added after the Pull Multiplier.",
+  "zh": "#title [Concept('concept_ch_specialty','专长')]#!\\n所选专长截至上次重新统计，在其世界[Concept('concept_ch_prize','奖项')]中赢得的分成。它们在吸引力倍率之后计入。"
  },
  "je_ch_widget_bd_tech_tt": {
   "en": "#title [concept_ch_tech_leadership]#!\\nWorld firsts, decaying each year.\\n#lore The bar is full at [Country.MakeScope.ScriptValue('ch_bar_tech_max')|0].#!",
@@ -419,13 +551,9 @@
   "en": "#title Funding Level#!\\nMaximum: #v [Country.MakeScope.ScriptValue('ch_program_funding_cap_display')|0]#!\\nEach level of investment in the [GetInstitutionType('institution_ministry_of_culture').GetName] raises it by one, as do [GetTechnology('mass_media').GetName] and [GetTechnology('television').GetName].\\n[Country.GetModifier.GetValueWithBreakdownFor('country_cultural_program_max_funding_add')]",
   "zh": "#title 资助水平#!\\n最大值：#v [Country.MakeScope.ScriptValue('ch_program_funding_cap_display')|0]#!\\n[GetInstitutionType('institution_ministry_of_culture').GetName]每提高一级投入等级，上限就提高一点，[GetTechnology('mass_media').GetName]和[GetTechnology('television').GetName]同样如此。\\n[Country.GetModifier.GetValueWithBreakdownFor('country_cultural_program_max_funding_add')]"
  },
- "je_ch_widget_history_header": {
-  "en": "History",
-  "zh": "历史"
- },
  "je_ch_widget_models_header": {
-  "en": "Political Models of the World",
-  "zh": "世界政治模式"
+  "en": "Political Models",
+  "zh": "政治模式"
  },
  "je_ch_widget_models_legend": {
   "en": "Every country's political model, weighted by its cultural pull. Slices run clockwise from the top in the order listed. Models with under 0.5% are left off the list.",
@@ -438,10 +566,6 @@
  "je_ch_widget_models_pie_tt": {
   "en": "Share of world culture by political model: the combined cultural pull of every country running each one. Slices run clockwise from the top, in the legend's order.",
   "zh": "按政治模式划分的世界文化份额：采用每种模式的所有国家的文化吸引力总和。扇区从顶部起按图例顺序顺时针排列。"
- },
- "je_ch_widget_prog_institutes": {
-  "en": "Cultural Institutes",
-  "zh": "文化机构"
  },
  "je_ch_widget_prog_media": {
   "en": "Global Media Campaign",
@@ -466,6 +590,18 @@
  "je_ch_widget_rank_tt": {
   "en": "Place among every country with any [concept_cultural_pull] at all, as of the last recount. Countries with none are not counted.",
   "zh": "在所有拥有任何[concept_cultural_pull]的国家中的排名，截至上次重新统计。没有的国家不计入。"
+ },
+ "je_ch_widget_softpower_header": {
+  "en": "Soft Power",
+  "zh": "软实力"
+ },
+ "je_ch_widget_specialties_header": {
+  "en": "Specialties",
+  "zh": "专长"
+ },
+ "je_ch_widget_worldevents_header": {
+  "en": "World Events",
+  "zh": "世界事件"
  },
  "je_civil_rights": {
   "en": "Civil Rights Movement",
@@ -2523,6 +2659,62 @@
   "en": "Launch [concept_covert_operations] from another country's [Concept('concept_diplomatic_action', 'diplomatic actions')], where each is listed with Covert before its name. Each needs a free [Concept('concept_operation_slots', 'operation slot')] and [concept_covert_funding] of at least 1.",
   "zh": "通过他国的[Concept('concept_diplomatic_action', '外交行动')]发起[concept_covert_operations]，每项行动的名称前都标有“秘密”。每项行动都需要一个空闲的[Concept('concept_operation_slots', '行动栏位')]，以及至少1级的[concept_covert_funding]。"
  },
+ "je_iw_op_row_ach_coup": {
+  "en": "Coup progress pushed: #v +[ScriptContainer.GetVariableValue('iw_coup_pushed')|0]#!",
+  "zh": "推动的政变进度：#v +[ScriptContainer.GetVariableValue('iw_coup_pushed')|0]#!"
+ },
+ "je_iw_op_row_ach_coup_none": {
+  "en": "Coup progress pushed: #grey none yet#!",
+  "zh": "推动的政变进度：#grey 尚无#!"
+ },
+ "je_iw_op_row_ach_coup_tt": {
+  "en": "Once fully operational, this operation pushes on a coup already under way in the target each month. This is the progress it has added. With no coup under way, it adds none.",
+  "zh": "完全投入运作后，该行动每月都会推动目标国内已在进行的政变。这是它累计增加的进度。若没有进行中的政变，则不增加。"
+ },
+ "je_iw_op_row_ach_elections": {
+  "en": "Elections reached: #v [ScriptContainer.GetVariableValue('iw_elections')|0]#!, where the target lost #v [ScriptContainer.GetVariableValue('iw_conf_taken')|%1]#! [concept_electoral_confidence]",
+  "zh": "触及的选举：#v [ScriptContainer.GetVariableValue('iw_elections')|0]#!，目标国在其中损失了#v [ScriptContainer.GetVariableValue('iw_conf_taken')|%1]#!的[concept_electoral_confidence]"
+ },
+ "je_iw_op_row_ach_elections_none": {
+  "en": "Elections reached: #grey none yet#!",
+  "zh": "触及的选举：#grey 尚无#!"
+ },
+ "je_iw_op_row_ach_elections_tt": {
+  "en": "Elections the target held while this operation was established, and the [concept_electoral_confidence] it lost at them. Only the strongest interference at an election counts, so where two services interfere at once both rows show the same loss.",
+  "zh": "该行动建立期间目标国举行的选举，以及它在这些选举中失去的[concept_electoral_confidence]。每次选举只计最强的干预，因此两个机构同时干预时，两行显示相同的损失。"
+ },
+ "je_iw_op_row_ach_months_none": {
+  "en": "Achieved: #grey nothing yet, still preparing#!",
+  "zh": "成果：#grey 尚无，仍在筹备#!"
+ },
+ "je_iw_op_row_ach_months_some": {
+  "en": "Achieved: working for #v [ScriptContainer.GetVariableValue('iw_work_months')|0]#! months, #v [ScriptContainer.GetVariableValue('iw_full_months')|0]#! of them at full strength",
+  "zh": "成果：已运作#v [ScriptContainer.GetVariableValue('iw_work_months')|0]#!个月，其中#v [ScriptContainer.GetVariableValue('iw_full_months')|0]#!个月为满负荷"
+ },
+ "je_iw_op_row_ach_months_tt": {
+  "en": "#bold What This Achieved#!\\nThe months this operation's effects ran: at base strength once established, then at full strength once fully operational. A month without funding doesn't count.\\n\\nWhere an operation's output can be counted, its row gives the figure too. Otherwise its effects are modifiers on its target, and the record is how long they ran.",
+  "zh": "#bold 成果#!\\n该行动的效果生效的月数：建立后按基础强度运作，完全投入运作后按满负荷运作。没有资金的月份不计入。\\n\\n若行动的产出可以计数，其行中也会给出数字。否则，其效果是施加于目标国的修正，记录的就是它们持续了多久。"
+ },
+ "je_iw_op_row_ach_network": {
+  "en": "Our network there: #v [ScriptContainer.GetVariableValue('iw_net_at_launch')|0]#! at launch, #v [ScriptContainer.GetVariableValue('iw_net_now')|0]#! now",
+  "zh": "我们在当地的网络：发射时#v [ScriptContainer.GetVariableValue('iw_net_at_launch')|0]#!，现为#v [ScriptContainer.GetVariableValue('iw_net_now')|0]#!"
+ },
+ "je_iw_op_row_ach_network_tt": {
+  "en": "The strength of our agent network in the target when this operation began, and at the last monthly update. Other operations there and counterintelligence move it too.",
+  "zh": "该行动开始时，以及最近一次月度更新时，我们在目标国的特工网络强度。那里的其他行动和反间谍工作也会使其变化。"
+ },
+ "je_iw_op_row_ach_secured": {
+  "en": "Loose warheads secured: #v [ScriptContainer.GetVariableValue('iw_secured')|0]#!",
+  "zh": "已控制的流失弹头：#v [ScriptContainer.GetVariableValue('iw_secured')|0]#!"
+ },
+ "je_iw_op_row_ach_secured_none": {
+  "en": "Loose warheads secured: #grey none found yet#!",
+  "zh": "已控制的流失弹头：#grey 尚未找到#!"
+ },
+ "je_iw_op_row_ach_secured_tt": {
+  "en": "Warheads missing from the target's arsenal that this operation found and destroyed.",
+  "zh": "目标国武库中丢失、被该行动找到并销毁的弹头。"
+ },
  "je_iw_op_row_comms_disruption": {
   "en": "$iw_op_name_comms_disruption$ vs [ScriptContainer.MakeScope.Var('iw_target_capital').GetState.GetCountry.GetNameNoFlag]",
   "zh": "针对[ScriptContainer.MakeScope.Var('iw_target_capital').GetState.GetCountry.GetNameNoFlag]的$iw_op_name_comms_disruption$"
@@ -3555,6 +3747,10 @@
   "en": "An interstellar mission resets the ceiling for [concept_prestige] and innovation. It brings lasting research [concept_throughput], lasting influence and a long shadow of [concept_cultural_pull].",
   "zh": "一次星际任务会重设[concept_prestige]和创新力的上限。它带来持久的研究[concept_throughput]、持久的影响力，以及[concept_cultural_pull]的长久余晖。"
  },
+ "je_space_race_interstellar_probe_frozen_status": {
+  "en": "Frozen at #v [ROOT.GetCountry.MakeScope.ScriptValue('sr_disp_progress_frac_interstellar_probe')|%0]#!. We are no longer a recognized country, so the interstellar probe has stopped where it stood. When we are recognized again, it resumes from there.",
+  "zh": "冻结于#v [ROOT.GetCountry.MakeScope.ScriptValue('sr_disp_progress_frac_interstellar_probe')|%0]#!。我们已不再是被承认的国家，因此星际探测器停在了原地。重新获得承认后，它将从该处继续。"
+ },
  "je_space_race_interstellar_probe_on_completion_header": {
   "en": "Our probe sails beyond the Sun",
   "zh": "我国探测器驶向太阳之外"
@@ -3607,25 +3803,37 @@
   "en": "Signal From the Stars",
   "zh": "来自群星的信号"
  },
+ "je_space_race_interstellar_results_lost_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with the probe #b lost in flight#!",
+  "zh": "$concept_journal_entry$以探测器#b 在飞行中损毁#!告终"
+ },
+ "je_space_race_interstellar_results_lost_header": {
+  "en": "Probe Lost",
+  "zh": "探测器失联"
+ },
  "je_space_race_interstellar_results_on_completion_header": {
   "en": "Our probe sends back its findings",
   "zh": "我国探测器传回发现"
+ },
+ "je_space_race_interstellar_results_on_lost_header": {
+  "en": "Our probe falls silent in flight",
+  "zh": "我们的探测器在飞行中失去了信号"
  },
  "je_space_race_interstellar_results_outcome_header": {
   "en": "What the probe finds is yet to be known",
   "zh": "探测器会发现什么，尚不可知"
  },
  "je_space_race_interstellar_results_outcome_tt": {
-  "en": "After 132 months in transit, the probe transmits its first scientific data. What it finds is uncertain: dead worlds, astrophysical wonders, anomalous signals, or even, rarely, contact. Whatever the discovery is, it will reshape our research and our place in the world.",
-  "zh": "在途中飞行132个月后，探测器传回了第一批科学数据。它会发现什么尚不确定：死寂的世界、天体物理奇观、异常信号，甚至（极少数情况下）接触。无论发现什么，都将重塑我们的研究以及我们在世界上的地位。"
+  "en": "When its transit ends, the probe transmits its first scientific data. What it finds is uncertain: dead worlds, astrophysical wonders, anomalous signals, or even, rarely, contact. Whatever the discovery is, it will reshape our research and our place in the world.",
+  "zh": "航程结束时，探测器会传回第一批科学数据。它会发现什么尚不确定：死寂的世界、天体物理奇观、异常信号，甚至（极少数情况下）接触。无论发现什么，都将重塑我们的研究以及我们在世界上的地位。"
  },
  "je_space_race_interstellar_results_reason": {
   "en": "Our interstellar probe is transmitting data from the void between stars. The results could reshape our understanding of the universe.",
   "zh": "我们的星际探测器正在从恒星之间的虚空中传回数据。结果可能会重塑我们对宇宙的认识。"
  },
  "je_space_race_interstellar_results_status": {
-  "en": "Our probe is en route to Alpha Centauri. At best speed, the journey will take five to six years. Electromagnetic transmissions must then cross 4.37 light-years back to Earth. We wait.",
-  "zh": "我们的探测器正前往半人马座阿尔法星。以最快速度，旅程需要五到六年。电磁信号随后还要穿越4.37光年回到地球。我们只能等待。"
+  "en": "Our probe is on its way to another star. The crossing takes years, and its signal takes years more to come back. We wait.",
+  "zh": "我们的探测器正飞往另一颗恒星。穿越需要数年，其信号传回又要数年。我们只能等待。"
  },
  "je_space_race_invalid_conclusion_desc": {
   "en": "The $concept_journal_entry$ ended when the Space Race game rule was switched off",
@@ -3662,6 +3870,10 @@
  "je_space_race_mars_landing_first_outcome_tt": {
   "en": "The first crewed Mars landing is the achievement of the century. [concept_prestige], research speed, and [concept_cultural_pull] all leap forward.",
   "zh": "首次载人登陆火星是本世纪的成就。[concept_prestige]、研究速度和[concept_cultural_pull]都将飞跃式提升。"
+ },
+ "je_space_race_mars_landing_frozen_status": {
+  "en": "Frozen at #v [ROOT.GetCountry.MakeScope.ScriptValue('sr_disp_progress_frac_mars_landing')|%0]#!. We are no longer a recognized country, so the Mars landing has stopped where it stood. When we are recognized again, it resumes from there.",
+  "zh": "冻结于#v [ROOT.GetCountry.MakeScope.ScriptValue('sr_disp_progress_frac_mars_landing')|%0]#!。我们已不再是被承认的国家，因此火星登陆停在了原地。重新获得承认后，它将从该处继续。"
  },
  "je_space_race_mars_landing_on_completion_header": {
   "en": "Humanity walks on Mars",
@@ -3746,6 +3958,10 @@
  "je_space_race_moon_landing_first_outcome_tt": {
   "en": "Boots on lunar regolith, broadcast worldwide, becomes the defining national achievement of the era. Massive [concept_prestige], research [concept_throughput], and [concept_cultural_pull] follow.",
   "zh": "踏上月球表层土壤的身影向全世界直播，成为这个时代最具代表性的国家成就。随之而来的是巨大的[concept_prestige]、研究[concept_throughput]和[concept_cultural_pull]。"
+ },
+ "je_space_race_moon_landing_frozen_status": {
+  "en": "Frozen at #v [ROOT.GetCountry.MakeScope.ScriptValue('sr_disp_progress_frac_moon_landing')|%0]#!. We are no longer a recognized country, so the Moon landing has stopped where it stood. When we are recognized again, it resumes from there.",
+  "zh": "冻结于#v [ROOT.GetCountry.MakeScope.ScriptValue('sr_disp_progress_frac_moon_landing')|%0]#!。我们已不再是被承认的国家，因此月球登陆停在了原地。重新获得承认后，它将从该处继续。"
  },
  "je_space_race_moon_landing_on_completion_header": {
   "en": "Humanity walks on the Moon",
@@ -3835,6 +4051,10 @@
   "en": "Putting the first spacecraft into orbit reframes our nation as the leading scientific power. [concept_prestige], innovation, and [concept_cultural_pull] all surge.",
   "zh": "把第一艘航天器送入轨道，使我国重新被视为领先的科学强国。[concept_prestige]、创新力和[concept_cultural_pull]都将激增。"
  },
+ "je_space_race_orbital_frozen_status": {
+  "en": "Frozen at #v [ROOT.GetCountry.MakeScope.ScriptValue('sr_disp_progress_frac_orbital')|%0]#!. We are no longer a recognized country, so the orbital flight has stopped where it stood. When we are recognized again, it resumes from there.",
+  "zh": "冻结于#v [ROOT.GetCountry.MakeScope.ScriptValue('sr_disp_progress_frac_orbital')|%0]#!。我们已不再是被承认的国家，因此轨道飞行停在了原地。重新获得承认后，它将从该处继续。"
+ },
  "je_space_race_orbital_on_completion_header": {
   "en": "Our spacecraft circles the Earth",
   "zh": "我国航天器环绕地球飞行"
@@ -3918,6 +4138,10 @@
  "je_space_race_probe_first_outcome_tt": {
   "en": "Returning the first interplanetary data is a generational scientific coup. Our research culture surges and our [concept_prestige] carries the discovery.",
   "zh": "传回第一批行星际数据是一次影响数代人的科学壮举。我国的研究风气蓬勃兴起，我们的[concept_prestige]也承载着这一发现。"
+ },
+ "je_space_race_probe_frozen_status": {
+  "en": "Frozen at #v [ROOT.GetCountry.MakeScope.ScriptValue('sr_disp_progress_frac_probe')|%0]#!. We are no longer a recognized country, so the deep-space probe has stopped where it stood. When we are recognized again, it resumes from there.",
+  "zh": "冻结于#v [ROOT.GetCountry.MakeScope.ScriptValue('sr_disp_progress_frac_probe')|%0]#!。我们已不再是被承认的国家，因此深空探测器停在了原地。重新获得承认后，它将从该处继续。"
  },
  "je_space_race_probe_on_completion_header": {
   "en": "Our probe sends back data from another world",
@@ -4054,6 +4278,10 @@
  "je_space_race_suborbital_first_outcome_tt": {
   "en": "Our nation will be remembered as the first to touch space. The flight brings a propaganda coup for a generation, faster innovation and a strong pull on the world's imagination.",
   "zh": "我国将作为第一个触及太空的国家被铭记。这次飞行带来一代人之久的宣传大捷、更快的创新，以及对世界想象力的强大牵引。"
+ },
+ "je_space_race_suborbital_frozen_status": {
+  "en": "Frozen at #v [ROOT.GetCountry.MakeScope.ScriptValue('sr_disp_progress_frac_suborbital')|%0]#!. We are no longer a recognized country, so the suborbital flight has stopped where it stood. When we are recognized again, it resumes from there.",
+  "zh": "冻结于#v [ROOT.GetCountry.MakeScope.ScriptValue('sr_disp_progress_frac_suborbital')|%0]#!。我们已不再是被承认的国家，因此亚轨道飞行停在了原地。重新获得承认后，它将从该处继续。"
  },
  "je_space_race_suborbital_on_completion_header": {
   "en": "We have flown to the edge of space",
@@ -6908,8 +7136,8 @@
   "zh": "“时间线扩展”窗口的“太空竞赛”标签页以我们的第一个里程碑开篇。无论是否有里程碑在进行，它都保持展开。其“太空强国”栏先显示我们的计划，然后是竞赛中的其他强国，进度最靠前者排在最前。与计划行一样，每个条目完成后亮起，进行中为半亮，其余为暗淡。每个强国的行显示其进行中的最靠前的里程碑及其进度。我方的进度是精确的，对手的进度则是估计值，与“竞争对手”列表的区间相同。其他强国每月初重新列出。"
  },
  "je_space_race_widget_how_programme": {
-  "en": "The row at the foot of the overview is the whole program. Hover over its heading for what lit, half-lit and faint mean. Each entry appears in the journal once the one before it is finished and its technology is researched. Finishing the Interstellar Probe opens Interstellar Probe: Awaiting Data, which counts down the probe's 132-month transit. Nothing hurries the probe. The probe and its wait share one icon in the row. The icon changes when the probe is launched, and again when its data arrives.",
-  "zh": "概览底部的一行就是整个计划。将鼠标悬停在其标题上，可了解亮起、半亮和暗淡各自的含义。前一个条目完成且其科技研究完成后，下一个条目才会出现在日志中。完成星际探测器后，会开启“星际探测器：等待数据”，对探测器132个月的航行倒计时。没有任何办法能加快探测器。探测器及其等待期在该行中共用一个图标。探测器发射时图标会变化，数据抵达时再变化一次。"
+  "en": "The row at the foot of the overview is the whole program. Hover over its heading for what lit, half-lit and faint mean. Each entry appears in the journal once the one before it is finished and its technology is researched. Finishing the Interstellar Probe opens Interstellar Probe: Awaiting Data, which counts down the probe's transit: 132 months to Alpha Centauri or Proxima b, 185 to Tau Ceti, 25% less on the antimatter drive. Nothing hurries the probe. The probe and its wait share one icon in the row. The icon changes when the probe is launched, and again when its data arrives.",
+  "zh": "概览底部的一行就是整个计划。将鼠标悬停在其标题上，可了解亮起、半亮和暗淡各自的含义。前一个条目完成且其科技研究完成后，下一个条目才会出现在日志中。完成星际探测器后，会开启“星际探测器：等待数据”，对探测器的航行倒计时：前往半人马座阿尔法星或比邻星b需132个月，前往天仓五需185个月，使用反物质推进器可缩短25%。没有任何办法能加快探测器。探测器及其等待期在该行中共用一个图标。探测器发射时图标会变化，数据抵达时再变化一次。"
  },
  "je_space_race_widget_how_rivals": {
   "en": "Rivals lists every other power running the same milestone and moving it, furthest along first. It lists players, and AI powers in the top three of the world ranking. An AI power outside the top three can hold a program that never advances. Therefore, such a power is left out. Each rival gets an estimate of its progress: a band around a marker. Programs are announced, but their schedules are not. The band is ±25% of the goal, and the true figure is always inside it. The marker's place in the band is drawn again once a year. An intelligence network in the rival's country narrows the band to ±10% at strength 50 and ±5% at 75. The list is drawn afresh at the start of each month.",
@@ -8152,12 +8380,12 @@
   "zh": "#bold 星际探测器#!——[Country.GetCustom('sr_power_prog_interstellar')]"
  },
  "je_space_race_widget_prog_interstellar_1": {
-  "en": "#bold Interstellar Probe#! — $sr_prog_state_running$\\nOnce launched, the probe coasts for 132 months before its data reaches us.",
-  "zh": "#bold 星际探测器#! —— $sr_prog_state_running$\\n发射后，探测器要滑行132个月，其数据才能传回给我们。"
+  "en": "#bold Interstellar Probe#! — $sr_prog_state_running$\\nOnce launched, the probe coasts for 99 to 185 months, by its drive and target, before its data reaches us.",
+  "zh": "#bold 星际探测器#! —— $sr_prog_state_running$\\n发射后，探测器要滑行99至185个月（视其推进器和目标而定），其数据才能传回给我们。"
  },
  "je_space_race_widget_prog_interstellar_1_ni": {
-  "en": "#bold Interstellar Probe#! — $sr_prog_state_running$\\nOnce launched, the probe coasts for 132 months before its data comes back.",
-  "zh": "#bold 星际探测器#! —— $sr_prog_state_running$\\n发射后，探测器要滑行132个月，其数据才能传回。"
+  "en": "#bold Interstellar Probe#! — $sr_prog_state_running$\\nOnce launched, the probe coasts for 99 to 185 months, by its drive and target, before its data comes back.",
+  "zh": "#bold 星际探测器#! —— $sr_prog_state_running$\\n发射后，探测器要滑行99至185个月（视其推进器和目标而定），其数据才能传回。"
  },
  "je_space_race_widget_prog_interstellar_2": {
   "en": "#bold Interstellar Probe#! — #bold;yellow launched, awaiting data#!\\nIts data reaches us in [Country.MakeScope.ScriptValue('sr_interstellar_months_left')|0] months.",
@@ -8168,12 +8396,16 @@
   "zh": "#bold 星际探测器#! —— #bold;yellow 已发射，等待数据#!\\n其数据将在[Country.MakeScope.ScriptValue('sr_interstellar_months_left')|0]个月后传回。"
  },
  "je_space_race_widget_prog_interstellar_3": {
-  "en": "#bold Interstellar Probe#! — $sr_prog_state_signal_received$",
-  "zh": "#bold 星际探测器#!——$sr_prog_state_signal_received$"
+  "en": "#bold Interstellar Probe#! — $sr_prog_state_signal_received$[AddLocalizationIf(Country.MakeScope.Var('sr_probe_lost').IsSet, 'je_space_race_widget_prog_interstellar_lost')]",
+  "zh": "#bold 星际探测器#!——$sr_prog_state_signal_received$[AddLocalizationIf(Country.MakeScope.Var('sr_probe_lost').IsSet, 'je_space_race_widget_prog_interstellar_lost')]"
  },
  "je_space_race_widget_prog_interstellar_3_ni": {
-  "en": "#bold Interstellar Probe#! — $sr_power_state_data_received$",
-  "zh": "#bold 星际探测器#!——$sr_power_state_data_received$"
+  "en": "#bold Interstellar Probe#! — $sr_power_state_data_received$[AddLocalizationIf(Country.MakeScope.Var('sr_probe_lost').IsSet, 'je_space_race_widget_prog_interstellar_lost')]",
+  "zh": "#bold 星际探测器#!——$sr_power_state_data_received$[AddLocalizationIf(Country.MakeScope.Var('sr_probe_lost').IsSet, 'je_space_race_widget_prog_interstellar_lost')]"
+ },
+ "je_space_race_widget_prog_interstellar_lost": {
+  "en": " (lost in flight: its data never came)",
+  "zh": "（飞行中损毁：数据从未传回）"
  },
  "je_space_race_widget_prog_mars_landing": {
   "en": "#bold Mars Landing#! — [Country.GetCustom('sr_prog_mars_landing')]",
@@ -8236,8 +8468,8 @@
   "zh": "#v [Country.MakeScope.ScriptValue('sr_progress_interstellar_probe_value')|0]#! / [Country.MakeScope.ScriptValue('sr_interstellar_probe_goal')|0]（+[Country.MakeScope.ScriptValue('sr_pace_rate_interstellar_probe')|1]/月）"
  },
  "je_space_race_widget_progress_interstellar_results": {
-  "en": "#v [Country.MakeScope.ScriptValue('sr_interstellar_transit_value')|0]#! / 132 months",
-  "zh": "#v [Country.MakeScope.ScriptValue('sr_interstellar_transit_value')|0]#! / 132个月"
+  "en": "#v [Country.MakeScope.ScriptValue('sr_interstellar_transit_value')|0]#! / [Country.MakeScope.ScriptValue('sr_interstellar_transit_goal')|0] months",
+  "zh": "#v [Country.MakeScope.ScriptValue('sr_interstellar_transit_value')|0]#! / [Country.MakeScope.ScriptValue('sr_interstellar_transit_goal')|0]个月"
  },
  "je_space_race_widget_progress_mars_landing": {
   "en": "#v [Country.MakeScope.ScriptValue('sr_progress_mars_landing_value')|0]#! / [Country.MakeScope.ScriptValue('sr_mars_landing_goal')|0] (+[Country.MakeScope.ScriptValue('sr_pace_rate_mars_landing')|1]/mo)",
@@ -10839,6 +11071,10 @@
   "en": "  #bold If it carries:#! the veto leaves voluntary partial sanctions, with milder penalties. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_un_terms_sanctions_tt #bold Its terms#!#!",
   "zh": "  #bold 若通过：#!否决之后只剩自愿的部分制裁，惩罚更轻。#tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_un_terms_sanctions_tt #bold 具体条款#!#!"
  },
+ "je_un_chamber_conseq_seabed_conservation": {
+  "en": "  #bold If it carries:#! a party takes no new seabed licenses in a basin whose fishing cost is over 5%. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_un_terms_seabed_conservation_tt #bold Its terms#!#!",
+  "zh": "  #bold 通过后：#!缔约方在渔业损失超过5%的海盆不再批准新的海床许可。#tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_un_terms_seabed_conservation_tt #bold 其条款#!#!"
+ },
  "je_un_chamber_conseq_space": {
   "en": "  #bold If it carries:#! the Space Cooperation Resolution binds its parties and founds UNOOSA. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_un_terms_space_tt #bold Its terms#!#!",
   "zh": "  #bold 若通过：#!国际太空合作决议对缔约方具有约束力，并成立UNOOSA。#tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_un_terms_space_tt #bold 具体条款#!#!"
@@ -10910,6 +11146,10 @@
  "je_un_chamber_conv_refugee": {
   "en": "#tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_un_chamber_conv_refugee_tt #bold $je_un_conv_name_refugee$#!#!",
   "zh": "#tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_un_chamber_conv_refugee_tt #bold $je_un_conv_name_refugee$#!#!"
+ },
+ "je_un_chamber_conv_seabed_conservation": {
+  "en": "#tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_un_chamber_conv_seabed_conservation_tt #bold $je_un_conv_name_seabed_conservation$#!#!",
+  "zh": "#tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_un_chamber_conv_seabed_conservation_tt #bold $je_un_conv_name_seabed_conservation$#!#!"
  },
  "je_un_chamber_conv_space": {
   "en": "#tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_un_chamber_conv_space_tt #bold $je_un_conv_name_space$#!#!",
@@ -11234,6 +11474,10 @@
  "je_un_chamber_docket_last_17": {
   "en": "Last taken up, #v [GetGlobalVariable('un_dkt_last_age').GetValue|0]#! month(s) ago: #bold a colony in space seized or destroyed by [GetGlobalVariable('un_dkt_last_subject').GetCountry.GetName]#!, and the Convention on the Settlement of Outer Space.",
   "zh": "上次受理于#v [GetGlobalVariable('un_dkt_last_age').GetValue|0]#!个月前：#bold 太空中的一处殖民地被[GetGlobalVariable('un_dkt_last_subject').GetCountry.GetName]夺取或摧毁#!，以及外层空间定居公约。"
+ },
+ "je_un_chamber_docket_last_18": {
+  "en": "Last taken up, #v [GetGlobalVariable('un_dkt_last_age').GetValue|0]#! month(s) ago: #bold a seabed basin whose fishing cost passed 5%#!, and the Deep Seabed Conservation Convention.",
+  "zh": "上次受理于#v [GetGlobalVariable('un_dkt_last_age').GetValue|0]#!个月前：#bold 一个渔业损失超过5%的海床海盆#!，以及深海海床保护公约。"
  },
  "je_un_chamber_docket_last_2": {
   "en": "Last taken up, #v [GetGlobalVariable('un_dkt_last_age').GetValue|0]#! month(s) ago: #bold a war of aggression#! waged by [GetGlobalVariable('un_dkt_last_subject').GetCountry.GetName].",
@@ -12023,6 +12267,10 @@
   "en": "We do not already enforce a sanctions regime, and a rival's record supports sanctions (case strength 50 or more)",
   "zh": "我们尚未执行制裁机制，且有对手国的记录足以支持制裁（案件强度达到50或以上）"
  },
+ "je_un_chamber_propose_need_seabed_conservation": {
+  "en": "The Deep Seabed Conservation Convention is not already in force",
+  "zh": "深海海床保护公约尚未生效"
+ },
  "je_un_chamber_propose_need_space": {
   "en": "The space cooperation program is not already in force",
   "zh": "太空合作计划尚未生效"
@@ -12527,6 +12775,14 @@
   "en": "#tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_un_chamber_propose_topic_sanctions_tt #bold International Sanctions#!#!",
   "zh": "#tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_un_chamber_propose_topic_sanctions_tt #bold 国际制裁#!#!"
  },
+ "je_un_chamber_propose_topic_seabed_conservation": {
+  "en": "#tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_un_chamber_propose_topic_seabed_conservation_tt #bold $je_un_conv_name_seabed_conservation$#!#!",
+  "zh": "#tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_un_chamber_propose_topic_seabed_conservation_tt #bold $je_un_conv_name_seabed_conservation$#!#!"
+ },
+ "je_un_chamber_propose_topic_seabed_conservation_tt": {
+  "en": "Founds the International Seabed Authority (ISA).\\n\\n$je_un_terms_seabed_conservation_tt$\\n\\n$je_un_chamber_raised_seabed_conservation$",
+  "zh": "设立国际海底管理局（ISA）。\\n\\n$je_un_terms_seabed_conservation_tt$\\n\\n$je_un_chamber_raised_seabed_conservation$"
+ },
  "je_un_chamber_propose_topic_space": {
   "en": "#tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_un_chamber_propose_topic_space_tt #bold $je_un_conv_name_space$#!#!",
   "zh": "#tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_un_chamber_propose_topic_space_tt #bold $je_un_conv_name_space$#!#!"
@@ -12594,6 +12850,10 @@
  "je_un_chamber_raised_physical_protection": {
   "en": "The docket also offers it, as Assembly business, once nuclear warheads have gone missing anywhere in the world.",
   "zh": "一旦世界上任何地方有核弹头失踪，议程也会将其作为大会事务提出。"
+ },
+ "je_un_chamber_raised_seabed_conservation": {
+  "en": "The docket also offers it, to a coastal member, when a seabed basin's fishing cost first passes 5%.",
+  "zh": "当某个海床海盆的渔业损失首次超过5%时，议程也会向沿海成员国提出它。"
  },
  "je_un_chamber_raised_space": {
   "en": "The docket also offers it when humanity first lands on the Moon or founds a colony.",
@@ -13079,6 +13339,10 @@
   "en": "#bold [concept_un_sanctions]#! (Resolution No. [THIS.Var('un_res_seq').GetValue|0])",
   "zh": "#bold [concept_un_sanctions]#!（第[THIS.Var('un_res_seq').GetValue|0]号决议）"
  },
+ "je_un_chamber_topic_seabed_conservation": {
+  "en": "#bold Deep Seabed Conservation Convention#! (Resolution No. [THIS.Var('un_res_seq').GetValue|0])",
+  "zh": "#bold 深海海床保护公约#!（第[THIS.Var('un_res_seq').GetValue|0]号决议）"
+ },
  "je_un_chamber_topic_space": {
   "en": "#bold International Space Cooperation#! (Resolution No. [THIS.Var('un_res_seq').GetValue|0])",
   "zh": "#bold 国际太空合作#!（第[THIS.Var('un_res_seq').GetValue|0]号决议）"
@@ -13238,6 +13502,10 @@
  "je_un_conv_name_refugee": {
   "en": "International Refugee Resolution",
   "zh": "国际难民决议"
+ },
+ "je_un_conv_name_seabed_conservation": {
+  "en": "Deep Seabed Conservation Convention",
+  "zh": "深海海床保护公约"
  },
  "je_un_conv_name_space": {
   "en": "International Space Cooperation",
@@ -13835,6 +14103,10 @@
   "en": "      #lore refused to table the outer-space convention: it keeps its fleets' hands free#!",
   "zh": "      #lore 拒绝提出外层空间公约：它要让自己的舰队不受束缚#!"
  },
+ "je_un_led_reason_1441": {
+  "en": "      #lore refused to table the seabed convention: it keeps the seabed open to its licenses#!",
+  "zh": "      #lore 拒绝提出海床公约：它让海床继续对自己的许可开放#!"
+ },
  "je_un_led_reason_15": {
   "en": "      #lore a member dropped the embargo the Assembly imposed#!",
   "zh": "      #lore 一个成员撤销了大会实施的禁运#!"
@@ -14183,6 +14455,10 @@
   "en": "        International Refugee Resolution",
   "zh": "        国际难民决议"
  },
+ "je_un_led_topic_seabed_conservation": {
+  "en": "        Deep Seabed Conservation Convention",
+  "zh": "        深海海床保护公约"
+ },
  "je_un_led_topic_space": {
   "en": "        International Space Cooperation",
   "zh": "        国际太空合作"
@@ -14262,6 +14538,10 @@
  "je_un_ov_agency_incb_tt": {
   "en": "#b INCB#!: International Narcotics Control Board, for the Single Convention on Narcotic Drugs[SelectLocalization( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_agency_incb'), '(CFixedPoint)1' ), 'je_un_ov_agency_founded', 'je_un_ov_agency_not_founded' )]\\n#tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_un_terms_narcotics #bold Its terms#!#!",
   "zh": "#b INCB#!：国际麻醉品管制局，对应麻醉品单一公约[SelectLocalization( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_agency_incb'), '(CFixedPoint)1' ), 'je_un_ov_agency_founded', 'je_un_ov_agency_not_founded' )]\\n#tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_un_terms_narcotics #bold 条款内容#!#!"
+ },
+ "je_un_ov_agency_isa_tt": {
+  "en": "#b ISA#!: the International Seabed Authority, for the Deep Seabed Conservation Convention[SelectLocalization( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_agency_isa'), '(CFixedPoint)1' ), 'je_un_ov_agency_founded', 'je_un_ov_agency_not_founded' )]\\n#tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_un_terms_seabed_conservation #bold Its terms#!#!",
+  "zh": "#b ISA#!：国际海底管理局，负责深海海床保护公约[SelectLocalization( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_agency_isa'), '(CFixedPoint)1' ), 'je_un_ov_agency_founded', 'je_un_ov_agency_not_founded' )]\\n#tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_un_terms_seabed_conservation #bold 其条款#!#!"
  },
  "je_un_ov_agency_itlos_tt": {
   "en": "#b ITLOS#!: tribunal for the Convention on the Law of the Sea[SelectLocalization( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_agency_itlos'), '(CFixedPoint)1' ), 'je_un_ov_agency_founded', 'je_un_ov_agency_not_founded' )]\\n#tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_un_terms_law_of_sea #bold Its terms#!#!",
@@ -15184,8 +15464,8 @@
   "zh": "$je_un_terms_condemn$\\n\\n#lore 另加每项[concept_un_resolution]为其提议者和成员带来的效果。#!"
  },
  "je_un_terms_court_referral": {
-  "en": "#bold Carried:#! the [concept_un_world_court] rules about a month later, on the odds as they stand then. The case is dropped if the state has changed hands or become the holder's capital.\\n#bold For the claimant#!, the holder must choose. Comply: the state passes to the claimant, the holder gains 2 standing and #G 10#! [concept_relations] with it, and the International Court of Justice is founded. Defy (not open to a holder that voted for the referral): the holder loses 5 standing and 20 relations with the claimant, and gains a [Concept('concept_un_defiance_record', 'defiance record')] of 6. The defiance also costs the UN credibility, and the holder carries for five years:\\n[GetStaticModifier('un_court_defiance_modifier').GetDesc]\\nFor ten years after a defiance, the claimant may move for a military mandate over the region without the usual case.\\n#bold For the holder#!: the claimant's claim on the region is withdrawn, and for twenty years every [concept_diplomatic_play] in which it presses a goal to take a state in that region costs it 10 [concept_infamy], scaled.\\n#bold Vetoed:#! the court gives an advisory opinion, the [Concept('concept_un_graduated_form', 'graduated form')] of a ruling. Nothing changes hands, but an opinion against the holder costs it 2 standing.\\n$je_un_terms_scaled$",
-  "zh": "#bold 通过后：#![concept_un_world_court]约一个月后，依当时的几率作出裁决。如果该地区已易主或已成为持有者的首都，案件即被撤销。\\n#bold 对主张方：#!持有者必须作出选择。遵从：该地区转归主张方，持有者获得2点国际声誉，并与主张方获得#G 10#!点[concept_relations]，并设立国际法院。无视（曾投票赞成提交的持有者不可选择）：持有者损失5点国际声誉，与主张方的关系下降20，并获得达到6的[Concept('concept_un_defiance_record', '抗命记录')]。无视还会使联合国公信力受损，且持有者在五年内带有：\\n[GetStaticModifier('un_court_defiance_modifier').GetDesc]\\n无视之后十年内，主张方可以动议就该区域获得军事授权，无需通常的案由。\\n#bold 对持有者：#!主张方对该区域的主张被撤回，此后二十年内，它每一次[concept_diplomatic_play]中若提出夺取该区域内某地区的目标，就要付出10点[concept_infamy]（缩放）。\\n#bold 被否决：#!法院给出咨询意见，这是裁决的[Concept('concept_un_graduated_form', '分级形式')]。没有任何东西易主，但对持有者不利的意见会使其损失2点国际声誉。\\n$je_un_terms_scaled$"
+  "en": "#bold Carried:#! the [concept_un_world_court] rules about a month later, on the odds as they stand then. The case is dropped if the state has changed hands or become the holder's capital.\\n#bold For the claimant#!, the holder must choose. Comply: the state passes to the claimant, the holder gains 2 standing and #G 10#! [concept_relations] with it, and the International Court of Justice is founded. Defy (not open to a holder that voted for the referral): the holder loses 5 standing and 20 relations with the claimant, and gains a [Concept('concept_un_defiance_record', 'defiance record')] of 6. The defiance also costs the UN credibility, and the holder carries for five years:\\n[GetStaticModifier('un_court_defiance_modifier').GetDesc]\\nFor ten years after a defiance, the claimant may move for a military mandate over the region without the usual case.\\n#bold A holder that is another country's subject#! needs its overlord's consent to comply. An overlord that forbids the cession takes the costs of the defiance in the holder's place. The mandate still opens against the holder.\\n#bold For the holder#!: the claimant's claim on the region is withdrawn, and for twenty years every [concept_diplomatic_play] in which it presses a goal to take a state in that region costs it 10 [concept_infamy], scaled.\\n#bold Vetoed:#! the court gives an advisory opinion, the [Concept('concept_un_graduated_form', 'graduated form')] of a ruling. Nothing changes hands, but an opinion against the holder costs it 2 standing.\\n$je_un_terms_scaled$",
+  "zh": "#bold 通过后：#![concept_un_world_court]约一个月后，依当时的几率作出裁决。如果该地区已易主或已成为持有者的首都，案件即被撤销。\\n#bold 对主张方：#!持有者必须作出选择。遵从：该地区转归主张方，持有者获得2点国际声誉，并与主张方获得#G 10#!点[concept_relations]，并设立国际法院。无视（曾投票赞成提交的持有者不可选择）：持有者损失5点国际声誉，与主张方的关系下降20，并获得达到6的[Concept('concept_un_defiance_record', '抗命记录')]。无视还会使联合国公信力受损，且持有者在五年内带有：\\n[GetStaticModifier('un_court_defiance_modifier').GetDesc]\\n无视之后十年内，主张方可以动议就该区域获得军事授权，无需通常的案由。\\n#bold 身为他国附属国的持有者#!需要其宗主国同意才能遵从。禁止割让的宗主国，将代替持有者承担抗命的代价。授权仍然针对持有者开放。\\n#bold 对持有者：#!主张方对该区域的主张被撤回，此后二十年内，它每一次[concept_diplomatic_play]中若提出夺取该区域内某地区的目标，就要付出10点[concept_infamy]（缩放）。\\n#bold 被否决：#!法院给出咨询意见，这是裁决的[Concept('concept_un_graduated_form', '分级形式')]。没有任何东西易主，但对持有者不利的意见会使其损失2点国际声誉。\\n$je_un_terms_scaled$"
  },
  "je_un_terms_court_referral_tt": {
   "en": "$je_un_terms_court_referral$\\n\\n#lore Plus what every [concept_un_resolution] brings its proposer and the members.#!",
@@ -15398,6 +15678,14 @@
  "je_un_terms_scaled": {
   "en": "#lore Shown at ×1. Terms marked scaled follow [concept_un_enforcement].#!",
   "zh": "#lore 按×1显示。标为缩放的条款遵循[concept_un_enforcement]。#!"
+ },
+ "je_un_terms_seabed_conservation": {
+  "en": "#bold Every party#! (scaled):\\n[GetStaticModifier('un_seabed_conservation_modifier').GetDesc]\\n#bold A party, in a seabed basin whose fishing cost is over 5%#! (not scaled): from the next sharing it has no claim weight there, and no floor keeps its unused claims. It takes #R no new licenses#! in that basin. Its built levels keep their licenses. It cannot lease claims there, either way. A basin is judged once a year, at the sharing.",
+  "zh": "#bold 每个缔约方#!（缩放）：\\n[GetStaticModifier('un_seabed_conservation_modifier').GetDesc]\\n#bold 缔约方在渔业损失超过5%的海床海盆#!（不缩放）：自下次分配起，它在那里没有主张权重，也没有下限保护其未使用的主张。它在该海盆#R 不再批准新的许可#!。其已建成的等级保留其许可。它也不能在那里租赁主张，无论租入还是租出。海盆每年在分配时评定一次。"
+ },
+ "je_un_terms_seabed_conservation_tt": {
+  "en": "$je_un_terms_seabed_conservation$\\n\\n#lore Plus what every [concept_un_resolution] brings its proposer and the members.#!",
+  "zh": "$je_un_terms_seabed_conservation$\\n\\n#lore 另加每项[concept_un_resolution]为其提议者和成员带来的效果。#!"
  },
  "je_un_terms_space": {
   "en": "#bold Every party#! (scaled):\\n[GetStaticModifier('un_space_partnership_modifier').GetDesc]\\nOnce a party has finished the [concept_space_race], its progress bonus counts toward its commercial space dividend instead.\\n#bold The leader#! (scaled): a party with as many of the eight main [Concept('concept_space_milestone','milestones')] as any country in the world, members or not, once that is three or more:\\n[GetStaticModifier('un_regime_space_leader_modifier').GetDesc]\\n#bold A laggard#! (scaled): a party three or more milestones behind:\\n[GetStaticModifier('un_regime_space_laggard_modifier').GetDesc]\\n#bold A party with an $building_orbital_battlestation$#! (scaled). The treaty condemns the battlestation but does not forbid it:\\n[GetStaticModifier('un_regime_space_weapon_modifier').GetDesc]\\n$je_un_terms_scaled$",

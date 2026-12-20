@@ -95,6 +95,14 @@
   "en": "Added, in points, to the government's chance of winning its suit against a firm's cartel where the antitrust law in force forbids that cartel. It counts in full whatever the [concept_judicial_independence], and the chance stays between 5% and 95%.",
   "ja": "有効な独占禁止法が会社のカルテルを禁じている場合に、政府がそのカルテルに対する訴訟に勝つ確率に、ポイント単位で加算される。[concept_judicial_independence]にかかわらず全額が適用され、確率は5%から95%の間に収まる。"
  },
+ "country_ch_soft_power_income_add": {
+  "en": "Monthly [concept_ch_soft_power]",
+  "ja": "月ごとの[concept_ch_soft_power]"
+ },
+ "country_ch_soft_power_income_add_desc": {
+  "en": "[concept_ch_soft_power] added to the nation's stock each month, while it has the Ministry of Culture.",
+  "ja": "文化省がある間、毎月、国のストックに[concept_ch_soft_power]が加算される。"
+ },
  "country_climate_adaptation_rate_add": {
   "en": "Climate Adaptation Rate",
   "ja": "気候適応率"
@@ -699,6 +707,14 @@
   "en": "An increase or reduction to the @bur![Nbsp][concept_bureaucracy] cost of the [GetInstitutionType('institution_national_bank').GetName] [concept_institution]",
   "ja": "[GetInstitutionType('institution_national_bank').GetName][concept_institution]の@bur![Nbsp][concept_bureaucracy]コストの増加または減少"
  },
+ "country_institution_cost_institution_workplace_safety_mult": {
+  "en": "@bur![Nbsp][concept_bureaucracy] Cost of [GetInstitutionType('institution_workplace_safety').GetName]",
+  "ja": "[GetInstitutionType('institution_workplace_safety').GetName]の@bur![Nbsp][concept_bureaucracy]コスト"
+ },
+ "country_institution_cost_institution_workplace_safety_mult_desc": {
+  "en": "An increase or reduction to the @bur![Nbsp][concept_bureaucracy] cost of the [GetInstitutionType('institution_workplace_safety').GetName] [concept_institution]",
+  "ja": "[GetInstitutionType('institution_workplace_safety').GetName][concept_institution]の@bur![Nbsp][concept_bureaucracy]コストの増加または減少"
+ },
  "country_institution_impact_institution_ministry_of_commerce_mult": {
   "en": "Impact of [GetInstitutionType('institution_ministry_of_commerce').GetName]",
   "ja": "[GetInstitutionType('institution_ministry_of_commerce').GetName]の効果"
@@ -992,8 +1008,8 @@
   "ja": "[Concept('concept_judicial_independence','司法の独立')]の上限"
  },
  "country_judicial_independence_ceiling_add_desc": {
-  "en": "The highest [concept_judicial_independence] the courts can earn. The score rises by 4 a year toward it and falls by 10 a year above it.",
-  "ja": "裁判所が獲得できる[concept_judicial_independence]の最高値。スコアはこの値に向かって年4ずつ上昇し、これを超えると年10ずつ低下する。"
+  "en": "The highest [concept_judicial_independence] the courts can earn. The score rises toward it by its [Concept('concept_judicial_independence','Growth')] each year and falls by 10 a year above it.",
+  "ja": "裁判所が獲得できる[concept_judicial_independence]の最高値。スコアは毎年、その[Concept('concept_judicial_independence','伸び')]ずつこの値に向かって上昇し、これを超えると年10ずつ低下する。"
  },
  "country_judicial_independence_ceiling_mult": {
   "en": "[Concept('concept_judicial_independence','Judicial Independence')] Ceiling",
@@ -1002,6 +1018,14 @@
  "country_judicial_independence_ceiling_mult_desc": {
   "en": "The executive can ignore its courts, so they earn less trust.",
   "ja": "行政府は裁判所を無視できるため、裁判所が得る信頼は低くなる。"
+ },
+ "country_judicial_independence_growth_add": {
+  "en": "[Concept('concept_judicial_independence','Judicial Independence')] Growth",
+  "ja": "[Concept('concept_judicial_independence','司法の独立')]の伸び"
+ },
+ "country_judicial_independence_growth_add_desc": {
+  "en": "How much [concept_judicial_independence] rises each year toward its ceiling. When the growth is below zero, the score falls instead, even below the ceiling.",
+  "ja": "[concept_judicial_independence]が毎年、上限に向かって上昇する幅。伸びがゼロを下回ると、上限より下でもスコアは低下する。"
  },
  "country_labor_case_chance_add": {
   "en": "Chance in a Labor Case against a Strikebreaking Firm",

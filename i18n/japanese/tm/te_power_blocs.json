@@ -287,6 +287,70 @@
   "en": "The [concept_power_bloc] anchors itself in the international order, building up the United Nations and binding its members through a web of treaties and institutions.",
   "ja": "[concept_power_bloc]は国際秩序に根を下ろし、国際連合を強化し、条約と制度の網でメンバーを結び付けます。"
  },
+ "principle_group_regime_authoritarian": {
+  "en": "Order and Stability",
+  "ja": "秩序と安定"
+ },
+ "principle_group_regime_authoritarian_desc": {
+  "en": "The [concept_power_bloc] stands for a firm hand. Governments hold more [concept_authority] in every member, turmoil does less harm and the armed forces gain clout.\\n\\n$te_pb_regime_swap_note$",
+  "ja": "[concept_power_bloc]は強権を掲げる。加盟国すべてで政府がより多くの[concept_authority]を保持し、社会不安の害は小さくなり、軍部の影響力が高まる。\\n\\n$te_pb_regime_swap_note$"
+ },
+ "principle_group_regime_communist": {
+  "en": "World Revolution",
+  "ja": "世界革命"
+ },
+ "principle_group_regime_communist_desc": {
+  "en": "The [concept_power_bloc] stands for the workers' state. Trade unions gain clout in every member, heavy industry produces more and state enterprises pay more to the treasury.\\n\\n$te_pb_regime_swap_note$",
+  "ja": "[concept_power_bloc]は労働者国家を掲げる。加盟国すべてで労働組合の影響力が高まり、重工業の生産量が増え、国営企業が国庫により多く納める。\\n\\n$te_pb_regime_swap_note$"
+ },
+ "principle_group_regime_fascist": {
+  "en": "National Rebirth",
+  "ja": "民族再生"
+ },
+ "principle_group_regime_fascist_desc": {
+  "en": "The [concept_power_bloc] stands for the nation in arms. The armed forces gain clout in every member, more men can be conscripted and arms cost the state less.\\n\\n$te_pb_regime_swap_note$",
+  "ja": "[concept_power_bloc]は武装した国民を掲げる。加盟国すべてで軍部の影響力が高まり、より多くの男性を徴兵でき、兵器の費用が国家の負担として軽くなる。\\n\\n$te_pb_regime_swap_note$"
+ },
+ "principle_group_regime_liberal": {
+  "en": "Liberal Order",
+  "ja": "自由主義秩序"
+ },
+ "principle_group_regime_liberal_desc": {
+  "en": "The [concept_power_bloc] stands for government by consent. Members draw more migrants, their political movements make more loyalists and a weak government angers fewer people.\\n\\n$te_pb_regime_swap_note$",
+  "ja": "[concept_power_bloc]は同意に基づく統治を掲げる。加盟国はより多くの移民を引きつけ、政治運動はより多くの体制派を生み、弱い政府に怒る人は減る。\\n\\n$te_pb_regime_swap_note$"
+ },
+ "principle_group_regime_monarchist": {
+  "en": "Concert of Crowns",
+  "ja": "王冠の協調"
+ },
+ "principle_group_regime_monarchist_desc": {
+  "en": "The [concept_power_bloc] stands for the legitimacy of thrones. Landowners gain clout in every member, and courts lend their countries [concept_prestige] and [concept_legitimacy].\\n\\n$te_pb_regime_swap_note$",
+  "ja": "[concept_power_bloc]は王位の正当性を掲げる。加盟国すべてで地主の影響力が高まり、宮廷が自国に[concept_prestige]と[concept_legitimacy]をもたらす。\\n\\n$te_pb_regime_swap_note$"
+ },
+ "principle_group_regime_socialist": {
+  "en": "Cooperative Commonwealth",
+  "ja": "協同共同体"
+ },
+ "principle_group_regime_socialist_desc": {
+  "en": "The [concept_power_bloc] stands for an economy run by those who work in it. Laborers and machinists gain clout in every member, workers qualify for better jobs faster and dependents are paid more.\\n\\n$te_pb_regime_swap_note$",
+  "ja": "[concept_power_bloc]は、働く者が運営する経済を掲げる。加盟国すべてで労働者と機械工の影響力が高まり、労働者はより早く良い職に就く資格を得て、扶養家族への給付が増える。\\n\\n$te_pb_regime_swap_note$"
+ },
+ "principle_group_regime_technocratic": {
+  "en": "Rule of Experts",
+  "ja": "専門家による統治"
+ },
+ "principle_group_regime_technocratic_desc": {
+  "en": "The [concept_power_bloc] stands for government by those trained to govern. The intelligentsia gains clout in every member, administrations produce more [concept_bureaucracy] and production research goes faster.\\n\\n$te_pb_regime_swap_note$",
+  "ja": "[concept_power_bloc]は、統治の訓練を受けた者による統治を掲げる。加盟国すべてで知識人の影響力が高まり、行政機構がより多くの[concept_bureaucracy]を生み、生産技術の研究が速く進む。\\n\\n$te_pb_regime_swap_note$"
+ },
+ "principle_group_regime_theocratic": {
+  "en": "Community of the Faithful",
+  "ja": "信徒の共同体"
+ },
+ "principle_group_regime_theocratic_desc": {
+  "en": "The [concept_power_bloc] stands for rule under one faith. The devout gain clout in every member, conversion to the state religion goes faster and governments hold more [concept_authority].\\n\\n$te_pb_regime_swap_note$",
+  "ja": "[concept_power_bloc]は一つの信仰の下での統治を掲げる。加盟国すべてで信者の影響力が高まり、国教への改宗が速く進み、政府がより多くの[concept_authority]を保持する。\\n\\n$te_pb_regime_swap_note$"
+ },
  "principle_group_rural": {
   "en": "Rural Development",
   "ja": "農村開発"

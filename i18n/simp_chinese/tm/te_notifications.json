@@ -687,6 +687,22 @@
   "en": "Independence Spreads",
   "zh": "独立之风蔓延"
  },
+ "notification_decol_patron_turned_notice_desc": {
+  "en": "[SCOPE.sCountry('decolonized_new_country').GetName], whose war of independence we armed, has turned against us. It no longer owes us a favor.",
+  "zh": "[SCOPE.sCountry('decolonized_new_country').GetName]，我们曾武装其独立战争，现已倒戈相向。它不再亏欠我们人情。"
+ },
+ "notification_decol_patron_turned_notice_name": {
+  "en": "A Client Turns",
+  "zh": "扶持对象倒戈"
+ },
+ "notification_decol_settler_exodus_notice_desc": {
+  "en": "[SCOPE.sCountry('decolonized_new_country').MakeScope.Var('decol_exodus_last').GetValue|Kv] of our people have left [SCOPE.sCountry('decolonized_new_country').GetName] for our capital. Half of them arrive as radicals: they lost their homes and land, and they blame us for giving the territory up.",
+  "zh": "[SCOPE.sCountry('decolonized_new_country').MakeScope.Var('decol_exodus_last').GetValue|Kv]名我国人民已离开[SCOPE.sCountry('decolonized_new_country').GetName]前往我国首都。其中半数抵达时已成为激进派：他们失去了家园和土地，并怪罪我们放弃了这片领土。"
+ },
+ "notification_decol_settler_exodus_notice_name": {
+  "en": "Settlers Come Home",
+  "zh": "定居者回国"
+ },
  "notification_decol_truce_proposal_accepted_notice_desc": {
   "en": "[SCOPE.sCountry('truce_responder').GetName] has accepted our offer: a five-year truce now binds both our nations.",
   "zh": "[SCOPE.sCountry('truce_responder').GetName]已接受我们的提议：一份为期五年的停战协议现已约束我们两国。"
@@ -2255,6 +2271,14 @@
   "en": "Cession Allowed",
   "zh": "割让获准"
  },
+ "notification_irr_overlord_compelled_cession_notice_desc": {
+  "en": "[SCOPE.sCountry('irr_unifier').GetName], our overlord, has taken [SCOPE.sState('irr_demanded_state').GetName] from us after we refused to cede it.",
+  "zh": "我们的宗主国[SCOPE.sCountry('irr_unifier').GetName]在我们拒绝割让[SCOPE.sState('irr_demanded_state').GetName]后，从我们手中夺取了该地区。"
+ },
+ "notification_irr_overlord_compelled_cession_notice_name": {
+  "en": "Cession Compelled",
+  "zh": "被迫割让"
+ },
  "notification_irr_overlord_forbade_cession_no_play_notice_desc": {
   "en": "[SCOPE.sCountry('irr_overlord').GetName] has forbidden its subject [SCOPE.sCountry('target_country').GetName] to cede [SCOPE.sState('irr_demanded_state').GetName] to [SCOPE.sCountry('irr_unifier').GetName]. No diplomatic play over [SCOPE.sState('irr_demanded_state').GetName] could open, since one of the two countries is in another play.",
   "zh": "[SCOPE.sCountry('irr_overlord').GetName]已禁止其附属国[SCOPE.sCountry('target_country').GetName]将[SCOPE.sState('irr_demanded_state').GetName]割让给[SCOPE.sCountry('irr_unifier').GetName]。由于两国之一正处于另一场外交博弈之中，无法就[SCOPE.sState('irr_demanded_state').GetName]发起外交博弈。"
@@ -2270,6 +2294,14 @@
  "notification_irr_overlord_forbade_cession_notice_name": {
   "en": "Cession Forbidden",
   "zh": "割让被禁止"
+ },
+ "notification_irr_overlord_let_refusal_stand_notice_desc": {
+  "en": "[SCOPE.sCountry('irr_unifier').GetName], our overlord, has let our refusal to cede [SCOPE.sState('irr_demanded_state').GetName] stand.",
+  "zh": "我们的宗主国[SCOPE.sCountry('irr_unifier').GetName]容许了我们对割让[SCOPE.sState('irr_demanded_state').GetName]的拒绝。"
+ },
+ "notification_irr_overlord_let_refusal_stand_notice_name": {
+  "en": "Refusal Stands",
+  "zh": "拒绝获准"
  },
  "notification_irr_play_against_subject_notice_desc": {
   "en": "[SCOPE.sCountry('irr_unifier').GetName], which claims lands of its own culture in [SCOPE.sCountry('target_country').GetName], has opened a diplomatic play against [SCOPE.sCountry('target_country').GetName], our subject. We are in another diplomatic play and cannot join it.",
@@ -2899,6 +2931,14 @@
   "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] Petitions the Government",
   "zh": "[SCOPE.sCompany('te_pa_mv_firm').GetName]向政府提交议案"
  },
+ "notification_te_pa_move_doc_answered_desc": {
+  "en": "Our posture doctrine answered [SCOPE.sCompany('te_pa_mv_firm').GetName]'s petition. The ledger on the firm's page gives the answer and why.",
+  "zh": "我国的态度准则已答复[SCOPE.sCompany('te_pa_mv_firm').GetName]的请愿。该企业页面上的账目写明了答复及其原因。"
+ },
+ "notification_te_pa_move_doc_answered_name": {
+  "en": "The Doctrine Answers [SCOPE.sCompany('te_pa_mv_firm').GetName]",
+  "zh": "准则答复了[SCOPE.sCompany('te_pa_mv_firm').GetName]"
+ },
  "notification_te_pa_org_assn_failed_desc": {
   "en": "Members of the armed wing of the [GetPlayer.GetCustom('te_pa_org_name_cn')] tried to kill the head of [SCOPE.sCompany('te_pa_note_firm').GetName] and failed. We now know who leads its armed wing.",
   "zh": "[GetPlayer.GetCustom('te_pa_org_name_cn')]的武装派别成员试图刺杀[SCOPE.sCompany('te_pa_note_firm').GetName]的负责人，但未成功。我们现在知道谁领导其武装派别。"
@@ -3258,6 +3298,14 @@
  "notification_te_pa_rights_due_name": {
   "en": "Rights Pledged to [SCOPE.sCompany('te_pa_note_firm').GetName] Fall Due",
   "zh": "对[SCOPE.sCompany('te_pa_note_firm').GetName]的权利承诺到期"
+ },
+ "notification_te_pb_regime_swapped_desc": {
+  "en": "Our form of government has changed, and our [concept_power_bloc] has replaced its regime principle with the new government's own at the same tier.",
+  "zh": "我国的政体已变更，我们的[concept_power_bloc]已将其政体原则替换为新政府自己的同级原则。"
+ },
+ "notification_te_pb_regime_swapped_name": {
+  "en": "Bloc Principle Follows the New Government",
+  "zh": "集团原则随新政府而变"
  },
  "notification_te_seabed_basin_full_notice_arctic_desc": {
   "en": "Every [concept_seabed_licence] in the $te_seabed_basin_arctic$ Ocean is held by a $building_ocean_mine$ level, built or queued. No one has a [concept_seabed_claim] left there until a level is downsized or destroyed. A new $building_ocean_mine$ of ours on the ocean's coasts takes a license from another basin where we have claims, at reduced throughput. See the Seabed tab of the $te_systems_window_title$ window.",
