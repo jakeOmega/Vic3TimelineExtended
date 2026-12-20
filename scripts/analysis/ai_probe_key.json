@@ -119,6 +119,7 @@
   "lawgroup_national_bank",
   "lawgroup_ministry_of_the_environment",
   "lawgroup_resource_transition",
+  "lawgroup_capture_standard",
   "lawgroup_automation_policy",
   "lawgroup_ministry_of_culture",
   "lawgroup_ministry_of_labor",
@@ -529,6 +530,12 @@
    "law_fossil_expansion_moratorium",
    "law_managed_fossil_phaseout"
   ],
+  "lawgroup_capture_standard": [
+   "law_capture_standard_none",
+   "law_capture_standard_1",
+   "law_capture_standard_2",
+   "law_capture_standard_3"
+  ],
   "lawgroup_automation_policy": [
    "law_unrestricted_automation",
    "law_robot_tax",
@@ -867,6 +874,10 @@
   "law_unrestricted_extraction",
   "law_fossil_expansion_moratorium",
   "law_managed_fossil_phaseout",
+  "law_capture_standard_none",
+  "law_capture_standard_1",
+  "law_capture_standard_2",
+  "law_capture_standard_3",
   "law_unrestricted_automation",
   "law_robot_tax",
   "law_human_labor_quotas",
@@ -1737,6 +1748,7 @@
    "lw_national_bank",
    "lw_ministry_of_the_environment",
    "lw_resource_transition",
+   "lw_capture_standard",
    "lw_automation_policy",
    "lw_ministry_of_culture",
    "lw_ministry_of_labor",
@@ -3966,6 +3978,10 @@
    "state",
    "withdraws from a concession at its government's request"
   ],
+  "223": [
+   "state",
+   "eases its Grievance at its government's request"
+  ],
   "230": [
    "routine",
    "undercuts a rival's cartel"
@@ -4001,14 +4017,6 @@
   "239": [
    "outcome",
    "is free of its rivals' pressure on its laboratory"
-  ],
-  "240": [
-   "state",
-   "leaves its rivals be at its government's request"
-  ],
-  "241": [
-   "state",
-   "may press its rivals again: its five years are out"
   ],
   "245": [
    "state",

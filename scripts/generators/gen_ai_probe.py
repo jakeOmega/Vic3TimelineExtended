@@ -612,8 +612,8 @@ PA_LEDGER = {
     217: ("outcome", "is exposed giving secret money at its government's request"),
     218: ("state", "no longer eases its cartel: its firms keep no money of their own"),
     # Pressure on a rival's holding (issue #2160, te_pa_rivals_effects.txt; 230-244): the four attacks (a firm's own
-    # verbs, by its goal), a secret stirring exposed and a holding free of pressure (outcomes), and Leave Them Be, a
-    # Favor request, and its end (the state of the relation).
+    # verbs, by its goal), a secret stirring exposed and a holding free of pressure (outcomes). 240-241, Leave Them Be
+    # and its end, retired with it on 2026-12-20 (Favor's Mend Fences, 223, took its place).
     230: ("routine", "undercuts a rival's cartel"),
     232: ("routine", "wages a press war on a rival's paper"),
     233: ("routine", "hires away a rival's researchers"),
@@ -628,8 +628,7 @@ PA_LEDGER = {
     220: ("state", "shares its research at its government's request"),
     221: ("state", "keeps its research to its own list again: its five years are out"),
     222: ("state", "withdraws from a concession at its government's request"),
-    240: ("state", "leaves its rivals be at its government's request"),
-    241: ("state", "may press its rivals again: its five years are out"),
+    223: ("state", "eases its Grievance at its government's request"),
     # pa4's Favor requests (te_pa_favor_effects.txt; 245-254): Invest Here and Keep the Peace, asked and ended.
     245: ("state", "leans its investment to a state at its government's request"),
     246: ("state", "no longer leans its investment to a state: the term is out"),

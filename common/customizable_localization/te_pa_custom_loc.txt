@@ -698,10 +698,6 @@ te_pa_ledger_line = {
 		localization_key = te_pa_ledger_verb_239
 	}
 	text = {
-		trigger = { var:te_pa_l_verb ?= 240 }
-		localization_key = te_pa_ledger_verb_240
-	}
-	text = {
 		trigger = { var:te_pa_l_verb ?= 219 }
 		localization_key = te_pa_ledger_verb_219
 	}
@@ -717,9 +713,18 @@ te_pa_ledger_line = {
 		trigger = { var:te_pa_l_verb ?= 222 }
 		localization_key = te_pa_ledger_verb_222
 	}
+	# Mend Fences (2026-12-20). 240 and 241, Leave Them Be's, are retired; their lines stay for a save's old entries.
+	text = {
+		trigger = { var:te_pa_l_verb ?= 240 }
+		localization_key = te_pa_ledger_verb_240
+	}
 	text = {
 		trigger = { var:te_pa_l_verb ?= 241 }
 		localization_key = te_pa_ledger_verb_241
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 223 }
+		localization_key = te_pa_ledger_verb_223
 	}
 	# pa4's Favor requests: Invest Here (245-248) and Keep the Peace (249-251), te_pa_favor_effects.txt.
 	text = {

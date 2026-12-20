@@ -1526,7 +1526,7 @@ state's actions answer it.
 You spend Favor on the Favors card of a firm's page. A firm with the Favor
 does what you ask; nothing is rolled. Each request's hover gives its price
 term by term, and one more tenth for each point of the firm's Grievance. Under
-Neocameralism every price is then halved, under Contracted Administration cut
+Neocameralism every price but Mend Fences' is then halved, under Contracted Administration cut
 by a quarter, and under both cut to a quarter: the laws that bring firms into
 the state, and make their Connections count for more in court, make their
 favors cheaper. No price is below 1 or above 100, the most Favor a firm can
@@ -1540,7 +1540,7 @@ hold:
 | Back the Groups in Government | Spends its own campaign money for your side: political strength for the largest group in government, or momentum for the governing party during an election campaign. None of it goes to the treasury. Once a year | 15, twice that while the largest group in government is hostile to business |
 | Keep the Peace | Pays a year's welfare at its works now, then for five years breaks no strike, openly or in secret, and builds no harsh company town nor turns its town harsh; a harsh town it holds stands. Grayed under Corporatized Unions or Factory Councils, where no firm breaks strikes | 15, plus half of that if its executive leans against paternalism, plus half where your Labor Associations law lets strikes be broken openly, less a quarter where only in secret or a court bars it |
 | Invest Here | Asked from a state's own card, where Ask a Firm's Invest button lists your firms that could build there. For ten years the investors weigh its building types in that state as they would where it holds a concession. One state a firm at a time; ends early, with no refund, if the state leaves your country | 20, plus half of that where the state has none of its buildings or the resources they need, plus half under Laissez-Faire, less a quarter under Interventionism or Dirigiste Policy |
-| Leave Them Be | For five years it presses none of its rivals' holdings; pressure it has already laid fades as usual. A way to shield the firms you favor from a rival you can name. Grayed for a firm that could press no one now | 10, twice that while its goal is Dominance |
+| Mend Fences | The firm lets go of a point of its Grievance, or of what is left below a point. Grayed for a firm with no Grievance. It rests on no money of the firm's, so it works under any economic system | 20 a point, more for an entrenched firm; your laws don't lower it |
 | Share Your Research | For five years its research, its laboratory's included, goes into the technology you are researching before any of its own choosing. Grayed for a firm that does no research, or whose research already goes to yours first (every firm under State Intellectual Property) | 15, plus half of that while its goal is A Technical Lead, plus half under Strict IP Protection |
 | Drop the Petition | The firm withdraws the petition it has before you. It goes unanswered with no ruling against the firm: no Grievance, and no wait beyond the usual year before any firm may petition again | 10, twice that for a petition for relief |
 | Withdraw from a Concession | Asked from the Withdraw button under one of its concessions on the firm's page. The firm gives that concession up as a firm that complies with a Forbid does, and the Involvement it built there is taken back, but no Grievance comes of it | 15, plus up to that again by the concession's strength (a full concession doubles it) |
@@ -1557,7 +1557,7 @@ the scandal is yours too: your legitimacy falls by 5 for five years, or 10 if
 you asked under Publicly Funded Elections, one scandal at a time; the hover
 warns of this beforehand. Under Command Economy or Cooperative Ownership your
 firms keep no money of their own, so Ease the Cartel, Back the Groups in
-Government, Keep the Peace, Invest Here, Leave Them Be, Share Your Research
+Government, Keep the Peace, Invest Here, Share Your Research
 and the holdings on request are grayed (and a term
 of Keep the Peace or Invest Here in force ends); Stand Down and Back This Law's
 stand-down and speed still work. An AI government asks at most once a quarter:

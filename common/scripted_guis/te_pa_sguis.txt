@@ -1937,33 +1937,33 @@ te_pa_hr_sgui = {
 	}
 }
 
-# Issue #2160: Leave Them Be, Favor's request that the firm press no rival for five years (te_pa_fv_req_leave,
-# te_pa_favor_effects.txt).
-te_pa_fv_leave_sgui = {
+# Mend Fences (the owner, 2026-12-20, in place of Leave Them Be): the firm lets go of a point of Grievance, or what is
+# left of a faded one, for te_pa_fv_mend_base Favor a point (te_pa_favor_values.txt says why that price).
+te_pa_fv_mend_sgui = {
 	scope = country
 	saved_scopes = { te_pa_row }
 	is_shown = { te_pa_on = yes }
 	ai_is_valid = { always = no }
-	is_valid = { te_pa_fv_can_leave_row = yes }
+	is_valid = { te_pa_fv_can_mend_row = yes }
 	effect = {
 		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
-		# A request (F3's pattern: country scope, ROOT the government, scope:te_pa_act_firm the firm). For five years it
-		# presses no rival (te_pa_rv_may_press reads te_pa_fv_leaves_be). The pressure it has laid stands, fading as before.
+		# A request (F3's pattern: country scope, ROOT the government, scope:te_pa_act_firm the firm). The price is read
+		# before the Grievance moves (it is sized by what is let go of), then the Grievance goes.
 		save_scope_as = te_pa_home
 		scope:te_pa_act_firm ?= {
-			custom_tooltip = te_pa_fv_leave_t_base_tt
+			# No te_pa_fv_cap_tt: no law discounts it, and its price never reaches the holds.
+			custom_tooltip = te_pa_fv_mend_t_base_tt
 			if = {
-				limit = { var:te_pa_goal ?= 5 }
-				custom_tooltip = te_pa_fv_leave_t_goal_tt
+				limit = { te_pa_fv_mend_against > 0 }
+				custom_tooltip = te_pa_fv_mend_t_entr_tt
 			}
-			te_pa_fv_griev_tt = yes
-			te_pa_fv_cap_tt = { REQ = leave }
-			te_pa_fv_pay = { REQ = leave }
+			te_pa_fv_pay = { REQ = mend }
 			custom_tooltip = {
-				text = te_pa_fv_leave_does_tt
-				set_variable = { name = te_pa_fv_leave_until value = te_pa_fv_leave_until_value }
+				text = te_pa_fv_mend_does_tt
+				change_variable = { name = te_pa_griev add = te_pa_fv_by_mend_griev }
+				te_pa_griev_tidy = yes
 			}
-			te_pa_fv_req_line = { VERB = 240 }
+			te_pa_fv_req_line = { VERB = 223 }
 			te_pa_row_sync = yes
 		}
 	}

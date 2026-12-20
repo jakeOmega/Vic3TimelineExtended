@@ -45,7 +45,7 @@ CARRIERS = {NEOCAM: carried("common/laws/*.txt", NEOCAM, FIELD),
 # each request's base value and the value of its own terms (te_pa_fv_<req>_against)
 BASES = {"ease": "te_pa_fv_ease_base_value", "down": "te_pa_fv_down_base", "back": "te_pa_fv_back_base",
          "gov": "te_pa_fv_gov_base", "inv": "te_pa_fv_inv_base", "peace": "te_pa_fv_peace_base",
-         "leave": "te_pa_fv_leave_base", "share": "te_pa_fv_share_base", "drop": "te_pa_fv_drop_base", "wd": "te_pa_fv_wd_base"}
+         "share": "te_pa_fv_share_base", "drop": "te_pa_fv_drop_base", "wd": "te_pa_fv_wd_base"}
 LAW_SETS = {"none": (), "Neocameralism": (NEOCAM,), "Contracted Administration": (CONTRACTED,),
             "both": (NEOCAM, CONTRACTED)}
 
@@ -196,11 +196,11 @@ class LeastTest(unittest.TestCase):
         self.assertAlmostEqual(e.ev("te_pa_fv_law_factor", f), 0.1)
         self.assertEqual(e.ev("te_pa_fv_price_down", f), 1)
         # a factor below the guard (a fixed-point slip, or a guard moved) rounds to 0, and the hold makes it 1
-        f = firm(country(), "leave", -0.9)
+        f = firm(country(), "drop", -0.9)
         f.values["te_pa_fv_law_factor"] = 0.05
-        self.assertEqual(e.ev("te_pa_fv_price_leave_full", f), 0)
-        self.assertEqual(e.ev("te_pa_fv_price_leave", f), 1)
-        self.assertEqual(e.ev("te_pa_fv_by_leave", f), -1)
+        self.assertEqual(e.ev("te_pa_fv_price_drop_full", f), 0)
+        self.assertEqual(e.ev("te_pa_fv_price_drop", f), 1)
+        self.assertEqual(e.ev("te_pa_fv_by_drop", f), -1)
 
     def test_the_hover_says_so_where_it_bites(self):
         e = FavorEngine()
@@ -212,13 +212,13 @@ class LeastTest(unittest.TestCase):
         self.assertLess(cap.index("te_pa_fv_least_tt"), cap.index("te_pa_favor_max"))
         loc, _ = long_tooltip_audit.load_mod_loc(ROOT)
         self.assertIn("ScriptValue('te_pa_fv_price_least')|0", loc["te_pa_fv_least_tt"].value)
-        f = firm(country(), "leave", -0.9)
+        f = firm(country(), "drop", -0.9)
         f.values["te_pa_fv_law_factor"] = 0.05
-        self.assertTrue(e.one("te_pa_fv_price_leave_full", "<", "te_pa_fv_price_least", f))
+        self.assertTrue(e.one("te_pa_fv_price_drop_full", "<", "te_pa_fv_price_least", f))
         for laws in ((), (NEOCAM, CONTRACTED)):
-            f = firm(country(laws), "leave", 0.0)
+            f = firm(country(laws), "drop", 0.0)
             with self.subTest(laws=laws):
-                self.assertFalse(e.one("te_pa_fv_price_leave_full", "<", "te_pa_fv_price_least", f))
+                self.assertFalse(e.one("te_pa_fv_price_drop_full", "<", "te_pa_fv_price_least", f))
 
 
 class PriceTest(unittest.TestCase):
@@ -239,7 +239,7 @@ class PriceTest(unittest.TestCase):
         cases = [("ease", 40, 0), ("ease", 20, -0.25), ("ease", 60, 2.0), ("ease", 60, 1.5),
                  ("down", 10, 0), ("down", 10, 1.0), ("back", 15, 0), ("back", 15, 3.5), ("back", 15, 6.0),
                  ("gov", 15, 1.0), ("gov", 15, 2.0), ("inv", 20, -0.25), ("inv", 20, 1.0),
-                 ("peace", 15, -0.25), ("peace", 15, 1.0), ("leave", 10, 0), ("leave", 10, 1.0)]
+                 ("peace", 15, -0.25), ("peace", 15, 1.0), ("drop", 10, 0), ("drop", 10, 1.0)]
         for label, laws in LAW_SETS.items():
             factor = 1 + max(sum(CARRIERS.get(law, 0.0) for law in laws), -0.9)
             for req, base, against in cases:
@@ -307,7 +307,7 @@ class ReaderTest(unittest.TestCase):
                                        "else_if = { limit = { te_pa_fv_law_part > 0 } custom_tooltip = "
                                        "te_pa_fv_t_law_more_tt }"))
         self.assertLess(cap.index("te_pa_fv_t_law_less_tt"), cap.index("te_pa_fv_price_$REQ$_full"))
-        # every request's terms end with Grievance, then this (all seven; Leave Them Be's in its button)
+        # every request's terms end with Grievance, then this (Mend Fences, priced by the point, has neither: its own test)
         effects = no_comments(text(EFFECTS)) + no_comments(text("common/scripted_guis/te_pa_sguis.txt"))
         for req in BASES:
             with self.subTest(request=req):
@@ -340,7 +340,8 @@ class ReaderTest(unittest.TestCase):
         e = FavorEngine()
         triggers = flat(no_comments(text(TRIGGERS)))
         prices = set(re.findall(r"te_pa_fv_affords = \{ PRICE = (\w+) \}", triggers))
-        self.assertEqual(prices, {f"te_pa_fv_price_{req}" for req in BASES})
+        # Mend Fences reads its one price too, priced by the point outside BASES (test_private_actors_mend_fences.py)
+        self.assertEqual(prices, {f"te_pa_fv_price_{req}" for req in BASES} | {"te_pa_fv_price_mend"})
         for name, req in (("te_pa_fv_ai_back_ok", "back"), ("te_pa_fv_ai_down_ok", "down"),
                           ("te_pa_fv_ai_ease_ok", "ease"), ("te_pa_fv_ai_gov_ok", "gov"),
                           ("te_pa_fv_ai_inv_ok", "inv"), ("te_pa_fv_ai_peace_ok", "peace")):
@@ -365,7 +366,7 @@ class ReaderTest(unittest.TestCase):
                 price = e.ev("te_pa_fv_price_inv", f)
                 self.assertEqual(e.ev("te_pa_fv_act_price_inv", Scope("country")), price)
         # the Favors card's rows, live from the firm
-        for req in ("ease", "down", "back", "gov", "peace", "leave"):
+        for req in ("ease", "down", "back", "gov", "peace", "drop"):
             f = firm(country((NEOCAM,)), req, 1.0, 40 if req == "ease" else None)
             row = Scope("container", te_pa_r_firm=f)
             with self.subTest(row=req):
@@ -395,7 +396,7 @@ class BalanceTest(unittest.TestCase):
         "gov": ((15, 0.0), (15, 2.0)),         # a friendly group; a hostile one with all the money secret
         "inv": ((20, -0.25), (20, 1.0)),       # Interventionism or Dirigiste Policy; a bare state under Laissez-Faire
         "peace": ((15, -0.25), (15, 1.0)),     # a court bars it, or Right to Associate; Paternalism below 0, law open
-        "leave": ((10, 0.0), (10, 1.0)),       # any goal; Dominance
+        "drop": ((10, 0.0), (10, 1.0)),        # any petition; a petition for relief
     }
     RANGES = {  # none, Neocameralism, Contracted Administration, both (-75%)
         "ease": ((15, 100), (8, 90), (11, 100), (4, 45)),
@@ -404,7 +405,7 @@ class BalanceTest(unittest.TestCase):
         "gov": ((15, 45), (8, 23), (11, 34), (4, 11)),
         "inv": ((15, 40), (8, 20), (11, 30), (4, 10)),
         "peace": ((11, 30), (6, 15), (8, 23), (3, 8)),
-        "leave": ((10, 20), (5, 10), (8, 15), (3, 5)),
+        "drop": ((10, 20), (5, 10), (8, 15), (3, 5)),
     }
 
     def test_the_ranges(self):

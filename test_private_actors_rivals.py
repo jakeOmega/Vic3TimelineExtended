@@ -13,7 +13,7 @@ What is pinned here:
   not retrenching, once a year whatever the kind, priced at a year's accrual (at least the floor) with a year's
   upkeep kept back, and never paid for where it would lower nothing;
 - secrecy: the secret cartel's and the stirring's lines, their spends, the row; Stir Up Its Town's exposure;
-- Leave Them Be, Favor's request (its price, its button, its term, no AI request);
+- Leave Them Be retired (2026-12-20, for Favor's Mend Fences, test_private_actors_mend_fences.py): nothing reads it;
 - the rule off and on, the surfaces, the ledger codes (230-244), and no is_ai in a rule.
 
 Run: .venv/bin/python -m pytest test_private_actors_rivals.py -q
@@ -545,9 +545,9 @@ class VerbTest(unittest.TestCase):
     def test_every_attack_needs_boldness_no_retrenching_owned_funds_a_year_and_no_request(self):
         may = flat(block(TR, "te_pa_rv_may_press"))
         for need in ("te_pa_v_bold >= te_pa_rv_bold_min", "te_pa_retrenching = no",
-                     "owner = { te_pa_private_ownership_ended = no }", "te_pa_wait_over = { VAR = te_pa_rv_again }",
-                     "te_pa_fv_leaves_be = no"):
+                     "owner = { te_pa_private_ownership_ended = no }", "te_pa_wait_over = { VAR = te_pa_rv_again }"):
             self.assertIn(need, may)
+        self.assertNotIn("leave", may)  # Leave Them Be retired (2026-12-20)
         for verb in VERBS:
             with self.subTest(verb=verb):
                 self.assertIn("te_pa_rv_may_press = yes", block(TR, f"te_pa_can_{verb}_but_money"))
@@ -639,9 +639,6 @@ class VerbTest(unittest.TestCase):
         for rel in (FX, TR, VA):
             with self.subTest(file=rel):
                 self.assertNotIn("is_ai", code(read(rel)))
-        ai = code(block(FV_FX, "te_pa_fv_ai_quarter"))
-        self.assertNotIn("te_pa_fv_leave_until", ai)  # the AI never asks a firm to leave its rivals be
-        self.assertNotIn("is_ai", flat(block(SGUIS, "te_pa_fv_leave_sgui")))
 
 
 class SecrecyTest(unittest.TestCase):
@@ -719,75 +716,26 @@ class SecrecyTest(unittest.TestCase):
         self.assertEqual(ev("te_pa_conn_after_rv_sympathy", {"te_pa_v_conn": 95}, script, nums), 100)
 
 
-class LeaveThemBeTest(unittest.TestCase):
-    def test_its_price(self):
-        script, nums = all_script(), numbers(FV_VA)
-        for goal, griev, price in ((0, 0, 10), (5, 0, 20), (2, 0, 10), (0, 3, 13), (5, 10, 30), (0, 200, 100)):
-            env = {"te_pa_fv_griev_against": griev * nums["te_pa_fv_griev_step"]}
-            # the goal term is the one branch: stand for it
-            env["te_pa_fv_leave_against"] = (nums["te_pa_fv_leave_goal"] if goal == 5 else 0) + env["te_pa_fv_griev_against"]
-            with self.subTest(goal=goal, griev=griev):
-                self.assertEqual(ev("te_pa_fv_price_leave", env, script, nums), price)
-        self.assertIn("limit = { var:te_pa_goal ?= 5 } add = te_pa_fv_leave_goal", flat(block(FV_VA, "te_pa_fv_leave_against")))
-        self.assertEqual((nums["te_pa_fv_leave_base"], nums["te_pa_fv_leave_years"]), (10, 5))
+class LeaveThemBeRetiredTest(unittest.TestCase):
+    """The owner, 2026-12-20: Leave Them Be went unused, and Mend Fences took its place on the Favors card. Nothing
+    sets or reads its term but the turn's quiet drop of a save's last one; its ledger codes are retired."""
 
-    def test_its_button_term_and_ends(self):
-        sgui = flat(block(SGUIS, "te_pa_fv_leave_sgui"))
-        self.assertIn("ai_is_valid = { always = no }", sgui)
-        self.assertIn("is_valid = { te_pa_fv_can_leave_row = yes }", sgui)
-        self.assertIn("save_scope_as = te_pa_home", sgui)
-        row = flat(block(FV_TR, "te_pa_fv_can_leave_row"))
-        for need in ("te_pa_sa_row_ours = yes", "te_pa_fv_owned_ok = yes", "text = te_pa_fv_leave_already_tt",
-                     "te_pa_fv_affords = { PRICE = te_pa_fv_price_leave }"):
-            self.assertIn(need, row)
-        # The review's finding 6: greyed, each with its reason, where it could press no one now (as Back This Law is
-        # where it would do nothing): Boldness under every verb's gate, or no verb by its goal nor by its press and stance.
-        for text, trig in (("te_pa_fv_leave_bold_tt", "te_pa_rv_bold_enough"),
-                           ("te_pa_fv_leave_verb_tt", "te_pa_rv_has_rival_verb")):
-            self.assertIn(f"text = {text} scope:te_pa_row ?= {{ var:te_pa_r_firm ?= {{ {trig} = yes }} }}", row)
-        self.assertEqual(flat(block(TR, "te_pa_rv_bold_enough")), "te_pa_v_bold >= te_pa_rv_bold_min")
-        self.assertIn("te_pa_v_bold >= te_pa_rv_bold_min", flat(block(TR, "te_pa_rv_may_press")))
-        verbs = flat(block(TR, "te_pa_rv_has_rival_verb"))
-        users = set()
-        for verb, (goals, _h, _code, _secret) in VERBS.items():
-            users |= set(goals or ())
-        users.add(4)  # Press War's own goal (te_pa_rv_war_willing)
-        self.assertEqual({int(g) for g in re.findall(r"var:te_pa_goal \?= (\d)", verbs)}, users)
-        self.assertIn("AND = { te_pa_v_press > 0 te_pa_rv_war_willing = yes }", verbs)
-        req = flat(block(SGUIS, "te_pa_fv_leave_sgui"))
-        self.assertLess(req.index("te_pa_fv_pay = { REQ = leave }"), req.index("name = te_pa_fv_leave_until"))
-        self.assertIn("te_pa_fv_req_line = { VERB = 240 }", req)
+    def test_nothing_reads_it(self):
+        for folder, pattern in (("common", "*.txt"), ("gui", "*.gui")):
+            for path in sorted((ROOT / folder).rglob(pattern)):
+                body = code(path.read_text(encoding="utf-8-sig"))
+                with self.subTest(file=path.name):
+                    self.assertNotRegex(body, r"te_pa_fv_leave_(?!until\b)|te_pa_fv_leaves_be|te_pa_fv_can_leave")
         turn = flat(block(CORE, "te_pa_turn"))
-        self.assertIn("te_pa_ledger_firm = { VERB = 241 }", turn)
-        self.assertIn("has_variable = te_pa_fv_leave_until", turn)
-        self.assertIn("te_pa_month_shift = { VAR = te_pa_fv_leave_until }", flat(block(FV_FX, "te_pa_favor_resume")))
-        self.assertIn("te_pa_drop = { VAR = te_pa_fv_leave_until }", flat(block(FV_FX, "te_pa_favor_clear")))
-        gui = pa_gui(ROOT)
-        self.assertIn("GetScriptedGui('te_pa_fv_leave_sgui')", gui)
-        self.assertIn("te_pa_fv_row_leave_left", gui)
-
-    def test_its_text(self):
+        self.assertIn("te_pa_drop = { VAR = te_pa_fv_leave_until }", turn)
+        self.assertNotIn("name = te_pa_fv_leave_until", code(read(SGUIS)))
         loc = read("localization/english/te_miscellaneous_l_english.yml")
-        lines = dict(re.findall(r'^ (te_pa_[\w]+):0 "(.*)"$', loc, re.M))
-        # the term's years spliced from the value, never spelled
-        for key in ("te_pa_ledger_verb_240", "te_pa_ledger_verb_241", "te_pa_fv_leave_does_tt"):
-            with self.subTest(key=key):
-                self.assertIn("ScriptValue('te_pa_fv_leave_years')", lines[key])
-                self.assertNotRegex(lines[key], r"\bfive years\b")
-        # the price's one goal term said plainly: Dominance alone raises it
-        goal = lines["te_pa_fv_leave_t_goal_tt"]
-        self.assertIn("$te_pa_goal_5$", goal)
-        self.assertNotIn("hardest", goal)
-        for key in ("te_pa_fv_leave_bold_tt", "te_pa_fv_leave_verb_tt"):
-            self.assertIn(key, lines)
-        # a card's hover suggests asking the author only where the card names one
-        for h in HOLDINGS:
-            with self.subTest(holding=h):
-                tt = lines[f"te_pa_rv_card_{h}_tt"]
-                self.assertNotIn("te_pa_fv_leave_btn", tt)
-                self.assertIn(f"ScriptContainer.HasVariable('te_pa_r_rv_{h}_by'), ScriptContainer.MakeScope.Var("
-                              f"'te_pa_r_rv_{h}_by').GetCompany.IsValid ), 'te_pa_rv_card_ask_tt', 'te_pa_empty'", tt)
-        self.assertIn("$te_pa_fv_leave_btn$", lines["te_pa_rv_card_ask_tt"])
+        self.assertNotRegex(loc, r"(?m)^ te_pa_fv_leave_|^ te_pa_rv_card_ask_tt:")
+        # its ledger lines stay, for a save's old entries, reading no value that went with it
+        for n in (240, 241):
+            self.assertRegex(loc, rf"(?m)^ te_pa_ledger_verb_{n}:0 \"[^\n]*\"$")
+            self.assertIn(f"var:te_pa_l_verb ?= {n} }}\n\t\tlocalization_key = te_pa_ledger_verb_{n}", read(CUSTOM_LOC))
+        self.assertNotIn("te_pa_fv_leave", re.search(r"(?m)^ te_pa_ledger_verb_240:0 .*$", loc).group(0))
 
 
 def bare_guarded_reads(body: str) -> set:
@@ -832,10 +780,8 @@ class GuardShapeTest(unittest.TestCase):
                 with self.subTest(trigger=name):
                     self.assertEqual(bare_guarded_reads(body), set(), "read it through a guarded reader")
         self.assertGreaterEqual(checked, 4)
-        for name in ("te_pa_fv_eased", "te_pa_fv_leaves_be"):
-            self.assertIn(name, negated)
+        self.assertIn("te_pa_fv_eased", negated)
         self.assertEqual(flat(block(FV_TR, "te_pa_fv_eased")), "te_pa_fv_v_ease_until > te_history_month_index")
-        self.assertEqual(flat(block(FV_TR, "te_pa_fv_leaves_be")), "te_pa_fv_v_leave_until > te_history_month_index")
 
 
 class RuleTest(unittest.TestCase):
@@ -844,19 +790,19 @@ class RuleTest(unittest.TestCase):
         shifted = set(re.findall(r"te_pa_month_shift = \{ VAR = (\w+) \}",
                                  code(block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_resume")) + code(block(FV_FX, "te_pa_favor_resume"))))
         # Every variable the rivals' effects store a month in (te_history_month_index, or a value made from it, as a
-        # "not before" month is), found in the code rather than named: the rivals' file, the press's discredit and
-        # Leave Them Be's request.
+        # "not before" month is), found in the code rather than named: the rivals' file and the press's discredit
+        # (Leave Them Be's term, the third, retired 2026-12-20).
         script = all_script()
 
         def month_based(value: str) -> bool:
             return value == "te_history_month_index" or "te_history_month_index" in script.get(value, "")
 
         stored = set()
-        bodies = code(read(FX)) + block(POLITICS, "te_pa_press_discredit_apply") + block(SGUIS, "te_pa_fv_leave_sgui")
+        bodies = code(read(FX)) + block(POLITICS, "te_pa_press_discredit_apply")
         for name, value in re.findall(r"set_variable = \{ name = (\w+) value = (\w+) \}", bodies):
             if month_based(value):
                 stored.add(name)
-        self.assertEqual(stored, {"te_pa_rv_again", "te_pa_press_disc_month", "te_pa_fv_leave_until"})
+        self.assertEqual(stored, {"te_pa_rv_again", "te_pa_press_disc_month"})
         for var in sorted(stored):
             with self.subTest(var=var):
                 self.assertIn(var, shifted)
@@ -890,11 +836,11 @@ class SurfaceTest(unittest.TestCase):
 
     def test_the_ledger_codes(self):
         # the verbs' bodies are written into te_pa_act, the turn's and the resume's rivals steps into the chassis's
-        fx = (code(read(FX)) + code(read(FV_FX)) + code(read(TRUST)) + code(read(CORE))
-              + code(block(SGUIS, "te_pa_fv_leave_sgui")))
+        fx = code(read(FX)) + code(read(FV_FX)) + code(read(TRUST)) + code(read(CORE)) + code(read(SGUIS))
         # the rivals' reserved 230-244 (pa4's Favor requests hold 245-254 in the same Favor file)
-        # pa7: 231, the secret undercut, is retired (a cartel is always known) and its line with it
-        live = set(range(230, 242)) - {231}
+        # pa7: 231, the secret undercut, is retired (a cartel is always known) and its line with it; 240 and 241,
+        # Leave Them Be's, with it (2026-12-20)
+        live = set(range(230, 240)) - {231}
         used = {int(v) for v in re.findall(r"VERB = (2(?:3\d|4[0-4]))\b", fx)}
         self.assertEqual(used, live)
         cl = read(CUSTOM_LOC)
@@ -904,7 +850,7 @@ class SurfaceTest(unittest.TestCase):
             with self.subTest(code=n):
                 self.assertIn(f"var:te_pa_l_verb ?= {n} }}\n\t\tlocalization_key = te_pa_ledger_verb_{n}", cl)
                 self.assertIn(n, gen_ai_probe.PA_LEDGER)
-        self.assertFalse({n for n in gen_ai_probe.PA_LEDGER if 242 <= n <= 244})
+        self.assertFalse({n for n in gen_ai_probe.PA_LEDGER if 240 <= n <= 244})
 
 
 if __name__ == "__main__":

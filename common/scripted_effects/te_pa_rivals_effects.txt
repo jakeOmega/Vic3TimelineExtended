@@ -23,8 +23,7 @@
 #   234 stirs up the workers of <target>'s company town (KNOWN 0 until exposed)
 #   235 is exposed stirring up the workers of <target>'s company town
 #   236-239 the pressure on its cartel, press, company town, laboratory has faded
-#   240 leaves its rivals be at its government's request (Favor; te_pa_favor_effects.txt)
-#   241 may press its rivals again: its five years are out
+#   240-241 retired with Leave Them Be (2026-12-20: Favor's Mend Fences took its place, ledger 223)
 # 230, 232 and 233 rewrite the attacker's newest line of the same verb, known flag and target
 # (te_pa_ledger_add_replacing); the secret 234 writes a line of its own each time (a rewrite would link two secret
 # presses to one unknown author). The size is the pounds spent in all, te_pa_l_rv_p the pressure the holding carries
