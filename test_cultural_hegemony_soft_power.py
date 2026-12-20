@@ -38,6 +38,12 @@ class StockTests(unittest.TestCase):
         self.assertRegex(values, r"(?m)^ch_soft_power_income_base = 2$")
         income = block(values, "ch_soft_power_income")
         self.assertIn("add = var:ch_total", income)
+        # Art, Tourism and Digital Culture pay through a modifier, so their tooltips show it.
+        self.assertIn("add = modifier:country_ch_soft_power_income_add", income)
+        mods = read(ROOT / "common/static_modifiers/ch_specialty_modifiers.txt")
+        carriers = sorted(m.group(1) for m in re.finditer(r"(?ms)^ch_sp_(\w+)_modifier = \{.*?^\}", mods)
+                          if "country_ch_soft_power_income_add = 1" in m.group(0))
+        self.assertEqual(carriers, ["art", "digital", "tourism"])
         self.assertRegex(income, r"limit = \{ has_variable = ch_signature \}\n\t\tmultiply = 2")
         self.assertRegex(income, r"limit = \{ infamy > ch_soft_power_infamy_line \}\n\t\tmultiply = 0\.5")
 

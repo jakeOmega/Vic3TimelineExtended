@@ -976,6 +976,12 @@ building_oil_rig_throughput_add = {
 	percent = yes
 }
 
+building_financial_district_throughput_add = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
 building_hydro_plant_throughput_add = {
 	decimals = 0
 	color = good
