@@ -95,10 +95,12 @@ te_pa_mk_type_new = {
 		save_scope_as = te_pa_mk_type
 	}
 	scope:te_pa_mk_type ?= {
+		# te_pa_mk_gov: a building still under construction (level 0) is skipped, since the ownership shares
+		# te_pa_pz_g_value reads log an error there
 		set_variable = { name = te_pa_pz_bt value = $N$ }
 		set_variable = { name = te_pa_mk_btype value = bt:$B$ }
 		set_variable = { name = te_pa_mk_lv value = scope:te_pa_mk_firm.var:te_pa_mk_lv }
-		set_variable = { name = te_pa_mk_gov value = { value = 0 root = { every_scope_state = { b:$B$ ?= { add = te_pa_pz_g_value } } } } }
+		set_variable = { name = te_pa_mk_gov value = { value = 0 root = { every_scope_state = { b:$B$ ?= { if = { limit = { level >= 1 } add = te_pa_pz_g_value } } } } } }
 		set_variable = { name = te_pa_mk_cc value = 0 }
 		if = {
 			limit = { root = { has_variable = te_pa_cl_$B$ } }

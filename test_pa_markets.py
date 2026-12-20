@@ -97,6 +97,11 @@ class RowsTest(unittest.TestCase):
         self.assertIn("scope:te_pa_mk_firm.te_pa_v_power", entry)
         self.assertIn("scope:te_pa_mk_firm.te_pa_v_cartel", entry)
 
+    def test_a_building_not_built_yet_is_not_read(self):
+        # ownership shares log an error on a level-0 building (28 lines in a second, 2026-12-19)
+        self.assertIn("b:$B$ ?= { if = { limit = { level >= 1 } add = te_pa_pz_g_value } }",
+                      block(self.effects, "te_pa_mk_type_new"))
+
     def test_safest_first(self):
         entry = block(self.effects, "te_pa_mk_entry_new")
         self.assertIn("set_variable = { name = te_pa_mke_risk value = var:te_pa_mke_power }", entry)

@@ -4023,14 +4023,12 @@ types te_pa_window_types
 			datamodel_wrap = 3
 			flipdirection = yes
 
+			### The card is the grid's item itself, with no resizeparent: an
+			### item that resizes the grid crashed the game on opening the
+			### page (gui_modding_guide.md, gotcha 58).
 			item = {
-				widget = {
-					size = { 510 10 }
-					resizeparent = yes
-
-					te_pa_mk_card = {
-						datacontext = "[Scope.GetScriptContainer]"
-					}
+				te_pa_mk_card = {
+					datacontext = "[Scope.GetScriptContainer]"
 				}
 			}
 		}
@@ -4043,8 +4041,8 @@ types te_pa_window_types
 		direction = vertical
 		ignoreinvisible = yes
 		spacing = 2
+		margin_right = 30
 		margin_bottom = 14
-		resizeparent = yes
 
 		widget = {
 			size = { 480 36 }
