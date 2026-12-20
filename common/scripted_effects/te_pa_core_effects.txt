@@ -4177,6 +4177,7 @@ te_pa_teardown = {
 	te_pa_fv_inv_list_clear = yes
 	# Directed Privatization's list on a firm's page (te_pa_pz_effects.txt).
 	te_pa_pz_list_clear = yes
+	te_pa_mk_clear = yes
 	# The second pass's W3: every state's card lines and their index, once for the world (te_pa_card_effects.txt).
 	# Country scope, te_pa_teardown (the rule switched off). Every state's lines go and the index with them, once for the
 	# world: the first country's teardown takes them all, and the next finds no index. The holdings' own records stay on the

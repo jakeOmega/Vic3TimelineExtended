@@ -1,0 +1,32 @@
+﻿# Private Actors: the Markets page's orders and figures (te_pa_mk_effects.txt; docs/systems/mod_systems/
+# private_actors.md § The Markets Page). Container scope, a row (te_pa_mk) or an entry (te_pa_mke).
+
+# An entry's order in its row, the largest first: the safest firm to hand levels of the type to (the least
+# te_pa_mke_risk: no cartel and the least Market Power).
+te_pa_mke_order = {
+	value = 10
+	if = { limit = { has_variable = te_pa_mke_risk } subtract = var:te_pa_mke_risk }
+}
+# A row's order on the page, the largest first: its Cartel Control, then how many firms run it, then its levels.
+te_pa_mk_order = {
+	value = 0
+	if = { limit = { has_variable = te_pa_mk_cc } add = { value = var:te_pa_mk_cc multiply = 100000000 } }
+	if = { limit = { has_variable = te_pa_mk_n } add = { value = var:te_pa_mk_n min = 0 max = 99 multiply = 100000 } }
+	if = { limit = { has_variable = te_pa_mk_lv } add = { value = var:te_pa_mk_lv min = 0 max = 99999 } }
+}
+# An entry's figures on 0 to 100 for the page.
+te_pa_mke_power_points = { value = 0 if = { limit = { has_variable = te_pa_mke_power } value = var:te_pa_mke_power } multiply = 100 }
+te_pa_mke_tp_points = { value = 0 if = { limit = { has_variable = te_pa_mke_tp } value = var:te_pa_mke_tp } multiply = 100 }
+te_pa_mke_line_points = { value = 0 if = { limit = { has_variable = te_pa_mke_line } value = var:te_pa_mke_line } multiply = 100 }
+# 1 while the firm stands at or above the Market Power its cartel forms at (the page marks its figure).
+te_pa_mke_at_line = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_pa_mke_power
+			has_variable = te_pa_mke_line
+			var:te_pa_mke_power >= var:te_pa_mke_line
+		}
+		value = 1
+	}
+}

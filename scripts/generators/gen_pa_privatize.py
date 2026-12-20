@@ -30,6 +30,8 @@ What it writes:
   and ``te_pa_gen_pz_gov_write`` (root's ``te_pa_pz_gb``, a building type's number, to ``te_pa_pz_gov_to = { B }``:
   the government's count, 0 to ``G_MAX``, from root's ``te_pa_pz_gc``). The two count ladders are expanded once a
   pair and once a building type, never at the transfer's or the works' call sites (see ``F_MAX``).
+* The Markets panel (``private_actors.md`` § The Markets Page): ``te_pa_gen_mk_scan`` (company scope, the firm: for
+  each of its types, the country's levels and its headquarters' count, then ``te_pa_mk_one``).
 * ``common/script_values/te_pa_gen_pz_values.txt``: ``te_pa_pz_f_max``, ``te_pa_pz_g_max``.
 * ``common/customizable_localization/te_pa_gen_pz_custom_loc.txt``: ``te_pa_pz_bt_name``, a building type's name from
   its number (``var:te_pa_pz_bt`` on a line or a ledger entry).
@@ -176,6 +178,24 @@ def render_effects(firms, buildings, rural=frozenset()) -> str:
                       "\t\t}"]
         lines += ["\t}"]
     lines += ["}", ""]
+    lines += gpa._comment(
+        "The Markets panel (private_actors.md § The Markets Page; the owner, 2026-12-19). Company scope, the firm "
+        "(scope:te_pa_mk_firm; ROOT and scope:te_pa_home its country, scope:te_pa_hq its headquarters where found), "
+        "from te_pa_mk_build: for each of its building types, the country's levels of it (te_pa_mk_lv) and its "
+        "headquarters' worldwide count (te_pa_mk_ow), then te_pa_mk_one, which lists the type and the firm under it.")
+    lines += ["te_pa_gen_mk_scan = {"]
+    for n, (company, types) in enumerate(firms):
+        word = "if" if n == 0 else "else_if"
+        lines += [f"\t{word} = {{", f"\t\tlimit = {{ is_company_type = company_type:{company} }}"]
+        for b in types:
+            lines += [f"\t\tset_variable = {{ name = te_pa_mk_lv value = {{ value = 0 root = {{ add = "
+                      f"\"country_has_building_type_levels(bt:{b})\" }} }} }}",
+                      "\t\tset_variable = { name = te_pa_mk_ow value = 0 }",
+                      f"\t\tif = {{ limit = {{ exists = scope:te_pa_hq }} set_variable = {{ name = te_pa_mk_ow value = {{ "
+                      f"value = 0 scope:te_pa_hq = {{ add = \"num_building_assets_of_type({b})\" }} }} }} }}",
+                      f"\t\tte_pa_mk_one = {{ B = {b} N = {index[b]} }}"]
+        lines += ["\t}"]
+    lines += ["\tte_pa_drop = { VAR = te_pa_mk_lv }", "\tte_pa_drop = { VAR = te_pa_mk_ow }", "}", ""]
     lines += gpa._comment(
         "Country scope (ROOT and scope:te_pa_home the government), scope:te_pa_act_firm the firm, scope:te_pa_pz_st "
         "the line's state, var:te_pa_pz_bt_n the line's building type by number: te_pa_pz_move for that firm type "
