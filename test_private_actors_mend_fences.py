@@ -124,5 +124,77 @@ class ButtonTest(unittest.TestCase):
         self.assertNotRegex(lines["te_pa_fv_mend_t_base_tt"], r"\b20\b")
 
 
+class CheapFavorTest(unittest.TestCase):
+    """The independent review of 2026-12-20 found two older ways to Favor that Mend Fences could spend; both closed."""
+
+    PV_FX = "common/scripted_effects/te_pa_pv_effects.txt"
+
+    def test_a_grant_a_law_ends_gives_back_its_unearned_favor(self):
+        claw = rv.flat(rv.block(self.PV_FX, "te_pa_pv_lapse_claw"))
+        # within ten years of the payment, the unserved share of what it paid, Favor first and Grievance for the rest
+        self.assertIn("var:$STAMP$ > te_pa_fv_again_cut", claw)
+        self.assertIn("divide = te_pa_pv_claw_months max = 1 min = 0 multiply = -1 add = 1 multiply = var:$DUE$", claw)
+        self.assertLess(claw.index("te_pa_pv_griev_add = { BY = te_pa_pv_claw_short }"),
+                        claw.index("te_pa_favor_set = { BY = te_pa_fv_by_pv_claw WHY = lost }"))
+        self.assertTrue(claw.endswith("te_pa_drop = { VAR = $DUE$ }"))
+        pv_va = rv.numbers(PV_VA)
+        self.assertNotIn("te_pa_pv_claw_months", pv_va)  # read from the again years, never spelled
+        self.assertIn("multiply = te_pa_pv_rv_short_griev", rv.flat(rv.block(PV_VA, "te_pa_pv_claw_short")))
+        # every paid grant records what it paid, and every end drops it, so a revoked grant's payment never claws later
+        self.assertIn("set_variable = { name = $VAR$_fv_due value = te_pa_gen_pv_gfv_$ID$ }",
+                      rv.flat(rv.block(self.PV_FX, "te_pa_pv_grant_pay")))
+        self.assertIn("te_pa_drop = { VAR = $VAR$_fv_due }", rv.flat(rv.block(self.PV_FX, "te_pa_pv_grant_end")))
+        # each firm lapse of the month claws: champion, seat, contract, self-governance, charter abroad, exemption,
+        # limited liability
+        month = rv.flat(rv.block(self.PV_FX, "te_pa_pv_month"))
+        for var in ("te_pa_pv_champ", "te_pa_pv_proc", "te_pa_pv_tax"):
+            with self.subTest(grant=var):
+                self.assertIn(f"te_pa_pv_lapse_claw = {{ STAMP = {var}_fv_month DUE = {var}_fv_due }}", month)
+        for var in ("te_pa_pv_seat", "te_pa_pv_rsg", "te_pa_pv_ext", "te_pa_pv_llc"):
+            with self.subTest(grant=var):
+                self.assertIn(f"te_pa_pv_grant_lapse = {{ VAR = {var} VERB", month)
+        self.assertNotRegex(month, r"te_pa_pv_grant_end = \{ VAR = te_pa_pv_(seat|rsg|ext|llc) ")
+        # the charter: what it paid recorded, clawed when the law ends every charter, dropped at any end
+        trust = "common/scripted_effects/te_pa_trust_effects.txt"
+        self.assertIn("te_pa_pv_lapse_claw = { STAMP = te_pa_fv_charter_month DUE = te_pa_fv_charter_due } "
+                      "te_pa_charter_end = { VERB = 255 }", rv.flat(rv.block(trust, "te_pa_ch_end_all")))
+        self.assertIn("te_pa_drop = { VAR = te_pa_fv_charter_due }", rv.flat(rv.block(trust, "te_pa_charter_end")))
+
+    def test_the_claws_size(self):
+        # A champion (20) named and its law repealed: a month later almost all of it back; five years on, half.
+        def claw(months_held, due, favor):
+            share = 1 - min(1, max(0, months_held / 120))
+            back = due * share
+            return back, max(0.0, back - favor) * rv.numbers(PV_VA)["te_pa_pv_rv_short_griev"]
+        self.assertAlmostEqual(claw(1, 20, 0)[0], 20 * 119 / 120)
+        self.assertEqual(claw(60, 20, 100), (10.0, 0.0))
+        # Name a champion, spend its 20 on Mend Fences, repeal the law: the claw lands as Grievance, all but the share
+        # the firm held the grant for (its upkeep paid those months), so a quick round trip gains next to nothing.
+        for months in (1, 12, 60):
+            bought = 20 / price(1)
+            _, griev = claw(months, 20, 0)
+            with self.subTest(months=months):
+                self.assertAlmostEqual(bought - griev, bought * months / 120)
+
+    def test_a_loss_of_favor_it_cannot_cover_becomes_grievance(self):
+        fx = "common/scripted_effects/te_pa_favor_effects.txt"
+        for name, what in (("te_pa_fv_refused", "refused"), ("te_pa_fv_pledge_broken", "broken"),
+                           ("te_pa_fv_hostile", "hostile")):
+            body = rv.flat(rv.block(fx, name))
+            with self.subTest(loss=name):
+                self.assertTrue(body.startswith(f"te_pa_fv_short_griev = {{ WHAT = {what} }}"))
+                self.assertIn("multiply = te_pa_pv_rv_short_griev", rv.flat(rv.block(FV_VA, f"te_pa_fv_short_{what}")))
+        protect = rv.flat(rv.code(rv.read("common/scripted_effects/te_pa_protect_effects.txt")))
+        self.assertIn("te_pa_fv_short_griev = { WHAT = broken } te_pa_favor_set = { BY = te_pa_fv_by_broken WHY = lost }",
+                      protect)
+        script, nums = script_and_numbers()
+        for favor, want in ((0, 0.5), (4, 0.3), (10, 0), (50, 0)):
+            with self.subTest(favor=favor):
+                got = rv.ev("te_pa_fv_short_refused", {"te_pa_v_fv": favor,
+                                                       "te_pa_pv_rv_short_griev": rv.numbers(PV_VA)["te_pa_pv_rv_short_griev"]},
+                            script, nums)
+                self.assertAlmostEqual(got, want)
+
+
 if __name__ == "__main__":
     unittest.main()
