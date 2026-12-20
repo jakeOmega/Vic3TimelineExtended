@@ -197,17 +197,15 @@ te_pa_ml_enacting_value = {
 	}
 }
 
-# repress: banned +20, Restrained +5, its movement suppressed (vanilla's suppression) +8, and the fading part of
+# repress: banned +20, its movement suppressed (vanilla's suppression) +8, and the fading part of
 # repress (te_pa_org_repress_pts: +5 a Sweep or Prosecute against it, fading 5 a year: A1b writes it); at most 35. The
 # ban (te_pa_org_banned) is A1b's Ban.
 te_pa_ml_repress_banned = 20
-te_pa_ml_repress_restrained = 5
 te_pa_ml_repress_suppressed = 8
 te_pa_ml_repress_max = 35
 te_pa_ml_repress_value = {
 	value = 0
 	if = { limit = { has_variable = te_pa_org_banned } add = te_pa_ml_repress_banned }
-	if = { limit = { var:te_pa_posture ?= -1 } add = te_pa_ml_repress_restrained }
 	if = { limit = { is_being_suppressed = yes } add = te_pa_ml_repress_suppressed }
 	if = { limit = { has_variable = te_pa_org_repress_pts } add = var:te_pa_org_repress_pts }
 	max = te_pa_ml_repress_max
@@ -349,12 +347,8 @@ te_pa_ml_favor_value = {
 	min = -10
 }
 
-# posture: Favored -10 (Restrained's +5 is repress's).
-te_pa_ml_posture_pts = 10
-te_pa_ml_posture_value = {
-	value = 0
-	if = { limit = { var:te_pa_posture ?= 1 } value = { value = te_pa_ml_posture_pts multiply = -1 } }
-}
+# No posture term (the owner, 2026-12-19): a posture is chosen to help or rein in an organization, so it neither calms
+# nor angers it. The acts of repression (a ban, suppression, Sweeps, prosecutions) keep their terms above.
 
 # defeat: -15, fading in a straight line over ten years after its movement lost a civil war (te_pa_org_defeat_month,
 # stamped when the uprising it joined ends with the government standing: te_pa_org_uprising_lost).
@@ -451,7 +445,6 @@ te_pa_org_mil_raw = {
 	if = { limit = { has_variable = te_pa_ml_grant } add = var:te_pa_ml_grant }
 	if = { limit = { has_variable = te_pa_ml_deal } add = var:te_pa_ml_deal }
 	if = { limit = { has_variable = te_pa_ml_favor } add = var:te_pa_ml_favor }
-	if = { limit = { has_variable = te_pa_ml_posture } add = var:te_pa_ml_posture }
 	if = { limit = { has_variable = te_pa_ml_defeat } add = var:te_pa_ml_defeat }
 	if = { limit = { has_variable = te_pa_ml_convict } add = var:te_pa_ml_convict }
 	if = { limit = { has_variable = te_pa_ml_warming } add = var:te_pa_ml_warming }

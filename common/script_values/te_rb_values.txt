@@ -318,10 +318,7 @@ te_rb_law_factor = {
 # Container actor scope, a bloc: its cooperation, 0 to 1 (slice b; slice c1 added its Regional Administration).
 te_rb_coop_now = {
 	value = 0
-	if = {
-		limit = { NOT = { var:te_pa_posture ?= -1 } }
-		add = te_rb_coop_post
-	}
+	add = te_rb_coop_base
 	if = {
 		limit = {
 			has_variable = te_pa_stand

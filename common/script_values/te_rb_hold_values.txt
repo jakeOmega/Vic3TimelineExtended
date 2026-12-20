@@ -86,10 +86,29 @@ te_pa_ct_rbg_pv_value = {
 	if = { limit = { has_variable = te_pa_pv_rcv } value = 0 subtract = te_pa_ct_rbg_base_value subtract = te_pa_ct_rbg_law_value }
 }
 
-te_pa_rba_ceiling_value = { value = te_pa_ct_rba_base_value add = te_pa_ct_rba_law_value add = te_pa_ct_rba_pv_value min = 0 max = 100 }
-te_pa_rbd_ceiling_value = { value = te_pa_ct_rbd_base_value add = te_pa_ct_rbd_law_value add = te_pa_ct_rbd_pv_value min = 0 max = 100 }
-te_pa_rbc_ceiling_value = { value = te_pa_ct_rbc_base_value add = te_pa_ct_rbc_law_value add = te_pa_ct_rbc_pv_value min = 0 max = 100 }
-te_pa_rbg_ceiling_value = { value = te_pa_ct_rbg_base_value add = te_pa_ct_rbg_law_value add = te_pa_ct_rbg_pv_value min = 0 max = 100 }
+# The posture's term (te_pa_ceiling_posture_term, +/-20; the owner, 2026-12-19: a bloc's posture moves its holdings'
+# ceilings, not its cooperation). Federal Receivership takes it too, so every ceiling stays 0 while it holds.
+te_pa_ct_rba_posture_value = {
+	value = 0
+	if = { limit = { NOT = { has_variable = te_pa_pv_rcv } } value = te_pa_ceiling_posture_term }
+}
+te_pa_ct_rbd_posture_value = {
+	value = 0
+	if = { limit = { NOT = { has_variable = te_pa_pv_rcv } } value = te_pa_ceiling_posture_term }
+}
+te_pa_ct_rbc_posture_value = {
+	value = 0
+	if = { limit = { NOT = { has_variable = te_pa_pv_rcv } } value = te_pa_ceiling_posture_term }
+}
+te_pa_ct_rbg_posture_value = {
+	value = 0
+	if = { limit = { NOT = { has_variable = te_pa_pv_rcv } } value = te_pa_ceiling_posture_term }
+}
+
+te_pa_rba_ceiling_value = { value = te_pa_ct_rba_base_value add = te_pa_ct_rba_law_value add = te_pa_ct_rba_pv_value add = te_pa_ct_rba_posture_value min = 0 max = 100 }
+te_pa_rbd_ceiling_value = { value = te_pa_ct_rbd_base_value add = te_pa_ct_rbd_law_value add = te_pa_ct_rbd_pv_value add = te_pa_ct_rbd_posture_value min = 0 max = 100 }
+te_pa_rbc_ceiling_value = { value = te_pa_ct_rbc_base_value add = te_pa_ct_rbc_law_value add = te_pa_ct_rbc_pv_value add = te_pa_ct_rbc_posture_value min = 0 max = 100 }
+te_pa_rbg_ceiling_value = { value = te_pa_ct_rbg_base_value add = te_pa_ct_rbg_law_value add = te_pa_ct_rbg_pv_value add = te_pa_ct_rbg_posture_value min = 0 max = 100 }
 
 te_pa_rba_base_price = { value = te_pa_strength_base_price }
 te_pa_rbd_base_price = { value = te_pa_strength_base_price }

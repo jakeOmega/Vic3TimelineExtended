@@ -253,7 +253,9 @@ class HoldingsTest(unittest.TestCase):
                 terms = re.findall(rf"H = {h} T = (\w+)", effects[f"te_pa_ct_terms_{h}"])
                 # step 4a adds the grants' term (pv) to the three, in te_crim_pv_values.txt (the Enforcers' from 4b);
                 # step 5 the regional blocs' (bloc) to the Rackets, the Pipeline and Bought Officials
-                self.assertEqual(len(terms), 4 if h == "cen" else 5)
+                # the owner, 2026-12-19: the posture's (te_pa_ceiling_posture_term) on every holding
+                self.assertEqual(len(terms), 5 if h == "cen" else 6)
+                self.assertIn("posture", terms)
                 for t in terms:
                     self.assertIn(f"te_pa_ct_{h}_{t}_value", {**values, **top_level(PV_VALUES)})
                     self.assertIn(f"te_pa_ct_{h}_{t}_value", values[f"te_pa_{h}_ceiling_value"])

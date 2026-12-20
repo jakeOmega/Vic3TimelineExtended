@@ -273,7 +273,7 @@ def goals_model(r: dict) -> dict:
     recent = (r["case"] or (r["convict"] is not None and r["convict"] > 1000 - 36)
               or (r["immune"] is not None and r["immune"] > 1000 - 36 + 60)
               or (r["sweep"] is not None and r["sweep"] > 1000 - 36))
-    out["resist"] = clamp(40 * r["banned"] + 15 * (r["posture"] == -1) + 20 * recent, 0, 100)
+    out["resist"] = clamp(40 * r["banned"] + 20 * recent, 0, 100)
     # B1: Labor's Share is the Union's alone; Power (§ 10.6) the Vanguard or paramilitary's, underground or armed: its
     # militancy / 1.5
     # the follow-up of 2026-12-04: Labor's Share's 20 reads the organization's Demand (a labor law), not its movement's
@@ -287,11 +287,11 @@ def goals_model(r: dict) -> dict:
 
 
 def weights_model(r: dict) -> dict:
-    """§ 21.4, § 15: Boldness raises the Demand and Labor's Share, Force Resistance and Defend Its Own, Restrained
-    Resistance; half a weight each, 0.5 to 1.5."""
+    """§ 21.4, § 15: Boldness raises the Demand and Labor's Share, Force Resistance and Defend Its Own;
+    half a weight each, 0.5 to 1.5."""
     w = lambda x: clamp(x, 0.5, 1.5)  # noqa: E731
     return {"demand": w(1 + 0.5 * r["bold"]), "recog": 1.0, "growth": 1.0,
-            "resist": w(1 + 0.5 * r["force"] + 0.5 * (r["posture"] == -1)), "share": w(1 + 0.5 * r["bold"]),
+            "resist": w(1 + 0.5 * r["force"]), "share": w(1 + 0.5 * r["bold"]),
             "power": w(1 + 0.5 * r["force"]), "defend": w(1 + 0.5 * r["force"])}
 
 
