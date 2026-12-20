@@ -524,6 +524,17 @@ te_decision_found_space_program = {
 	when_taken = {
 		custom_tooltip = {
 			text = te_decision_tt_create_space_program
+			# The AI budget pass's marks of the program this one replaces: TE_SELF_CHECK sr_ai_mission_ceiling
+			# judges a program only from the second review that finds it open, and a program lost and founded
+			# again between two reviews read as one seen before (Chile and Japan, false BROKENs, 2026-12-20).
+			if = {
+				limit = { has_variable = sr_ai_mission_built_seen }
+				remove_variable = sr_ai_mission_built_seen
+			}
+			if = {
+				limit = { has_variable = sr_ai_mission_none_seen }
+				remove_variable = sr_ai_mission_none_seen
+			}
 			capital = {
 				te_mark_script_pm_switch = yes
 				create_building = {
@@ -547,6 +558,39 @@ te_decision_found_space_program = {
 			}
 			add = 100
 		}
+	}
+}
+
+# ============================================================================
+# Close the Space Program (mod_systems/space_race.md § Space Race)
+# A player's way out of the weekly bill, since the building can't be
+# demolished (extra_buildings.txt: the engine's AI demolished its own over and
+# over). Owner, 2026-10-05: a player must be able to stop paying. Every running
+# milestone fails, as when the building is lost any other way. The AI never
+# takes it: its budget pass pulls down a program it can't pay for.
+# ============================================================================
+te_decision_close_space_program = {
+	is_shown = {
+		is_ai = no
+		sr_has_space_program = yes
+	}
+
+	possible = {
+		sr_has_space_program = yes
+	}
+
+	when_taken = {
+		custom_tooltip = {
+			text = te_decision_tt_close_space_program
+			every_scope_state = {
+				limit = { has_building = building_space_program }
+				remove_building = building_space_program
+			}
+		}
+	}
+
+	ai_chance = {
+		value = 0
 	}
 }
 

@@ -287,6 +287,70 @@
   "en": "The [concept_power_bloc] anchors itself in the international order, building up the United Nations and binding its members through a web of treaties and institutions.",
   "zh": "[concept_power_bloc]在国际秩序中扎根，壮大联合国，并通过由条约和机构构成的网络约束其成员。"
  },
+ "principle_group_regime_authoritarian": {
+  "en": "Order and Stability",
+  "zh": "秩序与稳定"
+ },
+ "principle_group_regime_authoritarian_desc": {
+  "en": "The [concept_power_bloc] stands for a firm hand. Governments hold more [concept_authority] in every member, turmoil does less harm and the armed forces gain clout.\\n\\n$te_pb_regime_swap_note$",
+  "zh": "[concept_power_bloc]代表铁腕统治。各成员国政府持有更多[concept_authority]，动乱的危害更小，军队获得势力。\\n\\n$te_pb_regime_swap_note$"
+ },
+ "principle_group_regime_communist": {
+  "en": "World Revolution",
+  "zh": "世界革命"
+ },
+ "principle_group_regime_communist_desc": {
+  "en": "The [concept_power_bloc] stands for the workers' state. Trade unions gain clout in every member, heavy industry produces more and state enterprises pay more to the treasury.\\n\\n$te_pb_regime_swap_note$",
+  "zh": "[concept_power_bloc]代表工人国家。各成员国的工会获得势力，重工业产出更高，国有企业向国库上缴更多。\\n\\n$te_pb_regime_swap_note$"
+ },
+ "principle_group_regime_fascist": {
+  "en": "National Rebirth",
+  "zh": "民族复兴"
+ },
+ "principle_group_regime_fascist_desc": {
+  "en": "The [concept_power_bloc] stands for the nation in arms. The armed forces gain clout in every member, more men can be conscripted and arms cost the state less.\\n\\n$te_pb_regime_swap_note$",
+  "zh": "[concept_power_bloc]代表全民皆兵的国家。各成员国的军队获得势力，可征召更多男丁，军备对国家的花费更低。\\n\\n$te_pb_regime_swap_note$"
+ },
+ "principle_group_regime_liberal": {
+  "en": "Liberal Order",
+  "zh": "自由秩序"
+ },
+ "principle_group_regime_liberal_desc": {
+  "en": "The [concept_power_bloc] stands for government by consent. Members draw more migrants, their political movements make more loyalists and a weak government angers fewer people.\\n\\n$te_pb_regime_swap_note$",
+  "zh": "[concept_power_bloc]代表基于同意的政府。成员国吸引更多移民，其政治运动产生更多效忠派，软弱的政府激怒的人更少。\\n\\n$te_pb_regime_swap_note$"
+ },
+ "principle_group_regime_monarchist": {
+  "en": "Concert of Crowns",
+  "zh": "王冠协调"
+ },
+ "principle_group_regime_monarchist_desc": {
+  "en": "The [concept_power_bloc] stands for the legitimacy of thrones. Landowners gain clout in every member, and courts lend their countries [concept_prestige] and [concept_legitimacy].\\n\\n$te_pb_regime_swap_note$",
+  "zh": "[concept_power_bloc]代表王权的合法性。各成员国的地主获得势力，宫廷为其国家带来[concept_prestige]和[concept_legitimacy]。\\n\\n$te_pb_regime_swap_note$"
+ },
+ "principle_group_regime_socialist": {
+  "en": "Cooperative Commonwealth",
+  "zh": "合作共和体"
+ },
+ "principle_group_regime_socialist_desc": {
+  "en": "The [concept_power_bloc] stands for an economy run by those who work in it. Laborers and machinists gain clout in every member, workers qualify for better jobs faster and dependents are paid more.\\n\\n$te_pb_regime_swap_note$",
+  "zh": "[concept_power_bloc]代表由劳动者自己管理的经济。各成员国的劳工和机械师获得势力，工人更快获得更好的工作资格，受抚养者领取更多津贴。\\n\\n$te_pb_regime_swap_note$"
+ },
+ "principle_group_regime_technocratic": {
+  "en": "Rule of Experts",
+  "zh": "专家治理"
+ },
+ "principle_group_regime_technocratic_desc": {
+  "en": "The [concept_power_bloc] stands for government by those trained to govern. The intelligentsia gains clout in every member, administrations produce more [concept_bureaucracy] and production research goes faster.\\n\\n$te_pb_regime_swap_note$",
+  "zh": "[concept_power_bloc]代表由受过治理训练者执政的政府。各成员国的知识分子获得势力，行政机构产生更多[concept_bureaucracy]，生产研究更快。\\n\\n$te_pb_regime_swap_note$"
+ },
+ "principle_group_regime_theocratic": {
+  "en": "Community of the Faithful",
+  "zh": "信徒共同体"
+ },
+ "principle_group_regime_theocratic_desc": {
+  "en": "The [concept_power_bloc] stands for rule under one faith. The devout gain clout in every member, conversion to the state religion goes faster and governments hold more [concept_authority].\\n\\n$te_pb_regime_swap_note$",
+  "zh": "[concept_power_bloc]代表同一信仰之下的统治。各成员国的虔信者获得势力，向国教的皈依更快，政府持有更多[concept_authority]。\\n\\n$te_pb_regime_swap_note$"
+ },
  "principle_group_rural": {
   "en": "Rural Development",
   "zh": "农村发展"

@@ -399,6 +399,10 @@
   "en": "Automated Routing Protocols",
   "ja": "自動ルーティングプロトコル"
  },
+ "pm_automated_supply_depots": {
+  "en": "Automated Supply Depots",
+  "ja": "自動化補給拠点"
+ },
  "pm_automated_trading": {
   "en": "Automated Trading",
   "ja": "自動取引"
@@ -422,6 +426,14 @@
  "pm_autonomous_networks": {
   "en": "Autonomous Networks",
   "ja": "自律ネットワーク"
+ },
+ "pm_autonomous_ship_crews": {
+  "en": "Autonomous Ship Crews",
+  "ja": "自律型艦船乗組員"
+ },
+ "pm_autonomous_supply_chains": {
+  "en": "Autonomous Supply Chains",
+  "ja": "自律型サプライチェーン"
  },
  "pm_autonomous_trains": {
   "en": "Autonomous Trains",
@@ -5075,6 +5087,10 @@
   "en": "Patterns are laid out on a screen to waste as little cloth as possible, and a computer-guided blade cuts a whole stack of layers at once. Each bolt of fabric yields more garments than when cutters traced the patterns by hand.",
   "ja": "型紙を画面上で配置して布の無駄を最小限にし、コンピュータ誘導の刃が何層も重ねた布を一度に裁断する。裁断師が手で型紙をなぞっていた頃より、反物1本から多くの衣類が取れる。"
  },
+ "pm_computerized_logistics": {
+  "en": "Computerized Logistics",
+  "ja": "コンピュータ化された兵站"
+ },
  "pm_computerized_process_control": {
   "en": "Computerized Process Control",
   "ja": "コンピュータ制御プロセス"
@@ -7898,6 +7914,10 @@
  "pm_precision_guided_shells": {
   "en": "Precision-Guided Shells",
   "ja": "精密誘導砲弾"
+ },
+ "pm_predictive_logistics": {
+  "en": "Predictive Logistics",
+  "ja": "予測型物流"
  },
  "pm_predictive_maintenance_systems": {
   "en": "Predictive Maintenance Systems",

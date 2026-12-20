@@ -399,6 +399,10 @@
   "en": "Automated Routing Protocols",
   "zh": "自动化路由协议"
  },
+ "pm_automated_supply_depots": {
+  "en": "Automated Supply Depots",
+  "zh": "自动化补给仓库"
+ },
  "pm_automated_trading": {
   "en": "Automated Trading",
   "zh": "自动化交易"
@@ -422,6 +426,14 @@
  "pm_autonomous_networks": {
   "en": "Autonomous Networks",
   "zh": "自主网络"
+ },
+ "pm_autonomous_ship_crews": {
+  "en": "Autonomous Ship Crews",
+  "zh": "自主船员"
+ },
+ "pm_autonomous_supply_chains": {
+  "en": "Autonomous Supply Chains",
+  "zh": "自主补给链"
  },
  "pm_autonomous_trains": {
   "en": "Autonomous Trains",
@@ -5075,6 +5087,10 @@
   "en": "Patterns are laid out on a screen to waste as little cloth as possible, and a computer-guided blade cuts a whole stack of layers at once. Each bolt of fabric yields more garments than when cutters traced the patterns by hand.",
   "zh": "裁剪图样在屏幕上排布，尽可能少地浪费布料，计算机引导的刀片一次裁开整叠布层。每匹布料做出的成衣比裁剪工手工描样时更多。"
  },
+ "pm_computerized_logistics": {
+  "en": "Computerized Logistics",
+  "zh": "计算机化后勤"
+ },
  "pm_computerized_process_control": {
   "en": "Computerized Process Control",
   "zh": "计算机化过程控制"
@@ -7898,6 +7914,10 @@
  "pm_precision_guided_shells": {
   "en": "Precision-Guided Shells",
   "zh": "精确制导炮弹"
+ },
+ "pm_predictive_logistics": {
+  "en": "Predictive Logistics",
+  "zh": "预测性后勤"
  },
  "pm_predictive_maintenance_systems": {
   "en": "Predictive Maintenance Systems",

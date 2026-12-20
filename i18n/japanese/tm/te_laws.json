@@ -257,7 +257,7 @@
  },
  "law_dirigisme_desc": {
   "en": "The state cultivates national champions, coordinates cartels under supervision, and steers investment for strategic aims, accepting higher concentration to accelerate development.",
-  "ja": "国家は国家的な代表企業を育成し、カルテルを監督のもとで調整し、戦略的な目的のために投資を誘導する。発展を加速するため、集中度の上昇を受け入れる。"
+  "ja": "国家は国家代表企業を育成し、カルテルを監督のもとで調整し、戦略的な目的のために投資を誘導する。発展を加速するため、集中度の上昇を受け入れる。"
  },
  "law_donation_limits": {
   "en": "Donation Limits",
@@ -1408,8 +1408,8 @@
   "ja": "自動化政策"
  },
  "lawgroup_automation_policy_desc": {
-  "en": "Whether robots and AI may do the work people did, and who gains when they do. [GetLawType('law_robot_tax').GetName] and [GetLawType('law_automation_dividend').GetName] scale with our automated share, now #v [GetPlayer.MakeScope.ScriptValue('te_ap_share_display')|%0]#!: the part of our automatable building levels that run a robotic or AI-managed [concept_production_method]. Under [GetLawType('law_unrestricted_automation').GetName] a rise in the share puts workers out of work. Under [GetLawType('law_robot_tax').GetName] that cost is halved. Last year the share rose #v [GetPlayer.MakeScope.ScriptValue('te_ap_disp_rise_display')|1]#! points.",
-  "ja": "ロボットやAIが人間のしていた仕事を担ってよいか、そうしたとき誰が利益を得るか。[GetLawType('law_robot_tax').GetName]と[GetLawType('law_automation_dividend').GetName]は、我が国の自動化率に応じて拡大します。現在の自動化率は#v [GetPlayer.MakeScope.ScriptValue('te_ap_share_display')|%0]#!で、自動化可能な施設レベルのうち、ロボットまたはAI管理の[concept_production_method]で稼働しているものの割合です。[GetLawType('law_unrestricted_automation').GetName]のもとでは、この割合が上がると労働者が職を失います。[GetLawType('law_robot_tax').GetName]のもとではその負担が半減します。昨年、この割合は#v [GetPlayer.MakeScope.ScriptValue('te_ap_disp_rise_display')|1]#!ポイント上昇しました。"
+  "en": "Whether robots and AI may do the work people did, and who gains when they do. [GetLawType('law_robot_tax').GetName] and [GetLawType('law_automation_dividend').GetName] scale with our automated share, now #v [GetPlayer.MakeScope.ScriptValue('te_ap_share_display')|%0]#!: the part of our automatable building levels that run a robotic or AI-managed [concept_production_method]. Under [GetLawType('law_unrestricted_automation').GetName], buildings that switch to those methods while people are out of work displace workers. Under [GetLawType('law_robot_tax').GetName], half as many are displaced. $te_automation_displacement$ stands at #v [GetPlayer.MakeScope.ScriptValue('te_ap_disp_pool_display')|1]#! points now.",
+  "ja": "ロボットやAIが人間のしていた仕事を担ってよいか、そうしたとき誰が利益を得るか。[GetLawType('law_robot_tax').GetName]と[GetLawType('law_automation_dividend').GetName]は、我が国の自動化率に応じて拡大します。現在の自動化率は#v [GetPlayer.MakeScope.ScriptValue('te_ap_share_display')|%0]#!で、自動化可能な施設レベルのうち、ロボットまたはAI管理の[concept_production_method]で稼働しているものの割合です。[GetLawType('law_unrestricted_automation').GetName]のもとでは、人々が失業している間にそれらの方式へ切り替えた施設が、労働者を失業させます。[GetLawType('law_robot_tax').GetName]のもとでは、その数は半分になります。$te_automation_displacement$は現在、#v [GetPlayer.MakeScope.ScriptValue('te_ap_disp_pool_display')|1]#!ポイントです。"
  },
  "lawgroup_bodily_autonomy": {
   "en": "Bodily Autonomy",

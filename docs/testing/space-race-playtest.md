@@ -87,3 +87,11 @@ Any recognized country may race, slower and costlier below major power (`docs/sy
 ### Checklist
 
 - [ ] By 1980 in an AI-heavy game, count the AI minor and insignificant powers with a Space Program (the Space Race tab's Rivals rows). None means the AI never founds one below major power, and the opening only serves the player; dozens with a funded milestone and the `sr_ai_space_solvency` line BROKEN for several of them means the penalty is too light for the AI's budget.
+
+## Programs the AI can't demolish (2026-12-20)
+
+`space_race.md`, "Closed by decision, not demolished". Not yet seen in game.
+
+- [ ] A year or two on, compare two saves with `scripts/analysis/save_country_probe.py --buildings building_space_program`: each AI country's program keeps its id and start date. A new one needs a conquest, a moved capital or a `TE_SR_AI_PROGRAM demolished` line.
+- [ ] The Space Program's panel offers no demolition, and Close the Space Program is listed while you have one. Taken, it removes the building, the running milestones fail, and Found a Space Program is offered again.
+- [ ] `TE_SELF_CHECK BROKEN sr_ai_mission_ceiling` no longer appears for a program founded within the last month (Korea, Chile and Japan read BROKEN falsely on 2010–2012 dates, 2026-12-19 and 2026-12-20).
