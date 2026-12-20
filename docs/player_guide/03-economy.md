@@ -761,10 +761,14 @@ it pays in wages (up to 5 either way), and the price of its good (up to 10
 lower when expensive, up to 5 higher when cheap). A foundation raises it, and
 an exposure costs it 15.
 
-Market Power, from 0 to 100, is how far a firm can set its own prices: its hold
-on your market times its reach. Hold is its share of what your market consumes
-of its good, the levels of its building types it owns over all such levels in
-your market, less what the market imports beyond what it exports. A firm counts only its levels inside
+Market Power, from 0 to 100, is how far a firm can set its own prices. Each
+building type the firm runs gets its hold on your market times its reach,
+both read on the good that type makes, and the firm's Market Power is their
+average, weighted by how many levels it holds of each. So handing a firm
+levels of a second type moves its Market Power toward that type's reading,
+whichever type counts as its main one. Hold on a type is the firm's levels of
+it over all its levels in your market, less what the market imports of the
+type's good beyond what it exports. A firm counts only its levels inside
 your market: no game figure says where a firm's levels stand, so its levels of
 each building type are split in and out of the market as your country's
 investors' levels of that type are. It never counts more of a type than your
@@ -776,7 +780,8 @@ share of the world's production of the good (a hundredth reads a tenth, a
 quarter half, all of it in full), and your country's advantage in exporting the
 good (nothing at 10% below par, a quarter at par, all of it at 30% above). A good that can't be traded, such as electricity or services, gives
 full reach, so a utility's Market Power is its hold. The firm's page in the
-Private Actors window shows the parts. Dominance, the cartel, an AI government's
+Private Actors window shows the averaged hold and reach, and the three parts of
+reach for its main good. Dominance, the cartel, an AI government's
 actions against a firm and its Boldness all read it. You get a notification when one of your firms starts failing or
 reaches Market Power 40, once each time it crosses the line.
 

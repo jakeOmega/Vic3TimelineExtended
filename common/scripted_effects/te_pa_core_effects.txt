@@ -1304,6 +1304,20 @@ te_pa_read_power = {
 		set_variable = { name = te_pa_inv_levels value = var:te_pa_hr_inv }
 		set_variable = { name = te_pa_mkt_levels value = var:te_pa_hr_mkt }
 		set_variable = { name = te_pa_held_levels value = var:te_pa_hr_held }
+		# Market Power by building type (the owner, 2026-12-19): each type's Hold, Reach and Power averaged by the
+		# levels it holds of each (te_pa_type_power), written below in place of the main output's Hold x Reach.
+		te_pa_drop = { VAR = te_pa_blend }
+		if = {
+			limit = { var:te_pa_hr_held > 0 }
+			set_variable = { name = te_pa_blend value = 1 }
+			set_variable = { name = te_pa_bl_hold value = { value = var:te_pa_hr_hw divide = var:te_pa_hr_held min = 0 max = 1 } }
+			set_variable = { name = te_pa_bl_reach value = { value = var:te_pa_hr_rw divide = var:te_pa_hr_held min = 0 max = 1 } }
+			set_variable = { name = te_pa_bl_power value = { value = var:te_pa_hr_pw divide = var:te_pa_hr_held min = 0 max = 1 } }
+			if = {
+				limit = { var:te_pa_hr_pw > 0 }
+				set_variable = { name = te_pa_bl_read value = 1 }
+			}
+		}
 		te_pa_hold_read_drop = yes
 	}
 	else = {
@@ -1319,6 +1333,7 @@ te_pa_read_power = {
 		te_pa_drop = { VAR = te_pa_hold_sum_low }
 		te_pa_drop = { VAR = te_pa_hold_inv_short }
 		te_pa_drop = { VAR = te_pa_hold_share_flat }
+		te_pa_drop = { VAR = te_pa_blend }
 	}
 	set_variable = { name = te_pa_imp_share value = te_pa_gen_imp_share }
 	set_variable = { name = te_pa_hold value = te_pa_hold_value }
@@ -1351,6 +1366,21 @@ te_pa_read_power = {
 	}
 	set_variable = { name = te_pa_reach value = te_pa_reach_value }
 	set_variable = { name = te_pa_power value = te_pa_power_value }
+	# The blend (above): Hold, Reach and Power are its building types' averages; the three parts of Reach, the import
+	# share and the world share stay its main output's, for the page's lines under Reach.
+	if = {
+		limit = { var:te_pa_blend ?= 1 }
+		set_variable = { name = te_pa_bl_old value = var:te_pa_power }
+		set_variable = { name = te_pa_hold value = var:te_pa_bl_hold }
+		set_variable = { name = te_pa_reach value = var:te_pa_bl_reach }
+		set_variable = { name = te_pa_power value = { value = var:te_pa_bl_power add = te_pa_dat_power_add min = 0 max = 1 } }
+	}
+	te_pa_drop = { VAR = te_pa_bl_hold }
+	te_pa_drop = { VAR = te_pa_bl_reach }
+	te_pa_drop = { VAR = te_pa_bl_power }
+	te_pa_debug_type_power = yes
+	te_pa_drop = { VAR = te_pa_bl_old }
+	te_pa_drop = { VAR = te_pa_blend }
 	te_pa_debug_power = yes
 	te_pa_debug_in_market = yes
 }
@@ -1453,6 +1483,94 @@ te_pa_hold_type = {
 	change_variable = { name = te_pa_hr_held add = var:te_pa_hh }
 	change_variable = { name = te_pa_hr_mkt add = var:te_pa_hm }
 	change_variable = { name = te_pa_hr_inv add = var:te_pa_hw }
+	te_pa_type_power = { GOOD = $GOOD$ POW = $POW$ }
+}
+
+# Market Power by building type (the owner, 2026-12-19, choosing "Blend Hold and Reach per type": a grant that moved a
+# firm's main type from a local good to a traded one could lower its Market Power, since Reach and the import share
+# read the main output alone). Company scope, te_pa_gen_hold_read; te_pa_type_power_start before its first type and
+# te_pa_type_power_end after its last.
+#   te_pa_type_power   one type, after te_pa_hold_type has its count in the market shared out (var:te_pa_hh) and the
+#                      market's levels (var:te_pa_hm): GOOD the number of the good the type makes (0 for a type that
+#                      is no main-type candidate: the firm's main output, as before). With te_pa_g_main_good pointed
+#                      at it, the type's Hold is hh / hm times one less the good's net import share, and its Reach the
+#                      largest of the good's three parts (1 for a good that cannot be traded), each read as the main
+#                      output's are; $POW$ (te_pa_hp_<type>) keeps Hold x Reach, and the sums te_pa_hr_pw, _hw and _rw
+#                      add hh times Power, Hold and Reach, which te_pa_read_power divides by te_pa_hr_held.
+#   te_pa_type_power_start / _end   keep the firm's main output's number (te_pa_tp_main) and put it back, so the turn's
+#                      readings after the walk read the main output as before.
+te_pa_type_power_start = {
+	set_variable = { name = te_pa_hr_pw value = 0 }
+	set_variable = { name = te_pa_hr_hw value = 0 }
+	set_variable = { name = te_pa_hr_rw value = 0 }
+	te_pa_drop = { VAR = te_pa_tp_main }
+	if = {
+		limit = { has_variable = te_pa_g_main_good }
+		set_variable = { name = te_pa_tp_main value = var:te_pa_g_main_good }
+	}
+}
+te_pa_type_power_end = {
+	if = {
+		limit = { has_variable = te_pa_tp_main }
+		set_variable = { name = te_pa_g_main_good value = var:te_pa_tp_main }
+		remove_variable = te_pa_tp_main
+	}
+	else = {
+		te_pa_drop = { VAR = te_pa_g_main_good }
+	}
+	te_pa_drop = { VAR = te_pa_tp_g }
+	te_pa_drop = { VAR = te_pa_tp_hold }
+	te_pa_drop = { VAR = te_pa_tp_reach }
+	te_pa_drop = { VAR = te_pa_tp_world }
+}
+te_pa_type_power = {
+	if = {
+		limit = { var:te_pa_hh > 0 }
+		set_variable = { name = te_pa_tp_g value = $GOOD$ }
+		if = {
+			limit = { var:te_pa_tp_g > 0 }
+			set_variable = { name = te_pa_g_main_good value = var:te_pa_tp_g }
+		}
+		else_if = {
+			limit = { has_variable = te_pa_tp_main }
+			set_variable = { name = te_pa_g_main_good value = var:te_pa_tp_main }
+		}
+		set_variable = { name = te_pa_tp_hold value = te_pa_type_hold_value }
+		if = {
+			limit = { te_pa_gen_reach_local >= 1 }
+			set_variable = { name = te_pa_tp_reach value = 1 }
+		}
+		else = {
+			set_variable = { name = te_pa_tp_world value = te_pa_gen_world_share }
+			te_set_sqrt = { IN = var:te_pa_tp_world OUT = te_pa_tp_world }
+			# the tariff by the good's number (te_pa_gen_tariff_n reads the owner's te_pa_tf_good; any staging there is
+			# kept and put back)
+			owner = {
+				te_pa_drop = { VAR = te_pa_tp_tf }
+				if = {
+					limit = { has_variable = te_pa_tf_good }
+					set_variable = { name = te_pa_tp_tf value = var:te_pa_tf_good }
+				}
+				set_variable = { name = te_pa_tf_good value = scope:te_pa_hold_firm.var:te_pa_g_main_good }
+			}
+			set_variable = { name = te_pa_tp_reach value = te_pa_type_reach_value }
+			owner = {
+				te_pa_drop = { VAR = te_pa_tf_good }
+				if = {
+					limit = { has_variable = te_pa_tp_tf }
+					set_variable = { name = te_pa_tf_good value = var:te_pa_tp_tf }
+					remove_variable = te_pa_tp_tf
+				}
+			}
+		}
+		set_variable = { name = $POW$ value = { value = var:te_pa_tp_hold multiply = var:te_pa_tp_reach min = 0 max = 1 } }
+		change_variable = { name = te_pa_hr_pw add = { value = var:te_pa_hh multiply = var:$POW$ } }
+		change_variable = { name = te_pa_hr_hw add = { value = var:te_pa_hh multiply = var:te_pa_tp_hold } }
+		change_variable = { name = te_pa_hr_rw add = { value = var:te_pa_hh multiply = var:te_pa_tp_reach } }
+	}
+	else = {
+		te_pa_drop = { VAR = $POW$ }
+	}
 }
 
 # Company scope: the sums te_pa_gen_hold_read leaves for its caller, dropped once read.
@@ -1462,6 +1580,9 @@ te_pa_hold_read_drop = {
 	te_pa_drop = { VAR = te_pa_hr_held }
 	te_pa_drop = { VAR = te_pa_hr_mkt }
 	te_pa_drop = { VAR = te_pa_hr_inv }
+	te_pa_drop = { VAR = te_pa_hr_pw }
+	te_pa_drop = { VAR = te_pa_hr_hw }
+	te_pa_drop = { VAR = te_pa_hr_rw }
 }
 
 # Country scope, scope:te_pa_home saved (te_pa_monthly, before the turns): the first pulse of a country with the rule on

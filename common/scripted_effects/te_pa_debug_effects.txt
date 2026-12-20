@@ -540,6 +540,74 @@ te_pa_debug_seat = {
 	}
 }
 
+# Self-check type_power (Market Power by building type, the owner, 2026-12-19; te_pa_type_power): at the turns of the
+# first te_pa_sc_sample firms whose Market Power was blended (some levels held in their market), some type's Power was
+# read (read: te_pa_hr_pw above 0 for a firm holding levels, so the readers of the swapped good gave something). For
+# the record, how
+# many firms' Market Power moved by 0.10 or more from the main-output reading (moved), down (fell) and up (rose).
+# Fallback: the main output's Hold x Reach (leave te_pa_blend unset). Each blended firm's turn, for the first
+# te_pa_sc_blend_lines of a game, also logs a TE_PA_INFO type_power line with both readings, to size the change.
+te_pa_debug_type_power = {
+	if = {
+		limit = {
+			var:te_pa_blend ?= 1
+			has_variable = te_pa_bl_old
+		}
+		if = {
+			limit = { NOT = { has_global_variable = te_pa_sc_tp_lines } }
+			set_global_variable = { name = te_pa_sc_tp_lines value = 0 }
+		}
+		if = {
+			limit = { global_var:te_pa_sc_tp_lines < te_pa_sc_blend_lines }
+			change_global_variable = { name = te_pa_sc_tp_lines add = 1 }
+			debug_log = "TE_PA_INFO type_power firm=[THIS.GetCompany.GetNameNoFormatting] country=[THIS.GetCompany.GetOwner.GetTagName] old=[THIS.Var('te_pa_bl_old').GetValue|2] new=[THIS.Var('te_pa_power').GetValue|2] hold=[THIS.Var('te_pa_hold').GetValue|2] reach=[THIS.Var('te_pa_reach').GetValue|2] held=[THIS.Var('te_pa_held_levels').GetValue|0] local_main=[THIS.Var('te_pa_reach_local').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		if = {
+			limit = { NOT = { has_global_variable = te_pa_sc_tp_done } }
+			if = {
+				limit = { NOT = { has_global_variable = te_pa_sc_tp_n } }
+				set_global_variable = { name = te_pa_sc_tp_n value = 0 }
+				set_global_variable = { name = te_pa_sc_tp_read value = 0 }
+				set_global_variable = { name = te_pa_sc_tp_moved value = 0 }
+				set_global_variable = { name = te_pa_sc_tp_fell value = 0 }
+				set_global_variable = { name = te_pa_sc_tp_rose value = 0 }
+			}
+			change_global_variable = { name = te_pa_sc_tp_n add = 1 }
+			if = {
+				limit = { var:te_pa_bl_read ?= 1 }
+				change_global_variable = { name = te_pa_sc_tp_read add = 1 }
+			}
+			if = {
+				limit = { var:te_pa_power > { value = var:te_pa_bl_old add = te_pa_sc_blend_moved } }
+				change_global_variable = { name = te_pa_sc_tp_moved add = 1 }
+				change_global_variable = { name = te_pa_sc_tp_rose add = 1 }
+			}
+			else_if = {
+				limit = { var:te_pa_power < { value = var:te_pa_bl_old subtract = te_pa_sc_blend_moved } }
+				change_global_variable = { name = te_pa_sc_tp_moved add = 1 }
+				change_global_variable = { name = te_pa_sc_tp_fell add = 1 }
+			}
+			if = {
+				limit = { global_var:te_pa_sc_tp_n >= te_pa_sc_sample }
+				set_global_variable = { name = te_pa_sc_tp_done value = 1 }
+				if = {
+					limit = { global_var:te_pa_sc_tp_read >= 1 }
+					debug_log = "TE_SELF_CHECK OK type_power firms=[GetGlobalVariable('te_pa_sc_tp_n').GetValue|0] read=[GetGlobalVariable('te_pa_sc_tp_read').GetValue|0] moved=[GetGlobalVariable('te_pa_sc_tp_moved').GetValue|0] fell=[GetGlobalVariable('te_pa_sc_tp_fell').GetValue|0] rose=[GetGlobalVariable('te_pa_sc_tp_rose').GetValue|0] (each building type's Hold x Reach was read on its own good) date=[TimeKeeper.GetCurrentDate.GetString]"
+				}
+				else = {
+					debug_log = "TE_SELF_CHECK BROKEN type_power firms=[GetGlobalVariable('te_pa_sc_tp_n').GetValue|0] read=[GetGlobalVariable('te_pa_sc_tp_read').GetValue|0] moved=[GetGlobalVariable('te_pa_sc_tp_moved').GetValue|0] (read 0: no type's Hold x Reach was above 0, the swapped good's readers read nothing. Fallback: the main output's Hold x Reach, leave te_pa_blend unset) date=[TimeKeeper.GetCurrentDate.GetString]"
+				}
+				remove_global_variable = te_pa_sc_tp_n
+				remove_global_variable = te_pa_sc_tp_read
+				remove_global_variable = te_pa_sc_tp_moved
+				remove_global_variable = te_pa_sc_tp_fell
+				remove_global_variable = te_pa_sc_tp_rose
+			}
+		}
+	}
+	te_pa_drop = { VAR = te_pa_bl_read }
+}
+
 # power_parts (second pass §§ 6.2, 6.4, 7; re-armed for P1 of the 2026-12-03 play-test notes, Hold by type), at the
 # turn (te_pa_read_power) of the first 20 firms whose headquarters was found, whose main output is not a local good and
 # whose sector has levels at home: its headquarters' owned levels of its types (num_building_assets_of_type, own_read),
