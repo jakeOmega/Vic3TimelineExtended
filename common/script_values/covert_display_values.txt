@@ -205,29 +205,24 @@ covert_disp_cost_per_level = {
 
 covert_disp_cost_at_1 = {
 	value = covert_disp_cost_per_level
-	round = yes
 }
 
 covert_disp_cost_at_2 = {
 	value = covert_disp_cost_per_level
 	multiply = 2
-	round = yes
 }
 
 covert_disp_cost_at_3 = {
 	value = covert_disp_cost_per_level
 	multiply = 3
-	round = yes
 }
 
 covert_disp_cost_at_4 = {
 	value = covert_disp_cost_per_level
 	multiply = 4
-	round = yes
 }
 
 covert_disp_cost_at_5 = {
 	value = covert_disp_cost_per_level
 	multiply = 5
-	round = yes
 }

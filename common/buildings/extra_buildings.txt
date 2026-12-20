@@ -539,6 +539,16 @@ REPLACE_OR_CREATE:building_space_program = {
 
 	expandable = no
 
+	# Neither the player nor the AI can demolish it. The engine's AI did, over
+	# and over, and Found a Space Program then placed a new one, every running
+	# milestone failing each time: in the owner's game of 2010-2013 eight of the
+	# ten AI countries that ran a program lost at least one, and Korea and Japan
+	# each ran five (ten saves, read 2026-12-20). A player closes theirs with Close the Space
+	# Program (te_decision_close_space_program); an AI that can't pay for one
+	# pulls it down by script (sr_ai_mission_budget_monthly). remove_building is
+	# unaffected by this flag.
+	downsizeable = no
+
 	unlocking_technologies = {
 		guided_missiles
 	}

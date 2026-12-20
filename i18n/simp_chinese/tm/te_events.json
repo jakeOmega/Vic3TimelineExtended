@@ -1447,9 +1447,17 @@
   "en": "Affirm central bank independence",
   "zh": "重申央行独立"
  },
+ "banking_cycle_events.16.a.cred_tt": {
+  "en": "Lenders will remember this: the central bank's word counts for more for years, and inflation expectations hold closer to its target.",
+  "zh": "放贷人会记住这一点：央行的话在数年内分量更重，通胀预期也更贴近其目标。"
+ },
  "banking_cycle_events.16.b": {
   "en": "Override the central bank",
   "zh": "否决央行"
+ },
+ "banking_cycle_events.16.b.cred_tt": {
+  "en": "Lenders will remember this: the central bank's word counts for less for years, and inflation expectations drift further from its target.",
+  "zh": "放贷人会记住这一点：央行的话在数年内分量更轻，通胀预期也更偏离其目标。"
  },
  "banking_cycle_events.16.b.mandate_tt": {
   "en": "The central bank is put on the #v $banking_dash_mon_mandate_growth$#! mandate: it runs about a point looser, reacts only half as hard to the cycle, and ignores inflation until it passes about four percent. It takes effect at the next monthly update, when lenders price the looser rule: expected inflation and the risk premium each rise by half a point (a full point from $banking_dash_mon_mandate_inflation$), the premium fading over two years. The mandate is then fixed for a year.",
@@ -3639,6 +3647,238 @@
   "en": "Venture capital funds are driving innovation and industrial growth.",
   "zh": "风险投资基金正在推动创新和工业增长。"
  },
+ "ch_world_events.1.d": {
+  "en": "The committee for the next World's Fair has asked the governments of the world to name their cities. The winner will have four years to raise halls, lay out grounds and fill them with the best that its workshops and studios can make. Rival capitals are already preparing their cases.",
+  "zh": "下一届世界博览会的委员会已请各国政府提名自己的城市。获胜者将有四年时间建造展厅、布置场地，并以其作坊和工作室所能制造的最佳作品填满它们。竞争的各国首都已经在准备申办材料。"
+ },
+ "ch_world_events.1.f": {
+  "en": "To the government, from the committee formed to consider the World's Fair. The organizers ask each country to name a city, a site and the sum it will pledge before the vote. We have walked three sites and found one that the railways already reach. The manufacturers' association will fill two halls at its own expense if the government builds them. The painters and the instrument makers have asked for a third. We attach the surveyor's plan and the builders' first figures, which we do not expect to be the last. We ask for a decision before the delegates sail.",
+  "zh": "致政府，来自为审议世界博览会而成立的委员会。主办方要求各国在投票前提名一座城市、一处场地，并说明愿意承诺的金额。我们勘察了三处场地，找到一处铁路已经通达的。如果政府建造展厅，制造商协会愿意自费填满其中两座。画家和乐器制造商也要求第三座。我们附上测量员的图纸和承建商的初步数字，我们并不指望这是最后的数字。我们请求在代表们启程之前作出决定。"
+ },
+ "ch_world_events.1.t": {
+  "en": "The Call for the World's Fair",
+  "zh": "世界博览会的征召"
+ },
+ "ch_world_events.10.a": {
+  "en": "Pay what it takes.",
+  "zh": "不惜代价。"
+ },
+ "ch_world_events.10.b": {
+  "en": "Cut the plans to fit the money.",
+  "zh": "削减计划以适应资金。"
+ },
+ "ch_world_events.10.d": {
+  "en": "The works for the [ROOT.GetCountry.GetCustom('ch_we_event_name')] have run past every estimate. Foundations had to be dug twice, steel arrived late and at a higher price, and the contractors now say the grounds cannot open on time without more money. The treasury can find it, or the plans can shrink.",
+  "zh": "[ROOT.GetCountry.GetCustom('ch_we_event_name')]的工程已远远超出所有预算。地基不得不挖了两遍，钢材到得晚而且价格更高，承包商现在说，没有更多资金，场地无法按时开放。国库可以拿出这笔钱，或者缩减计划。"
+ },
+ "ch_world_events.10.f": {
+  "en": "From the works office, the items added to the estimate this quarter:\\n\\nThe ground on the east side proved soft, and the foundations there were dug a second time.\\nThe steel came six weeks late and at a higher price, because the first mill could not roll the long spans.\\nThe night shift now draws extra pay, since without it the roofs will not be closed before the rains.\\nThe drains were laid for the crowds first planned for and must be doubled for the crowds now expected.\\nThe contractors have been told that no further items will be accepted without a minister's signature.",
+  "zh": "来自工程办公室，本季度追加到预算中的项目：\\n\\n东侧的地面事实证明很松软，那里的地基挖了第二遍。\\n钢材晚到了六周，而且价格更高，因为第一家钢厂轧不出长跨度的钢梁。\\n夜班现在领取额外工资，否则屋顶无法赶在雨季前封顶。\\n排水沟是按最初预计的人流铺设的，必须翻倍才能应付现在预期的人流。\\n承包商已被告知，没有部长的签字，不再接受任何追加项目。"
+ },
+ "ch_world_events.10.t": {
+  "en": "The Bill Grows",
+  "zh": "账单越滚越大"
+ },
+ "ch_world_events.11.a": {
+  "en": "Meet their terms.",
+  "zh": "接受他们的条件。"
+ },
+ "ch_world_events.11.b": {
+  "en": "Bring in new crews and press on.",
+  "zh": "招来新的工班，继续推进。"
+ },
+ "ch_world_events.11.d": {
+  "en": "The crews building for the [ROOT.GetCountry.GetCustom('ch_we_event_name')] have stopped work. They want shorter shifts and better pay, and they know the opening date as well as the ministers do. Every idle week brings that date closer.",
+  "zh": "为[ROOT.GetCountry.GetCustom('ch_we_event_name')]施工的工班已经停工。他们要求缩短班次、提高工资，而且他们和部长们一样清楚开幕日期。每多闲置一周，那一天就更近一步。"
+ },
+ "ch_world_events.11.f": {
+  "en": "\\\"I speak for the crews on the main site, and I am saying this to the works committee because nobody else will come to the gate. We have poured that concrete in twelve-hour shifts since the spring. Three men have gone off the scaffolds. The wage was set before the price of bread went up, and it has not moved. We are not against the thing we are building. Most of us want to bring our children to see it. Give us ten hours and the rate the dockers get, and the cranes will be turning on Monday.\\\"",
+  "zh": "“我代表主工地的工班发言，我对工程委员会说这些，是因为没有别人肯来大门口。自春天起，我们就是十二小时一班地浇灌那些混凝土。已经有三个人从脚手架上摔了下来。工资是在面包涨价之前定的，一直没有动过。我们并不反对我们正在建造的东西。我们大多数人都想带孩子来看看它。给我们十小时工作制，给我们码头工人的工资水平，起重机周一就会转起来。”"
+ },
+ "ch_world_events.11.t": {
+  "en": "Tools Down at the Site",
+  "zh": "工地停工"
+ },
+ "ch_world_events.12.a": {
+  "en": "Hold an open inquiry.",
+  "zh": "举行公开调查。"
+ },
+ "ch_world_events.12.b": {
+  "en": "Deny it and carry on.",
+  "zh": "否认并继续推进。"
+ },
+ "ch_world_events.12.d": {
+  "en": "A newspaper has printed the names of officials who steered contracts for the [ROOT.GetCountry.GetCustom('ch_we_event_name')] to their friends, with the sums. Foreign papers have picked the story up. An open inquiry would delay the works and embarrass the government. Silence would cost our name abroad.",
+  "zh": "一家报纸刊出了官员们把[ROOT.GetCountry.GetCustom('ch_we_event_name')]的合同导向其朋友的名单，并附上了金额。外国报纸也跟进了这个故事。公开调查会拖延工程并使政府难堪。沉默则会损害我们在海外的声誉。"
+ },
+ "ch_world_events.12.f": {
+  "en": "To the minister, from the auditor attached to the works. I have compared the tenders received with the contracts signed. In eleven cases the contract went to a bidder who was neither the cheapest nor the best equipped. In seven of those the winning firm is owned by a relative of an official on the awarding board. The sums paid above the lowest tender are set out on the second sheet. A newspaper has some of these figures already, and I do not know from whom. I hold the ledgers under seal and await your instructions.",
+  "zh": "致部长，来自工程审计员。我把收到的投标与签订的合同做了对照。有十一起案例，合同给了既不是报价最低、也不是装备最好的投标人。其中七起，中标企业为授标委员会一名官员的亲属所有。高于最低标价的支付金额列在第二页。一家报纸已经掌握了其中一些数字，我不知道是从谁那里泄露的。账簿已由我封存，等候您的指示。"
+ },
+ "ch_world_events.12.t": {
+  "en": "Contracts Under a Cloud",
+  "zh": "阴云下的合同"
+ },
+ "ch_world_events.13.a": {
+  "en": "Pay them fairly to move.",
+  "zh": "给予合理补偿，请他们搬迁。"
+ },
+ "ch_world_events.13.b": {
+  "en": "Clear the quarter.",
+  "zh": "清空街区。"
+ },
+ "ch_world_events.13.d": {
+  "en": "The grounds for the [ROOT.GetCountry.GetCustom('ch_we_event_name')] are to stand where several thousand people live. They have been offered little to leave and have refused it. Their case is now in the foreign press, alongside drawings of the halls that will replace their streets.",
+  "zh": "[ROOT.GetCountry.GetCustom('ch_we_event_name')]的场地将建在数千人居住的地方。他们得到的搬迁补偿少得可怜，并且拒绝了。他们的遭遇现已见诸外国报端，旁边还配有将取代他们街道的展厅图纸。"
+ },
+ "ch_world_events.13.f": {
+  "en": "Remarks heard in the quarter that is to be cleared.\\n\\n\\\"The notice gives us sixty days. My mother has lived in this house for sixty years.\\\"\\n\\n\\\"They offered me the price of the bricks. I sell from this doorway. Where is the doorway in their offer?\\\"\\n\\n\\\"A foreign gentleman came with a camera and asked us to stand by the well. He was very polite about it.\\\"\\n\\n\\\"I would go tomorrow for a fair sum and a room near the tram line. Nobody has asked me what a fair sum would be.\\\"",
+  "zh": "在即将清空的街区里听到的话。\\n\\n“通知给了我们六十天。我母亲在这所房子里住了六十年。”\\n\\n“他们只出了砖头的价钱。我在这个门口做生意。他们的补偿里，门口在哪儿？”\\n\\n“一位外国先生带着照相机来，请我们站在井边。他对此很客气。”\\n\\n“只要一笔公道的钱和电车线附近的一间房，我明天就走。没有人问过我，什么才算公道。”"
+ },
+ "ch_world_events.13.t": {
+  "en": "The Quarter in the Way",
+  "zh": "挡路的街区"
+ },
+ "ch_world_events.14.a": {
+  "en": "Build it as drawn.",
+  "zh": "按图施工。"
+ },
+ "ch_world_events.14.b": {
+  "en": "Keep the outline and trim the rest.",
+  "zh": "保留轮廓，削减其余部分。"
+ },
+ "ch_world_events.14.d": {
+  "en": "The drawings for the centerpiece of the [ROOT.GetCountry.GetCustom('ch_we_event_name')] have been published abroad, and architects from three continents have written to praise them. Built as drawn, it would be the thing visitors remember. It would also cost a good deal more than the plain hall first planned.",
+  "zh": "[ROOT.GetCountry.GetCustom('ch_we_event_name')]主体建筑的图纸已在海外发表，来自三大洲的建筑师来信赞美。若按图建成，它将成为游客记住的东西。它的造价也将比最初计划的朴素展厅高出许多。"
+ },
+ "ch_world_events.14.f": {
+  "en": "\\\"I drew the building, minister, so let me explain what the journals abroad are praising and what it would cost you. The great hall stands on four feet and nothing else. There is not a column inside it, and a visitor at one end can see the whole of the other. That span needs steel of a quality we would have to order specially, and riggers who have done such work before. I can draw you a smaller hall with columns for a good deal less money. It would keep the rain off just as well, and the journals would not print it.\\\"",
+  "zh": "“部长，建筑是我设计的，所以让我来解释一下，国外的杂志在称赞什么，而它又会让您花多少钱。大厅只立在四只脚上，别无其他。里面没有一根柱子，站在一端的参观者可以看到另一端的全部。那样的跨度需要我们得专门订购的优质钢材，以及做过此类工程的钢架工。我可以给您画一座带柱子的小一些的大厅，花的钱要少得多。它挡雨的效果一样好，只是杂志不会刊登它。”"
+ },
+ "ch_world_events.14.t": {
+  "en": "A Design the World Admires",
+  "zh": "举世赞叹的设计"
+ },
+ "ch_world_events.2.d": {
+  "en": "The organizers of the Olympic Games have opened the contest to host the next ones. A host must promise a stadium, lodging for the athletes of every nation and order in its streets for a fortnight. In return its capital will be the one place every newspaper writes about.",
+  "zh": "奥林匹克运动会的组织者已开放下一届的主办权竞争。主办方必须承诺提供一座体育场、容纳各国运动员的住宿，以及两周内街头的秩序。作为回报，其首都将成为每家报纸都写到的唯一地方。"
+ },
+ "ch_world_events.2.f": {
+  "en": "\\\"I ran for this country at the last Games, minister, and you asked what I saw there, so I will tell you. I saw a city that had been swept and painted for a year. Every signboard was in four languages. The boys who carried our bags knew the names of our runners. I lost my race, and I still talk about that fortnight more than about any race I won. People who had never heard of that city can now find it on a map. If you want to know what a stadium is worth, ask anyone who has stood in one that was not their own.\\\"",
+  "zh": "“部长，上一届运动会我代表我国参赛，您问我在那里看到了什么，我就告诉您。我看到一座为此打扫粉刷了一年的城市。每块招牌都是四种语言。替我们提行李的男孩们知道我们运动员的名字。我输了比赛，可我谈起那两个星期，比谈起我赢过的任何一场比赛都多。从没听说过那座城市的人，现在能在地图上找到它。如果您想知道一座体育场值多少钱，去问问任何一个站在别国体育场里的人。”"
+ },
+ "ch_world_events.2.t": {
+  "en": "Bids for the Olympic Games",
+  "zh": "奥林匹克运动会申办"
+ },
+ "ch_world_events.20.a": {
+  "en": "A triumph.",
+  "zh": "大获成功。"
+ },
+ "ch_world_events.20.b": {
+  "en": "Admit it and apologize.",
+  "zh": "承认并道歉。"
+ },
+ "ch_world_events.20.c": {
+  "en": "Deny everything.",
+  "zh": "全盘否认。"
+ },
+ "ch_world_events.20.d": {
+  "en": "Let them march.",
+  "zh": "让他们游行。"
+ },
+ "ch_world_events.20.d_empty": {
+  "en": "The [ROOT.GetCountry.GetCustom('ch_we_event_name')] opened to rows of empty seats. The countries that stayed away took their crowds and their correspondents with them, and those who came could not fill the gap. The ceremonies went ahead as planned.",
+  "zh": "[ROOT.GetCountry.GetCustom('ch_we_event_name')]在一排排空座位前开幕。缺席的国家带走了它们的观众和记者，而到场的人填不满这个缺口。典礼仍按计划进行。"
+ },
+ "ch_world_events.20.d_protest": {
+  "en": "The world's correspondents came for the [ROOT.GetCountry.GetCustom('ch_we_event_name')] and found a march. Thousands have filled the avenue outside the grounds with their grievances against the government, knowing that for once they cannot be ignored.",
+  "zh": "世界各地的记者为[ROOT.GetCountry.GetCustom('ch_we_event_name')]而来，却遇上了一场游行。数千人挤满场地外的大道，向政府倾诉他们的不满，因为他们知道这一次他们不会被忽视。"
+ },
+ "ch_world_events.20.d_scandal": {
+  "en": "The [ROOT.GetCountry.GetCustom('ch_we_event_name')] will be remembered for the wrong reason. A result was bought, and the proof reached the papers before the closing ceremony. Our guests are asking whether the hosts knew.",
+  "zh": "[ROOT.GetCountry.GetCustom('ch_we_event_name')]将因错误的原因而被人记住。一项比赛结果被收买，证据在闭幕式之前就送到了报社。我们的客人在问，主办方是否知情。"
+ },
+ "ch_world_events.20.d_triumph": {
+  "en": "The [ROOT.GetCountry.GetCustom('ch_we_event_name')] has gone better than its planners dared to hope. The crowds came, the trains ran and the foreign correspondents ran out of complaints. For a season our capital has been the center of the world, and the world has noticed.",
+  "zh": "[ROOT.GetCountry.GetCustom('ch_we_event_name')]进行得比策划者们敢于希望的还要好。观众来了，列车准点，外国记者也找不出可抱怨的了。一个季节里，我们的首都成了世界的中心，而世界也注意到了。"
+ },
+ "ch_world_events.20.e": {
+  "en": "Clear the avenue.",
+  "zh": "清空大道。"
+ },
+ "ch_world_events.20.f": {
+  "en": "The gates opened at eight. By nine the trams from the station were running full and coming back empty, and the stalls along the avenue had sold out of bread. A policeman at the main crossing gave directions in three languages and with his hands in several more. Inside the grounds the flags of the visiting countries hung in a row, and a boy went along beneath them reading out the names to his sister. In the press room the correspondents wrote with their coats still on, since the boy who carried their copy to the telegraph office would not wait.",
+  "zh": "大门八点开启。到九点，从车站开来的电车满载而去，空车而回，大道沿线的摊位已把面包卖光。主路口的一名警察用三种语言指路，另用手势比划了几种。场内，各参赛国的旗帜排成一行，一个男孩沿着旗帜走过，把国名一个个念给妹妹听。新闻室里，记者们穿着外套就在写稿，因为替他们把稿子送到电报局的男孩不肯等。"
+ },
+ "ch_world_events.20.g": {
+  "en": "The show goes on.",
+  "zh": "演出继续。"
+ },
+ "ch_world_events.20.t": {
+  "en": "The Year of the [ROOT.GetCountry.GetCustom('ch_we_event_name')]",
+  "zh": "[ROOT.GetCountry.GetCustom('ch_we_event_name')]之年"
+ },
+ "ch_world_events.3.d": {
+  "en": "The football federations have called for bids to stage the next World Cup. The tournament needs grounds in several cities and cameras in every one of them, since most of its audience will watch from another continent. The host's name will be spoken in every language for a month.",
+  "zh": "足球联合会已发出下一届世界杯主办权的征召。赛事需要在多个城市设有场地，每处都要有摄像机，因为大多数观众将在另一个大洲收看。主办国的名字将在一个月里以各种语言被人提起。"
+ },
+ "ch_world_events.3.f": {
+  "en": "Remarks heard in the week the federations called for bids.\\n\\n\\\"We have four grounds that would do and two that would need new stands. The roads between them are another matter.\\\"\\n\\n\\\"The broadcasters want to know which hours the matches would be played. They have asked twice now.\\\"\\n\\n\\\"My brother says he will take his leave that month whoever hosts it, so it may as well be here.\\\"\\n\\n\\\"The hotels are for it. The treasury has not said anything yet.\\\"",
+  "zh": "在联合会发出征召的那一周听到的话。\\n\\n“我们有四座场地够用，另有两座需要新建看台。场地之间的道路则是另一回事了。”\\n\\n“转播商想知道比赛会安排在哪几个钟点。他们已经问了两遍。”\\n\\n“我哥哥说，无论谁主办，那个月他都要休假，所以不如就在这里。”\\n\\n“旅馆都赞成。国库还没表态。”"
+ },
+ "ch_world_events.3.t": {
+  "en": "Bids for the World Cup",
+  "zh": "世界杯申办"
+ },
+ "ch_world_events.5.a": {
+  "en": "To work.",
+  "zh": "开工。"
+ },
+ "ch_world_events.5.b": {
+  "en": "Next time.",
+  "zh": "下次吧。"
+ },
+ "ch_world_events.5.c": {
+  "en": "We will send our best.",
+  "zh": "我们将派出最优秀的选手。"
+ },
+ "ch_world_events.5.d": {
+  "en": "[SCOPE.sCountry('ch_we_winner').GetName] has been chosen to host the next [ROOT.GetCountry.GetCustom('ch_we_event_name')]. Its capital has four years to make ready.",
+  "zh": "[SCOPE.sCountry('ch_we_winner').GetName]已被选为下一届[ROOT.GetCountry.GetCustom('ch_we_event_name')]的主办国。其首都有四年时间做好准备。"
+ },
+ "ch_world_events.5.d_lost": {
+  "en": "The vote went to [SCOPE.sCountry('ch_we_winner').GetName]. Our delegation came home with polite words and half of what the campaign cost. There will be another call.",
+  "zh": "投票结果归了[SCOPE.sCountry('ch_we_winner').GetName]。我们的代表团带着客套话和花掉的一半竞选经费回国。还会有下一次征召。"
+ },
+ "ch_world_events.5.d_won": {
+  "en": "The vote went our way. [SCOPE.sCountry('ch_we_winner').GetName] will host the [ROOT.GetCountry.GetCustom('ch_we_event_name')], and the first contracts were signed within the week. Four years is not long to build what we promised.",
+  "zh": "投票结果对我们有利。[SCOPE.sCountry('ch_we_winner').GetName]将主办[ROOT.GetCountry.GetCustom('ch_we_event_name')]，第一批合同在一周内就已签订。四年的时间，要建成我们所承诺的一切并不长。"
+ },
+ "ch_world_events.5.f": {
+  "en": "The delegates filed out of the hall a little after noon. The clerks were already taking the losing cities' models down from their stands and packing them in straw. One delegation stood on the steps having its photograph taken, with a crowd of reporters around it. The others went to find their coats. At the telegraph office across the square the queue ran out of the door, and the forms on the counter were used up before the first dozen men had sent their news home.",
+  "zh": "代表们在中午刚过不久走出大厅。办事员们已经在把落选城市的模型从展架上取下，用稻草包装起来。一个代表团站在台阶上拍照，周围围着一群记者。其他人则去找自己的外套。广场对面的电报局，排队的人排到了门外，柜台上的表格在头十几个人发完消息之前就用光了。"
+ },
+ "ch_world_events.5.t": {
+  "en": "A Host for the [ROOT.GetCountry.GetCustom('ch_we_event_name')]",
+  "zh": "[ROOT.GetCountry.GetCustom('ch_we_event_name')]的主办国"
+ },
+ "ch_world_events.call.a": {
+  "en": "We will not bid.",
+  "zh": "我们不参与竞标。"
+ },
+ "ch_world_events.call.b": {
+  "en": "Enter a modest bid.",
+  "zh": "出一份适度的标价。"
+ },
+ "ch_world_events.call.c": {
+  "en": "Make a serious bid.",
+  "zh": "出一份认真的标价。"
+ },
+ "ch_world_events.call.d": {
+  "en": "Spare nothing.",
+  "zh": "不惜一切代价。"
+ },
  "colonial_stability_negative_event": {
   "en": "Colonial Crisis",
   "zh": "殖民危机"
@@ -3654,6 +3894,14 @@
  "colonial_stability_positive_event_desc": {
   "en": "Recent events have improved the stability of our colonial holdings.",
   "zh": "近期事件改善了我们殖民属地的稳定。"
+ },
+ "concept_ch_world_event": {
+  "en": "World Event",
+  "zh": "世界事件"
+ },
+ "concept_ch_world_event_desc": {
+  "en": "The World Events are the World's Fair, the Olympic Games and the World Cup. Each is awarded by a draw among the countries that bid [concept_ch_soft_power] for it, and held about four years later.\\n\\nA larger bid, a larger share of world [concept_cultural_pull] and [concept_ch_fit] in the event's specialties raise a bidder's chance. Infamy lowers it, and so does having hosted the event in the last twenty years. A loser gets half its bid back.\\n\\nThe winner pays a sum at once and a weekly cost while it builds. Its year adds 15 raw Cultural Pull, less after boycotts and setbacks, and that fades over about eight years.",
+  "zh": "世界事件包括世界博览会、奥林匹克运动会和世界杯。每项都由为其投入[concept_ch_soft_power]竞标的国家抽签产生主办国，并在约四年后举行。\\n\\n更大的出价、更高的世界[concept_cultural_pull]份额，以及在该事件专长领域的[concept_ch_fit]，都会提高竞标者的中选几率。恶名会降低几率，过去二十年内主办过该事件同样如此。落选者可取回一半出价。\\n\\n中选者须立即支付一笔款项，筹备期间每周还要支付费用。其举办之年会增加15点原始文化吸引力，抵制和挫折会使其减少，并在约八年内逐渐消退。"
  },
  "covert_warfare.1.a": {
   "en": "Recall our operatives and apologize through back-channels",
@@ -4771,6 +5019,74 @@
   "en": "What the Empire Left",
   "zh": "帝国留下了什么"
  },
+ "decolonization_events.23.a": {
+  "en": "They are citizens like anyone else.",
+  "zh": "他们和其他人一样是公民。"
+ },
+ "decolonization_events.23.a_tt": {
+  "en": "Those who stayed keep their homes, their land and their work.",
+  "zh": "留下的人保有他们的家园、土地和工作。"
+ },
+ "decolonization_events.23.b": {
+  "en": "The land goes back to our people.",
+  "zh": "土地要归还我们的人民。"
+ },
+ "decolonization_events.23.b_tt": {
+  "en": "About half of the [SCOPE.sCountry('decolonizing_parent').GetAdjective] people still here leave for [SCOPE.sCountry('decolonizing_parent').GetName], and half of those who arrive there arrive as radicals.",
+  "zh": "仍留在此地的[SCOPE.sCountry('decolonizing_parent').GetAdjective]人民中约有一半会前往[SCOPE.sCountry('decolonizing_parent').GetName]，而抵达那里的人中有一半是作为激进派抵达的。"
+ },
+ "decolonization_events.23.c": {
+  "en": "Each family may choose its citizenship.",
+  "zh": "每个家庭可以自行选择国籍。"
+ },
+ "decolonization_events.23.c_tt": {
+  "en": "About one in five of the [SCOPE.sCountry('decolonizing_parent').GetAdjective] people still here choose to leave for [SCOPE.sCountry('decolonizing_parent').GetName], and half of those who arrive there arrive as radicals.",
+  "zh": "仍留在此地的[SCOPE.sCountry('decolonizing_parent').GetAdjective]人民中约有五分之一选择前往[SCOPE.sCountry('decolonizing_parent').GetName]，而抵达那里的人中有一半是作为激进派抵达的。"
+ },
+ "decolonization_events.23.d": {
+  "en": "[ROOT.GetCountry.MakeScope.Var('decol_exodus_left').GetValue|Kv] [SCOPE.sCountry('decolonizing_parent').GetAdjective] settlers left with the old administration. [ROOT.GetCountry.MakeScope.Var('decol_exodus_stayed').GetValue|Kv] are still here: farmers on the best land in the valleys, the doctors and engineers, the owners of half the shops in the capital. Some were born here and know no other home. Our own people did not fight and wait for independence so that the same families could keep the same land. Others in the government say that the country cannot run its hospitals and railways without them this year or next.",
+  "zh": "[ROOT.GetCountry.MakeScope.Var('decol_exodus_left').GetValue|Kv]名[SCOPE.sCountry('decolonizing_parent').GetAdjective]定居者随旧政府离开了。还有[ROOT.GetCountry.MakeScope.Var('decol_exodus_stayed').GetValue|Kv]人留在这里：山谷里最好土地上的农场主、医生和工程师、首都一半商店的店主。有些人生在此地，不知道还有别的家。我国人民奋战并等待独立，不是为了让同样的家庭保有同样的土地。政府中也有人说，没有他们，国家今明两年都无法维持医院和铁路的运转。"
+ },
+ "decolonization_events.23.f": {
+  "en": "\\\"My grandfather cleared this farm, and I have never seen [SCOPE.sCountry('decolonizing_parent').GetName]. They tell me I am going home. Which home is that?\\\"",
+  "zh": "“我祖父开垦了这座农场，而我从没见过[SCOPE.sCountry('decolonizing_parent').GetName]。他们告诉我，我是回家。那是哪个家？”"
+ },
+ "decolonization_events.23.t": {
+  "en": "Those Who Stayed",
+  "zh": "留下的人"
+ },
+ "decolonization_events.26.a": {
+  "en": "We owe them nothing.",
+  "zh": "我们不欠他们什么。"
+ },
+ "decolonization_events.26.a_tt": {
+  "en": "We no longer owe [SCOPE.sCountry('decol_patron').GetName] a favor, and it will not forgive us.",
+  "zh": "我们不再亏欠[SCOPE.sCountry('decol_patron').GetName]人情，它也不会原谅我们。"
+ },
+ "decolonization_events.26.b": {
+  "en": "Their own colonies deserve what we won.",
+  "zh": "他们自己的殖民地也理应得到我们赢得的一切。"
+ },
+ "decolonization_events.26.c": {
+  "en": "They stood with us when no one else would.",
+  "zh": "在无人愿意相助时，他们与我们并肩而立。"
+ },
+ "decolonization_events.26.c_tt": {
+  "en": "We still owe [SCOPE.sCountry('decol_patron').GetName] a favor, and we keep its friendship.",
+  "zh": "我们仍亏欠[SCOPE.sCountry('decol_patron').GetName]一份人情，并保住了它的友谊。"
+ },
+ "decolonization_events.26.d": {
+  "en": "When we fought for our freedom, [SCOPE.sCountry('decol_patron').GetName] sent us rifles and money, and we promised not to forget it. Its ambassador has come to remind us. But [SCOPE.sCountry('decol_patron').GetName] wants a world that looks nothing like the one we want to build, and many of our officers and writers now say its help was never a gift. It was an investment, and the bill has come due.",
+  "zh": "当我们为自由而战时，[SCOPE.sCountry('decol_patron').GetName]给我们送来了步枪和资金，我们也承诺不会忘记。它的大使已前来提醒我们。但[SCOPE.sCountry('decol_patron').GetName]想要的世界，和我们想要建设的毫不相似，我国许多军官和作家现在说，它的帮助从来不是馈赠。那是一笔投资，账单已经到期。"
+ },
+ "decolonization_events.26.f": {
+  "en": "They armed us to weaken our old masters, not to see us free.",
+  "zh": "他们武装我们，是为了削弱我们的旧主人，而不是为了看到我们自由。"
+ },
+ "decolonization_events.26.t": {
+  "en": "The Patron's Price",
+  "zh": "庇护者的代价"
+ },
  "decolonization_events.3.a": {
   "en": "Withdraw our forces and recognize independence.",
   "zh": "撤军并承认独立。"
@@ -4891,13 +5207,17 @@
   "en": "Proceed with the orderly withdrawal.",
   "zh": "有序撤离。"
  },
+ "decolonization_events.401.a_tt": {
+  "en": "[SCOPE.sState('decolonization_target_state').GetName] goes now. Every three months after it, the next territory goes, the least loyal first, until none is left. A territory that has left our hands or can no longer be released by then is passed over.",
+  "zh": "[SCOPE.sState('decolonization_target_state').GetName]现在就放行。此后每隔三个月，下一处领地放行，最不忠诚的优先，直到一处不剩。到时已脱离我们之手或已无法释放的领地将被跳过。"
+ },
  "decolonization_events.401.b": {
   "en": "Reconsider. The empire stays as it is.",
   "zh": "重新考虑。帝国维持现状。"
  },
  "decolonization_events.401.d": {
-  "en": "The government has drawn up a schedule for releasing every territory we hold: all [ROOT.GetVariable('decolonization_planned_count').GetValue] of them, beginning with the largest, [SCOPE.sState('decolonization_target_state').GetName]. Each will form a new nation with the neighboring states of ours where its people are at home. Once we proceed, the releases cannot be undone.",
-  "zh": "政府已拟定一份释放我们所持全部领地的时间表：共[ROOT.GetVariable('decolonization_planned_count').GetValue]处，从最大的[SCOPE.sState('decolonization_target_state').GetName]开始。每一处都将与我们毗邻的、其民众聚居的地区组成一个新国家。一旦我们着手进行，释放便无法撤销。"
+  "en": "The government has drawn up a schedule for releasing every territory we hold: all [ROOT.GetVariable('decolonization_planned_count').GetValue] of them, one every three months, beginning with the least loyal, [SCOPE.sState('decolonization_target_state').GetName]. Each will form a new nation with the neighboring states of ours where its people are at home. Once we proceed, the releases cannot be undone.",
+  "zh": "政府已拟定一份释放我们所持全部领地的时间表：共[ROOT.GetVariable('decolonization_planned_count').GetValue]处，每三个月一处，从最不忠诚的[SCOPE.sState('decolonization_target_state').GetName]开始。每一处都将与我们毗邻的、其民众聚居的地区组成一个新国家。一旦我们着手进行，释放便无法撤销。"
  },
  "decolonization_events.401.f": {
   "en": "The colonial administration's instructions to every governor, sent with the schedule of releases:\\n\\nThe handover in each territory takes place on the date in the schedule and not before, so that no territory's leaders can say another was favored.\\nThe treasury of each territory is counted in front of the incoming government's representatives and handed over with the count signed by both sides, so that neither can dispute it later.\\nOfficials who wish to stay in the new government's service may do so. Their pensions will be paid from here either way, because they earned them in ours.\\nThe records of the police and the courts come home under seal. Copies of the land and birth registers stay behind, because the new governments will need them on their first day.\\nEach governor leaves after the handover, not before, so that someone with authority is present until it is complete.",
@@ -4930,6 +5250,14 @@
  "decolonization_events.402.d_region": {
   "en": "The file on [SCOPE.sState('decol_offer_state').GetName] has come up from our colonial administration. Its leaders want a date, and our governors want an answer. If it goes, its [SCOPE.sCulture('culture_for_region_1').GetName] people form the new nation, and it takes with it every neighboring state of ours where they are at home: [ROOT.GetVariable('decolonization_region_1_count').GetValue|0] states in all.\\n\\nWe can grant it independence by our own act, or, if its people and our government are ready to negotiate, seat its leaders at a round table and agree the handover with them.",
   "zh": "关于[SCOPE.sState('decol_offer_state').GetName]的档案已从殖民政府呈上。其领导人想要一个日期，我们的总督们想要一个答复。如果它离去，其[SCOPE.sCulture('culture_for_region_1').GetName]民众将组成新国家，并带走我们毗邻的、他们聚居的每一个地区：总计[ROOT.GetVariable('decolonization_region_1_count').GetValue|0]个地区。\\n\\n我们可以自行决定准许其独立，或者在其民众与我国政府都准备谈判时，请其领导人坐到圆桌前，与他们商定交接事宜。"
+ },
+ "decolonization_events.402.e": {
+  "en": "Offer it home rule under our protection.",
+  "zh": "在我们的保护下给予其自治。"
+ },
+ "decolonization_events.402.e_tt": {
+  "en": "[SCOPE.sState('decol_offer_state').GetName] governs itself as our protectorate. It still counts as a colonial subject, so our Colonial Empire runs on and its pressure falls on the new government. Our own people there stay.",
+  "zh": "[SCOPE.sState('decol_offer_state').GetName]作为我们的保护国实行自治。它仍算作殖民附属国，因此我们的殖民帝国继续存在，其压力会落到新政府头上。我们在当地的人民留在原地。"
  },
  "decolonization_events.402.f": {
   "en": "\\\"Our district officers in [SCOPE.sState('decol_offer_state').GetName] have been asked the same question in every village for months,\\\" the head of the colonial administration told the council. \\\"When. They have run out of ways to say that the capital has not decided.\\\"\\n\\n\\\"Then the capital should decide on its own timetable, not the villages'. A date given because people shouted for it teaches them to shout for the next thing.\\\"\\n\\n\\\"A date given late teaches them that shouting is all that works. I have their leaders' letters here. They are still polite, and I would like to answer them while they are.\\\"\\n\\n\\\"Answer them, then. Tell them the government will decide within the month, and that whatever it decides, their leaders will hear it from us before they read it anywhere else.\\\"",
@@ -5343,6 +5671,10 @@
   "en": "#header A war of independence#!\\nThe rebels form as a nation, with the territory and every neighboring state of ours where their people are at home. The next day they open a [concept_diplomatic_play] against us, and some three weeks later we are at war to take it back. Holding their land does not end the war: they must capitulate, or a peace leaves them free. Each month it drains [concept_colonial_stability], our [concept_legitimacy] falls the longer it runs, and the great powers take sides. Win, and the territory is ours again and quiet for ten years. Lose, and it leaves on the worst terms.",
   "zh": "#header 独立战争#!\\n叛乱者组成国家，拥有该领地以及我们毗邻的、其民众聚居的每个地区。次日，他们对我们发起[concept_diplomatic_play]，大约三周后，我们为夺回它而开战。占领他们的土地并不能结束战争：他们必须投降，否则和平协议会让他们获得自由。战争每个月都会消耗[concept_colonial_stability]，战争持续越久，我们的[concept_legitimacy]下降越多，列强也会选边站队。获胜，则领地重归我们所有并安定十年。战败，则它将以最糟的条件离去。"
  },
+ "decolonization_events.70.c_wave_tt": {
+  "en": "Our empire has just collapsed: we cannot hold its territories by force",
+  "zh": "我们的帝国刚刚崩溃：我们无法以武力守住其领地"
+ },
  "decolonization_events.70.d": {
   "en": "A congress in [SCOPE.sState('decol_iw_territory').GetName] has declared independence and named a provisional government. [SCOPE.sCulture('decol_iw_culture').GetName] fighters hold the countryside outside our garrison towns, and the congress has sent word to our capital that it will discuss the date of our withdrawal and nothing else.\\n\\nWe can let it go, negotiate the handover with those who signed the declaration, or send the army to put it down.",
   "zh": "[SCOPE.sState('decol_iw_territory').GetName]的一个大会已宣布独立，并组建了临时政府。[SCOPE.sCulture('decol_iw_culture').GetName]武装人员控制着我们驻军城镇以外的乡村，大会已向我们的首都传话，表示只讨论我们撤离的日期，别的一概不谈。\\n\\n我们可以放手，可以与宣言的签署者谈判交接，也可以派军队去镇压。"
@@ -5358,6 +5690,14 @@
  "decolonization_events.70.f": {
   "en": "To the colonial administration and to the government it answers to, from the national congress of [SCOPE.sState('decol_iw_territory').GetName]. The congress, meeting with delegates from every district, has today declared this territory independent and appointed a provisional government until elections can be held. The officials of the colonial administration may leave with their families and their property. Its soldiers may leave with their personal arms, by routes the provisional government will name. Our delegates are ready to meet yours to settle the date and the terms of the withdrawal. They have no authority to discuss anything else, and they will not attend any meeting at which independence itself is put in question.",
   "zh": "致殖民政府及其所隶属的政府，来自[SCOPE.sState('decol_iw_territory').GetName]国民大会。大会在各地区代表出席的会议上，于今日宣布本领地独立，并任命临时政府，直至能够举行选举。殖民政府的官员可携家眷和财产离开。其士兵可携带个人武器，沿临时政府指定的路线离开。我们的代表已准备好与你们的代表会面，商定撤离的日期和条件。他们无权讨论其他任何事情，也不会出席任何质疑独立本身的会议。"
+ },
+ "decolonization_events.70.g": {
+  "en": "Offer them home rule under our flag.",
+  "zh": "在我国旗帜之下给予他们自治。"
+ },
+ "decolonization_events.70.g_tt": {
+  "en": "The provisional government rules [SCOPE.sState('decol_iw_territory').GetName] as our protectorate. It still counts as a colonial subject, so our Colonial Empire runs on and its pressure falls on the new government. Our own people there stay.",
+  "zh": "临时政府作为我们的保护国统治[SCOPE.sState('decol_iw_territory').GetName]。它仍算作殖民附属国，因此我们的殖民帝国继续存在，其压力会落到新政府头上。我们在当地的人民留在原地。"
  },
  "decolonization_events.70.t": {
   "en": "Declaration in [SCOPE.sState('decol_iw_territory').GetName]",
@@ -5418,6 +5758,10 @@
  "decolonization_events.74.b_arms_tt": {
   "en": "With ours, their Foreign Arms give #v [ROOT.GetCountry.MakeScope.Var('decol_iw_offer_with').GetValue|+%0]#! offense and defense, up from #v [ROOT.GetCountry.MakeScope.Var('decol_iw_offer_now').GetValue|+%0]#!. A great power's arms count by its economy against [SCOPE.sCountry('decol_iw_gp_metropole').GetName]'s, from ×0.25 to ×4, and ours count #v ×[ROOT.GetCountry.MakeScope.Var('decol_iw_offer_weight').GetValue|2]#!. Each adds less than the last, with no limit.",
   "zh": "加上我们的，他们的外国军火提供#v [ROOT.GetCountry.MakeScope.Var('decol_iw_offer_with').GetValue|+%0]#!的攻击和防御，高于现在的#v [ROOT.GetCountry.MakeScope.Var('decol_iw_offer_now').GetValue|+%0]#!。列强的军火按其经济与[SCOPE.sCountry('decol_iw_gp_metropole').GetName]之比计算，从×0.25到×4，而我们的计为#v ×[ROOT.GetCountry.MakeScope.Var('decol_iw_offer_weight').GetValue|2]#!。每一份军火的增益都比上一份更少，且没有上限。"
+ },
+ "decolonization_events.74.b_stake_tt": {
+  "en": "If they win, they will owe us a favor and remember who armed them, more warmly if their politics are close to ours. If their politics turn against ours, they may one day turn against us. Whoever wins, the arms we send outlast the war: crime and unrest rise in their land and the lands beside it for years, the more so the more we send.",
+  "zh": "如果他们获胜，会亏欠我们一份人情，并记得是谁武装了他们，若其政治立场与我们相近，这份感念会更深。如果他们的政治转而与我们对立，有朝一日可能反过来对付我们。无论谁获胜，我们送去的武器都会比战争持续更久：他们的国土及其周边国家的犯罪和动荡会在数年内上升，我们送得越多，上升越多。"
  },
  "decolonization_events.74.b_tt": {
   "en": "#header Arms for the rebels#!\\nWhile the war lasts, they fight harder and their resolve holds, and we pay them a sum from our [concept_treasury] each month.",
@@ -5991,9 +6335,13 @@
   "en": "Brace for the heat.",
   "zh": "做好迎接高温的准备。"
  },
+ "environmentalism_events.24.a_tt": {
+  "en": "The cost comes through #b Climate Dislocation#!, which grows with the gap and eases as we adapt to the warmer climate.",
+  "zh": "代价通过#b 气候错位#!体现，它随差距增长，并随我们适应变暖的气候而缓解。"
+ },
  "environmentalism_events.24.d": {
-  "en": "No country is flying aerosols into the stratosphere anymore. The haze will thin within months, and the #v [SCOPE.GetRootScope.ScriptValue('gw_aerosol_mask')|2]#! °C of warming it was hiding will return far faster than the world warmed the first time. In [ROOT.GetCountry.GetName], farmers and engineers must prepare in a few years for a change that the first warming took decades to bring.",
-  "zh": "已经没有哪个国家再向平流层喷洒气溶胶了。雾霾将在数月内变薄，它所掩盖的#v [SCOPE.GetRootScope.ScriptValue('gw_aerosol_mask')|2]#!°C升温将卷土重来，其速度远超世界第一次变暖的速度。在[ROOT.GetCountry.GetName]，农民和工程师必须在几年内为一场变化做好准备，而第一次升温用了数十年才带来同样的变化。"
+  "en": "The haze that was cooling the world is thinning faster than our farms and towns can follow it back. The warming it was hiding is returning within a few years, and [ROOT.GetCountry.GetName] is now #v [ROOT.GetCountry.MakeScope.ScriptValue('gw_dislocation_gap')|2] °C#! warmer than the climate it is built for. The first warming took decades to come; this one is arriving in a few seasons.",
+  "zh": "原本在为世界降温的雾霾正在消散，速度快于我们的农场和城镇能够跟上的步伐。它所掩盖的升温将在几年内卷土重来，[ROOT.GetCountry.GetName]现在比其赖以建成的气候高出#v [ROOT.GetCountry.MakeScope.ScriptValue('gw_dislocation_gap')|2] °C#!。第一次升温用了数十年；这一次只用几个季节就会到来。"
  },
  "environmentalism_events.24.f": {
   "en": "The old farmer had kept a sky diary since she was a girl: one word each morning for the color of the sky. For years the word had been white. This season she had begun writing blue again. She showed the pages to her grandson when he came out from the town, and he said that blue was good, surely. \\\"Blue is what it was before they put the haze up,\\\" she told him. \\\"The heat the haze was keeping off is still up there, and now it is coming down all at once. Help me move the seedlings into the shade house.\\\"",
@@ -9215,6 +9563,10 @@
   "en": "[SCOPE.sCountry('target_country').GetName] is a subject of [SCOPE.sCountry('irr_target_overlord').GetName]. Therefore, if [SCOPE.sCountry('target_country').GetName] agrees to cede [SCOPE.sState('irr_demanded_state').GetName], [SCOPE.sCountry('irr_target_overlord').GetName] must agree as well. If [SCOPE.sCountry('irr_target_overlord').GetName] forbids the cession, we will open a diplomatic play to take [SCOPE.sState('irr_demanded_state').GetName] by force.",
   "zh": "[SCOPE.sCountry('target_country').GetName]是[SCOPE.sCountry('irr_target_overlord').GetName]的附属国。因此，如果[SCOPE.sCountry('target_country').GetName]同意割让[SCOPE.sState('irr_demanded_state').GetName]，[SCOPE.sCountry('irr_target_overlord').GetName]也必须同意。如果[SCOPE.sCountry('irr_target_overlord').GetName]禁止割让，我们将发起外交博弈，以武力夺取[SCOPE.sState('irr_demanded_state').GetName]。"
  },
+ "irredentism.1.c.own_subject_tt": {
+  "en": "[SCOPE.sCountry('target_country').GetName] is our subject and will be asked to cede [SCOPE.sState('irr_demanded_state').GetName]. If [SCOPE.sCountry('target_country').GetName] refuses, its [concept_liberty_desire] rises, and we then choose whether to compel the cession or to let the refusal stand.",
+  "zh": "[SCOPE.sCountry('target_country').GetName]是我们的附属国，将被要求割让[SCOPE.sState('irr_demanded_state').GetName]。如果[SCOPE.sCountry('target_country').GetName]拒绝，其[concept_liberty_desire]会上升，然后由我们选择是强制其割让，还是任由拒绝成立。"
+ },
  "irredentism.1.c.tt": {
   "en": "[SCOPE.sCountry('target_country').GetName] will be asked to return [SCOPE.sState('irr_demanded_state').GetName]. If they refuse, we will open a diplomatic play to take it by force",
   "zh": "将要求[SCOPE.sCountry('target_country').GetName]归还[SCOPE.sState('irr_demanded_state').GetName]。如果他们拒绝，我们将发起外交博弈，以武力夺取"
@@ -9387,9 +9739,45 @@
   "en": "[SCOPE.sCountry('irr_unifier').GetName] Moves Against [SCOPE.sCountry('target_country').GetName]",
   "zh": "[SCOPE.sCountry('irr_unifier').GetName]对[SCOPE.sCountry('target_country').GetName]采取行动"
  },
+ "irredentism.17.a": {
+  "en": "Compel the cession",
+  "zh": "强制割让"
+ },
+ "irredentism.17.b": {
+  "en": "Let the refusal stand",
+  "zh": "任由拒绝成立"
+ },
+ "irredentism.17.b.last_state_tt": {
+  "en": "[SCOPE.sState('irr_demanded_state').GetName] is the last state of [SCOPE.sCountry('target_country').GetName]. Therefore we cannot compel its cession.",
+  "zh": "[SCOPE.sState('irr_demanded_state').GetName]是[SCOPE.sCountry('target_country').GetName]的最后一个地区。因此我们不能强制其割让。"
+ },
+ "irredentism.17.b.tt": {
+  "en": "[SCOPE.sCountry('target_country').GetName] keeps [SCOPE.sState('irr_demanded_state').GetName].",
+  "zh": "[SCOPE.sCountry('target_country').GetName]保有[SCOPE.sState('irr_demanded_state').GetName]。"
+ },
+ "irredentism.17.d": {
+  "en": "[SCOPE.sCountry('target_country').GetName], our subject, has refused our demand for [SCOPE.sState('irr_demanded_state').GetName]. We cannot open a diplomatic play against our own subject, so the refusal comes back to us. If we compel the cession, [SCOPE.sState('irr_demanded_state').GetName] passes to us at once, and [SCOPE.sCountry('target_country').GetName] will resent it. If we let the refusal stand, [SCOPE.sCountry('target_country').GetName] keeps the state.",
+  "zh": "我们的附属国[SCOPE.sCountry('target_country').GetName]拒绝了我们对[SCOPE.sState('irr_demanded_state').GetName]的要求。我们不能对自己的附属国发起外交博弈，因此拒绝的决定又回到了我们手中。如果我们强制其割让，[SCOPE.sState('irr_demanded_state').GetName]将立即归我们所有，而[SCOPE.sCountry('target_country').GetName]会对此怀恨在心。如果我们任由拒绝成立，[SCOPE.sCountry('target_country').GetName]将保有该地区。"
+ },
+ "irredentism.17.f": {
+  "en": "The envoy of [SCOPE.sCountry('target_country').GetName], to our foreign minister:\\n\\n\\\"My government has read your note and declines it. The people of [SCOPE.sState('irr_demanded_state').GetName] are of your nation and of ours. They are divided on the question, and those who wish to stay under our government have asked us not to sign. We ask that the demand be withdrawn.\\\"",
+  "zh": "[SCOPE.sCountry('target_country').GetName]的特使，致我国外交大臣：\\n\\n“我国政府已阅贵国照会，并予以拒绝。[SCOPE.sState('irr_demanded_state').GetName]的人民既属于贵国的民族，也属于我国的民族。他们对此问题意见不一，而希望继续留在我国政府之下的人，已请求我们不要签字。我们请求撤回这一要求。”"
+ },
+ "irredentism.17.lapsed_tt": {
+  "en": "The demand has lapsed. [SCOPE.sCountry('target_country').GetName] is no longer our subject, or [SCOPE.sState('irr_demanded_state').GetName] has changed hands.",
+  "zh": "要求已经失效。[SCOPE.sCountry('target_country').GetName]不再是我们的附属国，或者[SCOPE.sState('irr_demanded_state').GetName]已经易主。"
+ },
+ "irredentism.17.t": {
+  "en": "[SCOPE.sCountry('target_country').GetName] Refuses to Cede [SCOPE.sState('irr_demanded_state').GetName]",
+  "zh": "[SCOPE.sCountry('target_country').GetName]拒绝割让[SCOPE.sState('irr_demanded_state').GetName]"
+ },
  "irredentism.2.a": {
   "en": "Refuse. They will have to take it by force.",
   "zh": "拒绝。他们将不得不以武力夺取。"
+ },
+ "irredentism.2.a.overlord_tt": {
+  "en": "[SCOPE.sCountry('irr_unifier').GetName] will decide whether to take [SCOPE.sState('irr_demanded_state').GetName] against our will or to let our refusal stand.",
+  "zh": "[SCOPE.sCountry('irr_unifier').GetName]将决定是违背我们的意愿夺取[SCOPE.sState('irr_demanded_state').GetName]，还是任由我们的拒绝成立。"
  },
  "irredentism.2.a.tt": {
   "en": "[SCOPE.sCountry('irr_unifier').GetName] will open a diplomatic play to seize [SCOPE.sState('irr_demanded_state').GetName] by force",
@@ -9406,6 +9794,10 @@
  "irredentism.2.d": {
   "en": "[SCOPE.sCountry('irr_unifier').GetName], which shares a culture with us, has formally demanded that we hand over [SCOPE.sState('irr_demanded_state').GetName], where people of that culture live. If we cede the state, it passes to [SCOPE.sCountry('irr_unifier').GetName] without a war. If we refuse, [SCOPE.sCountry('irr_unifier').GetName] will open a diplomatic play to take it.",
   "zh": "与我们同文化的[SCOPE.sCountry('irr_unifier').GetName]，已正式要求我们交出[SCOPE.sState('irr_demanded_state').GetName]，那里居住着该文化的人民。如果我们割让该地区，它将不经战争转交[SCOPE.sCountry('irr_unifier').GetName]。如果我们拒绝，[SCOPE.sCountry('irr_unifier').GetName]将发起外交博弈来夺取。"
+ },
+ "irredentism.2.d_overlord": {
+  "en": "[SCOPE.sCountry('irr_unifier').GetName], our overlord, which shares a culture with us, has formally demanded that we hand over [SCOPE.sState('irr_demanded_state').GetName], where people of that culture live. If we cede the state, it passes to [SCOPE.sCountry('irr_unifier').GetName] by agreement. If we refuse, [SCOPE.sCountry('irr_unifier').GetName] must decide whether to take the state against our will or to let our refusal stand.",
+  "zh": "我们的宗主国[SCOPE.sCountry('irr_unifier').GetName]与我们同属一种文化，已正式要求我们交出该文化人群居住的[SCOPE.sState('irr_demanded_state').GetName]。如果我们割让该地区，它将经协议归入[SCOPE.sCountry('irr_unifier').GetName]。如果我们拒绝，[SCOPE.sCountry('irr_unifier').GetName]必须决定是违背我们的意愿夺取该地区，还是任由我们的拒绝成立。"
  },
  "irredentism.2.f": {
   "en": "To the government of [ROOT.GetCountry.GetName], from the government of [SCOPE.sCountry('irr_unifier').GetName]. The people of [SCOPE.sState('irr_demanded_state').GetName] are of our nation. They speak our language and keep our customs, and the land they live on is part of our homeland. We ask that [SCOPE.sState('irr_demanded_state').GetName] be transferred to our government by agreement, and we are ready to discuss the terms of the transfer and the rights of those who live there who are not of our nation. If it is not transferred by agreement, we will press our claim by other means. We await your reply.",
@@ -16235,6 +16627,10 @@
   "en": "Keep the crews at their posts.",
   "zh": "让发射人员留在岗位上。"
  },
+ "nuclear_weapon_events.35.a_place_tt": {
+  "en": "We can place #v [ROOT.GetCountry.MakeScope.ScriptValue('nd_mf_free_levels_left')|0]#! [concept_missile_field] levels at no cost, ready at once, with Build Level on a state's Overview",
+  "zh": "我们可以免费放置#v [ROOT.GetCountry.MakeScope.ScriptValue('nd_mf_free_levels_left')|0]#!级[concept_missile_field]，立即就绪，在地区概览中通过“建造等级”进行"
+ },
  "nuclear_weapon_events.35.b": {
   "en": "Have our planners work out what this means for us.",
   "zh": "让我们的规划人员弄清这对我们意味着什么。"
@@ -16246,6 +16642,10 @@
  "nuclear_weapon_events.35.d_own_held": {
   "en": "Our first intercontinental missiles are in their silos. A warhead launched from one can reach any country in the world, and with warheads in silos our arsenal is harder to destroy in a first strike. The program's focus returns to warheads, but while our arsenal is at its ceiling the program builds none. Our rivals, our neighbors and every country thought to hold nuclear weapons will hear of the missiles within a week.",
   "zh": "我们的首批洲际导弹已进入发射井。从中发射的弹头可以抵达世界上任何一个国家，而弹头部署在发射井中，使我们的武库在首轮打击中更难被摧毁。该计划的重心重新回到弹头上，但只要我们的武库已达上限，该计划就不会再制造弹头。我们的对手、邻国以及一切被认为拥有核武器的国家，将在一周之内得知这些导弹的消息。"
+ },
+ "nuclear_weapon_events.35.d_own_place": {
+  "en": "Our first intercontinental missiles are built, and the silos for them are ours to site. A warhead launched from one can reach any country in the world, and with warheads in silos our arsenal is harder to destroy in a first strike, but none can fly until a [concept_missile_field] stands. The program's focus returns to warheads. Our rivals, our neighbors and every country thought to hold nuclear weapons will hear of the missiles within a week.",
+  "zh": "我们的第一批洲际导弹已经造好，为它们选址的发射井由我们自己决定。从其中一座发射的弹头可以抵达世界上任何国家，而弹头存放在发射井中，也使我们的武库更难在先发打击中被摧毁，但在建成[concept_missile_field]之前，没有一枚能够升空。该计划的重心回到弹头上。我们的对手、邻国，以及每一个被认为拥有核武器的国家，将在一周之内得知这些导弹的消息。"
  },
  "nuclear_weapon_events.35.d_world": {
   "en": "[SCOPE.sCountry('nd_leg_fielder').GetName] has put intercontinental missiles in silos. A warhead launched from one can reach any country in the world, ours among them, and with warheads in silos its arsenal is harder to destroy in a first strike.",
@@ -20599,6 +20999,158 @@
   "en": "Heart of the Mission",
   "zh": "任务之心"
  },
+ "space_race_events.170.a": {
+  "en": "Alpha Centauri A and B: survey the whole system.",
+  "zh": "半人马座α星A和B：勘察整个星系。"
+ },
+ "space_race_events.170.b": {
+  "en": "Proxima b: look for life.",
+  "zh": "比邻星b：寻找生命。"
+ },
+ "space_race_events.170.c": {
+  "en": "Tau Ceti: go farther, and listen.",
+  "zh": "鲸鱼座τ星：飞得更远，并倾听。"
+ },
+ "space_race_events.170.d": {
+  "en": "The drive is settled, and the mission planners now ask where the probe should go. Alpha Centauri is the nearest system and the safest survey, with two Sun-like stars and the red dwarf Proxima beside them. Proxima b, a planet in its star's habitable zone, is the likeliest place in reach to hold life, although the flares of its star may have stripped it bare. Tau Ceti is more than twice as far, but it has several planets, and some of our astronomers believe it is the best place to listen for a civilization.",
+  "zh": "推进器已经敲定，任务规划人员现在询问探测器应该前往何处。半人马座α星是最近的星系，也是最稳妥的勘察目标，有两颗类太阳恒星，旁边是红矮星比邻星。比邻星b位于其恒星的宜居带内，是触手可及的范围内最有可能存在生命的地方，尽管其恒星的耀斑可能已将它剥蚀殆尽。鲸鱼座τ星的距离远了两倍多，但它有数颗行星，我们的一些天文学家相信，那里是倾听文明的最佳地点。"
+ },
+ "space_race_events.170.f": {
+  "en": "The planning committee's table is covered in star charts, each pinned at the corners with coffee cups. Three of them have been marked up so often that the paper has gone soft along the folds. At the end of the afternoon the chairman gathers the three into a pile, squares the edges, and sends them upstairs with a note of one line.",
+  "zh": "规划委员会的桌上摊满了星图，每一张的四角都压着咖啡杯。其中三张被标注得太多，折痕处的纸都已发软。下午将尽时，主席把这三张摞成一叠，把边角对齐，附上一行字的便条，送了上去。"
+ },
+ "space_race_events.170.t": {
+  "en": "A Star to Aim At",
+  "zh": "瞄准的星辰"
+ },
+ "space_race_events.171.a": {
+  "en": "Publish the measurements for every observatory.",
+  "zh": "向所有天文台公布测量数据。"
+ },
+ "space_race_events.171.b": {
+  "en": "Keep them for our own institutes for now.",
+  "zh": "暂时留给我们自己的研究机构。"
+ },
+ "space_race_events.171.d": {
+  "en": "A year after launch, our interstellar probe has crossed the heliopause, where the wind of charged particles from the Sun gives way to the thin gas between the stars. Its instruments are sending back the first direct measurements of interstellar space taken by a probe moving this fast.",
+  "zh": "发射一年后，我们的星际探测器已穿过日球层顶，在那里，来自太阳的带电粒子风让位于恒星之间稀薄的气体。它的仪器正传回第一批由如此高速运动的探测器取得的星际空间直接测量数据。"
+ },
+ "space_race_events.171.f": {
+  "en": "The plot on the wall of the operations room is a single line, flat for months and then climbing in a step over three days, where the count of particles from the Sun falls away and the count from outside rises. A controller has written the date under the step in pencil, and nobody has rubbed it out.",
+  "zh": "作战室墙上的曲线图只是一条线，平坦了数月，然后在三天里阶梯式攀升，来自太阳的粒子计数下降，来自外部的计数上升。一名管制员用铅笔把日期写在台阶下面，没有人把它擦掉。"
+ },
+ "space_race_events.171.t": {
+  "en": "Beyond the Sun's Wind",
+  "zh": "太阳风之外"
+ },
+ "space_race_events.172.a": {
+  "en": "Slow down and repair the shield.",
+  "zh": "减速并修复护盾。"
+ },
+ "space_race_events.172.b": {
+  "en": "Press on at full speed.",
+  "zh": "全速前进。"
+ },
+ "space_race_events.172.d": {
+  "en": "A grain of interstellar dust, smaller than a grain of sand, has struck our probe at a fraction of the speed of light. The forward shield held, but the impact damaged its outer layer and a power coupling behind it. The engineers can slow the probe while it repairs itself, which will delay its arrival, or let it press on with a weakened shield.",
+  "zh": "一粒比沙粒还小的星际尘埃，以接近光速的一个零头撞上了我们的探测器。前向护盾顶住了，但冲击损坏了它的外层和后面的一个电力耦合器。工程师可以让探测器减速并进行自我修复，这会推迟其抵达时间，也可以让它带着受损的护盾继续前进。"
+ },
+ "space_race_events.172.f": {
+  "en": "The damage report runs to four pages, most of it figures. On the last page the engineers have drawn the shield as a circle and shaded the struck patch in pencil, small against the whole. Beside it, in the same pencil, someone has drawn a second, larger patch with a question mark.",
+  "zh": "损伤报告长达四页，大部分是数字。在最后一页，工程师把护盾画成一个圆，用铅笔涂黑了被撞击的那一块，与整体相比很小。旁边，同样用铅笔，有人画了第二块更大的区域，打着问号。"
+ },
+ "space_race_events.172.t": {
+  "en": "Struck in the Dark",
+  "zh": "暗夜中的撞击"
+ },
+ "space_race_events.173.a": {
+  "en": "Take the wide pass and survey the system.",
+  "zh": "走远道，勘察整个星系。"
+ },
+ "space_race_events.173.b": {
+  "en": "Take the close pass by the planet.",
+  "zh": "近距离掠过那颗行星。"
+ },
+ "space_race_events.173.d": {
+  "en": "Our probe is three quarters of the way to its target, and the last course correction it can make must be sent now. A wide pass through the system will let its instruments take in the stars, the planets and everything between them. A close pass by the most promising planet will tell us far more about that one world, and less about the rest.",
+  "zh": "我们的探测器已走完通往目标的四分之三路程，它能进行的最后一次航向修正必须现在发出。从星系中宽幅通过，可让其仪器纳入恒星、行星和它们之间的一切。近距离掠过最有希望的行星，将让我们对那一个世界了解得多得多，对其余部分则少得多。"
+ },
+ "space_race_events.173.f": {
+  "en": "The correction itself will be a burn of a few minutes, years from now, ordered by a message that leaves the dish tonight. The flight team has run both trajectories through the simulator a hundred times. Neither is wrong, and the choice of which question to ask cannot be left to the probe.",
+  "zh": "修正本身是几分钟的点火，发生在数年之后，由今晚从天线发出的一条指令下达。飞行团队已在模拟器中把两条轨道各运行了上百次。两者都没有错，而问哪一个问题的选择，不能留给探测器去做。"
+ },
+ "space_race_events.173.t": {
+  "en": "The Final Course",
+  "zh": "最后的航向"
+ },
+ "space_race_events.174.a": {
+  "en": "Publish what it sent, and honor the team.",
+  "zh": "公布它传回的数据，并表彰团队。"
+ },
+ "space_race_events.174.b": {
+  "en": "Order an inquiry into the drive.",
+  "zh": "下令调查推进器。"
+ },
+ "space_race_events.174.d": {
+  "en": "Our interstellar probe has stopped transmitting. The last signal received showed a fault in the drive, and nothing has been heard since. The dishes will go on listening for some months, but the flight team does not expect the probe to speak again. The launch still counts as an achievement, but its data will never arrive.",
+  "zh": "我们的星际探测器已停止发送信号。收到的最后一个信号显示推进器出现故障，此后再无音讯。天线还会继续监听数月，但飞行团队不指望探测器再发出声音。发射仍算作一项成就，但它的数据永远不会到达。"
+ },
+ "space_race_events.174.f": {
+  "en": "The receivers were left on the probe's frequency for six months after the last signal, and the night shift went on logging the empty band every hour. The last entry in the log is a single line in the same hand as all the others: carrier not found.",
+  "zh": "最后一个信号之后，接收机在探测器的频率上又开了六个月，夜班人员每小时都在记录那片空荡荡的频段。日志的最后一条只有一行，笔迹和其他所有条目一样：未找到载波。"
+ },
+ "space_race_events.174.t": {
+  "en": "Silence",
+  "zh": "沉寂"
+ },
+ "space_race_events.175.a": {
+  "en": "Keep to the flight plan and learn what we can.",
+  "zh": "按飞行计划行事，尽量学到东西。"
+ },
+ "space_race_events.175.b": {
+  "en": "Broadcast the walk live to the whole country.",
+  "zh": "向全国现场直播这次行走。"
+ },
+ "space_race_events.175.c": {
+  "en": "Let our scientist run experiments outside.",
+  "zh": "让我们的科学家在舱外做实验。"
+ },
+ "space_race_events.175.d": {
+  "en": "For the first time, one of our astronauts has opened the hatch in orbit and stepped outside, held to the capsule by a tether. The suit has kept its pressure, the radio link is clear, and the walk has gone as planned so far. The flight directors must decide what the rest of it is for.",
+  "zh": "我们的一名宇航员首次在轨道上打开舱门走了出去，用一根系绳拴在太空舱上。航天服保持着压力，无线电链路清晰，到目前为止，行走一切按计划进行。飞行主任们必须决定，这次行走剩下的时间该做什么。"
+ },
+ "space_race_events.175.f": {
+  "en": "The camera on the capsule's hull shows a white figure against the black, one glove on the handrail and the Earth sliding past below, blue and very bright. The figure does not move for some seconds. Then the voice on the loop asks for permission to let go of the rail, and the flight director, after a pause, gives it.",
+  "zh": "舱体外壳上的摄像机拍到黑色背景中的一个白色身影，一只手套搭在扶手上，下方是缓缓滑过的地球，湛蓝而明亮。那个身影有几秒钟纹丝不动。然后通话线路里的声音请求许可松开扶手，飞行主任停顿片刻，批准了。"
+ },
+ "space_race_events.175.t": {
+  "en": "Outside the Capsule",
+  "zh": "舱外"
+ },
+ "space_race_events.176.a": {
+  "en": "Keep the samples in our own laboratories.",
+  "zh": "把样本留在我们自己的实验室里。"
+ },
+ "space_race_events.176.b": {
+  "en": "Lend pieces to laboratories abroad.",
+  "zh": "把部分样本借给国外的实验室。"
+ },
+ "space_race_events.176.c": {
+  "en": "Show the mining companies what is out there.",
+  "zh": "让矿业公司看看那里有什么。"
+ },
+ "space_race_events.176.d": {
+  "en": "The capsule from our asteroid probe has come down on its parachute, and the recovery team has brought it in sealed. Inside are a few grams of material scooped from the surface of an asteroid older than the Earth. Every laboratory in the country wants a piece, and so do several abroad.",
+  "zh": "我们的小行星探测器的返回舱已靠降落伞落地，回收队将它密封着带了回来。里面是从一颗比地球更古老的小行星表面铲下的几克物质。国内每一间实验室都想要一份，国外也有好几间想要。"
+ },
+ "space_race_events.176.f": {
+  "en": "The sample container sits in a nitrogen glove box in the clean room, still closed. Around the room, technicians in white suits check the tools they will use for the first time on Monday. A label on the box gives the asteroid's catalog number and the date of collection, written in the careful capitals of someone who knew the label would be photographed.",
+  "zh": "样本容器放在洁净室的氮气手套箱中，仍然封着。房间里，身穿白色防护服的技术人员在检查周一将首次使用的工具。箱子上的标签写着小行星的编号和采集日期，笔迹是一丝不苟的大写字母，出自一个知道标签会被拍照的人。"
+ },
+ "space_race_events.176.t": {
+  "en": "Stones From the Sky",
+  "zh": "天外之石"
+ },
  "space_race_events.18.a": {
   "en": "Launch a public inquiry and restore trust.",
   "zh": "展开公开调查并重建信任。"
@@ -23000,8 +23552,8 @@
   "zh": "债权人联合体：测试读数"
  },
  "te_debug_ch.1.a": {
-  "en": "A — Set up: Ministry of Culture, funding cap 4, funding at 2, Outreach + Institutes + Protectionism running",
-  "zh": "A——设置：文化部、经费上限4、经费2，并运行对外宣传、学院和贸易保护"
+  "en": "A — Set up: Ministry of Culture, funding cap 4, funding at 2, Outreach + Protectionism running",
+  "zh": "A——设置：文化部、经费上限4、经费2，并运行对外宣传和贸易保护"
  },
  "te_debug_ch.1.b": {
   "en": "B — Put us at rank 1 on the board",
@@ -23934,6 +24486,10 @@
  "te_debug_gw.1.o": {
   "en": "Log your Climate Dislocation to debug.log (search GW_DISLOCATION), then adapt every country to today's climate",
   "zh": "把你的气候错位记录到debug.log（搜索GW_DISLOCATION），然后让每个国家适应今天的气候"
+ },
+ "te_debug_gw.1.p": {
+  "en": "Add twenty city strikes' nuclear dust to the reflector stock (next monthly step)",
+  "zh": "向反射体存量添加二十座城市遭袭产生的核尘（下一个月度步骤）"
  },
  "te_debug_gw.1.t": {
   "en": "Climate Test Console",
@@ -25719,6 +26275,22 @@
   "en": "We forced [SCOPE.sLaw('te_jud_struck_law').GetName] through without the legislature's consent, and the challenge to it has reached the highest court. Today the court struck the act down. Our opponents have welcomed the ruling. Our own supporters say the judges have set themselves above the government, and they want to know what we will do about it.",
   "zh": "我们未经立法机构同意强行通过了[SCOPE.sLaw('te_jud_struck_law').GetName]，对其提出的质疑已上达最高法院。今天法院裁定该法案无效。我们的对手欢迎这一裁决。我们自己的支持者则说，法官们已凌驾于政府之上，并想知道我们打算怎么办。"
  },
+ "te_judiciary_events.3.d_docket": {
+  "en": "The legislature passed [SCOPE.sLaw('te_jud_struck_law').GetName] by the ordinary vote, and no one forced it through. The highest court took up a challenge from those it harmed all the same, and today the judges struck it down: a right the constitution protects, they said, is not the legislature's to take away. Our opponents have welcomed the ruling. Our own supporters say a majority has been overruled by a handful of judges.",
+  "zh": "立法机关以普通投票通过了[SCOPE.sLaw('te_jud_struck_law').GetName]，没有人强行推动。最高法院仍受理了受其损害之人提出的质疑，今天法官们将其推翻：他们说，宪法所保护的权利，立法机关无权剥夺。我们的反对者对这一裁决表示欢迎。我们自己的支持者则说，多数意见被寥寥几名法官推翻了。"
+ },
+ "te_judiciary_events.3.d_docket_citizenship": {
+  "en": "The legislature passed [SCOPE.sLaw('te_jud_struck_law').GetName] by the ordinary vote, and it took from many residents rights they had held for years. Families who would lose their standing brought the challenge, and today the highest court struck the law down: equal protection, the judges said, does not end where a majority wants it to. Crowds have gathered on both sides of the court's steps. Our own supporters want to know what we will do about the judges.",
+  "zh": "立法机关以普通投票通过了[SCOPE.sLaw('te_jud_struck_law').GetName]，它剥夺了许多居民多年来所享有的权利。将失去身份的家庭提出了质疑，今天最高法院推翻了该法律：法官们说，平等保护不会在多数人想要的地方终止。人群聚集在法院台阶的两侧。我们自己的支持者想知道，我们将如何对付这些法官。"
+ },
+ "te_judiciary_events.3.d_docket_privacy": {
+  "en": "The legislature passed [SCOPE.sLaw('te_jud_struck_law').GetName] by the ordinary vote, and with it the power to watch and record the citizens wholesale. The highest court heard a challenge brought by a journalist whose sources were exposed, and today the judges struck the law down: a government that can see everything, they said, answers to no one. The security services warn of what they will no longer see. Our own supporters want to know what we will do about the judges.",
+  "zh": "立法机关以普通投票通过了[SCOPE.sLaw('te_jud_struck_law').GetName]，随之而来的是大规模监视和记录公民的权力。最高法院审理了一名消息来源被暴露的记者提出的质疑，今天法官们推翻了该法律：他们说，一个能看见一切的政府，不对任何人负责。安全部门警告说他们将看不到什么。我们自己的支持者想知道，我们将如何对付这些法官。"
+ },
+ "te_judiciary_events.3.d_tax": {
+  "en": "We forced a tax bill past the legislature, and the taxpayers who sued over it have reached the highest court. Today the court struck the bill down: a tax the legislature never voted for, the judges said, is no tax at all. Our opponents have welcomed the ruling. The treasury wants to know whether it may go on collecting, and our own supporters want to know what we will do about the judges.",
+  "zh": "我们强行让一项税收议案越过了立法机关，因此起诉的纳税人已将案子告到最高法院。今天法院推翻了该议案：法官们说，立法机关从未投票通过的税，根本不算税。我们的反对者对这一裁决表示欢迎。财政部想知道是否可以继续征收，而我们自己的支持者想知道，我们将如何对付这些法官。"
+ },
  "te_judiciary_events.3.f": {
   "en": "\\\"It is emphatically the province and duty of the judicial department to say what the law is.\\\"\\n\\n— John Marshall, Marbury v. Madison",
   "zh": "“司法部门的职权和职责，显然就是说明法律是什么。”\\n\\n——约翰·马歇尔，马伯里诉麦迪逊案"
@@ -25887,9 +26459,25 @@
   "en": "The challenge to [SCOPE.sLaw('te_jud_struck_law').GetName], which we forced past the legislature, has reached the highest court. The judges found that the government acted within its powers. The act stands, and it now carries the court's approval as well as ours.",
   "zh": "对我们强行绕过立法机构通过的[SCOPE.sLaw('te_jud_struck_law').GetName]的质疑已上达最高法院。法官们认定政府是在其权限之内行事。法案继续有效，如今它既得到我们的认可，也得到了法院的认可。"
  },
+ "te_judiciary_events.4.d_docket": {
+  "en": "The highest court took up a challenge to [SCOPE.sLaw('te_jud_struck_law').GetName], which the legislature passed by the ordinary vote, from those who say it cut rights the constitution protects. The judges found that the legislature acted within its powers. The law stands, and it now carries the court's approval as well as ours.",
+  "zh": "最高法院受理了一项对[SCOPE.sLaw('te_jud_struck_law').GetName]的质疑，该法律由立法机关以普通投票通过，质疑者称它削减了宪法所保护的权利。法官们认定立法机关的行为在其权力范围之内。该法律得以保留，它现在不仅有我们的认可，也有法院的认可。"
+ },
+ "te_judiciary_events.4.d_tax": {
+  "en": "The taxpayers who sued over the bill we forced past the legislature have had their answer from the highest court. The judges found that the government acted within its powers, and the new rates stand. The bill now carries the court's approval as well as ours.",
+  "zh": "就我们强行让立法机关通过的议案提起诉讼的纳税人，已得到最高法院的答复。法官们认定政府的行为在其权力范围之内，新税率继续有效。该议案现在不仅有我们的认可，也有法院的认可。"
+ },
  "te_judiciary_events.4.f": {
   "en": "From the judgment of the highest court, in the challenge to [SCOPE.sLaw('te_jud_struck_law').GetName]. The applicants say that the act was passed without the consent the constitution requires, and that it is therefore void. We have heard them at length, and we have heard counsel for the government. This court does not sit to decide whether the act was wise, and it has not tried to. It asks only whether the government had the power to do what it did. We find that it had. The application is dismissed, and the act remains in force.",
   "zh": "摘自最高法院对[SCOPE.sLaw('te_jud_struck_law').GetName]质疑案的判决。申请人称，该法案是在未取得宪法所要求的同意的情况下通过的，因此无效。我们详细听取了他们的陈述，也听取了政府律师的意见。本法院并非为裁定该法案是否明智而开庭，也未曾试图这样做。法院只问一点：政府是否有权做它所做的事。我们认定它有此权力。申请被驳回，该法案仍然有效。"
+ },
+ "te_judiciary_events.4.f_docket": {
+  "en": "From the judgment of the highest court, in the challenge to [SCOPE.sLaw('te_jud_struck_law').GetName]. The applicants say that the law takes away rights the constitution places beyond the reach of an ordinary vote. We have heard them at length. This court does not sit to decide whether the law was wise. It asks only whether the legislature had the power to make it. We find that it had. The application is dismissed.",
+  "zh": "摘自最高法院对[SCOPE.sLaw('te_jud_struck_law').GetName]质疑案的判决。申请人称，该法律剥夺了宪法置于普通投票之外的权利。我们已详细听取了他们的陈述。本法院并非为裁定该法律是否明智而开庭。它只问立法机关是否有权制定该法律。我们认定其有此权力。驳回申请。"
+ },
+ "te_judiciary_events.4.f_tax": {
+  "en": "From the judgment of the highest court. The applicants say that the tax was levied without the consent of the legislature, and that they owe nothing under it. This court does not sit to decide whether the rate is fair. It asks only whether the government had the power to levy it. We find that it had. The application is dismissed.",
+  "zh": "摘自最高法院的判决。申请人称，该税未经立法机关同意便予征收，他们无须依此纳税。本法院并非为裁定税率是否公平而开庭。它只问政府是否有权征收。我们认定其有此权力。驳回申请。"
  },
  "te_judiciary_events.4.t": {
   "en": "Within Its Powers",
@@ -27331,6 +27919,34 @@
   "en": "The Suspension Lapses",
   "zh": "暂停兑付期届满"
  },
+ "te_seabed.10.a": {
+  "en": "Close the rest of the field as a reserve.",
+  "zh": "将该矿区的其余部分封闭，作为保护区。"
+ },
+ "te_seabed.10.a.tt": {
+  "en": "Our $building_ocean_mine$ in [SCOPE.sState('te_sb_story_state').GetName], for 5 years: [GetStaticModifier('te_seabed_marine_reserve').GetDesc]",
+  "zh": "我们位于[SCOPE.sState('te_sb_story_state').GetName]的$building_ocean_mine$，持续5年：[GetStaticModifier('te_seabed_marine_reserve').GetDesc]"
+ },
+ "te_seabed.10.b": {
+  "en": "The mine keeps working. Record what was found.",
+  "zh": "矿场继续作业。把发现的东西记录下来。"
+ },
+ "te_seabed.10.c": {
+  "en": "Sell the samples to our biotechnology firms.",
+  "zh": "把样本卖给我们的生物技术企业。"
+ },
+ "te_seabed.10.d": {
+  "en": "The collectors of our $building_ocean_mine$ off [SCOPE.sState('te_sb_story_state').GetName] have cut through a field of hydrothermal vents that no survey had marked. Biologists who studied the samples brought up with the nodules have found shrimp, snails and tube worms they cannot match to any known species. The vents are now buried in sediment, and the animals have not been found anywhere else. The biologists want the rest of the field closed to mining.",
+  "zh": "我们在[SCOPE.sState('te_sb_story_state').GetName]外海的$building_ocean_mine$的采集器切开了一片从未被任何勘测标记过的热液喷口区。研究随结核一同带上来的样本的生物学家，发现了虾、螺和管状蠕虫，却无法将它们对应到任何已知物种。喷口如今已被沉积物掩埋，这些生物也未在别处发现过。生物学家们要求将该区的其余部分封闭，不再开采。"
+ },
+ "te_seabed.10.f": {
+  "en": "\\\"I am the biologist who sorted the bycatch from the collectors' hoppers, and I want the ministry to hear it from me. In one haul I found a white crab with no eyes, the size of my thumb, that nobody has ever described. It lives on bacteria that live on the vent water. We have eleven of them in jars. The vent they came from is under a meter of mud now, and I have looked at the other three we know of in that field. If the collectors go over them, those jars are all there will ever be.\\\"",
+  "zh": "“我就是分拣采集器料斗里副渔获的那名生物学家，我希望部里能从我这里亲耳听到。一网下来，我发现了一只拇指大小、没有眼睛的白蟹，从来没有人描述过。它以寄生在喷口水体里的细菌为食。我们有十一只，都泡在罐子里。它们来自的那处喷口，如今被一米厚的泥浆盖住了，我也查看了那片区域里已知的另外三处。如果采集器从上面碾过去，那些罐子就是它们留给世界的全部。”"
+ },
+ "te_seabed.10.t": {
+  "en": "A Lost Ecosystem",
+  "zh": "失落的生态系统"
+ },
  "te_seabed.3.a": {
   "en": "Another frontier, another scramble.",
   "zh": "又一个前沿，又一场争夺。"
@@ -27363,6 +27979,146 @@
   "en": "The Seabed Rush Begins",
   "zh": "海床争夺战开始"
  },
+ "te_seabed.4.a": {
+  "en": "Keep the collectors on the rich ground.",
+  "zh": "让采集器留在富矿区作业。"
+ },
+ "te_seabed.4.a.tt": {
+  "en": "Our $building_ocean_mine$ in [SCOPE.sState('te_sb_story_state').GetName], for 2.5 years: [GetStaticModifier('te_seabed_rich_field').GetDesc]",
+  "zh": "我们位于[SCOPE.sState('te_sb_story_state').GetName]的$building_ocean_mine$，持续2.5年：[GetStaticModifier('te_seabed_rich_field').GetDesc]"
+ },
+ "te_seabed.4.b": {
+  "en": "Sell the survey while it is worth something.",
+  "zh": "趁勘测还值钱，把它卖掉。"
+ },
+ "te_seabed.4.d": {
+  "en": "The crews of our $building_ocean_mine$ off [SCOPE.sState('te_sb_story_state').GetName] have moved onto ground the survey graded as ordinary and found nodules lying far thicker than anywhere else on our claims. The engineers want the lifting gear kept on the new ground for as long as it lasts. A foreign mining concern has asked to buy the survey and the core samples, and will pay at once.",
+  "zh": "我们在[SCOPE.sState('te_sb_story_state').GetName]外海的$building_ocean_mine$的作业队转移到了勘测评为普通的海底，却发现那里的结核比我们所有矿区的任何地方都厚得多。工程师们希望把提升设备留在新矿区，只要它还能产出。一家外国采矿企业提出购买这份勘测资料和岩芯样本，并愿意立即付款。"
+ },
+ "te_seabed.4.f": {
+  "en": "From the mine's shift log, copied to the ministry.\\n\\nCollector run 14 aborted at 0340 on a full hopper, two hours ahead of schedule. Run 15 the same at 0610. Grab samples from the new ground weigh well above the field average. Manganese and nickel assays to follow from the plant. The night crew asks whether the next three runs should stay on the new ground or go back to the planned track. Awaiting instructions before run 16.",
+  "zh": "摘自矿场的班次日志，已抄送部里。\\n\\n第14次采集作业因料斗装满而中止，比计划提前两小时，时间为03时40分。第15次作业同样如此，时间为06时10分。新矿区的抓取样本重量远高于矿区平均值。锰和镍的化验结果将由工厂随后送来。夜班人员询问，接下来三次作业是继续留在新矿区，还是回到原定航线。等待指示后再执行第16次作业。"
+ },
+ "te_seabed.4.t": {
+  "en": "A Rich Field",
+  "zh": "富矿区"
+ },
+ "te_seabed.5.a": {
+  "en": "Stand the fleet down until the inquiry reports.",
+  "zh": "船队停航，等待调查结果。"
+ },
+ "te_seabed.5.a.tt": {
+  "en": "Our $building_ocean_mine$ in [SCOPE.sState('te_sb_story_state').GetName], for a year: [GetStaticModifier('te_seabed_tender_inquiry').GetDesc]",
+  "zh": "我们位于[SCOPE.sState('te_sb_story_state').GetName]的$building_ocean_mine$，持续一年：[GetStaticModifier('te_seabed_tender_inquiry').GetDesc]"
+ },
+ "te_seabed.5.b": {
+  "en": "The fleet keeps working. The inquiry can sit meanwhile.",
+  "zh": "船队继续作业。调查可以慢慢进行。"
+ },
+ "te_seabed.5.d": {
+  "en": "A support vessel serving our $building_ocean_mine$ off [SCOPE.sState('te_sb_story_state').GetName] has gone down in heavy weather with all her crew. She was carrying spares for the lifting gear and turned for port late. The crews of the other ships say the operators keep the fleet out past safe limits to meet the quota. They ask that it stand down until an inquiry has reported.",
+  "zh": "一艘为我们在[SCOPE.sState('te_sb_story_state').GetName]外海的$building_ocean_mine$提供服务的支援船在恶劣天气中沉没，全员遇难。她当时载着提升设备的备件，返港时已经太晚。其他船只的船员说，运营方为完成配额，让船队在安全限度之外继续作业。他们要求在调查报告出来之前停止作业。"
+ },
+ "te_seabed.5.f": {
+  "en": "The search ship worked a square pattern over the last reported position for two days. On the first morning it found a life raft, empty and still tied to a length of rail. On the second it found an oil sheen a mile long and a cargo net with a crate of lifting-cable clamps in it. The officer of the watch logged each find with its bearing and the time. At dusk on the second day the ship turned for port with the raft lashed to its deck.",
+  "zh": "搜救船在最后报告的位置上方以方形航线搜索了两天。第一天早晨，它发现了一只救生筏，空空如也，仍系在一段栏杆上。第二天，它发现了一英里长的油膜，以及一张渔网，里面有一箱提升缆索夹具。值班军官记录了每一处发现的方位和时间。第二天黄昏，搜救船把救生筏绑在甲板上返港。"
+ },
+ "te_seabed.5.t": {
+  "en": "Lost at Sea",
+  "zh": "海上遇难"
+ },
+ "te_seabed.6.a": {
+  "en": "Send the ship. The water is open.",
+  "zh": "派船去。那片水域是开放的。"
+ },
+ "te_seabed.6.b": {
+  "en": "Keep our ships on our own claims.",
+  "zh": "让我们的船留在自己的矿区。"
+ },
+ "te_seabed.6.b.tt": {
+  "en": "Nothing changes.",
+  "zh": "没有任何变化。"
+ },
+ "te_seabed.6.d": {
+  "en": "Our survey ships have charted every claim we hold in the basin. Their captains report that [SCOPE.sCountry('te_sb_story_victim').GetName] is working a field off [SCOPE.sState('te_sb_story_state').GetName], a few days' sailing from our own claims. A research ship outside territorial waters breaks no law by charting it. The charts would show our engineers what a worked field looks like before we pay to work our own. [SCOPE.sCountry('te_sb_story_victim').GetName] will take it badly if it finds out, and it is likely to.",
+  "zh": "我们的勘测船已经绘出我们在该海盆持有的全部矿区。船长们报告，[SCOPE.sCountry('te_sb_story_victim').GetName]正在[SCOPE.sState('te_sb_story_state').GetName]外海开采一处矿区，距离我们自己的矿区只有几天航程。研究船在领海之外为其绘图并不违法。海图能让我们的工程师在自掏腰包开采之前，先看看一处已开采的矿区是什么样子。若[SCOPE.sCountry('te_sb_story_victim').GetName]发现此事，将会很不高兴，而且很可能会发现。"
+ },
+ "te_seabed.6.f": {
+  "en": "What the survey office says the charts of the field would give us:\\n\\nThe depth and slope of the ground the collectors work, which tells us what gear the plain needs.\\nThe tracks the collectors have already cut, which show how fast a field is worked out.\\nThe spread of the sediment plumes behind them, which the fisheries office has asked for twice.\\nThe grade of the nodules left between the tracks, from grab samples taken outside their licensed area.",
+  "zh": "勘测局说，这片矿区的海图能给我们带来：\\n\\n采集器作业海底的深度和坡度，这说明平原需要什么样的设备。\\n采集器已经开辟的航线，这说明一处矿区被采空的速度有多快。\\n航线后方沉积物羽流的扩散范围，渔业局已经两次要求提供。\\n航线之间留下的结核品位，来自在其许可区域之外采集的抓取样本。"
+ },
+ "te_seabed.6.t": {
+  "en": "Their Field on Our Charts",
+  "zh": "我们海图上的他国矿区"
+ },
+ "te_seabed.7.a": {
+  "en": "Protest. Our claims are not theirs to chart.",
+  "zh": "提出抗议。我们的矿区轮不到他们来绘图。"
+ },
+ "te_seabed.7.b": {
+  "en": "Let them chart it. They will learn nothing we can stop.",
+  "zh": "让他们去绘。他们学不到我们阻止得了的东西。"
+ },
+ "te_seabed.7.b.tt": {
+  "en": "Nothing changes.",
+  "zh": "没有任何变化。"
+ },
+ "te_seabed.7.c": {
+  "en": "Propose a joint survey and share the cost.",
+  "zh": "提议联合勘测，共同分担费用。"
+ },
+ "te_seabed.7.d": {
+  "en": "A research ship of [SCOPE.sCountry('te_sb_story_actor').GetName] has spent three weeks charting the seabed over our claims off [SCOPE.sState('te_sb_story_state').GetName]. It kept outside our territorial waters and answered every signal with its name and nothing else. Its crew took grab samples between our collectors' tracks. [SCOPE.sCountry('te_sb_story_actor').GetName] made no request and gave no notice.",
+  "zh": "[SCOPE.sCountry('te_sb_story_actor').GetName]的一艘研究船在我们[SCOPE.sState('te_sb_story_state').GetName]外海的矿区上方绘制海床图，已持续三周。它始终待在我们领海之外，对每一次信号都只回报自己的名称，别无其他。船员们在我们采集器的航线之间采集了抓取样本。[SCOPE.sCountry('te_sb_story_actor').GetName]既未提出请求，也未发出通知。"
+ },
+ "te_seabed.7.f": {
+  "en": "Remarks heard after the ship was sighted.\\n\\n\\\"It sat over the north end of the field for nine days. Our collectors had to work around its sample lines.\\\"\\n\\n\\\"They will know our grades better than our own buyers do.\\\"\\n\\n\\\"Charting open water is lawful. Taking samples from a licensed field is another matter, and the lawyers say so.\\\"\\n\\n\\\"If they want the charts that badly, sell them a copy and split the cost of the next survey.\\\"",
+  "zh": "发现该船后听到的议论。\\n\\n“它在矿区北端上方待了九天。我们的采集器只能绕开它的采样绳。”\\n\\n“他们会比我们自己的买家更清楚我们的品位。”\\n\\n“在公海绘图是合法的。从持证矿区取样则是另一回事，律师们是这么说的。”\\n\\n“如果他们这么想要海图，就卖他们一份，再分摊下一次勘测的费用。”"
+ },
+ "te_seabed.7.t": {
+  "en": "A Survey Ship Off Our Claims",
+  "zh": "我们矿区外的勘测船"
+ },
+ "te_seabed.8.a": {
+  "en": "Pay for the cleanup ourselves.",
+  "zh": "我们自己出钱清理。"
+ },
+ "te_seabed.8.b": {
+  "en": "The insurers and the courts can settle it.",
+  "zh": "让保险公司和法院去解决。"
+ },
+ "te_seabed.8.d": {
+  "en": "A pipe at the plant that washes and crushes the nodules from our $building_ocean_mine$ off [SCOPE.sState('te_sb_story_state').GetName] split during the night. Metal-laden sludge ran into the harbor for several hours before the line was shut. Dead fish are washing up along the shore. The plant's insurers say the pipe was past its inspection date and that the spill is not theirs to pay for.",
+  "zh": "我们在[SCOPE.sState('te_sb_story_state').GetName]外海的$building_ocean_mine$所用的、用于清洗和破碎结核的工厂，其一根管道夜间破裂。含金属的淤泥流入港湾数小时，管线才被关闭。死鱼正被冲上海岸。工厂的保险公司说，那根管道已过检验期限，这次泄漏不归他们赔付。"
+ },
+ "te_seabed.8.f": {
+  "en": "To the government, from the coast's fishers' association.\\n\\nOur boats have stayed in harbor since the spill, because the buyers will not take fish caught inside the bay. The sludge has settled on the inshore grounds where the young fish feed. We have asked the plant who will clean the grounds and have been sent to the insurers, who have sent us back to the plant. Our secretary will put the same question to the plant's manager at the end of the week and send the answer on.",
+  "zh": "海岸渔民协会致政府。\\n\\n自泄漏以来，我们的船一直停在港内，因为买家不肯收在海湾内捕获的鱼。淤泥沉积在幼鱼觅食的近岸渔场。我们问工厂谁来清理渔场，被打发去找保险公司，保险公司又把我们打发回工厂。本周末，我们的秘书将向工厂经理提出同样的问题，并把答复转告。"
+ },
+ "te_seabed.8.t": {
+  "en": "A Spill at the Processing Plant",
+  "zh": "加工厂泄漏"
+ },
+ "te_seabed.9.a": {
+  "en": "Publish the readings and pay for the monitoring.",
+  "zh": "公布监测读数，并出资进行监测。"
+ },
+ "te_seabed.9.b": {
+  "en": "Our collectors were miles from the slope. Say so.",
+  "zh": "我们的采集器离斜坡有好几英里。就这么说。"
+ },
+ "te_seabed.9.d": {
+  "en": "Part of the continental slope above our Arctic claims has slumped. The collapse broke open the methane hydrates frozen into the sediment, and the gas has been rising to the surface over several square miles for days. Survey ships report the water fizzing and the air above it thick enough to smell. Every country with an Arctic coast has seen the satellite readings, and their governments have asked whether our collectors set it off.",
+  "zh": "我们北极矿区上方的一段大陆坡发生了滑塌。塌方使冻结在沉积物中的甲烷水合物破裂，气体已在数平方英里的海域持续上涌数日。勘测船报告说，海水沸腾冒泡，上方的空气浓得能闻到气味。每个拥有北极海岸线的国家都看到了卫星读数，它们的政府都在询问是不是我们的采集器引发了这一切。"
+ },
+ "te_seabed.9.f": {
+  "en": "\\\"Did our collectors cause it?\\\"\\n\\n\\\"They worked the plain at the foot of the slope for three seasons. The slope was already unstable. The sediment we stirred up and the vibration may have been enough to tip it, or it may have gone anyway. Nobody can prove either.\\\"\\n\\n\\\"Then what do we tell them?\\\"\\n\\n\\\"That depends on whether you want to pay for the monitoring buoys or for the questions afterwards. The methane is in the air either way.\\\"",
+  "zh": "“是我们的采集器造成的吗？”\\n\\n“它们在斜坡脚下的平原上作业了三个季度。斜坡本来就不稳定。我们搅起的沉积物和震动或许足以把它推倒，也可能它本来就会塌。谁也无法证明是哪一种。”\\n\\n“那我们该怎么对他们说？”\\n\\n“那要看你是愿意为监测浮标出钱，还是愿意为事后的质询出钱。无论哪种，甲烷都在空气里。”"
+ },
+ "te_seabed.9.t": {
+  "en": "Bubbles Over the Slope",
+  "zh": "斜坡上方的气泡"
+ },
  "te_single_party_state.1.a": {
   "en": "The [SCOPE.sParty('sps_green_party').GetName].",
   "zh": "[SCOPE.sParty('sps_green_party').GetName]。"
@@ -27390,6 +28146,34 @@
  "te_single_party_state.1.t": {
   "en": "The Sole Legal Party",
   "zh": "唯一合法的党派"
+ },
+ "te_treaty_ai.3.a": {
+  "en": "Remind them what the partnership is worth to them.",
+  "zh": "提醒他们，这项伙伴关系对他们价值几何。"
+ },
+ "te_treaty_ai.3.a.tt": {
+  "en": "Better relations make [SCOPE.sCountry('te_tw_donor').GetName] likelier to keep the treaty at its next yearly review. Whether it stays still depends on why it signed.",
+  "zh": "关系改善会使[SCOPE.sCountry('te_tw_donor').GetName]在下次年度审议时更倾向于保留条约。它是否留下，仍取决于它当初为何签约。"
+ },
+ "te_treaty_ai.3.b": {
+  "en": "It is their money. Let them decide.",
+  "zh": "那是他们的钱。让他们自己决定。"
+ },
+ "te_treaty_ai.3.b.tt": {
+  "en": "[SCOPE.sCountry('te_tw_donor').GetName] decides at its next yearly review whether to keep the treaty. If it leaves, the whole treaty ends, including anything we give under it.",
+  "zh": "[SCOPE.sCountry('te_tw_donor').GetName]将在下次年度审议时决定是否保留条约。若它退出，整个条约随之终止，包括我们依据条约给出的一切。"
+ },
+ "te_treaty_ai.3.d": {
+  "en": "[SCOPE.sCountry('te_tw_donor').GetName] pays for its side of our treaty, and its envoys have begun asking our officials what the payments buy. The period it bound itself to is over, so it may leave the treaty whenever it chooses, and what it gives us under the treaty would end with it. Its government decides at its next yearly review. We can make our case, at some cost, or wait for its answer.",
+  "zh": "[SCOPE.sCountry('te_tw_donor').GetName]为其在我们条约中的一方出资，其使节已开始询问我们的官员，这些付款换来了什么。它承诺受约束的期限已过，因此可以随时退出条约，它依据条约给予我们的一切也将随之终止。其政府将在下次年度审议时作出决定。我们可以付出一些代价为自己辩护，也可以等待它的答复。"
+ },
+ "te_treaty_ai.3.f": {
+  "en": "A dispatch from our mission in [SCOPE.sCountry('te_tw_donor').GetName] to the government. Their officials received us courteously this week and asked the same three questions at every meeting: what the treaty has achieved since it was signed, whether we still need it, and what we would offer to keep it. They have prepared figures on what it costs them each year and did not show them to us. One official said the matter will go before their government at its next review of foreign commitments. We have promised them an answer before then, and we await instructions.",
+  "zh": "我国驻[SCOPE.sCountry('te_tw_donor').GetName]使团致政府的电文。本周他们的官员以礼相待，并在每次会谈中都问了同样的三个问题：条约自签订以来取得了什么成果，我们是否仍然需要它，以及我们愿意拿出什么来保住它。他们已备好每年的成本数字，却没有给我们看。一名官员说，此事将在其政府下次审议对外承诺时提交讨论。我们已答应在此之前给他们答复，正等待指示。"
+ },
+ "te_treaty_ai.3.t": {
+  "en": "A Donor's Second Thoughts",
+  "zh": "捐助国的再三考虑"
  },
  "te_union.1.a": {
   "en": "Our future is in the union.",
@@ -27530,6 +28314,106 @@
  "treaty_article_events.12.t": {
   "en": "The Culture Wars",
   "zh": "文化之争"
+ },
+ "treaty_article_events.13.a": {
+  "en": "Post customs officers at the port's edge.",
+  "zh": "在港口边缘设置海关官员。"
+ },
+ "treaty_article_events.13.b": {
+  "en": "The treaty made the port free. Let it trade.",
+  "zh": "条约使该港成为自由港。让它自由贸易。"
+ },
+ "treaty_article_events.13.d": {
+  "en": "Goods landed without duty at the free port in [SCOPE.sState('tae_free_port_state').GetName] are leaving it for our markets inland, where they undersell goods that paid our tariffs. Shopkeepers and merchants outside the port want the traffic stopped at the port's edge. [SCOPE.sCountry('tae_free_port_partner').GetName], whose merchants hold the port's privileges under our treaty, says a cordon would break the treaty's purpose if not its letter.",
+  "zh": "在[SCOPE.sState('tae_free_port_state').GetName]自由港免税上岸的货物，正流向我们内陆的市场，价格低于缴纳了我们关税的货物。港口之外的店主和商人要求在港口边缘拦截这些货物。[SCOPE.sCountry('tae_free_port_partner').GetName]的商人依据我们的条约享有该港的特权，它称设置警戒线即使不违反条约的字面，也违背了条约的宗旨。"
+ },
+ "treaty_article_events.13.f": {
+  "en": "Remarks heard in the market towns along the road from the free port.\\n\\n\\\"I pay the tariff on every bolt I bring in. The man across the square buys his at the port and sells it for less than I paid.\\\"\\n\\n\\\"My customers come from three villages away now, because my prices are the port's prices. Nobody asked them whether they wanted the old ones back.\\\"\\n\\n\\\"The inspectors count the carts going in at the port and never the ones coming out.\\\"\\n\\n\\\"If they shut the road, I will go to the port myself on market days and carry back what I can.\\\"",
+  "zh": "在自由港沿路的集镇上听到的议论。\\n\\n“我运进来的每一匹布都要缴关税。广场对面那个人在港口买货，卖得比我的进价还低。”\\n\\n“现在我的顾客从三个村子以外赶来，因为我的价格就是港口的价格。没人问过他们想不想回到从前的价格。”\\n\\n“检查员只数进港的大车，从不数出港的。”\\n\\n“如果他们封了这条路，赶集的日子我就自己去港口，能背多少背多少回来。”"
+ },
+ "treaty_article_events.13.t": {
+  "en": "Duty-Free Goods Inland",
+  "zh": "内陆的免税货物"
+ },
+ "treaty_article_events.14.a": {
+  "en": "Disarm the patrols. We keep our word in full.",
+  "zh": "解除巡逻队的武装。我们要完全信守诺言。"
+ },
+ "treaty_article_events.14.b": {
+  "en": "Police are not soldiers. The patrols stay.",
+  "zh": "警察不是士兵。巡逻队留下。"
+ },
+ "treaty_article_events.14.d": {
+  "en": "[SCOPE.sCountry('tae_dmz_partner').GetName] has protested that our armed police patrol the demilitarized zone in [SCOPE.sState('tae_dmz_state').GetName], and calls them soldiers in other uniforms. The treaty forbids military buildings there, not police. But the patrols carry arms, march in formation and are commanded by officers on loan from the army. Our commanders say the zone cannot be kept in order by constables alone.",
+  "zh": "[SCOPE.sCountry('tae_dmz_partner').GetName]抗议我国武装警察在[SCOPE.sState('tae_dmz_state').GetName]的非军事区巡逻，称他们是换了制服的士兵。条约禁止在那里设置军事建筑，而非警察。但这些巡逻队携带武器、列队行进，并由从陆军借调的军官指挥。我们的指挥官说，仅靠警员无法维持该区秩序。"
+ },
+ "treaty_article_events.14.f": {
+  "en": "The patrol came down the hill road at the same hour as every morning, twelve of them in two files, with their arms slung. At the crossroads their officer halted them and checked his watch. Across the valley, on the far side of the line, two men in civilian coats stood beside a parked wagon and wrote in a notebook. One of them watched the patrol through a glass. The officer gave an order, and the patrol turned along the line and went on at the same pace.",
+  "zh": "巡逻队和每天早晨一样的钟点沿山路下来，十二人分成两列，枪背在肩上。在十字路口，他们的军官让队伍停下，看了看表。山谷对面、分界线的另一侧，两个穿便服的人站在一辆停着的马车旁，在笔记本上写着什么。其中一人用望远镜注视着巡逻队。军官下了一道命令，巡逻队转向沿分界线前行，步伐不变。"
+ },
+ "treaty_article_events.14.t": {
+  "en": "Police in the Zone",
+  "zh": "区内的警察"
+ },
+ "treaty_article_events.15.a": {
+  "en": "Give them the first claim on the receipts.",
+  "zh": "让他们优先获得收入。"
+ },
+ "treaty_article_events.15.b": {
+  "en": "Our ministries are paid first. This is still our treasury.",
+  "zh": "先付我们自己的各部门。这仍是我们的国库。"
+ },
+ "treaty_article_events.15.d": {
+  "en": "The commissioners [SCOPE.sCountry('tae_receiver').GetName] keeps in our treasury want the customs receipts paid to them before our own ministries see them, so that the remittance comes first in every bad month. Our ministers say that would leave the civil service unpaid whenever trade falls. The commissioners say that our creditors will lend to us again sooner once they see the remittance always paid first.",
+  "zh": "[SCOPE.sCountry('tae_receiver').GetName]派驻我国国库的专员们，要求关税收入先付给他们，然后才轮到我们自己的各部门，这样汇款在每个糟糕的月份都能排在第一位。我们的大臣们说，每当贸易下滑，这将使公务员体系领不到薪水。专员们则说，一旦我们的债权人看到汇款总是优先支付，就会更快地再次向我们放贷。"
+ },
+ "treaty_article_events.15.f": {
+  "en": "The order of payments from the customs receipts, in the order the commissioners have drafted it:\\n\\nThe remittance to the receiver, in full, on the first day of each month, so that no month's shortfall falls on the creditors.\\nThe commission's own costs, its clerks and its offices, which the treaty charges to our treasury.\\nThe interest on our older loans, in the order in which they were made.\\nWhatever remains, to our ministries, in the proportions our government sets.",
+  "zh": "关税收入的支付顺序，依专员们起草的次序：\\n\\n向接管方汇款，每月一日全额支付，这样任何一个月的缺口都不会落在债权人头上。\\n专员会自身的开支，即其职员和办公室，条约规定由我们的国库承担。\\n旧贷款的利息，按借款先后顺序支付。\\n余下部分归我们的各部门，比例由我国政府决定。"
+ },
+ "treaty_article_events.15.t": {
+  "en": "The Commissioners' Request",
+  "zh": "专员们的请求"
+ },
+ "treaty_article_events.16.a": {
+  "en": "Clear the gates. The license was a promise.",
+  "zh": "清空大门。许可就是一项承诺。"
+ },
+ "treaty_article_events.16.b": {
+  "en": "The firm will pay what our own firms pay.",
+  "zh": "该企业将支付与我们自己的企业相同的工资。"
+ },
+ "treaty_article_events.16.d": {
+  "en": "Workers at the sites [SCOPE.sCompany('tae_cc_firm').GetName] runs here under its license have walked out. They say the firm pays them less than our own employers pay for the same work. The firm's managers have asked our government to clear the gates, and [SCOPE.sCountry('tae_cc_home').GetName] has told us that it is following how its company is treated.",
+  "zh": "[SCOPE.sCompany('tae_cc_firm').GetName]依许可在此运营的各处场地，工人们已罢工离岗。他们说，企业支付的工资低于我们自己的雇主为同样工作支付的工资。企业的管理者已请求我国政府清空大门，而[SCOPE.sCountry('tae_cc_home').GetName]告诉我们，它正在关注本国公司受到何种对待。"
+ },
+ "treaty_article_events.16.f": {
+  "en": "A striker, to the government's inspector at the gate:\\n\\n\\\"You have come to count us, so count this as well. I do the same work here that my brother does at the works across the river, and he takes home a fifth more. When we asked why, the manager told us the firm pays what it paid at home and that the license says nothing about our wages. Then he said the license was signed by our own government. So I am asking you, since you are from the government, which of you is meant to answer us.\\\"",
+  "zh": "一名罢工者对政府派驻大门的检查员说：\\n\\n“你是来清点我们的，那就把这个也算上。我在这里做的活，和我兄弟在河对岸工厂做的一样，可他拿回家的钱多五分之一。我们问为什么，经理说企业付的是它在本国付的工资，许可证上也没提我们的工资。然后他说，许可证是我们自己的政府签的。所以我问你，既然你是政府的人，你们当中到底谁来答复我们。”"
+ },
+ "treaty_article_events.16.t": {
+  "en": "A Strike at the Licensed Firm",
+  "zh": "持证企业的罢工"
+ },
+ "treaty_article_events.17.a": {
+  "en": "Insist our scholars work beside theirs.",
+  "zh": "坚持让我们的学者与他们并肩工作。"
+ },
+ "treaty_article_events.17.b": {
+  "en": "Their dig, their staff. We will read the report.",
+  "zh": "他们的发掘，他们的人员。我们等着读报告。"
+ },
+ "treaty_article_events.17.d": {
+  "en": "Our own scholars have asked to work at the dig [SCOPE.sCountry('tae_dig_partner').GetName] runs in [SCOPE.sState('tae_dig_state').GetName] under our treaty, and have been turned away. The foreign team says it has the staff it needs and will publish what it finds in due course. Our scholars want the government to make a place for them at the site, and to say so to [SCOPE.sCountry('tae_dig_partner').GetName] as a condition of the treaty.",
+  "zh": "我国学者要求参与[SCOPE.sCountry('tae_dig_partner').GetName]依据我们的条约在[SCOPE.sState('tae_dig_state').GetName]主持的发掘工作，却被拒之门外。外国团队称，它已有所需的人手，并将适时公布发现。我们的学者希望政府为他们在发掘现场争取一席之地，并向[SCOPE.sCountry('tae_dig_partner').GetName]声明这是条约的一项条件。"
+ },
+ "treaty_article_events.17.f": {
+  "en": "A report to the government by the senior scholars of our national academy, on their visit to the dig. We went to the site with letters of introduction and were received politely by the director of the foreign team. He showed us the trenches from the edge and would not allow us into them or to see the register of finds. He told us the register will be published with the excavation report and that his staff is complete. We know the ground and the language of the people who live on it, and we can read the inscriptions his team is sending home to be read. We enclose a list of the six scholars who are ready to join the work.",
+  "zh": "国家学院资深学者就其访问发掘现场向政府提交的报告。我们带着介绍信前往现场，外国团队的负责人礼貌地接待了我们。他只让我们在探沟边缘观看，不许我们进入，也不让我们查看出土物登记册。他告诉我们，登记册将与发掘报告一同发表，他的人员已经配齐。我们熟悉那片土地，也熟悉当地居民的语言，还能读懂他们的团队正送回国内待译的铭文。随信附上六名已准备好加入工作的学者名单。"
+ },
+ "treaty_article_events.17.t": {
+  "en": "Scholars at the Dig",
+  "zh": "发掘现场的学者"
  },
  "treaty_article_events.2.a": {
   "en": "Blame our partners in public",
@@ -27835,6 +28719,10 @@
   "en": "We abide by the ruling.",
   "zh": "我们遵守裁决。"
  },
+ "un_court.2.a.overlord_tt": {
+  "en": "Our overlord, [SCOPE.sCountry('un_crt_overlord').GetName], must agree to the cession. If [SCOPE.sCountry('un_crt_overlord').GetName] forbids it, we keep the state and [SCOPE.sCountry('un_crt_overlord').GetName] answers for the defiance. For ten years [SCOPE.sCountry('un_crt_claimant').GetName] may then move for a military mandate over [SCOPE.sStateRegion('un_crt_region').GetName] against us without the case of 60 a mandate otherwise needs.",
+  "zh": "我们的宗主国[SCOPE.sCountry('un_crt_overlord').GetName]必须同意这次割让。若[SCOPE.sCountry('un_crt_overlord').GetName]予以禁止，我们保留该地区，由[SCOPE.sCountry('un_crt_overlord').GetName]为抗命负责。此后十年内，[SCOPE.sCountry('un_crt_claimant').GetName]可以针对我们动议就[SCOPE.sStateRegion('un_crt_region').GetName]获得军事授权，无需提出授权本来要求的60点案由。"
+ },
  "un_court.2.b": {
   "en": "The court has no say over our soil.",
   "zh": "法院无权管辖我们的土地。"
@@ -27879,6 +28767,10 @@
   "en": "The [concept_un_world_court] has given its advisory opinion on [SCOPE.sCountry('un_crt_claimant').GetName]'s claim to [SCOPE.sStateRegion('un_crt_region').GetName], and it is for us. The referral was vetoed, so the opinion binds no one, but the claim has been heard and found wanting.",
   "zh": "[concept_un_world_court]就[SCOPE.sCountry('un_crt_claimant').GetName]对[SCOPE.sStateRegion('un_crt_region').GetName]的主张发表了咨询意见，支持我们。该项提交遭到否决，因此意见对任何人都没有约束力，但这一主张已经过审理，并被认定站不住脚。"
  },
+ "un_court.3.d_allowed_holder": {
+  "en": "[SCOPE.sCountry('un_crt_overlord').GetName], our overlord, has allowed the cession the [concept_un_world_court] ordered. The state we held in [SCOPE.sStateRegion('un_crt_region').GetName] has passed to [SCOPE.sCountry('un_crt_claimant').GetName], and we are counted as having complied with a binding decision.",
+  "zh": "我们的宗主国[SCOPE.sCountry('un_crt_overlord').GetName]已批准[concept_un_world_court]下令的割让。我们在[SCOPE.sStateRegion('un_crt_region').GetName]持有的地区已转归[SCOPE.sCountry('un_crt_claimant').GetName]，我们被视为已遵从一项具有约束力的裁决。"
+ },
  "un_court.3.d_claimant_lost": {
   "en": "The [concept_un_world_court] has found for [SCOPE.sCountry('un_crt_holder').GetName]. The judges gave our case #v [GetGlobalVariable('un_court_ruled_odds').GetValue|0]%#! and hold that [SCOPE.sStateRegion('un_crt_region').GetName] stays where it is. Our claim on the region is withdrawn, and for twenty years any war goal we add there will cost us extra [concept_infamy].",
   "zh": "[concept_un_world_court]判决[SCOPE.sCountry('un_crt_holder').GetName]胜诉。法官们给我们的案情评估为#v [GetGlobalVariable('un_court_ruled_odds').GetValue|0]%#!，并认定[SCOPE.sStateRegion('un_crt_region').GetName]维持现状。我们对该区域的主张被撤销，此后二十年，我们在该地添加的任何战争目标都将额外耗费[concept_infamy]。"
@@ -27886,6 +28778,14 @@
  "un_court.3.d_defied": {
   "en": "[SCOPE.sCountry('un_crt_holder').GetName] has defied the [concept_un_world_court]. The judges found that [SCOPE.sStateRegion('un_crt_region').GetName] should be ours, and [SCOPE.sCountry('un_crt_holder').GetName] refuses to hand it over. The defiance is on the Assembly's record, and for ten years we may move for a military mandate over the region against them without first making the case against their record that a mandate usually needs.",
   "zh": "[SCOPE.sCountry('un_crt_holder').GetName]违抗了[concept_un_world_court]。法官们认定[SCOPE.sStateRegion('un_crt_region').GetName]应归我们，而[SCOPE.sCountry('un_crt_holder').GetName]拒绝移交。这一违抗已载入联合国大会的记录，此后十年，我们可以针对它提出对该区域的军事授权动议，而无须先提出通常所需的、针对其劣迹的理由。"
+ },
+ "un_court.3.d_forbidden_claimant": {
+  "en": "The [concept_un_world_court] found that [SCOPE.sStateRegion('un_crt_region').GetName] should be ours, and [SCOPE.sCountry('un_crt_holder').GetName] agreed to hand it over. Its overlord, [SCOPE.sCountry('un_crt_overlord').GetName], has forbidden the cession. The defiance is on the Assembly's record against [SCOPE.sCountry('un_crt_overlord').GetName]. For ten years we may move for a military mandate over the region against [SCOPE.sCountry('un_crt_holder').GetName] without first making the case against its record that a mandate usually needs.",
+  "zh": "[concept_un_world_court]裁定[SCOPE.sStateRegion('un_crt_region').GetName]应归我们所有，[SCOPE.sCountry('un_crt_holder').GetName]也同意移交。但其宗主国[SCOPE.sCountry('un_crt_overlord').GetName]禁止了这次割让。这次抗命已记入大会针对[SCOPE.sCountry('un_crt_overlord').GetName]的记录。此后十年内，我们可以针对[SCOPE.sCountry('un_crt_holder').GetName]动议就该区域获得军事授权，而无需先提出授权通常要求的、针对其记录的案由。"
+ },
+ "un_court.3.d_forbidden_holder": {
+  "en": "[SCOPE.sCountry('un_crt_overlord').GetName], our overlord, has forbidden us to cede the state in [SCOPE.sStateRegion('un_crt_region').GetName] that the [concept_un_world_court] awarded to [SCOPE.sCountry('un_crt_claimant').GetName]. We keep the state, and the defiance is on the Assembly's record against [SCOPE.sCountry('un_crt_overlord').GetName]. For ten years [SCOPE.sCountry('un_crt_claimant').GetName] may move for a military mandate over the region against us without first making the case that a mandate usually needs.",
+  "zh": "我们的宗主国[SCOPE.sCountry('un_crt_overlord').GetName]禁止我们割让[concept_un_world_court]判给[SCOPE.sCountry('un_crt_claimant').GetName]的、位于[SCOPE.sStateRegion('un_crt_region').GetName]的地区。我们保留该地区，这次抗命已记入大会针对[SCOPE.sCountry('un_crt_overlord').GetName]的记录。此后十年内，[SCOPE.sCountry('un_crt_claimant').GetName]可以针对我们动议就该区域获得军事授权，而无需先提出授权通常要求的案由。"
  },
  "un_court.3.d_holder_won": {
   "en": "The [concept_un_world_court] has found for us. [SCOPE.sCountry('un_crt_claimant').GetName]'s claim on [SCOPE.sStateRegion('un_crt_region').GetName] is struck down and withdrawn, and for twenty years a war goal it adds against that region costs it extra [concept_infamy].",
@@ -27922,6 +28822,30 @@
  "un_court.3.t_moot": {
   "en": "A Case Struck Off",
   "zh": "案件被除名"
+ },
+ "un_court.4.a": {
+  "en": "Let the ruling be carried out.",
+  "zh": "让裁决得到执行。"
+ },
+ "un_court.4.b": {
+  "en": "Our subject's land is not the court's to give away.",
+  "zh": "我们附属国的土地，不是法院可以随意送人的。"
+ },
+ "un_court.4.d": {
+  "en": "The [concept_un_world_court] has found for [SCOPE.sCountry('un_crt_claimant').GetName] in its case against our subject, [SCOPE.sCountry('un_crt_holder').GetName]: the state [SCOPE.sCountry('un_crt_holder').GetName] holds in [SCOPE.sStateRegion('un_crt_region').GetName] should pass to [SCOPE.sCountry('un_crt_claimant').GetName]. [SCOPE.sCountry('un_crt_holder').GetName] has agreed to cede it, and the cession needs our consent. If we allow it, the state changes hands and [SCOPE.sCountry('un_crt_holder').GetName] is counted as having complied. If we forbid it, [SCOPE.sCountry('un_crt_holder').GetName] keeps the state and the defiance is ours. We lose standing and relations with [SCOPE.sCountry('un_crt_claimant').GetName], and for ten years [SCOPE.sCountry('un_crt_claimant').GetName] may move for a military mandate over the region against [SCOPE.sCountry('un_crt_holder').GetName] without the case it would otherwise need.",
+  "zh": "[concept_un_world_court]在针对我们附属国[SCOPE.sCountry('un_crt_holder').GetName]的案件中判[SCOPE.sCountry('un_crt_claimant').GetName]胜诉：[SCOPE.sCountry('un_crt_holder').GetName]在[SCOPE.sStateRegion('un_crt_region').GetName]持有的地区应转归[SCOPE.sCountry('un_crt_claimant').GetName]。[SCOPE.sCountry('un_crt_holder').GetName]已同意割让，但割让需要我们的同意。若我们批准，该地区易主，[SCOPE.sCountry('un_crt_holder').GetName]被视为已遵从裁决。若我们禁止，[SCOPE.sCountry('un_crt_holder').GetName]保留该地区，抗命的责任则由我们承担。我们会失去国际声誉以及与[SCOPE.sCountry('un_crt_claimant').GetName]的关系，并且此后十年内，[SCOPE.sCountry('un_crt_claimant').GetName]可以针对[SCOPE.sCountry('un_crt_holder').GetName]动议就该区域获得军事授权，而无需原本需要的案由。"
+ },
+ "un_court.4.f": {
+  "en": "\\\"I am the ambassador of [SCOPE.sCountry('un_crt_holder').GetName], and my government has sent me to tell yours what it has decided. The World Court found against us over [SCOPE.sStateRegion('un_crt_region').GetName]. My government does not mean to fight the judgment. It will hand the state to [SCOPE.sCountry('un_crt_claimant').GetName] and take the credit the Assembly gives for obeying. Under our arrangement with you, it cannot sign the transfer without your consent. If you refuse, the court's registry will write your country's name beside the defiance and not ours, but [SCOPE.sCountry('un_crt_claimant').GetName] may still ask the Assembly to authorize a war for land we hold. I am to wait here for your answer and take it to the registry.\\\"",
+  "zh": "“我是[SCOPE.sCountry('un_crt_holder').GetName]的大使，我国政府派我来告知贵国政府它的决定。国际法院就[SCOPE.sStateRegion('un_crt_region').GetName]一案判我们败诉。我国政府不打算抗拒这一判决。它将把该地区移交给[SCOPE.sCountry('un_crt_claimant').GetName]，并获取大会对服从裁决给予的信誉。依我们与贵国的安排，没有贵国同意，它无法签署移交。如果贵国拒绝，法院登记处会把贵国的名字，而不是我们的名字，写在抗命一栏旁边，但[SCOPE.sCountry('un_crt_claimant').GetName]仍可请求大会授权，为我们所持有的土地发动战争。我将在此等候贵国的答复，并把它带给登记处。”"
+ },
+ "un_court.4.moot_tt": {
+  "en": "The ruling is moot: the disputed state in [SCOPE.sStateRegion('un_crt_region').GetName] has changed hands or become its holder's capital, or one of the parties no longer exists. Nothing changes hands, and the court strikes the case off its list.",
+  "zh": "裁决已无实际意义：[SCOPE.sStateRegion('un_crt_region').GetName]的争议地区已易主或成为其持有者的首都，或者当事方之一已不复存在。没有任何地区易主，法院将该案从案件清单中撤销。"
+ },
+ "un_court.4.t": {
+  "en": "[SCOPE.sCountry('un_crt_holder').GetName] Accepts the Court's Ruling",
+  "zh": "[SCOPE.sCountry('un_crt_holder').GetName]接受法院裁决"
  },
  "un_events.1.a": {
   "en": "Sign the Charter. We believe in this vision.",
@@ -28975,6 +29899,30 @@
   "en": "A Convention on the Settlement of Outer Space",
   "zh": "外层空间定居公约"
  },
+ "un_events.44.a": {
+  "en": "Table the convention.",
+  "zh": "提交公约。"
+ },
+ "un_events.44.c": {
+  "en": "Keep the seabed open to our licenses.",
+  "zh": "让海床继续向我们的许可开放。"
+ },
+ "un_events.44.d": {
+  "en": "The delegates ask us to table a convention on the deep seabed. Its parties would take no new seabed licenses in any basin where mining has cost the fisheries more than a twentieth of their catch. The mines already built would keep working, and the parties would gain standing in the world for their restraint.",
+  "zh": "各国代表请我们提交一项关于深海海床的公约。凡是采矿使渔业损失超过二十分之一渔获量的海盆，缔约方都将不再批准新的海床许可。已建成的矿场可继续作业，缔约方则因其克制而在世界上赢得声誉。"
+ },
+ "un_events.44.d_cause_basin": {
+  "en": "The plumes from the deep-sea mines have reached the fishing grounds, and in one ocean basin the catch has fallen by a twentieth or more. The coastal delegations are asking who will pay for the next twentieth.\\n\\n",
+  "zh": "深海矿场产生的羽流已蔓延到渔场，在一个大洋海盆中，渔获量已下降了二十分之一或更多。沿海国家的代表团在问，下一个二十分之一该由谁来买单。\\n\\n"
+ },
+ "un_events.44.f": {
+  "en": "\\\"The Area and its resources are the common heritage of mankind.\\\"\\n\\n— The United Nations Convention on the Law of the Sea, Article 136",
+  "zh": "“‘区域’及其资源是人类的共同继承财产。”\\n\\n——《联合国海洋法公约》第一百三十六条"
+ },
+ "un_events.44.t": {
+  "en": "A Convention on the Deep Seabed",
+  "zh": "深海海床公约"
+ },
  "un_events.5.a": {
   "en": "Enforce the sanctions strictly.",
   "zh": "严格执行制裁。"
@@ -29455,6 +30403,10 @@
   "en": "[SCOPE.sCountry('un_vote_proposer').GetName] has proposed international sanctions against [ROOT.GetCountry.GetName] before the General Assembly. If they carry, we face trade and diplomatic penalties until they are lifted. We may vote against them, or vote for them and accept the censure: if they then carry, no sanctions are imposed, but accepting costs us prestige abroad and some approval at home.",
   "zh": "[SCOPE.sCountry('un_vote_proposer').GetName]向联合国大会提议对[ROOT.GetCountry.GetName]实施国际制裁。若通过，我们将面临贸易与外交惩罚，直至制裁解除。我们可以投反对票，也可以投赞成票并接受谴责：若制裁随后通过，则不会实际实施制裁，但接受谴责会使我们在国外损失威望，在国内损失一些支持度。"
  },
+ "un_vote.1.d_seabed_conservation": {
+  "en": "[SCOPE.sCountry('un_vote_proposer').GetName] has proposed a convention on the deep seabed. A vote in favor commits our country to it: we would take no new seabed licenses in any basin whose fishing cost is over 5%, though our mines already built there would keep working, and our standing in the world would rise.",
+  "zh": "[SCOPE.sCountry('un_vote_proposer').GetName]已提议订立一项关于深海海床的公约。投赞成票意味着我国承诺遵守：在任何渔业损失超过5%的海盆，我们将不再批准新的海床许可，但我们已建成的矿场可继续作业，我们在世界上的声誉也将提升。"
+ },
  "un_vote.1.d_space": {
   "en": "[SCOPE.sCountry('un_vote_proposer').GetName] has proposed an international space cooperation agreement, pooling resources and sharing research for the peaceful exploration of outer space. A vote in favor commits our country to its terms: the leader of the space race shares its progress with those far behind, and an armed station in orbit is condemned.",
   "zh": "[SCOPE.sCountry('un_vote_proposer').GetName]提议订立国际太空合作协议，汇集资源、共享研究，和平探索外层空间。投赞成票即承诺我国遵守其条款：太空竞赛的领先者要与远远落后的国家分享其进展，在轨道上部署武装空间站的行为将受到谴责。"
@@ -29602,6 +30554,10 @@
  "un_vote.1.t_sanctions": {
   "en": "International Sanctions Vote",
   "zh": "国际制裁投票"
+ },
+ "un_vote.1.t_seabed_conservation": {
+  "en": "Deep Seabed Conservation Convention Vote",
+  "zh": "深海海床保护公约表决"
  },
  "un_vote.1.t_space": {
   "en": "Space Cooperation Resolution Vote",
@@ -29934,6 +30890,14 @@
  "un_vote.2.d_sanctions_passed_vetoed": {
   "en": "The sanctions resolution carried the General Assembly by simple majority and was vetoed in the [concept_un_security_council]. What remains is voluntary: members may apply measures of their own, nobody enforces them for the Assembly, and [SCOPE.sCountry('un_vote_target').GetName]'s trade and standing suffer less, for five years.",
   "zh": "制裁决议以简单多数通过了联合国大会，但在[concept_un_security_council]遭到否决。剩下的是自愿性质的措施：成员可以自行采取措施，没有人替大会执行，[SCOPE.sCountry('un_vote_target').GetName]的贸易和声望受损较轻，为期五年。"
+ },
+ "un_vote.2.d_seabed_conservation_failed": {
+  "en": "The Deep Seabed Conservation Convention has failed to pass the General Assembly. Every basin stays open to new seabed licenses, whatever the fisheries pay.",
+  "zh": "深海海床保护公约未能在联合国大会上通过。无论渔业蒙受多大损失，每个海盆仍对新的海床许可开放。"
+ },
+ "un_vote.2.d_seabed_conservation_passed": {
+  "en": "The General Assembly has adopted the Deep Seabed Conservation Convention, under the International Seabed Authority. Ratifying members take no new seabed licenses in a basin whose fishing cost is over 5%.",
+  "zh": "联合国大会已通过深海海床保护公约，由国际海底管理局负责实施。批准的成员国在渔业损失超过5%的海盆不再批准新的海床许可。"
  },
  "un_vote.2.d_space_failed": {
   "en": "The Space Cooperation Resolution has failed to pass the General Assembly. The leading power in space is under no obligation to share its progress.",

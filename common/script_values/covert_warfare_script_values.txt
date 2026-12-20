@@ -1255,7 +1255,6 @@ covert_ops_funding_ic_display = {
 covert_operation_cost_display = {
 	value = 0
 	owner = { add = covert_operation_cost_mult }
-	round = yes
 }
 
 # What one more operation at priority 1 adds to the weekly covert budget, for
@@ -1266,7 +1265,6 @@ covert_operation_cost_display = {
 covert_launch_added_upkeep = {
 	value = covert_funding_charged_level
 	multiply = covert_operations_cost_scale
-	round = yes
 }
 
 # ---- Funding button preview values ----
@@ -1323,7 +1321,6 @@ covert_operation_cost_at_next_up = {
 		multiply = covert_operations_cost_scale
 	}
 	min = 0
-	round = yes
 }
 
 # Cost at the next-down funding level: still the held level's while the
@@ -1337,7 +1334,6 @@ covert_operation_cost_at_next_down = {
 		multiply = covert_operations_cost_scale
 	}
 	min = 0
-	round = yes
 }
 
 # ============================================================================

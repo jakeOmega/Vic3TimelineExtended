@@ -64,8 +64,8 @@
   "ja": "モデル"
  },
  "je_ch_board_head_model_tt": {
-  "en": "Its political model at the last recount, in the colors of Political Models of the World below. Hover a swatch for the model's name and the laws behind it.",
-  "ja": "前回の集計時点での政治モデルで、下の「世界の政治モデル」の色で示されます。色見本にカーソルを合わせると、モデル名とその背後にある法律が表示されます。"
+  "en": "Its political model at the last recount, in the colors of the Political Models section. Hover a swatch for the model's name and the laws behind it.",
+  "ja": "前回の集計時点での政治モデルで、「政治モデル」欄の色で示されます。色見本にカーソルを合わせると、モデル名とその背後にある法律が表示されます。"
  },
  "je_ch_board_head_rank_tt": {
   "en": "Place at the last recount. The arrow marks the country's own row.",
@@ -76,8 +76,8 @@
   "ja": "[Concept('concept_cultural_pull_share','シェア')]"
  },
  "je_ch_how_benchmark": {
-  "en": "A country with this journal entry whose share trails the leading cultural power's by more than a few points carries the [concept_foreign_cultural_benchmark]: its people measure their government against the leader's, and [concept_legitimacy] falls. The wider the gap, the larger the loss. The leader never carries it. While we do, the overview shows it.",
-  "ja": "このジャーナル記事を持つ国のシェアが、首位の文化大国のシェアに数ポイント以上差をつけられると、[concept_foreign_cultural_benchmark]を負います。国民が自国の政府を首位国の政府と比べるようになり、[concept_legitimacy]が低下します。差が広いほど損失は大きくなります。首位国がこれを負うことはありません。我々が負っている間は、概要にそれが表示されます。"
+  "en": "A country with this journal entry whose share trails that of its [concept_ch_benchmark_power] by more than a few points carries the [concept_foreign_cultural_benchmark]: its people measure their government against that power's, and [concept_legitimacy] falls. The wider the gap, the larger the loss. The world's leader never carries it. While we do, the overview shows it. The loss is multiplied by that power's [concept_ch_reach] into the country, which a shared language raises most.",
+  "ja": "このジャーナル記事を持つ国のシェアが、自国の[concept_ch_benchmark_power]のシェアに数ポイント以上差をつけられると、[concept_foreign_cultural_benchmark]を負います。国民が自国の政府をその国の政府と比べるようになり、[concept_legitimacy]が低下します。差が広いほど損失は大きくなります。世界の首位国がこれを負うことはありません。我々が負っている間は、概要にそれが表示されます。損失には、その国の自国に対する[concept_ch_reach]が掛けられ、言語が共通しているほど大きくなります。"
  },
  "je_ch_how_board": {
   "en": "The ten countries with the largest [concept_cultural_pull_share] are listed here. The list is recounted about twice a year and after every war. Each row shows the country's share, its change since its own share at the recount before, and its political model as a swatch whose hover names it. Hover a row for that country's components at the recount, which add up to its Raw Score. The arrow marks us. Outside the top ten, our own rank follows the list.",
@@ -100,8 +100,8 @@
   "ja": "資金と各事業には[GetLawType('law_ministry_of_culture').GetName]が必要です。廃止されると、資金はゼロになり、すべての事業は次の月次更新で停止します。資金を1段階増やすごとに引力が加わり、その代わりに我々のGDPとともに増える週ごとの費用がかかります。上限は[GetInstitutionType('institution_ministry_of_culture').GetName]への投資レベルが1上がるごとに1ずつ、また[GetTechnology('mass_media').GetName]と[GetTechnology('television').GetName]によっても引き上げられます。事業は我々が終了させるまで続き、世界メディアキャンペーンと文化保護主義は両立しません。事業名にカーソルを合わせると稼働中に得られる効果が、ボタンにカーソルを合わせると変化する内容と不足している条件が表示されます。"
  },
  "je_ch_how_pull": {
-  "en": "Each line is one of the [concept_cultural_pull_components]. Hover its name for how it is scored. Lines that add nothing are left out. Their sum, raised by the [Concept('concept_ch_modifier_bonus','Pull Multiplier')], is our [concept_cultural_pull_raw_score].",
-  "ja": "各行は[concept_cultural_pull_components]の一つです。名前にカーソルを合わせると、採点方法が表示されます。何も加えない行は省かれます。それらの合計に[Concept('concept_ch_modifier_bonus','吸引力倍率')]を掛けたものが、我々の[concept_cultural_pull_raw_score]です。"
+  "en": "Each line is one of the [concept_cultural_pull_components]. Hover its name for how it is scored. Lines that add nothing are left out. Their sum, raised by the [Concept('concept_ch_modifier_bonus','Pull Multiplier')], is our [concept_cultural_pull_raw_score]. The multiplier includes our [concept_ch_audience].",
+  "ja": "各行は[concept_cultural_pull_components]の一つです。名前にカーソルを合わせると、採点方法が表示されます。何も加えない行は省かれます。それらの合計に[Concept('concept_ch_modifier_bonus','吸引力倍率')]を掛けたものが、我々の[concept_cultural_pull_raw_score]です。この倍率には、我々の[concept_ch_audience]が含まれます。"
  },
  "je_ch_how_share": {
   "en": "Our [concept_cultural_pull_share] is our raw [concept_cultural_pull] as a percentage of every country's raw pull added together, so it stays meaningful as the world grows. Other countries' pull is recounted about twice a year and after every war, while ours counts as it stands, so the share can step without our own output changing. The share sets our [concept_ch_influence_tier] and the strength of the Cultural Hegemony modifier. The arrow beside it compares this month's reading with last month's.",
@@ -139,9 +139,13 @@
   "en": "#R Benchmark#!",
   "ja": "#R 基準#!"
  },
+ "je_ch_ov_benchmark_power_line": {
+  "en": "[concept_ch_benchmark_power]: #v [Country.MakeScope.Var('ch_benchmark_power').GetCountry.GetName]#!, with #v [Country.MakeScope.ScriptValue('ch_benchmark_share')|1]%#! of world culture",
+  "ja": "[concept_ch_benchmark_power]：#v [Country.MakeScope.Var('ch_benchmark_power').GetCountry.GetName]#!、世界の文化に占める割合#v [Country.MakeScope.ScriptValue('ch_benchmark_share')|1]%#!"
+ },
  "je_ch_ov_benchmark_tt": {
-  "en": "#title [concept_foreign_cultural_benchmark]#!\\nThe country trails the leading cultural power, and its people measure their government against it.\\nStrength: #v ×[Country.MakeScope.ScriptValue('ch_benchmark_applied_display')|2]#!\\n#R -[Country.MakeScope.ScriptValue('ch_benchmark_legitimacy_display')|2]#! [concept_legitimacy]",
-  "ja": "#title [concept_foreign_cultural_benchmark]#!\\n国は首位の文化大国に後れを取り、国民は自国の政府をそれと比べています。\\n強さ：#v ×[Country.MakeScope.ScriptValue('ch_benchmark_applied_display')|2]#!\\n#R -[Country.MakeScope.ScriptValue('ch_benchmark_legitimacy_display')|2]#! [concept_legitimacy]"
+  "en": "#title [concept_foreign_cultural_benchmark]#!\\nThe country trails its [concept_ch_benchmark_power], and its people measure their government against it.[AddLocalizationIf( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_has_benchmark_power'), '(CFixedPoint)1' ), 'te_tt_newline' )][AddLocalizationIf( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_has_benchmark_power'), '(CFixedPoint)1' ), 'je_ch_ov_benchmark_power_line' )]\\nStrength: #v ×[Country.MakeScope.ScriptValue('ch_benchmark_applied_display')|2]#!\\n#R -[Country.MakeScope.ScriptValue('ch_benchmark_legitimacy_display')|2]#! [concept_legitimacy]\\n[concept_ch_reach] of that power here: #v ×[Country.MakeScope.ScriptValue('ch_benchmark_reach_display')|2]#!",
+  "ja": "#title [concept_foreign_cultural_benchmark]#!\\n国は自国の[concept_ch_benchmark_power]に後れを取り、国民は自国の政府をそれと比べています。[AddLocalizationIf( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_has_benchmark_power'), '(CFixedPoint)1' ), 'te_tt_newline' )][AddLocalizationIf( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_has_benchmark_power'), '(CFixedPoint)1' ), 'je_ch_ov_benchmark_power_line' )]\\n強さ：#v ×[Country.MakeScope.ScriptValue('ch_benchmark_applied_display')|2]#!\\n#R -[Country.MakeScope.ScriptValue('ch_benchmark_legitimacy_display')|2]#! [concept_legitimacy]\\nこの国に対する同国の[concept_ch_reach]：#v ×[Country.MakeScope.ScriptValue('ch_benchmark_reach_display')|2]#!"
  },
  "je_ch_ov_bonus_active": {
   "en": "Active",
@@ -164,8 +168,8 @@
   "ja": "強さ #v ×[Country.MakeScope.ScriptValue('ch_bonus_strength_display')|1]#!"
  },
  "je_ch_ov_bonus_tt_list": {
-  "en": "#title $je_ch_ov_bonus_label$#!\\nThe $cultural_hegemony_effect$ modifier at #v ×[Country.MakeScope.ScriptValue('ch_bonus_strength_display')|1]#!, the country's [concept_cultural_pull_share] at the last monthly update:\\n$country_mass_migration_attraction_mult$: [Country.MakeScope.ScriptValue('ch_bonus_country_mass_migration_attraction_mult_display')|+=1%]\\n$goods_output_tourism_mult$: [Country.MakeScope.ScriptValue('ch_bonus_goods_output_tourism_mult_display')|+=1%]\\n$goods_trade_advantage_fine_art_mult$: [Country.MakeScope.ScriptValue('ch_bonus_goods_trade_advantage_fine_art_mult_display')|+=1%]\\n$country_loyalists_from_legitimacy_mult$: [Country.MakeScope.ScriptValue('ch_bonus_country_loyalists_from_legitimacy_mult_display')|+=1%]\\n$country_leverage_generation_mult$: [Country.MakeScope.ScriptValue('ch_bonus_country_leverage_generation_mult_display')|+=1%]\\n$country_diplomatic_reputation_add$: [Country.MakeScope.ScriptValue('ch_bonus_country_diplomatic_reputation_add_display')|+=1]\\n$country_infamy_decay_mult$: [Country.MakeScope.ScriptValue('ch_bonus_country_infamy_decay_mult_display')|+=1%]\\n$state_assimilation_mult$: [Country.MakeScope.ScriptValue('ch_bonus_state_assimilation_mult_display')|+=1%]",
-  "ja": "#title $je_ch_ov_bonus_label$#!\\n$cultural_hegemony_effect$補正は#v ×[Country.MakeScope.ScriptValue('ch_bonus_strength_display')|1]#!の強さで、前回の月次更新時点の国の[concept_cultural_pull_share]に基づきます：\\n$country_mass_migration_attraction_mult$：[Country.MakeScope.ScriptValue('ch_bonus_country_mass_migration_attraction_mult_display')|+=1%]\\n$goods_output_tourism_mult$：[Country.MakeScope.ScriptValue('ch_bonus_goods_output_tourism_mult_display')|+=1%]\\n$goods_trade_advantage_fine_art_mult$：[Country.MakeScope.ScriptValue('ch_bonus_goods_trade_advantage_fine_art_mult_display')|+=1%]\\n$country_loyalists_from_legitimacy_mult$：[Country.MakeScope.ScriptValue('ch_bonus_country_loyalists_from_legitimacy_mult_display')|+=1%]\\n$country_leverage_generation_mult$：[Country.MakeScope.ScriptValue('ch_bonus_country_leverage_generation_mult_display')|+=1%]\\n$country_diplomatic_reputation_add$：[Country.MakeScope.ScriptValue('ch_bonus_country_diplomatic_reputation_add_display')|+=1]\\n$country_infamy_decay_mult$：[Country.MakeScope.ScriptValue('ch_bonus_country_infamy_decay_mult_display')|+=1%]\\n$state_assimilation_mult$：[Country.MakeScope.ScriptValue('ch_bonus_state_assimilation_mult_display')|+=1%]"
+  "en": "#title $je_ch_ov_bonus_label$#!\\nThe $cultural_hegemony_effect$ modifier at #v ×[Country.MakeScope.ScriptValue('ch_bonus_strength_display')|1]#!, the country's [concept_cultural_pull_share] at the last monthly update:\\n$country_mass_migration_attraction_mult$: [Country.MakeScope.ScriptValue('ch_bonus_country_mass_migration_attraction_mult_display')|+=1%]\\n$goods_output_tourism_mult$: [Country.MakeScope.ScriptValue('ch_bonus_goods_output_tourism_mult_display')|+=1%]\\n$country_loyalists_from_legitimacy_mult$: [Country.MakeScope.ScriptValue('ch_bonus_country_loyalists_from_legitimacy_mult_display')|+=1%]\\n$country_leverage_generation_mult$: [Country.MakeScope.ScriptValue('ch_bonus_country_leverage_generation_mult_display')|+=1%]\\n$country_diplomatic_reputation_add$: [Country.MakeScope.ScriptValue('ch_bonus_country_diplomatic_reputation_add_display')|+=1]\\n$country_infamy_decay_mult$: [Country.MakeScope.ScriptValue('ch_bonus_country_infamy_decay_mult_display')|+=1%]\\n$state_assimilation_mult$: [Country.MakeScope.ScriptValue('ch_bonus_state_assimilation_mult_display')|+=1%]",
+  "ja": "#title $je_ch_ov_bonus_label$#!\\n$cultural_hegemony_effect$補正は#v ×[Country.MakeScope.ScriptValue('ch_bonus_strength_display')|1]#!の強さで、前回の月次更新時点の国の[concept_cultural_pull_share]に基づきます：\\n$country_mass_migration_attraction_mult$：[Country.MakeScope.ScriptValue('ch_bonus_country_mass_migration_attraction_mult_display')|+=1%]\\n$goods_output_tourism_mult$：[Country.MakeScope.ScriptValue('ch_bonus_goods_output_tourism_mult_display')|+=1%]\\n$country_loyalists_from_legitimacy_mult$：[Country.MakeScope.ScriptValue('ch_bonus_country_loyalists_from_legitimacy_mult_display')|+=1%]\\n$country_leverage_generation_mult$：[Country.MakeScope.ScriptValue('ch_bonus_country_leverage_generation_mult_display')|+=1%]\\n$country_diplomatic_reputation_add$：[Country.MakeScope.ScriptValue('ch_bonus_country_diplomatic_reputation_add_display')|+=1]\\n$country_infamy_decay_mult$：[Country.MakeScope.ScriptValue('ch_bonus_country_infamy_decay_mult_display')|+=1%]\\n$state_assimilation_mult$：[Country.MakeScope.ScriptValue('ch_bonus_state_assimilation_mult_display')|+=1%]"
  },
  "je_ch_ov_bonus_tt_none": {
   "en": "#title $je_ch_ov_bonus_label$#!\\nNone until the country's [concept_cultural_pull_share] reaches 1%.",
@@ -256,12 +260,12 @@
   "ja": "#R 省なし#!"
  },
  "je_ch_ov_prog_running": {
-  "en": "#v [Country.MakeScope.ScriptValue('ch_prog_count_display')|0]#! of 5 Running",
-  "ja": "稼働中：#v [Country.MakeScope.ScriptValue('ch_prog_count_display')|0]#!／5"
+  "en": "#v [Country.MakeScope.ScriptValue('ch_prog_count_display')|0]#! of #v [Country.MakeScope.ScriptValue('ch_prog_max_display')|0]#! Running",
+  "ja": "稼働中：#v [Country.MakeScope.ScriptValue('ch_prog_count_display')|0]#!／#v [Country.MakeScope.ScriptValue('ch_prog_max_display')|0]#!"
  },
  "je_ch_ov_prog_tt_list": {
-  "en": "#title $je_ch_widget_programmes_header$#!\\n$je_ch_widget_prog_outreach$: $je_ch_widget_prog_outreach_status$\\n$je_ch_widget_prog_institutes$: $je_ch_widget_prog_institutes_status$\\n$je_ch_widget_prog_media$: $je_ch_widget_prog_media_status$\\n$je_ch_widget_prog_protectionism$: $je_ch_widget_prog_protectionism_status$\\n$je_ch_widget_prog_sponsor_orgs$: $je_ch_widget_prog_sponsor_orgs_status$\\nFunding: #v [Country.MakeScope.ScriptValue('ch_program_funding_level_display')|0]#! of #v [Country.MakeScope.ScriptValue('ch_program_funding_cap_display')|0]#!, @money!#R [Country.MakeScope.ScriptValue('ch_program_funding_total_cost_display')|D]#!/week",
-  "ja": "#title $je_ch_widget_programmes_header$#!\\n$je_ch_widget_prog_outreach$：$je_ch_widget_prog_outreach_status$\\n$je_ch_widget_prog_institutes$：$je_ch_widget_prog_institutes_status$\\n$je_ch_widget_prog_media$：$je_ch_widget_prog_media_status$\\n$je_ch_widget_prog_protectionism$：$je_ch_widget_prog_protectionism_status$\\n$je_ch_widget_prog_sponsor_orgs$：$je_ch_widget_prog_sponsor_orgs_status$\\n資金：#v [Country.MakeScope.ScriptValue('ch_program_funding_level_display')|0]#!（上限#v [Country.MakeScope.ScriptValue('ch_program_funding_cap_display')|0]#!）、@money!#R [Country.MakeScope.ScriptValue('ch_program_funding_total_cost_display')|D]#!/週"
+  "en": "#title $je_ch_widget_programmes_header$#!\\n$je_ch_widget_prog_outreach$: $je_ch_widget_prog_outreach_status$\\n$je_ch_widget_prog_media$: $je_ch_widget_prog_media_status$\\n$je_ch_widget_prog_protectionism$: $je_ch_widget_prog_protectionism_status$\\n$je_ch_widget_prog_sponsor_orgs$: $je_ch_widget_prog_sponsor_orgs_status$\\nFunding: #v [Country.MakeScope.ScriptValue('ch_program_funding_level_display')|0]#! of #v [Country.MakeScope.ScriptValue('ch_program_funding_cap_display')|0]#!, @money!#R [Country.MakeScope.ScriptValue('ch_program_funding_total_cost_display')|D]#!/week",
+  "ja": "#title $je_ch_widget_programmes_header$#!\\n$je_ch_widget_prog_outreach$：$je_ch_widget_prog_outreach_status$\\n$je_ch_widget_prog_media$：$je_ch_widget_prog_media_status$\\n$je_ch_widget_prog_protectionism$：$je_ch_widget_prog_protectionism_status$\\n$je_ch_widget_prog_sponsor_orgs$：$je_ch_widget_prog_sponsor_orgs_status$\\n資金：#v [Country.MakeScope.ScriptValue('ch_program_funding_level_display')|0]#!（上限#v [Country.MakeScope.ScriptValue('ch_program_funding_cap_display')|0]#!）、@money!#R [Country.MakeScope.ScriptValue('ch_program_funding_total_cost_display')|D]#!/週"
  },
  "je_ch_ov_rank_label": {
   "en": "World Rank",
@@ -307,10 +311,6 @@
   "en": "The highest tier.",
   "ja": "最上位の段階です。"
  },
- "je_ch_prog_institutes_tt": {
-  "en": "#title $je_ch_widget_prog_institutes$#!\\nWhile it runs:\\n[GetStaticModifier('ch_cultural_institutes_program').GetDesc]",
-  "ja": "#title $je_ch_widget_prog_institutes$#!\\n稼働中の効果：\\n[GetStaticModifier('ch_cultural_institutes_program').GetDesc]"
- },
  "je_ch_prog_media_tt": {
   "en": "#title $je_ch_widget_prog_media$#!\\nWhile it runs:\\n[GetStaticModifier('ch_global_media_campaign').GetDesc]",
   "ja": "#title $je_ch_widget_prog_media$#!\\n稼働中の効果：\\n[GetStaticModifier('ch_global_media_campaign').GetDesc]"
@@ -328,20 +328,144 @@
   "ja": "#title $je_ch_widget_prog_protectionism$#!\\n稼働中の効果：\\n[GetStaticModifier('ch_cultural_protectionism_program').GetDesc]"
  },
  "je_ch_prog_sponsor_orgs_tt": {
-  "en": "#title $je_ch_widget_prog_sponsor_orgs$#!\\n$ch_policy_sponsor_orgs_does_tt$\\nOrganizations backed now: #v [Country.MakeScope.ScriptValue('ch_sponsor_orgs_count')|0]#!\\nRequires the Private Actors rule. Costs one funding step's money a week while it runs.",
-  "ja": "#title $je_ch_widget_prog_sponsor_orgs$#!\\n$ch_policy_sponsor_orgs_does_tt$\\n現在支援している組織：#v [Country.MakeScope.ScriptValue('ch_sponsor_orgs_count')|0]#!\\n「民間勢力」ルールが必要です。稼働中は、資金1段階分の費用が毎週かかります。"
+  "en": "#title $je_ch_widget_prog_sponsor_orgs$#!\\n$ch_policy_sponsor_orgs_does_tt$\\nOrganizations backed now: #v [Country.MakeScope.ScriptValue('ch_sponsor_orgs_count')|0]#!\\nRequires the Private Actors rule. While it runs it costs one funding step's money a week and:\\n[GetStaticModifier('ch_sponsor_orgs_influence').GetDesc]",
+  "ja": "#title $je_ch_widget_prog_sponsor_orgs$#!\\n$ch_policy_sponsor_orgs_does_tt$\\n現在支援している組織：#v [Country.MakeScope.ScriptValue('ch_sponsor_orgs_count')|0]#!\\n「民間勢力」ルールが必要です。稼働中は、資金1段階分の費用が毎週かかり、次の効果があります：\\n[GetStaticModifier('ch_sponsor_orgs_influence').GetDesc]"
+ },
+ "je_ch_softpower_abroad_note": {
+  "en": "#lore Charm Offensive, Champion a Movement, Scholarships and Court a Bloc Member are launched from the target country's diplomatic actions. One of each runs at a time, for five years.#!",
+  "ja": "#lore 親善攻勢、運動の後押し、奨学金、ブロックメンバーの取り込みは、対象国の外交アクションから実行します。それぞれ同時に1件のみ、5年間続きます。#!"
+ },
+ "je_ch_softpower_act_accord": {
+  "en": "Cultural Accord",
+  "ja": "文化協定"
+ },
+ "je_ch_softpower_act_accord_tt": {
+  "en": "#title Cultural Accord#!\\nThe [concept_power_bloc] gains #v 1#! [concept_power_bloc_mandate] at once, while it holds fewer than #v 5#!.\\nOnly the bloc's leader can sign one, and the next waits ten years.\\nCosts #v 400#! [concept_ch_soft_power].",
+  "ja": "#title 文化協定#!\\n[concept_power_bloc]が保有する数が#v 5#!未満の間、即座に#v 1#!の[concept_power_bloc_mandate]を得ます。\\n締結できるのはブロックのリーダーのみで、次の締結までは10年待つ必要があります。\\n#v 400#!の[concept_ch_soft_power]を消費します。"
+ },
+ "je_ch_softpower_act_festival": {
+  "en": "Bloc Cultural Festival",
+  "ja": "ブロック文化祭"
+ },
+ "je_ch_softpower_act_festival_tt": {
+  "en": "#title Bloc Cultural Festival#!\\nFor five years, on the [concept_power_bloc]:\\n[GetStaticModifier('ch_bloc_festival').GetDesc]\\nFor two years, in the capital:\\n[GetStaticModifier('ch_festival_capital').GetDesc]\\nAny member of a bloc can hold one. Another member's festival restarts the five years rather than adding to them.\\nCosts #v 200#! [concept_ch_soft_power].",
+  "ja": "#title ブロック文化祭#!\\n5年間、[concept_power_bloc]に：\\n[GetStaticModifier('ch_bloc_festival').GetDesc]\\n2年間、首都に：\\n[GetStaticModifier('ch_festival_capital').GetDesc]\\nブロックのメンバーならどの国でも開催できます。別のメンバーの文化祭が開かれると、5年が加算されるのではなく、5年が最初からやり直しになります。\\n#v 200#!の[concept_ch_soft_power]を消費します。"
+ },
+ "je_ch_softpower_act_rally": {
+  "en": "Rally the Assembly",
+  "ja": "議会を結集する"
+ },
+ "je_ch_softpower_act_rally_tt": {
+  "en": "#title Rally the Assembly#!\\nFor five years:\\n[GetStaticModifier('ch_rally_assembly').GetDesc]\\nCosts #v 150#! [concept_ch_soft_power].",
+  "ja": "#title 議会を結集する#!\\n5年間：\\n[GetStaticModifier('ch_rally_assembly').GetDesc]\\n#v 150#!の[concept_ch_soft_power]を消費します。"
+ },
+ "je_ch_softpower_act_rehabilitation": {
+  "en": "Rehabilitation",
+  "ja": "名誉回復"
+ },
+ "je_ch_softpower_act_rehabilitation_tt": {
+  "en": "#title Rehabilitation#!\\n10% of current infamy goes at once.\\nFor five years:\\n[GetStaticModifier('ch_rehabilitation').GetDesc]\\nCosts #v 300#! [concept_ch_soft_power].",
+  "ja": "#title 名誉回復#!\\n現在の悪名の10%が即座に消えます。\\n5年間：\\n[GetStaticModifier('ch_rehabilitation').GetDesc]\\n#v 300#!の[concept_ch_soft_power]を消費します。"
+ },
+ "je_ch_softpower_act_renaissance": {
+  "en": "Cultural Renaissance",
+  "ja": "文化的ルネサンス"
+ },
+ "je_ch_softpower_act_renaissance_tt": {
+  "en": "#title Cultural Renaissance#!\\nFor five years the [concept_foreign_cultural_benchmark] costs half the legitimacy, and [concept_ch_establishment] rises twice as fast.\\nCosts #v 250#! [concept_ch_soft_power].",
+  "ja": "#title 文化的ルネサンス#!\\n5年間、[concept_foreign_cultural_benchmark]による正当性の損失が半分になり、[concept_ch_establishment]は2倍の速さで上昇します。\\n#v 250#!の[concept_ch_soft_power]を消費します。"
+ },
+ "je_ch_softpower_institutes": {
+  "en": "[Concept('concept_ch_institute','Cultural Institutes')] abroad: #v [Country.MakeScope.ScriptValue('ch_institute_count_value')|0]#! of #v [Country.MakeScope.ScriptValue('ch_institute_slots')|0]#!",
+  "ja": "海外の[Concept('concept_ch_institute','文化機関')]：#v [Country.MakeScope.ScriptValue('ch_institute_count_value')|0]#!（#v [Country.MakeScope.ScriptValue('ch_institute_slots')|0]#!枠中）"
+ },
+ "je_ch_softpower_institutes_tt": {
+  "en": "#title [Concept('concept_ch_institute','Cultural Institutes')]#!\\nOpen one from another country's diplomatic actions. Each takes 50 [concept_influence] while it stands and adds 3% to the Pull Multiplier.\\nThe [GetLawType('law_ministry_of_culture').GetName] allows two, and its institution one more at each of levels 3 and 5.",
+  "ja": "#title [Concept('concept_ch_institute','文化機関')]#!\\n他国の外交アクションから開設します。存続中は1つにつき50の[concept_influence]を使用し、吸引力倍率に3%を加えます。\\n[GetLawType('law_ministry_of_culture').GetName]では2つまで認められ、その制度により、レベル3とレベル5でそれぞれ1つずつ増えます。"
+ },
+ "je_ch_softpower_needs_ministry": {
+  "en": "Soft Power requires [GetLawType('law_ministry_of_culture').GetName].",
+  "ja": "ソフトパワーには[GetLawType('law_ministry_of_culture').GetName]が必要です。"
+ },
+ "je_ch_softpower_running_champion": {
+  "en": "Champion a Movement: [Country.MakeScope.Var('ch_act_champion_target').GetCountry.GetName]",
+  "ja": "運動の後押し：[Country.MakeScope.Var('ch_act_champion_target').GetCountry.GetName]"
+ },
+ "je_ch_softpower_running_charm": {
+  "en": "Charm Offensive: [Country.MakeScope.Var('ch_act_charm_target').GetCountry.GetName]",
+  "ja": "親善攻勢：[Country.MakeScope.Var('ch_act_charm_target').GetCountry.GetName]"
+ },
+ "je_ch_softpower_running_court": {
+  "en": "Court a Bloc Member: [Country.MakeScope.Var('ch_act_court_target').GetCountry.GetName]",
+  "ja": "ブロックメンバーの取り込み：[Country.MakeScope.Var('ch_act_court_target').GetCountry.GetName]"
+ },
+ "je_ch_softpower_running_scholarships": {
+  "en": "Scholarships: [Country.MakeScope.Var('ch_act_scholarships_target').GetCountry.GetName]",
+  "ja": "奨学金：[Country.MakeScope.Var('ch_act_scholarships_target').GetCountry.GetName]"
+ },
+ "je_ch_softpower_stock": {
+  "en": "[concept_ch_soft_power]: #v [Country.MakeScope.ScriptValue('ch_soft_power_display')|0]#! of #v [Country.MakeScope.ScriptValue('ch_soft_power_cap_display')|0]#!, #v [Country.MakeScope.ScriptValue('ch_soft_power_income_display')|+=1]#! a month",
+  "ja": "[concept_ch_soft_power]：#v [Country.MakeScope.ScriptValue('ch_soft_power_display')|0]#!／#v [Country.MakeScope.ScriptValue('ch_soft_power_cap_display')|0]#!、毎月#v [Country.MakeScope.ScriptValue('ch_soft_power_income_display')|+=1]#!"
+ },
+ "je_ch_softpower_stock_tt": {
+  "en": "#title [concept_ch_soft_power]#!\\nMonthly income is 2 plus the cultural share in points. Art, Tourism and Digital Culture each add up to 1 while chosen as a [concept_ch_specialty], by their [concept_ch_fit]. A [concept_ch_signature] doubles it. Infamy above 25 halves it.\\nThe stock holds three years of income, and at least 100. A full stock earns nothing.",
+  "ja": "#title [concept_ch_soft_power]#!\\n月間の収入は、2に文化シェアのポイント数を加えた値です。芸術、観光、デジタル文化は、[concept_ch_specialty]として選ばれている間、[concept_ch_fit]に応じてそれぞれ最大1を加えます。[concept_ch_signature]があると倍になります。悪名が25を超えると半分になります。\\n備蓄は3年分の収入を保持でき、最低でも100です。備蓄が満杯になると、それ以上は得られません。"
+ },
+ "je_ch_sp_no_ministry": {
+  "en": "Without [GetLawType('law_ministry_of_culture').GetName], [concept_ch_establishment] rises at half speed.",
+  "ja": "[GetLawType('law_ministry_of_culture').GetName]がないと、[concept_ch_establishment]は半分の速さで上昇します。"
+ },
+ "je_ch_sp_world_header": {
+  "en": "World Specialties",
+  "ja": "世界の得意分野"
+ },
+ "je_ch_we_boycott_label": {
+  "en": "Call a Boycott",
+  "ja": "ボイコットの呼びかけ"
+ },
+ "je_ch_we_boycott_label_tt": {
+  "en": "A country at war, under a truce or in a rivalry with the host of a [concept_ch_world_event] can call a boycott of it.",
+  "ja": "[concept_ch_world_event]の開催国と戦争中、停戦協定中、またはライバル関係にある国は、その開催国に対するボイコットを呼びかけることができます。"
+ },
+ "je_ch_we_cup_row_tt": {
+  "en": "#title $ch_we_cup_name$#!\\nA [concept_ch_world_event], called every 4 years once any country knows Television, two years off the Olympic Games. [concept_ch_fit] in Sport and Music strengthens a bid.\\nEvery country that sends a team gains a little [concept_prestige] for four years.\\n[Country.GetCustom('ch_we_cup_last_host_text')]",
+  "ja": "#title $ch_we_cup_name$#!\\nいずれかの国がテレビを知った後、4年ごとに呼びかけられる[concept_ch_world_event]で、五輪競技とは2年ずれています。スポーツと音楽における[concept_ch_fit]が入札を有利にします。\\n代表チームを派遣したすべての国は、4年間、わずかな[concept_prestige]を得ます。\\n[Country.GetCustom('ch_we_cup_last_host_text')]"
+ },
+ "je_ch_we_fair_row_tt": {
+  "en": "#title $ch_we_fair_name$#!\\nA [concept_ch_world_event], called every 5 years. [concept_ch_fit] in Industry, Science and Art strengthens a bid.\\n[Country.GetCustom('ch_we_fair_last_host_text')]",
+  "ja": "#title $ch_we_fair_name$#!\\n5年ごとに呼びかけられる[concept_ch_world_event]です。工業、科学、芸術における[concept_ch_fit]が入札を有利にします。\\n[Country.GetCustom('ch_we_fair_last_host_text')]"
+ },
+ "je_ch_we_games_row_tt": {
+  "en": "#title $ch_we_games_name$#!\\nA [concept_ch_world_event], called every 4 years once any country knows Mass Media. [concept_ch_fit] in Sport and Prosperity strengthens a bid.\\nEvery country that sends a team gains a little [concept_prestige] for four years.\\n[Country.GetCustom('ch_we_games_last_host_text')]",
+  "ja": "#title $ch_we_games_name$#!\\nいずれかの国がマスメディアを知った後、4年ごとに呼びかけられる[concept_ch_world_event]です。スポーツと繁栄における[concept_ch_fit]が入札を有利にします。\\n代表チームを派遣したすべての国は、4年間、わずかな[concept_prestige]を得ます。\\n[Country.GetCustom('ch_we_games_last_host_text')]"
+ },
+ "je_ch_we_pull_line": {
+  "en": "Raw [concept_cultural_pull] from events hosted: #v +[Country.MakeScope.ScriptValue('ch_we_pull_value')|1]#!",
+  "ja": "開催したイベントによる素点の[concept_cultural_pull]：#v +[Country.MakeScope.ScriptValue('ch_we_pull_value')|1]#!"
+ },
+ "je_ch_we_pull_line_tt": {
+  "en": "A host's year adds raw [concept_cultural_pull]: 15, less after boycotts and setbacks. Each recount takes 2 off what is left.",
+  "ja": "開催国の年は素点の[concept_cultural_pull]を15加えますが、ボイコットや失敗があるとその分減ります。集計のたびに、残りから2が引かれます。"
+ },
+ "je_ch_we_standing_label": {
+  "en": "Standing Instruction",
+  "ja": "常設指示"
+ },
+ "je_ch_we_standing_label_tt": {
+  "en": "What the country does when bids are called for this event. Under Ask Me an event offers the choice. Under Modest Bid a modest bid is placed whenever the [concept_ch_soft_power] is there. Under Never the call passes.",
+  "ja": "このイベントの入札が呼びかけられたときに国がとる行動です。「確認する」ではイベントで選択が提示されます。「控えめな入札」では、[concept_ch_soft_power]があれば常に控えめな額で入札します。「しない」では呼びかけを見送ります。"
  },
  "je_ch_widget_bd_art_dr_tt": {
-  "en": "#title [concept_ch_art_production]#!\\nShare of the world's fine-art output, #v [Country.MakeScope.ScriptValue('country_art_share_pct_display')|1]%#!, counts as #v [Country.MakeScope.ScriptValue('country_art_share_pct_diminished_display')|1]%#! after [concept_ch_art_diminishing_returns].\\n$country_cultural_hegemony_art_mult$: [Country.MakeScope.ScriptValue('ch_art_mult_pct_display')|+=0]%\\n#lore The bar is full at [Country.MakeScope.ScriptValue('ch_bar_art_max')|0].#!",
-  "ja": "#title [concept_ch_art_production]#!\\n世界の美術品産出に占める割合#v [Country.MakeScope.ScriptValue('country_art_share_pct_display')|1]%#!は、[concept_ch_art_diminishing_returns]の後には#v [Country.MakeScope.ScriptValue('country_art_share_pct_diminished_display')|1]%#!として数えられます。\\n$country_cultural_hegemony_art_mult$：[Country.MakeScope.ScriptValue('ch_art_mult_pct_display')|+=0]%\\n#lore バーは[Country.MakeScope.ScriptValue('ch_bar_art_max')|0]で満タンです。#!"
+  "en": "#title [concept_ch_art_production]#!\\nFine art made: [Country.MakeScope.ScriptValue('country_fine_art_production_display')|K] of the world's [Country.MakeScope.ScriptValue('global_fine_art_production_display')|K], a share of #v [Country.MakeScope.ScriptValue('country_art_share_pct_display')|1]%#!. It counts as #v [Country.MakeScope.ScriptValue('country_art_share_pct_diminished_display')|1]%#! after [concept_ch_art_diminishing_returns]. This gives #v [Country.MakeScope.ScriptValue('cultural_pull_from_art_production_term_display')|1]#!.\\nFine art exported: [Country.MakeScope.ScriptValue('country_fine_art_exports_display')|K] of the world's [Country.MakeScope.ScriptValue('global_fine_art_exports_display')|K], a share of #v [Country.MakeScope.ScriptValue('country_art_export_share_pct_display')|1]%#!. This gives #v [Country.MakeScope.ScriptValue('cultural_pull_from_art_export_term_display')|1]#!.\\n$country_cultural_hegemony_art_mult$: [Country.MakeScope.ScriptValue('ch_art_mult_pct_display')|+=0]%\\n#lore The bar is full at [Country.MakeScope.ScriptValue('ch_bar_art_max')|0].#!",
+  "ja": "#title [concept_ch_art_production]#!\\n美術品の生産量：世界の[Country.MakeScope.ScriptValue('global_fine_art_production_display')|K]のうち[Country.MakeScope.ScriptValue('country_fine_art_production_display')|K]で、シェアは#v [Country.MakeScope.ScriptValue('country_art_share_pct_display')|1]%#!です。[concept_ch_art_diminishing_returns]の後には#v [Country.MakeScope.ScriptValue('country_art_share_pct_diminished_display')|1]%#!として数えられます。これにより#v [Country.MakeScope.ScriptValue('cultural_pull_from_art_production_term_display')|1]#!が得られます。\\n美術品の輸出量：世界の[Country.MakeScope.ScriptValue('global_fine_art_exports_display')|K]のうち[Country.MakeScope.ScriptValue('country_fine_art_exports_display')|K]で、シェアは#v [Country.MakeScope.ScriptValue('country_art_export_share_pct_display')|1]%#!です。これにより#v [Country.MakeScope.ScriptValue('cultural_pull_from_art_export_term_display')|1]#!が得られます。\\n$country_cultural_hegemony_art_mult$：[Country.MakeScope.ScriptValue('ch_art_mult_pct_display')|+=0]%\\n#lore バーは[Country.MakeScope.ScriptValue('ch_bar_art_max')|0]で満タンです。#!"
  },
  "je_ch_widget_bd_art_mult_tt": {
-  "en": "#title $country_cultural_hegemony_art_mult$#!\\n$country_cultural_hegemony_art_mult_desc$ It scales the Art Production line above.",
-  "ja": "#title $country_cultural_hegemony_art_mult$#!\\n$country_cultural_hegemony_art_mult_desc$ 上の「芸術作品の生産」の行に倍率として作用します。"
+  "en": "#title $country_cultural_hegemony_art_mult$#!\\n$country_cultural_hegemony_art_mult_desc$ It scales the Art line above.",
+  "ja": "#title $country_cultural_hegemony_art_mult$#!\\n$country_cultural_hegemony_art_mult_desc$ 上の「芸術」の行に倍率として作用します。"
  },
  "je_ch_widget_bd_art_tt": {
-  "en": "#title [concept_ch_art_production]#!\\nShare of the world's fine-art output: [Country.MakeScope.ScriptValue('country_fine_art_production_display')|0] of [Country.MakeScope.ScriptValue('global_fine_art_production_display')|0] = #v [Country.MakeScope.ScriptValue('country_art_share_pct_display')|1]%#!.\\n$country_cultural_hegemony_art_mult$: [Country.MakeScope.ScriptValue('ch_art_mult_pct_display')|+=0]%\\nA dominant share runs into [concept_ch_art_diminishing_returns].\\n#lore The bar is full at [Country.MakeScope.ScriptValue('ch_bar_art_max')|0].#!",
-  "ja": "#title [concept_ch_art_production]#!\\n世界の美術品産出に占める割合：[Country.MakeScope.ScriptValue('country_fine_art_production_display')|0]／[Country.MakeScope.ScriptValue('global_fine_art_production_display')|0]＝#v [Country.MakeScope.ScriptValue('country_art_share_pct_display')|1]%#!。\\n$country_cultural_hegemony_art_mult$：[Country.MakeScope.ScriptValue('ch_art_mult_pct_display')|+=0]%\\n圧倒的なシェアは[concept_ch_art_diminishing_returns]に突き当たります。\\n#lore バーは[Country.MakeScope.ScriptValue('ch_bar_art_max')|0]で満タンです。#!"
+  "en": "#title [concept_ch_art_production]#!\\nFine art made: [Country.MakeScope.ScriptValue('country_fine_art_production_display')|K] of the world's [Country.MakeScope.ScriptValue('global_fine_art_production_display')|K], a share of #v [Country.MakeScope.ScriptValue('country_art_share_pct_display')|1]%#!. This gives #v [Country.MakeScope.ScriptValue('cultural_pull_from_art_production_term_display')|1]#!.\\nFine art exported: [Country.MakeScope.ScriptValue('country_fine_art_exports_display')|K] of the world's [Country.MakeScope.ScriptValue('global_fine_art_exports_display')|K], a share of #v [Country.MakeScope.ScriptValue('country_art_export_share_pct_display')|1]%#!. This gives #v [Country.MakeScope.ScriptValue('cultural_pull_from_art_export_term_display')|1]#!.\\nA dominant share runs into [concept_ch_art_diminishing_returns].\\n$country_cultural_hegemony_art_mult$: [Country.MakeScope.ScriptValue('ch_art_mult_pct_display')|+=0]%\\n#lore The bar is full at [Country.MakeScope.ScriptValue('ch_bar_art_max')|0].#!",
+  "ja": "#title [concept_ch_art_production]#!\\n美術品の生産量：世界の[Country.MakeScope.ScriptValue('global_fine_art_production_display')|K]のうち[Country.MakeScope.ScriptValue('country_fine_art_production_display')|K]で、シェアは#v [Country.MakeScope.ScriptValue('country_art_share_pct_display')|1]%#!です。これにより#v [Country.MakeScope.ScriptValue('cultural_pull_from_art_production_term_display')|1]#!が得られます。\\n美術品の輸出量：世界の[Country.MakeScope.ScriptValue('global_fine_art_exports_display')|K]のうち[Country.MakeScope.ScriptValue('country_fine_art_exports_display')|K]で、シェアは#v [Country.MakeScope.ScriptValue('country_art_export_share_pct_display')|1]%#!です。これにより#v [Country.MakeScope.ScriptValue('cultural_pull_from_art_export_term_display')|1]#!が得られます。\\n圧倒的なシェアは[concept_ch_art_diminishing_returns]に突き当たります。\\n$country_cultural_hegemony_art_mult$：[Country.MakeScope.ScriptValue('ch_art_mult_pct_display')|+=0]%\\n#lore バーは[Country.MakeScope.ScriptValue('ch_bar_art_max')|0]で満タンです。#!"
  },
  "je_ch_widget_bd_infamy_tt": {
   "en": "#title [concept_ch_infamy]#!\\n#lore The bar is full at [Country.MakeScope.ScriptValue('ch_bar_infamy_min')|0], an infamy of 100.#!",
@@ -368,8 +492,8 @@
   "ja": "[Concept('concept_ch_modifier_bonus','吸引力倍率')]"
  },
  "je_ch_widget_bd_mult_tt": {
-  "en": "#title [Concept('concept_ch_modifier_bonus','Pull Multiplier')]#!\\nThis raises the sum of the components above by this much. The result is the [concept_cultural_pull_raw_score].",
-  "ja": "#title [Concept('concept_ch_modifier_bonus','吸引力倍率')]#!\\n上の構成要素の合計を、この分だけ引き上げます。その結果が[concept_cultural_pull_raw_score]です。"
+  "en": "#title [Concept('concept_ch_modifier_bonus','Pull Multiplier')]#!\\nThis raises the sum of the components above by this much. The result is the [concept_cultural_pull_raw_score].\\n$country_cultural_pull_mult$: [Country.MakeScope.ScriptValue('ch_pull_mult_only_pct_display')|+=0]%\\n[concept_ch_audience]: [Country.MakeScope.ScriptValue('ch_audience_pct_display')|+=0]%",
+  "ja": "#title [Concept('concept_ch_modifier_bonus','吸引力倍率')]#!\\n上の構成要素の合計を、この分だけ引き上げます。その結果が[concept_cultural_pull_raw_score]です。\\n$country_cultural_pull_mult$：[Country.MakeScope.ScriptValue('ch_pull_mult_only_pct_display')|+=0]%\\n[concept_ch_audience]：[Country.MakeScope.ScriptValue('ch_audience_pct_display')|+=0]%"
  },
  "je_ch_widget_bd_prestige_tt": {
   "en": "#title [concept_ch_prestige]#!\\nPrestige: [Country.MakeScope.ScriptValue('prestige_display')|0] of [Country.MakeScope.ScriptValue('global_prestige_total_display')|0] worldwide.\\n#lore The bar is full at [Country.MakeScope.ScriptValue('ch_bar_prestige_max')|0].#!",
@@ -382,6 +506,14 @@
  "je_ch_widget_bd_sol_tt": {
   "en": "#title [concept_ch_sol]#!\\nStandard of living: [Country.MakeScope.ScriptValue('sol_display')|1] against a world average of [Country.MakeScope.ScriptValue('global_average_sol_display')|1].\\nCounted at #v ×[Country.MakeScope.ScriptValue('ch_sol_rank_factor')|2]#! for the country's [Concept('concept_rank','rank')].\\n#lore The bar runs from [Country.MakeScope.ScriptValue('ch_bar_sol_min')|0] to [Country.MakeScope.ScriptValue('ch_bar_sol_max')|0], zero at the center line.#!",
   "ja": "#title [concept_ch_sol]#!\\n生活水準：[Country.MakeScope.ScriptValue('sol_display')|1]（世界平均[Country.MakeScope.ScriptValue('global_average_sol_display')|1]）。\\n国の[Concept('concept_rank','ランク')]に応じて#v ×[Country.MakeScope.ScriptValue('ch_sol_rank_factor')|2]#!で換算されます。\\n#lore バーは[Country.MakeScope.ScriptValue('ch_bar_sol_min')|0]から[Country.MakeScope.ScriptValue('ch_bar_sol_max')|0]までで、中央線がゼロです。#!"
+ },
+ "je_ch_widget_bd_specialties_label": {
+  "en": "[Concept('concept_ch_specialty','Specialties')]",
+  "ja": "[Concept('concept_ch_specialty','得意分野')]"
+ },
+ "je_ch_widget_bd_specialties_tt": {
+  "en": "#title [Concept('concept_ch_specialty','Specialties')]#!\\nThe cuts the chosen specialties win of their world [Concept('concept_ch_prize','prizes')], as of the last recount. They are added after the Pull Multiplier.",
+  "ja": "#title [Concept('concept_ch_specialty','得意分野')]#!\\n選ばれた得意分野が、直近の集計時点で世界の[Concept('concept_ch_prize','賞')]から獲得した取り分です。吸引力倍率の後に加算されます。"
  },
  "je_ch_widget_bd_tech_tt": {
   "en": "#title [concept_ch_tech_leadership]#!\\nWorld firsts, decaying each year.\\n#lore The bar is full at [Country.MakeScope.ScriptValue('ch_bar_tech_max')|0].#!",
@@ -419,13 +551,9 @@
   "en": "#title Funding Level#!\\nMaximum: #v [Country.MakeScope.ScriptValue('ch_program_funding_cap_display')|0]#!\\nEach level of investment in the [GetInstitutionType('institution_ministry_of_culture').GetName] raises it by one, as do [GetTechnology('mass_media').GetName] and [GetTechnology('television').GetName].\\n[Country.GetModifier.GetValueWithBreakdownFor('country_cultural_program_max_funding_add')]",
   "ja": "#title 資金水準#!\\n上限：#v [Country.MakeScope.ScriptValue('ch_program_funding_cap_display')|0]#!\\n[GetInstitutionType('institution_ministry_of_culture').GetName]への投資レベルが1上がるごとに1ずつ、また[GetTechnology('mass_media').GetName]と[GetTechnology('television').GetName]によっても引き上げられます。\\n[Country.GetModifier.GetValueWithBreakdownFor('country_cultural_program_max_funding_add')]"
  },
- "je_ch_widget_history_header": {
-  "en": "History",
-  "ja": "履歴"
- },
  "je_ch_widget_models_header": {
-  "en": "Political Models of the World",
-  "ja": "世界の政治モデル"
+  "en": "Political Models",
+  "ja": "政治モデル"
  },
  "je_ch_widget_models_legend": {
   "en": "Every country's political model, weighted by its cultural pull. Slices run clockwise from the top in the order listed. Models with under 0.5% are left off the list.",
@@ -438,10 +566,6 @@
  "je_ch_widget_models_pie_tt": {
   "en": "Share of world culture by political model: the combined cultural pull of every country running each one. Slices run clockwise from the top, in the legend's order.",
   "ja": "政治モデルごとの世界文化に占める割合：それぞれを採用するすべての国の文化的引力の合計です。スライスは上から時計回りに、凡例の順に並びます。"
- },
- "je_ch_widget_prog_institutes": {
-  "en": "Cultural Institutes",
-  "ja": "文化機関"
  },
  "je_ch_widget_prog_media": {
   "en": "Global Media Campaign",
@@ -466,6 +590,18 @@
  "je_ch_widget_rank_tt": {
   "en": "Place among every country with any [concept_cultural_pull] at all, as of the last recount. Countries with none are not counted.",
   "ja": "[concept_cultural_pull]がわずかでもあるすべての国の中での、前回の集計時点での順位です。引力がゼロの国は数えません。"
+ },
+ "je_ch_widget_softpower_header": {
+  "en": "Soft Power",
+  "ja": "ソフトパワー"
+ },
+ "je_ch_widget_specialties_header": {
+  "en": "Specialties",
+  "ja": "得意分野"
+ },
+ "je_ch_widget_worldevents_header": {
+  "en": "World Events",
+  "ja": "世界的イベント"
  },
  "je_civil_rights": {
   "en": "Civil Rights Movement",
@@ -2523,6 +2659,62 @@
   "en": "Launch [concept_covert_operations] from another country's [Concept('concept_diplomatic_action', 'diplomatic actions')], where each is listed with Covert before its name. Each needs a free [Concept('concept_operation_slots', 'operation slot')] and [concept_covert_funding] of at least 1.",
   "ja": "[concept_covert_operations]は、他国の[Concept('concept_diplomatic_action', '外交アクション')]から開始します。該当するものは名前の前に「秘密」と付いて一覧表示されます。どの工作にも、空いている[Concept('concept_operation_slots', '作戦枠')]と、1以上の[concept_covert_funding]が必要です。"
  },
+ "je_iw_op_row_ach_coup": {
+  "en": "Coup progress pushed: #v +[ScriptContainer.GetVariableValue('iw_coup_pushed')|0]#!",
+  "ja": "押し進めたクーデターの進捗：#v +[ScriptContainer.GetVariableValue('iw_coup_pushed')|0]#!"
+ },
+ "je_iw_op_row_ach_coup_none": {
+  "en": "Coup progress pushed: #grey none yet#!",
+  "ja": "押し進めたクーデターの進捗：#grey まだなし#!"
+ },
+ "je_iw_op_row_ach_coup_tt": {
+  "en": "Once fully operational, this operation pushes on a coup already under way in the target each month. This is the progress it has added. With no coup under way, it adds none.",
+  "ja": "完全に稼働すると、この作戦は毎月、対象国で進行中のクーデターを後押しします。これがその加算した進捗です。進行中のクーデターがない場合、加算はありません。"
+ },
+ "je_iw_op_row_ach_elections": {
+  "en": "Elections reached: #v [ScriptContainer.GetVariableValue('iw_elections')|0]#!, where the target lost #v [ScriptContainer.GetVariableValue('iw_conf_taken')|%1]#! [concept_electoral_confidence]",
+  "ja": "到達した選挙：#v [ScriptContainer.GetVariableValue('iw_elections')|0]#!回、対象国は#v [ScriptContainer.GetVariableValue('iw_conf_taken')|%1]#!の[concept_electoral_confidence]を失った"
+ },
+ "je_iw_op_row_ach_elections_none": {
+  "en": "Elections reached: #grey none yet#!",
+  "ja": "到達した選挙：#grey まだなし#!"
+ },
+ "je_iw_op_row_ach_elections_tt": {
+  "en": "Elections the target held while this operation was established, and the [concept_electoral_confidence] it lost at them. Only the strongest interference at an election counts, so where two services interfere at once both rows show the same loss.",
+  "ja": "この作戦が確立していた間に対象国が実施した選挙と、その選挙で失われた[concept_electoral_confidence]です。選挙で最も強い干渉のみが数えられるため、2つの機関が同時に干渉した場合は、両方の行に同じ損失が表示されます。"
+ },
+ "je_iw_op_row_ach_months_none": {
+  "en": "Achieved: #grey nothing yet, still preparing#!",
+  "ja": "達成：#grey まだなし、準備中#!"
+ },
+ "je_iw_op_row_ach_months_some": {
+  "en": "Achieved: working for #v [ScriptContainer.GetVariableValue('iw_work_months')|0]#! months, #v [ScriptContainer.GetVariableValue('iw_full_months')|0]#! of them at full strength",
+  "ja": "達成：#v [ScriptContainer.GetVariableValue('iw_work_months')|0]#!か月稼働、うち#v [ScriptContainer.GetVariableValue('iw_full_months')|0]#!か月は全力"
+ },
+ "je_iw_op_row_ach_months_tt": {
+  "en": "#bold What This Achieved#!\\nThe months this operation's effects ran: at base strength once established, then at full strength once fully operational. A month without funding doesn't count.\\n\\nWhere an operation's output can be counted, its row gives the figure too. Otherwise its effects are modifiers on its target, and the record is how long they ran.",
+  "ja": "#bold この作戦の成果#!\\n作戦の効果が作用した月数です。確立後は基本の強さで、完全に稼働した後は全力で作用します。資金がない月は数えません。\\n\\n作戦の成果が数えられる場合は、その行に数値も表示されます。それ以外の場合、効果は対象に対する補正であり、記録は効果が作用した期間です。"
+ },
+ "je_iw_op_row_ach_network": {
+  "en": "Our network there: #v [ScriptContainer.GetVariableValue('iw_net_at_launch')|0]#! at launch, #v [ScriptContainer.GetVariableValue('iw_net_now')|0]#! now",
+  "ja": "現地での我々のネットワーク：打ち上げ時#v [ScriptContainer.GetVariableValue('iw_net_at_launch')|0]#!、現在#v [ScriptContainer.GetVariableValue('iw_net_now')|0]#!"
+ },
+ "je_iw_op_row_ach_network_tt": {
+  "en": "The strength of our agent network in the target when this operation began, and at the last monthly update. Other operations there and counterintelligence move it too.",
+  "ja": "この作戦の開始時と、直近の月次更新時点での、対象国における我が国の工作員網の強さです。そこでの他の作戦や防諜活動も影響します。"
+ },
+ "je_iw_op_row_ach_secured": {
+  "en": "Loose warheads secured: #v [ScriptContainer.GetVariableValue('iw_secured')|0]#!",
+  "ja": "確保した行方不明の弾頭：#v [ScriptContainer.GetVariableValue('iw_secured')|0]#!"
+ },
+ "je_iw_op_row_ach_secured_none": {
+  "en": "Loose warheads secured: #grey none found yet#!",
+  "ja": "確保した行方不明の弾頭：#grey まだ発見なし#!"
+ },
+ "je_iw_op_row_ach_secured_tt": {
+  "en": "Warheads missing from the target's arsenal that this operation found and destroyed.",
+  "ja": "対象国の保有兵器から行方不明になっていた弾頭のうち、この作戦が発見して破壊したものです。"
+ },
  "je_iw_op_row_comms_disruption": {
   "en": "$iw_op_name_comms_disruption$ vs [ScriptContainer.MakeScope.Var('iw_target_capital').GetState.GetCountry.GetNameNoFlag]",
   "ja": "[ScriptContainer.MakeScope.Var('iw_target_capital').GetState.GetCountry.GetNameNoFlag]に対する$iw_op_name_comms_disruption$"
@@ -3555,6 +3747,10 @@
   "en": "An interstellar mission resets the ceiling for [concept_prestige] and innovation. It brings lasting research [concept_throughput], lasting influence and a long shadow of [concept_cultural_pull].",
   "ja": "恒星間ミッションは、[concept_prestige]と革新の上限を引き上げる。恒久的な研究[concept_throughput]、恒久的な影響力、そして[concept_cultural_pull]の長い影がもたらされる。"
  },
+ "je_space_race_interstellar_probe_frozen_status": {
+  "en": "Frozen at #v [ROOT.GetCountry.MakeScope.ScriptValue('sr_disp_progress_frac_interstellar_probe')|%0]#!. We are no longer a recognized country, so the interstellar probe has stopped where it stood. When we are recognized again, it resumes from there.",
+  "ja": "#v [ROOT.GetCountry.MakeScope.ScriptValue('sr_disp_progress_frac_interstellar_probe')|%0]#!で凍結。我が国は承認された国ではなくなったため、恒星間探査機はその地点で停止しています。再び承認されると、そこから再開します。"
+ },
  "je_space_race_interstellar_probe_on_completion_header": {
   "en": "Our probe sails beyond the Sun",
   "ja": "我々の探査機が太陽圏を越える"
@@ -3607,25 +3803,37 @@
   "en": "Signal From the Stars",
   "ja": "星々からの信号"
  },
+ "je_space_race_interstellar_results_lost_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with the probe #b lost in flight#!",
+  "ja": "$concept_journal_entry$は、探査機が#b 飛行中に失われた#!まま終了しました"
+ },
+ "je_space_race_interstellar_results_lost_header": {
+  "en": "Probe Lost",
+  "ja": "探査機の喪失"
+ },
  "je_space_race_interstellar_results_on_completion_header": {
   "en": "Our probe sends back its findings",
   "ja": "我々の探査機が観測結果を送ってきた"
+ },
+ "je_space_race_interstellar_results_on_lost_header": {
+  "en": "Our probe falls silent in flight",
+  "ja": "我々の探査機が飛行中に沈黙した"
  },
  "je_space_race_interstellar_results_outcome_header": {
   "en": "What the probe finds is yet to be known",
   "ja": "探査機が何を見つけるかは、まだ分からない"
  },
  "je_space_race_interstellar_results_outcome_tt": {
-  "en": "After 132 months in transit, the probe transmits its first scientific data. What it finds is uncertain: dead worlds, astrophysical wonders, anomalous signals, or even, rarely, contact. Whatever the discovery is, it will reshape our research and our place in the world.",
-  "ja": "132か月の航行を経て、探査機が最初の科学データを送信する。何が見つかるかは不確かだ。死んだ世界、天体物理学上の驚異、異常な信号、そして稀には接触さえあるかもしれない。発見が何であれ、それは我が国の研究と世界における立場を一変させるだろう。"
+  "en": "When its transit ends, the probe transmits its first scientific data. What it finds is uncertain: dead worlds, astrophysical wonders, anomalous signals, or even, rarely, contact. Whatever the discovery is, it will reshape our research and our place in the world.",
+  "ja": "航行が終わると、探査機が最初の科学データを送信する。何が見つかるかは不確かだ。死んだ世界、天体物理学上の驚異、異常な信号、そして稀には接触さえあるかもしれない。発見が何であれ、それは我が国の研究と世界における立場を一変させるだろう。"
  },
  "je_space_race_interstellar_results_reason": {
   "en": "Our interstellar probe is transmitting data from the void between stars. The results could reshape our understanding of the universe.",
   "ja": "我々の恒星間探査機が、星々の間の虚空からデータを送信している。その結果は、宇宙に対する我々の理解を一変させるかもしれない。"
  },
  "je_space_race_interstellar_results_status": {
-  "en": "Our probe is en route to Alpha Centauri. At best speed, the journey will take five to six years. Electromagnetic transmissions must then cross 4.37 light-years back to Earth. We wait.",
-  "ja": "我々の探査機はアルファ・ケンタウリへ向かっている。最高速度でも、旅には5年から6年かかる。その後、電磁波による送信は4.37光年を越えて地球へ戻ってこなければならない。我々は待つ。"
+  "en": "Our probe is on its way to another star. The crossing takes years, and its signal takes years more to come back. We wait.",
+  "ja": "我々の探査機は別の恒星へ向かっている。航行には数年かかり、その信号が戻ってくるまでにさらに数年かかる。我々は待つ。"
  },
  "je_space_race_invalid_conclusion_desc": {
   "en": "The $concept_journal_entry$ ended when the Space Race game rule was switched off",
@@ -3662,6 +3870,10 @@
  "je_space_race_mars_landing_first_outcome_tt": {
   "en": "The first crewed Mars landing is the achievement of the century. [concept_prestige], research speed, and [concept_cultural_pull] all leap forward.",
   "ja": "初の有人火星着陸は、世紀の偉業である。[concept_prestige]、研究速度、[concept_cultural_pull]がいずれも飛躍的に伸びる。"
+ },
+ "je_space_race_mars_landing_frozen_status": {
+  "en": "Frozen at #v [ROOT.GetCountry.MakeScope.ScriptValue('sr_disp_progress_frac_mars_landing')|%0]#!. We are no longer a recognized country, so the Mars landing has stopped where it stood. When we are recognized again, it resumes from there.",
+  "ja": "#v [ROOT.GetCountry.MakeScope.ScriptValue('sr_disp_progress_frac_mars_landing')|%0]#!で凍結。我が国は承認された国ではなくなったため、火星着陸はその地点で停止しています。再び承認されると、そこから再開します。"
  },
  "je_space_race_mars_landing_on_completion_header": {
   "en": "Humanity walks on Mars",
@@ -3746,6 +3958,10 @@
  "je_space_race_moon_landing_first_outcome_tt": {
   "en": "Boots on lunar regolith, broadcast worldwide, becomes the defining national achievement of the era. Massive [concept_prestige], research [concept_throughput], and [concept_cultural_pull] follow.",
   "ja": "月のレゴリスを踏みしめる姿は世界中に放送され、時代を象徴する国家的偉業となる。莫大な[concept_prestige]、研究[concept_throughput]、[concept_cultural_pull]がもたらされる。"
+ },
+ "je_space_race_moon_landing_frozen_status": {
+  "en": "Frozen at #v [ROOT.GetCountry.MakeScope.ScriptValue('sr_disp_progress_frac_moon_landing')|%0]#!. We are no longer a recognized country, so the Moon landing has stopped where it stood. When we are recognized again, it resumes from there.",
+  "ja": "#v [ROOT.GetCountry.MakeScope.ScriptValue('sr_disp_progress_frac_moon_landing')|%0]#!で凍結。我が国は承認された国ではなくなったため、月面着陸はその地点で停止しています。再び承認されると、そこから再開します。"
  },
  "je_space_race_moon_landing_on_completion_header": {
   "en": "Humanity walks on the Moon",
@@ -3835,6 +4051,10 @@
   "en": "Putting the first spacecraft into orbit reframes our nation as the leading scientific power. [concept_prestige], innovation, and [concept_cultural_pull] all surge.",
   "ja": "初の宇宙船を軌道に乗せることで、我が国は科学の先導国として位置づけ直される。[concept_prestige]、革新、[concept_cultural_pull]がいずれも急上昇する。"
  },
+ "je_space_race_orbital_frozen_status": {
+  "en": "Frozen at #v [ROOT.GetCountry.MakeScope.ScriptValue('sr_disp_progress_frac_orbital')|%0]#!. We are no longer a recognized country, so the orbital flight has stopped where it stood. When we are recognized again, it resumes from there.",
+  "ja": "#v [ROOT.GetCountry.MakeScope.ScriptValue('sr_disp_progress_frac_orbital')|%0]#!で凍結。我が国は承認された国ではなくなったため、軌道飛行はその地点で停止しています。再び承認されると、そこから再開します。"
+ },
  "je_space_race_orbital_on_completion_header": {
   "en": "Our spacecraft circles the Earth",
   "ja": "我々の宇宙船が地球を周回する"
@@ -3918,6 +4138,10 @@
  "je_space_race_probe_first_outcome_tt": {
   "en": "Returning the first interplanetary data is a generational scientific coup. Our research culture surges and our [concept_prestige] carries the discovery.",
   "ja": "惑星間から初のデータを持ち帰ることは、世代に一度の科学的快挙である。我が国の研究文化は急伸し、[concept_prestige]がその発見を支える。"
+ },
+ "je_space_race_probe_frozen_status": {
+  "en": "Frozen at #v [ROOT.GetCountry.MakeScope.ScriptValue('sr_disp_progress_frac_probe')|%0]#!. We are no longer a recognized country, so the deep-space probe has stopped where it stood. When we are recognized again, it resumes from there.",
+  "ja": "#v [ROOT.GetCountry.MakeScope.ScriptValue('sr_disp_progress_frac_probe')|%0]#!で凍結。我が国は承認された国ではなくなったため、深宇宙探査機はその地点で停止しています。再び承認されると、そこから再開します。"
  },
  "je_space_race_probe_on_completion_header": {
   "en": "Our probe sends back data from another world",
@@ -4054,6 +4278,10 @@
  "je_space_race_suborbital_first_outcome_tt": {
   "en": "Our nation will be remembered as the first to touch space. The flight brings a propaganda coup for a generation, faster innovation and a strong pull on the world's imagination.",
   "ja": "我が国は、宇宙に最初に触れた国として記憶されるだろう。この飛行は、一世代にわたる宣伝上の大成功、革新の加速、世界の想像力への強い訴求力をもたらす。"
+ },
+ "je_space_race_suborbital_frozen_status": {
+  "en": "Frozen at #v [ROOT.GetCountry.MakeScope.ScriptValue('sr_disp_progress_frac_suborbital')|%0]#!. We are no longer a recognized country, so the suborbital flight has stopped where it stood. When we are recognized again, it resumes from there.",
+  "ja": "#v [ROOT.GetCountry.MakeScope.ScriptValue('sr_disp_progress_frac_suborbital')|%0]#!で凍結。我が国は承認された国ではなくなったため、サブオービタル飛行はその地点で停止しています。再び承認されると、そこから再開します。"
  },
  "je_space_race_suborbital_on_completion_header": {
   "en": "We have flown to the edge of space",
@@ -6908,8 +7136,8 @@
   "ja": "Timeline Extendedウィンドウの宇宙開発競争タブは、我々の最初のマイルストーンから開きます。マイルストーンが進行中かどうかにかかわらず、開いたままです。宇宙開発国セクションには、我々の計画に続いて、競争に参加する他のすべての国が、進捗の先行している順に表示されます。計画の行と同様に、各項目は達成すると点灯、進行中は半点灯、それ以外は薄く表示されます。各国の行には、進行中の最も先行したマイルストーンとその進捗が表示されます。我々自身の進捗は正確です。ライバルの進捗は推定で、ライバル一覧と同じ幅で示されます。他の国の一覧は、毎月の初めに作り直されます。"
  },
  "je_space_race_widget_how_programme": {
-  "en": "The row at the foot of the overview is the whole program. Hover over its heading for what lit, half-lit and faint mean. Each entry appears in the journal once the one before it is finished and its technology is researched. Finishing the Interstellar Probe opens Interstellar Probe: Awaiting Data, which counts down the probe's 132-month transit. Nothing hurries the probe. The probe and its wait share one icon in the row. The icon changes when the probe is launched, and again when its data arrives.",
-  "ja": "概要の下にある行が計画全体です。見出しにカーソルを合わせると、点灯、半点灯、薄い表示の意味がわかります。各項目は、前の項目が完了し、その技術が研究済みになるとジャーナルに現れます。恒星間探査機を完了すると、探査機の132か月の航行をカウントダウンする恒星間探査機：データ待ちが始まります。探査機を急がせる手段はありません。探査機とその待機は、行の中で1つのアイコンを共有します。アイコンは探査機の打ち上げ時と、データの到着時に変わります。"
+  "en": "The row at the foot of the overview is the whole program. Hover over its heading for what lit, half-lit and faint mean. Each entry appears in the journal once the one before it is finished and its technology is researched. Finishing the Interstellar Probe opens Interstellar Probe: Awaiting Data, which counts down the probe's transit: 132 months to Alpha Centauri or Proxima b, 185 to Tau Ceti, 25% less on the antimatter drive. Nothing hurries the probe. The probe and its wait share one icon in the row. The icon changes when the probe is launched, and again when its data arrives.",
+  "ja": "概要の下にある行が計画全体です。見出しにカーソルを合わせると、点灯、半点灯、薄い表示の意味がわかります。各項目は、前の項目が完了し、その技術が研究済みになるとジャーナルに現れます。恒星間探査機を完了すると、探査機の航行をカウントダウンする恒星間探査機：データ待ちが始まります。航行期間は、アルファ・ケンタウリまたはプロキシマbまで132か月、タウ・セティまで185か月で、反物質ドライブなら25%短縮されます。探査機を急がせる手段はありません。探査機とその待機は、行の中で1つのアイコンを共有します。アイコンは探査機の打ち上げ時と、データの到着時に変わります。"
  },
  "je_space_race_widget_how_rivals": {
   "en": "Rivals lists every other power running the same milestone and moving it, furthest along first. It lists players, and AI powers in the top three of the world ranking. An AI power outside the top three can hold a program that never advances. Therefore, such a power is left out. Each rival gets an estimate of its progress: a band around a marker. Programs are announced, but their schedules are not. The band is ±25% of the goal, and the true figure is always inside it. The marker's place in the band is drawn again once a year. An intelligence network in the rival's country narrows the band to ±10% at strength 50 and ±5% at 75. The list is drawn afresh at the start of each month.",
@@ -8152,12 +8380,12 @@
   "ja": "#bold 恒星間探査機#! — [Country.GetCustom('sr_power_prog_interstellar')]"
  },
  "je_space_race_widget_prog_interstellar_1": {
-  "en": "#bold Interstellar Probe#! — $sr_prog_state_running$\\nOnce launched, the probe coasts for 132 months before its data reaches us.",
-  "ja": "#bold 恒星間探査機#! — $sr_prog_state_running$\\n打ち上げ後、探査機はデータが我々に届くまで132か月航行する。"
+  "en": "#bold Interstellar Probe#! — $sr_prog_state_running$\\nOnce launched, the probe coasts for 99 to 185 months, by its drive and target, before its data reaches us.",
+  "ja": "#bold 恒星間探査機#! — $sr_prog_state_running$\\n打ち上げ後、探査機は推進方式と目標に応じて99〜185か月航行し、その後にデータが我々に届く。"
  },
  "je_space_race_widget_prog_interstellar_1_ni": {
-  "en": "#bold Interstellar Probe#! — $sr_prog_state_running$\\nOnce launched, the probe coasts for 132 months before its data comes back.",
-  "ja": "#bold 恒星間探査機#! — $sr_prog_state_running$\\n打ち上げ後、探査機はデータが戻るまで132か月航行する。"
+  "en": "#bold Interstellar Probe#! — $sr_prog_state_running$\\nOnce launched, the probe coasts for 99 to 185 months, by its drive and target, before its data comes back.",
+  "ja": "#bold 恒星間探査機#! — $sr_prog_state_running$\\n打ち上げ後、探査機は推進方式と目標に応じて99〜185か月航行し、その後にデータが戻る。"
  },
  "je_space_race_widget_prog_interstellar_2": {
   "en": "#bold Interstellar Probe#! — #bold;yellow launched, awaiting data#!\\nIts data reaches us in [Country.MakeScope.ScriptValue('sr_interstellar_months_left')|0] months.",
@@ -8168,12 +8396,16 @@
   "ja": "#bold 恒星間探査機#! — #bold;yellow 打ち上げ済み、データ待ち#!\\nそのデータは[Country.MakeScope.ScriptValue('sr_interstellar_months_left')|0]か月後に戻る。"
  },
  "je_space_race_widget_prog_interstellar_3": {
-  "en": "#bold Interstellar Probe#! — $sr_prog_state_signal_received$",
-  "ja": "#bold 恒星間探査機#! — $sr_prog_state_signal_received$"
+  "en": "#bold Interstellar Probe#! — $sr_prog_state_signal_received$[AddLocalizationIf(Country.MakeScope.Var('sr_probe_lost').IsSet, 'je_space_race_widget_prog_interstellar_lost')]",
+  "ja": "#bold 恒星間探査機#! — $sr_prog_state_signal_received$[AddLocalizationIf(Country.MakeScope.Var('sr_probe_lost').IsSet, 'je_space_race_widget_prog_interstellar_lost')]"
  },
  "je_space_race_widget_prog_interstellar_3_ni": {
-  "en": "#bold Interstellar Probe#! — $sr_power_state_data_received$",
-  "ja": "#bold 恒星間探査機#! — $sr_power_state_data_received$"
+  "en": "#bold Interstellar Probe#! — $sr_power_state_data_received$[AddLocalizationIf(Country.MakeScope.Var('sr_probe_lost').IsSet, 'je_space_race_widget_prog_interstellar_lost')]",
+  "ja": "#bold 恒星間探査機#! — $sr_power_state_data_received$[AddLocalizationIf(Country.MakeScope.Var('sr_probe_lost').IsSet, 'je_space_race_widget_prog_interstellar_lost')]"
+ },
+ "je_space_race_widget_prog_interstellar_lost": {
+  "en": " (lost in flight: its data never came)",
+  "ja": "（飛行中に失われた：データは届かなかった）"
  },
  "je_space_race_widget_prog_mars_landing": {
   "en": "#bold Mars Landing#! — [Country.GetCustom('sr_prog_mars_landing')]",
@@ -8236,8 +8468,8 @@
   "ja": "#v [Country.MakeScope.ScriptValue('sr_progress_interstellar_probe_value')|0]#! / [Country.MakeScope.ScriptValue('sr_interstellar_probe_goal')|0] (+[Country.MakeScope.ScriptValue('sr_pace_rate_interstellar_probe')|1]/月)"
  },
  "je_space_race_widget_progress_interstellar_results": {
-  "en": "#v [Country.MakeScope.ScriptValue('sr_interstellar_transit_value')|0]#! / 132 months",
-  "ja": "#v [Country.MakeScope.ScriptValue('sr_interstellar_transit_value')|0]#! / 132か月"
+  "en": "#v [Country.MakeScope.ScriptValue('sr_interstellar_transit_value')|0]#! / [Country.MakeScope.ScriptValue('sr_interstellar_transit_goal')|0] months",
+  "ja": "#v [Country.MakeScope.ScriptValue('sr_interstellar_transit_value')|0]#! / [Country.MakeScope.ScriptValue('sr_interstellar_transit_goal')|0]か月"
  },
  "je_space_race_widget_progress_mars_landing": {
   "en": "#v [Country.MakeScope.ScriptValue('sr_progress_mars_landing_value')|0]#! / [Country.MakeScope.ScriptValue('sr_mars_landing_goal')|0] (+[Country.MakeScope.ScriptValue('sr_pace_rate_mars_landing')|1]/mo)",
@@ -10839,6 +11071,10 @@
   "en": "  #bold If it carries:#! the veto leaves voluntary partial sanctions, with milder penalties. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_un_terms_sanctions_tt #bold Its terms#!#!",
   "ja": "  #bold 可決された場合：#! 拒否権により、罰則の軽い任意の部分的制裁にとどまります。#tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_un_terms_sanctions_tt #bold 条件#!#!"
  },
+ "je_un_chamber_conseq_seabed_conservation": {
+  "en": "  #bold If it carries:#! a party takes no new seabed licenses in a basin whose fishing cost is over 5%. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_un_terms_seabed_conservation_tt #bold Its terms#!#!",
+  "ja": "  #bold 可決された場合：#! 締約国は、漁業の損失が5%を超える海盆で新たな海底ライセンスを取得しません。#tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_un_terms_seabed_conservation_tt #bold 条項#!#!"
+ },
  "je_un_chamber_conseq_space": {
   "en": "  #bold If it carries:#! the Space Cooperation Resolution binds its parties and founds UNOOSA. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_un_terms_space_tt #bold Its terms#!#!",
   "ja": "  #bold 可決された場合：#! 宇宙協力決議が締約国を拘束し、UNOOSAが設立されます。#tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_un_terms_space_tt #bold 条件#!#!"
@@ -10910,6 +11146,10 @@
  "je_un_chamber_conv_refugee": {
   "en": "#tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_un_chamber_conv_refugee_tt #bold $je_un_conv_name_refugee$#!#!",
   "ja": "#tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_un_chamber_conv_refugee_tt #bold $je_un_conv_name_refugee$#!#!"
+ },
+ "je_un_chamber_conv_seabed_conservation": {
+  "en": "#tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_un_chamber_conv_seabed_conservation_tt #bold $je_un_conv_name_seabed_conservation$#!#!",
+  "ja": "#tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_un_chamber_conv_seabed_conservation_tt #bold $je_un_conv_name_seabed_conservation$#!#!"
  },
  "je_un_chamber_conv_space": {
   "en": "#tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_un_chamber_conv_space_tt #bold $je_un_conv_name_space$#!#!",
@@ -11234,6 +11474,10 @@
  "je_un_chamber_docket_last_17": {
   "en": "Last taken up, #v [GetGlobalVariable('un_dkt_last_age').GetValue|0]#! month(s) ago: #bold a colony in space seized or destroyed by [GetGlobalVariable('un_dkt_last_subject').GetCountry.GetName]#!, and the Convention on the Settlement of Outer Space.",
   "ja": "直近の議題（#v [GetGlobalVariable('un_dkt_last_age').GetValue|0]#!か月前）：#bold [GetGlobalVariable('un_dkt_last_subject').GetCountry.GetName]による宇宙空間の植民地の奪取または破壊#!と、宇宙空間の入植に関する条約。"
+ },
+ "je_un_chamber_docket_last_18": {
+  "en": "Last taken up, #v [GetGlobalVariable('un_dkt_last_age').GetValue|0]#! month(s) ago: #bold a seabed basin whose fishing cost passed 5%#!, and the Deep Seabed Conservation Convention.",
+  "ja": "前回の取り上げは#v [GetGlobalVariable('un_dkt_last_age').GetValue|0]#!か月前：#bold 漁業の損失が5%を超えた海底の海盆#!と、深海底保全条約。"
  },
  "je_un_chamber_docket_last_2": {
   "en": "Last taken up, #v [GetGlobalVariable('un_dkt_last_age').GetValue|0]#! month(s) ago: #bold a war of aggression#! waged by [GetGlobalVariable('un_dkt_last_subject').GetCountry.GetName].",
@@ -12023,6 +12267,10 @@
   "en": "We do not already enforce a sanctions regime, and a rival's record supports sanctions (case strength 50 or more)",
   "ja": "我が国がまだ制裁体制を執行しておらず、ライバル国の記録が制裁を裏付けている（案件の強さが50以上）"
  },
+ "je_un_chamber_propose_need_seabed_conservation": {
+  "en": "The Deep Seabed Conservation Convention is not already in force",
+  "ja": "深海底保全条約がまだ発効していない"
+ },
  "je_un_chamber_propose_need_space": {
   "en": "The space cooperation program is not already in force",
   "ja": "宇宙協力計画がまだ発効していない"
@@ -12527,6 +12775,14 @@
   "en": "#tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_un_chamber_propose_topic_sanctions_tt #bold International Sanctions#!#!",
   "ja": "#tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_un_chamber_propose_topic_sanctions_tt #bold 国際制裁#!#!"
  },
+ "je_un_chamber_propose_topic_seabed_conservation": {
+  "en": "#tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_un_chamber_propose_topic_seabed_conservation_tt #bold $je_un_conv_name_seabed_conservation$#!#!",
+  "ja": "#tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_un_chamber_propose_topic_seabed_conservation_tt #bold $je_un_conv_name_seabed_conservation$#!#!"
+ },
+ "je_un_chamber_propose_topic_seabed_conservation_tt": {
+  "en": "Founds the International Seabed Authority (ISA).\\n\\n$je_un_terms_seabed_conservation_tt$\\n\\n$je_un_chamber_raised_seabed_conservation$",
+  "ja": "国際海底機構（ISA）を設立します。\\n\\n$je_un_terms_seabed_conservation_tt$\\n\\n$je_un_chamber_raised_seabed_conservation$"
+ },
  "je_un_chamber_propose_topic_space": {
   "en": "#tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_un_chamber_propose_topic_space_tt #bold $je_un_conv_name_space$#!#!",
   "ja": "#tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_un_chamber_propose_topic_space_tt #bold $je_un_conv_name_space$#!#!"
@@ -12594,6 +12850,10 @@
  "je_un_chamber_raised_physical_protection": {
   "en": "The docket also offers it, as Assembly business, once nuclear warheads have gone missing anywhere in the world.",
   "ja": "議事日程は、世界のどこかで核弾頭が行方不明になった後に、総会の案件としてこれを提示します。"
+ },
+ "je_un_chamber_raised_seabed_conservation": {
+  "en": "The docket also offers it, to a coastal member, when a seabed basin's fishing cost first passes 5%.",
+  "ja": "海底の海盆で漁業の損失が初めて5%を超えたとき、議事予定は沿岸の加盟国にもこれを提案します。"
  },
  "je_un_chamber_raised_space": {
   "en": "The docket also offers it when humanity first lands on the Moon or founds a colony.",
@@ -13079,6 +13339,10 @@
   "en": "#bold [concept_un_sanctions]#! (Resolution No. [THIS.Var('un_res_seq').GetValue|0])",
   "ja": "#bold [concept_un_sanctions]#!（決議第[THIS.Var('un_res_seq').GetValue|0]号）"
  },
+ "je_un_chamber_topic_seabed_conservation": {
+  "en": "#bold Deep Seabed Conservation Convention#! (Resolution No. [THIS.Var('un_res_seq').GetValue|0])",
+  "ja": "#bold 深海底保全条約#!（決議第[THIS.Var('un_res_seq').GetValue|0]号）"
+ },
  "je_un_chamber_topic_space": {
   "en": "#bold International Space Cooperation#! (Resolution No. [THIS.Var('un_res_seq').GetValue|0])",
   "ja": "#bold 国際宇宙協力#!（決議第[THIS.Var('un_res_seq').GetValue|0]号）"
@@ -13238,6 +13502,10 @@
  "je_un_conv_name_refugee": {
   "en": "International Refugee Resolution",
   "ja": "国際難民決議"
+ },
+ "je_un_conv_name_seabed_conservation": {
+  "en": "Deep Seabed Conservation Convention",
+  "ja": "深海底保全条約"
  },
  "je_un_conv_name_space": {
   "en": "International Space Cooperation",
@@ -13835,6 +14103,10 @@
   "en": "      #lore refused to table the outer-space convention: it keeps its fleets' hands free#!",
   "ja": "      #lore 宇宙空間に関する条約の提出を拒否した：自国の艦隊の手を縛られないため#!"
  },
+ "je_un_led_reason_1441": {
+  "en": "      #lore refused to table the seabed convention: it keeps the seabed open to its licenses#!",
+  "ja": "      #lore 海底条約の提案を拒否した。自国のライセンスのために海底を開放したままにしている#!"
+ },
  "je_un_led_reason_15": {
   "en": "      #lore a member dropped the embargo the Assembly imposed#!",
   "ja": "      #lore 加盟国が、総会の課した禁輸を取り下げた#!"
@@ -14183,6 +14455,10 @@
   "en": "        International Refugee Resolution",
   "ja": "        国際難民決議"
  },
+ "je_un_led_topic_seabed_conservation": {
+  "en": "        Deep Seabed Conservation Convention",
+  "ja": "        深海底保全条約"
+ },
  "je_un_led_topic_space": {
   "en": "        International Space Cooperation",
   "ja": "        国際宇宙協力"
@@ -14262,6 +14538,10 @@
  "je_un_ov_agency_incb_tt": {
   "en": "#b INCB#!: International Narcotics Control Board, for the Single Convention on Narcotic Drugs[SelectLocalization( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_agency_incb'), '(CFixedPoint)1' ), 'je_un_ov_agency_founded', 'je_un_ov_agency_not_founded' )]\\n#tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_un_terms_narcotics #bold Its terms#!#!",
   "ja": "#b INCB#!：麻薬に関する単一条約のための国際麻薬統制委員会[SelectLocalization( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_agency_incb'), '(CFixedPoint)1' ), 'je_un_ov_agency_founded', 'je_un_ov_agency_not_founded' )]\\n#tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_un_terms_narcotics #bold その条件#!#!"
+ },
+ "je_un_ov_agency_isa_tt": {
+  "en": "#b ISA#!: the International Seabed Authority, for the Deep Seabed Conservation Convention[SelectLocalization( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_agency_isa'), '(CFixedPoint)1' ), 'je_un_ov_agency_founded', 'je_un_ov_agency_not_founded' )]\\n#tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_un_terms_seabed_conservation #bold Its terms#!#!",
+  "ja": "#b ISA#!：国際海底機構。深海底保全条約のためのもの[SelectLocalization( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_agency_isa'), '(CFixedPoint)1' ), 'je_un_ov_agency_founded', 'je_un_ov_agency_not_founded' )]\\n#tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_un_terms_seabed_conservation #bold 条項#!#!"
  },
  "je_un_ov_agency_itlos_tt": {
   "en": "#b ITLOS#!: tribunal for the Convention on the Law of the Sea[SelectLocalization( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_agency_itlos'), '(CFixedPoint)1' ), 'je_un_ov_agency_founded', 'je_un_ov_agency_not_founded' )]\\n#tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_un_terms_law_of_sea #bold Its terms#!#!",
@@ -15184,8 +15464,8 @@
   "ja": "$je_un_terms_condemn$\\n\\n#lore これに加えて、あらゆる[concept_un_resolution]が提案国と加盟国にもたらすもの。#!"
  },
  "je_un_terms_court_referral": {
-  "en": "#bold Carried:#! the [concept_un_world_court] rules about a month later, on the odds as they stand then. The case is dropped if the state has changed hands or become the holder's capital.\\n#bold For the claimant#!, the holder must choose. Comply: the state passes to the claimant, the holder gains 2 standing and #G 10#! [concept_relations] with it, and the International Court of Justice is founded. Defy (not open to a holder that voted for the referral): the holder loses 5 standing and 20 relations with the claimant, and gains a [Concept('concept_un_defiance_record', 'defiance record')] of 6. The defiance also costs the UN credibility, and the holder carries for five years:\\n[GetStaticModifier('un_court_defiance_modifier').GetDesc]\\nFor ten years after a defiance, the claimant may move for a military mandate over the region without the usual case.\\n#bold For the holder#!: the claimant's claim on the region is withdrawn, and for twenty years every [concept_diplomatic_play] in which it presses a goal to take a state in that region costs it 10 [concept_infamy], scaled.\\n#bold Vetoed:#! the court gives an advisory opinion, the [Concept('concept_un_graduated_form', 'graduated form')] of a ruling. Nothing changes hands, but an opinion against the holder costs it 2 standing.\\n$je_un_terms_scaled$",
-  "ja": "#bold 可決：#! [concept_un_world_court]は約1か月後に、その時点のオッズに基づいて裁定を下します。州の保有国が変わった場合、または保有国の首都になった場合、案件は取り下げられます。\\n#bold 請求国にとって#!、保有国は選択を迫られます。従う場合：州は請求国に移り、保有国は国際的地位を2得て、請求国との[concept_relations]を#G 10#!得て、国際司法裁判所が設立されます。従わない場合（付託に賛成した保有国は選べません）：保有国は国際的地位を5、請求国との関係を20失い、[Concept('concept_un_defiance_record', '違反の記録')]が6増えます。違反は国連の信頼性も損ない、保有国は5年間以下を負います。\\n[GetStaticModifier('un_court_defiance_modifier').GetDesc]\\n違反の後10年間、請求国は通常の案件なしに、その地域に対する軍事行動の承認を求める動議を提出できます。\\n#bold 保有国にとって#!：その地域に対する請求国の領有権主張は取り下げられ、20年間、その地域の州を奪う目標を主張するすべての[concept_diplomatic_play]で、保有国は[concept_infamy]を10負担します（スケール）。\\n#bold 拒否権行使：#! 裁判所は勧告的意見を出します。これは裁定の[Concept('concept_un_graduated_form', '段階的形態')]です。何も移りませんが、保有国に不利な意見は国際的地位を2失わせます。\\n$je_un_terms_scaled$"
+  "en": "#bold Carried:#! the [concept_un_world_court] rules about a month later, on the odds as they stand then. The case is dropped if the state has changed hands or become the holder's capital.\\n#bold For the claimant#!, the holder must choose. Comply: the state passes to the claimant, the holder gains 2 standing and #G 10#! [concept_relations] with it, and the International Court of Justice is founded. Defy (not open to a holder that voted for the referral): the holder loses 5 standing and 20 relations with the claimant, and gains a [Concept('concept_un_defiance_record', 'defiance record')] of 6. The defiance also costs the UN credibility, and the holder carries for five years:\\n[GetStaticModifier('un_court_defiance_modifier').GetDesc]\\nFor ten years after a defiance, the claimant may move for a military mandate over the region without the usual case.\\n#bold A holder that is another country's subject#! needs its overlord's consent to comply. An overlord that forbids the cession takes the costs of the defiance in the holder's place. The mandate still opens against the holder.\\n#bold For the holder#!: the claimant's claim on the region is withdrawn, and for twenty years every [concept_diplomatic_play] in which it presses a goal to take a state in that region costs it 10 [concept_infamy], scaled.\\n#bold Vetoed:#! the court gives an advisory opinion, the [Concept('concept_un_graduated_form', 'graduated form')] of a ruling. Nothing changes hands, but an opinion against the holder costs it 2 standing.\\n$je_un_terms_scaled$",
+  "ja": "#bold 可決：#! [concept_un_world_court]は約1か月後に、その時点のオッズに基づいて裁定を下します。州の保有国が変わった場合、または保有国の首都になった場合、案件は取り下げられます。\\n#bold 請求国にとって#!、保有国は選択を迫られます。従う場合：州は請求国に移り、保有国は国際的地位を2得て、請求国との[concept_relations]を#G 10#!得て、国際司法裁判所が設立されます。従わない場合（付託に賛成した保有国は選べません）：保有国は国際的地位を5、請求国との関係を20失い、[Concept('concept_un_defiance_record', '違反の記録')]が6増えます。違反は国連の信頼性も損ない、保有国は5年間以下を負います。\\n[GetStaticModifier('un_court_defiance_modifier').GetDesc]\\n違反の後10年間、請求国は通常の案件なしに、その地域に対する軍事行動の承認を求める動議を提出できます。\\n#bold 他国の従属国である保有国#!が従うには、宗主国の同意が必要です。割譲を禁じた宗主国は、保有国に代わって違反の負担を負います。軍事行動の承認は、引き続き保有国に対して開かれます。\\n#bold 保有国にとって#!：その地域に対する請求国の領有権主張は取り下げられ、20年間、その地域の州を奪う目標を主張するすべての[concept_diplomatic_play]で、保有国は[concept_infamy]を10負担します（スケール）。\\n#bold 拒否権行使：#! 裁判所は勧告的意見を出します。これは裁定の[Concept('concept_un_graduated_form', '段階的形態')]です。何も移りませんが、保有国に不利な意見は国際的地位を2失わせます。\\n$je_un_terms_scaled$"
  },
  "je_un_terms_court_referral_tt": {
   "en": "$je_un_terms_court_referral$\\n\\n#lore Plus what every [concept_un_resolution] brings its proposer and the members.#!",
@@ -15398,6 +15678,14 @@
  "je_un_terms_scaled": {
   "en": "#lore Shown at ×1. Terms marked scaled follow [concept_un_enforcement].#!",
   "ja": "#lore ×1で表示。「スケール」と記された条件は[concept_un_enforcement]に従います。#!"
+ },
+ "je_un_terms_seabed_conservation": {
+  "en": "#bold Every party#! (scaled):\\n[GetStaticModifier('un_seabed_conservation_modifier').GetDesc]\\n#bold A party, in a seabed basin whose fishing cost is over 5%#! (not scaled): from the next sharing it has no claim weight there, and no floor keeps its unused claims. It takes #R no new licenses#! in that basin. Its built levels keep their licenses. It cannot lease claims there, either way. A basin is judged once a year, at the sharing.",
+  "ja": "#bold すべての締約国#!（スケール）：\\n[GetStaticModifier('un_seabed_conservation_modifier').GetDesc]\\n#bold 漁業の損失が5%を超える海盆における締約国#!（スケールなし）：次回の配分から、そこでの権利主張の重みを失い、未使用の権利主張を守る下限もなくなります。その海盆では#R 新たなライセンスを取得できません#!。建設済みのレベルは、ライセンスを保持します。また、そこで権利主張を貸すことも借りることもできません。海盆の判定は年に1度、配分時に行われます。"
+ },
+ "je_un_terms_seabed_conservation_tt": {
+  "en": "$je_un_terms_seabed_conservation$\\n\\n#lore Plus what every [concept_un_resolution] brings its proposer and the members.#!",
+  "ja": "$je_un_terms_seabed_conservation$\\n\\n#lore これに加えて、あらゆる[concept_un_resolution]が提案国と加盟国にもたらすもの。#!"
  },
  "je_un_terms_space": {
   "en": "#bold Every party#! (scaled):\\n[GetStaticModifier('un_space_partnership_modifier').GetDesc]\\nOnce a party has finished the [concept_space_race], its progress bonus counts toward its commercial space dividend instead.\\n#bold The leader#! (scaled): a party with as many of the eight main [Concept('concept_space_milestone','milestones')] as any country in the world, members or not, once that is three or more:\\n[GetStaticModifier('un_regime_space_leader_modifier').GetDesc]\\n#bold A laggard#! (scaled): a party three or more milestones behind:\\n[GetStaticModifier('un_regime_space_laggard_modifier').GetDesc]\\n#bold A party with an $building_orbital_battlestation$#! (scaled). The treaty condemns the battlestation but does not forbid it:\\n[GetStaticModifier('un_regime_space_weapon_modifier').GetDesc]\\n$je_un_terms_scaled$",

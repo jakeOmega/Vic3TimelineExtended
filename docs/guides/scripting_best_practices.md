@@ -1068,6 +1068,30 @@ var:st_res_<good>_buy_thr <= st_res_<good>_policy_buy_up_limit
 
 Same number of script values, and the rule stays in `is_valid` where a disabled button can explain itself, rather than leaking into a `.gui` expression.
 
+## A Large Number Wraps: No `round`, `floor` or `ceiling` on Money, and Divide Before You Multiply
+
+`round = yes` turns the value into a signed 32-bit whole number, so a figure past ±2,147,483,647 wraps, with nothing
+in the log. The engine's values themselves hold far more, about ±9.2×10^13 (64 bits at five decimals), and a product
+wraps only there.
+
+Read in game on 2026-12-20, in a country whose GDP was £1,557,330,147,889:
+
+| Value | Should be | Read |
+|---|---|---|
+| `gdp × 0.03`, rounded (Plan a New Capital) | 46,719,904,437 | −524,735,819 |
+| `gdp × −0.002`, rounded (a banking tool's cost) | −3,114,660,296 | +1,180,307,000 |
+| `gdp × 0.5`, not rounded | 778,665,073,944 | 778,665,073,944 |
+| `gdp × 200 ÷ 10000` (the Swap Line's limit) | 31,146,602,958 | −5,746,885,190 |
+
+So some costs paid the player, and a refund charged them. The rules:
+
+- **Never round a sum of money.** `add_treasury` takes a fraction and `|D` shows none. `floor` and `ceiling` were not
+  read, and are treated the same.
+- To round to a step, divide by the step first, as the construction budget does (÷ 1000, `round`, × 1000).
+- With a large figure, divide first and multiply last (`gdp ÷ 10000 × bp`).
+
+`test_money_rounding.py` fails on a script value that is a share of GDP or income and rounds it whole.
+
 ## Repeated `min` / `max` in a script value are sequential clamps
 
 `min` and `max` are applied in the order they appear, clamping the running total each time, so repeating `max` is how you write "take the smallest of these". `value = A  max = B  max = C  min = 0` is `clamp(min(A, B, C), 0, ∞)`. Vanilla does it (`common/script_values/negotiation_values.txt`). Order matters relative to the arithmetic: a `multiply = -1` **after** `min = 0` negates the clamped result, which is the clean way to turn a "how much can I move" magnitude into a signed negative rate.

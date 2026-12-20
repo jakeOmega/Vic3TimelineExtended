@@ -257,7 +257,7 @@
  },
  "law_dirigisme_desc": {
   "en": "The state cultivates national champions, coordinates cartels under supervision, and steers investment for strategic aims, accepting higher concentration to accelerate development.",
-  "de": "Der Staat fördert nationale Vorzeigeunternehmen, koordiniert Kartelle unter Aufsicht und lenkt Investitionen auf strategische Ziele, wobei er höhere Konzentration in Kauf nimmt, um die Entwicklung zu beschleunigen."
+  "de": "Der Staat fördert Nationale Vorzeigekonzerne, koordiniert Kartelle unter Aufsicht und lenkt Investitionen auf strategische Ziele, wobei er höhere Konzentration in Kauf nimmt, um die Entwicklung zu beschleunigen."
  },
  "law_donation_limits": {
   "en": "Donation Limits",
@@ -1408,8 +1408,8 @@
   "de": "Automatisierungspolitik"
  },
  "lawgroup_automation_policy_desc": {
-  "en": "Whether robots and AI may do the work people did, and who gains when they do. [GetLawType('law_robot_tax').GetName] and [GetLawType('law_automation_dividend').GetName] scale with our automated share, now #v [GetPlayer.MakeScope.ScriptValue('te_ap_share_display')|%0]#!: the part of our automatable building levels that run a robotic or AI-managed [concept_production_method]. Under [GetLawType('law_unrestricted_automation').GetName] a rise in the share puts workers out of work. Under [GetLawType('law_robot_tax').GetName] that cost is halved. Last year the share rose #v [GetPlayer.MakeScope.ScriptValue('te_ap_disp_rise_display')|1]#! points.",
-  "de": "Ob Roboter und KI die Arbeit übernehmen dürfen, die Menschen verrichteten, und wer davon profitiert. [GetLawType('law_robot_tax').GetName] und [GetLawType('law_automation_dividend').GetName] skalieren mit unserem Automatisierungsanteil, derzeit #v [GetPlayer.MakeScope.ScriptValue('te_ap_share_display')|%0]#!: dem Anteil unserer automatisierbaren Gebäudestufen, die eine robotische oder KI-verwaltete [concept_production_method] nutzen. Unter [GetLawType('law_unrestricted_automation').GetName] macht ein Anstieg des Anteils Arbeiter arbeitslos. Unter [GetLawType('law_robot_tax').GetName] werden diese Kosten halbiert. Im vergangenen Jahr stieg der Anteil um #v [GetPlayer.MakeScope.ScriptValue('te_ap_disp_rise_display')|1]#! Punkte."
+  "en": "Whether robots and AI may do the work people did, and who gains when they do. [GetLawType('law_robot_tax').GetName] and [GetLawType('law_automation_dividend').GetName] scale with our automated share, now #v [GetPlayer.MakeScope.ScriptValue('te_ap_share_display')|%0]#!: the part of our automatable building levels that run a robotic or AI-managed [concept_production_method]. Under [GetLawType('law_unrestricted_automation').GetName], buildings that switch to those methods while people are out of work displace workers. Under [GetLawType('law_robot_tax').GetName], half as many are displaced. $te_automation_displacement$ stands at #v [GetPlayer.MakeScope.ScriptValue('te_ap_disp_pool_display')|1]#! points now.",
+  "de": "Ob Roboter und KI die Arbeit übernehmen dürfen, die Menschen verrichteten, und wer davon profitiert. [GetLawType('law_robot_tax').GetName] und [GetLawType('law_automation_dividend').GetName] skalieren mit unserem Automatisierungsanteil, derzeit #v [GetPlayer.MakeScope.ScriptValue('te_ap_share_display')|%0]#!: dem Anteil unserer automatisierbaren Gebäudestufen, die eine robotische oder KI-verwaltete [concept_production_method] nutzen. Unter [GetLawType('law_unrestricted_automation').GetName] verdrängen Gebäude, die auf diese Methoden umstellen, während Menschen arbeitslos sind, Arbeiter. Unter [GetLawType('law_robot_tax').GetName] werden halb so viele verdrängt. Die $te_automation_displacement$ stehen jetzt bei #v [GetPlayer.MakeScope.ScriptValue('te_ap_disp_pool_display')|1]#! Punkten."
  },
  "lawgroup_bodily_autonomy": {
   "en": "Bodily Autonomy",

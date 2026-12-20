@@ -307,10 +307,6 @@
   "en": "Production Target Reduction",
   "es": "Reducción de los objetivos de producción"
  },
- "CH_CULTURAL_INSTITUTES": {
-  "en": "Fund Cultural Institutes",
-  "es": "Financiar institutos culturales"
- },
  "CH_CULTURAL_PROTECTIONISM": {
   "en": "Enact Cultural Protectionism",
   "es": "Promulgar el proteccionismo cultural"
@@ -1687,6 +1683,10 @@
   "en": "Speculation on credit has become too common among the [concept_middle_strata]. By requiring higher upfront collateral for loans, we ensure that only stable ventures proceed, protecting the economy.",
   "es": "La especulación con crédito se ha vuelto demasiado común entre los [concept_middle_strata|l]. Al exigir una garantía inicial más alta para los préstamos, nos aseguramos de que solo prosperen las iniciativas estables y protegemos la economía."
  },
+ "banking_reg_status": {
+  "en": "This year: #v [Country.MakeScope.ScriptValue('banking_reg_spent_value')|0]#! of #v [Country.MakeScope.ScriptValue('banking_reg_budget_value')|0]#! paid switch-ons, #v [Country.MakeScope.ScriptValue('banking_reg_spent_cost_value')|1]%#! of pops radicalized. The budget refills in #v [Country.MakeScope.ScriptValue('banking_reg_months_left_value')|0]#! months.",
+  "es": "Este año: #v [Country.MakeScope.ScriptValue('banking_reg_spent_value')|0]#! de #v [Country.MakeScope.ScriptValue('banking_reg_budget_value')|0]#! activaciones pagadas, #v [Country.MakeScope.ScriptValue('banking_reg_spent_cost_value')|1]%#! de los colectivos radicalizados. El presupuesto se repone en #v [Country.MakeScope.ScriptValue('banking_reg_months_left_value')|0]#! meses."
+ },
  "banking_rescue_programme": {
   "en": "Rescue Program",
   "es": "Programa de rescate"
@@ -1730,6 +1730,10 @@
  "banking_restructuring_wary_lenders_desc": {
   "en": "After the government's haircut, banks and firms hold less cash at home, and the government can borrow less against it.",
   "es": "Tras la quita del gobierno, los bancos y las empresas mantienen menos efectivo en el país, y el gobierno puede pedir menos prestado contra él."
+ },
+ "banking_safe_haven_inflow_desc": {
+  "en": "Money fleeing distressed sovereigns abroad is parking here. Lenders ask a little less of us, and some of it finds its way into asset prices.",
+  "es": "El dinero que huye de soberanos en apuros en el extranjero se está aparcando aquí. Los prestamistas nos piden algo menos, y parte de él acaba reflejándose en los precios de los activos."
  },
  "banking_sterilize_inflows": {
   "en": "Sterilization",
@@ -1931,9 +1935,41 @@
   "en": "Our cultural treasures are generating commercial revenue, though the commodification of art undermines artistic [concept_prestige].",
   "es": "Nuestros tesoros culturales generan ingresos comerciales, aunque la mercantilización del arte socava el [concept_prestige|l] artístico."
  },
+ "ch_bloc_festival": {
+  "en": "Bloc Cultural Festival",
+  "es": "Festival cultural del bloque"
+ },
  "ch_brain_drain_remittances_desc": {
   "en": "The exodus of talent weakens our research capacity, though remittances provide some economic benefit.",
   "es": "El éxodo de talento debilita nuestra capacidad de investigación, aunque las remesas aportan cierto beneficio económico."
+ },
+ "ch_champion_movement_action_action_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] has openly championed a political movement in [TARGET_COUNTRY.GetName].",
+  "es": "[INITIATOR_COUNTRY.GetName] ha respaldado abiertamente un movimiento político en [TARGET_COUNTRY.GetName]."
+ },
+ "ch_champion_movement_action_desc": {
+  "en": "Champion a Movement is a [concept_diplomatic_action] of the Cultural Hegemony system. It spends [concept_ch_soft_power] to back, openly, the movement our political model raises in the target. Relations with its government fall by 10.",
+  "es": "Apoyar un movimiento es una [concept_diplomatic_action|l] del sistema de Hegemonía cultural. Gasta [concept_ch_soft_power|l] para respaldar abiertamente el movimiento que suscita nuestro modelo político en el objetivo. Las relaciones con su gobierno bajan 10."
+ },
+ "ch_championed_movement": {
+  "en": "Championed from Abroad",
+  "es": "Respaldado desde el extranjero"
+ },
+ "ch_charm_offensive_action_action_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] has begun a Charm Offensive toward [TARGET_COUNTRY.GetName].",
+  "es": "[INITIATOR_COUNTRY.GetName] ha iniciado una Ofensiva de encanto hacia [TARGET_COUNTRY.GetName]."
+ },
+ "ch_charm_offensive_action_desc": {
+  "en": "A Charm Offensive is a [concept_diplomatic_action] of the Cultural Hegemony system. It spends [concept_ch_soft_power] to raise relations with the target by 30 at once.",
+  "es": "Una Ofensiva de encanto es una [concept_diplomatic_action|l] del sistema de Hegemonía cultural. Gasta [concept_ch_soft_power|l] para mejorar de golpe en 30 las relaciones con el objetivo."
+ },
+ "ch_court_bloc_member_action_action_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] is courting [TARGET_COUNTRY.GetName] for its power bloc.",
+  "es": "[INITIATOR_COUNTRY.GetName] está cortejando a [TARGET_COUNTRY.GetName] para su bloque de poder."
+ },
+ "ch_court_bloc_member_action_desc": {
+  "en": "Court a Bloc Member is a [concept_diplomatic_action] of the Cultural Hegemony system. It spends [concept_ch_soft_power] to give our power bloc 100 leverage over a country outside it, and raises our leverage generation for five years.",
+  "es": "Cortejar a un miembro de bloque es una [concept_diplomatic_action|l] del sistema de Hegemonía cultural. Gasta [concept_ch_soft_power|l] para dar a nuestro bloque de poder 100 de potestad sobre un país ajeno a él, y aumenta nuestra generación de potestad durante cinco años."
  },
  "ch_cultural_adaptation": {
   "en": "Cultural Adaptation",
@@ -1951,9 +1987,17 @@
   "en": "An openness to foreign ideas is stimulating intellectual exchange and accelerating research.",
   "es": "La apertura a ideas extranjeras estimula el intercambio intelectual y acelera la investigación."
  },
- "ch_cultural_institutes_program_desc": {
-  "en": "The state is funding museums, academies, and scholarship networks to turn domestic culture into a durable source of international influence, at a cost of 150 [concept_influence] while it runs.",
-  "es": "El estado financia museos, academias y redes de estudiosos para convertir la cultura nacional en una fuente duradera de influencia internacional, a un coste de 150 de [concept_influence|l] mientras dure."
+ "ch_cultural_institute_action_action_notification_break_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] has closed its Cultural Institute in [TARGET_COUNTRY.GetName].",
+  "es": "[INITIATOR_COUNTRY.GetName] ha cerrado su Instituto cultural en [TARGET_COUNTRY.GetName]."
+ },
+ "ch_cultural_institute_action_action_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] has opened a Cultural Institute in [TARGET_COUNTRY.GetName].",
+  "es": "[INITIATOR_COUNTRY.GetName] ha abierto un Instituto cultural en [TARGET_COUNTRY.GetName]."
+ },
+ "ch_cultural_institute_action_desc": {
+  "en": "A Cultural Institute is a [concept_diplomatic_action] of the Cultural Hegemony system. It raises our [concept_ch_reach] into the host, adds to our Pull Multiplier, slowly improves relations, and makes our other Soft Power acts there cheaper. It takes [concept_influence] while it stands.",
+  "es": "Un Instituto cultural es una [concept_diplomatic_action|l] del sistema de Hegemonía cultural. Aumenta nuestro [concept_ch_reach|l] en el anfitrión, suma a nuestro Multiplicador de atractivo, mejora lentamente las relaciones y abarata allí nuestros demás actos de Poder blando. Consume [concept_influence|l] mientras existe."
  },
  "ch_cultural_investment": {
   "en": "Cultural Investment",
@@ -2031,6 +2075,10 @@
   "en": "Restrictions on foreign entertainment protect domestic cultural production and strengthen state authority.",
   "es": "Las restricciones al entretenimiento extranjero protegen la producción cultural nacional y refuerzan la autoridad del estado."
  },
+ "ch_festival_capital": {
+  "en": "Cultural Festival",
+  "es": "Festival cultural"
+ },
  "ch_foreign_ideas_embrace_ig_desc": {
   "en": "The [concept_interest_group] draws strength from embracing cosmopolitan foreign influences.",
   "es": "El [concept_interest_group|l] cobra fuerza al acoger influencias extranjeras cosmopolitas."
@@ -2078,6 +2126,10 @@
  "ch_ideological_cordon_desc": {
   "en": "Customs officers, censors and police are stretched along the border to keep a neighbor's political example out.",
   "es": "Aduaneros, censores y policías se despliegan a lo largo de la frontera para mantener fuera el ejemplo político de un vecino."
+ },
+ "ch_institutes_standing": {
+  "en": "Cultural Institutes Abroad",
+  "es": "Institutos culturales en el extranjero"
  },
  "ch_international_university": {
   "en": "International University Programs",
@@ -2207,6 +2259,34 @@
   "en": "We have refused to choose between the leading cultural powers, and our people take pride in it.",
   "es": "Nos hemos negado a elegir entre las principales potencias culturales, y nuestro pueblo se enorgullece de ello."
  },
+ "ch_rally_assembly": {
+  "en": "Rallying the Assembly",
+  "es": "Movilizando a la Asamblea"
+ },
+ "ch_rehabilitation": {
+  "en": "Rehabilitation",
+  "es": "Rehabilitación"
+ },
+ "ch_scholarships_action": {
+  "en": "Scholarships",
+  "es": "Becas"
+ },
+ "ch_scholarships_action_action_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] has funded scholarships for students from [TARGET_COUNTRY.GetName].",
+  "es": "[INITIATOR_COUNTRY.GetName] ha financiado becas para estudiantes de [TARGET_COUNTRY.GetName]."
+ },
+ "ch_scholarships_action_desc": {
+  "en": "Scholarships is a [concept_diplomatic_action] of the Cultural Hegemony system. It spends [concept_ch_soft_power] to bring the target's students to us for five years: technology spreads faster to them, and we gain migration attraction and a little innovation.",
+  "es": "Conceder becas es una [concept_diplomatic_action|l] del sistema de Hegemonía cultural. Gasta [concept_ch_soft_power|l] para traernos a los estudiantes del objetivo durante cinco años: la tecnología se difunde más deprisa hacia ellos, y ganamos atracción migratoria y algo de innovación."
+ },
+ "ch_scholarships_host": {
+  "en": "Foreign Scholarships",
+  "es": "Becas extranjeras"
+ },
+ "ch_scholarships_sender": {
+  "en": "Scholarships for Foreign Students",
+  "es": "Becas para estudiantes extranjeros"
+ },
  "ch_selective_education": {
   "en": "Selective Education Adoption",
   "es": "Adopción educativa selectiva"
@@ -2218,6 +2298,78 @@
  "ch_soft_power_dividend_desc": {
   "en": "Our cultural [concept_prestige] is paying dividends in international influence and immigration.",
   "es": "Nuestro [concept_prestige|l] cultural da dividendos en influencia internacional e inmigración."
+ },
+ "ch_sp_art": {
+  "en": "Art",
+  "es": "Arte"
+ },
+ "ch_sp_cinema": {
+  "en": "Cinema",
+  "es": "Cine"
+ },
+ "ch_sp_commerce": {
+  "en": "Commerce",
+  "es": "Comercio"
+ },
+ "ch_sp_cuisine": {
+  "en": "Cuisine",
+  "es": "Gastronomía"
+ },
+ "ch_sp_digital": {
+  "en": "Digital Culture",
+  "es": "Cultura digital"
+ },
+ "ch_sp_faith": {
+  "en": "Faith",
+  "es": "Fe"
+ },
+ "ch_sp_fashion": {
+  "en": "Fashion",
+  "es": "Moda"
+ },
+ "ch_sp_finance": {
+  "en": "Finance",
+  "es": "Finanzas"
+ },
+ "ch_sp_ideology": {
+  "en": "Ideology",
+  "es": "Ideología"
+ },
+ "ch_sp_industry": {
+  "en": "Industry",
+  "es": "Industria"
+ },
+ "ch_sp_language": {
+  "en": "Language",
+  "es": "Lengua"
+ },
+ "ch_sp_martial": {
+  "en": "Martial",
+  "es": "Arte militar"
+ },
+ "ch_sp_music": {
+  "en": "Music",
+  "es": "Música"
+ },
+ "ch_sp_prosperity": {
+  "en": "Prosperity",
+  "es": "Prosperidad"
+ },
+ "ch_sp_science": {
+  "en": "Science",
+  "es": "Ciencia"
+ },
+ "ch_sp_space": {
+  "en": "Space",
+  "es": "Espacio"
+ },
+ "ch_sp_sport": {
+  "en": "Sport",
+  "es": "Deporte"
+ },
+ "ch_sp_tourism": {
+  "en": "Tourism",
+  "es": "Turismo"
  },
  "ch_sponsor_orgs_cost_desc": {
   "en": "The running cost of funding kindred organizations abroad.",
@@ -2290,6 +2442,10 @@
  "ch_tourism_infrastructure_desc": {
   "en": "Investment in [concept_tourism_system] [concept_infrastructure] boosts the tourism industry and enhances cultural appeal, though it ties up significant [concept_authority].",
   "es": "La inversión en [concept_infrastructure|l] de [concept_tourism_system|l] impulsa la industria turística y mejora el atractivo cultural, aunque compromete mucha [concept_authority|l]."
+ },
+ "ch_we_hosting": {
+  "en": "Host of a World Event",
+  "es": "Anfitrión de un evento mundial"
  },
  "ch_world_exposition": {
   "en": "International Cultural Outreach",
@@ -2872,16 +3028,52 @@
   "es": "Los controles de capital restringen el movimiento transfronterizo de capital financiero. Un país no puede tener a la vez un tipo de cambio fijo, libre circulación de capitales y un tipo de interés propio. Los controles renuncian a la segunda para conservar las otras dos.\\n\\nMientras se mantienen los controles, una diferencia entre el tipo de interés oficial y el tipo mundial mueve cada uno de estos elementos solo un 25% de lo que los movería en otro caso:\\n• El tipo de cambio.\\n• La reserva de oro.\\n• La confianza en una paridad fija.\\n\\nLos controles también señalan dificultades y dañan las relaciones con las grandes potencias. Si se mantienen en tiempo de paz, vuelven a los dueños del capital atrapado contra el gobierno."
  },
  "concept_ch_art_diminishing_returns_desc": {
-  "en": "Above 33% of global $fine_art$ production, each additional point of share counts for less. 50% global share scores about 43 instead of 50, 75% scores about 48 instead of 75, and even total dominance (100%) caps at 50. This keeps a single runaway producer from automatically winning cultural hegemony, while still rewarding gains in the contested 33–60% range.",
-  "es": "Por encima del 33% de la producción mundial de $fine_art$, cada punto adicional de cuota cuenta menos. Una cuota mundial del 50% puntúa unos 43 en lugar de 50, un 75% puntúa unos 48 en lugar de 75, e incluso el dominio total (100%) se queda en 50. Esto evita que un único productor desbocado gane automáticamente la hegemonía cultural, a la vez que sigue premiando los avances en el disputado tramo del 33–60%."
+  "en": "Above 33% of global $fine_art$ production or exports, each additional point of share counts for less. 50% global share scores about 43 instead of 50, 75% scores about 48 instead of 75, and even total dominance (100%) caps at 50. This keeps a single runaway producer from automatically winning cultural hegemony, while still rewarding gains in the contested 33–60% range.",
+  "es": "Por encima del 33% de la producción o las exportaciones mundiales de $fine_art$, cada punto adicional de cuota cuenta menos. Una cuota mundial del 50% puntúa unos 43 en lugar de 50, un 75% puntúa unos 48 en lugar de 75, e incluso el dominio total (100%) se queda en 50. Esto evita que un único productor desbocado gane automáticamente la hegemonía cultural, a la vez que sigue premiando los avances en el disputado tramo del 33–60%."
  },
  "concept_ch_art_production_desc": {
-  "en": "[concept_cultural_pull] from $fine_art$ goods production. Scored as the minimum of absolute output and global [concept_market_share] percentage — early on you're limited by volume, later by your share of global production. Above 33% global share, the share cap is shaped by [concept_ch_art_diminishing_returns]. Boosted by the $country_cultural_hegemony_art_mult$ modifier. Part of [concept_cultural_pull_components].",
-  "es": "[concept_cultural_pull] procedente de la producción de bienes de $fine_art$. Se puntúa como el mínimo entre la producción absoluta y el porcentaje de [concept_market_share|l] mundial: al principio te limita el volumen; más adelante, tu parte de la producción mundial. Por encima del 33% de cuota mundial, el límite de cuota se rige por los [concept_ch_art_diminishing_returns|l]. Potenciado por el modificador $country_cultural_hegemony_art_mult$. Forma parte de los [concept_cultural_pull_components|l]."
+  "en": "Art is the [concept_cultural_pull] a country gets from the $fine_art$ it makes and the $fine_art$ it exports. It is part of the [concept_cultural_pull_components].\\n\\nEach of the two is scored as the lower of the amount and the country's percentage of the world's total. Production counts 50% and exports count 100%. Above a 33% share, the share is shaped by [concept_ch_art_diminishing_returns]. The $country_cultural_hegemony_art_mult$ modifier raises the sum.",
+  "es": "El Arte es el [concept_cultural_pull|l] que obtiene un país de los bienes de $fine_art$ que produce y de los bienes de $fine_art$ que exporta. Forma parte de los [concept_cultural_pull_components|l].\\n\\nCada uno de los dos se puntúa como el menor entre la cantidad y el porcentaje que representa el país del total mundial. La producción cuenta un 50% y las exportaciones un 100%. Por encima de una cuota del 33%, la cuota se rige por los [concept_ch_art_diminishing_returns|l]. El modificador $country_cultural_hegemony_art_mult$ aumenta la suma."
+ },
+ "concept_ch_audience": {
+  "en": "Audience",
+  "es": "Público"
+ },
+ "concept_ch_audience_desc": {
+  "en": "The Audience is the share of the world's people, outside our country, who live in countries whose primary culture shares our language. It raises our [concept_cultural_pull_raw_score].\\n\\nThe bonus grows with the Audience. It reaches #v +25%#! when the Audience is 10% of the world. A country that shares only our language group counts 33% as much. The Audience is counted at each cultural recount.",
+  "es": "El Público es la parte de la población mundial, fuera de nuestro país, que vive en países cuya cultura principal comparte nuestra lengua. Aumenta nuestra [concept_cultural_pull_raw_score|l].\\n\\nLa bonificación crece con el Público. Alcanza #v +25%#! cuando el Público es el 10% del mundo. Un país que solo comparte nuestro grupo de lengua cuenta un 33% en proporción. El Público se cuenta en cada recuento cultural."
+ },
+ "concept_ch_benchmark_power_desc": {
+  "en": "The cultural power a country measures itself against. Of the five leading cultural powers, it is the one whose share of world [concept_cultural_pull] times its [concept_ch_reach] into the country is largest, as of the last recount. A power with a smaller share and a shared language can be the benchmark across its own sphere while another leads the world.\\n\\nThe [concept_foreign_cultural_benchmark] is measured against it, and its political model is the one that gains support in the country.",
+  "es": "La potencia cultural con la que se compara un país. De las cinco principales potencias culturales, es aquella cuya cuota del [concept_cultural_pull|l] mundial multiplicada por su [concept_ch_reach|l] en el país es mayor, según el último recuento. Una potencia con una cuota menor y una lengua compartida puede ser la de referencia en su propia esfera mientras otra lidera el mundo.\\n\\nEl [concept_foreign_cultural_benchmark] se mide frente a ella, y su modelo político es el que gana apoyo en el país."
+ },
+ "concept_ch_establishment": {
+  "en": "Establishment",
+  "es": "Implantación"
+ },
+ "concept_ch_establishment_desc": {
+  "en": "How long a [concept_ch_specialty] has been chosen. It rises by 10 points at each recount to 100% with the [GetLawType('law_ministry_of_culture').GetName], or 5 without, and a specialty's cut of its [concept_ch_prize] scales with it. Out of its slot it fades by about 3 points a recount, and is kept if the specialty is chosen again.",
+  "es": "Cuánto tiempo lleva elegida una [concept_ch_specialty|l]. Sube 10 puntos en cada recuento hasta el 100% con el [GetLawType('law_ministry_of_culture').GetName], o 5 sin él, y la parte que corresponde a una especialidad de su [concept_ch_prize|l] es proporcional a ella. Fuera de su casilla se reduce unos 3 puntos por recuento, y se conserva si se vuelve a elegir la especialidad."
  },
  "concept_ch_exported_model_desc": {
   "en": "The exported model is the political model of the world's leading cultural power. The game sorts every country into one of fifteen families by its laws, at each recount.\\n\\nIn every country that carries the [concept_foreign_cultural_benchmark], the political movements matching the model grow more active and attract more pops. The push is zero while the model's share of world culture is below #v [GetPlayer.MakeScope.ScriptValue('ch_model_pressure_min_share')|0]#!%. From that share up, the push grows with the share.",
   "es": "El modelo exportado es el modelo político de la principal potencia cultural del mundo. El juego clasifica a cada país en una de quince familias según sus leyes, en cada recuento.\\n\\nEn todo país que tiene el [concept_foreign_cultural_benchmark|l], los movimientos políticos que coinciden con el modelo se vuelven más activos y atraen a más colectivos. El empuje es nulo mientras la cuota de cultura mundial del modelo está por debajo del #v [GetPlayer.MakeScope.ScriptValue('ch_model_pressure_min_share')|0]#!%. A partir de esa cuota, el empuje crece con ella."
+ },
+ "concept_ch_fit": {
+  "en": "Fit",
+  "es": "Afinidad"
+ },
+ "concept_ch_fit_desc": {
+  "en": "How strongly a country holds a [concept_ch_specialty], from 0 to 100%. The specialty's modifier is scaled by it. It is full at a weight of 0.1, which is 10% of the world's scale in the field, fully established, at a matching [concept_ch_specialization].",
+  "es": "Cómo de firmemente domina un país una [concept_ch_specialty|l], de 0 a 100%. El modificador de la especialidad se escala según ella. Es completa con un peso de 0,1, es decir, el 10% de la escala mundial en el campo, plenamente implantada, con una [concept_ch_specialization|l] acorde."
+ },
+ "concept_ch_foremost": {
+  "en": "Foremost",
+  "es": "Preeminencia"
+ },
+ "concept_ch_foremost_desc": {
+  "en": "The country with the largest weight in a [concept_ch_specialty]. It is a title: it changes nothing else.",
+  "es": "El país con mayor peso en una [concept_ch_specialty|l]. Es un título: no cambia nada más."
  },
  "concept_ch_infamy": {
   "en": "Infamy",
@@ -2903,6 +3095,18 @@
   "en": "[concept_cultural_pull] penalty from domestic [concept_turmoil] and [concept_civil_war]. Average turmoil (0–100%) is multiplied by -10, so 50% turmoil costs -5.0 points. An active civil war adds an additional -20 penalty. Internal chaos makes your nation a cautionary tale rather than a cultural beacon. Part of [concept_cultural_pull_components].",
   "es": "Penalización al [concept_cultural_pull|l] por la [concept_turmoil|l] interna y la [concept_civil_war|l]. La agitación media (0–100%) se multiplica por -10, de modo que un 50% de agitación cuesta -5,0 puntos. Una guerra civil activa añade una penalización adicional de -20. El caos interno hace de tu nación un ejemplo aleccionador en lugar de un faro cultural. Forma parte de los [concept_cultural_pull_components|l]."
  },
+ "concept_ch_institute": {
+  "en": "Cultural Institute",
+  "es": "Instituto cultural"
+ },
+ "concept_ch_institute_desc": {
+  "en": "An institute a country opens in another country, from that country's diplomatic actions. While it stands it takes 50 [concept_influence] and gives:\\n• +0.4 [concept_ch_reach] into the host\\n• 3% on the opener's Pull Multiplier\\n• Slowly improving relations\\n• 25% off the opener's other [concept_ch_soft_power] acts there\\n\\nIt closes if the two go to war, or if the host enacts Cultural Protectionism.",
+  "es": "Un instituto que un país abre en otro, desde las acciones diplomáticas de ese país. Mientras existe, consume 50 de [concept_influence|l] y otorga:\\n• +0,4 de [concept_ch_reach|l] en el anfitrión\\n• 3% al Multiplicador de atractivo de quien lo abre\\n• Mejora lenta de las relaciones\\n• 25% de descuento en los demás actos de [concept_ch_soft_power|l] de quien lo abre allí\\n\\nSe cierra si los dos países entran en guerra, o si el anfitrión promulga Proteccionismo cultural."
+ },
+ "concept_ch_lingua_franca_desc": {
+  "en": "The Lingua Franca is the language the world has learned from its leading cultural power. It adds to the [concept_ch_reach] of every power that speaks it, in every country.\\n\\nIts strength rises by 1 point each year while the leading cultural power speaks it, up to 30 points. Each point adds 0.01 Reach. While a power of another language leads, the strength falls by 0.5 points each year. At zero, the new leader's language takes its place.",
+  "es": "La Lengua franca es la lengua que el mundo ha aprendido de su principal potencia cultural. Suma al [concept_ch_reach|l] de toda potencia que la habla, en todos los países.\\n\\nSu fuerza sube 1 punto cada año mientras la principal potencia cultural la habla, hasta 30 puntos. Cada punto suma 0,01 de Alcance. Mientras lidera una potencia de otra lengua, la fuerza baja 0,5 puntos cada año. Al llegar a cero, la lengua del nuevo líder ocupa su lugar."
+ },
  "concept_ch_megaprojects": {
   "en": "Megaprojects",
   "es": "Megaproyectos"
@@ -2912,8 +3116,8 @@
   "es": "[concept_cultural_pull] de megaestructuras avanzadas. Cada megaproyecto aporta +3 puntos. Los [concept_ch_megaprojects|l] que cuentan incluyen ascensores espaciales, colectores solares, estaciones de combate orbitales, nexos de carga mental, instalaciones de antimateria, centros de nanofabricación y redes de conciencia. Contribución máxima: 21 puntos (7 megaproyectos × 3). Forma parte de los [concept_cultural_pull_components|l]."
  },
  "concept_ch_modifier_bonus_desc": {
-  "en": "$country_cultural_pull_mult$ modifier. Applied after all [concept_cultural_pull_components] are summed. Bonuses from technologies like Mass Media, events, and government policies contribute here. Shown as a percentage increase above base.",
-  "es": "Modificador $country_cultural_pull_mult$. Se aplica después de sumar todos los [concept_cultural_pull_components|l]. Las bonificaciones de tecnologías como Medios de comunicación de masas, de eventos y de políticas del gobierno contribuyen aquí. Se muestra como un aumento porcentual sobre la base."
+  "en": "$country_cultural_pull_mult$ modifier. Applied after all [concept_cultural_pull_components] are summed. Bonuses from technologies like Mass Media, events, and government policies contribute here. Shown as a percentage increase above base. The [concept_ch_audience] bonus is added to it.",
+  "es": "Modificador $country_cultural_pull_mult$. Se aplica después de sumar todos los [concept_cultural_pull_components|l]. Las bonificaciones de tecnologías como Medios de comunicación de masas, de eventos y de políticas del gobierno contribuyen aquí. Se muestra como un aumento porcentual sobre la base. A él se suma la bonificación del [concept_ch_audience|l]."
  },
  "concept_ch_modifiers": {
   "en": "Other Modifiers",
@@ -2939,6 +3143,34 @@
   "en": "[concept_cultural_pull] from national [concept_prestige]. Uses the same min(absolute, share) formula as [concept_ch_art_production]: your prestige divided by 5, capped at your percentage of world prestige. High prestige from military victories, diplomatic achievements, and national projects all contribute. Part of [concept_cultural_pull_components].",
   "es": "[concept_cultural_pull] del [concept_prestige|l] nacional. Usa la misma fórmula mín(absoluto, cuota) que la [concept_ch_art_production|l]: tu prestigio dividido entre 5, limitado a tu porcentaje del prestigio mundial. El alto prestigio de las victorias militares, los logros diplomáticos y los proyectos nacionales contribuye por igual. Forma parte de los [concept_cultural_pull_components|l]."
  },
+ "concept_ch_prize": {
+  "en": "Prize",
+  "es": "Premio"
+ },
+ "concept_ch_prize_desc": {
+  "en": "Each [concept_ch_specialty] has one world prize of raw [concept_cultural_pull], worth 3% of the world's raw pull before specialties. The countries that chose the specialty split it by their scale in the field, their [concept_ch_specialization] and their [concept_ch_establishment]. A country that did not choose it wins none of it.",
+  "es": "Cada [concept_ch_specialty|l] tiene un premio mundial de [concept_cultural_pull|l] bruto, equivalente al 3% del atractivo bruto mundial antes de las especialidades. Los países que eligieron la especialidad se lo reparten según su escala en el campo, su [concept_ch_specialization|l] y su [concept_ch_establishment|l]. Un país que no la eligió no gana nada."
+ },
+ "concept_ch_reach": {
+  "en": "Reach",
+  "es": "Alcance"
+ },
+ "concept_ch_reach_desc": {
+  "en": "Reach is how strongly a cultural power's culture lands in a country. The Reach of a country's [concept_ch_benchmark_power] is the one that counts against it. It multiplies the [concept_foreign_cultural_benchmark] that the country carries.\\n\\nReach starts at #v ×0.6#!. Each tie between the two countries adds to it:\\n• A shared language: +0.5\\n• A shared language group only: +0.2\\n• A shared heritage: +0.1\\n• That power's state religion: +0.1\\n• The same [concept_power_bloc]: +0.15\\n• Being that power's [concept_subject]: +0.25\\n• The [concept_ch_lingua_franca]: up to +0.3\\n\\nCultural Protectionism lowers Reach by 0.3.",
+  "es": "El Alcance indica con cuánta fuerza llega la cultura de una potencia cultural a un país. Para cada país cuenta el Alcance de su [concept_ch_benchmark_power|l]. Multiplica el [concept_foreign_cultural_benchmark|l] que lleva el país.\\n\\nEl Alcance parte de #v ×0,6#!. Cada vínculo entre los dos países se suma:\\n• Una lengua compartida: +0,5\\n• Solo un grupo de lengua compartido: +0,2\\n• Una herencia compartida: +0,1\\n• La religión del Estado de esa potencia: +0,1\\n• El mismo [concept_power_bloc|l]: +0,15\\n• Ser [concept_subject|l] de esa potencia: +0,25\\n• La [concept_ch_lingua_franca|l]: hasta +0,3\\n\\nEl Proteccionismo cultural reduce el Alcance en 0,3."
+ },
+ "concept_ch_signature": {
+  "en": "Signature",
+  "es": "Sello distintivo"
+ },
+ "concept_ch_signature_desc": {
+  "en": "A country may give up every slot except one and make that [concept_ch_specialty] its Signature. Its scale then counts as at least 5% of the world's while its cultural share is under 2%, fading to nothing at 10%.\\n\\nA Signature travels on the leading power's channels:\\n• Its cut is halved where the leader has no [concept_ch_reach] into the country\\n• The [concept_foreign_cultural_benchmark] lands 25% harder\\n• It cannot run beside Cultural Protectionism",
+  "es": "Un país puede renunciar a todas las casillas menos una y hacer de esa [concept_ch_specialty|l] su Sello distintivo. Su escala cuenta entonces como al menos el 5% de la mundial mientras su cuota cultural sea inferior al 2%, y se reduce hasta nada al 10%.\\n\\nUn Sello distintivo viaja por los canales de la potencia líder:\\n• Su parte se reduce a la mitad donde el líder no tiene [concept_ch_reach|l] en el país\\n• El [concept_foreign_cultural_benchmark|l] pega un 25% más fuerte\\n• No puede coexistir con el Proteccionismo cultural"
+ },
+ "concept_ch_soft_power_desc": {
+  "en": "Soft Power is a stock that a country with the [GetLawType('law_ministry_of_culture').GetName] earns each month. The income is 2, plus its share of world [concept_cultural_pull] in points. It pays for acts abroad and at home, such as a Charm Offensive, Scholarships or a Cultural Renaissance, and for opening a [Concept('concept_ch_institute','Cultural Institute')]. The stock holds three years of income, so a full one earns nothing.",
+  "es": "El Poder blando es una reserva que gana cada mes un país con el [GetLawType('law_ministry_of_culture').GetName]. Los ingresos son 2, más su cuota del [concept_cultural_pull|l] mundial en puntos. Paga actos en el exterior y en casa, como una Ofensiva de encanto, Becas o un Renacimiento cultural, y la apertura de un [Concept('concept_ch_institute','Instituto cultural')]. La reserva admite tres años de ingresos, así que una reserva llena no gana nada."
+ },
  "concept_ch_sol": {
   "en": "Standard of Living",
   "es": "Nivel de vida"
@@ -2946,6 +3178,22 @@
  "concept_ch_sol_desc": {
   "en": "Standard of Living is the [concept_cultural_pull] a country earns from how well its people live. The score equals our average [concept_sol] minus the population-weighted global average, limited to the range -5 to +20. Countries with higher living standards than the world average gain cultural influence. Countries below the average lose it.\\n\\nThe score then counts by rank. Great powers count it in full, major powers at half, minor powers at 25% and other countries not at all. This is part of [concept_cultural_pull_components].",
   "es": "El Nivel de vida es el [concept_cultural_pull|l] que un país obtiene de lo bien que vive su gente. La puntuación equivale a nuestro [concept_sol|l] medio menos la media mundial ponderada por población, limitada al rango de -5 a +20. Los países con un nivel de vida superior a la media mundial ganan influencia cultural. Los países por debajo de la media la pierden.\\n\\nLa puntuación cuenta después según el rango. Las grandes potencias la cuentan entera, las potencias importantes a la mitad, las potencias menores al 25% y los demás países nada en absoluto. Forma parte de los [concept_cultural_pull_components|l]."
+ },
+ "concept_ch_specialization": {
+  "en": "Specialization",
+  "es": "Especialización"
+ },
+ "concept_ch_specialization_desc": {
+  "en": "How large a country's share of a field is beside its share of the world's GDP. At twice its GDP share or more it is full, and the country's weight in the [concept_ch_prize] is three times what the same scale gives with none.",
+  "es": "Cómo se compara la cuota de un país en un campo con su cuota del PIB mundial. Con el doble de su cuota del PIB o más, está completa, y el peso del país en el [concept_ch_prize|l] es el triple de lo que da la misma escala sin ella."
+ },
+ "concept_ch_specialty": {
+  "en": "Specialty",
+  "es": "Especialidad"
+ },
+ "concept_ch_specialty_desc": {
+  "en": "A field a country chooses to be known for, such as Art, Finance or Cinema. A country fills its slots from eighteen. Each chosen specialty wins a cut of that field's [concept_ch_prize] as raw [concept_cultural_pull], and gives a modifier scaled by [concept_ch_fit].",
+  "es": "Un campo por el que un país elige ser conocido, como el Arte, las Finanzas o el Cine. Un país ocupa sus casillas eligiendo entre dieciocho. Cada especialidad elegida gana una parte del [concept_ch_prize|l] de ese campo como [concept_cultural_pull|l] bruto, y otorga un modificador escalado por la [concept_ch_fit|l]."
  },
  "concept_ch_tech_leadership_desc": {
   "en": "[concept_cultural_pull] from being first in the world to research technologies. When a country researches a technology that no other country has yet discovered, it earns +2 tech leadership points (capped at 30). These points decay by 10% each year, so sustained technological innovation is needed to maintain this bonus. Part of [concept_cultural_pull_components].",
@@ -3088,8 +3336,8 @@
   "es": "Atractivo cultural"
  },
  "concept_cultural_pull_components_desc": {
-  "en": "The factors that determine a nation's [concept_cultural_pull]:\\n• [concept_ch_art_production] — Fine art output relative to global production\\n• [concept_ch_prestige] — National [concept_prestige] relative to world total\\n• [concept_ch_sol] — [concept_sol] compared to global average\\n• [concept_ch_tech_leadership] — World-first technology breakthroughs\\n• [concept_ch_monuments] — Wonder buildings and cultural landmarks\\n• [concept_ch_megaprojects] — Advanced megastructures\\n• [concept_ch_modifiers] — Bonuses from events, program funding, [concept_power_bloc] principles and treaties\\n• [concept_ch_infamy] — Penalty from aggressive foreign policy\\n• [concept_ch_instability] — Penalty from [concept_turmoil] and [concept_civil_war]\\n• [concept_ch_modifier_bonus] — Percentage multiplier from modifiers",
-  "es": "Los factores que determinan el [concept_cultural_pull|l] de una nación:\\n• [concept_ch_art_production] — Producción de bellas artes en relación con la producción mundial\\n• [concept_ch_prestige] — [concept_prestige] nacional en relación con el total mundial\\n• [concept_ch_sol] — [concept_sol] en comparación con la media mundial\\n• [concept_ch_tech_leadership] — Avances tecnológicos logrados antes que nadie en el mundo\\n• [concept_ch_monuments] — Edificios maravilla e hitos culturales\\n• [concept_ch_megaprojects] — Megaestructuras avanzadas\\n• [concept_ch_modifiers] — Bonificaciones de eventos, de la financiación del programa, de los principios de los [Concept('concept_power_bloc','bloques de poder')] y de tratados\\n• [concept_ch_infamy] — Penalización por una política exterior agresiva\\n• [concept_ch_instability] — Penalización por [concept_turmoil|l] y [concept_civil_war|l]\\n• [concept_ch_modifier_bonus] — Multiplicador porcentual procedente de modificadores"
+  "en": "The factors that determine a nation's [concept_cultural_pull]:\\n• [concept_ch_art_production] — Fine art made and exported, relative to the world's\\n• [concept_ch_prestige] — National [concept_prestige] relative to world total\\n• [concept_ch_sol] — [concept_sol] compared to global average\\n• [concept_ch_tech_leadership] — World-first technology breakthroughs\\n• [concept_ch_monuments] — Wonder buildings and cultural landmarks\\n• [concept_ch_megaprojects] — Advanced megastructures\\n• [concept_ch_modifiers] — Bonuses from events, program funding, [concept_power_bloc] principles and treaties\\n• [concept_ch_infamy] — Penalty from aggressive foreign policy\\n• [concept_ch_instability] — Penalty from [concept_turmoil] and [concept_civil_war]\\n• [concept_ch_modifier_bonus] — Percentage multiplier from modifiers",
+  "es": "Los factores que determinan el [concept_cultural_pull|l] de una nación:\\n• [concept_ch_art_production] — Producción y exportación de bellas artes, en relación con el total mundial\\n• [concept_ch_prestige] — [concept_prestige] nacional en relación con el total mundial\\n• [concept_ch_sol] — [concept_sol] en comparación con la media mundial\\n• [concept_ch_tech_leadership] — Avances tecnológicos logrados antes que nadie en el mundo\\n• [concept_ch_monuments] — Edificios maravilla e hitos culturales\\n• [concept_ch_megaprojects] — Megaestructuras avanzadas\\n• [concept_ch_modifiers] — Bonificaciones de eventos, de la financiación del programa, de los principios de los [Concept('concept_power_bloc','bloques de poder')] y de tratados\\n• [concept_ch_infamy] — Penalización por una política exterior agresiva\\n• [concept_ch_instability] — Penalización por [concept_turmoil|l] y [concept_civil_war|l]\\n• [concept_ch_modifier_bonus] — Multiplicador porcentual procedente de modificadores"
  },
  "concept_cultural_pull_desc": {
   "en": "A country's raw cultural influence score, computed from [concept_cultural_pull_components] and then converted to a global share percentage (0–100%). The share determines the strength of the Cultural Hegemony modifier. Technologies, country rank, and events can boost [concept_cultural_pull] through the Cultural Pull modifier.",
@@ -3168,8 +3416,8 @@
   "es": "Leyes que rigen el sistema bancario y financiero. Van desde la Banca no regulada (gran volatilidad y riesgo de colapso, pero un crecimiento más dinámico), pasando por diversas formas intermedias, hasta la Independencia del banco central (el menor riesgo de colapso y la mayor estabilidad). Las distintas leyes modifican la volatilidad del [concept_banking_cycle|l] y la probabilidad de un [concept_banking_crash|l]."
  },
  "concept_foreign_cultural_benchmark_desc": {
-  "en": "The Foreign Cultural Benchmark is the standard a dominant cultural power sets for other countries' governments. When that power vastly exceeds our nation's [concept_cultural_pull], our population measures our government against the hegemon's. As a result, government [concept_legitimacy] falls.\\n\\nThe larger the gap between the hegemon's [concept_cultural_pull_share] and ours, the stronger the effect, up to -15 legitimacy. The benchmark is part of the [concept_cultural_hegemony_system].",
-  "es": "El Referente cultural extranjero es el estándar que una potencia cultural dominante impone a los gobiernos de otros países. Cuando esa potencia supera con creces el [concept_cultural_pull|l] de nuestra nación, nuestra población mide a nuestro gobierno frente al de la potencia hegemónica. Como resultado, la [concept_legitimacy|l] del gobierno disminuye.\\n\\nCuanto mayor sea la brecha entre la [concept_cultural_pull_share|l] de la potencia hegemónica y la nuestra, más fuerte es el efecto, hasta -15 de legitimidad. El referente forma parte de la [concept_cultural_hegemony_system|l]."
+  "en": "The Foreign Cultural Benchmark is the standard a dominant cultural power sets for other countries' governments. When that power vastly exceeds our nation's [concept_cultural_pull], our population measures our government against the hegemon's. As a result, government [concept_legitimacy] falls.\\n\\nThe larger the gap between the hegemon's [concept_cultural_pull_share] and ours, the stronger the effect, up to -15 legitimacy. The effect is multiplied by the hegemon's [concept_ch_reach] into our nation. The benchmark is part of the [concept_cultural_hegemony_system].",
+  "es": "El Referente cultural extranjero es el estándar que una potencia cultural dominante impone a los gobiernos de otros países. Cuando esa potencia supera con creces el [concept_cultural_pull|l] de nuestra nación, nuestra población mide a nuestro gobierno frente al de la potencia hegemónica. Como resultado, la [concept_legitimacy|l] del gobierno disminuye.\\n\\nCuanto mayor sea la brecha entre la [concept_cultural_pull_share|l] de la potencia hegemónica y la nuestra, más fuerte es el efecto, hasta -15 de legitimidad. El efecto se multiplica por el [concept_ch_reach|l] de la potencia hegemónica en nuestra nación. El referente forma parte de la [concept_cultural_hegemony_system|l]."
  },
  "concept_fortification_level": {
   "en": "Fortification Level",
@@ -3312,8 +3560,8 @@
   "es": "Independencia judicial"
  },
  "concept_judicial_independence_desc": {
-  "en": "Judicial independence measures how far the courts are trusted to rule without fear of the government, on a scale from 0 to 100. Each Judiciary law sets a ceiling:\\n• Executive Tribunals: 10.\\n• Religious Courts: 40.\\n• Algorithmic Jurisprudence: 60.\\n• Statutory Courts: 70.\\n• Constitutional Review and Judicial Supremacy: 100.\\n\\nUnder Autocracy, Single-Party State or Algorithmic Governance, the ceiling is halved, since the executive can ignore its courts. The score rises by 4 a year toward the ceiling. The score falls by 10 a year while it is above the ceiling.\\n\\nIn proportion to the score, the courts have these effects:\\n• They add [concept_legitimacy].\\n• They lower the [concept_banking_credit_standing] premium.\\n• They make Capitalists invest more.\\n• They calm movements that lose a law change.\\n\\nUnder Constitutional Review and Judicial Supremacy, the courts also hear challenges to changes in the constitution's core, whatever the score. A challenge lowers those laws' enactment success, and under Judicial Supremacy the rights laws' too. No challenge is heard while the executive can ignore the courts.\\n\\nForcing a law through spends the score. Under Constitutional Review and Judicial Supremacy, the law then goes to the courts, which strike it down if the score is high enough. The government can comply, defy the courts or pack the bench. A change that leaves the score far above the new ceiling unsettles lenders and costs legitimacy for some years.\\n\\nThe score is now #v [GetPlayer.MakeScope.ScriptValue('te_jud_display')|0]#!, heading for #v [GetPlayer.MakeScope.ScriptValue('te_jud_ceiling')|0]#!.",
-  "es": "La Independencia judicial mide hasta qué punto se confía en que los tribunales fallen sin temer al gobierno, en una escala de 0 a 100. Cada ley del Poder Judicial fija un techo:\\n• Tribunales ejecutivos: 10.\\n• Tribunales religiosos: 40.\\n• Jurisprudencia algorítmica: 60.\\n• Tribunales estatutarios: 70.\\n• Revisión constitucional y Supremacía judicial: 100.\\n\\nBajo Autocracia, Estado monopartidista o Gobernanza algorítmica, el techo se reduce a la mitad, ya que el ejecutivo puede ignorar a sus tribunales. La puntuación sube 4 al año hacia el techo. La puntuación baja 10 al año mientras está por encima del techo.\\n\\nEn proporción a la puntuación, los tribunales tienen estos efectos:\\n• Aumentan la [concept_legitimacy|l].\\n• Reducen la prima asociada a la [concept_banking_credit_standing|l].\\n• Hacen que los Capitalistas inviertan más.\\n• Calman a los movimientos que pierden un cambio de ley.\\n\\nBajo Revisión constitucional y Supremacía judicial, los tribunales también atienden impugnaciones de los cambios en el núcleo de la constitución, sea cual sea la puntuación. Una impugnación reduce el éxito de promulgación de esas leyes y, bajo Supremacía judicial, también el de las leyes de derechos. No se atiende ninguna impugnación mientras el ejecutivo pueda ignorar a los tribunales.\\n\\nImponer una ley gasta la puntuación. Bajo Revisión constitucional y Supremacía judicial, la ley pasa entonces a los tribunales, que la anulan si la puntuación es lo bastante alta. El gobierno puede acatar el fallo, desafiar a los tribunales o copar el tribunal. Un cambio que deja la puntuación muy por encima del nuevo techo inquieta a los prestamistas y cuesta legitimidad durante algunos años.\\n\\nLa puntuación es ahora #v [GetPlayer.MakeScope.ScriptValue('te_jud_display')|0]#!, con rumbo a #v [GetPlayer.MakeScope.ScriptValue('te_jud_ceiling')|0]#!."
+  "en": "Judicial independence measures how far the courts are trusted to rule without fear of the government, on a scale from 0 to 100. Each Judiciary law sets a ceiling:\\n• Executive Tribunals: 10.\\n• Religious Courts: 40.\\n• Algorithmic Jurisprudence: 60.\\n• Statutory Courts: 70.\\n• Constitutional Review and Judicial Supremacy: 100.\\n\\nUnder Autocracy, Single-Party State or Algorithmic Governance, the ceiling is halved, since the executive can ignore its courts. Each year the score rises toward the ceiling by its growth. Every Judiciary law gives a growth of 4. These raise the growth:\\n• Protected Speech +2, Right of Assembly +1.\\n• A voting law +1.\\n• Guaranteed Liberties +1.\\n• Literacy, up to +2 when everyone reads.\\nThese lower it:\\n• Censorship −1, Outlawed Dissent −2.\\n• Secret Police or a law like it −2.\\n• A war −2.\\nWhen the growth is below zero, the score falls even below the ceiling. The score falls by 10 a year while it is above the ceiling.\\n\\nIn proportion to the score, the courts have these effects:\\n• They add [concept_legitimacy].\\n• They lower the [concept_banking_credit_standing] premium.\\n• They make Capitalists invest more.\\n• They calm movements that lose a law change.\\n\\nUnder Constitutional Review and Judicial Supremacy, the courts also hear challenges to changes in the constitution's core, whatever the score. A challenge lowers those laws' enactment success, and under Judicial Supremacy the rights laws' too. No challenge is heard while the executive can ignore the courts.\\n\\nForcing a law through spends the score. Under Constitutional Review and Judicial Supremacy, the law then goes to the courts, which strike it down if the score is high enough. The government can comply, defy the courts or pack the bench. A change that leaves the score far above the new ceiling unsettles lenders and costs legitimacy for some years.\\n\\nThe score is now #v [GetPlayer.MakeScope.ScriptValue('te_jud_display')|0]#!, heading for #v [GetPlayer.MakeScope.ScriptValue('te_jud_ceiling')|0]#!.",
+  "es": "La independencia judicial mide hasta qué punto se confía en que los tribunales fallen sin temer al gobierno, en una escala de 0 a 100. Cada ley del Poder Judicial fija un techo:\\n• Tribunales ejecutivos: 10.\\n• Tribunales religiosos: 40.\\n• Jurisprudencia algorítmica: 60.\\n• Tribunales estatutarios: 70.\\n• Revisión constitucional y Supremacía judicial: 100.\\n\\nBajo Autocracia, Estado unipartidista o Gobernanza algorítmica, el techo se reduce a la mitad, ya que el ejecutivo puede ignorar a sus tribunales. Cada año la puntuación sube hacia el techo según su crecimiento. Cada ley del Poder Judicial da un crecimiento de 4. Estos factores lo aumentan:\\n• Expresión protegida +2, Derecho de reunión +1.\\n• Una ley de sufragio +1.\\n• Libertades garantizadas +1.\\n• La alfabetización, hasta +2 cuando todos saben leer.\\nEstos lo reducen:\\n• Censura −1, Disidencia prohibida −2.\\n• Policía secreta o una ley similar −2.\\n• Una guerra −2.\\nCuando el crecimiento es inferior a cero, la puntuación baja incluso por debajo del techo. La puntuación baja 10 al año mientras está por encima del techo.\\n\\nEn proporción a la puntuación, los tribunales tienen estos efectos:\\n• Aumentan la [concept_legitimacy|l].\\n• Reducen la prima asociada a la [concept_banking_credit_standing|l].\\n• Hacen que los Capitalistas inviertan más.\\n• Calman a los movimientos que pierden un cambio de ley.\\n\\nBajo Revisión constitucional y Supremacía judicial, los tribunales también atienden impugnaciones de los cambios en el núcleo de la constitución, sea cual sea la puntuación. Una impugnación reduce el éxito de promulgación de esas leyes y, bajo Supremacía judicial, también el de las leyes de derechos. No se atiende ninguna impugnación mientras el ejecutivo pueda ignorar a los tribunales.\\n\\nImponer una ley gasta la puntuación. Bajo Revisión constitucional y Supremacía judicial, la ley pasa entonces a los tribunales, que la anulan si la puntuación es lo bastante alta. El gobierno puede acatar el fallo, desafiar a los tribunales o copar el tribunal. Un cambio que deja la puntuación muy por encima del nuevo techo inquieta a los prestamistas y cuesta legitimidad durante algunos años.\\n\\nLa puntuación es ahora #v [GetPlayer.MakeScope.ScriptValue('te_jud_display')|0]#!, con rumbo a #v [GetPlayer.MakeScope.ScriptValue('te_jud_ceiling')|0]#!."
  },
  "concept_launch_authority": {
   "en": "Launch Authority",
@@ -3366,6 +3614,14 @@
  "concept_ministry_system_desc": {
   "en": "The ministry system is a set of 16 custom [Concept('concept_institution', 'institutions')] that represent government ministries. The ministries are War, Commerce, Foreign Affairs, National Bank, Culture, Labor, Environment, Intelligence and Security, Refugee Affairs, Propaganda, Science, Thought Control, Consumer Protection, Urban Planning, Religion, and International Aid.\\n\\nEach ministry has multiple [Concept('concept_investment_level', 'investment levels')] that provide scaling modifiers. Ministry laws control which ministries are active.",
   "es": "El sistema de ministerios es un conjunto de 16 [Concept('concept_institution', 'instituciones')] personalizadas que representan ministerios del gobierno. Los ministerios son Guerra, Comercio, Asuntos Exteriores, Banco Nacional, Cultura, Trabajo, Medio Ambiente, Inteligencia y Seguridad, Asuntos de refugiados, Propaganda, Ciencia, Control del pensamiento, Protección del consumidor, Planificación urbana, Religión y Ayuda internacional.\\n\\nCada ministerio tiene varios [Concept('concept_investment_level', 'niveles de inversión')] que proporcionan modificadores escalables. Las leyes de ministerios controlan qué ministerios están activos."
+ },
+ "concept_missile_field": {
+  "en": "Missile Field",
+  "es": "Campo de misiles"
+ },
+ "concept_missile_field_desc": {
+  "en": "The silos where a country keeps its ICBMs, built level by level in its own states once its [concept_nuclear_program] has fielded ICBMs. No other country can see where they are.\\n\\nEach level holds #v 10#! missiles, and a state takes up to #v 5#!. A level costs #v 0.5%#! of GDP to build and takes a year, then about #v 0.05%#! of GDP a year to keep. Both double in a state outside the capital's region with fewer than 500,000 people.\\n\\nWhat the fields give:\\n• the ICBMs' global reach and the fast launch authorities, with one ready level\\n• their added strike success, counterforce and protection from a first strike, in the share of the [concept_nuclear_stockpile] the fields hold\\n\\nWhen the ICBMs are first fielded, the program gets one free level per 10 warheads, at least one, to place with Build Level, ready at once and at no cost. Move a level by dismantling it in one state and building one in another.",
+  "es": "Los silos donde un país guarda sus ICBM, construidos nivel a nivel en sus propios estados una vez que su [concept_nuclear_program|l] ha desplegado ICBM. Ningún otro país puede ver dónde están.\\n\\nCada nivel aloja #v 10#! misiles, y un estado admite hasta #v 5#!. Construir un nivel cuesta #v 0,5%#! del PIB y lleva un año, y después mantenerlo cuesta unos #v 0,05%#! del PIB al año. Ambos costes se duplican en un estado fuera de la región de la capital con menos de 500 000 habitantes.\\n\\nLo que aportan los campos:\\n• el alcance global de los ICBM y las autoridades de lanzamiento rápido, con un nivel listo\\n• su éxito de ataque adicional, la contrafuerza y la protección frente a un primer ataque, en proporción a la parte del [concept_nuclear_stockpile|l] que albergan los campos\\n\\nCuando se despliegan por primera vez los ICBM, el programa recibe un nivel gratuito por cada 10 ojivas, como mínimo uno, para colocarlo con Construir nivel, listo de inmediato y sin coste. Para mover un nivel, desmantélalo en un estado y construye uno en otro."
  },
  "concept_nuclear_credibility": {
   "en": "Nuclear Credibility",
@@ -3872,12 +4128,12 @@
   "es": "La audacia es hasta dónde llegará una empresa contra su gobierno, de 0 a 100. Una empresa empieza en #v [GetPlayer.MakeScope.ScriptValue('te_pa_bd_base_points')|0]#!.\\n\\nEstas cosas aumentan la audacia de una empresa:\\n• Un directivo audaz.\\n• El [concept_te_pa_grievance|l] de la empresa.\\n• El [concept_te_pa_market_power|l] de la empresa.\\n• Los [concept_te_pa_funds|l] de la empresa frente al [concept_treasury|l].\\n• Un rescate, que vuelve más audaces a todas las empresas durante un tiempo.\\n\\nEstas cosas reducen la audacia:\\n• Un directivo apegado a su país.\\n• Pocos bienes en el exterior.\\n• El alcance del estado.\\n• Dejar quebrar a una empresa, lo que vuelve más cautelosas a todas.\\n\\nUna empresa a la que se ordena abandonar una concesión en el exterior responde según su audacia:\\n• Con #v [GetPlayer.MakeScope.ScriptValue('te_pa_ld_quiet_line')|0]#! o más, puede conservar la concesión discretamente.\\n• Con #v [GetPlayer.MakeScope.ScriptValue('te_pa_ld_defy_line')|0]#! o más, puede desafiar la orden.\\n• Con #v [GetPlayer.MakeScope.ScriptValue('te_pa_ld_protector_line')|0]#! o más, puede buscar la bandera de otra potencia.\\n\\nCon #v [GetPlayer.MakeScope.ScriptValue('te_pa_relief_terms_bold')|0]#! o más, la empresa rechaza las condiciones de un rescate."
  },
  "concept_te_pa_cartel_control_desc": {
-  "en": "Cartel Control is how much of a building type's levels in a country its cartels hold, from 0 to 100% and never more. The game divides the cartels' count of the type's levels by all the type's levels in the country.\\n\\nThe cartels' count follows these rules:\\n• Each cartel firm's levels of the type count in proportion to its cartel's strength.\\n• A firm's levels of the type in other countries also count, up to this country's levels of it.\\n• An eased cartel counts none.\\n\\nThe cartels cut the type's [concept_throughput] by the country's company throughput bonus times the type's Cartel Control.",
-  "es": "El Control del cártel es qué parte de los niveles de un tipo de edificio en un país tienen sus cárteles, de 0 a 100% y nunca más. El juego divide el recuento de niveles del tipo que tienen los cárteles entre todos los niveles del tipo en el país.\\n\\nEl recuento de los cárteles sigue estas reglas:\\n• Los niveles de ese tipo de cada empresa del cártel cuentan en proporción a la fuerza de su cártel.\\n• Los niveles de una empresa del tipo en otros países también cuentan, hasta los niveles que haya de él en este país.\\n• Un cártel suavizado no cuenta ninguno.\\n\\nLos cárteles reducen el [concept_throughput|l] del tipo en el bonificador de rendimiento de las compañías del país multiplicado por el Control del cártel del tipo."
+  "en": "Cartel Control is how much of a building type's levels in a country its cartels hold, from 0 to 100% and never more. The game divides the cartels' count of the type's levels by all the type's levels in the country.\\n\\nThe cartels' count follows these rules:\\n• Each cartel firm's levels of the type count in proportion to its cartel's strength.\\n• A firm's levels of the type in other countries don't count. Once a year the game estimates how many of its levels are in this country.\\n• An eased cartel counts none.\\n\\nThe cartels cut the type's [concept_throughput] by the country's company throughput bonus times the type's Cartel Control.",
+  "es": "El Control del cártel es qué parte de los niveles de un tipo de edificio en un país tienen sus cárteles, de 0 a 100% y nunca más. El juego divide el recuento de niveles del tipo que tienen los cárteles entre todos los niveles del tipo en el país.\\n\\nEl recuento de los cárteles sigue estas reglas:\\n• Los niveles de ese tipo de cada empresa del cártel cuentan en proporción a la fuerza de su cártel.\\n• Los niveles de una empresa del tipo en otros países no cuentan. Una vez al año, el juego calcula cuántos de sus niveles están en este país.\\n• Un cártel suavizado no cuenta ninguno.\\n\\nLos cárteles reducen el [concept_throughput|l] del tipo en el bonificador de rendimiento de las compañías del país multiplicado por el Control del cártel del tipo."
  },
  "concept_te_pa_cartel_desc": {
-  "en": "A cartel is a firm's grip on its market. It forms once the firm's [concept_te_pa_market_power] reaches #v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_power_points')|0]#! while its goal is A Protected Market or Dominance. It ends if that power falls.\\n\\nAt full strength, its [concept_te_pa_cartel_control] cuts its building types' throughput nationwide, raising prices. The firm's Funds grow #v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_funds_extra')|%0]#! faster.\\n\\nIts ceiling follows its Market Power. Where antitrust law forbids it, the state can sue once it has proof.",
-  "es": "Un cártel es el dominio de una empresa sobre su mercado. Se forma cuando el [concept_te_pa_market_power|l] de la empresa llega a #v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_power_points')|0]#! mientras su objetivo es Un mercado protegido o Dominio. Termina si ese poder baja.\\n\\nCon toda su fuerza, su [concept_te_pa_cartel_control|l] reduce el rendimiento de sus tipos de edificio en todo el país, lo que sube los precios. Los Fondos de la empresa crecen #v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_funds_extra')|%0]#! más deprisa.\\n\\nSu techo sigue a su Poder de mercado. Donde la ley antimonopolio lo prohíbe, el estado puede demandarlo una vez que tenga pruebas."
+  "en": "A cartel is a firm's grip on its market. It forms once the firm's [concept_te_pa_market_power] reaches #v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_power_points')|0]#! (#v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_restrained_points')|0]#! for a $te_pa_posture_restrained$ firm) while its goal is A Protected Market or Dominance. It ends if that power falls.\\n\\nAt full strength, its [concept_te_pa_cartel_control] cuts its building types' throughput nationwide, raising prices. The firm's Funds grow #v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_funds_extra')|%0]#! faster.\\n\\nIts ceiling follows its Market Power, and is #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_posture')|0]#! lower while the firm is $te_pa_posture_restrained$. Where antitrust law forbids it, the state can sue once it has proof.",
+  "es": "Un cártel es el dominio de una empresa sobre su mercado. Se forma cuando el [concept_te_pa_market_power|l] de la empresa llega a #v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_power_points')|0]#! (#v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_restrained_points')|0]#! para una empresa $te_pa_posture_restrained$) mientras su objetivo es Un mercado protegido o Dominio. Termina si ese poder baja.\\n\\nCon toda su fuerza, su [concept_te_pa_cartel_control|l] reduce el rendimiento de sus tipos de edificio en todo el país, lo que sube los precios. Los Fondos de la empresa crecen #v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_funds_extra')|%0]#! más deprisa.\\n\\nSu techo sigue a su Poder de mercado, y es #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_posture')|0]#! más bajo mientras la empresa está $te_pa_posture_restrained$. Donde la ley antimonopolio lo prohíbe, el estado puede demandarlo una vez que tenga pruebas."
  },
  "concept_te_pa_ceiling_desc": {
   "en": "A ceiling is the highest a holding's [Concept('concept_te_pa_strength','strength')] can be kept at. Every ceiling except a cartel's starts at #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_base')|0]#!.\\n\\nA ceiling moves in these ways:\\n• While the firm is $te_pa_posture_favored$, the ceiling is #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_posture')|0]#! higher.\\n• While the firm is $te_pa_posture_restrained$, the ceiling is #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_posture')|0]#! lower.\\n• Laws and the holding's own conditions also move it. The ceiling's hover on its card names them.\\n• A rival's pressure lowers a holding's ceiling by up to #v [GetPlayer.MakeScope.ScriptValue('te_pa_rv_cap')|0]#! for a time.\\n\\nA cartel's ceiling is its firm's [concept_te_pa_market_power]. A holding left above its ceiling by a new law or [concept_te_pa_posture] loses #v [GetPlayer.MakeScope.ScriptValue('te_pa_over_ceiling_year')|0]#! points a year until it is back at the ceiling.",
@@ -3895,17 +4151,21 @@
   "en": "Connections measure a firm's reach into government, from 0 to 100. A new firm starts at #v [GetPlayer.MakeScope.ScriptValue('te_pa_conn_start')|0]#!.\\n\\nConnections grow in these ways:\\n• As the firm ages.\\n• While its executive's [concept_interest_group] is in government.\\n• Faster while the firm is $te_pa_posture_favored$, and slower while it is $te_pa_posture_restrained$.\\n\\nEach quarter, #v [GetPlayer.MakeScope.ScriptValue('te_pa_conn_decay_quarter')|%0]#! of the Connections fades. The firm spends Connections in these ways:\\n• Most refused [Concept('concept_te_pa_petition','petitions')] cost #v [GetPlayer.MakeScope.ScriptValue('te_pa_move_refuse_conn')|0]#!, as does a broken pledge.\\n• Stalling a law costs #v [GetPlayer.MakeScope.ScriptValue('te_pa_stall_conn')|0]#!.\\n• Speeding a law costs #v [GetPlayer.MakeScope.ScriptValue('te_pa_speed_conn')|0]#!.\\n• The firm also spends Connections for or against other firms' petitions and on a captured regulator.\\n\\nIn court, Connections weigh against a suit.",
   "es": "Los Contactos miden el alcance de una empresa en el gobierno, de 0 a 100. Una empresa nueva empieza en #v [GetPlayer.MakeScope.ScriptValue('te_pa_conn_start')|0]#!.\\n\\nLos Contactos crecen de estas maneras:\\n• Con la antigüedad de la empresa.\\n• Mientras el [concept_interest_group|l] de su directivo está en el gobierno.\\n• Más deprisa mientras la empresa está $te_pa_posture_favored$, y más despacio mientras está $te_pa_posture_restrained$.\\n\\nCada trimestre se desvanece #v [GetPlayer.MakeScope.ScriptValue('te_pa_conn_decay_quarter')|%0]#! de los Contactos. La empresa gasta Contactos de estas maneras:\\n• La mayoría de las [Concept('concept_te_pa_petition','peticiones')] rechazadas cuestan #v [GetPlayer.MakeScope.ScriptValue('te_pa_move_refuse_conn')|0]#!, igual que un compromiso incumplido.\\n• Frenar una ley cuesta #v [GetPlayer.MakeScope.ScriptValue('te_pa_stall_conn')|0]#!.\\n• Acelerar una ley cuesta #v [GetPlayer.MakeScope.ScriptValue('te_pa_speed_conn')|0]#!.\\n• La empresa también gasta Contactos a favor o en contra de las peticiones de otras empresas y en un regulador cooptado.\\n\\nEn los tribunales, los Contactos pesan contra una demanda."
  },
+ "concept_te_pa_dat_desc": {
+  "en": "A Data Platform is a firm's network of users and their data. A media, finance or high-technology firm can found one once its country has $computer_networks$. At full strength, a platform has these effects:\\n• Network effects raise the firm's [concept_te_pa_market_power] by #v [GetPlayer.MakeScope.ScriptValue('te_pa_dat_power_pts')|0]#!, which lifts its cartel's ceiling and its pull toward Dominance.\\n• Under $law_intrusive_surveillance$, the strongest platform in the country raises its Intelligence Capacity by #v [GetPlayer.MakeScope.ScriptValue('te_pa_dat_intel_most')|%0]#!.\\n\\nBelow full strength, each effect is less in proportion. Its ceiling is highest under $law_intrusive_surveillance$ and lowest under $law_strong_privacy_rights$, and $law_net_neutrality$ lowers it. A firm seeking [concept_te_pa_goal_dominance] founds one first.",
+  "es": "Una Plataforma de datos es la red de usuarios y datos de una empresa. Una empresa de medios de comunicación, finanzas o alta tecnología puede fundar una cuando su país tiene la tecnología $computer_networks$. Con toda su fuerza, una plataforma tiene estos efectos:\\n• Los efectos de red elevan el [concept_te_pa_market_power|l] de la empresa en #v [GetPlayer.MakeScope.ScriptValue('te_pa_dat_power_pts')|0]#!, lo que eleva el techo de su cártel y su tendencia hacia el Dominio.\\n• Bajo $law_intrusive_surveillance$, la plataforma más fuerte del país eleva su Capacidad de inteligencia en #v [GetPlayer.MakeScope.ScriptValue('te_pa_dat_intel_most')|%0]#!.\\n\\nPor debajo de toda su fuerza, cada efecto es menor en proporción. Su techo es más alto bajo $law_intrusive_surveillance$ y más bajo bajo $law_strong_privacy_rights$, y $law_net_neutrality$ lo reduce. Una empresa que busca [concept_te_pa_goal_dominance|l] funda una primero."
+ },
  "concept_te_pa_favor_desc": {
   "en": "What a government has with a firm, from 0 to 100, to spend on its page's requests. A firm credits it with what it wanted:\\n• a law or tariff that favors it\\n• a legal basis or investment rights abroad\\n• a charter, or a suit on its input's cartel\\n• a new market for its output\\n• a technology it sought\\nIts own [concept_te_pa_petition], met and kept, pays #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_petition_mult')|0]#! times as much. A refusal costs #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_refused')|0]#! and a broken pledge #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_broken')|0]#!. Favor above its resting level, #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_rest')|0]#! or more, fades #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_fade')|%0]#! a year after #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_grace_years')|0]#! years with no earn or spend. Below it, an actor holding a [concept_te_pa_pv_privilege] gains #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_fv_drift')|%0]#! of the gap a year.",
   "es": "Lo que un gobierno tiene con una empresa, de 0 a 100, para gastar en las solicitudes de la página de la empresa. Una empresa lo acredita con lo que quería:\\n• una ley o un arancel que la favorece\\n• una base legal o derechos de inversión en el exterior\\n• una carta, o una demanda contra el cártel de su insumo\\n• un mercado nuevo para su producción\\n• una tecnología que buscaba\\nSu propia [concept_te_pa_petition|l], atendida y cumplida, paga #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_petition_mult')|0]#! veces más. Un rechazo cuesta #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_refused')|0]#! y un compromiso incumplido #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_broken')|0]#!. El Favor por encima de su nivel de reposo, #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_rest')|0]#! o más, se desvanece un #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_fade')|%0]#! al año tras #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_grace_years')|0]#! años sin ganar ni gastar. Por debajo de ese nivel, un agente con un [concept_te_pa_pv_privilege|l] gana #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_fv_drift')|%0]#! de la diferencia al año."
  },
  "concept_te_pa_firm_research_desc": {
-  "en": "Firm research is the progress, paid in grants, that a firm buys on its country's technologies.\\n\\nA grant goes to a technology its sector uses. A grant may also go to a technology the country is researching, if the firm is $te_pa_posture_favored$ or under State Intellectual Property. The same holds for a firm with a [Concept('concept_te_pa_laboratory','laboratory')] and no open technology in its sector.\\n\\nIn a year when the firm seeks [concept_te_pa_goal_tech], it funds a full grant, or half a grant if short of Funds. In any other year, a firm with a laboratory funds #v [GetPlayer.MakeScope.ScriptValue('te_pa_research_lab_share')|%0]#! of a grant. The laboratory's upkeep pays for that grant, and Funds cover any shortfall. A laboratory makes each grant count up to #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_research_lab_extra')|%0]#! more.",
-  "es": "La investigación de la empresa es el progreso, pagado en dotaciones, que una empresa compra en las tecnologías de su país.\\n\\nUna dotación va a una tecnología que use su sector. También puede ir a una tecnología que investiga el país, si la empresa está $te_pa_posture_favored$ o bajo Propiedad intelectual estatal. Lo mismo vale para una empresa con un [Concept('concept_te_pa_laboratory','laboratorio')] y sin ninguna tecnología abierta en su sector.\\n\\nEn un año en que la empresa busca [concept_te_pa_goal_tech|l], financia una dotación completa, o media dotación si anda escasa de Fondos. En cualquier otro año, una empresa con laboratorio financia #v [GetPlayer.MakeScope.ScriptValue('te_pa_research_lab_share')|%0]#! de una dotación. El mantenimiento del laboratorio paga esa dotación, y los Fondos cubren cualquier diferencia. Un laboratorio hace que cada dotación cuente hasta #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_research_lab_extra')|%0]#! más."
+  "en": "Firm research is the progress, paid in grants, that a firm buys on its country's technologies.\\n\\nA grant goes to a technology its sector uses. A grant may also go to a technology the country is researching, if the firm is under State Intellectual Property. The same holds for a firm with a [Concept('concept_te_pa_laboratory','laboratory')] and no open technology in its sector.\\n\\nIn a year when the firm seeks [concept_te_pa_goal_tech], it funds a full grant, or half a grant if short of Funds. In any other year, a firm with a laboratory funds #v [GetPlayer.MakeScope.ScriptValue('te_pa_research_lab_share')|%0]#! of a grant. The laboratory's upkeep pays for that grant, and Funds cover any shortfall. A laboratory makes each grant count up to #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_research_lab_extra')|%0]#! more.",
+  "es": "La investigación de la empresa es el progreso, pagado en dotaciones, que una empresa compra en las tecnologías de su país.\\n\\nUna dotación va a una tecnología que use su sector. También puede ir a una tecnología que investiga el país, si la empresa está bajo Propiedad intelectual estatal. Lo mismo vale para una empresa con un [Concept('concept_te_pa_laboratory','laboratorio')] y sin ninguna tecnología abierta en su sector.\\n\\nEn un año en que la empresa busca [concept_te_pa_goal_tech|l], financia una dotación completa, o media dotación si anda escasa de Fondos. En cualquier otro año, una empresa con laboratorio financia #v [GetPlayer.MakeScope.ScriptValue('te_pa_research_lab_share')|%0]#! de una dotación. El mantenimiento del laboratorio paga esa dotación, y los Fondos cubren cualquier diferencia. Un laboratorio hace que cada dotación cuente hasta #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_research_lab_extra')|%0]#! más."
  },
  "concept_te_pa_foundation_desc": {
-  "en": "A foundation is a charity a firm endows in a state. The firm endows one when its Standing falls below #v [GetPlayer.MakeScope.ScriptValue('te_pa_found_stand_below')|0]#!. The firm's executive's bent moves that line.\\n\\nA foundation has these effects:\\n• At full strength, it gives its state #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_found_education')|=%0]#! education access and #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_found_mortality')|%0]#! less mortality, less in proportion below full strength.\\n• The firm gains #v [GetPlayer.MakeScope.ScriptValue('te_pa_found_stand_year')|0]#! Standing a year, up to the foundation's strength.\\n• An exposure of the firm takes #v [GetPlayer.MakeScope.ScriptValue('te_pa_found_taint')|0]#! off the foundation's strength.\\n\\nThe foundation's ceiling moves with the executive's bent. The ceiling is #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_found_literacy')|0]#! higher where fewer than #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_found_literacy_line')|%0]#! of the people can read. A foundation decays when it goes unpaid or once its firm is gone.",
-  "es": "Una fundación es una obra benéfica que una empresa dota en un estado. La empresa dota una cuando su Reputación cae por debajo de #v [GetPlayer.MakeScope.ScriptValue('te_pa_found_stand_below')|0]#!. La inclinación del directivo de la empresa mueve ese umbral.\\n\\nUna fundación tiene estos efectos:\\n• Con toda su fuerza, da a su estado #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_found_education')|=%0]#! de acceso a la educación y #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_found_mortality')|%0]#! menos de mortalidad, menos en proporción por debajo de toda su fuerza.\\n• La empresa gana #v [GetPlayer.MakeScope.ScriptValue('te_pa_found_stand_year')|0]#! de Reputación al año, hasta la fuerza de la fundación.\\n• Un descubrimiento de la empresa quita #v [GetPlayer.MakeScope.ScriptValue('te_pa_found_taint')|0]#! a la fuerza de la fundación.\\n\\nEl techo de la fundación se mueve con la inclinación del directivo. El techo es #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_found_literacy')|0]#! mayor donde saben leer menos de #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_found_literacy_line')|%0]#! de los habitantes. Una fundación se deteriora cuando no se paga o una vez desaparecida su empresa."
+  "en": "A foundation is a charity a firm endows in a state. The firm endows one when its [Concept('concept_te_pa_standing','Standing')] falls below #v [GetPlayer.MakeScope.ScriptValue('te_pa_found_stand_below')|0]#!. The firm's executive's bent moves that line.\\n\\nA foundation has these effects:\\n• At full strength, it gives its state #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_found_education')|=%0]#! education access and #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_found_mortality')|%0]#! less mortality, less in proportion below full strength.\\n• The firm gains #v [GetPlayer.MakeScope.ScriptValue('te_pa_found_stand_year')|0]#! Standing a year, up to the foundation's strength.\\n• An exposure of the firm takes #v [GetPlayer.MakeScope.ScriptValue('te_pa_found_taint')|0]#! off the foundation's strength.\\n\\nThe foundation's [Concept('concept_te_pa_ceiling','ceiling')] moves with the executive's bent. The ceiling is #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_found_literacy')|0]#! higher where fewer than #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_found_literacy_line')|%0]#! of the people can read. A foundation decays when it goes unpaid or once its firm is gone.",
+  "es": "Una fundación es una obra benéfica que una empresa dota en un estado. La empresa dota una cuando su [Concept('concept_te_pa_standing','Reputación')] cae por debajo de #v [GetPlayer.MakeScope.ScriptValue('te_pa_found_stand_below')|0]#!. La inclinación del directivo de la empresa mueve ese umbral.\\n\\nUna fundación tiene estos efectos:\\n• Con toda su fuerza, da a su estado #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_found_education')|=%0]#! de acceso a la educación y #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_found_mortality')|%0]#! menos de mortalidad, menos en proporción por debajo de toda su fuerza.\\n• La empresa gana #v [GetPlayer.MakeScope.ScriptValue('te_pa_found_stand_year')|0]#! de Reputación al año, hasta la fuerza de la fundación.\\n• Un descubrimiento de la empresa quita #v [GetPlayer.MakeScope.ScriptValue('te_pa_found_taint')|0]#! a la fuerza de la fundación.\\n\\nEl [Concept('concept_te_pa_ceiling','techo')] de la fundación se mueve con la inclinación del directivo. El techo es #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_found_literacy')|0]#! mayor donde saben leer menos de #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_found_literacy_line')|%0]#! de los habitantes. Una fundación se deteriora cuando no se paga o una vez desaparecida su empresa."
  },
  "concept_te_pa_funds_desc": {
   "en": "Funds are a firm's own money, kept back from its [concept_dividends]. Each year the firm keeps back #v [GetPlayer.MakeScope.ScriptValue('te_pa_funds_rate')|%0]#! of them, scaled by its share of the country's buildings and by the [concept_investment_pool]'s income. The firm keeps back more as it prospers, and less in a slump or while failing. What it keeps back leaves the pool. This is the firm's [concept_te_pa_investment_reduction].\\n\\nFunds grow from these sources:\\n• The share of dividends the firm keeps back.\\n• A cartel's rents.\\n• The firm's concessions abroad.\\n\\nFunds pay for holdings, campaigns, research, the firm's workers and moves abroad. The Funds hold up to #v [GetPlayer.MakeScope.ScriptValue('te_pa_funds_cap_years')|0]#! years' worth of the yearly amount kept back. No dividends are kept back under $law_command_economy$ or $law_cooperative_ownership$.",
@@ -3944,20 +4204,28 @@
   "es": "Una empresa con este objetivo quiere que su país de origen posea la tecnología que usa su sector. La empresa quiere este objetivo más por cada [concept_technology|l] que usa su sector y que el país no tiene y podría investigar. La quiere más aún por cada una que otro país ya posee ([concept_te_pa_reason_tech_gap|l]).\\n\\nUna empresa audaz roba esa tecnología al país de una empresa rival. Cualquier otra empresa financia la [concept_te_pa_firm_research|l]. Con Fondos de sobra, la empresa funda un laboratorio en su sede. El laboratorio hace que la investigación de la empresa cuente más y aumenta el [concept_throughput|l] de sus edificios."
  },
  "concept_te_pa_grievance_desc": {
-  "en": "Grievance is what a private actor holds against its government. It gains a point for each ruling or act against it: a petition or demand answered No, a pledge broken, a Liability imposed or a Privilege revoked, a firm's rents levied, a network prosecuted or raided. A $te_pa_posture_restrained$ firm also gains a point every #v [GetPlayer.MakeScope.ScriptValue('te_pa_griev_restrained_years')|0]#! years. Grievance fades by #v [GetPlayer.MakeScope.ScriptValue('te_pa_griev_fade')|%0]#! of itself a year.\\n\\nEach point adds #v [GetPlayer.MakeScope.ScriptValue('te_pa_bd_griev_points')|0]#! to a firm's Boldness, #v [GetPlayer.MakeScope.ScriptValue('te_pa_ml_griev_point')|0]#! to an organization's Militancy and #v [GetPlayer.MakeScope.ScriptValue('te_rb_lev_griev')|0]#! to a regional bloc's Leverage, up to #v [GetPlayer.MakeScope.ScriptValue('te_rb_lev_griev_max')|0]#!. A firm's and an organization's requests also cost more for each point. Each point also raises a criminal network's Heat target by #v [GetPlayer.MakeScope.ScriptValue('te_crim_ht_w_griev')|0]#!, up to #v [GetPlayer.MakeScope.ScriptValue('te_crim_ht_griev_max')|0]#!.",
-  "es": "El Agravio es lo que un agente privado tiene contra su gobierno. Suma un punto por cada fallo o acto en su contra: una petición o demanda respondida con un No, un compromiso incumplido, una restricción impuesta o un privilegio revocado, las rentas de una empresa gravadas, una red procesada o allanada. Una empresa $te_pa_posture_restrained$ suma además un punto cada #v [GetPlayer.MakeScope.ScriptValue('te_pa_griev_restrained_years')|0]#! años. El Agravio se desvanece en #v [GetPlayer.MakeScope.ScriptValue('te_pa_griev_fade')|%0]#! de sí mismo al año.\\n\\nCada punto suma #v [GetPlayer.MakeScope.ScriptValue('te_pa_bd_griev_points')|0]#! a la Audacia de una empresa, #v [GetPlayer.MakeScope.ScriptValue('te_pa_ml_griev_point')|0]#! a la Combatividad de una organización y #v [GetPlayer.MakeScope.ScriptValue('te_rb_lev_griev')|0]#! a la Influencia de un bloque regional, hasta #v [GetPlayer.MakeScope.ScriptValue('te_rb_lev_griev_max')|0]#!. Las peticiones de una empresa y de una organización también cuestan más por cada punto. Además, cada punto eleva en #v [GetPlayer.MakeScope.ScriptValue('te_crim_ht_w_griev')|0]#! el objetivo de Violencia de una red criminal, hasta #v [GetPlayer.MakeScope.ScriptValue('te_crim_ht_griev_max')|0]#!."
+  "en": "Grievance is what a private actor holds against its government. It gains a point for each ruling or act against it: a petition or demand answered No, a pledge broken, a Liability imposed or a Privilege revoked, a firm's rents levied, a network prosecuted or raided. A $te_pa_posture_restrained$ firm also gains a point every #v [GetPlayer.MakeScope.ScriptValue('te_pa_griev_restrained_years')|0]#! years. Grievance fades by #v [GetPlayer.MakeScope.ScriptValue('te_pa_griev_fade')|%0]#! of itself a year, or is bought down with Favor ($te_pa_fv_mend_btn$).\\n\\nEach point adds #v [GetPlayer.MakeScope.ScriptValue('te_pa_bd_griev_points')|0]#! to a firm's Boldness, #v [GetPlayer.MakeScope.ScriptValue('te_pa_ml_griev_point')|0]#! to an organization's [Concept('concept_te_pa_militancy','Militancy')] and #v [GetPlayer.MakeScope.ScriptValue('te_rb_lev_griev')|0]#! to a regional bloc's [Concept('concept_te_pa_rb_leverage','Leverage')], up to #v [GetPlayer.MakeScope.ScriptValue('te_rb_lev_griev_max')|0]#!. A firm's and an organization's requests also cost more for each point. Each point also raises a criminal network's Heat target by #v [GetPlayer.MakeScope.ScriptValue('te_crim_ht_w_griev')|0]#!, up to #v [GetPlayer.MakeScope.ScriptValue('te_crim_ht_griev_max')|0]#!.",
+  "es": "El Agravio es lo que un agente privado tiene contra su gobierno. Suma un punto por cada fallo o acto en su contra: una petición o demanda respondida con un No, un compromiso incumplido, una restricción impuesta o un privilegio revocado, las rentas de una empresa gravadas, una red procesada o allanada. Una empresa $te_pa_posture_restrained$ suma además un punto cada #v [GetPlayer.MakeScope.ScriptValue('te_pa_griev_restrained_years')|0]#! años. El Agravio se desvanece en #v [GetPlayer.MakeScope.ScriptValue('te_pa_griev_fade')|%0]#! de sí mismo al año, o se reduce con Favor ($te_pa_fv_mend_btn$).\\n\\nCada punto suma #v [GetPlayer.MakeScope.ScriptValue('te_pa_bd_griev_points')|0]#! a la Audacia de una empresa, #v [GetPlayer.MakeScope.ScriptValue('te_pa_ml_griev_point')|0]#! a la [Concept('concept_te_pa_militancy','Combatividad')] de una organización y #v [GetPlayer.MakeScope.ScriptValue('te_rb_lev_griev')|0]#! a la [Concept('concept_te_pa_rb_leverage','Influencia')] de un bloque regional, hasta #v [GetPlayer.MakeScope.ScriptValue('te_rb_lev_griev_max')|0]#!. Las peticiones de una empresa y de una organización también cuestan más por cada punto. Además, cada punto eleva en #v [GetPlayer.MakeScope.ScriptValue('te_crim_ht_w_griev')|0]#! el objetivo de Violencia de una red criminal, hasta #v [GetPlayer.MakeScope.ScriptValue('te_crim_ht_griev_max')|0]#!."
  },
  "concept_te_pa_hold_desc": {
-  "en": "Hold is a firm's share of what its home [concept_market] consumes. Hold is the firm's levels of its sector's building types in the market over the market's levels of them, cut by the share imported.\\n\\nNo game figure says where a firm's levels stand. Therefore, they are split in and out of the market as its country's investors' levels of each type are. Hold never counts more of a type than the market has. Where the country's firms together own more of a type than the market has, each firm's count of it is cut in proportion.",
-  "es": "La Cuota es la parte de una empresa en lo que consume su [concept_market|l] de origen. La Cuota son los niveles de la empresa de los tipos de edificio de su sector en el mercado, entre los niveles del mercado de esos tipos, reducida por la proporción importada.\\n\\nNinguna cifra del juego dice dónde están los niveles de una empresa. Por tanto, se reparten dentro y fuera del mercado como los niveles de cada tipo de los inversores de su país. La Cuota nunca cuenta más de un tipo que lo que tiene el mercado. Donde las empresas del país juntas poseen más de un tipo que el mercado, el recuento de cada empresa se reduce en proporción."
+  "en": "Hold is a firm's share of what its home [concept_market] consumes, read one building type at a time. On each type, Hold is the firm's levels of it in the market over the market's levels of it, cut by the share of the type's good that is imported.\\n\\nNo game figure says where a firm's levels stand. Therefore, they are split in and out of the market as its country's investors' levels of each type are. Hold never counts more of a type than the market has. Where the country's firms together own more of a type than the market has, each firm's count of it is cut in proportion.",
+  "es": "La Cuota es la parte de una empresa en lo que consume su [concept_market|l] de origen, leída tipo de edificio por tipo de edificio. En cada tipo, la Cuota son los niveles de la empresa de ese tipo en el mercado entre los niveles del mercado de ese tipo, reducida por la proporción importada del bien del tipo.\\n\\nNinguna cifra del juego dice dónde están los niveles de una empresa. Por tanto, se reparten dentro y fuera del mercado como los niveles de cada tipo de los inversores de su país. La Cuota nunca cuenta más de un tipo que lo que tiene el mercado. Donde las empresas del país juntas poseen más de un tipo que el mercado, el recuento de cada empresa se reduce en proporción."
  },
  "concept_te_pa_investment_reduction_desc": {
   "en": "Investment Reduction is money a firm's owners would normally pay into the [concept_investment_pool] that the firm keeps as its [concept_te_pa_funds] instead, so it is not invested.\\n\\nA firm's figure is what it kept back last quarter, shown as a yearly amount. The figure can therefore be up to three months old. A cartel's rents are part of the figure. A firm whose Funds are at capacity keeps nothing back, so its Investment Reduction is zero.[GetPlayer.GetCustom('te_pa_kb_concept_line')]",
   "es": "La Reducción de la inversión es dinero que los propietarios de una empresa pagarían normalmente al [concept_investment_pool|l] y que la empresa conserva como sus [concept_te_pa_funds|l], de modo que no se invierte.\\n\\nLa cifra de una empresa es lo que retuvo el trimestre pasado, mostrado como cantidad anual. Por tanto, la cifra puede tener hasta tres meses. Las rentas de un cártel forman parte de la cifra. Una empresa cuyos Fondos están al máximo no retiene nada, así que su Reducción de la inversión es cero.[GetPlayer.GetCustom('te_pa_kb_concept_line')]"
  },
  "concept_te_pa_laboratory_desc": {
-  "en": "A firm's research laboratory. At full strength the research its firm pays for counts #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_research_lab_extra')|%0]#! more, and its building types' throughput across the country rises #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_lab_throughput')|%0]#!, less in proportion below. Under $law_strict_ip_protection$ the throughput is #v [GetPlayer.MakeScope.ScriptValue('te_pa_lab_strict_factor')|0]#! times that and the ceiling #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_lab_ip')|0]#! higher. Under $law_no_ip_protection$ or $law_open_source_innovation$ there is no throughput and the ceiling is #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_lab_ip')|0]#! lower. A $institution_ministry_of_science$ raises the ceiling #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_lab_mos')|0]#!. A rival's exposed theft takes #v [GetPlayer.MakeScope.ScriptValue('te_pa_lab_robbed')|0]#! off it.",
-  "es": "El laboratorio de investigación de una empresa. Con toda su fuerza, la investigación que paga su empresa cuenta #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_research_lab_extra')|%0]#! más, y el rendimiento de sus tipos de edificio en todo el país sube #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_lab_throughput')|%0]#!, menos en proporción por debajo. Bajo $law_strict_ip_protection$ el rendimiento es #v [GetPlayer.MakeScope.ScriptValue('te_pa_lab_strict_factor')|0]#! veces ese y el techo #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_lab_ip')|0]#! mayor. Bajo $law_no_ip_protection$ o $law_open_source_innovation$ no hay rendimiento y el techo es #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_lab_ip')|0]#! menor. Un $institution_ministry_of_science$ eleva el techo #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_lab_mos')|0]#!. El robo descubierto de un rival le quita #v [GetPlayer.MakeScope.ScriptValue('te_pa_lab_robbed')|0]#!."
+  "en": "A firm's research laboratory. At full [Concept('concept_te_pa_strength','strength')] the research its firm pays for counts #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_research_lab_extra')|%0]#! more, and its building types' throughput across the country rises #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_lab_throughput')|%0]#!, less in proportion below. Under $law_strict_ip_protection$ the throughput is #v [GetPlayer.MakeScope.ScriptValue('te_pa_lab_strict_factor')|0]#! times that and the [Concept('concept_te_pa_ceiling','ceiling')] #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_lab_ip')|0]#! higher. Under $law_no_ip_protection$ or $law_open_source_innovation$ there is no throughput and the ceiling is #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_lab_ip')|0]#! lower. A $institution_ministry_of_science$ raises the ceiling #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_lab_mos')|0]#!. A rival's exposed theft takes #v [GetPlayer.MakeScope.ScriptValue('te_pa_lab_robbed')|0]#! off it.",
+  "es": "El laboratorio de investigación de una empresa. Con toda su [Concept('concept_te_pa_strength','fuerza')], la investigación que paga su empresa cuenta #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_research_lab_extra')|%0]#! más, y el rendimiento de sus tipos de edificio en todo el país sube #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_lab_throughput')|%0]#!, menos en proporción por debajo. Bajo $law_strict_ip_protection$ el rendimiento es #v [GetPlayer.MakeScope.ScriptValue('te_pa_lab_strict_factor')|0]#! veces ese y el [Concept('concept_te_pa_ceiling','techo')] #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_lab_ip')|0]#! mayor. Bajo $law_no_ip_protection$ o $law_open_source_innovation$ no hay rendimiento y el techo es #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_lab_ip')|0]#! menor. Un $institution_ministry_of_science$ eleva el techo #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_lab_mos')|0]#!. El robo descubierto de un rival le quita #v [GetPlayer.MakeScope.ScriptValue('te_pa_lab_robbed')|0]#!."
+ },
+ "concept_te_pa_lch_desc": {
+  "en": "A Launch Provider is a firm's private rocket business. Firms that build aircraft, electronics or arms can found one once their country has $space_exploration$ and runs a $building_space_program$. At full strength, a provider has these effects:\\n• The country's $launch_capacity$ output is #v [GetPlayer.MakeScope.ScriptValue('te_pa_lch_launch_most')|%0]#! higher. Only the strongest provider in the country counts.\\n• The firm's Funds grow #v [GetPlayer.MakeScope.ScriptValue('te_pa_lch_funds_extra')|%0]#! faster from the program's contracts.\\n\\nBelow full strength, each effect is less in proportion. Its ceiling rises with $reusable_rocketry$, and without a $building_space_program$ it can't be kept. A firm seeking [concept_te_pa_goal_tech] founds one first.",
+  "es": "Un Proveedor de lanzamientos es el negocio espacial privado de una empresa. Las empresas que fabrican aeronaves, electrónica o armas pueden fundar uno cuando su país tiene la tecnología $space_exploration$ y gestiona el edificio $building_space_program$. Con toda su fuerza, un proveedor tiene estos efectos:\\n• La producción de $launch_capacity$ del país es #v [GetPlayer.MakeScope.ScriptValue('te_pa_lch_launch_most')|%0]#! mayor. Solo cuenta el proveedor más fuerte del país.\\n• Los Fondos de la empresa crecen #v [GetPlayer.MakeScope.ScriptValue('te_pa_lch_funds_extra')|%0]#! más deprisa con los contratos del programa.\\n\\nPor debajo de toda su fuerza, cada efecto es menor en proporción. Su techo sube con la tecnología $reusable_rocketry$, y sin el edificio $building_space_program$ no puede mantenerse. Una empresa que busca [concept_te_pa_goal_tech|l] funda uno primero."
+ },
+ "concept_te_pa_lob_desc": {
+  "en": "A Lobbying Office is a firm's standing presence in the legislature. Any firm can found one once its country has $mass_media$. At full strength, the firm's campaign money on a law at stake buys #v [GetPlayer.MakeScope.ScriptValue('te_pa_lob_cm_extra')|%0]#! more, both for its side of the law being enacted and in its own campaign for a law. A press shapes opinion, while the office makes money count.\\n\\nBelow full strength, the lift is less in proportion. Its ceiling is highest with no electoral finance law and higher under $law_unregulated_donations$. It is lower under $law_donation_limits$ and lowest under $law_publicly_funded_elections$. A firm seeking [concept_te_pa_goal_law] founds one first.",
+  "es": "Una Oficina de lobby es la presencia permanente de una empresa en la legislatura. Cualquier empresa puede fundar una cuando su país tiene la tecnología $mass_media$. Con toda su fuerza, el dinero de campaña de la empresa en una ley en juego rinde #v [GetPlayer.MakeScope.ScriptValue('te_pa_lob_cm_extra')|%0]#! más, tanto para su bando en la promulgación de la ley como en su propia campaña por una ley. Una prensa moldea la opinión, mientras que la oficina hace que el dinero cuente.\\n\\nPor debajo de toda su fuerza, el aumento es menor en proporción. Su techo es máximo sin ley de financiación electoral y alto bajo $law_unregulated_donations$. Es menor bajo $law_donation_limits$ y mínimo bajo $law_publicly_funded_elections$. Una empresa que busca [concept_te_pa_goal_law|l] funda una primero."
  },
  "concept_te_pa_locals_desc": {
   "en": "Locals are an organization's branches in its country's states. It may hold one local for each #v [GetPlayer.MakeScope.ScriptValue('te_pa_lc_support_step')|%0]#! of its movement's support, plus one, and #v [GetPlayer.MakeScope.ScriptValue('te_pa_lc_max')|0]#! at most.\\n\\nAt full strength, a local makes #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_lc_radicals')|%0]#! fewer radicals from political movements in its state. Its movement's support there is #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_lc_support')|%0]#! higher. Both are less in proportion below.\\n\\nA local's points and upkeep are half the [concept_te_pa_open_body]'s. Each local after the first makes them all cost more. When the organization goes underground, every local ends.",
@@ -3968,20 +4236,24 @@
   "es": "El tipo de edificio principal de una empresa es el tipo de la lista de su compañía del que posee más niveles en todo el mundo. Los edificios de compañía nunca cuentan. El bien que produce ese tipo es la producción principal de la empresa, que leen su [concept_te_pa_market_power|l] y su Reputación. Insumos más baratos lee los dos mayores insumos del tipo.\\n\\nEl tipo principal solo cambia cuando otro tiene #v [GetPlayer.MakeScope.ScriptValue('te_pa_main_margin_more')|%0]#! más niveles. Una empresa que no posee ninguno toma un tipo fijo para su compañía. Un objetivo en marcha y una [concept_te_pa_pv_charter|l] conservan el tipo con el que empezaron."
  },
  "concept_te_pa_market_power_desc": {
-  "en": "Market Power is how far a firm can set its own prices, from 0 to 100. Market Power is the firm's [concept_te_pa_hold] times its Reach.\\n\\nReach is the firm's freedom from the world price. Reach is the largest of these three:\\n• The import [Concept('concept_tariffs','tariff')] on its good.\\n• The square root of its market's share of world output. For example, 25% of world output gives a Reach of half.\\n• Its [concept_trade_advantage], from nothing at #v [GetPlayer.MakeScope.ScriptValue('te_pa_reach_adv_lo')|=%0]#! to full at #v [GetPlayer.MakeScope.ScriptValue('te_pa_reach_adv_hi')|=%0]#!.\\n\\nAn untradeable good has full Reach. Market Power drives $te_pa_goal_link_short_dominance$. At #v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_power_points')|0]#! or more, a firm may form a cartel.",
-  "es": "El Poder de mercado es hasta dónde puede una empresa fijar sus propios precios, de 0 a 100. El Poder de mercado es la [concept_te_pa_hold|l] de la empresa multiplicada por su Alcance.\\n\\nEl Alcance es la libertad de la empresa respecto del precio mundial. El Alcance es el mayor de estos tres:\\n• El [Concept('concept_tariffs','arancel')] de importación sobre su bien.\\n• La raíz cuadrada de la participación de su mercado en la producción mundial. Por ejemplo, el 25% de la producción mundial da un Alcance de la mitad.\\n• Su [concept_trade_advantage|l], de nulo en #v [GetPlayer.MakeScope.ScriptValue('te_pa_reach_adv_lo')|=%0]#! a completo en #v [GetPlayer.MakeScope.ScriptValue('te_pa_reach_adv_hi')|=%0]#!.\\n\\nUn bien no comerciable tiene Alcance completo. El Poder de mercado impulsa $te_pa_goal_link_short_dominance$. Con #v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_power_points')|0]#! o más, una empresa puede formar un cártel."
+  "en": "Market Power is how far a firm can set its own prices, from 0 to 100. On each building type, it is the firm's [concept_te_pa_hold] times the Reach of the type's good. The firm's figure is their average, weighted by its levels.\\n\\nReach is freedom from the world price, the largest of these three:\\n• The import [Concept('concept_tariffs','tariff')] on the good.\\n• The square root of its market's share of world output. For example, 25% of world output gives a Reach of half.\\n• Its [concept_trade_advantage] in the good, from nothing at #v [GetPlayer.MakeScope.ScriptValue('te_pa_reach_adv_lo')|=%0]#! to full at #v [GetPlayer.MakeScope.ScriptValue('te_pa_reach_adv_hi')|=%0]#!.\\n\\nAn untradeable good has full Reach. Market Power drives $te_pa_goal_link_short_dominance$. At #v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_power_points')|0]#! or more, a firm may form a cartel.",
+  "es": "El Poder de mercado es hasta dónde puede una empresa fijar sus propios precios, de 0 a 100. En cada tipo de edificio, es la [concept_te_pa_hold|l] de la empresa multiplicada por el Alcance del bien del tipo. La cifra de la empresa es su media, ponderada por sus niveles.\\n\\nEl Alcance es la libertad respecto del precio mundial, el mayor de estos tres:\\n• El [Concept('concept_tariffs','arancel')] de importación sobre el bien.\\n• La raíz cuadrada de la participación de su mercado en la producción mundial. Por ejemplo, el 25% de la producción mundial da un Alcance de la mitad.\\n• Su [concept_trade_advantage|l] en el bien, de nulo en #v [GetPlayer.MakeScope.ScriptValue('te_pa_reach_adv_lo')|=%0]#! a completo en #v [GetPlayer.MakeScope.ScriptValue('te_pa_reach_adv_hi')|=%0]#!.\\n\\nUn bien no comerciable tiene Alcance completo. El Poder de mercado impulsa $te_pa_goal_link_short_dominance$. Con #v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_power_points')|0]#! o más, una empresa puede formar un cártel."
  },
  "concept_te_pa_militancy_desc": {
   "en": "Militancy measures how far outside the law an organization will go, from 0 to 100. The terms that make it up are summed each quarter, and the organization's row hover lists them.\\n\\nThese raise Militancy:\\n• Grievance.\\n• Repression.\\n• Being shut out of power.\\n• A law the organization opposes being enacted.\\n\\nThese lower Militancy:\\n• Recognition.\\n• A share of government.\\n• Favor.\\n\\nThe organization's kind sets its lines for Militant, Underground and Armed. When Militancy holds at or above the next line, the organization moves up one [concept_te_pa_org_stage]. When it holds below the line of its own stage less a margin, the organization moves back.",
   "es": "La Combatividad mide hasta dónde llegará una organización fuera de la ley, de 0 a 100. Los términos que la componen se suman cada trimestre, y la descripción emergente de la fila de la organización los enumera.\\n\\nEstas cosas aumentan la Combatividad:\\n• El Agravio.\\n• La represión.\\n• Quedar excluida del poder.\\n• La promulgación de una ley a la que la organización se opone.\\n\\nEstas cosas reducen la Combatividad:\\n• El reconocimiento.\\n• Una parte del gobierno.\\n• El Favor.\\n\\nEl tipo de la organización fija sus umbrales para Combativa, Clandestina y Armada. Cuando la Combatividad se mantiene en el umbral siguiente o por encima de él, la organización sube una [concept_te_pa_org_stage|l]. Cuando se mantiene por debajo del umbral de su propia fase menos un margen, la organización retrocede."
+ },
+ "concept_te_pa_off_desc": {
+  "en": "An Offshore Subsidiary parks a firm's money abroad, out of reach of tax. A firm whose [concept_te_pa_funds] stand at half their capacity or more can found one once its country has $globalization$. At full strength the firm keeps #v [GetPlayer.MakeScope.ScriptValue('te_pa_off_shelter_most')|%0]#! more of each quarter's Funds, and the treasury loses that sum, though never more than #v [GetPlayer.MakeScope.ScriptValue('te_pa_off_gdp_most')|%1]#! of GDP a year in all.\\n\\nIt stays secret until exposed, by the same chances as the firm's other secrets. Once known, the government can order it closed, a hostile act. Its ceiling is higher under $law_laissez_faire$ and lower under [concept_te_pa_pv_scr] or [concept_te_pa_pv_oversight]. A firm fighting for [concept_te_pa_goal_survival] founds one first.",
+  "es": "Una Filial extraterritorial deposita el dinero de una empresa en el extranjero, fuera del alcance de los impuestos. Una empresa cuyos [concept_te_pa_funds|l] estén a la mitad de su capacidad o más puede fundar una cuando su país tiene la tecnología $globalization$. Con toda su fuerza, la empresa se queda con #v [GetPlayer.MakeScope.ScriptValue('te_pa_off_shelter_most')|%0]#! más de los Fondos de cada trimestre, y el Tesoro pierde esa suma, aunque nunca más de #v [GetPlayer.MakeScope.ScriptValue('te_pa_off_gdp_most')|%1]#! del PIB al año en total.\\n\\nPermanece secreta hasta que la descubren, con las mismas probabilidades que los demás secretos de la empresa. Una vez conocida, el gobierno puede ordenar su cierre, un acto hostil. Su techo es más alto bajo $law_laissez_faire$ y más bajo bajo [concept_te_pa_pv_scr|l] o [concept_te_pa_pv_oversight|l]. Una empresa que lucha por [concept_te_pa_goal_survival|l] funda una primero."
  },
  "concept_te_pa_open_body_desc": {
   "en": "An organization's open body is its members, branches and offices in the open, paid for from its dues, with a strength from 0 to 100. The body is open while the organization is Moderate or Militant and not banned.\\n\\nThe body's strength scales its open acts, such as a Rally or a Strike. Each act is scaled by the strength divided by #v [GetPlayer.MakeScope.ScriptValue('te_pa_orgv_rally_reach_div')|0]#!, kept between #v [GetPlayer.MakeScope.ScriptValue('te_pa_orgv_rally_reach_min')|%0]#! and #v [GetPlayer.MakeScope.ScriptValue('te_pa_orgv_rally_reach_max')|%0]#!.\\n\\nThe body's ceiling follows these rules:\\n• The ceiling starts at #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_base')|0]#!.\\n• The ceiling moves with the state's posture toward the organization, the speech law and a Union's labor law.\\n• The ceiling is #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_org_recog')|0]#! higher while the organization is recognized.\\n\\nWhen the organization goes underground, half the body's strength moves into its [Concept('concept_te_pa_cells','network')].",
   "es": "El cuerpo abierto de una organización son sus miembros, delegaciones y oficinas a la luz del día, pagados con sus cuotas, con una fuerza de 0 a 100. El cuerpo está abierto mientras la organización es Moderada o Combativa y no está prohibida.\\n\\nLa fuerza del cuerpo escala sus actos abiertos, como un mitin o una huelga. Cada acto se escala según la fuerza dividida entre #v [GetPlayer.MakeScope.ScriptValue('te_pa_orgv_rally_reach_div')|0]#!, entre #v [GetPlayer.MakeScope.ScriptValue('te_pa_orgv_rally_reach_min')|%0]#! y #v [GetPlayer.MakeScope.ScriptValue('te_pa_orgv_rally_reach_max')|%0]#!.\\n\\nEl techo del cuerpo sigue estas reglas:\\n• El techo parte de #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_base')|0]#!.\\n• El techo varía con la postura del estado hacia la organización, la ley de libertad de expresión y la ley laboral de un Sindicato.\\n• El techo es #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_org_recog')|0]#! mayor mientras la organización está reconocida.\\n\\nCuando la organización pasa a la clandestinidad, la mitad de la fuerza del cuerpo se traslada a su [Concept('concept_te_pa_cells','red')]."
  },
  "concept_te_pa_org_bombing_desc": {
-  "en": "A bombing is any of these acts by an organization:\\n• An attack on a state.\\n• Sabotage of a firm's works.\\n• Sabotage of infrastructure.\\n• Sabotage of a foreign concession.\\n\\nAn organization has no technology of its own. Therefore, the organization carries out bombings only once its country has researched $dynamite$. Until then, an Armed organization whose aim calls for a bombing fights in the streets or petitions for terms instead.",
-  "es": "Un atentado con bomba es cualquiera de estos actos de una organización:\\n• Un ataque contra un estado.\\n• El sabotaje de las obras de una empresa.\\n• El sabotaje de la infraestructura.\\n• El sabotaje de una concesión extranjera.\\n\\nUna organización no tiene tecnología propia. Por tanto, la organización solo comete atentados con bomba una vez que su país ha investigado la tecnología $dynamite$. Hasta entonces, una organización en la fase Armada cuyo objetivo requiere un atentado con bomba lucha en las calles o pide condiciones en su lugar."
+  "en": "A bombing is any of these acts by an organization:\\n• An attack on a state.\\n• Sabotage of a firm's works.\\n• Sabotage of infrastructure.\\n• Sabotage of a foreign concession.\\n\\nAn organization has no technology of its own. Therefore, the organization carries out bombings only once its country has researched $dynamite$. Until then, an Armed [Concept('concept_te_pa_org_stage','organization')] whose aim calls for a bombing fights in the streets or petitions for terms instead.",
+  "es": "Un atentado con bomba es cualquiera de estos actos de una organización:\\n• Un ataque contra un estado.\\n• El sabotaje de las obras de una empresa.\\n• El sabotaje de la infraestructura.\\n• El sabotaje de una concesión extranjera.\\n\\nUna organización no tiene tecnología propia. Por tanto, la organización solo comete atentados con bomba una vez que su país ha investigado la tecnología $dynamite$. Hasta entonces, una [Concept('concept_te_pa_org_stage','organización')] en la fase Armada cuyo objetivo requiere un atentado con bomba lucha en las calles o pide condiciones en su lugar."
  },
  "concept_te_pa_org_goal_auton_desc": {
   "en": "A [concept_te_pa_org_kind_national] with this aim wants self-rule for its people. The organization wants this aim more as its people's [concept_acceptance] in a [concept_homeland] state falls below 80, 60 and 40. The organization also wants it more the bolder its voice. For a faith, the aim reads its three most restless states. A national cause or the Cossacks never seek this aim.\\n\\nThe organization acts by [Concept('concept_te_pa_org_stage','stage')]:\\n• While Militant, it disobeys and boycotts a foreign concession in its homeland.\\n• While Underground, it runs a parallel administration.\\n• While Armed, it [Concept('concept_te_pa_org_bombing','attacks')], sabotages and kills.\\n\\n[concept_te_pa_org_bombing] needs $dynamite$.",
@@ -4040,12 +4312,12 @@
   "es": "Una petición es la solicitud pública de una empresa al gobierno, por ejemplo de una ley o de socorro. Un país escucha una petición cada vez, con #v [GetPlayer.MakeScope.ScriptValue('te_pa_move_gap')|0]#! meses de diferencia. El gobierno responde en un plazo de #v [GetPlayer.MakeScope.ScriptValue('te_pa_move_countdown')|0]#! meses con Conceder, Ahora no o No. Si no, responde la [concept_te_pa_posture|l] de la empresa.\\n\\n«Ahora no» deja el asunto abierto durante #v [GetPlayer.MakeScope.ScriptValue('te_pa_not_now_years')|0]#! años. Aplazar lo mismo otra vez aumenta el [concept_te_pa_grievance|l] del peticionario. Un tercer aplazamiento de una ley aumenta el de todos sus partidarios.\\n\\n«No» cierra el asunto durante #v [GetPlayer.MakeScope.ScriptValue('te_pa_no_years')|0]#! años. Aumenta el Agravio del peticionario y le cuesta #v [GetPlayer.MakeScope.ScriptValue('te_pa_move_refuse_conn')|0]#! de [concept_te_pa_connections|l]. Un No a una ley la veta para toda empresa y organización. Sus demás partidarios ganan Agravio, y sus opositores ganan Favor.\\n\\nUna ley o un arancel concedidos crean un [concept_te_pa_pledge|l]."
  },
  "concept_te_pa_pledge_desc": {
-  "en": "A pledge is the promise the government makes when it grants a petition for a law or a tariff.\\n\\nA pledge sets one of these terms:\\n• A pledged law must be in force within #v [GetPlayer.MakeScope.ScriptValue('te_pa_pl_law_months')|0]#! months. A law still being enacted at the deadline waits for the enactment's outcome.\\n• A pledged tariff must stand for #v [GetPlayer.MakeScope.ScriptValue('te_pa_pl_tariff_months')|0]#! months.\\n\\nA firm speeds a pledged law at no cost to the government, at most once every #v [GetPlayer.MakeScope.ScriptValue('te_pa_pl_speed_months')|0]#! months. A kept pledge earns twice the Favor the same law or tariff earns unasked. A broken pledge counts as a refusal. The petitioner gains a point of Grievance, loses Connections and loses #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_broken')|0]#! Favor.",
-  "es": "Un compromiso es la promesa que hace el gobierno cuando concede una petición de una ley o de un arancel.\\n\\nUn compromiso fija uno de estos plazos:\\n• Una ley comprometida debe estar en vigor en un plazo de #v [GetPlayer.MakeScope.ScriptValue('te_pa_pl_law_months')|0]#! meses. Una ley que sigue en trámite en el plazo espera al resultado de su promulgación.\\n• Un arancel comprometido debe mantenerse #v [GetPlayer.MakeScope.ScriptValue('te_pa_pl_tariff_months')|0]#! meses.\\n\\nUna empresa acelera una ley comprometida sin coste para el gobierno, como máximo una vez cada #v [GetPlayer.MakeScope.ScriptValue('te_pa_pl_speed_months')|0]#! meses. Un compromiso cumplido gana el doble de Favor que la misma ley o arancel sin que se pida. Un compromiso incumplido cuenta como rechazo. El peticionario gana un punto de Agravio, pierde Contactos y pierde #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_broken')|0]#! de Favor."
+  "en": "A pledge is the promise the government makes when it grants a [Concept('concept_te_pa_petition','petition')] for a law or a tariff.\\n\\nA pledge sets one of these terms:\\n• A pledged law must be in force within #v [GetPlayer.MakeScope.ScriptValue('te_pa_pl_law_months')|0]#! months. A law still being enacted at the deadline waits for the enactment's outcome.\\n• A pledged tariff must stand for #v [GetPlayer.MakeScope.ScriptValue('te_pa_pl_tariff_months')|0]#! months.\\n\\nA firm speeds a pledged law at no cost to the government, at most once every #v [GetPlayer.MakeScope.ScriptValue('te_pa_pl_speed_months')|0]#! months. A kept pledge earns twice the Favor the same law or tariff earns unasked. A broken pledge counts as a refusal. The petitioner gains a point of [Concept('concept_te_pa_grievance','Grievance')], loses [Concept('concept_te_pa_connections','Connections')] and loses #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_broken')|0]#! Favor.",
+  "es": "Un compromiso es la promesa que hace el gobierno cuando concede una [Concept('concept_te_pa_petition','petición')] de una ley o de un arancel.\\n\\nUn compromiso fija uno de estos plazos:\\n• Una ley comprometida debe estar en vigor en un plazo de #v [GetPlayer.MakeScope.ScriptValue('te_pa_pl_law_months')|0]#! meses. Una ley que sigue en trámite en el plazo espera al resultado de su promulgación.\\n• Un arancel comprometido debe mantenerse #v [GetPlayer.MakeScope.ScriptValue('te_pa_pl_tariff_months')|0]#! meses.\\n\\nUna empresa acelera una ley comprometida sin coste para el gobierno, como máximo una vez cada #v [GetPlayer.MakeScope.ScriptValue('te_pa_pl_speed_months')|0]#! meses. Un compromiso cumplido gana el doble de Favor que la misma ley o arancel sin que se pida. Un compromiso incumplido cuenta como rechazo. El peticionario gana un punto de [Concept('concept_te_pa_grievance','Agravio')], pierde [Concept('concept_te_pa_connections','Contactos')] y pierde #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_broken')|0]#! de Favor."
  },
  "concept_te_pa_posture_desc": {
-  "en": "Posture is how the state treats a firm or organization.\\n\\nA $te_pa_posture_favored$ firm has these effects:\\n• Its [concept_te_pa_connections] grow faster.\\n• The [Concept('concept_te_pa_ceiling','ceiling')] of each of its holdings except its cartel is #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_posture')|0]#! higher.\\n• Its rivals at home lose [concept_te_pa_standing].\\n• Its unanswered petitions are granted.\\n\\nA $te_pa_posture_restrained$ firm has these effects:\\n• Its Connections grow slower.\\n• The same ceilings are #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_posture')|0]#! lower.\\n• Its concessions cost more.\\n• Its [concept_te_pa_grievance] rises.\\n• Its unanswered petitions are refused.\\n\\n$te_pa_posture_tolerated$ is the default, and a $te_pa_posture_tolerated$ firm has neither set of effects. A player sets the posture on the firm's page. An AI government sets it by the executive's [concept_interest_group] and by the government's laws.\\n\\nA $te_pa_posture_favored$ organization has lower [Concept('concept_te_pa_militancy','militancy')] and higher ceilings. A $te_pa_posture_restrained$ one has the reverse.",
-  "es": "La postura es cómo trata el estado a una empresa o una organización.\\n\\nUna empresa $te_pa_posture_favored$ tiene estos efectos:\\n• Sus [concept_te_pa_connections|l] crecen más deprisa.\\n• El [Concept('concept_te_pa_ceiling','techo')] de cada una de sus posiciones, salvo su cártel, es #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_posture')|0]#! más alto.\\n• Sus rivales en el país pierden [concept_te_pa_standing|l].\\n• Sus peticiones sin respuesta se conceden.\\n\\nUna empresa $te_pa_posture_restrained$ tiene estos efectos:\\n• Sus Contactos crecen más despacio.\\n• Los mismos techos son #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_posture')|0]#! más bajos.\\n• Sus concesiones cuestan más.\\n• Su [concept_te_pa_grievance|l] aumenta.\\n• Sus peticiones sin respuesta se rechazan.\\n\\n$te_pa_posture_tolerated$ es la opción por defecto, y una empresa $te_pa_posture_tolerated$ no tiene ninguno de los dos conjuntos de efectos. Un jugador fija la postura en la página de la empresa. Un gobierno de la IA la fija según el [concept_interest_group|l] del directivo y según las leyes del gobierno.\\n\\nUna organización $te_pa_posture_favored$ tiene menor [Concept('concept_te_pa_militancy','combatividad')] y techos más altos. Una $te_pa_posture_restrained$ tiene lo contrario."
+  "en": "Posture says whether the state wants an actor to do well or to rein it in.\\n\\nA $te_pa_posture_favored$ firm:\\n• Its [concept_te_pa_connections] grow faster.\\n• The [Concept('concept_te_pa_ceiling','ceiling')] of each holding except its cartel is #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_posture')|0]#! higher.\\n• Its rivals at home lose [concept_te_pa_standing].\\n• Its unanswered petitions are granted.\\n\\nA $te_pa_posture_restrained$ firm:\\n• Its Connections grow slower.\\n• Its ceilings, its cartel's included, are #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_posture')|0]#! lower.\\n• It forms a cartel only at higher Market Power and gets no pool-funded seats.\\n• Its concessions cost more, its [concept_te_pa_grievance] rises, and its unanswered petitions are refused.\\n\\n$te_pa_posture_tolerated$ is the default. Toward an organization, a bloc or a criminal network, posture moves Connections and ceilings alike. An AI government sets it by its laws and ruling [concept_interest_group].",
+  "es": "La postura indica si el estado quiere que un actor prospere o frenarlo.\\n\\nUna empresa $te_pa_posture_favored$:\\n• Sus [concept_te_pa_connections|l] crecen más deprisa.\\n• El [Concept('concept_te_pa_ceiling','techo')] de cada posición, salvo su cártel, es #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_posture')|0]#! más alto.\\n• Sus rivales en el país pierden [concept_te_pa_standing|l].\\n• Sus peticiones sin respuesta se conceden.\\n\\nUna empresa $te_pa_posture_restrained$:\\n• Sus Contactos crecen más despacio.\\n• Sus techos, incluido el de su cártel, son #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_posture')|0]#! más bajos.\\n• Solo forma un cártel con un Poder de mercado mayor y no recibe plazas financiadas por el fondo común.\\n• Sus concesiones cuestan más, su [concept_te_pa_grievance|l] aumenta y sus peticiones sin respuesta se rechazan.\\n\\n$te_pa_posture_tolerated$ es la opción por defecto. Con una organización, un bloque o una red criminal, la postura mueve por igual los Contactos y los techos. Un gobierno de la IA la fija según sus leyes y el [concept_interest_group|l] gobernante."
  },
  "concept_te_pa_press_desc": {
   "en": "A press is the newspapers a firm owns. At full strength, a press has these effects:\\n• The yearly chance that the firm's secret moves are exposed is #v [GetPlayer.MakeScope.ScriptValue('te_pa_press_own_cut')|0]#! lower.\\n• The yearly chance of exposure is #v [GetPlayer.MakeScope.ScriptValue('te_pa_press_push')|0]#! higher for firms on the other side of its law and for a cartel selling it inputs.\\n• The firm's campaign money counts #v [GetPlayer.MakeScope.ScriptValue('te_pa_press_cm_extra')|%0]#! more.\\n• An exposure costs the firm #v [GetPlayer.MakeScope.ScriptValue('te_pa_press_stand_cut')|%0]#! less Standing.\\n\\nBelow full strength, each effect is less in proportion. The press's ceiling rises with freer speech and with its law at stake. When a secret move that the firm denied is exposed, the press loses #v [GetPlayer.MakeScope.ScriptValue('te_pa_press_discredit')|0]#!. Under $law_censorship$, the state may close the press. [concept_te_pa_org_kind_reform]s own one too.",
@@ -4432,16 +4704,16 @@
   "es": "El [concept_banking_cycle|l] está en recesión o en pánico, así que una empresa cuya compañía no es próspera quiere más $te_pa_goal_short_8$: la recesión suma 10 de 100 a la presión de ese objetivo mientras dura. Una compañía próspera no marca nada."
  },
  "concept_te_pa_reason_strike_desc": {
-  "en": "A strike is under way in a firm's home country, the Strike journal entry, so the firm wants $te_pa_goal_short_6$: the strike adds 30 of 100 to that goal's pressure for as long as it lasts. Under $law_corporatized_unions$ the goal's pressure is halved, and it is 0 for the two years an arbitration holds.",
-  "es": "Hay una huelga en curso en el país de origen de una empresa, la anotación en el diario de Huelga, así que la empresa quiere $te_pa_goal_short_6$: la huelga suma 30 de 100 a la presión de ese objetivo mientras dure. Bajo $law_corporatized_unions$ la presión del objetivo se reduce a la mitad, y es 0 durante los dos años que dura un arbitraje."
+  "en": "A strike is under way in a firm's home country, the Strike journal entry, so the firm wants [Concept('concept_te_pa_goal_labor','$te_pa_goal_short_6|q$')]: the strike adds 30 of 100 to that goal's pressure for as long as it lasts. Under $law_corporatized_unions$ the goal's pressure is halved, and it is 0 for the two years an arbitration holds.",
+  "es": "Hay una huelga en curso en el país de origen de una empresa, la anotación en el diario de Huelga, así que la empresa quiere [Concept('concept_te_pa_goal_labor','$te_pa_goal_short_6|q$')]: la huelga suma 30 de 100 a la presión de ese objetivo mientras dure. Bajo $law_corporatized_unions$ la presión del objetivo se reduce a la mitad, y es 0 durante los dos años que dura un arbitraje."
  },
  "concept_te_pa_reason_tech_gap_desc": {
   "en": "A firm's home country lacks [concept_technology] its sector uses and could research, so the firm wants $te_pa_goal_short_7$. Each technology missing counts #v [GetPlayer.MakeScope.ScriptValue('te_pa_p_tech_per')|0]#! of 100 on that goal's pressure, or #v [GetPlayer.MakeScope.ScriptValue('te_pa_p_tech_per_held')|0]#! while some other country already holds it: four missing that no country holds read 40. The firm may steal the technology from a rival or fund its research. Researching those technologies closes the gap.",
   "es": "Al país de origen de una empresa le falta [concept_technology|l] que usa su sector y que podría investigar, así que la empresa quiere $te_pa_goal_short_7$. Cada tecnología que falta cuenta #v [GetPlayer.MakeScope.ScriptValue('te_pa_p_tech_per')|0]#! de 100 en la presión de ese objetivo, o #v [GetPlayer.MakeScope.ScriptValue('te_pa_p_tech_per_held')|0]#! mientras algún otro país ya la posee: cuatro que faltan y que ningún país posee marcan 40. La empresa puede robar la tecnología a un rival o financiar su investigación. Investigar esas tecnologías cierra la brecha."
  },
  "concept_te_pa_reason_trouble_abroad_desc": {
-  "en": "One of a firm's concessions in another country is in Trouble. As a result, the firm wants $te_pa_goal_short_3$.\\n\\nThe most troubled concession sets the pressure. Its Trouble is weighed by its strength: half for a concession of no strength, and in full at 100.\\n\\nTrouble runs from 0 to 100 and comes from these causes:\\n• Turmoil and radicals in the concession's state.\\n• Host laws hostile to foreign property.\\n• Poor relations between the two governments.\\n• A rival concession nearby.\\n\\nThe firm may petition its government for protection. The Abroad section of the $te_pa_system_name$ tab gives each concession's Trouble.",
-  "es": "Una de las concesiones de una empresa en otro país tiene Problemas. Por ello, la empresa quiere $te_pa_goal_short_3$.\\n\\nLa concesión con más Problemas fija la presión. Sus Problemas se ponderan por su fuerza: la mitad para una concesión sin fuerza, y completos con 100.\\n\\nLos Problemas van de 0 a 100 y proceden de estas causas:\\n• La agitación y los radicales en el estado de la concesión.\\n• Leyes del anfitrión hostiles a la propiedad extranjera.\\n• Malas relaciones entre los dos gobiernos.\\n• Una concesión rival cercana.\\n\\nLa empresa puede pedir protección a su gobierno. La sección Exterior de la pestaña $te_pa_system_name$ da los Problemas de cada concesión."
+  "en": "One of a firm's concessions in another country is in [Concept('concept_te_pa_trouble','Trouble')]. As a result, the firm wants $te_pa_goal_short_3$.\\n\\nThe most troubled concession sets the pressure. Its Trouble is weighed by its strength: half for a concession of no strength, and in full at 100.\\n\\nTrouble runs from 0 to 100 and comes from these causes:\\n• Turmoil and radicals in the concession's state.\\n• Host laws hostile to foreign property.\\n• Poor relations between the two governments.\\n• A rival concession nearby.\\n\\nThe firm may [Concept('concept_te_pa_petition','petition')] its government for protection. The Abroad section of the $te_pa_system_name$ tab gives each concession's Trouble.",
+  "es": "Una de las concesiones de una empresa en otro país tiene [Concept('concept_te_pa_trouble','Problemas')]. Por ello, la empresa quiere $te_pa_goal_short_3$.\\n\\nLa concesión con más Problemas fija la presión. Sus Problemas se ponderan por su fuerza: la mitad para una concesión sin fuerza, y completos con 100.\\n\\nLos Problemas van de 0 a 100 y proceden de estas causas:\\n• La agitación y los radicales en el estado de la concesión.\\n• Leyes del anfitrión hostiles a la propiedad extranjera.\\n• Malas relaciones entre los dos gobiernos.\\n• Una concesión rival cercana.\\n\\nLa empresa puede presentar una [Concept('concept_te_pa_petition','petición')] de protección a su gobierno. La sección Exterior de la pestaña $te_pa_system_name$ da los Problemas de cada concesión."
  },
  "concept_te_pa_reason_unrest_desc": {
   "en": "A firm's seat is its main home state. When the seat has [concept_turmoil] and [concept_radical]s, the firm wants $te_pa_goal_short_6$.\\n\\nThe mean of the two, times 150, sets the pressure toward that goal, at most 60 of 100. For example, a mean of 20% gives 30. How many workers a level of the firm's buildings employs weighs the pressure, by up to 25% either way.\\n\\nUnder $law_corporatized_unions$, the goal's pressure is halved. The pressure is 0 for the two years an arbitration holds. Calmer politics in that state ease the pressure.",
@@ -4454,6 +4726,10 @@
  "concept_te_pa_rest_level_desc": {
   "en": "A resting level is the Standing an actor settles at when nothing else acts on its reputation. Each quarter, Standing drifts toward it.\\n\\nA firm's resting level starts at #v [GetPlayer.MakeScope.ScriptValue('te_pa_stand_neutral')|0]#! and moves with these factors:\\n• The political climate toward business.\\n• How large an employer the firm is where it works.\\n• The firm's wages.\\n• The good's price.\\n• The firm's cartel.\\n• The firm's company town.\\n\\nAn organization's resting level rises with its support, recognition and a voice in government, and falls while it is banned, convicted or Armed. A Regional Bloc's starts at the same base and rises with the [concept_te_pa_pv_min].\\n\\nA foundation holds Standing up to the foundation's strength. Standing between the resting level and that strength stays where it is.",
   "es": "Un nivel de reposo es la Reputación en la que se asienta un agente cuando nada más actúa sobre su prestigio. Cada trimestre, la Reputación tiende hacia él.\\n\\nEl nivel de reposo de una empresa parte de #v [GetPlayer.MakeScope.ScriptValue('te_pa_stand_neutral')|0]#! y se mueve con estos factores:\\n• El clima político hacia los negocios.\\n• Lo grande que es la empresa como empleadora donde trabaja.\\n• Los salarios de la empresa.\\n• El precio del bien.\\n• El cártel de la empresa.\\n• El poblado de empresa de la empresa.\\n\\nEl nivel de reposo de una organización sube con su apoyo, su reconocimiento y una voz en el gobierno, y baja mientras está prohibida, condenada o Armada. El de un bloque regional parte de la misma base y sube con el [concept_te_pa_pv_min|l].\\n\\nUna fundación sostiene la Reputación hasta la fuerza de la fundación. La Reputación entre el nivel de reposo y esa fuerza se queda donde está."
+ },
+ "concept_te_pa_sec_desc": {
+  "en": "A Security Contractor is a firm's private security business. A firm that holds a concession abroad, or that makes arms, can found one once its country has $rapid_deployment_forces$. At full strength, the contractor cuts the [concept_te_pa_trouble] at each of the firm's concessions by #v [GetPlayer.MakeScope.ScriptValue('te_pa_sec_trouble_most')|%0]#!. That includes the Trouble from organizations' boycotts and sabotage.\\n\\nBelow full strength, the cut is less in proportion. Its ceiling rises with each concession the firm holds, up to two, and while its country is at war. A firm seeking [concept_te_pa_goal_abroad] founds one first.",
+  "es": "Un Contratista de seguridad es el negocio de seguridad privada de una empresa. Una empresa que tiene una concesión en el extranjero, o que fabrica armas, puede fundar uno cuando su país tiene la tecnología $rapid_deployment_forces$. Con toda su fuerza, el contratista reduce en #v [GetPlayer.MakeScope.ScriptValue('te_pa_sec_trouble_most')|%0]#! los [concept_te_pa_trouble|l] de cada una de las concesiones de la empresa. Esto incluye los Problemas por los boicots y el sabotaje de las organizaciones.\\n\\nPor debajo de toda su fuerza, la reducción es menor en proporción. Su techo sube con cada concesión que tiene la empresa, hasta dos, y mientras su país está en guerra. Una empresa que busca [concept_te_pa_goal_abroad|l] funda uno primero."
  },
  "concept_te_pa_standing_desc": {
   "en": "Standing measures how the public regards a firm, from 0 to 100. Each quarter, Standing drifts #v [GetPlayer.MakeScope.ScriptValue('te_pa_stand_drift_quarter')|%0]#! of the way to its [concept_te_pa_rest_level].\\n\\nAbove #v [GetPlayer.MakeScope.ScriptValue('te_pa_sa_cost_line')|0]#!, acting against the firm costs [concept_approval] with its executive's [concept_interest_group] and stirs radicals at its seat, more the higher Standing is. Below that, acting against the firm costs nothing and stirs loyalists.",
@@ -5124,8 +5400,8 @@
   "es": "Ningún tribunal impugna un cambio de la constitución, sea cual sea la ley del poder judicial."
  },
  "country_court_reviews_forced_laws_bool_desc": {
-  "en": "A law forced through by Forceful Legislation goes to the courts once it passes. Six months later, the courts strike it down if [concept_judicial_independence] is at least #v 90#! when the law was only expedited. The threshold is #v 60#! when the law was pushed forward decisively, and #v 30#! when it was forced through. The government can then comply, defy the court or pack it.",
-  "es": "Una ley impuesta mediante Legislación forzada pasa a los tribunales una vez aprobada. Seis meses después, los tribunales la anulan si la [concept_judicial_independence|l] es de al menos #v 90#! cuando la ley solo se tramitó con urgencia. El umbral es #v 60#! cuando la ley se sacó adelante con determinación, y #v 30#! cuando se impuso a la fuerza. Entonces el gobierno puede acatar el fallo, desafiarlo o copar el tribunal."
+  "en": "A law forced through by Forceful Legislation goes to the courts once it passes. Six months later, the courts strike it down if [concept_judicial_independence] is at least #v 90#! when the law was only expedited. The threshold is #v 60#! when the law was pushed forward decisively, and #v 30#! when it was forced through. A tax bill forced through the tax code goes to the courts once it takes effect, and the threshold for it is #v 80#!. The courts also take up a case of their own: a law passed by an ordinary vote that cuts rights, when [concept_judicial_independence] is at least #v 50#!, at most once every five years. They strike it down at #v 70#!. The government can then comply, defy the court or pack it.",
+  "es": "Una ley impuesta mediante Legislación forzada pasa a los tribunales una vez aprobada. Seis meses después, los tribunales la anulan si la [concept_judicial_independence|l] es de al menos #v 90#! cuando la ley solo se tramitó con urgencia. El umbral es #v 60#! cuando la ley se sacó adelante con determinación, y #v 30#! cuando se impuso a la fuerza. Un Proyecto de ley fiscal impuesto mediante el Código fiscal pasa a los tribunales una vez que entra en vigor, y el umbral para él es #v 80#!. Los tribunales también examinan un caso por iniciativa propia: una ley aprobada por votación ordinaria que recorta derechos, cuando la [concept_judicial_independence|l] es de al menos #v 50#!, como máximo una vez cada cinco años. La anulan con #v 70#!. Entonces el gobierno puede acatar el fallo, desafiarlo o copar el tribunal."
  },
  "country_cross_heritage_assimilation_blocked_bool_desc": {
   "en": "This holds under every setting of the $rule_assimilation_cultures_rule$ game rule, whatever the $lawgroup_bodily_autonomy$ law in force. Under $setting_assimilation_cultures_hybrid$ pops still take up the majority's language in a hybrid culture.",
@@ -6019,6 +6295,10 @@
   "en": "#b Debtor:#!\\n• Debt-load risk premium is reduced as under a lender-of-last-resort guarantee. The relief shrinks with its past guarantee calls.\\n• #R Pays 0.1% of its GDP every month#! to the receiver, up to #R 0.25%#! for a receiver leading a $identity_creditors_consortium$ with $principle_group_conditionality$. Receives #R no bailout#! on default.\\n#b Receiver:#!\\n• Collects the monthly payment.\\n• Takes on risk premium equal to the debtor’s saving #v × debtor GDP ÷ receiver GDP#!.\\n#b Ends when:#! the debtor stays below #v 25%#! of its credit limit and out of default for #v 12 consecutive months#! (up to #v 36#! under $principle_group_conditionality$), or the receiver defaults.",
   "es": "#b Deudor:#!\\n• La prima de riesgo por carga de deuda se reduce como bajo una garantía de prestamista de última instancia. El alivio disminuye con sus pasadas llamadas a la garantía.\\n• #R Paga el 0,1% de su PIB cada mes#! al administrador, hasta el #R 0,25%#! si el administrador lidera un $identity_creditors_consortium$ con $principle_group_conditionality$. #R No recibe rescate#! en caso de impago.\\n#b Administrador:#!\\n• Cobra el pago mensual.\\n• Asume una prima de riesgo igual al ahorro del deudor #v × PIB del deudor ÷ PIB del administrador#!.\\n#b Termina cuando:#! el deudor permanece por debajo del #v 25%#! de su límite de crédito y fuera del impago durante #v 12 meses consecutivos#! (hasta #v 36#! con $principle_group_conditionality$), o el administrador incurre en impago."
  },
+ "decol_arms_leak_modifier_desc": {
+  "en": "The rifles and money a foreign power poured into a war of independence did not all go home when the fighting stopped. Bandits, smugglers and militias still carry them here.",
+  "es": "Los fusiles y el dinero que una potencia extranjera volcó en una guerra de independencia no volvieron todos a casa cuando cesaron los combates. Bandidos, contrabandistas y milicias aún los llevan por aquí."
+ },
  "decol_iw_accords_mandate_modifier_desc": {
   "en": "We ended a war to keep a colony by signing away its independence at the table, under a leader with the mandate to do it.",
   "es": "Pusimos fin a una guerra por conservar una colonia concediendo su independencia con una firma en la mesa, bajo un líder con mandato para hacerlo."
@@ -6063,9 +6343,21 @@
   "en": "The regiments that stayed loyal put down the officers who rose against the colonial wars. The government survived, and everyone saw what it took.",
   "es": "Los regimientos que siguieron siendo leales sofocaron a los oficiales que se alzaron contra las guerras coloniales. El gobierno sobrevivió, y todos vieron lo que costó."
  },
+ "decol_patron_spurned_modifier_desc": {
+  "en": "We turned our backs on the great power that armed our war of independence, and our people are proud that we answer to no one.",
+  "es": "Dimos la espalda a la gran potencia que armó nuestra guerra de independencia, y nuestro pueblo se enorgullece de no rendir cuentas a nadie."
+ },
  "decol_release_forbidden_modifier_desc": {
   "en": "This country asked its overlord's leave to release a colony, and its overlord forbade it.",
   "es": "Este país pidió permiso a su soberano para liberar una colonia, y su soberano se lo prohibió."
+ },
+ "decol_settlers_driven_out_modifier_desc": {
+  "en": "This country drove out the people its former rulers had settled here, and their schooling and trades left with them.",
+  "es": "Este país expulsó a la gente que sus antiguos gobernantes habían asentado aquí, y su instrucción y sus oficios se marcharon con ella."
+ },
+ "decol_settlers_stay_modifier_desc": {
+  "en": "Many of our former rulers' people stayed after independence, and their schooling and trades still serve the country.",
+  "es": "Mucha gente de nuestros antiguos gobernantes se quedó tras la independencia, y su instrucción y sus oficios aún sirven al país."
  },
  "decol_support_colonial_empire_action_notification_break_desc": {
   "en": "[INITIATOR_COUNTRY.GetName] has ended the $decol_support_colonial_empire$ pact with us.",
@@ -6144,8 +6436,8 @@
   "es": "La ayuda al desarrollo es un artículo de tratado que permite a un país financiar el desarrollo de un país más pobre. El donante la paga con [concept_influence|l]. En el país objetivo, sube el [concept_sol|l] de los más pobres, se afianza el régimen y aumenta la dependencia del donante."
  },
  "development_assistance_effects_desc": {
-  "en": "• Raises the [concept_sol] of the lower strata in the target country.\\n• Reduces [concept_liberty_desire] in the target country.\\n• The source country gains [concept_power_bloc_leverage] over the target country.\\n• Improves relations over time.",
-  "es": "• Sube el [concept_sol|l] de los estratos bajos del país objetivo.\\n• Reduce el [concept_liberty_desire|l] en el país objetivo.\\n• El país de origen gana [concept_power_bloc_leverage|l] sobre el país objetivo.\\n• Mejora las relaciones con el tiempo."
+  "en": "• Raises the [concept_sol] of the lower strata in the target country by #v 1#! more than the aid level, from #v 1#! to #v 5#!.\\n• Each level above the first costs the donor #v 50#! [concept_influence] a week.\\n• Reduces [concept_liberty_desire] in the target country.\\n• The source country gains [concept_power_bloc_leverage] over the target country, whatever the level.\\n• Improves relations over time.",
+  "es": "• Sube el [concept_sol|l] de los estratos bajos del país objetivo en #v 1#! más que el nivel de ayuda, de #v 1#! a #v 5#!.\\n• Cada nivel por encima del primero cuesta al donante #v 50#! de [concept_influence|l] a la semana.\\n• Reduce el [concept_liberty_desire|l] en el país objetivo.\\n• El país de origen gana [concept_power_bloc_leverage|l] sobre el país objetivo, sea cual sea el nivel.\\n• Mejora las relaciones con el tiempo."
  },
  "digital_access": {
   "en": "Digital Access",
@@ -9179,6 +9471,10 @@
   "en": "The cost of exercises, scrambles and emergency repairs to our nuclear forces.",
   "es": "El coste de los ejercicios, los despegues urgentes y las reparaciones de emergencia de nuestras fuerzas nucleares."
  },
+ "nd_fallout_tt": {
+  "en": "Fallout settles on every neighboring state, whoever owns it, killing 1% of its people and adding #b Nuclear Fallout#! for a year. A neighbor that is neither side loses #R 15#! relations with the striker. The smoke and dust darken the sky worldwide, cooling the climate for a year or two.",
+  "es": "La lluvia radiactiva se posa sobre cada estado vecino, sea quien sea su dueño, matando al 1% de su población y añadiendo #b Lluvia radiactiva#! durante un año. Un vecino que no es ninguno de los dos bandos pierde #R 15#! de relaciones con el atacante. El humo y el polvo oscurecen el cielo en todo el mundo y enfrían el clima durante uno o dos años."
+ },
  "nd_focus_terms_icbms_desc": {
   "en": "What an intercontinental missile force gives once it is fielded.",
   "es": "Lo que da una fuerza de misiles intercontinentales una vez desplegada."
@@ -9515,6 +9811,14 @@
   "en": "• The disarming country loses its whole [concept_nuclear_stockpile] and all [concept_nuclear_program] progress, and its program funding drops to zero.\\n• While the treaty stands it cannot run a nuclear program or launch a [concept_nuclear_strike].\\n• Can be enforced as a war goal.",
   "es": "• El país que se desarma pierde todo su [concept_nuclear_stockpile|l] y todo el progreso de su [concept_nuclear_program|l], y su financiación del programa cae a cero.\\n• Mientras el tratado esté vigente no puede llevar un programa nuclear ni lanzar un [concept_nuclear_strike|l].\\n• Se puede imponer como objetivo de guerra."
  },
+ "nuclear_fallout": {
+  "en": "Nuclear Fallout",
+  "es": "Lluvia radiactiva"
+ },
+ "nuclear_fallout_desc": {
+  "en": "Radioactive dust from a [concept_nuclear_strike] in a neighboring state has settled here, poisoning fields and water. It fades over a year.",
+  "es": "El polvo radiactivo de un [concept_nuclear_strike|l] en un estado vecino se ha posado aquí y envenena campos y aguas. Se disipa en un año."
+ },
  "nuclear_freeze_tension_modifier_desc": {
   "en": "A frozen [concept_nuclear_program] has become a source of domestic political tension.",
   "es": "Un [concept_nuclear_program|l] congelado se ha convertido en fuente de tensión política interna."
@@ -9680,8 +9984,8 @@
   "es": "Sobreinversión"
  },
  "overinvestment_modifier_desc": {
-  "en": "Represents the economic distortions caused by excessive investment.",
-  "es": "Representa las distorsiones económicas causadas por una inversión excesiva."
+  "en": "Investors hold more capital than they can put to work, so pops stop paying into the investment pool. It lasts until the pool is back down to one year's GDP.",
+  "es": "Los inversores tienen más capital del que pueden emplear, así que los colectivos dejan de aportar al fondo de inversión. Dura hasta que el fondo vuelve a bajar a un año de PIB."
  },
  "partition_accepted_borders_modifier_desc": {
   "en": "The decision to accept inherited borders has brought diplomatic stability and international goodwill.",
@@ -10968,8 +11272,8 @@
   "es": "Ayuda a la modernización ampliada es una [concept_diplomatic_action|l] que permite a un país prestar asistencia científica a otro, a costa de [concept_innovation|l], y aumenta la [concept_technology_spread|l] en el país objetivo."
  },
  "science_aid_2_effects_desc": {
-  "en": "• Greatly increases [concept_technology_spread] in the target country.\\n• Source country loses significant weekly innovation.\\n• Requires an existing Science Aid agreement.\\n• Improves relations over time.",
-  "es": "• Aumenta enormemente la [concept_technology_spread|l] en el país objetivo.\\n• El país de origen pierde una cantidad considerable de innovación semanal.\\n• Requiere un acuerdo de Ayuda científica existente.\\n• Mejora las relaciones con el tiempo."
+  "en": "• The donor gives up #v 1#! weekly innovation for each point of aid agreed, from #v 100#! to #v 400#!.\\n• The recipient gains #v 1#! [concept_technology_spread] for each point.\\n• The donor gains [concept_power_bloc_leverage] over the recipient, whatever the amount.\\n• Requires an existing Modernization Aid agreement.\\n• Improves relations over time.",
+  "es": "• El donante renuncia a #v 1#! de innovación semanal por cada punto de ayuda acordado, de #v 100#! a #v 400#!.\\n• El receptor gana #v 1#! de [concept_technology_spread|l] por cada punto.\\n• El donante gana [concept_power_bloc_leverage|l] sobre el receptor, sea cual sea la cantidad.\\n• Requiere un acuerdo de Ayuda a la modernización existente.\\n• Mejora las relaciones con el tiempo."
  },
  "science_aid_article_short_desc": {
   "en": "[SOURCE_COUNTRY.GetNameNoFormatting] will share scientific expertise with [TARGET_COUNTRY.GetNameNoFormatting]",
@@ -10980,8 +11284,8 @@
   "es": "Ayuda a la modernización es un artículo de tratado que permite a un país prestar asistencia científica a otro, a costa de [concept_innovation|l], y aumenta la [concept_technology_spread|l] en el país objetivo."
  },
  "science_aid_effects_desc": {
-  "en": "• Increases [concept_technology_spread] in the target country.\\n• Source country loses weekly innovation.\\n• Improves relations over time.",
-  "es": "• Aumenta la [concept_technology_spread|l] en el país objetivo.\\n• El país de origen pierde innovación semanal.\\n• Mejora las relaciones con el tiempo."
+  "en": "• The donor gives up #v 1#! weekly innovation for each point of aid agreed, from #v 25#! to #v 100#!.\\n• The recipient gains #v 1#! [concept_technology_spread] for each point.\\n• The donor gains [concept_power_bloc_leverage] over the recipient, whatever the amount.\\n• Improves relations over time.",
+  "es": "• El donante renuncia a #v 1#! de innovación semanal por cada punto de ayuda acordado, de #v 25#! a #v 100#!.\\n• El receptor gana #v 1#! de [concept_technology_spread|l] por cada punto.\\n• El donante gana [concept_power_bloc_leverage|l] sobre el receptor, sea cual sea la cantidad.\\n• Mejora las relaciones con el tiempo."
  },
  "secular_agenda_modifier": {
   "en": "Secular Reform Agenda",
@@ -11799,6 +12103,14 @@
   "en": "Sulfur, sulfates and sulfuric acid. A mine level on this ground makes, against one on $sr_ground_mixed$ ground at the same grade:\\n$iron$: #v −16%#!\\n$tech_metals$: #v −11%#!\\n$gold$: #v −37%#!\\n$copper$: #v +5%#!\\n$lead$: #v +5%#!\\n$sulfur$: #v +320%#!\\n$glass$: #v +26%#!",
   "es": "Azufre, sulfatos y ácido sulfúrico. Un nivel de mina en este terreno produce, frente a uno en terreno $sr_ground_mixed$ de la misma categoría:\\n$iron$: #v −16%#!\\n$tech_metals$: #v −11%#!\\n$gold$: #v −37%#!\\n$copper$: #v +5%#!\\n$lead$: #v +5%#!\\n$sulfur$: #v +320%#!\\n$glass$: #v +26%#!"
  },
+ "sr_heliopause_measurements": {
+  "en": "Heliopause Measurements",
+  "es": "Mediciones de la heliopausa"
+ },
+ "sr_heliopause_measurements_desc": {
+  "en": "Our probe's first measurements of interstellar space, kept for our own institutes.",
+  "es": "Las primeras mediciones de nuestra sonda del espacio interestelar, reservadas para nuestros propios institutos."
+ },
  "sr_hold_by_force_ig_desc": {
   "en": "Our marines hold colonies that have declared themselves free, and this group opposes colonial exploitation.",
   "es": "Nuestros infantes de marina retienen colonias que se han declarado libres, y este grupo se opone a la explotación colonial."
@@ -11995,13 +12307,25 @@
   "en": "Our probe discovered extraordinary astrophysical phenomena that rewrite our understanding of planetary science and stellar physics.",
   "es": "Nuestra sonda descubrió fenómenos astrofísicos extraordinarios que reescriben nuestra comprensión de la ciencia planetaria y la física estelar."
  },
+ "sr_probe_astro_wonders_data_shared_desc": {
+  "en": "A partner's interstellar probe returned data on extraordinary astrophysical phenomena, and shared it with us.",
+  "es": "La sonda interestelar de un socio devolvió datos sobre fenómenos astrofísicos extraordinarios y los compartió con nosotros."
+ },
  "sr_probe_biological_data_desc": {
   "en": "Our probe has confirmed the existence of extraterrestrial life. The biological data represents the most significant scientific discovery in human history.",
   "es": "Nuestra sonda ha confirmado la existencia de vida extraterrestre. Los datos biológicos representan el descubrimiento científico más importante de la historia de la humanidad."
  },
+ "sr_probe_biological_data_shared_desc": {
+  "en": "A partner's interstellar probe found life on another world, and shared the data with us.",
+  "es": "La sonda interestelar de un socio encontró vida en otro mundo y compartió los datos con nosotros."
+ },
  "sr_probe_dead_worlds_data_desc": {
   "en": "Our probe returned data on barren, lifeless worlds. Scientifically valuable, the data provides insight into planetary formation and stellar evolution.",
   "es": "Nuestra sonda devolvió datos sobre mundos áridos y sin vida. De gran valor científico, los datos permiten comprender mejor la formación de los planetas y la evolución de las estrellas."
+ },
+ "sr_probe_dead_worlds_data_shared_desc": {
+  "en": "A partner's interstellar probe returned data on barren worlds, and shared it with us.",
+  "es": "La sonda interestelar de un socio devolvió datos sobre mundos yermos y los compartió con nosotros."
  },
  "sr_probe_desc": {
   "en": "Our probe has returned a full survey package from its chosen deep-space target.",
@@ -12010,6 +12334,10 @@
  "sr_probe_intelligence_data_desc": {
   "en": "Our probe has detected unmistakable signs of intelligent, technological civilization beyond our solar system. Humanity is not alone in the universe.",
   "es": "Nuestra sonda ha detectado señales inconfundibles de una civilización inteligente y tecnológica más allá de nuestro sistema solar. La humanidad no está sola en el universo."
+ },
+ "sr_probe_intelligence_data_shared_desc": {
+  "en": "A partner's interstellar probe found signs of an intelligent civilization, and shared the data with us.",
+  "es": "La sonda interestelar de un socio encontró señales de una civilización inteligente y compartió los datos con nosotros."
  },
  "sr_probe_target_asteroid_desc": {
   "en": "Our probe charted the asteroid belt, yielding navigational and materials data that accelerates future space expansion.",
@@ -12071,6 +12399,14 @@
   "en": "A methodical, step-by-step approach to space exploration. Progress is steady, and risk is minimized.",
   "es": "Un enfoque metódico, paso a paso, de la exploración espacial. El progreso es constante y el riesgo se reduce al mínimo."
  },
+ "sr_sample_return_data_desc": {
+  "en": "Our laboratories are studying material brought back from an asteroid.",
+  "es": "Nuestros laboratorios estudian material traído de un asteroide."
+ },
+ "sr_sample_return_prospects_desc": {
+  "en": "The asteroid samples have shown our mining companies new ways to work ore.",
+  "es": "Las muestras del asteroide han enseñado a nuestras empresas mineras nuevas formas de trabajar el mineral."
+ },
  "sr_sea_of_tranquility_desc": {
   "en": "Landing in the Sea of Tranquility captured the world's imagination with its iconic symbolism.",
   "es": "Aterrizar en el Mar de la Tranquilidad cautivó la imaginación del mundo con su simbolismo icónico."
@@ -12130,6 +12466,22 @@
  "sr_space_tourism_rejected_desc": {
   "en": "The space program is dedicated exclusively to scientific and [Concept('concept_strategic_objective', 'strategic objectives')].",
   "es": "El programa espacial se dedica en exclusiva a fines científicos y a [Concept('concept_strategic_objective', 'objetivos estratégicos')]."
+ },
+ "sr_spacewalk_broadcast": {
+  "en": "Spacewalk Broadcast",
+  "es": "Retransmisión del paseo espacial"
+ },
+ "sr_spacewalk_broadcast_desc": {
+  "en": "The whole country watched our astronaut walk in space.",
+  "es": "Todo el país vio caminar por el espacio a nuestro astronauta."
+ },
+ "sr_spacewalk_experiments": {
+  "en": "Experiments in Open Space",
+  "es": "Experimentos en el espacio abierto"
+ },
+ "sr_spacewalk_experiments_desc": {
+  "en": "Our scientist's experiments outside the capsule returned data no laboratory on Earth could produce.",
+  "es": "Los experimentos de nuestro científico fuera de la cápsula arrojaron datos que ningún laboratorio de la Tierra podría producir."
  },
  "sr_strike_settlement": {
   "en": "Colony Strike Settlement",
@@ -12836,8 +13188,8 @@
   "es": "Un banco central está dispuesto a prestar sus reservas a otro. El receptor se endeuda a menor coste y su moneda es más estable. El proveedor asume parte del riesgo."
  },
  "swap_line_effects_desc": {
-  "en": "#b Recipient:#!\\n• #G −1 percentage point#! of risk premium and #G +2#! Peg Confidence each month under a gold standard or currency peg. In a panic, borrowed gold drains at normal speed instead of double.\\n• During a financial crisis, borrows #v 0.1% of its GDP per month#! from the provider, up to an outstanding balance of #v 2% of GDP#!. War alone does not trigger borrowing.\\n• Repays #v 0.1% of GDP per month#! after the crisis, interest-free. #R Any balance is repaid in full when the line ends.#!\\n#b Provider:#! funds these loans. The provider's risk premium rises by #v 1 percentage point × recipient GDP ÷ provider GDP#!.\\n#b Ends if:#! the provider loses its national bank, or either country declares war on or expels the other’s diplomats.",
-  "es": "#b Receptor:#!\\n• #G −1 punto porcentual#! de prima de riesgo y #G +2#! de Confianza en la paridad cada mes bajo un patrón oro o una paridad cambiaria. En un pánico, el oro prestado se agota a velocidad normal en lugar de al doble.\\n• Durante una crisis financiera, toma prestado del proveedor #v el 0,1% de su PIB al mes#!, hasta un saldo pendiente de #v el 2% del PIB#!. La guerra por sí sola no activa los préstamos.\\n• Tras la crisis, devuelve #v el 0,1% del PIB al mes#!, sin intereses. #R Todo saldo se devuelve íntegramente cuando termina la línea.#!\\n#b Proveedor:#! financia estos préstamos. La prima de riesgo del proveedor sube #v 1 punto porcentual × PIB del receptor ÷ PIB del proveedor#!.\\n#b Termina si:#! el proveedor pierde su banco nacional, o cualquiera de los dos países declara la guerra al otro o expulsa a sus diplomáticos."
+  "en": "#b Recipient:#!\\n• #G −1 percentage point#! of risk premium and #G +2#! Peg Confidence each month under a gold standard or currency peg. In a panic, borrowed gold drains at normal speed instead of double.\\n• During a financial crisis, borrows #v 0.1% of its GDP per month#! from the provider, up to the line's size, #v 0.5% to 5% of GDP#! as agreed (#v 2%#! by default). War alone does not trigger borrowing.\\n• Repays #v 0.1% of GDP per month#! after the crisis, interest-free. #R Any balance is repaid in full when the line ends.#!\\n#b Provider:#! funds these loans. The provider's risk premium rises by #v 1 percentage point × recipient GDP ÷ provider GDP#!, scaled by the line's size against 2%.\\n#b Ends if:#! the provider loses its national bank, or either country declares war on or expels the other’s diplomats.",
+  "es": "#b Receptor:#!\\n• #G −1 punto porcentual#! de prima de riesgo y #G +2#! de Confianza en la paridad cada mes bajo un patrón oro o una paridad cambiaria. En un pánico, el oro prestado se agota a velocidad normal en lugar de al doble.\\n• Durante una crisis financiera, toma prestado del proveedor #v el 0,1% de su PIB al mes#!, hasta el tamaño de la línea, #v del 0,5% al 5% del PIB#! según se acuerde (#v el 2%#! por defecto). La guerra por sí sola no activa los préstamos.\\n• Tras la crisis, devuelve #v el 0,1% del PIB al mes#!, sin intereses. #R Todo saldo se devuelve íntegramente cuando termina la línea.#!\\n#b Proveedor:#! financia estos préstamos. La prima de riesgo del proveedor sube #v 1 punto porcentual × PIB del receptor ÷ PIB del proveedor#!, a escala según el tamaño de la línea frente al 2%.\\n#b Termina si:#! el proveedor pierde su banco nacional, o cualquiera de los dos países declara la guerra al otro o expulsa a sus diplomáticos."
  },
  "tactical_nuke_aftermath": {
   "en": "Tactical [concept_nuclear_strike] Aftermath",
@@ -12892,8 +13244,8 @@
   "es": "Trabajadores desplazados"
  },
  "te_automation_displacement_desc": {
-  "en": "Machines have put people out of work faster than new work has taken them up. As a result, the $ig_trade_unions$ blame the government, and the displaced turn to movements. Our automated share rose #v [GetPlayer.MakeScope.ScriptValue('te_ap_disp_rise_display')|1]#! points in the last counted year. The faster the rise, the larger the effect, up to a rise of 30 points. $law_robot_tax$ halves the effect, and $law_automation_dividend$ and $law_human_labor_quotas$ end it.",
-  "es": "Las máquinas han dejado a la gente sin trabajo más rápido de lo que el nuevo trabajo la ha absorbido. Como resultado, los $ig_trade_unions$ culpan al gobierno, y los desplazados se vuelven hacia los movimientos. Nuestra proporción automatizada subió #v [GetPlayer.MakeScope.ScriptValue('te_ap_disp_rise_display')|1]#! puntos en el último año contabilizado. Cuanto más rápida la subida, mayor el efecto, hasta una subida de 30 puntos. El $law_robot_tax$ reduce el efecto a la mitad, y el $law_automation_dividend$ y las $law_human_labor_quotas$ lo eliminan."
+  "en": "Machines have put people out of work faster than new work has taken them up. As a result, the $ig_trade_unions$ blame the government, and the displaced turn to movements. #v [GetPlayer.MakeScope.ScriptValue('te_ap_disp_pool_display')|1]#! points of our automated share are displaced now. The effect is full at 10 points and grows to three times that. Each month some of the displaced find other work, and more do under a schools law or a retraining program. A building that switches to a robotic or AI-managed method adds its levels in full at 10% unemployment, and less when unemployment is lower. $law_robot_tax$ halves what a switch adds, and under $law_automation_dividend$ or $law_human_labor_quotas$ a switch adds nothing.",
+  "es": "Las máquinas han dejado a la gente sin trabajo más rápido de lo que el nuevo trabajo la ha absorbido. Como resultado, los $ig_trade_unions$ culpan al gobierno, y los desplazados se vuelven hacia los movimientos. #v [GetPlayer.MakeScope.ScriptValue('te_ap_disp_pool_display')|1]#! puntos de nuestra proporción automatizada están ahora desplazados. El efecto es pleno con 10 puntos y crece hasta el triple. Cada mes algunos de los desplazados encuentran otro trabajo, y más lo hacen bajo una ley de escuelas o un programa de reciclaje. Un edificio que cambia a un método robótico o gestionado por IA suma todos sus niveles con un 10% de desempleo, y menos cuando el desempleo es menor. El $law_robot_tax$ reduce a la mitad lo que suma un cambio, y bajo $law_automation_dividend$ o $law_human_labor_quotas$ un cambio no suma nada."
  },
  "te_automation_dividend": {
   "en": "Automation Dividend",
@@ -13247,6 +13599,10 @@
   "en": "Color the states where one firm holds something under $te_pa_system_name$. Its headquarters and seat are crimson, a concession blue, a laboratory teal, a company town ochre, a foundation violet and a regional headquarters gold. A holding with a strength is pale when weak. A state with two kinds is striped in the second. The map button on a firm's page in the $te_pa_system_name$ window chooses the firm. This button is unavailable until one is chosen.",
   "es": "Colorea los estados donde una empresa tiene algo bajo $te_pa_system_name$. Su sede central y su sede son carmesí, una concesión azul, un laboratorio verde azulado, un poblado de empresa ocre, una fundación violeta y una sede regional dorada. Una posición con fuerza se ve pálida cuando es débil. Un estado con dos tipos se muestra a rayas con el segundo. El botón de mapa de la página de una empresa en la ventana de $te_pa_system_name$ elige la empresa. Este botón no está disponible hasta que se elige una."
  },
+ "te_jmap_pick_firm_leads_desc": {
+  "en": "Color each of your states by the firm with the most holdings there under $te_pa_system_name$: its headquarters, its seat, a regional headquarters, each laboratory, company town and foundation. The six firms leading the most states each have a color of their own, and a state led by any other firm is gray-brown. A foreign firm's concession shows on the Concessions map.",
+  "es": "Colorea cada uno de tus estados según la empresa con más posiciones allí bajo $te_pa_system_name$: su sede central, su sede, una sede regional, cada laboratorio, poblado de empresa y fundación. Las seis empresas que lideran más estados tienen cada una su propio color, y un estado liderado por cualquier otra empresa es gris pardo. La concesión de una empresa extranjera aparece en el mapa de Concesiones."
+ },
  "te_jmap_pick_gdp_desc": {
   "en": "Color each state by its [concept_gdp], a year's output of its economy, read as the game runs.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: @money![GetPlayer.MakeScope.ScriptValue('te_jmap_gdp_lo')|K] to @money![GetPlayer.MakeScope.ScriptValue('te_jmap_gdp_hi')|K]. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_gdp_colors', 'te_jmap_color_in_force_none' )]",
   "es": "Colorea cada estado según su [concept_gdp], la producción de un año de su economía, leída a medida que avanza la partida.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: @money![GetPlayer.MakeScope.ScriptValue('te_jmap_gdp_lo')|K] a @money![GetPlayer.MakeScope.ScriptValue('te_jmap_gdp_hi')|K]. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_gdp_colors', 'te_jmap_color_in_force_none' )]"
@@ -13298,6 +13654,10 @@
  "te_jmap_pick_literacy_desc": {
   "en": "Color each state by its [concept_literacy], the share of its people who can read and write, read as the game runs. Schools, laws on education and wealth raise it.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_literacy_lo')|%0]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_literacy_hi')|%0]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_straight', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_literacy_colors', 'te_jmap_color_in_force' )]",
   "es": "Colorea cada estado según su [concept_literacy|l], la proporción de su población que sabe leer y escribir, leída a medida que avanza la partida. Las escuelas, las leyes sobre educación y la riqueza la elevan.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_literacy_lo')|%0]#! a #v [GetPlayer.MakeScope.ScriptValue('te_jmap_literacy_hi')|%0]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_straight', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_literacy_colors', 'te_jmap_color_in_force' )]"
+ },
+ "te_jmap_pick_local_stages_desc": {
+  "en": "Color each state where an organization under $te_pa_system_name$ keeps a local in its own country by the furthest stage among those organizations: Moderate slate, Militant yellow, Underground orange, Armed red. A stage reached since a local's last quarter shows at its next.",
+  "es": "Colorea cada estado donde una organización bajo $te_pa_system_name$ mantiene una sección local en su propio país según la fase más avanzada entre esas organizaciones: pizarra para Moderada, amarillo para Militante, naranja para Clandestina, rojo para Armada. Una fase alcanzada desde el último trimestre de una sección local aparece en el siguiente."
  },
  "te_jmap_pick_market_access_desc": {
   "en": "Color each state by its [concept_market_access], read as the game runs. It falls where a state uses more [concept_infrastructure] than it has, and a state cut off from its market's capital has none.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_access_lo')|%0]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_access_hi')|%0]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_straight', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_market_access_colors', 'te_jmap_color_in_force' )]",
@@ -13495,6 +13855,10 @@
   "en": "We added judges who will rule our way. The courts challenge nothing, and the public trusts them less.",
   "es": "Añadimos jueces que fallarán como queremos. Los tribunales no cuestionan nada, y el público confía menos en ellos."
  },
+ "te_jud_literate_public_desc": {
+  "en": "Citizens who read the law know when it is broken, and a court that rules for them has readers.",
+  "es": "Los ciudadanos que leen la ley saben cuándo se incumple, y un tribunal que falla a su favor tiene lectores."
+ },
  "te_jud_packing_cost_desc": {
   "en": "Enlarging the bench took a bill, a fight and a good deal of the government's attention.",
   "es": "Ampliar el tribunal exigió una ley, una pelea y buena parte de la atención del gobierno."
@@ -13530,6 +13894,14 @@
  "te_jud_votes_legitimacy_desc": {
   "en": "Our courts apply the law our elected legislature makes, and nothing overrides it.",
   "es": "Nuestros tribunales aplican la ley que hace nuestro legislativo electo, y nada la anula."
+ },
+ "te_jud_wartime": {
+  "en": "Courts in Wartime",
+  "es": "Tribunales en tiempos de guerra"
+ },
+ "te_jud_wartime_desc": {
+  "en": "With the country at war, judges defer to the generals and few dare to rule against the government.",
+  "es": "Con el país en guerra, los jueces se pliegan a los generales y pocos se atreven a fallar contra el gobierno."
  },
  "te_judicial_independence": {
   "en": "Judicial Independence",
@@ -13819,6 +14191,34 @@
   "en": "An [concept_overlord] takes over its [concept_subject]'s unused [concept_seabed_claim]s. The claims pass to the overlord at once and again after every sharing, with no limit. The subject keeps its own [concept_seabed_licence]s.\\n\\nLicenses the overlord builds on the passed claims count against the subject's share at each sharing, even after the action ends. In a basin where the overlord has no coast, its levels on them are long-haul. While the action stands, the subject's liberty desire rises.",
   "es": "Un [concept_overlord|l] se hace cargo de las [Concept('concept_seabed_claim', 'reclamaciones del lecho marino')] sin usar de su [concept_subject|l]. Las reclamaciones pasan al soberano de inmediato y de nuevo tras cada reparto, sin límite. El súbdito conserva sus propias [Concept('concept_seabed_licence', 'licencias del lecho marino')].\\n\\nLas licencias que el soberano construya sobre las reclamaciones traspasadas cuentan contra la parte del súbdito en cada reparto, incluso después de que termine la acción. En una cuenca donde el soberano no tiene costa, sus niveles sobre ellas son de largo recorrido. Mientras la acción esté vigente, el deseo de libertad del súbdito aumenta."
  },
+ "te_seabed_basin_grade_poor_desc": {
+  "en": "The nodules on this basin's abyssal plain lie thinner or on harder ground than the Pacific's, so each level lifts less.",
+  "es": "Los nódulos de la llanura abisal de esta cuenca están más dispersos o en terreno más duro que los del Pacífico, así que cada nivel extrae menos."
+ },
+ "te_seabed_basin_grade_rich_desc": {
+  "en": "The nodules on this basin's abyssal plain lie thicker than the Pacific's, so each level lifts more.",
+  "es": "Los nódulos de la llanura abisal de esta cuenca están más densos que los del Pacífico, así que cada nivel extrae más."
+ },
+ "te_seabed_claims_upheld_desc": {
+  "en": "We protested a foreign survey of our seabed claims, and the protest was heard.",
+  "es": "Protestamos por un estudio extranjero de nuestras reclamaciones sobre el lecho marino, y la protesta fue atendida."
+ },
+ "te_seabed_disturbance": {
+  "en": "Seabed Mining Disturbance",
+  "es": "Perturbación por la minería submarina"
+ },
+ "te_seabed_disturbance_desc": {
+  "en": "$building_ocean_mine$ levels across this state's ocean basin stir up sediment plumes that settle on the fishing grounds. The more of the basin's licenses are in use, the larger the cut, whoever holds them.",
+  "es": "Los niveles de $building_ocean_mine$ en toda la cuenca oceánica de este estado levantan penachos de sedimento que se posan sobre los caladeros. Cuantas más licencias de la cuenca están en uso, mayor es la reducción, sea quien sea su titular."
+ },
+ "te_seabed_ecosystem_lost_desc": {
+  "en": "Our seabed mining destroyed a vent ecosystem and species found nowhere else.",
+  "es": "Nuestra minería submarina destruyó un ecosistema de fuentes hidrotermales y especies que no existen en ningún otro lugar."
+ },
+ "te_seabed_gene_library_desc": {
+  "en": "Our biotechnology firms are working through the genes of animals from a lost vent ecosystem.",
+  "es": "Nuestras empresas de biotecnología analizan los genes de animales de un ecosistema de fuentes hidrotermales perdido."
+ },
  "te_seabed_holding_fee_modifier_desc": {
   "en": "This country holds seabed licenses on $building_ocean_mine$ levels still unbuilt a year or more after they were queued. The country pays 2% of a level's base output value a week on each, half the royalty. Building the level ends the fee. While the country is party to the Convention on the Law of the Sea and the convention regulates the seabed, the fee goes with its royalties to the World Development Fund. Otherwise, it goes to the UN budget. Outside the convention, nobody receives it.",
   "es": "Este país tiene licencias del lecho marino sobre niveles de $building_ocean_mine$ aún sin construir un año o más después de ponerse en cola. El país paga el 2% del valor de producción base de un nivel a la semana por cada uno, la mitad de la regalía. Construir el nivel pone fin a la tasa. Mientras el país sea parte de la Convención sobre el Derecho del Mar y la convención regule el lecho marino, la tasa va, junto con sus regalías, al Fondo Mundial de Desarrollo. En caso contrario, va al presupuesto de la ONU. Fuera de la convención, nadie la recibe."
@@ -13907,6 +14307,14 @@
   "en": "Some of this Deep-Sea Mine's levels work on another ocean basin's [concept_seabed_licence]. Their crews and ore travel the long way round. The penalty falls as local licenses replace the distant ones.",
   "es": "Algunos niveles de esta mina de aguas profundas trabajan sobre la [concept_seabed_licence|l] de otra cuenca oceánica. Sus tripulaciones y su mineral dan la vuelta larga. La penalización disminuye a medida que las licencias locales sustituyen a las lejanas."
  },
+ "te_seabed_marine_reserve_desc": {
+  "en": "Part of the mine's ground is closed to protect the vent fields left on it.",
+  "es": "Parte del terreno de la mina está cerrado para proteger los campos de fuentes hidrotermales que quedan en él."
+ },
+ "te_seabed_methane_denied_desc": {
+  "en": "We denied any part in a methane release above our Arctic seabed claims, and few believe it.",
+  "es": "Negamos toda participación en una liberación de metano sobre nuestras reclamaciones del lecho marino ártico, y pocos lo creen."
+ },
  "te_seabed_policy_sponsor_cost_desc": {
   "en": "We sponsor contractors to claim seabed licenses, the lawful route under the Law of the Sea.",
   "es": "Patrocinamos a contratistas para reclamar licencias del lecho marino, la vía legal conforme al Derecho del Mar."
@@ -13915,9 +14323,29 @@
   "en": "We license seabed mining under our own law and back the claims with our navy.",
   "es": "Concedemos licencias de minería del lecho marino con arreglo a nuestra propia ley y respaldamos las reclamaciones con nuestra armada."
  },
+ "te_seabed_rich_field_desc": {
+  "en": "The mine's collectors are working ground with nodules far denser than the rest of the claim.",
+  "es": "Los colectores de la mina trabajan un terreno con nódulos mucho más densos que el resto de la reclamación."
+ },
  "te_seabed_royalty_modifier_desc": {
   "en": "This country is party to the Convention on the Law of the Sea while it regulates the seabed, and pays royalties on its $building_ocean_mine$ levels: 4% of their base output value a week. The money goes to the World Development Fund while it stands, otherwise to the UN budget.",
   "es": "Este país es parte de la Convención sobre el Derecho del Mar mientras esta regula el lecho marino, y paga regalías por sus niveles de $building_ocean_mine$: el 4% de su valor de producción base a la semana. El dinero va al Fondo Mundial de Desarrollo mientras este exista; en caso contrario, al presupuesto de la ONU."
+ },
+ "te_seabed_sediment_carbon_desc": {
+  "en": "The $building_ocean_mine$ here stirs carbon out of the seabed's sediment, and it counts in this country's emissions.",
+  "es": "El edificio $building_ocean_mine$ de aquí remueve el carbono del sedimento del lecho marino, y cuenta en las emisiones de este país."
+ },
+ "te_seabed_spill_damage_desc": {
+  "en": "Sludge from a nodule-processing plant has settled on the state's inshore fishing grounds.",
+  "es": "El lodo de una planta de procesamiento de nódulos se ha posado sobre los caladeros costeros del estado."
+ },
+ "te_seabed_survey_data_desc": {
+  "en": "Charts and samples of a worked seabed field are in the hands of our engineers.",
+  "es": "Mapas y muestras de un campo de lecho marino explotado están en manos de nuestros ingenieros."
+ },
+ "te_seabed_tender_inquiry_desc": {
+  "en": "The mine's support fleet is in port while an inquiry looks into the loss of one of its vessels.",
+  "es": "La flota de apoyo de la mina está en el puerto mientras una investigación examina la pérdida de uno de sus buques."
  },
  "te_spacers_class": {
   "en": "Space Forces",
@@ -13934,6 +14362,22 @@
  "te_spacers_class_edo_desc": {
   "en": "The people of the Space Forces Bases, who crew the fleets and fight as their marines.",
   "es": "La gente de las Bases de Fuerzas Espaciales, que dota las flotas y combate como sus infantes de marina."
+ },
+ "te_ta_dev_aid_influence_desc": {
+  "en": "The influence our Development Assistance costs above its first level: 50 a week for each level above 1.",
+  "es": "La influencia que cuesta nuestra Asistencia para el desarrollo por encima de su primer nivel: 50 a la semana por cada nivel por encima de 1."
+ },
+ "te_ta_dev_aid_received_desc": {
+  "en": "Lower-strata standard of living from the Development Assistance we receive: one more than the aid level, for each donor.",
+  "es": "Nivel de vida de los estratos bajos por la Asistencia para el desarrollo que recibimos: uno más que el nivel de ayuda, por cada donante."
+ },
+ "te_ta_innovation_given_desc": {
+  "en": "The weekly innovation we give away in Modernization Aid, one point for each point of aid agreed.",
+  "es": "La innovación semanal que cedemos en la Ayuda a la modernización, un punto por cada punto de ayuda acordado."
+ },
+ "te_ta_tech_spread_received_desc": {
+  "en": "Technology spread from the Modernization Aid we receive, one point for each point of aid agreed.",
+  "es": "Difusión tecnológica por la Ayuda a la modernización que recibimos, un punto por cada punto de ayuda acordado."
  },
  "te_ui_cancel": {
   "en": "Cancel",
@@ -14698,6 +15142,14 @@
  "un_sanctions_voluntary_target_modifier_desc": {
   "en": "A sanctions resolution against this country passed the General Assembly but was vetoed in the Security Council. Members apply voluntary measures only: milder trade and diplomatic penalties that fade over time.",
   "es": "Una resolución de sanciones contra este país fue aprobada por la Asamblea General, pero vetada en el Consejo de Seguridad. Los miembros solo aplican medidas voluntarias: penalizaciones comerciales y diplomáticas más leves que se desvanecen con el tiempo."
+ },
+ "un_seabed_conservation_modifier_desc": {
+  "en": "This country is party to the Deep Seabed Conservation Convention, which earns it [concept_prestige]. It takes no new seabed licenses in a basin whose fishing cost is over 5%, and the levels it has built there keep working. The prestige is scaled by UN enforcement. The halt is not.",
+  "es": "Este país es parte de la Convención sobre la conservación de los fondos marinos profundos, lo que le reporta [concept_prestige|l]. No toma nuevas licencias de lecho marino en una cuenca cuyo coste pesquero supera el 5%, y los niveles que ha construido allí siguen funcionando. El prestigio depende de la Imposición de la ONU. La suspensión no."
+ },
+ "un_seabed_conservation_refusal_modifier_desc": {
+  "en": "This country refused to table the Deep Seabed Conservation Convention and cannot propose it while this penalty lasts.",
+  "es": "Este país se negó a presentar la Convención sobre la conservación de los fondos marinos profundos y no puede proponerla mientras dure esta penalización."
  },
  "un_secure_commitment_action_desc": {
   "en": "Ask another member of the [concept_un_general_assembly] to undertake to vote in favor of the resolution in session, in exchange for an [concept_obligation] we take on toward them. Any member may ask, until the other member has voted, and only once per member per resolution. A member pledges its vote once per resolution, and a country can collect two pledges per resolution. A pledge moves the member's lean by 100. An undertaking is not a vote: the chamber records it separately, and the member remains free to break its word at the cost of its standing in the organization, our [concept_relations], and the [concept_obligation] itself.",

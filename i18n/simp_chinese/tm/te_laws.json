@@ -257,7 +257,7 @@
  },
  "law_dirigisme_desc": {
   "en": "The state cultivates national champions, coordinates cartels under supervision, and steers investment for strategic aims, accepting higher concentration to accelerate development.",
-  "zh": "国家培育民族龙头企业，在监督下协调卡特尔，并为战略目标引导投资，为加速发展而接受更高的集中度。"
+  "zh": "国家培育国家冠军企业，在监督下协调卡特尔，并为战略目标引导投资，为加速发展而接受更高的集中度。"
  },
  "law_donation_limits": {
   "en": "Donation Limits",
@@ -1408,8 +1408,8 @@
   "zh": "自动化政策"
  },
  "lawgroup_automation_policy_desc": {
-  "en": "Whether robots and AI may do the work people did, and who gains when they do. [GetLawType('law_robot_tax').GetName] and [GetLawType('law_automation_dividend').GetName] scale with our automated share, now #v [GetPlayer.MakeScope.ScriptValue('te_ap_share_display')|%0]#!: the part of our automatable building levels that run a robotic or AI-managed [concept_production_method]. Under [GetLawType('law_unrestricted_automation').GetName] a rise in the share puts workers out of work. Under [GetLawType('law_robot_tax').GetName] that cost is halved. Last year the share rose #v [GetPlayer.MakeScope.ScriptValue('te_ap_disp_rise_display')|1]#! points.",
-  "zh": "机器人和人工智能是否可以取代人类的工作，以及由此获益的是谁。[GetLawType('law_robot_tax').GetName]和[GetLawType('law_automation_dividend').GetName]随我国的自动化占比而变化，目前为#v [GetPlayer.MakeScope.ScriptValue('te_ap_share_display')|%0]#!：即可自动化的建筑等级中，采用机器人或人工智能管理的[concept_production_method]所占的比例。在[GetLawType('law_unrestricted_automation').GetName]下，该占比上升会使工人失业。在[GetLawType('law_robot_tax').GetName]下，这一代价减半。去年该占比上升了#v [GetPlayer.MakeScope.ScriptValue('te_ap_disp_rise_display')|1]#!点。"
+  "en": "Whether robots and AI may do the work people did, and who gains when they do. [GetLawType('law_robot_tax').GetName] and [GetLawType('law_automation_dividend').GetName] scale with our automated share, now #v [GetPlayer.MakeScope.ScriptValue('te_ap_share_display')|%0]#!: the part of our automatable building levels that run a robotic or AI-managed [concept_production_method]. Under [GetLawType('law_unrestricted_automation').GetName], buildings that switch to those methods while people are out of work displace workers. Under [GetLawType('law_robot_tax').GetName], half as many are displaced. $te_automation_displacement$ stands at #v [GetPlayer.MakeScope.ScriptValue('te_ap_disp_pool_display')|1]#! points now.",
+  "zh": "机器人和人工智能是否可以取代人类的工作，以及由此获益的是谁。[GetLawType('law_robot_tax').GetName]和[GetLawType('law_automation_dividend').GetName]随我国的自动化占比而变化，目前为#v [GetPlayer.MakeScope.ScriptValue('te_ap_share_display')|%0]#!：即可自动化的建筑等级中，采用机器人或人工智能管理的[concept_production_method]所占的比例。在[GetLawType('law_unrestricted_automation').GetName]下，在有人失业时转用这些生产方式的建筑会取代工人。在[GetLawType('law_robot_tax').GetName]下，被取代的工人减半。$te_automation_displacement$目前为#v [GetPlayer.MakeScope.ScriptValue('te_ap_disp_pool_display')|1]#!点。"
  },
  "lawgroup_bodily_autonomy": {
   "en": "Bodily Autonomy",

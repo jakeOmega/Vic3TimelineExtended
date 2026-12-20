@@ -307,10 +307,6 @@
   "en": "Production Target Reduction",
   "ja": "生産目標の引き下げ"
  },
- "CH_CULTURAL_INSTITUTES": {
-  "en": "Fund Cultural Institutes",
-  "ja": "文化機関に出資"
- },
  "CH_CULTURAL_PROTECTIONISM": {
   "en": "Enact Cultural Protectionism",
   "ja": "文化保護主義を制定"
@@ -1687,6 +1683,10 @@
   "en": "Speculation on credit has become too common among the [concept_middle_strata]. By requiring higher upfront collateral for loans, we ensure that only stable ventures proceed, protecting the economy.",
   "ja": "[concept_middle_strata]の間で、信用を使った投機があまりにも一般化している。融資に高い頭金担保を求めることで、安定した事業だけが進むようにし、経済を守る。"
  },
+ "banking_reg_status": {
+  "en": "This year: #v [Country.MakeScope.ScriptValue('banking_reg_spent_value')|0]#! of #v [Country.MakeScope.ScriptValue('banking_reg_budget_value')|0]#! paid switch-ons, #v [Country.MakeScope.ScriptValue('banking_reg_spent_cost_value')|1]%#! of pops radicalized. The budget refills in #v [Country.MakeScope.ScriptValue('banking_reg_months_left_value')|0]#! months.",
+  "ja": "今年：予算#v [Country.MakeScope.ScriptValue('banking_reg_budget_value')|0]#!のうち#v [Country.MakeScope.ScriptValue('banking_reg_spent_value')|0]#!を有料の切り替えに使用し、POPの#v [Country.MakeScope.ScriptValue('banking_reg_spent_cost_value')|1]%#!が急進化。予算は#v [Country.MakeScope.ScriptValue('banking_reg_months_left_value')|0]#!か月後に補充されます。"
+ },
  "banking_rescue_programme": {
   "en": "Rescue Program",
   "ja": "救済プログラム"
@@ -1730,6 +1730,10 @@
  "banking_restructuring_wary_lenders_desc": {
   "en": "After the government's haircut, banks and firms hold less cash at home, and the government can borrow less against it.",
   "ja": "政府による債務の削減を受けて、銀行や企業は国内の手元資金を減らし、政府はそれを担保に借りられる額が減った。"
+ },
+ "banking_safe_haven_inflow_desc": {
+  "en": "Money fleeing distressed sovereigns abroad is parking here. Lenders ask a little less of us, and some of it finds its way into asset prices.",
+  "ja": "海外で窮地に陥った国々から逃れた資金が、ここに避難してきています。貸し手の要求はやや緩み、一部は資産価格にも流れ込みます。"
  },
  "banking_sterilize_inflows": {
   "en": "Sterilization",
@@ -1931,9 +1935,41 @@
   "en": "Our cultural treasures are generating commercial revenue, though the commodification of art undermines artistic [concept_prestige].",
   "ja": "我が国の文化財が商業的な収益を生んでいるが、芸術の商品化は芸術的な[concept_prestige]を損なう。"
  },
+ "ch_bloc_festival": {
+  "en": "Bloc Cultural Festival",
+  "ja": "ブロック文化祭"
+ },
  "ch_brain_drain_remittances_desc": {
   "en": "The exodus of talent weakens our research capacity, though remittances provide some economic benefit.",
   "ja": "人材の流出は我が国の研究能力を弱めるが、送金がいくらかの経済的な利益をもたらす。"
+ },
+ "ch_champion_movement_action_action_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] has openly championed a political movement in [TARGET_COUNTRY.GetName].",
+  "ja": "[INITIATOR_COUNTRY.GetName]は、[TARGET_COUNTRY.GetName]の政治運動を公然と後押ししました。"
+ },
+ "ch_champion_movement_action_desc": {
+  "en": "Champion a Movement is a [concept_diplomatic_action] of the Cultural Hegemony system. It spends [concept_ch_soft_power] to back, openly, the movement our political model raises in the target. Relations with its government fall by 10.",
+  "ja": "運動の後押しは、文化的覇権システムの[concept_diplomatic_action]です。[concept_ch_soft_power]を消費して、我が国の政治モデルが対象国に生み出す運動を公然と支援します。対象国政府との関係が10低下します。"
+ },
+ "ch_championed_movement": {
+  "en": "Championed from Abroad",
+  "ja": "海外からの擁立"
+ },
+ "ch_charm_offensive_action_action_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] has begun a Charm Offensive toward [TARGET_COUNTRY.GetName].",
+  "ja": "[INITIATOR_COUNTRY.GetName]は、[TARGET_COUNTRY.GetName]に対する親善攻勢を開始しました。"
+ },
+ "ch_charm_offensive_action_desc": {
+  "en": "A Charm Offensive is a [concept_diplomatic_action] of the Cultural Hegemony system. It spends [concept_ch_soft_power] to raise relations with the target by 30 at once.",
+  "ja": "親善攻勢は、文化的覇権システムの[concept_diplomatic_action]です。[concept_ch_soft_power]を消費して、対象国との関係を一度に30高めます。"
+ },
+ "ch_court_bloc_member_action_action_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] is courting [TARGET_COUNTRY.GetName] for its power bloc.",
+  "ja": "[INITIATOR_COUNTRY.GetName]は、自らの勢力ブロックに加えようと[TARGET_COUNTRY.GetName]に働きかけています。"
+ },
+ "ch_court_bloc_member_action_desc": {
+  "en": "Court a Bloc Member is a [concept_diplomatic_action] of the Cultural Hegemony system. It spends [concept_ch_soft_power] to give our power bloc 100 leverage over a country outside it, and raises our leverage generation for five years.",
+  "ja": "ブロックメンバーの取り込みは、文化的覇権システムの[concept_diplomatic_action]です。[concept_ch_soft_power]を消費して、ブロック外の国に対し我が国の勢力ブロックの干渉力を100得て、5年間、我が国の影響力の蓄積を高めます。"
  },
  "ch_cultural_adaptation": {
   "en": "Cultural Adaptation",
@@ -1951,9 +1987,17 @@
   "en": "An openness to foreign ideas is stimulating intellectual exchange and accelerating research.",
   "ja": "外国の思想に対する開放性が知的交流を刺激し、研究を加速させている。"
  },
- "ch_cultural_institutes_program_desc": {
-  "en": "The state is funding museums, academies, and scholarship networks to turn domestic culture into a durable source of international influence, at a cost of 150 [concept_influence] while it runs.",
-  "ja": "国は博物館、学術院、学術者のネットワークに資金を提供し、自国文化を長続きする国際的な影響力の源に変えている。実施中は150[concept_influence]を費やす。"
+ "ch_cultural_institute_action_action_notification_break_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] has closed its Cultural Institute in [TARGET_COUNTRY.GetName].",
+  "ja": "[INITIATOR_COUNTRY.GetName]は、[TARGET_COUNTRY.GetName]にある文化機関を閉鎖しました。"
+ },
+ "ch_cultural_institute_action_action_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] has opened a Cultural Institute in [TARGET_COUNTRY.GetName].",
+  "ja": "[INITIATOR_COUNTRY.GetName]は、[TARGET_COUNTRY.GetName]に文化機関を開設しました。"
+ },
+ "ch_cultural_institute_action_desc": {
+  "en": "A Cultural Institute is a [concept_diplomatic_action] of the Cultural Hegemony system. It raises our [concept_ch_reach] into the host, adds to our Pull Multiplier, slowly improves relations, and makes our other Soft Power acts there cheaper. It takes [concept_influence] while it stands.",
+  "ja": "文化機関は、文化的覇権システムの[concept_diplomatic_action]です。受入国に対する我が国の[concept_ch_reach]を高め、引力倍率を上げ、関係をゆっくりと改善し、同国での他のソフトパワーの施策を安くします。存続している間は[concept_influence]を消費します。"
  },
  "ch_cultural_investment": {
   "en": "Cultural Investment",
@@ -2031,6 +2075,10 @@
   "en": "Restrictions on foreign entertainment protect domestic cultural production and strengthen state authority.",
   "ja": "外国の娯楽への制限は、国内の文化的な生産を守り、国家の権力を強める。"
  },
+ "ch_festival_capital": {
+  "en": "Cultural Festival",
+  "ja": "文化祭"
+ },
  "ch_foreign_ideas_embrace_ig_desc": {
   "en": "The [concept_interest_group] draws strength from embracing cosmopolitan foreign influences.",
   "ja": "この[concept_interest_group]は、国際的な外国の影響を受け入れることで力を得ている。"
@@ -2078,6 +2126,10 @@
  "ch_ideological_cordon_desc": {
   "en": "Customs officers, censors and police are stretched along the border to keep a neighbor's political example out.",
   "ja": "税関職員、検閲官、警察が国境沿いに広く配置され、隣国の政治的な手本が入り込むのを防いでいる。"
+ },
+ "ch_institutes_standing": {
+  "en": "Cultural Institutes Abroad",
+  "ja": "海外の文化機関"
  },
  "ch_international_university": {
   "en": "International University Programs",
@@ -2207,6 +2259,34 @@
   "en": "We have refused to choose between the leading cultural powers, and our people take pride in it.",
   "ja": "我々は有力な文化大国のどちらを選ぶことも拒み、国民はそれを誇りにしている。"
  },
+ "ch_rally_assembly": {
+  "en": "Rallying the Assembly",
+  "ja": "議会を結集中"
+ },
+ "ch_rehabilitation": {
+  "en": "Rehabilitation",
+  "ja": "名誉回復"
+ },
+ "ch_scholarships_action": {
+  "en": "Scholarships",
+  "ja": "奨学金"
+ },
+ "ch_scholarships_action_action_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] has funded scholarships for students from [TARGET_COUNTRY.GetName].",
+  "ja": "[INITIATOR_COUNTRY.GetName]は、[TARGET_COUNTRY.GetName]の学生のために奨学金を拠出しました。"
+ },
+ "ch_scholarships_action_desc": {
+  "en": "Scholarships is a [concept_diplomatic_action] of the Cultural Hegemony system. It spends [concept_ch_soft_power] to bring the target's students to us for five years: technology spreads faster to them, and we gain migration attraction and a little innovation.",
+  "ja": "奨学金は、文化的覇権システムの[concept_diplomatic_action]です。[concept_ch_soft_power]を消費して、5年間、対象国の学生を我が国に迎えます。対象国には技術がより速く広まり、我が国は移住求心力と少量の革新を得ます。"
+ },
+ "ch_scholarships_host": {
+  "en": "Foreign Scholarships",
+  "ja": "外国人奨学金"
+ },
+ "ch_scholarships_sender": {
+  "en": "Scholarships for Foreign Students",
+  "ja": "留学生への奨学金"
+ },
  "ch_selective_education": {
   "en": "Selective Education Adoption",
   "ja": "教育の選択的導入"
@@ -2218,6 +2298,78 @@
  "ch_soft_power_dividend_desc": {
   "en": "Our cultural [concept_prestige] is paying dividends in international influence and immigration.",
   "ja": "我が国の文化的な[concept_prestige]が、国際的な影響力と移民という形で実を結んでいる。"
+ },
+ "ch_sp_art": {
+  "en": "Art",
+  "ja": "芸術"
+ },
+ "ch_sp_cinema": {
+  "en": "Cinema",
+  "ja": "映画"
+ },
+ "ch_sp_commerce": {
+  "en": "Commerce",
+  "ja": "商業"
+ },
+ "ch_sp_cuisine": {
+  "en": "Cuisine",
+  "ja": "料理"
+ },
+ "ch_sp_digital": {
+  "en": "Digital Culture",
+  "ja": "デジタル文化"
+ },
+ "ch_sp_faith": {
+  "en": "Faith",
+  "ja": "信仰"
+ },
+ "ch_sp_fashion": {
+  "en": "Fashion",
+  "ja": "ファッション"
+ },
+ "ch_sp_finance": {
+  "en": "Finance",
+  "ja": "金融"
+ },
+ "ch_sp_ideology": {
+  "en": "Ideology",
+  "ja": "イデオロギー"
+ },
+ "ch_sp_industry": {
+  "en": "Industry",
+  "ja": "産業"
+ },
+ "ch_sp_language": {
+  "en": "Language",
+  "ja": "言語"
+ },
+ "ch_sp_martial": {
+  "en": "Martial",
+  "ja": "軍事"
+ },
+ "ch_sp_music": {
+  "en": "Music",
+  "ja": "音楽"
+ },
+ "ch_sp_prosperity": {
+  "en": "Prosperity",
+  "ja": "繁栄"
+ },
+ "ch_sp_science": {
+  "en": "Science",
+  "ja": "科学"
+ },
+ "ch_sp_space": {
+  "en": "Space",
+  "ja": "宇宙"
+ },
+ "ch_sp_sport": {
+  "en": "Sport",
+  "ja": "スポーツ"
+ },
+ "ch_sp_tourism": {
+  "en": "Tourism",
+  "ja": "観光業"
  },
  "ch_sponsor_orgs_cost_desc": {
   "en": "The running cost of funding kindred organizations abroad.",
@@ -2290,6 +2442,10 @@
  "ch_tourism_infrastructure_desc": {
   "en": "Investment in [concept_tourism_system] [concept_infrastructure] boosts the tourism industry and enhances cultural appeal, though it ties up significant [concept_authority].",
   "ja": "[concept_tourism_system]の[concept_infrastructure]への投資は観光産業を押し上げ、文化的な魅力を高めるが、多くの[concept_authority]が拘束される。"
+ },
+ "ch_we_hosting": {
+  "en": "Host of a World Event",
+  "ja": "世界的イベントの開催国"
  },
  "ch_world_exposition": {
   "en": "International Cultural Outreach",
@@ -2868,16 +3024,52 @@
   "ja": "資本規制は、金融資本の国境を越えた移動を制限する。国は、固定為替レート、資本の自由な移動、独自の金利の3つを同時には持てない。規制は2つ目を手放して残りの2つを守る。\\n\\n規制が有効な間、政策金利と世界金利の差が次のそれぞれを動かす度合いは、本来の25%にとどまる。\\n• 為替レート。\\n• 金準備。\\n• ペッグへの信認。\\n\\n規制は苦境の表れでもあり、列強との関係を損なう。平時にも維持すると、閉じ込められた資本の持ち主が政府に背を向ける。"
  },
  "concept_ch_art_diminishing_returns_desc": {
-  "en": "Above 33% of global $fine_art$ production, each additional point of share counts for less. 50% global share scores about 43 instead of 50, 75% scores about 48 instead of 75, and even total dominance (100%) caps at 50. This keeps a single runaway producer from automatically winning cultural hegemony, while still rewarding gains in the contested 33–60% range.",
-  "ja": "世界の$fine_art$生産の33%を超えると、追加される1ポイントごとのシェアの価値は小さくなる。世界シェア50%の得点は50ではなく約43、75%は75ではなく約48、完全な支配（100%）でも上限は50となる。これにより、一人勝ちの生産国が自動的に文化的覇権を握ることを防ぎつつ、競り合う33～60%の範囲での伸びには報いる。"
+  "en": "Above 33% of global $fine_art$ production or exports, each additional point of share counts for less. 50% global share scores about 43 instead of 50, 75% scores about 48 instead of 75, and even total dominance (100%) caps at 50. This keeps a single runaway producer from automatically winning cultural hegemony, while still rewarding gains in the contested 33–60% range.",
+  "ja": "世界の$fine_art$の生産または輸出に占めるシェアが33%を超えると、追加される1ポイントごとのシェアの価値は小さくなる。世界シェア50%の得点は50ではなく約43、75%は75ではなく約48、完全な支配（100%）でも上限は50となる。これにより、一人勝ちの生産国が自動的に文化的覇権を握ることを防ぎつつ、競り合う33～60%の範囲での伸びには報いる。"
  },
  "concept_ch_art_production_desc": {
-  "en": "[concept_cultural_pull] from $fine_art$ goods production. Scored as the minimum of absolute output and global [concept_market_share] percentage — early on you're limited by volume, later by your share of global production. Above 33% global share, the share cap is shaped by [concept_ch_art_diminishing_returns]. Boosted by the $country_cultural_hegemony_art_mult$ modifier. Part of [concept_cultural_pull_components].",
-  "ja": "$fine_art$商品の生産による[concept_cultural_pull]。絶対的な生産量と世界の[concept_market_share]の割合のうち小さいほうで評価される。序盤は量に、のちには世界の生産に占める自国のシェアに制限される。世界シェアが33%を超えると、シェアの上限は[concept_ch_art_diminishing_returns]の影響を受ける。$country_cultural_hegemony_art_mult$補正で強化される。[concept_cultural_pull_components]の一つ。"
+  "en": "Art is the [concept_cultural_pull] a country gets from the $fine_art$ it makes and the $fine_art$ it exports. It is part of the [concept_cultural_pull_components].\\n\\nEach of the two is scored as the lower of the amount and the country's percentage of the world's total. Production counts 50% and exports count 100%. Above a 33% share, the share is shaped by [concept_ch_art_diminishing_returns]. The $country_cultural_hegemony_art_mult$ modifier raises the sum.",
+  "ja": "芸術とは、国が生産する$fine_art$と輸出する$fine_art$から得る[concept_cultural_pull]です。[concept_cultural_pull_components]の一つです。\\n\\n生産と輸出はそれぞれ、量と世界全体に占める国の割合のうち小さいほうで評価されます。生産は50%、輸出は100%として数えられます。シェアが33%を超えると、シェアは[concept_ch_art_diminishing_returns]の影響を受けます。$country_cultural_hegemony_art_mult$補正が合計を引き上げます。"
+ },
+ "concept_ch_audience": {
+  "en": "Audience",
+  "ja": "受け手"
+ },
+ "concept_ch_audience_desc": {
+  "en": "The Audience is the share of the world's people, outside our country, who live in countries whose primary culture shares our language. It raises our [concept_cultural_pull_raw_score].\\n\\nThe bonus grows with the Audience. It reaches #v +25%#! when the Audience is 10% of the world. A country that shares only our language group counts 33% as much. The Audience is counted at each cultural recount.",
+  "ja": "受け手とは、自国の外で、主要文化が自国と同じ言語を共有する国々に暮らす世界の人々の割合です。我が国の[concept_cultural_pull_raw_score]を高めます。\\n\\nボーナスは受け手が増えるほど大きくなり、受け手が世界の10%に達すると#v +25%#!になります。言語グループだけを共有する国は、33%の重みで数えられます。受け手は文化の再集計のたびに数え直されます。"
+ },
+ "concept_ch_benchmark_power_desc": {
+  "en": "The cultural power a country measures itself against. Of the five leading cultural powers, it is the one whose share of world [concept_cultural_pull] times its [concept_ch_reach] into the country is largest, as of the last recount. A power with a smaller share and a shared language can be the benchmark across its own sphere while another leads the world.\\n\\nThe [concept_foreign_cultural_benchmark] is measured against it, and its political model is the one that gains support in the country.",
+  "ja": "ある国が自らを引き比べる文化大国。直近の再集計の時点で、上位5つの文化大国のうち、世界の[concept_cultural_pull]に占めるシェアに、その国に対する[concept_ch_reach]を掛けた値が最大のものです。シェアが小さくても言語を共有する大国は、自らの勢力圏では基準国となり、別の国が世界をリードすることもあります。\\n\\n[concept_foreign_cultural_benchmark]はこの国を基準に測られ、その政治モデルが国内で支持を集めます。"
+ },
+ "concept_ch_establishment": {
+  "en": "Establishment",
+  "ja": "定着度"
+ },
+ "concept_ch_establishment_desc": {
+  "en": "How long a [concept_ch_specialty] has been chosen. It rises by 10 points at each recount to 100% with the [GetLawType('law_ministry_of_culture').GetName], or 5 without, and a specialty's cut of its [concept_ch_prize] scales with it. Out of its slot it fades by about 3 points a recount, and is kept if the specialty is chosen again.",
+  "ja": "[concept_ch_specialty]が選ばれてからの期間の長さ。再集計のたびに10ポイントずつ上昇して100%に達しますが、[GetLawType('law_ministry_of_culture').GetName]がなければ5ポイントずつです。得意分野が得る[concept_ch_prize]の取り分は、これに応じて増減します。枠から外れると再集計のたびに約3ポイントずつ薄れ、その得意分野が再び選ばれれば維持されます。"
  },
  "concept_ch_exported_model_desc": {
   "en": "The exported model is the political model of the world's leading cultural power. The game sorts every country into one of fifteen families by its laws, at each recount.\\n\\nIn every country that carries the [concept_foreign_cultural_benchmark], the political movements matching the model grow more active and attract more pops. The push is zero while the model's share of world culture is below #v [GetPlayer.MakeScope.ScriptValue('ch_model_pressure_min_share')|0]#!%. From that share up, the push grows with the share.",
   "ja": "輸出されたモデルとは、世界をリードする文化大国の政治モデルである。ゲームは再集計のたびに、法律に基づいてすべての国を15の系統のいずれかに分類する。\\n\\n[concept_foreign_cultural_benchmark]を持つすべての国で、モデルに合致する政治運動はより活発になり、より多くのPOPを引きつける。モデルが世界の文化に占める割合が#v [GetPlayer.MakeScope.ScriptValue('ch_model_pressure_min_share')|0]#!%未満の間は、その後押しはゼロである。その割合を超えると、後押しはシェアに応じて強まる。"
+ },
+ "concept_ch_fit": {
+  "en": "Fit",
+  "ja": "適合度"
+ },
+ "concept_ch_fit_desc": {
+  "en": "How strongly a country holds a [concept_ch_specialty], from 0 to 100%. The specialty's modifier is scaled by it. It is full at a weight of 0.1, which is 10% of the world's scale in the field, fully established, at a matching [concept_ch_specialization].",
+  "ja": "国が[concept_ch_specialty]をどれだけ強く握っているかを0から100%で表します。得意分野の補正はこれに応じて増減します。重みが0.1、つまりその分野で世界の規模の10%を占め、完全に定着し、[concept_ch_specialization]が釣り合っているときに最大になります。"
+ },
+ "concept_ch_foremost": {
+  "en": "Foremost",
+  "ja": "筆頭"
+ },
+ "concept_ch_foremost_desc": {
+  "en": "The country with the largest weight in a [concept_ch_specialty]. It is a title: it changes nothing else.",
+  "ja": "[concept_ch_specialty]で最大の重みを持つ国。称号であり、ほかには何も変わりません。"
  },
  "concept_ch_infamy": {
   "en": "Infamy",
@@ -2899,6 +3091,18 @@
   "en": "[concept_cultural_pull] penalty from domestic [concept_turmoil] and [concept_civil_war]. Average turmoil (0–100%) is multiplied by -10, so 50% turmoil costs -5.0 points. An active civil war adds an additional -20 penalty. Internal chaos makes your nation a cautionary tale rather than a cultural beacon. Part of [concept_cultural_pull_components].",
   "ja": "国内の[concept_turmoil]と[concept_civil_war]による[concept_cultural_pull]の減点。平均の社会不安（0～100%）に-10を掛けるため、社会不安50%で-5.0ポイントとなる。内戦が起きていると、さらに-20の減点が加わる。内部の混乱は、自国を文化の灯台ではなく反面教師にしてしまう。[concept_cultural_pull_components]の一つ。"
  },
+ "concept_ch_institute": {
+  "en": "Cultural Institute",
+  "ja": "文化機関"
+ },
+ "concept_ch_institute_desc": {
+  "en": "An institute a country opens in another country, from that country's diplomatic actions. While it stands it takes 50 [concept_influence] and gives:\\n• +0.4 [concept_ch_reach] into the host\\n• 3% on the opener's Pull Multiplier\\n• Slowly improving relations\\n• 25% off the opener's other [concept_ch_soft_power] acts there\\n\\nIt closes if the two go to war, or if the host enacts Cultural Protectionism.",
+  "ja": "ある国が他国に開設する機関で、その国の外交アクションから設置します。存続している間は50の[concept_influence]を消費し、次をもたらします。\\n• 受入国に対する[concept_ch_reach]+0.4\\n• 開設国の引力倍率+3%\\n• 関係のゆっくりとした改善\\n• 同国での開設国の他の[concept_ch_soft_power]の施策が25%安くなる\\n\\n両国が開戦するか、受入国が文化保護主義を制定すると閉鎖されます。"
+ },
+ "concept_ch_lingua_franca_desc": {
+  "en": "The Lingua Franca is the language the world has learned from its leading cultural power. It adds to the [concept_ch_reach] of every power that speaks it, in every country.\\n\\nIts strength rises by 1 point each year while the leading cultural power speaks it, up to 30 points. Each point adds 0.01 Reach. While a power of another language leads, the strength falls by 0.5 points each year. At zero, the new leader's language takes its place.",
+  "ja": "共通語とは、世界が主導的な文化大国から学んだ言語です。それを話すすべての大国の[concept_ch_reach]を、あらゆる国で高めます。\\n\\n主導的な文化大国がその言語を話している間は、強さが毎年1ポイントずつ、最大30ポイントまで上昇します。1ポイントごとに到達範囲が0.01増えます。別の言語の大国が主導している間は、強さが毎年0.5ポイントずつ低下します。ゼロになると、新たな主導国の言語が取って代わります。"
+ },
  "concept_ch_megaprojects": {
   "en": "Megaprojects",
   "ja": "巨大事業"
@@ -2908,8 +3112,8 @@
   "ja": "高度な巨大構造物による[concept_cultural_pull]。巨大事業1つにつき+3ポイントを加える。対象となる[concept_ch_megaprojects]には、宇宙エレベーター、太陽光集光施設、軌道戦闘ステーション、精神アップロード中枢、反物質施設、ナノ製造センター、意識ネットワークが含まれる。最大の寄与は21ポイント（巨大事業7つ×3）。[concept_cultural_pull_components]の一つ。"
  },
  "concept_ch_modifier_bonus_desc": {
-  "en": "$country_cultural_pull_mult$ modifier. Applied after all [concept_cultural_pull_components] are summed. Bonuses from technologies like Mass Media, events, and government policies contribute here. Shown as a percentage increase above base.",
-  "ja": "$country_cultural_pull_mult$補正。すべての[concept_cultural_pull_components]が合算された後に適用される。マスメディアなどの技術、イベント、政府の政策による効果がここに含まれる。基準値に対する増加率として表示される。"
+  "en": "$country_cultural_pull_mult$ modifier. Applied after all [concept_cultural_pull_components] are summed. Bonuses from technologies like Mass Media, events, and government policies contribute here. Shown as a percentage increase above base. The [concept_ch_audience] bonus is added to it.",
+  "ja": "$country_cultural_pull_mult$補正。すべての[concept_cultural_pull_components]が合算された後に適用される。マスメディアなどの技術、イベント、政府の政策による効果がここに含まれる。基準値に対する増加率として表示される。[concept_ch_audience]のボーナスがこれに加算される。"
  },
  "concept_ch_modifiers": {
   "en": "Other Modifiers",
@@ -2935,6 +3139,34 @@
   "en": "[concept_cultural_pull] from national [concept_prestige]. Uses the same min(absolute, share) formula as [concept_ch_art_production]: your prestige divided by 5, capped at your percentage of world prestige. High prestige from military victories, diplomatic achievements, and national projects all contribute. Part of [concept_cultural_pull_components].",
   "ja": "国の[concept_prestige]による[concept_cultural_pull]。[concept_ch_art_production]と同じ、絶対値とシェアの小さいほうをとる式を用いる。自国の威信を5で割った値を、世界の威信に占める割合の百分率で頭打ちにする。軍事的勝利、外交的成果、国家プロジェクトによる高い威信はすべて寄与する。[concept_cultural_pull_components]の一つ。"
  },
+ "concept_ch_prize": {
+  "en": "Prize",
+  "ja": "賞"
+ },
+ "concept_ch_prize_desc": {
+  "en": "Each [concept_ch_specialty] has one world prize of raw [concept_cultural_pull], worth 3% of the world's raw pull before specialties. The countries that chose the specialty split it by their scale in the field, their [concept_ch_specialization] and their [concept_ch_establishment]. A country that did not choose it wins none of it.",
+  "ja": "各[concept_ch_specialty]には、得意分野が決まる前の世界の素の引力の3%に相当する、素の[concept_cultural_pull]の賞が世界に1つあります。その得意分野を選んだ国々が、その分野での規模、[concept_ch_specialization]、[concept_ch_establishment]に応じて分け合います。選ばなかった国は何も得られません。"
+ },
+ "concept_ch_reach": {
+  "en": "Reach",
+  "ja": "到達範囲"
+ },
+ "concept_ch_reach_desc": {
+  "en": "Reach is how strongly a cultural power's culture lands in a country. The Reach of a country's [concept_ch_benchmark_power] is the one that counts against it. It multiplies the [concept_foreign_cultural_benchmark] that the country carries.\\n\\nReach starts at #v ×0.6#!. Each tie between the two countries adds to it:\\n• A shared language: +0.5\\n• A shared language group only: +0.2\\n• A shared heritage: +0.1\\n• That power's state religion: +0.1\\n• The same [concept_power_bloc]: +0.15\\n• Being that power's [concept_subject]: +0.25\\n• The [concept_ch_lingua_franca]: up to +0.3\\n\\nCultural Protectionism lowers Reach by 0.3.",
+  "ja": "到達範囲とは、文化大国の文化がある国にどれだけ強く浸透するかを表します。ある国に対しては、その国の[concept_ch_benchmark_power]の到達範囲が効きます。その国が抱える[concept_foreign_cultural_benchmark]に掛け合わされます。\\n\\n到達範囲は#v ×0.6#!から始まります。両国のつながりごとに次が加わります。\\n• 共通の言語：+0.5\\n• 言語グループのみ共通：+0.2\\n• 共通の系統：+0.1\\n• その大国の国教：+0.1\\n• 同じ[concept_power_bloc]：+0.15\\n• その大国の[concept_subject]であること：+0.25\\n• [concept_ch_lingua_franca]：最大+0.3\\n\\n文化保護主義は到達範囲を0.3下げます。"
+ },
+ "concept_ch_signature": {
+  "en": "Signature",
+  "ja": "看板分野"
+ },
+ "concept_ch_signature_desc": {
+  "en": "A country may give up every slot except one and make that [concept_ch_specialty] its Signature. Its scale then counts as at least 5% of the world's while its cultural share is under 2%, fading to nothing at 10%.\\n\\nA Signature travels on the leading power's channels:\\n• Its cut is halved where the leader has no [concept_ch_reach] into the country\\n• The [concept_foreign_cultural_benchmark] lands 25% harder\\n• It cannot run beside Cultural Protectionism",
+  "ja": "国は、1つを除くすべての枠を手放し、その[concept_ch_specialty]を看板分野にすることができます。その場合、文化シェアが2%未満の間は規模が世界の5%以上として数えられ、10%でゼロになるまで薄れていきます。\\n\\n看板分野は主導的な大国の経路に乗って広がります。\\n• 主導国がその国に対する[concept_ch_reach]を持たない場合、取り分は半分になります\\n• [concept_foreign_cultural_benchmark]が25%強く作用します\\n• 文化保護主義とは併用できません"
+ },
+ "concept_ch_soft_power_desc": {
+  "en": "Soft Power is a stock that a country with the [GetLawType('law_ministry_of_culture').GetName] earns each month. The income is 2, plus its share of world [concept_cultural_pull] in points. It pays for acts abroad and at home, such as a Charm Offensive, Scholarships or a Cultural Renaissance, and for opening a [Concept('concept_ch_institute','Cultural Institute')]. The stock holds three years of income, so a full one earns nothing.",
+  "ja": "ソフトパワーとは、[GetLawType('law_ministry_of_culture').GetName]を持つ国が毎月得る蓄えです。収入は2に、世界の[concept_cultural_pull]に占めるシェアのポイント数を加えた値です。親善攻勢、奨学金、文化的ルネサンスなどの国内外の施策や、[Concept('concept_ch_institute','文化機関')]の開設に使われます。蓄えは3年分の収入までで、満杯のときは何も増えません。"
+ },
  "concept_ch_sol": {
   "en": "Standard of Living",
   "ja": "生活水準"
@@ -2942,6 +3174,22 @@
  "concept_ch_sol_desc": {
   "en": "Standard of Living is the [concept_cultural_pull] a country earns from how well its people live. The score equals our average [concept_sol] minus the population-weighted global average, limited to the range -5 to +20. Countries with higher living standards than the world average gain cultural influence. Countries below the average lose it.\\n\\nThe score then counts by rank. Great powers count it in full, major powers at half, minor powers at 25% and other countries not at all. This is part of [concept_cultural_pull_components].",
   "ja": "生活水準とは、国民がどれだけ豊かに暮らしているかによって国が得る[concept_cultural_pull]である。得点は、我が国の平均の[concept_sol]から人口加重の世界平均を引いた値に等しく、-5から+20の範囲に制限される。世界平均より生活水準の高い国は文化的な影響力を得る。平均を下回る国はそれを失う。\\n\\n得点はその後、ランクによって数えられる。列強は全額、大国は半分、非主要国は25%、それ以外の国はまったく数えない。これは[concept_cultural_pull_components]の一部である。"
+ },
+ "concept_ch_specialization": {
+  "en": "Specialization",
+  "ja": "専門化"
+ },
+ "concept_ch_specialization_desc": {
+  "en": "How large a country's share of a field is beside its share of the world's GDP. At twice its GDP share or more it is full, and the country's weight in the [concept_ch_prize] is three times what the same scale gives with none.",
+  "ja": "ある分野における国のシェアが、世界のGDPに占めるシェアと比べてどれだけ大きいか。GDPシェアの2倍以上で最大となり、[concept_ch_prize]における国の重みは、同じ規模で専門化がない場合の3倍になります。"
+ },
+ "concept_ch_specialty": {
+  "en": "Specialty",
+  "ja": "得意分野"
+ },
+ "concept_ch_specialty_desc": {
+  "en": "A field a country chooses to be known for, such as Art, Finance or Cinema. A country fills its slots from eighteen. Each chosen specialty wins a cut of that field's [concept_ch_prize] as raw [concept_cultural_pull], and gives a modifier scaled by [concept_ch_fit].",
+  "ja": "国が名を知られようと選ぶ分野で、芸術、金融、映画などがあります。国は18の中から枠を埋めます。選ばれた得意分野はそれぞれ、その分野の[concept_ch_prize]の取り分を素の[concept_cultural_pull]として得て、[concept_ch_fit]に応じた補正をもたらします。"
  },
  "concept_ch_tech_leadership_desc": {
   "en": "[concept_cultural_pull] from being first in the world to research technologies. When a country researches a technology that no other country has yet discovered, it earns +2 tech leadership points (capped at 30). These points decay by 10% each year, so sustained technological innovation is needed to maintain this bonus. Part of [concept_cultural_pull_components].",
@@ -3084,8 +3332,8 @@
   "ja": "文化的引力"
  },
  "concept_cultural_pull_components_desc": {
-  "en": "The factors that determine a nation's [concept_cultural_pull]:\\n• [concept_ch_art_production] — Fine art output relative to global production\\n• [concept_ch_prestige] — National [concept_prestige] relative to world total\\n• [concept_ch_sol] — [concept_sol] compared to global average\\n• [concept_ch_tech_leadership] — World-first technology breakthroughs\\n• [concept_ch_monuments] — Wonder buildings and cultural landmarks\\n• [concept_ch_megaprojects] — Advanced megastructures\\n• [concept_ch_modifiers] — Bonuses from events, program funding, [concept_power_bloc] principles and treaties\\n• [concept_ch_infamy] — Penalty from aggressive foreign policy\\n• [concept_ch_instability] — Penalty from [concept_turmoil] and [concept_civil_war]\\n• [concept_ch_modifier_bonus] — Percentage multiplier from modifiers",
-  "ja": "国の[concept_cultural_pull]を決める要素は次のとおりです。\\n• [concept_ch_art_production]：世界の生産に対する芸術作品の産出量\\n• [concept_ch_prestige]：世界合計に対する自国の[concept_prestige]\\n• [concept_ch_sol]：世界平均と比べた[concept_sol]\\n• [concept_ch_tech_leadership]：世界初の技術的ブレークスルー\\n• [concept_ch_monuments]：大記念碑と文化的ランドマーク\\n• [concept_ch_megaprojects]：先進的な巨大構造物\\n• [concept_ch_modifiers]：イベント、事業への資金、[concept_power_bloc]の原則、条約によるボーナス\\n• [concept_ch_infamy]：攻撃的な外交政策によるペナルティ\\n• [concept_ch_instability]：[concept_turmoil]と[concept_civil_war]によるペナルティ\\n• [concept_ch_modifier_bonus]：補正による割合の乗数"
+  "en": "The factors that determine a nation's [concept_cultural_pull]:\\n• [concept_ch_art_production] — Fine art made and exported, relative to the world's\\n• [concept_ch_prestige] — National [concept_prestige] relative to world total\\n• [concept_ch_sol] — [concept_sol] compared to global average\\n• [concept_ch_tech_leadership] — World-first technology breakthroughs\\n• [concept_ch_monuments] — Wonder buildings and cultural landmarks\\n• [concept_ch_megaprojects] — Advanced megastructures\\n• [concept_ch_modifiers] — Bonuses from events, program funding, [concept_power_bloc] principles and treaties\\n• [concept_ch_infamy] — Penalty from aggressive foreign policy\\n• [concept_ch_instability] — Penalty from [concept_turmoil] and [concept_civil_war]\\n• [concept_ch_modifier_bonus] — Percentage multiplier from modifiers",
+  "ja": "国の[concept_cultural_pull]を決める要素は次のとおりです。\\n• [concept_ch_art_production]：生産と輸出した芸術作品の、世界全体に対する割合\\n• [concept_ch_prestige]：世界合計に対する自国の[concept_prestige]\\n• [concept_ch_sol]：世界平均と比べた[concept_sol]\\n• [concept_ch_tech_leadership]：世界初の技術的ブレークスルー\\n• [concept_ch_monuments]：大記念碑と文化的ランドマーク\\n• [concept_ch_megaprojects]：先進的な巨大構造物\\n• [concept_ch_modifiers]：イベント、事業への資金、[concept_power_bloc]の原則、条約によるボーナス\\n• [concept_ch_infamy]：攻撃的な外交政策によるペナルティ\\n• [concept_ch_instability]：[concept_turmoil]と[concept_civil_war]によるペナルティ\\n• [concept_ch_modifier_bonus]：補正による割合の乗数"
  },
  "concept_cultural_pull_desc": {
   "en": "A country's raw cultural influence score, computed from [concept_cultural_pull_components] and then converted to a global share percentage (0–100%). The share determines the strength of the Cultural Hegemony modifier. Technologies, country rank, and events can boost [concept_cultural_pull] through the Cultural Pull modifier.",
@@ -3164,8 +3412,8 @@
   "ja": "銀行制度と金融制度を律する法律です。無規制の銀行制（変動が大きく危機の危険も高いが、成長は活発）から、さまざまな中間形態を経て、中央銀行の独立性（危機の危険が最も低く、最も安定）までの幅があります。法律ごとに、[concept_banking_cycle]の変動性と[concept_banking_crash]の可能性が変わります。"
  },
  "concept_foreign_cultural_benchmark_desc": {
-  "en": "The Foreign Cultural Benchmark is the standard a dominant cultural power sets for other countries' governments. When that power vastly exceeds our nation's [concept_cultural_pull], our population measures our government against the hegemon's. As a result, government [concept_legitimacy] falls.\\n\\nThe larger the gap between the hegemon's [concept_cultural_pull_share] and ours, the stronger the effect, up to -15 legitimacy. The benchmark is part of the [concept_cultural_hegemony_system].",
-  "ja": "外国の文化的基準とは、支配的な文化大国が他国の政府に対して設ける基準です。その大国の[concept_cultural_pull]が我が国を大きく上回ると、国民は自国の政府を覇権国の政府と比べるようになります。その結果、政府の[concept_legitimacy]が低下します。\\n\\n覇権国の[concept_cultural_pull_share]と我が国のシェアの差が大きいほど効果は強まり、最大で正当性-15になります。この基準は[concept_cultural_hegemony_system]の一部です。"
+  "en": "The Foreign Cultural Benchmark is the standard a dominant cultural power sets for other countries' governments. When that power vastly exceeds our nation's [concept_cultural_pull], our population measures our government against the hegemon's. As a result, government [concept_legitimacy] falls.\\n\\nThe larger the gap between the hegemon's [concept_cultural_pull_share] and ours, the stronger the effect, up to -15 legitimacy. The effect is multiplied by the hegemon's [concept_ch_reach] into our nation. The benchmark is part of the [concept_cultural_hegemony_system].",
+  "ja": "外国の文化的基準とは、支配的な文化大国が他国の政府に対して設ける基準です。その大国の[concept_cultural_pull]が我が国を大きく上回ると、国民は自国の政府を覇権国の政府と比べるようになります。その結果、政府の[concept_legitimacy]が低下します。\\n\\n覇権国の[concept_cultural_pull_share]と我が国のシェアの差が大きいほど効果は強まり、最大で正当性-15になります。効果には、覇権国の我が国に対する[concept_ch_reach]が掛け合わされます。この基準は[concept_cultural_hegemony_system]の一部です。"
  },
  "concept_fortification_level": {
   "en": "Fortification Level",
@@ -3308,8 +3556,8 @@
   "ja": "司法の独立"
  },
  "concept_judicial_independence_desc": {
-  "en": "Judicial independence measures how far the courts are trusted to rule without fear of the government, on a scale from 0 to 100. Each Judiciary law sets a ceiling:\\n• Executive Tribunals: 10.\\n• Religious Courts: 40.\\n• Algorithmic Jurisprudence: 60.\\n• Statutory Courts: 70.\\n• Constitutional Review and Judicial Supremacy: 100.\\n\\nUnder Autocracy, Single-Party State or Algorithmic Governance, the ceiling is halved, since the executive can ignore its courts. The score rises by 4 a year toward the ceiling. The score falls by 10 a year while it is above the ceiling.\\n\\nIn proportion to the score, the courts have these effects:\\n• They add [concept_legitimacy].\\n• They lower the [concept_banking_credit_standing] premium.\\n• They make Capitalists invest more.\\n• They calm movements that lose a law change.\\n\\nUnder Constitutional Review and Judicial Supremacy, the courts also hear challenges to changes in the constitution's core, whatever the score. A challenge lowers those laws' enactment success, and under Judicial Supremacy the rights laws' too. No challenge is heard while the executive can ignore the courts.\\n\\nForcing a law through spends the score. Under Constitutional Review and Judicial Supremacy, the law then goes to the courts, which strike it down if the score is high enough. The government can comply, defy the courts or pack the bench. A change that leaves the score far above the new ceiling unsettles lenders and costs legitimacy for some years.\\n\\nThe score is now #v [GetPlayer.MakeScope.ScriptValue('te_jud_display')|0]#!, heading for #v [GetPlayer.MakeScope.ScriptValue('te_jud_ceiling')|0]#!.",
-  "ja": "司法の独立は、裁判所が政府を恐れずに裁くことがどれだけ信頼されているかを、0から100の尺度で表します。司法に関する法律ごとに上限が定められています。\\n• 行政審判所：10\\n• 宗教裁判所：40\\n• アルゴリズム法学：60\\n• 制定法裁判所：70\\n• 違憲審査と司法優位：100\\n\\n独裁制、一党独裁国家、アルゴリズム統治の下では、行政が裁判所を無視できるため、上限は半分になります。スコアは上限に向かって毎年4ずつ上昇します。スコアが上限を上回っている間は、毎年10ずつ低下します。\\n\\nスコアに比例して、裁判所には次の効果があります。\\n• [concept_legitimacy]を加える。\\n• [concept_banking_credit_standing]プレミアムを下げる。\\n• 資本家の投資を増やす。\\n• 法律の変更に敗れた運動を鎮める。\\n\\n違憲審査と司法優位の下では、スコアにかかわらず、裁判所は憲法の中核に関する変更への異議申し立ても審理します。異議申し立ては、それらの法律の制定成功率を下げ、司法優位の下では権利に関する法律の成功率も下げます。行政が裁判所を無視できる間は、異議申し立ては審理されません。\\n\\n法律を強行すると、スコアを消費します。違憲審査と司法優位の下では、その法律は裁判所に送られ、スコアが十分に高ければ無効とされます。政府は、従う、裁判所に逆らう、あるいは裁判官を増員して抱き込むことができます。スコアが新しい上限をはるかに上回ったままとなる変更は、貸し手を動揺させ、数年にわたって正当性を失わせます。\\n\\n現在のスコアは#v [GetPlayer.MakeScope.ScriptValue('te_jud_display')|0]#!で、#v [GetPlayer.MakeScope.ScriptValue('te_jud_ceiling')|0]#!に向かっています。"
+  "en": "Judicial independence measures how far the courts are trusted to rule without fear of the government, on a scale from 0 to 100. Each Judiciary law sets a ceiling:\\n• Executive Tribunals: 10.\\n• Religious Courts: 40.\\n• Algorithmic Jurisprudence: 60.\\n• Statutory Courts: 70.\\n• Constitutional Review and Judicial Supremacy: 100.\\n\\nUnder Autocracy, Single-Party State or Algorithmic Governance, the ceiling is halved, since the executive can ignore its courts. Each year the score rises toward the ceiling by its growth. Every Judiciary law gives a growth of 4. These raise the growth:\\n• Protected Speech +2, Right of Assembly +1.\\n• A voting law +1.\\n• Guaranteed Liberties +1.\\n• Literacy, up to +2 when everyone reads.\\nThese lower it:\\n• Censorship −1, Outlawed Dissent −2.\\n• Secret Police or a law like it −2.\\n• A war −2.\\nWhen the growth is below zero, the score falls even below the ceiling. The score falls by 10 a year while it is above the ceiling.\\n\\nIn proportion to the score, the courts have these effects:\\n• They add [concept_legitimacy].\\n• They lower the [concept_banking_credit_standing] premium.\\n• They make Capitalists invest more.\\n• They calm movements that lose a law change.\\n\\nUnder Constitutional Review and Judicial Supremacy, the courts also hear challenges to changes in the constitution's core, whatever the score. A challenge lowers those laws' enactment success, and under Judicial Supremacy the rights laws' too. No challenge is heard while the executive can ignore the courts.\\n\\nForcing a law through spends the score. Under Constitutional Review and Judicial Supremacy, the law then goes to the courts, which strike it down if the score is high enough. The government can comply, defy the courts or pack the bench. A change that leaves the score far above the new ceiling unsettles lenders and costs legitimacy for some years.\\n\\nThe score is now #v [GetPlayer.MakeScope.ScriptValue('te_jud_display')|0]#!, heading for #v [GetPlayer.MakeScope.ScriptValue('te_jud_ceiling')|0]#!.",
+  "ja": "司法の独立は、裁判所が政府を恐れずに裁くことがどれだけ信頼されているかを、0から100の尺度で表します。司法に関する法律ごとに上限が定められています。\\n• 行政審判所：10\\n• 宗教裁判所：40\\n• アルゴリズム法学：60\\n• 制定法裁判所：70\\n• 違憲審査と司法優位：100\\n\\n専制政治、一党独裁国家、アルゴリズム統治の下では、行政が裁判所を無視できるため、上限は半分になります。スコアは毎年、伸び率の分だけ上限に向かって上昇します。司法に関する法律はいずれも伸び率4をもたらします。次は伸び率を高めます。\\n• 言論の保護+2、集会の権利+1\\n• 投票に関する法律+1\\n• 保証された自由+1\\n• 識字率：全員が読める場合は最大+2\\n次は伸び率を下げます。\\n• 検閲−1、異議の禁止−2\\n• 秘密警察またはそれに類する法律−2\\n• 戦争−2\\n伸び率がゼロを下回ると、スコアは上限を下回っていても低下します。スコアが上限を上回っている間は、毎年10ずつ低下します。\\n\\nスコアに比例して、裁判所には次の効果があります。\\n• [concept_legitimacy]を加える。\\n• [concept_banking_credit_standing]プレミアムを下げる。\\n• 資本家の投資を増やす。\\n• 法律の変更に敗れた運動を鎮める。\\n\\n違憲審査と司法優位の下では、スコアにかかわらず、裁判所は憲法の中核に関する変更への異議申し立ても審理します。異議申し立ては、それらの法律の制定成功を下げ、司法優位の下では権利に関する法律の制定成功も下げます。行政が裁判所を無視できる間は、異議申し立ては審理されません。\\n\\n法律を強行すると、スコアを消費します。違憲審査と司法優位の下では、その法律は裁判所に送られ、スコアが十分に高ければ無効とされます。政府は、従う、裁判所に逆らう、あるいは裁判官を増員して抱き込むことができます。スコアが新しい上限をはるかに上回ったままとなる変更は、貸し手を動揺させ、数年にわたって正当性を失わせます。\\n\\n現在のスコアは#v [GetPlayer.MakeScope.ScriptValue('te_jud_display')|0]#!で、#v [GetPlayer.MakeScope.ScriptValue('te_jud_ceiling')|0]#!に向かっています。"
  },
  "concept_launch_authority": {
   "en": "Launch Authority",
@@ -3362,6 +3610,14 @@
  "concept_ministry_system_desc": {
   "en": "The ministry system is a set of 16 custom [Concept('concept_institution', 'institutions')] that represent government ministries. The ministries are War, Commerce, Foreign Affairs, National Bank, Culture, Labor, Environment, Intelligence and Security, Refugee Affairs, Propaganda, Science, Thought Control, Consumer Protection, Urban Planning, Religion, and International Aid.\\n\\nEach ministry has multiple [Concept('concept_investment_level', 'investment levels')] that provide scaling modifiers. Ministry laws control which ministries are active.",
   "ja": "省庁システムは、政府の省庁を表す16の独自の[Concept('concept_institution', '制度')]の集まりです。省庁は、戦争省、商務省、外務省、国立銀行省、文化省、労働省、環境省、情報保安省、難民省、宣伝省、科学省、思想統制省、消費者保護省、都市計画省、宗教省、国際援助省です。\\n\\n各省庁には複数の[Concept('concept_investment_level', '投資レベル')]があり、段階的な補正を与えます。省庁に関する法律が、どの省庁が稼働するかを制御します。"
+ },
+ "concept_missile_field": {
+  "en": "Missile Field",
+  "ja": "ミサイル発射場"
+ },
+ "concept_missile_field_desc": {
+  "en": "The silos where a country keeps its ICBMs, built level by level in its own states once its [concept_nuclear_program] has fielded ICBMs. No other country can see where they are.\\n\\nEach level holds #v 10#! missiles, and a state takes up to #v 5#!. A level costs #v 0.5%#! of GDP to build and takes a year, then about #v 0.05%#! of GDP a year to keep. Both double in a state outside the capital's region with fewer than 500,000 people.\\n\\nWhat the fields give:\\n• the ICBMs' global reach and the fast launch authorities, with one ready level\\n• their added strike success, counterforce and protection from a first strike, in the share of the [concept_nuclear_stockpile] the fields hold\\n\\nWhen the ICBMs are first fielded, the program gets one free level per 10 warheads, at least one, to place with Build Level, ready at once and at no cost. Move a level by dismantling it in one state and building one in another.",
+  "ja": "ICBMを保管するサイロで、[concept_nuclear_program]がICBMを配備した後、自国の州に1レベルずつ建設します。他国からは場所を知られません。\\n\\n各レベルにはミサイルが#v 10#!発入り、1つの州には最大#v 5#!レベルまで置けます。1レベルの建設には、GDPの#v 0.5%#!の費用と1年がかかり、その後は維持に年あたりGDPの約#v 0.05%#!が必要です。首都の地域外にある人口50万人未満の州では、どちらも2倍になります。\\n\\n発射場がもたらすもの：\\n• ICBMの世界的な到達範囲と迅速な発射権限（準備の整った1レベルが必要）\\n• 追加の攻撃成功率、対兵力攻撃、先制攻撃からの防護（発射場が保有する[concept_nuclear_stockpile]の割合に応じる）\\n\\nICBMが初めて配備されたとき、計画は弾頭10発につき1レベル（最低1レベル）を無償で得て、「レベル建設」で配置できます。このレベルは直ちに準備が整い、費用はかかりません。レベルを移すには、ある州で解体し、別の州で建設します。"
  },
  "concept_nuclear_credibility": {
   "en": "Nuclear Credibility",
@@ -3868,12 +4124,12 @@
   "ja": "大胆さとは、会社が政府に対してどこまで踏み込むかを示す値で、0から100です。会社は#v [GetPlayer.MakeScope.ScriptValue('te_pa_bd_base_points')|0]#!から始まります。\\n\\n次の要素は、会社の大胆さを高めます。\\n• 大胆な経営者。\\n• 会社の[concept_te_pa_grievance]。\\n• 会社の[concept_te_pa_market_power]。\\n• [concept_treasury]に対する会社の[concept_te_pa_funds]。\\n• 救済。しばらくの間、すべての会社を大胆にします。\\n\\n次の要素は、大胆さを下げます。\\n• 本国に愛着のある経営者。\\n• 海外での保有が少ないこと。\\n• 国家の影響力。\\n• 会社の破綻を放置すること。すべての会社が慎重になります。\\n\\n海外の利権から退去を命じられた会社は、大胆さに応じて対応します。\\n• #v [GetPlayer.MakeScope.ScriptValue('te_pa_ld_quiet_line')|0]#!以上なら、利権をひそかに保持することがあります。\\n• #v [GetPlayer.MakeScope.ScriptValue('te_pa_ld_defy_line')|0]#!以上なら、命令に逆らうことがあります。\\n• #v [GetPlayer.MakeScope.ScriptValue('te_pa_ld_protector_line')|0]#!以上なら、他国の旗の下に入ろうとすることがあります。\\n\\n#v [GetPlayer.MakeScope.ScriptValue('te_pa_relief_terms_bold')|0]#!以上では、会社は救済の条件を拒否します。"
  },
  "concept_te_pa_cartel_control_desc": {
-  "en": "Cartel Control is how much of a building type's levels in a country its cartels hold, from 0 to 100% and never more. The game divides the cartels' count of the type's levels by all the type's levels in the country.\\n\\nThe cartels' count follows these rules:\\n• Each cartel firm's levels of the type count in proportion to its cartel's strength.\\n• A firm's levels of the type in other countries also count, up to this country's levels of it.\\n• An eased cartel counts none.\\n\\nThe cartels cut the type's [concept_throughput] by the country's company throughput bonus times the type's Cartel Control.",
-  "ja": "カルテルの支配とは、ある国の施設タイプのレベルのうち、その国のカルテルが掌握している割合で、0から100%までで、それを超えることはありません。ゲームは、カルテルが数える当該タイプのレベルを、その国にある当該タイプのすべてのレベルで割ります。\\n\\nカルテルが数える分は、次の規則に従います。\\n• 各カルテル会社の当該タイプのレベルは、そのカルテルの強さに比例して数えられます。\\n• 会社が他国に持つ当該タイプのレベルも、この国の当該タイプのレベルを上限として数えられます。\\n• 緩和されたカルテルは、何も数えられません。\\n\\nカルテルは、その国の企業の生産量ボーナスにそのタイプのカルテルの支配を乗じた分だけ、タイプの[concept_throughput]を引き下げます。"
+  "en": "Cartel Control is how much of a building type's levels in a country its cartels hold, from 0 to 100% and never more. The game divides the cartels' count of the type's levels by all the type's levels in the country.\\n\\nThe cartels' count follows these rules:\\n• Each cartel firm's levels of the type count in proportion to its cartel's strength.\\n• A firm's levels of the type in other countries don't count. Once a year the game estimates how many of its levels are in this country.\\n• An eased cartel counts none.\\n\\nThe cartels cut the type's [concept_throughput] by the country's company throughput bonus times the type's Cartel Control.",
+  "ja": "カルテルの支配とは、ある国の施設タイプのレベルのうち、その国のカルテルが掌握している割合で、0から100%までで、それを超えることはありません。ゲームは、カルテルが数える当該タイプのレベルを、その国にある当該タイプのすべてのレベルで割ります。\\n\\nカルテルが数える分は、次の規則に従います。\\n• 各カルテル会社の当該タイプのレベルは、そのカルテルの強さに比例して数えられます。\\n• 会社が他国に持つ当該タイプのレベルは数えられません。年に一度、ゲームがそのうちどれだけがこの国にあるかを推定します。\\n• 緩和されたカルテルは、何も数えられません。\\n\\nカルテルは、その国の企業の生産量ボーナスにそのタイプのカルテルの支配を乗じた分だけ、タイプの[concept_throughput]を引き下げます。"
  },
  "concept_te_pa_cartel_desc": {
-  "en": "A cartel is a firm's grip on its market. It forms once the firm's [concept_te_pa_market_power] reaches #v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_power_points')|0]#! while its goal is A Protected Market or Dominance. It ends if that power falls.\\n\\nAt full strength, its [concept_te_pa_cartel_control] cuts its building types' throughput nationwide, raising prices. The firm's Funds grow #v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_funds_extra')|%0]#! faster.\\n\\nIts ceiling follows its Market Power. Where antitrust law forbids it, the state can sue once it has proof.",
-  "ja": "カルテルとは、会社の市場に対する締め付けです。会社の[concept_te_pa_market_power]が#v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_power_points')|0]#!に達し、かつその目標が「保護された市場」または「支配」であるときに結成されます。その力が低下すると解消されます。\\n\\n全力のとき、その[concept_te_pa_cartel_control]は、全国で会社の施設タイプの生産量を引き下げ、価格を押し上げます。会社の資金は#v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_funds_extra')|%0]#!速く増えます。\\n\\nその上限は、市場支配力に従います。独占禁止法がこれを禁じている場合、国家は証拠をつかめば提訴できます。"
+  "en": "A cartel is a firm's grip on its market. It forms once the firm's [concept_te_pa_market_power] reaches #v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_power_points')|0]#! (#v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_restrained_points')|0]#! for a $te_pa_posture_restrained$ firm) while its goal is A Protected Market or Dominance. It ends if that power falls.\\n\\nAt full strength, its [concept_te_pa_cartel_control] cuts its building types' throughput nationwide, raising prices. The firm's Funds grow #v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_funds_extra')|%0]#! faster.\\n\\nIts ceiling follows its Market Power, and is #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_posture')|0]#! lower while the firm is $te_pa_posture_restrained$. Where antitrust law forbids it, the state can sue once it has proof.",
+  "ja": "カルテルとは、会社の市場に対する締め付けです。会社の[concept_te_pa_market_power]が#v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_power_points')|0]#!（$te_pa_posture_restrained$の会社は#v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_restrained_points')|0]#!）に達し、かつその目標が「保護された市場」または「支配」であるときに結成されます。その力が低下すると解消されます。\\n\\n全力のとき、その[concept_te_pa_cartel_control]は、全国で会社の施設タイプの生産量を引き下げ、価格を押し上げます。会社の資金は#v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_funds_extra')|%0]#!速く増えます。\\n\\nその上限は市場支配力に従い、会社が$te_pa_posture_restrained$の間は#v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_posture')|0]#!低くなります。独占禁止法がこれを禁じている場合、国家は証拠をつかめば提訴できます。"
  },
  "concept_te_pa_ceiling_desc": {
   "en": "A ceiling is the highest a holding's [Concept('concept_te_pa_strength','strength')] can be kept at. Every ceiling except a cartel's starts at #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_base')|0]#!.\\n\\nA ceiling moves in these ways:\\n• While the firm is $te_pa_posture_favored$, the ceiling is #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_posture')|0]#! higher.\\n• While the firm is $te_pa_posture_restrained$, the ceiling is #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_posture')|0]#! lower.\\n• Laws and the holding's own conditions also move it. The ceiling's hover on its card names them.\\n• A rival's pressure lowers a holding's ceiling by up to #v [GetPlayer.MakeScope.ScriptValue('te_pa_rv_cap')|0]#! for a time.\\n\\nA cartel's ceiling is its firm's [concept_te_pa_market_power]. A holding left above its ceiling by a new law or [concept_te_pa_posture] loses #v [GetPlayer.MakeScope.ScriptValue('te_pa_over_ceiling_year')|0]#! points a year until it is back at the ceiling.",
@@ -3891,17 +4147,21 @@
   "en": "Connections measure a firm's reach into government, from 0 to 100. A new firm starts at #v [GetPlayer.MakeScope.ScriptValue('te_pa_conn_start')|0]#!.\\n\\nConnections grow in these ways:\\n• As the firm ages.\\n• While its executive's [concept_interest_group] is in government.\\n• Faster while the firm is $te_pa_posture_favored$, and slower while it is $te_pa_posture_restrained$.\\n\\nEach quarter, #v [GetPlayer.MakeScope.ScriptValue('te_pa_conn_decay_quarter')|%0]#! of the Connections fades. The firm spends Connections in these ways:\\n• Most refused [Concept('concept_te_pa_petition','petitions')] cost #v [GetPlayer.MakeScope.ScriptValue('te_pa_move_refuse_conn')|0]#!, as does a broken pledge.\\n• Stalling a law costs #v [GetPlayer.MakeScope.ScriptValue('te_pa_stall_conn')|0]#!.\\n• Speeding a law costs #v [GetPlayer.MakeScope.ScriptValue('te_pa_speed_conn')|0]#!.\\n• The firm also spends Connections for or against other firms' petitions and on a captured regulator.\\n\\nIn court, Connections weigh against a suit.",
   "ja": "コネとは、会社の政府への食い込み具合を示す値で、0から100です。新しい会社は#v [GetPlayer.MakeScope.ScriptValue('te_pa_conn_start')|0]#!から始まります。\\n\\nコネは次のようにして増えます。\\n• 会社が年月を重ねること。\\n• 経営者の[concept_interest_group]が政権に入っている間。\\n• 会社が$te_pa_posture_favored$である間は速く、$te_pa_posture_restrained$である間は遅く。\\n\\n四半期ごとに、コネの#v [GetPlayer.MakeScope.ScriptValue('te_pa_conn_decay_quarter')|%0]#!が失われます。会社は次のようにコネを消費します。\\n• 拒否された[Concept('concept_te_pa_petition','請願')]の多くは#v [GetPlayer.MakeScope.ScriptValue('te_pa_move_refuse_conn')|0]#!を要し、破られた公約も同様です。\\n• 法律の妨害には#v [GetPlayer.MakeScope.ScriptValue('te_pa_stall_conn')|0]#!を要します。\\n• 法律の促進には#v [GetPlayer.MakeScope.ScriptValue('te_pa_speed_conn')|0]#!を要します。\\n• 会社は、他社の請願への賛否や、取り込まれた規制当局のためにもコネを消費します。\\n\\n法廷では、コネは訴えに不利に働きます。"
  },
+ "concept_te_pa_dat_desc": {
+  "en": "A Data Platform is a firm's network of users and their data. A media, finance or high-technology firm can found one once its country has $computer_networks$. At full strength, a platform has these effects:\\n• Network effects raise the firm's [concept_te_pa_market_power] by #v [GetPlayer.MakeScope.ScriptValue('te_pa_dat_power_pts')|0]#!, which lifts its cartel's ceiling and its pull toward Dominance.\\n• Under $law_intrusive_surveillance$, the strongest platform in the country raises its Intelligence Capacity by #v [GetPlayer.MakeScope.ScriptValue('te_pa_dat_intel_most')|%0]#!.\\n\\nBelow full strength, each effect is less in proportion. Its ceiling is highest under $law_intrusive_surveillance$ and lowest under $law_strong_privacy_rights$, and $law_net_neutrality$ lowers it. A firm seeking [concept_te_pa_goal_dominance] founds one first.",
+  "ja": "データプラットフォームとは、会社の利用者網とそのデータです。メディア、金融、ハイテクの会社は、自国が$computer_networks$を持てば設立できます。全力のとき、プラットフォームには次の効果があります。\\n• ネットワーク効果が会社の[concept_te_pa_market_power]を#v [GetPlayer.MakeScope.ScriptValue('te_pa_dat_power_pts')|0]#!高め、カルテルの上限と「支配」への引力を押し上げる。\\n• $law_intrusive_surveillance$の下では、国内で最も強いプラットフォームが情報活動能力を#v [GetPlayer.MakeScope.ScriptValue('te_pa_dat_intel_most')|%0]#!高める。\\n\\n全力を下回れば、各効果は比例して小さくなります。上限は$law_intrusive_surveillance$の下で最も高く、$law_strong_privacy_rights$の下で最も低く、$law_net_neutrality$はこれを下げます。[concept_te_pa_goal_dominance]を目指す会社は、まずこれを設立します。"
+ },
  "concept_te_pa_favor_desc": {
   "en": "What a government has with a firm, from 0 to 100, to spend on its page's requests. A firm credits it with what it wanted:\\n• a law or tariff that favors it\\n• a legal basis or investment rights abroad\\n• a charter, or a suit on its input's cartel\\n• a new market for its output\\n• a technology it sought\\nIts own [concept_te_pa_petition], met and kept, pays #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_petition_mult')|0]#! times as much. A refusal costs #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_refused')|0]#! and a broken pledge #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_broken')|0]#!. Favor above its resting level, #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_rest')|0]#! or more, fades #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_fade')|%0]#! a year after #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_grace_years')|0]#! years with no earn or spend. Below it, an actor holding a [concept_te_pa_pv_privilege] gains #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_fv_drift')|%0]#! of the gap a year.",
   "ja": "政府が会社に対して持つ好意で、0から100です。会社のページにある要望に応えるために使えます。会社は、望んだものを得たときに、次のように好意を計上します。\\n• 会社に有利な法律や関税\\n• 海外での法的根拠や投資権\\n• 認可、または自社の投入財のカルテルへの提訴\\n• 自社の生産物の新たな市場\\n• 求めていた技術\\n会社自身の[concept_te_pa_petition]が認められ、守られた場合は、#v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_petition_mult')|0]#!倍の好意が得られます。拒否には#v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_refused')|0]#!、破られた公約には#v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_broken')|0]#!の好意がかかります。静止水準の#v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_rest')|0]#!以上にある好意は、#v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_grace_years')|0]#!年間獲得も消費もなければ、その後は年に#v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_fade')|%0]#!ずつ薄れます。それを下回る場合、[concept_te_pa_pv_privilege]を持つ勢力は、年に格差の#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_fv_drift')|%0]#!ずつ好意を得ます。"
  },
  "concept_te_pa_firm_research_desc": {
-  "en": "Firm research is the progress, paid in grants, that a firm buys on its country's technologies.\\n\\nA grant goes to a technology its sector uses. A grant may also go to a technology the country is researching, if the firm is $te_pa_posture_favored$ or under State Intellectual Property. The same holds for a firm with a [Concept('concept_te_pa_laboratory','laboratory')] and no open technology in its sector.\\n\\nIn a year when the firm seeks [concept_te_pa_goal_tech], it funds a full grant, or half a grant if short of Funds. In any other year, a firm with a laboratory funds #v [GetPlayer.MakeScope.ScriptValue('te_pa_research_lab_share')|%0]#! of a grant. The laboratory's upkeep pays for that grant, and Funds cover any shortfall. A laboratory makes each grant count up to #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_research_lab_extra')|%0]#! more.",
-  "ja": "会社の研究とは、会社が自国の技術に対して、補助金の形で購入する進捗です。\\n\\n補助金は、その会社の部門が使う技術に交付されます。会社が$te_pa_posture_favored$であるか、国家知的財産のもとにある場合は、国が研究中の技術にも補助金が交付されることがあります。[Concept('concept_te_pa_laboratory','研究所')]を持ち、かつ自社の部門に未着手の技術がない会社も同様です。\\n\\n会社が[concept_te_pa_goal_tech]を目指す年には、補助金の全額を拠出し、資金が足りなければ半額を拠出します。それ以外の年には、研究所を持つ会社は補助金の#v [GetPlayer.MakeScope.ScriptValue('te_pa_research_lab_share')|%0]#!を拠出します。この補助金は研究所の維持費で賄われ、不足分は資金が補います。研究所があると、補助金1件の効果が最大で#v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_research_lab_extra')|%0]#!増えます。"
+  "en": "Firm research is the progress, paid in grants, that a firm buys on its country's technologies.\\n\\nA grant goes to a technology its sector uses. A grant may also go to a technology the country is researching, if the firm is under State Intellectual Property. The same holds for a firm with a [Concept('concept_te_pa_laboratory','laboratory')] and no open technology in its sector.\\n\\nIn a year when the firm seeks [concept_te_pa_goal_tech], it funds a full grant, or half a grant if short of Funds. In any other year, a firm with a laboratory funds #v [GetPlayer.MakeScope.ScriptValue('te_pa_research_lab_share')|%0]#! of a grant. The laboratory's upkeep pays for that grant, and Funds cover any shortfall. A laboratory makes each grant count up to #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_research_lab_extra')|%0]#! more.",
+  "ja": "会社の研究とは、会社が自国の技術に対して、補助金の形で購入する進捗です。\\n\\n補助金は、その会社の部門が使う技術に交付されます。会社が国家知的財産のもとにある場合は、国が研究中の技術にも補助金が交付されることがあります。[Concept('concept_te_pa_laboratory','研究所')]を持ち、かつ自社の部門に未着手の技術がない会社も同様です。\\n\\n会社が[concept_te_pa_goal_tech]を目指す年には、補助金の全額を拠出し、資金が足りなければ半額を拠出します。それ以外の年には、研究所を持つ会社は補助金の#v [GetPlayer.MakeScope.ScriptValue('te_pa_research_lab_share')|%0]#!を拠出します。この補助金は研究所の維持費で賄われ、不足分は資金が補います。研究所があると、補助金1件の効果が最大で#v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_research_lab_extra')|%0]#!増えます。"
  },
  "concept_te_pa_foundation_desc": {
-  "en": "A foundation is a charity a firm endows in a state. The firm endows one when its Standing falls below #v [GetPlayer.MakeScope.ScriptValue('te_pa_found_stand_below')|0]#!. The firm's executive's bent moves that line.\\n\\nA foundation has these effects:\\n• At full strength, it gives its state #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_found_education')|=%0]#! education access and #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_found_mortality')|%0]#! less mortality, less in proportion below full strength.\\n• The firm gains #v [GetPlayer.MakeScope.ScriptValue('te_pa_found_stand_year')|0]#! Standing a year, up to the foundation's strength.\\n• An exposure of the firm takes #v [GetPlayer.MakeScope.ScriptValue('te_pa_found_taint')|0]#! off the foundation's strength.\\n\\nThe foundation's ceiling moves with the executive's bent. The ceiling is #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_found_literacy')|0]#! higher where fewer than #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_found_literacy_line')|%0]#! of the people can read. A foundation decays when it goes unpaid or once its firm is gone.",
-  "ja": "財団とは、会社が州に寄付して設立する慈善団体です。会社の地位が#v [GetPlayer.MakeScope.ScriptValue('te_pa_found_stand_below')|0]#!を下回ると、財団を設立します。会社の経営者の気質によって、この基準は動きます。\\n\\n財団には次の効果があります。\\n• 全力のとき、その州に教育機会#v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_found_education')|=%0]#!と死亡率#v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_found_mortality')|%0]#!減をもたらし、全力を下回れば比例して小さくなります。\\n• 会社は、財団の強さを上限として、年に地位#v [GetPlayer.MakeScope.ScriptValue('te_pa_found_stand_year')|0]#!を得ます。\\n• 会社が暴露されると、財団の強さが#v [GetPlayer.MakeScope.ScriptValue('te_pa_found_taint')|0]#!減ります。\\n\\n財団の上限は、経営者の気質に応じて変動します。読み書きできる人が#v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_found_literacy_line')|%0]#!に満たない州では、上限が#v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_found_literacy')|0]#!高くなります。財団は、支払いが滞るか、会社がなくなると衰えます。"
+  "en": "A foundation is a charity a firm endows in a state. The firm endows one when its [Concept('concept_te_pa_standing','Standing')] falls below #v [GetPlayer.MakeScope.ScriptValue('te_pa_found_stand_below')|0]#!. The firm's executive's bent moves that line.\\n\\nA foundation has these effects:\\n• At full strength, it gives its state #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_found_education')|=%0]#! education access and #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_found_mortality')|%0]#! less mortality, less in proportion below full strength.\\n• The firm gains #v [GetPlayer.MakeScope.ScriptValue('te_pa_found_stand_year')|0]#! Standing a year, up to the foundation's strength.\\n• An exposure of the firm takes #v [GetPlayer.MakeScope.ScriptValue('te_pa_found_taint')|0]#! off the foundation's strength.\\n\\nThe foundation's [Concept('concept_te_pa_ceiling','ceiling')] moves with the executive's bent. The ceiling is #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_found_literacy')|0]#! higher where fewer than #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_found_literacy_line')|%0]#! of the people can read. A foundation decays when it goes unpaid or once its firm is gone.",
+  "ja": "財団とは、会社が州に寄付して設立する慈善団体です。会社の[Concept('concept_te_pa_standing','地位')]が#v [GetPlayer.MakeScope.ScriptValue('te_pa_found_stand_below')|0]#!を下回ると、財団を設立します。会社の経営者の気質によって、この基準は動きます。\\n\\n財団には次の効果があります。\\n• 全力のとき、その州に教育機会#v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_found_education')|=%0]#!と死亡率#v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_found_mortality')|%0]#!減をもたらし、全力を下回れば比例して小さくなります。\\n• 会社は、財団の強さを上限として、年に地位#v [GetPlayer.MakeScope.ScriptValue('te_pa_found_stand_year')|0]#!を得ます。\\n• 会社が暴露されると、財団の強さが#v [GetPlayer.MakeScope.ScriptValue('te_pa_found_taint')|0]#!減ります。\\n\\n財団の[Concept('concept_te_pa_ceiling','上限')]は、経営者の気質に応じて変動します。読み書きできる人が#v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_found_literacy_line')|%0]#!に満たない州では、上限が#v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_found_literacy')|0]#!高くなります。財団は、支払いが滞るか、会社がなくなると衰えます。"
  },
  "concept_te_pa_funds_desc": {
   "en": "Funds are a firm's own money, kept back from its [concept_dividends]. Each year the firm keeps back #v [GetPlayer.MakeScope.ScriptValue('te_pa_funds_rate')|%0]#! of them, scaled by its share of the country's buildings and by the [concept_investment_pool]'s income. The firm keeps back more as it prospers, and less in a slump or while failing. What it keeps back leaves the pool. This is the firm's [concept_te_pa_investment_reduction].\\n\\nFunds grow from these sources:\\n• The share of dividends the firm keeps back.\\n• A cartel's rents.\\n• The firm's concessions abroad.\\n\\nFunds pay for holdings, campaigns, research, the firm's workers and moves abroad. The Funds hold up to #v [GetPlayer.MakeScope.ScriptValue('te_pa_funds_cap_years')|0]#! years' worth of the yearly amount kept back. No dividends are kept back under $law_command_economy$ or $law_cooperative_ownership$.",
@@ -3940,20 +4200,28 @@
   "ja": "この目標を持つ会社は、自社の部門が使う技術を本国に持たせたいと考えます。会社は、自社の部門が使うが、国にはなく、研究できる[concept_technology]が増えるほど、この目標をより強く望みます。他国がすでに持っている技術（[concept_te_pa_reason_tech_gap]）については、さらに強く望みます。\\n\\n大胆な会社は、ライバル会社の国からそのような技術を盗み出します。そうでない会社は[concept_te_pa_firm_research]に資金を出します。資金に余裕があれば、会社は本拠地に研究所を設立します。研究所は、会社の研究の効果を高め、会社の施設の[concept_throughput]を引き上げます。"
  },
  "concept_te_pa_grievance_desc": {
-  "en": "Grievance is what a private actor holds against its government. It gains a point for each ruling or act against it: a petition or demand answered No, a pledge broken, a Liability imposed or a Privilege revoked, a firm's rents levied, a network prosecuted or raided. A $te_pa_posture_restrained$ firm also gains a point every #v [GetPlayer.MakeScope.ScriptValue('te_pa_griev_restrained_years')|0]#! years. Grievance fades by #v [GetPlayer.MakeScope.ScriptValue('te_pa_griev_fade')|%0]#! of itself a year.\\n\\nEach point adds #v [GetPlayer.MakeScope.ScriptValue('te_pa_bd_griev_points')|0]#! to a firm's Boldness, #v [GetPlayer.MakeScope.ScriptValue('te_pa_ml_griev_point')|0]#! to an organization's Militancy and #v [GetPlayer.MakeScope.ScriptValue('te_rb_lev_griev')|0]#! to a regional bloc's Leverage, up to #v [GetPlayer.MakeScope.ScriptValue('te_rb_lev_griev_max')|0]#!. A firm's and an organization's requests also cost more for each point. Each point also raises a criminal network's Heat target by #v [GetPlayer.MakeScope.ScriptValue('te_crim_ht_w_griev')|0]#!, up to #v [GetPlayer.MakeScope.ScriptValue('te_crim_ht_griev_max')|0]#!.",
-  "ja": "不満とは、民間勢力が政府に対して抱く恨みです。勢力に不利な裁定や措置のたびに1ポイントを得ます。請願や要求への拒否、公約の破棄、課された責任や取り消された特権、会社の利権収入への課税、ネットワークの起訴や手入れなどです。$te_pa_posture_restrained$の会社は、#v [GetPlayer.MakeScope.ScriptValue('te_pa_griev_restrained_years')|0]#!年ごとにもさらに1ポイントを得ます。不満は年に自らの#v [GetPlayer.MakeScope.ScriptValue('te_pa_griev_fade')|%0]#!ずつ薄れます。\\n\\n1ポイントごとに、会社の大胆さに#v [GetPlayer.MakeScope.ScriptValue('te_pa_bd_griev_points')|0]#!、組織の過激度に#v [GetPlayer.MakeScope.ScriptValue('te_pa_ml_griev_point')|0]#!、地域ブロックの交渉力に#v [GetPlayer.MakeScope.ScriptValue('te_rb_lev_griev')|0]#!が加わり、最大で#v [GetPlayer.MakeScope.ScriptValue('te_rb_lev_griev_max')|0]#!までです。会社と組織の要請は、1ポイントごとに代償も増えます。また1ポイントごとに、犯罪ネットワークの捜査圧力の目標が#v [GetPlayer.MakeScope.ScriptValue('te_crim_ht_w_griev')|0]#!上がり、最大で#v [GetPlayer.MakeScope.ScriptValue('te_crim_ht_griev_max')|0]#!までです。"
+  "en": "Grievance is what a private actor holds against its government. It gains a point for each ruling or act against it: a petition or demand answered No, a pledge broken, a Liability imposed or a Privilege revoked, a firm's rents levied, a network prosecuted or raided. A $te_pa_posture_restrained$ firm also gains a point every #v [GetPlayer.MakeScope.ScriptValue('te_pa_griev_restrained_years')|0]#! years. Grievance fades by #v [GetPlayer.MakeScope.ScriptValue('te_pa_griev_fade')|%0]#! of itself a year, or is bought down with Favor ($te_pa_fv_mend_btn$).\\n\\nEach point adds #v [GetPlayer.MakeScope.ScriptValue('te_pa_bd_griev_points')|0]#! to a firm's Boldness, #v [GetPlayer.MakeScope.ScriptValue('te_pa_ml_griev_point')|0]#! to an organization's [Concept('concept_te_pa_militancy','Militancy')] and #v [GetPlayer.MakeScope.ScriptValue('te_rb_lev_griev')|0]#! to a regional bloc's [Concept('concept_te_pa_rb_leverage','Leverage')], up to #v [GetPlayer.MakeScope.ScriptValue('te_rb_lev_griev_max')|0]#!. A firm's and an organization's requests also cost more for each point. Each point also raises a criminal network's Heat target by #v [GetPlayer.MakeScope.ScriptValue('te_crim_ht_w_griev')|0]#!, up to #v [GetPlayer.MakeScope.ScriptValue('te_crim_ht_griev_max')|0]#!.",
+  "ja": "不満とは、民間勢力が政府に対して抱く恨みです。勢力に不利な裁定や措置のたびに1ポイントを得ます。請願や要求への拒否、公約の破棄、課された責任や取り消された特権、会社の利権収入への課税、ネットワークの起訴や手入れなどです。$te_pa_posture_restrained$の会社は、#v [GetPlayer.MakeScope.ScriptValue('te_pa_griev_restrained_years')|0]#!年ごとにもさらに1ポイントを得ます。不満は年に自らの#v [GetPlayer.MakeScope.ScriptValue('te_pa_griev_fade')|%0]#!ずつ薄れるほか、好意（$te_pa_fv_mend_btn$）で買い下げることもできます。\\n\\n1ポイントごとに、会社の大胆さに#v [GetPlayer.MakeScope.ScriptValue('te_pa_bd_griev_points')|0]#!、組織の[Concept('concept_te_pa_militancy','過激度')]に#v [GetPlayer.MakeScope.ScriptValue('te_pa_ml_griev_point')|0]#!、地域ブロックの[Concept('concept_te_pa_rb_leverage','交渉力')]に#v [GetPlayer.MakeScope.ScriptValue('te_rb_lev_griev')|0]#!が加わり、最大で#v [GetPlayer.MakeScope.ScriptValue('te_rb_lev_griev_max')|0]#!までです。会社と組織の要請は、1ポイントごとに代償も増えます。また1ポイントごとに、犯罪ネットワークの捜査圧力の目標が#v [GetPlayer.MakeScope.ScriptValue('te_crim_ht_w_griev')|0]#!上がり、最大で#v [GetPlayer.MakeScope.ScriptValue('te_crim_ht_griev_max')|0]#!までです。"
  },
  "concept_te_pa_hold_desc": {
-  "en": "Hold is a firm's share of what its home [concept_market] consumes. Hold is the firm's levels of its sector's building types in the market over the market's levels of them, cut by the share imported.\\n\\nNo game figure says where a firm's levels stand. Therefore, they are split in and out of the market as its country's investors' levels of each type are. Hold never counts more of a type than the market has. Where the country's firms together own more of a type than the market has, each firm's count of it is cut in proportion.",
-  "ja": "掌握とは、本国の[concept_market]が消費するもののうち、会社が占める割合です。会社が市場で持つ、その部門の施設タイプのレベルを、市場にあるそれらのレベルで割り、輸入の割合の分だけ減らしたものです。\\n\\n会社のレベルがどこにあるかを示すゲーム内の数値はありません。そのため、その国の投資家が各タイプのレベルを持つ割合に従って、市場の内と外に按分されます。掌握は、市場にある数を超えて、あるタイプを数えることはありません。国の会社が合わせて、市場にある以上のタイプを所有している場合は、各社の数がその比率に応じて削られます。"
+  "en": "Hold is a firm's share of what its home [concept_market] consumes, read one building type at a time. On each type, Hold is the firm's levels of it in the market over the market's levels of it, cut by the share of the type's good that is imported.\\n\\nNo game figure says where a firm's levels stand. Therefore, they are split in and out of the market as its country's investors' levels of each type are. Hold never counts more of a type than the market has. Where the country's firms together own more of a type than the market has, each firm's count of it is cut in proportion.",
+  "ja": "掌握とは、本国の[concept_market]が消費するもののうち、会社が占める割合で、施設タイプごとに読み取ります。各タイプについて、掌握は会社が市場で持つそのレベルを、市場にあるそのレベルで割り、輸入されるそのタイプの商品の割合の分だけ減らしたものです。\\n\\n会社のレベルがどこにあるかを示すゲーム内の数値はありません。そのため、その国の投資家が各タイプのレベルを持つ割合に従って、市場の内と外に按分されます。掌握は、市場にある数を超えて、あるタイプを数えることはありません。国の会社が合わせて、市場にある以上のタイプを所有している場合は、各社の数がその比率に応じて削られます。"
  },
  "concept_te_pa_investment_reduction_desc": {
   "en": "Investment Reduction is money a firm's owners would normally pay into the [concept_investment_pool] that the firm keeps as its [concept_te_pa_funds] instead, so it is not invested.\\n\\nA firm's figure is what it kept back last quarter, shown as a yearly amount. The figure can therefore be up to three months old. A cartel's rents are part of the figure. A firm whose Funds are at capacity keeps nothing back, so its Investment Reduction is zero.[GetPlayer.GetCustom('te_pa_kb_concept_line')]",
   "ja": "投資の削減とは、本来なら会社の所有者が[concept_investment_pool]に払い込むはずの資金のうち、会社が自社の[concept_te_pa_funds]として留保し、投資されなくなる分です。\\n\\n会社の数値は、前の四半期に留保した額を年額で示したものです。そのため、数値は最大で3か月前のものになりえます。カルテルの超過利潤もこの数値の一部です。資金が上限に達している会社は何も留保しないため、その投資の削減はゼロになります。[GetPlayer.GetCustom('te_pa_kb_concept_line')]"
  },
  "concept_te_pa_laboratory_desc": {
-  "en": "A firm's research laboratory. At full strength the research its firm pays for counts #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_research_lab_extra')|%0]#! more, and its building types' throughput across the country rises #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_lab_throughput')|%0]#!, less in proportion below. Under $law_strict_ip_protection$ the throughput is #v [GetPlayer.MakeScope.ScriptValue('te_pa_lab_strict_factor')|0]#! times that and the ceiling #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_lab_ip')|0]#! higher. Under $law_no_ip_protection$ or $law_open_source_innovation$ there is no throughput and the ceiling is #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_lab_ip')|0]#! lower. A $institution_ministry_of_science$ raises the ceiling #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_lab_mos')|0]#!. A rival's exposed theft takes #v [GetPlayer.MakeScope.ScriptValue('te_pa_lab_robbed')|0]#! off it.",
-  "ja": "会社の研究所。全力のとき、会社が資金を出す研究の効果が#v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_research_lab_extra')|%0]#!増え、国内の会社の施設タイプの生産量が#v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_lab_throughput')|%0]#!上がります。全力を下回れば、比例して小さくなります。$law_strict_ip_protection$のもとでは、生産量の効果は#v [GetPlayer.MakeScope.ScriptValue('te_pa_lab_strict_factor')|0]#!倍になり、上限は#v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_lab_ip')|0]#!高くなります。$law_no_ip_protection$または$law_open_source_innovation$のもとでは、生産量の効果はなくなり、上限は#v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_lab_ip')|0]#!低くなります。$institution_ministry_of_science$があれば、上限が#v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_lab_mos')|0]#!上がります。ライバルによる窃盗が暴露されると、上限が#v [GetPlayer.MakeScope.ScriptValue('te_pa_lab_robbed')|0]#!下がります。"
+  "en": "A firm's research laboratory. At full [Concept('concept_te_pa_strength','strength')] the research its firm pays for counts #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_research_lab_extra')|%0]#! more, and its building types' throughput across the country rises #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_lab_throughput')|%0]#!, less in proportion below. Under $law_strict_ip_protection$ the throughput is #v [GetPlayer.MakeScope.ScriptValue('te_pa_lab_strict_factor')|0]#! times that and the [Concept('concept_te_pa_ceiling','ceiling')] #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_lab_ip')|0]#! higher. Under $law_no_ip_protection$ or $law_open_source_innovation$ there is no throughput and the ceiling is #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_lab_ip')|0]#! lower. A $institution_ministry_of_science$ raises the ceiling #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_lab_mos')|0]#!. A rival's exposed theft takes #v [GetPlayer.MakeScope.ScriptValue('te_pa_lab_robbed')|0]#! off it.",
+  "ja": "会社の研究所。全力の[Concept('concept_te_pa_strength','掌握力')]のとき、会社が資金を出す研究の効果が#v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_research_lab_extra')|%0]#!増え、国内の会社の施設タイプの生産量が#v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_lab_throughput')|%0]#!上がります。全力を下回れば、比例して小さくなります。$law_strict_ip_protection$のもとでは、生産量の効果は#v [GetPlayer.MakeScope.ScriptValue('te_pa_lab_strict_factor')|0]#!倍になり、[Concept('concept_te_pa_ceiling','上限')]は#v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_lab_ip')|0]#!高くなります。$law_no_ip_protection$または$law_open_source_innovation$のもとでは、生産量の効果はなくなり、上限は#v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_lab_ip')|0]#!低くなります。$institution_ministry_of_science$があれば、上限が#v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_lab_mos')|0]#!上がります。ライバルによる窃盗が暴露されると、上限が#v [GetPlayer.MakeScope.ScriptValue('te_pa_lab_robbed')|0]#!下がります。"
+ },
+ "concept_te_pa_lch_desc": {
+  "en": "A Launch Provider is a firm's private rocket business. Firms that build aircraft, electronics or arms can found one once their country has $space_exploration$ and runs a $building_space_program$. At full strength, a provider has these effects:\\n• The country's $launch_capacity$ output is #v [GetPlayer.MakeScope.ScriptValue('te_pa_lch_launch_most')|%0]#! higher. Only the strongest provider in the country counts.\\n• The firm's Funds grow #v [GetPlayer.MakeScope.ScriptValue('te_pa_lch_funds_extra')|%0]#! faster from the program's contracts.\\n\\nBelow full strength, each effect is less in proportion. Its ceiling rises with $reusable_rocketry$, and without a $building_space_program$ it can't be kept. A firm seeking [concept_te_pa_goal_tech] founds one first.",
+  "ja": "打ち上げ事業者とは、会社の民間ロケット事業です。航空機、電子機器、兵器を製造する会社は、自国が$space_exploration$を持ち、$building_space_program$を運営していれば設立できます。全力のとき、事業者には次の効果があります。\\n• 国の$launch_capacity$の産出が#v [GetPlayer.MakeScope.ScriptValue('te_pa_lch_launch_most')|%0]#!高まる。数えられるのは国内で最も強い事業者のみ。\\n• 計画の契約により、会社の資金が#v [GetPlayer.MakeScope.ScriptValue('te_pa_lch_funds_extra')|%0]#!速く増える。\\n\\n全力を下回れば、各効果は比例して小さくなります。上限は$reusable_rocketry$で上がり、$building_space_program$がなければ維持できません。[concept_te_pa_goal_tech]を目指す会社は、まずこれを設立します。"
+ },
+ "concept_te_pa_lob_desc": {
+  "en": "A Lobbying Office is a firm's standing presence in the legislature. Any firm can found one once its country has $mass_media$. At full strength, the firm's campaign money on a law at stake buys #v [GetPlayer.MakeScope.ScriptValue('te_pa_lob_cm_extra')|%0]#! more, both for its side of the law being enacted and in its own campaign for a law. A press shapes opinion, while the office makes money count.\\n\\nBelow full strength, the lift is less in proportion. Its ceiling is highest with no electoral finance law and higher under $law_unregulated_donations$. It is lower under $law_donation_limits$ and lowest under $law_publicly_funded_elections$. A firm seeking [concept_te_pa_goal_law] founds one first.",
+  "ja": "ロビー事務所とは、会社が議会に構える常設の拠点です。$mass_media$を持つ国の会社なら、どれでも設立できます。全力のとき、争点となる法律への会社の選挙資金は#v [GetPlayer.MakeScope.ScriptValue('te_pa_lob_cm_extra')|%0]#!多くの効果を生みます。これは法律の制定をめぐる自陣営への支出にも、法律を求める自社の運動にも当てはまります。出版は世論を形づくり、事務所は資金に力を持たせます。\\n\\n全力を下回れば、上積みは比例して小さくなります。上限は選挙資金に関する法律がないときに最も高く、$law_unregulated_donations$の下でも高くなります。$law_donation_limits$の下では低く、$law_publicly_funded_elections$の下で最も低くなります。[concept_te_pa_goal_law]を目指す会社は、まずこれを設立します。"
  },
  "concept_te_pa_locals_desc": {
   "en": "Locals are an organization's branches in its country's states. It may hold one local for each #v [GetPlayer.MakeScope.ScriptValue('te_pa_lc_support_step')|%0]#! of its movement's support, plus one, and #v [GetPlayer.MakeScope.ScriptValue('te_pa_lc_max')|0]#! at most.\\n\\nAt full strength, a local makes #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_lc_radicals')|%0]#! fewer radicals from political movements in its state. Its movement's support there is #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_lc_support')|%0]#! higher. Both are less in proportion below.\\n\\nA local's points and upkeep are half the [concept_te_pa_open_body]'s. Each local after the first makes them all cost more. When the organization goes underground, every local ends.",
@@ -3964,20 +4232,24 @@
   "ja": "会社の主要施設タイプとは、会社の企業の一覧にあるタイプのうち、世界全体で最も多くのレベルを所有しているものです。企業施設は数えられません。そのタイプが生産する商品が、会社の主な生産物となり、会社の[concept_te_pa_market_power]と地位はそれを参照します。安価な投入財は、そのタイプの最大の2つの投入財を参照します。\\n\\n主要タイプが変わるのは、別のタイプのレベルが#v [GetPlayer.MakeScope.ScriptValue('te_pa_main_margin_more')|%0]#!多くなった場合だけです。何も所有していない会社は、その企業に定められたタイプを持ちます。進行中の目標と[concept_te_pa_pv_charter]は、始まった時点のタイプを維持します。"
  },
  "concept_te_pa_market_power_desc": {
-  "en": "Market Power is how far a firm can set its own prices, from 0 to 100. Market Power is the firm's [concept_te_pa_hold] times its Reach.\\n\\nReach is the firm's freedom from the world price. Reach is the largest of these three:\\n• The import [Concept('concept_tariffs','tariff')] on its good.\\n• The square root of its market's share of world output. For example, 25% of world output gives a Reach of half.\\n• Its [concept_trade_advantage], from nothing at #v [GetPlayer.MakeScope.ScriptValue('te_pa_reach_adv_lo')|=%0]#! to full at #v [GetPlayer.MakeScope.ScriptValue('te_pa_reach_adv_hi')|=%0]#!.\\n\\nAn untradeable good has full Reach. Market Power drives $te_pa_goal_link_short_dominance$. At #v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_power_points')|0]#! or more, a firm may form a cartel.",
-  "ja": "市場支配力とは、会社がどこまで自ら価格を決められるかを示す値で、0から100です。市場支配力は、会社の[concept_te_pa_hold]に、その到達度を乗じたものです。\\n\\n到達度とは、会社が世界価格から自由である度合いです。到達度は、次の3つのうち最大のものです。\\n• 自社の商品への輸入[Concept('concept_tariffs','関税')]。\\n• 自社の市場が世界の生産量に占める割合の平方根。たとえば、世界の生産量の25%なら、到達度は半分です。\\n• 自社の[concept_trade_advantage]。#v [GetPlayer.MakeScope.ScriptValue('te_pa_reach_adv_lo')|=%0]#!でゼロ、#v [GetPlayer.MakeScope.ScriptValue('te_pa_reach_adv_hi')|=%0]#!で全開です。\\n\\n取引できない商品の到達度は全開です。市場支配力は$te_pa_goal_link_short_dominance$を動かします。#v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_power_points')|0]#!以上で、会社はカルテルを結成できます。"
+  "en": "Market Power is how far a firm can set its own prices, from 0 to 100. On each building type, it is the firm's [concept_te_pa_hold] times the Reach of the type's good. The firm's figure is their average, weighted by its levels.\\n\\nReach is freedom from the world price, the largest of these three:\\n• The import [Concept('concept_tariffs','tariff')] on the good.\\n• The square root of its market's share of world output. For example, 25% of world output gives a Reach of half.\\n• Its [concept_trade_advantage] in the good, from nothing at #v [GetPlayer.MakeScope.ScriptValue('te_pa_reach_adv_lo')|=%0]#! to full at #v [GetPlayer.MakeScope.ScriptValue('te_pa_reach_adv_hi')|=%0]#!.\\n\\nAn untradeable good has full Reach. Market Power drives $te_pa_goal_link_short_dominance$. At #v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_power_points')|0]#! or more, a firm may form a cartel.",
+  "ja": "市場支配力とは、会社がどこまで自ら価格を決められるかを示す値で、0から100です。施設タイプごとに、会社の[concept_te_pa_hold]に、そのタイプの商品の到達度を乗じたものです。会社の値は、そのレベルで重み付けした平均です。\\n\\n到達度とは世界価格からの自由度で、次の3つのうち最大のものです。\\n• 商品への輸入[Concept('concept_tariffs','関税')]。\\n• 自社の市場が世界の生産量に占める割合の平方根。たとえば、世界の生産量の25%なら、到達度は半分です。\\n• その商品での自社の[concept_trade_advantage]。#v [GetPlayer.MakeScope.ScriptValue('te_pa_reach_adv_lo')|=%0]#!でゼロ、#v [GetPlayer.MakeScope.ScriptValue('te_pa_reach_adv_hi')|=%0]#!で全開です。\\n\\n取引できない商品の到達度は全開です。市場支配力は$te_pa_goal_link_short_dominance$を動かします。#v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_power_points')|0]#!以上で、会社はカルテルを結成できます。"
  },
  "concept_te_pa_militancy_desc": {
   "en": "Militancy measures how far outside the law an organization will go, from 0 to 100. The terms that make it up are summed each quarter, and the organization's row hover lists them.\\n\\nThese raise Militancy:\\n• Grievance.\\n• Repression.\\n• Being shut out of power.\\n• A law the organization opposes being enacted.\\n\\nThese lower Militancy:\\n• Recognition.\\n• A share of government.\\n• Favor.\\n\\nThe organization's kind sets its lines for Militant, Underground and Armed. When Militancy holds at or above the next line, the organization moves up one [concept_te_pa_org_stage]. When it holds below the line of its own stage less a margin, the organization moves back.",
   "ja": "過激度とは、組織が法の外でどこまで踏み込むかを示す値で、0から100です。これを構成する項目は四半期ごとに合算され、組織の行のホバー表示にその一覧が載ります。\\n\\n次の要素は、過激度を高めます。\\n• 不満。\\n• 弾圧。\\n• 権力から締め出されていること。\\n• 組織が反対する法律が制定されること。\\n\\n次の要素は、過激度を下げます。\\n• 承認。\\n• 政府内の持ち分。\\n• 好意。\\n\\n組織の種類によって、武闘派、地下、武装の各段階の基準線が決まります。過激度が次の基準線以上に保たれると、組織は[concept_te_pa_org_stage]を1段階上げます。自らの段階の基準線から余裕分を引いた値を下回って保たれると、組織は段階を戻します。"
+ },
+ "concept_te_pa_off_desc": {
+  "en": "An Offshore Subsidiary parks a firm's money abroad, out of reach of tax. A firm whose [concept_te_pa_funds] stand at half their capacity or more can found one once its country has $globalization$. At full strength the firm keeps #v [GetPlayer.MakeScope.ScriptValue('te_pa_off_shelter_most')|%0]#! more of each quarter's Funds, and the treasury loses that sum, though never more than #v [GetPlayer.MakeScope.ScriptValue('te_pa_off_gdp_most')|%1]#! of GDP a year in all.\\n\\nIt stays secret until exposed, by the same chances as the firm's other secrets. Once known, the government can order it closed, a hostile act. Its ceiling is higher under $law_laissez_faire$ and lower under [concept_te_pa_pv_scr] or [concept_te_pa_pv_oversight]. A firm fighting for [concept_te_pa_goal_survival] founds one first.",
+  "ja": "オフショア子会社とは、会社の資金を課税の及ばない海外に置いておくものです。会社の[concept_te_pa_funds]が容量の半分以上ある会社は、自国が$globalization$を持てば設立できます。全力のとき、会社は四半期ごとの資金を#v [GetPlayer.MakeScope.ScriptValue('te_pa_off_shelter_most')|%0]#!多く手元に残し、国庫はその分を失います。ただし、合計で年あたりGDPの#v [GetPlayer.MakeScope.ScriptValue('te_pa_off_gdp_most')|%1]#!を超えることはありません。\\n\\n暴露されるまでは秘密のままで、会社の他の秘密と同じ確率で露見します。知られた後は、政府が閉鎖を命じることができ、これは敵対行為です。上限は$law_laissez_faire$の下で高く、[concept_te_pa_pv_scr]や[concept_te_pa_pv_oversight]の下で低くなります。[concept_te_pa_goal_survival]のために戦う会社は、まずこれを設立します。"
  },
  "concept_te_pa_open_body_desc": {
   "en": "An organization's open body is its members, branches and offices in the open, paid for from its dues, with a strength from 0 to 100. The body is open while the organization is Moderate or Militant and not banned.\\n\\nThe body's strength scales its open acts, such as a Rally or a Strike. Each act is scaled by the strength divided by #v [GetPlayer.MakeScope.ScriptValue('te_pa_orgv_rally_reach_div')|0]#!, kept between #v [GetPlayer.MakeScope.ScriptValue('te_pa_orgv_rally_reach_min')|%0]#! and #v [GetPlayer.MakeScope.ScriptValue('te_pa_orgv_rally_reach_max')|%0]#!.\\n\\nThe body's ceiling follows these rules:\\n• The ceiling starts at #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_base')|0]#!.\\n• The ceiling moves with the state's posture toward the organization, the speech law and a Union's labor law.\\n• The ceiling is #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_org_recog')|0]#! higher while the organization is recognized.\\n\\nWhen the organization goes underground, half the body's strength moves into its [Concept('concept_te_pa_cells','network')].",
   "ja": "組織の公然組織とは、会費で賄われる、公然と活動する会員、支部、事務所の総体で、強さは0から100です。組織が「穏健派」または「武闘派」であり、禁止されていない間、公然組織は公然と活動します。\\n\\n公然組織の強さは、集会やストライキといった公然の行為の規模を左右します。各行為は、強さを#v [GetPlayer.MakeScope.ScriptValue('te_pa_orgv_rally_reach_div')|0]#!で割った値によって増減し、その値は#v [GetPlayer.MakeScope.ScriptValue('te_pa_orgv_rally_reach_min')|%0]#!から#v [GetPlayer.MakeScope.ScriptValue('te_pa_orgv_rally_reach_max')|%0]#!の間に収められます。\\n\\n公然組織の上限は次の規則に従います。\\n• 上限は#v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_base')|0]#!から始まります。\\n• 上限は、組織に対する国の姿勢、言論に関する法律、労働組合の労働法に応じて変動します。\\n• 組織が承認されている間、上限は#v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_org_recog')|0]#!高くなります。\\n\\n組織が地下に潜ると、公然組織の強さの半分が[Concept('concept_te_pa_cells','ネットワーク')]に移ります。"
  },
  "concept_te_pa_org_bombing_desc": {
-  "en": "A bombing is any of these acts by an organization:\\n• An attack on a state.\\n• Sabotage of a firm's works.\\n• Sabotage of infrastructure.\\n• Sabotage of a foreign concession.\\n\\nAn organization has no technology of its own. Therefore, the organization carries out bombings only once its country has researched $dynamite$. Until then, an Armed organization whose aim calls for a bombing fights in the streets or petitions for terms instead.",
-  "ja": "爆破とは、組織による次のいずれかの行為です。\\n• 州への攻撃。\\n• 会社の施設への破壊工作。\\n• インフラへの破壊工作。\\n• 海外の利権への破壊工作。\\n\\n組織は独自の技術を持ちません。そのため、組織が爆破を実行するのは、自国が$dynamite$を研究済みの場合に限られます。それまでは、目的が爆破を要する武装組織は、代わりに街頭で戦うか、条件を求めて請願します。"
+  "en": "A bombing is any of these acts by an organization:\\n• An attack on a state.\\n• Sabotage of a firm's works.\\n• Sabotage of infrastructure.\\n• Sabotage of a foreign concession.\\n\\nAn organization has no technology of its own. Therefore, the organization carries out bombings only once its country has researched $dynamite$. Until then, an Armed [Concept('concept_te_pa_org_stage','organization')] whose aim calls for a bombing fights in the streets or petitions for terms instead.",
+  "ja": "爆破とは、組織による次のいずれかの行為です。\\n• 州への攻撃。\\n• 会社の施設への破壊工作。\\n• インフラへの破壊工作。\\n• 海外の利権への破壊工作。\\n\\n組織は独自の技術を持ちません。そのため、組織が爆破を実行するのは、自国が$dynamite$を研究済みの場合に限られます。それまでは、目的が爆破を要する武装した[Concept('concept_te_pa_org_stage','組織')]は、代わりに街頭で戦うか、条件を求めて請願します。"
  },
  "concept_te_pa_org_goal_auton_desc": {
   "en": "A [concept_te_pa_org_kind_national] with this aim wants self-rule for its people. The organization wants this aim more as its people's [concept_acceptance] in a [concept_homeland] state falls below 80, 60 and 40. The organization also wants it more the bolder its voice. For a faith, the aim reads its three most restless states. A national cause or the Cossacks never seek this aim.\\n\\nThe organization acts by [Concept('concept_te_pa_org_stage','stage')]:\\n• While Militant, it disobeys and boycotts a foreign concession in its homeland.\\n• While Underground, it runs a parallel administration.\\n• While Armed, it [Concept('concept_te_pa_org_bombing','attacks')], sabotages and kills.\\n\\n[concept_te_pa_org_bombing] needs $dynamite$.",
@@ -4036,12 +4308,12 @@
   "ja": "請願とは、法律や救済などを求める、会社から政府への公の要請です。国が一度に聞く請願は1件で、#v [GetPlayer.MakeScope.ScriptValue('te_pa_move_gap')|0]#!か月の間隔を置きます。政府は#v [GetPlayer.MakeScope.ScriptValue('te_pa_move_countdown')|0]#!か月以内に、認可、今はまだ、拒否のいずれかで答えます。答えなければ、会社の[concept_te_pa_posture]が答えを決めます。\\n\\n「今はまだ」は、#v [GetPlayer.MakeScope.ScriptValue('te_pa_not_now_years')|0]#!年間、その件を保留にします。同じ件を再び先送りすると、請願者の[concept_te_pa_grievance]が高まります。法律を3度先送りすると、すべての支持者の不満が高まります。\\n\\n「拒否」は、#v [GetPlayer.MakeScope.ScriptValue('te_pa_no_years')|0]#!年間、その件に決着をつけます。請願者の不満が高まり、その[concept_te_pa_connections]が#v [GetPlayer.MakeScope.ScriptValue('te_pa_move_refuse_conn')|0]#!失われます。法律への拒否は、すべての会社と組織に対してその法律を封じます。その他の支持者は不満を得て、反対者は好意を得ます。\\n\\n認可された法律または関税は、[concept_te_pa_pledge]になります。"
  },
  "concept_te_pa_pledge_desc": {
-  "en": "A pledge is the promise the government makes when it grants a petition for a law or a tariff.\\n\\nA pledge sets one of these terms:\\n• A pledged law must be in force within #v [GetPlayer.MakeScope.ScriptValue('te_pa_pl_law_months')|0]#! months. A law still being enacted at the deadline waits for the enactment's outcome.\\n• A pledged tariff must stand for #v [GetPlayer.MakeScope.ScriptValue('te_pa_pl_tariff_months')|0]#! months.\\n\\nA firm speeds a pledged law at no cost to the government, at most once every #v [GetPlayer.MakeScope.ScriptValue('te_pa_pl_speed_months')|0]#! months. A kept pledge earns twice the Favor the same law or tariff earns unasked. A broken pledge counts as a refusal. The petitioner gains a point of Grievance, loses Connections and loses #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_broken')|0]#! Favor.",
-  "ja": "公約とは、政府が法律または関税の請願を認可するときに行う約束です。\\n\\n公約は次のいずれかの条件を定めます。\\n• 公約された法律は、#v [GetPlayer.MakeScope.ScriptValue('te_pa_pl_law_months')|0]#!か月以内に施行されなければなりません。期限の時点でまだ制定中の法律は、その制定の結果を待ちます。\\n• 公約された関税は、#v [GetPlayer.MakeScope.ScriptValue('te_pa_pl_tariff_months')|0]#!か月間維持されなければなりません。\\n\\n会社は、政府の負担なしに、公約された法律を促進できますが、#v [GetPlayer.MakeScope.ScriptValue('te_pa_pl_speed_months')|0]#!か月に1回までです。守られた公約は、同じ法律や関税が頼まれずに実現した場合の2倍の好意をもたらします。破られた公約は、拒否として数えられます。請願者は不満を1ポイント得て、コネを失い、好意を#v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_broken')|0]#!失います。"
+  "en": "A pledge is the promise the government makes when it grants a [Concept('concept_te_pa_petition','petition')] for a law or a tariff.\\n\\nA pledge sets one of these terms:\\n• A pledged law must be in force within #v [GetPlayer.MakeScope.ScriptValue('te_pa_pl_law_months')|0]#! months. A law still being enacted at the deadline waits for the enactment's outcome.\\n• A pledged tariff must stand for #v [GetPlayer.MakeScope.ScriptValue('te_pa_pl_tariff_months')|0]#! months.\\n\\nA firm speeds a pledged law at no cost to the government, at most once every #v [GetPlayer.MakeScope.ScriptValue('te_pa_pl_speed_months')|0]#! months. A kept pledge earns twice the Favor the same law or tariff earns unasked. A broken pledge counts as a refusal. The petitioner gains a point of [Concept('concept_te_pa_grievance','Grievance')], loses [Concept('concept_te_pa_connections','Connections')] and loses #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_broken')|0]#! Favor.",
+  "ja": "公約とは、政府が法律または関税の[Concept('concept_te_pa_petition','請願')]を認可するときに行う約束です。\\n\\n公約は次のいずれかの条件を定めます。\\n• 公約された法律は、#v [GetPlayer.MakeScope.ScriptValue('te_pa_pl_law_months')|0]#!か月以内に施行されなければなりません。期限の時点でまだ制定中の法律は、その制定の結果を待ちます。\\n• 公約された関税は、#v [GetPlayer.MakeScope.ScriptValue('te_pa_pl_tariff_months')|0]#!か月間維持されなければなりません。\\n\\n会社は、政府の負担なしに、公約された法律を促進できますが、#v [GetPlayer.MakeScope.ScriptValue('te_pa_pl_speed_months')|0]#!か月に1回までです。守られた公約は、同じ法律や関税が頼まれずに実現した場合の2倍の好意をもたらします。破られた公約は、拒否として数えられます。請願者は[Concept('concept_te_pa_grievance','不満')]を1ポイント得て、[Concept('concept_te_pa_connections','コネ')]を失い、好意を#v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_broken')|0]#!失います。"
  },
  "concept_te_pa_posture_desc": {
-  "en": "Posture is how the state treats a firm or organization.\\n\\nA $te_pa_posture_favored$ firm has these effects:\\n• Its [concept_te_pa_connections] grow faster.\\n• The [Concept('concept_te_pa_ceiling','ceiling')] of each of its holdings except its cartel is #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_posture')|0]#! higher.\\n• Its rivals at home lose [concept_te_pa_standing].\\n• Its unanswered petitions are granted.\\n\\nA $te_pa_posture_restrained$ firm has these effects:\\n• Its Connections grow slower.\\n• The same ceilings are #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_posture')|0]#! lower.\\n• Its concessions cost more.\\n• Its [concept_te_pa_grievance] rises.\\n• Its unanswered petitions are refused.\\n\\n$te_pa_posture_tolerated$ is the default, and a $te_pa_posture_tolerated$ firm has neither set of effects. A player sets the posture on the firm's page. An AI government sets it by the executive's [concept_interest_group] and by the government's laws.\\n\\nA $te_pa_posture_favored$ organization has lower [Concept('concept_te_pa_militancy','militancy')] and higher ceilings. A $te_pa_posture_restrained$ one has the reverse.",
-  "ja": "姿勢とは、国家が会社や組織をどう扱うかです。\\n\\n$te_pa_posture_favored$の会社には、次の効果があります。\\n• [concept_te_pa_connections]がより速く増えます。\\n• カルテルを除く各保有物の[Concept('concept_te_pa_ceiling','上限')]が#v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_posture')|0]#!高くなります。\\n• 国内のライバルは[concept_te_pa_standing]を失います。\\n• 答えのない請願は認可されます。\\n\\n$te_pa_posture_restrained$の会社には、次の効果があります。\\n• コネの増え方が遅くなります。\\n• 同じ上限が#v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_posture')|0]#!低くなります。\\n• 利権の費用が増えます。\\n• [concept_te_pa_grievance]が高まります。\\n• 答えのない請願は拒否されます。\\n\\n$te_pa_posture_tolerated$が既定で、$te_pa_posture_tolerated$の会社には、どちらの効果もありません。プレイヤーは会社のページで姿勢を設定します。AI政府は、経営者の[concept_interest_group]と、政府の法律に基づいて設定します。\\n\\n$te_pa_posture_favored$の組織は、[Concept('concept_te_pa_militancy','過激度')]が低く、上限が高くなります。$te_pa_posture_restrained$の組織はその逆です。"
+  "en": "Posture says whether the state wants an actor to do well or to rein it in.\\n\\nA $te_pa_posture_favored$ firm:\\n• Its [concept_te_pa_connections] grow faster.\\n• The [Concept('concept_te_pa_ceiling','ceiling')] of each holding except its cartel is #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_posture')|0]#! higher.\\n• Its rivals at home lose [concept_te_pa_standing].\\n• Its unanswered petitions are granted.\\n\\nA $te_pa_posture_restrained$ firm:\\n• Its Connections grow slower.\\n• Its ceilings, its cartel's included, are #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_posture')|0]#! lower.\\n• It forms a cartel only at higher Market Power and gets no pool-funded seats.\\n• Its concessions cost more, its [concept_te_pa_grievance] rises, and its unanswered petitions are refused.\\n\\n$te_pa_posture_tolerated$ is the default. Toward an organization, a bloc or a criminal network, posture moves Connections and ceilings alike. An AI government sets it by its laws and ruling [concept_interest_group].",
+  "ja": "姿勢とは、国家が勢力の成功を望むのか、抑え込もうとするのかを表します。\\n\\n$te_pa_posture_favored$の会社：\\n• [concept_te_pa_connections]がより速く増えます。\\n• カルテルを除く各保有物の[Concept('concept_te_pa_ceiling','上限')]が#v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_posture')|0]#!高くなります。\\n• 国内のライバルは[concept_te_pa_standing]を失います。\\n• 答えのない請願は認可されます。\\n\\n$te_pa_posture_restrained$の会社：\\n• コネの増え方が遅くなります。\\n• カルテルを含む上限が#v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_posture')|0]#!低くなります。\\n• カルテルを結成するには、より高い市場支配力が必要で、プール資金による議席は得られません。\\n• 利権の費用が増え、[concept_te_pa_grievance]が高まり、答えのない請願は拒否されます。\\n\\n$te_pa_posture_tolerated$が既定です。組織、ブロック、犯罪ネットワークに対しては、姿勢はコネと上限の両方を動かします。AI政府は、法律と与党の[concept_interest_group]に基づいて設定します。"
  },
  "concept_te_pa_press_desc": {
   "en": "A press is the newspapers a firm owns. At full strength, a press has these effects:\\n• The yearly chance that the firm's secret moves are exposed is #v [GetPlayer.MakeScope.ScriptValue('te_pa_press_own_cut')|0]#! lower.\\n• The yearly chance of exposure is #v [GetPlayer.MakeScope.ScriptValue('te_pa_press_push')|0]#! higher for firms on the other side of its law and for a cartel selling it inputs.\\n• The firm's campaign money counts #v [GetPlayer.MakeScope.ScriptValue('te_pa_press_cm_extra')|%0]#! more.\\n• An exposure costs the firm #v [GetPlayer.MakeScope.ScriptValue('te_pa_press_stand_cut')|%0]#! less Standing.\\n\\nBelow full strength, each effect is less in proportion. The press's ceiling rises with freer speech and with its law at stake. When a secret move that the firm denied is exposed, the press loses #v [GetPlayer.MakeScope.ScriptValue('te_pa_press_discredit')|0]#!. Under $law_censorship$, the state may close the press. [concept_te_pa_org_kind_reform]s own one too.",
@@ -4428,16 +4700,16 @@
   "ja": "[concept_banking_cycle]が不況かパニックの局面にあるため、企業が繁栄していない会社は$te_pa_goal_short_8$をいっそう望みます。不況が続く間、その目標の圧力に100のうち10が加わります。繁栄している企業には、何の影響もありません。"
  },
  "concept_te_pa_reason_strike_desc": {
-  "en": "A strike is under way in a firm's home country, the Strike journal entry, so the firm wants $te_pa_goal_short_6$: the strike adds 30 of 100 to that goal's pressure for as long as it lasts. Under $law_corporatized_unions$ the goal's pressure is halved, and it is 0 for the two years an arbitration holds.",
-  "ja": "会社の本国でストライキが進行中で(ストライキのジャーナル記事)、会社は$te_pa_goal_short_6$を望みます。ストライキが続く間、その目標の圧力に100のうち30が加わります。$law_corporatized_unions$の下では、その目標の圧力は半分になり、仲裁が続く2年間は0になります。"
+  "en": "A strike is under way in a firm's home country, the Strike journal entry, so the firm wants [Concept('concept_te_pa_goal_labor','$te_pa_goal_short_6|q$')]: the strike adds 30 of 100 to that goal's pressure for as long as it lasts. Under $law_corporatized_unions$ the goal's pressure is halved, and it is 0 for the two years an arbitration holds.",
+  "ja": "会社の本国でストライキが進行中で（ストライキのジャーナル記事）、会社は[Concept('concept_te_pa_goal_labor','$te_pa_goal_short_6|q$')]を望みます。ストライキが続く間、その目標の圧力に100のうち30が加わります。$law_corporatized_unions$の下では、その目標の圧力は半分になり、仲裁が続く2年間は0になります。"
  },
  "concept_te_pa_reason_tech_gap_desc": {
   "en": "A firm's home country lacks [concept_technology] its sector uses and could research, so the firm wants $te_pa_goal_short_7$. Each technology missing counts #v [GetPlayer.MakeScope.ScriptValue('te_pa_p_tech_per')|0]#! of 100 on that goal's pressure, or #v [GetPlayer.MakeScope.ScriptValue('te_pa_p_tech_per_held')|0]#! while some other country already holds it: four missing that no country holds read 40. The firm may steal the technology from a rival or fund its research. Researching those technologies closes the gap.",
   "ja": "会社の本国が、その部門が使い、研究できる[concept_technology]を持っていないため、会社は$te_pa_goal_short_7$を望みます。欠けている技術1つごとに、その目標の圧力に100のうち#v [GetPlayer.MakeScope.ScriptValue('te_pa_p_tech_per')|0]#!が数えられ、すでに他国が保有している場合は#v [GetPlayer.MakeScope.ScriptValue('te_pa_p_tech_per_held')|0]#!です。どの国も保有していない技術が4つ欠けていれば、40になります。会社は、競合相手から技術を盗むか、その研究に出資することがあります。それらの技術を研究すれば、差は埋まります。"
  },
  "concept_te_pa_reason_trouble_abroad_desc": {
-  "en": "One of a firm's concessions in another country is in Trouble. As a result, the firm wants $te_pa_goal_short_3$.\\n\\nThe most troubled concession sets the pressure. Its Trouble is weighed by its strength: half for a concession of no strength, and in full at 100.\\n\\nTrouble runs from 0 to 100 and comes from these causes:\\n• Turmoil and radicals in the concession's state.\\n• Host laws hostile to foreign property.\\n• Poor relations between the two governments.\\n• A rival concession nearby.\\n\\nThe firm may petition its government for protection. The Abroad section of the $te_pa_system_name$ tab gives each concession's Trouble.",
-  "ja": "会社の他国での利権のうち1つがトラブルを抱えています。その結果、会社は$te_pa_goal_short_3$を望みます。\\n\\n最もトラブルの多い利権が圧力を決めます。そのトラブルは強度で重み付けされ、強度のない利権では半分、強度100では全体が数えられます。\\n\\nトラブルは0から100までで、次の原因から生じます。\\n• 利権のある州の社会不安と急進派。\\n• 外国の財産に敵対的な受入国の法律。\\n• 両政府の不信な関係。\\n• 近くにある競合する利権。\\n\\n会社は、政府に保護を請願することがあります。$te_pa_system_name$タブの海外の欄に、各利権のトラブルが表示されます。"
+  "en": "One of a firm's concessions in another country is in [Concept('concept_te_pa_trouble','Trouble')]. As a result, the firm wants $te_pa_goal_short_3$.\\n\\nThe most troubled concession sets the pressure. Its Trouble is weighed by its strength: half for a concession of no strength, and in full at 100.\\n\\nTrouble runs from 0 to 100 and comes from these causes:\\n• Turmoil and radicals in the concession's state.\\n• Host laws hostile to foreign property.\\n• Poor relations between the two governments.\\n• A rival concession nearby.\\n\\nThe firm may [Concept('concept_te_pa_petition','petition')] its government for protection. The Abroad section of the $te_pa_system_name$ tab gives each concession's Trouble.",
+  "ja": "会社の他国での利権のうち1つが[Concept('concept_te_pa_trouble','トラブル')]を抱えています。その結果、会社は$te_pa_goal_short_3$を望みます。\\n\\n最もトラブルの多い利権が圧力を決めます。そのトラブルは強度で重み付けされ、強度のない利権では半分、強度100では全体が数えられます。\\n\\nトラブルは0から100までで、次の原因から生じます。\\n• 利権のある州の社会不安と急進派。\\n• 外国の財産に敵対的な受入国の法律。\\n• 両政府の不信な関係。\\n• 近くにある競合する利権。\\n\\n会社は、政府に保護を[Concept('concept_te_pa_petition','請願')]することがあります。$te_pa_system_name$タブの海外の欄に、各利権のトラブルが表示されます。"
  },
  "concept_te_pa_reason_unrest_desc": {
   "en": "A firm's seat is its main home state. When the seat has [concept_turmoil] and [concept_radical]s, the firm wants $te_pa_goal_short_6$.\\n\\nThe mean of the two, times 150, sets the pressure toward that goal, at most 60 of 100. For example, a mean of 20% gives 30. How many workers a level of the firm's buildings employs weighs the pressure, by up to 25% either way.\\n\\nUnder $law_corporatized_unions$, the goal's pressure is halved. The pressure is 0 for the two years an arbitration holds. Calmer politics in that state ease the pressure.",
@@ -4450,6 +4722,10 @@
  "concept_te_pa_rest_level_desc": {
   "en": "A resting level is the Standing an actor settles at when nothing else acts on its reputation. Each quarter, Standing drifts toward it.\\n\\nA firm's resting level starts at #v [GetPlayer.MakeScope.ScriptValue('te_pa_stand_neutral')|0]#! and moves with these factors:\\n• The political climate toward business.\\n• How large an employer the firm is where it works.\\n• The firm's wages.\\n• The good's price.\\n• The firm's cartel.\\n• The firm's company town.\\n\\nAn organization's resting level rises with its support, recognition and a voice in government, and falls while it is banned, convicted or Armed. A Regional Bloc's starts at the same base and rises with the [concept_te_pa_pv_min].\\n\\nA foundation holds Standing up to the foundation's strength. Standing between the resting level and that strength stays where it is.",
   "ja": "静止水準とは、評判に他の何も作用しないとき、勢力の地位が落ち着く水準です。四半期ごとに、地位はそこへ近づきます。\\n\\n会社の静止水準は#v [GetPlayer.MakeScope.ScriptValue('te_pa_stand_neutral')|0]#!から始まり、次の要因で動きます。\\n• 企業に対する政治的な風潮。\\n• 会社が事業を行う地域での雇用主としての大きさ。\\n• 会社の賃金。\\n• 商品の価格。\\n• 会社のカルテル。\\n• 会社の企業城下町。\\n\\n組織の静止水準は、その支持、承認、政府内での発言権とともに上昇し、非合法化、有罪判決、武装の間は低下します。地域ブロックの静止水準は同じ基準から始まり、[concept_te_pa_pv_min]とともに上昇します。\\n\\n財団は、財団の強度まで地位を保ちます。静止水準とその強度の間にある地位は、そのまま変わりません。"
+ },
+ "concept_te_pa_sec_desc": {
+  "en": "A Security Contractor is a firm's private security business. A firm that holds a concession abroad, or that makes arms, can found one once its country has $rapid_deployment_forces$. At full strength, the contractor cuts the [concept_te_pa_trouble] at each of the firm's concessions by #v [GetPlayer.MakeScope.ScriptValue('te_pa_sec_trouble_most')|%0]#!. That includes the Trouble from organizations' boycotts and sabotage.\\n\\nBelow full strength, the cut is less in proportion. Its ceiling rises with each concession the firm holds, up to two, and while its country is at war. A firm seeking [concept_te_pa_goal_abroad] founds one first.",
+  "ja": "警備請負会社とは、会社の民間警備事業です。他国に利権を持つ会社や、兵器を製造する会社は、自国が$rapid_deployment_forces$を持てば設立できます。全力のとき、請負会社は会社の各利権の[concept_te_pa_trouble]を#v [GetPlayer.MakeScope.ScriptValue('te_pa_sec_trouble_most')|%0]#!減らします。これには、組織のボイコットや破壊工作によるトラブルも含まれます。\\n\\n全力を下回れば、減少幅は比例して小さくなります。上限は、会社が持つ利権1つごとに（最大2つまで）、また自国が戦争中の間、上がります。[concept_te_pa_goal_abroad]を目指す会社は、まずこれを設立します。"
  },
  "concept_te_pa_standing_desc": {
   "en": "Standing measures how the public regards a firm, from 0 to 100. Each quarter, Standing drifts #v [GetPlayer.MakeScope.ScriptValue('te_pa_stand_drift_quarter')|%0]#! of the way to its [concept_te_pa_rest_level].\\n\\nAbove #v [GetPlayer.MakeScope.ScriptValue('te_pa_sa_cost_line')|0]#!, acting against the firm costs [concept_approval] with its executive's [concept_interest_group] and stirs radicals at its seat, more the higher Standing is. Below that, acting against the firm costs nothing and stirs loyalists.",
@@ -5120,8 +5396,8 @@
   "ja": "司法に関する法律にかかわらず、憲法の変更に異議を唱える裁判所はない。"
  },
  "country_court_reviews_forced_laws_bool_desc": {
-  "en": "A law forced through by Forceful Legislation goes to the courts once it passes. Six months later, the courts strike it down if [concept_judicial_independence] is at least #v 90#! when the law was only expedited. The threshold is #v 60#! when the law was pushed forward decisively, and #v 30#! when it was forced through. The government can then comply, defy the court or pack it.",
-  "ja": "強行立法で押し通された法律は、可決後に裁判所に送られる。6か月後、法律が迅速化されただけの場合は[concept_judicial_independence]が#v 90#!以上なら、裁判所はそれを無効とする。法律が断固として推し進められた場合の閾値は#v 60#!、押し通された場合は#v 30#!である。その後、政府は従うか、裁判所に逆らうか、裁判所を抱き込むことができる。"
+  "en": "A law forced through by Forceful Legislation goes to the courts once it passes. Six months later, the courts strike it down if [concept_judicial_independence] is at least #v 90#! when the law was only expedited. The threshold is #v 60#! when the law was pushed forward decisively, and #v 30#! when it was forced through. A tax bill forced through the tax code goes to the courts once it takes effect, and the threshold for it is #v 80#!. The courts also take up a case of their own: a law passed by an ordinary vote that cuts rights, when [concept_judicial_independence] is at least #v 50#!, at most once every five years. They strike it down at #v 70#!. The government can then comply, defy the court or pack it.",
+  "ja": "強行立法で押し通された法律は、可決後に裁判所に送られる。6か月後、法律が迅速化されただけの場合は[concept_judicial_independence]が#v 90#!以上なら、裁判所はそれを無効とする。法律が断固として推し進められた場合の閾値は#v 60#!、押し通された場合は#v 30#!である。税法典を通じて押し通された税法案は、施行された時点で裁判所に送られ、その閾値は#v 80#!である。裁判所は自ら事件を取り上げることもある。通常の投票で可決された、権利を削る法律について、[concept_judicial_independence]が#v 50#!以上のとき、5年に1回までである。閾値は#v 70#!である。その後、政府は従うか、裁判所に逆らうか、裁判所を抱き込むことができる。"
  },
  "country_cross_heritage_assimilation_blocked_bool_desc": {
   "en": "This holds under every setting of the $rule_assimilation_cultures_rule$ game rule, whatever the $lawgroup_bodily_autonomy$ law in force. Under $setting_assimilation_cultures_hybrid$ pops still take up the majority's language in a hybrid culture.",
@@ -6015,6 +6291,10 @@
   "en": "#b Debtor:#!\\n• Debt-load risk premium is reduced as under a lender-of-last-resort guarantee. The relief shrinks with its past guarantee calls.\\n• #R Pays 0.1% of its GDP every month#! to the receiver, up to #R 0.25%#! for a receiver leading a $identity_creditors_consortium$ with $principle_group_conditionality$. Receives #R no bailout#! on default.\\n#b Receiver:#!\\n• Collects the monthly payment.\\n• Takes on risk premium equal to the debtor’s saving #v × debtor GDP ÷ receiver GDP#!.\\n#b Ends when:#! the debtor stays below #v 25%#! of its credit limit and out of default for #v 12 consecutive months#! (up to #v 36#! under $principle_group_conditionality$), or the receiver defaults.",
   "ja": "#b 債務国：#!\\n• 債務負担のリスクプレミアムは、最後の貸し手による保証の下と同様に引き下げられる。この軽減は、過去の保証の発動が多いほど小さくなる。\\n• 管財国に対し、#R 毎月GDPの0.1%を支払う#!。$principle_group_conditionality$を伴う$identity_creditors_consortium$を率いる管財国に対しては最大#R 0.25%#!。債務不履行時に#R 救済を受けられない#!。\\n#b 管財国：#!\\n• 毎月の支払いを受け取る。\\n• 債務国の節約分に等しいリスクプレミアムを負う（#v × 債務国のGDP ÷ 管財国のGDP#!）。\\n#b 終了する場合：#!債務国が信用枠上限の#v 25%#!未満にとどまり、債務不履行でない状態が#v 連続12か月#!（$principle_group_conditionality$の下では最大#v 36#!か月）続いた場合、または管財国が債務不履行に陥った場合。"
  },
+ "decol_arms_leak_modifier_desc": {
+  "en": "The rifles and money a foreign power poured into a war of independence did not all go home when the fighting stopped. Bandits, smugglers and militias still carry them here.",
+  "ja": "外国の大国が独立戦争に注ぎ込んだ小銃と資金は、戦いが終わっても、すべてが本国に戻ったわけではない。盗賊、密輸業者、民兵が、今もそれらを持ち歩いている。"
+ },
  "decol_iw_accords_mandate_modifier_desc": {
   "en": "We ended a war to keep a colony by signing away its independence at the table, under a leader with the mandate to do it.",
   "ja": "我々は、植民地を保持するための戦争を、その独立を交渉の席で手放すことで終わらせた。それを行う信任を得た指導者の下で。"
@@ -6059,9 +6339,21 @@
   "en": "The regiments that stayed loyal put down the officers who rose against the colonial wars. The government survived, and everyone saw what it took.",
   "ja": "忠誠を保った連隊が、植民地戦争に反対して蜂起した士官たちを鎮圧しました。政府は生き延びましたが、その代償は誰の目にも明らかでした。"
  },
+ "decol_patron_spurned_modifier_desc": {
+  "en": "We turned our backs on the great power that armed our war of independence, and our people are proud that we answer to no one.",
+  "ja": "我々は、独立戦争に武器を供した列強に背を向けた。誰にも従わないことを、国民は誇りに思っている。"
+ },
  "decol_release_forbidden_modifier_desc": {
   "en": "This country asked its overlord's leave to release a colony, and its overlord forbade it.",
   "ja": "この国は植民地を手放す許可を宗主国に求めましたが、宗主国はそれを禁じました。"
+ },
+ "decol_settlers_driven_out_modifier_desc": {
+  "en": "This country drove out the people its former rulers had settled here, and their schooling and trades left with them.",
+  "ja": "この国は、旧支配者が入植させた人々を追い出し、彼らの学識と技能も共に去った。"
+ },
+ "decol_settlers_stay_modifier_desc": {
+  "en": "Many of our former rulers' people stayed after independence, and their schooling and trades still serve the country.",
+  "ja": "旧支配者の国の人々の多くが独立後も残り、彼らの学識と技能は今も国の役に立っている。"
  },
  "decol_support_colonial_empire_action_notification_break_desc": {
   "en": "[INITIATOR_COUNTRY.GetName] has ended the $decol_support_colonial_empire$ pact with us.",
@@ -6140,8 +6432,8 @@
   "ja": "開発援助は、より貧しい国の開発に資金を提供することを可能にする条約条項です。援助国は[concept_influence]でその費用を支払います。対象国では最貧層の[concept_sol]が上昇し、体制が固まり、援助国への依存が高まります。"
  },
  "development_assistance_effects_desc": {
-  "en": "• Raises the [concept_sol] of the lower strata in the target country.\\n• Reduces [concept_liberty_desire] in the target country.\\n• The source country gains [concept_power_bloc_leverage] over the target country.\\n• Improves relations over time.",
-  "ja": "• 対象国の下層階級の[concept_sol]を上昇させます。\\n• 対象国の[concept_liberty_desire]を低下させます。\\n• 発動国は対象国に対する[concept_power_bloc_leverage]を得ます。\\n• 時間とともに関係が改善します。"
+  "en": "• Raises the [concept_sol] of the lower strata in the target country by #v 1#! more than the aid level, from #v 1#! to #v 5#!.\\n• Each level above the first costs the donor #v 50#! [concept_influence] a week.\\n• Reduces [concept_liberty_desire] in the target country.\\n• The source country gains [concept_power_bloc_leverage] over the target country, whatever the level.\\n• Improves relations over time.",
+  "ja": "• 対象国の下層階級の[concept_sol]を、援助レベルより#v 1#!多く、#v 1#!から#v 5#!まで上昇させます。\\n• 最初のレベルを超える各レベルにつき、提供国は週に#v 50#!の[concept_influence]を消費します。\\n• 対象国の[concept_liberty_desire]を低下させます。\\n• レベルにかかわらず、発動国は対象国に対する[concept_power_bloc_leverage]を得ます。\\n• 時間とともに関係が改善します。"
  },
  "digital_access": {
   "en": "Digital Access",
@@ -9175,6 +9467,10 @@
   "en": "The cost of exercises, scrambles and emergency repairs to our nuclear forces.",
   "ja": "核戦力の演習、緊急発進、緊急修理にかかる費用です。"
  },
+ "nd_fallout_tt": {
+  "en": "Fallout settles on every neighboring state, whoever owns it, killing 1% of its people and adding #b Nuclear Fallout#! for a year. A neighbor that is neither side loses #R 15#! relations with the striker. The smoke and dust darken the sky worldwide, cooling the climate for a year or two.",
+  "ja": "放射性降下物は、所有者を問わず、隣接するすべての州に降り注ぎ、人口の1%が死亡し、1年間#b 核の放射性降下物#!が加わります。どちらの側でもない隣国は、攻撃国との関係が#R 15#!低下します。煙と塵は世界中で空を暗くし、1、2年ほど気候を冷却します。"
+ },
  "nd_focus_terms_icbms_desc": {
   "en": "What an intercontinental missile force gives once it is fielded.",
   "ja": "大陸間弾道ミサイル戦力が配備された際に得られるものです。"
@@ -9511,6 +9807,14 @@
   "en": "• The disarming country loses its whole [concept_nuclear_stockpile] and all [concept_nuclear_program] progress, and its program funding drops to zero.\\n• While the treaty stands it cannot run a nuclear program or launch a [concept_nuclear_strike].\\n• Can be enforced as a war goal.",
   "ja": "• 軍縮する国は[concept_nuclear_stockpile]のすべてと[concept_nuclear_program]の進捗をすべて失い、計画への資金はゼロになる。\\n• 条約が有効な間、核開発計画を実行することも[concept_nuclear_strike]を行うこともできない。\\n• 戦争目標として強制できる。"
  },
+ "nuclear_fallout": {
+  "en": "Nuclear Fallout",
+  "ja": "核の放射性降下物"
+ },
+ "nuclear_fallout_desc": {
+  "en": "Radioactive dust from a [concept_nuclear_strike] in a neighboring state has settled here, poisoning fields and water. It fades over a year.",
+  "ja": "隣接する州での[concept_nuclear_strike]による放射性の塵がここに降り積もり、畑と水を汚染しています。1年かけて薄れていきます。"
+ },
  "nuclear_freeze_tension_modifier_desc": {
   "en": "A frozen [concept_nuclear_program] has become a source of domestic political tension.",
   "ja": "凍結された[concept_nuclear_program]が、国内政治の緊張の原因となっている。"
@@ -9676,8 +9980,8 @@
   "ja": "過剰投資"
  },
  "overinvestment_modifier_desc": {
-  "en": "Represents the economic distortions caused by excessive investment.",
-  "ja": "過度な投資が引き起こす経済の歪みを表す。"
+  "en": "Investors hold more capital than they can put to work, so pops stop paying into the investment pool. It lasts until the pool is back down to one year's GDP.",
+  "ja": "投資家が働かせきれないほどの資本を抱えているため、POPは投資プールへの払い込みをやめます。プールがGDP1年分まで下がるまで続きます。"
  },
  "partition_accepted_borders_modifier_desc": {
   "en": "The decision to accept inherited borders has brought diplomatic stability and international goodwill.",
@@ -10964,8 +11268,8 @@
   "ja": "大規模な近代化援助は、国が[concept_innovation]を犠牲にして他国に科学的支援を提供し、対象国の[concept_technology_spread]を高める[concept_diplomatic_action]である。"
  },
  "science_aid_2_effects_desc": {
-  "en": "• Greatly increases [concept_technology_spread] in the target country.\\n• Source country loses significant weekly innovation.\\n• Requires an existing Science Aid agreement.\\n• Improves relations over time.",
-  "ja": "• 対象国の[concept_technology_spread]を大幅に高める。\\n• 提供国は毎週の革新を大きく失う。\\n• 既存の近代化援助の協定が必要。\\n• 時間とともに関係が改善する。"
+  "en": "• The donor gives up #v 1#! weekly innovation for each point of aid agreed, from #v 100#! to #v 400#!.\\n• The recipient gains #v 1#! [concept_technology_spread] for each point.\\n• The donor gains [concept_power_bloc_leverage] over the recipient, whatever the amount.\\n• Requires an existing Modernization Aid agreement.\\n• Improves relations over time.",
+  "ja": "• 提供国は、合意した援助1ポイントにつき、週に#v 1#!の革新を手放します。範囲は#v 100#!から#v 400#!です。\\n• 受益国は、1ポイントにつき#v 1#!の[concept_technology_spread]を得ます。\\n• 額にかかわらず、提供国は受益国に対する[concept_power_bloc_leverage]を得ます。\\n• 既存の近代化援助の協定が必要です。\\n• 時間とともに関係が改善します。"
  },
  "science_aid_article_short_desc": {
   "en": "[SOURCE_COUNTRY.GetNameNoFormatting] will share scientific expertise with [TARGET_COUNTRY.GetNameNoFormatting]",
@@ -10976,8 +11280,8 @@
   "ja": "近代化援助は、国が[concept_innovation]を犠牲にして他国に科学的支援を提供し、対象国の[concept_technology_spread]を高める条項である。"
  },
  "science_aid_effects_desc": {
-  "en": "• Increases [concept_technology_spread] in the target country.\\n• Source country loses weekly innovation.\\n• Improves relations over time.",
-  "ja": "• 対象国の[concept_technology_spread]を高める。\\n• 提供国は毎週の革新を失う。\\n• 時間とともに関係が改善する。"
+  "en": "• The donor gives up #v 1#! weekly innovation for each point of aid agreed, from #v 25#! to #v 100#!.\\n• The recipient gains #v 1#! [concept_technology_spread] for each point.\\n• The donor gains [concept_power_bloc_leverage] over the recipient, whatever the amount.\\n• Improves relations over time.",
+  "ja": "• 提供国は、合意した援助1ポイントにつき、週に#v 1#!の革新を手放します。範囲は#v 25#!から#v 100#!です。\\n• 受益国は、1ポイントにつき#v 1#!の[concept_technology_spread]を得ます。\\n• 額にかかわらず、提供国は受益国に対する[concept_power_bloc_leverage]を得ます。\\n• 時間とともに関係が改善します。"
  },
  "secular_agenda_modifier": {
   "en": "Secular Reform Agenda",
@@ -11795,6 +12099,14 @@
   "en": "Sulfur, sulfates and sulfuric acid. A mine level on this ground makes, against one on $sr_ground_mixed$ ground at the same grade:\\n$iron$: #v −16%#!\\n$tech_metals$: #v −11%#!\\n$gold$: #v −37%#!\\n$copper$: #v +5%#!\\n$lead$: #v +5%#!\\n$sulfur$: #v +320%#!\\n$glass$: #v +26%#!",
   "ja": "硫黄、硫酸塩、硫酸。この地質で稼働する鉱山のレベルは、同じ品位の$sr_ground_mixed$の地質と比べて次のように産出する。\\n$iron$：#v −16%#!\\n$tech_metals$：#v −11%#!\\n$gold$：#v −37%#!\\n$copper$：#v +5%#!\\n$lead$：#v +5%#!\\n$sulfur$：#v +320%#!\\n$glass$：#v +26%#!"
  },
+ "sr_heliopause_measurements": {
+  "en": "Heliopause Measurements",
+  "ja": "ヘリオポーズの観測"
+ },
+ "sr_heliopause_measurements_desc": {
+  "en": "Our probe's first measurements of interstellar space, kept for our own institutes.",
+  "ja": "我が国の探査機による星間空間の初観測。自国の研究機関のために保持している。"
+ },
  "sr_hold_by_force_ig_desc": {
   "en": "Our marines hold colonies that have declared themselves free, and this group opposes colonial exploitation.",
   "ja": "我々の海兵は独立を宣言した植民地を掌握しており、このグループは植民地搾取に反対している。"
@@ -11991,13 +12303,25 @@
   "en": "Our probe discovered extraordinary astrophysical phenomena that rewrite our understanding of planetary science and stellar physics.",
   "ja": "我々の探査機は驚異的な天体物理現象を発見し、惑星科学と恒星物理学への理解を塗り替えた。"
  },
+ "sr_probe_astro_wonders_data_shared_desc": {
+  "en": "A partner's interstellar probe returned data on extraordinary astrophysical phenomena, and shared it with us.",
+  "ja": "提携国の恒星間探査機が、驚異的な天体物理現象のデータを持ち帰り、我が国に共有してくれた。"
+ },
  "sr_probe_biological_data_desc": {
   "en": "Our probe has confirmed the existence of extraterrestrial life. The biological data represents the most significant scientific discovery in human history.",
   "ja": "我々の探査機は地球外生命の存在を確認した。この生物学的データは、人類史上最も重要な科学的発見である。"
  },
+ "sr_probe_biological_data_shared_desc": {
+  "en": "A partner's interstellar probe found life on another world, and shared the data with us.",
+  "ja": "提携国の恒星間探査機が、別の世界に生命を発見し、そのデータを我が国に共有してくれた。"
+ },
  "sr_probe_dead_worlds_data_desc": {
   "en": "Our probe returned data on barren, lifeless worlds. Scientifically valuable, the data provides insight into planetary formation and stellar evolution.",
   "ja": "我々の探査機は、不毛で生命のない世界のデータを持ち帰った。科学的に価値があり、惑星の形成と恒星の進化への洞察をもたらす。"
+ },
+ "sr_probe_dead_worlds_data_shared_desc": {
+  "en": "A partner's interstellar probe returned data on barren worlds, and shared it with us.",
+  "ja": "提携国の恒星間探査機が、不毛の世界のデータを持ち帰り、我が国に共有してくれた。"
  },
  "sr_probe_desc": {
   "en": "Our probe has returned a full survey package from its chosen deep-space target.",
@@ -12006,6 +12330,10 @@
  "sr_probe_intelligence_data_desc": {
   "en": "Our probe has detected unmistakable signs of intelligent, technological civilization beyond our solar system. Humanity is not alone in the universe.",
   "ja": "我々の探査機は、太陽系の外に知的な技術文明がある紛れもない兆候を検出した。人類は宇宙で孤独ではない。"
+ },
+ "sr_probe_intelligence_data_shared_desc": {
+  "en": "A partner's interstellar probe found signs of an intelligent civilization, and shared the data with us.",
+  "ja": "提携国の恒星間探査機が、知的文明の兆候を発見し、そのデータを我が国に共有してくれた。"
  },
  "sr_probe_target_asteroid_desc": {
   "en": "Our probe charted the asteroid belt, yielding navigational and materials data that accelerates future space expansion.",
@@ -12067,6 +12395,14 @@
   "en": "A methodical, step-by-step approach to space exploration. Progress is steady, and risk is minimized.",
   "ja": "宇宙探査への綿密な段階的アプローチ。進捗は着実で、リスクは最小限に抑えられる。"
  },
+ "sr_sample_return_data_desc": {
+  "en": "Our laboratories are studying material brought back from an asteroid.",
+  "ja": "我が国の研究所では、小惑星から持ち帰った物質を調べている。"
+ },
+ "sr_sample_return_prospects_desc": {
+  "en": "The asteroid samples have shown our mining companies new ways to work ore.",
+  "ja": "小惑星の試料は、我が国の鉱山会社に鉱石を扱う新たな方法を示した。"
+ },
  "sr_sea_of_tranquility_desc": {
   "en": "Landing in the Sea of Tranquility captured the world's imagination with its iconic symbolism.",
   "ja": "静かの海への着陸は、その象徴的な意味で世界の想像力をとらえた。"
@@ -12126,6 +12462,22 @@
  "sr_space_tourism_rejected_desc": {
   "en": "The space program is dedicated exclusively to scientific and [Concept('concept_strategic_objective', 'strategic objectives')].",
   "ja": "宇宙計画は、科学的および[Concept('concept_strategic_objective', '戦略的目標')]のためだけに専念する。"
+ },
+ "sr_spacewalk_broadcast": {
+  "en": "Spacewalk Broadcast",
+  "ja": "宇宙遊泳の中継"
+ },
+ "sr_spacewalk_broadcast_desc": {
+  "en": "The whole country watched our astronaut walk in space.",
+  "ja": "国中が、我が国の宇宙飛行士が宇宙を歩く姿を見守った。"
+ },
+ "sr_spacewalk_experiments": {
+  "en": "Experiments in Open Space",
+  "ja": "宇宙空間での実験"
+ },
+ "sr_spacewalk_experiments_desc": {
+  "en": "Our scientist's experiments outside the capsule returned data no laboratory on Earth could produce.",
+  "ja": "我が国の科学者がカプセルの外で行った実験は、地上のどの研究所にも得られないデータをもたらした。"
  },
  "sr_strike_settlement": {
   "en": "Colony Strike Settlement",
@@ -12832,8 +13184,8 @@
   "ja": "一方の中央銀行が、もう一方に準備金を貸し出す用意を整えます。受け手はより安く借り入れられ、通貨も安定します。提供側はリスクの一部を負います。"
  },
  "swap_line_effects_desc": {
-  "en": "#b Recipient:#!\\n• #G −1 percentage point#! of risk premium and #G +2#! Peg Confidence each month under a gold standard or currency peg. In a panic, borrowed gold drains at normal speed instead of double.\\n• During a financial crisis, borrows #v 0.1% of its GDP per month#! from the provider, up to an outstanding balance of #v 2% of GDP#!. War alone does not trigger borrowing.\\n• Repays #v 0.1% of GDP per month#! after the crisis, interest-free. #R Any balance is repaid in full when the line ends.#!\\n#b Provider:#! funds these loans. The provider's risk premium rises by #v 1 percentage point × recipient GDP ÷ provider GDP#!.\\n#b Ends if:#! the provider loses its national bank, or either country declares war on or expels the other’s diplomats.",
-  "ja": "#b 受け手：#!\\n• 金本位制または通貨ペッグの下では、毎月、リスクプレミアムが#G 1パーセントポイント低下#!し、ペッグへの信認が#G +2#!されます。パニック時でも、借入金は2倍ではなく通常の速さで流出します。\\n• 金融危機の間、提供側から毎月#v GDPの0.1%#!を借り入れます。未返済残高の上限は#v GDPの2%#!です。戦争だけでは借り入れは発生しません。\\n• 危機の後は毎月#v GDPの0.1%#!を無利子で返済します。#R 残高は、協定の終了時に全額返済されます。#!\\n#b 提供側：#!これらの融資の資金を負担します。提供側のリスクプレミアムは#v 1パーセントポイント × 受け手のGDP ÷ 提供側のGDP#!上昇します。\\n#b 終了条件：#!提供側が国立銀行を失った場合、またはどちらかの国が相手に宣戦布告するか、相手の外交官を追放した場合。"
+  "en": "#b Recipient:#!\\n• #G −1 percentage point#! of risk premium and #G +2#! Peg Confidence each month under a gold standard or currency peg. In a panic, borrowed gold drains at normal speed instead of double.\\n• During a financial crisis, borrows #v 0.1% of its GDP per month#! from the provider, up to the line's size, #v 0.5% to 5% of GDP#! as agreed (#v 2%#! by default). War alone does not trigger borrowing.\\n• Repays #v 0.1% of GDP per month#! after the crisis, interest-free. #R Any balance is repaid in full when the line ends.#!\\n#b Provider:#! funds these loans. The provider's risk premium rises by #v 1 percentage point × recipient GDP ÷ provider GDP#!, scaled by the line's size against 2%.\\n#b Ends if:#! the provider loses its national bank, or either country declares war on or expels the other’s diplomats.",
+  "ja": "#b 受け手：#!\\n• 金本位制または通貨ペッグの下では、毎月、リスクプレミアムが#G 1パーセントポイント低下#!し、ペッグへの信認が#G +2#!されます。パニック時でも、借入金は2倍ではなく通常の速さで流出します。\\n• 金融危機の間、提供側から毎月#v GDPの0.1%#!を借り入れます。上限は枠の大きさで、合意に応じて#v GDPの0.5%から5%#!です（既定は#v 2%#!）。戦争だけでは借り入れは発生しません。\\n• 危機の後は毎月#v GDPの0.1%#!を無利子で返済します。#R 残高は、協定の終了時に全額返済されます。#!\\n#b 提供側：#!これらの融資の資金を負担します。提供側のリスクプレミアムは#v 1パーセントポイント × 受け手のGDP ÷ 提供側のGDP#!上昇し、枠の大きさを2%と比べた比率で増減します。\\n#b 終了条件：#!提供側が国立銀行を失った場合、またはどちらかの国が相手に宣戦布告するか、相手の外交官を追放した場合。"
  },
  "tactical_nuke_aftermath": {
   "en": "Tactical [concept_nuclear_strike] Aftermath",
@@ -12888,8 +13240,8 @@
   "ja": "職を失った労働者"
  },
  "te_automation_displacement_desc": {
-  "en": "Machines have put people out of work faster than new work has taken them up. As a result, the $ig_trade_unions$ blame the government, and the displaced turn to movements. Our automated share rose #v [GetPlayer.MakeScope.ScriptValue('te_ap_disp_rise_display')|1]#! points in the last counted year. The faster the rise, the larger the effect, up to a rise of 30 points. $law_robot_tax$ halves the effect, and $law_automation_dividend$ and $law_human_labor_quotas$ end it.",
-  "ja": "機械が新しい仕事の創出を上回る速さで人々から職を奪っています。その結果、$ig_trade_unions$は政府を非難し、職を失った人々は運動に身を投じます。直近の集計年に、自動化の割合は#v [GetPlayer.MakeScope.ScriptValue('te_ap_disp_rise_display')|1]#!ポイント上昇しました。上昇が速いほど効果は大きくなり、上昇30ポイントが上限です。$law_robot_tax$は効果を半減させ、$law_automation_dividend$と$law_human_labor_quotas$は効果をなくします。"
+  "en": "Machines have put people out of work faster than new work has taken them up. As a result, the $ig_trade_unions$ blame the government, and the displaced turn to movements. #v [GetPlayer.MakeScope.ScriptValue('te_ap_disp_pool_display')|1]#! points of our automated share are displaced now. The effect is full at 10 points and grows to three times that. Each month some of the displaced find other work, and more do under a schools law or a retraining program. A building that switches to a robotic or AI-managed method adds its levels in full at 10% unemployment, and less when unemployment is lower. $law_robot_tax$ halves what a switch adds, and under $law_automation_dividend$ or $law_human_labor_quotas$ a switch adds nothing.",
+  "ja": "機械が新しい仕事の創出を上回る速さで人々から職を奪っています。その結果、$ig_trade_unions$は政府を非難し、職を失った人々は運動に身を投じます。自動化の割合のうち、現在#v [GetPlayer.MakeScope.ScriptValue('te_ap_disp_pool_display')|1]#!ポイント分が失業しています。効果は10ポイントで最大となり、その3倍まで拡大します。毎月、失業者の一部は別の仕事を見つけ、学校に関する法律や再訓練計画の下ではさらに多くが見つけます。ロボットまたはAI管理の方式に切り替えた施設は、失業率10%のときそのレベルをすべて加え、失業率が低ければ少なく加えます。$law_robot_tax$は切り替えが加える分を半減させ、$law_automation_dividend$または$law_human_labor_quotas$の下では、切り替えは何も加えません。"
  },
  "te_automation_dividend": {
   "en": "Automation Dividend",
@@ -13243,6 +13595,10 @@
   "en": "Color the states where one firm holds something under $te_pa_system_name$. Its headquarters and seat are crimson, a concession blue, a laboratory teal, a company town ochre, a foundation violet and a regional headquarters gold. A holding with a strength is pale when weak. A state with two kinds is striped in the second. The map button on a firm's page in the $te_pa_system_name$ window chooses the firm. This button is unavailable until one is chosen.",
   "ja": "$te_pa_system_name$の下で、1つの会社が何かを保有している州を色分けします。本社と本拠は深紅、利権は青、研究所は青緑、企業城下町は黄土色、財団は紫、地域本社は金色です。強さのある保有物は、弱いと淡くなります。2種類を持つ州には、2つ目の色の縞模様を付けます。会社を選ぶのは、$te_pa_system_name$ウィンドウの会社ページにあるマップボタンです。会社を選ぶまで、このボタンは使えません。"
  },
+ "te_jmap_pick_firm_leads_desc": {
+  "en": "Color each of your states by the firm with the most holdings there under $te_pa_system_name$: its headquarters, its seat, a regional headquarters, each laboratory, company town and foundation. The six firms leading the most states each have a color of their own, and a state led by any other firm is gray-brown. A foreign firm's concession shows on the Concessions map.",
+  "ja": "自国の各州を、$te_pa_system_name$の下でその州に最も多くの保有物を持つ会社の色で塗り分けます。本社、本拠、地域本社、各研究所、企業城下町、財団が対象です。最も多くの州で首位に立つ6社にはそれぞれ専用の色があり、それ以外の会社が首位の州は灰褐色になります。外国の会社の利権は、利権マップに表示されます。"
+ },
  "te_jmap_pick_gdp_desc": {
   "en": "Color each state by its [concept_gdp], a year's output of its economy, read as the game runs.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: @money![GetPlayer.MakeScope.ScriptValue('te_jmap_gdp_lo')|K] to @money![GetPlayer.MakeScope.ScriptValue('te_jmap_gdp_hi')|K]. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_gdp_colors', 'te_jmap_color_in_force_none' )]",
   "ja": "各州を、その経済の1年間の生産高である[concept_gdp]で色分けします。ゲームの進行に合わせて読み取ります。\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$：@money![GetPlayer.MakeScope.ScriptValue('te_jmap_gdp_lo')|K]～@money![GetPlayer.MakeScope.ScriptValue('te_jmap_gdp_hi')|K]。$te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_gdp_colors', 'te_jmap_color_in_force_none' )]"
@@ -13294,6 +13650,10 @@
  "te_jmap_pick_literacy_desc": {
   "en": "Color each state by its [concept_literacy], the share of its people who can read and write, read as the game runs. Schools, laws on education and wealth raise it.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_literacy_lo')|%0]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_literacy_hi')|%0]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_straight', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_literacy_colors', 'te_jmap_color_in_force' )]",
   "ja": "各州を、読み書きができる人々の割合である[concept_literacy]で色分けします。ゲームの進行に合わせて読み取ります。学校、教育に関する法律、財力によって上昇します。\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$：#v [GetPlayer.MakeScope.ScriptValue('te_jmap_literacy_lo')|%0]#!～#v [GetPlayer.MakeScope.ScriptValue('te_jmap_literacy_hi')|%0]#!。$te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_straight', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_literacy_colors', 'te_jmap_color_in_force' )]"
+ },
+ "te_jmap_pick_local_stages_desc": {
+  "en": "Color each state where an organization under $te_pa_system_name$ keeps a local in its own country by the furthest stage among those organizations: Moderate slate, Militant yellow, Underground orange, Armed red. A stage reached since a local's last quarter shows at its next.",
+  "ja": "$te_pa_system_name$の下で、組織が自国に支部を置く各州を、それらの組織の中で最も進んだ段階の色で塗り分けます。穏健派は石板色、武闘派は黄色、地下活動は橙色、武装は赤色です。支部の前回の四半期以降に到達した段階は、次の四半期に表示されます。"
  },
  "te_jmap_pick_market_access_desc": {
   "en": "Color each state by its [concept_market_access], read as the game runs. It falls where a state uses more [concept_infrastructure] than it has, and a state cut off from its market's capital has none.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_access_lo')|%0]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_access_hi')|%0]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_straight', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_market_access_colors', 'te_jmap_color_in_force' )]",
@@ -13491,6 +13851,10 @@
   "en": "We added judges who will rule our way. The courts challenge nothing, and the public trusts them less.",
   "ja": "我々に有利な判決を下す判事を増員しました。裁判所は何にも異を唱えず、国民の信頼は低下しています。"
  },
+ "te_jud_literate_public_desc": {
+  "en": "Citizens who read the law know when it is broken, and a court that rules for them has readers.",
+  "ja": "法を読む市民は、それが破られたときに気づく。彼らのために裁く裁判所には、読み手がいる。"
+ },
  "te_jud_packing_cost_desc": {
   "en": "Enlarging the bench took a bill, a fight and a good deal of the government's attention.",
   "ja": "法廷の拡大には、法案、争い、そして政府の多大な注意を要しました。"
@@ -13526,6 +13890,14 @@
  "te_jud_votes_legitimacy_desc": {
   "en": "Our courts apply the law our elected legislature makes, and nothing overrides it.",
   "ja": "我が国の裁判所は、選挙で選ばれた議会が定める法を適用し、それを覆すものは何もありません。"
+ },
+ "te_jud_wartime": {
+  "en": "Courts in Wartime",
+  "ja": "戦時の裁判所"
+ },
+ "te_jud_wartime_desc": {
+  "en": "With the country at war, judges defer to the generals and few dare to rule against the government.",
+  "ja": "国が戦争中のため、裁判官は将軍たちに追従し、政府に不利な判決を下そうとする者はほとんどいない。"
  },
  "te_judicial_independence": {
   "en": "Judicial Independence",
@@ -13815,6 +14187,34 @@
   "en": "An [concept_overlord] takes over its [concept_subject]'s unused [concept_seabed_claim]s. The claims pass to the overlord at once and again after every sharing, with no limit. The subject keeps its own [concept_seabed_licence]s.\\n\\nLicenses the overlord builds on the passed claims count against the subject's share at each sharing, even after the action ends. In a basin where the overlord has no coast, its levels on them are long-haul. While the action stands, the subject's liberty desire rises.",
   "ja": "[concept_overlord]が、その[concept_subject]の未使用の[concept_seabed_claim]を引き継ぎます。領有権主張はただちに宗主国に移り、その後も分配のたびに、上限なく移ります。従属国は自らの[concept_seabed_licence]を保持します。\\n\\n宗主国が移された領有権主張の上に築いたライセンスは、行動が終了した後も、各分配で従属国の取り分に数えられます。宗主国が沿岸を持たない海盆では、そのレベルは長距離輸送となります。行動が続く間、従属国の自由への願望は上昇します。"
  },
+ "te_seabed_basin_grade_poor_desc": {
+  "en": "The nodules on this basin's abyssal plain lie thinner or on harder ground than the Pacific's, so each level lifts less.",
+  "ja": "この海盆の深海平原にある団塊は、太平洋のものより分布がまばらか、硬い地盤の上にあるため、各レベルの採取量は少ない。"
+ },
+ "te_seabed_basin_grade_rich_desc": {
+  "en": "The nodules on this basin's abyssal plain lie thicker than the Pacific's, so each level lifts more.",
+  "ja": "この海盆の深海平原にある団塊は、太平洋のものより密に分布しているため、各レベルの採取量は多い。"
+ },
+ "te_seabed_claims_upheld_desc": {
+  "en": "We protested a foreign survey of our seabed claims, and the protest was heard.",
+  "ja": "我が国は、海底領有権の主張地域に対する外国の調査に抗議し、その抗議は聞き入れられた。"
+ },
+ "te_seabed_disturbance": {
+  "en": "Seabed Mining Disturbance",
+  "ja": "海底採掘による攪乱"
+ },
+ "te_seabed_disturbance_desc": {
+  "en": "$building_ocean_mine$ levels across this state's ocean basin stir up sediment plumes that settle on the fishing grounds. The more of the basin's licenses are in use, the larger the cut, whoever holds them.",
+  "ja": "この州の海盆全体にある$building_ocean_mine$のレベルが堆積物の濁りを巻き上げ、漁場に降り積もる。海盆の許可のうち使用中の割合が大きいほど、削減幅も大きくなり、誰が保有しているかは関係ない。"
+ },
+ "te_seabed_ecosystem_lost_desc": {
+  "en": "Our seabed mining destroyed a vent ecosystem and species found nowhere else.",
+  "ja": "我が国の海底採掘は、熱水噴出孔の生態系と、他のどこにも見られない種を破壊した。"
+ },
+ "te_seabed_gene_library_desc": {
+  "en": "Our biotechnology firms are working through the genes of animals from a lost vent ecosystem.",
+  "ja": "我が国のバイオテクノロジー企業は、失われた熱水噴出孔の生態系にいた動物の遺伝子を解析している。"
+ },
  "te_seabed_holding_fee_modifier_desc": {
   "en": "This country holds seabed licenses on $building_ocean_mine$ levels still unbuilt a year or more after they were queued. The country pays 2% of a level's base output value a week on each, half the royalty. Building the level ends the fee. While the country is party to the Convention on the Law of the Sea and the convention regulates the seabed, the fee goes with its royalties to the World Development Fund. Otherwise, it goes to the UN budget. Outside the convention, nobody receives it.",
   "ja": "この国は、キューに入れてから1年以上経っても未建設の$building_ocean_mine$のレベルについて、海底ライセンスを保持しています。国は各レベルについて、基本生産額の2%を毎週、ロイヤルティの半額として支払います。レベルを建設すると、料金は終了します。国が海洋法に関する条約の締約国であり、条約が海底を規制している間は、料金はロイヤルティとともに世界開発基金に入ります。そうでない場合は、国連予算に入ります。条約の外では、誰も受け取りません。"
@@ -13903,6 +14303,14 @@
   "en": "Some of this Deep-Sea Mine's levels work on another ocean basin's [concept_seabed_licence]. Their crews and ore travel the long way round. The penalty falls as local licenses replace the distant ones.",
   "ja": "この深海鉱山のレベルの一部は、別の海盆の[concept_seabed_licence]で稼働しています。作業員と鉱石は遠回りして移動します。現地のライセンスが遠方のものに置き換わるにつれて、ペナルティは減ります。"
  },
+ "te_seabed_marine_reserve_desc": {
+  "en": "Part of the mine's ground is closed to protect the vent fields left on it.",
+  "ja": "残された噴出孔域を守るため、鉱山の敷地の一部が閉鎖されている。"
+ },
+ "te_seabed_methane_denied_desc": {
+  "en": "We denied any part in a methane release above our Arctic seabed claims, and few believe it.",
+  "ja": "我が国は、北極の海底領有権の主張地域の上で起きたメタン放出への関与を否定したが、信じる者はほとんどいない。"
+ },
  "te_seabed_policy_sponsor_cost_desc": {
   "en": "We sponsor contractors to claim seabed licenses, the lawful route under the Law of the Sea.",
   "ja": "我々は請負業者の支援により海底ライセンスを請求させています。海洋法の下での合法的な方法です。"
@@ -13911,9 +14319,29 @@
   "en": "We license seabed mining under our own law and back the claims with our navy.",
   "ja": "我々は自国の法律の下で海底採掘にライセンスを与え、その領有権主張を海軍で支えています。"
  },
+ "te_seabed_rich_field_desc": {
+  "en": "The mine's collectors are working ground with nodules far denser than the rest of the claim.",
+  "ja": "鉱山の採取機は、権益地の他の部分よりはるかに団塊が密集した場所で作業している。"
+ },
  "te_seabed_royalty_modifier_desc": {
   "en": "This country is party to the Convention on the Law of the Sea while it regulates the seabed, and pays royalties on its $building_ocean_mine$ levels: 4% of their base output value a week. The money goes to the World Development Fund while it stands, otherwise to the UN budget.",
   "ja": "この国は、海底を規制する間は海洋法に関する条約の締約国であり、$building_ocean_mine$のレベルについてロイヤルティを支払います。基本生産額の毎週4%です。資金は、世界開発基金が存続する間はそこに、そうでなければ国連予算に入ります。"
+ },
+ "te_seabed_sediment_carbon_desc": {
+  "en": "The $building_ocean_mine$ here stirs carbon out of the seabed's sediment, and it counts in this country's emissions.",
+  "ja": "ここの$building_ocean_mine$は海底の堆積物から炭素を巻き上げており、それはこの国の排出量に数えられる。"
+ },
+ "te_seabed_spill_damage_desc": {
+  "en": "Sludge from a nodule-processing plant has settled on the state's inshore fishing grounds.",
+  "ja": "団塊の処理工場から出た汚泥が、この州の沿岸の漁場に降り積もっている。"
+ },
+ "te_seabed_survey_data_desc": {
+  "en": "Charts and samples of a worked seabed field are in the hands of our engineers.",
+  "ja": "採掘が行われた海底鉱区の海図と試料が、我が国の技師たちの手元にある。"
+ },
+ "te_seabed_tender_inquiry_desc": {
+  "en": "The mine's support fleet is in port while an inquiry looks into the loss of one of its vessels.",
+  "ja": "鉱山の支援船団は、船舶1隻の喪失に関する調査が行われている間、港に停泊している。"
  },
  "te_spacers_class": {
   "en": "Space Forces",
@@ -13930,6 +14358,22 @@
  "te_spacers_class_edo_desc": {
   "en": "The people of the Space Forces Bases, who crew the fleets and fight as their marines.",
   "ja": "宇宙軍基地の人々で、艦隊の乗組員を務め、その海兵として戦います。"
+ },
+ "te_ta_dev_aid_influence_desc": {
+  "en": "The influence our Development Assistance costs above its first level: 50 a week for each level above 1.",
+  "ja": "開発援助が最初のレベルを超えて消費する影響力：1を超える各レベルにつき週に50。"
+ },
+ "te_ta_dev_aid_received_desc": {
+  "en": "Lower-strata standard of living from the Development Assistance we receive: one more than the aid level, for each donor.",
+  "ja": "受け取る開発援助による下層階級の生活水準：提供国ごとに、援助レベルより1多い。"
+ },
+ "te_ta_innovation_given_desc": {
+  "en": "The weekly innovation we give away in Modernization Aid, one point for each point of aid agreed.",
+  "ja": "近代化援助で手放す週ごとの革新：合意した援助1ポイントにつき1ポイント。"
+ },
+ "te_ta_tech_spread_received_desc": {
+  "en": "Technology spread from the Modernization Aid we receive, one point for each point of aid agreed.",
+  "ja": "受け取る近代化援助による技術の普及：合意した援助1ポイントにつき1ポイント。"
  },
  "te_ui_cancel": {
   "en": "Cancel",
@@ -14694,6 +15138,14 @@
  "un_sanctions_voluntary_target_modifier_desc": {
   "en": "A sanctions resolution against this country passed the General Assembly but was vetoed in the Security Council. Members apply voluntary measures only: milder trade and diplomatic penalties that fade over time.",
   "ja": "この国に対する制裁決議は総会で可決されたが、安全保障理事会で拒否権が行使された。加盟国は自発的な措置のみを適用し、貿易面・外交面の不利益は穏やかで、時間とともに薄れていく。"
+ },
+ "un_seabed_conservation_modifier_desc": {
+  "en": "This country is party to the Deep Seabed Conservation Convention, which earns it [concept_prestige]. It takes no new seabed licenses in a basin whose fishing cost is over 5%, and the levels it has built there keep working. The prestige is scaled by UN enforcement. The halt is not.",
+  "ja": "この国は深海底保全条約の締約国であり、それにより[concept_prestige]を得ています。漁業コストが5%を超える海盆では新たな海底許可を受けられず、すでに建設したレベルは稼働を続けます。威信は国連の強制措置に応じて増減しますが、この停止は影響を受けません。"
+ },
+ "un_seabed_conservation_refusal_modifier_desc": {
+  "en": "This country refused to table the Deep Seabed Conservation Convention and cannot propose it while this penalty lasts.",
+  "ja": "この国は深海底保全条約の提出を拒否したため、この罰則が続く間は提案できません。"
  },
  "un_secure_commitment_action_desc": {
   "en": "Ask another member of the [concept_un_general_assembly] to undertake to vote in favor of the resolution in session, in exchange for an [concept_obligation] we take on toward them. Any member may ask, until the other member has voted, and only once per member per resolution. A member pledges its vote once per resolution, and a country can collect two pledges per resolution. A pledge moves the member's lean by 100. An undertaking is not a vote: the chamber records it separately, and the member remains free to break its word at the cost of its standing in the organization, our [concept_relations], and the [concept_obligation] itself.",

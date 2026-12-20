@@ -1447,9 +1447,17 @@
   "en": "Affirm central bank independence",
   "ja": "中央銀行の独立性を確認する"
  },
+ "banking_cycle_events.16.a.cred_tt": {
+  "en": "Lenders will remember this: the central bank's word counts for more for years, and inflation expectations hold closer to its target.",
+  "ja": "貸し手はこのことを忘れない。中央銀行の言葉は数年にわたって重みを増し、インフレ期待は目標に近いところにとどまる。"
+ },
  "banking_cycle_events.16.b": {
   "en": "Override the central bank",
   "ja": "中央銀行を押し切る"
+ },
+ "banking_cycle_events.16.b.cred_tt": {
+  "en": "Lenders will remember this: the central bank's word counts for less for years, and inflation expectations drift further from its target.",
+  "ja": "貸し手はこのことを忘れない。中央銀行の言葉は数年にわたって重みを失い、インフレ期待は目標から遠ざかっていく。"
  },
  "banking_cycle_events.16.b.mandate_tt": {
   "en": "The central bank is put on the #v $banking_dash_mon_mandate_growth$#! mandate: it runs about a point looser, reacts only half as hard to the cycle, and ignores inflation until it passes about four percent. It takes effect at the next monthly update, when lenders price the looser rule: expected inflation and the risk premium each rise by half a point (a full point from $banking_dash_mon_mandate_inflation$), the premium fading over two years. The mandate is then fixed for a year.",
@@ -3639,6 +3647,238 @@
   "en": "Venture capital funds are driving innovation and industrial growth.",
   "ja": "ベンチャーキャピタルのファンドが、イノベーションと産業の成長を牽引しています。"
  },
+ "ch_world_events.1.d": {
+  "en": "The committee for the next World's Fair has asked the governments of the world to name their cities. The winner will have four years to raise halls, lay out grounds and fill them with the best that its workshops and studios can make. Rival capitals are already preparing their cases.",
+  "ja": "次回の万国博覧会の委員会が、世界各国の政府に開催都市の名乗りを上げるよう求めてきました。選ばれた都市には、会場を建て、敷地を整え、自国の工房やアトリエが生み出す最高の品々で満たすための4年間が与えられます。ライバルの首都は、すでに売り込みの準備を進めています。"
+ },
+ "ch_world_events.1.f": {
+  "en": "To the government, from the committee formed to consider the World's Fair. The organizers ask each country to name a city, a site and the sum it will pledge before the vote. We have walked three sites and found one that the railways already reach. The manufacturers' association will fill two halls at its own expense if the government builds them. The painters and the instrument makers have asked for a third. We attach the surveyor's plan and the builders' first figures, which we do not expect to be the last. We ask for a decision before the delegates sail.",
+  "ja": "政府へ。万国博覧会を検討するために設けられた委員会より。主催者は各国に対し、投票の前に、都市、用地、拠出額を示すよう求めています。我々は3つの候補地を歩いて回り、すでに鉄道が通じている1か所を見つけました。製造業者協会は、政府が建ててくれるなら、2つの展示館を自費で埋めると申し出ています。画家と楽器製作者は、3つ目を求めています。測量士の図面と建築業者の最初の見積もりを添付しますが、これが最後の数字になるとは考えておりません。代表団が出航する前に、ご決断をお願いいたします。"
+ },
+ "ch_world_events.1.t": {
+  "en": "The Call for the World's Fair",
+  "ja": "万国博覧会への呼びかけ"
+ },
+ "ch_world_events.10.a": {
+  "en": "Pay what it takes.",
+  "ja": "必要なだけ支払う。"
+ },
+ "ch_world_events.10.b": {
+  "en": "Cut the plans to fit the money.",
+  "ja": "予算に合わせて計画を縮小する。"
+ },
+ "ch_world_events.10.d": {
+  "en": "The works for the [ROOT.GetCountry.GetCustom('ch_we_event_name')] have run past every estimate. Foundations had to be dug twice, steel arrived late and at a higher price, and the contractors now say the grounds cannot open on time without more money. The treasury can find it, or the plans can shrink.",
+  "ja": "[ROOT.GetCountry.GetCustom('ch_we_event_name')]の工事は、あらゆる見積もりを超えて膨らみました。基礎は2度掘り直さなければならず、鋼材は遅れて高値で届き、請負業者は、資金を増やさなければ会場は期日に開けないと言っています。国庫から捻出するか、計画を縮小するかです。"
+ },
+ "ch_world_events.10.f": {
+  "en": "From the works office, the items added to the estimate this quarter:\\n\\nThe ground on the east side proved soft, and the foundations there were dug a second time.\\nThe steel came six weeks late and at a higher price, because the first mill could not roll the long spans.\\nThe night shift now draws extra pay, since without it the roofs will not be closed before the rains.\\nThe drains were laid for the crowds first planned for and must be doubled for the crowds now expected.\\nThe contractors have been told that no further items will be accepted without a minister's signature.",
+  "ja": "工事事務所より、今四半期に見積もりに加えた項目。\\n\\n東側の地盤が軟弱と判明し、その部分の基礎を掘り直した。\\n鋼材は6週間遅れ、価格も上がった。最初の製鉄所では長いスパンの部材を圧延できなかったためである。\\n夜勤には割増賃金を支払うことになった。そうしなければ、雨期までに屋根を閉じられない。\\n排水路は当初想定した人出に合わせて敷設したため、現在の予想人出に合わせて倍にしなければならない。\\n請負業者には、大臣の署名なしにこれ以上の項目は受け付けないと通告した。"
+ },
+ "ch_world_events.10.t": {
+  "en": "The Bill Grows",
+  "ja": "膨らむ請求書"
+ },
+ "ch_world_events.11.a": {
+  "en": "Meet their terms.",
+  "ja": "彼らの条件をのむ。"
+ },
+ "ch_world_events.11.b": {
+  "en": "Bring in new crews and press on.",
+  "ja": "新たな作業班を入れて続行する。"
+ },
+ "ch_world_events.11.d": {
+  "en": "The crews building for the [ROOT.GetCountry.GetCustom('ch_we_event_name')] have stopped work. They want shorter shifts and better pay, and they know the opening date as well as the ministers do. Every idle week brings that date closer.",
+  "ja": "[ROOT.GetCountry.GetCustom('ch_we_event_name')]の建設に当たっている作業班が、作業を止めました。彼らは勤務時間の短縮と賃上げを求めており、開会日が迫っていることは大臣たちと同じくらいよく知っています。作業が止まる週が1週増えるごとに、その日は近づきます。"
+ },
+ "ch_world_events.11.f": {
+  "en": "\\\"I speak for the crews on the main site, and I am saying this to the works committee because nobody else will come to the gate. We have poured that concrete in twelve-hour shifts since the spring. Three men have gone off the scaffolds. The wage was set before the price of bread went up, and it has not moved. We are not against the thing we are building. Most of us want to bring our children to see it. Give us ten hours and the rate the dockers get, and the cranes will be turning on Monday.\\\"",
+  "ja": "「主要現場の作業班を代表して話します。ほかに誰も門まで来てくれないので、作業委員会に申し上げます。我々は春からずっと、12時間交代でコンクリートを流し込んできました。足場から落ちて去った者が3人います。賃金はパンの値が上がる前に決められたまま、動いていません。我々は、自分たちが造っているものに反対しているのではありません。ほとんどの者が、子どもを連れて見に来たいと思っています。10時間勤務と、港湾労働者と同じ賃率をください。そうすれば月曜にはクレーンが回ります。」"
+ },
+ "ch_world_events.11.t": {
+  "en": "Tools Down at the Site",
+  "ja": "現場の道具を置く"
+ },
+ "ch_world_events.12.a": {
+  "en": "Hold an open inquiry.",
+  "ja": "公開の調査を行う。"
+ },
+ "ch_world_events.12.b": {
+  "en": "Deny it and carry on.",
+  "ja": "否定して続行する。"
+ },
+ "ch_world_events.12.d": {
+  "en": "A newspaper has printed the names of officials who steered contracts for the [ROOT.GetCountry.GetCustom('ch_we_event_name')] to their friends, with the sums. Foreign papers have picked the story up. An open inquiry would delay the works and embarrass the government. Silence would cost our name abroad.",
+  "ja": "ある新聞が、[ROOT.GetCountry.GetCustom('ch_we_event_name')]の契約を友人たちに回した官僚の名前を、金額とともに掲載しました。外国の新聞もこの話を取り上げています。公開の調査は工事を遅らせ、政府に恥をかかせるでしょう。沈黙は、海外での我が国の評判を損なうでしょう。"
+ },
+ "ch_world_events.12.f": {
+  "en": "To the minister, from the auditor attached to the works. I have compared the tenders received with the contracts signed. In eleven cases the contract went to a bidder who was neither the cheapest nor the best equipped. In seven of those the winning firm is owned by a relative of an official on the awarding board. The sums paid above the lowest tender are set out on the second sheet. A newspaper has some of these figures already, and I do not know from whom. I hold the ledgers under seal and await your instructions.",
+  "ja": "大臣へ。工事に配属された監査官より。受け取った入札と締結された契約を照合しました。11件で、契約は最安でも最良の設備を持つ業者でもない入札者に渡っています。そのうち7件で、落札した会社は、発注委員会にいる官僚の親族が所有しています。最安入札を超えて支払われた額は、2枚目に記してあります。新聞はすでにこれらの数字の一部を握っていますが、誰から漏れたのかは分かりません。帳簿は封印して保管し、ご指示をお待ちしています。"
+ },
+ "ch_world_events.12.t": {
+  "en": "Contracts Under a Cloud",
+  "ja": "疑惑の契約"
+ },
+ "ch_world_events.13.a": {
+  "en": "Pay them fairly to move.",
+  "ja": "移転のために正当な額を払う。"
+ },
+ "ch_world_events.13.b": {
+  "en": "Clear the quarter.",
+  "ja": "地区を一掃する。"
+ },
+ "ch_world_events.13.d": {
+  "en": "The grounds for the [ROOT.GetCountry.GetCustom('ch_we_event_name')] are to stand where several thousand people live. They have been offered little to leave and have refused it. Their case is now in the foreign press, alongside drawings of the halls that will replace their streets.",
+  "ja": "[ROOT.GetCountry.GetCustom('ch_we_event_name')]の会場は、数千人が暮らす場所に建てられることになっています。立ち退きにわずかな補償しか提示されず、住民はそれを拒みました。彼らの訴えは今や外国の新聞に載り、彼らの通りに取って代わる展示館の図面と並べられています。"
+ },
+ "ch_world_events.13.f": {
+  "en": "Remarks heard in the quarter that is to be cleared.\\n\\n\\\"The notice gives us sixty days. My mother has lived in this house for sixty years.\\\"\\n\\n\\\"They offered me the price of the bricks. I sell from this doorway. Where is the doorway in their offer?\\\"\\n\\n\\\"A foreign gentleman came with a camera and asked us to stand by the well. He was very polite about it.\\\"\\n\\n\\\"I would go tomorrow for a fair sum and a room near the tram line. Nobody has asked me what a fair sum would be.\\\"",
+  "ja": "一掃される予定の地区で聞かれた声。\\n\\n「通知では60日だそうだ。うちの母は、この家に60年住んでいる。」\\n\\n「レンガの値段で買うと言われた。わしはこの戸口で商売をしている。向こうの話に、戸口はどこにあるんだ？」\\n\\n「外国の紳士がカメラを持ってきて、井戸のそばに立ってくれと言った。とても丁寧だった。」\\n\\n「相応の金と、市電の近くの部屋さえあれば、明日にでも出ていくよ。相応の金がいくらか、誰も私に聞いてくれないがね。」"
+ },
+ "ch_world_events.13.t": {
+  "en": "The Quarter in the Way",
+  "ja": "立ちはだかる地区"
+ },
+ "ch_world_events.14.a": {
+  "en": "Build it as drawn.",
+  "ja": "図面どおりに建てる。"
+ },
+ "ch_world_events.14.b": {
+  "en": "Keep the outline and trim the rest.",
+  "ja": "外形は残し、ほかは削る。"
+ },
+ "ch_world_events.14.d": {
+  "en": "The drawings for the centerpiece of the [ROOT.GetCountry.GetCustom('ch_we_event_name')] have been published abroad, and architects from three continents have written to praise them. Built as drawn, it would be the thing visitors remember. It would also cost a good deal more than the plain hall first planned.",
+  "ja": "[ROOT.GetCountry.GetCustom('ch_we_event_name')]の中心施設の図面が海外で公表され、3つの大陸の建築家たちが称賛の手紙を寄せました。図面どおりに建てれば、訪れる人々の記憶に残るものになるでしょう。ただし、当初計画した簡素な展示館よりはるかに費用がかさみます。"
+ },
+ "ch_world_events.14.f": {
+  "en": "\\\"I drew the building, minister, so let me explain what the journals abroad are praising and what it would cost you. The great hall stands on four feet and nothing else. There is not a column inside it, and a visitor at one end can see the whole of the other. That span needs steel of a quality we would have to order specially, and riggers who have done such work before. I can draw you a smaller hall with columns for a good deal less money. It would keep the rain off just as well, and the journals would not print it.\\\"",
+  "ja": "「私が設計したのですから、大臣、海外の雑誌が何を称賛し、それにいくらかかるのか、ご説明させてください。大広間は4本の脚だけで立ちます。内部には柱が1本もなく、一方の端にいる来場者が反対側の端まで見渡せます。そのスパンには特別に発注しなければならない品質の鋼材と、そうした仕事の経験がある鳶職人が要ります。柱のある小さな広間なら、はるかに安く設計できます。雨をしのぐ点では同じですが、雑誌が取り上げることはないでしょう。」"
+ },
+ "ch_world_events.14.t": {
+  "en": "A Design the World Admires",
+  "ja": "世界が賛美する設計"
+ },
+ "ch_world_events.2.d": {
+  "en": "The organizers of the Olympic Games have opened the contest to host the next ones. A host must promise a stadium, lodging for the athletes of every nation and order in its streets for a fortnight. In return its capital will be the one place every newspaper writes about.",
+  "ja": "五輪競技の主催者が、次回大会の開催地を決める選考を始めました。開催国は、競技場と、あらゆる国の選手のための宿舎、そして2週間にわたる街の秩序を約束しなければなりません。その見返りに、首都はすべての新聞が書き立てる唯一の場所となります。"
+ },
+ "ch_world_events.2.f": {
+  "en": "\\\"I ran for this country at the last Games, minister, and you asked what I saw there, so I will tell you. I saw a city that had been swept and painted for a year. Every signboard was in four languages. The boys who carried our bags knew the names of our runners. I lost my race, and I still talk about that fortnight more than about any race I won. People who had never heard of that city can now find it on a map. If you want to know what a stadium is worth, ask anyone who has stood in one that was not their own.\\\"",
+  "ja": "「前回の大会でこの国のために走りました、大臣。そこで何を見たかとお尋ねでしたので、お話しします。1年かけて掃き清められ、塗り直された街を見ました。看板はすべて4つの言語で書かれていました。荷物を運ぶ少年たちは、我々の選手の名前を知っていました。私はレースに負けましたが、勝ったどのレースよりも、あの2週間のことを今でも語ります。その街の名を聞いたこともなかった人々が、今では地図で見つけられます。競技場にどれほどの価値があるかを知りたければ、自国ではない競技場に立ったことのある人に尋ねてください。」"
+ },
+ "ch_world_events.2.t": {
+  "en": "Bids for the Olympic Games",
+  "ja": "五輪競技の開催地選考"
+ },
+ "ch_world_events.20.a": {
+  "en": "A triumph.",
+  "ja": "大成功だ。"
+ },
+ "ch_world_events.20.b": {
+  "en": "Admit it and apologize.",
+  "ja": "非を認めて謝罪する。"
+ },
+ "ch_world_events.20.c": {
+  "en": "Deny everything.",
+  "ja": "すべてを否定する。"
+ },
+ "ch_world_events.20.d": {
+  "en": "Let them march.",
+  "ja": "行進させておこう。"
+ },
+ "ch_world_events.20.d_empty": {
+  "en": "The [ROOT.GetCountry.GetCustom('ch_we_event_name')] opened to rows of empty seats. The countries that stayed away took their crowds and their correspondents with them, and those who came could not fill the gap. The ceremonies went ahead as planned.",
+  "ja": "[ROOT.GetCountry.GetCustom('ch_we_event_name')]は、空席の列の中で幕を開けました。参加を見送った国々は、観客と特派員を連れて去り、訪れた人々だけではその穴を埋められませんでした。式典は予定どおり行われました。"
+ },
+ "ch_world_events.20.d_protest": {
+  "en": "The world's correspondents came for the [ROOT.GetCountry.GetCustom('ch_we_event_name')] and found a march. Thousands have filled the avenue outside the grounds with their grievances against the government, knowing that for once they cannot be ignored.",
+  "ja": "世界の特派員たちは[ROOT.GetCountry.GetCustom('ch_we_event_name')]を取材しに来て、行進に出会いました。数千人が政府への不満を掲げて会場外の大通りを埋め尽くしており、今回ばかりは無視できないと分かっています。"
+ },
+ "ch_world_events.20.d_scandal": {
+  "en": "The [ROOT.GetCountry.GetCustom('ch_we_event_name')] will be remembered for the wrong reason. A result was bought, and the proof reached the papers before the closing ceremony. Our guests are asking whether the hosts knew.",
+  "ja": "[ROOT.GetCountry.GetCustom('ch_we_event_name')]は、不名誉な理由で記憶されることになるでしょう。結果が買収され、その証拠が閉会式の前に新聞に渡りました。来賓たちは、主催者が知っていたのかと問いただしています。"
+ },
+ "ch_world_events.20.d_triumph": {
+  "en": "The [ROOT.GetCountry.GetCustom('ch_we_event_name')] has gone better than its planners dared to hope. The crowds came, the trains ran and the foreign correspondents ran out of complaints. For a season our capital has been the center of the world, and the world has noticed.",
+  "ja": "[ROOT.GetCountry.GetCustom('ch_we_event_name')]は、計画者たちが期待した以上の成功を収めました。観客は詰めかけ、列車は走り、外国の特派員たちは不満の種を使い果たしました。この季節、我が国の首都は世界の中心となり、世界もそれに気づきました。"
+ },
+ "ch_world_events.20.e": {
+  "en": "Clear the avenue.",
+  "ja": "大通りを一掃する。"
+ },
+ "ch_world_events.20.f": {
+  "en": "The gates opened at eight. By nine the trams from the station were running full and coming back empty, and the stalls along the avenue had sold out of bread. A policeman at the main crossing gave directions in three languages and with his hands in several more. Inside the grounds the flags of the visiting countries hung in a row, and a boy went along beneath them reading out the names to his sister. In the press room the correspondents wrote with their coats still on, since the boy who carried their copy to the telegraph office would not wait.",
+  "ja": "門は8時に開いた。9時には、駅からの市電は満員で走り、空で戻ってきた。大通り沿いの屋台はパンが売り切れた。主要な交差点の警官は、3つの言語で、さらにいくつもの言語を身振りで交えて道を教えていた。会場の中では、来訪国の旗が一列に掲げられ、その下を少年が妹に国名を読み上げながら歩いていった。記者室では、特派員たちがコートを着たまま原稿を書いていた。原稿を電信局へ運ぶ少年が、待ってくれなかったからだ。"
+ },
+ "ch_world_events.20.g": {
+  "en": "The show goes on.",
+  "ja": "ショーは続く。"
+ },
+ "ch_world_events.20.t": {
+  "en": "The Year of the [ROOT.GetCountry.GetCustom('ch_we_event_name')]",
+  "ja": "[ROOT.GetCountry.GetCustom('ch_we_event_name')]の年"
+ },
+ "ch_world_events.3.d": {
+  "en": "The football federations have called for bids to stage the next World Cup. The tournament needs grounds in several cities and cameras in every one of them, since most of its audience will watch from another continent. The host's name will be spoken in every language for a month.",
+  "ja": "サッカー連盟が、次回のワールドカップの開催地を募集しています。大会には複数の都市の競技場と、そのすべてに置くカメラが必要です。観客の大半は別の大陸から観戦するからです。開催国の名は、1か月にわたってあらゆる言語で語られることになります。"
+ },
+ "ch_world_events.3.f": {
+  "en": "Remarks heard in the week the federations called for bids.\\n\\n\\\"We have four grounds that would do and two that would need new stands. The roads between them are another matter.\\\"\\n\\n\\\"The broadcasters want to know which hours the matches would be played. They have asked twice now.\\\"\\n\\n\\\"My brother says he will take his leave that month whoever hosts it, so it may as well be here.\\\"\\n\\n\\\"The hotels are for it. The treasury has not said anything yet.\\\"",
+  "ja": "連盟が開催地の募集を始めた週に聞かれた声。\\n\\n「使える競技場は4つ、新しい観客席が必要なのが2つある。ただ、競技場の間の道路はまた別の問題だ。」\\n\\n「放送局が、試合を何時に行うのか知りたがっている。これで2回目の問い合わせだ。」\\n\\n「兄は、どこが開催しようと、その月は休暇を取ると言っている。なら、ここでやればいい。」\\n\\n「ホテルは賛成だ。財務省はまだ何も言っていない。」"
+ },
+ "ch_world_events.3.t": {
+  "en": "Bids for the World Cup",
+  "ja": "ワールドカップの開催地選考"
+ },
+ "ch_world_events.5.a": {
+  "en": "To work.",
+  "ja": "仕事にかかる。"
+ },
+ "ch_world_events.5.b": {
+  "en": "Next time.",
+  "ja": "次の機会に。"
+ },
+ "ch_world_events.5.c": {
+  "en": "We will send our best.",
+  "ja": "最高の選手を送り込む。"
+ },
+ "ch_world_events.5.d": {
+  "en": "[SCOPE.sCountry('ch_we_winner').GetName] has been chosen to host the next [ROOT.GetCountry.GetCustom('ch_we_event_name')]. Its capital has four years to make ready.",
+  "ja": "次回の[ROOT.GetCountry.GetCustom('ch_we_event_name')]の開催国には[SCOPE.sCountry('ch_we_winner').GetName]が選ばれました。同国の首都には、準備のために4年が与えられています。"
+ },
+ "ch_world_events.5.d_lost": {
+  "en": "The vote went to [SCOPE.sCountry('ch_we_winner').GetName]. Our delegation came home with polite words and half of what the campaign cost. There will be another call.",
+  "ja": "投票は[SCOPE.sCountry('ch_we_winner').GetName]に軍配が上がりました。我が国の代表団は、丁寧な言葉と、誘致活動の費用の半分を持ち帰りました。また次の募集があるでしょう。"
+ },
+ "ch_world_events.5.d_won": {
+  "en": "The vote went our way. [SCOPE.sCountry('ch_we_winner').GetName] will host the [ROOT.GetCountry.GetCustom('ch_we_event_name')], and the first contracts were signed within the week. Four years is not long to build what we promised.",
+  "ja": "投票は我が国に有利に運びました。[SCOPE.sCountry('ch_we_winner').GetName]が[ROOT.GetCountry.GetCustom('ch_we_event_name')]を開催し、最初の契約は1週間以内に結ばれました。約束したものを築くのに、4年は長くありません。"
+ },
+ "ch_world_events.5.f": {
+  "en": "The delegates filed out of the hall a little after noon. The clerks were already taking the losing cities' models down from their stands and packing them in straw. One delegation stood on the steps having its photograph taken, with a crowd of reporters around it. The others went to find their coats. At the telegraph office across the square the queue ran out of the door, and the forms on the counter were used up before the first dozen men had sent their news home.",
+  "ja": "代表団は、正午を少し過ぎて会場から出てきた。係員たちはすでに、落選した都市の模型を台から外し、藁で包んでいた。ある代表団は階段の上で記者に囲まれて写真を撮られていた。ほかの代表団はコートを探しに行った。広場の向かいにある電信局では、行列が戸口からあふれ、カウンターの用紙は、最初の12人が本国に知らせを送る前になくなってしまった。"
+ },
+ "ch_world_events.5.t": {
+  "en": "A Host for the [ROOT.GetCountry.GetCustom('ch_we_event_name')]",
+  "ja": "[ROOT.GetCountry.GetCustom('ch_we_event_name')]の開催国"
+ },
+ "ch_world_events.call.a": {
+  "en": "We will not bid.",
+  "ja": "入札しない。"
+ },
+ "ch_world_events.call.b": {
+  "en": "Enter a modest bid.",
+  "ja": "控えめな額で入札する。"
+ },
+ "ch_world_events.call.c": {
+  "en": "Make a serious bid.",
+  "ja": "本腰を入れて入札する。"
+ },
+ "ch_world_events.call.d": {
+  "en": "Spare nothing.",
+  "ja": "出し惜しみはしない。"
+ },
  "colonial_stability_negative_event": {
   "en": "Colonial Crisis",
   "ja": "植民地危機"
@@ -3654,6 +3894,14 @@
  "colonial_stability_positive_event_desc": {
   "en": "Recent events have improved the stability of our colonial holdings.",
   "ja": "最近の出来事が、植民地領の安定を高めました。"
+ },
+ "concept_ch_world_event": {
+  "en": "World Event",
+  "ja": "世界的イベント"
+ },
+ "concept_ch_world_event_desc": {
+  "en": "The World Events are the World's Fair, the Olympic Games and the World Cup. Each is awarded by a draw among the countries that bid [concept_ch_soft_power] for it, and held about four years later.\\n\\nA larger bid, a larger share of world [concept_cultural_pull] and [concept_ch_fit] in the event's specialties raise a bidder's chance. Infamy lowers it, and so does having hosted the event in the last twenty years. A loser gets half its bid back.\\n\\nThe winner pays a sum at once and a weekly cost while it builds. Its year adds 15 raw Cultural Pull, less after boycotts and setbacks, and that fades over about eight years.",
+  "ja": "世界的イベントとは、万国博覧会、五輪競技、ワールドカップを指します。各イベントは、[concept_ch_soft_power]を入札した国々の中から抽選で開催国が決まり、約4年後に開催されます。\\n\\n入札額が大きいほど、世界の[concept_cultural_pull]に占めるシェアが大きいほど、そしてイベントの得意分野における[concept_ch_fit]が高いほど、入札国の当選確率は上がります。悪名は確率を下げ、過去20年以内に同じイベントを開催していた場合も下がります。落選した国には入札額の半分が戻ります。\\n\\n当選国はすぐに一定額を支払い、建設期間中は毎週の費用を負担します。その年は素点の文化的引力が15加わりますが、ボイコットや失敗があるとその分減り、約8年かけて薄れていきます。"
  },
  "covert_warfare.1.a": {
   "en": "Recall our operatives and apologize through back-channels",
@@ -4771,6 +5019,74 @@
   "en": "What the Empire Left",
   "ja": "帝国が残したもの"
  },
+ "decolonization_events.23.a": {
+  "en": "They are citizens like anyone else.",
+  "ja": "彼らも他の者と同じ市民だ。"
+ },
+ "decolonization_events.23.a_tt": {
+  "en": "Those who stayed keep their homes, their land and their work.",
+  "ja": "残った人々は、家、土地、仕事を保つ。"
+ },
+ "decolonization_events.23.b": {
+  "en": "The land goes back to our people.",
+  "ja": "土地は我が国民に返る。"
+ },
+ "decolonization_events.23.b_tt": {
+  "en": "About half of the [SCOPE.sCountry('decolonizing_parent').GetAdjective] people still here leave for [SCOPE.sCountry('decolonizing_parent').GetName], and half of those who arrive there arrive as radicals.",
+  "ja": "いまだに残る[SCOPE.sCountry('decolonizing_parent').GetAdjective]の人々のおよそ半数が[SCOPE.sCountry('decolonizing_parent').GetName]へ去り、そこに到着する者の半数は急進派として到着する。"
+ },
+ "decolonization_events.23.c": {
+  "en": "Each family may choose its citizenship.",
+  "ja": "各家族が国籍を選べる。"
+ },
+ "decolonization_events.23.c_tt": {
+  "en": "About one in five of the [SCOPE.sCountry('decolonizing_parent').GetAdjective] people still here choose to leave for [SCOPE.sCountry('decolonizing_parent').GetName], and half of those who arrive there arrive as radicals.",
+  "ja": "いまだに残る[SCOPE.sCountry('decolonizing_parent').GetAdjective]の人々のおよそ5人に1人が[SCOPE.sCountry('decolonizing_parent').GetName]へ去ることを選び、そこに到着する者の半数は急進派として到着する。"
+ },
+ "decolonization_events.23.d": {
+  "en": "[ROOT.GetCountry.MakeScope.Var('decol_exodus_left').GetValue|Kv] [SCOPE.sCountry('decolonizing_parent').GetAdjective] settlers left with the old administration. [ROOT.GetCountry.MakeScope.Var('decol_exodus_stayed').GetValue|Kv] are still here: farmers on the best land in the valleys, the doctors and engineers, the owners of half the shops in the capital. Some were born here and know no other home. Our own people did not fight and wait for independence so that the same families could keep the same land. Others in the government say that the country cannot run its hospitals and railways without them this year or next.",
+  "ja": "[ROOT.GetCountry.MakeScope.Var('decol_exodus_left').GetValue|Kv]人の[SCOPE.sCountry('decolonizing_parent').GetAdjective]の入植者が、旧行政府とともに去りました。[ROOT.GetCountry.MakeScope.Var('decol_exodus_stayed').GetValue|Kv]人は今もここにいます。谷間の最良の土地を耕す農民、医師や技師、首都の商店の半数の持ち主たちです。ここで生まれ、ほかに故郷を知らない者もいます。我が国民は、同じ家族が同じ土地を保つために戦い、独立を待ち続けたのではありません。一方、政府内の別の者たちは、今年も来年も、彼らなしでは病院や鉄道を動かせないと言っています。"
+ },
+ "decolonization_events.23.f": {
+  "en": "\\\"My grandfather cleared this farm, and I have never seen [SCOPE.sCountry('decolonizing_parent').GetName]. They tell me I am going home. Which home is that?\\\"",
+  "ja": "「祖父がこの農場を切り開きました。私は[SCOPE.sCountry('decolonizing_parent').GetName]を見たこともありません。それなのに、故郷に帰るのだと言われます。いったいどの故郷のことですか？」"
+ },
+ "decolonization_events.23.t": {
+  "en": "Those Who Stayed",
+  "ja": "残った人々"
+ },
+ "decolonization_events.26.a": {
+  "en": "We owe them nothing.",
+  "ja": "彼らに借りはない。"
+ },
+ "decolonization_events.26.a_tt": {
+  "en": "We no longer owe [SCOPE.sCountry('decol_patron').GetName] a favor, and it will not forgive us.",
+  "ja": "我が国はもはや[SCOPE.sCountry('decol_patron').GetName]に恩義を負わず、同国は我が国を許さない。"
+ },
+ "decolonization_events.26.b": {
+  "en": "Their own colonies deserve what we won.",
+  "ja": "彼らの植民地こそ、我々が勝ち取ったものにふさわしい。"
+ },
+ "decolonization_events.26.c": {
+  "en": "They stood with us when no one else would.",
+  "ja": "誰も味方しなかったとき、彼らは我々と共に立った。"
+ },
+ "decolonization_events.26.c_tt": {
+  "en": "We still owe [SCOPE.sCountry('decol_patron').GetName] a favor, and we keep its friendship.",
+  "ja": "我が国は引き続き[SCOPE.sCountry('decol_patron').GetName]に恩義を負い、同国との友好を保つ。"
+ },
+ "decolonization_events.26.d": {
+  "en": "When we fought for our freedom, [SCOPE.sCountry('decol_patron').GetName] sent us rifles and money, and we promised not to forget it. Its ambassador has come to remind us. But [SCOPE.sCountry('decol_patron').GetName] wants a world that looks nothing like the one we want to build, and many of our officers and writers now say its help was never a gift. It was an investment, and the bill has come due.",
+  "ja": "我々が自由のために戦ったとき、[SCOPE.sCountry('decol_patron').GetName]は小銃と資金を送ってくれました。我々は、その恩を忘れないと約束しました。同国の大使が、それを思い出させに訪れています。しかし[SCOPE.sCountry('decol_patron').GetName]が望む世界は、我々が築こうとする世界とはまるで異なります。多くの将校や作家は、今や、その援助は決して贈り物ではなかったと言っています。それは投資であり、請求書の期限が来たのです。"
+ },
+ "decolonization_events.26.f": {
+  "en": "They armed us to weaken our old masters, not to see us free.",
+  "ja": "彼らが我々に武器を与えたのは、旧宗主を弱らせるためであって、我々の自由のためではなかった。"
+ },
+ "decolonization_events.26.t": {
+  "en": "The Patron's Price",
+  "ja": "後ろ盾の代償"
+ },
  "decolonization_events.3.a": {
   "en": "Withdraw our forces and recognize independence.",
   "ja": "軍を撤退させ、独立を承認する。"
@@ -4891,13 +5207,17 @@
   "en": "Proceed with the orderly withdrawal.",
   "ja": "秩序ある撤退を進める。"
  },
+ "decolonization_events.401.a_tt": {
+  "en": "[SCOPE.sState('decolonization_target_state').GetName] goes now. Every three months after it, the next territory goes, the least loyal first, until none is left. A territory that has left our hands or can no longer be released by then is passed over.",
+  "ja": "[SCOPE.sState('decolonization_target_state').GetName]がまず離れます。その後は3か月ごとに次の領土が、最も忠誠心の低いものから順に離れ、最後の1つまで続きます。その時点までに我が国の手を離れたか、もう解放できなくなった領土は飛ばされます。"
+ },
  "decolonization_events.401.b": {
   "en": "Reconsider. The empire stays as it is.",
   "ja": "再考する。帝国は現状のままとする。"
  },
  "decolonization_events.401.d": {
-  "en": "The government has drawn up a schedule for releasing every territory we hold: all [ROOT.GetVariable('decolonization_planned_count').GetValue] of them, beginning with the largest, [SCOPE.sState('decolonization_target_state').GetName]. Each will form a new nation with the neighboring states of ours where its people are at home. Once we proceed, the releases cannot be undone.",
-  "ja": "政府は、保有するすべての領土を解放する日程を作成しました。対象は[ROOT.GetVariable('decolonization_planned_count').GetValue]か所すべてで、最大の[SCOPE.sState('decolonization_target_state').GetName]から始めます。各領土は、その住民が母国とする我が国の隣接州とともに新たな国を形成します。実行に移せば、解放を取り消すことはできません。"
+  "en": "The government has drawn up a schedule for releasing every territory we hold: all [ROOT.GetVariable('decolonization_planned_count').GetValue] of them, one every three months, beginning with the least loyal, [SCOPE.sState('decolonization_target_state').GetName]. Each will form a new nation with the neighboring states of ours where its people are at home. Once we proceed, the releases cannot be undone.",
+  "ja": "政府は、保有するすべての領土を解放する日程を作成しました。対象は[ROOT.GetVariable('decolonization_planned_count').GetValue]か所すべてで、3か月に1か所ずつ、最も忠誠心の低い[SCOPE.sState('decolonization_target_state').GetName]から始めます。各領土は、その住民が母国とする我が国の隣接州とともに新たな国を形成します。実行に移せば、解放を取り消すことはできません。"
  },
  "decolonization_events.401.f": {
   "en": "The colonial administration's instructions to every governor, sent with the schedule of releases:\\n\\nThe handover in each territory takes place on the date in the schedule and not before, so that no territory's leaders can say another was favored.\\nThe treasury of each territory is counted in front of the incoming government's representatives and handed over with the count signed by both sides, so that neither can dispute it later.\\nOfficials who wish to stay in the new government's service may do so. Their pensions will be paid from here either way, because they earned them in ours.\\nThe records of the police and the courts come home under seal. Copies of the land and birth registers stay behind, because the new governments will need them on their first day.\\nEach governor leaves after the handover, not before, so that someone with authority is present until it is complete.",
@@ -4930,6 +5250,14 @@
  "decolonization_events.402.d_region": {
   "en": "The file on [SCOPE.sState('decol_offer_state').GetName] has come up from our colonial administration. Its leaders want a date, and our governors want an answer. If it goes, its [SCOPE.sCulture('culture_for_region_1').GetName] people form the new nation, and it takes with it every neighboring state of ours where they are at home: [ROOT.GetVariable('decolonization_region_1_count').GetValue|0] states in all.\\n\\nWe can grant it independence by our own act, or, if its people and our government are ready to negotiate, seat its leaders at a round table and agree the handover with them.",
   "ja": "[SCOPE.sState('decol_offer_state').GetName]に関する書類が、植民地行政府から上がってきました。同地の指導者たちは日付を求め、総督たちは答えを求めています。手放すのであれば、[SCOPE.sCulture('culture_for_region_1').GetName]の人々が新国家を形成し、その住民が母国とする我が国の隣接州すべて、合計[ROOT.GetVariable('decolonization_region_1_count').GetValue|0]州も共に離れることになります。\\n\\n我々は自らの決定で独立を認めることもできますし、住民と我が政府に交渉の用意があるならば、指導者たちを円卓に迎えて引き渡しを取り決めることもできます。"
+ },
+ "decolonization_events.402.e": {
+  "en": "Offer it home rule under our protection.",
+  "ja": "我が国の保護下で内政自治を与える。"
+ },
+ "decolonization_events.402.e_tt": {
+  "en": "[SCOPE.sState('decol_offer_state').GetName] governs itself as our protectorate. It still counts as a colonial subject, so our Colonial Empire runs on and its pressure falls on the new government. Our own people there stay.",
+  "ja": "[SCOPE.sState('decol_offer_state').GetName]は、我が国の保護国として自らを統治する。なお植民地従属国として数えられるため、植民地帝国は存続し、その圧力は新政府にかかる。現地の我が国民は残る。"
  },
  "decolonization_events.402.f": {
   "en": "\\\"Our district officers in [SCOPE.sState('decol_offer_state').GetName] have been asked the same question in every village for months,\\\" the head of the colonial administration told the council. \\\"When. They have run out of ways to say that the capital has not decided.\\\"\\n\\n\\\"Then the capital should decide on its own timetable, not the villages'. A date given because people shouted for it teaches them to shout for the next thing.\\\"\\n\\n\\\"A date given late teaches them that shouting is all that works. I have their leaders' letters here. They are still polite, and I would like to answer them while they are.\\\"\\n\\n\\\"Answer them, then. Tell them the government will decide within the month, and that whatever it decides, their leaders will hear it from us before they read it anywhere else.\\\"",
@@ -5343,6 +5671,10 @@
   "en": "#header A war of independence#!\\nThe rebels form as a nation, with the territory and every neighboring state of ours where their people are at home. The next day they open a [concept_diplomatic_play] against us, and some three weeks later we are at war to take it back. Holding their land does not end the war: they must capitulate, or a peace leaves them free. Each month it drains [concept_colonial_stability], our [concept_legitimacy] falls the longer it runs, and the great powers take sides. Win, and the territory is ours again and quiet for ten years. Lose, and it leaves on the worst terms.",
   "ja": "#header 独立戦争#!\\n反乱勢力は、その領土と、住民が母国とする我が国の隣接州すべてとともに国家を形成する。翌日、彼らは我々に対して[concept_diplomatic_play]を開始し、約3週間後に我々は領土を奪還するため戦争状態に入る。彼らの土地を占領しても戦争は終わらない。降伏させるか、和平によって彼らが自由になるかのいずれかである。戦争の間、毎月[concept_colonial_stability]が削られ、長引くほど我々の[concept_legitimacy]は低下し、列強は陣営を選ぶ。勝てば領土は再び我々のものとなり、10年間は静穏が保たれる。負ければ、最悪の条件で領土は離れる。"
  },
+ "decolonization_events.70.c_wave_tt": {
+  "en": "Our empire has just collapsed: we cannot hold its territories by force",
+  "ja": "我が帝国は崩壊したばかりであり、力ずくで領土を保つことはできない"
+ },
  "decolonization_events.70.d": {
   "en": "A congress in [SCOPE.sState('decol_iw_territory').GetName] has declared independence and named a provisional government. [SCOPE.sCulture('decol_iw_culture').GetName] fighters hold the countryside outside our garrison towns, and the congress has sent word to our capital that it will discuss the date of our withdrawal and nothing else.\\n\\nWe can let it go, negotiate the handover with those who signed the declaration, or send the army to put it down.",
   "ja": "[SCOPE.sState('decol_iw_territory').GetName]の議会が独立を宣言し、臨時政府を樹立しました。[SCOPE.sCulture('decol_iw_culture').GetName]の戦闘員が、我々の守備隊が置かれた町の外の農村部を押さえており、議会は我が首都に、我々の撤退の日付以外は協議しないと伝えてきました。\\n\\n我々は手放すことも、宣言に署名した者たちと引き渡しを交渉することも、軍を送って鎮圧することもできます。"
@@ -5358,6 +5690,14 @@
  "decolonization_events.70.f": {
   "en": "To the colonial administration and to the government it answers to, from the national congress of [SCOPE.sState('decol_iw_territory').GetName]. The congress, meeting with delegates from every district, has today declared this territory independent and appointed a provisional government until elections can be held. The officials of the colonial administration may leave with their families and their property. Its soldiers may leave with their personal arms, by routes the provisional government will name. Our delegates are ready to meet yours to settle the date and the terms of the withdrawal. They have no authority to discuss anything else, and they will not attend any meeting at which independence itself is put in question.",
   "ja": "植民地行政府、およびそれが責任を負う政府へ、[SCOPE.sState('decol_iw_territory').GetName]国民会議より。会議は全地区の代表を迎えて開催され、本日、この領土の独立を宣言し、選挙が行われるまでの臨時政府を任命した。植民地行政府の官吏は、家族と財産を伴って退去してよい。兵士は、臨時政府が指定する経路により、個人の武器を携えて退去してよい。我が代表団は、撤退の日付と条件を取り決めるため、貴国の代表団との会談に応じる用意がある。それ以外のことを協議する権限はなく、独立そのものを問う会合には一切出席しない。"
+ },
+ "decolonization_events.70.g": {
+  "en": "Offer them home rule under our flag.",
+  "ja": "我が国旗の下で内政自治を与える。"
+ },
+ "decolonization_events.70.g_tt": {
+  "en": "The provisional government rules [SCOPE.sState('decol_iw_territory').GetName] as our protectorate. It still counts as a colonial subject, so our Colonial Empire runs on and its pressure falls on the new government. Our own people there stay.",
+  "ja": "臨時政府は、我が国の保護国として[SCOPE.sState('decol_iw_territory').GetName]を統治する。なお植民地従属国として数えられるため、植民地帝国は存続し、その圧力は新政府にかかる。現地の我が国民は残る。"
  },
  "decolonization_events.70.t": {
   "en": "Declaration in [SCOPE.sState('decol_iw_territory').GetName]",
@@ -5418,6 +5758,10 @@
  "decolonization_events.74.b_arms_tt": {
   "en": "With ours, their Foreign Arms give #v [ROOT.GetCountry.MakeScope.Var('decol_iw_offer_with').GetValue|+%0]#! offense and defense, up from #v [ROOT.GetCountry.MakeScope.Var('decol_iw_offer_now').GetValue|+%0]#!. A great power's arms count by its economy against [SCOPE.sCountry('decol_iw_gp_metropole').GetName]'s, from ×0.25 to ×4, and ours count #v ×[ROOT.GetCountry.MakeScope.Var('decol_iw_offer_weight').GetValue|2]#!. Each adds less than the last, with no limit.",
   "ja": "我々の分が加わると、彼らの外国からの武器は攻撃と防御に#v [ROOT.GetCountry.MakeScope.Var('decol_iw_offer_with').GetValue|+%0]#!を与える（現在は#v [ROOT.GetCountry.MakeScope.Var('decol_iw_offer_now').GetValue|+%0]#!）。列強の武器は、[SCOPE.sCountry('decol_iw_gp_metropole').GetName]の経済との比較で、×0.25から×4まで数えられ、我々の分は#v ×[ROOT.GetCountry.MakeScope.Var('decol_iw_offer_weight').GetValue|2]#!として数えられる。加えるごとに効果は小さくなるが、上限はない。"
+ },
+ "decolonization_events.74.b_stake_tt": {
+  "en": "If they win, they will owe us a favor and remember who armed them, more warmly if their politics are close to ours. If their politics turn against ours, they may one day turn against us. Whoever wins, the arms we send outlast the war: crime and unrest rise in their land and the lands beside it for years, the more so the more we send.",
+  "ja": "彼らが勝てば、我が国に恩義を負い、誰が武器を与えたかを覚えている。政治的に我が国に近いほど、その思いは強い。政治的に我が国と対立するようになれば、いつか我が国に牙をむくかもしれない。誰が勝つにせよ、送った武器は戦争より長く残る。送る量が多いほど、その国とその周辺の国で、犯罪と不安が何年も高まる。"
  },
  "decolonization_events.74.b_tt": {
   "en": "#header Arms for the rebels#!\\nWhile the war lasts, they fight harder and their resolve holds, and we pay them a sum from our [concept_treasury] each month.",
@@ -5991,9 +6335,13 @@
   "en": "Brace for the heat.",
   "ja": "暑さに備えよ。"
  },
+ "environmentalism_events.24.a_tt": {
+  "en": "The cost comes through #b Climate Dislocation#!, which grows with the gap and eases as we adapt to the warmer climate.",
+  "ja": "その代償は#b 気候の乱れ#!を通じて現れ、差が開くほど大きくなり、温暖化した気候に適応するにつれて和らぐ。"
+ },
  "environmentalism_events.24.d": {
-  "en": "No country is flying aerosols into the stratosphere anymore. The haze will thin within months, and the #v [SCOPE.GetRootScope.ScriptValue('gw_aerosol_mask')|2]#! °C of warming it was hiding will return far faster than the world warmed the first time. In [ROOT.GetCountry.GetName], farmers and engineers must prepare in a few years for a change that the first warming took decades to bring.",
-  "ja": "もはやどの国も成層圏にエアロゾルを散布していません。霞は数か月で薄れ、それが隠していた#v [SCOPE.GetRootScope.ScriptValue('gw_aerosol_mask')|2]#! °Cの温暖化は、世界が最初に暖まったときよりはるかに速く戻ってきます。[ROOT.GetCountry.GetName]の農家と技師は、最初の温暖化が数十年かけてもたらした変化に、数年で備えなければなりません。"
+  "en": "The haze that was cooling the world is thinning faster than our farms and towns can follow it back. The warming it was hiding is returning within a few years, and [ROOT.GetCountry.GetName] is now #v [ROOT.GetCountry.MakeScope.ScriptValue('gw_dislocation_gap')|2] °C#! warmer than the climate it is built for. The first warming took decades to come; this one is arriving in a few seasons.",
+  "ja": "世界を冷やしていた霞は、我が国の農地や町が追いつけない速さで薄れています。霞が隠していた温暖化は数年のうちに戻り、[ROOT.GetCountry.GetName]は今や、国が前提としてきた気候より#v [ROOT.GetCountry.MakeScope.ScriptValue('gw_dislocation_gap')|2] °C#!暖かくなっています。最初の温暖化は数十年かけて訪れましたが、今回はわずか数シーズンで到来しつつあります。"
  },
  "environmentalism_events.24.f": {
   "en": "The old farmer had kept a sky diary since she was a girl: one word each morning for the color of the sky. For years the word had been white. This season she had begun writing blue again. She showed the pages to her grandson when he came out from the town, and he said that blue was good, surely. \\\"Blue is what it was before they put the haze up,\\\" she told him. \\\"The heat the haze was keeping off is still up there, and now it is coming down all at once. Help me move the seedlings into the shade house.\\\"",
@@ -9215,6 +9563,10 @@
   "en": "[SCOPE.sCountry('target_country').GetName] is a subject of [SCOPE.sCountry('irr_target_overlord').GetName]. Therefore, if [SCOPE.sCountry('target_country').GetName] agrees to cede [SCOPE.sState('irr_demanded_state').GetName], [SCOPE.sCountry('irr_target_overlord').GetName] must agree as well. If [SCOPE.sCountry('irr_target_overlord').GetName] forbids the cession, we will open a diplomatic play to take [SCOPE.sState('irr_demanded_state').GetName] by force.",
   "ja": "[SCOPE.sCountry('target_country').GetName]は[SCOPE.sCountry('irr_target_overlord').GetName]の従属国です。そのため、[SCOPE.sCountry('target_country').GetName]が[SCOPE.sState('irr_demanded_state').GetName]の割譲に同意した場合でも、[SCOPE.sCountry('irr_target_overlord').GetName]の同意が必要です。[SCOPE.sCountry('irr_target_overlord').GetName]が割譲を禁じた場合、我々は外交戦を開始し、[SCOPE.sState('irr_demanded_state').GetName]を力ずくで奪います。"
  },
+ "irredentism.1.c.own_subject_tt": {
+  "en": "[SCOPE.sCountry('target_country').GetName] is our subject and will be asked to cede [SCOPE.sState('irr_demanded_state').GetName]. If [SCOPE.sCountry('target_country').GetName] refuses, its [concept_liberty_desire] rises, and we then choose whether to compel the cession or to let the refusal stand.",
+  "ja": "[SCOPE.sCountry('target_country').GetName]は我が国の従属国であり、[SCOPE.sState('irr_demanded_state').GetName]の割譲を求められる。[SCOPE.sCountry('target_country').GetName]が拒否すれば、その[concept_liberty_desire]が高まり、そのうえで我が国が、割譲を強いるか、拒否をそのまま認めるかを選ぶ。"
+ },
  "irredentism.1.c.tt": {
   "en": "[SCOPE.sCountry('target_country').GetName] will be asked to return [SCOPE.sState('irr_demanded_state').GetName]. If they refuse, we will open a diplomatic play to take it by force",
   "ja": "[SCOPE.sCountry('target_country').GetName]に[SCOPE.sState('irr_demanded_state').GetName]の返還を求める。拒否された場合、外交戦を開始して力ずくで奪う"
@@ -9387,9 +9739,45 @@
   "en": "[SCOPE.sCountry('irr_unifier').GetName] Moves Against [SCOPE.sCountry('target_country').GetName]",
   "ja": "[SCOPE.sCountry('irr_unifier').GetName]が[SCOPE.sCountry('target_country').GetName]に迫る"
  },
+ "irredentism.17.a": {
+  "en": "Compel the cession",
+  "ja": "割譲を強いる"
+ },
+ "irredentism.17.b": {
+  "en": "Let the refusal stand",
+  "ja": "拒否を認める"
+ },
+ "irredentism.17.b.last_state_tt": {
+  "en": "[SCOPE.sState('irr_demanded_state').GetName] is the last state of [SCOPE.sCountry('target_country').GetName]. Therefore we cannot compel its cession.",
+  "ja": "[SCOPE.sState('irr_demanded_state').GetName]は[SCOPE.sCountry('target_country').GetName]の最後の州である。したがって、その割譲を強いることはできない。"
+ },
+ "irredentism.17.b.tt": {
+  "en": "[SCOPE.sCountry('target_country').GetName] keeps [SCOPE.sState('irr_demanded_state').GetName].",
+  "ja": "[SCOPE.sCountry('target_country').GetName]は[SCOPE.sState('irr_demanded_state').GetName]を保つ。"
+ },
+ "irredentism.17.d": {
+  "en": "[SCOPE.sCountry('target_country').GetName], our subject, has refused our demand for [SCOPE.sState('irr_demanded_state').GetName]. We cannot open a diplomatic play against our own subject, so the refusal comes back to us. If we compel the cession, [SCOPE.sState('irr_demanded_state').GetName] passes to us at once, and [SCOPE.sCountry('target_country').GetName] will resent it. If we let the refusal stand, [SCOPE.sCountry('target_country').GetName] keeps the state.",
+  "ja": "我が国の従属国である[SCOPE.sCountry('target_country').GetName]が、[SCOPE.sState('irr_demanded_state').GetName]に対する我が国の要求を拒否しました。我が国は自らの従属国に対して外交戦を起こすことはできないため、拒否は我が国に差し戻されます。割譲を強いれば、[SCOPE.sState('irr_demanded_state').GetName]は直ちに我が国のものとなりますが、[SCOPE.sCountry('target_country').GetName]はそれを恨むでしょう。拒否を認めれば、[SCOPE.sCountry('target_country').GetName]がその州を保ちます。"
+ },
+ "irredentism.17.f": {
+  "en": "The envoy of [SCOPE.sCountry('target_country').GetName], to our foreign minister:\\n\\n\\\"My government has read your note and declines it. The people of [SCOPE.sState('irr_demanded_state').GetName] are of your nation and of ours. They are divided on the question, and those who wish to stay under our government have asked us not to sign. We ask that the demand be withdrawn.\\\"",
+  "ja": "[SCOPE.sCountry('target_country').GetName]の使節より、我が国の外務大臣へ。\\n\\n「我が政府は貴国の覚書を読み、これを辞退いたします。[SCOPE.sState('irr_demanded_state').GetName]の人々は、貴国の民であり、我が国の民でもあります。この問題について彼らの意見は分かれており、我が政府のもとにとどまることを望む者たちは、署名しないよう我々に求めました。要求の撤回をお願いいたします。」"
+ },
+ "irredentism.17.lapsed_tt": {
+  "en": "The demand has lapsed. [SCOPE.sCountry('target_country').GetName] is no longer our subject, or [SCOPE.sState('irr_demanded_state').GetName] has changed hands.",
+  "ja": "要求は失効しました。[SCOPE.sCountry('target_country').GetName]がもはや我々の従属国でないか、[SCOPE.sState('irr_demanded_state').GetName]の領有者が変わっています。"
+ },
+ "irredentism.17.t": {
+  "en": "[SCOPE.sCountry('target_country').GetName] Refuses to Cede [SCOPE.sState('irr_demanded_state').GetName]",
+  "ja": "[SCOPE.sCountry('target_country').GetName]が[SCOPE.sState('irr_demanded_state').GetName]の割譲を拒否"
+ },
  "irredentism.2.a": {
   "en": "Refuse. They will have to take it by force.",
   "ja": "拒否する。奪いたければ力ずくで来るがいい。"
+ },
+ "irredentism.2.a.overlord_tt": {
+  "en": "[SCOPE.sCountry('irr_unifier').GetName] will decide whether to take [SCOPE.sState('irr_demanded_state').GetName] against our will or to let our refusal stand.",
+  "ja": "[SCOPE.sCountry('irr_unifier').GetName]が、我が国の意に反して[SCOPE.sState('irr_demanded_state').GetName]を取るか、我が国の拒否をそのまま認めるかを決める。"
  },
  "irredentism.2.a.tt": {
   "en": "[SCOPE.sCountry('irr_unifier').GetName] will open a diplomatic play to seize [SCOPE.sState('irr_demanded_state').GetName] by force",
@@ -9406,6 +9794,10 @@
  "irredentism.2.d": {
   "en": "[SCOPE.sCountry('irr_unifier').GetName], which shares a culture with us, has formally demanded that we hand over [SCOPE.sState('irr_demanded_state').GetName], where people of that culture live. If we cede the state, it passes to [SCOPE.sCountry('irr_unifier').GetName] without a war. If we refuse, [SCOPE.sCountry('irr_unifier').GetName] will open a diplomatic play to take it.",
   "ja": "我々と文化を共有する[SCOPE.sCountry('irr_unifier').GetName]が、その文化の人々が暮らす[SCOPE.sState('irr_demanded_state').GetName]の引き渡しを正式に要求してきました。この州を割譲すれば、戦争なしに[SCOPE.sCountry('irr_unifier').GetName]へ移ります。拒否すれば、[SCOPE.sCountry('irr_unifier').GetName]は外交戦を開始してこれを奪うでしょう。"
+ },
+ "irredentism.2.d_overlord": {
+  "en": "[SCOPE.sCountry('irr_unifier').GetName], our overlord, which shares a culture with us, has formally demanded that we hand over [SCOPE.sState('irr_demanded_state').GetName], where people of that culture live. If we cede the state, it passes to [SCOPE.sCountry('irr_unifier').GetName] by agreement. If we refuse, [SCOPE.sCountry('irr_unifier').GetName] must decide whether to take the state against our will or to let our refusal stand.",
+  "ja": "我が国と文化を共有する宗主国の[SCOPE.sCountry('irr_unifier').GetName]が、その文化の人々が暮らす[SCOPE.sState('irr_demanded_state').GetName]の引き渡しを正式に要求してきました。州を割譲すれば、合意のもとで[SCOPE.sCountry('irr_unifier').GetName]のものとなります。拒否すれば、[SCOPE.sCountry('irr_unifier').GetName]は、我が国の意に反して州を取るか、我が国の拒否をそのまま認めるかを決めなければなりません。"
  },
  "irredentism.2.f": {
   "en": "To the government of [ROOT.GetCountry.GetName], from the government of [SCOPE.sCountry('irr_unifier').GetName]. The people of [SCOPE.sState('irr_demanded_state').GetName] are of our nation. They speak our language and keep our customs, and the land they live on is part of our homeland. We ask that [SCOPE.sState('irr_demanded_state').GetName] be transferred to our government by agreement, and we are ready to discuss the terms of the transfer and the rights of those who live there who are not of our nation. If it is not transferred by agreement, we will press our claim by other means. We await your reply.",
@@ -16235,6 +16627,10 @@
   "en": "Keep the crews at their posts.",
   "ja": "要員を持ち場に留める。"
  },
+ "nuclear_weapon_events.35.a_place_tt": {
+  "en": "We can place #v [ROOT.GetCountry.MakeScope.ScriptValue('nd_mf_free_levels_left')|0]#! [concept_missile_field] levels at no cost, ready at once, with Build Level on a state's Overview",
+  "ja": "州の概要画面の「レベル建設」で、#v [ROOT.GetCountry.MakeScope.ScriptValue('nd_mf_free_levels_left')|0]#!レベルの[concept_missile_field]を無償で、直ちに準備の整った状態で配置できる"
+ },
  "nuclear_weapon_events.35.b": {
   "en": "Have our planners work out what this means for us.",
   "ja": "これが我が国にとって何を意味するか、立案者に検討させる。"
@@ -16246,6 +16642,10 @@
  "nuclear_weapon_events.35.d_own_held": {
   "en": "Our first intercontinental missiles are in their silos. A warhead launched from one can reach any country in the world, and with warheads in silos our arsenal is harder to destroy in a first strike. The program's focus returns to warheads, but while our arsenal is at its ceiling the program builds none. Our rivals, our neighbors and every country thought to hold nuclear weapons will hear of the missiles within a week.",
   "ja": "我が国初の大陸間ミサイルが、サイロに配備されました。ここから発射された弾頭は世界のどの国にも到達でき、弾頭がサイロにあることで、我が国の核戦力は先制攻撃で破壊されにくくなります。計画の重点は弾頭に戻りますが、保有数が上限にあるかぎり、計画は何も製造しません。我が国のライバル、近隣諸国、核兵器を保有するとみられるすべての国は、1週間以内にこのミサイルについて知るでしょう。"
+ },
+ "nuclear_weapon_events.35.d_own_place": {
+  "en": "Our first intercontinental missiles are built, and the silos for them are ours to site. A warhead launched from one can reach any country in the world, and with warheads in silos our arsenal is harder to destroy in a first strike, but none can fly until a [concept_missile_field] stands. The program's focus returns to warheads. Our rivals, our neighbors and every country thought to hold nuclear weapons will hear of the missiles within a week.",
+  "ja": "我が国初の大陸間ミサイルが完成し、そのサイロの設置場所は我々に委ねられています。サイロから発射された弾頭は世界のどの国にも届き、弾頭をサイロに収めれば、我が国の兵器庫は先制攻撃でも破壊されにくくなりますが、[concept_missile_field]が整うまでは1発も飛べません。計画の重点は弾頭に戻ります。我が国の敵、隣国、そして核兵器を保有するとみなされるすべての国が、1週間以内にこのミサイルのことを知るでしょう。"
  },
  "nuclear_weapon_events.35.d_world": {
   "en": "[SCOPE.sCountry('nd_leg_fielder').GetName] has put intercontinental missiles in silos. A warhead launched from one can reach any country in the world, ours among them, and with warheads in silos its arsenal is harder to destroy in a first strike.",
@@ -20599,6 +20999,158 @@
   "en": "Heart of the Mission",
   "ja": "ミッションの心臓部"
  },
+ "space_race_events.170.a": {
+  "en": "Alpha Centauri A and B: survey the whole system.",
+  "ja": "アルファ・ケンタウリAとB：星系全体を調査する。"
+ },
+ "space_race_events.170.b": {
+  "en": "Proxima b: look for life.",
+  "ja": "プロキシマb：生命を探す。"
+ },
+ "space_race_events.170.c": {
+  "en": "Tau Ceti: go farther, and listen.",
+  "ja": "くじら座タウ星：さらに遠くへ行き、耳を澄ます。"
+ },
+ "space_race_events.170.d": {
+  "en": "The drive is settled, and the mission planners now ask where the probe should go. Alpha Centauri is the nearest system and the safest survey, with two Sun-like stars and the red dwarf Proxima beside them. Proxima b, a planet in its star's habitable zone, is the likeliest place in reach to hold life, although the flares of its star may have stripped it bare. Tau Ceti is more than twice as far, but it has several planets, and some of our astronomers believe it is the best place to listen for a civilization.",
+  "ja": "推進装置の仕様が固まり、ミッション立案者たちは探査機をどこへ向かわせるかを問うています。アルファ・ケンタウリは最も近い星系で、最も安全な調査対象です。太陽に似た2つの恒星と、そのそばの赤色矮星プロキシマがあります。プロキシマbは、恒星のハビタブルゾーンにある惑星で、到達圏内では生命を宿す可能性が最も高い場所ですが、恒星のフレアが大気を剥ぎ取ってしまったかもしれません。くじら座タウ星は2倍以上遠いものの、複数の惑星があり、文明に耳を澄ますには最適の場所だと考える天文学者もいます。"
+ },
+ "space_race_events.170.f": {
+  "en": "The planning committee's table is covered in star charts, each pinned at the corners with coffee cups. Three of them have been marked up so often that the paper has gone soft along the folds. At the end of the afternoon the chairman gathers the three into a pile, squares the edges, and sends them upstairs with a note of one line.",
+  "ja": "計画委員会の机は星図で覆われ、それぞれの四隅をコーヒーカップが押さえている。そのうち3枚は何度も書き込まれ、折り目に沿って紙が柔らかくなっていた。午後の終わりに、委員長はその3枚を1つの山にまとめて端をそろえ、一行のメモを添えて上の階へ送った。"
+ },
+ "space_race_events.170.t": {
+  "en": "A Star to Aim At",
+  "ja": "狙うべき星"
+ },
+ "space_race_events.171.a": {
+  "en": "Publish the measurements for every observatory.",
+  "ja": "あらゆる観測所のために測定値を公表する。"
+ },
+ "space_race_events.171.b": {
+  "en": "Keep them for our own institutes for now.",
+  "ja": "当面は自国の研究機関のために保持する。"
+ },
+ "space_race_events.171.d": {
+  "en": "A year after launch, our interstellar probe has crossed the heliopause, where the wind of charged particles from the Sun gives way to the thin gas between the stars. Its instruments are sending back the first direct measurements of interstellar space taken by a probe moving this fast.",
+  "ja": "打ち上げから1年、我が国の恒星間探査機はヘリオポーズを越えました。そこでは、太陽から吹く荷電粒子の風が、恒星間の希薄なガスに取って代わられます。探査機の機器は、これほどの速度で動く探査機としては初めて、星間空間の直接測定値を送り返しています。"
+ },
+ "space_race_events.171.f": {
+  "en": "The plot on the wall of the operations room is a single line, flat for months and then climbing in a step over three days, where the count of particles from the Sun falls away and the count from outside rises. A controller has written the date under the step in pencil, and nobody has rubbed it out.",
+  "ja": "運用室の壁に貼られたグラフは1本の線で、数か月は平坦だったが、3日かけて階段状に上昇した。太陽からの粒子の数が減り、外からの粒子の数が増えた箇所だ。管制官がその段の下に鉛筆で日付を書き込み、誰もそれを消そうとしなかった。"
+ },
+ "space_race_events.171.t": {
+  "en": "Beyond the Sun's Wind",
+  "ja": "太陽風の彼方"
+ },
+ "space_race_events.172.a": {
+  "en": "Slow down and repair the shield.",
+  "ja": "減速して遮蔽板を修理する。"
+ },
+ "space_race_events.172.b": {
+  "en": "Press on at full speed.",
+  "ja": "全速力で突き進む。"
+ },
+ "space_race_events.172.d": {
+  "en": "A grain of interstellar dust, smaller than a grain of sand, has struck our probe at a fraction of the speed of light. The forward shield held, but the impact damaged its outer layer and a power coupling behind it. The engineers can slow the probe while it repairs itself, which will delay its arrival, or let it press on with a weakened shield.",
+  "ja": "砂粒より小さな星間塵の粒が、光速の何分の一かの速度で我が国の探査機に衝突しました。前方の遮蔽板は持ちこたえましたが、衝撃で外層とその背後の電力結合部が損傷しました。技術者たちは、探査機が自己修復する間、減速させることもできます。その場合は到着が遅れます。あるいは、弱まった遮蔽板のまま突き進ませることもできます。"
+ },
+ "space_race_events.172.f": {
+  "en": "The damage report runs to four pages, most of it figures. On the last page the engineers have drawn the shield as a circle and shaded the struck patch in pencil, small against the whole. Beside it, in the same pencil, someone has drawn a second, larger patch with a question mark.",
+  "ja": "損傷報告書は4ページに及び、そのほとんどが数値だった。最後のページで、技術者たちは遮蔽板を円として描き、衝突を受けた箇所を鉛筆で塗りつぶしていた。全体に比べれば小さい。その隣に、同じ鉛筆で、疑問符を付けたもっと大きな2つ目の塗りが描かれていた。"
+ },
+ "space_race_events.172.t": {
+  "en": "Struck in the Dark",
+  "ja": "暗闇での衝突"
+ },
+ "space_race_events.173.a": {
+  "en": "Take the wide pass and survey the system.",
+  "ja": "広く回り込み、星系を調査する。"
+ },
+ "space_race_events.173.b": {
+  "en": "Take the close pass by the planet.",
+  "ja": "惑星のそばを近接通過する。"
+ },
+ "space_race_events.173.d": {
+  "en": "Our probe is three quarters of the way to its target, and the last course correction it can make must be sent now. A wide pass through the system will let its instruments take in the stars, the planets and everything between them. A close pass by the most promising planet will tell us far more about that one world, and less about the rest.",
+  "ja": "我が国の探査機は目標まで4分の3の地点に達し、行える最後の軌道修正を今すぐ送信しなければなりません。星系を大きく回り込めば、機器は恒星、惑星、その間のあらゆるものを捉えられます。最も有望な惑星に近づけば、その1つの世界についてはるかに多くのことが分かりますが、ほかについては分かりません。"
+ },
+ "space_race_events.173.f": {
+  "en": "The correction itself will be a burn of a few minutes, years from now, ordered by a message that leaves the dish tonight. The flight team has run both trajectories through the simulator a hundred times. Neither is wrong, and the choice of which question to ask cannot be left to the probe.",
+  "ja": "修正そのものは数分間の噴射で、実行されるのは何年も先だが、命令を載せた信号は今夜アンテナから発信される。飛行チームは、両方の軌道をシミュレーターで100回ずつ走らせた。どちらも間違いではなく、どの問いを選ぶかを探査機に任せることはできない。"
+ },
+ "space_race_events.173.t": {
+  "en": "The Final Course",
+  "ja": "最後の針路"
+ },
+ "space_race_events.174.a": {
+  "en": "Publish what it sent, and honor the team.",
+  "ja": "送られてきたものを公表し、チームを称える。"
+ },
+ "space_race_events.174.b": {
+  "en": "Order an inquiry into the drive.",
+  "ja": "推進装置の調査を命じる。"
+ },
+ "space_race_events.174.d": {
+  "en": "Our interstellar probe has stopped transmitting. The last signal received showed a fault in the drive, and nothing has been heard since. The dishes will go on listening for some months, but the flight team does not expect the probe to speak again. The launch still counts as an achievement, but its data will never arrive.",
+  "ja": "我が国の恒星間探査機が送信を止めました。最後に受信した信号は推進装置の故障を示しており、それ以降は何も聞こえていません。アンテナはさらに数か月、耳を澄まし続けますが、飛行チームは探査機が再び語りかけるとは考えていません。打ち上げは今なお成果として数えられますが、そのデータが届くことはありません。"
+ },
+ "space_race_events.174.f": {
+  "en": "The receivers were left on the probe's frequency for six months after the last signal, and the night shift went on logging the empty band every hour. The last entry in the log is a single line in the same hand as all the others: carrier not found.",
+  "ja": "最後の信号から6か月の間、受信機は探査機の周波数に合わせたままにされ、夜勤の職員は空の周波数帯を毎時間記録し続けた。記録簿の最後の行は、ほかのすべてと同じ筆跡の一行だった。搬送波を検出できず。"
+ },
+ "space_race_events.174.t": {
+  "en": "Silence",
+  "ja": "沈黙"
+ },
+ "space_race_events.175.a": {
+  "en": "Keep to the flight plan and learn what we can.",
+  "ja": "飛行計画を守り、得られるものを学ぶ。"
+ },
+ "space_race_events.175.b": {
+  "en": "Broadcast the walk live to the whole country.",
+  "ja": "船外活動を全国に生中継する。"
+ },
+ "space_race_events.175.c": {
+  "en": "Let our scientist run experiments outside.",
+  "ja": "科学者に船外で実験をさせる。"
+ },
+ "space_race_events.175.d": {
+  "en": "For the first time, one of our astronauts has opened the hatch in orbit and stepped outside, held to the capsule by a tether. The suit has kept its pressure, the radio link is clear, and the walk has gone as planned so far. The flight directors must decide what the rest of it is for.",
+  "ja": "我が国の宇宙飛行士の1人が、初めて軌道上でハッチを開き、テザーでカプセルにつながれたまま船外へ出ました。宇宙服は気圧を保ち、無線は明瞭で、ここまで船外活動は計画どおりに進んでいます。飛行責任者たちは、この先を何のために使うかを決めなければなりません。"
+ },
+ "space_race_events.175.f": {
+  "en": "The camera on the capsule's hull shows a white figure against the black, one glove on the handrail and the Earth sliding past below, blue and very bright. The figure does not move for some seconds. Then the voice on the loop asks for permission to let go of the rail, and the flight director, after a pause, gives it.",
+  "ja": "カプセルの船体にあるカメラは、黒を背景にした白い人影を映している。片方の手袋は手すりにかかり、眼下を青く、まばゆい地球が滑っていく。人影は数秒間、動かなかった。やがて通信回線の声が、手すりを離す許可を求め、飛行責任者は間を置いて、それを与えた。"
+ },
+ "space_race_events.175.t": {
+  "en": "Outside the Capsule",
+  "ja": "カプセルの外へ"
+ },
+ "space_race_events.176.a": {
+  "en": "Keep the samples in our own laboratories.",
+  "ja": "試料を自国の研究所に保管する。"
+ },
+ "space_race_events.176.b": {
+  "en": "Lend pieces to laboratories abroad.",
+  "ja": "海外の研究所に一部を貸し出す。"
+ },
+ "space_race_events.176.c": {
+  "en": "Show the mining companies what is out there.",
+  "ja": "鉱山会社に、そこに何があるかを見せる。"
+ },
+ "space_race_events.176.d": {
+  "en": "The capsule from our asteroid probe has come down on its parachute, and the recovery team has brought it in sealed. Inside are a few grams of material scooped from the surface of an asteroid older than the Earth. Every laboratory in the country wants a piece, and so do several abroad.",
+  "ja": "小惑星探査機のカプセルがパラシュートで降下し、回収チームが密封されたまま運び込みました。中には、地球より古い小惑星の表面からすくい取られた数グラムの物質が入っています。国内のあらゆる研究所が一片を欲しがっており、海外のいくつかの研究所も同様です。"
+ },
+ "space_race_events.176.f": {
+  "en": "The sample container sits in a nitrogen glove box in the clean room, still closed. Around the room, technicians in white suits check the tools they will use for the first time on Monday. A label on the box gives the asteroid's catalog number and the date of collection, written in the careful capitals of someone who knew the label would be photographed.",
+  "ja": "試料容器は、クリーンルームの窒素グローブボックスに、閉じたまま置かれている。部屋の周囲では、白い防護服の技術者たちが、月曜に初めて使う器具を点検している。箱のラベルには、小惑星のカタログ番号と採取日が、写真に撮られると知っていた者の慎重な大文字で書かれている。"
+ },
+ "space_race_events.176.t": {
+  "en": "Stones From the Sky",
+  "ja": "空からの石"
+ },
  "space_race_events.18.a": {
   "en": "Launch a public inquiry and restore trust.",
   "ja": "公開調査を開始し、信頼を回復する。"
@@ -23000,8 +23552,8 @@
   "ja": "債権者協議団：テスト出力"
  },
  "te_debug_ch.1.a": {
-  "en": "A — Set up: Ministry of Culture, funding cap 4, funding at 2, Outreach + Institutes + Protectionism running",
-  "ja": "A — 準備：文化省、資金上限4、資金2、アウトリーチ・研究所・保護主義を稼働"
+  "en": "A — Set up: Ministry of Culture, funding cap 4, funding at 2, Outreach + Protectionism running",
+  "ja": "A — 準備：文化省、資金上限4、資金2、アウトリーチ・保護主義を稼働"
  },
  "te_debug_ch.1.b": {
   "en": "B — Put us at rank 1 on the board",
@@ -23934,6 +24486,10 @@
  "te_debug_gw.1.o": {
   "en": "Log your Climate Dislocation to debug.log (search GW_DISLOCATION), then adapt every country to today's climate",
   "ja": "我が国の気候による混乱をdebug.logに出力し（GW_DISLOCATIONを検索）、その後すべての国を今日の気候に適応させる"
+ },
+ "te_debug_gw.1.p": {
+  "en": "Add twenty city strikes' nuclear dust to the reflector stock (next monthly step)",
+  "ja": "反射材の備蓄に、都市20か所への攻撃分の核の塵を加える（次の月次ステップ）"
  },
  "te_debug_gw.1.t": {
   "en": "Climate Test Console",
@@ -25719,6 +26275,22 @@
   "en": "We forced [SCOPE.sLaw('te_jud_struck_law').GetName] through without the legislature's consent, and the challenge to it has reached the highest court. Today the court struck the act down. Our opponents have welcomed the ruling. Our own supporters say the judges have set themselves above the government, and they want to know what we will do about it.",
   "ja": "我々は議会の同意なしに[SCOPE.sLaw('te_jud_struck_law').GetName]を押し通しましたが、それに対する異議申し立ては最高裁判所に達しました。本日、裁判所はこの法を違憲として無効にしました。反対派は判決を歓迎しています。我々の支持者は、裁判官が政府の上に立とうとしていると訴え、我々がどう対処するのかを知りたがっています。"
  },
+ "te_judiciary_events.3.d_docket": {
+  "en": "The legislature passed [SCOPE.sLaw('te_jud_struck_law').GetName] by the ordinary vote, and no one forced it through. The highest court took up a challenge from those it harmed all the same, and today the judges struck it down: a right the constitution protects, they said, is not the legislature's to take away. Our opponents have welcomed the ruling. Our own supporters say a majority has been overruled by a handful of judges.",
+  "ja": "議会は通常の投票で[SCOPE.sLaw('te_jud_struck_law').GetName]を可決しており、誰も強行はしていません。それでも、害を受けた人々が起こした異議申し立てを最高裁が取り上げ、本日、判事たちはこれを無効としました。憲法が保護する権利は、議会が奪えるものではないというのです。反対派は判決を歓迎しています。我が国の支持者たちは、多数派が一握りの判事に覆されたと言っています。"
+ },
+ "te_judiciary_events.3.d_docket_citizenship": {
+  "en": "The legislature passed [SCOPE.sLaw('te_jud_struck_law').GetName] by the ordinary vote, and it took from many residents rights they had held for years. Families who would lose their standing brought the challenge, and today the highest court struck the law down: equal protection, the judges said, does not end where a majority wants it to. Crowds have gathered on both sides of the court's steps. Our own supporters want to know what we will do about the judges.",
+  "ja": "議会は通常の投票で[SCOPE.sLaw('te_jud_struck_law').GetName]を可決し、多くの住民から、長年保持してきた権利を奪いました。地位を失う家族が異議を申し立て、本日、最高裁は法律を無効としました。平等な保護は、多数派が望むところで終わるものではないと判事たちは述べました。裁判所の階段の両側には群衆が集まっています。我が国の支持者たちは、判事たちにどう対処するのかを知りたがっています。"
+ },
+ "te_judiciary_events.3.d_docket_privacy": {
+  "en": "The legislature passed [SCOPE.sLaw('te_jud_struck_law').GetName] by the ordinary vote, and with it the power to watch and record the citizens wholesale. The highest court heard a challenge brought by a journalist whose sources were exposed, and today the judges struck the law down: a government that can see everything, they said, answers to no one. The security services warn of what they will no longer see. Our own supporters want to know what we will do about the judges.",
+  "ja": "議会は通常の投票で[SCOPE.sLaw('te_jud_struck_law').GetName]を可決し、それとともに、市民を丸ごと監視し記録する権限を与えました。最高裁は、情報源を暴かれた記者の起こした異議申し立てを審理し、本日、判事たちは法律を無効としました。すべてを見通せる政府は、誰に対しても責任を負わなくなると述べたのです。治安機関は、今後見えなくなるものについて警告しています。我が国の支持者たちは、判事たちにどう対処するのかを知りたがっています。"
+ },
+ "te_judiciary_events.3.d_tax": {
+  "en": "We forced a tax bill past the legislature, and the taxpayers who sued over it have reached the highest court. Today the court struck the bill down: a tax the legislature never voted for, the judges said, is no tax at all. Our opponents have welcomed the ruling. The treasury wants to know whether it may go on collecting, and our own supporters want to know what we will do about the judges.",
+  "ja": "我々は税法案を議会に強行採決させ、それを訴えた納税者たちの案件が最高裁に届きました。本日、最高裁は法案を無効としました。議会が採決していない税は、そもそも税ではないと判事たちは述べました。反対派は判決を歓迎しています。財務省は徴収を続けてよいのかを知りたがっており、我が国の支持者たちは、判事たちにどう対処するのかを知りたがっています。"
+ },
  "te_judiciary_events.3.f": {
   "en": "\\\"It is emphatically the province and duty of the judicial department to say what the law is.\\\"\\n\\n— John Marshall, Marbury v. Madison",
   "ja": "「法が何であるかを述べることは、まぎれもなく司法部の職分であり義務である。」\\n\\n——ジョン・マーシャル、マーバリー対マディソン事件"
@@ -25887,9 +26459,25 @@
   "en": "The challenge to [SCOPE.sLaw('te_jud_struck_law').GetName], which we forced past the legislature, has reached the highest court. The judges found that the government acted within its powers. The act stands, and it now carries the court's approval as well as ours.",
   "ja": "議会を迂回して押し通した[SCOPE.sLaw('te_jud_struck_law').GetName]に対する異議申し立ては、最高裁判所に達しました。裁判官は、政府が権限の範囲内で行動したと認定しました。この法は維持され、我々だけでなく裁判所の承認も得たことになります。"
  },
+ "te_judiciary_events.4.d_docket": {
+  "en": "The highest court took up a challenge to [SCOPE.sLaw('te_jud_struck_law').GetName], which the legislature passed by the ordinary vote, from those who say it cut rights the constitution protects. The judges found that the legislature acted within its powers. The law stands, and it now carries the court's approval as well as ours.",
+  "ja": "最高裁は、議会が通常の投票で可決した[SCOPE.sLaw('te_jud_struck_law').GetName]について、憲法が保護する権利を削るものだと主張する人々の異議申し立てを審理しました。判事たちは、議会は権限の範囲内で行動したと判断しました。法律は存続し、我々だけでなく、裁判所の承認も得ることになりました。"
+ },
+ "te_judiciary_events.4.d_tax": {
+  "en": "The taxpayers who sued over the bill we forced past the legislature have had their answer from the highest court. The judges found that the government acted within its powers, and the new rates stand. The bill now carries the court's approval as well as ours.",
+  "ja": "我々が議会に強行採決させた法案を訴えた納税者たちに、最高裁が答えを出しました。判事たちは、政府は権限の範囲内で行動したと判断し、新しい税率は存続します。法案は今や、我々だけでなく、裁判所の承認も得ています。"
+ },
  "te_judiciary_events.4.f": {
   "en": "From the judgment of the highest court, in the challenge to [SCOPE.sLaw('te_jud_struck_law').GetName]. The applicants say that the act was passed without the consent the constitution requires, and that it is therefore void. We have heard them at length, and we have heard counsel for the government. This court does not sit to decide whether the act was wise, and it has not tried to. It asks only whether the government had the power to do what it did. We find that it had. The application is dismissed, and the act remains in force.",
   "ja": "最高裁判所の判決より。[SCOPE.sLaw('te_jud_struck_law').GetName]に対する異議申し立てについて。申立人は、この法が憲法の求める同意を欠いたまま成立したため無効であると主張している。当裁判所は申立人の主張を長時間にわたり聴取し、政府側の弁護人の主張も聴取した。当裁判所は、この法が賢明であったか否かを判断する場ではなく、またそれを試みたこともない。問うのは、政府が行ったことを行う権限を有していたか否かのみである。当裁判所は、有していたと認定する。申立ては却下され、この法は引き続き効力を有する。"
+ },
+ "te_judiciary_events.4.f_docket": {
+  "en": "From the judgment of the highest court, in the challenge to [SCOPE.sLaw('te_jud_struck_law').GetName]. The applicants say that the law takes away rights the constitution places beyond the reach of an ordinary vote. We have heard them at length. This court does not sit to decide whether the law was wise. It asks only whether the legislature had the power to make it. We find that it had. The application is dismissed.",
+  "ja": "[SCOPE.sLaw('te_jud_struck_law').GetName]に対する異議申し立てについての、最高裁の判決より。申立人らは、この法律が、憲法が通常の投票の及ばないところに置いた権利を奪うと主張する。当裁判所は彼らの主張を詳しく聞いた。当裁判所は、法律が賢明であったかどうかを判断するために開かれているのではない。問うのはただ、議会がこれを制定する権限を有していたか否かである。我々は、有していたと判断する。申立ては棄却する。"
+ },
+ "te_judiciary_events.4.f_tax": {
+  "en": "From the judgment of the highest court. The applicants say that the tax was levied without the consent of the legislature, and that they owe nothing under it. This court does not sit to decide whether the rate is fair. It asks only whether the government had the power to levy it. We find that it had. The application is dismissed.",
+  "ja": "最高裁の判決より。申立人らは、この税は議会の同意なく課されたものであり、これに基づく納付義務はないと主張する。当裁判所は、税率が公平かどうかを判断するために開かれているのではない。問うのはただ、政府がこれを課す権限を有していたか否かである。我々は、有していたと判断する。申立ては棄却する。"
  },
  "te_judiciary_events.4.t": {
   "en": "Within Its Powers",
@@ -27331,6 +27919,34 @@
   "en": "The Suspension Lapses",
   "ja": "停止の失効"
  },
+ "te_seabed.10.a": {
+  "en": "Close the rest of the field as a reserve.",
+  "ja": "残りの鉱区を保護区として閉鎖する。"
+ },
+ "te_seabed.10.a.tt": {
+  "en": "Our $building_ocean_mine$ in [SCOPE.sState('te_sb_story_state').GetName], for 5 years: [GetStaticModifier('te_seabed_marine_reserve').GetDesc]",
+  "ja": "[SCOPE.sState('te_sb_story_state').GetName]にある我が国の$building_ocean_mine$、5年間：[GetStaticModifier('te_seabed_marine_reserve').GetDesc]"
+ },
+ "te_seabed.10.b": {
+  "en": "The mine keeps working. Record what was found.",
+  "ja": "鉱山は稼働を続ける。発見されたものを記録する。"
+ },
+ "te_seabed.10.c": {
+  "en": "Sell the samples to our biotechnology firms.",
+  "ja": "サンプルを国内のバイオテクノロジー企業に売却する。"
+ },
+ "te_seabed.10.d": {
+  "en": "The collectors of our $building_ocean_mine$ off [SCOPE.sState('te_sb_story_state').GetName] have cut through a field of hydrothermal vents that no survey had marked. Biologists who studied the samples brought up with the nodules have found shrimp, snails and tube worms they cannot match to any known species. The vents are now buried in sediment, and the animals have not been found anywhere else. The biologists want the rest of the field closed to mining.",
+  "ja": "[SCOPE.sState('te_sb_story_state').GetName]沖にある我が国の$building_ocean_mine$の集鉱機が、どの調査にも記されていなかった熱水噴出孔の群れを切り裂いてしまいました。団塊とともに引き揚げられた試料を調べた生物学者たちは、既知のどの種とも一致しないエビ、巻貝、チューブワームを発見しています。噴出孔は現在、堆積物に埋もれており、これらの生物は他のどこでも見つかっていません。生物学者たちは、残りの鉱区を採掘から外すよう求めています。"
+ },
+ "te_seabed.10.f": {
+  "en": "\\\"I am the biologist who sorted the bycatch from the collectors' hoppers, and I want the ministry to hear it from me. In one haul I found a white crab with no eyes, the size of my thumb, that nobody has ever described. It lives on bacteria that live on the vent water. We have eleven of them in jars. The vent they came from is under a meter of mud now, and I have looked at the other three we know of in that field. If the collectors go over them, those jars are all there will ever be.\\\"",
+  "ja": "「集鉱機のホッパーから混獲物を選り分けた生物学者は私です。省には私から直接お伝えしたいのです。ある一回の引き揚げで、目のない白いカニを見つけました。大きさは私の親指ほどで、これまでだれも記載したことのない種です。噴出水に住む細菌を食べて生きています。標本瓶には11匹が入っています。そのカニがいた噴出孔は、いまや1メートルの泥の下です。この鉱区で知られている他の3か所も確かめましたが、集鉱機がその上を通れば、この標本瓶が唯一の記録になるでしょう。」"
+ },
+ "te_seabed.10.t": {
+  "en": "A Lost Ecosystem",
+  "ja": "失われた生態系"
+ },
  "te_seabed.3.a": {
   "en": "Another frontier, another scramble.",
   "ja": "新たなフロンティア、新たな争奪戦だ。"
@@ -27363,6 +27979,146 @@
   "en": "The Seabed Rush Begins",
   "ja": "海底ラッシュの始まり"
  },
+ "te_seabed.4.a": {
+  "en": "Keep the collectors on the rich ground.",
+  "ja": "集鉱機を豊かな海底に留める。"
+ },
+ "te_seabed.4.a.tt": {
+  "en": "Our $building_ocean_mine$ in [SCOPE.sState('te_sb_story_state').GetName], for 2.5 years: [GetStaticModifier('te_seabed_rich_field').GetDesc]",
+  "ja": "[SCOPE.sState('te_sb_story_state').GetName]にある我が国の$building_ocean_mine$、2.5年間：[GetStaticModifier('te_seabed_rich_field').GetDesc]"
+ },
+ "te_seabed.4.b": {
+  "en": "Sell the survey while it is worth something.",
+  "ja": "価値があるうちに調査結果を売却する。"
+ },
+ "te_seabed.4.d": {
+  "en": "The crews of our $building_ocean_mine$ off [SCOPE.sState('te_sb_story_state').GetName] have moved onto ground the survey graded as ordinary and found nodules lying far thicker than anywhere else on our claims. The engineers want the lifting gear kept on the new ground for as long as it lasts. A foreign mining concern has asked to buy the survey and the core samples, and will pay at once.",
+  "ja": "[SCOPE.sState('te_sb_story_state').GetName]沖にある我が国の$building_ocean_mine$の作業班は、調査で並の海底と評価されていた場所に移動し、我が国の他のどの鉱区よりもはるかに厚く団塊が堆積しているのを発見しました。技師たちは、採掘できる限り新しい海底に揚収設備を置き続けるよう求めています。一方、外国の鉱業会社が調査結果とコア試料の買い取りを申し出ており、即金で支払うとのことです。"
+ },
+ "te_seabed.4.f": {
+  "en": "From the mine's shift log, copied to the ministry.\\n\\nCollector run 14 aborted at 0340 on a full hopper, two hours ahead of schedule. Run 15 the same at 0610. Grab samples from the new ground weigh well above the field average. Manganese and nickel assays to follow from the plant. The night crew asks whether the next three runs should stay on the new ground or go back to the planned track. Awaiting instructions before run 16.",
+  "ja": "鉱山の作業日誌より。省に写しを送付。\\n\\n集鉱機の第14回運転は、ホッパーが満杯になったため、予定より2時間早い03時40分に中断。第15回も同様に06時10分に中断。新しい海底の採取試料は、鉱区の平均を大きく上回る重さ。マンガンとニッケルの分析結果は、工場から追って送付される。夜勤班は、次の3回の運転を新しい海底で続けるか、予定の航路に戻すかを問い合わせている。第16回運転の前に指示を待つ。"
+ },
+ "te_seabed.4.t": {
+  "en": "A Rich Field",
+  "ja": "豊かな鉱区"
+ },
+ "te_seabed.5.a": {
+  "en": "Stand the fleet down until the inquiry reports.",
+  "ja": "調査報告が出るまで船団を撤収させる。"
+ },
+ "te_seabed.5.a.tt": {
+  "en": "Our $building_ocean_mine$ in [SCOPE.sState('te_sb_story_state').GetName], for a year: [GetStaticModifier('te_seabed_tender_inquiry').GetDesc]",
+  "ja": "[SCOPE.sState('te_sb_story_state').GetName]にある我が国の$building_ocean_mine$、1年間：[GetStaticModifier('te_seabed_tender_inquiry').GetDesc]"
+ },
+ "te_seabed.5.b": {
+  "en": "The fleet keeps working. The inquiry can sit meanwhile.",
+  "ja": "船団は稼働を続ける。調査は待たせておけばよい。"
+ },
+ "te_seabed.5.d": {
+  "en": "A support vessel serving our $building_ocean_mine$ off [SCOPE.sState('te_sb_story_state').GetName] has gone down in heavy weather with all her crew. She was carrying spares for the lifting gear and turned for port late. The crews of the other ships say the operators keep the fleet out past safe limits to meet the quota. They ask that it stand down until an inquiry has reported.",
+  "ja": "[SCOPE.sState('te_sb_story_state').GetName]沖にある我が国の$building_ocean_mine$に仕えていた支援船が、荒天の中で乗組員全員とともに沈没しました。同船は揚収設備の予備部品を積んでおり、帰港の判断が遅れたといいます。他の船の乗組員たちは、操業者がノルマを満たすために安全限界を超えて船団を沖に出し続けていると訴え、調査報告が出るまで撤収するよう求めています。"
+ },
+ "te_seabed.5.f": {
+  "en": "The search ship worked a square pattern over the last reported position for two days. On the first morning it found a life raft, empty and still tied to a length of rail. On the second it found an oil sheen a mile long and a cargo net with a crate of lifting-cable clamps in it. The officer of the watch logged each find with its bearing and the time. At dusk on the second day the ship turned for port with the raft lashed to its deck.",
+  "ja": "捜索船は2日間、最後に報告された位置の周辺を四角形の航跡で捜索した。初日の朝には救命いかだを発見した。中身はなく、手すりの一部に結ばれたままだった。2日目には、長さ1マイルにわたる油膜と、揚収ケーブルの留め具が入った木箱の入った貨物ネットを発見した。当直士官は、発見のたびに方位と時刻を記録した。2日目の夕暮れ、船はいかだを甲板に固定して帰港の途についた。"
+ },
+ "te_seabed.5.t": {
+  "en": "Lost at Sea",
+  "ja": "海に消えた者たち"
+ },
+ "te_seabed.6.a": {
+  "en": "Send the ship. The water is open.",
+  "ja": "船を送る。海は公開されている。"
+ },
+ "te_seabed.6.b": {
+  "en": "Keep our ships on our own claims.",
+  "ja": "我が国の船は自国の鉱区にとどめる。"
+ },
+ "te_seabed.6.b.tt": {
+  "en": "Nothing changes.",
+  "ja": "何も変わりません。"
+ },
+ "te_seabed.6.d": {
+  "en": "Our survey ships have charted every claim we hold in the basin. Their captains report that [SCOPE.sCountry('te_sb_story_victim').GetName] is working a field off [SCOPE.sState('te_sb_story_state').GetName], a few days' sailing from our own claims. A research ship outside territorial waters breaks no law by charting it. The charts would show our engineers what a worked field looks like before we pay to work our own. [SCOPE.sCountry('te_sb_story_victim').GetName] will take it badly if it finds out, and it is likely to.",
+  "ja": "我が国の調査船は、海盆内に保有するすべての鉱区の海図を作成しました。船長たちの報告によると、[SCOPE.sCountry('te_sb_story_victim').GetName]は、我が国の鉱区から数日の航海で行ける[SCOPE.sState('te_sb_story_state').GetName]沖で鉱区を稼働させています。領海の外にいる調査船がそこを測量しても、法には触れません。その海図があれば、我が国の技師たちは、自前の鉱区に資金を投じる前に、稼働中の鉱区がどのようなものかを知ることができます。[SCOPE.sCountry('te_sb_story_victim').GetName]は、これを知れば不快に思うでしょうし、おそらく知ることになるでしょう。"
+ },
+ "te_seabed.6.f": {
+  "en": "What the survey office says the charts of the field would give us:\\n\\nThe depth and slope of the ground the collectors work, which tells us what gear the plain needs.\\nThe tracks the collectors have already cut, which show how fast a field is worked out.\\nThe spread of the sediment plumes behind them, which the fisheries office has asked for twice.\\nThe grade of the nodules left between the tracks, from grab samples taken outside their licensed area.",
+  "ja": "測量局が述べる、この鉱区の海図から得られるもの：\\n\\n集鉱機が稼働する海底の深さと傾斜。これにより、平原にどのような設備が必要かがわかる。\\n集鉱機がすでに刻んだ航跡。鉱区がどれほど早く掘り尽くされるかを示す。\\n航跡の後ろに広がる堆積物の拡散範囲。漁業局が2度にわたって求めてきたもの。\\n航跡の間に残された団塊の品位。許可区域の外で採取した試料から得られる。"
+ },
+ "te_seabed.6.t": {
+  "en": "Their Field on Our Charts",
+  "ja": "我が国の海図に載った他国の鉱区"
+ },
+ "te_seabed.7.a": {
+  "en": "Protest. Our claims are not theirs to chart.",
+  "ja": "抗議する。我が国の鉱区を測量する権利は彼らにない。"
+ },
+ "te_seabed.7.b": {
+  "en": "Let them chart it. They will learn nothing we can stop.",
+  "ja": "測量させておく。止められないことは何も知られない。"
+ },
+ "te_seabed.7.b.tt": {
+  "en": "Nothing changes.",
+  "ja": "何も変わりません。"
+ },
+ "te_seabed.7.c": {
+  "en": "Propose a joint survey and share the cost.",
+  "ja": "共同調査を提案し、費用を分担する。"
+ },
+ "te_seabed.7.d": {
+  "en": "A research ship of [SCOPE.sCountry('te_sb_story_actor').GetName] has spent three weeks charting the seabed over our claims off [SCOPE.sState('te_sb_story_state').GetName]. It kept outside our territorial waters and answered every signal with its name and nothing else. Its crew took grab samples between our collectors' tracks. [SCOPE.sCountry('te_sb_story_actor').GetName] made no request and gave no notice.",
+  "ja": "[SCOPE.sCountry('te_sb_story_actor').GetName]の調査船が、[SCOPE.sState('te_sb_story_state').GetName]沖にある我が国の鉱区上の海底を、3週間にわたって測量しています。同船は我が国の領海の外にとどまり、あらゆる信号に自船の名前だけで応じました。乗組員は、我が国の集鉱機の航跡の間で試料を採取しています。[SCOPE.sCountry('te_sb_story_actor').GetName]は、要請も通告も行っていません。"
+ },
+ "te_seabed.7.f": {
+  "en": "Remarks heard after the ship was sighted.\\n\\n\\\"It sat over the north end of the field for nine days. Our collectors had to work around its sample lines.\\\"\\n\\n\\\"They will know our grades better than our own buyers do.\\\"\\n\\n\\\"Charting open water is lawful. Taking samples from a licensed field is another matter, and the lawyers say so.\\\"\\n\\n\\\"If they want the charts that badly, sell them a copy and split the cost of the next survey.\\\"",
+  "ja": "船が目撃された後に聞かれた声。\\n\\n「鉱区の北端の上に9日間居座った。うちの集鉱機は、あの船の採取ラインを避けて作業しなければならなかった。」\\n\\n「彼らは、うちの買い手よりもうちの品位に詳しくなるだろう。」\\n\\n「公海の測量は合法だ。だが許可を受けた鉱区から試料を取るのは話が別で、弁護士もそう言っている。」\\n\\n「そんなに海図が欲しいなら、写しを売って、次の調査の費用を折半すればいい。」"
+ },
+ "te_seabed.7.t": {
+  "en": "A Survey Ship Off Our Claims",
+  "ja": "我が国の鉱区沖の調査船"
+ },
+ "te_seabed.8.a": {
+  "en": "Pay for the cleanup ourselves.",
+  "ja": "我が国が費用を負担して浄化する。"
+ },
+ "te_seabed.8.b": {
+  "en": "The insurers and the courts can settle it.",
+  "ja": "保険会社と裁判所に決着をつけさせる。"
+ },
+ "te_seabed.8.d": {
+  "en": "A pipe at the plant that washes and crushes the nodules from our $building_ocean_mine$ off [SCOPE.sState('te_sb_story_state').GetName] split during the night. Metal-laden sludge ran into the harbor for several hours before the line was shut. Dead fish are washing up along the shore. The plant's insurers say the pipe was past its inspection date and that the spill is not theirs to pay for.",
+  "ja": "[SCOPE.sState('te_sb_story_state').GetName]沖にある我が国の$building_ocean_mine$の団塊を洗浄・粉砕する工場の配管が、夜間に破断しました。金属を含んだ泥が、配管が閉鎖されるまでの数時間にわたって港に流れ込みました。死んだ魚が岸に打ち上げられています。工場の保険会社は、配管が点検期限を過ぎていたため、流出の補償は保険の対象外だと述べています。"
+ },
+ "te_seabed.8.f": {
+  "en": "To the government, from the coast's fishers' association.\\n\\nOur boats have stayed in harbor since the spill, because the buyers will not take fish caught inside the bay. The sludge has settled on the inshore grounds where the young fish feed. We have asked the plant who will clean the grounds and have been sent to the insurers, who have sent us back to the plant. Our secretary will put the same question to the plant's manager at the end of the week and send the answer on.",
+  "ja": "政府へ。沿岸漁業者協会より。\\n\\n流出以来、我々の船は港にとどまっています。買い手が湾内で獲れた魚を受け取らないためです。泥は、稚魚が餌をとる沿岸の漁場に沈殿しました。漁場をだれが浄化するのかを工場に尋ねたところ、保険会社に回されました。保険会社は、再び工場に差し戻しました。当協会の書記が、今週末に工場長へ同じ問いを投げかけ、回答をお知らせします。"
+ },
+ "te_seabed.8.t": {
+  "en": "A Spill at the Processing Plant",
+  "ja": "処理工場での流出事故"
+ },
+ "te_seabed.9.a": {
+  "en": "Publish the readings and pay for the monitoring.",
+  "ja": "測定値を公表し、監視の費用を負担する。"
+ },
+ "te_seabed.9.b": {
+  "en": "Our collectors were miles from the slope. Say so.",
+  "ja": "我が国の集鉱機は斜面から何マイルも離れていた。そう主張する。"
+ },
+ "te_seabed.9.d": {
+  "en": "Part of the continental slope above our Arctic claims has slumped. The collapse broke open the methane hydrates frozen into the sediment, and the gas has been rising to the surface over several square miles for days. Survey ships report the water fizzing and the air above it thick enough to smell. Every country with an Arctic coast has seen the satellite readings, and their governments have asked whether our collectors set it off.",
+  "ja": "我が国の北極圏の鉱区の上にある大陸斜面の一部が崩落しました。崩落によって堆積物に凍りついていたメタンハイドレートが破壊され、ガスは数日にわたり数平方マイルの範囲で水面に上昇し続けています。調査船は、海水が泡立ち、その上の空気は臭いを感じるほど濃いと報告しています。北極圏に面するすべての国が衛星の観測値を確認しており、各国政府は、我が国の集鉱機が引き金を引いたのかどうかを問うています。"
+ },
+ "te_seabed.9.f": {
+  "en": "\\\"Did our collectors cause it?\\\"\\n\\n\\\"They worked the plain at the foot of the slope for three seasons. The slope was already unstable. The sediment we stirred up and the vibration may have been enough to tip it, or it may have gone anyway. Nobody can prove either.\\\"\\n\\n\\\"Then what do we tell them?\\\"\\n\\n\\\"That depends on whether you want to pay for the monitoring buoys or for the questions afterwards. The methane is in the air either way.\\\"",
+  "ja": "「我が国の集鉱機が原因なのか？」\\n\\n「3シーズンにわたって斜面の麓の平原で操業していました。斜面はもともと不安定でした。我々がかき回した堆積物と振動が引き金になった可能性もありますし、放っておいても崩れたかもしれません。どちらも証明はできません。」\\n\\n「では、彼らに何と伝えるのか？」\\n\\n「監視ブイの費用を払うか、後で投げかけられる問いに払うか、どちらがよいかによります。いずれにせよ、メタンは大気中にあります。」"
+ },
+ "te_seabed.9.t": {
+  "en": "Bubbles Over the Slope",
+  "ja": "斜面の上の泡"
+ },
  "te_single_party_state.1.a": {
   "en": "The [SCOPE.sParty('sps_green_party').GetName].",
   "ja": "[SCOPE.sParty('sps_green_party').GetName]。"
@@ -27390,6 +28146,34 @@
  "te_single_party_state.1.t": {
   "en": "The Sole Legal Party",
   "ja": "唯一の合法政党"
+ },
+ "te_treaty_ai.3.a": {
+  "en": "Remind them what the partnership is worth to them.",
+  "ja": "提携が相手にとってどれほどの価値を持つか、思い出させる。"
+ },
+ "te_treaty_ai.3.a.tt": {
+  "en": "Better relations make [SCOPE.sCountry('te_tw_donor').GetName] likelier to keep the treaty at its next yearly review. Whether it stays still depends on why it signed.",
+  "ja": "関係が改善すると、[SCOPE.sCountry('te_tw_donor').GetName]は、次の年次審査で条約を維持する可能性が高まります。ただし、維持するかどうかは、調印した理由に左右されます。"
+ },
+ "te_treaty_ai.3.b": {
+  "en": "It is their money. Let them decide.",
+  "ja": "彼らの資金だ。決定は彼らに任せる。"
+ },
+ "te_treaty_ai.3.b.tt": {
+  "en": "[SCOPE.sCountry('te_tw_donor').GetName] decides at its next yearly review whether to keep the treaty. If it leaves, the whole treaty ends, including anything we give under it.",
+  "ja": "[SCOPE.sCountry('te_tw_donor').GetName]は、次の年次審査で条約を維持するかどうかを決定します。離脱した場合、条約全体が終了し、条約に基づいて我が国が提供しているものもすべて失われます。"
+ },
+ "te_treaty_ai.3.d": {
+  "en": "[SCOPE.sCountry('te_tw_donor').GetName] pays for its side of our treaty, and its envoys have begun asking our officials what the payments buy. The period it bound itself to is over, so it may leave the treaty whenever it chooses, and what it gives us under the treaty would end with it. Its government decides at its next yearly review. We can make our case, at some cost, or wait for its answer.",
+  "ja": "[SCOPE.sCountry('te_tw_donor').GetName]は我が国との条約で自国の負担分を支払っていますが、同国の使節は、その支払いが何をもたらしているのかを我が国の官僚に尋ね始めました。同国が自らに課した期間は過ぎており、いつでも条約から離脱できます。離脱すれば、条約に基づいて我が国が受け取っているものも終わります。同国政府は、次の年次審査で決定します。我が国は、いくらかの代償を払って主張を述べるか、同国の回答を待つかを選べます。"
+ },
+ "te_treaty_ai.3.f": {
+  "en": "A dispatch from our mission in [SCOPE.sCountry('te_tw_donor').GetName] to the government. Their officials received us courteously this week and asked the same three questions at every meeting: what the treaty has achieved since it was signed, whether we still need it, and what we would offer to keep it. They have prepared figures on what it costs them each year and did not show them to us. One official said the matter will go before their government at its next review of foreign commitments. We have promised them an answer before then, and we await instructions.",
+  "ja": "[SCOPE.sCountry('te_tw_donor').GetName]にある我が国の使節団から政府への報告。今週、同国の官僚は我々を丁重に迎え、どの会談でも同じ3つの質問をした。条約の調印以来、何が達成されたのか。我々はなお条約を必要としているのか。維持のために何を差し出すのか。彼らは、条約が毎年どれほどの負担になっているかの数字をまとめていたが、我々には見せなかった。ある官僚は、この件は次の対外的約束の見直しの際に同国政府に諮られると述べた。我々はそれまでに回答すると約束しており、指示を待っている。"
+ },
+ "te_treaty_ai.3.t": {
+  "en": "A Donor's Second Thoughts",
+  "ja": "供与国の再考"
  },
  "te_union.1.a": {
   "en": "Our future is in the union.",
@@ -27530,6 +28314,106 @@
  "treaty_article_events.12.t": {
   "en": "The Culture Wars",
   "ja": "文化戦争"
+ },
+ "treaty_article_events.13.a": {
+  "en": "Post customs officers at the port's edge.",
+  "ja": "港の境界に税関職員を配置する。"
+ },
+ "treaty_article_events.13.b": {
+  "en": "The treaty made the port free. Let it trade.",
+  "ja": "条約で港は自由になった。交易させる。"
+ },
+ "treaty_article_events.13.d": {
+  "en": "Goods landed without duty at the free port in [SCOPE.sState('tae_free_port_state').GetName] are leaving it for our markets inland, where they undersell goods that paid our tariffs. Shopkeepers and merchants outside the port want the traffic stopped at the port's edge. [SCOPE.sCountry('tae_free_port_partner').GetName], whose merchants hold the port's privileges under our treaty, says a cordon would break the treaty's purpose if not its letter.",
+  "ja": "[SCOPE.sState('tae_free_port_state').GetName]の自由港に無関税で陸揚げされた商品が、内陸の我が国の市場へ流れ出し、我が国の関税を払った商品より安く売られています。港の外の商店主や商人は、港の境界で流れを止めるよう求めています。一方、条約に基づいて港の特権を握る商人たちの国である[SCOPE.sCountry('tae_free_port_partner').GetName]は、封鎖線を設ければ、条約の文言はともかく、その趣旨を損なうと述べています。"
+ },
+ "treaty_article_events.13.f": {
+  "en": "Remarks heard in the market towns along the road from the free port.\\n\\n\\\"I pay the tariff on every bolt I bring in. The man across the square buys his at the port and sells it for less than I paid.\\\"\\n\\n\\\"My customers come from three villages away now, because my prices are the port's prices. Nobody asked them whether they wanted the old ones back.\\\"\\n\\n\\\"The inspectors count the carts going in at the port and never the ones coming out.\\\"\\n\\n\\\"If they shut the road, I will go to the port myself on market days and carry back what I can.\\\"",
+  "ja": "自由港から続く街道沿いの市場町で聞かれた声。\\n\\n「私は持ち込むボルト1本ごとに関税を払っている。広場の向かいの男は港で仕入れて、私が払った額より安く売っている。」\\n\\n「うちの客は、いまや3つ先の村から来る。うちの値段が港の値段だからだ。昔の値段に戻したいかどうか、だれも彼らに聞いていない。」\\n\\n「検査官は、港に入る荷車は数えるが、出ていく荷車は数えない。」\\n\\n「街道を閉ざすなら、市の日に自分で港へ行って、持てるだけ持ち帰るさ。」"
+ },
+ "treaty_article_events.13.t": {
+  "en": "Duty-Free Goods Inland",
+  "ja": "内陸の無関税品"
+ },
+ "treaty_article_events.14.a": {
+  "en": "Disarm the patrols. We keep our word in full.",
+  "ja": "巡回部隊の武装を解く。約束は完全に守る。"
+ },
+ "treaty_article_events.14.b": {
+  "en": "Police are not soldiers. The patrols stay.",
+  "ja": "警察は兵士ではない。巡回は続ける。"
+ },
+ "treaty_article_events.14.d": {
+  "en": "[SCOPE.sCountry('tae_dmz_partner').GetName] has protested that our armed police patrol the demilitarized zone in [SCOPE.sState('tae_dmz_state').GetName], and calls them soldiers in other uniforms. The treaty forbids military buildings there, not police. But the patrols carry arms, march in formation and are commanded by officers on loan from the army. Our commanders say the zone cannot be kept in order by constables alone.",
+  "ja": "[SCOPE.sCountry('tae_dmz_partner').GetName]は、[SCOPE.sState('tae_dmz_state').GetName]の非武装地帯を我が国の武装警察が巡回しているとして抗議し、それを別の制服を着た兵士だと主張しています。条約が禁じているのは、そこでの軍事施設であり、警察ではありません。しかし、巡回部隊は武器を携え、隊列を組んで行進し、陸軍から出向した士官が指揮しています。我が国の司令官たちは、巡査だけでは地帯の秩序を保てないと述べています。"
+ },
+ "treaty_article_events.14.f": {
+  "en": "The patrol came down the hill road at the same hour as every morning, twelve of them in two files, with their arms slung. At the crossroads their officer halted them and checked his watch. Across the valley, on the far side of the line, two men in civilian coats stood beside a parked wagon and wrote in a notebook. One of them watched the patrol through a glass. The officer gave an order, and the patrol turned along the line and went on at the same pace.",
+  "ja": "巡回部隊は、毎朝と同じ時刻に丘の道を下ってきた。12人が2列になり、銃を肩に掛けている。交差点で士官は部隊を止め、時計を確かめた。谷の向こう、境界線の反対側では、民間人のコートを着た2人の男が停まった荷馬車のそばに立ち、手帳に書き込んでいた。1人は望遠鏡で巡回部隊を眺めていた。士官が号令を発すると、部隊は境界線に沿って向きを変え、同じ歩調で進み続けた。"
+ },
+ "treaty_article_events.14.t": {
+  "en": "Police in the Zone",
+  "ja": "地帯の中の警察"
+ },
+ "treaty_article_events.15.a": {
+  "en": "Give them the first claim on the receipts.",
+  "ja": "歳入に対する第一請求権を与える。"
+ },
+ "treaty_article_events.15.b": {
+  "en": "Our ministries are paid first. This is still our treasury.",
+  "ja": "我が国の省庁への支払いが先だ。ここは今も我が国の国庫だ。"
+ },
+ "treaty_article_events.15.d": {
+  "en": "The commissioners [SCOPE.sCountry('tae_receiver').GetName] keeps in our treasury want the customs receipts paid to them before our own ministries see them, so that the remittance comes first in every bad month. Our ministers say that would leave the civil service unpaid whenever trade falls. The commissioners say that our creditors will lend to us again sooner once they see the remittance always paid first.",
+  "ja": "[SCOPE.sCountry('tae_receiver').GetName]が我が国の国庫に置いている委員たちは、どんな悪い月でも送金が最優先で支払われるよう、関税収入を我が国の省庁の手に渡る前に自分たちへ支払うことを求めています。我が国の大臣たちは、それでは貿易が落ち込むたびに文官への給与が支払われなくなると述べています。委員たちは、送金が常に最優先で支払われるのを見れば、債権者たちはより早く我が国に再び貸し付けるだろうと述べています。"
+ },
+ "treaty_article_events.15.f": {
+  "en": "The order of payments from the customs receipts, in the order the commissioners have drafted it:\\n\\nThe remittance to the receiver, in full, on the first day of each month, so that no month's shortfall falls on the creditors.\\nThe commission's own costs, its clerks and its offices, which the treaty charges to our treasury.\\nThe interest on our older loans, in the order in which they were made.\\nWhatever remains, to our ministries, in the proportions our government sets.",
+  "ja": "委員たちが起草した、関税収入からの支払い順序は次のとおり。\\n\\n管財人への送金。毎月1日に全額。どの月の不足分も債権者に及ばないようにするため。\\n委員会自身の経費。事務員と事務所の費用で、条約により我が国の国庫が負担する。\\n古い貸付の利子。貸付が行われた順に。\\n残りは、我が国政府が定める割合で省庁へ。"
+ },
+ "treaty_article_events.15.t": {
+  "en": "The Commissioners' Request",
+  "ja": "委員たちの要求"
+ },
+ "treaty_article_events.16.a": {
+  "en": "Clear the gates. The license was a promise.",
+  "ja": "門を開放する。許可は約束だった。"
+ },
+ "treaty_article_events.16.b": {
+  "en": "The firm will pay what our own firms pay.",
+  "ja": "同社には、国内企業が払うのと同じ額を払わせる。"
+ },
+ "treaty_article_events.16.d": {
+  "en": "Workers at the sites [SCOPE.sCompany('tae_cc_firm').GetName] runs here under its license have walked out. They say the firm pays them less than our own employers pay for the same work. The firm's managers have asked our government to clear the gates, and [SCOPE.sCountry('tae_cc_home').GetName] has told us that it is following how its company is treated.",
+  "ja": "[SCOPE.sCompany('tae_cc_firm').GetName]が許可に基づいてここで運営している現場の労働者たちが、仕事を放棄しました。同社は、同じ仕事に対して国内の雇用主よりも低い賃金しか払っていないと、彼らは訴えています。同社の管理者は我が国の政府に門を開放するよう求めており、[SCOPE.sCountry('tae_cc_home').GetName]は、自国の企業がどう扱われるかを注視していると我が国に伝えてきました。"
+ },
+ "treaty_article_events.16.f": {
+  "en": "A striker, to the government's inspector at the gate:\\n\\n\\\"You have come to count us, so count this as well. I do the same work here that my brother does at the works across the river, and he takes home a fifth more. When we asked why, the manager told us the firm pays what it paid at home and that the license says nothing about our wages. Then he said the license was signed by our own government. So I am asking you, since you are from the government, which of you is meant to answer us.\\\"",
+  "ja": "門にいる政府の検査官に対する、ストライキ中の労働者の言葉。\\n\\n「あなたは我々を数えに来たのでしょう。ならば、これも数えてください。私は、川向こうの工場で働く兄と同じ仕事をここでしていますが、兄の手取りは5分の1多いのです。理由を尋ねると、管理者は、同社は本国で払っていた額を払っているのであり、許可証には我々の賃金について何も書かれていないと言いました。そのうえで、許可証に署名したのは我々自身の政府だと言ったのです。ですから、政府の方であるあなたにお尋ねします。我々に答える責任があるのは、あなた方のうちのだれなのですか。」"
+ },
+ "treaty_article_events.16.t": {
+  "en": "A Strike at the Licensed Firm",
+  "ja": "認可企業でのストライキ"
+ },
+ "treaty_article_events.17.a": {
+  "en": "Insist our scholars work beside theirs.",
+  "ja": "我が国の学者も彼らと並んで作業するよう求める。"
+ },
+ "treaty_article_events.17.b": {
+  "en": "Their dig, their staff. We will read the report.",
+  "ja": "彼らの発掘、彼らの人員だ。報告書を読むことにする。"
+ },
+ "treaty_article_events.17.d": {
+  "en": "Our own scholars have asked to work at the dig [SCOPE.sCountry('tae_dig_partner').GetName] runs in [SCOPE.sState('tae_dig_state').GetName] under our treaty, and have been turned away. The foreign team says it has the staff it needs and will publish what it finds in due course. Our scholars want the government to make a place for them at the site, and to say so to [SCOPE.sCountry('tae_dig_partner').GetName] as a condition of the treaty.",
+  "ja": "我が国の学者たちは、条約に基づいて[SCOPE.sCountry('tae_dig_partner').GetName]が[SCOPE.sState('tae_dig_state').GetName]で実施している発掘への参加を求めましたが、断られました。外国のチームは、必要な人員は足りており、発見したものは時が来れば公表すると述べています。我が国の学者たちは、政府が現場に彼らの席を確保し、条約の条件として[SCOPE.sCountry('tae_dig_partner').GetName]にそう伝えるよう求めています。"
+ },
+ "treaty_article_events.17.f": {
+  "en": "A report to the government by the senior scholars of our national academy, on their visit to the dig. We went to the site with letters of introduction and were received politely by the director of the foreign team. He showed us the trenches from the edge and would not allow us into them or to see the register of finds. He told us the register will be published with the excavation report and that his staff is complete. We know the ground and the language of the people who live on it, and we can read the inscriptions his team is sending home to be read. We enclose a list of the six scholars who are ready to join the work.",
+  "ja": "政府へ。我が国の国立学士院の上級学者による、発掘現場訪問の報告。我々は紹介状を携えて現場を訪れ、外国チームの責任者に丁重に迎えられた。彼は、塹壕を端から見せてくれたが、中に入ることも、発見物の目録を見ることも許さなかった。目録は発掘報告とともに公表される、人員は充足していると彼は述べた。我々は、その土地と、そこに住む人々の言語を知っており、彼のチームが解読のために本国へ送っている碑文も読むことができる。作業に加わる用意のある6人の学者の一覧を同封する。"
+ },
+ "treaty_article_events.17.t": {
+  "en": "Scholars at the Dig",
+  "ja": "発掘現場の学者たち"
  },
  "treaty_article_events.2.a": {
   "en": "Blame our partners in public",
@@ -27835,6 +28719,10 @@
   "en": "We abide by the ruling.",
   "ja": "判決に従う。"
  },
+ "un_court.2.a.overlord_tt": {
+  "en": "Our overlord, [SCOPE.sCountry('un_crt_overlord').GetName], must agree to the cession. If [SCOPE.sCountry('un_crt_overlord').GetName] forbids it, we keep the state and [SCOPE.sCountry('un_crt_overlord').GetName] answers for the defiance. For ten years [SCOPE.sCountry('un_crt_claimant').GetName] may then move for a military mandate over [SCOPE.sStateRegion('un_crt_region').GetName] against us without the case of 60 a mandate otherwise needs.",
+  "ja": "我が国の宗主国である[SCOPE.sCountry('un_crt_overlord').GetName]が、割譲に同意する必要があります。[SCOPE.sCountry('un_crt_overlord').GetName]が拒否した場合、我が国は州を保持し、[SCOPE.sCountry('un_crt_overlord').GetName]が違反の責任を負います。その後10年間、[SCOPE.sCountry('un_crt_claimant').GetName]は、通常は軍事行動の承認に必要となる60の根拠なしに、[SCOPE.sStateRegion('un_crt_region').GetName]に対する軍事行動の承認を、我が国に対して求めることができます。"
+ },
  "un_court.2.b": {
   "en": "The court has no say over our soil.",
   "ja": "裁判所に我が国の領土を決める権限はない。"
@@ -27879,6 +28767,10 @@
   "en": "The [concept_un_world_court] has given its advisory opinion on [SCOPE.sCountry('un_crt_claimant').GetName]'s claim to [SCOPE.sStateRegion('un_crt_region').GetName], and it is for us. The referral was vetoed, so the opinion binds no one, but the claim has been heard and found wanting.",
   "ja": "[concept_un_world_court]は、[SCOPE.sCountry('un_crt_claimant').GetName]による[SCOPE.sStateRegion('un_crt_region').GetName]への権利主張について勧告的意見を示し、それは我々を支持するものだった。付託は拒否権で阻まれたため、意見は誰も拘束しないが、権利主張は審理され、根拠が不十分と判断された。"
  },
+ "un_court.3.d_allowed_holder": {
+  "en": "[SCOPE.sCountry('un_crt_overlord').GetName], our overlord, has allowed the cession the [concept_un_world_court] ordered. The state we held in [SCOPE.sStateRegion('un_crt_region').GetName] has passed to [SCOPE.sCountry('un_crt_claimant').GetName], and we are counted as having complied with a binding decision.",
+  "ja": "我が国の宗主国である[SCOPE.sCountry('un_crt_overlord').GetName]は、[concept_un_world_court]が命じた割譲を認めました。我が国が保有していた[SCOPE.sStateRegion('un_crt_region').GetName]の州は[SCOPE.sCountry('un_crt_claimant').GetName]に移り、我が国は拘束力のある判断に従ったものとみなされます。"
+ },
  "un_court.3.d_claimant_lost": {
   "en": "The [concept_un_world_court] has found for [SCOPE.sCountry('un_crt_holder').GetName]. The judges gave our case #v [GetGlobalVariable('un_court_ruled_odds').GetValue|0]%#! and hold that [SCOPE.sStateRegion('un_crt_region').GetName] stays where it is. Our claim on the region is withdrawn, and for twenty years any war goal we add there will cost us extra [concept_infamy].",
   "ja": "[concept_un_world_court]は[SCOPE.sCountry('un_crt_holder').GetName]を支持した。判事は我々の主張に#v [GetGlobalVariable('un_court_ruled_odds').GetValue|0]%#!を与え、[SCOPE.sStateRegion('un_crt_region').GetName]は現状のままとするべきだと判断した。この地域に対する我々の権利主張は取り下げられ、二十年間、そこに追加する戦争目標には追加の[concept_infamy]がかかる。"
@@ -27886,6 +28778,14 @@
  "un_court.3.d_defied": {
   "en": "[SCOPE.sCountry('un_crt_holder').GetName] has defied the [concept_un_world_court]. The judges found that [SCOPE.sStateRegion('un_crt_region').GetName] should be ours, and [SCOPE.sCountry('un_crt_holder').GetName] refuses to hand it over. The defiance is on the Assembly's record, and for ten years we may move for a military mandate over the region against them without first making the case against their record that a mandate usually needs.",
   "ja": "[SCOPE.sCountry('un_crt_holder').GetName]は[concept_un_world_court]に逆らった。判事は、[SCOPE.sStateRegion('un_crt_region').GetName]は我々のものとなるべきだと判断したが、[SCOPE.sCountry('un_crt_holder').GetName]は引き渡しを拒んでいる。この不服従は総会の記録に残り、十年間、我々は、通常は必要となる、相手の記録に対する根拠づくりを経ずに、同国に対するこの地域の軍事的権限を提起できる。"
+ },
+ "un_court.3.d_forbidden_claimant": {
+  "en": "The [concept_un_world_court] found that [SCOPE.sStateRegion('un_crt_region').GetName] should be ours, and [SCOPE.sCountry('un_crt_holder').GetName] agreed to hand it over. Its overlord, [SCOPE.sCountry('un_crt_overlord').GetName], has forbidden the cession. The defiance is on the Assembly's record against [SCOPE.sCountry('un_crt_overlord').GetName]. For ten years we may move for a military mandate over the region against [SCOPE.sCountry('un_crt_holder').GetName] without first making the case against its record that a mandate usually needs.",
+  "ja": "[concept_un_world_court]は、[SCOPE.sStateRegion('un_crt_region').GetName]は我が国のものとなるべきだと認め、[SCOPE.sCountry('un_crt_holder').GetName]は引き渡しに同意しました。しかし、その宗主国である[SCOPE.sCountry('un_crt_overlord').GetName]が割譲を禁じました。この違反は、[SCOPE.sCountry('un_crt_overlord').GetName]に対する総会の記録に残ります。その後10年間、我が国は、通常は軍事行動の承認に必要となる、同国の記録に対する立証を先に行うことなく、[SCOPE.sCountry('un_crt_holder').GetName]に対して同地域に関する軍事行動の承認を求めることができます。"
+ },
+ "un_court.3.d_forbidden_holder": {
+  "en": "[SCOPE.sCountry('un_crt_overlord').GetName], our overlord, has forbidden us to cede the state in [SCOPE.sStateRegion('un_crt_region').GetName] that the [concept_un_world_court] awarded to [SCOPE.sCountry('un_crt_claimant').GetName]. We keep the state, and the defiance is on the Assembly's record against [SCOPE.sCountry('un_crt_overlord').GetName]. For ten years [SCOPE.sCountry('un_crt_claimant').GetName] may move for a military mandate over the region against us without first making the case that a mandate usually needs.",
+  "ja": "我が国の宗主国である[SCOPE.sCountry('un_crt_overlord').GetName]は、[concept_un_world_court]が[SCOPE.sCountry('un_crt_claimant').GetName]に認めた[SCOPE.sStateRegion('un_crt_region').GetName]の州を我が国が割譲することを禁じました。我が国は州を保持し、違反は[SCOPE.sCountry('un_crt_overlord').GetName]に対する総会の記録に残ります。その後10年間、[SCOPE.sCountry('un_crt_claimant').GetName]は、通常は軍事行動の承認に必要となる立証を先に行うことなく、我が国に対して同地域に関する軍事行動の承認を求めることができます。"
  },
  "un_court.3.d_holder_won": {
   "en": "The [concept_un_world_court] has found for us. [SCOPE.sCountry('un_crt_claimant').GetName]'s claim on [SCOPE.sStateRegion('un_crt_region').GetName] is struck down and withdrawn, and for twenty years a war goal it adds against that region costs it extra [concept_infamy].",
@@ -27922,6 +28822,30 @@
  "un_court.3.t_moot": {
   "en": "A Case Struck Off",
   "ja": "審理から外された事案"
+ },
+ "un_court.4.a": {
+  "en": "Let the ruling be carried out.",
+  "ja": "判決を実行させる。"
+ },
+ "un_court.4.b": {
+  "en": "Our subject's land is not the court's to give away.",
+  "ja": "従属国の土地は、裁判所が勝手に譲り渡せるものではない。"
+ },
+ "un_court.4.d": {
+  "en": "The [concept_un_world_court] has found for [SCOPE.sCountry('un_crt_claimant').GetName] in its case against our subject, [SCOPE.sCountry('un_crt_holder').GetName]: the state [SCOPE.sCountry('un_crt_holder').GetName] holds in [SCOPE.sStateRegion('un_crt_region').GetName] should pass to [SCOPE.sCountry('un_crt_claimant').GetName]. [SCOPE.sCountry('un_crt_holder').GetName] has agreed to cede it, and the cession needs our consent. If we allow it, the state changes hands and [SCOPE.sCountry('un_crt_holder').GetName] is counted as having complied. If we forbid it, [SCOPE.sCountry('un_crt_holder').GetName] keeps the state and the defiance is ours. We lose standing and relations with [SCOPE.sCountry('un_crt_claimant').GetName], and for ten years [SCOPE.sCountry('un_crt_claimant').GetName] may move for a military mandate over the region against [SCOPE.sCountry('un_crt_holder').GetName] without the case it would otherwise need.",
+  "ja": "[concept_un_world_court]は、我が国の従属国である[SCOPE.sCountry('un_crt_holder').GetName]に対する訴えで[SCOPE.sCountry('un_crt_claimant').GetName]に有利な判断を下しました。[SCOPE.sCountry('un_crt_holder').GetName]が[SCOPE.sStateRegion('un_crt_region').GetName]に保有する州は、[SCOPE.sCountry('un_crt_claimant').GetName]に移るべきだというものです。[SCOPE.sCountry('un_crt_holder').GetName]は割譲に同意しており、その実行には我が国の同意が必要です。我が国が認めれば、州の所有者が変わり、[SCOPE.sCountry('un_crt_holder').GetName]は従ったものとみなされます。我が国が禁じれば、[SCOPE.sCountry('un_crt_holder').GetName]は州を保持し、違反は我が国のものとなります。我が国は国際的地位と[SCOPE.sCountry('un_crt_claimant').GetName]との関係を失い、その後10年間、[SCOPE.sCountry('un_crt_claimant').GetName]は、通常必要となる根拠なしに、[SCOPE.sCountry('un_crt_holder').GetName]に対して同地域に関する軍事行動の承認を求めることができます。"
+ },
+ "un_court.4.f": {
+  "en": "\\\"I am the ambassador of [SCOPE.sCountry('un_crt_holder').GetName], and my government has sent me to tell yours what it has decided. The World Court found against us over [SCOPE.sStateRegion('un_crt_region').GetName]. My government does not mean to fight the judgment. It will hand the state to [SCOPE.sCountry('un_crt_claimant').GetName] and take the credit the Assembly gives for obeying. Under our arrangement with you, it cannot sign the transfer without your consent. If you refuse, the court's registry will write your country's name beside the defiance and not ours, but [SCOPE.sCountry('un_crt_claimant').GetName] may still ask the Assembly to authorize a war for land we hold. I am to wait here for your answer and take it to the registry.\\\"",
+  "ja": "「私は[SCOPE.sCountry('un_crt_holder').GetName]の大使です。貴国政府に我が政府の決定をお伝えするよう命じられました。世界裁判所は、[SCOPE.sStateRegion('un_crt_region').GetName]をめぐって我が国に不利な判断を下しました。我が政府は、この判決と争うつもりはありません。州を[SCOPE.sCountry('un_crt_claimant').GetName]に引き渡し、従ったことに対して総会が与える評価を受けるつもりです。貴国との取り決めにより、貴国の同意がなければ、我が国は移譲に署名できません。もし拒否されれば、裁判所の登録簿は、違反の横に我が国ではなく貴国の名前を書き込みます。それでも、[SCOPE.sCountry('un_crt_claimant').GetName]は、我が国が保有する土地をめぐる戦争の承認を総会に求めることができます。私はここでご回答をお待ちし、それを登録簿に持ち帰ることになっています。」"
+ },
+ "un_court.4.moot_tt": {
+  "en": "The ruling is moot: the disputed state in [SCOPE.sStateRegion('un_crt_region').GetName] has changed hands or become its holder's capital, or one of the parties no longer exists. Nothing changes hands, and the court strikes the case off its list.",
+  "ja": "判決は無効となります。[SCOPE.sStateRegion('un_crt_region').GetName]にある係争中の州の所有者が変わったか、保有国の首都になったか、当事者の一方がもはや存在しません。何も移動せず、裁判所は案件を係争一覧から外します。"
+ },
+ "un_court.4.t": {
+  "en": "[SCOPE.sCountry('un_crt_holder').GetName] Accepts the Court's Ruling",
+  "ja": "[SCOPE.sCountry('un_crt_holder').GetName]、裁判所の判決を受け入れる"
  },
  "un_events.1.a": {
   "en": "Sign the Charter. We believe in this vision.",
@@ -28975,6 +29899,30 @@
   "en": "A Convention on the Settlement of Outer Space",
   "ja": "宇宙空間の入植に関する条約"
  },
+ "un_events.44.a": {
+  "en": "Table the convention.",
+  "ja": "条約を提出する。"
+ },
+ "un_events.44.c": {
+  "en": "Keep the seabed open to our licenses.",
+  "ja": "深海底を我が国のライセンスに開放したままにする。"
+ },
+ "un_events.44.d": {
+  "en": "The delegates ask us to table a convention on the deep seabed. Its parties would take no new seabed licenses in any basin where mining has cost the fisheries more than a twentieth of their catch. The mines already built would keep working, and the parties would gain standing in the world for their restraint.",
+  "ja": "代表団は、深海底に関する条約を提案するよう我が国に求めています。締約国は、採掘によって漁獲の20分の1を超える損失が漁業に出ているすべての海盆で、新たな海底ライセンスを取得しません。すでに建設された鉱山は稼働を続けられ、締約国は自制によって世界での地位を高めます。"
+ },
+ "un_events.44.d_cause_basin": {
+  "en": "The plumes from the deep-sea mines have reached the fishing grounds, and in one ocean basin the catch has fallen by a twentieth or more. The coastal delegations are asking who will pay for the next twentieth.\\n\\n",
+  "ja": "深海鉱山からの堆積物の拡散が漁場に達し、ある海盆では漁獲が20分の1以上減少しました。沿岸の代表団は、次の20分の1をだれが負担するのかを問うています。\\n\\n"
+ },
+ "un_events.44.f": {
+  "en": "\\\"The Area and its resources are the common heritage of mankind.\\\"\\n\\n— The United Nations Convention on the Law of the Sea, Article 136",
+  "ja": "「深海底（エリア）とその資源は、人類の共同の財産である。」\\n\\n―国際連合の海洋法に関する条約、第136条"
+ },
+ "un_events.44.t": {
+  "en": "A Convention on the Deep Seabed",
+  "ja": "深海底に関する条約"
+ },
  "un_events.5.a": {
   "en": "Enforce the sanctions strictly.",
   "ja": "制裁を厳格に執行する。"
@@ -29455,6 +30403,10 @@
   "en": "[SCOPE.sCountry('un_vote_proposer').GetName] has proposed international sanctions against [ROOT.GetCountry.GetName] before the General Assembly. If they carry, we face trade and diplomatic penalties until they are lifted. We may vote against them, or vote for them and accept the censure: if they then carry, no sanctions are imposed, but accepting costs us prestige abroad and some approval at home.",
   "ja": "[SCOPE.sCountry('un_vote_proposer').GetName]が、[ROOT.GetCountry.GetName]に対する国際制裁を総会に提案しました。可決されれば、我々は解除されるまで貿易上および外交上の罰則を受けます。我々は反対票を投じることもできますが、賛成票を投じて非難を受け入れることもできます。その場合、可決されても制裁は課されませんが、受け入れれば国外での威信と国内での支持の一部を失います。"
  },
+ "un_vote.1.d_seabed_conservation": {
+  "en": "[SCOPE.sCountry('un_vote_proposer').GetName] has proposed a convention on the deep seabed. A vote in favor commits our country to it: we would take no new seabed licenses in any basin whose fishing cost is over 5%, though our mines already built there would keep working, and our standing in the world would rise.",
+  "ja": "[SCOPE.sCountry('un_vote_proposer').GetName]が、深海底に関する条約を提案しました。賛成票を投じれば、我が国はこれに拘束されます。漁業の損失が5%を超える海盆では新たな海底ライセンスを取得しなくなりますが、そこにすでに建設された我が国の鉱山は稼働を続けられ、世界での我が国の地位は高まります。"
+ },
  "un_vote.1.d_space": {
   "en": "[SCOPE.sCountry('un_vote_proposer').GetName] has proposed an international space cooperation agreement, pooling resources and sharing research for the peaceful exploration of outer space. A vote in favor commits our country to its terms: the leader of the space race shares its progress with those far behind, and an armed station in orbit is condemned.",
   "ja": "[SCOPE.sCountry('un_vote_proposer').GetName]が、宇宙空間の平和的探査のため、資源を出し合い研究を共有する国際宇宙協力協定を提案しました。賛成票を投じれば、我が国はその条件に拘束されます。宇宙開発競争の先頭に立つ国は大きく遅れた国に進捗を共有し、軌道上の武装した基地は非難されます。"
@@ -29602,6 +30554,10 @@
  "un_vote.1.t_sanctions": {
   "en": "International Sanctions Vote",
   "ja": "国際制裁の投票"
+ },
+ "un_vote.1.t_seabed_conservation": {
+  "en": "Deep Seabed Conservation Convention Vote",
+  "ja": "深海底保全条約の採決"
  },
  "un_vote.1.t_space": {
   "en": "Space Cooperation Resolution Vote",
@@ -29934,6 +30890,14 @@
  "un_vote.2.d_sanctions_passed_vetoed": {
   "en": "The sanctions resolution carried the General Assembly by simple majority and was vetoed in the [concept_un_security_council]. What remains is voluntary: members may apply measures of their own, nobody enforces them for the Assembly, and [SCOPE.sCountry('un_vote_target').GetName]'s trade and standing suffer less, for five years.",
   "ja": "制裁決議は総会で単純多数により可決されましたが、[concept_un_security_council]で拒否権が行使されました。残るのは自発的なものです。加盟国は独自の措置を取ることができますが、総会のために執行する者はおらず、[SCOPE.sCountry('un_vote_target').GetName]の貿易と地位への打撃は5年間、小さくなります。"
+ },
+ "un_vote.2.d_seabed_conservation_failed": {
+  "en": "The Deep Seabed Conservation Convention has failed to pass the General Assembly. Every basin stays open to new seabed licenses, whatever the fisheries pay.",
+  "ja": "深海底保全条約は、総会で可決されませんでした。漁業の損失がどれほどであっても、すべての海盆は新たな海底ライセンスに対して開放されたままです。"
+ },
+ "un_vote.2.d_seabed_conservation_passed": {
+  "en": "The General Assembly has adopted the Deep Seabed Conservation Convention, under the International Seabed Authority. Ratifying members take no new seabed licenses in a basin whose fishing cost is over 5%.",
+  "ja": "総会は、国際海底機構の下で深海底保全条約を採択しました。批准した加盟国は、漁業の損失が5%を超える海盆で新たな海底ライセンスを取得しません。"
  },
  "un_vote.2.d_space_failed": {
   "en": "The Space Cooperation Resolution has failed to pass the General Assembly. The leading power in space is under no obligation to share its progress.",
