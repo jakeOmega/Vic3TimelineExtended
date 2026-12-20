@@ -1033,9 +1033,9 @@ ICONS: dict[str, dict[str, dict]] = {
         "nd_withdraw_umbrella_action": {"subject": "a closed, tightly furled steel umbrella with a yellow-and-black radiation trefoil on its fabric, lying on its side", "seed": 0},
         # Cultural Hegemony's Soft Power actions (ch_soft_power_actions.txt), on borrowed vanilla icons until
         # 2026-12-20: Royal Marriage, Knowledge Sharing (two of them), Support Regime and Grant Investment Rights.
-        "ch_charm_offensive_action": {"subject": "a bouquet of red roses tied with a gold ribbon lying across a small open box of chocolates", "seed": None},
-        "ch_cultural_institute_action": {"subject": "a small honey-stone classical building with a portico of four columns, a gilded lyre carved in its pediment", "seed": None},
-        "ch_scholarships_action": {"subject": "a black graduation mortarboard cap with a gold tassel resting on a stack of three leather-bound books", "seed": None},
+        "ch_charm_offensive_action": {"subject": "a bouquet of red roses tied with a gold ribbon lying across a small open box of chocolates", "seed": 2},
+        "ch_cultural_institute_action": {"subject": "a small honey-stone classical building with a portico of four columns, a gilded lyre carved in its pediment", "seed": 3},
+        "ch_scholarships_action": {"subject": "a black graduation mortarboard cap with a gold tassel resting on a stack of three leather-bound books", "seed": 2},
         "ch_champion_movement_action": {"subject": "a wooden soapbox crate with a brass hand bell standing on it, round red and blue cloth rosettes pinned to its side", "seed": None},
         "ch_court_bloc_member_action": {"subject": "a gloved hand offering a gold laurel wreath on a red velvet cushion", "seed": None},
         # The covert operations (pacts) had no icon at all; a black glove or mask marks the series.
@@ -1137,17 +1137,17 @@ ICONS: dict[str, dict[str, dict]] = {
         "building_generic_lumber_yard": {"subject": "an industrial sawmill and timber yard with stacks of sawn planks and piles of logs beside a river", "seed": 0},
         "building_generic_dye_fiber_park": {"subject": "a campus of small laboratories and pilot plants with pipes and tanks, spools of brightly dyed fibre in the yard", "seed": 1},
         # The late-era generic flagships, still on vanilla's skyscraper.dds until 2026-12-20.
-        "building_generic_hq_skyscraper": {"subject": "a tall modern glass and steel corporate headquarters tower with a broad plaza and fountain at its foot, lower city blocks around it", "seed": None},
-        "building_generic_corporate_university": {"subject": "a modern campus of brick lecture halls and a glass library around a green lawn with paths, a small office tower beside it", "seed": None},
-        "building_generic_exhibition_centre": {"subject": "a vast exhibition hall with a curved glass and white steel roof, flagless poles and a wide forecourt with visitors", "seed": None},
-        "building_generic_financial_center": {"subject": "a cluster of tall glass bank towers around a stone exchange building with a columned front, on a riverside", "seed": None},
-        "building_generic_industrial_city": {"subject": "a planned company town of identical rows of red-roofed worker houses laid out in a grid around a large factory with chimneys", "seed": None},
-        "building_generic_mega_factory": {"subject": "an enormous modern factory complex of long white assembly halls with solar panels on their roofs, car parks and rail sidings", "seed": None},
-        "building_generic_monument_to_industry": {"subject": "a giant bronze statue of a worker holding a hammer raised on a tall stone pedestal in a wide square, factories behind it", "seed": None},
-        "building_generic_pipeline_terminus": {"subject": "a pipeline terminus where several thick silver pipelines run in from the horizon to pumping stations and round storage tanks", "seed": None},
-        "building_generic_rail_nexus": {"subject": "a huge rail interchange yard with dozens of parallel tracks, freight trains, a curved glass station roof and a control tower", "seed": None},
-        "building_generic_shipping_terminal": {"subject": "a vast container port with tall gantry cranes loading a huge container ship, stacks of colourful shipping containers on the quay", "seed": None},
-        "building_generic_spaceport": {"subject": "a coastal spaceport with a tall launch tower beside a rocket, a large hangar and a flat concrete landing pad", "seed": None},
+        "building_generic_hq_skyscraper": {"subject": "a tall modern glass and steel corporate headquarters tower with a broad plaza and fountain at its foot, lower city blocks around it", "seed": 3},
+        "building_generic_corporate_university": {"subject": "a modern campus of brick lecture halls and a glass library around a green lawn with paths, a small office tower beside it", "seed": 0},
+        "building_generic_exhibition_centre": {"subject": "a vast exhibition hall with a curved glass and white steel roof, flagless poles and a wide forecourt with visitors", "seed": 0},
+        "building_generic_financial_center": {"subject": "a cluster of tall glass bank towers around a stone exchange building with a columned front, on a riverside", "seed": 1},
+        "building_generic_industrial_city": {"subject": "a planned company town of identical rows of red-roofed worker houses laid out in a grid around a large factory with chimneys", "seed": 0},
+        "building_generic_mega_factory": {"subject": "an enormous modern factory complex of long white assembly halls with solar panels on their roofs, car parks and rail sidings", "seed": 3},
+        "building_generic_monument_to_industry": {"subject": "a giant bronze statue of a worker holding a hammer raised on a tall stone pedestal in a wide square, factories behind it", "seed": 2},
+        "building_generic_pipeline_terminus": {"subject": "a pipeline terminus where several thick silver pipelines run in from the horizon to pumping stations and round storage tanks", "seed": 0},
+        "building_generic_rail_nexus": {"subject": "a huge rail interchange yard with dozens of parallel tracks, freight trains, a curved glass station roof and a control tower", "seed": 3},
+        "building_generic_shipping_terminal": {"subject": "a vast container port with tall gantry cranes loading a huge container ship, stacks of colourful shipping containers on the quay", "seed": 1},
+        "building_generic_spaceport": {"subject": "a coastal spaceport with a tall launch tower beside a rocket, a large hangar and a flat concrete landing pad", "seed": 3},
         # Wonders: the landmark alone, as vanilla draws its monuments.
         "building_wonder_golden_gate_bridge": {"subject": "the Golden Gate Bridge, its red-orange suspension towers and cables spanning a blue strait between green headlands, a little fog rolling in", "seed": 0},
         "building_wonder_empire_state_building": {"subject": "the Empire State Building, a limestone Art Deco skyscraper with stepped setbacks and a slender mast, towering over Manhattan's city blocks", "seed": 0},
@@ -1983,11 +1983,11 @@ ICONS: dict[str, dict[str, dict]] = {
         "principle_regime_communist_2": {"use": f"{_GI}/principles_icons/principle_regime_communist_1.dds"},
         "principle_regime_communist_3": {"use": f"{_GI}/principles_icons/principle_regime_communist_1.dds"},
         "principle_regime_communist_4": {"use": f"{_GI}/principles_icons/principle_regime_communist_1.dds"},
-        "principle_regime_socialist_1": {"subject": "a sheaf of golden wheat and a steel cogwheel bound together with a red ribbon", "seed": None},
+        "principle_regime_socialist_1": {"subject": "a sheaf of golden wheat and a steel cogwheel bound together with a red ribbon", "seed": 3},
         "principle_regime_socialist_2": {"use": f"{_GI}/principles_icons/principle_regime_socialist_1.dds"},
         "principle_regime_socialist_3": {"use": f"{_GI}/principles_icons/principle_regime_socialist_1.dds"},
         "principle_regime_socialist_4": {"use": f"{_GI}/principles_icons/principle_regime_socialist_1.dds"},
-        "principle_regime_fascist_1": {"subject": "a bronze phoenix with spread wings rising from a heap of grey ashes", "seed": None},
+        "principle_regime_fascist_1": {"subject": "a bronze phoenix with spread wings rising from a heap of grey ashes", "seed": 3},
         "principle_regime_fascist_2": {"use": f"{_GI}/principles_icons/principle_regime_fascist_1.dds"},
         "principle_regime_fascist_3": {"use": f"{_GI}/principles_icons/principle_regime_fascist_1.dds"},
         "principle_regime_fascist_4": {"use": f"{_GI}/principles_icons/principle_regime_fascist_1.dds"},
@@ -1999,7 +1999,7 @@ ICONS: dict[str, dict[str, dict]] = {
         "principle_regime_theocratic_2": {"use": f"{_GI}/principles_icons/principle_regime_theocratic_1.dds"},
         "principle_regime_theocratic_3": {"use": f"{_GI}/principles_icons/principle_regime_theocratic_1.dds"},
         "principle_regime_theocratic_4": {"use": f"{_GI}/principles_icons/principle_regime_theocratic_1.dds"},
-        "principle_regime_monarchist_1": {"subject": "three small gold crowns of different shapes in a row on a red velvet cushion with gold tassels", "seed": None},
+        "principle_regime_monarchist_1": {"subject": "three small gold crowns of different shapes in a row on a red velvet cushion with gold tassels", "seed": 2},
         "principle_regime_monarchist_2": {"use": f"{_GI}/principles_icons/principle_regime_monarchist_1.dds"},
         "principle_regime_monarchist_3": {"use": f"{_GI}/principles_icons/principle_regime_monarchist_1.dds"},
         "principle_regime_monarchist_4": {"use": f"{_GI}/principles_icons/principle_regime_monarchist_1.dds"},
@@ -2007,7 +2007,7 @@ ICONS: dict[str, dict[str, dict]] = {
         "principle_regime_liberal_2": {"use": f"{_GI}/principles_icons/principle_regime_liberal_1.dds"},
         "principle_regime_liberal_3": {"use": f"{_GI}/principles_icons/principle_regime_liberal_1.dds"},
         "principle_regime_liberal_4": {"use": f"{_GI}/principles_icons/principle_regime_liberal_1.dds"},
-        "principle_regime_authoritarian_1": {"subject": "a heavy iron padlock locked through the links of a thick iron chain coiled on a dark blue police cap", "seed": None},
+        "principle_regime_authoritarian_1": {"subject": "a heavy iron padlock locked through the links of a thick iron chain coiled on a dark blue police cap", "seed": 1},
         "principle_regime_authoritarian_2": {"use": f"{_GI}/principles_icons/principle_regime_authoritarian_1.dds"},
         "principle_regime_authoritarian_3": {"use": f"{_GI}/principles_icons/principle_regime_authoritarian_1.dds"},
         "principle_regime_authoritarian_4": {"use": f"{_GI}/principles_icons/principle_regime_authoritarian_1.dds"},
@@ -2175,7 +2175,7 @@ ICONS: dict[str, dict[str, dict]] = {
         "agency_itlos": {"subject": "a heavy brass ship's anchor", "seed": 1,
                          "now": f"{_GI}/goods_icons/merchant_marine.dds"},
         # A byte copy of ITLOS's anchor until 2026-12-20 (un_gui_icons.md); the subject is that page's.
-        "agency_isa": {"subject": "a round dark brown manganese nodule wrapped in a curling green kelp frond", "seed": None,
+        "agency_isa": {"subject": "a round dark brown manganese nodule wrapped in a curling green kelp frond", "seed": 1,
                        "now": f"{_GI}/un_icons/agency_itlos.dds"},
         "agency_icc": {"subject": "a dark polished wooden judge's gavel lying on its round wooden block", "seed": 0,
                        "now": f"{_GI}/institution_icons/police.dds"},
@@ -2386,49 +2386,49 @@ ICONS: dict[str, dict[str, dict]] = {
         # objects, one each; no religion's emblem for Faith (owner, 2026-12-18).
         "specialty_art": {"subject": "a wooden painter's palette with thick daubs of red, blue and yellow paint and "
                                      "two brushes laid across it",
-                          "seed": None, "now": f"{_GI}/goods_icons/fine_art.dds"},
+                          "seed": 3, "now": f"{_GI}/goods_icons/fine_art.dds"},
         "specialty_language": {"subject": "an open brown leather-bound book with blank pages and a red-brown quill "
                                           "pen lying across it",
-                               "seed": None, "now": f"{_GI}/invention_icons/romanticism.dds"},
+                               "seed": 3, "now": f"{_GI}/invention_icons/romanticism.dds"},
         "specialty_cuisine": {"subject": "a dark green wine bottle standing beside a round golden-brown loaf of bread",
-                              "seed": None, "now": f"{_GI}/goods_icons/groceries.dds"},
+                              "seed": 2, "now": f"{_GI}/goods_icons/groceries.dds"},
         "specialty_tourism": {"subject": "a brown leather travel trunk with brass corners and three plain coloured "
                                          "paper luggage labels stuck on it",
-                              "seed": None, "now": f"{_GI}/goods_icons/tourism.dds"},
+                              "seed": 2, "now": f"{_GI}/goods_icons/tourism.dds"},
         "specialty_faith": {"subject": "a lit white wax candle with a small steady flame in a round polished brass "
-                                       "holder", "seed": None, "now": f"{_GI}/religion_icons/catholic.dds"},
+                                       "holder", "seed": 2, "now": f"{_GI}/religion_icons/catholic.dds"},
         "specialty_science": {"subject": "a polished brass microscope seen from the side, thick tube and round base",
-                              "seed": None, "now": f"{_GI}/building_icons/building_university.dds"},
+                              "seed": 3, "now": f"{_GI}/building_icons/building_university.dds"},
         "specialty_finance": {"subject": "a short stack of plain gold coins each stamped with a small star, resting "
                                          "on a closed dark green ledger",
-                              "seed": None, "now": f"{_GI}/building_icons/building_financial_district.dds"},
+                              "seed": 1, "now": f"{_GI}/building_icons/building_financial_district.dds"},
         "specialty_commerce": {"subject": "a heavy polished brass balance scale with two broad deep pans on a thick "
                                           "beam, seen at an angle",
-                               "seed": None, "now": f"{_GI}/building_icons/building_trade_center.dds"},
+                               "seed": 0, "now": f"{_GI}/building_icons/building_trade_center.dds"},
         "specialty_fashion": {"subject": "a tailor's dress form covered in deep red fabric on a short dark wooden "
-                                         "stand", "seed": None, "now": f"{_GI}/goods_icons/luxury_clothes.dds"},
+                                         "stand", "seed": 2, "now": f"{_GI}/goods_icons/luxury_clothes.dds"},
         "specialty_industry": {"subject": "a large thick steel gear with a heavy iron sledgehammer lying across it",
-                               "seed": None, "now": f"{_GI}/goods_icons/tools.dds"},
+                               "seed": 2, "now": f"{_GI}/goods_icons/tools.dds"},
         "specialty_martial": {"subject": "two curved steel cavalry sabres with brass hilts crossed in an X",
-                              "seed": None, "now": f"{_GI}/goods_icons/small_arms.dds"},
+                              "seed": 0, "now": f"{_GI}/goods_icons/small_arms.dds"},
         "specialty_ideology": {"subject": "a raised bronze torch held upright, a big orange flame burning at its top",
                                "seed": None, "now": f"{_GI}/ideology_icons/liberal.dds"},
         "specialty_prosperity": {"subject": "a woven wicker horn of plenty spilling red apples, grapes and golden "
-                                            "wheat", "seed": None, "now": f"{_GI}/goods_icons/luxury_housing.dds"},
+                                            "wheat", "seed": 1, "now": f"{_GI}/goods_icons/luxury_housing.dds"},
         "specialty_sport": {"subject": "an old-fashioned round brown leather soccer ball sewn from many panels, lying inside a round green laurel wreath",
                             "seed": None, "now": f"{_GI}/production_method_icons/pm_monument_athletic.dds"},
         "specialty_cinema": {"subject": "a round silver film reel with a short strip of dark film curling out of it",
-                             "seed": None, "now": f"{_GI}/invention_icons/film.dds"},
+                             "seed": 3, "now": f"{_GI}/invention_icons/film.dds"},
         "specialty_music": {"subject": "a wooden gramophone with a large flared brass horn",
-                            "seed": None, "now": f"{_GI}/goods_icons/services.dds"},
+                            "seed": 3, "now": f"{_GI}/goods_icons/services.dds"},
         "specialty_digital": {"subject": "a dark grey game controller with plain round coloured buttons and two "
-                                         "thumbsticks", "seed": None, "now": f"{_GI}/goods_icons/digital_access.dds"},
+                                         "thumbsticks", "seed": 0, "now": f"{_GI}/goods_icons/digital_access.dds"},
         "specialty_space": {"subject": "a red and white rocket climbing at a steep angle on a short thick plume of "
-                                       "orange flame", "seed": None, "now": f"{_GI}/goods_icons/rocket.dds"},
+                                       "orange flame", "seed": 2, "now": f"{_GI}/goods_icons/rocket.dds"},
         # Foremost: the small laurel on a tile and the picker, the specialty's top weight.
         "foremost": {"subject": "a closed round wreath of thick gold laurel leaves tied with a short red ribbon at "
                                 "its foot, empty in the middle",
-                     "seed": None, "now": f"{_GI}/ch_icons/tier_hegemon.dds"},
+                     "seed": 3, "now": f"{_GI}/ch_icons/tier_hegemon.dds"},
     },
     # Covert Warfare (covert_gui_icons.md): 36 px, the slot 26 px and faded while free.
     "covert_part": {
@@ -3439,21 +3439,21 @@ ICONS: dict[str, dict[str, dict]] = {
                     "seed": 2, "now": f"{_GI}/generic_icons/home_hq.dds"},
         # The late-era holdings (te_pa_late_*.txt, PRs 2793-2800), on borrowed icons until 2026-12-20: each card's
         # icon at 22 px, and one chip on the tab's row for all of them (hold_late).
-        "hold_launch": {"subject": "a silver rocket with orange bands lying on a long red wheeled transporter trailer", "seed": None,
+        "hold_launch": {"subject": "a silver rocket with orange bands lying on a long red wheeled transporter trailer", "seed": 0,
                         "now": f"{_GI}/goods_icons/rocket.dds"},
         "hold_security": {"subject": "a sand-tan armoured vest with a gold shield-shaped badge on its chest and a black radio "
-                                     "clipped to its shoulder", "seed": None,
+                                     "clipped to its shoulder", "seed": 1,
                           "now": f"{_GI}/private_actors_icons/ohold_arm.dds"},
         "hold_lobby": {"subject": "a brown leather briefcase with brass clasps standing on grey granite steps before a small "
                                   "sandstone domed capitol building", "seed": None,
                        "now": f"{_GI}/private_actors_icons/goal_law.dds"},
         "hold_data": {"subject": "a tall dark blue server cabinet with rows of small glowing green and blue lights and bundles "
-                                 "of thick cables at its side", "seed": None,
+                                 "of thick cables at its side", "seed": 0,
                       "now": f"{_GI}/private_actors_icons/goal_dominance.dds"},
         "hold_offshore": {"subject": "a small sandy island with one palm tree and a heavy steel strongbox half buried in the "
                                      "sand, turquoise water around it", "seed": None,
                           "now": f"{_GI}/private_actors_icons/goal_survival.dds"},
-        "hold_late": {"subject": "a modern glass and steel office tower with a small satellite dish on its roof", "seed": None,
+        "hold_late": {"subject": "a modern glass and steel office tower with a small satellite dish on its roof", "seed": 3,
                       "now": f"{_GI}/private_actors_icons/ov_largest.dds"},
         # Postures: gold and green, brass, rusted iron, warm to cold. The scale is chunky: a thin beam with things hung
         # from its ends was a hairline with specks at 44 px (Demographics, round 1).
@@ -3925,7 +3925,7 @@ ICONS: dict[str, dict[str, dict]] = {
                           "seed": 3, "solid": True, "now": f"{_GI}/state_trait_icons/tropical_climate.dds"},
         # The state panel's Missile Field tile (nuclear_missile_field_values.txt), on the ICBMs technology until 2026-12-20.
         "missile_field": {"subject": "a round concrete missile silo hatch slid half open in a patch of green grass, the olive-green nose "
-                                     "of a missile showing inside", "seed": None,
+                                     "of a missile showing inside", "seed": 3,
                           "now": f"{_GI}/invention_icons/ICBMs.dds"},
     },
     # Spacers (#2020), on vanilla's soldiers' boots until now: the trade's object, as vanilla's are.

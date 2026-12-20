@@ -1996,7 +1996,7 @@ building_generic_logistics_hub = {
 # --- Corporate Headquarters Skyscraper ---
 building_generic_hq_skyscraper = {
 	building_group = bg_company_buildings
-	icon = "gfx/interface/icons/building_icons/skyscraper.dds"
+	icon = "gfx/interface/icons/building_icons/building_generic_hq_skyscraper.dds"
 	expandable = yes
 	downsizeable = yes
 	has_max_level = yes
@@ -2060,7 +2060,7 @@ building_generic_industrial_zone = {
 # --- Mega-Factory Complex ---
 building_generic_mega_factory = {
 	building_group = bg_company_buildings
-	icon = "gfx/interface/icons/building_icons/skyscraper.dds"
+	icon = "gfx/interface/icons/building_icons/building_generic_mega_factory.dds"
 	expandable = yes
 	downsizeable = yes
 	has_max_level = yes
@@ -2084,7 +2084,7 @@ building_generic_mega_factory = {
 # --- National Exhibition Centre ---
 building_generic_exhibition_centre = {
 	building_group = bg_company_buildings
-	icon = "gfx/interface/icons/building_icons/skyscraper.dds"
+	icon = "gfx/interface/icons/building_icons/building_generic_exhibition_centre.dds"
 	expandable = yes
 	downsizeable = yes
 	has_max_level = yes
@@ -2108,7 +2108,7 @@ building_generic_exhibition_centre = {
 # --- Global Shipping Terminal ---
 building_generic_shipping_terminal = {
 	building_group = bg_company_buildings
-	icon = "gfx/interface/icons/building_icons/skyscraper.dds"
+	icon = "gfx/interface/icons/building_icons/building_generic_shipping_terminal.dds"
 	expandable = yes
 	downsizeable = yes
 	has_max_level = yes
@@ -2206,7 +2206,7 @@ building_generic_robotics_institute = {
 # --- Corporate University ---
 building_generic_corporate_university = {
 	building_group = bg_company_buildings
-	icon = "gfx/interface/icons/building_icons/skyscraper.dds"
+	icon = "gfx/interface/icons/building_icons/building_generic_corporate_university.dds"
 	expandable = yes
 	downsizeable = yes
 	has_max_level = yes
@@ -2267,7 +2267,7 @@ building_generic_data_fortress = {
 # --- Private Industrial City ---
 building_generic_industrial_city = {
 	building_group = bg_company_buildings
-	icon = "gfx/interface/icons/building_icons/skyscraper.dds"
+	icon = "gfx/interface/icons/building_icons/building_generic_industrial_city.dds"
 	expandable = yes
 	downsizeable = yes
 	has_max_level = yes
@@ -2366,7 +2366,7 @@ building_generic_power_hub = {
 # --- Cross-Continental Pipeline Terminus ---
 building_generic_pipeline_terminus = {
 	building_group = bg_company_buildings
-	icon = "gfx/interface/icons/building_icons/skyscraper.dds"
+	icon = "gfx/interface/icons/building_icons/building_generic_pipeline_terminus.dds"
 	expandable = yes
 	downsizeable = yes
 	has_max_level = yes
@@ -2390,7 +2390,7 @@ building_generic_pipeline_terminus = {
 # --- Intercontinental Rail Nexus ---
 building_generic_rail_nexus = {
 	building_group = bg_company_buildings
-	icon = "gfx/interface/icons/building_icons/skyscraper.dds"
+	icon = "gfx/interface/icons/building_icons/building_generic_rail_nexus.dds"
 	expandable = yes
 	downsizeable = yes
 	has_max_level = yes
@@ -2488,7 +2488,7 @@ building_generic_resource_depository = {
 # --- International Financial Center ---
 building_generic_financial_center = {
 	building_group = bg_company_buildings
-	icon = "gfx/interface/icons/building_icons/skyscraper.dds"
+	icon = "gfx/interface/icons/building_icons/building_generic_financial_center.dds"
 	expandable = yes
 	downsizeable = yes
 	has_max_level = yes
@@ -2512,7 +2512,7 @@ building_generic_financial_center = {
 # --- Monument to Industry ---
 building_generic_monument_to_industry = {
 	building_group = bg_company_buildings
-	icon = "gfx/interface/icons/building_icons/skyscraper.dds"
+	icon = "gfx/interface/icons/building_icons/building_generic_monument_to_industry.dds"
 	expandable = yes
 	downsizeable = yes
 	has_max_level = yes
@@ -2536,7 +2536,7 @@ building_generic_monument_to_industry = {
 # --- National Spaceport ---
 building_generic_spaceport = {
 	building_group = bg_company_buildings
-	icon = "gfx/interface/icons/building_icons/skyscraper.dds"
+	icon = "gfx/interface/icons/building_icons/building_generic_spaceport.dds"
 	expandable = yes
 	downsizeable = yes
 	has_max_level = yes
