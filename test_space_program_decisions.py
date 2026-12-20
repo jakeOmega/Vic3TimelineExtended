@@ -238,6 +238,20 @@ class SpaceMissionDecisionsTest(unittest.TestCase):
         self.assertIn("sr_space_program_site = yes", block(building, "possible"))
         self.assertIn("guided_missiles", block(building, "unlocking_technologies"))
 
+    def test_founding_clears_the_marks_of_the_program_it_replaces(self):
+        when = block(block(self.decisions, "te_decision_found_space_program"), "when_taken")
+        for mark in ("sr_ai_mission_built_seen", "sr_ai_mission_none_seen"):
+            self.assertIn(f"remove_variable = {mark}", when)
+
+    def test_only_a_player_closes_it_and_nobody_demolishes_it(self):
+        # The engine's AI demolished its programs and the decision founded new ones (2026-12-20).
+        building = block(strip_comments(read(BUILDINGS)), "REPLACE_OR_CREATE:building_space_program")
+        self.assertRegex(building, r"downsizeable\s*=\s*no")
+        body = block(self.decisions, "te_decision_close_space_program")
+        self.assertIn("is_ai = no", block(body, "is_shown"))
+        self.assertIn("remove_building = building_space_program", block(body, "when_taken"))
+        self.assertEqual(block(body, "ai_chance").split(), ["value", "=", "0"])
+
     def test_the_site_is_the_capital(self):
         site = block(strip_comments(read(TRIGGERS)), "sr_space_program_site")
         self.assertEqual(site.split(), ["owner.capital", "?=", "THIS"])
@@ -334,8 +348,8 @@ class LocalizationTest(unittest.TestCase):
         keys = loc_keys()
         names = re.findall(r"^(te_decision_\w+)\s*=\s*\{", text, re.M)
         # Establish a Strategic Reserve, the six space decisions, Resume Solar
-        # Colonization (lunar colonization 2b) and Restructure the Public Debt (#800).
-        self.assertEqual(len(names), 9)
+        # Colonization (lunar colonization 2b), Restructure the Public Debt (#800) and Close the Space Program.
+        self.assertEqual(len(names), 10)
         for name in names:
             for key in (name, f"{name}_desc"):
                 with self.subTest(key=key):

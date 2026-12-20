@@ -42,7 +42,9 @@ your capital, for example when you lose it in a war or move your capital. It
 employs 40,000 engineers, academics and clerks and consumes Launch Capacity, the
 good your Aerospace Industry makes. That weekly bill is what the program really
 costs; the Budget panel's Breakdown tab lists it under Program Costs, in the
-Space Race row.
+Space Race row. The building can't be demolished from its panel: to stop paying,
+take the decision Close the Space Program, which removes it and fails every
+running milestone.
 
 Its production method decides which milestones you can run. Each method includes
 everything the ones before it allow, so you only ever need the highest one your
