@@ -141,47 +141,47 @@ template ch_fontsize_overview {
 ### holds the list to the doc). ch_sp_tex_foremost is the tiles' laurel.
 
 template ch_sp_tex_art {
-	texture = "gfx/interface/icons/goods_icons/fine_art.dds"
+	texture = "gfx/interface/icons/ch_icons/specialty_art.dds"
 }
 
 template ch_sp_tex_language {
-	texture = "gfx/interface/icons/invention_icons/romanticism.dds"
+	texture = "gfx/interface/icons/ch_icons/specialty_language.dds"
 }
 
 template ch_sp_tex_cuisine {
-	texture = "gfx/interface/icons/goods_icons/groceries.dds"
+	texture = "gfx/interface/icons/ch_icons/specialty_cuisine.dds"
 }
 
 template ch_sp_tex_tourism {
-	texture = "gfx/interface/icons/goods_icons/tourism.dds"
+	texture = "gfx/interface/icons/ch_icons/specialty_tourism.dds"
 }
 
 template ch_sp_tex_faith {
-	texture = "gfx/interface/icons/religion_icons/catholic.dds"
+	texture = "gfx/interface/icons/ch_icons/specialty_faith.dds"
 }
 
 template ch_sp_tex_science {
-	texture = "gfx/interface/icons/building_icons/building_university.dds"
+	texture = "gfx/interface/icons/ch_icons/specialty_science.dds"
 }
 
 template ch_sp_tex_finance {
-	texture = "gfx/interface/icons/building_icons/building_financial_district.dds"
+	texture = "gfx/interface/icons/ch_icons/specialty_finance.dds"
 }
 
 template ch_sp_tex_commerce {
-	texture = "gfx/interface/icons/building_icons/building_trade_center.dds"
+	texture = "gfx/interface/icons/ch_icons/specialty_commerce.dds"
 }
 
 template ch_sp_tex_fashion {
-	texture = "gfx/interface/icons/goods_icons/luxury_clothes.dds"
+	texture = "gfx/interface/icons/ch_icons/specialty_fashion.dds"
 }
 
 template ch_sp_tex_industry {
-	texture = "gfx/interface/icons/goods_icons/tools.dds"
+	texture = "gfx/interface/icons/ch_icons/specialty_industry.dds"
 }
 
 template ch_sp_tex_martial {
-	texture = "gfx/interface/icons/goods_icons/small_arms.dds"
+	texture = "gfx/interface/icons/ch_icons/specialty_martial.dds"
 }
 
 template ch_sp_tex_ideology {
@@ -189,7 +189,7 @@ template ch_sp_tex_ideology {
 }
 
 template ch_sp_tex_prosperity {
-	texture = "gfx/interface/icons/goods_icons/luxury_housing.dds"
+	texture = "gfx/interface/icons/ch_icons/specialty_prosperity.dds"
 }
 
 template ch_sp_tex_sport {
@@ -197,23 +197,23 @@ template ch_sp_tex_sport {
 }
 
 template ch_sp_tex_cinema {
-	texture = "gfx/interface/icons/invention_icons/film.dds"
+	texture = "gfx/interface/icons/ch_icons/specialty_cinema.dds"
 }
 
 template ch_sp_tex_music {
-	texture = "gfx/interface/icons/goods_icons/services.dds"
+	texture = "gfx/interface/icons/ch_icons/specialty_music.dds"
 }
 
 template ch_sp_tex_digital {
-	texture = "gfx/interface/icons/goods_icons/digital_access.dds"
+	texture = "gfx/interface/icons/ch_icons/specialty_digital.dds"
 }
 
 template ch_sp_tex_space {
-	texture = "gfx/interface/icons/goods_icons/rocket.dds"
+	texture = "gfx/interface/icons/ch_icons/specialty_space.dds"
 }
 
 template ch_sp_tex_foremost {
-	texture = "gfx/interface/icons/ch_icons/tier_hegemon.dds"
+	texture = "gfx/interface/icons/ch_icons/foremost.dds"
 }
 
 types cultural_hegemony_widget_types
