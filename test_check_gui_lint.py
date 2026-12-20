@@ -325,6 +325,69 @@ class BoxInFlowcontainerTest(unittest.TestCase):
         self.assertEqual(hits, [])
 
 
+GRID_GUI = """types grids {
+	type te_card = flowcontainer {
+		direction = vertical
+		resizeparent = yes
+	}
+	type te_big_card = te_card {
+		spacing = 2
+	}
+	type te_button = button {
+		container = {
+			resizeparent = yes
+		}
+	}
+	type te_page = flowcontainer {
+		dynamicgridbox = {
+			datamodel = "[GetPlayer.MakeScope.GetList('x')]"
+			item = {
+				widget = {
+					size = { 510 10 }
+					resizeparent = yes
+					te_card = {}
+				}
+			}
+		}
+		dynamicgridbox = {
+			item = {
+				te_big_card = {}
+			}
+		}
+		dynamicgridbox = {
+			item = {
+				te_button = {}
+			}
+		}
+		dynamicgridbox = {
+			item = {
+				flowcontainer = {
+					container = { resizeparent = yes }
+				}
+			}
+		}
+	}
+}
+"""
+
+
+class ResizeparentInGridTest(unittest.TestCase):
+    def test_an_item_that_resizes_its_grid(self):
+        # Private Actors' Markets page: the cards resized their grid in turn until the stack overflowed (2026-12-19).
+        text = lint.strip_comments(GRID_GUI)
+        resizing = lint.self_resizing_types(text)
+        self.assertEqual(resizing, {"te_card"})
+        self.assertEqual(lint.resizeparent_in_grid(text, lint.gui_type_bases(text), resizing),
+                         [(20, "widget"), (27, "te_big_card")])
+
+    def test_none_in_the_repository(self):
+        texts = _every_gui_file()
+        joined = "\n".join(texts.values())
+        bases, resizing = lint.gui_type_bases(joined), lint.self_resizing_types(joined)
+        self.assertEqual([f"{p}:{ln}: {name}" for p, text in texts.items()
+                          for ln, name in lint.resizeparent_in_grid(text, bases, resizing)], [])
+
+
 def _every_gui_file():
     repo = os.path.dirname(os.path.abspath(__file__))
     paths = sorted(glob.glob(os.path.join(repo, "gui", "**", "*.gui"), recursive=True))

@@ -406,6 +406,59 @@ def box_in_flowcontainer(text, type_bases=None):
     return hits
 
 
+def self_resizing_types(text):
+    """The types whose own body sets resizeparent = yes. Takes comment-stripped text."""
+    nostr = collapse_strings(text)
+    stack, found = [], set()
+    for m in GUI_TOKEN.finditer(nostr):
+        name, base, brace, bare_open, close = m.groups()
+        if close:
+            if stack:
+                stack.pop()
+        elif bare_open:
+            stack.append("")
+        elif name and brace:
+            stack.append(name if re.search(r"\btype\s+$", nostr[max(0, m.start() - 40):m.start()]) else "")
+        elif name == "resizeparent" and base == "yes" and stack and stack[-1]:
+            found.add(stack[-1])
+    return found
+
+
+def resizeparent_in_grid(text, type_bases=None, resizing=()):
+    """(line, widget) for each item of a dynamicgridbox that resizes its parent, which is the grid. Takes
+    comment-stripped text. Two items of different heights each set the grid to their own size, and each change
+    starts the other again: the stack overflowed and the game crashed on opening Private Actors' Markets page
+    (2026-12-19). `resizing` names the types that set resizeparent themselves (self_resizing_types)."""
+    type_bases = type_bases or {}
+
+    def resizes(name):
+        seen = set()
+        while name not in seen:
+            if name in resizing:
+                return True
+            seen.add(name)
+            name = type_bases.get(name, name)
+        return False
+
+    nostr = collapse_strings(text)
+    stack, hits = [], []
+    for m in GUI_TOKEN.finditer(nostr):
+        name, base, brace, bare_open, close = m.groups()
+        line = nostr.count("\n", 0, m.start()) + 1
+        if close:
+            if stack:
+                stack.pop()
+        elif bare_open:
+            stack.append("")
+        elif name and brace:
+            stack.append(base or name)
+            if stack[-3:-1] == ["dynamicgridbox", "item"] and resizes(stack[-1]):
+                hits.append((line, stack[-1]))
+        elif name == "resizeparent" and base == "yes" and stack[-3:-1] == ["dynamicgridbox", "item"]:
+            hits.append((line, stack[-1]))
+    return hits
+
+
 def bare_vector_expressions(text):
     """Reject bare bindings the engine tokenizes as extra vector components.
 
@@ -522,6 +575,7 @@ class Linter:
             self.git("ls-tree", "-r", "--name-only", self.base).split("\n"))
 
         self.type_bases = gui_type_bases(self.cur_gui_text)
+        self.resizing_types = self_resizing_types(strip_comments(self.cur_gui_text))
         self.known_brace = (set(IDENT_BRACE.findall(base_gui_text)) | set(TYPEDEF.findall(self.cur_gui_text))
                             | ALWAYS_KNOWN)
         self.known_prop = set(IDENT_PROP.findall(base_gui_text))
@@ -668,6 +722,11 @@ class Linter:
                                            "\"A (flow)container can't have an hbox/vbox as a direct child\", and "
                                            "building one in the law panel overflowed the stack and crashed the game "
                                            "(2026-11-05). Make the parent a vbox or hbox, or the child a flowcontainer")
+        for ln, name in resizeparent_in_grid(text, self.type_bases, self.resizing_types):
+            self.report("ERROR", path, ln, f"'{name}' is a dynamicgridbox's item and sets resizeparent = yes, so it "
+                                           "resizes the grid: two items of different heights did it to each other "
+                                           "until the stack overflowed, and the game crashed on opening the page "
+                                           "(2026-12-19). Drop resizeparent: the grid measures its items itself")
         for ln, name in undefined_constants(text):
             self.report("ERROR", path, ln, f"'{name}' is not defined in this file: a @constant is known only in "
                                            "the file that defines it, and the engine logs \"Malformed token\" and "
