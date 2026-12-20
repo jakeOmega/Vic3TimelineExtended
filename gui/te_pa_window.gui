@@ -4161,8 +4161,8 @@ types te_pa_window_types
 		button = {
 			using = clean_button
 			size = { 176 30 }
-			onclick = "[GetVariableSystem.Clear( 'te_pa_pv_pick' )]"
 			onclick = "[GetVariableSystem.Set( 'te_pa_actor_focus', ScriptContainer.MakeScope.Var('te_pa_mke_firm').GetCompany.GetNameNoFormatting )]"
+			onclick = "[GetVariableSystem.Clear( 'te_pa_pv_pick' )]"
 			tooltip = "te_pa_mk_open_firm_tt"
 
 			icon = {
