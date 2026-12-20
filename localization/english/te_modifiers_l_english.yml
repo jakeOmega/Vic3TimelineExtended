@@ -181,6 +181,8 @@
  country_institution_cost_institution_ministry_of_war_mult_desc:0 "An increase or reduction to the @bur![Nbsp][concept_bureaucracy] cost of the [GetInstitutionType('institution_ministry_of_war').GetName] [concept_institution]"
  country_institution_cost_institution_national_bank_mult:0 "@bur![Nbsp][concept_bureaucracy] Cost of [GetInstitutionType('institution_national_bank').GetName]"
  country_institution_cost_institution_national_bank_mult_desc:0 "An increase or reduction to the @bur![Nbsp][concept_bureaucracy] cost of the [GetInstitutionType('institution_national_bank').GetName] [concept_institution]"
+ country_institution_cost_institution_workplace_safety_mult:0 "@bur![Nbsp][concept_bureaucracy] Cost of [GetInstitutionType('institution_workplace_safety').GetName]"
+ country_institution_cost_institution_workplace_safety_mult_desc:0 "An increase or reduction to the @bur![Nbsp][concept_bureaucracy] cost of the [GetInstitutionType('institution_workplace_safety').GetName] [concept_institution]"
  country_institution_impact_institution_ministry_of_commerce_mult:0 "Impact of [GetInstitutionType('institution_ministry_of_commerce').GetName]"
  country_institution_impact_institution_ministry_of_commerce_mult_desc:0 "An increase or reduction to the effects of the [GetInstitutionType('institution_ministry_of_commerce').GetName] [concept_institution]"
  country_institution_impact_institution_ministry_of_foreign_affairs_mult:0 "Impact of [GetInstitutionType('institution_ministry_of_foreign_affairs').GetName]"
