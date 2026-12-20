@@ -40,6 +40,10 @@ EXCLUDED = {
 	"building_trade_center": "it expands by itself with trade, and its private gate reads the levels already there (trade_center_construction_allowed)",
 }
 
+# Of EXCLUDED, the types whose reason is building new levels only: Directed Privatization still hands their standing
+# levels to a firm (gen_pa_privatize keeps them out of Build Works alone).
+EXCLUDED_BUILD_ONLY = frozenset({"building_space_mine", "building_space_resort"})
+
 # The other selected buildings with a can_build_private gate, each read: a yes or no for the state or the country,
 # which the engine's own level has just passed, so the levels queued beside it pass too. A building that gains a gate,
 # or a new one that has one, stops the generator until it is put here or in EXCLUDED: a gate that counts levels (as

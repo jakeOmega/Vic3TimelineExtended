@@ -350,6 +350,14 @@ te_pa_pz_bt_name = {
 		localization_key = building_antimatter_facility
 	}
 	text = {
+		trigger = { var:te_pa_pz_bt ?= 87 }
+		localization_key = building_space_mine
+	}
+	text = {
+		trigger = { var:te_pa_pz_bt ?= 88 }
+		localization_key = building_space_resort
+	}
+	text = {
 		localization_key = te_pa_building_unknown
 	}
 }

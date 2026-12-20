@@ -48,11 +48,26 @@ class GeneratedTest(unittest.TestCase):
         but Build Works never places one (its levels come only from its construction site), and it is numbered
         after every older type, so a works under way keeps its number."""
         firms, buildings, _rural = gen.sectors_and_buildings(state())
-        self.assertEqual(buildings[-1], "building_antimatter_facility")
+        self.assertEqual(buildings[-3:], ["building_antimatter_facility", "building_space_mine", "building_space_resort"])
         src = text(GEN_EFFECTS)
         self.assertIn("B = building_antimatter_facility", block(src, "te_pa_gen_pz_scan"))
         for name in gen.WORKS_EXCLUDED:
             self.assertNotIn(f"B = {name} ", block(src, "te_pa_gen_wk_pick"))
+
+    def test_room_capped_types_are_handed_over_but_never_built(self):
+        """Axiom Space could not be handed an Extraplanetary Mine (the owner, 2026-12-20): the room-capped types were
+        left out of the whole dispatch for Batched Private Investment's reason, which is about new levels only. A
+        hand-over moves levels that stand, so they are offered, and Build Works, which would place one past the
+        room, still never builds one."""
+        src = text(GEN_EFFECTS)
+        scan, pick = block(src, "te_pa_gen_pz_scan"), block(src, "te_pa_gen_wk_pick")
+        for b in ("building_space_mine", "building_space_resort"):
+            self.assertNotIn(b, gen.EXCLUDED)
+            self.assertIn(b, gen.WORKS_EXCLUDED)
+            self.assertIn(f"B = {b} ", scan)
+            self.assertNotIn(f"B = {b} ", pick)
+        firms, _buildings, _rural = gen.sectors_and_buildings(state())
+        self.assertIn("building_space_mine", dict(firms)["company_axiom_space"])
 
     def test_every_eligible_type_is_scanned_and_given(self):
         firms, buildings, _rural = gen.sectors_and_buildings(state())
