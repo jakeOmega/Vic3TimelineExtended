@@ -473,6 +473,47 @@ te_pa_reach_value = {
 	max = 1
 }
 
+# Market Power by building type (the owner, 2026-12-19; te_pa_type_power, te_pa_core_effects.txt). Company scope, the
+# hold read, te_pa_g_main_good pointed at the good the type makes, var:te_pa_hh its count of the type in the market
+# (shared out) and var:te_pa_hm the market's levels of it. Hold on the type: hh / hm times one less the good's net
+# import share, as te_pa_hold_value reads the main output's.
+te_pa_type_hold_value = {
+	value = var:te_pa_hh
+	divide = { value = var:te_pa_hm min = 1 }
+	multiply = { value = 1 subtract = te_pa_gen_imp_share min = 0 max = 1 }
+	min = 0
+	max = 1
+}
+# Reach on the type, for a good that can be traded (te_pa_type_power gives 1 for one that cannot): the largest of the
+# tariff on the good a third a level (all of it under a closed trade policy), the root of its market's share of the
+# world's production (var:te_pa_tp_world) and its trade advantage, each as te_pa_reach_value's parts read the main
+# output's. The tariff is read on the owner by the good's number (te_pa_gen_tariff_n, its te_pa_tf_good staged by
+# te_pa_type_power).
+te_pa_type_reach_value = {
+	value = te_pa_type_tariff_value
+	min = { value = var:te_pa_tp_world min = 0 max = 1 }
+	min = te_pa_reach_adv_value
+	min = 0
+	max = 1
+}
+te_pa_type_tariff_value = {
+	value = 0
+	owner = {
+		if = {
+			limit = { te_pa_tariffs_bite = yes has_variable = te_pa_tf_good }
+			add = te_pa_gen_tariff_n
+		}
+	}
+	min = 0
+	multiply = te_pa_reach_tariff_step
+	if = {
+		limit = { owner = { has_law_or_variant = law_type:law_isolationism } }
+		value = te_pa_reach_closed
+	}
+	min = 0
+	max = 1
+}
+
 # Company scope. Market Power: Hold times Reach, and a Data Platform's network effects on top (te_pa_dat_power_add,
 # te_pa_late_values.txt).
 te_pa_power_value = {
