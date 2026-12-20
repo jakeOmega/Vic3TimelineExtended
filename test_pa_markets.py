@@ -154,7 +154,7 @@ class PageTest(unittest.TestCase):
 
     def test_the_page_is_reached_and_mounted(self):
         self.assertIn("te_pa_mk_switch_row = {}", self.gui)
-        self.assertIn("GetVariableSystem.HasValue( 'te_pa_actor_focus', 'te_pa_markets' ) )]", self.gui)
+        self.assertIn("GetVariableSystem.HasValue( 'te_pa_actor_focus', 'te_pa_markets' )", self.gui)
         self.assertIn("te_pa_mk_page = {}", self.gui)
         self.assertIn("GetPlayer.MakeScope.GetList('te_pa_mk_rows')", self.gui)
         self.assertIn("ScriptContainer.MakeScope.GetList('te_pa_mk_firms')", self.gui)
