@@ -399,43 +399,6 @@ queue_more_private_investment = {
 	}
 }
 
-# Swap a country's bloc cultural-plurality/unity principles to the opposite
-# tier-by-tier, called when the bloc leader's policy lever flips. Country scope.
-#   $REMOVE$ — principle stem to strip (plurality | unity)
-#   $ADD$    — principle stem to install (the other one)
-update_countrys_bloc_principle_base = {
-	if = {
-		limit = { is_power_bloc_leader = yes }
-		power_bloc = {
-			if = {
-				limit = { has_principle = principle:principle_cultural_$REMOVE$_1 }
-				remove_principle = principle_cultural_$REMOVE$_1
-				add_principle = principle_cultural_$ADD$_1
-			}
-			else_if = {
-				limit = { has_principle = principle:principle_cultural_$REMOVE$_2 }
-				remove_principle = principle_cultural_$REMOVE$_2
-				add_principle = principle_cultural_$ADD$_2
-			}
-			else_if = {
-				limit = { has_principle = principle:principle_cultural_$REMOVE$_3 }
-				remove_principle = principle_cultural_$REMOVE$_3
-				add_principle = principle_cultural_$ADD$_3
-			}
-			else_if = {
-				limit = { has_principle = principle:principle_cultural_$REMOVE$_4 }
-				remove_principle = principle_cultural_$REMOVE$_4
-				add_principle = principle_cultural_$ADD$_4
-			}
-			else_if = {
-				limit = { has_principle = principle:principle_cultural_$REMOVE$_5 }
-				remove_principle = principle_cultural_$REMOVE$_5
-				add_principle = principle_cultural_$ADD$_5
-			}
-		}
-	}
-}
-
 # --- Banking JE law-change cleanup bundles ---------------------------------
 # When a country's economic law flips between market/command/cooperative,
 # the modifiers that the OTHER intervention toolkit posted on

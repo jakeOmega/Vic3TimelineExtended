@@ -1984,10 +1984,6 @@ principle_cultural_plurality_3 = {
 
 	possible = {
 		te_pb_principle_slot_free = { GROUP = principle_group_cultural_plurality }
-		OR = {
-			has_law = law_type:law_cultural_exclusion
-			has_law = law_type:law_multicultural
-		}
 	}
 
 	member_modifier = {
