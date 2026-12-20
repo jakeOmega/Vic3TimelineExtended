@@ -388,6 +388,8 @@ Unrestricted the mod then moves as many people of that culture to your majority
 culture each year, so the result is the base game's. AI countries follow the
 same rules.
 
+![A pop's Culture row with the assimilation icon, its tooltip naming the culture its people join each year.](images/assimilation_icon.png)
+
 Under Hybrid Cultures, a pop that doesn't speak your majority's language takes
 it up first. Where a culture of the pop's own heritage group already speaks it
 and belongs in your country, the pop joins that culture instead of a hybrid: a
