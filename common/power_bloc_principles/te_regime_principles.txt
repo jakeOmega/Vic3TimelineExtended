@@ -12,7 +12,7 @@
 # Values: the owner's rebalance of 2026-12-19. From tier III each group has a leader
 # bonus and adds bloc cohesion (power_bloc_modifier); test_regime_principles.py holds
 # each tier to restate and grow the one below.
-# The icon is vanilla's Ideological Truth until the groups have their own.
+# Each group has its own icon (2026-12-20), shared by its five tiers as vanilla's groups share theirs.
 # System doc: docs/systems/mod_systems/power_blocs.md § Regime principles.
 
 ### communist
@@ -122,7 +122,7 @@ principle_regime_communist_4 = {
 }
 
 principle_regime_communist_5 = {
-	icon = "gfx/interface/icons/principles_icons/ideological_truth.dds"
+	icon = "gfx/interface/icons/principles_icons/principle_regime_communist_1.dds"
 	background = "gfx/interface/icons/principles_icons/principle_tier_5.dds"
 
 	possible = {
@@ -276,7 +276,7 @@ principle_regime_socialist_4 = {
 }
 
 principle_regime_socialist_5 = {
-	icon = "gfx/interface/icons/principles_icons/ideological_truth.dds"
+	icon = "gfx/interface/icons/principles_icons/principle_regime_socialist_1.dds"
 	background = "gfx/interface/icons/principles_icons/principle_tier_5.dds"
 
 	possible = {
@@ -427,7 +427,7 @@ principle_regime_fascist_4 = {
 }
 
 principle_regime_fascist_5 = {
-	icon = "gfx/interface/icons/principles_icons/ideological_truth.dds"
+	icon = "gfx/interface/icons/principles_icons/principle_regime_fascist_1.dds"
 	background = "gfx/interface/icons/principles_icons/principle_tier_5.dds"
 
 	possible = {
@@ -577,7 +577,7 @@ principle_regime_technocratic_4 = {
 }
 
 principle_regime_technocratic_5 = {
-	icon = "gfx/interface/icons/principles_icons/ideological_truth.dds"
+	icon = "gfx/interface/icons/principles_icons/principle_regime_technocratic_1.dds"
 	background = "gfx/interface/icons/principles_icons/principle_tier_5.dds"
 
 	possible = {
@@ -721,7 +721,7 @@ principle_regime_theocratic_4 = {
 }
 
 principle_regime_theocratic_5 = {
-	icon = "gfx/interface/icons/principles_icons/ideological_truth.dds"
+	icon = "gfx/interface/icons/principles_icons/principle_regime_theocratic_1.dds"
 	background = "gfx/interface/icons/principles_icons/principle_tier_5.dds"
 
 	possible = {
@@ -861,7 +861,7 @@ principle_regime_monarchist_4 = {
 }
 
 principle_regime_monarchist_5 = {
-	icon = "gfx/interface/icons/principles_icons/ideological_truth.dds"
+	icon = "gfx/interface/icons/principles_icons/principle_regime_monarchist_1.dds"
 	background = "gfx/interface/icons/principles_icons/principle_tier_5.dds"
 
 	possible = {
@@ -1000,7 +1000,7 @@ principle_regime_liberal_4 = {
 }
 
 principle_regime_liberal_5 = {
-	icon = "gfx/interface/icons/principles_icons/ideological_truth.dds"
+	icon = "gfx/interface/icons/principles_icons/principle_regime_liberal_1.dds"
 	background = "gfx/interface/icons/principles_icons/principle_tier_5.dds"
 
 	possible = {
@@ -1138,7 +1138,7 @@ principle_regime_authoritarian_4 = {
 }
 
 principle_regime_authoritarian_5 = {
-	icon = "gfx/interface/icons/principles_icons/ideological_truth.dds"
+	icon = "gfx/interface/icons/principles_icons/principle_regime_authoritarian_1.dds"
 	background = "gfx/interface/icons/principles_icons/principle_tier_5.dds"
 
 	possible = {
