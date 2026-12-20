@@ -1,4 +1,4 @@
-# Scripting Best Practices & Debugging
+﻿# Scripting Best Practices & Debugging
 
 Lessons learned from developing the Vic3TimelineExtended mod. Covers modifier validation, scope issues, debugging, and common engine quirks.
 
@@ -5528,6 +5528,10 @@ Setting `is_government_funded = yes` on a `common/building_groups/` entry makes 
 ## A Hidden Law Still Shows on the Laws Tab While Active: Filter Its Group's Row in the GUI
 
 A law's `is_visible = { always = no }` keeps it out of the list of laws to enact, but the Laws tab lists the country's *active* law in every group (`AccessActiveEconomyLaws` and its siblings), hidden or not. So a group that exists only as a script-set switch, with every law hidden and `can_enact` refused, still draws a row there (the Capture Standard; owner, 2026-12-18). A law group's `enable` trigger is no way out: a country it fails for holds no law in the group. An amendment can't stand in where the law is there to lock a production method, since a method is locked only by laws, technologies, principles, identities, religions, regions or company categories (no amendment field in vanilla's 449 methods or 82 amendments). The fix is in the GUI: `gui/00_te_laws_list.gui` redefines vanilla's `laws_list` with a `visible` on the row that is false for the group (`test_laws_list_hidden_groups.py`). Not yet seen in game.
+
+## A Lawgroup Whose Every Law Is Hidden Gets No Default: Seed It in History and Mend It Monthly
+
+The Capture Standard group (`te_capture_standard_laws.txt`, every law `is_visible = { always = no }`) got no law from the engine's first-in-file default: an AI-only 1836–1900 run (2026-12-20) logged `This Law group lawgroup_capture_standard has no active law for some reason, something is wrong` (`political_movement.cpp:731`, error.log, no country named) 536,912 times from the first day, 97% of the log. A country with no law in the group also passes every `NOT = { has_law = <the default> }`, so script that reads "any tier held" was true everywhere. The fix: seed the default in `extra_history.txt` GLOBAL (both `every_country` and `every_decentralized_country`) and give it, from a monthly global pulse, to any country holding none of the group's laws (`gw_refresh_capture_standard_effect`), which mends old saves and countries made mid-game. A new hidden group needs both. Vanilla's Navy Model group logs the same line for a few countries late in a game (#2211).
 
 ## First Law in a Lawgroup File Is the Unseeded Default
 

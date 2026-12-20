@@ -20,6 +20,7 @@ GLOBAL = {
 		activate_law = law_type:law_no_frontier_ai_policy
 		activate_law = law_type:law_traditional_heredity
 		activate_law = law_type:law_unregulated_banking
+		activate_law = law_type:law_capture_standard_none # hidden group: the engine gives it no default, and a country with no law in a group logs a political_movement.cpp error every tick
 		if = {
 			limit = {
 				NOT = { has_law = law_type:law_guild_system }
@@ -126,6 +127,7 @@ GLOBAL = {
 		activate_law = law_type:law_no_frontier_ai_policy
 		activate_law = law_type:law_traditional_heredity
 		activate_law = law_type:law_unregulated_banking
+		activate_law = law_type:law_capture_standard_none # hidden group: the engine gives it no default, and a country with no law in a group logs a political_movement.cpp error every tick
 	}
 	# Only the Great Powers had Western-style ministerial bureaucracies of meaningful
 	# scale by 1836. Smaller recognized states had foreign/war ministers but with
