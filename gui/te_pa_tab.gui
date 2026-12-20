@@ -784,7 +784,7 @@ types te_pa_tab_types
 			### arguments, so the five tests nest.
 			te_pa_holding_chip = {
 				visible = "[Or( Or( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_lch'), '(CFixedPoint)0' ), GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_sec'), '(CFixedPoint)0' ) ), Or( Or( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_lob'), '(CFixedPoint)0' ), GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_dat'), '(CFixedPoint)0' ) ), GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_off'), '(CFixedPoint)0' ) ) )]"
-				texture = "gfx/interface/icons/private_actors_icons/ov_largest.dds"
+				texture = "gfx/interface/icons/private_actors_icons/hold_late.dds"
 				tooltip = "te_pa_chip_late_tt"
 			}
 		}

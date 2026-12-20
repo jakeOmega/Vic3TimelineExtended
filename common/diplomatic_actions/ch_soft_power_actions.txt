@@ -10,7 +10,7 @@
 # ============================================================================
 
 ch_cultural_institute_action = {
-	texture = "gfx/interface/icons/diplomatic_action_icons/knowledge_sharing.dds"
+	texture = "gfx/interface/icons/diplomatic_action_icons/ch_cultural_institute_action.dds"
 	groups = { general }
 	requires_approval = no
 	show_confirmation_box = yes
@@ -155,7 +155,7 @@ ch_cultural_institute_action = {
 
 # Charm Offensive: relations with the target rise at once.
 ch_charm_offensive_action = {
-	texture = "gfx/interface/icons/diplomatic_action_icons/seek_royal_marriage.dds"
+	texture = "gfx/interface/icons/diplomatic_action_icons/ch_charm_offensive_action.dds"
 	groups = { general }
 	requires_approval = no
 	show_confirmation_box = yes
@@ -292,7 +292,7 @@ ch_champion_movement_action = {
 # Scholarships: technology spreads faster to the target, and we draw migrants
 # and a little innovation, while it runs.
 ch_scholarships_action = {
-	texture = "gfx/interface/icons/diplomatic_action_icons/knowledge_sharing.dds"
+	texture = "gfx/interface/icons/diplomatic_action_icons/ch_scholarships_action.dds"
 	groups = { general }
 	requires_approval = no
 	show_confirmation_box = yes

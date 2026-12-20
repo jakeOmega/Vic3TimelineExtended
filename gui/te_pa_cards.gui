@@ -706,7 +706,7 @@ types te_pa_card_types
 			visible = "[GetVariableSystem.Exists('te_pa_hold_lch_open')]"
 		}
 		blockoverride "card_icon" {
-			texture = "gfx/interface/icons/goods_icons/rocket.dds"
+			texture = "gfx/interface/icons/private_actors_icons/hold_launch.dds"
 		}
 		blockoverride "card_name" {
 			tooltip = "te_pa_chip_lch_tt"
@@ -836,7 +836,7 @@ types te_pa_card_types
 			visible = "[GetVariableSystem.Exists('te_pa_hold_sec_open')]"
 		}
 		blockoverride "card_icon" {
-			texture = "gfx/interface/icons/private_actors_icons/ohold_arm.dds"
+			texture = "gfx/interface/icons/private_actors_icons/hold_security.dds"
 		}
 		blockoverride "card_name" {
 			tooltip = "te_pa_chip_sec_tt"
@@ -1074,7 +1074,7 @@ types te_pa_card_types
 			visible = "[GetVariableSystem.Exists('te_pa_hold_dat_open')]"
 		}
 		blockoverride "card_icon" {
-			texture = "gfx/interface/icons/private_actors_icons/goal_dominance.dds"
+			texture = "gfx/interface/icons/private_actors_icons/hold_data.dds"
 		}
 		blockoverride "card_name" {
 			tooltip = "te_pa_chip_dat_tt"
