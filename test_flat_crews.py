@@ -86,6 +86,9 @@ TOKEN_CREW_EXEMPT = {
     "building_manor_house": "an ownership building",
     "building_manila_cathedral_ruins": "a monument's ruins",
     "te_construction_market_site": "the construction market's marker building",
+    "building_army_logistics_center": "engine-sized, a level per 10 supply its formations use, and makes "
+    "nothing, so a level's staff limit neither its size nor a value added: the late methods keep 2 to 15 a "
+    "level so a late battalion's logistics staff stay near vanilla's (#2745, owner 2026-12-18)",
 }
 # The ownership buildings whose owners are a partnership (owner, 2026-11-28): a fixed number in
 # `unscaled` on top of a per-level part, so their methods are not flat crews and never cancel a

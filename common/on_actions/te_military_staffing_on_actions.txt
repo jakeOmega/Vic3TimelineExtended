@@ -83,7 +83,7 @@ te_mil_naval_trim = {
 		set_local_variable = { name = te_mil_trim_left value = local_var:te_mil_trim_budget }
 		set_local_variable = { name = te_mil_trim_sailors_left value = te_mil_sailors_provided }
 		set_local_variable = { name = te_mil_trim_need value = { value = te_mil_crew_needed multiply = 1.1 } }
-		# Whole buildings, smallest first.
+		# Whole buildings, smallest first: walks every element (up to 999), removing each that fits what is left.
 		ordered_scope_state = {
 			limit = { has_building = building_naval_administration }
 			order_by = te_mil_naval_state_order
@@ -109,6 +109,7 @@ te_mil_naval_trim = {
 					te_mil_naval_state_level > local_var:te_mil_trim_left
 				}
 				order_by = te_mil_naval_state_order
+				max = 1
 				set_variable = {
 					name = te_mil_naval_new_level
 					value = {
