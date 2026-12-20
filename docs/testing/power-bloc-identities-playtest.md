@@ -50,3 +50,19 @@ Research Commons, with two or three members invited, at least one of them well b
 | `TE_SELF_CHECK … rc_grant_lands` | once a game, at the pass after one that granted a member ten or more technologies (a newcomer's first pulse, usually) | the next pass gave that member fewer than half as many (`next` against `first`): `add_technology_researched` grants land, in the ladder's prerequisite order (§ 11 fact 6) | as many again: the grants don't land, or the engine refuses some for missing prerequisites; `error.log` names the effect if it refuses | if prerequisites are the cause, check `gen_research_commons_sync.py`'s order against the technology files (a missing prerequisite edge); if grants don't land at all, the sharing can't work as built: give members `country_tech_spread_mult` scaled by the bloc's technology gap instead (owner's call) |
 | `TE_SELF_CHECK … rc_grant_hook` | once a game, once 20 grants have been made in any Commons | `fired=inside`: `on_acquired_technology` fires inside the grant, while `te_rc_granting` is set, so the headline, Cultural Hegemony's world first and agricultural diffusion skip it. `fired=never`: it doesn't fire for a scripted grant, and there is nothing to guard (§ 11 fact 7) | `fired=after`: it fires after the effect, when the guard is gone, so a grant can post a headline, count as a world first, and run the ladder once more per grant (a newcomer's 200 grants: 200 extra passes) | make the guard a timed variable (`set_variable = { name = te_rc_granting days = 1 }` in `te_rc_grant`, no `remove_variable`), which also skips a country's genuine discoveries for that day |
 | `TE_SELF_CHECK … rc_entry_add` | once a game, at the leader's pulse a month after it added the entry to a member that lacked it | the entry is running | `add_journal_entry` didn't take, or the entry ended at once (its invalid outcome read true): the member pays nothing | read the outcome's trigger (`te_rc_in_commons`) for that member; if the entry can't be added, the dynamic-modifier pattern above carries the transfer without it |
+
+## Regime principles (2026-12-18)
+
+System doc: `docs/systems/mod_systems/power_blocs.md` § Regime principles. To set one up fast: lead a bloc, adopt
+the regime group the picker offers, then change Governance Principles (or the laws your model reads) by console and
+wait a month.
+
+- A leader that becomes Mixed / Other keeps its group and can still upgrade it.
+- A revolution that changes the leader's model swaps the principle within a month of its end.
+
+### Self-checks
+
+| Line in `debug.log` | When | OK means | BROKEN means | Fallback |
+|---|---|---|---|---|
+| `TE_SELF_CHECK … regime_principle_swap` | once a game, at a bloc leader's monthly pulse a month after its first swap, if its model has not changed again | the bloc holds its leader's family's group: `add_principle` after `remove_principle` in one effect takes | it doesn't: the add didn't take, and the bloc lost its regime principle | add the new principle from a pulse a day later (mark the bloc with the family and tier owed), or drop the swap and only close the old group's upgrades |
+

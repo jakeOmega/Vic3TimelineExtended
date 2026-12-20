@@ -3865,6 +3865,13 @@ country_institution_cost_institution_ministry_of_war_mult = {
 	percent = yes
 }
 
+# Cooperative Commonwealth III-V (te_regime_principles.txt)
+country_institution_cost_institution_workplace_safety_mult = {
+	decimals = 0
+	color = bad
+	percent = yes
+}
+
 country_institution_cost_institution_ministry_of_consumer_protection_mult = {
 	decimals = 0
 	color = bad

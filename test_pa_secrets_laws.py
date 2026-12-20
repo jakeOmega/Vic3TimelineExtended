@@ -61,7 +61,10 @@ FIRM_PER_LEVEL = {POLICE: 1, HOME_AFFAIRS: 2}
 CARRIERS = {
     SECRETS: {INTEL: 2, "law_moderate_data_privacy": -2, "law_strong_privacy_rights": -5,
               **{law: v for law, v in SPEECH.items() if v}, **FIRM_PER_LEVEL},
-    REGULATOR: {"law_freedom_of_information": 5, "law_open_government": 10, "law_state_secrets": -10},
+    REGULATOR: {"law_freedom_of_information": 5, "law_open_government": 10, "law_state_secrets": -10,
+                # Rule of Experts III-V, the bloc leader's (te_regime_principles.txt, owner 2026-12-19)
+                "principle_regime_technocratic_3": 2, "principle_regime_technocratic_4": 3,
+                "principle_regime_technocratic_5": 5},
     CEILING: {"law_no_ip_protection": -20, "law_creative_commons": -20, "law_open_source_innovation": -20},
     ORG: {law: v for table in (osa.POLICE, osa.SECURITY, osa.SPEECH, osa.PRIVACY) for law, v in table.items()
           if law and v} | osa.ORG_PER_LEVEL | {
@@ -425,10 +428,11 @@ class DisplayTest(unittest.TestCase):
         guide = " ".join(text(GUIDE).split())
         self.assertIn("20 lower under Minimal IP Protection, Creative Commons or Open Source Innovation", guide)
         self.assertEqual(set(CARRIERS[CEILING].values()), {-20})
-        self.assertIn("more often under Freedom of Information (5 points) and Open Government (10), less often under "
-                      "State Secrets (10)", guide)
-        self.assertEqual(CARRIERS[REGULATOR], {"law_freedom_of_information": 5, "law_open_government": 10,
-                                               "law_state_secrets": -10})
+        self.assertIn("more often under Freedom of Information (5 points) and Open Government (10), and for the leader "
+                      "of a bloc with Rule of Experts III to V (2 to 5), less often under State Secrets (10)", guide)
+        self.assertEqual({k: v for k, v in CARRIERS[REGULATOR].items() if k.startswith("law_")},
+                         {"law_freedom_of_information": 5, "law_open_government": 10, "law_state_secrets": -10})
+        self.assertEqual({v for k, v in CARRIERS[REGULATOR].items() if k.startswith("principle_")}, {2, 3, 5})
         self.assertIn("Moderate Data Privacy and Strong Privacy Rights lower", guide)
         self.assertIn("Ministry of Intelligence and Security funding", guide)
 
