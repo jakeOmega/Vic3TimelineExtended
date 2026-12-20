@@ -1,0 +1,142 @@
+﻿# Naval Administration trimming and the military staffing self-checks (#2745;
+# common/on_actions/te_military_staffing_on_actions.txt, docs/testing/military-staffing-playtest.md).
+
+# ---- Country scope ----
+
+# The sailors the country's Naval Administrations give: 1,000 a level, workforce_scaled, so a level part staffed
+# gives its share.
+te_mil_sailors_provided = { value = modifier:country_sailors_max_add }
+
+# The crews every ship of the country needs (TE_SELF_CHECK naval_crew_read checks that it reads).
+te_mil_crew_needed = { value = total_crew_needed }
+
+# The sailors the trim leaves: half again the crews needed, and 10,000 more for the ships the AI is building.
+te_mil_sailors_keep = {
+	value = te_mil_crew_needed
+	multiply = 1.5
+	add = 10000
+}
+
+te_mil_naval_levels = {
+	value = 0
+	every_scope_state = {
+		every_scope_building = {
+			limit = { is_building_type = building_naval_administration }
+			add = level
+		}
+	}
+}
+
+# The most levels one trim takes: 15% of the levels, and at least 5.
+te_mil_naval_trim_cap = {
+	value = te_mil_naval_levels
+	multiply = 0.15
+	ceiling = yes
+	min = 5
+}
+
+# The levels a trim removes: the sailors over te_mil_sailors_keep, at 1,000 a level, up to te_mil_naval_trim_cap.
+# A level part staffed gives fewer than 1,000, so removing this many levels never takes more sailors than the
+# surplus.
+te_mil_naval_trim_budget = {
+	value = te_mil_sailors_provided
+	subtract = te_mil_sailors_keep
+	divide = 1000
+	floor = yes
+	max = te_mil_naval_trim_cap
+	min = 0
+}
+
+# The Naval Administrations' staff, by the method each runs (te_military_staffing_pms.txt), for
+# TE_SELF_CHECK naval_sailors_from_modifier.
+te_mil_naval_staff = {
+	value = 0
+	every_scope_state = {
+		every_scope_building = {
+			limit = { is_building_type = building_naval_administration }
+			add = {
+				value = level
+				multiply = occupancy
+				if = {
+					limit = { has_active_production_method = pm_autonomous_ship_crews }
+					multiply = 300
+				}
+				else = {
+					multiply = 1000
+				}
+			}
+		}
+	}
+}
+
+# The staff, and the sailors, over the crews needed (naval_sailors_from_modifier; 0 with no crews needed).
+te_mil_naval_staff_cover = {
+	value = 0
+	if = {
+		limit = { te_mil_crew_needed > 0 }
+		value = te_mil_naval_staff
+		divide = te_mil_crew_needed
+	}
+}
+
+te_mil_sailors_cover = {
+	value = 0
+	if = {
+		limit = { te_mil_crew_needed > 0 }
+		value = te_mil_sailors_provided
+		divide = te_mil_crew_needed
+	}
+}
+
+# ---- State scope ----
+
+te_mil_naval_state_level = {
+	value = 0
+	every_scope_building = {
+		limit = { is_building_type = building_naval_administration }
+		add = level
+	}
+}
+
+# Smallest first, for the trim's ordered walk (an ordered walk visits the highest first).
+te_mil_naval_state_order = {
+	value = 0
+	subtract = te_mil_naval_state_level
+}
+
+# The sailors this state's Naval Administration gives now.
+te_mil_naval_state_sailors = {
+	value = 0
+	every_scope_building = {
+		limit = { is_building_type = building_naval_administration }
+		add = {
+			value = level
+			multiply = occupancy
+			multiply = 1000
+		}
+	}
+}
+
+# ---- Global, for the self-checks' log lines ----
+
+te_mil_sm_log_n_g = { value = global_var:te_mil_sm_log_n }
+te_mil_sm_log_cut_g = { value = global_var:te_mil_sm_log_cut }
+te_mil_sm_log_cut_share = {
+	value = te_mil_sm_log_cut_g
+	divide = {
+		value = te_mil_sm_log_n_g
+		min = 1
+	}
+}
+te_mil_sfm_n_g = { value = global_var:te_mil_sfm_n }
+te_mil_sfm_short_g = { value = global_var:te_mil_sfm_short }
+te_mil_trim_removed_g = { value = global_var:te_mil_trim_removed }
+te_mil_trim_regrown_g = { value = global_var:te_mil_trim_regrown }
+te_mil_trim_countries_g = { value = global_var:te_mil_trim_countries }
+te_mil_trim_regrown_share = {
+	value = te_mil_trim_regrown_g
+	divide = {
+		value = te_mil_trim_removed_g
+		min = 1
+	}
+}

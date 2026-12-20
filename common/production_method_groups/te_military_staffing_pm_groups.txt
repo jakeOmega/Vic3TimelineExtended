@@ -1,0 +1,15 @@
+﻿# The staff-saving methods of te_military_staffing_pms.txt (#2745), added to vanilla's one-method groups.
+INJECT:pmg_army_logistics_center = {
+	production_methods = {
+		pm_computerized_logistics
+		pm_predictive_logistics
+		pm_automated_supply_depots
+		pm_autonomous_supply_chains
+	}
+}
+
+INJECT:pmg_base_building_naval_administration = {
+	production_methods = {
+		pm_autonomous_ship_crews
+	}
+}
