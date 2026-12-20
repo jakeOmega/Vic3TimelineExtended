@@ -1399,6 +1399,7 @@ te_pa_favor_clear = {
 	te_pa_fv_tariff_clear = { S = in1 }
 	te_pa_fv_tariff_clear = { S = in2 }
 	te_pa_drop = { VAR = te_pa_fv_charter_month }
+	te_pa_drop = { VAR = te_pa_fv_charter_due }
 	te_pa_drop = { VAR = te_pa_fv_suit_month }
 	if = {
 		limit = { has_variable_list = te_pa_fv_hosts }

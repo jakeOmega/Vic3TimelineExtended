@@ -214,8 +214,9 @@ class EndTest(unittest.TestCase):
         body = flat(block(TRUST_EFFECTS, "te_pa_ch_end_all"))
         self.assertIn("save_scope_as = te_pa_home", body)
         self.assertIn("custom_tooltip = te_pa_ch_end_tt", body)
-        self.assertIn("every_company = { limit = { te_pa_ch_undecided = yes } te_pa_charter_end = { VERB = 255 } }",
-                      body)
+        self.assertIn("every_company = { limit = { te_pa_ch_undecided = yes } "
+                      "te_pa_pv_lapse_claw = { STAMP = te_pa_fv_charter_month DUE = te_pa_fv_charter_due } "
+                      "te_pa_charter_end = { VERB = 255 } }", body)
         # the law's number staged for the lines, and dropped in the same effect
         self.assertLess(body.index("set_variable = { name = te_pa_ch_law value = te_pa_gen_forbidding_law_index }"),
                         body.index("every_company"))
@@ -234,8 +235,14 @@ class EndTest(unittest.TestCase):
         self.assertIn("set_variable = { name = te_pa_l_law value = scope:te_pa_home.var:te_pa_ch_law }", guarded)
 
     def test_no_favor_lost_and_no_grievance(self):
+        # nothing is charged beyond the claw (the owner's no-loop rule of 2026-12-20): the share of the charter's
+        # Favor for the years not served goes back (te_pa_pv_lapse_claw), and the end drops its record
         for name in ("te_pa_ch_end_all", "te_pa_charter_end"):
             body = block(TRUST_EFFECTS, name)
+            for allowed in ("te_pa_pv_lapse_claw = { STAMP = te_pa_fv_charter_month DUE = te_pa_fv_charter_due }",
+                            "te_pa_drop = { VAR = te_pa_fv_charter_due }"):
+                body = body.replace(allowed, "")
+            body = re.sub(r"#[^\n]*", "", body)
             with self.subTest(name=name):
                 self.assertNotIn("te_pa_favor_set", body)
                 self.assertNotIn("te_pa_griev", body)

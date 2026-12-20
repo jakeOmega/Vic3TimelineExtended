@@ -628,7 +628,7 @@ te_pa_pv_lapse_claw = {
 			}
 		}
 		te_pa_pv_griev_add = { BY = te_pa_pv_claw_short }
-		te_pa_favor_set = { BY = te_pa_pv_claw_by WHY = lost }
+		te_pa_favor_set = { BY = te_pa_fv_by_pv_claw WHY = lost }
 		remove_variable = te_pa_pv_claw
 	}
 	te_pa_drop = { VAR = $DUE$ }
@@ -1028,17 +1028,24 @@ te_pa_pv_clear = {
 	te_pa_drop = { VAR = te_pa_pv_proc }
 	te_pa_drop = { VAR = te_pa_pv_proc_paid }
 	te_pa_drop = { VAR = te_pa_pv_champ_fv_month }
+	te_pa_drop = { VAR = te_pa_pv_champ_fv_due }
 	te_pa_drop = { VAR = te_pa_pv_seat_fv_month }
+	te_pa_drop = { VAR = te_pa_pv_seat_fv_due }
 	te_pa_drop = { VAR = te_pa_pv_proc_fv_month }
+	te_pa_drop = { VAR = te_pa_pv_proc_fv_due }
 	te_pa_drop = { VAR = te_pa_pv_rsg }
 	te_pa_drop = { VAR = te_pa_pv_ext }
 	te_pa_drop = { VAR = te_pa_pv_tax }
 	te_pa_drop = { VAR = te_pa_pv_tax_paid }
 	te_pa_drop = { VAR = te_pa_pv_llc }
 	te_pa_drop = { VAR = te_pa_pv_rsg_fv_month }
+	te_pa_drop = { VAR = te_pa_pv_rsg_fv_due }
 	te_pa_drop = { VAR = te_pa_pv_ext_fv_month }
+	te_pa_drop = { VAR = te_pa_pv_ext_fv_due }
 	te_pa_drop = { VAR = te_pa_pv_tax_fv_month }
+	te_pa_drop = { VAR = te_pa_pv_tax_fv_due }
 	te_pa_drop = { VAR = te_pa_pv_llc_fv_month }
+	te_pa_drop = { VAR = te_pa_pv_llc_fv_due }
 	te_pa_drop = { VAR = te_pa_pv_ovs }
 	te_pa_drop = { VAR = te_pa_pv_ovs_neg }
 	te_pa_drop = { VAR = te_pa_pv_ovs_ask }

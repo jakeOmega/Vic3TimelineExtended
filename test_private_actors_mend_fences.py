@@ -135,7 +135,7 @@ class CheapFavorTest(unittest.TestCase):
         self.assertIn("var:$STAMP$ > te_pa_fv_again_cut", claw)
         self.assertIn("divide = te_pa_pv_claw_months max = 1 min = 0 multiply = -1 add = 1 multiply = var:$DUE$", claw)
         self.assertLess(claw.index("te_pa_pv_griev_add = { BY = te_pa_pv_claw_short }"),
-                        claw.index("te_pa_favor_set = { BY = te_pa_pv_claw_by WHY = lost }"))
+                        claw.index("te_pa_favor_set = { BY = te_pa_fv_by_pv_claw WHY = lost }"))
         self.assertTrue(claw.endswith("te_pa_drop = { VAR = $DUE$ }"))
         pv_va = rv.numbers(PV_VA)
         self.assertNotIn("te_pa_pv_claw_months", pv_va)  # read from the again years, never spelled
