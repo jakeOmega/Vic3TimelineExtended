@@ -2,6 +2,10 @@
 
 # Firms a sample holds before its verdict.
 te_pa_sc_sample = 20
+# Self-check type_power (te_pa_debug_type_power): a firm counts as moved when its blended Market Power is this far
+# from the main output's reading, and the first this many blended turns of a game each log both readings.
+te_pa_sc_blend_moved = 0.1
+te_pa_sc_blend_lines = 400
 # cartel_sector (the pa7 follow-up): cartels are few (12 in the world in the 1900 soak), so it reads the first five.
 te_pa_sc_sector_sample = 5
 # A rung of the levels ladder is a quarter above the last, so a company's owned levels are below its rung times this.

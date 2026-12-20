@@ -236,7 +236,8 @@ class HeadquartersTest(unittest.TestCase):
             r' NOT = \{ this = scope:te_pa_home \} \} ' + owned + r' \} \} \}\n\t+'
             r'set_variable = \{ name = te_pa_hw value = \{ value = var:te_pa_hi every_country = \{ limit = \{ NOT = \{ AND = '
             r'\{ ' + in_market + r' \} \} \} ' + owned + r' \} \} \}\n\t+\}\n\t+'
-            r'te_pa_hold_type = \{ HELD = te_pa_hh_(\w+) SUM = te_pa_hs_(\w+) HOME = te_pa_hf_(\w+) \}')
+            r'te_pa_hold_type = \{ HELD = te_pa_hh_(\w+) SUM = te_pa_hs_(\w+) HOME = te_pa_hf_(\w+) GOOD = \d+'
+            r' POW = te_pa_hp_(\w+) \}')
         cleared = set(re.findall(r"te_pa_drop = \{ VAR = te_pa_hs_(\w+) \}", clear))
         for company, s in self.sectors.items():
             with self.subTest(company=company):
@@ -938,6 +939,104 @@ class HoldByTypeTest(unittest.TestCase):
             self.assertIn(words, concept)
         self.assertIn("[concept_te_pa_hold]", next(ln for ln in read("localization/english/te_concepts_l_english.yml")
                                                     .split("\n") if ln.startswith(" concept_te_pa_market_power_desc:")))
+
+
+def blend(types) -> dict:
+    """The owner's rule of 2026-12-19, by hand: each type (held levels h, market levels m, the good's import share i
+    and Reach r) gives Hold h / m x (1 - i) and Power Hold x Reach; the firm's Hold, Reach and Power are their averages
+    weighted by h."""
+    held = sum(t[0] for t in types)
+    if held <= 0:
+        return {"hold": 0.0, "reach": 0.0, "power": 0.0}
+    rows = [(h, min(1.0, h / max(m, 1) * (1 - i)), r) for h, m, i, r in types]
+    return {"hold": sum(h * hd for h, hd, _ in rows) / held, "reach": sum(h * r for h, _, r in rows) / held,
+            "power": sum(h * hd * r for h, hd, r in rows) / held}
+
+
+class TypePowerTest(unittest.TestCase):
+    """Market Power by building type (the owner, 2026-12-19, choosing "Blend Hold and Reach per type"): each type's
+    Hold x Reach on the good it makes, averaged by the levels held, so moving the main type moves nothing."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.effects = read(CORE_EFFECTS)
+        cls.values = read(CORE_VALUES)
+        cls.gen = read("common/scripted_effects/te_pa_gen_effects.txt")
+        cls.plan = plan()
+
+    def test_each_type_reads_the_good_it_makes(self):
+        hold_read = block(self.gen, "te_pa_gen_hold_read")
+        calls = re.findall(r"te_pa_hold_type = \{ HELD = te_pa_hh_(\w+) SUM = \S+ HOME = \S+ GOOD = (\d+) POW = "
+                           r"te_pa_hp_(\w+) \}", hold_read)
+        self.assertTrue(calls)
+        for b, good, pow_b in calls:
+            with self.subTest(building=b):
+                self.assertEqual(b, pow_b)
+                self.assertEqual(int(good), self.plan.type_good_index(b))
+        # a flagship or a type that makes no good reads the main output (0)
+        self.assertIn("0", {g for _, g, _ in calls})
+        # the main output's number is kept around the walk and put back after it
+        self.assertLess(hold_read.index("te_pa_type_power_start = yes"), hold_read.index("te_pa_hold_type = {"))
+        self.assertGreater(hold_read.index("te_pa_type_power_end = yes"), hold_read.rindex("te_pa_hold_type = {"))
+        self.assertIn("te_pa_drop = { VAR = te_pa_hp_", block(self.gen, "te_pa_gen_hold_drop"))
+
+    def test_the_type_power_effect(self):
+        body = block(self.effects, "te_pa_type_power")
+        self.assertIn("limit = { var:te_pa_hh > 0 }", body)
+        self.assertIn("set_variable = { name = te_pa_g_main_good value = var:te_pa_tp_g }", body)
+        self.assertIn("set_variable = { name = te_pa_tp_hold value = te_pa_type_hold_value }", body)
+        self.assertIn("limit = { te_pa_gen_reach_local >= 1 }", body)
+        self.assertIn("te_set_sqrt = { IN = var:te_pa_tp_world OUT = te_pa_tp_world }", body)
+        for total, part in (("te_pa_hr_pw", "var:$POW$"), ("te_pa_hr_hw", "var:te_pa_tp_hold"),
+                            ("te_pa_hr_rw", "var:te_pa_tp_reach")):
+            self.assertIn(f"change_variable = {{ name = {total} add = {{ value = var:te_pa_hh multiply = {part} }} }}", body)
+        # the owner's tariff staging is kept and put back
+        self.assertLess(body.index("te_pa_tp_tf value = var:te_pa_tf_good"), body.index("te_pa_type_reach_value"))
+        self.assertGreater(body.index("value = var:te_pa_tp_tf }"), body.index("te_pa_type_reach_value"))
+        end = block(self.effects, "te_pa_type_power_end")
+        self.assertIn("set_variable = { name = te_pa_g_main_good value = var:te_pa_tp_main }", end)
+        self.assertIn("te_pa_type_power = { GOOD = $GOOD$ POW = $POW$ }", block(self.effects, "te_pa_hold_type"))
+
+    def test_the_type_values(self):
+        hold = block(self.values, "te_pa_type_hold_value")
+        for part in ("value = var:te_pa_hh", "divide = { value = var:te_pa_hm min = 1 }",
+                     "subtract = te_pa_gen_imp_share"):
+            self.assertIn(part, hold)
+        reach = block(self.values, "te_pa_type_reach_value")
+        for part in ("value = te_pa_type_tariff_value", "min = { value = var:te_pa_tp_world min = 0 max = 1 }",
+                     "min = te_pa_reach_adv_value"):
+            self.assertIn(part, reach)
+        tariff = block(self.values, "te_pa_type_tariff_value")
+        self.assertIn("add = te_pa_gen_tariff_n", tariff)
+        self.assertIn("multiply = te_pa_reach_tariff_step", tariff)
+        self.assertIn("value = te_pa_reach_closed", tariff)
+
+    def test_read_power_writes_the_blend(self):
+        body = block(self.effects, "te_pa_read_power")
+        for part in ("te_pa_bl_hold value = { value = var:te_pa_hr_hw divide = var:te_pa_hr_held",
+                     "te_pa_bl_reach value = { value = var:te_pa_hr_rw divide = var:te_pa_hr_held",
+                     "te_pa_bl_power value = { value = var:te_pa_hr_pw divide = var:te_pa_hr_held",
+                     "set_variable = { name = te_pa_power value = { value = var:te_pa_bl_power add = te_pa_dat_power_add"):
+            self.assertIn(part, body)
+        # the blend is read before the sums are dropped, and written after the main output's parts
+        self.assertLess(body.index("te_pa_bl_power value"), body.index("te_pa_hold_read_drop = yes"))
+        self.assertLess(body.index("name = te_pa_power value = te_pa_power_value"), body.index("var:te_pa_blend ?= 1"))
+        self.assertIn("te_pa_drop = { VAR = te_pa_hr_pw }", block(self.effects, "te_pa_hold_read_drop"))
+
+    def test_the_model(self):
+        # one type: the old Hold x Reach
+        one = blend([(40, 100, 0.2, 0.5)])
+        self.assertAlmostEqual(one["power"], 0.4 * 0.8 * 0.5)
+        # the owner's example: 500 levels of a local good's type (Reach 1) and 400 of a traded one; the main type no
+        # longer matters, and more levels of the traded type move Power toward its own reading, never past either
+        base = blend([(500, 550, 0.0, 1.0), (400, 800, 0.1, 0.3)])
+        more = blend([(500, 550, 0.0, 1.0), (650, 800, 0.1, 0.3)])
+        local_only = blend([(500, 550, 0.0, 1.0)])["power"]
+        traded_only = blend([(650, 800, 0.1, 0.3)])["power"]
+        self.assertGreater(base["power"], 0)
+        self.assertLessEqual(min(local_only, traded_only), more["power"])
+        self.assertLessEqual(more["power"], max(local_only, traded_only))
+        self.assertEqual(blend([])["power"], 0.0)
 
 
 class DominanceEaseTest(unittest.TestCase):
