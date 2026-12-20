@@ -868,6 +868,28 @@ class DerivedIconTests(unittest.TestCase):
         self.assertEqual(tuple(solid[30, 30, :3]), (120, 80, 40))         # the raw's colours
         self.assertEqual(solid[5, 5, 3], 0)                               # outside stays clear
 
+    def test_solid_fills_a_holes_soft_rim_but_keeps_the_outer_edge_soft(self):
+        # Liberal Order's column (2026-12-20): a slit's half-transparent rim showed as a dark streak.
+        try:
+            import scipy  # noqa: F401
+        except ImportError:
+            self.skipTest("scipy is not installed")
+        raw = Image.new("RGB", (60, 60), (200, 200, 190))
+        col = Image.new("RGBA", (60, 60), (0, 0, 0, 0))
+        col.paste((200, 200, 190, 160), (9, 9, 51, 51))                   # the soft outer edge
+        col.paste((200, 200, 190, 255), (10, 10, 50, 50))
+        col.paste((200, 200, 190, 200), (27, 15, 33, 45))                 # the slit's rim
+        col.paste((0, 0, 0, 0), (29, 17, 31, 43))                         # the slit
+        saved = self.r.cut_out
+        self.r.cut_out = lambda im: col
+        try:
+            solid = np.asarray(self.r.cut(raw, {"solid": True}))
+        finally:
+            self.r.cut_out = saved
+        self.assertEqual(solid[30, 30, 3], 255)                           # the slit
+        self.assertEqual(solid[30, 28, 3], 255)                           # its rim
+        self.assertEqual(solid[30, 9, 3], 160)                            # the outer edge stays soft
+
     def test_see_through_clears_the_backdrop_inside_its_box_only(self):
         try:
             import scipy  # noqa: F401  (icon_render.see_through's binary_dilation)
