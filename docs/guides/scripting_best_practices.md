@@ -2134,8 +2134,11 @@ activates on it does not stay. The AI's Space Program budget pass set the Nether
 ceiling every month, and the saves of 1968.4.1 and 1968.7.1 still showed it at level 0 on Any Mission, the group's
 default. On 1969.1.20, five weeks after it opened, it was on the ceiling the pass had set (the owner's game of
 2026-12-13; the self-check `sr_ai_mission_ceiling` read BROKEN for it). Whether the switch never took or the opening
-reset it, the saves can't say. A check that a script switch stayed, or anything that reads a switch back, judges only a
-building at `level >= 1`, and a pass that must set a method sets it again once the building opens.
+reset it, the saves can't say. Nor does it hold or fail for every group alike: Japan's program, open two days at the
+review of 2010.3.30, had kept the Mission Limit ceiling the pass set while it was at level 0 but not the mission (the
+owner's game of 2026-12-19). A check that a script switch stayed, or anything that reads a switch back, judges only a
+building that was already at `level >= 1` when the switch was made, so from the second review that finds it open, and a
+pass that must set a method sets it again once the building opens.
 
 ## The Switch-All Button Misses a Method That Hides When Unavailable
 

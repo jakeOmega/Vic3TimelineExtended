@@ -181,6 +181,7 @@ class Script:
         self.globals = set()
         self.log = []
         self.ignore_ceiling_switch = False   # a switch that doesn't take, for the self-check
+        self.level0_holds = set()            # groups whose switch holds on a level-0 building (Japan, 2010)
         self.switches = []                   # (group, method) in the order script switched them
         self._cache = {}
 
@@ -373,7 +374,8 @@ class Script:
                 assert pm in (CEILING.values() if group == "ceiling" else MISSION.values()) or pm == NONE, pm
                 assert pm != c.pms[group], f"a switch to the method already active: {pm}"
                 # A switch does not hold on a building still at level 0 (the Netherlands' program, 2026-12-13).
-                if not (group == "ceiling" and self.ignore_ceiling_switch) and c.level >= 1:
+                if not (group == "ceiling" and self.ignore_ceiling_switch) and (
+                        c.level >= 1 or group in self.level0_holds):
                     c.pms[group] = pm
                     self.switches.append((group, pm))
             elif key == "custom_tooltip":
@@ -1119,6 +1121,38 @@ class PassTest(unittest.TestCase):
         c.level = 1
         self.script.month(c)
         self.assertEqual(self.script.log, [])
+
+    def test_the_first_review_after_the_program_opens_is_not_judged(self):
+        # The owner's game of 2026-12-19: Japan's program, open two days at the review of 2010.3.30, sat on
+        # Earth Orbit under the Moon ceiling it had taken while at level 0, read BROKEN, and was on the Moon
+        # by 2010.4.1.
+        self.script.level0_holds = {"ceiling"}
+        c = Country(income_for(0.05, self.units(2)), mission=1, level=0)
+        self.script.month(c, 2)
+        self.assertEqual((c.mission, c.ceiling), (1, 2))
+        c.level = 1
+        self.script.month(c)
+        self.assertEqual(self.script.log, [])
+        self.assertEqual((c.mission, c.ceiling), (2, 2))
+        self.script.month(c, 3)
+        self.assertEqual(self.script.log, [])
+
+    def test_broken_comes_again_a_year_on_and_for_each_country(self):
+        c = Country(income_for(0.05, self.units(2)), mission=1)
+        d = Country(income_for(0.05, self.units(2)), mission=1)
+        for country in (c, d):
+            self.script.month(country, 2)
+        self.assertEqual((c.mission, d.mission), (2, 2))
+        broken = lambda: [line for line in self.script.log if line.startswith("TE_SELF_CHECK BROKEN")]
+        for months in range(13):
+            for country in (c, d):
+                country.pms["mission"] = MISSION[4]   # the engine's AI, past the Moon ceiling, every month
+                self.script.month(country)
+            if months == 0:
+                self.assertEqual(len(broken()), 2, "one line for each country")
+            if months == 11:
+                self.assertEqual(len(broken()), 2, "no more than once a year for a country")
+        self.assertEqual(len(broken()), 4, "and again a year on")
 
     def test_nothing_reads_a_variable_it_has_not_set(self):
         # The evaluator fails on an unguarded var: read; a fresh program, a player's and a
