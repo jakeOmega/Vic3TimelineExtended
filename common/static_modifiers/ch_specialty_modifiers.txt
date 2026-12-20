@@ -50,7 +50,9 @@ ch_sp_science_modifier = {
 ch_sp_finance_modifier = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
 	country_leverage_generation_mult = 0.15
-	building_financial_district_throughput_add = 0.1
+	state_capitalists_investment_pool_efficiency_mult = 0.05
+	state_aristocrats_investment_pool_efficiency_mult = 0.05
+	state_shopkeepers_investment_pool_efficiency_mult = 0.05
 }
 
 ch_sp_commerce_modifier = {

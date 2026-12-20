@@ -140,7 +140,7 @@ Slice 2 of `docs/superpowers/specs/2026-12-18-cultural-hegemony-specialties-desi
 | `tourism` | Tourism | tourism made, and the monuments visitors come for | `goods_output_tourism_mult` 0.2, `country_ch_soft_power_income_add` 1 |
 | `faith` | Faith | its people, where the state keeps a religion | `country_loyalists_from_legitimacy_mult` 0.15, `state_conversion_mult` 0.25 |
 | `science` | Science | university levels, and five for each recent technology first | `country_tech_spread_mult` 0.15, `country_tech_research_speed_mult` 0.05 |
-| `finance` | Finance | financial district levels | `country_leverage_generation_mult` 0.15, `building_financial_district_throughput_add` 0.1 |
+| `finance` | Finance | financial district levels | `country_leverage_generation_mult` 0.15, `state_<capitalists, aristocrats, shopkeepers>_investment_pool_efficiency_mult` 0.05 |
 | `commerce` | Commerce | trade center levels | `country_improve_relations_speed_mult` 0.25, `state_trade_advantage_mult` 0.1 |
 | `fashion` | Fashion | luxury clothes, luxury furniture and porcelain made | `country_prestige_mult` 0.04, `goods_output_<luxury_clothes, luxury_furniture, porcelain>_mult` 0.1 |
 | `industry` | Industry | tools, engines and automobiles made | `building_group_bg_manufacturing_throughput_add` 0.05 |

@@ -289,7 +289,7 @@ to match. The largest holder of a specialty is its **Foremost**, a title only.
 | Tourism | Tourism provided, and monuments | +20% tourism output, +1 Soft Power a month |
 | Faith | Population. Needs a state that keeps a religion | +15% loyalists from legitimacy, +25% conversion |
 | Science | Universities and recent technology firsts | +15% technology spread, +5% research speed |
-| Finance | Financial districts | +15% leverage generation, +10% financial district throughput |
+| Finance | Financial districts | +15% leverage generation, +5% investment pool efficiency of capitalists, aristocrats and shopkeepers |
 | Commerce | Trade centers | +25% improve-relations speed, +10% trade advantage |
 | Fashion | Luxury clothes, luxury furniture and porcelain made | +4% prestige, +10% output of those three goods |
 | Industry | Tools, engines and automobiles made | +5% manufacturing throughput |
