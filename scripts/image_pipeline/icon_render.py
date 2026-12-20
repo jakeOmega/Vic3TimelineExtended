@@ -555,17 +555,17 @@ def cut(raw: Image.Image, spec: dict) -> Image.Image:
     through. `solid` makes every transparent region the object encloses
     opaque again, in the raw render's colours. Only for objects with no
     real holes: an anchor's ring or a wreath's gaps would be filled too.
-    A hole's half-transparent rim, two pixels round it, is filled with it:
-    left alone it showed as dark streaks down Liberal Order's column
-    (2026-12-20). The object's outer edge keeps its soft alpha.
+    Everything more than 6 px inside the outline is made opaque too: the
+    half-transparent band round a slit is wider than the slit, and left
+    alone it showed as dark streaks down Liberal Order's column (2026-12-20;
+    a 2 px rim was not enough). The object's outer edge keeps its soft alpha.
     """
     obj = cut_out(raw)
     if spec.get("solid"):
-        from scipy.ndimage import binary_dilation, binary_fill_holes
+        from scipy.ndimage import binary_erosion, binary_fill_holes
         alpha = np.asarray(obj.getchannel("A"))
         inside = binary_fill_holes(alpha > 128)
-        holes = inside & (alpha <= 128)
-        holes |= binary_dilation(holes, iterations=2) & inside & (alpha < 255)
+        holes = (inside & (alpha <= 128)) | (binary_erosion(inside, iterations=6) & (alpha < 255))
         out = np.asarray(obj.convert("RGBA")).copy()
         out[holes, :3] = np.asarray(raw.convert("RGB"))[holes]
         out[holes, 3] = 255
