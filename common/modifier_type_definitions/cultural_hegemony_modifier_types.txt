@@ -34,3 +34,12 @@ country_cultural_program_max_funding_add = {
 	percent = no
 	decimals = 0
 }
+
+# Soft Power a month: read by ch_soft_power_income (ch_soft_power_values.txt).
+# Art, Tourism and Digital Culture carry it, at their Fit.
+country_ch_soft_power_income_add = {
+	color = good
+	percent = no
+	decimals = 1
+	script_only = yes
+}

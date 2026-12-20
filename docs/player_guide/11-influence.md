@@ -283,23 +283,23 @@ to match. The largest holder of a specialty is its **Foremost**, a title only.
 
 | Specialty | What it counts | At full Fit |
 |---|---|---|
-| Art | Fine art made | +5% prestige |
+| Art | Fine art made | +5% prestige, +1 Soft Power a month |
 | Language | Literate people, more where the language is spoken abroad | +25% assimilation |
-| Cuisine | Wine, liquor, groceries, coffee and tea made | +10% tourism output |
-| Tourism | Tourism provided, and monuments | +20% tourism output |
-| Faith | Population. Needs a state that keeps a religion | +15% loyalists from legitimacy |
-| Science | Universities and recent technology firsts | +15% technology spread, +3% innovation |
-| Finance | Financial districts | +15% leverage generation |
-| Commerce | Trade centers | +25% improve-relations speed |
-| Fashion | Luxury clothes, luxury furniture and porcelain made | +4% prestige |
+| Cuisine | Wine, liquor, groceries, coffee and tea made | +10% output of tourism and of the five goods it counts |
+| Tourism | Tourism provided, and monuments | +20% tourism output, +1 Soft Power a month |
+| Faith | Population. Needs a state that keeps a religion | +15% loyalists from legitimacy, +25% conversion |
+| Science | Universities and recent technology firsts | +15% technology spread, +5% research speed |
+| Finance | Financial districts | +15% leverage generation, +5% investment pool efficiency of capitalists, aristocrats and shopkeepers |
+| Commerce | Trade centers | +25% improve-relations speed, +10% trade advantage |
+| Fashion | Luxury clothes, luxury furniture and porcelain made | +4% prestige, +10% output of those three goods |
 | Industry | Tools, engines and automobiles made | +5% manufacturing throughput |
-| Martial | Army and navy power projection. Infamy costs twice the pull while chosen | +15% prestige from army power projection |
+| Martial | Army and navy power projection | +15% prestige from army and from navy power projection, war support falls 15% slower from casualties and lost battles |
 | Ideology | Cultural share, weighed by legitimacy | +5 legitimacy |
 | Prosperity | Lead in standard of living over the world's average, across the population | +10% mass migration attraction |
-| Sport | Population, weighed by standard of living | −10% radicals from low legitimacy |
-| Cinema | Arts academies. Needs Film | +5% mass migration attraction, +2% prestige |
-| Music | Services provided. Needs Mass Media | +5% loyalists from legitimacy, +5% mass migration attraction |
-| Digital Culture | Digital assets and digital access made. Needs Video Games | +5% influence |
+| Sport | Population, weighed by standard of living | −15% radicals from low legitimacy, +5% morale recovery |
+| Cinema | Arts academies. Needs Film | +5% mass migration attraction, +2% prestige, +10% arts throughput |
+| Music | Services provided. Needs Mass Media | +5% loyalists from legitimacy, +5% mass migration attraction, +5% services output |
+| Digital Culture | Digital assets and digital access made. Needs Video Games | +5% influence, +10% software output, +1 Soft Power a month |
 | Space | Space Race firsts | +4% prestige, +3% military research speed, +3% society research speed |
 
 A small country can declare one chosen specialty its **Signature**. Every other
@@ -318,7 +318,8 @@ other slots read Held until you end it with its ×.
 With the Ministry of Culture you also earn **Soft Power**, a stock shown in
 the Soft Power section of the panel. Each month it grows by 2 plus your
 cultural share in points, so a country with 10% of world culture earns 12.
-Art and Tourism each add 1 while chosen as a specialty, a Signature doubles
+Art, Tourism and Digital Culture each add up to 1 while chosen as a
+specialty, by their Fit. A Signature doubles
 the income, and infamy above 25 halves it. The stock holds three years of
 income, and at least 100. A full stock earns nothing, so spend it.
 
