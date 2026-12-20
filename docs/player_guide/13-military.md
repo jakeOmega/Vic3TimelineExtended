@@ -94,6 +94,29 @@ later Neural Grafting. A Single-Party State or Council Republic AI prefers
 Political Commissars to Officer Academies. The AI never picks Expeditionary
 Logistics or Reserve Cadre.
 
+### Logistics and naval staff
+
+The base game gives an Army Logistics Center one level for every 10 supply your
+battalions use, and a late battalion uses far more than the base game's: a DEW
+Tank battalion's upkeep is about 50 times a Heavy Tank's. Four methods cut the
+center's staff a level so that a late army needs about as many logistics workers
+as a base-game one.
+
+| Method | Unlocked by | Staff per level |
+|---|---|---|
+| Basic Logistics Center (base game) | | 100 |
+| Computerized Logistics | Guided Missiles (era 7) | 15 |
+| Predictive Logistics | Predictive Logistics (era 8) | 8 |
+| Automated Supply Depots | Hypersonic Weapons (era 10) | 3 |
+| Autonomous Supply Chains | Compact Fusion Reactors (era 12) | 2 |
+
+A Naval Administration's staff are your sailors, so its one new method comes
+late: Autonomous Ship Crews (Artificial Intelligence, era 12) runs ships largely
+by machine, with 300 staff a level against 1,000. A fully staffed level still
+gives 1,000 sailors. None of these methods buys goods, so the newest one is
+always the cheapest. AI countries also remove Naval Administrations their fleets
+no longer need.
+
 ## Ships and ship modifications
 
 Nineteen ship types extend the navy from era 6, with escorts, submarines,

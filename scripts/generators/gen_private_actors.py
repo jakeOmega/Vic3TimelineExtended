@@ -246,6 +246,11 @@ HOLD_SUM_PREFIX = "te_pa_hs_"
 # worldwide asset count times it; unset (a firm before its first turn, or one whose country's investors read no levels
 # of the type), the worldwide count, as before.
 HOLD_HOME_PREFIX = "te_pa_hf_"
+# Market Power by building type (the owner, 2026-12-19): a firm's Hold times Reach on one building type at its last
+# turn, 0 to 1 (a company variable, te_pa_hp_<building type>), written by te_pa_type_power (te_pa_core_effects.txt) for
+# each type it holds levels of in its market. Its Market Power is their average, each weighted by its levels there
+# (te_pa_read_power), and the Markets panel shows each.
+HOLD_POWER_PREFIX = "te_pa_hp_"
 CARTEL_ICON = "gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds"
 FOUNDATION_ICON = "gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds"
 # The workforce (Task 6): the company town, two state modifiers a firm type, one a kind (organize_loc files their names
@@ -1049,6 +1054,13 @@ class Plan:
 
     def good_index(self, good: str) -> int:
         return self.goods.index(good) + 1
+
+    def type_good_index(self, building: str) -> int:
+        """Market Power by building type (the owner, 2026-12-19): the number of the good BUILDING makes as a main
+        type (Plan.mains), which the type's Hold and Reach are read on (te_pa_type_power); 0 for a type that is no
+        candidate (a flagship, or one that makes no good), which reads the firm's main output instead."""
+        reading = (self.mains or {}).get(building)
+        return self.good_index(reading.good) if reading and reading.good else 0
 
     def research_tech(self, key: str) -> Tech:
         return next(t for t in self.research if t.key == key)
@@ -2067,7 +2079,9 @@ HOLD_PREAMBLE = """\
 #                         share in the market, holds it to the market's levels, puts it in the country's sum
 #                         (te_pa_hs_<t>) in place of its last reading (te_pa_hh_<t>), shares the market's levels out
 #                         where the sum passes them, and keeps the investors' share at home (te_pa_hf_<t>) for its
-#                         cartel's share and cut (te_pa_gen_held_levels, te_pa_gen_cut_add). Leaves the sums of its
+#                         cartel's share and cut (te_pa_gen_held_levels, te_pa_gen_cut_add), and reads the type's Market
+#                         Power, Hold times Reach on the good the type makes (te_pa_type_power: GOOD its number, 0 for
+#                         the firm's main output; te_pa_hp_<t>, the owner, 2026-12-19). Leaves the sums of its
 #                         owned, in-market, held and market levels and its country's investors' levels in
 #                         te_pa_hr_own, _in, _held, _mkt and _inv for the caller (the
 #                         turn keeps them, the seed drops them), and how many of its types were held to the market
@@ -2089,6 +2103,7 @@ def render_hold_effects(plan: Plan) -> str:
             *(f"\tset_variable = {{ name = {v} value = 0 }}" for v in (
                 "te_pa_hr_own", "te_pa_hr_in", "te_pa_hr_held", "te_pa_hr_mkt", "te_pa_hr_inv", "te_pa_hold_capped",
                 "te_pa_hold_shared", "te_pa_hold_sum_low", "te_pa_hold_inv_short", "te_pa_hold_share_flat")),
+            "\tte_pa_type_power_start = yes",
             "\tif = {", "\t\tlimit = { exists = scope:te_pa_home scope:te_pa_home = { exists = market } }"]
     add = ["te_pa_gen_hold_add = {", "\tsave_scope_as = te_pa_hold_firm"]
     take = ["te_pa_gen_hold_take = {", "\tsave_scope_as = te_pa_hold_firm"]
@@ -2116,7 +2131,8 @@ def render_hold_effects(plan: Plan) -> str:
                 f"\t\t\t\tset_variable = {{ name = te_pa_hw value = {{ value = var:te_pa_hi every_country = {{ limit = {{"
                 f" NOT = {{ AND = {{ {in_market} }} }} }} {owned_by_home} }} }} }}",
                 "\t\t\t}",
-                f"\t\t\tte_pa_hold_type = {{ HELD = {HOLD_HELD_PREFIX}{b} SUM = {HOLD_SUM_PREFIX}{b} HOME = {HOLD_HOME_PREFIX}{b} }}",
+                f"\t\t\tte_pa_hold_type = {{ HELD = {HOLD_HELD_PREFIX}{b} SUM = {HOLD_SUM_PREFIX}{b} HOME = {HOLD_HOME_PREFIX}{b}"
+                f" GOOD = {plan.type_good_index(b)} POW = {HOLD_POWER_PREFIX}{b} }}",
             ]
         read.append("\t\t}")
         add.append(limit)
@@ -2132,8 +2148,8 @@ def render_hold_effects(plan: Plan) -> str:
         add.append("\t}")
         take.append("\t}")
         drop += [limit, *(f"\t\tte_pa_drop = {{ VAR = {prefix}{b} }}" for b in s.buildings
-                          for prefix in (HOLD_HELD_PREFIX, HOLD_HOME_PREFIX)), "\t}"]
-    read += ["\t}", *(f"\tte_pa_drop = {{ VAR = {v} }}" for v in (
+                          for prefix in (HOLD_HELD_PREFIX, HOLD_HOME_PREFIX, HOLD_POWER_PREFIX)), "\t}"]
+    read += ["\t}", "\tte_pa_type_power_end = yes", *(f"\tte_pa_drop = {{ VAR = {v} }}" for v in (
         "te_pa_ho", "te_pa_hm", "te_pa_hc", "te_pa_hi", "te_pa_hw", "te_pa_hh", "te_pa_hin", "te_pa_hsum")), "}"]
     types = sorted({b for s in plan.sectors for b in s.buildings})
     clear = ["te_pa_gen_hold_clear = {", *(f"\tte_pa_drop = {{ VAR = {HOLD_SUM_PREFIX}{b} }}" for b in types), "}"]
