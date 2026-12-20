@@ -933,6 +933,10 @@ class OrderByTest(unittest.TestCase):
                 # ub, te_pa_fb_effects.txt)
                 names = [match.group(1).replace("$K$", k) for k in ("fb", "ub")] if "$K$" in match.group(1) \
                     else [match.group(1)]
+                # or one a caller passes as ORDER (the Markets page's sort, te_pa_mk_effects.txt)
+                if match.group(1) == "$ORDER$":
+                    names = re.findall(r"\bORDER = (\w+)", path.read_text(encoding="utf-8-sig"))
+                    self.assertTrue(names, path.name)
                 if any(name not in defined | engine for name in names):
                     unknown.append(f"{path.name}: {match.group(1)}")
         self.assertGreater(seen, 100)
