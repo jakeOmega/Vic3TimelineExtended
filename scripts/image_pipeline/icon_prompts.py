@@ -1993,7 +1993,7 @@ ICONS: dict[str, dict[str, dict]] = {
         "principle_regime_fascist_2": {"use": f"{_GI}/principles_icons/principle_regime_fascist_1.dds"},
         "principle_regime_fascist_3": {"use": f"{_GI}/principles_icons/principle_regime_fascist_1.dds"},
         "principle_regime_fascist_4": {"use": f"{_GI}/principles_icons/principle_regime_fascist_1.dds"},
-        "principle_regime_technocratic_1": {"subject": "a squat brass mechanical calculating engine of stacked brass cogwheels on a dark wooden base, a crank handle at its side, no numbers", "seed": None},
+        "principle_regime_technocratic_1": {"subject": "a squat brass mechanical calculating engine of stacked brass cogwheels on a dark wooden base, a crank handle at its side, no numbers", "seed": 1},
         "principle_regime_technocratic_2": {"use": f"{_GI}/principles_icons/principle_regime_technocratic_1.dds"},
         "principle_regime_technocratic_3": {"use": f"{_GI}/principles_icons/principle_regime_technocratic_1.dds"},
         "principle_regime_technocratic_4": {"use": f"{_GI}/principles_icons/principle_regime_technocratic_1.dds"},

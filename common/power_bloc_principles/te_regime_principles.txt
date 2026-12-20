@@ -464,7 +464,7 @@ principle_regime_fascist_5 = {
 ### technocratic
 
 principle_regime_technocratic_1 = {
-	icon = "gfx/interface/icons/principles_icons/ideological_truth.dds"
+	icon = "gfx/interface/icons/principles_icons/principle_regime_technocratic_1.dds"
 	background = "gfx/interface/icons/principles_icons/principle_tier_1.dds"
 
 	possible = {
@@ -487,7 +487,7 @@ principle_regime_technocratic_1 = {
 }
 
 principle_regime_technocratic_2 = {
-	icon = "gfx/interface/icons/principles_icons/ideological_truth.dds"
+	icon = "gfx/interface/icons/principles_icons/principle_regime_technocratic_1.dds"
 	background = "gfx/interface/icons/principles_icons/principle_tier_2.dds"
 
 	possible = {
@@ -508,7 +508,7 @@ principle_regime_technocratic_2 = {
 }
 
 principle_regime_technocratic_3 = {
-	icon = "gfx/interface/icons/principles_icons/ideological_truth.dds"
+	icon = "gfx/interface/icons/principles_icons/principle_regime_technocratic_1.dds"
 	background = "gfx/interface/icons/principles_icons/principle_tier_3.dds"
 
 	possible = {
@@ -542,7 +542,7 @@ principle_regime_technocratic_3 = {
 }
 
 principle_regime_technocratic_4 = {
-	icon = "gfx/interface/icons/principles_icons/ideological_truth.dds"
+	icon = "gfx/interface/icons/principles_icons/principle_regime_technocratic_1.dds"
 	background = "gfx/interface/icons/principles_icons/principle_tier_4.dds"
 
 	possible = {
