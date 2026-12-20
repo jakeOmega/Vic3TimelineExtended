@@ -40,6 +40,18 @@ ch_rally_assembly = {
 	country_un_lobbying_mult = 0.3
 }
 
+# Bloc Cultural Festival, on our power bloc for five years.
+ch_bloc_festival = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	power_bloc_mandate_progress_mult = 0.25
+}
+
+# Bloc Cultural Festival, on our capital's state for two years.
+ch_festival_capital = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	state_migration_pull_mult = 0.25
+}
+
 # Champion a Movement, on the movement our model raises in the target.
 ch_championed_movement = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds

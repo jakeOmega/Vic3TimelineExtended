@@ -40,6 +40,24 @@ ch_act_rally_extra = {
 	}
 }
 
+ch_act_festival_extra = {
+	custom_tooltip = {
+		text = ch_act_in_bloc_tt
+		is_in_power_bloc = yes
+	}
+}
+
+ch_act_accord_extra = {
+	custom_tooltip = {
+		text = ch_act_bloc_leader_tt
+		is_power_bloc_leader = yes
+	}
+	custom_tooltip = {
+		text = ch_act_mandate_room_tt
+		power_bloc ?= { num_mandates < ch_accord_mandate_max }
+	}
+}
+
 # The conditions every act aimed at scope:target_country shares, in a
 # diplomatic action's `possible` (root is the acting country). $KEY$ is the
 # act's key; its cost is ch_cost_$KEY$_target.

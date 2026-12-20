@@ -1,6 +1,7 @@
 ﻿# ============================================================================
 # CULTURAL HEGEMONY: SOFT POWER, the acts on ourselves
-# op 1 Cultural Renaissance, 2 Rehabilitation, 3 Rally the Assembly. Acts aimed
+# op 1 Cultural Renaissance, 2 Rehabilitation, 3 Rally the Assembly, 4 Bloc
+# Cultural Festival, 5 Cultural Accord. Acts aimed
 # at a country are diplomatic actions (ch_soft_power_actions.txt).
 # ============================================================================
 ch_soft_power_sgui = {
@@ -27,6 +28,14 @@ ch_soft_power_sgui = {
 		trigger_else_if = {
 			limit = { scope:op = 3 }
 			ch_possible_soft_power_act = { ACT = rally }
+		}
+		trigger_else_if = {
+			limit = { scope:op = 4 }
+			ch_possible_soft_power_act = { ACT = festival }
+		}
+		trigger_else_if = {
+			limit = { scope:op = 5 }
+			ch_possible_soft_power_act = { ACT = accord }
 		}
 		trigger_else = {
 			always = no
@@ -59,6 +68,14 @@ ch_soft_power_sgui = {
 				remove_modifier = ch_rally_assembly
 			}
 			add_modifier = { name = ch_rally_assembly years = 5 }
+		}
+		else_if = {
+			limit = { scope:op = 4 }
+			ch_soft_power_festival = yes
+		}
+		else_if = {
+			limit = { scope:op = 5 }
+			ch_soft_power_accord = yes
 		}
 	}
 }
@@ -182,6 +199,38 @@ ch_act_rally_shown_sgui = {
 
 	is_shown = {
 		te_united_nations_on = yes
+	}
+
+	is_valid = {
+		always = no
+	}
+
+	ai_is_valid = {
+		always = no
+	}
+}
+
+ch_act_festival_running_sgui = {
+	scope = country
+
+	is_shown = {
+		has_variable = ch_act_festival
+	}
+
+	is_valid = {
+		always = no
+	}
+
+	ai_is_valid = {
+		always = no
+	}
+}
+
+ch_act_accord_running_sgui = {
+	scope = country
+
+	is_shown = {
+		has_variable = ch_act_accord
 	}
 
 	is_valid = {

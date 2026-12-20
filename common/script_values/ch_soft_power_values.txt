@@ -30,6 +30,16 @@ ch_cost_court = 200
 ch_cost_rally = 150
 ch_cost_renaissance = 250
 ch_cost_rehabilitation = 300
+# The two bloc acts (owner, 2026-12-20). The Bloc Cultural Festival raises its
+# bloc's mandate progress for five years and draws migrants to our capital for
+# two; the Cultural Accord grants the bloc a mandate at once, and our next waits
+# ten years (ch_act_accord_days).
+ch_cost_festival = 200
+ch_cost_accord = 400
+ch_act_accord_days = 3650
+# The mod's MAX_MANDATES (common/defines/extra_defines.txt): add_power_bloc_mandate
+# grants nothing past it, so the Accord waits for room.
+ch_accord_mandate_max = 5
 ch_cost_institute_discount = 0.75
 
 # Institutes: influence each takes while it stands is the pact's own cost (50,
