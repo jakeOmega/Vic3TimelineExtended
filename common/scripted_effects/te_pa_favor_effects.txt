@@ -47,6 +47,8 @@
 #   216 no longer eases a cartel: the cartel is gone
 #   217 is exposed giving secret money at its government's request (the government's scandal)
 #   218 no longer eases its cartel: private ownership has ended (F9)
+#   219-222 the proposals' PA 7 (Drop the Petition, Share Your Research, Withdraw from a Concession; below)
+#   223 eases its Grievance at its government's request (Mend Fences, 2026-12-20; te_pa_fv_mend_sgui; Favor, the size)
 # P2 of the 2026-12-03 play-test notes (§ P2 below; 460-469, the next free block of ten when it was built):
 #   460 counts the market <country> opened to its <good> in its government's favor (and N other firms with it)
 #   461 counts <technology>, now researched, in its government's favor (and N other firms with it)
@@ -1343,8 +1345,6 @@ te_pa_favor_resume = {
 		te_pa_gen_fv_lg_shift = yes
 		# F3 of the 2026-12-07 play-test feedback: the fade's grace (a movement actor's is te_pa_gen_ma_stamps_shift's).
 		te_pa_month_shift = { VAR = te_pa_fv_touch }
-		# Issue #2160: Leave Them Be's five years.
-		te_pa_month_shift = { VAR = te_pa_fv_leave_until }
 		# The proposals' PA 7: Share Your Research's five years.
 		te_pa_month_shift = { VAR = te_pa_fv_share_until }
 		# P2 of the 2026-12-03 play-test notes: the export market's span and the technology's.
@@ -1397,8 +1397,6 @@ te_pa_favor_clear = {
 	te_pa_drop = { VAR = te_pa_fv_inv_state }
 	te_pa_drop = { VAR = te_pa_fv_inv_until }
 	te_pa_drop = { VAR = te_pa_fv_peace_until }
-	# Issue #2160: Leave Them Be's term.
-	te_pa_drop = { VAR = te_pa_fv_leave_until }
 	# The proposals' PA 7: Share Your Research's term.
 	te_pa_drop = { VAR = te_pa_fv_share_until }
 	# P2 of the 2026-12-03 play-test notes: its wants and the three routes' memory.
@@ -2050,14 +2048,6 @@ te_pa_fv_debug_inv_disarm = {
 	remove_global_variable = te_pa_sc_fv_inv_type
 	remove_global_variable = te_pa_sc_fv_inv_month
 }
-
-# ---------------------------------------------------------------------------
-# Issue #2160, Leave Them Be (te_pa_rivals_effects.txt; docs/systems/mod_systems/private_actors.md § Rivals). Ledger
-# verbs 240 and 241 are the rivals' (te_pa_rivals_effects.txt's header). No AI government asks it: an AI government
-# does nothing new for rivals (the design), so te_pa_fv_ai_quarter is untouched.
-# ---------------------------------------------------------------------------
-
-# Its term goes with the firm (te_pa_favor_clear) and moves on by the months the rule was off (te_pa_favor_resume).
 
 # ===========================================================================
 # P2 of the 2026-12-03 play-test notes, "Favor is hard to earn" (private_actors.md § Favor, "Three more routes" and

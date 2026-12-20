@@ -99,37 +99,13 @@ te_pa_rv_is_petitioner = {
 # ---------------------------------------------------------------------------
 
 # It may press a rival at all this turn: Boldness at the line or above (a cautious executive does not start a fight),
-# not retrenching, private ownership standing (its Funds are its own), a year since its last attack whatever the kind,
-# and its government has not asked it to leave its rivals be (Favor's Leave Them Be, te_pa_favor_triggers.txt).
+# not retrenching, private ownership standing (its Funds are its own), and a year since its last attack whatever the
+# kind. (Favor's Leave Them Be, which held it back five years, gave way to Mend Fences on 2026-12-20.)
 te_pa_rv_may_press = {
 	te_pa_v_bold >= te_pa_rv_bold_min
 	te_pa_retrenching = no
 	owner = { te_pa_private_ownership_ended = no }
 	te_pa_wait_over = { VAR = te_pa_rv_again }
-	te_pa_fv_leaves_be = no
-}
-
-# Leave Them Be's button (te_pa_fv_can_leave_row, te_pa_favor_triggers.txt), each its own greyed reason: the firm could
-# press a rival at all now. Its Boldness is at the gate every verb has (te_pa_rv_may_press)...
-te_pa_rv_bold_enough = {
-	te_pa_v_bold >= te_pa_rv_bold_min
-}
-# ...and one of the verbs is its by its goal (Undercut the Cartel: Cheaper Inputs, A Protected Market, Dominance; Press
-# War: A Friendly Law, and A Protected Market or Dominance against a competitor; Hire Away Its Researchers: A Technical
-# Lead; Stir Up Its Town: A Protected Market, Dominance), or Press War is by its press and its stance
-# (te_pa_rv_war_willing).
-te_pa_rv_has_rival_verb = {
-	OR = {
-		var:te_pa_goal ?= 1
-		var:te_pa_goal ?= 2
-		var:te_pa_goal ?= 4
-		var:te_pa_goal ?= 5
-		var:te_pa_goal ?= 7
-		AND = {
-			te_pa_v_press > 0
-			te_pa_rv_war_willing = yes
-		}
-	}
 }
 
 # THIS (a candidate) holding H can be pressed further, and the press would bite: its pressure is below what can still
