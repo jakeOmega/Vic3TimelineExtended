@@ -6972,16 +6972,23 @@ would show) or whose caller the simulator cannot run. The 2026-12-13 cut took th
 `--check` prints a WARNING past `WARN_LINE` (5,250), which preflight shows as a note and never fails.
 
 **The deploy step flattens one-caller effects (2026-12-21).** `deploy.sh` runs `scripts/flatten_scripted_effects.py`,
-which writes every effect named exactly once in the mod's script, as a call, into that call, and ships the changed
-`common/` and `events/` files from `build/flat/` in place of the repo's: 1,625 of 5,392 on the day it landed, leaving
-3,767 in the game. The repo keeps its helpers, so tests, audits and the simulators read them as before, and the
-budget and `WARN_LINE` count what ships. Kept: names vanilla defines, names a `$PARAM$`-built call could spell, names
-passed as a value or named in a gui file, recursion, `[[PARAM]` blocks, and calls that leave a parameter unpassed.
-The body goes on the call's line and a definition becomes blank lines, so every deployed line number is the repo's;
-an error inside a flattened body names its call's line. `test_flatten_scripted_effects.py` re-expands every changed
-file with a separate expander and compares tokens. A flattened name no longer exists in the game: a QA setup or a
-console command must call its caller (`--names` lists them). So the source-level inlining above is needed only for
-effects with two or more callers.
+which writes an effect named exactly once in the mod's script, as a call from another scripted effect, into that
+call, and ships the changed files from `build/flat/` in place of the repo's: 1,174 of 5,392 on the day it landed,
+leaving 4,217 in the game. The repo keeps its helpers, so tests, audits and the simulators read them as before, and
+the budget and `WARN_LINE` count what ships. Kept: names vanilla defines, names a `$PARAM$`-built call could spell,
+names passed as a value or named in a gui file, recursion, `[[PARAM]` blocks, calls that leave a parameter unpassed,
+and effects whose one caller is not a scripted effect. A body up to 1,000 characters goes on the call's line (line
+numbers kept); a longer one keeps its own lines, its first marked `# flattened: <name>`, and shifts the lines below
+it. `test_flatten_scripted_effects.py` re-expands every changed file with a separate expander and compares tokens.
+A flattened name no longer exists in the game: a QA setup or a console command must call its caller (`--names`).
+
+**The first version hung a player's load.** It also flattened into on_actions, events, journal entries and scripted
+guis (1,625 effects, 3,767 left) and wrote every body on one line, up to 2.4 MB in `te_pa_on_actions.txt`. A launch
+without debug mode (2026-12-21, PR 2853) got past the game-rules line and the events, logged nothing more for 8
+minutes at 15 GB and three cores, and was stopped: the same picture as the corporate-colonies hang below, at 3,767
+mod effects, far under the line. Nothing was logged against a flattened line. Which of the two changes (bodies into
+non-effect entities, or giant lines) caused it is not known; the repo's own longest line is 17,551 characters, and
+that loads.
 
 ## A Hang on Load Under the Effect Line: Corporate Colonies (1.15.3, 2026-12-16, Not Solved)
 

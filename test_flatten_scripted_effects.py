@@ -95,9 +95,32 @@ class Small(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             make_tree(root, files)
-            f = flat.Flattener(root)
+            f = flat.Flattener(root, into_effects_only=False)
             done, skipped = f.run()
             return f, done, skipped
+
+    def test_only_into_effects_by_default(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            make_tree(root, {
+                "common/scripted_effects/a.txt": "inner = { add_x = 1 }\nouter = { inner = yes }\n",
+                "events/e.txt": "e.1 = { immediate = { outer = yes } }\n",
+            })
+            done, skipped = flat.Flattener(root).run()
+        self.assertEqual(done, ["inner"])
+        self.assertIn("not another effect", skipped["outer"])
+
+    def test_a_long_body_keeps_its_lines(self):
+        long_body = "\n".join(f"\tset_variable = {{ name = v{i} value = {i} }}" for i in range(60))
+        f, done, _ = self.run_tree({
+            "common/scripted_effects/a.txt": f"big = {{\n{long_body}\n}}\n",
+            "events/e.txt": "e.1 = {\n\timmediate = {\n\t\tbig = yes\n\t}\n}\n",
+        })
+        self.assertEqual(done, ["big"])
+        lines = f.files["events/e.txt"].split("\n")
+        self.assertTrue(lines[2].endswith("# flattened: big"))
+        self.assertTrue(all(len(line) <= flat.LONG_LINE for line in lines))
+        self.assertEqual(tokens(f.files["events/e.txt"]), tokens("e.1 = { immediate = {" + long_body + "} }"))
 
     def test_one_caller_with_arguments_is_written_in_place_on_the_call_line(self):
         f, done, _ = self.run_tree({
@@ -183,7 +206,7 @@ class WholeMod(unittest.TestCase):
         cls.f = cls.bodies = None
 
     def test_it_flattens_a_large_share(self):
-        # 1,625 of 5,391 on 2026-12-21. A big drop means a refusal has started catching ordinary helpers.
+        # 1,174 of 5,391 on 2026-12-21 (into other effects only). A big drop means a refusal has started catching ordinary helpers.
         self.assertGreater(len(self.done), 1000)
 
     def test_each_changed_file_is_the_expansion_of_the_repo_file(self):
@@ -198,10 +221,22 @@ class WholeMod(unittest.TestCase):
                     del src[a:b]
                 self.assertEqual(expand(src, self.bodies), tokens(self.f.files[rel]))
 
-    def test_line_numbers_are_kept(self):
+    def test_no_file_loses_lines(self):
+        # A body on one line keeps its call's lines and a definition becomes blank lines; a long body adds lines.
         for rel in self.f.changed():
             with self.subTest(rel=rel):
-                self.assertEqual(self.f.files[rel].count("\n"), self.f.original[rel].count("\n"))
+                self.assertGreaterEqual(self.f.files[rel].count("\n"), self.f.original[rel].count("\n"))
+
+    def test_bodies_go_only_into_other_effects(self):
+        for rel in self.f.changed():
+            self.assertEqual(Path(rel).parent, flat.EFFECTS_DIR, rel)
+
+    def test_no_line_grows_past_the_longest_the_repo_has_or_the_cap(self):
+        longest = max(len(line) for text in self.f.original.values() for line in text.split("\n"))
+        for rel in self.f.changed():
+            for number, line in enumerate(self.f.files[rel].split("\n"), 1):
+                if len(line) > flat.LONG_LINE:
+                    self.assertLessEqual(len(line), longest, f"{rel}:{number}")
 
     def test_no_flattened_name_is_left_in_the_deployed_script(self):
         for rel in self.f.changed():

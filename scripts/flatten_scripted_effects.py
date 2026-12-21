@@ -104,9 +104,40 @@ def occurrences(text: str, name: str) -> list[int]:
     return out
 
 
+_NO_COMMENTS = re.compile(r'"[^"\n]*"|#[^\n]*')
+
+# Write a body only into another scripted effect, never into an on_action, event, journal entry or scripted gui.
+# The first deploy flattened into those too, and a player's launch hung after the events loaded (2026-12-21).
+INTO_EFFECTS_ONLY = True
+
+# The longest line a flattened body may make. The first deploy wrote every body on its call's line, one of them 2.4
+# MB, and a player's launch hung after the events loaded (2026-12-21); a longer body keeps its lines instead.
+LONG_LINE = 1000
+
+
+def without_comments(raw: str) -> str:
+    """`raw` with its comments dropped and its lines kept."""
+    return _NO_COMMENTS.sub(lambda m: m.group(0) if m.group(0)[0] == '"' else "", raw)
+
+
+def rendered(raw: str, indent: str, name: str) -> tuple[str, bool]:
+    """A substituted body as it goes where the call stood: (text, whether it fits on one line). A body that would
+    make a line past LONG_LINE keeps its own lines, re-indented to the call's, the first marked with the effect's
+    name so that a log line in it can be traced."""
+    flat = one_line(raw)
+    if len(indent) + len(flat) <= LONG_LINE:
+        return flat, True
+    lines = [ln.strip() for ln in without_comments(raw).split("\n") if ln.strip()]
+    if not lines:
+        return "", True
+    lines[0] += f"  # flattened: {name}"
+    return "\n".join([lines[0]] + [indent + ln for ln in lines[1:]]), False
+
+
 class Flattener:
-    def __init__(self, root: Path = REPO_ROOT) -> None:
+    def __init__(self, root: Path = REPO_ROOT, into_effects_only: bool = INTO_EFFECTS_ONLY) -> None:
         self.root = root
+        self.into_effects_only = into_effects_only
         self.files: dict[str, str] = {}
         for top in SCRIPT_DIRS:
             for path in sorted((root / top).rglob("*.txt")):
@@ -233,6 +264,8 @@ class Flattener:
         if len(sites) != 1:
             raise Skip(f"{len(sites)} references found")
         rel, at = sites[0]
+        if self.into_effects_only and Path(rel).parent != EFFECTS_DIR:
+            raise Skip(f"its caller is in {Path(rel).parent}, not another effect")
         ctext, cmask = self.files[rel], self.masked(rel)
         if rel == def_rel and dstart <= at <= dclose:
             raise Skip("recursive")
@@ -258,15 +291,18 @@ class Flattener:
                 return default
             raise Skip(f"the call passes no {key}")
 
-        flat = _PARAM.sub(sub, one_line(body))
+        indent_start = ctext.rfind("\n", 0, at) + 1
+        indent = re.match(r"[ \t]*", ctext[indent_start:at]).group(0)
+        text, fits = rendered(_PARAM.sub(sub, without_comments(body)), indent, name)
         # Drop the definition, keeping its lines, then put the body where the call stood: an effect block is a list
         # of statements, so this is what the engine's own expansion runs. Last position first, so the other holds.
         cut_def = (dstart, dclose + 1, "\n" * dtext.count("\n", dstart, dclose + 1))
-        cut_call = (at, end, flat + "\n" * ctext.count("\n", at, end))
+        # One line keeps the call's line count; a long body shifts the lines below it in this file.
+        cut_call = (at, end, text + ("\n" * ctext.count("\n", at, end) if fits else ""))
         cuts = [(def_rel, *cut_def), (rel, *cut_call)]
         for path, a, b, new in sorted(cuts, key=lambda c: (c[0], -c[1])):
             self.splice(path, a, b, new)
-        for word in set(_IDENT.findall(mask(flat))):
+        for word in set(_IDENT.findall(mask(text))):
             where.setdefault(word, set()).add(rel)
 
     def changed(self) -> list[str]:
