@@ -648,6 +648,15 @@ on_monthly_pulse_state = {
 	on_actions = {
 		te_demog_lines_on_action
 		te_demog_um_monthly_on_action
+		te_demog_sk_quarterly_on_action
+	}
+}
+
+# Skills (step 2, 2026-12-21; te_demog_skills_effects.txt): under Full, a state's quarterly hand-out of its skills stock,
+# three months after its last, with ROOT the state.
+te_demog_sk_quarterly_on_action = {
+	effect = {
+		te_demog_sk_quarterly = yes
 	}
 }
 

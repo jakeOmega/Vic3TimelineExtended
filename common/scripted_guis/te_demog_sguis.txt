@@ -427,6 +427,29 @@ te_demog_state_work_sgui = {
 	effect = { }
 }
 
+# Skills (te_demog_skills_effects.txt): a state's section once its stock has had a census year with the per-worker figure
+# (te_dg_skr_*, from 2026-12-21's step 3), a country's once its census has summed them.
+te_demog_state_skills_sgui = {
+	scope = state
+	is_shown = {
+		has_variable = te_dg_sk_year
+		has_variable = te_dg_skr_clerks
+	}
+	ai_is_valid = { always = no }
+	is_valid = { always = no }
+	effect = { }
+}
+te_demog_skills_sgui = {
+	scope = country
+	is_shown = {
+		has_variable = te_dg_sk_clerks
+		has_variable = te_dg_sko_clerks
+	}
+	ai_is_valid = { always = no }
+	is_valid = { always = no }
+	effect = { }
+}
+
 # State scope: the owner pays an old-age pension, its age set (the state's pension rows).
 te_demog_state_pension_sgui = {
 	scope = state

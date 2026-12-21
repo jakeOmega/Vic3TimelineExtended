@@ -4190,6 +4190,14 @@ types te_demographics_widgets
 		}
 		te_demog_subheader = {
 			blockoverride "subheader_text" {
+				text = "te_demog_sec_skills"
+			}
+		}
+		te_demog_note = {
+			text = "te_demog_how_skills"
+		}
+		te_demog_subheader = {
+			blockoverride "subheader_text" {
 				text = "te_demog_how_sub_outline"
 			}
 		}
@@ -7112,4 +7120,291 @@ types te_demographics_widgets
 		}
 	}
 
+
+	### Skills (te_demog_skills_effects.txt; demographics.md § Skills): each profession's trained share of the country's
+	### workforce and its qualified people outside it per worker in it, over its states. Under
+	### Display only the census sets no qualifications, so the rows show the stock alone and the intro says so.
+	type te_demog_sec_skills = flowcontainer {
+		direction = vertical
+		parentanchor = hcenter
+		ignoreinvisible = yes
+		spacing = 2
+
+		te_demog_section_header = {
+			blockoverride "left_text" {
+				text = "te_demog_sec_skills"
+			}
+			blockoverride "onclick" {
+				onclick = "[GetVariableSystem.Toggle('te_demog_skills_closed')]"
+			}
+			blockoverride "onclick_showmore" {
+				visible = "[GetVariableSystem.Exists('te_demog_skills_closed')]"
+			}
+			blockoverride "onclick_showless" {
+				visible = "[Not(GetVariableSystem.Exists('te_demog_skills_closed'))]"
+			}
+		}
+
+		te_demog_panel = {
+			visible = "[Not(GetVariableSystem.Exists('te_demog_skills_closed'))]"
+
+			te_demog_text = {
+				visible = "[Not( GetScriptedGui('te_demog_skills_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ) )]"
+				text = "te_demog_sk_pending"
+			}
+
+			flowcontainer = {
+				visible = "[GetScriptedGui('te_demog_skills_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"
+				direction = vertical
+				ignoreinvisible = yes
+				spacing = 3
+
+				te_demog_text = {
+					text = "[SelectLocalization( GetScriptedGui('te_demog_work_full_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), 'te_demog_sk_intro_full', 'te_demog_sk_intro_disp' )]"
+				}
+				te_demog_figure_row = {
+					tooltip = "te_demog_sk_tt_aristocrats"
+					blockoverride "row_label" {
+						text = "[GetPopType('aristocrats').GetName]"
+					}
+					blockoverride "row_value" {
+						text = "[SelectLocalization( GetScriptedGui('te_demog_work_full_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), 'te_demog_sk_full_aristocrats', 'te_demog_sk_disp_aristocrats' )]"
+					}
+				}
+				te_demog_figure_row = {
+					tooltip = "te_demog_sk_tt_capitalists"
+					blockoverride "row_label" {
+						text = "[GetPopType('capitalists').GetName]"
+					}
+					blockoverride "row_value" {
+						text = "[SelectLocalization( GetScriptedGui('te_demog_work_full_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), 'te_demog_sk_full_capitalists', 'te_demog_sk_disp_capitalists' )]"
+					}
+				}
+				te_demog_figure_row = {
+					tooltip = "te_demog_sk_tt_academics"
+					blockoverride "row_label" {
+						text = "[GetPopType('academics').GetName]"
+					}
+					blockoverride "row_value" {
+						text = "[SelectLocalization( GetScriptedGui('te_demog_work_full_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), 'te_demog_sk_full_academics', 'te_demog_sk_disp_academics' )]"
+					}
+				}
+				te_demog_figure_row = {
+					tooltip = "te_demog_sk_tt_bureaucrats"
+					blockoverride "row_label" {
+						text = "[GetPopType('bureaucrats').GetName]"
+					}
+					blockoverride "row_value" {
+						text = "[SelectLocalization( GetScriptedGui('te_demog_work_full_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), 'te_demog_sk_full_bureaucrats', 'te_demog_sk_disp_bureaucrats' )]"
+					}
+				}
+				te_demog_figure_row = {
+					tooltip = "te_demog_sk_tt_officers"
+					blockoverride "row_label" {
+						text = "[GetPopType('officers').GetName]"
+					}
+					blockoverride "row_value" {
+						text = "[SelectLocalization( GetScriptedGui('te_demog_work_full_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), 'te_demog_sk_full_officers', 'te_demog_sk_disp_officers' )]"
+					}
+				}
+				te_demog_figure_row = {
+					tooltip = "te_demog_sk_tt_clergymen"
+					blockoverride "row_label" {
+						text = "[GetPopType('clergymen').GetName]"
+					}
+					blockoverride "row_value" {
+						text = "[SelectLocalization( GetScriptedGui('te_demog_work_full_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), 'te_demog_sk_full_clergymen', 'te_demog_sk_disp_clergymen' )]"
+					}
+				}
+				te_demog_figure_row = {
+					tooltip = "te_demog_sk_tt_engineers"
+					blockoverride "row_label" {
+						text = "[GetPopType('engineers').GetName]"
+					}
+					blockoverride "row_value" {
+						text = "[SelectLocalization( GetScriptedGui('te_demog_work_full_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), 'te_demog_sk_full_engineers', 'te_demog_sk_disp_engineers' )]"
+					}
+				}
+				te_demog_figure_row = {
+					tooltip = "te_demog_sk_tt_clerks"
+					blockoverride "row_label" {
+						text = "[GetPopType('clerks').GetName]"
+					}
+					blockoverride "row_value" {
+						text = "[SelectLocalization( GetScriptedGui('te_demog_work_full_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), 'te_demog_sk_full_clerks', 'te_demog_sk_disp_clerks' )]"
+					}
+				}
+				te_demog_figure_row = {
+					tooltip = "te_demog_sk_tt_machinists"
+					blockoverride "row_label" {
+						text = "[GetPopType('machinists').GetName]"
+					}
+					blockoverride "row_value" {
+						text = "[SelectLocalization( GetScriptedGui('te_demog_work_full_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), 'te_demog_sk_full_machinists', 'te_demog_sk_disp_machinists' )]"
+					}
+				}
+				te_demog_figure_row = {
+					tooltip = "te_demog_sk_tt_shopkeepers"
+					blockoverride "row_label" {
+						text = "[GetPopType('shopkeepers').GetName]"
+					}
+					blockoverride "row_value" {
+						text = "[SelectLocalization( GetScriptedGui('te_demog_work_full_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), 'te_demog_sk_full_shopkeepers', 'te_demog_sk_disp_shopkeepers' )]"
+					}
+				}
+				te_demog_figure_row = {
+					tooltip = "te_demog_sk_tt_farmers"
+					blockoverride "row_label" {
+						text = "[GetPopType('farmers').GetName]"
+					}
+					blockoverride "row_value" {
+						text = "[SelectLocalization( GetScriptedGui('te_demog_work_full_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), 'te_demog_sk_full_farmers', 'te_demog_sk_disp_farmers' )]"
+					}
+				}
+			}
+		}
+	}
+
+	### The state's Skills: its stock per profession and, under Full, the qualified people outside each per worker in it;
+	### the hover gives the training share the stock moves toward and the counts. Its own flag.
+	type te_state_demog_skills = flowcontainer {
+		direction = vertical
+		parentanchor = hcenter
+		ignoreinvisible = yes
+		spacing = 2
+
+		te_demog_section_header = {
+			blockoverride "left_text" {
+				text = "te_demog_sec_skills"
+			}
+			blockoverride "onclick" {
+				onclick = "[GetVariableSystem.Toggle('te_demog_st_skills_closed')]"
+			}
+			blockoverride "onclick_showmore" {
+				visible = "[GetVariableSystem.Exists('te_demog_st_skills_closed')]"
+			}
+			blockoverride "onclick_showless" {
+				visible = "[Not(GetVariableSystem.Exists('te_demog_st_skills_closed'))]"
+			}
+		}
+
+		te_demog_panel = {
+			visible = "[Not(GetVariableSystem.Exists('te_demog_st_skills_closed'))]"
+
+			te_demog_text = {
+				visible = "[Not( GetScriptedGui('te_demog_state_skills_sgui').IsShown( GuiScope.SetRoot( State.MakeScope ).End ) )]"
+				text = "te_demog_st_sk_pending"
+			}
+
+			flowcontainer = {
+				visible = "[GetScriptedGui('te_demog_state_skills_sgui').IsShown( GuiScope.SetRoot( State.MakeScope ).End )]"
+				direction = vertical
+				ignoreinvisible = yes
+				spacing = 3
+
+				te_demog_text = {
+					text = "[SelectLocalization( GetScriptedGui('te_demog_state_full_sgui').IsShown( GuiScope.SetRoot( State.MakeScope ).End ), 'te_demog_st_sk_intro_full', 'te_demog_st_sk_intro_disp' )]"
+				}
+				te_demog_figure_row = {
+					tooltip = "te_demog_st_sk_tt_aristocrats"
+					blockoverride "row_label" {
+						text = "[GetPopType('aristocrats').GetName]"
+					}
+					blockoverride "row_value" {
+						text = "[SelectLocalization( GetScriptedGui('te_demog_state_full_sgui').IsShown( GuiScope.SetRoot( State.MakeScope ).End ), 'te_demog_st_sk_full_aristocrats', 'te_demog_st_sk_disp_aristocrats' )]"
+					}
+				}
+				te_demog_figure_row = {
+					tooltip = "te_demog_st_sk_tt_capitalists"
+					blockoverride "row_label" {
+						text = "[GetPopType('capitalists').GetName]"
+					}
+					blockoverride "row_value" {
+						text = "[SelectLocalization( GetScriptedGui('te_demog_state_full_sgui').IsShown( GuiScope.SetRoot( State.MakeScope ).End ), 'te_demog_st_sk_full_capitalists', 'te_demog_st_sk_disp_capitalists' )]"
+					}
+				}
+				te_demog_figure_row = {
+					tooltip = "te_demog_st_sk_tt_academics"
+					blockoverride "row_label" {
+						text = "[GetPopType('academics').GetName]"
+					}
+					blockoverride "row_value" {
+						text = "[SelectLocalization( GetScriptedGui('te_demog_state_full_sgui').IsShown( GuiScope.SetRoot( State.MakeScope ).End ), 'te_demog_st_sk_full_academics', 'te_demog_st_sk_disp_academics' )]"
+					}
+				}
+				te_demog_figure_row = {
+					tooltip = "te_demog_st_sk_tt_bureaucrats"
+					blockoverride "row_label" {
+						text = "[GetPopType('bureaucrats').GetName]"
+					}
+					blockoverride "row_value" {
+						text = "[SelectLocalization( GetScriptedGui('te_demog_state_full_sgui').IsShown( GuiScope.SetRoot( State.MakeScope ).End ), 'te_demog_st_sk_full_bureaucrats', 'te_demog_st_sk_disp_bureaucrats' )]"
+					}
+				}
+				te_demog_figure_row = {
+					tooltip = "te_demog_st_sk_tt_officers"
+					blockoverride "row_label" {
+						text = "[GetPopType('officers').GetName]"
+					}
+					blockoverride "row_value" {
+						text = "[SelectLocalization( GetScriptedGui('te_demog_state_full_sgui').IsShown( GuiScope.SetRoot( State.MakeScope ).End ), 'te_demog_st_sk_full_officers', 'te_demog_st_sk_disp_officers' )]"
+					}
+				}
+				te_demog_figure_row = {
+					tooltip = "te_demog_st_sk_tt_clergymen"
+					blockoverride "row_label" {
+						text = "[GetPopType('clergymen').GetName]"
+					}
+					blockoverride "row_value" {
+						text = "[SelectLocalization( GetScriptedGui('te_demog_state_full_sgui').IsShown( GuiScope.SetRoot( State.MakeScope ).End ), 'te_demog_st_sk_full_clergymen', 'te_demog_st_sk_disp_clergymen' )]"
+					}
+				}
+				te_demog_figure_row = {
+					tooltip = "te_demog_st_sk_tt_engineers"
+					blockoverride "row_label" {
+						text = "[GetPopType('engineers').GetName]"
+					}
+					blockoverride "row_value" {
+						text = "[SelectLocalization( GetScriptedGui('te_demog_state_full_sgui').IsShown( GuiScope.SetRoot( State.MakeScope ).End ), 'te_demog_st_sk_full_engineers', 'te_demog_st_sk_disp_engineers' )]"
+					}
+				}
+				te_demog_figure_row = {
+					tooltip = "te_demog_st_sk_tt_clerks"
+					blockoverride "row_label" {
+						text = "[GetPopType('clerks').GetName]"
+					}
+					blockoverride "row_value" {
+						text = "[SelectLocalization( GetScriptedGui('te_demog_state_full_sgui').IsShown( GuiScope.SetRoot( State.MakeScope ).End ), 'te_demog_st_sk_full_clerks', 'te_demog_st_sk_disp_clerks' )]"
+					}
+				}
+				te_demog_figure_row = {
+					tooltip = "te_demog_st_sk_tt_machinists"
+					blockoverride "row_label" {
+						text = "[GetPopType('machinists').GetName]"
+					}
+					blockoverride "row_value" {
+						text = "[SelectLocalization( GetScriptedGui('te_demog_state_full_sgui').IsShown( GuiScope.SetRoot( State.MakeScope ).End ), 'te_demog_st_sk_full_machinists', 'te_demog_st_sk_disp_machinists' )]"
+					}
+				}
+				te_demog_figure_row = {
+					tooltip = "te_demog_st_sk_tt_shopkeepers"
+					blockoverride "row_label" {
+						text = "[GetPopType('shopkeepers').GetName]"
+					}
+					blockoverride "row_value" {
+						text = "[SelectLocalization( GetScriptedGui('te_demog_state_full_sgui').IsShown( GuiScope.SetRoot( State.MakeScope ).End ), 'te_demog_st_sk_full_shopkeepers', 'te_demog_st_sk_disp_shopkeepers' )]"
+					}
+				}
+				te_demog_figure_row = {
+					tooltip = "te_demog_st_sk_tt_farmers"
+					blockoverride "row_label" {
+						text = "[GetPopType('farmers').GetName]"
+					}
+					blockoverride "row_value" {
+						text = "[SelectLocalization( GetScriptedGui('te_demog_state_full_sgui').IsShown( GuiScope.SetRoot( State.MakeScope ).End ), 'te_demog_st_sk_full_farmers', 'te_demog_st_sk_disp_farmers' )]"
+					}
+				}
+			}
+		}
+	}
 }

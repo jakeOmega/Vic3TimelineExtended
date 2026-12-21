@@ -966,7 +966,9 @@ class ClassMapsTest(_RoomBranches, unittest.TestCase):
         for name in sorted(os.listdir(mod)) if os.path.isdir(mod) else []:
             with open(os.path.join(mod, name), encoding="utf-8-sig") as f:
                 mod_types |= set(re.findall(r"^(\w+) = \{", f.read(), re.M))
-        # the mod's own: Spacers (space forces personnel, 2026-11-24)
+        # the mod's own: Spacers (space forces personnel, 2026-11-24); the eleven vanilla types the skills census
+        # overrides by file (common/pop_types/<type>.txt, 2026-12-21) are vanilla's, not new
+        mod_types -= vanilla
         self.assertEqual(mod_types, {"spacers"})
         self.assertEqual({c["pop"] for c in self.cls.CLASSES}, vanilla | mod_types, "every pop type, the mod's too, has a row")
         self.assertEqual(len(vanilla), 15)
