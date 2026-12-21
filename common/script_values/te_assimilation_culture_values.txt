@@ -266,3 +266,96 @@ te_hc_gui_lang = {
 		value = 1
 	}
 }
+
+# te_hc_gui_blocker (pop root, scopes as te_hc_gui_people): why the yearly pass
+# moves none of this pop's people, for the pop panel's greyed icon
+# (gui/00_te_pop_details.gui, te_hc_pop_blocked_<n>_tt). 0 where the panel has
+# nothing to explain: a pop of a primary culture's heritage group (the engine
+# assimilates those itself), one the engine is moving within its group, and one
+# the last pass converted (te_hc_gui_people above 0). Otherwise the first
+# blocker in the pass's own order (Workshop, 2026-12-21: Asian pops under
+# Unrestricted read as a dead end, with nothing on the panel to say why):
+#   1  the state is not incorporated (te_hc_yearly_country walks incorporated
+#      states only)
+#   2  a homeland of the pop's culture, where the state does not let pops
+#      assimilate (te_hc_pop_taken)
+#   3  an acceptance status the owner's Minority Rights law does not let
+#      assimilate (te_hc_pop_status_allowed)
+#   4  a slave (never joins the host)
+#   5  the owner's laws block joining a culture of another heritage group
+#      (country_cross_heritage_assimilation_blocked_bool: Ethnostate)
+#   6  no crossing share (no Bodily Autonomy law past Natural Form) under None,
+#      or under Hybrid Cultures for a pop that speaks the host's language (one
+#      that does not takes the language step, which needs no share; where that
+#      step found no target either, 0 here, since the panel can't tell)
+#   7  a rate of 0 (te_hc_pop_rate: Clade Citizenship, a pop all radicals)
+# With none of these, 0: a pop that arrived since the last pass, or a state with
+# no host. A pop of a bridged culture converts, so it reads 0 here by
+# te_hc_gui_people.
+te_hc_gui_blocker = {
+	value = 0
+	if = {
+		limit = {
+			culture = {
+				NOT = { shares_heritage_trait_group_with_any_primary_culture = scope:te_hc_owner }
+			}
+			NOT = { has_ongoing_assimilation = yes }
+			te_hc_gui_people <= 0
+		}
+		if = {
+			limit = {
+				scope:te_hc_state = { is_incorporated = no }
+			}
+			value = 1
+		}
+		else_if = {
+			limit = {
+				culture = { has_homeland = scope:te_hc_state }
+				scope:te_hc_state = { modifier:state_allow_assimilation_in_homeland_bool = no }
+			}
+			value = 2
+		}
+		else_if = {
+			limit = {
+				NOT = { te_hc_pop_status_allowed = yes }
+			}
+			value = 3
+		}
+		else_if = {
+			limit = { is_pop_type = slaves }
+			value = 4
+		}
+		else_if = {
+			limit = {
+				scope:te_hc_owner = { modifier:country_cross_heritage_assimilation_blocked_bool = yes }
+			}
+			value = 5
+		}
+		else_if = {
+			limit = {
+				OR = {
+					te_hc_mode_none = yes
+					AND = {
+						te_hc_mode_hybrid = yes
+						scope:te_hc_state = {
+							has_variable = te_hc_host_rec
+							var:te_hc_host_rec = { shares_language_trait_with_culture = root.culture }
+						}
+					}
+				}
+				scope:te_hc_owner = { te_hc_cross_share <= 0 }
+			}
+			value = 6
+		}
+		else_if = {
+			limit = { te_hc_pop_rate <= 0 }
+			value = 7
+		}
+	}
+}
+
+# te_hc_gui_acceptance (pop root): the pop's acceptance, for
+# te_hc_pop_blocked_3_tt.
+te_hc_gui_acceptance = {
+	value = pop_acceptance
+}

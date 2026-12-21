@@ -382,7 +382,13 @@ under Cultural Assimilation, Protection and Affirmative Action, everyone. Since
 the mod does the moving, a pop's panel doesn't show the base game's
 assimilation line for it. After the mod's yearly step has taken people from a
 pop, its Culture row shows an assimilation icon whose tooltip names the
-culture they join and how many people a year. It may also show the pop assimilating into another culture of its own
+culture they join and how many people a year. Where the mod moves none of a
+pop's people, the icon shows greyed, and its tooltip gives the reason: an
+unincorporated state, the pop's homeland, an acceptance too low for your
+Minority Rights law, slavery, Ethnostate, no Bodily Autonomy law that allows it,
+or something that brings the rate to zero. A culture new to a state starts 40
+points below its usual acceptance there and gains back a point a year, so
+recent migrants can wait decades. It may also show the pop assimilating into another culture of its own
 heritage group that lives in the state, which the mod still allows. Under
 Unrestricted the mod then moves as many people of that culture to your majority
 culture each year, so the result is the base game's. AI countries follow the

@@ -29,6 +29,8 @@ LOC = ROOT / "localization" / "english"
 MOD_BLOCK = re.compile(r"\n[ \t]*### MOD: Cross-heritage assimilation\n(.*?)[ \t]*### END MOD ###\n", re.S)
 TOOLTIP_KEY = "te_hc_pop_joining_tt"
 LANGUAGE_KEY = "te_hc_pop_language_tt"
+# One greyed icon per reason te_hc_gui_blocker gives (1 to 7), each with its own tooltip.
+BLOCKED_KEYS = [f"te_hc_pop_blocked_{n}_tt" for n in range(1, 8)]
 
 
 def loc_value(key):
@@ -90,7 +92,8 @@ class PopDetailsTest(unittest.TestCase):
     def test_each_icon_gates_on_the_live_values_and_hides_under_the_engines(self):
         block = MOD_BLOCK.search(self.ours).group(1)
         icons = re.findall(r'visible = "\[(.*)\]"\n(?:.*\n)*?\s*tooltip = "(\w+)"', block)
-        self.assertEqual([t for _, t in icons], [TOOLTIP_KEY, LANGUAGE_KEY])
+        self.assertEqual([t for _, t in icons], [TOOLTIP_KEY, LANGUAGE_KEY] + BLOCKED_KEYS)
+        icons = icons[:2]
         for visible, key in icons:
             with self.subTest(tooltip=key):
                 self.assertIn("Not( Pop.IsAssimilating )", visible)
@@ -101,6 +104,25 @@ class PopDetailsTest(unittest.TestCase):
         # The joining icon shows only where the language icon does not.
         self.assertIn("Not( GreaterThan_CFixedPoint(", icons[0][0])
         self.assertNotIn("Not( GreaterThan_CFixedPoint(", icons[1][0])
+
+    def test_each_blocked_icon_reads_its_reason_and_hides_under_the_engines(self):
+        block = MOD_BLOCK.search(self.ours).group(1)
+        icons = dict((t, v) for v, t in re.findall(r'visible = "\[(.*)\]"\n(?:.*\n)*?\s*tooltip = "(\w+)"', block))
+        values = VALUES.read_text(encoding="utf-8-sig")
+        reasons = re.search(r"(?ms)^te_hc_gui_blocker = \{.*?^\}", values).group(0)
+        self.assertEqual(sorted(int(v) for v in re.findall(r"^\t\t\tvalue = (\d+)$", reasons, re.M)),
+                         list(range(1, 8)))
+        for n, key in enumerate(BLOCKED_KEYS, 1):
+            with self.subTest(key=key):
+                visible = icons[key]
+                self.assertIn("Not( Pop.IsAssimilating )", visible)
+                self.assertIn(f"ScriptValue('te_hc_gui_blocker'), '(CFixedPoint){n}' )", visible)
+                self.assertIn("AddScope( 'te_hc_state', Pop.GetState.MakeScope )", visible)
+                self.assertIn("AddScope( 'te_hc_owner', Pop.GetState.GetOwner.MakeScope )", visible)
+                text = loc_value(key)
+                self.assertIsNotNone(text, f"{key} has no English text")
+                for value in re.findall(r"ScriptValue\('(\w+)'\)", text):
+                    self.assertRegex(values, rf"(?m)^{value} = \{{")
 
     def test_the_record_lives_on_the_state_never_on_a_pop(self):
         effects = EFFECTS.read_text(encoding="utf-8-sig")
