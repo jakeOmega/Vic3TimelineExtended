@@ -617,7 +617,9 @@ class TestCensusOffNames(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        types = (ROOT / "common/modifier_type_definitions/demographics_modifier_types.txt").read_text(encoding="utf-8-sig")
+        folder = ROOT / "common/modifier_type_definitions"
+        types = "\n".join((folder / f).read_text(encoding="utf-8-sig")
+                          for f in ("demographics_modifier_types.txt", "demographics_skills_modifier_types.txt"))
         cls.types = re.findall(r"(?m)^(\w+)\s*=\s*\{", types)
         cls.loc, cls.custom = _rule_loc()
 

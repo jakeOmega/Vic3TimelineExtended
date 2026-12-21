@@ -25,6 +25,7 @@
 		country_military_wages_mult = 0.2
 		country_military_goods_cost_mult = 0.05
 		country_military_tech_research_speed_mult = 0.05
+		state_skill_command_training_mult = 0.05
 		unit_offense_mult = 0.02
 		unit_defense_mult = 0.02
 	}
@@ -38,6 +39,7 @@ institution_ministry_of_commerce = {
 		state_trade_capacity_mult = 0.05
 		country_enactment_success_chance_law_free_trade_add = 0.05
 		country_colonial_invest_effectiveness_add = 0.05
+		state_skill_commerce_training_mult = 0.05
 	}
 }
 
@@ -247,6 +249,7 @@ institution_ministry_of_science = {
 		country_academics_pol_str_mult = 0.05
 		country_tech_research_speed_mult = 0.05
 		building_group_bg_high_tech_construction_efficiency_add = 0.02
+		state_skill_science_training_mult = 0.05
 	}
 }
 
@@ -353,5 +356,13 @@ INJECT:institution_home_affairs = {
 	modifier = {
 		country_firm_secret_exposure_add = 2
 		country_org_exposure_add = 3
+	}
+}
+
+# The census's skills: each level of schools adds a third to what trains a state's Science, so four times as much at level 9
+# (te_demog_skills_effects.txt; demographics.md § "Skills").
+INJECT:institution_schools = {
+	modifier = {
+		state_skill_science_training_mult = 0.33
 	}
 }

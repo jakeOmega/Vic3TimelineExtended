@@ -7121,9 +7121,9 @@ types te_demographics_widgets
 	}
 
 
-	### Skills (te_demog_skills_effects.txt; demographics.md § Skills): each profession's trained share of the country's
-	### workforce and its qualified people outside it per worker in it, over its states. Under
-	### Display only the census sets no qualifications, so the rows show the stock alone and the intro says so.
+	### Skills (te_demog_skills_effects.txt; demographics.md § Skills): the six skills, now and where they are heading, then
+	### each profession's trained share of the country's workforce and its trained people per worker in it, over its states.
+	### Under Display only the census sets no qualifications, so the rows show the trained share alone and the intro says so.
 	type te_demog_sec_skills = flowcontainer {
 		direction = vertical
 		parentanchor = hcenter
@@ -7325,8 +7325,7 @@ types te_demographics_widgets
 		}
 	}
 
-	### The state's Skills: its stock per profession and, under Full, the qualified people outside each per worker in it;
-	### the hover gives the training share the stock moves toward and the counts. Its own flag.
+	### The state's Skills: the same, for its own workforce; the hover adds the skill each profession needs here. Its own flag.
 	type te_state_demog_skills = flowcontainer {
 		direction = vertical
 		parentanchor = hcenter

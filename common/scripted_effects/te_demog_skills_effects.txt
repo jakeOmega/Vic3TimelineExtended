@@ -1,29 +1,34 @@
-﻿# Demographics skills (pop qualifications as a per-state stock in the census): each state keeps a skills stock, moves
-# it a step a year toward what its people can be trained to, and counts the qualified outsiders it means; under Full
-# the hand-out below gives those to the pops. Design: Jake's thread "Make
-# pop qualifications matter longer" (2026-12-21); docs/systems/mod_systems/demographics.md § "Skills"; the numbers are
-# in te_demog_skills_values.txt.
+﻿# Demographics skills: each state keeps six skills (Letters, Science, Mechanics, Crafts, Commerce, Command), moves them a
+# step a year toward what its people can be trained to, and reads from them the share of its workforce trained for each
+# profession; under Full the hand-out below gives the trained people a profession doesn't employ yet to the pops. Design:
+# Jake's thread "Make pop qualifications matter longer" (2026-12-21); docs/superpowers/specs/2026-12-21-skill-areas-design.md;
+# docs/systems/mod_systems/demographics.md § "Skills"; the numbers are in te_demog_skills_values.txt.
 #
-# Skill areas (build step 1 of docs/superpowers/specs/2026-12-21-skill-areas-design.md): the stock is kept for six
-# areas (Letters, Science, Mechanics, Crafts, Commerce, Command), in units per worker, not per profession. A profession's
-# worker uses level x weight units of each area (te_demog_k_sk_l_<p>, te_demog_k_sk_w_<p>_<a>). Each area's target is
-# the units its professions' training shares add up to; the units the workers already in those professions use are
-# in use; the rest is free and is shared among the professions by demand (workforce plus the trained share's people),
-# which gives each profession its qualified outsiders. A profession that alone uses its areas gets what step 1's own
-# stock gave it.
+# The six skills are the only thing remembered from year to year. Everything about a profession follows from them:
+#   trained share = the profession's weighted mean of the skills / its level (at most 1);
+#   spare = trained share x workforce - the workers already in it.
+# So a profession's trained people are a ceiling that includes its workers: hiring uses the spare up, and only more skill,
+# a lower level or workers leaving brings it back. One person can be trained for several professions.
 #
-# Variables (state): te_dg_sk_<a> the area's stock, te_dg_skt_<a> its target, te_dg_skf_<a> its free units (all per
-# worker); te_dg_skt_<p> the profession's training share, te_dg_sko_<p> its qualified outsiders, te_dg_ske_<p> its
-# employed workforce, te_dg_sk_<p> the share of the workforce trained for it (its own plus the outsiders),
-# te_dg_skr_<p> the outsiders per employed worker; te_dg_sk_w the state's non-slave workforce, te_dg_sk_year the year
-# of the last update. Country: the same, workforce-weighted or summed over the states.
+# Variables (state): te_dg_sk_<a> the skill, te_dg_skt_<a> its target; te_dg_sk_<p> the share of the workforce trained for
+# the profession, te_dg_skt_<p> that share with every skill at its target, te_dg_skl_<p> the level, te_dg_sko_<p> the spare
+# people, te_dg_ske_<p> the employed, te_dg_skr_<p> the trained people per employed worker (1 is none to spare); te_dg_sk_w
+# the state's non-slave workforce, te_dg_sk_year the year of the last update. Country: the same but the level,
+# workforce-weighted or summed over the states.
 #
 # The sums ride the census's own pop walk (te_demog_work_walk_init, _pop, _store in te_demog_effects.txt), so they run
 # where the cohorts run (Full and Display only); the country's means close its census (te_demog_country_census).
 
-# THIS = a state, from te_demog_work_walk_init (before the walk's pop loop): zero the sums and read the owner's bars.
+# THIS = a state, from te_demog_work_walk_init (before the walk's pop loop): zero the sums.
 te_demog_sk_walk_init = {
 	set_local_variable = { name = te_sk_w value = 0 }
+	set_local_variable = { name = te_sk_f_lit_all value = 0 }
+	set_local_variable = { name = te_sk_f_lit_acc value = 0 }
+	set_local_variable = { name = te_sk_f_lit_favored value = 0 }
+	set_local_variable = { name = te_sk_f_lit_plain value = 0 }
+	set_local_variable = { name = te_sk_f_wealth_acc value = 0 }
+	set_local_variable = { name = te_sk_f_wealth_over10 value = 0 }
+	set_local_variable = { name = te_sk_f_wealth_over5 value = 0 }
 	te_demog_sk_init_prof = { P = academics }
 	te_demog_sk_init_prof = { P = aristocrats }
 	te_demog_sk_init_prof = { P = bureaucrats }
@@ -37,21 +42,48 @@ te_demog_sk_walk_init = {
 	te_demog_sk_init_prof = { P = shopkeepers }
 }
 
-# THIS = a state, from te_demog_sk_walk_init: profession $P$'s sums, and K x its bar (the owner's technologies).
+# THIS = a state, from te_demog_sk_walk_init and te_demog_sk_handout: profession $P$'s sums zeroed.
 te_demog_sk_init_prof = {
-	set_local_variable = { name = te_sk_s_$P$ value = 0 }
 	set_local_variable = { name = te_sk_wf_$P$ value = 0 }
 	set_local_variable = { name = te_sk_emp_$P$ value = 0 }
-	set_local_variable = { name = te_sk_v_$P$ value = 0 }
-	set_local_variable = { name = te_sk_kb_$P$ value = { value = owner.te_demog_sk_bar_$P$ multiply = te_demog_k_sk_half } }
+	set_local_variable = { name = te_sk_d_$P$ value = 0 }
 }
 
-# Pop scope, from te_demog_work_walk_pop (under the cohorts only): a free pop's workforce, and its part of each
-# profession's sums. Slaves are trained for nothing and count in no mean.
+# Pop scope, from te_demog_work_walk_pop (under the cohorts only): a free pop's workforce, and what it adds to each
+# feature the skills' targets read (te_demog_skills_values.txt). Slaves are trained for nothing and count in no mean.
 te_demog_sk_walk_pop = {
 	if = {
 		limit = { NOT = { is_pop_type = slaves } }
 		change_local_variable = { name = te_sk_w add = workforce }
+		set_local_variable = { name = te_sk_n value = { value = workforce multiply = te_demog_sk_law_mult } }
+		if = {
+			limit = { is_peasant_under_serfdom = yes }
+			change_local_variable = { name = te_sk_f_lit_plain add = { value = literacy_rate multiply = 0.1 multiply = local_var:te_sk_n } }
+		}
+		else = {
+			change_local_variable = { name = te_sk_f_lit_plain add = { value = literacy_rate multiply = local_var:te_sk_n } }
+			change_local_variable = { name = te_sk_f_wealth_over10 add = { value = wealth subtract = 10 min = 0 divide = 5 multiply = local_var:te_sk_n } }
+			change_local_variable = { name = te_sk_f_wealth_over5 add = { value = wealth subtract = 5 min = 0 divide = 10 multiply = local_var:te_sk_n } }
+			set_local_variable = { name = te_sk_lit value = { value = literacy_rate subtract = 0.2 min = 0 multiply = local_var:te_sk_n } }
+			change_local_variable = { name = te_sk_f_lit_all add = local_var:te_sk_lit }
+			if = {
+				limit = { state = { state_cultural_acceptance = { target = PREV.culture value >= acceptance_status_4 } } }
+				change_local_variable = { name = te_sk_f_lit_acc add = local_var:te_sk_lit }
+				change_local_variable = { name = te_sk_f_wealth_acc add = { value = wealth divide = 20 multiply = local_var:te_sk_n } }
+				if = {
+					limit = {
+						OR = {
+							is_pop_type = clerks
+							is_pop_type = machinists
+							is_pop_type = aristocrats
+							is_pop_type = academics
+							is_pop_type = clergymen
+						}
+					}
+					change_local_variable = { name = te_sk_f_lit_favored add = local_var:te_sk_lit }
+				}
+			}
+		}
 		te_demog_sk_pop_prof = { P = academics }
 		te_demog_sk_pop_prof = { P = aristocrats }
 		te_demog_sk_pop_prof = { P = bureaucrats }
@@ -66,19 +98,9 @@ te_demog_sk_walk_pop = {
 	}
 }
 
-# Pop scope, from te_demog_sk_walk_pop: the pop's potential for $P$ (vanilla's formula, floored at 0) adds its
-# workforce x P / (P + K x bar) to the training sum. A pop of type $P$ adds its workforce to the profession's (and to
-# the employed, when it is); any other pop adds what vanilla's 60 seeded months would have qualified of it, for the
-# early floor.
+# Pop scope, from te_demog_sk_walk_pop and te_demog_sk_handout: a pop of type $P$ adds its workforce to the profession's,
+# and to the employed when it is.
 te_demog_sk_pop_prof = {
-	set_local_variable = { name = te_sk_pot value = { value = te_demog_sk_pot_$P$ min = 0 } }
-	if = {
-		limit = { local_var:te_sk_pot > 0 }
-		change_local_variable = {
-			name = te_sk_s_$P$
-			add = { value = local_var:te_sk_pot divide = { value = local_var:te_sk_pot add = local_var:te_sk_kb_$P$ min = 1 } multiply = workforce }
-		}
-	}
 	if = {
 		limit = { is_pop_type = $P$ }
 		change_local_variable = { name = te_sk_wf_$P$ add = workforce }
@@ -87,18 +109,11 @@ te_demog_sk_pop_prof = {
 			change_local_variable = { name = te_sk_emp_$P$ add = workforce }
 		}
 	}
-	else_if = {
-		limit = { local_var:te_sk_pot > 0 }
-		change_local_variable = {
-			name = te_sk_v_$P$
-			add = { value = local_var:te_sk_pot multiply = te_demog_k_sk_vanilla_seed max = 1 multiply = workforce }
-		}
-	}
 }
 
-# THIS = a state, from te_demog_work_walk_store (under the cohorts only): once a census year, each profession's stock
-# moves toward its training share. A second walk within six months in the same year (the game start's two, the console's)
-# changes nothing; the state's own pulse later in the start year is its first update.
+# THIS = a state, from te_demog_work_walk_store (under the cohorts only): once a census year, each skill moves toward its
+# target. A second walk within six months in the same year (the game start's two, the console's) changes nothing; the
+# state's own pulse later in the start year is its first update.
 te_demog_sk_walk_store = {
 	if = {
 		limit = {
@@ -116,220 +131,139 @@ te_demog_sk_walk_store = {
 		set_variable = { name = te_dg_sk_year value = te_demog_year }
 		set_variable = { name = te_dg_sk_month value = te_history_month_index }
 		set_variable = { name = te_dg_sk_w value = local_var:te_sk_w }
-		set_local_variable = { name = te_sk_school value = owner.te_demog_sk_school }
-		# the state's qualifications modifiers (laws, Dynastic Wealth, AI Tutors) speed vanilla's growth; here they scale
-		# training, so they keep their effect where the census sets the pops' qualifications (step 2)
-		set_local_variable = { name = te_sk_qmult value = { value = 1 add = modifier:state_pop_qualifications_mult min = 0 } }
-		# the early floor's weight: 1 at the start, 0 from 1900
-		set_local_variable = {
-			name = te_sk_fade
-			value = {
-				value = te_demog_k_sk_fade_end
-				subtract = te_demog_year
-				divide = { value = te_demog_k_sk_fade_end subtract = te_demog_k_sk_fade_start min = 1 }
-				min = 0
-				max = 1
-			}
-		}
-		# last year's net immigration per person mixes in the country's stock (at most a fifth a year)
+		set_local_variable = { name = te_sk_entry value = te_demog_sk_entry }
+		# last year's net immigration per person mixes in the country's skills (at most a fifth a year)
 		set_local_variable = { name = te_sk_mig value = 0 }
 		if = {
 			limit = { has_variable = te_dg_mig_rate }
 			set_local_variable = { name = te_sk_mig value = { value = var:te_dg_mig_rate divide = 1000 min = 0 max = 0.2 } }
 		}
-		te_demog_sk_target_prof = { P = academics }
-		te_demog_sk_target_prof = { P = aristocrats }
-		te_demog_sk_target_prof = { P = bureaucrats }
-		te_demog_sk_target_prof = { P = capitalists }
-		te_demog_sk_target_prof = { P = clergymen }
-		te_demog_sk_target_prof = { P = clerks }
-		te_demog_sk_target_prof = { P = engineers }
-		te_demog_sk_target_prof = { P = farmers }
-		te_demog_sk_target_prof = { P = machinists }
-		te_demog_sk_target_prof = { P = officers }
-		te_demog_sk_target_prof = { P = shopkeepers }
-		# each area's target, seed, units in use and demand, summed over the professions that use it
-		te_demog_sk_area_init = { A = letters }
-		te_demog_sk_area_init = { A = science }
-		te_demog_sk_area_init = { A = mechanics }
-		te_demog_sk_area_init = { A = crafts }
-		te_demog_sk_area_init = { A = commerce }
-		te_demog_sk_area_init = { A = command }
-		te_demog_sk_pair_units = { P = academics A = letters }
-		te_demog_sk_pair_units = { P = academics A = science }
-		te_demog_sk_pair_units = { P = aristocrats A = letters }
-		te_demog_sk_pair_units = { P = aristocrats A = commerce }
-		te_demog_sk_pair_units = { P = aristocrats A = command }
-		te_demog_sk_pair_units = { P = bureaucrats A = letters }
-		te_demog_sk_pair_units = { P = bureaucrats A = commerce }
-		te_demog_sk_pair_units = { P = capitalists A = letters }
-		te_demog_sk_pair_units = { P = capitalists A = commerce }
-		te_demog_sk_pair_units = { P = capitalists A = command }
-		te_demog_sk_pair_units = { P = clergymen A = letters }
-		te_demog_sk_pair_units = { P = clergymen A = command }
-		te_demog_sk_pair_units = { P = clerks A = letters }
-		te_demog_sk_pair_units = { P = clerks A = science }
-		te_demog_sk_pair_units = { P = clerks A = commerce }
-		te_demog_sk_pair_units = { P = engineers A = science }
-		te_demog_sk_pair_units = { P = engineers A = mechanics }
-		te_demog_sk_pair_units = { P = farmers A = crafts }
-		te_demog_sk_pair_units = { P = farmers A = commerce }
-		te_demog_sk_pair_units = { P = machinists A = science }
-		te_demog_sk_pair_units = { P = machinists A = mechanics }
-		te_demog_sk_pair_units = { P = machinists A = crafts }
-		te_demog_sk_pair_units = { P = officers A = letters }
-		te_demog_sk_pair_units = { P = officers A = science }
-		te_demog_sk_pair_units = { P = officers A = command }
-		te_demog_sk_pair_units = { P = shopkeepers A = letters }
-		te_demog_sk_pair_units = { P = shopkeepers A = crafts }
-		te_demog_sk_pair_units = { P = shopkeepers A = commerce }
-		# each area's stock moves toward its target; what the workers already in its professions don't use is free
+		# each skill's target, summed over the features it reads
+		set_local_variable = { name = te_sk_t_letters value = 0 }
+		set_local_variable = { name = te_sk_t_science value = 0 }
+		set_local_variable = { name = te_sk_t_mechanics value = 0 }
+		set_local_variable = { name = te_sk_t_crafts value = 0 }
+		set_local_variable = { name = te_sk_t_commerce value = 0 }
+		set_local_variable = { name = te_sk_t_command value = 0 }
+		te_demog_sk_add_feature = { A = letters F = lit_all }
+		te_demog_sk_add_feature = { A = letters F = wealth_over10 }
+		te_demog_sk_add_feature = { A = letters F = lit_favored }
+		te_demog_sk_add_feature = { A = science F = lit_acc }
+		te_demog_sk_add_feature = { A = science F = lit_all }
+		te_demog_sk_add_feature = { A = mechanics F = lit_all }
+		te_demog_sk_add_feature = { A = mechanics F = lit_plain }
+		te_demog_sk_add_feature = { A = crafts F = wealth_over5 }
+		te_demog_sk_add_feature = { A = crafts F = lit_plain }
+		te_demog_sk_add_feature = { A = commerce F = lit_all }
+		te_demog_sk_add_feature = { A = commerce F = wealth_acc }
+		te_demog_sk_add_feature = { A = commerce F = wealth_over10 }
+		te_demog_sk_add_feature = { A = commerce F = wealth_over5 }
+		te_demog_sk_add_feature = { A = command F = lit_acc }
+		te_demog_sk_add_feature = { A = command F = lit_all }
+		te_demog_sk_add_feature = { A = command F = wealth_acc }
 		te_demog_sk_store_area = { A = letters }
 		te_demog_sk_store_area = { A = science }
 		te_demog_sk_store_area = { A = mechanics }
 		te_demog_sk_store_area = { A = crafts }
 		te_demog_sk_store_area = { A = commerce }
 		te_demog_sk_store_area = { A = command }
-		# the free units of each area go to its professions by demand, and become each profession's qualified outsiders
-		te_demog_sk_out_init = { P = academics }
-		te_demog_sk_out_init = { P = aristocrats }
-		te_demog_sk_out_init = { P = bureaucrats }
-		te_demog_sk_out_init = { P = capitalists }
-		te_demog_sk_out_init = { P = clergymen }
-		te_demog_sk_out_init = { P = clerks }
-		te_demog_sk_out_init = { P = engineers }
-		te_demog_sk_out_init = { P = farmers }
-		te_demog_sk_out_init = { P = machinists }
-		te_demog_sk_out_init = { P = officers }
-		te_demog_sk_out_init = { P = shopkeepers }
-		te_demog_sk_pair_share = { P = academics A = letters }
-		te_demog_sk_pair_share = { P = academics A = science }
-		te_demog_sk_pair_share = { P = aristocrats A = letters }
-		te_demog_sk_pair_share = { P = aristocrats A = commerce }
-		te_demog_sk_pair_share = { P = aristocrats A = command }
-		te_demog_sk_pair_share = { P = bureaucrats A = letters }
-		te_demog_sk_pair_share = { P = bureaucrats A = commerce }
-		te_demog_sk_pair_share = { P = capitalists A = letters }
-		te_demog_sk_pair_share = { P = capitalists A = commerce }
-		te_demog_sk_pair_share = { P = capitalists A = command }
-		te_demog_sk_pair_share = { P = clergymen A = letters }
-		te_demog_sk_pair_share = { P = clergymen A = command }
-		te_demog_sk_pair_share = { P = clerks A = letters }
-		te_demog_sk_pair_share = { P = clerks A = science }
-		te_demog_sk_pair_share = { P = clerks A = commerce }
-		te_demog_sk_pair_share = { P = engineers A = science }
-		te_demog_sk_pair_share = { P = engineers A = mechanics }
-		te_demog_sk_pair_share = { P = farmers A = crafts }
-		te_demog_sk_pair_share = { P = farmers A = commerce }
-		te_demog_sk_pair_share = { P = machinists A = science }
-		te_demog_sk_pair_share = { P = machinists A = mechanics }
-		te_demog_sk_pair_share = { P = machinists A = crafts }
-		te_demog_sk_pair_share = { P = officers A = letters }
-		te_demog_sk_pair_share = { P = officers A = science }
-		te_demog_sk_pair_share = { P = officers A = command }
-		te_demog_sk_pair_share = { P = shopkeepers A = letters }
-		te_demog_sk_pair_share = { P = shopkeepers A = crafts }
-		te_demog_sk_pair_share = { P = shopkeepers A = commerce }
-		te_demog_sk_out_prof = { P = academics }
-		te_demog_sk_out_prof = { P = aristocrats }
-		te_demog_sk_out_prof = { P = bureaucrats }
-		te_demog_sk_out_prof = { P = capitalists }
-		te_demog_sk_out_prof = { P = clergymen }
-		te_demog_sk_out_prof = { P = clerks }
-		te_demog_sk_out_prof = { P = engineers }
-		te_demog_sk_out_prof = { P = farmers }
-		te_demog_sk_out_prof = { P = machinists }
-		te_demog_sk_out_prof = { P = officers }
-		te_demog_sk_out_prof = { P = shopkeepers }
-		# step 2: under Full, hand the new stock out at once (the game start's walk included, so 1836 opens with it)
+		# what the skills give each profession, now and at their targets
+		set_local_variable = { name = te_sk_q_academics value = 0 }
+		set_local_variable = { name = te_sk_qt_academics value = 0 }
+		set_local_variable = { name = te_sk_q_aristocrats value = 0 }
+		set_local_variable = { name = te_sk_qt_aristocrats value = 0 }
+		set_local_variable = { name = te_sk_q_bureaucrats value = 0 }
+		set_local_variable = { name = te_sk_qt_bureaucrats value = 0 }
+		set_local_variable = { name = te_sk_q_capitalists value = 0 }
+		set_local_variable = { name = te_sk_qt_capitalists value = 0 }
+		set_local_variable = { name = te_sk_q_clergymen value = 0 }
+		set_local_variable = { name = te_sk_qt_clergymen value = 0 }
+		set_local_variable = { name = te_sk_q_clerks value = 0 }
+		set_local_variable = { name = te_sk_qt_clerks value = 0 }
+		set_local_variable = { name = te_sk_q_engineers value = 0 }
+		set_local_variable = { name = te_sk_qt_engineers value = 0 }
+		set_local_variable = { name = te_sk_q_farmers value = 0 }
+		set_local_variable = { name = te_sk_qt_farmers value = 0 }
+		set_local_variable = { name = te_sk_q_machinists value = 0 }
+		set_local_variable = { name = te_sk_qt_machinists value = 0 }
+		set_local_variable = { name = te_sk_q_officers value = 0 }
+		set_local_variable = { name = te_sk_qt_officers value = 0 }
+		set_local_variable = { name = te_sk_q_shopkeepers value = 0 }
+		set_local_variable = { name = te_sk_qt_shopkeepers value = 0 }
+		te_demog_sk_add_weight = { P = academics A = letters }
+		te_demog_sk_add_weight = { P = academics A = science }
+		te_demog_sk_add_weight = { P = aristocrats A = letters }
+		te_demog_sk_add_weight = { P = aristocrats A = commerce }
+		te_demog_sk_add_weight = { P = aristocrats A = command }
+		te_demog_sk_add_weight = { P = bureaucrats A = letters }
+		te_demog_sk_add_weight = { P = bureaucrats A = commerce }
+		te_demog_sk_add_weight = { P = capitalists A = letters }
+		te_demog_sk_add_weight = { P = capitalists A = commerce }
+		te_demog_sk_add_weight = { P = capitalists A = command }
+		te_demog_sk_add_weight = { P = clergymen A = letters }
+		te_demog_sk_add_weight = { P = clergymen A = command }
+		te_demog_sk_add_weight = { P = clerks A = letters }
+		te_demog_sk_add_weight = { P = clerks A = science }
+		te_demog_sk_add_weight = { P = clerks A = commerce }
+		te_demog_sk_add_weight = { P = engineers A = science }
+		te_demog_sk_add_weight = { P = engineers A = mechanics }
+		te_demog_sk_add_weight = { P = farmers A = crafts }
+		te_demog_sk_add_weight = { P = farmers A = commerce }
+		te_demog_sk_add_weight = { P = machinists A = science }
+		te_demog_sk_add_weight = { P = machinists A = mechanics }
+		te_demog_sk_add_weight = { P = machinists A = crafts }
+		te_demog_sk_add_weight = { P = officers A = letters }
+		te_demog_sk_add_weight = { P = officers A = science }
+		te_demog_sk_add_weight = { P = officers A = command }
+		te_demog_sk_add_weight = { P = shopkeepers A = letters }
+		te_demog_sk_add_weight = { P = shopkeepers A = crafts }
+		te_demog_sk_add_weight = { P = shopkeepers A = commerce }
+		te_demog_sk_prof = { P = academics }
+		te_demog_sk_prof = { P = aristocrats }
+		te_demog_sk_prof = { P = bureaucrats }
+		te_demog_sk_prof = { P = capitalists }
+		te_demog_sk_prof = { P = clergymen }
+		te_demog_sk_prof = { P = clerks }
+		te_demog_sk_prof = { P = engineers }
+		te_demog_sk_prof = { P = farmers }
+		te_demog_sk_prof = { P = machinists }
+		te_demog_sk_prof = { P = officers }
+		te_demog_sk_prof = { P = shopkeepers }
+		# under Full, hand the year's spare people out at once (the game start's walk included, so 1836 opens with it)
 		te_demog_sk_handout = yes
 	}
 }
 
-# THIS = a state, from te_demog_sk_walk_store: profession $P$'s training share t (the share of the workforce its people
-# could be trained to), its start-year seed (the profession plus vanilla's 60 seeded months of qualified outsiders),
-# and its demand on the areas.
-te_demog_sk_target_prof = {
-	set_local_variable = {
-		name = te_sk_t_$P$
-		value = {
-			value = local_var:te_sk_s_$P$
-			divide = { value = local_var:te_sk_w min = 1 }
-			multiply = te_demog_k_sk_c_$P$
-			multiply = local_var:te_sk_school
-			multiply = local_var:te_sk_qmult
-			multiply = owner.te_demog_sk_mult_$P$
-			max = 1
-		}
-	}
-	set_local_variable = {
-		name = te_sk_seed_$P$
-		value = { value = local_var:te_sk_wf_$P$ add = local_var:te_sk_v_$P$ divide = { value = local_var:te_sk_w min = 1 } max = 1 }
-	}
-	# demand: the profession's workforce plus its claim on the free units, vanilla's seeded outsiders at the start and its
-	# trained share's people from 1900, blended by the early floor's fade (the in-game check of 2026-12-21 found clerks at
-	# 2.6x vanilla in 1836 when the claim was the trained share alone: the scarce professions' seeds went to clerks)
-	set_local_variable = {
-		name = te_sk_dem_$P$
-		value = {
-			value = local_var:te_sk_t_$P$
-			multiply = local_var:te_sk_w
-			multiply = { value = 1 subtract = local_var:te_sk_fade }
-			add = { value = local_var:te_sk_v_$P$ multiply = local_var:te_sk_fade }
-			add = local_var:te_sk_wf_$P$
-		}
-	}
-	set_variable = { name = te_dg_skt_$P$ value = local_var:te_sk_t_$P$ }
-	set_variable = { name = te_dg_ske_$P$ value = local_var:te_sk_emp_$P$ }
+# THIS = a state, from te_demog_sk_walk_store: feature $F$'s part of skill $A$'s target.
+te_demog_sk_add_feature = {
+	change_local_variable = { name = te_sk_t_$A$ add = { value = local_var:te_sk_f_$F$ multiply = te_demog_k_sk_c_$A$_$F$ } }
 }
 
-# THIS = a state, from te_demog_sk_walk_store: area $A$'s sums zeroed (target, seed and in-use units per worker; demand).
-te_demog_sk_area_init = {
-	set_local_variable = { name = te_sk_tu_$A$ value = 0 }
-	set_local_variable = { name = te_sk_su_$A$ value = 0 }
-	set_local_variable = { name = te_sk_uu_$A$ value = 0 }
-	set_local_variable = { name = te_sk_den_$A$ value = 0 }
-}
-
-# THIS = a state, from te_demog_sk_walk_store: profession $P$'s part of area $A$, level x weight units per worker of
-# its training share (the target), of its seed, of its own workforce (in use), and of its demand.
-te_demog_sk_pair_units = {
-	set_local_variable = { name = te_sk_lw value = { value = te_demog_k_sk_l_$P$ multiply = te_demog_k_sk_w_$P$_$A$ } }
-	change_local_variable = { name = te_sk_tu_$A$ add = { value = local_var:te_sk_t_$P$ multiply = local_var:te_sk_lw } }
-	change_local_variable = { name = te_sk_su_$A$ add = { value = local_var:te_sk_seed_$P$ multiply = local_var:te_sk_lw } }
-	change_local_variable = {
-		name = te_sk_uu_$A$
-		add = { value = local_var:te_sk_wf_$P$ divide = { value = local_var:te_sk_w min = 1 } multiply = local_var:te_sk_lw }
-	}
-	change_local_variable = { name = te_sk_den_$A$ add = { value = local_var:te_sk_dem_$P$ multiply = local_var:te_sk_lw } }
-}
-
-# THIS = a state, from te_demog_sk_walk_store: area $A$'s stock (units per worker) and its free units.
+# THIS = a state, from te_demog_sk_walk_store: skill $A$'s target per worker, with the state's qualifications modifiers
+# (laws, Dynastic Wealth, AI Tutors, which speed vanilla's growth) and the skill's own training modifiers (schools, ministries);
+# then the skill's yearly step toward it. A state new to the skills starts at its target, in 1836 as in a later save, and
+# runs from there (Jake, 2026-12-21: set the initial conditions and let the system run).
 te_demog_sk_store_area = {
-	# a state new to the stock in the start year starts where the base game starts it and trains up from there (Jake,
-	# 2026-12-21); one new to it later (a save from before the stock) starts at its target
-	if = {
-		limit = {
-			NOT = { has_variable = te_dg_sk_$A$ }
-			te_demog_year <= te_demog_k_sk_fade_start
+	set_local_variable = {
+		name = te_sk_t_$A$
+		value = {
+			value = local_var:te_sk_t_$A$
+			divide = { value = local_var:te_sk_w min = 1 }
+			multiply = { value = 1 add = modifier:state_pop_qualifications_mult add = modifier:state_skill_$A$_training_mult min = 0 }
 		}
-		set_local_variable = { name = te_sk_h value = local_var:te_sk_su_$A$ }
 	}
-	else_if = {
-		limit = { NOT = { has_variable = te_dg_sk_$A$ } }
-		set_local_variable = { name = te_sk_h value = local_var:te_sk_tu_$A$ }
-	}
-	else = {
-		set_local_variable = { name = te_sk_h value = var:te_dg_sk_$A$ }
-		# the workforce turning over, plus adults' own training when the target is above the stock
-		set_local_variable = { name = te_sk_rate value = te_demog_k_sk_turnover }
+	set_local_variable = { name = te_sk_h value = local_var:te_sk_t_$A$ }
+	if = {
+		limit = { has_variable = te_dg_sk_$A$ }
+		# the young bring what the state teaches now and the old take theirs with them; adults train too when it teaches more
+		set_local_variable = { name = te_sk_rate value = local_var:te_sk_entry }
 		if = {
-			limit = { local_var:te_sk_tu_$A$ > local_var:te_sk_h }
+			limit = { local_var:te_sk_t_$A$ > var:te_dg_sk_$A$ }
 			change_local_variable = { name = te_sk_rate add = te_demog_k_sk_adult }
 		}
-		change_local_variable = {
+		set_local_variable = {
 			name = te_sk_h
-			add = { value = local_var:te_sk_tu_$A$ subtract = local_var:te_sk_h multiply = local_var:te_sk_rate }
+			value = { value = local_var:te_sk_t_$A$ subtract = var:te_dg_sk_$A$ multiply = local_var:te_sk_rate add = var:te_dg_sk_$A$ }
 		}
 		if = {
 			limit = {
@@ -342,55 +276,40 @@ te_demog_sk_store_area = {
 			}
 		}
 	}
-	# everyone working in a profession holds its units
-	set_local_variable = { name = te_sk_h value = { value = local_var:te_sk_h min = local_var:te_sk_uu_$A$ } }
+	set_local_variable = { name = te_sk_h_$A$ value = local_var:te_sk_h }
 	set_variable = { name = te_dg_sk_$A$ value = local_var:te_sk_h }
-	set_variable = { name = te_dg_skt_$A$ value = local_var:te_sk_tu_$A$ }
-	set_local_variable = { name = te_sk_f_$A$ value = { value = local_var:te_sk_h subtract = local_var:te_sk_uu_$A$ min = 0 } }
-	set_variable = { name = te_dg_skf_$A$ value = local_var:te_sk_f_$A$ }
-	# free units in people, shared out by te_demog_sk_pair_share
-	set_local_variable = {
-		name = te_sk_fd_$A$
-		value = { value = local_var:te_sk_f_$A$ multiply = local_var:te_sk_w divide = { value = local_var:te_sk_den_$A$ min = 0.001 } }
+	set_variable = { name = te_dg_skt_$A$ value = local_var:te_sk_t_$A$ }
+}
+
+# THIS = a state, from te_demog_sk_walk_store: skill $A$'s part of profession $P$'s weighted mean, now and at the target.
+te_demog_sk_add_weight = {
+	change_local_variable = { name = te_sk_q_$P$ add = { value = local_var:te_sk_h_$A$ multiply = te_demog_k_sk_w_$P$_$A$ } }
+	change_local_variable = { name = te_sk_qt_$P$ add = { value = local_var:te_sk_t_$A$ multiply = te_demog_k_sk_w_$P$_$A$ } }
+}
+
+# THIS = a state, from te_demog_sk_walk_store: profession $P$'s level (its 1836 level plus what the state's production
+# methods add, averaged over the people employed in it), the share of the workforce trained for it, and the figures the
+# Skills section shows. A production method's workforce_scaled state_skill_need_<profession>_add is the profession's jobs a
+# level x the rise it asks of each.
+te_demog_sk_prof = {
+	set_local_variable = { name = te_sk_l value = te_demog_k_sk_l_$P$ }
+	if = {
+		limit = { local_var:te_sk_emp_$P$ > 0 }
+		change_local_variable = { name = te_sk_l add = { value = modifier:state_skill_need_$P$_add divide = { value = local_var:te_sk_emp_$P$ min = 1 } } }
 	}
+	set_local_variable = { name = te_sk_q value = { value = local_var:te_sk_q_$P$ divide = { value = local_var:te_sk_l min = 0.1 } max = 1 } }
+	set_local_variable = { name = te_sk_tr value = { value = local_var:te_sk_q multiply = local_var:te_sk_w } }
+	set_variable = { name = te_dg_skl_$P$ value = local_var:te_sk_l }
+	set_variable = { name = te_dg_sk_$P$ value = local_var:te_sk_q }
+	set_variable = { name = te_dg_skt_$P$ value = { value = local_var:te_sk_qt_$P$ divide = { value = local_var:te_sk_l min = 0.1 } max = 1 } }
+	set_variable = { name = te_dg_ske_$P$ value = local_var:te_sk_emp_$P$ }
+	set_variable = { name = te_dg_sko_$P$ value = { value = local_var:te_sk_tr subtract = local_var:te_sk_wf_$P$ min = 0 } }
+	set_variable = { name = te_dg_skr_$P$ value = { value = local_var:te_sk_tr divide = { value = local_var:te_sk_emp_$P$ min = 1 } max = 999 } }
 }
 
-# THIS = a state, from te_demog_sk_walk_store: profession $P$'s qualified outsiders zeroed.
-te_demog_sk_out_init = {
-	set_local_variable = { name = te_sk_o_$P$ value = 0 }
-}
-
-# THIS = a state, from te_demog_sk_walk_store: profession $P$'s share of area $A$'s free units, level x weight x its
-# demand over the area's, in workers of $P$ (units over its level) and weighted by the area's place in its mix:
-# weight x demand x free units / the area's demand. A profession that alone uses an area gets all of it back.
-te_demog_sk_pair_share = {
-	change_local_variable = {
-		name = te_sk_o_$P$
-		add = { value = local_var:te_sk_fd_$A$ multiply = local_var:te_sk_dem_$P$ multiply = te_demog_k_sk_w_$P$_$A$ }
-	}
-}
-
-# THIS = a state, from te_demog_sk_walk_store: profession $P$'s qualified outsiders, at least a twentieth of its
-# employed and, before 1900, what vanilla's seed would have given; and the share of the workforce trained for it
-# (its own plus the outsiders), which the Skills section and the country's means read.
-te_demog_sk_out_prof = {
-	set_local_variable = {
-		name = te_sk_o
-		value = {
-			value = local_var:te_sk_o_$P$
-			min = { value = local_var:te_sk_emp_$P$ multiply = te_demog_k_sk_floor }
-			min = { value = local_var:te_sk_v_$P$ multiply = local_var:te_sk_fade }
-		}
-	}
-	set_variable = { name = te_dg_sko_$P$ value = local_var:te_sk_o }
-	set_variable = { name = te_dg_sk_$P$ value = { value = local_var:te_sk_o add = local_var:te_sk_wf_$P$ divide = { value = local_var:te_sk_w min = 1 } max = 1 } }
-	# the Skills section's figure: qualified outsiders per employed worker
-	set_variable = { name = te_dg_skr_$P$ value = { value = local_var:te_sk_o divide = { value = local_var:te_sk_emp_$P$ min = 1 } } }
-}
-
-# THIS = a country, at the end of its census (te_demog_country_census): each profession's stock over its states,
-# weighted by their workforce, and its qualified outsiders per employed worker; then, for a tracked country, one
-# TE_INFO demog_skills line a year (stock/outsiders per job, by profession), for the step 2 calibration check.
+# THIS = a country, at the end of its census (te_demog_country_census): each profession's trained share and each skill over
+# its states, weighted by their workforce, and the trained people per employed worker; then, for a tracked country, one
+# TE_INFO demog_skills line a year (trained share/trained per job by profession, skill/target by skill).
 te_demog_sk_country = {
 	set_local_variable = { name = te_sk_cw value = 0 }
 	every_scope_state = {
@@ -418,12 +337,13 @@ te_demog_sk_country = {
 		te_demog_sk_country_area = { A = command }
 		if = {
 			limit = { te_history_country_is_tracked = yes }
-			debug_log = "TE_INFO demog_skills country=[THIS.GetCountry.GetTagName] year=[THIS.ScriptValue('te_demog_year')|0] aca=[THIS.Var('te_dg_sk_academics').GetValue|3]/[THIS.Var('te_dg_skr_academics').GetValue|1] ari=[THIS.Var('te_dg_sk_aristocrats').GetValue|3]/[THIS.Var('te_dg_skr_aristocrats').GetValue|1] bur=[THIS.Var('te_dg_sk_bureaucrats').GetValue|3]/[THIS.Var('te_dg_skr_bureaucrats').GetValue|1] cap=[THIS.Var('te_dg_sk_capitalists').GetValue|3]/[THIS.Var('te_dg_skr_capitalists').GetValue|1] cle=[THIS.Var('te_dg_sk_clergymen').GetValue|3]/[THIS.Var('te_dg_skr_clergymen').GetValue|1] clk=[THIS.Var('te_dg_sk_clerks').GetValue|3]/[THIS.Var('te_dg_skr_clerks').GetValue|1] eng=[THIS.Var('te_dg_sk_engineers').GetValue|3]/[THIS.Var('te_dg_skr_engineers').GetValue|1] far=[THIS.Var('te_dg_sk_farmers').GetValue|3]/[THIS.Var('te_dg_skr_farmers').GetValue|1] mac=[THIS.Var('te_dg_sk_machinists').GetValue|3]/[THIS.Var('te_dg_skr_machinists').GetValue|1] off=[THIS.Var('te_dg_sk_officers').GetValue|3]/[THIS.Var('te_dg_skr_officers').GetValue|1] sho=[THIS.Var('te_dg_sk_shopkeepers').GetValue|3]/[THIS.Var('te_dg_skr_shopkeepers').GetValue|1] let=[THIS.Var('te_dg_sk_letters').GetValue|2]/[THIS.Var('te_dg_skf_letters').GetValue|2] sci=[THIS.Var('te_dg_sk_science').GetValue|2]/[THIS.Var('te_dg_skf_science').GetValue|2] mec=[THIS.Var('te_dg_sk_mechanics').GetValue|2]/[THIS.Var('te_dg_skf_mechanics').GetValue|2] cra=[THIS.Var('te_dg_sk_crafts').GetValue|2]/[THIS.Var('te_dg_skf_crafts').GetValue|2] cmc=[THIS.Var('te_dg_sk_commerce').GetValue|2]/[THIS.Var('te_dg_skf_commerce').GetValue|2] cmd=[THIS.Var('te_dg_sk_command').GetValue|2]/[THIS.Var('te_dg_skf_command').GetValue|2] date=[TimeKeeper.GetCurrentDate.GetString]"
+			debug_log = "TE_INFO demog_skills country=[THIS.GetCountry.GetTagName] year=[THIS.ScriptValue('te_demog_year')|0] aca=[THIS.Var('te_dg_sk_academics').GetValue|3]/[THIS.Var('te_dg_skr_academics').GetValue|1] ari=[THIS.Var('te_dg_sk_aristocrats').GetValue|3]/[THIS.Var('te_dg_skr_aristocrats').GetValue|1] bur=[THIS.Var('te_dg_sk_bureaucrats').GetValue|3]/[THIS.Var('te_dg_skr_bureaucrats').GetValue|1] cap=[THIS.Var('te_dg_sk_capitalists').GetValue|3]/[THIS.Var('te_dg_skr_capitalists').GetValue|1] cle=[THIS.Var('te_dg_sk_clergymen').GetValue|3]/[THIS.Var('te_dg_skr_clergymen').GetValue|1] clk=[THIS.Var('te_dg_sk_clerks').GetValue|3]/[THIS.Var('te_dg_skr_clerks').GetValue|1] eng=[THIS.Var('te_dg_sk_engineers').GetValue|3]/[THIS.Var('te_dg_skr_engineers').GetValue|1] far=[THIS.Var('te_dg_sk_farmers').GetValue|3]/[THIS.Var('te_dg_skr_farmers').GetValue|1] mac=[THIS.Var('te_dg_sk_machinists').GetValue|3]/[THIS.Var('te_dg_skr_machinists').GetValue|1] off=[THIS.Var('te_dg_sk_officers').GetValue|3]/[THIS.Var('te_dg_skr_officers').GetValue|1] sho=[THIS.Var('te_dg_sk_shopkeepers').GetValue|3]/[THIS.Var('te_dg_skr_shopkeepers').GetValue|1] let=[THIS.Var('te_dg_sk_letters').GetValue|2]/[THIS.Var('te_dg_skt_letters').GetValue|2] sci=[THIS.Var('te_dg_sk_science').GetValue|2]/[THIS.Var('te_dg_skt_science').GetValue|2] mec=[THIS.Var('te_dg_sk_mechanics').GetValue|2]/[THIS.Var('te_dg_skt_mechanics').GetValue|2] cra=[THIS.Var('te_dg_sk_crafts').GetValue|2]/[THIS.Var('te_dg_skt_crafts').GetValue|2] cmc=[THIS.Var('te_dg_sk_commerce').GetValue|2]/[THIS.Var('te_dg_skt_commerce').GetValue|2] cmd=[THIS.Var('te_dg_sk_command').GetValue|2]/[THIS.Var('te_dg_skt_command').GetValue|2] date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 }
 
-# THIS = a country, from te_demog_sk_country: profession $P$'s stock and outsiders per job over its states.
+# THIS = a country, from te_demog_sk_country: profession $P$'s trained share, spare people and trained per job over its
+# states.
 te_demog_sk_country_prof = {
 	set_local_variable = { name = te_sk_chw value = 0 }
 	set_local_variable = { name = te_sk_ctw value = 0 }
@@ -432,28 +352,24 @@ te_demog_sk_country_prof = {
 	every_scope_state = {
 		limit = {
 			has_variable = te_dg_sk_w
-			has_variable = te_dg_sk_$P$
+			has_variable = te_dg_skl_$P$
 		}
 		change_local_variable = { name = te_sk_chw add = { value = var:te_dg_sk_$P$ multiply = var:te_dg_sk_w } }
-		if = {
-			limit = { has_variable = te_dg_skt_$P$ }
-			change_local_variable = { name = te_sk_ctw add = { value = var:te_dg_skt_$P$ multiply = var:te_dg_sk_w } }
-		}
+		change_local_variable = { name = te_sk_ctw add = { value = var:te_dg_skt_$P$ multiply = var:te_dg_sk_w } }
 		change_local_variable = { name = te_sk_co add = var:te_dg_sko_$P$ }
 		change_local_variable = { name = te_sk_ce add = var:te_dg_ske_$P$ }
 	}
 	set_variable = { name = te_dg_sk_$P$ value = { value = local_var:te_sk_chw divide = { value = local_var:te_sk_cw min = 1 } } }
 	set_variable = { name = te_dg_skt_$P$ value = { value = local_var:te_sk_ctw divide = { value = local_var:te_sk_cw min = 1 } } }
-	set_variable = { name = te_dg_skr_$P$ value = { value = local_var:te_sk_co divide = { value = local_var:te_sk_ce min = 1 } } }
+	set_variable = { name = te_dg_skr_$P$ value = { value = local_var:te_sk_chw divide = { value = local_var:te_sk_ce min = 1 } max = 999 } }
 	set_variable = { name = te_dg_sko_$P$ value = local_var:te_sk_co }
 	set_variable = { name = te_dg_ske_$P$ value = local_var:te_sk_ce }
 }
 
-# THIS = a country, from te_demog_sk_country: area $A$'s stock, target and free units per worker, weighted by workforce over its
-# states (the stock is what net immigration mixes in).
+# THIS = a country, from te_demog_sk_country: skill $A$ and its target, weighted by workforce over its states (the skill is
+# what net immigration mixes in).
 te_demog_sk_country_area = {
 	set_local_variable = { name = te_sk_chw value = 0 }
-	set_local_variable = { name = te_sk_cfw value = 0 }
 	set_local_variable = { name = te_sk_ctw value = 0 }
 	every_scope_state = {
 		limit = {
@@ -461,20 +377,18 @@ te_demog_sk_country_area = {
 			has_variable = te_dg_sk_$A$
 		}
 		change_local_variable = { name = te_sk_chw add = { value = var:te_dg_sk_$A$ multiply = var:te_dg_sk_w } }
-		change_local_variable = { name = te_sk_cfw add = { value = var:te_dg_skf_$A$ multiply = var:te_dg_sk_w } }
 		change_local_variable = { name = te_sk_ctw add = { value = var:te_dg_skt_$A$ multiply = var:te_dg_sk_w } }
 	}
 	set_variable = { name = te_dg_sk_$A$ value = { value = local_var:te_sk_chw divide = { value = local_var:te_sk_cw min = 1 } } }
-	set_variable = { name = te_dg_skf_$A$ value = { value = local_var:te_sk_cfw divide = { value = local_var:te_sk_cw min = 1 } } }
 	set_variable = { name = te_dg_skt_$A$ value = { value = local_var:te_sk_ctw divide = { value = local_var:te_sk_cw min = 1 } } }
 }
 
-# ---- Step 2: the hand-out ------------------------------------------------------------------------------------------
+# ---- The hand-out --------------------------------------------------------------------------------------------------
 # THIS = a state, under Full, after each yearly update and every three months after it (te_demog_sk_quarterly_on_action):
-# each profession's qualified outsiders (te_dg_sko_<p>) go to the state's other free pops in proportion to their
-# workforce x P / (P + K x bar), the same weight the training share sums, summed again over this quarter's pops so
-# they hold about O between them;
-# set_pop_qualifications replaces a pop's count with that share of its workforce (at most all of it). The profession's
+# each profession's spare people, its trained share x this quarter's workforce less the workers it has now, go to the
+# state's other free pops in proportion to workforce x P / (P + K), P vanilla's own potential for the profession.
+# set_pop_qualifications replaces a pop's count with that share of its workforce (at most all of it), and hiring uses the
+# count up, so the spare is counted afresh each quarter: what was hired since the last one has left it. The profession's
 # own pops are left as they are: no job of their own type asks them for qualifications. te_dg_sk_live turns vanilla's
 # growth off in this state (the eleven pop types' formulas read 0 from then on, common/pop_types/).
 te_demog_sk_handout = {
@@ -483,21 +397,32 @@ te_demog_sk_handout = {
 			te_demog_effects_run = yes
 			has_variable = te_dg_sk_w
 		}
-		te_demog_sk_rate_prof = { P = academics }
-		te_demog_sk_rate_prof = { P = aristocrats }
-		te_demog_sk_rate_prof = { P = bureaucrats }
-		te_demog_sk_rate_prof = { P = capitalists }
-		te_demog_sk_rate_prof = { P = clergymen }
-		te_demog_sk_rate_prof = { P = clerks }
-		te_demog_sk_rate_prof = { P = engineers }
-		te_demog_sk_rate_prof = { P = farmers }
-		te_demog_sk_rate_prof = { P = machinists }
-		te_demog_sk_rate_prof = { P = officers }
-		te_demog_sk_rate_prof = { P = shopkeepers }
-		# this quarter's training weights over the outsiders, so the pops hold about O between them whatever has changed
-		# since the census (a new pop, a grown one)
+		set_local_variable = { name = te_sk_w value = 0 }
+		te_demog_sk_init_prof = { P = academics }
+		te_demog_sk_init_prof = { P = aristocrats }
+		te_demog_sk_init_prof = { P = bureaucrats }
+		te_demog_sk_init_prof = { P = capitalists }
+		te_demog_sk_init_prof = { P = clergymen }
+		te_demog_sk_init_prof = { P = clerks }
+		te_demog_sk_init_prof = { P = engineers }
+		te_demog_sk_init_prof = { P = farmers }
+		te_demog_sk_init_prof = { P = machinists }
+		te_demog_sk_init_prof = { P = officers }
+		te_demog_sk_init_prof = { P = shopkeepers }
 		every_scope_pop = {
 			limit = { NOT = { is_pop_type = slaves } }
+			change_local_variable = { name = te_sk_w add = workforce }
+			te_demog_sk_pop_prof = { P = academics }
+			te_demog_sk_pop_prof = { P = aristocrats }
+			te_demog_sk_pop_prof = { P = bureaucrats }
+			te_demog_sk_pop_prof = { P = capitalists }
+			te_demog_sk_pop_prof = { P = clergymen }
+			te_demog_sk_pop_prof = { P = clerks }
+			te_demog_sk_pop_prof = { P = engineers }
+			te_demog_sk_pop_prof = { P = farmers }
+			te_demog_sk_pop_prof = { P = machinists }
+			te_demog_sk_pop_prof = { P = officers }
+			te_demog_sk_pop_prof = { P = shopkeepers }
 			te_demog_sk_sum_prof = { P = academics }
 			te_demog_sk_sum_prof = { P = aristocrats }
 			te_demog_sk_sum_prof = { P = bureaucrats }
@@ -540,13 +465,7 @@ te_demog_sk_handout = {
 	}
 }
 
-# THIS = a state, from te_demog_sk_handout: K x profession $P$'s bar, and its weight sum zeroed.
-te_demog_sk_rate_prof = {
-	set_local_variable = { name = te_sk_kb_$P$ value = { value = owner.te_demog_sk_bar_$P$ multiply = te_demog_k_sk_half } }
-	set_local_variable = { name = te_sk_d_$P$ value = 0 }
-}
-
-# Pop scope, from te_demog_sk_handout's first pass: a pop not of type $P$ adds its workforce x P / (P + K x bar).
+# Pop scope, from te_demog_sk_handout's first pass: a pop not of type $P$ adds its workforce x P / (P + K).
 te_demog_sk_sum_prof = {
 	if = {
 		limit = { NOT = { is_pop_type = $P$ } }
@@ -555,22 +474,32 @@ te_demog_sk_sum_prof = {
 			limit = { local_var:te_sk_pot > 0 }
 			change_local_variable = {
 				name = te_sk_d_$P$
-				add = { value = local_var:te_sk_pot divide = { value = local_var:te_sk_pot add = local_var:te_sk_kb_$P$ min = 1 } multiply = workforce }
+				add = { value = local_var:te_sk_pot divide = { value = local_var:te_sk_pot add = te_demog_k_sk_half min = 1 } multiply = workforce }
 			}
 		}
 	}
 }
 
-# THIS = a state, from te_demog_sk_handout: profession $P$'s outsiders per unit of training weight.
+# THIS = a state, from te_demog_sk_handout: profession $P$'s spare people (at least the floor's share of its employed) per
+# unit of weight.
 te_demog_sk_fin_prof = {
 	set_local_variable = { name = te_sk_hb_$P$ value = 0 }
 	if = {
-		limit = { has_variable = te_dg_sko_$P$ }
-		set_local_variable = { name = te_sk_hb_$P$ value = { value = var:te_dg_sko_$P$ divide = { value = local_var:te_sk_d_$P$ min = 1 } } }
+		limit = { has_variable = te_dg_skl_$P$ }
+		set_local_variable = {
+			name = te_sk_hb_$P$
+			value = {
+				value = var:te_dg_sk_$P$
+				multiply = local_var:te_sk_w
+				subtract = local_var:te_sk_wf_$P$
+				min = { value = local_var:te_sk_emp_$P$ multiply = te_demog_k_sk_floor }
+				divide = { value = local_var:te_sk_d_$P$ min = 1 }
+			}
+		}
 	}
 }
 
-# Pop scope, from te_demog_sk_handout: a pop not of type $P$ gets its share of $P$'s outsiders.
+# Pop scope, from te_demog_sk_handout: a pop not of type $P$ gets its share of $P$'s spare people.
 te_demog_sk_give_prof = {
 	if = {
 		limit = { NOT = { is_pop_type = $P$ } }
@@ -579,7 +508,7 @@ te_demog_sk_give_prof = {
 			pop_type = $P$
 			qualifications = {	# REVIEWED 2026-12-21: a set_pop_qualifications parameter (effects.log: a script value, the share of the workforce), read in the qualifications probes, not an effect
 				value = local_var:te_sk_pot
-				divide = { value = local_var:te_sk_pot add = local_var:te_sk_kb_$P$ min = 1 }
+				divide = { value = local_var:te_sk_pot add = te_demog_k_sk_half min = 1 }
 				multiply = local_var:te_sk_hb_$P$
 				max = 1
 			}
@@ -588,7 +517,7 @@ te_demog_sk_give_prof = {
 }
 
 # THIS = a state, on its monthly pulse: under Full, the hand-out three months after the last one, from the same yearly
-# stock. A state the census hasn't handed out to yet waits for its yearly update.
+# trained shares. A state the census hasn't handed out to yet waits for its yearly update.
 te_demog_sk_quarterly = {
 	if = {
 		limit = {

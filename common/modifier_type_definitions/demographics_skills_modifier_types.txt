@@ -1,0 +1,102 @@
+﻿# demographics_skills_modifier_types.txt
+#
+# The census's skills (te_demog_skills_effects.txt; demographics.md § "Skills"). Read only by the census, with modifier: in
+# state scope, once a year.
+#
+# Training: each adds to (1 + state_pop_qualifications_mult), the multiplier of its skill's target (te_demog_sk_store_area).
+# On the schools (Science), the Ministries of War (Command), Commerce and Science; any law, technology, building or event
+# may carry one.
+state_skill_letters_training_mult = {
+	color = good
+	percent = yes
+	decimals = 0
+	script_only = yes
+}
+state_skill_science_training_mult = {
+	color = good
+	percent = yes
+	decimals = 0
+	script_only = yes
+}
+state_skill_mechanics_training_mult = {
+	color = good
+	percent = yes
+	decimals = 0
+	script_only = yes
+}
+state_skill_crafts_training_mult = {
+	color = good
+	percent = yes
+	decimals = 0
+	script_only = yes
+}
+state_skill_commerce_training_mult = {
+	color = good
+	percent = yes
+	decimals = 0
+	script_only = yes
+}
+state_skill_command_training_mult = {
+	color = good
+	percent = yes
+	decimals = 0
+	script_only = yes
+}
+# Skill needed: a production method's rise in what a profession asks (te_demog_sk_prof), carried workforce_scaled in its
+# state_modifiers as the profession's jobs a level x the rise it asks of each worker. The census divides the state's sum by
+# the people employed in the profession. No production method carries one yet: the list of rises is the design's next step.
+state_skill_need_academics_add = {
+	color = bad
+	decimals = 0
+	script_only = yes
+}
+state_skill_need_aristocrats_add = {
+	color = bad
+	decimals = 0
+	script_only = yes
+}
+state_skill_need_bureaucrats_add = {
+	color = bad
+	decimals = 0
+	script_only = yes
+}
+state_skill_need_capitalists_add = {
+	color = bad
+	decimals = 0
+	script_only = yes
+}
+state_skill_need_clergymen_add = {
+	color = bad
+	decimals = 0
+	script_only = yes
+}
+state_skill_need_clerks_add = {
+	color = bad
+	decimals = 0
+	script_only = yes
+}
+state_skill_need_engineers_add = {
+	color = bad
+	decimals = 0
+	script_only = yes
+}
+state_skill_need_farmers_add = {
+	color = bad
+	decimals = 0
+	script_only = yes
+}
+state_skill_need_machinists_add = {
+	color = bad
+	decimals = 0
+	script_only = yes
+}
+state_skill_need_officers_add = {
+	color = bad
+	decimals = 0
+	script_only = yes
+}
+state_skill_need_shopkeepers_add = {
+	color = bad
+	decimals = 0
+	script_only = yes
+}
