@@ -1,16 +1,17 @@
-"""Demographics skills, step 1 (pop qualifications as a per-state stock in the census).
+"""Demographics skills: six skills a state, the share of its workforce they train for each profession, and the hand-out.
 
 Holds common/script_values/te_demog_skills_values.txt and common/scripted_effects/te_demog_skills_effects.txt to the
-design in Jake's thread "Make pop qualifications matter longer" (2026-12-21) and to vanilla:
+design in docs/superpowers/specs/2026-12-21-skill-areas-design.md and to vanilla:
 
 - each profession's potential is vanilla's own qualifications formula (vanilla_parsed pop_types), whole, with only the
   two recorded changes (clergymen's religion test reads the pop through PREV; aristocrats' wealth gate 10, not 15);
-- every technology and law the bars, multipliers and school factor name exists, so none silently reads as unresearched;
-- every profession with a qualifications formula has its constant, bar, multiplier, potential and the four calls;
+- every coefficient and weight has exactly one call that reads it, and every call a constant;
+- the caste, Edo and citizenship modifiers it reads exist, and each class's share is vanilla's roster's;
 - step 2's eleven pop type overrides (common/pop_types/) are vanilla's files with only the qualifications formula
   wrapped: 0 under Full once the state has had its first hand-out, vanilla's formula otherwise;
-- the hand-out sets qualifications only from the census's stock, and the quarterly pulse calls it;
-- a Python model of the yearly update (seed, turnover, adults' training, the floors) on a few hand cases.
+- the hand-out sets qualifications only from the census's trained share, and the quarterly pulse calls it;
+- the training and level modifier types exist and sit where the design puts them;
+- a Python model of the target, the yearly step, the trained share and the spare on hand cases.
 
 Run: python3 -m pytest test_demog_skills.py -q
 """
@@ -49,11 +50,13 @@ class TestPotentials(unittest.TestCase):
         self.assertEqual(len(PROFESSIONS), 11)
         values = _values()
         for p in PROFESSIONS:
-            for name in (f"te_demog_k_sk_c_{p}", f"te_demog_sk_bar_{p}", f"te_demog_sk_mult_{p}", f"te_demog_sk_pot_{p}"):
+            for name in (f"te_demog_k_sk_l_{p}", f"te_demog_sk_pot_{p}"):
                 self.assertIn(name, values, name)
         text = EFFECTS.read_text(encoding="utf-8-sig")
-        for call in ("te_demog_sk_init_prof", "te_demog_sk_pop_prof", "te_demog_sk_store_prof", "te_demog_sk_country_prof"):
-            self.assertEqual(sorted(re.findall(rf"{call} = \{{ P = (\w+) \}}", text)), PROFESSIONS, call)
+        for call, times in (("te_demog_sk_init_prof", 2), ("te_demog_sk_pop_prof", 2), ("te_demog_sk_prof", 1),
+                            ("te_demog_sk_country_prof", 1), ("te_demog_sk_sum_prof", 1), ("te_demog_sk_fin_prof", 1),
+                            ("te_demog_sk_give_prof", 1)):
+            self.assertEqual(sorted(re.findall(rf"{call} = \{{ P = (\w+) \}}", text)), sorted(PROFESSIONS * times), call)
 
     def test_potentials_are_vanillas_formulas(self):
         values = _values()
@@ -70,20 +73,20 @@ class TestPotentials(unittest.TestCase):
 
 
 class TestNames(unittest.TestCase):
-    def test_technologies_exist(self):
-        techs = set(json.loads((VANILLA / "technologies.json").read_text(encoding="utf-8")))
-        techs |= _mod_names("technology", r"^(\w+)\s*=\s*\{")
-        named = set(re.findall(r"has_technology_researched = (\w+)", VALUES.read_text(encoding="utf-8-sig")))
-        self.assertGreater(len(named), 50)
-        self.assertEqual(sorted(named - techs), [])
+    def test_modifiers_exist(self):
+        """A modifier name with a typo reads 0 and logs nothing."""
+        types = set(json.loads((VANILLA / "modifier_types.json").read_text(encoding="utf-8")))
+        named = set(re.findall(r"modifier:(\w+)", VALUES.read_text(encoding="utf-8-sig")))
+        self.assertGreater(len(named), 30)
+        self.assertEqual(sorted(named - types), [])
 
-    def test_laws_exist(self):
-        laws = set(json.loads((VANILLA / "laws.json").read_text(encoding="utf-8")))
-        laws |= _mod_names("laws", r"^(\w+)\s*=\s*\{")
-        named = set(re.findall(r"law_type:(\w+)", VALUES.read_text(encoding="utf-8-sig")))
-        for school in ("law_public_schools", "law_compulsory_primary_school", "law_religious_schools", "law_private_schools"):
-            self.assertIn(school, named)
-        self.assertEqual(sorted(named - laws), [])
+    def test_no_calendar(self):
+        """The owner's rule (2026-12-21): set the initial conditions and let the system run, no date blends."""
+        self.assertNotIn("te_demog_year", VALUES.read_text(encoding="utf-8-sig"))
+        text = EFFECTS.read_text(encoding="utf-8-sig")
+        uses = [ln.strip() for ln in text.splitlines() if "te_demog_year" in ln and "debug_log" not in ln]
+        self.assertEqual(uses, ["var:te_dg_sk_year < te_demog_year",
+                                "set_variable = { name = te_dg_sk_year value = te_demog_year }"])
 
 
 class TestPopTypeOverrides(unittest.TestCase):
@@ -131,82 +134,212 @@ class TestHandout(unittest.TestCase):
         self.assertIn("te_demog_sk_quarterly = yes", text)
 
 
-class TestStepOne(unittest.TestCase):
+class TestWiring(unittest.TestCase):
 
     def test_hooked_into_the_census_walk(self):
         text = DEMOG_EFFECTS.read_text(encoding="utf-8-sig")
         for call in ("te_demog_sk_walk_init", "te_demog_sk_walk_pop", "te_demog_sk_walk_store", "te_demog_sk_country"):
             self.assertEqual(text.count(f"{call} = yes"), 1, call)
 
-    def test_the_start_year_seeds_at_the_base_games_start(self):
-        text = EFFECTS.read_text(encoding="utf-8-sig")
-        body = text[text.index("\nte_demog_sk_store_prof = {"):]
-        body = body[:body.index("\n}\n")]
-        first = body.index("te_demog_year <= te_demog_k_sk_fade_start")
-        self.assertLess(first, body.index("set_local_variable = { name = te_sk_h value = local_var:te_sk_t }"))
-        self.assertIn("value = local_var:te_sk_wf_$P$ add = local_var:te_sk_v_$P$", body)
-
-    def test_the_log_line_names_every_profession(self):
+    def test_the_log_line_names_every_profession_and_skill(self):
         line = re.search(r'debug_log = "(TE_INFO demog_skills[^"]*)"', EFFECTS.read_text(encoding="utf-8-sig")).group(1)
         for p in PROFESSIONS:
-            self.assertIn(f"te_dg_sk_{p}", line)
-            self.assertIn(f"te_dg_skr_{p}", line)
+            self.assertIn(f"'te_dg_sk_{p}'", line)
+            self.assertIn(f"'te_dg_skr_{p}'", line)
+        for a in SKILLS:
+            self.assertIn(f"'te_dg_sk_{a}'", line)
+            self.assertIn(f"'te_dg_skt_{a}'", line)
+
+    def test_the_spare_is_counted_afresh_each_quarter(self):
+        """Handing out the yearly spare four times would let hiring run past the trained (the design's cap)."""
+        text = EFFECTS.read_text(encoding="utf-8-sig")
+        body = _body(text, "te_demog_sk_fin_prof")
+        self.assertNotIn("te_dg_sko_", body)
+        for part in ("var:te_dg_sk_$P$", "local_var:te_sk_w", "local_var:te_sk_wf_$P$", "te_demog_k_sk_floor"):
+            self.assertIn(part, body)
+        handout = _body(text, "te_demog_sk_handout")
+        self.assertLess(handout.index("name = te_sk_w value = 0"), handout.index("te_sk_w add = workforce"))
+
+
+SKILLS = ["letters", "science", "mechanics", "crafts", "commerce", "command"]
+FEATURES = ["lit_all", "lit_acc", "lit_favored", "lit_plain", "wealth_acc", "wealth_over10", "wealth_over5"]
+
+
+def _body(text, name):
+    body = text[text.index(f"\n{name} = {{"):]
+    return body[:body.index("\n}\n")]
 
 
 def _constants():
-    values = _values()
-    return {k: float(v[1]) for k, v in values.items()
-            if k.startswith("te_demog_k_sk_") and isinstance(v[1], str)}
+    return {k: float(v[1]) for k, v in _values().items() if k.startswith("te_demog_k_sk_") and isinstance(v[1], str)}
 
 
-def update(h, t, emp_share, mig=0.0, country=None, k=None, seed=None):
-    """The yearly stock update as te_demog_sk_store_prof does it; h None is a state new to the stock, which starts at
-    seed (the start year's: the profession's share plus vanilla's seeded outsiders) or else at t."""
+def _coefficients(k):
+    return {a: {f: k[f"te_demog_k_sk_c_{a}_{f}"] for f in FEATURES if f"te_demog_k_sk_c_{a}_{f}" in k} for a in SKILLS}
+
+
+def _weights(k):
+    return {p: {a: k[f"te_demog_k_sk_w_{p}_{a}"] for a in SKILLS if f"te_demog_k_sk_w_{p}_{a}" in k} for p in PROFESSIONS}
+
+
+class TestSkills(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.k = _constants()
+        cls.text = EFFECTS.read_text(encoding="utf-8-sig")
+
+    def test_weights_add_up_to_one(self):
+        for p, w in _weights(self.k).items():
+            self.assertAlmostEqual(sum(w.values()), 1, msg=p)
+            self.assertTrue(all(v > 0 for v in w.values()), p)
+            self.assertGreater(self.k[f"te_demog_k_sk_l_{p}"], 0, p)
+
+    def test_the_calls_match_the_constants(self):
+        pairs = sorted((p, a) for p, w in _weights(self.k).items() for a in w)
+        self.assertEqual(sorted(re.findall(r"te_demog_sk_add_weight = \{ P = (\w+) A = (\w+) \}", self.text)), pairs)
+        feats = sorted((a, f) for a, c in _coefficients(self.k).items() for f in c)
+        self.assertEqual(sorted(re.findall(r"te_demog_sk_add_feature = \{ A = (\w+) F = (\w+) \}", self.text)), feats)
+        names = {n for n in self.k if re.match(r"te_demog_k_sk_[cw]_", n)}
+        self.assertEqual(len(names), len(pairs) + len(feats))
+        for call in ("te_demog_sk_store_area", "te_demog_sk_country_area"):
+            self.assertEqual(sorted(re.findall(rf"{call} = \{{ A = (\w+) \}}", self.text)), sorted(SKILLS), call)
+
+    def test_every_feature_is_zeroed_and_summed(self):
+        init, pop = _body(self.text, "te_demog_sk_walk_init"), _body(self.text, "te_demog_sk_walk_pop")
+        for f in FEATURES:
+            self.assertIn(f"name = te_sk_f_{f} value = 0", init)
+            self.assertIn(f"name = te_sk_f_{f} add", pop)
+
+    def test_every_skill_is_one_for_the_reference_worker(self):
+        """An accepted, fully literate worker of wealth 20 in an ordinary job (not a favored one): the shared scale."""
+        ref = features(literacy=1, wealth=20)
+        for a, c in _coefficients(self.k).items():
+            self.assertAlmostEqual(sum(v * ref[f] for f, v in c.items()), 1, delta=0.03, msg=a)
+
+    def test_engineers_lean_on_science_and_never_get_harder(self):
+        self.assertEqual(_weights(self.k)["engineers"], {"science": 0.7, "mechanics": 0.3})
+
+
+class TestClassShares(unittest.TestCase):
+    """te_demog_sk_law_mult's class shares are vanilla's rosters over the eight professions that can run short
+    (common/social_classes, vanilla 1.15; not in vanilla_parsed, so copied here)."""
+
+    BINDING = {"academics", "bureaucrats", "clergymen", "clerks", "engineers", "machinists", "officers", "shopkeepers"}
+    ROSTERS = {
+        "strata_samurai_high": {"aristocrats", "academics", "officers"},
+        "strata_samurai_low": {"bureaucrats", "soldiers"},
+        "strata_religious": {"clergymen"},
+        "strata_commoners_peasants": {"farmers", "laborers", "peasants"},
+        "strata_commoners_townspeople": {"capitalists", "shopkeepers", "clerks", "machinists", "engineers"},
+        "strata_outcastes": {"slaves"},
+        "brahmins": {"academics", "bureaucrats", "clergymen"},
+        "kshatriyas": {"aristocrats", "capitalists", "engineers", "officers"},
+        "vaishyas": {"clerks", "farmers", "shopkeepers"},
+        "shudras": {"laborers", "machinists", "peasants", "soldiers"},
+        "dalit": {"slaves"},
+    }
+
+    def test_shares(self):
+        text = VALUES.read_text(encoding="utf-8-sig")
+        body = _body(text, "te_demog_sk_law_mult")
+        self.assertEqual(sorted(re.findall(r"has_social_class = (\w+)", body)), sorted(self.ROSTERS))
+        for c, roster in self.ROSTERS.items():
+            share = len(roster & self.BINDING) / 8
+            for kind, want in (("same", share), ("other", 1 - share)):
+                m = re.search(rf"country_{c}_qualification_growth_{kind}_class_mult(?: multiply = ([\d.]+))?", body)
+                self.assertEqual(0 if m is None else float(m.group(1) or 1), want, (c, kind))
+
+
+class TestModifierTypes(unittest.TestCase):
+    TYPES = ROOT / "common" / "modifier_type_definitions" / "demographics_skills_modifier_types.txt"
+
+    def test_every_type_is_read(self):
+        named = set(re.findall(r"(?m)^(\w+) = \{", self.TYPES.read_text(encoding="utf-8-sig")))
+        read = {f"state_skill_{a}_training_mult" for a in SKILLS} | {f"state_skill_need_{p}_add" for p in PROFESSIONS}
+        self.assertEqual(named, read)
+        text = EFFECTS.read_text(encoding="utf-8-sig")
+        self.assertIn("modifier:state_skill_$A$_training_mult", text)
+        self.assertIn("modifier:state_skill_need_$P$_add", text)
+
+    def test_schools_and_ministries_carry_the_training(self):
+        text = (ROOT / "common" / "institutions" / "extra_institutions.txt").read_text(encoding="utf-8-sig")
+        for inst, skill, value in (("INJECT:institution_schools", "science", "0.33"),
+                                   ("institution_ministry_of_science", "science", "0.05"),
+                                   ("institution_ministry_of_commerce", "commerce", "0.05"),
+                                   ("institution_ministry_of_war", "command", "0.05")):
+            self.assertIn(f"state_skill_{skill}_training_mult = {value}", _body("\n" + text, inst), inst)
+
+
+def features(literacy, wealth, accepted=True, favored=False, serf=False):
+    """One pop's features per worker, as te_demog_sk_walk_pop sums them."""
+    out = dict.fromkeys(FEATURES, 0.0)
+    out["lit_plain"] = literacy * (0.1 if serf else 1)
+    if not serf:
+        lit = max(literacy - 0.2, 0)
+        out.update(lit_all=lit, wealth_over10=max(wealth - 10, 0) / 5, wealth_over5=max(wealth - 5, 0) / 10)
+        if accepted:
+            out.update(lit_acc=lit, wealth_acc=wealth / 20, lit_favored=lit if favored else 0)
+    return out
+
+
+def targets(pops, q=0.0, mu=None, k=None):
+    """The six targets from (workforce, law multiplier, features) pops, as te_demog_sk_store_area takes them."""
+    k, n = k or _constants(), sum(p[0] for p in pops)
+    return {a: max(1 + q + (mu or {}).get(a, 0), 0) * sum(w * m * sum(c.get(x, 0) * f[x] for x in f) for w, m, f in pops) / n
+            for a, c in _coefficients(k).items()}
+
+
+def step(s, t, entry, mig=0.0, country=0.0, adult=0.02):
+    """One skill's year; None is a state new to the skills."""
+    if s is None:
+        return t
+    s += (t - s) * (entry + (adult if t > s else 0))
+    return s + (country - s) * mig
+
+
+def trained(skills, p, extra=0.0, k=None):
     k = k or _constants()
-    if h is None:
-        h = t if seed is None else seed
-    else:
-        rate = k["te_demog_k_sk_turnover"] + (k["te_demog_k_sk_adult"] if t > h else 0)
-        h += (t - h) * rate
-        if mig > 0 and country is not None:
-            h += (country - h) * mig
-    return max(min(h, 1), emp_share)
-
-
-def outsiders(h, w, wf, emp, v, year, k=None):
-    k = k or _constants()
-    fade = min(max((k["te_demog_k_sk_fade_end"] - year)
-                   / (k["te_demog_k_sk_fade_end"] - k["te_demog_k_sk_fade_start"]), 0), 1)
-    return max(h * w - wf, emp * k["te_demog_k_sk_floor"], v * fade)
+    return min(1, sum(w * skills[a] for a, w in _weights(k)[p].items()) / max(k[f"te_demog_k_sk_l_{p}"] + extra, 0.1))
 
 
 class TestModel(unittest.TestCase):
-    def test_seed_and_steps(self):
-        self.assertAlmostEqual(update(None, 0.1, 0.01), 0.1)
-        # the start year seeds at the base game's start, not at the training share (Jake, 2026-12-21)
-        self.assertAlmostEqual(update(None, 0.8, 0.01, seed=0.05), 0.05)
-        # below the training share, turnover and adults' training: 4.5% of the gap a year
-        self.assertAlmostEqual(update(0.1, 0.2, 0.01), 0.1045)
-        # above it, turnover only
-        self.assertAlmostEqual(update(0.2, 0.1, 0.01), 0.1975)
-        # never below the profession's own share, never above 1
-        self.assertAlmostEqual(update(0.01, 0.0, 0.05), 0.05)
-        self.assertAlmostEqual(update(1.0, 1.0, 0.0), 1.0)
+    LITERATE = [(1000.0, 1.0, features(0.9, 15))]
 
-    def test_half_life_is_a_working_generation(self):
-        """With the training share gone, the stock halves in about 27 years (turnover only)."""
-        h, years = 1.0, 0
-        while h > 0.5:
-            h, years = update(h, 0.0, 0.0), years + 1
+    def test_steps(self):
+        self.assertEqual(step(None, 0.8, 0.03), 0.8)
+        self.assertAlmostEqual(step(0.5, 1.0, 0.03), 0.525)     # new workers and adults
+        self.assertAlmostEqual(step(1.0, 0.5, 0.03), 0.985)     # new workers only
+        self.assertAlmostEqual(step(1.0, 1.0, 0.03, mig=0.2, country=0.5), 0.9)
+
+    def test_a_neglected_skill_halves_in_a_generation(self):
+        s, years = 1.0, 0
+        while s > 0.5:
+            s, years = step(s, 0.0, 0.025), years + 1
         self.assertIn(years, range(26, 30))
 
-    def test_outsider_floors(self):
-        # 1836: vanilla's seed share of the outsiders holds the floor
-        self.assertAlmostEqual(outsiders(0.001, 1000, 1, 1, 50, 1836), 50)
-        self.assertAlmostEqual(outsiders(0.001, 1000, 1, 1, 50, 1868), 25)
-        # from 1900 only the stock and a twentieth of the employed
-        self.assertAlmostEqual(outsiders(0.001, 1000, 1, 100, 50, 1900), 5)
-        self.assertAlmostEqual(outsiders(0.1, 1000, 10, 10, 50, 1950), 90)
+    def test_serfs_learn_next_to_nothing(self):
+        free, serf = targets([(1.0, 1.0, features(0.5, 8))]), targets([(1.0, 1.0, features(0.5, 8, serf=True))])
+        for a in SKILLS:
+            self.assertLess(serf[a], free[a] * 0.12, a)
+
+    def test_schools_make_engineers(self):
+        """Schools at level 9 quadruple Science, and engineers' trained share with it more than doubles."""
+        none, full = targets(self.LITERATE), targets(self.LITERATE, mu={"science": 3})
+        self.assertAlmostEqual(full["science"], none["science"] * 4)
+        self.assertGreater(trained(full, "engineers"), 2 * trained(none, "engineers"))
+        self.assertEqual(trained(full, "shopkeepers"), trained(none, "shopkeepers"))
+
+    def test_scarcity_order(self):
+        """In a literate state clerks are common, engineers and academics scarcer, officers and capitalists scarcest."""
+        s = targets(self.LITERATE)
+        q = {p: trained(s, p) for p in PROFESSIONS}
+        self.assertGreater(q["clerks"], q["academics"])
+        self.assertGreater(q["academics"], q["engineers"])
+        self.assertGreater(q["engineers"], q["capitalists"])
+
+    def test_a_raised_level_leaves_fewer_trained(self):
+        s = targets(self.LITERATE)
+        self.assertAlmostEqual(trained(s, "clerks", extra=1.14), trained(s, "clerks") / 2)
 
 
 if __name__ == "__main__":

@@ -7121,9 +7121,9 @@ types te_demographics_widgets
 	}
 
 
-	### Skills (te_demog_skills_effects.txt; demographics.md § Skills): each profession's trained share of the country's
-	### workforce and its qualified people outside it per worker in it, over its states. Under
-	### Display only the census sets no qualifications, so the rows show the stock alone and the intro says so.
+	### Skills (te_demog_skills_effects.txt; demographics.md § Skills): the six skills, now and where they are heading, then
+	### each profession's trained share of the country's workforce and its trained people per worker in it, over its states.
+	### Under Display only the census sets no qualifications, so the rows show the trained share alone and the intro says so.
 	type te_demog_sec_skills = flowcontainer {
 		direction = vertical
 		parentanchor = hcenter
@@ -7161,6 +7161,66 @@ types te_demographics_widgets
 
 				te_demog_text = {
 					text = "[SelectLocalization( GetScriptedGui('te_demog_work_full_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), 'te_demog_sk_intro_full', 'te_demog_sk_intro_disp' )]"
+				}
+				te_demog_text = {
+					text = "te_demog_sk_areas_head"
+				}
+				te_demog_figure_row = {
+					tooltip = "te_demog_sk_atl_letters"
+					blockoverride "row_label" {
+						text = "te_demog_sk_area_letters"
+					}
+					blockoverride "row_value" {
+						text = "te_demog_sk_av_letters"
+					}
+				}
+				te_demog_figure_row = {
+					tooltip = "te_demog_sk_atl_science"
+					blockoverride "row_label" {
+						text = "te_demog_sk_area_science"
+					}
+					blockoverride "row_value" {
+						text = "te_demog_sk_av_science"
+					}
+				}
+				te_demog_figure_row = {
+					tooltip = "te_demog_sk_atl_mechanics"
+					blockoverride "row_label" {
+						text = "te_demog_sk_area_mechanics"
+					}
+					blockoverride "row_value" {
+						text = "te_demog_sk_av_mechanics"
+					}
+				}
+				te_demog_figure_row = {
+					tooltip = "te_demog_sk_atl_crafts"
+					blockoverride "row_label" {
+						text = "te_demog_sk_area_crafts"
+					}
+					blockoverride "row_value" {
+						text = "te_demog_sk_av_crafts"
+					}
+				}
+				te_demog_figure_row = {
+					tooltip = "te_demog_sk_atl_commerce"
+					blockoverride "row_label" {
+						text = "te_demog_sk_area_commerce"
+					}
+					blockoverride "row_value" {
+						text = "te_demog_sk_av_commerce"
+					}
+				}
+				te_demog_figure_row = {
+					tooltip = "te_demog_sk_atl_command"
+					blockoverride "row_label" {
+						text = "te_demog_sk_area_command"
+					}
+					blockoverride "row_value" {
+						text = "te_demog_sk_av_command"
+					}
+				}
+				te_demog_text = {
+					text = "te_demog_sk_profs_head"
 				}
 				te_demog_figure_row = {
 					tooltip = "te_demog_sk_tt_aristocrats"
@@ -7265,8 +7325,7 @@ types te_demographics_widgets
 		}
 	}
 
-	### The state's Skills: its stock per profession and, under Full, the qualified people outside each per worker in it;
-	### the hover gives the training share the stock moves toward and the counts. Its own flag.
+	### The state's Skills: the same, for its own workforce; the hover adds the skill each profession needs here. Its own flag.
 	type te_state_demog_skills = flowcontainer {
 		direction = vertical
 		parentanchor = hcenter
@@ -7304,6 +7363,66 @@ types te_demographics_widgets
 
 				te_demog_text = {
 					text = "[SelectLocalization( GetScriptedGui('te_demog_state_full_sgui').IsShown( GuiScope.SetRoot( State.MakeScope ).End ), 'te_demog_st_sk_intro_full', 'te_demog_st_sk_intro_disp' )]"
+				}
+				te_demog_text = {
+					text = "te_demog_st_sk_areas_head"
+				}
+				te_demog_figure_row = {
+					tooltip = "te_demog_st_sk_atl_letters"
+					blockoverride "row_label" {
+						text = "te_demog_sk_area_letters"
+					}
+					blockoverride "row_value" {
+						text = "te_demog_st_sk_av_letters"
+					}
+				}
+				te_demog_figure_row = {
+					tooltip = "te_demog_st_sk_atl_science"
+					blockoverride "row_label" {
+						text = "te_demog_sk_area_science"
+					}
+					blockoverride "row_value" {
+						text = "te_demog_st_sk_av_science"
+					}
+				}
+				te_demog_figure_row = {
+					tooltip = "te_demog_st_sk_atl_mechanics"
+					blockoverride "row_label" {
+						text = "te_demog_sk_area_mechanics"
+					}
+					blockoverride "row_value" {
+						text = "te_demog_st_sk_av_mechanics"
+					}
+				}
+				te_demog_figure_row = {
+					tooltip = "te_demog_st_sk_atl_crafts"
+					blockoverride "row_label" {
+						text = "te_demog_sk_area_crafts"
+					}
+					blockoverride "row_value" {
+						text = "te_demog_st_sk_av_crafts"
+					}
+				}
+				te_demog_figure_row = {
+					tooltip = "te_demog_st_sk_atl_commerce"
+					blockoverride "row_label" {
+						text = "te_demog_sk_area_commerce"
+					}
+					blockoverride "row_value" {
+						text = "te_demog_st_sk_av_commerce"
+					}
+				}
+				te_demog_figure_row = {
+					tooltip = "te_demog_st_sk_atl_command"
+					blockoverride "row_label" {
+						text = "te_demog_sk_area_command"
+					}
+					blockoverride "row_value" {
+						text = "te_demog_st_sk_av_command"
+					}
+				}
+				te_demog_text = {
+					text = "te_demog_sk_profs_head"
 				}
 				te_demog_figure_row = {
 					tooltip = "te_demog_st_sk_tt_aristocrats"

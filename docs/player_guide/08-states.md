@@ -879,22 +879,26 @@ more slowly where few children are born. Under Full, the laws' and technologies'
 what the census does with them: the ones it counts toward how many women work
 read Women's Work, and the rest read Workforce Ratio (replaced by the census), grayed out.
 
-Under Full the census also keeps each state's skills: for each profession that
-asks for qualifications, the share of the workforce trained for it. Training
-rises with literacy, wealth and the other things that raise a pop's
-qualifications in the base game, with the school laws, with the state's
-qualifications modifiers. Technology trains more academics, officers and
-bureaucrats, and asks more of would-be aristocrats, clergymen and capitalists.
-In 1836 each state starts
-with the qualified people the base game would give it, and its stock then moves
-a little each year, so a state trains for new jobs over a generation rather
-than at once. Each
-quarter the census sets the pops' qualifications from it, in place of the
-game's monthly growth; a pop's qualifications tooltip then reads Set each
-quarter from the state's skills (Demographics). Until about 1900 a state keeps
-at least that starting number. Qualified
-people stay scarce for the specialist jobs, so a new university or ministry may
-wait for trained staff.
+Under Full the census also decides who is qualified for which job. Each state
+keeps six skills: Letters, Science, Mechanics, Crafts, Commerce and Command.
+What its people can be trained to depends on their literacy and wealth, on
+whether the state accepts them, and on serfdom and the laws that hold a caste
+back. Three things raise single skills in incorporated states: each level of the
+Ministry of Education adds 33% to Science, and each level of the Ministries of
+Science, Commerce and War adds 5% to Science, Commerce and Command. Each skill
+moves toward what the people can reach by a few percent a year, as the young
+replace the old, so a better school law pays off over a generation, and a
+neglected one costs you as slowly.
+
+Each profession draws on a mix of skills and needs a certain level of them, high
+for engineers and officers, low for clerks and farmers. That gives the share of
+your workforce trained for it. The people already in the profession count among
+its trained, so once every trained person has the job, it grows only as fast as
+your skills do. Nobody loses a job over it. Each quarter the census sets the
+pops' qualifications from this, in place of the game's monthly growth, and a
+pop's qualifications tooltip reads Set each quarter from the state's skills
+(Demographics). Engineers draw mostly on Science, so a country that wants
+industry late in the game needs schools long before.
 
 With Old Age Pension, you choose the pension age with five buttons on the
 Demographics tab. A setting holds for five years once chosen, and the AI picks
@@ -982,7 +986,7 @@ them, and some break the figure down for your capital.
 | Work and Retirement | The workforce as the working-age share times the share of them at work, plus those still working past the working ages; old age from (the age with fifteen years of life left; None when no age has); under Old Age Pension the pension age with its five buttons, the pensioners and, under Full, the pension bill; then health need against 1836's, the men of fighting age with the conscription they give, and young adults where they are many while work is short, with up to ten of the states where they are, strongest first. |
 | Longevity | Once longevity care exists: Living to 100, the mean biological age beside the calendar one, the share of people within the care's reach, with the health system's part and the wealth from which the market brings it, and the longevity gap. |
 | Family Policy | Under Full, your Family & Reproductive Policy law and the measures it allows, each with its running cost, its term and a button; the measures only other laws allow, dimmed. See [Family policy measures](#family-policy-measures). |
-| Skills | For each profession that asks for qualifications, the share of the workforce trained for it and, under Full, how many trained people work outside it for each one working in it; hover a row for the counts. The skills themselves are described above. |
+| Skills | The six skills, now and where each is heading; then, for each profession that asks for qualifications, the share of the workforce trained for it and, under Full, how many trained people there are for each job filled in it: 1.0 means nobody is left to hire. Hover a row for what raises the skill, or for the profession's mix and counts. The skills themselves are described above. |
 | History | Eight charts by year, over 5, 20 or 100 years: births and deaths per 1,000 people, net migration, life expectancy, children per woman, median age, deaths by cause, the Gini coefficient and Dynastic Wealth. A mark over a year shows war dead (your wars killed more than 1 in 100,000 of your people that year), a famine or a demographic event. |
 | Wealth | The Gini coefficient, the average income of each stratum, a line naming which of four kinds of inequality the two figures make (Old Money, New Money, Quiet Dynasties or Broad Middle; the Gini is high from 0.40 and Dynastic Wealth above 50), and what sets the Dynastic Wealth target, with your states highest and lowest in it; the arrow beside each opens it. |
 | Where people live | Urban share, the largest city's share of urban people, the effective number of cities, the urban pattern, how many of your states are Metropolises with up to ten of them listed, your largest cities (three, and up to ten under Show All), each a town named on the map with the people it is estimated to hold, and your three largest urban states. Under Full, the urban pattern's tooltip shows its effects. |
@@ -997,8 +1001,8 @@ Every state the tab lists, in States, Where people live and Work and
 Retirement, opens on its Demographics subtab when you click it.
 
 The subtab shows one state's overview, causes of death, pyramid, work and
-retirement (without the buttons), longevity, skills (hover a row for the share its
-training moves toward), wealth and modifiers, in the tab's
+retirement (without the buttons), longevity, skills (hover a row for the level the
+profession needs here), wealth and modifiers, in the tab's
 order, for any state you open, and says when the state is next counted. Its
 Modifiers section lists the standing modifiers the census gives the state, each
 with its tooltip: Census: Inequality, Youth Bulge, Fewer Men and More Men, the

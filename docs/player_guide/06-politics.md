@@ -695,8 +695,8 @@ included, from 5 levels to 9.
 | Ministry | Technology | Also needs | Each level of investment |
 |---|---|---|---|
 | Ministry of Foreign Affairs | International Relations | | +100 influence and +10% influence, faster relations changes, more leverage |
-| Ministry of War | Wargaming | | More army experience and military research, +2% offense and defense, costlier military wages and goods |
-| Ministry of Commerce | International Exchange Standards | | +5% trade advantage and trade capacity |
+| Ministry of War | Wargaming | | More army experience and military research, +2% offense and defense, costlier military wages and goods, +5% training in the Command [skill](08-states.md#demographics) |
+| Ministry of Commerce | International Exchange Standards | | +5% trade advantage, trade capacity and training in the Commerce skill |
 | National Bank | Central Banking | not Traditionalism | Lower borrowing premium, larger gold reserves, better investment efficiency; see [Financial regulation laws](04-banking.md#financial-regulation-laws) |
 | Ministry of Culture | Mass Propaganda | | +10% assimilation and conversion, cultural pull, cultural program funding; see [Cultural programs](11-influence.md#cultural-programs) |
 | Ministry of Labor | Public Works Programs (pro-labor) or Marketing Research (pro-capital) | | Both raise the workforce ratio, pro-capital twice as much. Pro-labor weakens the political power of wealth and adds company workforce dividends; pro-capital strengthens it, lowers minimum wages and radicalizes movements slightly. The law itself moves attraction: pro-labor −15% Petite Bourgeoisie and +15% Trade Unions, pro-capital +10% Petite Bourgeoisie and Industrialists ([Expectations and interest groups](03-economy.md#expectations-and-interest-groups)) |
@@ -704,7 +704,7 @@ included, from 5 levels to 9.
 | Ministry of Intelligence and Security | Mass Surveillance | | +4 intelligence capacity and one more covert operation slot |
 | Ministry of Refugee Affairs | Civil Rights Movement | Any migration law except Closed Borders | Faster cultural acceptance, more mass migration |
 | Ministry of Propaganda | Mass Media | Single-Party State, Secret Police (or a variant) or Outlawed Dissent | +100 authority and primary-culture fervor; the law also steadies war support through battles |
-| Ministry of Science | Nuclear Weapons | | +5% research speed, academics' political strength |
+| Ministry of Science | Nuclear Weapons | | +5% research speed and training in the Science skill, academics' political strength |
 | Ministry of Thought Control | Television Broadcasting | Single-Party State, Secret Police (or a variant) or Outlawed Dissent | Loyalists every month; low electoral confidence hurts less |
 | Ministry of Consumer Protection | Consumer Credit | Regulatory Bodies or Workers' Protections | +0.5 standard of living, lower mortality, production research, −10% opium plantation throughput a level |
 | Ministry of Urban Planning | Urbanization | | Urban centers produce more and need less urbanization per level; +10% [migration crowding tolerance](08-states.md#raising-crowding-tolerance); faster recovery from devastation |

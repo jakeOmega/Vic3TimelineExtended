@@ -1,175 +1,213 @@
-﻿# Demographics skills (pop qualifications as a per-state stock in the census), step 1: the stock, its yearly update
-# and its seed, logged and applied to no pop yet. Design: Jake's thread "Make pop qualifications matter longer"
-# (2026-12-21), docs/systems/mod_systems/demographics.md § "Skills". Numbers: the save twin's calibration
-# (pooled qualified outsiders per filled job of about 2 in developed states, 1899 and late saves).
+﻿# Demographics skills: the numbers of the six skills each state keeps, and of the share of its workforce they qualify for
+# each profession. Design: Jake's thread "Make pop qualifications matter longer" (2026-12-21);
+# docs/superpowers/specs/2026-12-21-skill-areas-design.md; docs/systems/mod_systems/demographics.md § "Skills".
 #
-# A profession's training share, t, is C x school law x technology multiplier x the state's mean over its non-slave
-# workforce of P / (P + K x bar), capped at 1, where P is the pop's potential for the profession (vanilla's own
-# formula, below, floored at 0) and the bar rises with the profession's technologies.
+# A skill's target is (1 + the state's qualifications modifiers + its own training modifiers) x the state's mean, over its
+# free workforce, of coefficient x feature below, times what the caste, Edo and discrimination laws leave each pop.
+# A skill is 1 where everyone is an accepted, literate worker of wealth 20 in an ordinary job. The share of the workforce
+# trained for a profession is its weighted mean of the skills over its level.
 
-# Mean potential at which half the most a pop can be trained is reached (the twin's K).
-te_demog_k_sk_half = 5
-# The share of a state's workforce that turns over each year (a working life of about 40 years): the stock moves this
-# far toward the training share each year, up or down.
-te_demog_k_sk_turnover = 0.025
-# Adults' own training each year, toward the training share, only when it is above the stock.
+# ---- How fast a skill moves ----------------------------------------------------------------------------------------
+# The share of the gap closed each year is the share of the workers who are new (the census's people reaching working age),
+# up or down; adults' own training adds this much when the target is above the skill.
 te_demog_k_sk_adult = 0.02
-# The fewest qualified outsiders a state keeps for a profession, as a share of the profession's employed workforce.
-te_demog_k_sk_floor = 0.05
-# The early floor: vanilla's 60 seeded months of growth (60 x 0.0003 of the potential a month), fading to nothing
-# between the start and 1900, so 1836 is no tighter than vanilla (Jake, 2026-12-21).
-te_demog_k_sk_vanilla_seed = 0.018
-te_demog_k_sk_fade_start = 1836
-te_demog_k_sk_fade_end = 1900
+# The new workers' share before the census has counted ages, and the bounds on it afterwards.
+te_demog_k_sk_entry = 0.025
+te_demog_k_sk_entry_min = 0.005
+te_demog_k_sk_entry_max = 0.06
+# The fewest people a quarter's hand-out qualifies for a profession, as a share of its employed: a state whose workers
+# already use every trained person still replaces about 2% of them a year.
+te_demog_k_sk_floor = 0.005
+# The potential at which a pop gets half the most weight in the hand-out.
+te_demog_k_sk_half = 5
 
-# The most of a state's workforce each profession can train (the twin's C); 1 for the common professions.
-te_demog_k_sk_c_academics = 0.00162
-te_demog_k_sk_c_aristocrats = 1.508
-te_demog_k_sk_c_bureaucrats = 0.0347
-te_demog_k_sk_c_capitalists = 0.0884
-te_demog_k_sk_c_clergymen = 0.0757
-te_demog_k_sk_c_clerks = 1
-te_demog_k_sk_c_engineers = 1
-te_demog_k_sk_c_farmers = 1
-te_demog_k_sk_c_machinists = 1
-te_demog_k_sk_c_officers = 0.00921
-te_demog_k_sk_c_shopkeepers = 1
+# ---- What trains each skill ----------------------------------------------------------------------------------------
+# Coefficients on the features te_demog_sk_walk_pop sums: lit_all the literacy above 20%, lit_acc the same in pops the state
+# accepts, lit_favored the same again in clerks, machinists, aristocrats, academics and clergymen, lit_plain all literacy
+# (a tenth for peasants under serfdom, who count in nothing else), wealth_acc the wealth / 20 of accepted pops,
+# wealth_over10 (wealth - 10) / 5 and wealth_over5 (wealth - 5) / 10. Fitted to vanilla's 1836 qualifications (2026-12-21).
+te_demog_k_sk_c_letters_lit_all = 1.05
+te_demog_k_sk_c_letters_wealth_over10 = 0.08
+te_demog_k_sk_c_letters_lit_favored = 1.23
+te_demog_k_sk_c_science_lit_acc = 0.84
+te_demog_k_sk_c_science_lit_all = 0.4
+te_demog_k_sk_c_mechanics_lit_all = 1.21
+te_demog_k_sk_c_mechanics_lit_plain = 0.05
+te_demog_k_sk_c_crafts_wealth_over5 = 0.35
+te_demog_k_sk_c_crafts_lit_plain = 0.47
+te_demog_k_sk_c_commerce_lit_all = 0.56
+te_demog_k_sk_c_commerce_wealth_acc = 0.06
+te_demog_k_sk_c_commerce_wealth_over10 = 0.18
+te_demog_k_sk_c_commerce_wealth_over5 = 0.08
+te_demog_k_sk_c_command_lit_acc = 0.83
+te_demog_k_sk_c_command_lit_all = 0.33
+te_demog_k_sk_c_command_wealth_acc = 0.07
 
-# Country scope: the school law's factor on training (Public Schools and Compulsory Primary School 1.25, Religious and
-# Private Schools 1.1).
-te_demog_sk_school = {
+# ---- What each profession asks -------------------------------------------------------------------------------------
+# Weights over the skills, which add up to 1, and the 1836 level: how much skill per person full training takes. The levels
+# are fitted so 1836 has the qualified people vanilla starts with; clergymen's is looser than the fit, and aristocrats' is
+# set so that they never run short. Production methods add to a level (state_skill_need_<profession>_add,
+# te_demog_sk_prof). A pair missing here is a weight of 0, and no call names it.
+te_demog_k_sk_l_academics = 2.85
+te_demog_k_sk_w_academics_letters = 0.3
+te_demog_k_sk_w_academics_science = 0.7
+te_demog_k_sk_l_aristocrats = 1.5
+te_demog_k_sk_w_aristocrats_letters = 0.2
+te_demog_k_sk_w_aristocrats_commerce = 0.2
+te_demog_k_sk_w_aristocrats_command = 0.6
+te_demog_k_sk_l_bureaucrats = 1.58
+te_demog_k_sk_w_bureaucrats_letters = 0.8
+te_demog_k_sk_w_bureaucrats_commerce = 0.2
+te_demog_k_sk_l_capitalists = 17.89
+te_demog_k_sk_w_capitalists_letters = 0.1
+te_demog_k_sk_w_capitalists_commerce = 0.7
+te_demog_k_sk_w_capitalists_command = 0.2
+te_demog_k_sk_l_clergymen = 1.3
+te_demog_k_sk_w_clergymen_letters = 0.9
+te_demog_k_sk_w_clergymen_command = 0.1
+te_demog_k_sk_l_clerks = 1.14
+te_demog_k_sk_w_clerks_letters = 0.6
+te_demog_k_sk_w_clerks_science = 0.1
+te_demog_k_sk_w_clerks_commerce = 0.3
+te_demog_k_sk_l_engineers = 5.46
+te_demog_k_sk_w_engineers_science = 0.7
+te_demog_k_sk_w_engineers_mechanics = 0.3
+te_demog_k_sk_l_farmers = 1.26
+te_demog_k_sk_w_farmers_crafts = 0.7
+te_demog_k_sk_w_farmers_commerce = 0.3
+te_demog_k_sk_l_machinists = 2.16
+te_demog_k_sk_w_machinists_science = 0.1
+te_demog_k_sk_w_machinists_mechanics = 0.7
+te_demog_k_sk_w_machinists_crafts = 0.2
+te_demog_k_sk_l_officers = 6.68
+te_demog_k_sk_w_officers_letters = 0.2
+te_demog_k_sk_w_officers_science = 0.1
+te_demog_k_sk_w_officers_command = 0.7
+te_demog_k_sk_l_shopkeepers = 1.89
+te_demog_k_sk_w_shopkeepers_letters = 0.2
+te_demog_k_sk_w_shopkeepers_crafts = 0.3
+te_demog_k_sk_w_shopkeepers_commerce = 0.5
+
+# ---- What the laws leave a pop -------------------------------------------------------------------------------------
+# Pop scope: the share of a pop's training the caste and Edo laws and the citizenship laws leave it. Those laws' own
+# modifiers carry the numbers. Under a hierarchy a pop's class trains it differently for its own class's professions and the
+# rest, so its multiplier is the mean over the eight professions that can run short (academics, bureaucrats, clergymen,
+# clerks, engineers, machinists, officers, shopkeepers), of which each class holds the number below.
+te_demog_sk_law_mult = {
 	value = 1
 	if = {
-		limit = {
-			OR = {
-				has_law = law_type:law_public_schools
-				has_law = law_type:law_compulsory_primary_school
-			}
+		limit = { owner = { has_social_hierarchy = edo_system } }
+		if = {
+			limit = { has_social_class = strata_samurai_high }
+			add = owner.modifier:country_strata_samurai_high_qualification_growth_mult
+			add = { value = owner.modifier:country_strata_samurai_high_qualification_growth_same_class_mult multiply = 0.25 }
+			add = { value = owner.modifier:country_strata_samurai_high_qualification_growth_other_class_mult multiply = 0.75 }
 		}
-		value = 1.25
+		else_if = {
+			limit = { has_social_class = strata_samurai_low }
+			add = owner.modifier:country_strata_samurai_low_qualification_growth_mult
+			add = { value = owner.modifier:country_strata_samurai_low_qualification_growth_same_class_mult multiply = 0.125 }
+			add = { value = owner.modifier:country_strata_samurai_low_qualification_growth_other_class_mult multiply = 0.875 }
+		}
+		else_if = {
+			limit = { has_social_class = strata_religious }
+			add = owner.modifier:country_strata_religious_qualification_growth_mult
+			add = { value = owner.modifier:country_strata_religious_qualification_growth_same_class_mult multiply = 0.125 }
+			add = { value = owner.modifier:country_strata_religious_qualification_growth_other_class_mult multiply = 0.875 }
+		}
+		else_if = {
+			limit = { has_social_class = strata_commoners_townspeople }
+			add = owner.modifier:country_strata_commoners_townspeople_qualification_growth_mult
+			add = { value = owner.modifier:country_strata_commoners_townspeople_qualification_growth_same_class_mult multiply = 0.5 }
+			add = { value = owner.modifier:country_strata_commoners_townspeople_qualification_growth_other_class_mult multiply = 0.5 }
+		}
+		else_if = {
+			limit = { has_social_class = strata_commoners_peasants }
+			add = owner.modifier:country_strata_commoners_peasants_qualification_growth_mult
+			add = owner.modifier:country_strata_commoners_peasants_qualification_growth_other_class_mult
+		}
+		else_if = {
+			limit = { has_social_class = strata_outcastes }
+			add = owner.modifier:country_strata_outcastes_qualification_growth_mult
+			add = owner.modifier:country_strata_outcastes_qualification_growth_other_class_mult
+		}
 	}
 	else_if = {
-		limit = {
-			OR = {
-				has_law = law_type:law_religious_schools
-				has_law = law_type:law_private_schools
-			}
+		limit = { owner = { has_social_hierarchy = british_indian_caste_system } }
+		if = {
+			limit = { has_social_class = brahmins }
+			add = { value = owner.modifier:country_brahmins_qualification_growth_same_class_mult multiply = 0.375 }
+			add = { value = owner.modifier:country_brahmins_qualification_growth_other_class_mult multiply = 0.625 }
 		}
-		value = 1.1
+		else_if = {
+			limit = { has_social_class = kshatriyas }
+			add = owner.modifier:country_kshatriyas_qualification_growth_mult
+			add = { value = owner.modifier:country_kshatriyas_qualification_growth_same_class_mult multiply = 0.25 }
+			add = { value = owner.modifier:country_kshatriyas_qualification_growth_other_class_mult multiply = 0.75 }
+		}
+		else_if = {
+			limit = { has_social_class = vaishyas }
+			add = owner.modifier:country_vaishyas_qualification_growth_mult
+			add = { value = owner.modifier:country_vaishyas_qualification_growth_same_class_mult multiply = 0.25 }
+			add = { value = owner.modifier:country_vaishyas_qualification_growth_other_class_mult multiply = 0.75 }
+		}
+		else_if = {
+			limit = { has_social_class = shudras }
+			add = owner.modifier:country_shudras_qualification_growth_mult
+			add = { value = owner.modifier:country_shudras_qualification_growth_same_class_mult multiply = 0.125 }
+			add = { value = owner.modifier:country_shudras_qualification_growth_other_class_mult multiply = 0.875 }
+		}
+		else_if = {
+			limit = { has_social_class = dalit }
+			add = owner.modifier:country_dalit_qualification_growth_mult
+			add = owner.modifier:country_dalit_qualification_growth_other_class_mult
+		}
+	}
+	if = {
+		limit = { pop_acceptance < acceptance_status_2 }
+		multiply = { value = 1 add = owner.modifier:country_qualification_growth_violent_hostility_mult }
+	}
+	else_if = {
+		limit = { pop_acceptance < acceptance_status_3 }
+		multiply = { value = 1 add = owner.modifier:country_qualification_growth_cultural_erasure_mult }
+	}
+	else_if = {
+		limit = { pop_acceptance < acceptance_status_4 }
+		multiply = { value = 1 add = owner.modifier:country_qualification_growth_open_prejudice_mult }
+	}
+	else_if = {
+		limit = { pop_acceptance < acceptance_status_5 }
+		multiply = { value = 1 add = owner.modifier:country_qualification_growth_second_rate_citizen_mult }
+	}
+	else = {
+		multiply = { value = 1 add = owner.modifier:country_qualification_growth_full_acceptance_mult }
+	}
+	min = 0
+}
+
+# State scope: the share of the state's workers who are new this year, from the census's last count: a fifth of the people
+# aged 15 to 19 over everyone of working age.
+te_demog_sk_entry = {
+	value = te_demog_k_sk_entry
+	if = {
+		limit = {
+			has_variable = te_dg_bf3
+			has_variable = te_dg_bm3
+			has_variable = te_dg_people
+			has_variable = te_dg_wa_share
+			var:te_dg_people > 0
+			var:te_dg_wa_share > 0
+		}
+		value = var:te_dg_bf3
+		add = var:te_dg_bm3
+		divide = 5
+		divide = { value = var:te_dg_people multiply = var:te_dg_wa_share min = 1 }
+		min = te_demog_k_sk_entry_min
+		max = te_demog_k_sk_entry_max
 	}
 }
 
-# Country scope: each profession's bar (how much potential its training asks for), 1 at the start. Aristocrats' rises
-# 1.6x with each of its technologies, clergymen's and capitalists' by a step; the others stay at 1.
-te_demog_sk_bar_academics = 1
-te_demog_sk_bar_aristocrats = {
-	value = 1
-	if = { limit = { has_technology_researched = enclosure } multiply = 1.6 }
-	if = { limit = { has_technology_researched = intensive_agriculture } multiply = 1.6 }
-	if = { limit = { has_technology_researched = egalitarianism } multiply = 1.6 }
-	if = { limit = { has_technology_researched = human_rights } multiply = 1.6 }
-	if = { limit = { has_technology_researched = mechanized_farming } multiply = 1.6 }
-	if = { limit = { has_technology_researched = macroeconomics } multiply = 1.6 }
-	if = { limit = { has_technology_researched = keynesian_economics } multiply = 1.6 }
-	if = { limit = { has_technology_researched = civil_rights_movement } multiply = 1.6 }
-	if = { limit = { has_technology_researched = universal_basic_income } multiply = 1.6 }
-	if = { limit = { has_technology_researched = telemedicine } multiply = 1.6 }
-	if = { limit = { has_technology_researched = universal_digital_identity } multiply = 1.6 }
-	if = { limit = { has_technology_researched = personalized_medicine } multiply = 1.6 }
-	if = { limit = { has_technology_researched = post_work_society } multiply = 1.6 }
-}
-te_demog_sk_bar_bureaucrats = 1
-te_demog_sk_bar_capitalists = {
-	value = 1
-	if = { limit = { has_technology_researched = stock_exchange } add = 0.3 }
-	if = { limit = { has_technology_researched = joint_stock_companies } add = 0.3 }
-	if = { limit = { has_technology_researched = investment_banks } add = 0.3 }
-	if = { limit = { has_technology_researched = corporate_management } add = 0.3 }
-	if = { limit = { has_technology_researched = modern_financial_instruments } add = 0.3 }
-	if = { limit = { has_technology_researched = consumer_credit } add = 0.3 }
-	if = { limit = { has_technology_researched = containerization } add = 0.3 }
-	if = { limit = { has_technology_researched = globalization } add = 0.3 }
-	if = { limit = { has_technology_researched = internet_of_things } add = 0.3 }
-	if = { limit = { has_technology_researched = additive_manufacturing } add = 0.3 }
-	if = { limit = { has_technology_researched = ai_agents } add = 0.3 }
-	if = { limit = { has_technology_researched = smart_grids } add = 0.3 }
-	if = { limit = { has_technology_researched = orbital_manufacturing } add = 0.3 }
-}
-te_demog_sk_bar_clergymen = {
-	value = 1
-	if = { limit = { has_technology_researched = rationalism } add = 0.2 }
-	if = { limit = { has_technology_researched = psychiatry } add = 0.2 }
-	if = { limit = { has_technology_researched = philosophical_pragmatism } add = 0.2 }
-	if = { limit = { has_technology_researched = film } add = 0.2 }
-	if = { limit = { has_technology_researched = mass_propaganda } add = 0.2 }
-	if = { limit = { has_technology_researched = mass_media } add = 0.2 }
-	if = { limit = { has_technology_researched = pop_culture } add = 0.2 }
-	if = { limit = { has_technology_researched = social_media } add = 0.2 }
-}
-te_demog_sk_bar_clerks = 1
-te_demog_sk_bar_engineers = 1
-te_demog_sk_bar_farmers = 1
-te_demog_sk_bar_machinists = 1
-te_demog_sk_bar_officers = 1
-te_demog_sk_bar_shopkeepers = 1
-
-# Country scope: each profession's technology multiplier on training, 1 at the start. Academics' jobs grow about 60x
-# from 1899 to the 2000s, so their training grows 1.7x with each of their technologies (at most 1.7^10, since the last
-# technologies are guesses no save has held yet); officers' and bureaucrats' 1.1x.
-te_demog_sk_mult_academics = {
-	value = 1
-	if = { limit = { has_technology_researched = academia } multiply = 1.7 }
-	if = { limit = { has_technology_researched = empiricism } multiply = 1.7 }
-	if = { limit = { has_technology_researched = philosophical_pragmatism } multiply = 1.7 }
-	if = { limit = { has_technology_researched = psychoanalysis } multiply = 1.7 }
-	if = { limit = { has_technology_researched = analytical_philosophy } multiply = 1.7 }
-	if = { limit = { has_technology_researched = computing_machines } multiply = 1.7 }
-	if = { limit = { has_technology_researched = mainframe_computers } multiply = 1.7 }
-	if = { limit = { has_technology_researched = knowledge_economy } multiply = 1.7 }
-	if = { limit = { has_technology_researched = machine_learning } multiply = 1.7 }
-	if = { limit = { has_technology_researched = generative_ai } multiply = 1.7 }
-	if = { limit = { has_technology_researched = ai_tutors } multiply = 1.7 }
-	if = { limit = { has_technology_researched = self_driving_laboratories } multiply = 1.7 }
-	if = { limit = { has_technology_researched = artificial_intelligence } multiply = 1.7 }
-	max = 201.6
-}
-te_demog_sk_mult_aristocrats = 1
-te_demog_sk_mult_bureaucrats = {
-	value = 1
-	if = { limit = { has_technology_researched = tech_bureaucracy } multiply = 1.1 }
-	if = { limit = { has_technology_researched = central_archives } multiply = 1.1 }
-	if = { limit = { has_technology_researched = identification_documents } multiply = 1.1 }
-	if = { limit = { has_technology_researched = central_planning } multiply = 1.1 }
-	if = { limit = { has_technology_researched = mass_surveillance } multiply = 1.1 }
-	if = { limit = { has_technology_researched = intergovernmental_organizations } multiply = 1.1 }
-	if = { limit = { has_technology_researched = computer_networks } multiply = 1.1 }
-	if = { limit = { has_technology_researched = cybersecurity } multiply = 1.1 }
-}
-te_demog_sk_mult_capitalists = 1
-te_demog_sk_mult_clergymen = 1
-te_demog_sk_mult_clerks = 1
-te_demog_sk_mult_engineers = 1
-te_demog_sk_mult_farmers = 1
-te_demog_sk_mult_machinists = 1
-te_demog_sk_mult_officers = {
-	value = 1
-	if = { limit = { has_technology_researched = military_drill } multiply = 1.1 }
-	if = { limit = { has_technology_researched = general_staff } multiply = 1.1 }
-	if = { limit = { has_technology_researched = military_statistics } multiply = 1.1 }
-	if = { limit = { has_technology_researched = wargaming } multiply = 1.1 }
-	if = { limit = { has_technology_researched = nco_training } multiply = 1.1 }
-	if = { limit = { has_technology_researched = combined_arms } multiply = 1.1 }
-	if = { limit = { has_technology_researched = predictive_logistics } multiply = 1.1 }
-	if = { limit = { has_technology_researched = network_centric_warfare } multiply = 1.1 }
-	if = { limit = { has_technology_researched = jadc2 } multiply = 1.1 }
-	if = { limit = { has_technology_researched = electronic_warfare } multiply = 1.1 }
-	if = { limit = { has_technology_researched = autonomous_weapons } multiply = 1.1 }
-	if = { limit = { has_technology_researched = swarm_technology } multiply = 1.1 }
-	if = { limit = { has_technology_researched = bioenhanced_soldiers } multiply = 1.1 }
-}
-te_demog_sk_mult_shopkeepers = 1
-
-# Pop scope: a pop's potential for each profession: vanilla's qualifications formula from common/pop_types (the
+# Pop scope: a pop's potential for each profession, which shares the hand-out: vanilla's qualifications formula from common/pop_types (the
 # engine's growth a month is this x 0.0003 x workforce), copied whole, with two changes: clergymen's religion test reads
 # the pop through PREV (its ROOT is the pop in common/pop_types, the state here), and aristocrats' wealth gate is 10, not
 # 15 (the twin: at 15 almost nobody qualifies before 1900). test_demog_skills.py holds them to vanilla_parsed.
