@@ -20,6 +20,8 @@ te_demog_k_sk_entry_max = 0.06
 te_demog_k_sk_floor = 0.005
 # The potential at which a pop gets half the most weight in the hand-out.
 te_demog_k_sk_half = 5
+# The most a state's production methods may add to a level, as a share of it: the highest rise any one method asks.
+te_demog_k_sk_need_max = 3
 
 # ---- What trains each skill ----------------------------------------------------------------------------------------
 # Coefficients on the features te_demog_sk_walk_pop sums: lit_all the literacy above 20%, lit_acc the same in pops the state
@@ -46,8 +48,8 @@ te_demog_k_sk_c_command_wealth_acc = 0.07
 # ---- What each profession asks -------------------------------------------------------------------------------------
 # Weights over the skills, which add up to 1, and the 1836 level: how much skill per person full training takes. The levels
 # are fitted so 1836 has the qualified people vanilla starts with; clergymen's is looser than the fit, and aristocrats' is
-# set so that they never run short. Production methods add to a level (state_skill_need_<profession>_add,
-# te_demog_sk_prof). A pair missing here is a weight of 0, and no call names it.
+# set so that they never run short. Production methods and technologies raise a level
+# (state_skill_need_<profession>_add, state_skill_level_<profession>_mult; te_demog_sk_prof). A pair missing here is a weight of 0, and no call names it.
 te_demog_k_sk_l_academics = 2.85
 te_demog_k_sk_w_academics_letters = 0.3
 te_demog_k_sk_w_academics_science = 0.7

@@ -22,6 +22,12 @@
 # Army Logistics Center (pmg_army_logistics_center): vanilla's pm_basic_army_logistics_center is 60 laborers,
 # 30 bureaucrats and 10 officers a level.
 pm_computerized_logistics = {
+	state_modifiers = {
+		workforce_scaled = {
+			state_skill_need_officers_add = 1.80 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+		}
+	}
+
 	texture = "gfx/interface/icons/production_method_icons/cat_train_gold_p1.dds"
 	unlocking_technologies = {
 		guided_missiles
@@ -37,6 +43,12 @@ pm_computerized_logistics = {
 }
 
 pm_predictive_logistics = {
+	state_modifiers = {
+		workforce_scaled = {
+			state_skill_need_officers_add = 1.20 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+		}
+	}
+
 	texture = "gfx/interface/icons/production_method_icons/cat_train_gold_p2.dds"
 	unlocking_technologies = {
 		predictive_logistics
@@ -52,6 +64,12 @@ pm_predictive_logistics = {
 }
 
 pm_automated_supply_depots = {
+	state_modifiers = {
+		workforce_scaled = {
+			state_skill_need_officers_add = 1.40 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+		}
+	}
+
 	texture = "gfx/interface/icons/production_method_icons/cat_train_gold_p3.dds"
 	unlocking_technologies = {
 		hypersonic_weapons
@@ -67,6 +85,12 @@ pm_automated_supply_depots = {
 }
 
 pm_autonomous_supply_chains = {
+	state_modifiers = {
+		workforce_scaled = {
+			state_skill_need_officers_add = 1.60 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+		}
+	}
+
 	texture = "gfx/interface/icons/production_method_icons/cat_train_gold_p4.dds"
 	unlocking_technologies = {
 		compact_fusion_reactors
@@ -85,6 +109,12 @@ pm_autonomous_supply_chains = {
 # comes late, with Artificial Intelligence (era 12): ships run largely by machines, a crew of 300 doing the work of
 # 1,000 (the owner, 2026-12-19).
 pm_autonomous_ship_crews = {
+	state_modifiers = {
+		workforce_scaled = {
+			state_skill_need_officers_add = 48.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+		}
+	}
+
 	texture = "gfx/interface/icons/production_method_icons/cat_ship_gold_p1.dds"
 	unlocking_technologies = {
 		artificial_intelligence

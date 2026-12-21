@@ -900,6 +900,13 @@ pop's qualifications tooltip reads Set each quarter from the state's skills
 (Demographics). Engineers draw mostly on Science, so a country that wants
 industry late in the game needs schools long before.
 
+Modern work asks for more. Later production methods raise the level for academics,
+bureaucrats, officers, clerks, machinists and shopkeepers, by the figure they list as
+Skill Needed, and a few technologies add 5% or 10% across the country. Government
+Administrations on Internet Communications need bureaucrats four times as skilled as
+in 1836, so your schools have to keep up with your upgrades. A state still on older
+methods keeps the lower level. Engineers' level never rises.
+
 With Old Age Pension, you choose the pension age with five buttons on the
 Demographics tab. A setting holds for five years once chosen, and the AI picks
 its own with the same considerations: a heavy bill or debt toward Raised or

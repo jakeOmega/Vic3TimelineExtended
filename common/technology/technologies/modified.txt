@@ -85,6 +85,7 @@ INJECT:investment_banks = {
 
 INJECT:mass_surveillance = {
 	modifier = {
+		state_skill_level_bureaucrats_mult = 0.1
 		country_mass_surveillance_pb_principles_bool = yes
 		country_legislative_override_capacity_add = 1
 		# Private Actors (P5 of the play-test notes of 2026-12-03, the owner's P-e: "As the table"): surveillance finds

@@ -287,15 +287,15 @@ te_demog_sk_add_weight = {
 	change_local_variable = { name = te_sk_qt_$P$ add = { value = local_var:te_sk_t_$A$ multiply = te_demog_k_sk_w_$P$_$A$ } }
 }
 
-# THIS = a state, from te_demog_sk_walk_store: profession $P$'s level (its 1836 level plus what the state's production
-# methods add, averaged over the people employed in it), the share of the workforce trained for it, and the figures the
+# THIS = a state, from te_demog_sk_walk_store: profession $P$'s level (its 1836 level x 1 + the technologies' rise x 1
+# + the production methods' rise, averaged over the people employed in it), the share of the workforce trained for it, and the figures the
 # Skills section shows. A production method's workforce_scaled state_skill_need_<profession>_add is the profession's jobs a
-# level x the rise it asks of each.
+# level x the rise it asks of each (scripts/generators/gen_skill_levels.py).
 te_demog_sk_prof = {
-	set_local_variable = { name = te_sk_l value = te_demog_k_sk_l_$P$ }
+	set_local_variable = { name = te_sk_l value = { value = 1 add = modifier:state_skill_level_$P$_mult multiply = te_demog_k_sk_l_$P$ } }
 	if = {
 		limit = { local_var:te_sk_emp_$P$ > 0 }
-		change_local_variable = { name = te_sk_l add = { value = modifier:state_skill_need_$P$_add divide = { value = local_var:te_sk_emp_$P$ min = 1 } } }
+		change_local_variable = { name = te_sk_l multiply = { value = modifier:state_skill_need_$P$_add divide = { value = local_var:te_sk_emp_$P$ min = 1 } max = te_demog_k_sk_need_max add = 1 } }
 	}
 	set_local_variable = { name = te_sk_q value = { value = local_var:te_sk_q_$P$ divide = { value = local_var:te_sk_l min = 0.1 } max = 1 } }
 	set_local_variable = { name = te_sk_tr value = { value = local_var:te_sk_q multiply = local_var:te_sk_w } }

@@ -103,3 +103,11 @@ INJECT:malaria_prevention = {
 		state_malaria_control_add = 1
 	}
 }
+
+# What a profession's workers must know rises a little with these technologies, everywhere in the country (the census's
+# skill levels, te_demog_sk_prof). Mass Surveillance (modified.txt) and the mod's own technologies carry theirs in place.
+INJECT:identification_documents = {
+	modifier = {
+		state_skill_level_bureaucrats_mult = 0.1
+	}
+}

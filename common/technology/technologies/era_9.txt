@@ -292,6 +292,7 @@ network_centric_warfare = {
 	category = military
 
 	modifier = {
+		state_skill_level_officers_mult = 0.1
 		country_weekly_innovation_max_add = 100
 		state_building_barrack_max_level_add = 50
 		country_ncw_pb_principles_bool = yes
@@ -517,6 +518,8 @@ knowledge_economy = {
 	}
 
 	modifier = {
+		state_skill_level_academics_mult = 0.1
+		state_skill_level_clerks_mult = 0.05
 		# monetary policy: structural premium (monetary_policy_design.md §7.5, re-homed and resized 2026-09-20)
 		country_credit_standing_add = -0.003
 		country_weekly_innovation_max_add = 100
@@ -669,6 +672,7 @@ cybersecurity = {
 	}
 
 	modifier = {
+		state_skill_level_bureaucrats_mult = 0.1
 		building_network_infrastructure_throughput_add = 0.1
 		country_institution_home_affairs_max_investment_add = 1
 		country_voting_power_mult = 0.1

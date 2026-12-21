@@ -44,7 +44,7 @@ state_skill_command_training_mult = {
 }
 # Skill needed: a production method's rise in what a profession asks (te_demog_sk_prof), carried workforce_scaled in its
 # state_modifiers as the profession's jobs a level x the rise it asks of each worker. The census divides the state's sum by
-# the people employed in the profession. No production method carries one yet: the list of rises is the design's next step.
+# the people employed in the profession. scripts/generators/gen_skill_levels.py writes them.
 state_skill_need_academics_add = {
 	color = bad
 	decimals = 0
@@ -97,6 +97,73 @@ state_skill_need_officers_add = {
 }
 state_skill_need_shopkeepers_add = {
 	color = bad
+	decimals = 0
+	script_only = yes
+}
+# Skill level: a technology's rise in what a profession asks, everywhere in the country.
+state_skill_level_academics_mult = {
+	color = bad
+	percent = yes
+	decimals = 0
+	script_only = yes
+}
+state_skill_level_aristocrats_mult = {
+	color = bad
+	percent = yes
+	decimals = 0
+	script_only = yes
+}
+state_skill_level_bureaucrats_mult = {
+	color = bad
+	percent = yes
+	decimals = 0
+	script_only = yes
+}
+state_skill_level_capitalists_mult = {
+	color = bad
+	percent = yes
+	decimals = 0
+	script_only = yes
+}
+state_skill_level_clergymen_mult = {
+	color = bad
+	percent = yes
+	decimals = 0
+	script_only = yes
+}
+state_skill_level_clerks_mult = {
+	color = bad
+	percent = yes
+	decimals = 0
+	script_only = yes
+}
+state_skill_level_engineers_mult = {
+	color = bad
+	percent = yes
+	decimals = 0
+	script_only = yes
+}
+state_skill_level_farmers_mult = {
+	color = bad
+	percent = yes
+	decimals = 0
+	script_only = yes
+}
+state_skill_level_machinists_mult = {
+	color = bad
+	percent = yes
+	decimals = 0
+	script_only = yes
+}
+state_skill_level_officers_mult = {
+	color = bad
+	percent = yes
+	decimals = 0
+	script_only = yes
+}
+state_skill_level_shopkeepers_mult = {
+	color = bad
+	percent = yes
 	decimals = 0
 	script_only = yes
 }

@@ -4874,6 +4874,7 @@ pm_national_labs = {
 
 	state_modifiers = {
 		workforce_scaled = {
+			state_skill_need_academics_add = 660.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
 			state_pop_qualifications_mult = 0.3
 		}
 	}
@@ -4920,6 +4921,8 @@ pm_academic_computing = {
 
 	state_modifiers = {
 		workforce_scaled = {
+			state_skill_need_clerks_add = 60.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+			state_skill_need_academics_add = 1440.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
 			state_pop_qualifications_mult = 0.3
 		}
 	}
@@ -4967,6 +4970,7 @@ pm_ai_assisted_research = {
 
 	state_modifiers = {
 		workforce_scaled = {
+			state_skill_need_academics_add = 1320.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
 			state_pop_qualifications_mult = 0.4
 		}
 	}
@@ -5201,6 +5205,9 @@ pm_department_stores = {
 
 	state_modifiers = {
 		workforce_scaled = {
+			state_skill_need_shopkeepers_add = 480.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+			state_skill_need_clerks_add = 762.50 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+			state_skill_need_academics_add = 225.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
 			state_trade_capacity_add = 0.01
 			state_pollution_generation_add = 1
 		}
@@ -5252,6 +5259,9 @@ pm_shopping_malls = {
 
 	state_modifiers = {
 		workforce_scaled = {
+			state_skill_need_shopkeepers_add = 780.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+			state_skill_need_clerks_add = 1462.50 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+			state_skill_need_academics_add = 675.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
 			state_trade_capacity_add = 0.02
 			state_pollution_generation_add = 2
 		}
@@ -5303,6 +5313,9 @@ pm_e-commerce = {
 
 	state_modifiers = {
 		workforce_scaled = {
+			state_skill_need_shopkeepers_add = 200.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+			state_skill_need_clerks_add = 1608.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+			state_skill_need_academics_add = 1155.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
 			state_trade_capacity_add = 0.04
 			state_pollution_generation_add = 3
 		}
@@ -5360,6 +5373,8 @@ pm_drone_delivery_systems = {
 
 	state_modifiers = {
 		workforce_scaled = {
+			state_skill_need_clerks_add = 135.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+			state_skill_need_academics_add = 1800.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
 			state_trade_capacity_add = 0.08
 			state_pollution_generation_add = 2
 		}
@@ -5591,6 +5606,8 @@ pm_teletype_communications = {
 
 	state_modifiers = {
 		workforce_scaled = {
+			state_skill_need_clerks_add = 70.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+			state_skill_need_bureaucrats_add = 1998.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
 			state_tax_capacity_add = 55
 		}
 	}
@@ -5632,6 +5649,8 @@ pm_internet_communications = {
 
 	state_modifiers = {
 		workforce_scaled = {
+			state_skill_need_clerks_add = 80.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+			state_skill_need_bureaucrats_add = 3300.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
 			state_tax_capacity_add = 70
 		}
 	}
@@ -6801,6 +6820,12 @@ pm_continuous_casting = {
 }
 
 pm_computerized_process_control = {
+	state_modifiers = {
+		workforce_scaled = {
+			state_skill_need_machinists_add = 350.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+		}
+	}
+
 	texture = "gfx/interface/icons/production_method_icons/pm_computerized_process_control.dds"
 
 	unlocking_technologies = {
@@ -7177,6 +7202,12 @@ pm_mass_produced_packaged_food = {
 }
 
 pm_robotic_food_processing = {
+	state_modifiers = {
+		workforce_scaled = {
+			state_skill_need_shopkeepers_add = 120.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+		}
+	}
+
 	texture = "gfx/interface/icons/production_method_icons/pm_robotic_food_processing.dds"
 	is_hidden_when_unavailable = yes
 
@@ -7228,6 +7259,12 @@ pm_robotic_food_processing = {
 }
 
 pm_robotic_food_processing_synthesis = {
+	state_modifiers = {
+		workforce_scaled = {
+			state_skill_need_shopkeepers_add = 120.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+		}
+	}
+
 	texture = "gfx/interface/icons/production_method_icons/pm_robotic_food_processing.dds"
 	is_hidden_when_unavailable = yes
 
@@ -8948,6 +8985,7 @@ pm_continuous_processing = {
 
 	state_modifiers = {
 		workforce_scaled = {
+			state_skill_need_machinists_add = 70.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
 			state_pollution_generation_add = 2.5
 		}
 	}
@@ -8988,6 +9026,8 @@ pm_advanced_process_control = {
 
 	state_modifiers = {
 		workforce_scaled = {
+			state_skill_need_shopkeepers_add = 75.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+			state_skill_need_machinists_add = 90.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
 			state_pollution_generation_add = 5
 		}
 	}
@@ -9029,6 +9069,8 @@ pm_distributed_control_systems = {
 
 	state_modifiers = {
 		workforce_scaled = {
+			state_skill_need_shopkeepers_add = 50.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+			state_skill_need_machinists_add = 70.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
 			state_pollution_generation_add = 5
 		}
 	}
@@ -9199,6 +9241,8 @@ pm_advanced_process_control_explosives_factory = {
 
 	state_modifiers = {
 		workforce_scaled = {
+			state_skill_need_shopkeepers_add = 75.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+			state_skill_need_machinists_add = 90.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
 			state_pollution_generation_add = 5
 		}
 	}
@@ -9249,6 +9293,8 @@ pm_distributed_control_systems_explosives_factory = {
 
 	state_modifiers = {
 		workforce_scaled = {
+			state_skill_need_shopkeepers_add = 50.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+			state_skill_need_machinists_add = 70.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
 			state_pollution_generation_add = 5
 		}
 	}
@@ -11762,6 +11808,8 @@ pm_robotic_assembly_lines = {
 
 	state_modifiers = {
 		workforce_scaled = {
+			state_skill_need_shopkeepers_add = 250.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+			state_skill_need_machinists_add = 175.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
 			state_pollution_generation_add = 10
 		}
 	}
@@ -11806,6 +11854,7 @@ pm_intelligent_manufacturing_systems = {
 
 	state_modifiers = {
 		workforce_scaled = {
+			state_skill_need_shopkeepers_add = 125.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
 			state_pollution_generation_add = 5
 		}
 	}
@@ -12895,6 +12944,12 @@ pm_power_manual_operation = {
 }
 
 pm_power_centralized_control_systems = {
+	state_modifiers = {
+		workforce_scaled = {
+			state_skill_need_machinists_add = 47.25 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+		}
+	}
+
 	texture = "gfx/interface/icons/production_method_icons/pm_power_centralized_control_systems.dds"
 
 	unlocking_technologies = {
@@ -12925,6 +12980,12 @@ pm_power_centralized_control_systems = {
 }
 
 pm_power_integrated_smart_systems = {
+	state_modifiers = {
+		workforce_scaled = {
+			state_skill_need_machinists_add = 43.50 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+		}
+	}
+
 	texture = "gfx/interface/icons/production_method_icons/pm_power_integrated_smart_systems.dds"
 
 	unlocking_technologies = {
@@ -13979,6 +14040,8 @@ pm_advanced_assembly_lines_building_furniture_manufactory = {
 
 	state_modifiers = {
 		workforce_scaled = {
+			state_skill_need_shopkeepers_add = 525.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+			state_skill_need_machinists_add = 100.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
 			state_pollution_generation_add = 10
 		}
 	}
@@ -14031,6 +14094,7 @@ pm_advanced_assembly_lines_building_tooling_workshop = {
 
 	state_modifiers = {
 		workforce_scaled = {
+			state_skill_need_shopkeepers_add = 73.50 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
 			state_greenhouse_gas_emissions_add = 0.87 # AUTO-GENERATED: industrial emissions
 			state_pollution_generation_add = 10
 		}
@@ -14083,6 +14147,8 @@ pm_advanced_assembly_lines_building_motor_industry = {
 
 	state_modifiers = {
 		workforce_scaled = {
+			state_skill_need_shopkeepers_add = 75.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+			state_skill_need_machinists_add = 50.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
 			state_pollution_generation_add = 10
 		}
 	}
@@ -14124,6 +14190,8 @@ pm_advanced_assembly_lines_building_arms_industry = {
 
 	state_modifiers = {
 		workforce_scaled = {
+			state_skill_need_shopkeepers_add = 75.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+			state_skill_need_machinists_add = 25.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
 			state_greenhouse_gas_emissions_add = 0.87 # AUTO-GENERATED: industrial emissions
 			state_pollution_generation_add = 10
 		}
@@ -14177,6 +14245,7 @@ pm_advanced_assembly_lines_building_munition_plant = {
 
 	state_modifiers = {
 		workforce_scaled = {
+			state_skill_need_machinists_add = 100.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
 			state_greenhouse_gas_emissions_add = 0.87 # AUTO-GENERATED: industrial emissions
 			state_pollution_generation_add = 10
 		}
@@ -14221,6 +14290,7 @@ pm_robotic_assembly_lines_building_furniture_manufactory = {
 
 	state_modifiers = {
 		workforce_scaled = {
+			state_skill_need_shopkeepers_add = 875.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
 			state_pollution_generation_add = 10
 		}
 	}
@@ -14278,6 +14348,7 @@ pm_robotic_assembly_lines_building_tooling_workshop = {
 
 	state_modifiers = {
 		workforce_scaled = {
+			state_skill_need_shopkeepers_add = 20.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
 			state_greenhouse_gas_emissions_add = 0.87 # AUTO-GENERATED: industrial emissions
 			state_pollution_generation_add = 10
 		}
@@ -14336,6 +14407,8 @@ pm_robotic_assembly_lines_building_motor_industry = {
 
 	state_modifiers = {
 		workforce_scaled = {
+			state_skill_need_shopkeepers_add = 22.50 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+			state_skill_need_machinists_add = 87.50 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
 			state_pollution_generation_add = 10
 		}
 	}
@@ -14383,6 +14456,12 @@ pm_robotic_assembly_lines_building_motor_industry = {
 }
 
 pm_ai_managed_building_furniture_manufactory = {
+	state_modifiers = {
+		workforce_scaled = {
+			state_skill_need_shopkeepers_add = 1200.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+		}
+	}
+
 	texture = "gfx/interface/icons/production_method_icons/pm_ai_managed_building_furniture_manufactory.dds"
 
 
@@ -15176,6 +15255,13 @@ pm_customized_clothing = {
 }
 
 pm_textile_finishing_machinery = {
+	state_modifiers = {
+		workforce_scaled = {
+			state_skill_need_shopkeepers_add = 270.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+			state_skill_need_machinists_add = 100.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+		}
+	}
+
 	texture = "gfx/interface/icons/production_method_icons/assembly_lines.dds"
 
 	unlocking_technologies = {
@@ -15221,6 +15307,12 @@ pm_textile_finishing_machinery = {
 }
 
 pm_ai_managed_textile_factory = {
+	state_modifiers = {
+		workforce_scaled = {
+			state_skill_need_shopkeepers_add = 600.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+		}
+	}
+
 	texture = "gfx/interface/icons/production_method_icons/pm_ai_managed_textile_factory.dds"
 
 	unlocking_technologies = {
@@ -15324,6 +15416,8 @@ pm_automated_assembly_lines = {
 
 	state_modifiers = {
 		workforce_scaled = {
+			state_skill_need_shopkeepers_add = 105.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+			state_skill_need_machinists_add = 150.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
 			state_pollution_generation_add = 5
 		}
 	}
@@ -15365,6 +15459,8 @@ pm_cleanroom_fabs = {
 
 	state_modifiers = {
 		workforce_scaled = {
+			state_skill_need_shopkeepers_add = 75.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+			state_skill_need_machinists_add = 157.50 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
 			state_pollution_generation_add = 5
 		}
 	}
@@ -16535,6 +16631,8 @@ pm_centralized_traffic_control = {
 
 	state_modifiers = {
 		workforce_scaled = {
+			state_skill_need_machinists_add = 31.50 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+			state_skill_need_clerks_add = 11.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
 			state_greenhouse_gas_emissions_add = 1.39 # AUTO-GENERATED: industrial emissions
 			state_pollution_generation_add = 15
 		}
@@ -16578,6 +16676,8 @@ pm_containerized_cargo = {
 
 	state_modifiers = {
 		workforce_scaled = {
+			state_skill_need_machinists_add = 18.75 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+			state_skill_need_clerks_add = 26.25 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
 			state_greenhouse_gas_emissions_add = 1.39 # AUTO-GENERATED: industrial emissions
 			state_pollution_generation_add = 15
 		}
@@ -16622,6 +16722,8 @@ pm_automated_loading_and_unloading = {
 
 	state_modifiers = {
 		workforce_scaled = {
+			state_skill_need_machinists_add = 15.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+			state_skill_need_clerks_add = 15.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
 			state_greenhouse_gas_emissions_add = 1.39 # AUTO-GENERATED: industrial emissions
 			state_pollution_generation_add = 15
 		}
@@ -17030,6 +17132,7 @@ REPLACE:pm_modern_port = {
 			state_infrastructure_add = 5
 		}
 		workforce_scaled = {
+			state_skill_need_bureaucrats_add = 50.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
 			state_greenhouse_gas_emissions_add = 1.74 # AUTO-GENERATED: industrial emissions
 		}
 	}
@@ -17043,6 +17146,8 @@ pm_container_ports = {
 
 	state_modifiers = {
 		workforce_scaled = {
+			state_skill_need_machinists_add = 62.50 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+			state_skill_need_bureaucrats_add = 150.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
 			state_greenhouse_gas_emissions_add = 1.74 # AUTO-GENERATED: industrial emissions
 			state_pollution_generation_add = 20
 		}
@@ -17088,6 +17193,8 @@ pm_global_ports = {
 
 	state_modifiers = {
 		workforce_scaled = {
+			state_skill_need_machinists_add = 20.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+			state_skill_need_bureaucrats_add = 125.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
 			state_greenhouse_gas_emissions_add = 1.74 # AUTO-GENERATED: industrial emissions
 			state_pollution_generation_add = 20
 		}
@@ -18485,6 +18592,12 @@ pm_manual_production = {
 }
 
 pm_standardized_aerospace_production = {
+	state_modifiers = {
+		workforce_scaled = {
+			state_skill_need_machinists_add = 200.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+		}
+	}
+
 	texture = "gfx/interface/icons/production_method_icons/pm_standardized_aerospace_production.dds"
 
 	unlocking_technologies = {
@@ -18515,6 +18628,12 @@ pm_standardized_aerospace_production = {
 }
 
 pm_networked_control_systems = {
+	state_modifiers = {
+		workforce_scaled = {
+			state_skill_need_machinists_add = 140.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+		}
+	}
+
 	texture = "gfx/interface/icons/production_method_icons/pm_networked_control_systems.dds"
 
 	unlocking_technologies = {
@@ -18547,6 +18666,12 @@ pm_networked_control_systems = {
 }
 
 pm_robotic_assembly_handling = {
+	state_modifiers = {
+		workforce_scaled = {
+			state_skill_need_machinists_add = 35.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+		}
+	}
+
 	texture = "gfx/interface/icons/production_method_icons/pm_robotic_assembly_handling.dds"
 
 	unlocking_technologies = {
@@ -19359,6 +19484,9 @@ REPLACE:pm_steel_frame_buildings = {
 		unscaled = {
 			state_construction_mult = 0.075
 		}
+		workforce_scaled = {
+			state_skill_need_bureaucrats_add = 70.50 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+		}
 	}
 
 	building_modifiers = {
@@ -19452,6 +19580,9 @@ pm_reinforced_concrete_buildings = {
 		unscaled = {
 			state_construction_mult = 0.15
 		}
+		workforce_scaled = {
+			state_skill_need_bureaucrats_add = 200.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+		}
 	}
 
 	building_modifiers = {
@@ -19510,6 +19641,9 @@ pm_advanced_construction = {
 		unscaled = {
 			state_construction_mult = 0.2
 		}
+		workforce_scaled = {
+			state_skill_need_bureaucrats_add = 105.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+		}
 	}
 
 	building_modifiers = {
@@ -19556,6 +19690,9 @@ pm_nanomaterial_buildings = {
 	state_modifiers = {
 		unscaled = {
 			state_construction_mult = 0.25
+		}
+		workforce_scaled = {
+			state_skill_need_bureaucrats_add = 325.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
 		}
 	}
 
@@ -20245,6 +20382,13 @@ REPLACE:pm_financial_district_principle_divine_economics_2 = {
 }
 
 pm_electronic_brokerage = {
+	state_modifiers = {
+		workforce_scaled = {
+			state_skill_need_clerks_add = 4.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+			state_skill_need_academics_add = 10.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+		}
+	}
+
 	texture = "gfx/interface/icons/production_method_icons/pm_electronic_brokerage.dds"
 
 	unlocking_technologies = {
@@ -20278,6 +20422,12 @@ pm_electronic_brokerage = {
 }
 
 pm_digital_trading = {
+	state_modifiers = {
+		workforce_scaled = {
+			state_skill_need_academics_add = 7.50 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+		}
+	}
+
 	texture = "gfx/interface/icons/production_method_icons/pm_digital_trading.dds"
 
 	unlocking_technologies = {
@@ -20311,6 +20461,12 @@ pm_digital_trading = {
 }
 
 pm_automated_trading = {
+	state_modifiers = {
+		workforce_scaled = {
+			state_skill_need_academics_add = 10.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+		}
+	}
+
 	texture = "gfx/interface/icons/production_method_icons/pm_automated_trading.dds"
 
 	unlocking_technologies = {
@@ -21006,6 +21162,13 @@ REPLACE:pm_company_headquarter_principle_divine_economics_2_bureaucrats = {
 # clerks and academics a level fall to 60%, 40% and 20% of the category's base method, the
 # District's tier ratios, for the same goods.
 pm_company_headquarter_electronic_brokerage = {
+	state_modifiers = {
+		workforce_scaled = {
+			state_skill_need_clerks_add = 4.80 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+			state_skill_need_academics_add = 3.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+		}
+	}
+
 	texture = "gfx/interface/icons/production_method_icons/pm_electronic_brokerage.dds"
 	is_hidden_when_unavailable = yes
 
@@ -21049,6 +21212,13 @@ pm_company_headquarter_electronic_brokerage = {
 }
 
 pm_company_headquarter_electronic_brokerage_aristocrats = {
+	state_modifiers = {
+		workforce_scaled = {
+			state_skill_need_clerks_add = 4.80 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+			state_skill_need_academics_add = 3.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+		}
+	}
+
 	texture = "gfx/interface/icons/production_method_icons/pm_electronic_brokerage.dds"
 	is_hidden_when_unavailable = yes
 
@@ -21095,6 +21265,13 @@ pm_company_headquarter_electronic_brokerage_aristocrats = {
 }
 
 pm_company_headquarter_electronic_brokerage_shopkeepers = {
+	state_modifiers = {
+		workforce_scaled = {
+			state_skill_need_clerks_add = 2.40 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+			state_skill_need_academics_add = 3.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+		}
+	}
+
 	texture = "gfx/interface/icons/production_method_icons/pm_electronic_brokerage.dds"
 	is_hidden_when_unavailable = yes
 
@@ -21141,6 +21318,13 @@ pm_company_headquarter_electronic_brokerage_shopkeepers = {
 }
 
 pm_company_headquarter_electronic_brokerage_bureaucrats = {
+	state_modifiers = {
+		workforce_scaled = {
+			state_skill_need_clerks_add = 2.40 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+			state_skill_need_academics_add = 3.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+		}
+	}
+
 	texture = "gfx/interface/icons/production_method_icons/pm_electronic_brokerage.dds"
 	is_hidden_when_unavailable = yes
 
@@ -21187,6 +21371,13 @@ pm_company_headquarter_electronic_brokerage_bureaucrats = {
 }
 
 pm_company_headquarter_electronic_brokerage_academics = {
+	state_modifiers = {
+		workforce_scaled = {
+			state_skill_need_clerks_add = 3.60 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+			state_skill_need_academics_add = 25.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+		}
+	}
+
 	texture = "gfx/interface/icons/production_method_icons/pm_electronic_brokerage.dds"
 	is_hidden_when_unavailable = yes
 
@@ -21232,6 +21423,13 @@ pm_company_headquarter_electronic_brokerage_academics = {
 }
 
 pm_company_headquarter_digital_trading = {
+	state_modifiers = {
+		workforce_scaled = {
+			state_skill_need_clerks_add = 6.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+			state_skill_need_academics_add = 3.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+		}
+	}
+
 	texture = "gfx/interface/icons/production_method_icons/pm_digital_trading.dds"
 	is_hidden_when_unavailable = yes
 
@@ -21276,6 +21474,13 @@ pm_company_headquarter_digital_trading = {
 }
 
 pm_company_headquarter_digital_trading_aristocrats = {
+	state_modifiers = {
+		workforce_scaled = {
+			state_skill_need_clerks_add = 6.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+			state_skill_need_academics_add = 3.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+		}
+	}
+
 	texture = "gfx/interface/icons/production_method_icons/pm_digital_trading.dds"
 	is_hidden_when_unavailable = yes
 
@@ -21323,6 +21528,13 @@ pm_company_headquarter_digital_trading_aristocrats = {
 }
 
 pm_company_headquarter_digital_trading_shopkeepers = {
+	state_modifiers = {
+		workforce_scaled = {
+			state_skill_need_clerks_add = 3.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+			state_skill_need_academics_add = 3.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+		}
+	}
+
 	texture = "gfx/interface/icons/production_method_icons/pm_digital_trading.dds"
 	is_hidden_when_unavailable = yes
 
@@ -21370,6 +21582,13 @@ pm_company_headquarter_digital_trading_shopkeepers = {
 }
 
 pm_company_headquarter_digital_trading_bureaucrats = {
+	state_modifiers = {
+		workforce_scaled = {
+			state_skill_need_clerks_add = 3.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+			state_skill_need_academics_add = 3.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+		}
+	}
+
 	texture = "gfx/interface/icons/production_method_icons/pm_digital_trading.dds"
 	is_hidden_when_unavailable = yes
 
@@ -21417,6 +21636,13 @@ pm_company_headquarter_digital_trading_bureaucrats = {
 }
 
 pm_company_headquarter_digital_trading_academics = {
+	state_modifiers = {
+		workforce_scaled = {
+			state_skill_need_clerks_add = 4.50 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+			state_skill_need_academics_add = 37.50 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+		}
+	}
+
 	texture = "gfx/interface/icons/production_method_icons/pm_digital_trading.dds"
 	is_hidden_when_unavailable = yes
 
@@ -21463,6 +21689,13 @@ pm_company_headquarter_digital_trading_academics = {
 }
 
 pm_company_headquarter_automated_trading = {
+	state_modifiers = {
+		workforce_scaled = {
+			state_skill_need_clerks_add = 4.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+			state_skill_need_academics_add = 2.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+		}
+	}
+
 	texture = "gfx/interface/icons/production_method_icons/pm_automated_trading.dds"
 	is_hidden_when_unavailable = yes
 
@@ -21508,6 +21741,13 @@ pm_company_headquarter_automated_trading = {
 }
 
 pm_company_headquarter_automated_trading_aristocrats = {
+	state_modifiers = {
+		workforce_scaled = {
+			state_skill_need_clerks_add = 4.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+			state_skill_need_academics_add = 2.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+		}
+	}
+
 	texture = "gfx/interface/icons/production_method_icons/pm_automated_trading.dds"
 	is_hidden_when_unavailable = yes
 
@@ -21556,6 +21796,13 @@ pm_company_headquarter_automated_trading_aristocrats = {
 }
 
 pm_company_headquarter_automated_trading_shopkeepers = {
+	state_modifiers = {
+		workforce_scaled = {
+			state_skill_need_clerks_add = 2.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+			state_skill_need_academics_add = 2.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+		}
+	}
+
 	texture = "gfx/interface/icons/production_method_icons/pm_automated_trading.dds"
 	is_hidden_when_unavailable = yes
 
@@ -21604,6 +21851,13 @@ pm_company_headquarter_automated_trading_shopkeepers = {
 }
 
 pm_company_headquarter_automated_trading_bureaucrats = {
+	state_modifiers = {
+		workforce_scaled = {
+			state_skill_need_clerks_add = 2.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+			state_skill_need_academics_add = 2.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+		}
+	}
+
 	texture = "gfx/interface/icons/production_method_icons/pm_automated_trading.dds"
 	is_hidden_when_unavailable = yes
 
@@ -21652,6 +21906,13 @@ pm_company_headquarter_automated_trading_bureaucrats = {
 }
 
 pm_company_headquarter_automated_trading_academics = {
+	state_modifiers = {
+		workforce_scaled = {
+			state_skill_need_clerks_add = 3.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+			state_skill_need_academics_add = 50.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+		}
+	}
+
 	texture = "gfx/interface/icons/production_method_icons/pm_automated_trading.dds"
 	is_hidden_when_unavailable = yes
 
@@ -22947,6 +23208,7 @@ pm_trade_center_trade_quantity_advanced_1 = {
 			state_trade_quantity_mult = 2.0
 		}
 		workforce_scaled = {
+			state_skill_need_clerks_add = 160.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
 			state_weekly_trades_add = 1
 		}
 	}
@@ -22976,6 +23238,7 @@ pm_trade_center_trade_quantity_advanced_2 = {
 			state_trade_quantity_mult = 4.0
 		}
 		workforce_scaled = {
+			state_skill_need_clerks_add = 152.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
 			state_weekly_trades_add = 1
 		}
 	}
@@ -23005,6 +23268,7 @@ pm_trade_center_trade_quantity_advanced_3 = {
 			state_trade_quantity_mult = 8.0
 		}
 		workforce_scaled = {
+			state_skill_need_clerks_add = 91.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
 			state_weekly_trades_add = 1.5
 		}
 	}
