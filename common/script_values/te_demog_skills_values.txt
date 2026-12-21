@@ -35,6 +35,50 @@ te_demog_k_sk_c_machinists = 1
 te_demog_k_sk_c_officers = 0.00921
 te_demog_k_sk_c_shopkeepers = 1
 
+# Skill areas (spec docs/superpowers/specs/2026-12-21-skill-areas-design.md, build step 1): six areas, Letters, Science,
+# Mechanics, Crafts, Commerce and Command. Each profession has weights over the areas that add up to 1 (its shape)
+# and a level (its difficulty): one worker uses level x weight units of each area. First guesses, fixed in step 1;
+# technologies and laws move them from step 2. A pair missing here is a weight of 0 (no call names it).
+te_demog_k_sk_l_academics = 3
+te_demog_k_sk_w_academics_letters = 0.3
+te_demog_k_sk_w_academics_science = 0.7
+te_demog_k_sk_l_aristocrats = 1.5
+te_demog_k_sk_w_aristocrats_letters = 0.2
+te_demog_k_sk_w_aristocrats_commerce = 0.2
+te_demog_k_sk_w_aristocrats_command = 0.6
+te_demog_k_sk_l_bureaucrats = 1.5
+te_demog_k_sk_w_bureaucrats_letters = 0.8
+te_demog_k_sk_w_bureaucrats_commerce = 0.2
+te_demog_k_sk_l_capitalists = 2
+te_demog_k_sk_w_capitalists_letters = 0.1
+te_demog_k_sk_w_capitalists_commerce = 0.7
+te_demog_k_sk_w_capitalists_command = 0.2
+te_demog_k_sk_l_clergymen = 1.5
+te_demog_k_sk_w_clergymen_letters = 0.9
+te_demog_k_sk_w_clergymen_command = 0.1
+te_demog_k_sk_l_clerks = 1
+te_demog_k_sk_w_clerks_letters = 0.6
+te_demog_k_sk_w_clerks_science = 0.1
+te_demog_k_sk_w_clerks_commerce = 0.3
+te_demog_k_sk_l_engineers = 2
+te_demog_k_sk_w_engineers_science = 0.5
+te_demog_k_sk_w_engineers_mechanics = 0.5
+te_demog_k_sk_l_farmers = 0.3
+te_demog_k_sk_w_farmers_crafts = 0.7
+te_demog_k_sk_w_farmers_commerce = 0.3
+te_demog_k_sk_l_machinists = 0.5
+te_demog_k_sk_w_machinists_science = 0.1
+te_demog_k_sk_w_machinists_mechanics = 0.7
+te_demog_k_sk_w_machinists_crafts = 0.2
+te_demog_k_sk_l_officers = 2
+te_demog_k_sk_w_officers_letters = 0.2
+te_demog_k_sk_w_officers_science = 0.1
+te_demog_k_sk_w_officers_command = 0.7
+te_demog_k_sk_l_shopkeepers = 0.7
+te_demog_k_sk_w_shopkeepers_letters = 0.2
+te_demog_k_sk_w_shopkeepers_crafts = 0.3
+te_demog_k_sk_w_shopkeepers_commerce = 0.5
+
 # Country scope: the school law's factor on training (Public Schools and Compulsory Primary School 1.25, Religious and
 # Private Schools 1.1).
 te_demog_sk_school = {

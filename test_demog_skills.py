@@ -52,7 +52,8 @@ class TestPotentials(unittest.TestCase):
             for name in (f"te_demog_k_sk_c_{p}", f"te_demog_sk_bar_{p}", f"te_demog_sk_mult_{p}", f"te_demog_sk_pot_{p}"):
                 self.assertIn(name, values, name)
         text = EFFECTS.read_text(encoding="utf-8-sig")
-        for call in ("te_demog_sk_init_prof", "te_demog_sk_pop_prof", "te_demog_sk_store_prof", "te_demog_sk_country_prof"):
+        for call in ("te_demog_sk_init_prof", "te_demog_sk_pop_prof", "te_demog_sk_target_prof", "te_demog_sk_out_init",
+                     "te_demog_sk_out_prof", "te_demog_sk_country_prof"):
             self.assertEqual(sorted(re.findall(rf"{call} = \{{ P = (\w+) \}}", text)), PROFESSIONS, call)
 
     def test_potentials_are_vanillas_formulas(self):
@@ -140,17 +141,55 @@ class TestStepOne(unittest.TestCase):
 
     def test_the_start_year_seeds_at_the_base_games_start(self):
         text = EFFECTS.read_text(encoding="utf-8-sig")
-        body = text[text.index("\nte_demog_sk_store_prof = {"):]
+        body = text[text.index("\nte_demog_sk_store_area = {"):]
         body = body[:body.index("\n}\n")]
         first = body.index("te_demog_year <= te_demog_k_sk_fade_start")
-        self.assertLess(first, body.index("set_local_variable = { name = te_sk_h value = local_var:te_sk_t }"))
-        self.assertIn("value = local_var:te_sk_wf_$P$ add = local_var:te_sk_v_$P$", body)
+        self.assertLess(first, body.index("set_local_variable = { name = te_sk_h value = local_var:te_sk_tu_$A$ }"))
+        self.assertIn("set_local_variable = { name = te_sk_h value = local_var:te_sk_su_$A$ }", body)
+        target = text[text.index("\nte_demog_sk_target_prof = {"):]
+        self.assertIn("value = local_var:te_sk_wf_$P$ add = local_var:te_sk_v_$P$", target[:target.index("\n}\n")])
 
     def test_the_log_line_names_every_profession(self):
         line = re.search(r'debug_log = "(TE_INFO demog_skills[^"]*)"', EFFECTS.read_text(encoding="utf-8-sig")).group(1)
         for p in PROFESSIONS:
             self.assertIn(f"te_dg_sk_{p}", line)
             self.assertIn(f"te_dg_skr_{p}", line)
+        for a in AREAS:
+            self.assertIn(f"te_dg_sk_{a}", line)
+            self.assertIn(f"te_dg_skf_{a}", line)
+
+
+AREAS = ["letters", "science", "mechanics", "crafts", "commerce", "command"]
+
+
+def _mix():
+    """{profession: (level, {area: weight})} from the constants."""
+    k = _constants()
+    mix = {}
+    for p in PROFESSIONS:
+        mix[p] = (k[f"te_demog_k_sk_l_{p}"],
+                  {a: k[f"te_demog_k_sk_w_{p}_{a}"] for a in AREAS if f"te_demog_k_sk_w_{p}_{a}" in k})
+    return mix
+
+
+class TestAreas(unittest.TestCase):
+    def test_every_profession_has_a_level_and_weights_that_add_up_to_one(self):
+        for p, (level, w) in _mix().items():
+            self.assertGreater(level, 0, p)
+            self.assertAlmostEqual(sum(w.values()), 1, msg=p)
+            self.assertTrue(all(v > 0 for v in w.values()), p)
+
+    def test_every_area_is_used(self):
+        used = {a for _, w in _mix().values() for a in w}
+        self.assertEqual(sorted(used), sorted(AREAS))
+
+    def test_the_pair_calls_match_the_weights(self):
+        text = EFFECTS.read_text(encoding="utf-8-sig")
+        pairs = sorted((p, a) for p, (_, w) in _mix().items() for a in w)
+        for call in ("te_demog_sk_pair_units", "te_demog_sk_pair_share"):
+            self.assertEqual(sorted(re.findall(rf"{call} = \{{ P = (\w+) A = (\w+) \}}", text)), pairs, call)
+        for call in ("te_demog_sk_area_init", "te_demog_sk_store_area", "te_demog_sk_country_area"):
+            self.assertEqual(sorted(re.findall(rf"{call} = \{{ A = (\w+) \}}", text)), sorted(AREAS), call)
 
 
 def _constants():
@@ -159,9 +198,9 @@ def _constants():
             if k.startswith("te_demog_k_sk_") and isinstance(v[1], str)}
 
 
-def update(h, t, emp_share, mig=0.0, country=None, k=None, seed=None):
-    """The yearly stock update as te_demog_sk_store_prof does it; h None is a state new to the stock, which starts at
-    seed (the start year's: the profession's share plus vanilla's seeded outsiders) or else at t."""
+def update(h, t, used, mig=0.0, country=None, k=None, seed=None):
+    """One area's yearly stock update as te_demog_sk_store_area does it (units per worker); h None is a state new to
+    the stock, which starts at seed (the start year's) or else at the target t."""
     k = k or _constants()
     if h is None:
         h = t if seed is None else seed
@@ -170,43 +209,80 @@ def update(h, t, emp_share, mig=0.0, country=None, k=None, seed=None):
         h += (t - h) * rate
         if mig > 0 and country is not None:
             h += (country - h) * mig
-    return max(min(h, 1), emp_share)
+    return max(h, used)
 
 
-def outsiders(h, w, wf, emp, v, year, k=None):
-    k = k or _constants()
-    fade = min(max((k["te_demog_k_sk_fade_end"] - year)
-                   / (k["te_demog_k_sk_fade_end"] - k["te_demog_k_sk_fade_start"]), 0), 1)
-    return max(h * w - wf, emp * k["te_demog_k_sk_floor"], v * fade)
+def outsiders(h, w, prof, mix=None):
+    """Each profession's qualified outsiders before the floors, from the area stocks h (units per worker), the
+    workforce w and, per profession, (its workforce, its training share): free units shared by demand, as
+    te_demog_sk_store_area, te_demog_sk_pair_share and te_demog_sk_out_prof do it."""
+    mix = mix or _mix()
+    out = dict.fromkeys(prof, 0.0)
+    for a in AREAS:
+        lw = {p: mix[p][0] * mix[p][1].get(a, 0) for p in prof}
+        used = sum(lw[p] * prof[p][0] / w for p in prof)
+        free = max(h.get(a, 0) - used, 0) * w
+        dem = {p: prof[p][1] * w + prof[p][0] for p in prof}
+        den = max(sum(lw[p] * dem[p] for p in prof), 0.001)
+        for p in prof:
+            out[p] += free / den * dem[p] * mix[p][1].get(a, 0)
+    return out
+
+
+def targets(prof, w, mix=None):
+    """Each area's target, the level x weight units the professions' training shares add up to."""
+    mix = mix or _mix()
+    return {a: sum(mix[p][0] * mix[p][1].get(a, 0) * prof[p][1] for p in prof) for a in AREAS}
 
 
 class TestModel(unittest.TestCase):
     def test_seed_and_steps(self):
         self.assertAlmostEqual(update(None, 0.1, 0.01), 0.1)
-        # the start year seeds at the base game's start, not at the training share (Jake, 2026-12-21)
+        # the start year seeds at the base game's start, not at the target (Jake, 2026-12-21)
         self.assertAlmostEqual(update(None, 0.8, 0.01, seed=0.05), 0.05)
-        # below the training share, turnover and adults' training: 4.5% of the gap a year
+        # below the target, turnover and adults' training: 4.5% of the gap a year
         self.assertAlmostEqual(update(0.1, 0.2, 0.01), 0.1045)
         # above it, turnover only
         self.assertAlmostEqual(update(0.2, 0.1, 0.01), 0.1975)
-        # never below the profession's own share, never above 1
+        # never below the units its professions' workers use; units can pass 1
         self.assertAlmostEqual(update(0.01, 0.0, 0.05), 0.05)
-        self.assertAlmostEqual(update(1.0, 1.0, 0.0), 1.0)
+        self.assertAlmostEqual(update(2.0, 2.0, 0.0), 2.0)
 
     def test_half_life_is_a_working_generation(self):
-        """With the training share gone, the stock halves in about 27 years (turnover only)."""
+        """With the target gone, the stock halves in about 27 years (turnover only)."""
         h, years = 1.0, 0
         while h > 0.5:
             h, years = update(h, 0.0, 0.0), years + 1
         self.assertIn(years, range(26, 30))
 
-    def test_outsider_floors(self):
-        # 1836: vanilla's seed share of the outsiders holds the floor
-        self.assertAlmostEqual(outsiders(0.001, 1000, 1, 1, 50, 1836), 50)
-        self.assertAlmostEqual(outsiders(0.001, 1000, 1, 1, 50, 1868), 25)
-        # from 1900 only the stock and a twentieth of the employed
-        self.assertAlmostEqual(outsiders(0.001, 1000, 1, 100, 50, 1900), 5)
-        self.assertAlmostEqual(outsiders(0.1, 1000, 10, 10, 50, 1950), 90)
+    def test_one_profession_alone_gets_its_own_stock_back(self):
+        """Engineers alone, at their target: what step 1's own stock gave, h x W minus their workforce."""
+        prof = {"engineers": (100.0, 0.3)}
+        h = targets(prof, 10000)
+        out = outsiders(h, 10000, prof)
+        self.assertAlmostEqual(out["engineers"], 0.3 * 10000 - 100)
+
+    def test_shared_areas_are_not_counted_twice(self):
+        """Engineers and machinists share Science and Mechanics: the free units they get add up to what is free."""
+        prof = {"engineers": (100.0, 0.3), "machinists": (2000.0, 0.6)}
+        w = 10000
+        h = targets(prof, w)
+        out = outsiders(h, w, prof)
+        mix = _mix()
+        units = sum(mix[p][0] * out[p] for p in prof)
+        used = sum(mix[p][0] * prof[p][0] for p in prof)
+        free = sum(h[a] for a in AREAS) * w - used
+        self.assertAlmostEqual(units, free, delta=free * 1e-9)
+
+    def test_a_raised_level_takes_from_new_hires(self):
+        """The obsolescence rule: more units per worker already in the job leaves fewer free for outsiders."""
+        prof = {"engineers": (1000.0, 0.3)}
+        h = targets(prof, 10000)
+        mix = _mix()
+        before = outsiders(h, 10000, prof, mix)["engineers"]
+        raised = dict(mix)
+        raised["engineers"] = (mix["engineers"][0] * 1.5, mix["engineers"][1])
+        self.assertLess(outsiders(h, 10000, prof, raised)["engineers"], before)
 
 
 if __name__ == "__main__":

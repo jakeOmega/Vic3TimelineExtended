@@ -94,10 +94,11 @@ than one unit of Science per worker).
 - **Training target** t(a) is built like today's t: a cap C(a), the school law, `state_pop_qualifications_mult`, a
   technology multiplier, and the workforce-weighted mean of P / (P + K × bar). The yearly update, its turnover rates
   (2.5% of the gap, 4.5% when the target is above the stock) and the six-month guard are unchanged.
-- **Potential per area** (designer's call): P(a) for a pop is the weight-averaged vanilla potential of the professions
-  that use the area, P(a) = Σ_p w(p, a) × P(p) / Σ_p w(p, a). This keeps vanilla's literacy and wealth formulas as the
-  inputs (`te_demog_sk_pot_<p>`), so Science leans on literacy and Commerce on wealth as vanilla does, and adds no new
-  per-pop formula.
+- **Target per area** (designer's call, changed in build step 1): t(a) = Σ_p L(p) × w(p, a) × t(p), the units the
+  professions' own training shares add up to. This keeps step 1's calibration (C, bars, technology multipliers and
+  vanilla's potentials) whole, and a profession that alone uses its areas gets step 1's figures back. The levels in the
+  target are the base mix; from step 2, a technology or law that raises a level raises the units in use but not the
+  target, so the shortage it makes is lasting until the target is moved too.
 - **1836 seed** (designer's call): calibrate C(a) and the seed so the derived outsiders in §4.4 match vanilla's 60
   seeded months, profession by profession, as PR 2854 does now. The check is the same Belgium-1836 comparison.
 
@@ -107,7 +108,8 @@ than one unit of Science per worker).
    profession's workforce in the state, plus the production-method requirement R(a) (§4.6).
 2. **Free units.** F(a) = max(h(a) × W − used(a), 0).
 3. **Splitting free units** among the professions that use the area, so none are counted twice: s(p, a) =
-   L(p) × w(p, a) × D(p) / Σ_q L(q) × w(q, a) × D(q), where D(p) is the profession's demand (§4.6).
+   L(p) × w(p, a) × D(p) / Σ_q L(q) × w(q, a) × D(q), where D(p) is the profession's demand (§4.6). Build step 1
+   uses D(p) = its workforce plus t(p) × W, so a profession with no workers yet still has a claim.
 4. **Qualified outsiders.** Under the weighted average (designer's call, below), O(p) = Σ_a s(p, a) × F(a) / L(p). A
    profession short in one area still recruits, at a lower rate. Today's floors stay: at least 5% of E(p), and the early
    floor at vanilla's seed fading from 1836 to 1900.
@@ -198,7 +200,7 @@ build between steps 1 and 3 seeds the area stocks at their targets, as a save fr
 
 ## 6. The designer's calls
 
-- Area potential as the weight-averaged vanilla potential (§4.3).
+- An area's target as the sum of its professions' own training shares, in place of a per-area potential (§4.3).
 - Stock in units per worker, able to pass 1 (§4.3).
 - The weighted average rather than a minimum over areas (§4.4).
 - Methods add a requirement that uses the stock rather than tilting each profession's mix per state (§4.6). It is
