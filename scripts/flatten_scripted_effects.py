@@ -28,6 +28,7 @@ its call.
 from __future__ import annotations
 
 import argparse
+import os
 import re
 import sys
 from pathlib import Path
@@ -215,7 +216,12 @@ class Flattener:
         skipped: dict[str, str] = {}
         # Leaves first is not needed for correctness, but inlining callees before their callers keeps each body
         # move to one step. Sort by name for a stable output.
+        # VIC3_FLATTEN_LIMIT=N flattens only the first N it can, in name order: a bisect knob for a build that hangs.
+        limit = int(os.environ.get("VIC3_FLATTEN_LIMIT", "0") or 0)
         for name in sorted(defs):
+            if limit and len(done) >= limit:
+                skipped[name] = "past VIC3_FLATTEN_LIMIT"
+                continue
             reason = None
             if any(rx.match(name) for rx in built):
                 reason = "a built name could reach it"
