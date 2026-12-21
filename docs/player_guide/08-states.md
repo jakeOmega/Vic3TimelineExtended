@@ -383,7 +383,7 @@ the mod does the moving, a pop's panel doesn't show the base game's
 assimilation line for it. After the mod's yearly step has taken people from a
 pop, its Culture row shows an assimilation icon whose tooltip names the
 culture they join and how many people a year. Where the mod moves none of a
-pop's people, the icon shows greyed, and its tooltip gives the reason: an
+pop's people, the icon shows grayed, and its tooltip gives the reason: an
 unincorporated state, the pop's homeland, an acceptance too low for your
 Minority Rights law, slavery, Ethnostate, no Bodily Autonomy law that allows it,
 or something that brings the rate to zero. A culture new to a state starts 40
