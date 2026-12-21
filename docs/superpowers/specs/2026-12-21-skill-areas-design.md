@@ -70,10 +70,10 @@ state with nobody to spare still replaces about 2% of its workers a year.
 | Profession | 1836 level | Letters | Science | Mechanics | Crafts | Commerce | Command | Planned rise by the late game |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Academics | 2.85 | 0.3 | 0.7 | | | | | ×4 |
-| Aristocrats | 8 | 0.2 | | | | 0.2 | 0.6 | none |
+| Aristocrats | 1.5 | 0.2 | | | | 0.2 | 0.6 | none |
 | Bureaucrats | 1.58 | 0.8 | | | | 0.2 | | ×5 |
 | Capitalists | 17.89 | 0.1 | | | | 0.7 | 0.2 | none |
-| Clergymen | 1.6 | 0.9 | | | | | 0.1 | none |
+| Clergymen | 1.3 | 0.9 | | | | | 0.1 | none |
 | Clerks | 1.14 | 0.6 | 0.1 | | | 0.3 | | ×2 |
 | Engineers | 5.46 | | 0.7 | 0.3 | | | | none |
 | Farmers | 1.26 | | | | 0.7 | 0.3 | | none |
@@ -83,7 +83,8 @@ state with nobody to spare still replaces about 2% of its workers a year.
 
 The levels are not comparable across professions with different scarcity in vanilla: capitalists' high one says vanilla
 qualifies few. Clergymen's fitted level was 2.33, loosened because half the clergy's jobs sat in low-literacy states with
-nobody to spare in 1836.
+nobody to spare in 1836. The in-game check of 2026-12-21 still found too few of both in the serfdom and Edo countries
+(Tambov: 0.27 trained aristocrats and 0.92 clergymen per job at levels 8 and 1.6), so both came down to clear those.
 
 Training: schools +33% Science a level (×4 at level 9), Ministry of Science +5% Science, Ministry of Commerce +5% Commerce,
 Ministry of War +5% Command. The ministries' figures are first guesses.
@@ -117,7 +118,7 @@ Claude's, for the owner to overrule:
 - The citizenship laws' qualification modifiers count in m, with the caste and Edo laws', so those laws' tooltips stay true.
 - The caste and Edo multiplier is one number a pop (the mean over the eight professions that can run short), not one a
   profession.
-- Aristocrats' level is set so they never run short, and clergymen's to 1.6.
+- Aristocrats' level is set so they never run short, and clergymen's to 1.3.
 - e kept between 0.5% and 6%.
 
 ## 7. Open questions
