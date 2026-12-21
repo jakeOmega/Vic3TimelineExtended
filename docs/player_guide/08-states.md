@@ -885,12 +885,14 @@ rises with literacy, wealth and the other things that raise a pop's
 qualifications in the base game, with the school laws, with the state's
 qualifications modifiers. Technology trains more academics, officers and
 bureaucrats, and asks more of would-be aristocrats, clergymen and capitalists.
-The stock moves a little each year,
-so a state trains for new jobs over a generation rather than at once. Each
+In 1836 each state starts
+with the qualified people the base game would give it, and its stock then moves
+a little each year, so a state trains for new jobs over a generation rather
+than at once. Each
 quarter the census sets the pops' qualifications from it, in place of the
 game's monthly growth; a pop's qualifications tooltip then reads Set each
 quarter from the state's skills (Demographics). Until about 1900 a state keeps
-at least the qualified people the base game would start it with. Qualified
+at least that starting number. Qualified
 people stay scarce for the specialist jobs, so a new university or ministry may
 wait for trained staff.
 

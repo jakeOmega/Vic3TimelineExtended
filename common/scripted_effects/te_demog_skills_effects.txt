@@ -160,8 +160,20 @@ te_demog_sk_store_prof = {
 			max = 1
 		}
 	}
-	# a state new to the stock (the first census, a save from before it) starts at its training share
+	# a state new to the stock in the start year starts where the base game starts it, its profession plus vanilla's 60
+	# seeded months of qualified outsiders, and trains up from there (Jake, 2026-12-21); one new to it later (a save from
+	# before the stock) starts at its training share
 	if = {
+		limit = {
+			NOT = { has_variable = te_dg_sk_$P$ }
+			te_demog_year <= te_demog_k_sk_fade_start
+		}
+		set_local_variable = {
+			name = te_sk_h
+			value = { value = local_var:te_sk_wf_$P$ add = local_var:te_sk_v_$P$ divide = { value = local_var:te_sk_w min = 1 } }
+		}
+	}
+	else_if = {
 		limit = { NOT = { has_variable = te_dg_sk_$P$ } }
 		set_local_variable = { name = te_sk_h value = local_var:te_sk_t }
 	}
