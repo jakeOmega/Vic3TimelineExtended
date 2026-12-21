@@ -130,13 +130,25 @@ te_mil_ls_back_share = {
 }
 te_mil_sfm_n_g = { value = global_var:te_mil_sfm_n }
 te_mil_sfm_short_g = { value = global_var:te_mil_sfm_short }
-te_mil_trim_removed_g = { value = global_var:te_mil_trim_removed }
-te_mil_trim_regrown_g = { value = global_var:te_mil_trim_regrown }
-te_mil_trim_countries_g = { value = global_var:te_mil_trim_countries }
-te_mil_trim_regrown_share = {
-	value = te_mil_trim_regrown_g
+te_mil_churn_removed_g = { value = global_var:te_mil_churn_removed }
+te_mil_churn_g = { value = global_var:te_mil_churn }
+te_mil_churn_countries_g = { value = global_var:te_mil_churn_countries }
+te_mil_churn_share = {
+	value = te_mil_churn_g
 	divide = {
-		value = te_mil_trim_removed_g
+		value = te_mil_churn_removed_g
 		min = 1
+	}
+}
+
+# ---- Country scope, for the trim's TE_MIL_TRIM line ----
+
+te_mil_naval_last_removed_v = { value = var:te_mil_naval_last_removed }
+te_mil_naval_last_before_v = { value = var:te_mil_naval_last_before }
+te_mil_naval_rebuilt_v = {
+	value = 0
+	if = {
+		limit = { has_variable = te_mil_naval_rebuilt }
+		value = var:te_mil_naval_rebuilt
 	}
 }
