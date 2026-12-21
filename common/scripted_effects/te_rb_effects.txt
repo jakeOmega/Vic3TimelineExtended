@@ -2765,6 +2765,20 @@ te_rb_ca_row_copy = {
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_top1_s TO = te_pa_r_rb_top1_s }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_top2_s TO = te_pa_r_rb_top2_s }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_top3_s TO = te_pa_r_rb_top3_s }
+	# a group gone since the bloc's yearly refresh (its country left with no states, or annexed) shows nothing: comparing
+	# it below would log "Event target link 'var' returned an invalid object" (the 1836-1900 AI run, 2026-12-20)
+	if = {
+		limit = { has_variable = te_pa_r_rb_top1 NOT = { exists = var:te_pa_r_rb_top1 } }
+		remove_variable = te_pa_r_rb_top1
+	}
+	if = {
+		limit = { has_variable = te_pa_r_rb_top2 NOT = { exists = var:te_pa_r_rb_top2 } }
+		remove_variable = te_pa_r_rb_top2
+	}
+	if = {
+		limit = { has_variable = te_pa_r_rb_top3 NOT = { exists = var:te_pa_r_rb_top3 } }
+		remove_variable = te_pa_r_rb_top3
+	}
 	# a place that repeats the one above it shows once: a save from before te_rb_pol_top's count guard keeps the repeated
 	# group until its country's next yearly refresh, and the page reads this copy every month (Jake, 2026-12-14)
 	if = {

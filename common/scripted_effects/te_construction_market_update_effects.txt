@@ -186,7 +186,9 @@ te_construction_market_apply_per_site_modifier = {
 							is_under_construction = yes
 						}
 					}
-					owner = {
+					# ?=: a capital an annexation has just merged away still resolves for a day or two with no
+					# owner (the 1900-1932 AI run, 2026-12-20; scripting_best_practices.md, the absorbed state)
+					owner ?= {
 						any_scope_building = {
 							is_building_type = te_construction_market_site
 							state = {

@@ -123,6 +123,17 @@ class GeneratorTest(unittest.TestCase):
         self.assertFalse(any(g._LEADER_READ.search(line) for line in restated))
         self.assertEqual(g.unrestate(restated, "example_party"), vanilla)
 
+    def test_unguarded_ruler_reads_are_guarded(self):
+        """2026-12-20: vanilla's `owner = { ruler = { ... } }` in the anarchist and
+        communist parties' join weights logged `Event target link 'ruler' returned
+        an invalid object` for a country without a ruler."""
+        line = "\t\t\t\t\truler = {"
+        guarded = g.guard_leader_read(line)
+        self.assertEqual(guarded, "\t\t\t\t\truler ?= { " + g.RULER_GUARD_NOTE)
+        self.assertEqual(g.unguard_leader_read(guarded), line)
+        for other in ("\truler ?= { has_ideology = x }", "\tscope:ruler = {", "\towner.ruler = {", "\truler = { # a comment"):
+            self.assertEqual(g.guard_leader_read(other), other)
+
     def test_unrestate_inverts_the_insertions(self):
         kept = field_lines(VANILLA, "join_weight")
         self.assertEqual(g.unrestate(g.restate(kept, "example_party", descs=()), "example_party"), kept)
@@ -204,6 +215,8 @@ class CommittedFileTest(unittest.TestCase):
         """Vanilla's unguarded reads come out guarded (g.LEADER_GUARD_NOTE)."""
         self.assertEqual([line for line in self.text.splitlines() if g._LEADER_READ.search(line.split("#")[0])], [])
         self.assertIn(g.LEADER_GUARD_NOTE, self.text)
+        self.assertEqual([line for line in self.text.splitlines() if g._RULER_READ.search(line.split("#")[0])], [])
+        self.assertIn(g.RULER_GUARD_NOTE, self.text)
 
     def test_one_bom(self):
         self.assertTrue(self.raw.startswith(b"\xef\xbb\xbf"))

@@ -5,8 +5,8 @@
 # terms. An injected join_weight replaces vanilla's whole field, so leaving
 # vanilla's lines out would drop them. Vanilla's usa_two_party_system terms are
 # left out: amendment_first_past_the_post replaces them. Vanilla's unguarded
-# `leader = {` reads are restated `leader ?= {` (marked on the line). The zz_
-# prefix sorts this file after the vanilla files it injects into.
+# `leader = {` and `ruler = {` reads are restated `?= {` (marked on the
+# line). The zz_ prefix sorts this file after the vanilla files it injects into.
 
 INJECT:agrarian_party = {
 	join_weight = {
@@ -457,7 +457,7 @@ INJECT:anarchist_party = {
 				}
 				owner = {
 					has_law_or_variant = law_type:law_council_republic
-					ruler = {
+					ruler ?= { # ?= by the generator: vanilla reads the ruler unguarded
 						has_ideology = ideology:ideology_vanguardist
 					}
 				}
@@ -770,7 +770,7 @@ INJECT:communist_party = {
 				}
 				owner = {
 					has_law_or_variant = law_type:law_council_republic
-					ruler = {
+					ruler ?= { # ?= by the generator: vanilla reads the ruler unguarded
 						has_ideology = ideology:ideology_vanguardist
 					}
 				}
