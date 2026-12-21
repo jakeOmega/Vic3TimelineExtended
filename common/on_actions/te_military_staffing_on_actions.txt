@@ -23,7 +23,11 @@
 #   naval_crew_read              whether total_crew_needed reads (the trim leans on it, and skips a country whose
 #                                ships have crews while it reads 0)
 #   naval_sailors_from_modifier  whether crews come from the sailors' modifier, not from the staff's head count
-#   naval_trim_regrowth          whether the AI rebuilds the levels the trim removed
+#   naval_trim_churn             whether the trim keeps removing levels the AI built back since its last trim
+#                                (replaced naval_trim_regrowth, which counted every level gained after a trim, so a
+#                                fleet's growth read as the AI undoing the trim: BROKEN at regrown=280 removed=200 in
+#                                the owner's AI run of 1900-1932, where most of the growth followed fleets: Britain's
+#                                navy went from 6 to 68 ships and the US's from 22 to 58 by 1925)
 
 on_monthly_pulse_country = {
 	on_actions = {
@@ -55,22 +59,28 @@ te_mil_logistics_yearly = {
 	}
 }
 
-# Country scope: levels gained since the last trim count as regrown (naval_trim_regrowth). Levels lost (a war, a
-# state ceded) lower the mark.
+# Country scope: levels gained since the country's last trim (te_mil_naval_rebuilt, for naval_trim_churn). Levels
+# lost (a war, a state ceded) take from it first. A gain is not a fault by itself: a fleet that grows needs sailors.
+# It is churn only when the next trim takes those levels away again.
 te_mil_naval_regrowth_watch = {
 	trigger = {
 		has_variable = te_mil_naval_after_trim
 	}
 	effect = {
 		if = {
-			limit = { te_mil_naval_levels > var:te_mil_naval_after_trim }
-			change_global_variable = {
-				name = te_mil_trim_regrown
-				add = {
-					value = te_mil_naval_levels
-					subtract = var:te_mil_naval_after_trim
-				}
+			limit = { NOT = { has_variable = te_mil_naval_rebuilt } }
+			set_variable = { name = te_mil_naval_rebuilt value = 0 }
+		}
+		change_variable = {
+			name = te_mil_naval_rebuilt
+			add = {
+				value = te_mil_naval_levels
+				subtract = var:te_mil_naval_after_trim
 			}
+		}
+		if = {
+			limit = { var:te_mil_naval_rebuilt < 0 }
+			set_variable = { name = te_mil_naval_rebuilt value = 0 }
 		}
 		set_variable = { name = te_mil_naval_after_trim value = te_mil_naval_levels }
 	}
@@ -185,19 +195,36 @@ te_mil_naval_trim = {
 					subtract = local_var:te_mil_trim_removed
 				}
 			}
-			# naval_trim_regrowth's tally.
+			# naval_trim_churn's tally: of the levels this trim removed, those the country built since its last trim.
+			set_local_variable = { name = te_mil_trim_churn value = 0 }
 			if = {
-				limit = { NOT = { has_global_variable = te_mil_trim_removed } }
-				set_global_variable = { name = te_mil_trim_removed value = 0 }
-				set_global_variable = { name = te_mil_trim_regrown value = 0 }
-				set_global_variable = { name = te_mil_trim_countries value = 0 }
-				set_global_variable = { name = te_mil_trim_young days = 1095 }
+				limit = { has_variable = te_mil_naval_rebuilt }
+				set_local_variable = {
+					name = te_mil_trim_churn
+					value = {
+						value = var:te_mil_naval_rebuilt
+						max = local_var:te_mil_trim_removed
+					}
+				}
 			}
-			change_global_variable = { name = te_mil_trim_removed add = local_var:te_mil_trim_removed }
+			# The trim's line, from country variables (a loc string's ScriptValue is not known to see local ones).
+			set_variable = { name = te_mil_naval_last_removed value = local_var:te_mil_trim_removed }
+			set_variable = { name = te_mil_naval_last_before value = local_var:te_mil_trim_before }
+			debug_log = "TE_MIL_TRIM [THIS.GetCountry.GetTagName] removed=[THIS.ScriptValue('te_mil_naval_last_removed_v')|0] of=[THIS.ScriptValue('te_mil_naval_last_before_v')|0] rebuilt_since_last=[THIS.ScriptValue('te_mil_naval_rebuilt_v')|0] need=[THIS.ScriptValue('te_mil_crew_needed')|0] sailors=[THIS.ScriptValue('te_mil_sailors_provided')|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+			set_variable = { name = te_mil_naval_rebuilt value = 0 }
 			if = {
-				limit = { NOT = { has_variable = te_mil_naval_trimmed_once } }
-				set_variable = te_mil_naval_trimmed_once
-				change_global_variable = { name = te_mil_trim_countries add = 1 }
+				limit = { NOT = { has_global_variable = te_mil_churn_removed } }
+				set_global_variable = { name = te_mil_churn_removed value = 0 }
+				set_global_variable = { name = te_mil_churn value = 0 }
+				set_global_variable = { name = te_mil_churn_countries value = 0 }
+				set_global_variable = { name = te_mil_churn_young days = 1095 }
+			}
+			change_global_variable = { name = te_mil_churn_removed add = local_var:te_mil_trim_removed }
+			change_global_variable = { name = te_mil_churn add = local_var:te_mil_trim_churn }
+			if = {
+				limit = { NOT = { has_variable = te_mil_naval_churn_counted } }
+				set_variable = te_mil_naval_churn_counted
+				change_global_variable = { name = te_mil_churn_countries add = 1 }
 			}
 		}
 	}
@@ -303,27 +330,27 @@ te_mil_staff_selfcheck = {
 				}
 			}
 		}
-		# naval_trim_regrowth: three years after the first trim, once 200 levels have been removed.
+		# naval_trim_churn: three years after the first trim counted, once 200 levels have been removed.
 		if = {
 			limit = {
-				NOT = { has_global_variable = te_mil_trim_checked }
-				has_global_variable = te_mil_trim_removed
-				NOT = { has_global_variable = te_mil_trim_young }
-				global_var:te_mil_trim_removed >= 200
+				NOT = { has_global_variable = te_mil_churn_checked }
+				has_global_variable = te_mil_churn_removed
+				NOT = { has_global_variable = te_mil_churn_young }
+				global_var:te_mil_churn_removed >= 200
 			}
-			set_global_variable = te_mil_trim_checked
-			debug_log = "TE_SELF_CHECK START naval_trim_regrowth (the verdict line follows; none after this one means the engine dropped the templated line)"
+			set_global_variable = te_mil_churn_checked
+			debug_log = "TE_SELF_CHECK START naval_trim_churn (the verdict line follows; none after this one means the engine dropped the templated line)"
 			random_country = {
 				if = {
-					limit = { te_mil_trim_regrown_share < 0.25 }
-					debug_log = "TE_SELF_CHECK OK naval_trim_regrowth regrown=[SCOPE.ScriptValue('te_mil_trim_regrown_g')|0] removed=[SCOPE.ScriptValue('te_mil_trim_removed_g')|0] countries=[SCOPE.ScriptValue('te_mil_trim_countries_g')|0] date=[TimeKeeper.GetCurrentDate.GetString] (the AI rebuilt under a quarter of the Naval Administration levels the trim removed)"
+					limit = { te_mil_churn_share < 0.25 }
+					debug_log = "TE_SELF_CHECK OK naval_trim_churn churn=[SCOPE.ScriptValue('te_mil_churn_g')|0] removed=[SCOPE.ScriptValue('te_mil_churn_removed_g')|0] countries=[SCOPE.ScriptValue('te_mil_churn_countries_g')|0] date=[TimeKeeper.GetCurrentDate.GetString] (under a quarter of the Naval Administration levels the trim removed had been built since that country's last trim: the AI doesn't build back what the trim takes)"
 				}
 				else_if = {
-					limit = { te_mil_trim_regrown_share >= 0.5 }
-					debug_log = "TE_SELF_CHECK BROKEN naval_trim_regrowth regrown=[SCOPE.ScriptValue('te_mil_trim_regrown_g')|0] removed=[SCOPE.ScriptValue('te_mil_trim_removed_g')|0] countries=[SCOPE.ScriptValue('te_mil_trim_countries_g')|0] date=[TimeKeeper.GetCurrentDate.GetString] (the AI rebuilt half or more of the levels the trim removed: it pays to build what the trim takes; fallback: a larger keep or a slower trim, docs/testing/military-staffing-playtest.md)"
+					limit = { te_mil_churn_share >= 0.5 }
+					debug_log = "TE_SELF_CHECK BROKEN naval_trim_churn churn=[SCOPE.ScriptValue('te_mil_churn_g')|0] removed=[SCOPE.ScriptValue('te_mil_churn_removed_g')|0] countries=[SCOPE.ScriptValue('te_mil_churn_countries_g')|0] date=[TimeKeeper.GetCurrentDate.GetString] (half or more of the levels the trim removed had been built since that country's last trim: the AI builds back what the trim takes; the TE_MIL_TRIM lines name the countries; fallback: a larger keep or a slower trim, docs/testing/military-staffing-playtest.md)"
 				}
 				else = {
-					debug_log = "TE_SELF_CHECK NO_VERDICT naval_trim_regrowth regrown=[SCOPE.ScriptValue('te_mil_trim_regrown_g')|0] removed=[SCOPE.ScriptValue('te_mil_trim_removed_g')|0] countries=[SCOPE.ScriptValue('te_mil_trim_countries_g')|0] date=[TimeKeeper.GetCurrentDate.GetString] (the AI rebuilt a quarter to a half of the levels the trim removed, conquests included: read a save, docs/testing/military-staffing-playtest.md)"
+					debug_log = "TE_SELF_CHECK NO_VERDICT naval_trim_churn churn=[SCOPE.ScriptValue('te_mil_churn_g')|0] removed=[SCOPE.ScriptValue('te_mil_churn_removed_g')|0] countries=[SCOPE.ScriptValue('te_mil_churn_countries_g')|0] date=[TimeKeeper.GetCurrentDate.GetString] (a quarter to a half of the levels the trim removed had been built since that country's last trim, conquests included: read the TE_MIL_TRIM lines, docs/testing/military-staffing-playtest.md)"
 				}
 			}
 		}
