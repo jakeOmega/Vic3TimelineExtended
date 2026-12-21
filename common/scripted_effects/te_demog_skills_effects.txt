@@ -7,8 +7,9 @@
 #
 # Variables (state): te_dg_sk_<p> the stock (a share of the workforce), te_dg_skt_<p> the training share, te_dg_sko_<p>
 # the qualified outsiders (people trained for it but not in it), te_dg_ske_<p> its employed workforce, te_dg_sk_w the
-# state's non-slave workforce, te_dg_sk_year the year of the last update. Country: te_dg_sk_<p> the workforce-weighted
-# stock, te_dg_skr_<p> the qualified outsiders per employed worker.
+# state's non-slave workforce, te_dg_sk_year the year of the last update, te_dg_skr_<p> the outsiders per employed
+# worker, te_dg_skd_<p> the hand-out's divisor. Country: te_dg_sk_<p> the workforce-weighted stock, te_dg_skr_<p> the
+# qualified outsiders per employed worker, te_dg_sko_<p> and te_dg_ske_<p> their sums over the states.
 #
 # The sums ride the census's own pop walk (te_demog_work_walk_init, _pop, _store in te_demog_effects.txt), so they run
 # where the cohorts run (Full and Display only); the country's means close its census (te_demog_country_census).
@@ -205,6 +206,8 @@ te_demog_sk_store_prof = {
 	}
 	set_variable = { name = te_dg_sko_$P$ value = local_var:te_sk_o }
 	set_variable = { name = te_dg_skd_$P$ value = local_var:te_sk_d_$P$ }
+	# the Skills section's figure: qualified outsiders per employed worker
+	set_variable = { name = te_dg_skr_$P$ value = { value = local_var:te_sk_o divide = { value = local_var:te_sk_emp_$P$ min = 1 } } }
 }
 
 # THIS = a country, at the end of its census (te_demog_country_census): each profession's stock over its states,
@@ -252,6 +255,8 @@ te_demog_sk_country_prof = {
 	}
 	set_variable = { name = te_dg_sk_$P$ value = { value = local_var:te_sk_chw divide = { value = local_var:te_sk_cw min = 1 } } }
 	set_variable = { name = te_dg_skr_$P$ value = { value = local_var:te_sk_co divide = { value = local_var:te_sk_ce min = 1 } } }
+	set_variable = { name = te_dg_sko_$P$ value = local_var:te_sk_co }
+	set_variable = { name = te_dg_ske_$P$ value = local_var:te_sk_ce }
 }
 
 # ---- Step 2: the hand-out ------------------------------------------------------------------------------------------

@@ -58,6 +58,8 @@ types te_demographics_layout
 			### phase 3: shown once the country's late figures exist
 			te_demog_sec_longevity = {}
 			te_demog_sec_family = {}
+			### Skills (2026-12-21)
+			te_demog_sec_skills = {}
 			te_demog_sec_history = {}
 			te_demog_sec_wealth = {}
 			te_demog_sec_places = {}
@@ -108,6 +110,8 @@ types te_demographics_layout
 			blockoverride "column_3" {
 				te_demog_sec_causes = {}
 				te_demog_sec_family = {}
+				### Skills (2026-12-21)
+				te_demog_sec_skills = {}
 				te_demog_sec_places = {}
 				te_demog_sec_states = {}
 			}
@@ -146,6 +150,8 @@ types te_demographics_layout
 			### phase 3: shown once the country's late figures exist
 			te_demog_sec_longevity = {}
 			te_demog_sec_family = {}
+			### Skills (2026-12-21)
+			te_demog_sec_skills = {}
 			te_demog_sec_history = {}
 			### less the strata's incomes: vanilla's keys read the Population panel (PopsOverviewPanel), which this
 			### window doesn't have (the Census Data window's override)
@@ -241,6 +247,8 @@ types te_demographics_layout
 			te_state_demog_work = {}
 			### phase 3: shown once the state has had a late step
 			te_state_demog_longevity = {}
+			### Skills (2026-12-21)
+			te_state_demog_skills = {}
 			te_state_demog_wealth = {}
 			te_state_demog_modifiers = {}
 		}

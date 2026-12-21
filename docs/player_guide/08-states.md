@@ -980,6 +980,7 @@ them, and some break the figure down for your capital.
 | Work and Retirement | The workforce as the working-age share times the share of them at work, plus those still working past the working ages; old age from (the age with fifteen years of life left; None when no age has); under Old Age Pension the pension age with its five buttons, the pensioners and, under Full, the pension bill; then health need against 1836's, the men of fighting age with the conscription they give, and young adults where they are many while work is short, with up to ten of the states where they are, strongest first. |
 | Longevity | Once longevity care exists: Living to 100, the mean biological age beside the calendar one, the share of people within the care's reach, with the health system's part and the wealth from which the market brings it, and the longevity gap. |
 | Family Policy | Under Full, your Family & Reproductive Policy law and the measures it allows, each with its running cost, its term and a button; the measures only other laws allow, dimmed. See [Family policy measures](#family-policy-measures). |
+| Skills | For each profession that asks for qualifications, the share of the workforce trained for it and, under Full, how many trained people work outside it for each one working in it; hover a row for the counts. The skills themselves are described above. |
 | History | Eight charts by year, over 5, 20 or 100 years: births and deaths per 1,000 people, net migration, life expectancy, children per woman, median age, deaths by cause, the Gini coefficient and Dynastic Wealth. A mark over a year shows war dead (your wars killed more than 1 in 100,000 of your people that year), a famine or a demographic event. |
 | Wealth | The Gini coefficient, the average income of each stratum, a line naming which of four kinds of inequality the two figures make (Old Money, New Money, Quiet Dynasties or Broad Middle; the Gini is high from 0.40 and Dynastic Wealth above 50), and what sets the Dynastic Wealth target, with your states highest and lowest in it; the arrow beside each opens it. |
 | Where people live | Urban share, the largest city's share of urban people, the effective number of cities, the urban pattern, how many of your states are Metropolises with up to ten of them listed, your largest cities (three, and up to ten under Show All), each a town named on the map with the people it is estimated to hold, and your three largest urban states. Under Full, the urban pattern's tooltip shows its effects. |
@@ -994,7 +995,8 @@ Every state the tab lists, in States, Where people live and Work and
 Retirement, opens on its Demographics subtab when you click it.
 
 The subtab shows one state's overview, causes of death, pyramid, work and
-retirement (without the buttons), longevity, wealth and modifiers, in the tab's
+retirement (without the buttons), longevity, skills (hover a row for the share its
+training moves toward), wealth and modifiers, in the tab's
 order, for any state you open, and says when the state is next counted. Its
 Modifiers section lists the standing modifiers the census gives the state, each
 with its tooltip: Census: Inequality, Youth Bulge, Fewer Men and More Men, the

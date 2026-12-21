@@ -39,12 +39,13 @@ ICONS_DOC = os.path.join(REPO, "docs", "systems", "demographics_gui_icons.md")
 # The issue's order: the people's health, the levers, the record, the per-state detail. How it works is the Help page,
 # which a "?" opens (test_te_help_pages.py): the link at the foot is gone (owner, 2026-11-03).
 COUNTRY = ["te_demog_overview", "te_demog_sec_causes", "te_demog_sec_pyramid", "te_demog_sec_work",
-           "te_demog_sec_longevity", "te_demog_sec_family", "te_demog_sec_history", "te_demog_sec_wealth",
+           "te_demog_sec_longevity", "te_demog_sec_family", "te_demog_sec_skills", "te_demog_sec_history",
+           "te_demog_sec_wealth",
            "te_demog_sec_places", "te_demog_sec_states"]
 # The state's, the same order less the sections a state has no figures for, and its own Modifiers after Wealth (the
 # nine standing census modifiers its modifier rows leave out; the country has none).
 STATE = ["te_state_demog_overview", "te_state_demog_causes", "te_state_demog_pyramid", "te_state_demog_work",
-         "te_state_demog_longevity", "te_state_demog_wealth", "te_state_demog_modifiers"]
+         "te_state_demog_longevity", "te_state_demog_skills", "te_state_demog_wealth", "te_state_demog_modifiers"]
 STATE_ONLY = ["te_state_demog_modifiers"]
 HOSTS = ["te_demog_tab_sections", "te_state_demog_content"]
 # The Census Data window's composer: the tab's sections for the window's country, in three columns.
@@ -53,7 +54,8 @@ BROWSER_COMPOSER = "te_demog_browser_sections"
 # has it, after Work) and Wealth; the pyramid and History; Causes of Death, Family Policy and the per-state detail.
 BROWSER_COLUMNS = [["te_demog_overview", "te_demog_sec_work", "te_demog_sec_longevity", "te_demog_sec_wealth"],
                    ["te_demog_sec_pyramid", "te_demog_sec_history"],
-                   ["te_demog_sec_causes", "te_demog_sec_family", "te_demog_sec_places", "te_demog_sec_states"]]
+                   ["te_demog_sec_causes", "te_demog_sec_family", "te_demog_sec_skills", "te_demog_sec_places",
+                    "te_demog_sec_states"]]
 # The Timeline Extended window's Demographics tab: the tab's sections less the
 # strata incomes, which read the Population panel, in the window's body.
 WINDOW_COMPOSER = "te_demog_window_sections"

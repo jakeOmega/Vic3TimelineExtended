@@ -238,6 +238,7 @@ TOPICS = {
         "te_demog_how_sub_causes", "te_demog_how_causes", "te_demog_how_sub_work", "te_demog_how_work",
         "te_demog_how_pensions", "te_demog_how_men", "te_demog_how_sub_longevity", "te_demog_how_longevity",
         "te_demog_how_longevity_laws", "te_demog_how_minds", "te_demog_how_sub_family", "te_demog_how_family",
+        "te_demog_sec_skills", "te_demog_how_skills",
         "te_demog_how_sub_outline", "te_demog_how_outline", "te_demog_how_sub_migration",
         "te_demog_how_migration", "te_demog_how_sub_wealth", "te_demog_how_gini", "te_demog_how_wc",
         "te_demog_how_sub_places", "te_demog_how_places", "te_demog_how_sub_state", "te_demog_how_gini_state",
