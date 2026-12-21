@@ -109,7 +109,8 @@ than one unit of Science per worker).
 2. **Free units.** F(a) = max(h(a) × W − used(a), 0).
 3. **Splitting free units** among the professions that use the area, so none are counted twice: s(p, a) =
    L(p) × w(p, a) × D(p) / Σ_q L(q) × w(q, a) × D(q), where D(p) is the profession's demand (§4.6). Build step 1
-   uses D(p) = its workforce plus t(p) × W, so a profession with no workers yet still has a claim.
+   uses D(p) = its workforce plus a claim that runs from vanilla's seeded outsiders in 1836 to t(p) × W in 1900,
+   so 1836 matches the base game and a profession with no workers yet still has a claim.
 4. **Qualified outsiders.** Under the weighted average (designer's call, below), O(p) = Σ_a s(p, a) × F(a) / L(p). A
    profession short in one area still recruits, at a lower rate. Today's floors stay: at least 5% of E(p), and the early
    floor at vanilla's seed fading from 1836 to 1900.

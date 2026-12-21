@@ -212,9 +212,10 @@ def update(h, t, used, mig=0.0, country=None, k=None, seed=None):
     return max(h, used)
 
 
-def outsiders(h, w, prof, mix=None):
+def outsiders(h, w, prof, mix=None, fade=0.0, seeded=None):
     """Each profession's qualified outsiders before the floors, from the area stocks h (units per worker), the
-    workforce w and, per profession, (its workforce, its training share): free units shared by demand, as
+    workforce w and, per profession, (its workforce, its training share): free units shared by demand (the workforce
+    plus the trained share's people, blended from vanilla's seeded outsiders by the early floor's fade), as
     te_demog_sk_store_area, te_demog_sk_pair_share and te_demog_sk_out_prof do it."""
     mix = mix or _mix()
     out = dict.fromkeys(prof, 0.0)
@@ -222,7 +223,7 @@ def outsiders(h, w, prof, mix=None):
         lw = {p: mix[p][0] * mix[p][1].get(a, 0) for p in prof}
         used = sum(lw[p] * prof[p][0] / w for p in prof)
         free = max(h.get(a, 0) - used, 0) * w
-        dem = {p: prof[p][1] * w + prof[p][0] for p in prof}
+        dem = {p: prof[p][1] * w * (1 - fade) + (seeded or {}).get(p, 0) * fade + prof[p][0] for p in prof}
         den = max(sum(lw[p] * dem[p] for p in prof), 0.001)
         for p in prof:
             out[p] += free / den * dem[p] * mix[p][1].get(a, 0)
@@ -236,6 +237,18 @@ def targets(prof, w, mix=None):
 
 
 class TestModel(unittest.TestCase):
+    def test_the_start_year_gives_each_profession_vanillas_seed(self):
+        """In 1836 the free units come from each profession's vanilla seed and go back by it: with few in the
+        professions, each gets its own seed, not the clerks the scarce professions' seeds (in-game check 2026-12-21)."""
+        mix = _mix()
+        w = 100000
+        prof = {"clerks": (1.0, 0.8), "bureaucrats": (1.0, 0.01), "academics": (1.0, 0.001), "officers": (1.0, 0.005)}
+        seeded = {"clerks": 4600.0, "bureaucrats": 3400.0, "academics": 2100.0, "officers": 660.0}
+        h = {a: sum(mix[p][0] * mix[p][1].get(a, 0) * (prof[p][0] + seeded[p]) / w for p in prof) for a in AREAS}
+        out = outsiders(h, w, prof, fade=1.0, seeded=seeded)
+        for p, v in seeded.items():
+            self.assertAlmostEqual(out[p], v, delta=v * 0.01, msg=p)
+
     def test_seed_and_steps(self):
         self.assertAlmostEqual(update(None, 0.1, 0.01), 0.1)
         # the start year seeds at the base game's start, not at the target (Jake, 2026-12-21)

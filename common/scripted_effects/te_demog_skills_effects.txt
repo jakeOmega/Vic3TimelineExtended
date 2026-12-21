@@ -248,7 +248,7 @@ te_demog_sk_walk_store = {
 
 # THIS = a state, from te_demog_sk_walk_store: profession $P$'s training share t (the share of the workforce its people
 # could be trained to), its start-year seed (the profession plus vanilla's 60 seeded months of qualified outsiders),
-# and its demand on the areas (its workforce plus the trained share's people).
+# and its demand on the areas.
 te_demog_sk_target_prof = {
 	set_local_variable = {
 		name = te_sk_t_$P$
@@ -266,7 +266,19 @@ te_demog_sk_target_prof = {
 		name = te_sk_seed_$P$
 		value = { value = local_var:te_sk_wf_$P$ add = local_var:te_sk_v_$P$ divide = { value = local_var:te_sk_w min = 1 } max = 1 }
 	}
-	set_local_variable = { name = te_sk_dem_$P$ value = { value = local_var:te_sk_t_$P$ multiply = local_var:te_sk_w add = local_var:te_sk_wf_$P$ } }
+	# demand: the profession's workforce plus its claim on the free units, vanilla's seeded outsiders at the start and its
+	# trained share's people from 1900, blended by the early floor's fade (the in-game check of 2026-12-21 found clerks at
+	# 2.6x vanilla in 1836 when the claim was the trained share alone: the scarce professions' seeds went to clerks)
+	set_local_variable = {
+		name = te_sk_dem_$P$
+		value = {
+			value = local_var:te_sk_t_$P$
+			multiply = local_var:te_sk_w
+			multiply = { value = 1 subtract = local_var:te_sk_fade }
+			add = { value = local_var:te_sk_v_$P$ multiply = local_var:te_sk_fade }
+			add = local_var:te_sk_wf_$P$
+		}
+	}
 	set_variable = { name = te_dg_skt_$P$ value = local_var:te_sk_t_$P$ }
 	set_variable = { name = te_dg_ske_$P$ value = local_var:te_sk_emp_$P$ }
 }
@@ -406,7 +418,7 @@ te_demog_sk_country = {
 		te_demog_sk_country_area = { A = command }
 		if = {
 			limit = { te_history_country_is_tracked = yes }
-			debug_log = "TE_INFO demog_skills country=[THIS.GetCountry.GetTagName] year=[THIS.ScriptValue('te_demog_year')|0] aca=[THIS.Var('te_dg_sk_academics').GetValue|3]/[THIS.Var('te_dg_skr_academics').GetValue|1] ari=[THIS.Var('te_dg_sk_aristocrats').GetValue|3]/[THIS.Var('te_dg_skr_aristocrats').GetValue|1] bur=[THIS.Var('te_dg_sk_bureaucrats').GetValue|3]/[THIS.Var('te_dg_skr_bureaucrats').GetValue|1] cap=[THIS.Var('te_dg_sk_capitalists').GetValue|3]/[THIS.Var('te_dg_skr_capitalists').GetValue|1] cle=[THIS.Var('te_dg_sk_clergymen').GetValue|3]/[THIS.Var('te_dg_skr_clergymen').GetValue|1] clk=[THIS.Var('te_dg_sk_clerks').GetValue|3]/[THIS.Var('te_dg_skr_clerks').GetValue|1] eng=[THIS.Var('te_dg_sk_engineers').GetValue|3]/[THIS.Var('te_dg_skr_engineers').GetValue|1] far=[THIS.Var('te_dg_sk_farmers').GetValue|3]/[THIS.Var('te_dg_skr_farmers').GetValue|1] mac=[THIS.Var('te_dg_sk_machinists').GetValue|3]/[THIS.Var('te_dg_skr_machinists').GetValue|1] off=[THIS.Var('te_dg_sk_officers').GetValue|3]/[THIS.Var('te_dg_skr_officers').GetValue|1] sho=[THIS.Var('te_dg_sk_shopkeepers').GetValue|3]/[THIS.Var('te_dg_skr_shopkeepers').GetValue|1] let=[THIS.Var('te_dg_sk_letters').GetValue|2]/[THIS.Var('te_dg_skf_letters').GetValue|2] sci=[THIS.Var('te_dg_sk_science').GetValue|2]/[THIS.Var('te_dg_skf_science').GetValue|2] mec=[THIS.Var('te_dg_sk_mechanics').GetValue|2]/[THIS.Var('te_dg_skf_mechanics').GetValue|2] cra=[THIS.Var('te_dg_sk_crafts').GetValue|2]/[THIS.Var('te_dg_skf_crafts').GetValue|2] com=[THIS.Var('te_dg_sk_commerce').GetValue|2]/[THIS.Var('te_dg_skf_commerce').GetValue|2] com=[THIS.Var('te_dg_sk_command').GetValue|2]/[THIS.Var('te_dg_skf_command').GetValue|2] date=[TimeKeeper.GetCurrentDate.GetString]"
+			debug_log = "TE_INFO demog_skills country=[THIS.GetCountry.GetTagName] year=[THIS.ScriptValue('te_demog_year')|0] aca=[THIS.Var('te_dg_sk_academics').GetValue|3]/[THIS.Var('te_dg_skr_academics').GetValue|1] ari=[THIS.Var('te_dg_sk_aristocrats').GetValue|3]/[THIS.Var('te_dg_skr_aristocrats').GetValue|1] bur=[THIS.Var('te_dg_sk_bureaucrats').GetValue|3]/[THIS.Var('te_dg_skr_bureaucrats').GetValue|1] cap=[THIS.Var('te_dg_sk_capitalists').GetValue|3]/[THIS.Var('te_dg_skr_capitalists').GetValue|1] cle=[THIS.Var('te_dg_sk_clergymen').GetValue|3]/[THIS.Var('te_dg_skr_clergymen').GetValue|1] clk=[THIS.Var('te_dg_sk_clerks').GetValue|3]/[THIS.Var('te_dg_skr_clerks').GetValue|1] eng=[THIS.Var('te_dg_sk_engineers').GetValue|3]/[THIS.Var('te_dg_skr_engineers').GetValue|1] far=[THIS.Var('te_dg_sk_farmers').GetValue|3]/[THIS.Var('te_dg_skr_farmers').GetValue|1] mac=[THIS.Var('te_dg_sk_machinists').GetValue|3]/[THIS.Var('te_dg_skr_machinists').GetValue|1] off=[THIS.Var('te_dg_sk_officers').GetValue|3]/[THIS.Var('te_dg_skr_officers').GetValue|1] sho=[THIS.Var('te_dg_sk_shopkeepers').GetValue|3]/[THIS.Var('te_dg_skr_shopkeepers').GetValue|1] let=[THIS.Var('te_dg_sk_letters').GetValue|2]/[THIS.Var('te_dg_skf_letters').GetValue|2] sci=[THIS.Var('te_dg_sk_science').GetValue|2]/[THIS.Var('te_dg_skf_science').GetValue|2] mec=[THIS.Var('te_dg_sk_mechanics').GetValue|2]/[THIS.Var('te_dg_skf_mechanics').GetValue|2] cra=[THIS.Var('te_dg_sk_crafts').GetValue|2]/[THIS.Var('te_dg_skf_crafts').GetValue|2] cmc=[THIS.Var('te_dg_sk_commerce').GetValue|2]/[THIS.Var('te_dg_skf_commerce').GetValue|2] cmd=[THIS.Var('te_dg_sk_command').GetValue|2]/[THIS.Var('te_dg_skf_command').GetValue|2] date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 }
@@ -437,11 +449,12 @@ te_demog_sk_country_prof = {
 	set_variable = { name = te_dg_ske_$P$ value = local_var:te_sk_ce }
 }
 
-# THIS = a country, from te_demog_sk_country: area $A$'s stock and free units per worker, weighted by workforce over its
+# THIS = a country, from te_demog_sk_country: area $A$'s stock, target and free units per worker, weighted by workforce over its
 # states (the stock is what net immigration mixes in).
 te_demog_sk_country_area = {
 	set_local_variable = { name = te_sk_chw value = 0 }
 	set_local_variable = { name = te_sk_cfw value = 0 }
+	set_local_variable = { name = te_sk_ctw value = 0 }
 	every_scope_state = {
 		limit = {
 			has_variable = te_dg_sk_w
@@ -449,9 +462,11 @@ te_demog_sk_country_area = {
 		}
 		change_local_variable = { name = te_sk_chw add = { value = var:te_dg_sk_$A$ multiply = var:te_dg_sk_w } }
 		change_local_variable = { name = te_sk_cfw add = { value = var:te_dg_skf_$A$ multiply = var:te_dg_sk_w } }
+		change_local_variable = { name = te_sk_ctw add = { value = var:te_dg_skt_$A$ multiply = var:te_dg_sk_w } }
 	}
 	set_variable = { name = te_dg_sk_$A$ value = { value = local_var:te_sk_chw divide = { value = local_var:te_sk_cw min = 1 } } }
 	set_variable = { name = te_dg_skf_$A$ value = { value = local_var:te_sk_cfw divide = { value = local_var:te_sk_cw min = 1 } } }
+	set_variable = { name = te_dg_skt_$A$ value = { value = local_var:te_sk_ctw divide = { value = local_var:te_sk_cw min = 1 } } }
 }
 
 # ---- Step 2: the hand-out ------------------------------------------------------------------------------------------
