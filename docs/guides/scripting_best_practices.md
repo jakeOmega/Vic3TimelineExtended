@@ -6974,7 +6974,7 @@ would show) or whose caller the simulator cannot run. The 2026-12-13 cut took th
 **The deploy step flattens one-caller effects (2026-12-21).** `deploy.sh` runs `scripts/flatten_scripted_effects.py`,
 which writes an effect named exactly once in the mod's script, as a call from another scripted effect, into that
 call, and ships the changed files from `build/flat/` in place of the repo's: 1,174 of 5,392 on the day it landed,
-leaving 4,217 in the game. The repo keeps its helpers, so tests, audits and the simulators read them as before, and
+leaving 4,285 in the game (1,106 since a plain body no longer goes into a parameterized caller, below). The repo keeps its helpers, so tests, audits and the simulators read them as before, and
 the budget and `WARN_LINE` count what ships. Kept: names vanilla defines, names a `$PARAM$`-built call could spell,
 names passed as a value or named in a gui file, recursion, `[[PARAM]` blocks, calls that leave a parameter unpassed,
 and effects whose one caller is not a scripted effect. A body up to 1,000 characters goes on the call's line (line
@@ -6989,6 +6989,17 @@ minutes at 15 GB and three cores, and was stopped: the same picture as the corpo
 mod effects, far under the line. Nothing was logged against a flattened line. Which of the two changes (bodies into
 non-effect entities, or giant lines) caused it is not known; the repo's own longest line is 17,551 characters, and
 that loads.
+
+**The second hung too, and a half of it loaded (2026-12-21).** Flattening only into other effects (1,174 effects,
+4,218 left) hung a player's launch at the game-rules line; `main` (5,400) and the first 587 of those flattenings by
+name (`VIC3_FLATTEN_LIMIT=587`, 4,805 left) loaded, the same way. So the count is not what hangs. A model of load-time
+expansion (each parameterized effect expanded once per distinct argument set, a plain effect read once) gives `main`
+217.67 M tokens, the 587 build 222.8 M (+2%), the full second version 229.7 M (+5.5%): writing a *plain* body into a
+*parameterized* caller expands it once per argument set the caller is called with, where as its own effect it was read
+once. The flattener now skips those, which leaves the model at 217.67 M with 1,106 effects gone. That a hang on load
+follows expanded size rather than the effect count is a working theory: the corporate-colonies hang below, at 8,004
+effects, fits it too, and the 8,190 "line" may be the same limit met another way. `scripts/analysis/expansion_cost.py` computes the model's figure (a few minutes); check it before adding a
+parameterized effect that calls large plain ones.
 
 ## A Hang on Load Under the Effect Line: Corporate Colonies (1.15.3, 2026-12-16, Not Solved)
 

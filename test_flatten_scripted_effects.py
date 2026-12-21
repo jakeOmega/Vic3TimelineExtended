@@ -99,6 +99,19 @@ class Small(unittest.TestCase):
             done, skipped = f.run()
             return f, done, skipped
 
+    def test_a_plain_body_never_goes_into_a_parameterized_effect(self):
+        f, done, skipped = self.run_tree({
+            "common/scripted_effects/a.txt": (
+                "plain = { add_x = 1 }\n"
+                "takes_one = { add_y = $K$ }\n"
+                "outer = { set_variable = { name = $NAME$ value = 1 } plain = yes takes_one = { K = $NAME$ } }\n"),
+            "events/e.txt": "e.1 = { immediate = { outer = { NAME = a } outer = { NAME = b } } }\n",
+        })
+        # The engine expands `outer` once per argument set: `plain` written into it would be expanded twice where
+        # it was read once. A parameterized callee is expanded per call either way.
+        self.assertIn("parameterized", skipped["plain"])
+        self.assertIn("takes_one", done)
+
     def test_only_into_effects_by_default(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

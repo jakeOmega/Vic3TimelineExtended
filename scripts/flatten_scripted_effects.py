@@ -50,6 +50,7 @@ KEEP: frozenset[str] = frozenset()
 _IDENT = re.compile(r"(?<![\w$.:@])[A-Za-z_][A-Za-z0-9_]*(?![\w$])")
 _PARAM = re.compile(r"\$([A-Za-z0-9_]+)(?:\|([^$]*))?\$")
 _DEF = re.compile(r"^([A-Za-z_][A-Za-z0-9_]*)\s*=\s*\{", re.M)
+_TOP = re.compile(r"^[A-Za-z_][A-Za-z0-9_.:]*\s*=\s*\{", re.M)
 _OPENS = re.compile(r"\s*=\s*\{")
 _CALLED = re.compile(r"\s*=\s*(yes\b|\{)")
 _BUILT = re.compile(r"([A-Za-z0-9_]*\$[A-Za-z0-9_|]+\$[A-Za-z0-9_$|]*)\s*=\s*(?:yes\b|\{)")
@@ -255,6 +256,7 @@ class Flattener:
         dclose = close_brace(dmask, brace)
         body = dtext[brace + 1:dclose]
         bmask = dmask[brace + 1:dclose]
+        params_used = bool(_PARAM.search(bmask))
         if "[[" in bmask:
             raise Skip("a [[PARAM] block")
         if "$" in _PARAM.sub("", bmask):
@@ -272,6 +274,8 @@ class Flattener:
         rel, at = sites[0]
         if self.into_effects_only and Path(rel).parent != EFFECTS_DIR:
             raise Skip(f"its caller is in {Path(rel).parent}, not another effect")
+        if self.parameterized_caller(rel, at) and not params_used:
+            raise Skip("its caller is parameterized")
         ctext, cmask = self.files[rel], self.masked(rel)
         if rel == def_rel and dstart <= at <= dclose:
             raise Skip("recursive")
@@ -310,6 +314,20 @@ class Flattener:
             self.splice(path, a, b, new)
         for word in set(_IDENT.findall(mask(text))):
             where.setdefault(word, set()).add(rel)
+
+    def parameterized_caller(self, rel: str, at: int) -> bool:
+        """Whether the top-level block holding position `at` takes a `$PARAM$`. The engine expands a parameterized
+        effect once for each set of arguments it is called with, so a plain body written into one is expanded that
+        many times, where as an effect of its own it was read once: a player's launch hung on builds that did this
+        (2026-12-21)."""
+        masked = self.masked(rel)
+        top = None
+        for m in _TOP.finditer(masked, 0, at):
+            top = m
+        if top is None:
+            return False
+        close = close_brace(masked, top.end() - 1)
+        return close > at and "$" in masked[top.end():close]
 
     def changed(self) -> list[str]:
         return sorted(rel for rel, text in self.files.items() if text != self.original[rel])
