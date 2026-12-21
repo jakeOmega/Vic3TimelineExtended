@@ -8,7 +8,7 @@
 # Variables (state): te_dg_sk_<p> the stock (a share of the workforce), te_dg_skt_<p> the training share, te_dg_sko_<p>
 # the qualified outsiders (people trained for it but not in it), te_dg_ske_<p> its employed workforce, te_dg_sk_w the
 # state's non-slave workforce, te_dg_sk_year the year of the last update, te_dg_skr_<p> the outsiders per employed
-# worker. Country: te_dg_sk_<p> the workforce-weighted stock, te_dg_skr_<p> the
+# worker. Country: te_dg_sk_<p> and te_dg_skt_<p> the workforce-weighted stock and training share, te_dg_skr_<p> the
 # qualified outsiders per employed worker, te_dg_sko_<p> and te_dg_ske_<p> their sums over the states.
 #
 # The sums ride the census's own pop walk (te_demog_work_walk_init, _pop, _store in te_demog_effects.txt), so they run
@@ -254,6 +254,7 @@ te_demog_sk_country = {
 # THIS = a country, from te_demog_sk_country: profession $P$'s stock and outsiders per job over its states.
 te_demog_sk_country_prof = {
 	set_local_variable = { name = te_sk_chw value = 0 }
+	set_local_variable = { name = te_sk_ctw value = 0 }
 	set_local_variable = { name = te_sk_co value = 0 }
 	set_local_variable = { name = te_sk_ce value = 0 }
 	every_scope_state = {
@@ -262,10 +263,15 @@ te_demog_sk_country_prof = {
 			has_variable = te_dg_sk_$P$
 		}
 		change_local_variable = { name = te_sk_chw add = { value = var:te_dg_sk_$P$ multiply = var:te_dg_sk_w } }
+		if = {
+			limit = { has_variable = te_dg_skt_$P$ }
+			change_local_variable = { name = te_sk_ctw add = { value = var:te_dg_skt_$P$ multiply = var:te_dg_sk_w } }
+		}
 		change_local_variable = { name = te_sk_co add = var:te_dg_sko_$P$ }
 		change_local_variable = { name = te_sk_ce add = var:te_dg_ske_$P$ }
 	}
 	set_variable = { name = te_dg_sk_$P$ value = { value = local_var:te_sk_chw divide = { value = local_var:te_sk_cw min = 1 } } }
+	set_variable = { name = te_dg_skt_$P$ value = { value = local_var:te_sk_ctw divide = { value = local_var:te_sk_cw min = 1 } } }
 	set_variable = { name = te_dg_skr_$P$ value = { value = local_var:te_sk_co divide = { value = local_var:te_sk_ce min = 1 } } }
 	set_variable = { name = te_dg_sko_$P$ value = local_var:te_sk_co }
 	set_variable = { name = te_dg_ske_$P$ value = local_var:te_sk_ce }
