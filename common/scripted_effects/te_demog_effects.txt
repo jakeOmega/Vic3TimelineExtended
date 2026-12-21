@@ -1157,6 +1157,11 @@ te_demog_work_walk_init = {
 	set_local_variable = { name = te_dg_tw_w3 value = 0 }
 	set_local_variable = { name = te_dg_tw_w4 value = 0 }
 	set_local_variable = { name = te_dg_tw_w5 value = 0 }
+	# Skills: each profession's sums (te_demog_skills_effects.txt)
+	if = {
+		limit = { local_var:te_dg_w_on > 0 }
+		te_demog_sk_walk_init = yes
+	}
 }
 
 # Pop scope, the walk's last line per pop: the lower strata, the pop's own working-adult ratio and the engine's
@@ -1171,6 +1176,8 @@ te_demog_work_walk_pop = {
 			change_local_variable = { name = te_dg_w_low add = total_size }
 		}
 		te_demog_town_walk_pop = yes
+		# Skills: the pop's part of each profession's sums (te_demog_skills_effects.txt)
+		te_demog_sk_walk_pop = yes
 	}
 }
 
@@ -1198,6 +1205,8 @@ te_demog_work_walk_store = {
 		set_variable = { name = te_dg_unemp value = te_state_unemployment_share }
 		# Largest Cities: the state's towns in order (te_demog_place_effects.txt)
 		te_demog_town_walk_store = yes
+		# Skills: the yearly stock update (te_demog_skills_effects.txt)
+		te_demog_sk_walk_store = yes
 	}
 }
 
@@ -2994,5 +3003,7 @@ te_demog_country_census = {
 			limit = { te_demog_census_log_on = yes }
 			te_debug_demog_census_line = yes
 		}
+		# Skills: the country's stock and outsiders per job, and the tracked countries' line (te_demog_skills_effects.txt)
+		te_demog_sk_country = yes
 	}
 }

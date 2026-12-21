@@ -560,7 +560,11 @@ SELF_CHECK_STUBS = {"te_debug_demog_conscription_selfcheck_start": "",
                     # state's buildings and read globals, which the interpreter doesn't; TestWealthFortunes gives a
                     # state its stored multiple and reads their text
                     "te_demog_wc_fortunes_centre_ensure": "", "te_demog_wc_fortunes_measure": "",
-                    "te_demog_wc_fortunes_selfchecks": ""}
+                    "te_demog_wc_fortunes_selfchecks": "",
+                    # Skills (2026-12-21): the walk's per-profession sums read the pop types' potentials, technologies
+                    # and laws, which the interpreter doesn't know; test_demog_skills.py runs its own model of them
+                    "te_demog_sk_walk_init": "", "te_demog_sk_walk_pop": "", "te_demog_sk_walk_store": "",
+                    "te_demog_sk_country": ""}
 # Phase 3: Cultural Hegemony's factor reads the owner (te_demog_tfr_hegemon): 1 unless a test gives it.
 PHASE3_DEFAULTS = {"te_demog_tfr_hegemon": 1.0}
 # 2026-10-20: the walk applies the state's wealth line per pop, and the refresh and the split read it beside te_dg_w_edw:
