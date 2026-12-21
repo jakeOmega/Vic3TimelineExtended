@@ -879,6 +879,21 @@ more slowly where few children are born. Under Full, the laws' and technologies'
 what the census does with them: the ones it counts toward how many women work
 read Women's Work, and the rest read Workforce Ratio (replaced by the census), grayed out.
 
+Under Full the census also keeps each state's skills: for each profession that
+asks for qualifications, the share of the workforce trained for it. Training
+rises with literacy, wealth and the other things that raise a pop's
+qualifications in the base game, with the school laws, with the state's
+qualifications modifiers. Technology trains more academics, officers and
+bureaucrats, and asks more of would-be aristocrats, clergymen and capitalists.
+The stock moves a little each year,
+so a state trains for new jobs over a generation rather than at once. Each
+quarter the census sets the pops' qualifications from it, in place of the
+game's monthly growth; a pop's qualifications tooltip then reads Set each
+quarter from the state's skills (Demographics). Until about 1900 a state keeps
+at least the qualified people the base game would start it with. Qualified
+people stay scarce for the specialist jobs, so a new university or ministry may
+wait for trained staff.
+
 With Old Age Pension, you choose the pension age with five buttons on the
 Demographics tab. A setting holds for five years once chosen, and the AI picks
 its own with the same considerations: a heavy bill or debt toward Raised or

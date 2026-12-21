@@ -35,6 +35,7 @@ te_demog_sk_init_prof = {
 	set_local_variable = { name = te_sk_wf_$P$ value = 0 }
 	set_local_variable = { name = te_sk_emp_$P$ value = 0 }
 	set_local_variable = { name = te_sk_v_$P$ value = 0 }
+	set_local_variable = { name = te_sk_d_$P$ value = 0 }
 	set_local_variable = { name = te_sk_kb_$P$ value = { value = owner.te_demog_sk_bar_$P$ multiply = te_demog_k_sk_half } }
 }
 
@@ -85,6 +86,11 @@ te_demog_sk_pop_prof = {
 			name = te_sk_v_$P$
 			add = { value = local_var:te_sk_pot multiply = te_demog_k_sk_vanilla_seed max = 1 multiply = workforce }
 		}
+		# the hand-out's divisor: the outsiders' training weights (te_demog_sk_handout)
+		change_local_variable = {
+			name = te_sk_d_$P$
+			add = { value = local_var:te_sk_pot divide = { value = local_var:te_sk_pot add = local_var:te_sk_kb_$P$ min = 1 } multiply = workforce }
+		}
 	}
 }
 
@@ -102,6 +108,9 @@ te_demog_sk_walk_store = {
 		set_variable = { name = te_dg_sk_year value = te_demog_year }
 		set_variable = { name = te_dg_sk_w value = local_var:te_sk_w }
 		set_local_variable = { name = te_sk_school value = owner.te_demog_sk_school }
+		# the state's qualifications modifiers (laws, Dynastic Wealth, AI Tutors) speed vanilla's growth; here they scale
+		# training, so they keep their effect where the census sets the pops' qualifications (step 2)
+		set_local_variable = { name = te_sk_qmult value = { value = 1 add = modifier:state_pop_qualifications_mult min = 0 } }
 		# the early floor's weight: 1 at the start, 0 from 1900
 		set_local_variable = {
 			name = te_sk_fade
@@ -130,6 +139,8 @@ te_demog_sk_walk_store = {
 		te_demog_sk_store_prof = { P = machinists }
 		te_demog_sk_store_prof = { P = officers }
 		te_demog_sk_store_prof = { P = shopkeepers }
+		# step 2: under Full, hand the new stock out at once (the game start's walk included, so 1836 opens with it)
+		te_demog_sk_handout = yes
 	}
 }
 
@@ -142,6 +153,7 @@ te_demog_sk_store_prof = {
 			divide = { value = local_var:te_sk_w min = 1 }
 			multiply = te_demog_k_sk_c_$P$
 			multiply = local_var:te_sk_school
+			multiply = local_var:te_sk_qmult
 			multiply = owner.te_demog_sk_mult_$P$
 			max = 1
 		}
@@ -192,6 +204,7 @@ te_demog_sk_store_prof = {
 		}
 	}
 	set_variable = { name = te_dg_sko_$P$ value = local_var:te_sk_o }
+	set_variable = { name = te_dg_skd_$P$ value = local_var:te_sk_d_$P$ }
 }
 
 # THIS = a country, at the end of its census (te_demog_country_census): each profession's stock over its states,
@@ -239,4 +252,90 @@ te_demog_sk_country_prof = {
 	}
 	set_variable = { name = te_dg_sk_$P$ value = { value = local_var:te_sk_chw divide = { value = local_var:te_sk_cw min = 1 } } }
 	set_variable = { name = te_dg_skr_$P$ value = { value = local_var:te_sk_co divide = { value = local_var:te_sk_ce min = 1 } } }
+}
+
+# ---- Step 2: the hand-out ------------------------------------------------------------------------------------------
+# THIS = a state, under Full, after each yearly update and every three months after it (te_demog_sk_quarterly_on_action):
+# each profession's qualified outsiders (te_dg_sko_<p>) go to the state's other free pops in proportion to their
+# workforce x P / (P + K x bar), the same weight the training share sums, so the pops hold about O between them;
+# set_pop_qualifications replaces a pop's count with that share of its workforce (at most all of it). The profession's
+# own pops are left as they are: no job of their own type asks them for qualifications. te_dg_sk_live turns vanilla's
+# growth off in this state (the eleven pop types' formulas read 0 from then on, common/pop_types/).
+te_demog_sk_handout = {
+	if = {
+		limit = {
+			te_demog_effects_run = yes
+			has_variable = te_dg_sk_w
+		}
+		te_demog_sk_rate_prof = { P = academics }
+		te_demog_sk_rate_prof = { P = aristocrats }
+		te_demog_sk_rate_prof = { P = bureaucrats }
+		te_demog_sk_rate_prof = { P = capitalists }
+		te_demog_sk_rate_prof = { P = clergymen }
+		te_demog_sk_rate_prof = { P = clerks }
+		te_demog_sk_rate_prof = { P = engineers }
+		te_demog_sk_rate_prof = { P = farmers }
+		te_demog_sk_rate_prof = { P = machinists }
+		te_demog_sk_rate_prof = { P = officers }
+		te_demog_sk_rate_prof = { P = shopkeepers }
+		every_scope_pop = {
+			limit = { NOT = { is_pop_type = slaves } }
+			te_demog_sk_give_prof = { P = academics }
+			te_demog_sk_give_prof = { P = aristocrats }
+			te_demog_sk_give_prof = { P = bureaucrats }
+			te_demog_sk_give_prof = { P = capitalists }
+			te_demog_sk_give_prof = { P = clergymen }
+			te_demog_sk_give_prof = { P = clerks }
+			te_demog_sk_give_prof = { P = engineers }
+			te_demog_sk_give_prof = { P = farmers }
+			te_demog_sk_give_prof = { P = machinists }
+			te_demog_sk_give_prof = { P = officers }
+			te_demog_sk_give_prof = { P = shopkeepers }
+		}
+		set_variable = { name = te_dg_sk_live value = yes }
+		set_variable = { name = te_dg_sk_ho_month value = te_history_month_index }
+	}
+}
+
+# THIS = a state, from te_demog_sk_handout: profession $P$'s outsiders per unit of training weight, and K x its bar.
+te_demog_sk_rate_prof = {
+	set_local_variable = { name = te_sk_kb_$P$ value = { value = owner.te_demog_sk_bar_$P$ multiply = te_demog_k_sk_half } }
+	set_local_variable = { name = te_sk_hb_$P$ value = 0 }
+	if = {
+		limit = {
+			has_variable = te_dg_sko_$P$
+			has_variable = te_dg_skd_$P$
+		}
+		set_local_variable = { name = te_sk_hb_$P$ value = { value = var:te_dg_sko_$P$ divide = { value = var:te_dg_skd_$P$ min = 1 } } }
+	}
+}
+
+# Pop scope, from te_demog_sk_handout: a pop not of type $P$ gets its share of $P$'s outsiders.
+te_demog_sk_give_prof = {
+	if = {
+		limit = { NOT = { is_pop_type = $P$ } }
+		set_local_variable = { name = te_sk_pot value = { value = te_demog_sk_pot_$P$ min = 0 } }
+		set_pop_qualifications = {
+			pop_type = $P$
+			qualifications = {	# REVIEWED 2026-12-21: a set_pop_qualifications parameter (effects.log: a script value, the share of the workforce), read in the qualifications probes, not an effect
+				value = local_var:te_sk_pot
+				divide = { value = local_var:te_sk_pot add = local_var:te_sk_kb_$P$ min = 1 }
+				multiply = local_var:te_sk_hb_$P$
+				max = 1
+			}
+		}
+	}
+}
+
+# THIS = a state, on its monthly pulse: under Full, the hand-out three months after the last one, from the same yearly
+# stock. A state the census hasn't handed out to yet waits for its yearly update.
+te_demog_sk_quarterly = {
+	if = {
+		limit = {
+			te_demog_effects_run = yes
+			has_variable = te_dg_sk_ho_month
+			te_history_month_index >= { value = var:te_dg_sk_ho_month add = 3 }
+		}
+		te_demog_sk_handout = yes
+	}
 }

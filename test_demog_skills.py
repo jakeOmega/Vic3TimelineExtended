@@ -7,7 +7,9 @@ design in Jake's thread "Make pop qualifications matter longer" (2026-12-21) and
   two recorded changes (clergymen's religion test reads the pop through PREV; aristocrats' wealth gate 10, not 15);
 - every technology and law the bars, multipliers and school factor name exists, so none silently reads as unresearched;
 - every profession with a qualifications formula has its constant, bar, multiplier, potential and the four calls;
-- step 1 changes no pop: nothing in the files sets qualifications;
+- step 2's eleven pop type overrides (common/pop_types/) are vanilla's files with only the qualifications formula
+  wrapped: 0 under Full once the state has had its first hand-out, vanilla's formula otherwise;
+- the hand-out sets qualifications only from the census's stock, and the quarterly pulse calls it;
 - a Python model of the yearly update (seed, turnover, adults' training, the floors) on a few hand cases.
 
 Run: python3 -m pytest test_demog_skills.py -q
@@ -84,11 +86,52 @@ class TestNames(unittest.TestCase):
         self.assertEqual(sorted(named - laws), [])
 
 
+class TestPopTypeOverrides(unittest.TestCase):
+    def _mod(self, p):
+        parser = ParadoxFileParser()
+        parser.parse_file(str(ROOT / "common" / "pop_types" / f"{p}.txt"), apply_directives=False)
+        return parser.data[p][1]
+
+    def test_every_other_field_is_vanillas(self):
+        for p in PROFESSIONS:
+            mod = {k: v for k, v in self._mod(p).items() if k != "qualifications"}
+            vanilla = {k: v for k, v in POP_TYPES[p][1].items() if k != "qualifications"}
+            self.assertEqual(json.dumps(mod, sort_keys=True), json.dumps(vanilla, sort_keys=True), p)
+
+    def test_the_formula_is_zero_where_the_census_hands_out_and_vanillas_elsewhere(self):
+        for p in PROFESSIONS:
+            q = self._mod(p)["qualifications"][1]
+            self.assertEqual(sorted(q), ["else", "if"], p)
+            limit = json.dumps(q["if"][1]["limit"])
+            self.assertIn("te_demog_effects_run", limit, p)
+            self.assertIn("te_dg_sk_live", limit, p)
+            self.assertEqual(list(q["if"][1]["value"][1]["value"]), ["=", "0"], p)
+            self.assertEqual(json.dumps(q["else"][1]), json.dumps(POP_TYPES[p][1]["qualifications"][1]), p)
+
+
+class TestHandout(unittest.TestCase):
+    def test_only_the_handout_sets_qualifications(self):
+        text = EFFECTS.read_text(encoding="utf-8-sig")
+        self.assertEqual(text.count("set_pop_qualifications = {"), 1)
+        give = text[text.index("\nte_demog_sk_give_prof = {"):]
+        self.assertIn("set_pop_qualifications", give[:give.index("\n}\n")])
+        self.assertNotIn("set_pop_qualifications = {", VALUES.read_text(encoding="utf-8-sig"))
+
+    def test_the_handout_marks_the_state_and_is_gated_on_full(self):
+        text = EFFECTS.read_text(encoding="utf-8-sig")
+        body = text[text.index("te_demog_sk_handout = {"):]
+        body = body[:body.index("\n}\n")]
+        self.assertIn("te_demog_effects_run = yes", body)
+        self.assertIn("name = te_dg_sk_live", body)
+        self.assertEqual(sorted(re.findall(r"te_demog_sk_give_prof = \{ P = (\w+) \}", body)), PROFESSIONS)
+
+    def test_the_quarterly_pulse_calls_it(self):
+        text = (ROOT / "common" / "on_actions" / "te_demog_on_actions.txt").read_text(encoding="utf-8-sig")
+        self.assertIn("te_demog_sk_quarterly_on_action", text)
+        self.assertIn("te_demog_sk_quarterly = yes", text)
+
+
 class TestStepOne(unittest.TestCase):
-    def test_no_pop_changes(self):
-        """Step 1 logs the stock and applies it to no pop: no set_pop_qualifications yet."""
-        for path in (VALUES, EFFECTS):
-            self.assertNotIn("set_pop_qualifications", path.read_text(encoding="utf-8-sig"), path.name)
 
     def test_hooked_into_the_census_walk(self):
         text = DEMOG_EFFECTS.read_text(encoding="utf-8-sig")
