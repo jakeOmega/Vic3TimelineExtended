@@ -17,6 +17,12 @@
 # this script first stages an English copy per language into build/localization/
 # (scripts/generators/gen_non_english_loc.py; build/ is gitignored and ignored
 # by the deploy watcher) and syncs it to <mod>/localization/<language>/.
+#
+# Scripted effects called from one place are written into their caller
+# (scripts/flatten_scripted_effects.py), because a player's game hangs on load
+# past about 8,190 effects, vanilla's and every mod's together. The changed
+# common/ and events/ files are staged into build/flat/ and shipped in place of
+# the repo's; line numbers match the repo's, so a log line still points home.
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -70,9 +76,20 @@ for lang in "${LOC_LANGS[@]}"; do
   LOC_INCLUDES+=(--include="/$lang/***")
 done
 
+FLAT_GEN="$REPO_ROOT/scripts/flatten_scripted_effects.py"
+FLAT_STAGE="$REPO_ROOT/build/flat"
+# Stage the flattened files; the main sync must skip the repo's copies of them
+# (an excluded file is also safe from its --delete).
+mapfile -t FLAT_FILES < <(python3 "$FLAT_GEN" --out "$FLAT_STAGE" --list)
+FLAT_EXCLUDES=()
+for rel in "${FLAT_FILES[@]}"; do
+  [[ -n "$rel" ]] && FLAT_EXCLUDES+=(--exclude="/$rel")
+done
+
 # Include only game-required top-level entries; exclude everything else.
 # Trailing /*** means "this directory and everything under it".
 INCLUDES=(
+  "${FLAT_EXCLUDES[@]}"
   --include=/common
   --include=/common/***
   --include=/events
@@ -123,3 +140,11 @@ if [[ "$APPLY" -eq 0 ]]; then
   echo
   echo "DRY RUN. Re-run with --apply to copy files."
 fi
+
+# Ship the flattened copies over the files the main sync skipped. No --delete:
+# this pass names only the staged files, and the main sync owns the rest.
+FLAT_FLAGS=()
+for flag in "${RSYNC_FLAGS[@]}"; do
+  [[ "$flag" != "--delete" ]] && FLAT_FLAGS+=("$flag")
+done
+rsync "${FLAT_FLAGS[@]}" "$FLAT_STAGE/" "$DEST/"

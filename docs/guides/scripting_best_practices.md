@@ -6971,6 +6971,18 @@ audit needs as a unit (`pa_identity_audit`, `pa_actor_reach`, `hidden_modifier_a
 would show) or whose caller the simulator cannot run. The 2026-12-13 cut took the mod from 6,166 effects to 5,130;
 `--check` prints a WARNING past `WARN_LINE` (5,250), which preflight shows as a note and never fails.
 
+**The deploy step flattens one-caller effects (2026-12-21).** `deploy.sh` runs `scripts/flatten_scripted_effects.py`,
+which writes every effect named exactly once in the mod's script, as a call, into that call, and ships the changed
+`common/` and `events/` files from `build/flat/` in place of the repo's: 1,625 of 5,392 on the day it landed, leaving
+3,767 in the game. The repo keeps its helpers, so tests, audits and the simulators read them as before, and the
+budget and `WARN_LINE` count what ships. Kept: names vanilla defines, names a `$PARAM$`-built call could spell, names
+passed as a value or named in a gui file, recursion, `[[PARAM]` blocks, and calls that leave a parameter unpassed.
+The body goes on the call's line and a definition becomes blank lines, so every deployed line number is the repo's;
+an error inside a flattened body names its call's line. `test_flatten_scripted_effects.py` re-expands every changed
+file with a separate expander and compares tokens. A flattened name no longer exists in the game: a QA setup or a
+console command must call its caller (`--names` lists them). So the source-level inlining above is needed only for
+effects with two or more callers.
+
 ## A Hang on Load Under the Effect Line: Corporate Colonies (1.15.3, 2026-12-16, Not Solved)
 
 Corporate colonies (#2658) hung a player's load the same way as § "The Game Hangs on Load Once Vanilla and Its Mods
