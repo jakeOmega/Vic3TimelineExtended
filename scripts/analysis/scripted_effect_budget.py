@@ -125,6 +125,17 @@ def count_tree(root: Path) -> dict[str, list[str]]:
             for path in sorted((root / EFFECTS_DIR).glob("*.txt"))}
 
 
+def deployed_tree(root: Path) -> dict[str, list[str]]:
+    """File name -> the effects it defines once the deploy step has written each one-caller effect into its caller
+    (`scripts/flatten_scripted_effects.py`): what a player's game loads."""
+    sys.path.insert(0, str(REPO_ROOT / "scripts"))
+    from flatten_scripted_effects import Flattener
+    flat = Flattener(root)
+    flat.run()
+    return {Path(rel).name: effect_names(text) for rel, text in sorted(flat.files.items())
+            if Path(rel).parent == Path(EFFECTS_DIR)}
+
+
 def total(by_file: dict[str, list[str]]) -> int:
     """Distinct names: the engine drops a second definition of a name."""
     return len({name for names in by_file.values() for name in names})
@@ -162,12 +173,15 @@ def families(text: str, at_least: int = 4) -> list[tuple[str, int, int]]:
     return sorted(found, key=lambda family: -family[1])
 
 
-def report(by_file: dict[str, list[str]], top: int = 10) -> str:
+def report(by_file: dict[str, list[str]], top: int = 10, source: int | None = None) -> str:
+    """`by_file` is what a player's game loads; `source`, when given, the repo's own count before the deploy step
+    flattens one-caller effects."""
     count, budget = total(by_file), mod_budget()
+    what = "Scripted effects in the mod" if source is None else "Scripted effects the deployed mod defines"
     lines = [
-        f"Scripted effects in the mod: {count:,} of a budget of {budget:,} "
+        f"{what}: {count:,} of a budget of {budget:,} "
         f"({budget - count:,} to spare)." if count <= budget else
-        f"Scripted effects in the mod: {count:,}, which is {count - budget:,} over the budget of {budget:,}.",
+        f"{what}: {count:,}, which is {count - budget:,} over the budget of {budget:,}.",
         f"A player's game hangs while loading once vanilla and its mods define more than {PLAYER_LOADS:,} scripted "
         f"effects (seen on {PLAYER_ON}; a QA-harness launch past it may load or hang, so a harness load proves nothing). Vanilla "
         f"{VANILLA_VERSION} has {VANILLA_EFFECTS:,}, and {OTHER_MODS} are kept for a player's other mods.",
@@ -176,7 +190,10 @@ def report(by_file: dict[str, list[str]], top: int = 10) -> str:
     if together > PLAYER_LOADS:
         lines.append(f"Vanilla and the mod alone define {together:,}, past the {PLAYER_LOADS:,} that load: a "
                      f"player's game will not finish loading this build.")
-    lines.append("Largest files:")
+    if source is not None:
+        lines.append(f"The repo defines {source:,}; deploy.sh writes the {source - count:,} called from one place into "
+                     f"their callers (scripts/flatten_scripted_effects.py).")
+    lines.append("Largest files (deployed):" if source is not None else "Largest files:")
     for name, names in sorted(by_file.items(), key=lambda item: -len(item[1]))[:top]:
         lines.append(f"  {len(names):6,}  {name}")
     return "\n".join(lines)
@@ -190,7 +207,9 @@ FIX = (
     "    the key as a parameter: a parameterized effect counts once; `--families` lists the families whose bodies\n"
     "    are already identical;\n"
     "  - a generated file writes a parameterized effect, never one effect per entity;\n"
-    "  - a wrapper whose whole body is one call goes, and its callers make the call.\n"
+    "  - a wrapper whose whole body is one call goes, and its callers make the call;\n"
+    "  - the deploy step already writes an effect called from one place into its caller, so what is left is\n"
+    "    called from two or more: `scripted_effect_inventory.py` lists the ones with few callers.\n"
     "docs/guides/scripting_best_practices.md, \"The Game Hangs on Load Once Vanilla and Its Mods Define About 8,190\n"
     "Scripted Effects (1.15.2 and 1.15.3)\"."
 )
@@ -207,7 +226,9 @@ def main(argv=None) -> int:
     if not by_file:
         print(f"No files under {args.root / EFFECTS_DIR}: nothing was counted.")
         return 1
-    print(report(by_file))
+    source = total(by_file)
+    by_file = deployed_tree(args.root)
+    print(report(by_file, source=source))
     if args.families:
         saved = 0
         print("\nFamilies with identical bodies apart from the key in the name (prefix, members, tokens a body):")
@@ -221,7 +242,7 @@ def main(argv=None) -> int:
         print("\n" + FIX)
         return 1
     if total(by_file) > WARN_LINE:
-        print(f"\nWARNING: {total(by_file):,} scripted effects is past the warning line of {WARN_LINE:,} (not a "
+        print(f"\nWARNING: {total(by_file):,} deployed scripted effects is past the warning line of {WARN_LINE:,} (not a "
               "failure). Inline a one-caller helper or fold a family before adding more: "
               "python3 scripts/analysis/scripted_effect_inventory.py lists the candidates.")
     return 0

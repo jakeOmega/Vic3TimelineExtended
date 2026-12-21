@@ -259,7 +259,8 @@ Three checks exist only here, not as scripts of their own. `compile311` byte-com
 missing one fails, while a machine without it skips the check. `py311`, its stand-in there, tokenizes every Python file
 for f-string syntax 3.11 rejects and 3.12 accepts (the string's own quote, a backslash, a comment or a line break
 inside the braces). And `line-endings` fails when one of the four CRLF docs has gained LF lines. `effect-count` runs
-`scripts/analysis/scripted_effect_budget.py --check`: the mod's scripted effects against its budget, the line at
+`scripts/analysis/scripted_effect_budget.py --check`: the deployed mod's scripted effects (after `deploy.sh` writes
+each one-caller effect into its caller, `scripts/flatten_scripted_effects.py`) against its budget, the line at
 which a player's game hangs on load (8,189 with vanilla's 1,383, on 1.15.2 and 1.15.3 alike) less a reserve for a
 player's other mods. CI cannot see the line, and a QA harness load past it proves nothing (#2554). Past the lower
 `WARN_LINE` (5,250) it passes with a note, never a failure. `new-kept-vars`, in the audits group, runs

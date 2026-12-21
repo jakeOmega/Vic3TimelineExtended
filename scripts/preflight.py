@@ -661,8 +661,11 @@ CHECKS: tuple[Check, ...] = (
               "newline=\"\" on read and write)."),
     Check("effect-count", "content", "Scripted effects stay under the line a player's game hangs at",
           check_effect_count,
-          ("common/scripted_effects/*", "scripts/analysis/scripted_effect_budget.py", "game_qa/overlay.py"),
-          fix="Free room rather than raise the budget: fold a family of near-copies into one parameterized effect "
+          # Any script file: a second call of a one-caller effect keeps it in the deployed count.
+          ("common/*", "events/*", "scripts/analysis/scripted_effect_budget.py", "scripts/flatten_scripted_effects.py",
+           "game_qa/overlay.py"),
+          fix="The count is of what deploy.sh ships, after it writes each one-caller effect into its caller. "
+              "Free room rather than raise the budget: fold a family of near-copies into one parameterized effect "
               "(`python3 scripts/analysis/scripted_effect_budget.py --families` lists them), or drop a wrapper "
               "whose whole body is one call. Past about 8,190 with vanilla's, a player's game never finishes "
               "loading, and neither CI nor the QA harness can see it."),
