@@ -419,7 +419,7 @@ _VALUE_OPS = {
 
 
 def is_scope_path(token):
-    return bool(token) and all(seg in LINKS or seg in ("this", "prev", "root") or seg.startswith("scope:")
+    return bool(token) and all(seg in LINKS or seg in ("this", "prev", "root") or seg.startswith(("scope:", "var:"))
                                for seg in token.split("."))
 
 
@@ -869,6 +869,13 @@ class Interp:
                         raise ScriptBug(f"{path} reads the scope {name}, never saved")
                     raise Missing(name)
                 cur = self.saved[name]
+            elif seg.startswith("var:"):
+                # A scope stored in a variable (the state's record, te_hc_host_rec).
+                if (cur, seg[len("var:"):]) not in self.vars:
+                    if reading:
+                        raise ScriptBug(f"{path} reads {seg}, never set")
+                    raise Missing(seg)
+                cur = self.vars[(cur, seg[len("var:"):])]
             elif seg in LINKS:
                 cur = self.world.link(cur, seg)
                 if cur is None:
@@ -2451,6 +2458,72 @@ class StateRecordTest(unittest.TestCase):
         world.pop("AM2", "S2", "C_AM")
         interp = self.run_pass(world, before={("S2", "te_hc_shown"): ["C_VN"]})
         self.assertNotIn(("S2", "te_hc_shown"), interp.lists)
+
+
+class BlockerReadoutTest(unittest.TestCase):
+    """The pop panel's greyed icon names why the yearly pass moves none of a pop of another heritage group
+    (te_hc_gui_blocker; Workshop, 2026-12-21: Asian pops under Unrestricted read as a dead end, with nothing on the
+    panel to say why). Each reason in the pass's own order, and 0 wherever the panel shows the step or the engine's."""
+
+    def world(self, acceptance=50.0, homeland=False, allowed=STATUSES, incorporated=True, slave=False, blocked=0,
+              cross=0.0, mode=2, state_mods=None, speaks_host=False, assimilating=False, radicals=0.0):
+        w = World(mode=mode)
+        w.culture("C_FR", "european", "l_french")
+        w.culture("C_KH", "southeast_asian", "l_french" if speaks_host else "l_khmer",
+                  homelands={"R_S1"} if homeland else {"R_KH"})
+        w.country("OWNER", ["C_FR"], capital="S1",
+                  modifiers=country_modifiers(allowed=allowed, blocked=blocked, cross=cross))
+        w.state("S1", "OWNER", incorporated=incorporated, modifiers=state_mods or {})
+        w.pop("FR", "S1", "C_FR", size=100000)
+        w.pop("KH", "S1", "C_KH", size=30000, acceptance=acceptance, slave=slave, assimilating=assimilating,
+              radicals=radicals)
+        return w
+
+    def blocker(self, world, pop="KH", run=True):
+        interp = Interp(script(), world)
+        if run:
+            interp.run_effect("te_hc_yearly_country", ["OWNER"])
+        else:
+            interp.vars[("S1", "te_hc_host_rec")] = "C_FR"
+        interp.saved.update({"te_hc_state": "S1", "te_hc_owner": "OWNER"})
+        return interp.value("te_hc_gui_blocker", [pop])
+
+    def test_a_pop_the_pass_converts_reads_0(self):
+        self.assertEqual(self.blocker(self.world()), 0)
+
+    def test_a_pop_of_a_primary_cultures_group_reads_0(self):
+        self.assertEqual(self.blocker(self.world(homeland=True), pop="FR"), 0)
+
+    def test_a_pop_the_engine_is_moving_reads_0(self):
+        self.assertEqual(self.blocker(self.world(homeland=True, assimilating=True)), 0)
+
+    def test_each_reason(self):
+        cases = {
+            1: dict(incorporated=False),
+            2: dict(homeland=True),
+            3: dict(acceptance=10.0, allowed=STATUSES[1:]),
+            4: dict(slave=True),
+            5: dict(blocked=1),
+            6: dict(mode=3),
+            7: dict(radicals=1.0),
+        }
+        for want, kwargs in cases.items():
+            with self.subTest(want=want, **kwargs):
+                self.assertEqual(self.blocker(self.world(**kwargs)), want)
+
+    def test_a_homeland_the_state_opens_is_no_reason(self):
+        self.assertEqual(self.blocker(self.world(homeland=True, state_mods={HOMELAND_BOOL: 1.0})), 0)
+
+    def test_the_first_reason_wins(self):
+        self.assertEqual(self.blocker(self.world(homeland=True, acceptance=10.0, allowed=STATUSES[1:])), 2)
+
+    def test_under_none_a_crossing_share_lifts_reason_6(self):
+        self.assertEqual(self.blocker(self.world(mode=3, cross=1.0)), 0)
+
+    def test_under_hybrid_reason_6_only_for_a_pop_that_speaks_the_hosts_language(self):
+        # The pass itself runs under Hybrid Cultures in LocalCultureTest; here the state keeps last year's host.
+        self.assertEqual(self.blocker(self.world(mode=1, speaks_host=True), run=False), 6)
+        self.assertEqual(self.blocker(self.world(mode=1), run=False), 0)
 
 
 if __name__ == "__main__":

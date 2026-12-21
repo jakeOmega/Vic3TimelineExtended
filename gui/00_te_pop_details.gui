@@ -16,6 +16,9 @@
 ### variables), with a tooltip naming the culture and the people a year
 ### (te_hc_pop_joining_tt), or the language step under Hybrid Cultures
 ### (te_hc_pop_language_tt). The figure is read live (te_hc_gui_people).
+### Where the pass moves none of a pop of another heritage group, a greyed
+### icon in the same place names the reason (te_hc_gui_blocker, one icon and
+### tooltip per reason, te_hc_pop_blocked_<n>_tt).
 ###
 ### WHY A 00_ FILE. A type's name is global, and the engine keeps the first
 ### definition it reads; a 00_ mod file is read before vanilla's (gotcha #30
@@ -381,6 +384,71 @@ types te_pop_details_types
 											parentanchor = vcenter
 											texture = "gfx/interface/icons/generic_icons/assimilation.dds"
 											tooltip = "te_hc_pop_language_tt"
+										}
+										# Greyed: a pop of another heritage group that the yearly pass moves none of,
+										# with the reason (te_hc_gui_blocker; Workshop, 2026-12-21).
+										icon = {
+											visible = "[And( Not( Pop.IsAssimilating ), EqualTo_CFixedPoint( GuiScope.SetRoot( Pop.MakeScope ).AddScope( 'te_hc_state', Pop.GetState.MakeScope ).AddScope( 'te_hc_owner', Pop.GetState.GetOwner.MakeScope ).ScriptValue('te_hc_gui_blocker'), '(CFixedPoint)1' ) )]"
+											position = { 5 0 }
+											size = { 25 25 }
+											parentanchor = vcenter
+											alpha = 0.4
+											texture = "gfx/interface/icons/generic_icons/assimilation.dds"
+											tooltip = "te_hc_pop_blocked_1_tt"
+										}
+										icon = {
+											visible = "[And( Not( Pop.IsAssimilating ), EqualTo_CFixedPoint( GuiScope.SetRoot( Pop.MakeScope ).AddScope( 'te_hc_state', Pop.GetState.MakeScope ).AddScope( 'te_hc_owner', Pop.GetState.GetOwner.MakeScope ).ScriptValue('te_hc_gui_blocker'), '(CFixedPoint)2' ) )]"
+											position = { 5 0 }
+											size = { 25 25 }
+											parentanchor = vcenter
+											alpha = 0.4
+											texture = "gfx/interface/icons/generic_icons/assimilation.dds"
+											tooltip = "te_hc_pop_blocked_2_tt"
+										}
+										icon = {
+											visible = "[And( Not( Pop.IsAssimilating ), EqualTo_CFixedPoint( GuiScope.SetRoot( Pop.MakeScope ).AddScope( 'te_hc_state', Pop.GetState.MakeScope ).AddScope( 'te_hc_owner', Pop.GetState.GetOwner.MakeScope ).ScriptValue('te_hc_gui_blocker'), '(CFixedPoint)3' ) )]"
+											position = { 5 0 }
+											size = { 25 25 }
+											parentanchor = vcenter
+											alpha = 0.4
+											texture = "gfx/interface/icons/generic_icons/assimilation.dds"
+											tooltip = "te_hc_pop_blocked_3_tt"
+										}
+										icon = {
+											visible = "[And( Not( Pop.IsAssimilating ), EqualTo_CFixedPoint( GuiScope.SetRoot( Pop.MakeScope ).AddScope( 'te_hc_state', Pop.GetState.MakeScope ).AddScope( 'te_hc_owner', Pop.GetState.GetOwner.MakeScope ).ScriptValue('te_hc_gui_blocker'), '(CFixedPoint)4' ) )]"
+											position = { 5 0 }
+											size = { 25 25 }
+											parentanchor = vcenter
+											alpha = 0.4
+											texture = "gfx/interface/icons/generic_icons/assimilation.dds"
+											tooltip = "te_hc_pop_blocked_4_tt"
+										}
+										icon = {
+											visible = "[And( Not( Pop.IsAssimilating ), EqualTo_CFixedPoint( GuiScope.SetRoot( Pop.MakeScope ).AddScope( 'te_hc_state', Pop.GetState.MakeScope ).AddScope( 'te_hc_owner', Pop.GetState.GetOwner.MakeScope ).ScriptValue('te_hc_gui_blocker'), '(CFixedPoint)5' ) )]"
+											position = { 5 0 }
+											size = { 25 25 }
+											parentanchor = vcenter
+											alpha = 0.4
+											texture = "gfx/interface/icons/generic_icons/assimilation.dds"
+											tooltip = "te_hc_pop_blocked_5_tt"
+										}
+										icon = {
+											visible = "[And( Not( Pop.IsAssimilating ), EqualTo_CFixedPoint( GuiScope.SetRoot( Pop.MakeScope ).AddScope( 'te_hc_state', Pop.GetState.MakeScope ).AddScope( 'te_hc_owner', Pop.GetState.GetOwner.MakeScope ).ScriptValue('te_hc_gui_blocker'), '(CFixedPoint)6' ) )]"
+											position = { 5 0 }
+											size = { 25 25 }
+											parentanchor = vcenter
+											alpha = 0.4
+											texture = "gfx/interface/icons/generic_icons/assimilation.dds"
+											tooltip = "te_hc_pop_blocked_6_tt"
+										}
+										icon = {
+											visible = "[And( Not( Pop.IsAssimilating ), EqualTo_CFixedPoint( GuiScope.SetRoot( Pop.MakeScope ).AddScope( 'te_hc_state', Pop.GetState.MakeScope ).AddScope( 'te_hc_owner', Pop.GetState.GetOwner.MakeScope ).ScriptValue('te_hc_gui_blocker'), '(CFixedPoint)7' ) )]"
+											position = { 5 0 }
+											size = { 25 25 }
+											parentanchor = vcenter
+											alpha = 0.4
+											texture = "gfx/interface/icons/generic_icons/assimilation.dds"
+											tooltip = "te_hc_pop_blocked_7_tt"
 										}
 										### END MOD ###
 										textbox = {
