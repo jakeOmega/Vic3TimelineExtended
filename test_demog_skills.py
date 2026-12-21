@@ -138,6 +138,14 @@ class TestStepOne(unittest.TestCase):
         for call in ("te_demog_sk_walk_init", "te_demog_sk_walk_pop", "te_demog_sk_walk_store", "te_demog_sk_country"):
             self.assertEqual(text.count(f"{call} = yes"), 1, call)
 
+    def test_the_start_year_seeds_at_the_base_games_start(self):
+        text = EFFECTS.read_text(encoding="utf-8-sig")
+        body = text[text.index("\nte_demog_sk_store_prof = {"):]
+        body = body[:body.index("\n}\n")]
+        first = body.index("te_demog_year <= te_demog_k_sk_fade_start")
+        self.assertLess(first, body.index("set_local_variable = { name = te_sk_h value = local_var:te_sk_t }"))
+        self.assertIn("value = local_var:te_sk_wf_$P$ add = local_var:te_sk_v_$P$", body)
+
     def test_the_log_line_names_every_profession(self):
         line = re.search(r'debug_log = "(TE_INFO demog_skills[^"]*)"', EFFECTS.read_text(encoding="utf-8-sig")).group(1)
         for p in PROFESSIONS:
@@ -151,11 +159,12 @@ def _constants():
             if k.startswith("te_demog_k_sk_") and isinstance(v[1], str)}
 
 
-def update(h, t, emp_share, mig=0.0, country=None, k=None):
-    """The yearly stock update as te_demog_sk_store_prof does it; h None is a state new to the stock."""
+def update(h, t, emp_share, mig=0.0, country=None, k=None, seed=None):
+    """The yearly stock update as te_demog_sk_store_prof does it; h None is a state new to the stock, which starts at
+    seed (the start year's: the profession's share plus vanilla's seeded outsiders) or else at t."""
     k = k or _constants()
     if h is None:
-        h = t
+        h = t if seed is None else seed
     else:
         rate = k["te_demog_k_sk_turnover"] + (k["te_demog_k_sk_adult"] if t > h else 0)
         h += (t - h) * rate
@@ -174,6 +183,8 @@ def outsiders(h, w, wf, emp, v, year, k=None):
 class TestModel(unittest.TestCase):
     def test_seed_and_steps(self):
         self.assertAlmostEqual(update(None, 0.1, 0.01), 0.1)
+        # the start year seeds at the base game's start, not at the training share (Jake, 2026-12-21)
+        self.assertAlmostEqual(update(None, 0.8, 0.01, seed=0.05), 0.05)
         # below the training share, turnover and adults' training: 4.5% of the gap a year
         self.assertAlmostEqual(update(0.1, 0.2, 0.01), 0.1045)
         # above it, turnover only
