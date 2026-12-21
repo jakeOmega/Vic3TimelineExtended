@@ -686,12 +686,15 @@ te_pa_fv_rt_open = {
 	NOT = {
 		AND = {
 			has_variable = te_pa_rp_host
+			exists = var:te_pa_rp_host
 			var:te_pa_rp_host = scope:$HOST$
 		}
 	}
 	NOT = {
 		AND = {
 			has_variable = te_pa_cn_ask
+			# a state an annexation merged away (exists guard: the 1836-1900 AI run, 2026-12-20)
+			exists = var:te_pa_cn_ask
 			var:te_pa_cn_ask = scope:$STATE$
 		}
 	}
