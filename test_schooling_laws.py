@@ -1,4 +1,5 @@
-"""Compulsory Secondary Education (issue #629): its Schools levels all count, someone asks for it, and work starts later."""
+"""Compulsory Secondary Education and the schooling amendments (issue #629): the law's Schools levels all count, someone
+asks for it, and work starts later; each amendment is offered when, and only when, its law can take it."""
 import json
 import re
 import unittest
@@ -93,6 +94,70 @@ class SchoolingLawTests(unittest.TestCase):
                         text("localization/english/te_miscellaneous_l_english.yml")).group(1)
         self.assertEqual(re.findall(r"#g \+(\d+)%#! \$(\w+)\$", loc),
                          [(f"{float(v) * 100:.0f}", k) for k, v in lines.items()])
+
+
+class SchoolingAmendmentTests(unittest.TestCase):
+    """The three amendments to the schools laws, each offered once when it fits (te_schooling_events.1-.3)."""
+    SHORT = {"tuition_free": ("amendment_tuition_free_higher_education", 1),
+             "guaranteed_places": ("amendment_guaranteed_places", 2),
+             "adult_education": ("amendment_adult_education", 3)}
+    amendments = text("common/amendments/te_schooling_amendments.txt")
+    triggers = text("common/scripted_triggers/te_schooling_triggers.txt")
+    effects = text("common/scripted_effects/te_schooling_effects.txt")
+    events = text("events/te_schooling_events.txt")
+    on_actions = text("common/on_actions/te_schooling_on_actions.txt")
+
+    def test_an_offer_asks_for_all_that_the_amendment_asks_for(self):
+        """add_amendment does nothing, without a word, on a law or a country the amendment doesn't take."""
+        for short, (name, _) in self.SHORT.items():
+            with self.subTest(amendment=name):
+                mine, ok = body(self.amendments, name), body(self.triggers, f"te_edu_ok_{short}")
+                hosts = re.findall(r"law_\w+", re.search(r"allowed_laws = \{(.*?)\}", mine, re.S).group(1))
+                self.assertEqual(re.findall(r"has_law = law_type:(\w+)", ok), hosts)
+                possible = re.search(r"\tpossible = \{\n(.*?)\n\t\}", mine, re.S).group(1)
+                for line in possible.splitlines():
+                    self.assertIn(line.strip(), ok)
+                self.assertIn(f"NOT = {{ has_amendment = amendment_type:{name} }}", ok)
+
+    def test_each_is_sent_by_its_offer_and_asked_for_again(self):
+        offer = body(self.effects, "te_edu_offer")
+        for short, (name, n) in self.SHORT.items():
+            with self.subTest(amendment=name):
+                self.assertRegex(offer, rf"te_edu_offered_{short} \}}\s+te_edu_ok_{short} = yes\s+\}}\s+"
+                                        rf"trigger_event = \{{ id = te_schooling_events\.{n} ")
+                event = body(self.events, rf"te_schooling_events\.{n}")
+                self.assertIn(f"type = {name}\n", event)
+                self.assertIn(f"te_edu_open_offer = {{ X = {short} ", event)
+                again = body(self.on_actions, f"te_edu_again_{short}")
+                self.assertIn(f"has_variable = te_edu_offered_{short}", again)
+                self.assertIn(f"25 = te_schooling_events.{n}\n", again)
+                self.assertIn(f"remove_variable = te_edu_offered_{short}", self.effects)
+
+    def test_the_schools_law_lists_name_the_whole_group(self):
+        laws = {name for name, entry in json.loads(text("vanilla_parsed/common/laws.json")).items()
+                if '"lawgroup_education_system"]' in json.dumps(entry)}
+        for path in (ROOT / "common/laws").glob("*.txt"):
+            source = path.read_text(encoding="utf-8-sig")
+            laws |= {n for n in re.findall(r"^(law_\w+) = \{", source, re.M)
+                     if "group = lawgroup_education_system" in body(source, n)}
+        self.assertEqual(len(laws), 5, laws)
+        for name in ("te_edu_enacting_schools_law", "te_edu_is_schools_law"):
+            self.assertEqual(set(re.findall(r"law_type:(\w+)", body(self.triggers, name))), laws, name)
+
+    def test_guaranteed_places_goes_when_what_it_stands_on_goes(self):
+        self.assertIn(f"has_law = law_type:{LAW}", body(self.triggers, "te_edu_places_fit"))
+        upkeep = body(self.effects, "te_edu_amendment_upkeep")
+        self.assertIn("NOT = { te_edu_places_fit = yes }", upkeep)
+        self.assertIn("remove_amendment = yes", upkeep)
+        self.assertIn("te_edu_amendment_upkeep = yes", body(self.on_actions, "te_edu_country_pulse"))
+
+    def test_the_texts_figures_are_the_scripts(self):
+        adult = float(re.search(r"state_adult_training_add = ([\d.]+)", self.amendments).group(1))
+        base = float(re.search(r"^te_demog_k_sk_adult = ([\d.]+)",
+                               text("common/script_values/te_demog_skills_values.txt"), re.M).group(1))
+        self.assertEqual(adult, base, "te_demog_how_skills says the amendment doubles what adults add")
+        self.assertIn(f"make up another #v {adult * 100:g}%#!", text("localization/english/te_concepts_l_english.yml"))
+        self.assertIn(f"The usual share is {base * 100:g}%", text("localization/english/te_modifiers_l_english.yml"))
 
 
 if __name__ == "__main__":
