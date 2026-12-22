@@ -237,6 +237,8 @@ te_demog_rf_selfcheck = {
 			NOT = { has_global_variable = te_demog_rf_selfcheck_done }
 			has_variable = te_dg_rf_out
 			var:te_dg_rf_out >= 5000
+			# a change of borders brings or takes people of its own (te_dg_land_net)
+			local_var:te_dg_land < 1
 		}
 		set_local_variable = { name = te_rf_chk_min value = { value = var:te_dg_people multiply = 0.005 } }
 		if = {

@@ -118,6 +118,12 @@ class TestProvinceLine(unittest.TestCase):
         eng.call("te_demog_state_census")
         self.assertNotIn("te_dg_provinces", eng.vars, "no census, no count")
 
+    def test_a_change_of_provinces_marks_the_steps_people_as_the_lands(self):
+        """te_dg_land, which te_demog_flows reads: 1 whichever way the count moved, 0 without a change or a count."""
+        for stored, land in ((8, 1), (14, 1), (12, 0), (None, 0)):
+            with self.subTest(stored=stored):
+                self.assertEqual(_pulse(12, stored).locals["te_dg_land"], land)
+
     def test_the_line_logs_a_change_only(self):
         for stored, logged in ((10, True), (14, True), (12, False), (None, False)):
             with self.subTest(stored=stored):

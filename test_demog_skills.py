@@ -226,6 +226,12 @@ class TestSkills(unittest.TestCase):
         self.assertEqual(self.k["te_demog_k_sk_pool"], 0.01)   # the Help page and the guide say 1%
         self.assertIn("every state puts 1% of its skills into a national pool", loc)
 
+    def test_people_who_came_with_land_start_at_the_target(self):
+        store = re.sub(r"\s+", " ", _body(self.text, "te_demog_sk_walk_store"))
+        self.assertIn("name = te_sk_land value = { value = var:te_dg_land_net divide = { value = var:te_dg_people min = 1 } max = 1 }", store)
+        area = re.sub(r"\s+", " ", _body(self.text, "te_demog_sk_store_area"))
+        self.assertIn("add = { value = local_var:te_sk_t_$A$ subtract = local_var:te_sk_h multiply = local_var:te_sk_land }", area)
+
     def test_the_world_pool_covers_every_skill(self):
         world = _body(self.text, "te_demog_sk_world")
         for call in ("te_demog_sk_world_add", "te_demog_sk_world_store"):
@@ -371,11 +377,12 @@ def world(countries):
     return stock / sum(-c[0] for c in left) * sum(c[0] for c in came) / sum(n * draw for n, _, _, draw in came)
 
 
-def step(s, t, entry, mig=0.0, country=0.0, adult=0.02):
-    """One skill's year; None is a state new to the skills."""
+def step(s, t, entry, mig=0.0, country=0.0, adult=0.02, land=0.0):
+    """One skill's year; None is a state new to the skills, land the share of its people who came with land."""
     if s is None:
         return t
     s += (t - s) * (entry + (adult if t > s else 0))
+    s += (t - s) * land
     return s + (country - s) * mig
 
 
@@ -402,6 +409,8 @@ class TestModel(unittest.TestCase):
         self.assertAlmostEqual(step(0.5, 1.0, 0.03), 0.525)     # new workers and adults
         self.assertAlmostEqual(step(1.0, 0.5, 0.03), 0.985)     # new workers only
         self.assertAlmostEqual(step(1.0, 1.0, 0.03, mig=0.2, country=0.5), 0.9)
+        self.assertAlmostEqual(step(1.0, 0.1, 0.0, land=1.0), 0.1)     # all its people new: as a new state
+        self.assertAlmostEqual(step(1.0, 0.1, 0.0, land=0.5), 0.55)
 
     def test_a_neglected_skill_halves_in_a_generation(self):
         s, years = 1.0, 0

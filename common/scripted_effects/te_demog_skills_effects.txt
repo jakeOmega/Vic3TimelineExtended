@@ -171,6 +171,17 @@ te_demog_sk_walk_store = {
 				}
 			}
 		}
+		# the share of the people who came with land last year (te_dg_land_net): they start at the state's target, as a state
+		# new to the skills does
+		set_local_variable = { name = te_sk_land value = 0 }
+		if = {
+			limit = {
+				has_variable = te_dg_land_net
+				var:te_dg_land_net > 0
+				var:te_dg_people > 0
+			}
+			set_local_variable = { name = te_sk_land value = { value = var:te_dg_land_net divide = { value = var:te_dg_people min = 1 } max = 1 } }
+		}
 		# each skill's target, summed over the features it reads
 		set_local_variable = { name = te_sk_t_letters value = 0 }
 		set_local_variable = { name = te_sk_t_science value = 0 }
@@ -297,6 +308,13 @@ te_demog_sk_store_area = {
 		set_local_variable = {
 			name = te_sk_h
 			value = { value = local_var:te_sk_t_$A$ subtract = var:te_dg_sk_$A$ multiply = local_var:te_sk_rate add = var:te_dg_sk_$A$ }
+		}
+		if = {
+			limit = { local_var:te_sk_land > 0 }
+			change_local_variable = {
+				name = te_sk_h
+				add = { value = local_var:te_sk_t_$A$ subtract = local_var:te_sk_h multiply = local_var:te_sk_land }
+			}
 		}
 		if = {
 			limit = {

@@ -933,6 +933,14 @@ te_debug_demog_runaway_selfcheck = {
 				divide = { value = local_var:te_dg_rw_rise min = 1 }
 			}
 		}
+		# people who came with land count as arrivals here: they explain the rise as migrants do
+		if = {
+			limit = { has_variable = te_dg_land_net }
+			change_local_variable = {
+				name = te_dg_rw_mig_share
+				add = { value = var:te_dg_land_net divide = { value = local_var:te_dg_rw_rise min = 1 } }
+			}
+		}
 		set_local_variable = { name = te_dg_rw_why value = 0 }
 		if = {
 			limit = { var:te_dg_walk_pop < 0 }
