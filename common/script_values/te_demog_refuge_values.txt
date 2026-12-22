@@ -59,9 +59,10 @@ te_demog_rf_room = {
 }
 
 # State scope: the acceptance scope:curr_culture's refugees need here: the owner's migration restrictiveness, less
-# te_demog_k_flight_bar_level a level of its Ministry of Refugee Affairs.
+# te_demog_k_flight_bar_ease (20) and te_demog_k_flight_bar_level a level of its Ministry of Refugee Affairs.
 te_demog_rf_bar = {
 	value = owner.modifier:country_migration_restrictiveness_add
+	subtract = te_demog_k_flight_bar_ease
 	subtract = {
 		value = owner.te_budget_level_institution_ministry_of_refugee_affairs
 		multiply = te_demog_k_flight_bar_level
