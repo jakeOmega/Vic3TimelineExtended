@@ -2225,6 +2225,8 @@ REPLACE:ideology_populist = {
 		law_free_trade = disapprove
 	}
 	lawgroup_migration = {
+		law_selective_immigration = neutral
+		law_guest_workers = disapprove
 		law_migration_controls = approve
 		law_closed_borders = neutral
 		law_no_migration_controls = neutral
@@ -6665,7 +6667,7 @@ REPLACE:ideology_jingoist_leader = {
 	}
 }
 
-# Forced REPLACE due to existing section(s): lawgroup_welfare
+# Forced REPLACE due to existing section(s): lawgroup_welfare, lawgroup_migration
 REPLACE:ideology_individualist = {
 	icon = "gfx/interface/icons/ideology_icons/individualist.dds"
 	lawgroup_frontier_ai_control = {
@@ -6750,6 +6752,8 @@ REPLACE:ideology_individualist = {
 		law_old_age_pension = strongly_disapprove
 	}
 	lawgroup_migration = {
+		law_selective_immigration = neutral
+		law_guest_workers = approve
 		law_no_migration_controls = approve
 		law_migration_controls = disapprove
 		law_closed_borders = strongly_disapprove
@@ -6767,6 +6771,13 @@ REPLACE:ideology_individualist = {
 # Forced REPLACE due to existing section(s): lawgroup_welfare
 REPLACE:ideology_proletarian = {
 	icon = "gfx/interface/icons/ideology_icons/proletarian.dds"
+	lawgroup_migration = {
+		law_no_migration_controls = neutral
+		law_migration_controls = neutral
+		law_closed_borders = neutral
+		law_guest_workers = disapprove
+		law_selective_immigration = neutral
+	}
 	lawgroup_frontier_ai_control = {
 		law_no_frontier_ai_policy = neutral
 		law_private_ai_labs = strongly_disapprove
@@ -7929,6 +7940,13 @@ REPLACE:ideology_pacifist = {
 # Forced REPLACE due to existing section(s): lawgroup_governance_principles, lawgroup_colonization, lawgroup_distribution_of_power
 REPLACE:ideology_plutocratic = {
 	icon = "gfx/interface/icons/ideology_icons/plutocratic.dds"
+	lawgroup_migration = {
+		law_no_migration_controls = neutral
+		law_migration_controls = neutral
+		law_closed_borders = neutral
+		law_guest_workers = approve
+		law_selective_immigration = approve
+	}
 	lawgroup_frontier_ai_control = {
 		law_no_frontier_ai_policy = neutral
 		law_private_ai_labs = strongly_approve
@@ -8467,7 +8485,7 @@ REPLACE:ideology_feminist_ig = {
 	}
 }
 
-# Forced REPLACE due to existing section(s): lawgroup_rights_of_women
+# Forced REPLACE due to existing section(s): lawgroup_rights_of_women, lawgroup_migration
 REPLACE:ideology_humanitarian = {
 	icon = "gfx/interface/icons/ideology_icons/ideology_leader/ideology_leader_humanitarism.dds"
 	character_ideology = yes
@@ -8599,6 +8617,8 @@ REPLACE:ideology_humanitarian = {
 		law_womens_suffrage = approve
 	}
 	lawgroup_migration = {
+		law_selective_immigration = neutral
+		law_guest_workers = disapprove
 		law_closed_borders = strongly_disapprove
 		law_migration_controls = disapprove
 		law_no_migration_controls = approve
@@ -9184,7 +9204,7 @@ REPLACE:ideology_humanitarian_royalist = {
 	}
 }
 
-# Forced REPLACE due to existing section(s): lawgroup_governance_principles
+# Forced REPLACE due to existing section(s): lawgroup_governance_principles, lawgroup_migration
 REPLACE:ideology_reactionary = {
 	icon = "gfx/interface/icons/ideology_icons/reactionary.dds"
 	lawgroup_frontier_ai_control = {
@@ -9341,6 +9361,8 @@ REPLACE:ideology_reactionary = {
 		law_multicultural = disapprove
 	}
 	lawgroup_migration = {
+		law_selective_immigration = neutral
+		law_guest_workers = disapprove
 		law_closed_borders = approve
 		law_migration_controls = strongly_approve
 		law_no_migration_controls = disapprove
@@ -13304,7 +13326,25 @@ INJECT:ideology_austrian_hegemony = {
 	}
 }
 
-INJECT:ideology_ethno_nationalist = {
+# Forced REPLACE due to existing section(s): lawgroup_migration
+REPLACE:ideology_ethno_nationalist = {
+	icon = "gfx/interface/icons/ideology_icons/ideology_leader/ideology_leader_ethno_nationalist.dds"
+	character_ideology = yes
+	lawgroup_frontier_ai_control = {
+		law_no_frontier_ai_policy = neutral
+		law_private_ai_labs = neutral
+		law_national_ai_licensing = approve
+		law_state_ai_monopoly = approve
+		law_international_ai_oversight = strongly_disapprove
+		law_open_weights = disapprove
+	}
+	lawgroup_bodily_autonomy = {
+		law_natural_form = neutral
+		law_licensed_modification = disapprove
+		law_morphological_freedom = strongly_disapprove
+		law_clade_citizenship = strongly_disapprove
+		law_prescribed_form = strongly_approve
+	}
 	lawgroup_minority_rights = {
 		law_minority_rights_violent_hostility = strongly_approve
 		law_minority_rights_ghettoization = approve
@@ -13314,20 +13354,263 @@ INJECT:ideology_ethno_nationalist = {
 		law_minority_rights_protection = strongly_disapprove
 		law_minority_rights_affirmative_action = strongly_disapprove
 	}
-	lawgroup_bodily_autonomy = {
-		law_natural_form = neutral
-		law_licensed_modification = disapprove
-		law_morphological_freedom = strongly_disapprove
-		law_clade_citizenship = strongly_disapprove
-		law_prescribed_form = strongly_approve
+	lawgroup_citizenship = {
+		law_ethnostate = strongly_approve
+		law_national_supremacy = approve
+		law_racial_segregation = approve
+		law_cultural_exclusion = disapprove
+		law_multicultural = strongly_disapprove
+		law_subjecthood = strongly_disapprove
 	}
-	lawgroup_frontier_ai_control = {
-		law_no_frontier_ai_policy = neutral
-		law_private_ai_labs = neutral
-		law_national_ai_licensing = approve
-		law_state_ai_monopoly = approve
-		law_international_ai_oversight = strongly_disapprove
-		law_open_weights = disapprove
+	lawgroup_migration = {
+		law_selective_immigration = disapprove
+		law_guest_workers = strongly_disapprove
+		law_migration_controls = strongly_approve
+		law_closed_borders = approve
+		law_no_migration_controls = disapprove
+	}
+	country_trigger = {
+		has_technology_researched = pan-nationalism
+	}
+	interest_group_leader_trigger = {
+		ideology_ethno_nationalist_valid_trigger = yes
+	}
+	non_interest_group_leader_trigger = {
+		# Agitator ideologies should disapprove of a current law
+		NAND = {
+			has_role_of_type = agitator
+			owner ?= {
+				has_law_or_variant = law_type:law_ethnostate
+				has_law_or_variant = law_type:law_migration_controls
+			}
+		}
+		interest_group ?= {
+			ideology_ethno_nationalist_valid_trigger = yes
+		}
+	}
+	interest_group_leader_weight = {
+		value = {
+			add = 100
+			desc = "base_value"
+		}
+		# More likely if people are angry
+		add = {
+			value = owner.radical_fraction
+			multiply = 100
+			desc = "COUNTRY_RADICALS"
+		}
+		# More likely with unowned claims
+		if = {
+			limit = {
+				owner.number_of_claims > 0
+			}
+			add = {
+				value = owner.number_of_claims
+				multiply = 25
+				max = 100
+				desc = "UNOWNED_CLAIMS"
+			}
+		}
+		# More likely with a convenient scapegoat
+		if = {
+			limit = {
+				owner ?= {
+					any_scope_state = {
+						is_incorporated = yes
+						any_scope_pop = {
+							pop_has_primary_culture = no
+							pop_acceptance < acceptance_status_4
+						}
+					}
+				}
+			}
+			add = {
+				value = 25
+				desc = "PRESENT_MINORITIES"
+			}
+			if = { # And if angry without ethnostate
+				limit = {
+					owner ?= {
+						NOT = { has_law_or_variant = law_type:law_ethnostate }
+					}
+					ig_approval <= define:NPolitics|APPROVAL_THRESHOLD_UNHAPPY
+				}
+				subtract = {
+					value = ig_approval
+					multiply = 5
+					desc = "IG_APPROVAL_BELOW_UNHAPPY"
+				}
+			}
+		}
+		# Less likely in council republic
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_council_republic
+				}
+			}
+			add = {
+				value = -75
+				desc = "COUNCIL_REPUBLIC_LAW"
+			}
+		}
+		# less likely if content without ethnostate
+		if = {
+			limit = {
+				owner ?= {
+					NOT = {
+						has_law_or_variant = law_type:law_ethnostate
+					}
+				}
+				ig_approval >= define:NPolitics|APPROVAL_THRESHOLD_HAPPY
+			}
+			subtract = {
+				value = ig_approval
+				multiply = 5
+				desc = "IG_APPROVAL_ABOVE_HAPPY"
+			}
+		}
+		# conservative and/or reactionary leaders have a higher spawn chance if the Anti-Dreyfusards won.
+		if = {
+			limit = {
+				has_variable = anti_dreyfusard_victory
+			}
+			add = {
+				value = 50
+				desc = "ANTI_DREYFUSARD_VICTORY"
+			}
+		}
+		# conservative and/or reactionary leaders have a higher spawn chance if you win the Two Spains as the conservatives.
+		if = {
+			limit = {
+				has_variable = spa_two_spains_conservative_victory
+			}
+			add = {
+				value = 50
+				desc = "SPA_CONSERVATIVE_VICTORY"
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					has_variable = communist_ig_var
+					has_variable = chose_vanguardism
+					has_variable = chose_anarchism
+					has_variable = chose_communism
+					has_variable = chose_fascism
+				}
+			}
+			multiply = {
+				value = 0.1
+				desc = "CHOSE_A_DIFFERENT_PATH"
+			}
+		}
+		multiply = {
+			value = 1
+			add = modifier:interest_group_ideology_ethno_nationalist_leader_chance_mult
+			desc = "EVENTS_AND_OTHER_EFFECTS"
+		}
+	}
+	non_interest_group_leader_weight = {
+		value = 100
+		# More likely if people are angry
+		add = {
+			value = owner.radical_fraction
+			multiply = 100
+		}
+		# More likely with unowned claims
+		if = {
+			limit = {
+				owner.number_of_claims > 0
+			}
+			add = {
+				value = owner.number_of_claims
+				multiply = 25
+				max = 100
+			}
+		}
+		# More likely with a convenient scapegoat
+		if = {
+			limit = {
+				owner ?= {
+					any_scope_state = {
+						is_incorporated = yes
+						any_scope_pop = {
+							pop_has_primary_culture = no
+							pop_acceptance < acceptance_status_4
+						}
+					}
+				}
+			}
+			add = 25
+			if = { # And if angry without ethnostate
+				limit = {
+					owner ?= {
+						NOT = { has_law_or_variant = law_type:law_ethnostate }
+					}
+					interest_group.ig_approval <= define:NPolitics|APPROVAL_THRESHOLD_UNHAPPY
+				}
+				subtract = {
+					value = interest_group.ig_approval
+					multiply = 5
+				}
+			}
+		}
+		# Less likely in council republic
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_council_republic
+				}
+			}
+			add = -75
+		}
+		# less likely if content without ethnostate
+		if = {
+			limit = {
+				owner ?= {
+					NOT = {
+						has_law_or_variant = law_type:law_ethnostate
+					}
+				}
+				interest_group.ig_approval >= define:NPolitics|APPROVAL_THRESHOLD_HAPPY
+			}
+			subtract = {
+				value = interest_group.ig_approval
+				multiply = 5
+			}
+		}
+		# conservative and/or reactionary leaders have a higher spawn chance if the Anti-Dreyfusards won.
+		if = {
+			limit = {
+				has_variable = anti_dreyfusard_victory
+			}
+			add = 50
+		}
+		# conservative and/or reactionary leaders have a higher spawn chance if you win the Two Spains as the conservatives.
+		if = {
+			limit = {
+				has_variable = spa_two_spains_conservative_victory
+			}
+			add = 50
+		}
+		if = {
+			limit = {
+				OR = {
+					has_variable = communist_ig_var
+					has_variable = chose_vanguardism
+					has_variable = chose_anarchism
+					has_variable = chose_communism
+					has_variable = chose_fascism
+				}
+			}
+			multiply = 0.1
+		}
+		multiply = {
+			value = 1
+			add = interest_group.modifier:interest_group_ideology_ethno_nationalist_leader_chance_mult
+			desc = "EVENTS_AND_OTHER_EFFECTS"
+		}
 	}
 }
 
@@ -13447,7 +13730,7 @@ INJECT:ideology_pious = {
 	}
 }
 
-# Forced REPLACE due to existing section(s): lawgroup_colonization, lawgroup_navy_model
+# Forced REPLACE due to existing section(s): lawgroup_colonization, lawgroup_navy_model, lawgroup_migration
 REPLACE:ideology_isolationist = {
 	icon = "gfx/interface/icons/ideology_icons/isolationist.dds"
 	lawgroup_frontier_ai_control = {
@@ -13519,6 +13802,8 @@ REPLACE:ideology_isolationist = {
 		law_colonial_exploitation = disapprove
 	}
 	lawgroup_migration = {
+		law_selective_immigration = neutral
+		law_guest_workers = disapprove
 		law_closed_borders = strongly_approve
 		law_migration_controls = approve
 		law_no_migration_controls = disapprove
@@ -16693,7 +16978,7 @@ REPLACE:ideology_feminist_movement = {
 	}
 }
 
-# Forced REPLACE due to existing section(s): lawgroup_governance_principles
+# Forced REPLACE due to existing section(s): lawgroup_governance_principles, lawgroup_migration
 REPLACE:ideology_reactionary_movement = {
 	icon = "gfx/interface/icons/ideology_icons/reactionary.dds"
 	lawgroup_frontier_ai_control = {
@@ -16800,6 +17085,8 @@ REPLACE:ideology_reactionary_movement = {
 		law_multicultural = disapprove
 	}
 	lawgroup_migration = {
+		law_selective_immigration = neutral
+		law_guest_workers = disapprove
 		law_closed_borders = approve
 		law_migration_controls = strongly_approve
 		law_no_migration_controls = disapprove
@@ -16968,7 +17255,24 @@ REPLACE:ideology_traditionalist_minoritarian_movement = {
 	}
 }
 
-INJECT:ideology_ethno_nationalist_movement = {
+# Forced REPLACE due to existing section(s): lawgroup_migration
+REPLACE:ideology_ethno_nationalist_movement = {
+	icon = "gfx/interface/icons/ideology_icons/ethno_nationalist.dds"
+	lawgroup_frontier_ai_control = {
+		law_no_frontier_ai_policy = neutral
+		law_private_ai_labs = neutral
+		law_national_ai_licensing = approve
+		law_state_ai_monopoly = approve
+		law_international_ai_oversight = strongly_disapprove
+		law_open_weights = disapprove
+	}
+	lawgroup_bodily_autonomy = {
+		law_natural_form = neutral
+		law_licensed_modification = disapprove
+		law_morphological_freedom = strongly_disapprove
+		law_clade_citizenship = strongly_disapprove
+		law_prescribed_form = strongly_approve
+	}
 	lawgroup_minority_rights = {
 		law_minority_rights_violent_hostility = strongly_approve
 		law_minority_rights_ghettoization = approve
@@ -16978,20 +17282,20 @@ INJECT:ideology_ethno_nationalist_movement = {
 		law_minority_rights_protection = strongly_disapprove
 		law_minority_rights_affirmative_action = strongly_disapprove
 	}
-	lawgroup_bodily_autonomy = {
-		law_natural_form = neutral
-		law_licensed_modification = disapprove
-		law_morphological_freedom = strongly_disapprove
-		law_clade_citizenship = strongly_disapprove
-		law_prescribed_form = strongly_approve
+	lawgroup_citizenship = {
+		law_ethnostate = strongly_approve
+		law_national_supremacy = approve
+		law_racial_segregation = approve
+		law_cultural_exclusion = disapprove
+		law_multicultural = strongly_disapprove
+		law_subjecthood = strongly_disapprove
 	}
-	lawgroup_frontier_ai_control = {
-		law_no_frontier_ai_policy = neutral
-		law_private_ai_labs = neutral
-		law_national_ai_licensing = approve
-		law_state_ai_monopoly = approve
-		law_international_ai_oversight = strongly_disapprove
-		law_open_weights = disapprove
+	lawgroup_migration = {
+		law_selective_immigration = disapprove
+		law_guest_workers = strongly_disapprove
+		law_migration_controls = strongly_approve
+		law_closed_borders = approve
+		law_no_migration_controls = disapprove
 	}
 }
 
@@ -17864,13 +18168,15 @@ REPLACE:ideology_meiji_restorationist_movement_shojoi = {
 		law_isolationism = approve
 	}
 	lawgroup_migration = {
+		law_selective_immigration = disapprove
+		law_guest_workers = strongly_disapprove
 		law_closed_borders = approve
 		law_migration_controls = disapprove
 		law_no_migration_controls = strongly_disapprove
 	}
 }
 
-# Forced REPLACE due to existing section(s): lawgroup_army_model, lawgroup_navy_model
+# Forced REPLACE due to existing section(s): lawgroup_army_model, lawgroup_navy_model, lawgroup_migration
 REPLACE:ideology_mitogaku = {
 	icon = "gfx/interface/icons/ideology_icons/ideology_leader/mitogaku.dds"
 	character_ideology = yes
@@ -17919,6 +18225,8 @@ REPLACE:ideology_mitogaku = {
 		law_no_schools = disapprove
 	}
 	lawgroup_migration = {
+		law_selective_immigration = disapprove
+		law_guest_workers = disapprove
 		law_closed_borders = approve
 		law_migration_controls = neutral
 		law_no_migration_controls = disapprove
@@ -18030,7 +18338,7 @@ REPLACE:ideology_mitogaku = {
 	}
 }
 
-# Forced REPLACE due to existing section(s): lawgroup_army_model, lawgroup_navy_model
+# Forced REPLACE due to existing section(s): lawgroup_army_model, lawgroup_navy_model, lawgroup_migration
 REPLACE:ideology_shojoi = {
 	icon = "gfx/interface/icons/ideology_icons/ideology_leader/isolationist.dds"
 	character_ideology = yes
@@ -18057,6 +18365,8 @@ REPLACE:ideology_shojoi = {
 		law_isolationism = approve
 	}
 	lawgroup_migration = {
+		law_selective_immigration = disapprove
+		law_guest_workers = strongly_disapprove
 		law_closed_borders = approve
 		law_migration_controls = disapprove
 		law_no_migration_controls = strongly_disapprove
@@ -20458,7 +20768,7 @@ REPLACE:ideology_nihilist = {
 	}
 }
 
-# Forced REPLACE due to existing section(s): lawgroup_governance_principles, lawgroup_distribution_of_power
+# Forced REPLACE due to existing section(s): lawgroup_governance_principles, lawgroup_distribution_of_power, lawgroup_migration
 REPLACE:ideology_rangaku = {
 	icon = "gfx/interface/icons/ideology_icons/ilustrado.dds"
 	lawgroup_governance_principles = {
@@ -20498,6 +20808,8 @@ REPLACE:ideology_rangaku = {
 		law_free_trade = approve
 	}
 	lawgroup_migration = {
+		law_selective_immigration = approve
+		law_guest_workers = neutral
 		law_closed_borders = disapprove
 		law_migration_controls = approve
 		law_no_migration_controls = neutral
@@ -20507,6 +20819,13 @@ REPLACE:ideology_rangaku = {
 # Forced REPLACE due to existing section(s): lawgroup_governance_principles, lawgroup_distribution_of_power
 REPLACE:ideology_technocratic = {
 	icon = "gfx/interface/icons/ideology_icons/technocratic.dds"
+	lawgroup_migration = {
+		law_no_migration_controls = neutral
+		law_migration_controls = neutral
+		law_closed_borders = neutral
+		law_guest_workers = neutral
+		law_selective_immigration = approve
+	}
 	lawgroup_frontier_ai_control = {
 		law_no_frontier_ai_policy = neutral
 		law_private_ai_labs = approve
@@ -21376,7 +21695,7 @@ REPLACE:ideology_corporatist = {
 	}
 }
 
-# Forced REPLACE due to existing section(s): lawgroup_welfare
+# Forced REPLACE due to existing section(s): lawgroup_welfare, lawgroup_migration
 REPLACE:ideology_malthusian = {
 	icon = "gfx/interface/icons/ideology_icons/malthusian.dds"
 	lawgroup_caste_hegemony = {
@@ -21413,6 +21732,8 @@ REPLACE:ideology_malthusian = {
 		law_old_age_pension = strongly_disapprove
 	}
 	lawgroup_migration = {
+		law_selective_immigration = neutral
+		law_guest_workers = approve
 		law_no_migration_controls = approve
 		law_migration_controls = disapprove
 		law_closed_borders = strongly_disapprove
@@ -21511,7 +21832,7 @@ REPLACE:ideology_slave_revolt_movement = {
 	}
 }
 
-# Forced REPLACE due to existing section(s): lawgroup_policing
+# Forced REPLACE due to existing section(s): lawgroup_policing, lawgroup_migration
 REPLACE:ideology_sovereignist = {
 	icon = "gfx/interface/icons/ideology_icons/sovereignist.dds"
 	lawgroup_citizenship = {
@@ -21536,13 +21857,15 @@ REPLACE:ideology_sovereignist = {
 		law_protected_speech = strongly_approve
 	}
 	lawgroup_migration = {
+		law_selective_immigration = neutral
+		law_guest_workers = disapprove
 		law_closed_borders = approve
 		law_migration_controls = strongly_approve
 		law_no_migration_controls = disapprove
 	}
 }
 
-# Forced REPLACE due to existing section(s): lawgroup_policing
+# Forced REPLACE due to existing section(s): lawgroup_policing, lawgroup_migration
 REPLACE:ideology_sovereignist_leader = {
 	icon = "gfx/interface/icons/ideology_icons/ideology_leader/ideology_leader_sovereignist.dds"
 	character_ideology = yes
@@ -21568,6 +21891,8 @@ REPLACE:ideology_sovereignist_leader = {
 		law_protected_speech = strongly_approve
 	}
 	lawgroup_migration = {
+		law_selective_immigration = neutral
+		law_guest_workers = disapprove
 		law_closed_borders = approve
 		law_migration_controls = strongly_approve
 		law_no_migration_controls = disapprove
@@ -21646,7 +21971,7 @@ REPLACE:ideology_sovereignist_leader = {
 	}
 }
 
-# Forced REPLACE due to existing section(s): lawgroup_policing
+# Forced REPLACE due to existing section(s): lawgroup_policing, lawgroup_migration
 REPLACE:ideology_sovereignist_movement = {
 	icon = "gfx/interface/icons/ideology_icons/sovereignist.dds"
 	lawgroup_citizenship = {
@@ -21671,6 +21996,8 @@ REPLACE:ideology_sovereignist_movement = {
 		law_protected_speech = strongly_approve
 	}
 	lawgroup_migration = {
+		law_selective_immigration = neutral
+		law_guest_workers = disapprove
 		law_closed_borders = approve
 		law_migration_controls = strongly_approve
 		law_no_migration_controls = disapprove
@@ -22043,7 +22370,7 @@ REPLACE:ideology_anti_communist_movement = {
 	}
 }
 
-# Forced REPLACE due to existing section(s): lawgroup_distribution_of_power
+# Forced REPLACE due to existing section(s): lawgroup_distribution_of_power, lawgroup_migration
 REPLACE:ideology_defensist = {
 	icon = "gfx/interface/icons/ideology_icons/defensist.dds"
 	lawgroup_distribution_of_power = {
@@ -22079,6 +22406,8 @@ REPLACE:ideology_defensist = {
 		law_factory_councils = neutral
 	}
 	lawgroup_migration = {
+		law_selective_immigration = neutral
+		law_guest_workers = disapprove
 		law_migration_controls = neutral
 		law_closed_borders = approve
 		law_no_migration_controls = disapprove
@@ -22200,7 +22529,7 @@ REPLACE:ideology_militant = {
 	}
 }
 
-# Forced REPLACE due to existing section(s): lawgroup_colonization
+# Forced REPLACE due to existing section(s): lawgroup_colonization, lawgroup_migration
 REPLACE:ideology_internationalist = {
 	icon = "gfx/interface/icons/ideology_icons/internationalist.dds"
 	lawgroup_citizenship = {
@@ -22220,6 +22549,8 @@ REPLACE:ideology_internationalist = {
 		law_frontier_colonization = disapprove
 	}
 	lawgroup_migration = {
+		law_selective_immigration = approve
+		law_guest_workers = neutral
 		law_migration_controls = neutral
 		law_closed_borders = disapprove
 		law_no_migration_controls = approve
@@ -22316,7 +22647,7 @@ REPLACE:ideology_spiritual = {
 	}
 }
 
-# Forced REPLACE due to existing section(s): lawgroup_policing, lawgroup_rights_of_women
+# Forced REPLACE due to existing section(s): lawgroup_policing, lawgroup_rights_of_women, lawgroup_migration
 REPLACE:ideology_universalist = {
 	icon = "gfx/interface/icons/ideology_icons/humanitarism.dds"
 	lawgroup_citizenship = {
@@ -22355,13 +22686,15 @@ REPLACE:ideology_universalist = {
 		law_womens_suffrage = neutral
 	}
 	lawgroup_migration = {
+		law_selective_immigration = approve
+		law_guest_workers = neutral
 		law_migration_controls = disapprove
 		law_closed_borders = strongly_disapprove
 		law_no_migration_controls = approve
 	}
 }
 
-# Forced REPLACE due to existing section(s): lawgroup_policing, lawgroup_rights_of_women
+# Forced REPLACE due to existing section(s): lawgroup_policing, lawgroup_rights_of_women, lawgroup_migration
 REPLACE:ideology_universalist_modern = {
 	icon = "gfx/interface/icons/ideology_icons/humanitarism.dds"
 	priority = 100
@@ -22401,6 +22734,8 @@ REPLACE:ideology_universalist_modern = {
 		law_womens_suffrage = approve
 	}
 	lawgroup_migration = {
+		law_selective_immigration = approve
+		law_guest_workers = neutral
 		law_migration_controls = disapprove
 		law_closed_borders = strongly_disapprove
 		law_no_migration_controls = approve
