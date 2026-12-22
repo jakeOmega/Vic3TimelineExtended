@@ -2441,7 +2441,7 @@ types global_warming_widget_types
 			flowcontainer = {
 				visible = "[JournalEntry.IsActive]"
 				direction = vertical
-				parentanchor = hcenter
+				minimumsize = { 520 -1 }
 				ignoreinvisible = yes
 				spacing = 4
 

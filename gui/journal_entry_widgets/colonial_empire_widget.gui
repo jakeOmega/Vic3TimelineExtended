@@ -3752,7 +3752,7 @@ types colonial_empire_widget_types
 
 			flowcontainer = {
 				direction = vertical
-				parentanchor = hcenter
+				minimumsize = { 520 -1 }
 				ignoreinvisible = yes
 				spacing = 4
 				visible = "[GetScriptedGui('te_window_colonial_empire_tab_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"

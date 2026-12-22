@@ -116,7 +116,7 @@ class FrameTest(unittest.TestCase):
 # its column, or only what never grows stands above it.
 ANCHORED_SECTIONS = {
     "te_ce_sec_history", "te_ce_sec_holdings", "te_covert_sec_operations",
-    "te_gm_sec_commission", "te_grid_building_section", "te_gw_sec_history",
+    "te_grid_building_section", "te_gw_sec_history",
     "te_gw_sec_policies", "te_la_section", "te_nuclear_sec_crisis",
     "te_nuclear_sec_programme", "te_st_res_sec_inventory", "te_tax_history_section",
     "te_tax_light_section", "te_tax_politics_section", "te_un_sec_assembly",

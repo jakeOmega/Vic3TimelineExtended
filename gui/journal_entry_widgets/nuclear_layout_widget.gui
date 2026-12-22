@@ -284,7 +284,7 @@ types nuclear_layout_widget_types
 
 			flowcontainer = {
 				direction = vertical
-				parentanchor = hcenter
+				minimumsize = { 520 -1 }
 				ignoreinvisible = yes
 				spacing = 4
 				visible = "[GetScriptedGui('te_military_nuclear_tab_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"

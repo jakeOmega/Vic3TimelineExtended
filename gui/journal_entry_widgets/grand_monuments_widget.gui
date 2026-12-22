@@ -2307,7 +2307,7 @@ types grand_monuments_widget_types
 	### "commission" names.
 	type te_gm_sec_commission = flowcontainer {
 		direction = vertical
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
 		spacing = 4
 		visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('gm_disp_com_open'), '(CFixedPoint)1' )]"
@@ -3804,7 +3804,7 @@ types grand_monuments_widget_types
 
 			flowcontainer = {
 				direction = vertical
-				parentanchor = hcenter
+				minimumsize = { 520 -1 }
 				ignoreinvisible = yes
 				spacing = 4
 				visible = "[GetScriptedGui('te_window_grand_monuments_tab_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"
