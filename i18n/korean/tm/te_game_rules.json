@@ -1,0 +1,626 @@
+{
+ "rule_assimilation_cultures_rule": {
+  "en": "Assimilation Across Heritages",
+  "ko": "명맥을 넘는 융화"
+ },
+ "rule_banking_system_rule": {
+  "en": "Banking System",
+  "ko": "은행 제도"
+ },
+ "rule_covert_warfare_rule": {
+  "en": "Covert Warfare",
+  "ko": "비밀전"
+ },
+ "rule_cultural_hegemony_rule": {
+  "en": "Cultural Hegemony",
+  "ko": "문화 패권"
+ },
+ "rule_culture_merges_cross_family_rule": {
+  "en": "Cross-Family Culture Merges",
+  "ko": "계통 간 문화 통합"
+ },
+ "rule_culture_merges_rule": {
+  "en": "Culture Merges",
+  "ko": "문화 통합"
+ },
+ "rule_custom_religions_allowed_rule": {
+  "en": "Custom Religion Allowed",
+  "ko": "사용자 지정 종교 허용"
+ },
+ "rule_decolonization_rule": {
+  "en": "Decolonization",
+  "ko": "탈식민지화"
+ },
+ "rule_free_market_construction_rule": {
+  "en": "Free Market Construction",
+  "ko": "자유 시장 건설"
+ },
+ "rule_global_commons_rule": {
+  "en": "Global Commons",
+  "ko": "국제 공역"
+ },
+ "rule_global_warming_rule": {
+  "en": "Global Warming",
+  "ko": "지구 온난화"
+ },
+ "rule_heir_education_rule": {
+  "en": "Heir Education",
+  "ko": "후계자 교육"
+ },
+ "rule_internal_resettlement_rule": {
+  "en": "Internal Resettlement",
+  "ko": "국내 재정착"
+ },
+ "rule_nuclear_weapons_rule": {
+  "en": "Nuclear Weapons",
+  "ko": "핵무기"
+ },
+ "rule_social_movements_rule": {
+  "en": "Social Movements",
+  "ko": "사회 운동"
+ },
+ "rule_te_batch_investment_rule": {
+  "en": "Batched Private Investment",
+  "ko": "민간 투자 일괄 처리"
+ },
+ "rule_te_principle_slots_rule": {
+  "en": "Power Bloc Principle Slots",
+  "ko": "세력 블록 원칙 칸"
+ },
+ "rule_te_small_economy_construction_rule": {
+  "en": "Small-Economy Construction",
+  "ko": "소규모 경제 건설"
+ },
+ "rule_universal_aptitude_traits_rule": {
+  "en": "Universal Aptitude Traits",
+  "ko": "보편적 적성 특성"
+ },
+ "rule_world_war_rule": {
+  "en": "World War",
+  "ko": "세계 대전"
+ },
+ "setting_assimilation_cultures_hybrid": {
+  "en": "Hybrid Cultures",
+  "ko": "혼성 문화"
+ },
+ "setting_assimilation_cultures_hybrid_desc": {
+  "en": "A [concept_pop] of another heritage group takes up the majority's language and keeps its heritage, in a hybrid culture such as $hc_anglophone_african$. It joins the majority only if a $lawgroup_bodily_autonomy$ law allows it, or if its [concept_culture] shares a homeland you hold with a primary culture of a neighboring heritage group.",
+  "ko": "다른 명맥 집단의 [concept_pop]은 다수파의 언어를 받아들이되 자신의 명맥은 유지하여 $hc_anglophone_african$ 같은 혼성 문화가 됩니다. $lawgroup_bodily_autonomy$ 법이 허용하거나, 해당 [concept_culture]가 인접 명맥 집단의 주류 문화와 우리가 보유한 본토를 공유하는 경우에만 다수파에 합류합니다."
+ },
+ "setting_assimilation_cultures_none": {
+  "en": "None",
+  "ko": "없음"
+ },
+ "setting_assimilation_cultures_none_desc": {
+  "en": "No hybrid cultures form, and no [concept_pop] joins a [concept_culture] of another heritage group unless a $lawgroup_bodily_autonomy$ law allows it or the two are of neighboring heritage groups and share a homeland you hold. Within a heritage group pops assimilate as before. Hybrid pops from another setting stay as they are.",
+  "ko": "혼성 문화가 형성되지 않으며, $lawgroup_bodily_autonomy$ 법이 허용하거나 두 문화가 인접 명맥 집단에 속하고 우리가 보유한 본토를 공유하지 않는 한 [concept_pop]은 다른 명맥 집단의 [concept_culture]에 합류하지 않습니다. 같은 명맥 집단 안에서는 인구층이 이전처럼 융화됩니다. 다른 설정에서 생긴 혼성 인구층은 그대로 남습니다."
+ },
+ "setting_assimilation_cultures_unrestricted": {
+  "en": "Unrestricted",
+  "ko": "제한 없음"
+ },
+ "setting_assimilation_cultures_unrestricted_desc": {
+  "en": "A [concept_pop] can join the largest primary [concept_culture] in its state whatever its heritage, as in the base game. For a pop of another heritage group the mod does this once a year, shown on the pop's Culture row by an icon of its own. Hybrid pops from another setting join the majority at the usual rate.",
+  "ko": "기본 게임처럼, [concept_pop]은 명맥과 관계없이 소속 주에서 가장 큰 주류 [concept_culture]에 합류할 수 있습니다. 다른 명맥 집단의 인구층에 대해서는 이 모드가 1년에 한 번 처리하며, 인구층의 문화 행에 별도의 아이콘으로 표시됩니다. 다른 설정에서 생긴 혼성 인구층은 평소 속도로 다수파에 합류합니다."
+ },
+ "setting_banking_system_disabled": {
+  "en": "Banking System Disabled",
+  "ko": "은행 제도 비활성화"
+ },
+ "setting_banking_system_disabled_desc": {
+  "en": "The [concept_banking_cycle] [concept_journal_entry] is disabled. [concept_financial_regulation] laws keep their general economic effects, such as Urban Center [concept_throughput], [concept_investment_pool] contributions, innovation, and government [concept_dividends], but banking-specific modifiers are inactive.",
+  "ko": "[concept_banking_cycle] [concept_journal_entry]이 비활성화됩니다. [concept_financial_regulation] 법은 도심지 [concept_throughput], [concept_investment_pool] 기여, 혁신, 정부 [concept_dividends] 같은 일반 경제 효과를 유지하지만, 은행 전용 변화 요인은 작동하지 않습니다."
+ },
+ "setting_banking_system_enabled": {
+  "en": "Banking System Enabled",
+  "ko": "은행 제도 활성화"
+ },
+ "setting_banking_system_enabled_desc": {
+  "en": "The [concept_banking_cycle] [concept_journal_entry] is active. [concept_financial_regulation] laws provide banking intervention tools, momentum effects, and crash chance modifiers that interact with the banking cycle system.",
+  "ko": "[concept_banking_cycle] [concept_journal_entry]이 활성화됩니다. [concept_financial_regulation] 법은 은행 개입 수단, 모멘텀 효과, 그리고 금융 순환 체계와 상호작용하는 붕괴 확률 변화 요인을 제공합니다."
+ },
+ "setting_banking_system_simplified": {
+  "en": "Banking System Simplified",
+  "ko": "은행 제도 간소화"
+ },
+ "setting_banking_system_simplified_desc": {
+  "en": "The [concept_banking_cycle] [concept_journal_entry] is active, without monetary policy: no policy rate to set, no inflation, no exchange rate, and no currency pegs, swap lines or shared currency. Your government still borrows at the world reference rate plus its own risk premium.",
+  "ko": "[concept_banking_cycle] [concept_journal_entry]이 통화 정책 없이 활성화됩니다. 설정할 기준 금리도, 인플레이션도, 환율도 없으며, 고정환율, 통화 스와프, 공동 통화도 없습니다. 정부는 여전히 세계 준거 금리에 자국의 위험 가산금리를 더한 금리로 자금을 빌립니다."
+ },
+ "setting_covert_warfare_disabled": {
+  "en": "Covert Warfare Disabled",
+  "ko": "비밀전 비활성화"
+ },
+ "setting_covert_warfare_disabled_desc": {
+  "en": "The covert warfare [concept_journal_entry] is disabled. [concept_intelligence_capacity] modifiers from technologies still appear but [concept_covert_operations] are unavailable.",
+  "ko": "비밀전 [concept_journal_entry]이 비활성화됩니다. 기술의 [concept_intelligence_capacity] 변화 요인은 여전히 표시되지만 [concept_covert_operations]은 사용할 수 없습니다."
+ },
+ "setting_covert_warfare_early_unlock": {
+  "en": "Covert Warfare: Early Unlock",
+  "ko": "비밀전: 조기 해금"
+ },
+ "setting_covert_warfare_early_unlock_desc": {
+  "en": "The [concept_covert_warfare_system] [concept_journal_entry] opens with $central_archives$. Funding above Professional needs what opens it under Late Unlock, and only operations whose technology you have can be launched: espionage and wartime sabotage at first.",
+  "ko": "[concept_covert_warfare_system] [concept_journal_entry]이 $central_archives$ 기술로 열립니다. 전문 등급을 넘는 자금 지원에는 후기 해금에서 항목을 여는 조건이 필요하며, 기술을 보유한 작전만 개시할 수 있습니다. 처음에는 첩보와 전시 파괴 공작만 가능합니다."
+ },
+ "setting_covert_warfare_enabled": {
+  "en": "Covert Warfare: Late Unlock",
+  "ko": "비밀전: 후기 해금"
+ },
+ "setting_covert_warfare_enabled_desc": {
+  "en": "The [concept_covert_warfare_system] [concept_journal_entry] opens with $mainframe_computers$, $computer_networks$, $cyber_warfare$, $quantum_computing$ or $law_ministry_of_intelligence_and_security$. Nations build [concept_intelligence_capacity] through technology and [concept_literacy], and launch [concept_covert_operations] against rivals.",
+  "ko": "[concept_covert_warfare_system] [concept_journal_entry]이 $mainframe_computers$, $computer_networks$, $cyber_warfare$, $quantum_computing$ 또는 $law_ministry_of_intelligence_and_security$로 열립니다. 국가는 기술과 [concept_literacy]를 통해 [concept_intelligence_capacity]을 쌓고, 경쟁국을 상대로 [concept_covert_operations]을 개시합니다."
+ },
+ "setting_cultural_hegemony_disabled": {
+  "en": "Cultural Hegemony Disabled",
+  "ko": "문화 패권 비활성화"
+ },
+ "setting_cultural_hegemony_disabled_desc": {
+  "en": "The cultural hegemony [concept_journal_entry] is disabled. [concept_cultural_pull] modifiers from technologies and events still apply to tooltips but have no gameplay effect.",
+  "ko": "문화 패권 [concept_journal_entry]이 비활성화됩니다. 기술과 이벤트의 [concept_cultural_pull] 변화 요인은 여전히 도움말에 표시되지만 게임에는 아무 효과가 없습니다."
+ },
+ "setting_cultural_hegemony_early_unlock": {
+  "en": "Cultural Hegemony: Early Unlock",
+  "ko": "문화 패권: 조기 해금"
+ },
+ "setting_cultural_hegemony_early_unlock_desc": {
+  "en": "As Late Unlock, but the [concept_journal_entry] opens once any country has the $electric_telegraph$, and International Cultural Outreach needs the telegraph rather than $mass_media$. The Global Media Campaign and the events about broadcast media still wait for $mass_media$.",
+  "ko": "후기 해금과 같지만, 어느 국가든 $electric_telegraph$ 기술을 보유하면 [concept_journal_entry]이 열리며, 국제 문화 교류에는 $mass_media$ 대신 전보가 필요합니다. 세계 언론 홍보전과 방송 매체 관련 이벤트는 여전히 $mass_media$ 기술이 있어야 합니다."
+ },
+ "setting_cultural_hegemony_enabled": {
+  "en": "Cultural Hegemony: Late Unlock",
+  "ko": "문화 패권: 후기 해금"
+ },
+ "setting_cultural_hegemony_enabled_desc": {
+  "en": "The [concept_cultural_hegemony_system] [concept_journal_entry] opens once any country has $mass_media$. Nations compete for global cultural influence through art, [concept_prestige], living standards, and technology, and the dominant cultural power attracts migrants.",
+  "ko": "어느 국가든 $mass_media$ 기술을 보유하면 [concept_cultural_hegemony_system] [concept_journal_entry]이 열립니다. 국가들은 예술, [concept_prestige], 생활 수준, 기술로 세계적 문화 영향력을 다투며, 가장 지배적인 문화 강국은 이민자를 끌어들입니다."
+ },
+ "setting_culture_merges_cross_family_disabled": {
+  "en": "Cross-Family Culture Merges Disabled",
+  "ko": "어족 간 문화 통합 비활성화"
+ },
+ "setting_culture_merges_cross_family_disabled_desc": {
+  "en": "Only related cultures merge. The merges across language families, such as $flemish$ and $wallonian$ into Belgian, never start. Turned off mid-game, a running one takes in no culture that needs $universal_translation$, and the cultures already joined finish converting.",
+  "ko": "친연 관계가 있는 문화만 통합됩니다. $flemish$과 $wallonian$이 벨기에인으로 합쳐지는 것처럼 어족을 넘는 통합은 시작되지 않습니다. 게임 도중에 끄면, 진행 중인 통합은 $universal_translation$ 기술이 필요한 문화를 더 받아들이지 않고, 이미 합류한 문화는 전환을 마칩니다."
+ },
+ "setting_culture_merges_cross_family_enabled": {
+  "en": "Cross-Family Culture Merges Enabled",
+  "ko": "어족 간 문화 통합 활성화"
+ },
+ "setting_culture_merges_cross_family_enabled_desc": {
+  "en": "Once $universal_translation$ is researched, cultures that speak unrelated languages can merge too, such as $flemish$ and $wallonian$ into Belgian. They need everything a merge of related cultures needs, and fifty years held and accepted together. Needs the $rule_culture_merges_rule$ rule on.",
+  "ko": "$universal_translation$ 기술을 연구하면, $flemish$과 $wallonian$이 벨기에인으로 합쳐지는 것처럼 친연 관계가 없는 언어를 쓰는 문화도 통합할 수 있습니다. 친연 문화의 통합에 필요한 모든 조건에 더해, 50년 동안 함께 보유하고 수용해야 합니다. $rule_culture_merges_rule$ 규칙이 켜져 있어야 합니다."
+ },
+ "setting_culture_merges_disabled": {
+  "en": "Culture Merges Disabled",
+  "ko": "문화 통합 비활성화"
+ },
+ "setting_culture_merges_disabled_desc": {
+  "en": "Related cultures stay separate and no merge starts. Turned off mid-game, a running merge pauses where it stands: pops that have converted keep their new culture, and the merge resumes if the rule is turned back on. The laws, technologies and institutions that speed merges keep their other effects.",
+  "ko": "친연 문화가 분리된 채 남으며 통합이 시작되지 않습니다. 게임 도중에 끄면 진행 중인 통합은 그 자리에서 멈춥니다. 전환한 인구층은 새 문화를 유지하며, 규칙을 다시 켜면 통합이 재개됩니다. 통합을 빠르게 하는 법, 기술, 기관의 다른 효과는 유지됩니다."
+ },
+ "setting_culture_merges_enabled": {
+  "en": "Culture Merges Enabled",
+  "ko": "문화 통합 활성화"
+ },
+ "setting_culture_merges_enabled_desc": {
+  "en": "Related cultures can merge into one national culture. A country that holds most of a set of closely related cultures, such as $north_german$ and $south_german$, treats them as equals and has the right technology can start a merge, which takes a few decades.",
+  "ko": "친연 문화는 하나의 민족 문화로 통합될 수 있습니다. $north_german$과 $south_german$처럼 밀접하게 연관된 문화 집합의 대부분을 보유하고, 이들을 동등하게 대우하며, 필요한 기술을 갖춘 국가는 통합을 시작할 수 있으며, 통합에는 수십 년이 걸립니다."
+ },
+ "setting_custom_religions_allowed": {
+  "en": "Custom Religions Allowed",
+  "ko": "사용자 지정 종교 허용"
+ },
+ "setting_custom_religions_allowed_desc": {
+  "en": "Custom religions are allowed in this game. You will receive a [concept_journal_entry] allowing you to select the ideology and name of your religion.",
+  "ko": "이 게임에서는 사용자 지정 종교가 허용됩니다. 종교의 이념과 이름을 선택할 수 있는 [concept_journal_entry]을 받게 됩니다."
+ },
+ "setting_custom_religions_not_allowed": {
+  "en": "Custom Religions Not Allowed",
+  "ko": "사용자 지정 종교 불허"
+ },
+ "setting_custom_religions_not_allowed_desc": {
+  "en": "Custom religions are not allowed in this game.",
+  "ko": "이 게임에서는 사용자 지정 종교가 허용되지 않습니다."
+ },
+ "setting_decolonization_disabled": {
+  "en": "Decolonization Disabled",
+  "ko": "탈식민지화 비활성화"
+ },
+ "setting_decolonization_disabled_desc": {
+  "en": "The colonial empire [concept_journal_entry] is disabled. [concept_decolonization_system] technology effects still apply but the decolonization event chain and [concept_colonial_stability] tracking are inactive.",
+  "ko": "식민 제국 [concept_journal_entry]이 비활성화됩니다. [concept_decolonization_system] 기술 효과는 여전히 적용되지만, 탈식민지화 이벤트 연쇄와 [concept_colonial_stability] 추적은 작동하지 않습니다."
+ },
+ "setting_decolonization_enabled": {
+  "en": "Decolonization Enabled",
+  "ko": "탈식민지화 활성화"
+ },
+ "setting_decolonization_enabled_desc": {
+  "en": "The colonial empire [concept_journal_entry] is active. Nations with overseas colonies face [concept_decolonization_system] pressures, [concept_colonial_stability] tracking, and related events after researching decolonization technology.",
+  "ko": "식민 제국 [concept_journal_entry]이 활성화됩니다. 해외 식민지를 보유한 국가는 탈식민지화 기술을 연구한 뒤 [concept_decolonization_system] 압력, [concept_colonial_stability] 추적, 관련 이벤트를 겪습니다."
+ },
+ "setting_demographics_disabled": {
+  "en": "Disabled",
+  "ko": "비활성화"
+ },
+ "setting_demographics_disabled_desc": {
+  "en": "No census and no Demographics panel. [concept_inheritance_concentration] still works.",
+  "ko": "인구조사도 인구 통계 패널도 없습니다. [concept_inheritance_concentration]은 여전히 작동합니다."
+ },
+ "setting_demographics_display_only": {
+  "en": "Display only",
+  "ko": "표시 전용"
+ },
+ "setting_demographics_display_only_desc": {
+  "en": "Experimental. The census and its panel only: births and deaths follow the game's own rules.",
+  "ko": "실험적 기능입니다. 인구조사와 패널만 제공하며, 출생과 사망은 게임 자체의 규칙을 따릅니다."
+ },
+ "setting_demographics_full": {
+  "en": "Full",
+  "ko": "전체"
+ },
+ "setting_demographics_full_desc": {
+  "en": "Experimental. Every state keeps a census of its people by age and sex, shown on the Demographics panel. The census sets births, deaths and workforce in place of most law and technology effects on them. Severe starvation, war and other shocks still apply.",
+  "ko": "실험적 기능입니다. 모든 주가 연령과 성별에 따른 인구조사를 기록하며, 인구 통계 패널에 표시됩니다. 인구조사가 출생, 사망, 노동 종사자를 결정하며, 이에 대한 대부분의 법과 기술 효과를 대신합니다. 심각한 기아, 전쟁 및 기타 충격은 여전히 적용됩니다."
+ },
+ "setting_free_market_construction_disabled": {
+  "en": "Free Market Construction Disabled",
+  "ko": "자유 시장 건설 비활성화"
+ },
+ "setting_free_market_construction_disabled_desc": {
+  "en": "Construction works as in the base game, with the $te_construction_market_site$ as the construction sector. There is no construction good and no construction maintenance, and your economic-system law sets the private share. If the rule is changed in a running game, sectors and sites are converted within a day.",
+  "ko": "건설은 기본 게임처럼 작동하며, $te_construction_market_site$이 건설 부문 역할을 합니다. 건설 상품과 건설 유지비가 없으며, 경제 체제 법이 민간 비중을 정합니다. 진행 중인 게임에서 규칙을 바꾸면 하루 안에 부문과 현장이 전환됩니다."
+ },
+ "setting_free_market_construction_enabled": {
+  "en": "Free Market Construction Enabled",
+  "ko": "자유 시장 건설 활성화"
+ },
+ "setting_free_market_construction_enabled_desc": {
+  "en": "[concept_construction] is a traded good. $building_construction_sector$ buildings sell it, the government buys what you set in the construction panel, and investors buy from the [concept_investment_pool]. Industry and infrastructure use some as maintenance, and more after changing production methods. See [concept_te_construction_market].",
+  "ko": "[concept_construction]이 거래 상품이 됩니다. $building_construction_sector$ 건물이 이를 판매하고, 정부는 건설 패널에서 설정한 만큼 구매하며, 투자자는 [concept_investment_pool]으로 구매합니다. 산업과 기반 시설은 유지비로 일부를 소비하며, 생산 방식을 바꾼 뒤에는 더 소비합니다. [concept_te_construction_market] 참조."
+ },
+ "setting_free_market_construction_no_ai_retooling": {
+  "en": "Free Market Construction without AI Retooling Costs",
+  "ko": "자유 시장 건설, AI 설비 전환 비용 없음"
+ },
+ "setting_free_market_construction_no_ai_retooling_desc": {
+  "en": "As Free Market Construction Enabled, but AI countries pay no retooling costs: switching production methods does not raise the construction their buildings use as maintenance. Players still pay them. See [concept_te_construction_market].",
+  "ko": "자유 시장 건설 활성화와 같지만, AI 국가는 설비 전환 비용을 지불하지 않습니다. 생산 방식을 바꾸어도 해당 건물이 유지비로 쓰는 건설량이 늘지 않습니다. 플레이어는 여전히 지불합니다. [concept_te_construction_market] 참조."
+ },
+ "setting_free_market_construction_no_maintenance": {
+  "en": "Free Market Construction without Maintenance",
+  "ko": "자유 시장 건설, 유지비 없음"
+ },
+ "setting_free_market_construction_no_maintenance_desc": {
+  "en": "As Free Market Construction Enabled, but buildings use no construction as maintenance, so switching production methods costs none either. [concept_construction] is still traded, and a few company buildings use it in production. See [concept_te_construction_market].",
+  "ko": "자유 시장 건설 활성화와 같지만, 건물이 유지비로 건설을 쓰지 않으므로 생산 방식을 바꾸어도 비용이 들지 않습니다. [concept_construction]은 여전히 거래되며, 일부 기업 건물은 생산에 이를 사용합니다. [concept_te_construction_market] 참조."
+ },
+ "setting_free_market_construction_no_retooling": {
+  "en": "Free Market Construction without Retooling Costs",
+  "ko": "자유 시장 건설, 설비 전환 비용 없음"
+ },
+ "setting_free_market_construction_no_retooling_desc": {
+  "en": "As Free Market Construction Enabled, but buildings do not retool: switching production methods does not raise the construction a building uses as maintenance. See [concept_te_construction_market].",
+  "ko": "자유 시장 건설 활성화와 같지만, 건물이 설비를 전환하지 않습니다. 생산 방식을 바꾸어도 건물이 유지비로 쓰는 건설량이 늘지 않습니다. [concept_te_construction_market] 참조."
+ },
+ "setting_global_commons_disabled": {
+  "en": "Global Commons Disabled",
+  "ko": "국제 공역 비활성화"
+ },
+ "setting_global_commons_disabled_desc": {
+  "en": "The $building_ocean_mine$ is uncapped: any coastal state can build it without limit. The Law of the Sea has no seabed terms, and there are no Antarctic research stations and no Antarctic Treaty. Launch windows and orbital debris follow the Space Race rule.",
+  "ko": "$building_ocean_mine$에는 상한이 없어, 어느 해안 주든 제한 없이 지을 수 있습니다. 해양법에 해저 조항이 없고, 남극 연구 기지와 남극 조약도 없습니다. 발사 시간대와 궤도 잔해는 우주 경쟁 규칙을 따릅니다."
+ },
+ "setting_global_commons_enabled": {
+  "en": "Global Commons Enabled",
+  "ko": "국제 공역 활성화"
+ },
+ "setting_global_commons_enabled_desc": {
+  "en": "The seabed is a commons. Each of five ocean basins holds a fixed pool of seabed licenses, shared out yearly among coastal countries by claim weight, and every $building_ocean_mine$ level needs one. The UN can regulate the seabed, and an Antarctic Treaty can close the Southern basin.",
+  "ko": "해저가 공유지가 됩니다. 다섯 대양 해분마다 정해진 수의 해저 면허가 있어 매년 영유권 가중치에 따라 해안 국가에 배분되며, $building_ocean_mine$의 각 단계마다 면허 하나가 필요합니다. 국제 연합은 해저를 규제할 수 있고, 남극 조약은 남극 해분을 폐쇄할 수 있습니다."
+ },
+ "setting_global_warming_disabled": {
+  "en": "Global Warming Disabled",
+  "ko": "지구 온난화 비활성화"
+ },
+ "setting_global_warming_disabled_desc": {
+  "en": "The global warming [concept_journal_entry] is disabled. There is no climate change: greenhouse gas emissions are not tracked, the world does not warm, and no climate events occur. Policies and technologies that reduce [concept_pollution_system] still do so.",
+  "ko": "지구 온난화 [concept_journal_entry]이 비활성화됩니다. 기후 변화가 없습니다. 온실가스 배출은 추적되지 않고, 세계는 더워지지 않으며, 기후 이벤트도 발생하지 않습니다. [concept_pollution_system]을 줄이는 정책과 기술은 여전히 효과가 있습니다."
+ },
+ "setting_global_warming_enabled": {
+  "en": "Global Warming Enabled",
+  "ko": "지구 온난화 활성화"
+ },
+ "setting_global_warming_enabled_desc": {
+  "en": "The global warming [concept_journal_entry] is active. Greenhouse gas emissions are tracked and climate policies affect global temperature rise. Environmental modifiers provide both emissions reduction and [concept_pollution_system] reduction effects.",
+  "ko": "지구 온난화 [concept_journal_entry]이 활성화됩니다. 온실가스 배출이 추적되며 기후 정책이 지구 기온 상승에 영향을 미칩니다. 환경 관련 변화 요인은 배출량 감축과 [concept_pollution_system] 감소 효과를 모두 제공합니다."
+ },
+ "setting_grand_monuments_disabled": {
+  "en": "Grand Monuments Disabled",
+  "ko": "대기념물 비활성화"
+ },
+ "setting_grand_monuments_disabled_desc": {
+  "en": "The Grand Monument cannot be built, and no monument ceremony, contest, trophy or journal entry runs.",
+  "ko": "대기념물을 지을 수 없으며, 기념물 의식, 경연, 전리품, 일지 항목이 작동하지 않습니다."
+ },
+ "setting_grand_monuments_enabled": {
+  "en": "Grand Monuments Enabled",
+  "ko": "대기념물 활성화"
+ },
+ "setting_grand_monuments_enabled_desc": {
+  "en": "Countries may raise Grand Monuments to their crown, republic, revolution, leader, faith or nation. What a monument honors can fall with the regime that raised it, and the next government decides whether to pull it down, rededicate it or keep it as heritage. An occupying army can carry one off as a trophy.",
+  "ko": "국가는 왕관, 공화국, 혁명, 지도자, 신앙 또는 민족에게 바치는 대기념물을 세울 수 있습니다. 기념물이 기리는 대상은 그것을 세운 정권과 함께 몰락할 수 있으며, 다음 정부는 철거할지, 다시 헌정할지, 문화유산으로 보존할지 결정합니다. 점령군은 이를 전리품으로 가져갈 수 있습니다."
+ },
+ "setting_grand_monuments_historical": {
+  "en": "Grand Monuments: Historical Only",
+  "ko": "대기념물: 역사적 기념물만"
+ },
+ "setting_grand_monuments_historical_desc": {
+  "en": "The Grand Monuments that stood in 1836 stand, and archaeology can still dig up buried ones, but no country can build a new one and none is asked to. Regimes still fall, monuments are still rededicated, pulled down or carried off as trophies.",
+  "ko": "1836년에 서 있던 대기념물이 그대로 서 있고 고고학으로 묻힌 것을 발굴할 수도 있지만, 어느 국가도 새로 지을 수 없으며 지으라는 요청도 받지 않습니다. 정권은 여전히 몰락하고, 기념물은 다시 헌정되거나 철거되거나 전리품으로 실려 갑니다."
+ },
+ "setting_heir_education_disabled": {
+  "en": "Heir Education Disabled",
+  "ko": "후계자 교육 비활성화"
+ },
+ "setting_heir_education_disabled_desc": {
+  "en": "The [concept_heir] education [concept_journal_entry] is disabled. Heirs do not receive education investments and their future capabilities are unaffected by this system. Characters only have administrative, diplomatic, and military aptitude traits if Universal Aptitude Traits is enabled.",
+  "ko": "[concept_heir] 교육 [concept_journal_entry]이 비활성화됩니다. 후계자는 교육 투자를 받지 않으며 장래의 능력은 이 체계의 영향을 받지 않습니다. 보편적 적성 특성이 활성화된 경우에만 인물이 행정, 외교, 군사 적성 특성을 가집니다."
+ },
+ "setting_heir_education_enabled": {
+  "en": "Heir Education Enabled",
+  "ko": "후계자 교육 활성화"
+ },
+ "setting_heir_education_enabled_desc": {
+  "en": "The [concept_heir] education [concept_journal_entry] is active. Nations can invest in the education of their heirs, affecting their future capabilities and governance.",
+  "ko": "[concept_heir] 교육 [concept_journal_entry]이 활성화됩니다. 국가는 후계자 교육에 투자하여 장래의 능력과 통치에 영향을 줄 수 있습니다."
+ },
+ "setting_internal_resettlement_ai_voluntary": {
+  "en": "Internal Resettlement: AI Voluntary Only",
+  "ko": "국내 재정착: AI는 자발적 방식만"
+ },
+ "setting_internal_resettlement_ai_voluntary_desc": {
+  "en": "As enabled, but AI countries run only voluntary programs. Penal Transportation, Special Settlements and Rustication remain open to players.",
+  "ko": "활성화와 같지만, AI 국가는 자발적 사업만 운영합니다. 유형 이송, 특별 정착촌, 하방은 플레이어에게 계속 열려 있습니다."
+ },
+ "setting_internal_resettlement_disabled": {
+  "en": "Internal Resettlement Disabled",
+  "ko": "국내 재정착 비활성화"
+ },
+ "setting_internal_resettlement_disabled_desc": {
+  "en": "The Settlement Authority cannot be built and no resettlement programs run.",
+  "ko": "정착 관리청을 지을 수 없으며 재정착 사업이 운영되지 않습니다."
+ },
+ "setting_internal_resettlement_enabled": {
+  "en": "Internal Resettlement Enabled",
+  "ko": "국내 재정착 활성화"
+ },
+ "setting_internal_resettlement_enabled_desc": {
+  "en": "Countries may build a Settlement Authority on a thinly populated frontier and run government resettlement programs into it, from land grants to penal transportation, as their laws allow.",
+  "ko": "국가는 인구가 희박한 변경에 정착 관리청을 짓고, 법이 허용하는 한 토지 무상 분배부터 유형 이송까지 정부 재정착 사업을 그곳으로 벌일 수 있습니다."
+ },
+ "setting_nuclear_weapons_disabled": {
+  "en": "Nuclear Weapons Disabled",
+  "ko": "핵무기 비활성화"
+ },
+ "setting_nuclear_weapons_disabled_desc": {
+  "en": "The nuclear weapons [concept_journal_entry] is disabled. Nuclear weapons technology can still be researched but the [concept_nuclear_program] progression, stockpile tracking, and related events are inactive.",
+  "ko": "핵무기 [concept_journal_entry]이 비활성화됩니다. 핵무기 기술은 여전히 연구할 수 있지만, [concept_nuclear_program] 진행, 비축량 추적, 관련 이벤트는 작동하지 않습니다."
+ },
+ "setting_nuclear_weapons_enabled": {
+  "en": "Nuclear Weapons Enabled",
+  "ko": "핵무기 활성화"
+ },
+ "setting_nuclear_weapons_enabled_desc": {
+  "en": "The nuclear weapons [concept_journal_entry] is active. [Concept('concept_great_power', 'Great powers')] and eligible [Concept('concept_major_power', 'major powers')] can pursue nuclear weapons programs with funding levels, stockpile tracking, and related diplomatic consequences.",
+  "ko": "핵무기 [concept_journal_entry]이 활성화됩니다. [Concept('concept_great_power', '열강')]과 자격을 갖춘 [Concept('concept_major_power', '강대국')]은 자금 지원 등급, 비축량 추적, 관련 외교적 영향이 있는 핵 개발 계획을 추진할 수 있습니다."
+ },
+ "setting_social_movements_disabled": {
+  "en": "Social Movements Disabled",
+  "ko": "사회 운동 비활성화"
+ },
+ "setting_social_movements_disabled_desc": {
+  "en": "The social movement journal entries are disabled: civil rights, human augmentation, morphological freedom, digital rights and surveillance, the post-scarcity transition, and mental health, with the events they fire. Related technologies and laws still exist.",
+  "ko": "사회 운동 일지 항목이 비활성화됩니다. 시민권, 인간 증강, 형태의 자유, 디지털 권리와 감시, 탈희소성 전환, 정신 건강 항목과 여기서 발생하는 이벤트가 해당됩니다. 관련 기술과 법은 그대로 존재합니다."
+ },
+ "setting_social_movements_enabled": {
+  "en": "Social Movements Enabled",
+  "ko": "사회 운동 활성화"
+ },
+ "setting_social_movements_enabled_desc": {
+  "en": "The social movement journal entries are active. As nations research the relevant technologies, they work through civil rights, the human augmentation and morphological freedom debates, digital rights and surveillance, the post-scarcity transition, and mental health awareness.",
+  "ko": "사회 운동 일지 항목이 활성화됩니다. 국가는 관련 기술을 연구함에 따라 시민권, 인간 증강과 형태의 자유 논쟁, 디지털 권리와 감시, 탈희소성 전환, 정신 건강 인식을 겪게 됩니다."
+ },
+ "setting_space_race_colonies_full": {
+  "en": "[concept_space_race]: Full Colonies",
+  "ko": "[concept_space_race]: 완전한 식민지"
+ },
+ "setting_space_race_colonies_full_desc": {
+  "en": "As Simple Colonies, and wars reach space. Space Command builds warships that fight between the planets and blockade, seize or destroy colonies, and marines garrison them. An enemy fleet in Earth orbit can stop your launches, and holding Earth orbit supports your troops on the ground.",
+  "ko": "간소한 식민지와 같지만, 전쟁이 우주까지 번집니다. 우주 사령부가 행성 사이에서 싸우고 식민지를 봉쇄, 점령 또는 파괴하는 전함을 건조하며, 해병이 식민지를 수비합니다. 지구 궤도의 적 함대는 발사를 막을 수 있고, 지구 궤도를 장악하면 지상 병력을 지원합니다."
+ },
+ "setting_space_race_colonies_simple": {
+  "en": "[concept_space_race]: Simple Colonies",
+  "ko": "[concept_space_race]: 간소한 식민지"
+ },
+ "setting_space_race_colonies_simple_desc": {
+  "en": "As Races Only, and colonies are built up, held and lost. A colony fleet claims the site you choose when it lands, and settlers and modules fill the colony. A colony can be ceded by treaty or taken in war, and as it grows it can break away and live on as a free colony.",
+  "ko": "경쟁만과 같지만, 식민지를 건설하고 유지하며 잃을 수 있습니다. 식민 선단은 착륙할 때 선택한 부지를 차지하고, 정착민과 모듈이 식민지를 채웁니다. 식민지는 조약으로 할양하거나 전쟁으로 빼앗을 수 있으며, 성장하면 분리해 자유 식민지로 살아갈 수 있습니다."
+ },
+ "setting_space_race_disabled": {
+  "en": "[concept_space_race] Disabled",
+  "ko": "[concept_space_race] 비활성화"
+ },
+ "setting_space_race_disabled_desc": {
+  "en": "The [concept_space_race] journal entries are disabled. Space-related technologies can still be researched but the milestone competition system, funding programs, and space race events are inactive.",
+  "ko": "[concept_space_race] 일지 항목이 비활성화됩니다. 우주 관련 기술은 여전히 연구할 수 있지만, 이정표 경쟁 체계, 자금 지원 사업, 우주 경쟁 이벤트는 작동하지 않습니다."
+ },
+ "setting_space_race_enabled": {
+  "en": "[concept_space_race]: Races Only",
+  "ko": "[concept_space_race]: 경쟁만"
+ },
+ "setting_space_race_enabled_desc": {
+  "en": "The [concept_space_race] journal entries are active. [Concept('concept_great_power', 'Great powers')] and [Concept('concept_major_power', 'major powers')] race through milestones from suborbital flight to interstellar probes, at a pace their funding sets. A colony stays with the power that founded it.",
+  "ko": "[concept_space_race] 일지 항목이 활성화됩니다. [Concept('concept_great_power', '열강')]과 [Concept('concept_major_power', '강대국')]은 자금 지원이 정하는 속도로 준궤도 비행부터 성간 탐사선까지의 이정표를 두고 경쟁합니다. 식민지는 건설한 국가에 남습니다."
+ },
+ "setting_te_batch_investment_disabled": {
+  "en": "Batched Investment Disabled",
+  "ko": "투자 일괄 처리 비활성화"
+ },
+ "setting_te_batch_investment_disabled_desc": {
+  "en": "Investors always queue one building level at a time, as in the base game. In a very large late-game economy each week then takes longer to work out. Turned off mid-game, it applies at once.",
+  "ko": "투자자는 기본 게임처럼 항상 건물 단계를 하나씩 대기열에 올립니다. 그러면 후반의 거대한 경제에서는 매주 계산에 더 오래 걸립니다. 게임 도중에 끄면 즉시 적용됩니다."
+ },
+ "setting_te_batch_investment_enabled": {
+  "en": "Batched Investment Enabled",
+  "ko": "투자 일괄 처리 활성화"
+ },
+ "setting_te_batch_investment_enabled_desc": {
+  "en": "Speeds up the late game. Once a country's investors queue hundreds of building levels a week, each building they choose at home grows by up to 10% of its size at once, not by one level. They still invest abroad a level at a time, so less of their money goes there.",
+  "ko": "후반 게임의 속도를 높입니다. 국가의 투자자가 매주 수백 개의 건물 단계를 대기열에 올리게 되면, 국내에서 선택한 각 건물은 한 단계가 아니라 규모의 최대 10%가 한꺼번에 성장합니다. 해외 투자는 여전히 한 단계씩 하므로, 그쪽으로 가는 자금은 줄어듭니다."
+ },
+ "setting_te_cultural_friction_disabled": {
+  "en": "Cultural Friction Disabled",
+  "ko": "문화적 마찰 비활성화"
+ },
+ "setting_te_cultural_friction_disabled_desc": {
+  "en": "Newcomers cost a country nothing politically beyond what the base game gives. The national mood and hard times do not move the cultural majority and fascist movements either. Turned off mid-game, it applies within a year.",
+  "ko": "새 이주민은 기본 게임이 부과하는 것 이상의 정치적 비용을 국가에 지우지 않습니다. 국민 정서와 어려운 시기도 문화적 다수파 운동과 파시스트 운동을 움직이지 않습니다. 게임 도중에 끄면 1년 안에 적용됩니다."
+ },
+ "setting_te_cultural_friction_enabled": {
+  "en": "Cultural Friction Enabled",
+  "ko": "문화적 마찰 활성화"
+ },
+ "setting_te_cultural_friction_enabled_desc": {
+  "en": "Each year a country measures how many newcomers unlike its primary cultures arrive and settle. This friction raises support for the cultural majority and fascist movements, and the militancy of their organizations. A radical mood and hard times raise that support too.",
+  "ko": "매년 국가는 주류 문화와 다른 이주민이 얼마나 도착해 정착하는지 측정합니다. 이 마찰은 문화적 다수파 운동과 파시스트 운동에 대한 지지와 그 조직의 과격도를 높입니다. 급진적 분위기와 어려운 시기도 그 지지를 높입니다."
+ },
+ "setting_te_principle_slots_eight": {
+  "en": "Up to Eight",
+  "ko": "최대 8개"
+ },
+ "setting_te_principle_slots_eight_desc": {
+  "en": "A [concept_power_bloc] can hold up to #v 8#! [Concept('concept_power_bloc_principle', '$concept_power_bloc_principles|q$')]. On top of the base game's slots from [concept_power_bloc_rank] and members, each of $intergovernmental_organizations$, $containerization$, $globalization$ and $universal_digital_identity$ the leader has researched adds a slot.",
+  "ko": "[concept_power_bloc]은 최대 #v 8#!개의 [Concept('concept_power_bloc_principle', '$concept_power_bloc_principles|q$')]을 가질 수 있습니다. 기본 게임의 [concept_power_bloc_rank]와 회원국에 따른 칸에 더해, 대표국이 $intergovernmental_organizations$, $containerization$, $globalization$, $universal_digital_identity$ 중 연구한 기술마다 칸이 하나씩 늘어납니다."
+ },
+ "setting_te_principle_slots_four": {
+  "en": "Four (Base Game)",
+  "ko": "4개 (기본 게임)"
+ },
+ "setting_te_principle_slots_four_desc": {
+  "en": "A [concept_power_bloc] holds up to #v 4#! [Concept('concept_power_bloc_principle', '$concept_power_bloc_principles|q$')], opened by [concept_power_bloc_rank] and members as in the base game. Technologies add no slots.",
+  "ko": "[concept_power_bloc]은 최대 #v 4#!개의 [Concept('concept_power_bloc_principle', '$concept_power_bloc_principles|q$')]을 가지며, 기본 게임처럼 [concept_power_bloc_rank]와 회원국에 따라 열립니다. 기술은 칸을 늘리지 않습니다."
+ },
+ "setting_te_private_actors_disabled": {
+  "en": "$te_pa_system_name$ Disabled",
+  "ko": "$te_pa_system_name$ 비활성화"
+ },
+ "setting_te_private_actors_disabled_desc": {
+  "en": "Companies take no part of their own, as in the base game.",
+  "ko": "기본 게임처럼 기업은 독자적으로 나서지 않습니다."
+ },
+ "setting_te_private_actors_enabled": {
+  "en": "$te_pa_system_name$ Enabled",
+  "ko": "$te_pa_system_name$ 활성화"
+ },
+ "setting_te_private_actors_enabled_desc": {
+  "en": "Every company becomes a firm with an aim of its own, read each year from its markets, the laws and its workers. AI countries' firms play the same way. Switched off in a running game, the firms stop and pick up again when it is switched back on.",
+  "ko": "모든 기업이 저마다의 목표를 가진 회사가 되며, 목표는 매년 그 시장, 법, 노동자를 바탕으로 정해집니다. AI 국가의 회사도 같은 방식으로 움직입니다. 진행 중인 게임에서 끄면 회사는 멈추었다가 다시 켜면 이어서 활동합니다."
+ },
+ "setting_te_small_economy_construction_disabled": {
+  "en": "Full Cost for Every Country",
+  "ko": "모든 국가에 전액 비용"
+ },
+ "setting_te_small_economy_construction_disabled_desc": {
+  "en": "Every country pays the same price for construction, raised only by $construction_cost_scaling$ for rich countries with few idle workers.",
+  "ko": "모든 국가는 건설에 같은 값을 치르며, 유휴 노동력이 적은 부유한 국가만 $construction_cost_scaling$로 인해 값이 올라갑니다."
+ },
+ "setting_te_small_economy_construction_enabled": {
+  "en": "A Tenth of the Cost for Small Economies",
+  "ko": "소규모 경제는 비용의 10분의 1"
+ },
+ "setting_te_small_economy_construction_enabled_desc": {
+  "en": "Experimental. Construction and construction maintenance cost a country with almost no [concept_gdp] 10% of the price, rising in a straight line to the full price at a GDP of 10 million. AI countries get the same. Changed in a running game, it reaches each country at its next yearly update.",
+  "ko": "실험적 기능입니다. [concept_gdp]이 거의 없는 국가는 건설과 건설 유지비를 가격의 10%로 치르며, GDP 1000만에서 전액이 될 때까지 직선으로 올라갑니다. AI 국가도 마찬가지입니다. 진행 중인 게임에서 바꾸면 각 국가의 다음 연간 갱신 때 적용됩니다."
+ },
+ "setting_te_small_economy_construction_mild": {
+  "en": "Half the Cost for Small Economies",
+  "ko": "소규모 경제는 비용의 절반"
+ },
+ "setting_te_small_economy_construction_mild_desc": {
+  "en": "Experimental. Construction and construction maintenance cost a country with almost no [concept_gdp] half the price, rising in a straight line to the full price at a GDP of 10 million. AI countries get the same. Changed in a running game, it reaches each country at its next yearly update.",
+  "ko": "실험적 기능입니다. [concept_gdp]이 거의 없는 국가는 건설과 건설 유지비를 절반 가격으로 치르며, GDP 1000만에서 전액이 될 때까지 직선으로 올라갑니다. AI 국가도 마찬가지입니다. 진행 중인 게임에서 바꾸면 각 국가의 다음 연간 갱신 때 적용됩니다."
+ },
+ "setting_te_small_economy_construction_standard": {
+  "en": "A Fifth of the Cost for Small Economies",
+  "ko": "소규모 경제는 비용의 5분의 1"
+ },
+ "setting_te_small_economy_construction_standard_desc": {
+  "en": "Experimental. Construction and construction maintenance cost a country with almost no [concept_gdp] 20% of the price, rising in a straight line to the full price at a GDP of 10 million. AI countries get the same. Changed in a running game, it reaches each country at its next yearly update.",
+  "ko": "실험적 기능입니다. [concept_gdp]이 거의 없는 국가는 건설과 건설 유지비를 가격의 20%로 치르며, GDP 1000만에서 전액이 될 때까지 직선으로 올라갑니다. AI 국가도 마찬가지입니다. 진행 중인 게임에서 바꾸면 각 국가의 다음 연간 갱신 때 적용됩니다."
+ },
+ "setting_united_nations_disabled": {
+  "en": "United Nations Disabled",
+  "ko": "국제 연합 비활성화"
+ },
+ "setting_united_nations_disabled_desc": {
+  "en": "The United Nations [concept_journal_entry] is disabled. Intergovernmental organization technology can still be researched but the UN founding, membership, voting, and related diplomatic events are inactive.",
+  "ko": "국제 연합 [concept_journal_entry]이 비활성화됩니다. 정부 간 기구 기술은 여전히 연구할 수 있지만, 유엔 창설, 가입, 표결 및 관련 외교 이벤트는 작동하지 않습니다."
+ },
+ "setting_united_nations_early_unlock": {
+  "en": "United Nations: Early Unlock",
+  "ko": "국제 연합: 조기 해금"
+ },
+ "setting_united_nations_early_unlock_desc": {
+  "en": "As Late Unlock, but a great power can found the organization with $multilateral_alliances$, as the League of Nations. Until some country has $intergovernmental_organizations$, it keeps that name and its charter can't be reformed, which holds it at Established or below.",
+  "ko": "후기 해금과 같지만, 열강은 $multilateral_alliances$ 기술로 국제 연맹이라는 이름의 기구를 창설할 수 있습니다. 어느 국가든 $intergovernmental_organizations$ 기술을 보유하기 전까지는 그 이름이 유지되고 헌장을 개혁할 수 없어, 확립됨 이하에 머뭅니다."
+ },
+ "setting_united_nations_enabled": {
+  "en": "United Nations: Late Unlock",
+  "ko": "국제 연합: 후기 해금"
+ },
+ "setting_united_nations_enabled_desc": {
+  "en": "The United Nations [concept_journal_entry] opens with $intergovernmental_organizations$. Nations can found and join the UN, vote in the General Assembly, contribute to peacekeeping, and engage with UN-related diplomatic events.",
+  "ko": "국제 연합 [concept_journal_entry]이 $intergovernmental_organizations$ 기술로 열립니다. 국가는 유엔을 창설하고 가입하며, 총회에서 표결하고, 평화 유지에 기여하고, 유엔 관련 외교 이벤트에 참여할 수 있습니다."
+ },
+ "setting_universal_aptitude_traits_disabled": {
+  "en": "Universal Aptitude Traits Disabled",
+  "ko": "보편적 적성 특성 비활성화"
+ },
+ "setting_universal_aptitude_traits_disabled_desc": {
+  "en": "Administrative, diplomatic and military aptitude traits exist only with Heir Education enabled, and only rulers and heirs have them. A ruler who leaves the throne loses them, and regains the same ones on returning to power.",
+  "ko": "행정, 외교, 군사 적성 특성은 후계자 교육이 활성화된 경우에만 존재하며, 통치자와 후계자만 가집니다. 왕좌에서 물러난 통치자는 이를 잃고, 권좌에 복귀하면 같은 특성을 되찾습니다."
+ },
+ "setting_universal_aptitude_traits_enabled": {
+  "en": "Universal Aptitude Traits Enabled",
+  "ko": "보편적 적성 특성 활성화"
+ },
+ "setting_universal_aptitude_traits_enabled_desc": {
+  "en": "Every adult character is assigned administrative, diplomatic, and military aptitude traits, even with Heir Education disabled (the traits simply cannot be shaped through education). Useful for total conversions where any character might gain a political role.",
+  "ko": "후계자 교육이 비활성화된 경우에도 모든 성인 인물에게 행정, 외교, 군사 적성 특성이 부여됩니다(이 경우 교육으로 특성을 형성할 수는 없습니다). 어떤 인물이든 정치적 역할을 맡을 수 있는 토털 컨버전에 유용합니다."
+ },
+ "setting_world_war_disabled": {
+  "en": "World War Disabled",
+  "ko": "세계 대전 비활성화"
+ },
+ "setting_world_war_disabled_desc": {
+  "en": "The world war [concept_journal_entry] is disabled. Ideological tensions and world war events will not occur.",
+  "ko": "세계 대전 [concept_journal_entry]이 비활성화됩니다. 이념적 긴장과 세계 대전 이벤트가 발생하지 않습니다."
+ },
+ "setting_world_war_early_unlock": {
+  "en": "World War: Early Unlock",
+  "ko": "세계 대전: 조기 해금"
+ },
+ "setting_world_war_early_unlock_desc": {
+  "en": "As Late Unlock, but the [concept_journal_entry] opens with $trench_works$, and until $combined_arms$ a liberal great power and an autocratic one count as opposed, as in 1914. A world war begun before $combined_arms$ leaves room for another once a great power has it.",
+  "ko": "후기 해금과 같지만, [concept_journal_entry]이 $trench_works$ 기술로 열리며, $combined_arms$ 기술 전까지는 1914년처럼 자유주의 열강과 독재 열강이 대립하는 것으로 간주됩니다. $combined_arms$ 기술 전에 시작된 세계 대전은, 열강이 해당 기술을 보유하게 되면 또 한 번의 대전이 일어날 여지를 남깁니다."
+ },
+ "setting_world_war_enabled": {
+  "en": "World War: Late Unlock",
+  "ko": "세계 대전: 후기 해금"
+ },
+ "setting_world_war_enabled_desc": {
+  "en": "The world war [concept_journal_entry] opens for [Concept('concept_great_power', 'great powers')] with $combined_arms$. Ideological tensions between great powers can escalate into a global conflict with leadup, active war, and post-war phases.",
+  "ko": "세계 대전 [concept_journal_entry]은 $combined_arms$ 기술을 보유한 [Concept('concept_great_power', '열강')]에게 열립니다. 열강 사이의 이념적 긴장은 전초 단계, 교전, 전후 단계를 거치는 세계적 분쟁으로 확대될 수 있습니다."
+ }
+}

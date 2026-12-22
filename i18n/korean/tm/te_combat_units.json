@@ -1,0 +1,250 @@
+{
+ "battle_condition_fortified_bastion": {
+  "en": "Fortified Bastion",
+  "ko": "요새화 보루"
+ },
+ "battle_condition_fortified_bastion_desc": {
+  "en": "A purpose-built bastion of hardened positions, interlocking firing arcs, and protected reserves — designed to absorb modern firepower and bleed the assault.",
+  "ko": "견고하게 다진 진지, 서로 맞물리는 사격 범위, 보호된 예비대를 갖춘 전용 보루로, 현대 화력을 받아 내며 공격 측의 출혈을 강요하도록 설계되었습니다."
+ },
+ "battle_condition_fortified_position": {
+  "en": "Fortified Position",
+  "ko": "요새화 진지"
+ },
+ "battle_condition_fortified_position_desc": {
+  "en": "The defender holds prepared field fortifications — earthworks, trenches, and forward strongpoints — multiplying defensive depth at the cost of maneuver.",
+  "ko": "방어 측은 토루, 참호, 전방 거점 등 미리 마련한 야전 축성을 지키며, 기동력을 희생하는 대신 방어 종심을 크게 늘립니다."
+ },
+ "battle_condition_fortified_stronghold": {
+  "en": "Fortified Stronghold",
+  "ko": "요새화 거점"
+ },
+ "battle_condition_fortified_stronghold_desc": {
+  "en": "Layered concrete bunkers and pre-sited fields of fire turn the battle space into a regional stronghold. Attackers must grind through every emplacement.",
+  "ko": "겹겹의 콘크리트 벙커와 미리 정한 사계가 전장을 지역 거점으로 바꿉니다. 공격 측은 모든 포상을 하나하나 뚫고 나아가야 합니다."
+ },
+ "battle_condition_impregnable_fortress": {
+  "en": "Impregnable Fortress",
+  "ko": "난공불락의 요새"
+ },
+ "battle_condition_impregnable_fortress_desc": {
+  "en": "Decades of territorial-defense investment have produced an effectively impregnable fortress complex. The attacker faces overwhelming layered defense at every axis of approach.",
+  "ko": "수십 년에 걸친 향토 방위 투자로 사실상 난공불락의 요새 지대가 만들어졌습니다. 공격 측은 모든 접근로에서 압도적인 다층 방어와 마주합니다."
+ },
+ "combat_unit_group_aircraft": {
+  "en": "Aircraft",
+  "ko": "항공기"
+ },
+ "combat_unit_group_aircraft_desc": {
+  "en": "Small battalions that strike enemy positions from the air and, in later eras, from orbit.",
+  "ko": "공중에서, 후대에는 궤도에서 적 진지를 타격하는 소규모 대대입니다."
+ },
+ "combat_unit_group_tanks": {
+  "en": "Heavy Tanks",
+  "ko": "중전차"
+ },
+ "combat_unit_group_tanks_desc": {
+  "en": "Armored units that break into enemy positions and hold the ground they take.",
+  "ko": "적 진지를 돌파하고 점령한 땅을 지키는 기갑 부대입니다."
+ },
+ "combat_unit_type_DEW_tank": {
+  "en": "DEW Tank",
+  "ko": "지향성 에너지 전차"
+ },
+ "combat_unit_type_DEW_tank_desc": {
+  "en": "DEW tanks are equipped with directed-energy weapons, which can fire powerful beams of energy at enemy targets.\\n\\nCost at base prices: #N @money!89100 #!\\nCost at current [Concept('concept_market_price', 'market prices')]: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_DEW_tank')|0] #!",
+  "ko": "지향성 에너지 전차는 적 목표물에 강력한 에너지 광선을 발사할 수 있는 지향성 에너지 무기를 장비합니다.\\n\\n기본 가격 기준 비용: #N @money!89100 #!\\n현재 [Concept('concept_market_price', '시장 가격')] 기준 비용: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_DEW_tank')|0] #!"
+ },
+ "combat_unit_type_armored_infantry": {
+  "en": "Armored Infantry",
+  "ko": "장갑 보병"
+ },
+ "combat_unit_type_armored_infantry_desc": {
+  "en": "Armored infantry fight mounted in armored vehicles, not just travel in them, providing protection and mobility on the battlefield.\\n\\nCost at base prices: #N @money!1100 #!\\nCost at current [Concept('concept_market_price', 'market prices')]: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_armored_infantry')|0] #!",
+  "ko": "장갑 보병은 장갑차를 타고 이동할 뿐 아니라 탑승한 채로 싸워, 전장에서 방호력과 기동력을 얻습니다.\\n\\n기본 가격 기준 비용: #N @money!1100 #!\\n현재 [Concept('concept_market_price', '시장 가격')] 기준 비용: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_armored_infantry')|0] #!"
+ },
+ "combat_unit_type_bioenhanced_marines": {
+  "en": "Bioenhanced Marines",
+  "ko": "생체 강화 해병"
+ },
+ "combat_unit_type_bioenhanced_marines_desc": {
+  "en": "Marines whose biology has been re-engineered for combat: heightened reflexes, fatigue resistance, accelerated wound healing, and pharmacologically-managed cognition. A small bioenhanced detachment can match the combat output of a much larger conventional force.\\n\\nCost at base prices: #N @money!54710 #!\\nCost at current [Concept('concept_market_price', 'market prices')]: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_bioenhanced_marines')|0] #!",
+  "ko": "전투에 맞게 생체를 개조한 해병입니다. 반사 신경 향상, 피로 저항, 빠른 상처 회복, 약물로 관리하는 인지 능력을 갖추었습니다. 소규모 생체 강화 분견대는 훨씬 큰 재래식 병력에 맞먹는 전투력을 냅니다.\\n\\n기본 가격 기준 비용: #N @money!54710 #!\\n현재 [Concept('concept_market_price', '시장 가격')] 기준 비용: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_bioenhanced_marines')|0] #!"
+ },
+ "combat_unit_type_bomber_aircraft": {
+  "en": "Propeller Aircraft",
+  "ko": "프로펠러 항공기"
+ },
+ "combat_unit_type_bomber_aircraft_desc": {
+  "en": "Early aircraft capable of delivering bombs or establishing air superiority.\\n\\nCost at base prices: #N @money!7400 #!\\nCost at current [Concept('concept_market_price', 'market prices')]: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_bomber_aircraft')|0] #!",
+  "ko": "폭탄을 투하하거나 제공권을 확보할 수 있는 초기 항공기입니다.\\n\\n기본 가격 기준 비용: #N @money!7400 #!\\n현재 [Concept('concept_market_price', '시장 가격')] 기준 비용: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_bomber_aircraft')|0] #!"
+ },
+ "combat_unit_type_combined_arms_marines": {
+  "en": "Combined Arms Marines",
+  "ko": "제병 협동 해병"
+ },
+ "combat_unit_type_combined_arms_marines_desc": {
+  "en": "Marines integrated with mechanized vehicles, attack helicopters, and modern combined-arms doctrine. Capable of seizing a beachhead and pushing inland against entrenched defenders without waiting for follow-on forces.\\n\\nCost at base prices: #N @money!2170 #!\\nCost at current [Concept('concept_market_price', 'market prices')]: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_combined_arms_marines')|0] #!",
+  "ko": "기계화 차량, 공격 헬리콥터, 현대적인 제병 협동 교리를 통합한 해병입니다. 후속 병력을 기다리지 않고 상륙 거점을 확보해 참호 속의 방어 측을 뚫고 내륙으로 밀고 들어갈 수 있습니다.\\n\\n기본 가격 기준 비용: #N @money!2170 #!\\n현재 [Concept('concept_market_price', '시장 가격')] 기준 비용: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_combined_arms_marines')|0] #!"
+ },
+ "combat_unit_type_grey_goo": {
+  "en": "Utility Fog Phalanx",
+  "ko": "유틸리티 포그 방진"
+ },
+ "combat_unit_type_grey_goo_desc": {
+  "en": "Self-organizing clouds of programmable nanomachines that reshape themselves to the battlefield. Utility fog can harden into shields, disperse into reconnaissance dust, or engulf enemies in microscopic disassembly.\\n\\nCost at base prices: #N @money!24150 #!\\nCost at current [Concept('concept_market_price', 'market prices')]: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_grey_goo')|0] #!",
+  "ko": "전장에 맞춰 형태를 바꾸는, 프로그래밍 가능한 나노 기계의 자기 조직 구름입니다. 유틸리티 포그는 굳어서 방패가 되거나, 정찰 먼지로 흩어지거나, 적을 감싸 미세 분해할 수 있습니다.\\n\\n기본 가격 기준 비용: #N @money!24150 #!\\n현재 [Concept('concept_market_price', '시장 가격')] 기준 비용: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_grey_goo')|0] #!"
+ },
+ "combat_unit_type_guided_artillery_projectiles": {
+  "en": "Guided Artillery Projectiles",
+  "ko": "유도 포탄"
+ },
+ "combat_unit_type_guided_artillery_projectiles_desc": {
+  "en": "Guided artillery projectiles enable precision artillery strikes previously out of reach.\\n\\nCost at base prices: #N @money!3880 #!\\nCost at current [Concept('concept_market_price', 'market prices')]: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_guided_artillery_projectiles')|0] #!",
+  "ko": "유도 포탄은 이전에는 불가능했던 정밀 포격을 가능하게 합니다.\\n\\n기본 가격 기준 비용: #N @money!3880 #!\\n현재 [Concept('concept_market_price', '시장 가격')] 기준 비용: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_guided_artillery_projectiles')|0] #!"
+ },
+ "combat_unit_type_holographic_ambush_combat_vehicle": {
+  "en": "Holographic Ambush Combat Vehicle",
+  "ko": "홀로그램 매복 전투 차량"
+ },
+ "combat_unit_type_holographic_ambush_combat_vehicle_desc": {
+  "en": "Holographic ambush combat vehicles are capable of projecting holographic decoys to confuse and distract enemy forces.\\n\\nCost at base prices: #N @money!33600 #!\\nCost at current [Concept('concept_market_price', 'market prices')]: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_holographic_ambush_combat_vehicle')|0] #!",
+  "ko": "홀로그램 매복 전투 차량은 홀로그램 미끼를 투영해 적 병력을 혼란에 빠뜨리고 주의를 돌릴 수 있습니다.\\n\\n기본 가격 기준 비용: #N @money!33600 #!\\n현재 [Concept('concept_market_price', '시장 가격')] 기준 비용: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_holographic_ambush_combat_vehicle')|0] #!"
+ },
+ "combat_unit_type_jet_powered_fighters": {
+  "en": "Jet-Powered Aircraft",
+  "ko": "제트 항공기"
+ },
+ "combat_unit_type_jet_powered_fighters_desc": {
+  "en": "Jet-powered aircraft are faster and more maneuverable than propeller-driven aircraft, enabling more effective air combat.\\n\\nCost at base prices: #N @money!13800 #!\\nCost at current [Concept('concept_market_price', 'market prices')]: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_jet_powered_fighters')|0] #!",
+  "ko": "제트 항공기는 프로펠러 항공기보다 빠르고 기동성이 뛰어나 더 효과적인 공중전이 가능합니다.\\n\\n기본 가격 기준 비용: #N @money!13800 #!\\n현재 [Concept('concept_market_price', '시장 가격')] 기준 비용: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_jet_powered_fighters')|0] #!"
+ },
+ "combat_unit_type_light_scout_tanks": {
+  "en": "Modern Scout Tank",
+  "ko": "현대식 정찰 전차"
+ },
+ "combat_unit_type_light_scout_tanks_desc": {
+  "en": "Modern scout tanks are fast and maneuverable, providing reconnaissance and support for ground forces.\\n\\nCost at base prices: #N @money!6630 #!\\nCost at current [Concept('concept_market_price', 'market prices')]: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_light_scout_tanks')|0] #!",
+  "ko": "현대식 정찰 전차는 빠르고 기동성이 뛰어나 지상군에 정찰과 지원을 제공합니다.\\n\\n기본 가격 기준 비용: #N @money!6630 #!\\n현재 [Concept('concept_market_price', '시장 가격')] 기준 비용: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_light_scout_tanks')|0] #!"
+ },
+ "combat_unit_type_main_battle_tank": {
+  "en": "Main Battle Tanks",
+  "ko": "주력 전차"
+ },
+ "combat_unit_type_main_battle_tank_desc": {
+  "en": "Main battle tanks are heavily armored and armed with powerful cannons, providing the backbone of ground forces.\\n\\nCost at base prices: #N @money!9500 #!\\nCost at current [Concept('concept_market_price', 'market prices')]: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_main_battle_tank')|0] #!",
+  "ko": "주력 전차는 두꺼운 장갑과 강력한 주포를 갖춘 지상군의 중추입니다.\\n\\n기본 가격 기준 비용: #N @money!9500 #!\\n현재 [Concept('concept_market_price', '시장 가격')] 기준 비용: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_main_battle_tank')|0] #!"
+ },
+ "combat_unit_type_motorized_artillery": {
+  "en": "Motorized Artillery",
+  "ko": "차량화 포병"
+ },
+ "combat_unit_type_motorized_artillery_desc": {
+  "en": "Motorized artillery combines the power of traditional artillery with the mobility and speed of motor vehicles.\\n\\nCost at base prices: #N @money!1900 #!\\nCost at current [Concept('concept_market_price', 'market prices')]: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_motorized_artillery')|0] #!",
+  "ko": "차량화 포병은 전통적인 포병의 화력에 자동차의 기동성과 속도를 결합합니다.\\n\\n기본 가격 기준 비용: #N @money!1900 #!\\n현재 [Concept('concept_market_price', '시장 가격')] 기준 비용: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_motorized_artillery')|0] #!"
+ },
+ "combat_unit_type_networked_guided_artillery_projectiles": {
+  "en": "Networked Guided Artillery Projectiles",
+  "ko": "네트워크 유도 포탄"
+ },
+ "combat_unit_type_networked_guided_artillery_projectiles_desc": {
+  "en": "Networked guided artillery projectiles enable precisely placed and timed barrages of artillery fire.\\n\\nCost at base prices: #N @money!9600 #!\\nCost at current [Concept('concept_market_price', 'market prices')]: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_networked_guided_artillery_projectiles')|0] #!",
+  "ko": "네트워크 유도 포탄은 탄착 위치와 시각을 정밀하게 맞춘 포격을 가능하게 합니다.\\n\\n기본 가격 기준 비용: #N @money!9600 #!\\n현재 [Concept('concept_market_price', '시장 가격')] 기준 비용: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_networked_guided_artillery_projectiles')|0] #!"
+ },
+ "combat_unit_type_networked_marines": {
+  "en": "Networked Marines",
+  "ko": "네트워크 해병"
+ },
+ "combat_unit_type_networked_marines_desc": {
+  "en": "Marine fireteams fighting alongside companion drones, exoskeletons, and joint all-domain command (JADC2) data feeds. Each operator commands a small swarm of robotic combatants, multiplying their effective firepower while reducing personnel exposure.\\n\\nCost at base prices: #N @money!24600 #!\\nCost at current [Concept('concept_market_price', 'market prices')]: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_networked_marines')|0] #!",
+  "ko": "동반 드론, 외골격, 합동 전 영역 지휘 통제(JADC2) 데이터와 함께 싸우는 해병 화력조입니다. 각 운용병은 소규모 로봇 전투원 무리를 지휘해 실질 화력을 몇 배로 늘리면서 인원의 노출은 줄입니다.\\n\\n기본 가격 기준 비용: #N @money!24600 #!\\n현재 [Concept('concept_market_price', '시장 가격')] 기준 비용: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_networked_marines')|0] #!"
+ },
+ "combat_unit_type_orbital_bombardment": {
+  "en": "Orbital Bombardment",
+  "ko": "궤도 폭격"
+ },
+ "combat_unit_type_orbital_bombardment_desc": {
+  "en": "Orbital bombardment is the use of space-based weapons platforms to deliver powerful and precise strikes on enemy targets.\\n\\nCost at base prices: #N @money!18900 #!\\nCost at current [Concept('concept_market_price', 'market prices')]: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_orbital_bombardment')|0] #!",
+  "ko": "궤도 폭격은 우주에 배치한 무기 플랫폼으로 적 목표물에 강력하고 정밀한 타격을 가하는 것입니다.\\n\\n기본 가격 기준 비용: #N @money!18900 #!\\n현재 [Concept('concept_market_price', '시장 가격')] 기준 비용: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_orbital_bombardment')|0] #!"
+ },
+ "combat_unit_type_orbital_precision_antimatter_strikes": {
+  "en": "Orbital Precision Antimatter Strikes",
+  "ko": "궤도 정밀 반물질 타격"
+ },
+ "combat_unit_type_orbital_precision_antimatter_strikes_desc": {
+  "en": "Orbital precision antimatter strikes are the most powerful and precise weapons in existence, capable of destroying entire armies in a single strike.\\n\\nCost at base prices: #N @money!38700 #!\\nCost at current [Concept('concept_market_price', 'market prices')]: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_orbital_precision_antimatter_strikes')|0] #!",
+  "ko": "궤도 정밀 반물질 타격은 현존하는 가장 강력하고 정밀한 무기로, 단 한 번의 타격으로 군 전체를 파괴할 수 있습니다.\\n\\n기본 가격 기준 비용: #N @money!38700 #!\\n현재 [Concept('concept_market_price', '시장 가격')] 기준 비용: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_orbital_precision_antimatter_strikes')|0] #!"
+ },
+ "combat_unit_type_orbital_tactical_vehicles": {
+  "en": "Orbital Tactical Vehicles",
+  "ko": "궤도 전술 차량"
+ },
+ "combat_unit_type_orbital_tactical_vehicles_desc": {
+  "en": "Orbital tactical vehicles are capable of deploying from space to the battlefield, providing a powerful and versatile means of transportation.\\n\\nCost at base prices: #N @money!77600 #!\\nCost at current [Concept('concept_market_price', 'market prices')]: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_orbital_tactical_vehicles')|0] #!",
+  "ko": "궤도 전술 차량은 우주에서 전장으로 전개할 수 있어 강력하고 다재다능한 수송 수단이 됩니다.\\n\\n기본 가격 기준 비용: #N @money!77600 #!\\n현재 [Concept('concept_market_price', '시장 가격')] 기준 비용: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_orbital_tactical_vehicles')|0] #!"
+ },
+ "combat_unit_type_orbital_weapons_platforms": {
+  "en": "Orbital Weapons Platforms",
+  "ko": "궤도 무기 플랫폼"
+ },
+ "combat_unit_type_orbital_weapons_platforms_desc": {
+  "en": "Orbital weapons platforms are advanced space-based weapons systems, able to deliver powerful strikes on enemy targets from orbit or deploy to the battlefield.\\n\\nCost at base prices: #N @money!137600 #!\\nCost at current [Concept('concept_market_price', 'market prices')]: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_orbital_weapons_platforms')|0] #!",
+  "ko": "궤도 무기 플랫폼은 첨단 우주 무기 체계로, 궤도에서 적 목표물에 강력한 타격을 가하거나 전장에 전개할 수 있습니다.\\n\\n기본 가격 기준 비용: #N @money!137600 #!\\n현재 [Concept('concept_market_price', '시장 가격')] 기준 비용: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_orbital_weapons_platforms')|0] #!"
+ },
+ "combat_unit_type_railgun_tank": {
+  "en": "Railgun Tank",
+  "ko": "레일건 전차"
+ },
+ "combat_unit_type_railgun_tank_desc": {
+  "en": "Railgun tanks are equipped with powerful railguns, which can fire projectiles at extremely high velocities.\\n\\nCost at base prices: #N @money!46560 #!\\nCost at current [Concept('concept_market_price', 'market prices')]: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_railgun_tank')|0] #!",
+  "ko": "레일건 전차는 극초고속으로 발사체를 쏠 수 있는 강력한 레일건을 장비합니다.\\n\\n기본 가격 기준 비용: #N @money!46560 #!\\n현재 [Concept('concept_market_price', '시장 가격')] 기준 비용: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_railgun_tank')|0] #!"
+ },
+ "combat_unit_type_reactive_armor_tank": {
+  "en": "Reactive Armor Tank",
+  "ko": "반응 장갑 전차"
+ },
+ "combat_unit_type_reactive_armor_tank_desc": {
+  "en": "Reactive armor tanks are equipped with reactive armor, which can reduce the effectiveness of enemy anti-tank weapons.\\n\\nCost at base prices: #N @money!16550 #!\\nCost at current [Concept('concept_market_price', 'market prices')]: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_reactive_armor_tank')|0] #!",
+  "ko": "반응 장갑 전차는 적 대전차 무기의 효과를 떨어뜨리는 반응 장갑을 장비합니다.\\n\\n기본 가격 기준 비용: #N @money!16550 #!\\n현재 [Concept('concept_market_price', '시장 가격')] 기준 비용: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_reactive_armor_tank')|0] #!"
+ },
+ "combat_unit_type_robotic_soldiers": {
+  "en": "Robotic Soldiers",
+  "ko": "로봇 병사"
+ },
+ "combat_unit_type_robotic_soldiers_desc": {
+  "en": "Robotic soldiers are autonomous combat units that can be deployed in place of human soldiers.\\n\\nCost at base prices: #N @money!5950 #!\\nCost at current [Concept('concept_market_price', 'market prices')]: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_robotic_soldiers')|0] #!",
+  "ko": "로봇 병사는 인간 병사 대신 배치할 수 있는 자율 전투 부대입니다.\\n\\n기본 가격 기준 비용: #N @money!5950 #!\\n현재 [Concept('concept_market_price', '시장 가격')] 기준 비용: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_robotic_soldiers')|0] #!"
+ },
+ "combat_unit_type_stealth_aircraft": {
+  "en": "Stealth Aircraft",
+  "ko": "스텔스기"
+ },
+ "combat_unit_type_stealth_aircraft_desc": {
+  "en": "Stealth aircraft are designed to avoid detection by enemy radar, enabling them to penetrate enemy airspace and strike targets with minimal risk.\\n\\nCost at base prices: #N @money!29000 #!\\nCost at current [Concept('concept_market_price', 'market prices')]: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_stealth_aircraft')|0] #!",
+  "ko": "스텔스기는 적 레이더의 탐지를 피하도록 설계되어, 적 영공에 침투해 최소한의 위험으로 목표물을 타격할 수 있습니다.\\n\\n기본 가격 기준 비용: #N @money!29000 #!\\n현재 [Concept('concept_market_price', '시장 가격')] 기준 비용: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_stealth_aircraft')|0] #!"
+ },
+ "combat_unit_type_stealth_marines": {
+  "en": "Stealth Marines",
+  "ko": "스텔스 해병"
+ },
+ "combat_unit_type_stealth_marines_desc": {
+  "en": "Special-operations marines equipped with stealth gear, encrypted comms, and small-unit tactics. They infiltrate before the main landing, neutralize coastal sensors and command nodes, and devastate static defenses through surgical strikes.\\n\\nCost at base prices: #N @money!7040 #!\\nCost at current [Concept('concept_market_price', 'market prices')]: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_stealth_marines')|0] #!",
+  "ko": "스텔스 장비, 암호 통신, 소부대 전술을 갖춘 특수 작전 해병입니다. 주력 상륙 전에 침투해 해안 감지기와 지휘 거점을 무력화하고, 정밀 타격으로 고정 방어 시설을 초토화합니다.\\n\\n기본 가격 기준 비용: #N @money!7040 #!\\n현재 [Concept('concept_market_price', '시장 가격')] 기준 비용: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_stealth_marines')|0] #!"
+ },
+ "combat_unit_type_stealth_reconnaissance_drone_carrier": {
+  "en": "Stealth Reconnaissance Drone Carrier",
+  "ko": "스텔스 정찰 드론 운반차"
+ },
+ "combat_unit_type_stealth_reconnaissance_drone_carrier_desc": {
+  "en": "Stealth reconnaissance drone carriers are capable of deploying large numbers of stealth reconnaissance drones to gather intelligence on enemy positions and movements.\\n\\nCost at base prices: #N @money!17400 #!\\nCost at current [Concept('concept_market_price', 'market prices')]: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_stealth_reconnaissance_drone_carrier')|0] #!",
+  "ko": "스텔스 정찰 드론 운반차는 다수의 스텔스 정찰 드론을 전개해 적의 위치와 움직임에 관한 정보를 수집할 수 있습니다.\\n\\n기본 가격 기준 비용: #N @money!17400 #!\\n현재 [Concept('concept_market_price', '시장 가격')] 기준 비용: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_stealth_reconnaissance_drone_carrier')|0] #!"
+ },
+ "combat_unit_type_swarm_bots": {
+  "en": "Swarm Bots",
+  "ko": "군집 로봇"
+ },
+ "combat_unit_type_swarm_bots_desc": {
+  "en": "Swarm bots are small, autonomous robots that can be deployed in large numbers to overwhelm enemy forces.\\n\\nCost at base prices: #N @money!11910 #!\\nCost at current [Concept('concept_market_price', 'market prices')]: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_swarm_bots')|0] #!",
+  "ko": "군집 로봇은 대량으로 전개해 적 병력을 압도할 수 있는 소형 자율 로봇입니다.\\n\\n기본 가격 기준 비용: #N @money!11910 #!\\n현재 [Concept('concept_market_price', '시장 가격')] 기준 비용: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_swarm_bots')|0] #!"
+ }
+}

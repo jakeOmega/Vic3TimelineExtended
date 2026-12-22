@@ -1,0 +1,182 @@
+{
+ "building_anzin_colliery_throughput_add": {
+  "en": "Mines d’Anzin Colliery [concept_throughput]",
+  "ko": "앙쟁 탄광 [concept_throughput]"
+ },
+ "building_generic_vintner_hall_throughput_add": {
+  "en": "Vintner’s Hall [concept_throughput]",
+  "ko": "포도주 양조장 [concept_throughput]"
+ },
+ "building_guinness_st_james_gate_brewery_throughput_add": {
+  "en": "Guinness St. James’s Gate Brewery [concept_throughput]",
+  "ko": "기네스 세인트 제임스 게이트 양조장 [concept_throughput]"
+ },
+ "building_hbc_york_factory_throughput_add": {
+  "en": "Hudson’s Bay York Factory [concept_throughput]",
+  "ko": "허드슨만 요크 팩토리 [concept_throughput]"
+ },
+ "te_pa_concession_company_colt_firearms": {
+  "en": "Colt’s Patent Firearms Manufacturing Company $te_pa_holding_concession$",
+  "ko": "콜트 특허 화기 제조 컴퍼니 $te_pa_holding_concession$"
+ },
+ "te_pa_concession_company_mines_anzin": {
+  "en": "Compagnie des mines d’Anzin $te_pa_holding_concession$",
+  "ko": "앙쟁 광산 회사 $te_pa_holding_concession$"
+ },
+ "te_pa_concession_company_saint_etienne": {
+  "en": "Manufacture d’armes de Saint-Étienne $te_pa_holding_concession$",
+  "ko": "생 테티엔 무기 제조소 $te_pa_holding_concession$"
+ },
+ "te_pa_found_company_colt_firearms": {
+  "en": "Colt’s Patent Firearms Manufacturing Company $te_pa_holding_found$",
+  "ko": "콜트 특허 화기 제조 컴퍼니 $te_pa_holding_found$"
+ },
+ "te_pa_found_company_mines_anzin": {
+  "en": "Compagnie des mines d’Anzin $te_pa_holding_found$",
+  "ko": "앙쟁 광산 회사 $te_pa_holding_found$"
+ },
+ "te_pa_found_company_saint_etienne": {
+  "en": "Manufacture d’armes de Saint-Étienne $te_pa_holding_found$",
+  "ko": "생 테티엔 무기 제조소 $te_pa_holding_found$"
+ },
+ "te_pa_gen_ps_sys_aerosol_injection": {
+  "en": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_against$ $movement_environmental$ organizations (#v -2#!). $te_pa_ps_sys_tail$",
+  "ko": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_against$ $movement_environmental$ 조직 (#v -2#!). $te_pa_ps_sys_tail$"
+ },
+ "te_pa_gen_ps_sys_carbon_removal": {
+  "en": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ $movement_environmental$ organizations (#v +1#!). $te_pa_ps_sys_tail$",
+  "ko": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ $movement_environmental$ 조직 (#v +1#!). $te_pa_ps_sys_tail$"
+ },
+ "te_pa_gen_ps_sys_climate_adaptation": {
+  "en": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ $movement_environmental$ organizations (#v +1#!). $te_pa_ps_sys_tail$",
+  "ko": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ $movement_environmental$ 조직 (#v +1#!). $te_pa_ps_sys_tail$"
+ },
+ "te_pa_gen_ps_sys_colonial_assimilation": {
+  "en": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_against$ independence organizations (#v -2#!). $te_pa_ps_sys_tail_level$",
+  "ko": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_against$ 독립 조직 (#v -2#!). $te_pa_ps_sys_tail_level$"
+ },
+ "te_pa_gen_ps_sys_colonial_investment": {
+  "en": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ colonial firms (#v +2#!). $te_pa_ps_sys_tail_level$",
+  "ko": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ 식민 회사 (#v +2#!). $te_pa_ps_sys_tail_level$"
+ },
+ "te_pa_gen_ps_sys_green_building_codes": {
+  "en": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ $movement_environmental$ organizations (#v +1#!). $te_pa_ps_sys_tail$",
+  "ko": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ $movement_environmental$ 조직 (#v +1#!). $te_pa_ps_sys_tail$"
+ },
+ "te_pa_gen_ps_sys_nuclear_arsenal": {
+  "en": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_against$ $movement_anti_war$ organizations (#v -1#!). $te_pa_ps_sys_tail$",
+  "ko": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_against$ $movement_anti_war$ 조직 (#v -1#!). $te_pa_ps_sys_tail$"
+ },
+ "te_pa_gen_ps_sys_nuclear_ban": {
+  "en": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ $movement_anti_war$ organizations (#v +2#!). $te_pa_ps_sys_tail$",
+  "ko": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ $movement_anti_war$ 조직 (#v +2#!). $te_pa_ps_sys_tail$"
+ },
+ "te_pa_gen_ps_sys_nuclear_disarmament": {
+  "en": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ $movement_anti_war$ organizations (#v +2#!). $te_pa_ps_sys_tail$",
+  "ko": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ $movement_anti_war$ 조직 (#v +2#!). $te_pa_ps_sys_tail$"
+ },
+ "te_pa_gen_ps_sys_nuclear_freeze": {
+  "en": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ $movement_anti_war$ organizations (#v +2#!). $te_pa_ps_sys_tail$",
+  "ko": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ $movement_anti_war$ 조직 (#v +2#!). $te_pa_ps_sys_tail$"
+ },
+ "te_pa_gen_ps_sys_nuclear_high_alert": {
+  "en": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_against$ $movement_anti_war$ organizations (#v -2#!). $te_pa_ps_sys_tail$",
+  "ko": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_against$ $movement_anti_war$ 조직 (#v -2#!). $te_pa_ps_sys_tail$"
+ },
+ "te_pa_gen_ps_sys_nuclear_no_first_use": {
+  "en": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ $movement_anti_war$ organizations (#v +1#!). $te_pa_ps_sys_tail$",
+  "ko": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ $movement_anti_war$ 조직 (#v +1#!). $te_pa_ps_sys_tail$"
+ },
+ "te_pa_gen_ps_sys_public_transit": {
+  "en": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ $movement_environmental$ organizations (#v +1#!). $te_pa_ps_sys_tail$",
+  "ko": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ $movement_environmental$ 조직 (#v +1#!). $te_pa_ps_sys_tail$"
+ },
+ "te_pa_gen_ps_sys_reforestation": {
+  "en": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ $movement_environmental$ organizations (#v +2#!). $te_pa_ps_sys_tail$",
+  "ko": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ $movement_environmental$ 조직 (#v +2#!). $te_pa_ps_sys_tail$"
+ },
+ "te_pa_gen_ps_sys_renewable_investment": {
+  "en": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ $movement_environmental$ organizations (#v +1#!). $te_pa_ps_sys_tail$",
+  "ko": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ $movement_environmental$ 조직 (#v +1#!). $te_pa_ps_sys_tail$"
+ },
+ "te_pa_mn_none": {
+  "en": "(No Holding)",
+  "ko": "(보유 사업 없음)"
+ },
+ "te_pa_oname_who_movement_dominican_national": {
+  "en": "Dominican",
+  "ko": "도미니카"
+ },
+ "te_pa_oname_who_movement_german_national": {
+  "en": "German",
+  "ko": "독일"
+ },
+ "te_pa_oname_who_movement_india_pan_national": {
+  "en": "Indian",
+  "ko": "인도"
+ },
+ "te_pa_oname_who_movement_italian_national": {
+  "en": "Italian",
+  "ko": "이탈리아"
+ },
+ "te_pa_oname_who_movement_yugoslav_national": {
+  "en": "Yugoslav",
+  "ko": "유고슬라비아"
+ },
+ "te_pa_oshort_movement_carlist": {
+  "en": "Carlist",
+  "ko": "카를로스파"
+ },
+ "te_pa_oshort_movement_miguelist": {
+  "en": "Miguelist",
+  "ko": "미겔파"
+ },
+ "te_pa_post_company_colt_firearms": {
+  "en": "Colt’s Patent Firearms Manufacturing Company $te_pa_post_word$",
+  "ko": "콜트 특허 화기 제조 컴퍼니 $te_pa_post_word$"
+ },
+ "te_pa_post_company_mines_anzin": {
+  "en": "Compagnie des mines d’Anzin $te_pa_post_word$",
+  "ko": "앙쟁 광산 회사 $te_pa_post_word$"
+ },
+ "te_pa_post_company_saint_etienne": {
+  "en": "Manufacture d’armes de Saint-Étienne $te_pa_post_word$",
+  "ko": "생 테티엔 무기 제조소 $te_pa_post_word$"
+ },
+ "te_pa_relief_lift_company_colt_firearms": {
+  "en": "Colt’s Patent Firearms Manufacturing Company $te_pa_relief_lift_word$",
+  "ko": "콜트 특허 화기 제조 컴퍼니 $te_pa_relief_lift_word$"
+ },
+ "te_pa_relief_lift_company_mines_anzin": {
+  "en": "Compagnie des mines d’Anzin $te_pa_relief_lift_word$",
+  "ko": "앙쟁 광산 회사 $te_pa_relief_lift_word$"
+ },
+ "te_pa_relief_lift_company_saint_etienne": {
+  "en": "Manufacture d’armes de Saint-Étienne $te_pa_relief_lift_word$",
+  "ko": "생 테티엔 무기 제조소 $te_pa_relief_lift_word$"
+ },
+ "te_pa_town_harsh_company_colt_firearms": {
+  "en": "Colt’s Patent Firearms Manufacturing Company $te_pa_town_harsh_name$",
+  "ko": "콜트 특허 화기 제조 컴퍼니 $te_pa_town_harsh_name$"
+ },
+ "te_pa_town_harsh_company_mines_anzin": {
+  "en": "Compagnie des mines d’Anzin $te_pa_town_harsh_name$",
+  "ko": "앙쟁 광산 회사 $te_pa_town_harsh_name$"
+ },
+ "te_pa_town_harsh_company_saint_etienne": {
+  "en": "Manufacture d’armes de Saint-Étienne $te_pa_town_harsh_name$",
+  "ko": "생 테티엔 무기 제조소 $te_pa_town_harsh_name$"
+ },
+ "te_pa_town_mild_company_colt_firearms": {
+  "en": "Colt’s Patent Firearms Manufacturing Company $te_pa_holding_town$",
+  "ko": "콜트 특허 화기 제조 컴퍼니 $te_pa_holding_town$"
+ },
+ "te_pa_town_mild_company_mines_anzin": {
+  "en": "Compagnie des mines d’Anzin $te_pa_holding_town$",
+  "ko": "앙쟁 광산 회사 $te_pa_holding_town$"
+ },
+ "te_pa_town_mild_company_saint_etienne": {
+  "en": "Manufacture d’armes de Saint-Étienne $te_pa_holding_town$",
+  "ko": "생 테티엔 무기 제조소 $te_pa_holding_town$"
+ }
+}

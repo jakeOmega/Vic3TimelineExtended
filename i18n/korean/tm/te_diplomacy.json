@@ -1,0 +1,610 @@
+{
+ "annex_subject_peaceful": {
+  "en": "Peaceful Integration",
+  "ko": "평화적 통합"
+ },
+ "annex_subject_peaceful_action_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] has peacefully integrated [TARGET_COUNTRY.GetName].",
+  "ko": "[INITIATOR_COUNTRY.GetName](이)가 [TARGET_COUNTRY.GetName](을)를 평화적으로 통합했습니다."
+ },
+ "annex_subject_peaceful_action_propose_name": {
+  "en": "Propose Peaceful Integration",
+  "ko": "평화적 통합 제안"
+ },
+ "annex_subject_peaceful_desc": {
+  "en": "Peaceful Integration is a [concept_diplomatic_action] that allows a country to peacefully annex a subject country.",
+  "ko": "평화적 통합은 국가가 종속국을 평화적으로 병합할 수 있게 하는 [concept_diplomatic_action]입니다."
+ },
+ "annex_subject_peaceful_proposal_accepted_desc": {
+  "en": "[TARGET_COUNTRY.GetName] accepted our proposal for Peaceful Integration.",
+  "ko": "[TARGET_COUNTRY.GetName](이)가 우리의 평화적 통합 제안을 수락했습니다."
+ },
+ "annex_subject_peaceful_proposal_accepted_name": {
+  "en": "Peaceful Integration Accepted",
+  "ko": "평화적 통합 수락"
+ },
+ "annex_subject_peaceful_proposal_declined_desc": {
+  "en": "[TARGET_COUNTRY.GetName] declined our proposal for Peaceful Integration.",
+  "ko": "[TARGET_COUNTRY.GetName](이)가 우리의 평화적 통합 제안을 거절했습니다."
+ },
+ "annex_subject_peaceful_proposal_declined_name": {
+  "en": "Peaceful Integration Declined",
+  "ko": "평화적 통합 거절"
+ },
+ "annex_subject_peaceful_proposal_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] wishes to peacefully integrate with us.",
+  "ko": "[INITIATOR_COUNTRY.GetName](이)가 우리와의 평화적 통합을 바랍니다."
+ },
+ "annex_subject_peaceful_proposal_notification_name": {
+  "en": "Proposal for Peaceful Integration",
+  "ko": "평화적 통합 제안"
+ },
+ "ch_cultural_institute_action_pact_desc": {
+  "en": "Raises our reach into the host and our cultural pull, and slowly improves relations.",
+  "ko": "주재국에 대한 우리의 파급력과 문화적 흡인력을 높이고, 관계를 서서히 개선합니다."
+ },
+ "colonial_collapse_subject_unrest_modifier": {
+  "en": "Imperial Collapse Aftershock",
+  "ko": "제국 붕괴의 여파"
+ },
+ "colonial_collapse_subject_unrest_modifier_desc": {
+  "en": "The colonial empire this country belonged to has collapsed: its [concept_colonial_stability] ran out.",
+  "ko": "이 나라가 속했던 식민 제국이 붕괴했습니다. 제국의 [concept_colonial_stability]가 바닥났습니다."
+ },
+ "colonial_overlord_collapsing_subject_ld_modifier": {
+  "en": "Subject on the Brink",
+  "ko": "벼랑 끝의 종속국"
+ },
+ "colonial_overlord_collapsing_subject_ld_modifier_desc": {
+  "en": "The colonial empire this country belongs to is Collapsing: its [concept_colonial_stability] is below 20. This lasts while it stays there.",
+  "ko": "이 나라가 속한 식민 제국이 붕괴 중입니다. 제국의 [concept_colonial_stability]가 20 미만입니다. 이 상태가 유지되는 동안 지속됩니다."
+ },
+ "colonial_overlord_crumbling_subject_ld_modifier": {
+  "en": "Defiant Colonial Subject",
+  "ko": "반항적인 식민지 종속국"
+ },
+ "colonial_overlord_crumbling_subject_ld_modifier_desc": {
+  "en": "The colonial empire this country belongs to is Crumbling: its [concept_colonial_stability] is below 40. This lasts while it stays there.",
+  "ko": "이 나라가 속한 식민 제국이 와해 중입니다. 제국의 [concept_colonial_stability]가 40 미만입니다. 이 상태가 유지되는 동안 지속됩니다."
+ },
+ "colonial_overlord_strained_subject_ld_modifier": {
+  "en": "Restless Colonial Subject",
+  "ko": "동요하는 식민지 종속국"
+ },
+ "colonial_overlord_strained_subject_ld_modifier_desc": {
+  "en": "The colonial empire this country belongs to is Strained: its [concept_colonial_stability] is below 65. This lasts while it stays there.",
+  "ko": "이 나라가 속한 식민 제국이 긴장 상태입니다. 제국의 [concept_colonial_stability]가 65 미만입니다. 이 상태가 유지되는 동안 지속됩니다."
+ },
+ "concept_colonial_subject_desc": {
+  "en": "A [concept_subject] of ours, or of one of our subjects, that counts as colonial: every colony and chartered company, and a protectorate separated from its overlord's capital by sea whose people share no [concept_heritage_trait] with ours. Each one keeps the Colonial Empire [concept_journal_entry] running. A colony raised to a dominion no longer counts.",
+  "ko": "우리 또는 우리 종속국의 [concept_subject] 가운데 식민지로 간주되는 나라입니다. 모든 식민지와 특허 회사, 그리고 지배국의 수도와 바다로 떨어져 있고 국민이 우리와 [concept_heritage_trait]을 공유하지 않는 피보호국이 여기에 해당합니다. 이런 나라가 하나라도 있으면 식민 제국 [concept_journal_entry]이 계속 진행됩니다. 자치령으로 승격된 식민지는 더 이상 포함되지 않습니다."
+ },
+ "covert_comms_disruption_action_pact_desc": {
+  "en": "We are disrupting military communications of [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName], degrading their combat effectiveness.",
+  "ko": "[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]의 군사 통신을 교란하여 전투 효율을 떨어뜨리고 있습니다."
+ },
+ "covert_counterintel_support_action_pact_desc": {
+  "en": "We are supporting the counterintelligence services of [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName].",
+  "ko": "[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]의 방첩 기관을 지원하고 있습니다."
+ },
+ "covert_cultivate_assets_action_pact_desc": {
+  "en": "We are cultivating intelligence assets in [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName].",
+  "ko": "[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]에서 첩보원을 육성하고 있습니다."
+ },
+ "covert_destabilization_action_pact_desc": {
+  "en": "We are conducting a destabilization campaign against [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName], fueling political unrest and separatism.",
+  "ko": "[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]에 대한 불안정 조장 공작을 벌여 정치적 불안과 분리주의를 부추기고 있습니다."
+ },
+ "covert_election_interference_action_pact_desc": {
+  "en": "We are running a covert election interference campaign against [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName], undermining their political [concept_legitimacy].",
+  "ko": "[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]에 대한 비밀 선거 개입 공작을 벌여 상대의 정치적 [concept_legitimacy]을 훼손하고 있습니다."
+ },
+ "covert_financial_subversion_action_pact_desc": {
+  "en": "We are conducting covert financial subversion against [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName], destabilizing their financial markets.",
+  "ko": "[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]에 대한 비밀 금융 교란을 벌여 금융 시장을 흔들고 있습니다."
+ },
+ "covert_fund_org_action_pact_desc": {
+  "en": "We are paying an organization in [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName].",
+  "ko": "[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]의 한 조직에 자금을 대고 있습니다."
+ },
+ "covert_ideological_subversion_action_pact_desc": {
+  "en": "We are covertly promoting our ideology within [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName], supporting sympathetic [Concept('concept_political_movement', 'political movements')].",
+  "ko": "[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName] 안에서 우리 이념을 비밀리에 전파하며, 우호적인 [Concept('concept_political_movement', '정치 운동')]을 지원하고 있습니다."
+ },
+ "covert_incite_autonomy_action_pact_desc": {
+  "en": "We are inciting autonomy in the colonies of [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName].",
+  "ko": "[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]의 식민지에서 자치를 선동하고 있습니다."
+ },
+ "covert_industrial_espionage_action_pact_desc": {
+  "en": "We are conducting industrial espionage against [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName], stealing their production secrets.",
+  "ko": "[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]에 대한 산업 스파이 활동을 벌여 생산 기밀을 훔치고 있습니다."
+ },
+ "covert_influence_campaign_action_pact_desc": {
+  "en": "We are conducting an influence campaign against [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName], weakening their resistance to our [concept_power_bloc] pressure.",
+  "ko": "[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]에 대한 영향력 공작을 벌여 우리 [concept_power_bloc]의 압박에 대한 저항을 약화시키고 있습니다."
+ },
+ "covert_infrastructure_sabotage_action_pact_desc": {
+  "en": "We are conducting covert sabotage operations against [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName], disrupting their [concept_infrastructure].",
+  "ko": "[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]에 대한 비밀 파괴 공작을 벌여 [concept_infrastructure]을 교란하고 있습니다."
+ },
+ "covert_military_espionage_action_pact_desc": {
+  "en": "We are conducting military espionage against [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName], gathering intelligence on their armed forces.",
+  "ko": "[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]에 대한 군사 첩보 활동을 벌여 상대 군대의 정보를 수집하고 있습니다."
+ },
+ "covert_nuclear_sabotage_action_pact_desc": {
+  "en": "We are sabotaging the nuclear weapons program of [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName].",
+  "ko": "[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]의 핵무기 계획을 방해 공작하고 있습니다."
+ },
+ "covert_regime_change_action_pact_desc": {
+  "en": "We are bankrolling a change of government in [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName].",
+  "ko": "[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]의 정권 교체에 자금을 대고 있습니다."
+ },
+ "covert_sabotage_colony_action_pact_desc": {
+  "en": "We are sabotaging the most populous colony of [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName].",
+  "ko": "[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]의 인구가 가장 많은 식민지를 파괴 공작하고 있습니다."
+ },
+ "covert_secure_material_action_pact_desc": {
+  "en": "We are searching for loose nuclear material in [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName].",
+  "ko": "[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]에서 유출된 핵물질을 수색하고 있습니다."
+ },
+ "covert_space_espionage_action_pact_desc": {
+  "en": "We are stealing space program designs from [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName].",
+  "ko": "[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]의 우주 계획 설계도를 훔치고 있습니다."
+ },
+ "covert_survey_defences_action_pact_desc": {
+  "en": "We are surveying the colony defenses of [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName].",
+  "ko": "[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]의 식민지 방어 시설을 정찰하고 있습니다."
+ },
+ "covert_undermine_org_action_pact_desc": {
+  "en": "We are working against an organization in [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName].",
+  "ko": "[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]의 한 조직을 상대로 공작하고 있습니다."
+ },
+ "decol_support_colonial_empire_pact_desc": {
+  "en": "[SCOPE.sCountry('country').GetName] supports the colonial empire of [SCOPE.sCountry('target_country').GetName].",
+  "ko": "[SCOPE.sCountry('country').GetName](이)가 [SCOPE.sCountry('target_country').GetName]의 식민 제국을 지원합니다."
+ },
+ "decol_support_colonial_empire_proposal_accepted_desc": {
+  "en": "[TARGET_COUNTRY.GetName] accepted our offer to support its colonial empire.",
+  "ko": "[TARGET_COUNTRY.GetName](이)가 자국 식민 제국을 지원하겠다는 우리의 제안을 수락했습니다."
+ },
+ "decol_support_colonial_empire_proposal_accepted_name": {
+  "en": "Colonial support accepted",
+  "ko": "식민지 지원 수락"
+ },
+ "decol_support_colonial_empire_proposal_declined_desc": {
+  "en": "[TARGET_COUNTRY.GetName] declined our offer to support its colonial empire.",
+  "ko": "[TARGET_COUNTRY.GetName](이)가 자국 식민 제국을 지원하겠다는 우리의 제안을 거절했습니다."
+ },
+ "decol_support_colonial_empire_proposal_declined_name": {
+  "en": "Colonial support declined",
+  "ko": "식민지 지원 거절"
+ },
+ "decol_support_colonial_empire_proposal_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] offers to support our colonial empire. While the support lasts, our [concept_colonial_stability] rises each month and our [concept_liberty_desire] falls. [INITIATOR_COUNTRY.GetName] bears the cost.",
+  "ko": "[INITIATOR_COUNTRY.GetName](이)가 우리의 식민 제국을 지원하겠다고 제안합니다. 지원이 이어지는 동안 우리의 [concept_colonial_stability]는 매월 오르고 [concept_liberty_desire]은 떨어집니다. 비용은 [INITIATOR_COUNTRY.GetName](이)가 부담합니다."
+ },
+ "decol_support_colonial_empire_proposal_notification_effects_desc": {
+  "en": "If we accept, our [concept_colonial_stability] rises each month and our [concept_liberty_desire] falls while the support lasts. [INITIATOR_COUNTRY.GetName] pays for the support with money and with slower [concept_infamy] decay.",
+  "ko": "수락하면 지원이 이어지는 동안 우리의 [concept_colonial_stability]는 매월 오르고 [concept_liberty_desire]은 떨어집니다. [INITIATOR_COUNTRY.GetName](이)가 자금을 대고 [concept_infamy] 감소가 느려지는 대가를 치릅니다."
+ },
+ "decol_support_colonial_empire_proposal_notification_name": {
+  "en": "Offer of Colonial Support",
+  "ko": "식민지 지원 제안"
+ },
+ "decol_support_requires_subject_tt": {
+  "en": "[SCOPE.sCountry('target_country').GetName] is our direct [concept_subject]",
+  "ko": "[SCOPE.sCountry('target_country').GetName](이)가 우리의 직속 [concept_subject]임"
+ },
+ "decol_support_terms_subject_tt": {
+  "en": "The [concept_colonial_stability] of [SCOPE.sCountry('target_country').GetName] rises by up to #P [SCOPE.ScriptValue('decol_support_offer_full_term')|=+2]#! a month. The support grows to this figure over #V [SCOPE.ScriptValue('decol_support_ramp_months')|0]#! months. A [concept_great_power] gives the full #P [SCOPE.ScriptValue('decol_support_full_term')|=+2]#!. A major power gives #V [SCOPE.ScriptValue('decol_support_rank_factor_major')|%0]#! of it. Any other overlord gives #V [SCOPE.ScriptValue('decol_support_rank_factor_minor')|%0]#! of it. The [concept_liberty_desire] of [SCOPE.sCountry('target_country').GetName] falls by #P [SCOPE.ScriptValue('decol_support_liberty_desire_weekly')|1]#! a week from the first month, whatever the overlord's rank.",
+  "ko": "[SCOPE.sCountry('target_country').GetName]의 [concept_colonial_stability]가 매월 최대 #P [SCOPE.ScriptValue('decol_support_offer_full_term')|=+2]#! 오릅니다. 지원은 #V [SCOPE.ScriptValue('decol_support_ramp_months')|0]#!개월에 걸쳐 이 수치까지 늘어납니다. [concept_great_power]은 #P [SCOPE.ScriptValue('decol_support_full_term')|=+2]#! 전부를 줍니다. 강대국은 그중 #V [SCOPE.ScriptValue('decol_support_rank_factor_major')|%0]#!를 줍니다. 그 외의 지배국은 그중 #V [SCOPE.ScriptValue('decol_support_rank_factor_minor')|%0]#!를 줍니다. [SCOPE.sCountry('target_country').GetName]의 [concept_liberty_desire]은 지배국의 순위와 관계없이 첫 달부터 매주 #P [SCOPE.ScriptValue('decol_support_liberty_desire_weekly')|1]#! 떨어집니다."
+ },
+ "decolonize_diplo_action": {
+  "en": "Decolonize",
+  "ko": "탈식민지화"
+ },
+ "decolonize_diplo_action_action_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] has initiated [concept_decolonization_system] of [TARGET_COUNTRY.GetName].",
+  "ko": "[INITIATOR_COUNTRY.GetName](이)가 [TARGET_COUNTRY.GetName]의 [concept_decolonization_system]를 개시했습니다."
+ },
+ "decolonize_diplo_action_desc": {
+  "en": "Release a colonial territory as an independent nation.",
+  "ko": "식민 영토를 독립 국가로 해방합니다."
+ },
+ "diplomatic_alignment": {
+  "en": "Diplomatic Alignment",
+  "ko": "외교적 동조"
+ },
+ "diplomatic_alignment_action_break_name": {
+  "en": "End Diplomatic Alignment",
+  "ko": "외교적 동조 종료"
+ },
+ "diplomatic_alignment_action_notification_break_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] has ended their alignment of [TARGET_COUNTRY.GetName]'s foreign policy with their own.",
+  "ko": "[INITIATOR_COUNTRY.GetName](이)가 [TARGET_COUNTRY.GetName]의 외교 정책을 자국에 맞추던 것을 끝냈습니다."
+ },
+ "diplomatic_alignment_action_notification_break_name": {
+  "en": "Diplomatic Alignment Ended",
+  "ko": "외교적 동조 종료"
+ },
+ "diplomatic_alignment_action_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] has aligned [TARGET_COUNTRY.GetName]'s foreign policy with their own.",
+  "ko": "[INITIATOR_COUNTRY.GetName](이)가 [TARGET_COUNTRY.GetName]의 외교 정책을 자국에 맞추었습니다."
+ },
+ "diplomatic_alignment_desc": {
+  "en": "Diplomatic Alignment is a [concept_diplomatic_action] that allows a country to influence the foreign policy of another country.",
+  "ko": "외교적 동조는 국가가 다른 나라의 외교 정책에 영향을 미칠 수 있게 하는 [concept_diplomatic_action]입니다."
+ },
+ "diplomatic_alignment_pact_desc": {
+  "en": "[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName] is aligning its foreign policy with [SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName].",
+  "ko": "[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName](이)가 외교 정책을 [SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName]에 맞추고 있습니다."
+ },
+ "diplomatic_overture_modifier": {
+  "en": "Diplomatic Overture",
+  "ko": "외교적 제의"
+ },
+ "diplomatic_overture_modifier_desc": {
+  "en": "Our diplomats are pursuing negotiations and diplomatic engagement to resolve international tensions.",
+  "ko": "우리 외교관들이 국제적 긴장을 해소하기 위해 협상과 외교적 관여를 추진하고 있습니다."
+ },
+ "diplomatic_overture_rebuffed_modifier": {
+  "en": "Diplomatic Overture Rebuffed",
+  "ko": "거절당한 외교적 제의"
+ },
+ "diplomatic_overture_rebuffed_modifier_desc": {
+  "en": "Our diplomatic overture was rejected, resulting in a humiliating loss of face on the international stage.",
+  "ko": "우리의 외교적 제의가 거절당하여, 국제 무대에서 굴욕적으로 체면을 잃었습니다."
+ },
+ "foreign_terror_diplomacy_modifier": {
+  "en": "Intelligence Cooperation",
+  "ko": "정보 협력"
+ },
+ "foreign_terror_diplomacy_modifier_desc": {
+  "en": "Quiet intelligence-sharing agreements help prevent future attacks while maintaining diplomatic channels.",
+  "ko": "조용한 정보 공유 합의가 외교 창구를 유지하면서 향후 공격을 막는 데 도움이 됩니다."
+ },
+ "humanitarian_aid_pact_desc": {
+  "en": "Gives money to the poor in another country, increasing influence and relations.",
+  "ko": "다른 나라의 빈민에게 자금을 지원하여 영향력과 관계를 높입니다."
+ },
+ "identity_diplomatic": {
+  "en": "Diplomatic Framework",
+  "ko": "외교적 틀"
+ },
+ "identity_diplomatic_desc": {
+  "en": "This Identity is founded on [Concept('concept_power_bloc_principle', 'principles')] of collective security, shared prosperity, and respect for international law.",
+  "ko": "이 정체성은 집단 안보, 공동 번영, 국제법 존중의 [Concept('concept_power_bloc_principle', '원칙')]을 토대로 합니다."
+ },
+ "intelligence_sharing_pact": {
+  "en": "Intelligence Sharing Pact",
+  "ko": "정보 공유 협정"
+ },
+ "intelligence_sharing_pact_article_short_desc": {
+  "en": "Both countries will share intelligence",
+  "ko": "양국이 정보를 공유함"
+ },
+ "intelligence_sharing_pact_desc": {
+  "en": "An agreement between two countries to share intelligence information.",
+  "ko": "두 국가가 정보를 공유하는 협정입니다."
+ },
+ "intelligence_sharing_pact_effects_desc": {
+  "en": "• +5% intelligence [concept_institution] effectiveness for both countries.\\n• +3 [concept_intelligence_capacity] for both.\\n• Once a year, the partner with the weaker covert defense is shielded by the stronger partner's intelligence, raising its Economic, Military and Ideological covert defense according to the gap between them.\\n• +10% intelligence institution costs for both.\\n• +300 [concept_treaty] leverage generation for both.\\n• Both countries gain 1 [concept_infamy] upon signing.\\n• Improves relations over time (max +60).",
+  "ko": "• 양국의 정보 [concept_institution] 효율 +5%.\\n• 양국의 [concept_intelligence_capacity] +3.\\n• 연 1회, 방첩이 더 약한 쪽이 더 강한 협력국의 정보로 보호받아, 두 나라의 격차에 따라 경제, 군사, 이념 방첩이 강화됩니다.\\n• 양국의 정보 기관 비용 +10%.\\n• 양국의 [concept_treaty] 위상 생성 +300.\\n• 체결 시 양국이 [concept_infamy] 1을 얻습니다.\\n• 시간이 지나며 관계가 개선됩니다(최대 +60)."
+ },
+ "iw_target_not_our_subject_tt": {
+  "en": "Cannot target our own subjects",
+  "ko": "우리의 종속국은 대상으로 삼을 수 없음"
+ },
+ "ministry_fa_diplomacy_advance": {
+  "en": "Foreign Affairs Ministry: Diplomacy Advance",
+  "ko": "외무부: 외교 진전"
+ },
+ "ministry_fa_diplomacy_cautious": {
+  "en": "Foreign Affairs Ministry: Diplomacy Cautious Advance",
+  "ko": "외무부: 외교의 신중한 진전"
+ },
+ "ministry_fa_diplomacy_stall": {
+  "en": "Foreign Affairs Ministry: Diplomacy Stall",
+  "ko": "외무부: 외교 정체"
+ },
+ "mutual_assistance_pact": {
+  "en": "Mutual Assistance Pact",
+  "ko": "상호 원조 협정"
+ },
+ "nd_withdraw_umbrella_action_pact_desc": {
+  "en": "[SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName] has withdrawn its nuclear umbrella from [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName].",
+  "ko": "[SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName](이)가 [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]에 대한 핵우산을 철회했습니다."
+ },
+ "nuke_diplo_action": {
+  "en": "Nuclear Weapon Industrial Strike",
+  "ko": "핵무기 산업 시설 타격"
+ },
+ "nuke_diplo_action_action_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] has launched a Nuclear Weapon Industrial Strike.",
+  "ko": "[INITIATOR_COUNTRY.GetName](이)가 핵무기로 산업 시설을 타격했습니다."
+ },
+ "nuke_diplo_action_action_notification_name": {
+  "en": "Nuclear Weapon Industrial Strike Launched",
+  "ko": "핵무기 산업 시설 타격 개시"
+ },
+ "nuke_diplo_action_desc": {
+  "en": "Launch a [concept_nuclear_strike] on an industrial center.",
+  "ko": "산업 중심지에 [concept_nuclear_strike]을 가합니다."
+ },
+ "pacific_rim_pact": {
+  "en": "Pacific Rim Pact",
+  "ko": "환태평양 협정"
+ },
+ "peace_rally_diplomatic_leverage_modifier": {
+  "en": "Peace Rally Diplomatic Leverage",
+  "ko": "평화 집회의 외교적 위상"
+ },
+ "peace_rally_diplomatic_leverage_modifier_desc": {
+  "en": "The massive peace rally has been leveraged as evidence of popular mandate for diplomacy, boosting our international influence.",
+  "ko": "대규모 평화 집회를 외교를 지지하는 민의의 증거로 활용하여, 우리의 국제적 영향력이 커졌습니다."
+ },
+ "power_bloc_can_use_diplomatic_alignment_bool": {
+  "en": "Leader Can Use Diplomatic Alignment [concept_diplomatic_action]",
+  "ko": "대표국의 외교적 동조 [concept_diplomatic_action] 사용 가능"
+ },
+ "power_bloc_can_use_diplomatic_alignment_bool_desc": {
+  "en": "[Concept('concept_power_bloc_leader', '$concept_power_bloc_leader_short|q$')] can use the Diplomatic Alignment [concept_diplomatic_action] to align the foreign policy of a [concept_country] with the [concept_power_bloc].",
+  "ko": "[Concept('concept_power_bloc_leader', '$concept_power_bloc_leader_short|q$')]은 외교적 동조 [concept_diplomatic_action]을 사용해 [concept_country]의 외교 정책을 [concept_power_bloc]에 맞출 수 있습니다."
+ },
+ "principle_diplomacy_1_desc": {
+  "en": "The [concept_power_bloc] encourages diplomacy and peaceful resolution of conflicts.",
+  "ko": "[concept_power_bloc]이 외교와 분쟁의 평화적 해결을 장려합니다."
+ },
+ "principle_group_diplomacy": {
+  "en": "Foreign Service",
+  "ko": "외교관 제도"
+ },
+ "principle_group_diplomacy_desc": {
+  "en": "The [concept_power_bloc] maintains a professional foreign service, projecting influence through bilateral diplomacy and peaceful resolution of conflicts.",
+  "ko": "[concept_power_bloc]이 전문 외교관 제도를 유지하며, 양자 외교와 분쟁의 평화적 해결을 통해 영향력을 펼칩니다."
+ },
+ "ruler_average_diplomat": {
+  "en": "Average Diplomat",
+  "ko": "평범한 외교가"
+ },
+ "ruler_average_diplomat_desc": {
+  "en": "A ruler of unremarkable diplomatic skill. They manage foreign affairs competently but without particular distinction.",
+  "ko": "외교 수완이 특별할 것 없는 통치자입니다. 외교 업무를 무난하게 처리하지만 두드러지지는 않습니다."
+ },
+ "ruler_exceptional_diplomat": {
+  "en": "Master Diplomat",
+  "ko": "외교의 달인"
+ },
+ "ruler_exceptional_diplomat_desc": {
+  "en": "A diplomat of legendary skill whose charm and cunning elevate the nation's standing on the world stage. Foreign courts hang upon their every word.",
+  "ko": "전설적인 수완을 지닌 외교가로, 그 매력과 지략이 세계 무대에서 국가의 위상을 드높입니다. 외국 궁정은 그의 한마디 한마디에 귀를 기울입니다."
+ },
+ "ruler_poor_diplomat": {
+  "en": "Inept Diplomat",
+  "ko": "서투른 외교가"
+ },
+ "ruler_poor_diplomat_desc": {
+  "en": "A ruler whose social graces and diplomatic instincts leave much to be desired. Foreign envoys are unimpressed, and the nation's voice carries little weight abroad.",
+  "ko": "사교성과 외교 감각이 많이 부족한 통치자입니다. 외국 사절들은 좋은 인상을 받지 못하며, 해외에서 국가의 목소리에는 힘이 실리지 않습니다."
+ },
+ "ruler_skilled_diplomat": {
+  "en": "Skilled Diplomat",
+  "ko": "능숙한 외교가"
+ },
+ "ruler_skilled_diplomat_desc": {
+  "en": "A ruler with natural charm and a talent for negotiation. The nation enjoys enhanced [concept_prestige] and a more favorable reputation in foreign courts.",
+  "ko": "타고난 매력과 협상 재능을 지닌 통치자입니다. 국가의 [concept_prestige]이 높아지고 외국 궁정에서 평판이 좋아집니다."
+ },
+ "ruler_terrible_diplomat": {
+  "en": "Terrible Diplomat",
+  "ko": "최악의 외교가"
+ },
+ "ruler_terrible_diplomat_desc": {
+  "en": "A ruler spectacularly unsuited for diplomacy. Foreign envoys leave insulted, alliances crumble, and the nation's reputation suffers at every turn.",
+  "ko": "외교에 놀라울 만큼 맞지 않는 통치자입니다. 외국 사절은 모욕감을 안고 떠나고, 동맹은 무너지며, 국가의 평판은 곳곳에서 깎여 나갑니다."
+ },
+ "ste_telepathic_diplomacy": {
+  "en": "Telepathic Diplomacy",
+  "ko": "텔레파시 외교"
+ },
+ "ste_telepathic_diplomacy_desc": {
+  "en": "A direct mind-to-mind diplomatic channel has opened new possibilities for cooperation.",
+  "ko": "마음과 마음을 직접 잇는 외교 통로가 협력의 새로운 가능성을 열었습니다."
+ },
+ "ste_telepathic_diplomacy_rejected": {
+  "en": "Telepathic Diplomacy Rejected",
+  "ko": "텔레파시 외교 거부"
+ },
+ "ste_telepathic_diplomacy_rejected_desc": {
+  "en": "Telepathic diplomacy was deemed too risky to pursue.",
+  "ko": "텔레파시 외교는 추진하기에 너무 위험하다고 판단되었습니다."
+ },
+ "suppress_subject_liberty": {
+  "en": "Reduce Subject Liberty",
+  "ko": "종속국 자율성 축소"
+ },
+ "suppress_subject_liberty_article_short_desc": {
+  "en": "[SOURCE_COUNTRY.GetNameNoFormatting] will accept tighter control from [TARGET_COUNTRY.GetNameNoFormatting]",
+  "ko": "[SOURCE_COUNTRY.GetNameNoFormatting](이)가 [TARGET_COUNTRY.GetNameNoFormatting]의 더 강한 통제를 받아들임"
+ },
+ "suppress_subject_liberty_desc": {
+  "en": "Reduce Subject Liberty that allows a country to decrease the autonomy of a subject nation.",
+  "ko": "종속국 자율성 축소는 국가가 종속국의 자치권을 줄일 수 있게 합니다."
+ },
+ "suppress_subject_liberty_effects_desc": {
+  "en": "• Reduces [concept_liberty_desire] in the source (subject) country.",
+  "ko": "• 원천(종속) 국가의 [concept_liberty_desire]이 줄어듭니다."
+ },
+ "tactical_nuke_diplo_action": {
+  "en": "Tactical [concept_nuclear_strike]",
+  "ko": "전술 [concept_nuclear_strike]"
+ },
+ "tactical_nuke_diplo_action_action_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] has launched a Tactical [concept_nuclear_strike].",
+  "ko": "[INITIATOR_COUNTRY.GetName](이)가 전술 [concept_nuclear_strike]을 개시했습니다."
+ },
+ "tactical_nuke_diplo_action_action_notification_name": {
+  "en": "Tactical [concept_nuclear_strike] Launched",
+  "ko": "전술 [concept_nuclear_strike] 개시"
+ },
+ "tactical_nuke_diplo_action_desc": {
+  "en": "Launch a tactical [concept_nuclear_strike] on a military target.",
+  "ko": "군사 목표에 전술 [concept_nuclear_strike]을 가합니다."
+ },
+ "te_diplomacy_tab_un": {
+  "en": "UN",
+  "ko": "유엔"
+ },
+ "te_diplomacy_tab_un_locked_tt": {
+  "en": "#b $te_diplomacy_tab_un$#!\\nNot open yet. It opens once:\\n",
+  "ko": "#b $te_diplomacy_tab_un$#!\\n아직 열리지 않았습니다. 다음 조건을 충족하면 열립니다:\\n"
+ },
+ "te_diplomacy_tab_un_tt": {
+  "en": "The General Assembly, your standing and the UN's authority, with every action the journal entry offers.",
+  "ko": "총회, 우리의 평판, 유엔의 권위를 일지 항목이 제공하는 모든 행동과 함께 보여 줍니다."
+ },
+ "te_diplomacy_un_open_journal_tt": {
+  "en": "Opens $je_united_nations$ in the journal, which shows these same panels.",
+  "ko": "같은 패널이 표시되는 일지의 $je_united_nations$ 항목을 엽니다."
+ },
+ "te_diplomacy_un_tab_status_header": {
+  "en": "Status",
+  "ko": "현황"
+ },
+ "te_diplomatic_relations_boost": {
+  "en": "Diplomatic Goodwill",
+  "ko": "외교적 호의"
+ },
+ "te_diplomatic_relations_drain": {
+  "en": "Diplomatic Friction",
+  "ko": "외교적 마찰"
+ },
+ "te_jmap_tt_reach_bombers_subject_next": {
+  "en": "#b [THIS.GetState.GetName]#!\\nIn your bombers' reach: it is next to your subject #v [THIS.GetState.MakeScope.Var('te_jmap_rch_via').GetCountry.GetName]#!.",
+  "ko": "#b [THIS.GetState.GetName]#!\\n우리 폭격기 사정권: 우리의 종속국 #v [THIS.GetState.MakeScope.Var('te_jmap_rch_via').GetCountry.GetName]#!에 인접해 있습니다."
+ },
+ "te_jmap_tt_reach_bombers_subject_region": {
+  "en": "#b [THIS.GetState.GetName]#!\\nIn your bombers' reach: your subject #v [THIS.GetState.MakeScope.Var('te_jmap_rch_via').GetCountry.GetName]#! holds a state in its strategic region, #v [THIS.GetState.GetStateRegion.GetStrategicRegion.GetNameNoFormatting]#!.",
+  "ko": "#b [THIS.GetState.GetName]#!\\n우리 폭격기 사정권: 우리의 종속국 #v [THIS.GetState.MakeScope.Var('te_jmap_rch_via').GetCountry.GetName]#!(이)가 해당 전략 지역 #v [THIS.GetState.GetStateRegion.GetStrategicRegion.GetNameNoFormatting]#!에 주를 보유하고 있습니다."
+ },
+ "te_seabed_administer_claims_pact_desc": {
+  "en": "[SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName] administers the seabed claims of [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]",
+  "ko": "[SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName](이)가 [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]의 해저 청구권을 관리합니다"
+ },
+ "te_seabed_administer_subject_claimant_tt": {
+  "en": "The subject has researched $abyssal_plain_mining$ and has a coastal state",
+  "ko": "종속국이 $abyssal_plain_mining$ 기술을 연구했고 해안 주를 보유함"
+ },
+ "te_seabed_administer_subject_tt": {
+  "en": "The country is still our direct subject",
+  "ko": "해당 국가가 여전히 우리의 직속 종속국임"
+ },
+ "trade_diplomacy_modifier": {
+  "en": "Trade Diplomacy",
+  "ko": "통상 외교"
+ },
+ "trade_diplomacy_modifier_desc": {
+  "en": "We chose diplomacy over sanctions, maintaining trade flows but appearing unwilling to confront our rival.",
+  "ko": "제재 대신 외교를 택하여 무역 흐름은 유지했지만, 경쟁국에 맞설 의지가 없어 보이게 되었습니다."
+ },
+ "treaty_name_education_and_training_pact": {
+  "en": "Education and Training Pact",
+  "ko": "교육 훈련 협정"
+ },
+ "un_lobby_against_action_pact_desc": {
+  "en": "Our delegation is pressing [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName] to vote #R against#! the resolution before the [concept_un_general_assembly].",
+  "ko": "우리 대표단이 [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]에 [concept_un_general_assembly]에 상정된 결의안에 #R 반대#! 투표하라고 압박하고 있습니다."
+ },
+ "un_lobby_for_action_pact_desc": {
+  "en": "Our delegation is pressing [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName] to vote #G in favor#! of the resolution before the [concept_un_general_assembly].",
+  "ko": "우리 대표단이 [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]에 [concept_un_general_assembly]에 상정된 결의안에 #G 찬성#! 투표하라고 압박하고 있습니다."
+ },
+ "un_refuse_aid_diplomatic_penalty_tt": {
+  "en": "As a #bold [concept_major_power]#! refusing aid with [concept_un_authority] above 40, we will suffer #R diplomatic penalties#! ([concept_prestige] and relations).",
+  "ko": "[concept_un_authority]가 40을 넘는 상황에서 #bold [concept_major_power]#!(으)로서 원조를 거부하면 #R 외교적 불이익#!([concept_prestige] 및 관계)을 받게 됩니다."
+ },
+ "un_secure_commitment_action_proposal_accepted_desc": {
+  "en": "[TARGET_COUNTRY.GetName] has undertaken to vote in favor of the resolution before the [concept_un_general_assembly]. We owe them an [concept_obligation] for it.",
+  "ko": "[TARGET_COUNTRY.GetName](이)가 [concept_un_general_assembly]에 상정된 결의안에 찬성 투표하기로 약속했습니다. 그 대가로 우리는 [concept_obligation]을 빚집니다."
+ },
+ "un_secure_commitment_action_proposal_accepted_name": {
+  "en": "A vote pledged to us",
+  "ko": "찬성표 약속"
+ },
+ "un_secure_commitment_action_proposal_declined_desc": {
+  "en": "[TARGET_COUNTRY.GetName] will not pledge their vote in favor of the resolution.",
+  "ko": "[TARGET_COUNTRY.GetName](은)는 결의안에 찬성 투표하겠다고 약속하지 않을 것입니다."
+ },
+ "un_secure_commitment_action_proposal_declined_name": {
+  "en": "Our approach was refused",
+  "ko": "우리의 요청이 거절됨"
+ },
+ "un_secure_commitment_action_proposal_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] asks us to vote in favor of the resolution before the [concept_un_general_assembly].",
+  "ko": "[INITIATOR_COUNTRY.GetName](이)가 [concept_un_general_assembly]에 상정된 결의안에 찬성 투표해 달라고 요청합니다."
+ },
+ "un_secure_commitment_action_proposal_notification_name": {
+  "en": "A request for our vote at the United Nations",
+  "ko": "국제 연합에서의 표결 요청"
+ },
+ "un_secure_commitment_against_action_proposal_accepted_desc": {
+  "en": "[TARGET_COUNTRY.GetName] has undertaken to vote against the resolution before the [concept_un_general_assembly]. We owe them an [concept_obligation] for it.",
+  "ko": "[TARGET_COUNTRY.GetName](이)가 [concept_un_general_assembly]에 상정된 결의안에 반대 투표하기로 약속했습니다. 그 대가로 우리는 [concept_obligation]을 빚집니다."
+ },
+ "un_secure_commitment_against_action_proposal_accepted_name": {
+  "en": "A vote pledged against",
+  "ko": "반대표 약속"
+ },
+ "un_secure_commitment_against_action_proposal_declined_desc": {
+  "en": "[TARGET_COUNTRY.GetName] will not pledge their vote against the resolution.",
+  "ko": "[TARGET_COUNTRY.GetName](은)는 결의안에 반대 투표하겠다고 약속하지 않을 것입니다."
+ },
+ "un_secure_commitment_against_action_proposal_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] asks us to vote against the resolution before the [concept_un_general_assembly].",
+  "ko": "[INITIATOR_COUNTRY.GetName](이)가 [concept_un_general_assembly]에 상정된 결의안에 반대 투표해 달라고 요청합니다."
+ },
+ "voluntary_union_proposal_accepted_desc": {
+  "en": "[TARGET_COUNTRY.GetName] has accepted our proposal of voluntary union.",
+  "ko": "[TARGET_COUNTRY.GetName](이)가 우리의 자발적 연합 제안을 수락했습니다."
+ },
+ "voluntary_union_proposal_accepted_name": {
+  "en": "Voluntary Union Accepted",
+  "ko": "자발적 연합 수락"
+ },
+ "voluntary_union_proposal_declined_desc": {
+  "en": "[TARGET_COUNTRY.GetName] has declined our proposal of voluntary union.",
+  "ko": "[TARGET_COUNTRY.GetName](이)가 우리의 자발적 연합 제안을 거절했습니다."
+ },
+ "voluntary_union_proposal_declined_name": {
+  "en": "Voluntary Union Declined",
+  "ko": "자발적 연합 거절"
+ },
+ "voluntary_union_proposal_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] is offering [TARGET_COUNTRY.GetName] a voluntary union.",
+  "ko": "[INITIATOR_COUNTRY.GetName](이)가 [TARGET_COUNTRY.GetName]에 자발적 연합을 제안합니다."
+ },
+ "voluntary_union_proposal_notification_effects_desc": {
+  "en": "On acceptance, [TARGET_COUNTRY.GetName] will be peacefully annexed by [INITIATOR_COUNTRY.GetName].",
+  "ko": "수락하면 [TARGET_COUNTRY.GetName](은)는 [INITIATOR_COUNTRY.GetName]에 평화적으로 병합됩니다."
+ },
+ "voluntary_union_proposal_notification_name": {
+  "en": "Voluntary Union Proposed",
+  "ko": "자발적 연합 제안"
+ },
+ "we_am_diplomacy_arsenal": {
+  "en": "Antimatter Arsenal Prestige",
+  "ko": "반물질 무기고의 위신"
+ },
+ "we_am_diplomacy_arsenal_desc": {
+  "en": "The antimatter arsenal commands deference from rival nations and strengthens sovereign authority.",
+  "ko": "반물질 무기고는 경쟁국의 경의를 이끌어 내고 주권의 권위를 강화합니다."
+ },
+ "we_am_diplomacy_olive": {
+  "en": "Antimatter Diplomacy",
+  "ko": "반물질 외교"
+ },
+ "we_am_diplomacy_olive_desc": {
+  "en": "Diplomatic outreach balances antimatter capability with international cooperation.",
+  "ko": "외교적 접근이 반물질 역량과 국제 협력의 균형을 맞춥니다."
+ }
+}

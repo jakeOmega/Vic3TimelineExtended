@@ -1,0 +1,14 @@
+{
+ "popneed_convenience": {
+  "en": "Convenience",
+  "ko": "편의 용품"
+ },
+ "popneed_healthcare": {
+  "en": "Healthcare",
+  "ko": "의료"
+ },
+ "popneed_tourism": {
+  "en": "Tourism",
+  "ko": "관광"
+ }
+}

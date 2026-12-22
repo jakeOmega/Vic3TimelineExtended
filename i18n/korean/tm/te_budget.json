@@ -1,0 +1,498 @@
+{
+ "country_te_budget_expense_banking_add": {
+  "en": "Breakdown: Banking",
+  "ko": "내역: 금융"
+ },
+ "country_te_budget_expense_banking_add_desc": {
+  "en": "Not a second charge: the $country_expenses_add$ line already includes this amount. It is repeated so the Budget panel's Breakdown tab can list it under Banking.",
+  "ko": "이중 청구가 아닙니다. 이 금액은 이미 $country_expenses_add$ 항목에 포함되어 있습니다. 예산 패널의 내역 탭에서 금융 아래에 표시할 수 있도록 다시 적은 것입니다."
+ },
+ "country_te_budget_expense_climate_add": {
+  "en": "Breakdown: Climate Policy",
+  "ko": "내역: 기후 정책"
+ },
+ "country_te_budget_expense_climate_add_desc": {
+  "en": "Not a second charge: the $country_expenses_add$ line already includes this amount. It is repeated so the Budget panel's Breakdown tab can list it under Climate Policy.",
+  "ko": "이중 청구가 아닙니다. 이 금액은 이미 $country_expenses_add$ 항목에 포함되어 있습니다. 예산 패널의 내역 탭에서 기후 정책 아래에 표시할 수 있도록 다시 적은 것입니다."
+ },
+ "country_te_budget_expense_colonial_add": {
+  "en": "Breakdown: Colonial Development",
+  "ko": "내역: 식민지 개발"
+ },
+ "country_te_budget_expense_colonial_add_desc": {
+  "en": "Not a second charge: the $country_expenses_add$ line already includes this amount. It is repeated so the Budget panel's Breakdown tab can list it under Colonial Development.",
+  "ko": "이중 청구가 아닙니다. 이 금액은 이미 $country_expenses_add$ 항목에 포함되어 있습니다. 예산 패널의 내역 탭에서 식민지 개발 아래에 표시할 수 있도록 다시 적은 것입니다."
+ },
+ "country_te_budget_expense_covert_add": {
+  "en": "Breakdown: Covert Actions",
+  "ko": "내역: 비밀 공작"
+ },
+ "country_te_budget_expense_covert_add_desc": {
+  "en": "Not a second charge: the $country_expenses_add$ line already includes this amount. It is repeated so the Budget panel's Breakdown tab can list it under Covert Actions.",
+  "ko": "이중 청구가 아닙니다. 이 금액은 이미 $country_expenses_add$ 항목에 포함되어 있습니다. 예산 패널의 내역 탭에서 비밀 공작 아래에 표시할 수 있도록 다시 적은 것입니다."
+ },
+ "country_te_budget_expense_culture_add": {
+  "en": "Breakdown: Cultural Hegemony",
+  "ko": "내역: 문화 패권"
+ },
+ "country_te_budget_expense_culture_add_desc": {
+  "en": "Not a second charge: the $country_expenses_add$ line already includes this amount. It is repeated so the Budget panel's Breakdown tab can list it under Cultural Hegemony.",
+  "ko": "이중 청구가 아닙니다. 이 금액은 이미 $country_expenses_add$ 항목에 포함되어 있습니다. 예산 패널의 내역 탭에서 문화 패권 아래에 표시할 수 있도록 다시 적은 것입니다."
+ },
+ "country_te_budget_expense_drugs_add": {
+  "en": "Breakdown: Drug Shortage Response",
+  "ko": "내역: 의약품 부족 대응"
+ },
+ "country_te_budget_expense_drugs_add_desc": {
+  "en": "Not a second charge: the $country_expenses_add$ line already includes this amount. It is repeated so the Budget panel's Breakdown tab can list it under Drug Shortage Response.",
+  "ko": "이중 청구가 아닙니다. 이 금액은 이미 $country_expenses_add$ 항목에 포함되어 있습니다. 예산 패널의 내역 탭에서 의약품 부족 대응 아래에 표시할 수 있도록 다시 적은 것입니다."
+ },
+ "country_te_budget_expense_energy_industry_add": {
+  "en": "Breakdown: Energy and Industry Programs",
+  "ko": "내역: 에너지 및 산업 프로그램"
+ },
+ "country_te_budget_expense_energy_industry_add_desc": {
+  "en": "Not a second charge: the $country_expenses_add$ line already includes this amount. It is repeated so the Budget panel's Breakdown tab can list it under Energy and Industry Programs.",
+  "ko": "이중 청구가 아닙니다. 이 금액은 이미 $country_expenses_add$ 항목에 포함되어 있습니다. 예산 패널의 내역 탭에서 에너지 및 산업 프로그램 아래에 표시할 수 있도록 다시 적은 것입니다."
+ },
+ "country_te_budget_expense_family_add": {
+  "en": "Breakdown: Family Policy",
+  "ko": "내역: 가족 정책"
+ },
+ "country_te_budget_expense_family_add_desc": {
+  "en": "Not a second charge: the $country_expenses_add$ line already includes this amount. It is repeated so the Budget panel's Breakdown tab can list it under Family Policy.",
+  "ko": "이중 청구가 아닙니다. 이 금액은 이미 $country_expenses_add$ 항목에 포함되어 있습니다. 예산 패널의 내역 탭에서 가족 정책 아래에 표시할 수 있도록 다시 적은 것입니다."
+ },
+ "country_te_budget_expense_nuclear_add": {
+  "en": "Breakdown: Nuclear Program",
+  "ko": "내역: 핵 개발 계획"
+ },
+ "country_te_budget_expense_nuclear_add_desc": {
+  "en": "Not a second charge: the $country_expenses_add$ line already includes this amount. It is repeated so the Budget panel's Breakdown tab can list it under Nuclear Program.",
+  "ko": "이중 청구가 아닙니다. 이 금액은 이미 $country_expenses_add$ 항목에 포함되어 있습니다. 예산 패널의 내역 탭에서 핵 개발 계획 아래에 표시할 수 있도록 다시 적은 것입니다."
+ },
+ "country_te_budget_expense_nuclear_taboo_add": {
+  "en": "Breakdown: Nuclear Civil Defense",
+  "ko": "내역: 핵 민방위"
+ },
+ "country_te_budget_expense_nuclear_taboo_add_desc": {
+  "en": "Not a second charge: the $country_expenses_add$ line already includes this amount. It is repeated so the Budget panel's Breakdown tab can list it under Nuclear Civil Defense.",
+  "ko": "이중 청구가 아닙니다. 이 금액은 이미 $country_expenses_add$ 항목에 포함되어 있습니다. 예산 패널의 내역 탭에서 핵 민방위 아래에 표시할 수 있도록 다시 적은 것입니다."
+ },
+ "country_te_budget_expense_pensions_add": {
+  "en": "Breakdown: Old-Age Pensions",
+  "ko": "내역: 노령 연금"
+ },
+ "country_te_budget_expense_pensions_add_desc": {
+  "en": "Not a second charge: the $country_expenses_add$ line already includes this amount. It is repeated so the Budget panel's Breakdown tab can list it under Old-Age Pensions.",
+  "ko": "이중 청구가 아닙니다. 이 금액은 이미 $country_expenses_add$ 항목에 포함되어 있습니다. 예산 패널의 내역 탭에서 노령 연금 아래에 표시할 수 있도록 다시 적은 것입니다."
+ },
+ "country_te_budget_expense_privileges_add": {
+  "en": "Breakdown: Privileges",
+  "ko": "내역: 특권"
+ },
+ "country_te_budget_expense_privileges_add_desc": {
+  "en": "Not a second charge: the $country_expenses_add$ line already includes this amount. It is repeated so the Budget panel's Breakdown tab can list it under Privileges.",
+  "ko": "이중 청구가 아닙니다. 이 금액은 이미 $country_expenses_add$ 항목에 포함되어 있습니다. 예산 패널의 내역 탭에서 특권 아래에 표시할 수 있도록 다시 적은 것입니다."
+ },
+ "country_te_budget_expense_space_add": {
+  "en": "Breakdown: Space Race",
+  "ko": "내역: 우주 경쟁"
+ },
+ "country_te_budget_expense_space_add_desc": {
+  "en": "Not a second charge: the $country_expenses_add$ line already includes this amount. It is repeated so the Budget panel's Breakdown tab can list it under Space Race.",
+  "ko": "이중 청구가 아닙니다. 이 금액은 이미 $country_expenses_add$ 항목에 포함되어 있습니다. 예산 패널의 내역 탭에서 우주 경쟁 아래에 표시할 수 있도록 다시 적은 것입니다."
+ },
+ "country_te_budget_expense_un_add": {
+  "en": "Breakdown: United Nations",
+  "ko": "내역: 국제 연합"
+ },
+ "country_te_budget_expense_un_add_desc": {
+  "en": "Not a second charge: the $country_expenses_add$ line already includes this amount. It is repeated so the Budget panel's Breakdown tab can list it under United Nations.",
+  "ko": "이중 청구가 아닙니다. 이 금액은 이미 $country_expenses_add$ 항목에 포함되어 있습니다. 예산 패널의 내역 탭에서 국제 연합 아래에 표시할 수 있도록 다시 적은 것입니다."
+ },
+ "country_te_budget_income_pension_reform_add": {
+  "en": "Breakdown: Pension Reform",
+  "ko": "내역: 연금 개혁"
+ },
+ "country_te_budget_income_pension_reform_add_desc": {
+  "en": "Not a second payment: the $country_tax_income_add$ line already includes this amount. It is repeated so the Budget panel's Breakdown tab can list it under Pension Reform.",
+  "ko": "이중 지급가 아닙니다. 이 금액은 이미 $country_tax_income_add$ 항목에 포함되어 있습니다. 예산 패널의 내역 탭에서 연금 개혁 아래에 표시할 수 있도록 다시 적은 것입니다."
+ },
+ "country_te_budget_income_reserve_add": {
+  "en": "Breakdown: Strategic Reserve Sales",
+  "ko": "내역: 전략 비축 판매"
+ },
+ "country_te_budget_income_reserve_add_desc": {
+  "en": "Not a second payment: the $country_tax_income_add$ line already includes this amount. It is repeated so the Budget panel's Breakdown tab can list it under Strategic Reserve Sales.",
+  "ko": "이중 지급가 아닙니다. 이 금액은 이미 $country_tax_income_add$ 항목에 포함되어 있습니다. 예산 패널의 내역 탭에서 전략 비축 판매 아래에 표시할 수 있도록 다시 적은 것입니다."
+ },
+ "country_te_budget_income_tax_code_add": {
+  "en": "Breakdown: Spectrum Auctions",
+  "ko": "내역: 주파수 경매"
+ },
+ "country_te_budget_income_tax_code_add_desc": {
+  "en": "Not a second payment: the $country_tax_income_add$ line already includes this amount. It is repeated so the Budget panel's Breakdown tab can list it under Spectrum Auctions.",
+  "ko": "이중 지급가 아닙니다. 이 금액은 이미 $country_tax_income_add$ 항목에 포함되어 있습니다. 예산 패널의 내역 탭에서 주파수 경매 아래에 표시할 수 있도록 다시 적은 것입니다."
+ },
+ "country_te_budget_income_un_add_desc": {
+  "en": "Not a second payment: the $country_tax_income_add$ line already includes this amount. It is repeated so the Budget panel's Breakdown tab can list it under United Nations.",
+  "ko": "이중 지급가 아닙니다. 이 금액은 이미 $country_tax_income_add$ 항목에 포함되어 있습니다. 예산 패널의 내역 탭에서 국제 연합 아래에 표시할 수 있도록 다시 적은 것입니다."
+ },
+ "country_te_budget_income_war_tax_add": {
+  "en": "Breakdown: War Profit Tax",
+  "ko": "내역: 전시 이득세"
+ },
+ "country_te_budget_income_war_tax_add_desc": {
+  "en": "Not a second payment: the $country_tax_income_add$ line already includes this amount. It is repeated so the Budget panel's Breakdown tab can list it under War Profit Tax.",
+  "ko": "이중 지급가 아닙니다. 이 금액은 이미 $country_tax_income_add$ 항목에 포함되어 있습니다. 예산 패널의 내역 탭에서 전시 이득세 아래에 표시할 수 있도록 다시 적은 것입니다."
+ },
+ "te_budget_chart_additional_expense": {
+  "en": "Other Additional Expenses",
+  "ko": "기타 추가 지출"
+ },
+ "te_budget_chart_additional_expense_tt": {
+  "en": "Additional expenses no row above claims.",
+  "ko": "위의 어떤 항목에도 속하지 않는 추가 지출"
+ },
+ "te_budget_chart_additional_income": {
+  "en": "Other Additional Income",
+  "ko": "기타 추가 수입"
+ },
+ "te_budget_chart_additional_income_tt": {
+  "en": "Additional income no row above claims.",
+  "ko": "위의 어떤 항목에도 속하지 않는 추가 수입"
+ },
+ "te_budget_chart_administration": {
+  "en": "General Administration",
+  "ko": "일반 행정"
+ },
+ "te_budget_chart_administration_group": {
+  "en": "Administration",
+  "ko": "행정"
+ },
+ "te_budget_chart_administration_group_tt": {
+  "en": "#b $te_budget_chart_administration_group$#!\\nGovernment Administration's weekly cost, split between your institutions and General Administration.\\n$TOOLTIP_DELIMITER$\\nAdministration cost: @money![TopScope.ScriptValue('te_budget_administration_cost')|D]\\nBureaucracy produced: @bur![TopScope.ScriptValue('te_budget_produced_bureaucracy')|D]\\nInstitution bureaucracy use: @bur![GetPlayer.GetInstitutionInvestmentBureaucracyCost|D]\\nInstitution pool: @money![TopScope.ScriptValue('te_budget_institution_pool')|D]",
+  "ko": "#b $te_budget_chart_administration_group$#!\\n정부 행정 청사의 주간 비용으로, 기관과 일반 행정에 나뉩니다.\\n$TOOLTIP_DELIMITER$\\n행정 비용: @money![TopScope.ScriptValue('te_budget_administration_cost')|D]\\n생산 행정력: @bur![TopScope.ScriptValue('te_budget_produced_bureaucracy')|D]\\n기관의 행정력 사용량: @bur![GetPlayer.GetInstitutionInvestmentBureaucracyCost|D]\\n기관 몫: @money![TopScope.ScriptValue('te_budget_institution_pool')|D]"
+ },
+ "te_budget_chart_administration_tt": {
+  "en": "Government Administration's cost that no institution takes: unused capacity and bureaucracy used outside institutions.",
+  "ko": "정부 행정 청사 비용 중 어떤 기관에도 배정되지 않는 몫입니다. 사용하지 않은 역량과 기관 밖에서 사용한 행정력이 해당합니다."
+ },
+ "te_budget_chart_army": {
+  "en": "Army",
+  "ko": "육군"
+ },
+ "te_budget_chart_civil": {
+  "en": "Other Civil Buildings",
+  "ko": "기타 민간 건물"
+ },
+ "te_budget_chart_civil_tt": {
+  "en": "Wages and goods of universities, ports and other civil buildings. Government Administration is split among your institutions under Administration, and the Space Program is under Program Costs.",
+  "ko": "대학, 항구 및 기타 민간 건물의 임금과 상품입니다. 정부 행정 청사는 행정 아래에서 기관별로 나뉘며, 우주 계획은 사업 비용에 속합니다."
+ },
+ "te_budget_chart_construction_tt": {
+  "en": "Goods for the government's construction. The Investment Pool Transfer, which funds private construction, is left out.",
+  "ko": "정부 건설에 쓰는 상품입니다. 민간 건설 자금인 투자 원천금 이전은 제외합니다."
+ },
+ "te_budget_chart_diplomacy_expense": {
+  "en": "Diplomatic Payments",
+  "ko": "외교 지급금"
+ },
+ "te_budget_chart_diplomacy_income": {
+  "en": "Diplomatic Income",
+  "ko": "외교 수입"
+ },
+ "te_budget_chart_expand_tt": {
+  "en": "Show or hide the rows inside.",
+  "ko": "안의 항목 표시 또는 숨기기"
+ },
+ "te_budget_chart_expense": {
+  "en": "Weekly Expenses",
+  "ko": "주간 지출"
+ },
+ "te_budget_chart_group_tt": {
+  "en": "Includes the indented rows below it.",
+  "ko": "아래의 들여쓴 항목을 포함"
+ },
+ "te_budget_chart_how": {
+  "en": "How the Breakdown Works",
+  "ko": "내역 계산 방식"
+ },
+ "te_budget_chart_how_admin": {
+  "en": "Government Administration produces bureaucracy and tax capacity rather than goods for sale. Its weekly operating deficit is the cost of its wages and input goods, including any slave upkeep.\\n\\nThe share allocated to institutions is their current bureaucracy use divided by all bureaucracy produced, capped at 100%. Each institution receives that pool in proportion to its current level, including institutions with reduced bureaucracy costs; targets still being implemented do not count. General Administration receives the remainder, including unused capacity and bureaucracy used outside institutions. With no production or no institution levels, all administration costs stay there.\\n\\nThe budget predicts wages while administration buildings report their latest weekly balance, so the allocation is capped at the government's civil wage, goods and slave-upkeep total.",
+  "ko": "정부 행정 청사는 판매할 상품이 아니라 행정력과 세금 징수 역량을 생산합니다. 주간 운영 적자는 노예 유지비를 포함한 임금과 투입 상품의 비용입니다.\\n\\n기관에 배정되는 비율은 현재 행정력 사용량을 전체 생산 행정력으로 나눈 값이며, 최대 100%입니다. 각 기관은 행정력 비용이 감소한 기관까지 포함해 현재 단계에 비례하여 그 몫을 받습니다. 아직 적용 중인 목표 단계는 계산하지 않습니다. 사용하지 않은 역량과 기관 밖에서 사용한 행정력을 포함한 나머지는 일반 행정이 받습니다. 생산이 없거나 기관 단계가 없으면 모든 행정 비용이 일반 행정에 남습니다.\\n\\n예산은 임금을 예측하지만 행정 건물은 최근 주간 수지를 보고하므로, 배정액은 정부의 민간 임금, 상품, 노예 유지비 합계를 넘지 않습니다."
+ },
+ "te_budget_chart_how_charts": {
+  "en": "Income and expense totals leave out the Investment Pool Transfer. A share counts positive amounts only: a refund stays in the list with its sign and a zero share, so expanding a group never changes the whole, and a group whose costs and refunds cancel can still be expanded. Other Income and Other Expenses reconcile the listed rows to the budget's totals, including temporary flows and uncategorized items.",
+  "ko": "수입과 지출 합계에서는 투자 원천금 이전을 제외합니다. 비율은 양수 금액만 계산합니다. 환급액은 부호와 0의 비율로 목록에 남으므로, 묶음을 펼쳐도 전체는 달라지지 않으며, 비용과 환급이 상쇄되는 묶음도 펼칠 수 있습니다. 기타 수입과 기타 지출은 일시적 흐름과 미분류 항목을 포함해 나열된 항목을 예산 합계에 맞춥니다."
+ },
+ "te_budget_chart_how_civil": {
+  "en": "Universities, ports and other civil buildings stay under Other Civil Buildings, except the Space Program: its weekly operating deficit, its wages and Launch Capacity, appears under Program Costs as part of Space Race, capped at what the civil total holds after administration. Construction Goods leaves out the Investment Pool Transfer, which funds private construction.",
+  "ko": "대학, 항구 및 기타 민간 건물은 기타 민간 건물에 남지만, 우주 계획은 예외입니다. 우주 계획의 주간 운영 적자, 즉 임금과 발사 역량은 우주 경쟁의 일부로 사업 비용에 표시되며, 행정을 뺀 뒤 민간 합계에 남은 금액을 넘지 않습니다. 건설 상품에서는 민간 건설 자금인 투자 원천금 이전을 제외합니다."
+ },
+ "te_budget_chart_how_journal": {
+  "en": "Banking, Covert Actions, Cultural Hegemony, the United Nations and other systems have rows of their own, each listing the sources applied now, with their multipliers and any decay. Their amounts are taken out of Additional Expenses or Income once, and only the unattributed remainder stays there. One-time treasury payments and costs in other resources are outside the weekly budget.",
+  "ko": "금융, 비밀 공작, 문화 패권, 국제 연합 등의 체계에는 각자의 항목이 있으며, 현재 적용 중인 출처를 배수 및 감쇠와 함께 나열합니다. 그 금액은 추가 지출이나 추가 수입에서 한 번만 빠지며, 출처를 알 수 없는 나머지만 그곳에 남습니다. 국고의 일회성 지급과 다른 자원으로 내는 비용은 주간 예산에 포함되지 않습니다."
+ },
+ "te_budget_chart_how_military": {
+  "en": "Military includes army and navy wages, goods, slave upkeep, warship construction and warship maintenance; Shipping covers supply ships and port connections. Each branch's wages are its forecast total less its goods. Materials and Support is its goods plus the whole operating deficit of logistics centers and naval fortifications, their wages, goods and slave upkeep together. Barracks, conscription and naval administration are already in the branch forecast and are not added again. Navy also includes warship construction and maintenance. Weekly operating balances can differ from wage forecasts, and Other Military Costs reconciles the difference.",
+  "ko": "군사에는 육군 및 해군의 임금, 상품, 노예 유지비, 군함 건조와 군함 유지비가 포함됩니다. 해운은 보급선과 항구 연결로를 다룹니다. 각 군의 임금은 예측 합계에서 상품을 뺀 값입니다. 물자 및 지원은 해당 군의 상품에 병참 센터와 해군 요새의 전체 운영 적자, 즉 임금, 상품, 노예 유지비를 합한 것입니다. 병영, 징병, 해군 행정은 이미 각 군의 예측에 포함되어 있어 다시 더하지 않습니다. 해군에는 군함 건조와 유지비도 포함됩니다. 주간 운영 수지는 임금 예측과 다를 수 있으며, 그 차이는 기타 군사 비용에서 맞춥니다."
+ },
+ "te_budget_chart_how_sub_charts": {
+  "en": "Totals and Shares",
+  "ko": "합계와 비율"
+ },
+ "te_budget_chart_how_sub_journal": {
+  "en": "Journal Systems",
+  "ko": "일지 체계"
+ },
+ "te_budget_chart_how_sub_military": {
+  "en": "Military",
+  "ko": "군사"
+ },
+ "te_budget_chart_income": {
+  "en": "Weekly Income",
+  "ko": "주간 수입"
+ },
+ "te_budget_chart_institution_colonial_affairs_tt": {
+  "en": "#b $institution_colonial_affairs$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_colonial_affairs')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_colonial_affairs')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "ko": "#b $institution_colonial_affairs$#!\\n전체 기관 단계 [TopScope.ScriptValue('te_budget_institution_levels')|0] 중 [TopScope.ScriptValue('te_budget_level_institution_colonial_affairs')|0]단계: 기관 몫 @money![TopScope.ScriptValue('te_budget_institution_pool')|D] 중 @money![TopScope.ScriptValue('te_budget_expense_institution_colonial_affairs')|D]"
+ },
+ "te_budget_chart_materials": {
+  "en": "Materials and Support",
+  "ko": "물자 및 지원"
+ },
+ "te_budget_chart_materials_tt": {
+  "en": "Branch goods, plus the upkeep of logistics centers and naval fortifications. Navy also includes warship construction and maintenance.",
+  "ko": "해당 군의 상품과 병참 센터 및 해군 요새의 유지비입니다. 해군에는 군함 건조와 유지비도 포함됩니다."
+ },
+ "te_budget_chart_military_adjustment": {
+  "en": "Other Military Costs",
+  "ko": "기타 군사 비용"
+ },
+ "te_budget_chart_military_adjustment_tt": {
+  "en": "The difference between the military total and its army and navy parts, from weekly balances that differ from wage forecasts.",
+  "ko": "군사 합계와 육군 및 해군 부분의 차이로, 주간 수지가 임금 예측과 달라서 생깁니다."
+ },
+ "te_budget_chart_navy": {
+  "en": "Navy",
+  "ko": "해군"
+ },
+ "te_budget_chart_no_expense": {
+  "en": "No positive expenses this week.",
+  "ko": "이번 주에는 양수 지출이 없습니다."
+ },
+ "te_budget_chart_no_income": {
+  "en": "No positive income this week.",
+  "ko": "이번 주에는 양수 수입이 없습니다."
+ },
+ "te_budget_chart_other_expense": {
+  "en": "Other Expenses",
+  "ko": "기타 지출"
+ },
+ "te_budget_chart_other_expense_tt": {
+  "en": "What the rows above leave of the budget's weekly expenses: temporary flows and uncategorized items.",
+  "ko": "예산의 주간 지출에서 위 항목들을 뺀 나머지로, 일시적 흐름과 미분류 항목입니다."
+ },
+ "te_budget_chart_other_income": {
+  "en": "Other Income",
+  "ko": "기타 수입"
+ },
+ "te_budget_chart_other_income_tt": {
+  "en": "What the rows above leave of the budget's weekly income: temporary flows and uncategorized items.",
+  "ko": "예산의 주간 수입에서 위 항목들을 뺀 나머지로, 일시적 흐름과 미분류 항목입니다."
+ },
+ "te_budget_chart_pie_tt": {
+  "en": "Each color matches a row below. Expand a group to split its slice.",
+  "ko": "각 색은 아래의 항목과 대응합니다. 묶음을 펼치면 해당 조각이 나뉩니다."
+ },
+ "te_budget_chart_port_connections": {
+  "en": "Port Connections",
+  "ko": "항구 연결로"
+ },
+ "te_budget_chart_port_connections_tt": {
+  "en": "The upkeep of port connections.",
+  "ko": "항구 연결로의 유지비"
+ },
+ "te_budget_chart_programmes": {
+  "en": "Program Costs",
+  "ko": "사업 비용"
+ },
+ "te_budget_chart_shipping": {
+  "en": "Shipping and Connections",
+  "ko": "해운 및 연결로"
+ },
+ "te_budget_chart_source_expense_banking_tt": {
+  "en": "#b Banking#!\\nWeekly amount: @money![TopScope.ScriptValue('te_budget_expense_banking')|D]\\nBought for the bank's gold reserve this month, outside the weekly budget: @money![GetPlayer.MakeScope.ScriptValue('banking_external_surrender_purchase_display')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_banking_add')]",
+  "ko": "#b 금융#!\\n주간 금액: @money![TopScope.ScriptValue('te_budget_expense_banking')|D]\\n이번 달 은행 보유 금으로 매입한 금액(주간 예산 외): @money![GetPlayer.MakeScope.ScriptValue('banking_external_surrender_purchase_display')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_banking_add')]"
+ },
+ "te_budget_chart_source_expense_climate": {
+  "en": "Climate Policy",
+  "ko": "기후 정책"
+ },
+ "te_budget_chart_source_expense_climate_tt": {
+  "en": "#b Climate Policy#!\\nWeekly amount: @money![TopScope.ScriptValue('te_budget_expense_climate')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_climate_add')]",
+  "ko": "#b 기후 정책#!\\n주간 금액: @money![TopScope.ScriptValue('te_budget_expense_climate')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_climate_add')]"
+ },
+ "te_budget_chart_source_expense_colonial": {
+  "en": "Colonial Development",
+  "ko": "식민지 개발"
+ },
+ "te_budget_chart_source_expense_colonial_tt": {
+  "en": "#b Colonial Development#!\\nWeekly amount: @money![TopScope.ScriptValue('te_budget_expense_colonial')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_colonial_add')]",
+  "ko": "#b 식민지 개발#!\\n주간 금액: @money![TopScope.ScriptValue('te_budget_expense_colonial')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_colonial_add')]"
+ },
+ "te_budget_chart_source_expense_covert": {
+  "en": "Covert Actions",
+  "ko": "비밀 공작"
+ },
+ "te_budget_chart_source_expense_covert_tt": {
+  "en": "#b Covert Actions#!\\nWeekly amount: @money![TopScope.ScriptValue('te_budget_expense_covert')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_covert_add')]",
+  "ko": "#b 비밀 공작#!\\n주간 금액: @money![TopScope.ScriptValue('te_budget_expense_covert')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_covert_add')]"
+ },
+ "te_budget_chart_source_expense_culture_tt": {
+  "en": "#b Cultural Hegemony#!\\nWeekly amount: @money![TopScope.ScriptValue('te_budget_expense_culture')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_culture_add')]",
+  "ko": "#b 문화 패권#!\\n주간 금액: @money![TopScope.ScriptValue('te_budget_expense_culture')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_culture_add')]"
+ },
+ "te_budget_chart_source_expense_drugs": {
+  "en": "Drug Shortage Response",
+  "ko": "의약품 부족 대응"
+ },
+ "te_budget_chart_source_expense_drugs_tt": {
+  "en": "#b Drug Shortage Response#!\\nWeekly amount: @money![TopScope.ScriptValue('te_budget_expense_drugs')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_drugs_add')]",
+  "ko": "#b 의약품 부족 대응#!\\n주간 금액: @money![TopScope.ScriptValue('te_budget_expense_drugs')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_drugs_add')]"
+ },
+ "te_budget_chart_source_expense_energy_industry": {
+  "en": "Energy and Industry Programs",
+  "ko": "에너지 및 산업 프로그램"
+ },
+ "te_budget_chart_source_expense_energy_industry_tt": {
+  "en": "#b Energy and Industry Programs#!\\nWeekly amount: @money![TopScope.ScriptValue('te_budget_expense_energy_industry')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_energy_industry_add')]",
+  "ko": "#b 에너지 및 산업 프로그램#!\\n주간 금액: @money![TopScope.ScriptValue('te_budget_expense_energy_industry')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_energy_industry_add')]"
+ },
+ "te_budget_chart_source_expense_family": {
+  "en": "Family Policy",
+  "ko": "가족 정책"
+ },
+ "te_budget_chart_source_expense_family_tt": {
+  "en": "#b Family Policy#!\\nWeekly amount: @money![TopScope.ScriptValue('te_budget_expense_family')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_family_add')]",
+  "ko": "#b 가족 정책#!\\n주간 금액: @money![TopScope.ScriptValue('te_budget_expense_family')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_family_add')]"
+ },
+ "te_budget_chart_source_expense_nuclear": {
+  "en": "Nuclear Program",
+  "ko": "핵 개발 계획"
+ },
+ "te_budget_chart_source_expense_nuclear_taboo": {
+  "en": "Nuclear Civil Defense",
+  "ko": "핵 민방위"
+ },
+ "te_budget_chart_source_expense_nuclear_taboo_tt": {
+  "en": "#b Nuclear Civil Defense#!\\nWeekly amount: @money![TopScope.ScriptValue('te_budget_expense_nuclear_taboo')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_nuclear_taboo_add')]",
+  "ko": "#b 핵 민방위#!\\n주간 금액: @money![TopScope.ScriptValue('te_budget_expense_nuclear_taboo')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_nuclear_taboo_add')]"
+ },
+ "te_budget_chart_source_expense_nuclear_tt": {
+  "en": "#b Nuclear Program#!\\nWeekly amount: @money![TopScope.ScriptValue('te_budget_expense_nuclear')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_nuclear_add')]",
+  "ko": "#b 핵 개발 계획#!\\n주간 금액: @money![TopScope.ScriptValue('te_budget_expense_nuclear')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_nuclear_add')]"
+ },
+ "te_budget_chart_source_expense_pensions": {
+  "en": "Old-Age Pensions",
+  "ko": "노령 연금"
+ },
+ "te_budget_chart_source_expense_pensions_tt": {
+  "en": "#b Old-Age Pensions#!\\nWeekly amount: @money![TopScope.ScriptValue('te_budget_expense_pensions')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_pensions_add')]",
+  "ko": "#b 노령 연금#!\\n주간 금액: @money![TopScope.ScriptValue('te_budget_expense_pensions')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_pensions_add')]"
+ },
+ "te_budget_chart_source_expense_privileges": {
+  "en": "Privileges",
+  "ko": "특권"
+ },
+ "te_budget_chart_source_expense_privileges_tt": {
+  "en": "#b Privileges#!\\nWeekly amount: @money![TopScope.ScriptValue('te_budget_expense_privileges')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_privileges_add')]",
+  "ko": "#b 특권#!\\n주간 금액: @money![TopScope.ScriptValue('te_budget_expense_privileges')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_privileges_add')]"
+ },
+ "te_budget_chart_source_expense_space_tt": {
+  "en": "#b Space Race#!\\nWeekly amount: @money![TopScope.ScriptValue('te_budget_expense_space')|D]\\nSpace Program: @money![TopScope.ScriptValue('te_budget_space_program_cost')|D]\\nThe Space Program's wages and input goods, moved here from Other Civil Buildings.\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_space_add')]",
+  "ko": "#b 우주 경쟁#!\\n주간 금액: @money![TopScope.ScriptValue('te_budget_expense_space')|D]\\n우주 계획: @money![TopScope.ScriptValue('te_budget_space_program_cost')|D]\\n우주 계획의 임금과 투입 상품으로, 기타 민간 건물에서 이곳으로 옮겼습니다.\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_space_add')]"
+ },
+ "te_budget_chart_source_expense_un": {
+  "en": "United Nations",
+  "ko": "국제 연합"
+ },
+ "te_budget_chart_source_expense_un_tt": {
+  "en": "#b United Nations#!\\nWeekly amount: @money![TopScope.ScriptValue('te_budget_expense_un')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_un_add')]",
+  "ko": "#b 국제 연합#!\\n주간 금액: @money![TopScope.ScriptValue('te_budget_expense_un')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_un_add')]"
+ },
+ "te_budget_chart_source_income_pension_reform": {
+  "en": "Pension Reform",
+  "ko": "연금 개혁"
+ },
+ "te_budget_chart_source_income_pension_reform_tt": {
+  "en": "#b Pension Reform#!\\nWeekly amount: @money![TopScope.ScriptValue('te_budget_income_pension_reform')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_income_pension_reform_add')]",
+  "ko": "#b 연금 개혁#!\\n주간 금액: @money![TopScope.ScriptValue('te_budget_income_pension_reform')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_income_pension_reform_add')]"
+ },
+ "te_budget_chart_source_income_reserve": {
+  "en": "Strategic Reserve Sales",
+  "ko": "전략 비축 판매"
+ },
+ "te_budget_chart_source_income_reserve_tt": {
+  "en": "#b Strategic Reserve Sales#!\\nWeekly amount: @money![TopScope.ScriptValue('te_budget_income_reserve')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_income_reserve_add')]",
+  "ko": "#b 전략 비축 판매#!\\n주간 금액: @money![TopScope.ScriptValue('te_budget_income_reserve')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_income_reserve_add')]"
+ },
+ "te_budget_chart_source_income_tax_code": {
+  "en": "Spectrum Auctions",
+  "ko": "주파수 경매"
+ },
+ "te_budget_chart_source_income_tax_code_tt": {
+  "en": "#b Spectrum Auctions#!\\nWeekly amount: @money![TopScope.ScriptValue('te_budget_income_tax_code')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_income_tax_code_add')]",
+  "ko": "#b 주파수 경매#!\\n주간 금액: @money![TopScope.ScriptValue('te_budget_income_tax_code')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_income_tax_code_add')]"
+ },
+ "te_budget_chart_source_income_war_tax": {
+  "en": "War Profit Tax",
+  "ko": "전시 이득세"
+ },
+ "te_budget_chart_source_income_war_tax_tt": {
+  "en": "#b War Profit Tax#!\\nWeekly amount: @money![TopScope.ScriptValue('te_budget_income_war_tax')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_income_war_tax_add')]",
+  "ko": "#b 전시 이득세#!\\n주간 금액: @money![TopScope.ScriptValue('te_budget_income_war_tax')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_income_war_tax_add')]"
+ },
+ "te_budget_chart_supply_construction": {
+  "en": "Supply Ship Construction",
+  "ko": "보급선 건조"
+ },
+ "te_budget_chart_supply_construction_tt": {
+  "en": "Building supply ships.",
+  "ko": "보급선을 건조하는 비용"
+ },
+ "te_budget_chart_supply_maintenance": {
+  "en": "Supply Ship Maintenance",
+  "ko": "보급선 유지비"
+ },
+ "te_budget_chart_supply_maintenance_tt": {
+  "en": "Keeping supply ships at sea.",
+  "ko": "보급선을 해상에서 운용하는 비용"
+ },
+ "te_budget_chart_tab": {
+  "en": "Breakdown",
+  "ko": "내역"
+ },
+ "te_budget_chart_tab_tt": {
+  "en": "Weekly public income and expenses as pies and itemized amounts. Government Administration costs are allocated among your institutions.",
+  "ko": "주간 공공 수입과 지출을 원그래프와 항목별 금액으로 보여 줍니다. 정부 행정 청사 비용은 기관별로 배분됩니다."
+ },
+ "te_budget_chart_taxes": {
+  "en": "Taxes",
+  "ko": "세금"
+ },
+ "te_budget_chart_wages": {
+  "en": "Wages",
+  "ko": "임금"
+ },
+ "te_budget_chart_wages_army_tt": {
+  "en": "The army's wages: its forecast total less its goods.",
+  "ko": "육군의 임금: 예측 합계에서 상품을 뺀 값"
+ },
+ "te_budget_chart_wages_navy_tt": {
+  "en": "The navy's wages: its forecast total less its goods.",
+  "ko": "해군의 임금: 예측 합계에서 상품을 뺀 값"
+ }
+}

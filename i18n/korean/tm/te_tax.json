@@ -1,0 +1,90 @@
+{
+ "je_tax_code": {
+  "en": "Tax Code",
+  "ko": "세법"
+ },
+ "law_te_tax_code": {
+  "en": "Legislated Tax Code",
+  "ko": "성문 세법"
+ },
+ "rule_te_tax_code_rule": {
+  "en": "Legislated Tax Code",
+  "ko": "성문 세법"
+ },
+ "te_tax_est_ch_consumption": {
+  "en": "Consumption",
+  "ko": "소비"
+ },
+ "te_tax_est_ch_dividends": {
+  "en": "Dividends",
+  "ko": "배당"
+ },
+ "te_tax_est_ch_income": {
+  "en": "Income",
+  "ko": "소득"
+ },
+ "te_tax_est_ch_poll": {
+  "en": "Poll",
+  "ko": "인두"
+ },
+ "te_tax_ig_fisc": {
+  "en": "State of the Budget",
+  "ko": "재정 상태"
+ },
+ "te_tax_ig_gov": {
+  "en": "In Government",
+  "ko": "여권"
+ },
+ "te_tax_ig_ideo": {
+  "en": "Views on Taxation",
+  "ko": "조세관"
+ },
+ "te_tax_ig_mat": {
+  "en": "Cost to Members",
+  "ko": "구성원 부담"
+ },
+ "te_tax_ig_prom": {
+  "en": "Promises",
+  "ko": "공약"
+ },
+ "te_tax_ig_trust": {
+  "en": "Trust",
+  "ko": "신뢰"
+ },
+ "te_tax_inst_cons": {
+  "en": "Consumption Tax",
+  "ko": "소비세"
+ },
+ "te_tax_inst_div": {
+  "en": "Dividend Tax",
+  "ko": "배당세"
+ },
+ "te_tax_inst_head": {
+  "en": "Head Tax",
+  "ko": "인두세"
+ },
+ "te_tax_inst_land": {
+  "en": "Rural Assessment",
+  "ko": "농촌 과세 평가"
+ },
+ "te_tax_inst_wage": {
+  "en": "Wage Tax",
+  "ko": "임금세"
+ },
+ "te_tax_pol_force": {
+  "en": "Force Through",
+  "ko": "강행 통과"
+ },
+ "te_tax_rv_relief_benefit": {
+  "en": "Benefits",
+  "ko": "혜택"
+ },
+ "te_tax_rv_relief_forgoes": {
+  "en": "Forgoes",
+  "ko": "포기 세수"
+ },
+ "te_tax_tab": {
+  "en": "Tax Code",
+  "ko": "세법"
+ }
+}

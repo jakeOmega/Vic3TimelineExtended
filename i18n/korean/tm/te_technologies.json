@@ -1,0 +1,766 @@
+{
+ "ICBMs": {
+  "en": "Intercontinental Ballistic Missiles",
+  "ko": "대륙간 탄도 미사일"
+ },
+ "LGBTQ_rights_movement": {
+  "en": "LGBTQ+ Rights Movement",
+  "ko": "LGBTQ+ 권리 운동"
+ },
+ "abyssal_plain_mining": {
+  "en": "Abyssal Plain Mining",
+  "ko": "심해저 평원 채굴"
+ },
+ "additive_manufacturing": {
+  "en": "Additive Manufacturing",
+  "ko": "적층 제조"
+ },
+ "advanced_agricultural_statistics": {
+  "en": "Advanced Agricultural Statistics",
+  "ko": "고급 농업 통계"
+ },
+ "advanced_assembly_lines": {
+  "en": "Advanced Assembly Lines",
+  "ko": "고급 조립 공정"
+ },
+ "advanced_body_armor": {
+  "en": "Advanced Body Armor",
+  "ko": "첨단 방탄복"
+ },
+ "advanced_fission": {
+  "en": "Advanced Fission",
+  "ko": "첨단 핵분열"
+ },
+ "advanced_materials_armor": {
+  "en": "Advanced Materials Armor",
+  "ko": "첨단 소재 장갑"
+ },
+ "advanced_military_aircraft": {
+  "en": "Advanced Military Aircraft",
+  "ko": "첨단 군용기"
+ },
+ "advanced_nanofabrication": {
+  "en": "Advanced Nanofabrication",
+  "ko": "첨단 나노 제조"
+ },
+ "advanced_structural_engineering": {
+  "en": "Advanced Structural Engineering",
+  "ko": "첨단 구조 공학"
+ },
+ "advanced_submarine_technology": {
+  "en": "Advanced Submarine Technology",
+  "ko": "첨단 잠수함 기술"
+ },
+ "advanced_workflow_optimization": {
+  "en": "Advanced Workflow Optimization",
+  "ko": "고급 업무 흐름 최적화"
+ },
+ "ai_agents": {
+  "en": "AI Agents",
+  "ko": "AI 에이전트"
+ },
+ "ai_tutors": {
+  "en": "AI Tutors",
+  "ko": "AI 개인 교사"
+ },
+ "aluminum_mass_production": {
+  "en": "Aluminum Mass Production",
+  "ko": "알루미늄 대량 생산"
+ },
+ "aneutronic_fusion": {
+  "en": "Aneutronic Fusion",
+  "ko": "무중성자 핵융합"
+ },
+ "animation": {
+  "en": "Animation",
+  "ko": "애니메이션"
+ },
+ "anti_sub_warfare": {
+  "en": "Anti-Submarine Warfare",
+  "ko": "대잠전"
+ },
+ "anti_war_movement": {
+  "en": "Anti-War Movement",
+  "ko": "반전 운동"
+ },
+ "antibiotic_mass_production": {
+  "en": "Antibiotic Mass Production",
+  "ko": "항생제 대량 생산"
+ },
+ "antimatter_production": {
+  "en": "Antimatter Production",
+  "ko": "반물질 생산"
+ },
+ "art_deco_architecture": {
+  "en": "Art Deco Architecture",
+  "ko": "아르 데코 건축"
+ },
+ "artificial_intelligence": {
+  "en": "Artificial General Intelligence",
+  "ko": "범용 인공지능"
+ },
+ "asteroid_mining": {
+  "en": "Asteroid Mining",
+  "ko": "소행성 채굴"
+ },
+ "augmented_reality_warfare": {
+  "en": "Augmented Reality Warfare",
+  "ko": "증강 현실전"
+ },
+ "automated_surveillance": {
+  "en": "Automated Surveillance",
+  "ko": "자동 감시"
+ },
+ "autonomous_vehicles": {
+  "en": "Autonomous Vehicles",
+  "ko": "자율 주행 차량"
+ },
+ "autonomous_weapons": {
+  "en": "Autonomous Weapons",
+  "ko": "자율 무기"
+ },
+ "barcodes_and_scanners": {
+  "en": "Barcodes and Scanners",
+  "ko": "바코드와 스캐너"
+ },
+ "bergius_process": {
+  "en": "Bergius Process",
+  "ko": "베르기우스법"
+ },
+ "bioenhanced_soldiers": {
+  "en": "Bioenhanced Soldiers",
+  "ko": "생체 강화 병사"
+ },
+ "biohacking_and_human_augmentation": {
+  "en": "Human Augmentation",
+  "ko": "인간 증강"
+ },
+ "biological_immortality": {
+  "en": "Biological Immortality",
+  "ko": "생물학적 불멸"
+ },
+ "biotechnology": {
+  "en": "Biotechnology",
+  "ko": "생명공학"
+ },
+ "bombing_aircraft": {
+  "en": "Bombing Aircraft",
+  "ko": "폭격기"
+ },
+ "brain_computer_interfaces": {
+  "en": "Brain-Computer Interfaces",
+  "ko": "뇌-컴퓨터 인터페이스"
+ },
+ "carbon_capture_and_storage": {
+  "en": "Carbon Capture and Storage",
+  "ko": "탄소 포집 및 저장"
+ },
+ "cellular_networks": {
+  "en": "Cellular Networks",
+  "ko": "이동 통신망"
+ },
+ "cislunar_infrastructure": {
+  "en": "Cislunar Infrastructure",
+  "ko": "지구-달 권역 기반 시설"
+ },
+ "civil_rights_movement": {
+  "en": "Civil Rights Movement",
+  "ko": "민권 운동"
+ },
+ "clean_energy_technologies": {
+  "en": "Clean Energy Technologies",
+  "ko": "청정에너지 기술"
+ },
+ "cloud_computing": {
+  "en": "Cloud Computing",
+  "ko": "클라우드 컴퓨팅"
+ },
+ "combined_arms": {
+  "en": "Combined Arms",
+  "ko": "제병 협동"
+ },
+ "commercial_aviation": {
+  "en": "Commercial Aviation",
+  "ko": "상업 항공"
+ },
+ "compact_fusion_reactors": {
+  "en": "Compact Fusion Reactors",
+  "ko": "소형 핵융합로"
+ },
+ "computer_aided_design": {
+  "en": "Computer-Aided Design",
+  "ko": "컴퓨터 지원 설계"
+ },
+ "computer_networks": {
+  "en": "Computer Networks",
+  "ko": "컴퓨터 네트워크"
+ },
+ "computing_machines": {
+  "en": "Computing Machines",
+  "ko": "계산 기계"
+ },
+ "consumer_credit": {
+  "en": "Consumer Credit",
+  "ko": "소비자 신용"
+ },
+ "containerization": {
+  "en": "Containerization",
+  "ko": "컨테이너화"
+ },
+ "contraceptive_pill": {
+  "en": "Contraceptive Pill",
+  "ko": "경구 피임약"
+ },
+ "cryptography": {
+  "en": "Cryptography",
+  "ko": "암호학"
+ },
+ "cyber_warfare": {
+  "en": "Cyber Warfare",
+  "ko": "사이버전"
+ },
+ "cybersecurity": {
+  "en": "Cybersecurity",
+  "ko": "사이버 보안"
+ },
+ "decline_of_organized_religion": {
+  "en": "Decline of Organized Religion",
+  "ko": "제도 종교의 쇠퇴"
+ },
+ "digital_education": {
+  "en": "Digital Education",
+  "ko": "디지털 교육"
+ },
+ "digital_entertainment": {
+  "en": "Digital Entertainment",
+  "ko": "디지털 오락"
+ },
+ "digital_telecommunications": {
+  "en": "Digital Telecommunications",
+  "ko": "디지털 통신"
+ },
+ "directed_energy_defenses": {
+  "en": "Directed Energy Defenses",
+  "ko": "지향성 에너지 방어"
+ },
+ "directed_energy_weapons": {
+  "en": "Directed Energy Weapons",
+  "ko": "지향성 에너지 무기"
+ },
+ "e-commerce": {
+  "en": "E-Commerce",
+  "ko": "전자 상거래"
+ },
+ "early_nanotechnology": {
+  "en": "Early Nanotechnology",
+  "ko": "초기 나노 기술"
+ },
+ "electric_vehicles": {
+  "en": "Electric Vehicles",
+  "ko": "전기 자동차"
+ },
+ "electronic_warfare": {
+  "en": "Electronic Warfare",
+  "ko": "전자전"
+ },
+ "environmental_movement": {
+  "en": "Environmental Movement",
+  "ko": "환경 운동"
+ },
+ "fiber_optics": {
+  "en": "Fiber Optics",
+  "ko": "광섬유"
+ },
+ "fluorescent_lamps": {
+  "en": "Fluorescent Lamps",
+  "ko": "형광등"
+ },
+ "fusion_batteries": {
+  "en": "Microfusion Cells",
+  "ko": "초소형 핵융합 전지"
+ },
+ "fusion_power": {
+  "en": "Fusion Power",
+  "ko": "핵융합 발전"
+ },
+ "gene_splicing": {
+  "en": "Gene Splicing",
+  "ko": "유전자 접합"
+ },
+ "generative_ai": {
+  "en": "Generative AI",
+  "ko": "생성형 AI"
+ },
+ "genetic_engineering": {
+  "en": "Genetic Engineering",
+  "ko": "유전 공학"
+ },
+ "geoengineering": {
+  "en": "Geoengineering",
+  "ko": "지구 공학"
+ },
+ "globalization": {
+  "en": "Globalization",
+  "ko": "세계화"
+ },
+ "green_revolution": {
+  "en": "Green Revolution",
+  "ko": "녹색 혁명"
+ },
+ "guided_missiles": {
+  "en": "Guided Missiles",
+  "ko": "유도 미사일"
+ },
+ "humanoid_robotics": {
+  "en": "Humanoid Robotics",
+  "ko": "휴머노이드 로봇 공학"
+ },
+ "hydraulic_fracturing": {
+  "en": "Hydraulic Fracturing",
+  "ko": "수압 파쇄법"
+ },
+ "hypersonic_weapons": {
+  "en": "Hypersonic Weapons",
+  "ko": "극초음속 무기"
+ },
+ "in_situ_resource_utilization": {
+  "en": "In-Situ Resource Utilization",
+  "ko": "현지 자원 활용"
+ },
+ "inertial_navigation_systems": {
+  "en": "Inertial Navigation Systems",
+  "ko": "관성 항법 장치"
+ },
+ "infrared_night_vision": {
+  "en": "Infrared Night Vision",
+  "ko": "적외선 야간 투시"
+ },
+ "integrated_circuits": {
+  "en": "Integrated Circuits",
+  "ko": "집적 회로"
+ },
+ "intergovernmental_organizations": {
+  "en": "Intergovernmental Organizations",
+  "ko": "정부 간 기구"
+ },
+ "internet_of_things": {
+  "en": "Internet of Things",
+  "ko": "사물 인터넷"
+ },
+ "isoprene": {
+  "en": "Isoprene",
+  "ko": "이소프렌"
+ },
+ "jadc2": {
+  "en": "Joint All-Domain Command and Control (JADC2)",
+  "ko": "합동 전영역 지휘통제(JADC2)"
+ },
+ "jet_engine_technology": {
+  "en": "Jet Engine Technology",
+  "ko": "제트 엔진 기술"
+ },
+ "keynesian_economics": {
+  "en": "Keynesian Economics",
+  "ko": "케인스 경제학"
+ },
+ "knowledge_economy": {
+  "en": "Knowledge Economy",
+  "ko": "지식 경제"
+ },
+ "lab-grown_food": {
+  "en": "Lab-Grown Food",
+  "ko": "배양 식품"
+ },
+ "laser_technology": {
+  "en": "Laser Technology",
+  "ko": "레이저 기술"
+ },
+ "liquid_democracy": {
+  "en": "Liquid Democracy",
+  "ko": "유동 민주주의"
+ },
+ "machine_learning": {
+  "en": "Machine Learning",
+  "ko": "기계 학습"
+ },
+ "mainframe_computers": {
+  "en": "Mainframe Computers",
+  "ko": "메인프레임 컴퓨터"
+ },
+ "marketing_research": {
+  "en": "Marketing Research",
+  "ko": "마케팅 조사"
+ },
+ "mass_media": {
+  "en": "Mass Media",
+  "ko": "대중 매체"
+ },
+ "mental_health_awareness": {
+  "en": "Mental Health Awareness",
+  "ko": "정신 건강 인식"
+ },
+ "microprocessor": {
+  "en": "Microprocessor",
+  "ko": "마이크로프로세서"
+ },
+ "military_grade_cybersecurity": {
+  "en": "Military-Grade Cybersecurity",
+  "ko": "군사급 사이버 보안"
+ },
+ "mind_backups": {
+  "en": "Mind Backups",
+  "ko": "정신 백업"
+ },
+ "missile_defense_systems": {
+  "en": "Missile Defense Systems",
+  "ko": "미사일 방어 체계"
+ },
+ "modern_automotive_technology": {
+  "en": "Advanced Automotive Production Techniques",
+  "ko": "첨단 자동차 생산 기법"
+ },
+ "modern_chemical_processes": {
+  "en": "Modern Chemical Processes",
+  "ko": "현대 화학 공정"
+ },
+ "modern_management_techniques": {
+  "en": "Modern Management Techniques",
+  "ko": "현대 경영 기법"
+ },
+ "modern_material_science": {
+  "en": "Modern Material Science",
+  "ko": "현대 재료 과학"
+ },
+ "modern_materials": {
+  "en": "Modern Materials",
+  "ko": "현대 소재"
+ },
+ "modern_pharmaceuticals": {
+  "en": "Modern Pharmaceuticals",
+  "ko": "현대 제약"
+ },
+ "modern_skyscrapers": {
+  "en": "Modern Skyscrapers",
+  "ko": "현대식 마천루"
+ },
+ "modern_tools": {
+  "en": "Modern Tools",
+  "ko": "현대식 도구"
+ },
+ "modern_urban_planning": {
+  "en": "Modern Urban Planning",
+  "ko": "현대 도시 계획"
+ },
+ "modern_vaccines": {
+  "en": "Modern Vaccines",
+  "ko": "현대 백신"
+ },
+ "molecular_assemblers": {
+  "en": "Molecular Assemblers",
+  "ko": "분자 조립기"
+ },
+ "morphological_freedom": {
+  "en": "Morphological Freedom",
+  "ko": "형태의 자유"
+ },
+ "motorized_artillery": {
+  "en": "Motorized Artillery",
+  "ko": "차량화 포병"
+ },
+ "mrna_therapeutics": {
+  "en": "mRNA Therapeutics",
+  "ko": "mRNA 치료제"
+ },
+ "naval_convoy_defense": {
+  "en": "Naval Convoy Defense",
+  "ko": "해상 호송 방어"
+ },
+ "naval_fire_control_systems": {
+  "en": "Naval Fire Control Systems",
+  "ko": "함포 사격 통제 장치"
+ },
+ "network_centric_warfare": {
+  "en": "Network Centric Warfare",
+  "ko": "네트워크 중심전"
+ },
+ "neural_lace": {
+  "en": "Neural Lace",
+  "ko": "신경 레이스"
+ },
+ "nuclear_energy": {
+  "en": "Nuclear Energy",
+  "ko": "원자력"
+ },
+ "nuclear_thermal_propulsion": {
+  "en": "Nuclear Thermal Propulsion",
+  "ko": "핵열 추진"
+ },
+ "nuclear_weapons": {
+  "en": "Nuclear Weapons",
+  "ko": "핵무기"
+ },
+ "orbital_manufacturing": {
+  "en": "Orbital Manufacturing",
+  "ko": "궤도 제조"
+ },
+ "orbital_weapon_platforms": {
+  "en": "Orbital Weapon Platforms",
+  "ko": "궤도 무기 플랫폼"
+ },
+ "personal_appliances": {
+  "en": "Personal Appliances",
+  "ko": "개인용 가전"
+ },
+ "personal_computers": {
+  "en": "Personal Computers",
+  "ko": "개인용 컴퓨터"
+ },
+ "personalized_medicine": {
+  "en": "Personalized Medicine",
+  "ko": "맞춤 의학"
+ },
+ "photocopiers": {
+  "en": "Photocopiers",
+  "ko": "복사기"
+ },
+ "plastic_mass_production": {
+  "en": "Plastic Mass Production",
+  "ko": "플라스틱 대량 생산"
+ },
+ "pollution_control": {
+  "en": "Pollution Control",
+  "ko": "오염 규제"
+ },
+ "pop_culture": {
+  "en": "Pop Culture",
+  "ko": "대중문화"
+ },
+ "post-scarcity_economy": {
+  "en": "Post-Scarcity Economy",
+  "ko": "탈희소성 경제"
+ },
+ "post_work_society": {
+  "en": "Post-Work Society",
+  "ko": "탈노동 사회"
+ },
+ "precision_guided_munitions": {
+  "en": "Precision Guided Munitions",
+  "ko": "정밀 유도 무기"
+ },
+ "predictive_logistics": {
+  "en": "Predictive Logistics",
+  "ko": "예측 병참"
+ },
+ "prefabricated_construction": {
+  "en": "Prefabricated Construction",
+  "ko": "조립식 건축"
+ },
+ "programmable_matter": {
+  "en": "Programmable Matter",
+  "ko": "프로그래밍 가능 물질"
+ },
+ "public_works_programs": {
+  "en": "Public Works Programs",
+  "ko": "공공사업 계획"
+ },
+ "quantum_communications": {
+  "en": "Quantum Communications",
+  "ko": "양자 통신"
+ },
+ "quantum_computing": {
+  "en": "Quantum Computing",
+  "ko": "양자 컴퓨팅"
+ },
+ "quantum_materials": {
+  "en": "Quantum Materials",
+  "ko": "양자 소재"
+ },
+ "radar": {
+  "en": "Radar",
+  "ko": "레이더"
+ },
+ "rapid_deployment_forces": {
+  "en": "Rapid Deployment Forces",
+  "ko": "신속 전개군"
+ },
+ "recon_satellites": {
+  "en": "Reconnaissance Satellites",
+  "ko": "정찰 위성"
+ },
+ "rejuvenation_therapies": {
+  "en": "Rejuvenation Therapies",
+  "ko": "회춘 요법"
+ },
+ "reusable_rocketry": {
+  "en": "Reusable Rocketry",
+  "ko": "재사용 로켓 기술"
+ },
+ "robotics": {
+  "en": "Industrial Robotics",
+  "ko": "산업용 로봇 공학"
+ },
+ "rocketry": {
+  "en": "Rocketry",
+  "ko": "로켓 공학"
+ },
+ "rural_electrification": {
+  "en": "Rural Electrification",
+  "ko": "농촌 전기화"
+ },
+ "satellite_communications": {
+  "en": "Satellite Communications",
+  "ko": "위성 통신"
+ },
+ "second_wave_feminism": {
+  "en": "Second Wave Feminism",
+  "ko": "제2물결 여성주의"
+ },
+ "self_directed_evolution": {
+  "en": "Self-Directed Evolution",
+  "ko": "자기 주도 진화"
+ },
+ "self_driving_laboratories": {
+  "en": "Self-Driving Laboratories",
+  "ko": "자율 실험실"
+ },
+ "semiautomatic_rifle": {
+  "en": "Semi-Automatic Rifle",
+  "ko": "반자동 소총"
+ },
+ "sexual_revolution": {
+  "en": "Sexual Revolution",
+  "ko": "성 혁명"
+ },
+ "smart_grids": {
+  "en": "Smart Grids",
+  "ko": "스마트 그리드"
+ },
+ "social_justice_movements": {
+  "en": "Social Justice Movements",
+  "ko": "사회 정의 운동"
+ },
+ "social_media": {
+  "en": "Social Media",
+  "ko": "소셜 미디어"
+ },
+ "sonar": {
+  "en": "Sonar",
+  "ko": "소나"
+ },
+ "space_based_solar_power": {
+  "en": "Space-Based Solar Power",
+  "ko": "우주 태양광 발전"
+ },
+ "space_colonization": {
+  "en": "Space Colonization",
+  "ko": "우주 식민화"
+ },
+ "space_elevator": {
+  "en": "Space Elevator",
+  "ko": "우주 엘리베이터"
+ },
+ "space_exploration": {
+  "en": "Space Exploration",
+  "ko": "우주 탐사"
+ },
+ "space_militarization": {
+  "en": "Space Militarization",
+  "ko": "우주 군사화"
+ },
+ "stainless_steel_mass_production": {
+  "en": "Stainless Steel Mass Production",
+  "ko": "스테인리스강 대량 생산"
+ },
+ "stealth_technology": {
+  "en": "Stealth Technology",
+  "ko": "스텔스 기술"
+ },
+ "supersonic_aircraft": {
+  "en": "Supersonic Aircraft",
+  "ko": "초음속 항공기"
+ },
+ "supply_chain_management": {
+  "en": "Supply Chain Management",
+  "ko": "공급망 관리"
+ },
+ "swarm_technology": {
+  "en": "Swarm Technology",
+  "ko": "군집 기술"
+ },
+ "synthetic_biology": {
+  "en": "Synthetic Biology",
+  "ko": "합성 생물학"
+ },
+ "tactical_nuclear_weapons": {
+  "en": "Tactical Nuclear Weapons",
+  "ko": "전술 핵무기"
+ },
+ "telemedicine": {
+  "en": "Telemedicine",
+  "ko": "원격 의료"
+ },
+ "telepathic_communities": {
+  "en": "Telepathic Communities",
+  "ko": "텔레파시 공동체"
+ },
+ "television": {
+  "en": "Television",
+  "ko": "텔레비전"
+ },
+ "television_broadcasting": {
+  "en": "Television Broadcasting",
+  "ko": "텔레비전 방송"
+ },
+ "terraforming": {
+  "en": "Terraforming",
+  "ko": "테라포밍"
+ },
+ "terrorism_and_anti_terrorism": {
+  "en": "Terrorism and Antiterrorism",
+  "ko": "테러리즘과 대테러"
+ },
+ "transistors": {
+  "en": "Transistor Technology",
+  "ko": "트랜지스터 기술"
+ },
+ "universal_basic_income": {
+  "en": "Universal Basic Income",
+  "ko": "보편적 기본소득"
+ },
+ "universal_digital_identity": {
+  "en": "Universal Digital Identity",
+  "ko": "보편적 디지털 신원"
+ },
+ "universal_translation": {
+  "en": "Universal Translation",
+  "ko": "만능 번역"
+ },
+ "unmanned_aerial_vehicles": {
+  "en": "Unmanned Aerial Vehicles",
+  "ko": "무인 항공기"
+ },
+ "vactrains": {
+  "en": "Vactrains",
+  "ko": "진공 열차"
+ },
+ "video_games": {
+  "en": "Video Games",
+  "ko": "비디오 게임"
+ },
+ "virtual_reality": {
+  "en": "Virtual Reality",
+  "ko": "가상 현실"
+ },
+ "von_neumann_machines": {
+  "en": "Von Neumann Machines",
+  "ko": "폰 노이만 기계"
+ },
+ "wireless_internet": {
+  "en": "Wireless Internet (Wi-Fi)",
+  "ko": "무선 인터넷(Wi-Fi)"
+ },
+ "world_wide_web": {
+  "en": "World Wide Web",
+  "ko": "월드 와이드 웹"
+ }
+}

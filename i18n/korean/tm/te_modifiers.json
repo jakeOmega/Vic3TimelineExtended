@@ -1,0 +1,122 @@
+{
+ "country_colonial_stability_drift_add": {
+  "en": "[concept_colonial_stability] Drift",
+  "ko": "[concept_colonial_stability] 변동"
+ },
+ "country_covert_defense_economic_add": {
+  "en": "Economic Covert Defense",
+  "ko": "경제 비밀 방어"
+ },
+ "country_covert_defense_ideological_add": {
+  "en": "Ideological Covert Defense",
+  "ko": "이념 비밀 방어"
+ },
+ "country_covert_defense_military_add": {
+  "en": "Military Covert Defense",
+  "ko": "군사 비밀 방어"
+ },
+ "country_covert_operation_efficiency_mult": {
+  "en": "Covert Operation Efficiency",
+  "ko": "비밀 공작 효율"
+ },
+ "country_cultural_hegemony_art_mult": {
+  "en": "Cultural Pull from Art",
+  "ko": "예술의 문화적 흡인력"
+ },
+ "country_culture_merge_speed_mult": {
+  "en": "Culture Merge Speed",
+  "ko": "문화 통합 속도"
+ },
+ "country_inflation_anchoring_add": {
+  "en": "Inflation Anchoring",
+  "ko": "인플레이션 기대 안착"
+ },
+ "country_inflation_pressure_add": {
+  "en": "Price Pressure",
+  "ko": "물가 압력"
+ },
+ "country_nd_k_ratio_add": {
+  "en": "Counterforce Ratio",
+  "ko": "대군사력 비율"
+ },
+ "country_org_exposure_add": {
+  "en": "Chance of Exposing Organizations’ Secrets",
+  "ko": "조직의 비밀 폭로 확률"
+ },
+ "country_risk_premium_add": {
+  "en": "Risk Premium",
+  "ko": "위험 가산금리"
+ },
+ "country_sol_expectations_lower_offset_add": {
+  "en": "[concept_sol_expectations] [concept_lower_strata] Offset",
+  "ko": "[concept_sol_expectations] [concept_lower_strata] 보정"
+ },
+ "country_space_race_progress_mult": {
+  "en": "[concept_space_race] Progress",
+  "ko": "[concept_space_race] 진척도"
+ },
+ "country_space_race_risk_mult": {
+  "en": "[concept_space_race] Failure Risk",
+  "ko": "[concept_space_race] 실패 위험"
+ },
+ "country_un_authority_target_add": {
+  "en": "UN Authority Target",
+  "ko": "유엔 권위 목표치"
+ },
+ "country_wage_pressure_add": {
+  "en": "Wage Pressure",
+  "ko": "임금 압력"
+ },
+ "goods_output_tourism_mult": {
+  "en": "Building @tourism! [concept_tourism_output]",
+  "ko": "건물 @tourism! [concept_tourism_output]"
+ },
+ "state_arable_land_mult": {
+  "en": "Arable Land",
+  "ko": "경작지"
+ },
+ "state_birth_limit_relief_add": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Rural Exemption from the Birth Limit[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ko": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]출산 제한의 농촌 예외[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_desired_fertility_mult": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Desired Family Size[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ko": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]희망 가족 규모[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_fertility_means_add": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Fertility Control[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ko": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]출산 조절[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_maternal_mortality_mult": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Maternal Deaths[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ko": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]산모 사망[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_means_literacy_add": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Family Planning Knowledge[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ko": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]가족계획 지식[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_medical_diffusion_add": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Spread of Medicine[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ko": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]의학의 확산[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_medicine_reach_add": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Reach of Medicine[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ko": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]의료 보급 범위[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_migration_crowding_density_mult": {
+  "en": "[concept_migration_crowding] Tolerance",
+  "ko": "[concept_migration_crowding] 허용도"
+ },
+ "state_sex_ratio_at_birth_add": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Boys per 100 Girls at Birth[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ko": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]출생 시 여아 100명당 남아[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_sr_space_personnel_add": {
+  "en": "Space Forces Personnel",
+  "ko": "우주군 인력"
+ },
+ "state_urban_fertility_relief_add": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Family Housing in Cities[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ko": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]도시의 가족 주택[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ }
+}

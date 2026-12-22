@@ -1,0 +1,102 @@
+{
+ "principle_group_artistic_expression": {
+  "en": "Artistic Expression",
+  "ko": "예술 표현"
+ },
+ "principle_group_conditionality": {
+  "en": "Conditionality",
+  "ko": "조건부 지원"
+ },
+ "principle_group_cultural_plurality": {
+  "en": "Cultural Plurality",
+  "ko": "문화 다원성"
+ },
+ "principle_group_cultural_unity": {
+  "en": "Cultural Unity",
+  "ko": "문화 통일"
+ },
+ "principle_group_development_lending": {
+  "en": "Development Lending",
+  "ko": "개발 차관"
+ },
+ "principle_group_education": {
+  "en": "Education",
+  "ko": "교육"
+ },
+ "principle_group_engineering_and_logistics": {
+  "en": "Engineering and Logistics",
+  "ko": "공학 및 병참"
+ },
+ "principle_group_environmental_sustainability": {
+  "en": "Environmental Sustainability",
+  "ko": "환경 지속가능성"
+ },
+ "principle_group_global_security": {
+  "en": "Global Security",
+  "ko": "세계 안보"
+ },
+ "principle_group_healthcare": {
+  "en": "Healthcare",
+  "ko": "의료"
+ },
+ "principle_group_military_training": {
+  "en": "Military Training",
+  "ko": "군사 훈련"
+ },
+ "principle_group_monetary_union": {
+  "en": "Monetary Union",
+  "ko": "통화 동맹"
+ },
+ "principle_group_multilateral_institutions": {
+  "en": "Multilateral Institutions",
+  "ko": "다자 기구"
+ },
+ "principle_group_regime_authoritarian": {
+  "en": "Order and Stability",
+  "ko": "질서와 안정"
+ },
+ "principle_group_regime_communist": {
+  "en": "World Revolution",
+  "ko": "세계 혁명"
+ },
+ "principle_group_regime_fascist": {
+  "en": "National Rebirth",
+  "ko": "민족 부흥"
+ },
+ "principle_group_regime_liberal": {
+  "en": "Liberal Order",
+  "ko": "자유주의 질서"
+ },
+ "principle_group_regime_monarchist": {
+  "en": "Concert of Crowns",
+  "ko": "군주 협조 체제"
+ },
+ "principle_group_regime_socialist": {
+  "en": "Cooperative Commonwealth",
+  "ko": "협동 연방"
+ },
+ "principle_group_regime_technocratic": {
+  "en": "Rule of Experts",
+  "ko": "전문가 통치"
+ },
+ "principle_group_regime_theocratic": {
+  "en": "Community of the Faithful",
+  "ko": "신도 공동체"
+ },
+ "principle_group_rural": {
+  "en": "Rural Development",
+  "ko": "농촌 개발"
+ },
+ "principle_group_technology_controls": {
+  "en": "Technology Controls",
+  "ko": "기술 통제"
+ },
+ "principle_group_urban_planning": {
+  "en": "Urban Planning",
+  "ko": "도시 계획"
+ },
+ "principle_group_welfare": {
+  "en": "Welfare",
+  "ko": "복지"
+ }
+}

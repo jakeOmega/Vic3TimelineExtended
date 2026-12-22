@@ -1,0 +1,1350 @@
+{
+ "alert_te_pa_move_abroad_action": {
+  "en": "$te_pa_system_name$ tab of the Timeline Extended window",
+  "ko": "Timeline Extended 창의 $te_pa_system_name$ 탭"
+ },
+ "alert_te_pa_move_pending_action": {
+  "en": "$te_pa_system_name$ window on the firm's page",
+  "ko": "회사 페이지의 $te_pa_system_name$ 창"
+ },
+ "alert_te_pa_org_pt_pending_action": {
+  "en": "$te_pa_system_name$ window on the organization's page",
+  "ko": "조직 페이지의 $te_pa_system_name$ 창"
+ },
+ "notification_arms_race_pressure_name": {
+  "en": "Arms Race Pressure",
+  "ko": "군비 경쟁 압박"
+ },
+ "notification_banking_overdraft_lift_notice_name": {
+  "en": "Intervention Budget Overdrawn",
+  "ko": "개입 예산 초과 인출"
+ },
+ "notification_colonial_ceasefire_granted_notice_name": {
+  "en": "Ceasefire and Independence",
+  "ko": "휴전과 독립"
+ },
+ "notification_colonial_crackdown_begun_notice_name": {
+  "en": "Crackdown Begun",
+  "ko": "탄압 개시"
+ },
+ "notification_colonial_independence_granted_notice_desc": {
+  "en": "[SCOPE.sCountry('decol_colonial_power').GetName] has granted us independence.",
+  "ko": "[SCOPE.sCountry('decol_colonial_power').GetName](이)가 우리의 독립을 승인했습니다."
+ },
+ "notification_colonial_independence_granted_notice_name": {
+  "en": "Independence Granted",
+  "ko": "독립 승인됨"
+ },
+ "notification_colonial_negotiations_started_notice_name": {
+  "en": "Autonomy Talks Opened",
+  "ko": "자치 협상 개시"
+ },
+ "notification_colonial_neocolonial_reforms_notice_name": {
+  "en": "Reforms With Strings Attached",
+  "ko": "조건부 개혁"
+ },
+ "notification_colonial_neocolonial_terms_notice_name": {
+  "en": "Independence With Strings Attached",
+  "ko": "조건부 독립"
+ },
+ "notification_colonial_reparations_paid_notice_name": {
+  "en": "Reparations Paid",
+  "ko": "배상금 지급"
+ },
+ "notification_colonial_reparations_refused_notice_name": {
+  "en": "Reparations Refused",
+  "ko": "배상금 거부"
+ },
+ "notification_counter_propaganda_backlash_name": {
+  "en": "Propaganda Countered",
+  "ko": "선전 반격"
+ },
+ "notification_covert_backlash_public_notice_name": {
+  "en": "Anger at Foreign Friends",
+  "ko": "외국 우방에 대한 분노"
+ },
+ "notification_covert_catch_watched_notice_name": {
+  "en": "Foreign Operation Watched",
+  "ko": "외국 공작 감시 중"
+ },
+ "notification_covert_exposure_expelled_notice_name": {
+  "en": "Operation Exposed, Diplomats Expelled",
+  "ko": "공작 발각, 외교관 추방"
+ },
+ "notification_covert_exposure_repeat_notice_name": {
+  "en": "Another Operation Exposed",
+  "ko": "또 다른 공작 발각"
+ },
+ "notification_covert_exposure_shored_notice_name": {
+  "en": "Operation Exposed",
+  "ko": "공작 발각"
+ },
+ "notification_covert_exposure_turned_notice_name": {
+  "en": "Operation Exposed and Turned",
+  "ko": "공작 발각 및 역이용"
+ },
+ "notification_covert_severe_exposure_notice_name": {
+  "en": "Foreign Subversion Exposed",
+  "ko": "외국의 전복 공작 발각"
+ },
+ "notification_decentralized_claims_renounced_name": {
+  "en": "Colonial Claims Renounced",
+  "ko": "식민 영유권 주장 포기"
+ },
+ "notification_decol_border_claim_pressed_notice_name": {
+  "en": "A Claim on Our Border",
+  "ko": "우리 국경에 대한 영유권 주장"
+ },
+ "notification_decol_border_mediation_lost_notice_name": {
+  "en": "The Mediators Find Against Us",
+  "ko": "중재단의 불리한 판정"
+ },
+ "notification_decol_border_mediation_split_notice_name": {
+  "en": "The Border Is Mediated",
+  "ko": "국경 중재 성립"
+ },
+ "notification_decol_border_mediation_won_notice_name": {
+  "en": "The Mediators Find for Us",
+  "ko": "중재단의 유리한 판정"
+ },
+ "notification_decol_collapse_aftershock_notice_name": {
+  "en": "Our Overlord's Empire Collapses",
+  "ko": "지배국 제국의 붕괴"
+ },
+ "notification_decol_iw_accords_notice_name": {
+  "en": "The Accords Are Agreed",
+  "ko": "협정 합의"
+ },
+ "notification_decol_iw_allied_arms_notice_name": {
+  "en": "Arms from a Friend",
+  "ko": "우방의 무기"
+ },
+ "notification_decol_iw_intervention_notice_name": {
+  "en": "A Great Power Intervenes",
+  "ko": "열강의 개입"
+ },
+ "notification_decol_iw_rebels_armed_notice_name": {
+  "en": "Foreign Arms for the Rebels",
+  "ko": "반군을 위한 외국 무기"
+ },
+ "notification_decol_iw_talks_opened_notice_name": {
+  "en": "Talks Begin",
+  "ko": "회담 개시"
+ },
+ "notification_decol_iw_war_begins_notice_name": {
+  "en": "A War of Independence",
+  "ko": "독립 전쟁"
+ },
+ "notification_decol_iw_war_begins_rebels_notice_name": {
+  "en": "They Have Sent the Army",
+  "ko": "적이 군대를 보냈다"
+ },
+ "notification_decol_iw_war_ends_notice_name": {
+  "en": "A War of Independence Ends",
+  "ko": "독립 전쟁 종결"
+ },
+ "notification_decol_iw_war_unstarted_notice_name": {
+  "en": "No War Came",
+  "ko": "전쟁은 일어나지 않았다"
+ },
+ "notification_decol_iw_war_won_rebels_notice_name": {
+  "en": "Independence Won",
+  "ko": "독립 쟁취"
+ },
+ "notification_decol_liberation_contagion_notice_name": {
+  "en": "Independence Spreads",
+  "ko": "독립의 확산"
+ },
+ "notification_decol_patron_turned_notice_name": {
+  "en": "A Client Turns",
+  "ko": "피후원국의 변심"
+ },
+ "notification_decol_settler_exodus_notice_name": {
+  "en": "Settlers Come Home",
+  "ko": "정착민의 귀환"
+ },
+ "notification_decol_truce_proposal_accepted_notice_name": {
+  "en": "Truce Accepted",
+  "ko": "휴전 수락"
+ },
+ "notification_decol_truce_proposal_declined_notice_name": {
+  "en": "Truce Refused",
+  "ko": "휴전 거절"
+ },
+ "notification_espionage_agent_quietly_exposed_name": {
+  "en": "Agent Exchanged",
+  "ko": "첩보원 교환"
+ },
+ "notification_former_colony_ties_declined_notice_name": {
+  "en": "Overture Rebuffed",
+  "ko": "접근 거절"
+ },
+ "notification_former_colony_ties_welcomed_notice_name": {
+  "en": "Closer Ties Welcomed",
+  "ko": "관계 강화 환영"
+ },
+ "notification_gp_condemnation_reforms_announced_notice_name": {
+  "en": "Colonial Reforms Announced",
+  "ko": "식민지 개혁 발표"
+ },
+ "notification_gp_condemnation_rejected_notice_name": {
+  "en": "Condemnation Rejected",
+  "ko": "규탄 거부"
+ },
+ "notification_gp_intervention_condemned_notice_name": {
+  "en": "Our Intervention Condemned",
+  "ko": "우리의 개입이 규탄받다"
+ },
+ "notification_gp_intervention_target_notice_name": {
+  "en": "Foreign Troops Land",
+  "ko": "외국군 상륙"
+ },
+ "notification_gp_support_accepted_notice_name": {
+  "en": "A Colonial Power Stands With Us",
+  "ko": "식민 권력의 지지"
+ },
+ "notification_gp_support_declined_notice_name": {
+  "en": "A Colonial Power Keeps Its Distance",
+  "ko": "식민 권력의 거리 두기"
+ },
+ "notification_headlines_nd_icbms_fielded_name": {
+  "en": "#b THE FIRST INTERCONTINENTAL MISSILES ARE DEPLOYED #!",
+  "ko": "#b 최초의 대륙간 탄도 미사일 배치 #!"
+ },
+ "notification_headlines_tech_LGBTQ_rights_movement_name": {
+  "en": "#b CALLS FOR EQUALITY AND ACCEPTANCE GROW #!",
+  "ko": "#b 평등과 포용을 요구하는 목소리 확산 #!"
+ },
+ "notification_headlines_tech_additive_manufacturing_name": {
+  "en": "#b MANUFACTURING REVOLUTION: 'PRINTING' SOLID OBJECTS #!",
+  "ko": "#b 제조업 혁명: 입체 물체를 '인쇄'하다 #!"
+ },
+ "notification_headlines_tech_advanced_assembly_lines_name": {
+  "en": "#b FACTORIES ADOPT 'JUST-IN-TIME' PRODUCTION #!",
+  "ko": "#b 공장들, '적시' 생산 도입 #!"
+ },
+ "notification_headlines_tech_advanced_body_armor_name": {
+  "en": "#b NEW COMPOSITE ARMOR INCREASES SOLDIER SURVIVABILITY #!",
+  "ko": "#b 신형 복합 방탄복, 병사 생존율 높여 #!"
+ },
+ "notification_headlines_tech_advanced_materials_armor_name": {
+  "en": "#b NEXT-GEN ARMOR MAKES VEHICLES MORE RESILIENT #!",
+  "ko": "#b 차세대 장갑으로 차량 방호력 강화 #!"
+ },
+ "notification_headlines_tech_advanced_submarine_technology_name": {
+  "en": "#b SILENT HUNTERS PROWL THE DEEP #!",
+  "ko": "#b 침묵의 사냥꾼, 심해를 누비다 #!"
+ },
+ "notification_headlines_tech_advanced_workflow_optimization_name": {
+  "en": "#b DATA-DRIVEN EFFICIENCY SWEEPS INDUSTRIES #!",
+  "ko": "#b 데이터 기반 효율화, 산업계를 휩쓸다 #!"
+ },
+ "notification_headlines_tech_aluminum_mass_production_name": {
+  "en": "#b FORMER 'JEWELRY METAL' NOW PLENTIFUL #!",
+  "ko": "#b 한때 '귀금속'이던 금속, 이제는 풍족 #!"
+ },
+ "notification_headlines_tech_animation_name": {
+  "en": "#b DRAWINGS THAT MOVE DELIGHT AUDIENCES #!",
+  "ko": "#b 움직이는 그림, 관객을 즐겁게 하다 #!"
+ },
+ "notification_headlines_tech_anti_sub_warfare_name": {
+  "en": "#b NEW TACTICS TO COUNTER UNDERSEA MENACE #!",
+  "ko": "#b 바닷속 위협에 맞서는 새 전술 #!"
+ },
+ "notification_headlines_tech_anti_war_movement_name": {
+  "en": "#b THOUSANDS MARCH, DEMANDING 'PEACE NOW!' #!",
+  "ko": "#b 수천 명의 행진, '지금 평화를!' #!"
+ },
+ "notification_headlines_tech_antibiotic_mass_production_name": {
+  "en": "#b 'WONDER DRUGS' NOW WIDELY AVAILABLE #!",
+  "ko": "#b '기적의 약' 이제 널리 보급 #!"
+ },
+ "notification_headlines_tech_antimatter_production_name": {
+  "en": "#b EXOTIC MATTER UNLOCKS UNPRECEDENTED ENERGY #!",
+  "ko": "#b 이색 물질이 열어젖힌 전례 없는 에너지 #!"
+ },
+ "notification_headlines_tech_artificial_intelligence_name": {
+  "en": "#b A 'THINKING MACHINE' IS BORN #!",
+  "ko": "#b '생각하는 기계'의 탄생 #!"
+ },
+ "notification_headlines_tech_asteroid_mining_name": {
+  "en": "#b A GOLD RUSH IN THE HEAVENS #!",
+  "ko": "#b 하늘에서 벌어지는 골드 러시 #!"
+ },
+ "notification_headlines_tech_augmented_reality_warfare_name": {
+  "en": "#b DIGITAL OVERLAYS ENHANCE THE MODERN BATTLEFIELD #!",
+  "ko": "#b 디지털 오버레이, 현대 전장을 강화 #!"
+ },
+ "notification_headlines_tech_automated_surveillance_name": {
+  "en": "#b THE UNBLINKING EYE: SURVEILLANCE GOES AUTOMATIC #!",
+  "ko": "#b 깜빡이지 않는 눈: 감시의 자동화 #!"
+ },
+ "notification_headlines_tech_barcodes_and_scanners_name": {
+  "en": "#b BLACK AND WHITE LINES TRANSFORM RETAIL #!",
+  "ko": "#b 흑백의 줄무늬, 소매업을 바꾸다 #!"
+ },
+ "notification_headlines_tech_bergius_process_name": {
+  "en": "#b SYNTHETIC FUEL FROM COAL ANNOUNCED #!",
+  "ko": "#b 석탄에서 뽑아낸 합성 연료 발표 #!"
+ },
+ "notification_headlines_tech_bioenhanced_soldiers_name": {
+  "en": "#b HUMAN AUGMENTATION ENTERS MILITARY REALM #!",
+  "ko": "#b 인간 증강, 군사 영역에 진입 #!"
+ },
+ "notification_headlines_tech_biohacking_and_human_augmentation_name": {
+  "en": "#b BEYOND HUMAN: THE AUGMENTATION DEBATE #!",
+  "ko": "#b 인간을 넘어서: 증강 논쟁 #!"
+ },
+ "notification_headlines_tech_biological_immortality_name": {
+  "en": "#b SCIENTISTS CLAIM TO HAVE HALTED AGING #!",
+  "ko": "#b 과학자들, 노화를 멈췄다고 주장 #!"
+ },
+ "notification_headlines_tech_biotechnology_name": {
+  "en": "#b PRECISION GENE-EDITING TOOLS DEVELOPED #!",
+  "ko": "#b 정밀 유전자 편집 도구 개발 #!"
+ },
+ "notification_headlines_tech_bombing_aircraft_name": {
+  "en": "#b CITIES NOW VULNERABLE TO AERIAL ATTACK #!",
+  "ko": "#b 도시, 이제 공중 공격에 노출 #!"
+ },
+ "notification_headlines_tech_cellular_networks_name": {
+  "en": "#b PHONE CALLS UNTETHERED FROM WIRES #!",
+  "ko": "#b 전화, 전선에서 해방되다 #!"
+ },
+ "notification_headlines_tech_cloud_computing_name": {
+  "en": "#b DATA 'IN THE CLOUD' TRANSFORMS TECH #!",
+  "ko": "#b '클라우드' 속 데이터, 기술계를 바꾸다 #!"
+ },
+ "notification_headlines_tech_combined_arms_name": {
+  "en": "#b NEW DOCTRINE SYNCHRONIZES MILITARY FORCES #!",
+  "ko": "#b 새 교리, 군 전력을 하나로 묶다 #!"
+ },
+ "notification_headlines_tech_commercial_aviation_name": {
+  "en": "#b AIR TRAVEL SHRINKS THE GLOBE #!",
+  "ko": "#b 항공 여행, 지구를 좁히다 #!"
+ },
+ "notification_headlines_tech_compact_fusion_reactors_name": {
+  "en": "#b FUSION POWER IN A SMALLER PACKAGE #!",
+  "ko": "#b 더 작은 몸집의 핵융합 발전 #!"
+ },
+ "notification_headlines_tech_computer_aided_design_name": {
+  "en": "#b DIGITAL BLUEPRINTS REVOLUTIONIZE ENGINEERING #!",
+  "ko": "#b 디지털 도면, 공학에 혁명을 일으키다 #!"
+ },
+ "notification_headlines_tech_computing_machines_name": {
+  "en": "#b 'ELECTRONIC BRAINS' TACKLE COMPLEX CALCULATIONS #!",
+  "ko": "#b '전자두뇌', 복잡한 계산에 도전 #!"
+ },
+ "notification_headlines_tech_contraceptive_pill_name": {
+  "en": "#b 'THE PILL' SPARKS SOCIAL REVOLUTION #!",
+  "ko": "#b '피임약', 사회 혁명에 불을 지피다 #!"
+ },
+ "notification_headlines_tech_cyber_warfare_name": {
+  "en": "#b CONFLICT MOVES TO THE DIGITAL REALM #!",
+  "ko": "#b 분쟁, 디지털 영역으로 #!"
+ },
+ "notification_headlines_tech_cybersecurity_name": {
+  "en": "#b DIGITAL FORTRESSES GUARD AGAINST NEW THREATS #!",
+  "ko": "#b 디지털 요새, 새로운 위협을 막다 #!"
+ },
+ "notification_headlines_tech_digital_entertainment_name": {
+  "en": "#b ON-DEMAND ENTERTAINMENT RESHAPES LEISURE #!",
+  "ko": "#b 주문형 오락, 여가를 다시 쓰다 #!"
+ },
+ "notification_headlines_tech_digital_telecommunications_name": {
+  "en": "#b CLEARER CALLS, FASTER DATA WITH DIGITAL #!",
+  "ko": "#b 디지털로 더 맑은 통화, 더 빠른 데이터 #!"
+ },
+ "notification_headlines_tech_directed_energy_defenses_name": {
+  "en": "#b LASERS TO FORM DEFENSIVE SHIELD #!",
+  "ko": "#b 레이저가 방어막을 이룬다 #!"
+ },
+ "notification_headlines_tech_directed_energy_weapons_name": {
+  "en": "#b 'RAY GUNS' NO LONGER SCIENCE FICTION #!",
+  "ko": "#b '광선총', 더는 공상 과학이 아니다 #!"
+ },
+ "notification_headlines_tech_electronic_warfare_name": {
+  "en": "#b THE INVISIBLE WAR OF THE AIRWAVES #!",
+  "ko": "#b 전파 속의 보이지 않는 전쟁 #!"
+ },
+ "notification_headlines_tech_fluorescent_lamps_name": {
+  "en": "#b EFFICIENT NEW LAMPS BRIGHTEN CITIES #!",
+  "ko": "#b 효율 높은 새 전등, 도시를 밝히다 #!"
+ },
+ "notification_headlines_tech_fusion_batteries_name": {
+  "en": "#b THE BATTERY THAT NEVER DIES? #!",
+  "ko": "#b 결코 닳지 않는 전지? #!"
+ },
+ "notification_headlines_tech_fusion_power_name": {
+  "en": "#b HARNESSING THE POWER OF A STAR #!",
+  "ko": "#b 별의 힘을 길들이다 #!"
+ },
+ "notification_headlines_tech_genetic_engineering_name": {
+  "en": "#b REWRITING THE BOOK OF LIFE #!",
+  "ko": "#b 생명의 책을 다시 쓰다 #!"
+ },
+ "notification_headlines_tech_globalization_name": {
+  "en": "#b A TRULY INTERCONNECTED WORLD #!",
+  "ko": "#b 진정으로 연결된 세계 #!"
+ },
+ "notification_headlines_tech_hydraulic_fracturing_name": {
+  "en": "#b 'FRACKING' UNLOCKS VAST ENERGY RESERVES #!",
+  "ko": "#b '수압 파쇄', 막대한 에너지 자원을 열다 #!"
+ },
+ "notification_headlines_tech_inertial_navigation_systems_name": {
+  "en": "#b NAVIGATE ANYWHERE WITHOUT EXTERNAL SIGNALS #!",
+  "ko": "#b 외부 신호 없이 어디서든 항법 가능 #!"
+ },
+ "notification_headlines_tech_infrared_night_vision_name": {
+  "en": "#b TECHNOLOGY TURNS NIGHT INTO DAY #!",
+  "ko": "#b 기술이 밤을 낮으로 바꾸다 #!"
+ },
+ "notification_headlines_tech_intergovernmental_organizations_name": {
+  "en": "#b NATIONS UNITE FOR GLOBAL COOPERATION #!",
+  "ko": "#b 각국, 세계적 협력을 위해 뭉치다 #!"
+ },
+ "notification_headlines_tech_isoprene_name": {
+  "en": "#b SYNTHETIC RUBBER PRODUCTION SOARS #!",
+  "ko": "#b 합성 고무 생산 급증 #!"
+ },
+ "notification_headlines_tech_jet_engine_technology_name": {
+  "en": "#b THE JET AGE HAS ARRIVED #!",
+  "ko": "#b 제트 시대의 도래 #!"
+ },
+ "notification_headlines_tech_keynesian_economics_name": {
+  "en": "#b GOVERNMENT SPENDING TO TACKLE ECONOMIC CRISIS #!",
+  "ko": "#b 정부 지출로 경제 위기에 맞서다 #!"
+ },
+ "notification_headlines_tech_mainframe_computers_name": {
+  "en": "#b 'BIG IRON' COMPUTERS POWER MODERN INDUSTRY #!",
+  "ko": "#b '대형' 컴퓨터, 현대 산업을 움직이다 #!"
+ },
+ "notification_headlines_tech_microprocessor_name": {
+  "en": "#b A COMPUTER ON A SINGLE CHIP #!",
+  "ko": "#b 칩 하나에 담긴 컴퓨터 #!"
+ },
+ "notification_headlines_tech_military_grade_cybersecurity_name": {
+  "en": "#b DIGITAL WARFARE DEMANDS DIGITAL DEFENSES #!",
+  "ko": "#b 디지털 전쟁에는 디지털 방어가 필요 #!"
+ },
+ "notification_headlines_tech_mind_backups_name": {
+  "en": "#b DIGITAL IMMORTALITY MAY SOON BE POSSIBLE #!",
+  "ko": "#b 디지털 불멸, 곧 가능해질지도 #!"
+ },
+ "notification_headlines_tech_missile_defense_systems_name": {
+  "en": "#b DEFENSE SHIELD AGAINST MISSILES DEVELOPED #!",
+  "ko": "#b 미사일 방어막 개발 #!"
+ },
+ "notification_headlines_tech_modern_automotive_technology_name": {
+  "en": "#b MODERN AUTOMOBILES OFFER COMFORT AND RELIABILITY #!",
+  "ko": "#b 현대식 자동차, 안락함과 신뢰성 제공 #!"
+ },
+ "notification_headlines_tech_modern_chemical_processes_name": {
+  "en": "#b CHEMICAL INDUSTRY REVOLUTIONIZED #!",
+  "ko": "#b 화학 산업의 혁명 #!"
+ },
+ "notification_headlines_tech_modern_management_techniques_name": {
+  "en": "#b 'SCIENTIFIC MANAGEMENT' BOOSTS PRODUCTIVITY #!",
+  "ko": "#b '과학적 관리법', 생산성을 끌어올리다 #!"
+ },
+ "notification_headlines_tech_modern_material_science_name": {
+  "en": "#b 'WONDER MATERIALS' TO CHANGE THE FUTURE #!",
+  "ko": "#b 미래를 바꿀 '꿈의 소재' #!"
+ },
+ "notification_headlines_tech_modern_tools_name": {
+  "en": "#b FORKLIFTS MODERNIZE THE WORKPLACE #!",
+  "ko": "#b 지게차, 작업장을 현대화하다 #!"
+ },
+ "notification_headlines_tech_modern_vaccines_name": {
+  "en": "#b DEADLY DISEASES DEFEATED BY VACCINATION #!",
+  "ko": "#b 치명적 질병, 예방 접종에 무릎 꿇다 #!"
+ },
+ "notification_headlines_tech_naval_fire_control_systems_name": {
+  "en": "#b COMPUTER-AIMED NAVAL GUNS OFFER DEADLY ACCURACY #!",
+  "ko": "#b 컴퓨터 조준 함포의 치명적 정확성 #!"
+ },
+ "notification_headlines_tech_network_centric_warfare_name": {
+  "en": "#b FIGHTING AT THE SPEED OF INFORMATION #!",
+  "ko": "#b 정보의 속도로 싸우다 #!"
+ },
+ "notification_headlines_tech_nuclear_weapons_name": {
+  "en": "#b A WEAPON THAT CAN DESTROY WORLDS #!",
+  "ko": "#b 세상을 파괴할 수 있는 무기 #!"
+ },
+ "notification_headlines_tech_orbital_manufacturing_name": {
+  "en": "#b FACTORIES NOW ORBITING THE EARTH #!",
+  "ko": "#b 이제 지구 궤도를 도는 공장 #!"
+ },
+ "notification_headlines_tech_orbital_weapon_platforms_name": {
+  "en": "#b THE ULTIMATE STRATEGIC HIGH GROUND #!",
+  "ko": "#b 궁극의 전략적 고지 #!"
+ },
+ "notification_headlines_tech_personal_appliances_name": {
+  "en": "#b MODERN CONVENIENCES EASE HOUSEHOLD BURDENS #!",
+  "ko": "#b 현대의 편의, 가사의 짐을 덜다 #!"
+ },
+ "notification_headlines_tech_personal_computers_name": {
+  "en": "#b A COMPUTER IN EVERY HOME! #!",
+  "ko": "#b 집집마다 컴퓨터를! #!"
+ },
+ "notification_headlines_tech_personalized_medicine_name": {
+  "en": "#b MEDICAL TREATMENTS TAILORED TO YOUR DNA #!",
+  "ko": "#b DNA에 맞춘 의료 치료 #!"
+ },
+ "notification_headlines_tech_photocopiers_name": {
+  "en": "#b INSTANT COPIES REVOLUTIONIZE THE OFFICE #!",
+  "ko": "#b 즉석 복사, 사무실에 혁명을 일으키다 #!"
+ },
+ "notification_headlines_tech_predictive_logistics_name": {
+  "en": "#b GETTING SUPPLIES THERE BEFORE THEY'RE NEEDED #!",
+  "ko": "#b 필요해지기 전에 보급품을 보내다 #!"
+ },
+ "notification_headlines_tech_programmable_matter_name": {
+  "en": "#b SHAPE-SHIFTING MATERIALS NOW A REALITY #!",
+  "ko": "#b 모양을 바꾸는 소재, 현실이 되다 #!"
+ },
+ "notification_headlines_tech_quantum_communications_name": {
+  "en": "#b THE UNBREAKABLE CODE IS HERE #!",
+  "ko": "#b 깨지지 않는 암호의 등장 #!"
+ },
+ "notification_headlines_tech_quantum_computing_name": {
+  "en": "#b QUANTUM COMPUTERS TO SOLVE THE UNSOLVABLE #!",
+  "ko": "#b 양자 컴퓨터, 난제를 풀다 #!"
+ },
+ "notification_headlines_tech_quantum_materials_name": {
+  "en": "#b ENGINEERING MATTER AT THE QUANTUM LEVEL #!",
+  "ko": "#b 양자 수준에서 물질을 설계하다 #!"
+ },
+ "notification_headlines_tech_radar_name": {
+  "en": "#b UNSEEN EYE SPOTS ENEMY AIRCRAFT #!",
+  "ko": "#b 보이지 않는 눈, 적기를 포착하다 #!"
+ },
+ "notification_headlines_tech_reusable_rocketry_name": {
+  "en": "#b ROCKETS THAT CAN LAND THEMSELVES #!",
+  "ko": "#b 스스로 착륙하는 로켓 #!"
+ },
+ "notification_headlines_tech_robotics_name": {
+  "en": "#b ROBOTS NOW ON THE ASSEMBLY LINE #!",
+  "ko": "#b 조립 공정에 들어선 로봇 #!"
+ },
+ "notification_headlines_tech_rocketry_name": {
+  "en": "#b REACHING FOR THE HEAVENS AND BEYOND #!",
+  "ko": "#b 하늘과 그 너머를 향하여 #!"
+ },
+ "notification_headlines_tech_rural_electrification_name": {
+  "en": "#b LIGHTS COME TO THE COUNTRYSIDE #!",
+  "ko": "#b 농촌에 불빛이 들어오다 #!"
+ },
+ "notification_headlines_tech_second_wave_feminism_name": {
+  "en": "#b WOMEN'S LIBERATION MOVEMENT DEMANDS EQUALITY #!",
+  "ko": "#b 여성 해방 운동, 평등을 요구 #!"
+ },
+ "notification_headlines_tech_semiautomatic_rifle_name": {
+  "en": "#b MORE FIREPOWER FOR THE AVERAGE SOLDIER #!",
+  "ko": "#b 일반 병사에게 더 강한 화력 #!"
+ },
+ "notification_headlines_tech_sexual_revolution_name": {
+  "en": "#b TRADITIONAL VALUES CHALLENGED BY THE YOUTH #!",
+  "ko": "#b 젊은이들, 전통 가치에 도전 #!"
+ },
+ "notification_headlines_tech_space_based_solar_power_name": {
+  "en": "#b BEAMING ENERGY DOWN FROM ORBIT #!",
+  "ko": "#b 궤도에서 내려보내는 에너지 #!"
+ },
+ "notification_headlines_tech_space_colonization_name": {
+  "en": "#b HUMANITY'S NEXT FRONTIER: THE STARS #!",
+  "ko": "#b 인류의 다음 개척지: 별 #!"
+ },
+ "notification_headlines_tech_space_elevator_name": {
+  "en": "#b AN ELEVATOR TO THE STARS #!",
+  "ko": "#b 별로 가는 엘리베이터 #!"
+ },
+ "notification_headlines_tech_space_exploration_name": {
+  "en": "#b ONE SMALL STEP FOR A MAN... #!",
+  "ko": "#b 한 인간에게는 작은 한 걸음... #!"
+ },
+ "notification_headlines_tech_space_militarization_name": {
+  "en": "#b THE NEXT BATTLEFIELD IS SPACE #!",
+  "ko": "#b 다음 전장은 우주 #!"
+ },
+ "notification_headlines_tech_supersonic_aircraft_name": {
+  "en": "#b BREAKING THE SOUND BARRIER #!",
+  "ko": "#b 음속의 장벽을 돌파하다 #!"
+ },
+ "notification_headlines_tech_synthetic_biology_name": {
+  "en": "#b DESIGNING LIFE FROM SCRATCH #!",
+  "ko": "#b 생명을 백지에서 설계하다 #!"
+ },
+ "notification_headlines_tech_tactical_nuclear_weapons_name": {
+  "en": "#b BATTLEFIELD NUKES A DANGEROUS ESCALATION #!",
+  "ko": "#b 전장의 핵무기, 위험한 확전 #!"
+ },
+ "notification_headlines_tech_telepathic_communities_name": {
+  "en": "#b A COMMUNITY OF MINDS #!",
+  "ko": "#b 정신의 공동체 #!"
+ },
+ "notification_headlines_tech_television_broadcasting_name": {
+  "en": "#b BROADCASTING TO THE NATION #!",
+  "ko": "#b 전국을 향한 방송 #!"
+ },
+ "notification_headlines_tech_television_name": {
+  "en": "#b PICTURES IN YOUR LIVING ROOM #!",
+  "ko": "#b 거실에서 만나는 영상 #!"
+ },
+ "notification_headlines_tech_terrorism_and_anti_terrorism_name": {
+  "en": "#b A NEW KIND OF WARFARE #!",
+  "ko": "#b 새로운 유형의 전쟁 #!"
+ },
+ "notification_headlines_tech_universal_basic_income_name": {
+  "en": "#b A PAYCHECK FOR EVERYONE? #!",
+  "ko": "#b 모두에게 월급을? #!"
+ },
+ "notification_headlines_tech_virtual_reality_name": {
+  "en": "#b STEPPING INTO ANOTHER WORLD #!",
+  "ko": "#b 다른 세계로 들어서다 #!"
+ },
+ "notification_headlines_tech_wireless_internet_name": {
+  "en": "#b INTERNET WITHOUT THE WIRES #!",
+  "ko": "#b 선 없는 인터넷 #!"
+ },
+ "notification_headlines_tech_world_wide_web_name": {
+  "en": "#b 'WORLD WIDE WEB' CONNECTS THE GLOBE #!",
+  "ko": "#b '월드 와이드 웹', 지구를 잇다 #!"
+ },
+ "notification_homeland_created_name": {
+  "en": "Homeland Created",
+  "ko": "본토 생성"
+ },
+ "notification_homeland_removed_desc": {
+  "en": "The [SCOPE.sCulture('removal_culture').GetName] [concept_homeland] in [SCOPE.GetRootScope.GetState.GetName] has been removed.",
+  "ko": "[SCOPE.GetRootScope.GetState.GetName]에서 [SCOPE.sCulture('removal_culture').GetName] [concept_homeland]가 삭제되었습니다."
+ },
+ "notification_homeland_removed_name": {
+  "en": "Homeland Removed",
+  "ko": "본토 삭제"
+ },
+ "notification_industrial_nuke_succeeds_attacker_desc": {
+  "en": "Our [concept_nuclear_strike] on [SCOPE.sState('target_state').GetName] has been successful.",
+  "ko": "[SCOPE.sState('target_state').GetName]에 대한 우리의 [concept_nuclear_strike](이)가 성공했습니다."
+ },
+ "notification_industrial_nuke_succeeds_attacker_name": {
+  "en": "[concept_nuclear_strike] Successful",
+  "ko": "[concept_nuclear_strike] 성공"
+ },
+ "notification_industrial_nuke_succeeds_defender_desc": {
+  "en": "[SCOPE.sCountry('nd_current_strike_launcher').GetName] has struck [SCOPE.sState('target_state').GetName] with a [concept_nuclear_strike].",
+  "ko": "[SCOPE.sCountry('nd_current_strike_launcher').GetName](이)가 [SCOPE.sState('target_state').GetName]에 [concept_nuclear_strike](을)를 가했습니다."
+ },
+ "notification_industrial_nuke_succeeds_defender_name": {
+  "en": "[concept_nuclear_strike] Successful",
+  "ko": "[concept_nuclear_strike] 성공"
+ },
+ "notification_irr_cultural_ties_notice_name": {
+  "en": "Cultural Ties Funded",
+  "ko": "문화적 유대 자금 지원"
+ },
+ "notification_irr_overlord_allowed_cession_notice_name": {
+  "en": "Cession Allowed",
+  "ko": "할양 허용"
+ },
+ "notification_irr_overlord_compelled_cession_notice_name": {
+  "en": "Cession Compelled",
+  "ko": "할양 강제"
+ },
+ "notification_irr_overlord_forbade_cession_no_play_notice_name": {
+  "en": "Cession Forbidden",
+  "ko": "할양 금지"
+ },
+ "notification_irr_overlord_forbade_cession_notice_name": {
+  "en": "Cession Forbidden",
+  "ko": "할양 금지"
+ },
+ "notification_irr_overlord_let_refusal_stand_notice_name": {
+  "en": "Refusal Stands",
+  "ko": "거부 유지"
+ },
+ "notification_irr_play_against_subject_notice_name": {
+  "en": "A Play Against Our Subject",
+  "ko": "우리 종속국을 겨냥한 외교전"
+ },
+ "notification_iw_election_interference_confidence_name": {
+  "en": "Election Interference Detected",
+  "ko": "선거 개입 감지"
+ },
+ "notification_iw_operation_cancelled_desc": {
+  "en": "A cyber operation has been terminated.",
+  "ko": "사이버 작전이 종료되었습니다."
+ },
+ "notification_iw_operation_cancelled_name": {
+  "en": "Cyber Operation Canceled",
+  "ko": "사이버 작전 취소"
+ },
+ "notification_iw_operation_launched_name": {
+  "en": "Cyber Operation Launched",
+  "ko": "사이버 작전 개시"
+ },
+ "notification_nationalization_notice_name": {
+  "en": "Foreign Assets Nationalized",
+  "ko": "해외 자산 국유화"
+ },
+ "notification_nd_authority_bound_by_delivery_name": {
+  "en": "Launch Authority Returns to Central",
+  "ko": "발사 권한, 중앙으로 복귀"
+ },
+ "notification_nd_backing_ended_name": {
+  "en": "The Crisis We Backed Is Over",
+  "ko": "우리가 지지한 위기의 종결"
+ },
+ "notification_nd_backing_expired_name": {
+  "en": "The Demand We Backed Expired",
+  "ko": "우리가 지지한 요구의 만료"
+ },
+ "notification_nd_backing_joined_issuer_name": {
+  "en": "Our Demand Has a Backer",
+  "ko": "우리 요구에 대한 지지국"
+ },
+ "notification_nd_backing_joined_target_name": {
+  "en": "Another Power Backs the Threat",
+  "ko": "또 다른 국가가 위협을 지지"
+ },
+ "notification_nd_backing_lapsed_name": {
+  "en": "Our Backing Has Lapsed",
+  "ko": "우리의 지지 만료"
+ },
+ "notification_nd_backing_lost_name": {
+  "en": "The Demand We Backed Was Dropped",
+  "ko": "우리가 지지한 요구의 철회"
+ },
+ "notification_nd_backing_withdrawn_issuer_name": {
+  "en": "A Backer Withdraws",
+  "ko": "지지국의 철수"
+ },
+ "notification_nd_backing_won_name": {
+  "en": "The Demand We Backed Succeeded",
+  "ko": "우리가 지지한 요구의 관철"
+ },
+ "notification_nd_crisis_ultimatum_issued_name": {
+  "en": "A Nuclear Ultimatum",
+  "ko": "핵 최후통첩"
+ },
+ "notification_nd_crisis_warning_reported_name": {
+  "en": "A Nuclear Warning, Reported",
+  "ko": "핵 경고 보고"
+ },
+ "notification_nd_deploy_bar_enforced_name": {
+  "en": "Missile Defense Switched Off",
+  "ko": "미사일 방어 중단"
+ },
+ "notification_nd_doctrine_bound_by_law_name": {
+  "en": "Doctrine Bound by Law",
+  "ko": "법에 묶인 교리"
+ },
+ "notification_nd_exchange_war_failed_name": {
+  "en": "No War After the Exchange",
+  "ko": "핵 공방 뒤 전쟁 없음"
+ },
+ "notification_nd_high_alert_reminder_name": {
+  "en": "Forces Still on High Alert",
+  "ko": "여전히 고도 경계 태세"
+ },
+ "notification_nd_raze_foreign_assets_lost_name": {
+  "en": "Holdings Abroad Nationalized",
+  "ko": "해외 보유 사업 국유화"
+ },
+ "notification_sr_ebase_move_notice_name": {
+  "en": "Extraplanetary Mine Levels Moving",
+  "ko": "외계 광산 레벨 이전 중"
+ },
+ "notification_sr_fleet_arrived_ceres_notice_name": {
+  "en": "Fleet Arrived: $sr_loc_name_ceres$",
+  "ko": "함대 도착: $sr_loc_name_ceres$"
+ },
+ "notification_sr_fleet_arrived_earth_notice_name": {
+  "en": "Fleet Arrived: $sr_loc_name_earth$",
+  "ko": "함대 도착: $sr_loc_name_earth$"
+ },
+ "notification_sr_fleet_arrived_eris_notice_name": {
+  "en": "Fleet Arrived: $sr_loc_name_eris$",
+  "ko": "함대 도착: $sr_loc_name_eris$"
+ },
+ "notification_sr_fleet_arrived_haumea_notice_name": {
+  "en": "Fleet Arrived: $sr_loc_name_haumea$",
+  "ko": "함대 도착: $sr_loc_name_haumea$"
+ },
+ "notification_sr_fleet_arrived_hygiea_notice_name": {
+  "en": "Fleet Arrived: $sr_loc_name_hygiea$",
+  "ko": "함대 도착: $sr_loc_name_hygiea$"
+ },
+ "notification_sr_fleet_arrived_jupiter_notice_name": {
+  "en": "Fleet Arrived: $sr_loc_name_jupiter$",
+  "ko": "함대 도착: $sr_loc_name_jupiter$"
+ },
+ "notification_sr_fleet_arrived_makemake_notice_name": {
+  "en": "Fleet Arrived: $sr_loc_name_makemake$",
+  "ko": "함대 도착: $sr_loc_name_makemake$"
+ },
+ "notification_sr_fleet_arrived_mars_notice_name": {
+  "en": "Fleet Arrived: $sr_loc_name_mars$",
+  "ko": "함대 도착: $sr_loc_name_mars$"
+ },
+ "notification_sr_fleet_arrived_mercury_notice_name": {
+  "en": "Fleet Arrived: $sr_loc_name_mercury$",
+  "ko": "함대 도착: $sr_loc_name_mercury$"
+ },
+ "notification_sr_fleet_arrived_neptune_notice_name": {
+  "en": "Fleet Arrived: $sr_loc_name_neptune$",
+  "ko": "함대 도착: $sr_loc_name_neptune$"
+ },
+ "notification_sr_fleet_arrived_pallas_notice_name": {
+  "en": "Fleet Arrived: $sr_loc_name_pallas$",
+  "ko": "함대 도착: $sr_loc_name_pallas$"
+ },
+ "notification_sr_fleet_arrived_pluto_notice_name": {
+  "en": "Fleet Arrived: $sr_loc_name_pluto$",
+  "ko": "함대 도착: $sr_loc_name_pluto$"
+ },
+ "notification_sr_fleet_arrived_psyche_notice_name": {
+  "en": "Fleet Arrived: $sr_loc_name_psyche$",
+  "ko": "함대 도착: $sr_loc_name_psyche$"
+ },
+ "notification_sr_fleet_arrived_saturn_notice_name": {
+  "en": "Fleet Arrived: $sr_loc_name_saturn$",
+  "ko": "함대 도착: $sr_loc_name_saturn$"
+ },
+ "notification_sr_fleet_arrived_sedna_notice_name": {
+  "en": "Fleet Arrived: $sr_loc_name_sedna$",
+  "ko": "함대 도착: $sr_loc_name_sedna$"
+ },
+ "notification_sr_fleet_arrived_uranus_notice_name": {
+  "en": "Fleet Arrived: $sr_loc_name_uranus$",
+  "ko": "함대 도착: $sr_loc_name_uranus$"
+ },
+ "notification_sr_fleet_arrived_venus_notice_name": {
+  "en": "Fleet Arrived: $sr_loc_name_venus$",
+  "ko": "함대 도착: $sr_loc_name_venus$"
+ },
+ "notification_sr_fleet_arrived_vesta_notice_name": {
+  "en": "Fleet Arrived: $sr_loc_name_vesta$",
+  "ko": "함대 도착: $sr_loc_name_vesta$"
+ },
+ "notification_sr_space_command_dismantled_notice_name": {
+  "en": "Space Command Dismantled",
+  "ko": "우주 사령부 해체"
+ },
+ "notification_tactical_nuke_succeeds_attacker_desc": {
+  "en": "Our tactical [concept_nuclear_strike] on [SCOPE.sState('target_state').GetName] has been successful.",
+  "ko": "[SCOPE.sState('target_state').GetName]에 대한 우리의 전술 [concept_nuclear_strike](이)가 성공했습니다."
+ },
+ "notification_tactical_nuke_succeeds_attacker_name": {
+  "en": "Tactical [concept_nuclear_strike] Successful",
+  "ko": "전술 [concept_nuclear_strike] 성공"
+ },
+ "notification_te_antarctic_treaty_lapsed_notice_name": {
+  "en": "The Antarctic Treaty Lapses",
+  "ko": "남극 조약 실효"
+ },
+ "notification_te_cm_merge_complete_notice_name": {
+  "en": "A Culture Merge Completes",
+  "ko": "문화 통합 완료"
+ },
+ "notification_te_cm_merge_started_notice_name": {
+  "en": "A Culture Merge Begins",
+  "ko": "문화 통합 시작"
+ },
+ "notification_te_law_replaced_notice_name": {
+  "en": "A Law Replaced",
+  "ko": "법 교체"
+ },
+ "notification_te_mon_swap_repaid_notice_name": {
+  "en": "Swap Line Repaid",
+  "ko": "통화 스와프 상환"
+ },
+ "notification_te_mon_swap_settled_notice_name": {
+  "en": "Swap Line Called In",
+  "ko": "통화 스와프 상환 요구"
+ },
+ "notification_te_pa_bloodshed_name": {
+  "en": "Bloodshed at [SCOPE.sCompany('te_pa_note_firm').GetName]'s Works",
+  "ko": "[SCOPE.sCompany('te_pa_note_firm').GetName] 사업장의 유혈 사태"
+ },
+ "notification_te_pa_campaign_money_big_name": {
+  "en": "Firms Bankroll [SCOPE.sParty('te_pa_note_party').GetName]",
+  "ko": "회사들이 [SCOPE.sParty('te_pa_note_party').GetName]에 자금 지원"
+ },
+ "notification_te_pa_cn_basis_lost_name": {
+  "en": "[SCOPE.sCompany('te_pa_note_firm').GetName] Loses Its Legal Basis",
+  "ko": "[SCOPE.sCompany('te_pa_note_firm').GetName], 법적 근거 상실"
+ },
+ "notification_te_pa_defiance_name": {
+  "en": "[SCOPE.sCompany('te_pa_note_firm').GetName] Defies Us",
+  "ko": "[SCOPE.sCompany('te_pa_note_firm').GetName], 우리에게 저항"
+ },
+ "notification_te_pa_expel_declared_name": {
+  "en": "[SCOPE.sCompany('te_pa_note_firm').GetName] Faces Expulsion",
+  "ko": "[SCOPE.sCompany('te_pa_note_firm').GetName], 추방 위기"
+ },
+ "notification_te_pa_firm_big_name": {
+  "en": "[SCOPE.sCompany('te_pa_note_firm').GetName] Reaches Market Power [GetPlayer.MakeScope.ScriptValue('te_pa_big_power_points')|0]",
+  "ko": "[SCOPE.sCompany('te_pa_note_firm').GetName], 시장 지배력 [GetPlayer.MakeScope.ScriptValue('te_pa_big_power_points')|0] 도달"
+ },
+ "notification_te_pa_firm_failing_name": {
+  "en": "[SCOPE.sCompany('te_pa_note_firm').GetName] Is Failing",
+  "ko": "[SCOPE.sCompany('te_pa_note_firm').GetName], 도산 위기"
+ },
+ "notification_te_pa_foreign_move_name": {
+  "en": "A Move Abroad",
+  "ko": "해외 진출"
+ },
+ "notification_te_pa_fv_scandal_name": {
+  "en": "Money We Asked of [SCOPE.sCompany('te_pa_note_firm').GetName] Exposed",
+  "ko": "[SCOPE.sCompany('te_pa_note_firm').GetName]에 요청한 자금 폭로"
+ },
+ "notification_te_pa_gp_due_name": {
+  "en": "Protection Pledged to [SCOPE.sCompany('te_pa_note_firm').GetName] Falls Due",
+  "ko": "[SCOPE.sCompany('te_pa_note_firm').GetName]에 공약한 보호의 기한 도래"
+ },
+ "notification_te_pa_incident_name": {
+  "en": "An Incident in [SCOPE.sState('te_pa_note_state').GetName]",
+  "ko": "[SCOPE.sState('te_pa_note_state').GetName]의 사건"
+ },
+ "notification_te_pa_labor_case_lost_name": {
+  "en": "[SCOPE.sCompany('te_pa_note_firm').GetName] Wins Its Labor Case",
+  "ko": "[SCOPE.sCompany('te_pa_note_firm').GetName], 노동 소송 승소"
+ },
+ "notification_te_pa_labor_case_won_name": {
+  "en": "[SCOPE.sCompany('te_pa_note_firm').GetName] Loses Its Labor Case",
+  "ko": "[SCOPE.sCompany('te_pa_note_firm').GetName], 노동 소송 패소"
+ },
+ "notification_te_pa_move_declared_name": {
+  "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] Petitions the Government",
+  "ko": "[SCOPE.sCompany('te_pa_mv_firm').GetName], 정부에 청원"
+ },
+ "notification_te_pa_move_doc_answered_name": {
+  "en": "The Doctrine Answers [SCOPE.sCompany('te_pa_mv_firm').GetName]",
+  "ko": "교리에 따라 [SCOPE.sCompany('te_pa_mv_firm').GetName]에 답변"
+ },
+ "notification_te_pa_org_assn_failed_name": {
+  "en": "An Attempt on the Head of [SCOPE.sCompany('te_pa_note_firm').GetName]",
+  "ko": "[SCOPE.sCompany('te_pa_note_firm').GetName] 수장 암살 미수"
+ },
+ "notification_te_pa_org_assn_known_name": {
+  "en": "[SCOPE.sCompany('te_pa_note_firm').GetName]: Its Head Killed",
+  "ko": "[SCOPE.sCompany('te_pa_note_firm').GetName]: 수장 피살"
+ },
+ "notification_te_pa_org_assn_lead_failed_name": {
+  "en": "An Attempt on a Group's Leader",
+  "ko": "단체 지도자 암살 미수"
+ },
+ "notification_te_pa_org_assn_lead_known_name": {
+  "en": "A Group's Leader Killed",
+  "ko": "단체 지도자 피살"
+ },
+ "notification_te_pa_org_assn_lead_unknown_name": {
+  "en": "A Group's Leader Killed",
+  "ko": "단체 지도자 피살"
+ },
+ "notification_te_pa_org_assn_unknown_name": {
+  "en": "[SCOPE.sCompany('te_pa_note_firm').GetName]: Its Head Killed",
+  "ko": "[SCOPE.sCompany('te_pa_note_firm').GetName]: 수장 피살"
+ },
+ "notification_te_pa_org_assn_voice_failed_name": {
+  "en": "An Attempt on an Organization's Leader",
+  "ko": "조직 지도자 암살 미수"
+ },
+ "notification_te_pa_org_assn_voice_known_name": {
+  "en": "An Organization's Leader Killed",
+  "ko": "조직 지도자 피살"
+ },
+ "notification_te_pa_org_assn_voice_unknown_name": {
+  "en": "An Organization's Leader Killed",
+  "ko": "조직 지도자 피살"
+ },
+ "notification_te_pa_org_attack_known_name": {
+  "en": "[SCOPE.sState('te_pa_note_state').GetName]: Armed Attacks",
+  "ko": "[SCOPE.sState('te_pa_note_state').GetName]: 무장 공격"
+ },
+ "notification_te_pa_org_attack_unknown_name": {
+  "en": "[SCOPE.sState('te_pa_note_state').GetName]: Armed Attacks",
+  "ko": "[SCOPE.sState('te_pa_note_state').GetName]: 무장 공격"
+ },
+ "notification_te_pa_org_cboy_name": {
+  "en": "[SCOPE.sState('te_pa_note_state').GetName]: Concession Boycotted",
+  "ko": "[SCOPE.sState('te_pa_note_state').GetName]: 이권 불매 운동"
+ },
+ "notification_te_pa_org_cm_scandal_name": {
+  "en": "Money We Asked of the [GetPlayer.GetCustom('te_pa_org_name_cn')] Exposed",
+  "ko": "[GetPlayer.GetCustom('te_pa_org_name_cn')]에 요청한 자금 폭로"
+ },
+ "notification_te_pa_org_csab_known_name": {
+  "en": "[SCOPE.sState('te_pa_note_state').GetName]: Concession Sabotaged",
+  "ko": "[SCOPE.sState('te_pa_note_state').GetName]: 이권 파괴 공작"
+ },
+ "notification_te_pa_org_csab_unknown_name": {
+  "en": "[SCOPE.sState('te_pa_note_state').GetName]: Concession Sabotaged",
+  "ko": "[SCOPE.sState('te_pa_note_state').GetName]: 이권 파괴 공작"
+ },
+ "notification_te_pa_org_disobey_known_name": {
+  "en": "[SCOPE.sState('te_pa_note_state').GetName]: Tax Refusal",
+  "ko": "[SCOPE.sState('te_pa_note_state').GetName]: 납세 거부"
+ },
+ "notification_te_pa_org_disobey_unknown_name": {
+  "en": "[SCOPE.sState('te_pa_note_state').GetName]: Tax Refusal",
+  "ko": "[SCOPE.sState('te_pa_note_state').GetName]: 납세 거부"
+ },
+ "notification_te_pa_org_expr_known_name": {
+  "en": "The Treasury Robbed",
+  "ko": "국고 강탈"
+ },
+ "notification_te_pa_org_expr_unknown_name": {
+  "en": "The Treasury Robbed",
+  "ko": "국고 강탈"
+ },
+ "notification_te_pa_org_infra_known_name": {
+  "en": "[SCOPE.sState('te_pa_note_state').GetName]: Sabotage",
+  "ko": "[SCOPE.sState('te_pa_note_state').GetName]: 파괴 공작"
+ },
+ "notification_te_pa_org_infra_unknown_name": {
+  "en": "[SCOPE.sState('te_pa_note_state').GetName]: Sabotage",
+  "ko": "[SCOPE.sState('te_pa_note_state').GetName]: 파괴 공작"
+ },
+ "notification_te_pa_org_parallel_known_name": {
+  "en": "[SCOPE.sState('te_pa_note_state').GetName]: Parallel Administration",
+  "ko": "[SCOPE.sState('te_pa_note_state').GetName]: 병행 행정"
+ },
+ "notification_te_pa_org_parallel_unknown_name": {
+  "en": "[SCOPE.sState('te_pa_note_state').GetName]: Parallel Administration",
+  "ko": "[SCOPE.sState('te_pa_note_state').GetName]: 병행 행정"
+ },
+ "notification_te_pa_org_pl_broken_name": {
+  "en": "[GetPlayer.GetCustom('te_pa_org_name_cn')]: Our Pledge Broken",
+  "ko": "[GetPlayer.GetCustom('te_pa_org_name_cn')]: 우리의 공약 파기"
+ },
+ "notification_te_pa_org_pt_declared_name": {
+  "en": "[GetPlayer.GetCustom('te_pa_org_name_cn')]: A Petition",
+  "ko": "[GetPlayer.GetCustom('te_pa_org_name_cn')]: 청원"
+ },
+ "notification_te_pa_org_rl_disobey_name": {
+  "en": "[SCOPE.sState('te_pa_note_state').GetName]: Tax Strike",
+  "ko": "[SCOPE.sState('te_pa_note_state').GetName]: 조세 파업"
+ },
+ "notification_te_pa_org_sabotage_known_name": {
+  "en": "Sabotage at [SCOPE.sCompany('te_pa_note_firm').GetName]",
+  "ko": "[SCOPE.sCompany('te_pa_note_firm').GetName]의 파괴 공작 피해"
+ },
+ "notification_te_pa_org_sabotage_unknown_name": {
+  "en": "Sabotage at [SCOPE.sCompany('te_pa_note_firm').GetName]",
+  "ko": "[SCOPE.sCompany('te_pa_note_firm').GetName]의 파괴 공작 피해"
+ },
+ "notification_te_pa_org_slot_lost_name": {
+  "en": "[SCOPE.sPoliticalMovement('te_pa_note_mv').GetName]: Its Organization Disbands",
+  "ko": "[SCOPE.sPoliticalMovement('te_pa_note_mv').GetName]: 조직 해산"
+ },
+ "notification_te_pa_org_stage_down_name": {
+  "en": "[SCOPE.sPoliticalMovement('te_pa_note_mv').GetName]: Its Organization Steps Back",
+  "ko": "[SCOPE.sPoliticalMovement('te_pa_note_mv').GetName]: 조직의 후퇴"
+ },
+ "notification_te_pa_org_stage_up_name": {
+  "en": "[SCOPE.sPoliticalMovement('te_pa_note_mv').GetName]: Its Organization Hardens",
+  "ko": "[SCOPE.sPoliticalMovement('te_pa_note_mv').GetName]: 조직의 강경화"
+ },
+ "notification_te_pa_osa_em_lapsed_name": {
+  "en": "Emergency Measures Lapse",
+  "ko": "비상 조치 만료"
+ },
+ "notification_te_pa_osa_terms_no_name": {
+  "en": "[SCOPE.sPoliticalMovement('te_pa_note_mv').GetName]: Our Terms Refused",
+  "ko": "[SCOPE.sPoliticalMovement('te_pa_note_mv').GetName]: 우리 조건 거부"
+ },
+ "notification_te_pa_osa_terms_yes_name": {
+  "en": "[SCOPE.sPoliticalMovement('te_pa_note_mv').GetName]: Our Terms Accepted",
+  "ko": "[SCOPE.sPoliticalMovement('te_pa_note_mv').GetName]: 우리 조건 수락"
+ },
+ "notification_te_pa_osa_verdict_lost_name": {
+  "en": "[SCOPE.sPoliticalMovement('te_pa_note_mv').GetName]: Its Leaders Acquitted",
+  "ko": "[SCOPE.sPoliticalMovement('te_pa_note_mv').GetName]: 지도부 무죄 판결"
+ },
+ "notification_te_pa_osa_verdict_won_name": {
+  "en": "[SCOPE.sPoliticalMovement('te_pa_note_mv').GetName]: Its Leaders Convicted",
+  "ko": "[SCOPE.sPoliticalMovement('te_pa_note_mv').GetName]: 지도부 유죄 판결"
+ },
+ "notification_te_pa_play_pressed_name": {
+  "en": "[SCOPE.sCountry('te_pa_note_home').GetName] Acts over [SCOPE.sState('te_pa_note_state').GetName]",
+  "ko": "[SCOPE.sCountry('te_pa_note_home').GetName], [SCOPE.sState('te_pa_note_state').GetName] 문제로 행동"
+ },
+ "notification_te_pa_pledge_broken_abroad_name": {
+  "en": "Our Pledge to [SCOPE.sCompany('te_pa_note_firm').GetName] Broken",
+  "ko": "[SCOPE.sCompany('te_pa_note_firm').GetName]에 대한 우리의 공약 파기"
+ },
+ "notification_te_pa_pledge_broken_name": {
+  "en": "A Pledge to [SCOPE.sCompany('te_pa_note_firm').GetName] Broken",
+  "ko": "[SCOPE.sCompany('te_pa_note_firm').GetName]에 대한 공약 파기"
+ },
+ "notification_te_pa_pledge_due_name": {
+  "en": "A Pledge to [SCOPE.sCompany('te_pa_note_firm').GetName] Falls Due",
+  "ko": "[SCOPE.sCompany('te_pa_note_firm').GetName]에 대한 공약의 기한 도래"
+ },
+ "notification_te_pa_pv_counter_note_name": {
+  "en": "[SCOPE.sPoliticalMovement('te_pa_note_mv').GetName]: Turned Toward Revolt",
+  "ko": "[SCOPE.sPoliticalMovement('te_pa_note_mv').GetName]: 봉기로 선회"
+ },
+ "notification_te_pa_pv_neg_short_name": {
+  "en": "[SCOPE.sCompany('te_pa_note_firm').GetName]: Favor Running Short",
+  "ko": "[SCOPE.sCompany('te_pa_note_firm').GetName]: 호의 부족"
+ },
+ "notification_te_pa_pv_neg_short_org_name": {
+  "en": "The [GetPlayer.GetCustom('te_pa_org_name_cn')]: Favor Running Short",
+  "ko": "[GetPlayer.GetCustom('te_pa_org_name_cn')]: 호의 부족"
+ },
+ "notification_te_pa_rights_broken_name": {
+  "en": "Rights Pledged to [SCOPE.sCompany('te_pa_note_firm').GetName] Not Obtained",
+  "ko": "[SCOPE.sCompany('te_pa_note_firm').GetName]에 공약한 권리 확보 실패"
+ },
+ "notification_te_pa_rights_due_name": {
+  "en": "Rights Pledged to [SCOPE.sCompany('te_pa_note_firm').GetName] Fall Due",
+  "ko": "[SCOPE.sCompany('te_pa_note_firm').GetName]에 공약한 권리의 기한 도래"
+ },
+ "notification_te_pb_regime_swapped_name": {
+  "en": "Bloc Principle Follows the New Government",
+  "ko": "블록 원칙, 새 정부를 따름"
+ },
+ "notification_te_seabed_basin_full_notice_arctic_name": {
+  "en": "The $te_seabed_basin_arctic$ Ocean Is Fully Licensed",
+  "ko": "$te_seabed_basin_arctic$ 허가 구역 소진"
+ },
+ "notification_te_seabed_basin_full_notice_atlantic_name": {
+  "en": "The $te_seabed_basin_atlantic$ Ocean Is Fully Licensed",
+  "ko": "$te_seabed_basin_atlantic$ 허가 구역 소진"
+ },
+ "notification_te_seabed_basin_full_notice_indian_name": {
+  "en": "The $te_seabed_basin_indian$ Ocean Is Fully Licensed",
+  "ko": "$te_seabed_basin_indian$ 허가 구역 소진"
+ },
+ "notification_te_seabed_basin_full_notice_pacific_name": {
+  "en": "The $te_seabed_basin_pacific$ Ocean Is Fully Licensed",
+  "ko": "$te_seabed_basin_pacific$ 허가 구역 소진"
+ },
+ "notification_te_seabed_basin_full_notice_southern_name": {
+  "en": "The $te_seabed_basin_southern$ Ocean Is Fully Licensed",
+  "ko": "$te_seabed_basin_southern$ 허가 구역 소진"
+ },
+ "notification_te_seabed_new_claimant_notice_arctic_name": {
+  "en": "A New Claimant in the $te_seabed_basin_arctic$ Ocean",
+  "ko": "$te_seabed_basin_arctic$의 새 권리 주장국"
+ },
+ "notification_te_seabed_new_claimant_notice_atlantic_name": {
+  "en": "A New Claimant in the $te_seabed_basin_atlantic$ Ocean",
+  "ko": "$te_seabed_basin_atlantic$의 새 권리 주장국"
+ },
+ "notification_te_seabed_new_claimant_notice_indian_name": {
+  "en": "A New Claimant in the $te_seabed_basin_indian$ Ocean",
+  "ko": "$te_seabed_basin_indian$의 새 권리 주장국"
+ },
+ "notification_te_seabed_new_claimant_notice_pacific_name": {
+  "en": "A New Claimant in the $te_seabed_basin_pacific$ Ocean",
+  "ko": "$te_seabed_basin_pacific$의 새 권리 주장국"
+ },
+ "notification_te_seabed_new_claimant_notice_southern_name": {
+  "en": "A New Claimant in the $te_seabed_basin_southern$ Ocean",
+  "ko": "$te_seabed_basin_southern$의 새 권리 주장국"
+ },
+ "notification_te_seabed_regime_open_notice_name": {
+  "en": "The Seabed Is Open",
+  "ko": "해저 개방"
+ },
+ "notification_te_seabed_regime_scramble_notice_name": {
+  "en": "A Scramble for the Seabed",
+  "ko": "해저 쟁탈전"
+ },
+ "notification_un_arms_embargo_lifted_notice_name": {
+  "en": "The Arms Embargo Ends",
+  "ko": "무기 금수 조치 종료"
+ },
+ "notification_un_article_19_notice_name": {
+  "en": "Article 19: Our Vote Is Lost",
+  "ko": "제19조: 투표권 상실"
+ },
+ "notification_un_bloc_vacuum_notice_name": {
+  "en": "Blocs Fill the Vacuum",
+  "ko": "블록이 공백을 메우다"
+ },
+ "notification_un_charter_reform_ripe_notice_name": {
+  "en": "The Charter Has Been Outgrown",
+  "ko": "시대에 뒤처진 헌장"
+ },
+ "notification_un_conference_opened_notice_name": {
+  "en": "A Founding Conference",
+  "ko": "창립 회의"
+ },
+ "notification_un_court_bar_notice_name": {
+  "en": "A Claim the Court Struck Down",
+  "ko": "법원이 기각한 영유권 주장"
+ },
+ "notification_un_credentials_restored_notice_name": {
+  "en": "Our Credentials Are Restored",
+  "ko": "우리의 신임장 회복"
+ },
+ "notification_un_credentials_suspended_notice_name": {
+  "en": "Our Credentials Are Suspended",
+  "ko": "우리의 신임장 정지"
+ },
+ "notification_un_crisis_closed_notice_name": {
+  "en": "The UN Crisis Has Passed",
+  "ko": "유엔 위기 해소"
+ },
+ "notification_un_crisis_opened_notice_name": {
+  "en": "The United Nations in Crisis",
+  "ko": "위기의 국제 연합"
+ },
+ "notification_un_decolonization_pressure_notice_name": {
+  "en": "The Decolonization Declaration",
+  "ko": "탈식민 선언"
+ },
+ "notification_un_dev_fund_contribution_lapsed_notice_name": {
+  "en": "Development Programs Contribution Ended",
+  "ko": "개발 사업 분담금 종료"
+ },
+ "notification_un_dissolution_vacuum_notice_name": {
+  "en": "The Blocs After the United Nations",
+  "ko": "국제 연합 이후의 블록"
+ },
+ "notification_un_floor_open_notice_name": {
+  "en": "The Floor Is Open",
+  "ko": "발언 개시"
+ },
+ "notification_un_food_reserve_empty_notice_name": {
+  "en": "The World Food Reserve Is Empty",
+  "ko": "세계 식량 비축 고갈"
+ },
+ "notification_un_food_reserve_relief_notice_name": {
+  "en": "Grain from the World Food Reserve",
+  "ko": "세계 식량 비축의 곡물"
+ },
+ "notification_un_force_war_goal_struck_notice_name": {
+  "en": "A War Goal Struck",
+  "ko": "전쟁 목표 삭제"
+ },
+ "notification_un_headquarters_host_notice_name": {
+  "en": "The UN Headquarters Comes to Us",
+  "ko": "유엔 본부 유치"
+ },
+ "notification_un_humanitarian_token_received_name": {
+  "en": "Humanitarian Assistance Received",
+  "ko": "인도적 지원 수령"
+ },
+ "notification_un_league_becomes_un_notice_name": {
+  "en": "The League Becomes the United Nations",
+  "ko": "국제 연맹, 국제 연합이 되다"
+ },
+ "notification_un_mission_aid_failed_notice_name": {
+  "en": "A UN Aid Mission Fails",
+  "ko": "유엔 구호 임무 실패"
+ },
+ "notification_un_mission_aid_succeeded_notice_name": {
+  "en": "A UN Aid Mission Accomplished",
+  "ko": "유엔 구호 임무 완수"
+ },
+ "notification_un_mission_electoral_failed_notice_name": {
+  "en": "UN Electoral Observers Withdrawn",
+  "ko": "유엔 선거 참관단 철수"
+ },
+ "notification_un_mission_electoral_lapsed_notice_name": {
+  "en": "UN Electoral Observers Go Home",
+  "ko": "유엔 선거 참관단 귀환"
+ },
+ "notification_un_mission_electoral_succeeded_notice_name": {
+  "en": "An Election Observed",
+  "ko": "선거 감시 완료"
+ },
+ "notification_un_mission_lapsed_notice_name": {
+  "en": "A UN Mission Ends",
+  "ko": "유엔 임무 종료"
+ },
+ "notification_un_mission_opened_notice_name": {
+  "en": "A UN Mission Arrives",
+  "ko": "유엔 임무단 도착"
+ },
+ "notification_un_mission_peacekeeping_failed_notice_name": {
+  "en": "A UN Peacekeeping Mission Fails",
+  "ko": "유엔 평화유지 임무 실패"
+ },
+ "notification_un_mission_peacekeeping_succeeded_notice_name": {
+  "en": "A UN Peacekeeping Mission Accomplished",
+  "ko": "유엔 평화유지 임무 완수"
+ },
+ "notification_un_mission_reinforced_notice_name": {
+  "en": "A UN Mission Reinforced",
+  "ko": "유엔 임무단 증원"
+ },
+ "notification_un_mission_stabilisation_failed_notice_name": {
+  "en": "A UN Stabilization Mission Fails",
+  "ko": "유엔 안정화 임무 실패"
+ },
+ "notification_un_mission_stabilisation_succeeded_notice_name": {
+  "en": "A UN Stabilization Mission Accomplished",
+  "ko": "유엔 안정화 임무 완수"
+ },
+ "notification_un_mission_withdrawn_notice_name": {
+  "en": "A UN Contingent Goes Home",
+  "ko": "유엔 파견대 귀환"
+ },
+ "notification_un_permanent_seat_granted_notice_name": {
+  "en": "A Permanent Seat",
+  "ko": "상임이사국 의석"
+ },
+ "notification_un_representation_restored_notice_name": {
+  "en": "Our UN Representation Is Restored",
+  "ko": "우리의 유엔 대표권 회복"
+ },
+ "notification_un_representation_suspended_notice_name": {
+  "en": "Our UN Representation Is Suspended",
+  "ko": "우리의 유엔 대표권 정지"
+ },
+ "notification_un_sanctions_lapsed_notice_name": {
+  "en": "The Sanctions on Us Lapse",
+  "ko": "우리에 대한 제재 만료"
+ },
+ "notification_un_tariff_retaliation_received_name": {
+  "en": "Tariffs Imposed on Us",
+  "ko": "우리에게 관세 부과"
+ },
+ "notification_un_trade_arbitration_received_name": {
+  "en": "Dispute Sent to Arbitration",
+  "ko": "분쟁, 중재에 회부"
+ },
+ "notification_un_trade_deal_received_name": {
+  "en": "Trade Concessions Offered",
+  "ko": "무역 양허 제안"
+ },
+ "notification_un_war_surcharge_notice_name": {
+  "en": "A War Without a Mandate",
+  "ko": "위임 없는 전쟁"
+ },
+ "notification_wonder_construction_complete_antimatter_facility_name": {
+  "en": "Antimatter Containment Facility Completed",
+  "ko": "반물질 격납 시설 완공"
+ },
+ "notification_wonder_construction_complete_consciousness_network_name": {
+  "en": "Consciousness Network Completed",
+  "ko": "의식 네트워크 완공"
+ },
+ "notification_wonder_construction_complete_mind_upload_nexus_name": {
+  "en": "Mind Upload Nexus Completed",
+  "ko": "정신 업로드 중추 완공"
+ },
+ "notification_wonder_construction_complete_nanofabrication_center_name": {
+  "en": "Nanofabrication Center Completed",
+  "ko": "나노 제조 센터 완공"
+ },
+ "notification_wonder_construction_complete_orbital_battlestation_name": {
+  "en": "Orbital Battlestation Completed",
+  "ko": "궤도 전투 기지 완공"
+ },
+ "notification_wonder_construction_complete_solar_collector_name": {
+  "en": "Orbital Solar Collector Completed",
+  "ko": "궤도 태양광 집광기 완공"
+ },
+ "notification_wonder_construction_complete_space_elevator_name": {
+  "en": "Space Elevator Completed",
+  "ko": "우주 엘리베이터 완공"
+ }
+}

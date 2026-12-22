@@ -1,0 +1,14 @@
+{
+ "mobilization_option_air_transport": {
+  "en": "Air Transport",
+  "ko": "항공 수송"
+ },
+ "mobilization_option_medevac_helicopters": {
+  "en": "Medevac Helicopters",
+  "ko": "의무 후송 헬리콥터"
+ },
+ "mobilization_option_space_transport": {
+  "en": "Space Transport",
+  "ko": "우주 수송"
+ }
+}

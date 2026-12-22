@@ -1,0 +1,78 @@
+{
+ "movement_anti_war": {
+  "en": "Anti-War Movement",
+  "ko": "반전 운동"
+ },
+ "movement_anti_war_short": {
+  "en": "Anti-War",
+  "ko": "반전"
+ },
+ "movement_civil_rights": {
+  "en": "Civil Rights Movement",
+  "ko": "민권 운동"
+ },
+ "movement_civil_rights_short": {
+  "en": "Civil Rights",
+  "ko": "시민권"
+ },
+ "movement_crushed_assimilation_drive_modifier": {
+  "en": "Assimilation Drive",
+  "ko": "융화 강행"
+ },
+ "movement_crushed_expulsion_modifier": {
+  "en": "Minority Expulsion Program",
+  "ko": "소수 집단 추방 계획"
+ },
+ "movement_crushed_order_restored_modifier": {
+  "en": "Order Restored",
+  "ko": "질서 회복"
+ },
+ "movement_crushed_political_suppression_modifier": {
+  "en": "Political Suppression of Minorities",
+  "ko": "소수 집단 정치 탄압"
+ },
+ "movement_crushed_segregation_enforced_modifier": {
+  "en": "Segregation Enforced",
+  "ko": "분리 정책 강제"
+ },
+ "movement_environmental": {
+  "en": "Environmental Movement",
+  "ko": "환경 운동"
+ },
+ "movement_environmental_name": {
+  "en": "Environmental Movement",
+  "ko": "환경 운동"
+ },
+ "movement_environmental_short": {
+  "en": "Environmentalist",
+  "ko": "환경주의"
+ },
+ "movement_pan_religious": {
+  "en": "Pan-Religious Movement",
+  "ko": "범종교 운동"
+ },
+ "movement_pan_religious_name": {
+  "en": "Pan-[RELIGION.GetNameNoFormatting] Movement",
+  "ko": "범[RELIGION.GetNameNoFormatting] 운동"
+ },
+ "movement_pan_religious_short": {
+  "en": "Pan-Religious",
+  "ko": "범종교주의"
+ },
+ "movement_technocratic": {
+  "en": "Technocratic Movement",
+  "ko": "기술관료주의 운동"
+ },
+ "movement_technocratic_short": {
+  "en": "Technocratic",
+  "ko": "기술관료주의"
+ },
+ "movement_transhumanist": {
+  "en": "Transhumanist Movement",
+  "ko": "트랜스휴머니즘 운동"
+ },
+ "movement_transhumanist_short": {
+  "en": "Transhumanist",
+  "ko": "트랜스휴머니즘"
+ }
+}

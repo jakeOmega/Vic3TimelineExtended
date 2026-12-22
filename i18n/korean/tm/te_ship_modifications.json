@@ -1,0 +1,242 @@
+{
+ "ship_mod_arsenal_ship_armor_high": {
+  "en": "Heavy Composite Plate",
+  "ko": "중량 복합 장갑판"
+ },
+ "ship_mod_arsenal_ship_armor_light": {
+  "en": "Composite Plate",
+  "ko": "복합 장갑판"
+ },
+ "ship_mod_arsenal_ship_armor_medium": {
+  "en": "Reinforced Composite",
+  "ko": "강화 복합 장갑"
+ },
+ "ship_mod_arsenal_ship_guns_high": {
+  "en": "Saturated VLS Cells",
+  "ko": "포화 VLS 셀"
+ },
+ "ship_mod_arsenal_ship_guns_light": {
+  "en": "Standard VLS Cells",
+  "ko": "표준 VLS 셀"
+ },
+ "ship_mod_arsenal_ship_guns_medium": {
+  "en": "Expanded VLS Cells",
+  "ko": "확장 VLS 셀"
+ },
+ "ship_mod_arsenal_ship_propulsion_high": {
+  "en": "Heavy Integrated Drive",
+  "ko": "대형 통합 추진기"
+ },
+ "ship_mod_arsenal_ship_propulsion_light": {
+  "en": "Diesel-Gas Turbine",
+  "ko": "디젤-가스 터빈"
+ },
+ "ship_mod_arsenal_ship_propulsion_medium": {
+  "en": "Combined Diesel-Electric",
+  "ko": "디젤-전기 복합 추진"
+ },
+ "ship_mod_arsenal_ship_range_high": {
+  "en": "Strategic Magazines",
+  "ko": "전략 탄약고"
+ },
+ "ship_mod_arsenal_ship_range_light": {
+  "en": "Tactical Magazines",
+  "ko": "전술 탄약고"
+ },
+ "ship_mod_arsenal_ship_range_medium": {
+  "en": "Operational Magazines",
+  "ko": "작전 탄약고"
+ },
+ "ship_mod_expeditionary_sea_base_armor_high": {
+  "en": "Hardened Mission Hull",
+  "ko": "강화 임무 선체"
+ },
+ "ship_mod_expeditionary_sea_base_armor_light": {
+  "en": "Standard Mercantile Hull",
+  "ko": "표준 상선 선체"
+ },
+ "ship_mod_expeditionary_sea_base_armor_medium": {
+  "en": "Reinforced Auxiliary Hull",
+  "ko": "보강 지원함 선체"
+ },
+ "ship_mod_expeditionary_sea_base_guns_high": {
+  "en": "Heavy Defensive Battery",
+  "ko": "중량 방어 포대"
+ },
+ "ship_mod_expeditionary_sea_base_guns_light": {
+  "en": "Defensive Battery",
+  "ko": "방어 포대"
+ },
+ "ship_mod_expeditionary_sea_base_guns_medium": {
+  "en": "Multi-Role Battery",
+  "ko": "다목적 포대"
+ },
+ "ship_mod_expeditionary_sea_base_propulsion_high": {
+  "en": "Heavy Cruising Drive",
+  "ko": "대형 순항 추진기"
+ },
+ "ship_mod_expeditionary_sea_base_propulsion_light": {
+  "en": "Cruising Drive",
+  "ko": "순항 추진기"
+ },
+ "ship_mod_expeditionary_sea_base_propulsion_medium": {
+  "en": "Sustained Cruising Drive",
+  "ko": "지속 순항 추진기"
+ },
+ "ship_mod_expeditionary_sea_base_range_high": {
+  "en": "Theater Logistics",
+  "ko": "전구 병참"
+ },
+ "ship_mod_expeditionary_sea_base_range_light": {
+  "en": "Forward Logistics",
+  "ko": "전진 병참"
+ },
+ "ship_mod_expeditionary_sea_base_range_medium": {
+  "en": "Sustained Logistics",
+  "ko": "지속 병참"
+ },
+ "ship_mod_guided_missile_ship_armor_high": {
+  "en": "Hardened Combatant Hull",
+  "ko": "강화 전투함 선체"
+ },
+ "ship_mod_guided_missile_ship_armor_light": {
+  "en": "Standard Naval Hull",
+  "ko": "표준 군함 선체"
+ },
+ "ship_mod_guided_missile_ship_armor_medium": {
+  "en": "Reinforced Composite Hull",
+  "ko": "강화 복합재 선체"
+ },
+ "ship_mod_guided_missile_ship_guns_high": {
+  "en": "Saturated Missile Battery",
+  "ko": "포화 미사일 포대"
+ },
+ "ship_mod_guided_missile_ship_guns_light": {
+  "en": "Single Missile Battery",
+  "ko": "단일 미사일 포대"
+ },
+ "ship_mod_guided_missile_ship_guns_medium": {
+  "en": "Twin Missile Battery",
+  "ko": "2연장 미사일 포대"
+ },
+ "ship_mod_guided_missile_ship_propulsion_high": {
+  "en": "Combined-Cycle Drive",
+  "ko": "복합 사이클 추진"
+ },
+ "ship_mod_guided_missile_ship_propulsion_light": {
+  "en": "Diesel-Electric Drive",
+  "ko": "디젤-전기 구동"
+ },
+ "ship_mod_guided_missile_ship_propulsion_medium": {
+  "en": "Gas Turbine Drive",
+  "ko": "가스 터빈 추진"
+ },
+ "ship_mod_guided_missile_ship_range_high": {
+  "en": "Theater Magazines",
+  "ko": "전구 탄약고"
+ },
+ "ship_mod_guided_missile_ship_range_light": {
+  "en": "Standard Magazines",
+  "ko": "표준 탄약고"
+ },
+ "ship_mod_guided_missile_ship_range_medium": {
+  "en": "Extended Magazines",
+  "ko": "확장 탄약고"
+ },
+ "ship_mod_hypersonic_missile_platform_armor_high": {
+  "en": "Plasma Defense Hull",
+  "ko": "플라스마 방어 선체"
+ },
+ "ship_mod_hypersonic_missile_platform_armor_light": {
+  "en": "Stealthed Composite Hull",
+  "ko": "스텔스 복합재 선체"
+ },
+ "ship_mod_hypersonic_missile_platform_armor_medium": {
+  "en": "Energetic Reactive Plating",
+  "ko": "에너지 반응 장갑"
+ },
+ "ship_mod_hypersonic_missile_platform_guns_high": {
+  "en": "Heavy MaRV Salvo",
+  "ko": "대형 MaRV 일제 사격"
+ },
+ "ship_mod_hypersonic_missile_platform_guns_light": {
+  "en": "Single Hypersonic Salvo",
+  "ko": "단일 극초음속 일제 사격"
+ },
+ "ship_mod_hypersonic_missile_platform_guns_medium": {
+  "en": "Dual-Mode Salvo Battery",
+  "ko": "이중 모드 일제 사격 포대"
+ },
+ "ship_mod_hypersonic_missile_platform_propulsion_high": {
+  "en": "Superconducting Magnetic Drive",
+  "ko": "초전도 자기 추진"
+ },
+ "ship_mod_hypersonic_missile_platform_propulsion_light": {
+  "en": "Combined-Cycle Drive",
+  "ko": "복합 사이클 추진"
+ },
+ "ship_mod_hypersonic_missile_platform_propulsion_medium": {
+  "en": "Integrated Electric Propulsion",
+  "ko": "통합 전기 추진"
+ },
+ "ship_mod_hypersonic_missile_platform_range_high": {
+  "en": "Global Strike Range",
+  "ko": "전 지구 타격 사거리"
+ },
+ "ship_mod_hypersonic_missile_platform_range_light": {
+  "en": "Theater Strike Range",
+  "ko": "전구 타격 사거리"
+ },
+ "ship_mod_hypersonic_missile_platform_range_medium": {
+  "en": "Continental Strike Range",
+  "ko": "대륙 타격 사거리"
+ },
+ "ship_mod_nuclear_submarine_armor_high": {
+  "en": "Deep-Diving Pressure Hull",
+  "ko": "심해 잠항 내압 선체"
+ },
+ "ship_mod_nuclear_submarine_armor_light": {
+  "en": "Pressure Hull",
+  "ko": "내압 선체"
+ },
+ "ship_mod_nuclear_submarine_armor_medium": {
+  "en": "Reinforced Pressure Hull",
+  "ko": "강화 내압 선체"
+ },
+ "ship_mod_nuclear_submarine_guns_high": {
+  "en": "Mk-48 ADCAP Battery",
+  "ko": "Mk-48 ADCAP 어뢰 체계"
+ },
+ "ship_mod_nuclear_submarine_guns_light": {
+  "en": "Mk-37 Torpedo Battery",
+  "ko": "Mk-37 어뢰 체계"
+ },
+ "ship_mod_nuclear_submarine_guns_medium": {
+  "en": "Wire-Guided Torpedo Suite",
+  "ko": "유선 유도 어뢰 체계"
+ },
+ "ship_mod_nuclear_submarine_propulsion_high": {
+  "en": "S8G Natural-Circulation Reactor",
+  "ko": "S8G 자연 순환 원자로"
+ },
+ "ship_mod_nuclear_submarine_propulsion_light": {
+  "en": "S5W Reactor Plant",
+  "ko": "S5W 원자로 설비"
+ },
+ "ship_mod_nuclear_submarine_propulsion_medium": {
+  "en": "S6G Reactor Plant",
+  "ko": "S6G 원자로 설비"
+ },
+ "ship_mod_nuclear_submarine_range_high": {
+  "en": "Extended Patrol Provisioning",
+  "ko": "장기 초계 보급"
+ },
+ "ship_mod_nuclear_submarine_range_light": {
+  "en": "Patrol Provisioning",
+  "ko": "초계 보급"
+ },
+ "ship_mod_nuclear_submarine_range_medium": {
+  "en": "Strategic Patrol Provisioning",
+  "ko": "전략 초계 보급"
+ }
+}

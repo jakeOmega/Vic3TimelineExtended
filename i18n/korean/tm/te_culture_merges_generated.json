@@ -1,0 +1,1350 @@
+{
+ "cm_american": {
+  "en": "American",
+  "ko": "아메리카"
+ },
+ "cm_american_cultural_acceptance_modifier_negative": {
+  "en": "$cm_american$ Cultural Acceptance",
+  "ko": "$cm_american$ 문화 수용도"
+ },
+ "cm_american_fervor_target_modifier_negative": {
+  "en": "$cm_american$ Fervor Target",
+  "ko": "$cm_american$ 열의 목표치"
+ },
+ "cm_american_standard_of_living_modifier_negative": {
+  "en": "$cm_american$ Standard of Living",
+  "ko": "$cm_american$ 생활 수준"
+ },
+ "cm_andean": {
+  "en": "Andean",
+  "ko": "안데스"
+ },
+ "cm_anglophone": {
+  "en": "Anglophone",
+  "ko": "영어권"
+ },
+ "cm_arab": {
+  "en": "Arab",
+  "ko": "아랍"
+ },
+ "cm_belgian": {
+  "en": "Belgian",
+  "ko": "벨기에"
+ },
+ "cm_canadian": {
+  "en": "Canadian",
+  "ko": "캐나다"
+ },
+ "cm_czechoslovak": {
+  "en": "Czechoslovak",
+  "ko": "체코슬로바키아"
+ },
+ "cm_dravidian": {
+  "en": "Dravidian",
+  "ko": "드라비다"
+ },
+ "cm_east_african": {
+  "en": "East African",
+  "ko": "동아프리카"
+ },
+ "cm_east_asian": {
+  "en": "East Asian",
+  "ko": "동아시아"
+ },
+ "cm_east_slavic": {
+  "en": "East Slavic",
+  "ko": "동슬라브"
+ },
+ "cm_ethiopian": {
+  "en": "Ethiopian",
+  "ko": "에티오피아"
+ },
+ "cm_european": {
+  "en": "European",
+  "ko": "유럽"
+ },
+ "cm_german": {
+  "en": "German",
+  "ko": "독일"
+ },
+ "cm_gran_colombian": {
+  "en": "Gran Colombian",
+  "ko": "그란 콜롬비아"
+ },
+ "cm_indian": {
+  "en": "Indian",
+  "ko": "인도"
+ },
+ "cm_indic": {
+  "en": "Indic",
+  "ko": "인도아리아"
+ },
+ "cm_indonesian": {
+  "en": "Indonesian",
+  "ko": "인도네시아"
+ },
+ "cm_italian": {
+  "en": "Italian",
+  "ko": "이탈리아"
+ },
+ "cm_latin": {
+  "en": "Latin",
+  "ko": "라틴"
+ },
+ "cm_latin_american": {
+  "en": "Latin American",
+  "ko": "라틴 아메리카"
+ },
+ "cm_mesoamerican": {
+  "en": "Mesoamerican",
+  "ko": "메소아메리카"
+ },
+ "cm_middle_eastern": {
+  "en": "Middle Eastern",
+  "ko": "중동"
+ },
+ "cm_native_american": {
+  "en": "Native American",
+  "ko": "아메리카 원주민"
+ },
+ "cm_native_south_american": {
+  "en": "Native South American",
+  "ko": "남아메리카 원주민"
+ },
+ "cm_nguni": {
+  "en": "Greater Nguni",
+  "ko": "대응구니"
+ },
+ "cm_oghuz_turkic": {
+  "en": "Oghuz Turkic",
+  "ko": "오구즈 튀르크"
+ },
+ "cm_pan_american": {
+  "en": "Pan-American",
+  "ko": "범아메리카"
+ },
+ "cm_pan_asian": {
+  "en": "Pan-Asian",
+  "ko": "범아시아"
+ },
+ "cm_pan_bantu": {
+  "en": "Pan-Bantu",
+  "ko": "범반투"
+ },
+ "cm_pan_malay": {
+  "en": "Pan-Malay",
+  "ko": "범말레이"
+ },
+ "cm_pan_slavic": {
+  "en": "Pan-Slavic",
+  "ko": "범슬라브"
+ },
+ "cm_pan_turkic": {
+  "en": "Pan-Turkic",
+  "ko": "범튀르크"
+ },
+ "cm_platine": {
+  "en": "Platine",
+  "ko": "라플라타"
+ },
+ "cm_scandinavian": {
+  "en": "Scandinavian",
+  "ko": "스칸디나비아"
+ },
+ "cm_siberian": {
+  "en": "Siberian",
+  "ko": "시베리아"
+ },
+ "cm_south_african": {
+  "en": "South African",
+  "ko": "남아프리카"
+ },
+ "cm_southeast_asian": {
+  "en": "Southeast Asian",
+  "ko": "동남아시아"
+ },
+ "cm_swiss": {
+  "en": "Swiss",
+  "ko": "스위스"
+ },
+ "cm_west_african": {
+  "en": "West African",
+  "ko": "서아프리카"
+ },
+ "cm_yugoslav": {
+  "en": "Yugoslav",
+  "ko": "유고슬라비아"
+ },
+ "je_te_cm_american": {
+  "en": "Cultural Merge: $cm_american$",
+  "ko": "문화 통합: $cm_american$"
+ },
+ "je_te_cm_american_complete_conclusion_desc": {
+  "en": "The merge is complete. $cm_american$ is the national culture across the sphere, and the cultures it brought in are one people.",
+  "ko": "통합이 완료되었습니다. $cm_american$(은)는 세력권 전역의 국가 문화이며, 받아들인 문화들은 하나의 민족이 되었습니다."
+ },
+ "je_te_cm_american_reason": {
+  "en": "Closely related peoples can come to see themselves as one nation. The core of this merge is $yankee$ and $dixie$. Over the decades their pops become $cm_american$, and once it holds most of a constituent culture's homeland, every remaining pop of that culture follows. $afro_american$ pops can join once they qualify as well, and only once the $law_slavery_banned$ law is in force. The merge begins only once slavery is settled one way or the other, and any civil war over it has ended: the $law_slavery_banned$ law with $je_acw_countdown$ over, or slavery legal in every state under $law_slave_trade$ or $law_debt_slavery$. It pauses whenever that stops being true.\\n\\n#b Where each optional culture stands:#!\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_american_opt_afro_american')]",
+  "ko": "가까운 관계의 사람들은 스스로를 하나의 민족으로 여기게 될 수 있습니다. 이 통합의 핵심은 $yankee$, $dixie$ 문화입니다. 수십 년에 걸쳐 이들의 인구층은 $cm_american$ 문화가 되며, 이 문화가 어느 구성 문화의 본토 대부분을 차지하면 그 문화의 남은 인구층도 모두 뒤따릅니다. $afro_american$ 인구층도 자격을 갖추면 합류할 수 있으나, $law_slavery_banned$ 법이 시행 중일 때만 가능합니다. 통합은 노예제 문제가 어느 쪽으로든 해결되고 이를 둘러싼 내전이 모두 끝난 뒤에만 시작됩니다. 즉, $law_slavery_banned$ 법이 시행 중이고 $je_acw_countdown$이 끝났거나, 모든 주에서 $law_slave_trade$ 또는 $law_debt_slavery$ 법 아래 노예제가 합법이어야 합니다. 이 조건이 깨지면 통합은 중단됩니다.\\n\\n#b 선택 문화별 현황:#!\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_american_opt_afro_american')]"
+ },
+ "je_te_cm_american_status_accept_dixie": {
+  "en": "$dixie$ pops are not fully accepted where many of them live: their acceptance in our sphere is below $full_acceptance$ ([ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_open')|0]), and $second_rate_citizen$ is not enough.",
+  "ko": "$dixie$ 인구층이 다수 거주하는 곳에서 완전히 수용되지 않고 있습니다. 우리 세력권에서의 수용도가 $full_acceptance$([ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_open')|0]) 미만이며, $second_rate_citizen$으로는 충분하지 않습니다."
+ },
+ "je_te_cm_american_status_busy_1": {
+  "en": "$yankee$ pops are already part of another merge, which has to finish with them first.",
+  "ko": "$yankee$ 인구층은 이미 다른 통합에 속해 있으며, 그 통합이 먼저 끝나야 합니다."
+ },
+ "je_te_cm_american_status_carry_driving": {
+  "en": "The merge is complete for its core cultures, and $cm_american$ is their national culture. A culture that joined under us is still converting in our sphere; the list below gives its progress. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!.",
+  "ko": "핵심 문화의 통합이 완료되었고 $cm_american$(은)는 이들의 국가 문화입니다. 우리 아래에서 합류한 문화는 세력권에서 아직 전환 중이며, 아래 목록에 진행 상황이 나와 있습니다. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!."
+ },
+ "je_te_cm_american_status_carry_open": {
+  "en": "The merge is complete, and $cm_american$ is a national culture. A culture listed below that qualifies here joins under us at the next yearly census, and our sphere converts it from then on.",
+  "ko": "통합이 완료되었고 $cm_american$(은)는 국가 문화입니다. 아래에 있는 문화 중 이곳에서 자격을 갖춘 문화는 다음 연례 인구조사 때 우리 아래로 합류하며, 그때부터 우리 세력권이 전환합니다."
+ },
+ "je_te_cm_american_status_complete": {
+  "en": "The merge is complete: $cm_american$ is the national culture across the sphere. Cultures that qualify later can still join.",
+  "ko": "통합이 완료되었습니다. $cm_american$(은)는 세력권 전역의 국가 문화입니다. 나중에 자격을 갖춘 문화도 합류할 수 있습니다."
+ },
+ "je_te_cm_american_status_gate": {
+  "en": "A house divided against itself cannot stand. While slavery is legal in some states and not in others, these peoples stay apart. The merge begins once slavery is banned and $je_acw_countdown$ is over, or once it is legal in every state under $law_slave_trade$ or $law_debt_slavery$, and any civil war over it has ended.",
+  "ko": "분열된 가문은 바로 설 수 없습니다. 어떤 주에서는 노예제가 합법이고 다른 주에서는 아닌 동안에는 이 사람들이 갈라져 있습니다. 통합은 노예제가 금지되고 $je_acw_countdown$이 끝나거나, 모든 주에서 $law_slave_trade$ 또는 $law_debt_slavery$ 법 아래 합법이 되고, 이를 둘러싼 내전이 모두 끝나면 시작됩니다."
+ },
+ "je_te_cm_american_status_hold_dixie": {
+  "en": "$dixie$ pops are out of reach: our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_american_dixie').GetValue|%0] of them in their homeland, and [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] is needed.",
+  "ko": "$dixie$ 인구층에 손이 닿지 않습니다. 우리 세력권은 이들의 본토 인구 중 [ROOT.GetCountry.MakeScope.Var('te_cm_held_american_dixie').GetValue|%0]만 확보하고 있으며, [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0](이)가 필요합니다."
+ },
+ "je_te_cm_american_status_late": {
+  "en": "The merge is complete for its core cultures, and $cm_american$ is their national culture. A culture that joined later is still converting: in its homeland $cm_american$ holds [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_american_lowest_dom_all')|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining pop of that culture switches. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!.",
+  "ko": "핵심 문화의 통합이 완료되었고 $cm_american$(은)는 이들의 국가 문화입니다. 나중에 합류한 문화는 아직 전환 중입니다. 그 본토에서 $cm_american$ 문화는 인구층의 [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_american_lowest_dom_all')|%0]를 차지하며, [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0]에 이르면 해당 문화의 남은 인구층이 모두 바뀝니다. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!."
+ },
+ "je_te_cm_american_status_paused": {
+  "en": "The merge is paused: no constituent culture joins or converts until this holds again. Slavery is settled one way or the other, and any civil war over it has ended: the $law_slavery_banned$ law with $je_acw_countdown$ over, or slavery legal in every state under $law_slave_trade$ or $law_debt_slavery$.",
+  "ko": "통합이 중단되었습니다. 다음 조건이 다시 충족될 때까지 어떤 구성 문화도 합류하거나 전환하지 않습니다. 노예제 문제가 어느 쪽으로든 해결되고 이를 둘러싼 내전이 모두 끝나야 합니다. 즉, $law_slavery_banned$ 법이 시행 중이고 $je_acw_countdown$이 끝났거나, 모든 주에서 $law_slave_trade$ 또는 $law_debt_slavery$ 법 아래 노예제가 합법이어야 합니다."
+ },
+ "je_te_cm_american_status_running": {
+  "en": "The merge is running. In the homeland of the least converted constituent culture, $cm_american$ holds [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_american_lowest_dom')|%0] of the pops; at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining pop of that culture switches. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!.",
+  "ko": "통합이 진행 중입니다. 가장 전환이 덜 된 구성 문화의 본토에서 $cm_american$ 문화는 인구층의 [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_american_lowest_dom')|%0]를 차지하며, [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0]에 이르면 해당 문화의 남은 인구층이 모두 바뀝니다. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!."
+ },
+ "je_te_cm_american_status_sol_close": {
+  "en": "The core cultures' standards of living are close enough now: the gap between the best and the worst off is [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_american').GetValue|1], under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]. The next yearly census will count it.",
+  "ko": "핵심 문화들의 생활 수준이 이제 충분히 가깝습니다. 가장 나은 문화와 가장 못한 문화의 격차는 [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_american').GetValue|1](으)로, [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] 미만입니다. 다음 연례 인구조사에 반영됩니다."
+ },
+ "je_te_cm_american_status_sol_wide": {
+  "en": "The core cultures live at standards of living too far apart: [ROOT.GetCountry.MakeScope.Var('te_cm_sol_best_american').GetCulture.GetName] pops are the best off, at [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_american').GetValue|1], and [ROOT.GetCountry.MakeScope.Var('te_cm_sol_worst_american').GetCulture.GetName] pops the worst off, at [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_american').GetValue|1]. The gap of [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_american').GetValue|1] must be under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] to begin.",
+  "ko": "핵심 문화들의 생활 수준 차이가 너무 큽니다. [ROOT.GetCountry.MakeScope.Var('te_cm_sol_best_american').GetCulture.GetName] 인구층이 [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_american').GetValue|1](으)로 가장 나으며, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_worst_american').GetCulture.GetName] 인구층이 [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_american').GetValue|1](으)로 가장 못합니다. 시작하려면 격차 [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_american').GetValue|1](이)가 [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] 미만이어야 합니다."
+ },
+ "je_te_cm_american_status_stalled_hold_dixie": {
+  "en": "The merge is stalled: no constituent culture converts while $dixie$ pops are out of reach. Our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_american_dixie').GetValue|%0] of them in their homeland, and [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] is needed.",
+  "ko": "통합이 정체되었습니다. $dixie$ 인구층에 손이 닿지 않는 동안에는 어떤 구성 문화도 전환하지 않습니다. 우리 세력권은 이들의 본토 인구 중 [ROOT.GetCountry.MakeScope.Var('te_cm_held_american_dixie').GetValue|%0]만 확보하고 있으며, [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0](이)가 필요합니다."
+ },
+ "je_te_cm_american_status_stalled_sol_close": {
+  "en": "The merge is stalled, but the core cultures' standards of living are close enough now: the gap between the best and the worst off is [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_american').GetValue|1], under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]. Conversion resumes at the next yearly census.",
+  "ko": "통합이 정체되었지만, 핵심 문화들의 생활 수준이 이제 충분히 가깝습니다. 가장 나은 문화와 가장 못한 문화의 격차는 [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_american').GetValue|1](으)로, [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] 미만입니다. 다음 연례 인구조사 때 전환이 재개됩니다."
+ },
+ "je_te_cm_american_status_stalled_sol_wide": {
+  "en": "The merge is stalled: no constituent culture converts while the core cultures' standards of living in their homelands are too far apart. [ROOT.GetCountry.MakeScope.Var('te_cm_sol_best_american').GetCulture.GetName] pops are the best off, at [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_american').GetValue|1], and [ROOT.GetCountry.MakeScope.Var('te_cm_sol_worst_american').GetCulture.GetName] pops the worst off, at [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_american').GetValue|1]. Conversion resumes once a yearly census finds the gap, now [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_american').GetValue|1], under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]. Raising the worst-off culture's standard of living narrows it.",
+  "ko": "통합이 정체되었습니다. 핵심 문화들의 본토 생활 수준 차이가 너무 큰 동안에는 어떤 구성 문화도 전환하지 않습니다. [ROOT.GetCountry.MakeScope.Var('te_cm_sol_best_american').GetCulture.GetName] 인구층이 [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_american').GetValue|1](으)로 가장 나으며, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_worst_american').GetCulture.GetName] 인구층이 [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_american').GetValue|1](으)로 가장 못합니다. 연례 인구조사에서 현재 [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_american').GetValue|1]인 격차가 [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] 미만으로 확인되면 전환이 재개됩니다. 가장 못한 문화의 생활 수준을 높이면 격차가 줄어듭니다."
+ },
+ "je_te_cm_american_status_wait_dixie": {
+  "en": "The merge waits while a country still has $je_acw_reincorporate$ open. It goes ahead after [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_wait_cap_years')|0] years at most. Years waited so far: [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_american_wait_years_so_far')|0] of [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_wait_cap_years')|0].",
+  "ko": "어느 국가에 $je_acw_reincorporate$ 일지 항목이 열려 있는 동안 통합은 대기합니다. 최대 [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_wait_cap_years')|0]년 후에는 진행됩니다. 지금까지 대기한 햇수: [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_american_wait_years_so_far')|0]/[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_wait_cap_years')|0]."
+ },
+ "je_te_cm_andean": {
+  "en": "Cultural Merge: $cm_andean$",
+  "ko": "문화 통합: $cm_andean$"
+ },
+ "je_te_cm_andean_reason": {
+  "en": "Closely related peoples can come to see themselves as one nation. The core of this merge is $north_andean$, $south_andean$, $peruvian$ and $bolivian$. Over the decades their pops become $cm_andean$, and once it holds most of a constituent culture's homeland, every remaining pop of that culture follows. The merge begins only once we have formed $PBC$ or $FND$.",
+  "ko": "가까운 관계의 사람들은 스스로를 하나의 민족으로 여기게 될 수 있습니다. 이 통합의 핵심은 $north_andean$, $south_andean$, $peruvian$, $bolivian$ 문화입니다. 수십 년에 걸쳐 이들의 인구층은 $cm_andean$ 문화가 되며, 이 문화가 어느 구성 문화의 본토 대부분을 차지하면 그 문화의 남은 인구층도 모두 뒤따릅니다. 통합은 $PBC$ 또는 $FND$의 결성 후에만 시작됩니다."
+ },
+ "je_te_cm_andean_status_complete": {
+  "en": "The merge is complete: $cm_andean$ is the national culture across the sphere.",
+  "ko": "통합이 완료되었습니다. $cm_andean$(은)는 세력권 전역의 국가 문화입니다."
+ },
+ "je_te_cm_andean_status_gate": {
+  "en": "Peru and Bolivia were one confederation until war split them, and only a union can undo what separate statehood made. The merge begins once we have formed $PBC$ or $FND$.",
+  "ko": "페루와 볼리비아는 전쟁으로 갈라지기 전까지 하나의 연방이었으며, 따로 나라를 세우며 생긴 것은 연합만이 되돌릴 수 있습니다. 통합은 $PBC$ 또는 $FND$의 결성 후에 시작됩니다."
+ },
+ "je_te_cm_anglophone": {
+  "en": "Cultural Merge: $cm_anglophone$",
+  "ko": "문화 통합: $cm_anglophone$"
+ },
+ "je_te_cm_anglophone_reason": {
+  "en": "Closely related peoples can come to see themselves as one nation. The core of this merge is $british$ and $yankee$ (or $cm_american$). Over the decades their pops become $cm_anglophone$, and once it holds most of a constituent culture's homeland, every remaining pop of that culture follows. $anglo_canadian$, $australian$, $scottish$, $dixie$ and $afro_american$ pops can join once they qualify as well. The merge begins only once the $law_slavery_banned$ law is in force. It pauses whenever that stops being true.\\n\\n#b Where each optional culture stands:#!\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_anglophone_opt_anglo_canadian')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_anglophone_opt_australian')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_anglophone_opt_scottish')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_anglophone_opt_dixie')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_anglophone_opt_afro_american')]",
+  "ko": "가까운 관계의 사람들은 스스로를 하나의 민족으로 여기게 될 수 있습니다. 이 통합의 핵심은 $british$, $yankee$(또는 $cm_american$) 문화입니다. 수십 년에 걸쳐 이들의 인구층은 $cm_anglophone$ 문화가 되며, 이 문화가 어느 구성 문화의 본토 대부분을 차지하면 그 문화의 남은 인구층도 모두 뒤따릅니다. $anglo_canadian$, $australian$, $scottish$, $dixie$, $afro_american$ 인구층도 자격을 갖추면 합류할 수 있습니다. 통합은 $law_slavery_banned$ 법이 시행 중일 때만 시작됩니다. 이 조건이 깨지면 중단됩니다.\\n\\n#b 선택 문화별 현황:#!\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_anglophone_opt_anglo_canadian')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_anglophone_opt_australian')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_anglophone_opt_scottish')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_anglophone_opt_dixie')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_anglophone_opt_afro_american')]"
+ },
+ "je_te_cm_anglophone_status_accept_british": {
+  "en": "$british$ pops are not accepted highly enough where many of them live: their acceptance in our sphere is below [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_high_open')|0], beyond the $full_acceptance$ a more closely related culture needs.",
+  "ko": "$british$ 인구층이 다수 거주하는 곳에서 충분히 높이 수용되지 않고 있습니다. 우리 세력권에서의 수용도가 [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_high_open')|0] 미만이며, 이는 더 가까운 관계의 문화에 필요한 $full_acceptance$보다 높은 수준입니다."
+ },
+ "je_te_cm_anglophone_status_busy_1": {
+  "en": "$british$ is still forming in its own merge, which has to finish first.",
+  "ko": "$british$ 문화는 아직 자체 통합을 거쳐 형성되는 중이며, 그 통합이 먼저 끝나야 합니다."
+ },
+ "je_te_cm_anglophone_status_busy_2": {
+  "en": "$yankee$ or $cm_american$ pops are already part of another merge, which has to finish with them first.",
+  "ko": "$yankee$ 또는 $cm_american$ 인구층은 이미 다른 통합에 속해 있으며, 그 통합이 먼저 끝나야 합니다."
+ },
+ "je_te_cm_anglophone_status_gate": {
+  "en": "No common identity was ever on offer between a free country and a slaveholding one. The merge begins once the $law_slavery_banned$ law is in force.",
+  "ko": "자유로운 나라와 노예를 부리는 나라 사이에 공통된 정체성은 결코 있을 수 없었습니다. 통합은 $law_slavery_banned$ 법이 시행되면 시작됩니다."
+ },
+ "je_te_cm_anglophone_status_paused": {
+  "en": "The merge is paused: no constituent culture joins or converts until this holds again. The $law_slavery_banned$ law is in force.",
+  "ko": "통합이 중단되었습니다. 다음 조건이 다시 충족될 때까지 어떤 구성 문화도 합류하거나 전환하지 않습니다. $law_slavery_banned$ 법이 시행 중이어야 합니다."
+ },
+ "je_te_cm_anglophone_status_tech": {
+  "en": "The merge needs $mass_media$ before it can begin.",
+  "ko": "통합을 시작하려면 $mass_media$ 기술이 필요합니다."
+ },
+ "je_te_cm_anglophone_status_years_british": {
+  "en": "$british$ pops have not been held and accepted together long enough: [ROOT.GetCountry.MakeScope.Var('te_cm_years_anglophone_british').GetValue|0] of [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_years_tier2')|0] years.",
+  "ko": "$british$ 인구층을 충분히 오랫동안 함께 확보하고 수용하지 못했습니다. [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_years_tier2')|0]년 중 [ROOT.GetCountry.MakeScope.Var('te_cm_years_anglophone_british').GetValue|0]년입니다."
+ },
+ "je_te_cm_arab": {
+  "en": "Cultural Merge: $cm_arab$",
+  "ko": "문화 통합: $cm_arab$"
+ },
+ "je_te_cm_arab_reason": {
+  "en": "Closely related peoples can come to see themselves as one nation. The core of this merge is $maghrebi$, $misri$, $mashriqi$, $bedouin$ and $yemenite$. Over the decades their pops become $cm_arab$, and once it holds most of a constituent culture's homeland, every remaining pop of that culture follows. $sudanese$, $haratin$ and $bidan$ pops can join once they qualify as well. The merge begins only once the $law_public_schools$ law is in force, or our literacy is at least [GetPlayer.MakeScope.ScriptValue('te_cm_gate_literacy')|%0]. It pauses whenever that stops being true.\\n\\n#b Where each optional culture stands:#!\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_arab_opt_sudanese')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_arab_opt_haratin')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_arab_opt_bidan')]",
+  "ko": "가까운 관계의 사람들은 스스로를 하나의 민족으로 여기게 될 수 있습니다. 이 통합의 핵심은 $maghrebi$, $misri$, $mashriqi$, $bedouin$, $yemenite$ 문화입니다. 수십 년에 걸쳐 이들의 인구층은 $cm_arab$ 문화가 되며, 이 문화가 어느 구성 문화의 본토 대부분을 차지하면 그 문화의 남은 인구층도 모두 뒤따릅니다. $sudanese$, $haratin$, $bidan$ 인구층도 자격을 갖추면 합류할 수 있습니다. 통합은 $law_public_schools$ 법이 시행 중이거나 식자율이 [GetPlayer.MakeScope.ScriptValue('te_cm_gate_literacy')|%0] 이상일 때만 시작됩니다. 이 조건이 깨지면 중단됩니다.\\n\\n#b 선택 문화별 현황:#!\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_arab_opt_sudanese')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_arab_opt_haratin')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_arab_opt_bidan')]"
+ },
+ "je_te_cm_arab_status_gate": {
+  "en": "The shared standard language spread through the schools, whoever ran them, and through national broadcasts. The merge begins once the $law_public_schools$ law is in force or our literacy is at least [GetPlayer.MakeScope.ScriptValue('te_cm_gate_literacy')|%0].",
+  "ko": "공통 표준어는 누가 운영하든 학교를 통해, 그리고 전국 방송을 통해 퍼졌습니다. 통합은 $law_public_schools$ 법이 시행 중이거나 식자율이 [GetPlayer.MakeScope.ScriptValue('te_cm_gate_literacy')|%0] 이상이면 시작됩니다."
+ },
+ "je_te_cm_arab_status_paused": {
+  "en": "The merge is paused: no constituent culture joins or converts until this holds again. The $law_public_schools$ law is in force, or our literacy is at least [GetPlayer.MakeScope.ScriptValue('te_cm_gate_literacy')|%0].",
+  "ko": "통합이 중단되었습니다. 다음 조건이 다시 충족될 때까지 어떤 구성 문화도 합류하거나 전환하지 않습니다. $law_public_schools$ 법이 시행 중이거나 식자율이 [GetPlayer.MakeScope.ScriptValue('te_cm_gate_literacy')|%0] 이상이어야 합니다."
+ },
+ "je_te_cm_belgian": {
+  "en": "Cultural Merge: $cm_belgian$",
+  "ko": "문화 통합: $cm_belgian$"
+ },
+ "je_te_cm_belgian_reason": {
+  "en": "Peoples whose languages belong to different families can still come to see themselves as one nation. The core of this merge is $flemish$ and $wallonian$. Over the decades their pops become $cm_belgian$, and once it holds most of a constituent culture's homeland, every remaining pop of that culture follows.",
+  "ko": "서로 다른 어족의 언어를 쓰는 사람들도 스스로를 하나의 민족으로 여기게 될 수 있습니다. 이 통합의 핵심은 $flemish$, $wallonian$ 문화입니다. 수십 년에 걸쳐 이들의 인구층은 $cm_belgian$ 문화가 되며, 이 문화가 어느 구성 문화의 본토 대부분을 차지하면 그 문화의 남은 인구층도 모두 뒤따릅니다."
+ },
+ "je_te_cm_brazilian": {
+  "en": "Cultural Merge: $brazilian$",
+  "ko": "문화 통합: $brazilian$"
+ },
+ "je_te_cm_brazilian_reason": {
+  "en": "Closely related peoples can come to see themselves as one nation. Here $nordestino$, $paulista$, $amazonic$ and $sulista$ pops would become part of the existing $brazilian$ culture: over the decades they assimilate into it, and once it holds most of a constituent culture's homeland, every remaining pop of that culture follows. $afro_brazilian$ pops can join once they qualify as well, and only once the $law_slavery_banned$ law is in force.\\n\\n#b Where each optional culture stands:#!\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_brazilian_opt_afro_brazilian')]",
+  "ko": "가까운 관계의 사람들은 스스로를 하나의 민족으로 여기게 될 수 있습니다. 여기서는 $nordestino$, $paulista$, $amazonic$, $sulista$ 인구층이 기존의 $brazilian$ 문화의 일부가 됩니다. 수십 년에 걸쳐 그 문화에 융화되며, 그 문화가 어느 구성 문화의 본토 대부분을 차지하면 그 문화의 남은 인구층도 모두 뒤따릅니다. $afro_brazilian$ 인구층도 자격을 갖추면 합류할 수 있으나, $law_slavery_banned$ 법이 시행 중일 때만 가능합니다.\\n\\n#b 선택 문화별 현황:#!\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_brazilian_opt_afro_brazilian')]"
+ },
+ "je_te_cm_british": {
+  "en": "Cultural Merge: $british$",
+  "ko": "문화 통합: $british$"
+ },
+ "je_te_cm_british_reason": {
+  "en": "Closely related peoples can come to see themselves as one nation. Here $scottish$ pops would become part of the existing $british$ culture: over the decades they assimilate into it, and once it holds most of a constituent culture's homeland, every remaining pop of that culture follows.",
+  "ko": "가까운 관계의 사람들은 스스로를 하나의 민족으로 여기게 될 수 있습니다. 여기서는 $scottish$ 인구층이 기존의 $british$ 문화의 일부가 됩니다. 수십 년에 걸쳐 그 문화에 융화되며, 그 문화가 어느 구성 문화의 본토 대부분을 차지하면 그 문화의 남은 인구층도 모두 뒤따릅니다."
+ },
+ "je_te_cm_canadian": {
+  "en": "Cultural Merge: $cm_canadian$",
+  "ko": "문화 통합: $cm_canadian$"
+ },
+ "je_te_cm_chinese": {
+  "en": "Cultural Merge: $han$",
+  "ko": "문화 통합: $han$"
+ },
+ "je_te_cm_chinese_reason": {
+  "en": "Closely related peoples can come to see themselves as one nation. Here $yue$, $min$ and $hakka$ pops would become part of the existing $han$ culture: over the decades they assimilate into it, and once it holds most of a constituent culture's homeland, every remaining pop of that culture follows. The merge begins only once the $law_public_schools$ law is in force, or our literacy is at least [GetPlayer.MakeScope.ScriptValue('te_cm_gate_literacy')|%0]. It pauses whenever that stops being true.",
+  "ko": "가까운 관계의 사람들은 스스로를 하나의 민족으로 여기게 될 수 있습니다. 여기서는 $yue$, $min$, $hakka$ 인구층이 기존의 $han$ 문화의 일부가 됩니다. 수십 년에 걸쳐 그 문화에 융화되며, 그 문화가 어느 구성 문화의 본토 대부분을 차지하면 그 문화의 남은 인구층도 모두 뒤따릅니다. 통합은 $law_public_schools$ 법이 시행 중이거나 식자율이 [GetPlayer.MakeScope.ScriptValue('te_cm_gate_literacy')|%0] 이상일 때만 시작됩니다. 이 조건이 깨지면 중단됩니다."
+ },
+ "je_te_cm_chinese_status_gate": {
+  "en": "Spoken languages this far apart gave way to one only once schools taught the national standard in every village, whoever ran them. The merge begins once the $law_public_schools$ law is in force or our literacy is at least [GetPlayer.MakeScope.ScriptValue('te_cm_gate_literacy')|%0].",
+  "ko": "이처럼 동떨어진 구어들은 누가 운영하든 학교가 모든 마을에서 국가 표준어를 가르치고 나서야 하나로 대체되었습니다. 통합은 $law_public_schools$ 법이 시행 중이거나 식자율이 [GetPlayer.MakeScope.ScriptValue('te_cm_gate_literacy')|%0] 이상이면 시작됩니다."
+ },
+ "je_te_cm_czechoslovak": {
+  "en": "Cultural Merge: $cm_czechoslovak$",
+  "ko": "문화 통합: $cm_czechoslovak$"
+ },
+ "je_te_cm_czechoslovak_reason": {
+  "en": "Closely related peoples can come to see themselves as one nation. The core of this merge is $czech$ and $slovak$. Over the decades their pops become $cm_czechoslovak$, and once it holds most of a constituent culture's homeland, every remaining pop of that culture follows. $sorb$ pops can join once they qualify as well. The merge begins only once we have formed $CZH$.\\n\\n#b Where each optional culture stands:#!\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_czechoslovak_opt_sorb')]",
+  "ko": "가까운 관계의 사람들은 스스로를 하나의 민족으로 여기게 될 수 있습니다. 이 통합의 핵심은 $czech$, $slovak$ 문화입니다. 수십 년에 걸쳐 이들의 인구층은 $cm_czechoslovak$ 문화가 되며, 이 문화가 어느 구성 문화의 본토 대부분을 차지하면 그 문화의 남은 인구층도 모두 뒤따릅니다. $sorb$ 인구층도 자격을 갖추면 합류할 수 있습니다. 통합은 $CZH$의 결성 후에만 시작됩니다.\\n\\n#b 선택 문화별 현황:#!\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_czechoslovak_opt_sorb')]"
+ },
+ "je_te_cm_czechoslovak_status_gate": {
+  "en": "One people was ruled from Vienna and the other from Budapest. A single nation was the doctrine of the republic they founded together. The merge begins once we have formed $CZH$.",
+  "ko": "한 민족은 빈에서, 다른 민족은 부다페스트에서 통치받았습니다. 단일 민족은 두 민족이 함께 세운 공화국의 신조였습니다. 통합은 $CZH$의 결성 후에 시작됩니다."
+ },
+ "je_te_cm_dravidian": {
+  "en": "Cultural Merge: $cm_dravidian$",
+  "ko": "문화 통합: $cm_dravidian$"
+ },
+ "je_te_cm_dravidian_reason": {
+  "en": "Closely related peoples can come to see themselves as one nation. The core of this merge is $tamil$, $kannada$ and $malayalam$. Over the decades their pops become $cm_dravidian$, and once it holds most of a constituent culture's homeland, every remaining pop of that culture follows. $telegu$ pops can join once they qualify as well. The merge begins only once we have formed $DRA$.\\n\\n#b Where each optional culture stands:#!\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_dravidian_opt_telegu')]",
+  "ko": "가까운 관계의 사람들은 스스로를 하나의 민족으로 여기게 될 수 있습니다. 이 통합의 핵심은 $tamil$, $kannada$, $malayalam$ 문화입니다. 수십 년에 걸쳐 이들의 인구층은 $cm_dravidian$ 문화가 되며, 이 문화가 어느 구성 문화의 본토 대부분을 차지하면 그 문화의 남은 인구층도 모두 뒤따릅니다. $telegu$ 인구층도 자격을 갖추면 합류할 수 있습니다. 통합은 $DRA$의 결성 후에만 시작됩니다.\\n\\n#b 선택 문화별 현황:#!\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_dravidian_opt_telegu')]"
+ },
+ "je_te_cm_dravidian_status_gate": {
+  "en": "Four literary languages divide the south, and each won a state of its own. Only the movement for a southern nation ever claimed them as one people. The merge begins once we have formed $DRA$.",
+  "ko": "네 개의 문학 언어가 남부를 나누며, 각자 자기 주를 얻었습니다. 이들을 하나의 민족으로 주장한 것은 남부 국가 수립 운동뿐이었습니다. 통합은 $DRA$의 결성 후에 시작됩니다."
+ },
+ "je_te_cm_dutch": {
+  "en": "Cultural Merge: $dutch$",
+  "ko": "문화 통합: $dutch$"
+ },
+ "je_te_cm_east_african": {
+  "en": "Cultural Merge: $cm_east_african$",
+  "ko": "문화 통합: $cm_east_african$"
+ },
+ "je_te_cm_east_african_reason": {
+  "en": "Closely related peoples can come to see themselves as one nation. The core of this merge is $swahili$, $nyamwezi$ and $sukuma$. Over the decades their pops become $cm_east_african$, and once it holds most of a constituent culture's homeland, every remaining pop of that culture follows. $yao$, $makua$, $lacustrine_bantu$ and $kikuyu$ pops can join once they qualify as well. The merge begins only once the $law_public_schools$ law is in force, or our literacy is at least [GetPlayer.MakeScope.ScriptValue('te_cm_gate_literacy')|%0]. It pauses whenever that stops being true.\\n\\n#b Where each optional culture stands:#!\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_east_african_opt_yao')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_east_african_opt_makua')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_east_african_opt_lacustrine_bantu')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_east_african_opt_kikuyu')]",
+  "ko": "가까운 관계의 사람들은 스스로를 하나의 민족으로 여기게 될 수 있습니다. 이 통합의 핵심은 $swahili$, $nyamwezi$, $sukuma$ 문화입니다. 수십 년에 걸쳐 이들의 인구층은 $cm_east_african$ 문화가 되며, 이 문화가 어느 구성 문화의 본토 대부분을 차지하면 그 문화의 남은 인구층도 모두 뒤따릅니다. $yao$, $makua$, $lacustrine_bantu$, $kikuyu$ 인구층도 자격을 갖추면 합류할 수 있습니다. 통합은 $law_public_schools$ 법이 시행 중이거나 식자율이 [GetPlayer.MakeScope.ScriptValue('te_cm_gate_literacy')|%0] 이상일 때만 시작됩니다. 이 조건이 깨지면 중단됩니다.\\n\\n#b 선택 문화별 현황:#!\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_east_african_opt_yao')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_east_african_opt_makua')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_east_african_opt_lacustrine_bantu')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_east_african_opt_kikuyu')]"
+ },
+ "je_te_cm_east_asian": {
+  "en": "Cultural Merge: $cm_east_asian$",
+  "ko": "문화 통합: $cm_east_asian$"
+ },
+ "je_te_cm_east_asian_reason": {
+  "en": "Peoples whose languages belong to different families can still come to see themselves as one nation. This merge has no core: it begins once the cultures of its roster that qualify hold [GetPlayer.MakeScope.ScriptValue('te_cm_th_start_share')|%0] of the roster's homeland population, with [GetPlayer.MakeScope.ScriptValue('te_cm_th_pillar_share')|%0] of each of its pillars, $language_group_sinitic$, $language_group_japonic$ and $language_group_koreanic$. Those cultures found it, and over the decades their pops become $cm_east_asian$; once it holds most of a culture's homeland, every remaining pop of that culture follows. Other cultures of the roster join once they qualify.\\n\\n#b Where each culture whose homeland we hold stands:#![ROOT.GetCountry.GetCustom('te_cmg_east_asian_opt_han')][ROOT.GetCountry.GetCustom('te_cmg_east_asian_opt_yue')][ROOT.GetCountry.GetCustom('te_cmg_east_asian_opt_min')][ROOT.GetCountry.GetCustom('te_cmg_east_asian_opt_hakka')][ROOT.GetCountry.GetCustom('te_cmg_east_asian_opt_japanese')][ROOT.GetCountry.GetCustom('te_cmg_east_asian_opt_ryukyuan')][ROOT.GetCountry.GetCustom('te_cmg_east_asian_opt_korean')][ROOT.GetCountry.GetCustom('te_cmg_east_asian_opt_miao')][ROOT.GetCountry.GetCustom('te_cmg_east_asian_opt_yi')][ROOT.GetCountry.GetCustom('te_cmg_east_asian_opt_vietnamese')][ROOT.GetCountry.GetCustom('te_cmg_east_asian_opt_zhuang')][ROOT.GetCountry.GetCustom('te_cmg_east_asian_opt_manchu')]",
+  "ko": "서로 다른 어족의 언어를 쓰는 사람들도 스스로를 하나의 민족으로 여기게 될 수 있습니다. 이 통합에는 핵심 문화가 없습니다. 명단 중 자격을 갖춘 문화들이 명단 본토 인구의 [GetPlayer.MakeScope.ScriptValue('te_cm_th_start_share')|%0]를 차지하고, $language_group_sinitic$, $language_group_japonic$, $language_group_koreanic$ 각 축의 [GetPlayer.MakeScope.ScriptValue('te_cm_th_pillar_share')|%0]를 확보하면 시작됩니다. 이 문화들이 통합을 창설하며, 수십 년에 걸쳐 이들의 인구층은 $cm_east_asian$ 문화가 됩니다. 이 문화가 어느 문화의 본토 대부분을 차지하면 그 문화의 남은 인구층도 모두 뒤따릅니다. 명단의 다른 문화는 자격을 갖추면 합류합니다.\\n\\n#b 본토를 확보한 문화별 현황:#![ROOT.GetCountry.GetCustom('te_cmg_east_asian_opt_han')][ROOT.GetCountry.GetCustom('te_cmg_east_asian_opt_yue')][ROOT.GetCountry.GetCustom('te_cmg_east_asian_opt_min')][ROOT.GetCountry.GetCustom('te_cmg_east_asian_opt_hakka')][ROOT.GetCountry.GetCustom('te_cmg_east_asian_opt_japanese')][ROOT.GetCountry.GetCustom('te_cmg_east_asian_opt_ryukyuan')][ROOT.GetCountry.GetCustom('te_cmg_east_asian_opt_korean')][ROOT.GetCountry.GetCustom('te_cmg_east_asian_opt_miao')][ROOT.GetCountry.GetCustom('te_cmg_east_asian_opt_yi')][ROOT.GetCountry.GetCustom('te_cmg_east_asian_opt_vietnamese')][ROOT.GetCountry.GetCustom('te_cmg_east_asian_opt_zhuang')][ROOT.GetCountry.GetCustom('te_cmg_east_asian_opt_manchu')]"
+ },
+ "je_te_cm_east_asian_status_pillar_1": {
+  "en": "The $language_group_sinitic$ cultures that qualify hold only [ROOT.GetCountry.MakeScope.Var('te_cm_th_p1_east_asian').GetValue|%0] of their homeland population, and every pillar of the merge needs [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_th_pillar_share')|%0] to begin.",
+  "ko": "자격을 갖춘 $language_group_sinitic$ 계열 문화가 본토 인구의 [ROOT.GetCountry.MakeScope.Var('te_cm_th_p1_east_asian').GetValue|%0]만 차지합니다. 통합을 시작하려면 모든 축이 [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_th_pillar_share')|%0]에 이르러야 합니다."
+ },
+ "je_te_cm_east_asian_status_share": {
+  "en": "The cultures that qualify hold [ROOT.GetCountry.MakeScope.Var('te_cm_th_share_east_asian').GetValue|%0] of the roster's homeland population, and [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_th_start_share')|%0] is needed to begin. A culture qualifies once our sphere holds most of its homeland, gives it $full_acceptance$ for [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_years_tier3')|0] years, and its standard of living is within [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] of the qualifying cultures' average or above it.",
+  "ko": "자격을 갖춘 문화들이 명단 본토 인구의 [ROOT.GetCountry.MakeScope.Var('te_cm_th_share_east_asian').GetValue|%0]를 차지하며, 시작하려면 [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_th_start_share')|%0](이)가 필요합니다. 문화는 우리 세력권이 그 본토 대부분을 확보하고, [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_years_tier3')|0]년 동안 $full_acceptance$을 부여하며, 그 생활 수준이 자격 문화 평균과의 차이 [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] 이내이거나 평균보다 높을 때 자격을 갖춥니다."
+ },
+ "je_te_cm_east_asian_status_stalled_pillar_1": {
+  "en": "The merge is stalled: no culture converts while the $language_group_sinitic$ cultures that joined and are still held make up only [ROOT.GetCountry.MakeScope.Var('te_cm_th_rp1_east_asian').GetValue|%0] of their homeland population, and [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_th_pillar_share')|%0] is needed.",
+  "ko": "통합이 정체되었습니다. 합류한 뒤 계속 확보 중인 $language_group_sinitic$ 계열 문화가 본토 인구의 [ROOT.GetCountry.MakeScope.Var('te_cm_th_rp1_east_asian').GetValue|%0]에 불과한 동안에는 어떤 문화도 전환하지 않으며, [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_th_pillar_share')|%0](이)가 필요합니다."
+ },
+ "je_te_cm_east_asian_status_stalled_share": {
+  "en": "The merge is stalled: no culture converts while the cultures that joined and are still held make up only [ROOT.GetCountry.MakeScope.Var('te_cm_th_rshare_east_asian').GetValue|%0] of the roster's homeland population. It fell below [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_th_stall_share')|%0], and conversion resumes at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_th_start_share')|%0] with every pillar met.",
+  "ko": "통합이 정체되었습니다. 합류한 뒤 계속 확보 중인 문화들이 명단 본토 인구의 [ROOT.GetCountry.MakeScope.Var('te_cm_th_rshare_east_asian').GetValue|%0]에 불과한 동안에는 어떤 문화도 전환하지 않습니다. 이 비율이 [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_th_stall_share')|%0] 아래로 떨어졌으며, 모든 축의 조건을 충족하고 [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_th_start_share')|%0]에 이르면 전환이 재개됩니다."
+ },
+ "je_te_cm_east_slavic": {
+  "en": "Cultural Merge: $cm_east_slavic$",
+  "ko": "문화 통합: $cm_east_slavic$"
+ },
+ "je_te_cm_east_slavic_reason": {
+  "en": "Closely related peoples can come to see themselves as one nation. The core of this merge is $russian$, $ukrainian$ and $byelorussian$. Over the decades their pops become $cm_east_slavic$, and once it holds most of a constituent culture's homeland, every remaining pop of that culture follows.",
+  "ko": "가까운 관계의 사람들은 스스로를 하나의 민족으로 여기게 될 수 있습니다. 이 통합의 핵심은 $russian$, $ukrainian$, $byelorussian$ 문화입니다. 수십 년에 걸쳐 이들의 인구층은 $cm_east_slavic$ 문화가 되며, 이 문화가 어느 구성 문화의 본토 대부분을 차지하면 그 문화의 남은 인구층도 모두 뒤따릅니다."
+ },
+ "je_te_cm_ethiopian": {
+  "en": "Cultural Merge: $cm_ethiopian$",
+  "ko": "문화 통합: $cm_ethiopian$"
+ },
+ "je_te_cm_ethiopian_reason": {
+  "en": "Peoples whose languages belong to different families can still come to see themselves as one nation. This merge has no core: it begins once the cultures of its roster that qualify hold [GetPlayer.MakeScope.ScriptValue('te_cm_th_start_share')|%0] of the roster's homeland population, with [GetPlayer.MakeScope.ScriptValue('te_cm_th_pillar_share')|%0] of each of its pillars, $language_group_semitic$ and $language_group_kushitic$. Those cultures found it, and over the decades their pops become $cm_ethiopian$; once it holds most of a culture's homeland, every remaining pop of that culture follows. Other cultures of the roster join once they qualify.\\n\\n#b Where each culture whose homeland we hold stands:#![ROOT.GetCountry.GetCustom('te_cmg_ethiopian_opt_amhara')][ROOT.GetCountry.GetCustom('te_cmg_ethiopian_opt_tigray')][ROOT.GetCountry.GetCustom('te_cmg_ethiopian_opt_oromo')][ROOT.GetCountry.GetCustom('te_cmg_ethiopian_opt_afar')][ROOT.GetCountry.GetCustom('te_cmg_ethiopian_opt_sidama')][ROOT.GetCountry.GetCustom('te_cmg_ethiopian_opt_beja')][ROOT.GetCountry.GetCustom('te_cmg_ethiopian_opt_somali')]",
+  "ko": "서로 다른 어족의 언어를 쓰는 사람들도 스스로를 하나의 민족으로 여기게 될 수 있습니다. 이 통합에는 핵심 문화가 없습니다. 명단 중 자격을 갖춘 문화들이 명단 본토 인구의 [GetPlayer.MakeScope.ScriptValue('te_cm_th_start_share')|%0]를 차지하고, $language_group_semitic$, $language_group_kushitic$ 각 축의 [GetPlayer.MakeScope.ScriptValue('te_cm_th_pillar_share')|%0]를 확보하면 시작됩니다. 이 문화들이 통합을 창설하며, 수십 년에 걸쳐 이들의 인구층은 $cm_ethiopian$ 문화가 됩니다. 이 문화가 어느 문화의 본토 대부분을 차지하면 그 문화의 남은 인구층도 모두 뒤따릅니다. 명단의 다른 문화는 자격을 갖추면 합류합니다.\\n\\n#b 본토를 확보한 문화별 현황:#![ROOT.GetCountry.GetCustom('te_cmg_ethiopian_opt_amhara')][ROOT.GetCountry.GetCustom('te_cmg_ethiopian_opt_tigray')][ROOT.GetCountry.GetCustom('te_cmg_ethiopian_opt_oromo')][ROOT.GetCountry.GetCustom('te_cmg_ethiopian_opt_afar')][ROOT.GetCountry.GetCustom('te_cmg_ethiopian_opt_sidama')][ROOT.GetCountry.GetCustom('te_cmg_ethiopian_opt_beja')][ROOT.GetCountry.GetCustom('te_cmg_ethiopian_opt_somali')]"
+ },
+ "je_te_cm_european": {
+  "en": "Cultural Merge: $cm_european$",
+  "ko": "문화 통합: $cm_european$"
+ },
+ "je_te_cm_european_reason": {
+  "en": "Peoples whose languages belong to different families can still come to see themselves as one nation. This merge has no core: it begins once the cultures of its roster that qualify hold [GetPlayer.MakeScope.ScriptValue('te_cm_th_start_share')|%0] of the roster's homeland population, with [GetPlayer.MakeScope.ScriptValue('te_cm_th_pillar_share')|%0] of each of its pillars, $language_group_romance$, $language_group_germanic$ and $language_group_slavic$. Those cultures found it, and over the decades their pops become $cm_european$; once it holds most of a culture's homeland, every remaining pop of that culture follows. Other cultures of the roster join once they qualify.\\n\\n#b Where each culture whose homeland we hold stands:#![ROOT.GetCountry.GetCustom('te_cmg_european_opt_french')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_occitan')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_francoprovencal')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_wallonian')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_catalan')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_spanish')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_portuguese')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_galician')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_aragonese')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_asturleonese')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_iberian')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_north_italian')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_south_italian')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_corsican')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_romanian')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_north_german')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_south_german')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_east_german')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_alemannic')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_dutch')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_flemish')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_british')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_scottish')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_danish')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_swedish')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_norwegian')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_icelandic')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_ashkenazi')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_russian')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_ukrainian')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_byelorussian')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_polish')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_czech')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_slovak')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_sorb')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_serb')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_croat')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_bosniak')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_slovene')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_bulgarian')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_finnish')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_karelian')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_estonian')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_hungarian')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_szekely')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_sami')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_mari')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_mordvin')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_udmurt')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_irish')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_welsh')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_scottish_gaelic')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_breton')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_latvian')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_lithuanian')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_georgian')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_armenian')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_ossetian')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_dagestani')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_chechen')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_abkhazian')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_circassian')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_albanian')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_greek')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_maltese')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_basque')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_chuvash')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_cm_german')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_cm_italian')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_cm_latin')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_cm_scandinavian')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_cm_east_slavic')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_cm_czechoslovak')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_cm_yugoslav')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_cm_pan_slavic')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_cm_anglophone')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_cm_belgian')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_cm_swiss')]",
+  "ko": "서로 다른 어족의 언어를 쓰는 사람들도 스스로를 하나의 민족으로 여기게 될 수 있습니다. 이 통합에는 핵심 문화가 없습니다. 명단 중 자격을 갖춘 문화들이 명단 본토 인구의 [GetPlayer.MakeScope.ScriptValue('te_cm_th_start_share')|%0]를 차지하고, $language_group_romance$, $language_group_germanic$, $language_group_slavic$ 각 축의 [GetPlayer.MakeScope.ScriptValue('te_cm_th_pillar_share')|%0]를 확보하면 시작됩니다. 이 문화들이 통합을 창설하며, 수십 년에 걸쳐 이들의 인구층은 $cm_european$ 문화가 됩니다. 이 문화가 어느 문화의 본토 대부분을 차지하면 그 문화의 남은 인구층도 모두 뒤따릅니다. 명단의 다른 문화는 자격을 갖추면 합류합니다.\\n\\n#b 본토를 확보한 문화별 현황:#![ROOT.GetCountry.GetCustom('te_cmg_european_opt_french')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_occitan')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_francoprovencal')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_wallonian')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_catalan')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_spanish')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_portuguese')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_galician')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_aragonese')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_asturleonese')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_iberian')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_north_italian')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_south_italian')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_corsican')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_romanian')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_north_german')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_south_german')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_east_german')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_alemannic')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_dutch')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_flemish')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_british')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_scottish')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_danish')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_swedish')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_norwegian')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_icelandic')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_ashkenazi')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_russian')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_ukrainian')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_byelorussian')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_polish')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_czech')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_slovak')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_sorb')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_serb')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_croat')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_bosniak')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_slovene')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_bulgarian')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_finnish')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_karelian')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_estonian')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_hungarian')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_szekely')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_sami')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_mari')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_mordvin')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_udmurt')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_irish')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_welsh')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_scottish_gaelic')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_breton')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_latvian')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_lithuanian')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_georgian')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_armenian')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_ossetian')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_dagestani')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_chechen')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_abkhazian')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_circassian')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_albanian')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_greek')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_maltese')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_basque')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_chuvash')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_cm_german')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_cm_italian')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_cm_latin')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_cm_scandinavian')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_cm_east_slavic')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_cm_czechoslovak')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_cm_yugoslav')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_cm_pan_slavic')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_cm_anglophone')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_cm_belgian')][ROOT.GetCountry.GetCustom('te_cmg_european_opt_cm_swiss')]"
+ },
+ "je_te_cm_filipino": {
+  "en": "Cultural Merge: $filipino$",
+  "ko": "문화 통합: $filipino$"
+ },
+ "je_te_cm_filipino_reason": {
+  "en": "Closely related peoples can come to see themselves as one nation. Here $visayan$, $tagalog$ and $ilocano$ pops would become part of the existing $filipino$ culture: over the decades they assimilate into it, and once it holds most of a constituent culture's homeland, every remaining pop of that culture follows.",
+  "ko": "가까운 관계의 사람들은 스스로를 하나의 민족으로 여기게 될 수 있습니다. 여기서는 $visayan$, $tagalog$, $ilocano$ 인구층이 기존의 $filipino$ 문화의 일부가 됩니다. 수십 년에 걸쳐 그 문화에 융화되며, 그 문화가 어느 구성 문화의 본토 대부분을 차지하면 그 문화의 남은 인구층도 모두 뒤따릅니다."
+ },
+ "je_te_cm_finnish": {
+  "en": "Cultural Merge: $finnish$",
+  "ko": "문화 통합: $finnish$"
+ },
+ "je_te_cm_french": {
+  "en": "Cultural Merge: $french$",
+  "ko": "문화 통합: $french$"
+ },
+ "je_te_cm_french_reason": {
+  "en": "Closely related peoples can come to see themselves as one nation. Here $occitan$ pops would become part of the existing $french$ culture: over the decades they assimilate into it, and once it holds most of a constituent culture's homeland, every remaining pop of that culture follows. $wallonian$ and $catalan$ pops can join once they qualify as well. The merge begins only once the $law_public_schools$ law is in force, or our literacy is at least [GetPlayer.MakeScope.ScriptValue('te_cm_gate_literacy')|%0]. It pauses whenever that stops being true.\\n\\n#b Where each optional culture stands:#!\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_french_opt_wallonian')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_french_opt_catalan')]",
+  "ko": "가까운 관계에 있는 민족들은 스스로를 하나의 국민으로 여기게 될 수 있습니다. 여기서는 $occitan$ 인구층이 기존의 $french$ 문화에 속하게 됩니다. 수십 년에 걸쳐 그 문화에 융화되며, 그 문화가 어느 구성 문화의 본토 대부분을 차지하면 해당 문화의 남은 인구층도 모두 뒤따릅니다. $wallonian$ 및 $catalan$ 인구층도 자격을 갖추면 합류할 수 있습니다. 통합은 $law_public_schools$ 법이 적용 중이거나 우리의 식자율이 [GetPlayer.MakeScope.ScriptValue('te_cm_gate_literacy')|%0] 이상이어야 시작됩니다. 이 조건이 충족되지 않게 되면 그때마다 중단됩니다.\\n\\n#b 선택 문화별 현황:#!\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_french_opt_wallonian')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_french_opt_catalan')]"
+ },
+ "je_te_cm_german": {
+  "en": "Cultural Merge: $cm_german$",
+  "ko": "문화 통합: $cm_german$"
+ },
+ "je_te_cm_german_reason": {
+  "en": "Closely related peoples can come to see themselves as one nation. The core of this merge is $north_german$ and $south_german$. Over the decades their pops become $cm_german$, and once it holds most of a constituent culture's homeland, every remaining pop of that culture follows. $alemannic$ and $east_german$ pops can join once they qualify as well. The merge begins only once we have formed $GER$ or $HRE$.\\n\\n#b Where each optional culture stands:#!\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_german_opt_alemannic')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_german_opt_east_german')]",
+  "ko": "가까운 관계에 있는 민족들은 스스로를 하나의 국민으로 여기게 될 수 있습니다. 이번 통합의 핵심은 $north_german$ 및 $south_german$ 문화입니다. 수십 년에 걸쳐 그 인구층은 $cm_german$ 문화가 되며, 이 문화가 어느 구성 문화의 본토 대부분을 차지하면 해당 문화의 남은 인구층도 모두 뒤따릅니다. $alemannic$ 및 $east_german$ 인구층도 자격을 갖추면 합류할 수 있습니다. 통합은 우리가 $GER$(이)나 $HRE$(을)를 수립해야 시작됩니다.\\n\\n#b 선택 문화별 현황:#!\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_german_opt_alemannic')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_german_opt_east_german')]"
+ },
+ "je_te_cm_german_status_gate": {
+  "en": "Princes and confessions kept the north and the south apart, and a nation-state of their own is what joined them. The merge begins once we have formed $GER$ or $HRE$.",
+  "ko": "제후와 종파가 북부와 남부를 갈라놓았으며, 이들을 하나로 묶은 것은 자신들의 민족 국가였습니다. 통합은 우리가 $GER$(이)나 $HRE$(을)를 수립하면 시작됩니다."
+ },
+ "je_te_cm_gran_colombian": {
+  "en": "Cultural Merge: $cm_gran_colombian$",
+  "ko": "문화 통합: $cm_gran_colombian$"
+ },
+ "je_te_cm_gran_colombian_reason": {
+  "en": "Closely related peoples can come to see themselves as one nation. The core of this merge is $colombian$, $venezuelan$ and $ecuadorian$. Over the decades their pops become $cm_gran_colombian$, and once it holds most of a constituent culture's homeland, every remaining pop of that culture follows. The merge begins only once we have formed $GCO$.",
+  "ko": "가까운 관계에 있는 민족들은 스스로를 하나의 국민으로 여기게 될 수 있습니다. 이번 통합의 핵심은 $colombian$, $venezuelan$, $ecuadorian$ 문화입니다. 수십 년에 걸쳐 그 인구층은 $cm_gran_colombian$ 문화가 되며, 이 문화가 어느 구성 문화의 본토 대부분을 차지하면 해당 문화의 남은 인구층도 모두 뒤따릅니다. 통합은 우리가 $GCO$(을)를 수립해야 시작됩니다."
+ },
+ "je_te_cm_gran_colombian_status_gate": {
+  "en": "Bolívar's republic broke into three, each building an identity of its own, and only their union can undo it. The merge begins once we have formed $GCO$.",
+  "ko": "볼리바르의 공화국은 셋으로 갈라져 저마다의 정체성을 쌓았고, 이를 되돌릴 수 있는 것은 그들의 연합뿐입니다. 통합은 우리가 $GCO$(을)를 수립하면 시작됩니다."
+ },
+ "je_te_cm_hindustani": {
+  "en": "Cultural Merge: $hindustani$",
+  "ko": "문화 통합: $hindustani$"
+ },
+ "je_te_cm_hindustani_reason": {
+  "en": "Closely related peoples can come to see themselves as one nation. Here $avadhi$, $bundeli$, $chhattisgarhi$ and $bageli$ pops would become part of the existing $hindustani$ culture: over the decades they assimilate into it, and once it holds most of a constituent culture's homeland, every remaining pop of that culture follows.",
+  "ko": "가까운 관계에 있는 민족들은 스스로를 하나의 국민으로 여기게 될 수 있습니다. 여기서는 $avadhi$, $bundeli$, $chhattisgarhi$, $bageli$ 인구층이 기존의 $hindustani$ 문화에 속하게 됩니다. 수십 년에 걸쳐 그 문화에 융화되며, 그 문화가 어느 구성 문화의 본토 대부분을 차지하면 해당 문화의 남은 인구층도 모두 뒤따릅니다."
+ },
+ "je_te_cm_hungarian": {
+  "en": "Cultural Merge: $hungarian$",
+  "ko": "문화 통합: $hungarian$"
+ },
+ "je_te_cm_indian": {
+  "en": "Cultural Merge: $cm_indian$",
+  "ko": "문화 통합: $cm_indian$"
+ },
+ "je_te_cm_indian_reason": {
+  "en": "Peoples whose languages belong to different families can still come to see themselves as one nation. This merge has no core: it begins once the cultures of its roster that qualify hold [GetPlayer.MakeScope.ScriptValue('te_cm_th_start_share')|%0] of the roster's homeland population, with [GetPlayer.MakeScope.ScriptValue('te_cm_th_pillar_share')|%0] of each of its pillars, $language_group_indo_aryan$ and $language_group_dravidian$. Those cultures found it, and over the decades their pops become $cm_indian$; once it holds most of a culture's homeland, every remaining pop of that culture follows. Other cultures of the roster join once they qualify.\\n\\n#b Where each culture whose homeland we hold stands:#![ROOT.GetCountry.GetCustom('te_cmg_indian_opt_hindustani')][ROOT.GetCountry.GetCustom('te_cmg_indian_opt_avadhi')][ROOT.GetCountry.GetCustom('te_cmg_indian_opt_bundeli')][ROOT.GetCountry.GetCustom('te_cmg_indian_opt_chhattisgarhi')][ROOT.GetCountry.GetCustom('te_cmg_indian_opt_bageli')][ROOT.GetCountry.GetCustom('te_cmg_indian_opt_bihari')][ROOT.GetCountry.GetCustom('te_cmg_indian_opt_bengali')][ROOT.GetCountry.GetCustom('te_cmg_indian_opt_oriya')][ROOT.GetCountry.GetCustom('te_cmg_indian_opt_assamese')][ROOT.GetCountry.GetCustom('te_cmg_indian_opt_marathi')][ROOT.GetCountry.GetCustom('te_cmg_indian_opt_deccani')][ROOT.GetCountry.GetCustom('te_cmg_indian_opt_gujarati')][ROOT.GetCountry.GetCustom('te_cmg_indian_opt_rajput')][ROOT.GetCountry.GetCustom('te_cmg_indian_opt_panjabi')][ROOT.GetCountry.GetCustom('te_cmg_indian_opt_sindi')][ROOT.GetCountry.GetCustom('te_cmg_indian_opt_kashmiri')][ROOT.GetCountry.GetCustom('te_cmg_indian_opt_kho')][ROOT.GetCountry.GetCustom('te_cmg_indian_opt_nepali')][ROOT.GetCountry.GetCustom('te_cmg_indian_opt_pahari')][ROOT.GetCountry.GetCustom('te_cmg_indian_opt_sinhala')][ROOT.GetCountry.GetCustom('te_cmg_indian_opt_pathan')][ROOT.GetCountry.GetCustom('te_cmg_indian_opt_tamil')][ROOT.GetCountry.GetCustom('te_cmg_indian_opt_telegu')][ROOT.GetCountry.GetCustom('te_cmg_indian_opt_kannada')][ROOT.GetCountry.GetCustom('te_cmg_indian_opt_malayalam')][ROOT.GetCountry.GetCustom('te_cmg_indian_opt_gondi')][ROOT.GetCountry.GetCustom('te_cmg_indian_opt_manipuri')][ROOT.GetCountry.GetCustom('te_cmg_indian_opt_lushai')][ROOT.GetCountry.GetCustom('te_cmg_indian_opt_naga')][ROOT.GetCountry.GetCustom('te_cmg_indian_opt_cm_indic')][ROOT.GetCountry.GetCustom('te_cmg_indian_opt_cm_dravidian')]",
+  "ko": "언어의 계통이 서로 다른 민족들도 스스로를 하나의 국민으로 여기게 될 수 있습니다. 이번 통합에는 핵심 문화가 없습니다. 대상 문화 중 자격을 갖춘 문화들이 대상 문화 전체 본토 인구의 [GetPlayer.MakeScope.ScriptValue('te_cm_th_start_share')|%0]를 차지하고, 통합의 축인 $language_group_indo_aryan$ 및 $language_group_dravidian$ 계통 각각에서 [GetPlayer.MakeScope.ScriptValue('te_cm_th_pillar_share')|%0]를 차지하면 시작됩니다. 이 문화들이 통합의 창설 문화가 되며, 수십 년에 걸쳐 그 인구층은 $cm_indian$ 문화가 됩니다. 이 문화가 어느 문화의 본토 대부분을 차지하면 해당 문화의 남은 인구층도 모두 뒤따릅니다. 대상의 다른 문화는 자격을 갖추면 합류합니다.\\n\\n#b 우리가 본토를 보유한 문화별 현황:#![ROOT.GetCountry.GetCustom('te_cmg_indian_opt_hindustani')][ROOT.GetCountry.GetCustom('te_cmg_indian_opt_avadhi')][ROOT.GetCountry.GetCustom('te_cmg_indian_opt_bundeli')][ROOT.GetCountry.GetCustom('te_cmg_indian_opt_chhattisgarhi')][ROOT.GetCountry.GetCustom('te_cmg_indian_opt_bageli')][ROOT.GetCountry.GetCustom('te_cmg_indian_opt_bihari')][ROOT.GetCountry.GetCustom('te_cmg_indian_opt_bengali')][ROOT.GetCountry.GetCustom('te_cmg_indian_opt_oriya')][ROOT.GetCountry.GetCustom('te_cmg_indian_opt_assamese')][ROOT.GetCountry.GetCustom('te_cmg_indian_opt_marathi')][ROOT.GetCountry.GetCustom('te_cmg_indian_opt_deccani')][ROOT.GetCountry.GetCustom('te_cmg_indian_opt_gujarati')][ROOT.GetCountry.GetCustom('te_cmg_indian_opt_rajput')][ROOT.GetCountry.GetCustom('te_cmg_indian_opt_panjabi')][ROOT.GetCountry.GetCustom('te_cmg_indian_opt_sindi')][ROOT.GetCountry.GetCustom('te_cmg_indian_opt_kashmiri')][ROOT.GetCountry.GetCustom('te_cmg_indian_opt_kho')][ROOT.GetCountry.GetCustom('te_cmg_indian_opt_nepali')][ROOT.GetCountry.GetCustom('te_cmg_indian_opt_pahari')][ROOT.GetCountry.GetCustom('te_cmg_indian_opt_sinhala')][ROOT.GetCountry.GetCustom('te_cmg_indian_opt_pathan')][ROOT.GetCountry.GetCustom('te_cmg_indian_opt_tamil')][ROOT.GetCountry.GetCustom('te_cmg_indian_opt_telegu')][ROOT.GetCountry.GetCustom('te_cmg_indian_opt_kannada')][ROOT.GetCountry.GetCustom('te_cmg_indian_opt_malayalam')][ROOT.GetCountry.GetCustom('te_cmg_indian_opt_gondi')][ROOT.GetCountry.GetCustom('te_cmg_indian_opt_manipuri')][ROOT.GetCountry.GetCustom('te_cmg_indian_opt_lushai')][ROOT.GetCountry.GetCustom('te_cmg_indian_opt_naga')][ROOT.GetCountry.GetCustom('te_cmg_indian_opt_cm_indic')][ROOT.GetCountry.GetCustom('te_cmg_indian_opt_cm_dravidian')]"
+ },
+ "je_te_cm_indic": {
+  "en": "Cultural Merge: $cm_indic$",
+  "ko": "문화 통합: $cm_indic$"
+ },
+ "je_te_cm_indic_reason": {
+  "en": "Closely related peoples can come to see themselves as one nation. The core of this merge is $hindustani$, $bihari$, $marathi$, $gujarati$, $rajput$ and $oriya$. Over the decades their pops become $cm_indic$, and once it holds most of a constituent culture's homeland, every remaining pop of that culture follows. $bengali$, $panjabi$, $sindi$, $assamese$, $kashmiri$, $kho$, $nepali$, $pahari$, $sinhala$, $deccani$ and $pathan$ pops can join once they qualify as well.\\n\\n#b Where each optional culture stands:#!\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_indic_opt_bengali')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_indic_opt_panjabi')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_indic_opt_sindi')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_indic_opt_assamese')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_indic_opt_kashmiri')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_indic_opt_kho')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_indic_opt_nepali')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_indic_opt_pahari')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_indic_opt_sinhala')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_indic_opt_deccani')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_indic_opt_pathan')]",
+  "ko": "가까운 관계에 있는 민족들은 스스로를 하나의 국민으로 여기게 될 수 있습니다. 이번 통합의 핵심은 $hindustani$, $bihari$, $marathi$, $gujarati$, $rajput$, $oriya$ 문화입니다. 수십 년에 걸쳐 그 인구층은 $cm_indic$ 문화가 되며, 이 문화가 어느 구성 문화의 본토 대부분을 차지하면 해당 문화의 남은 인구층도 모두 뒤따릅니다. $bengali$, $panjabi$, $sindi$, $assamese$, $kashmiri$, $kho$, $nepali$, $pahari$, $sinhala$, $deccani$, $pathan$ 인구층도 자격을 갖추면 합류할 수 있습니다.\\n\\n#b 선택 문화별 현황:#!\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_indic_opt_bengali')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_indic_opt_panjabi')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_indic_opt_sindi')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_indic_opt_assamese')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_indic_opt_kashmiri')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_indic_opt_kho')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_indic_opt_nepali')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_indic_opt_pahari')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_indic_opt_sinhala')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_indic_opt_deccani')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_indic_opt_pathan')]"
+ },
+ "je_te_cm_indic_status_component_hindustani": {
+  "en": "The $hindustani$ merge has to finish first.",
+  "ko": "$hindustani$ 통합이 먼저 끝나야 합니다."
+ },
+ "je_te_cm_indic_status_tech_bihari": {
+  "en": "$bihari$ pops need $pan-nationalism$ as well.",
+  "ko": "$bihari$ 인구층에는 $pan-nationalism$ 기술도 필요합니다."
+ },
+ "je_te_cm_indonesian": {
+  "en": "Cultural Merge: $cm_indonesian$",
+  "ko": "문화 통합: $cm_indonesian$"
+ },
+ "je_te_cm_indonesian_reason": {
+  "en": "Closely related peoples can come to see themselves as one nation. The core of this merge is $javan$, $malay$, $sumatran$ and $bornean$. Over the decades their pops become $cm_indonesian$, and once it holds most of a constituent culture's homeland, every remaining pop of that culture follows. $balinese$ pops can join once they qualify as well. The merge begins only once we have formed $IDN$.\\n\\n#b Where each optional culture stands:#!\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_indonesian_opt_balinese')]",
+  "ko": "가까운 관계에 있는 민족들은 스스로를 하나의 국민으로 여기게 될 수 있습니다. 이번 통합의 핵심은 $javan$, $malay$, $sumatran$, $bornean$ 문화입니다. 수십 년에 걸쳐 그 인구층은 $cm_indonesian$ 문화가 되며, 이 문화가 어느 구성 문화의 본토 대부분을 차지하면 해당 문화의 남은 인구층도 모두 뒤따릅니다. $balinese$ 인구층도 자격을 갖추면 합류할 수 있습니다. 통합은 우리가 $IDN$(을)를 수립해야 시작됩니다.\\n\\n#b 선택 문화별 현황:#!\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_indonesian_opt_balinese')]"
+ },
+ "je_te_cm_indonesian_status_gate": {
+  "en": "A common national language came with the independence movement and the republic it founded. The merge begins once we have formed $IDN$.",
+  "ko": "공통의 국어는 독립 운동과 그 운동이 세운 공화국과 함께 생겨났습니다. 통합은 우리가 $IDN$(을)를 수립하면 시작됩니다."
+ },
+ "je_te_cm_italian": {
+  "en": "Cultural Merge: $cm_italian$",
+  "ko": "문화 통합: $cm_italian$"
+ },
+ "je_te_cm_italian_status_gate": {
+  "en": "Unification came first and the nation after it: once the country was made, its people still had to be made one. The merge begins once we have formed $ITA$.",
+  "ko": "통일이 먼저였고 국민은 그 뒤였습니다. 나라가 만들어진 뒤에도 그 백성을 하나로 만드는 일이 남아 있었습니다. 통합은 우리가 $ITA$(을)를 수립하면 시작됩니다."
+ },
+ "je_te_cm_japanese": {
+  "en": "Cultural Merge: $japanese$",
+  "ko": "문화 통합: $japanese$"
+ },
+ "je_te_cm_japanese_reason": {
+  "en": "Closely related peoples can come to see themselves as one nation. Here $ryukyuan$ pops would become part of the existing $japanese$ culture: over the decades they assimilate into it, and once it holds most of a constituent culture's homeland, every remaining pop of that culture follows. The merge begins only once the restoration crisis is over: $je_meiji_restoration$ has concluded, or the $law_bakufu$ law is gone.",
+  "ko": "가까운 관계에 있는 민족들은 스스로를 하나의 국민으로 여기게 될 수 있습니다. 여기서는 $ryukyuan$ 인구층이 기존의 $japanese$ 문화에 속하게 됩니다. 수십 년에 걸쳐 그 문화에 융화되며, 그 문화가 어느 구성 문화의 본토 대부분을 차지하면 해당 문화의 남은 인구층도 모두 뒤따릅니다. 통합은 유신의 위기가 끝나야 시작됩니다. 즉 $je_meiji_restoration$이 완료되었거나 $law_bakufu$ 법이 폐지되어야 합니다."
+ },
+ "je_te_cm_japanese_status_gate": {
+  "en": "The shogunate kept Ryukyu nominally foreign to protect its trade with China. The modern state that followed annexed it and schooled its people in the standard language. The merge begins once $je_meiji_restoration$ has concluded, or the $law_bakufu$ law is gone.",
+  "ko": "막부는 청과의 무역을 지키기 위해 류큐를 명목상 외국으로 남겨 두었습니다. 그 뒤를 이은 근대 국가는 류큐를 병합하고 그 백성에게 표준어를 가르쳤습니다. 통합은 $je_meiji_restoration$이 완료되었거나 $law_bakufu$ 법이 폐지되면 시작됩니다."
+ },
+ "je_te_cm_latin": {
+  "en": "Cultural Merge: $cm_latin$",
+  "ko": "문화 통합: $cm_latin$"
+ },
+ "je_te_cm_latin_american": {
+  "en": "Cultural Merge: $cm_latin_american$",
+  "ko": "문화 통합: $cm_latin_american$"
+ },
+ "je_te_cm_latin_american_reason": {
+  "en": "Closely related peoples can come to see themselves as one nation. This merge has no core: it begins once the cultures of its roster that qualify hold [GetPlayer.MakeScope.ScriptValue('te_cm_th_start_share')|%0] of the roster's homeland population, with [GetPlayer.MakeScope.ScriptValue('te_cm_th_pillar_share')|%0] of each of its pillars, $language_hispanophone$ and $language_lusophone$. Those cultures found it, and over the decades their pops become $cm_latin_american$; once it holds most of a culture's homeland, every remaining pop of that culture follows. Other cultures of the roster join once they qualify.\\n\\n#b Where each culture whose homeland we hold stands:#![ROOT.GetCountry.GetCustom('te_cmg_latin_american_opt_mexican')][ROOT.GetCountry.GetCustom('te_cmg_latin_american_opt_central_american')][ROOT.GetCountry.GetCustom('te_cmg_latin_american_opt_caribeno')][ROOT.GetCountry.GetCustom('te_cmg_latin_american_opt_colombian')][ROOT.GetCountry.GetCustom('te_cmg_latin_american_opt_venezuelan')][ROOT.GetCountry.GetCustom('te_cmg_latin_american_opt_ecuadorian')][ROOT.GetCountry.GetCustom('te_cmg_latin_american_opt_north_andean')][ROOT.GetCountry.GetCustom('te_cmg_latin_american_opt_south_andean')][ROOT.GetCountry.GetCustom('te_cmg_latin_american_opt_peruvian')][ROOT.GetCountry.GetCustom('te_cmg_latin_american_opt_bolivian')][ROOT.GetCountry.GetCustom('te_cmg_latin_american_opt_chilean')][ROOT.GetCountry.GetCustom('te_cmg_latin_american_opt_platinean')][ROOT.GetCountry.GetCustom('te_cmg_latin_american_opt_argentine')][ROOT.GetCountry.GetCustom('te_cmg_latin_american_opt_uruguayan')][ROOT.GetCountry.GetCustom('te_cmg_latin_american_opt_paraguayan')][ROOT.GetCountry.GetCustom('te_cmg_latin_american_opt_brazilian')][ROOT.GetCountry.GetCustom('te_cmg_latin_american_opt_nordestino')][ROOT.GetCountry.GetCustom('te_cmg_latin_american_opt_paulista')][ROOT.GetCountry.GetCustom('te_cmg_latin_american_opt_amazonic')][ROOT.GetCountry.GetCustom('te_cmg_latin_american_opt_sulista')][ROOT.GetCountry.GetCustom('te_cmg_latin_american_opt_cm_platine')][ROOT.GetCountry.GetCustom('te_cmg_latin_american_opt_cm_andean')][ROOT.GetCountry.GetCustom('te_cmg_latin_american_opt_cm_gran_colombian')]",
+  "ko": "가까운 관계에 있는 민족들은 스스로를 하나의 국민으로 여기게 될 수 있습니다. 이번 통합에는 핵심 문화가 없습니다. 대상 문화 중 자격을 갖춘 문화들이 대상 문화 전체 본토 인구의 [GetPlayer.MakeScope.ScriptValue('te_cm_th_start_share')|%0]를 차지하고, 통합의 축인 $language_hispanophone$ 및 $language_lusophone$ 언어권 각각에서 [GetPlayer.MakeScope.ScriptValue('te_cm_th_pillar_share')|%0]를 차지하면 시작됩니다. 이 문화들이 통합의 창설 문화가 되며, 수십 년에 걸쳐 그 인구층은 $cm_latin_american$ 문화가 됩니다. 이 문화가 어느 문화의 본토 대부분을 차지하면 해당 문화의 남은 인구층도 모두 뒤따릅니다. 대상의 다른 문화는 자격을 갖추면 합류합니다.\\n\\n#b 우리가 본토를 보유한 문화별 현황:#![ROOT.GetCountry.GetCustom('te_cmg_latin_american_opt_mexican')][ROOT.GetCountry.GetCustom('te_cmg_latin_american_opt_central_american')][ROOT.GetCountry.GetCustom('te_cmg_latin_american_opt_caribeno')][ROOT.GetCountry.GetCustom('te_cmg_latin_american_opt_colombian')][ROOT.GetCountry.GetCustom('te_cmg_latin_american_opt_venezuelan')][ROOT.GetCountry.GetCustom('te_cmg_latin_american_opt_ecuadorian')][ROOT.GetCountry.GetCustom('te_cmg_latin_american_opt_north_andean')][ROOT.GetCountry.GetCustom('te_cmg_latin_american_opt_south_andean')][ROOT.GetCountry.GetCustom('te_cmg_latin_american_opt_peruvian')][ROOT.GetCountry.GetCustom('te_cmg_latin_american_opt_bolivian')][ROOT.GetCountry.GetCustom('te_cmg_latin_american_opt_chilean')][ROOT.GetCountry.GetCustom('te_cmg_latin_american_opt_platinean')][ROOT.GetCountry.GetCustom('te_cmg_latin_american_opt_argentine')][ROOT.GetCountry.GetCustom('te_cmg_latin_american_opt_uruguayan')][ROOT.GetCountry.GetCustom('te_cmg_latin_american_opt_paraguayan')][ROOT.GetCountry.GetCustom('te_cmg_latin_american_opt_brazilian')][ROOT.GetCountry.GetCustom('te_cmg_latin_american_opt_nordestino')][ROOT.GetCountry.GetCustom('te_cmg_latin_american_opt_paulista')][ROOT.GetCountry.GetCustom('te_cmg_latin_american_opt_amazonic')][ROOT.GetCountry.GetCustom('te_cmg_latin_american_opt_sulista')][ROOT.GetCountry.GetCustom('te_cmg_latin_american_opt_cm_platine')][ROOT.GetCountry.GetCustom('te_cmg_latin_american_opt_cm_andean')][ROOT.GetCountry.GetCustom('te_cmg_latin_american_opt_cm_gran_colombian')]"
+ },
+ "je_te_cm_latin_reason": {
+  "en": "Closely related peoples can come to see themselves as one nation. The core of this merge is $french$, $cm_italian$, $spanish$ and $portuguese$. Over the decades their pops become $cm_latin$, and once it holds most of a constituent culture's homeland, every remaining pop of that culture follows. $romanian$ pops can join once they qualify as well.\\n\\n#b Where each optional culture stands:#!\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_latin_opt_romanian')]",
+  "ko": "가까운 관계에 있는 민족들은 스스로를 하나의 국민으로 여기게 될 수 있습니다. 이번 통합의 핵심은 $french$, $cm_italian$, $spanish$, $portuguese$ 문화입니다. 수십 년에 걸쳐 그 인구층은 $cm_latin$ 문화가 되며, 이 문화가 어느 구성 문화의 본토 대부분을 차지하면 해당 문화의 남은 인구층도 모두 뒤따릅니다. $romanian$ 인구층도 자격을 갖추면 합류할 수 있습니다.\\n\\n#b 선택 문화별 현황:#!\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_latin_opt_romanian')]"
+ },
+ "je_te_cm_mesoamerican": {
+  "en": "Cultural Merge: $cm_mesoamerican$",
+  "ko": "문화 통합: $cm_mesoamerican$"
+ },
+ "je_te_cm_mesoamerican_reason": {
+  "en": "Peoples whose languages belong to different families can still come to see themselves as one nation. This merge has no core: it begins once the cultures of its roster that qualify hold [GetPlayer.MakeScope.ScriptValue('te_cm_th_start_share')|%0] of the roster's homeland population, with [GetPlayer.MakeScope.ScriptValue('te_cm_th_pillar_share')|%0] of each of its pillars, $language_group_uto_aztecan$, $language_group_mayan$ and $language_group_oto_manguean$. Those cultures found it, and over the decades their pops become $cm_mesoamerican$; once it holds most of a culture's homeland, every remaining pop of that culture follows. Other cultures of the roster join once they qualify.\\n\\n#b Where each culture whose homeland we hold stands:#![ROOT.GetCountry.GetCustom('te_cmg_mesoamerican_opt_nahua')][ROOT.GetCountry.GetCustom('te_cmg_mesoamerican_opt_mayan')][ROOT.GetCountry.GetCustom('te_cmg_mesoamerican_opt_zapotec')][ROOT.GetCountry.GetCustom('te_cmg_mesoamerican_opt_mixtec')][ROOT.GetCountry.GetCustom('te_cmg_mesoamerican_opt_tarascan')]",
+  "ko": "언어의 계통이 서로 다른 민족들도 스스로를 하나의 국민으로 여기게 될 수 있습니다. 이번 통합에는 핵심 문화가 없습니다. 대상 문화 중 자격을 갖춘 문화들이 대상 문화 전체 본토 인구의 [GetPlayer.MakeScope.ScriptValue('te_cm_th_start_share')|%0]를 차지하고, 통합의 축인 $language_group_uto_aztecan$, $language_group_mayan$, $language_group_oto_manguean$ 계통 각각에서 [GetPlayer.MakeScope.ScriptValue('te_cm_th_pillar_share')|%0]를 차지하면 시작됩니다. 이 문화들이 통합의 창설 문화가 되며, 수십 년에 걸쳐 그 인구층은 $cm_mesoamerican$ 문화가 됩니다. 이 문화가 어느 문화의 본토 대부분을 차지하면 해당 문화의 남은 인구층도 모두 뒤따릅니다. 대상의 다른 문화는 자격을 갖추면 합류합니다.\\n\\n#b 우리가 본토를 보유한 문화별 현황:#![ROOT.GetCountry.GetCustom('te_cmg_mesoamerican_opt_nahua')][ROOT.GetCountry.GetCustom('te_cmg_mesoamerican_opt_mayan')][ROOT.GetCountry.GetCustom('te_cmg_mesoamerican_opt_zapotec')][ROOT.GetCountry.GetCustom('te_cmg_mesoamerican_opt_mixtec')][ROOT.GetCountry.GetCustom('te_cmg_mesoamerican_opt_tarascan')]"
+ },
+ "je_te_cm_middle_eastern": {
+  "en": "Cultural Merge: $cm_middle_eastern$",
+  "ko": "문화 통합: $cm_middle_eastern$"
+ },
+ "je_te_cm_middle_eastern_reason": {
+  "en": "Peoples whose languages belong to different families can still come to see themselves as one nation. This merge has no core: it begins once the cultures of its roster that qualify hold [GetPlayer.MakeScope.ScriptValue('te_cm_th_start_share')|%0] of the roster's homeland population, with [GetPlayer.MakeScope.ScriptValue('te_cm_th_pillar_share')|%0] of each of its pillars, $language_group_semitic$, $language_group_iranic$ and $language_group_turkic$. Those cultures found it, and over the decades their pops become $cm_middle_eastern$; once it holds most of a culture's homeland, every remaining pop of that culture follows. Other cultures of the roster join once they qualify.\\n\\n#b Where each culture whose homeland we hold stands:#![ROOT.GetCountry.GetCustom('te_cmg_middle_eastern_opt_mashriqi')][ROOT.GetCountry.GetCustom('te_cmg_middle_eastern_opt_misri')][ROOT.GetCountry.GetCustom('te_cmg_middle_eastern_opt_maghrebi')][ROOT.GetCountry.GetCustom('te_cmg_middle_eastern_opt_bedouin')][ROOT.GetCountry.GetCustom('te_cmg_middle_eastern_opt_yemenite')][ROOT.GetCountry.GetCustom('te_cmg_middle_eastern_opt_bidan')][ROOT.GetCountry.GetCustom('te_cmg_middle_eastern_opt_assyrian')][ROOT.GetCountry.GetCustom('te_cmg_middle_eastern_opt_sudanese')][ROOT.GetCountry.GetCustom('te_cmg_middle_eastern_opt_haratin')][ROOT.GetCountry.GetCustom('te_cmg_middle_eastern_opt_persian')][ROOT.GetCountry.GetCustom('te_cmg_middle_eastern_opt_luri')][ROOT.GetCountry.GetCustom('te_cmg_middle_eastern_opt_kurdish')][ROOT.GetCountry.GetCustom('te_cmg_middle_eastern_opt_baluchi')][ROOT.GetCountry.GetCustom('te_cmg_middle_eastern_opt_mazanderani')][ROOT.GetCountry.GetCustom('te_cmg_middle_eastern_opt_pashtun')][ROOT.GetCountry.GetCustom('te_cmg_middle_eastern_opt_tajik')][ROOT.GetCountry.GetCustom('te_cmg_middle_eastern_opt_hazara')][ROOT.GetCountry.GetCustom('te_cmg_middle_eastern_opt_turkish')][ROOT.GetCountry.GetCustom('te_cmg_middle_eastern_opt_azerbaijani')][ROOT.GetCountry.GetCustom('te_cmg_middle_eastern_opt_turkmen')][ROOT.GetCountry.GetCustom('te_cmg_middle_eastern_opt_uzbek')][ROOT.GetCountry.GetCustom('te_cmg_middle_eastern_opt_kazak')][ROOT.GetCountry.GetCustom('te_cmg_middle_eastern_opt_kirgiz')][ROOT.GetCountry.GetCustom('te_cmg_middle_eastern_opt_uighur')][ROOT.GetCountry.GetCustom('te_cmg_middle_eastern_opt_tatar')][ROOT.GetCountry.GetCustom('te_cmg_middle_eastern_opt_bashkir')][ROOT.GetCountry.GetCustom('te_cmg_middle_eastern_opt_crimean_tatar')][ROOT.GetCountry.GetCustom('te_cmg_middle_eastern_opt_caucasian_turk')][ROOT.GetCountry.GetCustom('te_cmg_middle_eastern_opt_berber')][ROOT.GetCountry.GetCustom('te_cmg_middle_eastern_opt_tuareg')][ROOT.GetCountry.GetCustom('te_cmg_middle_eastern_opt_sephardic')][ROOT.GetCountry.GetCustom('te_cmg_middle_eastern_opt_armenian')][ROOT.GetCountry.GetCustom('te_cmg_middle_eastern_opt_cm_arab')][ROOT.GetCountry.GetCustom('te_cmg_middle_eastern_opt_cm_oghuz_turkic')][ROOT.GetCountry.GetCustom('te_cmg_middle_eastern_opt_cm_pan_turkic')]",
+  "ko": "언어의 계통이 서로 다른 민족들도 스스로를 하나의 국민으로 여기게 될 수 있습니다. 이번 통합에는 핵심 문화가 없습니다. 대상 문화 중 자격을 갖춘 문화들이 대상 문화 전체 본토 인구의 [GetPlayer.MakeScope.ScriptValue('te_cm_th_start_share')|%0]를 차지하고, 통합의 축인 $language_group_semitic$, $language_group_iranic$, $language_group_turkic$ 계통 각각에서 [GetPlayer.MakeScope.ScriptValue('te_cm_th_pillar_share')|%0]를 차지하면 시작됩니다. 이 문화들이 통합의 창설 문화가 되며, 수십 년에 걸쳐 그 인구층은 $cm_middle_eastern$ 문화가 됩니다. 이 문화가 어느 문화의 본토 대부분을 차지하면 해당 문화의 남은 인구층도 모두 뒤따릅니다. 대상의 다른 문화는 자격을 갖추면 합류합니다.\\n\\n#b 우리가 본토를 보유한 문화별 현황:#![ROOT.GetCountry.GetCustom('te_cmg_middle_eastern_opt_mashriqi')][ROOT.GetCountry.GetCustom('te_cmg_middle_eastern_opt_misri')][ROOT.GetCountry.GetCustom('te_cmg_middle_eastern_opt_maghrebi')][ROOT.GetCountry.GetCustom('te_cmg_middle_eastern_opt_bedouin')][ROOT.GetCountry.GetCustom('te_cmg_middle_eastern_opt_yemenite')][ROOT.GetCountry.GetCustom('te_cmg_middle_eastern_opt_bidan')][ROOT.GetCountry.GetCustom('te_cmg_middle_eastern_opt_assyrian')][ROOT.GetCountry.GetCustom('te_cmg_middle_eastern_opt_sudanese')][ROOT.GetCountry.GetCustom('te_cmg_middle_eastern_opt_haratin')][ROOT.GetCountry.GetCustom('te_cmg_middle_eastern_opt_persian')][ROOT.GetCountry.GetCustom('te_cmg_middle_eastern_opt_luri')][ROOT.GetCountry.GetCustom('te_cmg_middle_eastern_opt_kurdish')][ROOT.GetCountry.GetCustom('te_cmg_middle_eastern_opt_baluchi')][ROOT.GetCountry.GetCustom('te_cmg_middle_eastern_opt_mazanderani')][ROOT.GetCountry.GetCustom('te_cmg_middle_eastern_opt_pashtun')][ROOT.GetCountry.GetCustom('te_cmg_middle_eastern_opt_tajik')][ROOT.GetCountry.GetCustom('te_cmg_middle_eastern_opt_hazara')][ROOT.GetCountry.GetCustom('te_cmg_middle_eastern_opt_turkish')][ROOT.GetCountry.GetCustom('te_cmg_middle_eastern_opt_azerbaijani')][ROOT.GetCountry.GetCustom('te_cmg_middle_eastern_opt_turkmen')][ROOT.GetCountry.GetCustom('te_cmg_middle_eastern_opt_uzbek')][ROOT.GetCountry.GetCustom('te_cmg_middle_eastern_opt_kazak')][ROOT.GetCountry.GetCustom('te_cmg_middle_eastern_opt_kirgiz')][ROOT.GetCountry.GetCustom('te_cmg_middle_eastern_opt_uighur')][ROOT.GetCountry.GetCustom('te_cmg_middle_eastern_opt_tatar')][ROOT.GetCountry.GetCustom('te_cmg_middle_eastern_opt_bashkir')][ROOT.GetCountry.GetCustom('te_cmg_middle_eastern_opt_crimean_tatar')][ROOT.GetCountry.GetCustom('te_cmg_middle_eastern_opt_caucasian_turk')][ROOT.GetCountry.GetCustom('te_cmg_middle_eastern_opt_berber')][ROOT.GetCountry.GetCustom('te_cmg_middle_eastern_opt_tuareg')][ROOT.GetCountry.GetCustom('te_cmg_middle_eastern_opt_sephardic')][ROOT.GetCountry.GetCustom('te_cmg_middle_eastern_opt_armenian')][ROOT.GetCountry.GetCustom('te_cmg_middle_eastern_opt_cm_arab')][ROOT.GetCountry.GetCustom('te_cmg_middle_eastern_opt_cm_oghuz_turkic')][ROOT.GetCountry.GetCustom('te_cmg_middle_eastern_opt_cm_pan_turkic')]"
+ },
+ "je_te_cm_mongol": {
+  "en": "Cultural Merge: $mongol$",
+  "ko": "문화 통합: $mongol$"
+ },
+ "je_te_cm_mongol_reason": {
+  "en": "Closely related peoples can come to see themselves as one nation. Here $buryat$ pops would become part of the existing $mongol$ culture: over the decades they assimilate into it, and once it holds most of a constituent culture's homeland, every remaining pop of that culture follows. $kalmyk$ pops can join once they qualify as well.\\n\\n#b Where each optional culture stands:#!\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_mongol_opt_kalmyk')]",
+  "ko": "가까운 관계에 있는 민족들은 스스로를 하나의 국민으로 여기게 될 수 있습니다. 여기서는 $buryat$ 인구층이 기존의 $mongol$ 문화에 속하게 됩니다. 수십 년에 걸쳐 그 문화에 융화되며, 그 문화가 어느 구성 문화의 본토 대부분을 차지하면 해당 문화의 남은 인구층도 모두 뒤따릅니다. $kalmyk$ 인구층도 자격을 갖추면 합류할 수 있습니다.\\n\\n#b 선택 문화별 현황:#!\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_mongol_opt_kalmyk')]"
+ },
+ "je_te_cm_native_american": {
+  "en": "Cultural Merge: $cm_native_american$",
+  "ko": "문화 통합: $cm_native_american$"
+ },
+ "je_te_cm_native_american_reason": {
+  "en": "Peoples whose languages belong to different families can still come to see themselves as one nation. This merge has no core: it begins once the cultures of its roster that qualify hold [GetPlayer.MakeScope.ScriptValue('te_cm_th_start_share')|%0] of the roster's homeland population, with [GetPlayer.MakeScope.ScriptValue('te_cm_th_pillar_share')|%0] of each of its pillars, $language_group_algic$, $language_group_siouan$ and $language_group_iroquoian$. Those cultures found it, and over the decades their pops become $cm_native_american$; once it holds most of a culture's homeland, every remaining pop of that culture follows. Other cultures of the roster join once they qualify.\\n\\n#b Where each culture whose homeland we hold stands:#![ROOT.GetCountry.GetCustom('te_cmg_native_american_opt_algonquian')][ROOT.GetCountry.GetCustom('te_cmg_native_american_opt_cree')][ROOT.GetCountry.GetCustom('te_cmg_native_american_opt_siouan')][ROOT.GetCountry.GetCustom('te_cmg_native_american_opt_dakota')][ROOT.GetCountry.GetCustom('te_cmg_native_american_opt_iroquoian')][ROOT.GetCountry.GetCustom('te_cmg_native_american_opt_cherokee')][ROOT.GetCountry.GetCustom('te_cmg_native_american_opt_muskogean')][ROOT.GetCountry.GetCustom('te_cmg_native_american_opt_caddoan')][ROOT.GetCountry.GetCustom('te_cmg_native_american_opt_comanche')][ROOT.GetCountry.GetCustom('te_cmg_native_american_opt_apache')][ROOT.GetCountry.GetCustom('te_cmg_native_american_opt_navajo')][ROOT.GetCountry.GetCustom('te_cmg_native_american_opt_pueblo')][ROOT.GetCountry.GetCustom('te_cmg_native_american_opt_oodham')][ROOT.GetCountry.GetCustom('te_cmg_native_american_opt_paiute')][ROOT.GetCountry.GetCustom('te_cmg_native_american_opt_nez_perce')][ROOT.GetCountry.GetCustom('te_cmg_native_american_opt_salish')][ROOT.GetCountry.GetCustom('te_cmg_native_american_opt_hokan')][ROOT.GetCountry.GetCustom('te_cmg_native_american_opt_athabaskan')][ROOT.GetCountry.GetCustom('te_cmg_native_american_opt_inuit')][ROOT.GetCountry.GetCustom('te_cmg_native_american_opt_metis')]",
+  "ko": "언어의 계통이 서로 다른 민족들도 스스로를 하나의 국민으로 여기게 될 수 있습니다. 이번 통합에는 핵심 문화가 없습니다. 대상 문화 중 자격을 갖춘 문화들이 대상 문화 전체 본토 인구의 [GetPlayer.MakeScope.ScriptValue('te_cm_th_start_share')|%0]를 차지하고, 통합의 축인 $language_group_algic$, $language_group_siouan$, $language_group_iroquoian$ 계통 각각에서 [GetPlayer.MakeScope.ScriptValue('te_cm_th_pillar_share')|%0]를 차지하면 시작됩니다. 이 문화들이 통합의 창설 문화가 되며, 수십 년에 걸쳐 그 인구층은 $cm_native_american$ 문화가 됩니다. 이 문화가 어느 문화의 본토 대부분을 차지하면 해당 문화의 남은 인구층도 모두 뒤따릅니다. 대상의 다른 문화는 자격을 갖추면 합류합니다.\\n\\n#b 우리가 본토를 보유한 문화별 현황:#![ROOT.GetCountry.GetCustom('te_cmg_native_american_opt_algonquian')][ROOT.GetCountry.GetCustom('te_cmg_native_american_opt_cree')][ROOT.GetCountry.GetCustom('te_cmg_native_american_opt_siouan')][ROOT.GetCountry.GetCustom('te_cmg_native_american_opt_dakota')][ROOT.GetCountry.GetCustom('te_cmg_native_american_opt_iroquoian')][ROOT.GetCountry.GetCustom('te_cmg_native_american_opt_cherokee')][ROOT.GetCountry.GetCustom('te_cmg_native_american_opt_muskogean')][ROOT.GetCountry.GetCustom('te_cmg_native_american_opt_caddoan')][ROOT.GetCountry.GetCustom('te_cmg_native_american_opt_comanche')][ROOT.GetCountry.GetCustom('te_cmg_native_american_opt_apache')][ROOT.GetCountry.GetCustom('te_cmg_native_american_opt_navajo')][ROOT.GetCountry.GetCustom('te_cmg_native_american_opt_pueblo')][ROOT.GetCountry.GetCustom('te_cmg_native_american_opt_oodham')][ROOT.GetCountry.GetCustom('te_cmg_native_american_opt_paiute')][ROOT.GetCountry.GetCustom('te_cmg_native_american_opt_nez_perce')][ROOT.GetCountry.GetCustom('te_cmg_native_american_opt_salish')][ROOT.GetCountry.GetCustom('te_cmg_native_american_opt_hokan')][ROOT.GetCountry.GetCustom('te_cmg_native_american_opt_athabaskan')][ROOT.GetCountry.GetCustom('te_cmg_native_american_opt_inuit')][ROOT.GetCountry.GetCustom('te_cmg_native_american_opt_metis')]"
+ },
+ "je_te_cm_native_south_american": {
+  "en": "Cultural Merge: $cm_native_south_american$",
+  "ko": "문화 통합: $cm_native_south_american$"
+ },
+ "je_te_cm_native_south_american_reason": {
+  "en": "Peoples whose languages belong to different families can still come to see themselves as one nation. This merge has no core: it begins once the cultures of its roster that qualify hold [GetPlayer.MakeScope.ScriptValue('te_cm_th_start_share')|%0] of the roster's homeland population, with [GetPlayer.MakeScope.ScriptValue('te_cm_th_pillar_share')|%0] of each of its pillars, $language_group_quechuan$ and $language_group_tupian$. Those cultures found it, and over the decades their pops become $cm_native_south_american$; once it holds most of a culture's homeland, every remaining pop of that culture follows. Other cultures of the roster join once they qualify.\\n\\n#b Where each culture whose homeland we hold stands:#![ROOT.GetCountry.GetCustom('te_cmg_native_south_american_opt_quechua')][ROOT.GetCountry.GetCustom('te_cmg_native_south_american_opt_aimara')][ROOT.GetCountry.GetCustom('te_cmg_native_south_american_opt_muisca')][ROOT.GetCountry.GetCustom('te_cmg_native_south_american_opt_amazonian')][ROOT.GetCountry.GetCustom('te_cmg_native_south_american_opt_tupinamba')][ROOT.GetCountry.GetCustom('te_cmg_native_south_american_opt_guarani')][ROOT.GetCountry.GetCustom('te_cmg_native_south_american_opt_patagonian')][ROOT.GetCountry.GetCustom('te_cmg_native_south_american_opt_guajiro')][ROOT.GetCountry.GetCustom('te_cmg_native_south_american_opt_miskito')][ROOT.GetCountry.GetCustom('te_cmg_native_south_american_opt_cariban')]",
+  "ko": "언어의 계통이 서로 다른 민족들도 스스로를 하나의 국민으로 여기게 될 수 있습니다. 이번 통합에는 핵심 문화가 없습니다. 대상 문화 중 자격을 갖춘 문화들이 대상 문화 전체 본토 인구의 [GetPlayer.MakeScope.ScriptValue('te_cm_th_start_share')|%0]를 차지하고, 통합의 축인 $language_group_quechuan$ 및 $language_group_tupian$ 계통 각각에서 [GetPlayer.MakeScope.ScriptValue('te_cm_th_pillar_share')|%0]를 차지하면 시작됩니다. 이 문화들이 통합의 창설 문화가 되며, 수십 년에 걸쳐 그 인구층은 $cm_native_south_american$ 문화가 됩니다. 이 문화가 어느 문화의 본토 대부분을 차지하면 해당 문화의 남은 인구층도 모두 뒤따릅니다. 대상의 다른 문화는 자격을 갖추면 합류합니다.\\n\\n#b 우리가 본토를 보유한 문화별 현황:#![ROOT.GetCountry.GetCustom('te_cmg_native_south_american_opt_quechua')][ROOT.GetCountry.GetCustom('te_cmg_native_south_american_opt_aimara')][ROOT.GetCountry.GetCustom('te_cmg_native_south_american_opt_muisca')][ROOT.GetCountry.GetCustom('te_cmg_native_south_american_opt_amazonian')][ROOT.GetCountry.GetCustom('te_cmg_native_south_american_opt_tupinamba')][ROOT.GetCountry.GetCustom('te_cmg_native_south_american_opt_guarani')][ROOT.GetCountry.GetCustom('te_cmg_native_south_american_opt_patagonian')][ROOT.GetCountry.GetCustom('te_cmg_native_south_american_opt_guajiro')][ROOT.GetCountry.GetCustom('te_cmg_native_south_american_opt_miskito')][ROOT.GetCountry.GetCustom('te_cmg_native_south_american_opt_cariban')]"
+ },
+ "je_te_cm_nguni": {
+  "en": "Cultural Merge: $cm_nguni$",
+  "ko": "문화 통합: $cm_nguni$"
+ },
+ "je_te_cm_oghuz_turkic": {
+  "en": "Cultural Merge: $cm_oghuz_turkic$",
+  "ko": "문화 통합: $cm_oghuz_turkic$"
+ },
+ "je_te_cm_oghuz_turkic_reason": {
+  "en": "Closely related peoples can come to see themselves as one nation. The core of this merge is $turkish$ and $azerbaijani$. Over the decades their pops become $cm_oghuz_turkic$, and once it holds most of a constituent culture's homeland, every remaining pop of that culture follows. $turkmen$ pops can join once they qualify as well.\\n\\n#b Where each optional culture stands:#!\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_oghuz_turkic_opt_turkmen')]",
+  "ko": "가까운 관계에 있는 민족들은 스스로를 하나의 국민으로 여기게 될 수 있습니다. 이번 통합의 핵심은 $turkish$ 및 $azerbaijani$ 문화입니다. 수십 년에 걸쳐 그 인구층은 $cm_oghuz_turkic$ 문화가 되며, 이 문화가 어느 구성 문화의 본토 대부분을 차지하면 해당 문화의 남은 인구층도 모두 뒤따릅니다. $turkmen$ 인구층도 자격을 갖추면 합류할 수 있습니다.\\n\\n#b 선택 문화별 현황:#!\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_oghuz_turkic_opt_turkmen')]"
+ },
+ "je_te_cm_pan_american": {
+  "en": "Cultural Merge: $cm_pan_american$",
+  "ko": "문화 통합: $cm_pan_american$"
+ },
+ "je_te_cm_pan_american_reason": {
+  "en": "Peoples whose languages belong to different families can still come to see themselves as one nation. This merge has no core: it begins once the cultures of its roster that qualify hold [GetPlayer.MakeScope.ScriptValue('te_cm_th_start_share')|%0] of the roster's homeland population, with [GetPlayer.MakeScope.ScriptValue('te_cm_th_pillar_share')|%0] of each of its pillars, $language_group_germanic$ and $language_group_romance$. Those cultures found it, and over the decades their pops become $cm_pan_american$; once it holds most of a culture's homeland, every remaining pop of that culture follows. Other cultures of the roster join once they qualify.\\n\\n#b Where each culture whose homeland we hold stands:#![ROOT.GetCountry.GetCustom('te_cmg_pan_american_opt_yankee')][ROOT.GetCountry.GetCustom('te_cmg_pan_american_opt_dixie')][ROOT.GetCountry.GetCustom('te_cmg_pan_american_opt_anglo_canadian')][ROOT.GetCountry.GetCustom('te_cmg_pan_american_opt_franco_canadian')][ROOT.GetCountry.GetCustom('te_cmg_pan_american_opt_cajun')][ROOT.GetCountry.GetCustom('te_cmg_pan_american_opt_mexican')][ROOT.GetCountry.GetCustom('te_cmg_pan_american_opt_central_american')][ROOT.GetCountry.GetCustom('te_cmg_pan_american_opt_caribeno')][ROOT.GetCountry.GetCustom('te_cmg_pan_american_opt_colombian')][ROOT.GetCountry.GetCustom('te_cmg_pan_american_opt_venezuelan')][ROOT.GetCountry.GetCustom('te_cmg_pan_american_opt_ecuadorian')][ROOT.GetCountry.GetCustom('te_cmg_pan_american_opt_north_andean')][ROOT.GetCountry.GetCustom('te_cmg_pan_american_opt_south_andean')][ROOT.GetCountry.GetCustom('te_cmg_pan_american_opt_peruvian')][ROOT.GetCountry.GetCustom('te_cmg_pan_american_opt_bolivian')][ROOT.GetCountry.GetCustom('te_cmg_pan_american_opt_chilean')][ROOT.GetCountry.GetCustom('te_cmg_pan_american_opt_platinean')][ROOT.GetCountry.GetCustom('te_cmg_pan_american_opt_argentine')][ROOT.GetCountry.GetCustom('te_cmg_pan_american_opt_uruguayan')][ROOT.GetCountry.GetCustom('te_cmg_pan_american_opt_paraguayan')][ROOT.GetCountry.GetCustom('te_cmg_pan_american_opt_brazilian')][ROOT.GetCountry.GetCustom('te_cmg_pan_american_opt_nordestino')][ROOT.GetCountry.GetCustom('te_cmg_pan_american_opt_paulista')][ROOT.GetCountry.GetCustom('te_cmg_pan_american_opt_amazonic')][ROOT.GetCountry.GetCustom('te_cmg_pan_american_opt_sulista')][ROOT.GetCountry.GetCustom('te_cmg_pan_american_opt_afro_american')][ROOT.GetCountry.GetCustom('te_cmg_pan_american_opt_afro_caribbean')][ROOT.GetCountry.GetCustom('te_cmg_pan_american_opt_afro_caribeno')][ROOT.GetCountry.GetCustom('te_cmg_pan_american_opt_afro_brazilian')][ROOT.GetCountry.GetCustom('te_cmg_pan_american_opt_afro_antillean')][ROOT.GetCountry.GetCustom('te_cmg_pan_american_opt_cm_american')][ROOT.GetCountry.GetCustom('te_cmg_pan_american_opt_cm_anglophone')][ROOT.GetCountry.GetCustom('te_cmg_pan_american_opt_cm_canadian')][ROOT.GetCountry.GetCustom('te_cmg_pan_american_opt_cm_platine')][ROOT.GetCountry.GetCustom('te_cmg_pan_american_opt_cm_andean')][ROOT.GetCountry.GetCustom('te_cmg_pan_american_opt_cm_gran_colombian')][ROOT.GetCountry.GetCustom('te_cmg_pan_american_opt_cm_latin_american')]",
+  "ko": "언어의 계통이 서로 다른 민족들도 스스로를 하나의 국민으로 여기게 될 수 있습니다. 이번 통합에는 핵심 문화가 없습니다. 대상 문화 중 자격을 갖춘 문화들이 대상 문화 전체 본토 인구의 [GetPlayer.MakeScope.ScriptValue('te_cm_th_start_share')|%0]를 차지하고, 통합의 축인 $language_group_germanic$ 및 $language_group_romance$ 계통 각각에서 [GetPlayer.MakeScope.ScriptValue('te_cm_th_pillar_share')|%0]를 차지하면 시작됩니다. 이 문화들이 통합의 창설 문화가 되며, 수십 년에 걸쳐 그 인구층은 $cm_pan_american$ 문화가 됩니다. 이 문화가 어느 문화의 본토 대부분을 차지하면 해당 문화의 남은 인구층도 모두 뒤따릅니다. 대상의 다른 문화는 자격을 갖추면 합류합니다.\\n\\n#b 우리가 본토를 보유한 문화별 현황:#![ROOT.GetCountry.GetCustom('te_cmg_pan_american_opt_yankee')][ROOT.GetCountry.GetCustom('te_cmg_pan_american_opt_dixie')][ROOT.GetCountry.GetCustom('te_cmg_pan_american_opt_anglo_canadian')][ROOT.GetCountry.GetCustom('te_cmg_pan_american_opt_franco_canadian')][ROOT.GetCountry.GetCustom('te_cmg_pan_american_opt_cajun')][ROOT.GetCountry.GetCustom('te_cmg_pan_american_opt_mexican')][ROOT.GetCountry.GetCustom('te_cmg_pan_american_opt_central_american')][ROOT.GetCountry.GetCustom('te_cmg_pan_american_opt_caribeno')][ROOT.GetCountry.GetCustom('te_cmg_pan_american_opt_colombian')][ROOT.GetCountry.GetCustom('te_cmg_pan_american_opt_venezuelan')][ROOT.GetCountry.GetCustom('te_cmg_pan_american_opt_ecuadorian')][ROOT.GetCountry.GetCustom('te_cmg_pan_american_opt_north_andean')][ROOT.GetCountry.GetCustom('te_cmg_pan_american_opt_south_andean')][ROOT.GetCountry.GetCustom('te_cmg_pan_american_opt_peruvian')][ROOT.GetCountry.GetCustom('te_cmg_pan_american_opt_bolivian')][ROOT.GetCountry.GetCustom('te_cmg_pan_american_opt_chilean')][ROOT.GetCountry.GetCustom('te_cmg_pan_american_opt_platinean')][ROOT.GetCountry.GetCustom('te_cmg_pan_american_opt_argentine')][ROOT.GetCountry.GetCustom('te_cmg_pan_american_opt_uruguayan')][ROOT.GetCountry.GetCustom('te_cmg_pan_american_opt_paraguayan')][ROOT.GetCountry.GetCustom('te_cmg_pan_american_opt_brazilian')][ROOT.GetCountry.GetCustom('te_cmg_pan_american_opt_nordestino')][ROOT.GetCountry.GetCustom('te_cmg_pan_american_opt_paulista')][ROOT.GetCountry.GetCustom('te_cmg_pan_american_opt_amazonic')][ROOT.GetCountry.GetCustom('te_cmg_pan_american_opt_sulista')][ROOT.GetCountry.GetCustom('te_cmg_pan_american_opt_afro_american')][ROOT.GetCountry.GetCustom('te_cmg_pan_american_opt_afro_caribbean')][ROOT.GetCountry.GetCustom('te_cmg_pan_american_opt_afro_caribeno')][ROOT.GetCountry.GetCustom('te_cmg_pan_american_opt_afro_brazilian')][ROOT.GetCountry.GetCustom('te_cmg_pan_american_opt_afro_antillean')][ROOT.GetCountry.GetCustom('te_cmg_pan_american_opt_cm_american')][ROOT.GetCountry.GetCustom('te_cmg_pan_american_opt_cm_anglophone')][ROOT.GetCountry.GetCustom('te_cmg_pan_american_opt_cm_canadian')][ROOT.GetCountry.GetCustom('te_cmg_pan_american_opt_cm_platine')][ROOT.GetCountry.GetCustom('te_cmg_pan_american_opt_cm_andean')][ROOT.GetCountry.GetCustom('te_cmg_pan_american_opt_cm_gran_colombian')][ROOT.GetCountry.GetCustom('te_cmg_pan_american_opt_cm_latin_american')]"
+ },
+ "je_te_cm_pan_asian": {
+  "en": "Cultural Merge: $cm_pan_asian$",
+  "ko": "문화 통합: $cm_pan_asian$"
+ },
+ "je_te_cm_pan_asian_reason": {
+  "en": "Peoples whose languages belong to different families can still come to see themselves as one nation. This merge has no core: it begins once the cultures of its roster that qualify hold [GetPlayer.MakeScope.ScriptValue('te_cm_th_start_share')|%0] of the roster's homeland population, with [GetPlayer.MakeScope.ScriptValue('te_cm_th_capstone_pillar_share')|%0] of each of its pillars, $cm_east_asian$ and $cm_southeast_asian$. Those cultures found it, and over the decades their pops become $cm_pan_asian$; once it holds most of a culture's homeland, every remaining pop of that culture follows. Other cultures of the roster join once they qualify. The merge begins only once the $cm_east_asian$ or the $cm_southeast_asian$ merge is complete.\\n\\n#b Where each culture whose homeland we hold stands:#![ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_han')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_yue')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_min')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_hakka')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_japanese')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_ryukyuan')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_korean')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_miao')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_yi')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_vietnamese')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_zhuang')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_manchu')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_javan')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_malay')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_sumatran')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_bornean')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_balinese')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_batak')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_dayak')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_moluccan')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_champa')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_filipino')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_tagalog')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_visayan')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_ilocano')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_moro')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_lumad')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_thai')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_lao')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_shan')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_khmer')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_mon')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_khmu')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_burmese')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_karen')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_kachin')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_manipuri')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_lushai')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_naga')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_filipino_hispanophone')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_filipino_mestizo')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_cm_indonesian')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_cm_pan_malay')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_cm_east_asian')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_cm_southeast_asian')]",
+  "ko": "언어의 계통이 서로 다른 민족들도 스스로를 하나의 국민으로 여기게 될 수 있습니다. 이번 통합에는 핵심 문화가 없습니다. 대상 문화 중 자격을 갖춘 문화들이 대상 문화 전체 본토 인구의 [GetPlayer.MakeScope.ScriptValue('te_cm_th_start_share')|%0]를 차지하고, 통합의 축인 $cm_east_asian$ 및 $cm_southeast_asian$ 문화 각각에서 [GetPlayer.MakeScope.ScriptValue('te_cm_th_capstone_pillar_share')|%0]를 차지하면 시작됩니다. 이 문화들이 통합의 창설 문화가 되며, 수십 년에 걸쳐 그 인구층은 $cm_pan_asian$ 문화가 됩니다. 이 문화가 어느 문화의 본토 대부분을 차지하면 해당 문화의 남은 인구층도 모두 뒤따릅니다. 대상의 다른 문화는 자격을 갖추면 합류합니다. 통합은 $cm_east_asian$ 또는 $cm_southeast_asian$ 통합이 완료되어야 시작됩니다.\\n\\n#b 우리가 본토를 보유한 문화별 현황:#![ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_han')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_yue')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_min')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_hakka')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_japanese')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_ryukyuan')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_korean')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_miao')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_yi')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_vietnamese')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_zhuang')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_manchu')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_javan')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_malay')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_sumatran')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_bornean')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_balinese')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_batak')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_dayak')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_moluccan')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_champa')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_filipino')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_tagalog')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_visayan')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_ilocano')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_moro')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_lumad')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_thai')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_lao')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_shan')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_khmer')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_mon')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_khmu')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_burmese')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_karen')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_kachin')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_manipuri')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_lushai')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_naga')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_filipino_hispanophone')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_filipino_mestizo')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_cm_indonesian')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_cm_pan_malay')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_cm_east_asian')][ROOT.GetCountry.GetCustom('te_cmg_pan_asian_opt_cm_southeast_asian')]"
+ },
+ "je_te_cm_pan_asian_status_gate": {
+  "en": "A people spanning East and Southeast Asia could form only once one side had become one. The merge begins once the $cm_east_asian$ or the $cm_southeast_asian$ merge is complete.",
+  "ko": "동아시아와 동남아시아에 걸친 하나의 민족은 어느 한쪽이 먼저 하나가 된 뒤에야 형성될 수 있습니다. 통합은 $cm_east_asian$ 또는 $cm_southeast_asian$ 통합이 완료되면 시작됩니다."
+ },
+ "je_te_cm_pan_bantu": {
+  "en": "Cultural Merge: $cm_pan_bantu$",
+  "ko": "문화 통합: $cm_pan_bantu$"
+ },
+ "je_te_cm_pan_bantu_reason": {
+  "en": "Closely related peoples can come to see themselves as one nation. This merge has no core: it begins once the cultures of its roster that qualify hold [GetPlayer.MakeScope.ScriptValue('te_cm_th_start_share')|%0] of the roster's homeland population, with [GetPlayer.MakeScope.ScriptValue('te_cm_th_pillar_share')|%0] of each of its pillars, $heritage_congolese$, $heritage_eastern_bantu$, $heritage_southern_bantu$ and $heritage_southwest_bantu$. Those cultures found it, and over the decades their pops become $cm_pan_bantu$; once it holds most of a culture's homeland, every remaining pop of that culture follows. Other cultures of the roster join once they qualify.\\n\\n#b Where each culture whose homeland we hold stands:#![ROOT.GetCountry.GetCustom('te_cmg_pan_bantu_opt_bakongo')][ROOT.GetCountry.GetCustom('te_cmg_pan_bantu_opt_luba')][ROOT.GetCountry.GetCustom('te_cmg_pan_bantu_opt_lunda')][ROOT.GetCountry.GetCustom('te_cmg_pan_bantu_opt_mongo')][ROOT.GetCountry.GetCustom('te_cmg_pan_bantu_opt_equatorial_bantu')][ROOT.GetCountry.GetCustom('te_cmg_pan_bantu_opt_fluvian_bantu')][ROOT.GetCountry.GetCustom('te_cmg_pan_bantu_opt_swahili')][ROOT.GetCountry.GetCustom('te_cmg_pan_bantu_opt_nyamwezi')][ROOT.GetCountry.GetCustom('te_cmg_pan_bantu_opt_sukuma')][ROOT.GetCountry.GetCustom('te_cmg_pan_bantu_opt_baganda')][ROOT.GetCountry.GetCustom('te_cmg_pan_bantu_opt_kikuyu')][ROOT.GetCountry.GetCustom('te_cmg_pan_bantu_opt_ruanda')][ROOT.GetCountry.GetCustom('te_cmg_pan_bantu_opt_rundi')][ROOT.GetCountry.GetCustom('te_cmg_pan_bantu_opt_lacustrine_bantu')][ROOT.GetCountry.GetCustom('te_cmg_pan_bantu_opt_chewa')][ROOT.GetCountry.GetCustom('te_cmg_pan_bantu_opt_lomwe')][ROOT.GetCountry.GetCustom('te_cmg_pan_bantu_opt_makua')][ROOT.GetCountry.GetCustom('te_cmg_pan_bantu_opt_yao')][ROOT.GetCountry.GetCustom('te_cmg_pan_bantu_opt_nguni')][ROOT.GetCountry.GetCustom('te_cmg_pan_bantu_opt_zulu')][ROOT.GetCountry.GetCustom('te_cmg_pan_bantu_opt_xhosa')][ROOT.GetCountry.GetCustom('te_cmg_pan_bantu_opt_sotho')][ROOT.GetCountry.GetCustom('te_cmg_pan_bantu_opt_tswana')][ROOT.GetCountry.GetCustom('te_cmg_pan_bantu_opt_shona')][ROOT.GetCountry.GetCustom('te_cmg_pan_bantu_opt_sena')][ROOT.GetCountry.GetCustom('te_cmg_pan_bantu_opt_tonga')][ROOT.GetCountry.GetCustom('te_cmg_pan_bantu_opt_herero')][ROOT.GetCountry.GetCustom('te_cmg_pan_bantu_opt_ovimbundu')][ROOT.GetCountry.GetCustom('te_cmg_pan_bantu_opt_kavango_bantu')][ROOT.GetCountry.GetCustom('te_cmg_pan_bantu_opt_tiv')][ROOT.GetCountry.GetCustom('te_cmg_pan_bantu_opt_fang')][ROOT.GetCountry.GetCustom('te_cmg_pan_bantu_opt_cm_east_african')][ROOT.GetCountry.GetCustom('te_cmg_pan_bantu_opt_cm_nguni')]",
+  "ko": "가까운 관계에 있는 민족들은 스스로를 하나의 국민으로 여기게 될 수 있습니다. 이번 통합에는 핵심 문화가 없습니다. 대상 문화 중 자격을 갖춘 문화들이 대상 문화 전체 본토 인구의 [GetPlayer.MakeScope.ScriptValue('te_cm_th_start_share')|%0]를 차지하고, 통합의 축인 $heritage_congolese$, $heritage_eastern_bantu$, $heritage_southern_bantu$, $heritage_southwest_bantu$ 명맥 각각에서 [GetPlayer.MakeScope.ScriptValue('te_cm_th_pillar_share')|%0]를 차지하면 시작됩니다. 이 문화들이 통합의 창설 문화가 되며, 수십 년에 걸쳐 그 인구층은 $cm_pan_bantu$ 문화가 됩니다. 이 문화가 어느 문화의 본토 대부분을 차지하면 해당 문화의 남은 인구층도 모두 뒤따릅니다. 대상의 다른 문화는 자격을 갖추면 합류합니다.\\n\\n#b 우리가 본토를 보유한 문화별 현황:#![ROOT.GetCountry.GetCustom('te_cmg_pan_bantu_opt_bakongo')][ROOT.GetCountry.GetCustom('te_cmg_pan_bantu_opt_luba')][ROOT.GetCountry.GetCustom('te_cmg_pan_bantu_opt_lunda')][ROOT.GetCountry.GetCustom('te_cmg_pan_bantu_opt_mongo')][ROOT.GetCountry.GetCustom('te_cmg_pan_bantu_opt_equatorial_bantu')][ROOT.GetCountry.GetCustom('te_cmg_pan_bantu_opt_fluvian_bantu')][ROOT.GetCountry.GetCustom('te_cmg_pan_bantu_opt_swahili')][ROOT.GetCountry.GetCustom('te_cmg_pan_bantu_opt_nyamwezi')][ROOT.GetCountry.GetCustom('te_cmg_pan_bantu_opt_sukuma')][ROOT.GetCountry.GetCustom('te_cmg_pan_bantu_opt_baganda')][ROOT.GetCountry.GetCustom('te_cmg_pan_bantu_opt_kikuyu')][ROOT.GetCountry.GetCustom('te_cmg_pan_bantu_opt_ruanda')][ROOT.GetCountry.GetCustom('te_cmg_pan_bantu_opt_rundi')][ROOT.GetCountry.GetCustom('te_cmg_pan_bantu_opt_lacustrine_bantu')][ROOT.GetCountry.GetCustom('te_cmg_pan_bantu_opt_chewa')][ROOT.GetCountry.GetCustom('te_cmg_pan_bantu_opt_lomwe')][ROOT.GetCountry.GetCustom('te_cmg_pan_bantu_opt_makua')][ROOT.GetCountry.GetCustom('te_cmg_pan_bantu_opt_yao')][ROOT.GetCountry.GetCustom('te_cmg_pan_bantu_opt_nguni')][ROOT.GetCountry.GetCustom('te_cmg_pan_bantu_opt_zulu')][ROOT.GetCountry.GetCustom('te_cmg_pan_bantu_opt_xhosa')][ROOT.GetCountry.GetCustom('te_cmg_pan_bantu_opt_sotho')][ROOT.GetCountry.GetCustom('te_cmg_pan_bantu_opt_tswana')][ROOT.GetCountry.GetCustom('te_cmg_pan_bantu_opt_shona')][ROOT.GetCountry.GetCustom('te_cmg_pan_bantu_opt_sena')][ROOT.GetCountry.GetCustom('te_cmg_pan_bantu_opt_tonga')][ROOT.GetCountry.GetCustom('te_cmg_pan_bantu_opt_herero')][ROOT.GetCountry.GetCustom('te_cmg_pan_bantu_opt_ovimbundu')][ROOT.GetCountry.GetCustom('te_cmg_pan_bantu_opt_kavango_bantu')][ROOT.GetCountry.GetCustom('te_cmg_pan_bantu_opt_tiv')][ROOT.GetCountry.GetCustom('te_cmg_pan_bantu_opt_fang')][ROOT.GetCountry.GetCustom('te_cmg_pan_bantu_opt_cm_east_african')][ROOT.GetCountry.GetCustom('te_cmg_pan_bantu_opt_cm_nguni')]"
+ },
+ "je_te_cm_pan_malay": {
+  "en": "Cultural Merge: $cm_pan_malay$",
+  "ko": "문화 통합: $cm_pan_malay$"
+ },
+ "je_te_cm_pan_malay_reason": {
+  "en": "Closely related peoples can come to see themselves as one nation. The core of this merge is $cm_indonesian$ and $filipino$. Over the decades their pops become $cm_pan_malay$, and once it holds most of a constituent culture's homeland, every remaining pop of that culture follows.",
+  "ko": "가까운 관계에 있는 민족들은 스스로를 하나의 국민으로 여기게 될 수 있습니다. 이번 통합의 핵심은 $cm_indonesian$ 및 $filipino$ 문화입니다. 수십 년에 걸쳐 그 인구층은 $cm_pan_malay$ 문화가 되며, 이 문화가 어느 구성 문화의 본토 대부분을 차지하면 해당 문화의 남은 인구층도 모두 뒤따릅니다."
+ },
+ "je_te_cm_pan_slavic": {
+  "en": "Cultural Merge: $cm_pan_slavic$",
+  "ko": "문화 통합: $cm_pan_slavic$"
+ },
+ "je_te_cm_pan_slavic_reason": {
+  "en": "Closely related peoples can come to see themselves as one nation. The core of this merge is $cm_east_slavic$, $cm_czechoslovak$ and $cm_yugoslav$. Over the decades their pops become $cm_pan_slavic$, and once it holds most of a constituent culture's homeland, every remaining pop of that culture follows. $polish$, $slovene$ and $bulgarian$ pops can join once they qualify as well.\\n\\n#b Where each optional culture stands:#!\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_pan_slavic_opt_polish')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_pan_slavic_opt_slovene')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_pan_slavic_opt_bulgarian')]",
+  "ko": "가까운 관계에 있는 민족들은 스스로를 하나의 국민으로 여기게 될 수 있습니다. 이번 통합의 핵심은 $cm_east_slavic$, $cm_czechoslovak$, $cm_yugoslav$ 문화입니다. 수십 년에 걸쳐 그 인구층은 $cm_pan_slavic$ 문화가 되며, 이 문화가 어느 구성 문화의 본토 대부분을 차지하면 해당 문화의 남은 인구층도 모두 뒤따릅니다. $polish$, $slovene$, $bulgarian$ 인구층도 자격을 갖추면 합류할 수 있습니다.\\n\\n#b 선택 문화별 현황:#!\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_pan_slavic_opt_polish')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_pan_slavic_opt_slovene')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_pan_slavic_opt_bulgarian')]"
+ },
+ "je_te_cm_pan_turkic": {
+  "en": "Cultural Merge: $cm_pan_turkic$",
+  "ko": "문화 통합: $cm_pan_turkic$"
+ },
+ "je_te_cm_pan_turkic_reason": {
+  "en": "Closely related peoples can come to see themselves as one nation. The core of this merge is $cm_oghuz_turkic$, $uzbek$, $kazak$, $tatar$ and $kirgiz$. Over the decades their pops become $cm_pan_turkic$, and once it holds most of a constituent culture's homeland, every remaining pop of that culture follows. $bashkir$, $crimean_tatar$, $caucasian_turk$ and $uighur$ pops can join once they qualify as well.\\n\\n#b Where each optional culture stands:#!\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_pan_turkic_opt_bashkir')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_pan_turkic_opt_crimean_tatar')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_pan_turkic_opt_caucasian_turk')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_pan_turkic_opt_uighur')]",
+  "ko": "가까운 관계에 있는 민족들은 스스로를 하나의 국민으로 여기게 될 수 있습니다. 이번 통합의 핵심은 $cm_oghuz_turkic$, $uzbek$, $kazak$, $tatar$, $kirgiz$ 문화입니다. 수십 년에 걸쳐 그 인구층은 $cm_pan_turkic$ 문화가 되며, 이 문화가 어느 구성 문화의 본토 대부분을 차지하면 해당 문화의 남은 인구층도 모두 뒤따릅니다. $bashkir$, $crimean_tatar$, $caucasian_turk$, $uighur$ 인구층도 자격을 갖추면 합류할 수 있습니다.\\n\\n#b 선택 문화별 현황:#!\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_pan_turkic_opt_bashkir')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_pan_turkic_opt_crimean_tatar')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_pan_turkic_opt_caucasian_turk')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_pan_turkic_opt_uighur')]"
+ },
+ "je_te_cm_persian": {
+  "en": "Cultural Merge: $persian$",
+  "ko": "문화 통합: $persian$"
+ },
+ "je_te_cm_persian_reason": {
+  "en": "Closely related peoples can come to see themselves as one nation. Here $luri$ pops would become part of the existing $persian$ culture: over the decades they assimilate into it, and once it holds most of a constituent culture's homeland, every remaining pop of that culture follows. $tajik$, $hazara$, $mazanderani$ and $baluchi$ pops can join once they qualify as well.\\n\\n#b Where each optional culture stands:#!\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_persian_opt_tajik')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_persian_opt_hazara')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_persian_opt_mazanderani')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_persian_opt_baluchi')]",
+  "ko": "가까운 관계에 있는 민족들은 스스로를 하나의 국민으로 여기게 될 수 있습니다. 여기서는 $luri$ 인구층이 기존의 $persian$ 문화에 속하게 됩니다. 수십 년에 걸쳐 그 문화에 융화되며, 그 문화가 어느 구성 문화의 본토 대부분을 차지하면 해당 문화의 남은 인구층도 모두 뒤따릅니다. $tajik$, $hazara$, $mazanderani$, $baluchi$ 인구층도 자격을 갖추면 합류할 수 있습니다.\\n\\n#b 선택 문화별 현황:#!\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_persian_opt_tajik')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_persian_opt_hazara')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_persian_opt_mazanderani')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_persian_opt_baluchi')]"
+ },
+ "je_te_cm_platine": {
+  "en": "Cultural Merge: $cm_platine$",
+  "ko": "문화 통합: $cm_platine$"
+ },
+ "je_te_cm_platine_reason": {
+  "en": "Closely related peoples can come to see themselves as one nation. The core of this merge is $platinean$, $argentine$, $uruguayan$ and $paraguayan$. Over the decades their pops become $cm_platine$, and once it holds most of a constituent culture's homeland, every remaining pop of that culture follows. The merge begins only once we have formed $PLT$.",
+  "ko": "가까운 관계에 있는 민족들은 스스로를 하나의 국민으로 여기게 될 수 있습니다. 이번 통합의 핵심은 $platinean$, $argentine$, $uruguayan$, $paraguayan$ 문화입니다. 수십 년에 걸쳐 그 인구층은 $cm_platine$ 문화가 되며, 이 문화가 어느 구성 문화의 본토 대부분을 차지하면 해당 문화의 남은 인구층도 모두 뒤따릅니다. 통합은 우리가 $PLT$(을)를 수립해야 시작됩니다."
+ },
+ "je_te_cm_platine_status_gate": {
+  "en": "The provinces of the River Plate broke apart into rival republics, and only their union can undo what separate statehood made. The merge begins once we have formed $PLT$.",
+  "ko": "라플라타강 유역의 주들은 서로 경쟁하는 공화국들로 갈라졌으며, 따로 세운 국가가 만든 것을 되돌릴 수 있는 것은 그들의 연합뿐입니다. 통합은 우리가 $PLT$(을)를 수립하면 시작됩니다."
+ },
+ "je_te_cm_polynesian": {
+  "en": "Cultural Merge: $polynesian$",
+  "ko": "문화 통합: $polynesian$"
+ },
+ "je_te_cm_scandinavian": {
+  "en": "Cultural Merge: $cm_scandinavian$",
+  "ko": "문화 통합: $cm_scandinavian$"
+ },
+ "je_te_cm_scandinavian_status_gate": {
+  "en": "The northern kingdoms shared a heritage but never a state, and their union movement faded once each went its own way. The merge begins once we have formed $SCA$.",
+  "ko": "북방의 왕국들은 명맥을 공유했지만 한 국가였던 적은 없었고, 저마다 제 갈 길을 가면서 연합 운동은 시들었습니다. 통합은 우리가 $SCA$(을)를 수립하면 시작됩니다."
+ },
+ "je_te_cm_siberian": {
+  "en": "Cultural Merge: $cm_siberian$",
+  "ko": "문화 통합: $cm_siberian$"
+ },
+ "je_te_cm_siberian_reason": {
+  "en": "Peoples whose languages belong to different families can still come to see themselves as one nation. This merge has no core: it begins once the cultures of its roster that qualify hold [GetPlayer.MakeScope.ScriptValue('te_cm_th_start_share')|%0] of the roster's homeland population, with [GetPlayer.MakeScope.ScriptValue('te_cm_th_pillar_share')|%0] of each of its pillars, $language_group_turkic$ and $language_group_tungusic$. Those cultures found it, and over the decades their pops become $cm_siberian$; once it holds most of a culture's homeland, every remaining pop of that culture follows. Other cultures of the roster join once they qualify.\\n\\n#b Where each culture whose homeland we hold stands:#![ROOT.GetCountry.GetCustom('te_cmg_siberian_opt_yakut')][ROOT.GetCountry.GetCustom('te_cmg_siberian_opt_tuvan')][ROOT.GetCountry.GetCustom('te_cmg_siberian_opt_evenki')][ROOT.GetCountry.GetCustom('te_cmg_siberian_opt_chukchi')][ROOT.GetCountry.GetCustom('te_cmg_siberian_opt_ugrian')]",
+  "ko": "언어의 계통이 서로 다른 민족들도 스스로를 하나의 국민으로 여기게 될 수 있습니다. 이번 통합에는 핵심 문화가 없습니다. 대상 문화 중 자격을 갖춘 문화들이 대상 문화 전체 본토 인구의 [GetPlayer.MakeScope.ScriptValue('te_cm_th_start_share')|%0]를 차지하고, 통합의 축인 $language_group_turkic$ 및 $language_group_tungusic$ 계통 각각에서 [GetPlayer.MakeScope.ScriptValue('te_cm_th_pillar_share')|%0]를 차지하면 시작됩니다. 이 문화들이 통합의 창설 문화가 되며, 수십 년에 걸쳐 그 인구층은 $cm_siberian$ 문화가 됩니다. 이 문화가 어느 문화의 본토 대부분을 차지하면 해당 문화의 남은 인구층도 모두 뒤따릅니다. 대상의 다른 문화는 자격을 갖추면 합류합니다.\\n\\n#b 우리가 본토를 보유한 문화별 현황:#![ROOT.GetCountry.GetCustom('te_cmg_siberian_opt_yakut')][ROOT.GetCountry.GetCustom('te_cmg_siberian_opt_tuvan')][ROOT.GetCountry.GetCustom('te_cmg_siberian_opt_evenki')][ROOT.GetCountry.GetCustom('te_cmg_siberian_opt_chukchi')][ROOT.GetCountry.GetCustom('te_cmg_siberian_opt_ugrian')]"
+ },
+ "je_te_cm_south_african": {
+  "en": "Cultural Merge: $cm_south_african$",
+  "ko": "문화 통합: $cm_south_african$"
+ },
+ "je_te_cm_south_african_reason": {
+  "en": "Peoples whose languages belong to different families can still come to see themselves as one nation. The core of this merge is $zulu$ (or $cm_nguni$), $sotho$, $tswana$ and $boer$. Over the decades their pops become $cm_south_african$, and once it holds most of a constituent culture's homeland, every remaining pop of that culture follows. $xhosa$, $nguni$, $griqua$ and $khoisan$ pops can join once they qualify as well.\\n\\n#b Where each optional culture stands:#!\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_south_african_opt_xhosa')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_south_african_opt_nguni')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_south_african_opt_griqua')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_south_african_opt_khoisan')]",
+  "ko": "언어의 계통이 서로 다른 민족들도 스스로를 하나의 국민으로 여기게 될 수 있습니다. 이번 통합의 핵심은 $zulu$(또는 $cm_nguni$), $sotho$, $tswana$, $boer$ 문화입니다. 수십 년에 걸쳐 그 인구층은 $cm_south_african$ 문화가 되며, 이 문화가 어느 구성 문화의 본토 대부분을 차지하면 해당 문화의 남은 인구층도 모두 뒤따릅니다. $xhosa$, $nguni$, $griqua$, $khoisan$ 인구층도 자격을 갖추면 합류할 수 있습니다.\\n\\n#b 선택 문화별 현황:#!\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_south_african_opt_xhosa')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_south_african_opt_nguni')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_south_african_opt_griqua')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_south_african_opt_khoisan')]"
+ },
+ "je_te_cm_southeast_asian": {
+  "en": "Cultural Merge: $cm_southeast_asian$",
+  "ko": "문화 통합: $cm_southeast_asian$"
+ },
+ "je_te_cm_southeast_asian_reason": {
+  "en": "Peoples whose languages belong to different families can still come to see themselves as one nation. This merge has no core: it begins once the cultures of its roster that qualify hold [GetPlayer.MakeScope.ScriptValue('te_cm_th_start_share')|%0] of the roster's homeland population, with [GetPlayer.MakeScope.ScriptValue('te_cm_th_pillar_share')|%0] of each of its pillars, $language_group_austronesian$, $language_group_daic$ and $language_group_austroasiatic$. Those cultures found it, and over the decades their pops become $cm_southeast_asian$; once it holds most of a culture's homeland, every remaining pop of that culture follows. Other cultures of the roster join once they qualify.\\n\\n#b Where each culture whose homeland we hold stands:#![ROOT.GetCountry.GetCustom('te_cmg_southeast_asian_opt_javan')][ROOT.GetCountry.GetCustom('te_cmg_southeast_asian_opt_malay')][ROOT.GetCountry.GetCustom('te_cmg_southeast_asian_opt_sumatran')][ROOT.GetCountry.GetCustom('te_cmg_southeast_asian_opt_bornean')][ROOT.GetCountry.GetCustom('te_cmg_southeast_asian_opt_balinese')][ROOT.GetCountry.GetCustom('te_cmg_southeast_asian_opt_batak')][ROOT.GetCountry.GetCustom('te_cmg_southeast_asian_opt_dayak')][ROOT.GetCountry.GetCustom('te_cmg_southeast_asian_opt_moluccan')][ROOT.GetCountry.GetCustom('te_cmg_southeast_asian_opt_champa')][ROOT.GetCountry.GetCustom('te_cmg_southeast_asian_opt_filipino')][ROOT.GetCountry.GetCustom('te_cmg_southeast_asian_opt_tagalog')][ROOT.GetCountry.GetCustom('te_cmg_southeast_asian_opt_visayan')][ROOT.GetCountry.GetCustom('te_cmg_southeast_asian_opt_ilocano')][ROOT.GetCountry.GetCustom('te_cmg_southeast_asian_opt_moro')][ROOT.GetCountry.GetCustom('te_cmg_southeast_asian_opt_lumad')][ROOT.GetCountry.GetCustom('te_cmg_southeast_asian_opt_thai')][ROOT.GetCountry.GetCustom('te_cmg_southeast_asian_opt_lao')][ROOT.GetCountry.GetCustom('te_cmg_southeast_asian_opt_shan')][ROOT.GetCountry.GetCustom('te_cmg_southeast_asian_opt_zhuang')][ROOT.GetCountry.GetCustom('te_cmg_southeast_asian_opt_vietnamese')][ROOT.GetCountry.GetCustom('te_cmg_southeast_asian_opt_khmer')][ROOT.GetCountry.GetCustom('te_cmg_southeast_asian_opt_mon')][ROOT.GetCountry.GetCustom('te_cmg_southeast_asian_opt_khmu')][ROOT.GetCountry.GetCustom('te_cmg_southeast_asian_opt_burmese')][ROOT.GetCountry.GetCustom('te_cmg_southeast_asian_opt_karen')][ROOT.GetCountry.GetCustom('te_cmg_southeast_asian_opt_kachin')][ROOT.GetCountry.GetCustom('te_cmg_southeast_asian_opt_manipuri')][ROOT.GetCountry.GetCustom('te_cmg_southeast_asian_opt_lushai')][ROOT.GetCountry.GetCustom('te_cmg_southeast_asian_opt_naga')][ROOT.GetCountry.GetCustom('te_cmg_southeast_asian_opt_filipino_hispanophone')][ROOT.GetCountry.GetCustom('te_cmg_southeast_asian_opt_filipino_mestizo')][ROOT.GetCountry.GetCustom('te_cmg_southeast_asian_opt_cm_indonesian')][ROOT.GetCountry.GetCustom('te_cmg_southeast_asian_opt_cm_pan_malay')]",
+  "ko": "언어의 계통이 서로 다른 민족들도 스스로를 하나의 국민으로 여기게 될 수 있습니다. 이번 통합에는 핵심 문화가 없습니다. 대상 문화 중 자격을 갖춘 문화들이 대상 문화 전체 본토 인구의 [GetPlayer.MakeScope.ScriptValue('te_cm_th_start_share')|%0]를 차지하고, 통합의 축인 $language_group_austronesian$, $language_group_daic$, $language_group_austroasiatic$ 계통 각각에서 [GetPlayer.MakeScope.ScriptValue('te_cm_th_pillar_share')|%0]를 차지하면 시작됩니다. 이 문화들이 통합의 창설 문화가 되며, 수십 년에 걸쳐 그 인구층은 $cm_southeast_asian$ 문화가 됩니다. 이 문화가 어느 문화의 본토 대부분을 차지하면 해당 문화의 남은 인구층도 모두 뒤따릅니다. 대상의 다른 문화는 자격을 갖추면 합류합니다.\\n\\n#b 우리가 본토를 보유한 문화별 현황:#![ROOT.GetCountry.GetCustom('te_cmg_southeast_asian_opt_javan')][ROOT.GetCountry.GetCustom('te_cmg_southeast_asian_opt_malay')][ROOT.GetCountry.GetCustom('te_cmg_southeast_asian_opt_sumatran')][ROOT.GetCountry.GetCustom('te_cmg_southeast_asian_opt_bornean')][ROOT.GetCountry.GetCustom('te_cmg_southeast_asian_opt_balinese')][ROOT.GetCountry.GetCustom('te_cmg_southeast_asian_opt_batak')][ROOT.GetCountry.GetCustom('te_cmg_southeast_asian_opt_dayak')][ROOT.GetCountry.GetCustom('te_cmg_southeast_asian_opt_moluccan')][ROOT.GetCountry.GetCustom('te_cmg_southeast_asian_opt_champa')][ROOT.GetCountry.GetCustom('te_cmg_southeast_asian_opt_filipino')][ROOT.GetCountry.GetCustom('te_cmg_southeast_asian_opt_tagalog')][ROOT.GetCountry.GetCustom('te_cmg_southeast_asian_opt_visayan')][ROOT.GetCountry.GetCustom('te_cmg_southeast_asian_opt_ilocano')][ROOT.GetCountry.GetCustom('te_cmg_southeast_asian_opt_moro')][ROOT.GetCountry.GetCustom('te_cmg_southeast_asian_opt_lumad')][ROOT.GetCountry.GetCustom('te_cmg_southeast_asian_opt_thai')][ROOT.GetCountry.GetCustom('te_cmg_southeast_asian_opt_lao')][ROOT.GetCountry.GetCustom('te_cmg_southeast_asian_opt_shan')][ROOT.GetCountry.GetCustom('te_cmg_southeast_asian_opt_zhuang')][ROOT.GetCountry.GetCustom('te_cmg_southeast_asian_opt_vietnamese')][ROOT.GetCountry.GetCustom('te_cmg_southeast_asian_opt_khmer')][ROOT.GetCountry.GetCustom('te_cmg_southeast_asian_opt_mon')][ROOT.GetCountry.GetCustom('te_cmg_southeast_asian_opt_khmu')][ROOT.GetCountry.GetCustom('te_cmg_southeast_asian_opt_burmese')][ROOT.GetCountry.GetCustom('te_cmg_southeast_asian_opt_karen')][ROOT.GetCountry.GetCustom('te_cmg_southeast_asian_opt_kachin')][ROOT.GetCountry.GetCustom('te_cmg_southeast_asian_opt_manipuri')][ROOT.GetCountry.GetCustom('te_cmg_southeast_asian_opt_lushai')][ROOT.GetCountry.GetCustom('te_cmg_southeast_asian_opt_naga')][ROOT.GetCountry.GetCustom('te_cmg_southeast_asian_opt_filipino_hispanophone')][ROOT.GetCountry.GetCustom('te_cmg_southeast_asian_opt_filipino_mestizo')][ROOT.GetCountry.GetCustom('te_cmg_southeast_asian_opt_cm_indonesian')][ROOT.GetCountry.GetCustom('te_cmg_southeast_asian_opt_cm_pan_malay')]"
+ },
+ "je_te_cm_swiss": {
+  "en": "Cultural Merge: $cm_swiss$",
+  "ko": "문화 통합: $cm_swiss$"
+ },
+ "je_te_cm_west_african": {
+  "en": "Cultural Merge: $cm_west_african$",
+  "ko": "문화 통합: $cm_west_african$"
+ },
+ "je_te_cm_west_african_reason": {
+  "en": "Peoples whose languages belong to different families can still come to see themselves as one nation. This merge has no core: it begins once the cultures of its roster that qualify hold [GetPlayer.MakeScope.ScriptValue('te_cm_th_start_share')|%0] of the roster's homeland population, with [GetPlayer.MakeScope.ScriptValue('te_cm_th_pillar_share')|%0] of each of its pillars, $language_group_volta_niger$, $language_group_mande$ and $language_group_chadic$. Those cultures found it, and over the decades their pops become $cm_west_african$; once it holds most of a culture's homeland, every remaining pop of that culture follows. Other cultures of the roster join once they qualify.\\n\\n#b Where each culture whose homeland we hold stands:#![ROOT.GetCountry.GetCustom('te_cmg_west_african_opt_yoruba')][ROOT.GetCountry.GetCustom('te_cmg_west_african_opt_ibo')][ROOT.GetCountry.GetCustom('te_cmg_west_african_opt_edo')][ROOT.GetCountry.GetCustom('te_cmg_west_african_opt_ewe')][ROOT.GetCountry.GetCustom('te_cmg_west_african_opt_fon')][ROOT.GetCountry.GetCustom('te_cmg_west_african_opt_mande')][ROOT.GetCountry.GetCustom('te_cmg_west_african_opt_bambara')][ROOT.GetCountry.GetCustom('te_cmg_west_african_opt_dyula')][ROOT.GetCountry.GetCustom('te_cmg_west_african_opt_hausa')][ROOT.GetCountry.GetCustom('te_cmg_west_african_opt_akan')][ROOT.GetCountry.GetCustom('te_cmg_west_african_opt_kru')][ROOT.GetCountry.GetCustom('te_cmg_west_african_opt_bassa')][ROOT.GetCountry.GetCustom('te_cmg_west_african_opt_mossi')][ROOT.GetCountry.GetCustom('te_cmg_west_african_opt_fulbe')][ROOT.GetCountry.GetCustom('te_cmg_west_african_opt_wolof')][ROOT.GetCountry.GetCustom('te_cmg_west_african_opt_senufo')][ROOT.GetCountry.GetCustom('te_cmg_west_african_opt_songhai')][ROOT.GetCountry.GetCustom('te_cmg_west_african_opt_kanuri')][ROOT.GetCountry.GetCustom('te_cmg_west_african_opt_teda')][ROOT.GetCountry.GetCustom('te_cmg_west_african_opt_baguirmi')][ROOT.GetCountry.GetCustom('te_cmg_west_african_opt_sara')][ROOT.GetCountry.GetCustom('te_cmg_west_african_opt_ibibio')][ROOT.GetCountry.GetCustom('te_cmg_west_african_opt_kissi')][ROOT.GetCountry.GetCustom('te_cmg_west_african_opt_tiv')][ROOT.GetCountry.GetCustom('te_cmg_west_african_opt_fang')]",
+  "ko": "언어의 계통이 서로 다른 민족들도 스스로를 하나의 국민으로 여기게 될 수 있습니다. 이번 통합에는 핵심 문화가 없습니다. 대상 문화 중 자격을 갖춘 문화들이 대상 문화 전체 본토 인구의 [GetPlayer.MakeScope.ScriptValue('te_cm_th_start_share')|%0]를 차지하고, 통합의 축인 $language_group_volta_niger$, $language_group_mande$, $language_group_chadic$ 계통 각각에서 [GetPlayer.MakeScope.ScriptValue('te_cm_th_pillar_share')|%0]를 차지하면 시작됩니다. 이 문화들이 통합의 창설 문화가 되며, 수십 년에 걸쳐 그 인구층은 $cm_west_african$ 문화가 됩니다. 이 문화가 어느 문화의 본토 대부분을 차지하면 해당 문화의 남은 인구층도 모두 뒤따릅니다. 대상의 다른 문화는 자격을 갖추면 합류합니다.\\n\\n#b 우리가 본토를 보유한 문화별 현황:#![ROOT.GetCountry.GetCustom('te_cmg_west_african_opt_yoruba')][ROOT.GetCountry.GetCustom('te_cmg_west_african_opt_ibo')][ROOT.GetCountry.GetCustom('te_cmg_west_african_opt_edo')][ROOT.GetCountry.GetCustom('te_cmg_west_african_opt_ewe')][ROOT.GetCountry.GetCustom('te_cmg_west_african_opt_fon')][ROOT.GetCountry.GetCustom('te_cmg_west_african_opt_mande')][ROOT.GetCountry.GetCustom('te_cmg_west_african_opt_bambara')][ROOT.GetCountry.GetCustom('te_cmg_west_african_opt_dyula')][ROOT.GetCountry.GetCustom('te_cmg_west_african_opt_hausa')][ROOT.GetCountry.GetCustom('te_cmg_west_african_opt_akan')][ROOT.GetCountry.GetCustom('te_cmg_west_african_opt_kru')][ROOT.GetCountry.GetCustom('te_cmg_west_african_opt_bassa')][ROOT.GetCountry.GetCustom('te_cmg_west_african_opt_mossi')][ROOT.GetCountry.GetCustom('te_cmg_west_african_opt_fulbe')][ROOT.GetCountry.GetCustom('te_cmg_west_african_opt_wolof')][ROOT.GetCountry.GetCustom('te_cmg_west_african_opt_senufo')][ROOT.GetCountry.GetCustom('te_cmg_west_african_opt_songhai')][ROOT.GetCountry.GetCustom('te_cmg_west_african_opt_kanuri')][ROOT.GetCountry.GetCustom('te_cmg_west_african_opt_teda')][ROOT.GetCountry.GetCustom('te_cmg_west_african_opt_baguirmi')][ROOT.GetCountry.GetCustom('te_cmg_west_african_opt_sara')][ROOT.GetCountry.GetCustom('te_cmg_west_african_opt_ibibio')][ROOT.GetCountry.GetCustom('te_cmg_west_african_opt_kissi')][ROOT.GetCountry.GetCustom('te_cmg_west_african_opt_tiv')][ROOT.GetCountry.GetCustom('te_cmg_west_african_opt_fang')]"
+ },
+ "je_te_cm_yugoslav": {
+  "en": "Cultural Merge: $cm_yugoslav$",
+  "ko": "문화 통합: $cm_yugoslav$"
+ },
+ "je_te_cm_yugoslav_reason": {
+  "en": "Closely related peoples can come to see themselves as one nation. The core of this merge is $serb$, $croat$ and $bosniak$. Over the decades their pops become $cm_yugoslav$, and once it holds most of a constituent culture's homeland, every remaining pop of that culture follows. $slovene$ and $bulgarian$ pops can join once they qualify as well. The merge begins only once we have formed $YUG$.\\n\\n#b Where each optional culture stands:#!\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_yugoslav_opt_slovene')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_yugoslav_opt_bulgarian')]",
+  "ko": "가까운 관계에 있는 민족들은 스스로를 하나의 국민으로 여기게 될 수 있습니다. 이번 통합의 핵심은 $serb$, $croat$, $bosniak$ 문화입니다. 수십 년에 걸쳐 그 인구층은 $cm_yugoslav$ 문화가 되며, 이 문화가 어느 구성 문화의 본토 대부분을 차지하면 해당 문화의 남은 인구층도 모두 뒤따릅니다. $slovene$ 및 $bulgarian$ 인구층도 자격을 갖추면 합류할 수 있습니다. 통합은 우리가 $YUG$(을)를 수립해야 시작됩니다.\\n\\n#b 선택 문화별 현황:#!\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_yugoslav_opt_slovene')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_yugoslav_opt_bulgarian')]"
+ },
+ "je_te_cm_yugoslav_status_gate": {
+  "en": "Three faiths and two empires divided the South Slavs, and only a kingdom of their own set out to make one nation of them. The merge begins once we have formed $YUG$.",
+  "ko": "세 종교와 두 제국이 남슬라브인을 갈라놓았고, 그들을 하나의 국민으로 만들려 나선 것은 그들 자신의 왕국뿐이었습니다. 통합은 우리가 $YUG$(을)를 수립하면 시작됩니다."
+ },
+ "language_cm_belgian": {
+  "en": "Belgian",
+  "ko": "벨기에"
+ },
+ "language_cm_canadian": {
+  "en": "Canadian",
+  "ko": "캐나다"
+ },
+ "language_cm_east_african": {
+  "en": "East African",
+  "ko": "동아프리카"
+ },
+ "language_cm_east_asian": {
+  "en": "East Asian",
+  "ko": "동아시아"
+ },
+ "language_cm_ethiopian": {
+  "en": "Ethiopian",
+  "ko": "에티오피아"
+ },
+ "language_cm_european": {
+  "en": "European",
+  "ko": "유럽"
+ },
+ "language_cm_indian": {
+  "en": "Indian",
+  "ko": "인도"
+ },
+ "language_cm_indic": {
+  "en": "Indic",
+  "ko": "인도아리아"
+ },
+ "language_cm_latin": {
+  "en": "Latin",
+  "ko": "라틴"
+ },
+ "language_cm_latin_american": {
+  "en": "Latin American",
+  "ko": "라틴 아메리카"
+ },
+ "language_cm_mesoamerican": {
+  "en": "Mesoamerican",
+  "ko": "메소아메리카"
+ },
+ "language_cm_middle_eastern": {
+  "en": "Middle Eastern",
+  "ko": "중동"
+ },
+ "language_cm_native_american": {
+  "en": "Native American",
+  "ko": "아메리카 원주민"
+ },
+ "language_cm_native_south_american": {
+  "en": "Native South American",
+  "ko": "남아메리카 원주민"
+ },
+ "language_cm_pan_american": {
+  "en": "Pan-American",
+  "ko": "범아메리카"
+ },
+ "language_cm_pan_asian": {
+  "en": "Pan-Asian",
+  "ko": "범아시아"
+ },
+ "language_cm_pan_bantu": {
+  "en": "Pan-Bantu",
+  "ko": "범반투"
+ },
+ "language_cm_pan_malay": {
+  "en": "Pan-Malay",
+  "ko": "범말레이"
+ },
+ "language_cm_pan_slavic": {
+  "en": "Pan-Slavic",
+  "ko": "범슬라브"
+ },
+ "language_cm_pan_turkic": {
+  "en": "Pan-Turkic",
+  "ko": "범튀르크"
+ },
+ "language_cm_siberian": {
+  "en": "Siberian",
+  "ko": "시베리아"
+ },
+ "language_cm_south_african": {
+  "en": "South African",
+  "ko": "남아프리카"
+ },
+ "language_cm_southeast_asian": {
+  "en": "Southeast Asian",
+  "ko": "동남아시아"
+ },
+ "language_cm_swiss": {
+  "en": "Swiss",
+  "ko": "스위스"
+ },
+ "language_cm_west_african": {
+  "en": "West African",
+  "ko": "서아프리카"
+ },
+ "te_cmg_american_core_1_tt": {
+  "en": "$yankee$ pops are held and accepted: our sphere holds most of their homeland pops, and the countries where many of them live give them $full_acceptance$.",
+  "ko": "$yankee$ 인구층을 확보하고 수용했습니다. 우리 세력권이 그 본토 인구층 대부분을 보유하고, 그들이 많이 사는 국가에서 $full_acceptance$을 부여합니다."
+ },
+ "te_cmg_american_core_names": {
+  "en": "$yankee$ and $dixie$",
+  "ko": "$yankee$ 및 $dixie$"
+ },
+ "te_cmg_american_core_switched": {
+  "en": "$yankee$ and $dixie$ have all switched",
+  "ko": "$yankee$ 및 $dixie$ 모두 전환 완료"
+ },
+ "te_cmg_american_done_core_tt": {
+  "en": "$yankee$ and $dixie$ pops have all switched to $cm_american$.",
+  "ko": "$yankee$ 및 $dixie$ 인구층이 모두 $cm_american$ 문화로 전환했습니다."
+ },
+ "te_cmg_american_gate_tt": {
+  "en": "Slavery is settled one way or the other, and any civil war over it has ended: the $law_slavery_banned$ law with $je_acw_countdown$ over, or slavery legal in every state under $law_slave_trade$ or $law_debt_slavery$.",
+  "ko": "노예제 문제가 어느 쪽으로든 매듭지어지고, 이를 둘러싼 내전이 모두 끝났습니다. 즉 $je_acw_countdown$ 일지 항목이 끝난 상태에서 $law_slavery_banned$ 법이 적용 중이거나, $law_slave_trade$ 또는 $law_debt_slavery$ 법에 따라 모든 주에서 노예제가 합법이어야 합니다."
+ },
+ "te_cmg_american_opt_afro_american_accept": {
+  "en": "#b $afro_american$#! pops are not accepted highly enough where many of them live: their acceptance in our sphere is below [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_high_open')|0], beyond the $full_acceptance$ a more closely related culture needs.",
+  "ko": "#b $afro_american$#! 인구층은 많이 사는 곳에서 충분히 높게 수용되지 않습니다. 우리 세력권에서의 수용도가 [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_high_open')|0] 미만이며, 이는 더 가까운 관계의 문화에 필요한 $full_acceptance$보다 높은 기준입니다."
+ },
+ "te_cmg_american_opt_afro_american_busy": {
+  "en": "#b $afro_american$#! pops are already part of another merge, which has to finish with them first.",
+  "ko": "#b $afro_american$#! 인구층은 이미 다른 통합에 속해 있으며, 그 통합이 먼저 끝나야 합니다."
+ },
+ "te_cmg_american_opt_afro_american_gate": {
+  "en": "#b $afro_american$#! pops can join only once the $law_slavery_banned$ law is in force.",
+  "ko": "#b $afro_american$#! 인구층은 $law_slavery_banned$ 법이 적용 중이어야만 합류할 수 있습니다."
+ },
+ "te_cmg_american_opt_afro_american_hold": {
+  "en": "#b $afro_american$#! pops are out of reach: our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_american_afro_american').GetValue|%0] of them in their homeland, and [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] is needed.",
+  "ko": "#b $afro_american$#! 인구층에는 손이 닿지 않습니다. 우리 세력권이 그 본토에서 [ROOT.GetCountry.MakeScope.Var('te_cm_held_american_afro_american').GetValue|%0]만 보유하고 있으며, [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0](이)가 필요합니다."
+ },
+ "te_cmg_american_opt_afro_american_joined": {
+  "en": "#b $afro_american$#! pops have joined: in their homeland $cm_american$ holds [GetGlobalVariable('te_cm_dom_american_afro_american').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $afro_american$ pop switches.",
+  "ko": "#b $afro_american$#! 인구층이 합류했습니다. 그 본토에서 $cm_american$ 문화가 인구층의 [GetGlobalVariable('te_cm_dom_american_afro_american').GetValue|%0]를 차지하며, [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0]에 이르면 남은 $afro_american$ 인구층이 모두 전환합니다."
+ },
+ "te_cmg_american_opt_afro_american_joined_gate": {
+  "en": "#b $afro_american$#! pops have joined, but none convert until the $law_slavery_banned$ law is in force.",
+  "ko": "#b $afro_american$#! 인구층이 합류했지만, $law_slavery_banned$ 법이 적용 중이어야 전환이 이루어집니다."
+ },
+ "te_cmg_american_opt_afro_american_joined_gate_idle": {
+  "en": "#b $afro_american$#! pops have joined, but none convert until the $law_slavery_banned$ law is in force. None have converted for [GetGlobalVariable('te_cm_idle_afro_american').GetValue|0] years in a row. After [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_idle_years')|0] years without converting they leave the merge, and any country that carries it on can bring them in again.",
+  "ko": "#b $afro_american$#! 인구층이 합류했지만, $law_slavery_banned$ 법이 적용 중이어야 전환이 이루어집니다. [GetGlobalVariable('te_cm_idle_afro_american').GetValue|0]년 연속으로 전환이 없었습니다. 전환 없이 [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_idle_years')|0]년이 지나면 통합에서 이탈하며, 통합을 이어받는 국가는 이들을 다시 합류시킬 수 있습니다."
+ },
+ "te_cmg_american_opt_afro_american_joined_hold": {
+  "en": "#b $afro_american$#! pops have joined, but none convert while our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_american_afro_american').GetValue|%0] of their homeland: conversion resumes at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0].",
+  "ko": "#b $afro_american$#! 인구층이 합류했지만, 우리 세력권이 그 본토의 [ROOT.GetCountry.MakeScope.Var('te_cm_held_american_afro_american').GetValue|%0]만 보유하는 동안에는 전환이 일어나지 않습니다. [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]에 이르면 전환이 재개됩니다."
+ },
+ "te_cmg_american_opt_afro_american_joined_hold_idle": {
+  "en": "#b $afro_american$#! pops have joined, but none convert while our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_american_afro_american').GetValue|%0] of their homeland: conversion resumes at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]. None have converted for [GetGlobalVariable('te_cm_idle_afro_american').GetValue|0] years in a row. After [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_idle_years')|0] years without converting they leave the merge, and any country that carries it on can bring them in again.",
+  "ko": "#b $afro_american$#! 인구층이 합류했지만, 우리 세력권이 그 본토의 [ROOT.GetCountry.MakeScope.Var('te_cm_held_american_afro_american').GetValue|%0]만 보유하는 동안에는 전환이 일어나지 않습니다. [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]에 이르면 전환이 재개됩니다. [GetGlobalVariable('te_cm_idle_afro_american').GetValue|0]년 연속으로 전환이 없었습니다. 전환 없이 [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_idle_years')|0]년이 지나면 통합에서 이탈하며, 통합을 이어받는 국가는 이들을 다시 합류시킬 수 있습니다."
+ },
+ "te_cmg_american_opt_afro_american_joined_new": {
+  "en": "#b $afro_american$#! pops have joined and convert to $cm_american$ each year. The next yearly census measures $cm_american$'s share of their homeland.",
+  "ko": "#b $afro_american$#! 인구층이 합류하여 매년 $cm_american$ 문화로 전환합니다. 다음 연간 인구조사에서 그 본토의 $cm_american$ 문화 비율을 측정합니다."
+ },
+ "te_cmg_american_opt_afro_american_joined_other": {
+  "en": "#b $afro_american$#! pops have joined under another country, whose sphere converts them: in their homeland $cm_american$ holds [GetGlobalVariable('te_cm_dom_american_afro_american').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $afro_american$ pop switches.",
+  "ko": "#b $afro_american$#! 인구층이 다른 국가에서 합류했으며, 그 국가의 세력권에서 전환이 이루어집니다. 그 본토에서 $cm_american$ 문화가 인구층의 [GetGlobalVariable('te_cm_dom_american_afro_american').GetValue|%0]를 차지하며, [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0]에 이르면 남은 $afro_american$ 인구층이 모두 전환합니다."
+ },
+ "te_cmg_american_opt_afro_american_joined_other_new": {
+  "en": "#b $afro_american$#! pops have joined under another country, whose sphere converts them to $cm_american$ each year.",
+  "ko": "#b $afro_american$#! 인구층이 다른 국가에서 합류했으며, 그 국가의 세력권에서 매년 $cm_american$ 문화로 전환합니다."
+ },
+ "te_cmg_american_opt_afro_american_joined_paused_idle": {
+  "en": "#b $afro_american$#! pops have joined, but none convert while the merge is paused. None have converted for [GetGlobalVariable('te_cm_idle_afro_american').GetValue|0] years in a row. After [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_idle_years')|0] years without converting they leave the merge, and any country that carries it on can bring them in again.",
+  "ko": "#b $afro_american$#! 인구층이 합류했지만, 통합이 중단된 동안에는 전환이 일어나지 않습니다. [GetGlobalVariable('te_cm_idle_afro_american').GetValue|0]년 연속으로 전환이 없었습니다. 전환 없이 [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_idle_years')|0]년이 지나면 통합에서 이탈하며, 통합을 이어받는 국가는 이들을 다시 합류시킬 수 있습니다."
+ },
+ "te_cmg_american_opt_afro_american_joined_sol": {
+  "en": "#b $afro_american$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
+  "ko": "#b $afro_american$#! 인구층이 합류했지만, 생활 수준이 통합의 다른 문화보다 지나치게 낮은 동안에는 전환이 일어나지 않습니다. 격차가 [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] 미만이 되면 전환이 재개됩니다."
+ },
+ "te_cmg_american_opt_afro_american_joined_sol_idle": {
+  "en": "#b $afro_american$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]. None have converted for [GetGlobalVariable('te_cm_idle_afro_american').GetValue|0] years in a row. After [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_idle_years')|0] years without converting they leave the merge, and any country that carries it on can bring them in again.",
+  "ko": "#b $afro_american$#! 인구층이 합류했지만, 생활 수준이 통합의 다른 문화보다 지나치게 낮은 동안에는 전환이 일어나지 않습니다. 격차가 [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] 미만이 되면 전환이 재개됩니다. [GetGlobalVariable('te_cm_idle_afro_american').GetValue|0]년 연속으로 전환이 없었습니다. 전환 없이 [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_idle_years')|0]년이 지나면 통합에서 이탈하며, 통합을 이어받는 국가는 이들을 다시 합류시킬 수 있습니다."
+ },
+ "te_cmg_american_opt_afro_american_paused": {
+  "en": "#b $afro_american$#! pops qualify, but no culture joins while the merge is paused.",
+  "ko": "#b $afro_american$#! 인구층은 자격을 갖추었지만, 통합이 중단된 동안에는 어떤 문화도 합류하지 않습니다."
+ },
+ "te_cmg_american_opt_afro_american_ready": {
+  "en": "#b $afro_american$#! pops qualify and join when the merge begins.",
+  "ko": "#b $afro_american$#! 인구층은 자격을 갖추었으며, 통합이 시작될 때 합류합니다."
+ },
+ "te_cmg_american_opt_afro_american_ready_running": {
+  "en": "#b $afro_american$#! pops qualify and join at the next yearly census.",
+  "ko": "#b $afro_american$#! 인구층은 자격을 갖추었으며, 다음 연간 인구조사 때 합류합니다."
+ },
+ "te_cmg_american_opt_afro_american_result_gone": {
+  "en": "#b $afro_american$#! pops can no longer join: $cm_american$ is merging into a wider culture.",
+  "ko": "#b $afro_american$#! 인구층은 더 이상 합류할 수 없습니다. $cm_american$ 문화가 더 넓은 문화로 통합되는 중입니다."
+ },
+ "te_cmg_american_opt_afro_american_sol": {
+  "en": "#b $afro_american$#! pops' standard of living is too far below the core cultures': the gap must be under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
+  "ko": "#b $afro_american$#! 인구층의 생활 수준이 핵심 문화보다 지나치게 낮습니다. 격차가 [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] 미만이어야 합니다."
+ },
+ "te_cmg_american_opt_afro_american_sol_close": {
+  "en": "#b $afro_american$#! pops' standard of living, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_american_afro_american').GetValue|1], is close enough to the core cultures' ([ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_american').GetValue|1] to [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_american').GetValue|1]) now: the next yearly census counts it.",
+  "ko": "#b $afro_american$#! 인구층의 생활 수준 [ROOT.GetCountry.MakeScope.Var('te_cm_sol_american_afro_american').GetValue|1]은(는) 이제 핵심 문화([ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_american').GetValue|1]~[ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_american').GetValue|1])에 충분히 가깝습니다. 다음 연간 인구조사에서 반영됩니다."
+ },
+ "te_cmg_american_opt_afro_american_sol_core": {
+  "en": "#b $afro_american$#! pops are held and accepted. Their standard of living is compared with the core cultures' once every core culture is held and accepted too.",
+  "ko": "#b $afro_american$#! 인구층을 확보하고 수용했습니다. 모든 핵심 문화도 확보하고 수용하면 그 생활 수준을 핵심 문화와 비교합니다."
+ },
+ "te_cmg_american_opt_afro_american_sol_result": {
+  "en": "#b $afro_american$#! pops' standard of living, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_american_afro_american').GetValue|1], is too far below that of $cm_american$ pops in the core cultures' homelands: the gap must be under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
+  "ko": "#b $afro_american$#! 인구층의 생활 수준 [ROOT.GetCountry.MakeScope.Var('te_cm_sol_american_afro_american').GetValue|1]은(는) 핵심 문화 본토의 $cm_american$ 인구층보다 지나치게 낮습니다. 격차가 [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] 미만이어야 합니다."
+ },
+ "te_cmg_american_opt_afro_american_sol_wide": {
+  "en": "#b $afro_american$#! pops live too far below the core cultures' standard of living: theirs is [ROOT.GetCountry.MakeScope.Var('te_cm_sol_american_afro_american').GetValue|1] and the core cultures' runs from [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_american').GetValue|1] to [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_american').GetValue|1], a gap of [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_american_opt_afro_american_sol_gap')|1] below the best off where under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] is needed.",
+  "ko": "#b $afro_american$#! 인구층의 생활 수준은 핵심 문화보다 훨씬 낮습니다. 이들의 생활 수준은 [ROOT.GetCountry.MakeScope.Var('te_cm_sol_american_afro_american').GetValue|1], 핵심 문화는 [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_american').GetValue|1]~[ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_american').GetValue|1]이며, 가장 높은 문화와의 격차는 [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_american_opt_afro_american_sol_gap')|1]입니다. 격차가 [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] 미만이어야 합니다."
+ },
+ "te_cmg_american_opt_afro_american_switched": {
+  "en": "#b $afro_american$#! pops have all switched to $cm_american$.",
+  "ko": "#b $afro_american$#! 인구층이 모두 $cm_american$ 문화로 전환했습니다."
+ },
+ "te_cmg_american_opt_afro_american_switched_away": {
+  "en": "#b $afro_american$#! pops have switched to another merge's culture and can't join this one.",
+  "ko": "#b $afro_american$#! 인구층은 다른 통합의 문화로 전환하여 이번 통합에 합류할 수 없습니다."
+ },
+ "te_cmg_american_opt_afro_american_tech": {
+  "en": "#b $afro_american$#! pops can join only once $mass_media$ is researched.",
+  "ko": "#b $afro_american$#! 인구층은 $mass_media$ 기술을 연구해야만 합류할 수 있습니다."
+ },
+ "te_cmg_american_opt_afro_american_unmeasured": {
+  "en": "#b $afro_american$#! pops have not been counted yet: the next yearly census counts them.",
+  "ko": "#b $afro_american$#! 인구층은 아직 집계되지 않았습니다. 다음 연간 인구조사에서 집계됩니다."
+ },
+ "te_cmg_american_opt_afro_american_waiting": {
+  "en": "#b $afro_american$#! pops wait while a country still has $je_acw_equality$ open.",
+  "ko": "#b $afro_american$#! 인구층은 $je_acw_equality$ 일지 항목이 진행 중인 국가가 있는 동안 대기합니다."
+ },
+ "te_cmg_american_opt_afro_american_years": {
+  "en": "#b $afro_american$#! pops have not been held and accepted together long enough: [ROOT.GetCountry.MakeScope.Var('te_cm_years_american_afro_american').GetValue|0] of [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_years_tier2')|0] years.",
+  "ko": "#b $afro_american$#! 인구층은 함께 확보·수용된 기간이 아직 충분하지 않습니다. [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_years_tier2')|0]년 중 [ROOT.GetCountry.MakeScope.Var('te_cm_years_american_afro_american').GetValue|0]년이 지났습니다."
+ },
+ "te_cmg_american_primary_tt": {
+  "en": "A core culture of the merge, or its result, is a primary culture here: $yankee$, $dixie$ or $cm_american$.",
+  "ko": "통합의 핵심 문화 또는 그 결과 문화가 이곳의 주류 문화입니다: $yankee$, $dixie$ 또는 $cm_american$."
+ },
+ "te_cmg_american_sol_tt": {
+  "en": "The core cultures live at similar standards of living: the gap between the best and the worst off is under [GetPlayer.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] to begin, counted once every core culture is held and accepted, and a running merge stalls once it passes [GetPlayer.MakeScope.ScriptValue('te_cm_sol_gap_close')|0]. At the last census, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_best_american').GetCulture.GetName] pops were the best off, at [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_american').GetValue|1], and [ROOT.GetCountry.MakeScope.Var('te_cm_sol_worst_american').GetCulture.GetName] pops the worst off, at [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_american').GetValue|1]: a gap of [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_american').GetValue|1].",
+  "ko": "핵심 문화의 생활 수준이 비슷합니다. 통합을 시작하려면 가장 높은 문화와 가장 낮은 문화의 격차가 [GetPlayer.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] 미만이어야 하며, 이는 모든 핵심 문화를 확보하고 수용한 뒤부터 계산합니다. 진행 중인 통합은 격차가 [GetPlayer.MakeScope.ScriptValue('te_cm_sol_gap_close')|0](을)를 넘으면 정체됩니다. 지난 인구조사에서 가장 높은 것은 [ROOT.GetCountry.MakeScope.Var('te_cm_sol_best_american').GetCulture.GetName] 인구층([ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_american').GetValue|1]), 가장 낮은 것은 [ROOT.GetCountry.MakeScope.Var('te_cm_sol_worst_american').GetCulture.GetName] 인구층([ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_american').GetValue|1])이며, 격차는 [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_american').GetValue|1]입니다."
+ },
+ "te_cmg_american_wait_dixie_tt": {
+  "en": "No country has $je_acw_reincorporate$ open, or the merge has already waited [GetPlayer.MakeScope.ScriptValue('te_cm_wait_cap_years')|0] years for it to end. Years waited so far: [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_american_wait_years_so_far')|0] of [GetPlayer.MakeScope.ScriptValue('te_cm_wait_cap_years')|0]. Each yearly census that finds the merge otherwise ready to begin adds one.",
+  "ko": "$je_acw_reincorporate$ 일지 항목이 진행 중인 국가가 없거나, 통합이 그 종료를 이미 [GetPlayer.MakeScope.ScriptValue('te_cm_wait_cap_years')|0]년 기다렸습니다. 지금까지 기다린 기간: [GetPlayer.MakeScope.ScriptValue('te_cm_wait_cap_years')|0]년 중 [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_american_wait_years_so_far')|0]년. 통합이 그 외의 시작 조건을 갖춘 것으로 확인되는 연간 인구조사마다 1년씩 늘어납니다."
+ },
+ "te_cmg_andean_core_names": {
+  "en": "$north_andean$, $south_andean$, $peruvian$ and $bolivian$",
+  "ko": "$north_andean$, $south_andean$, $peruvian$ 및 $bolivian$"
+ },
+ "te_cmg_andean_core_switched": {
+  "en": "$north_andean$, $south_andean$, $peruvian$ and $bolivian$ have all switched",
+  "ko": "$north_andean$, $south_andean$, $peruvian$ 및 $bolivian$ 모두 전환 완료"
+ },
+ "te_cmg_andean_done_core_tt": {
+  "en": "$north_andean$, $south_andean$, $peruvian$ and $bolivian$ pops have all switched to $cm_andean$.",
+  "ko": "$north_andean$, $south_andean$, $peruvian$ 및 $bolivian$ 인구층이 모두 $cm_andean$ 문화로 전환했습니다."
+ },
+ "te_cmg_andean_gate_tt": {
+  "en": "We have formed $PBC$ or $FND$.",
+  "ko": "우리가 $PBC$(이)나 $FND$(을)를 수립했습니다."
+ },
+ "te_cmg_andean_primary_tt": {
+  "en": "A core culture of the merge, or its result, is a primary culture here: $north_andean$, $south_andean$, $peruvian$, $bolivian$ or $cm_andean$.",
+  "ko": "통합의 핵심 문화 또는 그 결과 문화가 이곳의 주류 문화입니다: $north_andean$, $south_andean$, $peruvian$, $bolivian$ 또는 $cm_andean$."
+ },
+ "te_cmg_anglophone_core_1_tt": {
+  "en": "$british$ pops are held and very highly accepted for [GetPlayer.MakeScope.ScriptValue('te_cm_years_tier2')|0] years: our sphere holds most of their homeland pops, and the countries where many of them live accept them at [GetPlayer.MakeScope.ScriptValue('te_cm_accept_high_open')|0] or more, beyond $full_acceptance$. Years so far: [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_anglophone_british_years_so_far')|0] of [GetPlayer.MakeScope.ScriptValue('te_cm_years_tier2')|0]. Each yearly census that finds them held and accepted adds one.",
+  "ko": "$british$ 인구층을 [GetPlayer.MakeScope.ScriptValue('te_cm_years_tier2')|0]년 동안 확보하고 매우 높게 수용했습니다. 우리 세력권이 그 본토 인구층 대부분을 보유하고, 그들이 많이 사는 국가에서 $full_acceptance$보다 높은 [GetPlayer.MakeScope.ScriptValue('te_cm_accept_high_open')|0] 이상으로 수용합니다. 지금까지의 기간: [GetPlayer.MakeScope.ScriptValue('te_cm_years_tier2')|0]년 중 [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_anglophone_british_years_so_far')|0]년. 확보·수용이 확인되는 연간 인구조사마다 1년씩 늘어납니다."
+ },
+ "te_cmg_anglophone_core_2_tt": {
+  "en": "$yankee$ or $cm_american$ pops are held and very highly accepted for [GetPlayer.MakeScope.ScriptValue('te_cm_years_tier2')|0] years: our sphere holds most of their homeland pops, and the countries where many of them live accept them at [GetPlayer.MakeScope.ScriptValue('te_cm_accept_high_open')|0] or more, beyond $full_acceptance$. Years so far: $yankee$ [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_anglophone_yankee_years_so_far')|0] of [GetPlayer.MakeScope.ScriptValue('te_cm_years_tier2')|0], $cm_american$ [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_anglophone_cm_american_years_so_far')|0] of [GetPlayer.MakeScope.ScriptValue('te_cm_years_tier2')|0]. Each yearly census that finds them held and accepted adds one.",
+  "ko": "$yankee$ 또는 $cm_american$ 인구층을 [GetPlayer.MakeScope.ScriptValue('te_cm_years_tier2')|0]년 동안 확보하고 매우 높게 수용했습니다. 우리 세력권이 그 본토 인구층 대부분을 보유하고, 그들이 많이 사는 국가에서 $full_acceptance$보다 높은 [GetPlayer.MakeScope.ScriptValue('te_cm_accept_high_open')|0] 이상으로 수용합니다. 지금까지의 기간: $yankee$ [GetPlayer.MakeScope.ScriptValue('te_cm_years_tier2')|0]년 중 [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_anglophone_yankee_years_so_far')|0]년, $cm_american$ [GetPlayer.MakeScope.ScriptValue('te_cm_years_tier2')|0]년 중 [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_anglophone_cm_american_years_so_far')|0]년. 확보·수용이 확인되는 연간 인구조사마다 1년씩 늘어납니다."
+ },
+ "te_cmg_anglophone_core_names": {
+  "en": "$british$ and $yankee$ (or $cm_american$)",
+  "ko": "$british$ 및 $yankee$(또는 $cm_american$)"
+ },
+ "te_cmg_anglophone_core_switched": {
+  "en": "$british$ and $yankee$ (or $cm_american$) have all switched",
+  "ko": "$british$ 및 $yankee$(또는 $cm_american$) 모두 전환 완료"
+ },
+ "te_cmg_anglophone_done_core_tt": {
+  "en": "$british$ and $yankee$ (or $cm_american$) pops have all switched to $cm_anglophone$.",
+  "ko": "$british$ 및 $yankee$(또는 $cm_american$) 인구층이 모두 $cm_anglophone$ 문화로 전환했습니다."
+ },
+ "te_cmg_anglophone_gate_tt": {
+  "en": "The $law_slavery_banned$ law is in force.",
+  "ko": "$law_slavery_banned$ 법이 적용 중입니다."
+ },
+ "te_cmg_anglophone_opt_anglo_canadian_accept": {
+  "en": "#b $anglo_canadian$#! pops are not fully accepted where many of them live: their acceptance in our sphere is below $full_acceptance$ ([ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_open')|0]), and $second_rate_citizen$ is not enough.",
+  "ko": "#b $anglo_canadian$#! 인구층은 많이 사는 곳에서 완전히 수용되지 않습니다. 우리 세력권에서의 수용도가 $full_acceptance$([ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_open')|0]) 미만이며, $second_rate_citizen$으로는 부족합니다."
+ },
+ "te_cmg_anglophone_primary_tt": {
+  "en": "A core culture of the merge, or its result, is a primary culture here: $british$, $yankee$, $cm_american$ or $cm_anglophone$.",
+  "ko": "통합의 핵심 문화 또는 그 결과 문화가 이곳의 주류 문화입니다: $british$, $yankee$, $cm_american$ 또는 $cm_anglophone$."
+ },
+ "te_cmg_arab_core_names": {
+  "en": "$maghrebi$, $misri$, $mashriqi$, $bedouin$ and $yemenite$",
+  "ko": "$maghrebi$, $misri$, $mashriqi$, $bedouin$ 및 $yemenite$"
+ },
+ "te_cmg_arab_core_switched": {
+  "en": "$maghrebi$, $misri$, $mashriqi$, $bedouin$ and $yemenite$ have all switched",
+  "ko": "$maghrebi$, $misri$, $mashriqi$, $bedouin$ 및 $yemenite$ 모두 전환 완료"
+ },
+ "te_cmg_arab_done_core_tt": {
+  "en": "$maghrebi$, $misri$, $mashriqi$, $bedouin$ and $yemenite$ pops have all switched to $cm_arab$.",
+  "ko": "$maghrebi$, $misri$, $mashriqi$, $bedouin$ 및 $yemenite$ 인구층이 모두 $cm_arab$ 문화로 전환했습니다."
+ },
+ "te_cmg_arab_gate_tt": {
+  "en": "The $law_public_schools$ law is in force, or our literacy is at least [GetPlayer.MakeScope.ScriptValue('te_cm_gate_literacy')|%0].",
+  "ko": "$law_public_schools$ 법이 적용 중이거나, 우리의 식자율이 [GetPlayer.MakeScope.ScriptValue('te_cm_gate_literacy')|%0] 이상입니다."
+ },
+ "te_cmg_arab_primary_tt": {
+  "en": "A core culture of the merge, or its result, is a primary culture here: $maghrebi$, $misri$, $mashriqi$, $bedouin$, $yemenite$ or $cm_arab$.",
+  "ko": "통합의 핵심 문화 또는 그 결과 문화가 이곳의 주류 문화입니다: $maghrebi$, $misri$, $mashriqi$, $bedouin$, $yemenite$ 또는 $cm_arab$."
+ },
+ "te_cmg_belgian_core_1_tt": {
+  "en": "$flemish$ pops are held and accepted for [GetPlayer.MakeScope.ScriptValue('te_cm_years_tier3')|0] years: our sphere holds most of their homeland pops, and the countries where many of them live give them $full_acceptance$. Years so far: [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_belgian_flemish_years_so_far')|0] of [GetPlayer.MakeScope.ScriptValue('te_cm_years_tier3')|0]. Each yearly census that finds them held and accepted adds one.",
+  "ko": "$flemish$ 인구층을 [GetPlayer.MakeScope.ScriptValue('te_cm_years_tier3')|0]년 동안 확보하고 수용했습니다. 우리 세력권이 그 본토 인구층 대부분을 보유하고, 그들이 많이 사는 국가에서 $full_acceptance$을 부여합니다. 지금까지의 기간: [GetPlayer.MakeScope.ScriptValue('te_cm_years_tier3')|0]년 중 [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_belgian_flemish_years_so_far')|0]년. 확보·수용이 확인되는 연간 인구조사마다 1년씩 늘어납니다."
+ },
+ "te_cmg_british_core_switched": {
+  "en": "$scottish$ has switched",
+  "ko": "$scottish$ 전환 완료"
+ },
+ "te_cmg_british_done_core_tt": {
+  "en": "$scottish$ pops have all switched to $british$.",
+  "ko": "$scottish$ 인구층이 모두 $british$ 문화로 전환했습니다."
+ },
+ "te_cmg_british_primary_tt": {
+  "en": "A core culture of the merge, or its result, is a primary culture here: $british$ or $scottish$.",
+  "ko": "통합의 핵심 문화 또는 그 결과 문화가 이곳의 주류 문화입니다: $british$ 또는 $scottish$."
+ },
+ "te_cmg_chinese_core_names": {
+  "en": "$yue$, $min$ and $hakka$",
+  "ko": "$yue$, $min$ 및 $hakka$"
+ },
+ "te_cmg_chinese_core_switched": {
+  "en": "$yue$, $min$ and $hakka$ have all switched",
+  "ko": "$yue$, $min$ 및 $hakka$ 모두 전환 완료"
+ },
+ "te_cmg_chinese_done_core_tt": {
+  "en": "$yue$, $min$ and $hakka$ pops have all switched to $han$.",
+  "ko": "$yue$, $min$ 및 $hakka$ 인구층이 모두 $han$ 문화로 전환했습니다."
+ },
+ "te_cmg_core_names_none": {
+  "en": "its constituent cultures",
+  "ko": "그 구성 문화"
+ },
+ "te_cmg_core_switched_none": {
+  "en": "its constituent cultures have all switched",
+  "ko": "그 구성 문화 모두 전환 완료"
+ },
+ "te_cmg_czechoslovak_gate_tt": {
+  "en": "We have formed $CZH$.",
+  "ko": "우리가 $CZH$(을)를 수립했습니다."
+ },
+ "te_cmg_east_asian_core_names": {
+  "en": "the cultures of its roster",
+  "ko": "대상 문화"
+ },
+ "te_cmg_east_asian_core_switched": {
+  "en": "the cultures that founded it have all switched",
+  "ko": "창설 문화 모두 전환 완료"
+ },
+ "te_cmg_east_asian_done_core_tt": {
+  "en": "The cultures that founded the merge have all switched to $cm_east_asian$.",
+  "ko": "통합을 창설한 문화가 모두 $cm_east_asian$ 문화로 전환했습니다."
+ },
+ "te_cmg_east_asian_opt_hakka_accept": {
+  "en": "\\n\\n#b $hakka$#! pops are not fully accepted where many of them live: their acceptance in our sphere is below $full_acceptance$ ([ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_open')|0]), and $second_rate_citizen$ is not enough.",
+  "ko": "\\n\\n#b $hakka$#! 인구층은 많이 사는 곳에서 완전히 수용되지 않습니다. 우리 세력권에서의 수용도가 $full_acceptance$([ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_open')|0]) 미만이며, $second_rate_citizen$으로는 부족합니다."
+ },
+ "te_cmg_east_asian_opt_hakka_busy": {
+  "en": "\\n\\n#b $hakka$#! pops are already part of another merge, which has to finish with them first.",
+  "ko": "\\n\\n#b $hakka$#! 인구층은 이미 다른 통합에 속해 있으며, 그 통합이 먼저 끝나야 합니다."
+ },
+ "te_cmg_east_asian_opt_hakka_hold": {
+  "en": "\\n\\n#b $hakka$#! pops are out of reach: our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_east_asian_hakka').GetValue|%0] of them in their homeland, and [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] is needed.",
+  "ko": "\\n\\n#b $hakka$#! 인구층에는 손이 닿지 않습니다. 우리 세력권이 그 본토에서 [ROOT.GetCountry.MakeScope.Var('te_cm_held_east_asian_hakka').GetValue|%0]만 보유하고 있으며, [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0](이)가 필요합니다."
+ },
+ "te_cmg_east_asian_opt_hakka_joined": {
+  "en": "\\n\\n#b $hakka$#! pops have joined: in their homeland $cm_east_asian$ holds [GetGlobalVariable('te_cm_dom_east_asian_hakka').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $hakka$ pop switches.",
+  "ko": "\\n\\n#b $hakka$#! 인구층이 합류했습니다. 그 본토에서 $cm_east_asian$ 문화가 인구층의 [GetGlobalVariable('te_cm_dom_east_asian_hakka').GetValue|%0]를 차지하며, [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0]에 이르면 남은 $hakka$ 인구층이 모두 전환합니다."
+ },
+ "te_cmg_east_asian_opt_hakka_joined_hold": {
+  "en": "\\n\\n#b $hakka$#! pops have joined, but none convert while our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_east_asian_hakka').GetValue|%0] of their homeland: conversion resumes at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0].",
+  "ko": "\\n\\n#b $hakka$#! 인구층이 합류했지만, 우리 세력권이 그 본토의 [ROOT.GetCountry.MakeScope.Var('te_cm_held_east_asian_hakka').GetValue|%0]만 보유하는 동안에는 전환이 일어나지 않습니다. [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]에 이르면 전환이 재개됩니다."
+ },
+ "te_cmg_east_asian_opt_hakka_joined_hold_idle": {
+  "en": "\\n\\n#b $hakka$#! pops have joined, but none convert while our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_east_asian_hakka').GetValue|%0] of their homeland: conversion resumes at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]. None have converted for [GetGlobalVariable('te_cm_idle_hakka').GetValue|0] years in a row. After [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_idle_years')|0] years without converting they leave the merge, and any country that carries it on can bring them in again.",
+  "ko": "\\n\\n#b $hakka$#! 인구층이 합류했지만, 우리 세력권이 그 본토의 [ROOT.GetCountry.MakeScope.Var('te_cm_held_east_asian_hakka').GetValue|%0]만 보유하는 동안에는 전환이 일어나지 않습니다. [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]에 이르면 전환이 재개됩니다. [GetGlobalVariable('te_cm_idle_hakka').GetValue|0]년 연속으로 전환이 없었습니다. 전환 없이 [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_idle_years')|0]년이 지나면 통합에서 이탈하며, 통합을 이어받는 국가는 이들을 다시 합류시킬 수 있습니다."
+ },
+ "te_cmg_east_asian_opt_hakka_joined_new": {
+  "en": "\\n\\n#b $hakka$#! pops have joined and convert to $cm_east_asian$ each year. The next yearly census measures $cm_east_asian$'s share of their homeland.",
+  "ko": "\\n\\n#b $hakka$#! 인구층이 합류하여 매년 $cm_east_asian$ 문화로 전환합니다. 다음 연간 인구조사에서 그 본토의 $cm_east_asian$ 문화 비율을 측정합니다."
+ },
+ "te_cmg_east_asian_opt_hakka_joined_other": {
+  "en": "\\n\\n#b $hakka$#! pops have joined under another country, whose sphere converts them: in their homeland $cm_east_asian$ holds [GetGlobalVariable('te_cm_dom_east_asian_hakka').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $hakka$ pop switches.",
+  "ko": "\\n\\n#b $hakka$#! 인구층이 다른 국가에서 합류했으며, 그 국가의 세력권에서 전환이 이루어집니다. 그 본토에서 $cm_east_asian$ 문화가 인구층의 [GetGlobalVariable('te_cm_dom_east_asian_hakka').GetValue|%0]를 차지하며, [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0]에 이르면 남은 $hakka$ 인구층이 모두 전환합니다."
+ },
+ "te_cmg_east_asian_opt_hakka_joined_other_new": {
+  "en": "\\n\\n#b $hakka$#! pops have joined under another country, whose sphere converts them to $cm_east_asian$ each year.",
+  "ko": "\\n\\n#b $hakka$#! 인구층이 다른 국가에서 합류했으며, 그 국가의 세력권에서 매년 $cm_east_asian$ 문화로 전환합니다."
+ },
+ "te_cmg_east_asian_opt_hakka_joined_sol": {
+  "en": "\\n\\n#b $hakka$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
+  "ko": "\\n\\n#b $hakka$#! 인구층이 합류했지만, 생활 수준이 통합의 다른 문화보다 지나치게 낮은 동안에는 전환이 일어나지 않습니다. 격차가 [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] 미만이 되면 전환이 재개됩니다."
+ },
+ "te_cmg_east_asian_opt_hakka_joined_sol_idle": {
+  "en": "\\n\\n#b $hakka$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]. None have converted for [GetGlobalVariable('te_cm_idle_hakka').GetValue|0] years in a row. After [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_idle_years')|0] years without converting they leave the merge, and any country that carries it on can bring them in again.",
+  "ko": "\\n\\n#b $hakka$#! 인구층이 합류했지만, 생활 수준이 통합의 다른 문화보다 지나치게 낮은 동안에는 전환이 일어나지 않습니다. 격차가 [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] 미만이 되면 전환이 재개됩니다. [GetGlobalVariable('te_cm_idle_hakka').GetValue|0]년 연속으로 전환이 없었습니다. 전환 없이 [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_idle_years')|0]년이 지나면 통합에서 이탈하며, 통합을 이어받는 국가는 이들을 다시 합류시킬 수 있습니다."
+ },
+ "te_cmg_east_asian_opt_hakka_ready": {
+  "en": "\\n\\n#b $hakka$#! pops qualify and join when the merge begins.",
+  "ko": "\\n\\n#b $hakka$#! 인구층은 자격을 갖추었으며, 통합이 시작될 때 합류합니다."
+ },
+ "te_cmg_east_asian_opt_hakka_ready_running": {
+  "en": "\\n\\n#b $hakka$#! pops qualify and join at the next yearly census.",
+  "ko": "\\n\\n#b $hakka$#! 인구층은 자격을 갖추었으며, 다음 연간 인구조사 때 합류합니다."
+ },
+ "te_cmg_east_asian_opt_hakka_result_gone": {
+  "en": "\\n\\n#b $hakka$#! pops can no longer join: $cm_east_asian$ is merging into a wider culture.",
+  "ko": "\\n\\n#b $hakka$#! 인구층은 더 이상 합류할 수 없습니다. $cm_east_asian$ 문화가 더 넓은 문화로 통합되는 중입니다."
+ },
+ "te_cmg_east_asian_opt_hakka_sol": {
+  "en": "\\n\\n#b $hakka$#! pops' standard of living is too far below the qualifying cultures' average: the gap must be under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
+  "ko": "\\n\\n#b $hakka$#! 인구층의 생활 수준이 자격을 갖춘 문화의 평균보다 지나치게 낮습니다. 격차가 [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] 미만이어야 합니다."
+ },
+ "te_cmg_east_asian_opt_hakka_sol_close": {
+  "en": "\\n\\n#b $hakka$#! pops' standard of living, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_east_asian_hakka').GetValue|1], is close enough to the qualifying cultures' average ([ROOT.GetCountry.MakeScope.Var('te_cm_sol_ref_east_asian').GetValue|1]) now: the next yearly census counts it.",
+  "ko": "\\n\\n#b $hakka$#! 인구층의 생활 수준 [ROOT.GetCountry.MakeScope.Var('te_cm_sol_east_asian_hakka').GetValue|1]은(는) 이제 자격을 갖춘 문화의 평균([ROOT.GetCountry.MakeScope.Var('te_cm_sol_ref_east_asian').GetValue|1])에 충분히 가깝습니다. 다음 연간 인구조사에서 반영됩니다."
+ },
+ "te_cmg_east_asian_opt_hakka_sol_wide": {
+  "en": "\\n\\n#b $hakka$#! pops live too far below the qualifying cultures' average standard of living: theirs is [ROOT.GetCountry.MakeScope.Var('te_cm_sol_east_asian_hakka').GetValue|1] and the average [ROOT.GetCountry.MakeScope.Var('te_cm_sol_ref_east_asian').GetValue|1], a gap of [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_east_asian_opt_hakka_sol_gap')|1] where under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] is needed.",
+  "ko": "\\n\\n#b $hakka$#! 인구층의 생활 수준은 자격을 갖춘 문화의 평균보다 훨씬 낮습니다. 이들의 생활 수준은 [ROOT.GetCountry.MakeScope.Var('te_cm_sol_east_asian_hakka').GetValue|1], 평균은 [ROOT.GetCountry.MakeScope.Var('te_cm_sol_ref_east_asian').GetValue|1]이며, 격차는 [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_east_asian_opt_hakka_sol_gap')|1]입니다. 격차가 [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] 미만이어야 합니다."
+ },
+ "te_cmg_east_asian_opt_hakka_switched": {
+  "en": "\\n\\n#b $hakka$#! pops have all switched to $cm_east_asian$.",
+  "ko": "\\n\\n#b $hakka$#! 인구층이 모두 $cm_east_asian$ 문화로 전환했습니다."
+ },
+ "te_cmg_east_asian_opt_hakka_switched_away": {
+  "en": "\\n\\n#b $hakka$#! pops have switched to another merge's culture and can't join this one.",
+  "ko": "\\n\\n#b $hakka$#! 인구층은 다른 통합의 문화로 전환하여 이번 통합에 합류할 수 없습니다."
+ },
+ "te_cmg_east_asian_opt_hakka_tech": {
+  "en": "\\n\\n#b $hakka$#! pops can join only once $universal_translation$ is researched.",
+  "ko": "\\n\\n#b $hakka$#! 인구층은 $universal_translation$ 기술을 연구해야만 합류할 수 있습니다."
+ },
+ "te_cmg_east_asian_opt_hakka_unmeasured": {
+  "en": "\\n\\n#b $hakka$#! pops have not been counted yet: the next yearly census counts them.",
+  "ko": "\\n\\n#b $hakka$#! 인구층은 아직 집계되지 않았습니다. 다음 연간 인구조사에서 집계됩니다."
+ },
+ "te_cmg_east_asian_opt_hakka_years": {
+  "en": "\\n\\n#b $hakka$#! pops have not been held and accepted together long enough: [ROOT.GetCountry.MakeScope.Var('te_cm_years_east_asian_hakka').GetValue|0] of [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_years_tier3')|0] years.",
+  "ko": "\\n\\n#b $hakka$#! 인구층은 함께 확보·수용된 기간이 아직 충분하지 않습니다. [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_years_tier3')|0]년 중 [ROOT.GetCountry.MakeScope.Var('te_cm_years_east_asian_hakka').GetValue|0]년이 지났습니다."
+ },
+ "te_cmg_east_asian_opt_han_busy": {
+  "en": "\\n\\n#b $han$#! is still forming in its own merge, which has to finish first.",
+  "ko": "\\n\\n#b $han$#! 문화는 아직 자체 통합으로 형성되는 중이며, 그 통합이 먼저 끝나야 합니다."
+ },
+ "te_cmg_east_asian_pillar_1_tt": {
+  "en": "The $language_group_sinitic$ cultures that qualify hold at least [GetPlayer.MakeScope.ScriptValue('te_cm_th_pillar_share')|%0] of their homeland population. At the last census they held [ROOT.GetCountry.MakeScope.Var('te_cm_th_p1_east_asian').GetValue|%0].",
+  "ko": "자격을 갖춘 $language_group_sinitic$ 계통 문화들이 그 본토 인구의 [GetPlayer.MakeScope.ScriptValue('te_cm_th_pillar_share')|%0] 이상을 차지합니다. 지난 인구조사에서는 [ROOT.GetCountry.MakeScope.Var('te_cm_th_p1_east_asian').GetValue|%0]를 차지했습니다."
+ },
+ "te_cmg_east_asian_primary_tt": {
+  "en": "A culture of the merge's roster, or its result $cm_east_asian$, is a primary culture here.",
+  "ko": "통합의 대상 문화 또는 그 결과 문화인 $cm_east_asian$ 문화가 이곳의 주류 문화입니다."
+ },
+ "te_cmg_east_asian_reach_tt": {
+  "en": "Our sphere's population is at least [GetPlayer.MakeScope.ScriptValue('te_cm_th_reach_share')|%0] of the roster's homeland population, the least a sphere that could begin the merge holds.",
+  "ko": "우리 세력권의 인구가 대상 문화 본토 인구의 [GetPlayer.MakeScope.ScriptValue('te_cm_th_reach_share')|%0] 이상입니다. 이는 통합을 시작할 수 있는 세력권이 갖추는 최소치입니다."
+ },
+ "te_cmg_east_asian_share_tt": {
+  "en": "The cultures that qualify hold at least [GetPlayer.MakeScope.ScriptValue('te_cm_th_start_share')|%0] of the roster's homeland population: our sphere holds most of each one's homeland and gives it $full_acceptance$ for [GetPlayer.MakeScope.ScriptValue('te_cm_years_tier3')|0] years, and its standard of living is within [GetPlayer.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] of the qualifying cultures' average or above it. At the last census they held [ROOT.GetCountry.MakeScope.Var('te_cm_th_share_east_asian').GetValue|%0].",
+  "ko": "자격을 갖춘 문화들이 대상 문화 본토 인구의 [GetPlayer.MakeScope.ScriptValue('te_cm_th_start_share')|%0] 이상을 차지합니다. 우리 세력권이 각 문화의 본토 대부분을 보유하고 [GetPlayer.MakeScope.ScriptValue('te_cm_years_tier3')|0]년 동안 $full_acceptance$을 부여하며, 그 생활 수준이 자격을 갖춘 문화의 평균과의 격차 [GetPlayer.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] 이내이거나 평균 이상입니다. 지난 인구조사에서는 [ROOT.GetCountry.MakeScope.Var('te_cm_th_share_east_asian').GetValue|%0]를 차지했습니다."
+ },
+ "te_cmg_indic_comp_hindustani_tt": {
+  "en": "The $hindustani$ merge is complete.",
+  "ko": "$hindustani$ 통합이 완료되었습니다."
+ },
+ "te_cmg_indic_core_2_tt": {
+  "en": "$bihari$ pops are held and accepted: our sphere holds most of their homeland pops, and the countries where many of them live give them $full_acceptance$. They also need $pan-nationalism$.",
+  "ko": "$bihari$ 인구층을 확보하고 수용했습니다. 우리 세력권이 그 본토 인구층 대부분을 보유하고, 그들이 많이 사는 국가에서 $full_acceptance$을 부여합니다. 또한 $pan-nationalism$ 기술이 필요합니다."
+ },
+ "te_cmg_indic_core_4_tt": {
+  "en": "$gujarati$ pops are held and very highly accepted for [GetPlayer.MakeScope.ScriptValue('te_cm_years_tier2')|0] years: our sphere holds most of their homeland pops, and the countries where many of them live accept them at [GetPlayer.MakeScope.ScriptValue('te_cm_accept_high_open')|0] or more, beyond $full_acceptance$. They also need $mass_media$. Years so far: [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_indic_gujarati_years_so_far')|0] of [GetPlayer.MakeScope.ScriptValue('te_cm_years_tier2')|0]. Each yearly census that finds them held and accepted adds one.",
+  "ko": "$gujarati$ 인구층을 [GetPlayer.MakeScope.ScriptValue('te_cm_years_tier2')|0]년 동안 확보하고 매우 높게 수용했습니다. 우리 세력권이 그 본토 인구층 대부분을 보유하고, 그들이 많이 사는 국가에서 $full_acceptance$보다 높은 [GetPlayer.MakeScope.ScriptValue('te_cm_accept_high_open')|0] 이상으로 수용합니다. 또한 $mass_media$ 기술이 필요합니다. 지금까지의 기간: [GetPlayer.MakeScope.ScriptValue('te_cm_years_tier2')|0]년 중 [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_indic_gujarati_years_so_far')|0]년. 확보·수용이 확인되는 연간 인구조사마다 1년씩 늘어납니다."
+ },
+ "te_cmg_indic_core_names": {
+  "en": "$hindustani$, $bihari$, $marathi$, $gujarati$, $rajput$ and $oriya$",
+  "ko": "$hindustani$, $bihari$, $marathi$, $gujarati$, $rajput$ 및 $oriya$"
+ },
+ "te_cmg_indic_core_switched": {
+  "en": "$hindustani$, $bihari$, $marathi$, $gujarati$, $rajput$ and $oriya$ have all switched",
+  "ko": "$hindustani$, $bihari$, $marathi$, $gujarati$, $rajput$ 및 $oriya$ 모두 전환 완료"
+ },
+ "te_cmg_indic_done_core_tt": {
+  "en": "$hindustani$, $bihari$, $marathi$, $gujarati$, $rajput$ and $oriya$ pops have all switched to $cm_indic$.",
+  "ko": "$hindustani$, $bihari$, $marathi$, $gujarati$, $rajput$ 및 $oriya$ 인구층이 모두 $cm_indic$ 문화로 전환했습니다."
+ },
+ "te_cmg_indic_primary_tt": {
+  "en": "A core culture of the merge, or its result, is a primary culture here: $hindustani$, $bihari$, $marathi$, $gujarati$, $rajput$, $oriya$ or $cm_indic$.",
+  "ko": "통합의 핵심 문화 또는 그 결과 문화가 이곳의 주류 문화입니다: $hindustani$, $bihari$, $marathi$, $gujarati$, $rajput$, $oriya$ 또는 $cm_indic$."
+ },
+ "te_cmg_japanese_gate_tt": {
+  "en": "The restoration crisis is over: $je_meiji_restoration$ has concluded, or the $law_bakufu$ law is gone.",
+  "ko": "유신의 위기가 끝났습니다. 즉 $je_meiji_restoration$이 완료되었거나 $law_bakufu$ 법이 폐지되었습니다."
+ },
+ "te_cmg_pan_asian_gate_tt": {
+  "en": "The $cm_east_asian$ or the $cm_southeast_asian$ merge is complete.",
+  "ko": "$cm_east_asian$ 또는 $cm_southeast_asian$ 통합이 완료되었습니다."
+ },
+ "te_cmg_south_african_core_1_tt": {
+  "en": "$zulu$ or $cm_nguni$ pops are held and accepted for [GetPlayer.MakeScope.ScriptValue('te_cm_years_tier3')|0] years: our sphere holds most of their homeland pops, and the countries where many of them live give them $full_acceptance$. They also need $television$. Years so far: $zulu$ [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_south_african_zulu_years_so_far')|0] of [GetPlayer.MakeScope.ScriptValue('te_cm_years_tier3')|0], $cm_nguni$ [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_south_african_cm_nguni_years_so_far')|0] of [GetPlayer.MakeScope.ScriptValue('te_cm_years_tier3')|0]. Each yearly census that finds them held and accepted adds one.",
+  "ko": "$zulu$ 또는 $cm_nguni$ 인구층을 [GetPlayer.MakeScope.ScriptValue('te_cm_years_tier3')|0]년 동안 확보하고 수용했습니다. 우리 세력권이 그 본토 인구층 대부분을 보유하고, 그들이 많이 사는 국가에서 $full_acceptance$을 부여합니다. 또한 $television$ 기술이 필요합니다. 지금까지의 기간: $zulu$ [GetPlayer.MakeScope.ScriptValue('te_cm_years_tier3')|0]년 중 [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_south_african_zulu_years_so_far')|0]년, $cm_nguni$ [GetPlayer.MakeScope.ScriptValue('te_cm_years_tier3')|0]년 중 [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_south_african_cm_nguni_years_so_far')|0]년. 확보·수용이 확인되는 연간 인구조사마다 1년씩 늘어납니다."
+ },
+ "te_cmg_south_african_core_names": {
+  "en": "$zulu$ (or $cm_nguni$), $sotho$, $tswana$ and $boer$",
+  "ko": "$zulu$(또는 $cm_nguni$), $sotho$, $tswana$ 및 $boer$"
+ },
+ "te_cmg_south_african_core_switched": {
+  "en": "$zulu$ (or $cm_nguni$), $sotho$, $tswana$ and $boer$ have all switched",
+  "ko": "$zulu$(또는 $cm_nguni$), $sotho$, $tswana$ 및 $boer$ 모두 전환 완료"
+ },
+ "te_cmg_south_african_done_core_tt": {
+  "en": "$zulu$ (or $cm_nguni$), $sotho$, $tswana$ and $boer$ pops have all switched to $cm_south_african$.",
+  "ko": "$zulu$(또는 $cm_nguni$), $sotho$, $tswana$ 및 $boer$ 인구층이 모두 $cm_south_african$ 문화로 전환했습니다."
+ },
+ "te_cmg_start_american_button": {
+  "en": "Begin the $cm_american$ Merge",
+  "ko": "$cm_american$ 통합 시작"
+ },
+ "te_cmg_start_american_button_desc": {
+  "en": "Starts the merge of $yankee$ and $dixie$. $cm_american$ becomes a primary culture here. Each constituent culture we hold that qualifies begins to assimilate into it: a slice of its pops each year, those in subjects and bloc members more slowly. A culture that qualifies later joins then. Once $cm_american$ holds [GetPlayer.MakeScope.ScriptValue('te_cm_switch_share')|%0] of a culture's homeland, every remaining pop of that culture switches at once.",
+  "ko": "$yankee$ 및 $dixie$ 통합을 시작합니다. $cm_american$ 문화가 이곳의 주류 문화가 됩니다. 우리가 보유한 구성 문화 중 자격을 갖춘 문화는 각각 이 문화에 융화되기 시작합니다. 매년 인구층의 일부가 융화되며, 종속국과 블록 회원국의 인구층은 더 느리게 융화됩니다. 나중에 자격을 갖춘 문화는 그때 합류합니다. $cm_american$ 문화가 어느 문화의 본토에서 [GetPlayer.MakeScope.ScriptValue('te_cm_switch_share')|%0]를 차지하면 그 문화의 남은 인구층이 모두 한꺼번에 전환합니다."
+ },
+ "te_cmg_start_american_effect_tt": {
+  "en": "$cm_american$ becomes a primary culture here and the merge begins. Each constituent culture we hold that qualifies starts to assimilate into it.",
+  "ko": "$cm_american$ 문화가 이곳의 주류 문화가 되고 통합이 시작됩니다. 우리가 보유한 구성 문화 중 자격을 갖춘 문화는 각각 이 문화에 융화되기 시작합니다."
+ },
+ "te_cmg_start_andean_button_desc": {
+  "en": "Starts the merge of $north_andean$, $south_andean$, $peruvian$ and $bolivian$. $cm_andean$ becomes a primary culture here. Each constituent culture we hold that qualifies begins to assimilate into it: a slice of its pops each year, those in subjects and bloc members more slowly. A culture that qualifies later joins then. Once $cm_andean$ holds [GetPlayer.MakeScope.ScriptValue('te_cm_switch_share')|%0] of a culture's homeland, every remaining pop of that culture switches at once.",
+  "ko": "$north_andean$, $south_andean$, $peruvian$ 및 $bolivian$ 통합을 시작합니다. $cm_andean$ 문화가 이곳의 주류 문화가 됩니다. 우리가 보유한 구성 문화 중 자격을 갖춘 문화는 각각 이 문화에 융화되기 시작합니다. 매년 인구층의 일부가 융화되며, 종속국과 블록 회원국의 인구층은 더 느리게 융화됩니다. 나중에 자격을 갖춘 문화는 그때 합류합니다. $cm_andean$ 문화가 어느 문화의 본토에서 [GetPlayer.MakeScope.ScriptValue('te_cm_switch_share')|%0]를 차지하면 그 문화의 남은 인구층이 모두 한꺼번에 전환합니다."
+ },
+ "te_cmg_start_anglophone_button_desc": {
+  "en": "Starts the merge of $british$ and $yankee$ (or $cm_american$). $cm_anglophone$ becomes a primary culture here. Each constituent culture we hold that qualifies begins to assimilate into it: a slice of its pops each year, those in subjects and bloc members more slowly. A culture that qualifies later joins then. Once $cm_anglophone$ holds [GetPlayer.MakeScope.ScriptValue('te_cm_switch_share')|%0] of a culture's homeland, every remaining pop of that culture switches at once.",
+  "ko": "$british$ 및 $yankee$(또는 $cm_american$) 통합을 시작합니다. $cm_anglophone$ 문화가 이곳의 주류 문화가 됩니다. 우리가 보유한 구성 문화 중 자격을 갖춘 문화는 각각 이 문화에 융화되기 시작합니다. 매년 인구층의 일부가 융화되며, 종속국과 블록 회원국의 인구층은 더 느리게 융화됩니다. 나중에 자격을 갖춘 문화는 그때 합류합니다. $cm_anglophone$ 문화가 어느 문화의 본토에서 [GetPlayer.MakeScope.ScriptValue('te_cm_switch_share')|%0]를 차지하면 그 문화의 남은 인구층이 모두 한꺼번에 전환합니다."
+ },
+ "te_cmg_start_arab_button_desc": {
+  "en": "Starts the merge of $maghrebi$, $misri$, $mashriqi$, $bedouin$ and $yemenite$. $cm_arab$ becomes a primary culture here. Each constituent culture we hold that qualifies begins to assimilate into it: a slice of its pops each year, those in subjects and bloc members more slowly. A culture that qualifies later joins then. Once $cm_arab$ holds [GetPlayer.MakeScope.ScriptValue('te_cm_switch_share')|%0] of a culture's homeland, every remaining pop of that culture switches at once.",
+  "ko": "$maghrebi$, $misri$, $mashriqi$, $bedouin$ 및 $yemenite$ 통합을 시작합니다. $cm_arab$ 문화가 이곳의 주류 문화가 됩니다. 우리가 보유한 구성 문화 중 자격을 갖춘 문화는 각각 이 문화에 융화되기 시작합니다. 매년 인구층의 일부가 융화되며, 종속국과 블록 회원국의 인구층은 더 느리게 융화됩니다. 나중에 자격을 갖춘 문화는 그때 합류합니다. $cm_arab$ 문화가 어느 문화의 본토에서 [GetPlayer.MakeScope.ScriptValue('te_cm_switch_share')|%0]를 차지하면 그 문화의 남은 인구층이 모두 한꺼번에 전환합니다."
+ },
+ "te_cmg_start_brazilian_button_desc": {
+  "en": "Starts the merge of $brazilian$, $nordestino$, $paulista$, $amazonic$ and $sulista$. $brazilian$ becomes a primary culture here if it isn't one already. Each constituent culture we hold that qualifies begins to assimilate into it: a slice of its pops each year, those in subjects and bloc members more slowly. A culture that qualifies later joins then. Once $brazilian$ holds [GetPlayer.MakeScope.ScriptValue('te_cm_switch_share')|%0] of a culture's homeland, every remaining pop of that culture switches at once.",
+  "ko": "$brazilian$, $nordestino$, $paulista$, $amazonic$ 및 $sulista$ 통합을 시작합니다. $brazilian$ 문화가 아직 주류 문화가 아니라면 이곳의 주류 문화가 됩니다. 우리가 보유한 구성 문화 중 자격을 갖춘 문화는 각각 이 문화에 융화되기 시작합니다. 매년 인구층의 일부가 융화되며, 종속국과 블록 회원국의 인구층은 더 느리게 융화됩니다. 나중에 자격을 갖춘 문화는 그때 합류합니다. $brazilian$ 문화가 어느 문화의 본토에서 [GetPlayer.MakeScope.ScriptValue('te_cm_switch_share')|%0]를 차지하면 그 문화의 남은 인구층이 모두 한꺼번에 전환합니다."
+ },
+ "te_cmg_start_brazilian_effect_tt": {
+  "en": "$brazilian$ becomes a primary culture here if it isn't one already and the merge begins. Each constituent culture we hold that qualifies starts to assimilate into it.",
+  "ko": "$brazilian$ 문화가 아직 주류 문화가 아니라면 이곳의 주류 문화가 되고 통합이 시작됩니다. 우리가 보유한 구성 문화 중 자격을 갖춘 문화는 각각 이 문화에 융화되기 시작합니다."
+ },
+ "te_cmg_start_british_button_desc": {
+  "en": "Starts the merge of $british$ and $scottish$. $british$ becomes a primary culture here if it isn't one already. Each constituent culture we hold that qualifies begins to assimilate into it: a slice of its pops each year, those in subjects and bloc members more slowly. A culture that qualifies later joins then. Once $british$ holds [GetPlayer.MakeScope.ScriptValue('te_cm_switch_share')|%0] of a culture's homeland, every remaining pop of that culture switches at once.",
+  "ko": "$british$ 및 $scottish$ 통합을 시작합니다. $british$ 문화가 아직 주류 문화가 아니라면 이곳의 주류 문화가 됩니다. 우리가 보유한 구성 문화 중 자격을 갖춘 문화는 각각 이 문화에 융화되기 시작합니다. 매년 인구층의 일부가 융화되며, 종속국과 블록 회원국의 인구층은 더 느리게 융화됩니다. 나중에 자격을 갖춘 문화는 그때 합류합니다. $british$ 문화가 어느 문화의 본토에서 [GetPlayer.MakeScope.ScriptValue('te_cm_switch_share')|%0]를 차지하면 그 문화의 남은 인구층이 모두 한꺼번에 전환합니다."
+ },
+ "te_cmg_start_chinese_button_desc": {
+  "en": "Starts the merge of $han$, $yue$, $min$ and $hakka$. $han$ becomes a primary culture here if it isn't one already. Each constituent culture we hold that qualifies begins to assimilate into it: a slice of its pops each year, those in subjects and bloc members more slowly. A culture that qualifies later joins then. Once $han$ holds [GetPlayer.MakeScope.ScriptValue('te_cm_switch_share')|%0] of a culture's homeland, every remaining pop of that culture switches at once.",
+  "ko": "$han$, $yue$, $min$ 및 $hakka$ 통합을 시작합니다. $han$ 문화가 아직 주류 문화가 아니라면 이곳의 주류 문화가 됩니다. 우리가 보유한 구성 문화 중 자격을 갖춘 문화는 각각 이 문화에 융화되기 시작합니다. 매년 인구층의 일부가 융화되며, 종속국과 블록 회원국의 인구층은 더 느리게 융화됩니다. 나중에 자격을 갖춘 문화는 그때 합류합니다. $han$ 문화가 어느 문화의 본토에서 [GetPlayer.MakeScope.ScriptValue('te_cm_switch_share')|%0]를 차지하면 그 문화의 남은 인구층이 모두 한꺼번에 전환합니다."
+ },
+ "te_cmg_start_dravidian_button_desc": {
+  "en": "Starts the merge of $tamil$, $kannada$ and $malayalam$. $cm_dravidian$ becomes a primary culture here. Each constituent culture we hold that qualifies begins to assimilate into it: a slice of its pops each year, those in subjects and bloc members more slowly. A culture that qualifies later joins then. Once $cm_dravidian$ holds [GetPlayer.MakeScope.ScriptValue('te_cm_switch_share')|%0] of a culture's homeland, every remaining pop of that culture switches at once.",
+  "ko": "$tamil$, $kannada$ 및 $malayalam$ 통합을 시작합니다. $cm_dravidian$ 문화가 이곳의 주류 문화가 됩니다. 우리가 보유한 구성 문화 중 자격을 갖춘 문화는 각각 이 문화에 융화되기 시작합니다. 매년 인구층의 일부가 융화되며, 종속국과 블록 회원국의 인구층은 더 느리게 융화됩니다. 나중에 자격을 갖춘 문화는 그때 합류합니다. $cm_dravidian$ 문화가 어느 문화의 본토에서 [GetPlayer.MakeScope.ScriptValue('te_cm_switch_share')|%0]를 차지하면 그 문화의 남은 인구층이 모두 한꺼번에 전환합니다."
+ },
+ "te_cmg_start_east_asian_button_desc": {
+  "en": "Starts the merge of the qualifying cultures of its roster. $cm_east_asian$ becomes a primary culture here. Each constituent culture we hold that qualifies begins to assimilate into it: a slice of its pops each year, those in subjects and bloc members more slowly. A culture that qualifies later joins then. Once $cm_east_asian$ holds [GetPlayer.MakeScope.ScriptValue('te_cm_switch_share')|%0] of a culture's homeland, every remaining pop of that culture switches at once.",
+  "ko": "대상 문화 중 자격을 갖춘 문화들의 통합을 시작합니다. $cm_east_asian$ 문화가 이곳의 주류 문화가 됩니다. 우리가 보유한 구성 문화 중 자격을 갖춘 문화는 각각 이 문화에 융화되기 시작합니다. 매년 인구층의 일부가 융화되며, 종속국과 블록 회원국의 인구층은 더 느리게 융화됩니다. 나중에 자격을 갖춘 문화는 그때 합류합니다. $cm_east_asian$ 문화가 어느 문화의 본토에서 [GetPlayer.MakeScope.ScriptValue('te_cm_switch_share')|%0]를 차지하면 그 문화의 남은 인구층이 모두 한꺼번에 전환합니다."
+ },
+ "te_cmg_start_indic_button_desc": {
+  "en": "Starts the merge of $hindustani$, $bihari$, $marathi$, $gujarati$, $rajput$ and $oriya$. $cm_indic$ becomes a primary culture here. Each constituent culture we hold that qualifies begins to assimilate into it: a slice of its pops each year, those in subjects and bloc members more slowly. A culture that qualifies later joins then. Once $cm_indic$ holds [GetPlayer.MakeScope.ScriptValue('te_cm_switch_share')|%0] of a culture's homeland, every remaining pop of that culture switches at once.",
+  "ko": "$hindustani$, $bihari$, $marathi$, $gujarati$, $rajput$ 및 $oriya$ 통합을 시작합니다. $cm_indic$ 문화가 이곳의 주류 문화가 됩니다. 우리가 보유한 구성 문화 중 자격을 갖춘 문화는 각각 이 문화에 융화되기 시작합니다. 매년 인구층의 일부가 융화되며, 종속국과 블록 회원국의 인구층은 더 느리게 융화됩니다. 나중에 자격을 갖춘 문화는 그때 합류합니다. $cm_indic$ 문화가 어느 문화의 본토에서 [GetPlayer.MakeScope.ScriptValue('te_cm_switch_share')|%0]를 차지하면 그 문화의 남은 인구층이 모두 한꺼번에 전환합니다."
+ },
+ "te_cmg_start_south_african_button_desc": {
+  "en": "Starts the merge of $zulu$ (or $cm_nguni$), $sotho$, $tswana$ and $boer$. $cm_south_african$ becomes a primary culture here. Each constituent culture we hold that qualifies begins to assimilate into it: a slice of its pops each year, those in subjects and bloc members more slowly. A culture that qualifies later joins then. Once $cm_south_african$ holds [GetPlayer.MakeScope.ScriptValue('te_cm_switch_share')|%0] of a culture's homeland, every remaining pop of that culture switches at once.",
+  "ko": "$zulu$(또는 $cm_nguni$), $sotho$, $tswana$ 및 $boer$ 통합을 시작합니다. $cm_south_african$ 문화가 이곳의 주류 문화가 됩니다. 우리가 보유한 구성 문화 중 자격을 갖춘 문화는 각각 이 문화에 융화되기 시작합니다. 매년 인구층의 일부가 융화되며, 종속국과 블록 회원국의 인구층은 더 느리게 융화됩니다. 나중에 자격을 갖춘 문화는 그때 합류합니다. $cm_south_african$ 문화가 어느 문화의 본토에서 [GetPlayer.MakeScope.ScriptValue('te_cm_switch_share')|%0]를 차지하면 그 문화의 남은 인구층이 모두 한꺼번에 전환합니다."
+ }
+}
