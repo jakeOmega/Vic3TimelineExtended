@@ -313,6 +313,21 @@ class TestModifierTypes(unittest.TestCase):
         demog = (ROOT / "common" / "script_values" / "te_demog_values.txt").read_text(encoding="utf-8-sig")
         self.assertIn("owner.modifier:country_immigrant_family_add", _body(demog, "te_demog_family_law"))
 
+    def test_the_tooltips_give_the_rise_as_a_percentage(self):
+        """A method's figure counts jobs; its tooltip says what it comes to, as a share of the 1836 level."""
+        values = VALUES.read_text(encoding="utf-8-sig")
+        loc = "".join((ROOT / "localization/english" / f).read_text(encoding="utf-8-sig")
+                      for f in ("te_modifiers_l_english.yml", "te_miscellaneous_l_english.yml"))
+        for p in PROFESSIONS:
+            with self.subTest(profession=p):
+                for name in (f"te_demog_sk_rise_{p}", f"te_demog_sk_rise_st_{p}"):
+                    self.assertIn(f"divide = {{ value = te_demog_k_sk_l_{p} min = 0.1 }}", _body(values, name))
+                for key in (f"state_skill_need_{p}_add_desc", f"state_skill_level_{p}_mult_desc"):
+                    self.assertRegex(loc, rf"(?m)^ {key}:0 .*'te_demog_sk_rise_{p}_ingame'.*\[concept_trained_workforce\]")
+                self.assertRegex(loc, rf"(?m)^ te_demog_sk_rise_{p}_now:0 .*ScriptValue\('te_demog_sk_rise_{p}'\)\|%0\]")
+                self.assertRegex(loc, rf"(?m)^ te_demog_sk_tt_{p}:0 .*ScriptValue\('te_demog_sk_rise_{p}'\)")
+                self.assertRegex(loc, rf"(?m)^ te_demog_st_sk_tt_{p}:0 .*ScriptValue\('te_demog_sk_rise_st_{p}'\)")
+
     def test_the_laws_carry_the_approved_migrant_figures(self):
         """The owner's list of 2026-12-21 ("we can tweak numbers in playtesting"): who carries each migrant type."""
         carried = {}
