@@ -1588,15 +1588,15 @@ class FleetCardTest(unittest.TestCase):
         rolled = head[head.index('block "fl_rolled_visible"'):]
         self.assertLess(rolled.index('block "fl_strength_brief"'), rolled.index('block "fl_roll_down"'))
         for n, row in enumerate(self.rows, 1):
-            flag = f"sr_panel_fleet_{n}_closed"   # open until closed, as the sections' flags say
+            flag = f"sr_panel_fleet_{n}_open"   # rolled up until opened (#2053), as the sections' flags say
             exists = f"GetVariableSystem.Exists('{flag}')"
             with self.subTest(slot=n):
                 self.assertEqual(set(re.findall(r"GetVariableSystem\.\w+\('(\w+)'\)", row)) - {"te_popup"}, {flag})
                 self.assertEqual(row.count(f"onclick = \"[GetVariableSystem.Toggle('{flag}')]\""), 2)
-                # one bare test, on the slot that holds the rolled-up strength and the roll-down button
-                self.assertEqual(row.count(exists) - row.count(f"Not( {exists} )"), 1)
-                for block, shown in (("fl_body_visible", f"Not( {exists} )"), ("fl_roll_up", f"Not( {exists} )"),
-                                     ("fl_rolled_visible", exists)):
+                # one negated test, on the slot that holds the rolled-up strength and the roll-down button
+                self.assertEqual(row.count(f"Not( {exists} )"), 1)
+                for block, shown in (("fl_body_visible", exists), ("fl_roll_up", exists),
+                                     ("fl_rolled_visible", f"Not( {exists} )")):
                     override = row[row.index(f'blockoverride "{block}" {{'):]
                     self.assertIn(f'visible = "[{shown}]"', override[:override.index("}")], block)
 

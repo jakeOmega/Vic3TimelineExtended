@@ -1699,7 +1699,9 @@ give. Personnel to spare are what launches the reserve and fills marines:
 - **Marines.** Marines come aboard at Earth only as far as personnel are spare.
 - **Hulls or Marines.** The Crews first button, beside Auto-launch, decides
   which takes the month's spare personnel first: the reserve's launch (Hulls,
-  the default) or the marines of your fleets at Earth (Marines).
+  the default) or the marines of your fleets at Earth (Marines). Boarding at
+  Earth, in a fleet's Marines window, sets that fleet apart: First boards before
+  your other fleets and the launch, Last after both.
 
 While hulls wait on the ground or marines wait at Earth for want of personnel,
 a yellow alert, Hulls or Marines Wait for Personnel, stays on the top bar, the
@@ -1736,7 +1738,7 @@ is, its drive, its ships by role, and bars for its strength, its propellant in
 km/s, its months of supply and its marines, each now and at full. A role's
 figure at full is its number of ships, always whole; its strength now, shown to
 a tenth, falls below that with damage. The arrow at
-a card's right rolls it up to one line. A fleet on its way shows how much of
+a card's right opens it, or rolls it up to the one line it starts as. A fleet on its way shows how much of
 the trip is behind it and the weeks until it lands, and a notice tells you where
 it has landed. A fleet can be at one of eighteen
 locations: Earth Orbit, Mercury, Venus, Mars, each of the five asteroids
@@ -1971,7 +1973,7 @@ Seize or Destroy button:
 
 | Choice | Needs | What follows | Price |
 |---|---|---|---|
-| Seize | More marines than 1.5 times the site's garrison and militia (a battalion for every 20,000 people, at least one). Each side's marines count 5% more for each staffed Training Ground level of its colonies, at most +25% | The site is occupied: it gives its holder nothing, counts as Colonies occupied in space in the war support breakdown, and goes back at the peace unless a Cede Colony article takes it. Its holder, or anyone at war with the occupier, frees it the same way, with more than 1.5 times the occupier's garrison | A number of marines equal to half the garrison and militia die taking it |
+| Seize | More marines than 1.5 times the site's garrison and militia (a battalion for every 20,000 people, at least one). Each side's marines count 5% more for each staffed Training Ground level of its colonies, at most +25% | The site is occupied: it gives its holder nothing, counts as Colonies occupied in space in the war support breakdown, and goes back at the peace unless a Cede Colony article takes it. Its holder, or anyone at war with the occupier, frees it the same way, with more than 1.5 times the occupier's garrison; another country's marines that free it stay aboard their fleet | A number of marines equal to half the garrison and militia die taking it |
 | Destroy | Three months closing in with more fire than its Defenses | The colony and everyone in it are lost, and the site lies ruined for 25 years | 20 infamy, 20 on your UN record of hostile acts in space, +10 autonomy at each of your colonies of 1,000 people or more and their resentment for ten years |
 
 A free colony can be attacked without a war: closing in costs 10 infamy at
@@ -1981,7 +1983,8 @@ pays twice the infamy and twice the UN record for destroying a colony or
 closing in on a free one. Seizing a colony at war costs a party no more than
 anyone else. Without Survey Colony
 Defenses against its holder, the target's hover gives a site's Defenses only
-roughly, and its integrity and marines not at all.
+roughly, and its integrity and marines not at all. With it, the hover also gives
+the marines a seizure takes and how many of them die.
 
 On the Moon and Mars, where several sites share a world, a holder's colonies
 there defend one another:
