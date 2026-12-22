@@ -119,7 +119,7 @@ civil_rights_movement = {
 		country_institution_ministry_of_religion_max_investment_add = 1
 		country_institution_home_affairs_max_investment_add = 1
 		country_voting_power_mult = 0.1
-		# no acceptance lines of its own: Affirmative Action and the civil rights journal entry carry them (owner, 2026-12-22)
+		# no acceptance lines of its own: Affirmative Action, the law it unlocks, carries them (owner, 2026-12-22)
 		state_building_resettlement_colony_max_level_add = 5
 		country_civil_rights_pb_principles_bool = yes
 	}

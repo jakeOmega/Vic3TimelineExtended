@@ -79,7 +79,11 @@
 # 0, and Social Justice Movements adds +5 by era 9, so under four of the six
 # citizenship laws a pop sharing no heritage trait gets +5, against +15 to +20
 # for one sharing a heritage trait or group, and Morphological Freedom's +10
-# brings it to 15, still no higher than either (scripting_best_practices.md, Citizenship
+# brings it to 15, no higher than either. Under Affirmative Action all three
+# read 20 (Assimilatory and Universal Citizenship), and the bonus lifts no
+# shared heritage above them. Read in game whether the engine then gives a pop
+# that shares the trait the higher no-shared value
+# (docs/testing/era-13-playtest.md; scripting_best_practices.md, Citizenship
 # Acceptance: Read the Mod's Laws, Not Vanilla's). By era 12 most countries
 # accept or assimilate nearly everyone, so these lines are flavor (owner,
 # 2026-11-24); the laws stand on their other lines.

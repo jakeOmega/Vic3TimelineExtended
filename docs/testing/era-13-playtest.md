@@ -55,9 +55,14 @@ country runs a sample method; put a Tooling Workshop on Robotic Assembly Lines.
      Clade Citizenship's −300%) shows no assimilation at all, and no pop
      changes culture the wrong way. Record what the state's assimilation hover
      shows.
-4. **The acceptance hook.** Nothing to check since 2026-12-22: with the
-   technologies' heritage lines cut, Morphological Freedom's +10 no longer
-   lifts no shared heritage above a shared trait under any citizenship law.
+4. **The acceptance hook.** Under Universal Citizenship and Affirmative
+   Action with Social Justice Movements researched, enact Morphological
+   Freedom and read a pop's acceptance breakdown three ways: a culture that
+   shares a heritage trait with a primary culture, one that shares only a
+   heritage group, and one that shares neither. The third shows +10 from the
+   law. If it now reads higher than the first, the engine does not give a
+   shared-trait pop the higher no-shared figure, and the hook inverts heritage
+   under Affirmative Action. Record which.
 ## Phase 3: Liquid Democracy
 
 ### Self-checks

@@ -303,6 +303,17 @@ class ParityArithmeticTest(unittest.TestCase):
             "law_racial_segregation": (60, 55, -15), "law_cultural_exclusion": (20, 15, 5),
             "law_multicultural": (20, 15, 5)})
 
+    def test_affirmative_action_closes_the_heritage_gap(self):
+        """The owner's goal (2026-12-22): with the right technologies and laws, heritage stops mattering. Affirmative
+        Action needs Assimilatory or Universal Citizenship."""
+        path = os.path.join(REPO, "common", "laws", "extra_laws.txt")
+        law = _top_level(_code(_read(path)), "law_minority_rights_affirmative_action")
+        self.assertEqual(re.findall(r"\w+", _sub(law, "unlocking_laws"))[-2:],
+                         ["law_cultural_exclusion", "law_multicultural"])
+        bonus = _heritage_lines(_sub(law, "modifier"))
+        for name in ("law_cultural_exclusion", "law_multicultural"):
+            self.assertEqual({f + b for f, b in zip(self._by_era_9()[name], bonus)}, {20.0}, name)
+
     def test_a_flat_bonus_would_rank_no_shared_heritage_first(self):
         """The spec's +20 on no shared heritage alone, under the four inclusive laws."""
         inverted = [law for law, (trait, group, none) in self._by_era_9().items() if none + 20 > max(trait, group)]
