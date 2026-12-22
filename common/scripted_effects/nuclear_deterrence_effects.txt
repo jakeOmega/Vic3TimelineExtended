@@ -2344,6 +2344,18 @@ nd_start_unconfirmed_warning = {
 			}
 		}
 		else = {
+			# In a war outside a crisis the surcharge draws little but this
+			# event, so the next one waits ten weeks (#1904). A warning the
+			# launch crews execute sets no mark. The AI's order weighs more in
+			# such a war (nuclear_incident.1.c), which keeps the war-year risk
+			# of rework spec §2.1 (test_nuclear_incident_risk.TestSpecBands).
+			if = {
+				limit = {
+					has_war_with = scope:nd_warning_suspect
+					nd_in_crisis = no
+				}
+				set_variable = { name = nd_warning_quiet value = 1 days = 70 }
+			}
 			trigger_event = { id = nuclear_incident.1 popup = yes }
 		}
 	}

@@ -222,7 +222,18 @@ rolled once. `nd_fire_incident` then picks the part the incident came from in
 proportion (`nd_incident_base_share`, `nd_incident_crisis_share`): the base
 part draws from every eligible family, the crisis part only from the
 misreadings (`nd_fire_incident_family = { CRISIS = yes }` zeroes the weapons
-accident). Integer two-stage rolls retain small peacetime
+accident).
+
+**Quiet weeks in a war (#1904).** Under an authority that leaves the decision to
+the government, the surcharge of a war outside a crisis can draw only the false
+warning, which came up to nine times a year. A warning that reaches the
+government in such a war now sets `nd_warning_quiet` for 70 days, during which
+the warning is not eligible, and the surcharge is zero if nothing else is. The
+AI's launch order weighs 3 more there, so the war-year risk holds: 10.8% in band 2
+and 19.1% in band 3 (8.7% and 19.3% before). Crises, and warnings the launch crews
+execute, are unchanged.
+
+Integer two-stage rolls retain small peacetime
 chances; above 100 per mille the roll uses a rounded whole percent.
 `nd_incident_permille` remains a monthly exposure equivalent for the UI
 bands, not another probability roll. `nd_refresh_risk_band` projects it weekly

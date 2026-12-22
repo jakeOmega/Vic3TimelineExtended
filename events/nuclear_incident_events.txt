@@ -232,6 +232,15 @@ nuclear_incident.1 = {
 				trigger = { nd_crisis_stage_at_least = { STAGE = 3 } }
 				add = 5
 			}
+			# A war outside a crisis, where these warnings come ten weeks
+			# apart at least (nd_warning_quiet): each one weighs more.
+			modifier = {
+				trigger = {
+					has_war_with = scope:nd_warning_suspect
+					nd_in_crisis = no
+				}
+				add = 3
+			}
 			modifier = {
 				trigger = { ruler_is_cautious = yes }
 				factor = 0.5

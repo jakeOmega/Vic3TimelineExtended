@@ -2,6 +2,7 @@
 
 import re
 import unittest
+from dataclasses import replace
 from pathlib import Path
 
 from scripts.analysis.nuclear_incident_rates import Posture, RiskModel
@@ -488,6 +489,18 @@ class TestSpecBands(unittest.TestCase):
 
     def test_war_year_band3(self):
         self.assertBand(self.model.war_year(self.war_side(), self.war_side(), 3), 0.15, 0.30)
+
+    def test_a_war_spaces_out_its_false_warnings(self):
+        # #1904: the owner's 1977 posture (Warfighting, strain 100) drew one every five weeks or so.
+        self.assertEqual(self.model.warning_quiet_weeks, 10)
+        side = replace(self.war_side(), doctrine=5, strain=100, reliability=86.9)
+        self.assertLess(self.model.war_weeks(side, 3)[1], 4)
+        at_war = replace(self.war_side(), war=True, war_band=3)
+        self.assertGreater(self.model.weights(at_war)["unconfirmed_warning"], 0)
+        self.assertEqual(self.model.weights(replace(at_war, warning_quiet=True))["unconfirmed_warning"], 0)
+        # A crisis reads past the mark.
+        crisis = self.model.acute_posture(1, 3)
+        self.assertEqual(self.model.weights(replace(crisis, warning_quiet=True)), self.model.weights(crisis))
 
     def test_peace_pair_year(self):
         side = self.model.at_reliability_target(Posture(readiness=2, authority=2, safeguards=2))

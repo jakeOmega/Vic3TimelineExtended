@@ -998,22 +998,25 @@ Crisis danger adds a separate weekly exposure to that base. At High Alert it
 adds 0.5% at danger 25–49, 3.5% at 50–74 and 8.5% at 75–100, before the same
 modifiers. A war with an enemy believed armed adds the same as danger 50–74, or
 as 75–100 when either side holds goals on the other's incorporated states, is
-losing, or has been struck; alongside a crisis the higher applies. Heightened takes six tenths of that addition and Routine one
-quarter. This crisis exposure only ever produces a misreading (a false warning,
-a mistaken exercise or a commander cut off), never a weapons accident, so it
-needs one of those to be possible: none is at Recessed, and at Routine only a
-cut-off commander under delegation or launch on warning is. Meaningful exposure
-is capped at 35% per country per week. The Nuclear Posture section's incident
-exposure reads Extreme in a dangerous crisis. Two High Alert countries at danger 75 or higher, with reliability 60,
-no strain and Existential Deterrence, have about a 28% chance of at least one
-meaningful incident over two weekly checks each.
+losing, or has been struck; alongside a crisis the higher applies. Heightened
+takes six tenths of that addition and Routine one quarter. This crisis exposure
+only ever produces a misreading (a false warning, a mistaken exercise or a
+commander cut off), never a weapons accident, so it needs one of those to be
+possible: none is at Recessed, and at Routine only a cut-off commander under
+delegation or launch on warning is. In a war outside a crisis, a false warning
+that your government had to decide on is followed by ten weeks without another.
+Meaningful exposure is capped at 35% per country per week. The Nuclear Posture
+section's incident exposure reads Extreme in a dangerous crisis. Two High Alert
+countries at danger 75 or higher, with reliability 60, no strain and
+Existential Deterrence, have about a 28% chance of at least one meaningful
+incident over two weekly checks each.
 
 No posture is safe. Over an eight-week Acute crisis between two AI powers at
-High Alert, the chance that one of them launches when nobody attacked runs
-from about 2% (Central Authorization with full safeguards) through about 5%
+High Alert, the chance that one of them launches when nobody attacked runs from
+about 2% (Central Authorization with full safeguards) through about 5%
 (Delegation with full safeguards, or Central with none) to about 27% (Launch on
 Warning with none). A year of war between two AI powers under Central
-Authorization at High Alert carries about 9%, about 19% when the war threatens
+Authorization at High Alert carries about 11%, about 19% when the war threatens
 either side. Under Central Authorization those figures come from the AI
 governments' launch orders; a player's government launches only on its own
 order.
