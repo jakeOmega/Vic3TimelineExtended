@@ -12,6 +12,7 @@ te_cr_standing_on_action = {
 		has_variable = te_cr_origin
 	}
 	effect = {
+		te_cr_collect_rent = yes
 		te_cr_refresh_standing = yes
 	}
 }

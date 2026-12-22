@@ -1,0 +1,1742 @@
+{
+ "EFFECTS_ON_ACCEPTANCE_law_minority_rights_affirmative_action": {
+  "en": "#tooltippable #tooltip:$BREAKDOWN_TAG$ Minority groups receive preferential treatment in education, employment, and other areas to counteract past [concept_discrimination] and promote diversity and inclusion#!#!",
+  "ko": "#tooltippable #tooltip:$BREAKDOWN_TAG$ 소수 집단은 과거의 [concept_discrimination]을 바로잡고 다양성과 포용을 증진하기 위해 교육, 고용 등의 분야에서 우대를 받습니다#!#!"
+ },
+ "EFFECTS_ON_ACCEPTANCE_law_minority_rights_cultural_assimilation": {
+  "en": "#tooltippable #tooltip:$BREAKDOWN_TAG$ Minority groups are pressured to conform to the dominant culture, leading to increased [concept_assimilation] but extensive resistance and radicalization#!#!",
+  "ko": "#tooltippable #tooltip:$BREAKDOWN_TAG$ 소수 집단은 지배 문화에 따르라는 압박을 받아 [concept_assimilation]가 늘지만 거센 저항과 급진화가 일어납니다#!#!"
+ },
+ "EFFECTS_ON_ACCEPTANCE_law_minority_rights_discrimination": {
+  "en": "#tooltippable #tooltip:$BREAKDOWN_TAG$ Minority groups face systemic [concept_discrimination] and unequal treatment in various aspects of life, such as employment, education, housing, and public services#!#!",
+  "ko": "#tooltippable #tooltip:$BREAKDOWN_TAG$ 소수 집단은 고용, 교육, 주거, 공공사업 등 삶의 여러 분야에서 구조적인 [concept_discrimination]과 불평등한 대우를 받습니다#!#!"
+ },
+ "EFFECTS_ON_ACCEPTANCE_law_minority_rights_ghettoization": {
+  "en": "#tooltippable #tooltip:$BREAKDOWN_TAG$ Minority groups are [concept_marginalized] and isolated from the rest of society, leading to social and economic disparities, limited opportunities, and little [concept_assimilation]#!#!",
+  "ko": "#tooltippable #tooltip:$BREAKDOWN_TAG$ 소수 집단은 [concept_marginalized] 상태로 사회의 나머지와 격리되어, 사회·경제적 격차와 제한된 기회가 생기고 [concept_assimilation]는 거의 이루어지지 않습니다#!#!"
+ },
+ "EFFECTS_ON_ACCEPTANCE_law_minority_rights_indifference": {
+  "en": "#tooltippable #tooltip:$BREAKDOWN_TAG$ Minority groups receive little attention or support from the government, leading to social and economic disparities from private [concept_discrimination] and neglect#!#!",
+  "ko": "#tooltippable #tooltip:$BREAKDOWN_TAG$ 소수 집단은 정부의 관심이나 지원을 거의 받지 못해, 민간의 [concept_discrimination]과 방치로 사회·경제적 격차가 생깁니다#!#!"
+ },
+ "EFFECTS_ON_ACCEPTANCE_law_minority_rights_protection": {
+  "en": "#tooltippable #tooltip:$BREAKDOWN_TAG$ Minority groups are supported and empowered by the government, leading to increased social inclusion and equality, though the dominant group may resent the perceived favoritism#!#!",
+  "ko": "#tooltippable #tooltip:$BREAKDOWN_TAG$ 소수 집단은 정부의 지원과 권한 부여를 받아 사회 통합과 평등이 높아지지만, 지배 집단은 편애라고 여겨 반감을 가질 수 있습니다#!#!"
+ },
+ "EFFECTS_ON_ACCEPTANCE_law_minority_rights_violent_hostility": {
+  "en": "#tooltippable #tooltip:$BREAKDOWN_TAG$ The government actively and violently suppresses minority groups, leading to widespread [concept_discrimination], persecution, and abuses#!#!",
+  "ko": "#tooltippable #tooltip:$BREAKDOWN_TAG$ 정부가 소수 집단을 적극적이고 폭력적으로 탄압하여 광범위한 [concept_discrimination], 박해, 학대가 발생합니다#!#!"
+ },
+ "law_active_persecution": {
+  "en": "Active Persecution",
+  "ko": "적극적 박해"
+ },
+ "law_active_persecution_desc": {
+  "en": "LGBTQ+ individuals face active persecution, with laws criminalizing same-sex relationships and gender nonconformity. Severe penalties and social stigmatization limit the rights and freedoms of [concept_lgbtq_rights_movement] individuals.",
+  "ko": "LGBTQ+ 개인은 적극적인 박해에 직면하며, 동성 관계와 성별 비순응을 범죄로 규정하는 법이 있습니다. 가혹한 처벌과 사회적 낙인이 [concept_lgbtq_rights_movement] 개인의 권리와 자유를 제한합니다."
+ },
+ "law_algorithmic_governance": {
+  "en": "Algorithmic Governance",
+  "ko": "알고리즘 통치"
+ },
+ "law_algorithmic_governance_desc": {
+  "en": "Supreme political authority is vested in artificial intelligence, which determines the state's objectives and directs their implementation. Human institutions serve in advisory and executive capacities.",
+  "ko": "최고 정치 권위가 인공지능에 부여되며, 인공지능이 국가의 목표를 결정하고 그 실행을 지휘합니다. 인간 기관은 자문과 집행을 맡습니다."
+ },
+ "law_algorithmic_jurisprudence": {
+  "en": "Algorithmic Jurisprudence",
+  "ko": "알고리즘 사법"
+ },
+ "law_algorithmic_jurisprudence_desc": {
+  "en": "Models decide routine cases and draft judgments for the rest, and human judges sign them. The rulings are fast and consistent, and as impartial as whoever trains the models.",
+  "ko": "모델이 일상적인 사건을 판결하고 나머지는 판결문 초안을 작성하며, 인간 판사가 서명합니다. 판결은 빠르고 일관되며, 공정함은 모델을 훈련하는 자에게 달려 있습니다."
+ },
+ "law_automated_bureaucracy": {
+  "en": "Automated Bureaucracy",
+  "ko": "자동화 관료제"
+ },
+ "law_automated_bureaucracy_desc": {
+  "en": "Autonomous systems administer the state's institutions within mandates established by its political authorities. Human officials retain oversight, but routine administration and operational decisions are entrusted to machines.",
+  "ko": "자율 시스템이 정치 당국이 정한 책무 안에서 국가 기관을 운영합니다. 인간 관료가 감독을 유지하지만, 일상 행정과 운영 결정은 기계에 맡겨집니다."
+ },
+ "law_automation_dividend": {
+  "en": "Automation Dividend",
+  "ko": "자동화 배당"
+ },
+ "law_automation_dividend_desc": {
+  "en": "What the machines make belongs to everyone, paid out as a dividend on the nation's robots and code.",
+  "ko": "기계가 만들어 낸 것은 모두의 것이며, 국가의 로봇과 코드에 대한 배당으로 지급됩니다."
+ },
+ "law_auxiliary_fleet": {
+  "en": "Auxiliary Fleet",
+  "ko": "보조 함대"
+ },
+ "law_auxiliary_fleet_desc": {
+  "en": "The fleet's purpose is to sustain the army at extreme distance — sealift, [concept_naval_invasion], and forward logistics. Operational reach and amphibious capability are unmatched, but the surface combat fleet is hollowed out in favor of [Concept('concept_supply_ship', 'supply ships')] and transports.",
+  "ko": "함대의 목적은 해상 수송, [concept_naval_invasion], 전진 군수 등 아주 먼 거리에서 육군을 지원하는 것입니다. 작전 반경과 상륙 능력은 타의 추종을 불허하지만, [Concept('concept_supply_ship', '보급선')]과 수송선에 밀려 수상 전투 함대는 빈껍데기가 됩니다."
+ },
+ "law_ban_on_genetic_modification": {
+  "en": "Ban on Genetic Modification",
+  "ko": "유전자 조작 금지"
+ },
+ "law_ban_on_genetic_modification_desc": {
+  "en": "Fearing the unknown consequences, the state prohibits all forms of genetic engineering.",
+  "ko": "알 수 없는 결과를 두려워한 국가가 모든 형태의 유전 공학을 금지합니다."
+ },
+ "law_basic_protections": {
+  "en": "Basic Protections",
+  "ko": "기본 보호"
+ },
+ "law_basic_protections_desc": {
+  "en": "LGBTQ+ individuals have basic legal protections, such as decriminalization of same-sex relationships. However, [concept_lgbtq_rights_movement] protections may be limited in scope and not fully enforced.",
+  "ko": "LGBTQ+ 개인은 동성 관계의 비범죄화와 같은 기본적인 법적 보호를 받습니다. 다만 [concept_lgbtq_rights_movement] 보호는 범위가 제한적이고 온전히 집행되지 않을 수 있습니다."
+ },
+ "law_border_inspection": {
+  "en": "Border Inspection",
+  "ko": "국경 검문"
+ },
+ "law_border_inspection_desc": {
+  "en": "New arrivals are registered and examined at the port or the frontier post. Most go on their way within the day, but the sick, the destitute and those the inspectors take against are sent back.",
+  "ko": "새로 도착한 사람은 항구나 국경 초소에서 등록과 검사를 받습니다. 대부분은 그날 안에 갈 길을 가지만, 병자와 극빈자, 검사관의 눈 밖에 난 사람은 되돌려 보내집니다."
+ },
+ "law_capture_standard_1": {
+  "en": "Capture Standard I",
+  "ko": "탄소 포집 기준 I"
+ },
+ "law_capture_standard_1_desc": {
+  "en": "Every eligible coal- or oil-burning source must run at least Partial Carbon Capture.",
+  "ko": "석탄이나 석유를 태우는 모든 대상 배출원은 최소한 부분 탄소 포집을 가동해야 합니다."
+ },
+ "law_capture_standard_2": {
+  "en": "Capture Standard II",
+  "ko": "탄소 포집 기준 II"
+ },
+ "law_capture_standard_2_desc": {
+  "en": "Every eligible coal- or oil-burning source must run at least Carbon Capture and Storage.",
+  "ko": "석탄이나 석유를 태우는 모든 대상 배출원은 최소한 탄소 포집 및 저장을 가동해야 합니다."
+ },
+ "law_capture_standard_3": {
+  "en": "Capture Standard III",
+  "ko": "탄소 포집 기준 III"
+ },
+ "law_capture_standard_3_desc": {
+  "en": "Every eligible coal- or oil-burning source must run Advanced Carbon Capture.",
+  "ko": "석탄이나 석유를 태우는 모든 대상 배출원은 고급 탄소 포집을 가동해야 합니다."
+ },
+ "law_capture_standard_none": {
+  "en": "No Capture Standard",
+  "ko": "탄소 포집 기준 없음"
+ },
+ "law_capture_standard_none_desc": {
+  "en": "Owners decide for themselves whether their furnaces and boilers capture any of the carbon they burn.",
+  "ko": "용광로와 보일러에서 태우는 탄소를 포집할지는 소유주가 스스로 결정합니다."
+ },
+ "law_central_bank_independence": {
+  "en": "Central Bank Independence",
+  "ko": "중앙은행 독립"
+ },
+ "law_central_bank_independence_desc": {
+  "en": "A technocratic central bank manages liquidity and expectations. Powerful stabilization tools are available at arm’s length from day-to-day politics.",
+  "ko": "기술관료 중심의 중앙은행이 유동성과 기대 심리를 관리합니다. 일상 정치와 거리를 둔 채 강력한 안정화 수단을 사용할 수 있습니다."
+ },
+ "law_civic_monolingualism": {
+  "en": "Civic Monolingualism",
+  "ko": "시민 단일 언어주의"
+ },
+ "law_civic_monolingualism_desc": {
+  "en": "Compulsory schooling and public life operate in a single civic language. Proficiency becomes a gateway to citizenship, office, and social mobility.",
+  "ko": "의무 교육과 공적 생활이 하나의 시민 언어로 운영됩니다. 언어 구사 능력은 시민권, 공직, 사회적 이동으로 가는 관문이 됩니다."
+ },
+ "law_clade_citizenship": {
+  "en": "Clade Citizenship",
+  "ko": "계통 시민권"
+ },
+ "law_clade_citizenship_desc": {
+  "en": "A change of body may be passed to one's children, and people born to a different body plan are citizens from birth, whether they breathe water or were built for low gravity. The state builds its schools, workplaces, housing and medicine for them as for anyone.",
+  "ko": "몸의 변화를 자녀에게 물려줄 수 있으며, 물속에서 숨 쉬든 저중력에 맞게 만들어졌든 다른 신체 설계를 타고난 사람은 태어날 때부터 시민입니다. 국가는 누구에게나 그러하듯 그들을 위해 학교, 직장, 주거, 의료를 마련합니다."
+ },
+ "law_command_cooperative_economy": {
+  "en": "Command/Cooperative Economy",
+  "ko": "통제/협동 경제"
+ },
+ "law_command_cooperative_economy_desc": {
+  "en": "Large firms are socialized or reorganized into public and worker cooperatives. Prices and output are directed, prioritizing equity and stability over market competition.",
+  "ko": "대기업은 사회화되거나 공공 및 노동자 협동조합으로 재편됩니다. 가격과 생산은 지시를 받으며, 시장 경쟁보다 형평과 안정을 우선합니다."
+ },
+ "law_commodity_money": {
+  "en": "Commodity Money",
+  "ko": "상품 화폐"
+ },
+ "law_commodity_money_desc": {
+  "en": "A commodity, such as gold or silver, is used directly as currency. A national bank can set a discount rate on it. The bank can make credit no more than a point cheaper than the world's, or three points costlier. The coin is the metal, and metal leaves for wherever it earns more.",
+  "ko": "금이나 은 같은 상품이 그대로 화폐로 쓰입니다. 국립은행은 여기에 할인율을 정할 수 있습니다. 은행은 신용을 세계보다 1포인트 넘게 싸게 하거나 3포인트 넘게 비싸게 할 수 없습니다. 주화는 곧 금속이며, 금속은 더 많이 벌 수 있는 곳으로 빠져나갑니다."
+ },
+ "law_communal_child_rearing": {
+  "en": "Communal Child-Rearing",
+  "ko": "공동 육아"
+ },
+ "law_communal_child_rearing_desc": {
+  "en": "The family is a relic of bourgeois individualism. To ensure absolute equality of opportunity and loyalty to the state above all, children will be raised collectively by the state in public crèches and dormitories. Without $building_state_youth_centers$ raising children communally, working parents have fewer children.",
+  "ko": "가족은 부르주아 개인주의의 유물입니다. 절대적인 기회의 평등과 무엇보다 국가에 대한 충성을 보장하기 위해, 아이들은 공립 탁아소와 기숙사에서 국가가 공동으로 양육합니다. 아이를 공동으로 키우는 $building_state_youth_centers$ 없이는 일하는 부모가 아이를 덜 낳습니다."
+ },
+ "law_comprehensive_rights": {
+  "en": "Anti-Discrimination Laws",
+  "ko": "차별 금지법"
+ },
+ "law_comprehensive_rights_desc": {
+  "en": "LGBTQ+ individuals have legal rights under [concept_lgbtq_rights_movement] legislation, including anti-[concept_discrimination] laws and protections from hate crimes. However, they may lack some aspects of full social equality, such as marriage equality or adoption rights.",
+  "ko": "LGBTQ+ 개인은 [concept_lgbtq_rights_movement] 입법에 따라 [concept_discrimination] 금지법과 혐오 범죄로부터의 보호를 비롯한 법적 권리를 가집니다. 다만 동성혼이나 입양권처럼 완전한 사회적 평등의 일부가 빠져 있을 수 있습니다."
+ },
+ "law_constitutional_review": {
+  "en": "Constitutional Review",
+  "ko": "위헌 심사"
+ },
+ "law_constitutional_review_desc": {
+  "en": "The courts may strike down any law that breaches the written constitution. Ordinary majorities govern within it, and changing its core is slow.",
+  "ko": "법원은 성문 헌법에 어긋나는 어떤 법이든 무효로 할 수 있습니다. 통상의 다수파는 그 틀 안에서 통치하며, 헌법의 핵심을 바꾸는 일은 더딥니다."
+ },
+ "law_contracted_administration": {
+  "en": "Contracted Administration",
+  "ko": "위탁 행정"
+ },
+ "law_contracted_administration_desc": {
+  "en": "Private firms carry out much of the state's administration under contract. A smaller civil service writes and oversees the contracts, and the firms that win them answer for results rather than procedure.",
+  "ko": "민간 업체가 계약에 따라 국가 행정의 상당 부분을 수행합니다. 규모를 줄인 공무원 조직이 계약을 작성하고 감독하며, 계약을 따낸 업체는 절차가 아닌 결과에 책임을 집니다."
+ },
+ "law_corporate_genetic_licensing": {
+  "en": "Corporate Genetic Licensing",
+  "ko": "기업 유전자 라이선스"
+ },
+ "law_corporate_genetic_licensing_desc": {
+  "en": "Genetic modification is a profitable enterprise, and its use is restricted to licensed corporations.",
+  "ko": "유전자 변형은 수익성 있는 사업이며, 면허를 받은 기업만 사용할 수 있습니다."
+ },
+ "law_creative_commons": {
+  "en": "Creative Commons",
+  "ko": "크리에이티브 커먼즈"
+ },
+ "law_creative_commons_desc": {
+  "en": "Copyright is short and full of exceptions, and the works the state pays for, from textbooks to broadcasts, are released for anyone to share and adapt. Patents are granted and enforced as usual.",
+  "ko": "저작권 기간은 짧고 예외가 많으며, 교과서부터 방송까지 국가가 비용을 댄 저작물은 누구나 공유하고 개작할 수 있게 공개됩니다. 특허는 평소대로 부여되고 집행됩니다."
+ },
+ "law_decentralized_cryptocurrency": {
+  "en": "Decentralized Cryptocurrency",
+  "ko": "탈중앙화 암호화폐"
+ },
+ "law_decentralized_cryptocurrency_desc": {
+  "en": "A monetary system built on distributed cryptographic networks rather than central bank authority. Transactions are pseudonymous and resistant to state control, enabling frictionless cross-border trade but undermining tax collection and amplifying financial volatility.",
+  "ko": "중앙은행의 권위가 아닌 분산 암호 네트워크 위에 세워진 통화 체제입니다. 거래는 가명으로 이루어지고 국가 통제를 잘 벗어나, 마찰 없는 국경 간 무역을 가능하게 하지만 세금 징수를 약화시키고 금융 변동성을 키웁니다."
+ },
+ "law_devolution": {
+  "en": "Devolved Administration",
+  "ko": "분권 행정"
+ },
+ "law_devolution_desc": {
+  "en": "Significant powers are delegated to regional governments, granting them a high degree of autonomy.",
+  "ko": "상당한 권한이 지방 정부에 위임되어 높은 수준의 자치를 누립니다."
+ },
+ "law_digital_currency": {
+  "en": "Digital Currency",
+  "ko": "디지털 화폐"
+ },
+ "law_digital_currency_desc": {
+  "en": "A form of currency that exists only in digital form, with transactions conducted electronically.",
+  "ko": "디지털 형태로만 존재하는 화폐이며, 거래는 전자적으로 이루어집니다."
+ },
+ "law_direct_democracy": {
+  "en": "Collective Governance",
+  "ko": "집단 통치"
+ },
+ "law_direct_democracy_desc": {
+  "en": "No one person holds supreme executive power. Authority rests with a body of equals: an assembly of voters, a party presidium, a college of bureaus, a federation of communes or a council of the powerful, depending on who holds power. Whoever chairs it is first among equals, not a ruler.",
+  "ko": "누구도 최고 행정권을 홀로 쥐지 않습니다. 권력을 누가 쥐느냐에 따라 유권자 총회, 당 상임 간부회, 부서 협의체, 코뮌 연방, 유력자 평의회 같은 대등한 자들의 기구에 권위가 있습니다. 의장은 누구든 동류 중 으뜸일 뿐 통치자가 아닙니다."
+ },
+ "law_directed_credit_development_banks": {
+  "en": "Directed Credit & Development Banks",
+  "ko": "정책 금융과 개발은행"
+ },
+ "law_directed_credit_development_banks_desc": {
+  "en": "Private banks remain in the driver's seat, but state-backed development institutions co-finance priority sectors and absorb risk that private capital won't. The state guides; it does not own.",
+  "ko": "민간 은행이 주도권을 유지하되, 국가가 지원하는 개발 기관이 우선 부문에 공동 융자하고 민간 자본이 지지 않을 위험을 떠안습니다. 국가는 이끌 뿐 소유하지 않습니다."
+ },
+ "law_dirigisme": {
+  "en": "Dirigiste Policy",
+  "ko": "국가 주도 경제 정책"
+ },
+ "law_dirigisme_desc": {
+  "en": "The state cultivates national champions, coordinates cartels under supervision, and steers investment for strategic aims, accepting higher concentration to accelerate development.",
+  "ko": "국가는 국가 대표 기업을 육성하고, 감독 아래 카르텔을 조정하며, 전략적 목표를 위해 투자를 유도합니다. 발전을 앞당기기 위해 더 높은 집중도를 받아들입니다."
+ },
+ "law_donation_limits": {
+  "en": "Donation Limits",
+  "ko": "기부 한도"
+ },
+ "law_donation_limits_desc": {
+  "en": "Caps are placed on how much any single entity can donate to a political campaign, aiming to reduce the influence of wealth.",
+  "ko": "한 주체가 선거 운동에 기부할 수 있는 금액에 상한을 두어 재력의 영향력을 줄이려 합니다."
+ },
+ "law_equal_inheritance": {
+  "en": "Forced Heirship",
+  "ko": "유류분 상속제"
+ },
+ "law_equal_inheritance_desc": {
+  "en": "The law reserves every child a fixed share of the estate, as the Napoleonic Code does. Farms divide with each generation, so peasants have fewer children to keep the plot whole and stay on the land, while the great fortunes slowly dissolve.",
+  "ko": "나폴레옹 법전처럼 법이 모든 자녀에게 상속 재산의 일정 몫을 보장합니다. 농지가 세대마다 나뉘므로 소작농은 땅을 온전히 지키려 아이를 덜 낳고 땅에 남으며, 대재산은 서서히 해체됩니다."
+ },
+ "law_executive_tribunals": {
+  "en": "Executive Tribunals",
+  "ko": "행정 심판소"
+ },
+ "law_executive_tribunals_desc": {
+  "en": "The officials who govern also judge. A magistrate collects the taxes, keeps the peace and hears the cases of the district, and a judge who displeases the ruler is replaced.",
+  "ko": "통치하는 관리가 재판도 합니다. 지방관은 세금을 걷고 치안을 유지하며 관할 지역의 사건을 심리하고, 통치자의 눈 밖에 난 판사는 교체됩니다."
+ },
+ "law_federal_system": {
+  "en": "Federal System",
+  "ko": "연방제"
+ },
+ "law_federal_system_desc": {
+  "en": "Power is shared between the central government and its constituent political units.",
+  "ko": "권력이 중앙 정부와 구성 정치 단위 사이에 나뉩니다."
+ },
+ "law_feudal_contracts": {
+  "en": "Traditional Vassalage",
+  "ko": "전통적 봉신제"
+ },
+ "law_feudal_contracts_desc": {
+  "en": "The state is a tapestry of personal oaths and traditional obligations.",
+  "ko": "국가는 개인적 서약과 전통적 의무가 얽힌 직물과 같습니다."
+ },
+ "law_fiat_currency": {
+  "en": "Fiat Money",
+  "ko": "법정 화폐"
+ },
+ "law_fiat_currency_desc": {
+  "en": "Money that has no intrinsic value and is not backed by a physical commodity. Its value is derived from the trust and confidence of the people who use it.",
+  "ko": "내재 가치가 없고 실물 상품의 뒷받침도 없는 화폐입니다. 그 가치는 화폐를 쓰는 사람들의 신뢰와 믿음에서 나옵니다."
+ },
+ "law_fossil_expansion_moratorium": {
+  "en": "Fossil Expansion Moratorium",
+  "ko": "화석 연료 확장 유예"
+ },
+ "law_fossil_expansion_moratorium_desc": {
+  "en": "The country draws a line under the fossil economy's growth. What already burns may go on burning, but the age of new mines, rigs and plants is over.",
+  "ko": "국가가 화석 경제의 성장에 선을 긋습니다. 이미 타고 있는 것은 계속 탈 수 있지만, 새 광산과 시추 시설, 발전소의 시대는 끝났습니다."
+ },
+ "law_free_mutual_banking": {
+  "en": "Free & Mutual Banking",
+  "ko": "자유·상호 은행업"
+ },
+ "law_free_mutual_banking_desc": {
+  "en": "A patchwork of private and cooperative banks clears through mutual arrangements. Some informal coordination is possible, but there is no true central bank.",
+  "ko": "민간 은행과 협동 은행이 뒤섞여 상호 협약을 통해 청산합니다. 어느 정도의 비공식 조율은 가능하지만 진정한 중앙은행은 없습니다."
+ },
+ "law_free_testation": {
+  "en": "Freedom of Testation",
+  "ko": "유언의 자유"
+ },
+ "law_free_testation_desc": {
+  "en": "The owner's will decides who inherits, and no share is reserved for the children. A family firm can pass whole to the heir who runs it, and a fortune can go to a foundation instead of a dynasty.",
+  "ko": "소유주의 의사가 상속인을 결정하며, 자녀를 위해 남겨 두는 몫은 없습니다. 가업은 경영하는 상속인에게 온전히 넘어갈 수 있고, 재산은 가문 대신 재단에 갈 수도 있습니다."
+ },
+ "law_freedom_of_contract": {
+  "en": "Freedom of Contract",
+  "ko": "계약의 자유"
+ },
+ "law_freedom_of_contract_desc": {
+  "en": "The state largely abstains from competition policy. Firms may consolidate and coordinate absent fraud, prioritizing property rights and low administrative burden.",
+  "ko": "국가는 경쟁 정책에 거의 관여하지 않습니다. 사기가 없는 한 기업은 합병하고 담합할 수 있으며, 재산권과 낮은 행정 부담이 우선됩니다."
+ },
+ "law_freedom_of_information": {
+  "en": "Freedom of Information",
+  "ko": "정보의 자유"
+ },
+ "law_freedom_of_information_desc": {
+  "en": "Comprehensive laws guaranteeing the public's right to access government information, subject to certain exceptions for national security or privacy concerns.",
+  "ko": "국가 안보나 사생활 문제에 관한 일부 예외를 두고, 정부 정보에 대한 국민의 접근권을 보장하는 포괄적인 법입니다."
+ },
+ "law_full_equality_and_protection": {
+  "en": "Full Equality and Protection",
+  "ko": "완전한 평등과 보호"
+ },
+ "law_full_equality_and_protection_desc": {
+  "en": "LGBTQ+ individuals enjoy full legal and social equality under [concept_lgbtq_rights_movement] legislation, including marriage equality and adoption rights with robust protections against [concept_discrimination] and hate crimes.",
+  "ko": "LGBTQ+ 개인은 [concept_lgbtq_rights_movement] 입법에 따라 동성혼과 입양권을 비롯해 완전한 법적·사회적 평등을 누리며, [concept_discrimination]과 혐오 범죄에 대한 강력한 보호를 받습니다."
+ },
+ "law_gold_standard": {
+  "en": "Gold Standard",
+  "ko": "금본위제"
+ },
+ "law_gold_standard_desc": {
+  "en": "The currency is backed by a fixed amount of gold, and the government guarantees to exchange paper money for gold at a fixed rate.",
+  "ko": "화폐는 일정량의 금으로 뒷받침되며, 정부는 지폐를 고정된 비율로 금과 교환해 줄 것을 보증합니다."
+ },
+ "law_guest_workers": {
+  "en": "Guest Workers",
+  "ko": "초청 노동자"
+ },
+ "law_guest_workers_desc": {
+  "en": "Workers are hired for a fixed term, from the nations we have agreements with, for the mines, fields and factories that cannot find enough hands at home. They are expected to leave their families behind, and to go home when the contract ends.",
+  "ko": "일손이 부족한 광산, 농장, 공장을 위해 협정을 맺은 나라에서 노동자를 기간을 정해 고용합니다. 그들은 가족을 두고 와야 하며, 계약이 끝나면 고향으로 돌아가야 합니다."
+ },
+ "law_guilds_chartered_monopolies": {
+  "en": "Guilds and Chartered Monopolies",
+  "ko": "길드와 특허 독점"
+ },
+ "law_guilds_chartered_monopolies_desc": {
+  "en": "Exclusive charters and guild privileges govern market entry. Rents flow to the crown and corporations, trading dynamism for stability and control.",
+  "ko": "독점 특허장과 길드의 특권이 시장 진입을 좌우합니다. 이익은 왕실과 법인에 흘러들며, 역동성을 내주고 안정과 통제를 얻습니다."
+ },
+ "law_human_labor_quotas": {
+  "en": "Human Labor Quotas",
+  "ko": "인간 노동 할당제"
+ },
+ "law_human_labor_quotas_desc": {
+  "en": "Work that people can do is kept for people. Factories, shops and farms keep their staff and give up what the machines would have made.",
+  "ko": "사람이 할 수 있는 일은 사람 몫으로 남겨 둡니다. 공장, 상점, 농장은 직원을 유지하고, 기계가 만들어 냈을 것을 포기합니다."
+ },
+ "law_human_purity": {
+  "en": "Human Purity",
+  "ko": "인간 순수성"
+ },
+ "law_human_purity_desc": {
+  "en": "[concept_human_augmentation_system] is strictly prohibited, based on the belief that human beings should remain in their natural state. Laws enforce the preservation of human purity, and those attempting to modify themselves face severe penalties.",
+  "ko": "인간은 자연 상태로 남아야 한다는 믿음에 따라 [concept_human_augmentation_system]이 엄격히 금지됩니다. 법은 인간 순수성의 보존을 강제하며, 자신을 개조하려는 자는 가혹한 처벌을 받습니다."
+ },
+ "law_humanitarian_regulations": {
+  "en": "Humanitarian Regulations",
+  "ko": "인도주의 규정"
+ },
+ "law_humanitarian_regulations_desc": {
+  "en": "Comprehensive protections for civilians, prisoners of war and the wounded and sick of both sides. A nation that keeps them is trusted to keep its other promises, and more of its own wounded come home. Strategic nuclear strikes are forbidden unless we or a country we protect have been struck, or we face annexation or subjugation in a war we are fighting.",
+  "ko": "민간인, 전쟁 포로, 양측의 부상자와 병자를 포괄적으로 보호합니다. 이를 지키는 나라는 다른 약속도 지킬 것이라 신뢰받으며, 자국 부상병이 더 많이 살아 돌아옵니다. 우리나 우리가 보호하는 국가가 공격받았거나, 참전 중인 전쟁에서 병합 또는 예속의 위기에 놓인 경우가 아니면 전략 핵 공격은 금지됩니다."
+ },
+ "law_informal_government_secrecy": {
+  "en": "Informal Government Secrecy",
+  "ko": "비공식 정부 기밀"
+ },
+ "law_informal_government_secrecy_desc": {
+  "en": "Limited transparency and accountability, with government information kept confidential and access restricted to certain officials or agencies.",
+  "ko": "투명성과 책임성이 제한되며, 정부 정보는 기밀로 유지되고 특정 관료나 기관만 접근할 수 있습니다."
+ },
+ "law_international_ai_oversight": {
+  "en": "International Oversight",
+  "ko": "국제 감독"
+ },
+ "law_international_ai_oversight_desc": {
+  "en": "Under a treaty administered through the United Nations, our laboratories report every large training run and open their doors to international inspectors, as nuclear plants do.",
+  "ko": "국제 연합을 통해 운영되는 조약에 따라, 우리 연구소는 모든 대규모 학습을 보고하고 원자력 발전소처럼 국제 사찰단에 문을 엽니다."
+ },
+ "law_international_ai_oversight_falls_tt": {
+  "en": "If we leave the United Nations, or it dissolves, this law falls to $law_national_ai_licensing$",
+  "ko": "유엔에서 탈퇴하거나 유엔이 해체되면 이 법은 $law_national_ai_licensing$로 바뀝니다"
+ },
+ "law_international_ai_oversight_needs_un_tt": {
+  "en": "We are a member of the United Nations",
+  "ko": "국제 연합 회원국임"
+ },
+ "law_intrusive_surveillance": {
+  "en": "Intrusive Surveillance System",
+  "ko": "침해적 감시 체제"
+ },
+ "law_intrusive_surveillance_desc": {
+  "en": "An extensive surveillance system monitors citizens' activities, both online and offline. Personal information is collected, stored, and used by the government to control and manipulate society, with little or no privacy protection.",
+  "ko": "광범위한 감시 체계가 온라인과 오프라인에서 시민의 활동을 감시합니다. 정부는 개인 정보를 수집, 저장, 이용해 사회를 통제하고 조종하며, 사생활 보호는 거의 또는 전혀 없습니다."
+ },
+ "law_judicial_supremacy": {
+  "en": "Judicial Supremacy",
+  "ko": "사법 우위"
+ },
+ "law_judicial_supremacy_desc": {
+  "en": "The courts decide only the cases brought before them, and the government still governs. But the courts' reading of the constitution binds the legislature, reaches rights the text does not name, and no ordinary law can overturn it.",
+  "ko": "법원은 제기된 사건만 판결하며, 통치는 여전히 정부가 합니다. 그러나 법원의 헌법 해석은 입법부를 구속하고, 조문에 명시되지 않은 권리에까지 미치며, 어떤 일반법도 이를 뒤집을 수 없습니다."
+ },
+ "law_legal_limbo": {
+  "en": "Legal Limbo",
+  "ko": "법적 공백"
+ },
+ "law_legal_limbo_desc": {
+  "en": "LGBTQ+ rights are neither criminalized nor protected, and authorities mostly ignore the issue. This leaves LGBTQ+ individuals vulnerable to [concept_lgbtq_rights_movement] gaps, leaving them [concept_discrimination] and mistreatment, with no legal recourse or support.",
+  "ko": "LGBTQ+ 권리는 범죄화되지도 보호되지도 않으며, 당국은 대체로 이 문제를 외면합니다. 이 때문에 LGBTQ+ 개인은 [concept_lgbtq_rights_movement] 공백에 취약해지고, 법적 구제나 지원 없이 [concept_discrimination]과 학대에 방치됩니다."
+ },
+ "law_licensed_modification": {
+  "en": "Licensed Modification",
+  "ko": "허가제 개조"
+ },
+ "law_licensed_modification_desc": {
+  "en": "Licensed clinics may reshape an adult's body on request, after counseling and a waiting period. Boards decide which changes are safe and which go too far, and a modified citizen's papers record what was done.",
+  "ko": "면허를 받은 의원은 상담과 유예 기간을 거친 뒤 요청에 따라 성인의 몸을 재형성할 수 있습니다. 위원회가 어떤 변화가 안전하고 어떤 것이 지나친지 결정하며, 개조한 시민의 서류에는 시술 내용이 기록됩니다."
+ },
+ "law_limited_war": {
+  "en": "Limited War",
+  "ko": "제한전"
+ },
+ "law_limited_war_desc": {
+  "en": "War is fought for limited aims with proportionate force, sparing civilians and civilian [concept_infrastructure]. Crises are slow to become wars, and the public follows the fighting from a distance. No nuclear strike, strategic or tactical, may be ordered except in answer to one or to save the nation.",
+  "ko": "전쟁은 비례적인 무력으로 제한된 목표를 위해 수행되며, 민간인과 민간 [concept_infrastructure]은 보호됩니다. 위기는 좀처럼 전쟁으로 번지지 않고, 국민은 멀리서 전황을 지켜봅니다. 전략이든 전술이든 핵 공격은 핵 공격에 대한 보복이나 국가를 구하기 위해서가 아니면 명령할 수 없습니다."
+ },
+ "law_linguistic_purity": {
+  "en": "Linguistic Purity",
+  "ko": "언어 순수주의"
+ },
+ "law_linguistic_purity_desc": {
+  "en": "The state suppresses minority languages in public life and enforces a single national language as a marker of loyalty and identity.",
+  "ko": "국가가 공적 생활에서 소수 언어를 억압하고, 충성과 정체성의 표지로 단일한 국어를 강제합니다."
+ },
+ "law_liquid_democracy": {
+  "en": "Liquid Democracy",
+  "ko": "유동 민주주의"
+ },
+ "law_liquid_democracy_desc": {
+  "en": "Every citizen may vote on every question put to the nation, or delegate the vote, issue by issue, to anyone they trust. A delegation can be withdrawn at any moment, so those who carry many votes carry them only as long as their voters allow.",
+  "ko": "모든 시민은 나라에 부쳐진 모든 사안에 직접 투표하거나, 사안별로 믿는 누구에게든 표를 위임할 수 있습니다. 위임은 언제든 철회할 수 있으므로, 많은 표를 대신 행사하는 사람은 유권자가 허락하는 동안만 그 표를 가집니다."
+ },
+ "law_littoral_defense": {
+  "en": "Littoral Defense",
+  "ko": "연안 방어"
+ },
+ "law_littoral_defense_desc": {
+  "en": "The fleet exists to defend the home coast, not to project power abroad. Dense flotillas of small craft and reinforced coastal [concept_fortification_system] make landings costly for any aggressor, but the navy cannot operate far from port and capital ships are deliberately neglected.",
+  "ko": "함대는 해외에 세력을 투사하기 위해서가 아니라 본국 연안을 지키기 위해 존재합니다. 빽빽한 소형 함정 전단과 강화된 연안 [concept_fortification_system]는 침략자의 상륙에 큰 대가를 치르게 하지만, 해군은 항구에서 멀리 작전할 수 없고 주력함은 의도적으로 방치됩니다."
+ },
+ "law_local_vernacular": {
+  "en": "Local Vernacular",
+  "ko": "지역 토착어"
+ },
+ "law_local_vernacular_desc": {
+  "en": "Administration and schooling follow local custom. The state sets no uniform language standard, producing a patchwork of practices and identities.",
+  "ko": "행정과 교육은 지역 관습을 따릅니다. 국가는 통일된 언어 표준을 정하지 않아 관행과 정체성이 뒤섞인 모자이크가 됩니다."
+ },
+ "law_managed_fossil_phaseout": {
+  "en": "Managed Fossil Phaseout",
+  "ko": "관리형 화석 연료 감축"
+ },
+ "law_managed_fossil_phaseout_desc": {
+  "en": "The state takes charge of the fossil economy's decline. Rather than wait for the market or the climate to force the issue, it buys out the mines, rigs and plants and closes them in an orderly retreat.",
+  "ko": "국가가 화석 경제의 쇠퇴를 직접 맡습니다. 시장이나 기후가 문제를 강요할 때까지 기다리지 않고, 광산과 시추 시설, 발전소를 사들여 질서 있게 폐쇄하며 물러납니다."
+ },
+ "law_mandatory_augmentation": {
+  "en": "Mandatory Augmentation",
+  "ko": "의무 증강"
+ },
+ "law_mandatory_augmentation_desc": {
+  "en": "[concept_human_augmentation_system] is not only allowed but mandatory for certain segments of the population or specific roles, such as military personnel or other specialized [Concept('concept_profession', 'professions')]. The government enforces and oversees the augmentation process.",
+  "ko": "[concept_human_augmentation_system]이 허용될 뿐 아니라 일부 인구 집단이나 군인, 기타 전문 [Concept('concept_profession', '직종')] 같은 특정 역할에는 의무입니다. 정부가 증강 과정을 집행하고 감독합니다."
+ },
+ "law_medical_augmentation_only": {
+  "en": "Medical Augmentation Only",
+  "ko": "의료용 증강 한정"
+ },
+ "law_medical_augmentation_only_desc": {
+  "en": "[concept_human_augmentation_system] is strictly regulated and limited to medical purposes, such as correcting disabilities or treating severe illnesses. Enhancement of human abilities beyond natural limitations is prohibited.",
+  "ko": "[concept_human_augmentation_system]은 엄격히 규제되며 장애 교정이나 중증 질환 치료 같은 의료 목적에 한정됩니다. 타고난 한계를 넘는 인간 능력 향상은 금지됩니다."
+ },
+ "law_minimal_privacy_protection": {
+  "en": "Minimal Privacy Protection",
+  "ko": "최소한의 사생활 보호"
+ },
+ "law_minimal_privacy_protection_desc": {
+  "en": "Basic privacy rights exist, primarily focused on physical spaces. No comprehensive [concept_digital_rights_system] framework exists for data protection or surveillance restrictions.",
+  "ko": "주로 물리적 공간에 초점을 둔 기본적인 사생활권이 있습니다. 데이터 보호나 감시 제한을 위한 포괄적인 [concept_digital_rights_system] 체계는 없습니다."
+ },
+ "law_ministry_of_commerce": {
+  "en": "Ministry of Commerce Established",
+  "ko": "상무부 설치"
+ },
+ "law_ministry_of_commerce_desc": {
+  "en": "The Ministry of Commerce regulates trade policies, promotes economic growth, and ensures fair business practices.",
+  "ko": "상무부는 무역 정책을 규제하고, 경제 성장을 촉진하며, 공정한 사업 관행을 보장합니다."
+ },
+ "law_ministry_of_consumer_protection": {
+  "en": "Ministry of Consumer Protection Established",
+  "ko": "소비자보호부 설치"
+ },
+ "law_ministry_of_consumer_protection_desc": {
+  "en": "The Ministry of Consumer Protection manages the nation's consumer protection efforts, including the regulation of product safety and the enforcement of consumer rights.",
+  "ko": "소비자보호부는 제품 안전 규제와 소비자 권리 집행을 비롯한 국가의 소비자 보호 업무를 관리합니다."
+ },
+ "law_ministry_of_culture": {
+  "en": "Ministry of Culture Established",
+  "ko": "문화부 설치"
+ },
+ "law_ministry_of_culture_desc": {
+  "en": "The Ministry of Culture promotes the nation's cultural heritage, arts, and creative industries, fostering national identity and cultural diversity.",
+  "ko": "문화부는 국가의 문화유산, 예술, 창조 산업을 진흥하여 국민 정체성과 문화 다양성을 키웁니다."
+ },
+ "law_ministry_of_foreign_affairs": {
+  "en": "Ministry of Foreign Affairs Established",
+  "ko": "외무부 설치"
+ },
+ "law_ministry_of_foreign_affairs_desc": {
+  "en": "The Ministry of Foreign Affairs manages the nation's diplomatic relations, international treaties, and foreign policy.",
+  "ko": "외무부는 국가의 외교 관계, 국제 조약, 외교 정책을 관리합니다."
+ },
+ "law_ministry_of_intelligence_and_security": {
+  "en": "Ministry of Intelligence and Security Established",
+  "ko": "정보보안부 설치"
+ },
+ "law_ministry_of_intelligence_and_security_desc": {
+  "en": "The Ministry of Intelligence and Security manages national security, conducting intelligence operations and ensuring internal stability.",
+  "ko": "정보보안부는 국가 안보를 관리하며, 정보 공작을 수행하고 국내 안정을 보장합니다."
+ },
+ "law_ministry_of_international_aid": {
+  "en": "Ministry of International Aid Established",
+  "ko": "국제원조부 설치"
+ },
+ "law_ministry_of_international_aid_desc": {
+  "en": "The Ministry of International Aid manages the nation's international aid efforts, including the provision of humanitarian assistance and the promotion of development.",
+  "ko": "국제원조부는 인도적 지원 제공과 개발 촉진을 비롯한 국가의 국제 원조 업무를 관리합니다."
+ },
+ "law_ministry_of_propaganda": {
+  "en": "Ministry of Propaganda Established",
+  "ko": "선전부 설치"
+ },
+ "law_ministry_of_propaganda_desc": {
+  "en": "The Ministry of Propaganda manages the nation's propaganda efforts, including the dissemination of information and the promotion of government policies.",
+  "ko": "선전부는 정보 전파와 정부 정책 홍보를 비롯한 국가의 선전 업무를 관리합니다."
+ },
+ "law_ministry_of_refugee_affairs": {
+  "en": "Ministry of Refugee Affairs Established",
+  "ko": "난민부 설치"
+ },
+ "law_ministry_of_refugee_affairs_desc": {
+  "en": "The Ministry of Refugee Affairs manages the nation's refugee policies, including the processing of asylum claims and the resettlement of refugees.",
+  "ko": "난민부는 망명 신청 처리와 난민 재정착을 비롯한 국가의 난민 정책을 관리합니다."
+ },
+ "law_ministry_of_religion": {
+  "en": "Ministry of Religion Established",
+  "ko": "종교부 설치"
+ },
+ "law_ministry_of_religion_desc": {
+  "en": "The Ministry of Religion manages the nation's religious affairs, including the regulation of religious institutions and the enforcement of religious laws.",
+  "ko": "종교부는 종교 기관 규제와 종교법 집행을 비롯한 국가의 종교 업무를 관리합니다."
+ },
+ "law_ministry_of_science": {
+  "en": "Ministry of Science Established",
+  "ko": "과학부 설치"
+ },
+ "law_ministry_of_science_desc": {
+  "en": "The Ministry of Science manages the nation's scientific research, technological development, and innovation efforts.",
+  "ko": "과학부는 국가의 과학 연구, 기술 개발, 혁신 노력을 관리합니다."
+ },
+ "law_ministry_of_the_environment": {
+  "en": "Ministry of the Environment Established",
+  "ko": "환경부 설치"
+ },
+ "law_ministry_of_the_environment_desc": {
+  "en": "The Ministry of Environment is tasked with the protection and conservation of the [concept_pollution_system] and the nation's natural resources, implementing policies for clean air, water, and soil.",
+  "ko": "환경부는 [concept_pollution_system] 대응과 국가 천연자원의 보호·보전을 맡아 깨끗한 공기, 물, 토양을 위한 정책을 시행합니다."
+ },
+ "law_ministry_of_thought_control": {
+  "en": "Ministry of Thought Control Established",
+  "ko": "사상통제부 설치"
+ },
+ "law_ministry_of_thought_control_desc": {
+  "en": "The Ministry of Thought Control manages the nation's censorship and surveillance efforts, including the monitoring of communications and the suppression of dissent.",
+  "ko": "사상통제부는 통신 감시와 반대 의견 탄압을 비롯한 국가의 검열 및 감시 업무를 관리합니다."
+ },
+ "law_ministry_of_urban_planning": {
+  "en": "Ministry of Urban Planning Established",
+  "ko": "도시계획부 설치"
+ },
+ "law_ministry_of_urban_planning_desc": {
+  "en": "The Ministry of Urban Planning manages the nation's urban planning efforts, including the development of [concept_infrastructure] and the regulation of land use.",
+  "ko": "도시계획부는 [concept_infrastructure] 개발과 토지 이용 규제를 비롯한 국가의 도시 계획 업무를 관리합니다."
+ },
+ "law_ministry_of_war": {
+  "en": "Ministry of War Established",
+  "ko": "전쟁부 설치"
+ },
+ "law_ministry_of_war_desc": {
+  "en": "The Ministry of War is responsible for the defense of the nation, overseeing military strategy, operations, and personnel.",
+  "ko": "전쟁부는 국가 방위를 책임지며, 군사 전략과 작전, 인력을 감독합니다."
+ },
+ "law_minority_rights_affirmative_action": {
+  "en": "Affirmative Action",
+  "ko": "적극적 우대조치"
+ },
+ "law_minority_rights_affirmative_action_desc": {
+  "en": "The government implements policies to address historical [concept_discrimination] and promote equal opportunities for minority groups.",
+  "ko": "정부가 역사적 [concept_discrimination]을 해소하고 소수 집단의 동등한 기회를 증진하는 정책을 시행합니다."
+ },
+ "law_minority_rights_cultural_assimilation": {
+  "en": "Cultural Assimilation",
+  "ko": "문화 융화"
+ },
+ "law_minority_rights_cultural_assimilation_desc": {
+  "en": "The government promotes the [concept_assimilation] of minority groups into the dominant culture, suppressing their distinct identities and traditions.",
+  "ko": "정부가 소수 집단의 고유한 정체성과 전통을 억누르며 지배 문화로의 [concept_assimilation]를 장려합니다."
+ },
+ "law_minority_rights_discrimination": {
+  "en": "Discrimination",
+  "ko": "차별"
+ },
+ "law_minority_rights_discrimination_desc": {
+  "en": "The government discriminates against minority groups, treating them as second-class citizens and limiting their rights and opportunities.",
+  "ko": "정부가 소수 집단을 차별하여 2등 시민으로 취급하고 권리와 기회를 제한합니다."
+ },
+ "law_minority_rights_ghettoization": {
+  "en": "Ghettoization",
+  "ko": "게토화"
+ },
+ "law_minority_rights_ghettoization_desc": {
+  "en": "The government enforces segregation and isolation of minority groups, confining them to specific areas or neighborhoods.",
+  "ko": "정부가 소수 집단의 분리와 고립을 강제하여 특정 지역이나 구역에 가둡니다."
+ },
+ "law_minority_rights_indifference": {
+  "en": "Indifference",
+  "ko": "무관심"
+ },
+ "law_minority_rights_indifference_desc": {
+  "en": "The government is indifferent to the rights and needs of minority groups, neither actively supporting nor oppressing them.",
+  "ko": "정부는 소수 집단의 권리와 필요에 무관심하며, 적극적으로 지원하지도 억압하지도 않습니다."
+ },
+ "law_minority_rights_protection": {
+  "en": "Protection",
+  "ko": "보호"
+ },
+ "law_minority_rights_protection_desc": {
+  "en": "The government actively protects the rights and interests of minority groups, ensuring their safety, equality, and opportunities.",
+  "ko": "정부가 소수 집단의 권리와 이익을 적극 보호하여 안전, 평등, 기회를 보장합니다."
+ },
+ "law_minority_rights_violent_hostility": {
+  "en": "Violent Hostility",
+  "ko": "폭력적 적대"
+ },
+ "law_minority_rights_violent_hostility_desc": {
+  "en": "Minorities are violently oppressed by the government.",
+  "ko": "소수 집단이 정부에게 폭력적으로 탄압받습니다."
+ },
+ "law_moderate_data_privacy": {
+  "en": "Moderate Data Privacy",
+  "ko": "온건한 데이터 사생활 보호"
+ },
+ "law_moderate_data_privacy_desc": {
+  "en": "Comprehensive data protection laws are in place, including limitations on government surveillance and private data collection. Exceptions exist for national security or public interest purposes, and enforcement may be inconsistent.",
+  "ko": "정부 감시와 민간의 데이터 수집에 대한 제한을 포함한 포괄적인 데이터 보호법이 시행 중입니다. 국가 안보나 공익 목적의 예외가 있으며, 집행이 일관되지 않을 수 있습니다."
+ },
+ "law_morphological_freedom": {
+  "en": "Morphological Freedom",
+  "ko": "형태의 자유"
+ },
+ "law_morphological_freedom_desc": {
+  "en": "An adult may remake their own body as they choose, with no board to ask. The change ends with them: it may not be passed to a child or chosen for one, and schools, workplaces and housing stay built for the body people are born with.",
+  "ko": "성인은 위원회의 허락 없이 원하는 대로 자기 몸을 다시 만들 수 있습니다. 변화는 본인에게서 끝납니다. 자녀에게 물려주거나 대신 선택해 줄 수 없으며, 학교와 직장, 주거는 타고나는 몸에 맞춘 그대로입니다."
+ },
+ "law_multilingual_federalism": {
+  "en": "Multilingual Federalism",
+  "ko": "다언어 연방주의"
+ },
+ "law_multilingual_federalism_desc": {
+  "en": "Multiple co-official languages are recognized by region, with rights to courts, schooling, and administration in the local tongue and a federal lingua franca for coordination.",
+  "ko": "지역별로 여러 공용어가 인정되며, 현지어로 재판, 교육, 행정을 받을 권리와 조율을 위한 연방 공용어가 있습니다."
+ },
+ "law_national_ai_licensing": {
+  "en": "National Licensing",
+  "ko": "국가 허가제"
+ },
+ "law_national_ai_licensing_desc": {
+  "en": "Training a model beyond a set size needs a license. The labs stay in private hands, but they submit their systems for testing, and a regulator decides what may be released.",
+  "ko": "일정 규모를 넘는 모델 학습에는 면허가 필요합니다. 연구소는 민간 소유로 남지만 시스템을 시험에 제출해야 하며, 규제 기관이 무엇을 공개할 수 있는지 결정합니다."
+ },
+ "law_national_bank": {
+  "en": "National Bank Established",
+  "ko": "국립 은행 설립"
+ },
+ "law_national_bank_desc": {
+  "en": "The National Bank oversees the country's monetary policy and the [concept_banking_cycle], ensuring economic stability and [concept_financial_regulation].",
+  "ko": "국립은행은 국가의 통화 정책과 [concept_banking_cycle]을 감독하여 경제 안정과 [concept_financial_regulation]를 보장합니다."
+ },
+ "law_national_quotas": {
+  "en": "National Quotas",
+  "ko": "국가별 할당제"
+ },
+ "law_national_quotas_desc": {
+  "en": "Each nation is given a yearly share of places, reckoned from how many of its people already live among us. Those closest to us have places to spare, and the rest wait years for a number.",
+  "ko": "나라마다 이미 우리 사이에 사는 자국 출신 인구에 따라 산정한 연간 정원이 주어집니다. 우리와 가까운 나라는 자리가 남고, 나머지는 번호를 받으려 몇 년을 기다립니다."
+ },
+ "law_natural_form": {
+  "en": "Natural Form",
+  "ko": "자연 형태"
+ },
+ "law_natural_form_desc": {
+  "en": "The law makes no room for changing a body for its own sake. Surgery and gene therapy are for the sick and the injured, and a body is expected to look as it was born. Those who want more must go abroad, or to the back-street clinics.",
+  "ko": "법은 몸 그 자체를 위해 몸을 바꾸는 일을 허용하지 않습니다. 수술과 유전자 치료는 병자와 부상자를 위한 것이며, 몸은 타고난 모습이어야 합니다. 더 원하는 사람은 외국이나 뒷골목 의원으로 가야 합니다."
+ },
+ "law_neocameralism": {
+  "en": "Neocameralism",
+  "ko": "신관방주의"
+ },
+ "law_neocameralism_desc": {
+  "en": "A political system where the state is organized as a joint-stock corporation, with shareholders having control over government functions and policies.",
+  "ko": "국가가 주식회사처럼 조직되고 주주가 정부의 기능과 정책을 통제하는 정치 체제입니다."
+ },
+ "law_neocolonialism": {
+  "en": "Neocolonialism",
+  "ko": "신식민주의"
+ },
+ "law_neocolonialism_desc": {
+  "en": "A [concept_decolonization_system]-era form of indirect control and exploitation where powerful nations or corporations exert influence over less developed countries, often through economic, political, or cultural means.",
+  "ko": "강대한 국가나 기업이 경제적, 정치적, 문화적 수단으로 저개발국에 영향력을 행사하는, [concept_decolonization_system] 시대의 간접 지배와 착취 형태입니다."
+ },
+ "law_net_neutrality": {
+  "en": "Net Neutrality",
+  "ko": "망 중립성"
+ },
+ "law_net_neutrality_desc": {
+  "en": "All internet data must be treated equally, preventing service providers from creating 'fast lanes' for preferred content.",
+  "ko": "모든 인터넷 데이터는 동등하게 취급되어야 하며, 서비스 제공자가 특정 콘텐츠를 위한 '고속 차선'을 만들지 못하게 합니다."
+ },
+ "law_no_augmentation": {
+  "en": "No Augmentation",
+  "ko": "증강 금지"
+ },
+ "law_no_augmentation_desc": {
+  "en": "[concept_human_augmentation_system] technologies mostly do not exist or are in their infancy. No augmentations have been allowed to market and society has not yet addressed the ethical, legal, and social implications of human modification.",
+  "ko": "[concept_human_augmentation_system] 기술은 대부분 존재하지 않거나 초기 단계입니다. 어떤 증강도 시판이 허용되지 않았으며, 사회는 인간 개조의 윤리적, 법적, 사회적 함의를 아직 다루지 않았습니다."
+ },
+ "law_no_campaign_finance_laws": {
+  "en": "No Campaign Finance Laws",
+  "ko": "선거 자금법 없음"
+ },
+ "law_no_campaign_finance_laws_desc": {
+  "en": "The state does not regulate political donations, as no formal elections take place.",
+  "ko": "정식 선거가 치러지지 않으므로 국가는 정치 기부를 규제하지 않습니다."
+ },
+ "law_no_frontier_ai_policy": {
+  "en": "No Frontier AI Policy",
+  "ko": "첨단 AI 정책 없음"
+ },
+ "law_no_frontier_ai_policy_closed_tt": {
+  "en": "Only before $ai_agents$: once machines act on their own, the frontier has to be governed",
+  "ko": "$ai_agents$ 이전에만 가능: 기계가 스스로 행동하기 시작하면 첨단 영역을 관리해야 함"
+ },
+ "law_no_frontier_ai_policy_desc": {
+  "en": "No machine yet acts on its own, so there is no frontier to govern. The question waits on the technology.",
+  "ko": "아직 스스로 행동하는 기계가 없으므로 관리할 첨단 영역도 없습니다. 이 문제는 기술의 발전을 기다립니다."
+ },
+ "law_no_internet_policy": {
+  "en": "No Internet Policy",
+  "ko": "인터넷 정책 없음"
+ },
+ "law_no_internet_policy_desc": {
+  "en": "The state has no policy regarding the governance of global digital networks.",
+  "ko": "국가는 세계 디지털 통신망의 관리에 관한 정책이 없습니다."
+ },
+ "law_no_ip_protection": {
+  "en": "Minimal IP Protection",
+  "ko": "최소한의 지식재산 보호"
+ },
+ "law_no_ip_protection_desc": {
+  "en": "Patents, copyrights and trademarks are weak or absent. Terms are short, registration is costly and the courts seldom act on infringement, so what one firm invents or publishes, its rivals copy freely.",
+  "ko": "특허, 저작권, 상표 보호가 약하거나 없습니다. 보호 기간은 짧고 등록 비용은 비싸며 법원은 침해에 좀처럼 나서지 않아, 한 회사가 발명하거나 출판한 것을 경쟁사가 마음대로 베낍니다."
+ },
+ "law_no_ministry_of_commerce": {
+  "en": "No Ministry of Commerce",
+  "ko": "상무부 없음"
+ },
+ "law_no_ministry_of_commerce_desc": {
+  "en": "We have no Ministry of Commerce.",
+  "ko": "상무부가 없습니다."
+ },
+ "law_no_ministry_of_consumer_protection": {
+  "en": "No Ministry of Consumer Protection",
+  "ko": "소비자보호부 없음"
+ },
+ "law_no_ministry_of_consumer_protection_desc": {
+  "en": "We have no Ministry of Consumer Protection.",
+  "ko": "소비자보호부가 없습니다."
+ },
+ "law_no_ministry_of_culture": {
+  "en": "No Ministry of Culture",
+  "ko": "문화부 없음"
+ },
+ "law_no_ministry_of_culture_desc": {
+  "en": "We have no Ministry of Culture.",
+  "ko": "문화부가 없습니다."
+ },
+ "law_no_ministry_of_foreign_affairs": {
+  "en": "No Ministry of Foreign Affairs",
+  "ko": "외무부 없음"
+ },
+ "law_no_ministry_of_foreign_affairs_desc": {
+  "en": "We have no Ministry of Foreign Affairs.",
+  "ko": "외무부가 없습니다."
+ },
+ "law_no_ministry_of_intelligence_and_security": {
+  "en": "No Ministry of Intelligence and Security",
+  "ko": "정보보안부 없음"
+ },
+ "law_no_ministry_of_intelligence_and_security_desc": {
+  "en": "We have no Ministry of Intelligence and Security.",
+  "ko": "정보보안부가 없습니다."
+ },
+ "law_no_ministry_of_international_aid": {
+  "en": "No Ministry of International Aid",
+  "ko": "국제원조부 없음"
+ },
+ "law_no_ministry_of_international_aid_desc": {
+  "en": "We have no Ministry of International Aid.",
+  "ko": "국제원조부가 없습니다."
+ },
+ "law_no_ministry_of_labor": {
+  "en": "No Ministry of Labor",
+  "ko": "노동부 없음"
+ },
+ "law_no_ministry_of_labor_desc": {
+  "en": "We have no Ministry of Labor.",
+  "ko": "노동부가 없습니다."
+ },
+ "law_no_ministry_of_propaganda": {
+  "en": "No Ministry of Propaganda",
+  "ko": "선전부 없음"
+ },
+ "law_no_ministry_of_propaganda_desc": {
+  "en": "We have no Ministry of Propaganda.",
+  "ko": "선전부가 없습니다."
+ },
+ "law_no_ministry_of_refugee_affairs": {
+  "en": "No Ministry of Refugee Affairs",
+  "ko": "난민부 없음"
+ },
+ "law_no_ministry_of_refugee_affairs_desc": {
+  "en": "We have no Ministry of Refugee Affairs.",
+  "ko": "난민부가 없습니다."
+ },
+ "law_no_ministry_of_religion": {
+  "en": "No Ministry of Religion",
+  "ko": "종교부 없음"
+ },
+ "law_no_ministry_of_religion_desc": {
+  "en": "We have no Ministry of Religion.",
+  "ko": "종교부가 없습니다."
+ },
+ "law_no_ministry_of_science": {
+  "en": "No Ministry of Science",
+  "ko": "과학부 없음"
+ },
+ "law_no_ministry_of_science_desc": {
+  "en": "We have no Ministry of Science.",
+  "ko": "과학부가 없습니다."
+ },
+ "law_no_ministry_of_the_environment": {
+  "en": "No Ministry of the Environment",
+  "ko": "환경부 없음"
+ },
+ "law_no_ministry_of_the_environment_desc": {
+  "en": "We have no Ministry of the Environment.",
+  "ko": "환경부가 없습니다."
+ },
+ "law_no_ministry_of_thought_control": {
+  "en": "No Ministry of Thought Control",
+  "ko": "사상통제부 없음"
+ },
+ "law_no_ministry_of_thought_control_desc": {
+  "en": "We have no Ministry of Thought Control.",
+  "ko": "사상통제부가 없습니다."
+ },
+ "law_no_ministry_of_urban_planning": {
+  "en": "No Ministry of Urban Planning",
+  "ko": "도시계획부 없음"
+ },
+ "law_no_ministry_of_urban_planning_desc": {
+  "en": "We have no Ministry of Urban Planning.",
+  "ko": "도시계획부가 없습니다."
+ },
+ "law_no_ministry_of_war": {
+  "en": "No Ministry of War",
+  "ko": "전쟁부 없음"
+ },
+ "law_no_ministry_of_war_desc": {
+  "en": "We have no Ministry of War.",
+  "ko": "전쟁부가 없습니다."
+ },
+ "law_no_national_bank": {
+  "en": "No National Bank",
+  "ko": "국립 은행 없음"
+ },
+ "law_no_national_bank_desc": {
+  "en": "We have no National Bank.",
+  "ko": "국립은행이 없습니다."
+ },
+ "law_non_inheritable_usage_rights": {
+  "en": "Possession by Use",
+  "ko": "사용 점유권"
+ },
+ "law_non_inheritable_usage_rights_desc": {
+  "en": "Land and workshops belong to those who work them, not to an owner who can bequeath them. When a holder dies, the commune that uses the holding reallocates it. Nothing passes to the state. With nothing to leave their children, families save less.",
+  "ko": "토지와 작업장은 물려줄 수 있는 소유주가 아니라 거기서 일하는 사람의 것입니다. 보유자가 죽으면 이를 쓰는 코뮌이 다시 배분합니다. 국가로 넘어가는 것은 없습니다. 자녀에게 남길 것이 없으므로 가족은 저축을 덜 합니다."
+ },
+ "law_open_government": {
+  "en": "Open Government",
+  "ko": "열린 정부"
+ },
+ "law_open_government_desc": {
+  "en": "Government operates with transparency and accountability, proactively providing public access to information, decision-making processes, and official records.",
+  "ko": "정부가 투명하고 책임 있게 운영되며, 정보와 의사 결정 과정, 공식 기록을 국민에게 적극 공개합니다."
+ },
+ "law_open_source_genetics": {
+  "en": "Open-Source Genetics",
+  "ko": "오픈 소스 유전학"
+ },
+ "law_open_source_genetics_desc": {
+  "en": "The genetic code is the shared heritage of all life. Research and modification are placed in the public domain to accelerate progress.",
+  "ko": "유전 암호는 모든 생명의 공동 유산입니다. 진보를 앞당기기 위해 연구와 개조 성과는 공공 영역에 놓입니다."
+ },
+ "law_open_source_innovation": {
+  "en": "Open Source Innovation",
+  "ko": "오픈 소스 혁신"
+ },
+ "law_open_source_innovation_desc": {
+  "en": "Patents are narrow and easily licensed. The state can compel a holder to license a medicine or a machine, software cannot be patented, and the research it funds is published openly. Copyright is protected as usual.",
+  "ko": "특허는 범위가 좁고 쉽게 실시 허락을 받을 수 있습니다. 국가는 보유자에게 의약품이나 기계의 실시 허락을 강제할 수 있고, 소프트웨어는 특허 대상이 아니며, 국가 지원 연구는 공개 발표됩니다. 저작권은 평소대로 보호됩니다."
+ },
+ "law_open_weights": {
+  "en": "Open Weights",
+  "ko": "오픈 웨이트"
+ },
+ "law_open_weights_desc": {
+  "en": "Frontier models must be published in full, for anyone to study, run and improve. Nothing at the frontier stays secret for long, here or abroad.",
+  "ko": "첨단 모델은 누구나 연구하고 실행하고 개선할 수 있도록 전부 공개해야 합니다. 국내든 국외든 첨단의 것은 오래 비밀로 남지 않습니다."
+ },
+ "law_open_weights_world_spread_tt": {
+  "en": "While we are a [concept_major_power] or greater, every country gains #v +100#! [concept_technology_spread] from $global_technological_development$, up to #v +300#! from all the countries that hold this law",
+  "ko": "우리가 [concept_major_power] 이상인 동안 모든 국가가 $global_technological_development$에서 [concept_technology_spread] #v +100#!을 얻으며, 이 법을 가진 모든 국가를 합쳐 최대 #v +300#!까지"
+ },
+ "law_partible": {
+  "en": "Customary Inheritance",
+  "ko": "관습 상속"
+ },
+ "law_partible_desc": {
+  "en": "No national rule decides who inherits: local custom does, so estates are divided in one province and kept whole in the next.",
+  "ko": "상속인을 정하는 전국 공통의 규칙이 없습니다. 지방 관습이 정하므로, 어느 지방에서는 재산이 나뉘고 다음 지방에서는 온전히 유지됩니다."
+ },
+ "law_penal_labor_camps": {
+  "en": "Penal Labor Camps",
+  "ko": "징벌 노동 수용소"
+ },
+ "law_penal_labor_camps_desc": {
+  "en": "Convicts and political prisoners serve their sentences as forced labor in state camps, digging the mines, felling the forests and working the plantations. The camps cow the opposition and pay part of their own way, but a government that runs them loses the trust of its own people.",
+  "ko": "죄수와 정치범은 국가 수용소에서 강제 노동으로 형기를 치르며, 광산을 파고 숲을 베고 대농장에서 일합니다. 수용소는 반대 세력을 위축시키고 운영비의 일부를 스스로 벌지만, 이를 운영하는 정부는 자국민의 신뢰를 잃습니다."
+ },
+ "law_population_control_measures": {
+  "en": "Population Control Measures",
+  "ko": "인구 통제 조치"
+ },
+ "law_population_control_measures_desc": {
+  "en": "The state takes direct action to manage the size and growth of its populace. These measures can range from strict limits on the number of children to state-guided eugenics programs, all in the name of the greater national good.",
+  "ko": "국가가 인구의 규모와 성장을 관리하기 위해 직접 나섭니다. 이 조치는 자녀 수의 엄격한 제한부터 국가 주도의 우생 정책까지 다양하며, 모두 더 큰 국익을 명분으로 합니다."
+ },
+ "law_post-scarcity": {
+  "en": "Post-Scarcity Economy",
+  "ko": "탈희소성 경제"
+ },
+ "law_post-scarcity_desc": {
+  "en": "In this economic model, advanced technologies and efficient resource management have achieved [concept_post_scarcity_system], making scarcity a thing of the past. All essential goods and services are readily available to every citizen, nullifying traditional economic challenges tied to supply and demand.",
+  "ko": "이 경제 모델에서는 첨단 기술과 효율적인 자원 관리로 [concept_post_scarcity_system]이 달성되어 희소성이 과거의 일이 되었습니다. 모든 필수 상품과 서비스를 누구나 손쉽게 누리며, 수요와 공급에 얽힌 전통적인 경제 문제는 사라집니다."
+ },
+ "law_prescribed_form": {
+  "en": "Prescribed Form",
+  "ko": "규정된 형태"
+ },
+ "law_prescribed_form_desc": {
+  "en": "The state decides what a citizen looks like, and the clinics that once sold change now enforce sameness. No one can be told apart by face, skin or frame, and no one may choose otherwise.",
+  "ko": "국가가 시민의 생김새를 정하며, 한때 변화를 팔던 의원들은 이제 획일성을 강제합니다. 얼굴, 피부, 체형으로는 누구도 구별할 수 없으며, 누구도 다른 선택을 할 수 없습니다."
+ },
+ "law_primogeniture": {
+  "en": "Primogeniture & Entail",
+  "ko": "장자 상속과 한사 상속"
+ },
+ "law_primogeniture_desc": {
+  "en": "The eldest son inherits the estate whole, and entail binds each heir to pass it on undivided. The great houses last for generations. The younger sons make their way in the army, the church, the colonies and the city.",
+  "ko": "장남이 재산을 통째로 물려받으며, 한정 상속에 따라 상속인마다 나누지 않고 물려주어야 합니다. 명문가는 대대로 이어집니다. 차남 이하는 군대, 교회, 식민지, 도시에서 제 길을 찾습니다."
+ },
+ "law_private_ai_labs": {
+  "en": "Private Labs",
+  "ko": "민간 연구소"
+ },
+ "law_private_ai_labs_desc": {
+  "en": "Companies race to build the most capable systems, raising capital on each new model. They move fast, and they guard their secrets only as well as a company can.",
+  "ko": "기업들이 가장 유능한 시스템을 만들려 경쟁하며, 새 모델마다 자본을 끌어모읍니다. 그들은 빠르게 움직이지만, 비밀은 회사가 할 수 있는 만큼만 지킵니다."
+ },
+ "law_private_military_contractors": {
+  "en": "Private Military Contractors",
+  "ko": "민간 군사 기업"
+ },
+ "law_private_military_contractors_desc": {
+  "en": "The state contracts private firms to wage its wars. Operations abroad gain plausible deniability and the home front tolerates protracted conflicts, but contractors are expensive, line-combat performance suffers, and reliance on mercenaries draws international suspicion.",
+  "ko": "국가가 민간 업체와 계약해 전쟁을 수행합니다. 해외 작전은 그럴듯한 부인이 가능해지고 국내는 장기전을 견디지만, 용병 업체는 비싸고 정규 전투 능력이 떨어지며, 용병 의존은 국제적 의심을 삽니다."
+ },
+ "law_private_policing": {
+  "en": "Private Policing",
+  "ko": "민영 치안"
+ },
+ "law_private_policing_desc": {
+  "en": "Licensed private firms carry out most ordinary police work, hired and directed by property owners, businesses and residents' associations, while a smaller public force backs them up. Wealthy districts are well guarded and poor ones are left to fend for themselves.",
+  "ko": "면허를 받은 민간 업체가 재산 소유자, 기업, 주민 단체에 고용되어 지시를 받으며 통상적인 치안 업무 대부분을 수행하고, 규모가 작은 공공 경찰이 뒤를 받칩니다. 부유한 지역은 잘 지켜지고 가난한 지역은 스스로 살 길을 찾아야 합니다."
+ },
+ "law_pro_capital_ministry_of_labor": {
+  "en": "Pro-Capital Ministry of Labor Established",
+  "ko": "친자본 노동부 설치"
+ },
+ "law_pro_capital_ministry_of_labor_desc": {
+  "en": "The Ministry of Labor regulates employment laws, employer rights, and labor market conditions, aiming to ensure qualified workers are trained and employed where needed.",
+  "ko": "노동부는 고용법, 고용주 권리, 노동 시장 환경을 규제하며, 필요한 곳에 자격을 갖춘 노동자가 훈련되고 고용되도록 합니다."
+ },
+ "law_pro_labor_ministry_of_labor": {
+  "en": "Pro-Labor Ministry of Labor Established",
+  "ko": "친노동 노동부 설치"
+ },
+ "law_pro_labor_ministry_of_labor_desc": {
+  "en": "The Ministry of Labor regulates employment laws, worker rights, and labor market conditions, aiming to ensure qualified workers are trained and employed where needed.",
+  "ko": "노동부는 고용법, 노동자 권리, 노동 시장 환경을 규제하며, 필요한 곳에 자격을 갖춘 노동자가 훈련되고 고용되도록 합니다."
+ },
+ "law_pro_natalist_subsidies": {
+  "en": "Pro-Natalist Policy",
+  "ko": "출산 장려 정책"
+ },
+ "law_pro_natalist_subsidies_desc": {
+  "en": "Through propaganda, incentives, or even coercion, this policy encourages higher birthrates.",
+  "ko": "선전과 유인책, 때로는 강압까지 동원해 출산율을 높이는 정책입니다."
+ },
+ "law_protected_class": {
+  "en": "Protected Class",
+  "ko": "보호 계층"
+ },
+ "law_protected_class_desc": {
+  "en": "[concept_discrimination] on the basis of gender is prohibited by law, and individuals are protected from unfair treatment or bias based on gender.",
+  "ko": "성별에 따른 [concept_discrimination]이 법으로 금지되며, 개인은 성별에 근거한 부당한 대우나 편견으로부터 보호받습니다."
+ },
+ "law_prudential_narrow_banking": {
+  "en": "Prudential / Narrow Banking",
+  "ko": "건전성 / 내로 뱅킹"
+ },
+ "law_prudential_narrow_banking_desc": {
+  "en": "Commercial deposits are walled off from speculation. Banks can lend only against safe assets, capping crashes and volatility at the cost of slower capital formation - capitalists have less room to take risks.",
+  "ko": "상업 예금은 투기와 차단됩니다. 은행은 안전 자산을 담보로만 대출할 수 있어 붕괴와 변동성을 억제하지만, 자본 형성이 느려지고 자본가가 위험을 감수할 여지가 줄어듭니다."
+ },
+ "law_publicly_funded_elections": {
+  "en": "Publicly Funded Elections",
+  "ko": "선거 공영제"
+ },
+ "law_publicly_funded_elections_desc": {
+  "en": "The state provides funding for political campaigns to create a level playing field, paid for by the taxpayer.",
+  "ko": "국가가 공정한 경쟁의 장을 만들기 위해 납세자의 돈으로 선거 운동 자금을 지원합니다."
+ },
+ "law_punishment_focused_criminal_justice": {
+  "en": "Punishment-Focused Criminal Justice",
+  "ko": "처벌 중심 형사 사법"
+ },
+ "law_punishment_focused_criminal_justice_desc": {
+  "en": "A criminal justice system that emphasizes punishment and retribution, with a focus on deterrence and incapacitation.",
+  "ko": "처벌과 응보를 중시하며 억제와 격리에 초점을 둔 형사 사법 체계입니다."
+ },
+ "law_regulated_augmentation_market": {
+  "en": "Regulated Augmentation Market",
+  "ko": "규제된 증강 시장"
+ },
+ "law_regulated_augmentation_market_desc": {
+  "en": "[concept_human_augmentation_system] is legal and regulated by the government, with strict controls on safety, ethical considerations, and distribution. Access to augmentation technologies is limited by factors such as affordability or [concept_pop_qualifications].",
+  "ko": "[concept_human_augmentation_system]은 합법이며 정부의 규제를 받고, 안전, 윤리, 유통이 엄격히 관리됩니다. 증강 기술의 이용은 비용 부담 능력이나 [concept_pop_qualifications] 같은 요인에 제한됩니다."
+ },
+ "law_regulated_utilities": {
+  "en": "Regulated Utilities",
+  "ko": "규제 공익사업"
+ },
+ "law_regulated_utilities_desc": {
+  "en": "Network industries are treated as natural monopolies or unbundled ‘pipes.’ Access, rates, and interconnection are set by regulators to ensure fair, reliable service.",
+  "ko": "망 산업은 자연 독점 또는 분리된 '관로'로 취급됩니다. 규제 기관이 공정하고 안정적인 서비스를 위해 접속, 요금, 상호 연결을 정합니다."
+ },
+ "law_rehabilitation_focused_criminal_justice": {
+  "en": "Rehabilitation-Focused Criminal Justice",
+  "ko": "교화 중심 형사 사법"
+ },
+ "law_rehabilitation_focused_criminal_justice_desc": {
+  "en": "A criminal justice system that emphasizes rehabilitation and reintegration of offenders into society.",
+  "ko": "범죄자의 교화와 사회 복귀를 중시하는 형사 사법 체계입니다."
+ },
+ "law_religious_courts": {
+  "en": "Religious Courts",
+  "ko": "종교 법원"
+ },
+ "law_religious_courts_desc": {
+  "en": "Clerical judges apply religious law to most disputes, beside whatever the ruler decrees. They answer to the faith rather than to the state. Should the state separate itself from religion, state courts replace them.",
+  "ko": "성직자 판사가 통치자의 포고와 함께 대부분의 분쟁에 종교법을 적용합니다. 그들은 국가가 아닌 신앙에 책임을 집니다. 국가가 종교에서 분리되면 국가 법원이 이를 대체합니다."
+ },
+ "law_restorative_justice": {
+  "en": "Restorative Justice",
+  "ko": "회복적 사법"
+ },
+ "law_restorative_justice_desc": {
+  "en": "A criminal justice system that focuses on repairing harm caused by criminal behavior.",
+  "ko": "범죄 행위로 생긴 피해의 회복에 초점을 둔 형사 사법 체계입니다."
+ },
+ "law_robot_tax": {
+  "en": "Robot Tax",
+  "ko": "로봇세"
+ },
+ "law_robot_tax_desc": {
+  "en": "A machine that does a worker's job pays toward the state the worker once paid for. The robots stay at their posts, and their owners pay for the privilege.",
+  "ko": "노동자의 일을 하는 기계는 그 노동자가 한때 냈던 몫을 국가에 냅니다. 로봇은 자리를 지키고, 소유주는 그 특권의 값을 치릅니다."
+ },
+ "law_selective_immigration": {
+  "en": "Selective Immigration",
+  "ko": "선별 이민"
+ },
+ "law_selective_immigration_desc": {
+  "en": "Those who wish to settle must apply. Officials score each application on schooling, trade and language, and admit those with the most points.",
+  "ko": "정착을 원하는 사람은 신청해야 합니다. 관리는 학력, 직업, 언어로 각 신청서에 점수를 매겨 점수가 가장 높은 사람을 받아들입니다."
+ },
+ "law_state_ai_monopoly": {
+  "en": "State Monopoly",
+  "ko": "국가 독점"
+ },
+ "law_state_ai_monopoly_desc": {
+  "en": "Only the state may build at the frontier. Its laboratories sit behind security clearances, and their systems serve the government and the armed forces first.",
+  "ko": "국가만이 첨단 영역을 개발할 수 있습니다. 국가 연구소는 보안 허가의 장벽 뒤에 있으며, 그 시스템은 정부와 군을 먼저 섬깁니다."
+ },
+ "law_state_controlled_internet": {
+  "en": "State-Controlled Internet",
+  "ko": "국가 통제 인터넷"
+ },
+ "law_state_controlled_internet_desc": {
+  "en": "The state heavily monitors, censors, and controls all internet traffic within its borders.",
+  "ko": "국가가 국경 안의 모든 인터넷 통신을 철저히 감시, 검열, 통제합니다."
+ },
+ "law_state_eugenics_program": {
+  "en": "State Eugenics Program",
+  "ko": "국가 우생학 프로그램"
+ },
+ "law_state_eugenics_program_desc": {
+  "en": "Heredity becomes a matter of state. Officials screen the population for 'fitness', decide who may marry and bear children, and, as the science allows, direct the evolution of the populace itself.",
+  "ko": "유전이 국가의 일이 됩니다. 관리는 '적합성'을 가려 국민을 심사하고, 누가 결혼해 아이를 낳을 수 있는지 정하며, 과학이 허락하는 대로 국민의 진화 자체를 이끕니다."
+ },
+ "law_state_intellectual_property": {
+  "en": "State Intellectual Property",
+  "ko": "국가 지식재산"
+ },
+ "law_state_intellectual_property_desc": {
+  "en": "Patents, copyrights, and industrial designs are owned by the state and licensed freely to domestic firms. Foreign access is gated and expensive. State research bureaus coordinate where private R&D would otherwise duplicate effort, but the apparatus consumes administrative capacity and starves the capitalist [concept_investment_pool] of monopoly rents.",
+  "ko": "특허, 저작권, 산업 디자인은 국가 소유이며 국내 기업에는 자유롭게 허락됩니다. 외국의 이용은 제한되고 비쌉니다. 국가 연구국은 민간 연구 개발이 중복될 일을 조율하지만, 이 기관은 행정 역량을 잡아먹고 자본가의 [concept_investment_pool]에서 독점 이윤을 빼앗습니다."
+ },
+ "law_state_led_language_reform": {
+  "en": "State-Led Language Reform",
+  "ko": "국가 주도 언어 개혁"
+ },
+ "law_state_led_language_reform_desc": {
+  "en": "Script changes, orthographic simplification, standard grammar, and terminology planning are mandated and funded to modernize [concept_literacy]-or to revive an ancestral or constructed language.",
+  "ko": "[concept_literacy]를 현대화하거나 조상의 언어 또는 인공어를 되살리기 위해 문자 개혁, 정서법 간소화, 표준 문법, 용어 정비를 의무화하고 재정을 지원합니다."
+ },
+ "law_state_owned_banking": {
+  "en": "State-Owned Banking",
+  "ko": "국영 은행업"
+ },
+ "law_state_owned_banking_desc": {
+  "en": "Private banks have been dissolved or absorbed. All credit allocation is conducted by state-owned institutions answering to the central plan. The cycle of speculative excess and crash is replaced with the steady drumbeat of administrative capacity, but capitalist investment dries up.",
+  "ko": "민간 은행은 해산되거나 흡수되었습니다. 모든 신용 배분은 중앙 계획에 책임지는 국영 기관이 맡습니다. 투기 과열과 붕괴의 순환은 행정력의 꾸준한 북소리로 바뀌지만, 자본가의 투자는 말라붙습니다."
+ },
+ "law_state_secrets": {
+  "en": "State Secrets",
+  "ko": "국가 기밀"
+ },
+ "law_state_secrets_desc": {
+  "en": "Government information is classified as state secrets, with strict controls on access and dissemination. Unauthorized disclosure of state secrets is a criminal offense.",
+  "ko": "정부 정보는 국가 기밀로 분류되며, 접근과 유포가 엄격히 통제됩니다. 국가 기밀의 무단 공개는 범죄입니다."
+ },
+ "law_state_sponsored_family_planning": {
+  "en": "State-Sponsored Family Planning",
+  "ko": "국가 지원 가족 계획"
+ },
+ "law_state_sponsored_family_planning_desc": {
+  "en": "Empowering citizens with the knowledge and means to choose the size of their own family is a hallmark of a modern, healthy society. The state provides education and access to contraception to manage population growth.",
+  "ko": "시민에게 가족의 크기를 스스로 정할 지식과 수단을 주는 것은 현대적이고 건강한 사회의 특징입니다. 국가는 인구 성장을 관리하기 위해 교육과 피임 수단을 제공합니다."
+ },
+ "law_state_universal_heir": {
+  "en": "State as Universal Heir",
+  "ko": "국가 포괄 상속"
+ },
+ "law_state_universal_heir_desc": {
+  "en": "Private property ends with its owner's life: estates pass to the state, which administers them for the nation. With nothing to leave their children, families save less.",
+  "ko": "사유 재산은 소유주의 생과 함께 끝납니다. 상속 재산은 국가로 넘어가 국가가 국민을 위해 관리합니다. 자녀에게 남길 것이 없으므로 가족은 저축을 덜 합니다."
+ },
+ "law_statutory_courts": {
+  "en": "Statutory Courts",
+  "ko": "제정법 법원"
+ },
+ "law_statutory_courts_desc": {
+  "en": "Judges hold office for life or by career and cannot be dismissed for their rulings, but they apply the law as written. Whoever makes the law, a parliament or a king in council, has the last word: no court can strike it down.",
+  "ko": "판사는 종신 또는 직업 관료로 재직하며 판결을 이유로 해임될 수 없지만, 법을 쓰인 대로 적용합니다. 의회든 자문회의를 거친 국왕이든 법을 만드는 자가 최종 결정권을 가지며, 어떤 법원도 이를 무효로 할 수 없습니다."
+ },
+ "law_strict_ip_protection": {
+  "en": "Strict IP Protection",
+  "ko": "엄격한 지식재산 보호"
+ },
+ "law_strict_ip_protection_desc": {
+  "en": "Intellectual property protection is heavily enforced, with extended durations for patents, copyrights, and trademarks. Infringement penalties are severe, prioritizing creator rights and revenue over collaboration and innovation.",
+  "ko": "특허, 저작권, 상표의 보호 기간을 늘리고 지식재산 보호를 강력히 집행합니다. 침해 처벌은 가혹하며, 협력과 혁신보다 창작자의 권리와 수익을 우선합니다."
+ },
+ "law_strong_privacy_rights": {
+  "en": "Strong Privacy Rights",
+  "ko": "강력한 사생활권"
+ },
+ "law_strong_privacy_rights_desc": {
+  "en": "Privacy rights are enshrined in the constitution or equivalent legal framework. Extensive laws protect personal privacy in both physical and digital realms, with strict [concept_digital_rights_system] laws and robust enforcement mechanisms.",
+  "ko": "사생활권이 헌법 또는 그에 준하는 법 체계에 명시됩니다. 광범위한 법이 현실과 디지털 양쪽에서 개인의 사생활을 보호하며, 엄격한 [concept_digital_rights_system] 법과 강력한 집행 장치가 있습니다."
+ },
+ "law_total_war": {
+  "en": "Total War",
+  "ko": "총력전"
+ },
+ "law_total_war_desc": {
+  "en": "No restrictions on warfare. The whole population and economy are mobilized, and enemy civilians and civilian [concept_infrastructure] are legitimate targets. Our armies hit harder and lay waste to what they occupy, and the home front shrugs off its losses, but the world sees a nation that answers to no rules.",
+  "ko": "전쟁에 아무 제한이 없습니다. 인구와 경제 전체가 동원되고, 적의 민간인과 민간 [concept_infrastructure]도 정당한 표적입니다. 우리 군은 더 세게 때리고 점령지를 초토화하며 국내는 손실을 아랑곳하지 않지만, 세계는 어떤 규칙에도 얽매이지 않는 나라를 보게 됩니다."
+ },
+ "law_traditional_family_structure": {
+  "en": "Traditional Family Structure",
+  "ko": "전통적 가족 구조"
+ },
+ "law_traditional_family_structure_desc": {
+  "en": "The nuclear family is the natural bedrock of society. The state's role is not to interfere, but to uphold this institution through its example and other laws.",
+  "ko": "핵가족은 사회의 자연스러운 토대입니다. 국가의 역할은 간섭이 아니라 본보기와 다른 법들로 이 제도를 지키는 것입니다."
+ },
+ "law_traditional_heredity": {
+  "en": "Traditional Heredity",
+  "ko": "전통적 세습"
+ },
+ "law_traditional_heredity_desc": {
+  "en": "An individual's traits are determined by their lineage and divine will. The concept of altering this inheritance is not a matter for state legislation.",
+  "ko": "개인의 특성은 혈통과 신의 뜻에 따라 정해집니다. 이 유전을 바꾼다는 생각은 국가 입법의 대상이 아닙니다."
+ },
+ "law_traditional_ip_protection": {
+  "en": "Traditional IP Protection",
+  "ko": "전통적 지식재산 보호"
+ },
+ "law_traditional_ip_protection_desc": {
+  "en": "Intellectual property is protected under a traditional system, with patents, copyrights, and trademarks offering exclusive rights to creators for a limited time. Enforcement and infringement penalties are moderate, balancing protection with innovation.",
+  "ko": "지식재산은 전통적인 제도로 보호되며, 특허, 저작권, 상표가 창작자에게 한정된 기간 동안 독점권을 줍니다. 집행과 침해 처벌은 온건하여 보호와 혁신의 균형을 맞춥니다."
+ },
+ "law_traditional_rules_of_war": {
+  "en": "Traditional Rules of War",
+  "ko": "전통적 전쟁 규칙"
+ },
+ "law_traditional_rules_of_war_desc": {
+  "en": "War is the business of armies and is fought by custom: chivalry, just war theory and the soldier's code of honor. Nothing is forbidden and nothing is promised to other nations, and an officer corps raised on the code holds steady under fire and learns fast.",
+  "ko": "전쟁은 군대의 일이며 기사도, 정의로운 전쟁 이론, 군인의 명예 규범 같은 관습에 따라 치러집니다. 아무것도 금지되지 않고 타국에 약속하는 것도 없으며, 규범 속에서 자란 장교단은 포화 속에서도 버티고 빠르게 배웁니다."
+ },
+ "law_trust_busting": {
+  "en": "Antitrust Enforcement",
+  "ko": "반독점 집행"
+ },
+ "law_trust_busting_desc": {
+  "en": "Courts police cartels and abusive conduct, scrutinizing mergers case-by-case. Collusion is deterred while scale economies are preserved where lawful.",
+  "ko": "법원이 카르텔과 남용 행위를 단속하며, 합병을 사안별로 심사합니다. 담합은 억제되고, 합법적인 곳에서는 규모의 경제가 유지됩니다."
+ },
+ "law_ubiquitous_translation": {
+  "en": "Ubiquitous Translation",
+  "ko": "보편 번역"
+ },
+ "law_ubiquitous_translation_desc": {
+  "en": "Machine and institutional translation remove most language barriers. Services must accommodate any language, shifting policy from [concept_assimilation] to seamless access.",
+  "ko": "기계 번역과 기관 번역이 대부분의 언어 장벽을 없앱니다. 서비스는 어떤 언어든 수용해야 하며, 정책의 초점은 [concept_assimilation]에서 원활한 접근으로 옮겨 갑니다."
+ },
+ "law_unitary_state": {
+  "en": "Unitary State",
+  "ko": "단일 국가"
+ },
+ "law_unitary_state_desc": {
+  "en": "All administrative power is concentrated in the hands of the central government.",
+  "ko": "모든 행정 권력이 중앙 정부에 집중됩니다."
+ },
+ "law_universal_banking_light_prudence": {
+  "en": "Universal Banking (Light Prudence)",
+  "ko": "종합 금융 (느슨한 건전성 규제)"
+ },
+ "law_universal_banking_light_prudence_desc": {
+  "en": "Large, diversified banks face limited prudential rules. Authorities can temper exuberance but lack a full central bank toolkit.",
+  "ko": "대형 복합 은행은 제한적인 건전성 규제만 받습니다. 당국은 과열을 누그러뜨릴 수 있지만 온전한 중앙은행 수단은 없습니다."
+ },
+ "law_universal_basic_income": {
+  "en": "Universal Basic Income",
+  "ko": "보편적 기본소득"
+ },
+ "law_universal_basic_income_desc": {
+  "en": "A [concept_post_scarcity_system] policy providing a guaranteed, unconditional income is provided to all citizens, regardless of employment status, wealth, or other factors. This financial safety net aims to reduce poverty, stimulate economic growth, and support individual freedom and well-being.",
+  "ko": "고용 상태, 재산 등과 관계없이 모든 시민에게 조건 없는 소득을 보장하는 [concept_post_scarcity_system] 정책입니다. 이 재정 안전망은 빈곤을 줄이고, 경제 성장을 자극하며, 개인의 자유와 복지를 뒷받침하는 것을 목표로 합니다."
+ },
+ "law_unregulated_banking": {
+  "en": "Unregulated Banking",
+  "ko": "무규제 은행업"
+ },
+ "law_unregulated_banking_desc": {
+  "en": "Banks operate freely with minimal oversight. Credit flows cheaply - until it doesn’t. The state has no formal tools to stabilize the cycle.",
+  "ko": "은행은 최소한의 감독만 받으며 자유롭게 영업합니다. 신용은 값싸게 흐릅니다. 멈추기 전까지는. 국가에는 경기 순환을 안정시킬 공식 수단이 없습니다."
+ },
+ "law_unregulated_donations": {
+  "en": "Unregulated Donations",
+  "ko": "무규제 기부"
+ },
+ "law_unregulated_donations_desc": {
+  "en": "Wealthy individuals and corporations are free to donate unlimited funds to political campaigns, ensuring their voices are heard.",
+  "ko": "부유한 개인과 기업은 선거 운동에 무제한으로 자유롭게 기부할 수 있어, 그들의 목소리가 확실히 전달됩니다."
+ },
+ "law_unregulated_internet": {
+  "en": "Unregulated Internet",
+  "ko": "무규제 인터넷"
+ },
+ "law_unregulated_internet_desc": {
+  "en": "The internet is a free and open frontier of information and commerce.",
+  "ko": "인터넷은 정보와 상업의 자유롭고 열린 변경입니다."
+ },
+ "law_unrestricted_augmentation": {
+  "en": "Unrestricted Augmentation",
+  "ko": "무제한 증강"
+ },
+ "law_unrestricted_augmentation_desc": {
+  "en": "[concept_human_augmentation_system] is unregulated, allowing for open development, distribution, and use of enhancement technologies. This fosters rapid advancements but may result in significant ethical, social, and safety concerns.",
+  "ko": "[concept_human_augmentation_system]은 규제를 받지 않아 향상 기술의 개발, 유통, 사용이 자유롭습니다. 빠른 발전을 이끌지만 심각한 윤리적, 사회적, 안전 문제를 낳을 수 있습니다."
+ },
+ "law_unrestricted_automation": {
+  "en": "Unrestricted Automation",
+  "ko": "무제한 자동화"
+ },
+ "law_unrestricted_automation_desc": {
+  "en": "Owners put machines to work wherever they pay, and keep what the machines make.",
+  "ko": "소유주는 이익이 되는 곳이면 어디든 기계를 투입하고, 기계가 만든 것을 가져갑니다."
+ },
+ "law_unrestricted_extraction": {
+  "en": "Unrestricted Extraction",
+  "ko": "무제한 채굴"
+ },
+ "law_unrestricted_extraction_desc": {
+  "en": "Coal mines, oil rigs and power plants are built, expanded and kept as their owners see fit.",
+  "ko": "석탄 광산, 석유 채굴지, 발전소는 소유주의 뜻대로 건설되고 확장되고 유지됩니다."
+ },
+ "law_war_crimes_forbidden": {
+  "en": "War Crimes Forbidden",
+  "ko": "전쟁 범죄 금지"
+ },
+ "law_war_crimes_forbidden_desc": {
+  "en": "The laws and customs of war are codified, from the treatment of prisoners to the conduct of a military occupation, and their violation becomes a war crime with individual responsibility. Territory taken under these rules is held with less damage and less bitterness.",
+  "ko": "포로 대우부터 군사 점령 수행까지 전쟁의 법과 관습이 성문화되며, 위반은 개인이 책임지는 전쟁 범죄가 됩니다. 이 규칙 아래 점령한 영토는 피해와 원한이 덜합니다."
+ },
+ "lawgroup_LGBTQ_rights": {
+  "en": "LGBTQ+ Rights",
+  "ko": "LGBTQ+ 권리"
+ },
+ "lawgroup_LGBTQ_rights_desc": {
+  "en": "The extent to which [concept_lgbtq_rights_movement] rights are recognized, protected, and supported in society.",
+  "ko": "사회에서 [concept_lgbtq_rights_movement] 권리가 인정, 보호, 지지되는 정도입니다."
+ },
+ "lawgroup_antitrust": {
+  "en": "Antitrust & Market Structure",
+  "ko": "반독점 및 시장 구조"
+ },
+ "lawgroup_antitrust_desc": {
+  "en": "Regulates market concentration, monopolies, mergers, and access to essential networks, balancing scale with contestability and consumer welfare.",
+  "ko": "시장 집중, 독점, 합병, 필수 망 접근을 규제하여 규모와 경쟁 가능성, 소비자 후생의 균형을 맞춥니다."
+ },
+ "lawgroup_automation_policy": {
+  "en": "Automation Policy",
+  "ko": "자동화 정책"
+ },
+ "lawgroup_automation_policy_desc": {
+  "en": "Whether robots and AI may do the work people did, and who gains when they do. [GetLawType('law_robot_tax').GetName] and [GetLawType('law_automation_dividend').GetName] scale with our automated share, now #v [GetPlayer.MakeScope.ScriptValue('te_ap_share_display')|%0]#!: the part of our automatable building levels that run a robotic or AI-managed [concept_production_method]. Under [GetLawType('law_unrestricted_automation').GetName], buildings that switch to those methods while people are out of work displace workers. Under [GetLawType('law_robot_tax').GetName], half as many are displaced. $te_automation_displacement$ stands at #v [GetPlayer.MakeScope.ScriptValue('te_ap_disp_pool_display')|1]#! points now.",
+  "ko": "로봇과 AI가 사람이 하던 일을 해도 되는지, 그럴 때 누가 이득을 보는지를 정합니다. [GetLawType('law_robot_tax').GetName]와 [GetLawType('law_automation_dividend').GetName]은 현재 #v [GetPlayer.MakeScope.ScriptValue('te_ap_share_display')|%0]#!인 자동화 비율에 비례합니다. 이는 자동화할 수 있는 건물 단계 중 로봇 또는 AI 관리 [concept_production_method]을 가동하는 비율입니다. [GetLawType('law_unrestricted_automation').GetName]에서는 실업자가 있는 동안 해당 방식으로 전환하는 건물이 노동자를 실직시킵니다. [GetLawType('law_robot_tax').GetName]에서는 실직이 절반입니다. $te_automation_displacement$ 수치는 현재 #v [GetPlayer.MakeScope.ScriptValue('te_ap_disp_pool_display')|1]#!포인트입니다."
+ },
+ "lawgroup_bodily_autonomy": {
+  "en": "Bodily Autonomy",
+  "ko": "신체 자기 결정권"
+ },
+ "lawgroup_bodily_autonomy_desc": {
+  "en": "How far people may change the way their bodies look, from skin and sex characteristics to fur and tails. At the far end, the question is whether a change may be passed on to children, who are then born citizens in a body of their own. What a body can do is a separate question, for the [concept_human_augmentation_system] laws.",
+  "ko": "피부와 성적 특징부터 털과 꼬리까지, 사람이 몸의 생김새를 어디까지 바꿀 수 있는지를 정합니다. 그 끝에는 변화를 자녀에게 물려주어 아이가 자신만의 몸을 지닌 시민으로 태어날 수 있는가라는 물음이 있습니다. 몸이 무엇을 할 수 있는지는 [concept_human_augmentation_system] 법이 다루는 별개의 문제입니다."
+ },
+ "lawgroup_capture_standard": {
+  "en": "Capture Standard",
+  "ko": "탄소 포집 기준"
+ },
+ "lawgroup_capture_standard_desc": {
+  "en": "How much of their carbon the country's coal- and oil-burning sources must capture. Set from the Mitigation Policies of the Global Warming journal entry.",
+  "ko": "국가의 석탄 및 석유 연소 배출원이 탄소를 얼마나 포집해야 하는지 정합니다. 지구 온난화 일지 항목의 완화 정책에서 설정합니다."
+ },
+ "lawgroup_criminal_justice": {
+  "en": "Criminal Justice",
+  "ko": "형사 사법"
+ },
+ "lawgroup_criminal_justice_desc": {
+  "en": "The form and function of the criminal justice system: what follows a conviction, and how offenders are punished or rehabilitated.",
+  "ko": "형사 사법 체계의 형태와 기능입니다. 유죄 판결 뒤에 무엇이 따르며 범죄자를 어떻게 처벌하거나 교화하는지를 정합니다."
+ },
+ "lawgroup_electoral_finance": {
+  "en": "Electoral Finance",
+  "ko": "선거 자금"
+ },
+ "lawgroup_electoral_finance_desc": {
+  "en": "Regulates the influence of money in political campaigns.",
+  "ko": "선거 운동에서 돈이 미치는 영향을 규제합니다."
+ },
+ "lawgroup_family_reproductive_policy": {
+  "en": "Family & Reproductive Policy",
+  "ko": "가족 및 출산 정책"
+ },
+ "lawgroup_family_reproductive_policy_desc": {
+  "en": "Determines the state's role in defining the family structure and influencing the procreation of its populace.",
+  "ko": "가족 구조를 규정하고 국민의 출산에 영향을 미치는 데 있어 국가의 역할을 정합니다."
+ },
+ "lawgroup_financial_regulation": {
+  "en": "Financial Regulation",
+  "ko": "금융 규제"
+ },
+ "lawgroup_financial_regulation_desc": {
+  "en": "Governs the behavior of banks and financial institutions, regulating the [concept_banking_cycle] and [concept_financial_regulation].",
+  "ko": "은행과 금융 기관의 행동을 관리하며, [concept_banking_cycle]과 [concept_financial_regulation]를 규제합니다."
+ },
+ "lawgroup_frontier_ai_control": {
+  "en": "Frontier AI Control",
+  "ko": "첨단 AI 통제"
+ },
+ "lawgroup_frontier_ai_control_desc": {
+  "en": "Who may build the most capable artificial intelligence systems, who may see how they work, and who answers for what they do.",
+  "ko": "누가 가장 유능한 인공지능 시스템을 만들 수 있고, 누가 그 작동 방식을 볼 수 있으며, 누가 그 행위에 책임지는지를 정합니다."
+ },
+ "lawgroup_genetic_rights": {
+  "en": "Genetic Rights",
+  "ko": "유전적 권리"
+ },
+ "lawgroup_genetic_rights_desc": {
+  "en": "Governs heredity: whether the state may decide who bears children, and who may engineer the genes of flora, fauna and humanity itself.",
+  "ko": "유전을 관리합니다. 국가가 누가 아이를 낳을지 정할 수 있는지, 누가 동식물과 인류 자체의 유전자를 조작할 수 있는지를 정합니다."
+ },
+ "lawgroup_human_augmentation": {
+  "en": "Human Augmentation",
+  "ko": "인간 증강"
+ },
+ "lawgroup_human_augmentation_desc": {
+  "en": "The extent to which [concept_human_augmentation_system] rights and regulations, through genetics, mechanical augmentation, or other means, are recognized and managed in society.",
+  "ko": "유전학, 기계적 증강 등의 수단을 통한 [concept_human_augmentation_system]의 권리와 규제가 사회에서 인정되고 관리되는 정도입니다."
+ },
+ "lawgroup_inheritance": {
+  "en": "Inheritance Laws",
+  "ko": "상속법"
+ },
+ "lawgroup_inheritance_desc": {
+  "en": "Who inherits an estate. The law in force and its amendments move the target the [concept_inheritance_concentration] drifts toward: now #v [GetPlayer.MakeScope.ScriptValue('te_inh_concentration_display')|0]#!, heading for #v [GetPlayer.MakeScope.ScriptValue('te_inh_concentration_target')|0]#!.",
+  "ko": "누가 재산을 상속하는지 정합니다. 시행 중인 법과 그 증보는 [concept_inheritance_concentration]이 향하는 목표치를 움직입니다. 현재 #v [GetPlayer.MakeScope.ScriptValue('te_inh_concentration_display')|0]#!이며 #v [GetPlayer.MakeScope.ScriptValue('te_inh_concentration_target')|0]#!(으)로 향하고 있습니다."
+ },
+ "lawgroup_intellectual_property": {
+  "en": "Intellectual Property",
+  "ko": "지식재산"
+ },
+ "lawgroup_intellectual_property_desc": {
+  "en": "The extent to which the creation, use, and distribution of intellectual property are regulated and protected in society.",
+  "ko": "사회에서 지식재산의 창작, 사용, 배포가 규제되고 보호되는 정도입니다."
+ },
+ "lawgroup_internet_governance": {
+  "en": "Internet Governance",
+  "ko": "인터넷 거버넌스"
+ },
+ "lawgroup_internet_governance_desc": {
+  "en": "Defines the state's control over the [concept_digital_rights_system].",
+  "ko": "[concept_digital_rights_system]에 대한 국가의 통제를 정합니다."
+ },
+ "lawgroup_judiciary": {
+  "en": "Judiciary",
+  "ko": "사법부"
+ },
+ "lawgroup_judiciary_desc": {
+  "en": "Who judges disputes and the government's own acts, how independent the judges are, and whether they can overturn the law.",
+  "ko": "분쟁과 정부의 행위를 누가 심판하고, 판사가 얼마나 독립적이며, 법을 뒤집을 수 있는지를 정합니다."
+ },
+ "lawgroup_language_policy": {
+  "en": "Language Policy",
+  "ko": "언어 정책"
+ },
+ "lawgroup_language_policy_desc": {
+  "en": "Governs the official status of languages, schooling standards, and how the state manages [concept_assimilation] and linguistic rights.",
+  "ko": "언어의 공식 지위, 교육 기준, 국가가 [concept_assimilation]와 언어권을 다루는 방식을 관리합니다."
+ },
+ "lawgroup_ministry_of_commerce": {
+  "en": "Ministry of Commerce",
+  "ko": "상무부"
+ },
+ "lawgroup_ministry_of_commerce_desc": {
+  "en": "As part of the [concept_ministry_system], the establishment of a Ministry of Commerce allows for the regulation of trade policies, economic growth, and business practices.",
+  "ko": "[concept_ministry_system]의 하나로, 상무부를 설립하면 무역 정책, 경제 성장, 사업 관행을 규제할 수 있습니다."
+ },
+ "lawgroup_ministry_of_consumer_protection": {
+  "en": "Ministry of Consumer Protection",
+  "ko": "소비자보호부"
+ },
+ "lawgroup_ministry_of_consumer_protection_desc": {
+  "en": "As part of the [concept_ministry_system], the establishment of a Ministry of Consumer Protection allows for the management of consumer rights, product safety, and fair trade practices.",
+  "ko": "[concept_ministry_system]의 하나로, 소비자보호부를 설립하면 소비자 권리, 제품 안전, 공정 거래 관행을 관리할 수 있습니다."
+ },
+ "lawgroup_ministry_of_culture": {
+  "en": "Ministry of Culture",
+  "ko": "문화부"
+ },
+ "lawgroup_ministry_of_culture_desc": {
+  "en": "As part of the [concept_ministry_system], the establishment of a Ministry of Culture allows for the promotion of national heritage, arts, and creative industries.",
+  "ko": "[concept_ministry_system]의 하나로, 문화부를 설립하면 문화유산, 예술, 창조 산업을 진흥할 수 있습니다."
+ },
+ "lawgroup_ministry_of_foreign_affairs": {
+  "en": "Ministry of Foreign Affairs",
+  "ko": "외무부"
+ },
+ "lawgroup_ministry_of_foreign_affairs_desc": {
+  "en": "As part of the [concept_ministry_system], the establishment of a Ministry of Foreign Affairs allows for the management of diplomatic relations, international treaties, and foreign policy.",
+  "ko": "[concept_ministry_system]의 하나로, 외무부를 설립하면 외교 관계, 국제 조약, 외교 정책을 관리할 수 있습니다."
+ },
+ "lawgroup_ministry_of_intelligence_and_security": {
+  "en": "Ministry of Intelligence and Security",
+  "ko": "정보보안부"
+ },
+ "lawgroup_ministry_of_intelligence_and_security_desc": {
+  "en": "As part of the [concept_ministry_system], the establishment of a Ministry of Intelligence and Security allows for the management of national security, intelligence operations, and internal stability.",
+  "ko": "[concept_ministry_system]의 하나로, 정보보안부를 설립하면 국가 안보, 정보 공작, 국내 안정을 관리할 수 있습니다."
+ },
+ "lawgroup_ministry_of_international_aid": {
+  "en": "Ministry of International Aid",
+  "ko": "국제원조부"
+ },
+ "lawgroup_ministry_of_international_aid_desc": {
+  "en": "As part of the [concept_ministry_system], the establishment of a Ministry of International Aid allows for the management of international aid efforts, humanitarian assistance, and development projects.",
+  "ko": "[concept_ministry_system]의 하나로, 국제원조부를 설립하면 국제 원조 활동, 인도적 지원, 개발 사업을 관리할 수 있습니다."
+ },
+ "lawgroup_ministry_of_labor": {
+  "en": "Ministry of Labor",
+  "ko": "노동부"
+ },
+ "lawgroup_ministry_of_labor_desc": {
+  "en": "As part of the [concept_ministry_system], the establishment of a Ministry of Labor allows for the regulation of employment laws, worker rights, and labor market conditions.",
+  "ko": "[concept_ministry_system]의 하나로, 노동부를 설립하면 고용법, 노동자 권리, 노동 시장 환경을 규제할 수 있습니다."
+ },
+ "lawgroup_ministry_of_propaganda": {
+  "en": "Ministry of Propaganda",
+  "ko": "선전부"
+ },
+ "lawgroup_ministry_of_propaganda_desc": {
+  "en": "As part of the [concept_ministry_system], the establishment of a Ministry of Propaganda allows for the management of information dissemination, public relations, and government messaging.",
+  "ko": "[concept_ministry_system]의 하나로, 선전부를 설립하면 정보 전파, 대국민 홍보, 정부 메시지를 관리할 수 있습니다."
+ },
+ "lawgroup_ministry_of_refugee_affairs": {
+  "en": "Ministry of Refugee Affairs",
+  "ko": "난민부"
+ },
+ "lawgroup_ministry_of_refugee_affairs_desc": {
+  "en": "As part of the [concept_ministry_system], the establishment of a Ministry of Refugee Affairs allows for the management of refugee policies, asylum claims, and resettlement efforts.",
+  "ko": "[concept_ministry_system]의 하나로, 난민부를 설립하면 난민 정책, 망명 신청, 재정착 사업을 관리할 수 있습니다."
+ },
+ "lawgroup_ministry_of_religion": {
+  "en": "Ministry of Religion",
+  "ko": "종교부"
+ },
+ "lawgroup_ministry_of_religion_desc": {
+  "en": "As part of the [concept_ministry_system], the establishment of a Ministry of Religion allows for the management of religious affairs, including the regulation of religious institutions and the enforcement of religious laws.",
+  "ko": "[concept_ministry_system]의 하나로, 종교부를 설립하면 종교 기관 규제와 종교법 집행을 비롯한 종교 업무를 관리할 수 있습니다."
+ },
+ "lawgroup_ministry_of_science": {
+  "en": "Ministry of Science",
+  "ko": "과학부"
+ },
+ "lawgroup_ministry_of_science_desc": {
+  "en": "As part of the [concept_ministry_system], the establishment of a Ministry of Science allows for the management of scientific research, technological development, and innovation.",
+  "ko": "[concept_ministry_system]의 하나로, 과학부를 설립하면 과학 연구, 기술 개발, 혁신을 관리할 수 있습니다."
+ },
+ "lawgroup_ministry_of_the_environment": {
+  "en": "Ministry of the Environment",
+  "ko": "환경부"
+ },
+ "lawgroup_ministry_of_the_environment_desc": {
+  "en": "As part of the [concept_ministry_system], the establishment of a Ministry of the Environment allows for the protection and conservation of natural resources, environmental policies, and sustainability efforts.",
+  "ko": "[concept_ministry_system]의 하나로, 환경부를 설립하면 천연자원의 보호와 보전, 환경 정책, 지속 가능성 사업을 추진할 수 있습니다."
+ },
+ "lawgroup_ministry_of_thought_control": {
+  "en": "Ministry of Thought Control",
+  "ko": "사상통제부"
+ },
+ "lawgroup_ministry_of_thought_control_desc": {
+  "en": "As part of the [concept_ministry_system], the establishment of a Ministry of Thought Control allows for the management of censorship, surveillance, and suppression of dissent.",
+  "ko": "[concept_ministry_system]의 하나로, 사상통제부를 설립하면 검열, 감시, 반대 의견 탄압을 관리할 수 있습니다."
+ },
+ "lawgroup_ministry_of_urban_planning": {
+  "en": "Ministry of Urban Planning",
+  "ko": "도시계획부"
+ },
+ "lawgroup_ministry_of_urban_planning_desc": {
+  "en": "As part of the [concept_ministry_system], the establishment of a Ministry of Urban Planning allows for the management of urban development, [concept_infrastructure], and land use policies.",
+  "ko": "[concept_ministry_system]의 하나로, 도시계획부를 설립하면 도시 개발, [concept_infrastructure], 토지 이용 정책을 관리할 수 있습니다."
+ },
+ "lawgroup_ministry_of_war": {
+  "en": "Ministry of War",
+  "ko": "전쟁부"
+ },
+ "lawgroup_ministry_of_war_desc": {
+  "en": "As part of the [concept_ministry_system], the establishment of a Ministry of War allows for the management of military affairs, defense strategy, and national security.",
+  "ko": "[concept_ministry_system]의 하나로, 전쟁부를 설립하면 군사 업무, 방위 전략, 국가 안보를 관리할 수 있습니다."
+ },
+ "lawgroup_minority_rights": {
+  "en": "Minority Rights",
+  "ko": "비주류 권리"
+ },
+ "lawgroup_minority_rights_desc": {
+  "en": "How the state treats its minorities, from violent persecution to preference in schooling and work.",
+  "ko": "폭력적 박해부터 교육과 일자리의 우대까지, 국가가 소수 집단을 대하는 방식입니다."
+ },
+ "lawgroup_monetary_policy": {
+  "en": "Monetary Policy",
+  "ko": "통화 정책"
+ },
+ "lawgroup_monetary_policy_desc": {
+  "en": "The form money take and the extent to which the government controls the money supply, interest rates, and inflation in the economy.",
+  "ko": "화폐의 형태, 그리고 정부가 경제의 통화량, 금리, 물가를 통제하는 정도입니다."
+ },
+ "lawgroup_national_bank": {
+  "en": "National Bank",
+  "ko": "국립은행"
+ },
+ "lawgroup_national_bank_desc": {
+  "en": "The establishment of a National Bank allows for the regulation of monetary policy, [concept_financial_regulation], and economic growth.",
+  "ko": "국립은행을 설립하면 통화 정책, [concept_financial_regulation], 경제 성장을 규제할 수 있습니다."
+ },
+ "lawgroup_privacy_rights": {
+  "en": "Privacy Rights",
+  "ko": "사생활권"
+ },
+ "lawgroup_privacy_rights_desc": {
+  "en": "The extent to which personal privacy is protected and regulated in society.",
+  "ko": "사회에서 개인의 사생활이 보호되고 규제되는 정도입니다."
+ },
+ "lawgroup_resource_transition": {
+  "en": "Resource Transition",
+  "ko": "자원 전환"
+ },
+ "lawgroup_resource_transition_desc": {
+  "en": "Whether the state lets coal mines, oil rigs and power plants keep growing, freezes them, or retires them: the [concept_fossil_transition]. Part of the [concept_ministry_system]'s environmental agenda: both restrictive laws need a Ministry of the Environment, and lapse if it is abolished.",
+  "ko": "국가가 석탄 광산, 석유 채굴지, 발전소의 성장을 허용할지, 동결할지, 퇴출할지를 정하는 [concept_fossil_transition]입니다. [concept_ministry_system]의 환경 의제에 속합니다. 두 제한 법 모두 환경부가 필요하며, 환경부가 폐지되면 효력을 잃습니다."
+ },
+ "lawgroup_right_to_information": {
+  "en": "Right to Information",
+  "ko": "정보 접근권"
+ },
+ "lawgroup_right_to_information_desc": {
+  "en": "The extent to which citizens have the right to access information held by the government and other public bodies.",
+  "ko": "시민이 정부와 기타 공공 기관이 보유한 정보에 접근할 권리를 갖는 정도입니다."
+ },
+ "lawgroup_rules_of_war": {
+  "en": "Rules of War",
+  "ko": "전쟁 규칙"
+ },
+ "lawgroup_rules_of_war_desc": {
+  "en": "The extent to which the conduct of war is regulated and governed by international laws and treaties.",
+  "ko": "전쟁 수행이 국제법과 조약으로 규제되고 관리되는 정도입니다."
+ },
+ "lawgroup_state_power": {
+  "en": "State Power",
+  "ko": "국가 권력"
+ },
+ "lawgroup_state_power_desc": {
+  "en": "Defines the distribution of power between the central government and regional administrations.",
+  "ko": "중앙 정부와 지방 행정부 사이의 권력 분배를 정합니다."
+ }
+}

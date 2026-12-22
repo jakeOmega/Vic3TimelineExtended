@@ -314,6 +314,11 @@ je_create_new_religion = {
 	scripted_button = te_cr_another_ideology
 	scripted_button = te_cr_abandon_faith
 	scripted_button = create_new_religion
+	scripted_button = te_cr_property_sell
+	scripted_button = te_cr_property_keep
+	scripted_button = te_cr_property_give
+	scripted_button = te_cr_property_leave
+	scripted_button = te_cr_sign_accord
 	scripted_button = te_cr_settle_plural
 	scripted_button = te_cr_reconcile
 
@@ -390,6 +395,16 @@ je_create_new_religion = {
 					has_variable = te_cr_committed
 					te_cr_origin_is = { N = 2 }
 				}
+				add = 1
+			}
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = te_cr_protector_backing
+		value = {
+			value = 0
+			if = {
+				limit = { has_variable = te_cr_backed }
 				add = 1
 			}
 		}
@@ -770,11 +785,67 @@ je_create_new_religion = {
 				}
 			}
 			triggered_desc = {
+				desc = je_create_new_religion_status_8
+				trigger = {
+					has_variable = current_stage
+					var:current_stage = 8
+				}
+			}
+			triggered_desc = {
 				desc = je_create_new_religion_status_7
 				trigger = {
 					has_variable = current_stage
 					var:current_stage = 7
 				}
+			}
+		}
+		# The property page: the choice that stands
+		triggered_desc = {
+			desc = te_cr_property_chosen_1
+			trigger = {
+				te_cr_preaching = yes
+				var:current_stage = 8
+				te_cr_property_is = { N = 1 }
+			}
+		}
+		triggered_desc = {
+			desc = te_cr_property_chosen_2
+			trigger = {
+				te_cr_preaching = yes
+				var:current_stage = 8
+				te_cr_property_is = { N = 2 }
+			}
+		}
+		triggered_desc = {
+			desc = te_cr_property_chosen_3
+			trigger = {
+				te_cr_preaching = yes
+				var:current_stage = 8
+				te_cr_property_is = { N = 3 }
+			}
+		}
+		triggered_desc = {
+			desc = te_cr_property_chosen_4
+			trigger = {
+				te_cr_preaching = yes
+				var:current_stage = 8
+				te_cr_property_is = { N = 4 }
+			}
+		}
+		# Settlement: where the old faith's protector stands
+		triggered_desc = {
+			desc = te_cr_status_accord
+			trigger = {
+				te_cr_settling = yes
+				has_variable = te_cr_accord
+			}
+		}
+		triggered_desc = {
+			desc = te_cr_status_backed
+			trigger = {
+				te_cr_settling = yes
+				has_variable = te_cr_backed
+				te_cr_protector_stands = yes
 			}
 		}
 		# What moves Readiness, one line each

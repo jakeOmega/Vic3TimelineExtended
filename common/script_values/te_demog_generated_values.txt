@@ -2111,6 +2111,26 @@ te_demog_child_work = {
 	min = 0
 	max = 1
 }
+# State scope (#629): the years past 15 before people start work, the laws' state_school_years_add
+# lines, within 0-8 (demographics_model.school_years).
+te_demog_school_years = {
+	value = modifier:state_school_years_add
+	min = 0
+	max = 8
+}
+# State scope, for display: the age everyone works from, but for part of a year.
+te_demog_work_start_age = {
+	value = 15
+	add = te_demog_school_years
+}
+# Country scope: the same age in the capital's state (the laws reach every state alike).
+te_demog_country_work_start_age = {
+	value = 15
+	if = {
+		limit = { exists = capital }
+		add = capital.te_demog_school_years
+	}
+}
 # Pop scope: the pop's own working-adult ratio (vanilla pop_types; the define for the rest).
 te_demog_pop_base_ratio = {
 	value = 0.25

@@ -179,8 +179,9 @@ te_cr_origin_help = {
 	}
 }
 
-# The share of the old believers a break short of 100 Readiness turns into radicals:
-# 1% for every 5 points, and half that for a reform inside the old church.
+# The share of the old believers the break turns into radicals: 1% for every 5 points
+# Readiness is short of 100, and what is done with their property. Half of it all for a
+# reform inside the old faith.
 te_cr_break_radicals = {
 	value = 100
 	if = {
@@ -189,6 +190,23 @@ te_cr_break_radicals = {
 	}
 	min = 0
 	divide = 500
+	if = {
+		limit = {
+			OR = {
+				te_cr_property_is = { N = 1 }
+				te_cr_property_is = { N = 2 }
+			}
+		}
+		add = 0.1
+	}
+	else_if = {
+		limit = { te_cr_property_is = { N = 3 } }
+		add = 0.07
+	}
+	else_if = {
+		limit = { te_cr_property_is = { N = 4 } }
+		add = 0.02
+	}
 	if = {
 		limit = { te_cr_origin_is = { N = 4 } }
 		multiply = 0.5
@@ -233,6 +251,22 @@ te_cr_convert_month = {
 		}
 		multiply = 0.5
 	}
+	if = {
+		limit = { te_cr_property_is = { N = 3 } }
+		multiply = 1.5
+	}
+	else_if = {
+		limit = { te_cr_property_is = { N = 4 } }
+		multiply = 0.5
+	}
+	if = {
+		limit = { has_variable = te_cr_accord }
+		multiply = 0.5
+	}
+	else_if = {
+		limit = { has_variable = te_cr_backed }
+		multiply = 0.75
+	}
 	min = 0.25
 	max = 1.25
 }
@@ -266,4 +300,145 @@ te_cr_readiness_shown = {
 		limit = { has_variable = te_cr_ready }
 		add = var:te_cr_ready
 	}
+}
+
+# ---- The old faith's property. Read before the break, while the state religion is
+# still the old faith.
+
+# What the state can reach: GDP by the old faith's share of the population (te_cr_old_share,
+# counted when the property page opens) and by how far the law binds faith to state.
+te_cr_property_base = {
+	value = gdp
+	if = {
+		limit = { has_variable = te_cr_old_share }
+		multiply = var:te_cr_old_share
+		divide = 100
+	}
+	if = {
+		limit = { has_law = law_type:law_freedom_of_conscience }
+		multiply = 0.5
+	}
+	else_if = {
+		limit = {
+			OR = {
+				has_law = law_type:law_total_separation
+				has_law = law_type:law_state_atheism
+			}
+		}
+		multiply = 0.25
+	}
+}
+
+te_cr_sale_value = {
+	value = te_cr_property_base
+	multiply = 0.03
+}
+
+te_cr_state_estates_value = {
+	value = te_cr_property_base
+	multiply = 0.01
+}
+
+te_cr_rent_value = {
+	value = te_cr_property_base
+	multiply = 0.0025
+}
+
+# The property page's choice, for the proclamation's tooltip.
+te_cr_seizure_now = {
+	value = 0
+	if = {
+		limit = { te_cr_property_is = { N = 1 } }
+		add = te_cr_sale_value
+	}
+	else_if = {
+		limit = { te_cr_property_is = { N = 2 } }
+		add = te_cr_state_estates_value
+	}
+}
+
+# What a reconciliation pays back: everything taken, twice over if it was sold.
+te_cr_owed = {
+	value = 0
+	if = {
+		limit = { has_variable = te_cr_seized }
+		add = var:te_cr_seized
+	}
+	if = {
+		limit = { te_cr_property_is = { N = 1 } }
+		multiply = 2
+	}
+}
+
+te_cr_owed_payment = {
+	value = te_cr_owed
+	multiply = -1
+}
+
+# ---- Relations. Any country's scope, before the break; ROOT is the founder and
+# scope:te_cr_old_faith_scope its old faith. Leaving the tradition always offends more
+# than a schism within it, and the country's own law sets how much.
+te_cr_offense = {
+	value = 0
+	if = {
+		limit = { country_has_state_religion = scope:te_cr_old_faith_scope }
+		if = {
+			limit = { ROOT = { has_variable = te_cr_same_tradition } }
+			if = {
+				limit = { has_law = law_type:law_freedom_of_conscience }
+				subtract = 10
+			}
+			else = { subtract = 30 }
+		}
+		else = {
+			if = {
+				limit = { has_law = law_type:law_freedom_of_conscience }
+				subtract = 25
+			}
+			else = { subtract = 40 }
+		}
+	}
+	else_if = {
+		limit = { religion = { shares_heritage_trait_with_religion = scope:te_cr_old_faith_scope } }
+		if = {
+			limit = { ROOT = { has_variable = te_cr_same_tradition } }
+			if = {
+				limit = { NOT = { has_law = law_type:law_freedom_of_conscience } }
+				subtract = 10
+			}
+		}
+		else = {
+			if = {
+				limit = { has_law = law_type:law_freedom_of_conscience }
+				subtract = 15
+			}
+			else = { subtract = 25 }
+		}
+	}
+	if = {
+		limit = {
+			OR = {
+				has_law = law_type:law_total_separation
+				has_law = law_type:law_state_atheism
+			}
+		}
+		multiply = 0.25
+	}
+	if = {
+		limit = { ROOT = { te_cr_origin_is = { N = 5 } } }
+		multiply = 0.5
+	}
+	if = {
+		limit = { ROOT = { te_cr_property_is = { N = 4 } } }
+		multiply = 0.5
+	}
+}
+
+te_cr_relations_returned = {
+	value = 0
+	if = {
+		limit = { has_variable = te_cr_relations_lost }
+		subtract = var:te_cr_relations_lost
+	}
+	multiply = 0.5
 }

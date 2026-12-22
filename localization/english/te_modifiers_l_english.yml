@@ -1721,6 +1721,8 @@
  state_resettlement_recruits_add_desc:0 "People Settlement Authorities took from this state last month."
  state_resettlement_transfer_add:0 "Settlers Moved per Month"
  state_resettlement_transfer_add_desc:0 "How many people this state's Settlement Authority recruits for it each month, when enough eligible people can be found. Those who die in transit never arrive."
+ state_school_years_add:0 "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Census: Years of Compulsory School[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ state_school_years_add_desc:0 "Years after the age of 15 that people stay at school before they start work. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  state_sex_ratio_at_birth_add:0 "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Boys per 100 Girls at Birth[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  state_sex_ratio_at_birth_add_desc:0 "How far a preference for sons raises the boys born per 100 girls above the natural 105. It counts only once prenatal sexing exists, with $microprocessor$. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  state_skill_command_training_mult:0 "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Command Training[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
