@@ -281,7 +281,7 @@ class WhatEachEntryNeeds(unittest.TestCase):
                          "any_scope_state = { te_grid_ai_station_site = yes }")
         grid = _norm(_block(_code(ROOT / "common/scripted_effects/power_grid_effects.txt"), "te_grid_ai_build_effect"))
         self.assertTrue(grid.startswith("if = { limit = { has_technology_researched = electrical_capacitors }"))
-        for part in ("in_default = no", "construction_queue_government_duration < 52",
+        for part in ("in_default = no", "te_grid_ai_stations_waiting = no",
                      "OR = { any_scope_state = { te_grid_electricity_production > 0 } has_variable_list = "
                      "te_grid_partners }", "limit = { te_grid_ai_station_site = yes }",
                      "start_building_construction = building_grid_transfer_station"):

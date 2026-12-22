@@ -245,7 +245,7 @@ types te_national_politics_widget_types
 	### ----------------------------------------------------------------------
 	type te_np_card_friction = flowcontainer {
 		direction = vertical
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
 
 		te_nation_header = {
@@ -379,7 +379,7 @@ types te_national_politics_widget_types
 	### ----------------------------------------------------------------------
 	type te_np_card_diversity = flowcontainer {
 		direction = vertical
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
 
 		te_nation_header = {
@@ -555,7 +555,7 @@ types te_national_politics_widget_types
 	### ----------------------------------------------------------------------
 	type te_np_card_automation = flowcontainer {
 		direction = vertical
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
 
 		te_nation_header = {

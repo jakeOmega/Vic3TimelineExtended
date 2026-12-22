@@ -7,7 +7,9 @@ The model (scripts/analysis/seabed_model.py: local_room, local_gate_open,
 can_build) first: the setting is off by default, the basin's room arithmetic,
 the gate in both settings, several levels queued in one month, the
 under-construction branch letting one level in and shutting, and random worlds
-in which a basin's states never hold more than one distant licence. Then the
+in which, at three levels a month, a basin's states never hold more than one
+distant licence (at the pools' own pace two can turn up, which the owner
+accepted 2026-12-22, #1840). Then the
 script against it: the gate reads the setting inside the rule and only for a
 country that isn't AI, the five rooms and their state dispatch, the
 requirement line naming the basin and the setting, the recording untouched,

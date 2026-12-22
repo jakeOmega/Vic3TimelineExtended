@@ -2024,7 +2024,7 @@ types colonial_empire_widget_types
 	### the Colonial Empire Works".
 	type te_ce_sec_stability = flowcontainer {
 		direction = vertical
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
 		spacing = 4
 
@@ -2320,7 +2320,7 @@ types colonial_empire_widget_types
 	### country, and the panel walks no country. Open by default, a live list.
 	type te_ce_sec_pressure = flowcontainer {
 		direction = vertical
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
 		spacing = 4
 
@@ -2417,7 +2417,7 @@ types colonial_empire_widget_types
 	### hover. Open by default.
 	type te_ce_sec_programmes = flowcontainer {
 		direction = vertical
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
 		spacing = 4
 
@@ -3005,7 +3005,7 @@ types colonial_empire_widget_types
 	### home (decol_stance_take_*). Open by default.
 	type te_ce_sec_stance = flowcontainer {
 		direction = vertical
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
 		spacing = 4
 
@@ -3517,7 +3517,7 @@ types colonial_empire_widget_types
 	### observer has no GetPlayer). Every instance is {} (gotcha #17).
 	type te_ce_sec_powers = flowcontainer {
 		direction = vertical
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
 		spacing = 4
 		visible = "[Not( GetMetaPlayer.IsObserver )]"
@@ -3644,7 +3644,7 @@ types colonial_empire_widget_types
 	### Everything a returning player checks or acts on, open by default.
 	type te_ce_status_sections = flowcontainer {
 		direction = vertical
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
 		spacing = 4
 		visible = "[GetScriptedGui('te_window_colonial_empire_tab_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"
@@ -3660,7 +3660,7 @@ types colonial_empire_widget_types
 	### The charts.
 	type te_ce_reference_sections = flowcontainer {
 		direction = vertical
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
 		spacing = 4
 		visible = "[GetScriptedGui('te_window_colonial_empire_tab_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"
@@ -3752,7 +3752,7 @@ types colonial_empire_widget_types
 
 			flowcontainer = {
 				direction = vertical
-				parentanchor = hcenter
+				minimumsize = { 520 -1 }
 				ignoreinvisible = yes
 				spacing = 4
 				visible = "[GetScriptedGui('te_window_colonial_empire_tab_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"

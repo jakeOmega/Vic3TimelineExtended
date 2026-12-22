@@ -127,7 +127,8 @@ AUDITS: tuple[Audit, ...] = (
         "day it is queued, which seems to drop it for good (#1596). One that waits for something to "
         "become true takes no `trigger` (conditions in `immediate`) or waits in a hidden relay with none; "
         "the comment says why the trigger already holds when queued, starting \"cancels\" when it also "
-        "stops an event whose premise went away during the delay.",
+        "stops an event whose premise went away during the delay, and saying how many calls it read where "
+        "that is more than one, `[3 calls]`, so that a new call fails until it is read too.",
         where="trailing on the target event's `trigger = {` line",
         tags=("delayed_trigger",),
         note="Call sites are read through `script_call_graph`, so an id passed as `$EVENT$` counts at its "
@@ -412,6 +413,17 @@ AUDITS: tuple[Audit, ...] = (
         tags=("variable_guard",),
         note="A guard beside its read in an `AND` or at a trigger's top level is not flagged. Walks "
              "all of `common/` and `events/`, so it takes several seconds.",
+    ),
+    Audit(
+        "debug_log_scope_audit",
+        "A `debug_log` line that prints a script value reading a saved scope (`scope:x`, itself or through what "
+        "it uses), or a company's name through `sCompany('x')`. The line is rendered with no saved scope in "
+        "reach, so the figure is wrong or 0 and the name blank, under a line that looks sound. Stage the figure "
+        "in a global before the line and print that.",
+        where="after the string, on the `debug_log` line",
+        tags=("debug_log_scope",),
+        report=None,
+        post_load=False,
     ),
     Audit(
         "container_timed_variable_audit",

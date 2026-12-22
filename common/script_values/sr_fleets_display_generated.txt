@@ -3538,6 +3538,93 @@ sr_disp_fl_1_tgt_marines = {
 	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 39 } value = sr_site_shared_marines_daedalus }
 	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 40 } value = sr_site_shared_marines_imbrium }
 }
+sr_disp_fl_1_tgt_need = {
+	value = 0
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 1 } value = sr_site_assault_need_valles_marineris }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 2 } value = sr_site_assault_need_olympus_mons }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 3 } value = sr_site_assault_need_hellas_planitia }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 4 } value = sr_site_assault_need_utopia_planitia }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 5 } value = sr_site_assault_need_arcadia_planitia }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 6 } value = sr_site_assault_need_ceres }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 7 } value = sr_site_assault_need_vesta }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 8 } value = sr_site_assault_need_psyche }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 9 } value = sr_site_assault_need_pallas }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 10 } value = sr_site_assault_need_hygiea }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 11 } value = sr_site_assault_need_io }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 12 } value = sr_site_assault_need_europa }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 13 } value = sr_site_assault_need_ganymede }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 14 } value = sr_site_assault_need_callisto }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 15 } value = sr_site_assault_need_himalia }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 16 } value = sr_site_assault_need_amalthea }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 17 } value = sr_site_assault_need_venus }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 18 } value = sr_site_assault_need_mercury }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 19 } value = sr_site_assault_need_titan }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 20 } value = sr_site_assault_need_enceladus }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 21 } value = sr_site_assault_need_rhea }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 22 } value = sr_site_assault_need_mimas }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 23 } value = sr_site_assault_need_iapetus }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 24 } value = sr_site_assault_need_titania }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 25 } value = sr_site_assault_need_oberon }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 26 } value = sr_site_assault_need_miranda }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 27 } value = sr_site_assault_need_ariel }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 28 } value = sr_site_assault_need_triton }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 29 } value = sr_site_assault_need_proteus }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 30 } value = sr_site_assault_need_pluto }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 31 } value = sr_site_assault_need_eris }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 32 } value = sr_site_assault_need_makemake }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 33 } value = sr_site_assault_need_haumea }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 34 } value = sr_site_assault_need_sedna }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 35 } value = sr_site_assault_need_shackleton }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 36 } value = sr_site_assault_need_peary }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 37 } value = sr_site_assault_need_tranquility }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 38 } value = sr_site_assault_need_marius_hills }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 39 } value = sr_site_assault_need_daedalus }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 40 } value = sr_site_assault_need_imbrium }
+}
+sr_disp_fl_1_tgt_dead = {
+	value = 0
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 1 } value = sr_site_assault_toll_valles_marineris }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 2 } value = sr_site_assault_toll_olympus_mons }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 3 } value = sr_site_assault_toll_hellas_planitia }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 4 } value = sr_site_assault_toll_utopia_planitia }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 5 } value = sr_site_assault_toll_arcadia_planitia }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 6 } value = sr_site_assault_toll_ceres }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 7 } value = sr_site_assault_toll_vesta }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 8 } value = sr_site_assault_toll_psyche }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 9 } value = sr_site_assault_toll_pallas }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 10 } value = sr_site_assault_toll_hygiea }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 11 } value = sr_site_assault_toll_io }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 12 } value = sr_site_assault_toll_europa }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 13 } value = sr_site_assault_toll_ganymede }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 14 } value = sr_site_assault_toll_callisto }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 15 } value = sr_site_assault_toll_himalia }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 16 } value = sr_site_assault_toll_amalthea }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 17 } value = sr_site_assault_toll_venus }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 18 } value = sr_site_assault_toll_mercury }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 19 } value = sr_site_assault_toll_titan }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 20 } value = sr_site_assault_toll_enceladus }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 21 } value = sr_site_assault_toll_rhea }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 22 } value = sr_site_assault_toll_mimas }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 23 } value = sr_site_assault_toll_iapetus }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 24 } value = sr_site_assault_toll_titania }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 25 } value = sr_site_assault_toll_oberon }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 26 } value = sr_site_assault_toll_miranda }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 27 } value = sr_site_assault_toll_ariel }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 28 } value = sr_site_assault_toll_triton }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 29 } value = sr_site_assault_toll_proteus }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 30 } value = sr_site_assault_toll_pluto }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 31 } value = sr_site_assault_toll_eris }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 32 } value = sr_site_assault_toll_makemake }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 33 } value = sr_site_assault_toll_haumea }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 34 } value = sr_site_assault_toll_sedna }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 35 } value = sr_site_assault_toll_shackleton }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 36 } value = sr_site_assault_toll_peary }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 37 } value = sr_site_assault_toll_tranquility }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 38 } value = sr_site_assault_toll_marius_hills }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 39 } value = sr_site_assault_toll_daedalus }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 40 } value = sr_site_assault_toll_imbrium }
+	divide = sr_marine_training_mult
+}
 sr_disp_fl_1_tgt_def_low = {
 	value = sr_disp_fl_1_tgt_def
 	if = { limit = { NOT = { sr_fl_1_target_known = yes } } subtract = 1 }
@@ -3675,6 +3762,93 @@ sr_disp_fl_2_tgt_marines = {
 	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 38 } value = sr_site_shared_marines_marius_hills }
 	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 39 } value = sr_site_shared_marines_daedalus }
 	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 40 } value = sr_site_shared_marines_imbrium }
+}
+sr_disp_fl_2_tgt_need = {
+	value = 0
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 1 } value = sr_site_assault_need_valles_marineris }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 2 } value = sr_site_assault_need_olympus_mons }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 3 } value = sr_site_assault_need_hellas_planitia }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 4 } value = sr_site_assault_need_utopia_planitia }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 5 } value = sr_site_assault_need_arcadia_planitia }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 6 } value = sr_site_assault_need_ceres }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 7 } value = sr_site_assault_need_vesta }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 8 } value = sr_site_assault_need_psyche }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 9 } value = sr_site_assault_need_pallas }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 10 } value = sr_site_assault_need_hygiea }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 11 } value = sr_site_assault_need_io }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 12 } value = sr_site_assault_need_europa }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 13 } value = sr_site_assault_need_ganymede }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 14 } value = sr_site_assault_need_callisto }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 15 } value = sr_site_assault_need_himalia }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 16 } value = sr_site_assault_need_amalthea }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 17 } value = sr_site_assault_need_venus }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 18 } value = sr_site_assault_need_mercury }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 19 } value = sr_site_assault_need_titan }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 20 } value = sr_site_assault_need_enceladus }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 21 } value = sr_site_assault_need_rhea }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 22 } value = sr_site_assault_need_mimas }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 23 } value = sr_site_assault_need_iapetus }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 24 } value = sr_site_assault_need_titania }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 25 } value = sr_site_assault_need_oberon }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 26 } value = sr_site_assault_need_miranda }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 27 } value = sr_site_assault_need_ariel }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 28 } value = sr_site_assault_need_triton }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 29 } value = sr_site_assault_need_proteus }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 30 } value = sr_site_assault_need_pluto }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 31 } value = sr_site_assault_need_eris }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 32 } value = sr_site_assault_need_makemake }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 33 } value = sr_site_assault_need_haumea }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 34 } value = sr_site_assault_need_sedna }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 35 } value = sr_site_assault_need_shackleton }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 36 } value = sr_site_assault_need_peary }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 37 } value = sr_site_assault_need_tranquility }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 38 } value = sr_site_assault_need_marius_hills }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 39 } value = sr_site_assault_need_daedalus }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 40 } value = sr_site_assault_need_imbrium }
+}
+sr_disp_fl_2_tgt_dead = {
+	value = 0
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 1 } value = sr_site_assault_toll_valles_marineris }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 2 } value = sr_site_assault_toll_olympus_mons }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 3 } value = sr_site_assault_toll_hellas_planitia }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 4 } value = sr_site_assault_toll_utopia_planitia }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 5 } value = sr_site_assault_toll_arcadia_planitia }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 6 } value = sr_site_assault_toll_ceres }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 7 } value = sr_site_assault_toll_vesta }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 8 } value = sr_site_assault_toll_psyche }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 9 } value = sr_site_assault_toll_pallas }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 10 } value = sr_site_assault_toll_hygiea }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 11 } value = sr_site_assault_toll_io }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 12 } value = sr_site_assault_toll_europa }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 13 } value = sr_site_assault_toll_ganymede }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 14 } value = sr_site_assault_toll_callisto }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 15 } value = sr_site_assault_toll_himalia }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 16 } value = sr_site_assault_toll_amalthea }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 17 } value = sr_site_assault_toll_venus }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 18 } value = sr_site_assault_toll_mercury }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 19 } value = sr_site_assault_toll_titan }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 20 } value = sr_site_assault_toll_enceladus }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 21 } value = sr_site_assault_toll_rhea }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 22 } value = sr_site_assault_toll_mimas }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 23 } value = sr_site_assault_toll_iapetus }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 24 } value = sr_site_assault_toll_titania }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 25 } value = sr_site_assault_toll_oberon }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 26 } value = sr_site_assault_toll_miranda }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 27 } value = sr_site_assault_toll_ariel }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 28 } value = sr_site_assault_toll_triton }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 29 } value = sr_site_assault_toll_proteus }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 30 } value = sr_site_assault_toll_pluto }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 31 } value = sr_site_assault_toll_eris }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 32 } value = sr_site_assault_toll_makemake }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 33 } value = sr_site_assault_toll_haumea }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 34 } value = sr_site_assault_toll_sedna }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 35 } value = sr_site_assault_toll_shackleton }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 36 } value = sr_site_assault_toll_peary }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 37 } value = sr_site_assault_toll_tranquility }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 38 } value = sr_site_assault_toll_marius_hills }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 39 } value = sr_site_assault_toll_daedalus }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 40 } value = sr_site_assault_toll_imbrium }
+	divide = sr_marine_training_mult
 }
 sr_disp_fl_2_tgt_def_low = {
 	value = sr_disp_fl_2_tgt_def
@@ -3814,6 +3988,93 @@ sr_disp_fl_3_tgt_marines = {
 	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 39 } value = sr_site_shared_marines_daedalus }
 	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 40 } value = sr_site_shared_marines_imbrium }
 }
+sr_disp_fl_3_tgt_need = {
+	value = 0
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 1 } value = sr_site_assault_need_valles_marineris }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 2 } value = sr_site_assault_need_olympus_mons }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 3 } value = sr_site_assault_need_hellas_planitia }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 4 } value = sr_site_assault_need_utopia_planitia }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 5 } value = sr_site_assault_need_arcadia_planitia }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 6 } value = sr_site_assault_need_ceres }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 7 } value = sr_site_assault_need_vesta }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 8 } value = sr_site_assault_need_psyche }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 9 } value = sr_site_assault_need_pallas }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 10 } value = sr_site_assault_need_hygiea }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 11 } value = sr_site_assault_need_io }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 12 } value = sr_site_assault_need_europa }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 13 } value = sr_site_assault_need_ganymede }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 14 } value = sr_site_assault_need_callisto }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 15 } value = sr_site_assault_need_himalia }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 16 } value = sr_site_assault_need_amalthea }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 17 } value = sr_site_assault_need_venus }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 18 } value = sr_site_assault_need_mercury }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 19 } value = sr_site_assault_need_titan }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 20 } value = sr_site_assault_need_enceladus }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 21 } value = sr_site_assault_need_rhea }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 22 } value = sr_site_assault_need_mimas }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 23 } value = sr_site_assault_need_iapetus }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 24 } value = sr_site_assault_need_titania }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 25 } value = sr_site_assault_need_oberon }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 26 } value = sr_site_assault_need_miranda }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 27 } value = sr_site_assault_need_ariel }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 28 } value = sr_site_assault_need_triton }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 29 } value = sr_site_assault_need_proteus }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 30 } value = sr_site_assault_need_pluto }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 31 } value = sr_site_assault_need_eris }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 32 } value = sr_site_assault_need_makemake }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 33 } value = sr_site_assault_need_haumea }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 34 } value = sr_site_assault_need_sedna }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 35 } value = sr_site_assault_need_shackleton }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 36 } value = sr_site_assault_need_peary }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 37 } value = sr_site_assault_need_tranquility }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 38 } value = sr_site_assault_need_marius_hills }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 39 } value = sr_site_assault_need_daedalus }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 40 } value = sr_site_assault_need_imbrium }
+}
+sr_disp_fl_3_tgt_dead = {
+	value = 0
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 1 } value = sr_site_assault_toll_valles_marineris }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 2 } value = sr_site_assault_toll_olympus_mons }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 3 } value = sr_site_assault_toll_hellas_planitia }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 4 } value = sr_site_assault_toll_utopia_planitia }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 5 } value = sr_site_assault_toll_arcadia_planitia }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 6 } value = sr_site_assault_toll_ceres }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 7 } value = sr_site_assault_toll_vesta }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 8 } value = sr_site_assault_toll_psyche }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 9 } value = sr_site_assault_toll_pallas }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 10 } value = sr_site_assault_toll_hygiea }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 11 } value = sr_site_assault_toll_io }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 12 } value = sr_site_assault_toll_europa }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 13 } value = sr_site_assault_toll_ganymede }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 14 } value = sr_site_assault_toll_callisto }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 15 } value = sr_site_assault_toll_himalia }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 16 } value = sr_site_assault_toll_amalthea }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 17 } value = sr_site_assault_toll_venus }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 18 } value = sr_site_assault_toll_mercury }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 19 } value = sr_site_assault_toll_titan }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 20 } value = sr_site_assault_toll_enceladus }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 21 } value = sr_site_assault_toll_rhea }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 22 } value = sr_site_assault_toll_mimas }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 23 } value = sr_site_assault_toll_iapetus }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 24 } value = sr_site_assault_toll_titania }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 25 } value = sr_site_assault_toll_oberon }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 26 } value = sr_site_assault_toll_miranda }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 27 } value = sr_site_assault_toll_ariel }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 28 } value = sr_site_assault_toll_triton }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 29 } value = sr_site_assault_toll_proteus }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 30 } value = sr_site_assault_toll_pluto }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 31 } value = sr_site_assault_toll_eris }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 32 } value = sr_site_assault_toll_makemake }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 33 } value = sr_site_assault_toll_haumea }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 34 } value = sr_site_assault_toll_sedna }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 35 } value = sr_site_assault_toll_shackleton }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 36 } value = sr_site_assault_toll_peary }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 37 } value = sr_site_assault_toll_tranquility }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 38 } value = sr_site_assault_toll_marius_hills }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 39 } value = sr_site_assault_toll_daedalus }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 40 } value = sr_site_assault_toll_imbrium }
+	divide = sr_marine_training_mult
+}
 sr_disp_fl_3_tgt_def_low = {
 	value = sr_disp_fl_3_tgt_def
 	if = { limit = { NOT = { sr_fl_3_target_known = yes } } subtract = 1 }
@@ -3951,6 +4212,93 @@ sr_disp_fl_4_tgt_marines = {
 	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 38 } value = sr_site_shared_marines_marius_hills }
 	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 39 } value = sr_site_shared_marines_daedalus }
 	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 40 } value = sr_site_shared_marines_imbrium }
+}
+sr_disp_fl_4_tgt_need = {
+	value = 0
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 1 } value = sr_site_assault_need_valles_marineris }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 2 } value = sr_site_assault_need_olympus_mons }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 3 } value = sr_site_assault_need_hellas_planitia }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 4 } value = sr_site_assault_need_utopia_planitia }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 5 } value = sr_site_assault_need_arcadia_planitia }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 6 } value = sr_site_assault_need_ceres }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 7 } value = sr_site_assault_need_vesta }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 8 } value = sr_site_assault_need_psyche }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 9 } value = sr_site_assault_need_pallas }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 10 } value = sr_site_assault_need_hygiea }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 11 } value = sr_site_assault_need_io }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 12 } value = sr_site_assault_need_europa }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 13 } value = sr_site_assault_need_ganymede }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 14 } value = sr_site_assault_need_callisto }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 15 } value = sr_site_assault_need_himalia }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 16 } value = sr_site_assault_need_amalthea }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 17 } value = sr_site_assault_need_venus }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 18 } value = sr_site_assault_need_mercury }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 19 } value = sr_site_assault_need_titan }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 20 } value = sr_site_assault_need_enceladus }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 21 } value = sr_site_assault_need_rhea }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 22 } value = sr_site_assault_need_mimas }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 23 } value = sr_site_assault_need_iapetus }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 24 } value = sr_site_assault_need_titania }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 25 } value = sr_site_assault_need_oberon }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 26 } value = sr_site_assault_need_miranda }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 27 } value = sr_site_assault_need_ariel }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 28 } value = sr_site_assault_need_triton }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 29 } value = sr_site_assault_need_proteus }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 30 } value = sr_site_assault_need_pluto }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 31 } value = sr_site_assault_need_eris }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 32 } value = sr_site_assault_need_makemake }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 33 } value = sr_site_assault_need_haumea }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 34 } value = sr_site_assault_need_sedna }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 35 } value = sr_site_assault_need_shackleton }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 36 } value = sr_site_assault_need_peary }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 37 } value = sr_site_assault_need_tranquility }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 38 } value = sr_site_assault_need_marius_hills }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 39 } value = sr_site_assault_need_daedalus }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 40 } value = sr_site_assault_need_imbrium }
+}
+sr_disp_fl_4_tgt_dead = {
+	value = 0
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 1 } value = sr_site_assault_toll_valles_marineris }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 2 } value = sr_site_assault_toll_olympus_mons }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 3 } value = sr_site_assault_toll_hellas_planitia }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 4 } value = sr_site_assault_toll_utopia_planitia }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 5 } value = sr_site_assault_toll_arcadia_planitia }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 6 } value = sr_site_assault_toll_ceres }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 7 } value = sr_site_assault_toll_vesta }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 8 } value = sr_site_assault_toll_psyche }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 9 } value = sr_site_assault_toll_pallas }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 10 } value = sr_site_assault_toll_hygiea }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 11 } value = sr_site_assault_toll_io }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 12 } value = sr_site_assault_toll_europa }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 13 } value = sr_site_assault_toll_ganymede }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 14 } value = sr_site_assault_toll_callisto }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 15 } value = sr_site_assault_toll_himalia }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 16 } value = sr_site_assault_toll_amalthea }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 17 } value = sr_site_assault_toll_venus }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 18 } value = sr_site_assault_toll_mercury }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 19 } value = sr_site_assault_toll_titan }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 20 } value = sr_site_assault_toll_enceladus }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 21 } value = sr_site_assault_toll_rhea }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 22 } value = sr_site_assault_toll_mimas }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 23 } value = sr_site_assault_toll_iapetus }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 24 } value = sr_site_assault_toll_titania }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 25 } value = sr_site_assault_toll_oberon }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 26 } value = sr_site_assault_toll_miranda }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 27 } value = sr_site_assault_toll_ariel }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 28 } value = sr_site_assault_toll_triton }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 29 } value = sr_site_assault_toll_proteus }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 30 } value = sr_site_assault_toll_pluto }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 31 } value = sr_site_assault_toll_eris }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 32 } value = sr_site_assault_toll_makemake }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 33 } value = sr_site_assault_toll_haumea }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 34 } value = sr_site_assault_toll_sedna }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 35 } value = sr_site_assault_toll_shackleton }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 36 } value = sr_site_assault_toll_peary }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 37 } value = sr_site_assault_toll_tranquility }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 38 } value = sr_site_assault_toll_marius_hills }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 39 } value = sr_site_assault_toll_daedalus }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 40 } value = sr_site_assault_toll_imbrium }
+	divide = sr_marine_training_mult
 }
 sr_disp_fl_4_tgt_def_low = {
 	value = sr_disp_fl_4_tgt_def
@@ -4090,6 +4438,93 @@ sr_disp_fl_5_tgt_marines = {
 	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 39 } value = sr_site_shared_marines_daedalus }
 	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 40 } value = sr_site_shared_marines_imbrium }
 }
+sr_disp_fl_5_tgt_need = {
+	value = 0
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 1 } value = sr_site_assault_need_valles_marineris }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 2 } value = sr_site_assault_need_olympus_mons }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 3 } value = sr_site_assault_need_hellas_planitia }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 4 } value = sr_site_assault_need_utopia_planitia }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 5 } value = sr_site_assault_need_arcadia_planitia }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 6 } value = sr_site_assault_need_ceres }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 7 } value = sr_site_assault_need_vesta }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 8 } value = sr_site_assault_need_psyche }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 9 } value = sr_site_assault_need_pallas }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 10 } value = sr_site_assault_need_hygiea }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 11 } value = sr_site_assault_need_io }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 12 } value = sr_site_assault_need_europa }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 13 } value = sr_site_assault_need_ganymede }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 14 } value = sr_site_assault_need_callisto }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 15 } value = sr_site_assault_need_himalia }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 16 } value = sr_site_assault_need_amalthea }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 17 } value = sr_site_assault_need_venus }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 18 } value = sr_site_assault_need_mercury }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 19 } value = sr_site_assault_need_titan }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 20 } value = sr_site_assault_need_enceladus }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 21 } value = sr_site_assault_need_rhea }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 22 } value = sr_site_assault_need_mimas }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 23 } value = sr_site_assault_need_iapetus }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 24 } value = sr_site_assault_need_titania }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 25 } value = sr_site_assault_need_oberon }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 26 } value = sr_site_assault_need_miranda }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 27 } value = sr_site_assault_need_ariel }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 28 } value = sr_site_assault_need_triton }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 29 } value = sr_site_assault_need_proteus }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 30 } value = sr_site_assault_need_pluto }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 31 } value = sr_site_assault_need_eris }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 32 } value = sr_site_assault_need_makemake }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 33 } value = sr_site_assault_need_haumea }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 34 } value = sr_site_assault_need_sedna }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 35 } value = sr_site_assault_need_shackleton }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 36 } value = sr_site_assault_need_peary }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 37 } value = sr_site_assault_need_tranquility }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 38 } value = sr_site_assault_need_marius_hills }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 39 } value = sr_site_assault_need_daedalus }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 40 } value = sr_site_assault_need_imbrium }
+}
+sr_disp_fl_5_tgt_dead = {
+	value = 0
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 1 } value = sr_site_assault_toll_valles_marineris }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 2 } value = sr_site_assault_toll_olympus_mons }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 3 } value = sr_site_assault_toll_hellas_planitia }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 4 } value = sr_site_assault_toll_utopia_planitia }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 5 } value = sr_site_assault_toll_arcadia_planitia }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 6 } value = sr_site_assault_toll_ceres }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 7 } value = sr_site_assault_toll_vesta }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 8 } value = sr_site_assault_toll_psyche }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 9 } value = sr_site_assault_toll_pallas }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 10 } value = sr_site_assault_toll_hygiea }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 11 } value = sr_site_assault_toll_io }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 12 } value = sr_site_assault_toll_europa }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 13 } value = sr_site_assault_toll_ganymede }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 14 } value = sr_site_assault_toll_callisto }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 15 } value = sr_site_assault_toll_himalia }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 16 } value = sr_site_assault_toll_amalthea }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 17 } value = sr_site_assault_toll_venus }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 18 } value = sr_site_assault_toll_mercury }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 19 } value = sr_site_assault_toll_titan }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 20 } value = sr_site_assault_toll_enceladus }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 21 } value = sr_site_assault_toll_rhea }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 22 } value = sr_site_assault_toll_mimas }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 23 } value = sr_site_assault_toll_iapetus }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 24 } value = sr_site_assault_toll_titania }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 25 } value = sr_site_assault_toll_oberon }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 26 } value = sr_site_assault_toll_miranda }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 27 } value = sr_site_assault_toll_ariel }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 28 } value = sr_site_assault_toll_triton }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 29 } value = sr_site_assault_toll_proteus }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 30 } value = sr_site_assault_toll_pluto }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 31 } value = sr_site_assault_toll_eris }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 32 } value = sr_site_assault_toll_makemake }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 33 } value = sr_site_assault_toll_haumea }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 34 } value = sr_site_assault_toll_sedna }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 35 } value = sr_site_assault_toll_shackleton }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 36 } value = sr_site_assault_toll_peary }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 37 } value = sr_site_assault_toll_tranquility }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 38 } value = sr_site_assault_toll_marius_hills }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 39 } value = sr_site_assault_toll_daedalus }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 40 } value = sr_site_assault_toll_imbrium }
+	divide = sr_marine_training_mult
+}
 sr_disp_fl_5_tgt_def_low = {
 	value = sr_disp_fl_5_tgt_def
 	if = { limit = { NOT = { sr_fl_5_target_known = yes } } subtract = 1 }
@@ -4227,6 +4662,93 @@ sr_disp_fl_6_tgt_marines = {
 	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 38 } value = sr_site_shared_marines_marius_hills }
 	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 39 } value = sr_site_shared_marines_daedalus }
 	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 40 } value = sr_site_shared_marines_imbrium }
+}
+sr_disp_fl_6_tgt_need = {
+	value = 0
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 1 } value = sr_site_assault_need_valles_marineris }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 2 } value = sr_site_assault_need_olympus_mons }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 3 } value = sr_site_assault_need_hellas_planitia }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 4 } value = sr_site_assault_need_utopia_planitia }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 5 } value = sr_site_assault_need_arcadia_planitia }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 6 } value = sr_site_assault_need_ceres }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 7 } value = sr_site_assault_need_vesta }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 8 } value = sr_site_assault_need_psyche }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 9 } value = sr_site_assault_need_pallas }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 10 } value = sr_site_assault_need_hygiea }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 11 } value = sr_site_assault_need_io }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 12 } value = sr_site_assault_need_europa }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 13 } value = sr_site_assault_need_ganymede }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 14 } value = sr_site_assault_need_callisto }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 15 } value = sr_site_assault_need_himalia }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 16 } value = sr_site_assault_need_amalthea }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 17 } value = sr_site_assault_need_venus }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 18 } value = sr_site_assault_need_mercury }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 19 } value = sr_site_assault_need_titan }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 20 } value = sr_site_assault_need_enceladus }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 21 } value = sr_site_assault_need_rhea }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 22 } value = sr_site_assault_need_mimas }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 23 } value = sr_site_assault_need_iapetus }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 24 } value = sr_site_assault_need_titania }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 25 } value = sr_site_assault_need_oberon }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 26 } value = sr_site_assault_need_miranda }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 27 } value = sr_site_assault_need_ariel }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 28 } value = sr_site_assault_need_triton }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 29 } value = sr_site_assault_need_proteus }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 30 } value = sr_site_assault_need_pluto }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 31 } value = sr_site_assault_need_eris }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 32 } value = sr_site_assault_need_makemake }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 33 } value = sr_site_assault_need_haumea }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 34 } value = sr_site_assault_need_sedna }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 35 } value = sr_site_assault_need_shackleton }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 36 } value = sr_site_assault_need_peary }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 37 } value = sr_site_assault_need_tranquility }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 38 } value = sr_site_assault_need_marius_hills }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 39 } value = sr_site_assault_need_daedalus }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 40 } value = sr_site_assault_need_imbrium }
+}
+sr_disp_fl_6_tgt_dead = {
+	value = 0
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 1 } value = sr_site_assault_toll_valles_marineris }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 2 } value = sr_site_assault_toll_olympus_mons }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 3 } value = sr_site_assault_toll_hellas_planitia }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 4 } value = sr_site_assault_toll_utopia_planitia }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 5 } value = sr_site_assault_toll_arcadia_planitia }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 6 } value = sr_site_assault_toll_ceres }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 7 } value = sr_site_assault_toll_vesta }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 8 } value = sr_site_assault_toll_psyche }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 9 } value = sr_site_assault_toll_pallas }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 10 } value = sr_site_assault_toll_hygiea }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 11 } value = sr_site_assault_toll_io }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 12 } value = sr_site_assault_toll_europa }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 13 } value = sr_site_assault_toll_ganymede }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 14 } value = sr_site_assault_toll_callisto }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 15 } value = sr_site_assault_toll_himalia }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 16 } value = sr_site_assault_toll_amalthea }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 17 } value = sr_site_assault_toll_venus }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 18 } value = sr_site_assault_toll_mercury }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 19 } value = sr_site_assault_toll_titan }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 20 } value = sr_site_assault_toll_enceladus }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 21 } value = sr_site_assault_toll_rhea }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 22 } value = sr_site_assault_toll_mimas }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 23 } value = sr_site_assault_toll_iapetus }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 24 } value = sr_site_assault_toll_titania }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 25 } value = sr_site_assault_toll_oberon }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 26 } value = sr_site_assault_toll_miranda }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 27 } value = sr_site_assault_toll_ariel }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 28 } value = sr_site_assault_toll_triton }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 29 } value = sr_site_assault_toll_proteus }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 30 } value = sr_site_assault_toll_pluto }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 31 } value = sr_site_assault_toll_eris }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 32 } value = sr_site_assault_toll_makemake }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 33 } value = sr_site_assault_toll_haumea }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 34 } value = sr_site_assault_toll_sedna }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 35 } value = sr_site_assault_toll_shackleton }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 36 } value = sr_site_assault_toll_peary }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 37 } value = sr_site_assault_toll_tranquility }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 38 } value = sr_site_assault_toll_marius_hills }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 39 } value = sr_site_assault_toll_daedalus }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 40 } value = sr_site_assault_toll_imbrium }
+	divide = sr_marine_training_mult
 }
 sr_disp_fl_6_tgt_def_low = {
 	value = sr_disp_fl_6_tgt_def
@@ -4366,6 +4888,93 @@ sr_disp_fl_7_tgt_marines = {
 	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 39 } value = sr_site_shared_marines_daedalus }
 	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 40 } value = sr_site_shared_marines_imbrium }
 }
+sr_disp_fl_7_tgt_need = {
+	value = 0
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 1 } value = sr_site_assault_need_valles_marineris }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 2 } value = sr_site_assault_need_olympus_mons }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 3 } value = sr_site_assault_need_hellas_planitia }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 4 } value = sr_site_assault_need_utopia_planitia }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 5 } value = sr_site_assault_need_arcadia_planitia }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 6 } value = sr_site_assault_need_ceres }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 7 } value = sr_site_assault_need_vesta }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 8 } value = sr_site_assault_need_psyche }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 9 } value = sr_site_assault_need_pallas }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 10 } value = sr_site_assault_need_hygiea }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 11 } value = sr_site_assault_need_io }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 12 } value = sr_site_assault_need_europa }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 13 } value = sr_site_assault_need_ganymede }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 14 } value = sr_site_assault_need_callisto }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 15 } value = sr_site_assault_need_himalia }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 16 } value = sr_site_assault_need_amalthea }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 17 } value = sr_site_assault_need_venus }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 18 } value = sr_site_assault_need_mercury }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 19 } value = sr_site_assault_need_titan }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 20 } value = sr_site_assault_need_enceladus }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 21 } value = sr_site_assault_need_rhea }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 22 } value = sr_site_assault_need_mimas }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 23 } value = sr_site_assault_need_iapetus }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 24 } value = sr_site_assault_need_titania }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 25 } value = sr_site_assault_need_oberon }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 26 } value = sr_site_assault_need_miranda }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 27 } value = sr_site_assault_need_ariel }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 28 } value = sr_site_assault_need_triton }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 29 } value = sr_site_assault_need_proteus }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 30 } value = sr_site_assault_need_pluto }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 31 } value = sr_site_assault_need_eris }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 32 } value = sr_site_assault_need_makemake }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 33 } value = sr_site_assault_need_haumea }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 34 } value = sr_site_assault_need_sedna }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 35 } value = sr_site_assault_need_shackleton }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 36 } value = sr_site_assault_need_peary }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 37 } value = sr_site_assault_need_tranquility }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 38 } value = sr_site_assault_need_marius_hills }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 39 } value = sr_site_assault_need_daedalus }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 40 } value = sr_site_assault_need_imbrium }
+}
+sr_disp_fl_7_tgt_dead = {
+	value = 0
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 1 } value = sr_site_assault_toll_valles_marineris }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 2 } value = sr_site_assault_toll_olympus_mons }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 3 } value = sr_site_assault_toll_hellas_planitia }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 4 } value = sr_site_assault_toll_utopia_planitia }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 5 } value = sr_site_assault_toll_arcadia_planitia }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 6 } value = sr_site_assault_toll_ceres }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 7 } value = sr_site_assault_toll_vesta }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 8 } value = sr_site_assault_toll_psyche }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 9 } value = sr_site_assault_toll_pallas }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 10 } value = sr_site_assault_toll_hygiea }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 11 } value = sr_site_assault_toll_io }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 12 } value = sr_site_assault_toll_europa }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 13 } value = sr_site_assault_toll_ganymede }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 14 } value = sr_site_assault_toll_callisto }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 15 } value = sr_site_assault_toll_himalia }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 16 } value = sr_site_assault_toll_amalthea }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 17 } value = sr_site_assault_toll_venus }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 18 } value = sr_site_assault_toll_mercury }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 19 } value = sr_site_assault_toll_titan }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 20 } value = sr_site_assault_toll_enceladus }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 21 } value = sr_site_assault_toll_rhea }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 22 } value = sr_site_assault_toll_mimas }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 23 } value = sr_site_assault_toll_iapetus }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 24 } value = sr_site_assault_toll_titania }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 25 } value = sr_site_assault_toll_oberon }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 26 } value = sr_site_assault_toll_miranda }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 27 } value = sr_site_assault_toll_ariel }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 28 } value = sr_site_assault_toll_triton }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 29 } value = sr_site_assault_toll_proteus }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 30 } value = sr_site_assault_toll_pluto }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 31 } value = sr_site_assault_toll_eris }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 32 } value = sr_site_assault_toll_makemake }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 33 } value = sr_site_assault_toll_haumea }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 34 } value = sr_site_assault_toll_sedna }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 35 } value = sr_site_assault_toll_shackleton }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 36 } value = sr_site_assault_toll_peary }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 37 } value = sr_site_assault_toll_tranquility }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 38 } value = sr_site_assault_toll_marius_hills }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 39 } value = sr_site_assault_toll_daedalus }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 40 } value = sr_site_assault_toll_imbrium }
+	divide = sr_marine_training_mult
+}
 sr_disp_fl_7_tgt_def_low = {
 	value = sr_disp_fl_7_tgt_def
 	if = { limit = { NOT = { sr_fl_7_target_known = yes } } subtract = 1 }
@@ -4504,6 +5113,93 @@ sr_disp_fl_8_tgt_marines = {
 	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 39 } value = sr_site_shared_marines_daedalus }
 	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 40 } value = sr_site_shared_marines_imbrium }
 }
+sr_disp_fl_8_tgt_need = {
+	value = 0
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 1 } value = sr_site_assault_need_valles_marineris }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 2 } value = sr_site_assault_need_olympus_mons }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 3 } value = sr_site_assault_need_hellas_planitia }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 4 } value = sr_site_assault_need_utopia_planitia }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 5 } value = sr_site_assault_need_arcadia_planitia }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 6 } value = sr_site_assault_need_ceres }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 7 } value = sr_site_assault_need_vesta }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 8 } value = sr_site_assault_need_psyche }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 9 } value = sr_site_assault_need_pallas }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 10 } value = sr_site_assault_need_hygiea }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 11 } value = sr_site_assault_need_io }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 12 } value = sr_site_assault_need_europa }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 13 } value = sr_site_assault_need_ganymede }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 14 } value = sr_site_assault_need_callisto }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 15 } value = sr_site_assault_need_himalia }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 16 } value = sr_site_assault_need_amalthea }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 17 } value = sr_site_assault_need_venus }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 18 } value = sr_site_assault_need_mercury }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 19 } value = sr_site_assault_need_titan }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 20 } value = sr_site_assault_need_enceladus }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 21 } value = sr_site_assault_need_rhea }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 22 } value = sr_site_assault_need_mimas }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 23 } value = sr_site_assault_need_iapetus }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 24 } value = sr_site_assault_need_titania }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 25 } value = sr_site_assault_need_oberon }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 26 } value = sr_site_assault_need_miranda }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 27 } value = sr_site_assault_need_ariel }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 28 } value = sr_site_assault_need_triton }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 29 } value = sr_site_assault_need_proteus }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 30 } value = sr_site_assault_need_pluto }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 31 } value = sr_site_assault_need_eris }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 32 } value = sr_site_assault_need_makemake }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 33 } value = sr_site_assault_need_haumea }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 34 } value = sr_site_assault_need_sedna }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 35 } value = sr_site_assault_need_shackleton }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 36 } value = sr_site_assault_need_peary }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 37 } value = sr_site_assault_need_tranquility }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 38 } value = sr_site_assault_need_marius_hills }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 39 } value = sr_site_assault_need_daedalus }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 40 } value = sr_site_assault_need_imbrium }
+}
+sr_disp_fl_8_tgt_dead = {
+	value = 0
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 1 } value = sr_site_assault_toll_valles_marineris }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 2 } value = sr_site_assault_toll_olympus_mons }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 3 } value = sr_site_assault_toll_hellas_planitia }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 4 } value = sr_site_assault_toll_utopia_planitia }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 5 } value = sr_site_assault_toll_arcadia_planitia }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 6 } value = sr_site_assault_toll_ceres }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 7 } value = sr_site_assault_toll_vesta }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 8 } value = sr_site_assault_toll_psyche }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 9 } value = sr_site_assault_toll_pallas }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 10 } value = sr_site_assault_toll_hygiea }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 11 } value = sr_site_assault_toll_io }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 12 } value = sr_site_assault_toll_europa }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 13 } value = sr_site_assault_toll_ganymede }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 14 } value = sr_site_assault_toll_callisto }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 15 } value = sr_site_assault_toll_himalia }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 16 } value = sr_site_assault_toll_amalthea }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 17 } value = sr_site_assault_toll_venus }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 18 } value = sr_site_assault_toll_mercury }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 19 } value = sr_site_assault_toll_titan }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 20 } value = sr_site_assault_toll_enceladus }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 21 } value = sr_site_assault_toll_rhea }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 22 } value = sr_site_assault_toll_mimas }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 23 } value = sr_site_assault_toll_iapetus }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 24 } value = sr_site_assault_toll_titania }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 25 } value = sr_site_assault_toll_oberon }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 26 } value = sr_site_assault_toll_miranda }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 27 } value = sr_site_assault_toll_ariel }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 28 } value = sr_site_assault_toll_triton }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 29 } value = sr_site_assault_toll_proteus }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 30 } value = sr_site_assault_toll_pluto }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 31 } value = sr_site_assault_toll_eris }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 32 } value = sr_site_assault_toll_makemake }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 33 } value = sr_site_assault_toll_haumea }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 34 } value = sr_site_assault_toll_sedna }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 35 } value = sr_site_assault_toll_shackleton }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 36 } value = sr_site_assault_toll_peary }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 37 } value = sr_site_assault_toll_tranquility }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 38 } value = sr_site_assault_toll_marius_hills }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 39 } value = sr_site_assault_toll_daedalus }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 40 } value = sr_site_assault_toll_imbrium }
+	divide = sr_marine_training_mult
+}
 sr_disp_fl_8_tgt_def_low = {
 	value = sr_disp_fl_8_tgt_def
 	if = { limit = { NOT = { sr_fl_8_target_known = yes } } subtract = 1 }
@@ -4641,6 +5337,93 @@ sr_disp_fl_9_tgt_marines = {
 	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 38 } value = sr_site_shared_marines_marius_hills }
 	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 39 } value = sr_site_shared_marines_daedalus }
 	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 40 } value = sr_site_shared_marines_imbrium }
+}
+sr_disp_fl_9_tgt_need = {
+	value = 0
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 1 } value = sr_site_assault_need_valles_marineris }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 2 } value = sr_site_assault_need_olympus_mons }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 3 } value = sr_site_assault_need_hellas_planitia }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 4 } value = sr_site_assault_need_utopia_planitia }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 5 } value = sr_site_assault_need_arcadia_planitia }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 6 } value = sr_site_assault_need_ceres }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 7 } value = sr_site_assault_need_vesta }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 8 } value = sr_site_assault_need_psyche }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 9 } value = sr_site_assault_need_pallas }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 10 } value = sr_site_assault_need_hygiea }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 11 } value = sr_site_assault_need_io }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 12 } value = sr_site_assault_need_europa }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 13 } value = sr_site_assault_need_ganymede }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 14 } value = sr_site_assault_need_callisto }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 15 } value = sr_site_assault_need_himalia }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 16 } value = sr_site_assault_need_amalthea }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 17 } value = sr_site_assault_need_venus }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 18 } value = sr_site_assault_need_mercury }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 19 } value = sr_site_assault_need_titan }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 20 } value = sr_site_assault_need_enceladus }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 21 } value = sr_site_assault_need_rhea }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 22 } value = sr_site_assault_need_mimas }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 23 } value = sr_site_assault_need_iapetus }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 24 } value = sr_site_assault_need_titania }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 25 } value = sr_site_assault_need_oberon }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 26 } value = sr_site_assault_need_miranda }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 27 } value = sr_site_assault_need_ariel }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 28 } value = sr_site_assault_need_triton }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 29 } value = sr_site_assault_need_proteus }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 30 } value = sr_site_assault_need_pluto }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 31 } value = sr_site_assault_need_eris }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 32 } value = sr_site_assault_need_makemake }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 33 } value = sr_site_assault_need_haumea }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 34 } value = sr_site_assault_need_sedna }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 35 } value = sr_site_assault_need_shackleton }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 36 } value = sr_site_assault_need_peary }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 37 } value = sr_site_assault_need_tranquility }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 38 } value = sr_site_assault_need_marius_hills }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 39 } value = sr_site_assault_need_daedalus }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 40 } value = sr_site_assault_need_imbrium }
+}
+sr_disp_fl_9_tgt_dead = {
+	value = 0
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 1 } value = sr_site_assault_toll_valles_marineris }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 2 } value = sr_site_assault_toll_olympus_mons }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 3 } value = sr_site_assault_toll_hellas_planitia }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 4 } value = sr_site_assault_toll_utopia_planitia }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 5 } value = sr_site_assault_toll_arcadia_planitia }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 6 } value = sr_site_assault_toll_ceres }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 7 } value = sr_site_assault_toll_vesta }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 8 } value = sr_site_assault_toll_psyche }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 9 } value = sr_site_assault_toll_pallas }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 10 } value = sr_site_assault_toll_hygiea }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 11 } value = sr_site_assault_toll_io }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 12 } value = sr_site_assault_toll_europa }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 13 } value = sr_site_assault_toll_ganymede }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 14 } value = sr_site_assault_toll_callisto }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 15 } value = sr_site_assault_toll_himalia }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 16 } value = sr_site_assault_toll_amalthea }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 17 } value = sr_site_assault_toll_venus }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 18 } value = sr_site_assault_toll_mercury }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 19 } value = sr_site_assault_toll_titan }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 20 } value = sr_site_assault_toll_enceladus }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 21 } value = sr_site_assault_toll_rhea }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 22 } value = sr_site_assault_toll_mimas }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 23 } value = sr_site_assault_toll_iapetus }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 24 } value = sr_site_assault_toll_titania }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 25 } value = sr_site_assault_toll_oberon }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 26 } value = sr_site_assault_toll_miranda }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 27 } value = sr_site_assault_toll_ariel }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 28 } value = sr_site_assault_toll_triton }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 29 } value = sr_site_assault_toll_proteus }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 30 } value = sr_site_assault_toll_pluto }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 31 } value = sr_site_assault_toll_eris }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 32 } value = sr_site_assault_toll_makemake }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 33 } value = sr_site_assault_toll_haumea }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 34 } value = sr_site_assault_toll_sedna }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 35 } value = sr_site_assault_toll_shackleton }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 36 } value = sr_site_assault_toll_peary }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 37 } value = sr_site_assault_toll_tranquility }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 38 } value = sr_site_assault_toll_marius_hills }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 39 } value = sr_site_assault_toll_daedalus }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 40 } value = sr_site_assault_toll_imbrium }
+	divide = sr_marine_training_mult
 }
 sr_disp_fl_9_tgt_def_low = {
 	value = sr_disp_fl_9_tgt_def

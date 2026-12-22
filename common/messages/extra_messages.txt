@@ -2377,6 +2377,14 @@ covert_exposure_expelled_notice = {
 	color = good
 }
 
+covert_exposure_un_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/diplomatic_play.dds"
+	notification_type = feed
+	group = "te_covert_notification_group"
+	color = good
+}
+
 covert_exposure_turned_notice = {
 	type = country
 	texture = "gfx/interface/icons/notification_icons/diplomatic_play.dds"
