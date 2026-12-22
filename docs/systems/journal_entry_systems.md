@@ -1682,7 +1682,7 @@ Models failed state mechanics. When a country's average standard of living drops
 
 ## Create New Religion (`je_create_new_religion`)
 
-**Files:** the entry in `common/journal_entries/timeline_extended_journal_entries.txt`; its logic in `te_custom_religion_*.txt` (scripted effects, triggers, values, buttons, static modifiers, on-actions, the bar) and `events/te_custom_religion_events.txt`; the pick buttons, Back, Next and the proclamation in `common/scripted_buttons/timeline_extended_scripted_buttons.txt`.
+**Files:** the entry in `common/journal_entries/timeline_extended_journal_entries.txt`; its logic in `te_custom_religion_*.txt` (scripted effects, triggers, values, buttons, static modifiers, on-actions, the bar) `events/te_custom_religion_events.txt` and `events/te_custom_religion_origins_events.txt`; the pick buttons, Back, Next and the proclamation in `common/scripted_buttons/timeline_extended_scripted_buttons.txt`.
 **Group:** `je_group_internal_affairs`
 
 ### Purpose
@@ -1715,6 +1715,19 @@ Pages 1 to 4 keep the numbers the old four-step wizard gave them, so the pick bu
 - **Relations.** `te_cr_offense` runs in each country. Leaving the tradition always costs more than a schism within it, and the country's own law sets how much it cares (owner, 2026-12-22). Each country remembers its loss (`te_cr_relations_lost`), and an accord or a reconciliation returns half, once.
 - **The protector** (`te_cr_protector`) is the Papal States for Catholics, else the most prestigious country with the old faith under State Religion or Theocracy. It asks for an accord 60 days on (`te_custom_religion.10`). Refused, or ignored and unlucky, it backs the old believers (`te_cr_backed`) until the accord, Cordial relations or its own change of faith. A member of a Religious bloc whose leader keeps the old faith leaves the bloc if it doesn't sign.
 - **Property.** The money scales with GDP, the old faith's share when the page opens (`te_cr_old_share`) and the church law. `te_cr_seized` keeps the running total, the state's rents included, for a reconciliation to repay, twice over after a sale. Rents run on `te_cr_collect_rent` from the country's yearly pulse, so they outlast the entry.
+
+### The origins' stories
+`events/te_custom_religion_origins_events.txt`; the tens digit of an event is its origin. One is told at 40 Readiness (`te_cr_tell_first_tale`) and one a year after the break (`te_cr_tell_second_tale`), where the first left something to follow.
+
+| Origin | At 40 Readiness | After the break |
+|---|---|---|
+| 1 ruler | `.10` a second vision (Readiness, against the ruler's popularity) or a closed book | `.11` others claim visions, while the founder reigns |
+| 2 prophet | `.20` a promise of a seat for the Devout or of a state church law: kept is `.21`, broken after two years `.22`. Refusing costs the prophet's help, and exile makes a martyr (`te_custom_religion.2`) | `.23` when the prophet is gone |
+| 3 popular | `.30` the congregations split: take a side or tolerate both | `.31` the side that lost, if one did |
+| 4 reform | `.40` the old clergy's compromise ends the founding for a smaller reward, once a game | `.41` the clergy who didn't sign |
+| 5 learned | `.50` schools or officials spread the faith (`te_cr_spread`), which ends its slower conversion | `.51` the founders object, if it was spread |
+
+`te_cr_tale` holds the origin told last and outlives an abandoned founding, so abandoning and starting again pays nothing twice. `te_cr_pace` multiplies conversion (1.25 or 0.8) until the faith is settled, inside the same limits.
 
 ### Other variables
 | Variable | Description |
