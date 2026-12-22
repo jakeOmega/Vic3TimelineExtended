@@ -1677,8 +1677,10 @@ nuclear_disarmament = {  # REVIEWED 2026-11-03 (involvement): an imposed restric
 	maintenance_paid_by = target_country
 	cost = 200
 
+	# The demander's inspectors stay as long as the treaty does (#286).
 	source_modifier = {
 		country_nuclear_disarmament_bool = yes
+		country_legitimacy_base_add = -5
 	}
 
 	flags = { show_in_lens can_be_enforced }
@@ -1985,14 +1987,44 @@ nuclear_disarmament = {  # REVIEWED 2026-11-03 (involvement): an imposed restric
 			# zeroing below, which also clears the warheads' progress the
 			# removal loads back to the bar.
 			nd_delivery_remove_legs = yes
-			set_variable = { name = nuclear_weapon_stockpile value = 0 }
+			# The warheads are destroyed over time under inspection (#286;
+			# nd_treaty_disarm_step). nd_is_armed reads the treaty's own flag,
+			# so none can be used, or counts as an arsenal, meanwhile.
+			nd_treaty_disarm_begin = yes
 			set_variable = { name = nuclear_weapon_program_progress value = 0 }
 			set_variable = { name = nuclear_weapons_program_funding value = 0 }
 			remove_modifier = nuclear_power
-			# The removal rebuilt reach while the stockpile still stood. Again
-			# now it is zeroed (nd_is_armed reads the variable), so the list
-			# and the Focus rows' counts are an unarmed country's at once.
+			# The removal rebuilt reach before the warheads were given up. Once
+			# more after it; should the treaty's flag not be readable in this
+			# block yet, the weekly refresh catches up.
 			nd_reach_refresh = yes
+		}
+	}
+
+	# Breaking it early is a case the General Assembly can hold against the
+	# country that agreed to disarm (#286). Whatever was not yet destroyed is
+	# its arsenal again: nd_treaty_disarm_step sees the treaty gone.
+	on_break = {
+		if = {
+			limit = { scope:withdrawing_country = scope:article.source_country }
+			scope:withdrawing_country = {
+				un_dossier_record = { RECORD = nuclear POINTS = un_dos_points_npt_breach }
+				# Vanilla's infamy for breaking a treaty, which each article
+				# charges for itself (04_take_on_debt.txt): 1 a year left of
+				# the binding period, at least 5 and at most 20.
+				change_infamy = {
+					value = {
+						add = 1
+						multiply = {
+							value = scope:treaty_options.remaining_binding_period
+							min = 365
+							divide = 365
+						}
+						max = 20
+						min = 5
+					}
+				}
+			}
 		}
 	}
 }

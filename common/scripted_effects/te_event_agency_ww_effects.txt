@@ -19,7 +19,22 @@ ww_clear_outcome_latches = {
 # changes country (2026-11-08): every world war variable and outcome latch off
 # the country, as the completion outcome takes them. From je_world_war's invalid
 # outcome and, for a belligerent that holds no entry, world_war_events_on_action.
+# With the rule off and a world war under way or winding down, it first marks
+# the game (ww_ended_by_rule, never removed), so that switching the rule on
+# again doesn't bring the entry back for a second one (ww_entry_due). Read on
+# the country's own variables, before they go: the order the outcomes fire in
+# doesn't matter, since each holder marks it for itself.
 ww_stop_for_rule = {
+	if = {
+		limit = {
+			NOT = { te_world_war_on = yes }
+			OR = {
+				has_variable = ww_active_phase
+				has_variable = ww_peace_concluded
+			}
+		}
+		set_global_variable = ww_ended_by_rule
+	}
 	remove_variable = ww_active_phase
 	remove_variable = ww_aggressor_side
 	remove_variable = ww_defender_side

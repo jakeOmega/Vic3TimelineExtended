@@ -1,0 +1,416 @@
+﻿# ============================================================================
+# LUMINARIES: words (docs/systems/mod_systems/luminaries.md)
+# ============================================================================
+# Every line a chosen text prints reads nothing but its own scope, or
+# Character./Country. from the widget the call is made on.
+# ============================================================================
+
+# Their profession.
+te_lum_job_word = {
+	type = character
+	random_valid = no
+	text = {
+		trigger = { var:te_lum_job ?= 1 }
+		localization_key = te_lum_job_physicist
+	}
+	text = {
+		trigger = { var:te_lum_job ?= 2 }
+		localization_key = te_lum_job_chemist
+	}
+	text = {
+		trigger = { var:te_lum_job ?= 3 }
+		localization_key = te_lum_job_biologist
+	}
+	text = {
+		trigger = { var:te_lum_job ?= 4 }
+		localization_key = te_lum_job_mathematician
+	}
+	text = {
+		trigger = { var:te_lum_job ?= 5 }
+		localization_key = te_lum_job_physician
+	}
+	text = {
+		trigger = { var:te_lum_job ?= 6 }
+		localization_key = te_lum_job_engineer
+	}
+	text = {
+		trigger = { var:te_lum_job ?= 11 }
+		localization_key = te_lum_job_novelist
+	}
+	text = {
+		trigger = { var:te_lum_job ?= 12 }
+		localization_key = te_lum_job_poet
+	}
+	text = {
+		trigger = { var:te_lum_job ?= 13 }
+		localization_key = te_lum_job_painter
+	}
+	text = {
+		trigger = { var:te_lum_job ?= 14 }
+		localization_key = te_lum_job_sculptor
+	}
+	text = {
+		trigger = { var:te_lum_job ?= 15 }
+		localization_key = te_lum_job_composer
+	}
+	text = {
+		trigger = { var:te_lum_job ?= 16 }
+		localization_key = te_lum_job_playwright
+	}
+	text = {
+		trigger = { var:te_lum_job ?= 17 }
+		localization_key = te_lum_job_filmmaker
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = concept_te_luminary
+	}
+}
+
+# What they bring where they live.
+te_lum_effect_line = {
+	type = character
+	random_valid = no
+	text = {
+		trigger = { has_role = character_role_te_scientist }
+		localization_key = te_lum_effect_sci
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_lum_effect_art
+	}
+}
+
+# How settled they are.
+te_lum_status_line = {
+	type = character
+	random_valid = no
+	text = {
+		trigger = { AND = { var:te_lum_state ?= 2 has_variable = te_lum_b_c } }
+		localization_key = te_lum_status_leaving
+	}
+	text = {
+		trigger = { AND = { var:te_lum_state ?= 1 has_variable = te_lum_b_c } }
+		localization_key = te_lum_status_tempted
+	}
+	text = {
+		trigger = { AND = { var:te_lum_state ?= 3 has_variable = te_lum_b_c } }
+		localization_key = te_lum_status_kept
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_lum_status_settled
+	}
+}
+
+# The biggest reason abroad appeals more (te_lum_why).
+te_lum_why_line = {
+	type = character
+	random_valid = no
+	text = {
+		trigger = { AND = { var:te_lum_why ?= 1 var:te_lum_why_n > 0 } }
+		localization_key = te_lum_why_free
+	}
+	text = {
+		trigger = { AND = { var:te_lum_why ?= 2 var:te_lum_why_n > 0 } }
+		localization_key = te_lum_why_accept
+	}
+	text = {
+		trigger = { AND = { var:te_lum_why ?= 3 var:te_lum_why_n > 0 } }
+		localization_key = te_lum_why_field
+	}
+	text = {
+		trigger = { AND = { var:te_lum_why ?= 4 var:te_lum_why_n > 0 } }
+		localization_key = te_lum_why_pay
+	}
+	text = {
+		trigger = { AND = { var:te_lum_why ?= 5 var:te_lum_why_n > 0 } }
+		localization_key = te_lum_why_peace
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_lum_why_none
+	}
+}
+
+# The same, as a phrase for the alert.
+te_lum_alert_why = {
+	type = character
+	random_valid = no
+	text = {
+		trigger = { var:te_lum_why ?= 1 }
+		localization_key = te_lum_al_why_free
+	}
+	text = {
+		trigger = { var:te_lum_why ?= 2 }
+		localization_key = te_lum_al_why_accept
+	}
+	text = {
+		trigger = { var:te_lum_why ?= 3 }
+		localization_key = te_lum_al_why_field
+	}
+	text = {
+		trigger = { var:te_lum_why ?= 4 }
+		localization_key = te_lum_al_why_pay
+	}
+	text = {
+		trigger = { var:te_lum_why ?= 5 }
+		localization_key = te_lum_al_why_peace
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_lum_al_why_free
+	}
+}
+
+# The first change that would be enough on its own to keep them.
+te_lum_alert_enough = {
+	type = character
+	random_valid = no
+	text = {
+		trigger = { AND = { has_variable = te_lum_fx_free var:te_lum_fx_free >= te_lum_gap } }
+		localization_key = te_lum_al_enough_free
+	}
+	text = {
+		trigger = { AND = { has_variable = te_lum_fx_accept var:te_lum_fx_accept >= te_lum_gap } }
+		localization_key = te_lum_al_enough_accept
+	}
+	text = {
+		trigger = { AND = { has_variable = te_lum_fx_field var:te_lum_fx_field >= te_lum_gap } }
+		localization_key = te_lum_al_enough_field
+	}
+	text = {
+		trigger = { AND = { has_variable = te_lum_fx_peace var:te_lum_fx_peace >= te_lum_gap } }
+		localization_key = te_lum_al_enough_peace
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_lum_al_enough_none
+	}
+}
+
+# Whether the free change alone would keep one who is leaving.
+te_lum_fix_word_free = {
+	type = character
+	random_valid = no
+	text = {
+		trigger = { NOT = { var:te_lum_state ?= 2 } }
+		localization_key = te_lum_empty
+	}
+	text = {
+		trigger = { AND = { has_variable = te_lum_fx_free var:te_lum_fx_free >= te_lum_gap } }
+		localization_key = te_lum_fix_enough
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_lum_fix_short
+	}
+}
+
+# Whether the accept change alone would keep one who is leaving.
+te_lum_fix_word_accept = {
+	type = character
+	random_valid = no
+	text = {
+		trigger = { NOT = { var:te_lum_state ?= 2 } }
+		localization_key = te_lum_empty
+	}
+	text = {
+		trigger = { AND = { has_variable = te_lum_fx_accept var:te_lum_fx_accept >= te_lum_gap } }
+		localization_key = te_lum_fix_enough
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_lum_fix_short
+	}
+}
+
+# Whether the field change alone would keep one who is leaving.
+te_lum_fix_word_field = {
+	type = character
+	random_valid = no
+	text = {
+		trigger = { NOT = { var:te_lum_state ?= 2 } }
+		localization_key = te_lum_empty
+	}
+	text = {
+		trigger = { AND = { has_variable = te_lum_fx_field var:te_lum_fx_field >= te_lum_gap } }
+		localization_key = te_lum_fix_enough
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_lum_fix_short
+	}
+}
+
+# Whether the peace change alone would keep one who is leaving.
+te_lum_fix_word_peace = {
+	type = character
+	random_valid = no
+	text = {
+		trigger = { NOT = { var:te_lum_state ?= 2 } }
+		localization_key = te_lum_empty
+	}
+	text = {
+		trigger = { AND = { has_variable = te_lum_fx_peace var:te_lum_fx_peace >= te_lum_gap } }
+		localization_key = te_lum_fix_enough
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_lum_fix_short
+	}
+}
+
+# The building their field is done in.
+te_lum_field_building = {
+	type = character
+	random_valid = no
+	text = {
+		trigger = { has_role = character_role_te_scientist }
+		localization_key = building_university
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = building_art_academy
+	}
+}
+
+# The country's free speech law.
+te_lum_speech_word = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { has_law = law_type:law_outlawed_dissent }
+		localization_key = law_outlawed_dissent
+	}
+	text = {
+		trigger = { has_law = law_type:law_censorship }
+		localization_key = law_censorship
+	}
+	text = {
+		trigger = { has_law = law_type:law_right_of_assembly }
+		localization_key = law_right_of_assembly
+	}
+	text = {
+		trigger = { has_law = law_type:law_protected_speech }
+		localization_key = law_protected_speech
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_lum_no_speech_law
+	}
+}
+
+# The likelier kind of its next luminary, with the odds.
+te_lum_next_word = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { te_lum_share_sci >= 50 }
+		localization_key = te_lum_next_sci
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_lum_next_art
+	}
+}
+
+# What an offer costs if it is accepted.
+te_lum_pay_line = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { te_lum_pays_soft = yes }
+		localization_key = te_lum_pay_soft_line
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_lum_pay_money_line
+	}
+}
+
+# Their profession, inside a sentence.
+te_lum_job_low = {
+	type = character
+	random_valid = no
+	text = {
+		trigger = { var:te_lum_job ?= 1 }
+		localization_key = te_lum_low_physicist
+	}
+	text = {
+		trigger = { var:te_lum_job ?= 2 }
+		localization_key = te_lum_low_chemist
+	}
+	text = {
+		trigger = { var:te_lum_job ?= 3 }
+		localization_key = te_lum_low_biologist
+	}
+	text = {
+		trigger = { var:te_lum_job ?= 4 }
+		localization_key = te_lum_low_mathematician
+	}
+	text = {
+		trigger = { var:te_lum_job ?= 5 }
+		localization_key = te_lum_low_physician
+	}
+	text = {
+		trigger = { var:te_lum_job ?= 6 }
+		localization_key = te_lum_low_engineer
+	}
+	text = {
+		trigger = { var:te_lum_job ?= 11 }
+		localization_key = te_lum_low_novelist
+	}
+	text = {
+		trigger = { var:te_lum_job ?= 12 }
+		localization_key = te_lum_low_poet
+	}
+	text = {
+		trigger = { var:te_lum_job ?= 13 }
+		localization_key = te_lum_low_painter
+	}
+	text = {
+		trigger = { var:te_lum_job ?= 14 }
+		localization_key = te_lum_low_sculptor
+	}
+	text = {
+		trigger = { var:te_lum_job ?= 15 }
+		localization_key = te_lum_low_composer
+	}
+	text = {
+		trigger = { var:te_lum_job ?= 16 }
+		localization_key = te_lum_low_playwright
+	}
+	text = {
+		trigger = { var:te_lum_job ?= 17 }
+		localization_key = te_lum_low_filmmaker
+	}
+}
+
+# The alert's description. The top bar can keep an alert after its `valid` turns false, so
+# the line for nobody leaving comes first (#2251).
+te_lum_alert_leaving_text = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { NOT = { has_variable = te_lum_alert } }
+		localization_key = te_lum_alert_leaving_over
+	}
+	text = {
+		localization_key = te_lum_alert_leaving_live
+	}
+}
+
+# The alert's hint. The top bar can keep an alert after its `valid` turns false, so
+# the line for nobody leaving comes first (#2251).
+te_lum_alert_hint_text = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { NOT = { has_variable = te_lum_alert } }
+		localization_key = te_lum_alert_hint_over
+	}
+	text = {
+		localization_key = te_lum_alert_hint_live
+	}
+}

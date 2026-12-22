@@ -21,120 +21,6 @@ rationale): `# REVIEWED YYYY-MM-DD (long_tooltip): why`
 
 _None._
 
-## Backlog
-
-Over the limit since custom loc and concept names are counted (#2293), and listed in
-`docs/audits/long_tooltip_backlog.json`. Each passes while it is no longer than the length recorded
-there. Trim them, then run `python3 long_tooltip_audit.py --prune-backlog`.
-
-| Length | Key | Loc line | Longest custom loc |
-|---:|---|---|---|
-| 1148 | `rt_law_line_tt` | `localization/english/te_miscellaneous_l_english.yml:7107` | `rt_law_effects → rt_law_effects_phaseout` (1148) |
-| 1016 | `banking_dash_mon_band_tt` | `localization/english/te_miscellaneous_l_english.yml:1741` | `te_mon_inflation_band_cost → te_inflation_band_hyper_desc` (638); `te_mon_inflation_band_name → banking_dash_price_band_hyper` (14) |
-| 963 | `banking_dash_mon_target_tt` | `localization/english/te_miscellaneous_l_english.yml:1906` | `te_mon_dial_range_note → banking_dash_mon_range_commodity` (663) |
-| 785 | `banking_dash_tt_cb_sterilize_inflows` | `localization/english/te_miscellaneous_l_english.yml:2129` | `banking_ext_now_sterilize_inflows → banking_ext_now_sterilize_inflows_float` (261); `banking_ext_monthly_sterilize_inflows → banking_nonmod_sterilize_float_tt` (214) |
-| 783 | `te_pa_row_rights_pledge_tt` | `localization/english/te_miscellaneous_l_english.yml:16090` | `te_pa_rp_row_ways → te_pa_rp_row_ways_via` (346) |
-| 773 | `te_pa_aw_camp_tt` | `localization/english/te_miscellaneous_l_english.yml:11892` | `te_pa_camp_money_tt → te_pa_camp_money_backs` (247); `te_pa_camp_opp_text → te_pa_camp_opp → te_pa_row_camp_mv → movement_dominican_national` (75) |
-| 770 | `banking_dash_tt_cb_fx_surrender` | `localization/english/te_miscellaneous_l_english.yml:2123` | `banking_ext_monthly_fx_surrender → banking_nonmod_fx_surrender_tt` (260); `banking_ext_now_fx_surrender → banking_ext_now_fx_surrender_float` (246) |
-| 704 | `banking_dash_mon_band_word_tt` | `localization/english/te_miscellaneous_l_english.yml:1743` | `te_mon_inflation_band_cost → te_inflation_band_hyper_desc` (638); `te_mon_inflation_band_name → banking_dash_price_band_hyper` (14); `banking_dash_price_band_effects → banking_dash_band_unknown` (7) |
-| 692 | `banking_dash_mon_union_tt` | `localization/english/te_miscellaneous_l_english.yml:1946` | `te_mon_union_issuer_note → banking_dash_mon_union_issuer_note_paid` (305); `te_mon_union_regulator_note → banking_dash_mon_union_regulator_note` (254) |
-| 632 | `te_jmap_pick_sol_vs_wealth_desc` | `localization/english/te_concepts_l_english.yml:3447` | `te_jmap_trim_text → te_jmap_trim_text_default_area` (108); `te_jmap_scaled_range_lead → te_jmap_scaled_lead_ranked` (42); `te_jmap_area_text → te_jmap_continent_north_america` (13) |
-| 629 | `te_jmap_pick_family_planning_desc` | `localization/english/te_concepts_l_english.yml:3406` | `te_jmap_trim_text → te_jmap_trim_text_default_area` (108); `te_jmap_scaled_range_lead → te_jmap_scaled_lead_ranked` (42); `te_jmap_area_text → te_jmap_continent_north_america` (13) |
-| 610 | `banking_dash_tt_cb_foreign_borrowing_limits` | `localization/english/te_miscellaneous_l_english.yml:2122` | `banking_ext_now_foreign_borrowing_limits → banking_ext_now_foreign_borrowing_limits_par` (146) |
-| 609 | `banking_dash_mon_fx_tt` | `localization/english/te_miscellaneous_l_english.yml:1824` | `te_mon_fx_sterilized_note → banking_dash_mon_fx_sterilized_on` (87); `te_mon_fx_controls_note → banking_dash_mon_fx_controls_off` (81); `te_mon_fx_surrender_note → banking_dash_mon_fx_surrender_on` (48) |
-| 603 | `te_pa_sum_cartel_tt` | `localization/english/te_miscellaneous_l_english.yml:16239` | `te_pa_cartel_status → te_pa_cartel_status_unproven` (212); `te_pa_cartel_pool_line → te_pa_cartel_pool_some` (84) |
-| 588 | `te_pa_ma_page_posture_tt` | `localization/english/te_miscellaneous_l_english.yml:13979` | `te_pa_ma_posture_ai_c → te_pa_org_posture_ai_tt` (290); `te_pa_ma_posture_does → te_pa_org_posture_favored_does_tt` (277); `te_pa_posture_name → te_pa_posture_restrained` (10) |
-| 579 | `je_space_race_widget_fl_1_target_tt` | `localization/english/te_journal_entries_l_english.yml:1827` | `sr_fl_1_target_intel → je_space_race_widget_fl_1_intel_unknown` (286); `sr_fl_1_target_price → sr_fl_target_free_price_tt` (222); `sr_fl_1_target_name → sr_site_name_venus` (19) |
-| 579 | `je_space_race_widget_fl_2_target_tt` | `localization/english/te_journal_entries_l_english.yml:1839` | `sr_fl_2_target_intel → je_space_race_widget_fl_2_intel_unknown` (286); `sr_fl_2_target_price → sr_fl_target_free_price_tt` (222); `sr_fl_2_target_name → sr_site_name_venus` (19) |
-| 579 | `je_space_race_widget_fl_3_target_tt` | `localization/english/te_journal_entries_l_english.yml:1851` | `sr_fl_3_target_intel → je_space_race_widget_fl_3_intel_unknown` (286); `sr_fl_3_target_price → sr_fl_target_free_price_tt` (222); `sr_fl_3_target_name → sr_site_name_venus` (19) |
-| 579 | `je_space_race_widget_fl_4_target_tt` | `localization/english/te_journal_entries_l_english.yml:1863` | `sr_fl_4_target_intel → je_space_race_widget_fl_4_intel_unknown` (286); `sr_fl_4_target_price → sr_fl_target_free_price_tt` (222); `sr_fl_4_target_name → sr_site_name_venus` (19) |
-| 579 | `je_space_race_widget_fl_5_target_tt` | `localization/english/te_journal_entries_l_english.yml:1875` | `sr_fl_5_target_intel → je_space_race_widget_fl_5_intel_unknown` (286); `sr_fl_5_target_price → sr_fl_target_free_price_tt` (222); `sr_fl_5_target_name → sr_site_name_venus` (19) |
-| 579 | `je_space_race_widget_fl_6_target_tt` | `localization/english/te_journal_entries_l_english.yml:1887` | `sr_fl_6_target_intel → je_space_race_widget_fl_6_intel_unknown` (286); `sr_fl_6_target_price → sr_fl_target_free_price_tt` (222); `sr_fl_6_target_name → sr_site_name_venus` (19) |
-| 579 | `je_space_race_widget_fl_7_target_tt` | `localization/english/te_journal_entries_l_english.yml:1899` | `sr_fl_7_target_intel → je_space_race_widget_fl_7_intel_unknown` (286); `sr_fl_7_target_price → sr_fl_target_free_price_tt` (222); `sr_fl_7_target_name → sr_site_name_venus` (19) |
-| 579 | `je_space_race_widget_fl_8_target_tt` | `localization/english/te_journal_entries_l_english.yml:1911` | `sr_fl_8_target_intel → je_space_race_widget_fl_8_intel_unknown` (286); `sr_fl_8_target_price → sr_fl_target_free_price_tt` (222); `sr_fl_8_target_name → sr_site_name_venus` (19) |
-| 579 | `je_space_race_widget_fl_9_target_tt` | `localization/english/te_journal_entries_l_english.yml:1923` | `sr_fl_9_target_intel → je_space_race_widget_fl_9_intel_unknown` (286); `sr_fl_9_target_price → sr_fl_target_free_price_tt` (222); `sr_fl_9_target_name → sr_site_name_venus` (19) |
-| 575 | `te_pa_ma_ledger_row_suspect` | `localization/english/te_miscellaneous_l_english.yml:13966` | `te_pa_ledger_line → te_pa_ledger_verb_43 → te_pa_ledger_split → te_pa_ledger_split3_43 → te_pa_ledger_why_3 → te_pa_ledger_r_5_law → te_pa_ledger_law → law_pro_capital_ministry_of_labor` (452); `te_pa_org_name_c → te_pa_oname_44 → te_pa_org_who_c → te_pa_oname_who_movement_hindu_nationalist` (42) |
-| 568 | `te_pa_ca_rb_dir_tt` | `localization/english/te_miscellaneous_l_english.yml:12372` | `te_rb_dir_does → te_rb_dir_com_effects` (335); `te_rb_dir_cost → te_rb_dir_pat_cost_tt` (109); `te_rb_dir_name → te_rb_dir_com_name` (21) |
-| 561 | `banking_dash_bubble_tt` | `localization/english/te_miscellaneous_l_english.yml:1570` | `te_mon_stance_bubble_effect → banking_dash_stance_bub_very_loose` (61); `te_mon_stance_band_name → banking_dash_stance_band_very_loose` (10) |
-| 550 | `banking_dash_mon_delegation_tt` | `localization/english/te_miscellaneous_l_english.yml:1802` | `te_mon_delegation_purchase_hint → banking_dash_mon_delegation_purchase_hint` (201) |
-| 547 | `banking_dash_tt_cb_restrict_inflows` | `localization/english/te_miscellaneous_l_english.yml:2128` | `banking_ext_now_restrict_inflows → banking_ext_now_restrict_inflows_gold` (240) |
-| 538 | `je_colonial_empire_tt_assimilation` | `localization/english/te_journal_entries_l_english.yml:605` |  |
-| 537 | `je_un_auth_bar_funding_tt` | `localization/english/te_journal_entries_l_english.yml:3107` |  |
-| 528 | `je_space_race_widget_def_marines_tt_mars` | `localization/english/te_journal_entries_l_english.yml:1667` |  |
-| 527 | `banking_dash_ro_fx_tt` | `localization/english/te_miscellaneous_l_english.yml:2073` |  |
-| 527 | `te_pa_page_ord_tt` | `localization/english/te_miscellaneous_l_english.yml:14694` | `te_pa_ord_status_firm → te_pa_ord_status_firm_overseen` (125) |
-| 526 | `je_space_race_widget_def_marines_tt_moon` | `localization/english/te_journal_entries_l_english.yml:1668` |  |
-| 522 | `concept_te_pa_pv_oversight_desc` | `localization/english/te_concepts_l_english.yml:1075` |  |
-| 522 | `te_nation_type_country_un_authority_target_add_tt` | `localization/english/te_nation_generated_l_english.yml:98` |  |
-| 521 | `je_un_auth_bar_delivery_tt` | `localization/english/te_journal_entries_l_english.yml:3106` |  |
-| 520 | `banking_dash_value_change_tt` | `localization/english/te_miscellaneous_l_english.yml:2152` | `banking_dash_momentum_band_edges → banking_dash_momentum_edges_steady` (17); `banking_dash_momentum_band → banking_dash_momentum_band_overheating` (11) |
-| 520 | `je_space_race_widget_mod_yard_tt` | `localization/english/te_journal_entries_l_english.yml:2271` |  |
-| 520 | `te_pa_row_fv_tt` | `localization/english/te_miscellaneous_l_english.yml:16072` |  |
-| 519 | `banking_dash_mon_pegconf_tt` | `localization/english/te_miscellaneous_l_english.yml:1870` | `te_mon_peg_suspension_note → banking_dash_mon_peg_suspension_due` (81) |
-| 518 | `te_pa_ma_pv_card_eb_tt` | `localization/english/te_miscellaneous_l_english.yml:13990` |  |
-| 517 | `te_state_climate_winter_tt` | `localization/english/te_miscellaneous_l_english.yml:17181` |  |
-| 516 | `banking_dash_mon_bs_cred_to_tt` | `localization/english/te_miscellaneous_l_english.yml:1756` |  |
-| 515 | `te_state_climate_heat_stress_tt` | `localization/english/te_miscellaneous_l_english.yml:17170` |  |
-| 514 | `concept_te_pa_pv_llc_desc` | `localization/english/te_concepts_l_english.yml:1066` |  |
-| 514 | `te_state_climate_sun_tt` | `localization/english/te_miscellaneous_l_english.yml:17178` |  |
-| 512 | `TE_STATE_HOMELAND_TT` | `localization/english/te_miscellaneous_l_english.yml:1197` |  |
-| 510 | `te_grid_suggest_rank_tt` | `localization/english/te_miscellaneous_l_english.yml:10689` |  |
-| 509 | `TE_STATE_WEALTH_TT` | `localization/english/te_miscellaneous_l_english.yml:1253` |  |
-| 507 | `TE_STATE_GRID_ROW_CABLES_TT` | `localization/english/te_miscellaneous_l_english.yml:1175` |  |
-| 507 | `te_pa_row_posture_tt` | `localization/english/te_miscellaneous_l_english.yml:16089` | `te_pa_posture_does → te_pa_posture_favored_does_tt` (442); `te_pa_posture_name → te_pa_posture_restrained` (10) |
-| 506 | `nd_w_strike_mission_3_tt` | `localization/english/te_miscellaneous_l_english.yml:6698` |  |
-| 506 | `nd_w_survivability_row_tt` | `localization/english/te_miscellaneous_l_english.yml:6748` |  |
-| 506 | `te_pa_aw_case_odds_tt` | `localization/english/te_miscellaneous_l_english.yml:11902` |  |
-| 505 | `je_space_race_widget_mod_yard_tt_jupiter` | `localization/english/te_journal_entries_l_english.yml:2275` |  |
-| 505 | `je_space_race_widget_mod_yard_tt_neptune` | `localization/english/te_journal_entries_l_english.yml:2279` |  |
-| 504 | `je_iw_op_row_tech_stolen_tt` | `localization/english/te_journal_entries_l_english.yml:892` |  |
-| 504 | `je_space_race_widget_mod_yard_tt_saturn` | `localization/english/te_journal_entries_l_english.yml:2280` |  |
-| 504 | `je_space_race_widget_mod_yard_tt_uranus` | `localization/english/te_journal_entries_l_english.yml:2281` |  |
-| 503 | `je_space_race_widget_ebase_tt` | `localization/english/te_journal_entries_l_english.yml:1764` |  |
-| 502 | `te_jmap_pick_farming_change_desc` | `localization/english/te_concepts_l_english.yml:3407` | `te_jmap_trim_text → te_jmap_trim_text_default_area` (108); `te_jmap_scaled_range_lead → te_jmap_scaled_lead_ranked` (42); `te_jmap_area_text → te_jmap_continent_north_america` (13) |
-| 501 | `je_space_race_widget_habs_tt_amalthea` | `localization/english/te_journal_entries_l_english.yml:2093` |  |
-| 501 | `je_space_race_widget_habs_tt_arcadia_planitia` | `localization/english/te_journal_entries_l_english.yml:2094` |  |
-| 501 | `je_space_race_widget_habs_tt_ariel` | `localization/english/te_journal_entries_l_english.yml:2095` |  |
-| 501 | `je_space_race_widget_habs_tt_callisto` | `localization/english/te_journal_entries_l_english.yml:2096` |  |
-| 501 | `je_space_race_widget_habs_tt_ceres` | `localization/english/te_journal_entries_l_english.yml:2097` |  |
-| 501 | `je_space_race_widget_habs_tt_daedalus` | `localization/english/te_journal_entries_l_english.yml:2098` |  |
-| 501 | `je_space_race_widget_habs_tt_enceladus` | `localization/english/te_journal_entries_l_english.yml:2099` |  |
-| 501 | `je_space_race_widget_habs_tt_eris` | `localization/english/te_journal_entries_l_english.yml:2100` |  |
-| 501 | `je_space_race_widget_habs_tt_europa` | `localization/english/te_journal_entries_l_english.yml:2101` |  |
-| 501 | `je_space_race_widget_habs_tt_ganymede` | `localization/english/te_journal_entries_l_english.yml:2102` |  |
-| 501 | `je_space_race_widget_habs_tt_haumea` | `localization/english/te_journal_entries_l_english.yml:2103` |  |
-| 501 | `je_space_race_widget_habs_tt_hellas_planitia` | `localization/english/te_journal_entries_l_english.yml:2104` |  |
-| 501 | `je_space_race_widget_habs_tt_himalia` | `localization/english/te_journal_entries_l_english.yml:2105` |  |
-| 501 | `je_space_race_widget_habs_tt_hygiea` | `localization/english/te_journal_entries_l_english.yml:2106` |  |
-| 501 | `je_space_race_widget_habs_tt_iapetus` | `localization/english/te_journal_entries_l_english.yml:2107` |  |
-| 501 | `je_space_race_widget_habs_tt_imbrium` | `localization/english/te_journal_entries_l_english.yml:2108` |  |
-| 501 | `je_space_race_widget_habs_tt_io` | `localization/english/te_journal_entries_l_english.yml:2109` |  |
-| 501 | `je_space_race_widget_habs_tt_makemake` | `localization/english/te_journal_entries_l_english.yml:2110` |  |
-| 501 | `je_space_race_widget_habs_tt_marius_hills` | `localization/english/te_journal_entries_l_english.yml:2111` |  |
-| 501 | `je_space_race_widget_habs_tt_mercury` | `localization/english/te_journal_entries_l_english.yml:2112` |  |
-| 501 | `je_space_race_widget_habs_tt_mimas` | `localization/english/te_journal_entries_l_english.yml:2113` |  |
-| 501 | `je_space_race_widget_habs_tt_miranda` | `localization/english/te_journal_entries_l_english.yml:2114` |  |
-| 501 | `je_space_race_widget_habs_tt_oberon` | `localization/english/te_journal_entries_l_english.yml:2115` |  |
-| 501 | `je_space_race_widget_habs_tt_olympus_mons` | `localization/english/te_journal_entries_l_english.yml:2116` |  |
-| 501 | `je_space_race_widget_habs_tt_pallas` | `localization/english/te_journal_entries_l_english.yml:2117` |  |
-| 501 | `je_space_race_widget_habs_tt_peary` | `localization/english/te_journal_entries_l_english.yml:2118` |  |
-| 501 | `je_space_race_widget_habs_tt_pluto` | `localization/english/te_journal_entries_l_english.yml:2119` |  |
-| 501 | `je_space_race_widget_habs_tt_proteus` | `localization/english/te_journal_entries_l_english.yml:2120` |  |
-| 501 | `je_space_race_widget_habs_tt_psyche` | `localization/english/te_journal_entries_l_english.yml:2121` |  |
-| 501 | `je_space_race_widget_habs_tt_rhea` | `localization/english/te_journal_entries_l_english.yml:2122` |  |
-| 501 | `je_space_race_widget_habs_tt_sedna` | `localization/english/te_journal_entries_l_english.yml:2123` |  |
-| 501 | `je_space_race_widget_habs_tt_shackleton` | `localization/english/te_journal_entries_l_english.yml:2124` |  |
-| 501 | `je_space_race_widget_habs_tt_titan` | `localization/english/te_journal_entries_l_english.yml:2125` |  |
-| 501 | `je_space_race_widget_habs_tt_titania` | `localization/english/te_journal_entries_l_english.yml:2126` |  |
-| 501 | `je_space_race_widget_habs_tt_tranquility` | `localization/english/te_journal_entries_l_english.yml:2127` |  |
-| 501 | `je_space_race_widget_habs_tt_triton` | `localization/english/te_journal_entries_l_english.yml:2128` |  |
-| 501 | `je_space_race_widget_habs_tt_utopia_planitia` | `localization/english/te_journal_entries_l_english.yml:2129` |  |
-| 501 | `je_space_race_widget_habs_tt_valles_marineris` | `localization/english/te_journal_entries_l_english.yml:2130` |  |
-| 501 | `je_space_race_widget_habs_tt_venus` | `localization/english/te_journal_entries_l_english.yml:2131` |  |
-| 501 | `je_space_race_widget_habs_tt_vesta` | `localization/english/te_journal_entries_l_english.yml:2132` |  |
-| 501 | `te_pa_aw_goal_5_tt` | `localization/english/te_miscellaneous_l_english.yml:11973` |  |
-| 501 | `te_pa_org_h_press_tt` | `localization/english/te_miscellaneous_l_english.yml:14300` |  |
-
 ## Reviewed exemptions
 
 - `te_pa_osa_expose_tt` (1287) — `localization/english/te_miscellaneous_l_english.yml` — **2026-12-04**: the chance's base, our laws' and institutions' live sum (each law's tooltip carries its part), and each action's term, after what exposure does
@@ -142,6 +28,8 @@ there. Trim them, then run `python3 long_tooltip_audit.py --prune-backlog`.
 - `banking_dash_tt_cb_open_market_ops` (946) — `localization/english/te_miscellaneous_l_english.yml` — **2026-10-27**: an intervention's card, read before the tool is used: its requirements and every effect, the ones no modifier carries written as lines (BNK-5 and BNK-6 cut its flavor to what no line says)
 - `banking_dash_tt_cb_capital_controls_outflow` (909) — `localization/english/te_miscellaneous_l_english.yml` — **2026-10-27**: an intervention's card, read before the tool is used: its requirements and every effect, the ones no modifier carries written as lines (BNK-5 and BNK-6 cut its flavor to what no line says)
 - `je_colonial_empire_tt_garrison` (858) — `localization/english/te_journal_entries_l_english.yml` — **2026-12-11**: a program card read before a step: its costs, what each level adds, the full modifier, then the private actors for and against it (the rule for every actor hook: both ends show the link)
+- `banking_dash_tt_cb_sterilize_inflows` (785) — `localization/english/te_miscellaneous_l_english.yml` — **2026-12-22**: an intervention's card, read before the tool is used: its requirements, what it does on this currency and every effect, the ones no modifier carries written as lines (as its siblings')
+- `banking_dash_tt_cb_fx_surrender` (770) — `localization/english/te_miscellaneous_l_english.yml` — **2026-12-22**: an intervention's card, read before the tool is used: its requirements, what it does on this currency and every effect, the ones no modifier carries written as lines (as its siblings')
 - `banking_dash_tt_cb_emergency_import_financing` (726) — `localization/english/te_miscellaneous_l_english.yml` — **2026-10-27**: an intervention's card, read before the tool is used: its requirements and every effect, the ones no modifier carries written as lines (BNK-5 and BNK-6 cut its flavor to what no line says)
 - `je_space_race_widget_bases_tt_hellas_planitia` (710) — `localization/english/te_journal_entries_l_english.yml` — **2026-11-21**: a figure table: the site's room and grade, then its ground type's seven figures, one line a good (gui_style_guide rule 3); the rules are in the Mine Grade and Ground Type concepts and on the Help page
 - `je_space_race_widget_bases_tt_olympus_mons` (710) — `localization/english/te_journal_entries_l_english.yml` — **2026-11-21**: a figure table: the site's room and grade, then its ground type's seven figures, one line a good (gui_style_guide rule 3); the rules are in the Mine Grade and Ground Type concepts and on the Help page
@@ -196,20 +84,23 @@ there. Trim them, then run `python3 long_tooltip_audit.py --prune-backlog`.
 - `je_space_race_widget_fab_tt` (642) — `localization/english/te_journal_entries_l_english.yml` — **2026-11-26**: the breakdown of the panel's two figures, where the month's points come from with the bonus on them, then the stock's cap in its three parts (gui_style_guide rule 3); the module rules are in the Colony Module concept
 - `je_space_race_widget_ss_bases_tt_sulfurous` (638) — `localization/english/te_journal_entries_l_english.yml` — **2026-11-21**: a figure table: the site's room and grade, then its ground type's seven figures, one line a good (gui_style_guide rule 3); the rules are in the Mine Grade and Ground Type concepts and on the Help page
 - `je_space_race_widget_ss_bases_tt_icy` (637) — `localization/english/te_journal_entries_l_english.yml` — **2026-11-21**: a figure table: the site's room and grade, then its ground type's seven figures, one line a good (gui_style_guide rule 3); the rules are in the Mine Grade and Ground Type concepts and on the Help page
-- `te_pa_org_mil_tt` (593) — `localization/english/te_miscellaneous_l_english.yml` — **2026-12-07**: a factor table: militancy and each of its twenty-four terms, one line a term, so the hover adds up to the figure (style rule 3, the reason behind a value)
+- `banking_dash_tt_cb_foreign_borrowing_limits` (610) — `localization/english/te_miscellaneous_l_english.yml` — **2026-12-22**: an intervention's card, read before the tool is used: its requirements, what it does on this currency and every effect, the ones no modifier carries written as lines (as its siblings')
+- `banking_dash_mon_fx_tt` (606) — `localization/english/te_miscellaneous_l_english.yml` — **2026-12-22**: a factor table: where the index is heading and each live term it adds up from, one line a term (style rule 3, the reason behind a value)
+- `te_pa_ma_ledger_row_suspect` (575) — `localization/english/te_miscellaneous_l_english.yml` — **2026-12-22**: a ledger row's sentence, not a hover: its longest branch names three parties' interest groups and a law, and the usual row is under 200
 - `te_demog_st_tfr_tt` (573) — `localization/english/te_miscellaneous_l_english.yml` — **2026-10-27**: a factor table: the rate and the twelve multipliers it is the product of, each a live figure; the model behind them is in How, under Children per Woman
+- `te_pa_org_mil_tt` (572) — `localization/english/te_miscellaneous_l_english.yml` — **2026-12-07**: a factor table: militancy and each of its twenty-four terms, one line a term, so the hover adds up to the figure (style rule 3, the reason behind a value)
 - `te_demog_st_acc_tt` (570) — `localization/english/te_miscellaneous_l_english.yml` — **2026-12-02**: a breakdown of where access is heading, a line each for markets and charity, the law and its cap, then the pace (style rule 3, the reason behind a value)
 - `je_space_race_widget_eb_near_earth_tt` (569) — `localization/english/te_journal_entries_l_english.yml` — **2026-11-21**: a figure table, as each colony's Bases hover: the near-Earth asteroids' room and grade, then Mixed ground's seven figures, one line a good (gui_style_guide rule 3); the rules are in the Mine Grade and Ground Type concepts and on the Help page
 - `GW_AEROSOL_INJECTION_DESC` (565) — `localization/english/te_miscellaneous_l_english.yml` — **2026-12-11**: the policy's own text runs near the limit; the private actors line names who reacts, the rule for every cross-system hook
 - `te_demog_st_dc_work_tt` (553) — `localization/english/te_miscellaneous_l_english.yml` — **2026-12-02**: a factor table: the rate and its two multipliers, a note under each saying what moves it (style rule 3, the reason behind a value)
+- `banking_dash_tt_cb_restrict_inflows` (547) — `localization/english/te_miscellaneous_l_english.yml` — **2026-12-22**: an intervention's card, read before the tool is used: its requirements, what it does on this currency and every effect, the ones no modifier carries written as lines (as its siblings')
+- `je_colonial_empire_tt_assimilation` (538) — `localization/english/te_journal_entries_l_english.yml` — **2026-12-22**: a program card read before a step, as Garrison's: its costs, what each level adds, the full modifier, then the private actors against it
 
 ## Coverage
 
 - threshold: 500 characters
-- total flags: 170
+- total flags: 72
 - unreviewed: 0
-- exempted: 65
-- backlog: 105
+- exempted: 72
 - stale tags: 0
-- stale backlog entries: 0
 

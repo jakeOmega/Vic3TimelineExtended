@@ -1342,6 +1342,10 @@ types te_system_tab_widgets
 	### § 9.1): one shape for a system's tab, wherever it is mounted, so the
 	### journal-entry tabs stop drifting in column width and link font. Each
 	### system's te_<system>_tab_body derives from it and fills the blocks:
+	###   tab_anchor                the frame's own centering anchor. The Space
+	###                             Race's milestones empty it: their frames
+	###                             stack, and one that grows has to move the
+	###                             next down (gotcha #52, #2040)
 	###   tab_country               the Country the sections read (spec 2026-11-02-
 	###                             charts-help-national-info § 6.3): the player,
 	###                             GetPlayer, on the root, so the header and the
@@ -1384,7 +1388,9 @@ types te_system_tab_widgets
 	### society tab, budget_panel.gui's Declare Bankruptcy button).
 	type te_system_tab_frame = flowcontainer {
 		direction = vertical
-		parentanchor = hcenter
+		block "tab_anchor" {
+			parentanchor = hcenter
+		}
 		ignoreinvisible = yes
 		spacing = 10
 

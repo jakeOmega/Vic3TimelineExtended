@@ -1,0 +1,928 @@
+﻿# ============================================================================
+# LUMINARIES: effects (docs/systems/mod_systems/luminaries.md)
+# ============================================================================
+# STATE, on the luminary (character), all variables, so it moves with them:
+#   te_lum_job         their profession (1 to 6 scientists, 11 to 17 artists)
+#   te_lum_since       the month they made their name (te_history_month_index)
+#   te_lum_state       0 Settled, 1 Tempted, 2 Leaving, 3 Kept In (would leave,
+#                      but home has Closed Borders)
+#   te_lum_months      while Leaving, the months left
+#   te_lum_scan        months to the next look at the whole world
+#   te_lum_b_c         the country abroad that appeals to them most
+#   te_lum_h_<term>, te_lum_b_<term>   what home and that country come to on
+#                      field, accept, free, pay, lang, peace, ties, and all
+#   te_lum_why         the biggest reason abroad leads (1 free, 2 accept,
+#                      3 field, 4 pay, 5 peace)
+#   te_lum_fx_<fix>    what would keep them, in points: free, accept, field
+#                      (te_lum_fx_levels of buildings), peace; unset when none
+#   te_lum_ofr_by, te_lum_ofr_m, te_lum_ofr_soft   an open Offer a Chair: from
+#                      whom, months to the answer, set when paid in Soft Power
+#   te_lum_no (list), te_lum_no_m   who they have refused, and for how long
+# On the country: te_lum_n_sci, te_lum_n_art (how many live here), te_lum_b_sci,
+# te_lum_b_art (what they count for: a Kept In one is half), te_lum_mine (list,
+# in the panel's order), te_lum_gone (list, who left us), te_lum_uni, te_lum_arts,
+# te_lum_p, te_lum_sci (yearly), te_lum_alert (who leaves soonest), te_lum_ofr_n,
+# and a player's te_lum_rows (the window's list) with its filter, order and
+# way of paying.
+# Global: te_lum_all (list, every luminary alive), te_lum_world (how many).
+#
+# ORDER. The world's month (te_lum_world_month) runs from the global pulse and
+# touches no modifier: a multiplier is read against ROOT, which that pulse has
+# none of. Each country's own month (te_lum_country_month, ROOT the country) is
+# the one place that refreshes the two bonuses.
+# ============================================================================
+
+# ---- the year: schools, the world's most, and everyone's chance -------------
+# Scope: none.
+te_lum_world_year = {
+	set_global_variable = { name = te_lum_uni_max value = 1 }
+	set_global_variable = { name = te_lum_arts_max value = 1 }
+	set_global_variable = { name = te_lum_w_all value = 0 }
+	every_country = {
+		limit = { NOT = { is_country_type = decentralized } }
+		set_variable = { name = te_lum_uni value = te_lum_uni_levels }
+		set_variable = { name = te_lum_arts value = te_lum_art_levels }
+		set_variable = { name = te_lum_ws value = te_lum_weight_sci }
+		set_variable = { name = te_lum_wa value = te_lum_weight_art }
+		change_global_variable = { name = te_lum_w_all add = var:te_lum_ws }
+		change_global_variable = { name = te_lum_w_all add = var:te_lum_wa }
+		if = {
+			limit = { var:te_lum_uni > global_var:te_lum_uni_max }
+			set_global_variable = { name = te_lum_uni_max value = var:te_lum_uni }
+		}
+		if = {
+			limit = { var:te_lum_arts > global_var:te_lum_arts_max }
+			set_global_variable = { name = te_lum_arts_max value = var:te_lum_arts }
+		}
+	}
+	every_country = {
+		limit = {
+			NOT = { is_country_type = decentralized }
+			has_variable = te_lum_ws
+			has_variable = te_lum_wa
+			global_var:te_lum_w_all > 0
+		}
+		set_variable = {
+			name = te_lum_p
+			value = {
+				value = var:te_lum_ws
+				add = var:te_lum_wa
+				divide = global_var:te_lum_w_all
+				multiply = te_lum_world_births
+				max = te_lum_birth_max
+			}
+		}
+		if = {
+			limit = { var:te_lum_p > 0 }
+			set_variable = {
+				name = te_lum_sci
+				value = {
+					value = var:te_lum_ws
+					divide = {
+						value = var:te_lum_ws
+						add = var:te_lum_wa
+					}
+					multiply = 100
+					round = yes
+				}
+			}
+		}
+		remove_variable = te_lum_ws
+		remove_variable = te_lum_wa
+	}
+}
+
+# ---- the world's month ------------------------------------------------------
+# Scope: none.
+te_lum_world_month = {
+	# Rebuilt rather than pruned: a dead entry may not be nameable
+	# (scripting_best_practices.md, containers rule 16).
+	if = {
+		limit = { has_global_variable_list = te_lum_all }
+		every_in_global_list = {
+			variable = te_lum_all
+			limit = {
+				is_character_alive = yes
+				exists = owner
+			}
+			add_to_temporary_list = te_lum_alive
+		}
+		clear_global_variable_list = te_lum_all
+	}
+	set_global_variable = { name = te_lum_world value = 0 }
+	every_in_list = {
+		list = te_lum_alive
+		add_to_global_variable_list = { name = te_lum_all target = this }
+		change_global_variable = { name = te_lum_world add = 1 }
+		save_scope_as = te_lum_c
+		owner = { save_scope_as = te_lum_home_c }
+		te_lum_one_month = yes
+	}
+	# Our place: one more than the countries that have more.
+	every_country = {
+		limit = {
+			OR = {
+				has_variable = te_lum_n_sci
+				has_variable = te_lum_n_art
+			}
+		}
+		save_scope_as = te_lum_ranked
+		set_variable = { name = te_lum_rank value = 1 }
+		every_country = {
+			limit = {
+				has_variable = te_lum_n_sci
+				te_lum_all_kinds > scope:te_lum_ranked.te_lum_all_kinds
+			}
+			scope:te_lum_ranked = { change_variable = { name = te_lum_rank add = 1 } }
+		}
+	}
+}
+
+# One luminary's month. Scope: character, saved as scope:te_lum_c; their
+# country as scope:te_lum_home_c.
+te_lum_one_month = {
+	if = {
+		limit = { has_variable = te_lum_no_m }
+		change_variable = { name = te_lum_no_m add = -1 }
+		if = {
+			limit = { var:te_lum_no_m <= 0 }
+			remove_variable = te_lum_no_m
+			if = {
+				limit = { has_variable_list = te_lum_no }
+				clear_variable_list = te_lum_no
+			}
+		}
+	}
+	te_lum_read = { W = h FROM = te_lum_home_c }
+	# The best place abroad: looked for once a year, or when the last one is
+	# gone or would no longer take them; its figures are read monthly.
+	change_variable = { name = te_lum_scan add = -1 }
+	if = {
+		limit = {
+			OR = {
+				var:te_lum_scan <= 0
+				NOT = { has_variable = te_lum_b_c }
+				NOT = { exists = var:te_lum_b_c }
+				AND = {
+					has_variable = te_lum_b_c
+					var:te_lum_b_c ?= { NOT = { te_lum_takes = yes } }
+				}
+			}
+		}
+		set_variable = { name = te_lum_scan value = te_lum_scan_months }
+		if = {
+			limit = { has_variable = te_lum_b_c }
+			remove_variable = te_lum_b_c
+		}
+		ordered_country = {
+			limit = { te_lum_takes = yes }
+			order_by = te_lum_appeal
+			max = 1
+			check_range_bounds = no
+			save_scope_as = te_lum_found
+			scope:te_lum_c = {
+				set_variable = { name = te_lum_b_c value = scope:te_lum_found }
+			}
+		}
+	}
+	if = {
+		limit = {
+			has_variable = te_lum_b_c
+			exists = var:te_lum_b_c
+		}
+		var:te_lum_b_c = { save_scope_as = te_lum_best_c }
+		te_lum_read = { W = b FROM = te_lum_best_c }
+		te_lum_weigh = yes
+	}
+	else = {
+		# Nowhere would take them.
+		if = {
+			limit = { has_variable = te_lum_b_all }
+			remove_variable = te_lum_b_all
+		}
+		te_lum_settle = { STATE = 0 }
+	}
+	# An answer due to an offer, last: it may move them.
+	if = {
+		limit = { has_variable = te_lum_ofr_by }
+		change_variable = { name = te_lum_ofr_m add = -1 }
+		if = {
+			limit = { NOT = { exists = var:te_lum_ofr_by } }
+			te_lum_offer_close = yes
+		}
+		else_if = {
+			limit = { var:te_lum_ofr_m <= 0 }
+			var:te_lum_ofr_by = { save_scope_as = te_lum_bidder }
+			te_lum_offer_answer = yes
+		}
+	}
+}
+
+# What scope:$FROM$ comes to for this luminary, stored as te_lum_$W$_<term>.
+te_lum_read = {
+	set_variable = { name = te_lum_$W$_field value = scope:$FROM$.te_lum_t_field }
+	set_variable = { name = te_lum_$W$_accept value = scope:$FROM$.te_lum_t_accept }
+	set_variable = { name = te_lum_$W$_free value = scope:$FROM$.te_lum_t_free }
+	set_variable = { name = te_lum_$W$_pay value = scope:$FROM$.te_lum_t_pay }
+	set_variable = { name = te_lum_$W$_lang value = scope:$FROM$.te_lum_t_lang }
+	set_variable = { name = te_lum_$W$_peace value = scope:$FROM$.te_lum_t_peace }
+	set_variable = { name = te_lum_$W$_ties value = scope:$FROM$.te_lum_t_ties }
+	set_variable = { name = te_lum_$W$_all value = scope:$FROM$.te_lum_appeal }
+}
+
+# Home against the best place abroad: the state, the reason, the fixes, and the
+# countdown. Scope: character; scope:te_lum_best_c is that place.
+te_lum_weigh = {
+	# The biggest reason: the term home trails on most.
+	set_variable = { name = te_lum_why value = 1 }
+	set_variable = { name = te_lum_why_n value = te_lum_d_free }
+	te_lum_why_try = { TERM = accept CODE = 2 }
+	te_lum_why_try = { TERM = field CODE = 3 }
+	te_lum_why_try = { TERM = pay CODE = 4 }
+	te_lum_why_try = { TERM = peace CODE = 5 }
+	if = {
+		limit = { te_lum_gap <= 0 }
+		if = {
+			limit = { te_lum_gap >= { value = te_lum_tempt_gap multiply = -1 } }
+			te_lum_settle = { STATE = 1 }
+		}
+		else = {
+			te_lum_settle = { STATE = 0 }
+		}
+	}
+	else_if = {
+		limit = { owner = { has_law = law_type:law_closed_borders } }
+		te_lum_settle = { STATE = 3 }
+	}
+	else_if = {
+		limit = { NOT = { var:te_lum_state ?= 2 } }
+		set_variable = { name = te_lum_state value = 2 }
+		set_variable = { name = te_lum_months value = te_lum_leave_months }
+	}
+	else = {
+		change_variable = { name = te_lum_months add = -1 }
+	}
+	# What would keep them.
+	te_lum_fixes_clear = yes
+	if = {
+		limit = { NOT = { var:te_lum_state ?= 0 } }
+		if = {
+			limit = { var:te_lum_h_free < 10 }
+			set_variable = {
+				name = te_lum_fx_free
+				value = {
+					value = 10
+					subtract = var:te_lum_h_free
+				}
+			}
+		}
+		if = {
+			limit = { var:te_lum_h_accept < 0 }
+			set_variable = {
+				name = te_lum_fx_accept
+				value = {
+					value = 0
+					subtract = var:te_lum_h_accept
+				}
+			}
+		}
+		if = {
+			limit = { te_lum_fix_levels > 0 }
+			set_variable = { name = te_lum_fx_levels value = te_lum_fix_levels }
+			set_variable = { name = te_lum_fx_field value = te_lum_fix_points }
+		}
+		if = {
+			limit = { var:te_lum_h_peace < 0 }
+			set_variable = {
+				name = te_lum_fx_peace
+				value = {
+					value = 0
+					subtract = var:te_lum_h_peace
+				}
+			}
+		}
+	}
+	if = {
+		limit = {
+			var:te_lum_state ?= 2
+			var:te_lum_months <= 0
+		}
+		scope:te_lum_best_c = { save_scope_as = te_lum_dest }
+		te_lum_move = yes
+	}
+}
+
+te_lum_why_try = {
+	if = {
+		limit = { te_lum_d_$TERM$ > var:te_lum_why_n }
+		set_variable = { name = te_lum_why value = $CODE$ }
+		set_variable = { name = te_lum_why_n value = te_lum_d_$TERM$ }
+	}
+}
+
+te_lum_settle = {
+	set_variable = { name = te_lum_state value = $STATE$ }
+	if = {
+		limit = { has_variable = te_lum_months }
+		remove_variable = te_lum_months
+	}
+}
+
+te_lum_fixes_clear = {
+	remove_variable = te_lum_fx_free
+	remove_variable = te_lum_fx_accept
+	remove_variable = te_lum_fx_field
+	remove_variable = te_lum_fx_levels
+	remove_variable = te_lum_fx_peace
+}
+
+# They go to scope:te_lum_dest, and take the bonus along. Scope: character,
+# scope:te_lum_c; scope:te_lum_home_c the country they leave.
+te_lum_move = {
+	if = {
+		limit = { has_variable = te_lum_ofr_by }
+		te_lum_offer_close = yes
+	}
+	scope:te_lum_home_c = {
+		if = {
+			limit = {
+				OR = {
+					NOT = { has_variable_list = te_lum_gone }
+					NOT = { is_target_in_variable_list = { name = te_lum_gone target = scope:te_lum_c } }
+				}
+			}
+			add_to_variable_list = { name = te_lum_gone target = scope:te_lum_c }
+		}
+		post_notification = te_lum_left
+	}
+	scope:te_lum_dest = {
+		if = {
+			limit = { has_variable_list = te_lum_gone }
+			remove_list_variable = { name = te_lum_gone target = scope:te_lum_c }
+		}
+		post_notification = te_lum_arrived
+	}
+	transfer_character = scope:te_lum_dest
+	te_lum_settle = { STATE = 0 }
+	te_lum_fixes_clear = yes
+	set_variable = { name = te_lum_scan value = 0 }
+	if = {
+		limit = { has_variable = te_lum_b_all }
+		remove_variable = te_lum_b_all
+	}
+	scope:te_lum_home_c = { te_lum_count = yes }
+	scope:te_lum_dest = { te_lum_count = yes }
+	# Self-check, once a game: the move changed where they live, and they are
+	# still a luminary.
+	if = {
+		limit = { NOT = { has_global_variable = te_selfcheck_lum_move_done } }
+		set_global_variable = { name = te_selfcheck_lum_move_done value = yes }
+		if = {
+			limit = {
+				owner ?= scope:te_lum_dest
+				OR = {
+					has_role = character_role_te_scientist
+					has_role = character_role_te_artist
+				}
+			}
+			debug_log = "TE_SELF_CHECK OK te_lum_move (a luminary who left lives in the new country and kept the role) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN te_lum_move (a luminary who left is not in the new country, or lost the role: take the fallback in docs/testing/luminaries-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+	}
+}
+
+# ---- Offer a Chair ----------------------------------------------------------
+# Scope: the country offering; scope:te_lum_c the luminary (te_lum_can_offer).
+te_lum_offer = {
+	scope:te_lum_c = {
+		set_variable = { name = te_lum_ofr_by value = prev }
+		random_list = {
+			1 = { set_variable = { name = te_lum_ofr_m value = 2 } }
+			1 = { set_variable = { name = te_lum_ofr_m value = 3 } }
+			1 = { set_variable = { name = te_lum_ofr_m value = 4 } }
+			1 = { set_variable = { name = te_lum_ofr_m value = 5 } }
+			1 = { set_variable = { name = te_lum_ofr_m value = 6 } }
+		}
+	}
+	if = {
+		limit = { te_lum_pays_soft = yes }
+		scope:te_lum_c = { set_variable = { name = te_lum_ofr_soft value = 1 } }
+	}
+	if = {
+		limit = { has_variable = te_lum_ofr_n }
+		change_variable = { name = te_lum_ofr_n add = 1 }
+	}
+	else = {
+		set_variable = { name = te_lum_ofr_n value = 1 }
+	}
+}
+
+# Scope: character. The offer is gone, answered or lapsed.
+te_lum_offer_close = {
+	if = {
+		limit = { exists = var:te_lum_ofr_by }
+		var:te_lum_ofr_by = {
+			if = {
+				limit = { te_lum_offers_open > 0 }
+				change_variable = { name = te_lum_ofr_n add = -1 }
+			}
+		}
+	}
+	remove_variable = te_lum_ofr_by
+	remove_variable = te_lum_ofr_m
+	if = {
+		limit = { has_variable = te_lum_ofr_soft }
+		remove_variable = te_lum_ofr_soft
+	}
+}
+
+# The answer. An offer nobody can take up any more, or that the bidder can no
+# longer pay, lapses with a notice and no refusal. Scope: character;
+# scope:te_lum_bidder who asked.
+te_lum_offer_answer = {
+	if = {
+		limit = {
+			OR = {
+				scope:te_lum_home_c = scope:te_lum_bidder
+				scope:te_lum_home_c = { has_law = law_type:law_closed_borders }
+				scope:te_lum_bidder = {
+					OR = {
+						has_law = law_type:law_closed_borders
+						has_war_with = scope:te_lum_home_c
+					}
+				}
+				AND = {
+					has_variable = te_lum_ofr_soft
+					scope:te_lum_bidder = { ch_soft_power_value < te_lum_chair_soft }
+				}
+				AND = {
+					NOT = { has_variable = te_lum_ofr_soft }
+					scope:te_lum_bidder = {
+						OR = {
+							in_default = yes
+							gold_reserves < te_lum_chair_cost
+						}
+					}
+				}
+			}
+		}
+		scope:te_lum_bidder = { post_notification = te_lum_offer_lapsed }
+		te_lum_offer_close = yes
+	}
+	else = {
+		scope:te_lum_bidder = {
+			random = {
+				chance = te_lum_offer_chance
+				scope:te_lum_c = { set_variable = { name = te_lum_yes value = 1 } }
+			}
+		}
+		if = {
+			limit = { has_variable = te_lum_yes }
+			remove_variable = te_lum_yes
+			if = {
+				limit = { has_variable = te_lum_ofr_soft }
+				scope:te_lum_bidder = {
+					change_variable = { name = ch_soft_power subtract = te_lum_chair_soft }
+				}
+			}
+			else = {
+				scope:te_lum_bidder = {
+					add_treasury = {
+						value = te_lum_chair_cost
+						multiply = -1
+					}
+					change_relations = { country = scope:te_lum_home_c value = te_lum_offer_relations }
+				}
+			}
+			scope:te_lum_bidder = { save_scope_as = te_lum_dest }
+			te_lum_move = yes
+		}
+		else = {
+			add_to_variable_list = { name = te_lum_no target = scope:te_lum_bidder }
+			set_variable = { name = te_lum_no_m value = te_lum_refuse_months }
+			scope:te_lum_bidder = { post_notification = te_lum_offer_refused }
+			te_lum_offer_close = yes
+		}
+	}
+}
+
+# ---- a new luminary ---------------------------------------------------------
+# Scope: country. Which kind, from whom, and with what politics.
+te_lum_birth = {
+	# From the schooled: a pop of a profession that needs it, of 1,000 or more,
+	# whatever its standing, so a people kept out of school yields nobody.
+	random_scope_pop = {
+		limit = {
+			total_size >= 1000
+			OR = {
+				is_pop_type = academics
+				is_pop_type = clergymen
+				is_pop_type = clerks
+				is_pop_type = engineers
+				is_pop_type = bureaucrats
+				is_pop_type = officers
+				is_pop_type = shopkeepers
+				is_pop_type = capitalists
+				is_pop_type = aristocrats
+			}
+		}
+		save_scope_as = te_lum_pop
+		culture = { save_scope_as = te_lum_cu }
+		religion = { save_scope_as = te_lum_rel }
+		state = { save_scope_as = te_lum_st }
+	}
+	if = {
+		limit = { exists = scope:te_lum_pop }
+		random_list = {
+			85 = { te_lum_birth_kind = { FEM = no } }
+			15 = { te_lum_birth_kind = { FEM = yes } }
+		}
+		if = {
+			limit = { exists = scope:te_lum_new }
+			scope:te_lum_new = { save_scope_as = te_lum_c }
+			te_lum_count = yes
+			post_notification = te_lum_appeared
+		}
+	}
+}
+
+te_lum_birth_kind = {
+	set_variable = { name = te_lum_roll value = 0 }
+	random = {
+		chance = te_lum_share_sci
+		set_variable = { name = te_lum_roll value = 1 }
+	}
+	if = {
+		limit = { var:te_lum_roll = 1 }
+		te_lum_create = { ROLE = character_role_te_scientist FEM = $FEM$ }
+		if = {
+			limit = { exists = scope:te_lum_new }
+			scope:te_lum_new = {
+				random_list = {
+					1 = { set_variable = { name = te_lum_job value = 1 } }
+					1 = { set_variable = { name = te_lum_job value = 2 } }
+					1 = { set_variable = { name = te_lum_job value = 3 } }
+					1 = { set_variable = { name = te_lum_job value = 4 } }
+					1 = { set_variable = { name = te_lum_job value = 5 } }
+					1 = { set_variable = { name = te_lum_job value = 6 } }
+				}
+				# Scientists lean humanitarian and pacifist; every other view
+				# stays as likely as the game makes it.
+				random_list = {
+					80 = { }
+					10 = { set_ideology = ideology:ideology_pacifist }
+					10 = { set_ideology = ideology:ideology_humanitarian }
+				}
+			}
+		}
+	}
+	else = {
+		te_lum_create = { ROLE = character_role_te_artist FEM = $FEM$ }
+		if = {
+			limit = { exists = scope:te_lum_new }
+			scope:te_lum_new = {
+				random_list = {
+					1 = { set_variable = { name = te_lum_job value = 11 } }
+					1 = { set_variable = { name = te_lum_job value = 12 } }
+					1 = { set_variable = { name = te_lum_job value = 13 } }
+					1 = { set_variable = { name = te_lum_job value = 14 } }
+					1 = { set_variable = { name = te_lum_job value = 15 } }
+					1 = { set_variable = { name = te_lum_job value = 16 } }
+				}
+				if = {
+					limit = { owner = { has_technology_researched = film } }
+					random = {
+						chance = 30
+						set_variable = { name = te_lum_job value = 17 }
+					}
+				}
+			}
+		}
+	}
+	remove_variable = te_lum_roll
+}
+
+te_lum_create = {
+	create_character = {
+		role = $ROLE$
+		culture = scope:te_lum_cu
+		religion = scope:te_lum_rel
+		interest_group = ig_intelligentsia
+		female = $FEM$
+		historical = no
+		save_scope_as = te_lum_new
+		on_created = {
+			set_home_state = scope:te_lum_st
+			set_variable = { name = te_lum_since value = te_history_month_index }
+			set_variable = { name = te_lum_state value = 0 }
+			set_variable = { name = te_lum_scan value = 0 }
+			add_to_global_variable_list = { name = te_lum_all target = this }
+		}
+	}
+}
+
+# ---- a country's own month --------------------------------------------------
+# How many live here, what they count for, the panel's list in its order, and
+# who leaves soonest. Scope: country.
+te_lum_count = {
+	save_scope_as = te_lum_counted
+	set_variable = { name = te_lum_n_sci value = 0 }
+	set_variable = { name = te_lum_n_art value = 0 }
+	set_variable = { name = te_lum_b_sci value = 0 }
+	set_variable = { name = te_lum_b_art value = 0 }
+	if = {
+		limit = { has_variable_list = te_lum_mine }
+		clear_variable_list = te_lum_mine
+	}
+	remove_variable = te_lum_alert
+	if = {
+		limit = { has_global_variable_list = te_lum_all }
+		# Every element, in the panel's order: the list is the panel's.
+		ordered_in_global_list = {
+			variable = te_lum_all
+			limit = {
+				is_character_alive = yes
+				owner ?= scope:te_lum_counted
+			}
+			order_by = te_lum_sort_mine
+			min = 0
+			max = 50
+			check_range_bounds = no
+			save_scope_as = te_lum_counting
+			scope:te_lum_counted = {
+				add_to_variable_list = { name = te_lum_mine target = scope:te_lum_counting }
+				if = {
+					limit = { scope:te_lum_counting = { has_role = character_role_te_scientist } }
+					te_lum_count_one = { K = sci }
+				}
+				else = {
+					te_lum_count_one = { K = art }
+				}
+				if = {
+					limit = {
+						scope:te_lum_counting = { var:te_lum_state ?= 2 }
+						OR = {
+							NOT = { has_variable = te_lum_alert }
+							AND = {
+								has_variable = te_lum_alert
+								scope:te_lum_counting.var:te_lum_months < var:te_lum_alert.var:te_lum_months
+							}
+						}
+					}
+					set_variable = { name = te_lum_alert value = scope:te_lum_counting }
+				}
+			}
+		}
+	}
+}
+
+te_lum_count_one = {
+	change_variable = { name = te_lum_n_$K$ add = 1 }
+	if = {
+		limit = { scope:te_lum_counting = { var:te_lum_state ?= 3 } }
+		change_variable = { name = te_lum_b_$K$ add = 0.5 }
+	}
+	else = {
+		change_variable = { name = te_lum_b_$K$ add = 1 }
+	}
+}
+
+# ROOT and scope: country (on_monthly_pulse_country).
+te_lum_country_month = {
+	if = {
+		limit = {
+			has_global_variable_list = te_lum_all
+			OR = {
+				has_variable = te_lum_n_sci
+				any_in_global_list = {
+					variable = te_lum_all
+					owner ?= root
+				}
+			}
+		}
+		te_lum_count = yes
+		te_lum_bonus = { K = sci MOD = te_lum_scientists }
+		te_lum_bonus = { K = art MOD = te_lum_artists }
+	}
+	if = {
+		limit = { te_lum_births >= 12 }
+		random = {
+			chance = 10
+			random = {
+				chance = te_lum_roll_high
+				te_lum_birth = yes
+			}
+		}
+	}
+	else_if = {
+		limit = { te_lum_births > 0 }
+		random = {
+			chance = 1
+			random = {
+				chance = te_lum_roll_low
+				te_lum_birth = yes
+			}
+		}
+	}
+	if = {
+		limit = { is_player = yes }
+		te_lum_rows_write = yes
+	}
+	else_if = {
+		limit = {
+			country_rank >= rank_value:major_power
+			te_lum_offers_open < 1
+			is_at_war = no
+			scaled_gold_reserves >= 0.3
+			NOT = { has_law = law_type:law_closed_borders }
+		}
+		random = {
+			chance = 3
+			te_lum_ai_offer = yes
+		}
+	}
+}
+
+# The one place the bonuses are put on. A revolution's winner holds the figure
+# and not the modifier, so it is laid afresh each month.
+te_lum_bonus = {
+	if = {
+		limit = { has_modifier = $MOD$ }
+		remove_modifier = $MOD$
+	}
+	if = {
+		limit = { var:te_lum_b_$K$ > 0 }
+		add_modifier = {
+			name = $MOD$
+			multiplier = var:te_lum_b_$K$
+		}
+	}
+}
+
+# ---- the window's list (a player's) -----------------------------------------
+# Every luminary abroad that the filter lets through, in the order chosen.
+# te_lum_filter 0 all, 1 scientists, 2 artists; te_lum_sort 1 Chance, 2 Lives
+# In, 3 Would Bring, 4 Appeal. Scope: country.
+te_lum_rows_write = {
+	save_scope_as = te_lum_viewer
+	if = {
+		limit = { has_variable_list = te_lum_rows }
+		clear_variable_list = te_lum_rows
+	}
+	if = {
+		limit = { has_global_variable_list = te_lum_all }
+		every_in_global_list = {
+			variable = te_lum_all
+			limit = {
+				is_character_alive = yes
+				exists = owner
+				NOT = { owner = scope:te_lum_viewer }
+				trigger_if = {
+					limit = { scope:te_lum_viewer = { var:te_lum_filter ?= 1 } }
+					has_role = character_role_te_scientist
+				}
+				trigger_else_if = {
+					limit = { scope:te_lum_viewer = { var:te_lum_filter ?= 2 } }
+					has_role = character_role_te_artist
+				}
+			}
+			save_scope_as = te_lum_c
+			set_variable = { name = te_lum_key value = scope:te_lum_viewer.te_lum_row_key }
+			add_to_temporary_list = te_lum_shown
+		}
+		# Every element, in the window's order: the list is the window's.
+		ordered_in_list = {
+			list = te_lum_shown
+			order_by = var:te_lum_key
+			min = 0
+			max = 80
+			check_range_bounds = no
+			save_scope_as = te_lum_listed
+			remove_variable = te_lum_key
+			scope:te_lum_viewer = {
+				add_to_variable_list = { name = te_lum_rows target = scope:te_lum_listed }
+			}
+		}
+	}
+}
+
+# ---- the AI -----------------------------------------------------------------
+# It asks the luminary likeliest to come, when that is better than even.
+# Scope: country.
+te_lum_ai_offer = {
+	save_scope_as = te_lum_asking
+	if = {
+		limit = { has_global_variable_list = te_lum_all }
+		every_in_global_list = {
+			variable = te_lum_all
+			limit = {
+				is_character_alive = yes
+				exists = owner
+				NOT = { owner = scope:te_lum_asking }
+			}
+			save_scope_as = te_lum_c
+			if = {
+				limit = {
+					scope:te_lum_asking = {
+						te_lum_can_offer = yes
+						te_lum_offer_chance >= 60
+					}
+				}
+				set_variable = { name = te_lum_key value = scope:te_lum_asking.te_lum_offer_chance }
+				add_to_temporary_list = te_lum_askable
+			}
+		}
+		ordered_in_list = {
+			list = te_lum_askable
+			order_by = var:te_lum_key
+			max = 1
+			check_range_bounds = no
+			save_scope_as = te_lum_c
+			scope:te_lum_asking = { te_lum_offer = yes }
+		}
+	}
+}
+
+# ---- the start, and the end -------------------------------------------------
+# The first month the rule finds nothing: the year's figures, then the world's
+# first luminaries. Scope: none.
+te_lum_world_start = {
+	set_global_variable = { name = te_lum_started value = yes }
+	te_lum_world_year = yes
+	every_country = {
+		limit = {
+			has_variable = te_lum_p
+			te_lum_births > 0
+		}
+		random = {
+			chance = te_lum_roll_start
+			te_lum_birth = yes
+		}
+	}
+}
+
+# The rule switched off mid-game: the luminaries go back to private life, and
+# each country's month takes its own state off (te_lum_country_teardown).
+te_lum_world_teardown = {
+	if = {
+		limit = { has_global_variable_list = te_lum_all }
+		every_in_global_list = {
+			variable = te_lum_all
+			limit = {
+				is_character_alive = yes
+				exists = owner
+			}
+			add_to_temporary_list = te_lum_ending
+		}
+		clear_global_variable_list = te_lum_all
+		every_in_list = {
+			list = te_lum_ending
+			if = {
+				limit = { has_role = character_role_te_scientist }
+				remove_character_role = character_role_te_scientist
+			}
+			if = {
+				limit = { has_role = character_role_te_artist }
+				remove_character_role = character_role_te_artist
+			}
+			retire_character_if_should_be_culled = { hidden = yes }
+		}
+	}
+	remove_global_variable = te_lum_started
+	remove_global_variable = te_lum_world
+}
+
+# Scope: country.
+te_lum_country_teardown = {
+	if = {
+		limit = { has_modifier = te_lum_scientists }
+		remove_modifier = te_lum_scientists
+	}
+	if = {
+		limit = { has_modifier = te_lum_artists }
+		remove_modifier = te_lum_artists
+	}
+	remove_variable = te_lum_n_sci
+	remove_variable = te_lum_n_art
+	remove_variable = te_lum_b_sci
+	remove_variable = te_lum_b_art
+	remove_variable = te_lum_alert
+	remove_variable = te_lum_ofr_n
+	remove_variable = te_lum_rank
+	remove_variable = te_lum_p
+	remove_variable = te_lum_sci
+	if = {
+		limit = { has_variable_list = te_lum_mine }
+		clear_variable_list = te_lum_mine
+	}
+	if = {
+		limit = { has_variable_list = te_lum_gone }
+		clear_variable_list = te_lum_gone
+	}
+	if = {
+		limit = { has_variable_list = te_lum_rows }
+		clear_variable_list = te_lum_rows
+	}
+}

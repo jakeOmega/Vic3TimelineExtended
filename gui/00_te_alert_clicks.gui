@@ -86,6 +86,7 @@ types te_alert_clicks {
 		te_alert_click_sr_tab = {}
 		te_alert_click_ce_tab = {}
 		te_alert_click_seabed_tab = {}
+		te_alert_click_nation_tab = {}
 		### END MOD ###
 	}
 
@@ -221,6 +222,14 @@ types te_alert_clicks {
 	type te_alert_click_ce_tab = te_alert_click {
 		visible = "[And( Not( GetMetaPlayer.IsObserver ), EqualTo_string( Alert.GetName, Localize( 'alert_colonial_empire_falling_name' ) ) )]"
 		onclick = "[GetVariableSystem.Set( 'te_systems_window_tab', 'colonial_empire' )]"
+		onclick = "[GetVariableSystem.Set( 'com_open_window', 'te_systems_window' )]"
+	}
+
+	### Luminary Leaving: the Nation tab, whose Luminaries section says what
+	### would keep them.
+	type te_alert_click_nation_tab = te_alert_click {
+		visible = "[And( Not( GetMetaPlayer.IsObserver ), EqualTo_string( Alert.GetName, Localize( 'alert_te_lum_leaving_name' ) ) )]"
+		onclick = "[GetVariableSystem.Set( 'te_systems_window_tab', 'nation' )]"
 		onclick = "[GetVariableSystem.Set( 'com_open_window', 'te_systems_window' )]"
 	}
 

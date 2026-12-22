@@ -62,19 +62,6 @@ that wins: the last file in name order), as `loc_script_value_audit` does:
 Keep the rationale free of `"`. A tag on a line whose key is not flagged is
 stale and fails `--strict`.
 
-The backlog
------------
-Counting custom loc and concept names (#2293) put 105 keys over the limit
-that had passed while each counted as one. Nobody has reviewed them, so they
-carry no `REVIEWED` tag: `docs/audits/long_tooltip_backlog.json` lists each
-with the length it had when recorded. A backlog key passes `--strict` while
-it is no longer than that. It fails again once it grows, and its entry is
-stale, and fails, once the key is under the limit, tagged, or gone. So the
-list can only shrink: trim a tooltip, then run `--prune-backlog`, which drops
-the stale entries and lowers the lengths that fell. Nothing adds to the list
-but a hand edit, and a new long tooltip is to be trimmed or tagged, not
-listed.
-
 Report: docs/engine/long_tooltip_report.md. Registered in POST_LOAD_AUDITS.
 """
 from __future__ import annotations
@@ -100,7 +87,7 @@ VANILLA_LOC = os.path.join("vanilla_parsed", "localization_english.json")
 CUSTOM_LOC_DIR = os.path.join("common", "customizable_localization")
 MAX_DEPTH = 8  # splices and custom-loc branches nested this deep count as one character
 REPORT_PATH = os.path.join("docs", "engine", "long_tooltip_report.md")
-BACKLOG_PATH = os.path.join("docs", "audits", "long_tooltip_backlog.json")
+
 
 _KEY_RE = re.compile(r"[A-Za-z_][\w.\-]*")
 _LOC_CALL = re.compile(r"\b(Localize|SelectLocalization|AddLocalizationIf|AddTextIf)\(")
@@ -136,13 +123,6 @@ class Flag:
     # The custom-loc branches the length was measured through, longest first:
     # (rendered length, [entry, loc key, nested entry, its loc key, ...]).
     via: list[tuple[int, list[str]]] = field(default_factory=list)
-    # The length the backlog records for the key, or None when it lists none.
-    backlog: int | None = None
-
-    @property
-    def in_backlog(self) -> bool:
-        """Listed, untagged and no longer than recorded: passes `--strict`."""
-        return self.backlog is not None and not self.exemption and self.length <= self.backlog
 
 
 @dataclass
@@ -154,28 +134,13 @@ class StaleTag(_StaleTag):
 
 @dataclass
 class AuditResult(_AuditResult):
-    """`failing`: flags with neither a tag nor a backlog entry that covers
-    them, tags that suppress nothing (`stale`) and backlog entries that cover
-    nothing (`stale_backlog`)."""
+    """`failing`: flags with no tag, and tags that suppress nothing (`stale`)."""
 
     flags: list[Flag] = field(default_factory=list)
-    stale_backlog: list[str] = field(default_factory=list)
     threshold: int = THRESHOLD
     gui_files_scanned: int = 0
     keys_measured: int = 0
     how_only_skipped: int = 0
-
-    @property
-    def unreviewed(self) -> list:
-        return [f for f in self.flags if not f.exemption and not f.in_backlog]
-
-    @property
-    def backlog(self) -> list:
-        return [f for f in self.flags if f.in_backlog]
-
-    @property
-    def failing(self) -> list:
-        return self.unreviewed + list(self.stale) + list(self.stale_backlog)
 
 
 def load_mod_loc(root: Path, check: str = CHECK) -> tuple[dict[str, LocEntry], list[tuple[str, int, str]]]:
@@ -211,37 +176,6 @@ def load_vanilla_loc(root: Path) -> dict[str, str]:
             "on a machine with the game (without it a vanilla $key$ splice can't be measured)"
         )
     return json.loads(path.read_text(encoding="utf-8"))
-
-
-def load_backlog(root: Path) -> dict[str, int]:
-    """{key: the length recorded for it} from the backlog file; none when the
-    tree has no such file."""
-    path = root / BACKLOG_PATH
-    if not path.is_file():
-        return {}
-    return {key: int(length) for key, length in json.loads(path.read_text(encoding="utf-8"))["keys"].items()}
-
-
-def write_backlog(root: Path, keys: dict[str, int]) -> None:
-    body = {
-        "_comment": "long_tooltip_audit's backlog (#2293): keys over the limit since custom loc and concept "
-                    "names are counted, each with the length it may not pass. Shrink it with "
-                    "`python3 long_tooltip_audit.py --prune-backlog`; never add to it.",
-        "keys": dict(sorted(keys.items())),
-    }
-    write_text(str(root / BACKLOG_PATH), json.dumps(body, indent=1) + "\n")
-
-
-def prune_backlog(mod_path: str | Path | None = None) -> tuple[int, int]:
-    """Drop the backlog entries that cover nothing and lower the lengths that
-    fell. Returns (entries dropped, lengths lowered)."""
-    result = audit(mod_path)
-    root = _root(mod_path)
-    old = load_backlog(root)
-    new = {f.key: min(f.length, f.backlog) for f in result.flags if f.backlog is not None and not f.exemption}
-    if new != old:
-        write_backlog(root, new)
-    return len(old) - len(new), sum(1 for key, length in new.items() if length < old[key])
 
 
 def _root(mod_path: str | Path | None) -> Path:
@@ -383,7 +317,6 @@ def audit(mod_path: str | Path | None = None, threshold: int = THRESHOLD) -> Aud
     mod_loc, tagged = load_mod_loc(root)
     vanilla = load_vanilla_loc(root)
     custom = load_custom_loc(root)
-    backlog = load_backlog(root)
 
     def lookup(key: str):
         if key in mod_loc:
@@ -427,11 +360,7 @@ def audit(mod_path: str | Path | None = None, threshold: int = THRESHOLD) -> Aud
         files = live[key]
         kinds = sorted({k for ks in files.values() for k in ks})
         result.flags.append(Flag(key, length, entry.file, entry.line, sorted(files), kinds,
-                                 exemption=entry.tag, via=sorted(via, key=lambda v: -v[0]),
-                                 backlog=backlog.get(key)))
-    # An entry is stale when the key is under the limit or gone, or carries a tag.
-    covered = {f.key for f in result.flags if f.backlog is not None and not f.exemption}
-    result.stale_backlog = sorted(set(backlog) - covered)
+                                 exemption=entry.tag, via=sorted(via, key=lambda v: -v[0])))
     for rel, lineno, key in tagged:
         winning = mod_loc.get(key)
         if key not in flagged or (winning.file, winning.line) != (rel, lineno):
@@ -448,7 +377,6 @@ def via_text(via: list[tuple[int, list[str]]], limit: int = 3) -> str:
 def render_report(result: AuditResult) -> str:
     unrev = result.unreviewed
     exemp = result.exemptions
-    backlog = result.backlog
     out = [
         "# Long tooltip audit report",
         "",
@@ -478,34 +406,12 @@ def render_report(result: AuditResult) -> str:
         out += ["| Length | Key | Used in | Loc line | Longest custom loc |", "|---:|---|---|---|---|"]
         for f in unrev:
             used = ", ".join(f"`{g}`" for g in f.gui_files)
-            grew = f" (backlog: {f.backlog})" if f.backlog is not None else ""
-            out.append(f"| {f.length}{grew} | `{f.key}` | {used} | `{f.loc_file}:{f.loc_line}` | {via_text(f.via)} |")
+            out.append(f"| {f.length} | `{f.key}` | {used} | `{f.loc_file}:{f.loc_line}` | {via_text(f.via)} |")
         out.append("")
 
     if result.stale:
         out += ["## Stale tags", "", "Tags that suppress nothing; remove them.", ""]
         out += [f"- `{t.file}:{t.line}` `{t.key}` ({CHECK})" for t in result.stale]
-        out.append("")
-
-    if result.stale_backlog:
-        out += ["## Stale backlog entries", "",
-                f"Keys `{BACKLOG_PATH}` lists that are no longer over the limit, or are",
-                "tagged. Run `python3 long_tooltip_audit.py --prune-backlog`.", ""]
-        out += [f"- `{key}`" for key in result.stale_backlog]
-        out.append("")
-
-    out += ["## Backlog", ""]
-    if not backlog:
-        out += ["_None._", ""]
-    else:
-        out += [
-            "Over the limit since custom loc and concept names are counted (#2293), and listed in",
-            f"`{BACKLOG_PATH}`. Each passes while it is no longer than the length recorded",
-            "there. Trim them, then run `python3 long_tooltip_audit.py --prune-backlog`.",
-            "",
-            "| Length | Key | Loc line | Longest custom loc |", "|---:|---|---|---|",
-        ]
-        out += [f"| {f.length} | `{f.key}` | `{f.loc_file}:{f.loc_line}` | {via_text(f.via)} |" for f in backlog]
         out.append("")
 
     out += ["## Reviewed exemptions", ""]
@@ -525,9 +431,7 @@ def render_report(result: AuditResult) -> str:
         f"- total flags: {len(result.flags)}",
         f"- unreviewed: {len(unrev)}",
         f"- exempted: {len(exemp)}",
-        f"- backlog: {len(backlog)}",
         f"- stale tags: {len(result.stale)}",
-        f"- stale backlog entries: {len(result.stale_backlog)}",
         "",
     ]
     return "\n".join(out) + "\n"
@@ -541,13 +445,11 @@ def regenerate(mod_state=None) -> dict:
     out_path = os.path.join(mod_path, REPORT_PATH)
     write_text(out_path, render_report(result))
     return {
-        # Flags no tag or backlog entry covers, plus tags and backlog entries that cover nothing.
+        # Flags no tag covers, plus tags that cover nothing.
         "unreviewed": len(result.failing),
         "total_flags": len(result.flags),
         "exempted": len(result.exemptions),
-        "backlog": len(result.backlog),
         "stale_tags": len(result.stale),
-        "stale_backlog": len(result.stale_backlog),
         "gui_files_scanned": result.gui_files_scanned,
         "keys_measured": result.keys_measured,
         "how_only_skipped": result.how_only_skipped,
@@ -560,21 +462,14 @@ def main(argv=None) -> int:
         parser.add_argument("--threshold", type=int, default=THRESHOLD,
                             help=f"rendered characters a key may run to (default {THRESHOLD})")
         parser.add_argument("--mod-path", type=Path)
-        parser.add_argument("--prune-backlog", action="store_true",
-                            help=f"first drop the entries of {BACKLOG_PATH} that cover nothing "
-                                 "and lower the lengths that fell")
 
     def run(args):
-        if args.prune_backlog:
-            dropped, lowered = prune_backlog(args.mod_path)
-            print(f"backlog: {dropped} entries dropped, {lowered} lengths lowered")
         return audit(args.mod_path, args.threshold)
 
     return cli_main(run,
-                    lambda result, args: None if args.prune_backlog else render_report(result),
+                    lambda result, args: render_report(result),
                     argv=argv, description=__doc__.splitlines()[0], add_arguments=add_arguments,
-                    strict_help="exit 1 on a flag no tag or backlog entry covers, a stale tag or a stale "
-                                "backlog entry (CI mode)")
+                    strict_help="exit 1 on a flag no tag covers or a stale tag (CI mode)")
 
 
 if __name__ == "__main__":

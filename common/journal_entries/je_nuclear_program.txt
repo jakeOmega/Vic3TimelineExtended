@@ -399,9 +399,14 @@ je_nuclear_program = {
 				limit = {
 					modifier:country_nuclear_disarmament_bool = yes
 				}
-				set_variable = {
-					name = nuclear_weapon_stockpile
-					value = 0
+				# A treaty destroys them over time (nd_treaty_disarm_step, #286);
+				# the UN's disarmament and an old save's take them at once.
+				if = {
+					limit = { NOT = { has_variable = nd_treaty_disarm_left } }
+					set_variable = {
+						name = nuclear_weapon_stockpile
+						value = 0
+					}
 				}
 				set_variable = {
 					name = nuclear_weapon_program_progress

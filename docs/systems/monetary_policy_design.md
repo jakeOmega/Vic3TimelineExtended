@@ -655,7 +655,7 @@ still open and are inherited, not repeated.
 
 19a. **Monetisation's three reads.** That the budget panel's minting line moves by roughly
     1% of annual GDP a year per level (the debug event prints the level and the applied
-    weekly amount beside it); that an AI at war with `scaled_debt ≥ 0.5` actually reaches
+    weekly amount beside it); that an AI at war with `scaled_debt` under 0.5 actually reaches
     level 1; and that the six law-enactment events in `extra_law_events.txt` now show a
     **second, unscaled** inflation-pressure modifier beside the minting one.
 
@@ -720,7 +720,7 @@ still open and are inherited, not repeated.
     themselves unverified: a hidden option (`trigger = { }` on `.7.b`) leaving three visible
     options, and the `first_valid` title pair that reports a failed pin.
 25. **§19 row 2's observer run.** 50 years: median fiat inflation **1–4%**, including AI banks
-    on the growth mandate (at war or `scaled_debt ≥ 0.5`); no oscillation with a period under
+    on the growth mandate (at war with `scaled_debt` under 0.5); no oscillation with a period under
     three years; at least one organic hyperinflation and one deflation. Plus the judgement
     half — the never-disinflate path must be worse **overall** than disinflating over 15
     years, judged on treasury, SoL and radicals, *not* on rate paid alone, where it is
@@ -2987,13 +2987,14 @@ country whose dial was never touched sat at its seeded whole point while inflati
 §14 clear and the AI's monthly write are as before, and an existing save keeps its value.
 
 **AI.** AI countries are always delegated. Mandate by rule: gold standard → peg defence;
-at war, or `scaled_debt ≥ 0.5` → growth; otherwise the dual mandate. Since #799 the rule waits
+at war with `scaled_debt` under 0.5 → growth; otherwise the dual mandate. Since #799 the rule waits
 out the year's lock between two ordinary mandates, and under CBI an act replaces it. *#1084
 (2026-10-20):* the AI's target is the same mandate formula, clamped only by
 `te_mon_target_max`, so the 60 ceiling reaches it with nothing else to change; nothing in the
 rule or the formulas assumed 25. The investigation found the `scaled_debt ≥ 0.5` switch to
 growth helped push China into the trap (a 2045 deficit of 30% of GDP put it on growth at 13%
-inflation); it is left as it is, a clean-up for a later call. This runs inside the
+inflation), so from 2026-12-22 high debt no longer chooses growth, in peace or at war (the owner;
+no credibility floor for now). This runs inside the
 monthly update for `is_player = no` — a **documented exception** to
 `mod_systems/banking_cycle.md` "Do not move AI logic out of the buttons". Precedent:
 `common/journal_entries/je_covert_warfare.txt:125-202`. That rule protects the discrete
