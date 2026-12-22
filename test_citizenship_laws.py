@@ -1,5 +1,6 @@
 """The mod's citizenship laws (#627; docs/systems/mod_systems/citizenship.md): Confessional Citizenship judges by faith and
 not by culture, some group likes it best, and the residence amendment's petition matches the laws it can sit on."""
+import json
 import re
 import unittest
 from pathlib import Path
@@ -42,13 +43,13 @@ class ConfessionalCitizenshipTests(unittest.TestCase):
             self.assertLess(native + _figure(self.law, other), faithful)
         self.assertGreaterEqual(native + _figure(self.law, "state_religion"), 100)
 
-    def test_natives_do_not_wait_for_the_phase_in(self):
-        """The engine fades a changed acceptance in over decades, so events take the law's own gap off, both ways."""
-        gap = 100 - _figure(self.law, "primary_culture")
-        for hook, event in (("on_activate", 1), ("on_deactivate", 2)):
-            block = re.search(rf"^\t{hook} = \{{(.*?)^\t\}}", self.law, re.M | re.S).group(1)
-            self.assertIn(f"trigger_event = {{ id = te_citizenship.{event} ", block)
-            self.assertIn(f"max = {gap}\n", _entry("events/te_citizenship_events.txt", rf"te_citizenship\.{event}"))
+    def test_the_homeland_line_cancels_the_starting_laws(self):
+        """Birthplace counts for nothing under the laws nearly every country has in 1836; retune one, retune this."""
+        vanilla = json.loads(_read("vanilla_parsed/common/laws.json"))
+        given = int(
+            vanilla["law_no_colonial_affairs"][1]["modifier"][1]["country_acceptance_homeland_add"][1]) + _figure(
+            _entry("common/laws/extra_laws.txt", "law_local_vernacular"), "homeland")
+        self.assertEqual(_figure(self.law, "homeland"), -given)
 
     def test_barred_both_ways_with_the_secular_laws(self):
         barred = set(re.search(r"disallowing_laws = \{(.*?)\}", self.law, re.S).group(1).split())

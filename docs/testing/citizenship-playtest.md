@@ -6,7 +6,7 @@ What only the game can show about the mod's citizenship laws (`docs/systems/mod_
 
 | Line in `debug.log` | When | OK means | BROKEN means | Fallback |
 |---|---|---|---|---|
-| `TE_SELF_CHECK … confessional_primary` | Once a game, 45 days after a country enacts Confessional Citizenship, if its capital holds a primary-culture pop of a faith other than the state religion; a pop whose figure either reading allows gives no line, and the next country tries | The law's 60 for a primary culture is honored | `phase_in` above 0: `te_citizenship.1` did not take the phase-in off. `phase_in` 0: a primary culture stands at 100 whatever the law says, so faith divides only the foreigners | For the first, find why `add_acceptance` missed. For the second, take `country_acceptance_primary_culture_add` to 100 and say in the law's text and the player guide that natives keep their citizenship |
+| `TE_SELF_CHECK … confessional_primary` | Once a game, 40 days after a country enacts Confessional Citizenship, if its capital is a homeland of a primary culture with a pop there of a faith other than the state religion; a pop whose figure either reading allows gives no line, and the next country tries | The law's 60 for a primary culture is honored | A primary culture stands at 100 whatever the law says, or gets the language line on top of the 60; either way faith divides only the foreigners | First try `country_acceptance_primary_culture_add` at 20, which is 60 with the language line. If natives still stand at 100, take it to 100 and say in the law's text and the player guide that natives keep their citizenship |
 
 ## Checks
 

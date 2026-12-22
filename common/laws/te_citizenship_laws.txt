@@ -16,12 +16,16 @@
 #   a more distant one            55                35
 #   an unrelated one              40                20
 #
+# The homeland line cancels what the two laws nearly every country has in 1836 give
+# for living in a homeland: 10 from No Colonial Affairs and 5 from Local Vernacular
+# (owner, 2026-12-22). test_citizenship_laws.py holds it to their sum, so change it
+# with them. Local Vernacular still takes 5 outside a homeland.
+#
 # The other Church and State laws move the last rows further down (State Religion:
 # 15 for a primary culture's pop of an unrelated faith), and most Minority Rights
-# laws take 1 to 5 more. Every other citizenship law gives a primary culture 100.
-# The engine phases a changed acceptance in through each community's delta, a point
-# a year under the mod's defines, so natives would lose the 40 points over 40 years
-# and win them back over 40 more. te_citizenship.1 and .2 skip that wait.
+# laws take 1 to 5 more. Every other citizenship law gives a primary culture 100;
+# whether the game honors less has not been read in play
+# (docs/testing/citizenship-playtest.md).
 law_confessional_citizenship = {
 	group = lawgroup_citizenship
 
@@ -55,24 +59,14 @@ law_confessional_citizenship = {
 			}
 			remove_modifier = modifier_polish_organic_statute
 		}
-		custom_tooltip = te_confessional_at_once_tt
 	}
 
-	# Natives' standing follows the law at once, both ways (te_citizenship_events.txt).
-	# Twice, in case the engine writes the phase-in at a monthly tick.
+	# TE_SELF_CHECK confessional_primary, once a game.
 	on_activate = {
-		trigger_event = { id = te_citizenship.1 days = 5 }
-		trigger_event = { id = te_citizenship.1 days = 35 }
-		# TE_SELF_CHECK confessional_primary, once a game.
 		if = {
 			limit = { NOT = { has_global_variable = te_sc_confessional_primary } }
-			trigger_event = { id = te_debug_citizenship.1 days = 45 }
+			trigger_event = { id = te_debug_citizenship.1 days = 40 }
 		}
-	}
-
-	on_deactivate = {
-		trigger_event = { id = te_citizenship.2 days = 5 }
-		trigger_event = { id = te_citizenship.2 days = 35 }
 	}
 
 	modifier = {
@@ -80,6 +74,9 @@ law_confessional_citizenship = {
 
 		#If primary culture, only apply this value
 		country_acceptance_primary_culture_add = 60
+
+		#Homeland: birthplace doesn't count (see the header)
+		country_acceptance_homeland_add = -15
 
 		#Heritage: no difference between cultures
 		country_acceptance_shared_heritage_trait_add = 0

@@ -4,16 +4,18 @@
 #  TE_SELF_CHECK confessional_primary (#627), once a game: a primary
 #  culture is accepted by its citizenship law's own figure, 60 under
 #  Confessional Citizenship, and not at 100 whatever the law says. Sent
-#  by the law's on_activate with days = 45, ten days after te_citizenship.1
-#  last took the phase-in off (te_citizenship_events.txt). phase_in is what
-#  is left of the capital's primary-culture deltas: 0 when that worked.
+#  by the law's on_activate with days = 40, since a modifier sum lags.
 #
 #  It reads the capital's pops of a primary culture outside the state
-#  religion. Under this law one stands at 60 plus the best religion line
-#  that fits it. The country's religion lines run from
+#  religion, and only where the capital is a homeland of theirs. Under this
+#  law one stands at 60 plus the homeland line and the best religion line
+#  that fits it. The homeland line sums this law's -15 with what
+#  other laws give (No Colonial Affairs 10, Local Vernacular 5): the first
+#  play-test read BROKEN because the bounds left it out. The country's religion lines run from
 #  no_shared_religious_trait (the lowest) to shared_religious_trait (the
-#  highest), so a pop below 100 + the lowest is explained only by the 60,
-#  and one above 60 + the highest only by a flat 100. A pop between proves
+#  highest), so with homeland added to both, a pop below 100 + the lowest is
+#  explained only by the 60, and one above 60 + the highest only by a flat
+#  100 or by the language line added on top of the 60. A pop between proves
 #  nothing, and a country without such pops leaves the check to the next.
 #  Fallback on BROKEN: docs/testing/citizenship-playtest.md.
 # ======================================================================
@@ -32,6 +34,7 @@ te_debug_citizenship.1 = {
 				value = {
 					value = 100
 					add = modifier:country_acceptance_no_shared_religious_trait_add
+					add = modifier:country_acceptance_homeland_add
 				}
 			}
 			set_variable = {
@@ -39,20 +42,9 @@ te_debug_citizenship.1 = {
 				value = {
 					value = 60
 					add = modifier:country_acceptance_shared_religious_trait_add
+					add = modifier:country_acceptance_homeland_add
 				}
 			}
-			capital = {
-				save_temporary_scope_as = te_cit_state
-				set_variable = { name = te_cit_chk_delta value = 0 }
-				every_scope_culture = {
-					limit = { is_primary_culture_of = ROOT }
-					scope:te_cit_state = {
-						change_variable = { name = te_cit_chk_delta add = "cultural_acceptance_delta(PREV)" }
-					}
-				}
-			}
-			set_variable = { name = te_cit_chk_delta value = capital.var:te_cit_chk_delta }
-			capital = { remove_variable = te_cit_chk_delta }
 			if = {
 				limit = {
 					any_scope_pop = {
@@ -61,7 +53,7 @@ te_debug_citizenship.1 = {
 					}
 				}
 				set_global_variable = te_sc_confessional_primary
-				debug_log = "TE_SELF_CHECK OK confessional_primary country=[THIS.GetCountry.GetNameNoFormatting] below=[THIS.Var('te_cit_chk_low').GetValue|0] above=[THIS.Var('te_cit_chk_high').GetValue|0] phase_in=[THIS.Var('te_cit_chk_delta').GetValue|0] (a primary-culture pop of another faith is accepted below what a flat 100 allows) date=[TimeKeeper.GetCurrentDate.GetString]"
+				debug_log = "TE_SELF_CHECK OK confessional_primary country=[THIS.GetCountry.GetNameNoFormatting] below=[THIS.Var('te_cit_chk_low').GetValue|0] above=[THIS.Var('te_cit_chk_high').GetValue|0] (a primary-culture pop of another faith is accepted below what a flat 100 allows) date=[TimeKeeper.GetCurrentDate.GetString]"
 			}
 			else_if = {
 				limit = {
@@ -71,11 +63,10 @@ te_debug_citizenship.1 = {
 					}
 				}
 				set_global_variable = te_sc_confessional_primary
-				debug_log = "TE_SELF_CHECK BROKEN confessional_primary country=[THIS.GetCountry.GetNameNoFormatting] below=[THIS.Var('te_cit_chk_low').GetValue|0] above=[THIS.Var('te_cit_chk_high').GetValue|0] phase_in=[THIS.Var('te_cit_chk_delta').GetValue|0] (a primary-culture pop of another faith is accepted above what the law's 60 allows; see docs/testing/citizenship-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
+				debug_log = "TE_SELF_CHECK BROKEN confessional_primary country=[THIS.GetCountry.GetNameNoFormatting] below=[THIS.Var('te_cit_chk_low').GetValue|0] above=[THIS.Var('te_cit_chk_high').GetValue|0] (a primary-culture pop of another faith is accepted above what the law's 60 allows; see docs/testing/citizenship-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
 			}
 			remove_variable = te_cit_chk_low
 			remove_variable = te_cit_chk_high
-			remove_variable = te_cit_chk_delta
 		}
 	}
 }
