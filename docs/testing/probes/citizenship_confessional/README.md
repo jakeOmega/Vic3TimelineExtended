@@ -17,8 +17,8 @@ What the capital's Catholics should read, by the sums in `docs/systems/mod_syste
 
 | `TE_QA_CF` read | Expected | Otherwise |
 |---|---|---|
-| Before the law | `below_100=0`, `homeland=15` | Another `homeland`: the sums start from the wrong laws |
-| 2 days after | `homeland=0`, all pops `below_75` (74), `capital_delta` 0 | `below_75=0` with all `below_90`: the homeland line did not cancel (89). `below_100=0` with `capital_delta` about 40: the engine phases the drop in. `below_100=0` with 0: the language line comes on top of the 60, or natives always stand at 100 |
+| Before the law | `below_100=0`, `homeland=10` | Another `homeland`: the sums start from the wrong laws |
+| 2 days after | `homeland=-5`, all pops `below_75` (69), `capital_delta` 0 | `below_75=0` with all `below_90`: the homeland line did not cancel (84). `below_100=0` with `capital_delta` about 40: the engine phases the drop in. `below_100=0` with 0: the language line comes on top of the 60, or natives always stand at 100 |
 | 45 days after | The same, and `confessional_primary` OK | Send the lines |
 | 2 days after leaving | `capital_delta` says whether the way back is slow | |
 

@@ -19,7 +19,8 @@
 # The homeland line cancels what the two laws nearly every country has in 1836 give
 # for living in a homeland: 10 from No Colonial Affairs and 5 from Local Vernacular
 # (owner, 2026-12-22). test_citizenship_laws.py holds it to their sum, so change it
-# with them. Local Vernacular still takes 5 outside a homeland.
+# with them. A flat figure, so a country without one of the two loses more than it had
+# (Prussia, on Civic Monolingualism: 5). Local Vernacular still takes 5 outside one.
 #
 # The other Church and State laws move the last rows further down (State Religion:
 # 15 for a primary culture's pop of an unrelated faith), and most Minority Rights
