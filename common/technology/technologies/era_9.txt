@@ -607,7 +607,7 @@ social_justice_movements = {
 		country_voting_power_mult = 0.1
 		# less racist
 		country_acceptance_shared_heritage_trait_group_add = 5
-		country_acceptance_no_shared_heritage_trait_add = 10
+		country_acceptance_no_shared_heritage_trait_add = 5
 		# Homeland system: protects minority homelands
 		state_homeland_change_speed_mult = -0.15
 	}
