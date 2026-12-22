@@ -1080,7 +1080,7 @@ Create New Religion founds it at once. It becomes your state religion, your
 ruler and heir convert, and a fifth of your capital's population and a tenth of
 every other incorporated state convert with them. The Devout take the religion's
 name, your doctrines as their ideologies and your chosen traits, and every
-current Devout character is exiled.
+current Devout character is exiled, except your ruler, heir, generals and admirals.
 
 ## State Collapse
 
