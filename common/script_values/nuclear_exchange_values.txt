@@ -16,8 +16,8 @@ nd_exchange_war_pending_days = {
 	}
 }
 
-# AI weights for the stand-down (nuclear_incident.70). This side's struck
-# states: each one a reason to refuse.
+# This side's struck states, up to five: each one a reason to refuse the
+# stand-down (nuclear_incident.70), and more reparations under full terms.
 nd_exchange_states_struck = {
 	value = 0
 	every_scope_state = {
@@ -30,6 +30,25 @@ nd_exchange_states_struck = {
 		add = 1
 	}
 	max = 5
+}
+
+# What the launcher pays under full terms (nuclear_incident.71): the
+# loose-warhead sum (a tenth of its yearly income), half as much again for each
+# struck state after the first, and at most a tenth of the victim's GDP. Zero
+# once reparations have settled the strike (nuclear_weapon_events.27.a clears
+# the grievance). Any scope, with scope:nd_loose_payer and
+# scope:nd_loose_claimant saved.
+nd_exchange_reparations_value = {
+	value = 0
+	if = {
+		limit = { scope:nd_loose_claimant = { var:nd_peacetime_struck_by ?= scope:nd_loose_payer } }
+		scope:nd_loose_claimant = { add = nd_exchange_states_struck }
+		min = 1
+		add = 1
+		divide = 2
+		multiply = nd_loose_compensation_value
+		max = nd_loose_compensation_cap
+	}
 }
 
 # What a TE_NUCLEAR observer record prints for its IDs and crisis figures
