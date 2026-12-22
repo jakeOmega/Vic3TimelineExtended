@@ -44,7 +44,8 @@ class ReleaseCensusInputsTest(unittest.TestCase):
         cls.script.run(cls.root, check=False)
         cls.after = {p: p.read_bytes() for p in cls.root.rglob("*.txt")}
         cls.changed = sorted(p for p in cls.before if cls.before[p] != cls.after[p])
-        cls.types = re.findall(r"^(\w+) = \{", (REPO / cls.script.TYPES_FILE).read_text(encoding="utf-8-sig"), re.M)
+        cls.types = [t for f in cls.script.TYPES_FILES
+                     for t in re.findall(r"^(\w+) = \{", (REPO / f).read_text(encoding="utf-8-sig"), re.M)]
 
     @classmethod
     def tearDownClass(cls):
@@ -142,6 +143,7 @@ class ReleaseCensusInputsTest(unittest.TestCase):
         # Causes of Death's tags on vanilla's mortality lines (owner, 2026-10-22): INJECTs that carry only a tag
         whole_entries = {"common/laws/te_demog_law_injections.txt",
                          "common/technology/technologies/te_demog_tech_injections.txt",
+                         "common/production_methods/te_skill_levels_generated_injects.txt",
                          "common/static_modifiers/te_demog_cause_tags_generated.txt",
                          "common/interest_group_traits/te_demog_cause_tags_generated.txt",
                          "common/character_traits/te_demog_cause_tags_generated.txt",
@@ -149,6 +151,9 @@ class ReleaseCensusInputsTest(unittest.TestCase):
         decrees = "common/decrees/extra_decrees.txt"
         outreach = self._entry_lines(self.before[self.root / decrees].decode("utf-8-sig"), "decree_medical_outreach")
         self.assertTrue(outreach, "decree_medical_outreach found")
+        institutions = "common/institutions/extra_institutions.txt"
+        schools = self._entry_lines(self.before[self.root / institutions].decode("utf-8-sig"), "INJECT:institution_schools")
+        self.assertTrue(schools, "INJECT:institution_schools found")
         for path in self.changed:
             rel = path.relative_to(self.root).as_posix()
             for n, line in enumerate(path.read_text(encoding="utf-8-sig").split("\n")):
@@ -160,6 +165,8 @@ class ReleaseCensusInputsTest(unittest.TestCase):
                         continue
                     if rel == decrees:
                         self.assertIn(n, outreach, "only Medical Outreach goes whole")
+                    elif rel == institutions:
+                        self.assertIn(n, schools, "only the schools' INJECT, which holds their Science line alone")
                     elif rel == "common/history/extra_history.txt":
                         self.assertIn("add_modifier = { name = te_demog_family_limitation }", body)
                     elif rel == "common/scripted_effects/te_demog_fl_effects.txt":
@@ -179,7 +186,8 @@ class ReleaseCensusInputsTest(unittest.TestCase):
 
     def test_the_injection_files_are_inert(self):
         for rel in ("common/laws/te_demog_law_injections.txt",
-                    "common/technology/technologies/te_demog_tech_injections.txt"):
+                    "common/technology/technologies/te_demog_tech_injections.txt",
+                    "common/production_methods/te_skill_levels_generated_injects.txt"):
             code = [_code(line).strip() for line in self._text(rel).split("\n")]
             self.assertFalse([c for c in code if c], rel)
 
