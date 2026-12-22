@@ -382,8 +382,12 @@ REPLACE:law_national_supremacy = {
 
 	on_enact = {
 		if = {
+			# The laws that favor minorities lapse with the change and can be passed again under this one.
 			limit = {
-				has_law = law_type:law_minority_rights_protection
+				OR = {
+					has_law = law_type:law_minority_rights_protection
+					has_law = law_type:law_minority_rights_affirmative_action
+				}
 			}
 			activate_law = law_type:law_minority_rights_indifference
 		}
