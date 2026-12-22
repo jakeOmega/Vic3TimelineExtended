@@ -272,16 +272,12 @@ class RoomTest(unittest.TestCase):
                               done)
 
     def test_every_colony_on_a_world_gets_its_share(self):
-        """The world's share, each colony's of its own base room; a Mars site
-        keeps what it had before the work was the world's as a floor."""
+        """The world's share, each colony's of its own base room."""
         for site in TERRA:
             k = site.key
             with self.subTest(site=k):
                 share = _squash(_def(VALUES, f"sr_site_terra_share_{k}"))
-                kept = (f" if = {{ limit = {{ has_global_variable = sr_site_terra_kept_{k} }} "
-                        f"min = global_var:sr_site_terra_kept_{k} }}")
-                self.assertEqual(share, f"value = sr_world_terra_share_{_w(site)}" + kept * gss.terra_kept(site))
-                self.assertEqual(gss.terra_kept(site), site.kind == "mars")
+                self.assertEqual(share, f"value = sr_world_terra_share_{_w(site)}")
 
     def test_the_pace_is_the_staffed_levels_and_nothing_occupied(self):
         for site in TERRA:
@@ -303,8 +299,8 @@ class RoomTest(unittest.TestCase):
                                               + [f"add = {part}{t.key}" for t in sites[1:]]))
 
     def test_the_work_is_the_world_s(self):
-        """A release clears the levels, not the work done; only the migration
-        removes a site's record from before."""
+        """A release clears the levels, not the work done, and no site
+        keeps a record of its own (the 1.4.0 saves' migration went in #2306)."""
         for site in TERRA:
             k = site.key
             with self.subTest(site=k):
@@ -312,9 +308,8 @@ class RoomTest(unittest.TestCase):
                 self.assertIn(f"remove_global_variable = sr_site_terra_{k} ", release + " ")
                 self.assertNotIn("terra_done", release)
         self.assertNotIn("remove_global_variable = sr_world_terra_done_", EFFECTS)
-        outside = EFFECTS.replace(_def(EFFECTS, "sr_terra_worlds_migrate_once"), "")
-        self.assertNotIn("sr_site_terra_done_", outside)
-        self.assertNotIn("sr_site_terra_done_", VALUES + TRIGGERS + DISPLAY + ROWS)
+        for name in ("sr_site_terra_done_", "sr_site_terra_kept_"):
+            self.assertNotIn(name, EFFECTS + SITE_EFFECTS + VALUES + TRIGGERS + DISPLAY + ROWS)
 
 
 class MonthTest(unittest.TestCase):
@@ -368,54 +363,6 @@ class MonthTest(unittest.TestCase):
         self.assertAlmostEqual(run("mars", 3, 1, 300)[0], 0.6)
         self.assertAlmostEqual(run("venus", 3, 1, 300)[0], 0.75)
         self.assertAlmostEqual(run("titan", 2, 0.5, 120)[0], 0.4 / 3)
-
-
-class MigrationTest(unittest.TestCase):
-    """A save from before (1.3.0 to 1.4.0): each site kept its own record."""
-
-    def test_it_runs_once_before_the_worlds_month(self):
-        monthly = _def(SITE_EFFECTS, "sr_sites_global_monthly")
-        self.assertLess(monthly.index("sr_terra_worlds_migrate_once = yes"), monthly.index("sr_sites_monthly = yes"))
-        body = _squash(_def(EFFECTS, "sr_terra_worlds_migrate_once"))
-        self.assertTrue(body.startswith("if = { limit = { NOT = { has_global_variable = sr_terra_worlds_migrated } } "
-                                        "set_global_variable = { name = sr_terra_worlds_migrated value = yes }"))
-
-    def test_each_old_record_goes_to_its_world(self):
-        body = _squash(_def(EFFECTS, "sr_terra_worlds_migrate_once"))
-        self.assertLessEqual(set(gss.TERRA_V1_SITES), gss.TERRAFORMABLE)
-        for w in WORLDS:
-            old = [s.key for s in gss.world_sites(w) if s.key in gss.TERRA_V1_SITES]
-            with self.subTest(world=w):
-                if not old:
-                    self.assertNotIn(f"sr_world_terra_done_{w}", body)
-                    continue
-                adds = " ".join(f"if = {{ limit = {{ has_global_variable = sr_site_terra_done_{k} }} "
-                                f"add = global_var:sr_site_terra_done_{k} }}" for k in old)
-                self.assertIn(f"name = sr_world_terra_done_{w} value = {{ value = 0 {adds} "
-                              f"multiply = sr_terra_difficulty_{w} max = sr_world_terra_full_{w} }}", body)
-        for k in gss.TERRA_V1_SITES:
-            with self.subTest(site=k):
-                self.assertIn(f"if = {{ limit = {{ has_global_variable = sr_site_terra_done_{k} }} "
-                              f"remove_global_variable = sr_site_terra_done_{k} }}", body)
-                kept = f"name = sr_site_terra_kept_{k} value = {{ value = global_var:sr_site_terra_done_{k} " \
-                       "divide = sr_terra_level_months }"
-                self.assertEqual(kept in body, gss.terra_kept(SITE[k]))
-
-    def test_no_colony_loses_room(self):
-        """The arithmetic: a one-site world keeps its share exactly; Mars pools
-        its five, and each keeps at least the share it had."""
-        def migrate(w, old):
-            return min(sum(old) * gss.terra_difficulty(w), gss.terra_full(w)) / gss.terra_per_share(w)
-        for w in ("venus", "titan", "ganymede", "callisto"):
-            for months in (0, 1, 450, 900):
-                with self.subTest(world=w, months=months):
-                    self.assertAlmostEqual(migrate(w, [months]), months / gss.TERRA_LEVEL_MONTHS)
-        old = [900, 0, 300, 0, 0]
-        pooled = migrate("mars", old)
-        self.assertAlmostEqual(pooled, 0.8)
-        for months in old:
-            self.assertGreaterEqual(max(pooled, months / gss.TERRA_LEVEL_MONTHS), months / gss.TERRA_LEVEL_MONTHS)
-        self.assertAlmostEqual(migrate("mars", [900] * 5), 3)
 
 
 class QueueTest(unittest.TestCase):

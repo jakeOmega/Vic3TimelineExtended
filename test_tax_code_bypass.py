@@ -327,7 +327,7 @@ class NativeSiteTest(unittest.TestCase):
             counts[os.path.basename(path)] = counts.get(os.path.basename(path), 0) + 1
             with self.subTest(path=path, command=command):
                 self.assertIsNotNone(enabled, "no enabled governs the click")
-                match = re.fullmatch(r"\[And\( " + re.escape(gate) + r", (.+) \)\]", enabled)
+                match = re.fullmatch(r"\[And\( Not\( GetMetaPlayer\.IsObserver \), And\( " + re.escape(gate) + r", (.+) \) \)\]", enabled)
                 self.assertIsNotNone(match, enabled)
                 rest = match.group(1)
                 for key, condition in ORIGINAL_CONDITION.items():
@@ -356,7 +356,8 @@ class NativeSiteTest(unittest.TestCase):
         self.assertIsNotNone(match)
         opener = match.end() - 1
         self.assertEqual(enabled_of(text, opener),
-                         f"[And( {GOODS_GATE}, IsValid( Goods.ToggleTaxation(GetMetaPlayer.GetPlayedOrObservedCountry) ) )]")
+                         f"[And( Not( GetMetaPlayer.IsObserver ), And( {GOODS_GATE}, "
+                         "IsValid( Goods.ToggleTaxation(GetMetaPlayer.GetPlayedOrObservedCountry) ) ) )]")
 
     def test_no_mod_instance_of_the_toggle_re_enables_it(self):
         for path in sorted((ROOT / "gui").rglob("*.gui")):

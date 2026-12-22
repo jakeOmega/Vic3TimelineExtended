@@ -27,6 +27,10 @@
 # throughout. docs/testing/ai-economy-playtest.md; the INJECT rules are in
 # docs/guides/scripting_best_practices.md.
 
+# With Kuromi's AI (Workshop 3227982912) this holds in ai_strategy_montenegro_admin only: that mod REPLACEs the other
+# six, and a REPLACE applies after every INJECT, whatever the playset's order (#1821). Left so: since 1.15.1 a
+# profitable building takes no subsidy whatever its priority. The Workshop page says it.
+
 # No subsidies block in vanilla: each INJECT adds one.
 INJECT:ai_strategy_agricultural_expansion = {
 	subsidies = {

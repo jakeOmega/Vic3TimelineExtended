@@ -343,8 +343,9 @@ class InGameTextTest(unittest.TestCase):
             for key in lines:
                 _loc_value(key)
 
-    def test_the_hover_on_the_law_line_matches_the_enactment_preview(self):
-        """rt_law_effects: the description, then the same effect lines, in order."""
+    def test_the_hover_on_the_law_line_agrees_with_the_enactment_preview(self):
+        """rt_law_effects: the description, then the same effect lines, in order;
+        the phaseout, whose lines are too long for a hover, gives a short form."""
         self.assertEqual(_loc_value("rt_law_line_tt"), "[Country.GetCustom('rt_law_effects')]")
         custom = _read(os.path.join(REPO, "common", "customizable_localization", "resource_transition_custom_loc.txt"))
         block = _top_level(custom, "rt_law_effects")
@@ -354,6 +355,12 @@ class InGameTextTest(unittest.TestCase):
             self.assertRegex(block, rf"has_law = law_type:{law} \}}\s*localization_key = {composite}\b")
             refs = re.findall(r"\$(\w+)\$", _loc_value(composite))
             lines = re.findall(r"custom_tooltip = (\w+)", _sub(_top_level(laws, law), "on_enact"))
+            if law == "law_managed_fossil_phaseout":
+                # The full preview is about 1,000 characters, twice what a
+                # hover may be (#2713): the program rules are on the Help page.
+                self.assertEqual(refs, ["rt_law_moratorium_tt", "rt_law_capture_tt", "rt_law_phaseout_brief_tt"])
+                self.assertLessEqual(set(refs) - {"rt_law_phaseout_brief_tt"}, set(lines))
+                continue
             self.assertEqual(refs, [f"{law}_desc"] + lines, composite)
         self.assertRegex(block, r"always = yes \}\s*localization_key = law_unrestricted_extraction_desc")
 

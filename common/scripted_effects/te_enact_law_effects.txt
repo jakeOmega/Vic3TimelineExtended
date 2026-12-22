@@ -33,11 +33,16 @@
 # (the repair only, no verdict), else te_enact_law.1 if no enactment was
 # running and .2 if one was. A law the country already has gets no check: it
 # would read OK whatever enact_law did.
+# AS: the name the law is saved under for the check, te_enact_law. An option
+# that passes two laws gives its second te_enact_law_2 (#2317): the two checks
+# are queued in one effect, and whether a delayed event takes the saved scopes
+# as they stood when it was queued or shares them is unread. Under two names
+# each check finds its own law either way; te_enact_law_check reads both.
 te_enact_law_checked = {
 	hidden_effect = {
 		if = {
 			limit = { NOT = { has_law = $LAW$ } }
-			$LAW$ = { save_scope_as = te_enact_law }
+			$LAW$ = { save_scope_as = $AS$ }
 			if = {
 				limit = { te_enact_law_in_civil_war = yes }
 				trigger_event = { id = te_enact_law.3 days = 1 }
@@ -55,7 +60,8 @@ te_enact_law_checked = {
 }
 
 # Country scope, a day on: te_enact_law.1 (BEFORE = 0) and .2 (BEFORE = 1),
-# with scope:te_enact_law the law type. Judges whether enact_law passed the
+# once with AS = te_enact_law and once with te_enact_law_2, scope:$AS$ the law
+# type (nothing is done for a name the option didn't save). Judges whether enact_law passed the
 # law, each verdict once a game, then repairs. No verdict if the country is in
 # a civil war a day on either, in case the test at the call came too early: an
 # AI may answer an undelayed event (extra_law_events.36, from on_law_activated)
@@ -65,33 +71,33 @@ te_enact_law_checked = {
 te_enact_law_check = {
 	if = {
 		limit = {
-			exists = scope:te_enact_law
+			exists = scope:$AS$
 			te_enact_law_in_civil_war = no
 		}
 		if = {
-			limit = { has_law = scope:te_enact_law }
+			limit = { has_law = scope:$AS$ }
 			if = {
 				limit = { NOT = { has_global_variable = te_sc_enact_law_ok_v2 } }
 				set_global_variable = te_sc_enact_law_ok_v2
-				debug_log = "TE_SELF_CHECK OK enact_law law=[SCOPE.sLawType('te_enact_law').GetNameNoFormatting] country=[THIS.GetCountry.GetNameNoFormatting] enacting_before=$BEFORE$ enacting_now=[THIS.ScriptValue('te_enact_law_enacting_now')|0] (a day after enact_law the law is in force; with enacting_before=1, enacting_now says whether the enactment already running survived) date=[TimeKeeper.GetCurrentDate.GetString]"
+				debug_log = "TE_SELF_CHECK OK enact_law law=[SCOPE.sLawType('$AS$').GetNameNoFormatting] country=[THIS.GetCountry.GetNameNoFormatting] enacting_before=$BEFORE$ enacting_now=[THIS.ScriptValue('te_enact_law_enacting_now')|0] (a day after enact_law the law is in force; with enacting_before=1, enacting_now says whether the enactment already running survived) date=[TimeKeeper.GetCurrentDate.GetString]"
 			}
 		}
 		else_if = {
 			limit = { NOT = { has_global_variable = te_sc_enact_law_broken_v2 } }
 			set_global_variable = te_sc_enact_law_broken_v2
 			if = {
-				limit = { is_enacting_law = scope:te_enact_law }
-				debug_log = "TE_SELF_CHECK BROKEN enact_law started=yes law=[SCOPE.sLawType('te_enact_law').GetNameNoFormatting] country=[THIS.GetCountry.GetNameNoFormatting] enacting_before=$BEFORE$ (a day after enact_law the law is not in force and its enactment is running: enact_law starts an enactment rather than passing the law. The check cancelled it and activated the law; see docs/testing/vanilla-1-15-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
+				limit = { is_enacting_law = scope:$AS$ }
+				debug_log = "TE_SELF_CHECK BROKEN enact_law started=yes law=[SCOPE.sLawType('$AS$').GetNameNoFormatting] country=[THIS.GetCountry.GetNameNoFormatting] enacting_before=$BEFORE$ (a day after enact_law the law is not in force and its enactment is running: enact_law starts an enactment rather than passing the law. The check cancelled it and activated the law; see docs/testing/vanilla-1-15-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
 			}
 			else = {
-				debug_log = "TE_SELF_CHECK BROKEN enact_law started=no law=[SCOPE.sLawType('te_enact_law').GetNameNoFormatting] country=[THIS.GetCountry.GetNameNoFormatting] enacting_before=$BEFORE$ (a day after enact_law the law is neither in force nor being enacted: enact_law did nothing, as it would if it reads the law's can_enact. The check activated the law; see docs/testing/vanilla-1-15-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
+				debug_log = "TE_SELF_CHECK BROKEN enact_law started=no law=[SCOPE.sLawType('$AS$').GetNameNoFormatting] country=[THIS.GetCountry.GetNameNoFormatting] enacting_before=$BEFORE$ (a day after enact_law the law is neither in force nor being enacted: enact_law did nothing, as it would if it reads the law's can_enact. The check activated the law; see docs/testing/vanilla-1-15-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
 			}
 		}
 	}
-	te_enact_law_repair = yes
+	te_enact_law_repair = { AS = $AS$ }
 }
 
-# Country scope, a day on, with scope:te_enact_law the law type: from
+# Country scope, a day on, with scope:$AS$ the law type: from
 # te_enact_law_check, and alone from te_enact_law.3 (a country in a civil war
 # at the call). If the law is not in force, does what the option did before
 # enact_law: cancels the law's own enactment if enact_law started one, then
@@ -100,13 +106,13 @@ te_enact_law_check = {
 te_enact_law_repair = {
 	if = {
 		limit = {
-			exists = scope:te_enact_law
-			NOT = { has_law = scope:te_enact_law }
+			exists = scope:$AS$
+			NOT = { has_law = scope:$AS$ }
 		}
 		if = {
-			limit = { is_enacting_law = scope:te_enact_law }
+			limit = { is_enacting_law = scope:$AS$ }
 			cancel_enactment = yes
 		}
-		activate_law = scope:te_enact_law
+		activate_law = scope:$AS$
 	}
 }
