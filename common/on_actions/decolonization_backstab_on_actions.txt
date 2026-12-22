@@ -1,0 +1,48 @@
+﻿# A subject that turns on its overlord while fighting beside it (#287).
+# Vanilla's on-action from code (1.14): ROOT = the diplomatic play it leaves,
+# scope:actor = the subject, scope:overlord = the overlord it turns on. A named
+# sub-action, so vanilla's own effect (the notification) stays.
+on_diplo_play_subject_backstab_overlord = {
+	on_actions = {
+		decol_subject_backstab
+	}
+}
+
+decol_subject_backstab = {
+	effect = {
+		# Once a game: whether the scopes arrive as vanilla's comment says.
+		if = {
+			limit = { NOT = { has_global_variable = te_selfcheck_decol_backstab_done } }
+			set_global_variable = { name = te_selfcheck_decol_backstab_done value = yes }
+			if = {
+				limit = {
+					exists = scope:actor
+					exists = scope:overlord
+					scope:actor = { is_subject_of = scope:overlord }
+				}
+				debug_log = "TE_SELF_CHECK OK decol_backstab_scopes (a subject left its overlord's play, and both arrived as scopes) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN decol_backstab_scopes (scope:actor or scope:overlord is missing, or the actor is no longer the overlord's subject, so decolonization_events.90 and .91 say the wrong thing or never fire) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+		}
+		if = {
+			limit = {
+				exists = scope:actor
+				exists = scope:overlord
+				scope:actor = {
+					is_subject_of = scope:overlord
+					NOT = { has_variable = decol_backstab_recent }
+				}
+			}
+			scope:actor = {
+				save_scope_as = decol_backstab_subject
+				# One pair of events a year for each subject.
+				set_variable = { name = decol_backstab_recent value = yes days = 365 }
+			}
+			scope:overlord = { save_scope_as = decol_backstab_overlord }
+			scope:decol_backstab_subject = { trigger_event = { id = decolonization_events.90 popup = yes } }
+			scope:decol_backstab_overlord = { trigger_event = { id = decolonization_events.91 popup = yes } }
+		}
+	}
+}

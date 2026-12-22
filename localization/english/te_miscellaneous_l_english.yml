@@ -3616,6 +3616,8 @@
  data_breach_downplayed_modifier:0 "Data Breach Downplayed"
  data_protection_strengthened_modifier:0 "Data Protection Strengthened"
  decol_arms_leak_modifier:0 "Arms Left by the War"
+ decol_backstab_appeal_modifier:0 "Appeal to Our Overlord’s Rivals"
+ decol_backstab_resolve_modifier:0 "Fighting for Ourselves"
  decol_iw_accords_mandate_modifier:0 "The General’s Peace"
  decol_iw_accords_modifier:0 "The Accords"
  decol_iw_allied_arms_modifier:0 "Allied Arms"
