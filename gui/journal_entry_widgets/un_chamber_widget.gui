@@ -7,10 +7,10 @@
 ### "Using SGUIs to build lists in loc" pattern — see
 ### game/common/scripted_guis/scripted_guis.md). The resolution containers
 ### store *countries* (un_res_proposer / un_res_target / un_res_vetoer and the
-### un_res_yes / un_res_no voter lists), and the GUI chain
-### `Var('x').GetCountry.GetName` is recorded as not working in this mod
-### (docs/guides/gui_modding_guide.md gotcha #11) — which is why the
-### covert-operations widget stores a state instead of a country. Iterating the
+### un_res_yes / un_res_no voter lists). When this was built, the loc chain
+### `Var('x').GetCountry.GetName` was thought to draw blank in this mod; it
+### works (docs/guides/gui_modding_guide.md gotcha #11), but loc still can't
+### walk the voter lists. Iterating the
 ### country lists in script and printing `[THIS.GetCountry.GetName]` is the
 ### shape vanilla ships for exactly this case
 ### (je_hispanoamerica_not_recognized_countries_sgui, ip4_spain_l_english.yml).

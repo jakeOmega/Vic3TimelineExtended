@@ -1030,7 +1030,7 @@ the classification and the loc.
   the aggressor's gain; and when the aggressor already held part of the victim's capital region,
   the capital test needs the victim to have lost all of it.
 - The vote events name a ceasefire's victim and a referendum's subject through their capital
-  state's current owner (`Var('…').GetCountry` prints blank here), so a capital lost before a
+  state's current owner (`Var('…').GetCountry` was thought to print blank here; it works, `gui_modding_guide.md` gotcha #11), so a capital lost before a
   later vote event renders shows the new owner.
 
 ### IN-GAME VERIFICATION CHECKLIST (§0.12)
