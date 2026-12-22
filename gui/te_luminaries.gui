@@ -947,7 +947,7 @@ types te_luminaries_types
 								onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
 								enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
 								down = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_lum_sort_now'), '(CFixedPoint)1' )]"
-								tooltip = "[Concatenate( Localize('te_lum_col_chance_tt'), ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End ) )]"
+								tooltip = "[Concatenate( Localize('te_lum_col_odds_tt'), ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End ) )]"
 							}
 							blockoverride "view_text" {
 								text = "te_lum_col_chance"
