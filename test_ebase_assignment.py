@@ -2265,7 +2265,7 @@ class CustomLocTest(unittest.TestCase):
                 self.assertIn(read, nxt)
         self.assertNotIn("best room first", loc["je_space_race_widget_ovc_ebase_tt"])
         display = _strip(_raw("common", "script_values", "space_race_display_values.txt"))
-        self.assertIn("if = { limit = { sr_ebase_queued_levels >= sr_ebase_room_total } value = 1 }",
+        self.assertIn("if = { limit = { sr_ebase_queued_levels >= sr_disp_ebase_room } value = 1 }",
                       _block(display, "sr_disp_ebase_next_past"))
         self.assertIn("value = var:sr_ebase_next_profit", _block(display, "sr_disp_ebase_next_profit"))
 

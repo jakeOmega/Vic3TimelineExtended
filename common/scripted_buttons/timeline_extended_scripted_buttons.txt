@@ -6908,8 +6908,16 @@ create_new_religion = {
 		custom_tooltip = {
 			text = CREATE_NEW_RELIGION_EXILE_TT
 			every_scope_character = {
+				# The throne and the commands stay filled: only the Devout's
+				# politicians and agitators leave.
 				limit = {
 					interest_group = ROOT.ig:ig_devout
+					NOR = {
+						is_ruler_of_own_country = yes
+						is_heir_of_own_country = yes
+						has_role_of_type = general
+						has_role_of_type = admiral
+					}
 				}
 				exile_character = yes
 			}
