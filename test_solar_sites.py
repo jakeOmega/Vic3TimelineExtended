@@ -2668,10 +2668,10 @@ class EbaseCellTest(unittest.TestCase):
         next_grade = _block(self.display, "sr_disp_ebase_next_grade")
         self.assertIn("var:sr_ebase_next_grade", next_grade)
         # Past all of the room it reads the overflow grade live, after the record.
-        live = f"if = {{ limit = {{ sr_ebase_queued_levels >= sr_ebase_room_total }} value = {gss.OVERFLOW_GRADE} }}"
+        live = f"if = {{ limit = {{ sr_ebase_queued_levels >= sr_disp_ebase_room }} value = {gss.OVERFLOW_GRADE} }}"
         self.assertIn(live, next_grade)
         self.assertLess(next_grade.index("var:sr_ebase_next_grade"), next_grade.index(live))
-        self.assertIn("sr_ebase_queued_levels > sr_ebase_room_total", _block(self.display, "sr_disp_ebase_past"))
+        self.assertIn("sr_ebase_queued_levels > sr_disp_ebase_room", _block(self.display, "sr_disp_ebase_past"))
         # The word counts the queue: built plus queued, the same sum the red reads...
         total = _block(self.display, "sr_disp_ebase_total")
         self.assertIn("value = sr_ebase_levels", total)
@@ -2680,6 +2680,21 @@ class EbaseCellTest(unittest.TestCase):
         # holds the split word to the bounds).
         self.assertIn("sr_disp_ebase_queued > 0", _block(self.display, "sr_disp_ebase_split"))
         self.assertIn("has_technology_researched = in_situ_resource_utilization", _block(self.display, "sr_disp_ebase_shown"))
+
+    def test_the_cells_read_the_stored_room(self):
+        """The live total walks every world, about 20 times a frame between the two
+        cells (#2080): the display values read the store, which each site that can
+        change the room fills, and the total only before a save's first store."""
+        players = _block(_strip(_raw("common", "scripted_effects", "sr_site_effects.txt")), "sr_sites_refresh_players")
+        for key in ("ebase", "resort"):
+            with self.subTest(building=key):
+                room = _block(self.display, f"sr_disp_{key}_room")
+                self.assertIn(f"value = var:sr_{key}_room", room)
+                self.assertIn(f"else = {{ value = sr_{key}_room_total }}", room)
+                self.assertEqual(self.display.count(f"sr_{key}_room_total"), 1)
+                store = f"set_variable = {{ name = sr_{key}_room value = sr_{key}_room_total }}"
+                self.assertIn(store, players)
+                self.assertIn(store, _block(self.modules, f"sr_{key}_refresh"))
 
     def test_the_cell(self):
         cell = re.search(r'te_banking_ov_cell = \{\s*visible = "([^"]+)"\s*tooltip = "je_space_race_widget_ovc_ebase_tt"', self.widget)
