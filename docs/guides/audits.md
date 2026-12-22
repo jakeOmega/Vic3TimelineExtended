@@ -163,7 +163,7 @@ One comment on an event's opening line is read by every audit that reads that li
 | `duplicate_key_audit` | `python3 duplicate_key_audit.py --strict` | `docs/engine/duplicate_key_report.md` |  |
 | `modifier_field_audit` | `python3 modifier_field_audit.py --strict` | `docs/engine/modifier_field_report.md` | Builds a small ModState from vanilla_parsed/. A type only the mod registers is `loc_coverage_audit`'s to name. `/validate/engine-coverage` makes the registration judgment interactively; this is the copy that fails a reload and CI. |
 | `mod_structure_audit` | `python3 mod_structure_audit.py --strict` | `docs/engine/mod_structure_report.md` |  |
-| `load_order_audit` | `python3 load_order_audit.py --strict` | `docs/engine/load_order_report.md` | Replays `external_mod_overlap`'s load-order model against the values ModState holds (#1191). CI has no game files, so a mod bare copy of a vanilla key is decided only when its file sorts before or after every vanilla file of the folder; the rest are listed as undetermined, and a reload on a machine with the game decides them. |
+| `load_order_audit` | `python3 load_order_audit.py --strict` | `docs/engine/load_order_report.md` | Replays `external_mod_overlap`'s load-order model against the values ModState holds (#1191), which `mod_state.merge_in_load_order` merges by the same rules. CI has no game files: the `vanilla_parsed/` snapshot says which vanilla file holds each key. |
 | `attitude_key_audit` | `python3 attitude_key_audit.py --strict` | `docs/engine/attitude_key_report.md` | The bare run fails on a flag too, as it did before it took `--strict`. |
 | `prev_scope_audit` | `python3 prev_scope_audit.py --strict` | `docs/engine/prev_scope_report.md` |  |
 | `empty_effect_audit` | `python3 empty_effect_audit.py --strict` | `docs/engine/empty_effect_report.md` |  |
@@ -211,7 +211,7 @@ One comment on an event's opening line is read by every audit that reads that li
 | `localization_accessor_audit` | `python3 localization_accessor_audit.py --strict` | `docs/engine/localization_accessor_report.md` | The catalog knows what vanilla's loc calls. An accessor the engine has and vanilla's loc never uses flags too: add it to `_BUILTIN_ACCESSORS_BY_TYPE` instead of suppressing (#348; its row in python_tools.md). |
 | `gui_reference_audit` | `python3 gui_reference_audit.py --strict` | `docs/engine/gui_reference_report.md` | Takes no suppression: fix the reference. Vanilla-unavailable categories and dynamic saved-scope bindings are warnings. |
 | `texture_reference_audit` | `python3 texture_reference_audit.py --strict` | `docs/engine/texture_reference_report.md` | Vanilla's files come from docs/engine/vanilla_asset_paths.txt, the mod's from `git ls-files gfx/`, so it runs in a checkout without gfx/. |
-| `long_tooltip_audit` | `python3 long_tooltip_audit.py --strict` | `docs/engine/long_tooltip_report.md` | Keys over the limit only since custom loc is counted (#2293) sit in docs/audits/long_tooltip_backlog.json: each passes while no longer than recorded there. Trim one, then run `--prune-backlog`; never add to the list. |
+| `long_tooltip_audit` | `python3 long_tooltip_audit.py --strict` | `docs/engine/long_tooltip_report.md` |  |
 | `modifier_name_audit` | `python3 modifier_name_audit.py --strict` | `docs/engine/modifier_name_report.md` |  |
 | `hidden_modifier_audit` | `python3 hidden_modifier_audit.py --strict` | `docs/engine/hidden_modifier_report.md` |  |
 | `button_reason_audit` | `python3 button_reason_audit.py --strict` | `docs/engine/button_reason_report.md` |  |

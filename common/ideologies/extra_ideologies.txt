@@ -1604,6 +1604,7 @@ ideology_custom_religion_traditionalist_society = {
 		law_child_labor_allowed = approve
 		law_restricted_child_labor = neutral
 		law_compulsory_primary_school = disapprove
+		law_compulsory_secondary_education = disapprove
 	}
 
 	lawgroup_rights_of_women = {
@@ -1719,6 +1720,7 @@ ideology_custom_religion_inclusive_society = {
 		law_child_labor_allowed = disapprove
 		law_restricted_child_labor = neutral
 		law_compulsory_primary_school = approve
+		law_compulsory_secondary_education = strongly_approve
 	}
 
 	lawgroup_rights_of_women = {
@@ -1834,6 +1836,7 @@ ideology_custom_religion_totalitarian_society = {
 		law_child_labor_allowed = neutral
 		law_restricted_child_labor = neutral
 		law_compulsory_primary_school = disapprove
+		law_compulsory_secondary_education = disapprove
 	}
 
 	lawgroup_rights_of_women = {
@@ -1949,6 +1952,7 @@ ideology_custom_religion_meritocratic_society = {
 		law_child_labor_allowed = disapprove
 		law_restricted_child_labor = neutral
 		law_compulsory_primary_school = strongly_approve
+		law_compulsory_secondary_education = strongly_approve
 	}
 
 	lawgroup_rights_of_women = {
@@ -2064,6 +2068,7 @@ ideology_custom_religion_imperial_cult_society = {
 		law_child_labor_allowed = disapprove
 		law_restricted_child_labor = neutral
 		law_compulsory_primary_school = strongly_approve
+		law_compulsory_secondary_education = strongly_approve
 	}
 
 	lawgroup_rights_of_women = {
@@ -2179,6 +2184,7 @@ ideology_custom_religion_theocratic_society = {
 		law_child_labor_allowed = disapprove
 		law_restricted_child_labor = approve
 		law_compulsory_primary_school = neutral
+		law_compulsory_secondary_education = neutral
 	}
 
 	lawgroup_rights_of_women = {

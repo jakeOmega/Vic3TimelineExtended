@@ -362,3 +362,25 @@ treaty_name_crisis_resolution_protocol = {
 		value = 100
 	}
 }
+
+treaty_name_visa_waiver = {
+	trigger = {
+		any_scope_article_option = {
+			has_type = te_visa_waiver
+		}
+	}
+	weight = {
+		value = 100
+	}
+}
+
+treaty_name_un_mission_support = {
+	trigger = {
+		any_scope_article_option = {
+			has_type = te_un_mission_support
+		}
+	}
+	weight = {
+		value = 100
+	}
+}

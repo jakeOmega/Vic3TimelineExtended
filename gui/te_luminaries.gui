@@ -1,0 +1,978 @@
+﻿### Luminaries (docs/systems/mod_systems/luminaries.md): the section on the Nation
+### tab (te_nation_section_luminaries, instanced by gui/te_nation_tab.gui) and
+### the window it opens (te_lum_world_popup, te_popup = luminaries, instanced by
+### gui/te_popups.gui). House style: docs/guides/gui_style_guide.md; type sizes
+### and the overview's box are the Nation tab's.
+###
+### DATA. The section reads the shown country, Country, and its luminaries,
+### Character, from the country's list te_lum_mine; every appeal figure is a
+### variable on the luminary, stored monthly (te_lum_effects.txt). The controls
+### and the advice sit under te_own_country_only. The window reads the
+### player's own list, te_lum_rows, and our appeal and chance live, through a
+### GuiScope with the row's luminary as scope:te_lum_c.
+
+types te_luminaries_types
+{
+	### One choice of a group: the choice in force is drawn pressed.
+	type te_lum_view_button = button {
+		using = default_button
+		block "view_size" {
+			size = { 110 28 }
+		}
+		block "view_datacontext" {}
+		block "view_click" {}
+		textbox = {
+			size = { 100% 100% }
+			align = center|nobaseline
+			using = te_nation_fontsize_row
+			fontsize_min = 13
+			margin = { 4 0 }
+			block "view_text" {}
+		}
+	}
+
+	### One of ours: the portrait (a click opens the character's panel), what they
+	### are, what they bring and how settled they are; home's appeal against the
+	### best abroad; and, for one at risk, what would keep them.
+	type te_lum_card = flowcontainer {
+		visible = "[Character.IsValid]"
+		direction = vertical
+		ignoreinvisible = yes
+		margin = { 12 8 }
+		spacing = 6
+		minimumsize = { 480 -1 }
+		background = {
+			using = entry_bg_simple
+		}
+
+		widget = {
+			size = { 456 92 }
+			character_portrait_medium = {
+				position = { 0 4 }
+			}
+			textbox = {
+				position = { 94 0 }
+				autoresize = yes
+				max_width = 334
+				elide = right
+				align = left|nobaseline
+				using = te_nation_fontsize_row
+				default_format = "#title"
+				text = "te_lum_name"
+			}
+			icon = {
+				visible = "[LessThan_CFixedPoint( Character.MakeScope.Var('te_lum_job').GetValue, '(CFixedPoint)10' )]"
+				size = { 24 24 }
+				position = { 432 0 }
+				texture = "gfx/interface/icons/ch_icons/specialty_science.dds"
+			}
+			icon = {
+				visible = "[GreaterThan_CFixedPoint( Character.MakeScope.Var('te_lum_job').GetValue, '(CFixedPoint)10' )]"
+				size = { 24 24 }
+				position = { 432 0 }
+				texture = "gfx/interface/icons/ch_icons/specialty_art.dds"
+			}
+			textbox = {
+				position = { 94 22 }
+				autoresize = yes
+				max_width = 362
+				elide = right
+				align = left|nobaseline
+				using = te_nation_fontsize_row
+				text = "te_lum_kind"
+			}
+			textbox = {
+				position = { 94 44 }
+				autoresize = yes
+				max_width = 362
+				elide = right
+				align = left|nobaseline
+				using = te_nation_fontsize_row
+				text = "te_lum_effect"
+			}
+			textbox = {
+				position = { 94 66 }
+				autoresize = yes
+				max_width = 362
+				elide = right
+				align = left|nobaseline
+				using = te_nation_fontsize_row
+				fontsize_min = 13
+				text = "te_lum_status"
+			}
+		}
+		widget = {
+			visible = "[Character.MakeScope.Var('te_lum_h_all').IsSet]"
+			size = { 456 22 }
+			tooltip = "te_lum_appeal_tt"
+			textbox = {
+				position = { 0 0 }
+				autoresize = yes
+				max_width = 190
+				elide = right
+				align = left|nobaseline
+				using = te_nation_fontsize_row
+				text = "te_lum_bar_home"
+			}
+			widget = {
+				size = { 200 10 }
+				position = { 196 6 }
+				default_progressbar_horizontal = {
+					size = { 100% 100% }
+					blockoverride "values" {
+						value = "[FixedPointToFloat( Character.MakeScope.Var('te_lum_h_all').GetValue )]"
+						min = 0
+						max = 100
+					}
+				}
+			}
+			textbox = {
+				position = { 404 0 }
+				size = { 52 22 }
+				align = left|nobaseline
+				using = te_nation_fontsize_row
+				text = "te_lum_n_home"
+			}
+		}
+		widget = {
+			visible = "[Character.MakeScope.Var('te_lum_b_all').IsSet]"
+			size = { 456 22 }
+			tooltip = "te_lum_appeal_tt"
+			textbox = {
+				position = { 0 0 }
+				autoresize = yes
+				max_width = 190
+				elide = right
+				align = left|nobaseline
+				using = te_nation_fontsize_row
+				text = "te_lum_bar_best"
+			}
+			widget = {
+				size = { 200 10 }
+				position = { 196 6 }
+				default_progressbar_horizontal = {
+					size = { 100% 100% }
+					blockoverride "values" {
+						value = "[FixedPointToFloat( Character.MakeScope.Var('te_lum_b_all').GetValue )]"
+						min = 0
+						max = 100
+					}
+				}
+			}
+			textbox = {
+				position = { 404 0 }
+				size = { 52 22 }
+				align = left|nobaseline
+				using = te_nation_fontsize_row
+				text = "te_lum_n_best"
+			}
+		}
+		flowcontainer = {
+			using = te_own_country_only
+			direction = vertical
+			ignoreinvisible = yes
+
+			flowcontainer = {
+				visible = "[GreaterThan_CFixedPoint( Character.MakeScope.Var('te_lum_state').GetValue, '(CFixedPoint)0' )]"
+				direction = vertical
+				ignoreinvisible = yes
+				spacing = 2
+				textbox = {
+					autoresize = yes
+					align = left|nobaseline
+					using = te_nation_fontsize_row
+					default_format = "#title"
+					text = "te_lum_keep"
+				}
+				widget = {
+					visible = "[Character.MakeScope.Var('te_lum_fx_free').IsSet]"
+					size = { 456 24 }
+					textbox = {
+						position = { 0 1 }
+						autoresize = yes
+						max_width = 330
+						elide = right
+						align = left|nobaseline
+						using = te_nation_fontsize_row
+						fontsize_min = 13
+						text = "te_lum_fix_free"
+					}
+					textbox = {
+						position = { 334 1 }
+						size = { 92 22 }
+						align = right|nobaseline
+						using = te_nation_fontsize_row
+						text = "[Character.GetCustom('te_lum_fix_word_free')]"
+					}
+					button_icon_goto = {
+						size = { 20 20 }
+						position = { 434 2 }
+						tooltip = "te_lum_goto_law_tt"
+						onclick = "[InformationPanelBar.OpenPanelTab( 'politics', 'default' )]"
+					}
+				}
+				widget = {
+					visible = "[Character.MakeScope.Var('te_lum_fx_accept').IsSet]"
+					size = { 456 24 }
+					textbox = {
+						position = { 0 1 }
+						autoresize = yes
+						max_width = 330
+						elide = right
+						align = left|nobaseline
+						using = te_nation_fontsize_row
+						fontsize_min = 13
+						text = "te_lum_fix_accept"
+					}
+					textbox = {
+						position = { 334 1 }
+						size = { 92 22 }
+						align = right|nobaseline
+						using = te_nation_fontsize_row
+						text = "[Character.GetCustom('te_lum_fix_word_accept')]"
+					}
+					button_icon_goto = {
+						size = { 20 20 }
+						position = { 434 2 }
+						tooltip = "te_lum_goto_law_tt"
+						onclick = "[InformationPanelBar.OpenPanelTab( 'politics', 'default' )]"
+					}
+				}
+				widget = {
+					visible = "[Character.MakeScope.Var('te_lum_fx_field').IsSet]"
+					size = { 456 24 }
+					textbox = {
+						position = { 0 1 }
+						autoresize = yes
+						max_width = 330
+						elide = right
+						align = left|nobaseline
+						using = te_nation_fontsize_row
+						fontsize_min = 13
+						text = "te_lum_fix_field"
+					}
+					textbox = {
+						position = { 334 1 }
+						size = { 92 22 }
+						align = right|nobaseline
+						using = te_nation_fontsize_row
+						text = "[Character.GetCustom('te_lum_fix_word_field')]"
+					}
+					button_icon_goto = {
+						size = { 20 20 }
+						position = { 434 2 }
+						tooltip = "te_lum_goto_build_tt"
+						onclick = "[InformationPanelBar.OpenPanelTab( 'production_methods', 'construction_queues' )]"
+					}
+				}
+				widget = {
+					visible = "[Character.MakeScope.Var('te_lum_fx_peace').IsSet]"
+					size = { 456 24 }
+					textbox = {
+						position = { 0 1 }
+						autoresize = yes
+						max_width = 330
+						elide = right
+						align = left|nobaseline
+						using = te_nation_fontsize_row
+						fontsize_min = 13
+						text = "te_lum_fix_peace"
+					}
+					textbox = {
+						position = { 334 1 }
+						size = { 92 22 }
+						align = right|nobaseline
+						using = te_nation_fontsize_row
+						text = "[Character.GetCustom('te_lum_fix_word_peace')]"
+					}
+				}
+			}
+		}
+	}
+
+	### The section on the Nation tab.
+	type te_nation_section_luminaries = flowcontainer {
+		visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_lum_shown'), '(CFixedPoint)0' )]"
+		direction = vertical
+		minimumsize = { 520 -1 }
+		ignoreinvisible = yes
+
+		te_nation_header = {
+			blockoverride "text" {
+				text = "te_lum_header"
+			}
+		}
+		te_nation_panel = {
+			flowcontainer = {
+				direction = horizontal
+				spacing = 4
+				te_nation_ov_cell = {
+					tooltip = "te_lum_ov_sci_tt"
+					blockoverride "icon" {
+						texture = "gfx/interface/icons/ch_icons/specialty_science.dds"
+					}
+					blockoverride "caption" {
+						fontsize_min = 11
+						text = "te_lum_ov_sci_cap"
+					}
+					blockoverride "word" {
+						fontsize_min = 11
+						text = "te_lum_ov_sci_word"
+					}
+					blockoverride "fig" {
+						fontsize_min = 11
+						text = "te_lum_ov_sci_fig"
+					}
+				}
+				te_nation_ov_cell = {
+					tooltip = "te_lum_ov_art_tt"
+					blockoverride "icon" {
+						texture = "gfx/interface/icons/ch_icons/specialty_art.dds"
+					}
+					blockoverride "caption" {
+						fontsize_min = 11
+						text = "te_lum_ov_art_cap"
+					}
+					blockoverride "word" {
+						fontsize_min = 11
+						text = "te_lum_ov_art_word"
+					}
+					blockoverride "fig" {
+						fontsize_min = 11
+						text = "te_lum_ov_art_fig"
+					}
+				}
+			}
+			flowcontainer = {
+				direction = horizontal
+				spacing = 4
+				te_nation_ov_cell = {
+					tooltip = "te_lum_ov_world_tt"
+					blockoverride "icon" {
+						texture = "gfx/interface/icons/ch_icons/specialty_tourism.dds"
+					}
+					blockoverride "caption" {
+						fontsize_min = 11
+						text = "te_lum_ov_world_cap"
+					}
+					blockoverride "word" {
+						fontsize_min = 11
+						text = "te_lum_ov_world_word"
+					}
+					blockoverride "fig" {
+						fontsize_min = 11
+						text = "te_lum_ov_world_fig"
+					}
+				}
+				te_nation_ov_cell = {
+					tooltip = "te_lum_ov_next_tt"
+					blockoverride "icon" {
+						texture = "gfx/interface/icons/ch_icons/foremost.dds"
+					}
+					blockoverride "caption" {
+						fontsize_min = 11
+						text = "te_lum_ov_next_cap"
+					}
+					blockoverride "word" {
+						fontsize_min = 11
+						text = "te_lum_ov_next_word"
+					}
+					blockoverride "fig" {
+						fontsize_min = 11
+						text = "te_lum_ov_next_fig"
+					}
+				}
+			}
+			te_nation_subheader = {
+				blockoverride "subheader_text" {
+					text = "te_lum_ours"
+				}
+			}
+			te_nation_row = {
+				visible = "[IsDataModelEmpty( Country.MakeScope.GetList('te_lum_mine') )]"
+				text = "te_lum_none"
+			}
+			flowcontainer = {
+				using = te_own_country_only
+				direction = vertical
+				ignoreinvisible = yes
+
+				flowcontainer = {
+					visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_lum_all_kinds'), '(CFixedPoint)1' )]"
+					direction = horizontal
+					spacing = 6
+					margin_bottom = 4
+					textbox = {
+						size = { 126 28 }
+						align = left|nobaseline
+						using = te_nation_fontsize_row
+						text = "te_lum_sort_by"
+					}
+					te_lum_view_button = {
+						blockoverride "view_size" {
+							size = { 110 28 }
+						}
+						blockoverride "view_datacontext" {
+							datacontext = "[GetScriptedGui('te_lum_view_sgui')]"
+						}
+						blockoverride "view_click" {
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)31' ) ).End )]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)31' ) ).End )]"
+							down = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_lum_msort_now'), '(CFixedPoint)1' )]"
+							tooltip = "[Concatenate( Localize('te_lum_sort_risk_tt'), ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)31' ) ).End ) )]"
+						}
+						blockoverride "view_text" {
+							text = "te_lum_sort_risk"
+						}
+					}
+					te_lum_view_button = {
+						blockoverride "view_size" {
+							size = { 110 28 }
+						}
+						blockoverride "view_datacontext" {
+							datacontext = "[GetScriptedGui('te_lum_view_sgui')]"
+						}
+						blockoverride "view_click" {
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)32' ) ).End )]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)32' ) ).End )]"
+							down = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_lum_msort_now'), '(CFixedPoint)2' )]"
+							tooltip = "[Concatenate( Localize('te_lum_sort_kind_tt'), ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)32' ) ).End ) )]"
+						}
+						blockoverride "view_text" {
+							text = "te_lum_sort_kind"
+						}
+					}
+					te_lum_view_button = {
+						blockoverride "view_size" {
+							size = { 110 28 }
+						}
+						blockoverride "view_datacontext" {
+							datacontext = "[GetScriptedGui('te_lum_view_sgui')]"
+						}
+						blockoverride "view_click" {
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)33' ) ).End )]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)33' ) ).End )]"
+							down = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_lum_msort_now'), '(CFixedPoint)3' )]"
+							tooltip = "[Concatenate( Localize('te_lum_sort_new_tt'), ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)33' ) ).End ) )]"
+						}
+						blockoverride "view_text" {
+							text = "te_lum_sort_new"
+						}
+					}
+				}
+			}
+			flowcontainer = {
+				datamodel = "[Country.MakeScope.GetList('te_lum_mine')]"
+				direction = vertical
+				ignoreinvisible = yes
+				spacing = 6
+
+				item = {
+					te_lum_card = {
+						datacontext = "[Scope.GetCharacter]"
+					}
+				}
+			}
+			### Never for an observer or another country's page: the window is the player's.
+			flowcontainer = {
+				using = te_own_country_only
+				direction = vertical
+
+				### A slot of a fixed size, so cards that grow above it push it down (gotcha #52).
+				widget = {
+					size = { 480 42 }
+
+					button = {
+						using = default_button_action
+						size = { 240 34 }
+						parentanchor = center
+						tooltip = "te_lum_find_tt"
+						onclick = "[GetVariableSystem.Set('te_popup', 'luminaries')]"
+
+						textbox = {
+							size = { 100% 100% }
+							align = center|nobaseline
+							using = te_nation_fontsize_row
+							text = "te_lum_find"
+						}
+					}
+				}
+			}
+			### Who left us, the living: collapsed.
+			flowcontainer = {
+				visible = "[Not( IsDataModelEmpty( Country.MakeScope.GetList('te_lum_gone') ) )]"
+				direction = vertical
+				ignoreinvisible = yes
+				spacing = 4
+				margin_top = 4
+
+				section_header_button = {
+					blockoverride "layout" {
+						size = { 480 34 }
+					}
+					blockoverride "left_text" {
+						text = "te_lum_gone_header"
+					}
+					blockoverride "onclick" {
+						onclick = "[GetVariableSystem.Toggle('te_lum_gone_open')]"
+					}
+					blockoverride "onclick_showmore" {
+						visible = "[Not(GetVariableSystem.Exists('te_lum_gone_open'))]"
+					}
+					blockoverride "onclick_showless" {
+						visible = "[GetVariableSystem.Exists('te_lum_gone_open')]"
+					}
+				}
+				flowcontainer = {
+					visible = "[GetVariableSystem.Exists('te_lum_gone_open')]"
+					datamodel = "[Country.MakeScope.GetList('te_lum_gone')]"
+					direction = vertical
+					ignoreinvisible = yes
+					spacing = 2
+
+					item = {
+						widget = {
+							datacontext = "[Scope.GetCharacter]"
+							visible = "[Character.IsValid]"
+							size = { 480 44 }
+							character_portrait_small = {
+								position = { 0 2 }
+							}
+							textbox = {
+								position = { 50 0 }
+								autoresize = yes
+								max_width = 420
+								elide = right
+								align = left|nobaseline
+								using = te_nation_fontsize_row
+								text = "te_lum_name"
+							}
+							textbox = {
+								position = { 50 21 }
+								autoresize = yes
+								max_width = 420
+								elide = right
+								align = left|nobaseline
+								using = te_nation_fontsize_row
+								text = "te_lum_gone_place"
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	### ---- the window --------------------------------------------------------
+	type te_lum_row = widget {
+		size = { 1050 62 }
+		background = {
+			using = entry_bg_simple
+		}
+		flowcontainer = {
+			visible = "[Character.IsValid]"
+
+			widget = {
+				size = { 1050 62 }
+				character_portrait_small = {
+					position = { 8 10 }
+				}
+				textbox = {
+					position = { 58 8 }
+					autoresize = yes
+					max_width = 196
+					elide = right
+					align = left|nobaseline
+					using = te_nation_fontsize_row
+					text = "te_lum_name"
+				}
+				icon = {
+					visible = "[LessThan_CFixedPoint( Character.MakeScope.Var('te_lum_job').GetValue, '(CFixedPoint)10' )]"
+					size = { 20 20 }
+					position = { 58 32 }
+					texture = "gfx/interface/icons/ch_icons/specialty_science.dds"
+				}
+				icon = {
+					visible = "[GreaterThan_CFixedPoint( Character.MakeScope.Var('te_lum_job').GetValue, '(CFixedPoint)10' )]"
+					size = { 20 20 }
+					position = { 58 32 }
+					texture = "gfx/interface/icons/ch_icons/specialty_art.dds"
+				}
+				textbox = {
+					position = { 82 32 }
+					autoresize = yes
+					max_width = 170
+					elide = right
+					align = left|nobaseline
+					using = te_nation_fontsize_row
+					text = "te_lum_row_job"
+				}
+				textbox = {
+					position = { 262 20 }
+					autoresize = yes
+					max_width = 160
+					elide = right
+					align = left|nobaseline
+					using = te_nation_fontsize_row
+					text = "te_lum_row_lives"
+				}
+				textbox = {
+					position = { 430 20 }
+					autoresize = yes
+					max_width = 228
+					elide = right
+					align = left|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					text = "te_lum_effect"
+				}
+				widget = {
+					size = { 214 24 }
+					position = { 666 7 }
+					tooltip = "te_lum_home_tt"
+					textbox = {
+						position = { 0 0 }
+						size = { 62 22 }
+						align = left|nobaseline
+						using = te_nation_fontsize_row
+						text = "te_lum_row_home"
+					}
+					widget = {
+						size = { 110 10 }
+						position = { 64 6 }
+						default_progressbar_horizontal = {
+							size = { 100% 100% }
+							blockoverride "values" {
+								value = "[FixedPointToFloat( Character.MakeScope.Var('te_lum_h_all').GetValue )]"
+								min = 0
+								max = 100
+							}
+						}
+					}
+					textbox = {
+						position = { 180 0 }
+						size = { 34 22 }
+						align = left|nobaseline
+						using = te_nation_fontsize_row
+						text = "te_lum_row_home_n"
+					}
+				}
+				widget = {
+					size = { 214 24 }
+					position = { 666 32 }
+					tooltip = "te_lum_us_tt"
+					textbox = {
+						position = { 0 0 }
+						size = { 62 22 }
+						align = left|nobaseline
+						using = te_nation_fontsize_row
+						text = "te_lum_row_us"
+					}
+					widget = {
+						size = { 110 10 }
+						position = { 64 6 }
+						default_progressbar_horizontal = {
+							size = { 100% 100% }
+							blockoverride "values" {
+								value = "[FixedPointToFloat( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_lum_c', Character.MakeScope ).ScriptValue('te_lum_appeal_offer') )]"
+								min = 0
+								max = 100
+							}
+						}
+					}
+					textbox = {
+						position = { 180 0 }
+						size = { 34 22 }
+						align = left|nobaseline
+						using = te_nation_fontsize_row
+						text = "te_lum_row_us_n"
+					}
+				}
+				textbox = {
+					position = { 886 20 }
+					size = { 48 22 }
+					align = left|nobaseline
+					using = te_nation_fontsize_row
+					text = "te_lum_row_chance"
+				}
+				button = {
+					datacontext = "[GetScriptedGui('te_lum_offer_sgui')]"
+					using = default_button_action
+					size = { 108 34 }
+					position = { 936 14 }
+					visible = "[EqualTo_CFixedPoint( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_lum_c', Character.MakeScope ).ScriptValue('te_lum_ours_asked'), '(CFixedPoint)0' )]"
+					enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_lum_c', Character.MakeScope ).End )]"
+					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_lum_c', Character.MakeScope ).End )]"
+					tooltip = "[Concatenate( Localize('te_lum_offer_tt'), ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_lum_c', Character.MakeScope ).End ) )]"
+
+					textbox = {
+						size = { 100% 100% }
+						align = center|nobaseline
+						using = te_nation_fontsize_row
+						fontsize_min = 13
+						text = "te_lum_offer_btn"
+					}
+				}
+				### Our offer is open: pressed, with the months left on hover.
+				button = {
+					using = default_button
+					size = { 108 34 }
+					position = { 936 14 }
+					visible = "[GreaterThan_CFixedPoint( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_lum_c', Character.MakeScope ).ScriptValue('te_lum_ours_asked'), '(CFixedPoint)0' )]"
+					down = yes
+					tooltip = "te_lum_sent_tt"
+
+					textbox = {
+						size = { 100% 100% }
+						align = center|nobaseline
+						using = te_nation_fontsize_row
+						fontsize_min = 13
+						text = "te_lum_sent_btn"
+					}
+				}
+			}
+		}
+	}
+
+	type te_lum_world_popup = te_ui_popup {
+		blockoverride "popup_visible" {
+			visible = "[GetVariableSystem.HasValue('te_popup', 'luminaries')]"
+		}
+		blockoverride "popup_title" {
+			text = "te_lum_world_title"
+		}
+		blockoverride "popup_size" {
+			size = { 1180 780 }
+		}
+		blockoverride "popup_list" {
+			flowcontainer = {
+				datacontext = "[GetPlayer]"
+				direction = vertical
+				ignoreinvisible = yes
+				spacing = 8
+
+				widget = {
+					size = { 1050 30 }
+					flowcontainer = {
+						direction = horizontal
+						spacing = 6
+						te_lum_view_button = {
+							blockoverride "view_size" {
+								size = { 90 28 }
+							}
+							blockoverride "view_datacontext" {
+								datacontext = "[GetScriptedGui('te_lum_view_sgui')]"
+							}
+							blockoverride "view_click" {
+								onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)10' ) ).End )]"
+								enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)10' ) ).End )]"
+								down = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_lum_filter_now'), '(CFixedPoint)0' )]"
+								tooltip = "[Concatenate( Localize('te_lum_filter_all_tt'), ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)10' ) ).End ) )]"
+							}
+							blockoverride "view_text" {
+								text = "te_lum_all_btn"
+							}
+						}
+						te_lum_view_button = {
+							blockoverride "view_size" {
+								size = { 120 28 }
+							}
+							blockoverride "view_datacontext" {
+								datacontext = "[GetScriptedGui('te_lum_view_sgui')]"
+							}
+							blockoverride "view_click" {
+								onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)11' ) ).End )]"
+								enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)11' ) ).End )]"
+								down = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_lum_filter_now'), '(CFixedPoint)1' )]"
+								tooltip = "[Concatenate( Localize('te_lum_filter_sci_tt'), ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)11' ) ).End ) )]"
+							}
+							blockoverride "view_text" {
+								text = "te_lum_sci_btn"
+							}
+						}
+						te_lum_view_button = {
+							blockoverride "view_size" {
+								size = { 120 28 }
+							}
+							blockoverride "view_datacontext" {
+								datacontext = "[GetScriptedGui('te_lum_view_sgui')]"
+							}
+							blockoverride "view_click" {
+								onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)12' ) ).End )]"
+								enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)12' ) ).End )]"
+								down = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_lum_filter_now'), '(CFixedPoint)2' )]"
+								tooltip = "[Concatenate( Localize('te_lum_filter_art_tt'), ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)12' ) ).End ) )]"
+							}
+							blockoverride "view_text" {
+								text = "te_lum_art_btn"
+							}
+						}
+					}
+					textbox = {
+						position = { 750 4 }
+						size = { 300 22 }
+						align = right|nobaseline
+						using = te_nation_fontsize_row
+						text = "te_lum_open"
+					}
+				}
+				flowcontainer = {
+					direction = horizontal
+					spacing = 6
+					textbox = {
+						size = { 74 28 }
+						align = left|nobaseline
+						using = te_nation_fontsize_row
+						text = "te_lum_pay_with"
+					}
+					te_lum_view_button = {
+						blockoverride "view_size" {
+							size = { 190 28 }
+						}
+						blockoverride "view_datacontext" {
+							datacontext = "[GetScriptedGui('te_lum_view_sgui')]"
+						}
+						blockoverride "view_click" {
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)21' ) ).End )]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)21' ) ).End )]"
+							down = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_lum_pay_now'), '(CFixedPoint)0' )]"
+							tooltip = "[Concatenate( Localize('te_lum_pay_money_tt'), ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)21' ) ).End ) )]"
+						}
+						blockoverride "view_text" {
+							text = "te_lum_pay_money"
+						}
+					}
+					te_lum_view_button = {
+						blockoverride "view_size" {
+							size = { 190 28 }
+						}
+						blockoverride "view_datacontext" {
+							datacontext = "[GetScriptedGui('te_lum_view_sgui')]"
+						}
+						blockoverride "view_click" {
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)22' ) ).End )]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)22' ) ).End )]"
+							down = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_lum_pay_now'), '(CFixedPoint)1' )]"
+							tooltip = "[Concatenate( Localize('te_lum_pay_soft_tt'), ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)22' ) ).End ) )]"
+						}
+						blockoverride "view_text" {
+							text = "te_lum_pay_soft"
+						}
+					}
+				}
+				te_nation_note = {
+					minimumsize = { 1050 -1 }
+					maximumsize = { 1050 -1 }
+					text = "te_lum_note"
+				}
+				widget = {
+					size = { 1050 30 }
+					textbox = {
+						position = { 8 4 }
+						size = { 200 22 }
+						align = left|nobaseline
+						using = te_nation_fontsize_row
+						text = "te_lum_col_name"
+					}
+					flowcontainer = {
+						position = { 258 0 }
+						te_lum_view_button = {
+							blockoverride "view_size" {
+								size = { 160 28 }
+							}
+							blockoverride "view_datacontext" {
+								datacontext = "[GetScriptedGui('te_lum_view_sgui')]"
+							}
+							blockoverride "view_click" {
+								onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).End )]"
+								enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).End )]"
+								down = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_lum_sort_now'), '(CFixedPoint)2' )]"
+								tooltip = "[Concatenate( Localize('te_lum_col_lives_tt'), ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).End ) )]"
+							}
+							blockoverride "view_text" {
+								text = "te_lum_col_lives"
+							}
+						}
+					}
+					flowcontainer = {
+						position = { 426 0 }
+						te_lum_view_button = {
+							blockoverride "view_size" {
+								size = { 228 28 }
+							}
+							blockoverride "view_datacontext" {
+								datacontext = "[GetScriptedGui('te_lum_view_sgui')]"
+							}
+							blockoverride "view_click" {
+								onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).End )]"
+								enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).End )]"
+								down = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_lum_sort_now'), '(CFixedPoint)3' )]"
+								tooltip = "[Concatenate( Localize('te_lum_col_brings_tt'), ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).End ) )]"
+							}
+							blockoverride "view_text" {
+								text = "te_lum_col_brings"
+							}
+						}
+					}
+					flowcontainer = {
+						position = { 662 0 }
+						te_lum_view_button = {
+							blockoverride "view_size" {
+								size = { 212 28 }
+							}
+							blockoverride "view_datacontext" {
+								datacontext = "[GetScriptedGui('te_lum_view_sgui')]"
+							}
+							blockoverride "view_click" {
+								onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
+								enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
+								down = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_lum_sort_now'), '(CFixedPoint)4' )]"
+								tooltip = "[Concatenate( Localize('te_lum_col_appeal_tt'), ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)4' ) ).End ) )]"
+							}
+							blockoverride "view_text" {
+								text = "te_lum_col_appeal"
+							}
+						}
+					}
+					flowcontainer = {
+						position = { 880 0 }
+						te_lum_view_button = {
+							blockoverride "view_size" {
+								size = { 100 28 }
+							}
+							blockoverride "view_datacontext" {
+								datacontext = "[GetScriptedGui('te_lum_view_sgui')]"
+							}
+							blockoverride "view_click" {
+								onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
+								enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
+								down = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_lum_sort_now'), '(CFixedPoint)1' )]"
+								tooltip = "[Concatenate( Localize('te_lum_col_odds_tt'), ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End ) )]"
+							}
+							blockoverride "view_text" {
+								text = "te_lum_col_chance"
+							}
+						}
+					}
+				}
+				te_nation_row = {
+					visible = "[IsDataModelEmpty( GetPlayer.MakeScope.GetList('te_lum_rows') )]"
+					text = "te_lum_world_none"
+				}
+				### fixedgridbox: a row out of view is not evaluated (gotcha #54).
+				fixedgridbox = {
+					addcolumn = 1050
+					addrow = 66
+					max_update_rate = 10
+					datamodel = "[GetPlayer.MakeScope.GetList('te_lum_rows')]"
+
+					item = {
+						te_lum_row = {
+							datacontext = "[Scope.GetCharacter]"
+						}
+					}
+				}
+			}
+		}
+	}
+}

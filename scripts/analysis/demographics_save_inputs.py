@@ -23,6 +23,9 @@ each record's own fields one tab in. The fields read:
     laws             law, country, active (yes on the law in force)
     technology       country, acquired_technologies={ … }
     institutions     institution, investment (its level), country
+    building_manager building, state, staffing (its staffed levels), production_methods={ "pm_…" … }
+    political_movement_manager   radicalism, identity={ type=… }; a pop's political_movement_support={ <movement>=<people
+                     of its workforce> … } says who backs one (state_obstinance)
 A pop with no workforce or dependents field is empty (size 0).
 """
 
@@ -35,6 +38,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 import demographics_model as M
+import demographics_modifiers as DM
 
 SECTIONS = {
     "pops": ("type", "location", "workforce", "dependents", "num_literate", "wealth", "previous_quality_of_life",
@@ -45,6 +49,8 @@ SECTIONS = {
     "laws": ("law", "country", "active"),
     "technology": ("country", "acquired_technologies"),
     "institutions": ("institution", "investment", "country"),
+    "building_manager": ("building", "state", "staffing", "production_methods"),
+    "political_movement_manager": ("radicalism",),
 }
 # Saves are read line by line from a 16 MB buffer: the archive drive (/mnt/d under WSL) reads at about 17 MB/s,
 # and Python's default 8 KB reads took about 90 s a save there against 10-25 s (#894's analysis, 2026-10-11)
@@ -53,6 +59,10 @@ _FIELD = re.compile(r"^\t([a-z_]+)=(.*)$")
 _SOCIAL_CLASS = re.compile(r"^\t\tsocial_class=([a-z_]+)$")
 # a pop's food security: the value inside its food_security={ } block (phase 2 step 4, predict)
 _FOOD_SECURITY = re.compile(r"^\t\tvalue=([-0-9.]+)$")
+# a pop's supporters of each movement, inside its political_movement_support={ } block, and a movement's type, inside its
+# identity={ } block (state_obstinance)
+_SUPPORT = re.compile(r"^\t\t(\d+)=(\d+)$")
+_MOVEMENT_TYPE = re.compile(r"^\t\ttype=(\w+)$")
 # a country's or a state's timed modifiers (timed_modifiers={ modifiers={ { modifier=... multiplier=... } } }),
 # read as [name, multiplier] pairs inside that block only
 _TIMED_MODIFIER = re.compile(r"^\t+modifier=([A-Za-z0-9_]+)$")
@@ -70,6 +80,7 @@ STRATA_OF_CLASS = {
     "strata_samurai_high": "upper", "strata_samurai_low": "middle", "strata_religious": "middle",
     "strata_commoners_peasants": "lower", "strata_commoners_townspeople": "lower", "strata_outcastes": "lower",
 }
+_QUOTED = re.compile(r'"(\w+)"')
 _RECORD = re.compile(r"^(\d+)=\{\s*$")
 
 
@@ -109,6 +120,8 @@ def read_sections(path, wanted=tuple(SECTIONS)):
     record = None
     in_timed = False   # inside the current record's timed_modifiers block
     in_food = False    # inside the current pop's food_security block
+    in_support = False    # inside the current pop's political_movement_support block
+    in_identity = False   # inside the current movement's identity block
     with open(path, encoding="utf-8", errors="replace", buffering=READ_BUFFER) as fh:
         for line in fh:
             if section is None:
@@ -123,7 +136,8 @@ def read_sections(path, wanted=tuple(SECTIONS)):
             if record is None:
                 m = _RECORD.match(line)
                 if m and depth == 2:
-                    record_id, record, in_timed, in_food = m.group(1), {}, False, False
+                    record_id, record = m.group(1), {}
+                    in_timed = in_food = in_support = in_identity = False
                     depth += 1
                     continue
                 depth += opened - closed
@@ -134,6 +148,14 @@ def read_sections(path, wanted=tuple(SECTIONS)):
                 m = _FIELD.match(line.rstrip("\n"))
                 if m and m.group(1) in SECTIONS[section]:
                     record[m.group(1)] = m.group(2).strip()
+            elif in_support:
+                m = _SUPPORT.match(line.rstrip("\n"))
+                if m:
+                    record.setdefault("movement_support", {})[m.group(1)] = int(m.group(2))
+            elif in_identity:
+                m = _MOVEMENT_TYPE.match(line.rstrip("\n")) if depth == 4 else None
+                if m:
+                    record["type"] = m.group(1)
             elif depth == 4 and section == "pops":
                 m = _SOCIAL_CLASS.match(line.rstrip("\n"))
                 if m:
@@ -155,9 +177,13 @@ def read_sections(path, wanted=tuple(SECTIONS)):
                 in_timed = True
             if depth == 3 and section == "pops" and line.startswith("\tfood_security={"):
                 in_food = True
+            if depth == 3 and section == "pops" and line.startswith("\tpolitical_movement_support={"):
+                in_support = True
+            if depth == 3 and section == "political_movement_manager" and line.startswith("\tidentity={"):
+                in_identity = True
             depth += opened - closed
             if depth <= 3:   # back at the record's own fields (an empty block opens and closes on one line)
-                in_timed = in_food = False
+                in_timed = in_food = in_support = in_identity = False
             if depth == 2:
                 out[section][record_id] = record
                 record = None
@@ -192,6 +218,9 @@ class CountryInputs:
     states: int = 0
     means_add: float = 0.0                              # static modifiers' state_fertility_means_add
     crowding: float = 0.0    # a state's migration penalty from crowding (state_inputs); a country's stays 0
+    impact_add: float = 0.0  # what a state itself adds to its Impact of Institutions (impact_adds); a country's is its
+    #                          incorporated states' mean, by people
+    impacts_add: dict = field(default_factory=dict)    # {institution: what the country's buildings add to its impact}
     malaria: int = 0         # a state's malaria trait level from its state region (state_inputs; calibration step 3)
 
     @property
@@ -262,12 +291,61 @@ def _malaria_levels():
     return _MALARIA[0]
 
 
+# game/common/defines/00_defines.txt (1.15.3) and vanilla's state_obstinance static modifier: at OBSTINANCE_MAX or above a
+# state takes the whole modifier, below it a proportional part.
+OBSTINANCE_MOVEMENT_REQUIRED_RADICALISM = 0.5
+OBSTINANCE_MAX = 0.2
+OBSTINANCE_IMPACT = -1.0
+
+
+def state_obstinance(sections):
+    """{state id: its obstinance}, for the states with any: the workforce that backs a movement which can cause
+    obstinance and is radical enough, over all the state's people. The save holds no obstinance figure. The concept's
+    text says "the fraction of the state's workforce", but the whole population is the divisor: the 1900 save of the
+    2026-12-22 overnight run holds each state's external mortality line as the census read it (te_dg_in_ext), and the
+    cut in its police part is supporters / people / OBSTINANCE_MAX (0.49 in Connaught, where 41% of the workforce and
+    9.8% of the people back one)."""
+    kinds = DM.obstinate_movements()
+    radical = {mid for mid, rec in sections.get("political_movement_manager", {}).items()
+               if rec.get("type") in kinds and _num(rec.get("radicalism")) >= OBSTINANCE_MOVEMENT_REQUIRED_RADICALISM}
+    if not radical:
+        return {}
+    backers, people = defaultdict(float), defaultdict(float)
+    for rec in sections["pops"].values():
+        sid = rec.get("location")
+        people[sid] += _num(rec.get("workforce")) + _num(rec.get("dependents"))
+        backers[sid] += sum(n for mid, n in rec.get("movement_support", {}).items() if mid in radical)
+    return {sid: n / people[sid] for sid, n in backers.items() if n and people[sid]}
+
+
+def impact_adds(sections):
+    """({state id: what it adds to its own Impact of Institutions}, {country id: {institution: what its buildings add to
+    that institution's impact}}): obstinance's cut and the production methods' lines (#1046). DM.totals adds the
+    owner's laws and technologies."""
+    states = defaultdict(float)
+    countries = defaultdict(lambda: defaultdict(float))
+    for sid, share in state_obstinance(sections).items():
+        states[sid] += OBSTINANCE_IMPACT * min(share / OBSTINANCE_MAX, 1.0)
+    methods = DM.method_impact_lines()
+    for rec in sections.get("building_manager", {}).values():
+        for pm in _QUOTED.findall(rec.get("production_methods", "")):
+            for name, value, scaled in methods.get(pm, ()):
+                value *= _num(rec.get("staffing")) if scaled else 1.0
+                if name == "state_institution_impact_add":
+                    states[rec.get("state")] += value
+                else:
+                    owner = sections["states"].get(rec.get("state"), {}).get("country")
+                    countries[owner][name[len("country_institution_impact_"):-len("_mult")]] += value
+    return dict(states), {cid: dict(adds) for cid, adds in countries.items()}
+
+
 def state_inputs(sections):
     """{tag: [(state id, CountryInputs of that state's own pops, incorporated)]}. The census works state
     by state, so a curve that bends (the poverty term at SoL 9) needs each state's own SoL and literacy;
     laws, techs and institutions are the owner's (country_inputs). A state's malaria level is its state region's
     trait (calibration step 3); the owner's techs carry the control that switches it off."""
-    countries = country_inputs(sections)
+    both = adds, _by_country = impact_adds(sections)
+    countries = country_inputs(sections, both)
     tags = {cid: rec.get("definition", "").strip('"') for cid, rec in sections["country_manager"].items()}
     owner_of_state = {sid: rec.get("country") for sid, rec in sections["states"].items()}
     incorporated = {sid for sid, rec in sections["states"].items() if is_incorporated(rec)}
@@ -286,6 +364,7 @@ def state_inputs(sections):
     for (tag, sid), st in per.items():
         c = countries[tag]
         st.laws, st.techs, st.institutions, st.means_add = c.laws, c.techs, c.institutions, c.means_add
+        st.impact_add, st.impacts_add = adds.get(sid, 0.0), c.impacts_add
         st.crowding = sum(M.P.MIGRATION_CROWDING_PULL_PER_MULT * mult
                           for name, mult in sections["states"].get(sid, {}).get("timed_modifiers", ())
                           if name == "migration_crowding")
@@ -334,8 +413,9 @@ def state_regions(sections):
     return out
 
 
-def country_inputs(sections):
-    """{tag: CountryInputs} from read_sections()'s output."""
+def country_inputs(sections, adds=None):
+    """{tag: CountryInputs} from read_sections()'s output. adds: impact_adds(sections), where a caller has it."""
+    state_adds, country_adds = adds or impact_adds(sections)
     tags = {cid: rec.get("definition", "").strip('"') for cid, rec in sections["country_manager"].items()}
     owner_of_state = {sid: rec.get("country") for sid, rec in sections["states"].items()}
     incorporated = {sid for sid, rec in sections["states"].items() if is_incorporated(rec)}
@@ -361,9 +441,13 @@ def country_inputs(sections):
         if not c:
             continue
         _add_pop(c, rec, size, rec.get("location") in incorporated)
+        if rec.get("location") in incorporated:
+            c.impact_add += size * state_adds.get(rec.get("location"), 0.0)
     for cid, rec in sections["country_manager"].items():
         c = get(cid)
         if c:
+            c.impact_add = c.impact_add / c.incorporated_people if c.incorporated_people else 0.0
+            c.impacts_add = country_adds.get(cid, {})
             c.means_add = sum(STATIC_MEANS_ADD.get(name, 0.0) * mult for name, mult in rec.get("timed_modifiers", []))
     for rec in sections["laws"].values():
         if rec.get("active") == "yes":
@@ -593,7 +677,8 @@ def write_slice(sections, tags, max_pops, out_path):
         lines += [f"{name}={{", "\tdatabase={"]
         for rid, rec in keep[name].items():
             lines.append(f"{rid}={{")
-            lines += [f"\t{k}={v}" for k, v in rec.items()]
+            # movement backers are left out: a slice has no movements, so its states read as not obstinate
+            lines += [f"\t{k}={v}" for k, v in rec.items() if k != "movement_support"]
             lines.append("}")
         lines += ["\t}", "}"]
     Path(out_path).write_text("\n".join(lines) + "\n", encoding="utf-8")

@@ -858,7 +858,7 @@ REPLACE:ideology_liberal_modern = {
 	}
 }
 
-# Forced REPLACE due to existing section(s): lawgroup_navy_model
+# Forced REPLACE due to existing section(s): lawgroup_navy_model, lawgroup_childrens_rights, lawgroup_labour_associations
 REPLACE:ideology_market_liberal = {
 	icon = "gfx/interface/icons/ideology_icons/ideology_leader/ideology_leader_market_liberal.dds"
 	character_ideology = yes
@@ -1062,11 +1062,13 @@ REPLACE:ideology_market_liberal = {
 		law_no_workers_rights = neutral
 	}
 	lawgroup_childrens_rights = {
+		law_compulsory_secondary_education = strongly_disapprove
 		law_child_labor_allowed = approve
 		law_restricted_child_labor = disapprove
 		law_compulsory_primary_school = strongly_disapprove
 	}
 	lawgroup_labour_associations = {
+		law_sectoral_bargaining = strongly_disapprove
 		law_combination_acts = approve
 		law_guild_system = strongly_disapprove
 		law_anti_strike_laws = neutral
@@ -1458,7 +1460,7 @@ REPLACE:ideology_market_liberal = {
 	}
 }
 
-# Forced REPLACE due to existing section(s): lawgroup_rights_of_women
+# Forced REPLACE due to existing section(s): lawgroup_rights_of_women, lawgroup_labour_associations
 REPLACE:ideology_traditionalist = {
 	icon = "gfx/interface/icons/ideology_icons/ideology_leader/ideology_leader_traditionalist.dds"
 	character_ideology = yes
@@ -1606,6 +1608,7 @@ REPLACE:ideology_traditionalist = {
 		law_womens_suffrage = strongly_disapprove
 	}
 	lawgroup_labour_associations = {
+		law_sectoral_bargaining = disapprove
 		law_combination_acts = neutral
 		law_guild_system = approve
 		law_anti_strike_laws = neutral
@@ -1776,7 +1779,7 @@ REPLACE:ideology_traditionalist = {
 	}
 }
 
-# Forced REPLACE due to existing section(s): lawgroup_rights_of_women, lawgroup_citizenship
+# Forced REPLACE due to existing section(s): lawgroup_rights_of_women, lawgroup_childrens_rights, lawgroup_citizenship
 REPLACE:ideology_reformer = {
 	icon = "gfx/interface/icons/ideology_icons/ideology_leader/ideology_leader_reformer.dds"
 	character_ideology = yes
@@ -1893,6 +1896,7 @@ REPLACE:ideology_reformer = {
 		law_lax_edo_system = approve
 	}
 	lawgroup_childrens_rights = {
+		law_compulsory_secondary_education = strongly_approve
 		law_child_labor_allowed = disapprove
 		law_restricted_child_labor = neutral
 		law_compulsory_primary_school = approve
@@ -1905,6 +1909,7 @@ REPLACE:ideology_reformer = {
 		law_womens_suffrage = neutral
 	}
 	lawgroup_labour_associations = {
+		law_sectoral_bargaining = strongly_approve
 		law_combination_acts = disapprove
 		law_guild_system = disapprove
 		law_anti_strike_laws = neutral
@@ -2254,6 +2259,7 @@ REPLACE:ideology_populist = {
 		law_no_migration_controls = neutral
 	}
 	lawgroup_labour_associations = {
+		law_sectoral_bargaining = strongly_approve
 		law_combination_acts = strongly_disapprove
 		law_guild_system = disapprove
 		law_anti_strike_laws = disapprove
@@ -2263,7 +2269,7 @@ REPLACE:ideology_populist = {
 	}
 }
 
-# Forced REPLACE due to existing section(s): lawgroup_governance_principles, lawgroup_distribution_of_power
+# Forced REPLACE due to existing section(s): lawgroup_governance_principles, lawgroup_distribution_of_power, lawgroup_labour_associations
 REPLACE:ideology_radical = {
 	icon = "gfx/interface/icons/ideology_icons/ideology_leader/ideology_leader_radical.dds"
 	character_ideology = yes
@@ -2404,7 +2410,8 @@ REPLACE:ideology_radical = {
 		law_censorship = disapprove
 		law_outlawed_dissent = strongly_disapprove
 	}
-	lawgroup_labour_associations = { # The Sans-Culottes resented the ban on workers' associations.
+	lawgroup_labour_associations = {
+		law_sectoral_bargaining = neutral # The Sans-Culottes resented the ban on workers' associations.
 		law_combination_acts = disapprove
 		law_guild_system = strongly_disapprove
 		law_anti_strike_laws = neutral
@@ -2868,7 +2875,7 @@ REPLACE:ideology_radical = {
 	}
 }
 
-# Forced REPLACE due to existing section(s): lawgroup_welfare, lawgroup_distribution_of_power
+# Forced REPLACE due to existing section(s): lawgroup_welfare, lawgroup_distribution_of_power, lawgroup_labour_associations
 REPLACE:ideology_state_socialist = {
 	icon = "gfx/interface/icons/ideology_icons/ideology_leader/ideology_leader_socialist.dds"
 	character_ideology = yes
@@ -3097,6 +3104,7 @@ REPLACE:ideology_state_socialist = {
 		law_old_age_pension = approve
 	}
 	lawgroup_labour_associations = {
+		law_sectoral_bargaining = strongly_approve
 		law_combination_acts = strongly_disapprove
 		law_guild_system = disapprove
 		law_anti_strike_laws = neutral
@@ -3368,7 +3376,7 @@ REPLACE:ideology_state_socialist = {
 	}
 }
 
-# Forced REPLACE due to existing section(s): lawgroup_governance_principles, lawgroup_distribution_of_power
+# Forced REPLACE due to existing section(s): lawgroup_governance_principles, lawgroup_distribution_of_power, lawgroup_labour_associations
 REPLACE:ideology_vanguardist = {
 	icon = "gfx/interface/icons/ideology_icons/ideology_leader/ideology_leader_vanguardist.dds"
 	character_ideology = yes
@@ -3575,6 +3583,7 @@ REPLACE:ideology_vanguardist = {
 	}
 	# Inherits Army Model stances from IG
 	lawgroup_labour_associations = {
+		law_sectoral_bargaining = disapprove
 		law_combination_acts = strongly_disapprove
 		law_guild_system = strongly_disapprove
 		law_anti_strike_laws = disapprove
@@ -4480,6 +4489,7 @@ REPLACE:ideology_fascist = {
 		law_outlawed_dissent = strongly_approve
 	}
 	lawgroup_labour_associations = {
+		law_sectoral_bargaining = disapprove
 		law_combination_acts = neutral
 		law_guild_system = approve
 		law_anti_strike_laws = approve
@@ -5199,6 +5209,7 @@ REPLACE:ideology_anarchist = {
 		law_outlawed_dissent = strongly_disapprove
 	}
 	lawgroup_labour_associations = {
+		law_sectoral_bargaining = disapprove
 		law_combination_acts = disapprove
 		law_guild_system = strongly_disapprove
 		law_anti_strike_laws = neutral
@@ -5672,7 +5683,7 @@ REPLACE:ideology_anarchist = {
 	}
 }
 
-# Forced REPLACE due to existing section(s): lawgroup_navy_model
+# Forced REPLACE due to existing section(s): lawgroup_navy_model, lawgroup_childrens_rights
 REPLACE:ideology_laissez_faire = {
 	icon = "gfx/interface/icons/ideology_icons/laissez_faire.dds"
 	lawgroup_frontier_ai_control = {
@@ -5830,6 +5841,7 @@ REPLACE:ideology_laissez_faire = {
 		law_worker_protections = strongly_disapprove
 	}
 	lawgroup_childrens_rights = {
+		law_compulsory_secondary_education = disapprove
 		law_child_labor_allowed = approve
 		law_restricted_child_labor = neutral
 		law_compulsory_primary_school = disapprove
@@ -5950,73 +5962,9 @@ REPLACE:ideology_moralist = {
 	}
 }
 
-INJECT:ideology_egalitarian = {
-	lawgroup_LGBTQ_rights = {
-		law_active_persecution = disapprove
-		law_legal_limbo = approve
-		law_basic_protections = neutral
-		law_comprehensive_rights = disapprove
-		law_full_equality_and_protection = strongly_disapprove
-	}
-	lawgroup_criminal_justice = {
-		law_punishment_focused_criminal_justice = disapprove
-		law_rehabilitation_focused_criminal_justice = neutral
-		law_restorative_justice = approve
-		law_penal_labor_camps = strongly_disapprove
-	}
-	lawgroup_ministry_of_consumer_protection = {
-		law_no_ministry_of_consumer_protection = disapprove
-		law_ministry_of_consumer_protection = strongly_approve
-	}
-	lawgroup_ministry_of_science = {
-		law_no_ministry_of_science = neutral
-		law_ministry_of_science = approve
-	}
-	lawgroup_language_policy = {
-		law_local_vernacular = neutral
-		law_civic_monolingualism = neutral
-		law_multilingual_federalism = strongly_approve
-		law_linguistic_purity = strongly_disapprove
-		law_state_led_language_reform = approve
-		law_ubiquitous_translation = approve
-	}
-	lawgroup_antitrust = {
-		law_guilds_chartered_monopolies = disapprove
-		law_freedom_of_contract = neutral
-		law_trust_busting = approve
-		law_regulated_utilities = approve
-		law_dirigisme = disapprove
-		law_command_cooperative_economy = strongly_disapprove
-	}
-	lawgroup_judiciary = {
-		law_executive_tribunals = disapprove
-		law_religious_courts = disapprove
-		law_statutory_courts = strongly_approve
-		law_constitutional_review = neutral
-		law_judicial_supremacy = disapprove
-		law_algorithmic_jurisprudence = neutral
-	}
-	lawgroup_automation_policy = {
-		law_unrestricted_automation = disapprove
-		law_robot_tax = approve
-		law_human_labor_quotas = neutral
-		law_automation_dividend = approve
-	}
-	lawgroup_bodily_autonomy = {
-		law_natural_form = neutral
-		law_licensed_modification = approve
-		law_morphological_freedom = neutral
-		law_clade_citizenship = disapprove
-		law_prescribed_form = disapprove
-	}
-	lawgroup_frontier_ai_control = {
-		law_no_frontier_ai_policy = neutral
-		law_private_ai_labs = strongly_disapprove
-		law_national_ai_licensing = approve
-		law_state_ai_monopoly = approve
-		law_international_ai_oversight = approve
-		law_open_weights = approve
-	}
+# Forced REPLACE due to existing section(s): lawgroup_childrens_rights
+REPLACE:ideology_egalitarian = {
+	icon = "gfx/interface/icons/ideology_icons/egalitarian.dds"
 	lawgroup_citizenship = {
 		law_subjecthood = neutral
 		law_ethnostate = neutral
@@ -6028,9 +5976,104 @@ INJECT:ideology_egalitarian = {
 		law_service_citizenship = neutral
 		law_proprietary_citizenship = strongly_disapprove
 	}
+	lawgroup_frontier_ai_control = {
+		law_no_frontier_ai_policy = neutral
+		law_private_ai_labs = strongly_disapprove
+		law_national_ai_licensing = approve
+		law_state_ai_monopoly = approve
+		law_international_ai_oversight = approve
+		law_open_weights = approve
+	}
+	lawgroup_bodily_autonomy = {
+		law_natural_form = neutral
+		law_licensed_modification = approve
+		law_morphological_freedom = neutral
+		law_clade_citizenship = disapprove
+		law_prescribed_form = disapprove
+	}
+	lawgroup_automation_policy = {
+		law_unrestricted_automation = disapprove
+		law_robot_tax = approve
+		law_human_labor_quotas = neutral
+		law_automation_dividend = approve
+	}
+	lawgroup_judiciary = {
+		law_executive_tribunals = disapprove
+		law_religious_courts = disapprove
+		law_statutory_courts = strongly_approve
+		law_constitutional_review = neutral
+		law_judicial_supremacy = disapprove
+		law_algorithmic_jurisprudence = neutral
+	}
+	lawgroup_antitrust = {
+		law_guilds_chartered_monopolies = disapprove
+		law_freedom_of_contract = neutral
+		law_trust_busting = approve
+		law_regulated_utilities = approve
+		law_dirigisme = disapprove
+		law_command_cooperative_economy = strongly_disapprove
+	}
+	lawgroup_language_policy = {
+		law_local_vernacular = neutral
+		law_civic_monolingualism = neutral
+		law_multilingual_federalism = strongly_approve
+		law_linguistic_purity = strongly_disapprove
+		law_state_led_language_reform = approve
+		law_ubiquitous_translation = approve
+	}
+	lawgroup_ministry_of_science = {
+		law_no_ministry_of_science = neutral
+		law_ministry_of_science = approve
+	}
+	lawgroup_ministry_of_consumer_protection = {
+		law_no_ministry_of_consumer_protection = disapprove
+		law_ministry_of_consumer_protection = strongly_approve
+	}
+	lawgroup_criminal_justice = {
+		law_punishment_focused_criminal_justice = disapprove
+		law_rehabilitation_focused_criminal_justice = neutral
+		law_restorative_justice = approve
+		law_penal_labor_camps = strongly_disapprove
+	}
+	lawgroup_LGBTQ_rights = {
+		law_active_persecution = disapprove
+		law_legal_limbo = approve
+		law_basic_protections = neutral
+		law_comprehensive_rights = disapprove
+		law_full_equality_and_protection = strongly_disapprove
+	}
+	lawgroup_caste_hegemony = {
+		law_hindu_caste_enforced = strongly_disapprove
+		law_hindu_caste_codified = strongly_disapprove
+		law_hindu_caste_not_enforced = neutral
+		law_affirmative_action = approve
+	}
+	lawgroup_edo_social_system = {
+		law_strict_edo_system = strongly_disapprove
+		law_intermediate_edo_system = disapprove
+		law_lax_edo_system = strongly_approve
+	}
+	lawgroup_education_system = {
+		law_public_schools = approve
+		law_private_schools = disapprove
+		law_religious_schools = neutral
+		law_no_schools = disapprove
+	}
+	lawgroup_free_speech = {
+		law_protected_speech = strongly_approve
+		law_right_of_assembly = approve
+		law_censorship = neutral
+		law_outlawed_dissent = disapprove
+	}
+	lawgroup_childrens_rights = {
+		law_compulsory_secondary_education = strongly_approve
+		law_compulsory_primary_school = strongly_approve
+		law_restricted_child_labor = approve
+		law_child_labor_allowed = disapprove
+	}
 }
 
-# Forced REPLACE due to existing section(s): lawgroup_rights_of_women
+# Forced REPLACE due to existing section(s): lawgroup_rights_of_women, lawgroup_childrens_rights
 REPLACE:ideology_egalitarian_modern = {
 	icon = "gfx/interface/icons/ideology_icons/egalitarian.dds"
 	priority = 100
@@ -6138,6 +6181,7 @@ REPLACE:ideology_egalitarian_modern = {
 		law_outlawed_dissent = disapprove
 	}
 	lawgroup_childrens_rights = {
+		law_compulsory_secondary_education = strongly_approve
 		law_compulsory_primary_school = strongly_approve
 		law_restricted_child_labor = approve
 		law_child_labor_allowed = disapprove
@@ -6739,7 +6783,7 @@ REPLACE:ideology_jingoist_leader = {
 	}
 }
 
-# Forced REPLACE due to existing section(s): lawgroup_welfare, lawgroup_migration
+# Forced REPLACE due to existing section(s): lawgroup_welfare, lawgroup_migration, lawgroup_labour_associations
 REPLACE:ideology_individualist = {
 	icon = "gfx/interface/icons/ideology_icons/individualist.dds"
 	lawgroup_frontier_ai_control = {
@@ -6833,6 +6877,7 @@ REPLACE:ideology_individualist = {
 		law_closed_borders = strongly_disapprove
 	}
 	lawgroup_labour_associations = {
+		law_sectoral_bargaining = strongly_disapprove
 		law_combination_acts = approve
 		law_guild_system = strongly_disapprove
 		law_factory_councils = strongly_disapprove
@@ -7180,6 +7225,7 @@ REPLACE:ideology_communist_leader = {
 		law_revolutionary_guard = approve
 	}
 	lawgroup_labour_associations = {
+		law_sectoral_bargaining = disapprove
 		law_combination_acts = strongly_disapprove
 		law_guild_system = strongly_disapprove
 		law_anti_strike_laws = disapprove
@@ -8585,7 +8631,7 @@ REPLACE:ideology_feminist_ig = {
 	}
 }
 
-# Forced REPLACE due to existing section(s): lawgroup_rights_of_women, lawgroup_migration, lawgroup_citizenship
+# Forced REPLACE due to existing section(s): lawgroup_rights_of_women, lawgroup_childrens_rights, lawgroup_migration
 REPLACE:ideology_humanitarian = {
 	icon = "gfx/interface/icons/ideology_icons/ideology_leader/ideology_leader_humanitarism.dds"
 	character_ideology = yes
@@ -8708,6 +8754,7 @@ REPLACE:ideology_humanitarian = {
 		law_outlawed_dissent = strongly_disapprove
 	}
 	lawgroup_childrens_rights = {
+		law_compulsory_secondary_education = strongly_approve
 		law_child_labor_allowed = strongly_disapprove
 		law_restricted_child_labor = disapprove
 		law_compulsory_primary_school = approve
@@ -8965,7 +9012,7 @@ REPLACE:ideology_humanitarian = {
 	}
 }
 
-# Forced REPLACE due to existing section(s): lawgroup_rights_of_women, lawgroup_governance_principles, lawgroup_citizenship
+# Forced REPLACE due to existing section(s): lawgroup_rights_of_women, lawgroup_governance_principles, lawgroup_childrens_rights
 REPLACE:ideology_humanitarian_royalist = {
 	icon = "gfx/interface/icons/ideology_icons/ideology_leader/ideology_leader_humanitarian_royalist.dds"
 	character_ideology = yes
@@ -9043,6 +9090,7 @@ REPLACE:ideology_humanitarian_royalist = {
 		law_outlawed_dissent = strongly_disapprove
 	}
 	lawgroup_childrens_rights = {
+		law_compulsory_secondary_education = strongly_approve
 		law_child_labor_allowed = strongly_disapprove
 		law_restricted_child_labor = disapprove
 		law_compulsory_primary_school = approve
@@ -9481,6 +9529,7 @@ REPLACE:ideology_reactionary = {
 		law_no_migration_controls = disapprove
 	}
 	lawgroup_labour_associations = {
+		law_sectoral_bargaining = disapprove
 		law_combination_acts = approve
 		law_guild_system = approve
 		law_anti_strike_laws = neutral
@@ -10030,6 +10079,7 @@ REPLACE:ideology_communist = {
 		law_extraordinary_commission = approve
 	}
 	lawgroup_labour_associations = {
+		law_sectoral_bargaining = disapprove
 		law_combination_acts = strongly_disapprove
 		law_guild_system = disapprove
 		law_anti_strike_laws = disapprove
@@ -10947,7 +10997,7 @@ REPLACE:ideology_heavenly_kingdom_theocratic = {
 	}
 }
 
-# Forced REPLACE due to existing section(s): lawgroup_governance_principles, lawgroup_distribution_of_power
+# Forced REPLACE due to existing section(s): lawgroup_governance_principles, lawgroup_distribution_of_power, lawgroup_labour_associations
 REPLACE:ideology_orleanist = {
 	icon = "gfx/interface/icons/ideology_icons/ideology_leader/ideology_leader_orleanist.dds"
 	character_ideology = yes
@@ -11001,6 +11051,7 @@ REPLACE:ideology_orleanist = {
 		law_isolationism = strongly_disapprove
 	}
 	lawgroup_labour_associations = {
+		law_sectoral_bargaining = disapprove
 		law_combination_acts = approve
 		law_guild_system = disapprove
 		law_anti_strike_laws = neutral
@@ -11243,7 +11294,7 @@ REPLACE:ideology_orleanist = {
 	}
 }
 
-# Forced REPLACE due to existing section(s): lawgroup_governance_principles, lawgroup_distribution_of_power
+# Forced REPLACE due to existing section(s): lawgroup_governance_principles, lawgroup_distribution_of_power, lawgroup_labour_associations
 REPLACE:ideology_legitimist = {
 	icon = "gfx/interface/icons/ideology_icons/ideology_leader/ideology_leader_legitimist.dds"
 	character_ideology = yes
@@ -11301,6 +11352,7 @@ REPLACE:ideology_legitimist = {
 		law_outlawed_dissent = strongly_approve
 	}
 	lawgroup_labour_associations = {
+		law_sectoral_bargaining = disapprove
 		law_combination_acts = neutral
 		law_guild_system = approve
 		law_anti_strike_laws = neutral
@@ -11600,7 +11652,8 @@ REPLACE:ideology_bonapartist = {
 		law_industry_banned = strongly_disapprove
 		law_extraction_economy = strongly_disapprove
 	}
-	lawgroup_labour_associations = { # Napoleon III was a corporatist.
+	lawgroup_labour_associations = {
+		law_sectoral_bargaining = neutral # Napoleon III was a corporatist.
 		law_combination_acts = disapprove
 		law_guild_system = disapprove
 		law_anti_strike_laws = approve
@@ -13051,7 +13104,7 @@ REPLACE:ideology_orthodox_patriarch = {
 	}
 }
 
-# Forced REPLACE due to existing section(s): lawgroup_rights_of_women, lawgroup_distribution_of_power
+# Forced REPLACE due to existing section(s): lawgroup_rights_of_women, lawgroup_distribution_of_power, lawgroup_childrens_rights
 REPLACE:ideology_oriental_orthodox_patriarch = {
 	icon = "gfx/interface/icons/ideology_icons/coptic_patriarch.dds"
 	lawgroup_frontier_ai_control = {
@@ -13106,6 +13159,7 @@ REPLACE:ideology_oriental_orthodox_patriarch = {
 		law_protected_speech = disapprove
 	}
 	lawgroup_childrens_rights = {
+		law_compulsory_secondary_education = approve
 		law_child_labor_allowed = disapprove
 		law_restricted_child_labor = neutral
 		law_compulsory_primary_school = approve
@@ -14088,6 +14142,12 @@ INJECT:ideology_agrarian = {
 		law_international_ai_oversight = disapprove
 		law_open_weights = neutral
 	}
+	lawgroup_childrens_rights = {
+		law_child_labor_allowed = neutral
+		law_restricted_child_labor = neutral
+		law_compulsory_primary_school = neutral
+		law_compulsory_secondary_education = disapprove
+	}
 }
 
 # Forced REPLACE due to existing section(s): lawgroup_governance_principles, lawgroup_distribution_of_power
@@ -14141,7 +14201,7 @@ REPLACE:ideology_constitutionalist = {
 	}
 }
 
-# Forced REPLACE due to existing section(s): lawgroup_governance_principles, lawgroup_welfare
+# Forced REPLACE due to existing section(s): lawgroup_governance_principles, lawgroup_welfare, lawgroup_labour_associations
 REPLACE:ideology_corporatist_leader = {
 	icon = "gfx/interface/icons/ideology_icons/ideology_leader/ideology_leader_corporatist.dds"
 	character_ideology = yes
@@ -14176,6 +14236,7 @@ REPLACE:ideology_corporatist_leader = {
 		law_old_age_pension = neutral
 	}
 	lawgroup_labour_associations = {
+		law_sectoral_bargaining = disapprove
 		law_combination_acts = neutral
 		law_guild_system = approve
 		law_anti_strike_laws = approve
@@ -14603,6 +14664,7 @@ REPLACE:ideology_integralist = {
 		law_no_police = disapprove
 	}
 	lawgroup_labour_associations = {
+		law_sectoral_bargaining = disapprove
 		law_combination_acts = neutral
 		law_guild_system = approve
 		law_anti_strike_laws = approve
@@ -15741,7 +15803,7 @@ REPLACE:ideology_royalist_movement = {
 	}
 }
 
-# Forced REPLACE due to existing section(s): lawgroup_welfare, lawgroup_distribution_of_power
+# Forced REPLACE due to existing section(s): lawgroup_welfare, lawgroup_distribution_of_power, lawgroup_childrens_rights
 REPLACE:ideology_labor_movement = {
 	icon = "gfx/interface/icons/ideology_icons/proletarian.dds"
 	lawgroup_frontier_ai_control = {
@@ -15826,6 +15888,7 @@ REPLACE:ideology_labor_movement = {
 		law_no_workers_rights = disapprove
 	}
 	lawgroup_childrens_rights = {
+		law_compulsory_secondary_education = strongly_approve
 		law_child_labor_allowed = strongly_disapprove
 		law_restricted_child_labor = disapprove
 		law_compulsory_primary_school = approve
@@ -15839,6 +15902,7 @@ REPLACE:ideology_labor_movement = {
 		law_no_social_security = strongly_disapprove
 	}
 	lawgroup_labour_associations = {
+		law_sectoral_bargaining = strongly_approve
 		law_combination_acts = strongly_disapprove
 		law_guild_system = disapprove
 		law_anti_strike_laws = disapprove
@@ -15987,6 +16051,7 @@ REPLACE:ideology_socialist_movement = {
 		law_no_workers_rights = disapprove
 	}
 	lawgroup_labour_associations = {
+		law_sectoral_bargaining = approve
 		law_combination_acts = strongly_disapprove
 		law_guild_system = disapprove
 		law_anti_strike_laws = disapprove
@@ -16142,6 +16207,7 @@ REPLACE:ideology_communist_movement = {
 		law_extraction_economy = strongly_disapprove
 	}
 	lawgroup_labour_associations = {
+		law_sectoral_bargaining = disapprove
 		law_combination_acts = strongly_disapprove
 		law_guild_system = strongly_disapprove
 		law_anti_strike_laws = disapprove
@@ -16290,6 +16356,7 @@ REPLACE:ideology_anarchist_movement = {
 		law_outlawed_dissent = strongly_disapprove
 	}
 	lawgroup_labour_associations = {
+		law_sectoral_bargaining = disapprove
 		law_combination_acts = disapprove
 		law_guild_system = strongly_disapprove
 		law_anti_strike_laws = neutral
@@ -16424,6 +16491,7 @@ REPLACE:ideology_revolutionary_socialist_movement = {
 		law_extraction_economy = strongly_disapprove
 	}
 	lawgroup_labour_associations = {
+		law_sectoral_bargaining = disapprove
 		law_combination_acts = strongly_disapprove
 		law_guild_system = strongly_disapprove
 		law_anti_strike_laws = disapprove
@@ -16600,7 +16668,7 @@ REPLACE:ideology_fascist_movement = {
 	}
 }
 
-# Forced REPLACE due to existing section(s): lawgroup_governance_principles, lawgroup_welfare
+# Forced REPLACE due to existing section(s): lawgroup_governance_principles, lawgroup_welfare, lawgroup_labour_associations
 REPLACE:ideology_corporatist_movement = {
 	icon = "gfx/interface/icons/ideology_icons/corporatist.dds"
 	lawgroup_frontier_ai_control = {
@@ -16642,6 +16710,7 @@ REPLACE:ideology_corporatist_movement = {
 		law_old_age_pension = neutral
 	}
 	lawgroup_labour_associations = {
+		law_sectoral_bargaining = disapprove
 		law_combination_acts = neutral
 		law_guild_system = approve
 		law_anti_strike_laws = approve
@@ -16778,7 +16847,7 @@ REPLACE:ideology_liberal_movement = {
 	}
 }
 
-# Forced REPLACE due to existing section(s): lawgroup_distribution_of_power, lawgroup_governance_principles
+# Forced REPLACE due to existing section(s): lawgroup_distribution_of_power, lawgroup_governance_principles, lawgroup_labour_associations
 REPLACE:ideology_radical_movement = {
 	icon = "gfx/interface/icons/ideology_icons/radical.dds"
 	lawgroup_frontier_ai_control = {
@@ -16921,7 +16990,8 @@ REPLACE:ideology_radical_movement = {
 		law_censorship = disapprove
 		law_outlawed_dissent = strongly_disapprove
 	}
-	lawgroup_labour_associations = { # The Sans-Culottes resented the ban on workers' associations.
+	lawgroup_labour_associations = {
+		law_sectoral_bargaining = neutral # The Sans-Culottes resented the ban on workers' associations.
 		law_combination_acts = disapprove
 		law_guild_system = strongly_disapprove
 		law_anti_strike_laws = neutral
@@ -17008,7 +17078,7 @@ REPLACE:ideology_liberal_republican_movement = {
 	}
 }
 
-# Forced REPLACE due to existing section(s): lawgroup_distribution_of_power, lawgroup_citizenship
+# Forced REPLACE due to existing section(s): lawgroup_distribution_of_power, lawgroup_citizenship, lawgroup_labour_associations
 REPLACE:ideology_national_liberal_movement = {
 	icon = "gfx/interface/icons/ideology_icons/sovereignist.dds"
 	lawgroup_criminal_justice = {
@@ -17069,7 +17139,8 @@ REPLACE:ideology_national_liberal_movement = {
 		law_censorship = disapprove
 		law_outlawed_dissent = disapprove
 	}
-	lawgroup_labour_associations = { # Mostly just want to break the guilds
+	lawgroup_labour_associations = {
+		law_sectoral_bargaining = neutral # Mostly just want to break the guilds
 		law_combination_acts = neutral
 		law_guild_system = disapprove
 		law_anti_strike_laws = neutral
@@ -17341,11 +17412,10 @@ REPLACE:ideology_reactionary_movement = {
 	}
 }
 
-INJECT:ideology_modernizer = {
-	lawgroup_national_bank = {
-		law_no_national_bank = disapprove
-		law_national_bank = strongly_approve
-	}
+# Forced REPLACE due to existing section(s): lawgroup_childrens_rights
+REPLACE:ideology_modernizer = {
+	icon = "gfx/interface/icons/ideology_icons/modernizer.dds"
+	priority = 100
 	lawgroup_bodily_autonomy = {
 		law_natural_form = neutral
 		law_licensed_modification = approve
@@ -17353,30 +17423,337 @@ INJECT:ideology_modernizer = {
 		law_clade_citizenship = approve
 		law_prescribed_form = disapprove
 	}
-}
-
-INJECT:ideology_regenerator = {
 	lawgroup_national_bank = {
 		law_no_national_bank = disapprove
 		law_national_bank = strongly_approve
 	}
+	lawgroup_economic_system = {
+		law_extraction_economy = strongly_disapprove
+		law_cooperative_ownership = disapprove
+		law_command_economy = neutral
+		law_interventionism = approve
+		law_agrarianism = disapprove
+		law_traditionalism = strongly_disapprove
+		law_laissez_faire = neutral
+		law_industry_banned = strongly_disapprove
+	}
+	lawgroup_trade_policy = {
+		law_protectionism = approve
+		law_isolationism = strongly_disapprove
+		law_mercantilism = disapprove
+		law_free_trade = neutral
+	}
+	lawgroup_childrens_rights = {
+		law_compulsory_secondary_education = strongly_approve
+		law_child_labor_allowed = disapprove
+		law_restricted_child_labor = neutral
+		law_compulsory_primary_school = approve
+	}
 }
 
-INJECT:ideology_modernizer_leader = {
+# Forced REPLACE due to existing section(s): lawgroup_childrens_rights
+REPLACE:ideology_regenerator = {
+	icon = "gfx/interface/icons/ideology_icons/modernizer.dds"
 	lawgroup_national_bank = {
 		law_no_national_bank = disapprove
 		law_national_bank = strongly_approve
 	}
+	lawgroup_economic_system = {
+		law_extraction_economy = strongly_disapprove
+		law_cooperative_ownership = disapprove
+		law_command_economy = neutral
+		law_interventionism = approve
+		law_agrarianism = disapprove
+		law_traditionalism = strongly_disapprove
+		law_laissez_faire = neutral
+		law_industry_banned = strongly_disapprove
+	}
+	lawgroup_trade_policy = {
+		law_protectionism = approve
+		law_isolationism = strongly_disapprove
+		law_mercantilism = disapprove
+		law_free_trade = neutral
+	}
+	lawgroup_childrens_rights = {
+		law_compulsory_secondary_education = strongly_approve
+		law_child_labor_allowed = disapprove
+		law_restricted_child_labor = neutral
+		law_compulsory_primary_school = approve
+	}
+	lawgroup_slavery = {
+		law_slavery_banned = neutral
+		law_debt_slavery = strongly_disapprove
+		law_slave_trade = strongly_disapprove
+		law_colonial_slavery = disapprove
+		law_legacy_slavery = disapprove
+	}
 }
 
-INJECT:ideology_modernizer_movement_2 = {
+# Forced REPLACE due to existing section(s): lawgroup_labour_associations
+REPLACE:ideology_modernizer_leader = {
+	icon = "gfx/interface/icons/ideology_icons/ideology_leader/idealogy_leader_modernizer.dds"
+	character_ideology = yes
+	lawgroup_national_bank = {
+		law_no_national_bank = disapprove
+		law_national_bank = strongly_approve
+	}
+	lawgroup_edo_social_system = {
+		law_strict_edo_system = disapprove
+		law_intermediate_edo_system = neutral
+		law_lax_edo_system = approve
+	}
+	lawgroup_economic_system = {
+		law_extraction_economy = strongly_disapprove
+		law_cooperative_ownership = strongly_disapprove
+		law_command_economy = neutral
+		law_interventionism = approve
+		law_agrarianism = disapprove
+		law_traditionalism = strongly_disapprove
+		law_laissez_faire = neutral
+		law_industry_banned = strongly_disapprove
+	}
+	lawgroup_trade_policy = {
+		law_protectionism = approve
+		law_isolationism = strongly_disapprove
+		law_mercantilism = disapprove
+		law_free_trade = neutral
+	}
+	lawgroup_taxation = {
+		law_per_capita_based_taxation = approve
+		law_proportional_taxation = strongly_approve
+		law_graduated_taxation = strongly_approve
+		law_land_based_taxation = neutral
+		law_consumption_based_taxation = disapprove
+	}
+	lawgroup_land_reform = {
+		law_serfdom = disapprove
+		law_tenant_farmers = neutral
+		law_peasant_proprietorship = neutral
+		law_collectivized_agriculture = disapprove
+		law_commercialized_agriculture = approve
+	}
+	lawgroup_education_system = {
+		law_public_schools = approve
+		law_private_schools = neutral
+		law_religious_schools = neutral
+		law_no_schools = disapprove
+	}
+	lawgroup_labour_associations = {
+		law_sectoral_bargaining = neutral # Just really hates the Guild System
+		law_combination_acts = neutral
+		law_guild_system = disapprove
+		law_anti_strike_laws = neutral
+		law_corporatized_unions = neutral
+		law_right_to_associate = disapprove
+		law_factory_councils = strongly_disapprove
+	}
+	country_trigger = {
+		has_technology_researched = academia
+	}
+	interest_group_leader_trigger = {
+		ideology_modernizer_leader_valid_trigger = yes
+	}
+	non_interest_group_leader_trigger = {
+		# Agitators should have an ideology at odds with current laws
+		NAND = {
+			has_role_of_type = agitator
+			owner ?= {
+				has_law_or_variant = law_type:law_protectionism
+				has_law_or_variant = law_type:law_compulsory_primary_school
+				has_law_or_variant = law_type:law_public_schools
+				has_law_or_variant = law_type:law_interventionism
+				has_law_or_variant = law_type:law_commercialized_agriculture
+				OR = {
+					has_law_or_variant = law_type:law_proportional_taxation
+					has_law_or_variant = law_type:law_graduated_taxation
+				}
+			}
+		}
+		interest_group ?= {
+			ideology_modernizer_leader_valid_trigger = yes
+		}
+	}
+	interest_group_leader_weight = {
+		add = {
+			value = 100
+			desc = "base_value"
+		}
+		# More likely for Petty Bourgeoisie
+		if = {
+			limit = {
+				is_interest_group_type = ig_petty_bourgeoisie
+			}
+			add = {
+				value = 50
+				desc = "ig_petty_bourgeoisie"
+			}
+		}
+		# More likely if Unrecognized Country
+		if = {
+			limit = {
+				owner ?= {
+					is_country_type = unrecognized
+				}
+			}
+			add = {
+				value = 50
+				desc = "unrecognized_power"
+			}
+		}
+		# More likely under Alexander II
+		if = {
+			limit = {
+				owner ?= {
+					any_scope_character = {
+						has_template = RUS_alexander_ii
+						is_ruler_of_own_country = yes
+					}
+				}
+			}
+			add = {
+				value = 75
+				desc = "ALEXANDER_II"
+			}
+		}
+		# More likely in countries with a large urban center
+		if = {
+			limit = {
+				owner ?= {
+					any_scope_state = {
+						any_scope_building = {
+							is_building_type = building_urban_center
+							level >= 10
+						}
+					}
+				}
+			}
+			add = {
+				value = 25
+				desc = "URBANIZATION"
+			}
+		}
+		if = {
+			limit = {
+				has_variable = por_increased_regenerator_likelihood
+			}
+			add = {
+				value = var:por_increased_regenerator_likelihood
+				desc = "POR_INCREASED_REGENERATOR_CHANCE"
+			}
+		}
+		multiply = {
+			value = 1
+			add = modifier:interest_group_ideology_modernizer_leader_leader_chance_mult
+			desc = "EVENTS_AND_OTHER_EFFECTS"
+		}
+	}
+	non_interest_group_leader_weight = {
+		value = 100
+		# More likely if Unrecognized Country
+		if = {
+			limit = {
+				owner ?= {
+					is_country_type = unrecognized
+				}
+			}
+			add = 50
+		}
+		# More likely in countries with a large urban center
+		if = {
+			limit = {
+				owner ?= {
+					any_scope_state = {
+						any_scope_building = {
+							is_building_type = building_urban_center
+							level >= 10
+						}
+					}
+				}
+			}
+			add = 25
+		}
+		# More likely under Alexander II
+		if = {
+			limit = {
+				owner ?= {
+					any_scope_character = {
+						has_template = RUS_alexander_ii
+						is_ruler_of_own_country = yes
+					}
+				}
+			}
+			add = 75
+		}
+		if = {
+			limit = {
+				interest_group ?= {
+					has_variable = por_increased_regenerator_likelihood
+				}
+			}
+			add = {
+				value = interest_group.var:por_increased_regenerator_likelihood
+			}
+		}
+		multiply = {
+			value = 1
+			add = interest_group.modifier:interest_group_ideology_modernizer_leader_leader_chance_mult
+			desc = "EVENTS_AND_OTHER_EFFECTS"
+		}
+	}
+}
+
+# Forced REPLACE due to existing section(s): lawgroup_childrens_rights
+REPLACE:ideology_modernizer_movement_2 = {
+	icon = "gfx/interface/icons/ideology_icons/modernizer.dds"
+	lawgroup_national_bank = {
+		law_no_national_bank = disapprove
+		law_national_bank = strongly_approve
+	}
 	lawgroup_ministry_of_science = {
 		law_no_ministry_of_science = neutral
 		law_ministry_of_science = approve
 	}
-	lawgroup_national_bank = {
-		law_no_national_bank = disapprove
-		law_national_bank = strongly_approve
+	lawgroup_economic_system = {
+		law_extraction_economy = strongly_disapprove
+		law_cooperative_ownership = strongly_disapprove
+		law_command_economy = neutral
+		law_interventionism = approve
+		law_agrarianism = disapprove
+		law_traditionalism = strongly_disapprove
+		law_laissez_faire = neutral
+		law_industry_banned = strongly_disapprove
+	}
+	lawgroup_trade_policy = {
+		law_protectionism = approve
+		law_isolationism = strongly_disapprove
+		law_mercantilism = disapprove
+		law_free_trade = neutral
+	}
+	lawgroup_taxation = {
+		law_per_capita_based_taxation = approve
+		law_proportional_taxation = strongly_approve
+		law_graduated_taxation = strongly_approve
+		law_land_based_taxation = neutral
+		law_consumption_based_taxation = disapprove
+	}
+	lawgroup_land_reform = {
+		law_serfdom = disapprove
+		law_tenant_farmers = neutral
+		law_peasant_proprietorship = neutral
+		law_collectivized_agriculture = disapprove
+		law_commercialized_agriculture = approve
+	}
+	lawgroup_education_system = {
+		law_public_schools = approve
+		law_private_schools = neutral
+		law_religious_schools = neutral
+		law_no_schools = disapprove
+	}
+	lawgroup_childrens_rights = {
+		law_compulsory_secondary_education = strongly_approve
+		law_child_labor_allowed = disapprove
+		law_restricted_child_labor = neutral
+		law_compulsory_primary_school = approve
 	}
 }
 
@@ -17671,7 +18048,7 @@ REPLACE:ideology_pluralist_movement_4 = {
 	}
 }
 
-# Forced REPLACE due to existing section(s): lawgroup_rights_of_women
+# Forced REPLACE due to existing section(s): lawgroup_rights_of_women, lawgroup_childrens_rights
 REPLACE:ideology_utilitarian_movement = {
 	icon = "gfx/interface/icons/ideology_icons/utilitarian.dds"
 	lawgroup_minority_rights = {
@@ -17703,6 +18080,7 @@ REPLACE:ideology_utilitarian_movement = {
 		law_no_schools = disapprove
 	}
 	lawgroup_childrens_rights = {
+		law_compulsory_secondary_education = strongly_approve
 		law_compulsory_primary_school = strongly_approve
 		law_restricted_child_labor = neutral
 		law_child_labor_allowed = neutral
@@ -17723,7 +18101,7 @@ REPLACE:ideology_utilitarian_movement = {
 	}
 }
 
-# Forced REPLACE due to existing section(s): lawgroup_governance_principles, lawgroup_distribution_of_power
+# Forced REPLACE due to existing section(s): lawgroup_governance_principles, lawgroup_distribution_of_power, lawgroup_labour_associations
 REPLACE:ideology_orleanist_movement = {
 	icon = "gfx/interface/icons/ideology_icons/orleanist.dds"
 	lawgroup_inheritance = {
@@ -17776,6 +18154,7 @@ REPLACE:ideology_orleanist_movement = {
 		law_isolationism = strongly_disapprove
 	}
 	lawgroup_labour_associations = {
+		law_sectoral_bargaining = disapprove
 		law_combination_acts = approve
 		law_guild_system = disapprove
 		law_anti_strike_laws = neutral
@@ -17846,7 +18225,8 @@ REPLACE:ideology_bonapartist_movement = {
 		law_industry_banned = strongly_disapprove
 		law_extraction_economy = strongly_disapprove
 	}
-	lawgroup_labour_associations = { # Napoleon III was a corporatist.
+	lawgroup_labour_associations = {
+		law_sectoral_bargaining = neutral # Napoleon III was a corporatist.
 		law_combination_acts = disapprove
 		law_guild_system = disapprove
 		law_anti_strike_laws = approve
@@ -17855,7 +18235,7 @@ REPLACE:ideology_bonapartist_movement = {
 	}
 }
 
-# Forced REPLACE due to existing section(s): lawgroup_governance_principles, lawgroup_distribution_of_power
+# Forced REPLACE due to existing section(s): lawgroup_governance_principles, lawgroup_distribution_of_power, lawgroup_labour_associations
 REPLACE:ideology_legitimist_movement = {
 	icon = "gfx/interface/icons/ideology_icons/legitimist.dds"
 	lawgroup_inheritance = {
@@ -17904,6 +18284,7 @@ REPLACE:ideology_legitimist_movement = {
 		law_outlawed_dissent = strongly_approve
 	}
 	lawgroup_labour_associations = {
+		law_sectoral_bargaining = disapprove
 		law_combination_acts = neutral
 		law_guild_system = approve
 		law_anti_strike_laws = neutral
@@ -18823,7 +19204,7 @@ REPLACE:ideology_shojoi = {
 	}
 }
 
-# Forced REPLACE due to existing section(s): lawgroup_army_model
+# Forced REPLACE due to existing section(s): lawgroup_army_model, lawgroup_labour_associations
 REPLACE:ideology_modernizer_movement_1 = {
 	icon = "gfx/interface/icons/ideology_icons/modernizer.dds"
 	lawgroup_army_model = {
@@ -18864,7 +19245,8 @@ REPLACE:ideology_modernizer_movement_1 = {
 		law_collectivized_agriculture = disapprove
 		law_commercialized_agriculture = approve
 	}
-	lawgroup_labour_associations = { # Just really hates the Guild System
+	lawgroup_labour_associations = {
+		law_sectoral_bargaining = neutral # Just really hates the Guild System
 		law_combination_acts = neutral
 		law_guild_system = disapprove
 		law_anti_strike_laws = neutral
@@ -18958,6 +19340,7 @@ REPLACE:ideology_tokugawa_loyalist_movement = {
 		law_extraordinary_commission = strongly_disapprove
 	}
 	lawgroup_labour_associations = {
+		law_sectoral_bargaining = disapprove
 		law_combination_acts = neutral
 		law_guild_system = approve
 		law_anti_strike_laws = disapprove
@@ -19013,6 +19396,7 @@ REPLACE:ideology_tokugawa_loyalist_movement_2 = {
 		law_extraordinary_commission = strongly_disapprove
 	}
 	lawgroup_labour_associations = {
+		law_sectoral_bargaining = disapprove
 		law_combination_acts = neutral
 		law_guild_system = approve
 		law_anti_strike_laws = disapprove
@@ -20750,6 +21134,7 @@ REPLACE:ideology_integralist_movement = {
 		law_no_police = disapprove
 	}
 	lawgroup_labour_associations = {
+		law_sectoral_bargaining = disapprove
 		law_combination_acts = neutral
 		law_guild_system = approve
 		law_anti_strike_laws = approve
@@ -21648,7 +22033,7 @@ REPLACE:ideology_ilustrado = {
 	}
 }
 
-# Forced REPLACE due to existing section(s): lawgroup_rights_of_women
+# Forced REPLACE due to existing section(s): lawgroup_rights_of_women, lawgroup_labour_associations
 REPLACE:ideology_traditionalist_minoritarian = {
 	icon = "gfx/interface/icons/ideology_icons/ideology_leader/ideology_leader_traditionalist.dds"
 	character_ideology = yes
@@ -21677,6 +22062,7 @@ REPLACE:ideology_traditionalist_minoritarian = {
 		law_womens_suffrage = strongly_disapprove
 	}
 	lawgroup_labour_associations = {
+		law_sectoral_bargaining = disapprove
 		law_combination_acts = neutral
 		law_guild_system = approve
 		law_anti_strike_laws = neutral
@@ -21846,7 +22232,7 @@ REPLACE:ideology_traditionalist_minoritarian = {
 	}
 }
 
-# Forced REPLACE due to existing section(s): lawgroup_rights_of_women
+# Forced REPLACE due to existing section(s): lawgroup_rights_of_women, lawgroup_childrens_rights
 REPLACE:ideology_utilitarian_leader = {
 	icon = "gfx/interface/icons/ideology_icons/ideology_leader/ideology_leader_utilitarian.dds"
 	character_ideology = yes
@@ -21870,6 +22256,7 @@ REPLACE:ideology_utilitarian_leader = {
 		law_no_schools = disapprove
 	}
 	lawgroup_childrens_rights = {
+		law_compulsory_secondary_education = strongly_approve
 		law_compulsory_primary_school = strongly_approve
 		law_restricted_child_labor = neutral
 		law_child_labor_allowed = neutral
@@ -22007,7 +22394,7 @@ REPLACE:ideology_utilitarian_leader = {
 	}
 }
 
-# Forced REPLACE due to existing section(s): lawgroup_rights_of_women
+# Forced REPLACE due to existing section(s): lawgroup_rights_of_women, lawgroup_childrens_rights
 REPLACE:ideology_utilitarian_millian = {
 	icon = "gfx/interface/icons/ideology_icons/utilitarian.dds"
 	lawgroup_caste_hegemony = {
@@ -22030,6 +22417,7 @@ REPLACE:ideology_utilitarian_millian = {
 		law_no_schools = disapprove
 	}
 	lawgroup_childrens_rights = {
+		law_compulsory_secondary_education = strongly_approve
 		law_compulsory_primary_school = strongly_approve
 		law_restricted_child_labor = neutral
 		law_child_labor_allowed = neutral
@@ -22050,7 +22438,7 @@ REPLACE:ideology_utilitarian_millian = {
 	}
 }
 
-# Forced REPLACE due to existing section(s): lawgroup_welfare
+# Forced REPLACE due to existing section(s): lawgroup_welfare, lawgroup_labour_associations
 REPLACE:ideology_corporatist = {
 	icon = "gfx/interface/icons/ideology_icons/corporatist.dds"
 	lawgroup_automation_policy = {
@@ -22085,6 +22473,7 @@ REPLACE:ideology_corporatist = {
 		law_old_age_pension = neutral
 	}
 	lawgroup_labour_associations = {
+		law_sectoral_bargaining = disapprove
 		law_combination_acts = neutral
 		law_guild_system = approve
 		law_anti_strike_laws = approve
@@ -22423,7 +22812,7 @@ REPLACE:ideology_sovereignist_movement = {
 	}
 }
 
-# Forced REPLACE due to existing section(s): lawgroup_distribution_of_power, lawgroup_welfare
+# Forced REPLACE due to existing section(s): lawgroup_distribution_of_power, lawgroup_welfare, lawgroup_labour_associations
 REPLACE:ideology_state_socialist_movement = {
 	icon = "gfx/interface/icons/ideology_icons/socialist.dds"
 	lawgroup_distribution_of_power = {
@@ -22477,6 +22866,7 @@ REPLACE:ideology_state_socialist_movement = {
 		law_old_age_pension = strongly_approve
 	}
 	lawgroup_labour_associations = {
+		law_sectoral_bargaining = strongly_approve
 		law_combination_acts = strongly_disapprove
 		law_guild_system = disapprove
 		law_anti_strike_laws = neutral
@@ -22791,7 +23181,8 @@ REPLACE:ideology_anti_communist_movement = {
 		law_laissez_faire = neutral
 		law_industry_banned = strongly_disapprove
 	}
-	lawgroup_labour_associations = { # Opposes Factory Councils
+	lawgroup_labour_associations = {
+		law_sectoral_bargaining = neutral # Opposes Factory Councils
 		law_combination_acts = neutral
 		law_guild_system = disapprove
 		law_anti_strike_laws = approve
@@ -22801,7 +23192,7 @@ REPLACE:ideology_anti_communist_movement = {
 	}
 }
 
-# Forced REPLACE due to existing section(s): lawgroup_distribution_of_power, lawgroup_migration
+# Forced REPLACE due to existing section(s): lawgroup_distribution_of_power, lawgroup_migration, lawgroup_labour_associations
 REPLACE:ideology_defensist = {
 	icon = "gfx/interface/icons/ideology_icons/defensist.dds"
 	lawgroup_distribution_of_power = {
@@ -22829,6 +23220,7 @@ REPLACE:ideology_defensist = {
 		law_extraction_economy = strongly_disapprove
 	}
 	lawgroup_labour_associations = {
+		law_sectoral_bargaining = neutral
 		law_combination_acts = strongly_disapprove
 		law_guild_system = strongly_disapprove
 		law_anti_strike_laws = strongly_disapprove
@@ -23190,6 +23582,79 @@ REPLACE:ideology_universalist_modern = {
 	}
 }
 
+# Forced REPLACE due to existing section(s): lawgroup_childrens_rights
+REPLACE:ideology_materialist = {
+	icon = "gfx/interface/icons/ideology_icons/nihilist.dds"
+	lawgroup_caste_hegemony = {
+		law_hindu_caste_enforced = strongly_disapprove
+		law_hindu_caste_codified = disapprove
+		law_hindu_caste_not_enforced = neutral
+		law_affirmative_action = approve
+	}
+	lawgroup_edo_social_system = {
+		law_strict_edo_system = strongly_disapprove
+		law_intermediate_edo_system = disapprove
+		law_lax_edo_system = neutral
+	}
+	lawgroup_church_and_state = {
+		law_state_atheism = approve
+		law_total_separation = neutral
+		law_freedom_of_conscience = disapprove
+		law_state_religion = strongly_disapprove
+	}
+	lawgroup_education_system = {
+		law_public_schools = approve
+		law_private_schools = disapprove
+		law_no_schools = strongly_disapprove
+		law_religious_schools = strongly_disapprove
+	}
+	lawgroup_childrens_rights = {
+		law_compulsory_secondary_education = strongly_approve
+		law_compulsory_primary_school = strongly_approve
+		law_restricted_child_labor = approve
+		law_child_labor_allowed = disapprove
+	}
+}
+
+# Forced REPLACE due to existing section(s): lawgroup_childrens_rights
+REPLACE:ideology_interventionist = {
+	icon = "gfx/interface/icons/ideology_icons/protectionism.dds"
+	lawgroup_economic_system = {
+		law_laissez_faire = approve
+		law_interventionism = strongly_approve
+		law_agrarianism = neutral
+		law_traditionalism = disapprove
+		law_cooperative_ownership = strongly_disapprove
+		law_command_economy = disapprove
+		law_industry_banned = strongly_disapprove
+		law_extraction_economy = strongly_disapprove
+	}
+	lawgroup_trade_policy = {
+		law_free_trade = disapprove
+		law_mercantilism = neutral
+		law_protectionism = approve
+		law_isolationism = strongly_disapprove
+	}
+	lawgroup_land_reform = {
+		law_collectivized_agriculture = strongly_disapprove
+		law_serfdom = disapprove
+		law_tenant_farmers = neutral
+		law_peasant_proprietorship = neutral
+		law_commercialized_agriculture = approve
+	}
+	lawgroup_labor_rights = {
+		law_no_workers_rights = neutral
+		law_regulatory_bodies = disapprove
+		law_worker_protections = strongly_disapprove
+	}
+	lawgroup_childrens_rights = {
+		law_compulsory_secondary_education = disapprove
+		law_child_labor_allowed = approve
+		law_restricted_child_labor = neutral
+		law_compulsory_primary_school = disapprove
+	}
+}
+
 # Forced REPLACE due to existing section(s): lawgroup_citizenship
 REPLACE:ideology_ilustrado_leader = {
 	icon = "gfx/interface/icons/ideology_icons/ideology_leader/ideology_leader_ilustrado.dds"
@@ -23280,6 +23745,260 @@ REPLACE:ideology_ilustrado_leader = {
 		multiply = {
 			value = 1
 			add = interest_group.modifier:interest_group_ideology_ilustrado_leader_leader_chance_mult
+			desc = "EVENTS_AND_OTHER_EFFECTS"
+		}
+	}
+}
+
+# Forced REPLACE due to existing section(s): lawgroup_labour_associations
+REPLACE:ideology_luddite = {
+	icon = "gfx/interface/icons/ideology_icons/ideology_leader/luddite.dds"
+	character_ideology = yes
+	lawgroup_economic_system = {
+		law_industry_banned = strongly_approve
+		law_agrarianism = approve
+		law_cooperative_ownership = neutral
+		law_traditionalism = neutral
+		law_laissez_faire = strongly_disapprove
+		law_interventionism = strongly_disapprove
+		law_command_economy = strongly_disapprove
+		law_extraction_economy = disapprove
+	}
+	lawgroup_trade_policy = {
+		law_free_trade = strongly_disapprove
+		law_mercantilism = neutral
+		law_protectionism = approve
+		law_isolationism = strongly_approve
+	}
+	lawgroup_labour_associations = {
+		law_sectoral_bargaining = approve
+		law_combination_acts = strongly_disapprove
+		law_guild_system = approve
+		law_anti_strike_laws = disapprove
+		law_corporatized_unions = neutral
+		law_right_to_associate = approve
+		law_factory_councils = strongly_disapprove
+	}
+	country_trigger = {
+		has_technology_researched = romanticism
+		OR = {
+			has_law_or_variant = law_type:law_command_economy
+			has_law_or_variant = law_type:law_laissez_faire
+			has_law_or_variant = law_type:law_interventionism
+		}
+	}
+	interest_group_leader_trigger = {
+		ideology_luddite_valid_trigger = yes
+	}
+	non_interest_group_leader_trigger = {
+		# Agitator ideologies should disapprove of a current law
+		NAND = {
+			has_role_of_type = agitator
+			owner ?= {
+				has_law_or_variant = law_type:law_isolationism
+				has_law_or_variant = law_type:law_industry_banned
+				OR = {
+					has_law_or_variant = law_type:law_guild_system
+					has_law_or_variant = law_type:law_right_to_associate
+				}
+			}
+		}
+		interest_group ?= {
+			ideology_luddite_valid_trigger = yes
+		}
+	}
+	interest_group_leader_weight = {
+		value = {
+			add = 10 # this is not very likely
+			desc = "base_value"
+		}
+		if = { # Likely if angry as Rural Folk
+			limit = {
+				is_interest_group_type = ig_rural_folk
+				ig_approval <= define:NPolitics|APPROVAL_THRESHOLD_UNHAPPY
+			}
+			subtract = {
+				value = ig_approval
+				multiply = 3
+				desc = "IG_APPROVAL_BELOW_UNHAPPY"
+			}
+		}
+		if = { # Likely if angry as early-game PB
+			limit = {
+				is_interest_group_type = ig_petty_bourgeoisie
+				owner ?= {
+					NOR = {
+						has_technology_researched = egalitarianism
+						has_law_or_variant = law_type:law_guild_system
+					}
+				}
+				ig_approval <= define:NPolitics|APPROVAL_THRESHOLD_UNHAPPY
+			}
+			subtract = {
+				value = ig_approval
+				multiply = 3
+				desc = "IG_APPROVAL_BELOW_UNHAPPY"
+			}
+		}
+		# More likely to support with large industries
+		if = {
+			limit = {
+				owner ?= {
+					any_scope_building = {
+						is_building_group = bg_heavy_industry
+						level >= 5
+					}
+				}
+			}
+			add = {
+				value = 25
+				desc = "HEAVY_INDUSTRIES"
+			}
+		}
+		# More likely with high unemployment and large industries
+		if = {
+			limit = {
+				owner ?= {
+					any_scope_state = {
+						any_scope_building = {
+							is_building_group = bg_heavy_industry
+							level >= 5
+						}
+						state_unemployment_rate > 0.1
+					}
+				}
+			}
+			add = {
+				value = 25
+				desc = "HEAVY_INDUSTRIES_UNEMPLOYMENT"
+			}
+		}
+		# More likely with pollution
+		if = {
+			limit = {
+				owner ?= {
+					any_scope_state = {
+						state_region = {
+							pollution_amount > 100
+						}
+					}
+				}
+			}
+			add = {
+				value = 25
+				desc = "POLLUTION"
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					has_variable = communist_ig_var
+					has_variable = chose_vanguardism
+					has_variable = chose_anarchism
+					has_variable = chose_communism
+					has_variable = chose_ethno_nationalism
+					has_variable = chose_conservatism
+					has_variable = chose_fascism
+				}
+			}
+			multiply = {
+				value = 0.1
+				desc = "CHOSE_A_DIFFERENT_PATH"
+			}
+		}
+		multiply = {
+			value = 1
+			add = modifier:interest_group_ideology_luddite_leader_chance_mult
+			desc = "EVENTS_AND_OTHER_EFFECTS"
+		}
+	}
+	non_interest_group_leader_weight = {
+		value = 100
+		if = { # Likely if angry as Rural Folk
+			limit = {
+				is_interest_group_type = ig_rural_folk
+				interest_group.ig_approval <= define:NPolitics|APPROVAL_THRESHOLD_UNHAPPY
+			}
+			subtract = {
+				value = interest_group.ig_approval
+				multiply = 3
+			}
+		}
+		if = { # Likely if angry as early-game PB
+			limit = {
+				is_interest_group_type = ig_petty_bourgeoisie
+				owner ?= {
+					NOR = {
+						has_technology_researched = egalitarianism
+						has_law_or_variant = law_type:law_guild_system
+					}
+				}
+				interest_group.ig_approval <= define:NPolitics|APPROVAL_THRESHOLD_UNHAPPY
+			}
+			subtract = {
+				value = interest_group.ig_approval
+				multiply = 3
+			}
+		}
+		# More likely to support with large industries
+		if = {
+			limit = {
+				owner ?= {
+					any_scope_building = {
+						is_building_group = bg_heavy_industry
+						level >= 5
+					}
+				}
+			}
+			add = 25
+		}
+		# More likely with high unemployment and large industries
+		if = {
+			limit = {
+				owner ?= {
+					any_scope_state = {
+						any_scope_building = {
+							is_building_group = bg_heavy_industry
+							level >= 5
+						}
+						state_unemployment_rate > 0.1
+					}
+				}
+			}
+			add = 25
+		}
+		# More likely with pollution
+		if = {
+			limit = {
+				owner ?= {
+					any_scope_state = {
+						state_region = {
+							pollution_amount > 100
+						}
+					}
+				}
+			}
+			add = 25
+		}
+		if = {
+			limit = {
+				interest_group ?= {
+					OR = {
+						has_variable = communist_ig_var
+						has_variable = chose_vanguardism
+						has_variable = chose_anarchism
+						has_variable = chose_communism
+						has_variable = chose_ethno_nationalism
+						has_variable = chose_conservatism
+						has_variable = chose_fascism
+					}
+				}
+			}
+			multiply = 0.1
+		}
+		multiply = {
+			value = 1
+			add = interest_group.modifier:interest_group_ideology_luddite_leader_chance_mult
 			desc = "EVENTS_AND_OTHER_EFFECTS"
 		}
 	}

@@ -1,0 +1,170 @@
+{
+ "state_trait_atacama_copper_belt": {
+  "en": "Atacama Copper Belt",
+  "ko": "아타카마 구리 지대"
+ },
+ "state_trait_atacama_copper_belt_desc": {
+  "en": "Porphyry copper deposits of unmatched scale beneath the driest desert on Earth, including Chuquicamata and Escondida.",
+  "ko": "지구에서 가장 건조한 사막 아래에 추키카마타와 에스콘디다를 비롯한 비할 데 없는 규모의 반암 구리 광상이 있습니다."
+ },
+ "state_trait_bayan_obo": {
+  "en": "Bayan Obo",
+  "ko": "바이윈어보"
+ },
+ "state_trait_bayan_obo_desc": {
+  "en": "The largest known rare-earth deposit in the world, a hydrothermal complex yielding cerium, neodymium, and niobium in industrial quantities.",
+  "ko": "세계 최대의 희토류 광상으로, 세륨, 네오디뮴, 니오븀을 산업 규모로 산출하는 열수 복합체입니다."
+ },
+ "state_trait_bushveld_complex": {
+  "en": "Bushveld Igneous Complex",
+  "ko": "부시벨트 화성암 복합체"
+ },
+ "state_trait_bushveld_complex_desc": {
+  "en": "The world's richest reserves of platinum-group metals and chromium, layered through a vast magmatic intrusion two billion years old.",
+  "ko": "20억 년 전의 거대한 마그마 관입체에 층층이 쌓인, 세계에서 가장 풍부한 백금족 금속과 크롬 매장지입니다."
+ },
+ "state_trait_ceylon_graphite": {
+  "en": "Ceylon Graphite Veins",
+  "ko": "실론 흑연 광맥"
+ },
+ "state_trait_ceylon_graphite_desc": {
+  "en": "Vein graphite of exceptional crystallinity — prized for crucibles, brushes, and electrodes since the earliest days of industrial chemistry.",
+  "ko": "결정성이 빼어난 맥상 흑연으로, 산업 화학 초창기부터 도가니, 브러시, 전극용으로 귀하게 여겨졌습니다."
+ },
+ "state_trait_chiatura_manganese": {
+  "en": "Chiatura Manganese Deposits",
+  "ko": "치아투라 망간 광상"
+ },
+ "state_trait_chiatura_manganese_desc": {
+  "en": "Georgia's Imereti region holds high-grade manganese ores that fed steelworks across the Russian Empire and the Soviet Union.",
+  "ko": "조지아의 이메레티 지방에는 러시아 제국과 소련의 제강소에 원료를 댄 고품위 망간광이 있습니다."
+ },
+ "state_trait_copperbelt": {
+  "en": "Central African Copperbelt",
+  "ko": "중앙아프리카 구리 지대"
+ },
+ "state_trait_copperbelt_desc": {
+  "en": "An arc of sediment-hosted copper deposits running from Katanga into Northern Rhodesia, exceptionally rich and shallow enough for open-pit mining.",
+  "ko": "카탕가에서 북로디지아까지 이어지는 퇴적암 구리 광상의 띠로, 품위가 매우 높고 노천 채굴이 가능할 만큼 얕습니다."
+ },
+ "state_trait_cornish_tin": {
+  "en": "Cornish Tin Lodes",
+  "ko": "콘월 주석 광맥"
+ },
+ "state_trait_cornish_tin_desc": {
+  "en": "Granite-hosted tin and tungsten veins worked since antiquity, the historic heart of European base-metal mining.",
+  "ko": "고대부터 채굴해 온 화강암 속 주석 및 텅스텐 광맥으로, 유럽 비금속 광업의 유서 깊은 중심지입니다."
+ },
+ "state_trait_dead_sea_potash": {
+  "en": "Dead Sea Mineral Works",
+  "ko": "사해 광물 공장"
+ },
+ "state_trait_dead_sea_potash_desc": {
+  "en": "Solar evaporation of the world's saltiest natural body of water yields potash, bromine, and salt in industrial quantities.",
+  "ko": "세계에서 가장 짠 천연 수역을 태양열로 증발시켜 탄산칼륨, 브로민, 소금을 산업 규모로 생산합니다."
+ },
+ "state_trait_erzgebirge": {
+  "en": "Erzgebirge Mineral District",
+  "ko": "에르츠산맥 광물 지대"
+ },
+ "state_trait_erzgebirge_desc": {
+  "en": "The 'Ore Mountains' yield a remarkable variety of base, precious, and rare metals — tin, silver, cobalt, bismuth, and the lithium ores that gave the element its name.",
+  "ko": "'광석의 산'에서는 주석, 은, 코발트, 비스무트, 그리고 원소 이름의 유래가 된 리튬 광석까지 놀랍도록 다양한 비금속, 귀금속, 희귀 금속이 납니다."
+ },
+ "state_trait_great_basin_borates": {
+  "en": "Great Basin Borates",
+  "ko": "그레이트베이슨 붕산염"
+ },
+ "state_trait_great_basin_borates_desc": {
+  "en": "Dry lake beds rich in borax, soda ash, and lithium brines — the chemical foundation of countless industrial processes.",
+  "ko": "붕사, 소다회, 리튬 염수가 풍부한 말라붙은 호수 바닥으로, 수많은 산업 공정의 화학적 토대입니다."
+ },
+ "state_trait_jamaican_bauxite": {
+  "en": "Jamaican Bauxite",
+  "ko": "자메이카 보크사이트"
+ },
+ "state_trait_jamaican_bauxite_desc": {
+  "en": "Tropical weathering of the island's limestone bedrock has left behind some of the most accessible high-grade bauxite in the Americas.",
+  "ko": "섬의 석회암 기반암이 열대 풍화를 거치며, 아메리카에서 가장 채굴하기 쉬운 고품위 보크사이트를 남겼습니다."
+ },
+ "state_trait_kola_apatite": {
+  "en": "Kola Apatite-Nepheline Complex",
+  "ko": "콜라 인회석-하석 복합체"
+ },
+ "state_trait_kola_apatite_desc": {
+  "en": "Vast intrusive bodies on the Kola Peninsula yield apatite, nepheline, and the rare-earth-bearing loparite that anchored Soviet strategic-mineral production.",
+  "ko": "콜라반도의 거대한 관입암체에서는 인회석, 하석, 그리고 소련 전략 광물 생산의 버팀목이었던 희토류 함유 로파라이트가 납니다."
+ },
+ "state_trait_madagascar_graphite": {
+  "en": "Madagascan Graphite",
+  "ko": "마다가스카르 흑연"
+ },
+ "state_trait_madagascar_graphite_desc": {
+  "en": "Coarse-flake crystalline graphite of unusual purity, the global benchmark for electrode-grade ore.",
+  "ko": "보기 드물게 순도가 높은 굵은 인상 결정질 흑연으로, 전극용 광석의 세계적인 기준입니다."
+ },
+ "state_trait_moroccan_phosphate": {
+  "en": "Moroccan Phosphate Plateau",
+  "ko": "모로코 인산염 고원"
+ },
+ "state_trait_moroccan_phosphate_desc": {
+  "en": "The Khouribga plateau and its neighbors host the largest phosphate reserves on Earth, the foundation of modern fertilizer production.",
+  "ko": "쿠리브가 고원과 그 일대에는 현대 비료 생산의 토대인 지구 최대의 인산염 매장지가 있습니다."
+ },
+ "state_trait_nauru_phosphate": {
+  "en": "Nauru Guano Deposits",
+  "ko": "나우루 구아노 광상"
+ },
+ "state_trait_nauru_phosphate_desc": {
+  "en": "Centuries of seabird droppings on a raised coral island have produced the purest phosphate rock ever mined commercially.",
+  "ko": "솟아오른 산호섬에 수백 년 동안 쌓인 바닷새 배설물이 상업적으로 채굴한 것 중 가장 순수한 인광석을 만들었습니다."
+ },
+ "state_trait_nikopol_manganese": {
+  "en": "Nikopol Manganese Basin",
+  "ko": "니코폴 망간 분지"
+ },
+ "state_trait_nikopol_manganese_desc": {
+  "en": "The world's largest sedimentary manganese deposit, central to the Russian and Soviet steel industries for over a century.",
+  "ko": "세계 최대의 퇴적성 망간 광상으로, 한 세기 넘게 러시아와 소련 철강 산업의 중심이었습니다."
+ },
+ "state_trait_pilbara": {
+  "en": "Pilbara Mineral Province",
+  "ko": "필바라 광물 지대"
+ },
+ "state_trait_pilbara_desc": {
+  "en": "Among the oldest exposed crust on Earth, the Pilbara hosts enormous deposits of iron and manganese alongside emerging reserves of bauxite and rare metals.",
+  "ko": "지구에서 가장 오래된 노출 지각 가운데 하나인 필바라에는 막대한 철과 망간 광상이 있고, 보크사이트와 희귀 금속 매장지도 새로 드러나고 있습니다."
+ },
+ "state_trait_saskatchewan_potash": {
+  "en": "Saskatchewan Potash Beds",
+  "ko": "서스캐처원 칼륨염층"
+ },
+ "state_trait_saskatchewan_potash_desc": {
+  "en": "Buried evaporite formations holding nearly half the world's recoverable potash, mined for fertilizer at industrial scale.",
+  "ko": "지하에 묻힌 증발암층에 세계 가채 칼륨염의 절반 가까이가 담겨 있으며, 비료용으로 산업 규모로 채굴됩니다."
+ },
+ "state_trait_stassfurt_salts": {
+  "en": "Stassfurt Salt Beds",
+  "ko": "슈타스푸르트 암염층"
+ },
+ "state_trait_stassfurt_salts_desc": {
+  "en": "The first commercially exploited potash deposits in the world, layered with rock salt and the unusual potassium-magnesium minerals that founded modern fertilizer chemistry.",
+  "ko": "세계에서 처음으로 상업적으로 개발한 칼륨염 광상으로, 암염과 현대 비료 화학의 토대가 된 특이한 칼륨-마그네슘 광물이 층을 이룹니다."
+ },
+ "state_trait_sudbury_basin": {
+  "en": "Sudbury Basin",
+  "ko": "서드베리 분지"
+ },
+ "state_trait_sudbury_basin_desc": {
+  "en": "A meteoritic impact crater whose shattered crust concentrates nickel, copper, and platinum-group metals in quantities found nowhere else.",
+  "ko": "운석 충돌로 생긴 구덩이로, 부서진 지각에 니켈, 구리, 백금족 금속이 다른 어느 곳에서도 볼 수 없을 만큼 모여 있습니다."
+ },
+ "state_trait_weipa_bauxite": {
+  "en": "Weipa Bauxite",
+  "ko": "웨이파 보크사이트"
+ },
+ "state_trait_weipa_bauxite_desc": {
+  "en": "Vast laterite plateaus along the Cape York coast hold some of the largest and richest bauxite reserves in the world.",
+  "ko": "케이프요크 해안을 따라 펼쳐진 광대한 라테라이트 고원에 세계에서 가장 크고 풍부한 축에 드는 보크사이트가 묻혀 있습니다."
+ }
+}

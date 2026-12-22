@@ -149,7 +149,7 @@ class StrikebreakingRuleTest(unittest.TestCase):
 
     def test_every_law_of_the_group_has_exactly_one_rule(self):
         laws = labour_association_laws()
-        self.assertEqual(len(laws), 6, laws)
+        self.assertEqual(len(laws), 7, laws)
         for law in sorted(laws):
             with self.subTest(law=law):
                 rules = [r for r in self.RULES if law in self.laws_of(r)]
@@ -158,11 +158,14 @@ class StrikebreakingRuleTest(unittest.TestCase):
     def test_the_rules_are_the_spec_table(self):
         self.assertEqual(self.laws_of("te_pa_sb_open_law"),
                          {"law_guild_system", "law_combination_acts", "law_anti_strike_laws"})
-        self.assertEqual(self.laws_of("te_pa_sb_secret_law"), {"law_right_to_associate"})
+        self.assertEqual(self.laws_of("te_pa_sb_secret_law"),
+                         {"law_right_to_associate", "law_sectoral_bargaining"})
         self.assertEqual(self.laws_of("te_pa_sb_barred_law"), {"law_corporatized_unions", "law_factory_councils"})
         self.assertEqual(self.laws_of("te_pa_labor_half_law"), {"law_corporatized_unions"})
+        self.assertEqual(self.laws_of("te_pa_labor_sectoral_law"), {"law_sectoral_bargaining"})
         self.assertEqual(self.laws_of("te_pa_no_harsh_town_law"), {"law_factory_councils"})
-        self.assertEqual(self.laws_of("te_pa_town_capped_law"), {"law_worker_protections", "law_right_to_associate"})
+        self.assertEqual(self.laws_of("te_pa_town_capped_law"),
+                         {"law_worker_protections", "law_right_to_associate", "law_sectoral_bargaining"})
 
     def test_open_strikebreaking_is_at_half_cost(self):
         values = parse(WF_VALUES)

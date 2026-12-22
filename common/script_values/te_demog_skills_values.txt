@@ -9,7 +9,8 @@
 
 # ---- How fast a skill moves ----------------------------------------------------------------------------------------
 # The share of the gap closed each year is the share of the workers who are new (the census's people reaching working age),
-# up or down; adults' own training adds this much when the target is above the skill.
+# up or down; adults' own training adds this much, plus
+# the script-only state_adult_training_add (Adult Education), when the target is above the skill.
 te_demog_k_sk_adult = 0.02
 # The new workers' share before the census has counted ages, and the bounds on it afterwards.
 te_demog_k_sk_entry = 0.025

@@ -79,7 +79,7 @@ def _state():
     }
     for (side, folder), text in files.items():
         (root / side / "common" / folder).mkdir(parents=True)
-        (root / side / "common" / folder / "00_file.txt").write_text(text, encoding="utf-8")
+        (root / side / "common" / folder / f"00_{side}.txt").write_text(text, encoding="utf-8")
 
     def dirs(side):
         return {"Building Groups": str(root / side / "common" / "building_groups"),
@@ -179,7 +179,7 @@ class TreeTests(unittest.TestCase):
     def test_definitions_name_file_line_and_directive(self):
         definitions = bgt.definitions(str(self.mod_root))
         self.assertEqual(definitions["bg_power"], [
-            {"file": "common/building_groups/00_file.txt", "line": 13, "directive": "INJECT"}])
+            {"file": "common/building_groups/00_mod.txt", "line": 13, "directive": "INJECT"}])
         self.assertNotIn("bg_heavy_industry", definitions)
         self.assertEqual(bgt.definitions("/nonexistent"), {})
 
@@ -238,7 +238,7 @@ class HandlerTests(unittest.TestCase):
             "descendants": ["bg_exotic"],
             "buildings": [{"id": "building_software_industry",
                            "name": "building_software_industry"}],
-            "mod_definitions": [{"file": "common/building_groups/00_file.txt", "line": 2,
+            "mod_definitions": [{"file": "common/building_groups/00_mod.txt", "line": 2,
                                  "directive": "REPLACE_OR_CREATE"}],
         })
 
@@ -281,10 +281,8 @@ class CommittedDataTests(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        vanilla = {}
-        for entity_type, name in (("Building Groups", "building_groups"), ("Buildings", "buildings")):
-            with open(REPO / "vanilla_parsed" / "common" / f"{name}.json", encoding="utf-8") as f:
-                vanilla[entity_type] = vanilla_parsed.decode(json.load(f))
+        vanilla = vanilla_parsed.load_tables(("Building Groups", "Buildings"),
+                                             str(REPO / "vanilla_parsed"))
         mod_dirs = {"Building Groups": str(REPO / "common" / "building_groups"),
                     "Buildings": str(REPO / "common" / "buildings")}
         cls.state = ModState(dict.fromkeys(mod_dirs, "/nonexistent"), mod_dirs,

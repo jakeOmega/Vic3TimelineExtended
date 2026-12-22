@@ -62,7 +62,7 @@ What it writes (the hand-written logic is in te_demog_effects.txt / te_demog_val
         demographics modifier types: medicine as 1 - access x treatment), women's work share, the means and
         the land-tenure term; the practices' start ladders, erosions, seeds, targets and terms
         (te_demog_pr_*, te_demog_marriage_age); te_demog_k_* constants; the 10-14s' work share and the pops'
-        base working-adult ratios (te_demog_child_work, te_demog_pop_base_ratio; phase 2 step 1); phase 2 step 4's
+        base working-adult ratios (te_demog_child_work, te_demog_school_years, te_demog_pop_base_ratio; phase 2 step 1); phase 2 step 4's
         constants and band sums (consequence_values); per-slot debug shares
     common/static_modifiers/te_demog_line_modifiers_generated.txt, common/script_values/te_demog_line_values_generated.txt,
     common/scripted_effects/te_demog_line_effects_generated.txt
@@ -486,13 +486,26 @@ def old_age_pass(o):
 def work_bands(o):
     cal = (0, P.CHILD_WORK_AGE, P.WORKING_AGE)
     o("# THIS = a state, in the sweep's age order (phase 2 step 1): the calendar band local_var:te_dg_cal sets")
-    o("# te_dg_start, the working-age start's factor (demographics_model.start_factor), and te_dg_next_cal.")
+    o("# te_dg_start, the working-age start's factor (demographics_model.start_factor), and te_dg_next_cal. From")
+    o(f"# {P.WORKING_AGE} on, a band is one year of age while the years of schooling (te_dg_school, te_demog_work_setup)")
+    o("# still keep some of it at school, and the last band starts once all of it works.")
     o("te_demog_enter_cal_band = {")
 
     def cal_leaf(o, i):
-        start = {0: "0", 1: "local_var:te_dg_child_work", 2: "1"}[i]
-        o(f"set_local_variable = {{ name = te_dg_start value = {start} }}")
-        o(f"set_local_variable = {{ name = te_dg_next_cal value = {cal[i + 1] if i + 1 < len(cal) else 999} }}")
+        if i + 1 < len(cal):
+            start = {0: "0", 1: "local_var:te_dg_child_work"}[i]
+            o(f"set_local_variable = {{ name = te_dg_start value = {start} }}")
+            o(f"set_local_variable = {{ name = te_dg_next_cal value = {cal[i + 1]} }}")
+            return
+        # band i is the year of age WORKING_AGE, band i + 1 the next: age + 1 - WORKING_AGE = te_dg_cal - (i - 1)
+        o(f"set_local_variable = {{ name = te_dg_start value = {{ value = local_var:te_dg_cal subtract = {i - 1} "
+          "subtract = local_var:te_dg_school min = 0 max = 1 } }")
+        o(f"set_local_variable = {{ name = te_dg_next_cal value = {P.NO_WORKING_AGE_END} }}")
+        o("if = {")
+        o("limit = { local_var:te_dg_start < 1 }")
+        o(f"set_local_variable = {{ name = te_dg_next_cal value = {{ value = local_var:te_dg_cal "
+          f"add = {P.WORKING_AGE + 1 - i} }} }}")
+        o("}")
 
     tree(o, "te_dg_cal", 0, len(cal) - 1, cal_leaf)
     o("}")
@@ -2175,6 +2188,26 @@ def work_values(o):
     o(f"value = modifier:{P.CHILD_WORK_TYPE}")
     o("min = 0")
     o("max = 1")
+    o("}")
+    o(f"# State scope (#629): the years past {P.WORKING_AGE} before people start work, the laws' {P.SCHOOL_YEARS_TYPE}")
+    o(f"# lines, within 0-{P.SCHOOL_YEARS_MAX} (demographics_model.school_years).")
+    o("te_demog_school_years = {")
+    o(f"value = modifier:{P.SCHOOL_YEARS_TYPE}")
+    o("min = 0")
+    o(f"max = {P.SCHOOL_YEARS_MAX}")
+    o("}")
+    o("# State scope, for display: the age everyone works from, but for part of a year.")
+    o("te_demog_work_start_age = {")
+    o(f"value = {P.WORKING_AGE}")
+    o("add = te_demog_school_years")
+    o("}")
+    o("# Country scope: the same age in the capital's state (the laws reach every state alike).")
+    o("te_demog_country_work_start_age = {")
+    o(f"value = {P.WORKING_AGE}")
+    o("if = {")
+    o("limit = { exists = capital }")
+    o("add = capital.te_demog_school_years")
+    o("}")
     o("}")
     o("# Pop scope: the pop's own working-adult ratio (vanilla pop_types; the define for the rest).")
     o("te_demog_pop_base_ratio = {")

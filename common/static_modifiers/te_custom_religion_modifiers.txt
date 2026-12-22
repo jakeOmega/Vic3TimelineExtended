@@ -120,6 +120,12 @@ te_cr_cause_utilitarian = {
 	state_pop_support_movement_utilitarian_mult = 0.25
 }
 
+# While the old faith's protector backs the old believers (te_cr_backed).
+te_cr_protector_backing = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	state_pop_support_movement_religious_minority_mult = 0.5
+}
+
 # On the country, from te_cr_refresh_standing alone.
 
 te_cr_revelation = {
@@ -151,9 +157,107 @@ te_cr_reconciled = {
 	country_legitimacy_base_add = -20
 }
 
+# On the country, timed, from the break: the old faith's property.
+
+te_cr_estates_sold = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	interest_group_ig_landowners_approval_add = 3
+}
+
+te_cr_new_estates = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	interest_group_ig_landowners_pol_str_mult = 0.25
+}
+
+te_cr_estates_held = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	country_authority_mult = 0.05
+	interest_group_ig_landowners_approval_add = -2
+}
+
+te_cr_estates_given = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	interest_group_ig_devout_approval_add = 5
+}
+
+# On the country, timed: the protector's demand refused.
+te_cr_defiance = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_prestige_mult = 0.05
+}
+
 # On the prophet.
 
 te_cr_prophet_renown = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
 	character_popularity_add = 50
+}
+
+# The origins' stories (te_custom_religion_origins), timed. te_cr_second_vision is on
+# the ruler, the rest on the country.
+
+te_cr_promise_kept = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	interest_group_ig_devout_approval_add = 3
+}
+
+te_cr_promise_broken = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	interest_group_ig_devout_approval_add = -5
+}
+
+te_cr_compromise = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_legitimacy_base_add = 5
+	interest_group_ig_devout_approval_add = 3
+}
+
+te_cr_hierarchy_spurned = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	interest_group_ig_devout_approval_add = -3
+}
+
+te_cr_state_teaching = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_authority_mult = -0.1
+}
+
+te_cr_second_vision = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	character_popularity_add = -25
+}
+
+te_cr_closed_book = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_legitimacy_base_add = 5
+}
+
+te_cr_many_visions = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_authority_mult = -0.05
+}
+
+te_cr_lecturers_heeded = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	interest_group_ig_intelligentsia_approval_add = 3
+}
+
+te_cr_lecturers_slighted = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	interest_group_ig_intelligentsia_approval_add = -3
+}
+
+te_cr_elders_chosen = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	interest_group_ig_devout_approval_add = 3
+}
+
+te_cr_oath_enforced = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_legitimacy_base_add = 5
+}
+
+te_cr_two_rites = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_authority_mult = -0.05
 }

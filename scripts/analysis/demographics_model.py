@@ -750,13 +750,19 @@ def child_work_share(inp):
     return clamp(inp.mods.get(P.CHILD_WORK_TYPE, 0.0), 0.0, 1.0)
 
 
+def school_years(inp):
+    """The years past P.WORKING_AGE before people start work, the laws' P.SCHOOL_YEARS_TYPE lines (te_demog_school_years)."""
+    return clamp(inp.mods.get(P.SCHOOL_YEARS_TYPE, 0.0), 0.0, P.SCHOOL_YEARS_MAX)
+
+
 def start_factor(inp, age):
-    """The working-age start by calendar age (te_demog_enter_cal_band)."""
+    """The working-age start by calendar age (te_demog_enter_cal_band): from P.WORKING_AGE everyone, less those the years
+    of schooling keep at school, a year of age at a time."""
     if age < P.CHILD_WORK_AGE:
         return 0.0
     if age < P.WORKING_AGE:
         return child_work_share(inp)
-    return 1.0
+    return clamp(age + 1 - P.WORKING_AGE - school_years(inp), 0.0, 1.0)
 
 
 def women_rate_law(inp):
@@ -960,7 +966,8 @@ def work_figures(ring, inp, old_age):
 
 def dependency_ratio(wa_share):
     """Dependants per person of working age, from the share of the people of working age (te_demog_dependency_store):
-    everyone below the working ages (15, or 10 under a child labor law that lets children work) or past their end (the
+    everyone below the working ages (15, later under a law that keeps them at school, or 10 under a child labor law that
+    lets children work) or past their end (the
     pension age, the old-age threshold under UBI, none with neither). It was the bands' (0-14 + 65+) / 15-64 until
     2026-12-09, which counted the old as dependants however long life extension kept them at work."""
     return (1.0 - wa_share) / max(wa_share, 0.01)

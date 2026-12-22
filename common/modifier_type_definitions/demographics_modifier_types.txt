@@ -278,6 +278,9 @@ country_longevity_care_price_fall_mult = {
 # lookups). Read only by the census:
 #   state_child_labor_participation_add       the share of the 10-14s at work, within 0-1 (te_demog_child_work: Child
 #                                              Labor Allowed 0.3, Restricted Child Labor 0.1)
+#   state_school_years_add                     the years past 15 before people start work, within 0-8
+#                                              (te_demog_school_years: Compulsory Secondary Education 2, and the
+#                                              amendments Guaranteed Places 1, Tuition-Free Higher Education 0.5; #629)
 #   state_late_marriage_farms_add             Late Marriage's target, + it x the state's agrarian share
 #                                              (te_demog_pr_target_lm: Primogeniture and Undivided Farm Succession 0.15,
 #                                              impartible inheritance on the farms)
@@ -290,6 +293,11 @@ state_child_labor_participation_add = {
 	color = neutral
 	percent = yes
 	decimals = 0
+	script_only = yes
+}
+state_school_years_add = {
+	color = neutral
+	decimals = 1
 	script_only = yes
 }
 state_late_marriage_farms_add = {

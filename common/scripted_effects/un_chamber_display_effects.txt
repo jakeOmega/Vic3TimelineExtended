@@ -997,6 +997,7 @@ un_standing_reason_line = {
 	else_if = { limit = { var:un_standing_last_reason = 42 } custom_tooltip_no_bullet = je_un_standing_reason_42 }
 	else_if = { limit = { var:un_standing_last_reason = 45 } custom_tooltip_no_bullet = je_un_standing_reason_45 }
 	else_if = { limit = { var:un_standing_last_reason = 46 } custom_tooltip_no_bullet = je_un_standing_reason_46 }
+	else_if = { limit = { var:un_standing_last_reason = 47 } custom_tooltip_no_bullet = je_un_standing_reason_47 }
 	# The Global Commons: 48 a seabed defection, 49 the Antarctic Treaty denounced.
 	else_if = { limit = { var:un_standing_last_reason = 48 } custom_tooltip_no_bullet = je_un_standing_reason_48 }
 	else_if = { limit = { var:un_standing_last_reason = 49 } custom_tooltip_no_bullet = je_un_standing_reason_49 }

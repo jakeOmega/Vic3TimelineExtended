@@ -1,0 +1,83 @@
+﻿# ======================================================================
+#  SCHOOLING AMENDMENTS — on_actions (issue #629)
+#  docs/systems/mod_systems/education.md § Schooling Amendments.
+# ======================================================================
+
+# Root = Country
+on_monthly_pulse_country = {
+	on_actions = {
+		te_edu_country_pulse
+	}
+}
+
+te_edu_country_pulse = {
+	effect = {
+		te_edu_amendment_upkeep = yes
+		te_edu_offer = yes
+	}
+}
+
+# ROOT = the law that took effect, not the country
+on_law_activated = {
+	on_actions = {
+		te_edu_law_activated
+	}
+}
+
+te_edu_law_activated = {
+	effect = {
+		if = {
+			limit = { te_edu_is_schools_law = yes }
+			owner ?= { te_edu_reopen_offers = yes }
+		}
+		else_if = {
+			limit = { type = law_type:law_compulsory_secondary_education }
+			owner ?= { te_edu_reopen_places = yes }
+		}
+	}
+}
+
+# Root = Country. The second chance: an amendment offered under this law and
+# not on it, refused or since repealed, is asked for again at 2.5% a year. Each
+# waits on the petitions' shared window (te_ap_window_open), five years after
+# the last petition or offer.
+on_yearly_pulse_country = {
+	on_actions = {
+		te_edu_again_tuition_free
+		te_edu_again_guaranteed_places
+		te_edu_again_adult_education
+	}
+}
+
+te_edu_again_tuition_free = {
+	trigger = {
+		has_variable = te_edu_offered_tuition_free
+		te_ap_window_open = yes
+	}
+	random_events = {
+		975 = 0
+		25 = te_schooling_events.1
+	}
+}
+
+te_edu_again_guaranteed_places = {
+	trigger = {
+		has_variable = te_edu_offered_guaranteed_places
+		te_ap_window_open = yes
+	}
+	random_events = {
+		975 = 0
+		25 = te_schooling_events.2
+	}
+}
+
+te_edu_again_adult_education = {
+	trigger = {
+		has_variable = te_edu_offered_adult_education
+		te_ap_window_open = yes
+	}
+	random_events = {
+		975 = 0
+		25 = te_schooling_events.3
+	}
+}

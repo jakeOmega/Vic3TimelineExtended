@@ -96,11 +96,13 @@ PATTERNS = {
     # A_target: the target commits.
     "extend_influence": ("A_target", "the target is leaned on while the source pays"),
     "join_united_nations": ("A_target", "the target must join the United Nations while the treaty stands"),
+    "te_un_mission_support": ("A_target", "the donor (target) commits its money"),
     # B: both sides are bound.
     "intelligence_sharing_pact": ("B", "mutual"),
     "joint_military_exercises": ("B", "mutual"),
     "nuclear_arms_limitation": ("B", "mutual"),
     "cultural_exchange_program": ("B", "mutual"),
+    "te_visa_waiver": ("B", "mutual"),
     # B_long: both sides are bound, and both would rather keep it long.
     "grid_interconnection_agreement": ("B_long", GRID),
     # C: a quantity given for the treaty's length.

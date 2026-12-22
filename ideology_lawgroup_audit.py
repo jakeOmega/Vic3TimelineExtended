@@ -376,20 +376,9 @@ def load_state(mod_path: str, vanilla_data: dict | None = None):
 
 
 def load_vanilla(mod_path: str) -> dict:
-    import json
-
     import vanilla_parsed
 
-    snap_dir = os.path.join(mod_path, "vanilla_parsed")
-    manifest = vanilla_parsed.read_manifest(snap_dir) or {}
-    out: dict = {}
-    for et in ENTITY_TYPES:
-        info = manifest.get("entity_types", {}).get(et)
-        if not info:
-            continue
-        with open(os.path.join(snap_dir, info["file"]), "r", encoding="utf-8") as fh:
-            out[et] = vanilla_parsed.decode(json.load(fh))
-    return out
+    return vanilla_parsed.load_tables(ENTITY_TYPES, os.path.join(mod_path, "vanilla_parsed"))
 
 
 def carrier_laws(mod_path: str) -> set:

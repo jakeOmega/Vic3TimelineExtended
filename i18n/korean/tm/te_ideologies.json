@@ -1,0 +1,278 @@
+{
+ "ideology_anti_colonialist": {
+  "en": "Anti-Colonialist",
+  "ko": "반식민주의"
+ },
+ "ideology_anti_colonialist_desc": {
+  "en": "Anti-Colonialists believe that colonialism is wrong and that colonized peoples should be free to govern themselves.",
+  "ko": "반식민주의자는 식민주의가 잘못되었으며 식민 지배를 받는 민족이 자유롭게 스스로를 다스려야 한다고 믿습니다."
+ },
+ "ideology_anti_colonialist_leader": {
+  "en": "Anti-Colonialist",
+  "ko": "반식민주의"
+ },
+ "ideology_anti_colonialist_leader_desc": {
+  "en": "This leader holds that colonial rule is wrong and that colonized peoples should govern themselves.",
+  "ko": "이 지도자는 식민 지배가 잘못되었으며 식민 지배를 받는 민족이 스스로를 다스려야 한다고 여깁니다."
+ },
+ "ideology_corporate": {
+  "en": "Corpocrat",
+  "ko": "기업 관료주의"
+ },
+ "ideology_corporate_desc": {
+  "en": "This leader believes in a system where corporations play a central role in governance and decision-making, shaping policy to benefit business interests. The state and corporations are closely intertwined, with the private sector exerting significant influence over public affairs.",
+  "ko": "이 지도자는 기업이 통치와 의사 결정에서 중심 역할을 하며 사업 이익에 맞게 정책을 만드는 체제를 믿습니다. 국가와 기업은 긴밀히 얽혀 있으며, 민간 부문이 공공 업무에 상당한 영향력을 행사합니다."
+ },
+ "ideology_custom_religion_aristocratic_governance": {
+  "en": "Aristocracy",
+  "ko": "귀족정"
+ },
+ "ideology_custom_religion_aristocratic_governance_desc": {
+  "en": "This religion is governed by a hereditary elite, emphasizing the importance of noble birth, social status, and inherited privilege.",
+  "ko": "이 종교는 세습 엘리트가 다스리며, 고귀한 출신, 사회적 지위, 물려받은 특권의 중요성을 강조합니다."
+ },
+ "ideology_custom_religion_corporate_governance": {
+  "en": "Corporate Rule",
+  "ko": "기업 통치"
+ },
+ "ideology_custom_religion_corporate_governance_desc": {
+  "en": "This religion sees wealth and power as divinely apportioned and therefore corporations should have a key role in governance.",
+  "ko": "이 종교는 부와 권력이 신의 뜻에 따라 배분된다고 보며, 따라서 기업이 통치에서 핵심 역할을 해야 한다고 여깁니다."
+ },
+ "ideology_custom_religion_exploitative_outlook": {
+  "en": "Exploitation",
+  "ko": "착취"
+ },
+ "ideology_custom_religion_exploitative_outlook_desc": {
+  "en": "This religion values the extraction of resources, labor, and wealth from others for the good of the faithful, emphasizing the importance of dominance, control, and the pursuit of material gain.",
+  "ko": "이 종교는 신도의 복리를 위해 타인에게서 자원, 노동, 부를 수취하는 것을 중시하며, 지배, 통제, 물질적 이득 추구의 중요성을 강조합니다."
+ },
+ "ideology_custom_religion_free_market_economy": {
+  "en": "Divine Wealth",
+  "ko": "신성한 부"
+ },
+ "ideology_custom_religion_free_market_economy_desc": {
+  "en": "This religion believes wealth is divinely apportioned and therefore government should not interfere with the economy.",
+  "ko": "이 종교는 부가 신의 뜻에 따라 배분되므로 정부가 경제에 간섭해서는 안 된다고 믿습니다."
+ },
+ "ideology_custom_religion_imperial_cult_economy": {
+  "en": "Enlightened Imperial Economy",
+  "ko": "계몽 제국 경제"
+ },
+ "ideology_custom_religion_imperial_cult_economy_desc": {
+  "en": "This religion believes the economy should be regulated to ensure the prosperity of the empire.",
+  "ko": "이 종교는 제국의 번영을 보장하기 위해 경제를 규제해야 한다고 믿습니다."
+ },
+ "ideology_custom_religion_imperial_cult_governance": {
+  "en": "Imperial Cult",
+  "ko": "황제 숭배"
+ },
+ "ideology_custom_religion_imperial_cult_governance_desc": {
+  "en": "This religion believes the ruler is a divine figure and should be worshipped as such.",
+  "ko": "이 종교는 통치자가 신적인 존재이며 그에 걸맞게 숭배받아야 한다고 믿습니다."
+ },
+ "ideology_custom_religion_imperial_cult_society": {
+  "en": "Imperial Society",
+  "ko": "제국 사회"
+ },
+ "ideology_custom_religion_imperial_cult_society_desc": {
+  "en": "This religion believes in the divine right of the ruler and the importance of loyalty, obedience, and service to the empire.",
+  "ko": "이 종교는 통치자의 왕권신수설과 제국에 대한 충성, 복종, 봉사의 중요성을 믿습니다."
+ },
+ "ideology_custom_religion_imperialist_outlook": {
+  "en": "Imperialism",
+  "ko": "제국주의"
+ },
+ "ideology_custom_religion_imperialist_outlook_desc": {
+  "en": "This religion values expansion, conquest, and the establishment of empires, emphasizing the importance of dominance, control, and the spread of faith and civilization.",
+  "ko": "이 종교는 팽창, 정복, 제국 건설을 중시하며, 지배, 통제, 신앙과 문명 전파의 중요성을 강조합니다."
+ },
+ "ideology_custom_religion_inclusive_society": {
+  "en": "Inclusive Society",
+  "ko": "포용 사회"
+ },
+ "ideology_custom_religion_inclusive_society_desc": {
+  "en": "This religion values diversity, equality, and social inclusion, emphasizing the importance of tolerance, acceptance, and respect for all individuals.",
+  "ko": "이 종교는 다양성, 평등, 사회적 포용을 중시하며, 모든 개인에 대한 관용, 수용, 존중의 중요성을 강조합니다."
+ },
+ "ideology_custom_religion_isolationist_outlook": {
+  "en": "Isolationism",
+  "ko": "고립주의"
+ },
+ "ideology_custom_religion_isolationist_outlook_desc": {
+  "en": "This religion values self-sufficiency, independence, and the avoidance of entanglements with other nations, emphasizing the importance of autonomy, sovereignty, and non-intervention.",
+  "ko": "이 종교는 자급자족, 독립, 타국과의 분쟁에 얽히지 않는 것을 중시하며, 자치, 주권, 불간섭의 중요성을 강조합니다."
+ },
+ "ideology_custom_religion_meritocratic_society": {
+  "en": "Meritocracy",
+  "ko": "능력주의"
+ },
+ "ideology_custom_religion_meritocratic_society_desc": {
+  "en": "This religion values talent, ability, and achievement, viewing these as divine gifts.",
+  "ko": "이 종교는 재능, 능력, 성취를 신의 선물로 여기며 중시합니다."
+ },
+ "ideology_custom_religion_militarist_outlook": {
+  "en": "Militarism",
+  "ko": "군국주의"
+ },
+ "ideology_custom_religion_militarist_outlook_desc": {
+  "en": "This religion values strength, power, and the use of military force to achieve its goals, emphasizing the importance of expansion, security, and national power.",
+  "ko": "이 종교는 힘, 권력, 목표 달성을 위한 무력 사용을 중시하며, 팽창, 안보, 국력의 중요성을 강조합니다."
+ },
+ "ideology_custom_religion_pacifist_outlook": {
+  "en": "Pacifism",
+  "ko": "평화주의"
+ },
+ "ideology_custom_religion_pacifist_outlook_desc": {
+  "en": "This religion values peace, nonviolence, and the resolution of conflicts through peaceful means, emphasizing the importance of compassion, empathy, and understanding.",
+  "ko": "이 종교는 평화, 비폭력, 평화적 수단을 통한 분쟁 해결을 중시하며, 연민, 공감, 이해의 중요성을 강조합니다."
+ },
+ "ideology_custom_religion_republican_governance": {
+  "en": "Republicanism",
+  "ko": "공화주의"
+ },
+ "ideology_custom_religion_republican_governance_desc": {
+  "en": "This religion values representative government, popular sovereignty, and the rule of law, emphasizing the importance of citizen participation, accountability, and democratic [Concept('concept_power_bloc_principle', 'principles')].",
+  "ko": "이 종교는 대의 정부, 국민 주권, 법치를 중시하며, 시민 참여, 책임성, 민주적 [Concept('concept_power_bloc_principle', '원칙')]의 중요성을 강조합니다."
+ },
+ "ideology_custom_religion_social_democratic_economy": {
+  "en": "Social Welfare",
+  "ko": "사회 복지"
+ },
+ "ideology_custom_religion_social_democratic_economy_desc": {
+  "en": "This religion believes the economy should be regulated to ensure social welfare and equality.",
+  "ko": "이 종교는 사회 복지와 평등을 보장하기 위해 경제를 규제해야 한다고 믿습니다."
+ },
+ "ideology_custom_religion_socialist_economy": {
+  "en": "Divine Command Economy",
+  "ko": "신성 통제경제"
+ },
+ "ideology_custom_religion_socialist_economy_desc": {
+  "en": "This religion believes that the economy should be centrally planned and controlled by the government as a representative of the divine.",
+  "ko": "이 종교는 신의 대리자인 정부가 경제를 중앙에서 계획하고 통제해야 한다고 믿습니다."
+ },
+ "ideology_custom_religion_technocratic_governance": {
+  "en": "Technocracy",
+  "ko": "기술관료주의"
+ },
+ "ideology_custom_religion_technocratic_governance_desc": {
+  "en": "This religion envisages a society in which each person has a role based on their expertise, knowledge, and skills, and is given authority based on their competence.",
+  "ko": "이 종교는 누구나 전문성, 지식, 기술에 따라 역할을 맡고 역량에 따라 권한을 부여받는 사회를 그립니다."
+ },
+ "ideology_custom_religion_theocratic_economy": {
+  "en": "Theocratic Economy",
+  "ko": "신정 경제"
+ },
+ "ideology_custom_religion_theocratic_economy_desc": {
+  "en": "This religion believes the economy should be regulated to ensure the prosperity of the church.",
+  "ko": "이 종교는 교회의 번영을 보장하기 위해 경제를 규제해야 한다고 믿습니다."
+ },
+ "ideology_custom_religion_theocratic_governance": {
+  "en": "Theocracy",
+  "ko": "신정주의"
+ },
+ "ideology_custom_religion_theocratic_governance_desc": {
+  "en": "This religion believes that the state should be governed by religious authorities, emphasizing the importance of divine law, spiritual guidance, and religious [Concept('concept_power_bloc_principle', 'principles')].",
+  "ko": "이 종교는 종교 권위자가 국가를 다스려야 한다고 믿으며, 신의 율법, 영적 인도, 종교적 [Concept('concept_power_bloc_principle', '원칙')]의 중요성을 강조합니다."
+ },
+ "ideology_custom_religion_theocratic_outlook": {
+  "en": "Theocratic Expansion",
+  "ko": "신정 확장"
+ },
+ "ideology_custom_religion_theocratic_outlook_desc": {
+  "en": "This religion believes that the faith should be spread to all corners of the world.",
+  "ko": "이 종교는 신앙이 세상 구석구석까지 전파되어야 한다고 믿습니다."
+ },
+ "ideology_custom_religion_theocratic_society": {
+  "en": "Theocratic Society",
+  "ko": "신정 사회"
+ },
+ "ideology_custom_religion_theocratic_society_desc": {
+  "en": "This religion believes that religion should take center-stage in society.",
+  "ko": "이 종교는 종교가 사회의 중심에 서야 한다고 믿습니다."
+ },
+ "ideology_custom_religion_totalitarian_society": {
+  "en": "Totalitarianism",
+  "ko": "전체주의"
+ },
+ "ideology_custom_religion_totalitarian_society_desc": {
+  "en": "This religion envisages a society where the state has absolute control over all aspects of public and private life, emphasizing obedience, conformity, and the suppression of dissent.",
+  "ko": "이 종교는 국가가 공적, 사적 생활의 모든 면을 절대적으로 통제하는 사회를 그리며, 복종, 순응, 반대 의견의 억압을 강조합니다."
+ },
+ "ideology_custom_religion_traditionalist_economy": {
+  "en": "Traditionalism",
+  "ko": "전통주의"
+ },
+ "ideology_custom_religion_traditionalist_economy_desc": {
+  "en": "This religion favors traditional economic practices, emphasizing stability, continuity, and adherence to established customs and norms.",
+  "ko": "이 종교는 전통적인 경제 관행을 선호하며, 안정, 연속성, 확립된 관습과 규범의 준수를 강조합니다."
+ },
+ "ideology_custom_religion_traditionalist_society": {
+  "en": "Social Orthodoxy",
+  "ko": "사회 정통주의"
+ },
+ "ideology_custom_religion_traditionalist_society_desc": {
+  "en": "This religion values traditional social norms, customs, and institutions, emphasizing stability, continuity, and adherence to established practices.",
+  "ko": "이 종교는 전통적 사회 규범, 관습, 제도를 중시하며, 안정, 연속성, 확립된 관행의 준수를 강조합니다."
+ },
+ "ideology_environmentalists": {
+  "en": "Environmentalist",
+  "ko": "환경주의"
+ },
+ "ideology_environmentalists_desc": {
+  "en": "Environmentalists believe that the environment should be protected and that human activity is causing harm to the planet.",
+  "ko": "환경주의자는 환경을 보호해야 하며 인간의 활동이 지구에 해를 끼치고 있다고 믿습니다."
+ },
+ "ideology_islamic_inheritance": {
+  "en": "Islamic Inheritance",
+  "ko": "이슬람 상속"
+ },
+ "ideology_islamic_inheritance_desc": {
+  "en": "Islamic inheritance law, as outlined in the Quran, mandates specific shares for family members.",
+  "ko": "쿠란에 규정된 이슬람 상속법은 가족 구성원에게 정해진 몫을 의무화합니다."
+ },
+ "ideology_multicultural": {
+  "en": "Multiculturalist",
+  "ko": "다문화주의"
+ },
+ "ideology_multicultural_desc": {
+  "en": "Multiculturalists believe that diversity is a strength and that different cultures should be celebrated.",
+  "ko": "다문화주의자는 다양성이 힘이며 서로 다른 문화를 기려야 한다고 믿습니다."
+ },
+ "ideology_multicultural_ig": {
+  "en": "Multiculturalist",
+  "ko": "다문화주의"
+ },
+ "ideology_multicultural_ig_desc": {
+  "en": "Multiculturalists believe that diversity is a strength and that different cultures should be celebrated.",
+  "ko": "다문화주의자는 다양성이 힘이며 서로 다른 문화를 기려야 한다고 믿습니다."
+ },
+ "ideology_multicultural_inclusive": {
+  "en": "Inclusive Multiculturalist",
+  "ko": "포용적 다문화주의"
+ },
+ "ideology_multicultural_inclusive_desc": {
+  "en": "Inclusive Multiculturalists champion diversity across all dimensions — cultural, ethnic, and LGBTQ+ — believing that true equality must be intersectional.",
+  "ko": "포용적 다문화주의자는 문화, 민족, 성소수자(LGBTQ+) 등 모든 차원의 다양성을 옹호하며, 진정한 평등은 교차적이어야 한다고 믿습니다."
+ },
+ "ideology_optimist_transhumanist": {
+  "en": "Optimist Transhumanist",
+  "ko": "낙관적 트랜스휴머니즘"
+ },
+ "ideology_optimist_transhumanist_desc": {
+  "en": "Optimist Transhumanists believe that technology can be used to improve the human condition and that the future is bright.",
+  "ko": "낙관적 트랜스휴머니스트는 기술로 인간의 조건을 개선할 수 있으며 미래가 밝다고 믿습니다."
+ },
+ "ideology_pan_religious_movement": {
+  "en": "Pan-Religious",
+  "ko": "범종교주의"
+ },
+ "ideology_pan_religious_movement_desc": {
+  "en": "This movement wants its faith's place in the law: an established church, religious schools and, at its furthest, government by the faith. It speaks for the faithful across borders, abroad as well as at home.",
+  "ko": "이 운동은 법 속에 신앙의 자리를 원합니다. 국교, 종교 학교, 나아가 신앙에 의한 통치입니다. 국내뿐 아니라 국경 너머의 신도를 대변합니다."
+ },
+ "ideology_technocratic_movement_desc": {
+  "en": "This movement wants the state run by experts: engineers, scientists and career officials chosen for what they know. It opposes rule by monarchs, by elites and by elections.",
+  "ko": "이 운동은 국가를 전문가가 운영하기를 원합니다. 지식으로 선발된 공학자, 과학자, 직업 관료입니다. 군주의 통치, 엘리트의 통치, 선거에 의한 통치를 모두 반대합니다."
+ }
+}

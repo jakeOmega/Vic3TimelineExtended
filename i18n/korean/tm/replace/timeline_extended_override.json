@@ -1,0 +1,606 @@
+{
+ "ARTICLE_DRAFT_WAR_GOAL_SOURCE_MODIFIERS_TITLE": {
+  "en": "#title [WarGoal.GetTarget.GetAdjective] modifiers:#!",
+  "ko": "#title [WarGoal.GetTarget.GetAdjective] 변화 요인:#!"
+ },
+ "ARTICLE_DRAFT_WAR_GOAL_TARGET_MODIFIERS_TITLE": {
+  "en": "#title [WarGoal.GetHolder.GetAdjective] modifiers:#!",
+  "ko": "#title [WarGoal.GetHolder.GetAdjective] 변화 요인:#!"
+ },
+ "CAN_EXPAND_BUILDING_TOOLTIP": {
+  "en": "#header $BUILD_OR_EXPAND$ [BUILDING_TYPE.GetName] in [STATE.GetName]#! (Size: [BUILDING.GetExpansionLevelBreakdownDesc])\\n[AddLocalizationIf( Not(STATE.GetOwner.IsLocalPlayer), 'CAN_EXPAND_BUILDING_TOOLTIP_FOREIGN' )]#tooltippable #tooltip:[GetRawTextTooltipTag('$PROFIT_IMPACT_DESC|q$')] #v @money!$PROFIT_IMPACT|K+=$#!#!#! Predicted [SelectLocalization(Or(ObjectsEqual(BUILDING.GetBuildingType, GetBuildingType('building_government_administration').Self), BUILDING.GetBuildingType.IsMilitaryBuilding), 'BUILDING_UPKEEP_HEADER', 'BUILDING_EARNINGS_HEADER')] / week\\n[ConcatIfNeitherEmpty('$PRODUCTIVITY|q$', '\\n')][ConcatIfNeitherEmpty('$QUALIFICATIONS|q$', '\\n')][SelectLocalization( LessThan_CFixedPoint(State.GetConstructionEfficiencyForBuildingType(BUILDING.GetBuildingType), '(CFixedPoint)0'), 'CONSTRUCTION_QUEUE_STATE_CONSTRUCTION_EFFICIENCY_WARNING', '')]$TOOLTIP_DELIMITER$\\n@construction! $REQUIRED_CONSTRUCTION|v0$ [concept_construction] ($CONSTRUCTION_COST_CHANGE$)\\n$EXPAND_BUILDING_TT_NATIONAL_MAINTENANCE$\\n\\n$PRODUCTION_BREAKDOWN$\\n\\n[STATE.GetMarketAccessStatus]\\nAvailable Labor: [State.GetNumSubsistenceWorkingAdults|Dv] [GetPopType('peasants').GetName] [SelectLocalization( GreaterThan_int64(State.GetNumUnemployedWorkingAdults, '(int64)0'), 'AND_UNEMPLOYED', '' )][ConcatIfNeitherEmpty('$PORT_INFO|q$', '\\n')]$DATA_BUILDING_TYPE_DESCRIPTION_TOOLTIP_LORE_SECTION$\\n\\n$KEY_MODIFIER_INSTRUCTIONS$",
+  "ko": "#header [STATE.GetName]의 [BUILDING_TYPE.GetName] $BUILD_OR_EXPAND$#! (규모: [BUILDING.GetExpansionLevelBreakdownDesc])\\n[AddLocalizationIf( Not(STATE.GetOwner.IsLocalPlayer), 'CAN_EXPAND_BUILDING_TOOLTIP_FOREIGN' )]#tooltippable #tooltip:[GetRawTextTooltipTag('$PROFIT_IMPACT_DESC|q$')] #v @money!$PROFIT_IMPACT|K+=$#!#!#! 예상 [SelectLocalization(Or(ObjectsEqual(BUILDING.GetBuildingType, GetBuildingType('building_government_administration').Self), BUILDING.GetBuildingType.IsMilitaryBuilding), 'BUILDING_UPKEEP_HEADER', 'BUILDING_EARNINGS_HEADER')] / 주\\n[ConcatIfNeitherEmpty('$PRODUCTIVITY|q$', '\\n')][ConcatIfNeitherEmpty('$QUALIFICATIONS|q$', '\\n')][SelectLocalization( LessThan_CFixedPoint(State.GetConstructionEfficiencyForBuildingType(BUILDING.GetBuildingType), '(CFixedPoint)0'), 'CONSTRUCTION_QUEUE_STATE_CONSTRUCTION_EFFICIENCY_WARNING', '')]$TOOLTIP_DELIMITER$\\n@construction! $REQUIRED_CONSTRUCTION|v0$ [concept_construction] ($CONSTRUCTION_COST_CHANGE$)\\n$EXPAND_BUILDING_TT_NATIONAL_MAINTENANCE$\\n\\n$PRODUCTION_BREAKDOWN$\\n\\n[STATE.GetMarketAccessStatus]\\n가용 노동력: [State.GetNumSubsistenceWorkingAdults|Dv] [GetPopType('peasants').GetName] [SelectLocalization( GreaterThan_int64(State.GetNumUnemployedWorkingAdults, '(int64)0'), 'AND_UNEMPLOYED', '' )][ConcatIfNeitherEmpty('$PORT_INFO|q$', '\\n')]$DATA_BUILDING_TYPE_DESCRIPTION_TOOLTIP_LORE_SECTION$\\n\\n$KEY_MODIFIER_INSTRUCTIONS$"
+ },
+ "CULTURAL_COMMUNITY_DECAYING_ACCEPTANCE_DELTA_DESC": {
+  "en": "$VALUE|0+=$ from Cultural Integration (will increase by [CulturalCommunity.GetState.MakeScope.ScriptValue('total_state_yearly_cultural_acceptance_add')] per year)",
+  "ko": "문화 융합으로 $VALUE|0+=$ (매년 [CulturalCommunity.GetState.MakeScope.ScriptValue('total_state_yearly_cultural_acceptance_add')]씩 증가)"
+ },
+ "EXPANSION_PROFIT_IMPACT": {
+  "en": "#header Predicted [SelectLocalization(ObjectsEqual(BUILDING.GetBuildingType, GetBuildingType('building_government_administration').Self), 'BUILDING_UPKEEP_HEADER', 'BUILDING_EARNINGS_HEADER')] of new level#!\\n#v @money!$VAL|K+=$#! Predicted [SelectLocalization(ObjectsEqual(BUILDING.GetBuildingType, GetBuildingType('building_government_administration').Self), 'BUILDING_UPKEEP_HEADER', 'BUILDING_EARNINGS_HEADER')] / week\\n(Excluding [Concept('concept_building_wage','$concept_building_wages|q$')])\\n$TOOLTIP_DELIMITER$\\n$IMPACT_DETAILS$\\n\\n$BUILDING_PREDICTION_DISCLAIMER$",
+  "ko": "#header 새 단계의 예상 [SelectLocalization(ObjectsEqual(BUILDING.GetBuildingType, GetBuildingType('building_government_administration').Self), 'BUILDING_UPKEEP_HEADER', 'BUILDING_EARNINGS_HEADER')]#!\\n#v @money!$VAL|K+=$#! 예상 [SelectLocalization(ObjectsEqual(BUILDING.GetBuildingType, GetBuildingType('building_government_administration').Self), 'BUILDING_UPKEEP_HEADER', 'BUILDING_EARNINGS_HEADER')] / 주\\n([Concept('concept_building_wage','$concept_building_wages|q$')] 제외)\\n$TOOLTIP_DELIMITER$\\n$IMPACT_DETAILS$\\n\\n$BUILDING_PREDICTION_DISCLAIMER$"
+ },
+ "GOODS_PRICE_DESC_FIXED": {
+  "en": "[GOODS.GetName] has a fixed price of @money![GOODS.GetBasePrice|1v] that will never change.",
+  "ko": "[GOODS.GetName]의 가격은 @money![GOODS.GetBasePrice|1v]로 고정되어 있으며 절대 변하지 않습니다."
+ },
+ "POP_BROWSER": {
+  "en": "[AddLocalizationIf(Not(Country.IsLocalPlayer), Concatenate(Country.GetAdjective, ' '))]National Info",
+  "ko": "[AddLocalizationIf(Not(Country.IsLocalPlayer), Concatenate(Country.GetAdjective, ' '))]국가 정보"
+ },
+ "TOOLTIP_LOCKED_PRINCIPLE_SLOT_3_DURING_FORMATION": {
+  "en": "Available when your [concept_power_bloc] has #v 3#! [concept_power_bloc_principle] slots. It starts with #v 2#! and gains #v 1#! at [concept_power_bloc_rank] #v ##5#! or better with at least #v 5#! [Concept('concept_power_bloc_member', '$concept_power_bloc_members_short|q$')] and #v 1#! more at rank #v ##3#! or better with at least #v 10#!.[AddLocalizationIf( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pb_principle_slots_max'), '(CFixedPoint)4' ), 'te_pb_slot_techs_sentence' )]",
+  "ko": "[concept_power_bloc]의 [concept_power_bloc_principle] 칸이 #v 3#!개일 때 사용할 수 있습니다. 칸은 #v 2#!개로 시작하며, [concept_power_bloc_rank] #v ##5#! 이상이고 [Concept('concept_power_bloc_member', '$concept_power_bloc_members_short|q$')]이 최소 #v 5#!개이면 #v 1#!개, 순위 #v ##3#! 이상이고 최소 #v 10#!개이면 #v 1#!개가 더 늘어납니다.[AddLocalizationIf( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pb_principle_slots_max'), '(CFixedPoint)4' ), 'te_pb_slot_techs_sentence' )]"
+ },
+ "TOOLTIP_LOCKED_PRINCIPLE_SLOT_4_DURING_FORMATION": {
+  "en": "Available when your [concept_power_bloc] has #v 4#! [concept_power_bloc_principle] slots. It starts with #v 2#! and gains #v 1#! at [concept_power_bloc_rank] #v ##5#! or better with at least #v 5#! [Concept('concept_power_bloc_member', '$concept_power_bloc_members_short|q$')] and #v 1#! more at rank #v ##3#! or better with at least #v 10#!.[AddLocalizationIf( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pb_principle_slots_max'), '(CFixedPoint)4' ), 'te_pb_slot_techs_sentence' )]",
+  "ko": "[concept_power_bloc]의 [concept_power_bloc_principle] 칸이 #v 4#!개일 때 사용할 수 있습니다. 칸은 #v 2#!개로 시작하며, [concept_power_bloc_rank] #v ##5#! 이상이고 [Concept('concept_power_bloc_member', '$concept_power_bloc_members_short|q$')]이 최소 #v 5#!개이면 #v 1#!개, 순위 #v ##3#! 이상이고 최소 #v 10#!개이면 #v 1#!개가 더 늘어납니다.[AddLocalizationIf( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pb_principle_slots_max'), '(CFixedPoint)4' ), 'te_pb_slot_techs_sentence' )]"
+ },
+ "TOOLTIP_LOCKED_PRINCIPLE_SLOT_DURING_FORMATION": {
+  "en": "More [concept_power_bloc_principle] slots will become available as your [concept_power_bloc] achieves a higher [concept_power_bloc_rank] and acquires more [Concept('concept_power_bloc_member','$concept_power_bloc_members_short|q$')].[AddLocalizationIf( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pb_principle_slots_max'), '(CFixedPoint)4' ), 'te_pb_slot_techs_sentence' )]",
+  "ko": "[concept_power_bloc]의 [concept_power_bloc_rank]가 높아지고 [Concept('concept_power_bloc_member','$concept_power_bloc_members_short|q$')]이 늘어나면 더 많은 [concept_power_bloc_principle] 칸이 열립니다.[AddLocalizationIf( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pb_principle_slots_max'), '(CFixedPoint)4' ), 'te_pb_slot_techs_sentence' )]"
+ },
+ "WARGOAL_SUBHEADER_HOLDER_AND_TARGET": {
+  "en": "[WarGoal.GetHolder.GetName][ConcatIfNeitherEmpty(' ', AddLocalizationIf(WarGoal.GetHolder.IsLocalPlayer, 'YOU'))] targeting [WarGoal.GetTarget.GetName][AddLocalizationIf(WarGoal.HoldsArticle, 'TE_WARGOAL_ARTICLE_COMPANY')]",
+  "ko": "[WarGoal.GetTarget.GetName][AddLocalizationIf(WarGoal.HoldsArticle, 'TE_WARGOAL_ARTICLE_COMPANY')] 대상 [WarGoal.GetHolder.GetName][ConcatIfNeitherEmpty(' ', AddLocalizationIf(WarGoal.GetHolder.IsLocalPlayer, 'YOU'))]"
+ },
+ "WAR_GOAL_DRAFT_SUBHEADER_HOLDER_AND_TARGET": {
+  "en": "[WarGoalDraft.GetHolder.GetName][ConcatIfNeitherEmpty(' ', AddLocalizationIf(WarGoalDraft.GetHolder.IsLocalPlayer, 'YOU'))] targeting [WarGoalDraft.GetTarget.GetName][AddLocalizationIf(WarGoalDraft.HoldsArticle, 'TE_WAR_GOAL_DRAFT_ARTICLE_COMPANY')]",
+  "ko": "[WarGoalDraft.GetTarget.GetName][AddLocalizationIf(WarGoalDraft.HoldsArticle, 'TE_WAR_GOAL_DRAFT_ARTICLE_COMPANY')] 대상 [WarGoalDraft.GetHolder.GetName][ConcatIfNeitherEmpty(' ', AddLocalizationIf(WarGoalDraft.GetHolder.IsLocalPlayer, 'YOU'))]"
+ },
+ "academics_desc": {
+  "en": "Researchers, doctors, lawyers and other educated professionals, especially those studying and teaching in academic institutions. Politically, they are at the forefront of the Intelligentsia.",
+  "ko": "연구자, 의사, 변호사를 비롯한 고등 교육을 받은 전문직 종사자들로, 특히 학술 기관에서 연구하고 가르치는 사람들입니다. 정치적으로는 지식인의 선봉에 서 있습니다."
+ },
+ "building_art_academy": {
+  "en": "Creative Industry",
+  "ko": "창작 산업"
+ },
+ "building_chemical_plant": {
+  "en": "Chemical Plants",
+  "ko": "화학 공장"
+ },
+ "building_electrics_industry": {
+  "en": "Wired Telecommunications Industries",
+  "ko": "유선 통신 산업"
+ },
+ "building_synthetics_plant": {
+  "en": "Synthetic Dyes Industries",
+  "ko": "합성 염료 산업"
+ },
+ "coal": {
+  "en": "Energy and Carbon Minerals",
+  "ko": "에너지 및 탄소 광물"
+ },
+ "company_basic_electrics": {
+  "en": "Telecommunications",
+  "ko": "통신"
+ },
+ "company_basic_electrics_dynamic_name_tag_plural": {
+  "en": "Telecommunications",
+  "ko": "통신"
+ },
+ "company_basic_electrics_dynamic_name_tag_singular": {
+  "en": "Telecommunication",
+  "ko": "통신"
+ },
+ "concept_harvest_condition": {
+  "en": "Local Condition",
+  "ko": "지역 환경"
+ },
+ "concept_harvest_condition_desc": {
+  "en": "A $concept_harvest_condition$ is an occurrence that affects a [Concept('concept_country','$concept_country_possessive|q$')] local economy with a variable [Concept('concept_harvest_condition_intensity','$concept_harvest_condition_intensity_short|q$')], duration, and range. It is generally a natural phenomenon and can have either #g positive#! or #r negative#! effects on the [Concept('concept_state','$concept_states|q$')] it affects. $concept_harvest_conditions$ will mostly affect the [concept_throughput] of agricultural [Concept('concept_building','$concept_buildings|q$')], but they can also have an effect on your [Concept('concept_pop','$concept_population|q$')] and $concept_states$ in other ways, such as reducing available [concept_infrastructure].\\n\\n$concept_harvest_conditions$ will often affect $concept_states$ surrounding their #b epicenter#!. In such cases, the [concept_harvest_condition_intensity] will generally decrease as the distance to the #b epicenter#! increases.\\n\\n#title Potential $concept_harvest_conditions$:#!#indent_newline:3 \\n[GetHarvestConditionTypesList]#!",
+  "ko": "$concept_harvest_condition$은 [Concept('concept_harvest_condition_intensity','$concept_harvest_condition_intensity_short|q$')], 지속 기간, 범위가 저마다 다르며 [Concept('concept_country','$concept_country_possessive|q$')] 지역 경제에 영향을 주는 사건입니다. 대체로 자연 현상이며, 영향을 받는 [Concept('concept_state','$concept_states|q$')]에 #g 긍정적#!이거나 #r 부정적#!인 효과를 줄 수 있습니다. $concept_harvest_conditions$은 주로 농업 [Concept('concept_building','$concept_buildings|q$')]의 [concept_throughput]에 영향을 주지만, 이용 가능한 [concept_infrastructure]을 줄이는 등 [Concept('concept_pop','$concept_population|q$')]와 $concept_states$에 다른 방식으로도 영향을 줄 수 있습니다.\\n\\n$concept_harvest_conditions$은 흔히 #b 진원지#! 주변의 $concept_states$에도 영향을 줍니다. 이때 [concept_harvest_condition_intensity]는 일반적으로 #b 진원지#!에서 멀어질수록 낮아집니다.\\n\\n#title 발생 가능한 $concept_harvest_conditions$:#!#indent_newline:3 \\n[GetHarvestConditionTypesList]#!"
+ },
+ "concept_harvest_condition_intensity": {
+  "en": "Intensity",
+  "ko": "강도"
+ },
+ "concept_harvest_conditions": {
+  "en": "Local Conditions",
+  "ko": "지역 환경"
+ },
+ "concept_migration_target_desc": {
+  "en": "A [concept_state] selected as a suitable target for a [concept_mass_migration]. Surrounding $concept_states$ may also see some degree of $concept_immigration$ from a $concept_mass_migration$.\\n\\nTo be $concept_mass_migration_eligible$ for $concept_mass_migrations$ a state needs to be [Concept('concept_incorporated_state', '$concept_incorporated|q$')] and have at least #b [GetDefine('NPops','MASS_MIGRATION_STATE_MIN_MARKET_ACCESS')|0%]#! [concept_market_access]. Additionally, the $concept_state$ cannot already be the target of a different $concept_mass_migration$ and the $concept_country$'s [GetLawGroup('lawgroup_migration').GetName] and [GetLawGroup('lawgroup_citizenship').GetName] [Concept('concept_law', '$concept_laws|q$')] need to allow $concept_migration$ to happen. A harsh [concept_local_climate] makes a state a less likely target.",
+  "ko": "[concept_mass_migration]의 목적지로 적합하다고 선정된 [concept_state]입니다. 주변 $concept_states$에도 $concept_mass_migration$에 따른 $concept_immigration$이 어느 정도 일어날 수 있습니다.\\n\\n주가 $concept_mass_migrations$에 $concept_mass_migration_eligible$하려면 [Concept('concept_incorporated_state', '$concept_incorporated|q$')] 상태여야 하고 [concept_market_access]이 최소 #b [GetDefine('NPops','MASS_MIGRATION_STATE_MIN_MARKET_ACCESS')|0%]#!여야 합니다. 또한 해당 $concept_state$는 이미 다른 $concept_mass_migration$의 목적지가 아니어야 하며, $concept_country$의 [GetLawGroup('lawgroup_migration').GetName] 및 [GetLawGroup('lawgroup_citizenship').GetName] [Concept('concept_law', '$concept_laws|q$')]이 $concept_migration$를 허용해야 합니다. [concept_local_climate]가 혹독한 주는 목적지가 될 가능성이 낮습니다."
+ },
+ "concept_power_bloc_principle_group_desc": {
+  "en": "Groups of five tiers of [Concept('concept_power_bloc_principle','$concept_power_bloc_principles|q$')] that support the same theme.",
+  "ko": "같은 주제를 뒷받침하는 다섯 단계의 [Concept('concept_power_bloc_principle','$concept_power_bloc_principles|q$')] 묶음입니다."
+ },
+ "copper": {
+  "en": "Conductive Metals",
+  "ko": "전도성 금속"
+ },
+ "country_institution_cost_institution_home_affairs_mult": {
+  "en": "@bur![Nbsp][concept_bureaucracy] Cost of [GetInstitutionType('institution_home_affairs').GetName]",
+  "ko": "@bur![Nbsp][GetInstitutionType('institution_home_affairs').GetName]의 [concept_bureaucracy] 비용"
+ },
+ "country_institution_cost_institution_home_affairs_mult_desc": {
+  "en": "An increase or reduction to the @bur![Nbsp][concept_bureaucracy] cost of the [GetInstitutionType('institution_home_affairs').GetName] [concept_institution]",
+  "ko": "[GetInstitutionType('institution_home_affairs').GetName] [concept_institution]의 @bur![Nbsp][concept_bureaucracy] 비용 증감"
+ },
+ "cultural_erasure": {
+  "en": "Latent Hostility",
+  "ko": "잠재적 적대감"
+ },
+ "fertilizer": {
+  "en": "Chemicals",
+  "ko": "화학 제품"
+ },
+ "fine_art": {
+  "en": "Art and Entertainment",
+  "ko": "예술 및 오락"
+ },
+ "fraction_of_country_levels_owned_by_zaibatsu_ge_to_10_tt": {
+  "en": "[Concept('concept_building_level','$concept_building_levels|q$')] owned by the [glossary_zaibatsu] are greater than or equal to [SCOPE.ScriptValue('je_zaibatsu_possible_fraction_threshold')|v%0] of the [ROOT.GetCountry.GetAdjective] $concept_building_levels$ in farms, mines, industry, power and private infrastructure (currently [SCOPE.ScriptValue('fraction_of_country_levels_owned_by_zaibatsu')|v%])",
+  "ko": "[glossary_zaibatsu](이)가 소유한 [Concept('concept_building_level','$concept_building_levels|q$')]가 농장, 광산, 산업, 발전소, 비공용 기반 시설의 [ROOT.GetCountry.GetAdjective] $concept_building_levels$ 중 [SCOPE.ScriptValue('je_zaibatsu_possible_fraction_threshold')|v%0] 이상임 (현재 [SCOPE.ScriptValue('fraction_of_country_levels_owned_by_zaibatsu')|v%])"
+ },
+ "fraction_of_country_levels_owned_by_zaibatsu_ge_to_25_tt": {
+  "en": "[Concept('concept_building_level','$concept_building_levels|q$')] owned by the [glossary_zaibatsu] are greater than or equal to [SCOPE.ScriptValue('je_zaibatsu_complete_fraction_threshold')|v%0] of the [ROOT.GetCountry.GetAdjective] $concept_building_levels$ in farms, mines, industry, power and private infrastructure (currently [SCOPE.ScriptValue('fraction_of_country_levels_owned_by_zaibatsu')|v%])",
+  "ko": "[glossary_zaibatsu](이)가 소유한 [Concept('concept_building_level','$concept_building_levels|q$')]가 농장, 광산, 산업, 발전소, 비공용 기반 시설의 [ROOT.GetCountry.GetAdjective] $concept_building_levels$ 중 [SCOPE.ScriptValue('je_zaibatsu_complete_fraction_threshold')|v%0] 이상임 (현재 [SCOPE.ScriptValue('fraction_of_country_levels_owned_by_zaibatsu')|v%])"
+ },
+ "fraction_of_country_levels_owned_by_zaibatsu_less_than_10_tt": {
+  "en": "[Concept('concept_building_level','$concept_building_levels|q$')] owned by the [glossary_zaibatsu] are less than [SCOPE.ScriptValue('je_zaibatsu_possible_fraction_threshold')|v%0] of the [ROOT.GetCountry.GetAdjective] $concept_building_levels$ in farms, mines, industry, power and private infrastructure (currently [SCOPE.ScriptValue('fraction_of_country_levels_owned_by_zaibatsu')|v%])",
+  "ko": "[glossary_zaibatsu](이)가 소유한 [Concept('concept_building_level','$concept_building_levels|q$')]가 농장, 광산, 산업, 발전소, 비공용 기반 시설의 [ROOT.GetCountry.GetAdjective] $concept_building_levels$ 중 [SCOPE.ScriptValue('je_zaibatsu_possible_fraction_threshold')|v%0] 미만임 (현재 [SCOPE.ScriptValue('fraction_of_country_levels_owned_by_zaibatsu')|v%])"
+ },
+ "glass": {
+  "en": "Glass and Plastics",
+  "ko": "유리 및 플라스틱"
+ },
+ "goods_input_coal_add": {
+  "en": "@coal! $coal$ input",
+  "ko": "@coal! $coal$ 투입량"
+ },
+ "goods_input_coal_add_desc": {
+  "en": "The amount of @coal! $coal$ consumed by buildings",
+  "ko": "건물에서 소비하는 @coal! $coal$의 양"
+ },
+ "goods_input_copper_add": {
+  "en": "@copper! $copper$ input",
+  "ko": "@copper! $copper$ 투입량"
+ },
+ "goods_input_copper_add_desc": {
+  "en": "The amount of @copper! $copper$ consumed by buildings",
+  "ko": "건물에서 소비하는 @copper! $copper$의 양"
+ },
+ "goods_input_fertilizer_add": {
+  "en": "@fertilizer! $fertilizer$ Input",
+  "ko": "@fertilizer! $fertilizer$ 투입량"
+ },
+ "goods_input_fertilizer_add_desc": {
+  "en": "The amount of @fertilizer! $fertilizer$ consumed by buildings",
+  "ko": "건물에서 소비하는 @fertilizer! $fertilizer$의 양"
+ },
+ "goods_input_glass_add": {
+  "en": "@glass! $glass$ input",
+  "ko": "@glass! $glass$ 투입량"
+ },
+ "goods_input_glass_add_desc": {
+  "en": "The amount of @glass! $glass$ consumed by buildings",
+  "ko": "건물에서 소비하는 @glass! $glass$의 양"
+ },
+ "goods_input_iron_add": {
+  "en": "@iron! $iron$ input",
+  "ko": "@iron! $iron$ 투입량"
+ },
+ "goods_input_iron_add_desc": {
+  "en": "The amount of @iron! $iron$ consumed by buildings",
+  "ko": "건물에서 소비하는 @iron! $iron$의 양"
+ },
+ "goods_input_lead_add": {
+  "en": "@lead! $lead$ input",
+  "ko": "@lead! $lead$ 투입량"
+ },
+ "goods_input_lead_add_desc": {
+  "en": "The amount of @lead! $lead$ consumed by buildings",
+  "ko": "건물에서 소비하는 @lead! $lead$의 양"
+ },
+ "goods_input_opium_add": {
+  "en": "@opium! $opium$ input",
+  "ko": "@opium! $opium$ 투입량"
+ },
+ "goods_input_opium_add_desc": {
+  "en": "The amount of @opium! $opium$ consumed by buildings",
+  "ko": "건물에서 소비하는 @opium! $opium$의 양"
+ },
+ "goods_input_radios_add": {
+  "en": "@radios! $radios$ input",
+  "ko": "@radios! $radios$ 투입량"
+ },
+ "goods_input_radios_add_desc": {
+  "en": "The amount of @radios! $radios$ consumed by buildings",
+  "ko": "건물에서 소비하는 @radios! $radios$의 양"
+ },
+ "goods_input_radios_mult": {
+  "en": "@radios![Nbsp]$radios$ input",
+  "ko": "@radios![Nbsp]$radios$ 투입량"
+ },
+ "goods_input_radios_mult_desc": {
+  "en": "The amount of @radios![Nbsp]$radios$ consumed by buildings",
+  "ko": "건물에서 소비하는 @radios![Nbsp]$radios$의 양"
+ },
+ "goods_input_sulfur_add": {
+  "en": "@sulfur! $sulfur$ input",
+  "ko": "@sulfur! $sulfur$ 투입량"
+ },
+ "goods_input_sulfur_add_desc": {
+  "en": "The amount of @sulfur! $sulfur$ consumed by buildings",
+  "ko": "건물에서 소비하는 @sulfur! $sulfur$의 양"
+ },
+ "goods_input_telephones_add": {
+  "en": "@telephones! $telephones$ input",
+  "ko": "@telephones! $telephones$ 투입량"
+ },
+ "goods_input_telephones_add_desc": {
+  "en": "The amount of @telephones! $telephones$ consumed by buildings",
+  "ko": "건물에서 소비하는 @telephones! $telephones$의 양"
+ },
+ "goods_input_transportation_add": {
+  "en": "@transportation! $transportation$ input",
+  "ko": "@transportation! $transportation$ 투입량"
+ },
+ "goods_input_transportation_add_desc": {
+  "en": "The amount of @transportation! $transportation$ consumed by buildings",
+  "ko": "건물에서 소비하는 @transportation! $transportation$의 양"
+ },
+ "goods_output_coal_add": {
+  "en": "@coal! $coal$ output",
+  "ko": "@coal! $coal$ 산출량"
+ },
+ "goods_output_coal_add_desc": {
+  "en": "The amount of @coal! $coal$ produced by buildings",
+  "ko": "건물에서 생산하는 @coal! $coal$의 양"
+ },
+ "goods_output_copper_add": {
+  "en": "@copper! $copper$ output",
+  "ko": "@copper! $copper$ 산출량"
+ },
+ "goods_output_copper_add_desc": {
+  "en": "The amount of @copper! $copper$ produced by buildings",
+  "ko": "건물에서 생산하는 @copper! $copper$의 양"
+ },
+ "goods_output_fertilizer_add": {
+  "en": "@fertilizer! $fertilizer$ Output",
+  "ko": "@fertilizer! $fertilizer$ 산출량"
+ },
+ "goods_output_fertilizer_add_desc": {
+  "en": "The amount of @fertilizer! $fertilizer$ produced by buildings",
+  "ko": "건물에서 생산하는 @fertilizer! $fertilizer$의 양"
+ },
+ "goods_output_fertilizer_mult": {
+  "en": "Building @fertilizer! $fertilizer$ output",
+  "ko": "건물 @fertilizer! $fertilizer$ 산출량"
+ },
+ "goods_output_fertilizer_mult_desc": {
+  "en": "A bonus or penalty to the amount of @fertilizer! $fertilizer$ produced by buildings",
+  "ko": "건물에서 생산하는 @fertilizer! $fertilizer$의 양에 대한 보너스 또는 불이익"
+ },
+ "goods_output_fine_art_add": {
+  "en": "@fine_art! $fine_art$ output",
+  "ko": "@fine_art! $fine_art$ 산출량"
+ },
+ "goods_output_fine_art_add_desc": {
+  "en": "The amount of @fine_art! $fine_art$ produced by buildings",
+  "ko": "건물에서 생산하는 @fine_art! $fine_art$의 양"
+ },
+ "goods_output_fine_art_mult": {
+  "en": "Building @fine_art! $fine_art$ output",
+  "ko": "건물 @fine_art! $fine_art$ 산출량"
+ },
+ "goods_output_fine_art_mult_desc": {
+  "en": "A bonus or penalty to the amount of @fine_art! $fine_art$ produced by buildings",
+  "ko": "건물에서 생산하는 @fine_art! $fine_art$의 양에 대한 보너스 또는 불이익"
+ },
+ "goods_output_glass_add": {
+  "en": "@glass! $glass$ output",
+  "ko": "@glass! $glass$ 산출량"
+ },
+ "goods_output_glass_add_desc": {
+  "en": "The amount of @glass! $glass$ produced by buildings",
+  "ko": "건물에서 생산하는 @glass! $glass$의 양"
+ },
+ "goods_output_iron_add": {
+  "en": "@iron! $iron$ output",
+  "ko": "@iron! $iron$ 산출량"
+ },
+ "goods_output_iron_add_desc": {
+  "en": "The amount of @iron! $iron$ produced by buildings",
+  "ko": "건물에서 생산하는 @iron! $iron$의 양"
+ },
+ "goods_output_lead_add": {
+  "en": "@lead! $lead$ output",
+  "ko": "@lead! $lead$ 산출량"
+ },
+ "goods_output_lead_add_desc": {
+  "en": "The amount of @lead! $lead$ produced by buildings",
+  "ko": "건물에서 생산하는 @lead! $lead$의 양"
+ },
+ "goods_output_opium_add": {
+  "en": "@opium! $opium$ output",
+  "ko": "@opium! $opium$ 산출량"
+ },
+ "goods_output_opium_add_desc": {
+  "en": "The amount of @opium! $opium$ produced by buildings",
+  "ko": "건물에서 생산하는 @opium! $opium$의 양"
+ },
+ "goods_output_radios_add": {
+  "en": "@radios! $radios$ output",
+  "ko": "@radios! $radios$ 산출량"
+ },
+ "goods_output_radios_add_desc": {
+  "en": "The amount of @radios! $radios$ produced by buildings",
+  "ko": "건물에서 생산하는 @radios! $radios$의 양"
+ },
+ "goods_output_radios_mult": {
+  "en": "Building @radios! $radios$ output",
+  "ko": "건물 @radios! $radios$ 산출량"
+ },
+ "goods_output_radios_mult_desc": {
+  "en": "A bonus or penalty to the amount of @radios! $radios$ produced by buildings",
+  "ko": "건물에서 생산하는 @radios! $radios$의 양에 대한 보너스 또는 불이익"
+ },
+ "goods_output_sulfur_add": {
+  "en": "@sulfur! $sulfur$ output",
+  "ko": "@sulfur! $sulfur$ 산출량"
+ },
+ "goods_output_sulfur_add_desc": {
+  "en": "The amount of @sulfur! $sulfur$ produced by buildings",
+  "ko": "건물에서 생산하는 @sulfur! $sulfur$의 양"
+ },
+ "goods_output_telephones_add": {
+  "en": "@telephones! $telephones$ output",
+  "ko": "@telephones! $telephones$ 산출량"
+ },
+ "goods_output_telephones_add_desc": {
+  "en": "The amount of @telephones! $telephones$ produced by buildings",
+  "ko": "건물에서 생산하는 @telephones! $telephones$의 양"
+ },
+ "goods_output_transportation_add": {
+  "en": "@transportation! $transportation$ output",
+  "ko": "@transportation! $transportation$ 산출량"
+ },
+ "goods_output_transportation_add_desc": {
+  "en": "The amount of @transportation! $transportation$ produced by buildings",
+  "ko": "건물에서 생산하는 @transportation! $transportation$의 양"
+ },
+ "institution_health_system": {
+  "en": "Ministry of Health",
+  "ko": "보건부"
+ },
+ "institution_police": {
+  "en": "Ministry of Public Safety",
+  "ko": "공공안전부"
+ },
+ "institution_police_desc": {
+  "en": "The public agencies that police the country or, under [GetLawType('law_private_policing').GetName], license the private firms that do and back them up.",
+  "ko": "국가의 치안을 맡는 공공 기관입니다. [GetLawType('law_private_policing').GetName]에서는 치안을 맡는 민간 회사에 면허를 주고 이를 뒷받침합니다."
+ },
+ "institution_schools": {
+  "en": "Ministry of Education",
+  "ko": "교육부"
+ },
+ "iron": {
+  "en": "Structural Metals",
+  "ko": "구조용 금속"
+ },
+ "law_cultural_exclusion": {
+  "en": "Assimilatory Citizenship",
+  "ko": "동화주의 시민권"
+ },
+ "law_cultural_exclusion_desc": {
+  "en": "The state is open to all who are willing to merge into the national identity. Naturalization is a process of cultural adoption, requiring the abandonment of outside traditions.",
+  "ko": "국가는 국민 정체성에 녹아들 뜻이 있는 모든 사람에게 열려 있습니다. 귀화는 문화를 받아들이는 과정이며, 외래 전통을 버릴 것을 요구합니다."
+ },
+ "law_dedicated_police_desc": {
+  "en": "A national police force of career officers with standardized training and a professional chain of command, paid from the national budget and answerable to the government.",
+  "ko": "표준화된 훈련과 전문적인 지휘 체계를 갖춘 직업 경관들로 이루어진 국가 경찰입니다. 국가 예산으로 급료를 받고 정부에 책임을 집니다."
+ },
+ "law_ethnostate": {
+  "en": "Ancestral Citizenship",
+  "ko": "혈통 시민권"
+ },
+ "law_ethnostate_desc": {
+  "en": "Citizenship is an immutable trait derived from the 'Right of Blood.' Only those of the core ancestral lineage are recognized as legal members of the nation.",
+  "ko": "시민권은 '혈통주의'에서 비롯하는 불변의 속성입니다. 핵심 조상 혈통을 이은 사람만이 국민의 법적 구성원으로 인정받습니다."
+ },
+ "law_local_police_desc": {
+  "en": "Towns and counties raise their own constables and watchmen, paid from local rates and overseen by magistrates and local notables. The force is public, but local elites decide what it does.",
+  "ko": "읍과 군이 지방세로 급료를 주며 자체 순경과 야경꾼을 두고, 치안판사와 지역 유지가 감독합니다. 경찰은 공공 조직이지만 무슨 일을 할지는 지역 엘리트가 정합니다."
+ },
+ "law_militarized_police_desc": {
+  "en": "A national police organized along military lines, with military ranks, equipment and training. It answers to the government as an instrument of its will, which it carries out more effectively and more violently.",
+  "ko": "군대식 계급, 장비, 훈련을 갖추고 군대식으로 편제한 국가 경찰입니다. 정부 의지의 도구로서 정부에 책임을 지며, 그 의지를 더 효과적이고 더 폭력적으로 관철합니다."
+ },
+ "law_multicultural": {
+  "en": "Universal Citizenship",
+  "ko": "보편 시민권"
+ },
+ "law_multicultural_desc": {
+  "en": "Citizenship is a matter of residency and the 'Right of Soil.' Every resident born within the borders is a full member of the nation, regardless of heritage or creed.",
+  "ko": "시민권은 거주와 '출생지주의'의 문제입니다. 국경 안에서 태어난 모든 거주자는 유산이나 신조와 상관없이 국민의 온전한 구성원입니다."
+ },
+ "law_national_supremacy": {
+  "en": "Cultural Citizenship",
+  "ko": "문화 시민권"
+ },
+ "law_national_supremacy_desc": {
+  "en": "Membership in the nation is determined by adherence to its primary spirit. Citizenship is reserved for those who share the language, traditions, and heritage of the dominant culture.",
+  "ko": "국민의 구성원 자격은 그 근본 정신을 따르느냐에 달려 있습니다. 시민권은 지배 문화의 언어, 전통, 유산을 공유하는 사람에게만 주어집니다."
+ },
+ "law_no_police_desc": {
+  "en": "No structured police force exists. Communities, landlords and, in the last resort, the army keep what order there is.",
+  "ko": "조직된 경찰 병력이 없습니다. 공동체와 지주, 그리고 최후의 수단인 군대가 가까스로 질서를 유지합니다."
+ },
+ "law_racial_segregation": {
+  "en": "Racialized Citizenship",
+  "ko": "인종별 시민권"
+ },
+ "law_racial_segregation_desc": {
+  "en": "Citizenship is stratified based on perceived racial or ancestral proximity. Preference is given to specific lineages regardless of their cultural or linguistic adoption.",
+  "ko": "시민권은 인종이나 혈통이 얼마나 가깝다고 여겨지는지에 따라 층층이 나뉩니다. 문화나 언어를 얼마나 받아들였는지와 상관없이 특정 혈통이 우대받습니다."
+ },
+ "law_subjecthood": {
+  "en": "Sovereign Subjecthood",
+  "ko": "주권 신민 체제"
+ },
+ "law_subjecthood_desc": {
+  "en": "The state defines its people foremostly as subjects of a sovereign. Legal identity is tied to local tradition and community loyalty rather than a centralized national status.",
+  "ko": "국가는 국민을 무엇보다 군주의 신민으로 규정합니다. 법적 정체성은 중앙집권적인 국민 지위보다 지역의 전통과 공동체에 대한 충성에 묶여 있습니다."
+ },
+ "lawgroup_policing_desc": {
+  "en": "Who provides ordinary law enforcement, who pays for it, and to whom it answers.",
+  "ko": "누가 일상적인 법 집행을 맡고, 누가 비용을 대며, 누구에게 책임을 지는지를 정합니다."
+ },
+ "lead": {
+  "en": "Base Metals",
+  "ko": "기초 금속"
+ },
+ "movement_royalist_absolutist": {
+  "en": "$movement_royalist_absolutist_short$ Movement",
+  "ko": "$movement_royalist_absolutist_short$ 운동"
+ },
+ "movement_royalist_absolutist_name": {
+  "en": "[COUNTRY.GetCustom('absolutist_or_tsarist_movement')] Movement",
+  "ko": "[COUNTRY.GetCustom('absolutist_or_tsarist_movement')] 운동"
+ },
+ "movement_royalist_constitutional": {
+  "en": "$movement_royalist_constitutional_short$ Movement",
+  "ko": "$movement_royalist_constitutional_short$ 운동"
+ },
+ "movement_royalist_constitutional_name": {
+  "en": "[COUNTRY.GetCustom('royalist_or_tsarist_movement')] Movement",
+  "ko": "[COUNTRY.GetCustom('royalist_or_tsarist_movement')] 운동"
+ },
+ "no_veterancy": {
+  "en": "Recruit",
+  "ko": "신병"
+ },
+ "opium": {
+  "en": "Drugs",
+  "ko": "약물"
+ },
+ "pm_artificial_fertilizers": {
+  "en": "Basic Chemical Production",
+  "ko": "기초 화학 생산"
+ },
+ "pm_film_art": {
+  "en": "Moving Pictures",
+  "ko": "활동사진"
+ },
+ "pm_improved_fertilizer": {
+  "en": "Refined Chemical Processes",
+  "ko": "정밀 화학 공정"
+ },
+ "pm_nitrogen_fixation": {
+  "en": "Synthetic Nitrogen Production",
+  "ko": "합성 질소 생산"
+ },
+ "pm_no_maintenance": {
+  "en": "No Maintenance",
+  "ko": "유지 보수 없음"
+ },
+ "pm_photographic_art": {
+  "en": "Photography",
+  "ko": "사진"
+ },
+ "pmg_fencing": {
+  "en": "Herd Management",
+  "ko": "가축 관리"
+ },
+ "pmg_fertilizer_production": {
+  "en": "Chemicals Production",
+  "ko": "화학 제품 생산"
+ },
+ "pmg_passenger_trains": {
+  "en": "Rolling Stock",
+  "ko": "철도 차량"
+ },
+ "prestige_good_brunn_type_engines": {
+  "en": "High-Performance Engines",
+  "ko": "고성능 엔진"
+ },
+ "prestige_good_generic_fertilizer": {
+  "en": "Specialty Reagents",
+  "ko": "특수 시약"
+ },
+ "prestige_good_generic_opium": {
+  "en": "Potent Formulations",
+  "ko": "고효능 제제"
+ },
+ "prestige_good_radiola_radios": {
+  "en": "Precision Wireless Gear",
+  "ko": "정밀 무선 장비"
+ },
+ "principle_advanced_research_1_desc": {
+  "en": "The bloc cultivates a class of engineers and scientific thinkers, drawing the intelligentsia toward member states.",
+  "ko": "블록이 공학자와 과학 사상가 계급을 길러내어 지식인을 회원국으로 끌어모읍니다."
+ },
+ "principle_advanced_research_2_desc": {
+  "en": "Research output picks up: innovation capacity grows and engineers gain political weight.",
+  "ko": "연구 성과가 늘어납니다. 혁신 역량이 커지고 공학자의 정치적 비중이 높아집니다."
+ },
+ "principle_advanced_research_3_desc": {
+  "en": "Directed research accelerates across all tech trees, with academics gaining visible political influence.",
+  "ko": "모든 기술 계통에서 목표 지향 연구가 빨라지며, 학자가 눈에 띄는 정치적 영향력을 얻습니다."
+ },
+ "radios": {
+  "en": "Wireless Telecommunication Gear",
+  "ko": "무선 통신 장비"
+ },
+ "second_rate_citizen": {
+  "en": "Provisional Acceptance",
+  "ko": "임시 수용"
+ },
+ "setting_free_construction_scaled_player_exemption": {
+  "en": "No Effect",
+  "ko": "효과 없음"
+ },
+ "setting_free_construction_scaled_player_exemption_desc": {
+  "en": "Does nothing in Timeline Extended, which removes the base [concept_construction] this rule scales. Base construction comes from the $rule_free_market_construction_rule$ rule instead: a flat 10 a week with it disabled. With it enabled, construction is bought on the market.",
+  "ko": "Timeline Extended에서는 아무 효과가 없습니다. 이 규칙이 조정하는 기본 [concept_construction]을 모드가 없애기 때문입니다. 기본 건설은 대신 $rule_free_market_construction_rule$ 규칙에서 나옵니다. 해당 규칙을 끄면 주당 10으로 고정되고, 켜면 건설을 시장에서 구매합니다."
+ },
+ "state_building_construction_sector_max_level_add_desc": {
+  "en": "Each point lets a [concept_state] house #v 1,000#! more people before [concept_migration_crowding] cuts its [concept_migration_pull], however little [concept_arable_land] it has. The state's $state_migration_crowding_density_mult$ multiplies these people as it does its land.",
+  "ko": "[concept_arable_land]가 아무리 적어도, 1포인트마다 [concept_migration_crowding]이 [concept_migration_pull]를 깎기 전에 [concept_state]에 #v 1,000#!명이 더 살 수 있습니다. 주의 $state_migration_crowding_density_mult$(은)는 토지와 마찬가지로 이 인원에도 곱해집니다."
+ },
+ "stockpile_navy_requirement_coal_add": {
+  "en": "Navy @coal! $coal$ Consumption",
+  "ko": "해군 @coal! $coal$ 소비"
+ },
+ "stockpile_navy_requirement_coal_add_desc": {
+  "en": "Increases how much @coal! $coal$ the navy consumes",
+  "ko": "해군의 @coal! $coal$ 소비량 증가"
+ },
+ "sulfur": {
+  "en": "Chemical and Industrial Minerals",
+  "ko": "화학 및 산업 광물"
+ },
+ "telephones": {
+  "en": "Wired Telecommunication Gear",
+  "ko": "유선 통신 장비"
+ },
+ "veterancy0": {
+  "en": "Green",
+  "ko": "미숙병"
+ },
+ "veterancy1": {
+  "en": "Regular",
+  "ko": "정규병"
+ },
+ "veterancy2": {
+  "en": "Disciplined",
+  "ko": "규율병"
+ },
+ "veterancy3": {
+  "en": "Hardened",
+  "ko": "단련병"
+ },
+ "veterancy4": {
+  "en": "Seasoned",
+  "ko": "노련병"
+ },
+ "war_goal_treaty_article_type_name": {
+  "en": "Treaty Enforcement",
+  "ko": "조약 강제 이행"
+ }
+}

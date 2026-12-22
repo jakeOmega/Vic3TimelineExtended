@@ -4,8 +4,8 @@
 
 # ---------------------------------------------------------------------------
 # The Labour Associations laws and the labor laws that shape the answers (country scope). § 9.2's table, each
-# checked against the law's modifiers (vanilla_parsed/common/laws.json; the mod adds no law to the group and
-# injects only wage pressure, te_monetary_wage_pressure_injections.txt). Every law of lawgroup_labour_associations
+# checked against the law's modifiers (vanilla_parsed/common/laws.json; the mod injects only wage pressure into those,
+# te_monetary_wage_pressure_injections.txt, and adds Sectoral Bargaining, te_labor_association_laws.txt). Every law of lawgroup_labour_associations
 # is in exactly one of the first three triggers (test_private_actors_workforce.py).
 # ---------------------------------------------------------------------------
 
@@ -22,12 +22,16 @@ te_pa_sb_open_law = {
 }
 
 # Illegal, so done in secret through hired men (§ 9.2). Right to Associate: Trade Unions +10%, radicals from movements
-# -10%, the labor movement's support +10%: the strike is lawful and breaking it is not.
+# -10%, the labor movement's support +10%: the strike is lawful and breaking it is not. Sectoral Bargaining: the same,
+# Trade Unions +15% and radicals from movements -15%.
 te_pa_sb_secret_law = {
-	has_law = law_type:law_right_to_associate
+	OR = {
+		has_law = law_type:law_right_to_associate
+		has_law = law_type:law_sectoral_bargaining
+	}
 }
 
-# Not available (§ 9.2). Corporatized Unions: radicals and loyalists from a change in the standard of living +15%,
+# Not available (§ 9.2). State-Controlled Unions: radicals and loyalists from a change in the standard of living +15%,
 # the radical movements' support -5% each: the state stands between the firm and its workers. Factory Councils:
 # Trade Unions +25%, every private group collectivizable at 0.5, the radical movements +25%: the workers run the works.
 te_pa_sb_barred_law = {
@@ -37,9 +41,14 @@ te_pa_sb_barred_law = {
 	}
 }
 
-# Labor Peace scored at half (§ 9.2: Corporatized Unions).
+# Labor Peace scored at half (§ 9.2: State-Controlled Unions).
 te_pa_labor_half_law = {
 	has_law = law_type:law_corporatized_unions
+}
+
+# Labor Peace scored at three quarters: Sectoral Bargaining settles pay for the whole industry, over the firm's head.
+te_pa_labor_sectoral_law = {
+	has_law = law_type:law_sectoral_bargaining
 }
 
 # No harsh company town can stand (§ 9.2: Factory Councils).
@@ -55,11 +64,12 @@ te_pa_town_harsh_open = {
 }
 
 # A harsh town is held to strength 40 (§ 9.3): Worker Protections (the labor rights law with the minimum wage and the
-# most wage pressure) or Right to Associate.
+# most wage pressure), Right to Associate or Sectoral Bargaining.
 te_pa_town_capped_law = {
 	OR = {
 		has_law = law_type:law_worker_protections
 		has_law = law_type:law_right_to_associate
+		has_law = law_type:law_sectoral_bargaining
 	}
 }
 

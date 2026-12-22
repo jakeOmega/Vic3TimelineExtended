@@ -71,7 +71,7 @@ def _state():
     for side, files in (("game", GAME), ("mod", MOD)):
         for folder, text in files.items():
             (root / side / "common" / folder).mkdir(parents=True)
-            (root / side / "common" / folder / "00_file.txt").write_text(
+            (root / side / "common" / folder / f"00_{side}.txt").write_text(
                 text, encoding="utf-8")
 
     def dirs(side):

@@ -42,6 +42,14 @@ state_skill_command_training_mult = {
 	decimals = 0
 	script_only = yes
 }
+# Adults' own training: added to te_demog_k_sk_adult, the share of a skill's gap adults close each year while their state
+# teaches more than they know. On Adult Education (te_schooling_amendments.txt).
+state_adult_training_add = {
+	color = good
+	percent = yes
+	decimals = 0
+	script_only = yes
+}
 # Skill needed: a production method's rise in what a profession asks (te_demog_sk_prof), carried workforce_scaled in its
 # state_modifiers as the profession's jobs a level x the rise it asks of each worker. The census divides the state's sum by
 # the people employed in the profession. scripts/generators/gen_skill_levels.py writes them.
@@ -169,7 +177,7 @@ state_skill_level_shopkeepers_mult = {
 }
 # Migrants (te_demog_sk_world, te_demog_sk_walk_store; read with modifier: in country scope, once a year): how much more
 # skilled a country's immigrants are than the world's migrants, and its emigrants than the people who stay. On the
-# migration laws and the laws that drive trained people out (owner, 2026-12-21; te_migration_laws.txt,
+# migration laws and the laws that drive trained people out (owner, 2026-12-21; 02_migration.txt,
 # te_migrant_skill_law_injections.txt) and each level of the Migration Controls institution.
 country_migrant_skill_mult = {
 	color = good

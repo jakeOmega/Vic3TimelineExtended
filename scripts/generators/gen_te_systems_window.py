@@ -480,22 +480,41 @@ WIDE_STRIP = [f"minimumsize = {{ {STRIP_WIDTH} -1 }}", f"maximumsize = {{ {STRIP
 # 104.8 wide, but a strip of two at 540 drew each 262 (National Info's
 # Nuclear Weapons and Power Grids, 2026-11-24, seen in game).
 STRIP_FRAME = 2 * 3 + 2 * 5
+# A tab hidden by its game rule therefore widened the rest of its strip
+# (#2039). Side by side, the strips are drawn as cells of a fixed size
+# instead, straight in the row between its two expands: te_tab_cell
+# (te_system_tab_widgets.gui), the slot's two halves filling a widget that
+# hides with its tab. Pinning vanilla's own slots with minimumsize and
+# maximumsize failed in game (2026-11-24): the strip kept its width and spread
+# its tabs. 44 is tab_button's own height (its framesize).
+CELL_HEIGHT = 44
 
 
-def strip_width(tabs: int, per_strip: int = len(SLOTS)) -> int:
-    """The width of a strip that lists `tabs` whose tabs, all showing, are as
-    wide as a full strip's of `per_strip` at STRIP_WIDTH."""
-    return round(STRIP_FRAME + tabs * (STRIP_WIDTH - STRIP_FRAME) / per_strip)
+def cell_width(per_strip: int = len(SLOTS)) -> int:
+    """A cell as wide as a tab of a full strip of `per_strip` at STRIP_WIDTH."""
+    return round((STRIP_WIDTH - STRIP_FRAME) / per_strip)
 
 
-def strip_size(width: int) -> list[str]:
-    return [f"minimumsize = {{ {width} -1 }}", f"maximumsize = {{ {width} -1 }}"]
+def _cells(cells: list[tuple[str, str | None, list[str]]], per_strip: int) -> list[str]:
+    """A strip as fixed cells between two dividers: each tab's key, its strip
+    gate (None: always there) and its slot's overrides, named "cell"."""
+    out = ["te_tab_divider = {}"]
+    for i, (key, gate, slot) in enumerate(cells):
+        out += [f"### {key}", "te_tab_cell = {",
+                f'\tblockoverride "cell_size" {{ size = {{ {cell_width(per_strip)} {CELL_HEIGHT} }} }}']
+        if gate:
+            out.append(f'\tblockoverride "cell_shown" {{ visible = "[{gate}]" }}')
+        # vanilla's input profile defines tab_1 to tab_5 only
+        if i < len(SLOTS):
+            out.append(f'\tblockoverride "cell_input" {{ input_action = "tab_{i + 1}" }}')
+        out += [f"\t{ln}" for ln in slot] + ["}"]
+    return out + ["te_tab_divider = {}"]
 
 
-def _strip(tabs: list[Tab], wide: bool = False, root: str = PLAYER_ROOT) -> list[str]:
+def _strip(tabs: list[Tab], root: str = PLAYER_ROOT) -> list[str]:
     assert len(tabs) <= len(SLOTS_SIX), "te_tab_buttons_six has six slots"
     six = len(tabs) > len(SLOTS)
-    out = [("te_tab_buttons_six" if six else "tab_buttons") + " = {"] + ([f"\t{ln}" for ln in WIDE_STRIP] + [""] if wide else [])
+    out = [("te_tab_buttons_six" if six else "tab_buttons") + " = {"]
     for i, (slot, tab) in enumerate(zip(SLOTS_SIX, tabs)):
         if i:
             out.append("")
@@ -546,8 +565,9 @@ def strips_narrow() -> list[str]:
 
 def strips_wide() -> list[str]:
     out = ["### The full-screen frame's strips: the narrow strips side by side in one",
-           "### centered row, each at its narrow width, so one strip of up to seventeen",
-           "### tabs at their narrow slot widths; then the developer strip.",
+           "### centered row, each tab a cell of its narrow slot's width, so a tab its",
+           "### game rule hides leaves the rest as they were (#2039); then the",
+           "### developer strip.",
            "type te_systems_window_strips_wide = vbox {",
            "\tlayoutpolicy_horizontal = expanding",
            "\tlayoutpolicy_vertical = fixed",
@@ -559,7 +579,9 @@ def strips_wide() -> list[str]:
            "",
            "\t\texpand = {}"]
     for row in sorted({t.row for t in TABS}):
-        out += [f"\t\t{ln}" if ln else "" for ln in _strip([t for t in TABS if t.row == row], wide=True)]
+        tabs = [t for t in TABS if t.row == row]
+        out += [f"\t\t{ln}" for ln in _cells([(t.key, t.strip and rooted(t.strip, PLAYER_ROOT), _slot("cell", t)) for t in tabs],
+                                             max(len(tabs), len(SLOTS)))]
     out += ["\t\texpand = {}", "\t}", ""]
     out += [f"\t{ln}" if ln else "" for ln in _tax_probes_strip(wide=True)]
     return out + ["}"]
@@ -766,7 +788,8 @@ def _sr_own(m: str, inner: list[str], spacing: bool = True) -> list[str]:
     entry's datacontext on a child of the guard (gotcha #29), holding inner."""
     return (["flowcontainer = {",
              "\tusing = te_own_country_only",
-             "\tparentanchor = hcenter",
+             # no anchor: it flows under the overview as that grows (gotcha #52, #2040)
+             "\tminimumsize = { 520 -1 }",
              "\tdirection = vertical",
              "\tignoreinvisible = yes",
              "",
@@ -805,6 +828,9 @@ def _milestone(m: str) -> list[str]:
     own = _sr_own(m, status + [SR_EFFECTS] + SR_OPEN_JOURNAL)
     return ([f"### {m}",
              "te_system_tab_frame = {",
+             # no anchor: the frames stack, and one that grows moves the next down
+             # (gotcha #52, #2040); each is as wide as its header
+             '\tblockoverride "tab_anchor" {}',
              '\tblockoverride "tab_country" {}',
              f'\tvisible = "[{shown(f"te_window_space_race_{m}_sgui", COUNTRY_ROOT)}]"',
              '\tblockoverride "tab_header" {',
@@ -1138,38 +1164,30 @@ def _ni_pops_slot(slot: str) -> list[str]:
 
 
 def ni_strips() -> list[str]:
-    """te_ni_strips: the window's strips side by side in one centered row,
-    one vanilla tab_buttons per five tabs, each at the narrow width (540), as
-    the Timeline Extended window's full-screen frame has them. A last strip
-    of fewer is narrowed to its tabs (strip_width), so they are as wide as
-    the full strips' and the row stays centered on what it draws. That holds
-    while every tab a strip lists shows: the engine shares a strip's width
-    among the tabs it shows, so a tab its game rule hides still widens the
-    others on its strip (four at 131 with the Tax Code rule off, #2039;
-    pinning each tab instead drew no first strip in game, 2026-11-24)."""
+    """te_ni_strips: the tabs five a strip, the strips side by side in one
+    centered row, each tab a cell of a full strip's tab width, as the Timeline
+    Extended window's full-screen frame has them: a tab its game rule hides
+    leaves the rest as wide as they were (#2039)."""
     keys = [NI_FALLBACK] + [t.key for t in ni_tabs()]
     by_key = {t.key: t for t in TABS}
     out = ["### The strips: Pops, then each public tab in NI_ORDER, five a strip, side by",
-           "### side and centered, each at the narrow strip width; a last strip of fewer",
-           "### narrowed to its tabs, so each tab is as wide as a full strip's while every",
-           "### tab its strip lists shows (a tab a game rule hides widens the rest: #2039).",
+           "### side and centered, each tab a cell of one fixed width, so a tab a game",
+           "### rule hides leaves the others as they were (#2039).",
            "type te_ni_strips = hbox {",
            "\tlayoutpolicy_horizontal = expanding",
            "\tlayoutpolicy_vertical = fixed",
            "",
            "\texpand = {}"]
     for i in range(0, len(keys), NI_PER_STRIP):
-        width = strip_width(len(keys[i:i + NI_PER_STRIP]), NI_PER_STRIP)
-        out += ["\ttab_buttons = {"] + [f"\t\t{ln}" for ln in strip_size(width)] + [""]
-        for j, (slot, key) in enumerate(zip(SLOTS, keys[i:i + NI_PER_STRIP])):
-            if j:
-                out.append("")
-            out.append(f"\t\t### {key}")
-            lines = (_ni_pops_slot(slot) if key == NI_FALLBACK
-                     else _slot(slot, by_key[key], COUNTRY_ROOT, NI_STORED, NI_PREFIX, ni_tooltip(by_key[key]),
-                                ni_open_gate(by_key[key])))
-            out += [f"\t\t{ln}" for ln in lines]
-        out.append("\t}")
+        cells = []
+        for key in keys[i:i + NI_PER_STRIP]:
+            if key == NI_FALLBACK:
+                cells.append((key, None, _ni_pops_slot("cell")))
+                continue
+            t = by_key[key]
+            cells.append((key, t.strip and rooted(t.strip, COUNTRY_ROOT),
+                          _slot("cell", t, COUNTRY_ROOT, NI_STORED, NI_PREFIX, ni_tooltip(t), ni_open_gate(t))))
+        out += [f"\t{ln}" for ln in _cells(cells, NI_PER_STRIP)]
     return out + ["\texpand = {}", "}"]
 
 

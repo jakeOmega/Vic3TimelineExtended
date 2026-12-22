@@ -300,8 +300,10 @@ te_pa_st_town_after_month = {
 # A harsh town breeds radicals: this much a year it has stood, up to the most.
 te_pa_p_labor_harsh_per = 5
 te_pa_p_labor_harsh_max = 30
-# Under Corporatized Unions the state stands between firm and workers: the pressure at half (§ 9.2).
+# Under State-Controlled Unions the state stands between firm and workers: the pressure at half (§ 9.2).
 te_pa_p_labor_corporatized = 0.5
+# Under Sectoral Bargaining the industry's agreement settles part of it over the firm's head (issue #632).
+te_pa_p_labor_sectoral = 0.75
 # Arbitrate: the pressure at 0 for this long (§ 9.4).
 te_pa_arb_months = 24
 te_pa_arb_conn = 5
@@ -314,12 +316,17 @@ te_pa_p_labor_harsh = {
 	max = te_pa_p_labor_harsh_max
 	min = 0
 }
-# The pressure's factor: 0 while arbitrated, half under Corporatized Unions, 1 otherwise.
+# The pressure's factor: 0 while arbitrated, half under State-Controlled Unions, three quarters under Sectoral
+# Bargaining, 1 otherwise.
 te_pa_p_labor_factor = {
 	value = 1
 	if = {
 		limit = { owner = { te_pa_labor_half_law = yes } }
 		value = te_pa_p_labor_corporatized
+	}
+	else_if = {
+		limit = { owner = { te_pa_labor_sectoral_law = yes } }
+		value = te_pa_p_labor_sectoral
 	}
 	if = {
 		limit = { te_pa_arbitrated = yes }

@@ -43,6 +43,7 @@ TE_AP_DISP_DRAIN_BASE = 0.06
 TE_AP_DISP_DRAIN_PUBLIC_SCHOOLS = 0.02
 TE_AP_DISP_DRAIN_OTHER_SCHOOLS = 0.01
 TE_AP_DISP_DRAIN_RETRAINING = 0.02
+TE_AP_DISP_DRAIN_ADULT_EDUCATION = 0.02
 # How fast the high-water mark of automated levels follows them down, a month:
 # a building that leaves a robotic method and returns within months displaces
 # almost no one a second time.
@@ -254,12 +255,14 @@ te_ap_disp_inflow_value = {
 }
 
 # The share of the pool that drains each month: TE_AP_DISP_DRAIN_BASE, more
-# under a schools law and while a retraining programme runs. Law and modifier
+# under a schools law, while a retraining programme runs and under the Adult
+# Education amendment (#629). Law and modifier
 # checks only, so the panels may read it.
 te_ap_disp_drain_value = {
 	value = TE_AP_DISP_DRAIN_BASE
 	add = te_ap_disp_drain_schools_value
 	add = te_ap_disp_drain_retraining_value
+	add = te_ap_disp_drain_adult_value
 }
 
 te_ap_disp_drain_schools_value = {
@@ -289,6 +292,18 @@ te_ap_disp_drain_retraining_value = {
 			}
 		}
 		value = TE_AP_DISP_DRAIN_RETRAINING
+	}
+}
+
+te_ap_disp_drain_adult_value = {
+	value = 0
+	if = {
+		limit = {
+			active_law:lawgroup_education_system ?= {
+				has_amendment = amendment_type:amendment_adult_education
+			}
+		}
+		value = TE_AP_DISP_DRAIN_ADULT_EDUCATION
 	}
 }
 

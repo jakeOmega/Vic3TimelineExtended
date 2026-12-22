@@ -1122,7 +1122,25 @@ BODILY_AUTONOMY_STANCES = {
     )},
 }
 
-# --- lawgroup_migration (common/laws/te_migration_laws.txt) ---
+# --- lawgroup_childrens_rights (common/laws/te_childrens_rights_laws.txt) ---
+# Compulsory Secondary Education (#629), for every vanilla ideology with a view on the group. The reformers who only
+# approve of primary school want this more, so that someone asks for the step on; those who already strongly approve
+# of primary school rate the two alike; employers lose two years of workers. The farms lose them too, so Agrarian
+# gets a list of its own (after `modifications`). The mod's own ideologies carry the line in extra_ideologies.txt.
+CHILDRENS_RIGHTS_STANCES = {
+    **{k: "++" for k in (
+        "ideology_reformer", "ideology_humanitarian", "ideology_humanitarian_royalist", "ideology_labor_movement",
+        "ideology_modernizer", "ideology_modernizer_movement_2", "ideology_regenerator", "ideology_egalitarian",
+        "ideology_egalitarian_modern", "ideology_materialist", "ideology_utilitarian_millian",
+        "ideology_utilitarian_leader", "ideology_utilitarian_movement",
+    )},
+    "ideology_oriental_orthodox_patriarch": "+",
+    "ideology_laissez_faire": "-",
+    "ideology_interventionist": "-",
+    "ideology_market_liberal": "--",
+}
+
+# --- lawgroup_migration (common/laws/02_migration.txt) ---
 # The mod's four laws, for the vanilla ideologies that have a view on migration: the base game's three laws keep vanilla's
 # stances, but for the nationalists' on Migration Controls (below). The mod's own ideologies carry the same four lines by hand in extra_ideologies.txt.
 # Border Inspection sits between vanilla's stances on No Migration Controls and Migration Controls, National Quotas
@@ -1263,6 +1281,36 @@ for (_service, _proprietary), _names in _SERVICE_PROPRIETARY.items():
     for _ideology in _names:
         CITIZENSHIP_STANCES[_ideology] += [("law_service_citizenship", _STANCE_CODES[_service]),
                                            ("law_proprietary_citizenship", _STANCE_CODES[_proprietary])]
+
+# --- lawgroup_labour_associations (common/laws/te_labor_association_laws.txt) ---
+# The mod's one law, Sectoral Bargaining, for every vanilla ideology with a view on the group; the base game's six laws
+# keep vanilla's stances. It is the reformist unions' goal, so whoever backs unions within the existing order rates it
+# above Right to Associate: rated level, nobody would ask for it (National Quotas, 2026-12-22). Revolutionaries see a
+# settlement that keeps the owners, corporatists unions free of the state, and the old order and employers a union with a
+# seat at every table. No ideology in extra_ideologies.txt has a view on the group.
+LABOR_ASSOCIATION_STANCES = {
+    **{k: "++" for k in (
+        "ideology_populist", "ideology_labor_movement", "ideology_reformer", "ideology_state_socialist",
+        "ideology_state_socialist_movement",
+    )},
+    # Socialists of every kind, some of whom want more; and those the machine put out of work.
+    **{k: "+" for k in ("ideology_socialist_movement", "ideology_luddite")},
+    **{k: "0" for k in (
+        "ideology_radical", "ideology_radical_movement", "ideology_bonapartist", "ideology_bonapartist_movement",
+        "ideology_modernizer_leader", "ideology_modernizer_movement_1", "ideology_national_liberal_movement",
+        "ideology_anti_communist_movement", "ideology_defensist",
+    )},
+    **{k: "-" for k in (
+        "ideology_communist", "ideology_communist_leader", "ideology_communist_movement", "ideology_vanguardist",
+        "ideology_revolutionary_socialist_movement", "ideology_anarchist", "ideology_anarchist_movement",
+        "ideology_corporatist", "ideology_corporatist_leader", "ideology_corporatist_movement", "ideology_fascist",
+        "ideology_integralist", "ideology_integralist_movement", "ideology_traditionalist",
+        "ideology_traditionalist_minoritarian", "ideology_reactionary", "ideology_legitimist",
+        "ideology_legitimist_movement", "ideology_orleanist", "ideology_orleanist_movement",
+        "ideology_tokugawa_loyalist_movement", "ideology_tokugawa_loyalist_movement_2",
+    )},
+    **{k: "--" for k in ("ideology_individualist", "ideology_market_liberal")},
+}
 
 # --- lawgroup_frontier_ai_control (era 13 spec § 7.1; common/laws/te_frontier_ai_laws.txt) ---
 # Who builds the most capable AI. Every list names all six laws, in file order
@@ -4706,12 +4754,26 @@ for _ideology, _list in BODILY_AUTONOMY_STANCES.items():
     modifications.setdefault(_ideology, {})["lawgroup_bodily_autonomy"] = BODILY_AUTONOMY_LISTS[_list]
 for _ideology, _list in FRONTIER_AI_STANCES.items():
     modifications.setdefault(_ideology, {})["lawgroup_frontier_ai_control"] = FRONTIER_AI_LISTS[_list]
+for _ideology, _code in CHILDRENS_RIGHTS_STANCES.items():
+    modifications.setdefault(_ideology, {})["lawgroup_childrens_rights"] = [
+        ("law_compulsory_secondary_education", _STANCE_CODES[_code])]
+# Agrarian, the Rural Folk's, has no list in the base game: neutral on the laws up to primary school.
+modifications.setdefault("ideology_agrarian", {})["lawgroup_childrens_rights"] = [
+    ("law_child_labor_allowed", "neutral"),
+    ("law_restricted_child_labor", "neutral"),
+    ("law_compulsory_primary_school", "neutral"),
+    ("law_compulsory_secondary_education", "disapprove"),
+]
 for _ideology, _lines in MIGRATION_STANCES.items():
     assert "lawgroup_migration" not in modifications.get(_ideology, {}), _ideology
     modifications.setdefault(_ideology, {})["lawgroup_migration"] = _lines
 for _ideology, _lines in CITIZENSHIP_STANCES.items():
     assert "lawgroup_citizenship" not in modifications.get(_ideology, {}), _ideology
     modifications.setdefault(_ideology, {})["lawgroup_citizenship"] = _lines
+for _ideology, _code in LABOR_ASSOCIATION_STANCES.items():
+    assert "lawgroup_labour_associations" not in modifications.get(_ideology, {}), _ideology
+    modifications.setdefault(_ideology, {})["lawgroup_labour_associations"] = [
+        ("law_sectoral_bargaining", _STANCE_CODES[_code])]
 
 # --- Movement ideologies and the laws no government can leave (#1824, #1832) ---
 # A movement's activism takes MOVEMENT_RADICALISM_FROM_ACTIVE_LAW_STANCE

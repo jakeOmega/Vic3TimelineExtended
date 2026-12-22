@@ -1021,6 +1021,10 @@ ICONS: dict[str, dict[str, dict]] = {
         # Power grids (#1109), on Transit Rights' crates until now.
         # Not household plugs (round 1), nor a spark over a brass fitting, which read as a gas flame (round 2).
         "grid_interconnection_agreement": {"subject": "two thick armoured high-voltage cables, one with a red sheath and one with a blue sheath, joined end to end by a big bolted steel coupling, a jagged bright blue zigzag lightning bolt above the join", "seed": 2},
+        # #546, on Cultural Exchange's and Require UN Membership's icons until rendered (Visa Waiver's tourism row,
+        # gui/te_state_panel_widgets.gui, too).
+        "te_visa_waiver": {"subject": "a small closed dark blue passport booklet with a plain gold band, lying on a brown leather suitcase", "seed": None},
+        "te_un_mission_support": {"subject": "an open wooden crate packed with grain sacks and a small stack of plain gold bars, a pale blue steel helmet resting on top", "seed": None},
         # Solar colonization (#1172), on vanilla's Transfer State until now.
         "te_cede_colony": {"subject": "an open bronze hand holding out a small round grey moon rock with a gold-framed glass dome habitat standing on it", "seed": 1},
         # Global Commons (#1107-#1160): the five basins' leases are one template (test_seabed_leases.py),
@@ -1605,6 +1609,10 @@ ICONS: dict[str, dict[str, dict]] = {
         "law_guest_workers": {"subject": "a worn cardboard suitcase tied with string, a steel miner's helmet resting on top of it", "seed": None},
         "law_selective_immigration": {"subject": "a closed passport lying on a rolled diploma tied with a ribbon", "seed": None},
         "law_national_quotas": {"subject": "an iron turnstile gate standing beside a tall stack of paper tickets", "seed": None},
+        # Children's Rights (a vanilla group): borrows Compulsory Primary School's icon until this is painted.
+        "law_compulsory_secondary_education": {"subject": "a pair of brass drawing compasses and a wooden set square lying on a thick closed geometry textbook", "seed": None},
+        # Labor Associations (a vanilla group): borrows Right to Associate's icon until it is painted.
+        "law_sectoral_bargaining": {"subject": "two fountain pens crossed over one thick bound agreement with a red ribbon marker", "seed": None},
         # Citizenship (a vanilla group): they borrow State Religion's, National Guard's and Wealth Voting's icons
         # until painted.
         "law_confessional_citizenship": {"subject": "a closed prayer book resting on a folded passport, a string of prayer beads looped around both", "seed": None},

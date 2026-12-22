@@ -3180,8 +3180,8 @@ te_mon_mandate_growth_bias = {
 # every count, growth included. At 1.0 the same country averages 5.3% and
 # spends 6% of its months in recession, and the calm-world trade growth was
 # tuned for (warmer and more throughput than price stability) is unchanged
-# (docs/audits/banking_cycle_simulation.md §12). Every AI at war or with
-# scaled_debt >= 0.5 runs this mandate.
+# (docs/audits/banking_cycle_simulation.md §12). Every AI at war with
+# scaled_debt under 0.5 runs this mandate.
 te_mon_mandate_growth_reaction = {
 	value = 1.0
 }

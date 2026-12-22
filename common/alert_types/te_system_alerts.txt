@@ -245,3 +245,26 @@ te_seabed_claims_unused = {
 	type = alert
 	color = green
 }
+
+# ---- Luminaries (luminaries.md) ---------------------------------------------
+# A luminary of ours is Leaving: another country appeals to them more. The one
+# who goes soonest (te_lum_alert, chosen by te_lum_count each month), so nothing
+# here walks a list. No event tells of it (the owner, 2026-12-22).
+te_lum_leaving = {
+	script_context = player_country
+	texture = "gfx/interface/icons/ch_icons/specialty_science.dds"
+
+	valid = {
+		te_lum_on = yes
+		has_variable = te_lum_alert
+		var:te_lum_alert ?= {
+			is_character_alive = yes
+			var:te_lum_state ?= 2
+			has_variable = te_lum_b_c
+		}
+	}
+
+	open_panel = politics|default
+	type = alert
+	color = yellow
+}

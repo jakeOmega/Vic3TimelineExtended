@@ -147,8 +147,8 @@ class PeacePriceTest(unittest.TestCase):
     in secret or a court bars the firm; greyed where none is possible."""
 
     def test_every_labour_associations_law_has_one_place(self):
-        group = vanilla_laws("lawgroup_labour_associations")
-        self.assertEqual(len(group), 6)
+        group = vanilla_laws("lawgroup_labour_associations") | {"law_sectoral_bargaining"}  # the mod's one
+        self.assertEqual(len(group), 7)
         open_, secret, barred = (laws_in("te_pa_sb_open_law"), laws_in("te_pa_sb_secret_law"),
                                  laws_in("te_pa_sb_barred_law"))
         self.assertEqual(open_ | secret | barred, group)
