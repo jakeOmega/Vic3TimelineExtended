@@ -1,0 +1,916 @@
+﻿# Custom religion: the founding (je_create_new_religion; docs/systems/journal_entry_systems.md
+# § "Create New Religion"). Players only, behind the Custom Religion Allowed rule.
+#
+# current_stage, the entry's page: 5 origin, 4 tradition, 1 doctrines, 6 preaching,
+# 2 traits, 3 name, 7 settlement. 1 to 4 keep the numbers the old wizard gave them.
+#
+# te_cr_origin: 1 the ruler's revelation, 2 a prophet, 3 a popular movement,
+# 4 a reform inside the old church, 5 a learned society.
+# te_cr_result: 1 a national church, 2 a plural settlement, 3 reconciliation.
+
+# Country scope. Adds N to a variable that may not exist yet.
+te_cr_add = {
+	if = {
+		limit = { NOT = { has_variable = $VAR$ } }
+		set_variable = { name = $VAR$ value = 0 }
+	}
+	change_variable = { name = $VAR$ add = $N$ }
+}
+
+# Country scope. The origin screen: the pick opens the tradition screen. The old
+# church's tradition is the only one a reform inside it can keep, so a pick made
+# under another origin is dropped.
+te_cr_choose_origin = {
+	hidden_effect = {
+		set_variable = { name = te_cr_origin value = $N$ }
+		set_variable = { name = current_stage value = 4 }
+		set_variable = { name = selected_religion_group value = 0 }
+		remove_variable = custom_religion_christian_selected
+		remove_variable = custom_religion_muslim_selected
+		remove_variable = custom_religion_judaism_selected
+		remove_variable = custom_religion_eastern_selected
+		remove_variable = custom_religion_animist_selected
+		remove_variable = custom_religion_buddhist_selected
+		remove_variable = custom_religion_custom_selected
+	}
+}
+
+# Country scope. What a doctrine does once it is committed to: its supporters and
+# opponents, its movement, and how well it fits the origin. FAV and A1 to A3 are the
+# origins that favor it and that it sits awkwardly with (0 for none).
+te_cr_commit_doctrine = {
+	if = {
+		limit = { has_variable = custom_religion_ideology_$D$_selected }
+		te_cr_add = { VAR = te_cr_ap_$LIKE$ N = 2 }
+		te_cr_add = { VAR = te_cr_ap_$HATE$ N = -2 }
+		te_cr_add = { VAR = te_cr_mv_$MV$ N = 1 }
+		if = {
+			limit = { te_cr_origin_is = { N = $FAV$ } }
+			te_cr_add = { VAR = te_cr_fit N = 0.5 }
+		}
+		if = {
+			limit = { te_cr_origin_is_one_of = { A1 = $A1$ A2 = $A2$ A3 = $A3$ } }
+			te_cr_add = { VAR = te_cr_fit N = -1 }
+			te_cr_add = { VAR = te_cr_ap_$HATE$ N = -2 }
+			te_cr_add = { VAR = te_cr_awkward N = 1 }
+			set_variable = te_cr_awk_$D$
+		}
+	}
+}
+
+# Country scope. A council makes one awkward doctrine ordinary: the first it finds.
+te_cr_ease_doctrine = {
+	if = {
+		limit = {
+			has_variable = te_cr_awk_$D$
+			NOT = { has_variable = te_cr_council_done }
+		}
+		remove_variable = te_cr_awk_$D$
+		te_cr_add = { VAR = te_cr_fit N = 1 }
+		te_cr_add = { VAR = te_cr_ap_$HATE$ N = 2 }
+		te_cr_add = { VAR = te_cr_awkward N = -1 }
+		set_variable = te_cr_council_done
+	}
+}
+
+te_cr_hold_council = {
+	te_cr_add = { VAR = te_cr_ready N = -10 }
+	te_cr_ease_doctrine = { D = traditionalist_economy HATE = industrialists }
+	te_cr_ease_doctrine = { D = socialist_economy HATE = industrialists }
+	te_cr_ease_doctrine = { D = imperial_cult_economy HATE = trade_unions }
+	te_cr_ease_doctrine = { D = traditionalist_society HATE = intelligentsia }
+	te_cr_ease_doctrine = { D = inclusive_society HATE = petty_bourgeoisie }
+	te_cr_ease_doctrine = { D = totalitarian_society HATE = intelligentsia }
+	te_cr_ease_doctrine = { D = imperial_cult_society HATE = intelligentsia }
+	te_cr_ease_doctrine = { D = aristocratic_governance HATE = trade_unions }
+	te_cr_ease_doctrine = { D = technocratic_governance HATE = landowners }
+	te_cr_ease_doctrine = { D = republican_governance HATE = landowners }
+	te_cr_ease_doctrine = { D = corporate_governance HATE = trade_unions }
+	te_cr_ease_doctrine = { D = imperial_cult_governance HATE = intelligentsia }
+	te_cr_ease_doctrine = { D = theocratic_governance HATE = intelligentsia }
+	remove_variable = te_cr_council_done
+}
+
+# Country scope. The doctrines are committed to: preaching starts, and what they
+# cost and give runs until the faith is settled (the entry's scaling modifiers).
+te_cr_begin_preaching = {
+	set_variable = { name = te_cr_ready value = 0 }
+	set_variable = { name = current_stage value = 6 }
+	set_variable = te_cr_committed
+	set_variable = { name = te_cr_old_faith value = religion }
+	if = {
+		limit = { te_cr_tradition_matches = yes }
+		set_variable = te_cr_same_tradition
+	}
+	te_cr_commit_doctrine = { D = traditionalist_economy LIKE = landowners HATE = industrialists MV = reactionary FAV = 4 A1 = 5 A2 = 0 A3 = 0 }
+	te_cr_commit_doctrine = { D = free_market_economy LIKE = industrialists HATE = trade_unions MV = liberal FAV = 0 A1 = 0 A2 = 0 A3 = 0 }
+	te_cr_commit_doctrine = { D = socialist_economy LIKE = trade_unions HATE = industrialists MV = socialist FAV = 0 A1 = 4 A2 = 0 A3 = 0 }
+	te_cr_commit_doctrine = { D = social_democratic_economy LIKE = trade_unions HATE = landowners MV = labor FAV = 3 A1 = 0 A2 = 0 A3 = 0 }
+	te_cr_commit_doctrine = { D = imperial_cult_economy LIKE = landowners HATE = trade_unions MV = royalist_absolutist FAV = 1 A1 = 3 A2 = 0 A3 = 0 }
+	te_cr_commit_doctrine = { D = theocratic_economy LIKE = rural_folk HATE = industrialists MV = religious_majority FAV = 2 A1 = 0 A2 = 0 A3 = 0 }
+	te_cr_commit_doctrine = { D = traditionalist_society LIKE = rural_folk HATE = intelligentsia MV = reactionary FAV = 4 A1 = 5 A2 = 0 A3 = 0 }
+	te_cr_commit_doctrine = { D = inclusive_society LIKE = intelligentsia HATE = petty_bourgeoisie MV = minority_rights FAV = 3 A1 = 1 A2 = 0 A3 = 0 }
+	te_cr_commit_doctrine = { D = totalitarian_society LIKE = armed_forces HATE = intelligentsia MV = fascist FAV = 1 A1 = 3 A2 = 0 A3 = 0 }
+	te_cr_commit_doctrine = { D = meritocratic_society LIKE = intelligentsia HATE = landowners MV = positivist FAV = 5 A1 = 0 A2 = 0 A3 = 0 }
+	te_cr_commit_doctrine = { D = imperial_cult_society LIKE = landowners HATE = intelligentsia MV = royalist_absolutist FAV = 1 A1 = 3 A2 = 0 A3 = 0 }
+	te_cr_commit_doctrine = { D = theocratic_society LIKE = rural_folk HATE = intelligentsia MV = religious_majority FAV = 2 A1 = 0 A2 = 0 A3 = 0 }
+	te_cr_commit_doctrine = { D = aristocratic_governance LIKE = landowners HATE = trade_unions MV = royalist_absolutist FAV = 1 A1 = 3 A2 = 0 A3 = 0 }
+	te_cr_commit_doctrine = { D = technocratic_governance LIKE = intelligentsia HATE = landowners MV = positivist FAV = 5 A1 = 2 A2 = 0 A3 = 0 }
+	te_cr_commit_doctrine = { D = republican_governance LIKE = petty_bourgeoisie HATE = landowners MV = radical FAV = 3 A1 = 1 A2 = 0 A3 = 0 }
+	te_cr_commit_doctrine = { D = corporate_governance LIKE = industrialists HATE = trade_unions MV = utilitarian FAV = 0 A1 = 2 A2 = 3 A3 = 4 }
+	te_cr_commit_doctrine = { D = imperial_cult_governance LIKE = armed_forces HATE = intelligentsia MV = royalist_absolutist FAV = 1 A1 = 3 A2 = 0 A3 = 0 }
+	te_cr_commit_doctrine = { D = theocratic_governance LIKE = rural_folk HATE = intelligentsia MV = religious_majority FAV = 2 A1 = 5 A2 = 0 A3 = 0 }
+	te_cr_commit_doctrine = { D = pacifist_outlook LIKE = trade_unions HATE = armed_forces MV = anti_war FAV = 3 A1 = 0 A2 = 0 A3 = 0 }
+	te_cr_commit_doctrine = { D = militarist_outlook LIKE = armed_forces HATE = intelligentsia MV = fascist FAV = 0 A1 = 0 A2 = 0 A3 = 0 }
+	te_cr_commit_doctrine = { D = isolationist_outlook LIKE = rural_folk HATE = industrialists MV = reactionary FAV = 0 A1 = 0 A2 = 0 A3 = 0 }
+	te_cr_commit_doctrine = { D = exploitative_outlook LIKE = industrialists HATE = intelligentsia MV = utilitarian FAV = 0 A1 = 0 A2 = 0 A3 = 0 }
+	te_cr_commit_doctrine = { D = imperialist_outlook LIKE = armed_forces HATE = trade_unions MV = cultural_majority FAV = 0 A1 = 0 A2 = 0 A3 = 0 }
+	te_cr_commit_doctrine = { D = theocratic_outlook LIKE = rural_folk HATE = intelligentsia MV = religious_majority FAV = 2 A1 = 0 A2 = 0 A3 = 0 }
+	if = {
+		limit = { te_cr_origin_is = { N = 1 } }
+		ruler ?= { set_variable = te_cr_founder }
+	}
+	if = {
+		limit = {
+			te_cr_origin_is = { N = 2 }
+			te_cr_has_prophet = no
+		}
+		random_list = {
+			1 = { te_cr_create_prophet = { IDEOLOGY = ideology_theocrat } }
+			1 = { te_cr_create_prophet = { IDEOLOGY = ideology_traditionalist } }
+			1 = { te_cr_create_prophet = { IDEOLOGY = ideology_reformer } }
+		}
+	}
+	if = {
+		limit = { te_cr_origin_is = { N = 4 } }
+		te_cr_record_devout = yes
+		te_cr_put_forward = yes
+	}
+	if = {
+		limit = { te_cr_origin_is = { N = 5 } }
+		te_cr_add = { VAR = te_cr_ap_intelligentsia N = 2 }
+	}
+}
+
+te_cr_create_prophet = {
+	create_character = {
+		culture = primary_culture
+		is_agitator = yes
+		interest_group = ig:ig_devout
+		ideology = $IDEOLOGY$
+		traits = { charismatic }
+		on_created = {
+			set_variable = te_cr_prophet
+			add_modifier = { name = te_cr_prophet_renown }
+		}
+	}
+}
+
+# Country scope. The Devout's ideologies before the break, for the one a reform
+# keeps and for a reconciliation, which gives them all back.
+te_cr_record_ideology = {
+	if = {
+		limit = { ig:ig_devout ?= { has_ideology = ideology:ideology_$I$ } }
+		set_variable = te_cr_had_$I$
+	}
+	else_if = {
+		limit = { has_variable = te_cr_had_$I$ }
+		remove_variable = te_cr_had_$I$
+	}
+}
+
+te_cr_record_devout = {
+	te_cr_record_ideology = { I = pious }
+	te_cr_record_ideology = { I = moralist }
+	te_cr_record_ideology = { I = patriarchal }
+	te_cr_record_ideology = { I = corporatist }
+	te_cr_record_ideology = { I = laissez_faire }
+	te_cr_record_ideology = { I = buddhist_moralist }
+	te_cr_record_ideology = { I = shinto_moralist }
+	te_cr_record_ideology = { I = hindu_moralist }
+	te_cr_record_ideology = { I = hindu_moralist_british_india }
+	te_cr_record_ideology = { I = sikh_moralist }
+	te_cr_record_ideology = { I = papal_moralist }
+	te_cr_record_ideology = { I = montenegrin_moralist }
+	te_cr_record_ideology = { I = confucian }
+	te_cr_record_ideology = { I = orthodox_patriarch }
+	te_cr_record_ideology = { I = russian_patriarch }
+	te_cr_record_ideology = { I = oriental_orthodox_patriarch }
+	te_cr_record_ideology = { I = ibadi_shura }
+	te_cr_record_ideology = { I = ibadi_imamate }
+	te_cr_record_ideology = { I = islamic_inheritance }
+}
+
+te_cr_restore_ideology = {
+	if = {
+		limit = { has_variable = te_cr_had_$I$ }
+		ig:ig_devout ?= { add_ideology = ideology_$I$ }
+	}
+}
+
+# Country scope. The clergy put one of their old ideologies forward at random, never
+# the one that stands. te_cr_keep_<ideology> marks it. Holding only one, they keep it.
+te_cr_put_forward = {
+	random_list = {
+		0 = {
+			modifier = {
+				add = 10
+				has_variable = te_cr_had_pious
+				NOT = { has_variable = te_cr_keep_pious }
+			}
+			te_cr_mark_kept = { I = pious }
+		}
+		0 = {
+			modifier = {
+				add = 10
+				has_variable = te_cr_had_moralist
+				NOT = { has_variable = te_cr_keep_moralist }
+			}
+			te_cr_mark_kept = { I = moralist }
+		}
+		0 = {
+			modifier = {
+				add = 10
+				has_variable = te_cr_had_patriarchal
+				NOT = { has_variable = te_cr_keep_patriarchal }
+			}
+			te_cr_mark_kept = { I = patriarchal }
+		}
+		0 = {
+			modifier = {
+				add = 10
+				has_variable = te_cr_had_corporatist
+				NOT = { has_variable = te_cr_keep_corporatist }
+			}
+			te_cr_mark_kept = { I = corporatist }
+		}
+		0 = {
+			modifier = {
+				add = 10
+				has_variable = te_cr_had_laissez_faire
+				NOT = { has_variable = te_cr_keep_laissez_faire }
+			}
+			te_cr_mark_kept = { I = laissez_faire }
+		}
+		0 = {
+			modifier = {
+				add = 10
+				has_variable = te_cr_had_buddhist_moralist
+				NOT = { has_variable = te_cr_keep_buddhist_moralist }
+			}
+			te_cr_mark_kept = { I = buddhist_moralist }
+		}
+		0 = {
+			modifier = {
+				add = 10
+				has_variable = te_cr_had_shinto_moralist
+				NOT = { has_variable = te_cr_keep_shinto_moralist }
+			}
+			te_cr_mark_kept = { I = shinto_moralist }
+		}
+		0 = {
+			modifier = {
+				add = 10
+				has_variable = te_cr_had_hindu_moralist
+				NOT = { has_variable = te_cr_keep_hindu_moralist }
+			}
+			te_cr_mark_kept = { I = hindu_moralist }
+		}
+		0 = {
+			modifier = {
+				add = 10
+				has_variable = te_cr_had_hindu_moralist_british_india
+				NOT = { has_variable = te_cr_keep_hindu_moralist_british_india }
+			}
+			te_cr_mark_kept = { I = hindu_moralist_british_india }
+		}
+		0 = {
+			modifier = {
+				add = 10
+				has_variable = te_cr_had_sikh_moralist
+				NOT = { has_variable = te_cr_keep_sikh_moralist }
+			}
+			te_cr_mark_kept = { I = sikh_moralist }
+		}
+		0 = {
+			modifier = {
+				add = 10
+				has_variable = te_cr_had_papal_moralist
+				NOT = { has_variable = te_cr_keep_papal_moralist }
+			}
+			te_cr_mark_kept = { I = papal_moralist }
+		}
+		0 = {
+			modifier = {
+				add = 10
+				has_variable = te_cr_had_montenegrin_moralist
+				NOT = { has_variable = te_cr_keep_montenegrin_moralist }
+			}
+			te_cr_mark_kept = { I = montenegrin_moralist }
+		}
+		0 = {
+			modifier = {
+				add = 10
+				has_variable = te_cr_had_confucian
+				NOT = { has_variable = te_cr_keep_confucian }
+			}
+			te_cr_mark_kept = { I = confucian }
+		}
+		0 = {
+			modifier = {
+				add = 10
+				has_variable = te_cr_had_orthodox_patriarch
+				NOT = { has_variable = te_cr_keep_orthodox_patriarch }
+			}
+			te_cr_mark_kept = { I = orthodox_patriarch }
+		}
+		0 = {
+			modifier = {
+				add = 10
+				has_variable = te_cr_had_russian_patriarch
+				NOT = { has_variable = te_cr_keep_russian_patriarch }
+			}
+			te_cr_mark_kept = { I = russian_patriarch }
+		}
+		0 = {
+			modifier = {
+				add = 10
+				has_variable = te_cr_had_oriental_orthodox_patriarch
+				NOT = { has_variable = te_cr_keep_oriental_orthodox_patriarch }
+			}
+			te_cr_mark_kept = { I = oriental_orthodox_patriarch }
+		}
+		0 = {
+			modifier = {
+				add = 10
+				has_variable = te_cr_had_ibadi_shura
+				NOT = { has_variable = te_cr_keep_ibadi_shura }
+			}
+			te_cr_mark_kept = { I = ibadi_shura }
+		}
+		0 = {
+			modifier = {
+				add = 10
+				has_variable = te_cr_had_ibadi_imamate
+				NOT = { has_variable = te_cr_keep_ibadi_imamate }
+			}
+			te_cr_mark_kept = { I = ibadi_imamate }
+		}
+		0 = {
+			modifier = {
+				add = 10
+				has_variable = te_cr_had_islamic_inheritance
+				NOT = { has_variable = te_cr_keep_islamic_inheritance }
+			}
+			te_cr_mark_kept = { I = islamic_inheritance }
+		}
+	}
+}
+
+te_cr_mark_kept = {
+	te_cr_clear_kept = yes
+	set_variable = te_cr_keep_$I$
+}
+
+te_cr_clear_kept = {
+	remove_variable = te_cr_keep_pious
+	remove_variable = te_cr_keep_moralist
+	remove_variable = te_cr_keep_patriarchal
+	remove_variable = te_cr_keep_corporatist
+	remove_variable = te_cr_keep_laissez_faire
+	remove_variable = te_cr_keep_buddhist_moralist
+	remove_variable = te_cr_keep_shinto_moralist
+	remove_variable = te_cr_keep_hindu_moralist
+	remove_variable = te_cr_keep_hindu_moralist_british_india
+	remove_variable = te_cr_keep_sikh_moralist
+	remove_variable = te_cr_keep_papal_moralist
+	remove_variable = te_cr_keep_montenegrin_moralist
+	remove_variable = te_cr_keep_confucian
+	remove_variable = te_cr_keep_orthodox_patriarch
+	remove_variable = te_cr_keep_russian_patriarch
+	remove_variable = te_cr_keep_oriental_orthodox_patriarch
+	remove_variable = te_cr_keep_ibadi_shura
+	remove_variable = te_cr_keep_ibadi_imamate
+	remove_variable = te_cr_keep_islamic_inheritance
+}
+
+te_cr_keep_ideology = {
+	if = {
+		limit = {
+			te_cr_origin_is = { N = 4 }
+			has_variable = te_cr_keep_$I$
+		}
+		ig:ig_devout ?= { add_ideology = ideology_$I$ }
+	}
+}
+
+# Country scope. The Devout's leader and agitators leave with the old church. The
+# prophet takes the leader's place first, so the group is never without one.
+te_cr_break_with_clergy = {
+	ig:ig_devout ?= {
+		leader ?= { save_scope_as = te_cr_old_leader }
+	}
+	random_scope_character = {
+		limit = {
+			has_variable = te_cr_prophet
+			ROOT = { te_cr_origin_is = { N = 2 } }
+		}
+		set_as_interest_group_leader = yes
+	}
+	if = {
+		limit = { NOT = { te_cr_origin_is = { N = 4 } } }
+		every_scope_character = {
+			# The throne and the commands stay filled (#2882), and so does the prophet.
+			limit = {
+				interest_group = ROOT.ig:ig_devout
+				OR = {
+					AND = {
+						exists = scope:te_cr_old_leader
+						this = scope:te_cr_old_leader
+					}
+					has_role_of_type = agitator
+				}
+				NOR = {
+					is_ruler_of_own_country = yes
+					is_heir_of_own_country = yes
+					has_role_of_type = general
+					has_role_of_type = admiral
+					has_variable = te_cr_prophet
+				}
+			}
+			exile_character = yes
+		}
+	}
+}
+
+# Country scope, monthly while the faith is preached. The bar is set from the
+# variable each week, by the entry.
+te_cr_preach_month = {
+	change_variable = { name = te_cr_ready add = te_cr_preach_rate }
+	clamp_variable = { name = te_cr_ready min = 0 max = 100 }
+	# The visionary is gone: their successor decides (te_custom_religion.1)
+	if = {
+		limit = {
+			te_cr_origin_is = { N = 1 }
+			exists = ruler
+			ruler = { NOT = { has_variable = te_cr_founder } }
+		}
+		ruler = { set_variable = te_cr_founder }
+		trigger_event = { id = te_custom_religion.1 }
+	}
+	# The prophet is dead or in exile: a martyr
+	else_if = {
+		limit = {
+			te_cr_origin_is = { N = 2 }
+			te_cr_has_prophet = no
+			NOT = { has_variable = te_cr_martyr }
+		}
+		set_variable = te_cr_martyr
+		trigger_event = { id = te_custom_religion.2 }
+	}
+	else_if = {
+		limit = {
+			var:te_cr_ready >= 100
+			NOT = { has_variable = te_cr_ready_told }
+		}
+		set_variable = te_cr_ready_told
+		trigger_event = { id = te_custom_religion.3 }
+	}
+}
+
+# Country scope, ROOT the country, monthly while the faith settles. Conversion runs
+# once a quarter, three months' worth at a time: fewer, larger moves split fewer pops.
+te_cr_settle_month = {
+	te_cr_add = { VAR = te_cr_months N = 1 }
+	if = {
+		limit = { var:te_cr_months >= 3 }
+		set_variable = { name = te_cr_months value = 0 }
+		set_variable = { name = te_cr_step value = te_cr_convert_quarter }
+		if = {
+			limit = { var:te_cr_step < 0.875 }
+			te_cr_convert_states = { SHARE = 0.0075 }
+		}
+		else_if = {
+			limit = { var:te_cr_step < 1.125 }
+			te_cr_convert_states = { SHARE = 0.01 }
+		}
+		else_if = {
+			limit = { var:te_cr_step < 1.375 }
+			te_cr_convert_states = { SHARE = 0.0125 }
+		}
+		else_if = {
+			limit = { var:te_cr_step < 1.625 }
+			te_cr_convert_states = { SHARE = 0.015 }
+		}
+		else_if = {
+			limit = { var:te_cr_step < 1.875 }
+			te_cr_convert_states = { SHARE = 0.0175 }
+		}
+		else_if = {
+			limit = { var:te_cr_step < 2.125 }
+			te_cr_convert_states = { SHARE = 0.02 }
+		}
+		else_if = {
+			limit = { var:te_cr_step < 2.375 }
+			te_cr_convert_states = { SHARE = 0.0225 }
+		}
+		else_if = {
+			limit = { var:te_cr_step < 2.625 }
+			te_cr_convert_states = { SHARE = 0.025 }
+		}
+		else_if = {
+			limit = { var:te_cr_step < 2.875 }
+			te_cr_convert_states = { SHARE = 0.0275 }
+		}
+		else_if = {
+			limit = { var:te_cr_step < 3.125 }
+			te_cr_convert_states = { SHARE = 0.03 }
+		}
+		else_if = {
+			limit = { var:te_cr_step < 3.375 }
+			te_cr_convert_states = { SHARE = 0.0325 }
+		}
+		else_if = {
+			limit = { var:te_cr_step < 3.625 }
+			te_cr_convert_states = { SHARE = 0.035 }
+		}
+		else = { te_cr_convert_states = { SHARE = 0.0375 } }
+	}
+	te_cr_count_followers = yes
+}
+
+# SHARE is a literal: every use of convert_population seen gives it one, and a named
+# value may read as 0.
+te_cr_convert_states = {
+	every_scope_state = {
+		limit = { is_incorporated = yes }
+		convert_population = { target = ROOT.religion value = $SHARE$ }
+	}
+}
+
+te_cr_count_followers = {
+	set_variable = { name = te_cr_following value = te_cr_following_now }
+}
+
+# Country scope. The one place the founding's lasting modifiers come and go: at the
+# break, at each ending, on a new ruler, yearly, and for a revolution's winner, who
+# inherits the variables but no modifiers.
+te_cr_refresh_standing = {
+	if = {
+		limit = { te_cr_founder_reigns = yes }
+		if = {
+			limit = { NOT = { has_modifier = te_cr_revelation } }
+			add_modifier = { name = te_cr_revelation }
+		}
+	}
+	else_if = {
+		limit = { has_modifier = te_cr_revelation }
+		remove_modifier = te_cr_revelation
+	}
+	if = {
+		limit = { te_cr_stands_settled = { RESULT = 1 } }
+		if = {
+			limit = { NOT = { has_modifier = te_cr_national_church } }
+			add_modifier = { name = te_cr_national_church }
+		}
+	}
+	else_if = {
+		limit = { has_modifier = te_cr_national_church }
+		remove_modifier = te_cr_national_church
+	}
+	if = {
+		limit = { te_cr_stands_settled = { RESULT = 2 } }
+		if = {
+			limit = { NOT = { has_modifier = te_cr_plural_settlement } }
+			add_modifier = { name = te_cr_plural_settlement }
+		}
+	}
+	else_if = {
+		limit = { has_modifier = te_cr_plural_settlement }
+		remove_modifier = te_cr_plural_settlement
+	}
+	if = {
+		limit = {
+			te_cr_origin_is = { N = 3 }
+			OR = {
+				te_cr_stands_settled = { RESULT = 1 }
+				te_cr_stands_settled = { RESULT = 2 }
+			}
+		}
+		if = {
+			limit = { NOT = { has_modifier = te_cr_peoples_church } }
+			add_modifier = { name = te_cr_peoples_church }
+		}
+	}
+	else_if = {
+		limit = { has_modifier = te_cr_peoples_church }
+		remove_modifier = te_cr_peoples_church
+	}
+}
+
+# Country scope. The commitment ends: its approval, its movements and its fit go.
+te_cr_clear_commitment = {
+	remove_variable = te_cr_committed
+	remove_variable = te_cr_ready
+	remove_variable = te_cr_ready_told
+	remove_variable = te_cr_martyr
+	remove_variable = te_cr_same_tradition
+	remove_variable = te_cr_fit
+	remove_variable = te_cr_awkward
+	remove_variable = te_cr_months
+	remove_variable = te_cr_step
+	te_cr_clear_kept = yes
+	remove_variable = te_cr_ap_landowners
+	remove_variable = te_cr_ap_industrialists
+	remove_variable = te_cr_ap_trade_unions
+	remove_variable = te_cr_ap_intelligentsia
+	remove_variable = te_cr_ap_armed_forces
+	remove_variable = te_cr_ap_petty_bourgeoisie
+	remove_variable = te_cr_ap_rural_folk
+	remove_variable = te_cr_mv_anti_war
+	remove_variable = te_cr_mv_cultural_majority
+	remove_variable = te_cr_mv_fascist
+	remove_variable = te_cr_mv_labor
+	remove_variable = te_cr_mv_liberal
+	remove_variable = te_cr_mv_minority_rights
+	remove_variable = te_cr_mv_positivist
+	remove_variable = te_cr_mv_radical
+	remove_variable = te_cr_mv_reactionary
+	remove_variable = te_cr_mv_religious_majority
+	remove_variable = te_cr_mv_royalist_absolutist
+	remove_variable = te_cr_mv_socialist
+	remove_variable = te_cr_mv_utilitarian
+	remove_variable = te_cr_awk_traditionalist_economy
+	remove_variable = te_cr_awk_socialist_economy
+	remove_variable = te_cr_awk_imperial_cult_economy
+	remove_variable = te_cr_awk_traditionalist_society
+	remove_variable = te_cr_awk_inclusive_society
+	remove_variable = te_cr_awk_totalitarian_society
+	remove_variable = te_cr_awk_imperial_cult_society
+	remove_variable = te_cr_awk_aristocratic_governance
+	remove_variable = te_cr_awk_technocratic_governance
+	remove_variable = te_cr_awk_republican_governance
+	remove_variable = te_cr_awk_corporate_governance
+	remove_variable = te_cr_awk_imperial_cult_governance
+	remove_variable = te_cr_awk_theocratic_governance
+}
+
+# Country scope. Preaching is given up: back to the origin screen, Readiness lost.
+# The traits go too, since each belongs to a doctrine that may now change.
+te_cr_abandon = {
+	te_cr_clear_commitment = yes
+	set_variable = { name = current_stage value = 5 }
+	set_variable = { name = selected_traits value = 0 }
+	remove_variable = custom_religion_trait_traditionalist_loyal_selected
+	remove_variable = custom_religion_trait_traditionalist_happy_selected
+	remove_variable = custom_religion_trait_traditionalist_unhappy_selected
+	remove_variable = custom_religion_trait_market_liberal_loyal_selected
+	remove_variable = custom_religion_trait_market_liberal_happy_selected
+	remove_variable = custom_religion_trait_market_liberal_unhappy_selected
+	remove_variable = custom_religion_trait_social_democrat_loyal_selected
+	remove_variable = custom_religion_trait_social_democrat_happy_selected
+	remove_variable = custom_religion_trait_social_democrat_unhappy_selected
+	remove_variable = custom_religion_trait_totalitarian_loyal_selected
+	remove_variable = custom_religion_trait_totalitarian_happy_selected
+	remove_variable = custom_religion_trait_totalitarian_unhappy_selected
+	remove_variable = custom_religion_trait_imperial_cult_loyal_selected
+	remove_variable = custom_religion_trait_imperial_cult_happy_selected
+	remove_variable = custom_religion_trait_imperial_cult_unhappy_selected
+	remove_variable = custom_religion_trait_theocratic_loyal_selected
+	remove_variable = custom_religion_trait_theocratic_happy_selected
+	remove_variable = custom_religion_trait_theocratic_unhappy_selected
+}
+
+# Country scope. The Devout are the old church again: their ideologies as recorded at
+# the break, and the name and traits vanilla gives them for the state religion
+# (interest_groups/, ig_devout's on_enable). Run after the old faith is back.
+te_cr_restore_devout = {
+	ig:ig_devout ?= { remove_all_ideologies = yes }
+	te_cr_restore_ideology = { I = pious }
+	te_cr_restore_ideology = { I = moralist }
+	te_cr_restore_ideology = { I = patriarchal }
+	te_cr_restore_ideology = { I = corporatist }
+	te_cr_restore_ideology = { I = laissez_faire }
+	te_cr_restore_ideology = { I = buddhist_moralist }
+	te_cr_restore_ideology = { I = shinto_moralist }
+	te_cr_restore_ideology = { I = hindu_moralist }
+	te_cr_restore_ideology = { I = hindu_moralist_british_india }
+	te_cr_restore_ideology = { I = sikh_moralist }
+	te_cr_restore_ideology = { I = papal_moralist }
+	te_cr_restore_ideology = { I = montenegrin_moralist }
+	te_cr_restore_ideology = { I = confucian }
+	te_cr_restore_ideology = { I = orthodox_patriarch }
+	te_cr_restore_ideology = { I = russian_patriarch }
+	te_cr_restore_ideology = { I = oriental_orthodox_patriarch }
+	te_cr_restore_ideology = { I = ibadi_shura }
+	te_cr_restore_ideology = { I = ibadi_imamate }
+	te_cr_restore_ideology = { I = islamic_inheritance }
+	if = {
+		limit = {
+			country_has_state_religion = rel:protestant
+		}
+		te_cr_devout_traits = { T1 = pious_fiction T2 = divine_right T3 = work_ethic }
+	}
+	else_if = {
+		limit = {
+			OR = {
+				country_has_state_religion = rel:hindu
+				country_has_state_religion = rel:mahayana
+				country_has_state_religion = rel:theravada
+				country_has_state_religion = rel:confucian
+			}
+		}
+		te_cr_devout_traits = { T1 = pious_fiction T2 = divine_right T3 = asceticism }
+	}
+	else_if = {
+		limit = {
+			country_has_state_religion = rel:sikh
+		}
+		te_cr_devout_traits = { T1 = pious_fiction T2 = rehat T3 = kar_seva }
+	}
+	else_if = {
+		limit = {
+			country_has_state_religion = rel:gelugpa
+		}
+		te_cr_devout_traits = { T1 = pious_fiction T2 = divine_right T3 = temporal_mandate }
+	}
+	else_if = {
+		limit = {
+			country_has_state_religion = rel:jewish
+		}
+		te_cr_devout_traits = { T1 = traditsye T2 = yeshivot T3 = the_best_revenge }
+	}
+	else_if = {
+		limit = {
+			country_has_state_religion = rel:shinto
+		}
+		te_cr_devout_traits = { T1 = haibutsu_kishaku T2 = secular_shrine_theory T3 = heavenly_sovereign }
+	}
+	else_if = {
+		limit = {
+			OR = {
+				country_has_state_religion = rel:sunni
+				country_has_state_religion = rel:shiite
+				country_has_state_religion = rel:ibadi
+			}
+		}
+		te_cr_devout_traits = { T1 = pious_fiction T2 = sharia T3 = da_wat }
+	}
+	else = {
+		te_cr_devout_traits = { T1 = pious_fiction T2 = divine_right T3 = be_fruitful_and_multiply }
+	}
+	if = {
+		limit = {
+			c:PAP ?= this
+		}
+		ig:ig_devout ?= { set_interest_group_name = ig_roman_curia }
+	}
+	else_if = {
+		limit = {
+			country_has_state_religion = rel:catholic
+		}
+		ig:ig_devout ?= { set_interest_group_name = ig_catholic_church }
+	}
+	else_if = {
+		limit = {
+			country_has_state_religion = rel:protestant
+			OR = {
+				country_has_primary_culture = cu:british
+				country_has_primary_culture = cu:irish
+				country_has_primary_culture = cu:australian
+				country_has_primary_culture = cu:anglo_canadian
+				country_has_primary_culture = cu:maori
+			}
+		}
+		ig:ig_devout ?= { set_interest_group_name = ig_anglican_church }
+	}
+	else_if = {
+		limit = {
+			country_has_state_religion = rel:protestant
+			country_has_primary_culture = cu:danish
+		}
+		ig:ig_devout ?= { set_interest_group_name = ig_church_of_denmark }
+	}
+	else_if = {
+		limit = {
+			country_has_state_religion = rel:protestant
+			country_has_primary_culture = cu:norwegian
+		}
+		ig:ig_devout ?= { set_interest_group_name = ig_church_of_norway }
+	}
+	else_if = {
+		limit = {
+			country_has_state_religion = rel:protestant
+			country_has_primary_culture = cu:finnish
+		}
+		ig:ig_devout ?= { set_interest_group_name = ig_church_of_finland }
+	}
+	else_if = {
+		limit = {
+			country_has_state_religion = rel:protestant
+			country_has_primary_culture = cu:swedish
+		}
+		ig:ig_devout ?= { set_interest_group_name = ig_church_of_sweden }
+	}
+	else_if = {
+		limit = {
+			country_has_state_religion = rel:protestant
+			OR = {
+				country_has_primary_culture = cu:yankee
+				country_has_primary_culture = cu:dixie
+				country_has_primary_culture = cu:afro_american
+				country_has_primary_culture = cu:cherokee
+			}
+		}
+		ig:ig_devout ?= { set_interest_group_name = ig_evangelicals }
+	}
+	else_if = {
+		limit = {
+			country_has_state_religion = rel:protestant
+		}
+		ig:ig_devout ?= { set_interest_group_name = ig_evangelical_church }
+	}
+	else_if = {
+		limit = {
+			country_has_state_religion = rel:orthodox
+		}
+		ig:ig_devout ?= { set_interest_group_name = ig_orthodox_church }
+	}
+	else_if = {
+		limit = {
+			country_has_state_religion = rel:oriental_orthodox
+		}
+		ig:ig_devout ?= { set_interest_group_name = ig_oriental_orthodox_church }
+	}
+	else_if = {
+		limit = {
+			country_has_state_religion = rel:sunni
+		}
+		ig:ig_devout ?= { set_interest_group_name = ig_sunni_madrasahs }
+	}
+	else_if = {
+		limit = {
+			country_has_state_religion = rel:shiite
+		}
+		ig:ig_devout ?= { set_interest_group_name = ig_shia_madrasahs }
+	}
+	else_if = {
+		limit = {
+			country_has_state_religion = rel:ibadi
+		}
+		ig:ig_devout ?= { set_interest_group_name = ig_ibadi_madrasahs }
+	}
+	else_if = {
+		limit = {
+			country_has_state_religion = rel:confucian
+		}
+		ig:ig_devout ?= { set_interest_group_name = ig_confucian }
+	}
+	else_if = {
+		limit = {
+			country_has_state_religion = rel:shinto
+		}
+		ig:ig_devout ?= { set_interest_group_name = ig_shinto_monks }
+	}
+	else_if = {
+		limit = {
+			country_has_state_religion = rel:hindu
+		}
+		ig:ig_devout ?= { set_interest_group_name = ig_hindu_priesthood }
+	}
+	else_if = {
+		limit = {
+			country_has_state_religion = rel:sikh
+		}
+		ig:ig_devout ?= { set_interest_group_name = ig_granthis }
+	}
+	else_if = {
+		limit = {
+			country_has_state_religion = rel:gelugpa
+		}
+		ig:ig_devout ?= { set_interest_group_name = ig_vajrayana_monks }
+	}
+	else_if = {
+		limit = {
+			country_has_state_religion = rel:theravada
+		}
+		ig:ig_devout ?= { set_interest_group_name = ig_theravada_monks }
+	}
+	else_if = {
+		limit = {
+			country_has_state_religion = rel:mahayana
+		}
+		ig:ig_devout ?= { set_interest_group_name = ig_mahayana_monks }
+	}
+	else = {
+		ig:ig_devout ?= { set_interest_group_name = ig_devout }
+	}
+}
+
+te_cr_devout_traits = {
+	ig:ig_devout ?= {
+		set_ig_trait = ig_trait:ig_trait_$T1$
+		set_ig_trait = ig_trait:ig_trait_$T2$
+		set_ig_trait = ig_trait:ig_trait_$T3$
+	}
+}

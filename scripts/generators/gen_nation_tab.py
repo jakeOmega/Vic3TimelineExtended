@@ -114,6 +114,8 @@ SECTIONS = {
         "te_demog_family_limitation", "te_demog_lx_gap_politics",
         # uploaded minds: the Devout's approval while the minds pass a share (behind its switch, off by default)
         "te_demog_um_devout",
+        # Custom religion: the founder's authority and the settlement (te_cr_refresh_standing)
+        "te_cr_revelation", "te_cr_national_church", "te_cr_plural_settlement", "te_cr_peoples_church",
         # Living-standard expectations by strata
         "sol_expectations_*",
         # Civil rights strategies
@@ -327,6 +329,7 @@ KEEP_IN_LIST = {
 # Where the rest land. Listing them would cost a section's filter a comparison each and
 # show nothing.
 NOT_ON_COUNTRY = {
+    "te_cr_prophet_renown": "the prophet, a character",
     "banking_*": "je_banking_cycle", "cooperative_*": "je_banking_cycle",
     "planning_*": "je_banking_cycle",
     "ch_cultural_*": "je_cultural_hegemony", "ch_global_media_campaign": "je_cultural_hegemony",
@@ -502,6 +505,8 @@ SOURCE_GROUPS = {
     "sanctions": ("un_sanctions_enforcer_modifier",),
     # A dynasty's continuity
     "inheritance": ("inh_*",),
+    # A founded religion's founder and settlement
+    "custom_religion": ("te_cr_*",),
     "tax_relief": ("te_tax_relief_*",),
     # The tax code's interest-group views, all eight groups' in one: each group's
     # four bands read the same ("Opposes the Tax Code"), and a list matches the

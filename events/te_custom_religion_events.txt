@@ -1,0 +1,147 @@
+﻿namespace = te_custom_religion
+
+# Custom religion: what can happen while a new faith is preached. Fired from
+# te_cr_preach_month (te_custom_religion_effects.txt), players only.
+
+# ======================================================================
+#  1 - The visionary is dead
+# ======================================================================
+te_custom_religion.1 = {
+	type = country_event
+	placement = root
+
+	title = te_custom_religion.1.t
+	desc = te_custom_religion.1.d
+	flavor = te_custom_religion.1.f
+
+	event_image = { texture = "gfx/event_pictures/religious_political_power.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = {
+		te_cr_preaching = yes
+	}
+
+	option = {
+		name = te_custom_religion.1.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_custom_religion.1.a.tt
+			te_cr_add = { VAR = te_cr_ready N = -25 }
+			clamp_variable = { name = te_cr_ready min = 0 max = 100 }
+		}
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = te_custom_religion.1.b
+		custom_tooltip = {
+			text = TE_CR_ABANDON_FAITH_TT
+			te_cr_abandon = yes
+		}
+		ai_chance = { base = 1 }
+	}
+}
+
+# ======================================================================
+#  2 - A martyr
+# ======================================================================
+te_custom_religion.2 = {
+	type = country_event
+	placement = root
+
+	title = te_custom_religion.2.t
+	desc = te_custom_religion.2.d
+	flavor = te_custom_religion.2.f
+
+	event_image = { texture = "gfx/event_pictures/religious_extremism_clash.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = {
+		te_cr_preaching = yes
+	}
+
+	option = {
+		name = te_custom_religion.2.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_custom_religion.2.a.tt
+			te_cr_add = { VAR = te_cr_ready N = 20 }
+			clamp_variable = { name = te_cr_ready min = 0 max = 100 }
+		}
+		add_radicals = { value = small_radicals }
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = te_custom_religion.2.b
+		custom_tooltip = te_custom_religion.2.b.tt
+		# REVIEWED 2026-12-22 (no_effect_option): the decline; the tooltip says Readiness stays as it is
+		ai_chance = { base = 1 }
+	}
+}
+
+# ======================================================================
+#  3 - The state is ready
+# ======================================================================
+te_custom_religion.3 = {
+	type = country_event
+	placement = root
+
+	title = te_custom_religion.3.t
+	desc = te_custom_religion.3.d
+	flavor = te_custom_religion.3.f
+
+	event_image = { texture = "gfx/event_pictures/megachurch_spectacle.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = {
+		te_cr_preaching = yes
+	}
+
+	option = {
+		name = te_custom_religion.3.a
+		default_option = yes
+		custom_tooltip = te_custom_religion.3.a.tt
+		ai_chance = { base = 1 }
+	}
+}
+
+# Self-check, once a game, a week after the first break: the faith is the state's, a
+# prophet leads the Devout, and the break converted somebody. The engine's part in each
+# is unverified (docs/testing/custom-religion-playtest.md).
+te_custom_religion.90 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		te_cr_settling = yes
+	}
+
+	immediate = {
+		te_cr_count_followers = yes
+		if = {
+			limit = {
+				country_has_any_custom_religion = yes
+				var:te_cr_following > 0
+				OR = {
+					NOT = { te_cr_origin_is = { N = 2 } }
+					te_cr_has_prophet = no
+					ig:ig_devout.leader ?= { has_variable = te_cr_prophet }
+				}
+			}
+			debug_log = "TE_SELF_CHECK OK custom_religion_break origin=[THIS.Var('te_cr_origin').GetValue|0] following=[THIS.Var('te_cr_following').GetValue|2] date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN custom_religion_break origin=[THIS.Var('te_cr_origin').GetValue|0] following=[THIS.Var('te_cr_following').GetValue|2] (the faith isn't the state's, nobody converted, or the prophet doesn't lead the Devout) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+	}
+}
