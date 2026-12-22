@@ -389,7 +389,7 @@
  },
  "ship_mod_guided_missile_ship_range_high_desc": {
   "en": "Maximum-load magazine arrangement. The ship can sustain a campaign at sea given any replenishment route.",
-  "ko": "최대 적재 탄약고 배치입니다. 보급로만 있으면 해상에서 작전 내내 작전할 수 있습니다."
+  "ko": "최대 적재 탄약고 배치입니다. 보급로만 있으면 해상에서 한 작전 내내 버틸 수 있습니다."
  },
  "ship_mod_guided_missile_ship_range_light": {
   "en": "Standard Magazines",

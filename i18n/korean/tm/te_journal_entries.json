@@ -2088,8 +2088,8 @@
   "ko": "사용자 지정 종교 허용 게임 규칙이 꺼지면서 $concept_journal_entry$이 종료되었습니다"
  },
  "je_create_new_religion_reason": {
-  "en": "Found a faith of our own in four steps: three ideologies, three traits for the Devout, a name and the tradition it grows from. Proclaiming the faith has these effects:\\n• It becomes the religion of the state, our ruler and our heir.\\n• It converts 20% of the capital's population and 10% of every other incorporated state's.\\n• Every Devout character is exiled.",
-  "ko": "네 단계로 우리만의 신앙을 세웁니다: 이념 세 가지, 종교인의 특성 세 가지, 이름, 그리고 뿌리가 되는 전통. 신앙을 선포하면 다음 효과가 있습니다:\\n• 국교이자 통치자와 후계자의 종교가 됩니다.\\n• 수도 인구의 20%와 다른 모든 편입 주 인구의 10%가 개종합니다.\\n• 모든 종교인 인물이 추방됩니다."
+  "en": "Found a faith of our own in four steps: three ideologies, three traits for the Devout, a name and the tradition it grows from. Proclaiming the faith has these effects:\\n• It becomes the religion of the state, our ruler and our heir.\\n• It converts 20% of the capital's population and 10% of every other incorporated state's.\\n• Every Devout character is exiled, except our ruler, our heir, generals and admirals.",
+  "ko": "네 단계로 우리만의 신앙을 세웁니다: 이념 세 가지, 종교인의 특성 세 가지, 이름, 그리고 뿌리가 되는 전통. 신앙을 선포하면 다음 효과가 있습니다:\\n• 국교이자 통치자와 후계자의 종교가 됩니다.\\n• 수도 인구의 20%와 다른 모든 편입 주 인구의 10%가 개종합니다.\\n• 통치자, 후계자, 장군, 제독을 제외한 모든 종교인 인물이 추방됩니다."
  },
  "je_create_new_religion_status_1": {
   "en": "#bold Step 1 of 4:#! choose three ideologies, no two of the same kind (#v [ROOT.GetCountry.MakeScope.Var('selected_idelogies').GetValue|0]#!/3 chosen).",
@@ -2944,7 +2944,7 @@
   "ko": "탈취한 [concept_technology]: 아직 없음"
  },
  "je_iw_op_row_tech_stolen_tt": {
-  "en": "Each month from #bold;yellow Establishing#! on, this operation adds progress to a [concept_technology] that the target has researched and we have not. The tree is production for Industrial Espionage and military for Military Espionage. The technology is our current research if it qualifies, otherwise a random one we could research now. At base strength this is #G [GetPlayer.MakeScope.ScriptValue('covert_tech_theft_share_percent_display')|0]%#! of the technology's era cost, multiplied by phase and priority. Each espionage operation steals on its own and ends once the target has nothing left we could take.",
+  "en": "Each month from #bold;yellow Establishing#! on, this operation adds progress to a [concept_technology] that the target has researched and we have not. The tree is production for Industrial Espionage and military for Military Espionage. It is our current research if that qualifies, otherwise a random one we could research now. At base strength this is #G [GetPlayer.MakeScope.ScriptValue('covert_tech_theft_share_percent_display')|0]%#! of the technology's era cost, multiplied by phase and priority. Each espionage operation steals on its own and ends once the target has nothing left we could take.",
   "ko": "#bold;yellow 구축 중#!부터 매월, 이 공작은 대상은 연구했고 우리는 연구하지 않은 [concept_technology]에 진척을 더합니다. 산업 스파이는 생산 계통, 군사 첩보는 군사 계통입니다. 조건에 맞으면 현재 연구 중인 기술, 그렇지 않으면 지금 연구할 수 있는 임의의 기술입니다. 기본 강도에서는 그 기술의 시대 비용의 #G [GetPlayer.MakeScope.ScriptValue('covert_tech_theft_share_percent_display')|0]%#!이며, 단계와 우선순위를 곱합니다. 각 첩보 공작은 따로 탈취하며, 대상에게서 더 가져올 것이 없으면 끝납니다."
  },
  "je_iw_op_row_undermine_org": {
@@ -5984,8 +5984,8 @@
   "ko": "$je_space_race_widget_fl_dv_tt$\\n\\n이 함대 전력에서 보급함이 차지하는 비율은 #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_dv_tender_pct')|0]%#!입니다. 보급함은 함대가 보급함 없이 싣는 #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_capacity_base')|0]#! km/s에 #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_dv_tender_add')|1]#! km/s를 더합니다."
  },
  "je_space_race_widget_fl_1_intel_known": {
-  "en": "Defenses #v [Country.MakeScope.ScriptValue('sr_disp_fl_1_tgt_def')|0]#!, integrity #v [Country.MakeScope.ScriptValue('sr_disp_fl_1_tgt_integrity')|0]%#!, marines #v [Country.MakeScope.ScriptValue('sr_disp_fl_1_tgt_marines')|0]#!. $je_space_race_widget_fl_intel_shared$",
-  "ko": "방어 시설 #v [Country.MakeScope.ScriptValue('sr_disp_fl_1_tgt_def')|0]#!, 내구도 #v [Country.MakeScope.ScriptValue('sr_disp_fl_1_tgt_integrity')|0]%#!, 해병 #v [Country.MakeScope.ScriptValue('sr_disp_fl_1_tgt_marines')|0]#!. $je_space_race_widget_fl_intel_shared$"
+  "en": "Defenses #v [Country.MakeScope.ScriptValue('sr_disp_fl_1_tgt_def')|0]#!, integrity #v [Country.MakeScope.ScriptValue('sr_disp_fl_1_tgt_integrity')|0]%#!, marines #v [Country.MakeScope.ScriptValue('sr_disp_fl_1_tgt_marines')|0]#!. $je_space_race_widget_fl_intel_shared$\\nSeizing it takes marine strength above #v [Country.MakeScope.ScriptValue('sr_disp_fl_1_tgt_need')|1]#! and kills #v [Country.MakeScope.ScriptValue('sr_disp_fl_1_tgt_dead')|1]#! of our battalions. This fleet brings #v [Country.MakeScope.ScriptValue('sr_fl_1_marines_eff')|1]#!.",
+  "ko": "방어 시설 #v [Country.MakeScope.ScriptValue('sr_disp_fl_1_tgt_def')|0]#!, 내구도 #v [Country.MakeScope.ScriptValue('sr_disp_fl_1_tgt_integrity')|0]%#!, 해병 #v [Country.MakeScope.ScriptValue('sr_disp_fl_1_tgt_marines')|0]#!. $je_space_race_widget_fl_intel_shared$\\n점령하려면 #v [Country.MakeScope.ScriptValue('sr_disp_fl_1_tgt_need')|1]#!(을)를 넘는 해병 전력이 필요하며, 우리 대대 #v [Country.MakeScope.ScriptValue('sr_disp_fl_1_tgt_dead')|1]#!개를 잃습니다. 이 함대의 전력은 #v [Country.MakeScope.ScriptValue('sr_fl_1_marines_eff')|1]#!입니다."
  },
  "je_space_race_widget_fl_1_intel_unknown": {
   "en": "Defenses about #v [Country.MakeScope.ScriptValue('sr_disp_fl_1_tgt_def_low')|0]–[Country.MakeScope.ScriptValue('sr_disp_fl_1_tgt_def_high')|0]#!. The site's integrity and marines are unknown. $je_space_race_widget_fl_intel_shared$ A Survey Colony Defenses operation against its holder shows them, and sharpens our fire on its defenses.",
@@ -6032,8 +6032,8 @@
   "ko": "$je_space_race_widget_fl_dv_tt$\\n\\n이 함대 전력에서 보급함이 차지하는 비율은 #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_dv_tender_pct')|0]%#!입니다. 보급함은 함대가 보급함 없이 싣는 #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_capacity_base')|0]#! km/s에 #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_dv_tender_add')|1]#! km/s를 더합니다."
  },
  "je_space_race_widget_fl_2_intel_known": {
-  "en": "Defenses #v [Country.MakeScope.ScriptValue('sr_disp_fl_2_tgt_def')|0]#!, integrity #v [Country.MakeScope.ScriptValue('sr_disp_fl_2_tgt_integrity')|0]%#!, marines #v [Country.MakeScope.ScriptValue('sr_disp_fl_2_tgt_marines')|0]#!. $je_space_race_widget_fl_intel_shared$",
-  "ko": "방어 시설 #v [Country.MakeScope.ScriptValue('sr_disp_fl_2_tgt_def')|0]#!, 내구도 #v [Country.MakeScope.ScriptValue('sr_disp_fl_2_tgt_integrity')|0]%#!, 해병 #v [Country.MakeScope.ScriptValue('sr_disp_fl_2_tgt_marines')|0]#!. $je_space_race_widget_fl_intel_shared$"
+  "en": "Defenses #v [Country.MakeScope.ScriptValue('sr_disp_fl_2_tgt_def')|0]#!, integrity #v [Country.MakeScope.ScriptValue('sr_disp_fl_2_tgt_integrity')|0]%#!, marines #v [Country.MakeScope.ScriptValue('sr_disp_fl_2_tgt_marines')|0]#!. $je_space_race_widget_fl_intel_shared$\\nSeizing it takes marine strength above #v [Country.MakeScope.ScriptValue('sr_disp_fl_2_tgt_need')|1]#! and kills #v [Country.MakeScope.ScriptValue('sr_disp_fl_2_tgt_dead')|1]#! of our battalions. This fleet brings #v [Country.MakeScope.ScriptValue('sr_fl_2_marines_eff')|1]#!.",
+  "ko": "방어 시설 #v [Country.MakeScope.ScriptValue('sr_disp_fl_2_tgt_def')|0]#!, 내구도 #v [Country.MakeScope.ScriptValue('sr_disp_fl_2_tgt_integrity')|0]%#!, 해병 #v [Country.MakeScope.ScriptValue('sr_disp_fl_2_tgt_marines')|0]#!. $je_space_race_widget_fl_intel_shared$\\n점령하려면 #v [Country.MakeScope.ScriptValue('sr_disp_fl_2_tgt_need')|1]#!(을)를 넘는 해병 전력이 필요하며, 우리 대대 #v [Country.MakeScope.ScriptValue('sr_disp_fl_2_tgt_dead')|1]#!개를 잃습니다. 이 함대의 전력은 #v [Country.MakeScope.ScriptValue('sr_fl_2_marines_eff')|1]#!입니다."
  },
  "je_space_race_widget_fl_2_intel_unknown": {
   "en": "Defenses about #v [Country.MakeScope.ScriptValue('sr_disp_fl_2_tgt_def_low')|0]–[Country.MakeScope.ScriptValue('sr_disp_fl_2_tgt_def_high')|0]#!. The site's integrity and marines are unknown. $je_space_race_widget_fl_intel_shared$ A Survey Colony Defenses operation against its holder shows them, and sharpens our fire on its defenses.",
@@ -6080,8 +6080,8 @@
   "ko": "$je_space_race_widget_fl_dv_tt$\\n\\n이 함대 전력에서 보급함이 차지하는 비율은 #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_dv_tender_pct')|0]%#!입니다. 보급함은 함대가 보급함 없이 싣는 #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_capacity_base')|0]#! km/s에 #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_dv_tender_add')|1]#! km/s를 더합니다."
  },
  "je_space_race_widget_fl_3_intel_known": {
-  "en": "Defenses #v [Country.MakeScope.ScriptValue('sr_disp_fl_3_tgt_def')|0]#!, integrity #v [Country.MakeScope.ScriptValue('sr_disp_fl_3_tgt_integrity')|0]%#!, marines #v [Country.MakeScope.ScriptValue('sr_disp_fl_3_tgt_marines')|0]#!. $je_space_race_widget_fl_intel_shared$",
-  "ko": "방어 시설 #v [Country.MakeScope.ScriptValue('sr_disp_fl_3_tgt_def')|0]#!, 내구도 #v [Country.MakeScope.ScriptValue('sr_disp_fl_3_tgt_integrity')|0]%#!, 해병 #v [Country.MakeScope.ScriptValue('sr_disp_fl_3_tgt_marines')|0]#!. $je_space_race_widget_fl_intel_shared$"
+  "en": "Defenses #v [Country.MakeScope.ScriptValue('sr_disp_fl_3_tgt_def')|0]#!, integrity #v [Country.MakeScope.ScriptValue('sr_disp_fl_3_tgt_integrity')|0]%#!, marines #v [Country.MakeScope.ScriptValue('sr_disp_fl_3_tgt_marines')|0]#!. $je_space_race_widget_fl_intel_shared$\\nSeizing it takes marine strength above #v [Country.MakeScope.ScriptValue('sr_disp_fl_3_tgt_need')|1]#! and kills #v [Country.MakeScope.ScriptValue('sr_disp_fl_3_tgt_dead')|1]#! of our battalions. This fleet brings #v [Country.MakeScope.ScriptValue('sr_fl_3_marines_eff')|1]#!.",
+  "ko": "방어 시설 #v [Country.MakeScope.ScriptValue('sr_disp_fl_3_tgt_def')|0]#!, 내구도 #v [Country.MakeScope.ScriptValue('sr_disp_fl_3_tgt_integrity')|0]%#!, 해병 #v [Country.MakeScope.ScriptValue('sr_disp_fl_3_tgt_marines')|0]#!. $je_space_race_widget_fl_intel_shared$\\n점령하려면 #v [Country.MakeScope.ScriptValue('sr_disp_fl_3_tgt_need')|1]#!(을)를 넘는 해병 전력이 필요하며, 우리 대대 #v [Country.MakeScope.ScriptValue('sr_disp_fl_3_tgt_dead')|1]#!개를 잃습니다. 이 함대의 전력은 #v [Country.MakeScope.ScriptValue('sr_fl_3_marines_eff')|1]#!입니다."
  },
  "je_space_race_widget_fl_3_intel_unknown": {
   "en": "Defenses about #v [Country.MakeScope.ScriptValue('sr_disp_fl_3_tgt_def_low')|0]–[Country.MakeScope.ScriptValue('sr_disp_fl_3_tgt_def_high')|0]#!. The site's integrity and marines are unknown. $je_space_race_widget_fl_intel_shared$ A Survey Colony Defenses operation against its holder shows them, and sharpens our fire on its defenses.",
@@ -6128,8 +6128,8 @@
   "ko": "$je_space_race_widget_fl_dv_tt$\\n\\n이 함대 전력에서 보급함이 차지하는 비율은 #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_dv_tender_pct')|0]%#!입니다. 보급함은 함대가 보급함 없이 싣는 #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_capacity_base')|0]#! km/s에 #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_dv_tender_add')|1]#! km/s를 더합니다."
  },
  "je_space_race_widget_fl_4_intel_known": {
-  "en": "Defenses #v [Country.MakeScope.ScriptValue('sr_disp_fl_4_tgt_def')|0]#!, integrity #v [Country.MakeScope.ScriptValue('sr_disp_fl_4_tgt_integrity')|0]%#!, marines #v [Country.MakeScope.ScriptValue('sr_disp_fl_4_tgt_marines')|0]#!. $je_space_race_widget_fl_intel_shared$",
-  "ko": "방어 시설 #v [Country.MakeScope.ScriptValue('sr_disp_fl_4_tgt_def')|0]#!, 내구도 #v [Country.MakeScope.ScriptValue('sr_disp_fl_4_tgt_integrity')|0]%#!, 해병 #v [Country.MakeScope.ScriptValue('sr_disp_fl_4_tgt_marines')|0]#!. $je_space_race_widget_fl_intel_shared$"
+  "en": "Defenses #v [Country.MakeScope.ScriptValue('sr_disp_fl_4_tgt_def')|0]#!, integrity #v [Country.MakeScope.ScriptValue('sr_disp_fl_4_tgt_integrity')|0]%#!, marines #v [Country.MakeScope.ScriptValue('sr_disp_fl_4_tgt_marines')|0]#!. $je_space_race_widget_fl_intel_shared$\\nSeizing it takes marine strength above #v [Country.MakeScope.ScriptValue('sr_disp_fl_4_tgt_need')|1]#! and kills #v [Country.MakeScope.ScriptValue('sr_disp_fl_4_tgt_dead')|1]#! of our battalions. This fleet brings #v [Country.MakeScope.ScriptValue('sr_fl_4_marines_eff')|1]#!.",
+  "ko": "방어 시설 #v [Country.MakeScope.ScriptValue('sr_disp_fl_4_tgt_def')|0]#!, 내구도 #v [Country.MakeScope.ScriptValue('sr_disp_fl_4_tgt_integrity')|0]%#!, 해병 #v [Country.MakeScope.ScriptValue('sr_disp_fl_4_tgt_marines')|0]#!. $je_space_race_widget_fl_intel_shared$\\n점령하려면 #v [Country.MakeScope.ScriptValue('sr_disp_fl_4_tgt_need')|1]#!(을)를 넘는 해병 전력이 필요하며, 우리 대대 #v [Country.MakeScope.ScriptValue('sr_disp_fl_4_tgt_dead')|1]#!개를 잃습니다. 이 함대의 전력은 #v [Country.MakeScope.ScriptValue('sr_fl_4_marines_eff')|1]#!입니다."
  },
  "je_space_race_widget_fl_4_intel_unknown": {
   "en": "Defenses about #v [Country.MakeScope.ScriptValue('sr_disp_fl_4_tgt_def_low')|0]–[Country.MakeScope.ScriptValue('sr_disp_fl_4_tgt_def_high')|0]#!. The site's integrity and marines are unknown. $je_space_race_widget_fl_intel_shared$ A Survey Colony Defenses operation against its holder shows them, and sharpens our fire on its defenses.",
@@ -6176,8 +6176,8 @@
   "ko": "$je_space_race_widget_fl_dv_tt$\\n\\n이 함대 전력에서 보급함이 차지하는 비율은 #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_dv_tender_pct')|0]%#!입니다. 보급함은 함대가 보급함 없이 싣는 #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_capacity_base')|0]#! km/s에 #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_dv_tender_add')|1]#! km/s를 더합니다."
  },
  "je_space_race_widget_fl_5_intel_known": {
-  "en": "Defenses #v [Country.MakeScope.ScriptValue('sr_disp_fl_5_tgt_def')|0]#!, integrity #v [Country.MakeScope.ScriptValue('sr_disp_fl_5_tgt_integrity')|0]%#!, marines #v [Country.MakeScope.ScriptValue('sr_disp_fl_5_tgt_marines')|0]#!. $je_space_race_widget_fl_intel_shared$",
-  "ko": "방어 시설 #v [Country.MakeScope.ScriptValue('sr_disp_fl_5_tgt_def')|0]#!, 내구도 #v [Country.MakeScope.ScriptValue('sr_disp_fl_5_tgt_integrity')|0]%#!, 해병 #v [Country.MakeScope.ScriptValue('sr_disp_fl_5_tgt_marines')|0]#!. $je_space_race_widget_fl_intel_shared$"
+  "en": "Defenses #v [Country.MakeScope.ScriptValue('sr_disp_fl_5_tgt_def')|0]#!, integrity #v [Country.MakeScope.ScriptValue('sr_disp_fl_5_tgt_integrity')|0]%#!, marines #v [Country.MakeScope.ScriptValue('sr_disp_fl_5_tgt_marines')|0]#!. $je_space_race_widget_fl_intel_shared$\\nSeizing it takes marine strength above #v [Country.MakeScope.ScriptValue('sr_disp_fl_5_tgt_need')|1]#! and kills #v [Country.MakeScope.ScriptValue('sr_disp_fl_5_tgt_dead')|1]#! of our battalions. This fleet brings #v [Country.MakeScope.ScriptValue('sr_fl_5_marines_eff')|1]#!.",
+  "ko": "방어 시설 #v [Country.MakeScope.ScriptValue('sr_disp_fl_5_tgt_def')|0]#!, 내구도 #v [Country.MakeScope.ScriptValue('sr_disp_fl_5_tgt_integrity')|0]%#!, 해병 #v [Country.MakeScope.ScriptValue('sr_disp_fl_5_tgt_marines')|0]#!. $je_space_race_widget_fl_intel_shared$\\n점령하려면 #v [Country.MakeScope.ScriptValue('sr_disp_fl_5_tgt_need')|1]#!(을)를 넘는 해병 전력이 필요하며, 우리 대대 #v [Country.MakeScope.ScriptValue('sr_disp_fl_5_tgt_dead')|1]#!개를 잃습니다. 이 함대의 전력은 #v [Country.MakeScope.ScriptValue('sr_fl_5_marines_eff')|1]#!입니다."
  },
  "je_space_race_widget_fl_5_intel_unknown": {
   "en": "Defenses about #v [Country.MakeScope.ScriptValue('sr_disp_fl_5_tgt_def_low')|0]–[Country.MakeScope.ScriptValue('sr_disp_fl_5_tgt_def_high')|0]#!. The site's integrity and marines are unknown. $je_space_race_widget_fl_intel_shared$ A Survey Colony Defenses operation against its holder shows them, and sharpens our fire on its defenses.",
@@ -6224,8 +6224,8 @@
   "ko": "$je_space_race_widget_fl_dv_tt$\\n\\n이 함대 전력에서 보급함이 차지하는 비율은 #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_dv_tender_pct')|0]%#!입니다. 보급함은 함대가 보급함 없이 싣는 #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_capacity_base')|0]#! km/s에 #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_dv_tender_add')|1]#! km/s를 더합니다."
  },
  "je_space_race_widget_fl_6_intel_known": {
-  "en": "Defenses #v [Country.MakeScope.ScriptValue('sr_disp_fl_6_tgt_def')|0]#!, integrity #v [Country.MakeScope.ScriptValue('sr_disp_fl_6_tgt_integrity')|0]%#!, marines #v [Country.MakeScope.ScriptValue('sr_disp_fl_6_tgt_marines')|0]#!. $je_space_race_widget_fl_intel_shared$",
-  "ko": "방어 시설 #v [Country.MakeScope.ScriptValue('sr_disp_fl_6_tgt_def')|0]#!, 내구도 #v [Country.MakeScope.ScriptValue('sr_disp_fl_6_tgt_integrity')|0]%#!, 해병 #v [Country.MakeScope.ScriptValue('sr_disp_fl_6_tgt_marines')|0]#!. $je_space_race_widget_fl_intel_shared$"
+  "en": "Defenses #v [Country.MakeScope.ScriptValue('sr_disp_fl_6_tgt_def')|0]#!, integrity #v [Country.MakeScope.ScriptValue('sr_disp_fl_6_tgt_integrity')|0]%#!, marines #v [Country.MakeScope.ScriptValue('sr_disp_fl_6_tgt_marines')|0]#!. $je_space_race_widget_fl_intel_shared$\\nSeizing it takes marine strength above #v [Country.MakeScope.ScriptValue('sr_disp_fl_6_tgt_need')|1]#! and kills #v [Country.MakeScope.ScriptValue('sr_disp_fl_6_tgt_dead')|1]#! of our battalions. This fleet brings #v [Country.MakeScope.ScriptValue('sr_fl_6_marines_eff')|1]#!.",
+  "ko": "방어 시설 #v [Country.MakeScope.ScriptValue('sr_disp_fl_6_tgt_def')|0]#!, 내구도 #v [Country.MakeScope.ScriptValue('sr_disp_fl_6_tgt_integrity')|0]%#!, 해병 #v [Country.MakeScope.ScriptValue('sr_disp_fl_6_tgt_marines')|0]#!. $je_space_race_widget_fl_intel_shared$\\n점령하려면 #v [Country.MakeScope.ScriptValue('sr_disp_fl_6_tgt_need')|1]#!(을)를 넘는 해병 전력이 필요하며, 우리 대대 #v [Country.MakeScope.ScriptValue('sr_disp_fl_6_tgt_dead')|1]#!개를 잃습니다. 이 함대의 전력은 #v [Country.MakeScope.ScriptValue('sr_fl_6_marines_eff')|1]#!입니다."
  },
  "je_space_race_widget_fl_6_intel_unknown": {
   "en": "Defenses about #v [Country.MakeScope.ScriptValue('sr_disp_fl_6_tgt_def_low')|0]–[Country.MakeScope.ScriptValue('sr_disp_fl_6_tgt_def_high')|0]#!. The site's integrity and marines are unknown. $je_space_race_widget_fl_intel_shared$ A Survey Colony Defenses operation against its holder shows them, and sharpens our fire on its defenses.",
@@ -6272,8 +6272,8 @@
   "ko": "$je_space_race_widget_fl_dv_tt$\\n\\n이 함대 전력에서 보급함이 차지하는 비율은 #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_dv_tender_pct')|0]%#!입니다. 보급함은 함대가 보급함 없이 싣는 #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_capacity_base')|0]#! km/s에 #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_dv_tender_add')|1]#! km/s를 더합니다."
  },
  "je_space_race_widget_fl_7_intel_known": {
-  "en": "Defenses #v [Country.MakeScope.ScriptValue('sr_disp_fl_7_tgt_def')|0]#!, integrity #v [Country.MakeScope.ScriptValue('sr_disp_fl_7_tgt_integrity')|0]%#!, marines #v [Country.MakeScope.ScriptValue('sr_disp_fl_7_tgt_marines')|0]#!. $je_space_race_widget_fl_intel_shared$",
-  "ko": "방어 시설 #v [Country.MakeScope.ScriptValue('sr_disp_fl_7_tgt_def')|0]#!, 내구도 #v [Country.MakeScope.ScriptValue('sr_disp_fl_7_tgt_integrity')|0]%#!, 해병 #v [Country.MakeScope.ScriptValue('sr_disp_fl_7_tgt_marines')|0]#!. $je_space_race_widget_fl_intel_shared$"
+  "en": "Defenses #v [Country.MakeScope.ScriptValue('sr_disp_fl_7_tgt_def')|0]#!, integrity #v [Country.MakeScope.ScriptValue('sr_disp_fl_7_tgt_integrity')|0]%#!, marines #v [Country.MakeScope.ScriptValue('sr_disp_fl_7_tgt_marines')|0]#!. $je_space_race_widget_fl_intel_shared$\\nSeizing it takes marine strength above #v [Country.MakeScope.ScriptValue('sr_disp_fl_7_tgt_need')|1]#! and kills #v [Country.MakeScope.ScriptValue('sr_disp_fl_7_tgt_dead')|1]#! of our battalions. This fleet brings #v [Country.MakeScope.ScriptValue('sr_fl_7_marines_eff')|1]#!.",
+  "ko": "방어 시설 #v [Country.MakeScope.ScriptValue('sr_disp_fl_7_tgt_def')|0]#!, 내구도 #v [Country.MakeScope.ScriptValue('sr_disp_fl_7_tgt_integrity')|0]%#!, 해병 #v [Country.MakeScope.ScriptValue('sr_disp_fl_7_tgt_marines')|0]#!. $je_space_race_widget_fl_intel_shared$\\n점령하려면 #v [Country.MakeScope.ScriptValue('sr_disp_fl_7_tgt_need')|1]#!(을)를 넘는 해병 전력이 필요하며, 우리 대대 #v [Country.MakeScope.ScriptValue('sr_disp_fl_7_tgt_dead')|1]#!개를 잃습니다. 이 함대의 전력은 #v [Country.MakeScope.ScriptValue('sr_fl_7_marines_eff')|1]#!입니다."
  },
  "je_space_race_widget_fl_7_intel_unknown": {
   "en": "Defenses about #v [Country.MakeScope.ScriptValue('sr_disp_fl_7_tgt_def_low')|0]–[Country.MakeScope.ScriptValue('sr_disp_fl_7_tgt_def_high')|0]#!. The site's integrity and marines are unknown. $je_space_race_widget_fl_intel_shared$ A Survey Colony Defenses operation against its holder shows them, and sharpens our fire on its defenses.",
@@ -6320,8 +6320,8 @@
   "ko": "$je_space_race_widget_fl_dv_tt$\\n\\n이 함대 전력에서 보급함이 차지하는 비율은 #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_dv_tender_pct')|0]%#!입니다. 보급함은 함대가 보급함 없이 싣는 #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_capacity_base')|0]#! km/s에 #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_dv_tender_add')|1]#! km/s를 더합니다."
  },
  "je_space_race_widget_fl_8_intel_known": {
-  "en": "Defenses #v [Country.MakeScope.ScriptValue('sr_disp_fl_8_tgt_def')|0]#!, integrity #v [Country.MakeScope.ScriptValue('sr_disp_fl_8_tgt_integrity')|0]%#!, marines #v [Country.MakeScope.ScriptValue('sr_disp_fl_8_tgt_marines')|0]#!. $je_space_race_widget_fl_intel_shared$",
-  "ko": "방어 시설 #v [Country.MakeScope.ScriptValue('sr_disp_fl_8_tgt_def')|0]#!, 내구도 #v [Country.MakeScope.ScriptValue('sr_disp_fl_8_tgt_integrity')|0]%#!, 해병 #v [Country.MakeScope.ScriptValue('sr_disp_fl_8_tgt_marines')|0]#!. $je_space_race_widget_fl_intel_shared$"
+  "en": "Defenses #v [Country.MakeScope.ScriptValue('sr_disp_fl_8_tgt_def')|0]#!, integrity #v [Country.MakeScope.ScriptValue('sr_disp_fl_8_tgt_integrity')|0]%#!, marines #v [Country.MakeScope.ScriptValue('sr_disp_fl_8_tgt_marines')|0]#!. $je_space_race_widget_fl_intel_shared$\\nSeizing it takes marine strength above #v [Country.MakeScope.ScriptValue('sr_disp_fl_8_tgt_need')|1]#! and kills #v [Country.MakeScope.ScriptValue('sr_disp_fl_8_tgt_dead')|1]#! of our battalions. This fleet brings #v [Country.MakeScope.ScriptValue('sr_fl_8_marines_eff')|1]#!.",
+  "ko": "방어 시설 #v [Country.MakeScope.ScriptValue('sr_disp_fl_8_tgt_def')|0]#!, 내구도 #v [Country.MakeScope.ScriptValue('sr_disp_fl_8_tgt_integrity')|0]%#!, 해병 #v [Country.MakeScope.ScriptValue('sr_disp_fl_8_tgt_marines')|0]#!. $je_space_race_widget_fl_intel_shared$\\n점령하려면 #v [Country.MakeScope.ScriptValue('sr_disp_fl_8_tgt_need')|1]#!(을)를 넘는 해병 전력이 필요하며, 우리 대대 #v [Country.MakeScope.ScriptValue('sr_disp_fl_8_tgt_dead')|1]#!개를 잃습니다. 이 함대의 전력은 #v [Country.MakeScope.ScriptValue('sr_fl_8_marines_eff')|1]#!입니다."
  },
  "je_space_race_widget_fl_8_intel_unknown": {
   "en": "Defenses about #v [Country.MakeScope.ScriptValue('sr_disp_fl_8_tgt_def_low')|0]–[Country.MakeScope.ScriptValue('sr_disp_fl_8_tgt_def_high')|0]#!. The site's integrity and marines are unknown. $je_space_race_widget_fl_intel_shared$ A Survey Colony Defenses operation against its holder shows them, and sharpens our fire on its defenses.",
@@ -6368,8 +6368,8 @@
   "ko": "$je_space_race_widget_fl_dv_tt$\\n\\n이 함대 전력에서 보급함이 차지하는 비율은 #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_dv_tender_pct')|0]%#!입니다. 보급함은 함대가 보급함 없이 싣는 #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_capacity_base')|0]#! km/s에 #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_dv_tender_add')|1]#! km/s를 더합니다."
  },
  "je_space_race_widget_fl_9_intel_known": {
-  "en": "Defenses #v [Country.MakeScope.ScriptValue('sr_disp_fl_9_tgt_def')|0]#!, integrity #v [Country.MakeScope.ScriptValue('sr_disp_fl_9_tgt_integrity')|0]%#!, marines #v [Country.MakeScope.ScriptValue('sr_disp_fl_9_tgt_marines')|0]#!. $je_space_race_widget_fl_intel_shared$",
-  "ko": "방어 시설 #v [Country.MakeScope.ScriptValue('sr_disp_fl_9_tgt_def')|0]#!, 내구도 #v [Country.MakeScope.ScriptValue('sr_disp_fl_9_tgt_integrity')|0]%#!, 해병 #v [Country.MakeScope.ScriptValue('sr_disp_fl_9_tgt_marines')|0]#!. $je_space_race_widget_fl_intel_shared$"
+  "en": "Defenses #v [Country.MakeScope.ScriptValue('sr_disp_fl_9_tgt_def')|0]#!, integrity #v [Country.MakeScope.ScriptValue('sr_disp_fl_9_tgt_integrity')|0]%#!, marines #v [Country.MakeScope.ScriptValue('sr_disp_fl_9_tgt_marines')|0]#!. $je_space_race_widget_fl_intel_shared$\\nSeizing it takes marine strength above #v [Country.MakeScope.ScriptValue('sr_disp_fl_9_tgt_need')|1]#! and kills #v [Country.MakeScope.ScriptValue('sr_disp_fl_9_tgt_dead')|1]#! of our battalions. This fleet brings #v [Country.MakeScope.ScriptValue('sr_fl_9_marines_eff')|1]#!.",
+  "ko": "방어 시설 #v [Country.MakeScope.ScriptValue('sr_disp_fl_9_tgt_def')|0]#!, 내구도 #v [Country.MakeScope.ScriptValue('sr_disp_fl_9_tgt_integrity')|0]%#!, 해병 #v [Country.MakeScope.ScriptValue('sr_disp_fl_9_tgt_marines')|0]#!. $je_space_race_widget_fl_intel_shared$\\n점령하려면 #v [Country.MakeScope.ScriptValue('sr_disp_fl_9_tgt_need')|1]#!(을)를 넘는 해병 전력이 필요하며, 우리 대대 #v [Country.MakeScope.ScriptValue('sr_disp_fl_9_tgt_dead')|1]#!개를 잃습니다. 이 함대의 전력은 #v [Country.MakeScope.ScriptValue('sr_fl_9_marines_eff')|1]#!입니다."
  },
  "je_space_race_widget_fl_9_intel_unknown": {
   "en": "Defenses about #v [Country.MakeScope.ScriptValue('sr_disp_fl_9_tgt_def_low')|0]–[Country.MakeScope.ScriptValue('sr_disp_fl_9_tgt_def_high')|0]#!. The site's integrity and marines are unknown. $je_space_race_widget_fl_intel_shared$ A Survey Colony Defenses operation against its holder shows them, and sharpens our fire on its defenses.",
@@ -7254,6 +7254,22 @@
  "je_space_race_widget_ld_amount_tt": {
   "en": "How many marines Land puts down or Embark takes aboard. Land opens with every marine aboard, Embark with the room aboard.",
   "ko": "'상륙'으로 내리거나 '탑승'으로 태울 해병 수입니다. '상륙'은 탑승한 해병 전원으로, '탑승'은 남은 탑승 공간만큼으로 설정된 채 열립니다."
+ },
+ "je_space_race_widget_ld_board": {
+  "en": "Boarding at Earth:",
+  "ko": "지구에서 탑승:"
+ },
+ "je_space_race_widget_ld_board_first": {
+  "en": "First",
+  "ko": "먼저"
+ },
+ "je_space_race_widget_ld_board_last": {
+  "en": "Last",
+  "ko": "나중"
+ },
+ "je_space_race_widget_ld_board_normal": {
+  "en": "Normal",
+  "ko": "보통"
  },
  "je_space_race_widget_ld_button": {
   "en": "Land",
@@ -10728,16 +10744,16 @@
   "ko": ". 굶주림 [JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_food_hunger_term')|+1] (회원국 국민의 #v [JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_food_famine_pct')|1]%#!가 기근 상태)"
  },
  "je_un_auth_tbl_delivery_hunger_tt": {
-  "en": "While the [concept_un_food_reserve] stands, famine costs it up to 10 points, as the members' people in [concept_famine]-struck states reach 5%, and gains it 3 while they are under half a percent.",
-  "ko": "[concept_un_food_reserve]이 유지되는 동안 [concept_famine]이 덮친 주의 회원국 국민이 5%에 이르면 기근으로 최대 10포인트를 잃고, 0.5% 미만이면 3을 얻습니다."
+  "en": "While the [concept_un_food_reserve] stands, famine costs up to 10 points, reached at 5% of the members' people in [concept_famine]-struck states. Under 0.5%, it adds 3 instead.",
+  "ko": "[concept_un_food_reserve]이 유지되는 동안 기근으로 최대 10포인트를 잃으며, [concept_famine]이 덮친 주에 사는 회원국 국민이 5%에 이르면 최대가 됩니다. 0.5% 미만이면 대신 3을 얻습니다."
  },
  "je_un_auth_tbl_delivery_label": {
   "en": "Delivery",
   "ko": "이행"
  },
  "je_un_auth_tbl_delivery_tt": {
-  "en": "#title Delivery#! (−10 to +10)\\nWhat the UN has delivered, from 0 to +10: aid, peacekeepers, emergency loans, mandates discharged as written, Food Reserve grain and #bold missions accomplished#! (+1 each, −1 for each that fails), each halving every four years.\\n$je_un_auth_tbl_delivery_hunger_tt$",
-  "ko": "#title 이행#! (−10~+10)\\n유엔이 해낸 일로, 0에서 +10까지입니다. 구호, 평화 유지군, 긴급 차관, 문서대로 완수한 위임, 식량 비축 곡물, #bold 완수한 임무#!(각 +1, 실패 시 각 −1)이며, 각각 4년마다 절반이 됩니다.\\n$je_un_auth_tbl_delivery_hunger_tt$"
+  "en": "#title Delivery#! (−10 to +10)\\nWhat the UN has delivered, from 0 to +10: aid, peacekeepers, emergency loans, mandates discharged as written, Food Reserve grain and #bold missions accomplished#! (+1 each, −1 for a failure), each halving every four years.\\n$je_un_auth_tbl_delivery_hunger_tt$",
+  "ko": "#title 이행#! (−10~+10)\\n유엔이 해낸 일로, 0에서 +10까지입니다. 구호, 평화 유지군, 긴급 차관, 문서대로 완수한 위임, 식량 비축 곡물, #bold 완수한 임무#!(각 +1, 실패 시 −1)이며, 각각 4년마다 절반이 됩니다.\\n$je_un_auth_tbl_delivery_hunger_tt$"
  },
  "je_un_auth_tbl_funding_detail": {
   "en": "programs [JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_funding_programmes_pct')|0]% and development aid [JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_funding_dev_money_pct')|0]%, together [JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_funding_pct')|0]%. Dues withheld [JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_arrears_share_pct')|0]%",
@@ -10748,8 +10764,8 @@
   "ko": "자금 지원"
  },
  "je_un_auth_tbl_funding_tt": {
-  "en": "#title Funding#! (−10 to +10)\\nFunding has two parts, −5 to +10 together. The first is the power of members of [concept_major_power] rank or above that run its programs (peacekeeping, human rights, arms control): two programs count in full, one counts half. The second is the members' Development Programs contributions to the [concept_un_development_fund], in full at 0.7% of GDP a year. Withheld [concept_un_dues] cost up to 15 more, by the withholders' share of the members' GDP.",
-  "ko": "#title 자금 지원#! (−10~+10)\\n자금 지원은 두 부분이며 합쳐 −5~+10입니다. 첫째는 프로그램(평화 유지, 인권, 군비 통제)을 운영하는 [concept_major_power] 이상 회원국의 힘입니다. 프로그램 두 개는 전부, 하나는 절반으로 계산합니다. 둘째는 회원국의 개발 프로그램이 [concept_un_development_fund]에 내는 기여금으로, 연간 GDP의 0.7%이면 전부 반영됩니다. 미납된 [concept_un_dues]은 미납국이 회원국 GDP에서 차지하는 비중에 따라 최대 15를 추가로 깎습니다."
+  "en": "#title Funding#! (−10 to +10)\\nFunding has two parts, −5 to +10 together. The first is the power of members of [concept_major_power] rank or above that run its programs: two programs count in full, one counts half. The second is the members' Development Programs contributions to the [concept_un_development_fund], in full at 0.7% of GDP a year. Withheld [concept_un_dues] cost up to 15 more, by the withholders' share of the members' GDP.",
+  "ko": "#title 자금 지원#! (−10~+10)\\n자금 지원은 두 부분이며 합쳐 −5~+10입니다. 첫째는 프로그램을 운영하는 [concept_major_power] 이상 회원국의 힘입니다. 프로그램 두 개는 전부, 하나는 절반으로 계산합니다. 둘째는 회원국의 개발 프로그램이 [concept_un_development_fund]에 내는 기여금으로, 연간 GDP의 0.7%이면 전부 반영됩니다. 미납된 [concept_un_dues]은 미납국이 회원국 GDP에서 차지하는 비중에 따라 최대 15를 추가로 깎습니다."
  },
  "je_un_auth_tbl_order_detail": {
   "en": "[JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_at_war_pct')|0]% of world prestige at war with members",

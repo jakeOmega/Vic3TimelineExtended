@@ -519,6 +519,10 @@
   "en": "Diplomatic Friction",
   "ko": "외교적 마찰"
  },
+ "te_expelled_diplomats_treaty_tt": {
+  "en": "Neither country has expelled the other's diplomats over a [Concept('concept_covert_operations', 'covert operation')] within the last year",
+  "ko": "지난 1년 동안 두 국가 모두 [Concept('concept_covert_operations', '비밀 공작')]을 이유로 상대국의 외교관을 추방하지 않았음"
+ },
  "te_jmap_tt_reach_bombers_subject_next": {
   "en": "#b [THIS.GetState.GetName]#!\\nIn your bombers' reach: it is next to your subject #v [THIS.GetState.MakeScope.Var('te_jmap_rch_via').GetCountry.GetName]#!.",
   "ko": "#b [THIS.GetState.GetName]#!\\n우리 폭격기 사정권: 우리의 종속국 #v [THIS.GetState.MakeScope.Var('te_jmap_rch_via').GetCountry.GetName]#!에 인접해 있습니다."
