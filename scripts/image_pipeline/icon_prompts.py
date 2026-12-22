@@ -486,6 +486,12 @@ CATEGORIES = {
         folder="war_goals", size=160, mode="cutout", fill=0.86, grade_strength=0.5,
         entity_dir="common/diplomatic_plays", field="texture",
         style="{subject}, one chunky readable object, " + PAINTED),
+    # The custom religions, one icon per heritage. Not rendered yet, and the size and
+    # layout are guesses: measure vanilla's religion_icons before the first render.
+    "religion": dict(
+        folder="religion_icons", size=100, mode="cutout", fill=0.92,
+        entity_dir="common/religions", field="icon",
+        style=("{subject}, one compact bold object, simple chunky silhouette, " + PAINTED)),
     "journal_entry": dict(
         folder="event_icons", size=150, mode="cutout", fill=0.89, panel_preview=True,
         entity_dir="common/journal_entries", field="icon",
@@ -2156,6 +2162,17 @@ ICONS: dict[str, dict[str, dict]] = {
         # Potent Formulations (vanilla's Pure Opium, an opium box and pipe).
         "generic_opium_prestige": {"subject": "a small open silver pillbox lined with blue velvet, full of glossy red-and-white capsules", "seed": 1,
                                    "now": f"{_GI}/goods_icons/prestige_goods/generic_opium_prestige.dds"},
+    },
+    # The custom religions, on vanilla's icons until these are rendered (owner, 2026-12-22):
+    # one per heritage, none of them an existing faith's own emblem.
+    "religion": {
+        "custom_religion_christian": {"subject": "a stout golden shepherd's crook crossed with a thick lit candle", "seed": None},
+        "custom_religion_muslim": {"subject": "a brass mosque lantern with pierced star-shaped panes glowing green", "seed": None},
+        "custom_religion_jewish": {"subject": "an open parchment scroll on two thick carved wooden rollers with silver finials", "seed": None},
+        "custom_religion_eastern": {"subject": "a round three-legged bronze incense burner with a curl of thick grey smoke", "seed": None},
+        "custom_religion_animist": {"subject": "a carved wooden spirit mask with a ring of large colorful feathers", "seed": None},
+        "custom_religion_buddhist": {"subject": "a large open pink lotus flower with a golden heart", "seed": None},
+        "custom_religion_custom": {"subject": "a golden sunburst disc with one large blue gemstone in the middle", "seed": None},
     },
     # Batch 5: the mod's diplomatic plays on a vanilla war goal's picture.
     "war_goal": {
