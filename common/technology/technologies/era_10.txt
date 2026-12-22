@@ -33,6 +33,7 @@ generative_ai = {
 	category = production
 
 	modifier = {
+		state_skill_level_academics_mult = 0.1
 		country_weekly_innovation_max_add = 100
 		state_literacy_growth_add = 0.0001
 	}
@@ -269,6 +270,7 @@ jadc2 = {
 	}
 
 	modifier = {
+		state_skill_level_officers_mult = 0.1
 		unit_offense_mult = 0.1
 		unit_defense_mult = 0.1
 		country_institution_ministry_of_war_max_investment_add = 1

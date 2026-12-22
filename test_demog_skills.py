@@ -255,11 +255,13 @@ class TestModifierTypes(unittest.TestCase):
 
     def test_every_type_is_read(self):
         named = set(re.findall(r"(?m)^(\w+) = \{", self.TYPES.read_text(encoding="utf-8-sig")))
-        read = {f"state_skill_{a}_training_mult" for a in SKILLS} | {f"state_skill_need_{p}_add" for p in PROFESSIONS}
+        read = {f"state_skill_{a}_training_mult" for a in SKILLS} | {f"state_skill_need_{p}_add" for p in PROFESSIONS} \
+            | {f"state_skill_level_{p}_mult" for p in PROFESSIONS}
         self.assertEqual(named, read)
         text = EFFECTS.read_text(encoding="utf-8-sig")
         self.assertIn("modifier:state_skill_$A$_training_mult", text)
         self.assertIn("modifier:state_skill_need_$P$_add", text)
+        self.assertIn("modifier:state_skill_level_$P$_mult", text)
 
     def test_schools_and_ministries_carry_the_training(self):
         text = (ROOT / "common" / "institutions" / "extra_institutions.txt").read_text(encoding="utf-8-sig")
@@ -297,9 +299,9 @@ def step(s, t, entry, mig=0.0, country=0.0, adult=0.02):
     return s + (country - s) * mig
 
 
-def trained(skills, p, extra=0.0, k=None):
+def trained(skills, p, rise=0.0, k=None):
     k = k or _constants()
-    return min(1, sum(w * skills[a] for a, w in _weights(k)[p].items()) / max(k[f"te_demog_k_sk_l_{p}"] + extra, 0.1))
+    return min(1, sum(w * skills[a] for a, w in _weights(k)[p].items()) / max(k[f"te_demog_k_sk_l_{p}"] * (1 + rise), 0.1))
 
 
 class TestModel(unittest.TestCase):
@@ -339,7 +341,7 @@ class TestModel(unittest.TestCase):
 
     def test_a_raised_level_leaves_fewer_trained(self):
         s = targets(self.LITERATE)
-        self.assertAlmostEqual(trained(s, "clerks", extra=1.14), trained(s, "clerks") / 2)
+        self.assertAlmostEqual(trained(s, "clerks", rise=1.0), trained(s, "clerks") / 2)
 
 
 if __name__ == "__main__":

@@ -61,6 +61,7 @@ EXCLUDED_REGISTRY_GLOBS = [
     "common/production_methods/greenhouse_gas_generated_injects.txt",
     "common/production_methods/carbon_capture_generated_pms.txt",
     "common/production_methods/mine_coproduct_generated_pms.txt",
+    "common/production_methods/te_skill_levels_generated_injects.txt",
     "common/production_method_groups/mine_coproduct_generated_groups.txt",
     "common/production_method_groups/carbon_capture_generated_groups.txt",
     "common/buildings/zz_te_carbon_capture_injects.txt",

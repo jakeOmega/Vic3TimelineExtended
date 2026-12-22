@@ -57,9 +57,9 @@ Per state, once a year in the census, with i a skill, j a profession, p a free p
 The trained are a ceiling that includes the workers in the job, so hiring uses the spare up. One person may be trained for
 several professions; nothing is split between them. Nobody is ever fired for want of training.
 
-**Level.** `L[j] = L0[j] × Πh (1 + λ[j,h]) + Σm (employed by method m) × Δ[j,m] / employed[j]`
+**Level.** `L[j] = L0[j] × (1 + Σh λ[j,h]) × (1 + min(3, Σm (employed by method m) × Δ[j,m] / employed[j]))`
 
-L0 is fitted to 1836, h runs over technologies and laws, m over production methods.
+L0 is fitted to 1836, h runs over technologies, m over production methods; λ and Δ are shares of L0.
 
 **Hand-out**, each quarter under Full: the spare, counted afresh, goes to the state's other free pops in proportion to
 workforce × P / (P + 5), P vanilla's potential for the job. At least 0.5% of the employed is handed out each quarter, so a
@@ -92,16 +92,20 @@ Ministry of War +5% Command. The ministries' figures are first guesses.
 **What the fit says** (saves of 1836 and of the owner's games, 1909 to 2062; parameters in the thread's `fit-round-4.md`).
 Fitted on some countries and tested on others, the 1836 model is within a factor of 1.1 to 1.5 a country. With the planned
 rises for academics, bureaucrats and officers in, the owner's countries hold these trained engineers per job in
-1969/1994/2009/2020/2044: 2.0, 1.8, 1.9, 1.7, 2.5; countries under 50% literacy: 2.2, 1.1, 0.9, 0.5, 0.5. The rises for
-machinists, clerks and shopkeepers have not been run.
+1969/1994/2009/2020/2044: 2.0, 1.8, 1.9, 1.7, 2.5; countries under 50% literacy: 2.2, 1.1, 0.9, 0.5, 0.5. With the
+list of § 5 item 2 run method by method, no big country he played runs short of anyone, and the rises come out below the planned ceilings (countries under
+50% literacy have 1.0 to 1.9 machinists per job from 1994, as they would without the rises, and Bharat's academics
+fall to 0.8 in 2062): his country's workers of 1994 are at ×3.1 for academics, ×4.4 bureaucrats, ×1.7 officers, ×1.7 clerks,
+×1.1 machinists and ×1.5 shopkeepers, with 3.9, 5.3, 63, 3.1, 3.7 and 8.3 trained per job.
 
 ## 5. Build order
 
 1. **The core (PR 2857):** the model above, the 1836 levels, schools and ministries, the Skills section, and the hook for
-   production methods (`state_skill_need_<profession>_add`) with no method carrying it. Levels don't rise yet.
-2. **The rises:** a list of production methods, technologies and laws with their Δ and λ, for the owner to look over before it
-   is built. Many steps of 5 to 15%, each shown in its tooltip; most on production methods. Full investment should hold about
-   two trained people per job, neglect about one.
+   production methods (`state_skill_need_<profession>_add`). Merged 2026-12-21.
+2. **The rises (built):** the list the owner approved on 2026-12-21, on production methods (`RISES` in
+   `scripts/generators/gen_skill_levels.py`) and eight technologies (`state_skill_level_<profession>_mult`). Left off it when
+   built, because the method leaves the profession no jobs: AI management in most factories and power plants, Robotic Service
+   Providers, Autonomous Logistics; and Conscription Centers, which employ nobody of their own.
 3. **Country pool:** scarce skills move between a country's states, the country's total unchanged.
 4. **Global migrant pool:** leavers average their skills into global figures, arrivals draw from them as laws and policies
    allow, and drawing above the average lowers it. Net flows only.
@@ -124,5 +128,4 @@ Claude's, for the owner to overrule:
 ## 7. Open questions
 
 - Every figure in § 4 marked a first guess.
-- Which production methods, technologies and laws raise which levels (§ 5, item 2).
 - Which laws set the migrants' draw (§ 5, item 4).

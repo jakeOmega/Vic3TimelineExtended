@@ -21,6 +21,12 @@
 # level counts as an academy-trained battalion: the country's share of them
 # scales te_officer_academies_standing (Armed Forces strength and attraction).
 pm_officer_academies = {
+	state_modifiers = {
+		workforce_scaled = {
+			state_skill_need_officers_add = 330.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+		}
+	}
+
 	texture = "gfx/interface/icons/production_method_icons/ownership_academics.dds"
 
 	profession_ratio = {
@@ -58,6 +64,12 @@ pm_officer_academies = {
 # would multiply it by the building's level. Mobilization options' own goods
 # are not affected.
 pm_expeditionary_logistics = {
+	state_modifiers = {
+		workforce_scaled = {
+			state_skill_need_officers_add = 210.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+		}
+	}
+
 	texture = "gfx/interface/icons/production_method_icons/logistics_center.dds"
 
 	profession_ratio = {
@@ -86,6 +98,12 @@ pm_expeditionary_logistics = {
 # servicemen's health. Needs one of the augmentation laws that allow enhancement, like the
 # Voluntary and Mandatory Enhancement mobilization options.
 pm_neural_grafting = {
+	state_modifiers = {
+		workforce_scaled = {
+			state_skill_need_officers_add = 320.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+		}
+	}
+
 	texture = "gfx/interface/icons/production_method_icons/pharmacies.dds"
 
 	profession_ratio = {
@@ -155,6 +173,7 @@ pm_reserve_cadre = {
 	}
 	state_modifiers = {
 		workforce_scaled = {
+			state_skill_need_officers_add = 100.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
 			state_reserve_battalions_add = 2
 		}
 	}

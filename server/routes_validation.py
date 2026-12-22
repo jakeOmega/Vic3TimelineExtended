@@ -1372,6 +1372,12 @@ class ValidationRoutes:
                     "header_marker": True,
                 },
                 {
+                    "pattern": "common/production_methods/te_skill_levels_generated_injects.txt",
+                    "owner": "scripts/generators/gen_skill_levels.py",
+                    "input": "RISES and MEASURED_JOBS in the script + merged PM employment",
+                    "header_marker": True,
+                },
+                {
                     "pattern": "common/script_values/household_emissions_generated_values.txt",
                     "owner": "gen_carbon_capture_pms.py",
                     "input": "merged buy packages, heating weights/caps, pop types, coal/oil prices",
