@@ -514,7 +514,8 @@ class WorldWarEarlyUnlockTest(EntryNetShape, unittest.TestCase):
         for part in ("te_world_war_on = yes", "country_rank >= rank_value:great_power",
                      "NOT = { has_journal_entry = je_world_war }", "NOT = { has_inactive_journal_entry = je_world_war }",
                      "NOT = { has_global_variable = ww_ended_by_rule }", "NOT = { has_variable = ww_entry_resolved }",
-                     "NOT = { ww_resting_after_early_war = yes }", "is_revolutionary = no", "ww_era_reached = yes"):
+                     "NOT = { ww_resting_after_early_war = yes }", "is_revolutionary = no",
+                     words(braced(self.triggers, r"^ww_era_reached = \{"))):
             self.assertIn(part, due)
         self.assertTrue(due.endswith("ww_opposed_great_power_exists = yes "
                                      "NOT = { any_country = { has_variable = ww_peace_concluded } }"),

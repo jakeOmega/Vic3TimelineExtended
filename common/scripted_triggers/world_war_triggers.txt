@@ -252,7 +252,15 @@ ww_entry_due = {
 	NOT = { has_variable = ww_entry_resolved }
 	NOT = { ww_resting_after_early_war = yes }
 	is_revolutionary = no
-	ww_era_reached = yes
+	# ww_era_reached, written out: scripts/analysis/event_guarantees.py opens one
+	# level of scripted trigger, and reads here what the entry's events may assume.
+	OR = {
+		has_technology_researched = combined_arms
+		AND = {
+			te_world_war_early = yes
+			has_technology_researched = trench_works
+		}
+	}
 	ww_opposed_great_power_exists = yes
 	NOT = { any_country = { has_variable = ww_peace_concluded } }
 }
