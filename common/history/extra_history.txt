@@ -21,11 +21,29 @@ GLOBAL = {
 		activate_law = law_type:law_traditional_heredity
 		activate_law = law_type:law_unregulated_banking
 		activate_law = law_type:law_capture_standard_none # hidden group: the engine gives it no default, and a country with no law in a group logs a political_movement.cpp error every tick
+		# Laws a country could not keep are swapped by the monthly sweep
+		# (te_fix_inconsistent_laws) a month in, so each rule here gives only
+		# what the country's other laws allow; test_starting_laws_consistent.py.
 		if = {
 			limit = {
 				NOT = { has_law = law_type:law_guild_system }
+				NOT = { has_law = law_type:law_traditionalism } # bars Freedom of Contract: the Papal States, Persia, Poland, Mecklenburg, Mascara
 			}
 			activate_law = law_type:law_freedom_of_contract
+		}
+		# Vanilla gives Spain, Portugal, Wallachia and Moldavia Elected
+		# Bureaucrats without a vote, which the mod's version of the law needs.
+		if = {
+			limit = {
+				has_law = law_type:law_elected_bureaucrats
+				NOR = {
+					has_law = law_type:law_landed_voting
+					has_law = law_type:law_wealth_voting
+					has_law = law_type:law_census_voting
+					has_law = law_type:law_universal_suffrage
+				}
+			}
+			activate_law = law_type:law_appointed_bureaucrats
 		}
 		if = {
 			limit = {
@@ -177,6 +195,14 @@ GLOBAL = {
 		activate_law = law_type:law_feudal_contracts
 		activate_law = law_type:law_ministry_of_foreign_affairs # Russian MFA, 1802 reforms
 		activate_law = law_type:law_ministry_of_war # Ministry of War, 1802
+	}
+	# Two starting laws vanilla gives republics that need a monarchy, theocracy
+	# or chiefdom (the first is this mod's rule, the second vanilla's own).
+	c:CIR ?= { # Circassia: People of the Book under a Parliamentary Republic
+		activate_law = law_type:law_state_religion
+	}
+	c:EZO ?= { # Ezochi: Subjecthood under a Presidential Republic
+		activate_law = law_type:law_national_supremacy
 	}
 	c:USA = {
 		activate_law = law_type:law_free_testation # Primogeniture and entail gone by c. 1800, no forced shares
