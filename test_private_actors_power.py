@@ -1073,7 +1073,7 @@ class DominanceEaseTest(unittest.TestCase):
         hover = next(ln for ln in read("localization/english/te_miscellaneous_l_english.yml").split("\n")
                      if ln.startswith(" te_pa_aw_goal_5_tt:"))
         self.assertIn("When its [Concept('concept_te_pa_cartel','cartel')] stands at its "
-                      "[Concept('concept_te_pa_ceiling','ceiling')], the firm turns from Dominance to its other goals.",
+                      "[Concept('concept_te_pa_ceiling','ceiling')], the firm turns to its other goals.",
                       hover)
 
     def test_the_factor(self):

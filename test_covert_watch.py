@@ -625,16 +625,17 @@ SGUIS = ROOT / "common/scripted_guis/covert_warfare_sguis.txt"
 MESSAGES_FILE = ROOT / "common/messages/extra_messages.txt"
 WIDGET = ROOT / "gui/journal_entry_widgets/covert_operations_widget.gui"
 NOTICES = ("covert_exposure_shored_notice", "covert_exposure_expelled_notice",
-           "covert_exposure_turned_notice", "covert_catch_watched_notice")
+           "covert_exposure_turned_notice", "covert_exposure_un_notice", "covert_catch_watched_notice")
 
 
 class FollowUp(unittest.TestCase):
     """The defender's follow-up is chosen with the exposure and lands with it
     (owner, 2026-11-04): no second event after the player has decided."""
 
-    def test_three_expose_options_differ_only_in_the_follow_up(self):
+    def test_expose_options_differ_only_in_the_follow_up(self):
         ev = event(".3")
-        for name, code in (("covert_warfare.3.a", 1), ("covert_warfare.3.expel", 2), ("covert_warfare.3.turn", 3)):
+        for name, code in (("covert_warfare.3.a", 1), ("covert_warfare.3.expel", 2), ("covert_warfare.3.turn", 3),
+                           ("covert_warfare.3.un", 4)):
             opt = option(ev, name)
             self.assertIn("covert_catch_expose = { RESPONSE = %d }" % code, opt, name)
         self.assertIn("default_option = yes", option(ev, "covert_warfare.3.a"))
@@ -642,7 +643,7 @@ class FollowUp(unittest.TestCase):
         self.assertIn("show_as_tooltip", option(ev, "covert_warfare.3.a"))
         self.assertIn("value = covert_expulsion_relations", option(ev, "covert_warfare.3.expel"))
         # Let it run stays last, after the three exposures.
-        self.assertGreater(ev.index("name = covert_warfare.3.b"), ev.index("name = covert_warfare.3.turn"))
+        self.assertGreater(ev.index("name = covert_warfare.3.b"), ev.index("name = covert_warfare.3.un"))
 
     def test_the_follow_up_is_set_only_when_the_exposure_goes_out(self):
         body = scripted_effect("covert_exposure_fire_with_response")
@@ -667,7 +668,7 @@ class FollowUp(unittest.TestCase):
         expel = str(_innermost_enclosing(body, "post_notification = covert_exposure_expelled_notice", "if = {"))
         self.assertIn("var:iw_expose_response = 2", expel)
         self.assertIn("value = covert_expulsion_relations", expel)
-        self.assertEqual(expel.count("covert_net_expel"), 2)
+        self.assertIn("covert_expel_diplomats = { TARGET = scope:iw_exposed_by }", expel)
         turn = body[body.index("else_if = {"):body.index("post_notification = covert_exposure_turned_notice")]
         self.assertIn("var:iw_expose_response = 3", turn)
         self.assertIn("covert_can_watch = yes", turn)
@@ -675,6 +676,34 @@ class FollowUp(unittest.TestCase):
         shore = body[body.rindex("else = {"):]
         self.assertIn("covert_counterintel_alert_add = yes", shore)
         self.assertIn("post_notification = covert_exposure_shored_notice", shore)
+
+    def test_an_expulsion_closes_both_sides(self):
+        # #802: networks, improving relations and new treaties, each way.
+        body = scripted_effect("covert_expel_diplomats")
+        for name in ("covert_net_expel", "set_diplomats_expelled", "name = te_expelled_diplomats_of"):
+            self.assertEqual(body.count(name), 2, name)
+        self.assertIn("covert_expel_diplomats = { TARGET = scope:iw_exposed_by }",
+                      option(event(".2"), "covert_warfare.2.c"))
+        rules = (ROOT / "common/scripted_rules/00_scripted_rules.txt").read_text(encoding="utf-8-sig")
+        rule = rules[rules.index("\ncan_sign_treaty_with = {"):rules.index("\ncan_threaten_naval_hostilities = {")]
+        self.assertIn("NOT = { var:te_expelled_diplomats_of ?= scope:other_country }", rule)
+        self.assertIn("NOT = { var:te_expelled_diplomats_of ?= root }", rule)
+
+    def test_the_un_case_is_for_operations_not_already_recorded(self):
+        triggers = (ROOT / "common/scripted_triggers/covert_warfare_triggers.txt").read_text(encoding="utf-8-sig")
+        gate = triggers[triggers.index("\ncovert_can_bring_un_case = {"):triggers.index("\ncovert_close_to = {")]
+        for line in ("has_global_variable = un_founded", "has_modifier = un_member_modifier",
+                     "NOT = { covert_code_tier_severe = { VAR = $VAR$ } }", "NOT = { has_war_with = $TARGET$ }"):
+            self.assertIn(line, gate)
+        self.assertIn("covert_can_bring_un_case = { TARGET = scope:iw_exposed_by VAR = iw_last_exposed_type }",
+                      option(event(".2"), "covert_warfare.2.un"))
+        self.assertIn("covert_can_bring_un_case = { TARGET = scope:iw_catcher_attacker VAR = iw_caught_type_code }",
+                      option(event(".3"), "covert_warfare.3.un"))
+        # Read again when the exposure lands, with the shoring up below it.
+        body = scripted_effect("covert_exposure_response_apply")
+        branch = body[body.index("var:iw_expose_response = 4"):body.index("post_notification = covert_exposure_un_notice")]
+        self.assertIn("covert_can_bring_un_case = ", branch)
+        self.assertIn("covert_un_case_bring = { TARGET = scope:iw_exposed_by }", branch)
 
     def test_the_alert_refreshes_rather_than_stacks(self):
         body = scripted_effect("covert_counterintel_alert_add")
