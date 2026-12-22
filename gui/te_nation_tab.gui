@@ -1192,6 +1192,7 @@ types te_nation_widget_types
 
 		te_nation_overview_panel = {}
 		te_nation_section_governance = {}
+		te_nation_section_luminaries = {}
 		te_nation_section_society = {}
 		te_nation_section_economy = {}
 		te_nation_section_gdp = {}
@@ -1218,6 +1219,11 @@ types te_nation_widget_types
 		blockoverride "column_1" {
 			te_nation_overview_panel = {}
 			te_nation_section_governance = {
+				blockoverride "te_nation_header_size" {
+					size = { 520 44 }
+				}
+			}
+			te_nation_section_luminaries = {
 				blockoverride "te_nation_header_size" {
 					size = { 520 44 }
 				}
