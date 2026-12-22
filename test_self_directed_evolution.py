@@ -286,8 +286,8 @@ class ParityArithmeticTest(unittest.TestCase):
                         "law_cultural_exclusion", "law_multicultural")
 
     def _by_era_9(self):
-        """{law: (shared trait, shared group, none)} under each citizenship law with Civil Rights Movement and Social
-        Justice Movements, the two technologies that raise the figures."""
+        """{law: (shared trait, shared group, none)} under each citizenship law with Social Justice Movements, the one
+        technology that raises the figures (Civil Rights Movement adds nothing; owner, 2026-12-22)."""
         text = _code(_read(CITIZENSHIP))
         techs = [_heritage_lines(_sub(_tech(t), "modifier"))
                  for t in ("civil_rights_movement", "social_justice_movements")]
@@ -299,9 +299,9 @@ class ParityArithmeticTest(unittest.TestCase):
 
     def test_the_figures_the_law_s_comment_quotes(self):
         self.assertEqual(self._by_era_9(), {
-            "law_subjecthood": (20, 25, 20), "law_ethnostate": (40, 30, 10), "law_national_supremacy": (20, 20, 20),
-            "law_racial_segregation": (60, 60, 0), "law_cultural_exclusion": (20, 20, 20),
-            "law_multicultural": (20, 20, 20)})
+            "law_subjecthood": (20, 20, 5), "law_ethnostate": (40, 25, -5), "law_national_supremacy": (20, 15, 5),
+            "law_racial_segregation": (60, 55, -15), "law_cultural_exclusion": (20, 15, 5),
+            "law_multicultural": (20, 15, 5)})
 
     def test_a_flat_bonus_would_rank_no_shared_heritage_first(self):
         """The spec's +20 on no shared heritage alone, under the four inclusive laws."""
