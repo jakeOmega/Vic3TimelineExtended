@@ -388,7 +388,7 @@ class Tile(unittest.TestCase):
         self.assertIn("[concept_infrastructure]", loc_value("te_state_climate_works_tt"))
         self.assertIn("Ranches lose half", loc_value("te_state_climate_farm_tt"))
         self.assertIn("[concept_sol]", loc_value("te_state_climate_heat_stress_tt"))
-        self.assertIn("Air conditioning", loc_value("te_state_climate_heat_stress_tt"))
+        self.assertIn("air conditioning", loc_value("te_state_climate_heat_stress_tt"))
         self.assertEqual(values_body("te_climate_farm_heat"),
                          "value = te_climate_heat_stress multiply = te_climate_stress_farm_per_point")
         self.assertEqual(values_body("te_climate_stress_sol_now"),

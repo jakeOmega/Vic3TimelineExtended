@@ -169,7 +169,6 @@ spelled-fraction	banking_cycle_events.160.c
 spelled-fraction	decolonization_events.61.a_tt
 spelled-fraction	gm_arch_site_pompeii_found
 spelled-fraction	gm_arch_site_pompeii_history
-spelled-fraction	nd_w_survivability_tt
 spelled-fraction	setting_te_small_economy_construction_enabled
 spelled-fraction	setting_te_small_economy_construction_standard
 spelled-fraction	te_inflation.1.b.tt
