@@ -2,7 +2,8 @@
 """Release-only: take the census's inputs out of a build that ships with the census off.
 
 The census reads script-only modifier types (common/modifier_type_definitions/
-demographics_modifier_types.txt) from techs, laws, institutions and a static modifier.
+demographics_modifier_types.txt, and the skills' in demographics_skills_modifier_types.txt) from
+techs, laws, institutions, production methods and a static modifier.
 The engine never applies them, but their lines still render on those tooltips. A release
 that ships without the census runs this on its release branch, never on main:
 
@@ -34,7 +35,8 @@ import subprocess
 import sys
 from pathlib import Path
 
-TYPES_FILE = Path("common/modifier_type_definitions/demographics_modifier_types.txt")
+TYPES_FILES = (Path("common/modifier_type_definitions/demographics_modifier_types.txt"),
+               Path("common/modifier_type_definitions/demographics_skills_modifier_types.txt"))
 TRIGGERS = Path("common/scripted_triggers/te_demog_triggers.txt")
 RULES = Path("common/game_rules/extra_game_rules.txt")
 GATES = ("te_demog_cohorts_run", "te_demog_effects_run", "te_debug_demog_selfchecks_run")
@@ -99,9 +101,11 @@ def _tag(lines, i):
 def run(root, check=False):
     """Comment the census's inputs out under root; returns {path: (old, new)} of what changed."""
     root = Path(root)
-    _, type_lines = _read(root / TYPES_FILE)
-    types = [m.group(1) for m in map(re.compile(r"^(\w+) = \{").match, type_lines) if m]
-    assert types, TYPES_FILE
+    types = []
+    for types_file in TYPES_FILES:
+        found = [m.group(1) for m in map(re.compile(r"^(\w+) = \{").match, _read(root / types_file)[1]) if m]
+        assert found, types_file
+        types += found
     carrier = re.compile(rf"^\s*({'|'.join(types)})\s*=\s*\S")
     files = {}  # path -> (bom, old lines, new lines)
 
