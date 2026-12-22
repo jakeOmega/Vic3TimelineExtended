@@ -1,0 +1,2 @@
+﻿# Ready for the residence petition.
+	activate_law = law_type:law_cultural_exclusion

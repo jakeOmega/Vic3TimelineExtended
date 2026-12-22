@@ -1,0 +1,10 @@
+﻿# Capital pops of a primary culture outside the state religion, by acceptance. Works: all of them below 80.
+	set_global_variable = { name = qa_cf_n value = 0 }
+	set_global_variable = { name = qa_cf_lo value = 0 }
+	set_global_variable = { name = qa_cf_hi value = 0 }
+	every_scope_pop = { limit = { te_cit_chk_pop = yes } change_global_variable = { name = qa_cf_n add = 1 } }
+	every_scope_pop = { limit = { te_cit_chk_pop = yes pop_acceptance < 80 } change_global_variable = { name = qa_cf_lo add = 1 } }
+	every_scope_pop = { limit = { te_cit_chk_pop = yes pop_acceptance >= 80 } change_global_variable = { name = qa_cf_hi add = 1 } }
+	debug_log = "TE_QA_CF pops=[GetGlobalVariable('qa_cf_n').GetValue|0] below_80=[GetGlobalVariable('qa_cf_lo').GetValue|0] at_80_or_more=[GetGlobalVariable('qa_cf_hi').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+	if = { limit = { has_law = law_type:law_confessional_citizenship } debug_log = "TE_QA_CF law in force" }
+	else = { debug_log = "TE_QA_CF law NOT in force" }
