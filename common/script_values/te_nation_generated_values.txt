@@ -900,6 +900,10 @@ te_nation_src_foreign_count = {
 te_nation_src_treaty_aid_count = {
 	value = 0
 	if = {
+		limit = { has_modifier = te_ta_army_over_limit }
+		add = 1
+	}
+	if = {
 		limit = { has_modifier = te_ta_dev_aid_influence }
 		add = 1
 	}
@@ -908,7 +912,39 @@ te_nation_src_treaty_aid_count = {
 		add = 1
 	}
 	if = {
+		limit = { has_modifier = te_ta_education_aid_given }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_ta_education_aid_received }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_ta_healthcare_aid_given }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_ta_healthcare_aid_received }
+		add = 1
+	}
+	if = {
 		limit = { has_modifier = te_ta_innovation_given }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_ta_nuclear_aid_given }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_ta_nuclear_aid_received }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_ta_security_aid_given }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_ta_security_aid_received }
 		add = 1
 	}
 	if = {
@@ -1080,6 +1116,63 @@ te_nation_list_international_count = {
 			limit = { var:te_nation_src_treaty_aid > 0 }
 			add = te_nation_src_treaty_aid_count
 		}
+	}
+}
+
+# Used by: the Nation tab's algorithmic_mandate row, its Show Effects button (gui/te_nation_tab.gui)
+te_nation_row_algorithmic_mandate_count = {
+	value = 0
+	if = {
+		limit = { has_modifier = algorithmic_mandate }
+		add = 1
+	}
+}
+
+# Used by: the Nation tab's wealth_concentration row, its Show Effects button (gui/te_nation_tab.gui)
+te_nation_row_wealth_concentration_count = {
+	value = 0
+	if = {
+		limit = { has_modifier = inh_dispersed_wealth }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = inh_great_fortunes }
+		add = 1
+	}
+}
+
+# Used by: the Nation tab's construction_cost row, its Show Effects button (gui/te_nation_tab.gui)
+te_nation_row_construction_cost_count = {
+	value = 0
+	if = {
+		limit = { has_modifier = construction_cost_scaling }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = construction_cost_scaling_direct }
+		add = 1
+	}
+}
+
+# Used by: the Nation tab's private_construction row, its Show Effects button (gui/te_nation_tab.gui)
+te_nation_row_private_construction_count = {
+	value = 0
+	if = {
+		limit = { has_modifier = overinvestment_modifier }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = too_much_private_construction }
+		add = 1
+	}
+}
+
+# Used by: the Nation tab's global_tech row, its Show Effects button (gui/te_nation_tab.gui)
+te_nation_row_global_tech_count = {
+	value = 0
+	if = {
+		limit = { has_modifier = global_technological_development }
+		add = 1
 	}
 }
 
@@ -1341,6 +1434,18 @@ te_nation_types_governance_count = {
 		add = 1
 	}
 	if = {
+		limit = { has_modifier = te_ta_education_aid_given }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_ta_healthcare_aid_given }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_ta_security_aid_given }
+		add = 1
+	}
+	if = {
 		limit = { has_modifier = te_tax_ig_view_armed_forces_m1 }
 		add = 1
 	}
@@ -1549,6 +1654,18 @@ te_nation_group_authority_count = {
 		limit = { has_modifier = te_jud_unelected_authority }
 		add = 1
 	}
+	if = {
+		limit = { has_modifier = te_ta_education_aid_given }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_ta_healthcare_aid_given }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_ta_security_aid_given }
+		add = 1
+	}
 }
 
 # Used by: the country_authority_add row
@@ -1650,6 +1767,10 @@ te_nation_type_country_institution_cost_institution_health_system_mult_count = {
 		limit = { has_modifier = te_demog_health_bill_up }
 		add = 1
 	}
+	if = {
+		limit = { has_modifier = te_ta_healthcare_aid_given }
+		add = 1
+	}
 }
 
 # Used by: the country_institution_cost_institution_schools_mult row
@@ -1657,6 +1778,19 @@ te_nation_type_country_institution_cost_institution_schools_mult_count = {
 	value = 0
 	if = {
 		limit = { has_modifier = te_demog_ms_sex_education }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_ta_education_aid_given }
+		add = 1
+	}
+}
+
+# Used by: the country_institution_cost_institution_police_mult row
+te_nation_type_country_institution_cost_institution_police_mult_count = {
+	value = 0
+	if = {
+		limit = { has_modifier = te_ta_security_aid_given }
 		add = 1
 	}
 }
@@ -2784,6 +2918,18 @@ te_nation_types_society_count = {
 		limit = { has_modifier = te_ta_dev_aid_received }
 		add = 1
 	}
+	if = {
+		limit = { has_modifier = te_ta_education_aid_received }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_ta_healthcare_aid_received }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_ta_security_aid_received }
+		add = 1
+	}
 }
 
 # Used by: the living_standards subheading
@@ -2827,6 +2973,23 @@ te_nation_group_living_standards_count = {
 	}
 	if = {
 		limit = { has_modifier = te_ta_dev_aid_received }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_ta_education_aid_received }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_ta_healthcare_aid_received }
+		add = 1
+	}
+}
+
+# Used by: the state_standard_of_living_add row
+te_nation_type_state_standard_of_living_add_count = {
+	value = 0
+	if = {
+		limit = { has_modifier = te_ta_healthcare_aid_received }
 		add = 1
 	}
 }
@@ -2901,6 +3064,15 @@ te_nation_type_country_sol_expectations_lower_offset_add_count = {
 	}
 	if = {
 		limit = { has_modifier = te_mon_real_wage_dividend }
+		add = 1
+	}
+}
+
+# Used by: the state_education_access_add row
+te_nation_type_state_education_access_add_count = {
+	value = 0
+	if = {
+		limit = { has_modifier = te_ta_education_aid_received }
 		add = 1
 	}
 }
@@ -3073,6 +3245,10 @@ te_nation_group_unrest_count = {
 		limit = { has_modifier = te_demog_ms_crash_campaign }
 		add = 1
 	}
+	if = {
+		limit = { has_modifier = te_ta_security_aid_received }
+		add = 1
+	}
 }
 
 # Used by: the state_turmoil_effects_mult row
@@ -3088,6 +3264,10 @@ te_nation_type_state_turmoil_effects_mult_count = {
 	}
 	if = {
 		limit = { has_modifier = cr_suppression_modifier }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_ta_security_aid_received }
 		add = 1
 	}
 }
@@ -4070,6 +4250,10 @@ te_nation_types_science_and_space_count = {
 		limit = { has_modifier = te_ta_innovation_given }
 		add = 1
 	}
+	if = {
+		limit = { has_modifier = te_ta_nuclear_aid_given }
+		add = 1
+	}
 }
 
 # Used by: the research subheading
@@ -4179,6 +4363,10 @@ te_nation_group_research_count = {
 		limit = { has_modifier = te_ta_innovation_given }
 		add = 1
 	}
+	if = {
+		limit = { has_modifier = te_ta_nuclear_aid_given }
+		add = 1
+	}
 }
 
 # Used by: the country_tech_research_speed_mult row
@@ -4271,6 +4459,10 @@ te_nation_type_country_weekly_innovation_add_count = {
 	value = 0
 	if = {
 		limit = { has_modifier = te_ta_innovation_given }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_ta_nuclear_aid_given }
 		add = 1
 	}
 }
@@ -4685,6 +4877,10 @@ te_nation_types_international_count = {
 		add = 1
 	}
 	if = {
+		limit = { has_modifier = te_ta_army_over_limit }
+		add = 1
+	}
+	if = {
 		limit = { has_modifier = te_ta_dev_aid_influence }
 		add = 1
 	}
@@ -4867,6 +5063,10 @@ te_nation_group_standing_count = {
 	}
 	if = {
 		limit = { has_modifier = te_seabed_policy_unilateral_cost }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_ta_army_over_limit }
 		add = 1
 	}
 	if = {
@@ -5183,6 +5383,10 @@ te_nation_type_country_infamy_decay_mult_count = {
 	value = 0
 	if = {
 		limit = { has_modifier = decol_support_reputation_modifier }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_ta_army_over_limit }
 		add = 1
 	}
 }

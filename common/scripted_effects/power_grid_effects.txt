@@ -204,8 +204,8 @@ te_grid_world_update_effect = {
 			# (te_grid_ai_cable_reach_value, walked by te_grid_sea_reach_effect) would
 			# join it to another grid (te_grid_ai_interconnector_wanted). One a month at
 			# most, as government construction, while none of its own is still being
-			# built and its government queue is under a year: once the far end has a
-			# cable too, the next run joins the two grids. It never demolishes one: a
+			# built: once the far end has a cable too, the next run joins the two
+			# grids. It never demolishes one: a
 			# cable that joins nothing now may again when an agreement returns, and
 			# rebuilding costs 400 points. The walk grows with range (three Sea Nodes
 			# with Smart Grids and Quantum Materials, from about 30 states at one to a
@@ -215,7 +215,6 @@ te_grid_world_update_effect = {
 				limit = {
 					has_technology_researched = transistors
 					in_default = no
-					construction_queue_government_duration < 52
 					NOT = {
 						any_scope_building = {
 							is_building_type = building_grid_hvdc_interconnector
@@ -802,8 +801,10 @@ te_grid_refresh_partners_effect = {
 # state te_grid_station_ai_value ranks highest of those the building's
 # placement rule allows, in a market area where it makes Electricity or
 # beside an agreement partner's station (te_grid_ai_station_site). A station
-# costs 100 construction, so only a default or a government queue already a
-# year long holds it back.
+# costs 100 construction, so only a default or two stations of its own still
+# waiting to be built hold it back. Until 2026-12-22 the test was a government
+# queue under a year by construction_queue_government_duration, which reads far too
+# short in a market game (#2152) and so held nothing back.
 #
 # The site rule reads the country's Grid Interconnection Agreement partners,
 # and the balancing keeps that list only for a country with a station. So the
@@ -817,7 +818,7 @@ te_grid_ai_build_effect = {
 		if = {
 			limit = {
 				in_default = no
-				construction_queue_government_duration < 52
+				te_grid_ai_stations_waiting = no
 				# Skips the per-state search for a country with no power at all
 				# and no partner to bring it any.
 				OR = {

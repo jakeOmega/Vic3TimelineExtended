@@ -1,0 +1,108 @@
+﻿# ============================================================================
+# FORCED DISARMAMENT'S BATTALION LIMIT (#544; owner's ruling 2026-12-22: a
+# breach costs infamy, and the AI must know how to keep to the limit)
+# ============================================================================
+# Called by te_treaty_amounts.1 (events/te_treaty_amounts_events.txt), monthly.
+# Three things keep the AI out of trouble: its wanted army is capped at the
+# limit (zz_te_army_limit_injections.txt), so it builds no barracks past it;
+# te_ta_army_ai_cut takes it down to the limit, since it otherwise closes
+# barracks only when short of money; and neither runs in a war or a
+# diplomatic play, when the infamy waits too.
+# docs/systems/mod_systems/treaties.md § "Negotiated Amounts".
+# ============================================================================
+
+# Country scope. Keeps var:te_ta_army_limit and charges the breach.
+te_ta_army_limit_refresh = {
+	# The strictest of its limits
+	remove_variable = te_ta_army_limit
+	every_scope_treaty = {
+		every_scope_article = {
+			limit = {
+				has_type = forced_disarmament
+				source_country ?= root
+				exists = input_quantity
+			}
+			source_country = {
+				if = {
+					limit = {
+						OR = {
+							NOT = { has_variable = te_ta_army_limit }
+							var:te_ta_army_limit > prev.input_quantity
+						}
+					}
+					set_variable = { name = te_ta_army_limit value = prev.input_quantity }
+				}
+			}
+		}
+	}
+	if = {
+		limit = {
+			te_ta_army_excess > 0
+			is_at_war = no
+			is_diplomatic_play_committed_participant = no
+		}
+		if = {
+			limit = { is_ai = yes }
+			te_ta_army_ai_cut = yes
+		}
+		if = {
+			limit = {
+				NOT = { has_variable = te_ta_army_limit_grace }
+				te_ta_army_over_pct > 0
+			}
+			add_modifier = { name = te_ta_army_over_limit multiplier = te_ta_army_over_pct }
+			if = {
+				limit = { infamy < te_ta_army_infamy_ceiling }
+				change_infamy = te_ta_army_over_infamy
+			}
+		}
+	}
+}
+
+# Country scope, an AI over its limit: one state's barracks a month. The
+# largest that fits inside the excess closes; when every one is larger than
+# the excess, the smallest is cut down by it, removed and built again at the
+# lower level as vanilla's destroy_barracks does, so the fewest men retrain.
+te_ta_army_ai_cut = {
+	save_scope_value_as = { name = te_ta_army_cut value = te_ta_army_excess }
+	debug_log = "TE_INFO army_limit_ai_cut country=[THIS.GetCountry.GetNameNoFormatting] limit=[THIS.Var('te_ta_army_limit').GetValue|0] over=[SCOPE.ScriptValue('te_ta_army_excess')|0]"
+	if = {
+		limit = {
+			any_scope_state = {
+				te_ta_barracks_level > 0
+				te_ta_barracks_level <= scope:te_ta_army_cut
+			}
+		}
+		ordered_scope_state = {
+			limit = {
+				te_ta_barracks_level > 0
+				te_ta_barracks_level <= scope:te_ta_army_cut
+			}
+			order_by = te_ta_barracks_level
+			max = 1
+			check_range_bounds = no
+			remove_building = building_barrack
+		}
+	}
+	else = {
+		ordered_scope_state = {
+			limit = { te_ta_barracks_level > scope:te_ta_army_cut }
+			order_by = te_ta_barracks_level_ascending
+			max = 1
+			check_range_bounds = no
+			save_scope_value_as = {
+				name = te_ta_barracks_kept
+				value = {
+					value = te_ta_barracks_level
+					subtract = scope:te_ta_army_cut
+				}
+			}
+			remove_building = building_barrack
+			create_building = {
+				building = building_barrack
+				level = scope:te_ta_barracks_kept
+				reserves = 1
+			}
+		}
+	}
+}

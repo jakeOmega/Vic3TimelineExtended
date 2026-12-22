@@ -307,6 +307,13 @@ class World:
         return [line for line in self.log if " %s " % name in line]
 
 
+def value_of_global(raw):
+    try:
+        return float(raw)
+    except ValueError:
+        return True
+
+
 class Run:
     """One execution of an effect."""
 
@@ -503,7 +510,14 @@ class Run:
                 target.vars.pop(value, None)
             elif key == "set_global_variable":
                 fields = {k: v for k, _o, v in value} if isinstance(value, list) else {"name": value}
-                self.world.globals[fields["name"]] = True
+                # days: only the ten-year hold on construction_site_unstaffed's line, modeled in log_hold_over.
+                self.world.globals[fields["name"]] = value_of_global(fields["value"]) if "value" in fields else True
+            elif key == "change_global_variable":
+                fields = {k: v for k, _o, v in value}
+                self.world.globals[fields["name"]] += float(fields["add"])
+            elif key == "remove_global_variable":
+                assert value in self.world.globals, "remove_global_variable of unset %s" % value
+                del self.world.globals[value]
             elif key == "add_modifier":
                 fields = {k: v for k, _o, v in value}
                 if kind == "state":
@@ -1139,6 +1153,48 @@ class TheSelfChecks(unittest.TestCase):
             world.week()
             self.assertEqual(len(world.lines("construction_site_unstaffed")), 1 if week >= 8 else 0, week)
         self.assertEqual(world.lines("construction_site_delivery"), [])
+
+    def test_a_stall_is_still_seen_after_the_delivery_check_has_read(self):
+        # #1787: the check used to stop at the delivery verdict, so it never spoke after a game's first years.
+        world = World()
+        fine = Country(world, purchase=100.0)
+        fine.site()
+        for _ in range(12):
+            world.week()
+        self.assertEqual(len(world.lines("construction_site_delivery")), 1)
+        self.assertEqual(world.lines("construction_site_unstaffed"), [])
+        world.labor = 0
+        first, second = Country(world, purchase=100.0), Country(world, purchase=100.0)
+        first.site()
+        second.site()
+        small = Country(world, purchase=39.0)
+        small.site()
+        for _ in range(30):
+            world.week()
+        # One line while the ten-year hold lasts, though both stay stalled; the second is counted for the next line.
+        self.assertEqual(len(world.lines("construction_site_unstaffed")), 1)
+        self.assertEqual(world.globals["te_cm_site_stalls"], 1)
+        del world.globals["te_cm_site_stall_logged"]  # ten years on
+        third = Country(world, purchase=100.0)
+        third.site()
+        for _ in range(8):
+            world.week()
+        self.assertEqual(len(world.lines("construction_site_unstaffed")), 2)
+        self.assertNotIn("te_cm_site_stalls", world.globals)
+        self.assertEqual(world.errors, [])
+
+    def test_the_count_starts_over_once_a_site_has_a_crew(self):
+        world = World(labor=0)
+        country = Country(world, purchase=100.0)
+        country.site()
+        for _ in range(2):
+            world.week()
+        self.assertEqual(country.get("te_cm_chk_skips"), 2)
+        world.labor = 1000
+        for _ in range(20):
+            world.week()
+        self.assertFalse(country.has("te_cm_chk_skips"))
+        self.assertEqual(world.lines("construction_site_unstaffed"), [])
 
     def test_no_such_verdict_in_a_game_that_works(self):
         for surplus, hiring_first, world in shedding_worlds():

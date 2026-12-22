@@ -2499,7 +2499,10 @@ class CommissionLifeTests(unittest.TestCase):
                       "ai_chance = { base = 0 }", ev)
         declines = squash(block(self.t, "gm_com_ai_declines"))
         for s_ in ("is_at_war = yes", "gm_country_hard_times = yes",
-                   "construction_queue_government_duration >= 52", "scaled_debt > 0"):
+                   "scaled_debt > 0",
+                   # The engine's estimate knows nothing of a market game's purchase (#2152).
+                   "AND = { te_free_market_construction_off = yes construction_queue_government_duration >= 52 }",
+                   "AND = { te_free_market_construction_on = yes gm_com_ai_build_weeks > gm_com_time_weeks }"):
             self.assertIn(s_, declines)
         L = loc()
         self.assertIn("gm_com_gift", L["gm_com_accept_head"])

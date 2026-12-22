@@ -7,10 +7,10 @@
 ### "Using SGUIs to build lists in loc" pattern — see
 ### game/common/scripted_guis/scripted_guis.md). The resolution containers
 ### store *countries* (un_res_proposer / un_res_target / un_res_vetoer and the
-### un_res_yes / un_res_no voter lists), and the GUI chain
-### `Var('x').GetCountry.GetName` is recorded as not working in this mod
-### (docs/guides/gui_modding_guide.md gotcha #11) — which is why the
-### covert-operations widget stores a state instead of a country. Iterating the
+### un_res_yes / un_res_no voter lists). When this was built, the loc chain
+### `Var('x').GetCountry.GetName` was thought to draw blank in this mod; it
+### works (docs/guides/gui_modding_guide.md gotcha #11), but loc still can't
+### walk the voter lists. Iterating the
 ### country lists in script and printing `[THIS.GetCountry.GetName]` is the
 ### shape vanilla ships for exactly this case
 ### (je_hispanoamerica_not_recognized_countries_sgui, ip4_spain_l_english.yml).
@@ -416,71 +416,78 @@ types un_chamber_widget_types
 		# 2026-10-27 audit, UN-15; style rule 5: progress towards a target is
 		# a bar). The instance fills it from its slot's display values.
 		flowcontainer = {
-			direction = horizontal
-			spacing = 8
-			parentanchor = hcenter
+			direction = vertical
 			ignoreinvisible = yes
-			block "progress" {}
-		}
+			spacing = 2
+			minimumsize = { 460 -1 }
 
-		# Who serves in it: a flag a contributor, largest economy first, and
-		# "+N" for any past the eighth (the 2026-10-27 audit, UN-15). Each
-		# flag names its country on hover. The instance fills it from its
-		# slot's mirror (un_mission_mirror_flags, un_mission_effects.txt):
-		# its visible in "contributors_shown", the flags and "+N" in
-		# "contributors". At 17, 122 + 4 + 8 x (28 + 4) + 37 = 419 of the 472.
-		flowcontainer = {
-			direction = horizontal
-			spacing = 4
-			parentanchor = hcenter
-			ignoreinvisible = yes
-			block "contributors_shown" {}
-
-			textbox = {
-				autoresize = yes
-				parentanchor = vcenter
-				align = left|nobaseline
-				using = un_fontsize_row
-				text = "je_un_chamber_mission_contributors_word"
+			flowcontainer = {
+				direction = horizontal
+				spacing = 8
+				parentanchor = hcenter
+				ignoreinvisible = yes
+				block "progress" {}
 			}
 
-			block "contributors" {}
-		}
+			# Who serves in it: a flag a contributor, largest economy first, and
+			# "+N" for any past the eighth (the 2026-10-27 audit, UN-15). Each
+			# flag names its country on hover. The instance fills it from its
+			# slot's mirror (un_mission_mirror_flags, un_mission_effects.txt):
+			# its visible in "contributors_shown", the flags and "+N" in
+			# "contributors". At 17, 122 + 4 + 8 x (28 + 4) + 37 = 419 of the 472.
+			flowcontainer = {
+				direction = horizontal
+				spacing = 4
+				parentanchor = hcenter
+				ignoreinvisible = yes
+				block "contributors_shown" {}
 
-		button = {
-			using = default_button_action
-			size = { 236 30 }
-			parentanchor = hcenter
+				textbox = {
+					autoresize = yes
+					parentanchor = vcenter
+					align = left|nobaseline
+					using = un_fontsize_row
+					text = "je_un_chamber_mission_contributors_word"
+				}
 
-			textbox = {
-				parentanchor = center
-				align = center|nobaseline
-				autoresize = yes
-				max_width = 226
-				elide = right
-				using = un_fontsize_row
-				text = "je_un_chamber_mission_join_label"
+				block "contributors" {}
 			}
 
-			block "join_action" {}
-		}
+			button = {
+				using = default_button_action
+				size = { 236 30 }
+				parentanchor = hcenter
 
-		button = {
-			using = default_button_action
-			size = { 236 30 }
-			parentanchor = hcenter
+				textbox = {
+					parentanchor = center
+					align = center|nobaseline
+					autoresize = yes
+					max_width = 226
+					elide = right
+					using = un_fontsize_row
+					text = "je_un_chamber_mission_join_label"
+				}
 
-			textbox = {
-				parentanchor = center
-				align = center|nobaseline
-				autoresize = yes
-				max_width = 226
-				elide = right
-				using = un_fontsize_row
-				text = "je_un_chamber_mission_withdraw_label"
+				block "join_action" {}
 			}
 
-			block "withdraw_action" {}
+			button = {
+				using = default_button_action
+				size = { 236 30 }
+				parentanchor = hcenter
+
+				textbox = {
+					parentanchor = center
+					align = center|nobaseline
+					autoresize = yes
+					max_width = 226
+					elide = right
+					using = un_fontsize_row
+					text = "je_un_chamber_mission_withdraw_label"
+				}
+
+				block "withdraw_action" {}
+			}
 		}
 	}
 
@@ -619,7 +626,7 @@ types un_chamber_widget_types
 	### ======================================================================
 	type te_un_sec_assembly_core = flowcontainer {
 		direction = vertical
-		parentanchor = hcenter
+		minimumsize = { 480 -1 }
 		ignoreinvisible = yes
 		spacing = 4
 
@@ -642,7 +649,7 @@ types un_chamber_widget_types
 
 	type te_un_sec_delegations = flowcontainer {
 		direction = vertical
-		parentanchor = hcenter
+		minimumsize = { 480 -1 }
 		ignoreinvisible = yes
 		spacing = 4
 
@@ -688,7 +695,7 @@ types un_chamber_widget_types
 		flowcontainer = {
 			direction = vertical
 			ignoreinvisible = yes
-			parentanchor = hcenter
+			minimumsize = { 480 -1 }
 			visible = "[GetVariableSystem.Exists('un_chamber_delegations_open')]"
 
 			# What each row's (est.) or (true) means, once above the rows.
@@ -2418,7 +2425,7 @@ types un_chamber_widget_types
 
 	type te_un_sec_exposure = flowcontainer {
 		direction = vertical
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
 		spacing = 4
 
@@ -2605,7 +2612,7 @@ types un_chamber_widget_types
 
 	type te_un_sec_missions = flowcontainer {
 		direction = vertical
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
 		spacing = 4
 
@@ -3665,7 +3672,7 @@ types un_chamber_widget_types
 
 	type te_un_sec_programmes = flowcontainer {
 		direction = vertical
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
 		spacing = 4
 
@@ -3968,7 +3975,7 @@ types un_chamber_widget_types
 
 	type te_un_sec_obligations = flowcontainer {
 		direction = vertical
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
 		spacing = 4
 
@@ -4313,7 +4320,7 @@ types un_chamber_widget_types
 
 	type te_un_sec_dev_fund = flowcontainer {
 		direction = vertical
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
 		spacing = 4
 		visible = "[GetScriptedGui('un_chamber_dev_fund_sgui').IsShown( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]"
@@ -4557,22 +4564,28 @@ types un_chamber_widget_types
 				visible = "[GetVariableSystem.Exists('un_chamber_dev_fund_all_open')]"
 				text = "[GetScriptedGui('un_chamber_dev_fund_sgui').ExecuteTooltip(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
 			}
-			button = {
+			flowcontainer = {
 				visible = "[And( GreaterThan_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_dev_fund_recipients'), '(CFixedPoint)10' ), GreaterThan_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_dev_fund_pot'), '(CFixedPoint)0' ) )]"
-				using = default_button_action
-				size = { 236 30 }
-				parentanchor = hcenter
-				onclick = "[GetVariableSystem.Toggle('un_chamber_dev_fund_all_open')]"
-				tooltip = "je_un_dev_fund_show_tt"
+				direction = vertical
+				ignoreinvisible = yes
+				minimumsize = { 480 -1 }
 
-				textbox = {
-					parentanchor = center
-					align = center|nobaseline
-					autoresize = yes
-					max_width = 226
-					elide = right
-					using = un_fontsize_row
-					text = "[SelectLocalization( GetVariableSystem.Exists('un_chamber_dev_fund_all_open'), 'je_un_dev_fund_show_top', 'je_un_dev_fund_show_all' )]"
+				button = {
+					using = default_button_action
+					size = { 236 30 }
+					parentanchor = hcenter
+					onclick = "[GetVariableSystem.Toggle('un_chamber_dev_fund_all_open')]"
+					tooltip = "je_un_dev_fund_show_tt"
+
+					textbox = {
+						parentanchor = center
+						align = center|nobaseline
+						autoresize = yes
+						max_width = 226
+						elide = right
+						using = un_fontsize_row
+						text = "[SelectLocalization( GetVariableSystem.Exists('un_chamber_dev_fund_all_open'), 'je_un_dev_fund_show_top', 'je_un_dev_fund_show_all' )]"
+					}
 				}
 			}
 		}
@@ -4580,7 +4593,7 @@ types un_chamber_widget_types
 
 	type te_un_sec_ballot = flowcontainer {
 		direction = vertical
-		parentanchor = hcenter
+		minimumsize = { 480 -1 }
 		ignoreinvisible = yes
 		spacing = 4
 
@@ -4643,7 +4656,7 @@ types un_chamber_widget_types
 
 	type te_un_sec_propose = flowcontainer {
 		direction = vertical
-		parentanchor = hcenter
+		minimumsize = { 480 -1 }
 		ignoreinvisible = yes
 		spacing = 4
 
@@ -5168,7 +5181,7 @@ types un_chamber_widget_types
 			flowcontainer = {
 				direction = vertical
 				ignoreinvisible = yes
-				parentanchor = hcenter
+				minimumsize = { 480 -1 }
 				visible = "[And( GetScriptedGui('un_chamber_member_sgui').IsShown( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End ), GetVariableSystem.Exists('un_chamber_propose_shelved_open') )]"
 
 				un_chamber_propose_row = {
@@ -5609,7 +5622,7 @@ types un_chamber_widget_types
 
 	type te_un_sec_mandates = flowcontainer {
 		direction = vertical
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
 		spacing = 4
 
@@ -5661,21 +5674,27 @@ types un_chamber_widget_types
 			# list's mandate row, op 3 of un_chamber_propose_sgui, with the
 			# same gates, greyed reasons and effect.
 			flowcontainer = {
-				direction = horizontal
-				parentanchor = hcenter
-				ignoreinvisible = yes
-				margin = { 0 4 }
 				visible = "[GetScriptedGui('un_chamber_mandate_case_sgui').IsShown( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]"
-				datacontext = "[GetScriptedGui('un_chamber_propose_sgui')]"
+				direction = vertical
+				ignoreinvisible = yes
+				minimumsize = { 480 -1 }
 
-				un_chamber_action_button = {
-					blockoverride "action_label" {
-						text = "je_un_chamber_mandate_propose_label"
-					}
-					blockoverride "action_binding" {
-						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).End )]"
-						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).End )]"
-						tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).End ) ) )]"
+				flowcontainer = {
+					direction = horizontal
+					parentanchor = hcenter
+					ignoreinvisible = yes
+					margin = { 0 4 }
+					datacontext = "[GetScriptedGui('un_chamber_propose_sgui')]"
+
+					un_chamber_action_button = {
+						blockoverride "action_label" {
+							text = "je_un_chamber_mandate_propose_label"
+						}
+						blockoverride "action_binding" {
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).End )]"
+							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).End ) ) )]"
+						}
 					}
 				}
 			}
@@ -5684,7 +5703,7 @@ types un_chamber_widget_types
 
 	type te_un_sec_archive = flowcontainer {
 		direction = vertical
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
 		spacing = 4
 

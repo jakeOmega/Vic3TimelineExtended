@@ -1311,7 +1311,7 @@ types nuclear_deterrence_widget_types
 	### diplomatic action.
 	type te_nuclear_sec_strike = flowcontainer {
 		direction = vertical
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
 		spacing = 2
 		visible = "[And( Country.IsLocalPlayer, GetScriptedGui('nd_plan_shown_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ) )]"
@@ -1550,7 +1550,7 @@ types nuclear_deterrence_widget_types
 	### (nuclear_crisis_effects.txt); nothing here sorts the world's countries.
 	type te_nuclear_sec_world_crises = flowcontainer {
 		direction = vertical
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
 		spacing = 2
 		visible = "[GetScriptedGui('nd_world_crises_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"
@@ -1598,7 +1598,7 @@ types nuclear_deterrence_widget_types
 	### Then the umbrella, loose warheads, upkeep and incident exposure.
 	type te_nuclear_sec_posture = flowcontainer {
 		direction = vertical
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
 		spacing = 2
 		visible = "[And( Country.IsLocalPlayer, GetScriptedGui('nd_armed_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ) )]"
@@ -2063,7 +2063,7 @@ types nuclear_deterrence_widget_types
 	### taboo's). The count sits with what acts on it; the overview holds it too.
 	type te_nuclear_sec_forces = flowcontainer {
 		direction = vertical
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
 		spacing = 2
 		visible = "[And( Country.IsLocalPlayer, GetScriptedGui('nd_armed_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ) )]"
@@ -2512,7 +2512,7 @@ types nuclear_deterrence_widget_types
 	### What the classes mean is in How Nuclear Weapons Work.
 	type te_nuclear_sec_home = flowcontainer {
 		direction = vertical
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
 		spacing = 2
 		visible = "[And( Country.IsLocalPlayer, GetScriptedGui('nd_armed_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ) )]"
@@ -2569,10 +2569,16 @@ types nuclear_deterrence_widget_types
 					}
 				}
 
-				nd_script_line = {
-					datacontext = "[GetScriptedGui('nd_home_footer_sgui')]"
-					blockoverride "line_text" {
-						text = "[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).End )]"
+				flowcontainer = {
+					direction = vertical
+					ignoreinvisible = yes
+					minimumsize = { 500 -1 }
+
+					nd_script_line = {
+						datacontext = "[GetScriptedGui('nd_home_footer_sgui')]"
+						blockoverride "line_text" {
+							text = "[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).End )]"
+						}
 					}
 				}
 			}
@@ -2583,7 +2589,7 @@ types nuclear_deterrence_widget_types
 	### then our pledges. Credibility is the overview's.
 	type te_nuclear_sec_reputation = flowcontainer {
 		direction = vertical
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
 		spacing = 2
 		visible = "[And( Country.IsLocalPlayer, Or( GetScriptedGui('nd_has_reputation_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), GetScriptedGui('nd_last_crisis_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ) ) )]"

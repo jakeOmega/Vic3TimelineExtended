@@ -232,6 +232,15 @@ nuclear_incident.1 = {
 				trigger = { nd_crisis_stage_at_least = { STAGE = 3 } }
 				add = 5
 			}
+			# A war outside a crisis, where these warnings come ten weeks
+			# apart at least (nd_warning_quiet): each one weighs more.
+			modifier = {
+				trigger = {
+					has_war_with = scope:nd_warning_suspect
+					nd_in_crisis = no
+				}
+				add = 3
+			}
 			modifier = {
 				trigger = { ruler_is_cautious = yes }
 				factor = 0.5
@@ -388,7 +397,7 @@ nuclear_incident.3 = {
 
 	duration = 3
 
-	trigger = { # REVIEWED 2026-11-13 (delayed_trigger): nd_warning_cause is set when the warning starts, before .1, .2 and nd_start_unconfirmed_warning queue this; a filter
+	trigger = { # REVIEWED 2026-11-13 (delayed_trigger): nd_warning_cause is set when the warning starts, before .1, .2 and nd_start_unconfirmed_warning queue this; a filter [6 calls]
 		has_variable = nd_warning_cause
 	}
 
@@ -2191,7 +2200,8 @@ nuclear_incident.60 = {
 	}
 }
 
-# Both sides of a peacetime nuclear exchange, after seven quiet days.
+# The victim's answer to what the launcher offered (nuclear_incident.71). A
+# launcher can still hold one from a save made before the two-step vote.
 nuclear_incident.70 = {
 	type = country_event
 	placement = root
@@ -2199,7 +2209,18 @@ nuclear_incident.70 = {
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	title = nuclear_incident.70.t
-	desc = nuclear_incident.70.d
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { nd_exchange_offered_full_terms = yes }
+				desc = nuclear_incident.70.d_terms
+			}
+			triggered_desc = {
+				trigger = { always = yes }
+				desc = nuclear_incident.70.d
+			}
+		}
+	}
 	flavor = nuclear_incident.70.f
 	duration = 7
 	trigger = { nd_exchange_offer_valid = yes }
@@ -2209,14 +2230,25 @@ nuclear_incident.70 = {
 		nd_log_context = yes
 		debug_log = "TE_NUCLEAR: type=action; action=choice_nuclear_incident.70.a; date=[TimeKeeper.GetCurrentDate.GetString]; country=[THIS.GetCountry.GetNameNoFormatting]; crisis=[SCOPE.ScriptValue('nd_log_crisis_id')|0]; exchange=[SCOPE.ScriptValue('nd_log_exchange_id')|0]"
 		default_option = yes
+		if = {
+			limit = {
+				nd_exchange_offered_full_terms = yes
+				scope:nd_exchange_offer_enemy = { has_variable = nd_exchange_reparations var:nd_exchange_reparations > 0 }
+			}
+			custom_tooltip = nd_tt_exchange_terms_receive
+		}
+		if = {
+			limit = { nd_exchange_offered_full_terms = yes }
+			custom_tooltip = nd_tt_exchange_terms_received
+		}
 		custom_tooltip = nd_tt_exchange_accept
 		nd_exchange_choose = { ANSWER = 1 }
 		ai_chance = {
 			base = 8
 			modifier = { trigger = { ruler_is_cautious = yes } add = 8 }
 			modifier = { trigger = { nd_doctrine_nfu = yes } add = 4 }
-			# The launcher has an accident to answer for, not a wrong to avenge.
-			modifier = { trigger = { var:nd_exchange_role ?= 1 } add = 4 }
+			# The launcher has said it was wrong, and pays for it.
+			modifier = { trigger = { nd_exchange_offered_full_terms = yes } add = 10 }
 			# A war we would lose is no answer.
 			modifier = {
 				trigger = { nd_conventionally_outmatched_by = { ENEMY = scope:nd_exchange_offer_enemy } }
@@ -2259,6 +2291,92 @@ nuclear_incident.70 = {
 				}
 				add = 2
 			}
+		}
+	}
+}
+
+# The launcher's proposal, after seven quiet days (#761). What it offers goes
+# to the victim as nuclear_incident.70; refusing asks for war at once.
+nuclear_incident.71 = {
+	type = country_event
+	placement = root
+	event_image = { texture = "gfx/event_pictures/nuclear_diplomacy_talks.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	title = nuclear_incident.71.t
+	desc = nuclear_incident.71.d
+	flavor = nuclear_incident.71.f
+	# One month: the victim waits for the answer.
+	duration = 1
+	trigger = { nd_exchange_offer_valid = yes }
+	immediate = {
+		save_scope_as = nd_loose_payer
+		var:nd_exchange_opponent = {
+			save_scope_as = nd_exchange_offer_enemy
+			save_scope_as = nd_loose_claimant
+		}
+		# Fixed here, so both sides read the sum that would be paid.
+		set_variable = { name = nd_exchange_reparations value = nd_exchange_reparations_value }
+	}
+	# Full terms, carried out only if the victim accepts (nd_exchange_honor_terms).
+	option = {
+		name = nuclear_incident.71.a
+		nd_log_context = yes
+		debug_log = "TE_NUCLEAR: type=action; action=choice_nuclear_incident.71.a; date=[TimeKeeper.GetCurrentDate.GetString]; country=[THIS.GetCountry.GetNameNoFormatting]; crisis=[SCOPE.ScriptValue('nd_log_crisis_id')|0]; exchange=[SCOPE.ScriptValue('nd_log_exchange_id')|0]"
+		if = {
+			limit = { has_variable = nd_exchange_reparations var:nd_exchange_reparations > 0 }
+			custom_tooltip = nd_tt_exchange_terms_pay
+		}
+		custom_tooltip = nd_tt_exchange_terms_offer
+		nd_exchange_propose = { TERMS = 1 }
+		ai_chance = {
+			base = 4
+			modifier = { trigger = { ruler_is_cautious = yes } add = 4 }
+			modifier = { trigger = { nd_doctrine_nfu = yes } add = 2 }
+			# The more we struck, the less a bare offer will do.
+			modifier = {
+				trigger = { scope:nd_exchange_offer_enemy = { nd_exchange_states_struck >= 3 } }
+				add = 4
+			}
+			# A war we would lose is worth paying to avoid.
+			modifier = {
+				trigger = { nd_conventionally_outmatched_by = { ENEMY = scope:nd_exchange_offer_enemy } }
+				add = 4
+			}
+			modifier = { trigger = { ruler_is_aggressive = yes } factor = 0.5 }
+			modifier = { trigger = { in_default = yes } factor = 0 }
+		}
+	}
+	# A plain stand-down.
+	option = {
+		name = nuclear_incident.71.b
+		nd_log_context = yes
+		debug_log = "TE_NUCLEAR: type=action; action=choice_nuclear_incident.71.b; date=[TimeKeeper.GetCurrentDate.GetString]; country=[THIS.GetCountry.GetNameNoFormatting]; crisis=[SCOPE.ScriptValue('nd_log_crisis_id')|0]; exchange=[SCOPE.ScriptValue('nd_log_exchange_id')|0]"
+		default_option = yes
+		custom_tooltip = nd_tt_exchange_plain_offer
+		nd_exchange_propose = { TERMS = 0 }
+		ai_chance = {
+			base = 8
+			modifier = { trigger = { ruler_is_cautious = yes } add = 2 }
+		}
+	}
+	# War.
+	option = {
+		name = nuclear_incident.71.c
+		nd_log_context = yes
+		debug_log = "TE_NUCLEAR: type=action; action=choice_nuclear_incident.71.c; date=[TimeKeeper.GetCurrentDate.GetString]; country=[THIS.GetCountry.GetNameNoFormatting]; crisis=[SCOPE.ScriptValue('nd_log_crisis_id')|0]; exchange=[SCOPE.ScriptValue('nd_log_exchange_id')|0]"
+		custom_tooltip = nd_tt_exchange_refuse
+		nd_exchange_choose = { ANSWER = 2 }
+		ai_chance = {
+			base = 1
+			modifier = { trigger = { ruler_is_aggressive = yes } add = 2 }
+			modifier = { trigger = { nd_doctrine_warfighting = yes } add = 2 }
+			# Every state of ours their answer has struck, as in .70.
+			modifier = { trigger = { nd_exchange_states_struck >= 1 } add = 1 }
+			modifier = { trigger = { nd_exchange_states_struck >= 2 } add = 1 }
+			modifier = { trigger = { nd_exchange_states_struck >= 3 } add = 1 }
+			modifier = { trigger = { nd_exchange_states_struck >= 4 } add = 1 }
+			modifier = { trigger = { nd_exchange_states_struck >= 5 } add = 1 }
 		}
 	}
 }

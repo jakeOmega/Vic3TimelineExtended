@@ -319,6 +319,8 @@
  country_org_exposure_add_desc:0 "An increase or decrease, in points, to the yearly chance that an organization's secret network or armed wing is exposed. When a Sweep starts, each is exposed at this chance plus 40. The chance stays between 0% and 60%."
  country_override_with_algorithmic_governance_add:0 "[Concept('concept_legislative_override_capacity','Legislative Override Capacity')] under Algorithmic Governance"
  country_override_with_algorithmic_governance_add_desc:0 "With Algorithmic Governance, the system that writes the law also judges it."
+ country_pa_action_backlash_mult:0 "Backlash to Actions Against Firms and Organizations"
+ country_pa_action_backlash_mult_desc:0 "How much more or less backlash there is when the state moves against a firm or an organization: the [concept_approval] it loses with their backers and the [Concept('concept_radical','radicals')] it makes. An inquiry, an audit, a suit, a levy and an imposed liability all count."
  country_participant_diplomatic_play_escalation_weekly_add:0 "Weekly Escalation in [Concept('concept_diplomatic_play', 'Diplomatic Plays')] You Joined"
  country_participant_diplomatic_play_escalation_weekly_add_desc:0 "A flat amount of [concept_escalation] added each week to every [concept_diplomatic_play] this country is a committed participant in, on either side. The result is floored at 0. When the country is also the aggressor or the defender, this stacks with that role's contribution."
  country_participant_diplomatic_play_escalation_weekly_mult:0 "Weekly Escalation in [Concept('concept_diplomatic_play', 'Diplomatic Plays')] You Joined"
