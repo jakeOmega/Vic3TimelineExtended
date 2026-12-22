@@ -52,14 +52,7 @@ def _state(root, entity_types=None):
     from mod_state import ModState
 
     entity_types = entity_types or ENTITY_TYPES
-    snap = Path(root) / "vanilla_parsed"
-    manifest = vanilla_parsed.read_manifest(str(snap)) or {}
-    vanilla = {}
-    for et in entity_types:
-        info = manifest.get("entity_types", {}).get(et)
-        if info:
-            with open(snap / info["file"], encoding="utf-8") as fh:
-                vanilla[et] = vanilla_parsed.decode(json.load(fh))
+    vanilla = vanilla_parsed.load_tables(entity_types, str(Path(root) / "vanilla_parsed"))
     return ModState({et: "" for et in entity_types},
                     {et: os.path.join(str(root), "common", d) for et, d in entity_types.items()},
                     vanilla_data=vanilla)

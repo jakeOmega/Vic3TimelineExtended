@@ -6,19 +6,18 @@ state server. Do not hand-edit.
 Keys where the value ModState holds differs from what the engine loads, as
 `external_mod_overlap.simulate()` replays the probed load order
 (docs/guides/scripting_best_practices.md § Load Order (probed 2026-10-26)).
-ModState reads vanilla first and then the mod's files in one pass, a later
-bare key overwriting an earlier one. The engine reads vanilla's and the
-mod's files as one name-ordered list, keeps the first bare definition of a
-key (the last, for a script value) and applies the directives afterwards
-in phases. Every tool built on ModState sees ModState's value (#1191).
+The engine reads vanilla's and the mod's files as one name-ordered list,
+keeps the first bare definition of a key (the last, for a script value) and
+applies the directives afterwards in phases. ModState merges by the same
+rules (#1191), and every tool built on it sees its value.
 
-**Mode: snapshot.** No game install: vanilla's keys come from the `vanilla_parsed/` snapshot, which records no file per key, and vanilla's file names from its manifest. A key whose answer turns on which vanilla file defines it is under *Undetermined without the game files*; a reload on a machine with the game decides those.
+**Mode: snapshot.** No game install: vanilla's keys, each with its file, come from the `vanilla_parsed/` snapshot.
 
 | Group | Keys |
 |---|---|
 | Differences (ModState holds a value the engine doesn't load) | 0 |
 | Model unsure | 0 |
-| Undetermined without the game files | 111 |
+| Undetermined without the game files | 0 |
 | Not compared | 0 |
 | Vanilla's own files | not checked |
 | Identical bare copies (no difference) | 15 |
@@ -45,7 +44,7 @@ ModState holds a value that no reading the model allows gives. In game the
 engine's value is the one that applies (where the readings differ, one of
 those listed). Fix the
 script (one bare definition per key; `REPLACE:` to override, `INJECT:` to
-extend) or make ModState's merge follow the engine. `--strict` fails on
+extend), or `mod_state.merge_in_load_order` if that is at fault. `--strict` fails on
 these.
 
 _None._
@@ -61,44 +60,10 @@ _None._
 ## Undetermined without the game files
 
 ModState agrees with the engine if vanilla defines the key in one file and
-differs if it is in another, and the snapshot doesn't say which. Neither
-clean nor a finding.
+differs if it is in another, and the snapshot (built before #1191) doesn't
+say which. Neither clean nor a finding.
 
-### `common/production_method_groups`: 104 keys
-
-- Definitions: vanilla (its file isn't in the snapshot); `common/production_method_groups/extra_pm_groups.txt` (INJECT)
-- If vanilla defines it in a file that sorts before `extra_pm_groups.txt` (15 of vanilla's 16 files): agrees with ModState. The engine's load: vanilla's entry (bare): creates the entry; `common/production_method_groups/extra_pm_groups.txt` (INJECT): added to the entry.
-- If vanilla defines it in `13_construction.txt`, a path the mod also ships, so vanilla's file isn't read: **differs**. The engine's load: `common/production_method_groups/extra_pm_groups.txt` (INJECT): no entry to act on (the engine logs the non-existing-entry error).
-- Keys: `pmg_additional_ownership_building_manor_house`, `pmg_amenities`, `pmg_automation_building_arms_industry`, `pmg_automation_building_automotive_industry`, `pmg_automation_building_food_industry`, `pmg_automation_building_furniture_manufactory`, `pmg_automation_building_motor_industry`, `pmg_automation_building_munition_plant`, `pmg_automation_building_paper_mill`, `pmg_automation_building_steel_mill`, `pmg_automation_building_textile_mill`, `pmg_automation_building_tooling_workshop`, `pmg_automobile_production`, `pmg_base_building_art_academy`, `pmg_base_building_banana_plantation`, `pmg_base_building_coffee_plantation`, `pmg_base_building_cotton_plantation`, `pmg_base_building_dye_plantation`, `pmg_base_building_fishing_wharf`, `pmg_base_building_food_industry`, `pmg_base_building_furniture_manufactory`, `pmg_base_building_glassworks`, `pmg_base_building_government_administration`, `pmg_base_building_logging_camp`, `pmg_base_building_maize_farm`, `pmg_base_building_millet_farm`, `pmg_base_building_motor_industry`, `pmg_base_building_munition_plant`, `pmg_base_building_naval_fortification`, `pmg_base_building_oil_rig`, `pmg_base_building_opium_plantation`, `pmg_base_building_paper_mill`, `pmg_base_building_port`, `pmg_base_building_power_bloc_statue`, `pmg_base_building_power_plant`, `pmg_base_building_railway`, `pmg_base_building_rice_farm`, `pmg_base_building_rubber_plantation`, `pmg_base_building_rye_farm`, `pmg_base_building_shipyard`, `pmg_base_building_silk_plantation`, `pmg_base_building_sugar_plantation`, `pmg_base_building_tea_plantation`, `pmg_base_building_textile_mill`, `pmg_base_building_tobacco_plantation`, `pmg_base_building_tooling_workshop`, `pmg_base_building_university`, `pmg_base_building_vineyard`, `pmg_base_building_whaling_station`, `pmg_base_building_wheat_farm`, `pmg_canning`, `pmg_equipment`, `pmg_explosives_building_chemical_plant`, `pmg_explosives_building_coal_mine`, `pmg_explosives_building_copper_mine`, `pmg_explosives_building_gold_mine`, `pmg_explosives_building_iron_mine`, `pmg_explosives_building_lead_mine`, `pmg_explosives_building_sulfur_mine`, `pmg_fertilizer_production`, `pmg_firearms_manufacturing`, `pmg_foundries`, `pmg_glassblowing`, `pmg_government_administration_bureaucrat_professionalism`, `pmg_harvesting_process_building_maize_farm`, `pmg_harvesting_process_building_millet_farm`, `pmg_harvesting_process_building_rice_farm`, `pmg_harvesting_process_building_rye_farm`, `pmg_harvesting_process_building_wheat_farm`, `pmg_luxury_building_glassworks`, `pmg_luxury_building_textile_mill`, `pmg_mining_equipment_building_coal_mine`, `pmg_mining_equipment_building_copper_mine`, `pmg_mining_equipment_building_gold_mine`, `pmg_mining_equipment_building_iron_mine`, `pmg_mining_equipment_building_lead_mine`, `pmg_mining_equipment_building_sulfur_mine`, `pmg_ownership_building_art_academy`, `pmg_ownership_building_company_headquarter`, `pmg_ownership_building_financial_district`, `pmg_ownership_building_manor_house`, `pmg_passenger_trains`, `pmg_public_transport`, `pmg_secondary_building_maize_farm`, `pmg_secondary_building_millet_farm`, `pmg_secondary_building_rice_farm`, `pmg_secondary_building_rye_farm`, `pmg_secondary_building_wheat_farm`, `pmg_sheep_ranch`, `pmg_steam_automation_building_coal_mine`, `pmg_steam_automation_building_copper_mine`, `pmg_steam_automation_building_gold_mine`, `pmg_steam_automation_building_iron_mine`, `pmg_steam_automation_building_lead_mine`, `pmg_steam_automation_building_sulfur_mine`, `pmg_steelmaking_process`, `pmg_street_lighting`, `pmg_synthetic_dyes`, `pmg_tanks`, `pmg_telephones_category`, `pmg_trade_quantity_trade_center`, `pmg_training`, `pmg_university_academia`, `pmg_urban_clergy`
-
-### `common/production_method_groups`: 3 keys
-
-- Definitions: vanilla (its file isn't in the snapshot); `common/production_method_groups/extra_pm_groups.txt` (REPLACE)
-- If vanilla defines it in a file that sorts before `extra_pm_groups.txt` (15 of vanilla's 16 files): agrees with ModState. The engine's load: vanilla's entry (bare): creates the entry; `common/production_method_groups/extra_pm_groups.txt` (REPLACE): replaces the entry.
-- If vanilla defines it in `13_construction.txt`, a path the mod also ships, so vanilla's file isn't read: **differs**. The engine's load: `common/production_method_groups/extra_pm_groups.txt` (REPLACE): no entry to act on (the engine logs the non-existing-entry error).
-- Keys: `pmg_aeroplanes`, `pmg_radios_category`, `pmg_synthetic_silk`
-
-### `common/script_values`: 1 key
-
-- Definitions: vanilla (its file isn't in the snapshot); `common/script_values/extra_script_values.txt` (bare)
-- If vanilla defines it in a file that sorts before `extra_script_values.txt` (12 of vanilla's 37 files): agrees with ModState. The engine's load: vanilla's entry (bare): creates the entry; `common/script_values/extra_script_values.txt` (bare): read later, takes the key's place.
-- If vanilla defines it in a file that sorts after `extra_script_values.txt` (25 of vanilla's 37 files): **differs**. The engine's load: `common/script_values/extra_script_values.txt` (bare): creates the entry; vanilla's entry (bare): read later, takes the key's place.
-- Keys: `leverage_threshold_to_invite`
-
-### `common/script_values`: 2 keys
-
-- Definitions: vanilla (its file isn't in the snapshot); `common/script_values/modified.txt` (bare)
-- If vanilla defines it in a file that sorts before `modified.txt` (23 of vanilla's 37 files): agrees with ModState. The engine's load: vanilla's entry (bare): creates the entry; `common/script_values/modified.txt` (bare): read later, takes the key's place.
-- If vanilla defines it in a file that sorts after `modified.txt` (14 of vanilla's 37 files): **differs**. The engine's load: `common/script_values/modified.txt` (bare): creates the entry; vanilla's entry (bare): read later, takes the key's place.
-- Keys: `power_bloc_great_power_non_leader_members`, `power_bloc_leverage_gain`
-
-### `common/treaty_articles`: 1 key
-
-- Definitions: vanilla (its file isn't in the snapshot); `common/treaty_articles/05_transfer_money.txt` (bare)
-- If vanilla defines it in a file that sorts before `05_transfer_money.txt` (5 of vanilla's 34 files): **differs**. The engine's load: vanilla's entry (bare): creates the entry; `common/treaty_articles/05_transfer_money.txt` (bare): dropped, the key already exists.
-- If vanilla defines it in `05_transfer_money.txt`, a path the mod also ships, so vanilla's file isn't read: agrees with ModState. The engine's load: `common/treaty_articles/05_transfer_money.txt` (bare): creates the entry.
-- If vanilla defines it in a file that sorts after `05_transfer_money.txt` (28 of vanilla's 34 files): agrees with ModState. The engine's load: `common/treaty_articles/05_transfer_money.txt` (bare): creates the entry; vanilla's entry (bare): dropped, the key already exists.
-- Keys: `money_transfer`
+_None._
 
 ## Not compared
 
@@ -120,10 +85,9 @@ restates vanilla's, it is dead script in a first-wins folder.
 ## Not covered
 
 - Checked among the mod's own files only, since neither ModState nor the snapshot holds vanilla's keys there (with the game files a mod copy of a vanilla key is checked too): `common/scripted_effects`, `common/scripted_guis`, `common/scripted_triggers`.
-- Vanilla keys in a file the mod replaces by path (`common/buy_packages/00_buy_packages.txt`, `common/production_method_groups/13_construction.txt`, `common/treaty_articles/05_transfer_money.txt`): one the mod's file leaves out is gone in game while ModState keeps it. The snapshot can't list a vanilla file's keys, so only those the mod defines are checked; with the game files all of them are.
 - `events/`: a duplicated event id keeps the copy read first, in an order of its own (fact 6).
 - `common/defines`: per-key values, not entries.
 - `common/history`: history blocks are effects that all run; ModState doesn't parse them.
 - `common/named_colors`: entries sit inside a wrapper block every file repeats; ModState doesn't parse it.
 - `common/on_actions`: an on_action's event lists add up across files, and ModState keeps one file's.
-- Folders ModState doesn't parse: `common/ai_strategies`, `common/coat_of_arms/coat_of_arms`, `common/combat_unit_experience_levels`, `common/country_creation`, `common/country_definitions`, `common/customizable_localization`, `common/dynamic_country_names`, `common/dynamic_treaty_names`, `common/flag_definitions`, `common/geographic_regions`, `common/political_lobby_appeasement`, `common/political_movement_pop_support`, `common/power_bloc_names`, `common/scripted_rules`, `common/state_traits`, `common/technology/eras`, `common/war_goal_types`.
+- Folders ModState doesn't parse: `common/ai_strategies`, `common/coat_of_arms/coat_of_arms`, `common/combat_unit_experience_levels`, `common/country_creation`, `common/country_definitions`, `common/customizable_localization`, `common/discrimination_trait_groups`, `common/dynamic_country_names`, `common/dynamic_treaty_names`, `common/flag_definitions`, `common/geographic_regions`, `common/political_lobby_appeasement`, `common/political_movement_pop_support`, `common/power_bloc_names`, `common/scripted_rules`, `common/social_classes`, `common/technology/eras`, `common/war_goal_types`.

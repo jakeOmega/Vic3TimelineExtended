@@ -2,19 +2,15 @@
 
     python3 load_order_audit.py [--strict]
 
-ModState (the parsed mod + vanilla data every tool and audit reads) merges
-same-named entries its own way (`ModState.load_files_from_directory`,
-`ParadoxFileParser.merge_data`): vanilla first, then the mod's files in name
-order, in one pass. A bare key or a REPLACE overwrites what is there, an
-INJECT merges into it, and an INJECT or REPLACE of a key nothing defined
-creates it.
-
-The engine reads something else (docs/guides/scripting_best_practices.md
-§ Load Order (probed 2026-10-26)): vanilla's and the mod's files form one
-name-ordered list, the first bare definition of a key wins (a script value:
-the last), and the directives apply afterwards in phases. Where the two give
-a key different values, `/raw`, `/laws` and every audit built on ModState
-reason about a definition the game never loads.
+The engine reads vanilla's and the mod's files as one name-ordered list, the
+first bare definition of a key wins (a script value: the last), and the
+directives apply afterwards in phases (docs/guides/scripting_best_practices.md
+§ Load Order (probed 2026-10-26)). ModState (the parsed mod + vanilla data
+every tool and audit reads) merges by the same rules since #1191
+(`mod_state.merge_in_load_order`). Where the two give a key different values,
+`/raw`, `/laws` and every audit built on ModState reason about a definition
+the game never loads, so this audit checks ModState's result against its own
+scan of the files, and says where an answer rests on a rule nobody probed.
 
 This audit lists those keys. It holds no load-order model of its own: for
 each key it takes the definitions `external_mod_overlap`'s scanner finds,
@@ -40,9 +36,9 @@ Each key the mod defines lands in one group:
   value rests on a rule nobody read in game (the order of two plain
   REPLACEs of one key, a directive in the same file as a bare definition of
   its key). Listed apart, never as fact;
-- `undetermined`: without the game files. The `vanilla_parsed/` snapshot
-  stores vanilla's keys merged, with no file per key; only the manifest
-  names vanilla's files. So vanilla's entry is taken as one bare definition
+- `undetermined`: without the game files, on a `vanilla_parsed/` snapshot
+  built before #1191. It names vanilla's files but not which key is in
+  which, so vanilla's entry is taken as one bare definition
   and each vanilla file of the folder is tried as the one that holds it.
   When the answers differ (a mod bare copy whose file sorts between
   vanilla's files, or a vanilla file the mod replaces by path) the key is
@@ -51,9 +47,7 @@ Each key the mod defines lands in one group:
   body per key and file), or a definition whose value couldn't be read.
 
 With the game installed (`path_constants.base_game_path`) vanilla's files
-are read instead: every key then has its vanilla file, nothing is
-undetermined for lack of one, vanilla keys in a file the mod replaces by
-path are checked, and vanilla's own repeated keys are listed
+are read instead, and vanilla's own repeated keys are listed too
 (`vanilla_only`). The report says which mode it ran in.
 
 Not covered: events, on_actions (their lists add up), defines, history, and
@@ -66,7 +60,7 @@ merges in both (`mod_structure_audit` flags those).
 
 There is no suppression comment: a difference is fixed in the script (name
 the directive: `REPLACE:` to override, `INJECT:` to extend, one bare
-definition per key) or by making ModState's merge follow the engine.
+definition per key) or in ModState's merge.
 """
 from __future__ import annotations
 
@@ -498,8 +492,9 @@ def _check_db(ms, et: str, db: str, rule, mod_path: str, o_files: list, vanilla,
         result.no_vanilla.append(f"common/{db}")
     vfiles = vanilla.snapshot_files(db) or []
     o_cf = {p.casefold() for p in o_scan.files}
-    # Without the game files nothing lists the keys of a vanilla file the mod
-    # replaces by path; only the ones the mod defines elsewhere get checked.
+    # Where vanilla's keys have no known file (snapshot_files), nothing lists
+    # the ones in a file the mod replaces by path; only those the mod defines
+    # elsewhere get checked.
     result.replaced_vanilla_files += sorted(f"common/{db}/{vf}" for vf in vfiles
                                             if vf.casefold() in o_cf)
     values = ems._Values(et, db, {OURS: mod_path}, vanilla, result.parse_failures)
@@ -509,12 +504,12 @@ def _check_db(ms, et: str, db: str, rule, mod_path: str, o_files: list, vanilla,
 
     keys = set(o_scan.entries)
     result.keys_defined += len(keys)
-    if v_scan is not None and server_holds_vanilla:
-        # With the game files: vanilla keys in a file the mod replaces by
-        # path, and keys vanilla's own files define more than once.
-        keys |= {k for k, lst in v_scan.items()
-                 if len(lst) > 1 or any(e.directive for _p, e in lst)
-                 or any(p.casefold() in o_cf for p, _e in lst)}
+    if server_holds_vanilla:
+        # Vanilla keys in a file the mod replaces by path.
+        keys |= vanilla.keys_in_files(db, o_cf)
+        # With the game files, keys vanilla's own files define more than once.
+        keys |= {k for k, lst in (v_scan or {}).items()
+                 if len(lst) > 1 or any(e.directive for _p, e in lst)}
 
     for key in sorted(keys):
         v = vanilla.ops(db, key)
@@ -529,18 +524,18 @@ def _check_db(ms, et: str, db: str, rule, mod_path: str, o_files: list, vanilla,
                                                          for op in v]) if v else ([], [])
         o_ops, o_prob = ems._file_ops(OURS, db, key, mod_defs)
         raw_keys = dict((*v_ops, *o_ops))
-        # The snapshot's vanilla: one merged entry, its file unknown.
+        # A snapshot older than #1191: one merged entry, its file unknown.
         merged_vanilla = any(op.side == VANILLA and op.path is None for op in raw_keys)
 
         def value_of(op, _raw=raw_keys, _key=key):
-            if op.side == VANILLA and (op.path is None or op not in _raw):
+            if op.side == VANILLA and (values.vanilla_merged(op.path) or op not in _raw):
                 return base_data.get(_key)
             data = values.file(op.side, op.path)
             return data.get(_raw[op]) if data else None
 
         unread = []
         for op in raw_keys:
-            if op.side == VANILLA and op.path is None:
+            if op.side == VANILLA and values.vanilla_merged(op.path):
                 ok = key in base_data
             else:
                 data = values.file(op.side, op.path)
@@ -790,19 +785,16 @@ def render_report(result: AuditResult) -> str:
         "Keys where the value ModState holds differs from what the engine loads, as",
         "`external_mod_overlap.simulate()` replays the probed load order",
         f"({emo.LOAD_ORDER_DOC}).",
-        "ModState reads vanilla first and then the mod's files in one pass, a later",
-        "bare key overwriting an earlier one. The engine reads vanilla's and the",
-        "mod's files as one name-ordered list, keeps the first bare definition of a",
-        "key (the last, for a script value) and applies the directives afterwards",
-        "in phases. Every tool built on ModState sees ModState's value (#1191).",
+        "The engine reads vanilla's and the mod's files as one name-ordered list,",
+        "keeps the first bare definition of a key (the last, for a script value) and",
+        "applies the directives afterwards in phases. ModState merges by the same",
+        "rules (#1191), and every tool built on it sees its value.",
         "",
         f"**Mode: {result.mode}.** " + (
             "Vanilla's definitions were read from the installed game, each with its file."
             if game else
-            "No game install: vanilla's keys come from the `vanilla_parsed/` snapshot, which "
-            "records no file per key, and vanilla's file names from its manifest. A key whose "
-            "answer turns on which vanilla file defines it is under *Undetermined without the "
-            "game files*; a reload on a machine with the game decides those."),
+            "No game install: vanilla's keys, each with its file, come from the "
+            "`vanilla_parsed/` snapshot."),
         "",
         "| Group | Keys |",
         "|---|---|",
@@ -835,7 +827,7 @@ def render_report(result: AuditResult) -> str:
         "engine's value is the one that applies (where the readings differ, one of",
         "those listed). Fix the",
         "script (one bare definition per key; `REPLACE:` to override, `INJECT:` to",
-        "extend) or make ModState's merge follow the engine. `--strict` fails on",
+        "extend), or `mod_state.merge_in_load_order` if that is at fault. `--strict` fails on",
         "these.",
     ], result.of(DIFFERENCE))
     _section(out, "Model unsure", [
@@ -845,8 +837,8 @@ def render_report(result: AuditResult) -> str:
     ], result.of(MODEL_UNSURE))
     _section(out, "Undetermined without the game files", [
         "ModState agrees with the engine if vanilla defines the key in one file and",
-        "differs if it is in another, and the snapshot doesn't say which. Neither",
-        "clean nor a finding.",
+        "differs if it is in another, and the snapshot (built before #1191) doesn't",
+        "say which. Neither clean nor a finding.",
     ], result.of(UNDETERMINED), _undetermined_lines)
     _section(out, "Not compared", [], result.of(NOT_COMPARED), lambda rows: [
         *(f"- `common/{r.db}` `{r.key}`: {r.note}." for r in rows), ""])
@@ -880,7 +872,7 @@ def render_report(result: AuditResult) -> str:
         out.append("- Vanilla keys in a file the mod replaces by path ("
                    + ", ".join(f"`{f}`" for f in result.replaced_vanilla_files)
                    + "): one the mod's file leaves out is gone in game while ModState keeps it. "
-                   "The snapshot can't list a vanilla file's keys, so only those the mod defines "
+                   "The snapshot doesn't list these files' keys, so only those the mod defines "
                    "are checked; with the game files all of them are.")
     out.append("- `events/`: a duplicated event id keeps the copy read first, in an order of its "
                "own (fact 6).")
