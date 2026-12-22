@@ -115,7 +115,9 @@ def _state(vanilla_text, mod_text):
     root = Path(tmp.name)
     for side, text in (("game", vanilla_text), ("mod", mod_text)):
         (root / side / "common" / "parties").mkdir(parents=True)
-        (root / side / "common" / "parties" / ("00_parties.txt" if side == "game" else "zz_mod_parties.txt")).write_text(text, encoding="utf-8")
+        # a mod file at vanilla's own path would replace it
+        name = "00_parties.txt" if side == "game" else "zz_mod_parties.txt"
+        (root / side / "common" / "parties" / name).write_text(text, encoding="utf-8")
     state = ModState({"Parties": str(root / "game" / "common" / "parties")},
                      {"Parties": str(root / "mod" / "common" / "parties")})
     return tmp, root, state
