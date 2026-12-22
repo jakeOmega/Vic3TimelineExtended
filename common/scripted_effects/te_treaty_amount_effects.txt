@@ -107,7 +107,7 @@ te_ta_army_ai_cut = {
 	}
 }
 
-# The world's prestige, regular battalions and GDP, for the articles that scale
+# The world's prestige, regular battalions, GDP and best agency, for the articles that scale
 # with the partners' share of them (te_ta_*_share). Counted by the first
 # country to refresh each month; the totals stay when the lock lapses, so the
 # AI can always read them.
@@ -118,5 +118,11 @@ te_ta_world_totals_refresh = {
 		set_global_variable = { name = te_ta_world_prestige value = te_ta_world_prestige_sum }
 		set_global_variable = { name = te_ta_world_battalions value = te_ta_world_battalions_sum }
 		set_global_variable = { name = te_ta_world_gdp value = te_ta_world_gdp_sum }
+		ordered_country = {
+			limit = { country_rank >= rank_value:major_power }
+			order_by = te_ta_intelligence_own
+			max = 1
+			set_global_variable = { name = te_ta_world_best_intelligence value = te_ta_intelligence_own }
+		}
 	}
 }

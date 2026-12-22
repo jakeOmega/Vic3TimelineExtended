@@ -441,24 +441,30 @@ te_ta_gdp_share = {
 	}
 }
 
-# Country scope: its Intelligence Capacity against the world's best
-# (global_max_ic), 0 to 1. What its own pacts add (var:te_ta_intel_pact_ic) is
-# left out, or two partners would raise each other every month.
-te_ta_intelligence_share = {
+# Country scope: its Intelligence Capacity without what its own pacts add
+# (var:te_ta_intel_pact_ic), or two partners would raise each other every month.
+te_ta_intelligence_own = {
 	value = intelligence_capacity_total
 	if = {
 		limit = { has_variable = te_ta_intel_pact_ic }
 		subtract = var:te_ta_intel_pact_ic
 	}
 	min = 0
+}
+# ...and against the best of any major power or greater, the only countries a
+# pact takes, 0 to 1. Counted with the world totals, not read from
+# global_max_ic, which is the covert panel's own figure.
+te_ta_intelligence_share = {
+	value = 0
 	if = {
-		limit = { has_global_variable = global_max_ic }
+		limit = { has_global_variable = te_ta_world_best_intelligence }
+		add = te_ta_intelligence_own
 		divide = {
-			value = global_var:global_max_ic
+			value = global_var:te_ta_world_best_intelligence
 			min = 1
 		}
+		max = 1
 	}
-	max = 1
 }
 # The capacity ROOT's own pacts give it: te_ta_intelligence_sharing's 12 at
 # full strength, with the country's own capacity multiplier.
@@ -601,7 +607,7 @@ te_ta_ai_exchange_partner = {
 te_ta_ai_intelligence_partner = {
 	value = 0
 	if = {
-		limit = { has_global_variable = global_max_ic }
+		limit = { has_global_variable = te_ta_world_best_intelligence }
 		add = {
 			value = te_ta_intelligence_share
 			divide = {

@@ -186,7 +186,7 @@ Treaty articles whose size is set in the draft (#544). The quantity field and it
   | Article | Modifier, at its cap | Partners' measure | Half the cap at |
   |---|---|---|---|
   | Cultural Exchange | `te_ta_cultural_exchange`: +10% prestige, +5 cultural pull, +3 yearly acceptance, −15 ideological covert defense | share of world prestige | 10% |
-  | Intelligence Sharing | `te_ta_intelligence_sharing`: +12 capacity, +20% ministry effect, +20% ministry cost | Intelligence Capacity ÷ the world's best (`global_max_ic`) | 1, a partner as good as the best |
+  | Intelligence Sharing | `te_ta_intelligence_sharing`: +12 capacity, +20% ministry effect, +20% ministry cost | Intelligence Capacity ÷ the best of any major power (`te_ta_world_best_intelligence`) | 1, a partner as good as the best |
   | Joint Military Exercises | `te_ta_joint_exercises`: +75% army experience, +75% admiral rank effect, +15% military goods cost | share of the world's regular battalions | 10% |
   | Currency Peg, the anchor | `te_ta_reserve_currency`: +10% prestige | peggers' share of world GDP; imposed pegs count for nothing | 10% |
 

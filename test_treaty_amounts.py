@@ -240,7 +240,7 @@ class PartnerScaledTests(unittest.TestCase):
 
     def test_a_pact_never_feeds_itself(self):
         # Two partners would raise each other's capacity every month.
-        self.assertIn("subtract = var:te_ta_intel_pact_ic", block(VALUES, "te_ta_intelligence_share = {"))
+        self.assertIn("subtract = var:te_ta_intel_pact_ic", block(VALUES, "te_ta_intelligence_own = {"))
         self.assertIn("name = te_ta_intel_pact_ic value = te_ta_intelligence_pact_capacity", EVENT)
         self.assertIn("remove_variable = te_ta_intel_pact_ic", EVENT)
         unit = re.search(r"country_intelligence_capacity_add = (\d+)",
