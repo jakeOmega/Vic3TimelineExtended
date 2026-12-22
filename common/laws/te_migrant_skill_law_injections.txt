@@ -32,6 +32,6 @@ INJECT:law_protected_speech = {
 # Manorialism, its variant, which lets them.
 INJECT:law_serfdom = {
 	modifier = {
-		country_emigrant_skill_mult = 0.1
+		country_emigrant_skill_mult = 0.1	# REVIEWED 2026-12-22 (law_variant_parity): Manorialism has no peasant migration ban
 	}
 }
