@@ -19,7 +19,7 @@ when the event is due (self-check `delayed_trigger_fire_probe`).
 
 ## Summary
 
-- delayed calls: 418
+- delayed calls: 419
 - events they queue: 227
 - with a non-empty top-level trigger: 126
 - likely false when queued: 0
