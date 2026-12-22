@@ -142,6 +142,7 @@ amendment_naturalization_by_residence = {
 		law_national_supremacy
 		law_cultural_exclusion
 		law_multicultural
+		law_service_citizenship
 	}
 
 	modifier = {
@@ -164,6 +165,100 @@ amendment_naturalization_by_residence = {
 			is_in_government = yes
 			law_stance = {
 				law = law_type:law_cultural_exclusion
+				value < neutral
+			}
+		}
+	}
+
+	can_repeal = {
+		legitimacy >= legitimacy_to_repeal_amendment
+	}
+
+	amendment_activism_multiplier = 0.5
+}
+
+# Citizenship Through Service (#627) - under a law that judges by birth, race, culture or
+# faith, serving counts too: soldiers, officers and spacers stand at 60 (Provisional
+# Acceptance) or more. Not on Ancestral Citizenship, where blood is the whole rule, nor on
+# Universal, which gives everyone 60. The Hindu castes' side is te_cit_caste_through_service.
+amendment_citizenship_through_service = {
+	parent = law_service_citizenship
+
+	allowed_laws = {
+		law_subjecthood
+		law_official_nationality # 1.15: Subjecthood's Russian variant
+		law_racial_segregation
+		law_national_supremacy
+		law_cultural_exclusion
+		law_confessional_citizenship
+	}
+
+	modifier = {
+		country_te_soldiers_class_acceptance_min_add = 60
+		country_te_officers_class_acceptance_min_add = 60
+		country_te_spacers_class_acceptance_min_add = 60
+	}
+
+	would_sponsor = {
+		OR = {
+			is_interest_group_type = ig_armed_forces
+			AND = {
+				exists = scope:approval
+				scope:approval > 0
+			}
+		}
+	}
+
+	ai_will_revoke = {
+		any_interest_group = {
+			is_in_government = yes
+			law_stance = {
+				law = law_type:law_service_citizenship
+				value < neutral
+			}
+		}
+	}
+
+	can_repeal = {
+		legitimacy >= legitimacy_to_repeal_amendment
+	}
+
+	amendment_activism_multiplier = 0.5
+}
+
+# Citizenship by Investment (#627) - whoever puts enough money into the country may stand
+# among its citizens: aristocrats and capitalists stand at 60 or more. Not under a crown's
+# subjects, who are admitted by the crown. The Hindu castes' side is
+# te_cit_caste_by_investment.
+amendment_citizenship_by_investment = {
+	parent = law_proprietary_citizenship
+
+	allowed_laws = {
+		law_racial_segregation
+		law_national_supremacy
+		law_cultural_exclusion
+		law_confessional_citizenship
+	}
+
+	modifier = {
+		country_upper_class_acceptance_min_add = 60
+	}
+
+	would_sponsor = {
+		OR = {
+			is_interest_group_type = ig_industrialists
+			AND = {
+				exists = scope:approval
+				scope:approval > 0
+			}
+		}
+	}
+
+	ai_will_revoke = {
+		any_interest_group = {
+			is_in_government = yes
+			law_stance = {
+				law = law_type:law_proprietary_citizenship
 				value < neutral
 			}
 		}

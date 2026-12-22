@@ -1217,12 +1217,52 @@ _CONFESSIONAL_NEW_BLOCK = {
     "--": ("ideology_communist_leader", "ideology_vanguardist", "ideology_communist_movement",
            "ideology_revolutionary_socialist_movement"),
 }
+# Service and Proprietary Citizenship, as (service, proprietary), for the same ideologies. The army and the peoples who held
+# land for service want the first, and employers and landlords the second; those who live by wages like the second least.
+# The Armed Forces' own ideology, Militarist, gets its block at the end of this file.
+_SERVICE_PROPRIETARY = {
+    ("++", "0"): ("ideology_conservative_praetorian",),
+    ("++", "-"): ("ideology_liberal_praetorian", "ideology_cossack_movement", "ideology_sikh_militancy"),
+    ("+", "0"): ("ideology_reactionary", "ideology_reactionary_movement", "ideology_austrian_hegemony"),
+    ("+", "-"): ("ideology_fascist", "ideology_fascist_movement", "ideology_ethno_nationalist",
+                 "ideology_ethno_nationalist_movement"),
+    ("+", "--"): ("ideology_jacksonian_democrat", "ideology_heavenly_kingdom_theocratic",
+                  "ideology_slave_revolt_movement"),
+    ("0", "+"): ("ideology_anti_communist_movement",),
+    ("0", "0"): ("ideology_absolutist_movement", "ideology_tsarist_movement", "ideology_tsarist_constitutional_movement",
+                 "ideology_enclavist", "ideology_traditionalist", "ideology_traditionalist_movement"),
+    # The church judges by faith, and so do the throne-and-altar monarchists.
+    ("0", "-"): ("ideology_moralist", "ideology_buddhist_moralist", "ideology_hindu_moralist",
+                 "ideology_shinto_moralist", "ideology_papal_moralist", "ideology_montenegrin_moralist",
+                 "ideology_ibadi_imamate", "ideology_theocrat", "ideology_integralist", "ideology_integralist_movement",
+                 "ideology_carlist", "ideology_carlist_2", "ideology_carlist_movement", "ideology_carlist_movement_2",
+                 "ideology_miguelist", "ideology_miguelist_2", "ideology_miguelist_movement",
+                 "ideology_miguelist_movement_2", "ideology_isolationist", "ideology_sovereignist",
+                 "ideology_sovereignist_leader", "ideology_sovereignist_movement", "ideology_pluralist_movement_1",
+                 "ideology_pluralist_movement_2", "ideology_pluralist_movement_3"),
+    ("0", "--"): ("ideology_egalitarian", "ideology_egalitarian_modern", "ideology_communist_leader",
+                  "ideology_vanguardist", "ideology_communist_movement", "ideology_revolutionary_socialist_movement"),
+    ("-", "+"): ("ideology_hierarchic", "ideology_japan_hierarchic", "ideology_japan_hierarchic_2",
+                 "ideology_plutocratic"),
+    ("-", "-"): ("ideology_reformer", "ideology_humanitarian_royalist", "ideology_ilustrado",
+                 "ideology_ilustrado_leader", "ideology_national_liberal_movement", "ideology_liberal",
+                 "ideology_liberal_modern", "ideology_liberal_movement", "ideology_liberal_republican_movement",
+                 "ideology_pluralist_movement_4"),
+    ("-", "--"): ("ideology_universalist", "ideology_universalist_modern", "ideology_internationalist",
+                  "ideology_humanitarian", "ideology_despotic_utopian"),
+    ("--", "--"): ("ideology_anarchist", "ideology_anarchist_movement"),
+}
 CITIZENSHIP_STANCES = {
     **{ideology: [("law_confessional_citizenship", _STANCE_CODES[code])]
        for code, names in _CONFESSIONAL.items() for ideology in names},
     **{ideology: _CITIZENSHIP_NEUTRAL + [("law_confessional_citizenship", _STANCE_CODES[code])]
        for code, names in _CONFESSIONAL_NEW_BLOCK.items() for ideology in names},
 }
+assert sorted(CITIZENSHIP_STANCES) == sorted(name for names in _SERVICE_PROPRIETARY.values() for name in names)
+for (_service, _proprietary), _names in _SERVICE_PROPRIETARY.items():
+    for _ideology in _names:
+        CITIZENSHIP_STANCES[_ideology] += [("law_service_citizenship", _STANCE_CODES[_service]),
+                                           ("law_proprietary_citizenship", _STANCE_CODES[_proprietary])]
 
 # --- lawgroup_frontier_ai_control (era 13 spec § 7.1; common/laws/te_frontier_ai_laws.txt) ---
 # Who builds the most capable AI. Every list names all six laws, in file order
@@ -4804,3 +4844,9 @@ for _successor, _source in (
 ):
     assert _successor not in modifications, _successor
     modifications[_successor] = {group: list(lines) for group, lines in modifications[_source].items()}
+
+# The Armed Forces had no view on citizenship until serving could earn it (#627). Theirs alone: Patriotic keeps none.
+assert "lawgroup_citizenship" not in modifications["ideology_militarist"]
+modifications["ideology_militarist"]["lawgroup_citizenship"] = _CITIZENSHIP_NEUTRAL + [
+    ("law_confessional_citizenship", "neutral"), ("law_service_citizenship", "strongly_approve"),
+    ("law_proprietary_citizenship", "neutral")]

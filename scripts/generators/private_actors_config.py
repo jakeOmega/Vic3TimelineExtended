@@ -1180,20 +1180,22 @@ ORG_DEMAND_LAWS: tuple = (
     "law_national_quotas",
     # Confessional Citizenship (2026-12-22): the Carlist, Miguelist, integralist and absolutist movements want it.
     "law_confessional_citizenship",
+    # Service Citizenship (2026-12-22): the Cossack movement wants it.
+    "law_service_citizenship",
 )
 
 # The breadth ladders (the review of 2026-12-04): the citizenship and minority-rights laws from the narrowest to the
 # broadest, a rung each progressiveness value, the laws' own order (vanilla's AI reads it to tell a broader citizenship
 # law: `scope:law.type.progressiveness > active_law:lawgroup_citizenship.type.progressiveness`, common/laws/
-# modified.txt). Subjecthood, Official Nationality, National Supremacy and the mod's Confessional Citizenship share a rung:
-# none is broader than another.
+# modified.txt). Subjecthood, Official Nationality, National Supremacy and the mod's Confessional and
+# Proprietary Citizenship share a rung, and so do Racialized and Service Citizenship: none is broader than another.
 # test_pa_org_pt.py holds every law of both groups to a rung and the rungs to the laws' progressiveness.
 ORG_DEMAND_LADDERS: dict = {
     "lawgroup_citizenship": (
         ("law_ethnostate",),                                                          # -75
         ("law_national_supremacy", "law_subjecthood", "law_official_nationality",
-         "law_confessional_citizenship"),                                             # -25
-        ("law_racial_segregation",),                                                  # 0
+         "law_confessional_citizenship", "law_proprietary_citizenship"),               # -25
+        ("law_racial_segregation", "law_service_citizenship"),                        # 0
         ("law_cultural_exclusion",),                                                  # 25
         ("law_multicultural",),                                                       # 75
     ),

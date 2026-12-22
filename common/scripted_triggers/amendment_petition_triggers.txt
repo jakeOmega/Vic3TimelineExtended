@@ -50,6 +50,8 @@ te_ap_enacting_in_citizenship = {
 		is_enacting_law = law_type:law_national_supremacy
 		is_enacting_law = law_type:law_racial_segregation
 		is_enacting_law = law_type:law_confessional_citizenship
+		is_enacting_law = law_type:law_service_citizenship
+		is_enacting_law = law_type:law_proprietary_citizenship
 		is_enacting_law = law_type:law_cultural_exclusion
 		is_enacting_law = law_type:law_multicultural
 	}
@@ -211,9 +213,38 @@ te_ap_law_ok_naturalization_by_residence = {
 		has_law = law_type:law_national_supremacy
 		has_law = law_type:law_cultural_exclusion
 		has_law = law_type:law_multicultural
+		has_law = law_type:law_service_citizenship
 	}
 	active_law:lawgroup_citizenship ?= {
 		NOT = { has_amendment = amendment_type:amendment_naturalization_by_residence }
+	}
+	NOT = { te_ap_enacting_in_citizenship = yes }
+}
+
+te_ap_law_ok_citizenship_through_service = {
+	OR = {
+		has_law = law_type:law_subjecthood
+		has_law = law_type:law_official_nationality
+		has_law = law_type:law_racial_segregation
+		has_law = law_type:law_national_supremacy
+		has_law = law_type:law_cultural_exclusion
+		has_law = law_type:law_confessional_citizenship
+	}
+	active_law:lawgroup_citizenship ?= {
+		NOT = { has_amendment = amendment_type:amendment_citizenship_through_service }
+	}
+	NOT = { te_ap_enacting_in_citizenship = yes }
+}
+
+te_ap_law_ok_citizenship_by_investment = {
+	OR = {
+		has_law = law_type:law_racial_segregation
+		has_law = law_type:law_national_supremacy
+		has_law = law_type:law_cultural_exclusion
+		has_law = law_type:law_confessional_citizenship
+	}
+	active_law:lawgroup_citizenship ?= {
+		NOT = { has_amendment = amendment_type:amendment_citizenship_by_investment }
 	}
 	NOT = { te_ap_enacting_in_citizenship = yes }
 }
@@ -557,6 +588,27 @@ te_ap_newcomers_waiting = {
 		any_scope_culture = {
 			PREV = { "cultural_acceptance_delta(PREV)" < -10 }
 		}
+	}
+}
+
+# Soldiers of a culture or faith the law holds below provisional acceptance, who would
+# gain by a citizenship earned in the ranks. Country scope.
+te_ap_unaccepted_soldiers = {
+	any_scope_pop = {
+		is_pop_type = soldiers
+		pop_acceptance < acceptance_status_4
+	}
+}
+
+# Owners the law holds below provisional acceptance: foreign capitalists and landlords
+# settled here. Country scope.
+te_ap_unaccepted_owners = {
+	any_scope_pop = {
+		OR = {
+			is_pop_type = capitalists
+			is_pop_type = aristocrats
+		}
+		pop_acceptance < acceptance_status_4
 	}
 }
 

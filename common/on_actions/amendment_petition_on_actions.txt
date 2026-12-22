@@ -30,6 +30,8 @@ on_yearly_pulse_country = {
 		te_amendment_petition_minority_script_preservation
 		te_amendment_petition_language_naturalization_requirement
 		te_amendment_petition_naturalization_by_residence
+		te_amendment_petition_citizenship_through_service
+		te_amendment_petition_citizenship_by_investment
 		te_amendment_petition_official_bilingualism
 		te_amendment_petition_national_champion_exemption
 		te_amendment_petition_cooperative_preference
@@ -307,5 +309,22 @@ te_amendment_petition_naturalization_by_residence = {
 	random_events = {
 		975 = 0
 		25 = amendment_petition_events.29
+	}
+}
+
+# Nineteen of the Sixty: a war with unaccepted soldiers in the ranks. 25%.
+te_amendment_petition_citizenship_through_service = {
+	random_events = {
+		750 = 0
+		250 = amendment_petition_events.30
+	}
+}
+
+# No Box for the Mill: foreign owners settled here are a lasting
+# situation. 2.5%.
+te_amendment_petition_citizenship_by_investment = {
+	random_events = {
+		975 = 0
+		25 = amendment_petition_events.31
 	}
 }

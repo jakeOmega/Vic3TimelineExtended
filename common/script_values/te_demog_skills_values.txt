@@ -102,7 +102,8 @@ te_demog_k_sk_w_shopkeepers_commerce = 0.5
 # Pop scope: the share of a pop's training the caste and Edo laws and the citizenship laws leave it. Those laws' own
 # modifiers carry the numbers. Under a hierarchy a pop's class trains it differently for its own class's professions and the
 # rest, so its multiplier is the mean over the eight professions that can run short (academics, bureaucrats, clergymen,
-# clerks, engineers, machinists, officers, shopkeepers), of which each class holds the number below.
+# clerks, engineers, machinists, officers, shopkeepers), of which each class holds the number below. The mod's classes for
+# officers and soldiers (01_british_indian_caste_system.txt) count with the castes they came from.
 te_demog_sk_law_mult = {
 	value = 1
 	if = {
@@ -150,7 +151,7 @@ te_demog_sk_law_mult = {
 			add = { value = owner.modifier:country_brahmins_qualification_growth_other_class_mult multiply = 0.625 }
 		}
 		else_if = {
-			limit = { has_social_class = kshatriyas }
+			limit = { OR = { has_social_class = kshatriyas has_social_class = te_officers_caste } }
 			add = owner.modifier:country_kshatriyas_qualification_growth_mult
 			add = { value = owner.modifier:country_kshatriyas_qualification_growth_same_class_mult multiply = 0.25 }
 			add = { value = owner.modifier:country_kshatriyas_qualification_growth_other_class_mult multiply = 0.75 }
@@ -162,7 +163,7 @@ te_demog_sk_law_mult = {
 			add = { value = owner.modifier:country_vaishyas_qualification_growth_other_class_mult multiply = 0.75 }
 		}
 		else_if = {
-			limit = { has_social_class = shudras }
+			limit = { OR = { has_social_class = shudras has_social_class = te_soldiers_caste } }
 			add = owner.modifier:country_shudras_qualification_growth_mult
 			add = { value = owner.modifier:country_shudras_qualification_growth_same_class_mult multiply = 0.125 }
 			add = { value = owner.modifier:country_shudras_qualification_growth_other_class_mult multiply = 0.875 }
