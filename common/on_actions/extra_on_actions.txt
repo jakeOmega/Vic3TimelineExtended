@@ -3641,8 +3641,8 @@ free_port_tariff_update_on_action = {
 
 # ============================================================================
 # WORLD WAR EVENTS: all events fire from je_world_war's monthly pulse. This
-# on_action (on_monthly_pulse_country) only clears up after the World War rule
-# is switched off mid-game (2026-11-08): the entry's invalid outcome clears its
+# on_action (on_monthly_pulse_country) brings the entry back where it is due and
+# clears up after the World War rule is switched off mid-game (2026-11-08): the entry's invalid outcome clears its
 # own country, but the war's target and late joiners carry the variables too,
 # and a stale ww_active_phase anywhere blocks every later world war
 # (world_war_conditions_met). Monthly, so an event option chosen after the rule
@@ -3692,15 +3692,18 @@ world_war_events_on_action = {
 		if = {
 			limit = {
 				NOT = { te_world_war_on = yes }
-				OR = {
-					has_variable = ww_active_phase
-					has_variable = ww_peace_concluded
-					has_variable = ww_war_began
-					has_variable = ww_fought_as_aggressor
-					has_variable = ww_fought_as_defender
-				}
+				ww_holds_war_state = yes
 			}
 			ww_stop_for_rule = yes
+		}
+		# The entry back wherever the rule left no record of it: switched off
+		# and on again with no world war under way, or on for the first time
+		# (ww_entry_due, 2026-12-22, #1826).
+		te_entry_net = {
+			JE = je_world_war
+			NET = ww_entry_net
+			DUE = ww_entry_due
+			CHECK = ww_entry_return
 		}
 	}
 }

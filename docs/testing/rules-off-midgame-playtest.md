@@ -51,14 +51,14 @@ Setup: World War on, two great powers of opposed ideologies, the entry in its le
 
 2. **Variables clear** within a month on every belligerent, the war's target and late joiners included
    (`world_war_events_on_action`).
-5. **A quick off and on** during a world war or its three-year aftermath: switch the rule off, then on again before a
-   month has passed. The monthly sweep clears the war's variables from a country without the entry (the war's target,
-   late joiners) only on that country's pulse while the rule reads off. A month later, no country should still hold
-   `ww_peace_concluded` or `ww_active_phase` (`scripts/analysis/save_country_probe.py <save> --var "^ww_"`). One left
-   over blocks something for the rest of the game without a log line: a stale `ww_peace_concluded` stops every later
-   return through `world_war_events_on_action` (a great power switched early to late waiting for Combined Arms), and a
-   stale `ww_active_phase` stops every later world war (`world_war_conditions_met`). Not seen yet in a game; whether
-   such entry-less holders occur in ordinary play is unknown.
+5. **Off and on during a world war** or its three-year aftermath: switch the rule off, then on again before a month has
+   passed. The entry's outcome clears the war's variables from every belligerent, and the monthly sweep any it missed. A
+   month later, no country should still hold `ww_peace_concluded` or `ww_active_phase`, and three months later no country
+   should hold the entry (`scripts/analysis/save_country_probe.py <save> --var "^ww_"`; global `ww_ended_by_rule` set). A
+   stale `ww_peace_concluded` would stop every later return through `world_war_events_on_action`, a stale
+   `ww_active_phase` every later world war (`world_war_conditions_met`), both without a log line.
+6. **Off for a month and on again in the leadup**, no world war yet: within two months every great power whose gate is
+   met holds the entry (`ww_entry_return` below).
 
 ## Colonial Empire (Decolonization)
 
@@ -93,6 +93,8 @@ and a probe launched toward another star.
 Setup: a UN founded, the player a member with a seat, a convention ratified, a mission or mandate running.
 
 4. **International Oversight** holders are moved to National Licensing.
+5. **On again:** within two months a power with the founding technology holds the entry with no UN in it and can found
+   one; once it does, every other country gets the entry within two more and can join (`un_entry_return` below).
 
 ## Legislated Tax Code
 
@@ -220,4 +222,6 @@ under its "Switched off mid-game" note.
 |---|---|---|
 | `covert_entry_return` (Covert Warfare, items 4 to 7; per add, OK once a game, logged by the monthly pass after the net added the entry) | the entry the net added last month is running: `add_journal_entry` brought it back and the outcome did not end it again | the entry is not running though the country is still due it: it ended at once (read the `TE_COVERT_ENTRY ended` line before it, whose `branch=` and `on=`/`late=`/`early=`/`off=` fields say what the outcome read; `branch=neither`, or `on=0` beside the BROKEN line's `on=1`, is a rule read that differs between an outcome and an on_action, and two settings at 1 a setting name no rule file defines), or the add failed (no `ended` line between the `adding` line and BROKEN). A first BROKEN (`strike=1`) marks the country for 400 days (`iw_entry_net_strike`) and the net tries again; a second while the mark stands (`strike=2`) holds the net off it for a year (`iw_entry_net_hold`), so the loop the Workshop player saw slows from monthly to twice in sixteen months, and a player's quick double switch (item 7) gives one `strike=1` and no hold. The fallback is the owner's: what the fields show decides it (`covert_warfare.md`, Coming back) |
 | `ch_entry_return` (Cultural Hegemony, item 3; as above) | the entry the net added last month is running | as `covert_entry_return`, for `je_cultural_hegemony` (`ch_entry_net_strike`, `ch_entry_net_hold`), with the same `strike=` and `on=`/`late=`/`early=`/`off=` fields and `late_gate` (some country has Mass Media); its outcome writes no line of its own, so the BROKEN line's fields are the reading |
+| `ww_entry_return` (World War, item 6; per add, OK once a game, from `te_entry_net`) | the entry the net added last month is running | as `covert_entry_return`, for `je_world_war` (`ww_entry_net_strike`, `ww_entry_net_hold`), without the rule's readings: `ww_entry_due` holds yet the entry ended at once, or the add failed |
+| `un_entry_return` (United Nations, item 5; as above) | the entry the net added last month is running | the same for `je_united_nations` (`un_entry_net_strike`, `un_entry_net_hold`, `un_entry_due`) |
 | `mon_rule_switch_treaties` (Banking: Full to Simplified, row 6; logged once a game, one to two months after the switch, by a country that held a swap line, guarantee or receivership on its last Full pulse) | the country stands in none of the three articles any more: the `te_mon_full_system` requirement ended it | the article is still in force: the engine does not end an in-force article on a failed requirement, or not this soon. Script has no penalty-free way to end one article (`withdraw` is a treaty effect, and inside the binding period it is a break), so the fallback is the owner's: withdraw the treaty from `te_monetary_leave_full_system` (step 4) and accept what that charges, or leave the articles in force with their mechanics stopped, as before #1507. The same if row 6 shows a penalty |
