@@ -2,6 +2,7 @@
 
 import glob
 import os
+import unittest
 
 from paradox_file_parser import ParadoxFileParser
 
@@ -32,5 +33,10 @@ def _homeland_points():
     return points
 
 
-def test_homeland_points_by_law():
-    assert _homeland_points() == EXPECTED
+class HomelandAcceptanceTest(unittest.TestCase):
+    def test_homeland_points_by_law(self):
+        self.assertEqual(_homeland_points(), EXPECTED)
+
+
+if __name__ == "__main__":
+    unittest.main()
