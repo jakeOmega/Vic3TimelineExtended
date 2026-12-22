@@ -153,6 +153,7 @@ te_demog_on_top_split = {
 			name = te_dg_split_own
 			value = {
 				value = modifier:state_mortality_mult
+				subtract = te_demog_turnover_deaths_applied
 				add = 1
 				multiply = local_var:te_dg_w_ed0
 				add = local_var:te_dg_w_edr
@@ -674,6 +675,7 @@ te_demog_rates_refresh = {
 					value = modifier:state_birth_rate_mult
 					subtract = local_var:te_dg_rate_prev_b
 					subtract = te_demog_fast_births_applied
+					subtract = te_demog_turnover_births_applied
 					subtract = te_demog_line_births_applied
 					min = te_demog_k_rate_total_floor
 				}
@@ -707,6 +709,7 @@ te_demog_rates_refresh = {
 					subtract = modifier:state_birth_rate_mult
 					add = local_var:te_dg_rate_prev_b
 					add = te_demog_fast_births_applied
+					add = te_demog_turnover_births_applied
 					add = te_demog_line_births_applied
 					max = 0
 				}
@@ -744,6 +747,7 @@ te_demog_rates_refresh = {
 					value = modifier:state_mortality_mult
 					subtract = local_var:te_dg_rate_prev_d
 					subtract = te_demog_fast_deaths_applied
+					subtract = te_demog_turnover_deaths_applied
 					subtract = te_demog_line_deaths_applied
 					min = te_demog_k_rate_total_floor
 				}
@@ -781,6 +785,7 @@ te_demog_rates_refresh = {
 					subtract = modifier:state_mortality_mult
 					add = local_var:te_dg_rate_prev_d
 					add = te_demog_fast_deaths_applied
+					add = te_demog_turnover_deaths_applied
 					add = te_demog_line_deaths_applied
 					max = 0
 				}
@@ -865,7 +870,7 @@ te_demog_rates_refresh = {
 					add = local_var:te_dg_w_ed
 					subtract = local_var:te_dg_w_edl
 					subtract = local_var:te_dg_w_edr
-					subtract = { value = modifier:state_mortality_mult add = 1 multiply = local_var:te_dg_w_ed0 }
+					subtract = { value = modifier:state_mortality_mult subtract = te_demog_turnover_deaths_applied add = 1 multiply = local_var:te_dg_w_ed0 }
 					subtract = { value = modifier:state_mortality_wealth_mult multiply = local_var:te_dg_w_edw }
 					divide = { value = state_population min = 1 }
 				}
@@ -1032,6 +1037,7 @@ te_demog_rates_remove = {
 # next walk takes nothing off its average and the next step no on-top scale.
 te_demog_rates_clear = {
 	te_demog_rates_remove = yes
+	te_demog_turnover_clear = yes
 	if = {
 		limit = { has_variable = te_dg_mb }
 		remove_variable = te_dg_mb

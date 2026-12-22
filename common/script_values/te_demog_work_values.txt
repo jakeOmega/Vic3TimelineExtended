@@ -17,7 +17,7 @@ te_demog_wf_term_target = {
 # W's lead (2026-11-07; demographics_params.WF_LEAD_HALF): the engine's pull toward the ratio a pop is set to is its
 # births. Its newborns join it at that ratio and its dead leave at its own, so its share moves b x (set - share) a year,
 # b the births per head. The census's births per 1,000 over its last step (te_dg_cbr), as a share a step, at most
-# te_demog_k_wf_pull_b_max (0 before a count).
+# te_demog_k_wf_pull_b_max (0 before a count), and the turnover's extra births (te_dg_tn).
 te_demog_wf_pull_b = {
 	value = 0
 	if = {
@@ -26,6 +26,10 @@ te_demog_wf_pull_b = {
 		multiply = 0.001
 		min = 0
 		max = te_demog_k_wf_pull_b_max
+	}
+	if = {
+		limit = { has_variable = te_dg_tn }
+		add = var:te_dg_tn
 	}
 }
 # The share of a gap the engine closes in one census step: 1 - e^-b, to fourth order (b x (1 - b/2 + b^2/6)).
@@ -48,6 +52,25 @@ te_demog_wf_ceiling = {
 		value = te_demog_k_wf_pop_ceiling_free
 	}
 }
+# State scope: the turnover's births and deaths terms in force (te_demog_workforce_turnover), else 0; through has_modifier,
+# as te_demog_rate_births_applied. The two are set and cleared together.
+te_demog_turnover_births_applied = {
+	value = 0
+	if = {
+		limit = { has_modifier = te_demog_census_turnover_births has_variable = te_dg_tn_b }
+		value = var:te_dg_tn_b
+	}
+}
+te_demog_turnover_deaths_applied = {
+	value = 0
+	if = {
+		limit = { has_modifier = te_demog_census_turnover_deaths has_variable = te_dg_tn_d }
+		value = var:te_dg_tn_d
+	}
+}
+te_demog_turnover_births_mult = { value = var:te_dg_tn_b }
+te_demog_turnover_deaths_mult = { value = var:te_dg_tn_d }
+
 # W's lead in force, as the hover, console option r and the self-checks show it: W less its target (the guard's raise
 # included), 0 without W.
 te_demog_wf_lead_shown = {

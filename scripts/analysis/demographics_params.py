@@ -282,6 +282,13 @@ POP_BASE_RATIO_MAX = max(max(POP_BASE_RATIO.values()), POP_BASE_RATIO_DEFAULT)  
 POP_BASE_RATIO_MAX_FREE = max([POP_BASE_RATIO_DEFAULT] + [v for k, v in POP_BASE_RATIO.items() if k != "slaves"])
 WF_PULL_B_MAX = 0.5            # births per head a step at most, in the pull's share (a clamp on te_dg_cbr / 1000)
 WF_PULL_SHARE_MIN = 0.0001     # the pull's share at least this as a divisor (no births: the lead stands at its cap)
+# The workforce's turnover (owner, 2026-12-22): where the lead stands at its ceiling and the births still can't close
+# WF_LEAD_HALF of the gap in a year, the engine runs that many more births and as many more deaths (a share of the people a
+# year, at most WF_TURNOVER_MAX), which replace workers and dependents at the ratio the pops are set to. The census leaves
+# them out of its own rates (te_demog_turnover_walk). Below WF_TURNOVER_GAP_MIN there is none, so it stops by itself.
+WF_TURNOVER_MAX = 0.02         # extra births, and extra deaths, per head a year at most
+WF_TURNOVER_GAP_MIN = 0.02     # the gap between the aim and the game's figure that starts it
+WF_TURNOVER_REACH_MIN = 0.05   # the distance from the game's figure to the furthest set ratio, at least this as a divisor
 # The pension setting (late-game §2.2): five positions, the country variable te_dg_pension_pos (absent = Standard).
 # The linked positions follow the country's people-weighted old-age threshold less PENSION_LINK_OFFSET, at least
 # PENSION_LINK_FLOOR, moving at most PENSION_LINK_STEP a year. Every position holds for PENSION_TERM_YEARS.
@@ -967,7 +974,8 @@ def death_cause_of(name):
 # too until 2026-11-16, as lines of 5%, but theirs is 5% a point of intensity (above).
 DEATH_CAUSE_UNTAGGED = frozenset({
     "starvation_penalty", "severe_starvation_penalty",
-    "te_demog_census_deaths_up", "te_demog_census_deaths_down", "te_demog_line_deaths_up", "te_demog_line_deaths_down",
+    "te_demog_census_deaths_up", "te_demog_census_deaths_down", "te_demog_census_turnover_deaths",
+    "te_demog_line_deaths_up", "te_demog_line_deaths_down",
     "te_demog_fast_deaths", "law_charitable_health_system", "law_public_health_insurance",
     "company_oriental_consolidated_mining", "company_noda_shoyu", "company_ingolstadt_electrical_company",
     "amendment_draconian_blasphemy_laws",

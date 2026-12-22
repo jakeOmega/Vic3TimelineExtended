@@ -185,7 +185,8 @@ STEP4_NEW_VARS = {"te_dg_faw", "te_dg_fam", "te_dg_sxb", "te_dg_mc", "te_dg_yb"}
 # 2026-12-07); none changes a census number, and nothing else in the walk may change
 WALK_CALLS = {"te_demog_work_walk_init = yes", "te_demog_work_walk_pop = yes", "te_demog_work_walk_store = yes",
               "te_jmap_walk_init = yes", "te_jmap_walk_pop = yes", "te_jmap_walk_store = yes",
-              "te_fric_walk_init = yes", "te_fric_walk_pop = yes", "te_fric_walk_store = yes"}
+              "te_fric_walk_init = yes", "te_fric_walk_pop = yes", "te_fric_walk_store = yes",
+              "te_demog_turnover_walk = yes"}
 # Task 3's lines in te_demog_life_table (the old-age threshold); nothing else in the generated files may change
 LIFE_TABLE_ADDED = re.compile(r"te_dg_oal\d|te_dg_oapy\d|^te_demog_old_age_pass = yes$")
 # Calibration step 3 (docs/superpowers/archive/specs/2026-10-12-demographics-calibration-step3-design.md) changes these blocks on

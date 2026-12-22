@@ -874,7 +874,10 @@ sets a state's workforce to the census's figure, shown as Census: Workforce in
 its workforce tooltip. The game's own count takes up a new figure only as people
 are born, so while it trails, the census sets the line past its figure, far
 enough to close about half the gap in a year if births allow (no pop is set past
-95% workers this way). A new pension age or women's rights law shows in the
+95% workers this way). Where it trails by two points or more and births are too
+few, the game also runs up to 20 extra births and as many extra deaths per 1,000
+people a year until it catches up; the population and the census's figures leave
+them out. A new pension age or women's rights law shows in the
 workforce within a few years, more slowly where few children are born. Under
 Full, the laws' and technologies' Workforce Ratio lines say what the census does with them: the ones it counts toward how many women work
 read Women's Work, and the rest read Workforce Ratio (replaced by the census), grayed out.

@@ -550,3 +550,18 @@ The census no longer gives a state a contraceptive technology's full line the ye
    or the overnight reader). The 1836-1900 world multiple stays in its gate (×1.40-1.65): the drift only raises births,
    and only where the methods are known before 1900.
 4. **A conquered state.** A state taken by a country without the technologies forgets them over decades, no jump up.
+
+## The workforce's turnover (2026-12-22)
+
+Under Full, a state whose workforce trails the census's figure by two points or more takes up to 20 extra births and as
+many extra deaths per 1,000 a year (`demographics.md`, § Phase 2 step 2). `test_demographics_turnover.py` holds the script
+to the model and the census blind to it. What the engine does with the people it swaps is only in the game, and nothing
+logs it:
+
+1. **An old save, a year and a half on.** Load a save of a rich country far behind its aim (the Ottomans, 22 August 2013:
+   0.439 against 0.545), run to early 2015 and compare the two saves by state (`econ_save_series.pops_by_state`):
+   - the share of people at work rises by about 2 to 2.5 points a year, against 0.4 before;
+   - population keeps its trend, and the census's births, deaths, life expectancy and net migration show no jump;
+   - literacy, pops' wealth and the six skills hold (the engine may give newborns less of each than the dead took);
+   - employed workers don't fall: the new workers show as unemployed only where jobs are short.
+   Literacy or skills falling: halve `WF_TURNOVER_MAX`, or set it to 0 for the lead alone.

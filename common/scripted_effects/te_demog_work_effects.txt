@@ -101,6 +101,7 @@ te_demog_workforce_refresh = {
 			if = {
 				limit = { var:te_dg_stepped > 0 }
 				set_local_variable = { name = te_dg_wf_to value = te_demog_wf_term_target }
+				te_demog_workforce_turnover = yes
 				te_demog_workforce_lead = yes
 			}
 			set_variable = {
@@ -124,6 +125,7 @@ te_demog_workforce_refresh = {
 	}
 	else_if = {
 		limit = { has_variable = te_dg_mw }
+		te_demog_turnover_clear = yes
 		te_demog_workforce_clear = yes
 		# the moved lines' pair back the same day (te_demog_workforce_lines_apply holds again)
 		te_demog_workforce_lines_refresh = yes
@@ -185,6 +187,160 @@ te_demog_workforce_lead = {
 			}
 		}
 		change_local_variable = { name = te_dg_wf_to add = local_var:te_dg_wf_lead }
+	}
+}
+
+# THIS = ROOT = a state inside te_demog_workforce_refresh, at a census step, just before the lead (the same locals): the
+# workforce's turnover (owner, 2026-12-22; demographics_params.WF_TURNOVER_MAX). Where even the furthest ratio the lead
+# may set can't close te_demog_k_wf_lead_half of the gap in a year at the census's own births, the engine runs more births
+# and as many more deaths until it can, at most te_demog_k_wf_turnover_max of the people a year each: newborns join at the
+# ratio the pops are set to and the dead leave at their own, so people are replaced inside their own pops. Off below a gap
+# of te_demog_k_wf_turnover_gap_min, in fast mode, and wherever the census doesn't set births and deaths (no te_dg_mb).
+# demographics_model.workforce_turnover.
+#   te_dg_tn    the extra births (and deaths) per head a year; te_demog_wf_pull_b adds it, so the lead counts on it
+#   te_dg_tn_b, te_dg_tn_d  the terms that give it on the pops' bare curves (the walk's te_dg_w_eb0m, te_dg_w_ed0m)
+# The census never sees them: the walk takes them off its sums (te_demog_turnover_walk) and te_demog_rates_refresh off its
+# reads. The one place that sets te_demog_census_turnover_*.
+te_demog_workforce_turnover = {
+	te_demog_turnover_clear = yes
+	if = {
+		limit = {
+			has_variable = te_dg_mb
+			has_variable = te_dg_wf_engine
+			has_variable = te_dg_wbase
+			var:te_dg_wf_engine > 0.01
+			NOT = { te_demog_fast_k > 1 }
+			local_var:te_dg_w_eb0m >= te_demog_k_rate_bare_min
+			local_var:te_dg_w_ed0m >= te_demog_k_rate_bare_min
+		}
+		set_local_variable = {
+			name = te_dg_tn_gap
+			value = {
+				value = var:te_dg_wbase
+				add = local_var:te_dg_wf_to
+				add = local_var:te_dg_wf_rem
+				subtract = var:te_dg_wf_engine
+			}
+		}
+		# how far the set ratio can stand from the game's figure: the ceiling (or a target past it) above, the floor below
+		if = {
+			limit = { local_var:te_dg_tn_gap > 0 }
+			set_local_variable = {
+				name = te_dg_tn_reach
+				value = {
+					value = local_var:te_dg_wf_to
+					add = local_var:te_dg_wf_rem
+					min = te_demog_wf_ceiling
+					add = var:te_dg_wbase
+					subtract = var:te_dg_wf_engine
+				}
+			}
+		}
+		else = {
+			set_local_variable = {
+				name = te_dg_tn_reach
+				value = {
+					value = var:te_dg_wf_engine
+					subtract = var:te_dg_wbase
+					subtract = te_demog_k_wf_pop_floor
+				}
+			}
+			change_local_variable = { name = te_dg_tn_gap multiply = -1 }
+		}
+		set_local_variable = {
+			name = te_dg_tn_x
+			value = {
+				value = local_var:te_dg_tn_gap
+				multiply = te_demog_k_wf_lead_half
+				divide = { value = local_var:te_dg_tn_reach min = te_demog_k_wf_turnover_reach_min }
+				subtract = te_demog_wf_pull_b
+				min = 0
+				max = te_demog_k_wf_turnover_max
+			}
+		}
+		if = {
+			limit = {
+				local_var:te_dg_tn_gap >= te_demog_k_wf_turnover_gap_min
+				local_var:te_dg_tn_x > 0
+			}
+			set_variable = { name = te_dg_tn value = local_var:te_dg_tn_x }
+			set_variable = {
+				name = te_dg_tn_b
+				value = {
+					value = local_var:te_dg_tn_x
+					multiply = 100000
+					divide = 12
+					multiply = state_population
+					divide = { value = local_var:te_dg_w_eb0m min = 1 }
+				}
+			}
+			set_variable = {
+				name = te_dg_tn_d
+				value = {
+					value = local_var:te_dg_tn_x
+					multiply = 100000
+					divide = 12
+					multiply = state_population
+					divide = { value = local_var:te_dg_w_ed0m min = 1 }
+				}
+			}
+			add_modifier = { name = te_demog_census_turnover_births multiplier = te_demog_turnover_births_mult }
+			add_modifier = { name = te_demog_census_turnover_deaths multiplier = te_demog_turnover_deaths_mult }
+		}
+	}
+}
+
+# THIS = a state: the turnover off, with its variables (each step before it is set again, te_demog_rates_clear, outside
+# Full).
+te_demog_turnover_clear = {
+	if = {
+		limit = { has_modifier = te_demog_census_turnover_births }
+		remove_modifier = te_demog_census_turnover_births
+	}
+	if = {
+		limit = { has_modifier = te_demog_census_turnover_deaths }
+		remove_modifier = te_demog_census_turnover_deaths
+	}
+	if = {
+		limit = { has_variable = te_dg_tn }
+		remove_variable = te_dg_tn
+	}
+	if = {
+		limit = { has_variable = te_dg_tn_b }
+		remove_variable = te_dg_tn_b
+	}
+	if = {
+		limit = { has_variable = te_dg_tn_d }
+		remove_variable = te_dg_tn_d
+	}
+}
+
+# THIS = a state, the walk's tail, before the window's births and deaths are booked (te_demog_walks): the turnover off the
+# walk's sums, so nothing the census reads after it (the window, its scales, the causes of death, M, the start rate) holds
+# it. Its births and deaths match when they are set; the curves move over the year, and half the difference at its end (the
+# trapezoid, from none) is te_dg_tn_net, people, which te_demog_flows takes off the residual so that it doesn't read as
+# migration. Outside Full the walk keeps no te_dg_w_eb0m, and a term left over from Full goes at the next monthly refresh.
+te_demog_turnover_walk = {
+	if = {
+		limit = { has_variable = te_dg_tn_net }
+		remove_variable = te_dg_tn_net
+	}
+	if = {
+		limit = { has_variable = te_dg_tn }
+		set_local_variable = { name = te_dg_tn_wb value = { value = te_demog_turnover_births_applied multiply = local_var:te_dg_w_eb0m } }
+		set_local_variable = { name = te_dg_tn_wd value = { value = te_demog_turnover_deaths_applied multiply = local_var:te_dg_w_ed0m } }
+		change_local_variable = { name = te_dg_w_eb subtract = local_var:te_dg_tn_wb }
+		change_local_variable = { name = te_dg_w_ed subtract = local_var:te_dg_tn_wd }
+		set_variable = {
+			name = te_dg_tn_net
+			value = {
+				value = local_var:te_dg_tn_wb
+				subtract = local_var:te_dg_tn_wd
+				multiply = te_demog_k_window_start_weight
+				multiply = te_demog_step_months
+				divide = 100000
+			}
+		}
 	}
 }
 
