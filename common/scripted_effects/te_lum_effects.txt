@@ -162,6 +162,7 @@ te_lum_one_month = {
 			OR = {
 				var:te_lum_scan <= 0
 				NOT = { has_variable = te_lum_b_c }
+				NOT = { exists = var:te_lum_b_c }
 				AND = {
 					has_variable = te_lum_b_c
 					var:te_lum_b_c ?= { NOT = { te_lum_takes = yes } }
