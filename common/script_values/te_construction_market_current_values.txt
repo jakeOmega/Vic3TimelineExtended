@@ -46,26 +46,16 @@ te_construction_market_public_use = {
 	divide = te_construction_market_price
 }
 
-te_construction_market_points_left_queue_government = {
-	value = construction_queue_government_duration
-	multiply = te_construction_market_total_use
-	if = {
-		limit = {
-			construction_queue_government_duration > 52000
-		}
-		value = 0
-	}
-}
-
-te_construction_market_points_left_queue_private = {
-	value = construction_queue_private_duration
-	multiply = te_construction_market_total_use
-	if = {
-		limit = {
-			construction_queue_private_duration > 52000
-		}
-		value = 0
-	}
+# The points the government queue still needs, roughly: its levels at 400 points
+# each (construction_cost_medium, a university or a power plant). Script can't
+# read a queued level's own cost or progress. Divide by the purchase for weeks:
+# the engine's own construction_queue_government_duration doesn't know the market
+# game's purchase, and read 28 weeks on a queue of 107 levels that finished 14 in
+# 18 months (#2152).
+TE_CONSTRUCTION_MARKET_QUEUED_LEVEL_POINTS = 400
+te_construction_market_government_queue_points = {
+	value = construction_queue_num_queued_government_levels
+	multiply = TE_CONSTRUCTION_MARKET_QUEUED_LEVEL_POINTS
 }
 
 # ----------------------------------------------------------------------------
