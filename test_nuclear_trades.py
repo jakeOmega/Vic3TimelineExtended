@@ -524,7 +524,9 @@ class TestFinalReviewFixes4c(unittest.TestCase):
     def test_accept_logs_the_balance(self):
         """every_scope_treaty in a script value is unprobed: the balance is logged (script review M7)."""
         guarded = block(self.hidden, "if")
-        self.assertRegex(guarded, r"debug_log = \"TE_NUCLEAR: type=trade; [^\"]*balance=\[SCOPE\.ScriptValue\('nd_trade_balance_value'\)\|0\]")
+        self.assertRegex(guarded, r"debug_log = \"TE_NUCLEAR: type=trade; [^\"]*balance=\[GetGlobalVariable\('nd_log_trade_balance'\)\.GetValue\|0\]")
+        self.assertLess(guarded.index("set_global_variable = { name = nd_log_trade_balance value = nd_trade_balance_value }"),
+                        guarded.index("type=trade"))
         self.assertLess(guarded.index("type=trade"), guarded.index("nd_crisis_trade_halves"))
 
     def test_ai_issuer_waits_for_its_first_deadline(self):

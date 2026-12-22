@@ -413,6 +413,38 @@ class ScopeReaderTests(unittest.TestCase):
             with self.subTest(text=text):
                 self.assertIsNone(self._reason(text))
 
+    def test_a_typed_first_step_flags(self):
+        # #2316 item 3: a datacontext or a global is an object
+        for text in ("[Country.Var('x').GetValue]",
+                     "[State.ScriptValue('x')|0]",
+                     "[ScriptContainer.Var('x').GetCountry.GetName]",
+                     "[GetPlayer.GetVariable('x').GetValue]",
+                     "[Country.VarRemaining('x')]",
+                     "[GuiScope.Var('x').GetValue]"):
+            with self.subTest(text=text):
+                self.assertIn(".MakeScope.", self._reason(text) or "")
+        for text in ("[Scope.Var('x').GetValue]",
+                     "[Scope.ScriptValue('x')|0]",
+                     "[TopScope.ScriptValue('x')|0]",
+                     "[GetGlobalVariable('x').Var('y').GetValue]",
+                     "[ScriptContainer.GetVariableValue('x')|0]",
+                     "[Country.MakeScope.Var('x').GetValue]"):
+            with self.subTest(text=text):
+                self.assertIsNone(self._reason(text))
+
+    def test_a_variable_read_off_a_play_or_war_goal_target_flags(self):
+        # #2316 item 4: GetTarget returns a Scope on a JournalEntry, a Country on these
+        for text in ("[WAR_GOAL.GetTarget.Var('x').GetValue]",
+                     "[DiplomaticPlay.GetTarget.ScriptValue('x')|0]",
+                     "[SCOPE.sDiplomaticPlay('p').GetTarget.Var('x').GetValue]"):
+            with self.subTest(text=text):
+                self.assertIn("GetTarget.MakeScope.", self._reason(text) or "")
+        for text in ("[JournalEntry.GetTarget.Var('x').GetValue]",
+                     "[WAR_GOAL.GetTarget.MakeScope.Var('x').GetValue]",
+                     "[WAR_GOAL.GetTarget.GetName]"):
+            with self.subTest(text=text):
+                self.assertIsNone(self._reason(text))
+
     def test_makescope_on_a_scope_flags(self):
         # #2316: the opposite mistake; the engine has no MakeScope on a Scope
         for text in ("[THIS.MakeScope.ScriptValue('x')|0]",

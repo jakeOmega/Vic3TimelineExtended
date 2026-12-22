@@ -727,17 +727,33 @@ te_pa_org_monthly = {
 			limit = { exists = global_var:te_pa_sc_org_assn_firm }
 			set_global_variable = { name = te_pa_sc_org_assn_read value = 1 }
 			global_var:te_pa_sc_org_assn_firm = { save_scope_as = te_pa_sc_assn_firm }
+			# The firm printed as its type's number (te_pa_g_type) and its country's tag: a debug_log can't read a saved
+			# company's name (#2315).
+			set_global_variable = { name = te_pa_sc_assn_type value = 0 }
+			if = {
+				limit = { scope:te_pa_sc_assn_firm = { has_variable = te_pa_g_type } }
+				set_global_variable = { name = te_pa_sc_assn_type value = scope:te_pa_sc_assn_firm.var:te_pa_g_type }
+			}
 			if = {
 				limit = {
 					scope:te_pa_sc_assn_firm = {
 						executive ?= { NOT = { has_variable = te_pa_orgv_victim } }
 					}
 				}
-				debug_log = "TE_SELF_CHECK OK org_assassin_exec firm=[SCOPE.sCompany('te_pa_sc_assn_firm').GetNameNoFormatting] (kill_character took the executive and the engine named another) date=[TimeKeeper.GetCurrentDate.GetString]"
+				scope:te_pa_sc_assn_firm = {
+					owner = {
+						debug_log = "TE_SELF_CHECK OK org_assassin_exec type=[GetGlobalVariable('te_pa_sc_assn_type').GetValue|0] country=[THIS.GetCountry.GetTagName] (kill_character took the executive and the engine named another) date=[TimeKeeper.GetCurrentDate.GetString]"
+					}
+				}
 			}
 			else = {
-				debug_log = "TE_SELF_CHECK BROKEN org_assassin_exec firm=[SCOPE.sCompany('te_pa_sc_assn_firm').GetNameNoFormatting] (a month after the kill the firm has no executive, or still the marked one; fallback: drop the Union's Assassinate, te_pa_orgv_act) date=[TimeKeeper.GetCurrentDate.GetString]"
+				scope:te_pa_sc_assn_firm = {
+					owner = {
+						debug_log = "TE_SELF_CHECK BROKEN org_assassin_exec type=[GetGlobalVariable('te_pa_sc_assn_type').GetValue|0] country=[THIS.GetCountry.GetTagName] (a month after the kill the firm has no executive, or still the marked one; fallback: drop the Union's Assassinate, te_pa_orgv_act) date=[TimeKeeper.GetCurrentDate.GetString]"
+					}
+				}
 			}
+			remove_global_variable = te_pa_sc_assn_type
 			remove_global_variable = te_pa_sc_org_assn_firm
 		}
 		else = {
