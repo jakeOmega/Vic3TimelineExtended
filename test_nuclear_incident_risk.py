@@ -120,14 +120,53 @@ class TestPeacetimeExchangeContracts(unittest.TestCase):
         self.assertIn("var:nd_exchange_revision = scope:nd_exchange_offer_revision", valid)
         self.assertIn("nd_exchange_quiet_days >= 7", valid)
 
-    def test_both_answers_are_required_and_mutual_acceptance_cannot_start_war(self):
+    def test_a_refusal_is_war_at_once_and_mutual_acceptance_cannot_start_one(self):
         choose = block(self.effects, "nd_exchange_choose")
-        self.assertIn("scope:nd_exchange_enemy = { var:nd_exchange_answer > 0 }", choose)
-        self.assertIn("var:nd_exchange_answer = 1 scope:nd_exchange_enemy = { var:nd_exchange_answer = 1 }", choose)
-        self.assertIn("action=exchange_end_mutual_standdown;", choose)
-        self.assertIn("create_bidirectional_truce", choose)
-        self.assertIn("var:nd_exchange_answer = 2", choose)
-        self.assertIn("scope:nd_exchange_refusing", choose)
+        refused, answered = re.split(
+            r"else_if = \{\s*limit = \{ scope:nd_exchange_enemy = \{ var:nd_exchange_answer > 0 \} \}", choose, maxsplit=1)
+        self.assertRegex(refused, r"limit = \{ var:nd_exchange_answer = 2 \}\s*nd_exchange_request_war = yes")
+        self.assertIn("var:nd_exchange_answer = 1 scope:nd_exchange_enemy = { var:nd_exchange_answer = 1 }", answered)
+        self.assertIn("action=exchange_end_mutual_standdown;", answered)
+        self.assertIn("create_bidirectional_truce", answered)
+        # An old save's joint vote: the other side refused before we answered.
+        self.assertIn("scope:nd_exchange_refusing", answered)
+
+    def test_the_launcher_proposes_before_the_victim_is_asked(self):
+        weekly = block(self.effects, "nd_exchange_weekly_update")
+        self.assertIn("trigger_event = { id = nuclear_incident.71 popup = yes }", weekly)
+        self.assertNotIn("nuclear_incident.70", weekly)
+        propose = block(self.effects, "nd_exchange_propose")
+        self.assertIn("limit = { nd_exchange_offer_valid = yes }", propose)
+        asked = propose.index("id = nuclear_incident.70")
+        # An AI victim answers inside the trigger_event: both writes come first.
+        self.assertLess(propose.index("name = nd_exchange_answer value = 1"), asked)
+        self.assertLess(propose.index("name = nd_exchange_terms value = $TERMS$"), asked)
+
+    def test_both_steps_reject_a_stale_offer(self):
+        events = strip_comments(read(ROOT / "events/nuclear_incident_events.txt"))
+        for event in ("nuclear_incident.70", "nuclear_incident.71"):
+            self.assertIn("trigger = { nd_exchange_offer_valid = yes }", block(events, event))
+        record = block(self.dispatch, "nd_record_nuclear_use")
+        self.assertEqual(record.count("remove_variable = nd_exchange_terms"), 2)
+
+    def test_terms_are_carried_out_only_on_acceptance(self):
+        events = strip_comments(read(ROOT / "events/nuclear_incident_events.txt"))
+        proposal = block(events, "nuclear_incident.71")
+        for effect in ("te_pay_reparations_by_treaty", "nd_set_authority", "add_modifier"):
+            self.assertNotIn(effect, proposal)
+        choose = block(self.effects, "nd_exchange_choose")
+        accepted = choose.index("var:nd_exchange_answer = 1 scope:nd_exchange_enemy = { var:nd_exchange_answer = 1 }")
+        honored = choose.index("nd_exchange_honor_terms = yes")
+        self.assertLess(accepted, honored)
+        self.assertLess(choose.rindex("nd_exchange_honor_terms = yes"), choose.index("nd_exchange_close = yes"))
+        honor = block(self.effects, "nd_exchange_honor_terms")
+        self.assertIn("limit = { var:nd_exchange_terms ?= 1 }", honor)
+        self.assertIn("nd_set_authority = { A = 1 DELEGATED = no AUTOMATIC = no }", honor)
+
+    def test_the_victims_weights_and_text_read_the_offer(self):
+        answer = block(strip_comments(read(ROOT / "events/nuclear_incident_events.txt")), "nuclear_incident.70")
+        self.assertIn("trigger = { nd_exchange_offered_full_terms = yes } add = 10", answer)
+        self.assertIn("desc = nuclear_incident.70.d_terms", answer)
 
     def test_a_war_that_has_not_begun_keeps_the_exchange_open(self):
         request = block(self.effects, "nd_exchange_request_war")
@@ -148,7 +187,8 @@ class TestPeacetimeExchangeContracts(unittest.TestCase):
 
     def test_standdown_clears_licence_and_exchange_records(self):
         cleared = block(self.effects, "nd_exchange_clear_own_record")
-        for key in ("nd_exchange_id", "nd_exchange_opponent", "nd_exchange_revision", "nd_exchange_answer", "nuked_by_country"):
+        for key in ("nd_exchange_id", "nd_exchange_opponent", "nd_exchange_revision", "nd_exchange_answer",
+                    "nd_exchange_terms", "nd_exchange_reparations", "nuked_by_country"):
             self.assertIn(f"remove_variable = {key}", cleared)
         close = block(self.effects, "nd_exchange_close")
         self.assertEqual(close.count("nd_exchange_clear_own_record = yes"), 2)

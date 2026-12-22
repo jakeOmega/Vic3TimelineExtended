@@ -287,13 +287,28 @@ exchange's response permission, and deferred assembly can answer during it.
 
 Every salvo resets both countries' seven-day quiet clocks, clears their votes
 and increments a mirrored revision; it also counts the launching side's
-salvos (`nd_exchange_salvos`). After seven quiet days the initial
-launcher's weekly update offers `.70` to both parties, including countries whose
-last warhead was used. Each event carries a saved numerical exchange ID and
-revision; every decision revalidates both and the quiet clock. Both must answer
-before resolution: two acceptances close without conventional war under a
-60-month bidirectional truce; either refusal asks for war with the refusing
-country as initiator (`nd_exchange_request_war`). Rule-off/orphan cleanup
+salvos (`nd_exchange_salvos`). After seven quiet days the initial launcher's
+weekly update opens a two-step vote (#761), whether or not either side has a
+warhead left. The launcher proposes in `.71`: full terms, a plain stand-down, or
+war. The victim then answers in `.70`, which names what was offered. Each event
+carries a saved numerical exchange ID and revision; every decision revalidates
+both and the quiet clock, so a salvo during either step voids it and clears the
+terms. A refusal at either step asks for war at once with the refusing country
+as initiator (`nd_exchange_request_war`). Two acceptances close without
+conventional war under a 60-month bidirectional truce. A proposal nobody answers
+within its month goes out as a plain stand-down.
+
+**Full terms** (`nd_exchange_terms` = 1 on the launcher) are carried out only when
+the victim accepts (`nd_exchange_honor_terms`): reparations through
+`te_pay_reparations_by_treaty`, launch authority back to Central Authorization
+whatever its tenure, and −10% prestige fading over five years
+(`nd_exchange_terms_accepted`). The sum is fixed when `.71` opens
+(`nd_exchange_reparations_value`): a tenth of the launcher's yearly income, half
+as much again for each struck state after the first (five at most), capped at a
+tenth of the victim's GDP, and zero if reparations already settled the strike.
+There is no counter-demand from the victim: it would be a third step.
+
+Rule-off/orphan cleanup
 removes the record. Peaceful settlement clears the temporary response licence;
 existing wars keep their ordinary wartime licence.
 
@@ -308,13 +323,16 @@ update closes it as `exchange_end_existing_war` if the war began elsewhere. Afte
 `nd_exchange_war_failed` to both. A pending war blocks further offers, and a
 salvo during it does not reopen the vote.
 
-**The AI's stand-down.** Accept: base 8, cautious +8, No First Use +4, the
-launcher +4, an enemy army half again ours +4. Refuse: base 1, aggressive +2,
-Warfighting +2, the victim +1, a victim that has not answered (no salvo of its
-own) +2 more, +1 per own state struck (`nd_exchange_states_struck`, up to 5), a
-victim with an army half again the launcher's +2. A neutral launcher accepts
-about 92% of the time; a neutral victim that absorbed three struck states
-without answering about 53%.
+**The AI's stand-down.** The victim's accept: base 8, cautious +8, No First Use
++4, full terms +10, an enemy army half again ours +4. Its refuse: base 1,
+aggressive +2, Warfighting +2, the victim +1, no salvo of its own +2 more, +1 per
+own state struck (`nd_exchange_states_struck`, up to 5), an army half again the
+launcher's +2. A neutral victim that absorbed three struck states without
+answering accepts a plain stand-down about 53% of the time and full terms about
+72%. The launcher offers full terms at base 4 (cautious +4, No First Use +2, three
+or more states struck +4, an enemy army half again ours +4, aggressive halves it,
+none in default), a plain stand-down at 8 (cautious +2) and war at 1 (aggressive
++2, Warfighting +2, +1 per own state struck).
 
 **The AI's readiness in an acute crisis** (`nd_ai_review_posture`) is High Alert
 only when its crisis opponent is at Heightened or higher, or its own forces

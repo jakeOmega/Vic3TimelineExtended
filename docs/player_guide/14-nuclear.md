@@ -1064,24 +1064,28 @@ afterwards (see [Nuclear doctrine](#nuclear-doctrine)).
 
 While the exchange is open, a red Nuclear Exchange Under Way alert at the top
 of the screen names the other country, on both sides. After at least seven days
-without another launch, the next weekly review offers both governments "After
-the Exchange". If both stand down, the exchange ends
-without a conventional war and a five-year truce binds the two countries. If
-either refuses, a conventional war starts after both have answered. The
-refusing country initiates it, and either side may still answer the strike
-with nuclear weapons until the war is under way. If no war has begun two weeks
-after the refusal, the exchange ends and both governments are told. Another
-launch cancels earlier votes and starts the quiet period again. An old offer
-cannot settle a renewed exchange. A recalled order is now a fallback for an
-invalid launch context, rather than the automatic result of being at peace.
+without another launch, the next weekly review asks the government that
+launched first what it will offer. Full terms are reparations, launch authority
+returned to Central Authorization and a loss of prestige; the other choices are
+a plain stand-down and war. The struck country then answers the offer. If it
+accepts, the exchange ends without a conventional war, a five-year truce binds
+the two countries, and any terms are carried out. If either refuses, a
+conventional war starts, with the refusing country as initiator, and either
+side may still answer the strike with nuclear weapons until the war is under
+way. If no war has begun two weeks after the refusal, the exchange ends and
+both governments are told. Another launch cancels any offer and starts the
+quiet period again. An old offer cannot settle a renewed exchange. A recalled
+order is now a fallback for an invalid launch context, rather than the
+automatic result of being at peace.
 
-An AI government that launched by mistake usually stands down. One that was
-struck refuses more often: more so if it took the blow without answering,
-for every state of its that was hit, and if its army is half again the
-launcher's and can reach it. An AI whose enemy's army is half again its own,
-and can reach it, leans to standing down. An army can reach a country it has a
-land route to, or one it can ship as much army strength to at once as the
-country has.
+An AI government that launched by mistake usually offers at least a stand-down,
+and is readier to offer full terms after striking several states. One that was
+struck is much likelier to accept full terms. It refuses a plain stand-down
+more often: more so if it took the blow without answering, for every state of
+its that was hit, and if its army is half again the launcher's and can reach
+it. An AI whose enemy's army is half again its own, and can reach it, leans to
+standing down. An army can reach a country it has a land route to, or one it
+can ship as much army strength to at once as the country has.
 
 ### The Monopoly Window
 
