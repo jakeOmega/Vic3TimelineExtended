@@ -2877,7 +2877,7 @@ nuclear_weapon_events.26 = {
 
 	duration = 3
 
-	trigger = { # REVIEWED 2026-11-13 (delayed_trigger): scope:nuclear_pg_beneficiary is the answering country, saved by .25 before its options; a filter
+	trigger = { # REVIEWED 2026-11-13 (delayed_trigger): scope:nuclear_pg_beneficiary is the answering country, saved by .25 before its options; a filter [2 calls]
 		exists = scope:nuclear_pg_beneficiary
 	}
 
@@ -3074,7 +3074,7 @@ nuclear_weapon_events.28 = {
 
 	duration = 3
 
-	trigger = { # REVIEWED 2026-11-13 (delayed_trigger): cancels: nd_claim_schedule_truth saves both scopes before the call; cancels if either country dies before the truth comes out
+	trigger = { # REVIEWED 2026-11-13 (delayed_trigger): cancels: nd_claim_schedule_truth saves both scopes before the call; cancels if either country dies before the truth comes out [8 calls]
 		exists = scope:nd_truth_launcher
 		exists = scope:nd_truth_victim
 		scope:nd_truth_launcher = { is_country_alive = yes }
@@ -3135,7 +3135,7 @@ nuclear_weapon_events.29 = {
 
 	duration = 3
 
-	trigger = { # REVIEWED 2026-11-13 (delayed_trigger): cancels: nd_claim_schedule_truth saves both scopes before the call; cancels if either country dies before the truth comes out
+	trigger = { # REVIEWED 2026-11-13 (delayed_trigger): cancels: nd_claim_schedule_truth saves both scopes before the call; cancels if either country dies before the truth comes out [8 calls]
 		exists = scope:nd_truth_launcher
 		exists = scope:nd_truth_victim
 		scope:nd_truth_launcher = { is_country_alive = yes }

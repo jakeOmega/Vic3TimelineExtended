@@ -397,7 +397,7 @@ nuclear_incident.3 = {
 
 	duration = 3
 
-	trigger = { # REVIEWED 2026-11-13 (delayed_trigger): nd_warning_cause is set when the warning starts, before .1, .2 and nd_start_unconfirmed_warning queue this; a filter
+	trigger = { # REVIEWED 2026-11-13 (delayed_trigger): nd_warning_cause is set when the warning starts, before .1, .2 and nd_start_unconfirmed_warning queue this; a filter [6 calls]
 		has_variable = nd_warning_cause
 	}
 
