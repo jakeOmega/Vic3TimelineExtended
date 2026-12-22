@@ -682,7 +682,7 @@
  je_create_new_religion:0 "Create New Religion"
  je_create_new_religion_complete_conclusion_desc:0 "The $concept_journal_entry$ concluded with a #b new faith#! proclaimed"
  je_create_new_religion_invalid_conclusion_desc:0 "The $concept_journal_entry$ ended when the Custom Religion Allowed game rule was switched off"
- je_create_new_religion_reason:0 "Found a faith of our own in four steps: three ideologies, three traits for the Devout, a name and the tradition it grows from. Proclaiming the faith has these effects:\n• It becomes the religion of the state, our ruler and our heir.\n• It converts 20% of the capital's population and 10% of every other incorporated state's.\n• Every Devout character is exiled."
+ je_create_new_religion_reason:0 "Found a faith of our own in four steps: three ideologies, three traits for the Devout, a name and the tradition it grows from. Proclaiming the faith has these effects:\n• It becomes the religion of the state, our ruler and our heir.\n• It converts 20% of the capital's population and 10% of every other incorporated state's.\n• Every Devout character is exiled, except our ruler, our heir, generals and admirals."
  je_create_new_religion_status_1:0 "#bold Step 1 of 4:#! choose three ideologies, no two of the same kind (#v [ROOT.GetCountry.MakeScope.Var('selected_idelogies').GetValue|0]#!/3 chosen)."
  je_create_new_religion_status_2:0 "#bold Step 2 of 4:#! choose three traits for the [GetInterestGroupVariant('ig_devout',GetPlayer).GetName], one loyal, one happy and one unhappy, each of the school of an ideology chosen (#v [ROOT.GetCountry.MakeScope.Var('selected_traits').GetValue|0]#!/3 chosen)."
  je_create_new_religion_status_3:0 "#bold Step 3 of 4:#! choose a name."

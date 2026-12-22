@@ -7912,8 +7912,8 @@ types space_race_widget_types
 	### is always shown: the fleet's emblem and number, the world of where it is
 	### and its name (or "→ Mars" in transit), its drive (or its refit's months), the
 	### arrow that opens the Fleets window on it (te_sr_fleet_popup) and the button
-	### that rolls the card up or down (the flag sr_panel_fleet_<n>_closed, so
-	### a card starts open); rolled up, the head also gives its strength. In
+	### that rolls the card up or down (the flag sr_panel_fleet_<n>_open, so
+	### a card starts rolled up, #2053); rolled up, the head also gives its strength. In
 	### transit, a track under the head: the leg flown so far, the ship on it,
 	### and when it lands. The body, while the card is open: its ships by role
 	### (te_sr_fl_role_cell), then strength, propellant, supply and marines as
@@ -11415,7 +11415,7 @@ types space_race_widget_types
 	### fleet slots as cards, then every location's forces. Open by default; the
 	### flags are sr_panel_space_fleets_closed and, for Locations,
 	### sr_panel_locations_closed (sr_panel_fleets_closed is Colony Fleets'); each
-	### card has its own, sr_panel_fleet_<n>_closed, in its generated row.
+	### card has its own, sr_panel_fleet_<n>_open, in its generated row.
 	type te_sr_sec_space_fleets = flowcontainer {
 		direction = vertical
 		ignoreinvisible = yes

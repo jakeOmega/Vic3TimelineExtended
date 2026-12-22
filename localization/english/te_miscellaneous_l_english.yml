@@ -315,7 +315,7 @@
  CREATE_NEW_RELIGION_CONVERT_CAPITAL_TT:0 "20% of our capital's population converts"
  CREATE_NEW_RELIGION_CONVERT_STATES_TT:0 "10% of every other incorporated state's population converts"
  CREATE_NEW_RELIGION_DESC:0 "Proclaim the new faith."
- CREATE_NEW_RELIGION_EXILE_TT:0 "Every [GetInterestGroupVariant('ig_devout',GetPlayer).GetName] character is exiled"
+ CREATE_NEW_RELIGION_EXILE_TT:0 "Every [GetInterestGroupVariant('ig_devout',GetPlayer).GetName] character is exiled, except our ruler, our heir, generals and admirals"
  CR_COOPTATION_REQUIRES_TT:0 "Requires $law_minority_rights_discrimination$, $law_minority_rights_indifference$ or $law_minority_rights_cultural_assimilation$"
  CR_COOPTATION_TOKEN_REFORM:0 "Cooptation / Token Reform"
  CR_COOPTATION_TOKEN_REFORM_DESC:0 "Promote moderate leaders, fund symbolic appointments, pass cosmetic statutes. It calms the streets and moves reform along for 12 months, until the movement sees through it. Can run alongside a crackdown on the [Concept('concept_radical', 'radicals')]."
