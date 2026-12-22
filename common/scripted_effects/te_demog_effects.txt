@@ -166,7 +166,10 @@
 #                       trouble (te_demog_crisis), arrivals by the owner's te_dg_ref_in; no variable when none were
 #   te_dg_ref_in        country: the share of its states' arrivals who are refugees from its own losing states, from its last
 #                       census (te_demog_country_census), read by the next year's steps (te_demog_arrivals_refugee).
-#                       Arrivals from abroad count as no refugees (the world migrant pool doesn't say yet what they fled)
+#                       Arrivals from abroad take te_dg_ref_fgn
+#   te_dg_ref_out       country: the share of its states' departures who fled, from its last census (te_demog_sk_world reads it)
+#   te_dg_ref_fgn       country: the refugees' share of its arrivals from abroad, 0-1: the world's (global te_dg_wref) x its
+#                       Refugee Intake (te_demog_refugee_intake)
 #   te_dg_inflow_years  state: consecutive steps of net inflow (chain migration)
 #   te_dg_war_seen      country: the dead of all its wars at the last monthly pulse
 #   te_dg_war_year      country: the year's rise in war dead, until its yearly pulse (read by the
@@ -2937,20 +2940,32 @@ te_demog_country_census = {
 		set_variable = { name = te_dg_net_migration value = local_var:te_dg_c_mig }
 		set_variable = { name = te_dg_mig_rate value = { value = local_var:te_dg_c_mig divide = { value = local_var:te_dg_c_people min = 1 } multiply = 1000 } }
 		set_variable = { name = te_dg_mig_raw value = local_var:te_dg_c_mig_raw }
-		# The refugees' share of its arrivals (demographics_model.country_refugee_share). The people who moved inside the
+		# The refugees among its people's moves (demographics_model.country_refugee_share). The people who moved inside the
 		# country are the smaller of what its states lost and gained, the fled share of them refugees; the rest of the
-		# arrivals came from abroad, with none. That is the fled over the larger of the two sums.
+		# arrivals came from abroad, with the world pool's share x its Refugee Intake.
+		set_variable = { name = te_dg_ref_out value = 0 }
+		if = {
+			limit = { local_var:te_dg_c_ref_out > 0 }
+			set_variable = { name = te_dg_ref_out value = { value = local_var:te_dg_c_ref_fled divide = { value = local_var:te_dg_c_ref_out min = 1 } max = 1 } }
+		}
+		set_variable = { name = te_dg_ref_fgn value = 0 }
+		if = {
+			limit = { has_global_variable = te_dg_wref }
+			set_variable = { name = te_dg_ref_fgn value = { value = global_var:te_dg_wref multiply = te_demog_refugee_intake max = 1 } }
+		}
 		set_variable = { name = te_dg_ref_in value = 0 }
 		if = {
-			limit = {
-				local_var:te_dg_c_ref_in > 0
-				local_var:te_dg_c_ref_fled > 0
-			}
+			limit = { local_var:te_dg_c_ref_in > 0 }
+			set_local_variable = { name = te_dg_c_ref_most value = local_var:te_dg_c_ref_in }
+			set_local_variable = { name = te_dg_c_ref_abroad value = 0 }
 			if = {
 				limit = { local_var:te_dg_c_ref_out > local_var:te_dg_c_ref_in }
-				set_local_variable = { name = te_dg_c_ref_in value = local_var:te_dg_c_ref_out }
+				set_local_variable = { name = te_dg_c_ref_most value = local_var:te_dg_c_ref_out }
 			}
-			set_variable = { name = te_dg_ref_in value = { value = local_var:te_dg_c_ref_fled divide = { value = local_var:te_dg_c_ref_in min = 1 } max = 1 } }
+			else = {
+				set_local_variable = { name = te_dg_c_ref_abroad value = { value = local_var:te_dg_c_ref_in subtract = local_var:te_dg_c_ref_out multiply = var:te_dg_ref_fgn } }
+			}
+			set_variable = { name = te_dg_ref_in value = { value = local_var:te_dg_c_ref_fled add = local_var:te_dg_c_ref_abroad divide = { value = local_var:te_dg_c_ref_most min = 1 } max = 1 } }
 		}
 		set_variable = { name = te_dg_tfr value = { value = local_var:te_dg_c_tfr_w divide = { value = local_var:te_dg_c_women min = 1 } } }
 		set_variable = { name = te_dg_e0 value = { value = local_var:te_dg_c_e0_w divide = { value = local_var:te_dg_c_pm min = 0.00001 } } }

@@ -909,6 +909,13 @@ fewer families, Guest Workers most of all. Persecuting minorities, Outlawed Diss
 Censorship and Serfdom drive the trained abroad, while Protected Speech and the
 Ministry of Science help keep them. Closed Borders stops most of that loss.
 
+People who flee devastation, famine, unrest or occupation count as refugees, and
+they come at every age. Refugee Intake sets how many of a country's immigrants are
+refugees: the Ministry of Refugee Affairs raises it 10% a level and the UN refugee
+convention up to 25%, while Migration Controls lowers it 5% a level and Guest
+Workers and Selective Immigration 40%. A law's skill bonus never applies to
+refugees.
+
 Each profession draws on a mix of skills and needs a certain level of them, high
 for engineers and officers, low for clerks and farmers. That gives the share of
 your workforce trained for it. The people already in the profession count among

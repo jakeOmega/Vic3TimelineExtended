@@ -38,6 +38,7 @@ law_guest_workers = {
 		# Hired for strength, not schooling, and without their families (the census: demographics.md, "Migration laws").
 		country_migrant_skill_mult = -0.15
 		country_immigrant_family_add = -0.4
+		country_refugee_intake_mult = -0.4
 	}
 
 	ai_enact_weight_modifier = {
@@ -73,6 +74,7 @@ law_selective_immigration = {
 		# The census: the best trained of the world's migrants, and fewer dependents (demographics.md, "Migration laws").
 		country_migrant_skill_mult = 0.5
 		country_immigrant_family_add = -0.15
+		country_refugee_intake_mult = -0.4
 	}
 
 	ai_enact_weight_modifier = {

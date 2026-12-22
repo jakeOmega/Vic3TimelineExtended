@@ -2043,7 +2043,7 @@ def constants(o):
         "family_base": P.FAMILY_BASE, "women_worker_parity": P.WOMEN_WORKER_PARITY,
         "chain_step": P.CHAIN_STEP, "chain_cap": P.CHAIN_CAP, "labour_floor": P.LABOUR_FLOOR,
         "crisis_turmoil_min": P.CRISIS_TURMOIL_MIN, "crisis_occupied": P.CRISIS_OCCUPIED,
-        "crisis_famine": P.CRISIS_FAMINE,
+        "crisis_famine": P.CRISIS_FAMINE, "crisis_severe_min": P.CRISIS_SEVERE_MIN,
         "on_top_scale_min": P.ON_TOP_SCALE_MIN, "on_top_factor_min": P.ON_TOP_FACTOR_MIN,
         "window_start_weight": P.WINDOW_START_WEIGHT,
         "cause_scale_min_deaths": P.CAUSE_SCALE_MIN_DEATHS, "cause_scale_min": P.CAUSE_SCALE_MIN,

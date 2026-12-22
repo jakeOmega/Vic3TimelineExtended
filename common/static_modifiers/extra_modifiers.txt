@@ -1695,12 +1695,14 @@ climate_refugee_welcome_modifier = {
 	state_migration_pull_mult = 0.25
 	state_standard_of_living_add = -1
 	country_prestige_mult = 0.05
+	country_refugee_intake_mult = 0.25
 }
 
 climate_refugee_rejection_modifier = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
 	state_migration_pull_mult = -0.25
 	country_prestige_mult = -0.05
+	country_refugee_intake_mult = -0.25
 }
 
 pollution_scandal_review_modifier = {
@@ -4464,12 +4466,14 @@ un_refugee_program_modifier = {
 	country_institution_impact_institution_ministry_of_refugee_affairs_mult = 0.15
 	country_prestige_mult = 0.05
 	state_migration_pull_mult = 0.1
+	country_refugee_intake_mult = 0.25
 }
 
 un_refugee_closed_modifier = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
 	country_institution_impact_institution_ministry_of_refugee_affairs_mult = -0.10
 	state_migration_pull_mult = -0.1
+	country_refugee_intake_mult = -0.25
 }
 
 # ---- Space Cooperation Modifiers ----

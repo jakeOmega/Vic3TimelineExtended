@@ -1103,14 +1103,25 @@ def origin_trouble(devastation=0.0, turmoil=0.0, occupied=0.0, famine=False):
                  + P.CRISIS_OCCUPIED * clamp(occupied, 0.0, 1.0), 0.0, 1.0)
 
 
-def country_refugee_share(moves):
+def world_refugee_share(countries):
+    """Global te_dg_wref (te_demog_sk_world), from [(a country's net migration, the share of its departures who fled, its
+    Refugee Intake)]: a country's immigrants are refugees at this x its intake, so the arrivals hold as many as left."""
+    left = sum(-net for net, _, _ in countries if net < 0)
+    fled = sum(-net * share for net, share, _ in countries if net < 0)
+    came = sum(net for net, _, _ in countries if net > 0)
+    take = sum(net * intake for net, _, intake in countries if net > 0)
+    return fled / left * came / take if left > 0 and take > 0 else 0.0
+
+
+def country_refugee_share(moves, abroad=0.0):
     """Refugees' share of a country's states' arrivals next year (te_dg_ref_in, te_demog_country_census), from this
     year's [(a state's net migration without its known moves, refugees' share of it)]. The people who moved inside the
     country are the smaller of the states' losses and gains, and carry the losing states' refugee share; the rest of the
-    arrivals came from abroad and count none."""
+    arrivals came from abroad, `abroad` of them refugees (te_dg_ref_fgn: the world's share x the country's intake)."""
     lost = sum(-net for net, _ in moves if net < 0)
     gained = sum(net for net, _ in moves if net > 0)
     fled = sum(-net * share for net, share in moves if net < 0)
+    fled += max(0.0, gained - lost) * abroad
     return min(1.0, fled / max(lost, gained, 1.0)) if gained > 0 else 0.0
 
 

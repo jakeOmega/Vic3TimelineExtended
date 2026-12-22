@@ -453,7 +453,8 @@ te_demog_wc_war_shock_floor = {
 
 # State scope: the trouble the state's people leave, 0-1, and so the share of its departures who are refugees (spec
 # §2.5; demographics_model.origin_trouble): its devastation; its turmoil past te_demog_k_crisis_turmoil_min (vanilla's
-# own floor for a mass migration, MASS_MIGRATION_ORIGIN_MIN_TURMOIL); a famine; and, while its owner is at war, how much
+# own floor for a mass migration, MASS_MIGRATION_ORIGIN_MIN_TURMOIL); a famine, or under Full 5% of its people severely
+# starving (te_dg_sev_share: in 16 saves most such states had no famine); and, while its owner is at war, how much
 # of the country the enemy holds, so a war fought overseas makes no refugees at home. A state's devastation reads as a
 # 0-1 share, as turmoil does (vanilla compares devastation > 0.1, >= 0.5), though add_devastation takes points. The
 # bareword reads are checked in game by te_debug_demog.1 option b's census line (Owner checks).
@@ -463,7 +464,15 @@ te_demog_crisis = {
 	min = 0
 	add = devastation
 	if = {
-		limit = { has_famine = yes }
+		limit = {
+			OR = {
+				has_famine = yes
+				AND = {
+					has_variable = te_dg_sev_share
+					var:te_dg_sev_share >= te_demog_k_crisis_severe_min
+				}
+			}
+		}
 		add = te_demog_k_crisis_famine
 	}
 	if = {

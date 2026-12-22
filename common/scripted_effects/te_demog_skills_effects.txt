@@ -17,7 +17,7 @@
 # workforce-weighted or summed over the states. te_dg_skp_<a> is what the country's pool last added to a state's skill (or
 # took); te_dg_sk_pool_year the year of the country's last pool; te_dg_sk_fgn the share of its states' migration that crossed
 # its border, above 0 for a country people move to and below 0 for one they leave. Global: te_dg_wsk_<a>, what the world's
-# migrants bring (te_demog_sk_world).
+# migrants bring, and te_dg_wref, the refugees' share of them at an intake of 100% (te_demog_sk_world).
 #
 # The sums ride the census's own pop walk (te_demog_work_walk_init, _pop, _store in te_demog_effects.txt), so they run
 # where the cohorts run (Full and Display only); the country's means close its census (te_demog_country_census).
@@ -521,11 +521,15 @@ te_demog_sk_foreign_share = {
 # last count's net emigrants bring their country's skill, x (1 + te_demog_sk_leaver_extra); the net immigrants share it out,
 # each country's x te_demog_sk_arrival_draw, scaled so that a head of immigrants brings on average what a head of emigrants
 # took. A country that draws above the average so leaves less for the others. Before anyone has moved it is the world's mean.
+# And the refugees (te_dg_wref): the share of the leavers who fled (te_dg_ref_out), scaled so that the arrivals hold the same
+# share once each country has taken its own x te_demog_refugee_intake. Where every country is closed to them nobody arrives as one.
 te_demog_sk_world = {
 	set_local_variable = { name = te_sk_wn value = 0 }
 	set_local_variable = { name = te_sk_wout value = 0 }
 	set_local_variable = { name = te_sk_win value = 0 }
 	set_local_variable = { name = te_sk_wdraw value = 0 }
+	set_local_variable = { name = te_sk_wfled value = 0 }
+	set_local_variable = { name = te_sk_wtake value = 0 }
 	set_local_variable = { name = te_sk_wm_letters value = 0 }
 	set_local_variable = { name = te_sk_wk_letters value = 0 }
 	set_local_variable = { name = te_sk_wm_science value = 0 }
@@ -552,6 +556,10 @@ te_demog_sk_world = {
 			limit = { var:te_dg_net_migration < 0 }
 			set_local_variable = { name = te_sk_wmv value = { value = var:te_dg_net_migration divide = -1000 } }
 			change_local_variable = { name = te_sk_wout add = local_var:te_sk_wmv }
+			if = {
+				limit = { has_variable = te_dg_ref_out }
+				change_local_variable = { name = te_sk_wfled add = { value = local_var:te_sk_wmv multiply = var:te_dg_ref_out } }
+			}
 			change_local_variable = { name = te_sk_wmv multiply = { value = 1 add = te_demog_sk_leaver_extra } }
 		}
 		else_if = {
@@ -559,6 +567,7 @@ te_demog_sk_world = {
 			set_local_variable = { name = te_sk_wmi value = { value = var:te_dg_net_migration divide = 1000 } }
 			change_local_variable = { name = te_sk_win add = local_var:te_sk_wmi }
 			change_local_variable = { name = te_sk_wdraw add = { value = local_var:te_sk_wmi multiply = te_demog_sk_arrival_draw } }
+			change_local_variable = { name = te_sk_wtake add = { value = local_var:te_sk_wmi multiply = te_demog_refugee_intake } }
 		}
 		te_demog_sk_world_add = { A = letters }
 		te_demog_sk_world_add = { A = science }
@@ -573,6 +582,22 @@ te_demog_sk_world = {
 	te_demog_sk_world_store = { A = crafts }
 	te_demog_sk_world_store = { A = commerce }
 	te_demog_sk_world_store = { A = command }
+	set_global_variable = { name = te_dg_wref value = 0 }
+	if = {
+		limit = {
+			local_var:te_sk_wout > 0.1
+			local_var:te_sk_wtake > 0.1
+		}
+		set_global_variable = {
+			name = te_dg_wref
+			value = {
+				value = local_var:te_sk_wfled
+				divide = { value = local_var:te_sk_wout min = 0.1 }
+				multiply = local_var:te_sk_win
+				divide = { value = local_var:te_sk_wtake min = 0.1 }
+			}
+		}
+	}
 }
 
 # THIS = a country, from te_demog_sk_world: its part of the world's mean of skill $A$, and what its emigrants bring.
