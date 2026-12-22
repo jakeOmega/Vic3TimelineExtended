@@ -195,6 +195,7 @@ ideology_multicultural = {
 		law_cultural_exclusion = neutral
 		law_multicultural = strongly_approve
 		law_subjecthood = neutral
+		law_confessional_citizenship = strongly_disapprove
 	}
 
 	lawgroup_minority_rights = {
@@ -301,6 +302,7 @@ ideology_multicultural_ig = {
 		law_cultural_exclusion = neutral
 		law_multicultural = strongly_approve
 		law_subjecthood = neutral
+		law_confessional_citizenship = strongly_disapprove
 	}
 
 	lawgroup_minority_rights = {
@@ -344,6 +346,7 @@ ideology_multicultural_inclusive = {
 		law_cultural_exclusion = neutral
 		law_multicultural = strongly_approve
 		law_subjecthood = neutral
+		law_confessional_citizenship = strongly_disapprove
 	}
 
 	lawgroup_minority_rights = {
@@ -1544,6 +1547,7 @@ ideology_custom_religion_traditionalist_society = {
 		law_cultural_exclusion = disapprove
 		law_multicultural = strongly_disapprove
 		law_subjecthood = approve
+		law_confessional_citizenship = strongly_approve
 	}
 
 	lawgroup_church_and_state = {
@@ -1656,6 +1660,7 @@ ideology_custom_religion_inclusive_society = {
 		law_cultural_exclusion = neutral
 		law_multicultural = strongly_approve
 		law_subjecthood = disapprove
+		law_confessional_citizenship = strongly_disapprove
 	}
 
 	lawgroup_church_and_state = {
@@ -1768,6 +1773,7 @@ ideology_custom_religion_totalitarian_society = {
 		law_cultural_exclusion = disapprove
 		law_multicultural = strongly_disapprove
 		law_subjecthood = disapprove
+		law_confessional_citizenship = approve
 	}
 
 	lawgroup_church_and_state = {
@@ -1880,6 +1886,7 @@ ideology_custom_religion_meritocratic_society = {
 		law_cultural_exclusion = neutral
 		law_multicultural = disapprove
 		law_subjecthood = neutral
+		law_confessional_citizenship = disapprove
 	}
 
 	lawgroup_church_and_state = {
@@ -1992,6 +1999,7 @@ ideology_custom_religion_imperial_cult_society = {
 		law_cultural_exclusion = disapprove
 		law_multicultural = strongly_disapprove
 		law_subjecthood = strongly_approve
+		law_confessional_citizenship = approve
 	}
 
 	lawgroup_church_and_state = {
@@ -2104,6 +2112,7 @@ ideology_custom_religion_theocratic_society = {
 		law_cultural_exclusion = neutral
 		law_multicultural = approve
 		law_subjecthood = approve
+		law_confessional_citizenship = strongly_approve
 	}
 
 	lawgroup_church_and_state = {

@@ -1,0 +1,9 @@
+﻿# The Confessional Citizenship self-check's pops (events/te_debug_citizenship_events.txt):
+# a primary culture's, in the capital, of a faith other than the state religion. The
+# capital, because a culture's young community elsewhere starts 40 points down.
+# Pop scope; ROOT is the country.
+te_cit_chk_pop = {
+	state = { is_capital = yes }
+	culture = { is_primary_culture_of = ROOT }
+	NOT = { religion = ROOT.religion }
+}

@@ -2369,6 +2369,17 @@ te_fix_inconsistent_laws = {
 			remove_variable = te_law_sweep_replacing
 		}
 		else_if = {
+			limit = {
+				NOR = {
+					has_law = law_type:law_total_separation
+					has_law = law_type:law_state_atheism
+				}
+			}
+			set_variable = te_law_sweep_replacing
+			activate_law = law_type:law_confessional_citizenship
+			remove_variable = te_law_sweep_replacing
+		}
+		else_if = {
 			limit = { always = yes }
 			set_variable = te_law_sweep_replacing
 			activate_law = law_type:law_national_supremacy
@@ -2411,6 +2422,36 @@ te_fix_inconsistent_laws = {
 			limit = { always = yes }
 			set_variable = te_law_sweep_replacing
 			activate_law = law_type:law_cultural_exclusion
+			remove_variable = te_law_sweep_replacing
+		}
+	}
+
+	# Active: law_confessional_citizenship  ->  detect violation, cascade replacements
+	if = {
+		limit = {
+			has_law = law_type:law_confessional_citizenship
+			OR = {
+				has_law = law_type:law_total_separation
+				has_law = law_type:law_state_atheism
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					has_law = law_type:law_monarchy
+					has_law = law_type:law_theocracy
+					has_law = law_type:law_chiefdom
+					has_law = law_type:law_colonial_administration
+				}
+			}
+			set_variable = te_law_sweep_replacing
+			activate_law = law_type:law_subjecthood
+			remove_variable = te_law_sweep_replacing
+		}
+		else_if = {
+			limit = { always = yes }
+			set_variable = te_law_sweep_replacing
+			activate_law = law_type:law_national_supremacy
 			remove_variable = te_law_sweep_replacing
 		}
 	}
@@ -2570,6 +2611,7 @@ te_fix_inconsistent_laws = {
 			limit = {
 				NOR = {
 					has_law = law_type:law_theocracy
+					has_law = law_type:law_confessional_citizenship
 				}
 				has_technology_researched = empiricism
 			}
@@ -2591,12 +2633,14 @@ te_fix_inconsistent_laws = {
 			has_law = law_type:law_total_separation
 			OR = {
 				has_law = law_type:law_theocracy
+				has_law = law_type:law_confessional_citizenship
 			}
 		}
 		if = {
 			limit = {
 				NOR = {
 					has_law = law_type:law_theocracy
+					has_law = law_type:law_confessional_citizenship
 				}
 				has_technology_researched = empiricism
 			}
@@ -2672,12 +2716,14 @@ te_fix_inconsistent_laws = {
 			has_law = law_type:law_state_atheism
 			OR = {
 				has_law = law_type:law_theocracy
+				has_law = law_type:law_confessional_citizenship
 			}
 		}
 		if = {
 			limit = {
 				NOR = {
 					has_law = law_type:law_theocracy
+					has_law = law_type:law_confessional_citizenship
 				}
 				has_technology_researched = empiricism
 			}
@@ -5361,6 +5407,7 @@ te_fix_inconsistent_laws = {
 					has_law = law_type:law_ethnostate
 					has_law = law_type:law_national_supremacy
 					has_law = law_type:law_racial_segregation
+					has_law = law_type:law_confessional_citizenship
 				}
 			}
 		}
@@ -5372,6 +5419,7 @@ te_fix_inconsistent_laws = {
 					has_law = law_type:law_ethnostate
 					has_law = law_type:law_national_supremacy
 					has_law = law_type:law_racial_segregation
+					has_law = law_type:law_confessional_citizenship
 				}
 				has_technology_researched = urbanization
 			}
@@ -5387,6 +5435,7 @@ te_fix_inconsistent_laws = {
 					has_law = law_type:law_ethnostate
 					has_law = law_type:law_national_supremacy
 					has_law = law_type:law_racial_segregation
+					has_law = law_type:law_confessional_citizenship
 					has_law = law_type:law_cultural_exclusion
 				}
 			}
@@ -5399,6 +5448,7 @@ te_fix_inconsistent_laws = {
 				OR = {
 					has_law = law_type:law_national_supremacy
 					has_law = law_type:law_racial_segregation
+					has_law = law_type:law_confessional_citizenship
 					has_law = law_type:law_cultural_exclusion
 					has_law = law_type:law_multicultural
 				}
@@ -5427,6 +5477,7 @@ te_fix_inconsistent_laws = {
 					has_law = law_type:law_ethnostate
 					has_law = law_type:law_national_supremacy
 					has_law = law_type:law_racial_segregation
+					has_law = law_type:law_confessional_citizenship
 				}
 			}
 		}
@@ -5436,6 +5487,7 @@ te_fix_inconsistent_laws = {
 					has_law = law_type:law_ethnostate
 					has_law = law_type:law_national_supremacy
 					has_law = law_type:law_racial_segregation
+					has_law = law_type:law_confessional_citizenship
 				}
 			}
 			set_variable = te_law_sweep_replacing
@@ -5450,6 +5502,7 @@ te_fix_inconsistent_laws = {
 					has_law = law_type:law_ethnostate
 					has_law = law_type:law_national_supremacy
 					has_law = law_type:law_racial_segregation
+					has_law = law_type:law_confessional_citizenship
 					has_law = law_type:law_cultural_exclusion
 				}
 			}
@@ -5462,6 +5515,7 @@ te_fix_inconsistent_laws = {
 				OR = {
 					has_law = law_type:law_national_supremacy
 					has_law = law_type:law_racial_segregation
+					has_law = law_type:law_confessional_citizenship
 					has_law = law_type:law_cultural_exclusion
 					has_law = law_type:law_multicultural
 				}
@@ -5487,6 +5541,7 @@ te_fix_inconsistent_laws = {
 				NOR = {
 					has_law = law_type:law_national_supremacy
 					has_law = law_type:law_racial_segregation
+					has_law = law_type:law_confessional_citizenship
 					has_law = law_type:law_cultural_exclusion
 					has_law = law_type:law_multicultural
 				}
@@ -5500,6 +5555,7 @@ te_fix_inconsistent_laws = {
 					has_law = law_type:law_ethnostate
 					has_law = law_type:law_national_supremacy
 					has_law = law_type:law_racial_segregation
+					has_law = law_type:law_confessional_citizenship
 					has_law = law_type:law_cultural_exclusion
 				}
 			}
@@ -5526,6 +5582,7 @@ te_fix_inconsistent_laws = {
 					has_law = law_type:law_ethnostate
 					has_law = law_type:law_national_supremacy
 					has_law = law_type:law_racial_segregation
+					has_law = law_type:law_confessional_citizenship
 					has_law = law_type:law_cultural_exclusion
 				}
 			}
@@ -5535,6 +5592,7 @@ te_fix_inconsistent_laws = {
 				OR = {
 					has_law = law_type:law_national_supremacy
 					has_law = law_type:law_racial_segregation
+					has_law = law_type:law_confessional_citizenship
 					has_law = law_type:law_cultural_exclusion
 					has_law = law_type:law_multicultural
 				}
@@ -5560,6 +5618,7 @@ te_fix_inconsistent_laws = {
 				NOR = {
 					has_law = law_type:law_national_supremacy
 					has_law = law_type:law_racial_segregation
+					has_law = law_type:law_confessional_citizenship
 					has_law = law_type:law_cultural_exclusion
 					has_law = law_type:law_multicultural
 				}
@@ -5589,6 +5648,7 @@ te_fix_inconsistent_laws = {
 				OR = {
 					has_law = law_type:law_national_supremacy
 					has_law = law_type:law_racial_segregation
+					has_law = law_type:law_confessional_citizenship
 					has_law = law_type:law_cultural_exclusion
 					has_law = law_type:law_multicultural
 				}

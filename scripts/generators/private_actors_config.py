@@ -1,4 +1,4 @@
-﻿"""The hand-set inputs of the Private Actors sector generator: features, the law table and its numbers.
+"""The hand-set inputs of the Private Actors sector generator: features, the law table and its numbers.
 
 ``gen_private_actors.py`` reads every company type's building types and production methods and writes each
 firm's **sector** as generated script (docs/superpowers/specs/2026-11-28-actors-firms-design.md § 5.1; the
@@ -1177,17 +1177,21 @@ ORG_DEMAND_LAWS: tuple = (
     "law_religious_schools",
     # National Quotas (2026-12-22): the ethno-nationalist and reactionary movements strongly approve it.
     "law_national_quotas",
+    # Confessional Citizenship (2026-12-22): the Carlist, Miguelist, integralist and absolutist movements want it.
+    "law_confessional_citizenship",
 )
 
 # The breadth ladders (the review of 2026-12-04): the citizenship and minority-rights laws from the narrowest to the
 # broadest, a rung each progressiveness value, the laws' own order (vanilla's AI reads it to tell a broader citizenship
 # law: `scope:law.type.progressiveness > active_law:lawgroup_citizenship.type.progressiveness`, common/laws/
-# modified.txt). Subjecthood, Official Nationality and National Supremacy share a rung: none is broader than another.
+# modified.txt). Subjecthood, Official Nationality, National Supremacy and the mod's Confessional Citizenship share a rung:
+# none is broader than another.
 # test_pa_org_pt.py holds every law of both groups to a rung and the rungs to the laws' progressiveness.
 ORG_DEMAND_LADDERS: dict = {
     "lawgroup_citizenship": (
         ("law_ethnostate",),                                                          # -75
-        ("law_national_supremacy", "law_subjecthood", "law_official_nationality"),    # -25
+        ("law_national_supremacy", "law_subjecthood", "law_official_nationality",
+         "law_confessional_citizenship"),                                             # -25
         ("law_racial_segregation",),                                                  # 0
         ("law_cultural_exclusion",),                                                  # 25
         ("law_multicultural",),                                                       # 75

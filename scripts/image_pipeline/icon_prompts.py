@@ -1605,6 +1605,8 @@ ICONS: dict[str, dict[str, dict]] = {
         "law_guest_workers": {"subject": "a worn cardboard suitcase tied with string, a steel miner's helmet resting on top of it", "seed": None},
         "law_selective_immigration": {"subject": "a closed passport lying on a rolled diploma tied with a ribbon", "seed": None},
         "law_national_quotas": {"subject": "an iron turnstile gate standing beside a tall stack of paper tickets", "seed": None},
+        # Citizenship (a vanilla group): borrows State Religion's icon until painted.
+        "law_confessional_citizenship": {"subject": "a closed prayer book resting on a folded passport, a string of prayer beads looped around both", "seed": None},
         # Inheritance Laws
         "law_equal_inheritance": {"subject": "a long crusty loaf of bread cut into identical even slices on a wooden board", "seed": 2},
         # 2026-10-08 redesign (#822). Testation: a pen lying across the scroll

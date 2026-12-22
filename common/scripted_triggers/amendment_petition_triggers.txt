@@ -49,6 +49,7 @@ te_ap_enacting_in_citizenship = {
 		is_enacting_law = law_type:law_ethnostate
 		is_enacting_law = law_type:law_national_supremacy
 		is_enacting_law = law_type:law_racial_segregation
+		is_enacting_law = law_type:law_confessional_citizenship
 		is_enacting_law = law_type:law_cultural_exclusion
 		is_enacting_law = law_type:law_multicultural
 	}
@@ -201,6 +202,18 @@ te_ap_law_ok_language_naturalization_requirement = {
 	}
 	active_law:lawgroup_citizenship ?= {
 		NOT = { has_amendment = amendment_type:amendment_language_naturalization_requirement }
+	}
+	NOT = { te_ap_enacting_in_citizenship = yes }
+}
+
+te_ap_law_ok_naturalization_by_residence = {
+	OR = {
+		has_law = law_type:law_national_supremacy
+		has_law = law_type:law_cultural_exclusion
+		has_law = law_type:law_multicultural
+	}
+	active_law:lawgroup_citizenship ?= {
+		NOT = { has_amendment = amendment_type:amendment_naturalization_by_residence }
 	}
 	NOT = { te_ap_enacting_in_citizenship = yes }
 }
@@ -534,6 +547,17 @@ te_ap_minority_large_and_restive = {
 		value < 0.8
 	}
 	te_ap_minority_restive = yes
+}
+
+# Newcomers still kept at a distance: somewhere in the country a culture sits
+# more than 10 points below its own acceptance because its community is new.
+te_ap_newcomers_waiting = {
+	any_scope_state = {
+		is_incorporated = yes
+		any_scope_culture = {
+			PREV = { "cultural_acceptance_delta(PREV)" < -10 }
+		}
+	}
 }
 
 # Nativist pressure: a cultural majority movement draws real support, or
