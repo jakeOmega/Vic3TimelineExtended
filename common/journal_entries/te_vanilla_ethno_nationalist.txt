@@ -1,0 +1,119 @@
+﻿# ======================================================================
+#  Our Nation, Our Culture (je_ethno_nationalist): National Quotas counts
+# ======================================================================
+#
+# Vanilla's entry asks for the Ethnostate with Migration Controls or Closed
+# Borders. The mod's National Quotas stands between those two (80 acceptance
+# against 60 and 101, te_migration_laws.txt), so a country that went past
+# Migration Controls to it could not complete the entry.
+#
+# Everything else is vanilla 1.15.3's 00_fascism.txt. The mod-only line is
+# marked MOD. test_vanilla_je_replacements.py compares the entry, less that
+# line, with vanilla_parsed/ and fails when vanilla moves.
+
+REPLACE:je_ethno_nationalist = {
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	group = je_group_internal_affairs
+
+	activation_description = {
+		always = yes
+	}
+
+	is_shown_when_inactive = {
+		NOT = { has_variable = completed_ethno_nationalism_var }
+		any_interest_group = {
+			any_scope_character = {
+				OR = {
+					AND = {
+						prominence >= define:NCharacters|PROMINENCE_IMPORTANT_THRESHOLD
+						has_role_of_type = politician
+					}
+					has_role_of_type = agitator
+				}
+				OR = {
+					has_ideology = ideology:ideology_fascist
+					has_ideology = ideology:ideology_ethno_nationalist
+				}
+			}
+		}
+		NOT = { is_country_type = unrecognized }
+		NOT = { is_country_type = decentralized }
+	}
+
+	possible = {
+		any_interest_group = {
+			is_in_government = yes
+			any_scope_character = {
+				OR = {
+					AND = {
+						prominence >= define:NCharacters|PROMINENCE_IMPORTANT_THRESHOLD
+						has_role_of_type = politician
+					}
+					has_role_of_type = agitator
+				}
+				OR = {
+					has_ideology = ideology:ideology_fascist
+					has_ideology = ideology:ideology_ethno_nationalist
+				}
+			}
+		}
+	}
+
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			has_law_or_variant = law_type:law_ethnostate
+			OR = {
+				has_law_or_variant = law_type:law_migration_controls
+				has_law_or_variant = law_type:law_national_quotas # MOD
+				has_law_or_variant = law_type:law_closed_borders
+			}
+			custom_tooltip = {
+				text = je_ethno_nationalist_tt
+				NOT = {
+					any_state = {
+						is_homeland_of_country_cultures = ROOT
+						NOT = { owner = ROOT }
+					}
+				}
+			}
+		}
+		effect = {
+			set_variable = {
+				name = completed_ethno_nationalism_var
+			}
+			trigger_event = { id = fascism_events.6 }
+		}
+	}
+
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = {
+			NOT = {
+				any_interest_group = {
+					custom_tooltip = {
+						text = ethnonationalist_tt
+						leader = {
+							OR = {
+								has_ideology = ideology:ideology_ethno_nationalist
+								has_ideology = ideology:ideology_fascist
+							}
+						}
+					}
+					is_in_government = yes
+				}
+			}
+		}
+		effect = {
+			je_ethno_nationalist_cleanup = yes
+		}
+	}
+
+	weight = 10000
+	can_deactivate = no
+}
