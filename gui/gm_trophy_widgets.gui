@@ -2566,7 +2566,7 @@ types gm_trophy_widget_types
 	### The summary line shows in every view, as it always has here.
 	type te_gm_sec_trophies = flowcontainer {
 		direction = vertical
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
 		spacing = 4
 		visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('gm_tr_disp_trophies_shown'), '(CFixedPoint)1' )]"
@@ -2692,7 +2692,7 @@ types gm_trophy_widget_types
 	### gate of its own; the summary line shows in every view.
 	type te_gm_sec_abroad = flowcontainer {
 		direction = vertical
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
 		spacing = 4
 		visible = "[NotEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('gm_tr_disp_abroad_count'), '(CFixedPoint)0' )]"

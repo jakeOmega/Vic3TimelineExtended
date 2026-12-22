@@ -283,6 +283,25 @@ te_pa_cartel_ratio_value = {
 	min = 0
 	max = te_pa_cartel_rents_ratio_max
 }
+# Company scope, its turn (scope:te_pa_hq its headquarters where found): the ratio a cartel would have if it formed
+# now, from the reads its first quarter would take (issue #2280). 0 with no headquarters found.
+te_pa_cartel_form_ratio_value = {
+	value = te_pa_cartel_sector_value
+	owner = { multiply = te_pa_co_bonus_value }
+	divide = te_pa_cartel_rents_ref
+	min = 0
+	max = te_pa_cartel_rents_ratio_max
+}
+# The floor (issue #2280): a cartel that can withhold next to nothing earns nothing, and under a law that forbids it
+# still risks a suit. None forms under te_pa_cartel_form_ratio (a full cut of 3% of its sector's output), and one
+# without a charter ends once te_pa_cartel_thin_quarters quarters running have read under te_pa_cartel_end_ratio (2%).
+# The gap and the year keep a cartel near the floor from forming and ending by turns. First guesses.
+te_pa_cartel_form_ratio = 0.15
+te_pa_cartel_end_ratio = 0.1
+te_pa_cartel_thin_quarters = 4
+# The two as a full cut, for the tooltips.
+te_pa_cartel_form_cut = { value = te_pa_cartel_form_ratio multiply = te_pa_cartel_rents_ref }
+te_pa_cartel_end_cut = { value = te_pa_cartel_end_ratio multiply = te_pa_cartel_rents_ref }
 te_pa_v_cartel_ratio = { value = 0 if = { limit = { has_variable = te_pa_cartel_ratio } value = var:te_pa_cartel_ratio } }
 # Company scope, at the quarter (te_pa_cartel_ratio written): the rents modifier's multiplier (te_pa_cartel_mult; its
 # te_pa_cartel_rents_<type> holds Wealth Concentration te_pa_gen_cartel_wc at 1), its strength over 100 (0 while eased)

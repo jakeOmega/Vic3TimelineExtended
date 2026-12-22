@@ -161,6 +161,7 @@ environmentalism_events.3 = {
 	}
 
 	immediate = {
+		te_play_music_cue = { CUE = mx_mood_tr_11 }
 	}
 
 	option = {
@@ -228,6 +229,7 @@ environmentalism_events.4 = {
 	}
 
 	immediate = {
+		te_play_music_cue = { CUE = mx_mood_tr_11 }
 	}
 
 	option = {
@@ -1547,6 +1549,7 @@ environmentalism_events.22 = {
 	}
 
 	immediate = {
+		te_play_music_cue = { CUE = mx_mood_tr_11 }
 	}
 
 	option = {

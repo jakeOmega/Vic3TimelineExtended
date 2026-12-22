@@ -12,6 +12,7 @@ routes read stays in mod_state_server and is read as `srv.<name>` through
 import json
 import os
 import re
+import sys
 from bisect import bisect_right
 from collections import defaultdict
 from pathlib import Path
@@ -1172,6 +1173,28 @@ def _event_option_name_keys(ed) -> list[list[str]]:
 
 class AnalysisRoutes:
     """The analytical and annotator routes. A mixin of ModStateHandler."""
+
+    def _state_adjacency(self, params):
+        """GET /state-adjacency?region=STATE_X[&owner=TAG][&level=split|region]: what a state touches at the 1836
+        start (#2420), from the committed snapshots."""
+        srv = server_state()
+        analysis = os.path.join(srv.mod_path, "scripts", "analysis")
+        if analysis not in sys.path:
+            sys.path.append(analysis)
+        import demographics_adjacency
+
+        region, owner, level = ((params.get(name) or [None])[0] for name in ("region", "owner", "level"))
+        if not region:
+            raise srv.BadRequest("region=STATE_X is required")
+        if level not in (None, "split", "region"):
+            raise srv.BadRequest(f"unknown level {level!r}: split (the default) or region")
+        if level == "region" and owner:
+            raise srv.BadRequest("owner goes with level=split: a state region has no one owner")
+        region = region.upper() if region.upper().startswith("STATE_") else "STATE_" + region.upper()
+        try:
+            return demographics_adjacency.lookup(region, owner and owner.upper(), level or "split")
+        except KeyError as missing:
+            raise srv.NotFound(missing.args[0]) from None
 
     def _movement_stances(self, parts, params):
         """GET /movement-stances?lawgroup=<g>|law=<l>[&current=<law>],
