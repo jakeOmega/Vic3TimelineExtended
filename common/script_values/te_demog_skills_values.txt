@@ -912,3 +912,315 @@ te_demog_sk_pot_shopkeepers = {
 		}
 	}
 }
+
+# How much more skill a profession's work needs than in 1836, as a share (0.23 is 23% more): te_dg_skl_<p> over its 1836
+# level te_demog_k_sk_l_<p>. For the tooltips only. te_demog_sk_rise_<p> is read in country scope, over its states by the
+# people in the profession (te_demog_sk_rise_emp_<p>); te_demog_sk_rise_st_<p> in state scope.
+te_demog_sk_rise_emp_academics = {
+	value = 0
+	every_scope_state = {
+		limit = { has_variable = te_dg_skl_academics }
+		add = var:te_dg_ske_academics
+	}
+}
+te_demog_sk_rise_academics = {
+	value = 0
+	every_scope_state = {
+		limit = { has_variable = te_dg_skl_academics }
+		add = { value = var:te_dg_skl_academics multiply = var:te_dg_ske_academics }
+	}
+	divide = { value = te_demog_sk_rise_emp_academics min = 1 }
+	divide = { value = te_demog_k_sk_l_academics min = 0.1 }
+	subtract = 1
+	min = 0
+}
+te_demog_sk_rise_st_academics = {
+	value = 0
+	if = {
+		limit = { has_variable = te_dg_skl_academics }
+		add = var:te_dg_skl_academics
+		divide = { value = te_demog_k_sk_l_academics min = 0.1 }
+		subtract = 1
+	}
+	min = 0
+}
+te_demog_sk_rise_emp_aristocrats = {
+	value = 0
+	every_scope_state = {
+		limit = { has_variable = te_dg_skl_aristocrats }
+		add = var:te_dg_ske_aristocrats
+	}
+}
+te_demog_sk_rise_aristocrats = {
+	value = 0
+	every_scope_state = {
+		limit = { has_variable = te_dg_skl_aristocrats }
+		add = { value = var:te_dg_skl_aristocrats multiply = var:te_dg_ske_aristocrats }
+	}
+	divide = { value = te_demog_sk_rise_emp_aristocrats min = 1 }
+	divide = { value = te_demog_k_sk_l_aristocrats min = 0.1 }
+	subtract = 1
+	min = 0
+}
+te_demog_sk_rise_st_aristocrats = {
+	value = 0
+	if = {
+		limit = { has_variable = te_dg_skl_aristocrats }
+		add = var:te_dg_skl_aristocrats
+		divide = { value = te_demog_k_sk_l_aristocrats min = 0.1 }
+		subtract = 1
+	}
+	min = 0
+}
+te_demog_sk_rise_emp_bureaucrats = {
+	value = 0
+	every_scope_state = {
+		limit = { has_variable = te_dg_skl_bureaucrats }
+		add = var:te_dg_ske_bureaucrats
+	}
+}
+te_demog_sk_rise_bureaucrats = {
+	value = 0
+	every_scope_state = {
+		limit = { has_variable = te_dg_skl_bureaucrats }
+		add = { value = var:te_dg_skl_bureaucrats multiply = var:te_dg_ske_bureaucrats }
+	}
+	divide = { value = te_demog_sk_rise_emp_bureaucrats min = 1 }
+	divide = { value = te_demog_k_sk_l_bureaucrats min = 0.1 }
+	subtract = 1
+	min = 0
+}
+te_demog_sk_rise_st_bureaucrats = {
+	value = 0
+	if = {
+		limit = { has_variable = te_dg_skl_bureaucrats }
+		add = var:te_dg_skl_bureaucrats
+		divide = { value = te_demog_k_sk_l_bureaucrats min = 0.1 }
+		subtract = 1
+	}
+	min = 0
+}
+te_demog_sk_rise_emp_capitalists = {
+	value = 0
+	every_scope_state = {
+		limit = { has_variable = te_dg_skl_capitalists }
+		add = var:te_dg_ske_capitalists
+	}
+}
+te_demog_sk_rise_capitalists = {
+	value = 0
+	every_scope_state = {
+		limit = { has_variable = te_dg_skl_capitalists }
+		add = { value = var:te_dg_skl_capitalists multiply = var:te_dg_ske_capitalists }
+	}
+	divide = { value = te_demog_sk_rise_emp_capitalists min = 1 }
+	divide = { value = te_demog_k_sk_l_capitalists min = 0.1 }
+	subtract = 1
+	min = 0
+}
+te_demog_sk_rise_st_capitalists = {
+	value = 0
+	if = {
+		limit = { has_variable = te_dg_skl_capitalists }
+		add = var:te_dg_skl_capitalists
+		divide = { value = te_demog_k_sk_l_capitalists min = 0.1 }
+		subtract = 1
+	}
+	min = 0
+}
+te_demog_sk_rise_emp_clergymen = {
+	value = 0
+	every_scope_state = {
+		limit = { has_variable = te_dg_skl_clergymen }
+		add = var:te_dg_ske_clergymen
+	}
+}
+te_demog_sk_rise_clergymen = {
+	value = 0
+	every_scope_state = {
+		limit = { has_variable = te_dg_skl_clergymen }
+		add = { value = var:te_dg_skl_clergymen multiply = var:te_dg_ske_clergymen }
+	}
+	divide = { value = te_demog_sk_rise_emp_clergymen min = 1 }
+	divide = { value = te_demog_k_sk_l_clergymen min = 0.1 }
+	subtract = 1
+	min = 0
+}
+te_demog_sk_rise_st_clergymen = {
+	value = 0
+	if = {
+		limit = { has_variable = te_dg_skl_clergymen }
+		add = var:te_dg_skl_clergymen
+		divide = { value = te_demog_k_sk_l_clergymen min = 0.1 }
+		subtract = 1
+	}
+	min = 0
+}
+te_demog_sk_rise_emp_clerks = {
+	value = 0
+	every_scope_state = {
+		limit = { has_variable = te_dg_skl_clerks }
+		add = var:te_dg_ske_clerks
+	}
+}
+te_demog_sk_rise_clerks = {
+	value = 0
+	every_scope_state = {
+		limit = { has_variable = te_dg_skl_clerks }
+		add = { value = var:te_dg_skl_clerks multiply = var:te_dg_ske_clerks }
+	}
+	divide = { value = te_demog_sk_rise_emp_clerks min = 1 }
+	divide = { value = te_demog_k_sk_l_clerks min = 0.1 }
+	subtract = 1
+	min = 0
+}
+te_demog_sk_rise_st_clerks = {
+	value = 0
+	if = {
+		limit = { has_variable = te_dg_skl_clerks }
+		add = var:te_dg_skl_clerks
+		divide = { value = te_demog_k_sk_l_clerks min = 0.1 }
+		subtract = 1
+	}
+	min = 0
+}
+te_demog_sk_rise_emp_engineers = {
+	value = 0
+	every_scope_state = {
+		limit = { has_variable = te_dg_skl_engineers }
+		add = var:te_dg_ske_engineers
+	}
+}
+te_demog_sk_rise_engineers = {
+	value = 0
+	every_scope_state = {
+		limit = { has_variable = te_dg_skl_engineers }
+		add = { value = var:te_dg_skl_engineers multiply = var:te_dg_ske_engineers }
+	}
+	divide = { value = te_demog_sk_rise_emp_engineers min = 1 }
+	divide = { value = te_demog_k_sk_l_engineers min = 0.1 }
+	subtract = 1
+	min = 0
+}
+te_demog_sk_rise_st_engineers = {
+	value = 0
+	if = {
+		limit = { has_variable = te_dg_skl_engineers }
+		add = var:te_dg_skl_engineers
+		divide = { value = te_demog_k_sk_l_engineers min = 0.1 }
+		subtract = 1
+	}
+	min = 0
+}
+te_demog_sk_rise_emp_farmers = {
+	value = 0
+	every_scope_state = {
+		limit = { has_variable = te_dg_skl_farmers }
+		add = var:te_dg_ske_farmers
+	}
+}
+te_demog_sk_rise_farmers = {
+	value = 0
+	every_scope_state = {
+		limit = { has_variable = te_dg_skl_farmers }
+		add = { value = var:te_dg_skl_farmers multiply = var:te_dg_ske_farmers }
+	}
+	divide = { value = te_demog_sk_rise_emp_farmers min = 1 }
+	divide = { value = te_demog_k_sk_l_farmers min = 0.1 }
+	subtract = 1
+	min = 0
+}
+te_demog_sk_rise_st_farmers = {
+	value = 0
+	if = {
+		limit = { has_variable = te_dg_skl_farmers }
+		add = var:te_dg_skl_farmers
+		divide = { value = te_demog_k_sk_l_farmers min = 0.1 }
+		subtract = 1
+	}
+	min = 0
+}
+te_demog_sk_rise_emp_machinists = {
+	value = 0
+	every_scope_state = {
+		limit = { has_variable = te_dg_skl_machinists }
+		add = var:te_dg_ske_machinists
+	}
+}
+te_demog_sk_rise_machinists = {
+	value = 0
+	every_scope_state = {
+		limit = { has_variable = te_dg_skl_machinists }
+		add = { value = var:te_dg_skl_machinists multiply = var:te_dg_ske_machinists }
+	}
+	divide = { value = te_demog_sk_rise_emp_machinists min = 1 }
+	divide = { value = te_demog_k_sk_l_machinists min = 0.1 }
+	subtract = 1
+	min = 0
+}
+te_demog_sk_rise_st_machinists = {
+	value = 0
+	if = {
+		limit = { has_variable = te_dg_skl_machinists }
+		add = var:te_dg_skl_machinists
+		divide = { value = te_demog_k_sk_l_machinists min = 0.1 }
+		subtract = 1
+	}
+	min = 0
+}
+te_demog_sk_rise_emp_officers = {
+	value = 0
+	every_scope_state = {
+		limit = { has_variable = te_dg_skl_officers }
+		add = var:te_dg_ske_officers
+	}
+}
+te_demog_sk_rise_officers = {
+	value = 0
+	every_scope_state = {
+		limit = { has_variable = te_dg_skl_officers }
+		add = { value = var:te_dg_skl_officers multiply = var:te_dg_ske_officers }
+	}
+	divide = { value = te_demog_sk_rise_emp_officers min = 1 }
+	divide = { value = te_demog_k_sk_l_officers min = 0.1 }
+	subtract = 1
+	min = 0
+}
+te_demog_sk_rise_st_officers = {
+	value = 0
+	if = {
+		limit = { has_variable = te_dg_skl_officers }
+		add = var:te_dg_skl_officers
+		divide = { value = te_demog_k_sk_l_officers min = 0.1 }
+		subtract = 1
+	}
+	min = 0
+}
+te_demog_sk_rise_emp_shopkeepers = {
+	value = 0
+	every_scope_state = {
+		limit = { has_variable = te_dg_skl_shopkeepers }
+		add = var:te_dg_ske_shopkeepers
+	}
+}
+te_demog_sk_rise_shopkeepers = {
+	value = 0
+	every_scope_state = {
+		limit = { has_variable = te_dg_skl_shopkeepers }
+		add = { value = var:te_dg_skl_shopkeepers multiply = var:te_dg_ske_shopkeepers }
+	}
+	divide = { value = te_demog_sk_rise_emp_shopkeepers min = 1 }
+	divide = { value = te_demog_k_sk_l_shopkeepers min = 0.1 }
+	subtract = 1
+	min = 0
+}
+te_demog_sk_rise_st_shopkeepers = {
+	value = 0
+	if = {
+		limit = { has_variable = te_dg_skl_shopkeepers }
+		add = var:te_dg_skl_shopkeepers
+		divide = { value = te_demog_k_sk_l_shopkeepers min = 0.1 }
+		subtract = 1
+	}
+	min = 0
+}

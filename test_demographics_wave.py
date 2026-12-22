@@ -409,7 +409,7 @@ class TestHealthReport(unittest.TestCase):
                 keys = [k for k, _, _ in opt]
                 self.assertIn("trigger", keys)
                 self.assertIn(("show_as_unavailable", "=", [("always", "=", "yes")]), opt)
-                self.assertIn(("te_enact_law_checked", "=", [("LAW", "=", f"law_type:{law}")]), opt)
+                self.assertIn(("te_enact_law_checked", "=", [("LAW", "=", f"law_type:{law}"), ("AS", "=", "te_enact_law")]), opt)
                 self.assertIn(("has_technology_researched", "=", "pharmaceuticals"),
                               dict((k, v) for k, _, v in opt)["trigger"])
         self.assertIn(("default_option", "=", "yes"), self.options["c"])

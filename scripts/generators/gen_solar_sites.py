@@ -550,11 +550,6 @@ MODULE_LINES = (("a", "b", "hab", "port", "def"), FACILITY_TYPES[:5], FACILITY_T
 # TERRA_MARKER (the technology's), occupation stops a colony's work.
 TERRA_WORLDS: dict[str, int] = {"mars": 1, "callisto": 2, "ganymede": 2, "titan": 3, "europa": 3,
                                 "moon": 3, "venus": 4, "mercury": 5}
-# The sites that took it before it became the world's (1.3.0 to 1.4.0), each
-# with its own record, sr_site_terra_done_<key>: the save migration's
-# (render_terra_migration).
-TERRA_V1_SITES = ("valles_marineris", "olympus_mons", "hellas_planitia", "utopia_planitia",
-                  "arcadia_planitia", "venus", "titan", "ganymede", "callisto")
 TERRA_LEVEL_MONTHS = 300
 TERRA_ROOM_SHARE = 1
 TERRA_MAX_LEVELS = 3
@@ -690,13 +685,6 @@ def terra_full(world: str) -> int:
 def terra_per_share(world: str) -> int:
     """The months of work that add TERRA_ROOM_SHARE of each colony's base room."""
     return TERRA_LEVEL_MONTHS * terra_difficulty(world) * len(world_sites(world))
-
-
-def terra_kept(site: Site) -> bool:
-    """A site that had its own record before Terraforming became the world's and
-    shares that world with others: it keeps the share it had as a floor
-    (sr_site_terra_kept_<key>), so the migration takes no room from it."""
-    return site.key in TERRA_V1_SITES and len(world_sites(world_of(site))) > 1
 
 
 # The places an Orbital Yard builds for (the owner, 2026-11-25: "all Jupiter's
@@ -2476,7 +2464,7 @@ def render_effects() -> str:
               *render_repoint(), "", *render_snapshot(), "", *render_cede_apply(), "", *render_debug(),
               "", *render_fleet_effects(), "", *render_population_effects(), "", *render_module_effects(),
               "", *render_dismantle_effects(), "", *render_autonomy_effects(), "", *render_overview_effects(),
-              "", *render_autonomy_alert_effects(), "", *render_terra_migration(), "", *render_group_effects()]
+              "", *render_autonomy_alert_effects(), "", *render_group_effects()]
     return "\n".join(parts) + "\n"
 
 
@@ -2525,64 +2513,6 @@ def render_autonomy_alert_effects() -> list[str]:
                     "\t\t\t\t}",
                     "\t\t\t}"]
         out.append("\t\t}")
-    out += ["\t}", "}"]
-    return out
-
-
-def render_terra_migration() -> list[str]:
-    """Once a save (sr_sites_global_monthly, before the worlds' month): the
-    records the sites kept of their own before Terraforming became the world's
-    (TERRA_V1_SITES) become their world's. Added together and times the world's
-    difficulty, every one-site world keeps the room its work had added; a site
-    on a shared world (Mars) keeps the share it had as a floor (terra_kept)."""
-    out = ["# ===== Terraforming becomes the world's (the owner, 2026-11-28) =====",
-           "# Once a save, before the worlds' month (sr_sites_global_monthly): each site's own",
-           "# record from before (sr_site_terra_done_<key>, 1.3.0 to 1.4.0) goes into its world's,",
-           "# sr_world_terra_done_<world>, the world's sites' added together and times its",
-           "# difficulty, so a one-site world keeps the room its work added. Mars's sites pool",
-           "# their work; each keeps the share it had as a floor (sr_site_terra_kept_<key>), so",
-           "# pooling takes no colony's room. A new game finds no records and only sets the marker.",
-           "sr_terra_worlds_migrate_once = {",
-           "\tif = {",
-           "\t\tlimit = { NOT = { has_global_variable = sr_terra_worlds_migrated } }",
-           "\t\tset_global_variable = { name = sr_terra_worlds_migrated value = yes }"]
-    for w in terra_worlds():
-        old = [s for s in world_sites(w) if s.key in TERRA_V1_SITES]
-        if not old:
-            continue
-        # The old sites covered their worlds, so the sum times the difficulty keeps the
-        # average share (render_terra_values' sr_world_terra_share_<world>).
-        assert len(old) == len(world_sites(w)), w
-        out += ["\t\tif = {",
-                "\t\t\tlimit = {",
-                "\t\t\t\tOR = {",
-                *(f"\t\t\t\t\thas_global_variable = sr_site_terra_done_{t.key}" for t in old),
-                "\t\t\t\t}",
-                "\t\t\t}",
-                "\t\t\tset_global_variable = {",
-                f"\t\t\t\tname = sr_world_terra_done_{w}",
-                "\t\t\t\tvalue = {",
-                "\t\t\t\t\tvalue = 0",
-                *(f"\t\t\t\t\tif = {{ limit = {{ has_global_variable = sr_site_terra_done_{t.key} }} "
-                  f"add = global_var:sr_site_terra_done_{t.key} }}" for t in old),
-                f"\t\t\t\t\tmultiply = sr_terra_difficulty_{w}",
-                f"\t\t\t\t\tmax = sr_world_terra_full_{w}",
-                "\t\t\t\t}",
-                "\t\t\t}",
-                f'\t\t\tdebug_log = "TE_SR_MODULES migrate: {w} terraforming moved to the world record, '
-                f"[GetGlobalVariable('sr_world_terra_done_{w}').GetValue|0] of {terra_full(w)} months\"",
-                "\t\t}"]
-        for t in old:
-            k = t.key
-            if terra_kept(t):
-                share = "" if TERRA_ROOM_SHARE == 1 else f" multiply = {TERRA_ROOM_SHARE}"
-                out += ["\t\tif = {",
-                        f"\t\t\tlimit = {{ has_global_variable = sr_site_terra_done_{k} global_var:sr_site_terra_done_{k} > 0 }}",
-                        f"\t\t\tset_global_variable = {{ name = sr_site_terra_kept_{k} value = {{ "
-                        f"value = global_var:sr_site_terra_done_{k} divide = sr_terra_level_months{share} }} }}",
-                        "\t\t}"]
-            out.append(f"\t\tif = {{ limit = {{ has_global_variable = sr_site_terra_done_{k} }} "
-                       f"remove_global_variable = sr_site_terra_done_{k} }}")
     out += ["\t}", "}"]
     return out
 
@@ -3564,9 +3494,8 @@ def render_terra_values() -> list[str]:
            "#   sr_world_terra_rate_<world>      a month's work: every colony's there",
            "#   sr_world_terra_levels_<world>    its levels built, every holder's",
            "#   sr_world_terra_used_<world>      ... and those in a holder's queue or on their way",
-           "# Per colony, any scope: sr_site_terra_share_<key>, its world's share (never below",
-           "# what it had of its own before the work was the world's, sr_site_terra_kept_<key>),",
-           "# and sr_site_terra_rate_<key>, its month's work: its staffed levels, none occupied."]
+           "# Per colony, any scope: sr_site_terra_share_<key>, its world's share, and",
+           "# sr_site_terra_rate_<key>, its month's work: its staffed levels, none occupied."]
     for w in terra_worlds():
         sites = world_sites(w)
         n = len(sites)
@@ -3611,9 +3540,7 @@ def render_terra_values() -> list[str]:
         out += ["}"]
         for t in sites:
             k = t.key
-            kept = ([f"\tif = {{ limit = {{ has_global_variable = sr_site_terra_kept_{k} }} "
-                     f"min = global_var:sr_site_terra_kept_{k} }}"] if terra_kept(t) else [])
-            out += [f"sr_site_terra_share_{k} = {{", f"\tvalue = sr_world_terra_share_{w}", *kept, "}",
+            out += [f"sr_site_terra_share_{k} = {{", f"\tvalue = sr_world_terra_share_{w}", "}",
                     f"sr_site_terra_rate_{k} = {{",
                     f"\tvalue = {eff_value(t, 'terra')}",
                     f"\tif = {{ limit = {{ has_global_variable = sr_site_occupier_{k} }} value = 0 }}",
