@@ -1624,7 +1624,7 @@ def _transfer() -> list[str]:
         f"\t\tif = {{ limit = {{ has_global_variable = sr_site_resisting_{k} }} remove_global_variable = sr_site_resisting_{k} }}",
         f"\t\tif = {{ limit = {{ has_global_variable = sr_site_garrison_due_{k} }} remove_global_variable = sr_site_garrison_due_{k} }}",
         "\t\t# A treaty ends an occupation (slice 6 design § 9.2); an heir takes the world",
-        "\t\t# occupied. Marines stay with an ally of their owner, else go home (§ 9.6).",
+        "\t\t# occupied. Its marines go home, whoever gains it (§ 9.6, #2022).",
         f"\t\tsr_site_transfer_marines = {{ KEY = {k} }}",
         f"\t\tsr_site_transfer_occupation_$CAUSE$ = {{ KEY = {k} }}",
         f"\t\t{sync_call(k)}",

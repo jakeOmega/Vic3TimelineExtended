@@ -198,7 +198,8 @@ class ChartedCartelTest(unittest.TestCase):
     def test_a_chartered_cartel_is_never_ended_but_by_a_ban(self):
         quarter = flat(block("common/scripted_effects/te_pa_trust_effects.txt", "te_pa_cartel_quarter"))
         self.assertIn("OR = { te_pa_cartel_banned = yes AND = { NOT = { has_variable = te_pa_charter } "
-                      "te_pa_v_power < te_pa_cartel_end_value } }", quarter)
+                      "OR = { te_pa_v_power < te_pa_cartel_end_value AND = { has_variable = te_pa_cartel_thin "
+                      "var:te_pa_cartel_thin >= te_pa_cartel_thin_quarters } } } }", quarter)
 
     def test_what_threatens_a_chartered_firm(self):
         for key, expected in (("law_regulated_utilities", False), ("law_dirigisme", False),

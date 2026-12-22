@@ -894,7 +894,7 @@ types te_pa_movement_types
 	type te_pa_ma_roster_panel = flowcontainer {
 		visible = "[Not( IsDataModelEmpty( Country.MakeScope.GetList('te_pa_ma_rows') ) )]"
 		direction = vertical
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
 
 		te_pa_panel = {

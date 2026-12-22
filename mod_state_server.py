@@ -3146,6 +3146,7 @@ ROUTES: dict[str, Route] = {
 
     # --- server/routes_analysis.py: the analytical endpoints
     "movement-stances": Route("_movement_stances", ("rest", "params")),
+    "state-adjacency": Route("_state_adjacency", ("params",)),
     "references": Route("_references", ("rest",)),
     "tech-tree": Route("_tech_tree", ("rest",)),
     "modifier-search": Route("_modifier_search", ("params",)),
@@ -3437,6 +3438,7 @@ class ModStateHandler(
                 {"path": "/combat-units", "desc": "Combat unit type/group catalog."},
                 {"path": "/ideologies/<id?>", "desc": "Ideology defs and IG-stance maps."},
                 {"path": "/movements/<id?>", "desc": "Political movements (mod ∪ vanilla): category, ideology, set_core_ideology alternates, creation_trigger keys and tech gate (#838)."},
+                {"path": "/state-adjacency?region=STATE_X[&owner=TAG][&level=split|region]", "desc": "What a state touches at the 1836 start: land and strait neighbours as STATE_Y|TAG, one owner's part at a time (level=region: whole state regions). A region split between owners lists each part under states (#2420)."},
                 {"path": "/movement-stances?lawgroup=<g>|law=<l>[&current=<law>]", "desc": "Each movement's stance on every law of a group (variants take the parent's; unnamed laws neutral) and two readings of backing: unbacked_laws (no movement rates the law approve or better) and never_backed_laws (no movement rates it above any other law of the group); current= (mode=comparative) lists the laws each rates above it. /movement-stances/gaps: law groups no movement rates, and every group's unbacked and never-backed laws (#838). /movement-stances/standing: grievances no law can answer in time, with the era each law and movement first opens in (#1832, #1825)."},
                 {"path": "/parties/<key?>?desc=<desc>", "desc": "Party types (mod ∪ vanilla, #1164): source vanilla|mod|both, defining files, the file whose join_weight the merged party carries (an injected join_weight replaces the field), and join_weight_terms, the desc of each term in source order (a desc-less term as `value = 0` / `if = {...}`). ?desc= keeps the parties naming it; /<key> adds per-term detail. Merged AST: /raw/Parties/<key>."},
                 {"path": "/strategic-regions/<name?>", "desc": "Strategic regions (mod ∪ vanilla, #917): the state regions each holds. /state-region/<STATE_X> is the inverse."},

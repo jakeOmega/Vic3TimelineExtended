@@ -281,9 +281,16 @@ types te_system_tab_widgets
 	### test_te_entry_modifier_strip.py holds every tab of an entry that script
 	### adds modifiers to to it. Not yet seen in game outside the journal window
 	### (docs/testing/charts-help-national-info-playtest.md, gui-drift-playtest.md).
+	### It flows with no anchor of its own, the panel centred inside it: an
+	### anchored strip kept its first-layout place when a section above it grew
+	### (gui_modding_guide.md gotcha #52, #2040). Its width is the column's, 520,
+	### in the hook te_tab_foot_strip_size, which a full-screen mount fills with
+	### its 1620 (gen_te_systems_window.py's _wide_content).
 	type te_je_modifier_strip = flowcontainer {
 		using = te_own_country_only
-		parentanchor = hcenter
+		block "te_tab_foot_strip_size" {
+			minimumsize = { 520 -1 }
+		}
 		direction = vertical
 		ignoreinvisible = yes
 
@@ -1301,6 +1308,12 @@ types te_system_tab_widgets
 	###                             the tab has no entry
 	###   tab_open_journal_font     its font, after default_button's
 	###   tab_open_journal_tooltip  its tooltip
+	###   te_tab_foot_strip_size,   the width of the modifier strip and of the
+	###   te_tab_foot_button_size   button's slot, 520: neither is anchored, as
+	###                             what is above them grows while the tab is
+	###                             open (gotcha #52, #2040). The full-screen
+	###                             mount fills both with 1620, its title's
+	###                             width, so they stay centred there
 	### The root carries no visible: an instance may gate the whole frame, header
 	### included (each Space Race milestone in the window). A visible beside the
 	### root's GetPlayer datacontext is vanilla's own shape (culture_panel.gui's
@@ -1336,15 +1349,21 @@ types te_system_tab_widgets
 				block "tab_entry_modifiers" {}
 
 				block "tab_open_journal" {
-					button = {
+					widget = {
 						visible = "[JournalEntry.IsActive]"
-						using = default_button
-						block "tab_open_journal_font" {}
-						parentanchor = hcenter
-						size = { 480 32 }
-						text = "te_system_tab_open_journal"
-						block "tab_open_journal_tooltip" {}
-						onclick = "[InformationPanelBar.OpenJournalEntryPanel(JournalEntry.AccessSelf)]"
+						block "te_tab_foot_button_size" {
+							size = { 520 32 }
+						}
+
+						button = {
+							using = default_button
+							block "tab_open_journal_font" {}
+							parentanchor = center
+							size = { 480 32 }
+							text = "te_system_tab_open_journal"
+							block "tab_open_journal_tooltip" {}
+							onclick = "[InformationPanelBar.OpenJournalEntryPanel(JournalEntry.AccessSelf)]"
+						}
 					}
 				}
 			}

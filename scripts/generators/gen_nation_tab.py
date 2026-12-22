@@ -212,6 +212,10 @@ ROWS = {
     "global_tech": ("science_and_space", ("global_technological_development",)),
 }
 
+# Rows whose list is always open, so no Show Effects button asks its count:
+# Judicial Independence's, on the National Politics tab's judiciary card.
+OPEN_ROWS = ("judicial_independence",)
+
 # Overrides (owner: case by case), in none of the tab's lists. The name is
 # from when the country panel listed modifiers: these stayed in its list. That
 # list moved to the tab's All Modifiers section (2026-11-03), which shows every
@@ -1048,6 +1052,10 @@ def group_count(group):
     return f"te_nation_group_{group}_count"
 
 
+def row_count(row):
+    return f"te_nation_row_{row}_count"
+
+
 def section_count(section):
     return f"te_nation_types_{section}_count"
 
@@ -1176,6 +1184,10 @@ def generated_values(lists, rows, types=None):
         if names:
             parts += [""] + _gated_count(f"te_nation_list_{section}_count", groups, names,
                                          f"the Nation tab's {section} list (gui/te_nation_tab.gui)")
+    for row, names in rows.items():
+        if names and row not in OPEN_ROWS:
+            parts += [""] + _count(row_count(row), names,
+                                   f"the Nation tab's {row} row, its Show Effects button (gui/te_nation_tab.gui)")
     shown = [section for section, names in lists.items() if names]
     if shown:
         parts += ["", "# Used by: the Nation tab's Where These Come From panel (gui/te_nation_tab.gui)",

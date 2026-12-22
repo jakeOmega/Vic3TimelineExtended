@@ -253,7 +253,7 @@ class EndTest(unittest.TestCase):
         lawful = block(TRUST_TRIGGERS, "te_pa_cartel_lawful")
         self.assertIn("has_variable = te_pa_charter", lawful)
         quarter = flat(block(TRUST_EFFECTS, "te_pa_cartel_quarter"))
-        self.assertIn("AND = { NOT = { has_variable = te_pa_charter } te_pa_v_power < te_pa_cartel_end_value }", quarter)
+        self.assertIn("AND = { NOT = { has_variable = te_pa_charter } OR = { te_pa_v_power < te_pa_cartel_end_value ", quarter)
 
 
 class KeepTest(unittest.TestCase):

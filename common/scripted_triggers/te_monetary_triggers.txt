@@ -169,6 +169,23 @@ te_mon_is_cbi = {
 	has_law_or_variant = law_type:law_central_bank_independence
 }
 
+# Does the record of how the government has treated its bank count (the stock
+# te_mon_cred_stock, #801)? Where the bank sets its own rate, and in a command
+# economy, where the record is of keeping to the plan's published figures
+# (banking_cycle_events.116). Metallic money needs no record, and a market's
+# state-owned bank has no word of its own to keep.
+te_mon_cred_stock_counts = {
+	te_mon_full_system = yes
+	te_mon_is_metallic = no
+	OR = {
+		te_mon_is_command = yes
+		AND = {
+			te_mon_has_dial = yes
+			te_mon_is_state_banking = no
+		}
+	}
+}
+
 # Command economy (vanilla lawgroup_economic_system). The rate is administered,
 # there is no dial, and the stance channel is switched off (§4, §8).
 te_mon_is_command = {

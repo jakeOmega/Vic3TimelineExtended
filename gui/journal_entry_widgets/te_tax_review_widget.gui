@@ -290,7 +290,7 @@ types te_tax_review_widget_types
 	### ======================================================================
 	type te_tax_review_section = flowcontainer {
 		direction = vertical
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
 		spacing = 2
 		visible = "[And( Country.IsLocalPlayer, GetScriptedGui('te_tax_show_draft_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ) )]"

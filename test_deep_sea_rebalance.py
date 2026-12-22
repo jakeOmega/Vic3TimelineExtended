@@ -133,8 +133,10 @@ class _Data:
         self.values = _parse_dir("common", "script_values")
         self.modifier_types = _parse_dir("common", "modifier_type_definitions")
         self.rules = _parse_dir("common", "game_rules")
-        with open(os.path.join(REPO, "common", "defines", "extra_defines.txt"), encoding="utf-8-sig") as f:
-            self.defines = re.sub(r"#[^\n]*", "", f.read())
+        self.defines = ""
+        for name in ("extra_defines.txt", "zz_te_ai_defines.txt"):
+            with open(os.path.join(REPO, "common", "defines", name), encoding="utf-8-sig") as f:
+                self.defines += re.sub(r"#[^\n]*", "", f.read())
         self._vanilla_techs = None
 
     def era(self, tech):
