@@ -321,6 +321,8 @@ WOMEN_WORKERS_DIGESTS = {
 WOMEN_WORKERS_REMOVED = {("generated_values", "te_demog_female_work_share"),
                          ("generated_values", "te_demog_k_family_rights_weight"),
                          ("generated_values", "te_demog_k_full_female_work_share")}
+# A state's trouble (2026-12-22): a war anywhere no longer adds a flat 0.3; occupation, famine and a floor on turmoil do
+CRISIS_REMOVED = {("generated_values", "te_demog_k_crisis_at_war")}
 # The safeguards pass (owner, 2026-10-20): chronic treatment's cap 0.85 to 0.99, no floor but 0 on a cause's laws factor
 # (was 0.2), no ceiling on crowding's infection term (was +50%), the means' cap 1 (was 0.95), and the life table's open last
 # interval (te_demog_life_table passes its last group's rates to te_demog_lt_finish, whose survivors at 150 live on at
@@ -635,7 +637,8 @@ class TestStepOneChangesNoNumber(unittest.TestCase):
                 if (key, name) in LAW_LINE_MOVED:
                     self.assertNotIn(name, self.now["blocks"][key], f"{key}: {name} is back")
                     continue
-                if (key, name) in RATE_FLOOR_REMOVED | CAUSES_ON_TOP_REMOVED | WOMEN_WORKERS_REMOVED:
+                if (key, name) in (RATE_FLOOR_REMOVED | CAUSES_ON_TOP_REMOVED | WOMEN_WORKERS_REMOVED
+                                   | CRISIS_REMOVED):
                     self.assertNotIn(name, self.now["blocks"][key], f"{key}: {name} is back")
                     continue
                 self.assertIn(name, self.now["blocks"][key], f"{key}: {name} is gone")

@@ -470,7 +470,7 @@ profile mixes three kinds of migrant:
 |---|---|---|---|
 | **Labour migrants** | 18–35 | set by the jobs at the destination (below) | the destination's job openings; the cost of the move being high |
 | **Families** | parents with children; few over 60 | about half | cheaper transport (`paddle_steamer`, `railways`, `combustion_engine` and the mod's aviation techs); women's rights at the origin, since women can move on their own account; the time a migration has been running (chain migration: the men send for their families) |
-| **Refugees** | everyone | about half | war, devastation, turmoil and Violent Hostility at the origin |
+| **Refugees** | everyone | about half | devastation, turmoil, famine, enemy occupation and Violent Hostility at the origin (arrivals: the country's own losing states; 2026-12-22) |
 
 *Changed 2026-10-25 (owner):* women's rights no longer raise the families' weight (women who can move on their own
 account move as labour migrants, not as families), and the labour migrants' women's share reads the census's own count

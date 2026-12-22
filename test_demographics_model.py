@@ -841,8 +841,8 @@ class TestMigrantProfile(unittest.TestCase):
 
     def test_labour_migrants_keep_their_floor(self):
         """#1067 (owner, 2026-12-18): families stop short of LABOUR_FLOOR, so a late-game state with every transport
-        tech and chain migration at its cap, or one at war, still books some workers; refugees past 1 - floor take the
-        rest."""
+        tech and chain migration at its cap, or one with refugees too, still books some workers; refugees past 1 - floor
+        take the rest."""
         air = frozenset({"paddle_steamer", "railways", "combustion_engine", "commercial_aviation",
                          "jet_engine_technology"})
 
@@ -855,8 +855,8 @@ class TestMigrantProfile(unittest.TestCase):
 
         late = scenario(techs=air, laws=frozenset({"law_no_womens_rights"}), inflow_years=20)
         self.assertGreaterEqual(labour(late), P.LABOUR_FLOOR - 1e-9, "peace, every transport tech, chain at its cap")
-        late.crisis = P.CRISIS_AT_WAR
-        self.assertAlmostEqual(labour(late), P.LABOUR_FLOOR, msg="at war")
+        late.crisis = 0.3
+        self.assertAlmostEqual(labour(late), P.LABOUR_FLOOR, msg="refugees at 0.3")
         late.crisis = 0.95
         self.assertAlmostEqual(labour(late), 0.05, msg="refugees past 1 - floor take the rest")
         early = scenario(laws=frozenset({"law_no_womens_rights"}))

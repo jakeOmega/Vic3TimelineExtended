@@ -1282,7 +1282,10 @@ class TestCohortScript(unittest.TestCase):
             migration = 0.0 if abs(flows["migration"]) < P.RESIDUAL_NOISE_SHARE * ring.total else flows["migration"]
             # the transport term is the script's own read of the techs' line (modifier:, from _mod_fixtures)
             inp = dataclasses.replace(inp, family_law=flows.get("family_law", 0.0))
-            fixtures = {"te_demog_crisis": flows["crisis"], "te_demog_family_law": flows.get("family_law", 0.0)}
+            # (the refugees' share: departures' own trouble, or the owner's figure for arrivals)
+            fixtures = {"te_demog_crisis": 0.0, "te_demog_arrivals_refugee": 0.0,
+                        "te_demog_family_law": flows.get("family_law", 0.0)}
+            fixtures["te_demog_crisis" if migration < 0 else "te_demog_arrivals_refugee"] = flows["crisis"]
         stub = None
         if stub_flows:
             # the profile as the model's step reads it: with the ring's last count of women among the workers
@@ -3390,7 +3393,7 @@ class TestWindowEvents(unittest.TestCase):
         eng = _engine_for(TestCohortScript.INP, 1836, pop, effects=stubs)
         eng.trigger_fixtures["te_demog_effects_run"] = True
         eng.fixtures.update(PULSE_FIXTURES)
-        eng.fixtures.update(te_demog_crisis=0.0, te_demog_family_transport=0.0,
+        eng.fixtures.update(te_demog_crisis=0.0, te_demog_arrivals_refugee=0.0, te_demog_family_transport=0.0,
                             **{f"modifier:{name}": 0.0 for name in P.ENGINE_LINE_TYPES.values()})
         rows, last = [], None
         for i, state in enumerate(plan):
@@ -4603,11 +4606,11 @@ class TestFlows(unittest.TestCase):
 
     def test_crisis_adds_devastation_as_a_share(self):
         """A state's devastation reads as a 0-1 share, as turmoil does (vanilla compares
-        devastation > 0.1, >= 0.5; add_devastation takes points), so both are added as they are."""
+        devastation > 0.1, >= 0.5; add_devastation takes points), so both are read as they are."""
         body = _block(_text(VALUES), "te_demog_crisis")
         self.assertRegex(body, r"add = devastation\b")
         self.assertNotIn("divide = 100", body)
-        self.assertIn("add = turmoil", body)
+        self.assertIn("value = turmoil", body)
 
     def test_tactical_strike_tallies_its_soldiers_in_a_local(self):
         """Inside the pop walk change_variable writes the pop's own variable and total_population is a
@@ -4750,7 +4753,7 @@ class TestTrend(unittest.TestCase):
         """A state seeded in 1836, with what its walk gives the step's flows (no residual, no crisis)."""
         eng = _engine_for(self.INP, 1836, self.POP)
         eng.call("te_demog_seed")
-        eng.fixtures.update(te_demog_crisis=0.0, te_demog_family_transport=0.0)
+        eng.fixtures.update(te_demog_crisis=0.0, te_demog_arrivals_refugee=0.0, te_demog_family_transport=0.0)
         eng.vars.update(te_dg_eb=0.0, te_dg_ed=0.0, te_dg_fjob_share=0.3)
         return eng
 
@@ -4828,7 +4831,7 @@ class TestTrend(unittest.TestCase):
             with self.subTest(growth=growth):
                 eng = _engine_for(self.INP, 1836, self.POP, effects=stubs)
                 eng.call("te_demog_seed")
-                eng.fixtures.update(te_demog_crisis=0.0, te_demog_family_transport=0.0)
+                eng.fixtures.update(te_demog_crisis=0.0, te_demog_arrivals_refugee=0.0, te_demog_family_transport=0.0)
                 eng.vars.update(te_dg_eb=0.0, te_dg_ed=0.0, te_dg_fjob_share=0.3)
                 self.step(eng, 1837)
                 self.step(eng, 1838)
@@ -4873,7 +4876,7 @@ class TestTrend(unittest.TestCase):
                 eng = _engine_for(self.INP, 1836, self.POP, effects=stubs)
                 eng.call("te_demog_seed_off_pulse")
                 self.assertEqual(eng.vars["te_dg_reseed"], 1.0)
-                eng.fixtures.update(te_demog_crisis=0.0, te_demog_family_transport=0.0)
+                eng.fixtures.update(te_demog_crisis=0.0, te_demog_arrivals_refugee=0.0, te_demog_family_transport=0.0)
                 eng.vars.update(te_dg_eb=0.0, te_dg_ed=0.0, te_dg_fjob_share=0.3)
                 eng.fixtures.update(year=float(pulse_year), state_population=self.POP * 1.02)
                 eng.call("te_demog_state_yearly_on_action")
@@ -7231,7 +7234,7 @@ class TestCausesInTheStep(unittest.TestCase):
         """A state seeded on INP0's inputs in 1836, then one whole te_demog_step on INP1's (TestTrend's setup)."""
         eng = _engine_for(self.INP0, 1836, 250000.0, effects=effects, real_multipliers=True)
         eng.call("te_demog_seed")
-        eng.fixtures.update(te_demog_crisis=0.0, te_demog_family_transport=0.0, **_mod_fixtures(self.INP1))
+        eng.fixtures.update(te_demog_crisis=0.0, te_demog_arrivals_refugee=0.0, te_demog_family_transport=0.0, **_mod_fixtures(self.INP1))
         eng.vars.update(te_dg_eb=0.0, te_dg_ed=0.0, te_dg_fjob_share=0.3)
         eng.fixtures["year"] = 1837.0
         eng.vars["te_dg_pop_last"] = eng.vars["te_dg_people"]
