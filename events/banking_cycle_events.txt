@@ -1880,6 +1880,12 @@ banking_cycle_events.116 = {
 		default_option = yes
 		banking_change_bubble_pressure = { ADD = -5 TEXT = BUBBLE_PRESSURE_MINUS_5_DESC }
 		add_modifier = { name = banking_event_plan_figures_upheld days = long_modifier_time is_decaying = yes }
+		# Remembered, as .16's answer is (#801; te_mon_cred_stock).
+		if = {
+			limit = { te_mon_cred_stock_counts = yes }
+			custom_tooltip = banking_cycle_events.116.a.cred_tt
+			te_mon_cred_stock_change = { ADD = te_mon_cred_stock_affirm }
+		}
 		add_radicals = { value = small_radicals pop_type = academics }
 		ai_chance = { base = 50 }
 	}
@@ -1889,6 +1895,12 @@ banking_cycle_events.116 = {
 		name = banking_cycle_events.116.b
 		banking_change_momentum = { ADD = 3 TEXT = MOMENTUM_3_DESC }
 		banking_change_bubble_pressure = { ADD = 8 TEXT = BUBBLE_PRESSURE_8_DESC }
+		# Remembered, as .16's answer is (#801; te_mon_cred_stock).
+		if = {
+			limit = { te_mon_cred_stock_counts = yes }
+			custom_tooltip = banking_cycle_events.116.b.cred_tt
+			te_mon_cred_stock_change = { ADD = te_mon_cred_stock_override }
+		}
 		add_loyalists = { value = small_radicals strata = lower }
 		ai_chance = { base = 30 modifier = { add = 15 banking_cycle_is_recession = yes } }
 	}
@@ -1929,6 +1941,12 @@ banking_cycle_events.166 = {
 		default_option = yes
 		banking_change_bubble_pressure = { ADD = -5 TEXT = BUBBLE_PRESSURE_MINUS_5_DESC }
 		add_modifier = { name = banking_event_old_slate_upheld days = long_modifier_time is_decaying = yes }
+		# Remembered, as .16's answer is (#801; te_mon_cred_stock).
+		if = {
+			limit = { te_mon_cred_stock_counts = yes }
+			custom_tooltip = banking_cycle_events.166.a.cred_tt
+			te_mon_cred_stock_change = { ADD = te_mon_cred_stock_affirm }
+		}
 		add_radicals = { value = small_radicals pop_type = capitalists }
 		ai_chance = { base = 50 }
 	}
@@ -1938,6 +1956,12 @@ banking_cycle_events.166 = {
 		name = banking_cycle_events.166.b
 		banking_change_momentum = { ADD = 3 TEXT = MOMENTUM_3_DESC }
 		banking_change_bubble_pressure = { ADD = 8 TEXT = BUBBLE_PRESSURE_8_DESC }
+		# Remembered, as .16's answer is (#801; te_mon_cred_stock).
+		if = {
+			limit = { te_mon_cred_stock_counts = yes }
+			custom_tooltip = banking_cycle_events.166.b.cred_tt
+			te_mon_cred_stock_change = { ADD = te_mon_cred_stock_override }
+		}
 		add_loyalists = { value = small_radicals strata = lower }
 		ai_chance = { base = 30 modifier = { add = 15 banking_cycle_is_recession = yes } }
 	}

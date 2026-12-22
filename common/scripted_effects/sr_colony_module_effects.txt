@@ -604,6 +604,7 @@ sr_resort_refresh = {
 	}
 	if = {
 		limit = { sr_colonies_contested_enabled = yes }
+		set_variable = { name = sr_resort_room value = sr_resort_room_total }
 		set_local_variable = { name = sr_rs_levels value = sr_resort_levels }
 		set_local_variable = { name = sr_rs_left value = local_var:sr_rs_levels }
 		set_local_variable = { name = sr_rs_sum value = 0 }

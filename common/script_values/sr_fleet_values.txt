@@ -924,6 +924,17 @@ sr_pers_state_spacers = {
 		add = total_size
 	}
 }
+# State scope: the Spacers at work there, workers alone (sr_pers_free_jobs).
+sr_pers_state_spacer_workers = {
+	value = 0
+	every_scope_pop = {
+		limit = {
+			is_pop_type = spacers
+			is_employed = yes
+		}
+		add = workforce
+	}
+}
 sr_pers_state_spacer_steps = {
 	value = sr_pers_state_spacers
 	divide = sr_pers_kill_batch
