@@ -819,14 +819,17 @@ class VersionTest(unittest.TestCase):
         import dataclasses
 
         plan = gen.build_plan(state())
-        self.assertEqual(cfg.COMPATIBLE_VERSIONS, {77877: 53, 44548: 56, 74687: 62, 90111: 62, 35226: 62})
+        self.assertEqual(cfg.COMPATIBLE_VERSIONS, {77877: 53, 44548: 56, 74687: 62, 90111: 62, 35226: 62,
+                                                    39595: 62})
         # the technologies added later are numbered last (cfg.RESEARCH_APPENDED), so no earlier number moves
         appended = [t.key for t in plan.research if t.key in cfg.RESEARCH_APPENDED]
         self.assertEqual(appended, list(cfg.RESEARCH_APPENDED))
         self.assertEqual([t.key for t in plan.research[len(plan.research) - len(appended):]], appended)
         self.assertEqual([law.key for law in plan.laws[53:56]], ["law_free_trade", "law_protectionism", "law_mercantilism"])
         # colonial step 2b: the Colonization group after the trade candidates (cfg.LAW_GROUPS_AFTER_TRADE)
-        self.assertEqual({law.group for law in plan.laws[56:]}, {"lawgroup_colonization"})
+        self.assertEqual({law.group for law in plan.laws[56:62]}, {"lawgroup_colonization"})
+        # then the laws added later to a group already numbered (cfg.LAWS_APPENDED)
+        self.assertEqual([law.key for law in plan.laws[62:]], list(cfg.LAWS_APPENDED))
         for version, count in cfg.COMPATIBLE_VERSIONS.items():
             with self.subTest(version=version):
                 self.assertTrue(0 < count <= len(plan.laws))
@@ -848,7 +851,7 @@ class VersionTest(unittest.TestCase):
                          list(cfg.SECTOR_TECHS_APPENDED))
         self.assertEqual(list(plan.buildings[len(plan.buildings) - len(cfg.BUILDINGS_APPENDED):]),
                          list(cfg.BUILDINGS_APPENDED))
-        self.assertEqual(plan.compatible_versions(), [35226, 44548, 74687, 77877, 90111])
+        self.assertEqual(plan.compatible_versions(), [35226, 39595, 44548, 74687, 77877, 90111])
         # the generator writes no entry that is not (a wrong count, an unknown version, the present one, or another
         # list changed under it), so a save stamped with one gets the full treatment
         bad = {
@@ -965,8 +968,9 @@ class TradePolicyTest(unittest.TestCase):
     def test_the_new_numbers_follow_the_old_and_none_moved(self):
         laws = self.plan.laws
         table = [key for group, rows in cfg.LAW_TABLE.items() if group not in cfg.LAW_GROUPS_AFTER_TRADE
-                 for key in rows if key in self.data.laws]
+                 for key in rows if key in self.data.laws and key not in cfg.LAWS_APPENDED]
         late = [key for group in cfg.LAW_GROUPS_AFTER_TRADE for key in cfg.LAW_TABLE[group] if key in self.data.laws]
+        late += cfg.LAWS_APPENDED
         self.assertEqual([law.key for law in laws[:len(table)]], table)
         self.assertEqual([law.index for law in laws], list(range(1, len(laws) + 1)))
         trade = laws[len(table):len(table) + len(self.candidates)]

@@ -497,7 +497,7 @@ FIXED_MAX = (2 ** 63 - 1) / 1e5   # the largest value script holds: an i64 in un
 # The owner's reads phase 2 step 1's census makes (te_demog_work_setup), for engines that don't give them (the 10-14s
 # at work: an owner whose laws carry no line, 2026-10-17); and phase 2 step 4's engine read, the state's unemployment
 # (te_demog_unemployment, the youth bulge).
-WORK_DEFAULTS = {"te_demog_child_work": 0.0, "te_demog_pension_kind": 0.0,
+WORK_DEFAULTS = {"te_demog_child_work": 0.0, "te_demog_school_years": 0.0, "te_demog_pension_kind": 0.0,
                  "te_demog_pension_age": float(P.PENSION_AGE["standard"]), f"modifier:{P.WOMENS_WORK_TYPE}": 0.0,
                  **{f"modifier:{t}": 0.0 for t in P.PARTICIPATION_TYPES},
                  # phase 2 step 2: the workforce term's read of the state's working-adult field
@@ -1059,6 +1059,7 @@ def _engine_for(inp, year, pop, effects=None, engine=None, real_multipliers=Fals
         f"modifier:{P.NATURAL_FERTILITY_TYPE}": inp.mods.get(P.NATURAL_FERTILITY_TYPE, 0.0),
         # phase 2 step 1: the owner's reads te_demog_work_setup makes (WORK_DEFAULTS), from the model
         "te_demog_child_work": demographics_model.child_work_share(inp),
+        "te_demog_school_years": demographics_model.school_years(inp),
         "te_demog_pension_kind": float(demographics_model.pension_kind(inp)),
         "te_demog_pension_age": float(inp.pension_age if inp.pension_age is not None else P.PENSION_AGE["standard"]),
         **_mod_fixtures(inp),
@@ -1796,6 +1797,22 @@ class TestCohortScript(unittest.TestCase):
         inp = self._work_inp()
         eng, ring, _figures, _pop = self.step_both(inp=inp, migration=0.0)
         self._work_figures(eng, ring, inp)
+
+    def test_years_of_school_move_the_start_of_work(self):
+        """#629: the sweep's bands past 15 against the model's start by age, whole and part years, at the seed and in a
+        step; fewer people are of working age the longer they stay at school."""
+        shares = []
+        for years in (0.0, 0.5, 2.0, 3.5):
+            with self.subTest(years=years):
+                inp = self._work_inp()
+                inp.mods = {**inp.mods, P.SCHOOL_YEARS_TYPE: years}
+                eng, ring = self.seed_both(inp=inp)
+                self._work_figures(eng, ring, inp)
+                shares.append(eng.vars["te_dg_wa_share"] * eng.vars["te_dg_at_work"])
+                eng, ring, _figures, _pop = self.step_both(inp=inp, migration=0.0)
+                self._work_figures(eng, ring, inp)
+        self.assertEqual(shares, sorted(shares, reverse=True))
+        self.assertLess(shares[-1], shares[0])
 
     def test_ubi_ends_the_working_ages_at_the_threshold(self):
         inp = self._work_inp(laws=frozenset({"law_universal_basic_income", "law_child_labor_allowed"}),
@@ -7165,7 +7182,7 @@ class TestModifierTypes(unittest.TestCase):
             self.assertIn(f"te_debug_demog_work_{name}", line, name)
         self.assertIn("te_debug_demog_work_wf_target", line)
         # the migrant profile's women's share of the workers (2026-10-25) and families (modifier-types stage 3)
-        for read in ("te_debug_demog_pension_var", "te_demog_pension_kind", "te_demog_child_work",
+        for read in ("te_debug_demog_pension_var", "te_demog_pension_kind", "te_demog_child_work", "te_demog_school_years",
                      "te_demog_women_worker_share", "te_demog_family_transport",
                      "te_debug_demog_womens_mod", "te_debug_demog_replaced_mod", "te_debug_demog_part_m_mod",
                      "te_debug_demog_part_mod", "te_debug_demog_cap_mod", "te_demog_line_working_adults_applied"):
