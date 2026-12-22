@@ -72,16 +72,11 @@ currency_peg = {
 		international_exchange_standards
 	}
 
-	# Flat flavour: being the money others hold is prestige.
-	#
-	# PHASE 6 (§15C.1, ruling H5): this line STAYS AS SHIPPED. The plan proposed
-	# folding it into one managed, GDP-scaled term so an anchor's prestige could
-	# not scale with pegger headcount; the owner's ruling was to leave it and to
-	# read the stacking in-game instead (§17 check 24). The imposed peg (113)
-	# carries no prestige line at all: a coerced peg is not a vote of confidence.
-	target_modifier = {
-		country_prestige_mult = 0.02
-	}
+	# Being the money others hold is prestige: te_ta_reserve_currency on the
+	# anchor, up to +10%, from te_treaty_amounts.1, by the share of world GDP
+	# pegged to it. It was a flat +2% a pegger until the owner's ruling of
+	# 2026-12-22, which replaced H5 (§15C.1). The imposed peg (113) gives no
+	# prestige at all: a coerced peg is not a vote of confidence.
 
 	# [6b] A pegger lives in the anchor's monetary orbit (§15C.2, ruling L1),
 	# sized against development_assistance's "the client's growing dependence".
@@ -221,7 +216,11 @@ currency_peg = {
 		hidden_effect = {
 			scope:article_options = {
 				source_country = { trigger_event = { id = te_monetary_internal.2 days = 1 } }
-				target_country = { trigger_event = { id = te_monetary_internal.2 days = 1 } }
+				target_country = {
+					trigger_event = { id = te_monetary_internal.2 days = 1 }
+					# Its prestige (te_ta_reserve_currency).
+					trigger_event = { id = te_treaty_amounts.1 days = 1 }
+				}
 			}
 		}
 	}
@@ -346,6 +345,11 @@ currency_peg = {
 				add = {
 					desc = "te_ai_peg_reserve_currency"
 					value = 5
+				}
+				# The larger the pegger, the more prestige it brings.
+				add = {
+					desc = "te_ta_ai_partner_size"
+					value = scope:te_treaty_partner.te_ta_ai_pegger
 				}
 			}
 

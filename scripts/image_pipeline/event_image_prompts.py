@@ -1418,7 +1418,19 @@ IMAGES = {
     "student_protest_campus": {
         "prompt": "A crowd of students seated on a university lawn before a columned stone lecture hall, seen from across the quad. A few students stand on the hall's front steps, one with an arm raised mid-speech. Upper windows are open, students leaning out to listen. At the lawn's edge a small knot of older faculty in tweed jackets stands apart, arms folded.",
         "style": "oil painting, social realism, soft afternoon daylight",
-        "events": ["decolonization_events.53", "society_technology_events.15"],
+        "events": ["decolonization_events.53", "society_technology_events.15", "te_schooling_events.1"],
+    },
+    # Schooling amendments (te_schooling_events.2 and .3, #629): pending, on interim art
+    # (student_protest_campus and language_reform_classroom).
+    "school_leavers_places": {
+        "prompt": "At the left of the frame, seen from the side, a handful of seventeen-year-old pupils in plain jackets crowd around a wooden noticeboard in a school corridor, reading rows of pinned blank cards; one girl runs a finger down the cards, a boy beside her looks away toward a window. A teacher stands behind them with a folder under one arm. The right of the frame is the long empty corridor with afternoon light on the floor.",
+        "style": "oil painting, social realism, soft afternoon daylight",
+        "events": ["te_schooling_events.2"],
+    },
+    "adult_evening_class": {
+        "prompt": "At the left of the frame, working men and women in their forties and fifties sit at school desks too small for them in an evening classroom, in work clothes and coats, bent over exercise books; one woman leans to look at her neighbor's page. A teacher walks between the rows. The windows are dark. The right of the frame is a bare blackboard in lamplight.",
+        "style": "oil painting, social realism, warm lamplight against dark windows",
+        "events": ["te_schooling_events.3"],
     },
     "neural_interface_consumer": {
         "prompt": "A patient receiving a small neural implant in a clinical chair.",

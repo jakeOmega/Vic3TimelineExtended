@@ -1580,6 +1580,57 @@ class WorldArgumentTests(unittest.TestCase):
         code, text = run_probe(text_world('country_mode_text.v3'), '--tag', 'GER')
         self.assertEqual(code, 1)
         self.assertIn('--movements, --journal and --institutions read plain-text saves', text)
+        self.assertIn('--law-conflicts', text)
+
+
+class PlainTextLawTests(unittest.TestCase):
+    """The laws of a debug-mode save (PR 2880's load check, 2026-12-22: --law-conflicts refused the 1900 save)."""
+
+    @staticmethod
+    def save(name, *laws):
+        """laws: (law, owner, active). The entries close and open as the engine writes them, `} 1={` on one line."""
+        path = text_world(name)
+        records = ''.join(f'{"} " if n else ""}{n}={{\n\tlaw={law}\n\tcountry={owner}\n' + '\tactive=yes\n' * active
+                          for n, (law, owner, active) in enumerate(laws))
+        with open(path, 'a', encoding='utf-8') as handle:
+            handle.write(f'laws={{\n\tdatabase={{\n{records}}}\n\t}}\n}}\n')
+        return path
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tags = {tag: cid for cid, tag in scp.ScriptWorld(text_world('tags_text.v3')).tags.items()}
+        ger, spa = cls.tags['GER'], cls.tags['SPA']
+        cls.clean = cls.save('laws_clean.v3', ('law_monarchy', ger, True), ('law_closed_borders', ger, True),
+                             ('law_migration_controls', ger, False), ('law_closed_borders', spa, True))
+        cls.broken = cls.save('laws_broken.v3', ('law_monarchy', ger, True), ('law_closed_borders', ger, True),
+                              ('law_migration_controls', ger, True), ('law_national_quotas', spa, True))
+
+    def test_conflicts(self):
+        code, text = run_probe(self.clean, '--law-conflicts')
+        self.assertEqual(code, 0, text)
+        self.assertIn('[1882.9.16]  2 countries with active laws (3 laws), 0 with two or more', text)
+        code, text = run_probe(self.broken, '--law-conflicts')
+        self.assertEqual(code, 1)
+        self.assertIn(f'GER id={self.tags["GER"]}: lawgroup_migration: law_closed_borders; law_migration_controls', text)
+        self.assertEqual(run_probe(self.broken, '--law-conflicts', '--tag', 'SPA')[0], 0)
+
+    def test_laws_and_their_diff(self):
+        code, text = run_probe(self.clean, '--law', '^lawgroup_migration$')
+        self.assertEqual(code, 0)
+        self.assertIn('lawgroup_migration: law_closed_borders', text)
+        self.assertNotIn('law_migration_controls', text, 'an inactive record is not a law the country has')
+        self.assertNotIn('law_monarchy', text)
+        text = run_probe('--diff', self.clean, self.broken, '--law', '^lawgroup_migration$')[1]
+        self.assertIn('+law law_national_quotas [lawgroup_migration]', text)
+        self.assertIn('-law law_closed_borders [lawgroup_migration]', text)
+
+    def test_what_cannot_be_read_says_so(self):
+        code, text = run_probe(text_world('no_laws.v3'), '--law-conflicts')
+        self.assertIn('WARNING: no law database', text)
+        for argv in ((self.clean, '--laws', '--var', 'x'), ('--diff', self.clean, binary_world(), '--laws')):
+            code, text = run_probe(*argv)
+            self.assertEqual(code, 1)
+            self.assertIn('plain', text)
 
 
 class GoodsOrderTests(unittest.TestCase):

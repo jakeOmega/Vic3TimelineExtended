@@ -45,7 +45,9 @@ laws to the active ones (likewise). Each save takes a few seconds.
 group, the state behind the engine's "Assertion failed: Country X already has an
 active law in group Y - two laws are active in the same group at once!" on load,
 with counts by group, by law pair and by the date the newer law became active.
---tag narrows it; it exits 1 when it finds any. It was built for exactly that
+--tag narrows it; it exits 1 when it finds any. This, --laws and --law (with
+--tag and --diff) read a plain-text save too, without the date a law became
+active or the enactment under way. It was built for exactly that
 assert: a save made before law_penal_labor_camps existed (PR #520), loaded after,
 came back with 115 countries holding it beside
 law_punishment_focused_criminal_justice, every one activated on the same day.
@@ -1042,6 +1044,7 @@ class Save:
         self.path = Path(path)
         self.filters = filters
         self.blob = read_gamestate(path)
+        self.date = save_date(path, self.blob)
         heads = country_headers(self.blob)
         self.extent = {}
         for pos, (start, cid, tag, flags) in enumerate(heads):
@@ -1051,6 +1054,9 @@ class Save:
         self.journal = journal_entries(self.blob, filters.je)
         self.groups = known_law_groups() if groups is None else groups
         records, self.law_warning = law_records(self.blob)
+        self.index_laws(records)
+
+    def index_laws(self, records):
         self.active_laws, self.enacting = {}, {}
         for r in records:
             if r["active"]:
@@ -1120,6 +1126,8 @@ def fmt_value(v, tags):
 
 
 def fmt_flags(flags):
+    if flags is None:
+        return "not read"
     if not flags:
         return "none"
     return " ".join(
@@ -1210,12 +1218,65 @@ def save_timing(save_path, blob, recs):
     return save_hours(save_path, blob), timed_variable_durations()
 
 
+class TextLawSave(Save):
+    """The country tags and laws of a plain-text save (debug mode writes these); nothing else of a country is read."""
+
+    def __init__(self, path, filters, groups=None):  # not super's: there is no binary gamestate to decode
+        self.path = Path(path)
+        self.filters = filters
+        self.blob, self.date, self.tags = None, "?", {}
+        self.groups = known_law_groups() if groups is None else groups
+        pss = _pss()
+        records, unread = [], 0
+        with open(path, "rb") as handle:
+            for section, rid, fields, _ in pss.text_records(handle, {b"country_manager", b"laws"}):
+                if section == "date":
+                    self.date = rid
+                elif section == "country_manager":
+                    tag = fields.get("definition", "").strip('"')
+                    if tag:
+                        self.tags[rid] = tag
+                else:
+                    law, owner = fields.get("law", "").strip('"'), pss.text_int(fields, "country")
+                    if not law or owner is None:
+                        unread += 1
+                        continue
+                    records.append({"law": law, "country": owner, "active": fields.get("active") == "yes",
+                                    "since": None, "replaced": None, "enacting": None})
+        self.law_warning = None
+        if not records:
+            self.law_warning = "no law database (laws={ database={ ... } }) in the save; laws not read"
+        elif unread:
+            self.law_warning = f"{unread} law records without a law or a country; not read"
+        self.index_laws(records)
+
+    def record(self, cid):
+        return self.filters.trim({
+            "id": cid, "tag": self.tags[cid], "flags": None, "vars": {}, "timers": {}, "lists": {}, "modifiers": [],
+            "journal": [], "journal_modifiers": {}, "laws": self.laws_of(cid), "enacting": None, "warning": None})
+
+    def select(self):
+        wanted = (self.record(cid) for cid, tag in self.tags.items() if not self.filters.tags or tag in self.filters.tags)
+        return {rec["id"]: rec for rec in wanted if self.filters.matches(rec)}
+
+
+def is_plain_text(path):
+    with open(path, "rb") as handle:
+        return _pss().is_text_save(handle.read(4096))
+
+
+def open_save(path, filters, groups=None, laws_only=False):
+    """The save's reader. A plain-text save has one only where laws are all that is asked for; else PlainTextSave."""
+    laws_only = laws_only or bool((filters.laws or filters.law) and not (filters.var or filters.modifier or filters.je))
+    return (TextLawSave if laws_only and is_plain_text(path) else Save)(path, filters, groups)
+
+
 def report(save_path, filters, groups=None, expand=False):
     """expand: print beneath each country the script containers its shown variables and lists name (#2159)."""
-    save = Save(save_path, filters, groups)
+    save = open_save(save_path, filters, groups)
     recs = save.select()
     world = ScriptWorld(save_path, blob=save.blob) if expand and filters.shows("vars") else None
-    print(f"{save_path}  [{save_date(save_path, save.blob)}]  {len(save.tags)} country blocks, {len(recs)} shown")
+    print(f"{save_path}  [{save.date}]  {len(save.tags)} country blocks, {len(recs)} shown")
     if save.law_warning and filters.shows("laws"):
         print(f"  WARNING: {save.law_warning}")
     for warning in world.warnings if world else ():
@@ -1244,12 +1305,12 @@ def report_states(save_path, filters):
 
 def conflict_report(save_path, filters, groups=None):
     """Print every country holding two or more active laws in one group; return how many do."""
-    save = Save(save_path, filters, groups)
+    save = open_save(save_path, filters, groups, laws_only=True)
     active = {cid: recs for cid, recs in save.active_laws.items()
               if not filters.tags or save.tags.get(cid) in filters.tags}
     found = law_conflicts(active, save.groups)
     total = sum(len(recs) for recs in active.values())
-    print(f"{save_path}  [{save_date(save_path, save.blob)}]  {len(active)} countries with active laws ({total} laws),"
+    print(f"{save_path}  [{save.date}]  {len(active)} countries with active laws ({total} laws),"
           f" {len(found)} with two or more active in one group")
     if save.law_warning:
         print(f"  WARNING: {save.law_warning}")
@@ -1314,7 +1375,7 @@ def civil_war_outcome(ra, rz):
     is gone or has lost every flag — its dead record lingers for a couple of
     weeks. Covers either side winning.
     """
-    if len(ra) != 2:
+    if len(ra) != 2 or any(r["flags"] is None for r in (*ra.values(), *rz.values())):
         return None
     for survivor in ra:
         loser = next(cid for cid in ra if cid != survivor)
@@ -1389,12 +1450,15 @@ def diff_states(before, after, filters):
 
 def diff(before, after, filters, groups=None):
     """Per tag: objects gone and new, and what changed on each that survived."""
-    a, z = Save(before, filters, groups), Save(after, filters, groups)
+    a, z = open_save(before, filters, groups), open_save(after, filters, groups)
+    if (a.blob is None) != (z.blob is None):
+        raise PlainTextSave("one save is plain text and the other binary: only laws are read from the first kind, so "
+                            "--diff would show the rest as lost. Print each with --laws instead.")
     # A tag is in if any of its objects matches in either save; then all of its
     # objects are compared, so a civil war's two sides stay together even when
     # only one of them holds what the filters ask for.
     wanted = {r["tag"] for r in a.select().values()} | {r["tag"] for r in z.select().values()}
-    print(f"BEFORE {before}  [{save_date(before, a.blob)}]\nAFTER  {after}  [{save_date(after, z.blob)}]\n")
+    print(f"BEFORE {before}  [{a.date}]\nAFTER  {after}  [{z.date}]\n")
     for label, save in (("BEFORE", a), ("AFTER", z)):
         if save.law_warning:
             print(f"WARNING ({label}): {save.law_warning}\n")
@@ -2223,7 +2287,7 @@ def main(argv):
         return run_args(args, parser)
     except PlainTextSave as exc:  # a debug-mode save: say what it is, not a traceback
         print(f"{exc}\n--companies, --containers, --globals, --movements, --journal and --institutions read "
-              "plain-text saves.")
+              "plain-text saves, and so do --laws, --law and --law-conflicts.")
         return 1
 
 

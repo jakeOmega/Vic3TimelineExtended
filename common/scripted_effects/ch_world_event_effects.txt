@@ -351,6 +351,8 @@ ch_we_tick = {
 					if = {
 						limit = { has_variable = ch_we_$E$_spike }
 						change_variable = { name = ch_we_pull add = var:ch_we_$E$_spike }
+						# what the host's event says it gained
+						set_variable = { name = ch_we_gain value = var:ch_we_$E$_spike }
 						remove_variable = ch_we_$E$_spike
 					}
 					set_variable = { name = ch_we_$E$_hosted value = yes days = ch_we_hosted_days }
@@ -379,6 +381,15 @@ ch_we_tick = {
 					}
 					set_variable = { name = ch_we_event_code value = $CODE$ }
 					trigger_event = { id = ch_world_events.20 }
+				}
+				# every other player hears that it was held, and where
+				every_country = {
+					limit = {
+						is_ai = no
+						has_journal_entry = je_cultural_hegemony
+						NOT = { this = scope:ch_we_host }
+					}
+					post_notification = ch_we_held_$E$
 				}
 				# the Games and the Cup: every country that came
 				if = {
@@ -534,6 +545,32 @@ ch_we_spike_change = {
 			}
 			change_variable = { name = ch_we_cup_spike add = $BY$ }
 			clamp_variable = { name = ch_we_cup_spike min = ch_we_spike_floor max = 30 }
+		}
+	}
+}
+
+# What a host has for the year of its event, in the tooltip of each option of
+# ch_world_events.20. ch_we_tick has already added all of it, so nothing here
+# runs: the modifiers, durations and multiplier repeat the tick's.
+ch_we_show_hosting = {
+	show_as_tooltip = {
+		add_modifier = { name = ch_we_hosting months = 12 }
+	}
+	custom_tooltip = ch_we_hosting_tt
+	# the Games and the Cup: the host sends a team too
+	if = {
+		limit = {
+			OR = {
+				var:ch_we_event_code ?= 2
+				var:ch_we_event_code ?= 3
+			}
+		}
+		show_as_tooltip = {
+			add_modifier = {
+				name = ch_we_took_part
+				years = 4
+				multiplier = ch_we_part_score
+			}
 		}
 	}
 }

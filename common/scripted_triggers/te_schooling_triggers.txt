@@ -1,0 +1,95 @@
+﻿# ======================================================================
+#  SCHOOLING AMENDMENTS — scripted triggers (issue #629)
+#  common/amendments/te_schooling_amendments.txt,
+#  events/te_schooling_events.txt. Country scope unless a header says.
+# ======================================================================
+
+# A law of the Education System group is being enacted: an amendment to the
+# one in force would leave with it. Every law of the group, variants included.
+te_edu_enacting_schools_law = {
+	OR = {
+		is_enacting_law = law_type:law_no_schools
+		is_enacting_law = law_type:law_religious_schools
+		is_enacting_law = law_type:law_private_schools
+		is_enacting_law = law_type:law_terakoya
+		is_enacting_law = law_type:law_public_schools
+	}
+}
+
+# THIS = a law. The same group.
+te_edu_is_schools_law = {
+	OR = {
+		type = law_type:law_no_schools
+		type = law_type:law_religious_schools
+		type = law_type:law_private_schools
+		type = law_type:law_terakoya
+		type = law_type:law_public_schools
+	}
+}
+
+# Someone to ask for it (te_edu_open_offer saves which).
+te_edu_has_sponsor = {
+	OR = {
+		ig:ig_intelligentsia ?= { is_marginal = no }
+		ig:ig_trade_unions ?= { is_marginal = no }
+	}
+}
+
+# What Guaranteed Places stands on besides its technology: Compulsory
+# Secondary Education, and the census, which is the only reader of what it gives.
+te_edu_places_fit = {
+	has_law = law_type:law_compulsory_secondary_education
+	te_demog_effects_run = yes
+}
+
+# One for each amendment: its technology (`possible`), a law that takes it
+# (`allowed_laws`), not on the law already, no change under way, a sponsor.
+te_edu_ok_tuition_free = {
+	has_technology_researched = civil_rights_movement
+	OR = {
+		has_law = law_type:law_religious_schools
+		has_law = law_type:law_public_schools
+	}
+	active_law:lawgroup_education_system ?= {
+		NOT = { has_amendment = amendment_type:amendment_tuition_free_higher_education }
+	}
+	NOT = { te_edu_enacting_schools_law = yes }
+	te_edu_has_sponsor = yes
+}
+
+te_edu_ok_guaranteed_places = {
+	has_technology_researched = knowledge_economy
+	te_edu_places_fit = yes
+	NOR = {
+		is_enacting_law = law_type:law_child_labor_allowed
+		is_enacting_law = law_type:law_restricted_child_labor
+		is_enacting_law = law_type:law_compulsory_primary_school
+	}
+	OR = {
+		has_law = law_type:law_religious_schools
+		has_law = law_type:law_private_schools
+		has_law = law_type:law_public_schools
+	}
+	active_law:lawgroup_education_system ?= {
+		NOT = { has_amendment = amendment_type:amendment_guaranteed_places }
+	}
+	NOT = { te_edu_enacting_schools_law = yes }
+	te_edu_has_sponsor = yes
+}
+
+te_edu_ok_adult_education = {
+	has_technology_researched = television_broadcasting
+	has_law = law_type:law_public_schools
+	active_law:lawgroup_education_system ?= {
+		NOT = { has_amendment = amendment_type:amendment_adult_education }
+	}
+	NOT = { te_edu_enacting_schools_law = yes }
+	te_edu_has_sponsor = yes
+}
+
+# THIS = a state: a University with most of its jobs filled, for the
+# self-check te_edu_selfcheck_start.
+te_edu_selfcheck_state = {
+	is_incorporated = yes
+	b:building_university ?= { occupancy > 0.8 }
+}

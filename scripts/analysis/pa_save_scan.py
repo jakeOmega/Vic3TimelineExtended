@@ -100,6 +100,7 @@ quotes; a line may open with the braces that close the entry before it (`} {`). 
       tags={ "<tag>" ["<tag>" ...] } } } }
   country_manager={ database={ <id>={ definition="<TAG>" ... variables={ ... } } } }
   states={ database={ <id>={ country=<owner id> ... variables={ ... } region="<STATE_X>" ... } } }
+  laws={ database={ <n>={ law=<type> country=<id> [active=yes] ... } } }   (read only when asked for: save_country_probe)
 
 A record opens at depth 2 (`<id>={`, the engine writing it at column 0) and its own keys sit at depth 3. A zero is
 saved with no `identity`, and a negative value as its 64-bit two's complement (2^64 - 50000 is -0.5). Reference
@@ -475,7 +476,8 @@ def text_records(handle, sections=TEXT_SECTIONS, kept_blocks=TEXT_KEPT_BLOCKS, w
     `sections`, with the depth-3 blocks named in `kept_blocks`; ("variables", None, {}, {"variables": text}) for the
     top-level variables where they are asked for; ("date", value, ...) once; and, for a section's depth-1 block named in
     `whole` (concluded_journal_entries), (that name, None, {}, {name: text})."""
-    depth, section, rec, kept, block_name, whole_name = 0, None, None, None, None, None
+    depth, section, rec, fields, blocks = 0, None, None, {}, {}
+    kept, block_name, whole_name = None, None, None
     for line in handle:
         lead, delta, rest = brace_delta(line)
         before, at, depth = depth, depth - lead, depth + delta
@@ -495,6 +497,10 @@ def text_records(handle, sections=TEXT_SECTIONS, kept_blocks=TEXT_KEPT_BLOCKS, w
                 yield "variables", None, {}, {"variables": b"".join(kept).decode("utf-8", "replace")}
                 section = None
             continue
+        if rec is not None and at == 2 and rest:  # `} 12={`: the line closes this record and opens the next
+            yield (section.decode(), rec, fields,
+                   {k.decode(): b"".join(v).decode("utf-8", "replace") for k, v in blocks.items()})
+            rec, block_name = None, None
         if whole_name is not None:
             kept.append(line)
             if depth <= 1:
@@ -504,7 +510,7 @@ def text_records(handle, sections=TEXT_SECTIONS, kept_blocks=TEXT_KEPT_BLOCKS, w
             if at == 1 and delta > 0 and rest.partition(b"=")[0] in whole:
                 whole_name, kept = rest.partition(b"=")[0], [line]
                 continue
-            match = TEXT_RECORD.match(rest) if at == 2 and delta > 0 else None
+            match = TEXT_RECORD.match(rest) if at == 2 and depth > at else None
             if match:
                 rec, fields, blocks, block_name = int(match.group(1)), {}, {}, None
         else:
