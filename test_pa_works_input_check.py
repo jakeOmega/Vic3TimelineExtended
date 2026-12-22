@@ -64,7 +64,7 @@ class WorksInputCheckTest(unittest.TestCase):
         self.assertIn("global_var:te_pa_sc_wk_in_n >= te_pa_sc_wk_in_tries", self.check)
         self.assertRegex(text(DEBUG_VALUES), re.compile(r"^te_pa_sc_wk_in_tries = 5$", re.M))
         # Only a verdict ends it; a swamped reading leaves the count for the next.
-        self.assertEqual(self.check.count("set_global_variable = { name = te_pa_sc_wk_in_done value = 1 }"), 3)
+        self.assertEqual(self.check.count("set_global_variable = { name = te_pa_sc_wk_in_done_v2 value = 1 }"), 3)
 
     def test_the_readings_of_2026_12_18_give_no_verdict(self):
         # #2760's two readings: other buyers fell 13 and 7 times the input.

@@ -306,7 +306,9 @@ te_pa_monthly = {
 		# firm asked, which the pledge counts as kept (te_pa_pt_tariff_met; until 2026-11-29 the check asked for the level
 		# itself, so a government that moved further the firm's way read BROKEN). BROKEN: it reads short of it (the set did
 		# not take, or did not hold: by the tariff cooldown, the trade policy, or the government's own change since; now=
-		# says whether it took at once). Fallback: the pledge is the player's to keep by hand (the event says so in
+		# says whether it took at once). An AI government that let the set take and moved the tariff back within the month
+		# is no BROKEN (2026-12-22, GBR 1872: ask 3 want 0 now 0 month 1): the set works, and the pledge sets it again
+		# each month. It logs one TE_PA_INFO line a game and leaves the check to arm at the next pledge. Fallback: the pledge is the player's to keep by hand (the event says so in
 		# place of setting it), and the monthly check reads the level and counts a lapse as a refusal (built).
 		if = {
 			limit = {
@@ -322,6 +324,18 @@ te_pa_monthly = {
 			if = {
 				limit = { te_pa_sc_tariff_short < te_pa_sc_size_tolerance }
 				debug_log = "TE_SELF_CHECK OK tariff_from_script ask=[GetGlobalVariable('te_pa_sc_tariff_ask').GetValue|0] want=[GetGlobalVariable('te_pa_sc_tariff_want').GetValue|0] now=[GetGlobalVariable('te_pa_sc_tariff_now').GetValue|0] month=[GetGlobalVariable('te_pa_sc_tariff_later').GetValue|0] ai=[GetGlobalVariable('te_pa_sc_tariff_ai').GetValue|0] country=[THIS.GetCountry.GetTagName] (the tariff set from script took and held a month, at the level asked or beyond it the way the firm asked) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			else_if = {
+				limit = {
+					global_var:te_pa_sc_tariff_ai = 1
+					global_var:te_pa_sc_tariff_now = global_var:te_pa_sc_tariff_want
+				}
+				remove_global_variable = te_pa_sc_tariff_done
+				if = {
+					limit = { NOT = { has_global_variable = te_pa_sc_tariff_ai_moved } }
+					set_global_variable = { name = te_pa_sc_tariff_ai_moved value = 1 }
+					debug_log = "TE_PA_INFO tariff_ai_moved want=[GetGlobalVariable('te_pa_sc_tariff_want').GetValue|0] now=[GetGlobalVariable('te_pa_sc_tariff_now').GetValue|0] month=[GetGlobalVariable('te_pa_sc_tariff_later').GetValue|0] country=[THIS.GetCountry.GetTagName] (the tariff set from script took, and the AI government moved it back within the month: the pledge sets it again each month, and tariff_from_script waits for the next pledged tariff) date=[TimeKeeper.GetCurrentDate.GetString]"
+				}
 			}
 			else = {
 				debug_log = "TE_SELF_CHECK BROKEN tariff_from_script ask=[GetGlobalVariable('te_pa_sc_tariff_ask').GetValue|0] want=[GetGlobalVariable('te_pa_sc_tariff_want').GetValue|0] now=[GetGlobalVariable('te_pa_sc_tariff_now').GetValue|0] month=[GetGlobalVariable('te_pa_sc_tariff_later').GetValue|0] ai=[GetGlobalVariable('te_pa_sc_tariff_ai').GetValue|0] country=[THIS.GetCountry.GetTagName] (the level did not take or did not hold, ask 2 a higher tariff and 3 a lower: now off the want, the set was refused, by the cooldown or the trade policy; now on it and month short of it, the government or the trade policy moved it back. Fallback: the pledge is the player's to keep by hand, and the monthly check counts a lapse as a refusal) date=[TimeKeeper.GetCurrentDate.GetString]"

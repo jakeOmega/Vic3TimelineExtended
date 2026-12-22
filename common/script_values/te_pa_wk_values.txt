@@ -83,10 +83,10 @@ te_pa_wk_again_value = {
 }
 
 # Company scope, a works under way (te_pa_wk_monthly; scope:te_pa_home): what the headquarters buys of the
-# construction good a week (the works' points over its weeks, at the home's goods a point), per level of the
-# headquarters, since a building's input modifier counts a level (an assumption: the self-check pa_works_hq_input
-# reads it); and what it makes of works_investment to pay it back (the same units at the construction good's price in
+# construction good a week (the works' points over its weeks, at the home's goods a point), as a multiple of the base
+# line of its method (te_pa_wk_hq_base, pm_te_pa_works's goods lines); and what it makes of works_investment to pay it back (the same units at the construction good's price in
 # the home market over its base, against works_investment's fixed base price).
+te_pa_wk_hq_base = 0.01
 te_pa_wk_in_units = {
 	value = var:te_pa_wk_pts
 	multiply = scope:te_pa_home.te_construction_market_goods_per_point
@@ -95,11 +95,7 @@ te_pa_wk_in_units = {
 		multiply = 4.33
 		min = 1
 	}
-	divide = {
-		value = 1
-		scope:te_pa_hq ?= { value = level }
-		min = 1
-	}
+	divide = te_pa_wk_hq_base
 }
 te_pa_wk_out_units = {
 	value = te_pa_wk_in_units

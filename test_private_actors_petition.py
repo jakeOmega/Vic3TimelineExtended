@@ -697,6 +697,16 @@ class SelfCheckTest(unittest.TestCase):
         self.assertRegex(met, r"var:te_pa_pt_ask \?= 2\s+te_pa_gen_tariff_pt >= te_pa_v_pt_level")
         self.assertRegex(met, r"var:te_pa_pt_ask \?= 3\s+te_pa_gen_tariff_pt <= te_pa_v_pt_level")
 
+    def test_an_ai_government_that_moves_the_tariff_back_is_no_broken(self):
+        # 2026-12-22 (GBR 1872, ask 3 want 0 now 0 month 1 ai 1): the set took and the AI changed it within the month,
+        # which the pledge answers by setting it again. The check logs one info line and waits for the next pledge.
+        read = block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_monthly")
+        moved = read[read.index("TE_SELF_CHECK OK tariff_from_script"):read.index("TE_SELF_CHECK BROKEN tariff_from_script")]
+        self.assertRegex(moved, r"global_var:te_pa_sc_tariff_ai = 1\s+"
+                                r"global_var:te_pa_sc_tariff_now = global_var:te_pa_sc_tariff_want")
+        self.assertIn("remove_global_variable = te_pa_sc_tariff_done", moved)
+        self.assertIn("TE_PA_INFO tariff_ai_moved", moved)
+
     def test_task_5bs_codes_have_their_lines(self):
         custom = text(CUSTOM_LOC)
         for code in range(50, 58):

@@ -114,8 +114,37 @@ class MechanismATest(unittest.TestCase):
                           text("common/script_values/te_construction_market_current_values.txt"), re.M).group(1)
         self.assertIn(f"cost = {price}", good)
         mods = text("common/static_modifiers/te_pa_modifiers.txt")
-        self.assertIn("goods_input_construction_add = 1", block(mods, "te_pa_wk_hq_input"))
-        self.assertIn("goods_output_works_investment_add = 1", block(mods, "te_pa_wk_hq_output"))
+        self.assertIn("goods_input_construction_mult = 1", block(mods, "te_pa_wk_hq_input"))
+        self.assertIn("goods_output_works_investment_mult = 1", block(mods, "te_pa_wk_hq_output"))
+
+    def test_the_modifiers_scale_a_line_of_the_headquarters_method(self):
+        # #2843: an _add goods modifier from script moves nothing, so the method carries a base the _mult ones scale
+        base = re.search(r"^te_pa_wk_hq_base = (\S+)$", text(VALUES), re.M).group(1)
+        method = block(text("common/production_methods/te_pa_works_pms.txt"), "pm_te_pa_works")
+        self.assertIn(f"goods_input_construction_add = {base}", method)
+        self.assertIn(f"goods_output_works_investment_add = {base}", method)
+        self.assertIn("unscaled = {", method)
+        self.assertIn("divide = te_pa_wk_hq_base", block(text(VALUES), "te_pa_wk_in_units"))
+        self.assertIn("value = te_pa_wk_in_units", block(text(VALUES), "te_pa_wk_out_units"))
+        self.assertIn("pmg_te_pa_works", block(text("common/buildings/zz_te_build_works_injects.txt"),
+                                               "INJECT:building_company_headquarter"))
+        types = text("common/modifier_type_definitions/mod_entity_modifier_types.txt")
+        for name in ("goods_input_construction_mult", "goods_output_works_investment_mult"):
+            self.assertIn(f"\n{name} = {{", types)
+
+    def test_direct_construction_has_no_good_to_buy(self):
+        rules = text("common/game_rules/extra_game_rules.txt")
+        self.assertEqual(rules.count("flag = disable_pm_te_pa_works_none\n"), 4)
+        direct = rules[rules.index("\tfree_market_construction_disabled = {"):]
+        self.assertIn("flag = force_pm_te_pa_works_none\n", direct)
+        self.assertIn("flag = disable_pm_te_pa_works\n", direct)
+
+    def test_no_static_modifier_adds_goods_flat(self):
+        # the engine ignores goods_(input|output)_<good>_add outside a production method, without a log line
+        flat = [f"{p.name}: {m}" for p in sorted((ROOT / "common/static_modifiers").glob("*.txt"))
+                for m in re.findall(r"^\s+(goods_(?:input|output)_\w+_add)\b", p.read_text(encoding="utf-8-sig"), re.M)]
+        self.assertEqual(flat, [], "scale a method's own line with the _mult modifier instead "
+                                   "(scripting_best_practices.md, A Goods Modifier Script Adds Must Be `_mult`)")
 
     def test_one_refresh_site(self):
         for name in ("te_pa_wk_hq_input", "te_pa_wk_hq_output"):

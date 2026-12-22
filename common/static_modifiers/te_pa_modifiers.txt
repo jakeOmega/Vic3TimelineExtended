@@ -433,15 +433,15 @@ te_pa_osa_protect_auth = {
 }
 
 # Build Works (te_pa_wk_effects.txt): a firm's headquarters buys its works' construction good each week, and makes
-# works_investment, a good at a fixed price, that pays the purchase back. Per unit (te_pa_wk_in_units,
-# te_pa_wk_out_units), re-applied monthly from te_pa_wk_monthly alone.
+# works_investment, a good at a fixed price, that pays the purchase back. Each scales the headquarters' base line of
+# the good (pm_te_pa_works), by the units over the base (te_pa_wk_in_units, te_pa_wk_out_units), re-applied monthly from te_pa_wk_monthly alone.
 te_pa_wk_hq_input = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
-	goods_input_construction_add = 1
+	goods_input_construction_mult = 1
 }
 te_pa_wk_hq_output = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
-	goods_output_works_investment_add = 1
+	goods_output_works_investment_mult = 1
 }
 
 # On a country, from te_pa_late_country_end only (te_pa_late_effects.txt; the late-era holdings design): the strongest

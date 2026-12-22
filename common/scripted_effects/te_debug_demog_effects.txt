@@ -847,7 +847,12 @@ te_debug_demog_cause_deaths_selfcheck = {
 #      what is left of the engine's own change once its births and deaths are counted, so a skipped tenfold year is
 #      one whose births made up a quarter of the rise at most, and a runaway of births still trips. The signs after
 #      it still read the state
-#   4  life expectancy under te_demog_k_rate_guard_e0, 5 (sane states: 26 or more)
+#   4  life expectancy under te_demog_k_rate_guard_e0, 5 (sane states: 26 or more), except in a famine or after a change
+#      of land (2026-12-22: 21 states tripped in the AI run of 1836-1900, none a runaway). A famine: severe starvation at
+#      te_demog_k_crisis_severe_min of the state's people or more, and no more people than last year (Lahej 1852, 88,203
+#      to 78,749); a starving state that grows is a runaway (Oklahoma, the turnover's first check) and still trips. A
+#      change of land: two provinces or more at this census or the last (te_dg_chk_land), whose window mixes two states'
+#      figures (Pegu 1842, a year after 1 province became 20). The skip spends nothing: the next census reads afresh
 #   5  the window this census measured ran with the deaths term at its floor (te_dg_ed_clamp_d 1: the census asked
 #      for fewer deaths than the floor allows) and its deaths, the uploaded minds counted (te_demog_cdr_all), came to
 #      under 5 per 1,000 with life expectancy under 60: the engine killed almost nobody where the model's own life table
@@ -869,13 +874,14 @@ te_debug_demog_cause_deaths_selfcheck = {
 #      most)
 #   7  the births term at its ceiling, te_demog_k_rate_births_ceiling, 10 (sane states: 4.05 at most)
 #   8  none of those, but the census's guards 1 to 3 cleared its terms this step (te_dg_rate_guard: a model rate below
-#      0, or a short life table in a state under 10,000 people)
+#      0, or a short life table in a state under 10,000 people, that one with sign 4's exceptions)
 # 4 to 7 only in a state of 10,000 people or more, and 3 only from 10,000. Under Full only: the census's terms move the
 # engine's rates only there. te_dg_chk_runaway keeps the code, so a state logs once a game, and te_dg_chk_runaway_year
 # the census year: a later save dates the trip after debug.log has rolled the line away.
 # The guards (#1476) share the bounds of 1, 2 and 4: where they hold, the census has cleared its terms
 # (the census's refresh of its terms), so 5 and 7 have no term to read, and the line prints the guard's code (te_dg_rate_guard) in
-# place of the terms. A state where guard 1, 2 or 3 holds always trips: they hold only in a state the census can't model.
+# place of the terms. A state where guard 1 or 3 holds always trips, and one where guard 2 does unless sign 4 stands aside: they
+# hold only in a state the census can't model.
 # The fourth guard (owner, 2026-11-19: known kills of a third or more of its people in the step's window) answers a known
 # event, a strike, not a model gone wrong, so alone it logs nothing and sets no code, and the state keeps its one line
 # for a runaway later; with another sign the line prints guard=4.
@@ -883,6 +889,20 @@ te_debug_demog_cause_deaths_selfcheck = {
 # census's locals: te_dg_prov_step is te_debug_demog_province_change's, set only when the state held a census before.
 # docs/testing/demographics-playtest.md, § Self-checks.
 te_debug_demog_runaway_selfcheck = {
+	# two provinces or more either way: a merge, a split or land taken. Sign 4 reads it at this census and the next, so
+	# it outlasts a year
+	if = {
+		limit = {
+			te_debug_demog_selfchecks_run = yes
+			te_demog_effects_run = yes
+			has_local_variable = te_dg_prov_step
+			OR = {
+				local_var:te_dg_prov_step >= 2
+				local_var:te_dg_prov_step <= -2
+			}
+		}
+		set_variable = { name = te_dg_chk_land value = 1 days = 400 }
+	}
 	if = {
 		limit = {
 			te_debug_demog_selfchecks_run = yes
@@ -941,6 +961,21 @@ te_debug_demog_runaway_selfcheck = {
 				add = { value = var:te_dg_land_net divide = { value = local_var:te_dg_rw_rise min = 1 } }
 			}
 		}
+		# sign 4's exceptions: a famine in a state that isn't growing, or a change of land at this census or the last
+		set_local_variable = { name = te_dg_rw_short_ok value = 0 }
+		if = {
+			limit = {
+				OR = {
+					has_variable = te_dg_chk_land
+					AND = {
+						local_var:te_dg_rw_rise <= 0
+						has_variable = te_dg_sev_share
+						var:te_dg_sev_share >= te_demog_k_crisis_severe_min
+					}
+				}
+			}
+			set_local_variable = { name = te_dg_rw_short_ok value = 1 }
+		}
 		set_local_variable = { name = te_dg_rw_why value = 0 }
 		if = {
 			limit = { var:te_dg_walk_pop < 0 }
@@ -970,7 +1005,10 @@ te_debug_demog_runaway_selfcheck = {
 		else_if = {
 			limit = { var:te_dg_walk_pop >= 10000 }
 			if = {
-				limit = { var:te_dg_e0 < te_demog_k_rate_guard_e0 }
+				limit = {
+					var:te_dg_e0 < te_demog_k_rate_guard_e0
+					local_var:te_dg_rw_short_ok = 0
+				}
 				set_local_variable = { name = te_dg_rw_why value = 4 }
 			}
 			else_if = {
@@ -1013,6 +1051,12 @@ te_debug_demog_runaway_selfcheck = {
 				local_var:te_dg_rw_why = 0
 				has_variable = te_dg_rate_guard
 				var:te_dg_rate_guard < 4
+				NOT = {
+					AND = {
+						var:te_dg_rate_guard = 2
+						local_var:te_dg_rw_short_ok = 1
+					}
+				}
 			}
 			set_local_variable = { name = te_dg_rw_why value = 8 }
 		}

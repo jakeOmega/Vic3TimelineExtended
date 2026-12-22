@@ -1,0 +1,9 @@
+﻿# Private Actors' Build Works: the group whose method carries the base goods lines a works' monthly modifiers scale
+# (common/production_methods/te_pa_works_pms.txt). Every company's headquarters is made from this template. The
+# file sorts before the carbon capture injects, which add their groups last (test_building_list_order.py). The
+# regional headquarters has none: a works' purchase sits on the firm's own headquarters.
+INJECT:building_company_headquarter = {
+	production_method_groups = {
+		pmg_te_pa_works
+	}
+}

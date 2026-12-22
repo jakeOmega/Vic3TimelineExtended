@@ -1359,6 +1359,33 @@ fix_incompatible_laws = {
 	}
 }
 
+# Scope: a country, monthly (te_navy_model_backfill_on_action). Navy Model is
+# the one vanilla group with an enable gate (a coastal state), and the engine
+# puts no law in force when the gate opens or a country is made mid-game: in
+# the AI run of 2026-12-22 Makran, made again about November 1847 on the coast
+# of Baluchistan, held none until 1852, and error.log took 3,408 lines of
+# "This Law group lawgroup_navy_model has no active law for some reason" while
+# it enacted Professional Navy (#2211). Merchant Navy is the group's first law,
+# needs no technology, and is what the engine gives a coastal country at the
+# start. A new law in the group must join the list
+# (test_navy_model_backfill.py).
+te_navy_model_backfill = {
+	if = {
+		limit = {
+			NOR = {
+				has_law = law_type:law_merchant_navy
+				has_law = law_type:law_jeune_ecole
+				has_law = law_type:law_professional_navy
+				has_law = law_type:law_diplomatic_navy
+				has_law = law_type:law_littoral_defense
+				has_law = law_type:law_auxiliary_fleet
+			}
+			any_scope_state = { is_coastal = yes }
+		}
+		activate_law = law_type:law_merchant_navy
+	}
+}
+
 # Self-check (#1852): does a law script puts in place ever land in a country
 # the engine is still building? It builds a revolution's country law by law,
 # each firing on_law_activated, and a group it hasn't reached yet still holds
