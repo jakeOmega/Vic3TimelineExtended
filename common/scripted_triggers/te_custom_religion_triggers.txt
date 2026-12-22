@@ -23,6 +23,7 @@ te_cr_preaching = {
 		var:current_stage = 6
 		var:current_stage = 2
 		var:current_stage = 3
+		var:current_stage = 8
 	}
 }
 
@@ -199,4 +200,39 @@ te_cr_stands_settled = {
 	country_has_any_custom_religion = yes
 	has_variable = te_cr_result
 	var:te_cr_result = $RESULT$
+}
+
+te_cr_property_is = {
+	has_variable = te_cr_property
+	var:te_cr_property = $N$
+}
+
+# Any country: it could speak for the old faith. scope:te_cr_old_faith_scope and ROOT,
+# the founder, are set.
+te_cr_can_protect = {
+	NOT = { this = ROOT }
+	NOT = { is_country_type = decentralized }
+	country_has_state_religion = scope:te_cr_old_faith_scope
+	OR = {
+		has_law = law_type:law_state_religion
+		has_law = law_type:law_theocracy
+	}
+}
+
+# The founder: its protector still exists and still keeps the old faith.
+te_cr_protector_stands = {
+	has_variable = te_cr_protector
+	has_variable = te_cr_old_faith
+	exists = var:te_cr_protector
+	var:te_cr_protector ?= { religion = ROOT.var:te_cr_old_faith }
+}
+
+te_cr_in_bloc_of_old_faith = {
+	is_in_power_bloc = yes
+	is_power_bloc_leader = no
+	has_variable = te_cr_old_faith
+	power_bloc ?= {
+		has_identity = identity:identity_religious
+		power_bloc_leader = { religion = ROOT.var:te_cr_old_faith }
+	}
 }

@@ -55,7 +55,7 @@ class FrameTest(unittest.TestCase):
         # the header, then what goes before the gate (Banking's readout), then the gate
         blocks = [name for kind, name, _ in top if kind == "block"]
         # the Country the sections read (MountContextTest), then the header
-        self.assertEqual(blocks, ["tab_country", "tab_header", "tab_before_gate"])
+        self.assertEqual(blocks, ["tab_anchor", "tab_country", "tab_header", "tab_before_gate"])
         widgets = [(name, text) for kind, name, text in top if kind == "widget"]
         self.assertEqual([name for name, _ in widgets], ["flowcontainer"])
         names = [name for _, name, _ in top]
@@ -81,8 +81,9 @@ class FrameTest(unittest.TestCase):
         # the layout the window's tabs had inline (no visible change): spacing
         # between the header and the gate, none in the gate, the column's own
         props = lambda items: {(name, text) for kind, name, text in items if kind == "property"}  # noqa: E731
-        self.assertLessEqual({("direction", "vertical"), ("parentanchor", "hcenter"), ("ignoreinvisible", "yes"),
-                              ("spacing", "10")}, props(top))
+        anchor = [text for kind, name, text in top if name == "tab_anchor"][0]
+        self.assertEqual(anchor.strip(), "parentanchor = hcenter")   # the Space Race's stacked frames empty it
+        self.assertLessEqual({("direction", "vertical"), ("ignoreinvisible", "yes"), ("spacing", "10")}, props(top))
         self.assertLessEqual({("direction", "vertical"), ("parentanchor", "hcenter"), ("ignoreinvisible", "yes")},
                              props(gate))
         self.assertNotIn("spacing", {name for name, _ in props(gate)})
@@ -122,13 +123,6 @@ ANCHORED_SECTIONS = {
     "te_tax_light_section", "te_tax_politics_section", "te_un_sec_assembly",
     "te_un_sec_auth_history",
 }
-# The Space Race's sections still to be flowed (#2040).
-ANCHORED_SPACE_RACE = {
-    "te_sr_sec_colonies", "te_sr_sec_colonies_brief", "te_sr_sec_colony_fleets",
-    "te_sr_sec_control", "te_sr_sec_orbit", "te_sr_sec_powers",
-    "te_sr_sec_rivals", "te_sr_sec_solar_system", "te_sr_sec_space_command",
-    "te_sr_sec_space_fleets",
-}
 
 
 class FlowedSectionTest(unittest.TestCase):
@@ -144,8 +138,18 @@ class FlowedSectionTest(unittest.TestCase):
             for m in re.finditer(r"^\ttype (te_\w+_sec_\w+|te_\w+_section) = flowcontainer \{\n(.*?)^\t\}", text, re.M | re.S):
                 if re.search(r"^\t\tparentanchor", m.group(2), re.M):
                     anchored.add(m.group(1))
-        self.assertEqual(anchored, ANCHORED_SECTIONS | ANCHORED_SPACE_RACE,
+        self.assertEqual(anchored, ANCHORED_SECTIONS,
                          "give a new section minimumsize = { 520 -1 } and no parentanchor; take a flowed one off the list")
+
+    def test_the_space_race_s_stacked_frames_flow(self):
+        """Several milestones can run at once, a frame each: none is anchored, nor
+        the player's own part under each overview."""
+        text = _strip_comments(_read(os.path.join(REPO, "gui", "te_systems_window_generated.gui")))
+        frames = _type_body(text, "te_sr_window_milestones").split("te_system_tab_frame = {")[1:]
+        self.assertGreater(len(frames), 1)
+        for frame in frames:
+            self.assertIn('blockoverride "tab_anchor" {}', frame)
+            self.assertRegex(frame, r"using = te_own_country_only\s*minimumsize = \{ 520 -1 \}")
 
 
 # The window's journal-entry, seabed, power grids and private actors tabs, as the frame's blocks fill them:
@@ -262,13 +266,19 @@ class BodyTest(unittest.TestCase):
         self.assertEqual(parts[0], ("widget", "te_sr_window_milestones", ""))
         for (_, _, part), name, spacing, sections in (
                 (parts[1], "te_systems_window_space_race_summary", "4", ["te_sr_sec_powers", "te_sr_sec_orbit"]),):
+            # The root flows under the milestones as they grow, as wide as their
+            # headers (#2040), with the sections' column centered in it.
             with self.subTest(part=name):
                 own = dict((n, v) for kind, n, v in _children(part) if kind == "property")
                 self.assertEqual(own["name"], f'"{name}"')
                 self.assertEqual(own["visible"], f'"[{_gate("te_window_space_race_tab_sgui").replace("GetPlayer.MakeScope", "Country.MakeScope")}]"')
-                self.assertEqual(own["minimumsize"], "{ 520 -1 }")
-                self.assertEqual(own.get("spacing"), spacing)
-                self.assertEqual([n for kind, n, _ in _children(part) if kind != "property" or n.startswith("te_")],
+                self.assertEqual(own["minimumsize"], "{ 554 -1 }")
+                self.assertNotIn("parentanchor", own)
+                (column,) = [value for kind, _, value in _children(part) if kind == "widget"]
+                inner = dict((n, v) for kind, n, v in _children(column) if kind == "property")
+                self.assertEqual((inner["minimumsize"], inner["parentanchor"]), ("{ 520 -1 }", "hcenter"))
+                self.assertEqual(inner.get("spacing"), spacing)
+                self.assertEqual([n for kind, n, _ in _children(column) if kind != "property" or n.startswith("te_")],
                                  sections)
                 self.assertNotIn("JournalEntry", part)
 
