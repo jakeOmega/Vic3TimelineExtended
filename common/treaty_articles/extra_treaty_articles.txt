@@ -1838,6 +1838,21 @@ nuclear_disarmament = {  # REVIEWED 2026-11-03 (involvement): an imposed restric
 			limit = { scope:withdrawing_country = scope:article.source_country }
 			scope:withdrawing_country = {
 				un_dossier_record = { RECORD = nuclear POINTS = un_dos_points_npt_breach }
+				# Vanilla's infamy for breaking a treaty, which each article
+				# charges for itself (04_take_on_debt.txt): 1 a year left of
+				# the binding period, at least 5 and at most 20.
+				change_infamy = {
+					value = {
+						add = 1
+						multiply = {
+							value = scope:treaty_options.remaining_binding_period
+							min = 365
+							divide = 365
+						}
+						max = 20
+						min = 5
+					}
+				}
 			}
 		}
 	}

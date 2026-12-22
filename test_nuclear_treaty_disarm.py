@@ -76,6 +76,17 @@ class TreatyDisarm(unittest.TestCase):
         broken = block(self.article, "on_break")
         self.assertIn("scope:withdrawing_country = scope:article.source_country", broken)
         self.assertIn("RECORD = nuclear", broken)
+        # Each article charges its own infamy; the engine adds none.
+        self.assertIn("change_infamy", broken)
+        self.assertIn("scope:treaty_options.remaining_binding_period", broken)
+
+    def test_what_is_left_goes_back_into_service(self):
+        """The treaty gone, the step only ends the count, and the entry gives Nuclear Power back."""
+        stop = self.step[:self.step.index("nd_treaty_disarm_now")]
+        self.assertNotIn("name = nuclear_weapon_stockpile", stop)
+        pulse = read("common/journal_entries/je_nuclear_program.txt")
+        self.assertRegex(pulse, r"var:nuclear_weapon_stockpile >= 1\s+NOT = \{ has_modifier = nuclear_power \}\s+"
+                                r"\}\s+add_modifier = \{ name = nuclear_power \}")
 
 
 if __name__ == "__main__":
