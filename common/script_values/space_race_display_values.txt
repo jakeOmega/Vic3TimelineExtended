@@ -1410,7 +1410,7 @@ sr_disp_ebase_next_past = {
 	value = 0
 	# The index is -1 past the room, 0 to 40 for a place: 1, else 0.
 	if = { limit = { has_variable = sr_ebase_next_place } value = { value = var:sr_ebase_next_place multiply = -1 min = 0 max = 1 } }
-	if = { limit = { sr_ebase_queued_levels >= sr_ebase_room_total } value = 1 }
+	if = { limit = { sr_ebase_queued_levels >= sr_disp_ebase_room } value = 1 }
 }
 sr_disp_ebase_next_profit = {
 	value = 0
