@@ -115,7 +115,7 @@ def _state(vanilla_text, mod_text):
     root = Path(tmp.name)
     for side, text in (("game", vanilla_text), ("mod", mod_text)):
         (root / side / "common" / "parties").mkdir(parents=True)
-        (root / side / "common" / "parties" / "00_parties.txt").write_text(text, encoding="utf-8")
+        (root / side / "common" / "parties" / ("00_parties.txt" if side == "game" else "zz_mod_parties.txt")).write_text(text, encoding="utf-8")
     state = ModState({"Parties": str(root / "game" / "common" / "parties")},
                      {"Parties": str(root / "mod" / "common" / "parties")})
     return tmp, root, state
@@ -123,10 +123,9 @@ def _state(vanilla_text, mod_text):
 
 def _committed_state():
     """The committed vanilla snapshot's parties under the mod's own files."""
-    with open(REPO / "vanilla_parsed" / "common" / "parties.json", encoding="utf-8") as file:
-        vanilla = vanilla_parsed.decode(json.load(file))
+    vanilla = vanilla_parsed.load_tables(("Parties",), str(REPO / "vanilla_parsed"))
     mod_dirs = {"Parties": str(REPO / "common" / "parties")}
-    return ModState({"Parties": "/nonexistent"}, mod_dirs, vanilla_data={"Parties": vanilla}), mod_dirs
+    return ModState({"Parties": "/nonexistent"}, mod_dirs, vanilla_data=vanilla), mod_dirs
 
 
 class RegistrationTests(unittest.TestCase):
@@ -290,7 +289,7 @@ class PartiesEndpointTests(unittest.TestCase):
         self.assertEqual(list(rows), ["example_party", "mod_party", "vanilla_only_party"])
         self.assertEqual({k: r["source"] for k, r in rows.items()},
                          {"example_party": "both", "mod_party": "mod", "vanilla_only_party": "vanilla"})
-        inject = {"source": "mod", "file": "common/parties/00_parties.txt", "directive": "INJECT"}
+        inject = {"source": "mod", "file": "common/parties/zz_mod_parties.txt", "directive": "INJECT"}
         self.assertEqual(rows["example_party"]["files"],
                          [{"source": "vanilla", "file": "common/parties/00_parties.txt"}, inject])
         self.assertEqual(rows["example_party"]["join_weight_file"], inject)
@@ -344,7 +343,7 @@ class PartiesEndpointTests(unittest.TestCase):
             "\t}\n}\n"))
         row = self.rows()["example_party"]
         self.assertEqual(row["join_weight_file"],
-                         {"source": "mod", "file": "common/parties/00_parties.txt", "directive": "INJECT"})
+                         {"source": "mod", "file": "common/parties/zz_mod_parties.txt", "directive": "INJECT"})
         self.assertEqual((row["terms_order"], row["join_weight_terms"]), ("source", ["a", "b", "c"]))
 
     def test_no_carrier_when_no_file_reproduces_the_field(self):
@@ -453,7 +452,7 @@ class PartyIconTests(unittest.TestCase):
                          ("green_party", "icon", AGRARIANS, "borrowed_vanilla"))
         self.assertEqual(entry["shared_with"], ["agrarian_party"])
         self.assertEqual((entry["file"], entry["line"]),
-                         (os.path.join("common", "parties", "00_parties.txt"), 4))
+                         (os.path.join("common", "parties", "zz_mod_parties.txt"), 4))
 
     def test_duplicate_images_clusters_the_mod_party_with_its_donor(self):
         report = mss._find_duplicate_images(types=["Parties"], allowlist={},

@@ -222,15 +222,14 @@ class AiShipCategoryTests(_Case):
         self.assertEqual(result.flags, [])
         self.assertEqual(result.ship_types_checked, 1)
 
-    def test_an_inject_ahead_of_the_definition_supplies_nothing(self):
-        """The definition that follows replaces what the `INJECT:` made."""
+    def test_an_inject_ahead_of_the_definition_supplies_the_category(self):
+        """The engine reads every plain definition before any `INJECT:`, wherever the two are written (#1191)."""
         tree = self.tree(ship_types="""
             INJECT:ship_type_cutter = {
                 ai_ship_category = ai_ship_category_screens
             }
         """ + self._NO_CATEGORY)
-        (flag,) = tree.audit().flags
-        self.assertEqual((flag.kind, flag.name, flag.line), ("missing_ai_category", "ship_type_cutter", 6))
+        self.assertEqual(tree.audit().flags, [])
 
     def test_a_category_written_twice_is_judged_at_each_value(self):
         tree = self.tree(ship_types=_SHIP_TYPES.replace(

@@ -1088,14 +1088,18 @@ class LayeredStateTests(unittest.TestCase):
         self.assertEqual(e["definitions"][0]["file"], "game/common/script_values/00_values.txt")
 
     def test_server_merge_that_differs_from_the_model_is_flagged(self):
-        # Our bare law_rebare sorts after vanilla's file: the engine drops
-        # it, ModState keeps it.
-        e = self.entry("Laws", "law_rebare")
+        # Our bare law_rebare sorts after vanilla's file: the engine drops it,
+        # and so does ModState. Hand the build a server that kept it.
+        self.assertTrue(self.entry("Laws", "law_rebare")["server_matches_model"])
+        ms = fake_layer_mod_state(self.game, self.ours_root)
+        ms.get_data("Laws")["law_rebare"] = ("=", {"group": ("=", "lawgroup_ours")})
+        state = self.ems.build(ms, self.theirs_root, self.ours_root, vanilla=self.vanilla)
+        e = state.entity("Laws", "law_rebare")
         self.assertFalse(e["server_matches_model"])
         self.assertEqual(e["server_value"][1]["group"], ["=", "lawgroup_ours"])
         self.assertEqual(e["value"][1]["group"], ["=", "lawgroup_x"])
         self.assertEqual(e["model_without_them"][0][1]["group"], ["=", "lawgroup_x"])
-        laws = next(t for t in self.state.summary()["entity_types"] if t["entity_type"] == "Laws")
+        laws = next(t for t in state.summary()["entity_types"] if t["entity_type"] == "Laws")
         self.assertEqual(laws["server_differs_from_model"], ["law_rebare"])
 
     def test_a_file_that_does_not_parse(self):
@@ -1189,7 +1193,7 @@ class LayeredStateTests(unittest.TestCase):
         s = state.summary()
         self.assertEqual([r["file"] for r in s["replaced_vanilla_files"]],
                          ["game/common/decrees/00_decrees.txt"])
-        self.assertIn("snapshot manifest", s["scope"])
+        self.assertIn("the snapshot doesn't say which", s["scope"])
         # decree_v sat in that file; the snapshot can't say so, so the key
         # isn't recomputed, and its entry carries the caveat.
         e = state.entity("Decrees", "decree_v")
