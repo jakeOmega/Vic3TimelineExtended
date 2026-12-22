@@ -1408,7 +1408,7 @@ class TestReviewFixes2b(unittest.TestCase):
         taken = entry.index("nd_treaty_disarm_begin = yes")
         self.assertLess(entry.index("nd_delivery_remove_legs = yes"), taken)
         self.assertGreater(entry.index("nd_reach_refresh = yes"), taken)
-        # nd_is_armed reads the variable, so the rebuild sees the zero at once.
+        # An arsenal of nothing is no arsenal.
         self.assertIn("var:nuclear_weapon_stockpile >= 1",
                       squash(block(strip_comments(read(DETERRENCE_TRIGGERS)), "nd_is_armed")))
 
