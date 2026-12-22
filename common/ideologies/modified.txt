@@ -2225,6 +2225,8 @@ REPLACE:ideology_populist = {
 		law_free_trade = disapprove
 	}
 	lawgroup_migration = {
+		law_national_quotas = approve
+		law_border_inspection = neutral
 		law_selective_immigration = neutral
 		law_guest_workers = disapprove
 		law_migration_controls = approve
@@ -6752,6 +6754,8 @@ REPLACE:ideology_individualist = {
 		law_old_age_pension = strongly_disapprove
 	}
 	lawgroup_migration = {
+		law_national_quotas = disapprove
+		law_border_inspection = neutral
 		law_selective_immigration = neutral
 		law_guest_workers = approve
 		law_no_migration_controls = approve
@@ -6777,6 +6781,8 @@ REPLACE:ideology_proletarian = {
 		law_closed_borders = neutral
 		law_guest_workers = disapprove
 		law_selective_immigration = neutral
+		law_border_inspection = neutral
+		law_national_quotas = neutral
 	}
 	lawgroup_frontier_ai_control = {
 		law_no_frontier_ai_policy = neutral
@@ -7946,6 +7952,8 @@ REPLACE:ideology_plutocratic = {
 		law_closed_borders = neutral
 		law_guest_workers = approve
 		law_selective_immigration = approve
+		law_border_inspection = neutral
+		law_national_quotas = disapprove
 	}
 	lawgroup_frontier_ai_control = {
 		law_no_frontier_ai_policy = neutral
@@ -8617,6 +8625,8 @@ REPLACE:ideology_humanitarian = {
 		law_womens_suffrage = approve
 	}
 	lawgroup_migration = {
+		law_national_quotas = strongly_disapprove
+		law_border_inspection = neutral
 		law_selective_immigration = neutral
 		law_guest_workers = disapprove
 		law_closed_borders = strongly_disapprove
@@ -9361,6 +9371,8 @@ REPLACE:ideology_reactionary = {
 		law_multicultural = disapprove
 	}
 	lawgroup_migration = {
+		law_national_quotas = strongly_approve
+		law_border_inspection = neutral
 		law_selective_immigration = neutral
 		law_guest_workers = disapprove
 		law_closed_borders = approve
@@ -13363,6 +13375,8 @@ REPLACE:ideology_ethno_nationalist = {
 		law_subjecthood = strongly_disapprove
 	}
 	lawgroup_migration = {
+		law_national_quotas = strongly_approve
+		law_border_inspection = neutral
 		law_selective_immigration = disapprove
 		law_guest_workers = strongly_disapprove
 		law_migration_controls = strongly_approve
@@ -13802,6 +13816,8 @@ REPLACE:ideology_isolationist = {
 		law_colonial_exploitation = disapprove
 	}
 	lawgroup_migration = {
+		law_national_quotas = approve
+		law_border_inspection = neutral
 		law_selective_immigration = neutral
 		law_guest_workers = disapprove
 		law_closed_borders = strongly_approve
@@ -17085,6 +17101,8 @@ REPLACE:ideology_reactionary_movement = {
 		law_multicultural = disapprove
 	}
 	lawgroup_migration = {
+		law_national_quotas = strongly_approve
+		law_border_inspection = neutral
 		law_selective_immigration = neutral
 		law_guest_workers = disapprove
 		law_closed_borders = approve
@@ -17291,6 +17309,8 @@ REPLACE:ideology_ethno_nationalist_movement = {
 		law_subjecthood = strongly_disapprove
 	}
 	lawgroup_migration = {
+		law_national_quotas = strongly_approve
+		law_border_inspection = neutral
 		law_selective_immigration = disapprove
 		law_guest_workers = strongly_disapprove
 		law_migration_controls = strongly_approve
@@ -18168,6 +18188,8 @@ REPLACE:ideology_meiji_restorationist_movement_shojoi = {
 		law_isolationism = approve
 	}
 	lawgroup_migration = {
+		law_national_quotas = disapprove
+		law_border_inspection = strongly_disapprove
 		law_selective_immigration = disapprove
 		law_guest_workers = strongly_disapprove
 		law_closed_borders = approve
@@ -18225,6 +18247,8 @@ REPLACE:ideology_mitogaku = {
 		law_no_schools = disapprove
 	}
 	lawgroup_migration = {
+		law_national_quotas = neutral
+		law_border_inspection = disapprove
 		law_selective_immigration = disapprove
 		law_guest_workers = disapprove
 		law_closed_borders = approve
@@ -18365,6 +18389,8 @@ REPLACE:ideology_shojoi = {
 		law_isolationism = approve
 	}
 	lawgroup_migration = {
+		law_national_quotas = disapprove
+		law_border_inspection = strongly_disapprove
 		law_selective_immigration = disapprove
 		law_guest_workers = strongly_disapprove
 		law_closed_borders = approve
@@ -20808,6 +20834,8 @@ REPLACE:ideology_rangaku = {
 		law_free_trade = approve
 	}
 	lawgroup_migration = {
+		law_national_quotas = neutral
+		law_border_inspection = approve
 		law_selective_immigration = approve
 		law_guest_workers = neutral
 		law_closed_borders = disapprove
@@ -20825,6 +20853,8 @@ REPLACE:ideology_technocratic = {
 		law_closed_borders = neutral
 		law_guest_workers = neutral
 		law_selective_immigration = approve
+		law_border_inspection = neutral
+		law_national_quotas = neutral
 	}
 	lawgroup_frontier_ai_control = {
 		law_no_frontier_ai_policy = neutral
@@ -21732,6 +21762,8 @@ REPLACE:ideology_malthusian = {
 		law_old_age_pension = strongly_disapprove
 	}
 	lawgroup_migration = {
+		law_national_quotas = disapprove
+		law_border_inspection = neutral
 		law_selective_immigration = neutral
 		law_guest_workers = approve
 		law_no_migration_controls = approve
@@ -21857,6 +21889,8 @@ REPLACE:ideology_sovereignist = {
 		law_protected_speech = strongly_approve
 	}
 	lawgroup_migration = {
+		law_national_quotas = strongly_approve
+		law_border_inspection = neutral
 		law_selective_immigration = neutral
 		law_guest_workers = disapprove
 		law_closed_borders = approve
@@ -21891,6 +21925,8 @@ REPLACE:ideology_sovereignist_leader = {
 		law_protected_speech = strongly_approve
 	}
 	lawgroup_migration = {
+		law_national_quotas = strongly_approve
+		law_border_inspection = neutral
 		law_selective_immigration = neutral
 		law_guest_workers = disapprove
 		law_closed_borders = approve
@@ -21996,6 +22032,8 @@ REPLACE:ideology_sovereignist_movement = {
 		law_protected_speech = strongly_approve
 	}
 	lawgroup_migration = {
+		law_national_quotas = strongly_approve
+		law_border_inspection = neutral
 		law_selective_immigration = neutral
 		law_guest_workers = disapprove
 		law_closed_borders = approve
@@ -22406,6 +22444,8 @@ REPLACE:ideology_defensist = {
 		law_factory_councils = neutral
 	}
 	lawgroup_migration = {
+		law_national_quotas = approve
+		law_border_inspection = neutral
 		law_selective_immigration = neutral
 		law_guest_workers = disapprove
 		law_migration_controls = neutral
@@ -22549,6 +22589,8 @@ REPLACE:ideology_internationalist = {
 		law_frontier_colonization = disapprove
 	}
 	lawgroup_migration = {
+		law_national_quotas = disapprove
+		law_border_inspection = approve
 		law_selective_immigration = approve
 		law_guest_workers = neutral
 		law_migration_controls = neutral
@@ -22686,6 +22728,8 @@ REPLACE:ideology_universalist = {
 		law_womens_suffrage = neutral
 	}
 	lawgroup_migration = {
+		law_national_quotas = strongly_disapprove
+		law_border_inspection = neutral
 		law_selective_immigration = approve
 		law_guest_workers = neutral
 		law_migration_controls = disapprove
@@ -22734,6 +22778,8 @@ REPLACE:ideology_universalist_modern = {
 		law_womens_suffrage = approve
 	}
 	lawgroup_migration = {
+		law_national_quotas = strongly_disapprove
+		law_border_inspection = neutral
 		law_selective_immigration = approve
 		law_guest_workers = neutral
 		law_migration_controls = disapprove

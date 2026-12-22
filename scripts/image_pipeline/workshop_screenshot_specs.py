@@ -56,7 +56,7 @@ A frame never stands without a caption: 01 was tried with its four frames alone,
 the owner's answer is quoted under the callout keys.
 
 Counts in the text were recounted from the mod files on 2026-12-02 (1.5.0): 191 technologies
-in eras VI to XIII; 166 laws, 16 of them in base-game groups (the first count, 165,
+in eras VI to XIII; 170 laws, 20 of them in base-game groups (the first count, 165,
 missed law_post-scarcity, whose key has a hyphen), and 39 new law groups; 1,077
 visible events outside the debug files (1,058 at 1.4.0); 93 landmarks seeded in 1836 (gm_seed_landmark,
 gm_landmark_effects.txt) and 50 buried sites (gm_arch_seed_site); 91 Map Room maps
@@ -215,7 +215,7 @@ SPECS['08_space_race'] = dict(
 
 SPECS['09_laws'] = dict(
     src='ws_09_laws.png', scale=0.55, u=1.05,
-    title='166 New Laws', subtitle='and 39 new law groups',
+    title='170 New Laws', subtitle='and 39 new law groups',
     callouts=[])
 
 SPECS['10_technology'] = dict(
