@@ -1403,6 +1403,17 @@
  decolonization_events.9.e:0 "Release them, but secure our interests."
  decolonization_events.9.f:0 "To the government, from the governor of [SCOPE.sState('unrest_colony').GetName]. I repeat my request of last month for more police. The meetings in the market towns have become marches, and the marches now go past my offices every evening. The people marching want the same rights in law as those we count as citizens. My police know the leaders by name and could arrest them tomorrow, but I would then need soldiers to hold the towns while they were tried. I ask the government to send either the police or an answer to the marchers' petition, which I enclose."
  decolonization_events.9.t:0 "Trouble in [SCOPE.sState('unrest_colony').GetName]"
+ decolonization_events.90.a:0 "Our soldiers will fight for us now, and for nobody else."
+ decolonization_events.90.b:0 "Tell our overlord's rivals what we have done, and ask for their help."
+ decolonization_events.90.c:0 "Write to them. We can still come to terms."
+ decolonization_events.90.d:0 "We were on [SCOPE.sCountry('decol_backstab_overlord').GetName]'s side in its quarrel with another power. We have left it, and turned on our [concept_overlord] while its attention is elsewhere. Our own officials have woken to a government with a different enemy from the day before, and they are asking what we want: to fight on alone, to look for friends, or to settle."
+ decolonization_events.90.f:0 "\"The order reached us after the evening meal. We were to stop taking instructions from their liaison officers and escort them to the edge of the camp. They were polite about it. One of them had eaten with us since the spring, and he shook hands with everyone at the table before he went. Then the captain took down the map that showed their positions as ours, and asked for a pencil, and we went over it again from the beginning.\""
+ decolonization_events.90.t:0 "The Other Side of the Map"
+ decolonization_events.91.a:0 "Find out what they want, and offer them most of it."
+ decolonization_events.91.b:0 "Make an example of them. The others are watching."
+ decolonization_events.91.d:0 "[SCOPE.sCountry('decol_backstab_subject').GetName] stood beside us in our quarrel with another power. It has left our side and turned on us instead. Its people were already asking why they should fight for their [concept_overlord], and our other subjects will take note of how we answer."
+ decolonization_events.91.f:0 "The liaison officers came back on foot, with their papers and one suitcase between them. The staff officer who took their report wrote down what they had seen: the camp calm, the orders already printed, the maps redrawn the same evening. Asked when it had been decided, the senior of the three said that nobody had told them, but that the invitations to dinner had stopped a month before. The staff officer added that to the report and asked for the dates."
+ decolonization_events.91.t:0 "An Ally Walks Out"
 
 #
 # DRUGS_SHORTAGE

@@ -6674,3 +6674,190 @@ decolonization_events.80 = {
 		decol_offer_clear = yes
 	}
 }
+
+# Events 90 and 91: a subject turned on its overlord while fighting beside it
+# (decol_subject_backstab, decolonization_backstab_on_actions.txt; #287).
+# scope:decol_backstab_subject, scope:decol_backstab_overlord. The two answer
+# separately: neither reads the other's choice.
+
+# Event 90: to the subject.
+decolonization_events.90 = {
+	type = country_event
+	placement = root
+
+	event_image = { texture = "gfx/event_pictures/colonial_resistance_fighters.dds" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+
+	title = decolonization_events.90.t
+	desc = decolonization_events.90.d
+	flavor = decolonization_events.90.f
+
+	duration = 3
+
+	trigger = {
+		exists = scope:decol_backstab_overlord
+		is_subject_of = scope:decol_backstab_overlord
+	}
+
+	# Fight for ourselves: a firmer army, and less to go back to.
+	option = {
+		name = decolonization_events.90.a
+		default_option = yes
+		add_liberty_desire = 15
+		add_modifier = {
+			name = decol_backstab_resolve_modifier
+			days = normal_modifier_time
+			is_decaying = yes
+		}
+		change_relations = { country = scope:decol_backstab_overlord value = -20 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ai_chance = {
+			base = 3
+			# Its AI's attitude: a player's country has none to read.
+			modifier = {
+				trigger = { is_ai = yes attitude_towards_overlord = rebellious }
+				add = 4
+			}
+			modifier = {
+				trigger = { is_ai = yes attitude_towards_overlord = defiant }
+				add = 2
+			}
+		}
+	}
+
+	# Put our case to the overlord's rivals.
+	option = {
+		name = decolonization_events.90.b
+		add_modifier = {
+			name = decol_backstab_appeal_modifier
+			days = normal_modifier_time
+			is_decaying = yes
+		}
+		scope:decol_backstab_overlord = {
+			every_rival_country = {
+				limit = { NOT = { this = scope:decol_backstab_subject } }
+				change_relations = { country = scope:decol_backstab_subject value = 20 }
+			}
+		}
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = {
+			base = 2
+			modifier = {
+				trigger = { scope:decol_backstab_overlord = { any_rival_country = { NOT = { this = scope:decol_backstab_subject } } } }
+				add = 2
+			}
+		}
+	}
+
+	# Leave the door open.
+	option = {
+		name = decolonization_events.90.c
+		add_liberty_desire = -15
+		change_relations = { country = scope:decol_backstab_overlord value = 15 }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = {
+			base = 1
+			modifier = {
+				trigger = { ruler_is_cautious = yes }
+				add = 2
+			}
+			modifier = {
+				trigger = { is_ai = yes attitude_towards_overlord = rebellious }
+				factor = 0
+			}
+		}
+	}
+}
+
+# Event 91: to the overlord.
+decolonization_events.91 = {
+	type = country_event
+	placement = root
+
+	event_image = { texture = "gfx/event_pictures/post_colonial_tensions.dds" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+
+	title = decolonization_events.91.t
+	desc = decolonization_events.91.d
+	flavor = decolonization_events.91.f
+
+	duration = 3
+
+	trigger = {
+		scope:decol_backstab_subject ?= { is_subject_of = root }
+	}
+
+	# Offer autonomy. The other subjects see what walking out earned.
+	option = {
+		name = decolonization_events.91.a
+		default_option = yes
+		add_modifier = {
+			name = decolonization_negotiations_modifier
+			days = normal_modifier_time
+			is_decaying = yes
+		}
+		save_scope_as = decol_colonial_power
+		scope:decol_backstab_subject = {
+			add_liberty_desire = -20
+			post_notification = colonial_negotiations_started_notice
+		}
+		every_direct_subject = {
+			limit = { NOT = { this = scope:decol_backstab_subject } }
+			add_liberty_desire = 5
+		}
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = {
+			base = 3
+			# Already at war with somebody else.
+			modifier = {
+				trigger = { is_at_war = yes }
+				add = 2
+			}
+			modifier = {
+				trigger = { ruler_is_cautious = yes }
+				add = 2
+			}
+		}
+	}
+
+	# Make an example of it.
+	option = {
+		name = decolonization_events.91.b
+		add_modifier = {
+			name = colonial_crackdown_modifier
+			days = normal_modifier_time
+			is_decaying = yes
+		}
+		save_scope_as = decol_colonial_power
+		scope:decol_backstab_subject = {
+			add_liberty_desire = 20
+			post_notification = colonial_crackdown_begun_notice
+		}
+		every_direct_subject = {
+			limit = { NOT = { this = scope:decol_backstab_subject } }
+			add_liberty_desire = -10
+		}
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = {
+			base = 2
+			modifier = {
+				trigger = { ruler_is_aggressive = yes }
+				add = 3
+			}
+			modifier = {
+				trigger = { any_direct_subject = { count >= 4 } }
+				add = 1
+			}
+		}
+	}
+}
