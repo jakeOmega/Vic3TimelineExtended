@@ -1027,6 +1027,7 @@ FLIGHT_NEAR_SHARE = 2 / 3         # of them to neighboring countries first; whoe
 FLIGHT_ROOM = 0.02                # a country's yearly room for them, of its people, x its Refugee Intake
 FLIGHT_GROUP_MIN = 500            # a culture's group to one host: fewer stay where they are
 FLIGHT_POP_MIN = 100              # one pop's move, so a flight makes few small pops
+FLIGHT_BAR_EASE = 20              # acceptance a refugee needs less than a migrant (owner, 2026-12-22)
 FLIGHT_BAR_LEVEL = 5              # acceptance a Ministry of Refugee Affairs level takes off what a refugee needs
 # ---- The residual's booking keeps the structure plausible (migrant booking, 2026-10-12) ---------------------------
 # docs/testing/demographics-migrant-booking-2026-10-12.md. The residual is the engine's own migration (its per-state

@@ -310,7 +310,7 @@ class TestExpulsions(unittest.TestCase):
 class _Place:
     """A country or a state of _FlightEngine: its variables, its people (culture -> [(pop type, size)]) and its reads."""
 
-    def __init__(self, owner=None, pops=None, near=(), wars=(), closed=False, bar=20, ministry=0, intake=0.0, pull=10.0,
+    def __init__(self, owner=None, pops=None, near=(), wars=(), closed=False, bar=40, ministry=0, intake=0.0, pull=10.0,
                  trouble=0.0, acceptance=50, primary=(), people=0.0):
         self.vars, self.owner, self.pops = {}, owner, pops or {}
         self.near, self.wars, self.closed, self.bar, self.ministry = near, wars, closed, bar, ministry
@@ -505,9 +505,15 @@ class TestFlight(unittest.TestCase):
                 self.assertNotIn("te_dg_rs_out", state.vars, "whoever nobody takes stays")
                 self.assertGreater(eng.fixtures["global_var:te_dg_rf_w_need"], 19.0)
 
+    def test_refugees_need_less_acceptance_than_migrants(self):
+        self.host(acceptance=40, bar=60)
+        self.assertEqual(self.flee()[2], {}, "40 isn't above 60 - 20")
+        self.countries[1].states[0].acceptance = 41
+        self.assertTrue(self.flee()[2])
+
     def test_a_ministry_level_lowers_the_bar(self):
         self.host(acceptance=15, ministry=1)
-        self.assertEqual(self.flee()[2], {}, "15 isn't above 20 - 5")
+        self.assertEqual(self.flee()[2], {}, "15 isn't above 40 - 20 - 5")
         self.countries[1].ministry = 2
         self.assertTrue(self.flee()[2])
 
@@ -547,6 +553,16 @@ class TestFlight(unittest.TestCase):
         self.assertEqual(eng.vars, {"te_dg_rf_out": 700.0}, "the step's own, last year's gone")
         eng.call("te_demog_rf_take")
         self.assertEqual(eng.vars, {}, "a seed takes twice")
+
+    def test_expulsions_come_after_the_census(self):
+        """state_population is a tick behind a move, so a census after the expulsions would count the expelled twice."""
+        hooked = []
+        for path in sorted((ROOT / "common" / "on_actions").glob("*.txt")):
+            text = _text(path)
+            for m in re.finditer(r"(?m)^on_yearly_pulse_state = \{\s*on_actions = \{([^}]*)\}", text):
+                hooked += re.sub(r"#[^\n]*", "", m.group(1)).split()
+        self.assertEqual(hooked.count("violent_hostility_on_action"), 1)
+        self.assertLess(hooked.index("te_demog_state_yearly_on_action"), hooked.index("violent_hostility_on_action"))
 
     def test_expulsions_choose_by_the_same_rule(self):
         body = _block(_text(EXTRA_EFFECTS), "trigger_mass_migration")

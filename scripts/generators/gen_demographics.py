@@ -2046,7 +2046,7 @@ def constants(o):
         "crisis_famine": P.CRISIS_FAMINE, "crisis_severe_min": P.CRISIS_SEVERE_MIN,
         "flight_rate": P.FLIGHT_RATE, "flight_trouble_min": P.FLIGHT_TROUBLE_MIN, "flight_near": P.FLIGHT_NEAR_SHARE,
         "flight_room": P.FLIGHT_ROOM, "flight_group_min": P.FLIGHT_GROUP_MIN, "flight_pop_min": P.FLIGHT_POP_MIN,
-        "flight_bar_level": P.FLIGHT_BAR_LEVEL,
+        "flight_bar_ease": P.FLIGHT_BAR_EASE, "flight_bar_level": P.FLIGHT_BAR_LEVEL,
         "on_top_scale_min": P.ON_TOP_SCALE_MIN, "on_top_factor_min": P.ON_TOP_FACTOR_MIN,
         "window_start_weight": P.WINDOW_START_WEIGHT,
         "cause_scale_min_deaths": P.CAUSE_SCALE_MIN_DEATHS, "cause_scale_min": P.CAUSE_SCALE_MIN,

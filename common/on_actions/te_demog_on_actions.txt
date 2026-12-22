@@ -8,9 +8,13 @@
 # Root = State, a different day per state across the year. Runs whatever the
 # rule is: the walks feed inheritance and Wealth Concentration even with the
 # census off, and the orchestrator gates the census itself.
+# Violent Hostility (extra_on_actions.txt) runs after it: state_population keeps the figure from before a move or a kill
+# until the next tick, so a census taken after its expulsions in the same pulse booked them as gone while it still counted
+# them, and read them as unexplained emigrants a year later (Australia, 1898-1900 in the 2026-12-22 run).
 on_yearly_pulse_state = {
 	on_actions = {
 		te_demog_state_yearly_on_action
+		violent_hostility_on_action
 	}
 }
 

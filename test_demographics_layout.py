@@ -695,6 +695,19 @@ class SkillsSectionTest(unittest.TestCase):
                         drawn = re.findall(r"te_demog_sk_icon_(\w+)", _override(row, "row_skills"))
                         self.assertEqual(drawn, sorted(weights, key=lambda a: (-weights[a], SKILLS.index(a)))[:3])
 
+    def test_a_profession_with_hardly_anyone_shows_no_capped_figure(self):
+        """te_dg_skr_<p> runs to a cap of 999, which means nothing to a player: 100 and up reads 100+."""
+        loc = _loc()
+        for scope, pre in (("Country", "te_demog_sk"), ("State", "te_demog_st_sk")):
+            for prof in self.weights:
+                with self.subTest(scope=scope, profession=prof):
+                    full = loc[f"{pre}_full_{prof}"]
+                    self.assertIn(f"LessThan_CFixedPoint( {scope}.MakeScope.Var('te_dg_ske_{prof}').GetValue, "
+                                  "'(CFixedPoint)1' ), 'te_demog_sk_ratio_none'", full)
+                    self.assertIn(f"LessThan_CFixedPoint( {scope}.MakeScope.Var('te_dg_skr_{prof}').GetValue, "
+                                  f"'(CFixedPoint)100' ), '{pre}_ratio_{prof}', 'te_demog_sk_ratio_many'", full)
+                    self.assertIn(f"{scope}.MakeScope.Var('te_dg_skr_{prof}')", loc[f"{pre}_ratio_{prof}"])
+
 
 class IconsTest(unittest.TestCase):
     """docs/systems/demographics_gui_icons.md lists every overview cell's and pip's icon (rule 10)."""
