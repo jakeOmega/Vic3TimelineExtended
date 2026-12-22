@@ -15,6 +15,9 @@ te_demog_k_sk_adult = 0.02
 te_demog_k_sk_entry = 0.025
 te_demog_k_sk_entry_min = 0.005
 te_demog_k_sk_entry_max = 0.06
+# The share of its skills each state puts into its country's pool a year; the pool goes back out by the skill the states' jobs
+# call for, so the country keeps its total (te_demog_sk_pool).
+te_demog_k_sk_pool = 0.01
 # The fewest people a quarter's hand-out qualifies for a profession, as a share of its employed: a state whose workers
 # already use every trained person still replaces about 2% of them a year.
 te_demog_k_sk_floor = 0.005
