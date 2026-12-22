@@ -1665,7 +1665,7 @@ irredentism.12 = {
 
 	duration = 3
 
-	trigger = { # REVIEWED 2026-11-13 (delayed_trigger): scopes ride along from .8, which saved them; a filter
+	trigger = { # REVIEWED 2026-11-13 (delayed_trigger): scopes ride along from .8, which saved them; a filter [2 calls]
 		exists = scope:irr_bloc_leader
 		exists = scope:irr_proposed_target
 		exists = scope:irr_unifier
@@ -1714,7 +1714,7 @@ irredentism.13 = {
 
 	duration = 3
 
-	trigger = { # REVIEWED 2026-11-13 (delayed_trigger): scopes ride along from .8, which saved them; a filter
+	trigger = { # REVIEWED 2026-11-13 (delayed_trigger): scopes ride along from .8, which saved them; a filter [2 calls]
 		exists = scope:irr_bloc_leader
 		exists = scope:irr_proposed_target
 		exists = scope:irr_unifier

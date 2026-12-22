@@ -189,9 +189,9 @@ SECTIONS = {
         # supports a subject's empire (decol_support_refresh; its money is a
         # budget carrier)
         "decol_support_reputation_modifier",
-        # Negotiated treaty aid (#544): the scaled part of Modernization Aid and
-        # Development Assistance, given and received, refreshed monthly
-        # (te_treaty_amounts.1)
+        # Negotiated treaty amounts (#544): the scaled part of each aid article,
+        # given and received, and an army over its treaty limit, refreshed
+        # monthly (te_treaty_amounts.1)
         "te_ta_*",
     ),
 }
@@ -554,7 +554,7 @@ TYPE_ROWS = {
         "authority": (
             "country_authority_add", "country_authority_mult", "country_authority_cost_add",
             "country_bureaucracy_mult", "country_institution_cost_institution_health_system_mult",
-            "country_institution_cost_institution_schools_mult",
+            "country_institution_cost_institution_schools_mult", "country_institution_cost_institution_police_mult",
         ),
         "legitimacy": (
             "country_legitimacy_base_add", "country_legitimacy_ideological_incoherence_mult",
@@ -572,10 +572,12 @@ TYPE_ROWS = {
     },
     "society": {
         "living_standards": (
-            "state_lower_strata_standard_of_living_add",
+            "state_standard_of_living_add", "state_lower_strata_standard_of_living_add",
             "state_middle_strata_standard_of_living_add", "state_lower_strata_expected_sol_add",
             "state_middle_strata_expected_sol_add", "state_upper_strata_expected_sol_add",
             "country_sol_expectations_lower_offset_add",
+            # Education Aid received (#544)
+            "state_education_access_add",
         ),
         "acceptance": (
             "country_acceptance_not_homeland_add", "country_acceptance_shared_heritage_trait_add",
@@ -661,6 +663,12 @@ NOT_A_ROW = {
     "state_*_investment_pool_contribution_add": "row: Private Construction (Overinvestment's pool contributions); the "
                                                 "Robot Tax's and the Automation Dividend's own lines in the Economy list",
     "country_tech_spread_add": "row: Global Technological Development",
+    "country_nuclear_program_progress_mult": "the Nuclear tab's program rate and its assistance and sabotage note",
+    "state_health_care_access_add": "the Demographics tab (Healthcare Aid received)",
+    "state_medical_diffusion_add": "the Demographics tab (Healthcare Aid received)",
+    "state_infection_treatment_add": "the Demographics tab (Healthcare Aid received)",
+    "state_demog_absorbed_mortality_mult": "Healthcare Aid's mortality line, read only outside the Demographics rule's "
+                                           "Full setting, where state mortality shows it",
     "country_colonial_*_effectiveness_add": "the Colonial Empire tab's Colonial Programs rows, each program's term "
                                             "(the Anti-Colonial Policy's hypocrite tax on them)",
     "country_banking_*": "the Banking tab", "country_bubble_pressure_monthly_add": "the Banking tab",
