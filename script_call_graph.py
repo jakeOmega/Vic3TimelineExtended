@@ -315,6 +315,25 @@ def _a_caller_fills_zero(g, s, depth: int = 0) -> bool:
     return False
 
 
+def every_caller_fills_zero(g, s, depth: int = 0) -> bool:
+    """The stricter reading of the same site: every caller passes 0, so the
+    event is never delayed. False where one caller passes a delay, or none
+    calls the helper (`delayed_event_trigger_audit` wants the site then)."""
+    if s.entity_kind != EFFECT or not any("$" in d for d in s.delays) or depth > 6:
+        return False
+    import event_context_audit as eca
+
+    calls = g.effect_calls.get(s.entity, [])
+    for (_rel, _ln, _pk, _sw, _conds, entity, kind, params) in calls:
+        delays = tuple(_PARAM_RE.sub(lambda m: params.get(m.group(1), m.group(0)), d) for d in s.delays)
+        if eca._is_delay(delays) and not (kind == EFFECT and any("$" in d for d in delays)
+                                          and every_caller_fills_zero(
+                g, eca.Site(s.event, s.file, s.line, entity, kind, [], [], "", s.via, True,
+                            delays=delays), depth + 1)):
+            return False
+    return bool(calls)
+
+
 def _add_calls(cg: CallGraph, effect_calls: dict) -> None:
     for callee, calls in effect_calls.items():
         if "$" in callee:

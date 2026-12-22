@@ -1,0 +1,21 @@
+﻿# ======================================================================
+#  PRIVATE ACTORS: what moving against a firm or an organization costs the state
+#  (docs/systems/mod_systems/private_actors.md § The State's Actions, "The cost"; #2816, the owner, 2026-12-19: a few
+#  more script-only types, "so principles, laws, techs and institutions can lean on Private Actors")
+#  The court's pattern (te_pa_court_modifier_types.txt): the carrier holds the number, so its tooltip states it. Script
+#  reads the country's sum (te_pa_sa_backlash_factor, te_pa_actions_values.txt); the engine applies nothing itself.
+# ======================================================================
+
+# How much the backlash of every action against a firm or an organization moves: the approval its backers take and the
+# radicals at its seat, for an inquiry, an audit, a suit, a levy, an imposed liability and the rest that charge
+# te_pa_sa_cost_share. -0.25 is a quarter less. The sum is held to te_pa_sa_backlash_least (0.5) and
+# te_pa_sa_backlash_most (1.5). Special Oversight's upkeep, the privileges' and the firms' Favor prices have types of
+# their own (te_pa_pv_modifier_types.txt, te_pa_favor_modifier_types.txt). Rule of Experts III to V -5%, -10%, -15%
+# for the bloc's leader; Censorship -15%, Outlawed Dissent -25%. First guesses.
+country_pa_action_backlash_mult = {
+	color = bad
+	percent = yes
+	decimals = 0
+	script_only = yes
+	game_data = { ai_value = 0 }
+}

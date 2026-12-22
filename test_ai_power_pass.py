@@ -275,6 +275,12 @@ class Reach(unittest.TestCase):
                       "building_grid_transfer_station", effect)
         gate = _norm(_block(_code(TRIGGERS), "te_ai_power_may_queue_station"))
         self.assertIn("has_technology_researched = electrical_capacitors", gate)
+        # Both AI passes that queue stations stop at two waiting (#2152).
+        self.assertIn("te_grid_ai_stations_waiting = no", gate)
+        self.assertEqual(_norm(_block(_code(ROOT / "common/scripted_triggers/power_grid_triggers.txt"),
+                                      "te_grid_ai_stations_waiting")),
+                         "any_scope_state = { count >= 2 te_grid_state_has_station = yes "
+                         "b:building_grid_transfer_station ?= { level < 1 } }")
         site = _norm(_block(_code(TRIGGERS), "te_ai_power_station_site"))
         self.assertTrue(site.startswith("te_grid_station_buildable = yes te_grid_ai_station_has_use = yes"))
 

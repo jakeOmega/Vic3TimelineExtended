@@ -57,6 +57,7 @@ class Posture:
     plausible_attacker: bool = True
     punished_skeptic: bool = False
     concealed_incident: bool = False
+    warning_quiet: bool = False    # the weeks after a false warning in a war (nd_warning_quiet)
     satellite_communications: bool = True
     radar: bool = True             # radar (the survivability target's warning factor)
     missile_defense: bool = True   # missile_defense_systems (its last factor)
@@ -126,6 +127,7 @@ class RiskModel:
         statics = {k: v for k, _, v in parse_script(root / "common/static_modifiers/nuclear_deterrence_modifiers.txt")}
         self.icbm_force = {k: float(v) for k, _, v in statics["nd_icbm_force"] if k != "icon"}
         effects = {k: v for k, _, v in parse_script(root / "common/scripted_effects/nuclear_deterrence_effects.txt")}
+        self.warning_quiet_weeks = self._warning_quiet_days(effects["nd_start_unconfirmed_warning"]) // 7
         self.families = next(v for k, _, v in effects["nd_fire_incident_family"] if k == "random_list")
         events = {k: v for k, _, v in parse_script(root / "events/nuclear_incident_events.txt")}
         accident = next(v for k, _, v in events["nuclear_incident.30"] if k == "immediate")
@@ -133,6 +135,19 @@ class RiskModel:
         self.warning_options = {
             next(v for k, _, v in option if k == "name"): option
             for k, _, option in events["nuclear_incident.1"] if k == "option"}
+
+    @classmethod
+    def _warning_quiet_days(cls, clauses):
+        """The days nd_start_unconfirmed_warning keeps nd_warning_quiet for."""
+        for key, _, value in clauses:
+            if not isinstance(value, list):
+                continue
+            fields = {k: v for k, _, v in value if not isinstance(v, list)}
+            if key == "set_variable" and fields.get("name") == "nd_warning_quiet":
+                return int(fields["days"])
+            if days := cls._warning_quiet_days(value):
+                return days
+        return 0
 
     def number(self, value, posture):
         if isinstance(value, list):
@@ -243,7 +258,7 @@ class RiskModel:
                     answer = not all(parts)
             elif key == "has_variable":
                 name = value.removeprefix("nd_")
-                answer = (getattr(p, name, False) if name in ("punished_skeptic", "concealed_incident")
+                answer = (getattr(p, name, False) if name in ("punished_skeptic", "concealed_incident", "warning_quiet")
                           else name == "survivors_vs_suspect" or hasattr(p, name))
             elif key == "has_variable_list":
                 answer = value == "nd_based_near" and p.based_near
@@ -426,9 +441,27 @@ class RiskModel:
         return self.pair_chance(a, b, weeks)
 
     def war_year(self, a, b, band):
-        def at_war(p):
-            return replace(p, war=True, war_band=band, stage=0, danger=0)
-        return self.pair_chance(at_war(a), at_war(b), 52)
+        return 1 - math.prod(1 - self.war_weeks(p, band)[0] for p in (a, b))
+
+    def war_weeks(self, p, band, weeks=52):
+        """One side of a war outside a crisis: its chance of launching, and the
+        false warnings its government is expected to see. A warning that reaches
+        the government keeps the next away for warning_quiet_weeks."""
+        p = replace(p, war=True, war_band=band, stage=0, danger=0)
+        quiet = replace(p, warning_quiet=True)
+        launch, launch_quiet = self.launch_chance_week(p), self.launch_chance_week(quiet)
+        warned = 0.0 if self.warning_is_automatic(p) else self.probability(p) * self.weights(p)["unconfirmed_warning"]
+        held_back = warned * (1 - self.order_chance(p))
+        # state[n]: no launch yet, n quiet weeks left.
+        state = [1.0] + [0.0] * self.warning_quiet_weeks
+        warnings = 0.0
+        for _ in range(weeks):
+            warnings += state[0] * warned
+            after = [n * (1 - launch_quiet) for n in state[1:]] + [0.0]
+            after[0] += state[0] * (1 - launch - held_back)
+            after[-1] += state[0] * held_back
+            state = after
+        return 1 - sum(state), warnings
 
     def peace_pair_year(self, a, b):
         def at_peace(p):
@@ -487,7 +520,10 @@ def main():
     print("\nRework spec §2.1: either side launches in a war-year, both Central, safeguards 1, High Alert:")
     war_side = model.at_reliability_target(Posture(readiness=3, authority=1, safeguards=1))
     for band in (2, 3):
-        print(f"band {band}: {model.war_year(war_side, war_side, band):.1%}")
+        print(f"band {band}: {model.war_year(war_side, war_side, band):.1%}; false warnings a side sees "
+              f"{model.war_weeks(war_side, band)[1]:.1f}")
+    strained = replace(war_side, doctrine=5, strain=100, reliability=86.9)
+    print(f"The same at Warfighting and strain 100, band 3: {model.war_weeks(strained, 3)[1]:.1f} warnings")
     peace_side = model.at_reliability_target(Posture(readiness=2, authority=2, safeguards=2))
     print(f"Peacetime armed-rival pair-year, both Delegation, safeguards 2, Heightened: "
           f"{model.peace_pair_year(peace_side, peace_side):.3%}")

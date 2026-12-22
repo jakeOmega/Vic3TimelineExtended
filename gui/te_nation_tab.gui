@@ -17,8 +17,8 @@
 ### gui/te_nation_generated.gui) are modifier types' national totals, each
 ### shown while one of the tab's modifiers feeds it. A list is the country's
 ### own timed modifiers filtered by name (te_nation_list_<section> in Where
-### These Come From, and te_nation_row_<row> under a score row, both
-### generated), each with its own tooltip, so the engine renders the effects
+### These Come From, and te_nation_row_<row> under a score row, behind its
+### Show Effects button, both generated), each with its own tooltip, so the engine renders the effects
 ### at their current scale. All Modifiers (te_nation_all_panel) is the same
 ### datamodel unfiltered, every modifier the country holds: the country panel's
 ### Information tab lists none, only how many, with a goto here
@@ -199,6 +199,52 @@ types te_nation_widget_types
 					align = nobaseline
 					parentanchor = vcenter
 					using = te_nation_fontsize_row
+				}
+			}
+		}
+	}
+
+	### ----------------------------------------------------------------------
+	### A score row's modifiers behind a Show Effects button, closed by default
+	### (#1760, owner 2026-12-22): a te_nation_list walks every timed modifier
+	### the country holds and compares its name on every frame, so the list
+	### sits in a container the row's own client-side flag shows, and while it
+	### is closed no item is evaluated (gotcha #42). The button is drawn while
+	### the country holds one of the row's modifiers (te_nation_row_<row>_count).
+	### block "held", "toggle", "label", "open" and "row_filter" take the row's.
+	### ----------------------------------------------------------------------
+	type te_nation_row_effects = flowcontainer {
+		block "held" {}
+		direction = vertical
+		ignoreinvisible = yes
+
+		widget = {
+			size = { 480 32 }
+
+			button = {
+				using = default_button_action
+				size = { 156 28 }
+				parentanchor = center
+				block "toggle" {}
+
+				textbox = {
+					parentanchor = center
+					align = center|nobaseline
+					autoresize = yes
+					max_width = 148
+					using = te_nation_fontsize_row
+					block "label" {}
+				}
+			}
+		}
+		flowcontainer = {
+			block "open" {}
+			direction = vertical
+			ignoreinvisible = yes
+
+			te_nation_list = {
+				blockoverride "filter" {
+					block "row_filter" {}
 				}
 			}
 		}
@@ -495,8 +541,20 @@ types te_nation_widget_types
 					text = "te_nation_mandate_row"
 					tooltip = "te_nation_mandate_row_tt"
 				}
-				te_nation_list = {
-					blockoverride "filter" {
+				te_nation_row_effects = {
+					blockoverride "held" {
+						visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_nation_row_algorithmic_mandate_count'), '(CFixedPoint)0' )]"
+					}
+					blockoverride "toggle" {
+						onclick = "[GetVariableSystem.Toggle('te_nation_row_algorithmic_mandate_open')]"
+					}
+					blockoverride "label" {
+						text = "[SelectLocalization( GetVariableSystem.Exists('te_nation_row_algorithmic_mandate_open'), 'te_nation_effects_hide', 'te_nation_effects_show' )]"
+					}
+					blockoverride "open" {
+						visible = "[GetVariableSystem.Exists('te_nation_row_algorithmic_mandate_open')]"
+					}
+					blockoverride "row_filter" {
 						using = te_nation_row_algorithmic_mandate
 					}
 				}
@@ -536,8 +594,20 @@ types te_nation_widget_types
 					value = "[FixedPointToFloat( Min_CFixedPoint( Country.MakeScope.ScriptValue('te_inh_concentration_display'), Country.MakeScope.ScriptValue('te_inh_concentration_target') ) )]"
 				}
 			}
-			te_nation_list = {
-				blockoverride "filter" {
+			te_nation_row_effects = {
+				blockoverride "held" {
+					visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_nation_row_wealth_concentration_count'), '(CFixedPoint)0' )]"
+				}
+				blockoverride "toggle" {
+					onclick = "[GetVariableSystem.Toggle('te_nation_row_wealth_concentration_open')]"
+				}
+				blockoverride "label" {
+					text = "[SelectLocalization( GetVariableSystem.Exists('te_nation_row_wealth_concentration_open'), 'te_nation_effects_hide', 'te_nation_effects_show' )]"
+				}
+				blockoverride "open" {
+					visible = "[GetVariableSystem.Exists('te_nation_row_wealth_concentration_open')]"
+				}
+				blockoverride "row_filter" {
 					using = te_nation_row_wealth_concentration
 				}
 			}
@@ -565,8 +635,20 @@ types te_nation_widget_types
 				text = "te_nation_construction_row"
 				tooltip = "te_nation_construction_row_tt"
 			}
-			te_nation_list = {
-				blockoverride "filter" {
+			te_nation_row_effects = {
+				blockoverride "held" {
+					visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_nation_row_construction_cost_count'), '(CFixedPoint)0' )]"
+				}
+				blockoverride "toggle" {
+					onclick = "[GetVariableSystem.Toggle('te_nation_row_construction_cost_open')]"
+				}
+				blockoverride "label" {
+					text = "[SelectLocalization( GetVariableSystem.Exists('te_nation_row_construction_cost_open'), 'te_nation_effects_hide', 'te_nation_effects_show' )]"
+				}
+				blockoverride "open" {
+					visible = "[GetVariableSystem.Exists('te_nation_row_construction_cost_open')]"
+				}
+				blockoverride "row_filter" {
 					using = te_nation_row_construction_cost
 				}
 			}
@@ -580,8 +662,20 @@ types te_nation_widget_types
 					text = "te_nation_private_row"
 					tooltip = "te_nation_private_row_tt"
 				}
-				te_nation_list = {
-					blockoverride "filter" {
+				te_nation_row_effects = {
+					blockoverride "held" {
+						visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_nation_row_private_construction_count'), '(CFixedPoint)0' )]"
+					}
+					blockoverride "toggle" {
+						onclick = "[GetVariableSystem.Toggle('te_nation_row_private_construction_open')]"
+					}
+					blockoverride "label" {
+						text = "[SelectLocalization( GetVariableSystem.Exists('te_nation_row_private_construction_open'), 'te_nation_effects_hide', 'te_nation_effects_show' )]"
+					}
+					blockoverride "open" {
+						visible = "[GetVariableSystem.Exists('te_nation_row_private_construction_open')]"
+					}
+					blockoverride "row_filter" {
 						using = te_nation_row_private_construction
 					}
 				}
@@ -709,8 +803,20 @@ types te_nation_widget_types
 					text = "te_nation_tech_row"
 					tooltip = "te_nation_tech_row_tt"
 				}
-				te_nation_list = {
-					blockoverride "filter" {
+				te_nation_row_effects = {
+					blockoverride "held" {
+						visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_nation_row_global_tech_count'), '(CFixedPoint)0' )]"
+					}
+					blockoverride "toggle" {
+						onclick = "[GetVariableSystem.Toggle('te_nation_row_global_tech_open')]"
+					}
+					blockoverride "label" {
+						text = "[SelectLocalization( GetVariableSystem.Exists('te_nation_row_global_tech_open'), 'te_nation_effects_hide', 'te_nation_effects_show' )]"
+					}
+					blockoverride "open" {
+						visible = "[GetVariableSystem.Exists('te_nation_row_global_tech_open')]"
+					}
+					blockoverride "row_filter" {
 						using = te_nation_row_global_tech
 					}
 				}
