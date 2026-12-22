@@ -544,6 +544,10 @@ te_pa_row_reason_law = {
 	}
 	text = {
 		trigger = { var:te_pa_r_reason_law ?= 63 }
+		localization_key = law_compulsory_secondary_education
+	}
+	text = {
+		trigger = { var:te_pa_r_reason_law ?= 64 }
 		localization_key = law_sectoral_bargaining
 	}
 	text = {
@@ -805,6 +809,10 @@ te_pa_row_enacting_law = {
 	}
 	text = {
 		trigger = { var:te_pa_r_enacting_law ?= 63 }
+		localization_key = law_compulsory_secondary_education
+	}
+	text = {
+		trigger = { var:te_pa_r_enacting_law ?= 64 }
 		localization_key = law_sectoral_bargaining
 	}
 	text = {
@@ -1347,6 +1355,10 @@ te_pa_ledger_law = {
 	}
 	text = {
 		trigger = { var:te_pa_l_law ?= 63 }
+		localization_key = law_compulsory_secondary_education
+	}
+	text = {
+		trigger = { var:te_pa_l_law ?= 64 }
 		localization_key = law_sectoral_bargaining
 	}
 	text = {
@@ -1772,6 +1784,10 @@ te_pa_pv_law_1 = {
 	}
 	text = {
 		trigger = { var:te_pa_pv_s1 ?= 63 }
+		localization_key = law_compulsory_secondary_education
+	}
+	text = {
+		trigger = { var:te_pa_pv_s1 ?= 64 }
 		localization_key = law_sectoral_bargaining
 	}
 	text = {
@@ -2033,6 +2049,10 @@ te_pa_pv_law_2 = {
 	}
 	text = {
 		trigger = { var:te_pa_pv_s2 ?= 63 }
+		localization_key = law_compulsory_secondary_education
+	}
+	text = {
+		trigger = { var:te_pa_pv_s2 ?= 64 }
 		localization_key = law_sectoral_bargaining
 	}
 	text = {
@@ -2294,6 +2314,10 @@ te_pa_pv_law_3 = {
 	}
 	text = {
 		trigger = { var:te_pa_pv_s3 ?= 63 }
+		localization_key = law_compulsory_secondary_education
+	}
+	text = {
+		trigger = { var:te_pa_pv_s3 ?= 64 }
 		localization_key = law_sectoral_bargaining
 	}
 	text = {
@@ -2555,6 +2579,10 @@ te_pa_pol_side_law = {
 	}
 	text = {
 		trigger = { var:te_pa_side_law ?= 63 }
+		localization_key = law_compulsory_secondary_education
+	}
+	text = {
+		trigger = { var:te_pa_side_law ?= 64 }
 		localization_key = law_sectoral_bargaining
 	}
 	text = {
@@ -2816,6 +2844,10 @@ te_pa_row_move_law = {
 	}
 	text = {
 		trigger = { var:te_pa_r_move_law ?= 63 }
+		localization_key = law_compulsory_secondary_education
+	}
+	text = {
+		trigger = { var:te_pa_r_move_law ?= 64 }
 		localization_key = law_sectoral_bargaining
 	}
 	text = {
@@ -3358,6 +3390,10 @@ te_pa_pt_law_name = {
 	}
 	text = {
 		trigger = { var:te_pa_pt_law ?= 63 }
+		localization_key = law_compulsory_secondary_education
+	}
+	text = {
+		trigger = { var:te_pa_pt_law ?= 64 }
 		localization_key = law_sectoral_bargaining
 	}
 	text = {
@@ -3900,6 +3936,10 @@ te_pa_row_pl_law = {
 	}
 	text = {
 		trigger = { var:te_pa_r_pl_law ?= 63 }
+		localization_key = law_compulsory_secondary_education
+	}
+	text = {
+		trigger = { var:te_pa_r_pl_law ?= 64 }
 		localization_key = law_sectoral_bargaining
 	}
 	text = {
@@ -5931,6 +5971,10 @@ te_pa_row_camp_law = {
 	}
 	text = {
 		trigger = { var:te_pa_r_camp_law ?= 63 }
+		localization_key = law_compulsory_secondary_education
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_law ?= 64 }
 		localization_key = law_sectoral_bargaining
 	}
 	text = {
@@ -7021,6 +7065,10 @@ te_pa_fw_law_name = {
 	}
 	text = {
 		trigger = { var:te_pa_r_fw_law ?= 63 }
+		localization_key = law_compulsory_secondary_education
+	}
+	text = {
+		trigger = { var:te_pa_r_fw_law ?= 64 }
 		localization_key = law_sectoral_bargaining
 	}
 	text = {
@@ -11203,6 +11251,10 @@ te_pa_pje_law_1 = {
 	}
 	text = {
 		trigger = { var:te_pa_pje_flaw_1 ?= 63 }
+		localization_key = law_compulsory_secondary_education
+	}
+	text = {
+		trigger = { var:te_pa_pje_flaw_1 ?= 64 }
 		localization_key = law_sectoral_bargaining
 	}
 	text = {
@@ -11464,6 +11516,10 @@ te_pa_pje_law_2 = {
 	}
 	text = {
 		trigger = { var:te_pa_pje_flaw_2 ?= 63 }
+		localization_key = law_compulsory_secondary_education
+	}
+	text = {
+		trigger = { var:te_pa_pje_flaw_2 ?= 64 }
 		localization_key = law_sectoral_bargaining
 	}
 	text = {
@@ -11725,6 +11781,10 @@ te_pa_pje_law_3 = {
 	}
 	text = {
 		trigger = { var:te_pa_pje_flaw_3 ?= 63 }
+		localization_key = law_compulsory_secondary_education
+	}
+	text = {
+		trigger = { var:te_pa_pje_flaw_3 ?= 64 }
 		localization_key = law_sectoral_bargaining
 	}
 	text = {
@@ -11986,6 +12046,10 @@ te_pa_pje_law_4 = {
 	}
 	text = {
 		trigger = { var:te_pa_pje_flaw_4 ?= 63 }
+		localization_key = law_compulsory_secondary_education
+	}
+	text = {
+		trigger = { var:te_pa_pje_flaw_4 ?= 64 }
 		localization_key = law_sectoral_bargaining
 	}
 	text = {
@@ -12247,6 +12311,10 @@ te_pa_pje_law_5 = {
 	}
 	text = {
 		trigger = { var:te_pa_pje_flaw_5 ?= 63 }
+		localization_key = law_compulsory_secondary_education
+	}
+	text = {
+		trigger = { var:te_pa_pje_flaw_5 ?= 64 }
 		localization_key = law_sectoral_bargaining
 	}
 	text = {
@@ -12508,6 +12576,10 @@ te_pa_pje_law_6 = {
 	}
 	text = {
 		trigger = { var:te_pa_pje_flaw_6 ?= 63 }
+		localization_key = law_compulsory_secondary_education
+	}
+	text = {
+		trigger = { var:te_pa_pje_flaw_6 ?= 64 }
 		localization_key = law_sectoral_bargaining
 	}
 	text = {
@@ -20474,6 +20546,10 @@ te_pa_od_law_c = {
 	}
 	text = {
 		trigger = { var:te_pa_l_olaw ?= 208 }
+		localization_key = law_compulsory_secondary_education
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 209 }
 		localization_key = law_sectoral_bargaining
 	}
 	text = {
@@ -21315,6 +21391,10 @@ te_pa_od_law_rpt = {
 	}
 	text = {
 		trigger = { var:te_pa_r_opt_law ?= 208 }
+		localization_key = law_compulsory_secondary_education
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 209 }
 		localization_key = law_sectoral_bargaining
 	}
 	text = {
@@ -22156,6 +22236,10 @@ te_pa_od_law_rpl = {
 	}
 	text = {
 		trigger = { var:te_pa_r_opl_law ?= 208 }
+		localization_key = law_compulsory_secondary_education
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 209 }
 		localization_key = law_sectoral_bargaining
 	}
 	text = {
@@ -22997,6 +23081,10 @@ te_pa_od_law_rdm = {
 	}
 	text = {
 		trigger = { var:te_pa_r_odemand ?= 208 }
+		localization_key = law_compulsory_secondary_education
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 209 }
 		localization_key = law_sectoral_bargaining
 	}
 	text = {
@@ -23838,6 +23926,10 @@ te_pa_od_law_cn = {
 	}
 	text = {
 		trigger = { var:te_pa_od_stage ?= 208 }
+		localization_key = law_compulsory_secondary_education
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 209 }
 		localization_key = law_sectoral_bargaining
 	}
 	text = {
@@ -24679,6 +24771,10 @@ te_pa_pje_olaw_1 = {
 	}
 	text = {
 		trigger = { var:te_pa_pje_olaw_1 ?= 208 }
+		localization_key = law_compulsory_secondary_education
+	}
+	text = {
+		trigger = { var:te_pa_pje_olaw_1 ?= 209 }
 		localization_key = law_sectoral_bargaining
 	}
 	text = {
@@ -25520,6 +25616,10 @@ te_pa_pje_olaw_2 = {
 	}
 	text = {
 		trigger = { var:te_pa_pje_olaw_2 ?= 208 }
+		localization_key = law_compulsory_secondary_education
+	}
+	text = {
+		trigger = { var:te_pa_pje_olaw_2 ?= 209 }
 		localization_key = law_sectoral_bargaining
 	}
 	text = {
@@ -26361,6 +26461,10 @@ te_pa_pje_olaw_3 = {
 	}
 	text = {
 		trigger = { var:te_pa_pje_olaw_3 ?= 208 }
+		localization_key = law_compulsory_secondary_education
+	}
+	text = {
+		trigger = { var:te_pa_pje_olaw_3 ?= 209 }
 		localization_key = law_sectoral_bargaining
 	}
 	text = {
@@ -27202,6 +27306,10 @@ te_pa_pje_olaw_4 = {
 	}
 	text = {
 		trigger = { var:te_pa_pje_olaw_4 ?= 208 }
+		localization_key = law_compulsory_secondary_education
+	}
+	text = {
+		trigger = { var:te_pa_pje_olaw_4 ?= 209 }
 		localization_key = law_sectoral_bargaining
 	}
 	text = {
@@ -28043,6 +28151,10 @@ te_pa_pje_olaw_5 = {
 	}
 	text = {
 		trigger = { var:te_pa_pje_olaw_5 ?= 208 }
+		localization_key = law_compulsory_secondary_education
+	}
+	text = {
+		trigger = { var:te_pa_pje_olaw_5 ?= 209 }
 		localization_key = law_sectoral_bargaining
 	}
 	text = {
@@ -28884,6 +28996,10 @@ te_pa_pje_olaw_6 = {
 	}
 	text = {
 		trigger = { var:te_pa_pje_olaw_6 ?= 208 }
+		localization_key = law_compulsory_secondary_education
+	}
+	text = {
+		trigger = { var:te_pa_pje_olaw_6 ?= 209 }
 		localization_key = law_sectoral_bargaining
 	}
 	text = {

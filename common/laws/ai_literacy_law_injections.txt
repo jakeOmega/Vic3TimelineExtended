@@ -1,6 +1,6 @@
 ﻿# #1877 trap 3: the AI weighs the laws that raise literacy higher while its research sits at its innovation cap
-# (te_ai_research_at_innovation_cap). Public Schools and Compulsory Primary School take te_ai_literacy_law_weight;
-# Restricted Child Labor te_ai_end_child_labor_weight, only while the country allows child labour. The sizes and
+# (te_ai_research_at_innovation_cap). Public Schools takes te_ai_literacy_law_weight; Compulsory Primary School
+# te_ai_primary_school_law_weight, the same but never from Compulsory Secondary Education; Restricted Child Labor te_ai_end_child_labor_weight, only while the country allows child labour. The sizes and
 # their reasons: common/script_values/te_ai_law_weight_values.txt; the system: docs/systems/mod_systems/ai.md
 # § AI Law Weights: Literacy and the Mod's Groups.
 #
@@ -67,7 +67,7 @@ INJECT:law_compulsory_primary_school = {
 		}
 
 		# The mod's (#1877 trap 3).
-		add = te_ai_literacy_law_weight
+		add = te_ai_primary_school_law_weight
 	}
 }
 

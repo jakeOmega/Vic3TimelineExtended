@@ -820,7 +820,7 @@ class VersionTest(unittest.TestCase):
 
         plan = gen.build_plan(state())
         self.assertEqual(cfg.COMPATIBLE_VERSIONS, {77877: 53, 44548: 56, 74687: 62, 90111: 62, 35226: 62,
-                                                    39595: 62})
+                                                    39595: 62, 15311: 63})
         # the technologies added later are numbered last (cfg.RESEARCH_APPENDED), so no earlier number moves
         appended = [t.key for t in plan.research if t.key in cfg.RESEARCH_APPENDED]
         self.assertEqual(appended, list(cfg.RESEARCH_APPENDED))
@@ -828,7 +828,7 @@ class VersionTest(unittest.TestCase):
         self.assertEqual([law.key for law in plan.laws[53:56]], ["law_free_trade", "law_protectionism", "law_mercantilism"])
         # colonial step 2b: the Colonization group after the trade candidates (cfg.LAW_GROUPS_AFTER_TRADE)
         self.assertEqual({law.group for law in plan.laws[56:62]}, {"lawgroup_colonization"})
-        # and the laws added later to a group numbered before (cfg.LAWS_APPENDED)
+        # then the laws added later to a group already numbered (cfg.LAWS_APPENDED)
         self.assertEqual([law.key for law in plan.laws[62:]], list(cfg.LAWS_APPENDED))
         for version, count in cfg.COMPATIBLE_VERSIONS.items():
             with self.subTest(version=version):
@@ -851,7 +851,7 @@ class VersionTest(unittest.TestCase):
                          list(cfg.SECTOR_TECHS_APPENDED))
         self.assertEqual(list(plan.buildings[len(plan.buildings) - len(cfg.BUILDINGS_APPENDED):]),
                          list(cfg.BUILDINGS_APPENDED))
-        self.assertEqual(plan.compatible_versions(), [35226, 39595, 44548, 74687, 77877, 90111])
+        self.assertEqual(plan.compatible_versions(), [15311, 35226, 39595, 44548, 74687, 77877, 90111])
         # the generator writes no entry that is not (a wrong count, an unknown version, the present one, or another
         # list changed under it), so a save stamped with one gets the full treatment
         bad = {

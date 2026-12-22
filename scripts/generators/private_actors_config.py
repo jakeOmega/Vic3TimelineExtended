@@ -1178,6 +1178,8 @@ ORG_DEMAND_LAWS: tuple = (
     "law_religious_schools",
     # National Quotas (2026-12-22): the ethno-nationalist and reactionary movements strongly approve it.
     "law_national_quotas",
+    # Compulsory Secondary Education (#629, 2026-12-22): the labor, utilitarian and modernizer movements do.
+    "law_compulsory_secondary_education",
     # Sectoral Bargaining (2026-12-22, issue #632): the labor and state socialist movements strongly approve it.
     "law_sectoral_bargaining",
 )
@@ -1844,6 +1846,10 @@ LAW_TABLE = {
                 "change to staffing than the wage laws."
             ),
         ),
+        "law_compulsory_secondary_education": row(
+            labor(-1),
+            why="Two years of everyone's work goes to school (#629): twice Compulsory Primary School's pull on staffing.",
+        ),
     },
     "lawgroup_labour_associations": {
         "law_guild_system": row(
@@ -2121,11 +2127,11 @@ LAW_TABLE = {
 # were numbered moves no number a save holds (each one needs a COMPATIBLE_VERSIONS entry for the numbering before it).
 LAW_GROUPS_AFTER_TRADE: tuple = ("lawgroup_colonization",)
 
-# The laws added to a covered group after the groups were numbered, numbered after every other law in this order,
-# wherever LAW_TABLE holds their row, so a new law moves no number a save holds. A new one goes at the end, and the
-# version before it gets a COMPATIBLE_VERSIONS entry.
+# The laws added to a group already numbered, numbered after every other in this order, for the same reason. A new one
+# goes at the end, and the version before it gets a COMPATIBLE_VERSIONS entry.
 LAWS_APPENDED: tuple = (
-    "law_sectoral_bargaining",  # 2026-12-22, the mod's one law in the Labor Associations group (issue #632)
+    "law_compulsory_secondary_education",  # 2026-12-22 (#629)
+    "law_sectoral_bargaining",  # 2026-12-22, the mod's one law in the Labor Associations group (#632)
 )
 
 # ---------------------------------------------------------------------------
@@ -2355,7 +2361,8 @@ COMPATIBLE_VERSIONS = {
     74687: 62,  # Universal Translation appended to the researchable technologies on 2026-12-14 (RESEARCH_APPENDED)
     90111: 62,  # Antimatter appended to the goods on 2026-12-16 (GOODS_APPENDED)
     35226: 62,  # the Antimatter Containment Facility appended to the building types on 2026-12-17 (BUILDINGS_APPENDED)
-    39595: 62,  # law 63 (Sectoral Bargaining, LAWS_APPENDED) appended on 2026-12-22; 1 to 62 unchanged
+    39595: 62,  # law 63 (Compulsory Secondary Education) appended on 2026-12-22 (LAWS_APPENDED); 1 to 62 unchanged
+    15311: 63,  # law 64 (Sectoral Bargaining) appended on 2026-12-22 (LAWS_APPENDED); 1 to 63 unchanged
 }
 
 # Goods left out of the numbered goods list, so adding them renumbers nothing a save holds (the generator's version
@@ -2373,7 +2380,7 @@ GOODS_APPENDED = (
 )
 
 # How many of GOODS_APPENDED a COMPATIBLE_VERSIONS entry numbered, where any: an unlisted version numbered none.
-COMPATIBLE_GOODS_APPENDED: dict[int, int] = {35226: 1, 39595: 1}
+COMPATIBLE_GOODS_APPENDED: dict[int, int] = {35226: 1, 39595: 1, 15311: 1}
 
 # The sector technologies (the technologies that unlock a sector's buildings' methods) added after the alphabetical
 # numbering was first saved, numbered after every other in this order, as GOODS_APPENDED.
@@ -2382,7 +2389,7 @@ SECTOR_TECHS_APPENDED = (
 )
 
 # How many of SECTOR_TECHS_APPENDED a COMPATIBLE_VERSIONS entry numbered, where any: an unlisted version numbered none.
-COMPATIBLE_SECTOR_TECHS_APPENDED: dict[int, int] = {35226: 1, 39595: 1}
+COMPATIBLE_SECTOR_TECHS_APPENDED: dict[int, int] = {35226: 1, 39595: 1, 15311: 1}
 
 # The building types added to a sector after the alphabetical numbering was first saved, numbered after every other
 # in this order, as GOODS_APPENDED (gen_pa_privatize numbers its building types the same way, so a works under way
@@ -2392,7 +2399,7 @@ BUILDINGS_APPENDED = (
 )
 
 # How many of BUILDINGS_APPENDED a COMPATIBLE_VERSIONS entry numbered, where any: an unlisted version numbered none.
-COMPATIBLE_BUILDINGS_APPENDED: dict[int, int] = {39595: 1}
+COMPATIBLE_BUILDINGS_APPENDED: dict[int, int] = {39595: 1, 15311: 1}
 
 # The researchable technologies added after the alphabetical numbering was first saved, numbered after every other
 # in this order (research_catalog), so a new technology moves no number a save holds. A new one goes at the end, and
@@ -2402,7 +2409,7 @@ RESEARCH_APPENDED = (
 )
 
 # How many of RESEARCH_APPENDED a COMPATIBLE_VERSIONS entry numbered, where any: an unlisted version numbered none.
-COMPATIBLE_RESEARCH_APPENDED: dict[int, int] = {90111: 1, 35226: 1, 39595: 1}
+COMPATIBLE_RESEARCH_APPENDED: dict[int, int] = {90111: 1, 35226: 1, 39595: 1, 15311: 1}
 
 # ---------------------------------------------------------------------------
 # Temperament (§ 5.3): what the executive's personality traits and ideology say about the firm

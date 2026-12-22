@@ -722,7 +722,8 @@ cryptography = {
 
 public_works_programs = {
 	# Hydro Plant building, Double-Decker Passenger Carriages PM for Railways,
-	# Pro-Labor Ministry of Labor law
+	# Pro-Labor Ministry of Labor law, Compulsory Secondary Education law (which carries the
+	# Schools level this technology gave until 2026-12-22)
 	era = era_6
 	texture = "gfx/interface/icons/invention_icons/public_works_programs.dds"
 	category = society
@@ -730,7 +731,6 @@ public_works_programs = {
 	modifier = {
 		state_building_hydro_plant_max_level_add = 5
 		country_weekly_innovation_max_add = 10
-		country_institution_schools_max_investment_add = 1
 		state_education_access_add = -0.1
 		state_building_barrack_max_level_add = 50
 		country_public_works_pb_principles_bool = yes

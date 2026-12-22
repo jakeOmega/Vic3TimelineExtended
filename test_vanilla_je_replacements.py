@@ -3,7 +3,9 @@
 te_vanilla_opium.txt closes The Opium Trade at the International Opium Convention;
 te_vanilla_turtle_island.txt keeps The Nations of Turtle Island off North American
 unions; te_vanilla_war_nursing.txt lets War Wounded count Medevac Helicopters;
-te_vanilla_ethno_nationalist.txt takes National Quotas for a strict migration law. Each
+te_vanilla_ethno_nationalist.txt takes National Quotas for a strict migration law;
+te_vanilla_technocracy.txt and te_vanilla_egalitarian_society.txt take Compulsory
+Secondary Education where vanilla asks for primary school. Each
 is vanilla's entry (vanilla_parsed, 1.15) plus lines marked MOD, so once those come
 out (or, where a MOD line edits one of vanilla's, vanilla's line goes back) the entry
 must equal vanilla's: a vanilla patch that moves the entry fails here, and the copy
@@ -24,6 +26,9 @@ OPIUM = "common/journal_entries/te_vanilla_opium.txt"
 TURTLE = "common/journal_entries/te_vanilla_turtle_island.txt"
 WAR_NURSING = "common/journal_entries/te_vanilla_war_nursing.txt"
 ETHNO = "common/journal_entries/te_vanilla_ethno_nationalist.txt"
+TECHNOCRACY = "common/journal_entries/te_vanilla_technocracy.txt"
+EGALITARIAN = "common/journal_entries/te_vanilla_egalitarian_society.txt"
+PRIMARY, SECONDARY = "law_type:law_compulsory_primary_school", "law_type:law_compulsory_secondary_education"
 VANILLA_JES = "vanilla_parsed/common/journal_entries.json"
 UNION = {"te_is_north_american_capable_union": "yes"}
 FIRST_AID = "mobilization_option:mobilization_option_first_aid"
@@ -99,6 +104,39 @@ class ReplacementTest(unittest.TestCase):
         mine = self.entry(ETHNO, "je_ethno_nationalist")
         remove(outcome(mine, "complete")["trigger"]["OR"], "has_law_or_variant", "law_type:law_national_quotas")
         self.assertEqual(mine, self.vanilla["je_ethno_nationalist"])
+
+    def swap(self, block, gate, vanillas_key):
+        """`block` with its one `gate = { has_law_or_variant = primary has_law_or_variant = secondary }` turned back into
+        vanilla's line, compared without regard to its place."""
+        ours = {"has_law_or_variant": [PRIMARY, SECONDARY]}
+        remove(block, gate, ours)
+        value = PRIMARY if vanillas_key == "has_law_or_variant" else {"has_law_or_variant": PRIMARY}
+        old = block.get(vanillas_key, [])
+        block[vanillas_key] = [*(old if isinstance(old, list) else [old]), value]
+
+    def same(self, mine, vanilla):
+        """Equal, but for the order of repeated keys (a law line put back goes last)."""
+        def key(node):
+            if isinstance(node, dict):
+                return {k: key(v) for k, v in node.items()}
+            return sorted((key(v) for v in node), key=repr) if isinstance(node, list) else node
+        self.assertEqual(key(mine), key(vanilla))
+
+    def test_technocracy_is_vanilla_but_for_secondary_school(self):
+        mine = self.entry(TECHNOCRACY, "je_technocracy")
+        self.swap(outcome(mine, "complete")["trigger"], "OR", "has_law_or_variant")
+        self.same(mine, self.vanilla["je_technocracy"])
+
+    def test_egalitarian_society_is_vanilla_but_for_secondary_school(self):
+        mod = load(EGALITARIAN)
+        self.assertEqual(set(mod), {"REPLACE:je_women_and_children", "REPLACE:je_egalitarian_society"})
+        step = copy.deepcopy(mod["REPLACE:je_women_and_children"])
+        self.swap(outcome(step, "complete")["trigger"], "OR", "has_law_or_variant")
+        remove(next(iter(step["is_progressing"].values())), "is_enacting_law", SECONDARY)
+        self.same(step, self.vanilla["je_women_and_children"])
+        last = copy.deepcopy(mod["REPLACE:je_egalitarian_society"])
+        self.swap(outcome(last, "invalid")["trigger"]["OR"], "NOR", "NOT")
+        self.same(last, self.vanilla["je_egalitarian_society"])
 
     def test_war_wounded_is_vanilla_but_for_the_medical_options(self):
         """Three of vanilla's tests read the medical triggers, and one block is added.
