@@ -75,7 +75,7 @@ class ProposeAndLensTests(unittest.TestCase):
                 missing.append(name)
         self.assertEqual(missing, [])
         self.assertGreaterEqual(sum(1 for b in self.articles.values()
-                                    if 'show_in_lens' in (field(b, 'flags') or '')), 27)
+                                    if 'show_in_lens' in (field(b, 'flags') or '')), 20)
 
     def test_no_article_with_inputs_shows_in_the_lens(self):
         # The engine refuses an article with required_inputs in the map lens:

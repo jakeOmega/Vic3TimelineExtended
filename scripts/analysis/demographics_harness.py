@@ -90,6 +90,11 @@ def income_proxy(wealth, costs):
     return costs[w]
 
 
+def impact_kwargs(c):
+    """DM.totals' impact_add and impacts_add for a save's country or state (demographics_save_inputs.CountryInputs)."""
+    return {"impact_add": getattr(c, "impact_add", 0.0), "impacts_add": getattr(c, "impacts_add", None)}
+
+
 def inputs_for(c, carriers=None, incorporated=True, practices=None):
     """Model inputs for a save's country (as its incorporated states see them) or for one state
     (demographics_save_inputs.state_inputs; incorporated as the state is).
@@ -101,7 +106,7 @@ def inputs_for(c, carriers=None, incorporated=True, practices=None):
     practices: {practice: share} (Late Marriage lm, Birth Spacing bs; the late-marriage plan), none by default.
     """
     carriers = DM.load_carriers() if carriers is None else carriers
-    mods = DM.totals(carriers, c.techs, c.laws, c.institutions, incorporated=incorporated)
+    mods = DM.totals(carriers, c.techs, c.laws, c.institutions, incorporated=incorporated, **impact_kwargs(c))
     return M.Inputs(sol=c.sol, literacy=c.literacy, urban_share=c.urban_share, techs=frozenset(c.techs),
                     laws=frozenset(c.laws), institutions=dict(c.institutions), wealth_tfr=c.wealth_tfr,
                     mods=mods, means_add=c.means_add, crowding=c.crowding, practices=dict(practices or {}),
@@ -1131,7 +1136,7 @@ def workforce_states(sections, carriers=None, lines=None):
             inp = inputs_for(st, carriers, incorporated=inc)
             inp.low_share = low
             inp.mods = {**inp.mods, **DM.totals(lines, inp.techs, inp.laws, inp.institutions, incorporated=inc,
-                                                types=tuple(P.WORKFORCE_LINE_TYPES.values()))}
+                                                types=tuple(P.WORKFORCE_LINE_TYPES.values()), **impact_kwargs(st))}
             ring = M.seed(inp, 1836, st.population)
             qf, qm, _ = M.group_rates(inp)
             fig = M.work_figures(ring, inp, M.old_age(qf, qm))
@@ -2476,10 +2481,12 @@ def predict_save(path, line_carriers, carriers, d, census_rates=False, check_mod
         for sid, st, inc in sts:
             if sid not in pops:
                 continue
-            fam = DM.totals(line_carriers, c.techs, c.laws, c.institutions, incorporated=inc, types=types)
+            fam = DM.totals(line_carriers, c.techs, c.laws, c.institutions, incorporated=inc, types=types,
+                            **impact_kwargs(st))
             groups = {}
             for g, cs in by_group.items():
-                t = DM.totals(cs, c.techs, c.laws, c.institutions, incorporated=inc, types={absorbed_b, absorbed_d})
+                t = DM.totals(cs, c.techs, c.laws, c.institutions, incorporated=inc, types={absorbed_b, absorbed_d},
+                              **impact_kwargs(st))
                 groups[g] = (t[absorbed_b], t[absorbed_d])
             state_pops = [p._replace(absorbed_d=fam.get(P.ENGINE_LINE_TYPES.get(
                 ("absorbed", f"state_{ptype}_mortality_mult"), ""), 0.0)) for ptype, p in pops[sid]]

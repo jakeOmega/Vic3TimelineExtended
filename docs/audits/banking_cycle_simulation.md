@@ -1107,7 +1107,7 @@ Growth ignores inflation below 4% and reacted at 0.5 above it. Under standing wa
 inflation reach 8%. There the wage spiral doubles the pressure, and a +4 stance buys only −1.6pp against it.
 At +1pp, fiat growth ran 8.7% mean inflation, a rate of 10% or more in 53% of months, 24% of months in
 recession and a median longest slump of 295 months. That is worse than price stability on every count,
-growth included. Every AI at war or with `scaled_debt ≥ 0.5` runs this mandate.
+growth included. Every AI at war or with `scaled_debt ≥ 0.5` ran this mandate (since 2026-12-22, #1084, only at war with it under 0.5).
 
 ### What was tried
 

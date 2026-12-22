@@ -6,6 +6,9 @@
     python3 scripts/analysis/log_triage.py --snapshot DIR  # report on a snapshot
                                                            # taken earlier
     python3 scripts/analysis/log_triage.py --no-report     # snapshot only
+    python3 scripts/analysis/log_triage.py --record-verdicts [--apply]
+                                       # the harness's OK verdicts, into the
+                                       # play-test lists' rows (#2732)
 
 It needs neither the mod state server nor a quiet game. The logs rotate (six
 generations a family, 524 KB each), so a flood or a relaunch takes lines away
@@ -668,7 +671,7 @@ def drift(lines: list[Line], registries: Registries) -> list[str]:
         e = line.entry
         if e.vanilla_bug_ref is not None or e.source in registered or e.source_file not in by_file:
             continue
-        message = glr._normalize_for_signature_match(e.message)
+        message = glr._signature_haystack(e.message)
         for anchor, ref in by_file[e.source_file]:
             if ref.signatures and any(
                     glr._normalize_for_signature_match(s) in message for s in ref.signatures):
@@ -879,31 +882,50 @@ def run_verdicts(backup_root: str, run_id: str) -> tuple[str | None, list[dict],
                    "line": c["line"]} for c in found["checks"]], "debug.log"
 
 
+def _check_rows(name: str, text: str) -> list[int]:
+    """The lines (0-based) of `text` that are a table row whose first cell names the check `name`. Where a check has
+    one row for each verdict (`TE_SELF_CHECK OK x`, `TE_SELF_CHECK BROKEN x`), the OK one alone."""
+    whole = re.compile(rf"(?<!\w){re.escape(name)}(?!\w)")
+    rows = {}
+    for i, raw in enumerate(text.split("\n")):
+        if raw.startswith("|") and name in raw:
+            first = _table_cells(raw)[0]
+            if whole.search(first):
+                rows[i] = first
+    if len(rows) > 1:
+        broken = re.compile(rf"TE_SELF_CHECK BROKEN {re.escape(name)}(?!\w)")
+        rows = {i: first for i, first in rows.items() if not broken.search(first)} or rows
+    return list(rows)
+
+
+def _rows_by_list(name: str, lists: dict) -> list[tuple[str, int]]:
+    """(list, line) of each row for the check: those in the play-test lists (`*-playtest.md`), or, when none of them
+    has one, in the folder's other documents (a session's results, an evidence table)."""
+    found = [(doc, i) for doc, text in lists.items() if name in text for i in _check_rows(name, text)]
+    return [f for f in found if f[0].endswith("-playtest.md")] or found
+
+
 def _verdict_recorded(name: str, lists: dict) -> bool:
-    """Whether a play-test list gives `name` a dated verdict: a table row naming it, or a paragraph naming it, that
-    holds OK, BROKEN or NO_VERDICT within 80 characters of a date."""
-    for text in lists.values():
-        if name not in text:
-            continue
-        for block in re.split(r"\n\s*\n", text):
-            if name not in block:
-                continue
-            parts = [ln for ln in block.split("\n") if name in ln] if block.lstrip().startswith("|") else [block]
-            if any(_DATED_VERDICT_RE.search(part) for part in parts):
-                return True
-    return False
+    """Whether the play-test lists give `name` a dated verdict: OK, BROKEN or NO_VERDICT within 80 characters of a
+    date. A check with a table row has it in that row, the place that lasts (three were recorded only in prose that a
+    later cut removed, #2732); a check with none may have it in a paragraph that names it."""
+    rows = _rows_by_list(name, lists)
+    if rows:
+        return any(_DATED_VERDICT_RE.search(lists[doc].split("\n")[i]) for doc, i in rows)
+    return any(name in block and not block.lstrip().startswith("|") and _DATED_VERDICT_RE.search(block)
+               for text in lists.values() if name in text for block in re.split(r"\n\s*\n", text))
 
 
-def harness_sessions(backup_root: str | None, since: dt.date, docs_root: str) -> list[str]:
-    """The Harness block: each check the run folders since `since` report, its verdict on each save (a save loaded
-    in several runs repeats its verdicts, so it is one line), and whether a play-test list records one yet."""
+def harness_readings(backup_root: str | None, since: dt.date) -> tuple[list[str], dict, list[str], str | None]:
+    """What the run folders since `since` report: (the session runs, {check: {save: {verdicts, runs, line, newest_ok,
+    unvouched}}}, the runs that could not be read, why there is nothing to read or None)."""
     runs_dir = os.path.join(backup_root, "runs") if backup_root else None
     try:
         names = sorted(os.listdir(runs_dir)) if runs_dir else []
     except OSError:
         names = []
     if not names:
-        return [f"  no run folders under {runs_dir or '(no game_qa_backup_path)'}"]
+        return [], {}, [], f"no run folders under {runs_dir or '(no game_qa_backup_path)'}"
     floor = since.strftime("%Y%m%d")
 
     def is_session(name: str) -> bool:
@@ -916,7 +938,7 @@ def harness_sessions(backup_root: str | None, since: dt.date, docs_root: str) ->
 
     runs = [n for n in names if is_session(n)]
     if not runs:
-        return [f"  no session since {since:%Y-%m-%d} under {runs_dir}"]
+        return [], {}, [], f"no session since {since:%Y-%m-%d} under {runs_dir}"
     per: dict = collections.OrderedDict()       # name -> save -> {verdicts, runs, first line by verdict}
     unreadable = []
     for run_id in runs:
@@ -928,11 +950,24 @@ def harness_sessions(backup_root: str | None, since: dt.date, docs_root: str) ->
         for row in rows:
             rec = per.setdefault(row["name"], collections.OrderedDict()).setdefault(
                 save or "(no save named)", {"verdicts": collections.Counter(), "runs": [], "line": {},
-                                            "unvouched": False})
+                                            "newest_ok": None, "unvouched": False})
             rec["verdicts"][row["verdict"]] += 1
             rec["runs"].append(run_id)
             rec["line"].setdefault(row["verdict"], row["line"])
-            rec["unvouched"] |= "not vouched" in row.get("source", "")
+            if "not vouched" in row.get("source", ""):
+                rec["unvouched"] = True
+            elif row["verdict"] == "OK":
+                rec["newest_ok"] = (run_id, row["line"])
+    return runs, per, unreadable, None
+
+
+def harness_sessions(backup_root: str | None, since: dt.date, docs_root: str) -> list[str]:
+    """The Harness block: each check the run folders since `since` report, its verdict on each save (a save loaded
+    in several runs repeats its verdicts, so it is one line), and whether a play-test list records one yet."""
+    runs, per, unreadable, nothing = harness_readings(backup_root, since)
+    if nothing:
+        return ["  " + nothing]
+    runs_dir = os.path.join(backup_root, "runs")
     lists = playtest_lists(docs_root)
     out = [f"  {len(runs)} sessions since {since:%Y-%m-%d} under {runs_dir}"]
     order = sorted(per.items(), key=lambda kv: (not any(r["verdicts"]["BROKEN"] for r in kv[1].values()), kv[0]))
@@ -959,6 +994,117 @@ def harness_sessions(backup_root: str | None, since: dt.date, docs_root: str) ->
     for item in unreadable:
         out.append(f"  UNREADABLE run {item}")
     return out
+
+
+# ------------------------------------------------------- recording verdicts
+_LINE_DATE_RE = re.compile(r"\s*\bdate=([A-Z][a-z]+ \d{1,2}, \d{1,4}|\d{1,4}\.\d{1,2}\.\d{1,2})")
+_FIXTURE_SAVE = "te_qa_fixture_"
+_FIGURES_SHOWN = 160
+
+
+def _run_day(run_id: str, tz: dt.tzinfo | None = None) -> dt.date:
+    """The local date of a run folder's UTC stamp."""
+    when = dt.datetime.strptime(run_id[:16], "%Y%m%dT%H%M%SZ").replace(tzinfo=dt.timezone.utc)
+    return when.astimezone(tz).date()
+
+
+def _line_figures(name: str, line: str) -> tuple[str | None, str]:
+    """(the game date a verdict's line gives, its figures as a table cell holds them): the `key=value` part in
+    backticks, or what the line says in words when it has no figures."""
+    rest = line.partition(f"TE_SELF_CHECK OK {name}")[2].strip().lstrip(":").strip()
+    dated = _LINE_DATE_RE.search(rest)
+    if dated:
+        rest = (rest[:dated.start()] + rest[dated.end():]).strip()
+    figures = re.split(r"\s*\((?!s\))", rest, maxsplit=1)[0].strip().rstrip(";,")
+    if "=" in figures:
+        text = "`" + figures.replace("`", "'") + "`"
+    else:
+        text = re.sub(r"^\((.*)\)$", r"\1", rest).replace("`", "'")
+        if len(text) > _FIGURES_SHOWN:
+            text = text[:_FIGURES_SHOWN].rsplit(" ", 1)[0] + " …"
+    return dated.group(1) if dated else None, text.replace("|", "\\|")
+
+
+def _verdict_text(name: str, saves: dict, tz: dt.tzinfo | None = None) -> str:
+    """The verdict a check's row records, from its readings (every one an OK): the newest run's line, and in how many
+    runs and saves it read OK since the first."""
+    save, rec = max(((s, r) for s, r in saves.items() if r["newest_ok"]), key=lambda sr: sr[1]["newest_ok"][0])
+    run_id, line = rec["newest_ok"]
+    where = f"fixture {save[len(_FIXTURE_SAVE):]}" if save.startswith(_FIXTURE_SAVE) else f"save {save}"
+    date, figures = _line_figures(name, line)
+    n = len({run for r in saves.values() for run in r["runs"]})
+    first = min(run for r in saves.values() for run in r["runs"])
+    kind = "fixture" if all(s.startswith(_FIXTURE_SAVE) for s in saves) else "save"
+    said = f"{', ' + date if date else ''}{': ' + figures if figures else ''}"
+    count = "" if n == 1 else (f"; OK in all {n} runs that read it, {len(saves)} {kind}{'s' if len(saves) != 1 else ''} "
+                               f"since {_run_day(first, tz)}")
+    return f"**OK {_run_day(run_id, tz)}** (the QA harness, {where}, run {run_id}{said}{count})"
+
+
+def _end_of_first_cell(row: str) -> int:
+    """Where text added to a table row's first cell goes: after everything the cell holds, so never ahead of a label
+    in brackets or inside a bold run."""
+    i = 1
+    while i < len(row) and row[i] != "|":
+        i += 2 if row[i] == "\\" else 1
+    return len(row[:i].rstrip())
+
+
+def record_verdicts(backup_root: str | None, since: dt.date, docs_root: str, apply: bool = False,
+                    tz: dt.tzinfo | None = None) -> list[str]:
+    """Write into the play-test lists the verdict of each check the Harness block marks as unrecorded and whose every
+    reading is an OK, and say which ones need a person: a BROKEN, a check that only informs or never answered, one
+    with no table row, or a row that is not the check's alone. Without `apply`, only say what it would write."""
+    _runs, per, unreadable, nothing = harness_readings(backup_root, since)
+    if nothing:
+        return [nothing]
+    lists = playtest_lists(docs_root)
+    write: dict = collections.defaultdict(dict)     # list -> {line: (check, verdict)}
+    person = []
+    for name, saves in sorted(per.items()):
+        if _verdict_recorded(name, lists):
+            continue
+        verdicts = {v for rec in saves.values() for v in rec["verdicts"]}
+        rows = _rows_by_list(name, lists)
+        if "BROKEN" in verdicts:
+            why = "a BROKEN reading"
+        elif verdicts != {"OK"}:
+            why = "read " + ", ".join(sorted(verdicts)) + ", not only OK"
+        elif not any(rec["newest_ok"] for rec in saves.values()):
+            why = "read OK only beside another running game (not vouched for)"
+        elif not rows:
+            why = "no table row names it"
+        elif not rows[0][0].endswith("-playtest.md"):
+            why = "no play-test list has a row for it, only " + ", ".join(f"{doc}:{i + 1}" for doc, i in rows)
+        elif len(rows) > 1:
+            why = "several rows name it: " + ", ".join(f"{doc}:{i + 1}" for doc, i in rows)
+        else:
+            doc, i = rows[0]
+            first = _table_cells(lists[doc].split("\n")[i])[0]
+            others = [n for n in per if n != name and re.search(rf"(?<!\w){re.escape(n)}(?!\w)", first)]
+            if not others:
+                write[doc][i] = (name, _verdict_text(name, saves, tz))
+                continue
+            why = f"its row ({doc}:{i + 1}) also names {', '.join(others)}"
+        person.append(f"  {name}: {why}")
+    out = []
+    for doc, rows in sorted(write.items()):
+        path = os.path.join(docs_root, PLAYTEST_DIR, doc)
+        # Bytes in and out: a list kept in CRLF, or with a BOM, stays so.
+        with open(path, "rb") as fh:
+            lines = fh.read().decode("utf-8").split("\n")
+        for i, (name, verdict) in sorted(rows.items()):
+            at = _end_of_first_cell(lines[i])
+            lines[i] = f"{lines[i][:at]} {verdict}{lines[i][at:]}"
+            out.append(f"  {PLAYTEST_DIR}/{doc}:{i + 1} {name}: {verdict}")
+        if apply:
+            with open(path, "wb") as fh:
+                fh.write("\n".join(lines).encode("utf-8"))
+    head = f"{len(out)} verdict{'s' if len(out) != 1 else ''} {'written' if apply else 'to write (--apply writes them)'}"
+    out = [head + (":" if out else ""), *out]
+    if person:
+        out += [f"{len(person)} for a person:", *person]
+    return out + [f"UNREADABLE run {item}" for item in unreadable]
 
 
 # -------------------------------------------------------------------- report
@@ -1097,9 +1243,20 @@ def main(argv=None) -> int:
     ap.add_argument("--harness", metavar="DIR",
                     help="the QA harness's backup root (default: path_constants.game_qa_backup_path)")
     ap.add_argument("--no-harness", action="store_true", help="leave out the harness sessions")
+    ap.add_argument("--record-verdicts", action="store_true",
+                    help="instead of a report: the verdicts the harness's runs read that no play-test list records "
+                         "yet, as each check's row would hold them")
+    ap.add_argument("--apply", action="store_true", help="with --record-verdicts: write them into the lists")
     args = ap.parse_args(argv)
+    if args.apply and not args.record_verdicts:
+        ap.error("--apply goes with --record-verdicts")
 
     import path_constants
+    harness_root = args.harness or getattr(path_constants, "game_qa_backup_path", None)
+    week = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=HARNESS_DAYS)).date()
+    if args.record_verdicts:
+        print("\n".join(record_verdicts(harness_root, args.since or week, REPO_ROOT, apply=args.apply)))
+        return 0
     snap = args.snapshot
     if not snap:
         logs = args.logs or path_constants.game_logs_path
@@ -1113,13 +1270,12 @@ def main(argv=None) -> int:
             print(snap)
             return 0
     base = getattr(path_constants, "base_game_path", None)
-    since = None if args.no_harness else (
-        args.since or (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=HARNESS_DAYS)).date())
+    since = None if args.no_harness else (args.since or week)
     sys.stdout.write(report(
         snap, docs_root=REPO_ROOT, mod_root=args.mod_root or path_constants.mod_path,
         vanilla_game=os.path.join(base, "game") if base else None,
         git_ref=args.git_ref or None, full=args.full,
-        harness_root=args.harness or getattr(path_constants, "game_qa_backup_path", None),
+        harness_root=harness_root,
         harness_since=since))
     return 0
 

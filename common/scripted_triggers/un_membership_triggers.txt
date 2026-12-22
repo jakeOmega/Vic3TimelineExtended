@@ -43,6 +43,22 @@ un_entry_unlocked = {
 	}
 }
 
+# un_events_on_action's net adds je_united_nations (te_entry_net): the rule on,
+# the entry unlocked, and no record of it, active or inactive. The rule off ends
+# the organisation as if it had never been founded (un_stop_for_rule), so once
+# it is back on a power with the technology gets the entry and can found the
+# United Nations anew, and then every country gets it and can join (the owner,
+# 2026-12-22, #1826).
+# Scope: country
+un_entry_due = {
+	te_united_nations_on = yes
+	NOT = { has_journal_entry = je_united_nations }
+	NOT = { has_inactive_journal_entry = je_united_nations }
+	NOT = { is_country_type = decentralized }
+	is_revolutionary = no
+	un_entry_unlocked = yes
+}
+
 # The technology a great power needs to found the organisation (un_found_button,
 # un_act_found_sgui): Intergovernmental Organizations (era 6) under the late
 # unlock; also Multilateral Alliances (era 4) under the early one, the age of

@@ -217,6 +217,54 @@ ww_resting_after_early_war = {
 	NOT = { has_technology_researched = combined_arms }
 }
 
+# This country holds a world war's phase variables or its side latches, from the
+# outbreak to the end of the aftermath: what ww_stop_for_rule clears after the
+# rule is switched off.
+# Scope: country
+ww_holds_war_state = {
+	OR = {
+		has_variable = ww_active_phase
+		has_variable = ww_peace_concluded
+		has_variable = ww_war_began
+		has_variable = ww_fought_as_aggressor
+		has_variable = ww_fought_as_defender
+	}
+}
+
+# world_war_events_on_action's net adds je_world_war (te_entry_net): the rule
+# on, the entry's own `possible` met, which add_journal_entry skips, and no
+# record of the entry, active or inactive. A country with no record is one
+# whose entry ended on the rule, or whose inactive record disable_evaluation
+# removed while the rule was off (from the game's start, when it began off).
+# Only if the rule never cut a world war short (ww_ended_by_rule,
+# ww_stop_for_rule): the teardown leaves no trace of who fought, so an entry
+# back at the leadup would let two powers start a second one (the owner,
+# 2026-12-22, #1826). The tests that walk every country come last; the last,
+# as the net's other branch: an entry added while a world war winds down would
+# read that war's peace as its own.
+# Scope: country, ROOT the same
+ww_entry_due = {
+	te_world_war_on = yes
+	country_rank >= rank_value:great_power
+	NOT = { has_journal_entry = je_world_war }
+	NOT = { has_inactive_journal_entry = je_world_war }
+	NOT = { has_global_variable = ww_ended_by_rule }
+	NOT = { has_variable = ww_entry_resolved }
+	NOT = { ww_resting_after_early_war = yes }
+	is_revolutionary = no
+	# ww_era_reached, written out: scripts/analysis/event_guarantees.py opens one
+	# level of scripted trigger, and reads here what the entry's events may assume.
+	OR = {
+		has_technology_researched = combined_arms
+		AND = {
+			te_world_war_early = yes
+			has_technology_researched = trench_works
+		}
+	}
+	ww_opposed_great_power_exists = yes
+	NOT = { any_country = { has_variable = ww_peace_concluded } }
+}
+
 # --- True if global conditions are ripe for a world war ---
 world_war_conditions_met = {
 	# Must be at least a great power

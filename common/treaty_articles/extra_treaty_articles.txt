@@ -381,16 +381,26 @@ education_aid = {
 	# This modifier applies to the country receiving aid (the target).
 	target_modifier = {
 		country_treaty_leverage_generation_add = 200
-		state_education_access_add = 0.1
 	}
 
-	source_modifier = {
-		country_institution_cost_institution_schools_mult = 0.1
-	}
-
-	flags = { show_in_lens can_be_renegotiated }
+	# No show_in_lens: the engine refuses an article with required_inputs in
+	# the map lens (logs an error and drops it).
+	flags = { can_be_renegotiated }
 
 	usage_limit = once_per_side
+
+	# Negotiated amount (#544): the aid level, 1 to 5. Each level costs
+	# the donor 10% more for its schools and adds half the old benefit
+	# (te_treaty_amounts.1's monthly refresh, te_ta_education_aid_*).
+	required_inputs = {
+		quantity
+	}
+	quantity_min_value = {
+		value = 1
+	}
+	quantity_max_value = {
+		value = te_ta_aid_level_max
+	}
 
 	# This article is only visible if the potential provider has unlocked it via their power bloc.
 	visible = {
@@ -421,10 +431,40 @@ education_aid = {
 		}
 	}
 
+	on_entry_into_force = {
+		custom_tooltip_no_bullet = education_aid_effects_desc
+		# The scaled modifiers a day later, not at the next month's refresh.
+		hidden_effect = {
+			scope:article_options ?= {
+				source_country = { trigger_event = { id = te_treaty_amounts.1 days = 1 } }
+				target_country = { trigger_event = { id = te_treaty_amounts.1 days = 1 } }
+			}
+		}
+	}
 
 	ai = {
 		treaty_categories = { other }
 		article_ai_usage = { offer }
+		# The AI offers (offer only): level 1, one more for a bloc partner and
+		# one more for a recipient where few can read.
+		quantity_input_value = {
+			value = 1
+			if = {
+				limit = {
+					exists = scope:other_country
+					is_in_same_power_bloc = scope:other_country
+				}
+				add = 1
+			}
+			if = {
+				limit = {
+					exists = scope:other_country
+					scope:other_country = { literacy_rate < 0.2 }
+				}
+				add = 1
+			}
+		}
+
 		evaluation_chance = {
 			value = 0.1
 			if = {
@@ -446,6 +486,25 @@ education_aid = {
 			}
 			else = {
 				scope:source_country = { save_temporary_scope_as = te_treaty_partner }
+			}
+			# The aid level (#544): the donor weighs its cost, -8 a level above
+			# 1; the recipient values it, +5 a level above 1.
+			if = {
+				limit = { scope:source_country ?= this }
+				add = {
+					desc = "te_ta_ai_aid_amount_cost"
+					value = te_ta_draft_aid_level
+					subtract = 1
+					multiply = -8
+				}
+			}
+			else = {
+				add = {
+					desc = "te_ta_ai_aid_amount_value"
+					value = te_ta_draft_aid_level
+					subtract = 1
+					multiply = 5
+				}
 			}
 			# Don't help hostile countries
 			if = {
@@ -513,28 +572,30 @@ healthcare_aid = {
 	max_target_involvement = 1000
 	target_involvement_applies_to = target_country
 
-	source_modifier = {
-		country_institution_cost_institution_health_system_mult = 0.1
-	}
-
-	# The recipient (owner, 2026-11-14; docs/systems/mod_systems/demographics.md, "The Healthcare principles"): the
-	# Healthcare principles' pair, flat, so it reaches a country with no health system. Under Full the census reads
-	# Health Care Access (40% + it) and Spread of Medicine and drops the absorbed mortality line; outside Full the moved
-	# lines' pair applies that line as the -5% mortality the article always gave (te_demog_lines_refresh).
-	# Treatment of Infection (owner, 2026-11-14): the aid brings the medicine, so a recipient without the technologies
-	# gains too. The one treatment line off a technology; the target's cap (0.99) holds it for an advanced recipient.
+	# What the recipient gains is te_ta_healthcare_aid_received
+	# (te_treaty_amount_modifiers.txt, where the choice of lines is explained).
 	target_modifier = {
 		country_treaty_leverage_generation_add = 200
-		state_health_care_access_add = 0.1
-		state_medical_diffusion_add = 0.1
-		state_infection_treatment_add = 0.1
-		state_demog_absorbed_mortality_mult = -0.05
-		state_standard_of_living_add = 1
 	}
 
-	flags = { show_in_lens can_be_renegotiated }
+	# No show_in_lens: the engine refuses an article with required_inputs in
+	# the map lens (logs an error and drops it).
+	flags = { can_be_renegotiated }
 
 	usage_limit = once_per_side
+
+	# Negotiated amount (#544): the aid level, 1 to 5. Each level costs
+	# the donor 10% more for its health system and adds half the old benefit
+	# (te_treaty_amounts.1's monthly refresh, te_ta_healthcare_aid_*).
+	required_inputs = {
+		quantity
+	}
+	quantity_min_value = {
+		value = 1
+	}
+	quantity_max_value = {
+		value = te_ta_aid_level_max
+	}
 
 	visible = {
 		power_bloc ?= {
@@ -566,9 +627,40 @@ healthcare_aid = {
 		}
 	}
 
+	on_entry_into_force = {
+		custom_tooltip_no_bullet = healthcare_aid_effects_desc
+		# The scaled modifiers a day later, not at the next month's refresh.
+		hidden_effect = {
+			scope:article_options ?= {
+				source_country = { trigger_event = { id = te_treaty_amounts.1 days = 1 } }
+				target_country = { trigger_event = { id = te_treaty_amounts.1 days = 1 } }
+			}
+		}
+	}
+
 	ai = {
 		treaty_categories = { other }
 		article_ai_usage = { offer }
+		# The AI offers (offer only): level 1, one more for a bloc partner and
+		# one more for a recipient in real poverty.
+		quantity_input_value = {
+			value = 1
+			if = {
+				limit = {
+					exists = scope:other_country
+					is_in_same_power_bloc = scope:other_country
+				}
+				add = 1
+			}
+			if = {
+				limit = {
+					exists = scope:other_country
+					scope:other_country = { average_sol_for_primary_cultures < 10 }
+				}
+				add = 1
+			}
+		}
+
 		evaluation_chance = {
 			value = 0.1
 			if = {
@@ -590,6 +682,25 @@ healthcare_aid = {
 			}
 			else = {
 				scope:source_country = { save_temporary_scope_as = te_treaty_partner }
+			}
+			# The aid level (#544): the donor weighs its cost, -8 a level above
+			# 1; the recipient values it, +5 a level above 1.
+			if = {
+				limit = { scope:source_country ?= this }
+				add = {
+					desc = "te_ta_ai_aid_amount_cost"
+					value = te_ta_draft_aid_level
+					subtract = 1
+					multiply = -8
+				}
+			}
+			else = {
+				add = {
+					desc = "te_ta_ai_aid_amount_value"
+					value = te_ta_draft_aid_level
+					subtract = 1
+					multiply = 5
+				}
 			}
 			# Don't help hostile countries
 			if = {
@@ -658,20 +769,30 @@ security_aid = {
 	max_target_involvement = 1000
 	target_involvement_applies_to = target_country
 
-	source_modifier = {
-		country_institution_cost_institution_police_mult = 0.1
-	}
-
 	target_modifier = {
 		country_treaty_leverage_generation_add = 200
-		state_turmoil_effects_mult = -0.2
 		country_liberty_desire_add = -0.1
 		country_colonial_stability_drift_add = 0.1
 	}
 
-	flags = { show_in_lens can_be_renegotiated }
+	# No show_in_lens: the engine refuses an article with required_inputs in
+	# the map lens (logs an error and drops it).
+	flags = { can_be_renegotiated }
 
 	usage_limit = once_per_side
+
+	# Negotiated amount (#544): the aid level, 1 to 5. Each level costs
+	# the donor 10% more for its police and adds half the old benefit
+	# (te_treaty_amounts.1's monthly refresh, te_ta_security_aid_*).
+	required_inputs = {
+		quantity
+	}
+	quantity_min_value = {
+		value = 1
+	}
+	quantity_max_value = {
+		value = te_ta_aid_level_max
+	}
 
 	visible = {
 		power_bloc ?= {
@@ -703,9 +824,40 @@ security_aid = {
 		}
 	}
 
+	on_entry_into_force = {
+		custom_tooltip_no_bullet = security_aid_effects_desc
+		# The scaled modifiers a day later, not at the next month's refresh.
+		hidden_effect = {
+			scope:article_options ?= {
+				source_country = { trigger_event = { id = te_treaty_amounts.1 days = 1 } }
+				target_country = { trigger_event = { id = te_treaty_amounts.1 days = 1 } }
+			}
+		}
+	}
+
 	ai = {
 		treaty_categories = { other }
 		article_ai_usage = { offer }
+		# The AI offers (offer only): level 1, one more for a bloc partner and
+		# one more for a recipient in turmoil.
+		quantity_input_value = {
+			value = 1
+			if = {
+				limit = {
+					exists = scope:other_country
+					is_in_same_power_bloc = scope:other_country
+				}
+				add = 1
+			}
+			if = {
+				limit = {
+					exists = scope:other_country
+					scope:other_country = { any_scope_state = { turmoil > 0.25 } }
+				}
+				add = 1
+			}
+		}
+
 		evaluation_chance = {
 			value = 0.1
 			if = {
@@ -727,6 +879,25 @@ security_aid = {
 			}
 			else = {
 				scope:source_country = { save_temporary_scope_as = te_treaty_partner }
+			}
+			# The aid level (#544): the donor weighs its cost, -8 a level above
+			# 1; the recipient values it, +5 a level above 1.
+			if = {
+				limit = { scope:source_country ?= this }
+				add = {
+					desc = "te_ta_ai_aid_amount_cost"
+					value = te_ta_draft_aid_level
+					subtract = 1
+					multiply = -8
+				}
+			}
+			else = {
+				add = {
+					desc = "te_ta_ai_aid_amount_value"
+					value = te_ta_draft_aid_level
+					subtract = 1
+					multiply = 5
+				}
 			}
 			# Don't help hostile countries
 			if = {
@@ -824,7 +995,7 @@ development_assistance = {
 		value = 1
 	}
 	quantity_max_value = {
-		value = te_ta_dev_aid_level_max
+		value = te_ta_aid_level_max
 	}
 
 	visible = {
@@ -909,7 +1080,7 @@ development_assistance = {
 				limit = { scope:source_country ?= this }
 				add = {
 					desc = "te_ta_ai_aid_amount_cost"
-					value = te_ta_draft_dev_aid_level
+					value = te_ta_draft_aid_level
 					subtract = 1
 					multiply = -8
 				}
@@ -917,7 +1088,7 @@ development_assistance = {
 			else = {
 				add = {
 					desc = "te_ta_ai_aid_amount_value"
-					value = te_ta_draft_dev_aid_level
+					value = te_ta_draft_aid_level
 					subtract = 1
 					multiply = 5
 				}
@@ -1506,8 +1677,10 @@ nuclear_disarmament = {  # REVIEWED 2026-11-03 (involvement): an imposed restric
 	maintenance_paid_by = target_country
 	cost = 200
 
+	# The demander's inspectors stay as long as the treaty does (#286).
 	source_modifier = {
 		country_nuclear_disarmament_bool = yes
+		country_legitimacy_base_add = -5
 	}
 
 	flags = { show_in_lens can_be_enforced }
@@ -1814,14 +1987,44 @@ nuclear_disarmament = {  # REVIEWED 2026-11-03 (involvement): an imposed restric
 			# zeroing below, which also clears the warheads' progress the
 			# removal loads back to the bar.
 			nd_delivery_remove_legs = yes
-			set_variable = { name = nuclear_weapon_stockpile value = 0 }
+			# The warheads are destroyed over time under inspection (#286;
+			# nd_treaty_disarm_step). nd_is_armed reads the treaty's own flag,
+			# so none can be used, or counts as an arsenal, meanwhile.
+			nd_treaty_disarm_begin = yes
 			set_variable = { name = nuclear_weapon_program_progress value = 0 }
 			set_variable = { name = nuclear_weapons_program_funding value = 0 }
 			remove_modifier = nuclear_power
-			# The removal rebuilt reach while the stockpile still stood. Again
-			# now it is zeroed (nd_is_armed reads the variable), so the list
-			# and the Focus rows' counts are an unarmed country's at once.
+			# The removal rebuilt reach before the warheads were given up. Once
+			# more after it; should the treaty's flag not be readable in this
+			# block yet, the weekly refresh catches up.
 			nd_reach_refresh = yes
+		}
+	}
+
+	# Breaking it early is a case the General Assembly can hold against the
+	# country that agreed to disarm (#286). Whatever was not yet destroyed is
+	# its arsenal again: nd_treaty_disarm_step sees the treaty gone.
+	on_break = {
+		if = {
+			limit = { scope:withdrawing_country = scope:article.source_country }
+			scope:withdrawing_country = {
+				un_dossier_record = { RECORD = nuclear POINTS = un_dos_points_npt_breach }
+				# Vanilla's infamy for breaking a treaty, which each article
+				# charges for itself (04_take_on_debt.txt): 1 a year left of
+				# the binding period, at least 5 and at most 20.
+				change_infamy = {
+					value = {
+						add = 1
+						multiply = {
+							value = scope:treaty_options.remaining_binding_period
+							min = 365
+							divide = 365
+						}
+						max = 20
+						min = 5
+					}
+				}
+			}
 		}
 	}
 }
@@ -1841,12 +2044,27 @@ nuclear_program_aid = {
 
 	target_modifier = {
 		country_receiving_nuclear_program_aid_bool = yes
-		country_nuclear_program_progress_mult = 1.0
 	}
 
-	flags = { show_in_lens can_be_renegotiated }
+	# No show_in_lens: the engine refuses an article with required_inputs in
+	# the map lens (logs an error and drops it).
+	flags = { can_be_renegotiated }
 
 	usage_limit = once_per_side
+
+	# Negotiated amount (#544): the aid level, 1 to 5. Level 1 is
+	# the old +100% progress for influence alone; each level above adds 25% and
+	# costs the donor 50 innovation a week (te_treaty_amounts.1's monthly
+	# refresh, te_ta_nuclear_aid_*).
+	required_inputs = {
+		quantity
+	}
+	quantity_min_value = {
+		value = 1
+	}
+	quantity_max_value = {
+		value = te_ta_aid_level_max
+	}
 
 	visible = {
 		has_modifier = nuclear_power
@@ -1922,9 +2140,24 @@ nuclear_program_aid = {
 		}
 	}
 
+	on_entry_into_force = {
+		custom_tooltip_no_bullet = nuclear_program_aid_effects_desc
+		# The scaled modifiers a day later, not at the next month's refresh.
+		hidden_effect = {
+			scope:article_options ?= {
+				source_country = { trigger_event = { id = te_treaty_amounts.1 days = 1 } }
+				target_country = { trigger_event = { id = te_treaty_amounts.1 days = 1 } }
+			}
+		}
+	}
+
 	ai = {
 		treaty_categories = { other }
 		article_ai_usage = { offer }
+		# The AI offers level 1: it parts with no innovation for another's bomb.
+		quantity_input_value = {
+			value = 1
+		}
 		evaluation_chance = {
 			# Root-only proposal frequency; partner preferences belong in acceptance.
 			value = 0.1
@@ -1939,6 +2172,13 @@ nuclear_program_aid = {
 				add = {
 					desc = "DIPLOMATIC_ACCEPTANCE_BASE"
 					value = -100
+				}
+				# The aid level (#544): -10 a level above 1.
+				add = {
+					desc = "te_ta_ai_aid_amount_cost"
+					value = te_ta_draft_aid_level
+					subtract = 1
+					multiply = -10
 				}
 				# Refuse to give nukes to hostile/antagonistic nations
 				if = {
@@ -2010,6 +2250,12 @@ nuclear_program_aid = {
 				add = {
 					desc = "DIPLOMATIC_ACCEPTANCE_BASE"
 					value = 50
+				}
+				add = {
+					desc = "te_ta_ai_aid_amount_value"
+					value = te_ta_draft_aid_level
+					subtract = 1
+					multiply = 5
 				}
 				if = {
 					limit = { country_rank >= rank_value:major_power }

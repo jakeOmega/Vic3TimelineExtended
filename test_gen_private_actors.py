@@ -452,9 +452,11 @@ class MovementActorTest(unittest.TestCase):
         self.assertFalse(set(cfg.MA_HOSTED) & set(cfg.MA_HOST_WAITS))
         for movement in cfg.MA_HOSTED:
             self.assertIn(movement, self.plan.movements)
-        # a type of a culture's or a religion's own that is hosted is a slot type, never keyed by type; the one
-        # exception is slice B2's cultural majority, one a country (its definition picks no culture for each movement)
-        self.assertLessEqual(set(cfg.MA_HOSTED) & set(cfg.MOVEMENT_MONEY_EXCLUDED) - set(cfg.ORG_VANGUARD_B2),
+        # a type of a culture's or a religion's own that is hosted is a slot type, never keyed by type; the
+        # exceptions are slice B2's cultural majority and slice D's Minority Rights, one a country each (their
+        # definitions pick no culture for each movement)
+        one_a_country = {*cfg.ORG_VANGUARD_B2, "movement_minority_rights"}
+        self.assertLessEqual(set(cfg.MA_HOSTED) & set(cfg.MOVEMENT_MONEY_EXCLUDED) - one_a_country,
                              set(gen.ma_slot_types(self.plan)))
         for movement in cfg.ORG_VANGUARD_B2:
             self.assertNotIn(movement, self.plan.ma_keyed)

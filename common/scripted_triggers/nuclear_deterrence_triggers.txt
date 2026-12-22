@@ -2623,7 +2623,14 @@ nd_plausible_attacker_of = {
 	}
 }
 
+# Not in the ten quiet weeks after a false warning reached the government in a
+# war (nd_warning_quiet, nd_start_unconfirmed_warning; #1904). A crisis reads
+# past the mark: its warnings are the crisis.
 nd_incident_eligible_warning = {
+	OR = {
+		NOT = { has_variable = nd_warning_quiet }
+		nd_in_crisis = yes
+	}
 	has_technology_researched = radar
 	nd_readiness_heightened_or_higher = yes
 	nd_has_plausible_attacker = yes

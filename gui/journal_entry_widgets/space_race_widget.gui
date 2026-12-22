@@ -1010,7 +1010,7 @@ types space_race_widget_types
 	type te_sr_sec_control = flowcontainer {
 		direction = vertical
 		ignoreinvisible = yes
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		spacing = 2
 
 		te_sr_section_header = {
@@ -1299,7 +1299,7 @@ types space_race_widget_types
 	type te_sr_sec_rivals = flowcontainer {
 		direction = vertical
 		ignoreinvisible = yes
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		spacing = 2
 
 		te_sr_section_header = {
@@ -5135,7 +5135,6 @@ types space_race_widget_types
 	type te_sr_sec_colonies = flowcontainer {
 		direction = vertical
 		ignoreinvisible = yes
-		parentanchor = hcenter
 		minimumsize = { 520 -1 }
 		spacing = 2
 		visible = "[JournalEntry.IsActive]"
@@ -5820,7 +5819,6 @@ types space_race_widget_types
 	type te_sr_sec_colonies_brief = flowcontainer {
 		direction = vertical
 		ignoreinvisible = yes
-		parentanchor = hcenter
 		minimumsize = { 520 -1 }
 		spacing = 2
 		visible = "[Not( Country.IsLocalPlayer )]"
@@ -6751,7 +6749,6 @@ types space_race_widget_types
 	type te_sr_sec_solar_system = flowcontainer {
 		direction = vertical
 		ignoreinvisible = yes
-		parentanchor = hcenter
 		minimumsize = { 520 -1 }
 		spacing = 2
 		visible = "[JournalEntry.IsActive]"
@@ -6991,7 +6988,6 @@ types space_race_widget_types
 	type te_sr_sec_colony_fleets = flowcontainer {
 		direction = vertical
 		ignoreinvisible = yes
-		parentanchor = hcenter
 		minimumsize = { 520 -1 }
 		spacing = 2
 		visible = "[JournalEntry.IsActive]"
@@ -11000,7 +10996,6 @@ types space_race_widget_types
 	type te_sr_sec_space_command = flowcontainer {
 		direction = vertical
 		ignoreinvisible = yes
-		parentanchor = hcenter
 		minimumsize = { 520 -1 }
 		spacing = 2
 		visible = "[And( JournalEntry.IsActive, EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_colonies_full'), '(CFixedPoint)1' ) )]"
@@ -11476,7 +11471,6 @@ types space_race_widget_types
 	type te_sr_sec_space_fleets = flowcontainer {
 		direction = vertical
 		ignoreinvisible = yes
-		parentanchor = hcenter
 		minimumsize = { 520 -1 }
 		spacing = 2
 		visible = "[And( JournalEntry.IsActive, EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_colonies_full'), '(CFixedPoint)1' ) )]"
@@ -11519,25 +11513,34 @@ types space_race_widget_types
 			te_sr_fleet_rows = {}
 		}
 
-		te_sr_section_header = {
-			blockoverride "left_text" {
-				text = "je_space_race_widget_locations_header"
+		### Locations: its header and panel in a slot with no anchor, so they move
+		### down as the fleet rows above grow (gui_modding_guide.md gotcha #52, #2040).
+		flowcontainer = {
+			direction = vertical
+			ignoreinvisible = yes
+			minimumsize = { 520 -1 }
+			spacing = 2
+
+			te_sr_section_header = {
+				blockoverride "left_text" {
+					text = "je_space_race_widget_locations_header"
+				}
+				blockoverride "onclick" {
+					onclick = "[GetVariableSystem.Toggle('sr_panel_locations_closed')]"
+				}
+				blockoverride "onclick_showmore" {
+					visible = "[GetVariableSystem.Exists('sr_panel_locations_closed')]"
+				}
+				blockoverride "onclick_showless" {
+					visible = "[Not(GetVariableSystem.Exists('sr_panel_locations_closed'))]"
+				}
 			}
-			blockoverride "onclick" {
-				onclick = "[GetVariableSystem.Toggle('sr_panel_locations_closed')]"
-			}
-			blockoverride "onclick_showmore" {
-				visible = "[GetVariableSystem.Exists('sr_panel_locations_closed')]"
-			}
-			blockoverride "onclick_showless" {
+
+			te_sr_panel = {
 				visible = "[Not(GetVariableSystem.Exists('sr_panel_locations_closed'))]"
+
+				te_sr_location_cells = {}
 			}
-		}
-
-		te_sr_panel = {
-			visible = "[Not(GetVariableSystem.Exists('sr_panel_locations_closed'))]"
-
-			te_sr_location_cells = {}
 		}
 	}
 
@@ -13571,7 +13574,7 @@ types space_race_widget_types
 	type te_sr_sec_powers = flowcontainer {
 		direction = vertical
 		ignoreinvisible = yes
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		spacing = 2
 
 		te_sr_section_header = {
@@ -13659,7 +13662,7 @@ types space_race_widget_types
 	type te_sr_sec_orbit = flowcontainer {
 		direction = vertical
 		ignoreinvisible = yes
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		spacing = 2
 
 		te_sr_section_header = {
@@ -13945,14 +13948,23 @@ types space_race_widget_types
 			flowcontainer = {
 				name = "te_systems_window_space_race_summary"
 				visible = "[GetScriptedGui('te_window_space_race_tab_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"
-				parentanchor = hcenter
 				direction = vertical
 				ignoreinvisible = yes
-				spacing = 4
-				minimumsize = { 520 -1 }
+				minimumsize = { 554 -1 }
 
-				te_sr_sec_powers = {}
-				te_sr_sec_orbit = {}
+				### No anchor on the root, which flows under the milestones as they
+				### grow, as wide as their headers (gotcha #52, #2040); the sections'
+				### column is centered in it.
+				flowcontainer = {
+					parentanchor = hcenter
+					direction = vertical
+					ignoreinvisible = yes
+					spacing = 4
+					minimumsize = { 520 -1 }
+
+					te_sr_sec_powers = {}
+					te_sr_sec_orbit = {}
+				}
 			}
 		}
 	}
@@ -14004,7 +14016,6 @@ types space_race_widget_types
 
 			flowcontainer = {
 				visible = "[GetScriptedGui('te_window_space_race_tab_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"
-				parentanchor = hcenter
 				direction = vertical
 				ignoreinvisible = yes
 				spacing = 4
@@ -15474,7 +15485,6 @@ types space_race_widget_types
 	### which the status relays as its sr_debris and full screen empties.
 	type te_sr_solar_colonization_mission = flowcontainer {
 		direction = vertical
-		parentanchor = hcenter
 		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
 		spacing = 4
@@ -15554,7 +15564,6 @@ types space_race_widget_types
 	### Space Command and Space Fleets.
 	type te_sr_solar_colonization_fleets = flowcontainer {
 		direction = vertical
-		parentanchor = hcenter
 		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
 		spacing = 4
@@ -15568,7 +15577,6 @@ types space_race_widget_types
 	### solar_colonization's Colonies.
 	type te_sr_solar_colonization_colonies = flowcontainer {
 		direction = vertical
-		parentanchor = hcenter
 		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
 		spacing = 4
@@ -15580,7 +15588,6 @@ types space_race_widget_types
 	### solar_colonization's Solar System: the map and the worlds.
 	type te_sr_solar_colonization_system = flowcontainer {
 		direction = vertical
-		parentanchor = hcenter
 		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
 		spacing = 4
