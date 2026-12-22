@@ -604,6 +604,11 @@ world_war_events.5 = {
 			# Which of the early unlock's two wars this is, for every entry that
 			# closes after it (ww_mark_entry_resolved).
 			ww_record_war_kind = yes
+			# Everyone playing hears it, whichever side they take.
+			every_country = {
+				limit = { is_player = yes }
+				te_play_music_cue = { CUE = mx_mood_tr_19 }
+			}
 			# Mark only the two primary belligerents
 			set_variable = ww_active_phase
 			set_variable = ww_aggressor_side

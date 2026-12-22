@@ -922,7 +922,10 @@ nuclear_weapon_events.9 = {
 	}
 
 	immediate = {
-
+		if = {
+			limit = { scope:first_nuke_country = { has_variable = is_world_first_nuclear_power } }
+			te_play_music_cue = { CUE = mx_mood_tr_03 }
+		}
 	}
 
 	# World-first: shock and existential dread
@@ -998,7 +1001,10 @@ nuclear_weapon_events.10 = {
 	}
 
 	immediate = {
-
+		if = {
+			limit = { has_variable = is_world_first_nuclear_power }
+			te_play_music_cue = { CUE = mx_mood_tr_03 }
+		}
 	}
 
 	# World-first: a historic achievement

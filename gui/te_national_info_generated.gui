@@ -507,6 +507,12 @@ types te_national_info_generated_types
 					blockoverride "te_tab_header_size" {
 						size = { 1620 44 }
 					}
+					blockoverride "te_tab_foot_strip_size" {
+						minimumsize = { 1620 -1 }
+					}
+					blockoverride "te_tab_foot_button_size" {
+						size = { 1620 32 }
+					}
 					blockoverride "te_demog_tab_layout" {
 						te_demog_browser_sections = {}
 					}
@@ -561,6 +567,12 @@ types te_national_info_generated_types
 				te_nation_tab_body = {
 					blockoverride "te_tab_header_size" {
 						size = { 1620 44 }
+					}
+					blockoverride "te_tab_foot_strip_size" {
+						minimumsize = { 1620 -1 }
+					}
+					blockoverride "te_tab_foot_button_size" {
+						size = { 1620 32 }
 					}
 					blockoverride "te_nation_tab_layout" {
 						te_nation_wide_sections = {}
@@ -617,6 +629,12 @@ types te_national_info_generated_types
 					blockoverride "te_tab_header_size" {
 						size = { 1620 44 }
 					}
+					blockoverride "te_tab_foot_strip_size" {
+						minimumsize = { 1620 -1 }
+					}
+					blockoverride "te_tab_foot_button_size" {
+						size = { 1620 32 }
+					}
 					blockoverride "te_np_tab_layout" {
 						te_np_wide_sections = {}
 					}
@@ -671,6 +689,12 @@ types te_national_info_generated_types
 				te_banking_tab_body = {
 					blockoverride "te_tab_header_size" {
 						size = { 1620 44 }
+					}
+					blockoverride "te_tab_foot_strip_size" {
+						minimumsize = { 1620 -1 }
+					}
+					blockoverride "te_tab_foot_button_size" {
+						size = { 1620 32 }
 					}
 					blockoverride "te_banking_tab_layout" {
 						te_banking_wide_sections = {}
@@ -745,6 +769,12 @@ types te_national_info_generated_types
 					blockoverride "te_tab_header_size" {
 						size = { 1620 44 }
 					}
+					blockoverride "te_tab_foot_strip_size" {
+						minimumsize = { 1620 -1 }
+					}
+					blockoverride "te_tab_foot_button_size" {
+						size = { 1620 32 }
+					}
 					blockoverride "te_tax_tab_layout" {
 						te_tax_wide_sections = {}
 					}
@@ -804,6 +834,12 @@ types te_national_info_generated_types
 					blockoverride "te_tab_header_size" {
 						size = { 1620 44 }
 					}
+					blockoverride "te_tab_foot_strip_size" {
+						minimumsize = { 1620 -1 }
+					}
+					blockoverride "te_tab_foot_button_size" {
+						size = { 1620 32 }
+					}
 					blockoverride "te_gm_tab_layout" {
 						te_gm_wide_sections = {}
 					}
@@ -858,6 +894,12 @@ types te_national_info_generated_types
 				te_ce_tab_body = {
 					blockoverride "te_tab_header_size" {
 						size = { 1620 44 }
+					}
+					blockoverride "te_tab_foot_strip_size" {
+						minimumsize = { 1620 -1 }
+					}
+					blockoverride "te_tab_foot_button_size" {
+						size = { 1620 32 }
 					}
 					blockoverride "te_ce_tab_layout" {
 						te_ce_wide_sections = {}
@@ -932,6 +974,12 @@ types te_national_info_generated_types
 					blockoverride "te_tab_header_size" {
 						size = { 1620 44 }
 					}
+					blockoverride "te_tab_foot_strip_size" {
+						minimumsize = { 1620 -1 }
+					}
+					blockoverride "te_tab_foot_button_size" {
+						size = { 1620 32 }
+					}
 					blockoverride "te_seabed_tab_layout" {
 						te_seabed_wide_sections = {}
 					}
@@ -986,6 +1034,12 @@ types te_national_info_generated_types
 				te_ch_tab_body = {
 					blockoverride "te_tab_header_size" {
 						size = { 1620 44 }
+					}
+					blockoverride "te_tab_foot_strip_size" {
+						minimumsize = { 1620 -1 }
+					}
+					blockoverride "te_tab_foot_button_size" {
+						size = { 1620 32 }
 					}
 					blockoverride "te_ch_tab_layout" {
 						te_ch_wide_sections = {}
@@ -1107,6 +1161,12 @@ types te_national_info_generated_types
 					blockoverride "te_tab_header_size" {
 						size = { 1620 44 }
 					}
+					blockoverride "te_tab_foot_strip_size" {
+						minimumsize = { 1620 -1 }
+					}
+					blockoverride "te_tab_foot_button_size" {
+						size = { 1620 32 }
+					}
 					blockoverride "te_nuclear_tab_layout" {
 						te_nuclear_wide_sections = {}
 					}
@@ -1162,6 +1222,12 @@ types te_national_info_generated_types
 					blockoverride "te_tab_header_size" {
 						size = { 1620 44 }
 					}
+					blockoverride "te_tab_foot_strip_size" {
+						minimumsize = { 1620 -1 }
+					}
+					blockoverride "te_tab_foot_button_size" {
+						size = { 1620 32 }
+					}
 					blockoverride "te_grid_tab_layout" {
 						te_grid_wide_sections = {}
 					}
@@ -1216,6 +1282,12 @@ types te_national_info_generated_types
 				te_pa_tab_body = {
 					blockoverride "te_tab_header_size" {
 						size = { 1620 44 }
+					}
+					blockoverride "te_tab_foot_strip_size" {
+						minimumsize = { 1620 -1 }
+					}
+					blockoverride "te_tab_foot_button_size" {
+						size = { 1620 32 }
 					}
 					blockoverride "te_pa_tab_layout" {
 						te_pa_wide_sections = {}

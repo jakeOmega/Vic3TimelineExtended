@@ -651,7 +651,7 @@ The glossary is for setting vocabulary, not mechanics, and the mod's 196 game co
 
 ### 4.9 `play_music_cue`
 
-It plays an existing cue, and the mod ships no music (no `music/` folder), so this means picking vanilla cues for a handful of moments: the first nuclear detonation, the Moon landing, a world war breaking out, a climate tipping point. Low value; do it with an event pass, not on its own.
+It plays an existing cue, and the mod ships no music (no `music/` folder), so this means picking vanilla cues for a handful of moments: the first nuclear detonation, the Moon landing, a world war breaking out, a climate tipping point. **Done (#1439)** through `te_play_music_cue`; `test_music_cues.py` pins the track names.
 
 ### 4.10 Regnal numbers
 

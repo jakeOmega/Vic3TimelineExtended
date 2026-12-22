@@ -521,7 +521,7 @@ types un_layout_widget_types
 	### columns place it; the journal draws the text itself.
 	type te_un_sec_status = flowcontainer {
 		visible = "[GetScriptedGui('un_status_text_sgui').IsShown( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]"
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		direction = vertical
 		ignoreinvisible = yes
 
@@ -551,7 +551,7 @@ types un_layout_widget_types
 	### Everything a returning player checks, open by default.
 	type te_un_status_sections = flowcontainer {
 		direction = vertical
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
 		spacing = 4
 		visible = "[JournalEntry.IsActive]"
@@ -650,7 +650,7 @@ types un_layout_widget_types
 	### The chart, then the record.
 	type te_un_reference_sections = flowcontainer {
 		direction = vertical
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
 		spacing = 4
 		visible = "[JournalEntry.IsActive]"

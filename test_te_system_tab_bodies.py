@@ -89,7 +89,7 @@ class FrameTest(unittest.TestCase):
         self.assertLessEqual({("direction", "vertical"), ("parentanchor", "hcenter"), ("ignoreinvisible", "yes"),
                               ("spacing", "10")}, props(column))
         link = [text for kind, name, text in column if kind == "block" and name == "tab_open_journal"][0]
-        self.assertEqual([name for kind, name, _ in _children(link)], ["button"])
+        self.assertEqual([name for kind, name, _ in _children(link)], ["widget"])
 
     def test_the_link(self):
         """Open Journal Entry: shown while the entry runs, at the width every
@@ -97,13 +97,55 @@ class FrameTest(unittest.TestCase):
         m = re.search(r'block "tab_open_journal" \{', self.body)
         self.assertTrue(m)
         link = self.body[m.end():_close(self.body, m.end() - 1)]
-        button = _children(link)[0][2]
-        for line in ('visible = "[JournalEntry.IsActive]"', "using = default_button", "size = { 480 32 }",
+        # a fixed slot with no anchor, the button centered inside: a section
+        # that grows above it moves it down (gui_modding_guide.md gotcha #52)
+        slot = _children(link)[0][2]
+        head, button = slot[:slot.index("button = {")], slot[slot.index("button = {"):]
+        self.assertIn('visible = "[JournalEntry.IsActive]"', head)
+        self.assertRegex(head, r'block "te_tab_foot_button_size" \{\s*size = \{ 520 32 \}\s*\}')
+        self.assertNotIn("parentanchor", head)
+        for line in ("parentanchor = center", "using = default_button", "size = { 480 32 }",
                      'text = "te_system_tab_open_journal"', f'onclick = "{OPEN_JOURNAL}"',
                      'block "tab_open_journal_font" {}', 'block "tab_open_journal_tooltip" {}'):
             self.assertIn(line, button)
         # the font block after default_button, so a body's font wins
         self.assertLess(button.index("using = default_button"), button.index('block "tab_open_journal_font"'))
+
+
+# Sections that keep a centering anchor on their root: each is the first thing in
+# its column, or only what never grows stands above it.
+ANCHORED_SECTIONS = {
+    "te_ce_sec_history", "te_ce_sec_holdings", "te_covert_sec_operations",
+    "te_grid_building_section", "te_gw_sec_history",
+    "te_gw_sec_policies", "te_la_section", "te_nuclear_sec_crisis",
+    "te_nuclear_sec_programme", "te_st_res_sec_inventory", "te_tax_history_section",
+    "te_tax_light_section", "te_tax_politics_section", "te_un_sec_assembly",
+    "te_un_sec_auth_history",
+}
+# The Space Race's sections still to be flowed (#2040).
+ANCHORED_SPACE_RACE = {
+    "te_sr_sec_colonies", "te_sr_sec_colonies_brief", "te_sr_sec_colony_fleets",
+    "te_sr_sec_control", "te_sr_sec_orbit", "te_sr_sec_powers",
+    "te_sr_sec_rivals", "te_sr_sec_solar_system", "te_sr_sec_space_command",
+    "te_sr_sec_space_fleets",
+}
+
+
+class FlowedSectionTest(unittest.TestCase):
+    """A section flows in its column with no anchor and a fixed least width: an
+    anchored one keeps its first-layout place when a section above it grows, and
+    the two overlap (gui_modding_guide.md gotcha #52, #2040)."""
+
+    def test_no_new_section_is_anchored(self):
+        anchored = set()
+        for path in glob.glob(os.path.join(REPO, "gui", "**", "*.gui"), recursive=True):
+            with open(path, encoding="utf-8-sig") as f:
+                text = f.read()
+            for m in re.finditer(r"^\ttype (te_\w+_sec_\w+|te_\w+_section) = flowcontainer \{\n(.*?)^\t\}", text, re.M | re.S):
+                if re.search(r"^\t\tparentanchor", m.group(2), re.M):
+                    anchored.add(m.group(1))
+        self.assertEqual(anchored, ANCHORED_SECTIONS | ANCHORED_SPACE_RACE,
+                         "give a new section minimumsize = { 520 -1 } and no parentanchor; take a flowed one off the list")
 
 
 # The window's journal-entry, seabed, power grids and private actors tabs, as the frame's blocks fill them:
