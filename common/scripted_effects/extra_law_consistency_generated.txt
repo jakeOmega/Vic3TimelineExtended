@@ -4833,6 +4833,16 @@ te_fix_inconsistent_laws = {
 				NOR = {
 					has_law = law_type:law_sakoku
 				}
+			}
+			set_variable = te_law_sweep_replacing
+			activate_law = law_type:law_border_inspection
+			remove_variable = te_law_sweep_replacing
+		}
+		else_if = {
+			limit = {
+				NOR = {
+					has_law = law_type:law_sakoku
+				}
 				has_technology_researched = keynesian_economics
 			}
 			set_variable = te_law_sweep_replacing
@@ -4847,6 +4857,17 @@ te_fix_inconsistent_laws = {
 			}
 			set_variable = te_law_sweep_replacing
 			activate_law = law_type:law_migration_controls
+			remove_variable = te_law_sweep_replacing
+		}
+		else_if = {
+			limit = {
+				NOR = {
+					has_law = law_type:law_sakoku
+				}
+				has_technology_researched = identification_documents
+			}
+			set_variable = te_law_sweep_replacing
+			activate_law = law_type:law_national_quotas
 			remove_variable = te_law_sweep_replacing
 		}
 		else_if = {
@@ -4881,10 +4902,126 @@ te_fix_inconsistent_laws = {
 				NOR = {
 					has_law = law_type:law_sakoku
 				}
+				has_technology_researched = identification_documents
+			}
+			set_variable = te_law_sweep_replacing
+			activate_law = law_type:law_national_quotas
+			remove_variable = te_law_sweep_replacing
+		}
+		else_if = {
+			limit = {
+				NOR = {
+					has_law = law_type:law_sakoku
+				}
+			}
+			set_variable = te_law_sweep_replacing
+			activate_law = law_type:law_border_inspection
+			remove_variable = te_law_sweep_replacing
+		}
+		else_if = {
+			limit = {
+				NOR = {
+					has_law = law_type:law_sakoku
+				}
 				has_technology_researched = civil_rights_movement
 			}
 			set_variable = te_law_sweep_replacing
 			activate_law = law_type:law_selective_immigration
+			remove_variable = te_law_sweep_replacing
+		}
+		else_if = {
+			limit = { always = yes }
+			set_variable = te_law_sweep_replacing
+			activate_law = law_type:law_closed_borders
+			remove_variable = te_law_sweep_replacing
+		}
+	}
+
+	# Active: law_border_inspection  ->  detect violation, cascade replacements
+	if = {
+		limit = {
+			has_law = law_type:law_border_inspection
+			OR = {
+				has_law = law_type:law_sakoku
+			}
+		}
+		if = {
+			limit = {
+				NOR = {
+					has_law = law_type:law_sakoku
+				}
+				has_technology_researched = civil_rights_movement
+			}
+			set_variable = te_law_sweep_replacing
+			activate_law = law_type:law_selective_immigration
+			remove_variable = te_law_sweep_replacing
+		}
+		else_if = {
+			limit = {
+				NOR = {
+					has_law = law_type:law_sakoku
+				}
+				has_technology_researched = keynesian_economics
+			}
+			set_variable = te_law_sweep_replacing
+			activate_law = law_type:law_guest_workers
+			remove_variable = te_law_sweep_replacing
+		}
+		else_if = {
+			limit = {
+				NOR = {
+					has_law = law_type:law_sakoku
+				}
+			}
+			set_variable = te_law_sweep_replacing
+			activate_law = law_type:law_no_migration_controls
+			remove_variable = te_law_sweep_replacing
+		}
+		else_if = {
+			limit = {
+				NOR = {
+					has_law = law_type:law_sakoku
+				}
+			}
+			set_variable = te_law_sweep_replacing
+			activate_law = law_type:law_migration_controls
+			remove_variable = te_law_sweep_replacing
+		}
+		else_if = {
+			limit = {
+				NOR = {
+					has_law = law_type:law_sakoku
+				}
+				has_technology_researched = identification_documents
+			}
+			set_variable = te_law_sweep_replacing
+			activate_law = law_type:law_national_quotas
+			remove_variable = te_law_sweep_replacing
+		}
+		else_if = {
+			limit = { always = yes }
+			set_variable = te_law_sweep_replacing
+			activate_law = law_type:law_closed_borders
+			remove_variable = te_law_sweep_replacing
+		}
+	}
+
+	# Active: law_national_quotas  ->  detect violation, cascade replacements
+	if = {
+		limit = {
+			has_law = law_type:law_national_quotas
+			OR = {
+				has_law = law_type:law_sakoku
+			}
+		}
+		if = {
+			limit = {
+				NOR = {
+					has_law = law_type:law_sakoku
+				}
+			}
+			set_variable = te_law_sweep_replacing
+			activate_law = law_type:law_migration_controls
 			remove_variable = te_law_sweep_replacing
 		}
 		else_if = {
@@ -4918,10 +5055,31 @@ te_fix_inconsistent_laws = {
 				NOR = {
 					has_law = law_type:law_sakoku
 				}
+			}
+			set_variable = te_law_sweep_replacing
+			activate_law = law_type:law_border_inspection
+			remove_variable = te_law_sweep_replacing
+		}
+		else_if = {
+			limit = {
+				NOR = {
+					has_law = law_type:law_sakoku
+				}
 				has_technology_researched = civil_rights_movement
 			}
 			set_variable = te_law_sweep_replacing
 			activate_law = law_type:law_selective_immigration
+			remove_variable = te_law_sweep_replacing
+		}
+		else_if = {
+			limit = {
+				NOR = {
+					has_law = law_type:law_sakoku
+				}
+				has_technology_researched = identification_documents
+			}
+			set_variable = te_law_sweep_replacing
+			activate_law = law_type:law_national_quotas
 			remove_variable = te_law_sweep_replacing
 		}
 		else_if = {
@@ -4955,6 +5113,16 @@ te_fix_inconsistent_laws = {
 				NOR = {
 					has_law = law_type:law_sakoku
 				}
+			}
+			set_variable = te_law_sweep_replacing
+			activate_law = law_type:law_border_inspection
+			remove_variable = te_law_sweep_replacing
+		}
+		else_if = {
+			limit = {
+				NOR = {
+					has_law = law_type:law_sakoku
+				}
 				has_technology_researched = keynesian_economics
 			}
 			set_variable = te_law_sweep_replacing
@@ -4979,6 +5147,17 @@ te_fix_inconsistent_laws = {
 			}
 			set_variable = te_law_sweep_replacing
 			activate_law = law_type:law_migration_controls
+			remove_variable = te_law_sweep_replacing
+		}
+		else_if = {
+			limit = {
+				NOR = {
+					has_law = law_type:law_sakoku
+				}
+				has_technology_researched = identification_documents
+			}
+			set_variable = te_law_sweep_replacing
+			activate_law = law_type:law_national_quotas
 			remove_variable = te_law_sweep_replacing
 		}
 		else_if = {

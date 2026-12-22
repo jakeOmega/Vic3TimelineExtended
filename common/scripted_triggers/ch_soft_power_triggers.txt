@@ -7,10 +7,6 @@
 # rally)? Every condition is a custom_tooltip, for the button's hover.
 ch_possible_soft_power_act = {
 	custom_tooltip = {
-		text = CH_REQUIRES_MINISTRY_TT
-		has_law = law_type:law_ministry_of_culture
-	}
-	custom_tooltip = {
 		text = ch_act_$ACT$_cost_tt
 		has_variable = ch_soft_power
 		var:ch_soft_power >= ch_cost_$ACT$
@@ -62,10 +58,6 @@ ch_act_accord_extra = {
 # diplomatic action's `possible` (root is the acting country). $KEY$ is the
 # act's key; its cost is ch_cost_$KEY$_target.
 ch_possible_soft_power_target_act = {
-	custom_tooltip = {
-		text = CH_REQUIRES_MINISTRY_TT
-		has_law = law_type:law_ministry_of_culture
-	}
 	custom_tooltip = {
 		text = ch_act_$KEY$_target_cost_tt
 		has_variable = ch_soft_power

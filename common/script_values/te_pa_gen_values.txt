@@ -32387,6 +32387,7 @@ te_pa_gen_od_law_n = {
 		else_if = { limit = { this = law_type:law_corporate_genetic_licensing } add = 204 }
 		else_if = { limit = { this = law_type:law_unrestricted_automation } add = 205 }
 		else_if = { limit = { this = law_type:law_religious_schools } add = 206 }
+		else_if = { limit = { this = law_type:law_national_quotas } add = 207 }
 	}
 }
 
@@ -39609,6 +39610,41 @@ te_pa_gen_od_gov_stance = {
 			}
 		}
 	}
+	if = {
+		limit = { var:te_pa_org_pt_law ?= 207 }
+		owner = {
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_national_quotas value > approve }
+				}
+				add = 2
+			}
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_national_quotas value > neutral }
+					law_stance = { law = law_type:law_national_quotas value <= approve }
+				}
+				add = 1
+			}
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_national_quotas value < disapprove }
+				}
+				add = -2
+			}
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_national_quotas value < neutral }
+					law_stance = { law = law_type:law_national_quotas value >= disapprove }
+				}
+				add = -1
+			}
+		}
+	}
 }
 
 # Scope: a political movement, an organization. The law of lawgroup_bureaucracy that
@@ -40116,8 +40152,9 @@ te_pa_gen_odb_ethno_nationalist_movement_citizenship_narrow = {
 # none (od_best_candidates).
 te_pa_gen_odb_ethno_nationalist_movement_migration = {
 	value = 0
-	if = { limit = { owner = { NOT = { has_law = law_type:law_migration_controls } any_law = { type = law_type:law_migration_controls law_is_available = yes } NOT = { OR = { has_law = law_type:law_migration_controls } } NOT = { te_pa_said_no = { LAW = law_migration_controls } } } } value = 5079 }
-	else_if = { limit = { owner = { NOT = { has_law = law_type:law_closed_borders } any_law = { type = law_type:law_closed_borders law_is_available = yes } NOT = { OR = { has_law = law_type:law_closed_borders has_law = law_type:law_migration_controls } } NOT = { te_pa_said_no = { LAW = law_closed_borders } } } } value = 4088 }
+	if = { limit = { owner = { NOT = { has_law = law_type:law_migration_controls } any_law = { type = law_type:law_migration_controls law_is_available = yes } NOT = { OR = { has_law = law_type:law_migration_controls has_law = law_type:law_national_quotas } } NOT = { te_pa_said_no = { LAW = law_migration_controls } } } } value = 5079 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_national_quotas } any_law = { type = law_type:law_national_quotas law_is_available = yes } NOT = { OR = { has_law = law_type:law_migration_controls has_law = law_type:law_national_quotas } } NOT = { te_pa_said_no = { LAW = law_national_quotas } } } } value = 5207 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_closed_borders } any_law = { type = law_type:law_closed_borders law_is_available = yes } NOT = { OR = { has_law = law_type:law_closed_borders has_law = law_type:law_migration_controls has_law = law_type:law_national_quotas } } NOT = { te_pa_said_no = { LAW = law_closed_borders } } } } value = 4088 }
 }
 
 # Scope: a political movement, an organization. The law of lawgroup_minority_rights that
@@ -41481,8 +41518,9 @@ te_pa_gen_odb_reactionary_movement_governance_principles = {
 # (od_best_candidates).
 te_pa_gen_odb_reactionary_movement_migration = {
 	value = 0
-	if = { limit = { owner = { NOT = { has_law = law_type:law_migration_controls } any_law = { type = law_type:law_migration_controls law_is_available = yes } NOT = { OR = { has_law = law_type:law_migration_controls } } NOT = { te_pa_said_no = { LAW = law_migration_controls } } } } value = 5079 }
-	else_if = { limit = { owner = { NOT = { has_law = law_type:law_closed_borders } any_law = { type = law_type:law_closed_borders law_is_available = yes } NOT = { OR = { has_law = law_type:law_closed_borders has_law = law_type:law_migration_controls } } NOT = { te_pa_said_no = { LAW = law_closed_borders } } } } value = 4088 }
+	if = { limit = { owner = { NOT = { has_law = law_type:law_migration_controls } any_law = { type = law_type:law_migration_controls law_is_available = yes } NOT = { OR = { has_law = law_type:law_migration_controls has_law = law_type:law_national_quotas } } NOT = { te_pa_said_no = { LAW = law_migration_controls } } } } value = 5079 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_national_quotas } any_law = { type = law_type:law_national_quotas law_is_available = yes } NOT = { OR = { has_law = law_type:law_migration_controls has_law = law_type:law_national_quotas } } NOT = { te_pa_said_no = { LAW = law_national_quotas } } } } value = 5207 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_closed_borders } any_law = { type = law_type:law_closed_borders law_is_available = yes } NOT = { OR = { has_law = law_type:law_closed_borders has_law = law_type:law_migration_controls has_law = law_type:law_national_quotas } } NOT = { te_pa_said_no = { LAW = law_closed_borders } } } } value = 4088 }
 }
 
 # Scope: a political movement, an organization. The law of lawgroup_minority_rights that
@@ -43081,6 +43119,7 @@ te_pa_gen_od_hostile_n = {
 	else_if = { limit = { var:te_pa_org_demand ?= 204 } owner = { every_interest_group = { limit = { is_in_government = yes law_stance = { law = law_type:law_corporate_genetic_licensing value < neutral } } add = 1 } } }
 	else_if = { limit = { var:te_pa_org_demand ?= 205 } owner = { every_interest_group = { limit = { is_in_government = yes law_stance = { law = law_type:law_unrestricted_automation value < neutral } } add = 1 } } }
 	else_if = { limit = { var:te_pa_org_demand ?= 206 } owner = { every_interest_group = { limit = { is_in_government = yes law_stance = { law = law_type:law_religious_schools value < neutral } } add = 1 } } }
+	else_if = { limit = { var:te_pa_org_demand ?= 207 } owner = { every_interest_group = { limit = { is_in_government = yes law_stance = { law = law_type:law_national_quotas value < neutral } } add = 1 } } }
 }
 
 # Privileges and Liabilities (private_actors_config.PV_GRANTS; the privileges spec, docs/superpowers/specs/
