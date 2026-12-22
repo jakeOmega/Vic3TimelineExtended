@@ -80,6 +80,8 @@ UNEMP_VALUES = ROOT / "common" / "script_values" / "te_unemployment_values.txt"
 RESETTLE_EFFECTS = ROOT / "common" / "scripted_effects" / "te_demog_resettle_effects.txt"
 RESETTLE_GEN_EFFECTS = ROOT / "common" / "scripted_effects" / "te_demog_resettle_generated_effects.txt"
 RESETTLE_GEN_VALUES = ROOT / "common" / "script_values" / "te_demog_resettle_generated_values.txt"
+REFUGE_EFFECTS = ROOT / "common" / "scripted_effects" / "te_demog_refuge_effects.txt"
+REFUGE_VALUES = ROOT / "common" / "script_values" / "te_demog_refuge_values.txt"
 # uploaded minds (2026-10-19; docs/superpowers/archive/specs/2026-10-16-demographics-uploaded-minds-design.md)
 UM_EFFECTS = ROOT / "common" / "scripted_effects" / "te_demog_um_effects.txt"
 UM_GEN_EFFECTS = ROOT / "common" / "scripted_effects" / "te_demog_um_generated_effects.txt"
@@ -609,6 +611,10 @@ class _Engine:
         # its text reads (test_demographics_resettle.py)
         self.effects.update(_raw_blocks([RESETTLE_EFFECTS, RESETTLE_GEN_EFFECTS]))
         self.effects["te_demog_rs_selfcheck"] = ""
+        # refugees across borders (2026-12-22): a flight walks the world's countries, which test_demographics_refugees
+        # gives it, and its self-check writes debug_log
+        self.effects.update(_raw_blocks([REFUGE_EFFECTS]))
+        self.effects.update({"te_demog_rf_flight": "", "te_demog_rf_selfcheck": ""})
         # the self-check rate_below_measured (2026-10-20) reads globals and writes debug_log lines:
         # test_demographics_rate_floor runs it
         self.effects.update({"te_demog_rbm_selfcheck_flows": "", "te_demog_rbm_selfcheck_arm": ""})
@@ -628,7 +634,7 @@ class _Engine:
         self.values = _raw_blocks([VALUES, GENERATED_VALUES, DISPLAY_VALUES, LINE_VALUES, WORKFORCE_LINE_VALUES,
                                    WORK_VALUES, CONSEQ_VALUES, LX_VALUES, LX_GEN_VALUES, SPREAD_VALUES, PLACE_VALUES,
                                    UNEMP_VALUES, UM_VALUES, UM_GEN_VALUES, METRO_VALUES])
-        self.values.update(_raw_blocks([RESETTLE_GEN_VALUES]))
+        self.values.update(_raw_blocks([RESETTLE_GEN_VALUES, REFUGE_VALUES]))
         self.triggers = _raw_blocks([TRIGGERS, PLACE_TRIGGERS])
         # the history store (te_history_country_is_tracked) has no containers here, and the console's
         # census log (te_demog_census_log_on) only writes debug_log lines: both off unless a test says;
