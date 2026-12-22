@@ -1543,6 +1543,12 @@ types te_systems_window_generated_types
 				blockoverride "te_tab_header_size" {
 					size = { 1620 44 }
 				}
+				blockoverride "te_tab_foot_strip_size" {
+					minimumsize = { 1620 -1 }
+				}
+				blockoverride "te_tab_foot_button_size" {
+					size = { 1620 32 }
+				}
 				blockoverride "te_nation_tab_layout" {
 					te_nation_wide_sections = {}
 				}
@@ -1595,6 +1601,12 @@ types te_systems_window_generated_types
 				blockoverride "te_tab_header_size" {
 					size = { 1620 44 }
 				}
+				blockoverride "te_tab_foot_strip_size" {
+					minimumsize = { 1620 -1 }
+				}
+				blockoverride "te_tab_foot_button_size" {
+					size = { 1620 32 }
+				}
 				blockoverride "te_gm_tab_layout" {
 					te_gm_wide_sections = {}
 				}
@@ -1615,6 +1627,12 @@ types te_systems_window_generated_types
 			te_ce_tab_body = {
 				blockoverride "te_tab_header_size" {
 					size = { 1620 44 }
+				}
+				blockoverride "te_tab_foot_strip_size" {
+					minimumsize = { 1620 -1 }
+				}
+				blockoverride "te_tab_foot_button_size" {
+					size = { 1620 32 }
 				}
 				blockoverride "te_ce_tab_layout" {
 					te_ce_wide_sections = {}
@@ -1637,6 +1655,12 @@ types te_systems_window_generated_types
 				blockoverride "te_tab_header_size" {
 					size = { 1620 44 }
 				}
+				blockoverride "te_tab_foot_strip_size" {
+					minimumsize = { 1620 -1 }
+				}
+				blockoverride "te_tab_foot_button_size" {
+					size = { 1620 32 }
+				}
 				blockoverride "te_seabed_tab_layout" {
 					te_seabed_wide_sections = {}
 				}
@@ -1657,6 +1681,12 @@ types te_systems_window_generated_types
 			te_grid_tab_body = {
 				blockoverride "te_tab_header_size" {
 					size = { 1620 44 }
+				}
+				blockoverride "te_tab_foot_strip_size" {
+					minimumsize = { 1620 -1 }
+				}
+				blockoverride "te_tab_foot_button_size" {
+					size = { 1620 32 }
 				}
 				blockoverride "te_grid_tab_layout" {
 					te_grid_wide_sections = {}
@@ -1679,6 +1709,12 @@ types te_systems_window_generated_types
 				blockoverride "te_tab_header_size" {
 					size = { 1620 44 }
 				}
+				blockoverride "te_tab_foot_strip_size" {
+					minimumsize = { 1620 -1 }
+				}
+				blockoverride "te_tab_foot_button_size" {
+					size = { 1620 32 }
+				}
 				blockoverride "te_banking_tab_layout" {
 					te_banking_wide_sections = {}
 				}
@@ -1699,6 +1735,12 @@ types te_systems_window_generated_types
 			te_tax_tab_body = {
 				blockoverride "te_tab_header_size" {
 					size = { 1620 44 }
+				}
+				blockoverride "te_tab_foot_strip_size" {
+					minimumsize = { 1620 -1 }
+				}
+				blockoverride "te_tab_foot_button_size" {
+					size = { 1620 32 }
 				}
 				blockoverride "te_tax_tab_layout" {
 					te_tax_wide_sections = {}
@@ -1721,6 +1763,12 @@ types te_systems_window_generated_types
 				blockoverride "te_tab_header_size" {
 					size = { 1620 44 }
 				}
+				blockoverride "te_tab_foot_strip_size" {
+					minimumsize = { 1620 -1 }
+				}
+				blockoverride "te_tab_foot_button_size" {
+					size = { 1620 32 }
+				}
 				blockoverride "te_budget_breakdown_tab_layout" {
 					te_budget_breakdown_wide_sections = {}
 				}
@@ -1741,6 +1789,12 @@ types te_systems_window_generated_types
 			te_st_res_tab_body = {
 				blockoverride "te_tab_header_size" {
 					size = { 1620 44 }
+				}
+				blockoverride "te_tab_foot_strip_size" {
+					minimumsize = { 1620 -1 }
+				}
+				blockoverride "te_tab_foot_button_size" {
+					size = { 1620 32 }
 				}
 				blockoverride "te_st_res_tab_layout" {
 					te_st_res_wide_sections = {}
@@ -1763,6 +1817,12 @@ types te_systems_window_generated_types
 				blockoverride "te_tab_header_size" {
 					size = { 1620 44 }
 				}
+				blockoverride "te_tab_foot_strip_size" {
+					minimumsize = { 1620 -1 }
+				}
+				blockoverride "te_tab_foot_button_size" {
+					size = { 1620 32 }
+				}
 				blockoverride "te_gw_tab_layout" {
 					te_gw_wide_sections = {}
 				}
@@ -1783,6 +1843,12 @@ types te_systems_window_generated_types
 			te_pa_tab_body = {
 				blockoverride "te_tab_header_size" {
 					size = { 1620 44 }
+				}
+				blockoverride "te_tab_foot_strip_size" {
+					minimumsize = { 1620 -1 }
+				}
+				blockoverride "te_tab_foot_button_size" {
+					size = { 1620 32 }
 				}
 				blockoverride "te_pa_tab_layout" {
 					te_pa_wide_sections = {}
@@ -1805,6 +1871,12 @@ types te_systems_window_generated_types
 				blockoverride "te_tab_header_size" {
 					size = { 1620 44 }
 				}
+				blockoverride "te_tab_foot_strip_size" {
+					minimumsize = { 1620 -1 }
+				}
+				blockoverride "te_tab_foot_button_size" {
+					size = { 1620 32 }
+				}
 				blockoverride "te_demog_tab_layout" {
 					te_demog_browser_sections = {}
 				}
@@ -1825,6 +1897,12 @@ types te_systems_window_generated_types
 			te_ch_tab_body = {
 				blockoverride "te_tab_header_size" {
 					size = { 1620 44 }
+				}
+				blockoverride "te_tab_foot_strip_size" {
+					minimumsize = { 1620 -1 }
+				}
+				blockoverride "te_tab_foot_button_size" {
+					size = { 1620 32 }
 				}
 				blockoverride "te_ch_tab_layout" {
 					te_ch_wide_sections = {}
@@ -1847,6 +1925,12 @@ types te_systems_window_generated_types
 				blockoverride "te_tab_header_size" {
 					size = { 1620 44 }
 				}
+				blockoverride "te_tab_foot_strip_size" {
+					minimumsize = { 1620 -1 }
+				}
+				blockoverride "te_tab_foot_button_size" {
+					size = { 1620 32 }
+				}
 				blockoverride "te_un_tab_layout" {
 					te_un_wide_sections = {}
 				}
@@ -1867,6 +1951,12 @@ types te_systems_window_generated_types
 			te_nuclear_tab_body = {
 				blockoverride "te_tab_header_size" {
 					size = { 1620 44 }
+				}
+				blockoverride "te_tab_foot_strip_size" {
+					minimumsize = { 1620 -1 }
+				}
+				blockoverride "te_tab_foot_button_size" {
+					size = { 1620 32 }
 				}
 				blockoverride "te_nuclear_tab_layout" {
 					te_nuclear_wide_sections = {}
@@ -1889,6 +1979,12 @@ types te_systems_window_generated_types
 				blockoverride "te_tab_header_size" {
 					size = { 1620 44 }
 				}
+				blockoverride "te_tab_foot_strip_size" {
+					minimumsize = { 1620 -1 }
+				}
+				blockoverride "te_tab_foot_button_size" {
+					size = { 1620 32 }
+				}
 				blockoverride "te_covert_tab_layout" {
 					te_covert_wide_sections = {}
 				}
@@ -1909,6 +2005,12 @@ types te_systems_window_generated_types
 			te_national_politics_tab_body = {
 				blockoverride "te_tab_header_size" {
 					size = { 1620 44 }
+				}
+				blockoverride "te_tab_foot_strip_size" {
+					minimumsize = { 1620 -1 }
+				}
+				blockoverride "te_tab_foot_button_size" {
+					size = { 1620 32 }
 				}
 				blockoverride "te_np_tab_layout" {
 					te_np_wide_sections = {}
@@ -2009,14 +2111,17 @@ types te_systems_window_generated_types
 							blockoverride "sr_debris" {}
 						}
 						te_sr_program_effects = {}
-						button = {
+						widget = {
 							visible = "[JournalEntry.IsActive]"
-							using = default_button
-							parentanchor = hcenter
-							size = { 480 32 }
-							text = "te_system_tab_open_journal"
-							tooltip = "te_window_space_race_open_journal_tt"
-							onclick = "[InformationPanelBar.OpenJournalEntryPanel(JournalEntry.AccessSelf)]"
+							size = { 520 32 }
+							button = {
+								using = default_button
+								parentanchor = center
+								size = { 480 32 }
+								text = "te_system_tab_open_journal"
+								tooltip = "te_window_space_race_open_journal_tt"
+								onclick = "[InformationPanelBar.OpenJournalEntryPanel(JournalEntry.AccessSelf)]"
+							}
 						}
 					}
 				}
@@ -2066,14 +2171,17 @@ types te_systems_window_generated_types
 							blockoverride "sr_debris" {}
 						}
 						te_sr_program_effects = {}
-						button = {
+						widget = {
 							visible = "[JournalEntry.IsActive]"
-							using = default_button
-							parentanchor = hcenter
-							size = { 480 32 }
-							text = "te_system_tab_open_journal"
-							tooltip = "te_window_space_race_open_journal_tt"
-							onclick = "[InformationPanelBar.OpenJournalEntryPanel(JournalEntry.AccessSelf)]"
+							size = { 520 32 }
+							button = {
+								using = default_button
+								parentanchor = center
+								size = { 480 32 }
+								text = "te_system_tab_open_journal"
+								tooltip = "te_window_space_race_open_journal_tt"
+								onclick = "[InformationPanelBar.OpenJournalEntryPanel(JournalEntry.AccessSelf)]"
+							}
 						}
 					}
 				}
@@ -2123,14 +2231,17 @@ types te_systems_window_generated_types
 							blockoverride "sr_debris" {}
 						}
 						te_sr_program_effects = {}
-						button = {
+						widget = {
 							visible = "[JournalEntry.IsActive]"
-							using = default_button
-							parentanchor = hcenter
-							size = { 480 32 }
-							text = "te_system_tab_open_journal"
-							tooltip = "te_window_space_race_open_journal_tt"
-							onclick = "[InformationPanelBar.OpenJournalEntryPanel(JournalEntry.AccessSelf)]"
+							size = { 520 32 }
+							button = {
+								using = default_button
+								parentanchor = center
+								size = { 480 32 }
+								text = "te_system_tab_open_journal"
+								tooltip = "te_window_space_race_open_journal_tt"
+								onclick = "[InformationPanelBar.OpenJournalEntryPanel(JournalEntry.AccessSelf)]"
+							}
 						}
 					}
 				}
@@ -2180,14 +2291,17 @@ types te_systems_window_generated_types
 							blockoverride "sr_debris" {}
 						}
 						te_sr_program_effects = {}
-						button = {
+						widget = {
 							visible = "[JournalEntry.IsActive]"
-							using = default_button
-							parentanchor = hcenter
-							size = { 480 32 }
-							text = "te_system_tab_open_journal"
-							tooltip = "te_window_space_race_open_journal_tt"
-							onclick = "[InformationPanelBar.OpenJournalEntryPanel(JournalEntry.AccessSelf)]"
+							size = { 520 32 }
+							button = {
+								using = default_button
+								parentanchor = center
+								size = { 480 32 }
+								text = "te_system_tab_open_journal"
+								tooltip = "te_window_space_race_open_journal_tt"
+								onclick = "[InformationPanelBar.OpenJournalEntryPanel(JournalEntry.AccessSelf)]"
+							}
 						}
 					}
 				}
@@ -2237,14 +2351,17 @@ types te_systems_window_generated_types
 							blockoverride "sr_debris" {}
 						}
 						te_sr_program_effects = {}
-						button = {
+						widget = {
 							visible = "[JournalEntry.IsActive]"
-							using = default_button
-							parentanchor = hcenter
-							size = { 480 32 }
-							text = "te_system_tab_open_journal"
-							tooltip = "te_window_space_race_open_journal_tt"
-							onclick = "[InformationPanelBar.OpenJournalEntryPanel(JournalEntry.AccessSelf)]"
+							size = { 520 32 }
+							button = {
+								using = default_button
+								parentanchor = center
+								size = { 480 32 }
+								text = "te_system_tab_open_journal"
+								tooltip = "te_window_space_race_open_journal_tt"
+								onclick = "[InformationPanelBar.OpenJournalEntryPanel(JournalEntry.AccessSelf)]"
+							}
 						}
 					}
 				}
@@ -2294,14 +2411,17 @@ types te_systems_window_generated_types
 							blockoverride "sr_debris" {}
 						}
 						te_sr_program_effects = {}
-						button = {
+						widget = {
 							visible = "[JournalEntry.IsActive]"
-							using = default_button
-							parentanchor = hcenter
-							size = { 480 32 }
-							text = "te_system_tab_open_journal"
-							tooltip = "te_window_space_race_open_journal_tt"
-							onclick = "[InformationPanelBar.OpenJournalEntryPanel(JournalEntry.AccessSelf)]"
+							size = { 520 32 }
+							button = {
+								using = default_button
+								parentanchor = center
+								size = { 480 32 }
+								text = "te_system_tab_open_journal"
+								tooltip = "te_window_space_race_open_journal_tt"
+								onclick = "[InformationPanelBar.OpenJournalEntryPanel(JournalEntry.AccessSelf)]"
+							}
 						}
 					}
 				}
@@ -2348,14 +2468,17 @@ types te_systems_window_generated_types
 						spacing = 10
 
 						te_sr_program_effects = {}
-						button = {
+						widget = {
 							visible = "[JournalEntry.IsActive]"
-							using = default_button
-							parentanchor = hcenter
-							size = { 480 32 }
-							text = "te_system_tab_open_journal"
-							tooltip = "te_window_space_race_open_journal_tt"
-							onclick = "[InformationPanelBar.OpenJournalEntryPanel(JournalEntry.AccessSelf)]"
+							size = { 520 32 }
+							button = {
+								using = default_button
+								parentanchor = center
+								size = { 480 32 }
+								text = "te_system_tab_open_journal"
+								tooltip = "te_window_space_race_open_journal_tt"
+								onclick = "[InformationPanelBar.OpenJournalEntryPanel(JournalEntry.AccessSelf)]"
+							}
 						}
 					}
 				}
@@ -2409,14 +2532,17 @@ types te_systems_window_generated_types
 							}
 						}
 						te_sr_program_effects = {}
-						button = {
+						widget = {
 							visible = "[JournalEntry.IsActive]"
-							using = default_button
-							parentanchor = hcenter
-							size = { 480 32 }
-							text = "te_system_tab_open_journal"
-							tooltip = "te_window_space_race_open_journal_tt"
-							onclick = "[InformationPanelBar.OpenJournalEntryPanel(JournalEntry.AccessSelf)]"
+							size = { 520 32 }
+							button = {
+								using = default_button
+								parentanchor = center
+								size = { 480 32 }
+								text = "te_system_tab_open_journal"
+								tooltip = "te_window_space_race_open_journal_tt"
+								onclick = "[InformationPanelBar.OpenJournalEntryPanel(JournalEntry.AccessSelf)]"
+							}
 						}
 					}
 				}

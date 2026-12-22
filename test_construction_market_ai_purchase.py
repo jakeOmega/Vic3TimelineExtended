@@ -602,13 +602,43 @@ class Floor(unittest.TestCase):
     def test_the_old_price_clamp_is_gone(self):
         code = _code(AI_VALUES.read_text(encoding="utf-8-sig"))
         floor = code[code.index("te_construction_market_ai_bureaucracy_purchase = {"):
-                     code.index("te_construction_market_ai_purchase_target = {")]
+                     code.index("te_construction_market_ai_affordable_purchase = {")]
         self.assertNotRegex(floor, r"\bmax\s*=\s*150\b")
         self.assertNotRegex(floor, r"\bvalue\s*=\s*income\b")
         self.assertNotIn("te_construction_market_price\n", floor)
         # Every division is by the smoothed price: the fifth, the twentieth, and the surplus that pays the tenth.
         self.assertEqual(floor.count("var:te_construction_market_price_stabilizer"), 3)
         self.assertEqual(floor.count("divide ="), 4)  # those three, and reserves over the tenth of their limit
+
+
+class OpportunityWeeks(unittest.TestCase):
+    """gm_com_ai_build_weeks (#2152): the weeks an AI needs to finish a Grand Monument opportunity it is offered, at
+    what its government can pay for, where the engine's own queue estimate knows nothing of the purchase."""
+
+    def weeks(self, country, target=5.0, rate=1.0):
+        env = country.env()
+        env.values = dict(env.values, **load(ROOT / "common/script_values/gm_commission_values.txt")[1])
+        env.names["construction_cost_grand_monument"] = 1000.0
+        env.names["gm_com_target_levels"] = target / rate
+        env.values.pop("gm_com_target_levels")
+        return env.value("gm_com_ai_build_weeks")
+
+    def test_france_of_1929(self):
+        # 107 levels queued, read by the engine as 28 weeks, at the 72 points a week its 14 plants in 18 months took.
+        france = Country(600000.0, 90000.0, 1250.0, queued=107)
+        self.assertAlmostEqual(france.env().value("te_construction_market_ai_affordable_purchase"), 72.0, delta=STEP)
+        self.assertAlmostEqual(self.weeks(france), (107 * 400 + 5000) / 72.0, delta=0.1)
+        self.assertGreater(self.weeks(france), 260)  # a great power's five years
+        self.assertLess(self.weeks(Country(600000.0, 90000.0, 1250.0, queued=14)), 260)
+
+    def test_an_empty_queue_is_not_read_as_no_means(self):
+        # The purchase is 0 while nothing is queued; what the government could pay for is not.
+        idle = Country(600000.0, 90000.0, 1250.0, queued=0)
+        self.assertEqual(idle.script(), 0.0)
+        self.assertAlmostEqual(self.weeks(idle), 5000 / 72.0, delta=0.1)
+
+    def test_no_means_is_never(self):
+        self.assertGreater(self.weeks(Country(600000.0, 0.0, 1250.0, queued=0)), 100000)
 
 
 class ShortOfBureaucracy(unittest.TestCase):

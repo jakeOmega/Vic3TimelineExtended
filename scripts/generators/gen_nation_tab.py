@@ -191,9 +191,9 @@ SECTIONS = {
         # supports a subject's empire (decol_support_refresh; its money is a
         # budget carrier)
         "decol_support_reputation_modifier",
-        # Negotiated treaty aid (#544): the scaled part of Modernization Aid and
-        # Development Assistance, given and received, refreshed monthly
-        # (te_treaty_amounts.1)
+        # Negotiated treaty amounts (#544): the scaled part of each aid article,
+        # given and received, and an army over its treaty limit, refreshed
+        # monthly (te_treaty_amounts.1)
         "te_ta_*",
     ),
 }
@@ -213,6 +213,10 @@ ROWS = {
     "private_construction": ("economy", ("too_much_private_construction", "overinvestment_modifier")),
     "global_tech": ("science_and_space", ("global_technological_development",)),
 }
+
+# Rows whose list is always open, so no Show Effects button asks its count:
+# Judicial Independence's, on the National Politics tab's judiciary card.
+OPEN_ROWS = ("judicial_independence",)
 
 # Overrides (owner: case by case), in none of the tab's lists. The name is
 # from when the country panel listed modifiers: these stayed in its list. That
@@ -554,7 +558,7 @@ TYPE_ROWS = {
         "authority": (
             "country_authority_add", "country_authority_mult", "country_authority_cost_add",
             "country_bureaucracy_mult", "country_institution_cost_institution_health_system_mult",
-            "country_institution_cost_institution_schools_mult",
+            "country_institution_cost_institution_schools_mult", "country_institution_cost_institution_police_mult",
         ),
         "legitimacy": (
             "country_legitimacy_base_add", "country_legitimacy_ideological_incoherence_mult",
@@ -572,10 +576,12 @@ TYPE_ROWS = {
     },
     "society": {
         "living_standards": (
-            "state_lower_strata_standard_of_living_add",
+            "state_standard_of_living_add", "state_lower_strata_standard_of_living_add",
             "state_middle_strata_standard_of_living_add", "state_lower_strata_expected_sol_add",
             "state_middle_strata_expected_sol_add", "state_upper_strata_expected_sol_add",
             "country_sol_expectations_lower_offset_add",
+            # Education Aid received (#544)
+            "state_education_access_add",
         ),
         "acceptance": (
             "country_acceptance_not_homeland_add", "country_acceptance_shared_heritage_trait_add",
@@ -662,6 +668,12 @@ NOT_A_ROW = {
     "state_*_investment_pool_contribution_add": "row: Private Construction (Overinvestment's pool contributions); the "
                                                 "Robot Tax's and the Automation Dividend's own lines in the Economy list",
     "country_tech_spread_add": "row: Global Technological Development",
+    "country_nuclear_program_progress_mult": "the Nuclear tab's program rate and its assistance and sabotage note",
+    "state_health_care_access_add": "the Demographics tab (Healthcare Aid received)",
+    "state_medical_diffusion_add": "the Demographics tab (Healthcare Aid received)",
+    "state_infection_treatment_add": "the Demographics tab (Healthcare Aid received)",
+    "state_demog_absorbed_mortality_mult": "Healthcare Aid's mortality line, read only outside the Demographics rule's "
+                                           "Full setting, where state mortality shows it",
     "country_colonial_*_effectiveness_add": "the Colonial Empire tab's Colonial Programs rows, each program's term "
                                             "(the Anti-Colonial Policy's hypocrite tax on them)",
     "country_banking_*": "the Banking tab", "country_bubble_pressure_monthly_add": "the Banking tab",
@@ -1053,6 +1065,10 @@ def group_count(group):
     return f"te_nation_group_{group}_count"
 
 
+def row_count(row):
+    return f"te_nation_row_{row}_count"
+
+
 def section_count(section):
     return f"te_nation_types_{section}_count"
 
@@ -1181,6 +1197,10 @@ def generated_values(lists, rows, types=None):
         if names:
             parts += [""] + _gated_count(f"te_nation_list_{section}_count", groups, names,
                                          f"the Nation tab's {section} list (gui/te_nation_tab.gui)")
+    for row, names in rows.items():
+        if names and row not in OPEN_ROWS:
+            parts += [""] + _count(row_count(row), names,
+                                   f"the Nation tab's {row} row, its Show Effects button (gui/te_nation_tab.gui)")
     shown = [section for section, names in lists.items() if names]
     if shown:
         parts += ["", "# Used by: the Nation tab's Where These Come From panel (gui/te_nation_tab.gui)",

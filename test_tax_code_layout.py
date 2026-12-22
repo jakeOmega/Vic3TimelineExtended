@@ -424,7 +424,8 @@ class LayoutTest(unittest.TestCase):
         (test_te_help_pages.py)."""
         body = type_body(self.layout, "te_tax_reference_sections")
         self.assertEqual(re.findall(r"^\t\t(te_tax_\w+) = \{", body, re.M), REFERENCE)
-        self.assertEqual(re.findall(r"^\t\t(\w+) = \{", body, re.M), REFERENCE, "no wrapper inside")
+        self.assertEqual(re.findall(r"^\t\t(\w+) = \{$", body, re.M)
+                         + re.findall(r"^\t\t(\w+) = \{\}$", body, re.M), REFERENCE, "no wrapper inside")
         self.assertIn(f'visible = "[And( {TAB_SHOWN}, Not( {LIGHT_SHOWN} ) )]"', body)
 
     def test_the_brief_types_exist(self):
