@@ -205,17 +205,18 @@ sr_pers_kill_step = {
 				change_local_variable = { name = sr_pk_left subtract = local_var:sr_pk_here }
 				if = {
 					limit = { local_var:sr_pk_here > 0 }
-					sr_pers_kill_check_arm = yes
-					while = {
-						count = local_var:sr_pk_here
-						kill_population_in_state = { value = 100 pop_type = spacers }
-					}
 					set_local_variable = {
 						name = sr_pk_people
 						value = {
 							value = local_var:sr_pk_here
 							multiply = sr_pers_kill_batch
 						}
+					}
+					sr_pers_kill_check_arm = yes
+					sr_pers_free_jobs = yes
+					while = {
+						count = local_var:sr_pk_here
+						kill_population_in_state = { value = 100 pop_type = spacers }
 					}
 					change_local_variable = { name = sr_pk_killed add = local_var:sr_pk_people }
 					# THIS = a state: people the mod's own script killed here as war dead (the Space
@@ -273,6 +274,46 @@ sr_pers_kill_step = {
 	}
 }
 
+# State scope, before its kill: the dead's jobs freed (scope § 5.4 step 2;
+# #2022). A kill takes people from the whole pop, dependents included, so alone
+# it empties about a quarter as many jobs as people die, and the bases refill
+# those at once. This moves out of the bases as many workers as die
+# (local_var:sr_pk_people), each employed pop giving its share with the
+# dependents who go with its workers, into unemployment in the same state
+# (move_partial_pop into the pop's own state). They stay Spacers for the bases to
+# hire back, at a tenth of a level's jobs a week, so losses take time to replace.
+sr_pers_free_jobs = {
+	set_local_variable = { name = sr_pk_workers value = sr_pers_state_spacer_workers }
+	if = {
+		limit = { local_var:sr_pk_workers > 0 }
+		sr_pers_move_check_arm = yes
+		save_scope_as = sr_pk_state
+		every_scope_pop = {
+			limit = {
+				is_pop_type = spacers
+				is_employed = yes
+			}
+			set_local_variable = {
+				name = sr_pk_move
+				value = {
+					value = local_var:sr_pk_people
+					divide = local_var:sr_pk_workers
+					max = 1
+					multiply = total_size
+					floor = yes
+				}
+			}
+			if = {
+				limit = { local_var:sr_pk_move > 0 }
+				move_partial_pop = {
+					state = scope:sr_pk_state
+					population = { value = local_var:sr_pk_move }
+				}
+			}
+		}
+	}
+}
+
 # ---- The order (design § 4) ----------------------------------------------------------------------
 # Country scope (sr_pers_priority_sgui): Hulls first (absent, the default) or
 # Marines first (sr_pers_marines_first).
@@ -303,6 +344,83 @@ sr_pers_ai_priority = {
 			sr_pers_marines_first_on = yes
 		}
 		remove_variable = sr_pers_marines_first
+	}
+}
+
+# The marines' order among the fleets at Earth (scope § 11's per-fleet priority;
+# #2022): sr_fl_<n>_board 1 first, 2 last, absent the normal turn. The month
+# (sr_fl_country_month) fills the First fleets before the reserve launches, the
+# normal ones in the toggle's order, and the Last ones after both; within each
+# it goes by slot, and a launch leaves a Last fleet's marines to its turn
+# (sr_fl_reserve_in_at). Slot N, the Marines popup's button
+# (sr_fleet_board_sgui): Normal, First, Last, Normal.
+sr_fl_cycle_board_at = {
+	if = {
+		limit = { sr_fl_$N$_board_value = 1 }
+		set_variable = { name = sr_fl_$N$_board value = 2 }
+	}
+	else_if = {
+		limit = { sr_fl_$N$_board_value = 2 }
+		remove_variable = sr_fl_$N$_board
+	}
+	else = {
+		set_variable = { name = sr_fl_$N$_board value = 1 }
+	}
+}
+
+# Slot N's early and late turns in the month.
+sr_fl_board_first_at = {
+	if = {
+		limit = {
+			sr_fl_$N$_board_value = 1
+			sr_fl_$N$_at_earth = yes
+			sr_fl_$N$_docked = yes
+			sr_fl_$N$_ai_military = yes
+		}
+		sr_fl_marines_refill_at = { N = $N$ }
+	}
+}
+sr_fl_board_last_at = {
+	if = {
+		limit = {
+			sr_fl_$N$_board_value = 2
+			sr_fl_$N$_at_earth = yes
+			sr_fl_$N$_docked = yes
+			sr_fl_$N$_ai_military = yes
+		}
+		sr_fl_marines_refill_at = { N = $N$ }
+	}
+}
+
+# Country scope, an AI's month: at war its fleet at Earth with the most room for
+# marines boards first, since an assault needs them together; every other fleet,
+# and all in peace, has the normal turn, a player's choices it inherits included.
+sr_pers_ai_board = {
+	set_local_variable = { name = sr_ai_board_n value = 0 }
+	set_local_variable = { name = sr_ai_board_best value = 0 }
+	sr_fl_each_slot = { DO = ai_board_rank }
+	if = {
+		limit = {
+			is_at_war = yes
+			local_var:sr_ai_board_n > 0
+		}
+		set_local_variable = { name = sr_fl_n value = local_var:sr_ai_board_n }
+		sr_fl_by_local = { DO = cycle_board }
+	}
+}
+sr_fl_ai_board_rank_at = {
+	if = {
+		limit = { has_variable = sr_fl_$N$_board }
+		remove_variable = sr_fl_$N$_board
+	}
+	if = {
+		limit = {
+			sr_fl_$N$_at_earth = yes
+			sr_fl_$N$_ai_military = yes
+			sr_fl_$N$_marine_capacity > local_var:sr_ai_board_best
+		}
+		set_local_variable = { name = sr_ai_board_best value = sr_fl_$N$_marine_capacity }
+		set_local_variable = { name = sr_ai_board_n value = $N$ }
 	}
 }
 
@@ -530,6 +648,85 @@ sr_pers_kill_check_arm = {
 			set_variable = { name = sr_pk_check_state value = scope:sr_pk_check_state }
 			trigger_event = { id = space_race_events.140 days = 1 }
 		}
+	}
+}
+
+# TE_SELF_CHECK pers_move_out (scope § 9.3, 9.4; #2022): move_partial_pop into
+# the pop's own state frees the jobs and keeps the people there, still Spacers.
+# State scope, from sr_pers_free_jobs before its move, the first time the dead
+# are at least 0.3 of the bases' workers there (local_var:sr_pk_workers) and no
+# more than all of them: the kill alone takes about 0.27 of the dead from the
+# workers, and a week's hiring (a tenth of the jobs) can fall in the day before
+# the read, so with fewer dead neither verdict would be sure. Once a game.
+sr_pers_move_check_arm = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = sr_pers_move_armed }
+			local_var:sr_pk_people <= local_var:sr_pk_workers
+			local_var:sr_pk_people >= {
+				value = local_var:sr_pk_workers
+				multiply = 0.3
+			}
+		}
+		set_global_variable = { name = sr_pers_move_armed value = yes }
+		set_variable = { name = sr_pm_check_workers value = local_var:sr_pk_workers }
+		set_variable = { name = sr_pm_check_before value = sr_pers_state_spacers }
+		set_variable = { name = sr_pm_check_count value = local_var:sr_pk_people }
+		save_scope_as = sr_pm_check_state
+		owner = {
+			set_variable = { name = sr_pm_check_state value = scope:sr_pm_check_state }
+			trigger_event = { id = space_race_events.140 days = 1 }
+		}
+	}
+}
+
+# Country scope, space_race_events.140's immediate: the read, a day on. OK when
+# the workers fell by half the dead or more and the Spacers by no more than twice
+# the dead.
+sr_pers_move_self_check = {
+	if = {
+		limit = {
+			has_variable = sr_pm_check_state
+			var:sr_pm_check_state ?= {
+				has_variable = sr_pm_check_workers
+				has_variable = sr_pm_check_before
+				has_variable = sr_pm_check_count
+			}
+		}
+		var:sr_pm_check_state = {
+			set_global_variable = { name = sr_pm_log_workers value = var:sr_pm_check_workers }
+			set_global_variable = { name = sr_pm_log_before value = var:sr_pm_check_before }
+			set_global_variable = { name = sr_pm_log_count value = var:sr_pm_check_count }
+			set_global_variable = { name = sr_pm_log_workers_after value = sr_pers_state_spacer_workers }
+			set_global_variable = { name = sr_pm_log_after value = sr_pers_state_spacers }
+			remove_variable = sr_pm_check_workers
+			remove_variable = sr_pm_check_before
+			remove_variable = sr_pm_check_count
+		}
+		remove_variable = sr_pm_check_state
+		if = {
+			limit = {
+				global_var:sr_pm_log_workers_after <= {
+					value = global_var:sr_pm_log_count
+					multiply = -0.5
+					add = global_var:sr_pm_log_workers
+				}
+				global_var:sr_pm_log_after >= {
+					value = global_var:sr_pm_log_count
+					multiply = -2
+					add = global_var:sr_pm_log_before
+				}
+			}
+			debug_log = "TE_SELF_CHECK OK pers_move_out country=[THIS.GetCountry.GetTagName] dead=[GetGlobalVariable('sr_pm_log_count').GetValue|0] workers_before=[GetGlobalVariable('sr_pm_log_workers').GetValue|0] workers_day_on=[GetGlobalVariable('sr_pm_log_workers_after').GetValue|0] spacers_before=[GetGlobalVariable('sr_pm_log_before').GetValue|0] spacers_day_on=[GetGlobalVariable('sr_pm_log_after').GetValue|0] (the dead's jobs are free and the rest are still Spacers there) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN pers_move_out country=[THIS.GetCountry.GetTagName] dead=[GetGlobalVariable('sr_pm_log_count').GetValue|0] workers_before=[GetGlobalVariable('sr_pm_log_workers').GetValue|0] workers_day_on=[GetGlobalVariable('sr_pm_log_workers_after').GetValue|0] spacers_before=[GetGlobalVariable('sr_pm_log_before').GetValue|0] spacers_day_on=[GetGlobalVariable('sr_pm_log_after').GetValue|0] (workers barely fell: the move frees no jobs; Spacers fell by over twice the dead: the moved people changed type or left; docs/testing/solar-colonies-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		remove_global_variable = sr_pm_log_workers
+		remove_global_variable = sr_pm_log_before
+		remove_global_variable = sr_pm_log_count
+		remove_global_variable = sr_pm_log_workers_after
+		remove_global_variable = sr_pm_log_after
 	}
 }
 

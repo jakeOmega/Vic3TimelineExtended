@@ -6195,6 +6195,7 @@ space_race_events.140 = {
 
 	immediate = {
 		sr_pers_kill_self_check = yes
+		sr_pers_move_self_check = yes
 	}
 }
 

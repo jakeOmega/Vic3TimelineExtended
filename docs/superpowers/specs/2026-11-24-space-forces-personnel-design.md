@@ -16,9 +16,9 @@ toggle.
 | One type or two | **One** | Halves the definitions and the tables. Officers' politics would matter only if spacers had a political weight of their own, and a few tens of thousands of people don't move a nation's politics. |
 | Strata, wages, qualifications | **Lower strata**, `can_always_hire = yes` and no qualifications, as soldiers: a base staffs in any state, as barracks do. Wage weight 2, between soldiers' 1.5 and officers' 5, and a starting quality of life of 8 (soldiers 7). | The scope's lean. |
 | `military = yes` | **No** | Its effect isn't recorded. Soldiers and officers are the engine's servicemen through the defines (`SERVICEMEN_POP_TYPE`, `OFFICERS_POP_TYPE`), so a third type marked military could be counted in barracks' or the army's sums the mod doesn't know of. Spacers serve no land unit. |
-| The priority's form | **A toggle**: Hulls first (the default) or Marines first, one button in the Space Command row beside Launch and Auto | The owner accepted either for a first build. A per-fleet priority can come later. |
+| The priority's form | **A toggle**: Hulls first (the default) or Marines first, one button in the Space Command row beside Launch and Auto | The owner accepted either for a first build. A per-fleet priority can come later (built 2026-12-22, #2022: `sr_fl_<n>_board`). |
 | The assault's toll | `sr_assault_loss_share` **0.5** of the defence the seizure overcomes (the garrison at its holder's crewed share, plus the militia); **the militia take no losses** | The scope's guess. Militia are a colony's people as a figure, not pops. |
-| Free the jobs (the scope's § 5.4 step 2) | **Not built.** The kill alone. | It rests on two unread engine facts (§ 9.3 and § 9.4 of the scope). Without it a kill of 1,000 people takes about a quarter of that from the bases' workforce, and the bases rehire the gap, so lost marines come back sooner than a full replacement would. A follow-up once the play-test reads the kill. |
+| Free the jobs (the scope's § 5.4 step 2) | **Not built** at first, the kill alone; built 2026-12-22 (#2022, `sr_pers_free_jobs`) with the `pers_move_out` self-check. | It rests on two unread engine facts (§ 9.3 and § 9.4 of the scope). Without it a kill of 1,000 people takes about a quarter of that from the bases' workforce, and the bases rehire the gap, so lost marines come back sooner than a full replacement would. A follow-up once the play-test reads the kill. |
 
 ## 2. The pop type and its class
 
@@ -236,6 +236,9 @@ hire.
   by a hidden event, before the base's weekly hiring most likely refills it: OK
   when the state's spacers fell by at least half the count, BROKEN when they
   didn't.
+- `pers_move_out` (§ 9.3, 9.4; #2022): the same read of the jobs freed before
+  the kill: OK when the state's working spacers fell by at least half the dead
+  and its spacers by no more than twice them.
 
 ## 10. Colony modules (the owner, 2026-11-25)
 
