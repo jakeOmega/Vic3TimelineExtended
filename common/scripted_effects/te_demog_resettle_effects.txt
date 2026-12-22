@@ -44,7 +44,8 @@ te_demog_rs_total = {
 	}
 }
 
-# THIS = a state at either end of Violent Hostility's expulsions (trigger_mass_migration): local te_dg_expelled, the
+# THIS = a state at either end of a flight abroad (te_demog_rf_move) or of Violent Hostility's expulsions
+# (trigger_mass_migration): local te_dg_expelled, the
 # people moved, as a known move of refugees (profile code 4, special_settlements). SIDE and NAME: o and te_dg_rs_out for
 # the state they left, i and te_dg_rs_in for the one that took them.
 te_demog_note_expelled = {
@@ -58,6 +59,8 @@ te_demog_note_expelled = {
 		set_local_variable = { name = te_dg_rs_lf value = 0 }
 		te_demog_rs_add = { SIDE = $SIDE$ }
 		te_demog_rs_total = { NAME = $NAME$ }
+		# and as a move abroad (te_demog_refuge_effects.txt)
+		te_demog_rs_total = { NAME = te_dg_rf_$SIDE$ }
 	}
 }
 
@@ -66,6 +69,7 @@ te_demog_note_expelled = {
 # te_demog_rs_enter_class and the youth's hook run in the sweep only then), the known rates (generated), and removes
 # the counters.
 te_demog_rs_take = {
+	te_demog_rf_take = yes
 	set_local_variable = { name = te_dg_rs_in value = 0 }
 	set_local_variable = { name = te_dg_rs_out value = 0 }
 	set_local_variable = { name = te_dg_rs_dead value = 0 }

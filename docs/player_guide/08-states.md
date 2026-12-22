@@ -916,6 +916,14 @@ convention up to 25%, while Migration Controls lowers it 5% a level and Guest
 Workers and Selective Immigration 40%. A law's skill bonus never applies to
 refugees.
 
+Under Full, a state in serious trouble sends up to 2% of its people abroad each
+year. Two thirds go to neighboring countries first, the rest farther. A country
+takes in up to 2% of its own population a year, more or less with its Refugee
+Intake, and only cultures it accepts well enough. Each level of the Ministry of
+Refugee Affairs lowers the acceptance refugees need by 5. Closed Borders takes
+nobody, and neither do countries in serious trouble or at war with the one people
+flee. The Net Migration tooltip counts those who left and those who came.
+
 Each profession draws on a mix of skills and needs a certain level of them, high
 for engineers and officers, low for clerks and farmers. That gives the share of
 your workforce trained for it. The people already in the profession count among
