@@ -105,3 +105,37 @@ te_ta_un_support_paid = {
 	country_expenses_add = 1
 	country_te_budget_expense_un_add = 1
 }
+
+# The articles that scale with the partners (te_treaty_amount_values.txt,
+# "Articles that scale with the partners"). Unlike the units above, each holds
+# the MOST the article gives; its multiplier runs from 0 to 1.
+# Cultural Exchange Program, both parties: te_ta_exchange_strength.
+te_ta_cultural_exchange = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	state_yearly_cultural_acceptance_add = 3
+	country_prestige_mult = 0.1
+	country_cultural_pull_add = 5
+	# Openness is an opening for foreign propaganda.
+	country_covert_defense_ideological_add = -15
+}
+# Intelligence Sharing Pact, both parties: te_ta_intelligence_strength. The 12
+# is written again in te_ta_intelligence_pact_capacity.
+te_ta_intelligence_sharing = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_intelligence_capacity_add = 12
+	country_institution_impact_institution_ministry_of_intelligence_and_security_mult = 0.2
+	country_institution_cost_institution_ministry_of_intelligence_and_security_mult = 0.2
+}
+# Joint Military Exercises, both parties: te_ta_exercises_strength. The cap is
+# what three treaties, the most a country may hold, gave at a flat rate.
+te_ta_joint_exercises = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	unit_army_experience_gain_mult = 0.75
+	country_admiral_rank_impact_mult = 0.75
+	country_military_goods_cost_mult = 0.15
+}
+# Currency Peg, the anchor: te_ta_anchor_strength.
+te_ta_reserve_currency = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_prestige_mult = 0.1
+}

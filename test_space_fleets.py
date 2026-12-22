@@ -422,7 +422,8 @@ class UpkeepTest(unittest.TestCase):
         self.assertEqual(sum(a * base_price(g) for g, a in self.LINE.items()), 8400)
         self.assertRegex(display, rf"(?m)^sr_fleet_upkeep_mult_per_unit = {self.K}$")
         cost = _block(display, "sr_disp_sc_upkeep_cost")
-        self.assertRegex(cost, r"add = occupancy\s*\}\s*\}\s*multiply = sr_sc_line_cost\s*"
+        self.assertRegex(cost, r"limit = \{ b:building_space_command \?= \{ level >= 1 \} \}\s*"
+                               r"b:building_space_command = \{ add = occupancy \}\s*\}\s*multiply = sr_sc_line_cost\s*"
                                r"multiply = sr_fleet_upkeep_units_value\s*multiply = sr_fleet_upkeep_mult_per_unit")
         # The building's state, set where the upkeep is applied, and the arrow opening it.
         apply = _block(_strip(_raw(FLEET_EFFECTS)), "sr_fl_upkeep_apply")
@@ -450,8 +451,7 @@ class UpkeepTest(unittest.TestCase):
         # The count the sweep reads: every state's buildings (an occupied one's
         # included), of a level or more, as the apply walks them.
         count = _block(values, "sr_sc_buildings")
-        self.assertRegex(count, r"every_scope_state = \{\s*every_scope_building = \{\s*limit = \{\s*"
-                                r"is_building_type = building_space_command\s*level >= 1\s*\}\s*add = 1")
+        self.assertRegex(count, r"every_scope_state = \{\s*limit = \{ b:building_space_command \?= \{ level >= 1 \} \}\s*add = 1")
 
     def test_the_upkeep_probe_is_retired(self):
         """§ 10's fixed line answered the 6a upkeep_inputs probe's question."""
@@ -1888,8 +1888,10 @@ class EarthBlockadeTest(unittest.TestCase):
         self.assertIn("NOT = { has_variable = sr_fl_at_earth }", blockaded)
         self.assertIn("sr_earth_hostile_present = yes", blockaded)
         lost = _block(self.triggers, "sr_launch_site_lost")
-        self.assertIn("is_building_type = building_space_program", lost)
-        self.assertIn("state = { sr_state_held_by_owner = yes }", lost)
+        self.assertIn("any_scope_state = { exists = b:building_space_program }", lost)
+        self.assertRegex(lost, r"NOT = \{\s*any_scope_state = \{\s*exists = b:building_space_program\s*"
+                               r"sr_state_held_by_owner = yes")
+        self.assertNotIn("scope_building", lost)
 
     def test_every_departure_reads_the_one_test(self):
         launch = _block(_strip(_raw(COLONY_FLEET_EFFECTS)), "sr_cf_launch_month")

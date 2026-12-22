@@ -2882,6 +2882,8 @@ law_minority_rights_protection = {
 	progressiveness = 45
 
 	unlocking_laws = {
+		law_subjecthood # an imperial minority charter, as Affirmative Action below (owner, 2026-12-22)
+		law_official_nationality # 1.15: Subjecthood's Russian variant
 		law_national_supremacy
 		law_racial_segregation
 		law_confessional_citizenship
@@ -2985,7 +2987,13 @@ law_minority_rights_affirmative_action = {
 
 	progressiveness = 60
 
+	# Every citizenship law but Ancestral and Racialized, which exclude by descent and race on purpose (owner,
+	# 2026-12-22). Quotas under a crown have precedent in British India: the princely state of Kolhapur reserved half its
+	# vacant posts for the "backward classes" in 1902, and Madras divided government jobs by community from 1927.
 	unlocking_laws = {
+		law_subjecthood
+		law_official_nationality # 1.15: Subjecthood's Russian variant
+		law_national_supremacy
 		law_cultural_exclusion
 		law_multicultural
 		law_service_citizenship
@@ -2996,8 +3004,8 @@ law_minority_rights_affirmative_action = {
 		country_bureaucracy_investment_cost_factor_mult = 0.2
 		state_min_cultural_acceptance_delta_add = 20
 		# Closes the heritage gap (owner, 2026-12-22): with Social Justice Movements' +5 on both, no shared heritage and
-		# a shared heritage group reach a shared trait's 20 under Assimilatory and Universal Citizenship, the two laws
-		# this one needs. The shared trait itself gets nothing. test_self_directed_evolution.py holds the sum.
+		# a shared heritage group reach a shared trait's 20 under Cultural, Assimilatory and Universal Citizenship, and at
+		# least 20 under Subjecthood. The shared trait itself gets nothing. test_self_directed_evolution.py holds the sum.
 		country_acceptance_no_shared_heritage_trait_add = 15
 		country_acceptance_shared_heritage_trait_group_add = 5
 		country_assimilation_delta_threshold_add = -100

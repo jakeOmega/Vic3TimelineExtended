@@ -125,6 +125,8 @@ SECTIONS = {
         # Clade Citizenship's heritage parity, scaled monthly to each heritage
         # figure's gap (te_bodily_autonomy_effects.txt)
         "te_clade_parity_*",
+        # Service and Proprietary Citizenship and their amendments: the Hindu castes' acceptance limits (te_cit_caste_sync)
+        "te_cit_caste_*",
     ),
     "economy": (
         # Agricultural diffusion: arable land and yields a farming technology spreads
@@ -524,6 +526,8 @@ SOURCE_GROUPS = {
     # A Creditors' Consortium's Development Lending
     "development_lending": ("te_cred_dl_receiver_*",),
     "resettlement": ("resettlement_*",),
+    # Service and Proprietary Citizenship among the Hindu castes
+    "citizenship": ("te_cit_caste_*",),
     # Uploaded minds and Clade Citizenship's heritage parity
     "transhumanism": ("te_demog_um_*", "te_clade_parity_*"),
     # The Colonial Empire's endings, the two decisions
@@ -681,6 +685,17 @@ NOT_A_ROW = {
                                            "Full setting, where state mortality shows it",
     "country_colonial_*_effectiveness_add": "the Colonial Empire tab's Colonial Programs rows, each program's term "
                                             "(the Anti-Colonial Policy's hypocrite tax on them)",
+    # The treaty articles that scale with the partners (owner, 2026-12-22)
+    "country_cultural_pull_add": "the Cultural Hegemony breakdown's Other Modifiers",
+    "country_intelligence_capacity_add": "the Covert Warfare journal entry's Intelligence Capacity",
+    "country_institution_*_institution_ministry_of_intelligence_and_security_mult": "Shared Intelligence's own line",
+    "state_yearly_cultural_acceptance_add": "the Cultural Exchange Programs modifier's own line",
+    "unit_army_experience_gain_mult": "Joint Exercises' own line",
+    "country_admiral_rank_impact_mult": "Joint Exercises' own line",
+    "country_military_goods_cost_mult": "Joint Exercises' own line",
+    # A class's acceptance limits (Service and Proprietary Citizenship among the castes): the modifier's own lines
+    "country_*_acceptance_min_add": "the caste modifiers' own lines, and the pop's acceptance tooltip",
+    "country_*_acceptance_max_add": "the caste modifiers' own lines, and the pop's acceptance tooltip",
     "country_banking_*": "the Banking tab", "country_bubble_pressure_monthly_add": "the Banking tab",
     "country_credit_standing_add": "the Banking tab", "country_finance_momentum_monthly_add": "the Banking tab",
     "country_enactment_speed_law_multicultural_mult": "the Civil Rights journal entry (Federal Protection, "

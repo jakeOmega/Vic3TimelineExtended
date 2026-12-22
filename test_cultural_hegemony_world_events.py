@@ -170,11 +170,57 @@ class HostingTests(unittest.TestCase):
         income = block(read(SOFT_POWER_VALUES), "ch_soft_power_income_full")
         self.assertRegex(income, r"limit = \{ has_modifier = ch_we_hosting \}\s*add = ch_we_hosting_income")
         c = constants(read(VALUES))
-        self.assertIn(f"+{c['ch_we_hosting_income']} [concept_ch_soft_power] a month", loc()["ch_we_hosting_tt"])
+        self.assertIn(f"#G +{c['ch_we_hosting_income']}#! [concept_ch_soft_power] a month", loc()["ch_we_hosting_tt"])
         hosting = block(read(MODIFIERS), "ch_we_hosting")
         self.assertIn("country_prestige_mult = 0.05", hosting)
         self.assertIn("goods_output_tourism_mult = 0.25", hosting)
-        self.assertIn("+5% [concept_prestige], +25% tourism output", loc()["ch_we_hosting_tt"])
+
+    def test_each_event_says_whether_it_is_the_run_up_or_the_event_itself(self):
+        events, text, tick = read(EVENTS), loc(), block(read(EFFECTS), "ch_we_tick")
+        for num in range(10, 15):
+            with self.subTest(event=num):
+                body = block(events, f"ch_world_events.{num}")
+                self.assertTrue(text[f"ch_world_events.{num}.d"].startswith("$ch_we_runup_line$"))
+                self.assertEqual(body.count("custom_tooltip = ch_we_runup_tt"), body.count("option = {"))
+        months = re.search(r"global_var:ch_we_\$E\$_timer = (\d+) \}\s*scope:ch_we_host = \{\s*set_variable = \{ name = ch_we_event_code", tick)
+        self.assertIn(f"about {months.group(1)} months", text["ch_we_runup_line"])
+        for outcome in ("triumph", "scandal", "protest", "empty"):
+            self.assertTrue(text[f"ch_world_events.20.d_{outcome}"].startswith("$ch_we_held_line$"))
+
+    def test_the_held_event_lists_what_the_host_gained(self):
+        options = block(read(EVENTS), "ch_world_events.20").split("\toption = {")[1:]
+        values, text = read(VALUES), loc()
+        for option in options:
+            change = re.search(r"text = ch_we_pull_by_(\w+)_tt", option)
+            key = change.group(1) if change else "even"
+            with self.subTest(option=re.search(r"name = (\S+)", option).group(1)):
+                self.assertIn("custom_tooltip = ch_we_held_tt", option)
+                self.assertIn(f"custom_tooltip = ch_we_held_total_{key}_tt", option)
+                self.assertIn("ch_we_show_hosting = yes", option)
+                self.assertIn(f"ScriptValue('ch_we_held_total_{key}')", text[f"ch_we_held_total_{key}_tt"])
+                self.assertIn(f"ScriptValue('ch_we_held_part_{key}')", text[f"ch_we_held_total_{key}_tt"])
+                total = block(values, f"ch_we_held_total_{key}")
+                delta = re.search(r"(add|subtract) = (\d)", total)
+                self.assertEqual(("p" if delta.group(1) == "add" else "m") + delta.group(2) if delta else "even", key)
+        # the preview repeats what the tick adds, and the gain is stored before the spike goes
+        effects = read(EFFECTS)
+        tick, shown = block(effects, "ch_we_tick"), block(effects, "ch_we_show_hosting")
+        self.assertIn("add_modifier = { name = ch_we_hosting months = 12 }", tick)
+        self.assertIn("add_modifier = { name = ch_we_hosting months = 12 }", shown)
+        team = r"name = ch_we_took_part\s*years = 4\s*multiplier = ch_we_part_score"
+        self.assertRegex(tick, team)
+        self.assertRegex(shown, team)
+        self.assertEqual(shown.count("show_as_tooltip = {"), shown.count("add_modifier = {"))
+        self.assertLess(tick.index("name = ch_we_gain value = var:ch_we_$E$_spike"), tick.index("remove_variable = ch_we_$E$_spike"))
+        self.assertIn(f"falls by {constants(values)['ch_we_pull_decay']} at each recount", text["ch_we_held_total_even_tt"])
+
+    def test_other_players_are_told_an_event_was_held(self):
+        self.assertIn("post_notification = ch_we_held_$E$", block(read(EFFECTS), "ch_we_tick"))
+        messages, text = read(ROOT / "common/messages/ch_world_event_messages.txt"), loc()
+        for key in KEYS:
+            self.assertIn(f"\nch_we_held_{key} = {{", messages)
+            for part in ("name", "desc", "tooltip"):
+                self.assertIn(f"notification_ch_we_held_{key}_{part}", text)
 
     def test_only_the_games_and_the_cup_have_teams(self):
         tick = block(read(EFFECTS), "ch_we_tick")
