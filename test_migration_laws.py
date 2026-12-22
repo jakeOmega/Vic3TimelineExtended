@@ -58,6 +58,24 @@ class MigrationLawTests(unittest.TestCase):
         self.assertLessEqual(LADDER["law_migration_controls"], multicultural)
         self.assertLess(multicultural, LADDER["law_national_quotas"])
 
+    def test_someone_prefers_each_step_between(self):
+        """A step its backers rate level with the next one is never asked for: no AI country had quotas by 1900."""
+        text = (ROOT / "common/ideologies/modified.txt").read_text(encoding="utf-8-sig")
+        scale = ("strongly_disapprove", "disapprove", "neutral", "approve", "strongly_approve")
+
+        def stance(ideology: str, law: str) -> int:
+            body = re.search(rf"^(?:\w+:)?{ideology} = \{{\n(.*?)^\}}", text, re.M | re.S).group(1)
+            return scale.index(re.search(rf"\b{law} = (\w+)", body).group(1))
+
+        for ideology in ("ideology_reactionary", "ideology_reactionary_movement", "ideology_ethno_nationalist",
+                         "ideology_ethno_nationalist_movement", "ideology_sovereignist", "ideology_sovereignist_leader",
+                         "ideology_sovereignist_movement"):
+            for other in ("law_migration_controls", "law_closed_borders"):
+                self.assertGreater(stance(ideology, "law_national_quotas"), stance(ideology, other), (ideology, other))
+        for other in ("law_no_migration_controls", "law_migration_controls", "law_closed_borders"):
+            self.assertGreater(stance("ideology_plutocratic", "law_border_inspection"),
+                               stance("ideology_plutocratic", other), other)
+
 
 if __name__ == "__main__":
     unittest.main()
