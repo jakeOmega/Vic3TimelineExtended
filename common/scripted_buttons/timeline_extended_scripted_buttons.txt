@@ -6992,6 +6992,7 @@ custom_religion_back = {
 			var:current_stage = 1
 			var:current_stage = 2
 			var:current_stage = 3
+			var:current_stage = 8
 		}
 	}
 
@@ -7003,7 +7004,7 @@ custom_religion_back = {
 		always = yes
 	}
 
-	# The pages' order is 5, 4, 1, then 6, 2, 3 (te_custom_religion_effects.txt)
+	# The pages' order is 5, 4, 1, then 6, 2, 3, 8 (te_custom_religion_effects.txt)
 	effect = {
 		hidden_effect = {
 			if = {
@@ -7017,6 +7018,10 @@ custom_religion_back = {
 			else_if = {
 				limit = { var:current_stage = 2 }
 				set_variable = { name = current_stage value = 6 }
+			}
+			else_if = {
+				limit = { var:current_stage = 8 }
+				set_variable = { name = current_stage value = 3 }
 			}
 			else = {
 				set_variable = { name = current_stage value = 2 }
@@ -7039,6 +7044,10 @@ custom_religion_next = {
 				var:selected_traits = 3
 				var:current_stage = 2
 			}
+			AND = {
+				var:selected_name = 1
+				var:current_stage = 3
+			}
 		}
 	}
 
@@ -7056,8 +7065,13 @@ custom_religion_next = {
 				limit = { var:current_stage = 4 }
 				set_variable = { name = current_stage value = 1 }
 			}
-			else = {
+			else_if = {
+				limit = { var:current_stage = 2 }
 				set_variable = { name = current_stage value = 3 }
+			}
+			else = {
+				set_variable = { name = te_cr_old_share value = te_cr_following_now }
+				set_variable = { name = current_stage value = 8 }
 			}
 		}
 	}
@@ -7072,7 +7086,8 @@ create_new_religion = {
 		var:selected_traits = 3
 		var:selected_name = 1
 		var:selected_religion_group = 1
-		var:current_stage = 3
+		var:current_stage = 8
+		has_variable = te_cr_property
 		te_cr_preaching = yes
 	}
 
@@ -7103,14 +7118,43 @@ create_new_religion = {
 			custom_tooltip = TE_CR_PROPHET_LEADS_TT
 		}
 		if = {
-			limit = { var:te_cr_ready < 100 }
+			limit = { te_cr_break_radicals > 0 }
 			custom_tooltip = {
 				text = TE_CR_BREAK_RADICALS_TT
 				religion = { save_scope_as = te_cr_old_church }
 				add_radicals = { value = te_cr_break_radicals religion = scope:te_cr_old_church }
 			}
 		}
+		if = {
+			limit = {
+				OR = {
+					te_cr_property_is = { N = 1 }
+					te_cr_property_is = { N = 2 }
+				}
+			}
+			custom_tooltip = TE_CR_PROPERTY_MONEY_TT
+		}
+		if = {
+			limit = { te_cr_property_is = { N = 1 } }
+			show_as_tooltip = {
+				add_modifier = { name = te_cr_estates_sold days = 3650 }
+				add_modifier = { name = te_cr_new_estates days = 3650 is_decaying = yes }
+			}
+		}
+		else_if = {
+			limit = { te_cr_property_is = { N = 2 } }
+			show_as_tooltip = { add_modifier = { name = te_cr_estates_held days = 3650 } }
+		}
+		else_if = {
+			limit = { te_cr_property_is = { N = 3 } }
+			show_as_tooltip = { add_modifier = { name = te_cr_estates_given days = 3650 } }
+		}
+		custom_tooltip = {
+			text = TE_CR_BREAK_ABROAD_TT
+			te_cr_break_abroad = yes
+		}
 		hidden_effect = {
+			te_cr_settle_property = yes
 			te_cr_break_with_clergy = yes
 			te_cr_record_devout = yes
 		}
@@ -7159,7 +7203,10 @@ create_new_religion = {
 			}
 		}
 		set_state_religion = scope:custom_religion_scope
-		hidden_effect = { state_religion_switch_effect = yes }
+		hidden_effect = {
+			te_cr_clergy_conform = yes
+			state_religion_switch_effect = yes
+		}
 		ruler = {
 			change_character_religion = scope:custom_religion_scope
 		}
@@ -7403,6 +7450,11 @@ create_new_religion = {
 		hidden_effect = {
 			te_cr_count_followers = yes
 			te_cr_refresh_standing = yes
+			# After the page is set: an event queued while its trigger is false is dropped
+			if = {
+				limit = { has_variable = te_cr_protector }
+				trigger_event = { id = te_custom_religion.10 days = 60 }
+			}
 			if = {
 				limit = { NOT = { has_global_variable = te_sc_custom_religion_break } }
 				set_global_variable = te_sc_custom_religion_break

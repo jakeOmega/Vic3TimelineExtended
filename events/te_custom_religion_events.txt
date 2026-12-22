@@ -115,6 +115,79 @@ te_custom_religion.3 = {
 	}
 }
 
+# ======================================================================
+#  10 - The protector of the old faith demands an accord
+#  Sixty days after the break (the proclamation, create_new_religion)
+# ======================================================================
+te_custom_religion.10 = {
+	type = country_event
+	placement = root
+
+	title = te_custom_religion.10.t
+	desc = te_custom_religion.10.d
+	flavor = te_custom_religion.10.f
+
+	event_image = { texture = "gfx/event_pictures/interfaith_dialogue_table.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-22 (delayed_trigger): the proclamation sets the settlement page and the protector just before the call; cancels when the founding ends or the protector is gone within the sixty days
+		te_cr_settling = yes
+		te_cr_protector_stands = yes
+	}
+
+	immediate = {
+		set_variable = te_cr_demanded
+		var:te_cr_protector = { save_scope_as = te_cr_protector_scope }
+	}
+
+	option = {
+		name = te_custom_religion.10.a
+		default_option = yes
+		custom_tooltip = {
+			text = TE_CR_ACCORD_TT
+			te_cr_sign_accord_effect = yes
+		}
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = te_custom_religion.10.b
+		change_relations = { country = scope:te_cr_protector_scope value = -20 }
+		add_modifier = { name = te_cr_defiance days = 1825 }
+		custom_tooltip = {
+			text = TE_CR_BACKED_TT
+			set_variable = te_cr_backed
+		}
+		te_cr_leave_bloc_of_old_faith = yes
+		ai_chance = { base = 1 }
+	}
+
+	# Unanswered: the protector decides, by how it already sees us.
+	option = {
+		name = te_custom_religion.10.c
+		random_list = {
+			50 = {
+				modifier = {
+					add = 50
+					scope:te_cr_protector_scope = { relations:ROOT < 0 }
+				}
+				custom_tooltip = {
+					text = TE_CR_BACKED_TT
+					set_variable = te_cr_backed
+				}
+			}
+			50 = {
+				custom_tooltip = te_custom_religion.10.c.tt
+			}
+		}
+		te_cr_leave_bloc_of_old_faith = yes
+		ai_chance = { base = 1 }
+	}
+}
+
 # Self-check, once a game, a week after the first break: the faith is the state's, a
 # prophet leads the Devout, and the break converted somebody. The engine's part in each
 # is unverified (docs/testing/custom-religion-playtest.md).
