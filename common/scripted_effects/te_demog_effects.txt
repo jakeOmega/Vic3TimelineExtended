@@ -341,6 +341,7 @@ te_demog_walks = {
 	set_variable = { name = te_dg_lit value = { value = local_var:te_dg_w_lit divide = { value = local_var:te_dg_w_pop min = 1 } } }
 	set_variable = { name = te_dg_sol value = { value = local_var:te_dg_w_sol divide = { value = local_var:te_dg_w_pop min = 1 } } }
 	set_variable = { name = te_dg_wtfr value = { value = local_var:te_dg_w_wtfr divide = { value = local_var:te_dg_w_pop min = 1 } } }
+	te_demog_turnover_walk = yes
 	# the engine's births and deaths over the step (a year, or under fast mode the clock's window of
 	# te_demog_step_months whole calendar months): the curves are x 100,000 a month, and each pop's
 	# multiplier (its state's modifier plus its own terms, floored at 0) was applied in the walk. A
@@ -1507,6 +1508,11 @@ te_demog_flows = {
 			add = local_var:te_dg_war
 			add = local_var:te_dg_kills
 		}
+	}
+	# the workforce's turnover (te_demog_turnover_walk): its births less its deaths, which te_dg_eb and _ed leave out
+	if = {
+		limit = { has_variable = te_dg_tn_net }
+		change_local_variable = { name = te_dg_mig subtract = var:te_dg_tn_net }
 	}
 	# kept before the band for the census log: summed over a country, moves between its own
 	# states cancel here, where the band would zero a state's small loss and keep a city's gain

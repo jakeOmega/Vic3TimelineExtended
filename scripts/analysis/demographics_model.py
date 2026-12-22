@@ -1003,6 +1003,23 @@ def workforce_lead(target_w, remainder, wbase, engine, cbr, slaves=False):
     return lead
 
 
+def workforce_turnover(target_w, remainder, wbase, engine, cbr, slaves=False):
+    """The extra births, and as many extra deaths, per head a year that bring the engine's pull at the furthest ratio the
+    lead may set to P.WF_LEAD_HALF of the gap (te_demog_workforce_turnover): 0 where the census's own births do, or below
+    P.WF_TURNOVER_GAP_MIN; at most P.WF_TURNOVER_MAX."""
+    gap = wbase + target_w + remainder - engine
+    if abs(gap) < P.WF_TURNOVER_GAP_MIN:
+        return 0.0
+    if gap > 0:
+        base_max = P.POP_BASE_RATIO_MAX if slaves else P.POP_BASE_RATIO_MAX_FREE
+        reach = wbase + max(P.WF_POP_RATIO_MAX - base_max, target_w + remainder) - engine
+    else:
+        reach = engine - wbase - (P.WF_POP_RATIO_MIN - P.POP_BASE_RATIO_MIN)
+    b = min(max(cbr / 1000.0, 0.0), P.WF_PULL_B_MAX)
+    need = P.WF_LEAD_HALF * abs(gap) / max(reach, P.WF_TURNOVER_REACH_MIN) - b
+    return min(max(need, 0.0), P.WF_TURNOVER_MAX)
+
+
 def workforce_term(target_w, remainder, lead=0.0):
     """W after one census step (te_demog_workforce_refresh): its target plus its lead (workforce_lead; 0 before the walk
     has read the game's figure), raised so the lowest pop base plus W plus the remainder (the lines on top) stays at

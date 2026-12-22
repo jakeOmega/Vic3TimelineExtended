@@ -550,3 +550,25 @@ The census no longer gives a state a contraceptive technology's full line the ye
    or the overnight reader). The 1836-1900 world multiple stays in its gate (×1.40-1.65): the drift only raises births,
    and only where the methods are known before 1900.
 4. **A conquered state.** A state taken by a country without the technologies forgets them over decades, no jump up.
+
+## The workforce's turnover (2026-12-22)
+
+Under Full, a state whose workforce trails the census's figure by two points or more takes up to 20 extra births and as
+many extra deaths per 1,000 a year (`demographics.md`, § Phase 2 step 2). `test_demographics_turnover.py` holds the script
+to the model and the census blind to it. What the engine does with the people it swaps is only in the game, and nothing
+logs it:
+
+The first check (2026-12-22, a copy of an October 1927 save, to April 1929) found the terms sized on too few pops where
+births were floored in a famine: Oklahoma reached 43 billion people. Since fixed. Elsewhere the affected states' workforce
+share rose 2.4 points against 0.5 in their neighbors', literacy fell 1.5 points against theirs, no faster in the quarters
+with the terms than without, and unemployment rose about 2 points more; the census resetting the older save's skills hid
+any cost to those.
+
+**Passed on the fixed build (2026-12-22, the same save and dates).** Oklahoma held no term in its famine and a normal one
+after it (355,000 people in 1929); the largest term was 0.71, and no state holding one moved by 10% in a quarter. Against
+160 states without it in the same countries, 31 with it gained 2.0 points more workforce share and 1.1 points less literacy,
+which fell no faster in the quarters with the terms than without. Four small, hungry states whose births the engine didn't
+floor held it, and it stayed at its size there.
+
+Still open, on any later save whose skills this build has already counted: skills in the affected states hold beside their
+neighbors' over a few years. If they fall, halve `WF_TURNOVER_MAX`.

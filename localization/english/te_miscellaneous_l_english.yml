@@ -9758,6 +9758,10 @@
  te_demog_census_off_open:0 "#grey " # REVIEWED 2026-12-16: opens the grey that te_demog_census_off_tag closes at the end of each census-off name, under the same trigger
  te_demog_census_off_open_ingame:0 "[GetPlayer.GetCustom('te_demog_census_off_open')]"
  te_demog_census_off_tag:0 " (Demographics off)#!"
+ te_demog_census_turnover_births:0 "Census: Turnover (Births)"
+ te_demog_census_turnover_births_desc:0 "Under the Full Demographics rule the census sets how many people work, and the game's own workforce takes that up only as people are born and die. While it trails far behind, this line and its twin add as many births as deaths, up to 20 of each per 1,000 people a year. The population stays the same and the census leaves them out of its own births, deaths and life expectancy. They stop once the gap is small."
+ te_demog_census_turnover_deaths:0 "Census: Turnover (Deaths)"
+ te_demog_census_turnover_deaths_desc:0 "$te_demog_census_turnover_births_desc$"
  te_demog_census_wealth_down:0 "Census: Deaths by Wealth"
  te_demog_census_wealth_down_desc:0 "Under the census, Private Health Insurance's cut in deaths for the wealthy works at the census's death rate, and no pop's deaths fall below half of it."
  te_demog_census_wealth_up:0 "Census: Deaths by Wealth"
