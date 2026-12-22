@@ -91,7 +91,7 @@ Slice 3 of the same spec. Built offline; none of it has been seen in game.
 
 | Check | Expect | If it fails |
 |---|---|---|
-| **The stock.** With the Ministry of Culture, open the tab and let two months pass. | A Soft Power section: "Soft Power: N of M, +X a month", N rising by X each month and stopping at M. | Stuck at 0: `ch_soft_power_monthly` is not reached from `ch_monthly_country_update`. |
+| **The stock.** Open the tab and let two months pass. | A Soft Power section: "Soft Power: N of M, +X a month", N rising by X each month and stopping at M. | Stuck at 0: `ch_soft_power_monthly` is not reached from `ch_monthly_country_update`. |
 | **Opening an institute.** Open another country's diplomatic actions. | "Open a Cultural Institute" with its conditions listed; on confirming, Soft Power falls by 100 / reach, influence in use rises by 50 (100 for a great power, as for every pact), the panel reads "Cultural Institutes abroad: 1 of 2", and the country's modifiers list "Cultural Institutes Abroad". | The count stays 0: `first_country = prev` does not hold in `ch_institute_count_value` where the panel reads it; cache the count in a variable from the monthly update. |
 | **Whose institute.** As the host of someone else's institute, read your own count and the cost of an act aimed at the opener. | Count 0, and no 25% discount. | A count or a discount: `has_diplomatic_pact` is true from the target's side too; add the first-country test to `ch_reach_into_target` and the cost values. |
 | **Closing.** Declare war on the host, or have the host enact Cultural Protectionism. | The pact breaks and the count falls. | |

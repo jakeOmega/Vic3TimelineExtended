@@ -18,6 +18,9 @@ ch_soft_power_income_base = 2
 ch_soft_power_cap_months = 36
 ch_soft_power_cap_min = 100
 ch_soft_power_infamy_line = 25
+# Income without the Ministry of Culture (owner, 2026-12-22: the Ministry is
+# optional). The cap reads the full rate, so it stays where the acts' costs fit.
+ch_soft_power_no_ministry_mult = 0.5
 ch_act_days = 1825
 
 # Costs in Soft Power. An act aimed at a country costs its base divided by our
@@ -59,10 +62,11 @@ ch_soft_power_value = {
 	}
 }
 
-# Monthly income: the base, plus the cultural share in points; one more each
-# for Art and Tourism while slotted; doubled under a Signature; halved while
-# infamy is above ch_soft_power_infamy_line.
-ch_soft_power_income = {
+# Monthly income at the full rate, the one a country with the Ministry of
+# Culture earns: the base, plus the cultural share in points; up to one more
+# each for Art, Tourism and Digital Culture while slotted; doubled under a
+# Signature; halved while infamy is above ch_soft_power_infamy_line.
+ch_soft_power_income_full = {
 	value = ch_soft_power_income_base
 	if = {
 		limit = { has_variable = ch_total }
@@ -86,8 +90,19 @@ ch_soft_power_income = {
 	min = 0
 }
 
+# What the country earns: the full rate, times ch_soft_power_no_ministry_mult
+# without the Ministry of Culture.
+ch_soft_power_income = {
+	value = ch_soft_power_income_full
+	if = {
+		limit = { NOT = { has_law = law_type:law_ministry_of_culture } }
+		multiply = ch_soft_power_no_ministry_mult
+	}
+}
+
+# Three years of the full rate, with or without the Ministry.
 ch_soft_power_cap = {
-	value = ch_soft_power_income
+	value = ch_soft_power_income_full
 	multiply = ch_soft_power_cap_months
 	min = ch_soft_power_cap_min
 }
