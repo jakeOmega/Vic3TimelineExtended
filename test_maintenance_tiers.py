@@ -280,12 +280,13 @@ class MaintenanceTiers(unittest.TestCase):
         self.assertEqual(sorted(set(listed)), sorted(carriers))
 
     def test_rule_switch_moves_every_forced_direct_method(self):
-        """Every method the disabled setting forces is a target of the switch."""
+        """Every method the disabled setting forces is a target of the switch. Not Build Works' empty twin: every company's
+        headquarters is a building type of its own, and until the engine's weekly tick moves it each buys 0.01."""
         forced = {flag.removeprefix("force_") for flag in _rule_settings()["free_market_construction_disabled"]
                   if flag.startswith("force_")}
         effects = _read("common", "scripted_effects", "te_construction_market_direct_effects.txt")
         targets = set(re.findall(r"\b(?:PM|TO) = (\w+)", effects))
-        self.assertEqual(forced - targets, set())
+        self.assertEqual(forced - targets, {"pm_te_pa_works_none"})
 
     def test_every_group_is_hidden_in_the_pm_panels(self):
         for fn in HIDING_GUI:

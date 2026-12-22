@@ -143,6 +143,13 @@ goods_output_works_investment_add = {
 	percent = no
 }
 
+# The axis its monthly modifier scales the headquarters' base line on (pm_te_pa_works).
+goods_output_works_investment_mult = {
+	decimals = 1
+	color = good
+	percent = yes
+}
+
 goods_input_robotics_add = {
 	decimals = 1
 	color = bad

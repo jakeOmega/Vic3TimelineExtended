@@ -1,0 +1,29 @@
+﻿# Private Actors' Build Works (te_pa_wk_effects.txt, Mechanism A).
+#
+# The two goods lines are LOAD-BEARING: goods_input_*_add and goods_output_*_add move goods only from a production
+# method, not from a modifier script adds, so a works' purchase and its repayment are _mult modifiers on the
+# headquarters (te_pa_wk_hq_input, te_pa_wk_hq_output) that scale these lines. Until 2026-12-22 they were _add
+# modifiers with no line under them, and no headquarters ever bought or sold anything (#2843).
+# docs/guides/scripting_best_practices.md, "A Goods Modifier Script Adds Must Be `_mult`".
+#
+# The base is te_pa_wk_hq_base (te_pa_wk_values.txt; test_pa_works.py holds the two equal): small, since every
+# headquarters trades it all the time, works or no works, and the two lines pay for each other. Unscaled, so a
+# headquarters' levels don't multiply a works' purchase.
+#
+# Direct construction makes no construction good, so there the rule forces the empty twin.
+pm_te_pa_works = {
+	texture = "gfx/interface/icons/production_method_icons/wooden_buildings.dds"
+	is_default = yes
+	is_hidden_when_unavailable = yes
+	building_modifiers = {
+		unscaled = {
+			goods_input_construction_add = 0.01
+			goods_output_works_investment_add = 0.01
+		}
+	}
+}
+
+pm_te_pa_works_none = {
+	texture = "gfx/interface/icons/production_method_icons/wooden_buildings.dds"
+	is_hidden_when_unavailable = yes
+}

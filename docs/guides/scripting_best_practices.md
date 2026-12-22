@@ -537,6 +537,16 @@ state_pop_support_movement_<name>_mult = {
 
 1.15's `interest_group_ideology_<ideology>_leader_chance_mult` (an interest group's chance to pick a leader of that ideology) is not engine-generated: vanilla declares one per character ideology in script (`modifier_types.json`, `script_only = yes`), and each ideology's leader weights read it, `multiply = { value = 1 add = modifier:<type> }` in `interest_group_leader_weight` and `interest_group.modifier:<type>` in `non_interest_group_leader_weight` (the character's scope). A mod ideology gets neither, so the mod declares `interest_group_ideology_environmentalists_leader_chance_mult` (`mod_entity_modifier_types.txt`) and Environmentalist's weights read it (`extra_ideologies.txt`, #1446). Without the read the modifier shows on the group and does nothing.
 
+## A Goods Modifier Script Adds Must Be `_mult`, on a Line the Building's Method Already Has
+
+`goods_input_<good>_add` and `goods_output_<good>_add` (such as `goods_input_construction_add`) move goods only from a production method. In a static modifier that script puts on a building with `add_modifier` they do nothing, with no log line: the modifier shows on the building, and the building has no goods entry. The working pattern, in three parts:
+
+1. A production method the building runs carries a small base line: `building_modifiers = { unscaled = { goods_input_construction_add = 0.01 } }`.
+2. The static modifier is `goods_input_construction_mult = 1`, with that `_mult` type registered for the good in `modifier_type_definitions`.
+3. Script applies it with `multiplier` = the units wanted ÷ the base (or −1 to switch the line off).
+
+Measured in the save of 1 January 1900 from an AI run (#2843): two headquarters read, both with Build Works' `_add` modifiers, had no `input_goods` or `output_goods` record at all, while two Grand Monuments with `gm_upkeep` (`goods_input_construction_mult` at −1 over `pm_maintenance`'s 0.1) read exactly 0 on the good. Working examples: the Strategic Reserve hub (`strategic_reserve_pms.txt`), the Grid Transfer Station (`power_grid_pms.txt`), Grand Monuments' upkeep. `test_pa_works.py` fails on any goods `_add` in `common/static_modifiers/`. More on the trap: § "Goods I/O modifiers".
+
 ## A Mod Political Movement Needs Vanilla's Suppression Block and Post-Defeat Damping
 
 Suppressing or bolstering a movement, and losing a civil war, are not engine effects on its support or activism: each works only through script that the movement carries itself. Vanilla writes the suppression block into 39 of its 41 movements and the damping line into all 41. A movement written without them is engine-silent (2026-12-04: none of the mod's four had either).

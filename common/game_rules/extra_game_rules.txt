@@ -311,6 +311,7 @@ free_market_construction_rule = {
 		# construction good
 		flag = disable_pm_no_maintenance
 		flag = disable_pm_disney_world_direct
+		flag = disable_pm_te_pa_works_none
 		flag = disable_pm_generic_industrial_city_direct
 		flag = disable_pm_generic_monument_to_industry_direct
 		flag = disable_pm_principle_engineering_and_logistics_direct
@@ -336,6 +337,7 @@ free_market_construction_rule = {
 		# construction good
 		flag = disable_pm_no_maintenance
 		flag = disable_pm_disney_world_direct
+		flag = disable_pm_te_pa_works_none
 		flag = disable_pm_generic_industrial_city_direct
 		flag = disable_pm_generic_monument_to_industry_direct
 		flag = disable_pm_principle_engineering_and_logistics_direct
@@ -361,6 +363,7 @@ free_market_construction_rule = {
 		# construction good
 		flag = disable_pm_no_maintenance
 		flag = disable_pm_disney_world_direct
+		flag = disable_pm_te_pa_works_none
 		flag = disable_pm_generic_industrial_city_direct
 		flag = disable_pm_generic_monument_to_industry_direct
 		flag = disable_pm_principle_engineering_and_logistics_direct
@@ -397,6 +400,7 @@ free_market_construction_rule = {
 		# Company and Engineering & Logistics methods keep the construction
 		# good: it is their recipe, not upkeep
 		flag = disable_pm_disney_world_direct
+		flag = disable_pm_te_pa_works_none
 		flag = disable_pm_generic_industrial_city_direct
 		flag = disable_pm_generic_monument_to_industry_direct
 		flag = disable_pm_principle_engineering_and_logistics_direct
@@ -423,6 +427,8 @@ free_market_construction_rule = {
 
 		flag = disable_pm_disney_world
 		flag = force_pm_disney_world_direct
+		flag = disable_pm_te_pa_works
+		flag = force_pm_te_pa_works_none
 		flag = disable_pm_generic_industrial_city
 		flag = force_pm_generic_industrial_city_direct
 		flag = disable_pm_generic_monument_to_industry

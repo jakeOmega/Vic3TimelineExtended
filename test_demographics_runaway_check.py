@@ -162,12 +162,9 @@ class TestTripwire(unittest.TestCase):
         self.assert_trips({**lahej, "te_dg_e0": 30.0, "te_dg_rate_guard": 3.0}, 8)
 
     def test_a_change_of_two_provinces_marks_the_land(self):
-        for old, new, marked in ((1.0, 20.0, True), (28.0, 2.0, True), (14.0, 13.0, False), (7.0, 7.0, False)):
-            with self.subTest(old=old, new=new):
-                eng = _engine({**SANE, "te_dg_provinces": old}, prov_step=None)
-                eng.locals["te_dg_prov"] = new
-                eng.call("te_debug_demog_province_change")
-                self.assertEqual("te_dg_chk_land" in eng.vars, marked)
+        for step, marked in ((19.0, True), (-26.0, True), (1.0, False), (0.0, False), (None, False)):
+            with self.subTest(step=step):
+                self.assertEqual("te_dg_chk_land" in self.run_check(SANE, prov_step=step).vars, marked)
 
     def test_sign_5_skips_a_census_whose_rise_is_mostly_migration(self):
         """#1500: the deaths term floors for one census where arrivals swamp the base the year's deaths were counted
