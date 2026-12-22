@@ -1,6 +1,6 @@
 # In-game check for PR 2898 (Confessional Citizenship, Naturalization by Residence)
 
-Build: branch `claude/project-thread-eey37g` (it has main merged in). Fresh 1836 game, played as Prussia, one launch.
+Build: branch `claude/project-thread-eey37g` (main merged in, with the language laws' homeland change of PR 2922). Fresh 1836 game, played as Prussia, one launch.
 
     python3 -m game_qa start --permission "<his words>" --as PRU \
       --setup cit_on=cit_on.txt --setup cit_read=cit_read.txt --setup res_on=res_on.txt --setup res_read=res_read.txt
@@ -17,8 +17,8 @@ What the capital's Catholics should read, by the sums in `docs/systems/mod_syste
 
 | `TE_QA_CF` read | Expected | Otherwise |
 |---|---|---|
-| Before the law | `below_100=0`, `homeland=10` | Another `homeland`: the sums start from the wrong laws |
-| 2 days after | `homeland=-5`, all pops `below_75` (69), `capital_delta` 0 | `below_75=0` with all `below_90`: the homeland line did not cancel (84). `below_100=0` with `capital_delta` about 40: the engine phases the drop in. `below_100=0` with 0: the language line comes on top of the 60, or natives always stand at 100 |
+| Before the law | `below_100=0`, `homeland=5` | Another `homeland`: the sums start from the wrong laws |
+| 2 days after | `homeland=-5`, all pops `below_75` (69), `capital_delta` 0 | `below_75=0` with all `below_90`: the homeland line did not cancel (79). `below_100=0` with `capital_delta` about 40: the engine phases the drop in. `below_100=0` with 0: the language line comes on top of the 60, or natives always stand at 100 |
 | 45 days after | The same, and `confessional_primary` OK | Send the lines |
 | 2 days after leaving | `capital_delta` says whether the way back is slow | |
 

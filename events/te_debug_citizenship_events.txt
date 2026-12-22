@@ -9,8 +9,8 @@
 #  It reads the capital's pops of a primary culture outside the state
 #  religion, and only where the capital is a homeland of theirs. Under this
 #  law one stands at 60 plus the homeland line and the best religion line
-#  that fits it. The homeland line sums this law's -15 with what
-#  other laws give (No Colonial Affairs 10, Local Vernacular 5): the first
+#  that fits it. The homeland line sums this law's -10 with what
+#  other laws give (No Colonial Affairs 10, Civic Monolingualism -5): the first
 #  play-test read BROKEN because the bounds left it out. The country's religion lines run from
 #  no_shared_religious_trait (the lowest) to shared_religious_trait (the
 #  highest), so with homeland added to both, a pop below 100 + the lowest is

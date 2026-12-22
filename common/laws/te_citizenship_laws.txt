@@ -17,10 +17,10 @@
 #   an unrelated one              40                20
 #
 # The homeland line cancels what the two laws nearly every country has in 1836 give
-# for living in a homeland: 10 from No Colonial Affairs and 5 from Local Vernacular
-# (owner, 2026-12-22). test_citizenship_laws.py holds it to their sum, so change it
-# with them. A flat figure, so a country without one of the two loses more than it had
-# (Prussia, on Civic Monolingualism: 5). Local Vernacular still takes 5 outside one.
+# for living in a homeland: 10 from No Colonial Affairs, and nothing now from Local
+# Vernacular (owner, 2026-12-22). test_citizenship_laws.py holds it to their sum, so
+# change it with them. A flat figure, so a country whose language law takes 5 at home
+# (Prussia, on Civic Monolingualism) or with colonies stands lower than the table.
 #
 # The other Church and State laws move the last rows further down (State Religion:
 # 15 for a primary culture's pop of an unrelated faith), and most Minority Rights
@@ -77,7 +77,7 @@ law_confessional_citizenship = {
 		country_acceptance_primary_culture_add = 60
 
 		#Homeland: birthplace doesn't count (see the header)
-		country_acceptance_homeland_add = -15
+		country_acceptance_homeland_add = -10
 
 		#Heritage: no difference between cultures
 		country_acceptance_shared_heritage_trait_add = 0
