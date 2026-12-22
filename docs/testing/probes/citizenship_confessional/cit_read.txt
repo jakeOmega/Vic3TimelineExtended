@@ -5,6 +5,14 @@
 	every_scope_pop = { limit = { te_cit_chk_pop = yes } change_global_variable = { name = qa_cf_n add = 1 } }
 	every_scope_pop = { limit = { te_cit_chk_pop = yes pop_acceptance < 80 } change_global_variable = { name = qa_cf_lo add = 1 } }
 	every_scope_pop = { limit = { te_cit_chk_pop = yes pop_acceptance >= 80 } change_global_variable = { name = qa_cf_hi add = 1 } }
-	debug_log = "TE_QA_CF pops=[GetGlobalVariable('qa_cf_n').GetValue|0] below_80=[GetGlobalVariable('qa_cf_lo').GetValue|0] at_80_or_more=[GetGlobalVariable('qa_cf_hi').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+	set_global_variable = { name = qa_cf_d value = 0 }
+	capital = {
+		save_temporary_scope_as = qa_cf_state
+		every_scope_culture = {
+			limit = { is_primary_culture_of = ROOT }
+			scope:qa_cf_state = { change_global_variable = { name = qa_cf_d add = "cultural_acceptance_delta(PREV)" } }
+		}
+	}
+	debug_log = "TE_QA_CF pops=[GetGlobalVariable('qa_cf_n').GetValue|0] below_80=[GetGlobalVariable('qa_cf_lo').GetValue|0] at_80_or_more=[GetGlobalVariable('qa_cf_hi').GetValue|0] capital_delta=[GetGlobalVariable('qa_cf_d').GetValue|1] date=[TimeKeeper.GetCurrentDate.GetString]"
 	if = { limit = { has_law = law_type:law_confessional_citizenship } debug_log = "TE_QA_CF law in force" }
 	else = { debug_log = "TE_QA_CF law NOT in force" }

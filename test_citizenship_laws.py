@@ -42,6 +42,14 @@ class ConfessionalCitizenshipTests(unittest.TestCase):
             self.assertLess(native + _figure(self.law, other), faithful)
         self.assertGreaterEqual(native + _figure(self.law, "state_religion"), 100)
 
+    def test_natives_do_not_wait_for_the_phase_in(self):
+        """The engine fades a changed acceptance in over decades, so events take the law's own gap off, both ways."""
+        gap = 100 - _figure(self.law, "primary_culture")
+        for hook, event in (("on_activate", 1), ("on_deactivate", 2)):
+            block = re.search(rf"^\t{hook} = \{{(.*?)^\t\}}", self.law, re.M | re.S).group(1)
+            self.assertIn(f"trigger_event = {{ id = te_citizenship.{event} ", block)
+            self.assertIn(f"max = {gap}\n", _entry("events/te_citizenship_events.txt", rf"te_citizenship\.{event}"))
+
     def test_barred_both_ways_with_the_secular_laws(self):
         barred = set(re.search(r"disallowing_laws = \{(.*?)\}", self.law, re.S).group(1).split())
         self.assertEqual(barred, {"law_total_separation", "law_state_atheism"})

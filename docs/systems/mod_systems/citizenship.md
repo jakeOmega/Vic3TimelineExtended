@@ -15,7 +15,8 @@ A pop's acceptance is the sum of its culture lines (the citizenship law) and its
 - **Progressiveness −25**, Cultural Citizenship's rung on the Private Actors breadth ladder.
 - **Stances:** `CITIZENSHIP_STANCES` in `ideology_modifications.py`, and by hand in `extra_ideologies.txt`. The moralist ideologies of the Devout had no citizenship block, so theirs is neutral on vanilla's laws: the Devout want this law and are indifferent among the rest. Nationalists disapprove, since it lets in any foreigner of the faith.
 - **No technology.** Any country can enact it from 1836, so watch in an AI-only game how many do.
-- **Unverified:** whether the game honors a primary culture's figure below 100, which every other law gives. `TE_SELF_CHECK confessional_primary` reads it (`docs/testing/citizenship-playtest.md`).
+- **Natives change at once.** The engine phases a changed acceptance in through the community's delta, which fades a point a year here, so the drop from 100 to 60 would take 40 years and so would the way back. `te_citizenship.1` (law in) and `.2` (law out) take up to 40 points of that delta off each primary culture's communities, 5 days on and again a month later. Other cultures phase in as under every citizenship law; the faith lines aren't culture's and don't wait.
+- **Read in game (2026-12-22, before those events existed):** 45 days after the law, Prussia's Catholic natives still stood at 80 or more. That fits the phase-in, which isn't itself read yet. `TE_SELF_CHECK confessional_primary` tells, with the delta left over as `phase_in` (`docs/testing/citizenship-playtest.md`).
 
 ## Naturalization by Residence (`amendment_naturalization_by_residence`)
 
