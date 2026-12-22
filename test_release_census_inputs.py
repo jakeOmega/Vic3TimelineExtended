@@ -144,6 +144,7 @@ class ReleaseCensusInputsTest(unittest.TestCase):
         whole_entries = {"common/laws/te_demog_law_injections.txt",
                          "common/technology/technologies/te_demog_tech_injections.txt",
                          "common/production_methods/te_skill_levels_generated_injects.txt",
+                         "common/laws/te_migrant_skill_law_injections.txt",
                          "common/static_modifiers/te_demog_cause_tags_generated.txt",
                          "common/interest_group_traits/te_demog_cause_tags_generated.txt",
                          "common/character_traits/te_demog_cause_tags_generated.txt",
@@ -187,7 +188,8 @@ class ReleaseCensusInputsTest(unittest.TestCase):
     def test_the_injection_files_are_inert(self):
         for rel in ("common/laws/te_demog_law_injections.txt",
                     "common/technology/technologies/te_demog_tech_injections.txt",
-                    "common/production_methods/te_skill_levels_generated_injects.txt"):
+                    "common/production_methods/te_skill_levels_generated_injects.txt",
+                    "common/laws/te_migrant_skill_law_injections.txt"):
             code = [_code(line).strip() for line in self._text(rel).split("\n")]
             self.assertFalse([c for c in code if c], rel)
 
