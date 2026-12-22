@@ -577,9 +577,9 @@ class ResortPanelTest(unittest.TestCase):
             with self.subTest(value=suffix):
                 _block(self.display, f"sr_disp_resort_{suffix}")
         nxt = _block(self.display, "sr_disp_resort_next_draw")
-        self.assertIn("if = { limit = { sr_resort_queued_levels >= sr_resort_room_total } value = -75 }", nxt)
+        self.assertIn("if = { limit = { sr_resort_queued_levels >= sr_disp_resort_room } value = -75 }", nxt)
         self.assertIn("has_technology_researched = space_colonization", _block(self.display, "sr_disp_resort_shown"))
-        self.assertIn("sr_resort_queued_levels > sr_resort_room_total", _block(self.display, "sr_disp_resort_past"))
+        self.assertIn("sr_resort_queued_levels > sr_disp_resort_room", _block(self.display, "sr_disp_resort_past"))
 
     def test_overview_cell(self):
         self.assertIn('tooltip = "je_space_race_widget_ovc_resort_tt"', self.gui)
