@@ -1,8 +1,11 @@
 # -*- coding: utf-8 -*-
-"""Negotiated aid amounts, first batch (#544, Treaties item 3).
+"""Negotiated treaty amounts (#544, Treaties item 3).
 
 Modernization Aid, Extensive Modernization Aid, Development Assistance and the
-Swap Line take a quantity in the treaty draft. An article's modifier blocks
+Swap Line take a quantity in the treaty draft; since the second batch so do
+Education, Healthcare, Security and Nuclear Program Aid (an aid level), Forced
+Disarmament (a battalion limit), Debt Receivership (the payment) and the
+Lender of Last Resort (the cover). An article's modifier blocks
 are fixed, so the part of each aid that scales with the amount leaves the
 article and comes from a unit modifier that te_treaty_amounts.1 re-applies,
 the one refresh site, with a multiplier summed over the country's articles.
@@ -54,15 +57,45 @@ AID = {
     # article: (min, max) script values
     "science_aid": ("te_ta_science_aid_min", "te_ta_science_aid_max"),
     "science_aid_2": ("te_ta_science_aid_2_min", "te_ta_science_aid_2_max"),
-    "development_assistance": ("1", "te_ta_dev_aid_level_max"),
+    "development_assistance": ("1", "te_ta_aid_level_max"),
+    "education_aid": ("1", "te_ta_aid_level_max"),
+    "healthcare_aid": ("1", "te_ta_aid_level_max"),
+    "security_aid": ("1", "te_ta_aid_level_max"),
+    "nuclear_program_aid": ("1", "te_ta_aid_level_max"),
 }
 
 # The modifier lines that moved from the articles to the pulse.
 MOVED = ("country_weekly_innovation_add", "country_tech_spread_add",
-         "state_lower_strata_standard_of_living_add")
+         "state_lower_strata_standard_of_living_add", "state_education_access_add",
+         "country_institution_cost_institution_schools_mult",
+         "country_institution_cost_institution_health_system_mult",
+         "country_institution_cost_institution_police_mult",
+         "state_health_care_access_add", "state_medical_diffusion_add", "state_infection_treatment_add",
+         "state_demog_absorbed_mortality_mult", "state_standard_of_living_add",
+         "state_turmoil_effects_mult", "country_nuclear_program_progress_mult")
 
 REFRESHED = ("te_ta_innovation_given", "te_ta_tech_spread_received",
-             "te_ta_dev_aid_received", "te_ta_dev_aid_influence")
+             "te_ta_dev_aid_received", "te_ta_dev_aid_influence",
+             "te_ta_education_aid_given", "te_ta_education_aid_received",
+             "te_ta_healthcare_aid_given", "te_ta_healthcare_aid_received",
+             "te_ta_security_aid_given", "te_ta_security_aid_received",
+             "te_ta_nuclear_aid_given", "te_ta_nuclear_aid_received", "te_ta_army_over_limit")
+
+# What an article gave as fixed modifiers before it took a level, and the steps
+# level 1 counts for: unit x steps must still be that (the unit modifier's
+# lines, times te_ta_article_aid_level + the offset).
+OLD_BENEFIT = {
+    "te_ta_education_aid_received": (2, {"state_education_access_add": 0.1}),
+    "te_ta_healthcare_aid_received": (2, {
+        "state_health_care_access_add": 0.1, "state_medical_diffusion_add": 0.1,
+        "state_infection_treatment_add": 0.1, "state_demog_absorbed_mortality_mult": -0.05,
+        "state_standard_of_living_add": 1.0}),
+    "te_ta_security_aid_received": (2, {"state_turmoil_effects_mult": -0.2}),
+    "te_ta_nuclear_aid_received": (4, {"country_nuclear_program_progress_mult": 1.0}),
+    "te_ta_education_aid_given": (1, {"country_institution_cost_institution_schools_mult": 0.1}),
+    "te_ta_healthcare_aid_given": (1, {"country_institution_cost_institution_health_system_mult": 0.1}),
+    "te_ta_security_aid_given": (1, {"country_institution_cost_institution_police_mult": 0.1}),
+}
 
 
 def article(name, text=ARTICLES):
@@ -94,7 +127,7 @@ class AidArticleTests(unittest.TestCase):
                     self.assertNotRegex(blocks, rf"\b{line}\s*=")
 
     def test_leverage_stays_in_the_article(self):
-        for name in AID:
+        for name in set(AID) - {"nuclear_program_aid"}:  # it never gave leverage
             with self.subTest(article=name):
                 self.assertIn("country_treaty_leverage_generation_add", block(article(name), "target_modifier = {"))
 
@@ -119,11 +152,19 @@ class AidArticleTests(unittest.TestCase):
 
 
 class RefreshTests(unittest.TestCase):
-    def test_every_modifier_exists_with_a_unit_value(self):
+    def test_every_modifier_exists(self):
         for name in REFRESHED:
             with self.subTest(modifier=name):
-                body = block(MODIFIERS, f"{name} = {{")
-                self.assertRegex(body, r"=\s*-?1\s*$|=\s*-?1\s*\n")
+                self.assertRegex(block(MODIFIERS, f"{name} = {{"), r"_(add|mult)\s*=\s*-?[\d.]+")
+
+    def test_level_one_is_the_old_fixed_benefit(self):
+        for name, (steps, old) in OLD_BENEFIT.items():
+            with self.subTest(modifier=name):
+                lines = dict(re.findall(r"(\w+_(?:add|mult))\s*=\s*(-?[\d.]+)", block(MODIFIERS, f"{name} = {{")))
+                self.assertEqual({k: round(float(v) * steps, 6) for k, v in lines.items()}, old)
+                source = re.search(rf"name = {name} multiplier = (\w+)", EVENT).group(1)
+                add = re.search(r"value = te_ta_article_aid_level\s*add = (\d+)", block(VALUES, f"{source} = {{"))
+                self.assertEqual(1 + (int(add.group(1)) if add else 0), steps)
 
     def test_removes_each_before_any_add(self):
         immediate = block(EVENT, "immediate = {")
@@ -163,6 +204,70 @@ class SwapLineTests(unittest.TestCase):
 
     def test_provider_cost_scales_with_size(self):
         self.assertIn("te_mon_swap_size_factor", block(MON_VALUES, "te_mon_arr_swap_cost_to_root = {"))
+
+
+DISARM = article("forced_disarmament", read("common/treaty_articles/107_dmz_and_disarmament.txt"))
+RECEIVERSHIP = article("debt_receivership", read("common/treaty_articles/114_debt_receivership.txt"))
+LOLR = article("lender_of_last_resort", read("common/treaty_articles/112_lender_of_last_resort.txt"))
+
+
+class ArmyLimitTests(unittest.TestCase):
+    def test_takes_a_limit_the_source_army_bounds(self):
+        self.assertRegex(DISARM, r"required_inputs\s*=\s*\{\s*quantity\s*\}")
+        self.assertIn("te_ta_army_limit_min", block(DISARM, "quantity_min_value = {"))
+        self.assertIn("te_ta_army_limit_max", block(DISARM, "quantity_max_value = {"))
+        self.assertIn("te_ta_army_limit_ai", block(DISARM, "quantity_input_value = {"))
+        self.assertIn("te_treaty_amounts.1", block(DISARM, "on_entry_into_force = {"))
+
+    def test_an_article_with_no_limit_weakens_nobody(self):
+        body = block(VALUES, "te_ta_article_army_over_pct = {")
+        self.assertIn("exists = input_quantity", block(body, "limit = {"))
+
+    def test_the_weakening_is_capped_short_of_everything(self):
+        self.assertIn("max = te_ta_army_over_pct_cap", block(VALUES, "te_ta_article_army_over_pct = {"))
+        self.assertLess(int(value_of("te_ta_army_over_pct_cap", VALUES)), 100)
+
+
+class ReceivershipPaymentTests(unittest.TestCase):
+    def test_default_is_the_old_tenth_of_a_percent(self):
+        self.assertEqual(value_of("te_mon_receivership_bp_default", MON_VALUES), "10")
+        share = block(MON_VALUES, "te_mon_receivership_take_share = {")
+        self.assertIn("te_mon_receivership_bp_or_default", share)
+        self.assertIn("divide = 10000", share)
+        self.assertRegex(RECEIVERSHIP, r"required_inputs\s*=\s*\{\s*quantity\s*\}")
+
+    def test_discovery_stores_it_and_a_treaty_less_one_has_none(self):
+        self.assertIn("name = te_mon_receivership_bp value = prev.input_quantity", MON_EFFECTS)
+        self.assertEqual(MON_EFFECTS.count("remove_variable = te_mon_receivership_bp"), 2)
+
+    def test_the_consortium_treaty_names_the_default_payment(self):
+        # Without its required input, create_treaty would refuse the article.
+        cred = strip_comments(read("common/scripted_effects/te_creditors_consortium_effects.txt"))
+        make = block(cred, "te_cred_make_receivership = {")
+        self.assertEqual(make.count("article = debt_receivership"), 2)
+        self.assertEqual(make.count("{ quantity = 10 }"), 2)
+
+
+class GuaranteeCoverTests(unittest.TestCase):
+    def test_takes_a_cover_up_to_the_full_guarantee(self):
+        self.assertRegex(LOLR, r"required_inputs\s*=\s*\{\s*quantity\s*\}")
+        self.assertIn("te_mon_lolr_cover_pct_min", block(LOLR, "quantity_min_value = {"))
+        self.assertIn("value = 100", block(LOLR, "quantity_max_value = {"))
+        self.assertIn("name = te_mon_lolr_cover_pct value = prev.input_quantity", MON_EFFECTS)
+
+    def test_relief_risk_and_payout_all_scale(self):
+        for name in ("te_mon_lolr_treaty_relief", "te_mon_lolr_called_cost", "te_mon_backstop_panic_factor"):
+            with self.subTest(value=name):
+                self.assertIn("te_mon_lolr_cover_share", block(MON_VALUES, f"{name} = {{"))
+        self.assertIn("te_mon_lolr_treaty_relief", block(MON_VALUES, "te_mon_arr_lolr_cost_to_root = {"))
+        event = strip_comments(read("events/te_monetary_arrangement_events.txt"))
+        self.assertEqual(event.count("te_mon_lolr_called_cost"), 3)
+        self.assertNotIn("te_mon_lolr_honour_cost", event)
+
+    def test_other_backstops_pay_in_full(self):
+        # The cover is the treaty's: a receivership and a union read the plain relief.
+        self.assertNotIn("cover", block(MON_VALUES, "te_mon_arr_receivership_cost_to_root = {"))
+        self.assertNotIn("cover", block(MON_VALUES, "te_mon_union_recipient_value = {"))
 
 
 if __name__ == "__main__":

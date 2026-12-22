@@ -574,6 +574,14 @@ te_monetary_discover_arrangements = {
 					target_country = root
 				}
 				source_country = { save_scope_as = te_mon_new_guarantor }
+				# [#544] The cover, read each pass as the swap line's size is.
+				if = {
+					limit = { exists = input_quantity }
+					root = { set_variable = { name = te_mon_lolr_cover_pct value = prev.input_quantity } }
+				}
+				else = {
+					root = { remove_variable = te_mon_lolr_cover_pct }
+				}
 			}
 		}
 		set_variable = { name = te_mon_lolr_guarantor value = scope:te_mon_new_guarantor }
@@ -601,6 +609,14 @@ te_monetary_discover_arrangements = {
 					source_country = root
 				}
 				target_country = { save_scope_as = te_mon_new_receiver }
+				# [#544] The agreed payment, read each pass as the swap line's size is.
+				if = {
+					limit = { exists = input_quantity }
+					root = { set_variable = { name = te_mon_receivership_bp value = prev.input_quantity } }
+				}
+				else = {
+					root = { remove_variable = te_mon_receivership_bp }
+				}
 			}
 		}
 		set_variable = { name = te_mon_receiver value = scope:te_mon_new_receiver }
@@ -636,6 +652,7 @@ te_monetary_discover_arrangements = {
 			limit = { te_cred_has_direct_receivership = yes }
 			set_variable = { name = te_mon_receivership value = 1 }
 			set_variable = { name = te_mon_receiver value = var:te_cred_receiver }
+			remove_variable = te_mon_receivership_bp
 		}
 		else_if = {
 			limit = { te_mon_full_system = yes }
@@ -1041,7 +1058,7 @@ te_monetary_apply_arrangement_modifiers = {
 	}
 
 	# --- [6c] the receivership remits the customs receipts (§15C.3) -----------
-	# 0.1% of the DEBTOR'S GDP a month, debtor's treasury to the receiver's — the
+	# The agreed share (0.1% by default) of the DEBTOR'S GDP a month, debtor's treasury to the receiver's — the
 	# swap draw's plumbing in the other direction, and the reason the instrument
 	# existed. Unconditional while the commission sits: it is a tribute, not a
 	# crisis facility, and the exit ramp (step 1c's counter) is how it ends.

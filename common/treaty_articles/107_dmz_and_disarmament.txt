@@ -328,13 +328,29 @@ forced_disarmament = {  # REVIEWED 2026-11-03 (involvement): an imposed restrict
 	relations_progress_per_day = -0.5
 	relations_improvement_min = 0
 
+	# No show_in_lens: the engine refuses an article with required_inputs in
+	# the map lens (logs an error and drops it).
 	flags = {
-		show_in_lens
 		can_be_enforced
 		hostile
 	}
 
 	usage_limit = once_per_side
+
+	# Negotiated amount (#544): the battalion limit, Versailles's 100,000 men. A
+	# tenth of the source's army to the whole of it. Nothing is disbanded: an
+	# army over the limit fights that much weaker (te_ta_army_over_limit, from
+	# te_treaty_amounts.1's monthly refresh). An article signed before it took a
+	# limit has none.
+	required_inputs = {
+		quantity
+	}
+	quantity_min_value = {
+		value = te_ta_army_limit_min
+	}
+	quantity_max_value = {
+		value = te_ta_army_limit_max
+	}
 
 	maintenance_paid_by = target_country
 
@@ -372,6 +388,13 @@ forced_disarmament = {  # REVIEWED 2026-11-03 (involvement): an imposed restrict
 	}
 
 	on_entry_into_force = {
+		custom_tooltip_no_bullet = te_ta_army_limit_tt
+		# The limit a day later, not at the next month's refresh.
+		hidden_effect = {
+			scope:article_options ?= {
+				source_country = { trigger_event = { id = te_treaty_amounts.1 days = 1 } }
+			}
+		}
 		scope:article_options = {
 			source_country = {
 				every_scope_state = {
@@ -390,6 +413,11 @@ forced_disarmament = {  # REVIEWED 2026-11-03 (involvement): an imposed restrict
 	ai = {
 		treaty_categories = { other }
 		article_ai_usage = { request }
+
+		# Half the army. ROOT is the source, the country to be disarmed.
+		quantity_input_value = {
+			value = te_ta_army_limit_ai
+		}
 
 		evaluation_chance = {
 			# Root-only proposal frequency; partner preferences belong in acceptance.
@@ -419,6 +447,14 @@ forced_disarmament = {  # REVIEWED 2026-11-03 (involvement): an imposed restrict
 				add = {
 					desc = "DIPLOMATIC_ACCEPTANCE_BASE"
 					value = -80
+				}
+				# The limit (#544): 0 at half the army, +30 at the whole of it,
+				# -24 at a tenth.
+				add = {
+					desc = "te_ta_ai_army_limit"
+					value = te_ta_draft_army_kept_share
+					subtract = 0.5
+					multiply = 60
 				}
 				# Armed forces IG in government makes it worse
 				if = {
@@ -539,6 +575,14 @@ forced_disarmament = {  # REVIEWED 2026-11-03 (involvement): an imposed restrict
 						desc = "DIPLOMATIC_ACCEPTANCE_BASE"
 						value = -10
 					}
+					# A stricter limit is worth more: +12 at a tenth of the army,
+					# -15 at the whole of it.
+					add = {
+						desc = "te_ta_ai_army_limit"
+						value = 0.5
+						subtract = te_ta_draft_army_kept_share
+						multiply = 30
+					}
 					if = {
 						limit = {
 							OR = {
@@ -619,6 +663,22 @@ forced_disarmament = {  # REVIEWED 2026-11-03 (involvement): an imposed restrict
 					divide = 10000000
 					add = 1
 					max = 2.5
+				}
+			}
+			# A stricter limit costs more: x1.2 at a tenth of the army, x1 at
+			# half, x0.75 at the whole of it.
+			if = {
+				limit = { exists = scope:quantity }
+				multiply = {
+					desc = "te_ta_infamy_army_limit"
+					value = scope:quantity
+					divide = {
+						value = scope:target_country.army_size
+						min = 1
+					}
+					max = 1
+					multiply = -0.5
+					add = 1.25
 				}
 			}
 		}

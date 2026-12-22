@@ -143,7 +143,7 @@ National Info has a Delivery cell: its legs, and whether they reach every
 country, every coast or only as far as its bombers. What a program is
 developing stays its own until it fields.
 
-A Nuclear Program Aid article doubles the rate, covert sabotage slows it, United
+A Nuclear Program Aid article doubles the rate or more, covert sabotage slows it, United
 Nations inspections slow it (by a quarter at the UN's middle tier of
 enforcement, more at the higher tiers), and after any nuclear use every funded
 program gets +25%, fading over five years (The Bomb Has Been Used). These apply to a project as well. Events can
@@ -1479,7 +1479,7 @@ upkeep while the treaty is in force.
 |---|---|---|
 | Nuclear Disarmament | The disarmed country concedes; the demander pays 200 | Stockpile and progress go to zero, fielded missiles and submarines and project progress are removed, Nuclear Power is lost, and no program runs while it lasts |
 | Nuclear Program Freeze | The frozen country concedes; the demander pays 100 | Funding held at zero; warheads and progress kept |
-| Nuclear Program Aid | A nuclear power helps a non-nuclear country and pays 500 | The recipient can run a program at any rank, at double the rate. Refused once the IAEA exists and United Nations authority is 60 or more |
+| Nuclear Program Aid | A nuclear power helps a non-nuclear country and pays 500 | The recipient can run a program at any rank, at two to three times the rate by the aid level of 1 to 5 set in the draft. Each level above 1 costs the donor 50 innovation a week. Refused once the IAEA exists and United Nations authority is 60 or more |
 | Nuclear Basing | A nuclear power stations its weapons in a host and pays 100 | Its reach extends from the host's states, and it covers the host as a ready guarantor; not in your own subject. See [Range and Nuclear Basing](#range-and-nuclear-basing) |
 | Nuclear Guarantee | An armed guarantor pays 100 | Extended deterrence, as for the umbrella: −20 to the pressure on the protected country while the guarantor's forces are ready, −10 while its warheads are in storage, and −15 more once the guarantor has said in public that it stands by it. Not for your own subjects. The guarantor needs more warheads than the world believes the protected country has, and an alliance, a defensive pact, a Guarantee Independence or a shared power bloc with it |
 | Nuclear Security Assistance | An armed country pays 100 to help one holding or missing warheads | Secured custody and a monthly chance to recover missing warheads |

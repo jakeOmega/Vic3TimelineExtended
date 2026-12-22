@@ -36,3 +36,64 @@ te_ta_dev_aid_influence = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
 	country_influence_add = -1
 }
+
+# Education, Healthcare and Security Aid, the donor: 10% more for its own
+# institution for each aid level it gives (te_ta_*_aid_levels_given).
+te_ta_education_aid_given = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_institution_cost_institution_schools_mult = 0.1
+}
+te_ta_healthcare_aid_given = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_institution_cost_institution_health_system_mult = 0.1
+}
+te_ta_security_aid_given = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_institution_cost_institution_police_mult = 0.1
+}
+
+# ...and the recipient: half of what the article gave before it took a level,
+# times level + 1 (te_ta_*_aid_steps_received).
+te_ta_education_aid_received = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	state_education_access_add = 0.05
+}
+# The Healthcare principles' pair, flat, so it reaches a country with no health
+# system (owner, 2026-11-14; demographics.md, "The Healthcare principles").
+# Under Full the census reads Health Care Access and Spread of Medicine and
+# drops the absorbed mortality line; outside Full te_demog_lines_refresh applies
+# that line. Treatment of Infection: the aid brings the medicine, so a
+# recipient without the technologies gains too, up to the target's own cap.
+te_ta_healthcare_aid_received = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	state_health_care_access_add = 0.05
+	state_medical_diffusion_add = 0.05
+	state_infection_treatment_add = 0.05
+	state_demog_absorbed_mortality_mult = -0.025
+	state_standard_of_living_add = 0.5
+}
+te_ta_security_aid_received = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	state_turmoil_effects_mult = -0.1
+}
+
+# Nuclear Program Aid, the recipient: 25% more program progress a step, level +
+# 3 steps (te_ta_nuclear_aid_steps_received).
+te_ta_nuclear_aid_received = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_nuclear_program_progress_mult = 0.25
+}
+# ...and the donor: one innovation for each point of
+# te_ta_nuclear_aid_innovation_given, 50 for each level above the first.
+te_ta_nuclear_aid_given = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_negative.dds
+	country_weekly_innovation_add = -1
+}
+
+# Forced Disarmament, a country whose army is over its battalion limit: 1% off
+# its army's offense and defense a point (te_ta_army_over_pct).
+te_ta_army_over_limit = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	unit_army_offense_mult = -0.01
+	unit_army_defense_mult = -0.01
+}
