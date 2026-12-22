@@ -479,6 +479,158 @@ te_cr_preach_month = {
 		set_variable = te_cr_ready_told
 		trigger_event = { id = te_custom_religion.3 }
 	}
+	else_if = {
+		limit = {
+			var:te_cr_ready >= 40
+			te_cr_tale_told = no
+		}
+		te_cr_tell_first_tale = yes
+	}
+	te_cr_promise_month = yes
+}
+
+# ---- The origins' stories (te_custom_religion_origins): one event at 40 Readiness and
+# one a year after the break. te_cr_tale, the origin told last, outlives an abandoned
+# founding, so giving a faith up and starting it again tells and pays nothing twice.
+
+te_cr_tell_first_tale = {
+	set_variable = { name = te_cr_tale value = var:te_cr_origin }
+	if = {
+		limit = { te_cr_origin_is = { N = 1 } }
+		trigger_event = { id = te_custom_religion_origins.10 }
+	}
+	else_if = {
+		limit = {
+			te_cr_origin_is = { N = 2 }
+			te_cr_has_prophet = yes
+		}
+		te_cr_prophet_wishes = yes
+	}
+	else_if = {
+		limit = { te_cr_origin_is = { N = 3 } }
+		trigger_event = { id = te_custom_religion_origins.30 }
+	}
+	# Once a game: a compromise taken and a second founding would pay twice
+	else_if = {
+		limit = {
+			te_cr_origin_is = { N = 4 }
+			NOT = { has_variable = te_cr_compromised }
+		}
+		trigger_event = { id = te_custom_religion_origins.40 }
+	}
+	else_if = {
+		limit = { te_cr_origin_is = { N = 5 } }
+		trigger_event = { id = te_custom_religion_origins.50 }
+	}
+}
+
+# What the prophet asks for, of what the country doesn't have: 1 the Devout in
+# government, 2 a law that binds the state to its faith. Nothing, where it has both.
+te_cr_prophet_wishes = {
+	random_list = {
+		0 = {
+			modifier = {
+				add = 1
+				te_cr_devout_govern = yes
+				te_cr_law_binds_faith = yes
+			}
+		}
+		0 = {
+			modifier = {
+				add = 1
+				te_cr_devout_govern = no
+			}
+			set_variable = { name = te_cr_wish value = 1 }
+			trigger_event = { id = te_custom_religion_origins.20 }
+		}
+		0 = {
+			modifier = {
+				add = 1
+				te_cr_law_binds_faith = no
+			}
+			set_variable = { name = te_cr_wish value = 2 }
+			trigger_event = { id = te_custom_religion_origins.20 }
+		}
+	}
+}
+
+# Country scope, monthly from the promise until it is kept, broken after two years, or
+# owed to nobody.
+te_cr_promise_month = {
+	if = {
+		limit = { has_variable = te_cr_promised }
+		change_variable = { name = te_cr_promised add = 1 }
+		if = {
+			limit = { te_cr_has_prophet = no }
+			remove_variable = te_cr_promised
+		}
+		else_if = {
+			limit = { te_cr_promise_met = yes }
+			remove_variable = te_cr_promised
+			trigger_event = { id = te_custom_religion_origins.21 }
+		}
+		else_if = {
+			limit = { var:te_cr_promised >= 24 }
+			remove_variable = te_cr_promised
+			trigger_event = { id = te_custom_religion_origins.22 }
+		}
+	}
+}
+
+# Country scope. The prophet is no longer ours once in exile, so the next month finds
+# the faith without one.
+te_cr_exile_prophet = {
+	random_scope_character = {
+		limit = { has_variable = te_cr_prophet }
+		remove_variable = te_cr_prophet
+		exile_character = yes
+	}
+}
+
+# Country scope, monthly while the faith settles. A prophet's second story is told when
+# the prophet is gone, whenever that is.
+te_cr_tell_second_tale = {
+	te_cr_add = { VAR = te_cr_since_break N = 1 }
+	if = {
+		limit = {
+			te_cr_origin_is = { N = 2 }
+			NOT = { has_variable = te_cr_second_tale }
+			NOT = { has_variable = te_cr_martyr }
+			te_cr_has_prophet = no
+		}
+		set_variable = te_cr_second_tale
+		trigger_event = { id = te_custom_religion_origins.23 }
+	}
+	else_if = {
+		limit = {
+			NOT = { has_variable = te_cr_second_tale }
+			NOT = { te_cr_origin_is = { N = 2 } }
+			var:te_cr_since_break >= 12
+		}
+		set_variable = te_cr_second_tale
+		if = {
+			limit = { te_cr_founder_reigns = yes }
+			trigger_event = { id = te_custom_religion_origins.11 }
+		}
+		else_if = {
+			limit = {
+				te_cr_origin_is = { N = 3 }
+				has_variable = te_cr_split
+			}
+			trigger_event = { id = te_custom_religion_origins.31 }
+		}
+		else_if = {
+			limit = { te_cr_origin_is = { N = 4 } }
+			trigger_event = { id = te_custom_religion_origins.41 }
+		}
+		else_if = {
+			limit = {
+				te_cr_origin_is = { N = 5 }
+				has_variable = te_cr_spread
+			}
+			trigger_event = { id = te_custom_religion_origins.51 }
+		}
+	}
 }
 
 # Country scope, ROOT the country, monthly while the faith settles. Conversion runs
@@ -541,6 +693,8 @@ te_cr_settle_month = {
 	}
 	te_cr_count_followers = yes
 	te_cr_protector_month = yes
+	te_cr_promise_month = yes
+	te_cr_tell_second_tale = yes
 }
 
 # SHARE is a literal: every use of convert_population seen gives it one, and a named
@@ -628,6 +782,14 @@ te_cr_clear_commitment = {
 	remove_variable = te_cr_backed
 	remove_variable = te_cr_protector
 	remove_variable = te_cr_demanded
+	remove_variable = te_cr_since_break
+	remove_variable = te_cr_second_tale
+	remove_variable = te_cr_wish
+	remove_variable = te_cr_promised
+	remove_variable = te_cr_prophet_cold
+	remove_variable = te_cr_split
+	remove_variable = te_cr_pace
+	remove_variable = te_cr_spread
 	te_cr_clear_kept = yes
 	remove_variable = te_cr_ap_landowners
 	remove_variable = te_cr_ap_industrialists

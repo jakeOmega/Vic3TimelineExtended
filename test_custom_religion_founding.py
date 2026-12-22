@@ -170,6 +170,34 @@ class AbroadTests(unittest.TestCase):
         self.assertIn("te_cr_return_property = yes", _block(BUTTONS, "te_cr_reconcile"))
 
 
+class StoryTests(unittest.TestCase):
+    """The origins' stories, te_custom_religion_origins."""
+
+    with open(os.path.join(REPO, "events", "te_custom_religion_origins_events.txt"),
+              encoding="utf-8-sig") as _fh:
+        STORIES = re.sub(r"#[^\n]*", "", _fh.read())
+
+    def test_every_origin_has_a_story_and_every_story_is_told(self):
+        written = set(re.findall(r"^te_custom_religion_origins\.(\d+) = ", self.STORIES, re.M))
+        fired = set(re.findall(r"id = te_custom_religion_origins\.(\d+) ", EFFECTS))
+        self.assertEqual(written, fired)
+        self.assertEqual({n[0] for n in written}, set("12345"))
+
+    def test_what_a_story_sets_ends_with_the_founding(self):
+        clear = _block(EFFECTS, "te_cr_clear_commitment")
+        outlives = {"te_cr_compromised"}      # once a game
+        held = set(re.findall(r"set_variable = (?:\{ name = )?(te_cr_\w+)", self.STORIES))
+        self.assertTrue(held > outlives)
+        for var in held - outlives:
+            with self.subTest(variable=var):
+                self.assertIn(f"remove_variable = {var}\n", clear)
+
+    def test_no_story_modifier_can_stack(self):
+        added = re.findall(r"add_modifier = \{ name = (\w+)", self.STORIES)
+        twice = {m for m in added if added.count(m) > 1}
+        self.assertEqual(twice, {"te_cr_lecturers_heeded"})      # .50.c leaves no te_cr_spread, which .51 needs
+
+
 class StandingTests(unittest.TestCase):
     def test_the_lasting_modifiers_have_one_refresh_site(self):
         refresh = _block(EFFECTS, "te_cr_refresh_standing")

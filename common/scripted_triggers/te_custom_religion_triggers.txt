@@ -37,6 +37,39 @@ te_cr_has_prophet = {
 	any_scope_character = { has_variable = te_cr_prophet }
 }
 
+te_cr_tale_told = {
+	has_variable = te_cr_tale
+	has_variable = te_cr_origin
+	var:te_cr_tale = var:te_cr_origin
+}
+
+# What a prophet may ask for (te_cr_prophet_wishes), already so.
+te_cr_devout_govern = {
+	ig:ig_devout ?= { is_in_government = yes }
+}
+
+te_cr_law_binds_faith = {
+	OR = {
+		has_law = law_type:law_state_religion
+		has_law = law_type:law_theocracy
+	}
+}
+
+te_cr_promise_met = {
+	OR = {
+		AND = {
+			has_variable = te_cr_wish
+			var:te_cr_wish = 1
+			te_cr_devout_govern = yes
+		}
+		AND = {
+			has_variable = te_cr_wish
+			var:te_cr_wish = 2
+			te_cr_law_binds_faith = yes
+		}
+	}
+}
+
 # The tradition picked is the one the state religion belongs to. A state religion
 # of none of the first six traditions matches Custom.
 te_cr_tradition_matches = {

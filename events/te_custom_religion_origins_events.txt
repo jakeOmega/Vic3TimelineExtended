@@ -1,0 +1,595 @@
+﻿namespace = te_custom_religion_origins
+
+# Custom religion: each origin's story, one event at 40 Readiness and one after the
+# break. Fired from te_cr_tell_first_tale, te_cr_promise_month and te_cr_tell_second_tale
+# (te_custom_religion_effects.txt), players only. Tens digit: the origin (te_cr_origin).
+
+# ======================================================================
+#  10 - The ruler is asked for another vision
+# ======================================================================
+te_custom_religion_origins.10 = {
+	type = country_event
+	placement = root
+
+	title = te_custom_religion_origins.10.t
+	desc = te_custom_religion_origins.10.d
+	flavor = te_custom_religion_origins.10.f
+
+	event_image = { video = "unspecific_ruler_speaking_to_people" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+	duration = 3
+
+	trigger = {
+		te_cr_preaching = yes
+		te_cr_origin_is = { N = 1 }
+		exists = ruler
+	}
+
+	option = {
+		name = te_custom_religion_origins.10.a
+		default_option = yes
+		custom_tooltip = {
+			text = TE_CR_READY_UP_15_TT
+			te_cr_add = { VAR = te_cr_ready N = 15 }
+			clamp_variable = { name = te_cr_ready min = 0 max = 100 }
+		}
+		ruler ?= { add_modifier = { name = te_cr_second_vision days = 1825 } }
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = te_custom_religion_origins.10.b
+		add_modifier = { name = te_cr_closed_book days = 1825 }
+		ai_chance = { base = 1 }
+	}
+}
+
+# ======================================================================
+#  11 - Others claim visions
+# ======================================================================
+te_custom_religion_origins.11 = {
+	type = country_event
+	placement = root
+
+	title = te_custom_religion_origins.11.t
+	desc = te_custom_religion_origins.11.d
+	flavor = te_custom_religion_origins.11.f
+
+	event_image = { texture = "gfx/event_pictures/religious_scandal_media.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_fire.dds"
+
+	duration = 3
+
+	trigger = {
+		te_cr_settling = yes
+		te_cr_founder_reigns = yes
+	}
+
+	option = {
+		name = te_custom_religion_origins.11.a
+		default_option = yes
+		add_radicals = { value = small_radicals }
+		custom_tooltip = {
+			text = TE_CR_PACE_SLOWER_TT
+			set_variable = { name = te_cr_pace value = 0.8 }
+		}
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = te_custom_religion_origins.11.b
+		add_modifier = { name = te_cr_many_visions days = 1825 }
+		custom_tooltip = {
+			text = TE_CR_PACE_FASTER_TT
+			set_variable = { name = te_cr_pace value = 1.25 }
+		}
+		ai_chance = { base = 1 }
+	}
+}
+
+# ======================================================================
+#  20 - The prophet asks for a seat, or for a law
+# ======================================================================
+te_custom_religion_origins.20 = {
+	type = country_event
+	placement = root
+
+	title = te_custom_religion_origins.20.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { var:te_cr_wish = 1 }
+				desc = te_custom_religion_origins.20.d.seat
+			}
+			triggered_desc = {
+				trigger = { always = yes }
+				desc = te_custom_religion_origins.20.d.law
+			}
+		}
+	}
+	flavor = te_custom_religion_origins.20.f
+
+	event_image = { video = "unspecific_politicians_arguing" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+	duration = 3
+
+	trigger = {
+		te_cr_preaching = yes
+		te_cr_has_prophet = yes
+		has_variable = te_cr_wish
+	}
+
+	immediate = {
+		random_scope_character = {
+			limit = { has_variable = te_cr_prophet }
+			save_scope_as = te_cr_prophet_scope
+		}
+	}
+
+	option = {
+		name = te_custom_religion_origins.20.a
+		default_option = yes
+		custom_tooltip = {
+			text = TE_CR_PROMISE_TT
+			te_cr_add = { VAR = te_cr_ready N = 10 }
+			clamp_variable = { name = te_cr_ready min = 0 max = 100 }
+			set_variable = { name = te_cr_promised value = 0 }
+		}
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = te_custom_religion_origins.20.b
+		custom_tooltip = {
+			text = TE_CR_PROPHET_COLD_TT
+			set_variable = te_cr_prophet_cold
+		}
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = te_custom_religion_origins.20.c
+		custom_tooltip = {
+			text = TE_CR_EXILE_PROPHET_TT
+			te_cr_exile_prophet = yes
+		}
+		add_radicals = { value = small_radicals }
+		ai_chance = { base = 1 }
+	}
+}
+
+# ======================================================================
+#  21 - The promise is kept
+# ======================================================================
+te_custom_religion_origins.21 = {
+	type = country_event
+	placement = root
+
+	title = te_custom_religion_origins.21.t
+	desc = te_custom_religion_origins.21.d
+	flavor = te_custom_religion_origins.21.f
+
+	event_image = { texture = "gfx/event_pictures/religious_political_power.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+	duration = 3
+
+	trigger = {
+		te_cr_has_prophet = yes
+	}
+
+	immediate = {
+		random_scope_character = {
+			limit = { has_variable = te_cr_prophet }
+			save_scope_as = te_cr_prophet_scope
+		}
+	}
+
+	option = {
+		name = te_custom_religion_origins.21.a
+		default_option = yes
+		add_modifier = { name = te_cr_promise_kept days = 1825 }
+		if = {
+			limit = { te_cr_preaching = yes }
+			custom_tooltip = {
+				text = TE_CR_READY_UP_15_TT
+				te_cr_add = { VAR = te_cr_ready N = 15 }
+				clamp_variable = { name = te_cr_ready min = 0 max = 100 }
+			}
+		}
+		ai_chance = { base = 1 }
+	}
+}
+
+# ======================================================================
+#  22 - The promise is broken
+# ======================================================================
+te_custom_religion_origins.22 = {
+	type = country_event
+	placement = root
+
+	title = te_custom_religion_origins.22.t
+	desc = te_custom_religion_origins.22.d
+	flavor = te_custom_religion_origins.22.f
+
+	event_image = { texture = "gfx/event_pictures/religious_extremism_clash.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+
+	duration = 3
+
+	trigger = {
+		te_cr_has_prophet = yes
+	}
+
+	immediate = {
+		random_scope_character = {
+			limit = { has_variable = te_cr_prophet }
+			save_scope_as = te_cr_prophet_scope
+		}
+	}
+
+	option = {
+		name = te_custom_religion_origins.22.a
+		default_option = yes
+		add_modifier = { name = te_cr_promise_broken days = 1825 }
+		add_radicals = { value = small_radicals }
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = te_custom_religion_origins.22.b
+		custom_tooltip = {
+			text = TE_CR_EXILE_PROPHET_TT
+			te_cr_exile_prophet = yes
+		}
+		add_radicals = { value = medium_radicals }
+		ai_chance = { base = 1 }
+	}
+}
+
+# ======================================================================
+#  23 - The prophet is gone after the break
+# ======================================================================
+te_custom_religion_origins.23 = {
+	type = country_event
+	placement = root
+
+	title = te_custom_religion_origins.23.t
+	desc = te_custom_religion_origins.23.d
+	flavor = te_custom_religion_origins.23.f
+
+	event_image = { video = "unspecific_politicians_arguing" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+	duration = 3
+
+	trigger = {
+		te_cr_settling = yes
+	}
+
+	option = {
+		name = te_custom_religion_origins.23.a
+		default_option = yes
+		custom_tooltip = {
+			text = TE_CR_PACE_FASTER_TT
+			set_variable = { name = te_cr_pace value = 1.25 }
+		}
+		add_radicals = { value = small_radicals }
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = te_custom_religion_origins.23.b
+		add_modifier = { name = te_cr_elders_chosen days = 1825 }
+		custom_tooltip = {
+			text = TE_CR_PACE_SLOWER_TT
+			set_variable = { name = te_cr_pace value = 0.8 }
+		}
+		ai_chance = { base = 1 }
+	}
+}
+
+# ======================================================================
+#  30 - The congregations split
+# ======================================================================
+te_custom_religion_origins.30 = {
+	type = country_event
+	placement = root
+
+	title = te_custom_religion_origins.30.t
+	desc = te_custom_religion_origins.30.d
+	flavor = te_custom_religion_origins.30.f
+
+	event_image = { texture = "gfx/event_pictures/religious_culture_war.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+
+	duration = 3
+
+	trigger = {
+		te_cr_preaching = yes
+	}
+
+	option = {
+		name = te_custom_religion_origins.30.a
+		default_option = yes
+		custom_tooltip = {
+			text = TE_CR_SPLIT_STRICT_TT
+			te_cr_add = { VAR = te_cr_fit N = 0.5 }
+			set_variable = te_cr_split
+		}
+		add_radicals = { value = small_radicals }
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = te_custom_religion_origins.30.b
+		trigger = {
+			has_variable = te_cr_awkward
+			var:te_cr_awkward > 0
+		}
+		custom_tooltip = {
+			text = TE_CR_COUNCIL_TT
+			te_cr_hold_council = yes
+			clamp_variable = { name = te_cr_ready min = 0 max = 100 }
+			set_variable = te_cr_split
+		}
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = te_custom_religion_origins.30.c
+		custom_tooltip = {
+			text = TE_CR_SPLIT_BOTH_TT
+			te_cr_add = { VAR = te_cr_fit N = -0.5 }
+			set_variable = { name = te_cr_pace value = 1.25 }
+		}
+		ai_chance = { base = 1 }
+	}
+}
+
+# ======================================================================
+#  31 - The side that lost
+# ======================================================================
+te_custom_religion_origins.31 = {
+	type = country_event
+	placement = root
+
+	title = te_custom_religion_origins.31.t
+	desc = te_custom_religion_origins.31.d
+	flavor = te_custom_religion_origins.31.f
+
+	event_image = { video = "asia_poor_people_moving" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = {
+		te_cr_settling = yes
+	}
+
+	option = {
+		name = te_custom_religion_origins.31.a
+		default_option = yes
+		custom_tooltip = {
+			text = TE_CR_PACE_FASTER_TT
+			set_variable = { name = te_cr_pace value = 1.25 }
+		}
+		add_modifier = { name = te_cr_two_rites days = 1825 }
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = te_custom_religion_origins.31.b
+		add_radicals = { value = small_radicals }
+		custom_tooltip = {
+			text = TE_CR_PACE_SLOWER_TT
+			set_variable = { name = te_cr_pace value = 0.8 }
+		}
+		ai_chance = { base = 1 }
+	}
+}
+
+# ======================================================================
+#  40 - The old clergy offer terms
+# ======================================================================
+te_custom_religion_origins.40 = {
+	type = country_event
+	placement = root
+
+	title = te_custom_religion_origins.40.t
+	desc = te_custom_religion_origins.40.d
+	flavor = te_custom_religion_origins.40.f
+
+	event_image = { texture = "gfx/event_pictures/interfaith_dialogue_table.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = {
+		te_cr_preaching = yes
+		te_cr_origin_is = { N = 4 }
+	}
+
+	option = {
+		name = te_custom_religion_origins.40.a
+		default_option = yes
+		add_modifier = { name = te_cr_compromise days = 3650 }
+		custom_tooltip = {
+			text = TE_CR_ABANDON_FAITH_TT
+			te_cr_abandon = yes
+			set_variable = te_cr_compromised
+		}
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = te_custom_religion_origins.40.b
+		add_modifier = { name = te_cr_hierarchy_spurned days = 1825 }
+		custom_tooltip = {
+			text = TE_CR_READY_UP_15_TT
+			te_cr_add = { VAR = te_cr_ready N = 15 }
+			clamp_variable = { name = te_cr_ready min = 0 max = 100 }
+		}
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = te_custom_religion_origins.40.c
+		custom_tooltip = {
+			text = TE_CR_TERMS_TT
+			te_cr_add = { VAR = te_cr_ready N = -10 }
+			clamp_variable = { name = te_cr_ready min = 0 max = 100 }
+			te_cr_add = { VAR = te_cr_fit N = 1 }
+		}
+		ai_chance = { base = 1 }
+	}
+}
+
+# ======================================================================
+#  41 - The clergy who did not sign
+# ======================================================================
+te_custom_religion_origins.41 = {
+	type = country_event
+	placement = root
+
+	title = te_custom_religion_origins.41.t
+	desc = te_custom_religion_origins.41.d
+	flavor = te_custom_religion_origins.41.f
+
+	event_image = { video = "middleeast_courtroom_upheaval" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = {
+		te_cr_settling = yes
+	}
+
+	option = {
+		name = te_custom_religion_origins.41.a
+		default_option = yes
+		add_treasury = { value = sv_treasury_event_small multiply = -1 }
+		custom_tooltip = {
+			text = TE_CR_PACE_FASTER_TT
+			set_variable = { name = te_cr_pace value = 1.25 }
+		}
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = te_custom_religion_origins.41.b
+		add_radicals = { value = small_radicals }
+		add_modifier = { name = te_cr_oath_enforced days = 1825 }
+		ai_chance = { base = 1 }
+	}
+}
+
+# ======================================================================
+#  50 - A faith for the educated
+# ======================================================================
+te_custom_religion_origins.50 = {
+	type = country_event
+	placement = root
+
+	title = te_custom_religion_origins.50.t
+	desc = te_custom_religion_origins.50.d
+	flavor = te_custom_religion_origins.50.f
+
+	event_image = { texture = "gfx/event_pictures/cultural_debate_panel.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 3
+
+	trigger = {
+		te_cr_preaching = yes
+		te_cr_origin_is = { N = 5 }
+	}
+
+	option = {
+		name = te_custom_religion_origins.50.a
+		trigger = {
+			has_institution = institution_schools
+		}
+		custom_tooltip = {
+			text = TE_CR_SPREAD_TT
+			te_cr_add = { VAR = te_cr_fit N = 1 }
+			set_variable = te_cr_spread
+		}
+		add_treasury = { value = sv_treasury_event_medium multiply = -1 }
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = te_custom_religion_origins.50.b
+		default_option = yes
+		custom_tooltip = {
+			text = TE_CR_SPREAD_TT
+			te_cr_add = { VAR = te_cr_fit N = 1 }
+			set_variable = te_cr_spread
+		}
+		add_modifier = { name = te_cr_state_teaching days = 1825 }
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = te_custom_religion_origins.50.c
+		add_modifier = { name = te_cr_lecturers_heeded days = 1825 }
+		ai_chance = { base = 1 }
+	}
+}
+
+# ======================================================================
+#  51 - The founders object to the lesson
+# ======================================================================
+te_custom_religion_origins.51 = {
+	type = country_event
+	placement = root
+
+	title = te_custom_religion_origins.51.t
+	desc = te_custom_religion_origins.51.d
+	flavor = te_custom_religion_origins.51.f
+
+	event_image = { texture = "gfx/event_pictures/cultural_classroom_influence.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 3
+
+	trigger = {
+		te_cr_settling = yes
+	}
+
+	option = {
+		name = te_custom_religion_origins.51.a
+		default_option = yes
+		custom_tooltip = {
+			text = TE_CR_PACE_FASTER_TT
+			set_variable = { name = te_cr_pace value = 1.25 }
+		}
+		add_modifier = { name = te_cr_lecturers_slighted days = 1825 }
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = te_custom_religion_origins.51.b
+		custom_tooltip = {
+			text = TE_CR_PACE_SLOWER_TT
+			set_variable = { name = te_cr_pace value = 0.8 }
+		}
+		add_modifier = { name = te_cr_lecturers_heeded days = 1825 }
+		ai_chance = { base = 1 }
+	}
+}
