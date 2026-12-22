@@ -410,6 +410,45 @@ class TestAdjacencySnapshot(unittest.TestCase):
         self.assertNotIn("STATE_LOWLANDS", A.neighbours()["STATE_ULSTER"], "straits only when asked")
         self.assertIn("STATE_LOWLANDS", A.neighbours(straits=True)["STATE_ULSTER"])
 
+    def test_the_split_snapshot_is_symmetric_and_agrees_with_the_region_one(self):
+        # #2420: a pair of states touches only where their regions do, or inside one region split between owners.
+        split, regions = A.load(A.SPLIT_SNAPSHOT), A.load()
+        states = set(A.province_states().values())
+        for kind in ("land", "strait"):
+            for a, near in split[kind].items():
+                self.assertIn(a, states)
+                for b in near:
+                    self.assertIn(a, split[kind][b], (kind, a, b))
+        for a, near in split["land"].items():
+            ra = a.split("|")[0]
+            for rb in {b.split("|")[0] for b in near} - {ra}:
+                self.assertIn(rb, regions["land"][ra])
+
+    def test_the_us_part_of_wyoming_touches_the_us_part_of_montana(self):
+        # The region-level file once had it touching no US land (#2412).
+        self.assertIn("STATE_MONTANA|USA", A.lookup("STATE_WYOMING", "USA")["land"])
+        near, reached, todo = A.split_neighbours(), set(), ["STATE_DISTRICT_OF_COLUMBIA|USA"]
+        mine = {s for s in A.province_states().values() if s.endswith("|USA")}
+        todo = [s for s in todo if s in mine] or ["STATE_VIRGINIA|USA"]
+        while todo:
+            state = todo.pop()
+            if state not in reached:
+                reached.add(state)
+                todo += [n for n in near.get(state, ()) if n in mine]
+        self.assertEqual(mine - reached, set(), "every US state of 1836 joins over US land")
+
+    def test_a_lookup_names_what_it_was_asked(self):
+        parts = A.lookup("STATE_WYOMING")
+        self.assertGreater(len(parts["states"]), 1)
+        self.assertEqual(A.lookup("STATE_ULSTER", level="region")["strait"], ["STATE_LOWLANDS"])
+        for bad in (("STATE_NOWHERE",), ("STATE_WYOMING", "FRA"), ("STATE_NOWHERE", None, "region")):
+            with self.assertRaises(KeyError):
+                A.lookup(*bad)
+
+    def test_pairs_are_named_by_whatever_the_labels_say(self):
+        touching = [(1, 2), (2, 3), (3, 1), (3, 9)]
+        self.assertEqual(A.land_pairs(touching, {1: "A|X", 2: "A|Y", 3: "A|X"}), {("A|X", "A|Y")})
+
     def test_every_listed_region_is_a_mod_state_region(self):
         regions = set(A.province_regions().values())
         snap = A.load()

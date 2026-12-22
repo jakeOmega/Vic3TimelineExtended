@@ -11,9 +11,9 @@ The weights are the script's own, from scripts/generators/data/rb_weights.py.
 The game's history isn't in the repo and CI has no game, so its inputs sit beside this file as a snapshot
 (rb_bloc_inputs.json): each state's owner, whether it is incorporated, its people and slaves, its cultures' and
 religions' shares (a pop with no religion of its own holds its culture's), and its building levels by group. The
-adjacency is demographics_state_adjacency.json (land only, as the script's
-any_neighbouring_state). A state region with two owners (a split state) is one state per owner; both read the
-region's neighbours, which overstates a split state's contiguity until #2420 gives split states their own.
+adjacency is split_state_adjacency.json (demographics_adjacency.py; land only, as the script's
+any_neighbouring_state): a state region with two owners is one state per owner, each with the neighbours its own
+provinces touch (#2420).
 
 What the model reads in place of the script's inputs, and so where the two can differ:
   - the class shares. The script reads the census walk's stored counts (te_dg_cls_<pop>). 1836's history pops carry
@@ -39,7 +39,7 @@ import rb_weights  # noqa: E402
 
 W = rb_weights.value
 SNAPSHOT = Path(__file__).resolve().parent / "rb_bloc_inputs.json"
-ADJACENCY = Path(__file__).resolve().parent / "demographics_state_adjacency.json"
+ADJACENCY = Path(__file__).resolve().parent / "split_state_adjacency.json"
 WORKERS_PER_LEVEL = 5000
 DIMS = ("agr", "ind", "urb", "slv")
 
@@ -188,6 +188,7 @@ def load(path=SNAPSHOT):
 
 
 def neighbours():
+    """{"<STATE_REGION>|<TAG>": the states it touches}."""
     snap = json.loads(ADJACENCY.read_text(encoding="utf-8"))
     return {k: set(v) for k, v in snap["land"].items()}
 
@@ -271,7 +272,8 @@ class Country:
     def __init__(self, tag, recs, adjacency, ease=1.0):
         self.tag = tag
         self.s = {r["region"]: dict(r) for r in recs}
-        self.adj = {k: [n for n in adjacency.get(k, ()) if n in self.s] for k in self.s}
+        self.adj = {k: sorted(n.split("|")[0] for n in adjacency.get(f"{k}|{tag}", ()) if n.endswith(f"|{tag}"))
+                    for k in self.s}
         self.ease = ease
         self.blocs = {}
         self.slot = {k: 0 for k in self.s}

@@ -966,6 +966,46 @@ covert_net_expel = {
 	}
 }
 
+# Expelling the diplomats, both ways (#448, #802): each side's network inside
+# the other loses covert_net_expulsion_loss, vanilla's expelled-diplomats mark
+# goes on both (no improving relations for five years, which vanilla's and the
+# mod's pacts and several treaty articles read), and the two can't sign a treaty
+# with each other for te_expulsion_treaty_days: te_expelled_diplomats_of, read
+# by can_sign_treaty_with (common/scripted_rules/00_scripted_rules.txt). Each
+# country holds one such variable, so a second expulsion moves it; the other
+# side's copy still blocks the first pair.
+# Parameters: $TARGET$ = the country whose diplomats go (a scope: reference)
+# Scope: the country expelling them
+covert_expel_diplomats = {
+	save_temporary_scope_as = iw_expelling_country
+	$TARGET$ = {
+		covert_net_expel = { TARGET = scope:iw_expelling_country }
+		set_diplomats_expelled = scope:iw_expelling_country
+		set_variable = { name = te_expelled_diplomats_of value = scope:iw_expelling_country days = te_expulsion_treaty_days }
+	}
+	covert_net_expel = { TARGET = $TARGET$ }
+	set_diplomats_expelled = $TARGET$
+	set_variable = { name = te_expelled_diplomats_of value = $TARGET$ days = te_expulsion_treaty_days }
+}
+
+# Bringing the evidence of an exposed operation to the United Nations (#802):
+# an entry in the perpetrator's case file, below what a severe operation
+# writes by itself. Proving the case shows how we knew: our network inside the
+# perpetrator loses what an expulsion would cost it, and our covert defenses
+# drop for five years. Refreshed, not stacked. Gate: covert_can_bring_un_case.
+# Parameters: $TARGET$ = the perpetrator (a scope: reference)
+# Scope: the defender
+covert_un_case_bring = {
+	$TARGET$ = { un_dossier_record = { RECORD = covert POINTS = un_dos_points_covert_brought } }
+	covert_net_expel = { TARGET = $TARGET$ }
+	remove_modifier_if_exists_effect = { MODIFIER = covert_sources_revealed_modifier }
+	add_modifier = {
+		name = covert_sources_revealed_modifier
+		days = normal_modifier_time
+		is_decaying = yes
+	}
+}
+
 # Retaliation in kind (#430) — covert_warfare.2 option b. The defender's own
 # service turns an exposure (the other side's agents caught, its couriers and
 # channels blown) into a foothold inside the service that ran the operation:
@@ -2401,15 +2441,15 @@ covert_counterintel_alert_add = {
 # covert_warfare.2. Then the notice that says what happened, naming the
 # attacker (scope:iw_exposed_by) and the operation (the defender's exposure
 # record, which covert_op_burn has just written). Turning it against them
-# needs a covert service when it lands, and shores up instead without one.
+# needs a covert service when it lands, and shores up instead without one;
+# so does bringing it to the United Nations when we no longer can.
 # Scope: the defender
 covert_exposure_response_apply = {
 	save_scope_as = iw_response_defender
 	ROOT = { save_scope_as = iw_exposed_by }
 	if = {
 		limit = { ROOT = { var:iw_expose_response = 2 } }
-		scope:iw_exposed_by = { covert_net_expel = { TARGET = scope:iw_response_defender } }
-		covert_net_expel = { TARGET = scope:iw_exposed_by }
+		covert_expel_diplomats = { TARGET = scope:iw_exposed_by }
 		change_relations = {
 			country = scope:iw_exposed_by
 			value = covert_expulsion_relations
@@ -2423,6 +2463,16 @@ covert_exposure_response_apply = {
 		}
 		covert_retaliation_seed_network = { TARGET = scope:iw_exposed_by }
 		post_notification = covert_exposure_turned_notice
+	}
+	# The perpetrator's record of this exposure decides again: a watched
+	# operation can wait months, and we may have left the UN or gone to war.
+	else_if = {
+		limit = {
+			ROOT = { var:iw_expose_response = 4 }
+			covert_can_bring_un_case = { TARGET = scope:iw_exposed_by VAR = iw_last_exposed_type }
+		}
+		covert_un_case_bring = { TARGET = scope:iw_exposed_by }
+		post_notification = covert_exposure_un_notice
 	}
 	else = {
 		covert_counterintel_alert_add = yes

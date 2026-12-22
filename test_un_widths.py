@@ -370,7 +370,11 @@ class WidthTest(unittest.TestCase):
 
         # A row is fixed-size slots and controls, at most the 480 column, and
         # hides itself, naming only its own controls, when none shows.
-        rows = _instances(self.all, "un_act_row")
+        # A row may sit in a wrapper that takes its visible: one with a fixed
+        # width and no anchor, so the row flows (gotcha #52, #2040).
+        wrapped = re.compile(r'flowcontainer = \{\s*(visible = "[^"]*")\s*direction = vertical\s*ignoreinvisible = yes\s*'
+                             r'minimumsize = \{ 480 -1 \}\s*un_act_row = \{')
+        rows = _instances(wrapped.sub(r"un_act_row = { \1", self.all), "un_act_row")
         self.assertGreaterEqual(len(rows), 5)
         for row in rows:
             kids = children(_block(row, row.index('blockoverride "act_row" {') + len('blockoverride "act_row" ')))

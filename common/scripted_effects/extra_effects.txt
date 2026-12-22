@@ -1534,6 +1534,19 @@ reset_all_institutions_and_ministries = {
 	activate_law = law_type:law_no_ministry_of_war
 }
 
+# Plays a vanilla music track for the player, interrupting the current one, at a
+# handful of world-changing moments (#1439): the first atomic bomb, a landing on
+# the Moon, a world war breaking out, warming past 2, 3 and 4 degrees. The mod
+# ships no music, so $CUE$ is a base-game track, never a DLC's
+# (game/music/music.txt); test_music_cues.py checks the names. Players only.
+# Scope: country
+te_play_music_cue = {
+	if = {
+		limit = { is_player = yes }
+		play_music_cue = $CUE$
+	}
+}
+
 # Fire a warming-threshold environmentalism event globally to all
 # non-decentralized countries the FIRST time temperature_anomaly_display
 # crosses $THRESHOLD$ upward. Idempotent — the $FLAG$ global variable is set
