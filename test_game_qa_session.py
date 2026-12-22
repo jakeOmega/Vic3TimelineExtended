@@ -3477,7 +3477,7 @@ class TryEventTest(SessionTestCase):
         self.started()
         for args, code in ((("x.1", "nothing", ["a"]), "unknown_setup"), (("te_qa.1", None, ["a"]), "use_read"),
                            (("x.1", None, "c:FRA.gdp"), "bad_argument"), (("x 1", None, ["a"]), "bad_argument"),
-                           (("x." + "1" * 60, None, ["a"]), "bad_argument")):
+                           (("x." + "1" * 160, None, ["a"]), "bad_argument")):
             with self.subTest(args=args):
                 self.assertEqual(self.session_error(self.session.try_event, *args).code, code)
         self.assertEqual(self.commands(), [])
@@ -4936,6 +4936,7 @@ class TickSettleTest(SessionTestCase):
         self.assertEqual(settle["settled_after_s"], session.TICK_SETTLE_SAMPLES * session.TICK_SAMPLE_S)
         for record in settle["rounds"]:
             self.assertAlmostEqual(record["baseline_cores"], 3.5, places=1)
+            self.assertEqual(record["rates"], [3.5] * session.TICK_SETTLE_SAMPLES)      # #2758: every sample's rate
         step = [s for s in read_steps(self.paths.backup_root / "runs" / SNAP) if s["verb"] == "advance"][-1]
         self.assertEqual(step["tick_settle"], settle["rounds"])
 
@@ -5016,6 +5017,20 @@ class TickSettleTest(SessionTestCase):
         self.refuse_pauses(2)
         e = self.session_error(self.session.advance, 5)
         self.assertEqual((e.code, e.info["cause"]), ("left_running", "not_foreground"))
+
+    def test_a_round_that_fails_records_what_its_settle_read(self):
+        # #2758: the settle passed, then the date read met the tick; the failing round was missing from the step.
+        self.entered()
+        with mock.patch.object(self.session, "_paused_date", side_effect=session.SessionError("no_stop", "x")):
+            self.session_error(self.session.advance, 5)
+        step = [s for s in read_steps(self.paths.backup_root / "runs" / SNAP) if s["verb"] == "advance"][-1]
+        self.assertEqual(step["outcome"], "left_running")
+        self.assertEqual([r["rates"] for r in step["tick_settle"]], [[3.5, 3.5]])
+
+    def test_a_long_waits_record_keeps_its_ends(self):
+        rates = session._rates([float(n) for n in range(100)])
+        self.assertEqual(len(rates), session.TICK_RATES_KEPT + 1)
+        self.assertEqual((rates[0], rates[20], rates[-1]), (0.0, None, 99.0))
 
     def test_the_rate_from_two_readings(self):
         reading = fakes.CpuReading
@@ -6694,6 +6709,58 @@ class LoadHangTest(SessionTestCase):
         self.game.on_sleep = None
         self.assertNotEqual(error.code, "load_hung")
         self.assertGreater(self.game.now, session.LOAD_WAIT_S - 2 * session.CONSOLE_READY_S)   # the old wait
+
+    GUI_LINES = ("[09:01:00][pdx_data_factory.cpp:1662]: Invalid promote 'Var'(1) for 'X.Var('a')', requires non const "
+                 "promote\n[09:01:00][pdx_gui_factory.cpp:275]: failed reading property, at gui/te_x.gui:7763\n"
+                 "[09:01:00][pdx_gui_factory.cpp:275]: failed reading property, at gui/vanilla.gui:5\n")
+
+    def rotate(self, name: str) -> None:
+        """The game's rotation: each generation renamed one up, the oldest dropped, the live log begun anew."""
+        stem = name[:-len(".log")]
+        for k in range(5, 0, -1):
+            older = self.logs / ("%s.%d.log" % (stem, k - 1) if k > 1 else name)
+            if older.exists():
+                older.replace(self.logs / ("%s.%d.log" % (stem, k)))
+        (self.logs / name).write_text("", encoding="utf-8")
+
+    def test_the_copy_begins_at_the_launch_though_the_logs_rotate_away_during_the_load(self):
+        # #2254: the console answers minutes into the load, when the load's first lines have fallen off the end.
+        self.a_real_snapshot()
+        gui = Path(self.paths.deploy_dir) / "gui" / "te_x.gui"
+        gui.parent.mkdir(parents=True, exist_ok=True)
+        gui.write_text("", encoding="utf-8")
+        turns = [0]
+
+        def launched():
+            self.rotate("error.log")            # a launch begins a log of its own
+            self.write(self.GUI_LINES + HANG_LINE)
+
+        def loading(_seconds):
+            self.game.responding = turns[0] >= 8
+            if turns[0] < 8:
+                turns[0] += 1
+                self.rotate("error.log")
+                self.write("[x][flag.cpp:1]: Flag 'te_%d' is set but is never used\n" % turns[0])
+        self.on_launch(launched)
+        self.game.on_sleep = loading
+        reply = self.start()
+        self.game.on_sleep = None
+        copy = (self.paths.run_root / SNAP / "error.log").read_text("utf-8")
+        self.assertTrue(copy.startswith(self.GUI_LINES + HANG_LINE), copy)
+        for turn in range(1, 9):
+            self.assertEqual(copy.count("Flag 'te_%d'" % turn), 1)
+        self.assertNotIn("the owner's last game", copy)
+        self.assertTrue(reply["load_log"]["from_launch"])
+        self.assertEqual(reply["load_log"]["gui_errors_elsewhere"], 1)      # vanilla's own
+        (error,) = reply["gui_load_errors"]
+        self.assertEqual((error["file"], error["count"]), ("gui/te_x.gui", 1))
+        self.assertIn("Invalid promote 'Var'(1)", error["text"])
+
+    def test_a_copy_without_the_loads_first_lines_says_so(self):
+        reply = self.start()
+        self.assertFalse(reply["load_log"]["from_launch"])
+        self.assertIn("does not clear a .gui change", reply["load_log"]["note"])
+        self.assertEqual(reply["gui_load_errors"], [])
 
     def a_fresh_save_run(self):
         self.fixture_save.unlink()

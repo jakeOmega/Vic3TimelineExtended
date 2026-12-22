@@ -51,9 +51,9 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any
 
-from game_qa import (addmod, capture_gui, effects, fixture, gui_preview, loadwatch, overlay, pixels, profiling,
+from game_qa import (addmod, capture_gui, effects, fixture, gui_preview, loadlog, loadwatch, overlay, pixels, profiling,
                      rules, script_docs, snapshot)
-from game_qa.console import (CLEAR_BACKSPACES, KEYBOARD_AWAY, LEFT_FRONT, MAX_UNRESPONSIVE_S, MENU_PROBE_COMMAND,
+from game_qa.console import (KEYBOARD_AWAY, LEFT_FRONT, MAX_TEXT, MAX_UNRESPONSIVE_S, MENU_PROBE_COMMAND,
                              PROBE_COMMAND, UNRESPONSIVE_S, Console, ConsoleError, Reply)
 from game_qa.dap import Debugger, DebuggerError
 from game_qa.fixture import RunCli
@@ -298,6 +298,7 @@ TICK_BASELINE_S = 2.0
 TICK_SAMPLE_S = 1.0
 TICK_SETTLE_RATIO = 0.6
 TICK_SETTLE_SAMPLES = 2
+TICK_RATES_KEPT = 40                    # samples a settle's record keeps
 TICK_MIN_BASELINE = 0.5                 # cores: below this (a minimised game, say) a pause and a tick look alike
 TICK_SETTLE_S = 300.0                   # how long the settle may wait (`start --tick-settle-s`; 0 turns it off)
 MIN_TICK_SETTLE_S = 30.0
@@ -472,6 +473,10 @@ class Session:
         self._adopted = False
         self._debug_log: LogFollower | None = None       # the session's own followers: Console consumes its own
         self._error_log: LogFollower | None = None
+        self._load_log: loadlog.LoadLog | None = None    # what the logs gained while the game loaded (#2254)
+        self._load_held: dict[str, list[str]] = {}       # lines read in the load, before the game was vouched for
+        self._load_polled_at: float | None = None
+        self._load_state_line: str | None = None         # the load's first debug.log line of script having run
         self._logs_closed = False           # the logs are read no more: `logs/` may be another game's by now
         self._ended_alive = False           # the stop under way ended the game while it was alive
         self._console: Console | None = None
@@ -741,6 +746,7 @@ class Session:
             result["gui_from"] = self._gui_from_reply
         if self._effects is not None:
             result["effects"] = self._effects
+        result.update(self._load_report())
         self._record("start", outcome="ok", **result)
         return result
 
@@ -797,15 +803,18 @@ class Session:
                                reply=reply, game_may_be_up=True)
         self._proc = _proc_of(reply)
         self._load_watch = self._new_load_watch(snap)
+        # From the launch, not from the console's first answer: by then the logs have rotated, and the GUI errors a
+        # load logs first of all are gone (#2254).
+        self._debug_log = LogFollower(self._paths.logs / "debug.log", found=self._found_log(snap))
+        self._error_log = LogFollower(self._paths.logs / "error.log", found=self._found_log(snap, "logs/error.log"))
+        self._load_log = loadlog.LoadLog()
         self._helper.adopt(self._proc)
         self._adopted = True
         self._await_window()
 
     def _console_up(self, snap: str, probe: str = PROBE_COMMAND) -> None:
-        """Follow the game's logs (the one it found at the launch skipped) and wait for its console to take
-        commands (`_console_when_loaded`), probing it with `probe`."""
-        self._debug_log = LogFollower(self._paths.logs / "debug.log", found=self._found_log(snap))
-        self._error_log = LogFollower(self._paths.logs / "error.log")
+        """Wait for the game's console to take commands (`_console_when_loaded`), probing it with `probe`; the lines
+        its logs gain meanwhile are copied into the run folder (`_follow_load`)."""
         self._console = Console(self._sends, self._proc, self._paths.history,
                                 LogFollower(self._paths.logs / "debug.log"), sleep=self._sleep, clock=self._clock,
                                 probe=probe, unresponsive_s=self._unresponsive_s, on_wait=self._check_load)
@@ -813,6 +822,56 @@ class Session:
             self._console_when_loaded()
         finally:
             self._load_watch = None             # loaded (or failed): the hang point is behind, or the session stops
+            self._follow_load(last=True)
+
+    def _follow_load(self, last: bool = False) -> None:
+        """Copy what the game's logs gained into the run folder while it loads, at most one look every
+        loadwatch.POLL_S; `last` ends it. Never raises: a load is judged by its own checks, and lines of a game that
+        cannot be proved alive after the read (`_new_lines` has the reason) wait for a look that proves it."""
+        if self._load_log is None or self._logs_closed or self._debug_log is None or self._error_log is None:
+            return
+        now = self._clock()
+        if not last and self._load_polled_at is not None and now - self._load_polled_at < loadwatch.POLL_S:
+            return
+        self._load_polled_at = now
+        try:
+            for name, follower in (("debug.log", self._debug_log), ("error.log", self._error_log)):
+                self._load_held.setdefault(name, []).extend(follower.poll())
+            if not any(self._load_held.values()):
+                return
+            self._helper.adopt(self._proc)
+        except Exception as e:
+            if last and any(self._load_held.values()):
+                self._load_held.clear()
+                self._load_log.gaps += 1
+                self._notes.append("log lines of the load were read and dropped, since the game could not be proved "
+                                   "alive afterwards (%s)" % _describe(e))
+            return
+        self._note_skipped()
+        for name, lines in self._load_held.items():
+            self._load_log.feed(name, lines)
+            self._copy(name, lines)
+        if self._load_state_line is None:
+            self._load_state_line = next((line for line in self._load_held.get("debug.log", ())
+                                          if GAME_STATE_MARK in line), None)
+        self._load_held.clear()
+
+    def _note_skipped(self) -> None:
+        """Say so when the game appended to a log it found (`LogFollower.skipped`)."""
+        for name, follower in (("debug.log", self._debug_log), ("error.log", self._error_log)):
+            if follower is None or not follower.skipped:
+                continue
+            skipped, follower.skipped = follower.skipped, 0
+            self._notes.append("the game appended to the %s it found: its first %d bytes are an earlier game's (the "
+                               "run's snapshot recorded them) and were not read as this run's" % (name, skipped))
+            self._record("found_log", outcome="prefix_skipped", log=name, bytes=skipped)
+
+    def _load_report(self) -> dict:
+        """`load_log` and `gui_load_errors` for start's reply (#2254): whether the run folder's copy of the logs
+        begins at the launch, and the GUI errors of the load that name a file of the deployed mod's, a variant's or
+        the overlay's."""
+        folders = [Path(self._paths.deploy_dir), Path(self._paths.overlay_dir), *(Path(m.wsl) for m in self._add_mods)]
+        return self._load_log.report(folders) if self._load_log is not None else {}
 
     def _check_abort(self) -> None:
         if self._abort:
@@ -1404,7 +1463,8 @@ class Session:
         deadline = self._clock() + DOCS_STATE_WAIT_S
         with self._step("game_state") as out:
             while True:
-                seen = next((line for line in self._new_lines() if GAME_STATE_MARK in line), None)
+                seen = self._load_state_line or next((line for line in self._new_lines() if GAME_STATE_MARK in line),
+                                                     None)
                 if seen is not None:
                     out["line"] = seen[:300]
                     self._sleep(DOCS_STATE_SETTLE_S)
@@ -1692,6 +1752,7 @@ class Session:
     def _check_load(self) -> None:
         """Raise `load_hung` once the load watch finds the run's load stopped at the hang point; the session's stop
         (start's own) then ends the game by its pid and start time and restores, as after any failed load."""
+        self._follow_load()
         watch = self._load_watch
         if watch is None:
             return
@@ -2675,6 +2736,7 @@ class Session:
                     self._vanilla_gui_types = gui_preview.vanilla_types(self._paths.base_game)
                 idx = gui_preview.gui_index(Path(repo), self._paths.base_game, vanilla=self._vanilla_gui_types)
                 gui_preview.check_type(type_name, idx)
+                gui_preview.check_context(type_name, context, idx)
                 pending = {rel: len(data) for rel, data in files.items() if overlay.would_sync(self._overlay, rel, data)}
                 total = sum(pending.values())
                 if not force_sync and (total > GUI_SYNC_MAX_BYTES or len(pending) > GUI_SYNC_MAX_FILES):
@@ -2982,7 +3044,7 @@ class Session:
             raise SessionError("bad_argument", "reads is a list of expressions, not %r" % (reads,))
         reads = list(reads)
         if (not isinstance(event, str) or _EVENT.fullmatch(event) is None
-                or len(FIRE_COMMAND % event) > CLEAR_BACKSPACES):
+                or len(FIRE_COMMAND % event) > MAX_TEXT):
             raise SessionError("bad_argument", "an event id is letters, digits, _ and ., such as x.1, and short "
                                "enough to type into the console, not %r" % (event,))
         if event == overlay.READ_EVENT:
@@ -3936,11 +3998,7 @@ class Session:
         errors = self._error_log.poll()
         if (lines or errors) and not ended_here:
             self._vouch_for_polled()
-        if self._debug_log.skipped:
-            skipped, self._debug_log.skipped = self._debug_log.skipped, 0
-            self._notes.append("the game appended to the debug.log it found: its first %d bytes are an earlier "
-                               "game's (the run's snapshot recorded them) and were not read as this run's" % skipped)
-            self._record("found_log", outcome="prefix_skipped", bytes=skipped)
+        self._note_skipped()
         self._copy("debug.log", lines)
         self._copy("error.log", errors)
         if self._errors_seen is not None:
@@ -4338,11 +4396,13 @@ class Session:
             waited = self._clock() - began
             recent = rates[-TICK_SETTLE_SAMPLES:]
             if len(recent) == TICK_SETTLE_SAMPLES and all(r is not None and r >= threshold for r in recent):
-                self._settles.append({"settled_after_s": round(waited, 1), "baseline_cores": round(baseline, 2)})
+                self._settles.append({"settled_after_s": round(waited, 1), "baseline_cores": round(baseline, 2),
+                                      "rates": _rates(rates)})
                 return
             if waited >= self._tick_settle_s:
                 last = rates[-1]
-                self._settles.append({"unsettled_after_s": round(waited, 1), "baseline_cores": round(baseline, 2)})
+                self._settles.append({"unsettled_after_s": round(waited, 1), "baseline_cores": round(baseline, 2),
+                                      "rates": _rates(rates)})
                 raise SessionError(
                     "tick_unsettled", "the game's CPU rate stayed under %g of its paused %.2f cores for %g s after "
                     "the pause key (last %s): a tick may still be running, so nothing more was typed; enter_game "
@@ -4394,7 +4454,11 @@ class Session:
         for round_no in range(1, MAX_ROUNDS + 1):
             missing = days - (_game_day(current) - _game_day(start))
             wait = min(max(missing / rate, MIN_WAIT_S), MAX_WAIT_S)
-            current = self._run_for(wait)
+            try:
+                current = self._run_for(wait)
+            except BaseException:
+                out.update(rounds=round_no, tick_settle=list(self._settles))    # what the failing round read (#2758)
+                raise
             waited += wait
             passed = _game_day(current) - _game_day(start)
             out.update(start=start, reached=current, passed=passed, rounds=round_no, tick_settle=list(self._settles))
@@ -4569,6 +4633,14 @@ def _cpu_rate(first, second) -> float | None:
     if span <= 0 or used < 0:
         return None
     return used / span
+
+
+def _rates(rates: Sequence[float | None]) -> list[float | None]:
+    """A settle's samples in cores for its record, one a TICK_SAMPLE_S (#2758): the first and last
+    TICK_RATES_KEPT // 2 of a long wait, with a None between them for the ones left out."""
+    kept = [None if rate is None else round(rate, 2) for rate in rates]
+    half = TICK_RATES_KEPT // 2
+    return kept if len(kept) <= TICK_RATES_KEPT else [*kept[:half], None, *kept[-half:]]
 
 
 def _check_tick_settle(value) -> float:

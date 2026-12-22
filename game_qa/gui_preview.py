@@ -50,6 +50,9 @@ _KEY = re.compile(r"[A-Za-z0-9_]+")
 _REV = re.compile(r"Unlocalized text '%s([0-9]{1,9})' at %s:" % (REV_PREFIX, re.escape(PREVIEW_FILE)))
 _STAMP = re.compile(r"^\[\d{2}:\d{2}:\d{2}\]")
 
+_READS_ENTRY = re.compile(r"(?<![\w.])JournalEntry\.")
+_GIVES_ENTRY = re.compile(r"JournalEntr(?:y\w*\(|ies)|\.\w*JournalEntry\b")
+
 _NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
 _JE_WIDGET = re.compile(r"\bwidget\s*=\s*\{([^{}]*)\}")
 _JE_GUI = re.compile(r'\bgui\s*=\s*"([^"]+)"')
@@ -183,9 +186,69 @@ def check_type(name: str, idx: GuiIndex) -> None:
         raise PreviewError("unknown_type", "no .gui file of the mod or the installed game defines a type %s" % name)
 
 
+def _drawn(node: Any, idx: GuiIndex, over: Mapping[str, Any], within: tuple[str, ...]
+           ) -> tuple[list[Any], list[tuple[Any, Mapping[str, Any]]]]:
+    """What a widget draws from, its types resolved: its properties (its base's, its own and its blocks') and its
+    child widgets, each with the overrides that reach it. `over` maps a block's name to the outermost `blockoverride`
+    given for it, which stands in the block's place; `within` holds the types being resolved (a cycle ends there)."""
+    props: list[Any] = []
+    children: list[tuple[Any, Mapping[str, Any]]] = []
+    base = node.base if node.kind == "type" else node.kind
+    if base in idx.types and base not in within:
+        given = {child.name: child for child in node.children if child.kind == "blockoverride"}
+        props, children = _drawn(idx.types[base], idx, {**given, **over}, (*within, base))
+    props += node.props
+    for child in node.children:
+        if child.kind == "blockoverride":
+            continue
+        if child.kind != "block":
+            children.append((child, over))
+            continue
+        inner_props, inner = _drawn(over.get(child.name, child), idx,
+                                    {name: body for name, body in over.items() if name != child.name}, within)
+        props += inner_props
+        children += inner
+    return props, children
+
+
+def _reads_entry(node: Any, idx: GuiIndex, over: Mapping[str, Any], within: tuple[str, ...]) -> Any | None:
+    """The first property drawn at or under `node` that reads a bare `JournalEntry`, or None. A widget given an entry
+    of its own (a `datacontext` or `datamodel` naming one) is not entered, nor one whose `visible` reads none: it may
+    be hidden (National Info's mounts for other countries are), and a hidden widget's bindings do not run."""
+    props, children = _drawn(node, idx, over, within)
+    if any(prop.key in ("datacontext", "datamodel") and _GIVES_ENTRY.search(prop.value) for prop in props):
+        return None
+    gates = [prop for prop in props if prop.key == "visible"]
+    for prop in gates or props:
+        if _READS_ENTRY.search(prop.value):
+            return prop
+    if gates:
+        return None
+    for child, reach in children:
+        if child.kind in within:
+            continue
+        found = _reads_entry(child, idx, reach, within)
+        if found is not None:
+            return found
+    return None
+
+
+def check_context(name: str, context: str, idx: GuiIndex) -> None:
+    """Raise `needs_journal_entry` for a type that reads a bare `JournalEntry` under a context that supplies none
+    (`player`, `none`): shown so, it froze the window past 60 s (2026-12-04, #2410)."""
+    if context.startswith("je:") or name not in idx.types:
+        return
+    found = _reads_entry(idx.types[name], idx, {}, (name,))
+    if found is not None:
+        raise PreviewError("needs_journal_entry", "%s reads JournalEntry (%s = \"%s\"), which the context %s does not "
+                           "supply: shown so, a type like it froze the game" % (name, found.key, found.value, context),
+                           hint=["--context je:KEY, KEY the journal entry it belongs to (it supplies the entry's "
+                                 "Country too)"])
+
+
 def parse_context(context: str) -> str:
     """`player` (the default: `[GetPlayer]`, for the types that read a Country), `none`, or `je:<key>`
-    (`[GetPlayerJournalEntry('<key>')]`); `bad_argument` otherwise."""
+    (`[GetPlayerJournalEntry('<key>')]`, and inside it the entry's own Country); `bad_argument` otherwise."""
     if context in ("player", "none"):
         return context
     if isinstance(context, str) and context.startswith("je:") and _KEY.fullmatch(context[3:]):
@@ -247,7 +310,11 @@ def wrapper_text(type_name: str | None, context: str, width: int, revision: int,
                 "\t\t\talign = left|nobaseline", "\t\t}",
                 "\t\tflowcontainer = {", '\t\t\tvisible = "[JournalEntry.IsActive]"',
                 "\t\t\tdirection = vertical", "\t\t\tignoreinvisible = yes",
-                "\t\t\t%s = {}" % type_name, "\t\t}"]
+                # the entry's Country beside it, as te_je_country gives every journal root (#2410); written out, so
+                # that the wrapper leans on no mod type and works from a checkout that has none
+                '\t\t\tflowcontainer = {', '\t\t\t\tdatacontext = "[JournalEntry.GetCountry]"',
+                "\t\t\t\tdirection = vertical", "\t\t\t\tignoreinvisible = yes",
+                "\t\t\t\t%s = {}" % type_name, "\t\t\t}", "\t\t}"]
     elif type_name:
         out.append("\t\t%s = {}" % type_name)
     out += ["\t}", "}"]
