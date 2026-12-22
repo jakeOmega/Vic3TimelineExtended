@@ -181,6 +181,7 @@
  custom_religion_christian:0 "$custom_religion$"
  custom_religion_custom:0 "$custom_religion$"
  custom_religion_eastern:0 "$custom_religion$"
+ custom_religion_fallback:0 "Custom Religion"
  custom_religion_jewish:0 "$custom_religion$"
  custom_religion_muslim:0 "$custom_religion$"
  custom_religion_name_a:0 "Celestial Brotherhood"
