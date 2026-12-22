@@ -1685,6 +1685,7 @@ class PrivateTest(unittest.TestCase):
                 self.assertTrue(_COLLAPSE.search(f'visible = "[{_root_visible(body)}]"'),
                                 f"{name}: its root is And( Country.IsLocalPlayer, <gate> )")
                 drawn = gh.unguarded(body, self.view.skip[name])
+                drawn = drawn.replace("minimumsize = { 520 -1 }", "", 1)   # the root's own width, no child
                 self.assertNotIn("{", drawn, f"{name}: a child outside te_own_country_only")
         # Delivery and Defence has no gate: its root takes the guard.
         delivery = self.types["te_nuclear_sec_delivery"].body

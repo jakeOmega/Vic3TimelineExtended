@@ -167,7 +167,7 @@ Full tables: `/mnt/d/vic3te-data/evidence-2026-12-18/pa/findings.md` § Item 1.
   - `pa_works_place` and `rb_floor_counts` OK.
   - Both pa_works flags were already set in the 1982 save, so today's lines came from reloading the 1952 save.
 - **Latest harness readings BROKEN**:
-  - `org_ai_suppress` (2026-12-14, `type=11 country=Uruguay authority=156 took=1 promoted=1`; its fallback is the owner's call, #2717).
+  - `org_ai_suppress` (2026-12-14, `type=11 country=Uruguay authority=156 took=1 promoted=1`; its fallback, dropping the step, was taken on 2026-12-22, #2717).
   - `org_took_power` (2026-12-02, `type=none`).
   - `tariff_from_script` (2026-12-02, `ask=3 want=0 now=0 month=1 ai=1 country=TUR`).
   - `involvement_taken_back` (2026-11-30, `tier_before=4`).

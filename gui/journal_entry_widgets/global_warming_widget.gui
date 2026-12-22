@@ -1626,7 +1626,7 @@ types global_warming_widget_types
 	### (gw_disp_emitters_state).
 	type te_gw_sec_emitters = flowcontainer {
 		direction = vertical
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
 		spacing = 4
 		# Climate only: hidden with the Global Warming game rule off (#660).
@@ -2111,7 +2111,7 @@ types global_warming_widget_types
 
 	type te_gw_sec_transition = flowcontainer {
 		direction = vertical
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
 		spacing = 4
 		datacontext = "[JournalEntry.GetCountry]"
@@ -2158,71 +2158,89 @@ types global_warming_widget_types
 				text = "rt_programmes_need_phaseout"
 			}
 
-			rt_programme_row = {
-				datacontext = "[GetScriptedGui('rt_active_coal_sgui')]"
-				blockoverride "row_icon" {
-					texture = "gfx/interface/icons/building_icons/coal_mine.dds"
-				}
-				blockoverride "row_label" {
-					text = "rt_row_coal"
-					tooltip = "rt_row_coal_tt"
-				}
-				blockoverride "adopt_action" {
-					gw_adopt_button = {
-						datacontext = "[GetScriptedGui('rt_programme_coal_sgui')]"
-						text = "rt_btn_start"
+			flowcontainer = {
+				direction = vertical
+				ignoreinvisible = yes
+				minimumsize = { 480 -1 }
+
+				rt_programme_row = {
+					datacontext = "[GetScriptedGui('rt_active_coal_sgui')]"
+					blockoverride "row_icon" {
+						texture = "gfx/interface/icons/building_icons/coal_mine.dds"
 					}
-				}
-				blockoverride "repeal_action" {
-					gw_repeal_button = {
-						datacontext = "[GetScriptedGui('rt_programme_coal_sgui')]"
-						text = "rt_btn_stop"
+					blockoverride "row_label" {
+						text = "rt_row_coal"
+						tooltip = "rt_row_coal_tt"
+					}
+					blockoverride "adopt_action" {
+						gw_adopt_button = {
+							datacontext = "[GetScriptedGui('rt_programme_coal_sgui')]"
+							text = "rt_btn_start"
+						}
+					}
+					blockoverride "repeal_action" {
+						gw_repeal_button = {
+							datacontext = "[GetScriptedGui('rt_programme_coal_sgui')]"
+							text = "rt_btn_stop"
+						}
 					}
 				}
 			}
 
-			rt_programme_row = {
-				datacontext = "[GetScriptedGui('rt_active_oil_sgui')]"
-				blockoverride "row_icon" {
-					texture = "gfx/interface/icons/building_icons/oil_rig.dds"
-				}
-				blockoverride "row_label" {
-					text = "rt_row_oil"
-					tooltip = "rt_row_oil_tt"
-				}
-				blockoverride "adopt_action" {
-					gw_adopt_button = {
-						datacontext = "[GetScriptedGui('rt_programme_oil_sgui')]"
-						text = "rt_btn_start"
+			flowcontainer = {
+				direction = vertical
+				ignoreinvisible = yes
+				minimumsize = { 480 -1 }
+
+				rt_programme_row = {
+					datacontext = "[GetScriptedGui('rt_active_oil_sgui')]"
+					blockoverride "row_icon" {
+						texture = "gfx/interface/icons/building_icons/oil_rig.dds"
 					}
-				}
-				blockoverride "repeal_action" {
-					gw_repeal_button = {
-						datacontext = "[GetScriptedGui('rt_programme_oil_sgui')]"
-						text = "rt_btn_stop"
+					blockoverride "row_label" {
+						text = "rt_row_oil"
+						tooltip = "rt_row_oil_tt"
+					}
+					blockoverride "adopt_action" {
+						gw_adopt_button = {
+							datacontext = "[GetScriptedGui('rt_programme_oil_sgui')]"
+							text = "rt_btn_start"
+						}
+					}
+					blockoverride "repeal_action" {
+						gw_repeal_button = {
+							datacontext = "[GetScriptedGui('rt_programme_oil_sgui')]"
+							text = "rt_btn_stop"
+						}
 					}
 				}
 			}
 
-			rt_programme_row = {
-				datacontext = "[GetScriptedGui('rt_active_power_sgui')]"
-				blockoverride "row_icon" {
-					texture = "gfx/interface/icons/building_icons/power_plant.dds"
-				}
-				blockoverride "row_label" {
-					text = "rt_row_power"
-					tooltip = "rt_row_power_tt"
-				}
-				blockoverride "adopt_action" {
-					gw_adopt_button = {
-						datacontext = "[GetScriptedGui('rt_programme_power_sgui')]"
-						text = "rt_btn_start"
+			flowcontainer = {
+				direction = vertical
+				ignoreinvisible = yes
+				minimumsize = { 480 -1 }
+
+				rt_programme_row = {
+					datacontext = "[GetScriptedGui('rt_active_power_sgui')]"
+					blockoverride "row_icon" {
+						texture = "gfx/interface/icons/building_icons/power_plant.dds"
 					}
-				}
-				blockoverride "repeal_action" {
-					gw_repeal_button = {
-						datacontext = "[GetScriptedGui('rt_programme_power_sgui')]"
-						text = "rt_btn_stop"
+					blockoverride "row_label" {
+						text = "rt_row_power"
+						tooltip = "rt_row_power_tt"
+					}
+					blockoverride "adopt_action" {
+						gw_adopt_button = {
+							datacontext = "[GetScriptedGui('rt_programme_power_sgui')]"
+							text = "rt_btn_start"
+						}
+					}
+					blockoverride "repeal_action" {
+						gw_repeal_button = {
+							datacontext = "[GetScriptedGui('rt_programme_power_sgui')]"
+							text = "rt_btn_stop"
+						}
 					}
 				}
 			}
@@ -2302,7 +2320,7 @@ types global_warming_widget_types
 	### Everything a returning player checks, open by default.
 	type te_gw_status_sections = flowcontainer {
 		direction = vertical
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
 		spacing = 4
 		visible = "[JournalEntry.IsActive]"
@@ -2315,7 +2333,7 @@ types global_warming_widget_types
 	### The charts.
 	type te_gw_reference_sections = flowcontainer {
 		direction = vertical
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
 		spacing = 4
 		# Climate only (#660): nothing here shows with the Global Warming rule
@@ -2423,7 +2441,7 @@ types global_warming_widget_types
 			flowcontainer = {
 				visible = "[JournalEntry.IsActive]"
 				direction = vertical
-				parentanchor = hcenter
+				minimumsize = { 520 -1 }
 				ignoreinvisible = yes
 				spacing = 4
 
