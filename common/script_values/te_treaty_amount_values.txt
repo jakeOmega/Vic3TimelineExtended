@@ -372,3 +372,273 @@ te_ta_draft_lolr_cover_share = {
 		divide = 100
 	}
 }
+
+# --- Articles that scale with the partners -----------------------------------
+# Cultural Exchange, Intelligence Sharing, Joint Military Exercises and, for
+# its anchor, the Currency Peg (owner, 2026-12-22). Each modifier in
+# te_treaty_amount_modifiers.txt holds the most the article can give, and its
+# multiplier is share / (share + half), 0 to 1, of every partner added together
+# first. So many small partners are worth one large one, and no number of
+# treaties passes the cap.
+#
+# The world totals are globals te_ta_world_totals_refresh counts once a month
+# (te_treaty_amount_effects.txt), since a share is read once for each partner
+# and by every AI that weighs a draft. The share that gives half the cap:
+te_ta_partner_half = 0.1
+# ...and for Intelligence Sharing, where the measure is each partner against
+# the world's best agency: one partner as good as the best.
+te_ta_intelligence_partner_half = 1
+
+te_ta_world_prestige_sum = {
+	value = 0
+	every_country = { add = prestige }
+}
+te_ta_world_battalions_sum = {
+	value = 0
+	every_country = { add = army_size }
+}
+te_ta_world_gdp_sum = {
+	value = 0
+	every_country = { add = gdp }
+}
+
+# Country scope: its share of the world's prestige, 0 to 1.
+te_ta_prestige_share = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_ta_world_prestige }
+		add = prestige
+		divide = {
+			value = global_var:te_ta_world_prestige
+			min = 1
+		}
+	}
+}
+
+# Country scope: its share of the world's regular battalions.
+te_ta_battalion_share = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_ta_world_battalions }
+		add = army_size
+		divide = {
+			value = global_var:te_ta_world_battalions
+			min = 1
+		}
+	}
+}
+
+# Country scope: its share of the world's GDP.
+te_ta_gdp_share = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_ta_world_gdp }
+		add = gdp
+		divide = {
+			value = global_var:te_ta_world_gdp
+			min = 1
+		}
+	}
+}
+
+# Country scope: its Intelligence Capacity against the world's best
+# (global_max_ic), 0 to 1. What its own pacts add (var:te_ta_intel_pact_ic) is
+# left out, or two partners would raise each other every month.
+te_ta_intelligence_share = {
+	value = intelligence_capacity_total
+	if = {
+		limit = { has_variable = te_ta_intel_pact_ic }
+		subtract = var:te_ta_intel_pact_ic
+	}
+	min = 0
+	if = {
+		limit = { has_global_variable = global_max_ic }
+		divide = {
+			value = global_var:global_max_ic
+			min = 1
+		}
+	}
+	max = 1
+}
+# The capacity ROOT's own pacts give it: te_ta_intelligence_sharing's 12 at
+# full strength, with the country's own capacity multiplier.
+te_ta_intelligence_pact_capacity = {
+	value = te_ta_intelligence_strength
+	multiply = 12
+	multiply = {
+		value = 1
+		add = modifier:country_intelligence_capacity_mult
+	}
+}
+
+te_ta_exchange_partner_share = {
+	value = 0
+	every_scope_treaty = {
+		every_scope_article = {
+			limit = { has_type = cultural_exchange_program }
+			first_country = {
+				if = {
+					limit = { NOT = { this = root } }
+					add = te_ta_prestige_share
+				}
+			}
+			second_country = {
+				if = {
+					limit = { NOT = { this = root } }
+					add = te_ta_prestige_share
+				}
+			}
+		}
+	}
+}
+te_ta_exchange_strength = {
+	value = te_ta_exchange_partner_share
+	divide = {
+		value = te_ta_exchange_partner_share
+		add = te_ta_partner_half
+	}
+}
+
+te_ta_intelligence_partner_share = {
+	value = 0
+	every_scope_treaty = {
+		every_scope_article = {
+			limit = { has_type = intelligence_sharing_pact }
+			first_country = {
+				if = {
+					limit = { NOT = { this = root } }
+					add = te_ta_intelligence_share
+				}
+			}
+			second_country = {
+				if = {
+					limit = { NOT = { this = root } }
+					add = te_ta_intelligence_share
+				}
+			}
+		}
+	}
+}
+te_ta_intelligence_strength = {
+	value = te_ta_intelligence_partner_share
+	divide = {
+		value = te_ta_intelligence_partner_share
+		add = te_ta_intelligence_partner_half
+	}
+}
+
+te_ta_exercises_partner_share = {
+	value = 0
+	every_scope_treaty = {
+		every_scope_article = {
+			limit = { has_type = joint_military_exercises }
+			first_country = {
+				if = {
+					limit = { NOT = { this = root } }
+					add = te_ta_battalion_share
+				}
+			}
+			second_country = {
+				if = {
+					limit = { NOT = { this = root } }
+					add = te_ta_battalion_share
+				}
+			}
+		}
+	}
+}
+te_ta_exercises_strength = {
+	value = te_ta_exercises_partner_share
+	divide = {
+		value = te_ta_exercises_partner_share
+		add = te_ta_partner_half
+	}
+}
+
+# The anchor (target) of a Currency Peg: every pegger's GDP. An imposed peg is
+# no vote of confidence and counts for nothing here.
+te_ta_anchor_partner_share = {
+	value = 0
+	every_scope_treaty = {
+		every_scope_article = {
+			limit = {
+				has_type = currency_peg
+				target_country ?= root
+			}
+			source_country = { add = te_ta_gdp_share }
+		}
+	}
+}
+te_ta_anchor_strength = {
+	value = te_ta_anchor_partner_share
+	divide = {
+		value = te_ta_anchor_partner_share
+		add = te_ta_partner_half
+	}
+}
+
+# The AI's view of one partner, in the PARTNER's scope: -5 for a tiny one, 0
+# at a quarter of the curve, +5 at half, +15 at most. The anchor of a peg takes
+# on no obligation, so it loses nothing by a small pegger. Nothing until the
+# first refresh has counted the world.
+te_ta_ai_partner_weight = 20
+te_ta_ai_partner_offset = 5
+te_ta_ai_exchange_partner = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_ta_world_prestige }
+		add = {
+			value = te_ta_prestige_share
+			divide = {
+				value = te_ta_prestige_share
+				add = te_ta_partner_half
+			}
+			multiply = te_ta_ai_partner_weight
+		}
+		subtract = te_ta_ai_partner_offset
+	}
+}
+te_ta_ai_intelligence_partner = {
+	value = 0
+	if = {
+		limit = { has_global_variable = global_max_ic }
+		add = {
+			value = te_ta_intelligence_share
+			divide = {
+				value = te_ta_intelligence_share
+				add = te_ta_intelligence_partner_half
+			}
+			multiply = te_ta_ai_partner_weight
+		}
+		subtract = te_ta_ai_partner_offset
+	}
+}
+te_ta_ai_exercises_partner = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_ta_world_battalions }
+		add = {
+			value = te_ta_battalion_share
+			divide = {
+				value = te_ta_battalion_share
+				add = te_ta_partner_half
+			}
+			multiply = te_ta_ai_partner_weight
+		}
+		subtract = te_ta_ai_partner_offset
+	}
+}
+te_ta_ai_pegger = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_ta_world_gdp }
+		add = {
+			value = te_ta_gdp_share
+			divide = {
+				value = te_ta_gdp_share
+				add = te_ta_partner_half
+			}
+			multiply = te_ta_ai_partner_weight
+		}
+	}
+}

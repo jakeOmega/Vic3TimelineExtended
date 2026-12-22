@@ -2283,18 +2283,10 @@ intelligence_sharing_pact = {
 
 	# Mutual modifier applies to both signatories.
 	mutual_modifier = {
-		# The core benefit: a 20% boost to the institution's effectiveness.
-		country_institution_impact_institution_ministry_of_intelligence_and_security_mult = 0.05
-
-		# Direct intelligence capacity boost from shared resources
-		country_intelligence_capacity_add = 3
-
-		# Defense boost is applied dynamically via on_yearly_pulse_country
-		# based on the difference between the two countries' covert defense levels.
-		# The weaker country gets a share of the stronger country's defense.
-
-		# The trade-off: a 10% increase in Bureaucracy cost.
-		country_institution_cost_institution_ministry_of_intelligence_and_security_mult = 0.10
+		# Capacity and the ministry's effect and cost scale with how good the
+		# partners' agencies are (te_ta_intelligence_sharing, from
+		# te_treaty_amounts.1). The covert defense shield comes from
+		# on_yearly_pulse_country (update_intel_sharing_defense).
 
 		# Represents the mutual dependence and entanglement of the pact.
 		country_treaty_leverage_generation_add = 300
@@ -2306,6 +2298,13 @@ intelligence_sharing_pact = {
 	# with it set too, so it charges none: accepted, since telling it apart from a
 	# carried-over copy needs the old treaty, a link nobody has tested here.
 	on_entry_into_force = {
+		custom_tooltip_no_bullet = te_ta_intelligence_sharing_tt
+		hidden_effect = {
+			scope:article_options ?= {
+				first_country = { trigger_event = { id = te_treaty_amounts.1 days = 1 } }
+				second_country = { trigger_event = { id = te_treaty_amounts.1 days = 1 } }
+			}
+		}
 		if = {
 			limit = { NOT = { exists = scope:is_renegotiation } }
 			# The world takes notice of this deep alliance, generating a small amount of Infamy.
@@ -2370,6 +2369,20 @@ intelligence_sharing_pact = {
 
 		inherent_accept_score = {
 			value = -15
+
+			# Mutual articles bind first/second.
+			if = {
+				limit = { root = scope:first_country }
+				scope:second_country = { save_temporary_scope_as = te_treaty_partner }
+			}
+			else = {
+				scope:first_country = { save_temporary_scope_as = te_treaty_partner }
+			}
+			# A better agency has more to share.
+			add = {
+				desc = "te_ta_ai_partner_size"
+				value = scope:te_treaty_partner.te_ta_ai_intelligence_partner
+			}
 			# AI is more willing if they have good relations or a common threat.
 			if = {
 				limit = { has_attitude = { who = scope:other_country attitude = genial } }
@@ -2459,13 +2472,8 @@ joint_military_exercises = {
 
 	# Mutual modifier applies to both signatories.
 	mutual_modifier = {
-		# The core benefit: Armies gain experience faster, admirals gain command capacity.
-		unit_army_experience_gain_mult = 0.25
-		country_admiral_rank_impact_mult = 0.25
-
-		# The trade-off: A small increase in military goods cost, representing the ammunition, fuel,
-		# and equipment consumed during large-scale training exercises.
-		country_military_goods_cost_mult = 0.05
+		# Experience, admirals and the military goods cost scale with the
+		# partners' battalions (te_ta_joint_exercises, from te_treaty_amounts.1).
 
 		# Represents the diplomatic entanglement of the pact.
 		country_treaty_leverage_generation_add = 150
@@ -2507,8 +2515,7 @@ joint_military_exercises = {
 				}
 			}
 		}
-		# At most three at a time for each signatory. The goods-cost
-		# mutual_modifier stacks once per treaty, and the same run had
+		# At most three at a time for each signatory: the same run had
 		# Germany and Britain in twelve each.
 		custom_tooltip = {
 			text = joint_military_exercises_limit_first_country_tt
@@ -2579,6 +2586,17 @@ joint_military_exercises = {
 		}
 	}
 
+	on_entry_into_force = {
+		custom_tooltip_no_bullet = te_ta_joint_exercises_tt
+		# The bonus a day later, not at the next month's refresh.
+		hidden_effect = {
+			scope:article_options ?= {
+				first_country = { trigger_event = { id = te_treaty_amounts.1 days = 1 } }
+				second_country = { trigger_event = { id = te_treaty_amounts.1 days = 1 } }
+			}
+		}
+	}
+
 	ai = {
 		treaty_categories = { military }
 		article_ai_usage = { offer request }
@@ -2588,6 +2606,20 @@ joint_military_exercises = {
 
 		inherent_accept_score = {
 			value = 0
+
+			# Mutual articles bind first/second.
+			if = {
+				limit = { root = scope:first_country }
+				scope:second_country = { save_temporary_scope_as = te_treaty_partner }
+			}
+			else = {
+				scope:first_country = { save_temporary_scope_as = te_treaty_partner }
+			}
+			# A larger army is a better training partner.
+			add = {
+				desc = "te_ta_ai_partner_size"
+				value = scope:te_treaty_partner.te_ta_ai_exercises_partner
+			}
 			# AI is more willing if they have good relations or a common threat.
 			if = {
 				limit = { has_attitude = { who = scope:other_country attitude = genial } }
