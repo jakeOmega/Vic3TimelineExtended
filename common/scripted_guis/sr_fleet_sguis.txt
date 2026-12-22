@@ -675,6 +675,43 @@ sr_fleet_ld_step_sgui = {
 	}
 }
 
+# When a fleet's marines board at Earth (#2022; the Marines popup's button):
+# Normal, First, Last, Normal (sr_fl_cycle_board_at).
+sr_fleet_board_sgui = {
+	scope = country
+	saved_scopes = { op }
+
+	is_shown = {
+		has_journal_entry = je_space_race_solar_colonization
+		sr_colonies_full_enabled = yes
+	}
+
+	ai_is_valid = {
+		always = no
+	}
+
+	is_valid = {
+		always = yes
+	}
+
+	effect = {
+		if = {
+			limit = { sr_fl_op_check = { TEST = board_1 } }
+			custom_tooltip = sr_fl_board_cycle_first_tt
+		}
+		else_if = {
+			limit = { sr_fl_op_check = { TEST = board_2 } }
+			custom_tooltip = sr_fl_board_cycle_last_tt
+		}
+		else = {
+			custom_tooltip = sr_fl_board_cycle_normal_tt
+		}
+		hidden_effect = {
+			sr_fl_by_op = { DO = cycle_board }
+		}
+	}
+}
+
 # A fleet's target button's gate (6b; 6c while it interdicts). The button opens
 # the slot's target popup (UI pass design § 7, te_popup sr_ftarget_<n>) and
 # reads only this is_valid, for its greyed state and reason: a world here it

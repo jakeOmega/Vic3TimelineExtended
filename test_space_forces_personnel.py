@@ -406,6 +406,39 @@ class TollTest(unittest.TestCase):
         # share and the Training Grounds' weight (sr_marine_weight_value, 2026-11-24).
         self.assertLess(seize.index("divide = sr_marine_weight_value"), seize.index("sr_fl_spend_marines = { INDEX = $INDEX$ }"))
 
+    def test_an_ally_freeing_a_colony_spends_the_toll_alone(self):
+        # #2022: its other marines stay aboard, never on the holder's books.
+        combat = _strip(_raw(COMBAT_EFFECTS))
+        seize = _block(combat, "sr_site_seize")
+        keep = seize.index("name = sr_cb_landed value = 0")
+        self.assertLess(seize.index("subtract = local_var:sr_cb_toll"), keep)
+        self.assertLess(keep, seize.index("divide = sr_marine_weight_value"))
+        self.assertRegex(seize, r"has_global_variable = sr_site_occupier_\$KEY\$\s*"
+                                r"global_var:sr_site_holder_\$KEY\$ \?= \{\s*NOT = \{ this = prev \}\s*"
+                                r"NOT = \{ has_war_with = prev \}\s*\}\s*\}\s*"
+                                r"set_local_variable = \{ name = sr_cb_pay value = local_var:sr_cb_toll \}")
+        free = _block(combat, "sr_site_liberate")
+        self.assertRegex(free, r"limit = \{ local_var:sr_cb_landed > 0 \}\s*set_global_variable = \{ name = sr_site_marines_")
+        self.assertIn("remove_global_variable = sr_site_marines_$KEY$", free)
+
+    def test_a_ceded_colony_s_marines_go_home(self):
+        body = _block(_strip(_raw(FLEET_EFFECTS)), "sr_site_transfer_marines")
+        self.assertNotIn("has_treaty_alliance_with", body)
+        self.assertLess(body.index("sr_fl_marines_home"), body.index("remove_global_variable = sr_site_marines_$KEY$"))
+
+    def test_the_target_hover_gives_the_price(self):
+        display = _strip(_raw(gsf.ROOT / gsf.DISPLAY_OUT))
+        loc = _raw(ROOT / "localization/english/te_journal_entries_l_english.yml")
+        for n in range(1, gsf.SLOTS + 1):
+            with self.subTest(slot=n):
+                self.assertIn("value = sr_site_assault_need_", _block(display, f"sr_disp_fl_{n}_tgt_need"))
+                dead = _block(display, f"sr_disp_fl_{n}_tgt_dead")
+                self.assertIn("value = sr_site_assault_toll_", dead)
+                self.assertTrue(dead.rstrip().endswith("divide = sr_marine_training_mult"))
+                line = re.search(rf"(?m)^ je_space_race_widget_fl_{n}_intel_known:.*$", loc).group(0)
+                for value in (f"sr_disp_fl_{n}_tgt_need", f"sr_disp_fl_{n}_tgt_dead", f"sr_fl_{n}_marines_eff"):
+                    self.assertIn(value, line)
+
     def test_the_ai_weighs_it(self):
         generated = _strip(_raw(gsf.ROOT / gsf.EFFECTS_OUT))
         for name in ("sr_fl_ai_assault_at", "sr_fl_ai_lunar_assault"):
@@ -448,6 +481,56 @@ class KillTest(unittest.TestCase):
         self.assertIn("te_demog_cohorts_run = yes", book)
         self.assertIn("te_demog_has_census = yes", book)
         self.assertIn("change_variable = { name = te_dg_war_in add = local_var:sr_pk_people }", book)
+
+
+    def test_the_dead_s_jobs_are_freed_before_the_kill(self):
+        # Scope § 5.4 step 2 (#2022): as many workers as die, into the same state.
+        kill = _block(self.pers, "sr_pers_kill_step")
+        self.assertLess(kill.index("name = sr_pk_people"), kill.index("sr_pers_free_jobs = yes"))
+        self.assertLess(kill.index("sr_pers_free_jobs = yes"), kill.index("kill_population_in_state"))
+        free = _block(self.pers, "sr_pers_free_jobs")
+        self.assertIn("is_employed = yes", free)
+        self.assertRegex(free, r"value = local_var:sr_pk_people\s*divide = local_var:sr_pk_workers\s*max = 1\s*"
+                               r"multiply = total_size\s*floor = yes")
+        self.assertRegex(free, r"move_partial_pop = \{\s*state = scope:sr_pk_state\s*"
+                               r"population = \{ value = local_var:sr_pk_move \}")
+        self.assertLess(free.index("limit = { local_var:sr_pk_workers > 0 }"), free.index("divide ="))
+        self.assertIn("add = workforce", _block(self.values, "sr_pers_state_spacer_workers"))
+
+
+class BoardingOrderTest(unittest.TestCase):
+    """#2022: which fleet's marines board first at Earth."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.pers = _strip(_raw(PERS_EFFECTS))
+        cls.fleet = _strip(_raw(FLEET_EFFECTS))
+
+    def test_the_order_goes_with_its_slot(self):
+        self.assertIn("board", gsf.SLOT_VARS)
+
+    def test_the_button_cycles(self):
+        cycle = _block(self.pers, "sr_fl_cycle_board_at")
+        self.assertRegex(cycle, r"_board_value = 1 \}\s*set_variable = \{ name = sr_fl_\$N\$_board value = 2 \}")
+        self.assertRegex(cycle, r"_board_value = 2 \}\s*remove_variable = sr_fl_\$N\$_board\s*\}")
+        self.assertRegex(cycle, r"else = \{\s*set_variable = \{ name = sr_fl_\$N\$_board value = 1 \}")
+
+    def test_the_month_s_turns(self):
+        for name, code in (("first", 1), ("last", 2)):
+            with self.subTest(turn=name):
+                turn = _block(self.pers, f"sr_fl_board_{name}_at")
+                self.assertIn(f"sr_fl_$N$_board_value = {code}", turn)
+                self.assertIn("sr_fl_$N$_at_earth = yes", turn)
+                self.assertIn("sr_fl_marines_refill_at = { N = $N$ }", turn)
+        # The normal turn passes a Last fleet by.
+        self.assertRegex(_block(self.fleet, "sr_fl_month_at"),
+                         r"var:sr_fl_\$N\$_loc = 1\s*NOT = \{ sr_fl_\$N\$_board_value = 2 \}\s*\}\s*sr_fl_marines_refill_at")
+
+    def test_the_ai_puts_its_assault_fleet_first_at_war(self):
+        ai = _block(self.pers, "sr_pers_ai_board")
+        self.assertLess(ai.index("DO = ai_board_rank"), ai.index("is_at_war = yes"))
+        rank = _block(self.pers, "sr_fl_ai_board_rank_at")
+        self.assertLess(rank.index("remove_variable = sr_fl_$N$_board"), rank.index("sr_fl_$N$_marine_capacity >"))
 
 
 class ReviewFixesTest(unittest.TestCase):
@@ -537,6 +620,15 @@ class SelfChecksTest(unittest.TestCase):
         self.assertIn("sr_pers_kill_self_check = yes", body)
         self.assertIn("trigger_event = { id = space_race_events.140 days = 1 }",
                       _block(_strip(_raw(PERS_EFFECTS)), "sr_pers_kill_check_arm"))
+
+    def test_the_move_check(self):
+        # #2022: armed before the move, read by the same event, both verdicts logged.
+        self.assertIn("sr_pers_move_self_check = yes", _block(_strip(_raw(EVENTS)), "space_race_events.140"))
+        raw = _raw(PERS_EFFECTS)
+        free = _block(_strip(raw), "sr_pers_free_jobs")
+        self.assertLess(free.index("sr_pers_move_check_arm = yes"), free.index("move_partial_pop"))
+        for verdict in ("OK", "BROKEN"):
+            self.assertIn(f"TE_SELF_CHECK {verdict} pers_move_out", raw)
 
     def test_the_pop_type_check_arms_on_its_country(self):
         check = _block(_strip(_raw(PERS_EFFECTS)), "sr_pers_pop_type_self_check")
