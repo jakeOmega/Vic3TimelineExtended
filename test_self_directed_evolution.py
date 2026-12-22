@@ -305,14 +305,17 @@ class ParityArithmeticTest(unittest.TestCase):
 
     def test_affirmative_action_closes_the_heritage_gap(self):
         """The owner's goal (2026-12-22): with the right technologies and laws, heritage stops mattering. Affirmative
-        Action needs Assimilatory or Universal Citizenship."""
+        Action can be held under every citizenship law but Ancestral and Racialized."""
         path = os.path.join(REPO, "common", "laws", "extra_laws.txt")
         law = _top_level(_code(_read(path)), "law_minority_rights_affirmative_action")
-        self.assertEqual(re.findall(r"\w+", _sub(law, "unlocking_laws"))[-2:],
-                         ["law_cultural_exclusion", "law_multicultural"])
+        self.assertEqual(set(re.findall(r"law_\w+", _sub(law, "unlocking_laws"))),
+                         {"law_subjecthood", "law_official_nationality", "law_national_supremacy",
+                          "law_cultural_exclusion", "law_multicultural"})
         bonus = _heritage_lines(_sub(law, "modifier"))
-        for name in ("law_cultural_exclusion", "law_multicultural"):
+        for name in ("law_national_supremacy", "law_cultural_exclusion", "law_multicultural"):
             self.assertEqual({f + b for f, b in zip(self._by_era_9()[name], bonus)}, {20.0}, name)
+        # Subjecthood's own heritage group figure is 5 higher, so a group ends 5 above a trait there
+        self.assertEqual(tuple(f + b for f, b in zip(self._by_era_9()["law_subjecthood"], bonus)), (20, 25, 20))
 
     def test_a_flat_bonus_would_rank_no_shared_heritage_first(self):
         """The spec's +20 on no shared heritage alone, under the four inclusive laws."""

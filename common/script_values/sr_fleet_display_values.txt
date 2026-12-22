@@ -154,13 +154,8 @@ sr_disp_sc_upkeep_cost = {
 	if = {
 		limit = { sr_sc_buildings >= 1 }
 		every_scope_state = {
-			every_scope_building = {
-				limit = {
-					is_building_type = building_space_command
-					level >= 1
-				}
-				add = occupancy
-			}
+			limit = { b:building_space_command ?= { level >= 1 } }
+			b:building_space_command = { add = occupancy }
 		}
 		multiply = sr_sc_line_cost
 		multiply = sr_fleet_upkeep_units_value
@@ -333,10 +328,7 @@ sr_disp_pers_levels = {
 	value = 0
 	every_scope_state = {
 		limit = { has_building = building_space_forces_base }
-		every_scope_building = {
-			limit = { is_building_type = building_space_forces_base }
-			add = level
-		}
+		add = b:building_space_forces_base.level
 	}
 }
 sr_disp_pers_killed_year = {

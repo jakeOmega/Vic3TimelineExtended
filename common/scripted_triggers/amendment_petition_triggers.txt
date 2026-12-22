@@ -24,7 +24,7 @@ te_ap_window_open = {
 #
 #  A petition amends the law in force. While another law of the same group
 #  is being enacted, the amendment would leave with the outgoing law, and
-#  the enactment events (extra_law_events.28–34, .87–.90, te_fptp_events.2,
+#  the enactment events (extra_law_events.28–34, .87–.90, .93, te_fptp_events.2,
 #  inheritance_events.10–.13, te_judiciary_events.20–.22) already offer
 #  amendments to the incoming one. Each list names every law in the group,
 #  variants included (law_crownland_diets); a law added to a group later
@@ -39,6 +39,18 @@ te_ap_enacting_in_language_policy = {
 		is_enacting_law = law_type:law_linguistic_purity
 		is_enacting_law = law_type:law_state_led_language_reform
 		is_enacting_law = law_type:law_ubiquitous_translation
+	}
+}
+
+te_ap_enacting_in_labour_associations = {
+	OR = {
+		is_enacting_law = law_type:law_guild_system
+		is_enacting_law = law_type:law_combination_acts
+		is_enacting_law = law_type:law_anti_strike_laws
+		is_enacting_law = law_type:law_right_to_associate
+		is_enacting_law = law_type:law_sectoral_bargaining
+		is_enacting_law = law_type:law_corporatized_unions
+		is_enacting_law = law_type:law_factory_councils
 	}
 }
 
@@ -260,6 +272,17 @@ te_ap_law_ok_mandatory_minimums = {
 		NOT = { has_amendment = amendment_type:amendment_mandatory_minimums }
 	}
 	NOT = { te_ap_enacting_in_criminal_justice = yes }
+}
+
+te_ap_law_ok_worker_board_seats = {
+	OR = {
+		has_law = law_type:law_right_to_associate
+		has_law = law_type:law_sectoral_bargaining
+	}
+	active_law:lawgroup_labour_associations ?= {
+		NOT = { has_amendment = amendment_type:amendment_worker_board_seats }
+	}
+	NOT = { te_ap_enacting_in_labour_associations = yes }
 }
 
 te_ap_law_ok_community_service = {

@@ -34,10 +34,14 @@ te_pa_sb_secret_law = {
 # Not available (§ 9.2). State-Controlled Unions: radicals and loyalists from a change in the standard of living +15%,
 # the radical movements' support -5% each: the state stands between the firm and its workers. Factory Councils:
 # Trade Unions +25%, every private group collectivizable at 0.5, the radical movements +25%: the workers run the works.
+# Worker Board Seats, an amendment to the laws of the secret kind: the workers' delegates see what the firm pays for.
 te_pa_sb_barred_law = {
 	OR = {
 		has_law = law_type:law_corporatized_unions
 		has_law = law_type:law_factory_councils
+		active_law:lawgroup_labour_associations ?= {
+			has_amendment = amendment_type:amendment_worker_board_seats
+		}
 	}
 }
 

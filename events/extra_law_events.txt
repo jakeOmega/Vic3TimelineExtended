@@ -8442,6 +8442,104 @@ extra_law_events.92 = {
 }
 
 # ======================================================================
+#  93 – A Chair for the Workers  (Labor Associations – Amendment)
+#  The scripted way in for amendment_worker_board_seats: the Trade Unions
+#  ask for seats on company boards in the labor law being debated. The
+#  trigger restates the amendment's `possible`. Pooled in
+#  on_law_checkpoint_debate.
+# ======================================================================
+extra_law_events.93 = {
+	type = country_event
+	placement = root
+
+	title = extra_law_events.93.t
+	desc = extra_law_events.93.d
+	flavor = extra_law_events.93.f
+
+	category = enactment
+
+	event_image = { video = "europenorthamerica_capitalists_meeting" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	cooldown = { days = normal_modifier_time }
+
+	trigger = {
+		OR = {
+			is_enacting_law = law_type:law_right_to_associate
+			is_enacting_law = law_type:law_sectoral_bargaining
+		}
+		has_technology_researched = modern_management_techniques
+		NOR = {
+			has_law = law_type:law_command_economy
+			has_law = law_type:law_cooperative_ownership
+			has_law = law_type:law_industry_banned
+		}
+		exists = ig:ig_trade_unions
+		NOT = {
+			currently_enacting_law = {
+				has_amendment = amendment_type:amendment_worker_board_seats
+			}
+		}
+	}
+
+	immediate = {
+		currently_enacting_law = {
+			save_scope_as = current_law_scope
+		}
+		ig:ig_trade_unions = {
+			save_scope_as = unions_ig
+		}
+	}
+
+	cancellation_trigger = {
+		NOT = { currently_enacting_law = scope:current_law_scope }
+	}
+
+	option = { # Seat the workers' delegates
+		name = extra_law_events.93.a
+		trigger = { exists = scope:unions_ig }
+		currently_enacting_law = {
+			add_amendment = {
+				type = amendment_worker_board_seats
+				sponsor = scope:unions_ig
+				cooldown = 120
+			}
+		}
+		add_enactment_modifier = {
+			name = amendment_compromise_modifier
+		}
+		add_radicals = {
+			value = small_radicals
+			pop_type = capitalists
+		}
+		add_loyalists = {
+			value = very_small_radicals
+			strata = lower
+		}
+	}
+
+	option = { # The board stays the owners'
+		name = extra_law_events.93.b
+		default_option = yes
+		add_enactment_modifier = {
+			name = amendment_purist_modifier
+		}
+		scope:unions_ig ?= {
+			add_modifier = { name = ig_approval_negative_modifier days = normal_modifier_time is_decaying = yes }
+		}
+		add_loyalists = {
+			value = very_small_radicals
+			pop_type = capitalists
+		}
+	}
+}
+
+# ======================================================================
 #  94 – Five Years at the Same Address  (Citizenship – Amendment)
 #  The scripted way in for amendment_naturalization_by_residence: the
 #  Intelligentsia (or the Trade Unions) ask that the new citizenship law
