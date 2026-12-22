@@ -5006,32 +5006,6 @@ te_fix_inconsistent_laws = {
 		}
 	}
 
-	# Active: law_national_quotas  ->  detect violation, cascade replacements
-	if = {
-		limit = {
-			has_law = law_type:law_national_quotas
-			OR = {
-				has_law = law_type:law_sakoku
-			}
-		}
-		if = {
-			limit = {
-				NOR = {
-					has_law = law_type:law_sakoku
-				}
-			}
-			set_variable = te_law_sweep_replacing
-			activate_law = law_type:law_migration_controls
-			remove_variable = te_law_sweep_replacing
-		}
-		else_if = {
-			limit = { always = yes }
-			set_variable = te_law_sweep_replacing
-			activate_law = law_type:law_closed_borders
-			remove_variable = te_law_sweep_replacing
-		}
-	}
-
 	# Active: law_guest_workers  ->  detect violation, cascade replacements
 	if = {
 		limit = {
@@ -5168,6 +5142,32 @@ te_fix_inconsistent_laws = {
 		}
 	}
 
+	# Active: law_national_quotas  ->  detect violation, cascade replacements
+	if = {
+		limit = {
+			has_law = law_type:law_national_quotas
+			OR = {
+				has_law = law_type:law_sakoku
+			}
+		}
+		if = {
+			limit = {
+				NOR = {
+					has_law = law_type:law_sakoku
+				}
+			}
+			set_variable = te_law_sweep_replacing
+			activate_law = law_type:law_migration_controls
+			remove_variable = te_law_sweep_replacing
+		}
+		else_if = {
+			limit = { always = yes }
+			set_variable = te_law_sweep_replacing
+			activate_law = law_type:law_closed_borders
+			remove_variable = te_law_sweep_replacing
+		}
+	}
+
 	# ---- lawgroup_labour_associations ----
 	# Active: law_guild_system  ->  detect violation, cascade replacements
 	if = {
@@ -5196,6 +5196,55 @@ te_fix_inconsistent_laws = {
 			}
 		}
 		if = {
+			limit = {
+				NOR = {
+					has_law = law_type:law_no_schools
+					has_law = law_type:law_terakoya
+				}
+				has_technology_researched = public_works_programs
+			}
+			set_variable = te_law_sweep_replacing
+			activate_law = law_type:law_compulsory_secondary_education
+			remove_variable = te_law_sweep_replacing
+		}
+		else_if = {
+			limit = {
+				has_technology_researched = labor_movement
+			}
+			set_variable = te_law_sweep_replacing
+			activate_law = law_type:law_restricted_child_labor
+			remove_variable = te_law_sweep_replacing
+		}
+		else_if = {
+			limit = { always = yes }
+			set_variable = te_law_sweep_replacing
+			activate_law = law_type:law_child_labor_allowed
+			remove_variable = te_law_sweep_replacing
+		}
+	}
+
+	# Active: law_compulsory_secondary_education  ->  detect violation, cascade replacements
+	if = {
+		limit = {
+			has_law = law_type:law_compulsory_secondary_education
+			OR = {
+				has_law = law_type:law_no_schools
+				has_law = law_type:law_terakoya
+			}
+		}
+		if = {
+			limit = {
+				NOR = {
+					has_law = law_type:law_no_schools
+					has_law = law_type:law_terakoya
+				}
+				has_technology_researched = human_rights
+			}
+			set_variable = te_law_sweep_replacing
+			activate_law = law_type:law_compulsory_primary_school
+			remove_variable = te_law_sweep_replacing
+		}
+		else_if = {
 			limit = {
 				has_technology_researched = labor_movement
 			}

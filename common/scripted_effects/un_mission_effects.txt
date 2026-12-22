@@ -86,8 +86,8 @@
 # Phase 7 (§0.12; the missions block is ledger 37-39, standing 45-47): ledger
 # 37 an electoral mission accomplished, 38 one failed, each naming its state;
 # standing 45 (the host: an election held under the observers), 46 (the host
-# did away with its elections while they watched). Ledger 39 and standing 47
-# are unused.
+# did away with its elections while they watched). Standing 47 (#546): a
+# mission we paid for by treaty accomplished its work. Ledger 39 is unused.
 # ============================================================================
 
 # ---- Opening and joining ------------------------------------------------------------
@@ -988,6 +988,60 @@ un_mission_outcome_succeeded = {
 				change_relations = { country = scope:un_msn_host_done value = 15 }
 			}
 			un_mission_post_succeeded_notice = yes
+		}
+	}
+	if = {
+		limit = { exists = var:un_msn_host }
+		un_mission_support_reward = yes
+	}
+}
+
+# A donor's UN Mission Support treaty (#546) enters into force: list the
+# mission it is bound to, and mark it new for a year.
+# Scope: country (the donor); expects scope:un_ms_bound
+un_mission_support_begin = {
+	if = {
+		limit = { NOT = { un_lobby_in_list = { LIST = un_ms_missions COUNTRY = scope:un_ms_bound } } }
+		add_to_variable_list = { name = un_ms_missions target = scope:un_ms_bound }
+		add_to_variable_list = { name = un_ms_new target = scope:un_ms_bound days = 365 }
+	}
+}
+
+# An accomplished mission's paying donors: standing and the host's thanks for
+# each that has paid for a year at least un_mission_support_award_share of
+# what the mission needed, and did not serve in it (a contributor has its own
+# reward). Paid once, at the end, never for signing.
+# Scope: mission container (scope:un_msn_closing); expects scope:un_msn_host_done
+un_mission_support_reward = {
+	save_scope_value_as = {
+		name = un_ms_award_floor
+		value = {
+			value = un_mission_funding_need
+			multiply = un_mission_support_award_share
+		}
+	}
+	scope:un_msn_host_done = {
+		every_scope_treaty = {
+			every_scope_article = {
+				limit = {
+					has_type = te_un_mission_support
+					exists = input_quantity
+					input_quantity >= scope:un_ms_award_floor
+					input_state ?= scope:un_msn_state_done
+				}
+				target_country = {
+					if = {
+						limit = {
+							un_lobby_in_list = { LIST = un_ms_missions COUNTRY = scope:un_msn_closing }
+							NOT = { un_lobby_in_list = { LIST = un_ms_new COUNTRY = scope:un_msn_closing } }
+							scope:un_msn_closing = { NOT = { un_mission_served_by = { WHO = PREV } } }
+						}
+						un_standing_gain = { AMOUNT = un_mission_support_standing REASON = 47 }
+						change_relations = { country = scope:un_msn_host_done value = 10 }
+						un_mission_post_succeeded_notice = yes
+					}
+				}
+			}
 		}
 	}
 }

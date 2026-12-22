@@ -1010,7 +1010,7 @@ types space_race_widget_types
 	type te_sr_sec_control = flowcontainer {
 		direction = vertical
 		ignoreinvisible = yes
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		spacing = 2
 
 		te_sr_section_header = {
@@ -1299,7 +1299,7 @@ types space_race_widget_types
 	type te_sr_sec_rivals = flowcontainer {
 		direction = vertical
 		ignoreinvisible = yes
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		spacing = 2
 
 		te_sr_section_header = {
@@ -1373,7 +1373,7 @@ types space_race_widget_types
 	### strip has it, since it reads JournalEntry (gotcha #35).
 	type te_sr_program_effects = flowcontainer {
 		using = te_own_country_only
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		direction = vertical
 		ignoreinvisible = yes
 
@@ -5135,7 +5135,6 @@ types space_race_widget_types
 	type te_sr_sec_colonies = flowcontainer {
 		direction = vertical
 		ignoreinvisible = yes
-		parentanchor = hcenter
 		minimumsize = { 520 -1 }
 		spacing = 2
 		visible = "[JournalEntry.IsActive]"
@@ -5820,7 +5819,6 @@ types space_race_widget_types
 	type te_sr_sec_colonies_brief = flowcontainer {
 		direction = vertical
 		ignoreinvisible = yes
-		parentanchor = hcenter
 		minimumsize = { 520 -1 }
 		spacing = 2
 		visible = "[Not( Country.IsLocalPlayer )]"
@@ -6751,7 +6749,6 @@ types space_race_widget_types
 	type te_sr_sec_solar_system = flowcontainer {
 		direction = vertical
 		ignoreinvisible = yes
-		parentanchor = hcenter
 		minimumsize = { 520 -1 }
 		spacing = 2
 		visible = "[JournalEntry.IsActive]"
@@ -6991,7 +6988,6 @@ types space_race_widget_types
 	type te_sr_sec_colony_fleets = flowcontainer {
 		direction = vertical
 		ignoreinvisible = yes
-		parentanchor = hcenter
 		minimumsize = { 520 -1 }
 		spacing = 2
 		visible = "[JournalEntry.IsActive]"
@@ -7912,8 +7908,8 @@ types space_race_widget_types
 	### is always shown: the fleet's emblem and number, the world of where it is
 	### and its name (or "→ Mars" in transit), its drive (or its refit's months), the
 	### arrow that opens the Fleets window on it (te_sr_fleet_popup) and the button
-	### that rolls the card up or down (the flag sr_panel_fleet_<n>_closed, so
-	### a card starts open); rolled up, the head also gives its strength. In
+	### that rolls the card up or down (the flag sr_panel_fleet_<n>_open, so
+	### a card starts rolled up, #2053); rolled up, the head also gives its strength. In
 	### transit, a track under the head: the leg flown so far, the ship on it,
 	### and when it lands. The body, while the card is open: its ships by role
 	### (te_sr_fl_role_cell), then strength, propellant, supply and marines as
@@ -9684,6 +9680,63 @@ types space_race_widget_types
 					}
 				}
 			}
+			### When this fleet's marines board at Earth (sr_fleet_board_sgui).
+			flowcontainer = {
+				direction = horizontal
+				ignoreinvisible = yes
+				spacing = 4
+				margin = { 4 1 }
+
+				textbox = {
+					size = { 180 26 }
+					align = left|nobaseline
+					using = te_sr_fontsize_row
+					elide = right
+					text = "je_space_race_widget_ld_board"
+				}
+				widget = {
+					size = { 96 26 }
+
+					button = {
+						using = default_button_action
+						size = { 100% 100% }
+						block "ld_board_button" {}
+
+						textbox = {
+							parentanchor = center
+							align = center|nobaseline
+							autoresize = yes
+							max_width = 88
+							elide = right
+							using = te_sr_fontsize_row
+							text = "je_space_race_widget_ld_board_normal"
+							block "ld_board_0_visible" {}
+						}
+
+						textbox = {
+							parentanchor = center
+							align = center|nobaseline
+							autoresize = yes
+							max_width = 88
+							elide = right
+							using = te_sr_fontsize_row
+							text = "je_space_race_widget_ld_board_first"
+							block "ld_board_1_visible" {}
+						}
+
+						textbox = {
+							parentanchor = center
+							align = center|nobaseline
+							autoresize = yes
+							max_width = 88
+							elide = right
+							using = te_sr_fontsize_row
+							text = "je_space_race_widget_ld_board_last"
+							block "ld_board_2_visible" {}
+						}
+					}
+				}
+			}
 			### The heads, te_sr_land_row's widths.
 			flowcontainer = {
 				direction = horizontal
@@ -10943,7 +10996,6 @@ types space_race_widget_types
 	type te_sr_sec_space_command = flowcontainer {
 		direction = vertical
 		ignoreinvisible = yes
-		parentanchor = hcenter
 		minimumsize = { 520 -1 }
 		spacing = 2
 		visible = "[And( JournalEntry.IsActive, EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_colonies_full'), '(CFixedPoint)1' ) )]"
@@ -11415,11 +11467,10 @@ types space_race_widget_types
 	### fleet slots as cards, then every location's forces. Open by default; the
 	### flags are sr_panel_space_fleets_closed and, for Locations,
 	### sr_panel_locations_closed (sr_panel_fleets_closed is Colony Fleets'); each
-	### card has its own, sr_panel_fleet_<n>_closed, in its generated row.
+	### card has its own, sr_panel_fleet_<n>_open, in its generated row.
 	type te_sr_sec_space_fleets = flowcontainer {
 		direction = vertical
 		ignoreinvisible = yes
-		parentanchor = hcenter
 		minimumsize = { 520 -1 }
 		spacing = 2
 		visible = "[And( JournalEntry.IsActive, EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_colonies_full'), '(CFixedPoint)1' ) )]"
@@ -11462,25 +11513,34 @@ types space_race_widget_types
 			te_sr_fleet_rows = {}
 		}
 
-		te_sr_section_header = {
-			blockoverride "left_text" {
-				text = "je_space_race_widget_locations_header"
+		### Locations: its header and panel in a slot with no anchor, so they move
+		### down as the fleet rows above grow (gui_modding_guide.md gotcha #52, #2040).
+		flowcontainer = {
+			direction = vertical
+			ignoreinvisible = yes
+			minimumsize = { 520 -1 }
+			spacing = 2
+
+			te_sr_section_header = {
+				blockoverride "left_text" {
+					text = "je_space_race_widget_locations_header"
+				}
+				blockoverride "onclick" {
+					onclick = "[GetVariableSystem.Toggle('sr_panel_locations_closed')]"
+				}
+				blockoverride "onclick_showmore" {
+					visible = "[GetVariableSystem.Exists('sr_panel_locations_closed')]"
+				}
+				blockoverride "onclick_showless" {
+					visible = "[Not(GetVariableSystem.Exists('sr_panel_locations_closed'))]"
+				}
 			}
-			blockoverride "onclick" {
-				onclick = "[GetVariableSystem.Toggle('sr_panel_locations_closed')]"
-			}
-			blockoverride "onclick_showmore" {
-				visible = "[GetVariableSystem.Exists('sr_panel_locations_closed')]"
-			}
-			blockoverride "onclick_showless" {
+
+			te_sr_panel = {
 				visible = "[Not(GetVariableSystem.Exists('sr_panel_locations_closed'))]"
+
+				te_sr_location_cells = {}
 			}
-		}
-
-		te_sr_panel = {
-			visible = "[Not(GetVariableSystem.Exists('sr_panel_locations_closed'))]"
-
-			te_sr_location_cells = {}
 		}
 	}
 
@@ -13514,7 +13574,7 @@ types space_race_widget_types
 	type te_sr_sec_powers = flowcontainer {
 		direction = vertical
 		ignoreinvisible = yes
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		spacing = 2
 
 		te_sr_section_header = {
@@ -13602,7 +13662,7 @@ types space_race_widget_types
 	type te_sr_sec_orbit = flowcontainer {
 		direction = vertical
 		ignoreinvisible = yes
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		spacing = 2
 
 		te_sr_section_header = {
@@ -13888,14 +13948,23 @@ types space_race_widget_types
 			flowcontainer = {
 				name = "te_systems_window_space_race_summary"
 				visible = "[GetScriptedGui('te_window_space_race_tab_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"
-				parentanchor = hcenter
 				direction = vertical
 				ignoreinvisible = yes
-				spacing = 4
-				minimumsize = { 520 -1 }
+				minimumsize = { 554 -1 }
 
-				te_sr_sec_powers = {}
-				te_sr_sec_orbit = {}
+				### No anchor on the root, which flows under the milestones as they
+				### grow, as wide as their headers (gotcha #52, #2040); the sections'
+				### column is centered in it.
+				flowcontainer = {
+					parentanchor = hcenter
+					direction = vertical
+					ignoreinvisible = yes
+					spacing = 4
+					minimumsize = { 520 -1 }
+
+					te_sr_sec_powers = {}
+					te_sr_sec_orbit = {}
+				}
 			}
 		}
 	}
@@ -13947,7 +14016,6 @@ types space_race_widget_types
 
 			flowcontainer = {
 				visible = "[GetScriptedGui('te_window_space_race_tab_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"
-				parentanchor = hcenter
 				direction = vertical
 				ignoreinvisible = yes
 				spacing = 4
@@ -15417,7 +15485,6 @@ types space_race_widget_types
 	### which the status relays as its sr_debris and full screen empties.
 	type te_sr_solar_colonization_mission = flowcontainer {
 		direction = vertical
-		parentanchor = hcenter
 		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
 		spacing = 4
@@ -15497,7 +15564,6 @@ types space_race_widget_types
 	### Space Command and Space Fleets.
 	type te_sr_solar_colonization_fleets = flowcontainer {
 		direction = vertical
-		parentanchor = hcenter
 		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
 		spacing = 4
@@ -15511,7 +15577,6 @@ types space_race_widget_types
 	### solar_colonization's Colonies.
 	type te_sr_solar_colonization_colonies = flowcontainer {
 		direction = vertical
-		parentanchor = hcenter
 		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
 		spacing = 4
@@ -15523,7 +15588,6 @@ types space_race_widget_types
 	### solar_colonization's Solar System: the map and the worlds.
 	type te_sr_solar_colonization_system = flowcontainer {
 		direction = vertical
-		parentanchor = hcenter
 		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
 		spacing = 4

@@ -1,0 +1,271 @@
+﻿# Custom religion: the founding (te_custom_religion_effects.txt). Country scope.
+
+te_cr_origin_is = {
+	has_variable = te_cr_origin
+	var:te_cr_origin = $N$
+}
+
+te_cr_origin_is_one_of = {
+	has_variable = te_cr_origin
+	OR = {
+		var:te_cr_origin = $A1$
+		var:te_cr_origin = $A2$
+		var:te_cr_origin = $A3$
+	}
+}
+
+# From the commitment to the break: Readiness grows, whichever page is open.
+te_cr_preaching = {
+	has_variable = te_cr_committed
+	has_variable = te_cr_ready
+	has_variable = current_stage
+	OR = {
+		var:current_stage = 6
+		var:current_stage = 2
+		var:current_stage = 3
+		var:current_stage = 8
+	}
+}
+
+te_cr_settling = {
+	has_variable = current_stage
+	var:current_stage = 7
+	NOT = { has_variable = te_cr_result }
+}
+
+te_cr_has_prophet = {
+	any_scope_character = { has_variable = te_cr_prophet }
+}
+
+te_cr_tale_told = {
+	has_variable = te_cr_tale
+	has_variable = te_cr_origin
+	var:te_cr_tale = var:te_cr_origin
+}
+
+# What a prophet may ask for (te_cr_prophet_wishes), already so.
+te_cr_devout_govern = {
+	ig:ig_devout ?= { is_in_government = yes }
+}
+
+te_cr_law_binds_faith = {
+	OR = {
+		has_law = law_type:law_state_religion
+		has_law = law_type:law_theocracy
+	}
+}
+
+te_cr_promise_met = {
+	OR = {
+		AND = {
+			has_variable = te_cr_wish
+			var:te_cr_wish = 1
+			te_cr_devout_govern = yes
+		}
+		AND = {
+			has_variable = te_cr_wish
+			var:te_cr_wish = 2
+			te_cr_law_binds_faith = yes
+		}
+	}
+}
+
+# The tradition picked is the one the state religion belongs to. A state religion
+# of none of the first six traditions matches Custom.
+te_cr_tradition_matches = {
+	OR = {
+		AND = {
+			has_variable = custom_religion_christian_selected
+			te_cr_tradition_of_old_faith = { T = christian }
+		}
+		AND = {
+			has_variable = custom_religion_muslim_selected
+			te_cr_tradition_of_old_faith = { T = muslim }
+		}
+		AND = {
+			has_variable = custom_religion_judaism_selected
+			te_cr_tradition_of_old_faith = { T = jewish }
+		}
+		AND = {
+			has_variable = custom_religion_eastern_selected
+			te_cr_tradition_of_old_faith = { T = eastern }
+		}
+		AND = {
+			has_variable = custom_religion_animist_selected
+			te_cr_tradition_of_old_faith = { T = animist }
+		}
+		AND = {
+			has_variable = custom_religion_buddhist_selected
+			te_cr_tradition_of_old_faith = { T = buddhist }
+		}
+		AND = {
+			has_variable = custom_religion_custom_selected
+			te_cr_old_faith_of_no_tradition = yes
+		}
+	}
+}
+
+te_cr_tradition_of_old_faith = {
+	religion = { shares_heritage_trait_with_religion = rel:custom_religion_$T$ }
+}
+
+te_cr_old_faith_of_no_tradition = {
+	NOR = {
+		te_cr_tradition_of_old_faith = { T = christian }
+		te_cr_tradition_of_old_faith = { T = muslim }
+		te_cr_tradition_of_old_faith = { T = jewish }
+		te_cr_tradition_of_old_faith = { T = eastern }
+		te_cr_tradition_of_old_faith = { T = animist }
+		te_cr_tradition_of_old_faith = { T = buddhist }
+	}
+}
+
+# The tradition screen: every tradition but, for a reform inside the old church, any
+# other than its own.
+te_cr_tradition_open = {
+	OR = {
+		NOT = { te_cr_origin_is = { N = 4 } }
+		te_cr_tradition_of_old_faith = { T = $T$ }
+	}
+}
+
+te_cr_tradition_open_custom = {
+	OR = {
+		NOT = { te_cr_origin_is = { N = 4 } }
+		te_cr_old_faith_of_no_tradition = yes
+	}
+}
+
+# A reform's clergy hold another old ideology they could put forward.
+te_cr_clergy_hold_another = {
+	OR = {
+		AND = {
+			has_variable = te_cr_had_pious
+			NOT = { has_variable = te_cr_keep_pious }
+		}
+		AND = {
+			has_variable = te_cr_had_moralist
+			NOT = { has_variable = te_cr_keep_moralist }
+		}
+		AND = {
+			has_variable = te_cr_had_patriarchal
+			NOT = { has_variable = te_cr_keep_patriarchal }
+		}
+		AND = {
+			has_variable = te_cr_had_corporatist
+			NOT = { has_variable = te_cr_keep_corporatist }
+		}
+		AND = {
+			has_variable = te_cr_had_laissez_faire
+			NOT = { has_variable = te_cr_keep_laissez_faire }
+		}
+		AND = {
+			has_variable = te_cr_had_buddhist_moralist
+			NOT = { has_variable = te_cr_keep_buddhist_moralist }
+		}
+		AND = {
+			has_variable = te_cr_had_shinto_moralist
+			NOT = { has_variable = te_cr_keep_shinto_moralist }
+		}
+		AND = {
+			has_variable = te_cr_had_hindu_moralist
+			NOT = { has_variable = te_cr_keep_hindu_moralist }
+		}
+		AND = {
+			has_variable = te_cr_had_hindu_moralist_british_india
+			NOT = { has_variable = te_cr_keep_hindu_moralist_british_india }
+		}
+		AND = {
+			has_variable = te_cr_had_sikh_moralist
+			NOT = { has_variable = te_cr_keep_sikh_moralist }
+		}
+		AND = {
+			has_variable = te_cr_had_papal_moralist
+			NOT = { has_variable = te_cr_keep_papal_moralist }
+		}
+		AND = {
+			has_variable = te_cr_had_montenegrin_moralist
+			NOT = { has_variable = te_cr_keep_montenegrin_moralist }
+		}
+		AND = {
+			has_variable = te_cr_had_confucian
+			NOT = { has_variable = te_cr_keep_confucian }
+		}
+		AND = {
+			has_variable = te_cr_had_orthodox_patriarch
+			NOT = { has_variable = te_cr_keep_orthodox_patriarch }
+		}
+		AND = {
+			has_variable = te_cr_had_russian_patriarch
+			NOT = { has_variable = te_cr_keep_russian_patriarch }
+		}
+		AND = {
+			has_variable = te_cr_had_oriental_orthodox_patriarch
+			NOT = { has_variable = te_cr_keep_oriental_orthodox_patriarch }
+		}
+		AND = {
+			has_variable = te_cr_had_ibadi_shura
+			NOT = { has_variable = te_cr_keep_ibadi_shura }
+		}
+		AND = {
+			has_variable = te_cr_had_ibadi_imamate
+			NOT = { has_variable = te_cr_keep_ibadi_imamate }
+		}
+		AND = {
+			has_variable = te_cr_had_islamic_inheritance
+			NOT = { has_variable = te_cr_keep_islamic_inheritance }
+		}
+	}
+}
+
+# The faith the ruler founded is the state's, and that ruler still reigns.
+te_cr_founder_reigns = {
+	has_game_rule = custom_religions_allowed
+	te_cr_origin_is = { N = 1 }
+	has_variable = te_cr_broke
+	country_has_any_custom_religion = yes
+	exists = ruler
+	ruler = { has_variable = te_cr_founder }
+}
+
+te_cr_stands_settled = {
+	has_game_rule = custom_religions_allowed
+	country_has_any_custom_religion = yes
+	has_variable = te_cr_result
+	var:te_cr_result = $RESULT$
+}
+
+te_cr_property_is = {
+	has_variable = te_cr_property
+	var:te_cr_property = $N$
+}
+
+# Any country: it could speak for the old faith. scope:te_cr_old_faith_scope and ROOT,
+# the founder, are set.
+te_cr_can_protect = {
+	NOT = { this = ROOT }
+	NOT = { is_country_type = decentralized }
+	country_has_state_religion = scope:te_cr_old_faith_scope
+	OR = {
+		has_law = law_type:law_state_religion
+		has_law = law_type:law_theocracy
+	}
+}
+
+# The founder: its protector still exists and still keeps the old faith.
+te_cr_protector_stands = {
+	has_variable = te_cr_protector
+	has_variable = te_cr_old_faith
+	exists = var:te_cr_protector
+	var:te_cr_protector ?= { religion = ROOT.var:te_cr_old_faith }
+}
+
+te_cr_in_bloc_of_old_faith = {
+	is_in_power_bloc = yes
+	is_power_bloc_leader = no
+	has_variable = te_cr_old_faith
+	power_bloc ?= {
+		has_identity = identity:identity_religious
+		power_bloc_leader = { religion = ROOT.var:te_cr_old_faith }
+	}
+}

@@ -220,14 +220,24 @@ gm_state_ceremony_not_for_commission = {
 # ---- The AI (v2 §2.6) -----------------------------------------------------------
 # Country scope. The AI lets an opportunity pass below major power (five
 # levels are 5,000 construction, beyond a minor power's means within a few
-# years: owner, 2026-10-05), at war, in hard times, with more than a year of
-# government construction queued, or in debt.
+# years: owner, 2026-10-05), at war, in hard times, in debt, or with too much
+# government construction queued: in a market game, more than it can pay for,
+# with the monument's own levels, in the time the opportunity gives; in a direct
+# game, over a year by the engine's estimate, which knows nothing of the market
+# game's purchase (#2152).
 gm_com_ai_declines = {
 	OR = {
 		NOT = { country_rank >= rank_value:major_power }
 		is_at_war = yes
 		gm_country_hard_times = yes
-		construction_queue_government_duration >= 52
+		AND = {
+			te_free_market_construction_off = yes
+			construction_queue_government_duration >= 52
+		}
+		AND = {
+			te_free_market_construction_on = yes
+			gm_com_ai_build_weeks > gm_com_time_weeks
+		}
 		scaled_debt > 0
 	}
 }

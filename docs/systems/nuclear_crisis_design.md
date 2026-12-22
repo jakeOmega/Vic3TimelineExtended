@@ -222,7 +222,18 @@ rolled once. `nd_fire_incident` then picks the part the incident came from in
 proportion (`nd_incident_base_share`, `nd_incident_crisis_share`): the base
 part draws from every eligible family, the crisis part only from the
 misreadings (`nd_fire_incident_family = { CRISIS = yes }` zeroes the weapons
-accident). Integer two-stage rolls retain small peacetime
+accident).
+
+**Quiet weeks in a war (#1904).** Under an authority that leaves the decision to
+the government, the surcharge of a war outside a crisis can draw only the false
+warning, which came up to nine times a year. A warning that reaches the
+government in such a war now sets `nd_warning_quiet` for 70 days, during which
+the warning is not eligible, and the surcharge is zero if nothing else is. The
+AI's launch order weighs 3 more there, so the war-year risk holds: 10.8% in band 2
+and 19.1% in band 3 (8.7% and 19.3% before). Crises, and warnings the launch crews
+execute, are unchanged.
+
+Integer two-stage rolls retain small peacetime
 chances; above 100 per mille the roll uses a rounded whole percent.
 `nd_incident_permille` remains a monthly exposure equivalent for the UI
 bands, not another probability roll. `nd_refresh_risk_band` projects it weekly
@@ -287,13 +298,28 @@ exchange's response permission, and deferred assembly can answer during it.
 
 Every salvo resets both countries' seven-day quiet clocks, clears their votes
 and increments a mirrored revision; it also counts the launching side's
-salvos (`nd_exchange_salvos`). After seven quiet days the initial
-launcher's weekly update offers `.70` to both parties, including countries whose
-last warhead was used. Each event carries a saved numerical exchange ID and
-revision; every decision revalidates both and the quiet clock. Both must answer
-before resolution: two acceptances close without conventional war under a
-60-month bidirectional truce; either refusal asks for war with the refusing
-country as initiator (`nd_exchange_request_war`). Rule-off/orphan cleanup
+salvos (`nd_exchange_salvos`). After seven quiet days the initial launcher's
+weekly update opens a two-step vote (#761), whether or not either side has a
+warhead left. The launcher proposes in `.71`: full terms, a plain stand-down, or
+war. The victim then answers in `.70`, which names what was offered. Each event
+carries a saved numerical exchange ID and revision; every decision revalidates
+both and the quiet clock, so a salvo during either step voids it and clears the
+terms. A refusal at either step asks for war at once with the refusing country
+as initiator (`nd_exchange_request_war`). Two acceptances close without
+conventional war under a 60-month bidirectional truce. A proposal nobody answers
+within its month goes out as a plain stand-down.
+
+**Full terms** (`nd_exchange_terms` = 1 on the launcher) are carried out only when
+the victim accepts (`nd_exchange_honor_terms`): reparations through
+`te_pay_reparations_by_treaty`, launch authority back to Central Authorization
+whatever its tenure, and −10% prestige fading over five years
+(`nd_exchange_terms_accepted`). The sum is fixed when `.71` opens
+(`nd_exchange_reparations_value`): a tenth of the launcher's yearly income, half
+as much again for each struck state after the first (five at most), capped at a
+tenth of the victim's GDP, and zero if reparations already settled the strike.
+There is no counter-demand from the victim: it would be a third step.
+
+Rule-off/orphan cleanup
 removes the record. Peaceful settlement clears the temporary response licence;
 existing wars keep their ordinary wartime licence.
 
@@ -308,13 +334,16 @@ update closes it as `exchange_end_existing_war` if the war began elsewhere. Afte
 `nd_exchange_war_failed` to both. A pending war blocks further offers, and a
 salvo during it does not reopen the vote.
 
-**The AI's stand-down.** Accept: base 8, cautious +8, No First Use +4, the
-launcher +4, an enemy army half again ours +4. Refuse: base 1, aggressive +2,
-Warfighting +2, the victim +1, a victim that has not answered (no salvo of its
-own) +2 more, +1 per own state struck (`nd_exchange_states_struck`, up to 5), a
-victim with an army half again the launcher's +2. A neutral launcher accepts
-about 92% of the time; a neutral victim that absorbed three struck states
-without answering about 53%.
+**The AI's stand-down.** The victim's accept: base 8, cautious +8, No First Use
++4, full terms +10, an enemy army half again ours +4. Its refuse: base 1,
+aggressive +2, Warfighting +2, the victim +1, no salvo of its own +2 more, +1 per
+own state struck (`nd_exchange_states_struck`, up to 5), an army half again the
+launcher's +2. A neutral victim that absorbed three struck states without
+answering accepts a plain stand-down about 53% of the time and full terms about
+72%. The launcher offers full terms at base 4 (cautious +4, No First Use +2, three
+or more states struck +4, an enemy army half again ours +4, aggressive halves it,
+none in default), a plain stand-down at 8 (cautious +2) and war at 1 (aggressive
++2, Warfighting +2, +1 per own state struck).
 
 **The AI's readiness in an acute crisis** (`nd_ai_review_posture`) is High Alert
 only when its crisis opponent is at Heightened or higher, or its own forces
@@ -796,6 +825,7 @@ Built from the delivery spec's §4 (`docs/superpowers/specs/2026-11-20-nuclear-d
 - **The projects** (D4, D6). A project runs at the first device's rate: the ×10 of `nuclear_weapon_program_monthly_progress` applies to Warheads only, so 5 funding steps take 80 weeks (about 18½ months; the panel's months are calendar months, `nuclear_program_pulse_month_factor`), and aid, sabotage, inspections and The Bomb Has Been Used apply as to warheads. `nd_proj_icbms_available` (a programme, the first device, the `ICBMs` technology, not fielded) and `nd_proj_subs_available` (also `advanced_submarine_technology`, `guided_missiles` and a coastal state) print each missing requirement in its own `custom_tooltip`; both are on `test_nuclear_delivery.py`'s allowlist, since a project's prerequisite is knowledge. At 100, `nd_field_leg = { LEG }` sets `nd_icbms_fielded` / `nd_subs_fielded` to the year, returns the focus to Warheads with their slot loaded (the week's overflow is dropped), refreshes the hold, the reach, the upkeep cache and the main rival's figures, logs `TE_NUCLEAR: type=leg_fielded` and sends the notices.
 - **The holds** (D5). `nd_taboo_programme_should_be_held`'s ceiling half and `nuclear_program_ai_at_stockpile_cap` gain `nd_focus_is_warheads`, so every arsenal ceiling (our own, Nuclear Arms Limitation's, the UN ban's) and the AI's stockpile cap hold only a Warheads focus. A freeze, a crisis freeze, disarmament, dismantling and lost standing still hold a project.
 - **The legs follow the fielded variables** (D7, D8). `nd_fields_icbms` reads `nd_icbms_fielded`, and `nd_fields_missile_submarines` reads `nd_subs_fielded` and still asks for a coastal state, so a leg without a coast lapses and returns with one. Each keeps a bridge to its technology until the global flag `nd_delivery_migrated` is set, so a save's ICBM powers keep reach, Launch on Warning and the ICBM force until the migration runs. `nd_delivery_migrate` runs once, from the new `common/on_actions/nuclear_delivery_on_actions.txt` on the global `on_monthly_pulse` (rule-gated). It gives `nd_icbms_fielded` to every country with `ICBMs` and `nd_subs_fielded` to every one with `advanced_submarine_technology` and a coast, armed or not, except a country that gave its arsenal up and hasn't armed again (`nd_delivery_given_up`: renounced, or under the Nuclear Disarmament article). A migrated leg drops a project for it in focus. If any leg migrated it sets the headline flags, since the world already had the leg, and it logs `TE_NUCLEAR: type=delivery_migrated` with both counts. The phase 1 self-check `nd_icbm_force_sum` is unaffected: it waits on `nd_fields_icbms`, true on both sides of the migration.
+- **A treaty destroys the warheads over time** (#286). `nuclear_disarmament`'s entry into force calls `nd_treaty_disarm_begin`: the launchers, progress, funding and `nuclear_power` go at once, and the stock follows on a voluntary dismantling's schedule (12 to 36 months) in `nd_treaty_disarm_step`, from the country pulse because a disarmed country may not have the entry. `nd_is_armed` reads the treaty's `country_nuclear_disarmament_bool`, so no warhead can be used or counted meanwhile; the entry's weekly cleanup leaves the stock alone while `nd_treaty_disarm_left` stands. Inspections are the article's −5 legitimacy and a public estimate kept exact each month. If the treaty ends early, what is left is an arsenal again, and the next monthly pass books the breakout; the disarming side breaking it in the binding period also writes `un_dos_points_npt_breach`. The UN's own disarmament still takes the warheads at once.
 - **Removal and the authority fallback** (D10). `nd_delivery_remove_legs` removes both legs, the parked project slots and a project focus, loading the warheads' parked progress back to the bar; the Nuclear Disarmament article's `on_entry_into_force` (before it zeroes progress) and the end of a dismantling call it (owner call 9). `nd_authority_bind_check` is the one writer of the fallback: Launch on Warning or Automatic Retaliation without what it needs goes to Central through `nd_set_authority = { A = 1 DELEGATED = no AUTOMATIC = no }`, with `nd_authority_months` put back as it was, and a human gets `nd_authority_bound_by_delivery`. The removal calls it, and so does `nd_weekly_update`, as a backstop.
 - **Submarine upkeep** (D9). `nd_upkeep_units_submarines`, `nd_upkeep_size_factor` × 6 while `nd_fields_missile_submarines` (2.4–6 units, about 0.12–0.3% of GDP a year; owner call 11, to tune), is part of `nd_upkeep_units_fixed`, so every per-level preview counts it. The cap is the named value `nd_upkeep_units_cap`, raised from 40 to 46 (the sum of the parts), at all seven clamps; the ceiling stepper's previews take the submarines at their own size. The Upkeep row's hover names their part (`nd_upkeep_subs_line`).
 - **Custody and revolutions** (D13) need no code: the legs, the focus and the slots are country variables, so a revolution's winner keeps them, and warheads seized, annexed or handed on arrive without delivery (owner call 3). A test holds that nothing in the custody and civil-war files writes them.

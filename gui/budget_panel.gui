@@ -412,8 +412,8 @@ types budget
 								name = "tutorial_highlight_add_consumption_tax"
 								size = { 35 35 }
 								onclick = "[BudgetPanel.ToggleAddConsumptionTaxMenu(PdxGuiWidget.AccessSelf)]"
-								enabled = "[And( GetScriptedGui('te_tax_native_goods_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), BudgetPanel.CanTaxGoods )]"
-								tooltip = "[Concatenate( SelectLocalization( GetScriptedGui('te_tax_native_goods_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'te_tax_empty', 'te_tax_tt_native_locked_goods' ), Concatenate( SelectLocalization( GetScriptedGui('te_tax_native_goods_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'te_tax_empty', 'te_tt_break' ), SelectLocalization( BudgetPanel.CanTaxGoods, 'TAX_GOODS', 'NO_GOODS_TO_TAX' )  ) )]"
+								enabled = "[And( Not( GetMetaPlayer.IsObserver ), And( GetScriptedGui('te_tax_native_goods_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), BudgetPanel.CanTaxGoods ) )]"
+								tooltip = "[Concatenate( SelectLocalization( Not( And( Not( GetMetaPlayer.IsObserver ), Not( GetScriptedGui('te_tax_native_goods_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) ), 'te_tax_empty', 'te_tax_tt_native_locked_goods' ), Concatenate( SelectLocalization( Not( And( Not( GetMetaPlayer.IsObserver ), Not( GetScriptedGui('te_tax_native_goods_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) ), 'te_tax_empty', 'te_tt_break' ), SelectLocalization( BudgetPanel.CanTaxGoods, 'TAX_GOODS', 'NO_GOODS_TO_TAX' )  ) )]"
 							}
 						}
 
@@ -1929,13 +1929,13 @@ types budget
 
 		### Max tariffs
 		set_level_bar_item = {
-			tooltip = "[Concatenate( SelectLocalization( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'te_tax_empty', 'te_tax_tt_native_locked_tariff' ), Concatenate( SelectLocalization( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'te_tax_empty', 'te_tt_break' ), SelectLocalization(Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket), GetPlayer.GetExportTariffsDescMax(Goods.Self), 'NOT_PLAYER_MARKET_PRIORITY')  ) )]"
+			tooltip = "[Concatenate( SelectLocalization( Not( And( Not( GetMetaPlayer.IsObserver ), Not( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) ), 'te_tax_empty', 'te_tax_tt_native_locked_tariff' ), Concatenate( SelectLocalization( Not( And( Not( GetMetaPlayer.IsObserver ), Not( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) ), 'te_tax_empty', 'te_tt_break' ), SelectLocalization(Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket), GetPlayer.GetExportTariffsDescMax(Goods.Self), 'NOT_PLAYER_MARKET_PRIORITY')  ) )]"
 
 			blockoverride "button_texture" {
 				texture = "gfx/interface/icons/trade_icons/max_tariffs.dds"
 			}
 			blockoverride "click" {
-				enabled = "[And( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), And(IsValid( GetPlayer.SetExportTariffsMax(Goods.Self) ), Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket)) )]"
+				enabled = "[And( Not( GetMetaPlayer.IsObserver ), And( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), And(IsValid( GetPlayer.SetExportTariffsMax(Goods.Self) ), Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket)) ) )]"
 				onclick = "[Execute( GetPlayer.SetExportTariffsMax(Goods.Self) )]"
 				using = decrease_button_sound
 			}
@@ -1949,13 +1949,13 @@ types budget
 
 		### High tariffs
 		set_level_bar_item = {
-			tooltip = "[Concatenate( SelectLocalization( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'te_tax_empty', 'te_tax_tt_native_locked_tariff' ), Concatenate( SelectLocalization( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'te_tax_empty', 'te_tt_break' ), SelectLocalization(Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket), GetPlayer.GetExportTariffsDescHigh(Goods.Self), 'NOT_PLAYER_MARKET_PRIORITY')  ) )]"
+			tooltip = "[Concatenate( SelectLocalization( Not( And( Not( GetMetaPlayer.IsObserver ), Not( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) ), 'te_tax_empty', 'te_tax_tt_native_locked_tariff' ), Concatenate( SelectLocalization( Not( And( Not( GetMetaPlayer.IsObserver ), Not( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) ), 'te_tax_empty', 'te_tt_break' ), SelectLocalization(Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket), GetPlayer.GetExportTariffsDescHigh(Goods.Self), 'NOT_PLAYER_MARKET_PRIORITY')  ) )]"
 
 			blockoverride "button_texture" {
 				texture = "gfx/interface/icons/trade_icons/high_tariffs.dds"
 			}
 			blockoverride "click" {
-				enabled = "[And( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), And(IsValid( GetPlayer.SetExportTariffsHigh(Goods.Self) ), Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket)) )]"
+				enabled = "[And( Not( GetMetaPlayer.IsObserver ), And( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), And(IsValid( GetPlayer.SetExportTariffsHigh(Goods.Self) ), Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket)) ) )]"
 				onclick = "[Execute( GetPlayer.SetExportTariffsHigh(Goods.Self) )]"
 				using = decrease_button_sound
 			}
@@ -1969,13 +1969,13 @@ types budget
 
 		### Low tariffs
 		set_level_bar_item = {
-			tooltip = "[Concatenate( SelectLocalization( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'te_tax_empty', 'te_tax_tt_native_locked_tariff' ), Concatenate( SelectLocalization( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'te_tax_empty', 'te_tt_break' ), SelectLocalization(Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket), GetPlayer.GetExportTariffsDescLow(Goods.Self), 'NOT_PLAYER_MARKET_PRIORITY')  ) )]"
+			tooltip = "[Concatenate( SelectLocalization( Not( And( Not( GetMetaPlayer.IsObserver ), Not( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) ), 'te_tax_empty', 'te_tax_tt_native_locked_tariff' ), Concatenate( SelectLocalization( Not( And( Not( GetMetaPlayer.IsObserver ), Not( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) ), 'te_tax_empty', 'te_tt_break' ), SelectLocalization(Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket), GetPlayer.GetExportTariffsDescLow(Goods.Self), 'NOT_PLAYER_MARKET_PRIORITY')  ) )]"
 
 			blockoverride "button_texture" {
 				texture = "gfx/interface/icons/trade_icons/low_tariffs.dds"
 			}
 			blockoverride "click" {
-				enabled = "[And( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), And(IsValid( GetPlayer.SetExportTariffsLow(Goods.Self) ), Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket)) )]"
+				enabled = "[And( Not( GetMetaPlayer.IsObserver ), And( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), And(IsValid( GetPlayer.SetExportTariffsLow(Goods.Self) ), Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket)) ) )]"
 				onclick = "[Execute( GetPlayer.SetExportTariffsLow(Goods.Self) )]"
 				using = decrease_button_sound
 			}
@@ -1989,13 +1989,13 @@ types budget
 
 		### No tariffs
 		set_level_bar_item = {
-			tooltip = "[Concatenate( SelectLocalization( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'te_tax_empty', 'te_tax_tt_native_locked_tariff' ), Concatenate( SelectLocalization( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'te_tax_empty', 'te_tt_break' ), SelectLocalization(Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket), GetPlayer.GetExportTariffsDescNone(Goods.Self), 'NOT_PLAYER_MARKET_PRIORITY')  ) )]"
+			tooltip = "[Concatenate( SelectLocalization( Not( And( Not( GetMetaPlayer.IsObserver ), Not( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) ), 'te_tax_empty', 'te_tax_tt_native_locked_tariff' ), Concatenate( SelectLocalization( Not( And( Not( GetMetaPlayer.IsObserver ), Not( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) ), 'te_tax_empty', 'te_tt_break' ), SelectLocalization(Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket), GetPlayer.GetExportTariffsDescNone(Goods.Self), 'NOT_PLAYER_MARKET_PRIORITY')  ) )]"
 
 			blockoverride "button_texture" {
 				texture = "gfx/interface/icons/trade_icons/no_tariffs_no_subvention.dds"
 			}
 			blockoverride "click" {
-				enabled = "[And( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), And(IsValid( GetPlayer.SetExportTariffsNone(Goods.Self) ), Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket)) )]"
+				enabled = "[And( Not( GetMetaPlayer.IsObserver ), And( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), And(IsValid( GetPlayer.SetExportTariffsNone(Goods.Self) ), Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket)) ) )]"
 				onclick = "[Execute( GetPlayer.SetExportTariffsNone(Goods.Self) )]"
 				using = increase_button_sound
 			}
@@ -2009,13 +2009,13 @@ types budget
 
 		### Low subventions
 		set_level_bar_item = {
-			tooltip = "[Concatenate( SelectLocalization( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'te_tax_empty', 'te_tax_tt_native_locked_tariff' ), Concatenate( SelectLocalization( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'te_tax_empty', 'te_tt_break' ), SelectLocalization(Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket), GetPlayer.GetExportSubventionsDescLow(Goods.Self), 'NOT_PLAYER_MARKET_PRIORITY')  ) )]"
+			tooltip = "[Concatenate( SelectLocalization( Not( And( Not( GetMetaPlayer.IsObserver ), Not( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) ), 'te_tax_empty', 'te_tax_tt_native_locked_tariff' ), Concatenate( SelectLocalization( Not( And( Not( GetMetaPlayer.IsObserver ), Not( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) ), 'te_tax_empty', 'te_tt_break' ), SelectLocalization(Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket), GetPlayer.GetExportSubventionsDescLow(Goods.Self), 'NOT_PLAYER_MARKET_PRIORITY')  ) )]"
 
 			blockoverride "button_texture" {
 				texture = "gfx/interface/icons/trade_icons/low_subvention.dds"
 			}
 			blockoverride "click" {
-				enabled = "[And( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), And(IsValid( GetPlayer.SetExportSubventionsLow(Goods.Self) ), Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket)) )]"
+				enabled = "[And( Not( GetMetaPlayer.IsObserver ), And( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), And(IsValid( GetPlayer.SetExportSubventionsLow(Goods.Self) ), Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket)) ) )]"
 				onclick = "[Execute( GetPlayer.SetExportSubventionsLow(Goods.Self) )]"
 				using = increase_button_sound
 			}
@@ -2029,13 +2029,13 @@ types budget
 
 		### High subventions
 		set_level_bar_item = {
-			tooltip = "[Concatenate( SelectLocalization( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'te_tax_empty', 'te_tax_tt_native_locked_tariff' ), Concatenate( SelectLocalization( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'te_tax_empty', 'te_tt_break' ), SelectLocalization(Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket), GetPlayer.GetExportSubventionsDescHigh(Goods.Self), 'NOT_PLAYER_MARKET_PRIORITY')  ) )]"
+			tooltip = "[Concatenate( SelectLocalization( Not( And( Not( GetMetaPlayer.IsObserver ), Not( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) ), 'te_tax_empty', 'te_tax_tt_native_locked_tariff' ), Concatenate( SelectLocalization( Not( And( Not( GetMetaPlayer.IsObserver ), Not( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) ), 'te_tax_empty', 'te_tt_break' ), SelectLocalization(Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket), GetPlayer.GetExportSubventionsDescHigh(Goods.Self), 'NOT_PLAYER_MARKET_PRIORITY')  ) )]"
 
 			blockoverride "button_texture" {
 				texture = "gfx/interface/icons/trade_icons/high_subvention.dds"
 			}
 			blockoverride "click" {
-				enabled = "[And( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), And(IsValid( GetPlayer.SetExportSubventionsHigh(Goods.Self) ), Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket)) )]"
+				enabled = "[And( Not( GetMetaPlayer.IsObserver ), And( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), And(IsValid( GetPlayer.SetExportSubventionsHigh(Goods.Self) ), Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket)) ) )]"
 				onclick = "[Execute( GetPlayer.SetExportSubventionsHigh(Goods.Self) )]"
 				using = increase_button_sound
 			}
@@ -2050,13 +2050,13 @@ types budget
 
 		### Max subventions
 		set_level_bar_item = {
-			tooltip = "[Concatenate( SelectLocalization( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'te_tax_empty', 'te_tax_tt_native_locked_tariff' ), Concatenate( SelectLocalization( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'te_tax_empty', 'te_tt_break' ), SelectLocalization(Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket), GetPlayer.GetExportSubventionsDescMax(Goods.Self), 'NOT_PLAYER_MARKET_PRIORITY')  ) )]"
+			tooltip = "[Concatenate( SelectLocalization( Not( And( Not( GetMetaPlayer.IsObserver ), Not( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) ), 'te_tax_empty', 'te_tax_tt_native_locked_tariff' ), Concatenate( SelectLocalization( Not( And( Not( GetMetaPlayer.IsObserver ), Not( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) ), 'te_tax_empty', 'te_tt_break' ), SelectLocalization(Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket), GetPlayer.GetExportSubventionsDescMax(Goods.Self), 'NOT_PLAYER_MARKET_PRIORITY')  ) )]"
 
 			blockoverride "button_texture" {
 				texture = "gfx/interface/icons/trade_icons/max_subvention.dds"
 			}
 			blockoverride "click" {
-				enabled = "[And( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), And(IsValid( GetPlayer.SetExportSubventionsMax(Goods.Self) ), Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket)) )]"
+				enabled = "[And( Not( GetMetaPlayer.IsObserver ), And( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), And(IsValid( GetPlayer.SetExportSubventionsMax(Goods.Self) ), Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket)) ) )]"
 				onclick = "[Execute( GetPlayer.SetExportSubventionsMax(Goods.Self) )]"
 				using = increase_button_sound
 			}
@@ -2075,13 +2075,13 @@ types budget
 
 		### Max tariffs
 		set_level_bar_item = {
-			tooltip = "[Concatenate( SelectLocalization( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'te_tax_empty', 'te_tax_tt_native_locked_tariff' ), Concatenate( SelectLocalization( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'te_tax_empty', 'te_tt_break' ), SelectLocalization(Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket), GetPlayer.GetImportTariffsDescMax(Goods.Self), 'NOT_PLAYER_MARKET_PRIORITY')  ) )]"
+			tooltip = "[Concatenate( SelectLocalization( Not( And( Not( GetMetaPlayer.IsObserver ), Not( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) ), 'te_tax_empty', 'te_tax_tt_native_locked_tariff' ), Concatenate( SelectLocalization( Not( And( Not( GetMetaPlayer.IsObserver ), Not( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) ), 'te_tax_empty', 'te_tt_break' ), SelectLocalization(Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket), GetPlayer.GetImportTariffsDescMax(Goods.Self), 'NOT_PLAYER_MARKET_PRIORITY')  ) )]"
 
 			blockoverride "button_texture" {
 				texture = "gfx/interface/icons/trade_icons/max_tariffs.dds"
 			}
 			blockoverride "click" {
-				enabled = "[And( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), And(IsValid( GetPlayer.SetImportTariffsMax(Goods.Self) ), Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket)) )]"
+				enabled = "[And( Not( GetMetaPlayer.IsObserver ), And( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), And(IsValid( GetPlayer.SetImportTariffsMax(Goods.Self) ), Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket)) ) )]"
 				onclick = "[Execute( GetPlayer.SetImportTariffsMax(Goods.Self) )]"
 				using = decrease_button_sound
 			}
@@ -2095,13 +2095,13 @@ types budget
 
 		### High tariffs
 		set_level_bar_item = {
-			tooltip = "[Concatenate( SelectLocalization( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'te_tax_empty', 'te_tax_tt_native_locked_tariff' ), Concatenate( SelectLocalization( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'te_tax_empty', 'te_tt_break' ), SelectLocalization(Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket), GetPlayer.GetImportTariffsDescHigh(Goods.Self), 'NOT_PLAYER_MARKET_PRIORITY')  ) )]"
+			tooltip = "[Concatenate( SelectLocalization( Not( And( Not( GetMetaPlayer.IsObserver ), Not( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) ), 'te_tax_empty', 'te_tax_tt_native_locked_tariff' ), Concatenate( SelectLocalization( Not( And( Not( GetMetaPlayer.IsObserver ), Not( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) ), 'te_tax_empty', 'te_tt_break' ), SelectLocalization(Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket), GetPlayer.GetImportTariffsDescHigh(Goods.Self), 'NOT_PLAYER_MARKET_PRIORITY')  ) )]"
 
 			blockoverride "button_texture" {
 				texture = "gfx/interface/icons/trade_icons/high_tariffs.dds"
 			}
 			blockoverride "click" {
-				enabled = "[And( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), And(IsValid( GetPlayer.SetImportTariffsHigh(Goods.Self) ), Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket)) )]"
+				enabled = "[And( Not( GetMetaPlayer.IsObserver ), And( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), And(IsValid( GetPlayer.SetImportTariffsHigh(Goods.Self) ), Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket)) ) )]"
 				onclick = "[Execute( GetPlayer.SetImportTariffsHigh(Goods.Self) )]"
 				using = decrease_button_sound
 			}
@@ -2115,13 +2115,13 @@ types budget
 
 		### Low tariffs
 		set_level_bar_item = {
-			tooltip = "[Concatenate( SelectLocalization( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'te_tax_empty', 'te_tax_tt_native_locked_tariff' ), Concatenate( SelectLocalization( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'te_tax_empty', 'te_tt_break' ), SelectLocalization(Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket), GetPlayer.GetImportTariffsDescLow(Goods.Self), 'NOT_PLAYER_MARKET_PRIORITY')  ) )]"
+			tooltip = "[Concatenate( SelectLocalization( Not( And( Not( GetMetaPlayer.IsObserver ), Not( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) ), 'te_tax_empty', 'te_tax_tt_native_locked_tariff' ), Concatenate( SelectLocalization( Not( And( Not( GetMetaPlayer.IsObserver ), Not( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) ), 'te_tax_empty', 'te_tt_break' ), SelectLocalization(Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket), GetPlayer.GetImportTariffsDescLow(Goods.Self), 'NOT_PLAYER_MARKET_PRIORITY')  ) )]"
 
 			blockoverride "button_texture" {
 				texture = "gfx/interface/icons/trade_icons/low_tariffs.dds"
 			}
 			blockoverride "click" {
-				enabled = "[And( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), And(IsValid( GetPlayer.SetImportTariffsLow(Goods.Self) ), Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket)) )]"
+				enabled = "[And( Not( GetMetaPlayer.IsObserver ), And( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), And(IsValid( GetPlayer.SetImportTariffsLow(Goods.Self) ), Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket)) ) )]"
 				onclick = "[Execute( GetPlayer.SetImportTariffsLow(Goods.Self) )]"
 				using = decrease_button_sound
 			}
@@ -2135,13 +2135,13 @@ types budget
 
 		### No tariffs
 		set_level_bar_item = {
-			tooltip = "[Concatenate( SelectLocalization( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'te_tax_empty', 'te_tax_tt_native_locked_tariff' ), Concatenate( SelectLocalization( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'te_tax_empty', 'te_tt_break' ), SelectLocalization(Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket), GetPlayer.GetImportTariffsDescNone(Goods.Self), 'NOT_PLAYER_MARKET_PRIORITY')  ) )]"
+			tooltip = "[Concatenate( SelectLocalization( Not( And( Not( GetMetaPlayer.IsObserver ), Not( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) ), 'te_tax_empty', 'te_tax_tt_native_locked_tariff' ), Concatenate( SelectLocalization( Not( And( Not( GetMetaPlayer.IsObserver ), Not( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) ), 'te_tax_empty', 'te_tt_break' ), SelectLocalization(Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket), GetPlayer.GetImportTariffsDescNone(Goods.Self), 'NOT_PLAYER_MARKET_PRIORITY')  ) )]"
 
 			blockoverride "button_texture" {
 				texture = "gfx/interface/icons/trade_icons/no_tariffs_no_subvention.dds"
 			}
 			blockoverride "click" {
-				enabled = "[And( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), And(IsValid( GetPlayer.SetImportTariffsNone(Goods.Self) ), Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket)) )]"
+				enabled = "[And( Not( GetMetaPlayer.IsObserver ), And( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), And(IsValid( GetPlayer.SetImportTariffsNone(Goods.Self) ), Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket)) ) )]"
 				onclick = "[Execute( GetPlayer.SetImportTariffsNone(Goods.Self) )]"
 				using = increase_button_sound
 			}
@@ -2155,13 +2155,13 @@ types budget
 
 		### Low subventions
 		set_level_bar_item = {
-			tooltip = "[Concatenate( SelectLocalization( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'te_tax_empty', 'te_tax_tt_native_locked_tariff' ), Concatenate( SelectLocalization( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'te_tax_empty', 'te_tt_break' ), SelectLocalization(Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket), GetPlayer.GetImportSubventionsDescLow(Goods.Self), 'NOT_PLAYER_MARKET_PRIORITY')  ) )]"
+			tooltip = "[Concatenate( SelectLocalization( Not( And( Not( GetMetaPlayer.IsObserver ), Not( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) ), 'te_tax_empty', 'te_tax_tt_native_locked_tariff' ), Concatenate( SelectLocalization( Not( And( Not( GetMetaPlayer.IsObserver ), Not( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) ), 'te_tax_empty', 'te_tt_break' ), SelectLocalization(Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket), GetPlayer.GetImportSubventionsDescLow(Goods.Self), 'NOT_PLAYER_MARKET_PRIORITY')  ) )]"
 
 			blockoverride "button_texture" {
 				texture = "gfx/interface/icons/trade_icons/low_subvention.dds"
 			}
 			blockoverride "click" {
-				enabled = "[And( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), And(IsValid( GetPlayer.SetImportSubventionsLow(Goods.Self) ), Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket)) )]"
+				enabled = "[And( Not( GetMetaPlayer.IsObserver ), And( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), And(IsValid( GetPlayer.SetImportSubventionsLow(Goods.Self) ), Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket)) ) )]"
 				onclick = "[Execute( GetPlayer.SetImportSubventionsLow(Goods.Self) )]"
 				using = increase_button_sound
 			}
@@ -2175,13 +2175,13 @@ types budget
 
 		### High subventions
 		set_level_bar_item = {
-			tooltip = "[Concatenate( SelectLocalization( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'te_tax_empty', 'te_tax_tt_native_locked_tariff' ), Concatenate( SelectLocalization( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'te_tax_empty', 'te_tt_break' ), SelectLocalization(Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket), GetPlayer.GetImportSubventionsDescHigh(Goods.Self), 'NOT_PLAYER_MARKET_PRIORITY')  ) )]"
+			tooltip = "[Concatenate( SelectLocalization( Not( And( Not( GetMetaPlayer.IsObserver ), Not( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) ), 'te_tax_empty', 'te_tax_tt_native_locked_tariff' ), Concatenate( SelectLocalization( Not( And( Not( GetMetaPlayer.IsObserver ), Not( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) ), 'te_tax_empty', 'te_tt_break' ), SelectLocalization(Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket), GetPlayer.GetImportSubventionsDescHigh(Goods.Self), 'NOT_PLAYER_MARKET_PRIORITY')  ) )]"
 
 			blockoverride "button_texture" {
 				texture = "gfx/interface/icons/trade_icons/high_subvention.dds"
 			}
 			blockoverride "click" {
-				enabled = "[And( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), And(IsValid( GetPlayer.SetImportSubventionsHigh(Goods.Self) ), Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket)) )]"
+				enabled = "[And( Not( GetMetaPlayer.IsObserver ), And( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), And(IsValid( GetPlayer.SetImportSubventionsHigh(Goods.Self) ), Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket)) ) )]"
 				onclick = "[Execute( GetPlayer.SetImportSubventionsHigh(Goods.Self) )]"
 				using = increase_button_sound
 			}
@@ -2196,13 +2196,13 @@ types budget
 
 		### Max subventions
 		set_level_bar_item = {
-			tooltip = "[Concatenate( SelectLocalization( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'te_tax_empty', 'te_tax_tt_native_locked_tariff' ), Concatenate( SelectLocalization( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'te_tax_empty', 'te_tt_break' ), SelectLocalization(Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket), GetPlayer.GetImportSubventionsDescMax(Goods.Self), 'NOT_PLAYER_MARKET_PRIORITY')  ) )]"
+			tooltip = "[Concatenate( SelectLocalization( Not( And( Not( GetMetaPlayer.IsObserver ), Not( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) ), 'te_tax_empty', 'te_tax_tt_native_locked_tariff' ), Concatenate( SelectLocalization( Not( And( Not( GetMetaPlayer.IsObserver ), Not( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) ), 'te_tax_empty', 'te_tt_break' ), SelectLocalization(Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket), GetPlayer.GetImportSubventionsDescMax(Goods.Self), 'NOT_PLAYER_MARKET_PRIORITY')  ) )]"
 
 			blockoverride "button_texture" {
 				texture = "gfx/interface/icons/trade_icons/max_subvention.dds"
 			}
 			blockoverride "click" {
-				enabled = "[And( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), And(IsValid( GetPlayer.SetImportSubventionsMax(Goods.Self) ), Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket)) )]"
+				enabled = "[And( Not( GetMetaPlayer.IsObserver ), And( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), And(IsValid( GetPlayer.SetImportSubventionsMax(Goods.Self) ), Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket)) ) )]"
 				onclick = "[Execute( GetPlayer.SetImportSubventionsMax(Goods.Self) )]"
 				using = increase_button_sound
 			}
@@ -2229,7 +2229,7 @@ types budget
 			block "visibility_1" {}
 
 			block "tooltip_1" {
-				tooltip = "[Concatenate( SelectLocalization( GetScriptedGui('te_tax_native_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'te_tax_empty', 'te_tax_tt_native_locked_level' ), Concatenate( SelectLocalization( GetScriptedGui('te_tax_native_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'te_tax_empty', 'te_tt_break' ), GetPlayer.GetTaxLevelDescVeryLow  ) )]"
+				tooltip = "[Concatenate( SelectLocalization( Not( And( Not( GetMetaPlayer.IsObserver ), Not( GetScriptedGui('te_tax_native_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) ), 'te_tax_empty', 'te_tax_tt_native_locked_level' ), Concatenate( SelectLocalization( Not( And( Not( GetMetaPlayer.IsObserver ), Not( GetScriptedGui('te_tax_native_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) ), 'te_tax_empty', 'te_tt_break' ), GetPlayer.GetTaxLevelDescVeryLow  ) )]"
 			}
 
 			blockoverride "button_texture" {
@@ -2245,7 +2245,7 @@ types budget
 
 				block "button_1_click" {
 					onclick = "[Execute(GetPlayer.SetTaxLevelVeryLow)]"
-					enabled = "[And( GetScriptedGui('te_tax_native_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetPlayer.HasAnyTaxes )]"
+					enabled = "[And( Not( GetMetaPlayer.IsObserver ), And( GetScriptedGui('te_tax_native_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetPlayer.HasAnyTaxes ) )]"
 				}
 			}
 
@@ -2263,7 +2263,7 @@ types budget
 			block "visibility_2" {}
 
 			block "tooltip_2" {
-				tooltip = "[Concatenate( SelectLocalization( GetScriptedGui('te_tax_native_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'te_tax_empty', 'te_tax_tt_native_locked_level' ), Concatenate( SelectLocalization( GetScriptedGui('te_tax_native_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'te_tax_empty', 'te_tt_break' ), GetPlayer.GetTaxLevelDescLow  ) )]"
+				tooltip = "[Concatenate( SelectLocalization( Not( And( Not( GetMetaPlayer.IsObserver ), Not( GetScriptedGui('te_tax_native_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) ), 'te_tax_empty', 'te_tax_tt_native_locked_level' ), Concatenate( SelectLocalization( Not( And( Not( GetMetaPlayer.IsObserver ), Not( GetScriptedGui('te_tax_native_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) ), 'te_tax_empty', 'te_tt_break' ), GetPlayer.GetTaxLevelDescLow  ) )]"
 			}
 
 			blockoverride "button_texture" {
@@ -2279,7 +2279,7 @@ types budget
 
 				block "button_2_click" {
 					onclick = "[Execute(GetPlayer.SetTaxLevelLow)]"
-					enabled = "[And( GetScriptedGui('te_tax_native_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetPlayer.HasAnyTaxes )]"
+					enabled = "[And( Not( GetMetaPlayer.IsObserver ), And( GetScriptedGui('te_tax_native_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetPlayer.HasAnyTaxes ) )]"
 				}
 			}
 
@@ -2296,7 +2296,7 @@ types budget
 			block "visibility_3" {}
 
 			block "tooltip_3" {
-				tooltip = "[Concatenate( SelectLocalization( GetScriptedGui('te_tax_native_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'te_tax_empty', 'te_tax_tt_native_locked_level' ), Concatenate( SelectLocalization( GetScriptedGui('te_tax_native_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'te_tax_empty', 'te_tt_break' ), GetPlayer.GetTaxLevelDescMedium  ) )]"
+				tooltip = "[Concatenate( SelectLocalization( Not( And( Not( GetMetaPlayer.IsObserver ), Not( GetScriptedGui('te_tax_native_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) ), 'te_tax_empty', 'te_tax_tt_native_locked_level' ), Concatenate( SelectLocalization( Not( And( Not( GetMetaPlayer.IsObserver ), Not( GetScriptedGui('te_tax_native_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) ), 'te_tax_empty', 'te_tt_break' ), GetPlayer.GetTaxLevelDescMedium  ) )]"
 			}
 
 			blockoverride "button_texture" {
@@ -2312,7 +2312,7 @@ types budget
 
 				block "button_3_click" {
 					onclick = "[Execute(GetPlayer.SetTaxLevelMedium)]"
-					enabled = "[And( GetScriptedGui('te_tax_native_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetPlayer.HasAnyTaxes )]"
+					enabled = "[And( Not( GetMetaPlayer.IsObserver ), And( GetScriptedGui('te_tax_native_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetPlayer.HasAnyTaxes ) )]"
 				}
 			}
 
@@ -2329,7 +2329,7 @@ types budget
 			block "visibility_4" {}
 
 			block "tooltip_4" {
-				tooltip = "[Concatenate( SelectLocalization( GetScriptedGui('te_tax_native_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'te_tax_empty', 'te_tax_tt_native_locked_level' ), Concatenate( SelectLocalization( GetScriptedGui('te_tax_native_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'te_tax_empty', 'te_tt_break' ), GetPlayer.GetTaxLevelDescHigh  ) )]"
+				tooltip = "[Concatenate( SelectLocalization( Not( And( Not( GetMetaPlayer.IsObserver ), Not( GetScriptedGui('te_tax_native_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) ), 'te_tax_empty', 'te_tax_tt_native_locked_level' ), Concatenate( SelectLocalization( Not( And( Not( GetMetaPlayer.IsObserver ), Not( GetScriptedGui('te_tax_native_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) ), 'te_tax_empty', 'te_tt_break' ), GetPlayer.GetTaxLevelDescHigh  ) )]"
 			}
 
 			blockoverride "button_texture" {
@@ -2345,7 +2345,7 @@ types budget
 
 				block "button_4_click" {
 					onclick = "[Execute(GetPlayer.SetTaxLevelHigh)]"
-					enabled = "[And( GetScriptedGui('te_tax_native_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetPlayer.HasAnyTaxes )]"
+					enabled = "[And( Not( GetMetaPlayer.IsObserver ), And( GetScriptedGui('te_tax_native_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetPlayer.HasAnyTaxes ) )]"
 				}
 			}
 
@@ -2362,7 +2362,7 @@ types budget
 			block "visibility_5" {}
 
 			block "tooltip_5" {
-				tooltip = "[Concatenate( SelectLocalization( GetScriptedGui('te_tax_native_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'te_tax_empty', 'te_tax_tt_native_locked_level' ), Concatenate( SelectLocalization( GetScriptedGui('te_tax_native_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'te_tax_empty', 'te_tt_break' ), GetPlayer.GetTaxLevelDescVeryHigh  ) )]"
+				tooltip = "[Concatenate( SelectLocalization( Not( And( Not( GetMetaPlayer.IsObserver ), Not( GetScriptedGui('te_tax_native_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) ), 'te_tax_empty', 'te_tax_tt_native_locked_level' ), Concatenate( SelectLocalization( Not( And( Not( GetMetaPlayer.IsObserver ), Not( GetScriptedGui('te_tax_native_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) ), 'te_tax_empty', 'te_tt_break' ), GetPlayer.GetTaxLevelDescVeryHigh  ) )]"
 			}
 
 			blockoverride "button_texture" {
@@ -2378,7 +2378,7 @@ types budget
 
 				block "button_5_click" {
 					onclick = "[Execute(GetPlayer.SetTaxLevelVeryHigh)]"
-					enabled = "[And( GetScriptedGui('te_tax_native_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetPlayer.HasAnyTaxes )]"
+					enabled = "[And( Not( GetMetaPlayer.IsObserver ), And( GetScriptedGui('te_tax_native_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetPlayer.HasAnyTaxes ) )]"
 				}
 			}
 

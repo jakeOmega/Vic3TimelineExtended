@@ -788,6 +788,23 @@ nd_taboo_dismantle_months_value = {
 	max = nd_taboo_dismantle_max_months
 }
 
+# Warheads destroyed this month under a Nuclear Disarmament treaty
+# (nd_treaty_disarm_step): an even share of what is left, rounded up, and never
+# more than there are.
+nd_treaty_disarm_this_month_value = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = nd_treaty_disarm_left
+			var:nd_treaty_disarm_left > 0
+		}
+		value = nd_stockpile
+		divide = var:nd_treaty_disarm_left
+		ceiling = yes
+		max = nd_stockpile
+	}
+}
+
 # The whole schedule's length: nd_taboo_dismantle_months_value's formula on
 # the stock dismantling began with, so it holds steady while the stock falls.
 nd_taboo_dismantle_total_months_value = {

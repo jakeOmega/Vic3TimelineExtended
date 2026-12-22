@@ -47,6 +47,13 @@ LIVE = {
     "archaeological_concession": "gm_arch_state_conceded_to",
     "excavation_permit": "gm_arch_state_conceded_to",
 }
+
+# UN Mission Support (#546) reads its state live too: the mission's strength
+# sums the articles in force (un_mission_funding_weekly), and what it writes is
+# the donor's list of missions, never the state.
+LIVE_SUMS = {
+    "te_un_mission_support": ("un_mission_values.txt", "un_mission_funding_weekly"),
+}
 LIVE_TRIGGERS = os.path.join(REPO, "common", "scripted_triggers", "gm_archaeology_triggers.txt")
 
 # article -> (apply effect, clear effect, the variable the sync gates on)
@@ -113,7 +120,7 @@ class StateInputArticleRoster(unittest.TestCase):
             and re.search(r"\bstate\b", _body(body, "required_inputs"))
         }
         self.assertEqual(
-            state_input, set(ARTICLES) | set(ONE_SHOT) | set(LIVE),
+            state_input, set(ARTICLES) | set(ONE_SHOT) | set(LIVE) | set(LIVE_SUMS),
             "a treaty article with a state input must get an apply/clear pair and "
             "a branch in te_sync_state_treaty_articles and te_restore_state_treaty_articles",
         )
@@ -145,6 +152,18 @@ class StateInputArticleRoster(unittest.TestCase):
                 self.assertIn("any_scope_treaty = { any_scope_article = { has_type = $ARTICLE$", body)
                 self.assertIn("source_country = scope:gm_arch_cs_host input_state = scope:gm_arch_cs_state", body)
                 self.assertIn(f"ARTICLE = {name}", _read(LIVE_TRIGGERS))
+
+
+    def test_a_live_sum_reads_the_articles_in_force(self):
+        articles = _article_texts()
+        for name, (path, value) in LIVE_SUMS.items():
+            with self.subTest(article=name):
+                force = _body(articles[name], "on_entry_into_force")
+                self.assertFalse(_modifiers_added(force))
+                self.assertNotIn("set_variable", force)
+                body = _top_level(_read(os.path.join(REPO, "common", "script_values", path)), value)
+                self.assertIn(f"has_type = {name}", body)
+                self.assertIn("every_scope_treaty", body)
 
 
 class ArticleHooksUseTheHelpers(unittest.TestCase):

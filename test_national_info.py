@@ -338,8 +338,7 @@ class SelectionTest(unittest.TestCase):
 
 class StripTest(unittest.TestCase):
     """te_ni_strips: Pops, then each public tab in NI_ORDER, five a strip, at
-    the narrow strip width, a short last strip narrowed so its tabs are a full
-    strip's width; every gate on the window's Country."""
+    a full strip's tab width; every gate on the window's Country."""
 
     @classmethod
     def setUpClass(cls):
@@ -347,32 +346,42 @@ class StripTest(unittest.TestCase):
         cls.strips = _type_body(cls.text, "te_ni_strips")
 
     def _strip_keys(self, strips):
-        out = []
-        for m in re.finditer(r"\ttab_buttons = \{", strips):
-            strip = _block_at(strips, m.start() + 1)
-            keys = [re.search(r"GetVariableSystem\.Set\('te_ni_tab', '(\w+)'\)", block).group(1)
-                    for block in re.findall(r'blockoverride "\w+_button_click" \{[^}]*\}', strip)]
-            out.append(keys)
-            width = gen.strip_width(len(keys), gen.NI_PER_STRIP)
-            self.assertEqual(strip.count(f"minimumsize = {{ {width} -1 }}"), 1)
-            self.assertEqual(strip.count(f"maximumsize = {{ {width} -1 }}"), 1)
+        """The tabs of each strip, the cells between a pair of dividers."""
+        out, names = [], [(name, text) for _, name, text in _children(strips) if name in ("te_tab_divider", "te_tab_cell")]
+        inside = False
+        for name, text in names:
+            if name == "te_tab_divider":
+                inside = not inside
+                if inside:
+                    out.append([])
+                continue
+            self.assertTrue(inside, "a cell between its strip's dividers")
+            out[-1].append(re.search(r"GetVariableSystem\.Set\('te_ni_tab', '(\w+)'\)", text).group(1))
+        self.assertFalse(inside)
         return out
 
-    def test_a_short_strips_tabs_are_as_wide_as_a_full_strips(self):
-        """vanilla's tab_buttons shares its width, less its margin and end dividers, among the tabs it shows; a
-        strip of two at 540 drew each tab two and a half times a full strip's (2026-11-24, seen in game). The
-        width follows the tabs a strip lists, so it holds while each of them shows; a tab its game rule hides
-        still widens the others on its strip (#2039)."""
-        self.assertEqual(gen.strip_width(gen.NI_PER_STRIP, gen.NI_PER_STRIP), 540, "a full strip: the narrow width")
-        full = (540 - gen.STRIP_FRAME) / gen.NI_PER_STRIP
-        for n in range(1, gen.NI_PER_STRIP + 1):
-            with self.subTest(tabs=n):
-                self.assertLessEqual(abs((gen.strip_width(n, gen.NI_PER_STRIP) - gen.STRIP_FRAME) / n - full), 0.5)
-        with mock.patch.object(gen, "TABS", _every_candidate_public()):
-            strips = _type_body(_strip_comments(gen.render_ni()), "te_ni_strips")
-        widths = [int(w) for w in re.findall(r"minimumsize = \{ (\d+) -1 \}", strips)]
-        self.assertEqual(widths, [540, 540, gen.strip_width(4, gen.NI_PER_STRIP)])
-        self.assertEqual(widths[-1], 435)
+    def test_every_tab_is_one_width_whatever_shows(self):
+        """vanilla's tab_buttons shares its width among the tabs it shows, so a tab a game rule hides widened the
+        rest of its strip (#2039). Each tab is a widget of a fixed size, a full strip's tab width, that hides on
+        the tab's strip gate; vanilla's two halves fill it."""
+        self.assertEqual(gen.cell_width(gen.NI_PER_STRIP), 105)
+        self.assertNotIn("tab_buttons", self.strips)
+        cells = [text for _, name, text in _children(self.strips) if name == "te_tab_cell"]
+        self.assertEqual(len(cells), 1 + len(gen.ni_tabs()))
+        for t, cell in zip([None] + gen.ni_tabs(), cells):
+            with self.subTest(tab=t and t.key):
+                self.assertIn('blockoverride "cell_size" { size = { 105 44 } }', cell)
+                if t is None or t.strip is None:
+                    self.assertNotIn('"cell_shown"', cell)
+                else:
+                    self.assertIn('blockoverride "cell_shown" { visible = "[' + gen.rooted(t.strip, gen.COUNTRY_ROOT) + ']" }', cell)
+        body = _type_body(_strip_comments(_read(os.path.join(REPO, "gui", "te_system_tab_widgets.gui"))), "te_tab_cell")
+        self.assertEqual(body.count("size = { 100% 100% }"), 2)
+        for policy in ("layoutpolicy", "layoutstretchfactor", "minimumsize", "maximumsize"):
+            self.assertNotIn(policy, body)
+        # every block a cell fills is one the type has
+        for name in set(re.findall(r'blockoverride "(\w+)"', self.strips)):
+            self.assertIn(f'block "{name}" {{', body)
 
     def test_strips_of_five_in_order(self):
         keys = [gen.NI_FALLBACK] + [t.key for t in gen.ni_tabs()]
@@ -385,8 +394,8 @@ class StripTest(unittest.TestCase):
         self.assertEqual(sum(keys, []), gen.NI_ORDER)
         # centered: the strips between two expands, as the full-screen frame's
         top = [name for _, name, _ in _children(strips)]
-        self.assertEqual([n for n in top if n in ("expand", "tab_buttons")],
-                         ["expand", "tab_buttons", "tab_buttons", "tab_buttons", "expand"])
+        self.assertEqual((top[-1], top.count("expand")), ("expand", 2))
+        self.assertLess(top.index("expand"), top.index("te_tab_divider"))
 
     def test_no_player_read(self):
         self.assertNotIn("GetPlayer", _read(GENERATED))
@@ -401,7 +410,7 @@ class StripTest(unittest.TestCase):
                                                                          if t.key in gen.NI_ORDER])):
             for t in tabs:
                 with self.subTest(tab=t.key):
-                    slot = re.search(rf"\t\t\t### {t.key}\n(.*?)(?=\n\t\t\t###|\n\t\t\}})", text, re.S).group(1)
+                    slot = re.search(rf"\t\t### {t.key}\n(.*?\n\t\t\}})", text, re.S).group(1)
                     if t.open_ is None:
                         self.assertNotIn("enabled", slot, "always open")
                     else:
@@ -410,7 +419,7 @@ class StripTest(unittest.TestCase):
                     self.assertIn(f"using = te_ni_{t.key}_selected", slot)
                     self.assertIn(f"using = te_ni_{t.key}_unselected", slot)
                     self.assertEqual(slot.count(f'text = "{t.label}"'), 2)
-        pops = re.search(r"\t\t\t### pops\n(.*?)(?=\n\t\t\t###|\n\t\t\})", _read(GENERATED), re.S).group(1)
+        pops = re.search(r"\t\t### pops\n(.*?\n\t\t\})", _read(GENERATED), re.S).group(1)
         self.assertNotIn("enabled", pops, "Pops is always open")
         self.assertIn('tooltip = "te_pop_browser_tab_pops_tt"', pops)
         self.assertIn("using = te_ni_pops_selected", pops)
@@ -465,15 +474,15 @@ def _close_paren(text, open_paren):
 
 
 def _without_title(lines):
-    """A full-screen mount's lines less its title across the frame (the
+    """A full-screen mount's lines less what widens it to the frame (the
     window's own, spec § 7.1): the te_tab_header_size override, or the page's
-    title a body with no header gets."""
+    title a body with no header gets, and the foot's two slots."""
     out, skip = [], None
     for ln in lines:
         if skip is not None:
             skip = None if ln == skip else skip
             continue
-        m = re.match(rf'^(\t*)(?:blockoverride "{gen.TITLE_HOOK}" \{{|default_header = \{{)$', ln)
+        m = re.match(rf'^(\t*)(?:blockoverride "(?:{gen.TITLE_HOOK}|te_tab_foot_\w+)" \{{|default_header = \{{)$', ln)
         if m:
             skip = m.group(1) + "}"
             continue

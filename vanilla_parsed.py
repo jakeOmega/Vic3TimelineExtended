@@ -19,6 +19,11 @@ Layout (all JSON, pretty-printed so a vanilla bump diffs line by line):
         manifest.json                 version, parser fingerprint, per-type
                                       counts, every source file's size+sha256
         common/<entity_type>.json     one file per entity type
+        common_files.json             which vanilla file each key comes from,
+                                      {entity type: {file under the type's
+                                      directory: [keys]}} (#1191: the engine
+                                      orders vanilla's and the mod's files in
+                                      one list by name)
         history/states.json           who owns each state at game start
                                       (state_history.parse_dir, #901)
         history/countries.json        each tag's starting laws, techs and
@@ -91,6 +96,7 @@ import state_history
 from mod_state import (
     VANILLA_COMMON_DIRS,
     VANILLA_LOOKUP_DIRS,
+    EntityTable,
     ModState,
     iter_loc_files,
     iter_script_files,
@@ -102,6 +108,7 @@ FORMAT_VERSION = 1
 _REPO_ROOT = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_DIR = os.path.join(_REPO_ROOT, "vanilla_parsed")
 MANIFEST = "manifest.json"
+COMMON_FILES_FILE = "common_files.json"
 LOC_FILE = "localization_english.json"
 LOC_REL_DIR = "game/localization/english"
 # Each loc key's source file, relative to the game root: the corpus style report
@@ -208,7 +215,10 @@ def parser_fingerprint() -> str:
             mod_state.iter_script_files,
             mod_state.iter_loc_files,
             ModState.add_localization,
-            ModState.load_files_from_directory,
+            ModState.load_vanilla_directory,
+            ModState._parse_directory,
+            ModState.parse_mod_file,
+            mod_state.merge_in_load_order,
             state_history._unquote,
             state_history._entries,
             state_history._raw_parse,
@@ -442,8 +452,14 @@ def build(game_root: str, out_dir: str = DEFAULT_DIR, *,
 
     files: dict[str, str] = {}
     entity_types = {}
+    common_files: dict[str, dict] = {}
     for et in VANILLA_COMMON_DIRS:
-        data = ms.base_parsers[et].data
+        table = ms.base_parsers[et].data
+        data = dict(table)
+        by_path: dict[str, list[str]] = {}
+        for key, rel in getattr(table, "files", {}).items():
+            by_path.setdefault(rel, []).append(key)
+        common_files[et] = dict(sorted(by_path.items()))
         text = _dumps(encode(data))
         if not _strict_equal(decode(json.loads(text)), data):
             raise AssertionError(f"{et}: parsed data does not survive the JSON round trip")
@@ -454,6 +470,7 @@ def build(game_root: str, out_dir: str = DEFAULT_DIR, *,
             "file": rel_file,
             "entities": len(data),
         }
+    files[COMMON_FILES_FILE] = _dumps(common_files)
     lookup_types = {}
     for et, d in _lookup_dirs(game_root).items():
         table, failures = lookup_table(d, et)
@@ -494,6 +511,7 @@ def build(game_root: str, out_dir: str = DEFAULT_DIR, *,
         "parser_fingerprint": parser_fingerprint(),
         "built_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "entity_types": entity_types,
+        "entity_files": {"file": COMMON_FILES_FILE},
         "lookup_types": lookup_types,
         "localization": {
             "dir": LOC_REL_DIR,
@@ -589,7 +607,7 @@ def _write_atomic(path: str, text: str) -> None:
 @dataclass
 class Snapshot:
     manifest: dict
-    data: dict            # {entity_type: parsed data}, ready for ModState(vanilla_data=)
+    data: dict            # {entity_type: EntityTable}, ready for ModState(vanilla_data=)
     localization: dict    # vanilla English loc {key: value}
     # state_history.parse_dir's table for vanilla, {file name: {state: record}};
     # None for a snapshot built before the start map was added.
@@ -629,15 +647,29 @@ def load(snapshot_dir: str = DEFAULT_DIR) -> Snapshot:
             f"vanilla snapshot format {manifest.get('format_version')!r} != "
             f"{FORMAT_VERSION}; rebuild with `python3 vanilla_parsed.py build`"
         )
-    data = {}
-    for et, info in manifest["entity_types"].items():
-        with open(os.path.join(snapshot_dir, info["file"]), "r", encoding="utf-8") as f:
-            data[et] = decode(json.load(f))
+    data = load_tables(manifest["entity_types"], snapshot_dir)
     with open(os.path.join(snapshot_dir, manifest["localization"]["file"]),
               "r", encoding="utf-8") as f:
         localization = json.load(f)
     return Snapshot(manifest=manifest, data=data, localization=localization,
                     state_history=load_state_history(snapshot_dir, manifest=manifest))
+
+
+def load_tables(entity_types, snapshot_dir: str = DEFAULT_DIR) -> dict:
+    """{entity type: EntityTable} for `entity_types` alone, ready for
+    ModState(vanilla_data=), without reading the rest of the snapshot. A type
+    the snapshot doesn't hold, or any type when there is no snapshot, is left
+    out. Use this rather than decoding `common/<type>.json` by hand: that
+    loses each key's vanilla file, which the merge order turns on."""
+    manifest = read_manifest(snapshot_dir) or {}
+    infos = manifest.get("entity_types", {})
+    wanted = [et for et in entity_types if et in infos]
+    key_files = (load_entity_files(snapshot_dir, manifest=manifest) or {}) if wanted else {}
+    out = {}
+    for et in wanted:
+        with open(os.path.join(snapshot_dir, infos[et]["file"]), "r", encoding="utf-8") as f:
+            out[et] = EntityTable(decode(json.load(f)), key_files.get(et))
+    return out
 
 
 def load_state_history(snapshot_dir: str = DEFAULT_DIR, *,
@@ -665,6 +697,18 @@ def _section(snapshot_dir: str, manifest: Optional[dict], key: str):
         return None
     text = _read_text(os.path.join(snapshot_dir, info["file"]))
     return json.loads(text) if text is not None else None
+
+
+def load_entity_files(snapshot_dir: str = DEFAULT_DIR, *,
+                      manifest: Optional[dict] = None) -> Optional[dict]:
+    """The snapshot's {entity type: {key: vanilla file, relative to the type's
+    directory}}. None when there is no snapshot or it was built before #1191.
+    (The file stores it inverted, {file: [keys]}.)"""
+    table = _section(snapshot_dir, manifest, "entity_files")
+    if table is None:
+        return None
+    return {et: {key: rel for rel, keys in by_path.items() for key in keys}
+            for et, by_path in table.items()}
 
 
 def load_country_history(snapshot_dir: str = DEFAULT_DIR, *,
@@ -826,6 +870,8 @@ def check(snapshot_dir: str = DEFAULT_DIR, game_root: Optional[str] = None, *,
         code.append(f"entity types no longer loaded: {', '.join(extra)}")
     if moved:
         code.append(f"entity type directory changed: {', '.join(moved)}")
+    if (manifest.get("entity_files") or {}).get("file") != COMMON_FILES_FILE:
+        code.append("the vanilla file of each key is not in the snapshot")
     if (manifest.get("state_history") or {}).get("dir") != STATE_HISTORY_REL_DIR:
         code.append(f"the state history ({STATE_HISTORY_REL_DIR}) is not in the snapshot")
     if (manifest.get("country_history") or {}).get("dir") != COUNTRY_HISTORY_REL_DIR:

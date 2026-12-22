@@ -65,6 +65,14 @@ From a taboo of 30 the AI strikes an enemy able to answer first only to disarm i
 
 141. **Observer run.** In a long observer run, `nuclear_observer_report.py`'s first uses on an armed victim at a taboo of 30 or more should be few, each either a Forces salvo (`type=salvo`, mission 2) on a power of one or two warheads or a strike by a country losing a war for its survival. `action=strike_eligible` lines against armed enemies above 30 should be rare. Note every first use on an armed victim above 30 with the taboo, the victim's arsenal and the war's state.
 
+## Disarmament treaties destroy warheads over time (#286, 2026-12-22)
+
+143. **A treaty that ends early.** Put a Nuclear Disarmament treaty on an armed country, let a few months pass, then end it. The log has `type=treaty_disarm; action=stopped`, the country is armed again within a week with what was left, and it could use none of it in between. Left alone, `action=done` comes within 36 months and the demander is told.
+
+## The stand-down's two steps (#761, 2026-12-22)
+
+142. **AI offers and answers.** Over an observer run with accidental launches, each `action=exchange_proposal_asked` is followed by a launcher's `choice_nuclear_incident.71.*` and, unless it chose war, the victim's `choice_nuclear_incident.70.*`; full terms are accepted more often than plain ones, and each acceptance of them logs `action=exchange_terms_honored`. For one of those, check that the launcher's treasury fell and the victim's rose: a payment that failed would show neither side anything.
+
 ## Self-checks
 
 | Line | What it tests | If BROKEN |

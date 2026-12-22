@@ -114,6 +114,8 @@ SECTIONS = {
         "te_demog_family_limitation", "te_demog_lx_gap_politics",
         # uploaded minds: the Devout's approval while the minds pass a share (behind its switch, off by default)
         "te_demog_um_devout",
+        # Custom religion: the founder's authority and the settlement (te_cr_refresh_standing)
+        "te_cr_revelation", "te_cr_national_church", "te_cr_plural_settlement", "te_cr_peoples_church",
         # Living-standard expectations by strata
         "sol_expectations_*",
         # Civil rights strategies
@@ -170,6 +172,8 @@ SECTIONS = {
         "sr_resort_room_*",
         # The Mind Upload Nexus's research at its hosted minds (the Demographics rule's uploaded minds, under Full)
         "te_demog_um_research",
+        # The scientists and artists who live here (te_lum_bonus)
+        "te_lum_scientists", "te_lum_artists",
     ),
     "international": (
         # The sanctions a country enforces (the conventions, the regime terms, embargoes, the sanctions
@@ -189,9 +193,9 @@ SECTIONS = {
         # supports a subject's empire (decol_support_refresh; its money is a
         # budget carrier)
         "decol_support_reputation_modifier",
-        # Negotiated treaty aid (#544): the scaled part of Modernization Aid and
-        # Development Assistance, given and received, refreshed monthly
-        # (te_treaty_amounts.1)
+        # Negotiated treaty amounts (#544): the scaled part of each aid article,
+        # given and received, and an army over its treaty limit, refreshed
+        # monthly (te_treaty_amounts.1)
         "te_ta_*",
     ),
 }
@@ -211,6 +215,10 @@ ROWS = {
     "private_construction": ("economy", ("too_much_private_construction", "overinvestment_modifier")),
     "global_tech": ("science_and_space", ("global_technological_development",)),
 }
+
+# Rows whose list is always open, so no Show Effects button asks its count:
+# Judicial Independence's, on the National Politics tab's judiciary card.
+OPEN_ROWS = ("judicial_independence",)
 
 # Overrides (owner: case by case), in none of the tab's lists. The name is
 # from when the country panel listed modifiers: these stayed in its list. That
@@ -327,6 +335,7 @@ KEEP_IN_LIST = {
 # Where the rest land. Listing them would cost a section's filter a comparison each and
 # show nothing.
 NOT_ON_COUNTRY = {
+    "te_cr_prophet_renown": "the prophet, a character",
     "banking_*": "je_banking_cycle", "cooperative_*": "je_banking_cycle",
     "planning_*": "je_banking_cycle",
     "ch_cultural_*": "je_cultural_hegemony", "ch_global_media_campaign": "je_cultural_hegemony",
@@ -502,7 +511,11 @@ SOURCE_GROUPS = {
     "sanctions": ("un_sanctions_enforcer_modifier",),
     # A dynasty's continuity
     "inheritance": ("inh_*",),
+    # A founded religion's founder and settlement
+    "custom_religion": ("te_cr_*",),
     "tax_relief": ("te_tax_relief_*",),
+    # The scientists and artists who live here (te_lum_bonus)
+    "luminaries": ("te_lum_*",),
     # The tax code's interest-group views, all eight groups' in one: each group's
     # four bands read the same ("Opposes the Tax Code"), and a list matches the
     # text, so a band split across two groups would show under the wrong flag
@@ -550,7 +563,7 @@ TYPE_ROWS = {
         "authority": (
             "country_authority_add", "country_authority_mult", "country_authority_cost_add",
             "country_bureaucracy_mult", "country_institution_cost_institution_health_system_mult",
-            "country_institution_cost_institution_schools_mult",
+            "country_institution_cost_institution_schools_mult", "country_institution_cost_institution_police_mult",
         ),
         "legitimacy": (
             "country_legitimacy_base_add", "country_legitimacy_ideological_incoherence_mult",
@@ -568,10 +581,12 @@ TYPE_ROWS = {
     },
     "society": {
         "living_standards": (
-            "state_lower_strata_standard_of_living_add",
+            "state_standard_of_living_add", "state_lower_strata_standard_of_living_add",
             "state_middle_strata_standard_of_living_add", "state_lower_strata_expected_sol_add",
             "state_middle_strata_expected_sol_add", "state_upper_strata_expected_sol_add",
             "country_sol_expectations_lower_offset_add",
+            # Education Aid received (#544)
+            "state_education_access_add",
         ),
         "acceptance": (
             "country_acceptance_not_homeland_add", "country_acceptance_shared_heritage_trait_add",
@@ -644,6 +659,7 @@ STATUS_ROWS = {
 
 # Types the tab's modifiers carry that get no row, each with what shows them.
 NOT_A_ROW = {
+    "building_group_bg_arts_throughput_add": "the artists who live here; the Luminaries section's Artists cell gives it",
     "country_aristocrats_pol_str_mult": "row: Wealth Concentration (Great Family Fortunes, Dispersed Wealth)",
     "country_capitalists_pol_str_mult": "row: Wealth Concentration (Great Family Fortunes)",
     "country_construction_goods_cost_mult": "row: Construction Cost",
@@ -657,6 +673,12 @@ NOT_A_ROW = {
     "state_*_investment_pool_contribution_add": "row: Private Construction (Overinvestment's pool contributions); the "
                                                 "Robot Tax's and the Automation Dividend's own lines in the Economy list",
     "country_tech_spread_add": "row: Global Technological Development",
+    "country_nuclear_program_progress_mult": "the Nuclear tab's program rate and its assistance and sabotage note",
+    "state_health_care_access_add": "the Demographics tab (Healthcare Aid received)",
+    "state_medical_diffusion_add": "the Demographics tab (Healthcare Aid received)",
+    "state_infection_treatment_add": "the Demographics tab (Healthcare Aid received)",
+    "state_demog_absorbed_mortality_mult": "Healthcare Aid's mortality line, read only outside the Demographics rule's "
+                                           "Full setting, where state mortality shows it",
     "country_colonial_*_effectiveness_add": "the Colonial Empire tab's Colonial Programs rows, each program's term "
                                             "(the Anti-Colonial Policy's hypocrite tax on them)",
     "country_banking_*": "the Banking tab", "country_bubble_pressure_monthly_add": "the Banking tab",
@@ -1048,6 +1070,10 @@ def group_count(group):
     return f"te_nation_group_{group}_count"
 
 
+def row_count(row):
+    return f"te_nation_row_{row}_count"
+
+
 def section_count(section):
     return f"te_nation_types_{section}_count"
 
@@ -1176,6 +1202,10 @@ def generated_values(lists, rows, types=None):
         if names:
             parts += [""] + _gated_count(f"te_nation_list_{section}_count", groups, names,
                                          f"the Nation tab's {section} list (gui/te_nation_tab.gui)")
+    for row, names in rows.items():
+        if names and row not in OPEN_ROWS:
+            parts += [""] + _count(row_count(row), names,
+                                   f"the Nation tab's {row} row, its Show Effects button (gui/te_nation_tab.gui)")
     shown = [section for section, names in lists.items() if names]
     if shown:
         parts += ["", "# Used by: the Nation tab's Where These Come From panel (gui/te_nation_tab.gui)",

@@ -1,0 +1,74 @@
+{
+ "te_sp_tt_era_advanced_structural_engineering": {
+  "en": "$te_sp_tt_e_2030s$: [State.GetOwner.GetName] has researched $advanced_structural_engineering$.",
+  "ko": "$te_sp_tt_e_2030s$: [State.GetOwner.GetName](이)가 $advanced_structural_engineering$ 연구를 완료했습니다."
+ },
+ "te_sp_tt_era_art_deco_architecture": {
+  "en": "$te_sp_tt_e_1930s$: [State.GetOwner.GetName] has researched $art_deco_architecture$.",
+  "ko": "$te_sp_tt_e_1930s$: [State.GetOwner.GetName](이)가 $art_deco_architecture$ 연구를 완료했습니다."
+ },
+ "te_sp_tt_era_autonomous_vehicles": {
+  "en": "$te_sp_tt_e_2040s$: [State.GetOwner.GetName] has researched $autonomous_vehicles$.",
+  "ko": "$te_sp_tt_e_2040s$: [State.GetOwner.GetName](이)가 $autonomous_vehicles$ 연구를 완료했습니다."
+ },
+ "te_sp_tt_era_computer_aided_design": {
+  "en": "$te_sp_tt_e_1990s$: [State.GetOwner.GetName] has researched $computer_aided_design$.",
+  "ko": "$te_sp_tt_e_1990s$: [State.GetOwner.GetName](이)가 $computer_aided_design$ 연구를 완료했습니다."
+ },
+ "te_sp_tt_era_containerization": {
+  "en": "$te_sp_tt_e_1980s$: [State.GetOwner.GetName] has researched $containerization$.",
+  "ko": "$te_sp_tt_e_1980s$: [State.GetOwner.GetName](이)가 $containerization$ 연구를 완료했습니다."
+ },
+ "te_sp_tt_era_green_revolution": {
+  "en": "$te_sp_tt_e_1960s$: [State.GetOwner.GetName] has researched $green_revolution$.",
+  "ko": "$te_sp_tt_e_1960s$: [State.GetOwner.GetName](이)가 $green_revolution$ 연구를 완료했습니다."
+ },
+ "te_sp_tt_era_hydraulic_fracturing": {
+  "en": "$te_sp_tt_e_2000s$: [State.GetOwner.GetName] has researched $hydraulic_fracturing$.",
+  "ko": "$te_sp_tt_e_2000s$: [State.GetOwner.GetName](이)가 $hydraulic_fracturing$ 연구를 완료했습니다."
+ },
+ "te_sp_tt_era_integrated_circuits": {
+  "en": "$te_sp_tt_e_1960s$: [State.GetOwner.GetName] has researched $integrated_circuits$.",
+  "ko": "$te_sp_tt_e_1960s$: [State.GetOwner.GetName](이)가 $integrated_circuits$ 연구를 완료했습니다."
+ },
+ "te_sp_tt_era_internet_of_things": {
+  "en": "$te_sp_tt_e_2020s$: [State.GetOwner.GetName] has researched $internet_of_things$.",
+  "ko": "$te_sp_tt_e_2020s$: [State.GetOwner.GetName](이)가 $internet_of_things$ 연구를 완료했습니다."
+ },
+ "te_sp_tt_era_microprocessor": {
+  "en": "$te_sp_tt_e_1980s$: [State.GetOwner.GetName] has researched $microprocessor$.",
+  "ko": "$te_sp_tt_e_1980s$: [State.GetOwner.GetName](이)가 $microprocessor$ 연구를 완료했습니다."
+ },
+ "te_sp_tt_era_modern_chemical_processes": {
+  "en": "$te_sp_tt_e_1930s$: [State.GetOwner.GetName] has researched $modern_chemical_processes$.",
+  "ko": "$te_sp_tt_e_1930s$: [State.GetOwner.GetName](이)가 $modern_chemical_processes$ 연구를 완료했습니다."
+ },
+ "te_sp_tt_era_modern_tools": {
+  "en": "$te_sp_tt_e_1930s$: [State.GetOwner.GetName] has researched $modern_tools$.",
+  "ko": "$te_sp_tt_e_1930s$: [State.GetOwner.GetName](이)가 $modern_tools$ 연구를 완료했습니다."
+ },
+ "te_sp_tt_era_modern_urban_planning": {
+  "en": "$te_sp_tt_e_1960s$: [State.GetOwner.GetName] has researched $modern_urban_planning$.",
+  "ko": "$te_sp_tt_e_1960s$: [State.GetOwner.GetName](이)가 $modern_urban_planning$ 연구를 완료했습니다."
+ },
+ "te_sp_tt_era_robotics": {
+  "en": "$te_sp_tt_e_1980s$: [State.GetOwner.GetName] has researched $robotics$.",
+  "ko": "$te_sp_tt_e_1980s$: [State.GetOwner.GetName](이)가 $robotics$ 연구를 완료했습니다."
+ },
+ "te_sp_tt_era_rural_electrification": {
+  "en": "$te_sp_tt_e_1930s$: [State.GetOwner.GetName] has researched $rural_electrification$.",
+  "ko": "$te_sp_tt_e_1930s$: [State.GetOwner.GetName](이)가 $rural_electrification$ 연구를 완료했습니다."
+ },
+ "te_sp_tt_era_supply_chain_management": {
+  "en": "$te_sp_tt_e_2000s$: [State.GetOwner.GetName] has researched $supply_chain_management$.",
+  "ko": "$te_sp_tt_e_2000s$: [State.GetOwner.GetName](이)가 $supply_chain_management$ 연구를 완료했습니다."
+ },
+ "te_sp_tt_era_synthetic_biology": {
+  "en": "$te_sp_tt_e_2040s$: [State.GetOwner.GetName] has researched $synthetic_biology$.",
+  "ko": "$te_sp_tt_e_2040s$: [State.GetOwner.GetName](이)가 $synthetic_biology$ 연구를 완료했습니다."
+ },
+ "te_sp_tt_era_vactrains": {
+  "en": "$te_sp_tt_e_2080s$: [State.GetOwner.GetName] has researched $vactrains$.",
+  "ko": "$te_sp_tt_e_2080s$: [State.GetOwner.GetName](이)가 $vactrains$ 연구를 완료했습니다."
+ }
+}

@@ -318,6 +318,7 @@ BASE_MODIFIERS = {
     "country_authority_mult": "-0.15",
     "country_law_enactment_speed_mult": "-0.1",
     "country_legitimacy_ideological_incoherence_mult": "-0.3",
+    "country_reform_or_revolution_revolution_bonus_add": "0.5",     # #1453
 }
 
 

@@ -964,6 +964,8 @@ class TabLayoutTest(unittest.TestCase):
         sections = [f"te_nation_section_{s}" for s in gen.SECTIONS]
         # GDP by Good follows the Economy: a section with no modifiers, so none of the registry's (test_gdp_goods.py).
         sections.insert(sections.index("te_nation_section_economy") + 1, "te_nation_section_gdp")
+        # Luminaries, a system's own section (te_luminaries.gui, test_luminaries.py).
+        sections.insert(sections.index("te_nation_section_governance") + 1, "te_nation_section_luminaries")
         self.assertEqual(order, ["te_nation_overview_panel"] + sections
                          + ["te_nation_sources_panel", "te_nation_all_panel"])
         self.assertNotIn("te_nation_how_panel", self.gui)
@@ -986,15 +988,15 @@ class TabLayoutTest(unittest.TestCase):
         # balanced by height, in the tab's order (2026-11-24: 740, 800, 840 in a great power's 2032); GDP by Good
         # (2026-12-02) follows the Economy, so it ends column 2 in the tab's order
         self.assertEqual(columns, [
-            ["te_nation_overview_panel", "te_nation_section_governance"],
+            ["te_nation_overview_panel", "te_nation_section_governance", "te_nation_section_luminaries"],
             ["te_nation_section_society", "te_nation_section_economy", "te_nation_section_gdp"],
             column_3])
         # Full screen each heading is its column's 520, not the side panel's 554
         # (te_nation_header's te_nation_header_size), so two columns' headings
         # stand 30 apart instead of meeting across the gutter.
         wide = _type_body(self.gui, "te_nation_wide_sections")
-        headed = [s for s in sum(columns, []) if "te_nation_header = {" in _type_body(self.gui, s)]
-        self.assertEqual(len(headed), 6)
+        headed = [s for s in sum(columns, []) if "te_nation_header = {" in _type_body(self.gui + _read(ROOT / "gui" / "te_luminaries.gui"), s)]
+        self.assertEqual(len(headed), 7)
         for section in headed:
             with self.subTest(section=section):
                 self.assertRegex(wide, rf'{section} = \{{\s*blockoverride "te_nation_header_size" \{{\s*'
@@ -1077,9 +1079,33 @@ class TabLayoutTest(unittest.TestCase):
                 self.assertEqual(self.gui.count(f"using = te_nation_row_{row}\n")
                                  + politics.count(f"using = te_nation_row_{row}\n"), 1)
 
+    def test_a_score_rows_list_waits_behind_its_button(self):
+        """#1760 (owner, 2026-12-22): a row's list walks every timed modifier
+        every frame, so it is closed by default behind a button of its own,
+        drawn while the country holds one of the row's modifiers."""
+        effects = _type_body(self.gui, "te_nation_row_effects")
+        self.assertLess(effects.index('block "open" {}'), effects.index("te_nation_list = {"))
+        self.assertLess(effects.index('block "toggle" {}'), effects.index('block "open" {}'))
+        values = _read(gen.VALUES_OUT)
+        rows = [row for row in gen.ROWS if row not in gen.OPEN_ROWS]
+        self.assertEqual(self.gui.count("te_nation_row_effects = {\n"), len(rows))
+        for row in rows:
+            with self.subTest(row=row):
+                at = self.gui.index(f"using = te_nation_row_{row}\n")
+                block = self.gui[self.gui.rindex("te_nation_row_effects = {", 0, at):at]
+                flag = f"te_nation_row_{row}_open"
+                self.assertIn(f"onclick = \"[GetVariableSystem.Toggle('{flag}')]\"", block)
+                self.assertIn(f"visible = \"[GetVariableSystem.Exists('{flag}')]\"", block)
+                self.assertIn(f"ScriptValue('te_nation_row_{row}_count'), '(CFixedPoint)0' )", block)
+                counted = re.search(rf"^te_nation_row_{row}_count = \{{\n(.*?)^\}}", values, re.S | re.M).group(1)
+                self.assertEqual(sorted(re.findall(r"has_modifier = (\w+)", counted)),
+                                 sorted(_names_in(_template(self.generated, f"te_nation_row_{row}"))))
+        for row in gen.OPEN_ROWS:
+            self.assertNotIn(f"te_nation_row_{row}_count", values)
+
     def test_a_list_item_has_one_visible(self):
         # The filter is the item's only `visible` (gotcha #17).
-        body = self.gui[self.gui.index("type te_nation_list = "):self.gui.index("type te_nation_target_bar")]
+        body = _type_body(self.gui, "te_nation_list")
         item = body[body.index("item = {"):]
         self.assertNotIn("visible", item)
         self.assertIn('block "filter" {}', item)
@@ -1372,10 +1398,13 @@ class TabLayoutTest(unittest.TestCase):
 class ForeignViewTest(unittest.TestCase):
     """Another country's Nation tab, in National Info (spec
     2026-11-02-charts-help-national-info § 6.4: Nation shows another country
-    everything; its Hidden column is empty). test_te_system_tab_bodies.py's
+    everything; its Hidden column is empty), except Luminaries' controls and
+    its advice on keeping one, which are the player's (GUARDED). test_te_system_tab_bodies.py's
     BindingTest holds its reads to the shown Country and GuardTest its
     controls to te_own_country_only; this holds the tab to having nothing to
     hide and nothing that acts."""
+
+    GUARDED = {"te_lum_card", "te_nation_section_luminaries", "te_lum_view_button"}
 
     def test_nothing_is_hidden_and_nothing_acts(self):
         from gui_test_helpers import CONTROL, GUARD, mod_types, type_closure
@@ -1384,7 +1413,8 @@ class ForeignViewTest(unittest.TestCase):
         types = mod_types()
         closure = type_closure({tab.wide}, types)
         self.assertGreater(len(closure), 15)
-        for name in sorted(closure):
+        self.assertLessEqual(self.GUARDED, closure)
+        for name in sorted(closure - self.GUARDED):
             body = types[name].body
             with self.subTest(type=name):
                 self.assertNotIn(GUARD, body, "nothing on the Nation tab is private (spec § 6.4)")
@@ -1422,6 +1452,24 @@ class FixtureTest(unittest.TestCase):
             self.skipTest("no Victoria 3 install")
         self.assertEqual(gen.VANILLA_PANEL.read_bytes(), game.read_bytes(),
                          "vanilla changed: replace the fixture and run scripts/generators/gen_nation_tab.py")
+
+
+
+class EconomyAtZeroTest(unittest.TestCase):
+    """At 0 the overview's Construction cell says Base cost, so the Economy section leaves the row out, and shows
+    only while it holds something (#2041)."""
+
+    def test_the_zero_row_and_the_empty_section_go(self):
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "gui", "te_nation_tab.gui"),
+                  encoding="utf-8-sig") as f:
+            text = f.read()
+        body = text[text.index("type te_nation_section_economy = "):]
+        body = body[:body.index("\n\t}\n")]
+        cost = "GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_nation_construction_cost'), '(CFixedPoint)0' )"
+        root, row = [ln.strip() for ln in body.split("\n") if "te_nation_construction_cost" in ln]
+        self.assertEqual(row, f'visible = "[{cost}]"')
+        for value in ("te_nation_construction_cost", "te_nation_private_construction", "te_nation_types_economy_count"):
+            self.assertIn(f"ScriptValue('{value}')", root)
 
 
 if __name__ == "__main__":

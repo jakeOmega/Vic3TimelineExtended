@@ -852,19 +852,24 @@ class Law:
 def law_catalog(data: Data) -> list[Law]:
     """The covered laws that exist, in the table's order, numbered from 1; then the trade policies a firm may ask
     for (cfg.TRADE_POLICIES' candidates, the owner's of 2026-11-29), numbered after them; then the groups added
-    later (cfg.LAW_GROUPS_AFTER_TRADE: the Colonization group, 2026-12-11), so no number a save holds moves. A candidate's one term is its protection stance signed by the move (cfg.trade)."""
+    later (cfg.LAW_GROUPS_AFTER_TRADE: the Colonization group, 2026-12-11) and the laws added later to a group already
+    numbered (cfg.LAWS_APPENDED), so no number a save holds moves. A candidate's one term is its protection stance signed by the move (cfg.trade)."""
     def gate(group):
         found = data.group_gate(group)
         return _script(found) if found is not None else ""
 
     laws = []
 
+    def add(key, group, row):
+        if key in data.laws:
+            laws.append(Law(key, group, len(laws) + 1, row, tuple(data.law_techs(key)),
+                            data.law_has_can_enact(key), gate(group)))
+
     def table(groups):
         for group in groups:
             for key, row in cfg.LAW_TABLE[group].items():
-                if key in data.laws:
-                    laws.append(Law(key, group, len(laws) + 1, row, tuple(data.law_techs(key)),
-                                    data.law_has_can_enact(key), gate(group)))
+                if key not in cfg.LAWS_APPENDED:
+                    add(key, group, row)
 
     table([g for g in cfg.LAW_TABLE if g not in cfg.LAW_GROUPS_AFTER_TRADE])
     for key, policy in cfg.TRADE_POLICIES.items():
@@ -874,6 +879,8 @@ def law_catalog(data: Data) -> list[Law]:
                             data.law_has_can_enact(key), gate(cfg.TRADE_POLICY_GROUP)))
     # groups added after the trade candidates were numbered (cfg.LAW_GROUPS_AFTER_TRADE), so no number moves
     table(cfg.LAW_GROUPS_AFTER_TRADE)
+    for key in cfg.LAWS_APPENDED:
+        add(key, *next((group, rows[key]) for group, rows in cfg.LAW_TABLE.items() if key in rows))
     return laws
 
 
@@ -1121,7 +1128,7 @@ class Plan:
     def fundable_movements(self) -> list[str]:
         """The movement types the firms' money can move (the third pass's laws track, L1): those whose pop-support
         modifier, ``state_pop_support_movement_<type>_mult``, a definition registers (vanilla registers it for 33 of
-        its movements, the mod for three of its four, movement_modifier_types.txt), less the cultural and religious
+        its movements, the mod for more, movement_modifier_types.txt), less the cultural and religious
         movements (private_actors_config.MOVEMENT_MONEY_EXCLUDED, the owner's rule: no mechanic that targets a culture
         or a religion). Money for a movement of any other type goes to patronage, as a firm's money did before."""
         return [m for m in self.movements

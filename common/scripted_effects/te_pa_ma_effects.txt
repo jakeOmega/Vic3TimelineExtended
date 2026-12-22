@@ -292,10 +292,10 @@ te_pa_ma_attach = {
 		te_pa_org_slot_guard = yes
 	}
 	te_pa_gen_ma_type_do = { DO = te_pa_ma_mirror_read_held }
-	# The AI pairing's mark (te_pa_org_ai_supp) never comes back from a mirror (#2319): the pairing let go of its
-	# suppression when the record was suspended (te_pa_org_suspend), so a mark the read restores is stale, from a
-	# disbanding with the rule off or a revolution's copy of the loser's mirror. Kept, the pairing would take a
-	# suppression vanilla's AI places on this movement for its own and lift it. The suppression itself is left alone.
+	# The retired AI pairing's mark (te_pa_org_ai_supp, #2717) never comes back from a mirror (#2319): the suppression
+	# was let go when the record was suspended (te_pa_org_suspend), so a mark the read restores is stale, from a
+	# disbanding with the rule off or a revolution's copy of the loser's mirror. Kept, te_pa_org_ai_unpair would lift a
+	# suppression vanilla's AI places on this movement. The suppression itself is left alone.
 	if = {
 		limit = { has_variable = te_pa_org_ai_supp }
 		remove_variable = te_pa_org_ai_supp

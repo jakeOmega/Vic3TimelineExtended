@@ -12,23 +12,29 @@ trigger holds when it is queued. The fix for one that waits for something to bec
 `trigger` and the conditions in `immediate` as `if = { limit = { ... } }`; for a visible event, a
 hidden relay with no trigger that opens it on the day (`te_judiciary_events.7`, `.8`,
 `decolonization_events.81`). One checked is marked `# REVIEWED YYYY-MM-DD (delayed_trigger): why`
-on its `trigger = {` line; a rationale starting "cancels" marks a trigger that also stops an event
+on its `trigger = {` line, with `[3 calls]` in the reason when more than one call queues it, so that
+a new call asks for a new look (#1772); a rationale starting "cancels" marks a trigger that also stops an event
 whose premise went away during the delay, which works only if the engine reads the trigger again
 when the event is due (self-check `delayed_trigger_fire_probe`).
 
 ## Summary
 
-- delayed calls: 365
-- events they queue: 192
-- with a non-empty top-level trigger: 114
+- delayed calls: 428
+- events they queue: 227
+- with a non-empty top-level trigger: 126
 - likely false when queued: 0
+- reviewed for another number of calls: read the trigger against each call again: 0
 - not reviewed: read the trigger against each call: 0
-- restated or set by the caller before the call: 16
-- reviewed: true when queued: 44
-- reviewed: true when queued, and also cancels the event: 54
+- restated or set by the caller before the call: 15
+- reviewed: true when queued: 53
+- reviewed: true when queued, and also cancels the event: 58
 - stale tags: 0
 
 ## Likely false when queued
+
+_None._
+
+## Reviewed for another number of calls: read the trigger against each call again
 
 _None._
 
@@ -48,7 +54,7 @@ Trigger: `has_variable = te_inh_title_continuity`
 
 Trigger: `has_variable = nd_answer_strike_target`
 
-- `nd_guarantor_schedule_answer` in `common/scripted_effects/nuclear_crisis_effects.txt`, delay 1
+- `nd_guarantee_act_retaliate` in `common/scripted_effects/nuclear_crisis_effects.txt`, delay 1
 
 ### `nuclear_crisis.25` (hidden, `events/nuclear_crisis_events.txt`)
 
@@ -66,19 +72,19 @@ Trigger: `has_variable = nd_cc_target`
 
 Trigger: `has_variable = nd_tc_other`
 
-- `nd_crisis_trade_check_schedule` in `common/scripted_effects/nuclear_crisis_effects.txt`, delay 1
+- `nd_crisis_trade_halves` in `common/scripted_effects/nuclear_crisis_effects.txt`, delay 1
 
 ### `space_race_events.100` (visible, `events/space_race_events.txt`)
 
 Trigger: `has_variable = sr_fl_alert_loc`
 
-- `sr_fl_dispatch_alert` in `common/scripted_effects/sr_fleet_combat_effects.txt`, delay 1
+- `sr_fl_dispatch` in `common/scripted_effects/sr_fleet_effects.txt`, delay 1
 
 ### `space_race_events.101` (visible, `events/space_race_events.txt`)
 
 Trigger: `has_variable = sr_battle_loc`
 
-- `sr_cb_battle_record` in `common/scripted_effects/sr_fleet_combat_effects.txt`, delay 1
+- `sr_bt_record` in `common/scripted_effects/sr_fleet_combat_effects.txt`, delay 1
 
 ### `space_race_events.105` (visible, `events/space_race_events.txt`)
 
@@ -104,13 +110,6 @@ Trigger: `has_variable = sr_earth_alert_by`
 
 - `sr_earth_alert_step` in `common/scripted_effects/sr_fleets_generated.txt`, delay 1 (18 calls)
 
-### `space_race_events.92` (visible, `events/space_race_events.txt`)
-
-Trigger: `has_variable = sr_cf_notice_target`
-
-- `sr_cf_note_diverted` in `common/scripted_effects/sr_colony_fleet_effects.txt`, delay 1
-- `sr_cf_note_lost` in `common/scripted_effects/sr_colony_fleet_effects.txt`, delay 1
-
 ### `te_debug_pb.2` (hidden, `events/te_debug_pb_events.txt`)
 
 Trigger: `has_variable = te_debug_pb_mandate_test`
@@ -131,15 +130,15 @@ Trigger: `has_variable = te_jud_dt_control`
 
 ### `te_judiciary_events.2` (hidden, `events/te_judiciary_events.txt`)
 
-Trigger: `has_variable = te_jud_case_law`
+Trigger: `has_variable = te_jud_case_filed`
 
-- `te_jud_challenge_monthly` in `common/scripted_effects/te_judiciary_effects.txt`, delay 180
+- `te_jud_challenge_monthly` in `common/scripted_effects/te_judiciary_effects.txt`, delay 180 (3 calls)
 
 ## Reviewed: true when queued
 
 ### `arch_events.12` (hidden, `events/archaeology_events.txt`)
 
-**2026-11-13**: the Grand Monuments rule, under which the treaty article queueing it exists; a filter
+**2026-11-13**: the Grand Monuments rule, under which the treaty article queueing it exists; a filter [2 calls]
 
 Trigger: `gm_system_enabled = yes`
 
@@ -164,19 +163,19 @@ Trigger: `has_variable_list = iw_known_ops`
 
 ### `cultural_hegemony.17` (visible, `events/cultural_hegemony_events.txt`)
 
-**2026-11-13**: te_debug_ch_stage_hegemon_event sets every condition before the call (console only)
+**2026-11-13**: te_debug_ch.1 option h sets every condition before the call (console only)
 
 Trigger: `has_journal_entry = je_cultural_hegemony`; `has_technology_researched = mass_media`; `exists = global_var:ch_rank_1`; `this = global_var:ch_rank_1`; `has_global_variable = ch_rank_1_ideology`; `NOT = { global_var:ch_rank_1_ideology = 12 }`; `has_global_variable = ch_rank_1_ideology_share`; `global_var:ch_rank_1_ideology_share >= ch_model_abroad_min_share`; `has_global_variable = ch_rank_1_ideology_aligned_count`; `global_var:ch_rank_1_ideology_aligned_count >= 3`; `NOT = { has_modifier = ch_model_champion }`
 
-- `te_debug_ch_stage_hegemon_event` in `common/scripted_effects/te_debug_ch_effects.txt`, delay 1
+- `te_debug_ch.1` in `events/te_debug_ch_events.txt`, delay 1
 
 ### `cultural_hegemony.18` (visible, `events/cultural_hegemony_events.txt`)
 
-**2026-11-13**: te_debug_ch_stage_follower_events sets every condition before the call (console only)
+**2026-11-13**: te_debug_ch.1 option i sets every condition before the call (console only)
 
 Trigger: `has_journal_entry = je_cultural_hegemony`; `has_technology_researched = mass_media`; `ch_trails_hegemon = yes`; `has_variable = ch_total`; `var:ch_total < 10`; `exists = global_var:ch_rank_1`; `exists = global_var:ch_rank_2`; `NOT = { this = global_var:ch_rank_1 }`; `NOT = { this = global_var:ch_rank_2 }`; `has_global_variable = ch_rank_1_ideology`; `has_global_variable = ch_rank_2_ideology`; `NOT = { global_var:ch_rank_1_ideology = global_var:ch_rank_2_ideology }`; `NOT = { global_var:ch_rank_1_ideology = 12 }`; `NOT = { global_var:ch_rank_2_ideology = 12 }`; `global_var:ch_rank_2 = { has_variable = ch_total var:ch_total >= 10 }`
 
-- `te_debug_ch_stage_follower_events` in `common/scripted_effects/te_debug_ch_effects.txt`, delay 1
+- `te_debug_ch.1` in `events/te_debug_ch_events.txt`, delay 1
 
 ### `international_relations_events.1` (visible, `events/international_relations_events.txt`)
 
@@ -220,7 +219,7 @@ Trigger: `exists = scope:irr_bloc_leader`; `exists = scope:target_country`
 
 ### `irredentism.12` (visible, `events/irredentism_events.txt`)
 
-**2026-11-13**: scopes ride along from .8, which saved them; a filter
+**2026-11-13**: scopes ride along from .8, which saved them; a filter [2 calls]
 
 Trigger: `exists = scope:irr_bloc_leader`; `exists = scope:irr_proposed_target`; `exists = scope:irr_unifier`
 
@@ -228,17 +227,49 @@ Trigger: `exists = scope:irr_bloc_leader`; `exists = scope:irr_proposed_target`;
 
 ### `irredentism.13` (visible, `events/irredentism_events.txt`)
 
-**2026-11-13**: scopes ride along from .8, which saved them; a filter
+**2026-11-13**: scopes ride along from .8, which saved them; a filter [2 calls]
 
 Trigger: `exists = scope:irr_bloc_leader`; `exists = scope:irr_proposed_target`; `exists = scope:irr_unifier`
 
 - `irredentism.8` in `events/irredentism_events.txt`, delay 1 (2 calls)
 
+### `irredentism.14` (visible, `events/irredentism_events.txt`)
+
+**2026-12-04**: .2's option B sends this the day after a subject agreed to cede; cancels if in that day the subject stopped being this country's, the state changed hands, either side died or joined a play
+
+Trigger: `exists = scope:irr_unifier`; `exists = scope:target_country`; `exists = scope:irr_demanded_state`; `scope:target_country = { is_country_alive = yes is_direct_subject_of = root is_diplomatic…`; `scope:irr_demanded_state = { owner = scope:target_country }`; `scope:irr_unifier = { is_country_alive = yes NOT = { is_country_type = decentralized } is…`
+
+- `irredentism.2` in `events/irredentism_events.txt`, delay 1
+
+### `irredentism.15` (visible, `events/irredentism_events.txt`)
+
+**2026-12-04**: the hook sends this a day after the play opens; it should arrive only while the subject is still ours and in a play, and while we are in none (a subject without its own foreign policy may have its overlord put in the play by vanilla), so the re-check at firing is the point
+
+Trigger: `exists = scope:irr_play`; `exists = scope:irr_unifier`; `exists = scope:target_country`; `is_diplomatic_play_committed_participant = no`; `scope:target_country = { is_direct_subject_of = root is_diplomatic_play_committed_partici…`
+
+- `irr_play_against_subject_on_started` in `common/on_actions/te_irredentism_on_actions.txt`, delay 1
+
+### `irredentism.16` (hidden, `events/irredentism_events.txt`)
+
+**2026-12-04**: the check reads the state a day on by design; it runs only while the play exists, is not a war and the subject is still in it, and not for the cases .15.a recorded, so neither verdict can come from a degenerate case
+
+Trigger: `NOT = { has_global_variable = te_selfcheck_irr_overlord_backs_subject }`; `NOT = { has_variable = irr_backing_check_skip }`; `exists = scope:irr_play`; `scope:irr_play = { is_war = no }`; `scope:target_country ?= { is_diplomatic_play_committed_participant = yes }`
+
+- `irredentism.15` in `events/irredentism_events.txt`, delay 1
+
+### `irredentism.17` (visible, `events/irredentism_events.txt`)
+
+**2026-12-18**: .2's option A sends this the day after our own subject refused, while it is our subject and owns the state (.2's trigger); cancels if in that day the subject left us or died, or the state changed hands
+
+Trigger: `exists = scope:target_country`; `exists = scope:irr_demanded_state`; `scope:target_country = { is_country_alive = yes is_subject_of = root }`; `scope:irr_demanded_state = { owner = scope:target_country }`
+
+- `irredentism.2` in `events/irredentism_events.txt`, delay 1
+
 ### `irredentism.4` (visible, `events/irredentism_events.txt`)
 
-**2026-11-13**: scope:irr_unifier rides along from .3; a filter
+**2026-12-18**: scope:irr_unifier rides along from .3, whose pick already wants us independent or its own subject (irr_union_offer_target), so this holds when queued; cancels if we became another country's subject in the five days
 
-Trigger: `exists = scope:irr_unifier`
+Trigger: `exists = scope:irr_unifier`; `OR = { is_subject = no is_subject_of = scope:irr_unifier }`
 
 - `irredentism.3` in `events/irredentism_events.txt`, delay 5
 
@@ -260,7 +291,7 @@ Trigger: `nd_is_armed = yes`
 
 ### `nuclear_incident.3` (visible, `events/nuclear_incident_events.txt`)
 
-**2026-11-13**: nd_warning_cause is set when the warning starts, before .1, .2 and nd_start_unconfirmed_warning queue this; a filter
+**2026-11-13**: nd_warning_cause is set when the warning starts, before .1, .2 and nd_start_unconfirmed_warning queue this; a filter [6 calls]
 
 Trigger: `has_variable = nd_warning_cause`
 
@@ -288,7 +319,7 @@ Trigger: `exists = scope:nuclear_pg_guarantor`; `exists = scope:proliferating_co
 
 ### `nuclear_weapon_events.26` (visible, `events/nuclear_weapon_events.txt`)
 
-**2026-11-13**: scope:nuclear_pg_beneficiary is the answering country, saved by .25 before its options; a filter
+**2026-11-13**: scope:nuclear_pg_beneficiary is the answering country, saved by .25 before its options; a filter [2 calls]
 
 Trigger: `exists = scope:nuclear_pg_beneficiary`
 
@@ -296,7 +327,7 @@ Trigger: `exists = scope:nuclear_pg_beneficiary`
 
 ### `social_tensions_events.18` (visible, `events/social_tensions_events.txt`)
 
-**2026-11-13**: scope:terror_cell_target rides along from .2, which saved it; a filter
+**2026-11-13**: scope:terror_cell_target rides along from .2, which saved it; a filter [3 calls]
 
 Trigger: `exists = scope:terror_cell_target`
 
@@ -312,7 +343,7 @@ Trigger: `has_game_rule = covert_warfare_disabled`; `exists = scope:terror_linke
 
 ### `society_technology_events.33` (visible, `events/society_technology_events.txt`)
 
-**2026-11-13**: scope:interference_target rides along from .32 through .14; a filter
+**2026-11-13**: scope:interference_target rides along from .32 through .14; a filter [3 calls]
 
 Trigger: `exists = scope:interference_target`
 
@@ -328,7 +359,7 @@ Trigger: `exists = scope:telepathic_proposer`
 
 ### `society_technology_events.35` (visible, `events/society_technology_events.txt`)
 
-**2026-11-13**: scope:telepathic_partner is saved by .21 and rides along through .34; a filter
+**2026-11-13**: scope:telepathic_partner is saved by .21 and rides along through .34; a filter [2 calls]
 
 Trigger: `exists = scope:telepathic_partner`
 
@@ -336,7 +367,7 @@ Trigger: `exists = scope:telepathic_partner`
 
 ### `space_race_events.102` (visible, `events/space_race_events.txt`)
 
-**2026-11-13**: sr_site_event_open sets the variable the trigger reads just before the call; a filter
+**2026-11-13**: sr_site_event_open sets the variable the trigger reads just before the call; a filter [2 calls]
 
 Trigger: `has_variable = sr_occ_site`
 
@@ -344,7 +375,7 @@ Trigger: `has_variable = sr_occ_site`
 
 ### `space_race_events.103` (visible, `events/space_race_events.txt`)
 
-**2026-11-13**: sr_site_event_open sets the variable the trigger reads just before the call; a filter
+**2026-11-13**: sr_site_event_open sets the variable the trigger reads just before the call; a filter [2 calls]
 
 Trigger: `has_variable = sr_destroyed_site`
 
@@ -352,7 +383,7 @@ Trigger: `has_variable = sr_destroyed_site`
 
 ### `space_race_events.104` (visible, `events/space_race_events.txt`)
 
-**2026-11-13**: sr_site_event_open sets the variable the trigger reads just before the call; a filter
+**2026-11-13**: sr_site_event_open sets the variable the trigger reads just before the call; a filter [2 calls]
 
 Trigger: `has_variable = sr_seized_free_site`
 
@@ -372,7 +403,25 @@ Trigger: `has_variable = sr_garrison_lapsed_site`
 
 Trigger: `has_technology_researched = in_situ_resource_utilization`
 
-- `sr_ebase_hook_fire` in `common/scripted_effects/sr_colony_module_effects.txt`, delay 1
+- `sr_ebase_hook_fire` in `common/scripted_effects/sr_sites_generated.txt`, delay 1
+
+### `space_race_events.112` (hidden, `events/space_race_events.txt`)
+
+**2026-11-21**: the building's technology does not arrive overnight: true when queued for a Resort Colony its owner researched, and false both days for one it did not; a filter
+
+Trigger: `has_technology_researched = space_colonization`
+
+- `sr_resort_hook_fire` in `common/scripted_effects/sr_sites_generated.txt`, delay 1
+
+### `space_race_events.114` (visible, `events/space_race_events.txt`)
+
+**2026-11-25**: sr_site_event_open sets the variable the trigger reads just before the call; a filter [3 calls]
+
+Trigger: `has_variable = sr_rising_site`
+
+- `sr_site_hold` in `common/scripted_effects/sr_sites_generated.txt`, delay 1
+- `sr_site_hold_on_mars` in `common/scripted_effects/sr_sites_generated.txt`, delay 1
+- `sr_site_hold_on_moon` in `common/scripted_effects/sr_sites_generated.txt`, delay 1
 
 ### `space_race_events.20` (visible, `events/space_race_events.txt`)
 
@@ -406,6 +455,17 @@ Trigger: `has_variable = sr_site_notice_heir`
 
 - `sr_site_gained_heir` in `common/scripted_effects/sr_site_effects.txt`, delay 1
 
+### `space_race_events.92` (visible, `events/space_race_events.txt`)
+
+**2026-12-04**: sr_cf_note_diverted, sr_cf_note_lost, sr_fl_cf_note_waiting and sr_cf_caught_at set the variable just before the call; a filter [4 calls]
+
+Trigger: `OR = { has_variable = sr_cf_notice_target has_variable = sr_cf_notice_caught }`
+
+- `sr_cf_note_diverted` in `common/scripted_effects/sr_colony_fleet_effects.txt`, delay 1
+- `sr_cf_note_lost` in `common/scripted_effects/sr_colony_fleet_effects.txt`, delay 1
+- `sr_cf_caught_at` in `common/scripted_effects/sr_colony_ship_effects.txt`, delay 1
+- `sr_fl_cf_note_waiting` in `common/scripted_effects/sr_colony_ship_effects.txt`, delay 1
+
 ### `space_race_events.98` (visible, `events/space_race_events.txt`)
 
 **2026-11-13**: sr_site_event_open sets the variable the trigger reads just before the call; a filter
@@ -420,7 +480,7 @@ Trigger: `has_variable = sr_freed_site`
 
 Trigger: `te_demog_clock_on = yes`
 
-- `te_demog_clock_tick` in `common/scripted_effects/te_demog_fast_effects.txt`, delay 1
+- `te_demog_clock_on_action` in `common/on_actions/te_demog_on_actions.txt`, delay 1
 
 ### `te_judiciary_events.12` (hidden, `events/te_judiciary_events.txt`)
 
@@ -436,7 +496,7 @@ Trigger: `has_variable = te_jud_dt_queue_armed`
 
 Trigger: `has_variable = te_jud_rule_probe_queued`; `te_jud_overhaul_gap >= 20`
 
-- `te_jud_rule_probe_queue` in `common/scripted_effects/te_judiciary_effects.txt`, delay 6
+- `te_jud_rule_probe_queue` in `common/scripted_effects/te_judiciary_effects.txt`, delay 6: law_lag: the trigger reads `modifier:` sums where a law has just changed
 
 ### `te_pb_summit.2` (visible, `events/te_power_bloc_summit_events.txt`)
 
@@ -448,7 +508,7 @@ Trigger: `exists = scope:te_pb_summit_leader`; `OR = { has_variable = te_pb_summ
 
 ### `te_tax.4` (hidden, `events/te_tax_internal_events.txt`)
 
-**2026-11-13**: the tax code's game rule, which every caller already runs under; a filter, not a wait
+**2026-11-13**: the tax code's game rule, which every caller already runs under; a filter, not a wait [5 calls]
 
 Trigger: `te_tax_code_full = yes`
 
@@ -460,7 +520,7 @@ Trigger: `te_tax_code_full = yes`
 
 ### `te_tax.7` (hidden, `events/te_tax_internal_events.txt`)
 
-**2026-11-13**: the tax code's game rule, which every caller already runs under; a filter, not a wait
+**2026-11-13**: the tax code's game rule, which every caller already runs under; a filter, not a wait [6 calls]
 
 Trigger: `te_tax_code_full = yes`
 
@@ -471,7 +531,7 @@ Trigger: `te_tax_code_full = yes`
 
 ### `te_tax.8` (hidden, `events/te_tax_internal_events.txt`)
 
-**2026-11-13**: the dispatcher runs for an AI country under the full code, which holds the tax code law; a filter, not a wait
+**2026-11-13**: the dispatcher runs for an AI country under the full code, which holds the tax code law; a filter, not a wait [6 calls]
 
 Trigger: `te_tax_ai_can_act = yes`
 
@@ -490,13 +550,36 @@ Trigger: `te_tax_code_light_on = yes`
 
 - `te_tax_light_adopt_copied_code` in `common/scripted_effects/te_tax_light_effects.txt`, delay 1
 
+### `te_treaty_ai.3` (visible, `events/te_treaty_ai_events.txt`)
+
+**2026-12-19**: scope:te_tw_donor is saved by te_treaty_ai.1 before the call, so it holds when queued; a filter for a donor gone within the day
+
+Trigger: `exists = scope:te_tw_donor`
+
+- `te_treaty_ai.1` in `events/te_treaty_ai_events.txt`, delay 1
+
+### `te_treaty_amounts.1` (hidden, `events/te_treaty_amounts_events.txt`)
+
+**2026-12-19**: queued from an article's on_entry_into_force, where a party already holds the article being signed or an older one; if the engine drops it, the monthly pulse applies the modifiers within a month, so nothing is lost but the day [15 calls]
+
+Trigger: `OR = { any_scope_treaty = { any_scope_article = { OR = { has_type = science_aid has_type …`
+
+- `forced_disarmament` in `common/treaty_articles/107_dmz_and_disarmament.txt`, delay 1
+- `development_assistance` in `common/treaty_articles/extra_treaty_articles.txt`, delay 1 (2 calls)
+- `education_aid` in `common/treaty_articles/extra_treaty_articles.txt`, delay 1 (2 calls)
+- `healthcare_aid` in `common/treaty_articles/extra_treaty_articles.txt`, delay 1 (2 calls)
+- `nuclear_program_aid` in `common/treaty_articles/extra_treaty_articles.txt`, delay 1 (2 calls)
+- `science_aid` in `common/treaty_articles/extra_treaty_articles.txt`, delay 1 (2 calls)
+- `science_aid_2` in `common/treaty_articles/extra_treaty_articles.txt`, delay 1 (2 calls)
+- `security_aid` in `common/treaty_articles/extra_treaty_articles.txt`, delay 1 (2 calls)
+
 ### `un_court.1` (hidden, `events/un_court_events.txt`)
 
 **2026-11-13**: un_court_referral_on_carried saves both scopes just before the call, after the UN was founded; a filter
 
 Trigger: `has_global_variable = un_founded`; `exists = scope:un_resolution`; `exists = scope:un_crt_region`
 
-- `un_court_referral_on_carried` in `common/scripted_effects/un_justice_effects.txt`, delay 30
+- `un_charter_on_carried` in `common/scripted_effects/un_charter_effects.txt`, delay 30
 
 ### `un_events.103` (visible, `events/un_events.txt`)
 
@@ -510,21 +593,21 @@ Trigger: `exists = scope:resettlement_host`; `NOT = { this = scope:resettlement_
 
 ### `cultural_hegemony.19` (visible, `events/cultural_hegemony_events.txt`)
 
-**2026-11-13**: cancels: queued only for a country whose census is the leader's previous model just after the leader changed model; cancels if the change is undone within the fortnight
+**2026-11-13**: cancels: queued only for a country whose census is the leader's previous model just after the leader changed model; cancels if the change is undone within the fortnight [2 calls]
 
 Trigger: `has_journal_entry = je_cultural_hegemony`; `has_variable = ch_model_census`; `has_global_variable = ch_rank_1_ideology_prev`; `var:ch_model_census = global_var:ch_rank_1_ideology_prev`; `has_global_variable = ch_rank_1_ideology`; `NOT = { var:ch_model_census = global_var:ch_rank_1_ideology }`; `exists = global_var:ch_rank_1`; `NOT = { this = global_var:ch_rank_1 }`
 
 - `ch_fire_model_change_events` in `common/scripted_effects/cultural_hegemony_effects.txt`, delay 14
-- `te_debug_ch_stage_follower_events` in `common/scripted_effects/te_debug_ch_effects.txt`, delay 2
+- `te_debug_ch.1` in `events/te_debug_ch_events.txt`, delay 2
 
 ### `cultural_hegemony.20` (visible, `events/cultural_hegemony_events.txt`)
 
-**2026-11-13**: cancels: ch_domino_source is set just before the call, on a country whose census differs from the leader's model; cancels if it switches within the fortnight
+**2026-11-13**: cancels: ch_domino_source is set just before the call, on a country whose census differs from the leader's model; cancels if it switches within the fortnight [2 calls]
 
 Trigger: `has_journal_entry = je_cultural_hegemony`; `has_variable = ch_domino_source`; `exists = var:ch_domino_source`; `exists = global_var:ch_rank_1`; `NOT = { this = global_var:ch_rank_1 }`; `has_global_variable = ch_rank_1_ideology`; `has_variable = ch_model_census`; `NOT = { var:ch_model_census = global_var:ch_rank_1_ideology }`
 
 - `ch_fire_model_change_events` in `common/scripted_effects/cultural_hegemony_effects.txt`, delay 14
-- `te_debug_ch_stage_follower_events` in `common/scripted_effects/te_debug_ch_effects.txt`, delay 3
+- `te_debug_ch.1` in `events/te_debug_ch_events.txt`, delay 3
 
 ### `decolonization_events.5` (visible, `events/decolonization_events.txt`)
 
@@ -612,13 +695,7 @@ Trigger: `exists = scope:criticizing_country`; `te_ea_cr_condemnable = yes`
 
 Trigger: `nd_crisis_event_matches = yes`
 
-- `nd_nuclear_ultimatum_action` in `common/diplomatic_actions/nuclear_crisis_actions.txt`, delay 14, through `nd_crisis_send_event_in_transit`
-- `nd_nuclear_warning_action` in `common/diplomatic_actions/nuclear_crisis_actions.txt`, delay 14, through `nd_crisis_send_event_in_transit`
-- `nd_guarantee_act_honour` in `common/scripted_effects/nuclear_crisis_effects.txt`, delay 14, through `nd_crisis_send_event_in_transit`
-- `nuclear_incident.5` in `events/nuclear_incident_events.txt`, delay 14, through `nd_crisis_send_event_in_transit`
-- `nuclear_incident.50` in `events/nuclear_incident_events.txt`, delay 14, through `nd_crisis_send_event_in_transit`
-- `nuclear_weapon_events.18` in `events/nuclear_weapon_events.txt`, delay 14, through `nd_crisis_send_event_in_transit`
-- `te_debug_deterrence.3` in `events/te_debug_deterrence_events.txt`, delay 14, through `nd_crisis_send_event_in_transit` (4 calls)
+- `nd_crisis_open` in `common/scripted_effects/nuclear_crisis_effects.txt`, delay 14
 
 ### `nuclear_custody.10` (visible, `events/nuclear_custody_events.txt`)
 
@@ -626,7 +703,7 @@ Trigger: `nd_crisis_event_matches = yes`
 
 Trigger: `var:nd_bp_new_state ?= { is_country_alive = yes nd_is_armed = yes NOT = { has_variable = …`
 
-- `nd_bp_open` in `common/scripted_effects/nuclear_custody_effects.txt`, delay 7
+- `te_civil_war_on_secession_end` in `common/on_actions/te_civil_war_on_actions.txt`, delay 7
 
 ### `nuclear_incident.6` (visible, `events/nuclear_incident_events.txt`)
 
@@ -646,7 +723,7 @@ Trigger: `exists = scope:nd_claim_victim`; `scope:nd_claim_victim = { is_country
 
 ### `nuclear_weapon_events.28` (visible, `events/nuclear_weapon_events.txt`)
 
-**2026-11-13**: cancels: nd_claim_schedule_truth saves both scopes before the call; cancels if either country dies before the truth comes out
+**2026-11-13**: cancels: nd_claim_schedule_truth saves both scopes before the call; cancels if either country dies before the truth comes out [8 calls]
 
 Trigger: `exists = scope:nd_truth_launcher`; `exists = scope:nd_truth_victim`; `scope:nd_truth_launcher = { is_country_alive = yes }`; `scope:nd_truth_victim = { is_country_alive = yes }`
 
@@ -659,7 +736,7 @@ Trigger: `exists = scope:nd_truth_launcher`; `exists = scope:nd_truth_victim`; `
 
 ### `nuclear_weapon_events.29` (visible, `events/nuclear_weapon_events.txt`)
 
-**2026-11-13**: cancels: nd_claim_schedule_truth saves both scopes before the call; cancels if either country dies before the truth comes out
+**2026-11-13**: cancels: nd_claim_schedule_truth saves both scopes before the call; cancels if either country dies before the truth comes out [8 calls]
 
 Trigger: `exists = scope:nd_truth_launcher`; `exists = scope:nd_truth_victim`; `scope:nd_truth_launcher = { is_country_alive = yes }`; `scope:nd_truth_victim = { is_country_alive = yes }`
 
@@ -680,7 +757,7 @@ Trigger: `has_game_rule = covert_warfare_disabled`; `exists = scope:interfering_
 
 ### `society_technology_events.18` (visible, `events/society_technology_events.txt`)
 
-**2026-11-13**: cancels: sent on the first colony, sr_colony_count set before the call and neither charter modifier nor ste_event_18_fired present; cancels if the charter came another way
+**2026-11-13**: cancels: sent on the first colony, sr_colony_count set before the call and neither charter modifier nor ste_event_18_fired present; cancels if the charter came another way [3 calls]
 
 Trigger: `NOT = { has_modifier = ste_space_colony_national }`; `NOT = { has_modifier = ste_space_colony_international }`; `NOT = { has_variable = ste_event_18_fired }`; `OR = { AND = { sr_space_race_on = yes has_variable = sr_colony_count var:sr_colony_count …`
 
@@ -720,17 +797,41 @@ Trigger: `NOT = { sr_mars_landing_choice_made = yes }`
 
 - `je_space_race_mars_landing` in `common/journal_entries/je_space_race.txt`, delay 30
 
+### `te_crim.1` (visible, `events/te_crim_events.txt`)
+
+**2026-12-11**: cancels if the network has gone in the day; queued from its own effect, so it holds when queued
+
+Trigger: `te_pa_on = yes`; `var:te_crim_net_actor ?= { var:te_pa_seat ?= { owner ?= root } }`
+
+- `te_crim_ev_fire` in `common/scripted_effects/te_crim_effects.txt`, delay 1
+
+### `te_crim.2` (visible, `events/te_crim_events.txt`)
+
+**2026-12-11**: cancels if the network has gone in the day; queued from its own effect, so it holds when queued
+
+Trigger: `te_pa_on = yes`; `var:te_crim_net_actor ?= { var:te_crim_cbo_known ?= 1 }`
+
+- `te_crim_ev_fire` in `common/scripted_effects/te_crim_effects.txt`, delay 1
+
+### `te_crim.3` (visible, `events/te_crim_events.txt`)
+
+**2026-12-11**: cancels if the network has gone in the day; queued from its own effect, so it holds when queued
+
+Trigger: `te_pa_on = yes`; `has_variable = te_crim_net_actor`
+
+- `te_crim_ev_fire` in `common/scripted_effects/te_crim_effects.txt`, delay 1
+
 ### `un_events.11` (visible, `events/un_events.txt`)
 
 **2026-11-13**: cancels: un_docket_veto_consequence's limit restates the trigger; cancels if the proposer leaves the UN or answers in the week
 
 Trigger: `je:je_united_nations ?= { has_modifier = un_member_modifier }`; `exists = scope:veto_power`; `NOT = { this = scope:veto_power }`; `NOT = { has_modifier = un_veto_crisis_modifier }`; `NOT = { has_modifier = un_veto_abolition_modifier }`
 
-- `un_docket_veto_consequence` in `common/scripted_effects/un_docket_effects.txt`, delay 7
+- `un_resolution_record_veto` in `common/scripted_effects/un_vote_effects.txt`, delay 7
 
 ### `un_events.12` (visible, `events/un_events.txt`)
 
-**2026-11-13**: cancels: the docket offers it only to a member that passes un_docket_may_propose_<topic>, these conditions, and the vote lock is free (a re-offer releases it first); a vote opened or membership lost in the day cancels the offer
+**2026-11-13**: cancels: the docket offers it only to a member that passes un_docket_may_propose_<topic>, these conditions, and the vote lock is free (a re-offer releases it first); a vote opened or membership lost in the day cancels the offer [4 calls]
 
 Trigger: `je:je_united_nations ?= { has_modifier = un_member_modifier }`; `has_technology_researched = decolonization`; `global_var:un_authority >= 30`; `NOT = { has_modifier = un_decolonization_champion_modifier }`; `NOT = { has_modifier = un_colonial_defender_modifier }`; `NOT = { has_global_variable = un_vote_active }`; `any_country = { any_subject_or_below = { count >= 1 } }`
 
@@ -740,7 +841,7 @@ Trigger: `je:je_united_nations ?= { has_modifier = un_member_modifier }`; `has_t
 
 ### `un_events.14` (visible, `events/un_events.txt`)
 
-**2026-11-13**: cancels: the docket offers it only to a member that passes un_docket_may_propose_<topic>, these conditions, and the vote lock is free (a re-offer releases it first); a vote opened or membership lost in the day cancels the offer
+**2026-11-13**: cancels: the docket offers it only to a member that passes un_docket_may_propose_<topic>, these conditions, and the vote lock is free (a re-offer releases it first); a vote opened or membership lost in the day cancels the offer [3 calls]
 
 Trigger: `je:je_united_nations ?= { has_modifier = un_member_modifier }`; `global_var:un_authority >= 40`; `has_technology_researched = nuclear_weapons`; `NOT = { has_variable = un_nonproliferation_modifier_on }`; `NOT = { has_modifier = un_nonproliferation_refusal_modifier }`; `NOT = { has_global_variable = un_vote_active }`
 
@@ -757,7 +858,7 @@ Trigger: `je:je_united_nations ?= { has_modifier = un_member_modifier }`; `exist
 
 ### `un_events.16` (visible, `events/un_events.txt`)
 
-**2026-11-13**: cancels: the docket offers it only to a member that passes un_docket_may_propose_<topic>, these conditions, and the vote lock is free (a re-offer releases it first); a vote opened or membership lost in the day cancels the offer
+**2026-11-13**: cancels: the docket offers it only to a member that passes un_docket_may_propose_<topic>, these conditions, and the vote lock is free (a re-offer releases it first); a vote opened or membership lost in the day cancels the offer [3 calls]
 
 Trigger: `je:je_united_nations ?= { has_modifier = un_member_modifier }`; `country_rank >= rank_value:major_power`; `global_var:un_authority >= 20`; `has_technology_researched = antibiotics`; `NOT = { has_variable = un_pandemic_cooperation_modifier_on }`; `NOT = { has_modifier = un_pandemic_isolationist_modifier }`; `NOT = { has_global_variable = un_vote_active }`
 
@@ -766,7 +867,7 @@ Trigger: `je:je_united_nations ?= { has_modifier = un_member_modifier }`; `count
 
 ### `un_events.17` (visible, `events/un_events.txt`)
 
-**2026-11-13**: cancels: the docket offers it only to a member that passes un_docket_may_propose_<topic>, these conditions, and the vote lock is free (a re-offer releases it first); a vote opened or membership lost in the day cancels the offer
+**2026-11-13**: cancels: the docket offers it only to a member that passes un_docket_may_propose_<topic>, these conditions, and the vote lock is free (a re-offer releases it first); a vote opened or membership lost in the day cancels the offer [3 calls]
 
 Trigger: `has_game_rule = global_warming_enabled`; `je:je_united_nations ?= { has_modifier = un_member_modifier }`; `global_var:un_authority >= 30`; `has_technology_researched = environmental_movement`; `NOT = { has_variable = un_climate_binding_modifier_on }`; `NOT = { has_modifier = un_climate_refusal_modifier }`; `NOT = { has_global_variable = un_vote_active }`
 
@@ -775,7 +876,7 @@ Trigger: `has_game_rule = global_warming_enabled`; `je:je_united_nations ?= { ha
 
 ### `un_events.18` (visible, `events/un_events.txt`)
 
-**2026-11-13**: cancels: the docket offers it only to a member that passes un_docket_may_propose_<topic>, these conditions, and the vote lock is free (a re-offer releases it first); a vote opened or membership lost in the day cancels the offer
+**2026-11-13**: cancels: the docket offers it only to a member that passes un_docket_may_propose_<topic>, these conditions, and the vote lock is free (a re-offer releases it first); a vote opened or membership lost in the day cancels the offer [3 calls]
 
 Trigger: `je:je_united_nations ?= { has_modifier = un_member_modifier }`; `global_var:un_authority >= 20`; `NOT = { has_variable = un_refugee_program_modifier_on }`; `NOT = { has_modifier = un_refugee_closed_modifier }`; `NOT = { has_global_variable = un_vote_active }`; `any_country = { NOT = { this = ROOT } OR = { is_at_war = yes any_scope_state = { average_…`
 
@@ -784,7 +885,7 @@ Trigger: `je:je_united_nations ?= { has_modifier = un_member_modifier }`; `globa
 
 ### `un_events.19` (visible, `events/un_events.txt`)
 
-**2026-11-13**: cancels: the docket offers it only to a member that passes un_docket_may_propose_<topic>, these conditions, and the vote lock is free (a re-offer releases it first); a vote opened or membership lost in the day cancels the offer
+**2026-11-13**: cancels: the docket offers it only to a member that passes un_docket_may_propose_<topic>, these conditions, and the vote lock is free (a re-offer releases it first); a vote opened or membership lost in the day cancels the offer [3 calls]
 
 Trigger: `je:je_united_nations ?= { has_modifier = un_member_modifier }`; `global_var:un_authority >= 40`; `has_technology_researched = space_exploration`; `country_rank >= rank_value:major_power`; `NOT = { has_variable = un_space_partnership_modifier_on }`; `NOT = { has_modifier = un_space_independent_modifier }`; `NOT = { has_global_variable = un_vote_active }`
 
@@ -793,7 +894,7 @@ Trigger: `je:je_united_nations ?= { has_modifier = un_member_modifier }`; `globa
 
 ### `un_events.2` (visible, `events/un_events.txt`)
 
-**2026-11-13**: cancels: the docket offers it only to a member that passes un_docket_may_propose_<topic>, these conditions, and the vote lock is free (a re-offer releases it first); a vote opened or membership lost in the day cancels the offer
+**2026-11-13**: cancels: the docket offers it only to a member that passes un_docket_may_propose_<topic>, these conditions, and the vote lock is free (a re-offer releases it first); a vote opened or membership lost in the day cancels the offer [2 calls]
 
 Trigger: `je:je_united_nations ?= { has_modifier = un_member_modifier }`; `exists = scope:condemned_country`; `NOT = { this = scope:condemned_country }`; `NOT = { has_global_variable = un_vote_active }`
 
@@ -806,11 +907,11 @@ Trigger: `je:je_united_nations ?= { has_modifier = un_member_modifier }`; `exist
 
 Trigger: `je:je_united_nations ?= { has_modifier = un_member_modifier }`; `country_rank >= rank_value:great_power`; `exists = scope:walkout_leader`; `NOT = { this = scope:walkout_leader }`; `NOT = { has_modifier = un_walkout_condemn_modifier }`; `NOT = { has_modifier = un_walkout_join_modifier }`
 
-- `un_docket_walkout_consequence` in `common/scripted_effects/un_docket_effects.txt`, delay 7
+- `un_leave_organisation` in `common/scripted_effects/un_ladder_effects.txt`, delay 7
 
 ### `un_events.21` (visible, `events/un_events.txt`)
 
-**2026-11-13**: cancels: the docket offers it only to a member that passes un_docket_may_propose_<topic>, these conditions, and the vote lock is free (a re-offer releases it first); a vote opened or membership lost in the day cancels the offer
+**2026-11-13**: cancels: the docket offers it only to a member that passes un_docket_may_propose_<topic>, these conditions, and the vote lock is free (a re-offer releases it first); a vote opened or membership lost in the day cancels the offer [3 calls]
 
 Trigger: `je:je_united_nations ?= { has_modifier = un_member_modifier }`; `global_var:un_authority >= 30`; `has_technology_researched = international_trade`; `NOT = { has_global_variable = un_agency_itlos }`; `NOT = { has_variable = un_law_of_sea_modifier_on }`; `NOT = { has_modifier = un_law_of_sea_refusal_modifier }`; `NOT = { has_global_variable = un_vote_active }`
 
@@ -819,7 +920,7 @@ Trigger: `je:je_united_nations ?= { has_modifier = un_member_modifier }`; `globa
 
 ### `un_events.22` (visible, `events/un_events.txt`)
 
-**2026-11-13**: cancels: the docket offers it only to a member that passes un_docket_may_propose_<topic>, these conditions, and the vote lock is free (a re-offer releases it first); a vote opened or membership lost in the day cancels the offer
+**2026-11-13**: cancels: the docket offers it only to a member that passes un_docket_may_propose_<topic>, these conditions, and the vote lock is free (a re-offer releases it first); a vote opened or membership lost in the day cancels the offer [4 calls]
 
 Trigger: `je:je_united_nations ?= { has_modifier = un_member_modifier }`; `global_var:un_authority >= 40`; `has_technology_researched = human_rights`; `country_rank >= rank_value:major_power`; `NOT = { has_global_variable = un_agency_icc }`; `NOT = { has_variable = un_icc_member_modifier_on }`; `NOT = { has_modifier = un_icc_refusal_modifier }`; `NOT = { has_global_variable = un_vote_active }`
 
@@ -829,7 +930,7 @@ Trigger: `je:je_united_nations ?= { has_modifier = un_member_modifier }`; `globa
 
 ### `un_events.23` (visible, `events/un_events.txt`)
 
-**2026-11-13**: cancels: the docket offers it only to a member that passes un_docket_may_propose_<topic>, these conditions, and the vote lock is free (a re-offer releases it first); a vote opened or membership lost in the day cancels the offer
+**2026-11-13**: cancels: the docket offers it only to a member that passes un_docket_may_propose_<topic>, these conditions, and the vote lock is free (a re-offer releases it first); a vote opened or membership lost in the day cancels the offer [3 calls]
 
 Trigger: `has_game_rule = nuclear_weapons_enabled`; `je:je_united_nations ?= { has_modifier = un_member_modifier }`; `global_var:un_authority >= 30`; `has_technology_researched = nuclear_weapons`; `NOT = { has_global_variable = un_agency_cppnm }`; `NOT = { has_variable = un_physical_protection_modifier_on }`; `NOT = { has_modifier = un_physical_protection_refusal_modifier }`; `NOT = { has_global_variable = un_vote_active }`
 
@@ -838,7 +939,7 @@ Trigger: `has_game_rule = nuclear_weapons_enabled`; `je:je_united_nations ?= { h
 
 ### `un_events.3` (visible, `events/un_events.txt`)
 
-**2026-11-13**: cancels: the docket offers it only to a member that passes un_docket_may_propose_<topic>, these conditions, and the vote lock is free (a re-offer releases it first); a vote opened or membership lost in the day cancels the offer
+**2026-11-13**: cancels: the docket offers it only to a member that passes un_docket_may_propose_<topic>, these conditions, and the vote lock is free (a re-offer releases it first); a vote opened or membership lost in the day cancels the offer [4 calls]
 
 Trigger: `je:je_united_nations ?= { has_modifier = un_member_modifier }`; `NOT = { has_variable = un_human_rights_declaration_modifier_on }`; `NOT = { has_modifier = un_human_rights_refusal_modifier }`; `has_technology_researched = human_rights`; `global_var:un_authority >= 40`; `NOT = { has_global_variable = un_vote_active }`
 
@@ -860,7 +961,7 @@ Trigger: `has_global_variable = un_founded`; `has_global_variable = un_agency_ic
 
 Trigger: `has_global_variable = un_founded`; `je:je_united_nations ?= { has_modifier = un_member_modifier }`; `un_tier_at_least_strong = yes`; `any_interest_group = { un_regime_ig_resents_un = yes is_powerful = yes }`
 
-- `un_regime_sovereignty_leave_check` in `common/scripted_effects/un_regime_effects.txt`, delay 30
+- `je_united_nations` in `common/journal_entries/je_united_nations.txt`, delay 30
 
 ### `un_events.35` (visible, `events/un_events.txt`)
 
@@ -868,11 +969,11 @@ Trigger: `has_global_variable = un_founded`; `je:je_united_nations ?= { has_modi
 
 Trigger: `has_global_variable = un_founded`; `je:je_united_nations ?= { has_modifier = un_member_modifier }`; `NOT = { has_modifier = un_loan_repayment_modifier }`; `un_loan_amount_value > 0`
 
-- `un_docket_take_up_loan` in `common/scripted_effects/un_docket_effects.txt`, delay 1
+- `un_docket_scan` in `common/scripted_effects/un_docket_effects.txt`, delay 1
 
 ### `un_events.37` (visible, `events/un_events.txt`)
 
-**2026-11-13**: cancels: the docket offers it only to a member that passes un_docket_may_propose_<topic>, these conditions, and the vote lock is free (a re-offer releases it first); a vote opened or membership lost in the day cancels the offer
+**2026-11-13**: cancels: the docket offers it only to a member that passes un_docket_may_propose_<topic>, these conditions, and the vote lock is free (a re-offer releases it first); a vote opened or membership lost in the day cancels the offer [3 calls]
 
 Trigger: `je:je_united_nations ?= { has_modifier = un_member_modifier }`; `global_var:un_authority >= 40`; `un_charter_has_reform = { LEVEL = 1 }`; `has_global_variable = un_agency_unesco`; `has_technology_researched = mass_media`; `NOT = { has_global_variable = un_agency_ccd }`; `NOT = { has_variable = un_cultural_diversity_modifier_on }`; `NOT = { has_modifier = un_cultural_diversity_refusal_modifier }`; `NOT = { un_regime_cultural_hegemon = yes }`; `NOT = { has_global_variable = un_vote_active }`
 
@@ -881,7 +982,7 @@ Trigger: `je:je_united_nations ?= { has_modifier = un_member_modifier }`; `globa
 
 ### `un_events.38` (visible, `events/un_events.txt`)
 
-**2026-11-13**: cancels: the docket offers it only to a member that passes un_docket_may_propose_<topic>, these conditions, and the vote lock is free (a re-offer releases it first); a vote opened or membership lost in the day cancels the offer
+**2026-11-13**: cancels: the docket offers it only to a member that passes un_docket_may_propose_<topic>, these conditions, and the vote lock is free (a re-offer releases it first); a vote opened or membership lost in the day cancels the offer [3 calls]
 
 Trigger: `has_game_rule = nuclear_weapons_enabled`; `je:je_united_nations ?= { has_modifier = un_member_modifier }`; `global_var:un_authority >= 40`; `un_charter_has_reform = { LEVEL = 2 }`; `has_global_variable = un_agency_iaea`; `has_technology_researched = nuclear_weapons`; `nd_is_armed = no`; `NOT = { has_global_variable = un_agency_tpnw }`; `NOT = { has_variable = un_nuclear_ban_modifier_on }`; `NOT = { has_modifier = un_nuclear_ban_refusal_modifier }`; `NOT = { has_global_variable = un_vote_active }`
 
@@ -890,7 +991,7 @@ Trigger: `has_game_rule = nuclear_weapons_enabled`; `je:je_united_nations ?= { h
 
 ### `un_events.39` (visible, `events/un_events.txt`)
 
-**2026-11-13**: cancels: the docket offers it only to a member that passes un_docket_may_propose_<topic>, these conditions, and the vote lock is free (a re-offer releases it first); a vote opened or membership lost in the day cancels the offer
+**2026-11-13**: cancels: the docket offers it only to a member that passes un_docket_may_propose_<topic>, these conditions, and the vote lock is free (a re-offer releases it first); a vote opened or membership lost in the day cancels the offer [3 calls]
 
 Trigger: `je:je_united_nations ?= { has_modifier = un_member_modifier }`; `un_docket_topic_open_narcotics = yes`; `country_rank >= rank_value:major_power`; `has_technology_researched = pharmaceuticals`; `NOT = { has_variable = un_narcotics_control_modifier_on }`; `NOT = { has_modifier = un_narcotics_refusal_modifier }`; `NOT = { has_global_variable = un_vote_active }`
 
@@ -903,11 +1004,11 @@ Trigger: `je:je_united_nations ?= { has_modifier = un_member_modifier }`; `un_do
 
 Trigger: `je:je_united_nations ?= { has_modifier = un_member_modifier }`; `country_rank >= rank_value:major_power`; `exists = scope:peacekeeping_target`; `NOT = { this = scope:peacekeeping_target }`; `NOT = { has_war_with = scope:peacekeeping_target }`; `scope:peacekeeping_target = { NOT = { has_modifier = un_peacekeeping_welcomed_modifier } …`
 
-- `un_docket_take_up_collapse` in `common/scripted_effects/un_docket_effects.txt`, delay 1
+- `un_docket_scan` in `common/scripted_effects/un_docket_effects.txt`, delay 1
 
 ### `un_events.40` (visible, `events/un_events.txt`)
 
-**2026-11-13**: cancels: the docket offers it only to a member that passes un_docket_may_propose_<topic>, these conditions, and the vote lock is free (a re-offer releases it first); a vote opened or membership lost in the day cancels the offer
+**2026-11-13**: cancels: the docket offers it only to a member that passes un_docket_may_propose_<topic>, these conditions, and the vote lock is free (a re-offer releases it first); a vote opened or membership lost in the day cancels the offer [3 calls]
 
 Trigger: `has_game_rule = global_commons_enabled`; `je:je_united_nations ?= { has_modifier = un_member_modifier }`; `un_docket_topic_open_antarctic = yes`; `has_technology_researched = space_exploration`; `NOT = { has_variable = un_antarctic_treaty_modifier_on }`; `NOT = { has_modifier = un_antarctic_refusal_modifier }`; `NOT = { has_global_variable = un_vote_active }`
 
@@ -916,7 +1017,7 @@ Trigger: `has_game_rule = global_commons_enabled`; `je:je_united_nations ?= { ha
 
 ### `un_events.41` (visible, `events/un_events.txt`)
 
-**2026-11-13**: cancels: the docket offers it only to a member that passes un_docket_may_propose_<topic>, these conditions, and the vote lock is free (a re-offer releases it first); a vote opened or membership lost in the day cancels the offer
+**2026-11-13**: cancels: the docket offers it only to a member that passes un_docket_may_propose_<topic>, these conditions, and the vote lock is free (a re-offer releases it first); a vote opened or membership lost in the day cancels the offer [3 calls]
 
 Trigger: `sr_space_race_on = yes`; `je:je_united_nations ?= { has_modifier = un_member_modifier }`; `un_docket_topic_open_asat = yes`; `has_technology_researched = space_exploration`; `NOT = { has_variable = un_dkt_asat_struck }`; `NOT = { has_variable = un_asat_moratorium_modifier_on }`; `NOT = { has_modifier = un_asat_refusal_modifier }`; `NOT = { has_global_variable = un_vote_active }`
 
@@ -925,7 +1026,7 @@ Trigger: `sr_space_race_on = yes`; `je:je_united_nations ?= { has_modifier = un_
 
 ### `un_events.42` (visible, `events/un_events.txt`)
 
-**2026-11-13**: cancels: the docket offers it only to a member that passes un_docket_may_propose_<topic>, these conditions, and the vote lock is free (a re-offer releases it first); a vote opened or membership lost in the day cancels the offer
+**2026-11-13**: cancels: the docket offers it only to a member that passes un_docket_may_propose_<topic>, these conditions, and the vote lock is free (a re-offer releases it first); a vote opened or membership lost in the day cancels the offer [4 calls]
 
 Trigger: `sr_colonies_full_enabled = yes`; `je:je_united_nations ?= { has_modifier = un_member_modifier }`; `un_docket_topic_open_colony_protection = yes`; `sr_has_space_colony = yes`; `NOT = { has_variable = un_dkt_colony_actor }`; `NOT = { has_variable = un_colony_protection_modifier_on }`; `NOT = { has_modifier = un_colony_protection_refusal_modifier }`; `NOT = { has_global_variable = un_vote_active }`
 
@@ -933,9 +1034,18 @@ Trigger: `sr_colonies_full_enabled = yes`; `je:je_united_nations ?= { has_modifi
 - `un_docket_take_up_agenda` in `common/scripted_effects/un_docket_effects.txt`, delay 1, through `un_docket_send_offer`
 - `un_events.42` in `events/un_events.txt`, delay 1, through `un_docket_send_offer` (2 calls)
 
+### `un_events.44` (visible, `events/un_events.txt`)
+
+**2026-12-19**: cancels: the docket offers it only to a member that passes un_docket_may_propose_<topic>, these conditions, and the vote lock is free (a re-offer releases it first); a vote opened or membership lost in the day cancels the offer [3 calls]
+
+Trigger: `has_game_rule = global_commons_enabled`; `je:je_united_nations ?= { has_modifier = un_member_modifier }`; `un_docket_topic_open_seabed_conservation = yes`; `any_scope_state = { is_coastal = yes }`; `NOT = { has_variable = un_seabed_conservation_modifier_on }`; `NOT = { has_modifier = un_seabed_conservation_refusal_modifier }`; `NOT = { has_global_variable = un_vote_active }`
+
+- `un_docket_scan` in `common/scripted_effects/un_docket_effects.txt`, delay 1, through `un_docket_send_offer`
+- `un_events.44` in `events/un_events.txt`, delay 1, through `un_docket_send_offer` (2 calls)
+
 ### `un_events.6` (visible, `events/un_events.txt`)
 
-**2026-11-13**: cancels: the docket offers it only to a member that passes un_docket_may_propose_<topic>, these conditions, and the vote lock is free (a re-offer releases it first); a vote opened or membership lost in the day cancels the offer
+**2026-11-13**: cancels: the docket offers it only to a member that passes un_docket_may_propose_<topic>, these conditions, and the vote lock is free (a re-offer releases it first); a vote opened or membership lost in the day cancels the offer [3 calls]
 
 Trigger: `je:je_united_nations ?= { has_modifier = un_member_modifier }`; `country_rank >= rank_value:great_power`; `un_charter_reform_ripe = yes`; `NOT = { un_resolution_topic_on_cooldown = { TOPIC = reform } }`; `NOT = { has_modifier = un_reform_champion_modifier }`; `NOT = { has_modifier = un_reform_opponent_modifier }`; `NOT = { has_global_variable = un_vote_active }`
 
@@ -948,7 +1058,7 @@ Trigger: `je:je_united_nations ?= { has_modifier = un_member_modifier }`; `count
 
 Trigger: `je:je_united_nations ?= { has_modifier = un_member_modifier }`; `country_rank >= rank_value:major_power`; `exists = scope:crisis_country`; `NOT = { this = scope:crisis_country }`; `NOT = { has_war_with = scope:crisis_country }`; `NOT = { has_modifier = un_humanitarian_aid_modifier }`; `NOT = { has_modifier = un_humanitarian_token_modifier }`
 
-- `un_docket_take_up_famine` in `common/scripted_effects/un_docket_effects.txt`, delay 1
+- `un_docket_scan` in `common/scripted_effects/un_docket_effects.txt`, delay 1
 
 ### `un_events.8` (visible, `events/un_events.txt`)
 
@@ -960,7 +1070,7 @@ Trigger: `je:je_united_nations ?= { has_modifier = un_member_modifier }`; `exist
 
 ### `un_events.9` (visible, `events/un_events.txt`)
 
-**2026-11-13**: cancels: the docket offers it only to a member that passes un_docket_may_propose_<topic>, these conditions, and the vote lock is free (a re-offer releases it first); a vote opened or membership lost in the day cancels the offer
+**2026-11-13**: cancels: the docket offers it only to a member that passes un_docket_may_propose_<topic>, these conditions, and the vote lock is free (a re-offer releases it first); a vote opened or membership lost in the day cancels the offer [3 calls]
 
 Trigger: `je:je_united_nations ?= { has_modifier = un_member_modifier }`; `global_var:un_authority >= 40`; `NOT = { has_variable = un_heritage_program_modifier_on }`; `NOT = { has_modifier = un_heritage_refusal_modifier }`; `NOT = { has_global_variable = un_vote_active }`
 

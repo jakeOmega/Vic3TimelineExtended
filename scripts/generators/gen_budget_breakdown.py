@@ -62,6 +62,8 @@ SOURCES = {
             "un_peacekeeping_contributor_cost",
             "un_development_contributor_cost", "un_humanitarian_aid_cost", "un_humanitarian_token_cost",
             "un_observer_mission_cost", "un_peacekeeping_deployment_cost", "un_mission_service_cost",
+            # A donor's UN Mission Support treaties (#546)
+            "te_ta_un_support_paid",
             "un_dues_modifier", "un_loan_repayment_modifier", "te_seabed_royalty_modifier",
             # Paid to the UN only by a Law of the Sea party under regulation;
             # beside the royalty it is closest to (no category of its own).
@@ -285,7 +287,10 @@ ROW_TOOLTIPS = {
     "additional_income": "Additional income no row above claims.",
     "additional_expense": "Additional expenses no row above claims.",
     "other_income": "What the rows above leave of the budget's weekly income: temporary flows and uncategorized items.",
-    "other_expense": "What the rows above leave of the budget's weekly expenses: temporary flows and uncategorized items.",
+    # A third of the budget sat here one week with no word of why (#2012): the
+    # game's welfare figure read 0 while its weekly total held the payments.
+    "other_expense": "What the game's weekly total holds beyond the rows above: temporary flows and uncategorized items. It is negative when the total leaves out part of a row."
+                     "[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.GetWelfarePaymentsExpenses, '(CFixedPoint)0' ), 'te_budget_chart_other_expense_welfare', 'te_pa_empty' )]",
     "administration": "Government Administration's cost that no institution takes: unused capacity and bureaucracy used outside institutions.",
     "wages_army": "The army's wages: its forecast total less its goods.",
     "wages_navy": "The navy's wages: its forecast total less its goods.",
@@ -296,6 +301,8 @@ ROW_TOOLTIPS = {
 }
 for key, text in ROW_TOOLTIPS.items():
     LOCALIZATION[key + "_tt"] = text
+# Spliced into Other Expenses' hover while the welfare figure reads 0.
+LOCALIZATION["other_expense_welfare"] = "\\n\\nWelfare Payments read 0 this week. If the country pays welfare, the payments are counted here."
 
 
 def row_tooltip(side, key):

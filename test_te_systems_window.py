@@ -915,7 +915,7 @@ class TabContentTest(unittest.TestCase):
         start = content.rindex("flowcontainer = {", 0, guard)
         own = content[start:_close(content, content.index("{", start)) + 1]  # the guard's wrapper, no further
         self.assertEqual(content[start + len(own):].strip(), "", "the guard's wrapper ends the tab's content")
-        self.assertRegex(own, rf'^flowcontainer = \{{\s*using = te_own_country_only\s*parentanchor = hcenter\s*'
+        self.assertRegex(own, rf'^flowcontainer = \{{\s*using = te_own_country_only\s*minimumsize = \{{ 520 -1 \}}\s*'
                               rf'direction = vertical\s*ignoreinvisible = yes\s*flowcontainer = \{{\s*'
                               rf'datacontext = "\[GetPlayerJournalEntry\(\'{key}\'\)\]"\s*parentanchor = hcenter\s*'
                               rf'direction = vertical\s*ignoreinvisible = yes\s*spacing = 10\s')
@@ -925,8 +925,10 @@ class TabContentTest(unittest.TestCase):
         self.assertEqual(shown[:1] + live, types)
         self.assertEqual(shown[1:], ["te_sr_sec_colonies_brief"] if m == "solar_colonization" else [])
         self.assertNotIn("JournalEntry", content[:guard])
+        # a fixed slot, unanchored, the button centered in it (gotcha #52, #2040)
+        self.assertRegex(own, r'widget = \{\s*visible = "\[JournalEntry\.IsActive\]"\s*size = \{ 520 32 \}\s*button = \{')
         button = own[own.index("button = {"):]
-        for line in ('visible = "[JournalEntry.IsActive]"', "size = { 480 32 }", 'text = "te_system_tab_open_journal"',
+        for line in ("parentanchor = center", "size = { 480 32 }", 'text = "te_system_tab_open_journal"',
                      'tooltip = "te_window_space_race_open_journal_tt"',
                      'onclick = "[InformationPanelBar.OpenJournalEntryPanel(JournalEntry.AccessSelf)]"'):
             self.assertIn(line, button)
@@ -1217,29 +1219,39 @@ class WideTest(unittest.TestCase):
             self.assertRegex(panel, r'blockoverride "window_header_name" \{\s*text = "te_systems_window_title"')
 
     def test_the_wide_strip_is_the_narrow_strips_side_by_side(self):
+        """Each system strip as cells of its narrow slot's width between two dividers, the same tabs with the same
+        overrides, each hidden on its strip gate, so a tab a game rule hides leaves the rest as wide (#2039)."""
         narrow = _type_body(self.generated, "te_systems_window_strips_narrow")
         wide = _type_body(self.generated, "te_systems_window_strips_wide")
-        n = [_block_at(narrow, m.start()) for m in re.finditer(r"\b(?:te_tab_buttons_six|tab_buttons) = \{", narrow)]
-        w = [_block_at(wide, m.start()) for m in re.finditer(r"\b(?:te_tab_buttons_six|tab_buttons) = \{", wide)]
-        self.assertEqual(len(n), len(w))
-        size = "minimumsize = { 540 -1 }\nmaximumsize = { 540 -1 }"
-        for a, b in zip(n, w):
-            lines = [ln.strip() for ln in b.splitlines() if ln.strip()]
-            self.assertIn(size, "\n".join(lines))
-            # the same slots, but for the width (and the developer strip's
-            # gate, which its wide row carries)
-            self.assertEqual([ln for ln in lines if not ln.endswith("size = { 540 -1 }") and not ln.startswith("visible")],
-                             [ln.strip() for ln in a.splitlines() if ln.strip() and not ln.strip().startswith("visible")])
-        # the system strips in one centered row, then the developer strip
         row = _block_at(wide, wide.index("hbox = {"))
-        self.assertRegex(row, r"^hbox = \{[^{}]*expand = \{\}\s*(?:te_tab_buttons_six|tab_buttons) = \{")
-        self.assertRegex(row, r"\}\s*expand = \{\}\s*\}$")
-        self.assertEqual(len(re.findall(r"\b(?:te_tab_buttons_six|tab_buttons) = \{", row)), len({t.row for t in gen.TABS}))
-        self.assertNotIn("visible", re.split(r"\b(?:te_tab_buttons_six|tab_buttons) = \{", row)[0])    # the system strips show to all
-        # the developer strip's row carries its gate (its strip, as the wide
-        # strips do, carries none)
+        self.assertRegex(row, r"^hbox = \{[^{}]*expand = \{\}\s*te_tab_divider = \{\}")
+        self.assertRegex(row, r"te_tab_divider = \{\}\s*expand = \{\}\s*\}$")
+        self.assertNotRegex(row, r"\b(?:te_tab_buttons_six|tab_buttons) = \{")
+        self.assertNotIn("visible", row.split("te_tab_cell = {")[0])    # the system strips show to all
+        strips = [part for part in re.split(r"te_tab_divider = \{\}", row)[1:-1] if "te_tab_cell" in part]
+        rows = sorted({t.row for t in gen.TABS})
+        self.assertEqual(len(strips), len(rows))
+        slot = re.compile(r'"(?:first|second|third|fourth|fifth|sixth)_button')
+        squash = lambda text: " ".join(text.split())  # noqa: E731
+        for r, strip in zip(rows, strips):
+            tabs = [t for t in gen.TABS if t.row == r]
+            width = 87 if len(tabs) == 6 else 105
+            self.assertEqual(gen.cell_width(max(len(tabs), 5)), width)
+            cells = [_block_at(strip, m.start()) for m in re.finditer(r"te_tab_cell = \{", strip)]
+            self.assertEqual(len(cells), len(tabs))
+            for i, (t, cell) in enumerate(zip(tabs, cells)):
+                with self.subTest(tab=t.key):
+                    self.assertIn(f'blockoverride "cell_size" {{ size = {{ {width} 44 }} }}', cell)
+                    self.assertEqual('"cell_shown"' in cell, t.strip is not None)
+                    if t.strip is not None:
+                        self.assertIn(gen.rooted(t.strip, gen.PLAYER_ROOT), re.search(r'"cell_shown" \{ (.*) \}', cell).group(1))
+                    self.assertEqual(re.findall(r'input_action = "(\w+)"', cell), [f"tab_{i + 1}"] if i < 5 else [])
+                    own = squash(cell[cell.index('blockoverride "cell_button"'):].rstrip().rstrip("}"))
+                    self.assertIn(own, slot.sub('"cell_button', squash(narrow)))
+        # the developer strip's row carries its gate (its strip carries none)
         dev = _block_at(wide, wide.index("hbox = {", wide.index("TEMPORARY")))
         self.assertIn(f'visible = "[{gen.shown("te_tp_tab_sgui")}]"', dev.split("tab_buttons = {")[0])
+        self.assertIn("minimumsize = { 540 -1 }", dev)
         self.assertIn('text = "te_tp_tab"', dev)
 
     def test_the_wide_column(self):
@@ -1272,6 +1284,9 @@ class WideTest(unittest.TestCase):
                     # ^ and $ without re.M: the whole content is the body, its title's width and its layout
                     self.assertRegex(content, rf'^\t+{t.body} = \{{\n'
                                               rf'\t+blockoverride "{gen.TITLE_HOOK}" \{{\n\t+size = \{{ 1620 44 \}}\n\t+\}}\n'
+                                              # the foot's two slots, as wide as the title, so they stay centered
+                                              r'\t+blockoverride "te_tab_foot_strip_size" \{\n\t+minimumsize = \{ 1620 -1 \}\n\t+\}\n'
+                                              r'\t+blockoverride "te_tab_foot_button_size" \{\n\t+size = \{ 1620 32 \}\n\t+\}\n'
                                               rf'\t+blockoverride "{t.layout}" \{{\n'
                                               rf'\t+{t.wide} = \{{\}}\n\t+\}}\n\t+\}}\n\t+\}}$')
         at = [column.index(f'name = "te_systems_window_{t.key}_tab_wide"') for t in gen.TABS]
@@ -1672,7 +1687,7 @@ class TabNameSizeTest(unittest.TestCase):
             sys.path.insert(0, sys_path)
         import gen_te_systems_window as gen
         self.assertEqual(gen.TAB_NAME_SIZE, 14)
-        slot = re.compile(r'blockoverride "(?:first|second|third|fourth|fifth|sixth)_button(?:_selected)?" \{\s*'
+        slot = re.compile(r'blockoverride "(?:first|second|third|fourth|fifth|sixth|cell)_button(?:_selected)?" \{\s*'
                           r'text = "(te_(?:window|ni)_tab_\w+|\w+)"\s*(fontsize = (\d+))?\s*\}')
         for name, least in (("te_systems_window_generated.gui", 60), ("te_national_info_generated.gui", 20)):
             text = (root / "gui" / name).read_text(encoding="utf-8-sig")

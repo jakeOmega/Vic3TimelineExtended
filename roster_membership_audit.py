@@ -459,19 +459,10 @@ def load_state(mod_path: str, vanilla_data: dict | None = None):
     from mod_state import ModState
 
     if vanilla_data is None:
-        import json
-
         import vanilla_parsed
 
-        snap_dir = os.path.join(mod_path, "vanilla_parsed")
-        manifest = vanilla_parsed.read_manifest(snap_dir) or {}
-        vanilla_data = {}
-        for et in ENTITY_TYPES:
-            info = manifest.get("entity_types", {}).get(et)
-            if not info:
-                continue
-            with open(os.path.join(snap_dir, info["file"]), "r", encoding="utf-8") as fh:
-                vanilla_data[et] = vanilla_parsed.decode(json.load(fh))
+        vanilla_data = vanilla_parsed.load_tables(
+            ENTITY_TYPES, os.path.join(mod_path, "vanilla_parsed"))
     base = {et: "" for et in ENTITY_TYPES}
     mod = {et: os.path.join(mod_path, "common", d) for et, d in ENTITY_TYPES.items()}
     return ModState(base, mod, vanilla_data=vanilla_data)

@@ -2,9 +2,15 @@
 engine's load order, as external_mod_overlap models it, give a key different
 values. One fixture (a vanilla tree and a mod) is read both ways the audit
 runs: from a snapshot built off the vanilla tree, as CI does, and from the
-vanilla files themselves, as a machine with the game does."""
+vanilla files themselves, as a machine with the game does.
+
+ModState itself merges in the engine's order, so to have something to find,
+the audit's own tests load it through `one_pass_merge` (what ModState did
+before #1191) and a snapshot that doesn't say which file a vanilla key is in.
+MergeInLoadOrderTests reads the same fixture with the real merge."""
 from __future__ import annotations
 
+import json
 import os
 import tempfile
 import unittest
@@ -21,6 +27,7 @@ from load_order_audit import (
     UNDETERMINED,
     VANILLA_ONLY,
 )
+from mod_state import EntityTable, ModState, merge_in_load_order, parser_for
 
 TYPES = {
     "Modifiers": "static_modifiers",
@@ -101,22 +108,45 @@ def build_fixture(tmp):
     return install, mod
 
 
+def one_pass_merge(entity_type, vanilla, mod_files, *, vanilla_known=True):
+    """Vanilla, then the mod's files in name order, each laid over the last."""
+    parser = parser_for(entity_type)
+    parser.data = dict(vanilla)
+    for _path, data in mod_files:
+        parser.merge_data(data)
+    return parser.data
+
+
+def forget_key_files(snap):
+    """Make the snapshot at `snap` one built before #1191."""
+    path = os.path.join(snap, "manifest.json")
+    with open(path, encoding="utf-8") as fh:
+        manifest = json.load(fh)
+    del manifest["entity_files"]
+    with open(path, "w", encoding="utf-8") as fh:
+        json.dump(manifest, fh)
+
+
 def game_state(install, mod):
-    from mod_state import ModState
     game_common = os.path.join(install, "game", "common")
     return ModState({et: os.path.join(game_common, d) for et, d in TYPES.items()},
                     {et: os.path.join(mod, "common", d) for et, d in {**TYPES, **MOD_ONLY}.items()})
 
 
 class _Fixture(unittest.TestCase):
-    """Builds the fixture once and runs the audit in both modes."""
+    """Builds the fixture once and runs the audit in both modes, on a
+    ModState that merges in one pass."""
 
     @classmethod
     def setUpClass(cls):
+        patcher = mock.patch("mod_state.merge_in_load_order", one_pass_merge)
+        patcher.start()
+        cls.addClassCleanup(patcher.stop)
         cls._tmp = tempfile.TemporaryDirectory()
         cls.install, cls.mod = build_fixture(cls._tmp.name)
         snap = os.path.join(cls.mod, "vanilla_parsed")
         vanilla_parsed.build(cls.install, snap, game_version="test")
+        forget_key_files(snap)
         cls.snapshot = loa.audit(
             loa.load_state(cls.mod), cls.mod,
             emo.VanillaIndex(game_common=None, snapshot_dir=snap))
@@ -435,7 +465,9 @@ class ReportTests(_Fixture):
             _write(install, "game/common/static_modifiers/30_c.txt", "v_other = { a = 1 }\n")
             _write(mod, "common/static_modifiers/20_mid.txt",
                    "v_mid = { a = 2 }\nINJECT:v_other = { b = 1 }\n")
-            vanilla_parsed.build(install, os.path.join(mod, "vanilla_parsed"), game_version="test")
+            snap = os.path.join(mod, "vanilla_parsed")
+            vanilla_parsed.build(install, snap, game_version="test")
+            forget_key_files(snap)
             result = loa.audit(mod_path=mod)
             # Undetermined is neither clean nor a finding: listed, and not a failure.
             self.assertEqual([r.kind for r in result.rows], [UNDETERMINED])
@@ -523,7 +555,7 @@ class VanillaSourceTests(unittest.TestCase):
                 mock.patch("path_constants.mod_path", self.mod, create=True):
             summary = loa.regenerate(ms)
         self.assertEqual(summary["mode"], loa.SNAPSHOT_MODE)
-        self.assertEqual(summary["undetermined"], 2)
+        self.assertEqual(summary["undetermined"], 0)
         self.assertTrue(os.path.isfile(os.path.join(self.mod, loa.REPORT_PATH)))
 
     def test_an_unchanged_file_is_scanned_once(self):
@@ -549,6 +581,113 @@ class VanillaSourceTests(unittest.TestCase):
         self.assertEqual(len(cache), 2)
         self.assertIsNot(cut, whole)
         self.assertEqual(emo._scan_file(full, cache, 20)[0], cut)
+
+
+class MergeInLoadOrderTests(unittest.TestCase):
+    """The real merge on the audit's fixture, with the game files and from a
+    snapshot: what the engine loads, and the same either way."""
+
+    @classmethod
+    def setUpClass(cls):
+        tmp = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(tmp.cleanup)
+        cls.install, cls.mod = build_fixture(tmp.name)
+        cls.snap = os.path.join(cls.mod, "vanilla_parsed")
+        vanilla_parsed.build(cls.install, cls.snap, game_version="test")
+        cls.states = {"snapshot": loa.load_state(cls.mod),
+                      "game": game_state(cls.install, cls.mod)}
+
+    def check(self, entity_type, key, expected):
+        """`expected`: the entry's {field: value}, or None for no entry."""
+        for mode, ms in self.states.items():
+            with self.subTest(mode=mode, key=key):
+                value = ms.get_data(entity_type).get(key)
+                fields = value and {k: v[1] for k, v in value[1].items()}
+                self.assertEqual(fields, expected)
+
+    def test_the_first_bare_copy_by_file_name_is_kept(self):
+        self.check("Modifiers", "v_first", {"a": "2"})      # the mod's file sorts first
+        self.check("Modifiers", "v_mid", {"a": "1"})        # vanilla's 10_a.txt does
+        self.check("Modifiers", "v_mid_late", {"a": "2"})   # before vanilla's 30_c.txt
+        self.check("Modifiers", "v_last", {"a": "1"})
+        self.check("Modifiers", "m_dup", {"a": "1"})
+        self.check("Modifiers", "v_own", {"a": "1"})        # vanilla repeats it itself
+        self.check("Modifiers", "m_twice", {"a": "1"})      # one file repeats it
+
+    def test_script_values_keep_the_last(self):
+        for ms in self.states.values():
+            values = ms.get_data("Script Values")
+            self.assertEqual({k: values[k][1] for k in ("sv_before", "sv_after", "sv_dup")},
+                             {"sv_before": "1", "sv_after": "5", "sv_dup": "2"})
+
+    def test_directives_apply_in_phases(self):
+        self.check("Modifiers", "v_rep", {"b": "1"})        # the REPLACE outlasts a later INJECT
+        self.check("Modifiers", "v_two", {"x": "2"})
+        self.check("Modifiers", "m_rep", {"a": "2"})
+        self.check("Modifiers", "m_late", {"a": "1", "b": "1"})   # the INJECT waits for its target
+        self.check("Modifiers", "v_inject", {"a": "1", "b": "1"})
+
+    def test_a_directive_on_nothing_creates_nothing(self):
+        self.check("Modifiers", "m_nowhere", None)
+        with self.assertLogs("mod_state", level="WARNING") as logs:
+            loa.load_state(self.mod)
+        self.assertTrue([line for line in logs.output if "INJECT:m_nowhere" in line])
+
+    def test_a_directive_is_kept_where_vanilla_is_not_loaded(self):
+        # ModState holds no vanilla scripted effects, so vanilla may define it.
+        body = ("=", {"x": ("=", "1")})
+        files = [("a.txt", {"INJECT:e": body, "REPLACE:f": body}),
+                 ("b.txt", {"INJECT:e": ("=", {"y": ("=", "2")})})]
+        merged = merge_in_load_order("Scripted Effects", {}, files, vanilla_known=False)
+        self.assertEqual(merged, {"e": ("=", {"x": ("=", "1"), "y": ("=", "2")}), "f": body})
+
+    def test_a_file_at_a_vanilla_path_replaces_it(self):
+        self.check("Decrees", "decree_kept", {"cost": "2"})
+        self.check("Decrees", "decree_gone", None)
+
+    def test_a_vanilla_key_of_unknown_file_is_read_first(self):
+        merged = merge_in_load_order("Laws", {"law": ("=", {"a": ("=", "1")})},
+                                     [("00.txt", {"law": ("=", {"a": ("=", "2")})})])
+        self.assertEqual(merged, {"law": ("=", {"a": ("=", "1")})})
+
+    def test_keys_keep_vanilla_s_order(self):
+        vanilla = EntityTable({k: ("=", k) for k in ("b", "a", "c")},
+                              {"b": "v.txt", "a": "w.txt", "c": "w.txt"})
+        merged = merge_in_load_order("Laws", vanilla, [
+            ("00.txt", {"new": ("=", "n")}), ("v.txt", {"b": ("=", "mod")})])
+        self.assertEqual(list(merged.items()),
+                         [("b", ("=", "mod")), ("a", ("=", "a")), ("c", ("=", "c")),
+                          ("new", ("=", "n"))])
+
+    def test_the_vanilla_data_is_not_changed(self):
+        ms = game_state(self.install, self.mod)
+        before = json.dumps(vanilla_parsed.encode(ms.base_parsers["Modifiers"].data))
+        ms.reload_mod({et: os.path.join(self.mod, "common", d)
+                       for et, d in {**TYPES, **MOD_ONLY}.items()})
+        self.assertEqual(json.dumps(vanilla_parsed.encode(ms.base_parsers["Modifiers"].data)),
+                         before)
+        for et in TYPES:
+            self.assertEqual(ms.get_data(et), self.states["game"].get_data(et))
+
+    def test_both_modes_agree(self):
+        for et in (*TYPES, *MOD_ONLY):
+            if et in self.states["snapshot"].mod_parsers:
+                self.assertEqual(self.states["snapshot"].get_data(et),
+                                 self.states["game"].get_data(et), et)
+
+    def test_the_audit_finds_no_difference(self):
+        game_common = os.path.join(self.install, "game", "common")
+        for mode, index in (
+                ("snapshot", emo.VanillaIndex(game_common=None, snapshot_dir=self.snap)),
+                ("game", emo.VanillaIndex(game_common=game_common, snapshot_dir=None))):
+            with self.subTest(mode=mode):
+                result = loa.audit(self.states[mode], self.mod, index)
+                self.assertEqual(result.of(UNDETERMINED), [])
+                self.assertEqual(result.of(VANILLA_ONLY), [])
+                # v_effect: ModState keeps no vanilla scripted effects.
+                self.assertEqual([r.key for r in result.of(DIFFERENCE)],
+                                 ["v_effect"] if mode == "game" else [])
+        self.assertEqual(result.replaced_vanilla_files, [])
 
 
 class ModelStatusTests(unittest.TestCase):

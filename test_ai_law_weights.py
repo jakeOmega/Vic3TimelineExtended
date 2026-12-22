@@ -47,7 +47,7 @@ UNREFORMED = {
 # The three laws trap 3 weighs, the mod's add on each, and the self-check's gate for each.
 TARGETS = {
     "law_public_schools": ("te_ai_literacy_law_weight", "te_alw_public_schools_open"),
-    "law_compulsory_primary_school": ("te_ai_literacy_law_weight", "te_alw_compulsory_primary_open"),
+    "law_compulsory_primary_school": ("te_ai_primary_school_law_weight", "te_alw_compulsory_primary_open"),
     "law_restricted_child_labor": ("te_ai_end_child_labor_weight", "te_alw_end_child_labor_open"),
 }
 # Vanilla 1.15.2's add to a schools law while a country has No Schools: the size trap 3 takes.
@@ -266,6 +266,11 @@ class LiteracyLawWeights(unittest.TestCase):
     def test_schools_at_the_cap_child_labour_only_from_child_labor_allowed(self):
         self.assertEqual(norm(block_text(self.values, "te_ai_literacy_law_weight")),
                          "value = 0 if = { limit = { te_ai_research_at_innovation_cap = yes } "
+                         "value = TE_AI_LITERACY_LAW_WEIGHT }")
+        # never from Compulsory Secondary Education, a step back (#629)
+        self.assertEqual(norm(block_text(self.values, "te_ai_primary_school_law_weight")),
+                         "value = 0 if = { limit = { te_ai_research_at_innovation_cap = yes "
+                         "NOT = { has_law_or_variant = law_type:law_compulsory_secondary_education } } "
                          "value = TE_AI_LITERACY_LAW_WEIGHT }")
         self.assertEqual(norm(block_text(self.values, "te_ai_end_child_labor_weight")),
                          "value = 0 if = { limit = { te_ai_research_at_innovation_cap = yes "

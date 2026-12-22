@@ -127,11 +127,23 @@ je_create_new_religion = {
 	disable_evaluation = {
 		NOT = { has_game_rule = custom_religions_allowed }
 	}
+	# A faith still settling keeps its entry: a player who leaves the country and comes
+	# back finds it again.
 	is_shown_when_inactive = {
-		NOT = { country_has_any_custom_religion = yes }
+		OR = {
+			NOT = { country_has_any_custom_religion = yes }
+			te_cr_settling = yes
+		}
 		has_game_rule = custom_religions_allowed
 	}
 
+	scripted_progress_bar = te_cr_readiness_bar
+
+	scripted_button = te_cr_origin_ruler
+	scripted_button = te_cr_origin_prophet
+	scripted_button = te_cr_origin_popular
+	scripted_button = te_cr_origin_reform
+	scripted_button = te_cr_origin_learned
 	scripted_button = select_ideology_traditionalist_economy
 	scripted_button = deselect_ideology_traditionalist_economy
 	scripted_button = select_ideology_free_market_economy
@@ -296,7 +308,19 @@ je_create_new_religion = {
 	scripted_button = deselect_custom
 	scripted_button = custom_religion_back
 	scripted_button = custom_religion_next
+	scripted_button = te_cr_commit
+	scripted_button = te_cr_prepare_break
+	scripted_button = te_cr_council
+	scripted_button = te_cr_another_ideology
+	scripted_button = te_cr_abandon_faith
 	scripted_button = create_new_religion
+	scripted_button = te_cr_property_sell
+	scripted_button = te_cr_property_keep
+	scripted_button = te_cr_property_give
+	scripted_button = te_cr_property_leave
+	scripted_button = te_cr_sign_accord
+	scripted_button = te_cr_settle_plural
+	scripted_button = te_cr_reconcile
 
 	possible = {
 		is_ai = no
@@ -329,7 +353,300 @@ je_create_new_religion = {
 		}
 		if = {
 			limit = { NOT = { has_variable = current_stage } }
-			set_variable = { name = current_stage value = 1 }
+			set_variable = { name = current_stage value = 5 }
+			set_variable = te_cr_staged
+		}
+	}
+
+	# From the commitment to the settlement: what the origin and the doctrines cost
+	# and give (te_custom_religion_modifiers.txt).
+	scaling_modifiers_while_active = {
+		modifier = te_cr_revelation_doubted
+		value = {
+			value = 0
+			if = {
+				limit = {
+					has_variable = te_cr_committed
+					te_cr_origin_is = { N = 1 }
+				}
+				add = 1
+			}
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = te_cr_ferment
+		value = {
+			value = 0
+			if = {
+				limit = {
+					has_variable = te_cr_committed
+					te_cr_origin_is = { N = 3 }
+				}
+				add = 1
+			}
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = te_cr_prophets_following
+		value = {
+			value = 0
+			if = {
+				limit = {
+					has_variable = te_cr_committed
+					te_cr_origin_is = { N = 2 }
+				}
+				add = 1
+			}
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = te_cr_protector_backing
+		value = {
+			value = 0
+			if = {
+				limit = { has_variable = te_cr_backed }
+				add = 1
+			}
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = te_cr_view_landowners
+		value = {
+			value = 0
+			if = {
+				limit = {
+					has_variable = te_cr_ap_landowners
+				}
+				add = var:te_cr_ap_landowners
+			}
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = te_cr_view_industrialists
+		value = {
+			value = 0
+			if = {
+				limit = {
+					has_variable = te_cr_ap_industrialists
+				}
+				add = var:te_cr_ap_industrialists
+			}
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = te_cr_view_trade_unions
+		value = {
+			value = 0
+			if = {
+				limit = {
+					has_variable = te_cr_ap_trade_unions
+				}
+				add = var:te_cr_ap_trade_unions
+			}
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = te_cr_view_intelligentsia
+		value = {
+			value = 0
+			if = {
+				limit = {
+					has_variable = te_cr_ap_intelligentsia
+				}
+				add = var:te_cr_ap_intelligentsia
+			}
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = te_cr_view_armed_forces
+		value = {
+			value = 0
+			if = {
+				limit = {
+					has_variable = te_cr_ap_armed_forces
+				}
+				add = var:te_cr_ap_armed_forces
+			}
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = te_cr_view_petty_bourgeoisie
+		value = {
+			value = 0
+			if = {
+				limit = {
+					has_variable = te_cr_ap_petty_bourgeoisie
+				}
+				add = var:te_cr_ap_petty_bourgeoisie
+			}
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = te_cr_view_rural_folk
+		value = {
+			value = 0
+			if = {
+				limit = {
+					has_variable = te_cr_ap_rural_folk
+				}
+				add = var:te_cr_ap_rural_folk
+			}
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = te_cr_cause_anti_war
+		value = {
+			value = 0
+			if = {
+				limit = {
+					has_variable = te_cr_mv_anti_war
+				}
+				add = var:te_cr_mv_anti_war
+			}
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = te_cr_cause_cultural_majority
+		value = {
+			value = 0
+			if = {
+				limit = {
+					has_variable = te_cr_mv_cultural_majority
+				}
+				add = var:te_cr_mv_cultural_majority
+			}
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = te_cr_cause_fascist
+		value = {
+			value = 0
+			if = {
+				limit = {
+					has_variable = te_cr_mv_fascist
+				}
+				add = var:te_cr_mv_fascist
+			}
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = te_cr_cause_labor
+		value = {
+			value = 0
+			if = {
+				limit = {
+					has_variable = te_cr_mv_labor
+				}
+				add = var:te_cr_mv_labor
+			}
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = te_cr_cause_liberal
+		value = {
+			value = 0
+			if = {
+				limit = {
+					has_variable = te_cr_mv_liberal
+				}
+				add = var:te_cr_mv_liberal
+			}
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = te_cr_cause_minority_rights
+		value = {
+			value = 0
+			if = {
+				limit = {
+					has_variable = te_cr_mv_minority_rights
+				}
+				add = var:te_cr_mv_minority_rights
+			}
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = te_cr_cause_positivist
+		value = {
+			value = 0
+			if = {
+				limit = {
+					has_variable = te_cr_mv_positivist
+				}
+				add = var:te_cr_mv_positivist
+			}
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = te_cr_cause_radical
+		value = {
+			value = 0
+			if = {
+				limit = {
+					has_variable = te_cr_mv_radical
+				}
+				add = var:te_cr_mv_radical
+			}
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = te_cr_cause_reactionary
+		value = {
+			value = 0
+			if = {
+				limit = {
+					has_variable = te_cr_mv_reactionary
+				}
+				add = var:te_cr_mv_reactionary
+			}
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = te_cr_cause_religious_majority
+		value = {
+			value = 0
+			if = {
+				limit = {
+					has_variable = te_cr_mv_religious_majority
+				}
+				add = var:te_cr_mv_religious_majority
+			}
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = te_cr_cause_royalist_absolutist
+		value = {
+			value = 0
+			if = {
+				limit = {
+					has_variable = te_cr_mv_royalist_absolutist
+				}
+				add = var:te_cr_mv_royalist_absolutist
+			}
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = te_cr_cause_socialist
+		value = {
+			value = 0
+			if = {
+				limit = {
+					has_variable = te_cr_mv_socialist
+				}
+				add = var:te_cr_mv_socialist
+			}
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = te_cr_cause_utilitarian
+		value = {
+			value = 0
+			if = {
+				limit = {
+					has_variable = te_cr_mv_utilitarian
+				}
+				add = var:te_cr_mv_utilitarian
+			}
 		}
 	}
 
@@ -339,45 +656,421 @@ je_create_new_religion = {
 		color = "gold_positive"
 		conclusion_desc = je_create_new_religion_complete_conclusion_desc
 		trigger = {
+			te_cr_settling = yes
 			country_has_any_custom_religion = yes
+			has_variable = te_cr_following
+			var:te_cr_following >= 50
+		}
+		effect = {
+			hidden_effect = { set_variable = { name = te_cr_result value = 1 } }
+			show_as_tooltip = {
+				add_modifier = { name = te_cr_national_church }
+				if = {
+					limit = { te_cr_origin_is = { N = 3 } }
+					add_modifier = { name = te_cr_peoples_church }
+				}
+			}
+			hidden_effect = {
+				te_cr_clear_commitment = yes
+				te_cr_refresh_standing = yes
+			}
 		}
 	}
 
-	# The rule switched off mid-game, from the screen that changes country: the
-	# builder's buttons don't read the rule, so it would still found a religion
-	# the rule now forbids. Its counters are read by nothing else, so they stay.
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_create_new_religion_plural_conclusion_desc
+		trigger = {
+			has_variable = te_cr_result
+			var:te_cr_result = 2
+		}
+		effect = {
+			show_as_tooltip = {
+				add_modifier = { name = te_cr_plural_settlement }
+				if = {
+					limit = { te_cr_origin_is = { N = 3 } }
+					add_modifier = { name = te_cr_peoples_church }
+				}
+			}
+			hidden_effect = {
+				te_cr_clear_commitment = yes
+				te_cr_refresh_standing = yes
+			}
+		}
+	}
+
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "blue_negative"
+		conclusion_desc = je_create_new_religion_reconciled_conclusion_desc
+		trigger = {
+			has_variable = te_cr_result
+			var:te_cr_result = 3
+		}
+		effect = {
+			hidden_effect = {
+				te_cr_clear_commitment = yes
+				te_cr_refresh_standing = yes
+			}
+		}
+	}
+
+	# The rule switched off mid-game, from the screen that changes country, or the new
+	# faith no longer the state's while it settles (an event, a treaty, a revolution's
+	# winner of the old faith).
 	outcome = {
 		flags = { hidden invalid_outcome }
 		conclusion_desc = je_create_new_religion_invalid_conclusion_desc
 		trigger = {
-			NOT = { has_game_rule = custom_religions_allowed }
+			OR = {
+				NOT = { has_game_rule = custom_religions_allowed }
+				AND = {
+					te_cr_settling = yes
+					NOT = { country_has_any_custom_religion = yes }
+				}
+			}
+		}
+		effect = {
+			te_cr_clear_commitment = yes
+			te_cr_refresh_standing = yes
 		}
 	}
 
-	# Where the builder is: which of the four steps, and how many picks it has
-	# (GUI audit JE-2). The buttons show only the current step's choices.
+	# Where the founding stands. The buttons show only the current page's choices.
 	status_desc = {
 		first_valid = {
 			triggered_desc = {
-				desc = je_create_new_religion_status_1
-				trigger = { has_variable = current_stage var:current_stage = 1 }
-			}
-			triggered_desc = {
-				desc = je_create_new_religion_status_2
-				trigger = { has_variable = current_stage var:current_stage = 2 }
-			}
-			triggered_desc = {
-				desc = je_create_new_religion_status_3
-				trigger = { has_variable = current_stage var:current_stage = 3 }
+				desc = je_create_new_religion_status_5
+				trigger = {
+					has_variable = current_stage
+					var:current_stage = 5
+				}
 			}
 			triggered_desc = {
 				desc = je_create_new_religion_status_4
-				trigger = { has_variable = current_stage var:current_stage = 4 }
+				trigger = {
+					has_variable = current_stage
+					var:current_stage = 4
+				}
+			}
+			triggered_desc = {
+				desc = je_create_new_religion_status_1
+				trigger = {
+					has_variable = current_stage
+					var:current_stage = 1
+				}
+			}
+			triggered_desc = {
+				desc = je_create_new_religion_status_6
+				trigger = {
+					has_variable = current_stage
+					var:current_stage = 6
+				}
+			}
+			triggered_desc = {
+				desc = je_create_new_religion_status_2
+				trigger = {
+					has_variable = current_stage
+					var:current_stage = 2
+				}
+			}
+			triggered_desc = {
+				desc = je_create_new_religion_status_3
+				trigger = {
+					has_variable = current_stage
+					var:current_stage = 3
+				}
+			}
+			triggered_desc = {
+				desc = je_create_new_religion_status_8
+				trigger = {
+					has_variable = current_stage
+					var:current_stage = 8
+				}
+			}
+			triggered_desc = {
+				desc = je_create_new_religion_status_7
+				trigger = {
+					has_variable = current_stage
+					var:current_stage = 7
+				}
+			}
+		}
+		# The property page: the choice that stands
+		triggered_desc = {
+			desc = te_cr_property_chosen_1
+			trigger = {
+				te_cr_preaching = yes
+				var:current_stage = 8
+				te_cr_property_is = { N = 1 }
+			}
+		}
+		triggered_desc = {
+			desc = te_cr_property_chosen_2
+			trigger = {
+				te_cr_preaching = yes
+				var:current_stage = 8
+				te_cr_property_is = { N = 2 }
+			}
+		}
+		triggered_desc = {
+			desc = te_cr_property_chosen_3
+			trigger = {
+				te_cr_preaching = yes
+				var:current_stage = 8
+				te_cr_property_is = { N = 3 }
+			}
+		}
+		triggered_desc = {
+			desc = te_cr_property_chosen_4
+			trigger = {
+				te_cr_preaching = yes
+				var:current_stage = 8
+				te_cr_property_is = { N = 4 }
+			}
+		}
+		# Settlement: where the old faith's protector stands
+		triggered_desc = {
+			desc = te_cr_status_accord
+			trigger = {
+				te_cr_settling = yes
+				has_variable = te_cr_accord
+			}
+		}
+		triggered_desc = {
+			desc = te_cr_status_backed
+			trigger = {
+				te_cr_settling = yes
+				has_variable = te_cr_backed
+				te_cr_protector_stands = yes
+			}
+		}
+		# What moves Readiness, one line each
+		triggered_desc = {
+			desc = te_cr_rate_conscience
+			trigger = {
+				te_cr_preaching = yes
+				has_law = law_type:law_freedom_of_conscience
+			}
+		}
+		triggered_desc = {
+			desc = te_cr_rate_state_church
+			trigger = {
+				te_cr_preaching = yes
+				OR = {
+					has_law = law_type:law_state_religion
+					has_law = law_type:law_theocracy
+				}
+			}
+		}
+		triggered_desc = {
+			desc = te_cr_rate_atheism
+			trigger = {
+				te_cr_preaching = yes
+				has_law = law_type:law_state_atheism
+			}
+		}
+		triggered_desc = {
+			desc = te_cr_rate_clergy
+			trigger = {
+				te_cr_preaching = yes
+				te_cr_clergy_resistance > 0
+			}
+		}
+		triggered_desc = {
+			desc = te_cr_rate_movements
+			trigger = {
+				te_cr_preaching = yes
+				te_cr_movement_help > 0
+			}
+		}
+		triggered_desc = {
+			desc = te_cr_rate_tradition
+			trigger = {
+				te_cr_preaching = yes
+				NOT = { has_variable = te_cr_same_tradition }
+			}
+		}
+		triggered_desc = {
+			desc = te_cr_rate_fit
+			trigger = {
+				te_cr_preaching = yes
+				has_variable = te_cr_fit
+				NOT = { var:te_cr_fit = 0 }
+			}
+		}
+		triggered_desc = {
+			desc = te_cr_rate_origin
+			trigger = {
+				te_cr_preaching = yes
+				NOT = { te_cr_origin_help = 0 }
+			}
+		}
+		triggered_desc = {
+			desc = te_cr_rate_keeps_pious
+			trigger = {
+				te_cr_preaching = yes
+				has_variable = te_cr_keep_pious
+			}
+		}
+		triggered_desc = {
+			desc = te_cr_rate_keeps_moralist
+			trigger = {
+				te_cr_preaching = yes
+				has_variable = te_cr_keep_moralist
+			}
+		}
+		triggered_desc = {
+			desc = te_cr_rate_keeps_patriarchal
+			trigger = {
+				te_cr_preaching = yes
+				has_variable = te_cr_keep_patriarchal
+			}
+		}
+		triggered_desc = {
+			desc = te_cr_rate_keeps_corporatist
+			trigger = {
+				te_cr_preaching = yes
+				has_variable = te_cr_keep_corporatist
+			}
+		}
+		triggered_desc = {
+			desc = te_cr_rate_keeps_laissez_faire
+			trigger = {
+				te_cr_preaching = yes
+				has_variable = te_cr_keep_laissez_faire
+			}
+		}
+		triggered_desc = {
+			desc = te_cr_rate_keeps_buddhist_moralist
+			trigger = {
+				te_cr_preaching = yes
+				has_variable = te_cr_keep_buddhist_moralist
+			}
+		}
+		triggered_desc = {
+			desc = te_cr_rate_keeps_shinto_moralist
+			trigger = {
+				te_cr_preaching = yes
+				has_variable = te_cr_keep_shinto_moralist
+			}
+		}
+		triggered_desc = {
+			desc = te_cr_rate_keeps_hindu_moralist
+			trigger = {
+				te_cr_preaching = yes
+				has_variable = te_cr_keep_hindu_moralist
+			}
+		}
+		triggered_desc = {
+			desc = te_cr_rate_keeps_hindu_moralist_british_india
+			trigger = {
+				te_cr_preaching = yes
+				has_variable = te_cr_keep_hindu_moralist_british_india
+			}
+		}
+		triggered_desc = {
+			desc = te_cr_rate_keeps_sikh_moralist
+			trigger = {
+				te_cr_preaching = yes
+				has_variable = te_cr_keep_sikh_moralist
+			}
+		}
+		triggered_desc = {
+			desc = te_cr_rate_keeps_papal_moralist
+			trigger = {
+				te_cr_preaching = yes
+				has_variable = te_cr_keep_papal_moralist
+			}
+		}
+		triggered_desc = {
+			desc = te_cr_rate_keeps_montenegrin_moralist
+			trigger = {
+				te_cr_preaching = yes
+				has_variable = te_cr_keep_montenegrin_moralist
+			}
+		}
+		triggered_desc = {
+			desc = te_cr_rate_keeps_confucian
+			trigger = {
+				te_cr_preaching = yes
+				has_variable = te_cr_keep_confucian
+			}
+		}
+		triggered_desc = {
+			desc = te_cr_rate_keeps_orthodox_patriarch
+			trigger = {
+				te_cr_preaching = yes
+				has_variable = te_cr_keep_orthodox_patriarch
+			}
+		}
+		triggered_desc = {
+			desc = te_cr_rate_keeps_russian_patriarch
+			trigger = {
+				te_cr_preaching = yes
+				has_variable = te_cr_keep_russian_patriarch
+			}
+		}
+		triggered_desc = {
+			desc = te_cr_rate_keeps_oriental_orthodox_patriarch
+			trigger = {
+				te_cr_preaching = yes
+				has_variable = te_cr_keep_oriental_orthodox_patriarch
+			}
+		}
+		triggered_desc = {
+			desc = te_cr_rate_keeps_ibadi_shura
+			trigger = {
+				te_cr_preaching = yes
+				has_variable = te_cr_keep_ibadi_shura
+			}
+		}
+		triggered_desc = {
+			desc = te_cr_rate_keeps_ibadi_imamate
+			trigger = {
+				te_cr_preaching = yes
+				has_variable = te_cr_keep_ibadi_imamate
+			}
+		}
+		triggered_desc = {
+			desc = te_cr_rate_keeps_islamic_inheritance
+			trigger = {
+				te_cr_preaching = yes
+				has_variable = te_cr_keep_islamic_inheritance
 			}
 		}
 	}
 
 	on_weekly_pulse = {
+		effect = {
+			# A founding begun before origins existed starts again at the first page. Its
+			# picks are kept.
+			if = {
+				limit = { NOT = { has_variable = te_cr_staged } }
+				set_variable = { name = current_stage value = 5 }
+				set_variable = te_cr_staged
+			}
+			set_variable = { name = te_cr_bar value = te_cr_readiness_shown }
+			scope:journal_entry = {
+				set_bar_progress = { name = te_cr_readiness_bar value = root.var:te_cr_bar }
+			}
+		}
+	}
+
+	on_monthly_pulse = {
+		effect = {
+			if = {
+				limit = { te_cr_preaching = yes }
+				te_cr_preach_month = yes
+			}
+			else_if = {
+				limit = { te_cr_settling = yes }
+				te_cr_settle_month = yes
+			}
+		}
 	}
 
 	weight = 10

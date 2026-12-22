@@ -376,7 +376,8 @@ te_cred_refuse_terms = {
 # outrank the member or out-earn it, te_mon_can_receive_for), the receivership
 # is set directly (te_cred_set_direct_receivership). Where the treaty is made,
 # te_cc.9 checks three days on that it entered into force, and sets it directly
-# if not (§ 11 fact 1).
+# if not (§ 11 fact 1). The quantity is the payment (#544) at its default,
+# te_mon_receivership_bp_default, which the consortium's own extra tops up.
 te_cred_make_receivership = {
 	if = {
 		limit = {
@@ -390,6 +391,9 @@ te_cred_make_receivership = {
 						article = debt_receivership
 						source_country = root
 						target_country = scope:te_cc_creditor
+						inputs = {
+							{ quantity = 10 }
+						}
 					}
 				}
 			}
@@ -405,6 +409,9 @@ te_cred_make_receivership = {
 					article = debt_receivership
 					source_country = root
 					target_country = scope:te_cc_creditor
+					inputs = {
+						{ quantity = 10 }
+					}
 				}
 			}
 		}

@@ -1,0 +1,36 @@
+﻿# Custom religion: the founding's lasting modifiers, checked where they can go stale
+# (te_cr_refresh_standing). A country that never founded a faith has no te_cr_origin.
+
+on_yearly_pulse_country = {
+	on_actions = {
+		te_cr_standing_on_action
+	}
+}
+
+te_cr_standing_on_action = {
+	trigger = {
+		has_variable = te_cr_origin
+	}
+	effect = {
+		te_cr_collect_rent = yes
+		te_cr_refresh_standing = yes
+	}
+}
+
+# ROOT = the new ruler. A revelation's authority ends with the ruler who had it.
+on_new_ruler = {
+	on_actions = {
+		te_cr_new_ruler_on_action
+	}
+}
+
+te_cr_new_ruler_on_action = {
+	effect = {
+		owner ?= {
+			if = {
+				limit = { has_variable = te_cr_origin }
+				te_cr_refresh_standing = yes
+			}
+		}
+	}
+}

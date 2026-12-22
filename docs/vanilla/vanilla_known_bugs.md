@@ -53,6 +53,8 @@ A trigger that compares a bounded value against a literal outside its range is c
 | `movement_events.6` (A Rally in the City), option a, at `events/movement_events.txt:968` | `scope:relevant_movement.political_movement_radicalism <= 25` | Always true: the option adds loyalists in the state whatever the movement's activism. It reads as meant for 0.25. |
 | `invoke_doctrine_of_lapse`, the AI's `propose_score`, at `common/diplomatic_actions/46_doctrine_of_lapse.txt:151` | `scope:target_country.capital = { turmoil > 25 }` | Never true: the +10 for a target whose capital is in turmoil never applies. The mod's three aid articles made the same test until 2026-11-15 (#1829). |
 
+A related oddity, seen in the file and in no log: `gfx/portraits/portrait_modifiers/01_headgear.txt:5007` and `:5023` keep the Maasai out of a headgear with `THIS = cu:maasai`, in upper case where vanilla's other culture tests write `this`. Vanilla writes `THIS =` in upper case in more than a hundred lines of `common/` and `events/`, so it most likely reads the same. Nothing to patch (#2366).
+
 ## Latent crashes the mod does not patch
 
 Vanilla script that can crash the game but has not been seen to. The mod leaves each one alone until the row's condition is met. If it is met, the patch follows § "Vanilla bugs the mod fixes" above. No `###` heading: this section holds no log signatures.
@@ -748,6 +750,15 @@ Downstream cascade of the `14_treaty_port.txt:425` entry above: `state_infamy_va
 2026-11-09 (1.15): the war-goal half of the same cascade words it differently when the target state's handle is null, where before the scope was unset: `<trigger> trigger [ Scoped object of type 'state' is not valid (State NULL_STATE (x000000)) ]` at fourteen lines of this file (`event_target_comparison_trigger`, `is_incorporated`, `is_homeland_of_country_cultures`, `any_scope_culture`, `or`, `root`), once each in the second after a save load, followed by the Conquer State entry's `scope:target_country` lines below. The AI was weighing a Conquer State goal whose state had gone.
 
 2026-11-26: `Value of wrong type in 'common/script_values/00_infamy_values.txt:40'. Got value of type 'none'` (the soft-cap `limit` on `state_infamy_population_share_uncapped`), twice in the second Return State's preview logged the same message (the Return State entry below), in a new 1836 game.
+
+### `common/ai_strategies/00_default_strategy.txt:3950, 3977, 4379` — the AI's `recklessness` reads a target country that isn't there
+- stack: vanilla only
+
+```
+Event target link 'scope' returned an invalid object
+```
+
+The default strategy's `recklessness` (from line 3945) reads `scope:target_country` in three places with no `exists` test: whether the target is an unrecognized country, whether its infamy is at pariah level, and whether it is a rival or holds the country's homelands. Where the engine asks for the figure with a target that is no longer valid, each logs once, so the three always come in equal numbers: 63 each over two hours of the owner's game of 2026-11-29 (1918 to 1927), no mod frame (#2174). Those three terms then add nothing. What asks for it with a dead target isn't known. The mod's `INJECT:ai_strategy_default` never touches the block. `- stack: vanilla only` keeps a mod effect that sets off the same read visible.
 
 ### `common/naval_battle_conditions/00_naval_battle_conditions.txt:210` — `range` directive used inside a trigger
 
@@ -2334,12 +2345,12 @@ Final cascade step of the `pdx_data_callstack.cpp` context-missing chain — onc
 - source: `pdx_gui_data_model.cpp:95`
 
 ```
-Trying to reshape data model with negative offset
+Trying to reshape data model with negative offset -1<end of line>
 ```
 
 Vanilla GUI panel reshape logic occasionally hands the data-model layer a negative offset (typically `-1` from an empty list/sentinel index). Engine emits the warning and uses 0. Cosmetic.
 
-**An offset other than `-1`, or hundreds of these lines a second, is the mod's, and this entry hides it** (the line names no mod key, so nothing untags it). A mod `.gui` that asks `DataModelLast( <list>, '(int32)N' )` for more items than the list holds logs this line with the shortfall as the offset, every frame, for every widget that does. On 2026-11-24 the history charts' 5-year plots did so in every game younger than five years (`-60`: 300 to 430 lines a second with Banking's History open, and the tab took over ten seconds to open under the QA harness); the triage read it as this vanilla entry. Fixed in `gen_te_history_charts.plot_layouts` (a store shorter than the range is read whole); the rule is in `docs/guides/gui_modding_guide.md`, the datamodel-slicing bullet. `DataModelSkipFirst` past a list's end logs its sibling, `pdx_gui_data_model.cpp:100`, `Trying to reshape data model with negative count -N`, the same way (seen 2026-11-24). Before filing a burst of either under vanilla, look at the number and at which panel was open.
+**Any other offset is the mod's and is not tagged** (the signature ends the line after `-1`; #2041). Hundreds of the `-1` lines a second are the mod's too, and this entry does hide those. A mod `.gui` that asks `DataModelLast( <list>, '(int32)N' )` for more items than the list holds logs this line with the shortfall as the offset, every frame, for every widget that does. On 2026-11-24 the history charts' 5-year plots did so in every game younger than five years (`-60`: 300 to 430 lines a second with Banking's History open, and the tab took over ten seconds to open under the QA harness); the triage then read it as this vanilla entry. Fixed in `gen_te_history_charts.plot_layouts` (a store shorter than the range is read whole); the rule is in `docs/guides/gui_modding_guide.md`, the datamodel-slicing bullet. `DataModelSkipFirst` past a list's end logs its sibling, `pdx_gui_data_model.cpp:100`, `Trying to reshape data model with negative count -N`, the same way (seen 2026-11-24). Before filing a burst of either under vanilla, look at the number and at which panel was open.
 
 ### `pdx_gui_localize.cpp:140` — vanilla GUI loc fetch failure
 - source: `pdx_gui_localize.cpp:140`

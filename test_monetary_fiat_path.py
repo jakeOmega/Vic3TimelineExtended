@@ -273,7 +273,7 @@ class SuspensionEndEvent(unittest.TestCase):
         b = self.option('te_peg.3.b')
         self.assertIn(('show_as_unavailable', '=', [('always', '=', 'yes')]), b)
         # enact_law with the one-day fallback to activate_law (#1443, te_enact_law_effects.txt)
-        self.assertIn(('te_enact_law_checked', '=', [('LAW', '=', 'law_type:law_fiat_currency')]), b)
+        self.assertIn(('te_enact_law_checked', '=', [('LAW', '=', 'law_type:law_fiat_currency'), ('AS', '=', 'te_enact_law')]), b)
         trigger = Script.field(b, 'trigger')
         cases = {
             (('law_national_bank',), ('keynesian_economics',), False): True,

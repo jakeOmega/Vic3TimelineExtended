@@ -247,6 +247,102 @@ def parser_for(entity_type):
     return ParadoxFileParser(script_values=entity_type in SCRIPT_VALUE_TYPES)
 
 
+class EntityTable(dict):
+    """One entity type's parsed vanilla data, {key: value}, which also knows
+    where each key comes from: `files` is {key: path under the type's
+    directory, forward slashes}. The engine orders vanilla's and the mod's
+    files in one list by name, so which copy of a key it keeps can turn on
+    vanilla's file (#1191). A plain dict works in its place: vanilla's file is
+    then unknown and taken to sort before the mod's."""
+
+    def __init__(self, data=(), files=None):
+        super().__init__(data)
+        self.files = files if files is not None else {}
+
+
+# Mod-only types whose repeated keys the load-order model gives no rule for
+# (an on_action's lists add up across files): ModState keeps the last file's.
+_KEEP_LAST_TYPES = frozenset({"On Actions"})
+
+
+def _load_model(entity_type):
+    """(external_mod_overlap, bare-duplicate rule) for `entity_type`. The
+    probed load order lives in external_mod_overlap, which imports this
+    module, hence the late import."""
+    import external_mod_overlap as emo
+
+    if entity_type in _KEEP_LAST_TYPES:
+        return emo, emo.LAST_WINS
+    db = VANILLA_COMMON_DIRS.get(entity_type)
+    if db is None:
+        db = MOD_ONLY_DIRS.get(entity_type, "").removeprefix("common/")
+    # A folder nobody probed: the engine's own message for a repeated key is
+    # "Duplicated key X will not be created", so the first is kept there too.
+    rule = emo.BARE_DUPLICATE_RULES.get(db, emo.FIRST_WINS)
+    return emo, emo.FIRST_WINS if rule == emo.UNKNOWN else rule
+
+
+def merge_in_load_order(entity_type, vanilla, mod_files, *, vanilla_known=True):
+    """The table the engine ends up with: `vanilla` ({key: value}, an
+    EntityTable when each key's file is known) and the mod's files on top.
+
+    `mod_files` is [(path under the type's directory, {raw key: value})] in
+    name order, each file's directives still on its keys. The rules are
+    external_mod_overlap's (scripting_best_practices.md § Load Order): one
+    name-ordered list of files, one bare definition per key (the first; a
+    script value: the last), then the directives in phases. A mod file at a
+    vanilla file's path replaces that file. A directive whose key nothing
+    defines does nothing, as in the engine, unless `vanilla_known` is false:
+    then vanilla may well define it, and the directive's body is kept.
+
+    Keys keep vanilla's order, then the order the mod's files add them in.
+    `vanilla`'s values are shared, not copied: pass a copy to edit the result."""
+    emo, bare_rule = _load_model(entity_type)
+    parser = parser_for(entity_type)
+    files = getattr(vanilla, "files", {})
+    shipped = {path.casefold() for path, _data in mod_files}
+    parser.data = {
+        key: value for key, value in vanilla.items()
+        if files.get(key, "").casefold() not in shipped
+    }
+    definitions = {}
+    for path, data in mod_files:
+        for index, (raw_key, value) in enumerate(data.items()):
+            directive, key = emo.split_directive(raw_key)
+            op = emo.Op(emo.OURS, path, index, directive)
+            definitions.setdefault(key, []).append((op, value))
+
+    reading = emo.load_readings()[0]
+    for key, found in definitions.items():
+        if len(found) == 1 and found[0][0].directive is None and key not in parser.data:
+            parser.data[key] = found[0][1]
+            continue
+        values = dict(found)
+        if key in parser.data:
+            values[emo.Op(emo.VANILLA, files.get(key), 0)] = parser.data[key]
+        ordered = emo.order_for_reading(
+            list(values), emo.file_orders()[0], reading,
+            emo.or_create_phases()[0], emo.try_phases()[0])
+        _surviving, trace = emo.simulate(ordered, bare_rule)
+        for op, step in zip(ordered, trace):
+            effect = step["effect"]
+            if effect == "error_no_entry":
+                if vanilla_known:
+                    logger.warning(
+                        "%s: %s:%s has no entry to act on, so the engine drops it",
+                        op.path, op.directive, key)
+                    continue
+                injects = op.directive == "INJECT" and key in parser.data
+                effect = "injected" if injects else "replaced"
+            if effect == "injected":
+                parser.merge_data({f"INJECT:{key}": values[op]})
+            elif effect in ("created", "redefined", "replaced"):
+                # Writing over the key keeps its place in the table.
+                parser.data[key] = values[op]
+    # A key redefined in a file that replaces vanilla's keeps vanilla's place.
+    return {**{key: parser.data[key] for key in vanilla if key in parser.data}, **parser.data}
+
+
 class ModState:
     def __init__(self, base_game_dir, mod_dir, diff=False, vanilla_data=None):
         """Parse vanilla (`base_game_dir`, {entity_type: dir}) and layer the
@@ -287,44 +383,34 @@ class ModState:
             self.base_parsers[entity_type] = parser_for(entity_type)
             self.mod_parsers[entity_type] = parser_for(entity_type)
             if vanilla_data is not None:
-                data = vanilla_data.get(entity_type) or {}
-                self.base_parsers[entity_type].data = data
-                self.mod_parsers[entity_type].data = copy.deepcopy(data)
+                self.base_parsers[entity_type].data = vanilla_data.get(entity_type) or {}
             elif not os.path.isdir(dir_path):
                 logger.warning(f"Base game directory not found: {dir_path}")
                 continue
             else:
-                self.load_files_from_directory(entity_type, dir_path, base_game=True)
+                self.base_parsers[entity_type].data = self.load_vanilla_directory(
+                    entity_type, dir_path)
 
             if diff:
+                self.mod_parsers[entity_type].data = copy.deepcopy(
+                    self.base_parsers[entity_type].data)
                 self.mod_parsers[entity_type].set_data_from_changes_json(
                     self.base_parsers[entity_type],
                     mod_dir + os.sep + entity_type + ".json",
                 )
             else:
-                if entity_type in mod_dir:
-                    mod_dir_path = mod_dir[entity_type]
-                    if os.path.isdir(mod_dir_path):
-                        self.load_files_from_directory(
-                            entity_type, mod_dir_path, base_game=False
-                        )
-                    # else: mod has no override for this entity type — expected
-                    # whenever a vanilla type is registered in mod_paths for
-                    # forward-compat without an actual override on disk.
-                    # Vanilla data is already loaded above, so this is benign.
+                # No mod directory for a type is expected: a vanilla type is
+                # registered in mod_paths whether or not the mod touches it.
+                self._layer_mod(entity_type, mod_dir.get(entity_type))
 
         # Load mod-only entity types (not in base game)
         if not diff and isinstance(mod_dir, dict):
             for entity_type, dir_path in mod_dir.items():
                 if entity_type not in base_game_dir:
                     self.base_parsers[entity_type] = parser_for(entity_type)
-                    self.mod_parsers[entity_type] = parser_for(entity_type)
-                    if os.path.isdir(dir_path):
-                        self.load_files_from_directory(
-                            entity_type, dir_path, base_game=False
-                        )
-                    else:
+                    if not os.path.isdir(dir_path):
                         logger.warning(f"Mod-only directory not found: {dir_path}")
+                    self._layer_mod(entity_type, dir_path)
 
     def reload_mod(self, mod_dir):
         # Re-parse mod files in place, reusing the cached vanilla parse in
@@ -336,32 +422,37 @@ class ModState:
         self.parse_failures = [
             f for f in self.parse_failures if f.get("source") != "mod"
         ]
-        for entity_type, parser in self.base_parsers.items():
-            fresh = parser_for(entity_type)
-            fresh.data = copy.deepcopy(parser.data)
-            self.mod_parsers[entity_type] = fresh
-        if not isinstance(mod_dir, dict):
-            return
-        for entity_type, dir_path in mod_dir.items():
-            if not os.path.isdir(dir_path):
-                continue
-            if entity_type not in self.mod_parsers:
+        dirs = mod_dir if isinstance(mod_dir, dict) else {}
+        for entity_type, dir_path in dirs.items():
+            if entity_type not in self.base_parsers and os.path.isdir(dir_path):
                 # Mod-only entity type with no vanilla side.
-                self.mod_parsers[entity_type] = parser_for(entity_type)
-                if entity_type not in self.base_parsers:
-                    self.base_parsers[entity_type] = parser_for(entity_type)
-            self.load_files_from_directory(entity_type, dir_path, base_game=False)
+                self.base_parsers[entity_type] = parser_for(entity_type)
+        for entity_type in self.base_parsers:
+            self._layer_mod(entity_type, dirs.get(entity_type))
 
-    def load_files_from_directory(self, entity_type, dir_path, base_game=True):
+    def _layer_mod(self, entity_type, dir_path):
+        """Set the type's merged table: its vanilla data with the mod's files
+        under `dir_path` (None or missing: none) on top, in load order."""
+        parser = parser_for(entity_type)
+        base = self.base_parsers[entity_type].data
+        vanilla = EntityTable(copy.deepcopy(dict(base)), getattr(base, "files", {}))
+        mod_files = []
+        if dir_path and os.path.isdir(dir_path):
+            mod_files = self._parse_directory(entity_type, dir_path, "mod")
+        parser.data = merge_in_load_order(
+            entity_type, vanilla, mod_files, vanilla_known=bool(vanilla))
+        self.mod_parsers[entity_type] = parser
+
+    def _parse_directory(self, entity_type, dir_path, source):
+        """[(path under dir_path, {raw key: value})] for each script file, in
+        name order. A file that doesn't parse is recorded in parse_failures;
+        it stays in the list, empty, since its path still replaces vanilla's."""
+        out = []
         for file_path in iter_script_files(dir_path):
             logger.debug("reading file: %s", file_path)
+            data = {}
             try:
-                if base_game:
-                    self.base_parsers[entity_type].parse_file(file_path)
-                    self.mod_parsers[entity_type].parse_file(file_path)
-                else:
-                    mod_data = self.parse_mod_file(file_path, entity_type)
-                    self.mod_parsers[entity_type].merge_data(mod_data)
+                data = self.parse_mod_file(file_path, entity_type)
             except Exception as e:
                 logger.warning(
                     f"skipping file due to parse error: {file_path}: "
@@ -370,10 +461,27 @@ class ModState:
                 self.parse_failures.append({
                     "file": file_path,
                     "error": f"{type(e).__name__}: {e}",
-                    "source": "vanilla" if base_game else "mod",
+                    "source": source,
                 })
+            out.append((os.path.relpath(file_path, dir_path).replace(os.sep, "/"), data))
+        return out
+
+    def load_vanilla_directory(self, entity_type, dir_path):
+        """Vanilla's own files for one type as an EntityTable, merged by the
+        same rules as the mod's; a key's file is the one whose bare copy the
+        engine keeps."""
+        parsed = self._parse_directory(entity_type, dir_path, "vanilla")
+        _emo, bare_rule = _load_model(entity_type)
+        files = {}
+        for path, data in parsed:
+            for key in data:
+                if bare_rule == _emo.LAST_WINS or key not in files:
+                    files[key] = path
+        data = merge_in_load_order(entity_type, {}, parsed, vanilla_known=False)
+        return EntityTable(data, {key: files.get(key, "") for key in data})
 
     def parse_mod_file(self, file_path, entity_type=None):
+        # One file's {raw key: value}, directives still on the keys.
         # entity_type picks the INJECT rules for a block the file repeats.
         parser = parser_for(entity_type)
         parser.parse_file(file_path, apply_directives=False)

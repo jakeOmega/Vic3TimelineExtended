@@ -16,8 +16,19 @@ te_pa_sa_radicals_max = 0.03
 te_pa_sa_loyalists_max = 0.02
 te_pa_sa_half = 0.5
 
-# Company scope (the firm). The share of a full action's cost its Standing asks: 0 at te_pa_sa_cost_line and below,
-# 1 at 100.
+# Country scope. What its laws and its bloc's principle make of that cost (country_pa_action_backlash_mult, #2816): 1
+# with no carrier.
+te_pa_sa_backlash_least = 0.5
+te_pa_sa_backlash_most = 1.5
+te_pa_sa_backlash_factor = {
+	value = 1
+	add = modifier:country_pa_action_backlash_mult
+	min = te_pa_sa_backlash_least
+	max = te_pa_sa_backlash_most
+}
+
+# Actor scope (a firm or an organization). The share of a full action's cost its Standing asks, 0 at te_pa_sa_cost_line
+# and below, 1 at 100, times its country's backlash factor.
 te_pa_sa_cost_share = {
 	value = te_pa_v_stand
 	subtract = te_pa_sa_cost_line
@@ -27,6 +38,7 @@ te_pa_sa_cost_share = {
 	}
 	min = 0
 	max = 1
+	owner ?= { multiply = te_pa_sa_backlash_factor }
 }
 
 # Company scope. How hated it is: 1 at Standing 0, 0 at te_pa_sa_cost_line and above.

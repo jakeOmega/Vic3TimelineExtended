@@ -4,7 +4,7 @@
 #
 # Vanilla's entry asks for the Ethnostate with Migration Controls or Closed
 # Borders. The mod's National Quotas stands between those two (80 acceptance
-# against 60 and 101, te_migration_laws.txt), so a country that went past
+# against 60 and 101, 02_migration.txt), so a country that went past
 # Migration Controls to it could not complete the entry.
 #
 # Everything else is vanilla 1.15.3's 00_fascism.txt. The mod-only line is

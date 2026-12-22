@@ -2,8 +2,8 @@
  "format_version": 1,
  "game_version": "1.15.3",
  "game_version_source": "launcher-settings.json",
- "parser_fingerprint": "514ae4d688553886",
- "built_at": "2026-12-18T07:35:15+00:00",
+ "parser_fingerprint": "110e8072cdf8cbd5",
+ "built_at": "2026-12-22T19:32:23+00:00",
  "entity_types": {
   "Building Groups": {
    "dir": "game/common/building_groups",
@@ -335,6 +335,9 @@
    "file": "common/alert_groups.json",
    "entities": 25
   }
+ },
+ "entity_files": {
+  "file": "common_files.json"
  },
  "lookup_types": {
   "Scripted Triggers": {

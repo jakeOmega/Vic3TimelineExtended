@@ -33,6 +33,7 @@ ALERTS = {
     "iw_detection_high": (SYSTEM_ALERTS, "te_covert_warfare_on", "yellow", "military|te_covert"),
     "banking_crash_risk": (SYSTEM_ALERTS, "te_banking_cycle_running", "yellow", "budget|te_banking"),
     "te_seabed_claims_unused": (SYSTEM_ALERTS, "te_global_commons_enabled", "green", "construction|default"),
+    "te_lum_leaving": (SYSTEM_ALERTS, "te_lum_on", "yellow", "politics|default"),
     "sr_rival_may_lead": (SPACE_ALERTS, "sr_space_race_on", "yellow", "journal"),
     "sr_colony_demand_ahead": (SPACE_ALERTS, "sr_colonies_contested_enabled", "yellow", "journal"),
     "sr_colony_break_ahead": (SPACE_ALERTS, "sr_colonies_contested_enabled", "red", "journal"),
@@ -147,6 +148,39 @@ class AlertShapeTest(unittest.TestCase):
                 tracked = subprocess.run(["git", "ls-files", "--error-unmatch", texture], cwd=ROOT,
                                          capture_output=True).returncode == 0
                 self.assertTrue(tracked or (ROOT / texture).exists(), texture)
+
+
+class GoneRecordTest(unittest.TestCase):
+    """#2251: the top bar can keep an alert after its `valid` turns false and reads its text then, so a text that reads
+    a scope out of a variable goes through a custom loc whose first line is for the variable gone."""
+
+    SCOPE_READ = re.compile(r"\.Var\('(\w+)'\)\.Get(?!Value\b)")
+
+    def test_no_desc_reads_a_scope_out_of_a_variable_itself(self):
+        for key, value in re.findall(r"(?m)^ (alert_\w+_desc):0 \"(.*)\"$", text(NOTIFICATIONS)):
+            with self.subTest(key=key):
+                self.assertIsNone(self.SCOPE_READ.search(value), "send it through a custom loc, as #2251's do")
+
+    def test_each_custom_loc_asks_first_whether_the_record_is_gone(self):
+        loc = "\n".join(p.read_text(encoding="utf-8-sig") for p in (ROOT / "localization/english").rglob("*.yml"))
+        custom = {}
+        for name in ("te_pa_custom_loc.txt", "nuclear_deterrence_custom_loc.txt", "te_lum_custom_loc.txt"):
+            custom.update(parse_text(text(f"common/customizable_localization/{name}")))
+        cases = {"te_pa_alert_move_pending": "te_pa_move_firm", "te_pa_alert_move_due": "te_pa_move_firm",
+                 "te_pa_alert_org_pt_pending": "te_pa_move_org", "te_pa_alert_org_pt_due": "te_pa_move_org",
+                 "te_pa_alert_org_deed": "te_pa_c_deed_state",
+                 "nd_alert_crisis": "nd_crisis_opponent", "nd_alert_crisis_acute": "nd_crisis_opponent",
+                 "nd_alert_exchange": "nd_exchange_opponent", "te_lum_alert_leaving": "te_lum_alert"}
+        for name, variable in cases.items():
+            with self.subTest(name=name):
+                self.assertRegex(loc, rf"(?m)^ alert_\w+_desc:0 \"\[GetPlayer\.GetCustom\('{name}_text'\)\]\"$")
+                gone, live = [dict((k, v) for k, _o, v in items(v)) for k, _o, v in items(custom[f"{name}_text"][1])
+                              if k == "text"]
+                self.assertEqual(gone["trigger"], {"NOT": ("=", {"has_variable": ("=", variable)})})
+                self.assertEqual(live, {"localization_key": f"{name}_live"})
+                over = re.search(rf"(?m)^ {gone['localization_key']}:0 \"(.*)\"$", loc)
+                self.assertNotIn("[", over.group(1))
+                self.assertRegex(loc, rf"(?m)^ {name}_live:0 \"")
 
 
 class PerFrameCostTest(unittest.TestCase):

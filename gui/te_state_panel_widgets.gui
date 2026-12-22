@@ -661,6 +661,34 @@ types te_state_panel_widget_types
 						}
 					}
 
+					### Shown only while the owner holds a Visa Waiver (#546).
+					te_state_meter = {
+						visible = "[GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('tourism_throughput_from_visa_waivers'), '(CFixedPoint)0')]"
+						blockoverride "meter_tooltip" {
+							tooltip = "te_state_tourism_visa_tt"
+						}
+
+						te_state_stat_row = {
+							blockoverride "row_icon_texture" {
+								texture = "gfx/interface/icons/diplomatic_treaties_articles_icons/cultural_exchange_program.dds"
+							}
+							blockoverride "row_label" {
+								text = "te_visa_waiver"
+							}
+							blockoverride "row_value" {
+								raw_text = "[State.MakeScope.ScriptValue('tourism_throughput_from_visa_waivers')|+=0%]"
+							}
+						}
+						te_state_stat_bar = {
+							blockoverride "bar_value" {
+								value = "[FixedPointToFloat(State.MakeScope.ScriptValue('tourism_fill_visa_waivers_pct'))]"
+							}
+							blockoverride "bar_color" {
+								color = { 0.42 0.68 0.78 1.0 }
+							}
+						}
+					}
+
 					### A Skyscraper's flat +10%: no headroom to draw.
 					te_state_meter = {
 						blockoverride "meter_tooltip" {
@@ -1376,6 +1404,8 @@ types te_state_panel_widget_types
 			size = { 4 28 }
 		}
 		te_pa_action_button = {
+			# the hover reads State, and a hover in a list item sees only what the item sets (gotcha #24)
+			datacontext = "[State.MakeScope.GetState]"
 			enabled = "[GetScriptedGui('te_pa_lc_rq_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_lc_rq_st', State.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
 			onclick = "[GetScriptedGui('te_pa_lc_rq_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_lc_rq_st', State.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
 			tooltip = "te_state_pa_lc_btn_tt"

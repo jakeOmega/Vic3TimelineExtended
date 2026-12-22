@@ -1,0 +1,12 @@
+﻿# Readiness, how prepared the government is to make the new faith official. Set each
+# week from te_cr_ready by je_create_new_religion.
+te_cr_readiness_bar = {
+	name = "te_cr_readiness_bar_name"
+	desc = "te_cr_readiness_bar_desc"
+
+	default_green = yes
+
+	start_value = 0
+	min_value = 0
+	max_value = 100
+}

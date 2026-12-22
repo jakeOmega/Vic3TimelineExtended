@@ -3,8 +3,8 @@
 # modifiers te_treaty_amounts.1 refreshes. Each sums over every treaty the
 # country is party to, since a donor can give the same aid to several partners.
 # An article signed before it took an amount has no input_quantity; it counts
-# as the amount it fixed then (Modernization Aid 100, Extensive 400, Development
-# Assistance level 1).
+# as the amount it fixed then (Modernization Aid 100, Extensive 400, the
+# articles with an aid level level 1; Forced Disarmament has no army limit).
 # ============================================================================
 
 # The range of each article's amount, and what the AI asks for or offers.
@@ -12,9 +12,17 @@ te_ta_science_aid_min = 25
 te_ta_science_aid_max = 100
 te_ta_science_aid_2_min = 100
 te_ta_science_aid_2_max = 400
-te_ta_dev_aid_level_max = 5
+# Development Assistance, Education, Healthcare and Security Aid, Nuclear
+# Program Aid: the aid level, 1 to this.
+te_ta_aid_level_max = 5
 # Influence a week the donor pays for each Development Assistance level above 1.
 te_ta_dev_aid_influence_per_level = 50
+# Innovation a week the donor pays for each Nuclear Program Aid level above 1.
+te_ta_nuclear_aid_innovation_per_level = 50
+# Forced Disarmament: the fewest battalions a limit may allow, and the most an
+# army over its limit is weakened, in percent.
+te_ta_army_limit_floor = 5
+te_ta_army_over_pct_cap = 75
 
 # Weekly innovation ROOT gives away in Modernization Aid of either size.
 te_ta_science_aid_given = {
@@ -63,15 +71,15 @@ te_ta_article_science_aid_amount = {
 	}
 }
 
-# Article scope: one Development Assistance article's aid level, 1 to 5.
-te_ta_article_dev_aid_level = {
+# Article scope: the aid level, 1 to 5, of an article that takes one.
+te_ta_article_aid_level = {
 	value = 1
 	if = {
 		limit = { exists = input_quantity }
 		value = input_quantity
 	}
 	min = 1
-	max = te_ta_dev_aid_level_max
+	max = te_ta_aid_level_max
 }
 
 # Lower-strata standard of living ROOT receives: level + 1 for each article,
@@ -85,7 +93,7 @@ te_ta_dev_aid_steps_received = {
 				target_country ?= root
 			}
 			add = {
-				value = te_ta_article_dev_aid_level
+				value = te_ta_article_aid_level
 				add = 1
 			}
 		}
@@ -102,7 +110,7 @@ te_ta_dev_aid_influence_given = {
 				source_country ?= root
 			}
 			add = {
-				value = te_ta_article_dev_aid_level
+				value = te_ta_article_aid_level
 				subtract = 1
 				multiply = te_ta_dev_aid_influence_per_level
 			}
@@ -110,9 +118,201 @@ te_ta_dev_aid_influence_given = {
 	}
 }
 
+# Education, Healthcare and Security Aid. The donor pays 10% more for its own
+# institution a level (te_ta_*_aid_given, one a level). The recipient's benefit
+# comes in half-steps of what the article gave before it took a level: level +
+# 1 of them, so level 1 is the old benefit and level 5 three times it.
+te_ta_education_aid_levels_given = {
+	value = 0
+	every_scope_treaty = {
+		every_scope_article = {
+			limit = {
+				has_type = education_aid
+				source_country ?= root
+			}
+			add = te_ta_article_aid_level
+		}
+	}
+}
+te_ta_education_aid_steps_received = {
+	value = 0
+	every_scope_treaty = {
+		every_scope_article = {
+			limit = {
+				has_type = education_aid
+				target_country ?= root
+			}
+			add = {
+				value = te_ta_article_aid_level
+				add = 1
+			}
+		}
+	}
+}
+te_ta_healthcare_aid_levels_given = {
+	value = 0
+	every_scope_treaty = {
+		every_scope_article = {
+			limit = {
+				has_type = healthcare_aid
+				source_country ?= root
+			}
+			add = te_ta_article_aid_level
+		}
+	}
+}
+te_ta_healthcare_aid_steps_received = {
+	value = 0
+	every_scope_treaty = {
+		every_scope_article = {
+			limit = {
+				has_type = healthcare_aid
+				target_country ?= root
+			}
+			add = {
+				value = te_ta_article_aid_level
+				add = 1
+			}
+		}
+	}
+}
+te_ta_security_aid_levels_given = {
+	value = 0
+	every_scope_treaty = {
+		every_scope_article = {
+			limit = {
+				has_type = security_aid
+				source_country ?= root
+			}
+			add = te_ta_article_aid_level
+		}
+	}
+}
+te_ta_security_aid_steps_received = {
+	value = 0
+	every_scope_treaty = {
+		every_scope_article = {
+			limit = {
+				has_type = security_aid
+				target_country ?= root
+			}
+			add = {
+				value = te_ta_article_aid_level
+				add = 1
+			}
+		}
+	}
+}
+
+# Nuclear Program Aid. The recipient's program runs 25% faster a step: level +
+# 3 of them, so level 1 is the +100% the article always gave and level 5 +200%.
+te_ta_nuclear_aid_steps_received = {
+	value = 0
+	every_scope_treaty = {
+		every_scope_article = {
+			limit = {
+				has_type = nuclear_program_aid
+				target_country ?= root
+			}
+			add = {
+				value = te_ta_article_aid_level
+				add = 3
+			}
+		}
+	}
+}
+# The innovation a week ROOT pays for the levels above 1 it gives.
+te_ta_nuclear_aid_innovation_given = {
+	value = 0
+	every_scope_treaty = {
+		every_scope_article = {
+			limit = {
+				has_type = nuclear_program_aid
+				source_country ?= root
+			}
+			add = {
+				value = te_ta_article_aid_level
+				subtract = 1
+				multiply = te_ta_nuclear_aid_innovation_per_level
+			}
+		}
+	}
+}
+
+# --- Forced Disarmament's battalion limit ------------------------------------
+# var:te_ta_army_limit is the country's strictest limit, unset with none
+# (te_ta_army_limit_refresh). army_size counts regular battalions, not
+# conscripts.
+# Country scope: the battalions over the limit.
+te_ta_army_excess = {
+	value = 0
+	if = {
+		limit = { has_variable = te_ta_army_limit }
+		add = army_size
+		subtract = var:te_ta_army_limit
+		min = 0
+	}
+}
+
+# Country scope: the share of its army over the limit, in percent (50 for an
+# army twice its limit), at most te_ta_army_over_pct_cap.
+te_ta_army_over_pct = {
+	value = te_ta_army_excess
+	multiply = 100
+	divide = {
+		value = army_size
+		min = 1
+	}
+	max = te_ta_army_over_pct_cap
+}
+
+# The infamy a month over the limit costs: 1 for an army twice its limit, 1.5
+# at most (te_ta_army_over_limit's text gives both figures). None is added from
+# te_ta_army_infamy_ceiling up, so the breach alone makes nobody a pariah.
+te_ta_army_infamy_per_pct = 0.02
+te_ta_army_infamy_ceiling = 50
+te_ta_army_over_infamy = {
+	value = te_ta_army_over_pct
+	multiply = te_ta_army_infamy_per_pct
+}
+
+# State scope: its barracks' levels, one battalion each, and the same turned
+# round, for ordering the smallest first.
+te_ta_barracks_level = {
+	value = 0
+	if = {
+		limit = { has_building = building_barrack }
+		add = b:building_barrack.level
+	}
+}
+te_ta_barracks_level_ascending = {
+	value = te_ta_barracks_level
+	multiply = -1
+}
+
+# The range of the limit, for the source country: a tenth of its army (at
+# least te_ta_army_limit_floor) to the whole of it.
+te_ta_army_limit_min = {
+	value = army_size
+	divide = 10
+	ceiling = yes
+	min = te_ta_army_limit_floor
+}
+te_ta_army_limit_max = {
+	value = army_size
+	min = te_ta_army_limit_min
+}
+# What the AI asks for: half the army.
+te_ta_army_limit_ai = {
+	value = army_size
+	divide = 2
+	ceiling = yes
+	min = te_ta_army_limit_min
+}
+
 # The draft's own amount, for the AI's accept scores: scope:article's input,
 # or the default when the draft has none yet. Read where scope:article is set.
-te_ta_draft_dev_aid_level = {
+te_ta_draft_aid_level = {
 	value = 1
 	if = {
 		limit = { scope:article ?= { exists = input_quantity } }
@@ -139,5 +339,95 @@ te_ta_draft_swap_size_bp = {
 	if = {
 		limit = { scope:article ?= { exists = input_quantity } }
 		value = scope:article.input_quantity
+	}
+}
+# The share of its army a Forced Disarmament draft lets the source keep, 0 to
+# 1; half, the AI's own ask, when the draft has no limit yet.
+te_ta_draft_army_kept_share = {
+	value = 0.5
+	if = {
+		limit = { scope:article ?= { exists = input_quantity } }
+		value = scope:article.input_quantity
+		divide = {
+			value = scope:source_country.army_size
+			min = 1
+		}
+		max = 1
+	}
+}
+# A receivership draft's monthly payment in basis points, or the default.
+te_ta_draft_receivership_bp = {
+	value = te_mon_receivership_bp_default
+	if = {
+		limit = { scope:article ?= { exists = input_quantity } }
+		value = scope:article.input_quantity
+	}
+}
+# The share of the ward's debts a guarantee draft covers, or all of them.
+te_ta_draft_lolr_cover_share = {
+	value = 1
+	if = {
+		limit = { scope:article ?= { exists = input_quantity } }
+		value = scope:article.input_quantity
+		divide = 100
+	}
+}
+
+# --- Visa Waiver (#546) -------------------------------------------------------
+# The tourism throughput ROOT's waivers give every one of its states: a share
+# of te_visa_tourism_cap that rises with its partners' share of the world's
+# GDP, half of it at te_visa_partner_half (a tenth). Summed over partners
+# before the curve, so many small partners are worth one large one and no
+# number of treaties passes the cap. te_treaty_amounts.1 stores it as
+# var:te_visa_tourism; tourism_throughput_from_visa_waivers (tourism.txt)
+# reads that.
+te_visa_tourism_cap = 0.2
+te_visa_partner_half = 0.1
+te_visa_partner_share = {
+	value = 0
+	every_scope_treaty = {
+		every_scope_article = {
+			limit = { has_type = te_visa_waiver }
+			first_country = {
+				if = {
+					limit = { NOT = { this = root } }
+					add = gdp
+				}
+			}
+			second_country = {
+				if = {
+					limit = { NOT = { this = root } }
+					add = gdp
+				}
+			}
+		}
+	}
+	divide = {
+		value = un_world_gdp_value
+		min = 1
+	}
+}
+te_visa_tourism_bonus = {
+	value = te_visa_partner_share
+	divide = {
+		value = te_visa_partner_share
+		add = te_visa_partner_half
+	}
+	multiply = te_visa_tourism_cap
+}
+
+# --- UN Mission Support (#546) ------------------------------------------------
+# What ROOT pays a week to UN missions, over every article it is the donor of.
+te_ta_un_support_paid_sum = {
+	value = 0
+	every_scope_treaty = {
+		every_scope_article = {
+			limit = {
+				has_type = te_un_mission_support
+				target_country ?= root
+				exists = input_quantity
+			}
+			add = input_quantity
+		}
 	}
 }

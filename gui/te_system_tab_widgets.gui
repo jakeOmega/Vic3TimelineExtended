@@ -281,9 +281,16 @@ types te_system_tab_widgets
 	### test_te_entry_modifier_strip.py holds every tab of an entry that script
 	### adds modifiers to to it. Not yet seen in game outside the journal window
 	### (docs/testing/charts-help-national-info-playtest.md, gui-drift-playtest.md).
+	### It flows with no anchor of its own, the panel centred inside it: an
+	### anchored strip kept its first-layout place when a section above it grew
+	### (gui_modding_guide.md gotcha #52, #2040). Its width is the column's, 520,
+	### in the hook te_tab_foot_strip_size, which a full-screen mount fills with
+	### its 1620 (gen_te_systems_window.py's _wide_content).
 	type te_je_modifier_strip = flowcontainer {
 		using = te_own_country_only
-		parentanchor = hcenter
+		block "te_tab_foot_strip_size" {
+			minimumsize = { 520 -1 }
+		}
 		direction = vertical
 		ignoreinvisible = yes
 
@@ -536,6 +543,70 @@ types te_system_tab_widgets
 		ignoreinvisible = yes
 	}
 	### --- end other countries' panels ----------------------------------------
+
+	### One tab of a fixed size, for strips set side by side: vanilla's
+	### tab_buttons shares its width among the tabs it shows, so a tab hidden by
+	### a game rule widened the rest (#2039). The two halves are a vanilla
+	### slot's, filling the widget (as lens_toolbar.gui's lens_tab_button does),
+	### and the widget hides with its tab. It goes straight in an hbox between
+	### two expands (seen in game 2026-12-22). Its blocks are a slot's, named "cell":
+	###   cell_size                       the size
+	###   cell_shown                      the tab's strip gate
+	###   cell_input                      its shortcut, tab_1 to tab_5
+	###   cell_button, _selected          the name in each half
+	###   cell_button_tooltip, _click
+	###   cell_button_visibility          the selected half's
+	###   cell_button_visibility_checked  the other half's
+	type te_tab_cell = widget {
+		block "cell_size" {
+			size = { 105 44 }
+		}
+		block "cell_shown" {}
+
+		tab_button = {
+			size = { 100% 100% }
+			block "cell_button_visibility_checked" {
+				visible = no
+			}
+			block "cell_button_tooltip" {}
+			block "cell_input" {}
+			using = tooltip_above
+			block "cell_button_click" {}
+
+			textbox = {
+				block "cell_button" {
+					raw_text = "Placeholder"
+				}
+				default_format = "#title"
+				using = tab_text_properties
+			}
+		}
+		icon = {
+			using = selected_tabs
+			size = { 100% 100% }
+			block "cell_button_visibility" {
+				visible = no
+			}
+
+			textbox = {
+				block "cell_button_selected" {
+					raw_text = "#BOLD Placeholder#!"
+				}
+				default_format = "#variable"
+				using = tab_text_properties
+			}
+		}
+	}
+
+	### tab_buttons' end divider, for a strip of te_tab_cell.
+	type te_tab_divider = icon {
+		texture = "gfx/interface/tabs/tab_divider.dds"
+		layoutpolicy_horizontal = fixed
+		layoutpolicy_vertical = expanding
+		size = { 5 -1 }
+		spriteType = Corneredstretched
+		spriteborder = { 0 20 }
+	}
 
 	### Vanilla's tab_buttons (gui/shared/tab_bars.gui), copied verbatim with a
 	### sixth slot (sixth_button* blocks) before the end divider, for a strip that
@@ -1271,6 +1342,10 @@ types te_system_tab_widgets
 	### § 9.1): one shape for a system's tab, wherever it is mounted, so the
 	### journal-entry tabs stop drifting in column width and link font. Each
 	### system's te_<system>_tab_body derives from it and fills the blocks:
+	###   tab_anchor                the frame's own centering anchor. The Space
+	###                             Race's milestones empty it: their frames
+	###                             stack, and one that grows has to move the
+	###                             next down (gotcha #52, #2040)
 	###   tab_country               the Country the sections read (spec 2026-11-02-
 	###                             charts-help-national-info § 6.3): the player,
 	###                             GetPlayer, on the root, so the header and the
@@ -1301,13 +1376,21 @@ types te_system_tab_widgets
 	###                             the tab has no entry
 	###   tab_open_journal_font     its font, after default_button's
 	###   tab_open_journal_tooltip  its tooltip
+	###   te_tab_foot_strip_size,   the width of the modifier strip and of the
+	###   te_tab_foot_button_size   button's slot, 520: neither is anchored, as
+	###                             what is above them grows while the tab is
+	###                             open (gotcha #52, #2040). The full-screen
+	###                             mount fills both with 1620, its title's
+	###                             width, so they stay centred there
 	### The root carries no visible: an instance may gate the whole frame, header
 	### included (each Space Race milestone in the window). A visible beside the
 	### root's GetPlayer datacontext is vanilla's own shape (culture_panel.gui's
 	### society tab, budget_panel.gui's Declare Bankruptcy button).
 	type te_system_tab_frame = flowcontainer {
 		direction = vertical
-		parentanchor = hcenter
+		block "tab_anchor" {
+			parentanchor = hcenter
+		}
 		ignoreinvisible = yes
 		spacing = 10
 
@@ -1336,15 +1419,21 @@ types te_system_tab_widgets
 				block "tab_entry_modifiers" {}
 
 				block "tab_open_journal" {
-					button = {
+					widget = {
 						visible = "[JournalEntry.IsActive]"
-						using = default_button
-						block "tab_open_journal_font" {}
-						parentanchor = hcenter
-						size = { 480 32 }
-						text = "te_system_tab_open_journal"
-						block "tab_open_journal_tooltip" {}
-						onclick = "[InformationPanelBar.OpenJournalEntryPanel(JournalEntry.AccessSelf)]"
+						block "te_tab_foot_button_size" {
+							size = { 520 32 }
+						}
+
+						button = {
+							using = default_button
+							block "tab_open_journal_font" {}
+							parentanchor = center
+							size = { 480 32 }
+							text = "te_system_tab_open_journal"
+							block "tab_open_journal_tooltip" {}
+							onclick = "[InformationPanelBar.OpenJournalEntryPanel(JournalEntry.AccessSelf)]"
+						}
 					}
 				}
 			}

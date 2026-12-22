@@ -216,9 +216,9 @@ LOAD_ORDER_MODEL = {
         "status": "n/a",
         "claim": "in_vanilla comes from the game files when the game is installed (with file "
                  "names; a folder vanilla lacks means false), else from the committed "
-                 "vanilla_parsed/ snapshot (keys only: vanilla's file name is unknown, so its "
-                 "definition is put first, which vanilla's 0*_ names make right for most), else "
-                 "it is null and both answers are tried.",
+                 "vanilla_parsed/ snapshot (with each key's file; in a snapshot built before "
+                 "#1191 the file is unknown and vanilla's definition is put first), else it is "
+                 "null and both answers are tried.",
         "see": "",
     },
 }
@@ -1043,7 +1043,8 @@ def resolve_later_wins(ours: list[Op], theirs: list[Op]) -> dict:
 class VanillaIndex:
     """Which keys vanilla defines per database: from the game files when
     `game_common` exists (with file names; a folder vanilla lacks has no
-    keys), else from the `vanilla_parsed/` snapshot (keys only), else unknown
+    keys), else from the `vanilla_parsed/` snapshot (each key's file, but no
+    line, and no file from a snapshot built before #1191), else unknown
     (LOAD_ORDER_MODEL["vanilla_source"]). `keys` ({db: iterable}) replaces
     both, for tests. `scan_cache`: see _scan_file."""
 
@@ -1126,7 +1127,8 @@ class VanillaIndex:
         else:
             keys = self._snapshot_keys(db)
             if keys is not None:
-                result = ("vanilla_parsed", {k: [Op(VANILLA, None, 0)] for k in keys})
+                files = self._snapshot_key_files(db) or {}
+                result = ("vanilla_parsed", {k: [Op(VANILLA, files.get(k), 0)] for k in keys})
         self._cache[db] = result
         return result
 
@@ -1158,15 +1160,40 @@ class VanillaIndex:
                 self._manifest = {}
         return self._manifest
 
+    def keys_in_files(self, db: str, paths_cf: Iterable[str]) -> set:
+        """Vanilla's keys in the files of `db` whose case-folded paths are in
+        `paths_cf`: the ones a mod shipping those paths replaces."""
+        wanted = set(paths_cf)
+        return {k for k, ops in self._load(db)[1].items()
+                if any(op.path and op.path.casefold() in wanted for op in ops)}
+
     def snapshot_files(self, db: str) -> Optional[list]:
         """Vanilla's file paths within `db`, from the snapshot manifest's
-        `sources`, when there are no game files (the snapshot records no keys
-        per file). None with the game files, or keys given."""
+        `sources`, for a folder whose keys have no known file: one ModState
+        holds no vanilla for, or a snapshot built before #1191. None with the
+        game files, keys given, or each key's file in the snapshot."""
         if self.game_common or self._keys is not None or not self.snapshot_dir:
+            return None
+        if self._snapshot_key_files(db):
             return None
         prefix = f"game/common/{db}/"
         return sorted(p[len(prefix):] for p in (self._load_manifest().get("sources") or {})
                       if p.startswith(prefix))
+
+    def _snapshot_key_files(self, db: str) -> Optional[dict]:
+        """{key: vanilla file within `db`} from the snapshot, or None."""
+        cached = ("key_files",)
+        if cached not in self._cache:
+            name = (self._load_manifest().get("entity_files") or {}).get("file")
+            try:
+                with open(os.path.join(self.snapshot_dir, name or ""), encoding="utf-8") as f:
+                    self._cache[cached] = json.load(f)
+            except (OSError, ValueError):
+                self._cache[cached] = {}
+        by_file = self._cache[cached].get(SERVER_TYPES.get(db, ""))
+        if by_file is None:
+            return None
+        return {key: rel for rel, keys in by_file.items() for key in keys}
 
     def _snapshot_keys(self, db: str) -> Optional[set]:
         if not self.snapshot_dir:

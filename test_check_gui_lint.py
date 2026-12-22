@@ -659,6 +659,111 @@ class CustomLocContextTest(unittest.TestCase):
         self.assertEqual(sorted(found), [])
 
 
+ITEM_LOC = {
+    "name_adj": "[Country.GetAdjectiveNoFormatting] Assembly",
+    "name_plain": "Assembly",
+    "row_tt": "Of $name_adj$",
+    "row_state_tt": "In [State.GetName]",
+    "row_own_tt": "[ScriptContainer.GetCustom('x')] of [GetPlayer.GetName] [Concept('concept_x', 'x')]",
+    "row_picks_tt": "[SelectLocalization( ScriptContainer.MakeScope.Var('v').IsSet, 'name_adj', 'name_plain' )]",
+}
+
+
+class ItemContextTest(unittest.TestCase):
+    """Text in a script list's item reads only the item's data (#2462)."""
+
+    def found(self, gui):
+        checker = lint.gui_item_context.ItemContexts({"gui/a.gui": lint.gui_tree.parse(gui)}, ITEM_LOC, lint.loc_roots,
+                                                     lint.loc_args, lint.bracket_exprs)
+        return [(f.line, f.key, f.root, f.how) for f in checker.run()]
+
+    @staticmethod
+    def listed(body, model="[Country.MakeScope.GetList('te_rows')]"):
+        return ("flowcontainer = {\n"
+                f'datamodel = "{model}"\n'
+                'item = {\nflowcontainer = {\ndatacontext = "[Scope.GetScriptContainer]"\n'
+                f"{body}\n}}\n}}\n}}\n")
+
+    def test_a_tooltip_reads_the_panels_country(self):
+        # te_pa_org_row_name_tt, 275 lines a hover
+        self.assertEqual(self.found(self.listed('textbox = { tooltip = "row_tt" }')), [(6, "row_tt", "Country", "tooltip")])
+
+    def test_a_picked_key_reads_the_panels_country(self):
+        # te_pa_org_page_name, 1,014 lines a session
+        pick = "textbox = { text = \"[SelectLocalization( Country.IsLocalPlayer, 'name_plain', 'name_adj' )]\" }"
+        self.assertEqual(self.found(self.listed(pick)), [(6, "name_adj", "Country", "SelectLocalization pick")])
+
+    def test_a_key_the_text_names_is_fine(self):
+        # te_pa_org_row_name draws the adjective in game
+        self.assertEqual(self.found(self.listed('textbox = { text = "name_adj" }')), [])
+
+    def test_a_pick_inside_a_tooltips_key_is_followed(self):
+        self.assertEqual([f[1:3] for f in self.found(self.listed('textbox = { tooltip = "row_picks_tt" }'))],
+                         [("row_picks_tt", "Country")])
+
+    def test_the_items_own_data_and_globals_are_fine(self):
+        self.assertEqual(self.found(self.listed('textbox = { tooltip = "row_own_tt" }')), [])
+
+    def test_a_datacontext_set_in_the_item_counts(self):
+        row = "textbox = { %s tooltip = \"row_state_tt\" }"
+        self.assertEqual(len(self.found(self.listed(row % ""))), 1)
+        self.assertEqual(self.found(self.listed(row % 'datacontext = "[State.MakeScope.GetState]"')), [])
+        owner = 'textbox = { datacontext = "[ScriptContainer.MakeScope.Var(\'s\').GetState.GetOwner]" tooltip = "row_tt" }'
+        self.assertEqual(self.found(self.listed(owner)), [])
+
+    def test_off_the_item_the_panels_data_is_there(self):
+        self.assertEqual(self.found('flowcontainer = { textbox = { tooltip = "row_tt" } }'), [])
+        beside = self.listed("").rstrip()[:-1] + 'textbox = { tooltip = "row_tt" }\n}\n'
+        self.assertEqual(self.found(beside), [])
+
+    def test_another_datamodels_item_is_not_judged(self):
+        self.assertEqual(self.found(self.listed('textbox = { tooltip = "row_tt" }', "[AccessPlayer.AccessStates]")), [])
+
+    def test_through_types_templates_and_blockoverrides(self):
+        types = """types t {
+type te_base = flowcontainer {
+block "tip" { tooltip = "name_plain" }
+}
+type te_row = te_base {
+block "more" {}
+}
+type te_list = flowcontainer {
+block "model" {}
+item = { block "row" {} }
+}
+}
+template te_tip {
+tooltip = "row_tt"
+}
+"""
+        cases = {
+            "a type's own block, filled at the use": self.listed('te_row = {\nblockoverride "tip" { tooltip = "row_tt" }\n}'),
+            "a template": self.listed("textbox = {\nusing = te_tip\n}"),
+            "a list type given its model and its row": "te_list = {\nblockoverride \"model\" { datamodel = "
+                                                       "\"[Country.MakeScope.GetList('x')]\" }\n"
+                                                       'blockoverride "row" { textbox = { tooltip = "row_tt" } }\n}\n',
+        }
+        for name, gui in cases.items():
+            with self.subTest(name):
+                self.assertEqual([f[1:] for f in self.found(types + gui)], [("row_tt", "Country", "tooltip")])
+        self.assertEqual(self.found(types + self.listed("te_row = {}")), [])
+
+    def test_none_in_the_repository(self):
+        # CI doesn't run the lint, so this is the gate over every list in the mod. The first run found
+        # te_state_pa_lc_btn_tt, the state panel's Open a Local Here hover, which read the panel's State.
+        repo = os.path.dirname(os.path.abspath(__file__))
+        linter = lint.Linter.__new__(lint.Linter)
+        linter.repo, linter.findings, linter.mod_loc = repo, [], {}
+        for p in linter._glob("localization/english/**/*.yml"):
+            for line in lint._read(linter._path(p)).split("\n"):
+                m = lint.LOC_LINE.match(line)
+                if m:
+                    linter.mod_loc[m.group(1)] = m.group(2)
+        checker = linter.lint_item_context()
+        self.assertGreater(checker.judged, 3000, "the walk stopped reaching the lists' rows")
+        self.assertEqual([f"{path}:{line}: {msg}" for _, path, line, msg in linter.findings], [])
+
+
 class PromoteAsArgumentTest(unittest.TestCase):
     def test_bare_promote_arguments(self):
         text = ("a = \"[InformationPanelBar.OpenJournalEntryPanel(GetPlayerJournalEntry('je_x'))]\"\n"

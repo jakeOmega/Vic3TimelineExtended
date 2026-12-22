@@ -188,10 +188,17 @@ sr_site_fire_treaty_notice = {
 
 # Every player's Solar System rows, after a transfer, and the colonies the
 # top-bar autonomy alerts name (sr_aut_alert_refresh, sr_sites_generated.txt).
-# Also at the end of the worlds' month (sr_sites_global_monthly).
+# Also at the end of the worlds' month (sr_sites_global_monthly). The room for
+# Extraplanetary Bases and Resort Colonies is stored with them, for the panel
+# (sr_disp_ebase_room, sr_disp_resort_room; #2080).
 sr_sites_refresh_players = {
 	every_country = {
 		limit = { is_player = yes }
+		if = {
+			limit = { sr_colonies_contested_enabled = yes }
+			set_variable = { name = sr_ebase_room value = sr_ebase_room_total }
+			set_variable = { name = sr_resort_room value = sr_resort_room_total }
+		}
 		sr_sites_refresh_snapshot = yes
 		sr_aut_alert_refresh = yes
 	}
@@ -218,9 +225,6 @@ sr_sites_global_monthly = {
 			sr_pers_modules_migrate_once = yes
 		}
 	}
-	# Once a save: terraforming's records from before it became the world's
-	# (1.3.0 to 1.4.0) go into their worlds' (sr_sites_generated.txt).
-	sr_terra_worlds_migrate_once = yes
 	# What hostile covert operations push at each country's colonies this
 	# month, read by the worlds' steps below (sr_colony_autonomy_effects.txt).
 	sr_cov_colony_pushes_refresh = yes
