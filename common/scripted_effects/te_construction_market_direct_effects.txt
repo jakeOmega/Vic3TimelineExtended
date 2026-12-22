@@ -1076,6 +1076,7 @@ te_direct_construction_on_weekly_pulse = {
 				NOT = { in_default = yes }
 				has_technology_researched = urbanization
 			}
+			te_direct_construction_keep_selfcheck = yes
 			every_scope_state = {
 				# State scope. Put the site back to its recorded level (capped at 200, the
 				# largest te_construction_market_build_specified_level can create) if it has
@@ -1092,6 +1093,10 @@ te_direct_construction_on_weekly_pulse = {
 					limit = {
 						has_variable = te_dc_site_level
 						var:te_dc_site_level > te_direct_construction_state_site_level
+					}
+					if = {
+						limit = { has_global_variable = te_dc_keep_weeks }
+						change_global_variable = { name = te_dc_keep_lost add = 1 }
 					}
 					set_variable = {
 						name = te_dc_restore_level
@@ -1133,6 +1138,41 @@ te_direct_construction_on_weekly_pulse = {
 		}
 		every_scope_state = {
 			te_direct_construction_record_state_site = yes
+		}
+	}
+}
+
+# TE_SELF_CHECK direct_ai_sites_kept, once a game, direct games (#1771). Counts
+# the AI site guard's country-weeks and the state sites it found below their
+# record, before it restores them, which hides the loss from play. A week after a
+# conversion with an AI construction target of 0 the AI had removed 23 of 378 sites in
+# about 290 countries, 0.08 a country-week.
+#          OK      at most 1 in 100 country-weeks over 5,000: with a target
+#                  (wanted_construction_output) the AI keeps its sites.
+#          BROKEN  more: it still sheds them, so the target was not the cause or
+#                  the INJECT does not reach it. The guard still holds them.
+# Country scope, the weekly pulse, an AI country the guard covers.
+te_direct_construction_keep_selfcheck = {
+	if = {
+		limit = { NOT = { has_global_variable = te_dc_keep_check_done } }
+		if = {
+			limit = { NOT = { has_global_variable = te_dc_keep_weeks } }
+			set_global_variable = { name = te_dc_keep_lost value = 0 }
+			set_global_variable = { name = te_dc_keep_weeks value = 0 }
+		}
+		change_global_variable = { name = te_dc_keep_weeks add = 1 }
+		if = {
+			limit = { global_var:te_dc_keep_weeks >= 5000 }
+			set_global_variable = { name = te_dc_keep_check_done value = yes }
+			if = {
+				limit = { global_var:te_dc_keep_lost <= 50 }
+				debug_log = "TE_SELF_CHECK OK direct_ai_sites_kept weeks=[GetGlobalVariable('te_dc_keep_weeks').GetValue|0] lost=[GetGlobalVariable('te_dc_keep_lost').GetValue|0] (AI countries keep their Construction Sites in a direct game)"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN direct_ai_sites_kept weeks=[GetGlobalVariable('te_dc_keep_weeks').GetValue|0] lost=[GetGlobalVariable('te_dc_keep_lost').GetValue|0] (AI countries still downsize their Construction Sites in a direct game; the guard restores them)"
+			}
+			remove_global_variable = te_dc_keep_weeks
+			remove_global_variable = te_dc_keep_lost
 		}
 	}
 }

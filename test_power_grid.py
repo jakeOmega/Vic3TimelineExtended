@@ -1247,11 +1247,12 @@ class CableRangeTest(unittest.TestCase):
         self.assertNotIn("activate_production_method", ai)
         self.assertEqual(ai.count("start_building_construction"), 1)
         self.assertIn("te_grid_state_has_interconnector = no", ai)
-        # One a month, none while another is still being built, and only on a short government queue.
+        # One a month, none while another is still being built, whatever the government queue
+        # (the engine's estimate of it misreads a market game, #2152).
         self.assertIn("name = te_grid_ai_hvdc_queued value = 1", ai)
         self.assertLess(ai.index("local_var:te_grid_ai_hvdc_queued = 0"), ai.index("te_grid_sea_reach_effect = yes"))
         self.assertIn("level < 1", ai)
-        self.assertIn("construction_queue_government_duration < 52", ai)
+        self.assertNotIn("construction_queue_government_duration", ai)
         self.assertIn("in_default = no", ai)
         has = _code(_top_level(_read(TRIGGERS), "te_grid_state_has_interconnector"))
         self.assertIn("is_building_type = building_grid_hvdc_interconnector", has)
