@@ -9348,7 +9348,7 @@
  te_cm_tt_tech_2:0 "$mass_media$ is researched."
  te_cm_tt_tech_3:0 "$television$ is researched."
  te_cm_tt_tech_4:0 "$universal_translation$ is researched."
- te_confessional_at_once_tt:0 "The [concept_acceptance] of our own [Concept('concept_primary_cultures', '$concept_primary_cultures$')] changes at once, not over the years. Those outside the [concept_state_religion] lose the most."
+ te_confessional_at_once_tt:0 "The [concept_acceptance] of our own [Concept('concept_primary_cultures', '$concept_primary_cultures|q$')] changes at once, not over the years. Those outside the [concept_state_religion] lose the most."
  te_construction_market_bg:0 "Construction Sites"
  te_construction_market_capacity_modifier:0 "Construction Expansion"
  te_construction_market_crew_modifier:0 "Construction Site Crew"
