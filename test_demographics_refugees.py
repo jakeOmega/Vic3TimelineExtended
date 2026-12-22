@@ -208,7 +208,8 @@ class TestWorld(unittest.TestCase):
 class TestIntakeCarriers(unittest.TestCase):
     def test_the_proposed_figures(self):
         want = {("laws", "law_guest_workers"): -0.4, ("laws", "law_selective_immigration"): -0.4,
-                ("institutions", "institution_migration_controls"): -0.05,
+                ("laws", "law_border_inspection"): -0.1, ("laws", "law_migration_controls"): -0.3,
+                ("laws", "law_national_quotas"): -0.6,
                 ("institutions", "institution_ministry_of_refugee_affairs"): 0.1,
                 ("static_modifiers", "un_refugee_program_modifier"): 0.25,
                 ("static_modifiers", "un_refugee_closed_modifier"): -0.25,

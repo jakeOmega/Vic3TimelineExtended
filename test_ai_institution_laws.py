@@ -37,9 +37,6 @@ WEIGHT = "te_ai_unstaffed_institution_law_weight"
 INJECTED = {
     "law_public_health_insurance": "vanilla's own law and institution (the INJECT restates the line beside the mod's "
                                    "institution_modifier); vanilla's weight stands",
-    "law_migration_controls": "the mod's Migration Controls institution costs a tenth of a normal one "
-                              "(country_institution_cost_institution_migration_controls_mult = -0.9), and the check "
-                              "would mean restating a vanilla law's weight by INJECT",
 }
 
 # Vanilla 1.15.1, game/common/defines/00_ai.txt (NAI). The mod leaves all three alone.

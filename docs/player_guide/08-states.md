@@ -903,17 +903,17 @@ shows when you hover a skill. Immigration from poorly schooled countries lowers 
 well-schooled country's average for a time, and raises a backward one's.
 
 Laws change who comes and who goes. Selective Immigration draws migrants 50% more
-skilled than the world's average, Guest Workers 15% less, and each level of the
-Migration Controls institution adds 2%. Both new laws also bring more workers and
-fewer families, Guest Workers most of all. Persecuting minorities, Outlawed Dissent,
+skilled than the world's average, Guest Workers 15% less, while Migration Controls
+and National Quotas add 10%. Selective Immigration and Guest Workers also bring more
+workers and fewer families, Guest Workers most of all. Persecuting minorities, Outlawed Dissent,
 Censorship and Serfdom drive the trained abroad, while Protected Speech and the
 Ministry of Science help keep them. Closed Borders stops most of that loss.
 
 People who flee devastation, famine, unrest or occupation count as refugees, and
 they come at every age. Refugee Intake sets how many of a country's immigrants are
 refugees: the Ministry of Refugee Affairs raises it 10% a level and the UN refugee
-convention up to 25%, while Migration Controls lowers it 5% a level and Guest
-Workers and Selective Immigration 40%. A law's skill bonus never applies to
+convention up to 25%, while Migration Controls lowers it 30%, Guest Workers
+and Selective Immigration 40% and National Quotas 60%. A law's skill bonus never applies to
 refugees.
 
 Each profession draws on a mix of skills and needs a certain level of them, high

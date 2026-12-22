@@ -34,13 +34,6 @@ GLOBAL = {
 			activate_law = law_type:law_civic_monolingualism
 		}
 		if = {
-			limit = { has_law = law_type:law_migration_controls }
-			set_institution_investment_level = {
-				institution = institution_migration_controls
-				level = 6
-			}
-		}
-		if = {
 			limit = {
 				OR = {
 					has_law = law_type:law_landed_voting

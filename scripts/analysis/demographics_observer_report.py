@@ -462,7 +462,8 @@ def _print(report, tag_filter, top):
 
 
 CLOSED = "law_closed_borders"
-MIGRATION_LAWS = (CLOSED, "law_migration_controls", "law_no_migration_controls")
+MIGRATION_LAWS = (CLOSED, "law_national_quotas", "law_migration_controls", "law_selective_immigration",
+                  "law_guest_workers", "law_border_inspection", "law_no_migration_controls")
 
 
 def save_date(path):
