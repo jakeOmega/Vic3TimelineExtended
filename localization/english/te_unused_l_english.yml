@@ -225,7 +225,6 @@
  custom_lobby_congress:0 "Congress"
  custom_lobby_council:0 "Council"
  custom_lobby_movement:0 "Movement"
- custom_religion_fallback:0 "Custom Religion - No name selected yet"
  custom_religion_trait:0 "Custom Religion"
  decolonization_confirm_planned_tt_header:0 "The following overseas colonial territories will be released as independent nations:"
  decolonization_events.9.d_neo:0 "Release on our terms."

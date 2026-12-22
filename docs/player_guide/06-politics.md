@@ -1073,7 +1073,7 @@ Back buttons.
 |---|---|
 | 1 | Three doctrines, at most one per category (economy, society, governance, outlook), such as Divine Wealth, Imperial Cult or Pacifism. |
 | 2 | Three traits for the religion's interest group, one each for the loyal, happy and unhappy approval levels (the group holds one trait per level, so picking one rules out the rest of that level). Only traits matching one of your doctrines can be picked. |
-| 3 | A name, from 20 such as Neohellenism or Church of the Sacred Machine. |
+| 3 | A name, from 32 such as Neohellenism, Religio Romana or Church of the Sacred Machine. |
 | 4 | The religion's heritage: Christian, Muslim, Judaism, Eastern, Animist, Buddhist or Custom. |
 
 Create New Religion founds it at once. It becomes your state religion, your

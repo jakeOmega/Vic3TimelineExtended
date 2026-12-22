@@ -394,6 +394,10 @@ concept_health_care_access = {}
 concept_uploaded_minds = {}
 concept_mind_hosting = {}
 
+# The census's six skills and who they train (docs/systems/mod_systems/demographics.md § Skills)
+concept_skills = {}
+concept_trained_workforce = {}
+
 # Creditors' Consortium (2026-11-16): the leader's standing guarantee of its
 # members' debts and the rescue on terms a member's default calls
 # (docs/systems/mod_systems/power_blocs.md § "Creditors' Consortium")

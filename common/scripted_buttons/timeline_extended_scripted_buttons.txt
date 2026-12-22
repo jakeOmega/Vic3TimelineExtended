@@ -5575,6 +5575,786 @@ deselect_name_t = {
 	}
 }
 
+select_name_u = {
+	name = "custom_religion_name_u"
+	desc = "SELECT_NAME_DESC"
+
+	visible = {
+		NOT = { has_variable = custom_religion_name_u_selected }
+		var:current_stage = 3
+	}
+
+	ai_chance = {
+		value = 0
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = CNR_REQ_NAME_ROOM_TT
+			var:selected_name < 1
+		}
+	}
+
+	effect = {
+		hidden_effect = {
+			set_variable = {
+				name = custom_religion_name_u_selected
+				value = 1
+			}
+			change_variable = {
+				name = selected_name
+				add = 1
+			}
+		}
+	}
+}
+
+deselect_name_u = {
+	name = "custom_religion_name_u"
+	desc = "DESELECT_NAME_DESC"
+
+	visible = {
+		has_variable = custom_religion_name_u_selected
+		var:current_stage = 3
+	}
+
+	ai_chance = {
+		value = 0
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = CNR_REQ_NAME_CHOSEN_TT
+			var:selected_name > 0
+		}
+	}
+
+	effect = {
+		hidden_effect = {
+			remove_variable = custom_religion_name_u_selected
+			change_variable = {
+				name = selected_name
+				subtract = 1
+			}
+		}
+	}
+}
+
+select_name_v = {
+	name = "custom_religion_name_v"
+	desc = "SELECT_NAME_DESC"
+
+	visible = {
+		NOT = { has_variable = custom_religion_name_v_selected }
+		var:current_stage = 3
+	}
+
+	ai_chance = {
+		value = 0
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = CNR_REQ_NAME_ROOM_TT
+			var:selected_name < 1
+		}
+	}
+
+	effect = {
+		hidden_effect = {
+			set_variable = {
+				name = custom_religion_name_v_selected
+				value = 1
+			}
+			change_variable = {
+				name = selected_name
+				add = 1
+			}
+		}
+	}
+}
+
+deselect_name_v = {
+	name = "custom_religion_name_v"
+	desc = "DESELECT_NAME_DESC"
+
+	visible = {
+		has_variable = custom_religion_name_v_selected
+		var:current_stage = 3
+	}
+
+	ai_chance = {
+		value = 0
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = CNR_REQ_NAME_CHOSEN_TT
+			var:selected_name > 0
+		}
+	}
+
+	effect = {
+		hidden_effect = {
+			remove_variable = custom_religion_name_v_selected
+			change_variable = {
+				name = selected_name
+				subtract = 1
+			}
+		}
+	}
+}
+
+select_name_w = {
+	name = "custom_religion_name_w"
+	desc = "SELECT_NAME_DESC"
+
+	visible = {
+		NOT = { has_variable = custom_religion_name_w_selected }
+		var:current_stage = 3
+	}
+
+	ai_chance = {
+		value = 0
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = CNR_REQ_NAME_ROOM_TT
+			var:selected_name < 1
+		}
+	}
+
+	effect = {
+		hidden_effect = {
+			set_variable = {
+				name = custom_religion_name_w_selected
+				value = 1
+			}
+			change_variable = {
+				name = selected_name
+				add = 1
+			}
+		}
+	}
+}
+
+deselect_name_w = {
+	name = "custom_religion_name_w"
+	desc = "DESELECT_NAME_DESC"
+
+	visible = {
+		has_variable = custom_religion_name_w_selected
+		var:current_stage = 3
+	}
+
+	ai_chance = {
+		value = 0
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = CNR_REQ_NAME_CHOSEN_TT
+			var:selected_name > 0
+		}
+	}
+
+	effect = {
+		hidden_effect = {
+			remove_variable = custom_religion_name_w_selected
+			change_variable = {
+				name = selected_name
+				subtract = 1
+			}
+		}
+	}
+}
+
+select_name_x = {
+	name = "custom_religion_name_x"
+	desc = "SELECT_NAME_DESC"
+
+	visible = {
+		NOT = { has_variable = custom_religion_name_x_selected }
+		var:current_stage = 3
+	}
+
+	ai_chance = {
+		value = 0
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = CNR_REQ_NAME_ROOM_TT
+			var:selected_name < 1
+		}
+	}
+
+	effect = {
+		hidden_effect = {
+			set_variable = {
+				name = custom_religion_name_x_selected
+				value = 1
+			}
+			change_variable = {
+				name = selected_name
+				add = 1
+			}
+		}
+	}
+}
+
+deselect_name_x = {
+	name = "custom_religion_name_x"
+	desc = "DESELECT_NAME_DESC"
+
+	visible = {
+		has_variable = custom_religion_name_x_selected
+		var:current_stage = 3
+	}
+
+	ai_chance = {
+		value = 0
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = CNR_REQ_NAME_CHOSEN_TT
+			var:selected_name > 0
+		}
+	}
+
+	effect = {
+		hidden_effect = {
+			remove_variable = custom_religion_name_x_selected
+			change_variable = {
+				name = selected_name
+				subtract = 1
+			}
+		}
+	}
+}
+
+select_name_y = {
+	name = "custom_religion_name_y"
+	desc = "SELECT_NAME_DESC"
+
+	visible = {
+		NOT = { has_variable = custom_religion_name_y_selected }
+		var:current_stage = 3
+	}
+
+	ai_chance = {
+		value = 0
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = CNR_REQ_NAME_ROOM_TT
+			var:selected_name < 1
+		}
+	}
+
+	effect = {
+		hidden_effect = {
+			set_variable = {
+				name = custom_religion_name_y_selected
+				value = 1
+			}
+			change_variable = {
+				name = selected_name
+				add = 1
+			}
+		}
+	}
+}
+
+deselect_name_y = {
+	name = "custom_religion_name_y"
+	desc = "DESELECT_NAME_DESC"
+
+	visible = {
+		has_variable = custom_religion_name_y_selected
+		var:current_stage = 3
+	}
+
+	ai_chance = {
+		value = 0
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = CNR_REQ_NAME_CHOSEN_TT
+			var:selected_name > 0
+		}
+	}
+
+	effect = {
+		hidden_effect = {
+			remove_variable = custom_religion_name_y_selected
+			change_variable = {
+				name = selected_name
+				subtract = 1
+			}
+		}
+	}
+}
+
+select_name_z = {
+	name = "custom_religion_name_z"
+	desc = "SELECT_NAME_DESC"
+
+	visible = {
+		NOT = { has_variable = custom_religion_name_z_selected }
+		var:current_stage = 3
+	}
+
+	ai_chance = {
+		value = 0
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = CNR_REQ_NAME_ROOM_TT
+			var:selected_name < 1
+		}
+	}
+
+	effect = {
+		hidden_effect = {
+			set_variable = {
+				name = custom_religion_name_z_selected
+				value = 1
+			}
+			change_variable = {
+				name = selected_name
+				add = 1
+			}
+		}
+	}
+}
+
+deselect_name_z = {
+	name = "custom_religion_name_z"
+	desc = "DESELECT_NAME_DESC"
+
+	visible = {
+		has_variable = custom_religion_name_z_selected
+		var:current_stage = 3
+	}
+
+	ai_chance = {
+		value = 0
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = CNR_REQ_NAME_CHOSEN_TT
+			var:selected_name > 0
+		}
+	}
+
+	effect = {
+		hidden_effect = {
+			remove_variable = custom_religion_name_z_selected
+			change_variable = {
+				name = selected_name
+				subtract = 1
+			}
+		}
+	}
+}
+
+select_name_aa = {
+	name = "custom_religion_name_aa"
+	desc = "SELECT_NAME_DESC"
+
+	visible = {
+		NOT = { has_variable = custom_religion_name_aa_selected }
+		var:current_stage = 3
+	}
+
+	ai_chance = {
+		value = 0
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = CNR_REQ_NAME_ROOM_TT
+			var:selected_name < 1
+		}
+	}
+
+	effect = {
+		hidden_effect = {
+			set_variable = {
+				name = custom_religion_name_aa_selected
+				value = 1
+			}
+			change_variable = {
+				name = selected_name
+				add = 1
+			}
+		}
+	}
+}
+
+deselect_name_aa = {
+	name = "custom_religion_name_aa"
+	desc = "DESELECT_NAME_DESC"
+
+	visible = {
+		has_variable = custom_religion_name_aa_selected
+		var:current_stage = 3
+	}
+
+	ai_chance = {
+		value = 0
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = CNR_REQ_NAME_CHOSEN_TT
+			var:selected_name > 0
+		}
+	}
+
+	effect = {
+		hidden_effect = {
+			remove_variable = custom_religion_name_aa_selected
+			change_variable = {
+				name = selected_name
+				subtract = 1
+			}
+		}
+	}
+}
+
+select_name_ab = {
+	name = "custom_religion_name_ab"
+	desc = "SELECT_NAME_DESC"
+
+	visible = {
+		NOT = { has_variable = custom_religion_name_ab_selected }
+		var:current_stage = 3
+	}
+
+	ai_chance = {
+		value = 0
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = CNR_REQ_NAME_ROOM_TT
+			var:selected_name < 1
+		}
+	}
+
+	effect = {
+		hidden_effect = {
+			set_variable = {
+				name = custom_religion_name_ab_selected
+				value = 1
+			}
+			change_variable = {
+				name = selected_name
+				add = 1
+			}
+		}
+	}
+}
+
+deselect_name_ab = {
+	name = "custom_religion_name_ab"
+	desc = "DESELECT_NAME_DESC"
+
+	visible = {
+		has_variable = custom_religion_name_ab_selected
+		var:current_stage = 3
+	}
+
+	ai_chance = {
+		value = 0
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = CNR_REQ_NAME_CHOSEN_TT
+			var:selected_name > 0
+		}
+	}
+
+	effect = {
+		hidden_effect = {
+			remove_variable = custom_religion_name_ab_selected
+			change_variable = {
+				name = selected_name
+				subtract = 1
+			}
+		}
+	}
+}
+
+select_name_ac = {
+	name = "custom_religion_name_ac"
+	desc = "SELECT_NAME_DESC"
+
+	visible = {
+		NOT = { has_variable = custom_religion_name_ac_selected }
+		var:current_stage = 3
+	}
+
+	ai_chance = {
+		value = 0
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = CNR_REQ_NAME_ROOM_TT
+			var:selected_name < 1
+		}
+	}
+
+	effect = {
+		hidden_effect = {
+			set_variable = {
+				name = custom_religion_name_ac_selected
+				value = 1
+			}
+			change_variable = {
+				name = selected_name
+				add = 1
+			}
+		}
+	}
+}
+
+deselect_name_ac = {
+	name = "custom_religion_name_ac"
+	desc = "DESELECT_NAME_DESC"
+
+	visible = {
+		has_variable = custom_religion_name_ac_selected
+		var:current_stage = 3
+	}
+
+	ai_chance = {
+		value = 0
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = CNR_REQ_NAME_CHOSEN_TT
+			var:selected_name > 0
+		}
+	}
+
+	effect = {
+		hidden_effect = {
+			remove_variable = custom_religion_name_ac_selected
+			change_variable = {
+				name = selected_name
+				subtract = 1
+			}
+		}
+	}
+}
+
+select_name_ad = {
+	name = "custom_religion_name_ad"
+	desc = "SELECT_NAME_DESC"
+
+	visible = {
+		NOT = { has_variable = custom_religion_name_ad_selected }
+		var:current_stage = 3
+	}
+
+	ai_chance = {
+		value = 0
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = CNR_REQ_NAME_ROOM_TT
+			var:selected_name < 1
+		}
+	}
+
+	effect = {
+		hidden_effect = {
+			set_variable = {
+				name = custom_religion_name_ad_selected
+				value = 1
+			}
+			change_variable = {
+				name = selected_name
+				add = 1
+			}
+		}
+	}
+}
+
+deselect_name_ad = {
+	name = "custom_religion_name_ad"
+	desc = "DESELECT_NAME_DESC"
+
+	visible = {
+		has_variable = custom_religion_name_ad_selected
+		var:current_stage = 3
+	}
+
+	ai_chance = {
+		value = 0
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = CNR_REQ_NAME_CHOSEN_TT
+			var:selected_name > 0
+		}
+	}
+
+	effect = {
+		hidden_effect = {
+			remove_variable = custom_religion_name_ad_selected
+			change_variable = {
+				name = selected_name
+				subtract = 1
+			}
+		}
+	}
+}
+
+select_name_ae = {
+	name = "custom_religion_name_ae"
+	desc = "SELECT_NAME_DESC"
+
+	visible = {
+		NOT = { has_variable = custom_religion_name_ae_selected }
+		var:current_stage = 3
+	}
+
+	ai_chance = {
+		value = 0
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = CNR_REQ_NAME_ROOM_TT
+			var:selected_name < 1
+		}
+	}
+
+	effect = {
+		hidden_effect = {
+			set_variable = {
+				name = custom_religion_name_ae_selected
+				value = 1
+			}
+			change_variable = {
+				name = selected_name
+				add = 1
+			}
+		}
+	}
+}
+
+deselect_name_ae = {
+	name = "custom_religion_name_ae"
+	desc = "DESELECT_NAME_DESC"
+
+	visible = {
+		has_variable = custom_religion_name_ae_selected
+		var:current_stage = 3
+	}
+
+	ai_chance = {
+		value = 0
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = CNR_REQ_NAME_CHOSEN_TT
+			var:selected_name > 0
+		}
+	}
+
+	effect = {
+		hidden_effect = {
+			remove_variable = custom_religion_name_ae_selected
+			change_variable = {
+				name = selected_name
+				subtract = 1
+			}
+		}
+	}
+}
+
+select_name_af = {
+	name = "custom_religion_name_af"
+	desc = "SELECT_NAME_DESC"
+
+	visible = {
+		NOT = { has_variable = custom_religion_name_af_selected }
+		var:current_stage = 3
+	}
+
+	ai_chance = {
+		value = 0
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = CNR_REQ_NAME_ROOM_TT
+			var:selected_name < 1
+		}
+	}
+
+	effect = {
+		hidden_effect = {
+			set_variable = {
+				name = custom_religion_name_af_selected
+				value = 1
+			}
+			change_variable = {
+				name = selected_name
+				add = 1
+			}
+		}
+	}
+}
+
+deselect_name_af = {
+	name = "custom_religion_name_af"
+	desc = "DESELECT_NAME_DESC"
+
+	visible = {
+		has_variable = custom_religion_name_af_selected
+		var:current_stage = 3
+	}
+
+	ai_chance = {
+		value = 0
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = CNR_REQ_NAME_CHOSEN_TT
+			var:selected_name > 0
+		}
+	}
+
+	effect = {
+		hidden_effect = {
+			remove_variable = custom_religion_name_af_selected
+			change_variable = {
+				name = selected_name
+				subtract = 1
+			}
+		}
+	}
+}
+
 select_christian = {
 	name = "SELECT_CHRISTIAN"
 	desc = "SELECT_CHRISTIAN_DESC"

@@ -39,6 +39,19 @@ Once deaths by cause are counted (the cell's ready scripted GUI, `te_demog_dc_re
 | 7 | Killed by Events | a mushroom cloud over flames | `gfx/interface/icons/demographics_icons/cause_killed.dds` |
 | 8 | War, Devastation | a steel helmet and a rifle on a grave mound | `gfx/interface/icons/demographics_icons/cause_war.dds` |
 
+## Skill icons
+
+The Skills section's six skills: 44 px in a skill's cell, 24 px beside a profession that uses it, so each must still read at 24. Each texture is set once, in its `te_demog_sk_icon_*` type. All six are placeholders: Cultural Hegemony's specialty icons, and vanilla's tools for Crafts.
+
+| Skill | Icon | Final art | File |
+|---|---|---|---|
+| Letters | `gfx/interface/icons/ch_icons/specialty_language.dds` | an open book with a quill across it | `gfx/interface/icons/demographics_icons/skill_letters.dds` |
+| Science | `gfx/interface/icons/ch_icons/specialty_science.dds` | a brass microscope | `gfx/interface/icons/demographics_icons/skill_science.dds` |
+| Mechanics | `gfx/interface/icons/ch_icons/specialty_industry.dds` | a steel gear with a wrench | `gfx/interface/icons/demographics_icons/skill_mechanics.dds` |
+| Crafts | `gfx/interface/icons/goods_icons/tools.dds` | a wooden mallet crossed with a chisel | `gfx/interface/icons/demographics_icons/skill_crafts.dds` |
+| Commerce | `gfx/interface/icons/ch_icons/specialty_commerce.dds` | a pair of brass scales with coins | `gfx/interface/icons/demographics_icons/skill_commerce.dds` |
+| Command | `gfx/interface/icons/ch_icons/specialty_martial.dds` | a marshal's baton over a folded map | `gfx/interface/icons/demographics_icons/skill_command.dds` |
+
 ## History pips
 
 Drawn above a census year's bars in every History chart, top to bottom, and again in the key above the charts. Each chart keeps a 36 px lane for them over its bars (its frame 132 tall, the bars' 96 px at its foot), so a pip never covers the top of a bar (owner, 2026-10-22). War and Famine are FLUX silhouettes embossed in their colour; the event's disc is drawn.
