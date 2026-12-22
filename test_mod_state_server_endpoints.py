@@ -2120,6 +2120,32 @@ class MovementEndpointTests(unittest.TestCase):
                          ["lawgroup_privacy"])
 
 
+class StateAdjacencyRouteTests(unittest.TestCase):
+    """GET /state-adjacency through do_GET (#2420), on the committed snapshots."""
+
+    def get(self, path):
+        handler = _CapturingHandler(path)
+        handler.do_GET()
+        return handler.last
+
+    def test_a_split_region_answers_for_each_owner_s_part(self):
+        status, body = self.get("/state-adjacency?region=ulster&owner=gbr")
+        self.assertEqual(status, 200)
+        self.assertIn("STATE_LEINSTER|GBR", json.dumps(body))
+        self.assertEqual(self.get("/state-adjacency?region=STATE_ULSTER&level=region")[0], 200)
+
+    def test_bad_requests(self):
+        for path, status in (
+            ("/state-adjacency", 400),
+            ("/state-adjacency?region=STATE_ULSTER&level=other", 400),
+            ("/state-adjacency?region=STATE_ULSTER&owner=GBR&level=region", 400),
+            ("/state-adjacency?region=STATE_NOPE", 404),
+            ("/state-adjacency?region=STATE_ULSTER&owner=ZZZ", 404),
+        ):
+            with self.subTest(path=path):
+                self.assertEqual(self.get(path)[0], status)
+
+
 class ExternalModOverlapEndpointTests(unittest.TestCase):
     """GET /external-mod-overlap through do_GET (#1170), on
     test_external_mod_overlap's two fake mods."""
