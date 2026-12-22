@@ -2176,6 +2176,8 @@ te_demog_k_wf_pop_ceiling_free = { value = 0.7 }
 te_demog_k_wf_turnover_max = { value = 0.02 }
 te_demog_k_wf_turnover_gap_min = { value = 0.02 }
 te_demog_k_wf_turnover_reach_min = { value = 0.05 }
+te_demog_k_wf_turnover_reached_min = { value = 0.9 }
+te_demog_k_wf_turnover_term_max = { value = 2.5 }
 te_demog_k_wf_pull_b_max = { value = 0.5 }
 te_demog_k_wf_pull_share_min = { value = 0.0001 }
 te_demog_k_pension_age_early = { value = 60 }

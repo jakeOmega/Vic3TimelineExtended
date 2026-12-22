@@ -14,10 +14,11 @@ POP = 1_000_000.0
 BARE_B, BARE_D = 90e6, 110e6   # a rich state's bare curves, a month x 100,000
 
 
-def _state(wa=0.8, at=0.68, engine=0.44, cbr=8.8, m_in_force=True, **kw):
+def _state(wa=0.8, at=0.68, engine=0.44, cbr=8.8, m_in_force=True, reached=1.0, reached_d=1.0, **kw):
     eng = work._state(wa=wa, at=at, **kw)
     eng.fixtures["state_population"] = POP
-    eng.locals.update(te_dg_w_eb0m=BARE_B, te_dg_w_ed0m=BARE_D)
+    eng.locals.update(te_dg_w_eb0=BARE_B, te_dg_w_ed0=BARE_D, te_dg_w_eb0m=BARE_B * reached,
+                      te_dg_w_ed0m=BARE_D * reached_d)
     eng.vars.update(te_dg_wf_engine=engine, te_dg_cbr=cbr)
     if m_in_force:
         eng.vars["te_dg_mb"] = 0.0
@@ -52,12 +53,29 @@ class TestTurnover(unittest.TestCase):
 
     def test_none_where_it_isnt_needed(self):
         for why, kw in (("a small gap", dict(engine=0.53)), ("births enough", dict(cbr=38.0, engine=0.535, at=0.70)),
-                        ("the census doesn't set births", dict(m_in_force=False)), ("not Full", dict(full=False))):
+                        ("the census doesn't set births", dict(m_in_force=False)),
+                        ("famine: births floored", dict(reached=1 / 800)), ("deaths floored", dict(reached_d=0.8)),
+                        ("not Full", dict(full=False))):
             with self.subTest(why):
                 eng = _state(**kw)
                 eng.call("te_demog_workforce_refresh")
                 self.assertNotIn(BORN, eng.modifiers)
                 self.assertNotIn("te_dg_tn", eng.vars)
+
+    def test_floored_pops_count_in_the_size(self):
+        """The terms divide by every pop's bare curve, and at the curves' lowest rates they stay under the cap: Oklahoma's
+        294 (2026-12-22) came from the unfloored pops' curve alone."""
+        full, part = _state(), _state(reached=0.92, reached_d=0.95)
+        for eng in (full, part):
+            eng.call("te_demog_workforce_refresh")
+        for name in (BORN, DIED):
+            self.assertEqual(part.modifiers[name], full.modifiers[name])
+        for lowest in (80.0, 100.0):
+            self.assertLess(P.WF_TURNOVER_MAX * 1e5 / 12 / lowest, P.WF_TURNOVER_TERM_MAX)
+        thin = _state()
+        thin.locals.update(te_dg_w_eb0=BARE_B / 100, te_dg_w_eb0m=BARE_B / 100)
+        thin.call("te_demog_workforce_refresh")
+        self.assertAlmostEqual(thin.modifiers[BORN], P.WF_TURNOVER_TERM_MAX, places=5)
 
     def test_it_goes_when_the_gap_has_closed_and_with_the_census_terms(self):
         for call, engine in (("te_demog_workforce_refresh", 0.543), ("te_demog_rates_clear", 0.44)):

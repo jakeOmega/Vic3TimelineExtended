@@ -558,10 +558,13 @@ many extra deaths per 1,000 a year (`demographics.md`, § Phase 2 step 2). `test
 to the model and the census blind to it. What the engine does with the people it swaps is only in the game, and nothing
 logs it:
 
-1. **An old save, a year and a half on.** Load a save of a rich country far behind its aim (the Ottomans, 22 August 2013:
-   0.439 against 0.545), run to early 2015 and compare the two saves by state (`econ_save_series.pops_by_state`):
-   - the share of people at work rises by about 2 to 2.5 points a year, against 0.4 before;
-   - population keeps its trend, and the census's births, deaths, life expectancy and net migration show no jump;
-   - literacy, pops' wealth and the six skills hold (the engine may give newborns less of each than the dead took);
-   - employed workers don't fall: the new workers show as unemployed only where jobs are short.
-   Literacy or skills falling: halve `WF_TURNOVER_MAX`, or set it to 0 for the lead alone.
+The first check (2026-12-22, a copy of an October 1927 save, to April 1929) found the terms sized on too few pops where
+births were floored in a famine: Oklahoma reached 43 billion people. Since fixed. Elsewhere the affected states' workforce
+share rose 2.4 points against 0.5 in their neighbors', literacy fell 1.5 points against theirs, no faster in the quarters
+with the terms than without, and unemployment rose about 2 points more; the census resetting the older save's skills hid
+any cost to those.
+
+1. **The same save again, on the fixed build.** No `demog_runaway` line for a state's people, and no state in severe
+   starvation holds `te_demog_census_turnover_births`. In the affected states population keeps its trend, and literacy,
+   wealth and employment hold beside their neighbors'. Literacy falling faster with the terms than without: halve
+   `WF_TURNOVER_MAX`, or set it to 0 for the lead alone.

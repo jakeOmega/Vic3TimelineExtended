@@ -198,7 +198,9 @@ te_demog_workforce_lead = {
 # of te_demog_k_wf_turnover_gap_min, in fast mode, and wherever the census doesn't set births and deaths (no te_dg_mb).
 # demographics_model.workforce_turnover.
 #   te_dg_tn    the extra births (and deaths) per head a year; te_demog_wf_pull_b adds it, so the lead counts on it
-#   te_dg_tn_b, te_dg_tn_d  the terms that give it on the pops' bare curves (the walk's te_dg_w_eb0m, te_dg_w_ed0m)
+#   te_dg_tn_b, te_dg_tn_d  the terms that give it on every pop's bare curve (the walk's te_dg_w_eb0, te_dg_w_ed0; never
+#               the _eb0m pair: a term also lifts the floored pops that pair leaves out, and multiplies what they have)
+# Off in a state where the engine floors the births or deaths of more than a tenth (famine): the terms would lift them.
 # The census never sees them: the walk takes them off its sums (te_demog_turnover_walk) and te_demog_rates_refresh off its
 # reads. The one place that sets te_demog_census_turnover_*.
 te_demog_workforce_turnover = {
@@ -210,8 +212,10 @@ te_demog_workforce_turnover = {
 			has_variable = te_dg_wbase
 			var:te_dg_wf_engine > 0.01
 			NOT = { te_demog_fast_k > 1 }
-			local_var:te_dg_w_eb0m >= te_demog_k_rate_bare_min
-			local_var:te_dg_w_ed0m >= te_demog_k_rate_bare_min
+			local_var:te_dg_w_eb0 >= te_demog_k_rate_bare_min
+			local_var:te_dg_w_ed0 >= te_demog_k_rate_bare_min
+			local_var:te_dg_w_eb0m >= { value = local_var:te_dg_w_eb0 multiply = te_demog_k_wf_turnover_reached_min }
+			local_var:te_dg_w_ed0m >= { value = local_var:te_dg_w_ed0 multiply = te_demog_k_wf_turnover_reached_min }
 		}
 		set_local_variable = {
 			name = te_dg_tn_gap
@@ -271,7 +275,8 @@ te_demog_workforce_turnover = {
 					multiply = 100000
 					divide = 12
 					multiply = state_population
-					divide = { value = local_var:te_dg_w_eb0m min = 1 }
+					divide = { value = local_var:te_dg_w_eb0 min = 1 }
+					max = te_demog_k_wf_turnover_term_max
 				}
 			}
 			set_variable = {
@@ -281,7 +286,8 @@ te_demog_workforce_turnover = {
 					multiply = 100000
 					divide = 12
 					multiply = state_population
-					divide = { value = local_var:te_dg_w_ed0m min = 1 }
+					divide = { value = local_var:te_dg_w_ed0 min = 1 }
+					max = te_demog_k_wf_turnover_term_max
 				}
 			}
 			add_modifier = { name = te_demog_census_turnover_births multiplier = te_demog_turnover_births_mult }
@@ -329,8 +335,9 @@ te_demog_turnover_walk = {
 		limit = { has_variable = te_dg_tn }
 		set_local_variable = { name = te_dg_tn_wb value = { value = te_demog_turnover_births_applied multiply = local_var:te_dg_w_eb0m } }
 		set_local_variable = { name = te_dg_tn_wd value = { value = te_demog_turnover_deaths_applied multiply = local_var:te_dg_w_ed0m } }
-		change_local_variable = { name = te_dg_w_eb subtract = local_var:te_dg_tn_wb }
-		change_local_variable = { name = te_dg_w_ed subtract = local_var:te_dg_tn_wd }
+		# at least 0: a famine that began since leaves pops only the term holds above the floor
+		set_local_variable = { name = te_dg_w_eb value = { value = local_var:te_dg_w_eb subtract = local_var:te_dg_tn_wb min = 0 } }
+		set_local_variable = { name = te_dg_w_ed value = { value = local_var:te_dg_w_ed subtract = local_var:te_dg_tn_wd min = 0 } }
 		set_variable = {
 			name = te_dg_tn_net
 			value = {

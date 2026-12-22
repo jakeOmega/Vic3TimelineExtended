@@ -289,6 +289,10 @@ WF_PULL_SHARE_MIN = 0.0001     # the pull's share at least this as a divisor (no
 WF_TURNOVER_MAX = 0.02         # extra births, and extra deaths, per head a year at most
 WF_TURNOVER_GAP_MIN = 0.02     # the gap between the aim and the game's figure that starts it
 WF_TURNOVER_REACH_MIN = 0.05   # the distance from the game's figure to the furthest set ratio, at least this as a divisor
+# The terms are sized on every pop's bare curve, floored pops' too: a term lifts a floored pop past the floor, so sized on
+# the others alone it came to 294 in a starving Oklahoma, whose people reached 43 billion in a year (2026-12-22's check).
+WF_TURNOVER_REACHED_MIN = 0.9  # the share of a state's bare births and deaths whose pops the engine doesn't floor that it needs
+WF_TURNOVER_TERM_MAX = 2.5     # either term at most: past what the curves' lowest rates can ask for (2.08 and 1.67)
 # The pension setting (late-game §2.2): five positions, the country variable te_dg_pension_pos (absent = Standard).
 # The linked positions follow the country's people-weighted old-age threshold less PENSION_LINK_OFFSET, at least
 # PENSION_LINK_FLOOR, moving at most PENSION_LINK_STEP a year. Every position holds for PENSION_TERM_YEARS.
