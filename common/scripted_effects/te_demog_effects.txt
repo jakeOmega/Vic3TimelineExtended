@@ -158,6 +158,9 @@
 #                       band (0 inside it) plus Internal Resettlement's known moves (since 2026-10-19)
 #   te_dg_rs_net        state: those known moves, arrivals less departures, from a step that had them (removed by a
 #                       step or seed without them; te_demog_resettle_effects.txt), so tools can take them out
+#   te_dg_land_net      state: the people the last step's change of borders brought or took (signed): the whole residual of
+#                       a step whose provinces changed (local te_dg_land), kept out of te_dg_net_migration; no variable
+#                       when none did. The ring still books them as it books migrants
 #   te_dg_mig_rate      state and country: te_dg_net_migration per 1,000 people (issue #1029, the overview's
 #                       Net Migration); a country's from its states' sums
 #   te_dg_mig_raw       state: the whole residual before the noise band, known moves included; the country's sum of it
@@ -421,6 +424,17 @@ te_demog_state_census = {
 		set_local_variable = { name = te_dg_prov value = te_demog_state_provinces }
 		# the fourth guard's share is this census's alone: none until a census a year on reads its kills (below)
 		set_local_variable = { name = te_dg_kill_share value = 0 }
+		# 1 when the state's provinces changed since its last census: the step's residual is then its land's people, not
+		# migrants (te_demog_flows)
+		set_local_variable = { name = te_dg_land value = 0 }
+		if = {
+			limit = { has_variable = te_dg_provinces }
+			set_local_variable = { name = te_dg_land_step value = { value = local_var:te_dg_prov subtract = var:te_dg_provinces } }
+			if = {
+				limit = { NOT = { local_var:te_dg_land_step = 0 } }
+				set_local_variable = { name = te_dg_land value = 1 }
+			}
+		}
 		# No census yet: seed. te_demog_set_scale writes te_dg_year and te_dg_raw
 		# together, so the branches below never read a missing variable.
 		if = {
@@ -771,6 +785,10 @@ te_demog_seed = {
 	# no migration yet (only a step's flows write it): the country's census sums it over every state with a census
 	set_variable = { name = te_dg_net_migration value = 0 }
 	set_variable = { name = te_dg_mig_raw value = 0 }
+	if = {
+		limit = { has_variable = te_dg_land_net }
+		remove_variable = te_dg_land_net
+	}
 	if = {
 		limit = { has_variable = te_dg_ref_share }
 		remove_variable = te_dg_ref_share
@@ -1508,6 +1526,21 @@ te_demog_flows = {
 		set_local_variable = { name = te_dg_mig value = 0 }
 	}
 	set_variable = { name = te_dg_net_migration value = local_var:te_dg_mig }
+	# land that changed hands brings or takes its people with it: nobody migrated, and in such a year the few who did
+	# can't be told apart (in the check of 2026-12-22 France took most of Constantine and read 1.8 million migrants)
+	if = {
+		limit = {
+			has_local_variable = te_dg_land
+			local_var:te_dg_land = 1
+			NOT = { local_var:te_dg_mig = 0 }
+		}
+		set_variable = { name = te_dg_land_net value = local_var:te_dg_mig }
+		set_variable = { name = te_dg_net_migration value = 0 }
+	}
+	else_if = {
+		limit = { has_variable = te_dg_land_net }
+		remove_variable = te_dg_land_net
+	}
 	# the panel's Net Migration counts the known moves too; te_dg_rs_net keeps them apart for the offline tools
 	# (demographics_rebook.py re-books only the rest)
 	if = {

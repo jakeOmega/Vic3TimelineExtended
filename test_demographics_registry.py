@@ -1238,7 +1238,8 @@ class TestCohortScript(unittest.TestCase):
         from the state's variables, against the same flows given to the model. flows is a dict:
           eb, ed (the engine's births and deaths), migration (the residual before the noise rule),
           crisis, fjob_share, techs (added to INP's), and the optional pending war (te_dg_war_in),
-          kills (te_dg_kills_in) and inflow_years, left out = the variable doesn't exist.
+          kills (te_dg_kills_in) and inflow_years, left out = the variable doesn't exist; and land, the
+          census's local te_dg_land (1: the state's provinces changed), with last year's te_dg_land_net.
         empty_from: nobody from that age up (the slots hold no variable; the pool keeps its people),
         the ring of the game's first decades, when the open slot is empty at the fold.
         on_top = (births, deaths): the share by which the engine's expected events over the window ran
@@ -1352,6 +1353,9 @@ class TestCohortScript(unittest.TestCase):
                               ("te_dg_inflow_years", "inflow_years")):
                 if flows.get(key) is not None:
                     eng.vars[name] = float(flows[key])
+            if flows.get("land") is not None:
+                eng.locals["te_dg_land"] = flows["land"]
+                eng.vars["te_dg_land_net"] = 123.0
         eng.call(entry)
         figures = demographics_model.step(ring, inp, self.YEAR + 1, engine_pop=pop, war_dead=war_dead,
                                           kills=kills, migration=migration, births_scale=bz, deaths_scale=dz,
@@ -1515,6 +1519,23 @@ class TestCohortScript(unittest.TestCase):
         self.close(eng.vars["te_dg_mig_raw"], -6000.0, what="the residual before the noise band")
         self.assertEqual(eng.locals["te_dg_mig_in"], 0)
         self.assertGreater(eng.locals["te_dg_mig_out"], 0)
+
+    def test_people_who_come_or_go_with_land_are_no_migrants(self):
+        """A step whose provinces changed (local te_dg_land) books its residual as ever, but net migration reads 0 and
+        te_dg_land_net keeps the people (2026-12-22: France took most of Constantine and read 1.8 million migrants)."""
+        import demographics_rebook as RB
+        for people in (4000.0, -6000.0):
+            with self.subTest(people=people):
+                flows = dict(eb=2500.0, ed=2100.0, migration=people, crisis=0.0, fjob_share=0.3, inflow_years=2)
+                eng = self.step_both(flows={**flows, "land": 1.0})[0]
+                self.assertEqual(eng.vars["te_dg_net_migration"], 0.0)
+                self.close(eng.vars["te_dg_land_net"], people, what="the land's people")
+                self.close(RB.booked_residual(eng.vars), people, what="the re-walk's residual")
+                plain = self.step_both(flows={**flows, "land": 0.0})[0]
+                self.close(plain.vars["te_dg_net_migration"], people, what="net migration")
+                self.assertNotIn("te_dg_land_net", plain.vars, "last year's land is dropped")
+                for name in ("te_dg_mig_in", "te_dg_mig_out", "te_dg_pf0", "te_dg_pm2", "te_dg_mig_flat"):
+                    self.assertEqual(eng.locals[name], plain.locals[name], name)
 
     def test_flows_ignore_a_residual_inside_the_noise_band(self):
         """0.2% of the people is model error: no migrants, and the inflow streak ends."""
