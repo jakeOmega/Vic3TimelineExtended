@@ -328,6 +328,8 @@ covert_net_retaliation_seed = 25
 # inside its country. The burn's size: a year of single-op work, each way.
 covert_net_expulsion_loss = 25
 covert_expulsion_relations = -25
+# Days the two can't sign a treaty with each other after it (#802).
+te_expulsion_treaty_days = 365
 # Raw detection points removed per point of strength (-5 at full strength),
 # before covert efficiency like the rest of the raw score.
 covert_net_detect_factor = 0.05
