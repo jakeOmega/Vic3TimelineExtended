@@ -6489,7 +6489,9 @@ te_demog_old_age_pass = {
 }
 
 # THIS = a state, in the sweep's age order (phase 2 step 1): the calendar band local_var:te_dg_cal sets
-# te_dg_start, the working-age start's factor (demographics_model.start_factor), and te_dg_next_cal.
+# te_dg_start, the working-age start's factor (demographics_model.start_factor), and te_dg_next_cal. From
+# 15 on, a band is one year of age while the years of schooling (te_dg_school, te_demog_work_setup)
+# still keep some of it at school, and the last band starts once all of it works.
 te_demog_enter_cal_band = {
 	if = {
 		limit = { local_var:te_dg_cal <= 1 }
@@ -6504,8 +6506,12 @@ te_demog_enter_cal_band = {
 		}
 	}
 	else = {
-		set_local_variable = { name = te_dg_start value = 1 }
+		set_local_variable = { name = te_dg_start value = { value = local_var:te_dg_cal subtract = 1 subtract = local_var:te_dg_school min = 0 max = 1 } }
 		set_local_variable = { name = te_dg_next_cal value = 999 }
+		if = {
+			limit = { local_var:te_dg_start < 1 }
+			set_local_variable = { name = te_dg_next_cal value = { value = local_var:te_dg_cal add = 14 } }
+		}
 	}
 }
 

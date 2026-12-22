@@ -35,12 +35,12 @@ Scope:
   each folder the other mod has. The report's event, on_action, define, loc
   and gui sections cover those.
 - Vanilla's definitions come from the game files when installed (with file
-  names), else from the server's parsed vanilla (one definition per key, read
-  first, as external_mod_overlap's snapshot fallback has it). The server keeps
+  names), else from the server's parsed vanilla (one definition per key, in
+  the file the snapshot records for it). The server keeps
   no vanilla for scripted effects, triggers and GUIs; without
   the game, vanilla is taken as absent there (`vanilla_source: unavailable`).
-  Without the game files the snapshot names vanilla's files but not their
-  keys: a file of theirs at a vanilla path is listed in
+  Where vanilla's keys have no known file (those types, or a snapshot built
+  before #1191), a file of theirs at a vanilla path is listed in
   `replaced_vanilla_files`, and vanilla's keys keep the server's value with
   a `caveat`.
 - A file that doesn't parse is listed in `parse_failures`, and a key with a
@@ -93,9 +93,9 @@ _ABSENT = object()
 # one body (INJECTs folded in order, the last REPLACE) is the engine's result.
 _FOLDABLE = INJECT_DIRECTIVES | REPLACE_DIRECTIVES
 _REPLACED_VANILLA_CAVEAT = (
-    "Without the game files, vanilla's file names come from the snapshot manifest, which "
-    "records no keys per file: a file of theirs at a vanilla file's path replaces it whole, "
-    "but which of vanilla's keys go with it isn't known, so they keep the server's value.")
+    "Without the game files, the snapshot doesn't say which of vanilla's keys are in this "
+    "folder's files: a file of theirs at a vanilla file's path replaces it whole, but which "
+    "of vanilla's keys go with it isn't known, so they keep the server's value.")
 _SCOPE = (
     "Only the keys the other mod defines, and keys in a file of ours or vanilla's at a path it "
     "also ships, are recomputed; every other key is the server's own value (/raw). Events, "
@@ -350,6 +350,12 @@ class _Values:
             return self.vanilla.game_file(self.db, path)
         return os.path.join(self.roots[side], "common", *self.db.split("/"), *path.split("/"))
 
+    def vanilla_merged(self, path: Optional[str]) -> bool:
+        """True when vanilla's definition in `path` is read from the server's
+        own vanilla data: its file is unknown, or known from the snapshot
+        with no game files to parse."""
+        return path is None or self.vanilla.game_file(self.db, path) is None
+
     def _ref(self, side: str, path: str) -> str:
         return f"{'game/' if side == VANILLA else ''}common/{self.db}/{path}"
 
@@ -480,8 +486,8 @@ def _file_ops(side: str, db: str, key: str, defs) -> tuple[list, list]:
     per file. The parser folds a file's repeated INJECTs into one body, in
     order, and keeps the last of repeated REPLACEs; when the file holds no
     other definition of the key that is the engine's result too. Any other
-    repeat is a problem (_REPEATED_ERROR): a bare copy the engine keeps first
-    and the parser last, or directives whose order one body loses."""
+    repeat is a problem (_REPEATED_ERROR): two bare copies, or directives
+    whose order one body loses."""
     by_file: dict = {}
     for path, line, directive in defs:
         by_file.setdefault(path, []).append((line, directive))
@@ -517,11 +523,12 @@ def _layer_db(ms, et: str, db: str, rule, ours_root: str, o_files: list, theirs_
     v_scan = vanilla.scan(db)
     replaced = []
     if v_scan is None:
-        # No game files: the snapshot names vanilla's files but not their keys.
+        # A folder whose vanilla keys have no known file (snapshot_files): the
+        # snapshot names vanilla's files but not their keys.
         snap = {p.casefold(): p for p in (vanilla.snapshot_files(db) or [])}
         replaced = sorted(f"game/common/{db}/{snap[p.casefold()]}" for p in t_files
                           if p.casefold() in snap)
-    keys |= {k for k, lst in (v_scan or {}).items() if any(p.casefold() in t_cf for p, _ in lst)}
+    keys |= vanilla.keys_in_files(db, t_cf)
 
     values = _Values(et, db, {OURS: ours_root, THEIRS: theirs_root}, vanilla, failures)
     server_data = ms.get_data(et) or {}
@@ -539,7 +546,7 @@ def _layer_db(ms, et: str, db: str, rule, ours_root: str, o_files: list, theirs_
         raw_keys = {op: raw for op, raw in (*v_ops, *o_ops, *t_ops)}
 
         def value_of(op, _raw=raw_keys, _key=key):
-            if op.side == VANILLA and op.path is None:
+            if op.side == VANILLA and values.vanilla_merged(op.path):
                 return base_data.get(_key)
             data = values.file(op.side, op.path)
             return data.get(_raw[op]) if data else None
@@ -547,7 +554,7 @@ def _layer_db(ms, et: str, db: str, rule, ours_root: str, o_files: list, theirs_
         # A definition whose value can't be read: the key keeps the server's.
         key_failures = []
         for op in raw_keys:
-            if op.side == VANILLA and op.path is None:
+            if op.side == VANILLA and values.vanilla_merged(op.path):
                 ok = _key_in(base_data, key)
             else:
                 data = values.file(op.side, op.path)

@@ -208,10 +208,8 @@ class CompanyEndpointTests(unittest.TestCase):
 
     def test_committed_snapshot_and_real_mod_company_patches(self):
         repo = Path(__file__).resolve().parent
-        vanilla = {}
-        for label, filename in (('Company Types', 'company_types'), ('Buildings', 'buildings')):
-            vanilla[label] = vanilla_parsed.decode(json.loads(
-                (repo / 'vanilla_parsed/common' / (filename + '.json')).read_text(encoding='utf-8')))
+        vanilla = vanilla_parsed.load_tables(('Company Types', 'Buildings'),
+                                             str(repo / 'vanilla_parsed'))
         mod_dirs = {label: str(repo / 'common' / directory)
                     for label, directory in (('Company Types', 'company_types'), ('Buildings', 'buildings'))}
         state = ModState(dict.fromkeys(vanilla, '/nonexistent'), mod_dirs, vanilla_data=vanilla)

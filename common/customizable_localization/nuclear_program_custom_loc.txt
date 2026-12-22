@@ -59,6 +59,14 @@ nuclear_program_status_line = {
 	# `possible` fail, so the entry deactivates and the pulse stops: read the
 	# modifier, not the status code. A country that renounced of its own accord
 	# (nd_taboo_renounced, above) never falls through to this branch.
+	# Its warheads still being destroyed under the treaty (#286).
+	text = {
+		trigger = {
+			modifier:country_nuclear_disarmament_bool = yes
+			has_variable = nd_treaty_disarm_left
+		}
+		localization_key = nuclear_program_status_treaty_disarming
+	}
 	text = {
 		trigger = { modifier:country_nuclear_disarmament_bool = yes }
 		localization_key = nuclear_program_status_disarmed

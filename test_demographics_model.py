@@ -1260,6 +1260,22 @@ class TestPhase2Interfaces(unittest.TestCase):
         self.assertEqual(M.child_work_share(M.Inputs()), 0.0, "no law carrying a line: no child at work")
         self.assertEqual(M.child_work_share(M.Inputs(mods={P.CHILD_WORK_TYPE: 1.5})), 1.0, "at most all of them")
 
+    def test_years_of_school_move_the_start_a_year_of_age_at_a_time(self):
+        """#629: the years past 15 the law keeps people at school; part of a year is the share of that age at school."""
+        def starts(years):
+            inp = M.Inputs(mods={P.SCHOOL_YEARS_TYPE: years})
+            return [round(M.start_factor(inp, a), 6) for a in range(14, 20)]
+        self.assertEqual(starts(0), [0.0, 1.0, 1.0, 1.0, 1.0, 1.0])
+        self.assertEqual(starts(0.5), [0.0, 0.5, 1.0, 1.0, 1.0, 1.0])
+        self.assertEqual(starts(2), [0.0, 0.0, 0.0, 1.0, 1.0, 1.0])
+        self.assertEqual(starts(3.5), [0.0, 0.0, 0.0, 0.0, 0.5, 1.0])
+        self.assertEqual(starts(-1), starts(0), "never before 15")
+        self.assertEqual(M.start_factor(M.Inputs(mods={P.SCHOOL_YEARS_TYPE: 99}), P.WORKING_AGE + P.SCHOOL_YEARS_MAX), 1.0)
+
+    def test_compulsory_secondary_education_starts_work_at_17(self):
+        inp = scenario(laws=frozenset({"law_compulsory_secondary_education"}))
+        self.assertEqual([M.start_factor(inp, a) for a in (14, 15, 16, 17)], [0.0, 0.0, 0.0, 1.0])
+
     def test_womens_rate_rises_with_the_family_and_the_lower_strata(self):
         none = M.Inputs()
         full = M.Inputs(mods={P.WOMENS_WORK_TYPE: P.WOMENS_WORK_FULL})

@@ -1,0 +1,154 @@
+{
+ "ship_type_amphibious_assault_ship": {
+  "en": "Amphibious Assault Ship",
+  "ko": "강습 상륙함"
+ },
+ "ship_type_amphibious_assault_ship_desc": {
+  "en": "A modern landing helicopter assault platform that can deploy a [concept_battalion] of marines onto a hostile coast in a single wave. Replaces wartime troop transports.",
+  "ko": "적 해안에 한 번에 해병 [concept_battalion]를 투입할 수 있는 현대식 헬리콥터 상륙 강습 플랫폼입니다. 전시 병력 수송선을 대체합니다."
+ },
+ "ship_type_antimatter_battleship": {
+  "en": "Antimatter Battleship",
+  "ko": "반물질 전함"
+ },
+ "ship_type_antimatter_battleship_desc": {
+  "en": "A fusion-driven capital ship armed with antimatter-tipped mass-driver projectiles. The terminal expression of surface naval firepower.",
+  "ko": "반물질 탄두를 단 질량 투사기 발사체로 무장한 핵융합 추진 주력함입니다. 수상함 화력의 궁극적인 형태입니다."
+ },
+ "ship_type_arsenal_ship": {
+  "en": "Arsenal Ship",
+  "ko": "무기고함"
+ },
+ "ship_type_arsenal_ship_desc": {
+  "en": "A capital-class missile platform packing hundreds of vertical-launch cells. Slow and lightly defended, but unmatched in sustained firepower.",
+  "ko": "수백 개의 수직 발사 셀을 실은 주력함급 미사일 플랫폼입니다. 느리고 방어가 약하지만 지속 화력은 비할 데가 없습니다."
+ },
+ "ship_type_asw_destroyer": {
+  "en": "ASW Destroyer",
+  "ko": "대잠 구축함"
+ },
+ "ship_type_asw_destroyer_desc": {
+  "en": "An anti-submarine specialist destroyer equipped with sonar arrays and depth charges. Outclasses earlier destroyers against subsurface threats.",
+  "ko": "소나와 폭뢰를 갖춘 대잠 전문 구축함입니다. 수중 위협을 상대로 이전 구축함을 압도합니다."
+ },
+ "ship_type_autonomous_swarm_submarine": {
+  "en": "Autonomous Swarm Submarine",
+  "ko": "자율 군집 잠수함"
+ },
+ "ship_type_autonomous_swarm_submarine_desc": {
+  "en": "An unmanned wolfpack of cooperating attack drones, coordinated by onboard AI. Devastating against capitals, but vulnerable to dedicated point-defense escorts.",
+  "ko": "함내 AI가 조율하는, 서로 협력하는 공격 드론의 무인 늑대떼입니다. 주력함에 파괴적이지만 근접 방어 전문 호위함에는 취약합니다."
+ },
+ "ship_type_expeditionary_fast_transport": {
+  "en": "Expeditionary Fast Transport",
+  "ko": "원정 고속 수송함"
+ },
+ "ship_type_expeditionary_fast_transport_desc": {
+  "en": "A high-speed catamaran troop transport that keeps pace with carrier strike groups. Trades capacity for speed — the inverse doctrine of the Expeditionary Sea Base.",
+  "ko": "항모 타격 전단과 보조를 맞추는 고속 쌍동선 병력 수송함입니다. 수송량을 희생해 속도를 얻은 것으로, 원정 해상 기지와 정반대의 교리입니다."
+ },
+ "ship_type_expeditionary_sea_base": {
+  "en": "Expeditionary Sea Base",
+  "ko": "원정 해상 기지"
+ },
+ "ship_type_expeditionary_sea_base_desc": {
+  "en": "A floating staging platform that supports rapid forward deployment of marines and supplies far from any friendly port.",
+  "ko": "우호 항구에서 멀리 떨어진 곳에서 해병과 물자를 신속히 전방 전개하도록 지원하는 부유식 집결 플랫폼입니다."
+ },
+ "ship_type_fleet_carrier": {
+  "en": "Fleet Carrier",
+  "ko": "함대 항공모함"
+ },
+ "ship_type_fleet_carrier_desc": {
+  "en": "A heavy fleet carrier purpose-built around carrier aviation doctrine. Projects air power across a task force at long range while [concept_screening] capital ships from torpedo strikes.",
+  "ko": "항공모함 항공 교리를 중심으로 건조한 대형 함대 항공모함입니다. 주력함을 어뢰 공격에서 [concept_screening]하면서 기동 부대 전역에 걸쳐 장거리 항공력을 투사합니다."
+ },
+ "ship_type_guided_missile_ship": {
+  "en": "Guided Missile Ship",
+  "ko": "유도 미사일함"
+ },
+ "ship_type_guided_missile_ship_desc": {
+  "en": "A destroyer-class warship armed with guided anti-ship missiles. Trades close-in armament for stand-off precision strike capability.",
+  "ko": "유도 대함 미사일로 무장한 구축함급 군함입니다. 근접 무장을 희생해 원거리 정밀 타격 능력을 얻었습니다."
+ },
+ "ship_type_hypersonic_missile_platform": {
+  "en": "Hypersonic Missile Platform",
+  "ko": "극초음속 미사일 플랫폼"
+ },
+ "ship_type_hypersonic_missile_platform_desc": {
+  "en": "A capital warship optimized as a launch platform for hypersonic anti-ship missiles, capable of striking targets thousands of kilometers away in minutes.",
+  "ko": "극초음속 대함 미사일 발사에 최적화된 주력 군함으로, 수천 킬로미터 떨어진 표적을 몇 분 만에 타격할 수 있습니다."
+ },
+ "ship_type_marine_assault_ship": {
+  "en": "Marine Assault Ship",
+  "ko": "해병 강습함"
+ },
+ "ship_type_marine_assault_ship_desc": {
+  "en": "A Cold War-era helicopter-capable amphibious assault ship. Replaces wartime LHAs as the standard troop transport once precision-guided munitions doctrine matures.",
+  "ko": "냉전 시대의 헬리콥터 운용 상륙 강습함입니다. 정밀 유도 무기 교리가 무르익으면 전시 LHA를 대신해 표준 병력 수송함이 됩니다."
+ },
+ "ship_type_networked_air_defense_cruiser": {
+  "en": "Networked Air Defense Cruiser",
+  "ko": "네트워크 방공 순양함"
+ },
+ "ship_type_networked_air_defense_cruiser_desc": {
+  "en": "An anti-air and anti-missile escort that pools tracking data with allied ships and aircraft. Excels at swatting incoming guided weapons before they reach the fleet.",
+  "ko": "아군 함선 및 항공기와 추적 정보를 공유하는 대공 및 대미사일 호위함입니다. 날아오는 유도 무기가 함대에 닿기 전에 격추하는 데 탁월합니다."
+ },
+ "ship_type_nuclear_submarine": {
+  "en": "Nuclear Submarine",
+  "ko": "원자력 잠수함"
+ },
+ "ship_type_nuclear_submarine_desc": {
+  "en": "A nuclear-powered attack submarine capable of patrolling the deep ocean for months without surfacing. Devastating against capital ships.",
+  "ko": "몇 달 동안 부상하지 않고 심해를 초계할 수 있는 원자력 추진 공격 잠수함입니다. 주력함에 파괴적입니다."
+ },
+ "ship_type_nuclear_supercarrier": {
+  "en": "Nuclear Supercarrier",
+  "ko": "원자력 초대형 항공모함"
+ },
+ "ship_type_nuclear_supercarrier_desc": {
+  "en": "A massive nuclear-powered fleet carrier with virtually unlimited endurance, projecting overwhelming air power across the world's oceans.",
+  "ko": "사실상 무제한으로 작전할 수 있는 거대한 원자력 추진 함대 항공모함으로, 전 세계 대양에 압도적인 항공력을 투사합니다."
+ },
+ "ship_type_orbital_support_amphibious_mothership": {
+  "en": "Orbital Support Mothership",
+  "ko": "궤도 지원 모함"
+ },
+ "ship_type_orbital_support_amphibious_mothership_desc": {
+  "en": "A sea-based mothership that calls in orbital drop pods for marine deployment. Carries a brigade of marines and weeks of independent supply.",
+  "ko": "해병 투입을 위해 궤도 강하 포드를 호출하는 해상 모함입니다. 해병 1개 여단과 몇 주 분량의 자체 보급품을 싣습니다."
+ },
+ "ship_type_pulsed_laser_escort": {
+  "en": "Pulsed Laser Escort",
+  "ko": "펄스 레이저 호위함"
+ },
+ "ship_type_pulsed_laser_escort_desc": {
+  "en": "A cruiser equipped with directed-energy weapons. Pinpoint accuracy makes it devastating against missiles, aircraft, and small craft.",
+  "ko": "지향성 에너지 무기를 갖춘 순양함입니다. 정밀한 조준 덕분에 미사일, 항공기, 소형 함정에 파괴적입니다."
+ },
+ "ship_type_stealth_attack_submarine": {
+  "en": "Stealth Attack Submarine",
+  "ko": "스텔스 공격 잠수함"
+ },
+ "ship_type_stealth_attack_submarine_desc": {
+  "en": "An air-independent-propulsion boat with a near-silent acoustic signature. Carries a heavy torpedo and cruise-missile payload designed to gut capital ships.",
+  "ko": "음향 신호가 거의 없는 공기 불요 추진 잠수함입니다. 주력함의 급소를 노리는 중어뢰와 순항 미사일을 싣습니다."
+ },
+ "ship_type_stealth_battlecruiser": {
+  "en": "Stealth Battlecruiser",
+  "ko": "스텔스 순양전함"
+ },
+ "ship_type_stealth_battlecruiser_desc": {
+  "en": "A network-linked capital ship with a radar-absorbent hull. Coordinates with offboard sensors to engage at extreme range while remaining hard to detect.",
+  "ko": "전파 흡수 선체를 갖춘 네트워크 연동 주력함입니다. 함외 센서와 협력해 탐지되기 어려운 상태로 초장거리에서 교전합니다."
+ },
+ "ship_type_swarm_coordination_vessel": {
+  "en": "Swarm Coordination Vessel",
+  "ko": "군집 지휘함"
+ },
+ "ship_type_swarm_coordination_vessel_desc": {
+  "en": "Cruiser-sized command ship that coordinates large drone swarms, multiplying the effective firepower of every other ship in its fleet.",
+  "ko": "대규모 드론 군집을 지휘하는 순양함 크기의 지휘함으로, 함대 내 다른 모든 함선의 실질 화력을 배가합니다."
+ }
+}

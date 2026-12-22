@@ -1,0 +1,922 @@
+{
+ "AFU": {
+  "en": "African Union",
+  "ko": "아프리카 연합"
+ },
+ "AFU_ADJ": {
+  "en": "African",
+  "ko": "아프리카"
+ },
+ "AFU_DEF": {
+  "en": "African Union",
+  "ko": "아프리카 연합"
+ },
+ "BHA": {
+  "en": "India",
+  "ko": "인도"
+ },
+ "BHA_ADJ": {
+  "en": "Indian",
+  "ko": "인도"
+ },
+ "BHA_DEF": {
+  "en": "Union of India",
+  "ko": "인도 연방"
+ },
+ "DAR": {
+  "en": "Dar-Al-Islam",
+  "ko": "다르 알이슬람"
+ },
+ "DAR_ADJ": {
+  "en": "Islamic",
+  "ko": "이슬람"
+ },
+ "DAR_DEF": {
+  "en": "Union of Dar-Al-Islam",
+  "ko": "다르 알이슬람 연합"
+ },
+ "EAF": {
+  "en": "East African Federation",
+  "ko": "동아프리카 연방"
+ },
+ "EAF_ADJ": {
+  "en": "East African",
+  "ko": "동아프리카"
+ },
+ "EAF_DEF": {
+  "en": "East African Federation",
+  "ko": "동아프리카 연방"
+ },
+ "EUN": {
+  "en": "European Union",
+  "ko": "유럽 연합"
+ },
+ "EUN_ADJ": {
+  "en": "European",
+  "ko": "유럽"
+ },
+ "EUN_DEF": {
+  "en": "European Union",
+  "ko": "유럽 연합"
+ },
+ "INM": {
+  "en": "Intermarium",
+  "ko": "인터마리움"
+ },
+ "INM_ADJ": {
+  "en": "Intermarian",
+  "ko": "인터마리움"
+ },
+ "INM_DEF": {
+  "en": "Intermarium Federation",
+  "ko": "인터마리움 연방"
+ },
+ "NUS": {
+  "en": "Indonesia",
+  "ko": "인도네시아"
+ },
+ "NUS_ADJ": {
+  "en": "Indonesian",
+  "ko": "인도네시아"
+ },
+ "NUS_DEF": {
+  "en": "State of Indonesia",
+  "ko": "인도네시아국"
+ },
+ "UNA": {
+  "en": "North American Union",
+  "ko": "북아메리카 연합"
+ },
+ "UNA_ADJ": {
+  "en": "North American",
+  "ko": "북아메리카"
+ },
+ "UNA_DEF": {
+  "en": "North American Union",
+  "ko": "북아메리카 연합"
+ },
+ "UNE": {
+  "en": "United Earth",
+  "ko": "통합 지구"
+ },
+ "UNE_ADJ": {
+  "en": "Terran",
+  "ko": "지구"
+ },
+ "UNE_DEF": {
+  "en": "United Earth",
+  "ko": "통합 지구"
+ },
+ "ZHO": {
+  "en": "China",
+  "ko": "중국"
+ },
+ "ZHO_ADJ": {
+  "en": "Chinese",
+  "ko": "중국"
+ },
+ "ZHO_DEF": {
+  "en": "State of China",
+  "ko": "중국"
+ },
+ "dp_leadership_african_union": {
+  "en": "African Leadership",
+  "ko": "아프리카 주도권"
+ },
+ "dp_leadership_african_union_desc": {
+  "en": "Start a $dp_leadership_african_union$ [concept_diplomatic_play]\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_african_union_tooltip_desc$",
+  "ko": "$dp_leadership_african_union$ [concept_diplomatic_play] 시작\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_african_union_tooltip_desc$"
+ },
+ "dp_leadership_african_union_tooltip_desc": {
+  "en": "Sets the initiating [concept_war_goal] to kick out the targeted [concept_country] as a [concept_unification_candidate] of the African [Concept('concept_unification', '$concept_major_unification|q$')].",
+  "ko": "대상 [concept_country]를 아프리카 [Concept('concept_unification', '$concept_major_unification|q$')]의 [concept_unification_candidate]에서 축출하는 것을 개시 [concept_war_goal]로 설정합니다."
+ },
+ "dp_leadership_bharat": {
+  "en": "Indian Leadership",
+  "ko": "인도 주도권"
+ },
+ "dp_leadership_bharat_desc": {
+  "en": "Start a $dp_leadership_bharat$ [concept_diplomatic_play]\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_bharat_tooltip_desc$",
+  "ko": "$dp_leadership_bharat$ [concept_diplomatic_play] 시작\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_bharat_tooltip_desc$"
+ },
+ "dp_leadership_bharat_tooltip_desc": {
+  "en": "Sets the initiating [concept_war_goal] to kick out the targeted [concept_country] as a [concept_unification_candidate] of the Indian [Concept('concept_unification', '$concept_major_unification|q$')].",
+  "ko": "대상 [concept_country]를 인도 [Concept('concept_unification', '$concept_major_unification|q$')]의 [concept_unification_candidate]에서 축출하는 것을 개시 [concept_war_goal]로 설정합니다."
+ },
+ "dp_leadership_china": {
+  "en": "Contest Leadership of China",
+  "ko": "중국의 주도권 다툼"
+ },
+ "dp_leadership_china_desc": {
+  "en": "Start a $dp_leadership_china$ [concept_diplomatic_play]\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_china_tooltip_desc$",
+  "ko": "$dp_leadership_china$ [concept_diplomatic_play] 시작\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_china_tooltip_desc$"
+ },
+ "dp_leadership_china_tooltip_desc": {
+  "en": "Sets the initiating [concept_war_goal] to kick out the targeted [concept_country] as a [concept_unification_candidate] of the Chinese [Concept('concept_unification', '$concept_major_unification|q$')].",
+  "ko": "대상 [concept_country]를 중국 [Concept('concept_unification', '$concept_major_unification|q$')]의 [concept_unification_candidate]에서 축출하는 것을 개시 [concept_war_goal]로 설정합니다."
+ },
+ "dp_leadership_dar_al_islam": {
+  "en": "Caliphal Leadership",
+  "ko": "칼리프 주도권"
+ },
+ "dp_leadership_dar_al_islam_desc": {
+  "en": "Start a $dp_leadership_dar_al_islam$ [concept_diplomatic_play]\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_dar_al_islam_tooltip_desc$",
+  "ko": "$dp_leadership_dar_al_islam$ [concept_diplomatic_play] 시작\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_dar_al_islam_tooltip_desc$"
+ },
+ "dp_leadership_dar_al_islam_tooltip_desc": {
+  "en": "Sets the initiating [concept_war_goal] to kick out the targeted [concept_country] as a [concept_unification_candidate] of the Islamic [Concept('concept_unification', '$concept_major_unification|q$')].",
+  "ko": "대상 [concept_country]를 이슬람 [Concept('concept_unification', '$concept_major_unification|q$')]의 [concept_unification_candidate]에서 축출하는 것을 개시 [concept_war_goal]로 설정합니다."
+ },
+ "dp_leadership_east_african_federation": {
+  "en": "East African Leadership",
+  "ko": "동아프리카 주도권"
+ },
+ "dp_leadership_east_african_federation_desc": {
+  "en": "Start a $dp_leadership_east_african_federation$ [concept_diplomatic_play]\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_east_african_federation_tooltip_desc$",
+  "ko": "$dp_leadership_east_african_federation$ [concept_diplomatic_play] 시작\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_east_african_federation_tooltip_desc$"
+ },
+ "dp_leadership_east_african_federation_tooltip_desc": {
+  "en": "Sets the initiating [concept_war_goal] to kick out the targeted [concept_country] as a [concept_unification_candidate] of the East African [Concept('concept_unification', '$concept_major_unification|q$')].",
+  "ko": "대상 [concept_country]를 동아프리카 [Concept('concept_unification', '$concept_major_unification|q$')]의 [concept_unification_candidate]에서 축출하는 것을 개시 [concept_war_goal]로 설정합니다."
+ },
+ "dp_leadership_european_union": {
+  "en": "European Leadership",
+  "ko": "유럽 주도권"
+ },
+ "dp_leadership_european_union_desc": {
+  "en": "Start a $dp_leadership_european_union$ [concept_diplomatic_play]\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_european_union_tooltip_desc$",
+  "ko": "$dp_leadership_european_union$ [concept_diplomatic_play] 시작\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_european_union_tooltip_desc$"
+ },
+ "dp_leadership_european_union_tooltip_desc": {
+  "en": "Sets the initiating [concept_war_goal] to kick out the targeted [concept_country] as a [concept_unification_candidate] of the European [Concept('concept_unification', '$concept_major_unification|q$')].",
+  "ko": "대상 [concept_country]를 유럽 [Concept('concept_unification', '$concept_major_unification|q$')]의 [concept_unification_candidate]에서 축출하는 것을 개시 [concept_war_goal]로 설정합니다."
+ },
+ "dp_leadership_indonesia": {
+  "en": "Indonesian Leadership",
+  "ko": "인도네시아 주도권"
+ },
+ "dp_leadership_indonesia_desc": {
+  "en": "Start a $dp_leadership_indonesia$ [concept_diplomatic_play]\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_indonesia_tooltip_desc$",
+  "ko": "$dp_leadership_indonesia$ [concept_diplomatic_play] 시작\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_indonesia_tooltip_desc$"
+ },
+ "dp_leadership_indonesia_tooltip_desc": {
+  "en": "Sets the initiating [concept_war_goal] to kick out the targeted [concept_country] as a [concept_unification_candidate] of the Indonesian [Concept('concept_unification', '$concept_major_unification|q$')].",
+  "ko": "대상 [concept_country]를 인도네시아 [Concept('concept_unification', '$concept_major_unification|q$')]의 [concept_unification_candidate]에서 축출하는 것을 개시 [concept_war_goal]로 설정합니다."
+ },
+ "dp_leadership_intermarium": {
+  "en": "Intermarium Leadership",
+  "ko": "인터마리움 주도권"
+ },
+ "dp_leadership_intermarium_desc": {
+  "en": "Start a $dp_leadership_intermarium$ [concept_diplomatic_play]\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_intermarium_tooltip_desc$",
+  "ko": "$dp_leadership_intermarium$ [concept_diplomatic_play] 시작\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_intermarium_tooltip_desc$"
+ },
+ "dp_leadership_intermarium_tooltip_desc": {
+  "en": "Sets the initiating [concept_war_goal] to kick out the targeted [concept_country] as a [concept_unification_candidate] of the Intermarium [Concept('concept_unification', '$concept_major_unification|q$')].",
+  "ko": "대상 [concept_country]를 인터마리움 [Concept('concept_unification', '$concept_major_unification|q$')]의 [concept_unification_candidate]에서 축출하는 것을 개시 [concept_war_goal]로 설정합니다."
+ },
+ "dp_leadership_united_earth": {
+  "en": "Terran Leadership",
+  "ko": "지구 주도권"
+ },
+ "dp_leadership_united_earth_desc": {
+  "en": "Start a $dp_leadership_united_earth$ [concept_diplomatic_play]\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_united_earth_tooltip_desc$",
+  "ko": "$dp_leadership_united_earth$ [concept_diplomatic_play] 시작\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_united_earth_tooltip_desc$"
+ },
+ "dp_leadership_united_earth_tooltip_desc": {
+  "en": "Sets the initiating [concept_war_goal] to kick out the targeted [concept_country] as a [concept_unification_candidate] of the Terran [Concept('concept_unification', '$concept_major_unification|q$')].",
+  "ko": "대상 [concept_country]를 지구 [Concept('concept_unification', '$concept_major_unification|q$')]의 [concept_unification_candidate]에서 축출하는 것을 개시 [concept_war_goal]로 설정합니다."
+ },
+ "dp_leadership_united_north_america": {
+  "en": "North American Leadership",
+  "ko": "북아메리카 주도권"
+ },
+ "dp_leadership_united_north_america_desc": {
+  "en": "Start a $dp_leadership_united_north_america$ [concept_diplomatic_play]\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_united_north_america_tooltip_desc$",
+  "ko": "$dp_leadership_united_north_america$ [concept_diplomatic_play] 시작\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_united_north_america_tooltip_desc$"
+ },
+ "dp_leadership_united_north_america_tooltip_desc": {
+  "en": "Sets the initiating [concept_war_goal] to kick out the targeted [concept_country] as a [concept_unification_candidate] of the North American [Concept('concept_unification', '$concept_major_unification|q$')].",
+  "ko": "대상 [concept_country]를 북아메리카 [Concept('concept_unification', '$concept_major_unification|q$')]의 [concept_unification_candidate]에서 축출하는 것을 개시 [concept_war_goal]로 설정합니다."
+ },
+ "dp_unify_african_union": {
+  "en": "Unify the African Union",
+  "ko": "아프리카 연합 통일"
+ },
+ "dp_unify_african_union_desc": {
+  "en": "Sets the initiating [concept_war_goal] to annex all African [concept_homeland] states held by other nations.",
+  "ko": "다른 국가가 보유한 모든 아프리카 [concept_homeland] 주를 합병하는 것을 개시 [concept_war_goal]로 설정합니다."
+ },
+ "dp_unify_dar_al_islam": {
+  "en": "Unify the Dar-Al-Islam",
+  "ko": "다르 알이슬람 통일"
+ },
+ "dp_unify_dar_al_islam_desc": {
+  "en": "Sets the initiating [concept_war_goal] to annex all Islamic [concept_homeland] states held by other nations.",
+  "ko": "다른 국가가 보유한 모든 이슬람 [concept_homeland] 주를 합병하는 것을 개시 [concept_war_goal]로 설정합니다."
+ },
+ "dp_unify_east_african_federation": {
+  "en": "Unify East Africa",
+  "ko": "동아프리카 통일"
+ },
+ "dp_unify_east_african_federation_desc": {
+  "en": "Sets the initiating [concept_war_goal] to annex all East African [concept_homeland] states held by other nations.",
+  "ko": "다른 국가가 보유한 모든 동아프리카 [concept_homeland] 주를 합병하는 것을 개시 [concept_war_goal]로 설정합니다."
+ },
+ "dp_unify_european_union": {
+  "en": "Unify the European Union",
+  "ko": "유럽 연합 통일"
+ },
+ "dp_unify_european_union_desc": {
+  "en": "Sets the initiating [concept_war_goal] to annex all European [concept_homeland] states held by other nations.",
+  "ko": "다른 국가가 보유한 모든 유럽 [concept_homeland] 주를 합병하는 것을 개시 [concept_war_goal]로 설정합니다."
+ },
+ "dp_unify_intermarium": {
+  "en": "Unify the Intermarium",
+  "ko": "인터마리움 통일"
+ },
+ "dp_unify_intermarium_desc": {
+  "en": "Sets the initiating [concept_war_goal] to annex all Intermarium [concept_homeland] states held by other nations.",
+  "ko": "다른 국가가 보유한 모든 인터마리움 [concept_homeland] 주를 합병하는 것을 개시 [concept_war_goal]로 설정합니다."
+ },
+ "dp_unify_united_earth": {
+  "en": "Unify Earth",
+  "ko": "지구 통일"
+ },
+ "dp_unify_united_earth_desc": {
+  "en": "Sets the initiating [concept_war_goal] to annex every land [concept_state] held by other nations on Earth.",
+  "ko": "지구에서 다른 국가가 보유한 모든 육지 [concept_state]를 합병하는 것을 개시 [concept_war_goal]로 설정합니다."
+ },
+ "dp_unify_united_north_america": {
+  "en": "Unify North America",
+  "ko": "북아메리카 통일"
+ },
+ "dp_unify_united_north_america_desc": {
+  "en": "Sets the initiating [concept_war_goal] to annex all North American [concept_homeland] states held by other nations.",
+  "ko": "다른 국가가 보유한 모든 북아메리카 [concept_homeland] 주를 합병하는 것을 개시 [concept_war_goal]로 설정합니다."
+ },
+ "dyn_c_african_empire": {
+  "en": "African Empire",
+  "ko": "아프리카 제국"
+ },
+ "dyn_c_african_imperium": {
+  "en": "African Imperium",
+  "ko": "아프리카 임페리움"
+ },
+ "dyn_c_african_technate": {
+  "en": "United African Technate",
+  "ko": "아프리카 통합 테크네이트"
+ },
+ "dyn_c_african_union": {
+  "en": "African Union",
+  "ko": "아프리카 연합"
+ },
+ "dyn_c_akhand_bharat": {
+  "en": "Akhand Bharat",
+  "ko": "아칸드 바라트"
+ },
+ "dyn_c_akhand_bharati_adj": {
+  "en": "Akhand Bharati",
+  "ko": "아칸드 바라트"
+ },
+ "dyn_c_american_imperial_adj": {
+  "en": "American Imperial",
+  "ko": "아메리카 제국"
+ },
+ "dyn_c_american_imperial_union": {
+  "en": "American Imperial Union",
+  "ko": "아메리카 제국 연합"
+ },
+ "dyn_c_american_technate": {
+  "en": "American Technate",
+  "ko": "아메리카 테크네이트"
+ },
+ "dyn_c_arab_commonwealth": {
+  "en": "Arab Commonwealth",
+  "ko": "아랍 연방"
+ },
+ "dyn_c_arab_commonwealth_adj": {
+  "en": "Arab",
+  "ko": "아랍"
+ },
+ "dyn_c_associated_trusts_of_america": {
+  "en": "Associated Trusts of America",
+  "ko": "아메리카 트러스트 연합"
+ },
+ "dyn_c_bharati_adj": {
+  "en": "Bharati",
+  "ko": "바라트"
+ },
+ "dyn_c_bharatiya_adj": {
+  "en": "Bharatiya",
+  "ko": "바라티야"
+ },
+ "dyn_c_bharatiya_samrajya": {
+  "en": "Bharatiya Samrajya",
+  "ko": "바라티야 삼라지야"
+ },
+ "dyn_c_bharatiya_vigyan_sangha": {
+  "en": "Bharatiya Vigyan Sangha",
+  "ko": "바라티야 비기얀 상가"
+ },
+ "dyn_c_byz_adj": {
+  "en": "East Roman",
+  "ko": "동로마"
+ },
+ "dyn_c_byz_caliphate_of_rum": {
+  "en": "Caliphate of Rum",
+  "ko": "룸 칼리프국"
+ },
+ "dyn_c_byz_commonwealth_of_the_demes": {
+  "en": "Commonwealth of the Demes",
+  "ko": "데모스 연방"
+ },
+ "dyn_c_byz_commune_of_new_rome": {
+  "en": "Commune of New Rome",
+  "ko": "새 로마 코뮌"
+ },
+ "dyn_c_byz_commune_of_the_romans": {
+  "en": "Commune of the Romans",
+  "ko": "로마인의 코뮌"
+ },
+ "dyn_c_byz_consortium_of_the_golden_horn": {
+  "en": "Consortium of the Golden Horn",
+  "ko": "금각만 컨소시엄"
+ },
+ "dyn_c_byz_despotate_of_epirus": {
+  "en": "Despotate of Epirus",
+  "ko": "에피로스 전제공국"
+ },
+ "dyn_c_byz_despotate_of_the_morea": {
+  "en": "Despotate of the Morea",
+  "ko": "모레아 전제공국"
+ },
+ "dyn_c_byz_despotate_of_the_romans": {
+  "en": "Despotate of the Romans",
+  "ko": "로마인의 전제공국"
+ },
+ "dyn_c_byz_east_roman_consortium": {
+  "en": "East Roman Consortium",
+  "ko": "동로마 컨소시엄"
+ },
+ "dyn_c_byz_east_roman_state": {
+  "en": "East Roman State",
+  "ko": "동로마국"
+ },
+ "dyn_c_byz_empire_of_nicaea": {
+  "en": "Empire of Nicaea",
+  "ko": "니케아 제국"
+ },
+ "dyn_c_byz_empire_of_the_romans": {
+  "en": "Empire of the Romans",
+  "ko": "로마인의 제국"
+ },
+ "dyn_c_byz_empire_of_thessalonica": {
+  "en": "Empire of Thessalonica",
+  "ko": "테살로니카 제국"
+ },
+ "dyn_c_byz_empire_of_trebizond": {
+  "en": "Empire of Trebizond",
+  "ko": "트레비존드 제국"
+ },
+ "dyn_c_byz_latin_empire": {
+  "en": "Latin Empire",
+  "ko": "라틴 제국"
+ },
+ "dyn_c_byz_latin_patriarchate": {
+  "en": "Latin Patriarchate of Constantinople",
+  "ko": "콘스탄티노폴리스 라틴 총대주교청"
+ },
+ "dyn_c_byz_logothesion_of_the_romans": {
+  "en": "Logothesion of the Romans",
+  "ko": "로마인의 로고테시온"
+ },
+ "dyn_c_byz_patriarchate_of_new_rome": {
+  "en": "Patriarchate of New Rome",
+  "ko": "새 로마 총대주교청"
+ },
+ "dyn_c_byz_politeia_of_the_romans": {
+  "en": "Politeia of the Romans",
+  "ko": "로마인의 폴리테이아"
+ },
+ "dyn_c_byz_roman_empire": {
+  "en": "Roman Empire",
+  "ko": "로마 제국"
+ },
+ "dyn_c_byz_roman_empire_adj": {
+  "en": "Roman",
+  "ko": "로마"
+ },
+ "dyn_c_byz_sultanate_of_rum": {
+  "en": "Sultanate of Rum",
+  "ko": "룸 술탄국"
+ },
+ "dyn_c_caliphate_adj": {
+  "en": "Caliphal",
+  "ko": "칼리프"
+ },
+ "dyn_c_catholic_federation_of_three_seas": {
+  "en": "Catholic Federation of the Three Seas",
+  "ko": "세 바다 가톨릭 연방"
+ },
+ "dyn_c_celestial_adj": {
+  "en": "Celestial",
+  "ko": "천조"
+ },
+ "dyn_c_celestial_empire": {
+  "en": "Celestial Empire",
+  "ko": "천조 제국"
+ },
+ "dyn_c_celestial_peoples_adj": {
+  "en": "Celestial People's",
+  "ko": "천조 인민"
+ },
+ "dyn_c_celestial_peoples_federation": {
+  "en": "Celestial People's Federation",
+  "ko": "천조 인민 연방"
+ },
+ "dyn_c_chinese_imperial_adj": {
+  "en": "Chinese Imperial",
+  "ko": "중화 제국"
+ },
+ "dyn_c_continental_adj": {
+  "en": "Continental",
+  "ko": "대륙"
+ },
+ "dyn_c_continental_technate": {
+  "en": "Continental Technate",
+  "ko": "대륙 테크네이트"
+ },
+ "dyn_c_cosmic_soviet_adj": {
+  "en": "Cosmic Soviet",
+  "ko": "우주 소비에트"
+ },
+ "dyn_c_cosmic_soviet_union": {
+  "en": "Cosmic Soviet Union",
+  "ko": "우주 소비에트 연방"
+ },
+ "dyn_c_crescent_adj": {
+  "en": "Crescent",
+  "ko": "초승달"
+ },
+ "dyn_c_crescent_federation": {
+  "en": "Crescent Federation",
+  "ko": "초승달 연방"
+ },
+ "dyn_c_crescent_league": {
+  "en": "Crescent League",
+  "ko": "초승달 동맹"
+ },
+ "dyn_c_crescent_socialist_union": {
+  "en": "Crescent Socialist Union",
+  "ko": "초승달 사회주의 연합"
+ },
+ "dyn_c_crown_of_saint_stephen": {
+  "en": "Crown of Saint Stephen",
+  "ko": "성 이슈트반 왕관령"
+ },
+ "dyn_c_crown_of_saint_stephen_adj": {
+  "en": "Hungarian",
+  "ko": "헝가리"
+ },
+ "dyn_c_east_african_confederation": {
+  "en": "East African Confederation",
+  "ko": "동아프리카 국가연합"
+ },
+ "dyn_c_east_african_federation": {
+  "en": "East African Federation",
+  "ko": "동아프리카 연방"
+ },
+ "dyn_c_east_african_imperium": {
+  "en": "East African Imperium",
+  "ko": "동아프리카 임페리움"
+ },
+ "dyn_c_east_african_technate": {
+  "en": "East African Technate",
+  "ko": "동아프리카 테크네이트"
+ },
+ "dyn_c_empire_of_earth": {
+  "en": "Empire of Earth",
+  "ko": "지구 제국"
+ },
+ "dyn_c_empire_of_greater_ethiopia": {
+  "en": "Empire of Greater Ethiopia",
+  "ko": "대에티오피아 제국"
+ },
+ "dyn_c_empire_of_the_americas": {
+  "en": "Empire of the Americas",
+  "ko": "아메리카 대륙 제국"
+ },
+ "dyn_c_european_imperial_adj": {
+  "en": "European Imperial",
+  "ko": "유럽 제국"
+ },
+ "dyn_c_european_imperial_federation": {
+  "en": "European Imperial Federation",
+  "ko": "유럽 제국 연방"
+ },
+ "dyn_c_european_imperium": {
+  "en": "European Imperium",
+  "ko": "유럽 임페리움"
+ },
+ "dyn_c_european_soviet_adj": {
+  "en": "European Soviet",
+  "ko": "유럽 소비에트"
+ },
+ "dyn_c_european_technate": {
+  "en": "European Technate",
+  "ko": "유럽 테크네이트"
+ },
+ "dyn_c_european_union": {
+  "en": "European Union",
+  "ko": "유럽 연합"
+ },
+ "dyn_c_federal_district_of_columbia": {
+  "en": "Federal District of Columbia",
+  "ko": "컬럼비아 연방구"
+ },
+ "dyn_c_great_qing_empire": {
+  "en": "Empire of the Great Qing",
+  "ko": "대청 제국"
+ },
+ "dyn_c_great_yuan_empire": {
+  "en": "Empire of the Great Yuan",
+  "ko": "대원 제국"
+ },
+ "dyn_c_greater_chinese_adj": {
+  "en": "Greater Chinese",
+  "ko": "대중화"
+ },
+ "dyn_c_greater_chinese_empire": {
+  "en": "Greater Chinese Empire",
+  "ko": "대중화 제국"
+ },
+ "dyn_c_greater_ethiopian_adj": {
+  "en": "Ethiopian",
+  "ko": "에티오피아"
+ },
+ "dyn_c_hindu_rashtra": {
+  "en": "Hindu Rashtra",
+  "ko": "힌두 라슈트라"
+ },
+ "dyn_c_hindu_rashtra_adj": {
+  "en": "Hindu Rashtra",
+  "ko": "힌두 라슈트라"
+ },
+ "dyn_c_holy_terran_adj": {
+  "en": "Holy Terran",
+  "ko": "신성 지구"
+ },
+ "dyn_c_holy_terran_dominion": {
+  "en": "Holy Terran Dominion",
+  "ko": "신성 지구 자치령"
+ },
+ "dyn_c_house_of_wisdom": {
+  "en": "House of Wisdom",
+  "ko": "지혜의 집"
+ },
+ "dyn_c_house_of_wisdom_adj": {
+  "en": "Bayt al-Hikma",
+  "ko": "바이트 알히크마"
+ },
+ "dyn_c_imamate_of_east_africa": {
+  "en": "Imamate of East Africa",
+  "ko": "동아프리카 이맘국"
+ },
+ "dyn_c_imperial_federation_adj": {
+  "en": "Imperial Federal",
+  "ko": "제국 연방"
+ },
+ "dyn_c_imperial_federation_of_earth": {
+  "en": "Imperial Federation of Earth",
+  "ko": "지구 제국 연방"
+ },
+ "dyn_c_imperial_mexican_adj": {
+  "en": "Imperial Mexican",
+  "ko": "멕시코 제국"
+ },
+ "dyn_c_imperial_union_of_america": {
+  "en": "Imperial Union of America",
+  "ko": "아메리카 제정 연합"
+ },
+ "dyn_c_indonesia_raya": {
+  "en": "Indonesia Raya",
+  "ko": "인도네시아 라야"
+ },
+ "dyn_c_indonesia_raya_adj": {
+  "en": "Indonesia Raya",
+  "ko": "인도네시아 라야"
+ },
+ "dyn_c_indonesian_technical_union": {
+  "en": "Indonesian Technical Union",
+  "ko": "인도네시아 기술 연합"
+ },
+ "dyn_c_intermarium": {
+  "en": "Intermarium",
+  "ko": "인터마리움"
+ },
+ "dyn_c_islamic_federation": {
+  "en": "Islamic Federation",
+  "ko": "이슬람 연방"
+ },
+ "dyn_c_islamic_socialist_republic": {
+  "en": "Islamic Socialist Republic",
+  "ko": "이슬람 사회주의 공화국"
+ },
+ "dyn_c_islamic_sultanate": {
+  "en": "Islamic Sultanate",
+  "ko": "이슬람 술탄국"
+ },
+ "dyn_c_majapahit_revival": {
+  "en": "Majapahit Revival",
+  "ko": "마자파힛 부흥국"
+ },
+ "dyn_c_national_estates_of_america": {
+  "en": "National Estates of America",
+  "ko": "아메리카 국민 신분회"
+ },
+ "dyn_c_negara_islam_adj": {
+  "en": "Indonesian Islamic",
+  "ko": "인도네시아 이슬람"
+ },
+ "dyn_c_negara_islam_indonesia": {
+  "en": "Negara Islam Indonesia",
+  "ko": "느가라 이슬람 인도네시아"
+ },
+ "dyn_c_new_canaan": {
+  "en": "New Canaan",
+  "ko": "새 가나안"
+ },
+ "dyn_c_north_american_royal_adj": {
+  "en": "North American Royal",
+  "ko": "북아메리카 왕립"
+ },
+ "dyn_c_north_american_soviet_adj": {
+  "en": "North American Soviet",
+  "ko": "북아메리카 소비에트"
+ },
+ "dyn_c_north_american_union": {
+  "en": "North American Union",
+  "ko": "북아메리카 연합"
+ },
+ "dyn_c_nusantara_empire": {
+  "en": "Nusantara Empire",
+  "ko": "누산타라 제국"
+ },
+ "dyn_c_nusantara_empire_adj": {
+  "en": "Nusantaran",
+  "ko": "누산타라"
+ },
+ "dyn_c_ottoman_caliphate": {
+  "en": "Ottoman Caliphate",
+  "ko": "오스만 칼리프국"
+ },
+ "dyn_c_ottoman_caliphate_adj": {
+  "en": "Ottoman",
+  "ko": "오스만"
+ },
+ "dyn_c_ottoman_commonwealth": {
+  "en": "Ottoman Commonwealth",
+  "ko": "오스만 연방"
+ },
+ "dyn_c_pan_african_socialist_federation": {
+  "en": "Pan-African Socialist Federation",
+  "ko": "범아프리카 사회주의 연방"
+ },
+ "dyn_c_pan_african_theocracy": {
+  "en": "Pan-African Theocracy",
+  "ko": "범아프리카 신정국"
+ },
+ "dyn_c_pan_islamic_league": {
+  "en": "Pan-Islamic League",
+  "ko": "범이슬람 동맹"
+ },
+ "dyn_c_pax_americana": {
+  "en": "Pax Americana",
+  "ko": "팍스 아메리카나"
+ },
+ "dyn_c_pax_americana_adj": {
+  "en": "Pax Americana",
+  "ko": "팍스 아메리카나"
+ },
+ "dyn_c_peoples_republic_of_bharat": {
+  "en": "People's Republic of Bharat",
+  "ko": "바라트 인민 공화국"
+ },
+ "dyn_c_peoples_republic_of_indonesia": {
+  "en": "People's Republic of Indonesia",
+  "ko": "인도네시아 인민 공화국"
+ },
+ "dyn_c_persian_commonwealth": {
+  "en": "Persian Commonwealth",
+  "ko": "페르시아 연방"
+ },
+ "dyn_c_persian_commonwealth_adj": {
+  "en": "Persian",
+  "ko": "페르시아"
+ },
+ "dyn_c_polish_lithuanian_commonwealth": {
+  "en": "Polish-Lithuanian Commonwealth",
+  "ko": "폴란드-리투아니아 연방"
+ },
+ "dyn_c_promethean_adj": {
+  "en": "Promethean",
+  "ko": "프로메테우스"
+ },
+ "dyn_c_promethean_empire": {
+  "en": "Promethean Empire",
+  "ko": "프로메테우스 제국"
+ },
+ "dyn_c_qing_imperial_adj": {
+  "en": "Qing Imperial",
+  "ko": "청 제국"
+ },
+ "dyn_c_rashidun_adj": {
+  "en": "Rashidun",
+  "ko": "라시둔"
+ },
+ "dyn_c_rashidun_caliphate": {
+  "en": "Rashidun Caliphate",
+  "ko": "라시둔 칼리프국"
+ },
+ "dyn_c_republic_of_china": {
+  "en": "Republic of China",
+  "ko": "중화민국"
+ },
+ "dyn_c_republic_of_india": {
+  "en": "Republic of India",
+  "ko": "인도 공화국"
+ },
+ "dyn_c_republic_of_indonesia": {
+  "en": "Republic of Indonesia",
+  "ko": "인도네시아 공화국"
+ },
+ "dyn_c_republique_mondiale": {
+  "en": "République Mondiale",
+  "ko": "몽디알 공화국"
+ },
+ "dyn_c_republique_mondiale_adj": {
+  "en": "Mondiale",
+  "ko": "몽디알"
+ },
+ "dyn_c_safavid_adj": {
+  "en": "Safavid",
+  "ko": "사파비"
+ },
+ "dyn_c_safavid_caliphate": {
+  "en": "Safavid Caliphate",
+  "ko": "사파비 칼리프국"
+ },
+ "dyn_c_sinocybernetic_adj": {
+  "en": "Sinocybernetic",
+  "ko": "중화 사이버네틱"
+ },
+ "dyn_c_solomonic_african_empire": {
+  "en": "Solomonic African Empire",
+  "ko": "솔로몬 왕조 아프리카 제국"
+ },
+ "dyn_c_soviet_federation_of_north_america": {
+  "en": "Soviet Federation of North America",
+  "ko": "북아메리카 소비에트 연방"
+ },
+ "dyn_c_state_and_district_of_america": {
+  "en": "State and District of America",
+  "ko": "아메리카 국가 및 특별구"
+ },
+ "dyn_c_sublime_union": {
+  "en": "Sublime Union",
+  "ko": "숭고 연합"
+ },
+ "dyn_c_sublime_union_adj": {
+  "en": "Sublime",
+  "ko": "숭고"
+ },
+ "dyn_c_technocratic_republic_of_china": {
+  "en": "Technocratic Republic of China",
+  "ko": "중화 기술관료 공화국"
+ },
+ "dyn_c_terran_imperial_adj": {
+  "en": "Terran Imperial",
+  "ko": "지구 제국"
+ },
+ "dyn_c_terran_imperium": {
+  "en": "Terran Imperium",
+  "ko": "지구 임페리움"
+ },
+ "dyn_c_terran_socialist_adj": {
+  "en": "Terran Socialist",
+  "ko": "지구 사회주의"
+ },
+ "dyn_c_terran_socialist_federation": {
+  "en": "Terran Socialist Federation",
+  "ko": "지구 사회주의 연방"
+ },
+ "dyn_c_terran_technate": {
+  "en": "Terran Technate",
+  "ko": "지구 테크네이트"
+ },
+ "dyn_c_terran_technate_adj": {
+  "en": "Terran Technate",
+  "ko": "지구 테크네이트"
+ },
+ "dyn_c_the_caliphate": {
+  "en": "The Caliphate",
+  "ko": "칼리프국"
+ },
+ "dyn_c_three_seas_adj": {
+  "en": "Three Seas",
+  "ko": "세 바다"
+ },
+ "dyn_c_three_seas_socialist_federation": {
+  "en": "Federation of Three Seas Soviets",
+  "ko": "세 바다 소비에트 연방"
+ },
+ "dyn_c_three_seas_technical_union": {
+  "en": "Three Seas Technical Union",
+  "ko": "세 바다 기술 연합"
+ },
+ "dyn_c_ujamaa_adj": {
+  "en": "Ujamaa",
+  "ko": "우자마"
+ },
+ "dyn_c_ujamaa_federation": {
+  "en": "Ujamaa Federation",
+  "ko": "우자마 연방"
+ },
+ "dyn_c_union_of_european_socialist_republics": {
+  "en": "Union of European Socialist Republics",
+  "ko": "유럽 사회주의 공화국 연방"
+ },
+ "dyn_c_united_crowns_of_north_america": {
+  "en": "United Crowns of North America",
+  "ko": "북아메리카 연합 왕국"
+ },
+ "dyn_c_united_earth": {
+  "en": "United Earth",
+  "ko": "통합 지구"
+ },
+ "dyn_c_vasudhaiva_kutumbakam": {
+  "en": "Vasudhaiva Kutumbakam",
+  "ko": "바수다이바 쿠툼바캄"
+ },
+ "dyn_c_vasudhaiva_kutumbakam_adj": {
+  "en": "Vasudhaiva",
+  "ko": "바수다이바"
+ },
+ "dyn_c_weltbund": {
+  "en": "Weltbund",
+  "ko": "벨트분트"
+ },
+ "dyn_c_weltbund_adj": {
+  "en": "Weltbund",
+  "ko": "벨트분트"
+ },
+ "dyn_c_workers_commonwealth_of_america": {
+  "en": "Workers' Commonwealth of America",
+  "ko": "아메리카 노동자 연방"
+ },
+ "dyn_c_yuan_imperial_adj": {
+  "en": "Yuan Imperial",
+  "ko": "원 제국"
+ }
+}

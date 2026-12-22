@@ -15844,8 +15844,8 @@
   "zh": "\\n#bold 我方意识形态：#! #tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_world_war_camps_tt 不结盟#!，没有任何阵营与之对立"
  },
  "je_world_war_invalid_conclusion_desc": {
-  "en": "The $concept_journal_entry$ ended when the World War game rule was switched off, or was switched to Late Unlock before $combined_arms$. If the rule was switched off, the entry won't return this campaign. If it was switched to Late Unlock, the entry returns at $combined_arms$ once no world war is winding down.",
-  "zh": "$concept_journal_entry$在世界大战游戏规则被关闭，或在$combined_arms$之前被切换为延后解锁时结束。若规则被关闭，该条目在本局游戏中不会再出现。若被切换为延后解锁，则在没有世界大战处于收尾阶段时，该条目会在$combined_arms$时重新出现。"
+  "en": "The $concept_journal_entry$ ended when the World War game rule was switched off, or was switched to Late Unlock before $combined_arms$. If the rule was switched off, the entry returns once it is switched on again, unless a world war was under way or winding down. If it was switched to Late Unlock, the entry returns at $combined_arms$ once no world war is winding down.",
+  "zh": "$concept_journal_entry$在世界大战游戏规则被关闭，或在$combined_arms$之前被切换为延后解锁时结束。若规则被关闭，则重新开启后该条目会再次出现，除非当时世界大战正在进行或处于收尾阶段。若被切换为延后解锁，则在没有世界大战处于收尾阶段时，该条目会在$combined_arms$时重新出现。"
  },
  "je_world_war_reason": {
   "en": "Ideological tensions between the [Concept('concept_great_power', 'great powers')] are escalating. Democratic, fascist, and communist blocs eye one another with growing hostility. The world teeters on the brink of a conflict unlike any before. Pick a side, prepare, or try to stop it.",

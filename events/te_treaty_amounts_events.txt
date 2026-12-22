@@ -21,7 +21,7 @@ te_treaty_amounts.1 = {
 	hidden = yes
 
 	# A cheap no-op for a country with no aid article and no modifier left over.
-	trigger = {  # REVIEWED 2026-12-19 (delayed_trigger): queued from an article's on_entry_into_force, where a party already holds the article being signed or an older one; if the engine drops it, the monthly pulse applies the modifiers within a month, so nothing is lost but the day [15 calls]
+	trigger = {  # REVIEWED 2026-12-19 (delayed_trigger): queued from an article's on_entry_into_force, where a party already holds the article being signed or an older one; if the engine drops it, the monthly pulse applies the modifiers within a month, so nothing is lost but the day [18 calls]
 		OR = {
 			any_scope_treaty = {
 				any_scope_article = {
@@ -34,6 +34,8 @@ te_treaty_amounts.1 = {
 						has_type = security_aid
 						has_type = nuclear_program_aid
 						has_type = forced_disarmament
+						has_type = te_visa_waiver
+						has_type = te_un_mission_support
 					}
 				}
 			}
@@ -51,6 +53,8 @@ te_treaty_amounts.1 = {
 			has_modifier = te_ta_nuclear_aid_received
 			has_modifier = te_ta_army_over_limit
 			has_variable = te_ta_army_limit
+			has_modifier = te_ta_un_support_paid
+			has_variable = te_visa_tourism
 		}
 	}
 
@@ -69,6 +73,7 @@ te_treaty_amounts.1 = {
 		remove_modifier = te_ta_nuclear_aid_given
 		remove_modifier = te_ta_nuclear_aid_received
 		remove_modifier = te_ta_army_over_limit
+		remove_modifier = te_ta_un_support_paid
 		if = {
 			limit = { te_ta_science_aid_given > 0 }
 			add_modifier = { name = te_ta_innovation_given multiplier = te_ta_science_aid_given }
@@ -119,5 +124,21 @@ te_treaty_amounts.1 = {
 		}
 		# Forced Disarmament's battalion limit (te_treaty_amount_effects.txt)
 		te_ta_army_limit_refresh = yes
+		if = {
+			limit = { te_ta_un_support_paid_sum > 0 }
+			add_modifier = { name = te_ta_un_support_paid multiplier = te_ta_un_support_paid_sum }
+		}
+		# Visa Waivers' tourism bonus, which each state's own refresh reads
+		if = {
+			limit = {
+				any_scope_treaty = {
+					any_scope_article = { has_type = te_visa_waiver }
+				}
+			}
+			set_variable = { name = te_visa_tourism value = te_visa_tourism_bonus }
+		}
+		else = {
+			remove_variable = te_visa_tourism
+		}
 	}
 }

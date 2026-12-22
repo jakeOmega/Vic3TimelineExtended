@@ -535,7 +535,7 @@ class TestExits(unittest.TestCase):
             b = block(self.custody, name)
             self.assertLess(b.index(call), b.index(ZEROING), name)
         on_entry = block(block(strip_comments(read(TREATY_ARTICLES)), "nuclear_disarmament"), "on_entry_into_force")
-        self.assertLess(on_entry.index(call), on_entry.index(ZEROING))
+        self.assertLess(on_entry.index(call), on_entry.index("nd_treaty_disarm_begin = yes"))
         complete = monthly_part(self.taboo, "complete")
         self.assertLess(complete.index("nd_taboo_note_renunciation = { WARHEADS = var:nd_dismantle_start_stock }"),
                         complete.index(ZEROING))

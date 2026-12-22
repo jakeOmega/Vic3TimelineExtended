@@ -5197,6 +5197,55 @@ te_fix_inconsistent_laws = {
 		}
 		if = {
 			limit = {
+				NOR = {
+					has_law = law_type:law_no_schools
+					has_law = law_type:law_terakoya
+				}
+				has_technology_researched = public_works_programs
+			}
+			set_variable = te_law_sweep_replacing
+			activate_law = law_type:law_compulsory_secondary_education
+			remove_variable = te_law_sweep_replacing
+		}
+		else_if = {
+			limit = {
+				has_technology_researched = labor_movement
+			}
+			set_variable = te_law_sweep_replacing
+			activate_law = law_type:law_restricted_child_labor
+			remove_variable = te_law_sweep_replacing
+		}
+		else_if = {
+			limit = { always = yes }
+			set_variable = te_law_sweep_replacing
+			activate_law = law_type:law_child_labor_allowed
+			remove_variable = te_law_sweep_replacing
+		}
+	}
+
+	# Active: law_compulsory_secondary_education  ->  detect violation, cascade replacements
+	if = {
+		limit = {
+			has_law = law_type:law_compulsory_secondary_education
+			OR = {
+				has_law = law_type:law_no_schools
+				has_law = law_type:law_terakoya
+			}
+		}
+		if = {
+			limit = {
+				NOR = {
+					has_law = law_type:law_no_schools
+					has_law = law_type:law_terakoya
+				}
+				has_technology_researched = human_rights
+			}
+			set_variable = te_law_sweep_replacing
+			activate_law = law_type:law_compulsory_primary_school
+			remove_variable = te_law_sweep_replacing
+		}
+		else_if = {
+			limit = {
 				has_technology_researched = labor_movement
 			}
 			set_variable = te_law_sweep_replacing

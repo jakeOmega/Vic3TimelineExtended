@@ -194,9 +194,8 @@ AUDITS: tuple[Audit, ...] = (
         "together), an `INJECT:` lost to a `REPLACE:` of its key, or a directive on a key nothing "
         "defines. Every tool built on ModState then reads a definition the game doesn't use.",
         note="Replays `external_mod_overlap`'s load-order model against the values ModState holds "
-             "(#1191). CI has no game files, so a mod bare copy of a vanilla key is decided only when "
-             "its file sorts before or after every vanilla file of the folder; the rest are listed as "
-             "undetermined, and a reload on a machine with the game decides them.",
+             "(#1191), which `mod_state.merge_in_load_order` merges by the same rules. CI has no game "
+             "files: the `vanilla_parsed/` snapshot says which vanilla file holds each key.",
         builds_mod_state=True,
     ),
     Audit(

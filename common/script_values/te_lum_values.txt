@@ -1,0 +1,618 @@
+﻿# ============================================================================
+# LUMINARIES: numbers (docs/systems/mod_systems/luminaries.md)
+# ============================================================================
+# The constants first, then who appears, then how much a country appeals to one
+# luminary. The appeal terms are read in COUNTRY scope with scope:te_lum_c the
+# luminary, by the monthly update (stored on the luminary, for the panel) and by
+# the window for the player's own country.
+# ============================================================================
+
+# Births: the world's luminaries a year before each country's own cut, in
+# percent (160 = 1.6), and the most any one country's chance can be.
+te_lum_world_births = 160
+te_lum_birth_max = 40
+# How many the world starts with, as years of births rolled at once.
+te_lum_start_years = 8
+
+# Months between tempted and gone, how near another country must come to tempt,
+# and how many months between looks at the whole world.
+te_lum_leave_months = 12
+te_lum_tempt_gap = 10
+te_lum_scan_months = 12
+
+# Offer a Chair: what an offer adds to our appeal, the base chance, the chance a
+# point of appeal is worth, how many can be open, the months a refusal holds,
+# the relations lost, and the price in Soft Power.
+te_lum_offer_bonus = 15
+te_lum_offer_base = 50
+te_lum_offer_per_point = 2
+te_lum_offers_max = 2
+te_lum_refuse_months = 60
+te_lum_offer_relations = -10
+te_lum_chair_soft = 100
+
+# The price in money: one university level's construction at this country's
+# own price a point (te_construction_market_price).
+te_lum_chair_cost = {
+	value = te_construction_market_price
+	multiply = construction_cost_medium
+	round_to = 100
+}
+
+# ---- who appears ------------------------------------------------------------
+
+te_lum_uni_levels = {
+	value = 0
+	every_scope_building = {
+		limit = { is_building_type = building_university }
+		add = level
+	}
+}
+
+te_lum_art_levels = {
+	value = 0
+	every_scope_building = {
+		limit = { is_building_type = building_art_academy }
+		add = level
+	}
+}
+
+# Schooling: literate people against 20 million, times literacy, so that a
+# small, well-schooled country keeps a share and a large one no more than its
+# schools earn.
+te_lum_schooling = {
+	value = total_population
+	multiply = literacy_rate
+	divide = {
+		value = total_population
+		multiply = literacy_rate
+		add = 20000000
+	}
+	multiply = literacy_rate
+}
+
+# Each country's weight for a scientist: schooling, doubled by 25 university
+# levels, at most tripled.
+te_lum_weight_sci = {
+	value = te_lum_uni_levels
+	divide = 25
+	max = 2
+	add = 1
+	multiply = te_lum_schooling
+}
+
+# And for an artist: schooling, raised the same way by arts academies, and
+# moved by what may be printed and played.
+te_lum_weight_art = {
+	value = te_lum_art_levels
+	divide = 25
+	max = 2
+	add = 1
+	multiply = te_lum_schooling
+	if = {
+		limit = { has_law = law_type:law_outlawed_dissent }
+		multiply = 0.5
+	}
+	else_if = {
+		limit = { has_law = law_type:law_censorship }
+		multiply = 0.75
+	}
+	else_if = {
+		limit = { has_law = law_type:law_protected_speech }
+		multiply = 1.25
+	}
+}
+
+# Our chance of a luminary this year, in percent: the yearly share
+# (te_lum_births_base, from our schools and laws), then 25% less for each we have.
+te_lum_births_base = {
+	value = 0
+	if = {
+		limit = { has_variable = te_lum_p }
+		add = var:te_lum_p
+	}
+}
+te_lum_births = {
+	value = te_lum_births_base
+	if = {
+		limit = { te_lum_all_kinds >= 1 }
+		multiply = 0.75
+	}
+	if = {
+		limit = { te_lum_all_kinds >= 2 }
+		multiply = 0.75
+	}
+	if = {
+		limit = { te_lum_all_kinds >= 3 }
+		multiply = 0.75
+	}
+	if = {
+		limit = { te_lum_all_kinds >= 4 }
+		multiply = 0.75
+	}
+	if = {
+		limit = { te_lum_all_kinds >= 5 }
+		multiply = 0.75
+	}
+	if = {
+		limit = { te_lum_all_kinds >= 6 }
+		multiply = 0.75
+	}
+	if = {
+		limit = { te_lum_all_kinds >= 7 }
+		multiply = 0.75
+	}
+}
+te_lum_births_cut = {
+	value = te_lum_births
+	subtract = te_lum_births_base
+}
+# The odds that the next is a scientist, and an artist, in percent.
+te_lum_share_sci = {
+	value = 50
+	if = {
+		limit = { has_variable = te_lum_sci }
+		value = var:te_lum_sci
+	}
+}
+te_lum_share_art = {
+	value = 100
+	subtract = te_lum_share_sci
+}
+# The month's roll in two halves, so that no fraction reaches a chance
+# (scripting_best_practices.md, "A Per-Mille Chance"): behind a 10% roll from
+# 12% a year, behind a 1% roll below it.
+te_lum_roll_high = {
+	value = te_lum_births
+	divide = 1.2
+	round = yes
+	max = 100
+}
+te_lum_roll_low = {
+	value = te_lum_births
+	divide = 0.12
+	round = yes
+	max = 100
+}
+# The start's: te_lum_start_years of them at once.
+te_lum_roll_start = {
+	value = te_lum_births
+	multiply = te_lum_start_years
+	round = yes
+	max = 90
+}
+
+te_lum_n_sci_value = {
+	value = 0
+	if = {
+		limit = { has_variable = te_lum_n_sci }
+		add = var:te_lum_n_sci
+	}
+}
+te_lum_n_art_value = {
+	value = 0
+	if = {
+		limit = { has_variable = te_lum_n_art }
+		add = var:te_lum_n_art
+	}
+}
+te_lum_all_kinds = {
+	value = te_lum_n_sci_value
+	add = te_lum_n_art_value
+}
+# The world's, and our place among the countries that have any.
+te_lum_world_n = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_lum_world }
+		add = global_var:te_lum_world
+	}
+}
+te_lum_rank_value = {
+	value = 0
+	if = {
+		limit = { has_variable = te_lum_rank }
+		add = var:te_lum_rank
+	}
+}
+# What the bonuses come to, in percent, for the overview.
+te_lum_bonus_sci = {
+	value = 0
+	if = {
+		limit = { has_variable = te_lum_b_sci }
+		add = var:te_lum_b_sci
+	}
+	multiply = 5
+}
+te_lum_bonus_art = {
+	value = 0
+	if = {
+		limit = { has_variable = te_lum_b_art }
+		add = var:te_lum_b_art
+	}
+	multiply = 5
+}
+
+# ---- how much a country appeals to scope:te_lum_c ---------------------------
+
+# Luminaries of their kind here, themselves left out.
+te_lum_same_kind = {
+	value = te_lum_n_art_value
+	if = {
+		limit = { scope:te_lum_c = { has_role = character_role_te_scientist } }
+		value = te_lum_n_sci_value
+	}
+	if = {
+		limit = { scope:te_lum_c.owner = this }
+		subtract = 1
+	}
+	min = 0
+}
+
+# The pull of the field: up to 20 for the world's most university or arts
+# academy levels, 25% less for each of their kind already here.
+te_lum_t_field = {
+	value = 0
+	if = {
+		limit = {
+			scope:te_lum_c = { has_role = character_role_te_scientist }
+			has_variable = te_lum_uni
+			has_global_variable = te_lum_uni_max
+		}
+		add = var:te_lum_uni
+		divide = {
+			value = global_var:te_lum_uni_max
+			min = 1
+		}
+	}
+	else_if = {
+		limit = {
+			scope:te_lum_c = { has_role = character_role_te_artist }
+			has_variable = te_lum_arts
+			has_global_variable = te_lum_arts_max
+		}
+		add = var:te_lum_arts
+		divide = {
+			value = global_var:te_lum_arts_max
+			min = 1
+		}
+	}
+	max = 1
+	multiply = 20
+	if = {
+		limit = { te_lum_same_kind >= 1 }
+		multiply = 0.75
+	}
+	if = {
+		limit = { te_lum_same_kind >= 2 }
+		multiply = 0.75
+	}
+	if = {
+		limit = { te_lum_same_kind >= 3 }
+		multiply = 0.75
+	}
+	if = {
+		limit = { te_lum_same_kind >= 4 }
+		multiply = 0.75
+	}
+	if = {
+		limit = { te_lum_same_kind >= 5 }
+		multiply = 0.75
+	}
+	if = {
+		limit = { te_lum_same_kind >= 6 }
+		multiply = 0.75
+	}
+	if = {
+		limit = { te_lum_same_kind >= 7 }
+		multiply = 0.75
+	}
+	round = yes
+}
+
+# How far the country accepts them.
+te_lum_t_accept = {
+	value = -30
+	if = {
+		limit = { scope:te_lum_c = { character_acceptance = { target = prev value >= acceptance_status_5 } } }
+		value = 0
+	}
+	else_if = {
+		limit = { scope:te_lum_c = { character_acceptance = { target = prev value >= acceptance_status_4 } } }
+		value = -5
+	}
+	else_if = {
+		limit = { scope:te_lum_c = { character_acceptance = { target = prev value >= acceptance_status_3 } } }
+		value = -10
+	}
+	else_if = {
+		limit = { scope:te_lum_c = { character_acceptance = { target = prev value >= acceptance_status_2 } } }
+		value = -20
+	}
+}
+
+# What may be said and printed.
+te_lum_t_free = {
+	value = 0
+	if = {
+		limit = { has_law = law_type:law_outlawed_dissent }
+		value = -20
+	}
+	else_if = {
+		limit = { has_law = law_type:law_censorship }
+		value = -15
+	}
+	else_if = {
+		limit = { has_law = law_type:law_protected_speech }
+		value = 10
+	}
+}
+
+# How well people live there: 1 for every 2 points of average standard of
+# living above 8, at most 10.
+te_lum_t_pay = {
+	value = average_sol
+	subtract = 8
+	divide = 2
+	min = 0
+	max = 10
+	round = yes
+}
+
+# A tongue they can work in, away from home.
+te_lum_t_lang = {
+	value = 0
+	if = {
+		limit = {
+			NOT = { scope:te_lum_c.owner = this }
+			scope:te_lum_c.culture = { shares_language_trait_with_any_primary_culture = prev }
+		}
+		value = 5
+	}
+}
+
+te_lum_t_peace = {
+	value = 0
+	if = {
+		limit = { is_at_war = yes }
+		value = -10
+	}
+}
+
+te_lum_t_ties = {
+	value = 0
+	if = {
+		limit = { scope:te_lum_c.owner = this }
+		value = 20
+	}
+}
+
+te_lum_appeal = {
+	value = 40
+	add = te_lum_t_field
+	add = te_lum_t_accept
+	add = te_lum_t_free
+	add = te_lum_t_pay
+	add = te_lum_t_lang
+	add = te_lum_t_peace
+	add = te_lum_t_ties
+	min = 0
+	max = 100
+}
+
+# ---- the offer --------------------------------------------------------------
+# With us, the chair counted, and the chance they accept. Scope: the country
+# offering, scope:te_lum_c the luminary.
+te_lum_appeal_offer = {
+	value = te_lum_appeal
+	add = te_lum_offer_bonus
+	max = 100
+}
+te_lum_appeal_home = {
+	value = 0
+	if = {
+		limit = { scope:te_lum_c = { has_variable = te_lum_h_all } }
+		add = scope:te_lum_c.var:te_lum_h_all
+	}
+}
+te_lum_offer_chance = {
+	value = te_lum_appeal_offer
+	subtract = te_lum_appeal_home
+	multiply = te_lum_offer_per_point
+	add = te_lum_offer_base
+	min = 5
+	max = 95
+	round = yes
+}
+
+# Our offers open now.
+te_lum_offers_open = {
+	value = 0
+	if = {
+		limit = { has_variable = te_lum_ofr_n }
+		add = var:te_lum_ofr_n
+	}
+}
+
+# ---- one luminary (character scope) -----------------------------------------
+# How far the best country abroad is ahead of home; below 0 while home leads.
+te_lum_gap = {
+	value = -100
+	if = {
+		limit = {
+			has_variable = te_lum_b_all
+			has_variable = te_lum_h_all
+		}
+		value = var:te_lum_b_all
+		subtract = var:te_lum_h_all
+	}
+}
+
+# The four differences a reason is picked from: how far home trails on each.
+te_lum_d_free = {
+	value = var:te_lum_b_free
+	subtract = var:te_lum_h_free
+}
+te_lum_d_accept = {
+	value = var:te_lum_b_accept
+	subtract = var:te_lum_h_accept
+}
+te_lum_d_field = {
+	value = var:te_lum_b_field
+	subtract = var:te_lum_h_field
+}
+te_lum_d_pay = {
+	value = var:te_lum_b_pay
+	subtract = var:te_lum_h_pay
+}
+te_lum_d_peace = {
+	value = var:te_lum_b_peace
+	subtract = var:te_lum_h_peace
+}
+
+# Levels home would need to add to its universities or arts academies to raise
+# the field by the gap (at least 5), as far as the world's most; and the points.
+te_lum_fix_levels = {
+	value = te_lum_gap
+	add = 1
+	min = 5
+	divide = 20
+	multiply = te_lum_fix_max
+	ceiling = yes
+	max = te_lum_fix_room
+}
+te_lum_fix_max = {
+	value = global_var:te_lum_arts_max
+	if = {
+		limit = { has_role = character_role_te_scientist }
+		value = global_var:te_lum_uni_max
+	}
+	min = 1
+}
+te_lum_fix_room = {
+	value = te_lum_fix_max
+	if = {
+		limit = {
+			has_role = character_role_te_scientist
+			owner = { has_variable = te_lum_uni }
+		}
+		subtract = owner.var:te_lum_uni
+	}
+	else_if = {
+		limit = {
+			has_role = character_role_te_artist
+			owner = { has_variable = te_lum_arts }
+		}
+		subtract = owner.var:te_lum_arts
+	}
+	min = 0
+}
+te_lum_fix_points = {
+	value = te_lum_fix_levels
+	divide = te_lum_fix_max
+	multiply = 20
+	round = yes
+}
+
+# The orders of the country's own list: 1 At Risk, 2 Kind, 3 Newest.
+te_lum_sort_mine = {
+	value = te_lum_gap
+	if = {
+		limit = { owner.var:te_lum_msort ?= 2 }
+		value = 0
+		if = {
+			limit = { has_role = character_role_te_scientist }
+			add = 100
+		}
+		subtract = var:te_lum_job
+	}
+	else_if = {
+		limit = { owner.var:te_lum_msort ?= 3 }
+		value = var:te_lum_since
+	}
+}
+
+# ---- the window's order (scope: the player's country, scope:te_lum_c) --------
+te_lum_row_key = {
+	value = te_lum_offer_chance
+	if = {
+		limit = { var:te_lum_sort ?= 2 }
+		value = scope:te_lum_c.owner.gdp
+		divide = 1000000
+	}
+	else_if = {
+		limit = { var:te_lum_sort ?= 3 }
+		value = 0
+		if = {
+			limit = { scope:te_lum_c = { has_role = character_role_te_scientist } }
+			add = 100
+		}
+		subtract = scope:te_lum_c.var:te_lum_job
+	}
+	else_if = {
+		limit = { var:te_lum_sort ?= 4 }
+		value = te_lum_appeal_offer
+	}
+}
+
+# Four years before now, for the self-check te_lum_role_kept.
+te_lum_check_since = {
+	value = te_history_month_index
+	subtract = 48
+}
+
+# ---- what the panels ask -----------------------------------------------------
+# 1 while the system runs here.
+te_lum_shown = {
+	value = 0
+	if = {
+		limit = {
+			te_lum_on = yes
+			has_global_variable = te_lum_started
+			NOT = { is_country_type = decentralized }
+		}
+		value = 1
+	}
+}
+# The choices in force, each with its default until one is made.
+te_lum_msort_now = {
+	value = 1
+	if = {
+		limit = { has_variable = te_lum_msort }
+		value = var:te_lum_msort
+	}
+}
+te_lum_sort_now = {
+	value = 1
+	if = {
+		limit = { has_variable = te_lum_sort }
+		value = var:te_lum_sort
+	}
+}
+te_lum_filter_now = {
+	value = 0
+	if = {
+		limit = { has_variable = te_lum_filter }
+		value = var:te_lum_filter
+	}
+}
+te_lum_pay_now = {
+	value = 0
+	if = {
+		limit = { te_lum_pays_soft = yes }
+		value = 1
+	}
+}
+# 1 while our own offer to scope:te_lum_c is open.
+te_lum_ours_asked = {
+	value = 0
+	if = {
+		limit = {
+			scope:te_lum_c = {
+				has_variable = te_lum_ofr_by
+				var:te_lum_ofr_by ?= prev
+			}
+		}
+		value = 1
+	}
+}

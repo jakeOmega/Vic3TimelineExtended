@@ -5,7 +5,8 @@
 # Phases: Leadup (rising tensions) > Active War > Peace Conference > Post-War
 #
 # This JE is the SOLE driver of all world war events. The on_action only
-# clears up after the rule is switched off mid-game.
+# brings the entry back where it is due and clears up after the rule is
+# switched off mid-game.
 # The JE activates for any great power when opposing ideology GPs exist,
 # and remains active through war and post-war phases.
 # ============================================================================
@@ -372,7 +373,10 @@ je_world_war = {
 	# variables and latches; world_war_events_on_action does the same for a
 	# belligerent that holds no entry, so a stale ww_active_phase can't block a
 	# later world war (world_war_conditions_met) once the rule is back on. A war
-	# already under way goes on as an ordinary war.
+	# already under way goes on as an ordinary war. The outcome clears those
+	# belligerents too, so a rule switched off and on within the month leaves
+	# none behind. Once the rule is back on, ww_entry_due brings the entry back
+	# unless the rule ended a world war (ww_ended_by_rule).
 	# Also the early unlock switched to the late one while this country lacks
 	# Combined Arms: the same teardown, and world_war_events_on_action adds the
 	# entry back at Combined Arms (ww_reopen_at_gate).
@@ -390,6 +394,15 @@ je_world_war = {
 			if = {
 				limit = { te_world_war_on = yes }
 				set_variable = ww_reopen_at_gate
+			}
+			else = {
+				every_country = {
+					limit = {
+						ww_holds_war_state = yes
+						NOT = { has_journal_entry = je_world_war }
+					}
+					ww_stop_for_rule = yes
+				}
 			}
 		}
 	}

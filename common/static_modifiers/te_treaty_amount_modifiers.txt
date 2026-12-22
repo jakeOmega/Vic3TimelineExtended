@@ -97,3 +97,11 @@ te_ta_army_over_limit = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
 	country_infamy_decay_mult = -0.01
 }
+
+# UN Mission Support, the donor: one pound a week a point
+# (te_ta_un_support_paid_sum).
+te_ta_un_support_paid = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+	country_te_budget_expense_un_add = 1
+}

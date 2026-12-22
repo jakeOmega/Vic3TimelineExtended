@@ -1,0 +1,99 @@
+﻿# ============================================================================
+# LUMINARIES: pulses (docs/systems/mod_systems/luminaries.md)
+# ============================================================================
+# The global month and year have no scope: they update every luminary. Each
+# country's own month, ROOT the country, refreshes its bonuses and rolls for a
+# new one (the header of te_lum_effects.txt says why the two are apart).
+
+on_monthly_pulse = {
+	on_actions = { te_lum_world_month_on_action }
+}
+
+te_lum_world_month_on_action = {
+	effect = {
+		if = {
+			limit = { te_lum_on = yes }
+			if = {
+				limit = { NOT = { has_global_variable = te_lum_started } }
+				te_lum_world_start = yes
+			}
+			te_lum_world_month = yes
+		}
+		else_if = {
+			limit = { has_global_variable = te_lum_started }
+			te_lum_world_teardown = yes
+		}
+	}
+}
+
+on_yearly_pulse = {
+	on_actions = { te_lum_world_year_on_action }
+}
+
+te_lum_world_year_on_action = {
+	trigger = {
+		te_lum_on = yes
+		has_global_variable = te_lum_started
+	}
+	effect = {
+		te_lum_world_year = yes
+		# Self-check, once a game, five years on: a luminary created at the start
+		# is alive and still holds the role, so the game does not cull them.
+		if = {
+			limit = {
+				NOT = { has_global_variable = te_selfcheck_lum_role_done }
+				has_global_variable_list = te_lum_all
+				any_in_global_list = {
+					variable = te_lum_all
+					count >= 3
+				}
+				game_date >= 1841.1.1
+			}
+			set_global_variable = { name = te_selfcheck_lum_role_done value = yes }
+			if = {
+				limit = {
+					any_in_global_list = {
+						variable = te_lum_all
+						is_character_alive = yes
+						OR = {
+							has_role = character_role_te_scientist
+							has_role = character_role_te_artist
+						}
+						var:te_lum_since <= te_lum_check_since
+					}
+				}
+				debug_log = "TE_SELF_CHECK OK te_lum_role_kept (a luminary four years on is alive and holds the role) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN te_lum_role_kept (no luminary of four years ago holds the role: the game culls them; take the fallback in docs/testing/luminaries-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+		}
+	}
+}
+
+on_monthly_pulse_country = {
+	on_actions = { te_lum_country_month_on_action }
+}
+
+te_lum_country_month_on_action = {
+	effect = {
+		if = {
+			limit = {
+				te_lum_on = yes
+				has_global_variable = te_lum_started
+				NOT = { is_country_type = decentralized }
+			}
+			te_lum_country_month = yes
+		}
+		else_if = {
+			limit = {
+				te_lum_on = no
+				OR = {
+					has_variable = te_lum_n_sci
+					has_variable = te_lum_p
+				}
+			}
+			te_lum_country_teardown = yes
+		}
+	}
+}
