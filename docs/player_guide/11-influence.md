@@ -315,13 +315,14 @@ other slots read Held until you end it with its ×.
 
 ### Soft Power
 
-With the Ministry of Culture you also earn **Soft Power**, a stock shown in
-the Soft Power section of the panel. Each month it grows by 2 plus your
+You also earn **Soft Power**, a stock shown in the Soft Power section of the
+panel. Each month it grows by 2 plus your
 cultural share in points, so a country with 10% of world culture earns 12.
 Art, Tourism and Digital Culture each add up to 1 while chosen as a
 specialty, by their Fit. A Signature doubles
-the income, and infamy above 25 halves it. The stock holds three years of
-income, and at least 100. A full stock earns nothing, so spend it.
+the income, and infamy above 25 halves it. Without the Ministry of Culture you
+earn half as much. The stock holds three years of income at the full rate, with
+or without the Ministry, and at least 100. A full stock earns nothing, so spend it.
 
 Soft Power pays for acts. Each lasts five years, and you can run one of each
 at a time. Acts aimed at a country are launched from that country's
@@ -345,10 +346,11 @@ you have a Cultural Institute.
 A **Cultural Institute** is opened in another country and stands until you
 close it. Each takes 50 influence while it stands, adds 3% to your Pull
 Multiplier, slowly improves relations with the host, and raises your Reach
-into it by 0.4. The Ministry allows two institutes, and its institution one
-more at each of levels 3 and 5. The host must not be at war with you, have
+into it by 0.4. Only a country with the Ministry of Culture can have them: the
+law allows two, and its institution one more at each of levels 3 and 5. The host must not be at war with you, have
 poor relations with you, or be running Cultural Protectionism; an institute
-closes if any of those comes about. Institutes replace the old Cultural
+closes if you go to war with the host, it enacts Cultural Protectionism, or you
+repeal the Ministry. Institutes replace the old Cultural
 Institutes program.
 
 ### World Events
