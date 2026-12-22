@@ -56,7 +56,8 @@ class TestEmissionsControlAiValue(unittest.TestCase):
         groups = _strip_comments(
             (ROOT / "common/production_method_groups/extra_pm_groups.txt").read_text(encoding="utf-8-sig"))
         cls.group = _block(groups, "pmg_emissions_control")
-        defines = _strip_comments((ROOT / "common/defines/extra_defines.txt").read_text(encoding="utf-8-sig"))
+        defines = "\n".join(_strip_comments((ROOT / "common/defines" / name).read_text(encoding="utf-8-sig"))
+                            for name in ("extra_defines.txt", "zz_te_ai_defines.txt"))
         cls.stickiness = _define(defines, "PRODUCTION_METHOD_STICKINESS_DOWNGRADE", VANILLA_STICKINESS)
         cls.base = _define(defines, "PRODUCTION_METHOD_BASE_VALUE", VANILLA_BASE_VALUE)
         cls.shortage = _define(defines, "PRODUCTION_METHOD_REDUCE_OUTPUT_PENALTY_FACTOR", VANILLA_SHORTAGE_FACTOR)
