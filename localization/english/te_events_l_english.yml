@@ -3874,7 +3874,7 @@
  nuclear_incident.71.b:0 "We will stand down if they do. That is the offer."
  nuclear_incident.71.c:0 "There will be no offer. Prepare for war."
  nuclear_incident.71.d:0 "No nuclear weapon has been launched between us and [SCOPE.sCountry('nd_exchange_offer_enemy').GetName] for at least a week. The first launch was ours, and it was a mistake, so the first word now has to come from us. We can offer terms, offer only to stand down, or offer nothing and go to war. [SCOPE.sCountry('nd_exchange_offer_enemy').GetName] will answer whatever we send. Another launch would withdraw the offer."
- nuclear_incident.71.f:0 "Three drafts of the message had come up from the foreign service by midnight. The first ran to four pages and named a sum. The second was two sentences long. The third was a declaration of war with the date left blank. The head of government read them standing, then asked the officer who had written the first one how the sum had been reached.\n\n\"From the list of what we hit,\" the officer said. \"It is still being added to.\"\n\nThe head of government sat down and asked to see the list."
+ nuclear_incident.71.f:0 "Three drafts of the message had come up from the foreign service by midnight. The longest ran to four pages and named a sum, and the shortest was two sentences. The other was a declaration of war with the date left blank. The head of government read them standing, then asked the officer who had written the longest one how the sum had been reached.\n\n\"From the list of what we hit,\" the officer said. \"It is still being added to.\"\n\nThe head of government sat down and asked to see the list."
  nuclear_incident.71.t:0 "What We Can Offer"
 
 #
