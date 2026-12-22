@@ -21,7 +21,7 @@ te_treaty_amounts.1 = {
 	hidden = yes
 
 	# A cheap no-op for a country with no aid article and no modifier left over.
-	trigger = {  # REVIEWED 2026-12-19 (delayed_trigger): queued from an article's on_entry_into_force, where a party already holds the article being signed or an older one; if the engine drops it, the monthly pulse applies the modifiers within a month, so nothing is lost but the day [15 calls]
+	trigger = {  # REVIEWED 2026-12-19 (delayed_trigger): queued from an article's on_entry_into_force, where a party already holds the article being signed or an older one; if the engine drops it, the monthly pulse applies the modifiers within a month, so nothing is lost but the day [18 calls]
 		OR = {
 			any_scope_treaty = {
 				any_scope_article = {
