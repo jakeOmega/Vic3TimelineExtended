@@ -4664,6 +4664,8 @@ has and an unlucky one hasn't.
 
 #### Prestige stays as shipped (§15B.3 "uncapped pegger fan-out" — H5, owner ruling)
 
+**Superseded for the anchor, 2026-12-22 (owner):** its prestige now follows its peggers' share of world GDP, up to +10% (`docs/systems/mod_systems/treaties.md` § Negotiated Amounts).
+
 **Owner ruling 2026-09-21: leave the three articles' prestige lines as they are** — the anchor's
 `target_modifier = { country_prestige_mult = 0.02 }` per pegger, the providers' 0.01 / 0.02 per
 line or guarantee. The plan had proposed one managed, capped term in their place

@@ -917,6 +917,10 @@ te_nation_src_treaty_aid_count = {
 		add = 1
 	}
 	if = {
+		limit = { has_modifier = te_ta_cultural_exchange }
+		add = 1
+	}
+	if = {
 		limit = { has_modifier = te_ta_dev_aid_influence }
 		add = 1
 	}
@@ -945,11 +949,23 @@ te_nation_src_treaty_aid_count = {
 		add = 1
 	}
 	if = {
+		limit = { has_modifier = te_ta_intelligence_sharing }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_ta_joint_exercises }
+		add = 1
+	}
+	if = {
 		limit = { has_modifier = te_ta_nuclear_aid_given }
 		add = 1
 	}
 	if = {
 		limit = { has_modifier = te_ta_nuclear_aid_received }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_ta_reserve_currency }
 		add = 1
 	}
 	if = {
@@ -4910,7 +4926,15 @@ te_nation_types_international_count = {
 		add = 1
 	}
 	if = {
+		limit = { has_modifier = te_ta_cultural_exchange }
+		add = 1
+	}
+	if = {
 		limit = { has_modifier = te_ta_dev_aid_influence }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_ta_reserve_currency }
 		add = 1
 	}
 	if = {
@@ -5099,7 +5123,15 @@ te_nation_group_standing_count = {
 		add = 1
 	}
 	if = {
+		limit = { has_modifier = te_ta_cultural_exchange }
+		add = 1
+	}
+	if = {
 		limit = { has_modifier = te_ta_dev_aid_influence }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_ta_reserve_currency }
 		add = 1
 	}
 	if = {
@@ -5242,6 +5274,14 @@ te_nation_type_country_prestige_mult_count = {
 	}
 	if = {
 		limit = { has_modifier = te_debris_cleaner_prestige }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_ta_cultural_exchange }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_ta_reserve_currency }
 		add = 1
 	}
 }
@@ -5466,6 +5506,10 @@ te_nation_group_covert_defense_count = {
 		limit = { has_modifier = intelligence_sharing_defense_shield_modifier }
 		add = 1
 	}
+	if = {
+		limit = { has_modifier = te_ta_cultural_exchange }
+		add = 1
+	}
 }
 
 # Used by: the country_covert_defense_economic_add row
@@ -5482,6 +5526,10 @@ te_nation_type_country_covert_defense_ideological_add_count = {
 	value = 0
 	if = {
 		limit = { has_modifier = intelligence_sharing_defense_shield_modifier }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_ta_cultural_exchange }
 		add = 1
 	}
 }

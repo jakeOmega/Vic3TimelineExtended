@@ -82,7 +82,9 @@ REFRESHED = ("te_ta_innovation_given", "te_ta_tech_spread_received",
              "te_ta_education_aid_given", "te_ta_education_aid_received",
              "te_ta_healthcare_aid_given", "te_ta_healthcare_aid_received",
              "te_ta_security_aid_given", "te_ta_security_aid_received",
-             "te_ta_nuclear_aid_given", "te_ta_nuclear_aid_received", "te_ta_army_over_limit")
+             "te_ta_nuclear_aid_given", "te_ta_nuclear_aid_received", "te_ta_army_over_limit",
+             "te_ta_cultural_exchange", "te_ta_intelligence_sharing", "te_ta_joint_exercises",
+             "te_ta_reserve_currency")
 
 # What an article gave as fixed modifiers before it took a level, and the steps
 # level 1 counts for: unit x steps must still be that (the unit modifier's
@@ -187,6 +189,82 @@ class RefreshTests(unittest.TestCase):
         for name in REFRESHED:
             with self.subTest(modifier=name):
                 self.assertIn(f"has_modifier = {name}", trigger)
+
+
+# modifier: (article, strength, what one fixed treaty used to give)
+SCALED = {
+    "te_ta_cultural_exchange": ("cultural_exchange_program", "exchange", {
+        "state_yearly_cultural_acceptance_add": 1, "country_prestige_mult": 0.02,
+        "country_cultural_pull_add": 1, "country_covert_defense_ideological_add": -5}),
+    "te_ta_intelligence_sharing": ("intelligence_sharing_pact", "intelligence", {
+        "country_intelligence_capacity_add": 3,
+        "country_institution_impact_institution_ministry_of_intelligence_and_security_mult": 0.05,
+        "country_institution_cost_institution_ministry_of_intelligence_and_security_mult": 0.1}),
+    "te_ta_joint_exercises": ("joint_military_exercises", "exercises", {
+        "unit_army_experience_gain_mult": 0.25, "country_admiral_rank_impact_mult": 0.25,
+        "country_military_goods_cost_mult": 0.05}),
+    "te_ta_reserve_currency": ("currency_peg", "anchor", {"country_prestige_mult": 0.02}),
+}
+
+
+class PartnerScaledTests(unittest.TestCase):
+    """Cultural Exchange, Intelligence Sharing, Joint Military Exercises and the peg's anchor."""
+
+    TEXT = (ARTICLES + "\n" + read("common/treaty_articles/108_cultural_exchange.txt")
+            + "\n" + read("common/treaty_articles/110_currency_peg.txt"))
+
+    def test_the_article_keeps_no_scaled_line(self):
+        for name, (art, _, old) in SCALED.items():
+            body = article(art, self.TEXT)
+            blocks = "".join(block(body, f"{k} = {{") for k in ("mutual_modifier", "source_modifier", "target_modifier")
+                             if f"{k} = {{" in body)
+            unit = dict(re.findall(r"(\w+_(?:add|mult))\s*=\s*(-?[\d.]+)", block(MODIFIERS, f"{name} = {{")))
+            with self.subTest(modifier=name):
+                self.assertEqual(set(unit), set(old))
+                for line, was in old.items():
+                    self.assertNotRegex(blocks, rf"\b{line}\s*=")
+                    self.assertGreater(float(unit[line]) / was, 1)
+
+    def test_partners_are_summed_before_the_curve(self):
+        for name, (art, key, _) in SCALED.items():
+            with self.subTest(modifier=name):
+                self.assertIn(f"name = {name} multiplier = te_ta_{key}_strength", EVENT)
+                strength = block(VALUES, f"te_ta_{key}_strength = {{")
+                self.assertNotIn("every_", strength)
+                self.assertEqual(strength.count(f"te_ta_{key}_partner_share"), 2)
+                self.assertIn(f"has_type = {art}", block(VALUES, f"te_ta_{key}_partner_share = {{"))
+        # The texts: half at 10% of the world, three quarters at 30%.
+        half = float(value_of("te_ta_partner_half", VALUES))
+        self.assertAlmostEqual(0.1 / (0.1 + half), 0.5)
+        self.assertAlmostEqual(0.3 / (0.3 + half), 0.75)
+
+    def test_a_pact_never_feeds_itself(self):
+        # Two partners would raise each other's capacity every month.
+        self.assertIn("subtract = var:te_ta_intel_pact_ic", block(VALUES, "te_ta_intelligence_own = {"))
+        self.assertIn("name = te_ta_intel_pact_ic value = te_ta_intelligence_pact_capacity", EVENT)
+        self.assertIn("remove_variable = te_ta_intel_pact_ic", EVENT)
+        unit = re.search(r"country_intelligence_capacity_add = (\d+)",
+                         block(MODIFIERS, "te_ta_intelligence_sharing = {")).group(1)
+        self.assertIn(f"multiply = {unit}\n", block(VALUES, "te_ta_intelligence_pact_capacity = {"))
+
+    def test_an_imposed_peg_brings_no_prestige(self):
+        self.assertNotIn("imposed_currency_peg", block(VALUES, "te_ta_anchor_partner_share = {"))
+
+    def test_entry_queues_the_refresh(self):
+        for art, count in (("cultural_exchange_program", 2), ("intelligence_sharing_pact", 2),
+                           ("joint_military_exercises", 2), ("currency_peg", 1)):
+            with self.subTest(article=art):
+                entry = block(article(art, self.TEXT), "on_entry_into_force = {")
+                self.assertEqual(entry.count("trigger_event = { id = te_treaty_amounts.1 days = 1 }"), count)
+
+    def test_the_ai_weighs_the_partner(self):
+        for art, value in (("cultural_exchange_program", "exchange_partner"),
+                           ("intelligence_sharing_pact", "intelligence_partner"),
+                           ("joint_military_exercises", "exercises_partner"), ("currency_peg", "pegger")):
+            with self.subTest(article=art):
+                self.assertIn(f"value = scope:te_treaty_partner.te_ta_ai_{value}",
+                              block(article(art, self.TEXT), "inherent_accept_score = {"))
+                self.assertIn("has_global_variable", block(VALUES, f"te_ta_ai_{value} = {{"))
 
 
 class SwapLineTests(unittest.TestCase):
