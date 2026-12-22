@@ -132,347 +132,392 @@ template te_ni_content_shown {
 types te_national_info_generated_types
 {
 	### The strips: Pops, then each public tab in NI_ORDER, five a strip, side by
-	### side and centered, each at the narrow strip width; a last strip of fewer
-	### narrowed to its tabs, so each tab is as wide as a full strip's while every
-	### tab its strip lists shows (a tab a game rule hides widens the rest: #2039).
+	### side and centered, each tab a cell of one fixed width, so a tab a game
+	### rule hides leaves the others as they were (#2039).
 	type te_ni_strips = hbox {
 		layoutpolicy_horizontal = expanding
 		layoutpolicy_vertical = fixed
 
 		expand = {}
-		tab_buttons = {
-			minimumsize = { 540 -1 }
-			maximumsize = { 540 -1 }
-
-			### pops
-			blockoverride "first_button" {
+		te_tab_divider = {}
+		### pops
+		te_tab_cell = {
+			blockoverride "cell_size" { size = { 105 44 } }
+			blockoverride "cell_input" { input_action = "tab_1" }
+			blockoverride "cell_button" {
 				text = "te_pop_browser_tab_pops"
 				fontsize = 14
 			}
-			blockoverride "first_button_tooltip" {
+			blockoverride "cell_button_tooltip" {
 				tooltip = "te_pop_browser_tab_pops_tt"
 			}
-			blockoverride "first_button_click" {
+			blockoverride "cell_button_click" {
 				onclick = "[GetVariableSystem.Set('te_ni_tab', 'pops')]"
 			}
-			blockoverride "first_button_visibility" {
+			blockoverride "cell_button_visibility" {
 				using = te_ni_pops_selected
 			}
-			blockoverride "first_button_visibility_checked" {
+			blockoverride "cell_button_visibility_checked" {
 				using = te_ni_pops_unselected
 			}
-			blockoverride "first_button_selected" {
+			blockoverride "cell_button_selected" {
 				text = "te_pop_browser_tab_pops"
 				fontsize = 14
 			}
-
-			### demographics
-			blockoverride "second_button" {
+		}
+		### demographics
+		te_tab_cell = {
+			blockoverride "cell_size" { size = { 105 44 } }
+			blockoverride "cell_shown" { visible = "[GetScriptedGui('te_pops_demog_tab_unlock_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]" }
+			blockoverride "cell_input" { input_action = "tab_2" }
+			blockoverride "cell_button" {
 				text = "te_window_tab_demographics"
 				fontsize = 10
 				fontsize_min = 9
 			}
-			blockoverride "second_button_tooltip" {
+			blockoverride "cell_button_tooltip" {
 				tooltip = "[SelectLocalization( And( Not( Country.IsLocalPlayer ), And( GetScriptedGui('te_pops_demog_tab_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), GetScriptedGui('te_pops_demog_tab_unlock_sgui').IsValid( GuiScope.SetRoot( Country.MakeScope ).End ) ) ), 'te_ni_tab_other_tt', SelectLocalization( Not( Country.IsLocalPlayer ), 'te_ni_tab_not_running_tt', SelectLocalization( And( GetScriptedGui('te_pops_demog_tab_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), GetScriptedGui('te_pops_demog_tab_unlock_sgui').IsValid( GuiScope.SetRoot( Country.MakeScope ).End ) ), 'te_pops_tab_demog_tt', SelectLocalization( GetScriptedGui('te_pops_demog_tab_unlock_sgui').IsValid( GuiScope.SetRoot( Country.MakeScope ).End ), 'te_system_tab_met_tt', Concatenate( Localize( 'te_pops_tab_demog_locked_tt' ), GetScriptedGui('te_pops_demog_tab_unlock_sgui').IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).End ) ) ) ) ) )]"
 			}
-			blockoverride "second_button_click" {
+			blockoverride "cell_button_click" {
 				enabled = "[And( GetScriptedGui('te_pops_demog_tab_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), GetScriptedGui('te_pops_demog_tab_unlock_sgui').IsValid( GuiScope.SetRoot( Country.MakeScope ).End ) )]"
 				onclick = "[GetVariableSystem.Set('te_ni_tab', 'demographics')]"
 			}
-			blockoverride "second_button_visibility" {
+			blockoverride "cell_button_visibility" {
 				using = te_ni_demographics_selected
 			}
-			blockoverride "second_button_visibility_checked" {
+			blockoverride "cell_button_visibility_checked" {
 				using = te_ni_demographics_unselected
 			}
-			blockoverride "second_button_selected" {
+			blockoverride "cell_button_selected" {
 				text = "te_window_tab_demographics"
 				fontsize = 10
 				fontsize_min = 9
 			}
-
-			### nation
-			blockoverride "third_button" {
+		}
+		### nation
+		te_tab_cell = {
+			blockoverride "cell_size" { size = { 105 44 } }
+			blockoverride "cell_input" { input_action = "tab_3" }
+			blockoverride "cell_button" {
 				text = "te_window_tab_nation"
 				fontsize = 14
 			}
-			blockoverride "third_button_tooltip" {
+			blockoverride "cell_button_tooltip" {
 				tooltip = "[SelectLocalization( Country.IsLocalPlayer, 'te_window_tab_nation_tt', 'te_ni_tab_other_tt' )]"
 			}
-			blockoverride "third_button_click" {
+			blockoverride "cell_button_click" {
 				onclick = "[GetVariableSystem.Set('te_ni_tab', 'nation')]"
 			}
-			blockoverride "third_button_visibility" {
+			blockoverride "cell_button_visibility" {
 				using = te_ni_nation_selected
 			}
-			blockoverride "third_button_visibility_checked" {
+			blockoverride "cell_button_visibility_checked" {
 				using = te_ni_nation_unselected
 			}
-			blockoverride "third_button_selected" {
+			blockoverride "cell_button_selected" {
 				text = "te_window_tab_nation"
 				fontsize = 14
 			}
-
-			### national_politics
-			blockoverride "fourth_button" {
+		}
+		### national_politics
+		te_tab_cell = {
+			blockoverride "cell_size" { size = { 105 44 } }
+			blockoverride "cell_input" { input_action = "tab_4" }
+			blockoverride "cell_button" {
 				text = "te_window_tab_national_politics"
 				fontsize = 14
 			}
-			blockoverride "fourth_button_tooltip" {
+			blockoverride "cell_button_tooltip" {
 				tooltip = "[SelectLocalization( Country.IsLocalPlayer, 'te_window_tab_national_politics_tt', 'te_ni_tab_other_tt' )]"
 			}
-			blockoverride "fourth_button_click" {
+			blockoverride "cell_button_click" {
 				onclick = "[GetVariableSystem.Set('te_ni_tab', 'national_politics')]"
 			}
-			blockoverride "fourth_button_visibility" {
+			blockoverride "cell_button_visibility" {
 				using = te_ni_national_politics_selected
 			}
-			blockoverride "fourth_button_visibility_checked" {
+			blockoverride "cell_button_visibility_checked" {
 				using = te_ni_national_politics_unselected
 			}
-			blockoverride "fourth_button_selected" {
+			blockoverride "cell_button_selected" {
 				text = "te_window_tab_national_politics"
 				fontsize = 14
 			}
-
-			### banking
-			blockoverride "fifth_button" {
+		}
+		### banking
+		te_tab_cell = {
+			blockoverride "cell_size" { size = { 105 44 } }
+			blockoverride "cell_shown" { visible = "[GetScriptedGui('te_budget_banking_tab_unlock_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]" }
+			blockoverride "cell_input" { input_action = "tab_5" }
+			blockoverride "cell_button" {
 				text = "te_window_tab_banking"
 				fontsize = 14
 			}
-			blockoverride "fifth_button_tooltip" {
+			blockoverride "cell_button_tooltip" {
 				tooltip = "[SelectLocalization( And( Not( Country.IsLocalPlayer ), Or( GetScriptedGui('te_budget_banking_tab_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), GetScriptedGui('te_budget_banking_readout_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ) ) ), 'te_ni_tab_other_tt', SelectLocalization( Not( Country.IsLocalPlayer ), 'te_ni_tab_not_running_tt', SelectLocalization( GetScriptedGui('te_budget_banking_tab_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), 'te_budget_tab_banking_tt', SelectLocalization( GetScriptedGui('te_budget_banking_readout_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), 'te_budget_tab_banking_readout_tt', 'te_budget_tab_banking_locked_tt' ) ) ) )]"
 			}
-			blockoverride "fifth_button_click" {
+			blockoverride "cell_button_click" {
 				enabled = "[Or( GetScriptedGui('te_budget_banking_tab_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), GetScriptedGui('te_budget_banking_readout_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ) )]"
 				onclick = "[GetVariableSystem.Set('te_ni_tab', 'banking')]"
 			}
-			blockoverride "fifth_button_visibility" {
+			blockoverride "cell_button_visibility" {
 				using = te_ni_banking_selected
 			}
-			blockoverride "fifth_button_visibility_checked" {
+			blockoverride "cell_button_visibility_checked" {
 				using = te_ni_banking_unselected
 			}
-			blockoverride "fifth_button_selected" {
+			blockoverride "cell_button_selected" {
 				text = "te_window_tab_banking"
 				fontsize = 14
 			}
 		}
-		tab_buttons = {
-			minimumsize = { 540 -1 }
-			maximumsize = { 540 -1 }
-
-			### tax_code
-			blockoverride "first_button" {
+		te_tab_divider = {}
+		te_tab_divider = {}
+		### tax_code
+		te_tab_cell = {
+			blockoverride "cell_size" { size = { 105 44 } }
+			blockoverride "cell_shown" { visible = "[GetScriptedGui('te_budget_tax_tab_unlock_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]" }
+			blockoverride "cell_input" { input_action = "tab_1" }
+			blockoverride "cell_button" {
 				text = "te_window_tab_tax_code"
 				fontsize = 14
 			}
-			blockoverride "first_button_tooltip" {
+			blockoverride "cell_button_tooltip" {
 				tooltip = "[SelectLocalization( And( Not( Country.IsLocalPlayer ), GetScriptedGui('te_budget_tax_tab_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ) ), 'te_ni_tab_other_tt', SelectLocalization( Not( Country.IsLocalPlayer ), 'te_ni_tab_not_running_tt', SelectLocalization( GetScriptedGui('te_budget_tax_tab_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), 'te_tax_tab_tt', SelectLocalization( GetScriptedGui('te_budget_tax_tab_unlock_sgui').IsValid( GuiScope.SetRoot( Country.MakeScope ).End ), 'te_system_tab_met_tt', Concatenate( Localize( 'te_tax_tab_locked_tt' ), GetScriptedGui('te_budget_tax_tab_unlock_sgui').IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).End ) ) ) ) ) )]"
 			}
-			blockoverride "first_button_click" {
+			blockoverride "cell_button_click" {
 				enabled = "[GetScriptedGui('te_budget_tax_tab_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"
 				onclick = "[GetVariableSystem.Set('te_ni_tab', 'tax_code')]"
 			}
-			blockoverride "first_button_visibility" {
+			blockoverride "cell_button_visibility" {
 				using = te_ni_tax_code_selected
 			}
-			blockoverride "first_button_visibility_checked" {
+			blockoverride "cell_button_visibility_checked" {
 				using = te_ni_tax_code_unselected
 			}
-			blockoverride "first_button_selected" {
+			blockoverride "cell_button_selected" {
 				text = "te_window_tab_tax_code"
 				fontsize = 14
 			}
-
-			### grand_monuments
-			blockoverride "second_button" {
+		}
+		### grand_monuments
+		te_tab_cell = {
+			blockoverride "cell_size" { size = { 105 44 } }
+			blockoverride "cell_shown" { visible = "[GetScriptedGui('te_window_grand_monuments_tab_unlock_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]" }
+			blockoverride "cell_input" { input_action = "tab_2" }
+			blockoverride "cell_button" {
 				text = "te_window_tab_grand_monuments"
 				fontsize = 14
 			}
-			blockoverride "second_button_tooltip" {
+			blockoverride "cell_button_tooltip" {
 				tooltip = "[SelectLocalization( And( Not( Country.IsLocalPlayer ), GetScriptedGui('te_window_grand_monuments_tab_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ) ), 'te_ni_tab_other_tt', SelectLocalization( Not( Country.IsLocalPlayer ), 'te_ni_tab_not_running_tt', SelectLocalization( GetScriptedGui('te_window_grand_monuments_tab_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), 'te_window_tab_grand_monuments_tt', SelectLocalization( GetScriptedGui('te_window_grand_monuments_tab_unlock_sgui').IsValid( GuiScope.SetRoot( Country.MakeScope ).End ), 'te_system_tab_met_tt', Concatenate( Localize( 'te_window_tab_grand_monuments_locked_tt' ), GetScriptedGui('te_window_grand_monuments_tab_unlock_sgui').IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).End ) ) ) ) ) )]"
 			}
-			blockoverride "second_button_click" {
+			blockoverride "cell_button_click" {
 				enabled = "[GetScriptedGui('te_window_grand_monuments_tab_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"
 				onclick = "[GetVariableSystem.Set('te_ni_tab', 'grand_monuments')]"
 			}
-			blockoverride "second_button_visibility" {
+			blockoverride "cell_button_visibility" {
 				using = te_ni_grand_monuments_selected
 			}
-			blockoverride "second_button_visibility_checked" {
+			blockoverride "cell_button_visibility_checked" {
 				using = te_ni_grand_monuments_unselected
 			}
-			blockoverride "second_button_selected" {
+			blockoverride "cell_button_selected" {
 				text = "te_window_tab_grand_monuments"
 				fontsize = 14
 			}
-
-			### colonial_empire
-			blockoverride "third_button" {
+		}
+		### colonial_empire
+		te_tab_cell = {
+			blockoverride "cell_size" { size = { 105 44 } }
+			blockoverride "cell_shown" { visible = "[GetScriptedGui('te_window_colonial_empire_tab_unlock_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]" }
+			blockoverride "cell_input" { input_action = "tab_3" }
+			blockoverride "cell_button" {
 				text = "te_window_tab_colonial_empire"
 				fontsize = 14
 			}
-			blockoverride "third_button_tooltip" {
+			blockoverride "cell_button_tooltip" {
 				tooltip = "[SelectLocalization( And( Not( Country.IsLocalPlayer ), Or( GetScriptedGui('te_window_colonial_empire_tab_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), GetScriptedGui('te_window_colonial_empire_readout_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ) ) ), 'te_ni_tab_other_tt', SelectLocalization( Not( Country.IsLocalPlayer ), 'te_ni_tab_not_running_tt', SelectLocalization( GetScriptedGui('te_window_colonial_empire_tab_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), 'te_window_tab_colonial_empire_tt', SelectLocalization( GetScriptedGui('te_window_colonial_empire_readout_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), 'te_window_tab_colonial_empire_readout_tt', SelectLocalization( GetScriptedGui('te_window_colonial_empire_tab_unlock_sgui').IsValid( GuiScope.SetRoot( Country.MakeScope ).End ), 'te_system_tab_met_tt', Concatenate( Localize( 'te_window_tab_colonial_empire_locked_tt' ), GetScriptedGui('te_window_colonial_empire_tab_unlock_sgui').IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).End ) ) ) ) ) ) )]"
 			}
-			blockoverride "third_button_click" {
+			blockoverride "cell_button_click" {
 				enabled = "[Or( GetScriptedGui('te_window_colonial_empire_tab_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), GetScriptedGui('te_window_colonial_empire_readout_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ) )]"
 				onclick = "[GetVariableSystem.Set('te_ni_tab', 'colonial_empire')]"
 			}
-			blockoverride "third_button_visibility" {
+			blockoverride "cell_button_visibility" {
 				using = te_ni_colonial_empire_selected
 			}
-			blockoverride "third_button_visibility_checked" {
+			blockoverride "cell_button_visibility_checked" {
 				using = te_ni_colonial_empire_unselected
 			}
-			blockoverride "third_button_selected" {
+			blockoverride "cell_button_selected" {
 				text = "te_window_tab_colonial_empire"
 				fontsize = 14
 			}
-
-			### seabed
-			blockoverride "fourth_button" {
+		}
+		### seabed
+		te_tab_cell = {
+			blockoverride "cell_size" { size = { 105 44 } }
+			blockoverride "cell_shown" { visible = "[GetScriptedGui('te_window_seabed_tab_unlock_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]" }
+			blockoverride "cell_input" { input_action = "tab_4" }
+			blockoverride "cell_button" {
 				text = "te_window_tab_seabed"
 				fontsize = 14
 			}
-			blockoverride "fourth_button_tooltip" {
+			blockoverride "cell_button_tooltip" {
 				tooltip = "[SelectLocalization( And( Not( Country.IsLocalPlayer ), GetScriptedGui('te_window_seabed_tab_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ) ), 'te_ni_tab_other_tt', SelectLocalization( Not( Country.IsLocalPlayer ), 'te_ni_tab_not_running_tt', SelectLocalization( GetScriptedGui('te_window_seabed_tab_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), 'te_window_tab_seabed_tt', SelectLocalization( GetScriptedGui('te_window_seabed_tab_unlock_sgui').IsValid( GuiScope.SetRoot( Country.MakeScope ).End ), 'te_window_tab_seabed_met_tt', Concatenate( Localize( 'te_window_tab_seabed_locked_tt' ), GetScriptedGui('te_window_seabed_tab_unlock_sgui').IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).End ) ) ) ) ) )]"
 			}
-			blockoverride "fourth_button_click" {
+			blockoverride "cell_button_click" {
 				enabled = "[GetScriptedGui('te_window_seabed_tab_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"
 				onclick = "[GetVariableSystem.Set('te_ni_tab', 'seabed')]"
 			}
-			blockoverride "fourth_button_visibility" {
+			blockoverride "cell_button_visibility" {
 				using = te_ni_seabed_selected
 			}
-			blockoverride "fourth_button_visibility_checked" {
+			blockoverride "cell_button_visibility_checked" {
 				using = te_ni_seabed_unselected
 			}
-			blockoverride "fourth_button_selected" {
+			blockoverride "cell_button_selected" {
 				text = "te_window_tab_seabed"
 				fontsize = 14
 			}
-
-			### cultural_hegemony
-			blockoverride "fifth_button" {
+		}
+		### cultural_hegemony
+		te_tab_cell = {
+			blockoverride "cell_size" { size = { 105 44 } }
+			blockoverride "cell_shown" { visible = "[GetScriptedGui('te_society_ch_tab_unlock_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]" }
+			blockoverride "cell_input" { input_action = "tab_5" }
+			blockoverride "cell_button" {
 				text = "te_window_tab_cultural_hegemony"
 				fontsize = 14
 			}
-			blockoverride "fifth_button_tooltip" {
+			blockoverride "cell_button_tooltip" {
 				tooltip = "[SelectLocalization( And( Not( Country.IsLocalPlayer ), GetScriptedGui('te_society_ch_tab_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ) ), 'te_ni_tab_other_tt', SelectLocalization( Not( Country.IsLocalPlayer ), 'te_ni_tab_not_running_tt', SelectLocalization( GetScriptedGui('te_society_ch_tab_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), 'te_society_tab_ch_tt', SelectLocalization( GetScriptedGui('te_society_ch_tab_unlock_sgui').IsValid( GuiScope.SetRoot( Country.MakeScope ).End ), 'te_system_tab_met_tt', Concatenate( Localize( 'te_window_tab_cultural_hegemony_locked_tt' ), GetScriptedGui('te_society_ch_tab_unlock_sgui').IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).End ) ) ) ) ) )]"
 			}
-			blockoverride "fifth_button_click" {
+			blockoverride "cell_button_click" {
 				enabled = "[GetScriptedGui('te_society_ch_tab_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"
 				onclick = "[GetVariableSystem.Set('te_ni_tab', 'cultural_hegemony')]"
 			}
-			blockoverride "fifth_button_visibility" {
+			blockoverride "cell_button_visibility" {
 				using = te_ni_cultural_hegemony_selected
 			}
-			blockoverride "fifth_button_visibility_checked" {
+			blockoverride "cell_button_visibility_checked" {
 				using = te_ni_cultural_hegemony_unselected
 			}
-			blockoverride "fifth_button_selected" {
+			blockoverride "cell_button_selected" {
 				text = "te_window_tab_cultural_hegemony"
 				fontsize = 14
 			}
 		}
-		tab_buttons = {
-			minimumsize = { 435 -1 }
-			maximumsize = { 435 -1 }
-
-			### space_race
-			blockoverride "first_button" {
+		te_tab_divider = {}
+		te_tab_divider = {}
+		### space_race
+		te_tab_cell = {
+			blockoverride "cell_size" { size = { 105 44 } }
+			blockoverride "cell_shown" { visible = "[GetScriptedGui('te_window_space_race_tab_unlock_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]" }
+			blockoverride "cell_input" { input_action = "tab_1" }
+			blockoverride "cell_button" {
 				text = "te_window_tab_space_race"
 				fontsize = 14
 			}
-			blockoverride "first_button_tooltip" {
+			blockoverride "cell_button_tooltip" {
 				tooltip = "[SelectLocalization( And( Not( Country.IsLocalPlayer ), GetScriptedGui('te_window_space_race_tab_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ) ), 'te_ni_tab_other_tt', SelectLocalization( Not( Country.IsLocalPlayer ), 'te_ni_tab_not_running_tt', SelectLocalization( GetScriptedGui('te_window_space_race_tab_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), 'te_window_tab_space_race_tt', SelectLocalization( GetScriptedGui('te_window_space_race_tab_unlock_sgui').IsValid( GuiScope.SetRoot( Country.MakeScope ).End ), 'te_system_tab_met_tt', Concatenate( Localize( 'te_window_tab_space_race_locked_tt' ), GetScriptedGui('te_window_space_race_tab_unlock_sgui').IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).End ) ) ) ) ) )]"
 			}
-			blockoverride "first_button_click" {
+			blockoverride "cell_button_click" {
 				enabled = "[GetScriptedGui('te_window_space_race_tab_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"
 				onclick = "[GetVariableSystem.Set('te_ni_tab', 'space_race')]"
 			}
-			blockoverride "first_button_visibility" {
+			blockoverride "cell_button_visibility" {
 				using = te_ni_space_race_selected
 			}
-			blockoverride "first_button_visibility_checked" {
+			blockoverride "cell_button_visibility_checked" {
 				using = te_ni_space_race_unselected
 			}
-			blockoverride "first_button_selected" {
+			blockoverride "cell_button_selected" {
 				text = "te_window_tab_space_race"
 				fontsize = 14
 			}
-
-			### nuclear_weapons
-			blockoverride "second_button" {
+		}
+		### nuclear_weapons
+		te_tab_cell = {
+			blockoverride "cell_size" { size = { 105 44 } }
+			blockoverride "cell_shown" { visible = "[GetScriptedGui('te_military_nuclear_tab_unlock_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]" }
+			blockoverride "cell_input" { input_action = "tab_2" }
+			blockoverride "cell_button" {
 				text = "te_window_tab_nuclear_weapons"
 				fontsize = 14
 			}
-			blockoverride "second_button_tooltip" {
+			blockoverride "cell_button_tooltip" {
 				tooltip = "[SelectLocalization( And( Not( Country.IsLocalPlayer ), GetScriptedGui('te_ni_nuclear_tab_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ) ), 'te_ni_tab_other_tt', SelectLocalization( Not( Country.IsLocalPlayer ), 'te_ni_tab_not_public_tt', SelectLocalization( GetScriptedGui('te_military_nuclear_tab_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), 'te_military_tab_nuclear_tt', SelectLocalization( GetScriptedGui('te_military_nuclear_tab_unlock_sgui').IsValid( GuiScope.SetRoot( Country.MakeScope ).End ), 'te_system_tab_met_tt', Concatenate( Localize( 'te_window_tab_nuclear_weapons_locked_tt' ), GetScriptedGui('te_military_nuclear_tab_unlock_sgui').IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).End ) ) ) ) ) )]"
 			}
-			blockoverride "second_button_click" {
+			blockoverride "cell_button_click" {
 				enabled = "[Or( And( Country.IsLocalPlayer, GetScriptedGui('te_military_nuclear_tab_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ) ), And( Not( Country.IsLocalPlayer ), GetScriptedGui('te_ni_nuclear_tab_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ) ) )]"
 				onclick = "[GetVariableSystem.Set('te_ni_tab', 'nuclear_weapons')]"
 			}
-			blockoverride "second_button_visibility" {
+			blockoverride "cell_button_visibility" {
 				using = te_ni_nuclear_weapons_selected
 			}
-			blockoverride "second_button_visibility_checked" {
+			blockoverride "cell_button_visibility_checked" {
 				using = te_ni_nuclear_weapons_unselected
 			}
-			blockoverride "second_button_selected" {
+			blockoverride "cell_button_selected" {
 				text = "te_window_tab_nuclear_weapons"
 				fontsize = 14
 			}
-
-			### power_grids
-			blockoverride "third_button" {
+		}
+		### power_grids
+		te_tab_cell = {
+			blockoverride "cell_size" { size = { 105 44 } }
+			blockoverride "cell_input" { input_action = "tab_3" }
+			blockoverride "cell_button" {
 				text = "te_window_tab_power_grids"
 				fontsize = 14
 			}
-			blockoverride "third_button_tooltip" {
+			blockoverride "cell_button_tooltip" {
 				tooltip = "[SelectLocalization( And( Not( Country.IsLocalPlayer ), GetScriptedGui('te_window_power_grids_tab_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ) ), 'te_ni_tab_other_tt', SelectLocalization( Not( Country.IsLocalPlayer ), 'te_ni_tab_not_running_tt', SelectLocalization( GetScriptedGui('te_window_power_grids_tab_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), 'te_window_tab_power_grids_tt', SelectLocalization( GetScriptedGui('te_window_power_grids_tab_unlock_sgui').IsValid( GuiScope.SetRoot( Country.MakeScope ).End ), 'te_system_tab_met_tt', Concatenate( Localize( 'te_window_tab_power_grids_locked_tt' ), GetScriptedGui('te_window_power_grids_tab_unlock_sgui').IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).End ) ) ) ) ) )]"
 			}
-			blockoverride "third_button_click" {
+			blockoverride "cell_button_click" {
 				enabled = "[GetScriptedGui('te_window_power_grids_tab_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"
 				onclick = "[GetVariableSystem.Set('te_ni_tab', 'power_grids')]"
 			}
-			blockoverride "third_button_visibility" {
+			blockoverride "cell_button_visibility" {
 				using = te_ni_power_grids_selected
 			}
-			blockoverride "third_button_visibility_checked" {
+			blockoverride "cell_button_visibility_checked" {
 				using = te_ni_power_grids_unselected
 			}
-			blockoverride "third_button_selected" {
+			blockoverride "cell_button_selected" {
 				text = "te_window_tab_power_grids"
 				fontsize = 14
 			}
-
-			### private_actors
-			blockoverride "fourth_button" {
+		}
+		### private_actors
+		te_tab_cell = {
+			blockoverride "cell_size" { size = { 105 44 } }
+			blockoverride "cell_shown" { visible = "[GetScriptedGui('te_window_private_actors_tab_unlock_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]" }
+			blockoverride "cell_input" { input_action = "tab_4" }
+			blockoverride "cell_button" {
 				text = "te_window_tab_private_actors"
 				fontsize = 14
 			}
-			blockoverride "fourth_button_tooltip" {
+			blockoverride "cell_button_tooltip" {
 				tooltip = "[SelectLocalization( And( Not( Country.IsLocalPlayer ), GetScriptedGui('te_window_private_actors_tab_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ) ), 'te_ni_tab_other_tt', SelectLocalization( Not( Country.IsLocalPlayer ), 'te_ni_tab_not_running_tt', SelectLocalization( GetScriptedGui('te_window_private_actors_tab_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), 'te_window_tab_private_actors_tt', SelectLocalization( GetScriptedGui('te_window_private_actors_tab_unlock_sgui').IsValid( GuiScope.SetRoot( Country.MakeScope ).End ), 'te_system_tab_met_tt', Concatenate( Localize( 'te_window_tab_private_actors_locked_tt' ), GetScriptedGui('te_window_private_actors_tab_unlock_sgui').IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).End ) ) ) ) ) )]"
 			}
-			blockoverride "fourth_button_click" {
+			blockoverride "cell_button_click" {
 				enabled = "[GetScriptedGui('te_window_private_actors_tab_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"
 				onclick = "[GetVariableSystem.Set('te_ni_tab', 'private_actors')]"
 			}
-			blockoverride "fourth_button_visibility" {
+			blockoverride "cell_button_visibility" {
 				using = te_ni_private_actors_selected
 			}
-			blockoverride "fourth_button_visibility_checked" {
+			blockoverride "cell_button_visibility_checked" {
 				using = te_ni_private_actors_unselected
 			}
-			blockoverride "fourth_button_selected" {
+			blockoverride "cell_button_selected" {
 				text = "te_window_tab_private_actors"
 				fontsize = 14
 			}
 		}
+		te_tab_divider = {}
 		expand = {}
 	}
 
