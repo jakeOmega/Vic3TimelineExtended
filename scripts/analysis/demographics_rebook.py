@@ -33,7 +33,7 @@ import demographics_modifiers as DM
 import demographics_params as P
 import demographics_save_inputs as S
 
-STEP_VARS = ("te_dg_year", "te_dg_stepped", "te_dg_people", "te_dg_net_migration", "te_dg_inflow_years",
+STEP_VARS = ("te_dg_year", "te_dg_stepped", "te_dg_people", "te_dg_net_migration", "te_dg_land_net", "te_dg_inflow_years",
              "te_dg_sol", "te_dg_lit", "te_dg_urban_share", "te_dg_fjob_share", "te_dg_wtfr", "te_dg_agr_share",
              "te_dg_in_turm", "te_dg_rs_net", "te_dg_ref_share", "te_dg_fws_wk", "te_dg_low_share")
 BAND_VARS = tuple(f"te_dg_b{s}{b}" for s in "fm" for b in range(P.BANDS))
@@ -263,8 +263,9 @@ def walk(saves, booked=True):
 
 def booked_residual(v):
     """The residual a step booked by the residual's profile: its net migration less Internal Resettlement's known moves
-    (te_dg_rs_net, stored by a step that had them; demographics_resettle)."""
-    return v.get("te_dg_net_migration", 0.0) - v.get("te_dg_rs_net", 0.0)
+    (te_dg_rs_net, stored by a step that had them; demographics_resettle), and with the people who came or went with
+    land (te_dg_land_net, since 2026-12-22), whom the step books the same way."""
+    return v.get("te_dg_net_migration", 0.0) - v.get("te_dg_rs_net", 0.0) + v.get("te_dg_land_net", 0.0)
 
 
 def band_summary(rows):
