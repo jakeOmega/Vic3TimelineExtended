@@ -464,7 +464,7 @@ types te_pa_ca_types
 	type te_pa_ca_roster_panel = flowcontainer {
 		visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ov_rb_n'), '(CFixedPoint)0' )]"
 		direction = vertical
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
 
 		te_pa_panel = {
@@ -529,7 +529,7 @@ types te_pa_ca_types
 	type te_pa_ca_crim_roster_panel = flowcontainer {
 		visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ov_crim_n'), '(CFixedPoint)0' )]"
 		direction = vertical
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
 
 		te_pa_panel = {

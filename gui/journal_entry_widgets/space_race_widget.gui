@@ -1373,7 +1373,7 @@ types space_race_widget_types
 	### strip has it, since it reads JournalEntry (gotcha #35).
 	type te_sr_program_effects = flowcontainer {
 		using = te_own_country_only
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		direction = vertical
 		ignoreinvisible = yes
 
