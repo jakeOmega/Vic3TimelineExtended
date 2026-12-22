@@ -586,7 +586,7 @@ class DelegationHint(unittest.TestCase):
     def test_the_hint_names_the_condition_rather_than_promising_purchases(self):
         hint = TooltipNumbers.loc(self, 'banking_dash_mon_delegation_purchase_hint')
         self.assertTrue(hint.startswith(' The rate is on its floor and prices are falling'))
-        self.assertIn('whenever its rule asked for a lower rate than the floor allows', hint)
+        self.assertIn('whenever its rule asked for a still lower rate', hint)
         self.assertNotIn('\\n', hint)
         self.assertEqual(TooltipNumbers.loc(self, 'banking_dash_mon_delegation_purchase_hint_none'), '')
 

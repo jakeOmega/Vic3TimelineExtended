@@ -1314,7 +1314,7 @@ types te_demographics_widgets
 	### Deaths row has a figure (before it, the row's "At the next yearly census" says it).
 	type te_demog_sec_causes = flowcontainer {
 		direction = vertical
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
 		spacing = 2
 
@@ -1572,7 +1572,7 @@ types te_demographics_widgets
 	### a played country has one (te_demog_outline_ready_sgui): the census projects no AI country's people.
 	type te_demog_sec_pyramid = flowcontainer {
 		direction = vertical
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
 		spacing = 2
 
@@ -2734,7 +2734,7 @@ types te_demographics_widgets
 	### (te_demog_gini_ready_sgui) and shows a dash until the country has a Gini.
 	type te_demog_sec_wealth = flowcontainer {
 		direction = vertical
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
 		spacing = 2
 
@@ -3108,7 +3108,7 @@ types te_demographics_widgets
 	### three states the game's city ranking puts first, each counted as one city.
 	type te_demog_sec_places = flowcontainer {
 		direction = vertical
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
 		spacing = 2
 
@@ -3273,7 +3273,7 @@ types te_demographics_widgets
 	### under the rows (rule 6) and shows only while there are more than ten (te_demog_states_more_sgui).
 	type te_demog_sec_states = flowcontainer {
 		direction = vertical
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
 		spacing = 2
 
@@ -3473,7 +3473,7 @@ types te_demographics_widgets
 	### as te_history_chart's 96 px frame holds them, so the bars and their labels keep their places.
 	type te_demog_sec_history = flowcontainer {
 		direction = vertical
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
 		spacing = 2
 
@@ -3746,7 +3746,7 @@ types te_demographics_widgets
 
 	type te_demog_sec_family = flowcontainer {
 		direction = vertical
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
 		spacing = 2
 
@@ -4279,7 +4279,7 @@ types te_demographics_widgets
 	### cell: "84 (Linked to Average)" is the longest, 22 characters, about 190 in the medium font.
 	type te_demog_sec_work = flowcontainer {
 		direction = vertical
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
 		spacing = 2
 
@@ -4475,7 +4475,7 @@ types te_demographics_widgets
 	### ("100% of people", 14).
 	type te_demog_sec_longevity = flowcontainer {
 		direction = vertical
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
 		spacing = 2
 		visible = "[GetScriptedGui('te_demog_lx_ready_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"
@@ -7262,7 +7262,7 @@ types te_demographics_widgets
 	### Help page, not here (owner, 2026-12-22).
 	type te_demog_sec_skills = flowcontainer {
 		direction = vertical
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
 		spacing = 2
 

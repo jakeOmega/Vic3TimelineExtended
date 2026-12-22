@@ -2215,6 +2215,21 @@ decol_iw_allied_arms_modifier = {
 	unit_defense_mult = 0.05
 }
 
+# A subject that turned on its overlord while fighting beside it
+# (decolonization_events.90): fighting for itself, or asking the overlord's
+# rivals for help.
+decol_backstab_resolve_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	unit_morale_loss_mult = -0.1
+	building_training_rate_mult = 0.25
+}
+
+decol_backstab_appeal_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_influence_add = 50
+	country_authority_cost_add = 50
+}
+
 # The home front: one year of war's worth, multiplied by the years of every war
 # we are fighting summed, up to five (decol_iw_home_front_mult).
 decol_iw_home_front_modifier = {
@@ -7660,6 +7675,13 @@ nuclear_event_prestige = {
 }
 
 # Covert warfare: target hardens defenses after detecting an operation
+# Our methods read out at the United Nations (covert_un_case_bring, #802).
+covert_sources_revealed_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_negative.dds
+	country_covert_defense_ideological_add = -10
+	country_covert_defense_economic_add = -10
+	country_covert_defense_military_add = -10
+}
 covert_op_heightened_vigilance_modifier = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
 	country_covert_defense_ideological_add = 25

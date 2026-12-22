@@ -31,8 +31,9 @@ lender_of_last_resort = {
 	max_target_involvement = 1000
 	target_involvement_applies_to = target_country
 
+	# No show_in_lens: the engine refuses an article with required_inputs in
+	# the map lens (logs an error and drops it).
 	flags = {
-		show_in_lens
 		can_be_renegotiated
 		giftable
 		friendly
@@ -40,6 +41,22 @@ lender_of_last_resort = {
 
 	maintenance_paid_by = source_country
 	usage_limit = once_per_treaty
+
+	# Negotiated amount (#544): the cover, 25 to 100 percent of the full
+	# guarantee (100, the old fixed one). The ward's premium relief, the
+	# guarantor's share of the risk, what honoring a call costs and the softer
+	# panic all scale with it (te_mon_lolr_cover_share, from the ward's
+	# te_mon_lolr_cover_pct, which the monthly discovery copies from the
+	# article). What refusing a call costs does not.
+	required_inputs = {
+		quantity
+	}
+	quantity_min_value = {
+		value = te_mon_lolr_cover_pct_min
+	}
+	quantity_max_value = {
+		value = 100
+	}
 
 	# [6c] ...and the receivership (114): two names behind one debt are not two
 	# rescues. Declared in both files.
@@ -70,13 +87,6 @@ lender_of_last_resort = {
 	# ward gain leverage over its guarantor. The WARD is the target.
 	target_modifier = {
 		country_treaty_leverage_generation_add = 300
-	}
-
-	# Lens (1.15 show_in_lens flag): the world-wide half of `visible`, so the
-	# article leaves the lens when its system is off. The rest of `visible`
-	# reads the viewer as the source, which the lens viewer need not be.
-	show_in_lens = {
-		te_mon_full_system = yes
 	}
 
 	# The whole phase-5 toolkit is part of the monetary layer, so the
@@ -216,6 +226,9 @@ lender_of_last_resort = {
 	ai = {
 		treaty_categories = { economy }
 		article_ai_usage = { offer request }
+		quantity_input_value = {
+			value = 100
+		}
 
 		evaluation_chance = {
 			value = 0.01
@@ -288,6 +301,8 @@ lender_of_last_resort = {
 						}
 						max = 1
 						multiply = -40
+						# A thinner guarantee risks less (#544).
+						multiply = te_ta_draft_lolr_cover_share
 					}
 				}
 				# ...and a recipient already deep in debt is a call waiting to happen.
@@ -299,6 +314,7 @@ lender_of_last_resort = {
 							value = scope:target_country.scaled_debt
 							multiply = -40
 							min = -60
+							multiply = te_ta_draft_lolr_cover_share
 						}
 					}
 				}
@@ -353,6 +369,7 @@ lender_of_last_resort = {
 					add = {
 						desc = "te_ai_backstop_wanted"
 						value = 30
+						multiply = te_ta_draft_lolr_cover_share
 					}
 				}
 			}

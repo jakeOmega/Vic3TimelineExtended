@@ -88,7 +88,9 @@ graph template, `TOOLTIP_TEMPLATES` in the generator, on its amount as the
 Overview does. Every other leaf has a line of its own (`ROW_TOOLTIPS`), a
 group says it includes the rows below, and an institution gives its level and
 share of the institution pool, whose figures are on the Administration group's
-row once. The rules are stated once, as subheaded notes (`HOW_TOPICS`, drawn by
+row once. Other Expenses is what the engine's total holds beyond the rows; its
+hover adds a line while `GetWelfarePaymentsExpenses` reads 0, since in one game
+that figure read 0 in a week whose total held the payments (#2012, cause unknown). The rules are stated once, as subheaded notes (`HOW_TOPICS`, drawn by
 `te_budget_breakdown_help_body` in `gui/te_budget_breakdown.gui`) on the Help
 page (`te_budget_breakdown_help_popup`, 2026-11-02), which the "?" in the
 tab's header opens: the tab mounts `te_budget_breakdown_tab_body`, a frame with

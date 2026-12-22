@@ -2,7 +2,7 @@
 
 The description for the Workshop as of 1.8.0 (2026-12-20). Its text is 1.3.2's (2026-11-14, rewritten around six images) with Victoria 3 1.15.3 in its first line, the Map Room's 106 maps (97 at 1.7.0, when the seven that show only with Private Actors on were left out because the rule was off by default; 1.8.0 turns it on and adds two more, Leading Firms and Locals by Stage; counted from `te_journal_map_picks_generated.txt`, 105 picks at 1.7.0 against 93 at 1.6.0), a line under "More ways to shape your country" for Private Actors (a game rule since 1.5.0, off by default and marked experimental until 1.8.0 turned it on and dropped the label; at 1.6.0 its second sentence names the radical and national movements' organizations beside the Union, and at 1.7.0 a third names regional blocs and criminal networks), Simplified Chinese (1.7.0) and Japanese (1.8.0) in the languages line and the seven links at the 1.8.0 tag. What changed from 1.3.1's text is at the end, and that text is in git history at the 1.3.1 tag. Paste the contents of the fenced block below into the Steam Workshop description field. Steam Workshop renders BBCode, not Markdown.
 
-- **Length.** Steam caps a description at 8,000 characters. This one is 5,337 characters, so about 2,660 are free. Measure after an edit: `python3 -c "import sys;t=open(sys.argv[1],encoding='utf-8').read().strip();print(len(t),len(t.encode()),len(t)+t.count(chr(10)))" <file>`.
+- **Length.** Steam caps a description at 8,000 characters. This one is 5,449 characters, so about 2,550 are free. Measure after an edit: `python3 -c "import sys;t=open(sys.argv[1],encoding='utf-8').read().strip();print(len(t),len(t.encode()),len(t)+t.count(chr(10)))" <file>`.
 - **Player guide link and image links.** Point all seven at the release's tag (`/tree/<version>/docs/player_guide/README.md` and `raw.githubusercontent.com/.../<version>/docs/workshop/<image>.jpg`), not `main`, so they show the guide and the images that shipped. They resolve only once the tag is pushed, so tag before pasting. See `docs/guides/release_checklist.md`.
 
 ## Images in the description
@@ -62,6 +62,8 @@ Legislate minority rights, inheritance, privacy, internet governance, genetic mo
 [h1]Compatibility[/h1]
 
 The mod changes vanilla ideologies, production methods, state-region data, and several interface panels, so mods editing the same content may conflict. Load this mod [b]last[/b]. Major systems can be switched off at game setup, but the baseline technologies, laws, and buildings remain.
+
+With [b]Kuromi's AI[/b], AI countries subsidize railways, ports and power plants by that mod's rules, not this one's.
 
 [h1]Feedback and AI-generated content[/h1]
 

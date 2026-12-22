@@ -1900,7 +1900,7 @@ cultural_hegemony.16 = {
 		# Externally imposed reforms should not immediately retrigger the generic
 		# radical-law backlash event chain during the same adoption window.
 		set_variable = { name = ch_hegemonic_law_backlash_immunity days = normal_modifier_time }
-		te_enact_law_checked = { LAW = scope:ch_pressure_law_type }
+		te_enact_law_checked = { LAW = scope:ch_pressure_law_type AS = te_enact_law }
 		je:je_cultural_hegemony ?= { add_modifier = {
 				name = ch_hegemonic_law_adopted
 				days = normal_modifier_time
@@ -2275,7 +2275,7 @@ cultural_hegemony.19 = {
 	duration = 3
 	cooldown = { days = normal_modifier_time }
 
-	trigger = { # REVIEWED 2026-11-13 (delayed_trigger): cancels: queued only for a country whose census is the leader's previous model just after the leader changed model; cancels if the change is undone within the fortnight
+	trigger = { # REVIEWED 2026-11-13 (delayed_trigger): cancels: queued only for a country whose census is the leader's previous model just after the leader changed model; cancels if the change is undone within the fortnight [2 calls]
 		has_journal_entry = je_cultural_hegemony
 		has_variable = ch_model_census
 		has_global_variable = ch_rank_1_ideology_prev
@@ -2355,7 +2355,7 @@ cultural_hegemony.20 = {
 	duration = 3
 	cooldown = { days = normal_modifier_time }
 
-	trigger = { # REVIEWED 2026-11-13 (delayed_trigger): cancels: ch_domino_source is set just before the call, on a country whose census differs from the leader's model; cancels if it switches within the fortnight
+	trigger = { # REVIEWED 2026-11-13 (delayed_trigger): cancels: ch_domino_source is set just before the call, on a country whose census differs from the leader's model; cancels if it switches within the fortnight [2 calls]
 		has_journal_entry = je_cultural_hegemony
 		has_variable = ch_domino_source
 		exists = var:ch_domino_source

@@ -695,15 +695,26 @@ te_pa_cc_check = {
 				else = {
 					clear_saved_scope = te_pa_cn_bhost
 				}
+				# The firm printed as its type's number (te_pa_g_type), in its home's scope: a debug_log can't read a saved
+				# company's name (#2315).
+				set_global_variable = { name = te_pa_sc_cc_type value = 0 }
+				if = {
+					limit = { scope:te_pa_sc_cc_firm = { has_variable = te_pa_g_type } }
+					set_global_variable = { name = te_pa_sc_cc_type value = scope:te_pa_sc_cc_firm.var:te_pa_g_type }
+				}
 				if = {
 					limit = {
 						global_var:te_pa_sc_cc_named ?= 1
 						global_var:te_pa_sc_cc_other ?= 0
 					}
-					debug_log = "TE_SELF_CHECK OK cc_names_firm input=1 named=1 other=0 host=[SCOPE.sCountry('te_pa_sc_cc_host').GetNameNoFormatting] home=[SCOPE.sCountry('te_pa_home').GetNameNoFormatting] firm=[SCOPE.sCompany('te_pa_sc_cc_firm').GetNameNoFormatting] (a Corporate Concessions article in force names a firm of the home with a record; te_pa_cn_b_cc holds for that firm and not for another country's company, so input_company resolves in an article scope and basis 4 licenses the named firm alone) date=[TimeKeeper.GetCurrentDate.GetString]"
+					scope:te_pa_home = {
+						debug_log = "TE_SELF_CHECK OK cc_names_firm input=1 named=1 other=0 host=[SCOPE.sCountry('te_pa_sc_cc_host').GetNameNoFormatting] home=[THIS.GetCountry.GetTagName] type=[GetGlobalVariable('te_pa_sc_cc_type').GetValue|0] (a Corporate Concessions article in force names a firm of the home with a record; te_pa_cn_b_cc holds for that firm and not for another country's company, so input_company resolves in an article scope and basis 4 licenses the named firm alone) date=[TimeKeeper.GetCurrentDate.GetString]"
+					}
 				}
 				else = {
-					debug_log = "TE_SELF_CHECK BROKEN cc_names_firm input=1 named=[GetGlobalVariable('te_pa_sc_cc_named').GetValue|0] other=[GetGlobalVariable('te_pa_sc_cc_other').GetValue|0] host=[SCOPE.sCountry('te_pa_sc_cc_host').GetNameNoFormatting] home=[SCOPE.sCountry('te_pa_home').GetNameNoFormatting] firm=[SCOPE.sCompany('te_pa_sc_cc_firm').GetNameNoFormatting] (a Corporate Concessions article in force names a firm of the home with a record, and te_pa_cn_b_cc read wrong: named=0, the input_company comparison failed for the named firm; other=1, it held for another country's company. Fallback: a scripted button on the host's Abroad section granting a named foreign firm the right, read as basis 4; docs/testing/private-actors-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
+					scope:te_pa_home = {
+						debug_log = "TE_SELF_CHECK BROKEN cc_names_firm input=1 named=[GetGlobalVariable('te_pa_sc_cc_named').GetValue|0] other=[GetGlobalVariable('te_pa_sc_cc_other').GetValue|0] host=[SCOPE.sCountry('te_pa_sc_cc_host').GetNameNoFormatting] home=[THIS.GetCountry.GetTagName] type=[GetGlobalVariable('te_pa_sc_cc_type').GetValue|0] (a Corporate Concessions article in force names a firm of the home with a record, and te_pa_cn_b_cc read wrong: named=0, the input_company comparison failed for the named firm; other=1, it held for another country's company. Fallback: a scripted button on the host's Abroad section granting a named foreign firm the right, read as basis 4; docs/testing/private-actors-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
+					}
 				}
 				te_pa_debug_cc_done = yes
 			}
@@ -723,6 +734,10 @@ te_pa_debug_cc_done = {
 	if = {
 		limit = { has_global_variable = te_pa_sc_cc_other }
 		remove_global_variable = te_pa_sc_cc_other
+	}
+	if = {
+		limit = { has_global_variable = te_pa_sc_cc_type }
+		remove_global_variable = te_pa_sc_cc_type
 	}
 }
 
