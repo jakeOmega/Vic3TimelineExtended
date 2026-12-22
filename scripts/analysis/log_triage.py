@@ -668,7 +668,7 @@ def drift(lines: list[Line], registries: Registries) -> list[str]:
         e = line.entry
         if e.vanilla_bug_ref is not None or e.source in registered or e.source_file not in by_file:
             continue
-        message = glr._normalize_for_signature_match(e.message)
+        message = glr._signature_haystack(e.message)
         for anchor, ref in by_file[e.source_file]:
             if ref.signatures and any(
                     glr._normalize_for_signature_match(s) in message for s in ref.signatures):

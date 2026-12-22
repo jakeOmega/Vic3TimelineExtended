@@ -1424,5 +1424,23 @@ class FixtureTest(unittest.TestCase):
                          "vanilla changed: replace the fixture and run scripts/generators/gen_nation_tab.py")
 
 
+
+class EconomyAtZeroTest(unittest.TestCase):
+    """At 0 the overview's Construction cell says Base cost, so the Economy section leaves the row out, and shows
+    only while it holds something (#2041)."""
+
+    def test_the_zero_row_and_the_empty_section_go(self):
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "gui", "te_nation_tab.gui"),
+                  encoding="utf-8-sig") as f:
+            text = f.read()
+        body = text[text.index("type te_nation_section_economy = "):]
+        body = body[:body.index("\n\t}\n")]
+        cost = "GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_nation_construction_cost'), '(CFixedPoint)0' )"
+        root, row = [ln.strip() for ln in body.split("\n") if "te_nation_construction_cost" in ln]
+        self.assertEqual(row, f'visible = "[{cost}]"')
+        for value in ("te_nation_construction_cost", "te_nation_private_construction", "te_nation_types_economy_count"):
+            self.assertIn(f"ScriptValue('{value}')", root)
+
+
 if __name__ == "__main__":
     unittest.main()

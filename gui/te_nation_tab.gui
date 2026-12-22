@@ -550,7 +550,10 @@ types te_nation_widget_types
 	### the type rows (production, taxes and minting, investment and credit,
 	### trade).
 	### ----------------------------------------------------------------------
+	### The cost row goes at 0, which the overview's Construction cell already
+	### says (#2041), and the section with it while it holds nothing else.
 	type te_nation_section_economy = flowcontainer {
+		visible = "[Or( Or( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_nation_construction_cost'), '(CFixedPoint)0' ), GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_nation_private_construction'), '(CFixedPoint)0' ) ), GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_nation_types_economy_count'), '(CFixedPoint)0' ) )]"
 		direction = vertical
 		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
@@ -562,6 +565,7 @@ types te_nation_widget_types
 		}
 		te_nation_panel = {
 			te_nation_row = {
+				visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_nation_construction_cost'), '(CFixedPoint)0' )]"
 				text = "te_nation_construction_row"
 				tooltip = "te_nation_construction_row_tt"
 			}
