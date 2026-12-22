@@ -368,5 +368,104 @@ class ModTests(unittest.TestCase):
         self.assertIn("# Delayed events with a trigger", report)
 
 
+def _one(calls: str, trigger: str, comment: str = "", extra: dict | None = None):
+    """The one target of a small mod: `t.1` with `trigger`, queued by `calls`."""
+    files = {
+        "events/t_events.txt": "namespace = t\nt.1 = {\n\ttype = country_event\n\thidden = yes\n"
+                               f"\ttrigger = {{ {trigger} }}{comment}\n\timmediate = {{ }}\n}}\n",
+        "common/scripted_effects/t.txt": calls,
+    }
+    files.update(extra or {})
+    result = audit(mod_path=_mod(files))
+    return next(t for t in result.targets if t.event == "t.1")
+
+
+QUEUE = "trigger_event = { id = t.1 days = 3 }"
+
+
+class ReviewedCallsTests(unittest.TestCase):
+    """#1772: a review speaks for the calls it read, and says how many."""
+
+    TAG = " # REVIEWED 2026-12-22 (delayed_trigger): set by its callers"
+
+    def test_a_second_call_makes_a_plain_review_stale(self):
+        one, two = f"a = {{ {QUEUE} }}\n", f"a = {{ {QUEUE} }}\nb = {{\n\t{QUEUE}\n}}\n"
+        self.assertEqual(_one(one, "is_at_war = yes", self.TAG).cls, "reviewed")
+        self.assertEqual(_one(two, "is_at_war = yes", self.TAG).cls, "recount")
+        self.assertEqual(_one(two, "is_at_war = yes", self.TAG + " [2 calls]").cls, "reviewed")
+
+    def test_a_call_gone_does_too(self):
+        t = _one(f"a = {{ {QUEUE} }}\n", "is_at_war = yes", self.TAG + " [2 calls]")
+        self.assertEqual((t.cls, t.reviewed_calls), ("recount", 2))
+
+
+class SameBlockTests(unittest.TestCase):
+    """The blind spots of #1772's part 1."""
+
+    def reason(self, calls, trigger, extra=None):
+        return "; ".join(c.reason for c in _one(calls, trigger, extra=extra).calls)
+
+    def test_a_modifier_test_inside_an_or_a_scope_or_a_scripted_trigger(self):
+        calls = f"a = {{ add_modifier = {{ name = m }} {QUEUE} }}\n"
+        for trigger in ("OR = { has_modifier = m is_at_war = yes }", "owner = { has_modifier = m }", "holds_m = yes",
+                        "NOT = { lacks_m = yes }"):
+            with self.subTest(trigger=trigger):
+                self.assertIn("modifier_same_block", self.reason(calls, trigger, {
+                    "common/scripted_triggers/t.txt": "holds_m = { has_modifier = m }\n"
+                                                      "lacks_m = { NOT = { has_modifier = m } }\n"}))
+
+    def test_the_polarity_counts(self):
+        added = f"a = {{ add_modifier = {{ name = m }} {QUEUE} }}\n"
+        removed = f"a = {{ remove_modifier = m {QUEUE} }}\n"
+        self.assertEqual(self.reason(added, "NOT = { has_modifier = m }"), "")
+        self.assertEqual(self.reason(removed, "has_modifier = m"), "")
+        self.assertIn("is removed", self.reason(removed, "NOR = { is_at_war = yes has_modifier = m }"))
+
+    def test_an_amendment_or_an_entry_added_before_the_call(self):
+        self.assertIn("unmeasured_same_block", self.reason(
+            f"a = {{ add_amendment = {{ type = am }} {QUEUE} }}\n", "has_amendment = am"))
+        self.assertIn("unmeasured_same_block", self.reason(
+            f"a = {{ add_journal_entry = {{ type = je_x }} {QUEUE} }}\n", "has_journal_entry = je_x"))
+
+    def test_a_list_or_variable_written_after_the_call(self):
+        late = f"a = {{ {QUEUE} add_to_variable_list = {{ name = l target = ROOT }} set_variable = v }}\n"
+        early = f"a = {{ add_to_variable_list = {{ name = l target = ROOT }} {QUEUE} }}\n"
+        self.assertIn("set_after_call", self.reason(late, "has_variable_list = l"))
+        self.assertIn("set_after_call", self.reason(late, "any_in_list = { variable = l always = yes }"))
+        self.assertIn("set_after_call", self.reason(late, "has_variable = v"))
+        self.assertEqual(self.reason(late, "NOT = { has_variable = v }"), "")
+        self.assertEqual(self.reason(early, "has_variable_list = l"), "")
+
+    def test_another_option_after_the_call_is_no_later_write(self):
+        t = _one("", "has_variable = v", extra={"events/u_events.txt": "namespace = u\nu.1 = {\n\ttype = country_event\n"
+                 f"\toption = {{\n\t\t{QUEUE}\n\t}}\n\toption = {{\n\t\tset_variable = v\n\t}}\n}}\n"})
+        self.assertEqual(t.calls[0].reason, "")
+
+    def test_a_law_hook_through_a_scripted_effect(self):
+        extra = {"common/on_actions/t.txt": "on_law_activated = { on_actions = { hook } }\nhook = { effect = { outer = yes } }\n",
+                 "common/scripted_triggers/t.txt": "lags = { modifier:country_x_bool = yes }\n"}
+        calls = f"outer = {{ inner = yes }}\ninner = {{ {QUEUE} }}\nother = {{ always = yes }}\n"
+        self.assertIn("law_lag", self.reason(calls, "lags = yes", extra))
+        extra["common/on_actions/t.txt"] = "on_monthly_pulse_country = { effect = { outer = yes } }\n"
+        self.assertEqual(self.reason(calls, "lags = yes", extra), "")
+
+
+class HelperDelayTests(unittest.TestCase):
+    """A site whose delay is `$DAYS$` counts unless every caller passes 0."""
+
+    HELPER = "send = { trigger_event = { id = t.1 days = $DAYS$ } }\n"
+
+    def listed(self, callers):
+        try:
+            _one(self.HELPER + callers, "is_at_war = yes")
+            return True
+        except StopIteration:
+            return False
+
+    def test_one_caller_with_a_delay_keeps_the_site(self):
+        self.assertTrue(self.listed("a = { send = { DAYS = 0 } }\nb = { send = { DAYS = 4 } }\n"))
+        self.assertFalse(self.listed("a = { send = { DAYS = 0 } }\n"))
+
+
 if __name__ == "__main__":
     unittest.main()
