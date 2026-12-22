@@ -81,7 +81,7 @@ class ResidenceAmendmentTests(unittest.TestCase):
         petition = _entry("common/scripted_triggers/amendment_petition_triggers.txt",
                           "te_ap_law_ok_naturalization_by_residence")
         self.assertEqual(set(re.findall(r"has_law = law_type:(\w+)", petition)), allowed)
-        debate = _entry("events/extra_law_events.txt", r"extra_law_events\.93")
+        debate = _entry("events/extra_law_events.txt", r"extra_law_events\.94")
         self.assertEqual(set(re.findall(r"is_enacting_law = law_type:(\w+)", debate)), allowed)
 
 

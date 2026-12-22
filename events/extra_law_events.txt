@@ -8442,19 +8442,19 @@ extra_law_events.92 = {
 }
 
 # ======================================================================
-#  93 – Five Years at the Same Address  (Citizenship – Amendment)
+#  94 – Five Years at the Same Address  (Citizenship – Amendment)
 #  The scripted way in for amendment_naturalization_by_residence: the
 #  Intelligentsia (or the Trade Unions) ask that the new citizenship law
 #  count years of residence. The trigger names the amendment's
 #  allowed_laws. Pooled in on_law_checkpoint_debate.
 # ======================================================================
-extra_law_events.93 = {
+extra_law_events.94 = {
 	type = country_event
 	placement = root
 
-	title = extra_law_events.93.t
-	desc = extra_law_events.93.d
-	flavor = extra_law_events.93.f
+	title = extra_law_events.94.t
+	desc = extra_law_events.94.d
+	flavor = extra_law_events.94.f
 
 	category = enactment
 
@@ -8507,7 +8507,7 @@ extra_law_events.93 = {
 	}
 
 	option = { # Count the years
-		name = extra_law_events.93.a
+		name = extra_law_events.94.a
 		trigger = { exists = scope:residence_ig }
 		currently_enacting_law = {
 			add_amendment = {
@@ -8526,7 +8526,7 @@ extra_law_events.93 = {
 	}
 
 	option = { # Residence proves nothing
-		name = extra_law_events.93.b
+		name = extra_law_events.94.b
 		default_option = yes
 		add_enactment_modifier = {
 			name = amendment_purist_modifier

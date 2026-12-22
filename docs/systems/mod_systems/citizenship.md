@@ -22,7 +22,7 @@ A pop's acceptance is the sum of its culture lines (the citizenship law) and its
 
 - **Rule:** `state_yearly_cultural_acceptance_add = 1` on Cultural, Assimilatory or Universal Citizenship. `state_yearly_cultural_acceptance_add_on_action` pays it monthly beside the engine's own decay of a new community's delta (a point a year), so 40 points close in about 20 years. It changes nothing for a culture with no delta.
 - **Not on** the laws that decide by blood, race or faith.
-- **Ways in:** `extra_law_events.93` in the debate pool; petition `amendment_petition_events.29` (`amendments.md`).
+- **Ways in:** `extra_law_events.94` in the debate pool; petition `amendment_petition_events.30` (`amendments.md`).
 
 ## What Reads a Citizenship Law
 

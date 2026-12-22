@@ -2829,17 +2829,17 @@ amendment_petition_events.28 = {
 }
 
 # ======================================================================
-#  29 – The Years They Have Lived Here  (Naturalization by Residence)
+#  30 – The Years They Have Lived Here  (Naturalization by Residence)
 #  A foreign community still kept at a distance; the Intelligentsia or the
 #  Trade Unions ask that years of residence count.
 # ======================================================================
-amendment_petition_events.29 = {
+amendment_petition_events.30 = {
 	type = country_event
 	placement = root
 
-	title = amendment_petition_events.29.t
-	desc = amendment_petition_events.29.d
-	flavor = amendment_petition_events.29.f
+	title = amendment_petition_events.30.t
+	desc = amendment_petition_events.30.d
+	flavor = amendment_petition_events.30.f
 
 	event_image = { video = "unspecific_politicians_arguing" }
 
@@ -2878,7 +2878,7 @@ amendment_petition_events.29 = {
 	}
 
 	option = { # Residence makes a citizen
-		name = amendment_petition_events.29.a
+		name = amendment_petition_events.30.a
 		scope:petition_law = {
 			add_amendment = {
 				type = amendment_naturalization_by_residence
@@ -2907,7 +2907,7 @@ amendment_petition_events.29 = {
 	}
 
 	option = { # The law stands as it is
-		name = amendment_petition_events.29.b
+		name = amendment_petition_events.30.b
 		default_option = yes
 		scope:petition_sponsor_ig = {
 			add_modifier = { name = ig_approval_negative_modifier days = normal_modifier_time is_decaying = yes }
