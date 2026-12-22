@@ -6393,7 +6393,7 @@ decolonization_events.75 = {
 				decol_record_chosen_release = yes
 			}
 		}
-		te_enact_law_checked = { LAW = law_type:law_universal_suffrage }
+		te_enact_law_checked = { LAW = law_type:law_universal_suffrage AS = te_enact_law }
 		if = {
 			limit = {
 				NOR = {
@@ -6401,7 +6401,7 @@ decolonization_events.75 = {
 					has_law = law_type:law_parliamentary_republic
 				}
 			}
-			te_enact_law_checked = { LAW = law_type:law_parliamentary_republic }
+			te_enact_law_checked = { LAW = law_type:law_parliamentary_republic AS = te_enact_law_2 }
 		}
 		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
 		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
@@ -6431,7 +6431,7 @@ decolonization_events.75 = {
 		ai_chance = { base = 3 }
 		if = {
 			limit = { has_law = law_type:law_parliamentary_republic }
-			te_enact_law_checked = { LAW = law_type:law_presidential_republic }
+			te_enact_law_checked = { LAW = law_type:law_presidential_republic AS = te_enact_law }
 		}
 		add_modifier = {
 			name = decol_iw_general_mandate_modifier

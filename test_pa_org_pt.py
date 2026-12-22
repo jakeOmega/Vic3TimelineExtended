@@ -1109,8 +1109,8 @@ class NoticeNameTest(unittest.TestCase):
     KEYS = (("notification_te_pa_org_pt_declared_desc", LOC_NOTES), ("notification_te_pa_org_pl_broken_desc", LOC_NOTES),
             ("notification_te_pa_org_sabotage_known_desc", LOC_NOTES),
             ("notification_te_pa_org_assn_known_desc", LOC_NOTES),
-            ("notification_te_pa_org_assn_failed_desc", LOC_NOTES), ("alert_te_pa_org_pt_due_desc", LOC_NOTES),
-            ("alert_te_pa_org_pt_pending_desc", LOC_NOTES), ("te_pa_org.5.d_demand", LOC_EVENTS),
+            ("notification_te_pa_org_assn_failed_desc", LOC_NOTES), ("te_pa_alert_org_pt_due_live", LOC_MISC),
+            ("te_pa_alert_org_pt_pending_live", LOC_MISC), ("te_pa_org.5.d_demand", LOC_EVENTS),
             ("te_pa_org.5.d_demand_mil", LOC_EVENTS), ("te_pa_org.5.d_recog", LOC_EVENTS),
             ("te_pa_org.5.d_terms", LOC_EVENTS), ("te_pa_org.5.d_terms_law", LOC_EVENTS), ("te_pa_org.10.d", LOC_EVENTS),
             ("te_pa_org.11.d", LOC_EVENTS))

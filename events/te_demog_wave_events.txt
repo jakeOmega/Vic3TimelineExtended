@@ -984,7 +984,7 @@ te_demog_wave.11 = {
 			}
 			cancel_enactment = yes
 		}
-		te_enact_law_checked = { LAW = law_type:law_public_health_insurance }
+		te_enact_law_checked = { LAW = law_type:law_public_health_insurance AS = te_enact_law }
 		ai_chance = {
 			base = 1
 		}
@@ -1009,7 +1009,7 @@ te_demog_wave.11 = {
 			}
 			cancel_enactment = yes
 		}
-		te_enact_law_checked = { LAW = law_type:law_private_health_insurance }
+		te_enact_law_checked = { LAW = law_type:law_private_health_insurance AS = te_enact_law }
 		ai_chance = {
 			base = 1
 		}

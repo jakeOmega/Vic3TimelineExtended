@@ -282,6 +282,36 @@ class TabsWhoseContentReadsThePlayer(unittest.TestCase):
                                         f"button needs {OBSERVER} first in an And: {value[:120]}")
 
 
+class TheTaxCodesGateOnVanillasOwnControls(unittest.TestCase):
+    """The tax and tariff buttons, vanilla's own, are greyed through te_tax_native_*_sgui, rooted on the player. An
+    observer sees them: the budget panel logged about 900 lines a second (#2429). Every `enabled` tests the observer
+    first in its And; a tooltip's read, which picks the Tax Code's reason, takes the double negative, so an observer
+    reads the gate as open and gets vanilla's text (an And skips its second argument; whether Or does isn't seen)."""
+
+    READ = re.compile(r"GetScriptedGui\('te_tax_native_\w+'\)\.IsValid\( GuiScope\.SetRoot\( GetPlayer\.MakeScope \)\.End \)")
+    COUNTS = {"budget_panel.gui": 40, "add_consumption_tax_menu.gui": 1, "goods_panel.gui": 2,
+              "right_click_menu.gui": 8, "te_bulk_tariff_widgets.gui": 14}
+
+    def test_every_read_is_behind_the_observer_test(self):
+        found = {}
+        for dirpath, _, files in os.walk(GUI):
+            for fname in files:
+                if not fname.endswith(".gui"):
+                    continue
+                rel = os.path.relpath(os.path.join(dirpath, fname), GUI).replace(os.sep, "/")
+                for number, line in enumerate(_read(rel).split("\n"), 1):
+                    if not self.READ.search(line):
+                        continue
+                    found[rel] = found.get(rel, 0) + 1
+                    with self.subTest(at=f"gui/{rel}:{number}"):
+                        if line.strip().startswith("enabled = "):
+                            self.assertTrue(line.strip().startswith(f'enabled = "[And( {OBSERVER}, '))
+                        else:
+                            bare = self.READ.sub("GATE", line)
+                            self.assertNotIn("GATE", bare.replace(f"Not( And( {OBSERVER}, Not( GATE ) ) )", ""))
+        self.assertEqual(found, self.COUNTS)
+
+
 class PowerBlocRequestToJoinIsHiddenFromAnObserver(unittest.TestCase):
     """The power bloc panel (the mod's copy of vanilla's) draws a Request to
     Join button whose acceptance icon reads join_power_bloc's AI score for

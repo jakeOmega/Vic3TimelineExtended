@@ -1362,13 +1362,11 @@ te_mon_credibility_c_own = {
 		}
 		add = var:te_mon_mandate_cred
 	}
-	# How the government has treated its bank (te_mon_cred_stock, #801), where
-	# the bank sets its own rate. Never below none.
+	# How the government has treated its bank, or its planners (#801), where
+	# its word counts (te_mon_cred_stock_counts). Never below none.
 	if = {
 		limit = {
-			te_mon_is_metallic = no
-			te_mon_is_state_banking = no
-			te_mon_has_dial = yes
+			te_mon_cred_stock_counts = yes
 			has_variable = te_mon_cred_stock
 		}
 		add = var:te_mon_cred_stock
