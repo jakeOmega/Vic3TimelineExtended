@@ -180,13 +180,8 @@ sr_fleet_upkeep_units_value = {
 sr_sc_buildings = {
 	value = 0
 	every_scope_state = {
-		every_scope_building = {
-			limit = {
-				is_building_type = building_space_command
-				level >= 1
-			}
-			add = 1
-		}
+		limit = { b:building_space_command ?= { level >= 1 } }
+		add = 1
 	}
 }
 

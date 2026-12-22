@@ -267,9 +267,10 @@ class CulturalHegemonyHistoryTests(unittest.TestCase):
         # store's last 5 and 20 years, the 100 the whole store. Each shorter
         # range has a second plot for a store that holds less than the range,
         # which reads the whole store; the two take turns on the store's size,
-        # so each names the store twice (its visible and its datamodel).
+        # so each names the store twice (its visible and its datamodel). The
+        # two shorter ranges' "nothing in these years" lines name it once each.
         self.assertEqual(chart.count("te_history_plot = {"), 5)
-        self.assertEqual(layouts.count("GetGlobalVariable('ch_model_hist_store').GetList('ch_model_hist')"), 9)
+        self.assertEqual(layouts.count("GetGlobalVariable('ch_model_hist_store').GetList('ch_model_hist')"), 11)
         self.assertEqual(re.findall(r"DataModelLast\( GetGlobalVariable\('ch_model_hist_store'\)"
                                     r"\.GetList\('ch_model_hist'\), '\(int32\)(\d+)' \)", layouts), ["5", "20"])
         self.assertEqual(layouts.count("GetVariableValue( 'te_hist_y' )"), 4)

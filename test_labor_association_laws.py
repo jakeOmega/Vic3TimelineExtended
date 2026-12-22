@@ -69,6 +69,38 @@ class LaborAssociationLawTests(unittest.TestCase):
 
         self.assertTrue(number("te_pa_p_labor_corporatized") < number("te_pa_p_labor_sectoral") < 1)
 
+    def _block(self, rel: str, name: str) -> str:
+        return re.search(rf"^{name} = \{{\n(.*?)^\}}", _read(rel), re.M | re.S).group(1)
+
+    def test_board_seats_offers_restate_the_amendment(self):
+        """add_amendment does nothing, silently, where `allowed_laws` or `possible` fails."""
+        amendment = self._block("common/amendments/extra_amendments.txt", "amendment_worker_board_seats")
+        hosts = set(re.findall(r"law_\w+", re.search(r"allowed_laws = \{(.*?)\}", amendment, re.S).group(1)))
+        possible = re.search(r"^\tpossible = \{\n(.*?)^\t\}", amendment, re.M | re.S).group(1)
+        ok = self._block("common/scripted_triggers/amendment_petition_triggers.txt", "te_ap_law_ok_worker_board_seats")
+        self.assertEqual(set(re.findall(r"has_law = law_type:(\w+)", ok)), hosts)
+        debate = self._block("events/extra_law_events.txt", r"extra_law_events\.93")
+        self.assertEqual(set(re.findall(r"is_enacting_law = law_type:(\w+)", debate)), hosts)
+        petition = self._block("events/amendment_petition_events.txt", r"amendment_petition_events\.29")
+        for event in (debate, petition):
+            self.assertIn(possible, event)
+
+    def test_a_law_change_in_the_group_closes_the_petition(self):
+        listed = self._block("common/scripted_triggers/amendment_petition_triggers.txt",
+                             "te_ap_enacting_in_labour_associations")
+        self.assertEqual(set(re.findall(r"law_type:(\w+)", listed)),
+                         {"law_guild_system", "law_combination_acts", "law_anti_strike_laws", "law_right_to_associate",
+                          "law_corporatized_unions", "law_factory_councils", LAW})
+
+    def test_the_wage_pact_outweighs_the_laws_own_wage_push(self):
+        def number(text, key):
+            return float(re.search(rf"^\s*{key} = (\S+)", text, re.M).group(1))
+
+        law = _read("common/laws/te_labor_association_laws.txt")
+        pact = self._block("common/static_modifiers/te_labor_modifiers.txt", "te_wage_pact_modifier")
+        self.assertLess(number(law, "country_wage_pressure_add") + number(pact, "country_wage_pressure_add"), 0)
+        self.assertAlmostEqual(number(law, "building_minimum_wage_mult") + number(pact, "building_minimum_wage_mult"), 0)
+
 
 if __name__ == "__main__":
     unittest.main()

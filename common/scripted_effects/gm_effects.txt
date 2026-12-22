@@ -1113,6 +1113,108 @@ gm_ov_store = {
 	set_variable = { name = gm_ov_count_undedicated value = gm_live_count_undedicated }
 	set_variable = { name = gm_ov_count_listed_rest value = gm_live_count_listed_rest }
 	set_variable = { name = gm_ov_listed_grandeur value = gm_live_listed_grandeur }
+	gm_ov_list_rows = yes
+}
+
+# Country scope, from gm_ov_store alone. Our Monuments' Full rows (#2041): every
+# finished monument but the contested, in four lists, each grandest first. The
+# ten grandest of all, a state's own (gm_full_states) and those beside one
+# (gm_full_held) counted together; the rest under Show All
+# (gm_full_states_rest, gm_full_held_rest). States and containers keep lists of
+# their own, since the panel draws each with a row of its own.
+# Each of the ten turns marks the grander of the two still unmarked at the
+# head of each kind, a state's own on a tie; the marks go as the lists are
+# written. Display only: nothing else reads the lists.
+gm_ov_list_rows = {
+	save_scope_as = gm_full_owner
+	clear_variable_list = gm_full_states
+	clear_variable_list = gm_full_held
+	clear_variable_list = gm_full_states_rest
+	clear_variable_list = gm_full_held_rest
+	while = {
+		count = 10
+		clear_saved_scope = gm_full_state
+		clear_saved_scope = gm_full_mon
+		ordered_scope_state = {
+			limit = {
+				has_building = building_grand_monument
+				gm_state_is_contested = no
+				NOT = { has_variable = gm_full_top }
+			}
+			order_by = gm_state_primary_grandeur
+			position = 0
+			check_range_bounds = no
+			save_scope_as = gm_full_state
+		}
+		if = {
+			limit = { has_variable_list = gm_monuments_held }
+			ordered_in_list = {
+				variable = gm_monuments_held
+				limit = {
+					gm_mon_is_contested = no
+					NOT = { has_variable = gm_full_top }
+				}
+				order_by = gm_mon_grandeur
+				position = 0
+				check_range_bounds = no
+				save_scope_as = gm_full_mon
+				save_scope_value_as = { name = gm_full_mon_grandeur value = gm_mon_grandeur }
+			}
+		}
+		if = {
+			limit = {
+				exists = scope:gm_full_state
+				OR = {
+					NOT = { exists = scope:gm_full_mon }
+					scope:gm_full_state = { gm_state_primary_grandeur >= scope:gm_full_mon_grandeur }
+				}
+			}
+			scope:gm_full_state = { set_variable = gm_full_top }
+		}
+		else_if = {
+			limit = { exists = scope:gm_full_mon }
+			scope:gm_full_mon = { set_variable = gm_full_top }
+		}
+	}
+	ordered_scope_state = {
+		limit = {
+			has_building = building_grand_monument
+			gm_state_is_contested = no
+		}
+		order_by = gm_state_primary_grandeur
+		min = 0
+		max = 1000
+		check_range_bounds = no
+		save_scope_as = gm_full_row
+		if = {
+			limit = { has_variable = gm_full_top }
+			remove_variable = gm_full_top
+			scope:gm_full_owner = { add_to_variable_list = { name = gm_full_states target = scope:gm_full_row } }
+		}
+		else = {
+			scope:gm_full_owner = { add_to_variable_list = { name = gm_full_states_rest target = scope:gm_full_row } }
+		}
+	}
+	if = {
+		limit = { has_variable_list = gm_monuments_held }
+		ordered_in_list = {
+			variable = gm_monuments_held
+			limit = { gm_mon_is_contested = no }
+			order_by = gm_mon_grandeur
+			min = 0
+			max = 1000
+			check_range_bounds = no
+			save_scope_as = gm_full_row
+			if = {
+				limit = { has_variable = gm_full_top }
+				remove_variable = gm_full_top
+				scope:gm_full_owner = { add_to_variable_list = { name = gm_full_held target = scope:gm_full_row } }
+			}
+			else = {
+				scope:gm_full_owner = { add_to_variable_list = { name = gm_full_held_rest target = scope:gm_full_row } }
+			}
+		}
+	}
 }
 
 # Country scope, the first thing gm_country_monthly does: TE_SELF_CHECK
@@ -1706,9 +1808,9 @@ gm_state_changed_hands = {
 		}
 	}
 	# The country it left: its rows (gm_states) and the overview's figures
-	# without it now, not at its next monthly refresh. Display only: its
-	# national effects still follow at that refresh, as before. The monuments
-	# beside it have moved to the new owner's list above.
+	# without it now, and its national effects by a refresh of its own, as the
+	# new owner's below (2026-12-22, #2041: they waited for its next monthly
+	# refresh). The monuments beside it have moved to the new owner's list above.
 	if = {
 		limit = { exists = scope:gm_ov_old_owner }
 		scope:gm_ov_old_owner = {
@@ -1717,6 +1819,7 @@ gm_state_changed_hands = {
 				remove_list_variable = { name = gm_states target = scope:gm_ov_moved_state }
 			}
 			gm_ov_store = yes
+			trigger_event = { id = monument_events.20 }
 		}
 	}
 	owner = { trigger_event = { id = monument_events.20 } }

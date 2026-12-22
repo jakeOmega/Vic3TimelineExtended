@@ -154,6 +154,11 @@
  amendment_petition_events.28.d:0 "Two parties now hold most of the country's political weight, and the [SCOPE.gsInterestGroup('petition_sponsor_ig').GetName] ask that our elections recognize it: each seat to the candidate with the most votes, and no more bargaining with factions that carried a handful of districts. The smaller parties warn that their voters would be shut out of power for good."
  amendment_petition_events.28.f:0 "\"Why should a party that won one vote in ten decide who governs? Under the present count the small parties can sell their seats to whichever side offers more.\"\n\n\"Because one voter in ten is still a great many people,\" said the delegate from the small party. \"Under your rule they would elect nobody. They would have to vote for one of you or stay at home.\"\n\n\"They would vote for whichever of us came closest to what they want, and we would have to come closer.\"\n\n\"In my district you would not have to. Your party has won it at every election I remember, and the other has never sent a candidate who expected to win. I would like that written into the committee's report beside your figures.\""
  amendment_petition_events.28.t:0 "Two Parties Are Enough"
+ amendment_petition_events.29.a:0 "Give the workers their seats on the board."
+ amendment_petition_events.29.b:0 "Whoever owns the company runs it."
+ amendment_petition_events.29.d:0 "The [SCOPE.gsInterestGroup('petition_sponsor_ig').GetName] complain that unions bargain over pay only after the companies have decided what to build and which works to close. They ask for an [concept_amendment] to [SCOPE.sLaw('petition_law').GetName] that would let the workers of every large company elect members of its board. The companies say investors will take their money elsewhere."
+ amendment_petition_events.29.f:0 "A company secretary's list, for the directors, of what the amendment would change in the boardroom:\n\nThe workers' members would receive the accounts on the same day as the rest of the board, so the reasons for a loss should be written into them.\nThey would vote on closing a works, so any such plan will need its figures ready earlier.\nThey would vote on the choice of managers, and two of the present managers have asked to meet them first.\nThey would be bound to keep the company's secrets like any director, and our lawyers are drafting the undertaking.\nThe table seats twelve, so a larger one has been ordered."
+ amendment_petition_events.29.t:0 "After the Decision"
  amendment_petition_events.3.a:0 "Print the laws in both tongues."
  amendment_petition_events.3.b:0 "The state has one language. Let it stay that way."
  amendment_petition_events.3.d:0 "Discontent is spreading among our largest minority, and the [SCOPE.gsInterestGroup('petition_sponsor_ig').GetName] propose an [concept_amendment] to [SCOPE.sLaw('petition_law').GetName] that would make the minority's language co-official: laws printed in both tongues, courts and offices obliged to answer in either. The cost of a second set of clerks, they argue, is smaller than the cost of a garrison."
@@ -2082,6 +2087,11 @@
  extra_law_events.90.d:0 "The [SCOPE.gsInterestGroup('intelligentsia_ig').GetName] have proposed an [concept_amendment] to the police law: civilian review boards with the power to hear complaints against officers and to discipline them. A force that answers only to itself, they argue, gives people grievances that end in protest. Senior officers say the boards will be judging arrests without knowing what an arrest involves."
  extra_law_events.90.f:0 "The complaint ran to three pages. The officer named in it sat at the end of the long table with his cap on his knee while the board's secretary read it aloud: that he had stopped a young man outside a shop after dark, searched him against the wall and kept him there for an hour. When the secretary finished, the chair asked whether he wished to respond. He spoke for some minutes about the street, the hour and the report he had filed that night, which he had brought with him. The members took notes, and the secretary went out to call the complainant."
  extra_law_events.90.t:0 "Who Watches the Watchmen"
+ extra_law_events.93.a:0 "Those who do the work should have a vote on it."
+ extra_law_events.93.b:0 "Let them bargain over pay. The board is the owners' business."
+ extra_law_events.93.d:0 "As the labor law is considered, the [SCOPE.gsInterestGroup('unions_ig').GetName] have asked for an [concept_amendment] that would let the workers of every large company elect members of its board. They say workers who read the accounts themselves strike less often. The owners answer that nobody will put money into a company whose board they must share."
+ extra_law_events.93.f:0 "Remarks heard at the gate of a large works, at the change of shift.\n\n\"If one of us sits on the board, we will hear about a closure before the notice goes up.\"\n\n\"I would rather have the money than the chair.\"\n\n\"I know who they would pick, and he has never read a balance sheet in his life.\"\n\n\"My cousin owns shares. She says she will sell them if this goes through.\"\n\n\"They want names of people willing to stand. I have put mine down.\""
+ extra_law_events.93.t:0 "A Chair for the Workers"
 
 #
 # FORMATION_TE
@@ -6889,6 +6899,16 @@
  te_judiciary_events.6.d:0 "Lawyers have walked out of the courts and are marching through the capital, and students and shopkeepers have joined them. They say our change to the judiciary has put the government above the law, and they mean to stay in the streets until it is reversed or the judges are given back their security of tenure."
  te_judiciary_events.6.f:0 "A young lawyer stood on the steps of the court with the lawyers' statement in one hand, reading it a paragraph at a time so that the people at the back could pass it along. Behind him the clerks had locked the doors. The crowd filled the square and the streets leading off it, lawyers in court dress at the front and everyone else behind them. When he reached the paragraph on the independence of the judges, a woman near the steps called out, \"Read that one again,\" and he did. Then he folded the paper into his pocket, and the front of the crowd began to move toward the ministry."
  te_judiciary_events.6.t:0 "Lawyers in the Streets"
+
+#
+# TE_LABOR_EVENTS
+#
+ te_labor_events.1.a:0 "Small raises for everyone, and work for those who lose theirs."
+ te_labor_events.1.b:0 "The unions signed for those raises, and they shall have them."
+ te_labor_events.1.d_inflation:0 "Prices are climbing, and the unions in every industry have asked for raises to match. The [SCOPE.gsInterestGroup('industrialists_ig').GetName] want the government to broker a pact: five years of small raises in every trade, and in return employers will find new posts for the workers whose jobs they cut. The [SCOPE.gsInterestGroup('unions_ig').GetName] say their members' pay already buys less than it did."
+ te_labor_events.1.d_slump:0 "Credit is short, orders are falling, and employers say they cannot pay the raises they agreed to. The [SCOPE.gsInterestGroup('industrialists_ig').GetName] want the government to broker a pact: five years of small raises in every trade, and in return employers will find new posts for the workers whose jobs they cut. The [SCOPE.gsInterestGroup('unions_ig').GetName] say an agreement that has been signed should be kept."
+ te_labor_events.1.f:0 "The two delegations had been at it since the morning before. The employers sat along the window side of the table with their figures stacked in front of them. The union delegates sat opposite with the agreement now in force, its margins full of pencil marks. Each time a number changed, a clerk wrote the new one on the board by the door and wiped out the old. Nine trades were listed there. By daylight six of them had a figure that neither side had crossed out, and the clerk brought in more coffee and a clean cloth."
+ te_labor_events.1.t:0 "Pay and Prices"
 
 #
 # TE_LOLR

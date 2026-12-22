@@ -1,0 +1,103 @@
+﻿namespace = te_labor_events
+
+# ======================================================================
+#  1 – Pay and Prices  (the Wage Pact)
+#  Under Sectoral Bargaining, high inflation or a slump: the employers ask
+#  the government to broker five years of small raises, as the Dutch
+#  Wassenaar agreement (1982) and Australia's Accord (1983) did.
+#  Fired by te_wage_pact_yearly, at most once in ten years.
+#  Docs: docs/systems/mod_systems/labor_association_laws.md
+# ======================================================================
+te_labor_events.1 = {
+	type = country_event
+	placement = root
+
+	title = te_labor_events.1.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_labor_events.1.d_inflation
+				trigger = { te_wage_pact_inflation = yes }
+			}
+			triggered_desc = {
+				desc = te_labor_events.1.d_slump
+				trigger = { always = yes }
+			}
+		}
+	}
+	flavor = te_labor_events.1.f
+
+	event_image = { texture = "gfx/event_pictures/banking_boardroom.dds" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = {
+		has_law = law_type:law_sectoral_bargaining
+		NOT = { has_variable = te_wage_pact_recent }
+		NOT = { has_journal_entry = je_strike }
+		OR = {
+			te_wage_pact_inflation = yes
+			te_wage_pact_slump = yes
+		}
+		exists = ig:ig_trade_unions
+		exists = ig:ig_industrialists
+	}
+
+	immediate = {
+		set_variable = { name = te_wage_pact_recent years = 10 }
+		ig:ig_trade_unions = { save_scope_as = unions_ig }
+		ig:ig_industrialists = { save_scope_as = industrialists_ig }
+	}
+
+	cancellation_trigger = {
+		NOT = { has_law = law_type:law_sectoral_bargaining }
+	}
+
+	option = { # Broker the pact
+		name = te_labor_events.1.a
+		add_modifier = { name = te_wage_pact_modifier days = normal_modifier_time }
+		if = {
+			limit = { has_variable = te_automation_share }
+			custom_tooltip = te_wage_pact_drain_tt
+		}
+		scope:industrialists_ig ?= {
+			add_modifier = { name = te_wage_pact_welcomed days = normal_modifier_time is_decaying = yes }
+		}
+		scope:unions_ig ?= {
+			add_modifier = { name = te_wage_pact_resented days = normal_modifier_time is_decaying = yes }
+		}
+		ai_chance = {
+			base = 2
+			modifier = {
+				trigger = { scope:industrialists_ig ?= { is_in_government = yes } }
+				add = 1
+			}
+			modifier = {
+				trigger = { te_wage_pact_inflation = yes }
+				add = 1
+			}
+		}
+	}
+
+	option = { # The raises stand
+		name = te_labor_events.1.b
+		default_option = yes
+		scope:unions_ig ?= {
+			add_modifier = { name = te_wage_pact_welcomed days = normal_modifier_time is_decaying = yes }
+		}
+		scope:industrialists_ig ?= {
+			add_modifier = { name = te_wage_pact_resented days = normal_modifier_time is_decaying = yes }
+		}
+		ai_chance = {
+			base = 1
+			modifier = {
+				trigger = { scope:unions_ig ?= { is_in_government = yes } }
+				add = 2
+			}
+		}
+	}
+}
