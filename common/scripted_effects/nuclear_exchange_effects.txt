@@ -1,13 +1,17 @@
 ﻿# An accidental launch starts a nuclear exchange while the pair remains at
 # peace. Damage and nuclear responses use the established strike effects.
-# Once launches have stopped for seven days both governments choose whether
-# to stand down. Only a refusal causes conventional war. A mutual stand-down
-# ends in a five-year truce.
+# Once launches have stopped for seven days the launcher proposes
+# (nuclear_incident.71: full terms, a plain stand-down, or war), then the
+# victim answers what was offered (nuclear_incident.70). Only a refusal causes
+# conventional war. A mutual stand-down ends in a five-year truce, and any
+# terms are carried out then, not before (#761).
 #
 # Per-country records, both sides: nd_exchange_id, _opponent, _role (1 the
 # launcher, 2 the victim), _revision (both sides equal), _last_launch (date),
 # _answer (0 none, 1 stand down, 2 refuse), _salvos (salvos this side
-# launched), _offer_sent (role 1 only). A refused stand-down whose war has not
+# launched), _offer_sent (role 1 only), _terms (role 1 only: 1 full terms, 0 a
+# plain stand-down) and _reparations (role 1 only: the sum full terms would
+# pay, fixed when it chooses). A refused stand-down whose war has not
 # yet begun adds _war_pending (1 the side that refused and starts the war, 2
 # the other) and _war_requested_on (date): the record, and with it the right
 # to answer the strike, lasts until the war is under way.
@@ -42,7 +46,8 @@ nd_exchange_open = {
 	}
 }
 
-# Only the initial launcher's weekly pulse sends the two offers. It does not
+# Only the initial launcher's weekly pulse opens the vote, by asking the
+# launcher what it offers; its answer asks the victim. It does not
 # depend on an arsenal remaining: the last warhead can start an exchange.
 # While a requested war has not begun, the side that refused asks for it
 # again each week; after 14 days the exchange closes and both governments
@@ -106,16 +111,72 @@ nd_exchange_weekly_update = {
 				save_scope_value_as = { name = nd_exchange_offer_id value = var:nd_exchange_id }
 				save_scope_value_as = { name = nd_exchange_offer_revision value = var:nd_exchange_revision }
 				nd_log_context = yes
-				debug_log = "TE_NUCLEAR: type=action; action=exchange_standdown_offered; date=[TimeKeeper.GetCurrentDate.GetString]; country=[THIS.GetCountry.GetNameNoFormatting]; crisis=[SCOPE.ScriptValue('nd_log_crisis_id')|0]; exchange=[SCOPE.ScriptValue('nd_log_exchange_id')|0]"
-				trigger_event = { id = nuclear_incident.70 popup = yes }
-				scope:nd_exchange_enemy = { trigger_event = { id = nuclear_incident.70 popup = yes } }
+				debug_log = "TE_NUCLEAR: type=action; action=exchange_proposal_asked; date=[TimeKeeper.GetCurrentDate.GetString]; country=[THIS.GetCountry.GetNameNoFormatting]; crisis=[SCOPE.ScriptValue('nd_log_crisis_id')|0]; exchange=[SCOPE.ScriptValue('nd_log_exchange_id')|0]"
+				trigger_event = { id = nuclear_incident.71 popup = yes }
 			}
 		}
 	}
 }
 
+# The launcher's proposal (nuclear_incident.71). TERMS: 1 full terms, 0 a plain
+# stand-down. It counts as the launcher's acceptance, and is written before the
+# victim is asked: an AI victim answers inside the trigger_event, and its
+# weights read the terms.
+nd_exchange_propose = {
+	if = {
+		limit = { nd_exchange_offer_valid = yes }
+		hidden_effect = {
+			set_variable = { name = nd_exchange_answer value = 1 }
+			set_variable = { name = nd_exchange_terms value = $TERMS$ }
+			nd_log_context = yes
+			debug_log = "TE_NUCLEAR: type=action; action=exchange_proposed; date=[TimeKeeper.GetCurrentDate.GetString]; country=[THIS.GetCountry.GetNameNoFormatting]; crisis=[SCOPE.ScriptValue('nd_log_crisis_id')|0]; exchange=[SCOPE.ScriptValue('nd_log_exchange_id')|0]"
+			var:nd_exchange_opponent = { trigger_event = { id = nuclear_incident.70 popup = yes } }
+		}
+	}
+	else = { custom_tooltip = nd_tt_exchange_stale }
+}
+
+# The launcher's scope, once both have accepted and before the record closes:
+# the full terms it offered, if it did. The reparations settle the strike, as
+# paid ones do elsewhere (nuclear_weapon_events.27.a), so the victim cannot
+# also open a crisis over it (dispute 6). Launch authority moves whatever its
+# tenure, as in nuclear_incident.20.e.
+nd_exchange_honor_terms = {
+	if = {
+		limit = { var:nd_exchange_terms ?= 1 }
+		nd_log_context = yes
+		debug_log = "TE_NUCLEAR: type=action; action=exchange_terms_honored; date=[TimeKeeper.GetCurrentDate.GetString]; country=[THIS.GetCountry.GetNameNoFormatting]; crisis=[SCOPE.ScriptValue('nd_log_crisis_id')|0]; exchange=[SCOPE.ScriptValue('nd_log_exchange_id')|0]"
+		save_scope_as = nd_loose_payer
+		var:nd_exchange_opponent = { save_scope_as = nd_loose_claimant }
+		if = {
+			limit = { has_variable = nd_exchange_reparations var:nd_exchange_reparations > 0 }
+			te_pay_reparations_by_treaty = {
+				PAYER = scope:nd_loose_payer
+				PAYEE = scope:nd_loose_claimant
+				AMOUNT = scope:nd_loose_payer.var:nd_exchange_reparations
+			}
+		}
+		scope:nd_loose_claimant = {
+			if = {
+				limit = { var:nd_peacetime_struck_by ?= scope:nd_loose_payer }
+				remove_variable = nd_peacetime_struck_by
+			}
+		}
+		if = {
+			limit = { nd_authority_central = no }
+			nd_set_authority = { A = 1 DELEGATED = no AUTOMATIC = no }
+		}
+		add_modifier = {
+			name = nd_exchange_terms_accepted
+			days = normal_modifier_time
+			is_decaying = yes
+		}
+	}
+}
+
 # ANSWER: 1 accept, 2 refuse. Stale popups cannot decide a later exchange or
-# a new revision after another launch. Wait for both governments to answer.
+# a new revision after another launch. A refusal starts the war at once: the
+# launcher's comes before the victim is asked, and the victim's comes second.
 nd_exchange_choose = {
 	if = {
 		limit = { nd_exchange_offer_valid = yes }
@@ -126,25 +187,30 @@ nd_exchange_choose = {
 		else_if = { limit = { var:nd_exchange_answer = 2 } debug_log = "TE_NUCLEAR: type=action; action=exchange_answer_2; date=[TimeKeeper.GetCurrentDate.GetString]; country=[THIS.GetCountry.GetNameNoFormatting]; crisis=[SCOPE.ScriptValue('nd_log_crisis_id')|0]; exchange=[SCOPE.ScriptValue('nd_log_exchange_id')|0]" }
 		var:nd_exchange_opponent = { save_scope_as = nd_exchange_enemy }
 		if = {
+			limit = { var:nd_exchange_answer = 2 }
+			nd_exchange_request_war = yes
+		}
+		else_if = {
 			limit = { scope:nd_exchange_enemy = { var:nd_exchange_answer > 0 } }
 			if = {
 				limit = { var:nd_exchange_answer = 1 scope:nd_exchange_enemy = { var:nd_exchange_answer = 1 } }
+				scope:nd_exchange_enemy = { nd_exchange_honor_terms = yes }
+				nd_exchange_honor_terms = yes
 				create_bidirectional_truce = { country = scope:nd_exchange_enemy months = 60 }
 				nd_log_context = yes
 				debug_log = "TE_NUCLEAR: type=action; action=exchange_end_mutual_standdown; date=[TimeKeeper.GetCurrentDate.GetString]; country=[THIS.GetCountry.GetNameNoFormatting]; crisis=[SCOPE.ScriptValue('nd_log_crisis_id')|0]; exchange=[SCOPE.ScriptValue('nd_log_exchange_id')|0]"
 				nd_exchange_close = yes
 			}
+			# The other side has refused and its war was never asked for: only a
+			# save made while both sides held the old joint vote.
 			else = {
-				if = { limit = { var:nd_exchange_answer = 2 } nd_exchange_request_war = yes }
-				else = {
-					save_scope_as = nd_exchange_accepting
-					scope:nd_exchange_enemy = {
-						save_scope_as = nd_exchange_refusing
-						scope:nd_exchange_accepting = { save_scope_as = nd_exchange_enemy }
-						nd_exchange_request_war = yes
-					}
-					scope:nd_exchange_refusing = { save_scope_as = nd_exchange_enemy }
+				save_scope_as = nd_exchange_accepting
+				scope:nd_exchange_enemy = {
+					save_scope_as = nd_exchange_refusing
+					scope:nd_exchange_accepting = { save_scope_as = nd_exchange_enemy }
+					nd_exchange_request_war = yes
 				}
+				scope:nd_exchange_refusing = { save_scope_as = nd_exchange_enemy }
 			}
 		}
 	}
@@ -266,6 +332,8 @@ nd_exchange_clear_own_record = {
 	remove_variable = nd_exchange_answer
 	if = { limit = { has_variable = nd_exchange_salvos } remove_variable = nd_exchange_salvos }
 	if = { limit = { has_variable = nd_exchange_offer_sent } remove_variable = nd_exchange_offer_sent }
+	if = { limit = { has_variable = nd_exchange_terms } remove_variable = nd_exchange_terms }
+	if = { limit = { has_variable = nd_exchange_reparations } remove_variable = nd_exchange_reparations }
 	if = { limit = { has_variable = nd_exchange_war_pending } remove_variable = nd_exchange_war_pending }
 	if = { limit = { has_variable = nd_exchange_war_requested_on } remove_variable = nd_exchange_war_requested_on }
 }

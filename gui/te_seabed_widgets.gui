@@ -837,7 +837,7 @@ types te_seabed_widget_types
 	### ----------------------------------------------------------------------
 	type te_seabed_basins_panel = flowcontainer {
 		direction = vertical
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
 
 		te_seabed_panel = {

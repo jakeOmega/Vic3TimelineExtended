@@ -2115,7 +2115,7 @@ sr_site_transfer = {
 		if = { limit = { has_global_variable = sr_site_resisting_$KEY$ } remove_global_variable = sr_site_resisting_$KEY$ }
 		if = { limit = { has_global_variable = sr_site_garrison_due_$KEY$ } remove_global_variable = sr_site_garrison_due_$KEY$ }
 		# A treaty ends an occupation (slice 6 design § 9.2); an heir takes the world
-		# occupied. Marines stay with an ally of their owner, else go home (§ 9.6).
+		# occupied. Its marines go home, whoever gains it (§ 9.6, #2022).
 		sr_site_transfer_marines = { KEY = $KEY$ }
 		sr_site_transfer_occupation_$CAUSE$ = { KEY = $KEY$ }
 		sr_site_sync = { KEY = $KEY$ }

@@ -69,6 +69,10 @@ From a taboo of 30 the AI strikes an enemy able to answer first only to disarm i
 
 143. **A treaty that ends early.** Put a Nuclear Disarmament treaty on an armed country, let a few months pass, then end it. The log has `type=treaty_disarm; action=stopped`, the country is armed again within a week with what was left, and it could use none of it in between. Left alone, `action=done` comes within 36 months and the demander is told.
 
+## The stand-down's two steps (#761, 2026-12-22)
+
+142. **AI offers and answers.** Over an observer run with accidental launches, each `action=exchange_proposal_asked` is followed by a launcher's `choice_nuclear_incident.71.*` and, unless it chose war, the victim's `choice_nuclear_incident.70.*`; full terms are accepted more often than plain ones, and each acceptance of them logs `action=exchange_terms_honored`. For one of those, check that the launcher's treasury fell and the victim's rose: a payment that failed would show neither side anything.
+
 ## Self-checks
 
 | Line | What it tests | If BROKEN |
