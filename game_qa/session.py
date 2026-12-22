@@ -293,13 +293,19 @@ PROOF_PAUSE_S = 2.0                     # after a round: two date reads this far
 # before it ends hung the game (the USA of 2024: "Random is blocked by thread", then no answer). A paused game
 # renders on several cores (3.3 to 4.0 live, 2026-11-22); inside a long tick it stops rendering and runs on about
 # 1.1. So before the first key of a round the game's CPU rate is read while it is paused (TICK_BASELINE_S), and
-# after the pause key nothing is typed until the rate is back to TICK_SETTLE_RATIO of that on TICK_SETTLE_SAMPLES
-# samples of TICK_SAMPLE_S in a row. The figures are the local patch's of 2026-11-22 (0.6, two in a row; the
-# wait took 7 s on an ordinary day and 124 s over the weekly one); this code has not yet been run live.
+# after the pause key nothing is typed until the rate is back to it on TICK_SETTLE_SAMPLES samples of TICK_SAMPLE_S
+# in a row: each at least TICK_SETTLE_RATIO of it, and their mean at most TICK_SETTLE_CEILING of it. The ceiling is
+# #2758's. On two late saves a tick ran ABOVE the paused rate, and the floor alone let every round through at once:
+# live on 2026-12-22 (a 2043 save), 150 of 152 two-second windows of the running game passed it, and one date read
+# met a tick at 3.4 to 4.2 cores for 20 s against 2.25 paused. In that trace the rule here passes 7 of 134
+# four-second windows of the running game, and all 33 of the paused one. A paused game that costs more than it did
+# (a window opened, say) would never come under the ceiling, so after TICK_CEILING_S the floor alone decides.
 TICK_BASELINE_S = 2.0
 TICK_SAMPLE_S = 1.0
 TICK_SETTLE_RATIO = 0.6
-TICK_SETTLE_SAMPLES = 2
+TICK_SETTLE_CEILING = 1.4
+TICK_SETTLE_SAMPLES = 4
+TICK_CEILING_S = 60.0
 TICK_RATES_KEPT = 40                    # samples a settle's record keeps
 TICK_MIN_BASELINE = 0.5                 # cores: below this (a minimised game, say) a pause and a tick look alike
 TICK_SETTLE_S = 300.0                   # how long the settle may wait (`start --tick-settle-s`; 0 turns it off)
@@ -4396,8 +4402,9 @@ class Session:
         return rate
 
     def _settle(self, baseline: float | None) -> None:
-        """After the pause key: wait until the game's CPU rate is back to TICK_SETTLE_RATIO of `baseline` on
-        TICK_SETTLE_SAMPLES samples in a row, so that no console key or command goes into a tick still running
+        """After the pause key: wait until the game's CPU rate is back to `baseline` on TICK_SETTLE_SAMPLES samples
+        in a row (none under TICK_SETTLE_RATIO of it, their mean not over TICK_SETTLE_CEILING of it; past
+        TICK_CEILING_S the first alone, and the record says `above_ceiling`), so that no console key or command goes into a tick still running
         (#1963). Nothing is sent meanwhile. Past `start --tick-settle-s` it is refused `tick_unsettled`: the game
         may still be inside a tick, so nothing more is typed (`_run_for` latches `left_running`). With no baseline
         (`_tick_baseline`'s None) it returns at once."""
@@ -4413,11 +4420,13 @@ class Session:
             rates.append(_cpu_rate(prev, cur))
             prev = cur
             waited = self._clock() - began
-            recent = rates[-TICK_SETTLE_SAMPLES:]
-            if len(recent) == TICK_SETTLE_SAMPLES and all(r is not None and r >= threshold for r in recent):
-                self._settles.append({"settled_after_s": round(waited, 1), "baseline_cores": round(baseline, 2),
-                                      "rates": _rates(rates)})
-                return
+            recent = [rate for rate in rates[-TICK_SETTLE_SAMPLES:] if rate is not None and rate >= threshold]
+            if len(recent) == TICK_SETTLE_SAMPLES:
+                above = sum(recent) / len(recent) > TICK_SETTLE_CEILING * baseline
+                if not above or waited >= TICK_CEILING_S:
+                    self._settles.append({"settled_after_s": round(waited, 1), "baseline_cores": round(baseline, 2),
+                                          "rates": _rates(rates), **({"above_ceiling": True} if above else {})})
+                    return
             if waited >= self._tick_settle_s:
                 last = rates[-1]
                 self._settles.append({"unsettled_after_s": round(waited, 1), "baseline_cores": round(baseline, 2),

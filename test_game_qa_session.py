@@ -9,6 +9,7 @@ the debugger client's own, which the fakes answer at once.
 """
 import contextlib
 import datetime as dt
+import math
 import hashlib
 import io
 import json
@@ -4900,8 +4901,8 @@ class PauseTest(SessionTestCase):
 
 
 class TickSettleTest(SessionTestCase):
-    """#1963: after the pause key nothing is typed until the game's CPU rate is back to TICK_SETTLE_RATIO of its
-    paused rate on two samples in a row; past `--tick-settle-s` it is tick_unsettled; 0 turns it off."""
+    """#1963: after the pause key nothing is typed until the game's CPU rate is back to its paused
+    rate on TICK_SETTLE_SAMPLES samples in a row; past `--tick-settle-s` it is tick_unsettled; 0 turns it off."""
 
     def setUp(self):
         super().setUp()
@@ -4928,7 +4929,7 @@ class TickSettleTest(SessionTestCase):
         began, ends = self.tick
         return [step for at, step in self.sent_at if began < at < ends]
 
-    def test_an_ordinary_pause_settles_in_two_samples(self):
+    def test_an_ordinary_pause_settles_in_the_fewest_samples(self):
         self.assertNotIn("tick_settle_s", self.started())       # the default is not named
         self.session.enter_game()
         self.session.advance(5)
@@ -4948,7 +4949,7 @@ class TickSettleTest(SessionTestCase):
         self.assertEqual(self.sent_during_the_tick(), [])
         waited = self.session.tick_settle["settled_after_s"]
         self.assertGreaterEqual(waited, 40.0)
-        self.assertLess(waited, 40.0 + 3 * session.TICK_SAMPLE_S)
+        self.assertLessEqual(waited, 40.0 + (session.TICK_SETTLE_SAMPLES + 1) * session.TICK_SAMPLE_S)
 
     def test_a_tick_past_the_limit_is_tick_unsettled_types_nothing_and_refuses_more_time(self):
         self.entered(tick_settle_s=30)
@@ -5025,7 +5026,38 @@ class TickSettleTest(SessionTestCase):
             self.session_error(self.session.advance, 5)
         step = [s for s in read_steps(self.paths.backup_root / "runs" / SNAP) if s["verb"] == "advance"][-1]
         self.assertEqual(step["outcome"], "left_running")
-        self.assertEqual([r["rates"] for r in step["tick_settle"]], [[3.5, 3.5]])
+        self.assertEqual([r["rates"] for r in step["tick_settle"]], [[3.5] * session.TICK_SETTLE_SAMPLES])
+
+    # The game's cores a second in the round of 2026-12-22 whose date read met a tick (a 2043 save, #2758): from
+    # the last seconds of the running game to the read, answered when the tick ended, then the paused game.
+    TICK_ABOVE = (4.19, 4.09, 3.89, 3.94, 4.31, 3.89, 3.67, 3.44, 3.96, 3.96, 4.20, 3.81, 4.22, 3.46, 3.87, 4.03,
+                  3.93, 3.88, 3.66, 4.18, 12.01)
+    PAUSED = (2.95, 2.55, 2.40, 2.63)
+
+    def test_a_tick_that_runs_above_the_paused_rate_is_waited_out_too(self):
+        self.entered()
+
+        def rate(t):
+            since = t - self.tick[0] if self.tick else math.inf
+            if since < len(self.TICK_ABOVE):
+                return self.TICK_ABOVE[int(since)]
+            return self.PAUSED[int(t) % len(self.PAUSED)]
+        self.game.cpu_rate_at = rate
+        self.long_tick_s = float(len(self.TICK_ABOVE))
+        reached = self.session.advance(5)
+        self.assertEqual(dt.date(*reached), self.game.date)
+        self.assertEqual(self.sent_during_the_tick(), [])
+        self.assertNotIn("above_ceiling", self.session.tick_settle["rounds"][0])
+
+    def test_a_paused_game_that_came_to_cost_more_is_not_waited_for_for_ever(self):
+        self.entered()
+        self.long_tick_s = 1000.0                   # marks when the pause key went
+        self.game.cpu_rate_at = lambda t: 6.0 if self.tick else 3.5
+        self.session.advance(5)
+        first = self.session.tick_settle["rounds"][0]
+        self.assertTrue(first["above_ceiling"])
+        self.assertGreaterEqual(first["settled_after_s"], session.TICK_CEILING_S)
+        self.assertLess(first["settled_after_s"], session.TICK_CEILING_S + 5)
 
     def test_a_long_waits_record_keeps_its_ends(self):
         rates = session._rates([float(n) for n in range(100)])
