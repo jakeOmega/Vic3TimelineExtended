@@ -19,7 +19,7 @@ when the event is due (self-check `delayed_trigger_fire_probe`).
 
 ## Summary
 
-- delayed calls: 419
+- delayed calls: 428
 - events they queue: 227
 - with a non-empty top-level trigger: 126
 - likely false when queued: 0
@@ -560,13 +560,18 @@ Trigger: `exists = scope:te_tw_donor`
 
 ### `te_treaty_amounts.1` (hidden, `events/te_treaty_amounts_events.txt`)
 
-**2026-12-19**: queued from an aid article's on_entry_into_force, where a party already holds the article being signed or an older one; if the engine drops it, the monthly pulse applies the modifiers within a month, so nothing is lost but the day [6 calls]
+**2026-12-19**: queued from an article's on_entry_into_force, where a party already holds the article being signed or an older one; if the engine drops it, the monthly pulse applies the modifiers within a month, so nothing is lost but the day [15 calls]
 
 Trigger: `OR = { any_scope_treaty = { any_scope_article = { OR = { has_type = science_aid has_type …`
 
+- `forced_disarmament` in `common/treaty_articles/107_dmz_and_disarmament.txt`, delay 1
 - `development_assistance` in `common/treaty_articles/extra_treaty_articles.txt`, delay 1 (2 calls)
+- `education_aid` in `common/treaty_articles/extra_treaty_articles.txt`, delay 1 (2 calls)
+- `healthcare_aid` in `common/treaty_articles/extra_treaty_articles.txt`, delay 1 (2 calls)
+- `nuclear_program_aid` in `common/treaty_articles/extra_treaty_articles.txt`, delay 1 (2 calls)
 - `science_aid` in `common/treaty_articles/extra_treaty_articles.txt`, delay 1 (2 calls)
 - `science_aid_2` in `common/treaty_articles/extra_treaty_articles.txt`, delay 1 (2 calls)
+- `security_aid` in `common/treaty_articles/extra_treaty_articles.txt`, delay 1 (2 calls)
 
 ### `un_court.1` (hidden, `events/un_court_events.txt`)
 

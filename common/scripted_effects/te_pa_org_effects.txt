@@ -962,7 +962,7 @@ te_pa_org_took_power_mark = {
 		# A1b's marks of the fallen government's actions against it: a case and a Sweep under way (the month would
 		# decide or close them against the party in power), an inquiry, the repression points they added, Hold Back,
 		# the ban's backlash (the quarter would give the movement its modifier back) and free-ban flag, a broken
-		# pledge's mark and the AI pairing's suppression mark. The once-in-N stamps and its own Rally stay.
+		# pledge's mark and the retired AI pairing's suppression mark (#2717). The once-in-N stamps and its own Rally stay.
 		te_pa_drop = { VAR = te_pa_mam_org_case_end_$MV$ }
 		te_pa_drop = { VAR = te_pa_mam_org_sweep_until_$MV$ }
 		te_pa_drop = { VAR = te_pa_mam_org_inquiry_until_$MV$ }

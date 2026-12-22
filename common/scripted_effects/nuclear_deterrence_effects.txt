@@ -2348,6 +2348,18 @@ nd_start_unconfirmed_warning = {
 			}
 		}
 		else = {
+			# In a war outside a crisis the surcharge draws little but this
+			# event, so the next one waits ten weeks (#1904). A warning the
+			# launch crews execute sets no mark. The AI's order weighs more in
+			# such a war (nuclear_incident.1.c), which keeps the war-year risk
+			# of rework spec §2.1 (test_nuclear_incident_risk.TestSpecBands).
+			if = {
+				limit = {
+					has_war_with = scope:nd_warning_suspect
+					nd_in_crisis = no
+				}
+				set_variable = { name = nd_warning_quiet value = 1 days = 70 }
+			}
 			trigger_event = { id = nuclear_incident.1 popup = yes }
 		}
 	}
@@ -2749,12 +2761,14 @@ nd_record_nuclear_use = {
 		set_variable = { name = nd_exchange_last_launch value = game_date }
 		set_variable = { name = nd_exchange_answer value = 0 }
 		if = { limit = { has_variable = nd_exchange_offer_sent } remove_variable = nd_exchange_offer_sent }
+		if = { limit = { has_variable = nd_exchange_terms } remove_variable = nd_exchange_terms }
 		save_scope_as = nd_exchange_launching
 		$VICTIM$ = {
 			set_variable = { name = nd_exchange_revision value = scope:nd_exchange_launching.var:nd_exchange_revision }
 			set_variable = { name = nd_exchange_last_launch value = game_date }
 			set_variable = { name = nd_exchange_answer value = 0 }
 			if = { limit = { has_variable = nd_exchange_offer_sent } remove_variable = nd_exchange_offer_sent }
+			if = { limit = { has_variable = nd_exchange_terms } remove_variable = nd_exchange_terms }
 		}
 	}
 	nd_log_context = yes

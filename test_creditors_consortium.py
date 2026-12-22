@@ -620,7 +620,7 @@ class ReviewFixesTest(unittest.TestCase):
     def test_10_texts_say_what_the_script_does(self):
         concepts = read("localization/english/te_concepts_l_english.yml")
         receivership = [l for l in concepts.splitlines() if l.startswith(" debt_receivership_effects_desc:")][0]
-        self.assertIn("up to #R 0.25%#!", receivership)
+        self.assertIn("up to #R 0.15 percentage points#! higher", receivership)
         self.assertIn("up to #v 36#!", receivership)
         guarantee = [l for l in concepts.splitlines() if l.startswith(" concept_consortium_guarantee_desc:")][0]
         self.assertNotIn("a receivership or its currency union", guarantee)
