@@ -451,18 +451,45 @@ te_demog_wc_war_shock_floor = {
 	multiply = total_population
 }
 
-# State scope: how much of a migration is refugees (spec §2.5): devastation,
-# turmoil and the owner being at war. A state's devastation reads as a 0-1 share,
-# as turmoil does (vanilla compares devastation > 0.1, >= 0.5), though
-# add_devastation takes points. The bareword reads are checked in game by
-# te_debug_demog.1 option b's census line (Owner checks).
+# State scope: the trouble the state's people leave, 0-1, and so the share of its departures who are refugees (spec
+# §2.5; demographics_model.origin_trouble): its devastation; its turmoil past te_demog_k_crisis_turmoil_min (vanilla's
+# own floor for a mass migration, MASS_MIGRATION_ORIGIN_MIN_TURMOIL); a famine; and, while its owner is at war, how much
+# of the country the enemy holds, so a war fought overseas makes no refugees at home. A state's devastation reads as a
+# 0-1 share, as turmoil does (vanilla compares devastation > 0.1, >= 0.5), though add_devastation takes points. The
+# bareword reads are checked in game by te_debug_demog.1 option b's census line (Owner checks).
 te_demog_crisis = {
-	value = 0
+	value = turmoil
+	subtract = te_demog_k_crisis_turmoil_min
+	min = 0
 	add = devastation
-	add = turmoil
+	if = {
+		limit = { has_famine = yes }
+		add = te_demog_k_crisis_famine
+	}
 	if = {
 		limit = { owner = { is_at_war = yes } }
-		add = te_demog_k_crisis_at_war
+		add = owner.te_demog_crisis_occupied
+	}
+	min = 0
+	max = 1
+}
+
+# THIS = a country: occupation's part of its states' trouble (te_demog_crisis): the share of it an enemy holds
+# (enemy_occupation, 0-1) x te_demog_k_crisis_occupied.
+te_demog_crisis_occupied = {
+	value = enemy_occupation
+	multiply = te_demog_k_crisis_occupied
+	min = 0
+	max = te_demog_k_crisis_occupied
+}
+
+# State scope: the share of its arrivals who are refugees: its owner's, from the last country census
+# (te_dg_ref_in, te_demog_country_census). 0 before one.
+te_demog_arrivals_refugee = {
+	value = 0
+	if = {
+		limit = { owner = { has_variable = te_dg_ref_in } }
+		value = owner.var:te_dg_ref_in
 	}
 	min = 0
 	max = 1

@@ -41,7 +41,7 @@ class Inputs:
     wealth_tfr: float | None = None      # pop-weighted SoL curve from the walk
     means_add: float = 0.0               # static modifiers' state_fertility_means_add (Family Limitation 0.6); laws' lines come through mods
     female_job_share: float = 0.3        # light industry + services share of the employed
-    crisis: float = 0.0                  # 0..1: war, devastation, turmoil at the origin
+    crisis: float = 0.0                  # 0..1: refugees' share of the migration (origin_trouble, country_refugee_share)
     inflow_years: int = 0                # consecutive years of net inflow (chain migration)
     mods: dict = field(default_factory=dict)   # {modifier type: total} the state reads (demographics_modifiers.totals)
     turmoil: float = 0.0                 # 0..1: the state's turmoil at the step (te_dg_in_turm)
@@ -1093,6 +1093,24 @@ def labour_balance_weight(balance, sign):
         return clamp((start - balance) / (start - full), 0.0, 1.0)
     start, full = P.LABOUR_BALANCE_HIGH
     return clamp((balance - start) / (full - start), 0.0, 1.0)
+
+
+def origin_trouble(devastation=0.0, turmoil=0.0, occupied=0.0, famine=False):
+    """Refugees' share of a state's departures, 0-1 (te_demog_crisis): devastation, turmoil past CRISIS_TURMOIL_MIN, a
+    famine, and the share of the country an enemy holds (0 at peace)."""
+    return clamp(devastation + max(0.0, turmoil - P.CRISIS_TURMOIL_MIN) + (P.CRISIS_FAMINE if famine else 0.0)
+                 + P.CRISIS_OCCUPIED * clamp(occupied, 0.0, 1.0), 0.0, 1.0)
+
+
+def country_refugee_share(moves):
+    """Refugees' share of a country's states' arrivals next year (te_dg_ref_in, te_demog_country_census), from this
+    year's [(a state's net migration without its known moves, refugees' share of it)]. The people who moved inside the
+    country are the smaller of the states' losses and gains, and carry the losing states' refugee share; the rest of the
+    arrivals came from abroad and count none."""
+    lost = sum(-net for net, _ in moves if net < 0)
+    gained = sum(net for net, _ in moves if net > 0)
+    fled = sum(-net * share for net, share in moves if net < 0)
+    return min(1.0, fled / max(lost, gained, 1.0)) if gained > 0 else 0.0
 
 
 def migrant_profile(inp, balance=None, sign=0):

@@ -217,7 +217,7 @@ class TestStepWithKnownMoves(unittest.TestCase):
         # what the engine did: the change holds the moves, the transit dead and the other kills
         pop = ring.total + eb - ed - kills - counters.dead + residual
         eng = _engine_for(inp, YEAR + 1, pop)
-        eng.fixtures.update({"te_demog_crisis": 0.0,
+        eng.fixtures.update({"te_demog_crisis": 0.0, "te_demog_arrivals_refugee": 0.0,
                              "te_demog_family_transport": inp.mods.get(P.FAMILY_MIGRATION_TYPE, 0.0)})
         for k in range(P.RING_YEARS):
             if ring.f[k] or ring.m[k]:

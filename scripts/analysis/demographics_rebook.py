@@ -35,7 +35,7 @@ import demographics_save_inputs as S
 
 STEP_VARS = ("te_dg_year", "te_dg_stepped", "te_dg_people", "te_dg_net_migration", "te_dg_inflow_years",
              "te_dg_sol", "te_dg_lit", "te_dg_urban_share", "te_dg_fjob_share", "te_dg_wtfr", "te_dg_agr_share",
-             "te_dg_in_turm", "te_dg_rs_net", "te_dg_fws_wk", "te_dg_low_share")
+             "te_dg_in_turm", "te_dg_rs_net", "te_dg_ref_share", "te_dg_fws_wk", "te_dg_low_share")
 BAND_VARS = tuple(f"te_dg_b{s}{b}" for s in "fm" for b in range(P.BANDS))
 RING_VARS = (("te_dg_scale", "te_dg_pf", "te_dg_pm", "te_dg_pa", "te_dg_ring")
              + tuple(f"te_dg_{s}{k}" for s in "fm" for k in range(P.RING_YEARS)))
@@ -68,16 +68,15 @@ def _year_of_date(date):
 
 
 def read_save(path, year_of=None, ring=False):
-    """{year, states: {sid: {owner, region, devastation, vars, ring}}, countries: {cid: {tag, laws, techs, at_war}},
+    """{year, states: {sid: {owner, region, devastation, vars, ring}}, countries: {cid: {tag, laws, techs}},
     techs_known}: what the re-walk reads from one save. ring: also the slots (a plain-text save's te_dg_f<k>/m<k>;
     extract_all.py keeps them only in its ring years). techs_known: the save holds every technology (plain text), not
     only the medical ones (the JSON)."""
     if str(path).endswith(".json"):
         data = json.loads(Path(path).read_text(encoding="utf-8"))
-        at_war = {cid for w in data.get("wars", []) for cid in w.get("participants", [])}
         laws, techs = data.get("laws", {}), data.get("techs", {})
         countries = {cid: {"tag": c.get("tag", ""), "laws": frozenset(laws.get(cid, ())) & women_laws(),
-                           "techs": frozenset(techs.get(cid, ())), "at_war": cid in at_war}
+                           "techs": frozenset(techs.get(cid, ()))}
                      for cid, c in data.get("countries", {}).items()}
         states = {}
         for sid, st in data.get("states", {}).items():
@@ -96,7 +95,7 @@ def read_save(path, year_of=None, ring=False):
         techs = rec.get("acquired_technologies", "").strip("{} ").split()
         acquired[rec.get("country")] = frozenset(techs)
     countries = {cid: {"tag": c["tag"], "laws": frozenset(c["laws"]) & women_laws(),
-                       "techs": acquired.get(cid, frozenset()), "at_war": False}
+                       "techs": acquired.get(cid, frozenset())}
                  for cid, c in raw_countries.items()}
     states = {}
     for sid, st in raw_states.items():
@@ -142,6 +141,18 @@ def _transport(known, cid, year):
     return known[max(years)].get(cid, frozenset()) if years else frozenset()
 
 
+def refugee_share(rec):
+    """Refugees' share of the migration a state's step booked: what the step stored (te_dg_ref_share, from
+    2026-12-22). An older save holds none: departures then take the trouble it does hold, the state's devastation and
+    turmoil (no famine or occupation), and arrivals none."""
+    v = rec["vars"]
+    if "te_dg_ref_share" in v:
+        return v["te_dg_ref_share"]
+    if booked_residual(v) >= 0:
+        return 0.0
+    return M.origin_trouble(devastation=rec.get("devastation", 0.0) / 100.0, turmoil=v.get("te_dg_in_turm", 0.0))
+
+
 def inputs(rec, prev, country, year, known):
     """The model's Inputs for a state's step from its stored walk (and the step before's chain-migration count, which
     the profile read before the step counted this year). The profile's types are the totals the laws' and
@@ -150,8 +161,7 @@ def inputs(rec, prev, country, year, known):
     laws = country["laws"] if country else frozenset()
     techs = (country["techs"] | _transport(known, rec["owner"], year)) if country else frozenset()
     mods = DM.totals(migrant_lines(), techs, laws, types=PROFILE_TYPES)
-    crisis = (rec.get("devastation", 0.0) / 100.0 + v.get("te_dg_in_turm", 0.0)
-              + (P.CRISIS_AT_WAR if country and country["at_war"] else 0.0))
+    crisis = refugee_share(rec)
     return M.Inputs(sol=v.get("te_dg_sol", 8.0), literacy=v.get("te_dg_lit", 0.2),
                     urban_share=v.get("te_dg_urban_share", 0.1), laws=laws, techs=techs, mods=mods,
                     female_job_share=v.get("te_dg_fjob_share", 0.0), crisis=M.clamp(crisis, 0.0, 1.0),

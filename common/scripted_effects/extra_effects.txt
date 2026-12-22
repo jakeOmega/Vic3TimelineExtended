@@ -1113,6 +1113,9 @@ nuclear_strike_pm_restore = {
 # notification announces a state different from where most pops actually arrive.
 # The outer any_state check guarantees ordered_state will save migration_target,
 # so no stale-scope handling is needed when called multiple times per pulse.
+#
+# The census books the people moved as refugees at both ends: known moves, by the refugee kind's profile
+# (te_demog_resettle_effects.txt; code 4 is demographics_params.RESETTLE_PROFILES' special_settlements, all refugees).
 trigger_mass_migration = {
 	if = {
 		limit = {
@@ -1140,11 +1143,21 @@ trigger_mass_migration = {
 			save_scope_as = migration_target
 		}
 
+		set_local_variable = { name = te_dg_expelled value = 0 }
 		every_scope_pop = {
 			limit = { culture = scope:curr_culture }
+			change_local_variable = { name = te_dg_expelled add = total_size }
 			move_partial_pop = {
 				state = scope:migration_target
 				population_ratio = $POP_RATIO$
+			}
+		}
+		if = {
+			limit = { local_var:te_dg_expelled > 0 }
+			change_local_variable = { name = te_dg_expelled multiply = $POP_RATIO$ }
+			te_demog_note_expelled = { SIDE = o NAME = te_dg_rs_out }
+			scope:migration_target = {
+				te_demog_note_expelled = { SIDE = i NAME = te_dg_rs_in }
 			}
 		}
 
