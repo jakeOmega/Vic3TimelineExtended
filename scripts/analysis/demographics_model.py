@@ -43,6 +43,7 @@ class Inputs:
     female_job_share: float = 0.3        # light industry + services share of the employed
     crisis: float = 0.0                  # 0..1: war, devastation, turmoil at the origin
     inflow_years: int = 0                # consecutive years of net inflow (chain migration)
+    family_law: float = 0.0              # the migration law's families among arrivals x their foreign share (te_demog_family_law)
     mods: dict = field(default_factory=dict)   # {modifier type: total} the state reads (demographics_modifiers.totals)
     turmoil: float = 0.0                 # 0..1: the state's turmoil at the step (te_dg_in_turm)
     medicine: dict | None = None         # the drifted access and treatments the step holds; None = at the targets
@@ -1102,7 +1103,10 @@ def migrant_profile(inp, balance=None, sign=0):
     women = women_worker_share(inp) / P.WOMEN_WORKER_PARITY
     family = P.FAMILY_BASE + inp.mods.get(P.FAMILY_MIGRATION_TYPE, 0.0)   # the transport technologies' line
     family += min(P.CHAIN_CAP, P.CHAIN_STEP * inp.inflow_years)
-    family = clamp(family, 0.0, max(0.0, 1.0 - refugee - P.LABOUR_FLOOR))   # labour keeps its floor (#1067)
+    cap = max(0.0, 1.0 - refugee - P.LABOUR_FLOOR)   # labour keeps its floor (#1067)
+    family = clamp(family, 0.0, cap)
+    if sign > 0:
+        family = clamp(family + inp.family_law, 0.0, cap)   # the migration law's, on arrivals only, after the cap
     labour = max(0.0, 1.0 - family - refugee)
     labour_f = clamp(P.LABOUR_FEMALE_SHARE_MIN + inp.female_job_share * women
                      * (P.LABOUR_FEMALE_SHARE_MAX - P.LABOUR_FEMALE_SHARE_MIN),

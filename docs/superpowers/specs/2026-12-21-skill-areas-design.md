@@ -50,7 +50,7 @@ Per state, once a year in the census, with i a skill, j a profession, p a free p
 - e is the share of workers who are new this year: a fifth of the people aged 15 to 19 over everyone of working age. A young
   population learns, and forgets, faster than an old one.
 - a = 0.02 is adults' own training, only when there is more to learn.
-- Net immigration then mixes in the country's mean, as in steps 1 to 3.
+- Net migration then mixes in: the country's mean for people from its other states, the world migrant pool for foreigners (§ 5).
 
 **Trained share.** `q[j] = min(1, Σi w[j,i] × S[i] / L[j])`, and `spare[j] = max(0, q[j] × N − workers in j)`
 
@@ -108,8 +108,9 @@ fall to 0.8 in 2062): his country's workers of 1994 are at ×3.1 for academics, 
    Providers, Autonomous Logistics; and Conscription Centers, which employ nobody of their own.
 3. **Country pool (built):** once a year each state gives 1% of each skill's stock (S × N) to its country, and gets back a
    share in proportion to the skill its jobs call for, `D = Σj employed[j] × L[j] × w[j,i]`. The country's total is unchanged.
-4. **Global migrant pool:** leavers average their skills into global figures, arrivals draw from them as laws and policies
-   allow, and drawing above the average lowers it. Net flows only.
+4. **Global migrant pool (built, no laws yet):** leavers average their skills into global figures, arrivals draw from them as
+   laws and policies allow (`country_migrant_skill_mult`, `country_emigrant_skill_mult`), and drawing above the average
+   lowers it for the rest. Net flows only.
 5. **An AI run,** to see whether AI countries value schools and the ministries enough, and that jobs fill.
 6. **Skills read by other systems,** each its own design: medicine for the census's mortality, Letters speeding the other
    skills' training, Command feeding army quality.
@@ -130,4 +131,5 @@ Claude's, for the owner to overrule:
 ## 7. Open questions
 
 - Every figure in § 4 marked a first guess.
-- Which laws set the migrants' draw (§ 5, item 4).
+- Which laws set the migrants' draw (§ 5, item 4): the migration laws' own PR. Leavers are 20% more skilled than those who
+  stay by default (his first pass, to tune in play).

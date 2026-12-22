@@ -1281,7 +1281,8 @@ class TestCohortScript(unittest.TestCase):
             pop = ring.total + flows["eb"] - flows["ed"] - war_dead - kills + flows["migration"]
             migration = 0.0 if abs(flows["migration"]) < P.RESIDUAL_NOISE_SHARE * ring.total else flows["migration"]
             # the transport term is the script's own read of the techs' line (modifier:, from _mod_fixtures)
-            fixtures = {"te_demog_crisis": flows["crisis"]}
+            inp = dataclasses.replace(inp, family_law=flows.get("family_law", 0.0))
+            fixtures = {"te_demog_crisis": flows["crisis"], "te_demog_family_law": flows.get("family_law", 0.0)}
         stub = None
         if stub_flows:
             # the profile as the model's step reads it: with the ring's last count of women among the workers
@@ -1454,6 +1455,7 @@ class TestCohortScript(unittest.TestCase):
         inp = _with_migrant_lines(dataclasses.replace(
             self.INP, techs=self.INP.techs | flows.get("techs", frozenset()), crisis=flows["crisis"],
             inflow_years=flows.get("inflow_years") or 0, female_job_share=flows["fjob_share"],
+            family_law=flows.get("family_law", 0.0),
             work_female_share=eng.ring_before.fws_work))   # the last count the step read (2026-10-25)
         sign = 1 if eng.locals["te_dg_mig_in"] > 0 else -1 if eng.locals["te_dg_mig_out"] > 0 else 0
         prof = demographics_model.migrant_profile(inp, eng.balance_before, sign)
@@ -1483,6 +1485,23 @@ class TestCohortScript(unittest.TestCase):
         self.close(eng.vars["te_dg_net_migration"], 4000.0, what="net migration")
         self.assertGreater(eng.locals["te_dg_mig_in"], 0)
         self.assertEqual(eng.locals["te_dg_mig_out"], 0)
+
+    def test_flows_a_migration_law_keeps_families_out_of_arrivals_only(self):
+        """Guest Workers' -40 points come off after the cap (past it here: every transport tech and the longest chain),
+        go to the labour kind, and leave departures alone (owner, 2026-12-21)."""
+        techs = frozenset({"railways", "paddle_steamer", "combustion_engine", "commercial_aviation",
+                           "jet_engine_technology"})
+        children = {}
+        for migration in (4000.0, -4000.0):
+            for law in (0.0, -0.4):
+                flows = dict(eb=2500.0, ed=2100.0, migration=migration, crisis=0.0, fjob_share=0.4, inflow_years=12,
+                             techs=techs, family_law=law)
+                eng, ring, figures, pop = self.step_both(flows=flows)
+                self.check_step(eng, ring, figures, pop)
+                self.check_flows(eng, flows, want_inflow_years=13 if migration > 0 else 0)
+                children[migration, law] = eng.locals["te_dg_pf0"] + eng.locals["te_dg_pm0"]
+        self.close(children[4000.0, 0.0] - children[4000.0, -0.4], 0.4 * 0.35, rel=1e-6, what="children among arrivals")
+        self.assertEqual(children[-4000.0, 0.0], children[-4000.0, -0.4])
 
     def test_flows_for_emigration(self):
         flows = dict(eb=2500.0, ed=2100.0, migration=-6000.0, crisis=0.35, fjob_share=0.1, war=300.0, inflow_years=5)

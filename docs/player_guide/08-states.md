@@ -893,8 +893,21 @@ neglected one costs you as slowly.
 Skilled people also move within your country. Each year every state puts 1% of its
 skills into a national pool, and the pool goes back out by the skill the states' jobs
 call for. States full of offices, factories and universities slowly gain, and farming
-states lose, but the country's total stays the same: only schools, literacy and wealth
-add to it.
+states lose, but the country's total stays the same: only schools, literacy, wealth and
+immigration add to it.
+
+Migrants carry skills across borders. Those who leave are on average 20% more skilled
+than those who stay, so a country that loses people loses skill as well. Those who
+arrive bring what the world's migrants have that year, which the Demographics tab
+shows when you hover a skill. Immigration from poorly schooled countries lowers a
+well-schooled country's average for a time, and raises a backward one's.
+
+Laws change who comes and who goes. Selective Immigration draws migrants 50% more
+skilled than the world's average, Guest Workers 15% less, and each level of the
+Migration Controls institution adds 2%. Both new laws also bring more workers and
+fewer families, Guest Workers most of all. Persecuting minorities, Outlawed Dissent,
+Censorship and Serfdom drive the trained abroad, while Protected Speech and the
+Ministry of Science help keep them. Closed Borders stops most of that loss.
 
 Each profession draws on a mix of skills and needs a certain level of them, high
 for engineers and officers, low for clerks and farmers. That gives the share of

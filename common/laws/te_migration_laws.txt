@@ -35,6 +35,9 @@ law_guest_workers = {
 		state_migration_pull_mult = 0.1
 		# Hired for a term and housed apart, few take up the majority's ways.
 		state_assimilation_mult = -0.25
+		# Hired for strength, not schooling, and without their families (the census: demographics.md, "Migration laws").
+		country_migrant_skill_mult = -0.15
+		country_immigrant_family_add = -0.4
 	}
 
 	ai_enact_weight_modifier = {
@@ -67,6 +70,9 @@ law_selective_immigration = {
 		country_mass_migration_attraction_mult = -0.4
 		# Every application is examined.
 		country_bureaucracy_investment_cost_factor_mult = 0.05
+		# The census: the best trained of the world's migrants, and fewer dependents (demographics.md, "Migration laws").
+		country_migrant_skill_mult = 0.5
+		country_immigrant_family_add = -0.15
 	}
 
 	ai_enact_weight_modifier = {

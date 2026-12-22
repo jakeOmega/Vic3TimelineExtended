@@ -18,6 +18,11 @@ te_demog_k_sk_entry_max = 0.06
 # The share of its skills each state puts into its country's pool a year; the pool goes back out by the skill the states' jobs
 # call for, so the country keeps its total (te_demog_sk_pool).
 te_demog_k_sk_pool = 0.01
+# How much more skilled the people who leave a country are than those who stay, before country_emigrant_skill_mult, and the
+# most the two may reach. Never under 0: a country would raise its average by losing people. The
+# base is the owner's first pass (2026-12-21), to tune in play.
+te_demog_k_sk_leaver = 0.2
+te_demog_k_sk_leaver_max = 0.6
 # The fewest people a quarter's hand-out qualifies for a profession, as a share of its employed: a state whose workers
 # already use every trained person still replaces about 2% of them a year.
 te_demog_k_sk_floor = 0.005
@@ -209,6 +214,38 @@ te_demog_sk_entry = {
 		divide = { value = var:te_dg_people multiply = var:te_dg_wa_share min = 1 }
 		min = te_demog_k_sk_entry_min
 		max = te_demog_k_sk_entry_max
+	}
+}
+
+# Country scope: how much more skilled its emigrants are than its people, and its immigrants than the world's migrants (1 is
+# the same).
+te_demog_sk_leaver_extra = {
+	value = te_demog_k_sk_leaver
+	add = modifier:country_emigrant_skill_mult
+	min = 0
+	max = te_demog_k_sk_leaver_max
+}
+te_demog_sk_arrival_draw = {
+	value = 1
+	add = modifier:country_migrant_skill_mult
+	min = 0.25
+	max = 2
+}
+
+# State scope: workers per migrant over workers per resident, from the last count's migrants (te_dg_mig_wk) and people: the
+# children families bring don't dilute a state's skills.
+te_demog_sk_migrant_workers = {
+	value = 1
+	if = {
+		limit = {
+			has_variable = te_dg_mig_wk
+			has_variable = te_dg_wa_share
+			var:te_dg_wa_share > 0
+		}
+		value = var:te_dg_mig_wk
+		divide = { value = var:te_dg_wa_share min = 0.1 }
+		min = 0.5
+		max = 2
 	}
 }
 

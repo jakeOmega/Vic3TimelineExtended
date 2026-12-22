@@ -78,6 +78,7 @@ class TestNames(unittest.TestCase):
         types = set(json.loads((VANILLA / "modifier_types.json").read_text(encoding="utf-8")))
         named = set(re.findall(r"modifier:(\w+)", VALUES.read_text(encoding="utf-8-sig")))
         self.assertGreater(len(named), 30)
+        types |= _mod_names("modifier_type_definitions", r"^(country_(?:em|m)igrant_skill_mult) = \{")
         self.assertEqual(sorted(named - types), [])
 
     def test_no_calendar(self):
@@ -225,6 +226,21 @@ class TestSkills(unittest.TestCase):
         self.assertEqual(self.k["te_demog_k_sk_pool"], 0.01)   # the Help page and the guide say 1%
         self.assertIn("every state puts 1% of its skills into a national pool", loc)
 
+    def test_the_world_pool_covers_every_skill(self):
+        world = _body(self.text, "te_demog_sk_world")
+        for call in ("te_demog_sk_world_add", "te_demog_sk_world_store"):
+            self.assertEqual(sorted(re.findall(rf"{call} = \{{ A = (\w+) \}}", world)), sorted(SKILLS), call)
+        for a in SKILLS:
+            for part in ("wm", "wk"):
+                self.assertIn(f"name = te_sk_{part}_{a} value = 0", world)
+        on_actions = (ROOT / "common" / "on_actions" / "te_demog_on_actions.txt").read_text(encoding="utf-8-sig")
+        self.assertEqual(on_actions.count("te_demog_sk_world = yes"), 1)
+
+    def test_a_country_never_gains_by_losing_people(self):
+        extra = _body(VALUES.read_text(encoding="utf-8-sig"), "te_demog_sk_leaver_extra")
+        self.assertIn("min = 0", extra)
+        self.assertEqual(self.k["te_demog_k_sk_leaver"], 0.2)   # the Help page and the guide say 20%
+
     def test_every_feature_is_zeroed_and_summed(self):
         init, pop = _body(self.text, "te_demog_sk_walk_init"), _body(self.text, "te_demog_sk_walk_pop")
         for f in FEATURES:
@@ -277,12 +293,41 @@ class TestModifierTypes(unittest.TestCase):
     def test_every_type_is_read(self):
         named = set(re.findall(r"(?m)^(\w+) = \{", self.TYPES.read_text(encoding="utf-8-sig")))
         read = {f"state_skill_{a}_training_mult" for a in SKILLS} | {f"state_skill_need_{p}_add" for p in PROFESSIONS} \
-            | {f"state_skill_level_{p}_mult" for p in PROFESSIONS}
+            | {f"state_skill_level_{p}_mult" for p in PROFESSIONS} \
+            | {"country_migrant_skill_mult", "country_emigrant_skill_mult", "country_immigrant_family_add"}
         self.assertEqual(named, read)
         text = EFFECTS.read_text(encoding="utf-8-sig")
         self.assertIn("modifier:state_skill_$A$_training_mult", text)
         self.assertIn("modifier:state_skill_need_$P$_add", text)
         self.assertIn("modifier:state_skill_level_$P$_mult", text)
+        values = VALUES.read_text(encoding="utf-8-sig")
+        self.assertIn("modifier:country_migrant_skill_mult", _body(values, "te_demog_sk_arrival_draw"))
+        self.assertIn("modifier:country_emigrant_skill_mult", _body(values, "te_demog_sk_leaver_extra"))
+        demog = (ROOT / "common" / "script_values" / "te_demog_values.txt").read_text(encoding="utf-8-sig")
+        self.assertIn("owner.modifier:country_immigrant_family_add", _body(demog, "te_demog_family_law"))
+
+    def test_the_laws_carry_the_approved_migrant_figures(self):
+        """The owner's list of 2026-12-21 ("we can tweak numbers in playtesting"): who carries each migrant type."""
+        carried = {}
+        for folder in ("laws", "institutions"):
+            for path in sorted((ROOT / "common" / folder).glob("*.txt")):
+                name = None
+                for line in path.read_text(encoding="utf-8-sig").splitlines():
+                    top = re.match(r"(?:\w+:)?(\w+) = \{", line)
+                    name = top.group(1) if top else name
+                    m = re.match(r"\s+(country_(?:migrant_skill|emigrant_skill)_mult|country_immigrant_family_add) = (\S+)", line)
+                    if m:
+                        carried.setdefault(m.group(1), {})[name] = float(m.group(2))
+        self.assertEqual(carried, {
+            "country_migrant_skill_mult": {
+                "law_guest_workers": -0.15, "law_selective_immigration": 0.5, "law_ministry_of_science": 0.1,
+                "institution_migration_controls": 0.02},
+            "country_immigrant_family_add": {"law_guest_workers": -0.4, "law_selective_immigration": -0.15},
+            "country_emigrant_skill_mult": {
+                "law_closed_borders": -0.5, "law_outlawed_dissent": 0.2, "law_censorship": 0.1,
+                "law_protected_speech": -0.1, "law_serfdom": 0.1, "law_ministry_of_science": -0.1,
+                "law_minority_rights_violent_hostility": 0.4, "law_minority_rights_ghettoization": 0.25,
+                "law_minority_rights_discrimination": 0.1}})
 
     def test_schools_and_ministries_carry_the_training(self):
         text = (ROOT / "common" / "institutions" / "extra_institutions.txt").read_text(encoding="utf-8-sig")
@@ -310,6 +355,19 @@ def targets(pops, q=0.0, mu=None, k=None):
     k, n = k or _constants(), sum(p[0] for p in pops)
     return {a: max(1 + q + (mu or {}).get(a, 0), 0) * sum(w * m * sum(c.get(x, 0) * f[x] for x in f) for w, m, f in pops) / n
             for a, c in _coefficients(k).items()}
+
+
+def foreign_share(nets):
+    """The share of its states' migration that crossed a country's border, signed (te_demog_sk_foreign_share)."""
+    came, left = sum(n for n in nets if n > 0), -sum(n for n in nets if n < 0)
+    return 0.0 if came == left else (came - left) / max(came, left)
+
+
+def world(countries):
+    """What a head of the world's migrants brings of one skill: (net migrants, skill, leavers' extra, arrivals' draw)."""
+    left, came = [c for c in countries if c[0] < 0], [c for c in countries if c[0] > 0]
+    stock = sum(-n * s * (1 + extra) for n, s, extra, _ in left)
+    return stock / sum(-c[0] for c in left) * sum(c[0] for c in came) / sum(n * draw for n, _, _, draw in came)
 
 
 def step(s, t, entry, mig=0.0, country=0.0, adult=0.02):
@@ -379,6 +437,22 @@ class TestModel(unittest.TestCase):
         self.assertAlmostEqual(after[2], 0.3 * 0.99)     # no jobs that use it: gives its 1%, gets nothing
         self.assertEqual(pool([(0.5, 100.0, 40.0)]), [0.5])     # one state keeps what it has
         self.assertEqual(pool([(0.5, 100.0, 0.0), (0.2, 50.0, 0.0)]), [0.5, 0.2])
+
+    def test_moves_inside_a_country_are_not_foreign(self):
+        self.assertEqual(foreign_share([500, -500]), 0)
+        self.assertEqual(foreign_share([500, 0]), 1)
+        self.assertAlmostEqual(foreign_share([500, -300]), 0.4)
+        self.assertAlmostEqual(foreign_share([300, -500]), -0.4)
+        self.assertAlmostEqual(foreign_share([300, -500]) * -500, 200)     # the country's own net
+
+    def test_the_world_pool_hands_out_what_a_head_of_leavers_brought(self):
+        plain = [(-300, 0.2, 0, 1), (-100, 0.6, 0, 1), (250, 0.8, 0, 1), (150, 0.4, 0, 1)]
+        self.assertAlmostEqual(world(plain), 0.3)
+        choosy = plain[:2] + [(250, 0.8, 0, 1.5), (150, 0.4, 0, 1)]
+        g = world(choosy)
+        self.assertLess(g, 0.3)          # the other country's arrivals bring less
+        self.assertGreater(g * 1.5, 0.3)
+        self.assertAlmostEqual((250 * 1.5 * g + 150 * g) / 400, 0.3)
 
     def test_a_raised_level_leaves_fewer_trained(self):
         s = targets(self.LITERATE)

@@ -1,0 +1,37 @@
+﻿# The laws that decide how skilled the people who leave a country are (owner, 2026-12-21: brain drain). Each line adds to
+# the census's base, te_demog_k_sk_leaver (20% above the people who stay); the total is kept between 0 and 60%
+# (te_demog_sk_leaver_extra; demographics.md, "Migration laws"). The three minority-rights laws and the Ministry of
+# Science, the mod's own, carry theirs in extra_laws.txt.
+
+# Exit visas: the trained can't leave.
+INJECT:law_closed_borders = {
+	modifier = {
+		country_emigrant_skill_mult = -0.5
+	}
+}
+
+INJECT:law_outlawed_dissent = {
+	modifier = {
+		country_emigrant_skill_mult = 0.2
+	}
+}
+
+INJECT:law_censorship = {
+	modifier = {
+		country_emigrant_skill_mult = 0.1
+	}
+}
+
+INJECT:law_protected_speech = {
+	modifier = {
+		country_emigrant_skill_mult = -0.1
+	}
+}
+
+# Peasants can't leave (vanilla's state_peasants_mass_migration_disallowed_bool), so those who do are the trained. Not on
+# Manorialism, its variant, which lets them.
+INJECT:law_serfdom = {
+	modifier = {
+		country_emigrant_skill_mult = 0.1
+	}
+}

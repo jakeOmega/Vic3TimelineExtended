@@ -331,6 +331,7 @@ institution_migration_controls = {
 	modifier = {
 		country_mass_migration_attraction_mult = -0.1
 		country_migration_restrictiveness_add = 10
+		country_migrant_skill_mult = 0.02	# the census: literacy tests at the border (owner, 2026-12-21)
 		country_leverage_resistance_mult = 0.05
 	}
 }
