@@ -138,6 +138,37 @@ class TestTripwire(unittest.TestCase):
             with self.subTest(change=change):
                 self.assert_trips({**SANE, **change}, why)
 
+    def test_sign_4_stands_aside_in_a_famine_and_after_a_change_of_land(self):
+        """2026-12-22: the AI run of 1836-1900 logged 21 states with a life expectancy under 5, none a runaway: small
+        starving states losing people, and states that had just gained or lost most of their land."""
+        guarded = {**SANE, "te_dg_rate_guard": 2.0}
+        lahej = {**guarded, "te_dg_walk_pop": 78_749.0, "te_dg_walk_pop_prev": 88_203.0, "te_dg_e0": 1.81,
+                 "te_dg_cbr": 0.02, "te_dg_cdr": 91.43, "te_dg_net_migration": -1_026.0, "te_dg_sev_share": 0.6}
+        zambia = {**guarded, "te_dg_walk_pop": 4_117.0, "te_dg_walk_pop_prev": 4_469.0, "te_dg_e0": 2.43,
+                  "te_dg_sev_share": 0.6}
+        self.assert_quiet(lahej)
+        self.assert_quiet(zambia)
+        # with nobody much starving there is no famine to explain it
+        self.assert_trips({**lahej, "te_dg_sev_share": 0.04}, 4)
+        self.assert_trips({**zambia, "te_dg_sev_share": 0.04}, 8)
+        # a starving state that grows is a runaway
+        self.assert_trips({**lahej, "te_dg_walk_pop": 95_000.0}, 4)
+        # land: at the census that sees it and the one after
+        pegu = {**guarded, "te_dg_walk_pop": 1_380_862.0, "te_dg_walk_pop_prev": 1_382_080.0, "te_dg_e0": 0.5}
+        self.assert_trips(pegu, 4)
+        self.assert_quiet({**pegu, "te_dg_chk_land": 1.0})
+        # the exceptions are sign 4's and guard 2's only
+        self.assert_trips({**lahej, "te_dg_in_crowd": 5.1}, 6)
+        self.assert_trips({**lahej, "te_dg_e0": 30.0, "te_dg_rate_guard": 3.0}, 8)
+
+    def test_a_change_of_two_provinces_marks_the_land(self):
+        for old, new, marked in ((1.0, 20.0, True), (28.0, 2.0, True), (14.0, 13.0, False), (7.0, 7.0, False)):
+            with self.subTest(old=old, new=new):
+                eng = _engine({**SANE, "te_dg_provinces": old}, prov_step=None)
+                eng.locals["te_dg_prov"] = new
+                eng.call("te_debug_demog_province_change")
+                self.assertEqual("te_dg_chk_land" in eng.vars, marked)
+
     def test_sign_5_skips_a_census_whose_rise_is_mostly_migration(self):
         """#1500: the deaths term floors for one census where arrivals swamp the base the year's deaths were counted
         against. The three trips the observer games logged, at their figures: each rise is 97-102% migration."""
