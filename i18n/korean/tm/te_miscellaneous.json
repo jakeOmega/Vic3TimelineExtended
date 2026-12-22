@@ -2449,7 +2449,7 @@
  },
  "SR_INCREASE_FUNDING_DESC": {
   "en": "Allocate additional resources to accelerate the [concept_space_race].",
-  "ko": "[concept_space_race]를 앞당기기 위해 자원을 추가로 배정합니다."
+  "ko": "[concept_space_race]을 앞당기기 위해 자원을 추가로 배정합니다."
  },
  "SR_INCREASE_FUNDING_EFFECT": {
   "en": "Funding increased. Progress accelerates but innovation is further reduced.",
@@ -3881,7 +3881,7 @@
  },
  "TE_DC_STAT_CAPACITY_TT": {
   "en": "#header Construction Capacity#!\\nEvery $te_construction_market_site$ level provides construction by its production method, from 1 a week for $pm_wooden_buildings$ to 24 for $pm_self_replicating_construction$, scaled by its staffing and throughput. $te_direct_construction_base_modifier$ and Barracks under the Engineering & Logistics principle add to it, the same for every country, so a country without Construction Sites can still build them.\\n\\nThe sites buy their method's materials only for the points your queues spend.",
-  "ko": "#header 건조 역량#!\\n모든 $te_construction_market_site$ 레벨은 생산 방식에 따라 $pm_wooden_buildings$의 주당 1부터 $pm_self_replicating_construction$의 24까지 건설을 제공하며, 인력 충원율과 처리율에 비례합니다. $te_direct_construction_base_modifier$와 공병 및 병참 원칙에 따른 병영이 모든 국가에 똑같이 더해지므로, 건설 현장이 없는 국가도 지을 수 있습니다.\\n\\n건설 현장은 대기열이 사용하는 점수만큼만 생산 방식의 재료를 구매합니다."
+  "ko": "#header 건조 역량#!\\n모든 $te_construction_market_site$ 레벨은 생산 방식에 따라 $pm_wooden_buildings$의 주당 1부터 $pm_self_replicating_construction$의 24까지 건설을 제공하며, 인력 충원율과 처리율에 비례합니다. $te_direct_construction_base_modifier$과 공병 및 병참 원칙에 따른 병영이 모든 국가에 똑같이 더해지므로, 건설 현장이 없는 국가도 지을 수 있습니다.\\n\\n건설 현장은 대기열이 사용하는 점수만큼만 생산 방식의 재료를 구매합니다."
  },
  "TE_DC_STAT_SHARE": {
   "en": "Private share: #v [GetPlayer.MakeScope.ScriptValue('te_direct_construction_law_private_share')|0]%#! of construction, set by your economic-system law",
@@ -4121,7 +4121,7 @@
  },
  "TE_STATE_GRID_ROW_CABLES_TT": {
   "en": "#b Undersea Cables#!\\nThis state's $building_grid_hvdc_interconnector$ crosses up to #v [State.MakeScope.ScriptValue('te_grid_cable_range_disp')|0]#! [Concept('concept_sea_node', '$concept_sea_nodes|q$')] (#b $building_grid_undersea_cable_range_add$#!). The cable joins this state's grid to any station with a cable of its own when either one's range reaches the other. Such a station is one of ours in another [concept_market_area], or a foreign country's station. We must have a $grid_interconnection_agreement$ with that country, or share a [concept_power_bloc] that holds $principle_group_market_unification$ or $principle_group_internal_trade$ IV or V. The number counts the stations it joins.\\n\\n[GetScriptedGui('te_grid_cable_links_sgui').ExecuteTooltip(GuiScope.SetRoot(State.MakeScope).End)]",
-  "ko": "#b 해저 케이블#!\\n이 주의 $building_grid_hvdc_interconnector$는 최대 #v [State.MakeScope.ScriptValue('te_grid_cable_range_disp')|0]#!개의 [Concept('concept_sea_node', '$concept_sea_nodes|q$')]을 건넙니다(#b $building_grid_undersea_cable_range_add$#!). 케이블은 어느 한쪽의 범위가 상대에게 닿으면 이 주의 전력망을 자체 케이블이 있는 다른 송전소와 연결합니다. 그러한 송전소는 다른 [concept_market_area]에 있는 우리 송전소이거나 외국의 송전소입니다. 그 국가와 $grid_interconnection_agreement$이 있거나, $principle_group_market_unification$ 또는 $principle_group_internal_trade$ IV나 V를 보유한 [concept_power_bloc]을 공유해야 합니다. 숫자는 이렇게 연결된 송전소 수입니다.\\n\\n[GetScriptedGui('te_grid_cable_links_sgui').ExecuteTooltip(GuiScope.SetRoot(State.MakeScope).End)]"
+  "ko": "#b 해저 케이블#!\\n이 주의 $building_grid_hvdc_interconnector$은 최대 #v [State.MakeScope.ScriptValue('te_grid_cable_range_disp')|0]#!개의 [Concept('concept_sea_node', '$concept_sea_nodes|q$')]을 건넙니다(#b $building_grid_undersea_cable_range_add$#!). 케이블은 어느 한쪽의 범위가 상대에게 닿으면 이 주의 전력망을 자체 케이블이 있는 다른 송전소와 연결합니다. 그러한 송전소는 다른 [concept_market_area]에 있는 우리 송전소이거나 외국의 송전소입니다. 그 국가와 $grid_interconnection_agreement$이 있거나, $principle_group_market_unification$ 또는 $principle_group_internal_trade$ IV나 V를 보유한 [concept_power_bloc]을 공유해야 합니다. 숫자는 이렇게 연결된 송전소 수입니다.\\n\\n[GetScriptedGui('te_grid_cable_links_sgui').ExecuteTooltip(GuiScope.SetRoot(State.MakeScope).End)]"
  },
  "TE_STATE_GRID_ROW_EFFICIENCY": {
   "en": "Efficiency",
@@ -4141,7 +4141,7 @@
  },
  "TE_STATE_GRID_ROW_MARKET_TT": {
   "en": "#b Between Markets#!\\nThis grid joins more than one [concept_market]. This state's market's stations on it #v [AddLocalizationIf(EqualTo_CFixedPoint(State.MakeScope.ScriptValue('te_grid_market_dir_disp'), '(CFixedPoint)1'), 'te_grid_market_send_more')][AddLocalizationIf(EqualTo_CFixedPoint(State.MakeScope.ScriptValue('te_grid_market_dir_disp'), '(CFixedPoint)2'), 'te_grid_market_receive_more')]#!, by #v [State.MakeScope.ScriptValue('te_grid_market_flow_disp')|1]#! $grid_power$ a week.\\n\\nStations settle in $grid_power$ at the grid's price, and $grid_power$ has a fixed price of its own. Therefore, what crosses is paid for at that price. A market's senders are paid for all they send, and its receivers pay for all they receive.",
-  "ko": "#b 시장 간 거래#!\\n이 전력망은 둘 이상의 [concept_market]을 연결합니다. 이 주가 속한 시장의 송전소들은 매주 #v [State.MakeScope.ScriptValue('te_grid_market_flow_disp')|1]#!의 $grid_power$만큼 #v [AddLocalizationIf(EqualTo_CFixedPoint(State.MakeScope.ScriptValue('te_grid_market_dir_disp'), '(CFixedPoint)1'), 'te_grid_market_send_more')][AddLocalizationIf(EqualTo_CFixedPoint(State.MakeScope.ScriptValue('te_grid_market_dir_disp'), '(CFixedPoint)2'), 'te_grid_market_receive_more')]#!.\\n\\n송전소는 전력망 가격에 $grid_power$로 정산하며, $grid_power$에는 자체 고정 가격이 있습니다. 따라서 시장을 넘는 분량은 그 가격으로 대금이 지급됩니다. 시장에서 보내는 쪽은 보낸 전부에 대해 지급받고, 받는 쪽은 받은 전부에 대해 지급합니다."
+  "ko": "#b 시장 간 거래#!\\n이 전력망은 둘 이상의 [concept_market]을 연결합니다. 이 주가 속한 시장의 송전소들은 매주 #v [State.MakeScope.ScriptValue('te_grid_market_flow_disp')|1]#!의 $grid_power$만큼 #v [AddLocalizationIf(EqualTo_CFixedPoint(State.MakeScope.ScriptValue('te_grid_market_dir_disp'), '(CFixedPoint)1'), 'te_grid_market_send_more')][AddLocalizationIf(EqualTo_CFixedPoint(State.MakeScope.ScriptValue('te_grid_market_dir_disp'), '(CFixedPoint)2'), 'te_grid_market_receive_more')]#!.\\n\\n송전소는 전력망 가격에 $grid_power$으로 정산하며, $grid_power$에는 자체 고정 가격이 있습니다. 따라서 시장을 넘는 분량은 그 가격으로 대금이 지급됩니다. 시장에서 보내는 쪽은 보낸 전부에 대해 지급받고, 받는 쪽은 받은 전부에 대해 지급합니다."
  },
  "TE_STATE_GRID_ROW_MODE": {
   "en": "Mode",
@@ -4153,7 +4153,7 @@
  },
  "TE_STATE_GRID_ROW_MODE_LEGEND": {
   "en": "#v Sending#!: $electricity$ is cheap here, so the station sends the spare to the grid for $grid_power$.\\n#v Receiving#!: $electricity$ is expensive here, so the station buys power from the grid with $grid_power$.\\n#v Idle#!: the station is on a grid but moves nothing this month. Its mode hover says why.\\n#v Offline#!: not on a grid until the next monthly balancing.\\nA short-staffed station is ordered to move more to make up the gap, down to 20% staffed. An unstaffed station moves nothing.",
-  "ko": "#v 송전#!: 이곳은 $electricity$가 싸므로, 송전소가 남는 전력을 전력망에 보내고 $grid_power$를 받습니다.\\n#v 수전#!: 이곳은 $electricity$가 비싸므로, 송전소가 $grid_power$로 전력망에서 전력을 삽니다.\\n#v 대기#!: 송전소가 전력망에 있지만 이번 달에는 아무것도 옮기지 않습니다. 이유는 모드에 마우스를 올리면 나옵니다.\\n#v 오프라인#!: 다음 월간 수급 조정까지 전력망에 연결되지 않습니다.\\n인력이 부족한 송전소는 부족분을 메우기 위해 더 많이 옮기라는 지시를 받으며, 충원율 20%까지 적용됩니다. 인력이 없는 송전소는 아무것도 옮기지 않습니다."
+  "ko": "#v 송전#!: 이곳은 $electricity$가 싸므로, 송전소가 남는 전력을 전력망에 보내고 $grid_power$을 받습니다.\\n#v 수전#!: 이곳은 $electricity$가 비싸므로, 송전소가 $grid_power$으로 전력망에서 전력을 삽니다.\\n#v 대기#!: 송전소가 전력망에 있지만 이번 달에는 아무것도 옮기지 않습니다. 이유는 모드에 마우스를 올리면 나옵니다.\\n#v 오프라인#!: 다음 월간 수급 조정까지 전력망에 연결되지 않습니다.\\n인력이 부족한 송전소는 부족분을 메우기 위해 더 많이 옮기라는 지시를 받으며, 충원율 20%까지 적용됩니다. 인력이 없는 송전소는 아무것도 옮기지 않습니다."
  },
  "TE_STATE_GRID_ROW_MODE_TT": {
   "en": "#b Mode#!\\n$TE_STATE_GRID_ROW_MODE_LEGEND$",
@@ -4173,7 +4173,7 @@
  },
  "TE_STATE_GRID_ROW_PASS_TT": {
   "en": "#b Pass-through#!\\nThis station takes in its market's import. The station buys #v [State.MakeScope.ScriptValue('te_grid_import_disp')|1]#! $grid_power$ a week from across the border and sells it into its own market at the same fixed price. Therefore, the trade costs the station nothing. Without the station, the market would buy far more $grid_power$ than it sells and read as short of it.",
-  "ko": "#b 통과 거래#!\\n이 송전소는 소속 시장의 수입분을 받아들입니다. 송전소는 국경 너머에서 매주 #v [State.MakeScope.ScriptValue('te_grid_import_disp')|1]#!의 $grid_power$를 사서 같은 고정 가격으로 자기 시장에 팝니다. 따라서 송전소의 거래 비용은 없습니다. 송전소가 없으면 시장이 판매하는 것보다 훨씬 많은 $grid_power$를 사게 되어 부족한 것으로 표시됩니다."
+  "ko": "#b 통과 거래#!\\n이 송전소는 소속 시장의 수입분을 받아들입니다. 송전소는 국경 너머에서 매주 #v [State.MakeScope.ScriptValue('te_grid_import_disp')|1]#!의 $grid_power$을 사서 같은 고정 가격으로 자기 시장에 팝니다. 따라서 송전소의 거래 비용은 없습니다. 송전소가 없으면 시장이 판매하는 것보다 훨씬 많은 $grid_power$을 사게 되어 부족한 것으로 표시됩니다."
  },
  "TE_STATE_GRID_ROW_SIZE": {
   "en": "Grid size",
@@ -4493,19 +4493,19 @@
  },
  "UN_PROPOSE_ARMS_EMBARGO_DESC": {
   "en": "Ask the General Assembly to impose a [concept_un_arms_embargo] on a country that is our rival or at war with a member, and is not our ally, our overlord or our subject. The country's record must give grounds, with a [concept_un_case] of 40 or more. This is a #bold binding#! resolution, and a simple majority carries it. If it carries, for ten years the target's [concept_trade_advantage] in every [Concept('concept_military_good', 'military good')] falls by 30%, imports and exports alike, and its military goods cost 5% more. The UN's [concept_un_enforcement] scales both effects. A [concept_un_veto] leaves a [concept_un_graduated_form], a voluntary embargo with half the penalty for five years. Requires Charter Reform I, and that we are not under an arms embargo ourselves.",
-  "ko": "우리의 경쟁국이거나 회원국과 전쟁 중이며, 우리의 동맹국도 지배국도 종속국도 아닌 국가에 [concept_un_arms_embargo]를 부과하도록 총회에 요청합니다. 그 국가의 기록에 근거가 있어야 하며, [concept_un_case]가 40 이상이어야 합니다. #bold 구속력 있는#! 결의이며 단순 과반으로 가결됩니다. 가결되면 10년간 대상국은 모든 [Concept('concept_military_good', '군용품')]에서 수입과 수출 모두 [concept_trade_advantage]가 30% 감소하고, 군용품 비용이 5% 늘어납니다. 두 효과는 유엔의 [concept_un_enforcement]에 비례합니다. [concept_un_veto]가 행사되면 [concept_un_graduated_form], 즉 불이익이 절반인 5년간의 자발적 금수 조치가 남습니다. 헌장 개혁 I이 필요하며, 우리 자신이 무기 금수 조치를 받고 있지 않아야 합니다."
+  "ko": "우리의 경쟁국이거나 회원국과 전쟁 중이며, 우리의 동맹국도 지배국도 종속국도 아닌 국가에 [concept_un_arms_embargo]를 부과하도록 총회에 요청합니다. 그 국가의 기록에 근거가 있어야 하며, [concept_un_case]가 40 이상이어야 합니다. #bold 구속력 있는#! 결의이며 단순 과반으로 가결됩니다. 가결되면 10년간 대상국은 모든 [Concept('concept_military_good', '군용품')]에서 수입과 수출 모두 [concept_trade_advantage]가 30% 감소하고, 군용품 비용이 5% 늘어납니다. 두 효과는 유엔의 [concept_un_enforcement]에 비례합니다. [concept_un_veto]이 행사되면 [concept_un_graduated_form], 즉 불이익이 절반인 5년간의 자발적 금수 조치가 남습니다. 헌장 개혁 I이 필요하며, 우리 자신이 무기 금수 조치를 받고 있지 않아야 합니다."
  },
  "UN_PROPOSE_ARMS_EMBARGO_TT": {
   "en": "#bold A General Assembly vote has been called#! on an arms embargo. Human members can vote at once. AI members vote in the ninth to eleventh month, and a [concept_un_permanent_member] may [concept_un_veto] it. Results follow after a year.",
-  "ko": "무기 금수 조치에 대한 #bold 총회 표결이 소집되었습니다#!. 인간 회원국은 즉시 투표할 수 있습니다. AI 회원국은 9~11개월째에 투표하며, [concept_un_permanent_member]은 [concept_un_veto]를 행사할 수 있습니다. 결과는 1년 뒤에 나옵니다."
+  "ko": "무기 금수 조치에 대한 #bold 총회 표결이 소집되었습니다#!. 인간 회원국은 즉시 투표할 수 있습니다. AI 회원국은 9~11개월째에 투표하며, [concept_un_permanent_member]은 [concept_un_veto]을 행사할 수 있습니다. 결과는 1년 뒤에 나옵니다."
  },
  "UN_PROPOSE_CEASEFIRE_DESC": {
   "en": "Move the General Assembly to order a country that started a war against a member to cease fire. Its record must give the Assembly grounds: a [concept_un_case] of 40 or more. This is a #bold binding#! resolution. If it carries, the aggressor is under a ceasefire order for 24 months, and every month it goes on fighting a member its [concept_war_support] in that war falls by 2.5 × the UN's [concept_un_enforcement]. No peace is imposed: the war ends when the aggressor capitulates or makes peace. If a [concept_un_permanent_member] casts a [concept_un_veto], the Assembly can only call for a ceasefire, which lowers the aggressor's war support once and does nothing more. Requires Charter Reform II. #G UN credibility +1 if it carries.#!",
-  "ko": "회원국을 상대로 전쟁을 일으킨 국가에 정전을 명령하도록 총회에 발의합니다. 그 국가의 기록이 총회에 근거를 제공해야 하며, [concept_un_case]가 40 이상이어야 합니다. #bold 구속력 있는#! 결의입니다. 가결되면 침략국은 24개월간 정전 명령을 받고, 회원국과 계속 싸우는 달마다 그 전쟁의 [concept_war_support]가 2.5 × 유엔의 [concept_un_enforcement]만큼 감소합니다. 강화는 강제되지 않습니다. 전쟁은 침략국이 항복하거나 강화할 때 끝납니다. [concept_un_permanent_member]이 [concept_un_veto]를 행사하면 총회는 정전을 촉구하는 데 그치며, 침략국의 전쟁 지지를 한 번 낮출 뿐 그 이상은 없습니다. 헌장 개혁 II가 필요합니다. #G 가결되면 유엔 신뢰도 +1.#!"
+  "ko": "회원국을 상대로 전쟁을 일으킨 국가에 정전을 명령하도록 총회에 발의합니다. 그 국가의 기록이 총회에 근거를 제공해야 하며, [concept_un_case]가 40 이상이어야 합니다. #bold 구속력 있는#! 결의입니다. 가결되면 침략국은 24개월간 정전 명령을 받고, 회원국과 계속 싸우는 달마다 그 전쟁의 [concept_war_support]가 2.5 × 유엔의 [concept_un_enforcement]만큼 감소합니다. 강화는 강제되지 않습니다. 전쟁은 침략국이 항복하거나 강화할 때 끝납니다. [concept_un_permanent_member]이 [concept_un_veto]을 행사하면 총회는 정전을 촉구하는 데 그치며, 침략국의 전쟁 지지를 한 번 낮출 뿐 그 이상은 없습니다. 헌장 개혁 II가 필요합니다. #G 가결되면 유엔 신뢰도 +1.#!"
  },
  "UN_PROPOSE_CEASEFIRE_TT": {
   "en": "#bold A General Assembly vote has been called#! on a binding ceasefire. Human members can vote at once. AI members vote in the ninth to eleventh month, and a [concept_un_permanent_member] may [concept_un_veto] it. Results follow after a year.",
-  "ko": "구속력 있는 정전에 대한 #bold 총회 표결이 소집되었습니다#!. 인간 회원국은 즉시 투표할 수 있습니다. AI 회원국은 9~11개월째에 투표하며, [concept_un_permanent_member]은 [concept_un_veto]를 행사할 수 있습니다. 결과는 1년 뒤에 나옵니다."
+  "ko": "구속력 있는 정전에 대한 #bold 총회 표결이 소집되었습니다#!. 인간 회원국은 즉시 투표할 수 있습니다. AI 회원국은 9~11개월째에 투표하며, [concept_un_permanent_member]은 [concept_un_veto]을 행사할 수 있습니다. 결과는 1년 뒤에 나옵니다."
  },
  "UN_PROPOSE_CHARTER_REFORM": {
   "en": "Table a charter reform",
@@ -4513,11 +4513,11 @@
  },
  "UN_PROPOSE_CHARTER_REFORM_DESC": {
   "en": "Move the [concept_un_general_assembly] to amend the [concept_un_charter]. Reform I raises the ceiling on [concept_un_authority] from 70 to 85, Reform II from 85 to 100. It may be tabled only once authority has held within 5 points of the ceiling for 24 months running, and not within five years of the last reform vote. It needs a #bold two-thirds supermajority#! of all members, and it is #bold binding#!: any [concept_un_permanent_member] may [concept_un_veto] it, and a veto blocks it outright. [Concept('concept_major_power','Major powers')] and above only.",
-  "ko": "[concept_un_charter]을 개정하도록 [concept_un_general_assembly]에 발의합니다. 개혁 I은 [concept_un_authority] 상한을 70에서 85로, 개혁 II는 85에서 100으로 올립니다. 권위가 상한의 5포인트 이내에서 24개월 연속 유지된 뒤에만 상정할 수 있으며, 직전 개혁 표결 후 5년 안에는 상정할 수 없습니다. 전체 회원국의 #bold 3분의 2 이상 찬성#!이 필요하고 #bold 구속력#!이 있습니다. 어느 [concept_un_permanent_member]이든 [concept_un_veto]를 행사할 수 있으며, 거부권이 행사되면 완전히 저지됩니다. [Concept('concept_major_power','강대국')] 이상만 가능합니다."
+  "ko": "[concept_un_charter]을 개정하도록 [concept_un_general_assembly]에 발의합니다. 개혁 I은 [concept_un_authority] 상한을 70에서 85로, 개혁 II는 85에서 100으로 올립니다. 권위가 상한의 5포인트 이내에서 24개월 연속 유지된 뒤에만 상정할 수 있으며, 직전 개혁 표결 후 5년 안에는 상정할 수 없습니다. 전체 회원국의 #bold 3분의 2 이상 찬성#!이 필요하고 #bold 구속력#!이 있습니다. 어느 [concept_un_permanent_member]이든 [concept_un_veto]을 행사할 수 있으며, 거부권이 행사되면 완전히 저지됩니다. [Concept('concept_major_power','강대국')] 이상만 가능합니다."
  },
  "UN_PROPOSE_CHARTER_REFORM_TT": {
   "en": "We will table the next reform of the [concept_un_charter] in the [concept_un_general_assembly]. It needs a #G two-thirds supermajority#! of all members, and any [concept_un_permanent_member] may [concept_un_veto] it outright. If it carries, the ceiling on [concept_un_authority] rises.",
-  "ko": "[concept_un_charter]의 다음 개혁안을 [concept_un_general_assembly]에 상정합니다. 전체 회원국의 #G 3분의 2 이상 찬성#!이 필요하며, 어느 [concept_un_permanent_member]이든 [concept_un_veto]로 완전히 저지할 수 있습니다. 가결되면 [concept_un_authority] 상한이 올라갑니다."
+  "ko": "[concept_un_charter]의 다음 개혁안을 [concept_un_general_assembly]에 상정합니다. 전체 회원국의 #G 3분의 2 이상 찬성#!이 필요하며, 어느 [concept_un_permanent_member]이든 [concept_un_veto]으로 완전히 저지할 수 있습니다. 가결되면 [concept_un_authority] 상한이 올라갑니다."
  },
  "UN_PROPOSE_CONDEMN_DESC": {
   "en": "Propose a General Assembly resolution condemning a rival nation's military aggression. Its record must give the Assembly grounds: a [concept_un_case] of 30 or more. Triggers a vote among all UN members. If passed, the target receives diplomatic penalties and we gain [concept_prestige] as the resolution sponsor.",
@@ -4533,15 +4533,15 @@
  },
  "UN_PROPOSE_COURT_REFERRAL_DESC": {
   "en": "Ask the General Assembly to send one of our [Concept('concept_claim', 'claims')] to the [concept_un_world_court]. The state must be one we claim, other than its holder's capital. A represented member must hold it, and that member must be neither our overlord, our subject nor at war with us. The case we name is the one with the best odds for us. This is a #bold binding#! resolution, and a simple majority carries it. The referral needs no case against the holder's record. If it carries, the court rules about a month after the vote. If the court finds for us, the holder must cede the state or defy the court. A holder that defies the court opens the way to a military mandate. If the court finds for the holder, our claim on the region is withdrawn. For 20 years after that, a [concept_war_goal] we add there costs extra [concept_infamy]. A [concept_un_veto] leaves a [concept_un_graduated_form], an advisory opinion, and nothing changes hands. Requires Charter Reform I, and an International Standing of 20 or more.",
-  "ko": "우리의 [Concept('concept_claim', '명분')] 중 하나를 [concept_un_world_court]에 보내도록 총회에 요청합니다. 그 주는 우리가 명분을 지닌 곳이어야 하며, 보유국의 수도여서는 안 됩니다. 대표권이 있는 회원국이 보유해야 하며, 그 회원국은 우리의 지배국도 종속국도 아니고 우리와 전쟁 중이 아니어야 합니다. 우리가 지정하는 사건은 우리에게 승산이 가장 높은 것입니다. #bold 구속력 있는#! 결의이며 단순 과반으로 가결됩니다. 회부에는 보유국의 기록에 대한 제재 명분이 필요 없습니다. 가결되면 표결 약 한 달 뒤에 재판소가 판결합니다. 우리가 승소하면 보유국은 그 주를 넘기거나 재판소에 불복해야 합니다. 보유국이 불복하면 군사 위임의 길이 열립니다. 보유국이 승소하면 그 지역에 대한 우리의 명분은 철회됩니다. 그 후 20년간 우리가 그곳에 추가하는 [concept_war_goal]는 [concept_infamy]이 더 듭니다. [concept_un_veto]가 행사되면 [concept_un_graduated_form], 즉 권고 의견이 남고 아무것도 넘어가지 않습니다. 헌장 개혁 I과 국제적 평판 20 이상이 필요합니다."
+  "ko": "우리의 [Concept('concept_claim', '명분')] 중 하나를 [concept_un_world_court]에 보내도록 총회에 요청합니다. 그 주는 우리가 명분을 지닌 곳이어야 하며, 보유국의 수도여서는 안 됩니다. 대표권이 있는 회원국이 보유해야 하며, 그 회원국은 우리의 지배국도 종속국도 아니고 우리와 전쟁 중이 아니어야 합니다. 우리가 지정하는 사건은 우리에게 승산이 가장 높은 것입니다. #bold 구속력 있는#! 결의이며 단순 과반으로 가결됩니다. 회부에는 보유국의 기록에 대한 제재 명분이 필요 없습니다. 가결되면 표결 약 한 달 뒤에 재판소가 판결합니다. 우리가 승소하면 보유국은 그 주를 넘기거나 재판소에 불복해야 합니다. 보유국이 불복하면 군사 위임의 길이 열립니다. 보유국이 승소하면 그 지역에 대한 우리의 명분은 철회됩니다. 그 후 20년간 우리가 그곳에 추가하는 [concept_war_goal]는 [concept_infamy]이 더 듭니다. [concept_un_veto]이 행사되면 [concept_un_graduated_form], 즉 권고 의견이 남고 아무것도 넘어가지 않습니다. 헌장 개혁 I과 국제적 평판 20 이상이 필요합니다."
  },
  "UN_PROPOSE_COURT_REFERRAL_TT": {
   "en": "#bold A General Assembly vote has been called#! on referring our claim to the World Court. Human members can vote at once. AI members vote in the ninth to eleventh month, and a [concept_un_permanent_member] may [concept_un_veto] it. Results follow after a year, and the court rules about a month later.",
-  "ko": "우리의 명분을 세계 재판소에 회부하는 #bold 총회 표결이 소집되었습니다#!. 인간 회원국은 즉시 투표할 수 있습니다. AI 회원국은 9~11개월째에 투표하며, [concept_un_permanent_member]은 [concept_un_veto]를 행사할 수 있습니다. 결과는 1년 뒤에 나오며, 재판소는 약 한 달 뒤에 판결합니다."
+  "ko": "우리의 명분을 세계 재판소에 회부하는 #bold 총회 표결이 소집되었습니다#!. 인간 회원국은 즉시 투표할 수 있습니다. AI 회원국은 9~11개월째에 투표하며, [concept_un_permanent_member]은 [concept_un_veto]을 행사할 수 있습니다. 결과는 1년 뒤에 나오며, 재판소는 약 한 달 뒤에 판결합니다."
  },
  "UN_PROPOSE_CREDENTIALS_DESC": {
   "en": "Ask the General Assembly to suspend the [concept_un_credentials] of a member that is not our ally, overlord or subject. The member's record must give grounds, with a [concept_un_case] of 50 or more. The member must also breach the terms of the Declaration of Human Rights or have a [Concept('concept_un_defiance_record', 'defiance record')] of 10 or more. A [concept_un_permanent_member] can be named only after Charter Reform II. The motion carries with 2/3 of the members with a vote, and no [concept_un_veto] can stop it. If it carries, the member's representation is suspended for five years or until its case falls below 30. In that time the member casts no vote, tables nothing, draws no benefits of membership and loses any permanent seat. The member still pays its [concept_un_dues]. If the member has left the United Nations or its case has fallen below 30 by the time the vote closes, the motion is moot. Requires Charter Reform I, and an International Standing of 20 or more.",
-  "ko": "우리의 동맹국, 지배국, 종속국이 아닌 회원국의 [concept_un_credentials]을 정지하도록 총회에 요청합니다. 그 회원국의 기록에 근거가 있어야 하며, [concept_un_case]가 50 이상이어야 합니다. 또한 그 회원국이 인권 선언의 조건을 위반했거나 [Concept('concept_un_defiance_record', '불복 기록')]이 10 이상이어야 합니다. [concept_un_permanent_member]은 헌장 개혁 II 이후에만 지목할 수 있습니다. 안건은 투표권이 있는 회원국의 2/3로 가결되며, 어떤 [concept_un_veto]로도 막을 수 없습니다. 가결되면 해당 회원국의 대표권은 5년간, 또는 명분 강도가 30 미만으로 떨어질 때까지 정지됩니다. 그동안 해당 회원국은 투표도 발의도 할 수 없고, 회원 혜택을 받지 못하며, 상임이사국 의석을 잃습니다. [concept_un_dues]은 계속 납부합니다. 표결이 끝날 때까지 해당 회원국이 국제 연합을 탈퇴했거나 명분 강도가 30 미만으로 떨어지면 안건은 무의미해집니다. 헌장 개혁 I과 국제적 평판 20 이상이 필요합니다."
+  "ko": "우리의 동맹국, 지배국, 종속국이 아닌 회원국의 [concept_un_credentials]을 정지하도록 총회에 요청합니다. 그 회원국의 기록에 근거가 있어야 하며, [concept_un_case]가 50 이상이어야 합니다. 또한 그 회원국이 인권 선언의 조건을 위반했거나 [Concept('concept_un_defiance_record', '불복 기록')]이 10 이상이어야 합니다. [concept_un_permanent_member]은 헌장 개혁 II 이후에만 지목할 수 있습니다. 안건은 투표권이 있는 회원국의 2/3로 가결되며, 어떤 [concept_un_veto]으로도 막을 수 없습니다. 가결되면 해당 회원국의 대표권은 5년간, 또는 명분 강도가 30 미만으로 떨어질 때까지 정지됩니다. 그동안 해당 회원국은 투표도 발의도 할 수 없고, 회원 혜택을 받지 못하며, 상임이사국 의석을 잃습니다. [concept_un_dues]은 계속 납부합니다. 표결이 끝날 때까지 해당 회원국이 국제 연합을 탈퇴했거나 명분 강도가 30 미만으로 떨어지면 안건은 무의미해집니다. 헌장 개혁 I과 국제적 평판 20 이상이 필요합니다."
  },
  "UN_PROPOSE_CREDENTIALS_TT": {
   "en": "#bold A General Assembly vote has been called#! on suspending a member's credentials. Human members can vote at once. AI members vote in the ninth to eleventh month. The motion carries with 2/3 of the members with a vote. Results follow after a year.",
@@ -4561,11 +4561,11 @@
  },
  "UN_PROPOSE_EXPULSION_DESC": {
   "en": "Call a 2/3 vote of the [concept_un_general_assembly] to strip a [concept_un_permanent_member] of its [concept_un_security_council] seat. The target must have used its [concept_un_veto] in the last five years, and must not be our ally, our overlord or our subject. No veto can stop the motion, and no member presumes in the target's favor. Each member weighs the case for expulsion. The case is the target's veto record, adjusted by its standing and its service. The veto record is 5 for each veto cast while the UN is not Moribund, fading by 5% a year. Standing is Exemplary −10, Respected −5, Poor +5 or Disgraced +10. Service is −5 each for hosting the headquarters, running the development program, and running the peacekeeping program or serving in a mission, at most −10. If the motion carries, the target loses its seat and cannot be seated again for ten years. The [concept_great_power] member with the most [concept_prestige] that holds no seat takes the seat, which may be us. Members hold the motion against a proposer a little (−5).",
-  "ko": "[concept_un_permanent_member]의 [concept_un_security_council] 의석을 박탈하기 위한 [concept_un_general_assembly] 2/3 표결을 소집합니다. 대상국은 최근 5년 안에 [concept_un_veto]를 행사한 적이 있어야 하며, 우리의 동맹국도 지배국도 종속국도 아니어야 합니다. 어떤 거부권도 이 안건을 막을 수 없으며, 어느 회원국도 대상국에 유리한 추정을 하지 않습니다. 각 회원국은 제명 근거를 따집니다. 근거는 대상국의 거부권 행사 기록을 평판과 기여에 따라 조정한 값입니다. 거부권 행사 기록은 유엔이 유명무실이 아닐 때 행사한 거부권마다 5이며 매년 5%씩 옅어집니다. 평판은 모범 −10, 존중 −5, 나쁨 +5 또는 실추 +10입니다. 기여는 본부 유치, 개발 프로그램 운영, 평화유지 프로그램 운영 또는 임무 참여에 각각 −5이며 최대 −10입니다. 안건이 가결되면 대상국은 의석을 잃고 10년간 다시 앉을 수 없습니다. 의석이 없는 [concept_great_power] 회원국 중 [concept_prestige]이 가장 높은 국가가 그 의석을 차지하며, 우리가 될 수도 있습니다. 회원국들은 안건을 발의한 국가를 약간 좋지 않게 봅니다(−5)."
+  "ko": "[concept_un_permanent_member]의 [concept_un_security_council] 의석을 박탈하기 위한 [concept_un_general_assembly] 2/3 표결을 소집합니다. 대상국은 최근 5년 안에 [concept_un_veto]을 행사한 적이 있어야 하며, 우리의 동맹국도 지배국도 종속국도 아니어야 합니다. 어떤 거부권도 이 안건을 막을 수 없으며, 어느 회원국도 대상국에 유리한 추정을 하지 않습니다. 각 회원국은 제명 근거를 따집니다. 근거는 대상국의 거부권 행사 기록을 평판과 기여에 따라 조정한 값입니다. 거부권 행사 기록은 유엔이 유명무실이 아닐 때 행사한 거부권마다 5이며 매년 5%씩 옅어집니다. 평판은 모범 −10, 존중 −5, 나쁨 +5 또는 실추 +10입니다. 기여는 본부 유치, 개발 프로그램 운영, 평화유지 프로그램 운영 또는 임무 참여에 각각 −5이며 최대 −10입니다. 안건이 가결되면 대상국은 의석을 잃고 10년간 다시 앉을 수 없습니다. 의석이 없는 [concept_great_power] 회원국 중 [concept_prestige]이 가장 높은 국가가 그 의석을 차지하며, 우리가 될 수도 있습니다. 회원국들은 안건을 발의한 국가를 약간 좋지 않게 봅니다(−5)."
  },
  "UN_PROPOSE_EXPULSION_TT": {
   "en": "We will propose a motion in the [concept_un_general_assembly] calling for the expulsion of a [concept_un_permanent_member] who has recently abused the [concept_un_veto]. As a [concept_un_resolution_recommendatory] motion against the Council itself, it requires a #G 2/3 supermajority#! to pass.",
-  "ko": "최근 [concept_un_veto]를 남용한 [concept_un_permanent_member]의 제명을 요구하는 안건을 [concept_un_general_assembly]에 발의합니다. 안전보장이사회 자체를 겨냥한 [concept_un_resolution_recommendatory] 안건이므로, 통과하려면 #G 2/3 이상의 찬성#!이 필요합니다."
+  "ko": "최근 [concept_un_veto]을 남용한 [concept_un_permanent_member]의 제명을 요구하는 안건을 [concept_un_general_assembly]에 발의합니다. 안전보장이사회 자체를 겨냥한 [concept_un_resolution_recommendatory] 안건이므로, 통과하려면 #G 2/3 이상의 찬성#!이 필요합니다."
  },
  "UN_PROPOSE_FOOD_RESERVE": {
   "en": "Propose the World Food Reserve",
@@ -4593,11 +4593,11 @@
  },
  "UN_PROPOSE_MANDATE_DESC": {
   "en": "Move the General Assembly to authorize us, by name, to recover one [concept_state_region] we hold a [concept_claim] on from a state whose record gives the Assembly grounds (a [concept_un_case] of 60 or more). This is a #bold binding#! resolution. Any [concept_un_permanent_member] may [concept_un_veto] it, and a veto blocks it outright, because a license to use force has no [concept_un_graduated_form]. If it carries, we receive a mandate. The mandate makes the #v $war_goal_te_un_mandate_restore_state_type_name$#! [concept_war_goal] available against that state, for that territory only, at no [concept_infamy]. Every other demand keeps its normal price. Adding any other demand against that country for territory, subjugation, regime change or humiliation voids the mandate and is condemned. Reparations, opening markets and the like are allowed. Requires [concept_un_authority] 40+ and no mandate of our own already in force.",
-  "ko": "우리가 [concept_claim]을 지닌 [concept_state_region] 하나를, 총회에 근거를 주는 기록(제재 명분의 [concept_un_case] 60 이상)을 가진 국가로부터 되찾도록 우리를 지명해 승인할 것을 총회에 발의합니다. #bold 구속력 있는#! 결의입니다. 어느 [concept_un_permanent_member]이든 [concept_un_veto]를 행사할 수 있으며, 무력 사용 승인에는 [concept_un_graduated_form]이 없으므로 거부권이 행사되면 완전히 저지됩니다. 가결되면 우리는 위임을 받습니다. 위임이 있으면 그 국가를 상대로 그 영토에 한해 #v $war_goal_te_un_mandate_restore_state_type_name$#! [concept_war_goal]를 [concept_infamy] 없이 사용할 수 있습니다. 다른 요구는 모두 평소의 비용이 듭니다. 그 국가에 영토, 종속, 정권 교체 또는 굴욕을 위한 다른 요구를 추가하면 위임이 무효가 되고 규탄받습니다. 배상이나 시장 개방 등은 허용됩니다. [concept_un_authority] 40 이상이어야 하며 이미 적용 중인 우리의 위임이 없어야 합니다."
+  "ko": "우리가 [concept_claim]을 지닌 [concept_state_region] 하나를, 총회에 근거를 주는 기록(제재 명분의 [concept_un_case] 60 이상)을 가진 국가로부터 되찾도록 우리를 지명해 승인할 것을 총회에 발의합니다. #bold 구속력 있는#! 결의입니다. 어느 [concept_un_permanent_member]이든 [concept_un_veto]을 행사할 수 있으며, 무력 사용 승인에는 [concept_un_graduated_form]이 없으므로 거부권이 행사되면 완전히 저지됩니다. 가결되면 우리는 위임을 받습니다. 위임이 있으면 그 국가를 상대로 그 영토에 한해 #v $war_goal_te_un_mandate_restore_state_type_name$#! [concept_war_goal]를 [concept_infamy] 없이 사용할 수 있습니다. 다른 요구는 모두 평소의 비용이 듭니다. 그 국가에 영토, 종속, 정권 교체 또는 굴욕을 위한 다른 요구를 추가하면 위임이 무효가 되고 규탄받습니다. 배상이나 시장 개방 등은 허용됩니다. [concept_un_authority] 40 이상이어야 하며 이미 적용 중인 우리의 위임이 없어야 합니다."
  },
  "UN_PROPOSE_MANDATE_TT": {
   "en": "#bold A General Assembly vote has been called#! on an authorized military mandate. Human members can vote at once. AI members vote in the ninth to eleventh month, and a [concept_un_permanent_member] may [concept_un_veto] it. Results follow after a year.",
-  "ko": "승인된 군사 위임에 대한 #bold 총회 표결이 소집되었습니다#!. 인간 회원국은 즉시 투표할 수 있습니다. AI 회원국은 9~11개월째에 투표하며, [concept_un_permanent_member]은 [concept_un_veto]를 행사할 수 있습니다. 결과는 1년 뒤에 나옵니다."
+  "ko": "승인된 군사 위임에 대한 #bold 총회 표결이 소집되었습니다#!. 인간 회원국은 즉시 투표할 수 있습니다. AI 회원국은 9~11개월째에 투표하며, [concept_un_permanent_member]은 [concept_un_veto]을 행사할 수 있습니다. 결과는 1년 뒤에 나옵니다."
  },
  "UN_PROPOSE_OBSERVER_REQUEST": {
   "en": "Request Electoral Observers",
@@ -5417,7 +5417,7 @@
  },
  "banking_bail_in_excludes_asset_relief_tt": {
   "en": "$CB_ASSET_RELIEF$ is not running: a government bails its banks out or bails them in, not both.",
-  "ko": "$CB_ASSET_RELIEF$가 시행 중이 아님: 정부는 은행을 구제하거나 베일인하며, 둘 다 하지는 않습니다."
+  "ko": "$CB_ASSET_RELIEF$이 시행 중이 아님: 정부는 은행을 구제하거나 베일인하며, 둘 다 하지는 않습니다."
  },
  "banking_bail_in_regime": {
   "en": "Bail-in Regime",
@@ -7861,7 +7861,7 @@
  },
  "banking_reg_budget_tt": {
   "en": "#header Yearly Budget#!\\nHow many tools the regulator may switch on in a year when switching them on radicalizes pops. Each costs #v [Country.MakeScope.ScriptValue('banking_reg_toggle_cost_value')|1]%#! of pops radicalized, so this budget comes to #v [Country.MakeScope.ScriptValue('banking_reg_budget_cost_value')|1]%#! a year. $CB_MORAL_SUASION$ is free and never counts. Once the year's switch-ons are spent, the regulator switches nothing more on until its year starts again, but it still lifts tools.",
-  "ko": "#header 연간 예산#!\\n수단을 켜는 것이 인구층을 급진화하는 경우, 규제 당국이 1년에 몇 개까지 켤 수 있는지를 정합니다. 하나당 인구층의 #v [Country.MakeScope.ScriptValue('banking_reg_toggle_cost_value')|1]%#!가 급진화되므로, 이 예산은 연간 #v [Country.MakeScope.ScriptValue('banking_reg_budget_cost_value')|1]%#!에 해당합니다. $CB_MORAL_SUASION$은 무료이며 횟수에 포함되지 않습니다. 그해의 가동 횟수를 다 쓰면 규제 당국은 새해가 시작될 때까지 더는 켜지 않지만, 해제는 계속합니다."
+  "ko": "#header 연간 예산#!\\n수단을 켜는 것이 인구층을 급진화하는 경우, 규제 당국이 1년에 몇 개까지 켤 수 있는지를 정합니다. 하나당 인구층의 #v [Country.MakeScope.ScriptValue('banking_reg_toggle_cost_value')|1]%#!가 급진화되므로, 이 예산은 연간 #v [Country.MakeScope.ScriptValue('banking_reg_budget_cost_value')|1]%#!에 해당합니다. $CB_MORAL_SUASION$는 무료이며 횟수에 포함되지 않습니다. 그해의 가동 횟수를 다 쓰면 규제 당국은 새해가 시작될 때까지 더는 켜지 않지만, 해제는 계속합니다."
  },
  "banking_reg_posture_label": {
   "en": "Regulator",
@@ -8577,7 +8577,7 @@
  },
  "ch_policy_sponsor_orgs_end_tt": {
   "en": "Ends #b $CH_SPONSOR_ORGS$#!, its funding abroad and its weekly cost.",
-  "ko": "#b $CH_SPONSOR_ORGS$#!와 해외 자금 지원, 주간 비용을 끝냅니다."
+  "ko": "#b $CH_SPONSOR_ORGS$#!과 해외 자금 지원, 주간 비용을 끝냅니다."
  },
  "ch_policy_sponsor_orgs_off": {
   "en": "End",
@@ -12921,7 +12921,7 @@
  },
  "gm_arch_site_bust_of_nefertiti_found": {
   "en": "Akhenaten built a new capital in the desert, and the pharaohs who followed abandoned it. Its boundary stelae still stand in the cliffs. Our scholars believe $gm_arch_site_bust_of_nefertiti_place$, in [SCOPE.sState('gm_arch_ev_bust_of_nefertiti').GetName], have hardly been disturbed since, and that its houses and workshops lie as their owners left them.\\n\\n$gm_arch_history_lead$ $gm_arch_site_bust_of_nefertiti_history$",
-  "ko": "아케나톤은 사막에 새 수도를 세웠고, 뒤를 이은 파라오들은 그곳을 버렸다. 도시의 경계 비석은 지금도 절벽에 서 있다. 우리 학자들은 [SCOPE.sState('gm_arch_ev_bust_of_nefertiti').GetName]의 $gm_arch_site_bust_of_nefertiti_place$가 그 뒤로 거의 훼손되지 않았으며, 집과 공방이 주인이 남겨 둔 그대로 있다고 믿는다.\\n\\n$gm_arch_history_lead$ $gm_arch_site_bust_of_nefertiti_history$"
+  "ko": "아케나톤은 사막에 새 수도를 세웠고, 뒤를 이은 파라오들은 그곳을 버렸다. 도시의 경계 비석은 지금도 절벽에 서 있다. 우리 학자들은 [SCOPE.sState('gm_arch_ev_bust_of_nefertiti').GetName]의 $gm_arch_site_bust_of_nefertiti_place$이 그 뒤로 거의 훼손되지 않았으며, 집과 공방이 주인이 남겨 둔 그대로 있다고 믿는다.\\n\\n$gm_arch_history_lead$ $gm_arch_site_bust_of_nefertiti_history$"
  },
  "gm_arch_site_bust_of_nefertiti_history": {
   "en": "Ludwig Borchardt's German expedition found the bust on 6 December 1912. In the division of finds of January 1913 with Gustave Lefebvre of the Antiquities Service it went to the German side, and it has been in Berlin ever since, now in the Neues Museum. Egypt has asked for its return since the 1920s.",
@@ -13017,7 +13017,7 @@
  },
  "gm_arch_site_deir_el_bahari_cache_found": {
   "en": "Royal scarabs, papyri and funerary figures of pharaohs have been turning up in the antiquities shops of Luxor, in [SCOPE.sState('gm_arch_ev_deir_el_bahari_cache').GetName], for years. Our inspectors have traced them to a family of the village of Gurna, who have at last led them to $gm_arch_site_deir_el_bahari_cache_place$.\\n\\n$gm_arch_history_lead$ $gm_arch_site_deir_el_bahari_cache_history$",
-  "ko": "[SCOPE.sState('gm_arch_ev_deir_el_bahari_cache').GetName]의 룩소르 골동품점에는 여러 해 동안 파라오의 왕실 스카라베, 파피루스, 부장 인형이 나돌았다. 우리 조사관들은 출처를 구르나 마을의 한 가족에게서 찾아냈고, 그 가족은 마침내 조사관들을 $gm_arch_site_deir_el_bahari_cache_place$로 안내했다.\\n\\n$gm_arch_history_lead$ $gm_arch_site_deir_el_bahari_cache_history$"
+  "ko": "[SCOPE.sState('gm_arch_ev_deir_el_bahari_cache').GetName]의 룩소르 골동품점에는 여러 해 동안 파라오의 왕실 스카라베, 파피루스, 부장 인형이 나돌았다. 우리 조사관들은 출처를 구르나 마을의 한 가족에게서 찾아냈고, 그 가족은 마침내 조사관들을 $gm_arch_site_deir_el_bahari_cache_place$으로 안내했다.\\n\\n$gm_arch_history_lead$ $gm_arch_site_deir_el_bahari_cache_history$"
  },
  "gm_arch_site_deir_el_bahari_cache_history": {
   "en": "The Abd el-Rassul brothers found the tomb, now called DB320, around 1871 and sold its contents for a decade. In 1881, after one brother confessed, Émile Brugsch of the Antiquities Service emptied it in a few days, and as the mummies went downriver to Cairo, villagers along the banks mourned them. They are in the National Museum of Egyptian Civilization.",
@@ -13045,7 +13045,7 @@
  },
  "gm_arch_site_ephesus_dug": {
   "en": "Following an inscription that named the gate the processions of Artemis passed through, the excavators have traced the sacred way across $gm_arch_site_ephesus_place$, in [SCOPE.sState('gm_arch_ev_ephesus').GetName]. They found the Temple of Artemis six meters under the silt. The find includes drums of its columns carved with figures, and the platform of the temple Croesus paid for and of the one built after Herostratus burned it. The theater, the baths and the marble streets of the city have been cleared around it.\\n\\n$gm_arch_history_lead$ $gm_arch_site_ephesus_history$",
-  "ko": "아르테미스의 행렬이 지나던 문의 이름이 적힌 명문을 따라, 발굴대는 [SCOPE.sState('gm_arch_ev_ephesus').GetName]의 $gm_arch_site_ephesus_place$를 가로지르는 성스러운 길을 추적했다. 그리고 토사 6미터 아래에서 아르테미스 신전을 발견했다. 인물상을 새긴 기둥 몸돌, 크로이소스가 비용을 댄 신전의 기단, 헤로스트라토스가 불태운 뒤 다시 지은 신전의 기단이 나왔다. 주변에서는 도시의 극장, 목욕장, 대리석 거리도 모습을 드러냈다.\\n\\n$gm_arch_history_lead$ $gm_arch_site_ephesus_history$"
+  "ko": "아르테미스의 행렬이 지나던 문의 이름이 적힌 명문을 따라, 발굴대는 [SCOPE.sState('gm_arch_ev_ephesus').GetName]의 $gm_arch_site_ephesus_place$을 가로지르는 성스러운 길을 추적했다. 그리고 토사 6미터 아래에서 아르테미스 신전을 발견했다. 인물상을 새긴 기둥 몸돌, 크로이소스가 비용을 댄 신전의 기단, 헤로스트라토스가 불태운 뒤 다시 지은 신전의 기단이 나왔다. 주변에서는 도시의 극장, 목욕장, 대리석 거리도 모습을 드러냈다.\\n\\n$gm_arch_history_lead$ $gm_arch_site_ephesus_history$"
  },
  "gm_arch_site_ephesus_found": {
   "en": "Travelers know the theater and the broken walls of Ephesus, where Saint Paul preached against the silversmiths of Artemis, but no one has found the goddess's temple, one of the Seven Wonders of the world. Our scholars think it lies under $gm_arch_site_ephesus_place$, in [SCOPE.sState('gm_arch_ev_ephesus').GetName], and an English engineer building the railway to Smyrna has offered to look for it.\\n\\n$gm_arch_history_lead$ $gm_arch_site_ephesus_history$",
@@ -13065,7 +13065,7 @@
  },
  "gm_arch_site_gobekli_tepe_found": {
   "en": "A survey in the 1960s recorded $gm_arch_site_gobekli_tepe_place$, in [SCOPE.sState('gm_arch_ev_gobekli_tepe').GetName], as a medieval cemetery on a natural hill strewn with broken limestone slabs. Our archaeologists have looked again: the slabs are the tops of carved pillars, and the flint scattered across the hill is far older than any cemetery.\\n\\n$gm_arch_history_lead$ $gm_arch_site_gobekli_tepe_history$",
-  "ko": "1960년대의 지표 조사는 [SCOPE.sState('gm_arch_ev_gobekli_tepe').GetName]의 $gm_arch_site_gobekli_tepe_place$를 깨진 석회암 판이 널린 자연 언덕 위의 중세 묘지로 기록했다. 우리 고고학자들이 다시 살펴보니, 석판은 조각된 기둥의 윗부분이며 언덕에 흩어진 부싯돌은 어떤 묘지보다도 훨씬 오래되었다.\\n\\n$gm_arch_history_lead$ $gm_arch_site_gobekli_tepe_history$"
+  "ko": "1960년대의 지표 조사는 [SCOPE.sState('gm_arch_ev_gobekli_tepe').GetName]의 $gm_arch_site_gobekli_tepe_place$을 깨진 석회암 판이 널린 자연 언덕 위의 중세 묘지로 기록했다. 우리 고고학자들이 다시 살펴보니, 석판은 조각된 기둥의 윗부분이며 언덕에 흩어진 부싯돌은 어떤 묘지보다도 훨씬 오래되었다.\\n\\n$gm_arch_history_lead$ $gm_arch_site_gobekli_tepe_history$"
  },
  "gm_arch_site_gobekli_tepe_history": {
   "en": "Klaus Schmidt of the German Archaeological Institute recognized the site in 1994 and dug it from 1995 until Schmidt's death in 2014. It is about six thousand years older than Stonehenge, and has turned the old story around: here the temple may have come before the farm. It became a World Heritage Site in 2018.",
@@ -13141,7 +13141,7 @@
  },
  "gm_arch_site_lascaux_caves_dug": {
   "en": "The surveyors have mapped $gm_arch_site_lascaux_caves_place$, in [SCOPE.sState('gm_arch_ev_lascaux_caves').GetName]. Chamber after chamber was painted some seventeen thousand years ago with about six hundred animals: aurochs five meters long, horses, stags, ibex, and a wounded bison facing a man with a bird's head. The caves also hold some fifteen hundred engravings, and the painters' lamps, pigments and flint tools still lie on the floor.\\n\\n$gm_arch_history_lead$ $gm_arch_site_lascaux_caves_history$",
-  "ko": "측량대는 [SCOPE.sState('gm_arch_ev_lascaux_caves').GetName]의 $gm_arch_site_lascaux_caves_place$를 지도로 만들었다. 방마다 약 1만 7천 년 전에 그린 600마리가량의 동물이 있다. 길이 5미터의 오록스, 말, 수사슴, 산양, 그리고 새 머리를 한 사람과 마주한 상처 입은 들소다. 동굴에는 1,500점가량의 새김 그림도 있으며, 화가들의 등잔, 안료, 부싯돌 도구가 아직 바닥에 놓여 있다.\\n\\n$gm_arch_history_lead$ $gm_arch_site_lascaux_caves_history$"
+  "ko": "측량대는 [SCOPE.sState('gm_arch_ev_lascaux_caves').GetName]의 $gm_arch_site_lascaux_caves_place$을 지도로 만들었다. 방마다 약 1만 7천 년 전에 그린 600마리가량의 동물이 있다. 길이 5미터의 오록스, 말, 수사슴, 산양, 그리고 새 머리를 한 사람과 마주한 상처 입은 들소다. 동굴에는 1,500점가량의 새김 그림도 있으며, 화가들의 등잔, 안료, 부싯돌 도구가 아직 바닥에 놓여 있다.\\n\\n$gm_arch_history_lead$ $gm_arch_site_lascaux_caves_history$"
  },
  "gm_arch_site_lascaux_caves_found": {
   "en": "Four teenagers from Montignac, in [SCOPE.sState('gm_arch_ev_lascaux_caves').GetName], following their dog into a hole left by a fallen tree, have slid down into $gm_arch_site_lascaux_caves_place$. They went back with a lamp, and say the walls are covered with painted animals.\\n\\n$gm_arch_history_lead$ $gm_arch_site_lascaux_caves_history$",
@@ -13161,7 +13161,7 @@
  },
  "gm_arch_site_leptis_magna_found": {
   "en": "Sand has buried $gm_arch_site_leptis_magna_place$, in [SCOPE.sState('gm_arch_ev_leptis_magna').GetName], almost to the tops of the columns, and for centuries travelers have carried off its marble: some of its columns stand at Versailles. Our scholars say a whole Roman city lies beneath, the home town of an emperor.\\n\\n$gm_arch_history_lead$ $gm_arch_site_leptis_magna_history$",
-  "ko": "모래가 [SCOPE.sState('gm_arch_ev_leptis_magna').GetName]의 $gm_arch_site_leptis_magna_place$를 기둥 꼭대기 가까이까지 뒤덮었고, 수백 년 동안 여행자들이 그곳의 대리석을 가져갔다. 그 기둥 일부는 베르사유에 서 있다. 우리 학자들은 로마 도시 하나가 통째로 그 아래에 있으며, 한 황제의 고향이라고 말한다.\\n\\n$gm_arch_history_lead$ $gm_arch_site_leptis_magna_history$"
+  "ko": "모래가 [SCOPE.sState('gm_arch_ev_leptis_magna').GetName]의 $gm_arch_site_leptis_magna_place$을 기둥 꼭대기 가까이까지 뒤덮었고, 수백 년 동안 여행자들이 그곳의 대리석을 가져갔다. 그 기둥 일부는 베르사유에 서 있다. 우리 학자들은 로마 도시 하나가 통째로 그 아래에 있으며, 한 황제의 고향이라고 말한다.\\n\\n$gm_arch_history_lead$ $gm_arch_site_leptis_magna_history$"
  },
  "gm_arch_site_leptis_magna_history": {
   "en": "The French consul Claude Le Maire took columns from the site for Louis XIV in the 1690s. Italian archaeologists dug it from 1920 under the colonial government, and most of the city now stands cleared. Septimius Severus was born there in 145.",
@@ -13301,7 +13301,7 @@
  },
  "gm_arch_site_nag_hammadi_library_dug": {
   "en": "Farmers dug at $gm_arch_site_nag_hammadi_library_place$, in [SCOPE.sState('gm_arch_ev_nag_hammadi_library').GetName], and sold what they found to dealers. From the farmers and the dealers, our scholars have gathered thirteen leather-bound papyrus books of the fourth century holding some fifty texts in Coptic. The texts include Gnostic gospels, among them the Gospel of Thomas and the Gospel of Philip, apocalypses and treatises, and a piece of Plato's Republic. The early Church had condemned these books, and someone buried them to save them.\\n\\n$gm_arch_history_lead$ $gm_arch_site_nag_hammadi_library_history$",
-  "ko": "농부들은 [SCOPE.sState('gm_arch_ev_nag_hammadi_library').GetName]의 $gm_arch_site_nag_hammadi_library_place$를 파서 나온 것을 상인들에게 팔았다. 우리 학자들은 농부와 상인들에게서 콥트어 문헌 약 50편이 담긴, 4세기의 가죽 장정 파피루스 책 13권을 모았다. 그 안에는 도마 복음과 빌립 복음을 비롯한 영지주의 복음서, 묵시록과 논설, 플라톤의 국가 일부가 있다. 초기 교회가 이 책들을 단죄했고, 누군가가 지키려고 묻어 두었다.\\n\\n$gm_arch_history_lead$ $gm_arch_site_nag_hammadi_library_history$"
+  "ko": "농부들은 [SCOPE.sState('gm_arch_ev_nag_hammadi_library').GetName]의 $gm_arch_site_nag_hammadi_library_place$을 파서 나온 것을 상인들에게 팔았다. 우리 학자들은 농부와 상인들에게서 콥트어 문헌 약 50편이 담긴, 4세기의 가죽 장정 파피루스 책 13권을 모았다. 그 안에는 도마 복음과 빌립 복음을 비롯한 영지주의 복음서, 묵시록과 논설, 플라톤의 국가 일부가 있다. 초기 교회가 이 책들을 단죄했고, 누군가가 지키려고 묻어 두었다.\\n\\n$gm_arch_history_lead$ $gm_arch_site_nag_hammadi_library_history$"
  },
  "gm_arch_site_nag_hammadi_library_found": {
   "en": "Farmers digging for nitrate fertilizer at $gm_arch_site_nag_hammadi_library_place$, in [SCOPE.sState('gm_arch_ev_nag_hammadi_library').GetName], have unearthed a sealed red clay jar. Fearing a jinn and hoping for gold, they broke it open and found old books bound in leather. Some have already been sold, and pages of one were burned in a kitchen oven.\\n\\n$gm_arch_history_lead$ $gm_arch_site_nag_hammadi_library_history$",
@@ -13353,7 +13353,7 @@
  },
  "gm_arch_site_oseberg_ship_found": {
   "en": "A farmer digging into $gm_arch_site_oseberg_ship_place$, in [SCOPE.sState('gm_arch_ev_oseberg_ship').GetName], has struck carved timbers. The blue clay and turf have kept them sound, and the antiquaries of the university say they belong to a ship.\\n\\n$gm_arch_history_lead$ $gm_arch_site_oseberg_ship_history$",
-  "ko": "[SCOPE.sState('gm_arch_ev_oseberg_ship').GetName]의 $gm_arch_site_oseberg_ship_place$를 파던 농부가 조각된 목재에 부딪혔다. 푸른 점토와 잔디 덕분에 목재는 온전하며, 대학의 고미술 학자들은 배의 것이라고 말한다.\\n\\n$gm_arch_history_lead$ $gm_arch_site_oseberg_ship_history$"
+  "ko": "[SCOPE.sState('gm_arch_ev_oseberg_ship').GetName]의 $gm_arch_site_oseberg_ship_place$을 파던 농부가 조각된 목재에 부딪혔다. 푸른 점토와 잔디 덕분에 목재는 온전하며, 대학의 고미술 학자들은 배의 것이라고 말한다.\\n\\n$gm_arch_history_lead$ $gm_arch_site_oseberg_ship_history$"
  },
  "gm_arch_site_oseberg_ship_history": {
   "en": "Knut Rom, who farmed Oseberg, found the ship in 1903, and Gabriel Gustafson of the University of Kristiania dug it in 1904. Tree rings date the burial to 834. The ship, cart and sledges took two decades to restore and are shown at Bygdøy in Oslo.",
@@ -15065,7 +15065,7 @@
  },
  "gm_je_how_policy": {
   "en": "One policy covers all our monuments, and each is the best at one thing. $gm_policy_open$ raises the tourism each brings by half, the tourism of $gm_sig_antiquity$ and $gm_sig_first_emperor$ included. $gm_policy_ceremonial$ lets legitimacy and the Leader's authority count 25% of the [concept_grandeur] of every monument, not only those to the regime and the Leader. $gm_policy_culture$, the policy until we choose another, raises their [concept_cultural_pull] by half, or their [concept_prestige] when $rule_cultural_hegemony_rule$ is off. $gm_policy_education$ raises education access in every state. After a change, the policy cannot change again for five years. A first choice starts no wait.",
-  "ko": "하나의 정책이 모든 기념물에 적용되며, 각 정책은 한 가지에 가장 뛰어납니다. $gm_policy_open$: 각 기념물의 관광을 50% 늘리며, $gm_sig_antiquity$와 $gm_sig_first_emperor$의 관광도 포함합니다. $gm_policy_ceremonial$: 정권과 지도자에 바친 것뿐 아니라 모든 기념물의 [concept_grandeur] 25%를 정통성과 지도자의 권위에 반영합니다. $gm_policy_culture$: 다른 정책을 고르기 전까지의 기본 정책으로, [concept_cultural_pull]을 50% 늘리며, $rule_cultural_hegemony_rule$ 규칙이 꺼져 있으면 [concept_prestige]을 늘립니다. $gm_policy_education$: 모든 주의 교육 접근성을 높입니다. 정책을 바꾸면 5년 동안 다시 바꿀 수 없습니다. 첫 선택에는 대기 기간이 없습니다."
+  "ko": "하나의 정책이 모든 기념물에 적용되며, 각 정책은 한 가지에 가장 뛰어납니다. $gm_policy_open$: 각 기념물의 관광을 50% 늘리며, $gm_sig_antiquity$과 $gm_sig_first_emperor$의 관광도 포함합니다. $gm_policy_ceremonial$: 정권과 지도자에 바친 것뿐 아니라 모든 기념물의 [concept_grandeur] 25%를 정통성과 지도자의 권위에 반영합니다. $gm_policy_culture$: 다른 정책을 고르기 전까지의 기본 정책으로, [concept_cultural_pull]을 50% 늘리며, $rule_cultural_hegemony_rule$ 규칙이 꺼져 있으면 [concept_prestige]을 늘립니다. $gm_policy_education$: 모든 주의 교육 접근성을 높입니다. 정책을 바꾸면 5년 동안 다시 바꿀 수 없습니다. 첫 선택에는 대기 기간이 없습니다."
  },
  "gm_je_how_signatures": {
   "en": "Most historical monuments carry a unique dedication of their own on top of the one they stand on: the Temple of Heaven's is The Mandate of Heaven, on To the Crown. Its name shows in place of the dedication's, and hovering it says what it adds. Monuments of one kind share one:\\n• Ancestral Antiquity: the ruins, tombs and treasures of the ancient world\\n• the Epigraphic Archive: inscriptions and lost libraries\\n• Seat of the Throne: royal palaces\\n• Royal Pantheon: royal tombs and statues\\n• Martial Glory: monuments to victories\\n• Liberty: monuments to liberty\\n• Heroes of the Nation: national halls of fame\\nA few have a unique dedication of their own beside their kind's. It counts only while the monument stands on the dedication it was given on. While the monument is upheld, the unique dedication adds its national effect and its effect in its state. While the monument is contested or kept as heritage, only the effect in its state counts. If the monument is rededicated to another, nothing counts until it is rededicated back. A trophy that carries one counts for whoever holds it, at the trophy's grandeur.",
@@ -20141,7 +20141,7 @@
  },
  "irr_war_blessing_candidate_tt": {
   "en": "[SCOPE.sCountry('target_country').GetName] is a candidate for reunification if all of these hold:\\n• It shares one of our [concept_primary_cultures] and holds no [concept_homeland] of a people we do not share.\\n• It holds a homeland state of ours that we [Concept('concept_claim', 'claim')] and where our people still live.\\n• It borders us, or we both have a coast.\\n• Neither of us is a subject of the other's overlord.",
-  "ko": "다음이 모두 충족되면 [SCOPE.sCountry('target_country').GetName](은)는 재통일 후보입니다:\\n• 우리 [concept_primary_cultures] 중 하나를 공유하며, 우리가 공유하지 않는 민족의 [concept_homeland]을 보유하지 않습니다.\\n• 우리가 [Concept('concept_claim', '명분')]을 지니고 우리 민족이 아직 사는 우리 본토 주를 보유합니다.\\n• 우리와 국경을 맞대거나, 둘 다 해안이 있습니다.\\n• 우리와 그 나라 모두 상대의 지배국에 종속되어 있지 않습니다."
+  "ko": "다음이 모두 충족되면 [SCOPE.sCountry('target_country').GetName](은)는 재통일 후보입니다:\\n• 우리 [concept_primary_cultures] 중 하나를 공유하며, 우리가 공유하지 않는 민족의 [concept_homeland]를 보유하지 않습니다.\\n• 우리가 [Concept('concept_claim', '명분')]을 지니고 우리 민족이 아직 사는 우리 본토 주를 보유합니다.\\n• 우리와 국경을 맞대거나, 둘 다 해안이 있습니다.\\n• 우리와 그 나라 모두 상대의 지배국에 종속되어 있지 않습니다."
  },
  "irr_war_blessing_driver_tt": {
   "en": "Our government gives the reunification cause a voice: a law such as $law_ethnostate$, $law_national_supremacy$, $law_council_republic$ or $law_multicultural$, a governing [concept_interest_group] whose leader's ideology takes up the cause, or the Chinese reunification journal entry",
@@ -31481,7 +31481,7 @@
  },
  "te_ap_law_displacement_tt": {
   "en": "When buildings switch to robotic or AI-managed methods while people are out of work, the workers they replace join $te_automation_displacement$. At 10 points of our automated share, the $ig_trade_unions$ get #R −3#! [concept_approval] and [concept_political_movement]s produce #R +10%#! [concept_radical]s. Both effects grow up to three times as large. A switch counts in full at 10% unemployment and less below it. Each month some of the displaced find other work. Displaced Workers stands at #v [GetPlayer.MakeScope.ScriptValue('te_ap_disp_pool_display')|1]#! points now",
-  "ko": "실업자가 있을 때 건물이 로봇 또는 AI 관리 생산 방식으로 전환하면, 대체된 노동자가 $te_automation_displacement$에 합류합니다. 우리 자동화 비율의 10포인트에서 $ig_trade_unions$의 [concept_approval]이 #R −3#!이 되고 [concept_political_movement]에서 [concept_radical]이 #R +10%#! 늘어납니다. 두 효과는 최대 세 배까지 커집니다. 전환은 실업률 10%에서 온전히 반영되고, 그 아래에서는 덜 반영됩니다. 매달 실직자 일부가 다른 일을 찾습니다. 현재 실직 노동자는 #v [GetPlayer.MakeScope.ScriptValue('te_ap_disp_pool_display')|1]#!포인트입니다"
+  "ko": "실업자가 있을 때 건물이 로봇 또는 AI 관리 생산 방식으로 전환하면, 대체된 노동자가 $te_automation_displacement$에 합류합니다. 우리 자동화 비율의 10포인트에서 $ig_trade_unions$의 [concept_approval]이 #R −3#!이 되고 [concept_political_movement]에서 [concept_radical]가 #R +10%#! 늘어납니다. 두 효과는 최대 세 배까지 커집니다. 전환은 실업률 10%에서 온전히 반영되고, 그 아래에서는 덜 반영됩니다. 매달 실직자 일부가 다른 일을 찾습니다. 현재 실직 노동자는 #v [GetPlayer.MakeScope.ScriptValue('te_ap_disp_pool_display')|1]#!포인트입니다"
  },
  "te_ap_law_dividend_tt": {
   "en": "In proportion to our automated share: up to #G +2#! [concept_sol] for the [concept_lower_strata] and #G +1#! for the [concept_middle_strata], and $capitalists$ put up to #R 10%#! less of their profits into the [concept_investment_pool]. Each effect is 50% larger under Universal Basic Income or Post-Scarcity Economy, which already pay everyone.",
@@ -31745,7 +31745,7 @@
  },
  "te_bulk_tariff_effect_export_high_tariffs": {
   "en": "Sets the [Concept('concept_trade','$concept_export|q$')] level of every tradeable [concept_good] to #v $high_tariffs$#!, except where a [concept_treaty] bars [concept_tariffs]",
-  "ko": "교역할 수 있는 모든 [concept_good]의 [Concept('concept_trade','$concept_export|q$')] 단계를 #v $high_tariffs$#!(으)로 설정. 단, [concept_treaty]이 [concept_tariffs]을 금지하는 경우는 제외"
+  "ko": "교역할 수 있는 모든 [concept_good]의 [Concept('concept_trade','$concept_export|q$')] 단계를 #v $high_tariffs$#!(으)로 설정. 단, [concept_treaty]이 [concept_tariffs]를 금지하는 경우는 제외"
  },
  "te_bulk_tariff_effect_export_low_subventions": {
   "en": "Sets the [Concept('concept_trade','$concept_export|q$')] level of every tradeable [concept_good] to #v $low_subventions$#!, except where a [concept_treaty] bars [concept_subventions]",
@@ -31753,7 +31753,7 @@
  },
  "te_bulk_tariff_effect_export_low_tariffs": {
   "en": "Sets the [Concept('concept_trade','$concept_export|q$')] level of every tradeable [concept_good] to #v $low_tariffs$#!, except where a [concept_treaty] bars [concept_tariffs]",
-  "ko": "교역할 수 있는 모든 [concept_good]의 [Concept('concept_trade','$concept_export|q$')] 단계를 #v $low_tariffs$#!(으)로 설정. 단, [concept_treaty]이 [concept_tariffs]을 금지하는 경우는 제외"
+  "ko": "교역할 수 있는 모든 [concept_good]의 [Concept('concept_trade','$concept_export|q$')] 단계를 #v $low_tariffs$#!(으)로 설정. 단, [concept_treaty]이 [concept_tariffs]를 금지하는 경우는 제외"
  },
  "te_bulk_tariff_effect_export_max_subventions": {
   "en": "Sets the [Concept('concept_trade','$concept_export|q$')] level of every tradeable [concept_good] to #v $max_subventions$#!, except where a [concept_treaty] bars [concept_subventions]",
@@ -31761,7 +31761,7 @@
  },
  "te_bulk_tariff_effect_export_max_tariffs": {
   "en": "Sets the [Concept('concept_trade','$concept_export|q$')] level of every tradeable [concept_good] to #v $max_tariffs$#!, except where a [concept_treaty] bars [concept_tariffs]",
-  "ko": "교역할 수 있는 모든 [concept_good]의 [Concept('concept_trade','$concept_export|q$')] 단계를 #v $max_tariffs$#!(으)로 설정. 단, [concept_treaty]이 [concept_tariffs]을 금지하는 경우는 제외"
+  "ko": "교역할 수 있는 모든 [concept_good]의 [Concept('concept_trade','$concept_export|q$')] 단계를 #v $max_tariffs$#!(으)로 설정. 단, [concept_treaty]이 [concept_tariffs]를 금지하는 경우는 제외"
  },
  "te_bulk_tariff_effect_export_no_tariffs_or_subventions": {
   "en": "Sets the [Concept('concept_trade','$concept_export|q$')] level of every tradeable [concept_good] to #v $no_tariffs_or_subventions$#!",
@@ -31781,7 +31781,7 @@
  },
  "te_bulk_tariff_effect_import_high_tariffs": {
   "en": "Sets the [Concept('concept_trade','$concept_import|q$')] level of every tradeable [concept_good] to #v $high_tariffs$#!, except where a [concept_treaty] bars [concept_tariffs]",
-  "ko": "교역할 수 있는 모든 [concept_good]의 [Concept('concept_trade','$concept_import|q$')] 단계를 #v $high_tariffs$#!(으)로 설정. 단, [concept_treaty]이 [concept_tariffs]을 금지하는 경우는 제외"
+  "ko": "교역할 수 있는 모든 [concept_good]의 [Concept('concept_trade','$concept_import|q$')] 단계를 #v $high_tariffs$#!(으)로 설정. 단, [concept_treaty]이 [concept_tariffs]를 금지하는 경우는 제외"
  },
  "te_bulk_tariff_effect_import_low_subventions": {
   "en": "Sets the [Concept('concept_trade','$concept_import|q$')] level of every tradeable [concept_good] to #v $low_subventions$#!, except where a [concept_treaty] bars [concept_subventions]",
@@ -31789,7 +31789,7 @@
  },
  "te_bulk_tariff_effect_import_low_tariffs": {
   "en": "Sets the [Concept('concept_trade','$concept_import|q$')] level of every tradeable [concept_good] to #v $low_tariffs$#!, except where a [concept_treaty] bars [concept_tariffs]",
-  "ko": "교역할 수 있는 모든 [concept_good]의 [Concept('concept_trade','$concept_import|q$')] 단계를 #v $low_tariffs$#!(으)로 설정. 단, [concept_treaty]이 [concept_tariffs]을 금지하는 경우는 제외"
+  "ko": "교역할 수 있는 모든 [concept_good]의 [Concept('concept_trade','$concept_import|q$')] 단계를 #v $low_tariffs$#!(으)로 설정. 단, [concept_treaty]이 [concept_tariffs]를 금지하는 경우는 제외"
  },
  "te_bulk_tariff_effect_import_max_subventions": {
   "en": "Sets the [Concept('concept_trade','$concept_import|q$')] level of every tradeable [concept_good] to #v $max_subventions$#!, except where a [concept_treaty] bars [concept_subventions]",
@@ -31797,7 +31797,7 @@
  },
  "te_bulk_tariff_effect_import_max_tariffs": {
   "en": "Sets the [Concept('concept_trade','$concept_import|q$')] level of every tradeable [concept_good] to #v $max_tariffs$#!, except where a [concept_treaty] bars [concept_tariffs]",
-  "ko": "교역할 수 있는 모든 [concept_good]의 [Concept('concept_trade','$concept_import|q$')] 단계를 #v $max_tariffs$#!(으)로 설정. 단, [concept_treaty]이 [concept_tariffs]을 금지하는 경우는 제외"
+  "ko": "교역할 수 있는 모든 [concept_good]의 [Concept('concept_trade','$concept_import|q$')] 단계를 #v $max_tariffs$#!(으)로 설정. 단, [concept_treaty]이 [concept_tariffs]를 금지하는 경우는 제외"
  },
  "te_bulk_tariff_effect_import_no_tariffs_or_subventions": {
   "en": "Sets the [Concept('concept_trade','$concept_import|q$')] level of every tradeable [concept_good] to #v $no_tariffs_or_subventions$#!",
@@ -31845,11 +31845,11 @@
  },
  "te_bulk_tariff_req_policy_tariff_export": {
   "en": "Our Trade Policy allows [Concept('concept_trade','$concept_export|q$')] [concept_tariffs]",
-  "ko": "우리 무역 정책이 [Concept('concept_trade','$concept_export|q$')] [concept_tariffs]을 허용함"
+  "ko": "우리 무역 정책이 [Concept('concept_trade','$concept_export|q$')] [concept_tariffs]를 허용함"
  },
  "te_bulk_tariff_req_policy_tariff_import": {
   "en": "Our Trade Policy allows [Concept('concept_trade','$concept_import|q$')] [concept_tariffs]",
-  "ko": "우리 무역 정책이 [Concept('concept_trade','$concept_import|q$')] [concept_tariffs]을 허용함"
+  "ko": "우리 무역 정책이 [Concept('concept_trade','$concept_import|q$')] [concept_tariffs]를 허용함"
  },
  "te_bulk_tariff_req_ready_export": {
   "en": "[Concept('concept_trade','$concept_exports|q$')] were not set for all [Concept('concept_good','$concept_goods|q$')] in the last 3 months, or were set this week",
@@ -31889,7 +31889,7 @@
  },
  "te_clade_law_parity_tt": {
   "en": "Heritage no longer divides our people: each month, [concept_acceptance] from a shared heritage trait, a shared heritage trait group and no shared heritage is raised to the highest of the three, so every [concept_pop] gets the same",
-  "ko": "명맥이 더는 국민을 가르지 않음: 매달 공유 명맥 특성, 공유 명맥 특성 집단, 공유 명맥 없음에서 오는 [concept_acceptance]이 셋 중 가장 높은 값으로 올라가 모든 [concept_pop]이 같은 값을 받음"
+  "ko": "명맥이 더는 국민을 가르지 않음: 매달 공유 명맥 특성, 공유 명맥 특성 집단, 공유 명맥 없음에서 오는 [concept_acceptance]가 셋 중 가장 높은 값으로 올라가 모든 [concept_pop]이 같은 값을 받음"
  },
  "te_clade_parity_group": {
   "en": "Heritage Parity: Shared Heritage Group",
@@ -33033,7 +33033,7 @@
  },
  "te_decision_found_space_program_desc": {
   "en": "Found a national space agency and its launch complex in our capital. The $building_space_program$ is built at once, with no construction cost. Running it is the expense: it buys $launch_capacity$ every week, and every mission beyond Earth orbit multiplies the bill.",
-  "ko": "수도에 국립 우주국과 발사 단지를 설립합니다. $building_space_program$(은)는 건설 비용 없이 즉시 세워집니다. 비용은 운영에 듭니다. 매주 $launch_capacity$를 구매하며, 지구 궤도를 넘어서는 임무마다 청구액이 몇 배로 늘어납니다."
+  "ko": "수도에 국립 우주국과 발사 단지를 설립합니다. $building_space_program$(은)는 건설 비용 없이 즉시 세워집니다. 비용은 운영에 듭니다. 매주 $launch_capacity$을 구매하며, 지구 궤도를 넘어서는 임무마다 청구액이 몇 배로 늘어납니다."
  },
  "te_decision_open_antarctic_station": {
   "en": "Open an Antarctic Research Station",
@@ -33157,7 +33157,7 @@
  },
  "te_decision_tt_close_space_program": {
   "en": "Our #b $building_space_program$#! is removed, and its staff lose their jobs. Every milestone in progress fails and loses its progress; milestones we have completed stay completed. If we hold a colony beyond Earth, $je_space_race_solar_colonization$ pauses instead. We can found a new program later.",
-  "ko": "우리 #b $building_space_program$#!이 제거되고 직원들은 일자리를 잃습니다. 진행 중인 모든 이정표는 실패하고 진행도를 잃으며, 완료한 이정표는 완료 상태로 남습니다. 지구 너머에 식민지를 보유하고 있으면 $je_space_race_solar_colonization$은 대신 일시 중지됩니다. 나중에 새 계획을 설립할 수 있습니다."
+  "ko": "우리 #b $building_space_program$#!이 제거되고 직원들은 일자리를 잃습니다. 진행 중인 모든 이정표는 실패하고 진행도를 잃으며, 완료한 이정표는 완료 상태로 남습니다. 지구 너머에 식민지를 보유하고 있으면 $je_space_race_solar_colonization$는 대신 일시 중지됩니다. 나중에 새 계획을 설립할 수 있습니다."
  },
  "te_decision_tt_completed_mars_landing": {
   "en": "We have completed the $je_space_race_mars_landing$",
@@ -33177,7 +33177,7 @@
  },
  "te_decision_tt_create_space_program": {
   "en": "A #b $building_space_program$#! is built in our capital at once, with no construction cost. It runs #b $pm_earth_orbit$#!, the [concept_production_method] that lets $je_space_race_suborbital$ and $je_space_race_orbital$ run. Fully staffed, it buys 500 $launch_capacity$ a week.",
-  "ko": "#b $building_space_program$#!이 건설 비용 없이 수도에 즉시 세워집니다. $je_space_race_suborbital$과 $je_space_race_orbital$을 진행할 수 있게 하는 [concept_production_method]인 #b $pm_earth_orbit$#!을 운용합니다. 인력이 모두 채워지면 주당 500의 $launch_capacity$을 구매합니다."
+  "ko": "#b $building_space_program$#!이 건설 비용 없이 수도에 즉시 세워집니다. $je_space_race_suborbital$과 $je_space_race_orbital$을 진행할 수 있게 하는 [concept_production_method]인 #b $pm_earth_orbit$#!를 운용합니다. 인력이 모두 채워지면 주당 500의 $launch_capacity$을 구매합니다."
  },
  "te_decision_tt_create_strategic_reserve_hub": {
   "en": "A #b $building_strategic_reserve_hub$#! is built in our capital at once, with no construction cost. Once it stands, the $je_strategic_reserve$ [concept_journal_entry] starts.",
@@ -37053,7 +37053,7 @@
  },
  "te_demog_st_trt_chr_tt": {
   "en": "#b $te_demog_st_trt_chr$#!\\nAmong the people medicine reaches ([concept_health_care_access]), treatment prevents this share of the deaths from chronic illness.\\n\\nMedical technologies raise the level it is heading for. So does every human augmentation law except $law_no_augmentation$ and $law_human_purity$. New medicine reaches the state over years. Each count closes #v [State.MakeScope.ScriptValue('te_demog_medical_diffusion')|%0]#! of the gap ($state_medical_diffusion_add$).",
-  "ko": "#b $te_demog_st_trt_chr$#!\\n의료가 닿는 사람([concept_health_care_access]) 가운데, 치료는 만성 질환 사망의 이만큼을 막습니다.\\n\\n의료 기술은 향해 가는 수준을 높입니다. $law_no_augmentation$와 $law_human_purity$를 제외한 모든 인간 증강 법도 마찬가지입니다. 새 의학은 여러 해에 걸쳐 주에 전해집니다. 매 조사마다 격차의 #v [State.MakeScope.ScriptValue('te_demog_medical_diffusion')|%0]#!가 좁혀집니다($state_medical_diffusion_add$)."
+  "ko": "#b $te_demog_st_trt_chr$#!\\n의료가 닿는 사람([concept_health_care_access]) 가운데, 치료는 만성 질환 사망의 이만큼을 막습니다.\\n\\n의료 기술은 향해 가는 수준을 높입니다. $law_no_augmentation$와 $law_human_purity$을 제외한 모든 인간 증강 법도 마찬가지입니다. 새 의학은 여러 해에 걸쳐 주에 전해집니다. 매 조사마다 격차의 #v [State.MakeScope.ScriptValue('te_demog_medical_diffusion')|%0]#!가 좁혀집니다($state_medical_diffusion_add$)."
  },
  "te_demog_st_trt_inf": {
   "en": "Infection Treatment",
@@ -37901,7 +37901,7 @@
  },
  "te_demog_wc_t_public_tt": {
   "en": "#b Public Goods#!\\nThis term measures whether health care, schooling and ideas are provided or sold. $law_private_health_insurance$, $law_private_schools$, $law_terakoya$ and $law_traditional_ip_protection$ add 5 each. $law_strict_ip_protection$ adds 10. $law_public_health_insurance$ and $law_public_schools$ subtract 5 each. The other health, school and IP laws add nothing.",
-  "ko": "#b 공공재#!\\n이 항목은 의료, 교육, 지식이 제공되는지 판매되는지를 나타냅니다. $law_private_health_insurance$, $law_private_schools$, $law_terakoya$, $law_traditional_ip_protection$은 각각 5를 더합니다. $law_strict_ip_protection$는 10을 더합니다. $law_public_health_insurance$과 $law_public_schools$는 각각 5를 뺍니다. 다른 보건, 학교, 지식재산 법은 아무것도 더하지 않습니다."
+  "ko": "#b 공공재#!\\n이 항목은 의료, 교육, 지식이 제공되는지 판매되는지를 나타냅니다. $law_private_health_insurance$, $law_private_schools$, $law_terakoya$, $law_traditional_ip_protection$는 각각 5를 더합니다. $law_strict_ip_protection$는 10을 더합니다. $law_public_health_insurance$과 $law_public_schools$는 각각 5를 뺍니다. 다른 보건, 학교, 지식재산 법은 아무것도 더하지 않습니다."
  },
  "te_demog_wc_t_rg": {
   "en": "Return on Capital",
@@ -42325,11 +42325,11 @@
  },
  "te_nation_un_member_tt_3": {
   "en": "The country sits in the [concept_un_general_assembly]. It holds no [concept_un_permanent_member] seat, so it can't [concept_un_veto] a [concept_un_resolution_binding].",
-  "ko": "[concept_un_general_assembly]에 참여하고 있습니다. [concept_un_permanent_member] 의석이 없어 [concept_un_resolution_binding]에 [concept_un_veto]를 행사할 수 없습니다."
+  "ko": "[concept_un_general_assembly]에 참여하고 있습니다. [concept_un_permanent_member] 의석이 없어 [concept_un_resolution_binding]에 [concept_un_veto]을 행사할 수 없습니다."
  },
  "te_nation_un_member_tt_4": {
   "en": "The country sits in the [concept_un_general_assembly] and holds a [concept_un_permanent_member] seat on the [concept_un_security_council], so it may [concept_un_veto] a [concept_un_resolution_binding].",
-  "ko": "[concept_un_general_assembly]에 참여하며 [concept_un_security_council]의 [concept_un_permanent_member] 의석을 보유하고 있으므로, [concept_un_resolution_binding]에 [concept_un_veto]를 행사할 수 있습니다."
+  "ko": "[concept_un_general_assembly]에 참여하며 [concept_un_security_council]의 [concept_un_permanent_member] 의석을 보유하고 있으므로, [concept_un_resolution_binding]에 [concept_un_veto]을 행사할 수 있습니다."
  },
  "te_nation_un_member_tt_5": {
   "en": "The country's representation is suspended: it doesn't conduct its own foreign policy, so it casts no vote and tables nothing ([concept_un_suspended_representation]). Its overlord carries its seat and pays its dues, and it keeps the benefits of membership.",
@@ -42409,7 +42409,7 @@
  },
  "te_np_auto_pool_tt": {
   "en": "Workers that robotic and AI-managed methods have put out of work, in points of the automated share. At [Country.MakeScope.ScriptValue('te_ap_disp_full_display')|0] points, the $te_automation_displacement$ modifier is at full size: the $ig_trade_unions$ get #R −3#! [concept_approval], and [concept_political_movement]s produce #R +10%#! [concept_radical]s. Above that, it grows up to three times as large.",
-  "ko": "로봇 및 AI 관리 방식으로 일자리를 잃은 노동자를 자동화 비율의 포인트로 나타냅니다. [Country.MakeScope.ScriptValue('te_ap_disp_full_display')|0]포인트에서 $te_automation_displacement$ 변화 요인이 최대 기준 크기가 됩니다. $ig_trade_unions$의 [concept_approval]이 #R −3#!이 되고, [concept_political_movement]에서 [concept_radical]이 #R +10%#! 더 생깁니다. 그 이상에서는 최대 세 배까지 커집니다."
+  "ko": "로봇 및 AI 관리 방식으로 일자리를 잃은 노동자를 자동화 비율의 포인트로 나타냅니다. [Country.MakeScope.ScriptValue('te_ap_disp_full_display')|0]포인트에서 $te_automation_displacement$ 변화 요인이 최대 기준 크기가 됩니다. $ig_trade_unions$의 [concept_approval]이 #R −3#!이 되고, [concept_political_movement]에서 [concept_radical]가 #R +10%#! 더 생깁니다. 그 이상에서는 최대 세 배까지 커집니다."
  },
  "te_np_auto_share_row": {
   "en": "Automated Share: #v [Country.MakeScope.ScriptValue('te_ap_share_display')|%0]#!",
@@ -44069,7 +44069,7 @@
  },
  "te_pa_aw_sn_climate_tt": {
   "en": "#b Political Climate#!\\nThe [concept_clout] of the country's [Concept('concept_interest_group','$concept_interest_groups|q$')] friendly to business, the $ig_industrialists$, the $ig_petty_bourgeoisie$ and any group led by a market liberal, less that of those hostile to it, the $ig_trade_unions$ and any group led by a socialist. Each tenth of clout is 2 points, up to 10 either way, and a [concept_marginalized] group counts for nothing.",
-  "ko": "#b 정치 분위기#!\\n국가의 친기업 [Concept('concept_interest_group','$concept_interest_groups|q$')]인 $ig_industrialists$, $ig_petty_bourgeoisie$, 시장 자유주의자가 이끄는 집단의 [concept_clout]에서, 적대적인 $ig_trade_unions$와 사회주의자가 이끄는 집단의 정치력을 뺀 값입니다. 정치력 10분의 1마다 2포인트이며, 양방향으로 최대 10이고, [concept_marginalized] 상태인 집단은 반영되지 않습니다."
+  "ko": "#b 정치 분위기#!\\n국가의 친기업 [Concept('concept_interest_group','$concept_interest_groups|q$')]인 $ig_industrialists$, $ig_petty_bourgeoisie$, 시장 자유주의자가 이끄는 집단의 [concept_clout]에서, 적대적인 $ig_trade_unions$과 사회주의자가 이끄는 집단의 정치력을 뺀 값입니다. 정치력 10분의 1마다 2포인트이며, 양방향으로 최대 10이고, [concept_marginalized] 상태인 집단은 반영되지 않습니다."
  },
  "te_pa_aw_sn_employ_tt": {
   "en": "#b Employment#!\\nHow large an employer the firm is in its works' state: its buildings hold #v [ScriptContainer.MakeScope.ScriptValue('te_pa_page_sn_employ_share')|%0]#! of the building levels there, counted up to a quarter, which is worth 10 points. Subsistence farms and ownership buildings are left out of the count.",
@@ -44265,7 +44265,7 @@
  },
  "te_pa_basis_frontier_tt": {
   "en": "#b [Concept('concept_te_pa_basis','Basis')]: Frontier#!\\nThe state is held by a [concept_decentralized_nation], and the firm's home country pursues colonial affairs and holds an [concept_interest] in its region.",
-  "ko": "#b [Concept('concept_te_pa_basis','근거')]: 변경#!\\n해당 주는 [concept_decentralized_nation]이 보유하며, 회사의 본국은 식민 사업을 추진하고 그 지역에 [concept_interest]를 가지고 있습니다."
+  "ko": "#b [Concept('concept_te_pa_basis','근거')]: 변경#!\\n해당 주는 [concept_decentralized_nation]가 보유하며, 회사의 본국은 식민 사업을 추진하고 그 지역에 [concept_interest]를 가지고 있습니다."
  },
  "te_pa_basis_hidden": {
   "en": "Undisclosed",
@@ -50185,7 +50185,7 @@
  },
  "te_pa_ledger_verb_604": {
   "en": "has its assets frozen under an [concept_te_pa_pv_frz] by the government",
-  "ko": "정부의 [concept_te_pa_pv_frz]으로 자산이 동결됨"
+  "ko": "정부의 [concept_te_pa_pv_frz]로 자산이 동결됨"
  },
  "te_pa_ledger_verb_605": {
   "en": "has its assets unfrozen by the government",
@@ -54497,11 +54497,11 @@
  },
  "te_pa_pv_gold_imp_does_tt": {
   "en": "We take a [concept_te_pa_pv_gold] in the firm against its will, a share with a veto at its board. Each quarter the treasury takes #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_gold_share')|%0]#! of a quarter's earnings outside its cartel's rents. Its [concept_te_pa_boldness] is #v [GetPlayer.MakeScope.ScriptValue('te_pa_bd_gold_points')|0]#! lower. Its upkeep is #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_gold_up_bur')|0]#! bureaucracy for a firm of middling size while it holds, more or less under the economic laws in force.",
-  "ko": "회사의 의사에 반해 이사회 거부권이 있는 지분인 [concept_te_pa_pv_gold]을 가져옵니다. 분기마다 국고가 카르텔 지대를 제외한 분기 수익의 #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_gold_share')|%0]#!(을)를 가져갑니다. [concept_te_pa_boldness]은 #v [GetPlayer.MakeScope.ScriptValue('te_pa_bd_gold_points')|0]#! 낮아집니다. 유지비는 유지되는 동안 중간 규모의 회사 기준 행정력 #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_gold_up_bur')|0]#!이며, 시행 중인 경제 법에 따라 늘거나 줄어듭니다."
+  "ko": "회사의 의사에 반해 이사회 거부권이 있는 지분인 [concept_te_pa_pv_gold]를 가져옵니다. 분기마다 국고가 카르텔 지대를 제외한 분기 수익의 #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_gold_share')|%0]#!(을)를 가져갑니다. [concept_te_pa_boldness]은 #v [GetPlayer.MakeScope.ScriptValue('te_pa_bd_gold_points')|0]#! 낮아집니다. 유지비는 유지되는 동안 중간 규모의 회사 기준 행정력 #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_gold_up_bur')|0]#!이며, 시행 중인 경제 법에 따라 늘거나 줄어듭니다."
  },
  "te_pa_pv_gold_imp_set_tt": {
   "en": "The state takes a [concept_te_pa_pv_gold] in the firm.",
-  "ko": "국가가 회사의 [concept_te_pa_pv_gold]을 가져옵니다."
+  "ko": "국가가 회사의 [concept_te_pa_pv_gold]를 가져옵니다."
  },
  "te_pa_pv_gold_lift_btn": {
   "en": "Give Up [GetPlayer.GetCustom('te_pa_gen_pv_name_gold')]",
@@ -54509,7 +54509,7 @@
  },
  "te_pa_pv_gold_lift_does_tt": {
   "en": "We sell back its [concept_te_pa_pv_gold]. It costs nothing.",
-  "ko": "[concept_te_pa_pv_gold]을 되팝니다. 비용은 들지 않습니다."
+  "ko": "[concept_te_pa_pv_gold]를 되팝니다. 비용은 들지 않습니다."
  },
  "te_pa_pv_gold_neg_btn": {
   "en": "Negotiate [GetPlayer.GetCustom('te_pa_gen_pv_name_gold')]",
@@ -54521,11 +54521,11 @@
  },
  "te_pa_pv_gold_neg_does_tt": {
   "en": "The firm gives the state a [concept_te_pa_pv_gold], a share with a veto at its board. Each quarter the treasury takes #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_gold_share')|%0]#! of a quarter's earnings outside its cartel's rents. Its [concept_te_pa_boldness] is #v [GetPlayer.MakeScope.ScriptValue('te_pa_bd_gold_points')|0]#! lower. Its upkeep is #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_gold_up_bur')|0]#! bureaucracy for a firm of middling size while it holds, more or less under the economic laws in force, and #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_gold_neg_favor')|0]#! of our [concept_te_pa_favor] with it each year.",
-  "ko": "회사가 국가에 이사회 거부권이 있는 지분인 [concept_te_pa_pv_gold]을 줍니다. 분기마다 국고가 카르텔 지대를 제외한 분기 수익의 #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_gold_share')|%0]#!(을)를 가져갑니다. [concept_te_pa_boldness]은 #v [GetPlayer.MakeScope.ScriptValue('te_pa_bd_gold_points')|0]#! 낮아집니다. 유지비는 유지되는 동안 중간 규모의 회사 기준 행정력 #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_gold_up_bur')|0]#!(으)로, 시행 중인 경제 법에 따라 늘거나 줄며, 매년 우리의 [concept_te_pa_favor] #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_gold_neg_favor')|0]#!(이)가 듭니다."
+  "ko": "회사가 국가에 이사회 거부권이 있는 지분인 [concept_te_pa_pv_gold]를 줍니다. 분기마다 국고가 카르텔 지대를 제외한 분기 수익의 #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_gold_share')|%0]#!(을)를 가져갑니다. [concept_te_pa_boldness]은 #v [GetPlayer.MakeScope.ScriptValue('te_pa_bd_gold_points')|0]#! 낮아집니다. 유지비는 유지되는 동안 중간 규모의 회사 기준 행정력 #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_gold_up_bur')|0]#!(으)로, 시행 중인 경제 법에 따라 늘거나 줄며, 매년 우리의 [concept_te_pa_favor] #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_gold_neg_favor')|0]#!(이)가 듭니다."
  },
  "te_pa_pv_gold_neg_set_tt": {
   "en": "The firm accepts the state's [concept_te_pa_pv_gold].",
-  "ko": "회사가 국가의 [concept_te_pa_pv_gold]을 받아들입니다."
+  "ko": "회사가 국가의 [concept_te_pa_pv_gold]를 받아들입니다."
  },
  "te_pa_pv_has_adm_tt": {
   "en": "It holds a share of administration",
@@ -55665,11 +55665,11 @@
  },
  "te_pa_pv_pat_revoke_does_tt": {
   "en": "We take back its [concept_te_pa_pv_pat].",
-  "ko": "[concept_te_pa_pv_pat]을 회수합니다."
+  "ko": "[concept_te_pa_pv_pat]를 회수합니다."
  },
  "te_pa_pv_pat_set_tt": {
   "en": "The organization gains [concept_te_pa_pv_pat].",
-  "ko": "조직이 [concept_te_pa_pv_pat]을 얻습니다."
+  "ko": "조직이 [concept_te_pa_pv_pat]를 얻습니다."
  },
  "te_pa_pv_patron": {
   "en": "Patronage",
@@ -60253,7 +60253,7 @@
  },
  "te_rb_pv_fis_revoke_does_tt": {
   "en": "We take back its [concept_te_pa_pv_fis].",
-  "ko": "[concept_te_pa_pv_fis]을 회수합니다."
+  "ko": "[concept_te_pa_pv_fis]를 회수합니다."
  },
  "te_rb_pv_fis_set_tt": {
   "en": "The bloc gains [concept_te_pa_pv_fis].",
@@ -60361,7 +60361,7 @@
  },
  "te_rb_pv_min_revoke_does_tt": {
   "en": "We take back its [concept_te_pa_pv_min].",
-  "ko": "[concept_te_pa_pv_min]을 회수합니다."
+  "ko": "[concept_te_pa_pv_min]를 회수합니다."
  },
  "te_rb_pv_min_set_tt": {
   "en": "The bloc gains [concept_te_pa_pv_min].",
@@ -60449,7 +60449,7 @@
  },
  "te_rb_pv_sez_revoke_does_tt": {
   "en": "We take back its [concept_te_pa_pv_sez].",
-  "ko": "[concept_te_pa_pv_sez]을 회수합니다."
+  "ko": "[concept_te_pa_pv_sez]를 회수합니다."
  },
  "te_rb_pv_sez_set_tt": {
   "en": "The bloc gains [concept_te_pa_pv_sez].",
@@ -62269,7 +62269,7 @@
  },
  "te_state_tourism_monuments_tt": {
   "en": "#bold [concept_tourism_monuments]#!\\nEvery monument adds #v +10%#!. The wonders that stood in 1836 add more, because the heritage they stand for is counted here instead of in [concept_tourism_base_appeal]:\\n• $building_taj_mahal$: #v +40%#!\\n• $building_angkor_wat$: #v +30%#!\\n• $building_hagia_sophia$, $building_vatican_city$, $building_forbidden_city$, $building_saint_basils_cathedral$ and $building_white_house$: #v +20%#! each\\n• $building_mosque_of_djenne$, once rebuilt: #v +20%#!\\nThere is no maximum.\\n\\nA $building_grand_monument$ is not counted here: its bonus is a separate modifier, included in the output #bold All modifiers#! line below.",
-  "ko": "#bold [concept_tourism_monuments]#!\\n모든 기념물은 #v +10%#!를 더합니다. 1836년에 서 있던 불가사의는 그 유산 가치를 [concept_tourism_base_appeal] 대신 여기에 반영하므로 더 많이 더합니다:\\n• $building_taj_mahal$: #v +40%#!\\n• $building_angkor_wat$: #v +30%#!\\n• $building_hagia_sophia$, $building_vatican_city$, $building_forbidden_city$, $building_saint_basils_cathedral$, $building_white_house$: 각각 #v +20%#!\\n• 재건한 $building_mosque_of_djenne$: #v +20%#!\\n최대치는 없습니다.\\n\\n$building_grand_monument$는 여기에 포함되지 않습니다. 그 보너스는 별도의 변화 요인으로, 아래 산출량의 #bold 모든 변화 요인#! 항목에 포함됩니다."
+  "ko": "#bold [concept_tourism_monuments]#!\\n모든 기념물은 #v +10%#!를 더합니다. 1836년에 서 있던 불가사의는 그 유산 가치를 [concept_tourism_base_appeal] 대신 여기에 반영하므로 더 많이 더합니다:\\n• $building_taj_mahal$: #v +40%#!\\n• $building_angkor_wat$: #v +30%#!\\n• $building_hagia_sophia$, $building_vatican_city$, $building_forbidden_city$, $building_saint_basils_cathedral$, $building_white_house$: 각각 #v +20%#!\\n• 재건한 $building_mosque_of_djenne$: #v +20%#!\\n최대치는 없습니다.\\n\\n$building_grand_monument$은 여기에 포함되지 않습니다. 그 보너스는 별도의 변화 요인으로, 아래 산출량의 #bold 모든 변화 요인#! 항목에 포함됩니다."
  },
  "te_state_tourism_output_applied_tt": {
   "en": "#bold [concept_tourism_output] on this state#!\\nEvery modifier on this state that changes tourism output: the sources above, as last applied (monthly), plus any others, such as a $building_grand_monument$, airports, pollution and [concept_turmoil]. Hover the value for the full breakdown.",

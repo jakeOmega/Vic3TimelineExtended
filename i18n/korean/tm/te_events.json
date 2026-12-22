@@ -30037,7 +30037,7 @@
  },
  "un_events.6.d": {
   "en": "For two years the United Nations has pressed against the ceiling its founders wrote into the Charter, and a coalition of delegations now demands the next reform. As a [concept_great_power], [ROOT.GetCountry.GetName] can table it or defend the Charter as it stands. A reform needs a two-thirds supermajority of every member, and no [concept_un_veto] from the permanent seats.",
-  "ko": "국제 연합은 2년 동안 창설자들이 헌장에 써 넣은 상한에 부딪혀 왔고, 여러 대표단의 연합이 이제 다음 개혁을 요구하고 있다. [concept_great_power]의 일원인 [ROOT.GetCountry.GetName](은)는 개혁안을 상정할 수도, 지금의 헌장을 수호할 수도 있다. 개혁에는 전체 회원국 3분의 2의 압도적 다수가 필요하며, 상임 의석의 [concept_un_veto]가 없어야 한다."
+  "ko": "국제 연합은 2년 동안 창설자들이 헌장에 써 넣은 상한에 부딪혀 왔고, 여러 대표단의 연합이 이제 다음 개혁을 요구하고 있다. [concept_great_power]의 일원인 [ROOT.GetCountry.GetName](은)는 개혁안을 상정할 수도, 지금의 헌장을 수호할 수도 있다. 개혁에는 전체 회원국 3분의 2의 압도적 다수가 필요하며, 상임 의석의 [concept_un_veto]이 없어야 한다."
  },
  "un_events.6.d_authoritarian": {
   "en": "The United Nations has outgrown its Charter, and a coalition demands the next reform. For [ROOT.GetCountry.GetName], a stronger Assembly is a stronger check on what we may do, and the second reform of the Charter would restrain the [concept_un_veto] itself. Championing the reform might earn us goodwill. Defending the Charter keeps our influence where it is.",
@@ -30045,7 +30045,7 @@
  },
  "un_events.6.d_council": {
   "en": "The United Nations has outgrown its Charter, and a coalition demands the next reform. As a council republic, [ROOT.GetCountry.GetName] can argue for a more democratic world order, one in which the [concept_un_veto] of a few [Concept('concept_great_power', 'great powers')] cannot overrule everyone else. A stronger Assembly would bind us as well.",
-  "ko": "국제 연합은 헌장의 틀을 넘어 자랐고, 여러 대표단의 연합이 다음 개혁을 요구하고 있다. 평의회 공화국인 [ROOT.GetCountry.GetName](은)는 소수 [Concept('concept_great_power', '열강')]의 [concept_un_veto]가 나머지 모두를 뒤엎을 수 없는, 더 민주적인 세계 질서를 주장할 수 있다. 더 강한 총회는 우리도 구속하게 될 것이다."
+  "ko": "국제 연합은 헌장의 틀을 넘어 자랐고, 여러 대표단의 연합이 다음 개혁을 요구하고 있다. 평의회 공화국인 [ROOT.GetCountry.GetName](은)는 소수 [Concept('concept_great_power', '열강')]의 [concept_un_veto]이 나머지 모두를 뒤엎을 수 없는, 더 민주적인 세계 질서를 주장할 수 있다. 더 강한 총회는 우리도 구속하게 될 것이다."
  },
  "un_events.6.d_hq": {
   "en": "\\n\\nDelegates have gathered at the UN headquarters in [SCOPE.sState('un_hq_state').GetCityHubName], and the side rooms are full of delegations counting votes.",
@@ -30465,7 +30465,7 @@
  },
  "un_vote.1.d_reform": {
   "en": "[SCOPE.sCountry('un_vote_proposer').GetName] has tabled a reform of the [concept_un_charter] that would raise the ceiling on the United Nations' [concept_un_authority]. It needs a two-thirds supermajority of all members, and any [concept_un_permanent_member] may [concept_un_veto] it outright. A higher ceiling lets the UN's authority rise further, and the penalties its resolutions carry with it, for us as for every member.",
-  "ko": "[SCOPE.sCountry('un_vote_proposer').GetName](이)가 국제 연합의 [concept_un_authority] 상한을 높이는 [concept_un_charter] 개혁안을 상정했다. 전체 회원국 3분의 2의 압도적 다수가 필요하며, 어느 [concept_un_permanent_member]이든 [concept_un_veto]로 곧바로 무산시킬 수 있다. 상한이 높아지면 유엔의 권위가 더 오를 수 있고, 우리를 포함한 모든 회원국에 그 결의안이 지우는 벌칙도 함께 커진다."
+  "ko": "[SCOPE.sCountry('un_vote_proposer').GetName](이)가 국제 연합의 [concept_un_authority] 상한을 높이는 [concept_un_charter] 개혁안을 상정했다. 전체 회원국 3분의 2의 압도적 다수가 필요하며, 어느 [concept_un_permanent_member]이든 [concept_un_veto]으로 곧바로 무산시킬 수 있다. 상한이 높아지면 유엔의 권위가 더 오를 수 있고, 우리를 포함한 모든 회원국에 그 결의안이 지우는 벌칙도 함께 커진다."
  },
  "un_vote.1.d_refugee": {
   "en": "[SCOPE.sCountry('un_vote_proposer').GetName] has brought a resolution before the General Assembly calling for a coordinated international response to the refugee crisis. A vote in favor commits our country to its terms: every party draws more migrants, the richest take in the most, and the poorest are relieved.",
@@ -30645,7 +30645,7 @@
  },
  "un_vote.1.veto": {
   "en": "Cast our [concept_un_veto] (block the binding form)",
-  "ko": "[concept_un_veto]를 행사 (구속력 있는 형태를 저지)"
+  "ko": "[concept_un_veto]을 행사 (구속력 있는 형태를 저지)"
  },
  "un_vote.2.a": {
   "en": "So it is decided.",
@@ -30697,7 +30697,7 @@
  },
  "un_vote.2.d_ceasefire_passed_vetoed": {
   "en": "The General Assembly voted to order [SCOPE.sCountry('un_vote_target').GetName] to cease fire, but a [concept_un_veto] in the [concept_un_security_council] reduced the order to a call for one. The call binds no one: it lowers the aggressor's support for the war once, and nothing follows.",
-  "ko": "총회는 [SCOPE.sCountry('un_vote_target').GetName]에 휴전을 명령하기로 표결했으나, [concept_un_security_council]의 [concept_un_veto]로 명령은 휴전 촉구에 그쳤다. 촉구는 누구도 구속하지 않는다. 침략국의 전쟁 지지가 한 번 낮아질 뿐, 그 이상은 없다."
+  "ko": "총회는 [SCOPE.sCountry('un_vote_target').GetName]에 휴전을 명령하기로 표결했으나, [concept_un_security_council]의 [concept_un_veto]으로 명령은 휴전 촉구에 그쳤다. 촉구는 누구도 구속하지 않는다. 침략국의 전쟁 지지가 한 번 낮아질 뿐, 그 이상은 없다."
  },
  "un_vote.2.d_climate_failed": {
   "en": "The proposed Climate Accord has failed to pass the General Assembly. Its terms do not take effect: no market leader is bound to cut its [concept_greenhouse_gas_emissions], and no party is helped to adapt.",
@@ -30725,7 +30725,7 @@
  },
  "un_vote.2.d_condemn_passed_vetoed": {
   "en": "The General Assembly's condemnation of [SCOPE.sCountry('un_vote_target').GetName] carried by simple majority, but a [concept_un_veto] in the [concept_un_security_council] reduced it to a non-binding rebuke: a lighter mark on its record, which fades over five years.",
-  "ko": "[SCOPE.sCountry('un_vote_target').GetName]에 대한 총회의 규탄은 단순 과반으로 가결되었으나, [concept_un_security_council]의 [concept_un_veto]로 구속력 없는 질책에 그쳤다. 기록에 남는 흔적은 더 가벼우며 5년에 걸쳐 희미해진다."
+  "ko": "[SCOPE.sCountry('un_vote_target').GetName]에 대한 총회의 규탄은 단순 과반으로 가결되었으나, [concept_un_security_council]의 [concept_un_veto]으로 구속력 없는 질책에 그쳤다. 기록에 남는 흔적은 더 가벼우며 5년에 걸쳐 희미해진다."
  },
  "un_vote.2.d_court_referral_failed": {
   "en": "The General Assembly has refused to send our claim on [GetGlobalVariable('un_court_tabled_state').GetState.GetName] to the World Court. The vote failed [ROOT.GetCountry.MakeScope.Var('un_display_support').GetValue|0] to [ROOT.GetCountry.MakeScope.Var('un_display_oppose').GetValue|0]. The claim stands, and [SCOPE.sCountry('un_vote_target').GetName] keeps the state.",
@@ -30945,7 +30945,7 @@
  },
  "un_vote.2.d_reform_passed_vetoed": {
   "en": "The charter reform had its supermajority in the General Assembly, but a [concept_un_security_council] [concept_un_veto] blocks it outright. A change to the Charter needs the consent of every permanent member, and it has no lesser form.",
-  "ko": "헌장 개혁안은 총회에서 압도적 다수를 얻었으나, [concept_un_security_council]의 [concept_un_veto]가 완전히 저지했다. 헌장을 바꾸려면 모든 상임이사국의 동의가 필요하며, 완화된 형태는 없다."
+  "ko": "헌장 개혁안은 총회에서 압도적 다수를 얻었으나, [concept_un_security_council]의 [concept_un_veto]이 완전히 저지했다. 헌장을 바꾸려면 모든 상임이사국의 동의가 필요하며, 완화된 형태는 없다."
  },
  "un_vote.2.d_refugee_failed": {
   "en": "The International Refugee Resolution has failed to pass the General Assembly. No country is bound by its terms on taking in refugees.",

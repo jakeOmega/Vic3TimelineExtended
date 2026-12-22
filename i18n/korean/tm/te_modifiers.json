@@ -269,7 +269,7 @@
  },
  "country_culture_merge_speed_mult_desc": {
   "en": "How much faster the pops of a running culture merge become the merged culture in this country. $law_public_schools$, the $institution_ministry_of_culture$ (per level), $radio$, $film$ and $mass_propaganda$ add to it. A subject or bloc member of the country that started the merge converts at half the pace its own literacy, urbanization and $country_culture_merge_speed_mult$ give.",
-  "ko": "진행 중인 문화 통합의 인구층이 이 국가에서 통합 문화로 바뀌는 속도를 얼마나 높이는지를 나타냅니다. $law_public_schools$, $institution_ministry_of_culture$(등급당), $radio$, $film$, $mass_propaganda$가 이를 더합니다. 통합을 시작한 국가의 종속국이나 블록 회원국은 자국의 식자율, 도시화, $country_culture_merge_speed_mult$에 따른 속도의 절반으로 바뀝니다."
+  "ko": "진행 중인 문화 통합의 인구층이 이 국가에서 통합 문화로 바뀌는 속도를 얼마나 높이는지를 나타냅니다. $law_public_schools$, $institution_ministry_of_culture$(등급당), $radio$, $film$, $mass_propaganda$이 이를 더합니다. 통합을 시작한 국가의 종속국이나 블록 회원국은 자국의 식자율, 도시화, $country_culture_merge_speed_mult$에 따른 속도의 절반으로 바뀝니다."
  },
  "country_defender_diplomatic_play_escalation_weekly_add": {
   "en": "Weekly Escalation in [Concept('concept_diplomatic_play', 'Diplomatic Plays')] Targeting You",
@@ -1257,7 +1257,7 @@
  },
  "country_pa_action_backlash_mult_desc": {
   "en": "How much more or less backlash there is when the state moves against a firm or an organization: the [concept_approval] it loses with their backers and the [Concept('concept_radical','radicals')] it makes. An inquiry, an audit, a suit, a levy and an imposed liability all count.",
-  "ko": "국가가 회사나 조직에 맞서 움직일 때 생기는 반발의 증감입니다. 반발은 그 후원 세력에게서 잃는 [concept_approval]와 그로 인해 생기는 [Concept('concept_radical','급진파')]입니다. 조사, 감사, 소송, 부담금, 강제 부과된 책무가 모두 포함됩니다."
+  "ko": "국가가 회사나 조직에 맞서 움직일 때 생기는 반발의 증감입니다. 반발은 그 후원 세력에게서 잃는 [concept_approval]과 그로 인해 생기는 [Concept('concept_radical','급진파')]입니다. 조사, 감사, 소송, 부담금, 강제 부과된 책무가 모두 포함됩니다."
  },
  "country_participant_diplomatic_play_escalation_weekly_add": {
   "en": "Weekly Escalation in [Concept('concept_diplomatic_play', 'Diplomatic Plays')] You Joined",

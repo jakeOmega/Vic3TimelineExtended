@@ -173,7 +173,7 @@
  },
  "alert_sr_module_stock_full_hint": {
   "en": "Each colony's row in the $je_space_race_widget_cv_modules$ view of the $je_space_race_widget_colonies_header$ section in $je_space_race_solar_colonization$ has buttons that add a module to the end of the queue. A $pmg_space_program_module_storage$ method on our $building_space_program$ makes the stock larger, and switching its $pmg_space_program_module_fabrication$ to $pm_sr_fabrication_none$ ends the method's cost until we want modules again.",
-  "ko": "$je_space_race_solar_colonization$의 $je_space_race_widget_colonies_header$ 항목에 있는 $je_space_race_widget_cv_modules$ 보기에서 각 식민지 줄의 버튼으로 대기열 끝에 모듈을 추가합니다. $building_space_program$의 $pmg_space_program_module_storage$ 생산 방식은 비축 용량을 늘리며, $pmg_space_program_module_fabrication$를 $pm_sr_fabrication_none$으로 바꾸면 다시 모듈이 필요할 때까지 그 비용이 끝납니다."
+  "ko": "$je_space_race_solar_colonization$의 $je_space_race_widget_colonies_header$ 항목에 있는 $je_space_race_widget_cv_modules$ 보기에서 각 식민지 줄의 버튼으로 대기열 끝에 모듈을 추가합니다. $building_space_program$의 $pmg_space_program_module_storage$ 생산 방식은 비축 용량을 늘리며, $pmg_space_program_module_fabrication$을 $pm_sr_fabrication_none$으로 바꾸면 다시 모듈이 필요할 때까지 그 비용이 끝납니다."
  },
  "alert_sr_module_stock_full_name": {
   "en": "Colony Module Stock Full",

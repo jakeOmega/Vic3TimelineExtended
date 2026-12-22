@@ -1961,7 +1961,7 @@
  },
  "je_colonial_empire_territory_not_colony_tt": {
   "en": "#header Not an overseas colony#!\\nNone of its states is an [Concept('concept_overseas_colony','overseas colony')]: each is incorporated, and neither figure is red. So it adds no [concept_colonial_overreach]. The decisions can still release it.",
-  "ko": "#header 해외 식민지 아님#!\\n소속 주 중 [Concept('concept_overseas_colony','해외 식민지')]는 없습니다: 모두 편입 주이며 어느 수치도 빨간색이 아닙니다. 따라서 [concept_colonial_overreach]를 더하지 않습니다. 결정으로는 여전히 해방할 수 있습니다."
+  "ko": "#header 해외 식민지 아님#!\\n소속 주 중 [Concept('concept_overseas_colony','해외 식민지')]는 없습니다: 모두 편입 주이며 어느 수치도 빨간색이 아닙니다. 따라서 [concept_colonial_overreach]을 더하지 않습니다. 결정으로는 여전히 해방할 수 있습니다."
  },
  "je_colonial_empire_territory_primary_bad_tt": {
   "en": "#v [State.MakeScope.ScriptValue('colonial_bloc_disp_primary')|%0]#! of its people are of our primary cultures (last month).\\nThe indigenous test, in each of its states: a people sharing no [concept_heritage_trait] with ours is more than #v [GetPlayer.MakeScope.ScriptValue('colonial_state_indigenous_min_share')|%0]#! of the people and accepted below #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_4')|0]#!. #R Met: a colony.#!",
@@ -5381,7 +5381,7 @@
  },
  "je_space_race_widget_def_integrity_tt": {
   "en": "#header Integrity#!\\nThe colony's [concept_sr_integrity], #v 0#! to #v 100%#!. At #v 0#! an enemy can seize it or destroy it.",
-  "ko": "#header 내구도#!\\n식민지의 [concept_sr_integrity]으로, #v 0#!에서 #v 100%#!까지입니다. #v 0#!이 되면 적이 점령하거나 파괴할 수 있습니다."
+  "ko": "#header 내구도#!\\n식민지의 [concept_sr_integrity]로, #v 0#!에서 #v 100%#!까지입니다. #v 0#!이 되면 적이 점령하거나 파괴할 수 있습니다."
  },
  "je_space_race_widget_def_level_tt": {
   "en": "#header Defenses#!\\nThe site's Defenses levels. Each level fires #v 15#! strength at factor #v 1.5#! on enemy [concept_sr_space_fleet]s closing in, scaled by [concept_sr_integrity]. Each level makes the colony harder to wear down. On the Moon and Mars, Defenses also defend our other colonies there. For those colonies, they fire at full strength, scaled by the integrity of the colony under attack. Their effect on how hard that colony is to wear down is halved.",
@@ -6849,7 +6849,7 @@
  },
  "je_space_race_widget_fw_fire_defences_tt": {
   "en": "#header $je_space_race_widget_fw_fire_defences$#!\\nWhat the fleet's ships fire on a colony's Defenses while it closes in, which wears down the colony's [concept_sr_integrity]. It is counted as its fire on fleets is, with each [concept_sr_ship_role]'s own fire on Defenses. Enemy fleets stationed at the colony draw a share of it, by their strength. A Survey Colony Defenses operation against the colony's holder raises it past this figure.",
-  "ko": "#header $je_space_race_widget_fw_fire_defences$#!\\n함대의 함선이 접근하면서 식민지의 방어 시설에 가하는 포격으로, 식민지의 [concept_sr_integrity]을 깎습니다. 각 [concept_sr_ship_role]의 방어 시설 화력을 사용해 함대 포격과 같은 방식으로 계산합니다. 식민지에 주둔한 적 함대는 전력에 따라 그 일부를 끌어갑니다. 식민지 보유국을 상대로 한 식민지 방어 조사 공작은 이 수치 이상으로 높입니다."
+  "ko": "#header $je_space_race_widget_fw_fire_defences$#!\\n함대의 함선이 접근하면서 식민지의 방어 시설에 가하는 포격으로, 식민지의 [concept_sr_integrity]를 깎습니다. 각 [concept_sr_ship_role]의 방어 시설 화력을 사용해 함대 포격과 같은 방식으로 계산합니다. 식민지에 주둔한 적 함대는 전력에 따라 그 일부를 끌어갑니다. 식민지 보유국을 상대로 한 식민지 방어 조사 공작은 이 수치 이상으로 높입니다."
  },
  "je_space_race_widget_fw_fire_fleets": {
   "en": "Fire on Fleets",
@@ -7185,7 +7185,7 @@
  },
  "je_space_race_widget_howc_defences": {
   "en": "A site's Defenses fire on enemy fleets that close in on it. Their fire wears down its [concept_sr_integrity], and at 0 an enemy with enough [concept_sr_marines] occupies it. Integrity comes back by 5 a month, 10 with a Spaceport. Marines we land raise what a seizure needs.",
-  "ko": "부지의 방어 시설은 접근하는 적 함대를 포격합니다. 적의 포격은 [concept_sr_integrity]을 깎으며, 0이 되면 [concept_sr_marines]를 충분히 갖춘 적이 점령합니다. 내구도는 매달 5씩, 우주공항이 있으면 10씩 회복됩니다. 우리가 상륙시킨 해병은 점령에 필요한 병력을 늘립니다."
+  "ko": "부지의 방어 시설은 접근하는 적 함대를 포격합니다. 적의 포격은 [concept_sr_integrity]를 깎으며, 0이 되면 [concept_sr_marines]를 충분히 갖춘 적이 점령합니다. 내구도는 매달 5씩, 우주공항이 있으면 10씩 회복됩니다. 우리가 상륙시킨 해병은 점령에 필요한 병력을 늘립니다."
  },
  "je_space_race_widget_howc_fleets": {
   "en": "Each [concept_sr_colony_fleet] goes to our target, if we set one with Choose in Colony Fleets. Otherwise, it goes to the program's own pick. Under Races Only, the pick is a site of the current stage that our drive reaches within 14 years, drawn the month the fleet leaves, and the colony is founded that month. Under Simple and Full Colonies, the pick is the best site the fleet can reach within 14 years, near and cheap first, avoiding sites a rival will reach first. The colony is then founded when the fleet lands. Under By Hand dispatch, we send our colony fleets and found the colonies ourselves. A site can be claimed once. When its holder is annexed, the site passes to whoever owns that holder's last capital.",
@@ -7457,7 +7457,7 @@
  },
  "je_space_race_widget_mod_hab_tt": {
   "en": "#header Habitat#!\\nEach level adds room for people equal to half the colony's starting room. Each of $nuclear_thermal_propulsion$, $orbital_manufacturing$, $advanced_nanofabrication$, $space_colonization$ and $molecular_assemblers$ adds another #v 10%#! of the starting room to each level. $space_colonization$ and $terraforming$ each raise the starting room by #v 50%#!, so it doubles with both. Habitats need no crew: they house the crews. The world's size caps them, and past the cap each costs more than the last.",
-  "ko": "#header 거주구#!\\n레벨마다 식민지 시작 수용 공간의 절반만큼 인구를 수용할 공간을 더합니다. $nuclear_thermal_propulsion$, $orbital_manufacturing$, $advanced_nanofabrication$, $space_colonization$, $molecular_assemblers$ 기술은 각각 레벨마다 시작 수용 공간의 #v 10%#!를 더합니다. $space_colonization$과 $terraforming$은 각각 시작 수용 공간을 #v 50%#! 늘려, 둘 다 있으면 두 배가 됩니다. 거주구는 승무원이 필요 없으며, 오히려 승무원이 거주하는 곳입니다. 천체의 크기가 상한을 정하며, 상한을 넘으면 하나를 지을 때마다 비용이 더 커집니다."
+  "ko": "#header 거주구#!\\n레벨마다 식민지 시작 수용 공간의 절반만큼 인구를 수용할 공간을 더합니다. $nuclear_thermal_propulsion$, $orbital_manufacturing$, $advanced_nanofabrication$, $space_colonization$, $molecular_assemblers$ 기술은 각각 레벨마다 시작 수용 공간의 #v 10%#!를 더합니다. $space_colonization$와 $terraforming$은 각각 시작 수용 공간을 #v 50%#! 늘려, 둘 다 있으면 두 배가 됩니다. 거주구는 승무원이 필요 없으며, 오히려 승무원이 거주하는 곳입니다. 천체의 크기가 상한을 정하며, 상한을 넘으면 하나를 지을 때마다 비용이 더 커집니다."
  },
  "je_space_race_widget_mod_lab_tt": {
   "en": "#header Research Station#!\\nLaboratories and observatories that radio their results home: #v +25#! [concept_innovation] cap a staffed level. The higher cap pays only while our universities make more innovation than we can invest. A blockade doesn't stop the station.",
@@ -7537,7 +7537,7 @@
  },
  "je_space_race_widget_mod_resort_tt": {
   "en": "#header Off-World Resort#!\\nHotels under the dome for those who can pay the fare: each staffed level adds #v 50#! levels of room here for our $building_space_resort$ levels, at the colony's [concept_sr_resort_draw]. The resort needs [GetTechnology('space_colonization').GetName]. It gives nothing while the colony is blockaded or occupied.",
-  "ko": "#header 외계 휴양지#!\\n요금을 낼 수 있는 이들을 위한 돔 아래의 호텔입니다. 직원이 배치된 레벨마다 식민지의 [concept_sr_resort_draw]로 우리 $building_space_resort$ 레벨을 위한 부지를 #v 50#!레벨 더합니다. 휴양지에는 [GetTechnology('space_colonization').GetName] 기술이 필요합니다. 식민지가 봉쇄되거나 점령된 동안에는 아무것도 제공하지 않습니다."
+  "ko": "#header 외계 휴양지#!\\n요금을 낼 수 있는 이들을 위한 돔 아래의 호텔입니다. 직원이 배치된 레벨마다 식민지의 [concept_sr_resort_draw]으로 우리 $building_space_resort$ 레벨을 위한 부지를 #v 50#!레벨 더합니다. 휴양지에는 [GetTechnology('space_colonization').GetName] 기술이 필요합니다. 식민지가 봉쇄되거나 점령된 동안에는 아무것도 제공하지 않습니다."
  },
  "je_space_race_widget_mod_terra_tt": {
   "en": "#header Terraforming#!\\nOrbital mirrors, factories to thicken the air, a sunshade for Venus, ice for the Moon. The work is the world's (Mars's five sites are one world, the Moon's six another): every colony there gains by it, whoever holds it. Worked in full, a world gains #v 12%#! of each colony's starting room a year, to #v +300%#! in #v 25#! years. That takes #v 3#! levels a site times the world's difficulty, from #v 1#! on Mars to #v 5#! on Mercury. Fewer levels work at their share of the pace. An occupation stops a colony's work.",
@@ -9405,7 +9405,7 @@
  },
  "je_space_race_widget_tp_people_tt": {
   "en": "#header People Room#!\\nThe colony's starting room for people at our technology: how many a colony here would hold before it has a Habitat. $space_colonization$ and $terraforming$ each add #v 50%#! to it. Each Habitat adds #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_our_hab_share')|0]%#! of it, and the Habitat Cap's hover gives the people it holds at the cap.",
-  "ko": "#header 인구 수용 공간#!\\n우리 기술 수준에서 식민지의 시작 인구 수용 공간으로, 거주구를 짓기 전에 수용할 수 있는 인구입니다. $space_colonization$과 $terraforming$은 각각 #v 50%#!를 더합니다. 거주구 하나마다 #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_our_hab_share')|0]%#!를 더하며, 거주구 상한에 마우스를 올리면 상한에서 수용하는 인구를 볼 수 있습니다."
+  "ko": "#header 인구 수용 공간#!\\n우리 기술 수준에서 식민지의 시작 인구 수용 공간으로, 거주구를 짓기 전에 수용할 수 있는 인구입니다. $space_colonization$와 $terraforming$은 각각 #v 50%#!를 더합니다. 거주구 하나마다 #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_our_hab_share')|0]%#!를 더하며, 거주구 상한에 마우스를 올리면 상한에서 수용하는 인구를 볼 수 있습니다."
  },
  "je_space_race_widget_tp_title": {
   "en": "Colony Target",
@@ -11905,7 +11905,7 @@
  },
  "je_un_chamber_missions_intro": {
   "en": "#lore Every mission sits in one state. Its strength is the UN's [concept_un_enforcement], less what withheld [concept_un_dues] cost the budget, and more for every contributor up to three (the [concept_un_standing_force] counts as one).#!",
-  "ko": "#lore 모든 임무단은 하나의 주에 주둔합니다. 임무단의 강도는 유엔의 [concept_un_enforcement]에서 납부 거부된 [concept_un_dues]로 인한 예산 손실만큼 빼고, 파견국이 늘 때마다 최대 세 곳까지 더해집니다([concept_un_standing_force]은 한 곳으로 계산).#!"
+  "ko": "#lore 모든 임무단은 하나의 주에 주둔합니다. 임무단의 강도는 유엔의 [concept_un_enforcement]에서 납부 거부된 [concept_un_dues]으로 인한 예산 손실만큼 빼고, 파견국이 늘 때마다 최대 세 곳까지 더해집니다([concept_un_standing_force]은 한 곳으로 계산).#!"
  },
  "je_un_chamber_missions_none_active": {
   "en": "No mission is in the field.",
@@ -15817,7 +15817,7 @@
  },
  "je_world_war_camps_tt": {
   "en": "#tooltip_header Ideological Camps#!\\nA country's camp follows from its laws.\\n#b Democratic:#! $law_census_voting$, $law_universal_suffrage$, $law_liquid_democracy$, $law_wealth_voting$ or $law_landed_voting$, with $law_presidential_republic$, $law_parliamentary_republic$ or $law_monarchy$\\n#b Communist:#! $law_council_republic$, with $law_command_economy$ or $law_cooperative_ownership$\\n#b Fascist:#! $law_corporate_state$ with $law_single_party_state$. $law_ethnostate$ with $law_single_party_state$ or $law_autocracy$. $law_national_supremacy$ with $law_single_party_state$ unless a left-wing group leads the government, or with $law_autocracy$ when a Fascist or Ethno-Nationalist group leads it. A country with $law_council_republic$ is never Fascist.\\n#b Authoritarian:#! $law_autocracy$, $law_single_party_state$ or $law_oligarchy$, when neither communist nor fascist\\n$TOOLTIP_DELIMITER$\\nDemocratic opposes communist and fascist, and communist opposes fascist. Authoritarian and Non-Aligned oppose no one, except that under Early Unlock democratic and authoritarian oppose each other while neither side has $combined_arms$.",
-  "ko": "#tooltip_header 이념 진영#!\\n국가의 진영은 법에 따라 정해집니다.\\n#b 민주주의:#! $law_census_voting$, $law_universal_suffrage$, $law_liquid_democracy$, $law_wealth_voting$, $law_landed_voting$ 중 하나와 $law_presidential_republic$, $law_parliamentary_republic$, $law_monarchy$ 중 하나\\n#b 공산주의:#! $law_council_republic$와 $law_command_economy$ 또는 $law_cooperative_ownership$\\n#b 파시즘:#! $law_corporate_state$와 $law_single_party_state$. $law_ethnostate$와 $law_single_party_state$ 또는 $law_autocracy$. 좌파 집단이 정부를 이끌지 않는 한 $law_national_supremacy$와 $law_single_party_state$, 또는 파시즘이나 민족주의 집단이 정부를 이끌 때 $law_autocracy$. $law_council_republic$를 지닌 국가는 결코 파시즘이 아닙니다.\\n#b 권위주의:#! 공산주의도 파시즘도 아니면서 $law_autocracy$, $law_single_party_state$ 또는 $law_oligarchy$\\n$TOOLTIP_DELIMITER$\\n민주주의는 공산주의 및 파시즘과 대립하고, 공산주의는 파시즘과 대립합니다. 권위주의와 비동맹은 누구와도 대립하지 않습니다. 단, 조기 해금에서는 어느 쪽도 $combined_arms$이 없는 동안 민주주의와 권위주의가 서로 대립합니다."
+  "ko": "#tooltip_header 이념 진영#!\\n국가의 진영은 법에 따라 정해집니다.\\n#b 민주주의:#! $law_census_voting$, $law_universal_suffrage$, $law_liquid_democracy$, $law_wealth_voting$, $law_landed_voting$ 중 하나와 $law_presidential_republic$, $law_parliamentary_republic$, $law_monarchy$ 중 하나\\n#b 공산주의:#! $law_council_republic$과 $law_command_economy$ 또는 $law_cooperative_ownership$\\n#b 파시즘:#! $law_corporate_state$와 $law_single_party_state$. $law_ethnostate$과 $law_single_party_state$ 또는 $law_autocracy$. 좌파 집단이 정부를 이끌지 않는 한 $law_national_supremacy$과 $law_single_party_state$, 또는 파시즘이나 민족주의 집단이 정부를 이끌 때 $law_autocracy$. $law_council_republic$을 지닌 국가는 결코 파시즘이 아닙니다.\\n#b 권위주의:#! 공산주의도 파시즘도 아니면서 $law_autocracy$, $law_single_party_state$ 또는 $law_oligarchy$\\n$TOOLTIP_DELIMITER$\\n민주주의는 공산주의 및 파시즘과 대립하고, 공산주의는 파시즘과 대립합니다. 권위주의와 비동맹은 누구와도 대립하지 않습니다. 단, 조기 해금에서는 어느 쪽도 $combined_arms$이 없는 동안 민주주의와 권위주의가 서로 대립합니다."
  },
  "je_world_war_complete_conclusion_desc": {
   "en": "The $concept_journal_entry$ concluded with the #b world war#! over",
