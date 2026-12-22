@@ -1556,7 +1556,7 @@ social_tensions_events.18 = {
 
 	duration = 3
 
-	trigger = { # REVIEWED 2026-11-13 (delayed_trigger): scope:terror_cell_target rides along from .2, which saved it; a filter
+	trigger = { # REVIEWED 2026-11-13 (delayed_trigger): scope:terror_cell_target rides along from .2, which saved it; a filter [3 calls]
 		exists = scope:terror_cell_target
 	}
 

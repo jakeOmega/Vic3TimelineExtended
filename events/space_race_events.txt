@@ -172,7 +172,9 @@ space_race_events.3 = {
 	duration = 3
 
 	trigger = { }
-	immediate = { }
+	immediate = {
+		te_play_music_cue = { CUE = mx_mood_tr_09 }
+	}
 
 	# Shackleton Crater - scientific windfall + progress
 	option = {
@@ -5087,7 +5089,7 @@ space_race_events.92 = {
 
 	duration = 3
 
-	trigger = { # REVIEWED 2026-12-04 (delayed_trigger): sr_cf_note_diverted, sr_cf_note_lost, sr_fl_cf_note_waiting and sr_cf_caught_at set the variable just before the call; a filter
+	trigger = { # REVIEWED 2026-12-04 (delayed_trigger): sr_cf_note_diverted, sr_cf_note_lost, sr_fl_cf_note_waiting and sr_cf_caught_at set the variable just before the call; a filter [4 calls]
 		OR = {
 			has_variable = sr_cf_notice_target
 			has_variable = sr_cf_notice_caught
@@ -5736,7 +5738,7 @@ space_race_events.102 = {
 
 	duration = 3
 
-	trigger = { has_variable = sr_occ_site } # REVIEWED 2026-11-13 (delayed_trigger): sr_site_event_open sets the variable the trigger reads just before the call; a filter
+	trigger = { has_variable = sr_occ_site } # REVIEWED 2026-11-13 (delayed_trigger): sr_site_event_open sets the variable the trigger reads just before the call; a filter [2 calls]
 
 	option = {
 		name = space_race_events.102.a
@@ -5775,7 +5777,7 @@ space_race_events.103 = {
 
 	duration = 3
 
-	trigger = { has_variable = sr_destroyed_site } # REVIEWED 2026-11-13 (delayed_trigger): sr_site_event_open sets the variable the trigger reads just before the call; a filter
+	trigger = { has_variable = sr_destroyed_site } # REVIEWED 2026-11-13 (delayed_trigger): sr_site_event_open sets the variable the trigger reads just before the call; a filter [2 calls]
 
 	option = {
 		name = space_race_events.103.a
@@ -5804,7 +5806,7 @@ space_race_events.104 = {
 
 	duration = 3
 
-	trigger = { has_variable = sr_seized_free_site } # REVIEWED 2026-11-13 (delayed_trigger): sr_site_event_open sets the variable the trigger reads just before the call; a filter
+	trigger = { has_variable = sr_seized_free_site } # REVIEWED 2026-11-13 (delayed_trigger): sr_site_event_open sets the variable the trigger reads just before the call; a filter [2 calls]
 
 	option = {
 		name = space_race_events.104.a
@@ -6124,7 +6126,7 @@ space_race_events.114 = {
 
 	duration = 3
 
-	trigger = { has_variable = sr_rising_site } # REVIEWED 2026-11-25 (delayed_trigger): sr_site_event_open sets the variable the trigger reads just before the call; a filter
+	trigger = { has_variable = sr_rising_site } # REVIEWED 2026-11-25 (delayed_trigger): sr_site_event_open sets the variable the trigger reads just before the call; a filter [3 calls]
 
 	# Hold it: the marines stay, at their losses and our anticolonial groups' anger.
 	option = {

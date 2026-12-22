@@ -3625,6 +3625,8 @@ law_state_owned_banking = {
 		# te_monetary_update_premium and a sentence in the dashboard's Credit
 		# Standing tooltip.
 		country_credit_standing_add = 0.005
+		# The revolution side of vanilla's Reform or Revolution entry, a small part (#1453).
+		country_reform_or_revolution_revolution_bonus_add = 0.25
 	}
 	ai_enact_weight_modifier = {
 		value = 0
@@ -4356,6 +4358,9 @@ law_command_cooperative_economy = {
 		country_banking_random_momentum_mult = -0.25
 		country_banking_crash_chance_mult = -0.25
 		country_company_construction_efficiency_bonus_add = -0.4
+		# The revolution side of vanilla's Reform or Revolution entry, where a full institution
+		# counts up to 1 a country by incorporated population (#1453).
+		country_reform_or_revolution_revolution_bonus_add = 0.5
 	}
 
 	ai_enact_weight_modifier = {
@@ -5723,6 +5728,9 @@ law_direct_democracy = {
 		country_authority_mult = -0.15
 		country_law_enactment_speed_mult = -0.1
 		country_legitimacy_ideological_incoherence_mult = -0.3
+		# The revolution side of vanilla's Reform or Revolution entry (#1453), whatever the
+		# Distribution of Power beside it: rule with no head is the break the entry measures.
+		country_reform_or_revolution_revolution_bonus_add = 0.5
 	}
 
 	ai_will_do = {

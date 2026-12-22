@@ -142,6 +142,15 @@ te_pa_can_form_cartel = {
 	te_pa_v_power >= te_pa_cartel_form_line_value
 	# A suit that broke its cartel bars a new one for ten years (§ 6.6, te_pa_case_verdict).
 	te_pa_wait_over = { VAR = te_pa_cartel_barred_until }
+	# It would withhold enough to earn something (issue #2280); last, as the dearest read.
+	te_pa_cartel_form_ratio_value >= te_pa_cartel_form_ratio
+}
+
+# Company scope, the cartel's quarter, its ratio just written: it can withhold too little to matter (issue #2280). A
+# quarter whose headquarters wasn't found reads a share of 0, which says nothing, so it isn't counted.
+te_pa_cartel_thin_now = {
+	te_pa_v_cartel_sector > 0
+	te_pa_v_cartel_ratio < te_pa_cartel_end_ratio
 }
 
 # Capture the regulator (§ 6.4): it holds a cartel and no regulator, the law has one, and it has the capture's

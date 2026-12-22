@@ -457,7 +457,7 @@ types te_pa_tab_types
 	type te_pa_petition_panel = flowcontainer {
 		visible = "[Country.MakeScope.Var('te_pa_move_firm').IsSet]"
 		direction = vertical
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
 
 		te_pa_panel = {
@@ -493,7 +493,7 @@ types te_pa_tab_types
 
 	type te_pa_orders_panel = flowcontainer {
 		direction = vertical
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
 
 		te_pa_panel = {
@@ -1837,7 +1837,7 @@ types te_pa_tab_types
 	### owner, 2026-12-13: every actor section capped at five).
 	type te_pa_roster_panel = flowcontainer {
 		direction = vertical
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
 
 		te_pa_panel = {
@@ -1943,7 +1943,7 @@ types te_pa_tab_types
 	### ----------------------------------------------------------------------
 	type te_pa_politics_panel = flowcontainer {
 		direction = vertical
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
 
 		te_pa_panel = {
@@ -2577,7 +2577,7 @@ types te_pa_tab_types
 
 	type te_pa_abroad_panel = flowcontainer {
 		direction = vertical
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
 
 		te_pa_panel = {
@@ -2917,7 +2917,7 @@ types te_pa_tab_types
 	type te_pa_wants_panel = flowcontainer {
 		using = te_own_country_only
 		direction = vertical
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
 		spacing = 4
 
@@ -3071,7 +3071,7 @@ types te_pa_tab_types
 	### ----------------------------------------------------------------------
 	type te_pa_brief_panel = flowcontainer {
 		direction = vertical
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
 		spacing = 4
 
@@ -3253,7 +3253,7 @@ types te_pa_tab_types
 
 	type te_pa_ledger_panel = flowcontainer {
 		direction = vertical
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
 		spacing = 4
 

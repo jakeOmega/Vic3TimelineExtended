@@ -7675,6 +7675,13 @@ nuclear_event_prestige = {
 }
 
 # Covert warfare: target hardens defenses after detecting an operation
+# Our methods read out at the United Nations (covert_un_case_bring, #802).
+covert_sources_revealed_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_negative.dds
+	country_covert_defense_ideological_add = -10
+	country_covert_defense_economic_add = -10
+	country_covert_defense_military_add = -10
+}
 covert_op_heightened_vigilance_modifier = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
 	country_covert_defense_ideological_add = 25

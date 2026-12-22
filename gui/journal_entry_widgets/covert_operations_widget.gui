@@ -75,8 +75,8 @@
 ###   this pass added there read the container and GetPlayer, never
 ###   JournalEntry.
 ### * Target country names go through the stored capital state
-###   (`iw_target_capital`), because Var().GetCountry.GetName renders blank in
-###   this mod — docs/guides/gui_modding_guide.md gotcha #11.
+###   (`iw_target_capital`), which the rows' datacontexts need too
+###   (docs/guides/gui_modding_guide.md gotchas #11 and #15).
 ### * All three roots, and the composers they wrap, are gated on
 ###   [JournalEntry.IsActive]: the entry has is_shown_when_inactive, so without
 ###   the gate every display read would run for countries that have none of
@@ -112,7 +112,7 @@ types covert_operations_widget_types
 	type covert_panel = flowcontainer {
 		direction = vertical
 		ignoreinvisible = yes
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		margin = { 20 8 }
 
 		background = {
@@ -600,22 +600,28 @@ types covert_operations_widget_types
 			}
 		}
 
-		button = {
-			using = default_button
+		flowcontainer = {
 			visible = "[Not( GetMetaPlayer.IsObserver )]"
-			size = { 220 28 }
-			parentanchor = hcenter
-			onclick = "[GetVariableSystem.Toggle('te_pa_di_pick')]"
-			tooltip = "je_iw_te_pa_di_pick_tt"
+			direction = vertical
+			ignoreinvisible = yes
+			minimumsize = { 480 -1 }
 
-			textbox = {
-				parentanchor = center
-				align = center|nobaseline
-				autoresize = yes
-				max_width = 210
-				elide = right
-				using = covert_fontsize_row
-				text = "[SelectLocalization( GetVariableSystem.Exists('te_pa_di_pick'), 'je_iw_te_pa_di_pick_close', 'je_iw_te_pa_di_pick_open' )]"
+			button = {
+				using = default_button
+				size = { 220 28 }
+				parentanchor = hcenter
+				onclick = "[GetVariableSystem.Toggle('te_pa_di_pick')]"
+				tooltip = "je_iw_te_pa_di_pick_tt"
+
+				textbox = {
+					parentanchor = center
+					align = center|nobaseline
+					autoresize = yes
+					max_width = 210
+					elide = right
+					using = covert_fontsize_row
+					text = "[SelectLocalization( GetVariableSystem.Exists('te_pa_di_pick'), 'je_iw_te_pa_di_pick_close', 'je_iw_te_pa_di_pick_open' )]"
+				}
 			}
 		}
 
@@ -625,7 +631,6 @@ types covert_operations_widget_types
 		scrollarea = {
 			visible = "[And( GetVariableSystem.Exists('te_pa_di_pick'), Not( GetMetaPlayer.IsObserver ) )]"
 			size = { 480 260 }
-			parentanchor = hcenter
 			scrollbaralign_vertical = right
 			scrollbarpolicy_horizontal = always_off
 
@@ -1227,198 +1232,204 @@ types covert_operations_widget_types
 		#      Stand down (one instance per type; only the row's own type is
 		#      ever visible) ----
 		flowcontainer = {
-			direction = horizontal
-			spacing = 16
+			direction = vertical
 			ignoreinvisible = yes
-			parentanchor = hcenter
-			margin_top = 4
+			minimumsize = { 480 -1 }
 
-			covert_op_priority_stepper = { }
+			flowcontainer = {
+				direction = horizontal
+				spacing = 16
+				ignoreinvisible = yes
+				parentanchor = hcenter
+				margin_top = 4
 
-			### Fund or Undermine a Foreign Organization only: Choose
-			### Organization opens Organizations Abroad (te_pa_fb_act_popup) on
-			### the target's organizations, each with Fund and Undermine, which
-			### turn this operation to it (te_pa_fb_view_op_sgui remembers the
-			### target first; Jake, 2026-12-13: a picker, not a cycle).
-			button = {
-				using = default_button_action
-				size = { 170 28 }
-				parentanchor = vcenter
-				visible = "[Or( ScriptContainer.HasTag('iw_op_fund_org'), ScriptContainer.HasTag('iw_op_undermine_org') )]"
-				datacontext = "[GetScriptedGui('te_pa_fb_view_op_sgui')]"
-				onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'te_pa_fb_op', ScriptContainer.MakeScope ).End )]"
-				onclick = "[GetVariableSystem.Set( 'te_popup', 'pa_fb_act' )]"
-				tooltip = "te_pa_fb_act_op_tt"
+				covert_op_priority_stepper = { }
 
-				textbox = {
-					parentanchor = center
-					align = center|nobaseline
-					autoresize = yes
-					max_width = 160
-					elide = right
-					using = covert_fontsize_row
-					text = "te_pa_fb_act_op_btn"
-				}
-			}
+				### Fund or Undermine a Foreign Organization only: Choose
+				### Organization opens Organizations Abroad (te_pa_fb_act_popup) on
+				### the target's organizations, each with Fund and Undermine, which
+				### turn this operation to it (te_pa_fb_view_op_sgui remembers the
+				### target first; Jake, 2026-12-13: a picker, not a cycle).
+				button = {
+					using = default_button_action
+					size = { 170 28 }
+					parentanchor = vcenter
+					visible = "[Or( ScriptContainer.HasTag('iw_op_fund_org'), ScriptContainer.HasTag('iw_op_undermine_org') )]"
+					datacontext = "[GetScriptedGui('te_pa_fb_view_op_sgui')]"
+					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'te_pa_fb_op', ScriptContainer.MakeScope ).End )]"
+					onclick = "[GetVariableSystem.Set( 'te_popup', 'pa_fb_act' )]"
+					tooltip = "te_pa_fb_act_op_tt"
 
-			covert_op_stand_down_button = {
-				blockoverride "sd_context" {
-					datacontext = "[GetScriptedGui('covert_stand_down_election_interference_sgui')]"
+					textbox = {
+						parentanchor = center
+						align = center|nobaseline
+						autoresize = yes
+						max_width = 160
+						elide = right
+						using = covert_fontsize_row
+						text = "te_pa_fb_act_op_btn"
+					}
 				}
-				blockoverride "sd_visible" {
-					visible = "[ScriptContainer.HasTag('iw_op_election_interference')]"
+
+				covert_op_stand_down_button = {
+					blockoverride "sd_context" {
+						datacontext = "[GetScriptedGui('covert_stand_down_election_interference_sgui')]"
+					}
+					blockoverride "sd_visible" {
+						visible = "[ScriptContainer.HasTag('iw_op_election_interference')]"
+					}
 				}
-			}
-			covert_op_stand_down_button = {
-				blockoverride "sd_context" {
-					datacontext = "[GetScriptedGui('covert_stand_down_financial_subversion_sgui')]"
+				covert_op_stand_down_button = {
+					blockoverride "sd_context" {
+						datacontext = "[GetScriptedGui('covert_stand_down_financial_subversion_sgui')]"
+					}
+					blockoverride "sd_visible" {
+						visible = "[ScriptContainer.HasTag('iw_op_financial_subversion')]"
+					}
 				}
-				blockoverride "sd_visible" {
-					visible = "[ScriptContainer.HasTag('iw_op_financial_subversion')]"
+				covert_op_stand_down_button = {
+					blockoverride "sd_context" {
+						datacontext = "[GetScriptedGui('covert_stand_down_infrastructure_sabotage_sgui')]"
+					}
+					blockoverride "sd_visible" {
+						visible = "[ScriptContainer.HasTag('iw_op_infrastructure_sabotage')]"
+					}
 				}
-			}
-			covert_op_stand_down_button = {
-				blockoverride "sd_context" {
-					datacontext = "[GetScriptedGui('covert_stand_down_infrastructure_sabotage_sgui')]"
+				covert_op_stand_down_button = {
+					blockoverride "sd_context" {
+						datacontext = "[GetScriptedGui('covert_stand_down_comms_disruption_sgui')]"
+					}
+					blockoverride "sd_visible" {
+						visible = "[ScriptContainer.HasTag('iw_op_comms_disruption')]"
+					}
 				}
-				blockoverride "sd_visible" {
-					visible = "[ScriptContainer.HasTag('iw_op_infrastructure_sabotage')]"
+				covert_op_stand_down_button = {
+					blockoverride "sd_context" {
+						datacontext = "[GetScriptedGui('covert_stand_down_industrial_espionage_sgui')]"
+					}
+					blockoverride "sd_visible" {
+						visible = "[ScriptContainer.HasTag('iw_op_industrial_espionage')]"
+					}
 				}
-			}
-			covert_op_stand_down_button = {
-				blockoverride "sd_context" {
-					datacontext = "[GetScriptedGui('covert_stand_down_comms_disruption_sgui')]"
+				covert_op_stand_down_button = {
+					blockoverride "sd_context" {
+						datacontext = "[GetScriptedGui('covert_stand_down_military_espionage_sgui')]"
+					}
+					blockoverride "sd_visible" {
+						visible = "[ScriptContainer.HasTag('iw_op_military_espionage')]"
+					}
 				}
-				blockoverride "sd_visible" {
-					visible = "[ScriptContainer.HasTag('iw_op_comms_disruption')]"
+				covert_op_stand_down_button = {
+					blockoverride "sd_context" {
+						datacontext = "[GetScriptedGui('covert_stand_down_influence_campaign_sgui')]"
+					}
+					blockoverride "sd_visible" {
+						visible = "[ScriptContainer.HasTag('iw_op_influence_campaign')]"
+					}
 				}
-			}
-			covert_op_stand_down_button = {
-				blockoverride "sd_context" {
-					datacontext = "[GetScriptedGui('covert_stand_down_industrial_espionage_sgui')]"
+				covert_op_stand_down_button = {
+					blockoverride "sd_context" {
+						datacontext = "[GetScriptedGui('covert_stand_down_ideological_subversion_sgui')]"
+					}
+					blockoverride "sd_visible" {
+						visible = "[ScriptContainer.HasTag('iw_op_ideological_subversion')]"
+					}
 				}
-				blockoverride "sd_visible" {
-					visible = "[ScriptContainer.HasTag('iw_op_industrial_espionage')]"
+				covert_op_stand_down_button = {
+					blockoverride "sd_context" {
+						datacontext = "[GetScriptedGui('covert_stand_down_destabilization_sgui')]"
+					}
+					blockoverride "sd_visible" {
+						visible = "[ScriptContainer.HasTag('iw_op_destabilization')]"
+					}
 				}
-			}
-			covert_op_stand_down_button = {
-				blockoverride "sd_context" {
-					datacontext = "[GetScriptedGui('covert_stand_down_military_espionage_sgui')]"
+				covert_op_stand_down_button = {
+					blockoverride "sd_context" {
+						datacontext = "[GetScriptedGui('covert_stand_down_regime_change_sgui')]"
+					}
+					blockoverride "sd_visible" {
+						visible = "[ScriptContainer.HasTag('iw_op_regime_change')]"
+					}
 				}
-				blockoverride "sd_visible" {
-					visible = "[ScriptContainer.HasTag('iw_op_military_espionage')]"
+				covert_op_stand_down_button = {
+					blockoverride "sd_context" {
+						datacontext = "[GetScriptedGui('covert_stand_down_nuclear_sabotage_sgui')]"
+					}
+					blockoverride "sd_visible" {
+						visible = "[ScriptContainer.HasTag('iw_op_nuclear_sabotage')]"
+					}
 				}
-			}
-			covert_op_stand_down_button = {
-				blockoverride "sd_context" {
-					datacontext = "[GetScriptedGui('covert_stand_down_influence_campaign_sgui')]"
+				covert_op_stand_down_button = {
+					blockoverride "sd_context" {
+						datacontext = "[GetScriptedGui('covert_stand_down_space_espionage_sgui')]"
+					}
+					blockoverride "sd_visible" {
+						visible = "[ScriptContainer.HasTag('iw_op_space_espionage')]"
+					}
 				}
-				blockoverride "sd_visible" {
-					visible = "[ScriptContainer.HasTag('iw_op_influence_campaign')]"
+				covert_op_stand_down_button = {
+					blockoverride "sd_context" {
+						datacontext = "[GetScriptedGui('covert_stand_down_cultivate_assets_sgui')]"
+					}
+					blockoverride "sd_visible" {
+						visible = "[ScriptContainer.HasTag('iw_op_cultivate_assets')]"
+					}
 				}
-			}
-			covert_op_stand_down_button = {
-				blockoverride "sd_context" {
-					datacontext = "[GetScriptedGui('covert_stand_down_ideological_subversion_sgui')]"
+				covert_op_stand_down_button = {
+					blockoverride "sd_context" {
+						datacontext = "[GetScriptedGui('covert_stand_down_secure_material_sgui')]"
+					}
+					blockoverride "sd_visible" {
+						visible = "[ScriptContainer.HasTag('iw_op_secure_material')]"
+					}
 				}
-				blockoverride "sd_visible" {
-					visible = "[ScriptContainer.HasTag('iw_op_ideological_subversion')]"
+				covert_op_stand_down_button = {
+					blockoverride "sd_context" {
+						datacontext = "[GetScriptedGui('covert_stand_down_counterintel_support_sgui')]"
+					}
+					blockoverride "sd_visible" {
+						visible = "[ScriptContainer.HasTag('iw_op_counterintel_support')]"
+					}
 				}
-			}
-			covert_op_stand_down_button = {
-				blockoverride "sd_context" {
-					datacontext = "[GetScriptedGui('covert_stand_down_destabilization_sgui')]"
+				covert_op_stand_down_button = {
+					blockoverride "sd_context" {
+						datacontext = "[GetScriptedGui('covert_stand_down_incite_autonomy_sgui')]"
+					}
+					blockoverride "sd_visible" {
+						visible = "[ScriptContainer.HasTag('iw_op_incite_autonomy')]"
+					}
 				}
-				blockoverride "sd_visible" {
-					visible = "[ScriptContainer.HasTag('iw_op_destabilization')]"
+				covert_op_stand_down_button = {
+					blockoverride "sd_context" {
+						datacontext = "[GetScriptedGui('covert_stand_down_sabotage_colony_sgui')]"
+					}
+					blockoverride "sd_visible" {
+						visible = "[ScriptContainer.HasTag('iw_op_sabotage_colony')]"
+					}
 				}
-			}
-			covert_op_stand_down_button = {
-				blockoverride "sd_context" {
-					datacontext = "[GetScriptedGui('covert_stand_down_regime_change_sgui')]"
+				covert_op_stand_down_button = {
+					blockoverride "sd_context" {
+						datacontext = "[GetScriptedGui('covert_stand_down_survey_defences_sgui')]"
+					}
+					blockoverride "sd_visible" {
+						visible = "[ScriptContainer.HasTag('iw_op_survey_defences')]"
+					}
 				}
-				blockoverride "sd_visible" {
-					visible = "[ScriptContainer.HasTag('iw_op_regime_change')]"
+				covert_op_stand_down_button = {
+					blockoverride "sd_context" {
+						datacontext = "[GetScriptedGui('covert_stand_down_fund_org_sgui')]"
+					}
+					blockoverride "sd_visible" {
+						visible = "[ScriptContainer.HasTag('iw_op_fund_org')]"
+					}
 				}
-			}
-			covert_op_stand_down_button = {
-				blockoverride "sd_context" {
-					datacontext = "[GetScriptedGui('covert_stand_down_nuclear_sabotage_sgui')]"
-				}
-				blockoverride "sd_visible" {
-					visible = "[ScriptContainer.HasTag('iw_op_nuclear_sabotage')]"
-				}
-			}
-			covert_op_stand_down_button = {
-				blockoverride "sd_context" {
-					datacontext = "[GetScriptedGui('covert_stand_down_space_espionage_sgui')]"
-				}
-				blockoverride "sd_visible" {
-					visible = "[ScriptContainer.HasTag('iw_op_space_espionage')]"
-				}
-			}
-			covert_op_stand_down_button = {
-				blockoverride "sd_context" {
-					datacontext = "[GetScriptedGui('covert_stand_down_cultivate_assets_sgui')]"
-				}
-				blockoverride "sd_visible" {
-					visible = "[ScriptContainer.HasTag('iw_op_cultivate_assets')]"
-				}
-			}
-			covert_op_stand_down_button = {
-				blockoverride "sd_context" {
-					datacontext = "[GetScriptedGui('covert_stand_down_secure_material_sgui')]"
-				}
-				blockoverride "sd_visible" {
-					visible = "[ScriptContainer.HasTag('iw_op_secure_material')]"
-				}
-			}
-			covert_op_stand_down_button = {
-				blockoverride "sd_context" {
-					datacontext = "[GetScriptedGui('covert_stand_down_counterintel_support_sgui')]"
-				}
-				blockoverride "sd_visible" {
-					visible = "[ScriptContainer.HasTag('iw_op_counterintel_support')]"
-				}
-			}
-			covert_op_stand_down_button = {
-				blockoverride "sd_context" {
-					datacontext = "[GetScriptedGui('covert_stand_down_incite_autonomy_sgui')]"
-				}
-				blockoverride "sd_visible" {
-					visible = "[ScriptContainer.HasTag('iw_op_incite_autonomy')]"
-				}
-			}
-			covert_op_stand_down_button = {
-				blockoverride "sd_context" {
-					datacontext = "[GetScriptedGui('covert_stand_down_sabotage_colony_sgui')]"
-				}
-				blockoverride "sd_visible" {
-					visible = "[ScriptContainer.HasTag('iw_op_sabotage_colony')]"
-				}
-			}
-			covert_op_stand_down_button = {
-				blockoverride "sd_context" {
-					datacontext = "[GetScriptedGui('covert_stand_down_survey_defences_sgui')]"
-				}
-				blockoverride "sd_visible" {
-					visible = "[ScriptContainer.HasTag('iw_op_survey_defences')]"
-				}
-			}
-			covert_op_stand_down_button = {
-				blockoverride "sd_context" {
-					datacontext = "[GetScriptedGui('covert_stand_down_fund_org_sgui')]"
-				}
-				blockoverride "sd_visible" {
-					visible = "[ScriptContainer.HasTag('iw_op_fund_org')]"
-				}
-			}
-			covert_op_stand_down_button = {
-				blockoverride "sd_context" {
-					datacontext = "[GetScriptedGui('covert_stand_down_undermine_org_sgui')]"
-				}
-				blockoverride "sd_visible" {
-					visible = "[ScriptContainer.HasTag('iw_op_undermine_org')]"
+				covert_op_stand_down_button = {
+					blockoverride "sd_context" {
+						datacontext = "[GetScriptedGui('covert_stand_down_undermine_org_sgui')]"
+					}
+					blockoverride "sd_visible" {
+						visible = "[ScriptContainer.HasTag('iw_op_undermine_org')]"
+					}
 				}
 			}
 		}
@@ -1731,28 +1742,34 @@ types covert_operations_widget_types
 		#      travels as the saved scope iw_known, and the handler fails closed
 		#      (covert_expose_known_sgui) ----
 		flowcontainer = {
-			direction = horizontal
-			parentanchor = hcenter
+			direction = vertical
 			ignoreinvisible = yes
-			margin_top = 4
+			minimumsize = { 480 -1 }
 
-			button = {
-				using = default_button_action
-				size = { 150 32 }
-				parentanchor = vcenter
-				datacontext = "[GetScriptedGui('covert_expose_known_sgui')]"
-				enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'iw_known', ScriptContainer.MakeScope ).End )]"
-				onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'iw_known', ScriptContainer.MakeScope ).End )]"
-				tooltip = "je_iw_known_expose_tooltip"
+			flowcontainer = {
+				direction = horizontal
+				parentanchor = hcenter
+				ignoreinvisible = yes
+				margin_top = 4
 
-				textbox = {
-					parentanchor = center
-					align = center|nobaseline
-					autoresize = yes
-					max_width = 140
-					elide = right
-					using = covert_fontsize_row
-					text = "je_iw_known_expose_button"
+				button = {
+					using = default_button_action
+					size = { 150 32 }
+					parentanchor = vcenter
+					datacontext = "[GetScriptedGui('covert_expose_known_sgui')]"
+					enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'iw_known', ScriptContainer.MakeScope ).End )]"
+					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'iw_known', ScriptContainer.MakeScope ).End )]"
+					tooltip = "je_iw_known_expose_tooltip"
+
+					textbox = {
+						parentanchor = center
+						align = center|nobaseline
+						autoresize = yes
+						max_width = 140
+						elide = right
+						using = covert_fontsize_row
+						text = "je_iw_known_expose_button"
+					}
 				}
 			}
 		}
@@ -2628,7 +2645,7 @@ types covert_operations_widget_types
 	### operation sees nothing here.
 	type te_covert_sec_networks = flowcontainer {
 		direction = vertical
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
 		spacing = 4
 		visible = "[Not( IsDataModelEmpty( JournalEntry.GetCountry.MakeScope.GetList('iw_nets') ) )]"
@@ -2673,7 +2690,7 @@ types covert_operations_widget_types
 	### table (what each level buys and costs, the level in force tinted).
 	type te_covert_sec_funding = flowcontainer {
 		direction = vertical
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
 		spacing = 4
 
@@ -2853,7 +2870,7 @@ types covert_operations_widget_types
 	### our counterintelligence caught.
 	type te_covert_sec_counterintel = flowcontainer {
 		direction = vertical
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
 		spacing = 4
 
@@ -3005,7 +3022,7 @@ types covert_operations_widget_types
 	### network).
 	type te_covert_sec_known = flowcontainer {
 		direction = vertical
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
 		spacing = 4
 		visible = "[Not( IsDataModelEmpty( JournalEntry.GetCountry.MakeScope.GetList('iw_known_ops') ) )]"
