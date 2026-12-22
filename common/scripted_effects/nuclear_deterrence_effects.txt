@@ -493,7 +493,11 @@ nd_weekly_update = {
 		if = {
 			limit = { has_global_variable = nd_observer_logging }
 			nd_log_context = yes
-			debug_log = "TE_NUCLEAR: type=risk; date=[TimeKeeper.GetCurrentDate.GetString]; country=[THIS.GetCountry.GetNameNoFormatting]; crisis=[SCOPE.ScriptValue('nd_log_crisis_id')|0]; exchange=[SCOPE.ScriptValue('nd_log_exchange_id')|0]; readiness=[SCOPE.ScriptValue('nd_readiness_or_routine')|0]; doctrine=[SCOPE.ScriptValue('nd_display_doctrine_code')|0]; authority=[SCOPE.ScriptValue('nd_display_authority_code')|0]; danger=[SCOPE.ScriptValue('nd_display_crisis_danger')|0]; strain=[SCOPE.ScriptValue('nd_display_strain')|1]; reliability=[SCOPE.ScriptValue('nd_display_reliability')|1]; incident_weekly_permille=[SCOPE.ScriptValue('nd_incident_weekly_permille')|2]; halt_percent=[SCOPE.ScriptValue('nd_hold_chance')|1]"
+			# Staged in a global: nd_hold_chance reads scope:nd_hold_suspect, which a
+			# debug_log's ScriptValue can't see (#2315).
+			set_global_variable = { name = nd_log_hold_chance value = nd_hold_chance }
+			debug_log = "TE_NUCLEAR: type=risk; date=[TimeKeeper.GetCurrentDate.GetString]; country=[THIS.GetCountry.GetNameNoFormatting]; crisis=[SCOPE.ScriptValue('nd_log_crisis_id')|0]; exchange=[SCOPE.ScriptValue('nd_log_exchange_id')|0]; readiness=[SCOPE.ScriptValue('nd_readiness_or_routine')|0]; doctrine=[SCOPE.ScriptValue('nd_display_doctrine_code')|0]; authority=[SCOPE.ScriptValue('nd_display_authority_code')|0]; danger=[SCOPE.ScriptValue('nd_display_crisis_danger')|0]; strain=[SCOPE.ScriptValue('nd_display_strain')|1]; reliability=[SCOPE.ScriptValue('nd_display_reliability')|1]; incident_weekly_permille=[SCOPE.ScriptValue('nd_incident_weekly_permille')|2]; halt_percent=[GetGlobalVariable('nd_log_hold_chance').GetValue|1]"
+			remove_global_variable = nd_log_hold_chance
 		}
 		# One meaningful-incident roll per week. Integer inner rolls retain the low
 		# peacetime probabilities without truncation, while crisis exposure can reach
