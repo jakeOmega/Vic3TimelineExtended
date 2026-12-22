@@ -2200,6 +2200,7 @@ def work_step2_values(o):
         # most this; the pull's clamp on births per head and its least divisor
         "wf_lead_half": P.WF_LEAD_HALF, "wf_lead_cap": P.WF_LEAD_CAP, "wf_lead_cap_neg": -P.WF_LEAD_CAP,
         "wf_pop_ceiling": P.WF_POP_RATIO_MAX - P.POP_BASE_RATIO_MAX,
+        "wf_pop_ceiling_free": P.WF_POP_RATIO_MAX - P.POP_BASE_RATIO_MAX_FREE,
         "wf_pull_b_max": P.WF_PULL_B_MAX, "wf_pull_share_min": P.WF_PULL_SHARE_MIN,
         "pension_age_early": P.PENSION_AGE["early"], "pension_age_raised": P.PENSION_AGE["raised"],
         "pension_link_offset": P.PENSION_LINK_OFFSET, "pension_link_floor": P.PENSION_LINK_FLOOR,

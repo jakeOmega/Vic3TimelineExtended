@@ -1434,18 +1434,21 @@ class TestPhase2Step2(unittest.TestCase):
         self.assertAlmostEqual(lead, 0.002 * (P.WF_LEAD_HALF / share - 1))
         self.assertAlmostEqual(0.002 + lead, 0.002 * P.WF_LEAD_HALF / share, msg="set - figure = half the gap / share")
         self.assertAlmostEqual(M.workforce_lead(0.04, 0.0, 0.25, 0.29, 38.0), 0.0, msg="at the aim, none")
-        self.assertAlmostEqual(M.workforce_lead(0.04, 0.0, 0.25, 0.20, 38.0), P.WF_LEAD_CAP)
+        self.assertAlmostEqual(M.workforce_lead(0.04, 0.0, 0.25, 0.20, 38.0), 0.66, msg="set at 0.95")
         self.assertAlmostEqual(M.workforce_lead(0.04, 0.0, 0.25, 0.40, 38.0), -P.WF_LEAD_CAP)
-        self.assertAlmostEqual(M.workforce_lead(0.04, 0.0, 0.25, 0.289, 0.0), P.WF_LEAD_CAP, msg="no births")
+        self.assertAlmostEqual(M.workforce_lead(0.04, 0.0, 0.25, 0.289, 0.0), 0.66, msg="no births")
         self.assertAlmostEqual(M.workforce_term(0.04, 0.0, P.WF_LEAD_CAP), 0.04 + P.WF_LEAD_CAP)
 
     def test_the_ceiling_takes_only_the_lead(self):
-        """slaves' 0.5 + W + the lines on top at most WF_POP_RATIO_MAX through the lead; a target past it stands."""
+        """The highest pop base (slaves' 0.5 where the state may have them, else 0.25) + W + the lines on top at most
+        WF_POP_RATIO_MAX through the lead; a target past it stands."""
         ceiling = P.WF_POP_RATIO_MAX - P.POP_BASE_RATIO_MAX
         self.assertEqual(P.POP_BASE_RATIO_MAX, 0.5)
-        self.assertAlmostEqual(M.workforce_lead(0.35, 0.0, 0.25, 0.3, 12.0), ceiling - 0.35)
-        self.assertAlmostEqual(M.workforce_lead(0.35, 0.05, 0.25, 0.3, 12.0), ceiling - 0.40, msg="a line on top")
-        self.assertEqual(M.workforce_lead(0.6, 0.0, 0.25, 0.3, 12.0), 0.0, msg="a target past it takes no lead")
+        self.assertAlmostEqual(M.workforce_lead(0.35, 0.0, 0.25, 0.3, 12.0, slaves=True), ceiling - 0.35)
+        self.assertAlmostEqual(M.workforce_lead(0.35, 0.05, 0.25, 0.3, 12.0, slaves=True), ceiling - 0.40, msg="a line on top")
+        self.assertEqual(M.workforce_lead(0.6, 0.0, 0.25, 0.3, 12.0, slaves=True), 0.0, msg="a target past it takes no lead")
+        self.assertEqual(P.POP_BASE_RATIO_MAX_FREE, 0.25)
+        self.assertAlmostEqual(M.workforce_lead(0.35, 0.0, 0.25, 0.3, 12.0), 0.35, msg="no slaves: set at 0.95")
         self.assertLess(M.workforce_lead(0.6, 0.0, 0.25, 0.9, 12.0), 0.0, msg="a lead down is never cut")
 
     def test_the_births_move(self):

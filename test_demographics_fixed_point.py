@@ -190,7 +190,7 @@ class TestWorkforceTermFixedPoint(_FixedPointTwin, work.TestWorkforceTerm):
         product, working ages x share at work: under a unit, times the multiplier at the share's low end. The
         multiplier's own error is that low end less the true one, plus its quotient's cut, times the gap. The
         product is cut once more, and W adds the target's cut and its own store's.
-        Each cap (0.2 either way, the ceiling on a lead up, the guard under W) moves W no further than the lead moved.
+        Each cap (0.7 either way, the ceiling on a lead up, the guard under W) moves W no further than the lead moved.
         Where the model's lead is past a cap by more than the lead's cut, the script's is past it too and W is the
         cap's own figure on both sides."""
         target = work._target(wa, at)

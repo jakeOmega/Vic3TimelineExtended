@@ -38,6 +38,16 @@ te_demog_wf_pull_share = {
 	add = 1
 	multiply = te_demog_wf_pull_b
 }
+# State scope: the most W + the lines on top may come to through the lead, so that no pop is set past 0.95: from slaves'
+# base of 0.5 where the state has slaves or its owner allows them, else from the define's 0.25 (2026-12-22).
+# demographics_model.workforce_lead's slaves.
+te_demog_wf_ceiling = {
+	value = te_demog_k_wf_pop_ceiling
+	if = {
+		limit = { te_demog_wf_no_slaves = yes }
+		value = te_demog_k_wf_pop_ceiling_free
+	}
+}
 # W's lead in force, as the hover, console option r and the self-checks show it: W less its target (the guard's raise
 # included), 0 without W.
 te_demog_wf_lead_shown = {

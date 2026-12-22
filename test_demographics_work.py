@@ -29,11 +29,13 @@ LAYOUT = ROOT / "gui" / "te_demographics_layout.gui"   # the two composers (issu
 FIELD = f"modifier:{P.WORKING_ADULT_FIELD}"
 
 
-def _state(full=True, wa=0.7, at=0.35, stepped=1.0, read=0.0, w=None, pair=None, wbase=0.25, families=(0.0, 0.0)):
+def _state(full=True, wa=0.7, at=0.35, stepped=1.0, read=0.0, w=None, pair=None, wbase=0.25, families=(0.0, 0.0),
+           slaves=False):
     """A census state after a step: the step 1 figures, its working-adult read, W in force (w) or the moved lines' pair
     (pair, with the families that sum to it)."""
     fixtures = {FIELD: read, f"modifier:{P.WOMENS_WORK_TYPE}": families[0], f"modifier:{P.REPLACED_TYPE}": families[1]}
-    eng = _Engine(fixtures, triggers={"te_demog_effects_run": full, "te_demog_cohorts_run": True})
+    eng = _Engine(fixtures, triggers={"te_demog_effects_run": full, "te_demog_cohorts_run": True,
+                                      "te_demog_wf_no_slaves": not slaves})
     eng.vars.update(te_dg_year=1840.0, te_dg_stepped=stepped, te_dg_wa_share=wa, te_dg_at_work=at, te_dg_wbase=wbase)
     if w is not None:
         eng.vars["te_dg_mw"] = w
@@ -180,16 +182,16 @@ class TestWorkforceTerm(unittest.TestCase):
 
     def test_the_lead_runs_w_past_its_target_while_the_figure_trails(self):
         """W's lead (2026-11-07): 1836, an aim 0.03 above the game's 0.257 at 38 births per 1,000. Closing half the gap
-        in a year takes the pops set 0.37 past the aim, so the lead stands at its cap of 0.2."""
+        in a year takes the pops set 0.37 past the aim, and the lead does (its cap was 0.2 until 2026-12-22)."""
         eng = self._lead_state(wa=0.7, at=0.41, engine=0.257, cbr=38.0)
         eng.call("te_demog_workforce_refresh")
         target = _target(0.7, 0.41)
         self.assertAlmostEqual(0.25 + target, 0.287, places=5)
         lead = M.workforce_lead(target, 0.0, 0.25, 0.257, 38.0)
-        self.assertAlmostEqual(lead, P.WF_LEAD_CAP)
-        self.assertAlmostEqual(eng.vars["te_dg_mw"], target + P.WF_LEAD_CAP, places=5)
+        self.assertAlmostEqual(lead, 0.372, places=3)
+        self.assertAlmostEqual(eng.vars["te_dg_mw"], target + lead, places=3)
         self.assertAlmostEqual(eng.value("te_demog_wf_engine_target"), 0.287, places=5)
-        self.assertAlmostEqual(eng.modifiers["te_demog_census_workforce_up"], target + P.WF_LEAD_CAP, places=5)
+        self.assertAlmostEqual(eng.modifiers["te_demog_census_workforce_up"], target + lead, places=3)
 
     def test_the_lead_shrinks_as_the_gap_closes(self):
         """A small gap takes a lead under the cap; at the aim, none; the figure above the aim, a lead down."""
@@ -205,26 +207,37 @@ class TestWorkforceTerm(unittest.TestCase):
                 self.assertEqual(lead > 1e-4, engine < 0.287)
                 self.assertEqual(lead < -1e-4, engine > 0.287)
 
-    def test_the_lead_is_capped_both_ways(self):
-        """An aim of 0.42 (W's target 0.17): a figure far below or above it, or a small gap at few births or none,
-        takes the cap; the floor (aristocrats' 0.2 + W at least 0.05) doesn't bind at W = -0.03."""
-        for engine, cbr, sign in ((0.30, 38.0, 1), (0.55, 38.0, -1), (0.43, 3.0, -1), (0.41, 0.0, 1)):
-            with self.subTest(engine=engine, cbr=cbr):
-                eng = self._lead_state(wa=0.7, at=0.6, engine=engine, cbr=cbr)
-                eng.call("te_demog_workforce_refresh")
-                self.assertAlmostEqual(eng.vars["te_dg_mw"] - _target(0.7, 0.6), sign * P.WF_LEAD_CAP, places=5)
+    def test_the_lead_stops_at_the_ceiling_and_the_floor(self):
+        """An aim of 0.42 (W's target 0.17): a figure far below it, or a small gap at few births or none, sets the pops
+        at 0.95 (the define's 0.25 + W), or at 0.70 where slaves may live (their 0.5 + W at 0.95); one far above it
+        takes the floor (aristocrats' 0.2 + W at 0.05)."""
+        for engine, cbr, up in ((0.30, 38.0, True), (0.55, 38.0, False), (0.43, 3.0, False), (0.41, 0.0, True)):
+            for slaves in (False, True):
+                with self.subTest(engine=engine, cbr=cbr, slaves=slaves):
+                    eng = self._lead_state(wa=0.7, at=0.6, engine=engine, cbr=cbr, slaves=slaves)
+                    eng.call("te_demog_workforce_refresh")
+                    base = P.POP_BASE_RATIO_MAX if slaves else P.POP_BASE_RATIO_DEFAULT
+                    want = P.WF_POP_RATIO_MAX - base if up else P.WF_POP_RATIO_MIN - P.POP_BASE_RATIO_MIN
+                    self.assertAlmostEqual(eng.vars["te_dg_mw"], want, places=5)
+
+    def test_slaves_ceiling_holds_unless_the_state_has_none_and_the_law_bans_them(self):
+        body = _block(_text(ROOT / "common" / "scripted_triggers" / "te_demog_triggers.txt"), "te_demog_wf_no_slaves")
+        self.assertIn("owner ?= { has_law_or_variant = law_type:law_slavery_banned }", body)
+        self.assertIn("NOT = { any_scope_pop = { is_pop_type = slaves } }", body)
 
     def test_the_ceiling_takes_the_lead_and_never_the_target(self):
-        """A lead up stops where slaves' 0.5 + W + the lines on top reaches 0.95; a target past it stands (no cap)."""
-        for wa, at, extra in ((0.8, 0.8, 0.0), (0.8, 0.8, 0.05), (0.9, 1.0, 0.0)):
-            with self.subTest(wa=wa, at=at, extra=extra):
+        """A lead up stops where the highest pop base + W + the lines on top reaches 0.95 (slaves' 0.5 where the state may
+        have them); a target past it stands (no cap)."""
+        for wa, at, extra, slaves in ((0.8, 0.8, 0.0, True), (0.8, 0.8, 0.05, True), (0.9, 1.0, 0.0, True),
+                                      (0.8, 0.8, 0.0, False), (0.8, 0.8, 0.05, False)):
+            with self.subTest(wa=wa, at=at, extra=extra, slaves=slaves):
                 target = _target(wa, at)
-                eng = self._lead_state(wa=wa, at=at, engine=0.3, cbr=12.0, read=extra)
+                eng = self._lead_state(wa=wa, at=at, engine=0.3, cbr=12.0, read=extra, slaves=slaves)
                 eng.call("te_demog_workforce_refresh")
-                want = M.workforce_term(target, extra, M.workforce_lead(target, extra, 0.25, 0.3, 12.0))
+                want = M.workforce_term(target, extra, M.workforce_lead(target, extra, 0.25, 0.3, 12.0, slaves))
                 self.assertAlmostEqual(eng.vars["te_dg_mw"], want, places=4)
-                self.assertLessEqual(eng.vars["te_dg_mw"],
-                                     max(target, P.WF_POP_RATIO_MAX - P.POP_BASE_RATIO_MAX - extra) + 1e-5)
+                base = P.POP_BASE_RATIO_MAX if slaves else P.POP_BASE_RATIO_DEFAULT
+                self.assertLessEqual(eng.vars["te_dg_mw"], max(target, P.WF_POP_RATIO_MAX - base - extra) + 1e-5)
                 self.assertGreaterEqual(eng.vars["te_dg_mw"], target - 1e-5)
 
     LEAD_RATES = (0.0, 1.0, 6.0, 12.0, 38.0)   # births per 1,000 the lead's cases draw

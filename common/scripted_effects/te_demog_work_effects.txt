@@ -39,7 +39,7 @@
 #            te_demog_k_wf_pop_floor - the lines on top
 # No ramp (owner, 2026-10-20): W lands on its target at each census step. The engine's own pull toward a pop's ratio is
 # its births, a few percent of the gap a year, so since 2026-11-07 W also runs past its target by as much as closes
-# half the gap between the game's figure and the aim in a census year, at most 0.2 either way (the lead; shrinks to 0 as
+# half the gap between the game's figure and the aim in a census year (the lead; shrinks to 0 as
 # the gap closes). A seed doesn't move W (as M): it only lands W
 # from its state region's copy (te_dg_mw_r: a state new to its owner, a conquest or a revolution's winner, is a new state
 # object with none of the old one's variables, and continues the term: "the winner continues the nation") and otherwise
@@ -139,8 +139,8 @@ te_demog_workforce_refresh = {
 # makes the game's figure close te_demog_k_wf_lead_half of its gap to the aim in the census year to come:
 #   gap  = the pops' bases + the target + the lines on top (the aim on the engine's scale) - the walk's te_dg_wf_engine
 #   lead = gap x (te_demog_k_wf_lead_half / te_demog_wf_pull_share - 1), at most te_demog_k_wf_lead_cap either way
-# A lead up stops where the highest pop base + W + the lines on top reaches te_demog_k_wf_pop_ceiling's 0.95; the
-# target itself is never cut (late-game call 10). Before the walk has read the game's figure the lead is 0.
+# A lead up stops where the highest pop base the state can hold + W + the lines on top reaches 0.95 (te_demog_wf_ceiling:
+# slaves' 0.5 where it has or may have slaves, 0.25 elsewhere, since 2026-12-22); the target itself is never cut (late-game call 10). Before the walk has read the game's figure the lead is 0.
 # demographics_model.workforce_lead.
 te_demog_workforce_lead = {
 	if = {
@@ -176,7 +176,7 @@ te_demog_workforce_lead = {
 				value = {
 					value = local_var:te_dg_wf_lead
 					max = {
-						value = te_demog_k_wf_pop_ceiling
+						value = te_demog_wf_ceiling
 						subtract = local_var:te_dg_wf_rem
 						subtract = local_var:te_dg_wf_to
 						min = 0
