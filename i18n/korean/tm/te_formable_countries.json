@@ -135,6 +135,10 @@
   "en": "Indian Leadership",
   "ko": "인도 주도권"
  },
+ "dp_leadership_bharat_desc": {
+  "en": "Start a $dp_leadership_bharat$ [concept_diplomatic_play]\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_bharat_tooltip_desc$",
+  "ko": "$dp_leadership_bharat$ [concept_diplomatic_play] 시작\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_bharat_tooltip_desc$"
+ },
  "dp_leadership_bharat_tooltip_desc": {
   "en": "Sets the initiating [concept_war_goal] to kick out the targeted [concept_country] as a [concept_unification_candidate] of the Indian [Concept('concept_unification', '$concept_major_unification|q$')].",
   "ko": "대상 [concept_country]를 인도 [Concept('concept_unification', '$concept_major_unification|q$')]의 [concept_unification_candidate]에서 축출하는 것을 개시 [concept_war_goal]로 설정합니다."
@@ -142,6 +146,10 @@
  "dp_leadership_china": {
   "en": "Contest Leadership of China",
   "ko": "중국의 주도권 다툼"
+ },
+ "dp_leadership_china_desc": {
+  "en": "Start a $dp_leadership_china$ [concept_diplomatic_play]\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_china_tooltip_desc$",
+  "ko": "$dp_leadership_china$ [concept_diplomatic_play] 시작\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_china_tooltip_desc$"
  },
  "dp_leadership_china_tooltip_desc": {
   "en": "Sets the initiating [concept_war_goal] to kick out the targeted [concept_country] as a [concept_unification_candidate] of the Chinese [Concept('concept_unification', '$concept_major_unification|q$')].",
@@ -151,6 +159,10 @@
   "en": "Caliphal Leadership",
   "ko": "칼리프 주도권"
  },
+ "dp_leadership_dar_al_islam_desc": {
+  "en": "Start a $dp_leadership_dar_al_islam$ [concept_diplomatic_play]\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_dar_al_islam_tooltip_desc$",
+  "ko": "$dp_leadership_dar_al_islam$ [concept_diplomatic_play] 시작\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_dar_al_islam_tooltip_desc$"
+ },
  "dp_leadership_dar_al_islam_tooltip_desc": {
   "en": "Sets the initiating [concept_war_goal] to kick out the targeted [concept_country] as a [concept_unification_candidate] of the Islamic [Concept('concept_unification', '$concept_major_unification|q$')].",
   "ko": "대상 [concept_country]를 이슬람 [Concept('concept_unification', '$concept_major_unification|q$')]의 [concept_unification_candidate]에서 축출하는 것을 개시 [concept_war_goal]로 설정합니다."
@@ -158,6 +170,10 @@
  "dp_leadership_east_african_federation": {
   "en": "East African Leadership",
   "ko": "동아프리카 주도권"
+ },
+ "dp_leadership_east_african_federation_desc": {
+  "en": "Start a $dp_leadership_east_african_federation$ [concept_diplomatic_play]\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_east_african_federation_tooltip_desc$",
+  "ko": "$dp_leadership_east_african_federation$ [concept_diplomatic_play] 시작\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_east_african_federation_tooltip_desc$"
  },
  "dp_leadership_east_african_federation_tooltip_desc": {
   "en": "Sets the initiating [concept_war_goal] to kick out the targeted [concept_country] as a [concept_unification_candidate] of the East African [Concept('concept_unification', '$concept_major_unification|q$')].",
@@ -167,6 +183,10 @@
   "en": "European Leadership",
   "ko": "유럽 주도권"
  },
+ "dp_leadership_european_union_desc": {
+  "en": "Start a $dp_leadership_european_union$ [concept_diplomatic_play]\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_european_union_tooltip_desc$",
+  "ko": "$dp_leadership_european_union$ [concept_diplomatic_play] 시작\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_european_union_tooltip_desc$"
+ },
  "dp_leadership_european_union_tooltip_desc": {
   "en": "Sets the initiating [concept_war_goal] to kick out the targeted [concept_country] as a [concept_unification_candidate] of the European [Concept('concept_unification', '$concept_major_unification|q$')].",
   "ko": "대상 [concept_country]를 유럽 [Concept('concept_unification', '$concept_major_unification|q$')]의 [concept_unification_candidate]에서 축출하는 것을 개시 [concept_war_goal]로 설정합니다."
@@ -174,6 +194,10 @@
  "dp_leadership_indonesia": {
   "en": "Indonesian Leadership",
   "ko": "인도네시아 주도권"
+ },
+ "dp_leadership_indonesia_desc": {
+  "en": "Start a $dp_leadership_indonesia$ [concept_diplomatic_play]\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_indonesia_tooltip_desc$",
+  "ko": "$dp_leadership_indonesia$ [concept_diplomatic_play] 시작\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_indonesia_tooltip_desc$"
  },
  "dp_leadership_indonesia_tooltip_desc": {
   "en": "Sets the initiating [concept_war_goal] to kick out the targeted [concept_country] as a [concept_unification_candidate] of the Indonesian [Concept('concept_unification', '$concept_major_unification|q$')].",
@@ -183,6 +207,10 @@
   "en": "Intermarium Leadership",
   "ko": "인터마리움 주도권"
  },
+ "dp_leadership_intermarium_desc": {
+  "en": "Start a $dp_leadership_intermarium$ [concept_diplomatic_play]\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_intermarium_tooltip_desc$",
+  "ko": "$dp_leadership_intermarium$ [concept_diplomatic_play] 시작\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_intermarium_tooltip_desc$"
+ },
  "dp_leadership_intermarium_tooltip_desc": {
   "en": "Sets the initiating [concept_war_goal] to kick out the targeted [concept_country] as a [concept_unification_candidate] of the Intermarium [Concept('concept_unification', '$concept_major_unification|q$')].",
   "ko": "대상 [concept_country]를 인터마리움 [Concept('concept_unification', '$concept_major_unification|q$')]의 [concept_unification_candidate]에서 축출하는 것을 개시 [concept_war_goal]로 설정합니다."
@@ -191,6 +219,10 @@
   "en": "Terran Leadership",
   "ko": "지구 주도권"
  },
+ "dp_leadership_united_earth_desc": {
+  "en": "Start a $dp_leadership_united_earth$ [concept_diplomatic_play]\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_united_earth_tooltip_desc$",
+  "ko": "$dp_leadership_united_earth$ [concept_diplomatic_play] 시작\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_united_earth_tooltip_desc$"
+ },
  "dp_leadership_united_earth_tooltip_desc": {
   "en": "Sets the initiating [concept_war_goal] to kick out the targeted [concept_country] as a [concept_unification_candidate] of the Terran [Concept('concept_unification', '$concept_major_unification|q$')].",
   "ko": "대상 [concept_country]를 지구 [Concept('concept_unification', '$concept_major_unification|q$')]의 [concept_unification_candidate]에서 축출하는 것을 개시 [concept_war_goal]로 설정합니다."
@@ -198,6 +230,10 @@
  "dp_leadership_united_north_america": {
   "en": "North American Leadership",
   "ko": "북아메리카 주도권"
+ },
+ "dp_leadership_united_north_america_desc": {
+  "en": "Start a $dp_leadership_united_north_america$ [concept_diplomatic_play]\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_united_north_america_tooltip_desc$",
+  "ko": "$dp_leadership_united_north_america$ [concept_diplomatic_play] 시작\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_united_north_america_tooltip_desc$"
  },
  "dp_leadership_united_north_america_tooltip_desc": {
   "en": "Sets the initiating [concept_war_goal] to kick out the targeted [concept_country] as a [concept_unification_candidate] of the North American [Concept('concept_unification', '$concept_major_unification|q$')].",

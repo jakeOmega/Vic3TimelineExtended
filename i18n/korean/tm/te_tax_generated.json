@@ -7,45 +7,93 @@
   "en": "Consumption Tax Rate 50%",
   "ko": "소비세율 50%"
  },
+ "amendment_te_tax_cons_10_desc": {
+  "en": "Taxes goods on the taxed-goods list at 50% when pops buy them.",
+  "ko": "인구층이 과세 상품 목록의 상품을 구매할 때 50%의 세금을 부과합니다."
+ },
  "amendment_te_tax_cons_11": {
   "en": "Consumption Tax Rate 55%",
   "ko": "소비세율 55%"
+ },
+ "amendment_te_tax_cons_11_desc": {
+  "en": "Taxes goods on the taxed-goods list at 55% when pops buy them.",
+  "ko": "인구층이 과세 상품 목록의 상품을 구매할 때 55%의 세금을 부과합니다."
  },
  "amendment_te_tax_cons_12": {
   "en": "Consumption Tax Rate 60%",
   "ko": "소비세율 60%"
  },
+ "amendment_te_tax_cons_12_desc": {
+  "en": "Taxes goods on the taxed-goods list at 60% when pops buy them.",
+  "ko": "인구층이 과세 상품 목록의 상품을 구매할 때 60%의 세금을 부과합니다."
+ },
+ "amendment_te_tax_cons_1_desc": {
+  "en": "Taxes goods on the taxed-goods list at 5% when pops buy them.",
+  "ko": "인구층이 과세 상품 목록의 상품을 구매할 때 5%의 세금을 부과합니다."
+ },
  "amendment_te_tax_cons_2": {
   "en": "Consumption Tax Rate 10%",
   "ko": "소비세율 10%"
+ },
+ "amendment_te_tax_cons_2_desc": {
+  "en": "Taxes goods on the taxed-goods list at 10% when pops buy them.",
+  "ko": "인구층이 과세 상품 목록의 상품을 구매할 때 10%의 세금을 부과합니다."
  },
  "amendment_te_tax_cons_3": {
   "en": "Consumption Tax Rate 15%",
   "ko": "소비세율 15%"
  },
+ "amendment_te_tax_cons_3_desc": {
+  "en": "Taxes goods on the taxed-goods list at 15% when pops buy them.",
+  "ko": "인구층이 과세 상품 목록의 상품을 구매할 때 15%의 세금을 부과합니다."
+ },
  "amendment_te_tax_cons_4": {
   "en": "Consumption Tax Rate 20%",
   "ko": "소비세율 20%"
+ },
+ "amendment_te_tax_cons_4_desc": {
+  "en": "Taxes goods on the taxed-goods list at 20% when pops buy them.",
+  "ko": "인구층이 과세 상품 목록의 상품을 구매할 때 20%의 세금을 부과합니다."
  },
  "amendment_te_tax_cons_5": {
   "en": "Consumption Tax Rate 25%",
   "ko": "소비세율 25%"
  },
+ "amendment_te_tax_cons_5_desc": {
+  "en": "Taxes goods on the taxed-goods list at 25% when pops buy them.",
+  "ko": "인구층이 과세 상품 목록의 상품을 구매할 때 25%의 세금을 부과합니다."
+ },
  "amendment_te_tax_cons_6": {
   "en": "Consumption Tax Rate 30%",
   "ko": "소비세율 30%"
+ },
+ "amendment_te_tax_cons_6_desc": {
+  "en": "Taxes goods on the taxed-goods list at 30% when pops buy them.",
+  "ko": "인구층이 과세 상품 목록의 상품을 구매할 때 30%의 세금을 부과합니다."
  },
  "amendment_te_tax_cons_7": {
   "en": "Consumption Tax Rate 35%",
   "ko": "소비세율 35%"
  },
+ "amendment_te_tax_cons_7_desc": {
+  "en": "Taxes goods on the taxed-goods list at 35% when pops buy them.",
+  "ko": "인구층이 과세 상품 목록의 상품을 구매할 때 35%의 세금을 부과합니다."
+ },
  "amendment_te_tax_cons_8": {
   "en": "Consumption Tax Rate 40%",
   "ko": "소비세율 40%"
  },
+ "amendment_te_tax_cons_8_desc": {
+  "en": "Taxes goods on the taxed-goods list at 40% when pops buy them.",
+  "ko": "인구층이 과세 상품 목록의 상품을 구매할 때 40%의 세금을 부과합니다."
+ },
  "amendment_te_tax_cons_9": {
   "en": "Consumption Tax Rate 45%",
   "ko": "소비세율 45%"
+ },
+ "amendment_te_tax_cons_9_desc": {
+  "en": "Taxes goods on the taxed-goods list at 45% when pops buy them.",
+  "ko": "인구층이 과세 상품 목록의 상품을 구매할 때 45%의 세금을 부과합니다."
  },
  "amendment_te_tax_div_1": {
   "en": "Dividend Tax 2.5%",
@@ -55,41 +103,85 @@
   "en": "Dividend Tax 25%",
   "ko": "배당세 25%"
  },
+ "amendment_te_tax_div_10_desc": {
+  "en": "Taxes dividends paid to pops who own private buildings at 25%.",
+  "ko": "민간 건물을 소유한 인구층에게 지급되는 배당에 25%의 세금을 부과합니다."
+ },
  "amendment_te_tax_div_11": {
   "en": "Dividend Tax 27.5%",
   "ko": "배당세 27.5%"
+ },
+ "amendment_te_tax_div_11_desc": {
+  "en": "Taxes dividends paid to pops who own private buildings at 27.5%.",
+  "ko": "민간 건물을 소유한 인구층에게 지급되는 배당에 27.5%의 세금을 부과합니다."
  },
  "amendment_te_tax_div_12": {
   "en": "Dividend Tax 30%",
   "ko": "배당세 30%"
  },
+ "amendment_te_tax_div_12_desc": {
+  "en": "Taxes dividends paid to pops who own private buildings at 30%.",
+  "ko": "민간 건물을 소유한 인구층에게 지급되는 배당에 30%의 세금을 부과합니다."
+ },
  "amendment_te_tax_div_13": {
   "en": "Dividend Tax 32.5%",
   "ko": "배당세 32.5%"
+ },
+ "amendment_te_tax_div_13_desc": {
+  "en": "Taxes dividends paid to pops who own private buildings at 32.5%.",
+  "ko": "민간 건물을 소유한 인구층에게 지급되는 배당에 32.5%의 세금을 부과합니다."
  },
  "amendment_te_tax_div_14": {
   "en": "Dividend Tax 35%",
   "ko": "배당세 35%"
  },
+ "amendment_te_tax_div_14_desc": {
+  "en": "Taxes dividends paid to pops who own private buildings at 35%.",
+  "ko": "민간 건물을 소유한 인구층에게 지급되는 배당에 35%의 세금을 부과합니다."
+ },
  "amendment_te_tax_div_15": {
   "en": "Dividend Tax 37.5%",
   "ko": "배당세 37.5%"
+ },
+ "amendment_te_tax_div_15_desc": {
+  "en": "Taxes dividends paid to pops who own private buildings at 37.5%.",
+  "ko": "민간 건물을 소유한 인구층에게 지급되는 배당에 37.5%의 세금을 부과합니다."
  },
  "amendment_te_tax_div_16": {
   "en": "Dividend Tax 40%",
   "ko": "배당세 40%"
  },
+ "amendment_te_tax_div_16_desc": {
+  "en": "Taxes dividends paid to pops who own private buildings at 40%.",
+  "ko": "민간 건물을 소유한 인구층에게 지급되는 배당에 40%의 세금을 부과합니다."
+ },
  "amendment_te_tax_div_17": {
   "en": "Dividend Tax 42.5%",
   "ko": "배당세 42.5%"
+ },
+ "amendment_te_tax_div_17_desc": {
+  "en": "Taxes dividends paid to pops who own private buildings at 42.5%.",
+  "ko": "민간 건물을 소유한 인구층에게 지급되는 배당에 42.5%의 세금을 부과합니다."
  },
  "amendment_te_tax_div_18": {
   "en": "Dividend Tax 45%",
   "ko": "배당세 45%"
  },
+ "amendment_te_tax_div_18_desc": {
+  "en": "Taxes dividends paid to pops who own private buildings at 45%.",
+  "ko": "민간 건물을 소유한 인구층에게 지급되는 배당에 45%의 세금을 부과합니다."
+ },
  "amendment_te_tax_div_19": {
   "en": "Dividend Tax 47.5%",
   "ko": "배당세 47.5%"
+ },
+ "amendment_te_tax_div_19_desc": {
+  "en": "Taxes dividends paid to pops who own private buildings at 47.5%.",
+  "ko": "민간 건물을 소유한 인구층에게 지급되는 배당에 47.5%의 세금을 부과합니다."
+ },
+ "amendment_te_tax_div_1_desc": {
+  "en": "Taxes dividends paid to pops who own private buildings at 2.5%.",
+  "ko": "민간 건물을 소유한 인구층에게 지급되는 배당에 2.5%의 세금을 부과합니다."
  },
  "amendment_te_tax_div_2": {
   "en": "Dividend Tax 5%",
@@ -99,33 +191,69 @@
   "en": "Dividend Tax 50%",
   "ko": "배당세 50%"
  },
+ "amendment_te_tax_div_20_desc": {
+  "en": "Taxes dividends paid to pops who own private buildings at 50%.",
+  "ko": "민간 건물을 소유한 인구층에게 지급되는 배당에 50%의 세금을 부과합니다."
+ },
+ "amendment_te_tax_div_2_desc": {
+  "en": "Taxes dividends paid to pops who own private buildings at 5%.",
+  "ko": "민간 건물을 소유한 인구층에게 지급되는 배당에 5%의 세금을 부과합니다."
+ },
  "amendment_te_tax_div_3": {
   "en": "Dividend Tax 7.5%",
   "ko": "배당세 7.5%"
+ },
+ "amendment_te_tax_div_3_desc": {
+  "en": "Taxes dividends paid to pops who own private buildings at 7.5%.",
+  "ko": "민간 건물을 소유한 인구층에게 지급되는 배당에 7.5%의 세금을 부과합니다."
  },
  "amendment_te_tax_div_4": {
   "en": "Dividend Tax 10%",
   "ko": "배당세 10%"
  },
+ "amendment_te_tax_div_4_desc": {
+  "en": "Taxes dividends paid to pops who own private buildings at 10%.",
+  "ko": "민간 건물을 소유한 인구층에게 지급되는 배당에 10%의 세금을 부과합니다."
+ },
  "amendment_te_tax_div_5": {
   "en": "Dividend Tax 12.5%",
   "ko": "배당세 12.5%"
+ },
+ "amendment_te_tax_div_5_desc": {
+  "en": "Taxes dividends paid to pops who own private buildings at 12.5%.",
+  "ko": "민간 건물을 소유한 인구층에게 지급되는 배당에 12.5%의 세금을 부과합니다."
  },
  "amendment_te_tax_div_6": {
   "en": "Dividend Tax 15%",
   "ko": "배당세 15%"
  },
+ "amendment_te_tax_div_6_desc": {
+  "en": "Taxes dividends paid to pops who own private buildings at 15%.",
+  "ko": "민간 건물을 소유한 인구층에게 지급되는 배당에 15%의 세금을 부과합니다."
+ },
  "amendment_te_tax_div_7": {
   "en": "Dividend Tax 17.5%",
   "ko": "배당세 17.5%"
+ },
+ "amendment_te_tax_div_7_desc": {
+  "en": "Taxes dividends paid to pops who own private buildings at 17.5%.",
+  "ko": "민간 건물을 소유한 인구층에게 지급되는 배당에 17.5%의 세금을 부과합니다."
  },
  "amendment_te_tax_div_8": {
   "en": "Dividend Tax 20%",
   "ko": "배당세 20%"
  },
+ "amendment_te_tax_div_8_desc": {
+  "en": "Taxes dividends paid to pops who own private buildings at 20%.",
+  "ko": "민간 건물을 소유한 인구층에게 지급되는 배당에 20%의 세금을 부과합니다."
+ },
  "amendment_te_tax_div_9": {
   "en": "Dividend Tax 22.5%",
   "ko": "배당세 22.5%"
+ },
+ "amendment_te_tax_div_9_desc": {
+  "en": "Taxes dividends paid to pops who own private buildings at 22.5%.",
+  "ko": "민간 건물을 소유한 인구층에게 지급되는 배당에 22.5%의 세금을 부과합니다."
  },
  "amendment_te_tax_head_1": {
   "en": "Head Tax 0.05",
@@ -135,41 +263,85 @@
   "en": "Head Tax 0.5",
   "ko": "인두세 0.5"
  },
+ "amendment_te_tax_head_10_desc": {
+  "en": "Levies 0.5 on each working adult who pays no rural assessment.",
+  "ko": "농촌 과세 평가를 내지 않는 성인 노동자 1명당 0.5를 부과합니다."
+ },
  "amendment_te_tax_head_11": {
   "en": "Head Tax 0.55",
   "ko": "인두세 0.55"
+ },
+ "amendment_te_tax_head_11_desc": {
+  "en": "Levies 0.55 on each working adult who pays no rural assessment.",
+  "ko": "농촌 과세 평가를 내지 않는 성인 노동자 1명당 0.55를 부과합니다."
  },
  "amendment_te_tax_head_12": {
   "en": "Head Tax 0.6",
   "ko": "인두세 0.6"
  },
+ "amendment_te_tax_head_12_desc": {
+  "en": "Levies 0.6 on each working adult who pays no rural assessment.",
+  "ko": "농촌 과세 평가를 내지 않는 성인 노동자 1명당 0.6를 부과합니다."
+ },
  "amendment_te_tax_head_13": {
   "en": "Head Tax 0.65",
   "ko": "인두세 0.65"
+ },
+ "amendment_te_tax_head_13_desc": {
+  "en": "Levies 0.65 on each working adult who pays no rural assessment.",
+  "ko": "농촌 과세 평가를 내지 않는 성인 노동자 1명당 0.65를 부과합니다."
  },
  "amendment_te_tax_head_14": {
   "en": "Head Tax 0.7",
   "ko": "인두세 0.7"
  },
+ "amendment_te_tax_head_14_desc": {
+  "en": "Levies 0.7 on each working adult who pays no rural assessment.",
+  "ko": "농촌 과세 평가를 내지 않는 성인 노동자 1명당 0.7를 부과합니다."
+ },
  "amendment_te_tax_head_15": {
   "en": "Head Tax 0.75",
   "ko": "인두세 0.75"
+ },
+ "amendment_te_tax_head_15_desc": {
+  "en": "Levies 0.75 on each working adult who pays no rural assessment.",
+  "ko": "농촌 과세 평가를 내지 않는 성인 노동자 1명당 0.75를 부과합니다."
  },
  "amendment_te_tax_head_16": {
   "en": "Head Tax 0.8",
   "ko": "인두세 0.8"
  },
+ "amendment_te_tax_head_16_desc": {
+  "en": "Levies 0.8 on each working adult who pays no rural assessment.",
+  "ko": "농촌 과세 평가를 내지 않는 성인 노동자 1명당 0.8를 부과합니다."
+ },
  "amendment_te_tax_head_17": {
   "en": "Head Tax 0.85",
   "ko": "인두세 0.85"
+ },
+ "amendment_te_tax_head_17_desc": {
+  "en": "Levies 0.85 on each working adult who pays no rural assessment.",
+  "ko": "농촌 과세 평가를 내지 않는 성인 노동자 1명당 0.85를 부과합니다."
  },
  "amendment_te_tax_head_18": {
   "en": "Head Tax 0.9",
   "ko": "인두세 0.9"
  },
+ "amendment_te_tax_head_18_desc": {
+  "en": "Levies 0.9 on each working adult who pays no rural assessment.",
+  "ko": "농촌 과세 평가를 내지 않는 성인 노동자 1명당 0.9를 부과합니다."
+ },
  "amendment_te_tax_head_19": {
   "en": "Head Tax 0.95",
   "ko": "인두세 0.95"
+ },
+ "amendment_te_tax_head_19_desc": {
+  "en": "Levies 0.95 on each working adult who pays no rural assessment.",
+  "ko": "농촌 과세 평가를 내지 않는 성인 노동자 1명당 0.95를 부과합니다."
+ },
+ "amendment_te_tax_head_1_desc": {
+  "en": "Levies 0.05 on each working adult who pays no rural assessment.",
+  "ko": "농촌 과세 평가를 내지 않는 성인 노동자 1명당 0.05를 부과합니다."
  },
  "amendment_te_tax_head_2": {
   "en": "Head Tax 0.1",
@@ -179,41 +351,85 @@
   "en": "Head Tax 1",
   "ko": "인두세 1"
  },
+ "amendment_te_tax_head_20_desc": {
+  "en": "Levies 1 on each working adult who pays no rural assessment.",
+  "ko": "농촌 과세 평가를 내지 않는 성인 노동자 1명당 1를 부과합니다."
+ },
  "amendment_te_tax_head_21": {
   "en": "Head Tax 1.05",
   "ko": "인두세 1.05"
+ },
+ "amendment_te_tax_head_21_desc": {
+  "en": "Levies 1.05 on each working adult who pays no rural assessment.",
+  "ko": "농촌 과세 평가를 내지 않는 성인 노동자 1명당 1.05를 부과합니다."
  },
  "amendment_te_tax_head_22": {
   "en": "Head Tax 1.1",
   "ko": "인두세 1.1"
  },
+ "amendment_te_tax_head_22_desc": {
+  "en": "Levies 1.1 on each working adult who pays no rural assessment.",
+  "ko": "농촌 과세 평가를 내지 않는 성인 노동자 1명당 1.1를 부과합니다."
+ },
  "amendment_te_tax_head_23": {
   "en": "Head Tax 1.15",
   "ko": "인두세 1.15"
+ },
+ "amendment_te_tax_head_23_desc": {
+  "en": "Levies 1.15 on each working adult who pays no rural assessment.",
+  "ko": "농촌 과세 평가를 내지 않는 성인 노동자 1명당 1.15를 부과합니다."
  },
  "amendment_te_tax_head_24": {
   "en": "Head Tax 1.2",
   "ko": "인두세 1.2"
  },
+ "amendment_te_tax_head_24_desc": {
+  "en": "Levies 1.2 on each working adult who pays no rural assessment.",
+  "ko": "농촌 과세 평가를 내지 않는 성인 노동자 1명당 1.2를 부과합니다."
+ },
  "amendment_te_tax_head_25": {
   "en": "Head Tax 1.25",
   "ko": "인두세 1.25"
+ },
+ "amendment_te_tax_head_25_desc": {
+  "en": "Levies 1.25 on each working adult who pays no rural assessment.",
+  "ko": "농촌 과세 평가를 내지 않는 성인 노동자 1명당 1.25를 부과합니다."
  },
  "amendment_te_tax_head_26": {
   "en": "Head Tax 1.3",
   "ko": "인두세 1.3"
  },
+ "amendment_te_tax_head_26_desc": {
+  "en": "Levies 1.3 on each working adult who pays no rural assessment.",
+  "ko": "농촌 과세 평가를 내지 않는 성인 노동자 1명당 1.3를 부과합니다."
+ },
  "amendment_te_tax_head_27": {
   "en": "Head Tax 1.35",
   "ko": "인두세 1.35"
+ },
+ "amendment_te_tax_head_27_desc": {
+  "en": "Levies 1.35 on each working adult who pays no rural assessment.",
+  "ko": "농촌 과세 평가를 내지 않는 성인 노동자 1명당 1.35를 부과합니다."
  },
  "amendment_te_tax_head_28": {
   "en": "Head Tax 1.4",
   "ko": "인두세 1.4"
  },
+ "amendment_te_tax_head_28_desc": {
+  "en": "Levies 1.4 on each working adult who pays no rural assessment.",
+  "ko": "농촌 과세 평가를 내지 않는 성인 노동자 1명당 1.4를 부과합니다."
+ },
  "amendment_te_tax_head_29": {
   "en": "Head Tax 1.45",
   "ko": "인두세 1.45"
+ },
+ "amendment_te_tax_head_29_desc": {
+  "en": "Levies 1.45 on each working adult who pays no rural assessment.",
+  "ko": "농촌 과세 평가를 내지 않는 성인 노동자 1명당 1.45를 부과합니다."
+ },
+ "amendment_te_tax_head_2_desc": {
+  "en": "Levies 0.1 on each working adult who pays no rural assessment.",
+  "ko": "농촌 과세 평가를 내지 않는 성인 노동자 1명당 0.1를 부과합니다."
  },
  "amendment_te_tax_head_3": {
   "en": "Head Tax 0.15",
@@ -223,29 +439,61 @@
   "en": "Head Tax 1.5",
   "ko": "인두세 1.5"
  },
+ "amendment_te_tax_head_30_desc": {
+  "en": "Levies 1.5 on each working adult who pays no rural assessment.",
+  "ko": "농촌 과세 평가를 내지 않는 성인 노동자 1명당 1.5를 부과합니다."
+ },
+ "amendment_te_tax_head_3_desc": {
+  "en": "Levies 0.15 on each working adult who pays no rural assessment.",
+  "ko": "농촌 과세 평가를 내지 않는 성인 노동자 1명당 0.15를 부과합니다."
+ },
  "amendment_te_tax_head_4": {
   "en": "Head Tax 0.2",
   "ko": "인두세 0.2"
+ },
+ "amendment_te_tax_head_4_desc": {
+  "en": "Levies 0.2 on each working adult who pays no rural assessment.",
+  "ko": "농촌 과세 평가를 내지 않는 성인 노동자 1명당 0.2를 부과합니다."
  },
  "amendment_te_tax_head_5": {
   "en": "Head Tax 0.25",
   "ko": "인두세 0.25"
  },
+ "amendment_te_tax_head_5_desc": {
+  "en": "Levies 0.25 on each working adult who pays no rural assessment.",
+  "ko": "농촌 과세 평가를 내지 않는 성인 노동자 1명당 0.25를 부과합니다."
+ },
  "amendment_te_tax_head_6": {
   "en": "Head Tax 0.3",
   "ko": "인두세 0.3"
+ },
+ "amendment_te_tax_head_6_desc": {
+  "en": "Levies 0.3 on each working adult who pays no rural assessment.",
+  "ko": "농촌 과세 평가를 내지 않는 성인 노동자 1명당 0.3를 부과합니다."
  },
  "amendment_te_tax_head_7": {
   "en": "Head Tax 0.35",
   "ko": "인두세 0.35"
  },
+ "amendment_te_tax_head_7_desc": {
+  "en": "Levies 0.35 on each working adult who pays no rural assessment.",
+  "ko": "농촌 과세 평가를 내지 않는 성인 노동자 1명당 0.35를 부과합니다."
+ },
  "amendment_te_tax_head_8": {
   "en": "Head Tax 0.4",
   "ko": "인두세 0.4"
  },
+ "amendment_te_tax_head_8_desc": {
+  "en": "Levies 0.4 on each working adult who pays no rural assessment.",
+  "ko": "농촌 과세 평가를 내지 않는 성인 노동자 1명당 0.4를 부과합니다."
+ },
  "amendment_te_tax_head_9": {
   "en": "Head Tax 0.45",
   "ko": "인두세 0.45"
+ },
+ "amendment_te_tax_head_9_desc": {
+  "en": "Levies 0.45 on each working adult who pays no rural assessment.",
+  "ko": "농촌 과세 평가를 내지 않는 성인 노동자 1명당 0.45를 부과합니다."
  },
  "amendment_te_tax_land_1": {
   "en": "Rural Assessment 0.025",
@@ -255,41 +503,85 @@
   "en": "Rural Assessment 0.25",
   "ko": "농촌 과세 평가 0.25"
  },
+ "amendment_te_tax_land_10_desc": {
+  "en": "Assesses 0.25 on peasants and farmers working agricultural buildings, who then pay no head tax.",
+  "ko": "농업 건물에서 일하는 소작농과 농부에게 0.25를 부과하며, 이들은 인두세를 내지 않습니다."
+ },
  "amendment_te_tax_land_11": {
   "en": "Rural Assessment 0.275",
   "ko": "농촌 과세 평가 0.275"
+ },
+ "amendment_te_tax_land_11_desc": {
+  "en": "Assesses 0.275 on peasants and farmers working agricultural buildings, who then pay no head tax.",
+  "ko": "농업 건물에서 일하는 소작농과 농부에게 0.275를 부과하며, 이들은 인두세를 내지 않습니다."
  },
  "amendment_te_tax_land_12": {
   "en": "Rural Assessment 0.3",
   "ko": "농촌 과세 평가 0.3"
  },
+ "amendment_te_tax_land_12_desc": {
+  "en": "Assesses 0.3 on peasants and farmers working agricultural buildings, who then pay no head tax.",
+  "ko": "농업 건물에서 일하는 소작농과 농부에게 0.3를 부과하며, 이들은 인두세를 내지 않습니다."
+ },
  "amendment_te_tax_land_13": {
   "en": "Rural Assessment 0.325",
   "ko": "농촌 과세 평가 0.325"
+ },
+ "amendment_te_tax_land_13_desc": {
+  "en": "Assesses 0.325 on peasants and farmers working agricultural buildings, who then pay no head tax.",
+  "ko": "농업 건물에서 일하는 소작농과 농부에게 0.325를 부과하며, 이들은 인두세를 내지 않습니다."
  },
  "amendment_te_tax_land_14": {
   "en": "Rural Assessment 0.35",
   "ko": "농촌 과세 평가 0.35"
  },
+ "amendment_te_tax_land_14_desc": {
+  "en": "Assesses 0.35 on peasants and farmers working agricultural buildings, who then pay no head tax.",
+  "ko": "농업 건물에서 일하는 소작농과 농부에게 0.35를 부과하며, 이들은 인두세를 내지 않습니다."
+ },
  "amendment_te_tax_land_15": {
   "en": "Rural Assessment 0.375",
   "ko": "농촌 과세 평가 0.375"
+ },
+ "amendment_te_tax_land_15_desc": {
+  "en": "Assesses 0.375 on peasants and farmers working agricultural buildings, who then pay no head tax.",
+  "ko": "농업 건물에서 일하는 소작농과 농부에게 0.375를 부과하며, 이들은 인두세를 내지 않습니다."
  },
  "amendment_te_tax_land_16": {
   "en": "Rural Assessment 0.4",
   "ko": "농촌 과세 평가 0.4"
  },
+ "amendment_te_tax_land_16_desc": {
+  "en": "Assesses 0.4 on peasants and farmers working agricultural buildings, who then pay no head tax.",
+  "ko": "농업 건물에서 일하는 소작농과 농부에게 0.4를 부과하며, 이들은 인두세를 내지 않습니다."
+ },
  "amendment_te_tax_land_17": {
   "en": "Rural Assessment 0.425",
   "ko": "농촌 과세 평가 0.425"
+ },
+ "amendment_te_tax_land_17_desc": {
+  "en": "Assesses 0.425 on peasants and farmers working agricultural buildings, who then pay no head tax.",
+  "ko": "농업 건물에서 일하는 소작농과 농부에게 0.425를 부과하며, 이들은 인두세를 내지 않습니다."
  },
  "amendment_te_tax_land_18": {
   "en": "Rural Assessment 0.45",
   "ko": "농촌 과세 평가 0.45"
  },
+ "amendment_te_tax_land_18_desc": {
+  "en": "Assesses 0.45 on peasants and farmers working agricultural buildings, who then pay no head tax.",
+  "ko": "농업 건물에서 일하는 소작농과 농부에게 0.45를 부과하며, 이들은 인두세를 내지 않습니다."
+ },
  "amendment_te_tax_land_19": {
   "en": "Rural Assessment 0.475",
   "ko": "농촌 과세 평가 0.475"
+ },
+ "amendment_te_tax_land_19_desc": {
+  "en": "Assesses 0.475 on peasants and farmers working agricultural buildings, who then pay no head tax.",
+  "ko": "농업 건물에서 일하는 소작농과 농부에게 0.475를 부과하며, 이들은 인두세를 내지 않습니다."
+ },
+ "amendment_te_tax_land_1_desc": {
+  "en": "Assesses 0.025 on peasants and farmers working agricultural buildings, who then pay no head tax.",
+  "ko": "농업 건물에서 일하는 소작농과 농부에게 0.025를 부과하며, 이들은 인두세를 내지 않습니다."
  },
  "amendment_te_tax_land_2": {
   "en": "Rural Assessment 0.05",
@@ -299,41 +591,85 @@
   "en": "Rural Assessment 0.5",
   "ko": "농촌 과세 평가 0.5"
  },
+ "amendment_te_tax_land_20_desc": {
+  "en": "Assesses 0.5 on peasants and farmers working agricultural buildings, who then pay no head tax.",
+  "ko": "농업 건물에서 일하는 소작농과 농부에게 0.5를 부과하며, 이들은 인두세를 내지 않습니다."
+ },
  "amendment_te_tax_land_21": {
   "en": "Rural Assessment 0.525",
   "ko": "농촌 과세 평가 0.525"
+ },
+ "amendment_te_tax_land_21_desc": {
+  "en": "Assesses 0.525 on peasants and farmers working agricultural buildings, who then pay no head tax.",
+  "ko": "농업 건물에서 일하는 소작농과 농부에게 0.525를 부과하며, 이들은 인두세를 내지 않습니다."
  },
  "amendment_te_tax_land_22": {
   "en": "Rural Assessment 0.55",
   "ko": "농촌 과세 평가 0.55"
  },
+ "amendment_te_tax_land_22_desc": {
+  "en": "Assesses 0.55 on peasants and farmers working agricultural buildings, who then pay no head tax.",
+  "ko": "농업 건물에서 일하는 소작농과 농부에게 0.55를 부과하며, 이들은 인두세를 내지 않습니다."
+ },
  "amendment_te_tax_land_23": {
   "en": "Rural Assessment 0.575",
   "ko": "농촌 과세 평가 0.575"
+ },
+ "amendment_te_tax_land_23_desc": {
+  "en": "Assesses 0.575 on peasants and farmers working agricultural buildings, who then pay no head tax.",
+  "ko": "농업 건물에서 일하는 소작농과 농부에게 0.575를 부과하며, 이들은 인두세를 내지 않습니다."
  },
  "amendment_te_tax_land_24": {
   "en": "Rural Assessment 0.6",
   "ko": "농촌 과세 평가 0.6"
  },
+ "amendment_te_tax_land_24_desc": {
+  "en": "Assesses 0.6 on peasants and farmers working agricultural buildings, who then pay no head tax.",
+  "ko": "농업 건물에서 일하는 소작농과 농부에게 0.6를 부과하며, 이들은 인두세를 내지 않습니다."
+ },
  "amendment_te_tax_land_25": {
   "en": "Rural Assessment 0.625",
   "ko": "농촌 과세 평가 0.625"
+ },
+ "amendment_te_tax_land_25_desc": {
+  "en": "Assesses 0.625 on peasants and farmers working agricultural buildings, who then pay no head tax.",
+  "ko": "농업 건물에서 일하는 소작농과 농부에게 0.625를 부과하며, 이들은 인두세를 내지 않습니다."
  },
  "amendment_te_tax_land_26": {
   "en": "Rural Assessment 0.65",
   "ko": "농촌 과세 평가 0.65"
  },
+ "amendment_te_tax_land_26_desc": {
+  "en": "Assesses 0.65 on peasants and farmers working agricultural buildings, who then pay no head tax.",
+  "ko": "농업 건물에서 일하는 소작농과 농부에게 0.65를 부과하며, 이들은 인두세를 내지 않습니다."
+ },
  "amendment_te_tax_land_27": {
   "en": "Rural Assessment 0.675",
   "ko": "농촌 과세 평가 0.675"
+ },
+ "amendment_te_tax_land_27_desc": {
+  "en": "Assesses 0.675 on peasants and farmers working agricultural buildings, who then pay no head tax.",
+  "ko": "농업 건물에서 일하는 소작농과 농부에게 0.675를 부과하며, 이들은 인두세를 내지 않습니다."
  },
  "amendment_te_tax_land_28": {
   "en": "Rural Assessment 0.7",
   "ko": "농촌 과세 평가 0.7"
  },
+ "amendment_te_tax_land_28_desc": {
+  "en": "Assesses 0.7 on peasants and farmers working agricultural buildings, who then pay no head tax.",
+  "ko": "농업 건물에서 일하는 소작농과 농부에게 0.7를 부과하며, 이들은 인두세를 내지 않습니다."
+ },
  "amendment_te_tax_land_29": {
   "en": "Rural Assessment 0.725",
   "ko": "농촌 과세 평가 0.725"
+ },
+ "amendment_te_tax_land_29_desc": {
+  "en": "Assesses 0.725 on peasants and farmers working agricultural buildings, who then pay no head tax.",
+  "ko": "농업 건물에서 일하는 소작농과 농부에게 0.725를 부과하며, 이들은 인두세를 내지 않습니다."
+ },
+ "amendment_te_tax_land_2_desc": {
+  "en": "Assesses 0.05 on peasants and farmers working agricultural buildings, who then pay no head tax.",
+  "ko": "농업 건물에서 일하는 소작농과 농부에게 0.05를 부과하며, 이들은 인두세를 내지 않습니다."
  },
  "amendment_te_tax_land_3": {
   "en": "Rural Assessment 0.075",
@@ -343,41 +679,85 @@
   "en": "Rural Assessment 0.75",
   "ko": "농촌 과세 평가 0.75"
  },
+ "amendment_te_tax_land_30_desc": {
+  "en": "Assesses 0.75 on peasants and farmers working agricultural buildings, who then pay no head tax.",
+  "ko": "농업 건물에서 일하는 소작농과 농부에게 0.75를 부과하며, 이들은 인두세를 내지 않습니다."
+ },
  "amendment_te_tax_land_31": {
   "en": "Rural Assessment 0.775",
   "ko": "농촌 과세 평가 0.775"
+ },
+ "amendment_te_tax_land_31_desc": {
+  "en": "Assesses 0.775 on peasants and farmers working agricultural buildings, who then pay no head tax.",
+  "ko": "농업 건물에서 일하는 소작농과 농부에게 0.775를 부과하며, 이들은 인두세를 내지 않습니다."
  },
  "amendment_te_tax_land_32": {
   "en": "Rural Assessment 0.8",
   "ko": "농촌 과세 평가 0.8"
  },
+ "amendment_te_tax_land_32_desc": {
+  "en": "Assesses 0.8 on peasants and farmers working agricultural buildings, who then pay no head tax.",
+  "ko": "농업 건물에서 일하는 소작농과 농부에게 0.8를 부과하며, 이들은 인두세를 내지 않습니다."
+ },
  "amendment_te_tax_land_33": {
   "en": "Rural Assessment 0.825",
   "ko": "농촌 과세 평가 0.825"
+ },
+ "amendment_te_tax_land_33_desc": {
+  "en": "Assesses 0.825 on peasants and farmers working agricultural buildings, who then pay no head tax.",
+  "ko": "농업 건물에서 일하는 소작농과 농부에게 0.825를 부과하며, 이들은 인두세를 내지 않습니다."
  },
  "amendment_te_tax_land_34": {
   "en": "Rural Assessment 0.85",
   "ko": "농촌 과세 평가 0.85"
  },
+ "amendment_te_tax_land_34_desc": {
+  "en": "Assesses 0.85 on peasants and farmers working agricultural buildings, who then pay no head tax.",
+  "ko": "농업 건물에서 일하는 소작농과 농부에게 0.85를 부과하며, 이들은 인두세를 내지 않습니다."
+ },
  "amendment_te_tax_land_35": {
   "en": "Rural Assessment 0.875",
   "ko": "농촌 과세 평가 0.875"
+ },
+ "amendment_te_tax_land_35_desc": {
+  "en": "Assesses 0.875 on peasants and farmers working agricultural buildings, who then pay no head tax.",
+  "ko": "농업 건물에서 일하는 소작농과 농부에게 0.875를 부과하며, 이들은 인두세를 내지 않습니다."
  },
  "amendment_te_tax_land_36": {
   "en": "Rural Assessment 0.9",
   "ko": "농촌 과세 평가 0.9"
  },
+ "amendment_te_tax_land_36_desc": {
+  "en": "Assesses 0.9 on peasants and farmers working agricultural buildings, who then pay no head tax.",
+  "ko": "농업 건물에서 일하는 소작농과 농부에게 0.9를 부과하며, 이들은 인두세를 내지 않습니다."
+ },
  "amendment_te_tax_land_37": {
   "en": "Rural Assessment 0.925",
   "ko": "농촌 과세 평가 0.925"
+ },
+ "amendment_te_tax_land_37_desc": {
+  "en": "Assesses 0.925 on peasants and farmers working agricultural buildings, who then pay no head tax.",
+  "ko": "농업 건물에서 일하는 소작농과 농부에게 0.925를 부과하며, 이들은 인두세를 내지 않습니다."
  },
  "amendment_te_tax_land_38": {
   "en": "Rural Assessment 0.95",
   "ko": "농촌 과세 평가 0.95"
  },
+ "amendment_te_tax_land_38_desc": {
+  "en": "Assesses 0.95 on peasants and farmers working agricultural buildings, who then pay no head tax.",
+  "ko": "농업 건물에서 일하는 소작농과 농부에게 0.95를 부과하며, 이들은 인두세를 내지 않습니다."
+ },
  "amendment_te_tax_land_39": {
   "en": "Rural Assessment 0.975",
   "ko": "농촌 과세 평가 0.975"
+ },
+ "amendment_te_tax_land_39_desc": {
+  "en": "Assesses 0.975 on peasants and farmers working agricultural buildings, who then pay no head tax.",
+  "ko": "농업 건물에서 일하는 소작농과 농부에게 0.975를 부과하며, 이들은 인두세를 내지 않습니다."
+ },
+ "amendment_te_tax_land_3_desc": {
+  "en": "Assesses 0.075 on peasants and farmers working agricultural buildings, who then pay no head tax.",
+  "ko": "농업 건물에서 일하는 소작농과 농부에게 0.075를 부과하며, 이들은 인두세를 내지 않습니다."
  },
  "amendment_te_tax_land_4": {
   "en": "Rural Assessment 0.1",
@@ -387,57 +767,117 @@
   "en": "Rural Assessment 1",
   "ko": "농촌 과세 평가 1"
  },
+ "amendment_te_tax_land_40_desc": {
+  "en": "Assesses 1 on peasants and farmers working agricultural buildings, who then pay no head tax.",
+  "ko": "농업 건물에서 일하는 소작농과 농부에게 1를 부과하며, 이들은 인두세를 내지 않습니다."
+ },
  "amendment_te_tax_land_41": {
   "en": "Rural Assessment 1.025",
   "ko": "농촌 과세 평가 1.025"
+ },
+ "amendment_te_tax_land_41_desc": {
+  "en": "Assesses 1.025 on peasants and farmers working agricultural buildings, who then pay no head tax.",
+  "ko": "농업 건물에서 일하는 소작농과 농부에게 1.025를 부과하며, 이들은 인두세를 내지 않습니다."
  },
  "amendment_te_tax_land_42": {
   "en": "Rural Assessment 1.05",
   "ko": "농촌 과세 평가 1.05"
  },
+ "amendment_te_tax_land_42_desc": {
+  "en": "Assesses 1.05 on peasants and farmers working agricultural buildings, who then pay no head tax.",
+  "ko": "농업 건물에서 일하는 소작농과 농부에게 1.05를 부과하며, 이들은 인두세를 내지 않습니다."
+ },
  "amendment_te_tax_land_43": {
   "en": "Rural Assessment 1.075",
   "ko": "농촌 과세 평가 1.075"
+ },
+ "amendment_te_tax_land_43_desc": {
+  "en": "Assesses 1.075 on peasants and farmers working agricultural buildings, who then pay no head tax.",
+  "ko": "농업 건물에서 일하는 소작농과 농부에게 1.075를 부과하며, 이들은 인두세를 내지 않습니다."
  },
  "amendment_te_tax_land_44": {
   "en": "Rural Assessment 1.1",
   "ko": "농촌 과세 평가 1.1"
  },
+ "amendment_te_tax_land_44_desc": {
+  "en": "Assesses 1.1 on peasants and farmers working agricultural buildings, who then pay no head tax.",
+  "ko": "농업 건물에서 일하는 소작농과 농부에게 1.1를 부과하며, 이들은 인두세를 내지 않습니다."
+ },
  "amendment_te_tax_land_45": {
   "en": "Rural Assessment 1.125",
   "ko": "농촌 과세 평가 1.125"
+ },
+ "amendment_te_tax_land_45_desc": {
+  "en": "Assesses 1.125 on peasants and farmers working agricultural buildings, who then pay no head tax.",
+  "ko": "농업 건물에서 일하는 소작농과 농부에게 1.125를 부과하며, 이들은 인두세를 내지 않습니다."
  },
  "amendment_te_tax_land_46": {
   "en": "Rural Assessment 1.15",
   "ko": "농촌 과세 평가 1.15"
  },
+ "amendment_te_tax_land_46_desc": {
+  "en": "Assesses 1.15 on peasants and farmers working agricultural buildings, who then pay no head tax.",
+  "ko": "농업 건물에서 일하는 소작농과 농부에게 1.15를 부과하며, 이들은 인두세를 내지 않습니다."
+ },
  "amendment_te_tax_land_47": {
   "en": "Rural Assessment 1.175",
   "ko": "농촌 과세 평가 1.175"
+ },
+ "amendment_te_tax_land_47_desc": {
+  "en": "Assesses 1.175 on peasants and farmers working agricultural buildings, who then pay no head tax.",
+  "ko": "농업 건물에서 일하는 소작농과 농부에게 1.175를 부과하며, 이들은 인두세를 내지 않습니다."
  },
  "amendment_te_tax_land_48": {
   "en": "Rural Assessment 1.2",
   "ko": "농촌 과세 평가 1.2"
  },
+ "amendment_te_tax_land_48_desc": {
+  "en": "Assesses 1.2 on peasants and farmers working agricultural buildings, who then pay no head tax.",
+  "ko": "농업 건물에서 일하는 소작농과 농부에게 1.2를 부과하며, 이들은 인두세를 내지 않습니다."
+ },
+ "amendment_te_tax_land_4_desc": {
+  "en": "Assesses 0.1 on peasants and farmers working agricultural buildings, who then pay no head tax.",
+  "ko": "농업 건물에서 일하는 소작농과 농부에게 0.1를 부과하며, 이들은 인두세를 내지 않습니다."
+ },
  "amendment_te_tax_land_5": {
   "en": "Rural Assessment 0.125",
   "ko": "농촌 과세 평가 0.125"
+ },
+ "amendment_te_tax_land_5_desc": {
+  "en": "Assesses 0.125 on peasants and farmers working agricultural buildings, who then pay no head tax.",
+  "ko": "농업 건물에서 일하는 소작농과 농부에게 0.125를 부과하며, 이들은 인두세를 내지 않습니다."
  },
  "amendment_te_tax_land_6": {
   "en": "Rural Assessment 0.15",
   "ko": "농촌 과세 평가 0.15"
  },
+ "amendment_te_tax_land_6_desc": {
+  "en": "Assesses 0.15 on peasants and farmers working agricultural buildings, who then pay no head tax.",
+  "ko": "농업 건물에서 일하는 소작농과 농부에게 0.15를 부과하며, 이들은 인두세를 내지 않습니다."
+ },
  "amendment_te_tax_land_7": {
   "en": "Rural Assessment 0.175",
   "ko": "농촌 과세 평가 0.175"
+ },
+ "amendment_te_tax_land_7_desc": {
+  "en": "Assesses 0.175 on peasants and farmers working agricultural buildings, who then pay no head tax.",
+  "ko": "농업 건물에서 일하는 소작농과 농부에게 0.175를 부과하며, 이들은 인두세를 내지 않습니다."
  },
  "amendment_te_tax_land_8": {
   "en": "Rural Assessment 0.2",
   "ko": "농촌 과세 평가 0.2"
  },
+ "amendment_te_tax_land_8_desc": {
+  "en": "Assesses 0.2 on peasants and farmers working agricultural buildings, who then pay no head tax.",
+  "ko": "농업 건물에서 일하는 소작농과 농부에게 0.2를 부과하며, 이들은 인두세를 내지 않습니다."
+ },
  "amendment_te_tax_land_9": {
   "en": "Rural Assessment 0.225",
   "ko": "농촌 과세 평가 0.225"
+ },
+ "amendment_te_tax_land_9_desc": {
+  "en": "Assesses 0.225 on peasants and farmers working agricultural buildings, who then pay no head tax.",
+  "ko": "농업 건물에서 일하는 소작농과 농부에게 0.225를 부과하며, 이들은 인두세를 내지 않습니다."
  },
  "amendment_te_tax_wage_1": {
   "en": "Wage Tax 2.5%",
@@ -447,41 +887,85 @@
   "en": "Wage Tax 25%",
   "ko": "임금세 25%"
  },
+ "amendment_te_tax_wage_10_desc": {
+  "en": "Taxes the wages of employed pops at 25%.",
+  "ko": "고용된 인구층의 임금에 25%의 세금을 부과합니다."
+ },
  "amendment_te_tax_wage_11": {
   "en": "Wage Tax 27.5%",
   "ko": "임금세 27.5%"
+ },
+ "amendment_te_tax_wage_11_desc": {
+  "en": "Taxes the wages of employed pops at 27.5%.",
+  "ko": "고용된 인구층의 임금에 27.5%의 세금을 부과합니다."
  },
  "amendment_te_tax_wage_12": {
   "en": "Wage Tax 30%",
   "ko": "임금세 30%"
  },
+ "amendment_te_tax_wage_12_desc": {
+  "en": "Taxes the wages of employed pops at 30%.",
+  "ko": "고용된 인구층의 임금에 30%의 세금을 부과합니다."
+ },
  "amendment_te_tax_wage_13": {
   "en": "Wage Tax 32.5%",
   "ko": "임금세 32.5%"
+ },
+ "amendment_te_tax_wage_13_desc": {
+  "en": "Taxes the wages of employed pops at 32.5%.",
+  "ko": "고용된 인구층의 임금에 32.5%의 세금을 부과합니다."
  },
  "amendment_te_tax_wage_14": {
   "en": "Wage Tax 35%",
   "ko": "임금세 35%"
  },
+ "amendment_te_tax_wage_14_desc": {
+  "en": "Taxes the wages of employed pops at 35%.",
+  "ko": "고용된 인구층의 임금에 35%의 세금을 부과합니다."
+ },
  "amendment_te_tax_wage_15": {
   "en": "Wage Tax 37.5%",
   "ko": "임금세 37.5%"
+ },
+ "amendment_te_tax_wage_15_desc": {
+  "en": "Taxes the wages of employed pops at 37.5%.",
+  "ko": "고용된 인구층의 임금에 37.5%의 세금을 부과합니다."
  },
  "amendment_te_tax_wage_16": {
   "en": "Wage Tax 40%",
   "ko": "임금세 40%"
  },
+ "amendment_te_tax_wage_16_desc": {
+  "en": "Taxes the wages of employed pops at 40%.",
+  "ko": "고용된 인구층의 임금에 40%의 세금을 부과합니다."
+ },
  "amendment_te_tax_wage_17": {
   "en": "Wage Tax 42.5%",
   "ko": "임금세 42.5%"
+ },
+ "amendment_te_tax_wage_17_desc": {
+  "en": "Taxes the wages of employed pops at 42.5%.",
+  "ko": "고용된 인구층의 임금에 42.5%의 세금을 부과합니다."
  },
  "amendment_te_tax_wage_18": {
   "en": "Wage Tax 45%",
   "ko": "임금세 45%"
  },
+ "amendment_te_tax_wage_18_desc": {
+  "en": "Taxes the wages of employed pops at 45%.",
+  "ko": "고용된 인구층의 임금에 45%의 세금을 부과합니다."
+ },
  "amendment_te_tax_wage_19": {
   "en": "Wage Tax 47.5%",
   "ko": "임금세 47.5%"
+ },
+ "amendment_te_tax_wage_19_desc": {
+  "en": "Taxes the wages of employed pops at 47.5%.",
+  "ko": "고용된 인구층의 임금에 47.5%의 세금을 부과합니다."
+ },
+ "amendment_te_tax_wage_1_desc": {
+  "en": "Taxes the wages of employed pops at 2.5%.",
+  "ko": "고용된 인구층의 임금에 2.5%의 세금을 부과합니다."
  },
  "amendment_te_tax_wage_2": {
   "en": "Wage Tax 5%",
@@ -491,32 +975,708 @@
   "en": "Wage Tax 50%",
   "ko": "임금세 50%"
  },
+ "amendment_te_tax_wage_20_desc": {
+  "en": "Taxes the wages of employed pops at 50%.",
+  "ko": "고용된 인구층의 임금에 50%의 세금을 부과합니다."
+ },
+ "amendment_te_tax_wage_2_desc": {
+  "en": "Taxes the wages of employed pops at 5%.",
+  "ko": "고용된 인구층의 임금에 5%의 세금을 부과합니다."
+ },
  "amendment_te_tax_wage_3": {
   "en": "Wage Tax 7.5%",
   "ko": "임금세 7.5%"
+ },
+ "amendment_te_tax_wage_3_desc": {
+  "en": "Taxes the wages of employed pops at 7.5%.",
+  "ko": "고용된 인구층의 임금에 7.5%의 세금을 부과합니다."
  },
  "amendment_te_tax_wage_4": {
   "en": "Wage Tax 10%",
   "ko": "임금세 10%"
  },
+ "amendment_te_tax_wage_4_desc": {
+  "en": "Taxes the wages of employed pops at 10%.",
+  "ko": "고용된 인구층의 임금에 10%의 세금을 부과합니다."
+ },
  "amendment_te_tax_wage_5": {
   "en": "Wage Tax 12.5%",
   "ko": "임금세 12.5%"
+ },
+ "amendment_te_tax_wage_5_desc": {
+  "en": "Taxes the wages of employed pops at 12.5%.",
+  "ko": "고용된 인구층의 임금에 12.5%의 세금을 부과합니다."
  },
  "amendment_te_tax_wage_6": {
   "en": "Wage Tax 15%",
   "ko": "임금세 15%"
  },
+ "amendment_te_tax_wage_6_desc": {
+  "en": "Taxes the wages of employed pops at 15%.",
+  "ko": "고용된 인구층의 임금에 15%의 세금을 부과합니다."
+ },
  "amendment_te_tax_wage_7": {
   "en": "Wage Tax 17.5%",
   "ko": "임금세 17.5%"
+ },
+ "amendment_te_tax_wage_7_desc": {
+  "en": "Taxes the wages of employed pops at 17.5%.",
+  "ko": "고용된 인구층의 임금에 17.5%의 세금을 부과합니다."
  },
  "amendment_te_tax_wage_8": {
   "en": "Wage Tax 20%",
   "ko": "임금세 20%"
  },
+ "amendment_te_tax_wage_8_desc": {
+  "en": "Taxes the wages of employed pops at 20%.",
+  "ko": "고용된 인구층의 임금에 20%의 세금을 부과합니다."
+ },
  "amendment_te_tax_wage_9": {
   "en": "Wage Tax 22.5%",
   "ko": "임금세 22.5%"
+ },
+ "amendment_te_tax_wage_9_desc": {
+  "en": "Taxes the wages of employed pops at 22.5%.",
+  "ko": "고용된 인구층의 임금에 22.5%의 세금을 부과합니다."
+ },
+ "te_tax_hist_promise_broken_armed_forces": {
+  "en": "A promise to the $ig_armed_forces$ was broken.",
+  "ko": "$ig_armed_forces$에 한 공약이 깨졌습니다."
+ },
+ "te_tax_hist_promise_broken_devout": {
+  "en": "A promise to the $ig_devout$ was broken.",
+  "ko": "$ig_devout$에 한 공약이 깨졌습니다."
+ },
+ "te_tax_hist_promise_broken_industrialists": {
+  "en": "A promise to the $ig_industrialists$ was broken.",
+  "ko": "$ig_industrialists$에 한 공약이 깨졌습니다."
+ },
+ "te_tax_hist_promise_broken_intelligentsia": {
+  "en": "A promise to the $ig_intelligentsia$ was broken.",
+  "ko": "$ig_intelligentsia$에 한 공약이 깨졌습니다."
+ },
+ "te_tax_hist_promise_broken_landowners": {
+  "en": "A promise to the $ig_landowners$ was broken.",
+  "ko": "$ig_landowners$에 한 공약이 깨졌습니다."
+ },
+ "te_tax_hist_promise_broken_petty_bourgeoisie": {
+  "en": "A promise to the $ig_petty_bourgeoisie$ was broken.",
+  "ko": "$ig_petty_bourgeoisie$에 한 공약이 깨졌습니다."
+ },
+ "te_tax_hist_promise_broken_rural_folk": {
+  "en": "A promise to the $ig_rural_folk$ was broken.",
+  "ko": "$ig_rural_folk$에 한 공약이 깨졌습니다."
+ },
+ "te_tax_hist_promise_broken_trade_unions": {
+  "en": "A promise to the $ig_trade_unions$ was broken.",
+  "ko": "$ig_trade_unions$에 한 공약이 깨졌습니다."
+ },
+ "te_tax_hist_promise_kept_armed_forces": {
+  "en": "A promise to the $ig_armed_forces$ was kept.",
+  "ko": "$ig_armed_forces$에 한 공약이 지켜졌습니다."
+ },
+ "te_tax_hist_promise_kept_devout": {
+  "en": "A promise to the $ig_devout$ was kept.",
+  "ko": "$ig_devout$에 한 공약이 지켜졌습니다."
+ },
+ "te_tax_hist_promise_kept_industrialists": {
+  "en": "A promise to the $ig_industrialists$ was kept.",
+  "ko": "$ig_industrialists$에 한 공약이 지켜졌습니다."
+ },
+ "te_tax_hist_promise_kept_intelligentsia": {
+  "en": "A promise to the $ig_intelligentsia$ was kept.",
+  "ko": "$ig_intelligentsia$에 한 공약이 지켜졌습니다."
+ },
+ "te_tax_hist_promise_kept_landowners": {
+  "en": "A promise to the $ig_landowners$ was kept.",
+  "ko": "$ig_landowners$에 한 공약이 지켜졌습니다."
+ },
+ "te_tax_hist_promise_kept_petty_bourgeoisie": {
+  "en": "A promise to the $ig_petty_bourgeoisie$ was kept.",
+  "ko": "$ig_petty_bourgeoisie$에 한 공약이 지켜졌습니다."
+ },
+ "te_tax_hist_promise_kept_rural_folk": {
+  "en": "A promise to the $ig_rural_folk$ was kept.",
+  "ko": "$ig_rural_folk$에 한 공약이 지켜졌습니다."
+ },
+ "te_tax_hist_promise_kept_trade_unions": {
+  "en": "A promise to the $ig_trade_unions$ was kept.",
+  "ko": "$ig_trade_unions$에 한 공약이 지켜졌습니다."
+ },
+ "te_tax_hist_promise_renegotiated_armed_forces": {
+  "en": "A promise to the $ig_armed_forces$ was renegotiated.",
+  "ko": "$ig_armed_forces$에 한 공약이 재협상되었습니다."
+ },
+ "te_tax_hist_promise_renegotiated_devout": {
+  "en": "A promise to the $ig_devout$ was renegotiated.",
+  "ko": "$ig_devout$에 한 공약이 재협상되었습니다."
+ },
+ "te_tax_hist_promise_renegotiated_industrialists": {
+  "en": "A promise to the $ig_industrialists$ was renegotiated.",
+  "ko": "$ig_industrialists$에 한 공약이 재협상되었습니다."
+ },
+ "te_tax_hist_promise_renegotiated_intelligentsia": {
+  "en": "A promise to the $ig_intelligentsia$ was renegotiated.",
+  "ko": "$ig_intelligentsia$에 한 공약이 재협상되었습니다."
+ },
+ "te_tax_hist_promise_renegotiated_landowners": {
+  "en": "A promise to the $ig_landowners$ was renegotiated.",
+  "ko": "$ig_landowners$에 한 공약이 재협상되었습니다."
+ },
+ "te_tax_hist_promise_renegotiated_petty_bourgeoisie": {
+  "en": "A promise to the $ig_petty_bourgeoisie$ was renegotiated.",
+  "ko": "$ig_petty_bourgeoisie$에 한 공약이 재협상되었습니다."
+ },
+ "te_tax_hist_promise_renegotiated_rural_folk": {
+  "en": "A promise to the $ig_rural_folk$ was renegotiated.",
+  "ko": "$ig_rural_folk$에 한 공약이 재협상되었습니다."
+ },
+ "te_tax_hist_promise_renegotiated_trade_unions": {
+  "en": "A promise to the $ig_trade_unions$ was renegotiated.",
+  "ko": "$ig_trade_unions$에 한 공약이 재협상되었습니다."
+ },
+ "te_tax_ig_view_armed_forces_m1": {
+  "en": "Opposes the Tax Code",
+  "ko": "세법에 반대"
+ },
+ "te_tax_ig_view_armed_forces_m1_desc": {
+  "en": "How this group judges the tax code: the taxation law it comes closest to, or how far below the tax level the taxes its members pay are set.",
+  "ko": "이 집단이 세법을 평가하는 기준입니다. 세법과 가장 가까운 조세법, 또는 구성원이 내는 세금이 세금 수준보다 얼마나 낮게 정해졌는지를 봅니다."
+ },
+ "te_tax_ig_view_armed_forces_m2": {
+  "en": "Strongly Opposes the Tax Code",
+  "ko": "세법에 강경하게 반발"
+ },
+ "te_tax_ig_view_armed_forces_m2_desc": {
+  "en": "How this group judges the tax code: the taxation law it comes closest to, or how far below the tax level the taxes its members pay are set.",
+  "ko": "이 집단이 세법을 평가하는 기준입니다. 세법과 가장 가까운 조세법, 또는 구성원이 내는 세금이 세금 수준보다 얼마나 낮게 정해졌는지를 봅니다."
+ },
+ "te_tax_ig_view_armed_forces_p1": {
+  "en": "Endorses the Tax Code",
+  "ko": "세법 지지"
+ },
+ "te_tax_ig_view_armed_forces_p1_desc": {
+  "en": "How this group judges the tax code: the taxation law it comes closest to, or how far below the tax level the taxes its members pay are set.",
+  "ko": "이 집단이 세법을 평가하는 기준입니다. 세법과 가장 가까운 조세법, 또는 구성원이 내는 세금이 세금 수준보다 얼마나 낮게 정해졌는지를 봅니다."
+ },
+ "te_tax_ig_view_armed_forces_p2": {
+  "en": "Strongly Endorses the Tax Code",
+  "ko": "세법 적극 지지"
+ },
+ "te_tax_ig_view_armed_forces_p2_desc": {
+  "en": "How this group judges the tax code: the taxation law it comes closest to, or how far below the tax level the taxes its members pay are set.",
+  "ko": "이 집단이 세법을 평가하는 기준입니다. 세법과 가장 가까운 조세법, 또는 구성원이 내는 세금이 세금 수준보다 얼마나 낮게 정해졌는지를 봅니다."
+ },
+ "te_tax_ig_view_devout_m1": {
+  "en": "Opposes the Tax Code",
+  "ko": "세법에 반대"
+ },
+ "te_tax_ig_view_devout_m1_desc": {
+  "en": "How this group judges the tax code: the taxation law it comes closest to, or how far below the tax level the taxes its members pay are set.",
+  "ko": "이 집단이 세법을 평가하는 기준입니다. 세법과 가장 가까운 조세법, 또는 구성원이 내는 세금이 세금 수준보다 얼마나 낮게 정해졌는지를 봅니다."
+ },
+ "te_tax_ig_view_devout_m2": {
+  "en": "Strongly Opposes the Tax Code",
+  "ko": "세법에 강경하게 반발"
+ },
+ "te_tax_ig_view_devout_m2_desc": {
+  "en": "How this group judges the tax code: the taxation law it comes closest to, or how far below the tax level the taxes its members pay are set.",
+  "ko": "이 집단이 세법을 평가하는 기준입니다. 세법과 가장 가까운 조세법, 또는 구성원이 내는 세금이 세금 수준보다 얼마나 낮게 정해졌는지를 봅니다."
+ },
+ "te_tax_ig_view_devout_p1": {
+  "en": "Endorses the Tax Code",
+  "ko": "세법 지지"
+ },
+ "te_tax_ig_view_devout_p1_desc": {
+  "en": "How this group judges the tax code: the taxation law it comes closest to, or how far below the tax level the taxes its members pay are set.",
+  "ko": "이 집단이 세법을 평가하는 기준입니다. 세법과 가장 가까운 조세법, 또는 구성원이 내는 세금이 세금 수준보다 얼마나 낮게 정해졌는지를 봅니다."
+ },
+ "te_tax_ig_view_devout_p2": {
+  "en": "Strongly Endorses the Tax Code",
+  "ko": "세법 적극 지지"
+ },
+ "te_tax_ig_view_devout_p2_desc": {
+  "en": "How this group judges the tax code: the taxation law it comes closest to, or how far below the tax level the taxes its members pay are set.",
+  "ko": "이 집단이 세법을 평가하는 기준입니다. 세법과 가장 가까운 조세법, 또는 구성원이 내는 세금이 세금 수준보다 얼마나 낮게 정해졌는지를 봅니다."
+ },
+ "te_tax_ig_view_industrialists_m1": {
+  "en": "Opposes the Tax Code",
+  "ko": "세법에 반대"
+ },
+ "te_tax_ig_view_industrialists_m1_desc": {
+  "en": "How this group judges the tax code: the taxation law it comes closest to, or how far below the tax level the taxes its members pay are set.",
+  "ko": "이 집단이 세법을 평가하는 기준입니다. 세법과 가장 가까운 조세법, 또는 구성원이 내는 세금이 세금 수준보다 얼마나 낮게 정해졌는지를 봅니다."
+ },
+ "te_tax_ig_view_industrialists_m2": {
+  "en": "Strongly Opposes the Tax Code",
+  "ko": "세법에 강경하게 반발"
+ },
+ "te_tax_ig_view_industrialists_m2_desc": {
+  "en": "How this group judges the tax code: the taxation law it comes closest to, or how far below the tax level the taxes its members pay are set.",
+  "ko": "이 집단이 세법을 평가하는 기준입니다. 세법과 가장 가까운 조세법, 또는 구성원이 내는 세금이 세금 수준보다 얼마나 낮게 정해졌는지를 봅니다."
+ },
+ "te_tax_ig_view_industrialists_p1": {
+  "en": "Endorses the Tax Code",
+  "ko": "세법 지지"
+ },
+ "te_tax_ig_view_industrialists_p1_desc": {
+  "en": "How this group judges the tax code: the taxation law it comes closest to, or how far below the tax level the taxes its members pay are set.",
+  "ko": "이 집단이 세법을 평가하는 기준입니다. 세법과 가장 가까운 조세법, 또는 구성원이 내는 세금이 세금 수준보다 얼마나 낮게 정해졌는지를 봅니다."
+ },
+ "te_tax_ig_view_industrialists_p2": {
+  "en": "Strongly Endorses the Tax Code",
+  "ko": "세법 적극 지지"
+ },
+ "te_tax_ig_view_industrialists_p2_desc": {
+  "en": "How this group judges the tax code: the taxation law it comes closest to, or how far below the tax level the taxes its members pay are set.",
+  "ko": "이 집단이 세법을 평가하는 기준입니다. 세법과 가장 가까운 조세법, 또는 구성원이 내는 세금이 세금 수준보다 얼마나 낮게 정해졌는지를 봅니다."
+ },
+ "te_tax_ig_view_intelligentsia_m1": {
+  "en": "Opposes the Tax Code",
+  "ko": "세법에 반대"
+ },
+ "te_tax_ig_view_intelligentsia_m1_desc": {
+  "en": "How this group judges the tax code: the taxation law it comes closest to, or how far below the tax level the taxes its members pay are set.",
+  "ko": "이 집단이 세법을 평가하는 기준입니다. 세법과 가장 가까운 조세법, 또는 구성원이 내는 세금이 세금 수준보다 얼마나 낮게 정해졌는지를 봅니다."
+ },
+ "te_tax_ig_view_intelligentsia_m2": {
+  "en": "Strongly Opposes the Tax Code",
+  "ko": "세법에 강경하게 반발"
+ },
+ "te_tax_ig_view_intelligentsia_m2_desc": {
+  "en": "How this group judges the tax code: the taxation law it comes closest to, or how far below the tax level the taxes its members pay are set.",
+  "ko": "이 집단이 세법을 평가하는 기준입니다. 세법과 가장 가까운 조세법, 또는 구성원이 내는 세금이 세금 수준보다 얼마나 낮게 정해졌는지를 봅니다."
+ },
+ "te_tax_ig_view_intelligentsia_p1": {
+  "en": "Endorses the Tax Code",
+  "ko": "세법 지지"
+ },
+ "te_tax_ig_view_intelligentsia_p1_desc": {
+  "en": "How this group judges the tax code: the taxation law it comes closest to, or how far below the tax level the taxes its members pay are set.",
+  "ko": "이 집단이 세법을 평가하는 기준입니다. 세법과 가장 가까운 조세법, 또는 구성원이 내는 세금이 세금 수준보다 얼마나 낮게 정해졌는지를 봅니다."
+ },
+ "te_tax_ig_view_intelligentsia_p2": {
+  "en": "Strongly Endorses the Tax Code",
+  "ko": "세법 적극 지지"
+ },
+ "te_tax_ig_view_intelligentsia_p2_desc": {
+  "en": "How this group judges the tax code: the taxation law it comes closest to, or how far below the tax level the taxes its members pay are set.",
+  "ko": "이 집단이 세법을 평가하는 기준입니다. 세법과 가장 가까운 조세법, 또는 구성원이 내는 세금이 세금 수준보다 얼마나 낮게 정해졌는지를 봅니다."
+ },
+ "te_tax_ig_view_landowners_m1": {
+  "en": "Opposes the Tax Code",
+  "ko": "세법에 반대"
+ },
+ "te_tax_ig_view_landowners_m1_desc": {
+  "en": "How this group judges the tax code: the taxation law it comes closest to, or how far below the tax level the taxes its members pay are set.",
+  "ko": "이 집단이 세법을 평가하는 기준입니다. 세법과 가장 가까운 조세법, 또는 구성원이 내는 세금이 세금 수준보다 얼마나 낮게 정해졌는지를 봅니다."
+ },
+ "te_tax_ig_view_landowners_m2": {
+  "en": "Strongly Opposes the Tax Code",
+  "ko": "세법에 강경하게 반발"
+ },
+ "te_tax_ig_view_landowners_m2_desc": {
+  "en": "How this group judges the tax code: the taxation law it comes closest to, or how far below the tax level the taxes its members pay are set.",
+  "ko": "이 집단이 세법을 평가하는 기준입니다. 세법과 가장 가까운 조세법, 또는 구성원이 내는 세금이 세금 수준보다 얼마나 낮게 정해졌는지를 봅니다."
+ },
+ "te_tax_ig_view_landowners_p1": {
+  "en": "Endorses the Tax Code",
+  "ko": "세법 지지"
+ },
+ "te_tax_ig_view_landowners_p1_desc": {
+  "en": "How this group judges the tax code: the taxation law it comes closest to, or how far below the tax level the taxes its members pay are set.",
+  "ko": "이 집단이 세법을 평가하는 기준입니다. 세법과 가장 가까운 조세법, 또는 구성원이 내는 세금이 세금 수준보다 얼마나 낮게 정해졌는지를 봅니다."
+ },
+ "te_tax_ig_view_landowners_p2": {
+  "en": "Strongly Endorses the Tax Code",
+  "ko": "세법 적극 지지"
+ },
+ "te_tax_ig_view_landowners_p2_desc": {
+  "en": "How this group judges the tax code: the taxation law it comes closest to, or how far below the tax level the taxes its members pay are set.",
+  "ko": "이 집단이 세법을 평가하는 기준입니다. 세법과 가장 가까운 조세법, 또는 구성원이 내는 세금이 세금 수준보다 얼마나 낮게 정해졌는지를 봅니다."
+ },
+ "te_tax_ig_view_petty_bourgeoisie_m1": {
+  "en": "Opposes the Tax Code",
+  "ko": "세법에 반대"
+ },
+ "te_tax_ig_view_petty_bourgeoisie_m1_desc": {
+  "en": "How this group judges the tax code: the taxation law it comes closest to, or how far below the tax level the taxes its members pay are set.",
+  "ko": "이 집단이 세법을 평가하는 기준입니다. 세법과 가장 가까운 조세법, 또는 구성원이 내는 세금이 세금 수준보다 얼마나 낮게 정해졌는지를 봅니다."
+ },
+ "te_tax_ig_view_petty_bourgeoisie_m2": {
+  "en": "Strongly Opposes the Tax Code",
+  "ko": "세법에 강경하게 반발"
+ },
+ "te_tax_ig_view_petty_bourgeoisie_m2_desc": {
+  "en": "How this group judges the tax code: the taxation law it comes closest to, or how far below the tax level the taxes its members pay are set.",
+  "ko": "이 집단이 세법을 평가하는 기준입니다. 세법과 가장 가까운 조세법, 또는 구성원이 내는 세금이 세금 수준보다 얼마나 낮게 정해졌는지를 봅니다."
+ },
+ "te_tax_ig_view_petty_bourgeoisie_p1": {
+  "en": "Endorses the Tax Code",
+  "ko": "세법 지지"
+ },
+ "te_tax_ig_view_petty_bourgeoisie_p1_desc": {
+  "en": "How this group judges the tax code: the taxation law it comes closest to, or how far below the tax level the taxes its members pay are set.",
+  "ko": "이 집단이 세법을 평가하는 기준입니다. 세법과 가장 가까운 조세법, 또는 구성원이 내는 세금이 세금 수준보다 얼마나 낮게 정해졌는지를 봅니다."
+ },
+ "te_tax_ig_view_petty_bourgeoisie_p2": {
+  "en": "Strongly Endorses the Tax Code",
+  "ko": "세법 적극 지지"
+ },
+ "te_tax_ig_view_petty_bourgeoisie_p2_desc": {
+  "en": "How this group judges the tax code: the taxation law it comes closest to, or how far below the tax level the taxes its members pay are set.",
+  "ko": "이 집단이 세법을 평가하는 기준입니다. 세법과 가장 가까운 조세법, 또는 구성원이 내는 세금이 세금 수준보다 얼마나 낮게 정해졌는지를 봅니다."
+ },
+ "te_tax_ig_view_rural_folk_m1": {
+  "en": "Opposes the Tax Code",
+  "ko": "세법에 반대"
+ },
+ "te_tax_ig_view_rural_folk_m1_desc": {
+  "en": "How this group judges the tax code: the taxation law it comes closest to, or how far below the tax level the taxes its members pay are set.",
+  "ko": "이 집단이 세법을 평가하는 기준입니다. 세법과 가장 가까운 조세법, 또는 구성원이 내는 세금이 세금 수준보다 얼마나 낮게 정해졌는지를 봅니다."
+ },
+ "te_tax_ig_view_rural_folk_m2": {
+  "en": "Strongly Opposes the Tax Code",
+  "ko": "세법에 강경하게 반발"
+ },
+ "te_tax_ig_view_rural_folk_m2_desc": {
+  "en": "How this group judges the tax code: the taxation law it comes closest to, or how far below the tax level the taxes its members pay are set.",
+  "ko": "이 집단이 세법을 평가하는 기준입니다. 세법과 가장 가까운 조세법, 또는 구성원이 내는 세금이 세금 수준보다 얼마나 낮게 정해졌는지를 봅니다."
+ },
+ "te_tax_ig_view_rural_folk_p1": {
+  "en": "Endorses the Tax Code",
+  "ko": "세법 지지"
+ },
+ "te_tax_ig_view_rural_folk_p1_desc": {
+  "en": "How this group judges the tax code: the taxation law it comes closest to, or how far below the tax level the taxes its members pay are set.",
+  "ko": "이 집단이 세법을 평가하는 기준입니다. 세법과 가장 가까운 조세법, 또는 구성원이 내는 세금이 세금 수준보다 얼마나 낮게 정해졌는지를 봅니다."
+ },
+ "te_tax_ig_view_rural_folk_p2": {
+  "en": "Strongly Endorses the Tax Code",
+  "ko": "세법 적극 지지"
+ },
+ "te_tax_ig_view_rural_folk_p2_desc": {
+  "en": "How this group judges the tax code: the taxation law it comes closest to, or how far below the tax level the taxes its members pay are set.",
+  "ko": "이 집단이 세법을 평가하는 기준입니다. 세법과 가장 가까운 조세법, 또는 구성원이 내는 세금이 세금 수준보다 얼마나 낮게 정해졌는지를 봅니다."
+ },
+ "te_tax_ig_view_trade_unions_m1": {
+  "en": "Opposes the Tax Code",
+  "ko": "세법에 반대"
+ },
+ "te_tax_ig_view_trade_unions_m1_desc": {
+  "en": "How this group judges the tax code: the taxation law it comes closest to, or how far below the tax level the taxes its members pay are set.",
+  "ko": "이 집단이 세법을 평가하는 기준입니다. 세법과 가장 가까운 조세법, 또는 구성원이 내는 세금이 세금 수준보다 얼마나 낮게 정해졌는지를 봅니다."
+ },
+ "te_tax_ig_view_trade_unions_m2": {
+  "en": "Strongly Opposes the Tax Code",
+  "ko": "세법에 강경하게 반발"
+ },
+ "te_tax_ig_view_trade_unions_m2_desc": {
+  "en": "How this group judges the tax code: the taxation law it comes closest to, or how far below the tax level the taxes its members pay are set.",
+  "ko": "이 집단이 세법을 평가하는 기준입니다. 세법과 가장 가까운 조세법, 또는 구성원이 내는 세금이 세금 수준보다 얼마나 낮게 정해졌는지를 봅니다."
+ },
+ "te_tax_ig_view_trade_unions_p1": {
+  "en": "Endorses the Tax Code",
+  "ko": "세법 지지"
+ },
+ "te_tax_ig_view_trade_unions_p1_desc": {
+  "en": "How this group judges the tax code: the taxation law it comes closest to, or how far below the tax level the taxes its members pay are set.",
+  "ko": "이 집단이 세법을 평가하는 기준입니다. 세법과 가장 가까운 조세법, 또는 구성원이 내는 세금이 세금 수준보다 얼마나 낮게 정해졌는지를 봅니다."
+ },
+ "te_tax_ig_view_trade_unions_p2": {
+  "en": "Strongly Endorses the Tax Code",
+  "ko": "세법 적극 지지"
+ },
+ "te_tax_ig_view_trade_unions_p2_desc": {
+  "en": "How this group judges the tax code: the taxation law it comes closest to, or how far below the tax level the taxes its members pay are set.",
+  "ko": "이 집단이 세법을 평가하는 기준입니다. 세법과 가장 가까운 조세법, 또는 구성원이 내는 세금이 세금 수준보다 얼마나 낮게 정해졌는지를 봅니다."
+ },
+ "te_tax_light_levy_div": {
+  "en": "Low $te_tax_inst_div$",
+  "ko": "낮은 $te_tax_inst_div$"
+ },
+ "te_tax_light_levy_div_desc": {
+  "en": "The light tax code levies a low dividend tax, which the taxation law does not levy itself.",
+  "ko": "간이 세법은 조세법 자체는 부과하지 않는 낮은 배당세를 부과합니다."
+ },
+ "te_tax_light_react_armed_forces_neg": {
+  "en": "Resents Recent Tax Changes",
+  "ko": "최근의 세금 변경에 불만"
+ },
+ "te_tax_light_react_armed_forces_neg_desc": {
+  "en": "How this group took the light tax code's recent rate changes. It fades over the following months.",
+  "ko": "간이 세법의 최근 세율 변경을 이 집단이 받아들인 결과입니다. 이후 몇 달에 걸쳐 사라집니다."
+ },
+ "te_tax_light_react_armed_forces_pos": {
+  "en": "Welcomes Recent Tax Changes",
+  "ko": "최근의 세금 변경 환영"
+ },
+ "te_tax_light_react_armed_forces_pos_desc": {
+  "en": "How this group took the light tax code's recent rate changes. It fades over the following months.",
+  "ko": "간이 세법의 최근 세율 변경을 이 집단이 받아들인 결과입니다. 이후 몇 달에 걸쳐 사라집니다."
+ },
+ "te_tax_light_react_devout_neg": {
+  "en": "Resents Recent Tax Changes",
+  "ko": "최근의 세금 변경에 불만"
+ },
+ "te_tax_light_react_devout_neg_desc": {
+  "en": "How this group took the light tax code's recent rate changes. It fades over the following months.",
+  "ko": "간이 세법의 최근 세율 변경을 이 집단이 받아들인 결과입니다. 이후 몇 달에 걸쳐 사라집니다."
+ },
+ "te_tax_light_react_devout_pos": {
+  "en": "Welcomes Recent Tax Changes",
+  "ko": "최근의 세금 변경 환영"
+ },
+ "te_tax_light_react_devout_pos_desc": {
+  "en": "How this group took the light tax code's recent rate changes. It fades over the following months.",
+  "ko": "간이 세법의 최근 세율 변경을 이 집단이 받아들인 결과입니다. 이후 몇 달에 걸쳐 사라집니다."
+ },
+ "te_tax_light_react_industrialists_neg": {
+  "en": "Resents Recent Tax Changes",
+  "ko": "최근의 세금 변경에 불만"
+ },
+ "te_tax_light_react_industrialists_neg_desc": {
+  "en": "How this group took the light tax code's recent rate changes. It fades over the following months.",
+  "ko": "간이 세법의 최근 세율 변경을 이 집단이 받아들인 결과입니다. 이후 몇 달에 걸쳐 사라집니다."
+ },
+ "te_tax_light_react_industrialists_pos": {
+  "en": "Welcomes Recent Tax Changes",
+  "ko": "최근의 세금 변경 환영"
+ },
+ "te_tax_light_react_industrialists_pos_desc": {
+  "en": "How this group took the light tax code's recent rate changes. It fades over the following months.",
+  "ko": "간이 세법의 최근 세율 변경을 이 집단이 받아들인 결과입니다. 이후 몇 달에 걸쳐 사라집니다."
+ },
+ "te_tax_light_react_intelligentsia_neg": {
+  "en": "Resents Recent Tax Changes",
+  "ko": "최근의 세금 변경에 불만"
+ },
+ "te_tax_light_react_intelligentsia_neg_desc": {
+  "en": "How this group took the light tax code's recent rate changes. It fades over the following months.",
+  "ko": "간이 세법의 최근 세율 변경을 이 집단이 받아들인 결과입니다. 이후 몇 달에 걸쳐 사라집니다."
+ },
+ "te_tax_light_react_intelligentsia_pos": {
+  "en": "Welcomes Recent Tax Changes",
+  "ko": "최근의 세금 변경 환영"
+ },
+ "te_tax_light_react_intelligentsia_pos_desc": {
+  "en": "How this group took the light tax code's recent rate changes. It fades over the following months.",
+  "ko": "간이 세법의 최근 세율 변경을 이 집단이 받아들인 결과입니다. 이후 몇 달에 걸쳐 사라집니다."
+ },
+ "te_tax_light_react_landowners_neg": {
+  "en": "Resents Recent Tax Changes",
+  "ko": "최근의 세금 변경에 불만"
+ },
+ "te_tax_light_react_landowners_neg_desc": {
+  "en": "How this group took the light tax code's recent rate changes. It fades over the following months.",
+  "ko": "간이 세법의 최근 세율 변경을 이 집단이 받아들인 결과입니다. 이후 몇 달에 걸쳐 사라집니다."
+ },
+ "te_tax_light_react_landowners_pos": {
+  "en": "Welcomes Recent Tax Changes",
+  "ko": "최근의 세금 변경 환영"
+ },
+ "te_tax_light_react_landowners_pos_desc": {
+  "en": "How this group took the light tax code's recent rate changes. It fades over the following months.",
+  "ko": "간이 세법의 최근 세율 변경을 이 집단이 받아들인 결과입니다. 이후 몇 달에 걸쳐 사라집니다."
+ },
+ "te_tax_light_react_petty_bourgeoisie_neg": {
+  "en": "Resents Recent Tax Changes",
+  "ko": "최근의 세금 변경에 불만"
+ },
+ "te_tax_light_react_petty_bourgeoisie_neg_desc": {
+  "en": "How this group took the light tax code's recent rate changes. It fades over the following months.",
+  "ko": "간이 세법의 최근 세율 변경을 이 집단이 받아들인 결과입니다. 이후 몇 달에 걸쳐 사라집니다."
+ },
+ "te_tax_light_react_petty_bourgeoisie_pos": {
+  "en": "Welcomes Recent Tax Changes",
+  "ko": "최근의 세금 변경 환영"
+ },
+ "te_tax_light_react_petty_bourgeoisie_pos_desc": {
+  "en": "How this group took the light tax code's recent rate changes. It fades over the following months.",
+  "ko": "간이 세법의 최근 세율 변경을 이 집단이 받아들인 결과입니다. 이후 몇 달에 걸쳐 사라집니다."
+ },
+ "te_tax_light_react_rural_folk_neg": {
+  "en": "Resents Recent Tax Changes",
+  "ko": "최근의 세금 변경에 불만"
+ },
+ "te_tax_light_react_rural_folk_neg_desc": {
+  "en": "How this group took the light tax code's recent rate changes. It fades over the following months.",
+  "ko": "간이 세법의 최근 세율 변경을 이 집단이 받아들인 결과입니다. 이후 몇 달에 걸쳐 사라집니다."
+ },
+ "te_tax_light_react_rural_folk_pos": {
+  "en": "Welcomes Recent Tax Changes",
+  "ko": "최근의 세금 변경 환영"
+ },
+ "te_tax_light_react_rural_folk_pos_desc": {
+  "en": "How this group took the light tax code's recent rate changes. It fades over the following months.",
+  "ko": "간이 세법의 최근 세율 변경을 이 집단이 받아들인 결과입니다. 이후 몇 달에 걸쳐 사라집니다."
+ },
+ "te_tax_light_react_trade_unions_neg": {
+  "en": "Resents Recent Tax Changes",
+  "ko": "최근의 세금 변경에 불만"
+ },
+ "te_tax_light_react_trade_unions_neg_desc": {
+  "en": "How this group took the light tax code's recent rate changes. It fades over the following months.",
+  "ko": "간이 세법의 최근 세율 변경을 이 집단이 받아들인 결과입니다. 이후 몇 달에 걸쳐 사라집니다."
+ },
+ "te_tax_light_react_trade_unions_pos": {
+  "en": "Welcomes Recent Tax Changes",
+  "ko": "최근의 세금 변경 환영"
+ },
+ "te_tax_light_react_trade_unions_pos_desc": {
+  "en": "How this group took the light tax code's recent rate changes. It fades over the following months.",
+  "ko": "간이 세법의 최근 세율 변경을 이 집단이 받아들인 결과입니다. 이후 몇 달에 걸쳐 사라집니다."
+ },
+ "te_tax_light_relief_cons": {
+  "en": "$te_tax_inst_cons$ Relief",
+  "ko": "$te_tax_inst_cons$ 감면"
+ },
+ "te_tax_light_relief_cons_desc": {
+  "en": "The light tax code sets the $te_tax_inst_cons$ below the rate the taxation law sets at the current tax level.",
+  "ko": "간이 세법이 $te_tax_inst_cons$ 세율을 현재 세금 수준에서 조세법이 정하는 세율보다 낮게 정합니다."
+ },
+ "te_tax_light_relief_div": {
+  "en": "$te_tax_inst_div$ Relief",
+  "ko": "$te_tax_inst_div$ 감면"
+ },
+ "te_tax_light_relief_div_desc": {
+  "en": "The light tax code sets the $te_tax_inst_div$ below the rate the taxation law sets at the current tax level.",
+  "ko": "간이 세법이 $te_tax_inst_div$ 세율을 현재 세금 수준에서 조세법이 정하는 세율보다 낮게 정합니다."
+ },
+ "te_tax_light_relief_head": {
+  "en": "$te_tax_inst_head$ Relief",
+  "ko": "$te_tax_inst_head$ 감면"
+ },
+ "te_tax_light_relief_head_desc": {
+  "en": "The light tax code sets the $te_tax_inst_head$ below the rate the taxation law sets at the current tax level.",
+  "ko": "간이 세법이 $te_tax_inst_head$ 세율을 현재 세금 수준에서 조세법이 정하는 세율보다 낮게 정합니다."
+ },
+ "te_tax_light_relief_land": {
+  "en": "$te_tax_inst_land$ Relief",
+  "ko": "$te_tax_inst_land$ 감면"
+ },
+ "te_tax_light_relief_land_desc": {
+  "en": "The light tax code sets the $te_tax_inst_land$ below the rate the taxation law sets at the current tax level.",
+  "ko": "간이 세법이 $te_tax_inst_land$ 세율을 현재 세금 수준에서 조세법이 정하는 세율보다 낮게 정합니다."
+ },
+ "te_tax_light_relief_wage": {
+  "en": "$te_tax_inst_wage$ Relief",
+  "ko": "$te_tax_inst_wage$ 감면"
+ },
+ "te_tax_light_relief_wage_desc": {
+  "en": "The light tax code sets the $te_tax_inst_wage$ below the rate the taxation law sets at the current tax level.",
+  "ko": "간이 세법이 $te_tax_inst_wage$ 세율을 현재 세금 수준에서 조세법이 정하는 세율보다 낮게 정합니다."
+ },
+ "te_tax_lt_extra_note_div": {
+  "en": "\\n\\nThe taxation law levies no dividend tax, so the tax code may levy only a low one, up to #v 5%#!. The laws that tax dividends in full are $law_proportional_taxation$, up to #v 20%#!, and $law_graduated_taxation$, up to #v 30%#!.",
+  "ko": "\\n\\n조세법이 배당세를 부과하지 않으므로, 세법은 낮은 배당세만 최대 #v 5%#!까지 부과할 수 있습니다. 배당에 온전히 과세하는 법은 최대 #v 20%#!인 $law_proportional_taxation$, 최대 #v 30%#!인 $law_graduated_taxation$입니다."
+ },
+ "te_tax_lt_tt_react_cons": {
+  "en": "Paid most by $ig_rural_folk$, $ig_trade_unions$, $ig_petty_bourgeoisie$, $ig_devout$.",
+  "ko": "가장 많이 내는 집단: $ig_rural_folk$, $ig_trade_unions$, $ig_petty_bourgeoisie$, $ig_devout$."
+ },
+ "te_tax_lt_tt_react_div": {
+  "en": "Paid most by $ig_industrialists$, $ig_landowners$.",
+  "ko": "가장 많이 내는 집단: $ig_industrialists$, $ig_landowners$."
+ },
+ "te_tax_lt_tt_react_head": {
+  "en": "Paid most by $ig_trade_unions$, $ig_petty_bourgeoisie$.",
+  "ko": "가장 많이 내는 집단: $ig_trade_unions$, $ig_petty_bourgeoisie$."
+ },
+ "te_tax_lt_tt_react_land": {
+  "en": "Paid most by $ig_rural_folk$.",
+  "ko": "가장 많이 내는 집단: $ig_rural_folk$."
+ },
+ "te_tax_lt_tt_react_wage": {
+  "en": "Paid most by $ig_trade_unions$, $ig_intelligentsia$, $ig_petty_bourgeoisie$.",
+  "ko": "가장 많이 내는 집단: $ig_trade_unions$, $ig_intelligentsia$, $ig_petty_bourgeoisie$."
+ },
+ "te_tax_offer_untax_clothes": {
+  "en": "Leave $clothes$ untaxed.",
+  "ko": "$clothes$에는 과세하지 않습니다."
+ },
+ "te_tax_offer_untax_electricity": {
+  "en": "Leave $electricity$ untaxed.",
+  "ko": "$electricity$에는 과세하지 않습니다."
+ },
+ "te_tax_offer_untax_fabric": {
+  "en": "Leave $fabric$ untaxed.",
+  "ko": "$fabric$에는 과세하지 않습니다."
+ },
+ "te_tax_offer_untax_fish": {
+  "en": "Leave $fish$ untaxed.",
+  "ko": "$fish$에는 과세하지 않습니다."
+ },
+ "te_tax_offer_untax_furniture": {
+  "en": "Leave $furniture$ untaxed.",
+  "ko": "$furniture$에는 과세하지 않습니다."
+ },
+ "te_tax_offer_untax_grain": {
+  "en": "Leave $grain$ untaxed.",
+  "ko": "$grain$에는 과세하지 않습니다."
+ },
+ "te_tax_offer_untax_groceries": {
+  "en": "Leave $groceries$ untaxed.",
+  "ko": "$groceries$에는 과세하지 않습니다."
+ },
+ "te_tax_offer_untax_paper": {
+  "en": "Leave $paper$ untaxed.",
+  "ko": "$paper$에는 과세하지 않습니다."
+ },
+ "te_tax_offer_untax_services": {
+  "en": "Leave $services$ untaxed.",
+  "ko": "$services$에는 과세하지 않습니다."
+ },
+ "te_tax_offer_untax_transportation": {
+  "en": "Leave $transportation$ untaxed.",
+  "ko": "$transportation$에는 과세하지 않습니다."
+ },
+ "te_tax_offer_untax_wood": {
+  "en": "Leave $wood$ untaxed.",
+  "ko": "$wood$에는 과세하지 않습니다."
+ },
+ "te_tax_tt_offer_untax_clothes": {
+  "en": "The bill and the draft no longer tax $clothes$.",
+  "ko": "법안과 초안이 더는 $clothes$에 과세하지 않습니다."
+ },
+ "te_tax_tt_offer_untax_electricity": {
+  "en": "The bill and the draft no longer tax $electricity$.",
+  "ko": "법안과 초안이 더는 $electricity$에 과세하지 않습니다."
+ },
+ "te_tax_tt_offer_untax_fabric": {
+  "en": "The bill and the draft no longer tax $fabric$.",
+  "ko": "법안과 초안이 더는 $fabric$에 과세하지 않습니다."
+ },
+ "te_tax_tt_offer_untax_fish": {
+  "en": "The bill and the draft no longer tax $fish$.",
+  "ko": "법안과 초안이 더는 $fish$에 과세하지 않습니다."
+ },
+ "te_tax_tt_offer_untax_furniture": {
+  "en": "The bill and the draft no longer tax $furniture$.",
+  "ko": "법안과 초안이 더는 $furniture$에 과세하지 않습니다."
+ },
+ "te_tax_tt_offer_untax_grain": {
+  "en": "The bill and the draft no longer tax $grain$.",
+  "ko": "법안과 초안이 더는 $grain$에 과세하지 않습니다."
+ },
+ "te_tax_tt_offer_untax_groceries": {
+  "en": "The bill and the draft no longer tax $groceries$.",
+  "ko": "법안과 초안이 더는 $groceries$에 과세하지 않습니다."
+ },
+ "te_tax_tt_offer_untax_paper": {
+  "en": "The bill and the draft no longer tax $paper$.",
+  "ko": "법안과 초안이 더는 $paper$에 과세하지 않습니다."
+ },
+ "te_tax_tt_offer_untax_services": {
+  "en": "The bill and the draft no longer tax $services$.",
+  "ko": "법안과 초안이 더는 $services$에 과세하지 않습니다."
+ },
+ "te_tax_tt_offer_untax_transportation": {
+  "en": "The bill and the draft no longer tax $transportation$.",
+  "ko": "법안과 초안이 더는 $transportation$에 과세하지 않습니다."
+ },
+ "te_tax_tt_offer_untax_wood": {
+  "en": "The bill and the draft no longer tax $wood$.",
+  "ko": "법안과 초안이 더는 $wood$에 과세하지 않습니다."
  }
 }

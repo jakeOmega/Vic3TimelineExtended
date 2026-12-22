@@ -35,11 +35,31 @@
   "en": "Advanced Materials",
   "ko": "첨단 소재"
  },
+ "company_basic_advanced_materials_dynamic_name_tag_plural": {
+  "en": "Advanced Materials",
+  "ko": "첨단 소재"
+ },
+ "company_basic_advanced_materials_dynamic_name_tag_singular": {
+  "en": "Advanced Materials",
+  "ko": "첨단 소재"
+ },
  "company_basic_aerospace": {
   "en": "Aerospace",
   "ko": "항공우주"
  },
+ "company_basic_aerospace_dynamic_name_tag_plural": {
+  "en": "Aerospace",
+  "ko": "항공우주"
+ },
+ "company_basic_aerospace_dynamic_name_tag_singular": {
+  "en": "Aerospace",
+  "ko": "항공우주"
+ },
  "company_basic_autarky": {
+  "en": "Synthetic Fuels & Rubber",
+  "ko": "합성 연료 및 고무"
+ },
+ "company_basic_autarky_dynamic_name_tag_plural": {
   "en": "Synthetic Fuels & Rubber",
   "ko": "합성 연료 및 고무"
  },
@@ -51,7 +71,23 @@
   "en": "Biotechnology",
   "ko": "생명공학"
  },
+ "company_basic_biotechnology_dynamic_name_tag_plural": {
+  "en": "Biotechnology",
+  "ko": "생명공학"
+ },
+ "company_basic_biotechnology_dynamic_name_tag_singular": {
+  "en": "Biotechnology",
+  "ko": "생명공학"
+ },
  "company_basic_electronics": {
+  "en": "Electronics",
+  "ko": "전자"
+ },
+ "company_basic_electronics_dynamic_name_tag_plural": {
+  "en": "Electronics",
+  "ko": "전자"
+ },
+ "company_basic_electronics_dynamic_name_tag_singular": {
   "en": "Electronics",
   "ko": "전자"
  },
@@ -59,7 +95,23 @@
   "en": "Entertainment",
   "ko": "엔터테인먼트"
  },
+ "company_basic_entertainment_dynamic_name_tag_plural": {
+  "en": "Entertainment",
+  "ko": "엔터테인먼트"
+ },
+ "company_basic_entertainment_dynamic_name_tag_singular": {
+  "en": "Entertainment",
+  "ko": "엔터테인먼트"
+ },
  "company_basic_power": {
+  "en": "Power",
+  "ko": "전력"
+ },
+ "company_basic_power_dynamic_name_tag_plural": {
+  "en": "Power",
+  "ko": "전력"
+ },
+ "company_basic_power_dynamic_name_tag_singular": {
   "en": "Power",
   "ko": "전력"
  },
@@ -67,7 +119,19 @@
   "en": "Software",
   "ko": "소프트웨어"
  },
+ "company_basic_software_dynamic_name_tag_plural": {
+  "en": "Software",
+  "ko": "소프트웨어"
+ },
+ "company_basic_software_dynamic_name_tag_singular": {
+  "en": "Software",
+  "ko": "소프트웨어"
+ },
  "company_basic_synthetics": {
+  "en": "Synthetic Dyes & Fibers",
+  "ko": "합성 염료 및 섬유"
+ },
+ "company_basic_synthetics_dynamic_name_tag_plural": {
   "en": "Synthetic Dyes & Fibers",
   "ko": "합성 염료 및 섬유"
  },
@@ -195,6 +259,14 @@
   "en": "Infrastructure",
   "ko": "기반 시설"
  },
+ "company_infrastructure_dynamic_name_tag_plural": {
+  "en": "Infrastructure",
+  "ko": "기반 시설"
+ },
+ "company_infrastructure_dynamic_name_tag_singular": {
+  "en": "Infrastructure",
+  "ko": "기반 시설"
+ },
  "company_ingen": {
   "en": "InGen",
   "ko": "인젠"
@@ -220,6 +292,14 @@
   "ko": "록히드 마틴"
  },
  "company_megastructure_consortium": {
+  "en": "Megastructure",
+  "ko": "거대 구조물"
+ },
+ "company_megastructure_consortium_dynamic_name_tag_plural": {
+  "en": "Megastructure",
+  "ko": "거대 구조물"
+ },
+ "company_megastructure_consortium_dynamic_name_tag_singular": {
   "en": "Megastructure",
   "ko": "거대 구조물"
  },

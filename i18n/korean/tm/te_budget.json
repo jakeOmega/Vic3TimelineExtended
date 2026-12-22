@@ -135,6 +135,10 @@
   "en": "Not a second payment: the $country_tax_income_add$ line already includes this amount. It is repeated so the Budget panel's Breakdown tab can list it under Spectrum Auctions.",
   "ko": "이중 지급가 아닙니다. 이 금액은 이미 $country_tax_income_add$ 항목에 포함되어 있습니다. 예산 패널의 내역 탭에서 주파수 경매 아래에 표시할 수 있도록 다시 적은 것입니다."
  },
+ "country_te_budget_income_un_add": {
+  "en": "Breakdown: United Nations",
+  "ko": "내역: 국제 연합"
+ },
  "country_te_budget_income_un_add_desc": {
   "en": "Not a second payment: the $country_tax_income_add$ line already includes this amount. It is repeated so the Budget panel's Breakdown tab can list it under United Nations.",
   "ko": "이중 지급가 아닙니다. 이 금액은 이미 $country_tax_income_add$ 항목에 포함되어 있습니다. 예산 패널의 내역 탭에서 국제 연합 아래에 표시할 수 있도록 다시 적은 것입니다."
@@ -239,9 +243,17 @@
   "en": "Military includes army and navy wages, goods, slave upkeep, warship construction and warship maintenance; Shipping covers supply ships and port connections. Each branch's wages are its forecast total less its goods. Materials and Support is its goods plus the whole operating deficit of logistics centers and naval fortifications, their wages, goods and slave upkeep together. Barracks, conscription and naval administration are already in the branch forecast and are not added again. Navy also includes warship construction and maintenance. Weekly operating balances can differ from wage forecasts, and Other Military Costs reconciles the difference.",
   "ko": "군사에는 육군 및 해군의 임금, 상품, 노예 유지비, 군함 건조와 군함 유지비가 포함됩니다. 해운은 보급선과 항구 연결로를 다룹니다. 각 군의 임금은 예측 합계에서 상품을 뺀 값입니다. 물자 및 지원은 해당 군의 상품에 병참 센터와 해군 요새의 전체 운영 적자, 즉 임금, 상품, 노예 유지비를 합한 것입니다. 병영, 징병, 해군 행정은 이미 각 군의 예측에 포함되어 있어 다시 더하지 않습니다. 해군에는 군함 건조와 유지비도 포함됩니다. 주간 운영 수지는 임금 예측과 다를 수 있으며, 그 차이는 기타 군사 비용에서 맞춥니다."
  },
+ "te_budget_chart_how_sub_admin": {
+  "en": "Administration",
+  "ko": "행정"
+ },
  "te_budget_chart_how_sub_charts": {
   "en": "Totals and Shares",
   "ko": "합계와 비율"
+ },
+ "te_budget_chart_how_sub_civil": {
+  "en": "Other Civil Buildings",
+  "ko": "기타 민간 건물"
  },
  "te_budget_chart_how_sub_journal": {
   "en": "Journal Systems",
@@ -259,6 +271,98 @@
   "en": "#b $institution_colonial_affairs$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_colonial_affairs')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_colonial_affairs')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
   "ko": "#b $institution_colonial_affairs$#!\\n전체 기관 단계 [TopScope.ScriptValue('te_budget_institution_levels')|0] 중 [TopScope.ScriptValue('te_budget_level_institution_colonial_affairs')|0]단계: 기관 몫 @money![TopScope.ScriptValue('te_budget_institution_pool')|D] 중 @money![TopScope.ScriptValue('te_budget_expense_institution_colonial_affairs')|D]"
  },
+ "te_budget_chart_institution_health_system_tt": {
+  "en": "#b $institution_health_system$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_health_system')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_health_system')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "ko": "#b $institution_health_system$#!\\n전체 기관 단계 [TopScope.ScriptValue('te_budget_institution_levels')|0] 중 [TopScope.ScriptValue('te_budget_level_institution_health_system')|0]단계: 기관 몫 @money![TopScope.ScriptValue('te_budget_institution_pool')|D] 중 @money![TopScope.ScriptValue('te_budget_expense_institution_health_system')|D]"
+ },
+ "te_budget_chart_institution_home_affairs_tt": {
+  "en": "#b $institution_home_affairs$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_home_affairs')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_home_affairs')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "ko": "#b $institution_home_affairs$#!\\n전체 기관 단계 [TopScope.ScriptValue('te_budget_institution_levels')|0] 중 [TopScope.ScriptValue('te_budget_level_institution_home_affairs')|0]단계: 기관 몫 @money![TopScope.ScriptValue('te_budget_institution_pool')|D] 중 @money![TopScope.ScriptValue('te_budget_expense_institution_home_affairs')|D]"
+ },
+ "te_budget_chart_institution_migration_controls_tt": {
+  "en": "#b $institution_migration_controls$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_migration_controls')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_migration_controls')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "ko": "#b $institution_migration_controls$#!\\n전체 기관 단계 [TopScope.ScriptValue('te_budget_institution_levels')|0] 중 [TopScope.ScriptValue('te_budget_level_institution_migration_controls')|0]단계: 기관 몫 @money![TopScope.ScriptValue('te_budget_institution_pool')|D] 중 @money![TopScope.ScriptValue('te_budget_expense_institution_migration_controls')|D]"
+ },
+ "te_budget_chart_institution_ministry_of_commerce_tt": {
+  "en": "#b $institution_ministry_of_commerce$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_commerce')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_commerce')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "ko": "#b $institution_ministry_of_commerce$#!\\n전체 기관 단계 [TopScope.ScriptValue('te_budget_institution_levels')|0] 중 [TopScope.ScriptValue('te_budget_level_institution_ministry_of_commerce')|0]단계: 기관 몫 @money![TopScope.ScriptValue('te_budget_institution_pool')|D] 중 @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_commerce')|D]"
+ },
+ "te_budget_chart_institution_ministry_of_consumer_protection_tt": {
+  "en": "#b $institution_ministry_of_consumer_protection$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_consumer_protection')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_consumer_protection')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "ko": "#b $institution_ministry_of_consumer_protection$#!\\n전체 기관 단계 [TopScope.ScriptValue('te_budget_institution_levels')|0] 중 [TopScope.ScriptValue('te_budget_level_institution_ministry_of_consumer_protection')|0]단계: 기관 몫 @money![TopScope.ScriptValue('te_budget_institution_pool')|D] 중 @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_consumer_protection')|D]"
+ },
+ "te_budget_chart_institution_ministry_of_culture_tt": {
+  "en": "#b $institution_ministry_of_culture$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_culture')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_culture')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "ko": "#b $institution_ministry_of_culture$#!\\n전체 기관 단계 [TopScope.ScriptValue('te_budget_institution_levels')|0] 중 [TopScope.ScriptValue('te_budget_level_institution_ministry_of_culture')|0]단계: 기관 몫 @money![TopScope.ScriptValue('te_budget_institution_pool')|D] 중 @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_culture')|D]"
+ },
+ "te_budget_chart_institution_ministry_of_foreign_affairs_tt": {
+  "en": "#b $institution_ministry_of_foreign_affairs$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_foreign_affairs')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_foreign_affairs')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "ko": "#b $institution_ministry_of_foreign_affairs$#!\\n전체 기관 단계 [TopScope.ScriptValue('te_budget_institution_levels')|0] 중 [TopScope.ScriptValue('te_budget_level_institution_ministry_of_foreign_affairs')|0]단계: 기관 몫 @money![TopScope.ScriptValue('te_budget_institution_pool')|D] 중 @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_foreign_affairs')|D]"
+ },
+ "te_budget_chart_institution_ministry_of_intelligence_and_security_tt": {
+  "en": "#b $institution_ministry_of_intelligence_and_security$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_intelligence_and_security')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_intelligence_and_security')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "ko": "#b $institution_ministry_of_intelligence_and_security$#!\\n전체 기관 단계 [TopScope.ScriptValue('te_budget_institution_levels')|0] 중 [TopScope.ScriptValue('te_budget_level_institution_ministry_of_intelligence_and_security')|0]단계: 기관 몫 @money![TopScope.ScriptValue('te_budget_institution_pool')|D] 중 @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_intelligence_and_security')|D]"
+ },
+ "te_budget_chart_institution_ministry_of_international_aid_tt": {
+  "en": "#b $institution_ministry_of_international_aid$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_international_aid')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_international_aid')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "ko": "#b $institution_ministry_of_international_aid$#!\\n전체 기관 단계 [TopScope.ScriptValue('te_budget_institution_levels')|0] 중 [TopScope.ScriptValue('te_budget_level_institution_ministry_of_international_aid')|0]단계: 기관 몫 @money![TopScope.ScriptValue('te_budget_institution_pool')|D] 중 @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_international_aid')|D]"
+ },
+ "te_budget_chart_institution_ministry_of_labor_tt": {
+  "en": "#b $institution_ministry_of_labor$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_labor')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_labor')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "ko": "#b $institution_ministry_of_labor$#!\\n전체 기관 단계 [TopScope.ScriptValue('te_budget_institution_levels')|0] 중 [TopScope.ScriptValue('te_budget_level_institution_ministry_of_labor')|0]단계: 기관 몫 @money![TopScope.ScriptValue('te_budget_institution_pool')|D] 중 @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_labor')|D]"
+ },
+ "te_budget_chart_institution_ministry_of_propaganda_tt": {
+  "en": "#b $institution_ministry_of_propaganda$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_propaganda')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_propaganda')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "ko": "#b $institution_ministry_of_propaganda$#!\\n전체 기관 단계 [TopScope.ScriptValue('te_budget_institution_levels')|0] 중 [TopScope.ScriptValue('te_budget_level_institution_ministry_of_propaganda')|0]단계: 기관 몫 @money![TopScope.ScriptValue('te_budget_institution_pool')|D] 중 @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_propaganda')|D]"
+ },
+ "te_budget_chart_institution_ministry_of_refugee_affairs_tt": {
+  "en": "#b $institution_ministry_of_refugee_affairs$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_refugee_affairs')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_refugee_affairs')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "ko": "#b $institution_ministry_of_refugee_affairs$#!\\n전체 기관 단계 [TopScope.ScriptValue('te_budget_institution_levels')|0] 중 [TopScope.ScriptValue('te_budget_level_institution_ministry_of_refugee_affairs')|0]단계: 기관 몫 @money![TopScope.ScriptValue('te_budget_institution_pool')|D] 중 @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_refugee_affairs')|D]"
+ },
+ "te_budget_chart_institution_ministry_of_religion_tt": {
+  "en": "#b $institution_ministry_of_religion$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_religion')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_religion')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "ko": "#b $institution_ministry_of_religion$#!\\n전체 기관 단계 [TopScope.ScriptValue('te_budget_institution_levels')|0] 중 [TopScope.ScriptValue('te_budget_level_institution_ministry_of_religion')|0]단계: 기관 몫 @money![TopScope.ScriptValue('te_budget_institution_pool')|D] 중 @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_religion')|D]"
+ },
+ "te_budget_chart_institution_ministry_of_science_tt": {
+  "en": "#b $institution_ministry_of_science$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_science')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_science')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "ko": "#b $institution_ministry_of_science$#!\\n전체 기관 단계 [TopScope.ScriptValue('te_budget_institution_levels')|0] 중 [TopScope.ScriptValue('te_budget_level_institution_ministry_of_science')|0]단계: 기관 몫 @money![TopScope.ScriptValue('te_budget_institution_pool')|D] 중 @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_science')|D]"
+ },
+ "te_budget_chart_institution_ministry_of_the_environment_tt": {
+  "en": "#b $institution_ministry_of_the_environment$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_the_environment')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_the_environment')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "ko": "#b $institution_ministry_of_the_environment$#!\\n전체 기관 단계 [TopScope.ScriptValue('te_budget_institution_levels')|0] 중 [TopScope.ScriptValue('te_budget_level_institution_ministry_of_the_environment')|0]단계: 기관 몫 @money![TopScope.ScriptValue('te_budget_institution_pool')|D] 중 @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_the_environment')|D]"
+ },
+ "te_budget_chart_institution_ministry_of_thought_control_tt": {
+  "en": "#b $institution_ministry_of_thought_control$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_thought_control')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_thought_control')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "ko": "#b $institution_ministry_of_thought_control$#!\\n전체 기관 단계 [TopScope.ScriptValue('te_budget_institution_levels')|0] 중 [TopScope.ScriptValue('te_budget_level_institution_ministry_of_thought_control')|0]단계: 기관 몫 @money![TopScope.ScriptValue('te_budget_institution_pool')|D] 중 @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_thought_control')|D]"
+ },
+ "te_budget_chart_institution_ministry_of_urban_planning_tt": {
+  "en": "#b $institution_ministry_of_urban_planning$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_urban_planning')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_urban_planning')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "ko": "#b $institution_ministry_of_urban_planning$#!\\n전체 기관 단계 [TopScope.ScriptValue('te_budget_institution_levels')|0] 중 [TopScope.ScriptValue('te_budget_level_institution_ministry_of_urban_planning')|0]단계: 기관 몫 @money![TopScope.ScriptValue('te_budget_institution_pool')|D] 중 @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_urban_planning')|D]"
+ },
+ "te_budget_chart_institution_ministry_of_war_tt": {
+  "en": "#b $institution_ministry_of_war$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_war')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_war')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "ko": "#b $institution_ministry_of_war$#!\\n전체 기관 단계 [TopScope.ScriptValue('te_budget_institution_levels')|0] 중 [TopScope.ScriptValue('te_budget_level_institution_ministry_of_war')|0]단계: 기관 몫 @money![TopScope.ScriptValue('te_budget_institution_pool')|D] 중 @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_war')|D]"
+ },
+ "te_budget_chart_institution_national_bank_tt": {
+  "en": "#b $institution_national_bank$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_national_bank')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_national_bank')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "ko": "#b $institution_national_bank$#!\\n전체 기관 단계 [TopScope.ScriptValue('te_budget_institution_levels')|0] 중 [TopScope.ScriptValue('te_budget_level_institution_national_bank')|0]단계: 기관 몫 @money![TopScope.ScriptValue('te_budget_institution_pool')|D] 중 @money![TopScope.ScriptValue('te_budget_expense_institution_national_bank')|D]"
+ },
+ "te_budget_chart_institution_police_tt": {
+  "en": "#b $institution_police$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_police')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_police')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "ko": "#b $institution_police$#!\\n전체 기관 단계 [TopScope.ScriptValue('te_budget_institution_levels')|0] 중 [TopScope.ScriptValue('te_budget_level_institution_police')|0]단계: 기관 몫 @money![TopScope.ScriptValue('te_budget_institution_pool')|D] 중 @money![TopScope.ScriptValue('te_budget_expense_institution_police')|D]"
+ },
+ "te_budget_chart_institution_schools_tt": {
+  "en": "#b $institution_schools$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_schools')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_schools')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "ko": "#b $institution_schools$#!\\n전체 기관 단계 [TopScope.ScriptValue('te_budget_institution_levels')|0] 중 [TopScope.ScriptValue('te_budget_level_institution_schools')|0]단계: 기관 몫 @money![TopScope.ScriptValue('te_budget_institution_pool')|D] 중 @money![TopScope.ScriptValue('te_budget_expense_institution_schools')|D]"
+ },
+ "te_budget_chart_institution_social_security_tt": {
+  "en": "#b $institution_social_security$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_social_security')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_social_security')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "ko": "#b $institution_social_security$#!\\n전체 기관 단계 [TopScope.ScriptValue('te_budget_institution_levels')|0] 중 [TopScope.ScriptValue('te_budget_level_institution_social_security')|0]단계: 기관 몫 @money![TopScope.ScriptValue('te_budget_institution_pool')|D] 중 @money![TopScope.ScriptValue('te_budget_expense_institution_social_security')|D]"
+ },
+ "te_budget_chart_institution_workplace_safety_tt": {
+  "en": "#b $institution_workplace_safety$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_workplace_safety')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_workplace_safety')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "ko": "#b $institution_workplace_safety$#!\\n전체 기관 단계 [TopScope.ScriptValue('te_budget_institution_levels')|0] 중 [TopScope.ScriptValue('te_budget_level_institution_workplace_safety')|0]단계: 기관 몫 @money![TopScope.ScriptValue('te_budget_institution_pool')|D] 중 @money![TopScope.ScriptValue('te_budget_expense_institution_workplace_safety')|D]"
+ },
  "te_budget_chart_materials": {
   "en": "Materials and Support",
   "ko": "물자 및 지원"
@@ -266,6 +370,10 @@
  "te_budget_chart_materials_tt": {
   "en": "Branch goods, plus the upkeep of logistics centers and naval fortifications. Navy also includes warship construction and maintenance.",
   "ko": "해당 군의 상품과 병참 센터 및 해군 요새의 유지비입니다. 해군에는 군함 건조와 유지비도 포함됩니다."
+ },
+ "te_budget_chart_military": {
+  "en": "Military",
+  "ko": "군사"
  },
  "te_budget_chart_military_adjustment": {
   "en": "Other Military Costs",
@@ -323,6 +431,10 @@
   "en": "Shipping and Connections",
   "ko": "해운 및 연결로"
  },
+ "te_budget_chart_source_expense_banking": {
+  "en": "Banking",
+  "ko": "금융"
+ },
  "te_budget_chart_source_expense_banking_tt": {
   "en": "#b Banking#!\\nWeekly amount: @money![TopScope.ScriptValue('te_budget_expense_banking')|D]\\nBought for the bank's gold reserve this month, outside the weekly budget: @money![GetPlayer.MakeScope.ScriptValue('banking_external_surrender_purchase_display')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_banking_add')]",
   "ko": "#b 금융#!\\n주간 금액: @money![TopScope.ScriptValue('te_budget_expense_banking')|D]\\n이번 달 은행 보유 금으로 매입한 금액(주간 예산 외): @money![GetPlayer.MakeScope.ScriptValue('banking_external_surrender_purchase_display')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_banking_add')]"
@@ -350,6 +462,10 @@
  "te_budget_chart_source_expense_covert_tt": {
   "en": "#b Covert Actions#!\\nWeekly amount: @money![TopScope.ScriptValue('te_budget_expense_covert')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_covert_add')]",
   "ko": "#b 비밀 공작#!\\n주간 금액: @money![TopScope.ScriptValue('te_budget_expense_covert')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_covert_add')]"
+ },
+ "te_budget_chart_source_expense_culture": {
+  "en": "Cultural Hegemony",
+  "ko": "문화 패권"
  },
  "te_budget_chart_source_expense_culture_tt": {
   "en": "#b Cultural Hegemony#!\\nWeekly amount: @money![TopScope.ScriptValue('te_budget_expense_culture')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_culture_add')]",
@@ -411,6 +527,10 @@
   "en": "#b Privileges#!\\nWeekly amount: @money![TopScope.ScriptValue('te_budget_expense_privileges')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_privileges_add')]",
   "ko": "#b 특권#!\\n주간 금액: @money![TopScope.ScriptValue('te_budget_expense_privileges')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_privileges_add')]"
  },
+ "te_budget_chart_source_expense_space": {
+  "en": "Space Race",
+  "ko": "우주 경쟁"
+ },
  "te_budget_chart_source_expense_space_tt": {
   "en": "#b Space Race#!\\nWeekly amount: @money![TopScope.ScriptValue('te_budget_expense_space')|D]\\nSpace Program: @money![TopScope.ScriptValue('te_budget_space_program_cost')|D]\\nThe Space Program's wages and input goods, moved here from Other Civil Buildings.\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_space_add')]",
   "ko": "#b 우주 경쟁#!\\n주간 금액: @money![TopScope.ScriptValue('te_budget_expense_space')|D]\\n우주 계획: @money![TopScope.ScriptValue('te_budget_space_program_cost')|D]\\n우주 계획의 임금과 투입 상품으로, 기타 민간 건물에서 이곳으로 옮겼습니다.\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_space_add')]"
@@ -446,6 +566,14 @@
  "te_budget_chart_source_income_tax_code_tt": {
   "en": "#b Spectrum Auctions#!\\nWeekly amount: @money![TopScope.ScriptValue('te_budget_income_tax_code')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_income_tax_code_add')]",
   "ko": "#b 주파수 경매#!\\n주간 금액: @money![TopScope.ScriptValue('te_budget_income_tax_code')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_income_tax_code_add')]"
+ },
+ "te_budget_chart_source_income_un": {
+  "en": "United Nations",
+  "ko": "국제 연합"
+ },
+ "te_budget_chart_source_income_un_tt": {
+  "en": "#b United Nations#!\\nWeekly amount: @money![TopScope.ScriptValue('te_budget_income_un')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_income_un_add')]",
+  "ko": "#b 국제 연합#!\\n주간 금액: @money![TopScope.ScriptValue('te_budget_income_un')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_income_un_add')]"
  },
  "te_budget_chart_source_income_war_tax": {
   "en": "War Profit Tax",

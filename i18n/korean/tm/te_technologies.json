@@ -3,705 +3,1413 @@
   "en": "Intercontinental Ballistic Missiles",
   "ko": "대륙간 탄도 미사일"
  },
+ "ICBMs_desc": {
+  "en": "What's the point of having the most powerful weapons in the world if you can't use them on anyone you want? By mounting our most devastating creations on top of rockets, no corner of the globe is safe from our righteous fury.",
+  "ko": "세계에서 가장 강력한 무기를 가지고 있어도 원하는 상대에게 쓸 수 없다면 무슨 소용이 있겠습니까? 가장 파괴적인 창조물을 로켓에 실으면, 지구 어느 구석도 우리의 의로운 분노를 피할 수 없습니다."
+ },
  "LGBTQ_rights_movement": {
   "en": "LGBTQ+ Rights Movement",
   "ko": "LGBTQ+ 권리 운동"
+ },
+ "LGBTQ_rights_movement_desc": {
+  "en": "A social movement advocating for the rights and acceptance of individuals with diverse sexual orientations and gender identities, challenging traditional norms and pushing for legal and social reform.",
+  "ko": "다양한 성적 지향과 성 정체성을 가진 사람들의 권리와 수용을 옹호하며, 전통적 규범에 도전하고 법적, 사회적 개혁을 촉구하는 사회 운동입니다."
  },
  "abyssal_plain_mining": {
   "en": "Abyssal Plain Mining",
   "ko": "심해저 평원 채굴"
  },
+ "abyssal_plain_mining_desc": {
+  "en": "By mining the deep ocean floor, we can access valuable minerals and resources that are otherwise out of reach. This could be a game-changer for industries like electronics and renewable energy.",
+  "ko": "심해저를 채굴하면 그 밖에는 손이 닿지 않는 귀중한 광물과 자원을 얻을 수 있습니다. 전자 산업과 재생 에너지 같은 산업의 판도를 바꿀 수도 있습니다."
+ },
  "additive_manufacturing": {
   "en": "Additive Manufacturing",
   "ko": "적층 제조"
+ },
+ "additive_manufacturing_desc": {
+  "en": "Also known as 3D printing, this process builds objects layer-by-layer. Now we can create complex and customized items on demand, transforming everything from healthcare to making trinkets for the home.",
+  "ko": "3D 프린팅이라고도 하는 이 공정은 물체를 층층이 쌓아 만듭니다. 이제 복잡한 맞춤형 물건을 주문에 따라 만들 수 있어, 의료부터 집 안의 장식품 제작까지 모든 것이 달라집니다."
  },
  "advanced_agricultural_statistics": {
   "en": "Advanced Agricultural Statistics",
   "ko": "고급 농업 통계"
  },
+ "advanced_agricultural_statistics_desc": {
+  "en": "By applying modern statistical methods to farming, we can make agriculture more efficient. This means bigger harvests and fatter livestock, all thanks to the magic of numbers.",
+  "ko": "현대 통계 기법을 농업에 적용하면 농업의 효율을 높일 수 있습니다. 숫자의 마법 덕분에 수확은 늘고 가축은 살찝니다."
+ },
  "advanced_assembly_lines": {
   "en": "Advanced Assembly Lines",
   "ko": "고급 조립 공정"
+ },
+ "advanced_assembly_lines_desc": {
+  "en": "Further refining the assembly line with modular components and just-in-time production makes our factories even more efficient. We can now produce a wider variety of goods at lower costs, which is good for the economy, I suppose.",
+  "ko": "모듈식 부품과 적시 생산으로 조립 공정을 더욱 다듬으면 공장의 효율이 한층 높아집니다. 이제 더 다양한 상품을 더 낮은 비용으로 생산할 수 있으니, 경제에는 좋은 일이겠지요."
  },
  "advanced_body_armor": {
   "en": "Advanced Body Armor",
   "ko": "첨단 방탄복"
  },
+ "advanced_body_armor_desc": {
+  "en": "With new materials like lightweight composites and even exoskeletons, our soldiers are better protected and more mobile. This should improve their chances of surviving the unpleasantness of combat.",
+  "ko": "경량 복합 소재와 외골격 같은 새 소재 덕분에 병사들은 더 잘 보호되고 더 기동성 있게 움직입니다. 전투의 불쾌함에서 살아남을 가능성도 높아질 것입니다."
+ },
  "advanced_fission": {
   "en": "Advanced Fission",
   "ko": "첨단 핵분열"
+ },
+ "advanced_fission_desc": {
+  "en": "Molten-salt and thorium reactors run hotter, waste less of their fuel and cannot melt down the way the old light-water designs could. Our existing nuclear plants can be rebuilt around them for far more power from every level, if we can find the specialized alloys to keep the salt from eating through the pipes.",
+  "ko": "용융염 원자로와 토륨 원자로는 더 높은 온도로 가동되고, 연료 낭비가 적으며, 옛 경수로 설계처럼 노심이 녹아내릴 수 없습니다. 염이 배관을 부식시키지 않게 할 특수 합금만 구할 수 있다면, 기존 원자력 발전소를 이 원자로를 중심으로 개조해 레벨당 훨씬 많은 전력을 얻을 수 있습니다."
  },
  "advanced_materials_armor": {
   "en": "Advanced Materials Armor",
   "ko": "첨단 소재 장갑"
  },
+ "advanced_materials_armor_desc": {
+  "en": "The use of advanced materials like Composite and Reactive Armor makes our military vehicles tougher. Hopefully, this will keep them from blowing up so easily.",
+  "ko": "복합 장갑과 반응 장갑 같은 첨단 소재를 사용하면 군용 차량이 더 튼튼해집니다. 부디 그렇게 쉽게 폭발하지 않기를 바랍니다."
+ },
  "advanced_military_aircraft": {
   "en": "Advanced Military Aircraft",
   "ko": "첨단 군용기"
+ },
+ "advanced_military_aircraft_desc": {
+  "en": "The latest military aircraft are faster, can fly farther, and carry more firepower. This makes them much better at the business of aerial combat and spying.",
+  "ko": "최신 군용기는 더 빠르고, 더 멀리 날며, 더 많은 화력을 갖춥니다. 덕분에 공중전과 정찰이라는 일에 훨씬 능숙합니다."
  },
  "advanced_nanofabrication": {
   "en": "Advanced Nanofabrication",
   "ko": "첨단 나노 제조"
  },
+ "advanced_nanofabrication_desc": {
+  "en": "We can now create incredibly small and precise structures. This level of control at the nanoscale is set to revolutionize everything from electronics to medicine.",
+  "ko": "이제 믿기 어려울 만큼 작고 정밀한 구조물을 만들 수 있습니다. 나노 규모의 이런 제어 능력은 전자부터 의학까지 모든 것을 혁신할 것입니다."
+ },
  "advanced_structural_engineering": {
   "en": "Advanced Structural Engineering",
   "ko": "첨단 구조 공학"
+ },
+ "advanced_structural_engineering_desc": {
+  "en": "By combining high-strength composites, new welding techniques, and tougher concrete, we can build things that are lighter, stronger, and last longer. A boon for all industries, really.",
+  "ko": "고강도 복합 소재, 새로운 용접 기술, 더 단단한 콘크리트를 결합하면 더 가볍고 튼튼하며 오래가는 것을 지을 수 있습니다. 모든 산업에 큰 도움이 됩니다."
  },
  "advanced_submarine_technology": {
   "en": "Advanced Submarine Technology",
   "ko": "첨단 잠수함 기술"
  },
+ "advanced_submarine_technology_desc": {
+  "en": "Thanks to things like nuclear power, our new submarines can go farther, faster, and are much harder to detect. A useful tool for sneaking around underwater.",
+  "ko": "원자력 같은 기술 덕분에 새 잠수함은 더 멀리, 더 빠르게 항해하고 탐지하기가 훨씬 어렵습니다. 바닷속에서 몰래 움직이기에 유용한 도구입니다."
+ },
  "advanced_workflow_optimization": {
   "en": "Advanced Workflow Optimization",
   "ko": "고급 업무 흐름 최적화"
+ },
+ "advanced_workflow_optimization_desc": {
+  "en": "Using the latest technology and data analysis, we can make our business processes more streamlined and automated. This cuts down on waste and should, in theory, make everyone more productive.",
+  "ko": "최신 기술과 데이터 분석을 활용하면 업무 절차를 더 간소화하고 자동화할 수 있습니다. 낭비가 줄고, 이론상 모두가 더 생산적이 됩니다."
  },
  "ai_agents": {
   "en": "AI Agents",
   "ko": "AI 에이전트"
  },
+ "ai_agents_desc": {
+  "en": "Software that doesn't just answer questions but gets things done: it plans the steps, uses the tools, checks its own work and comes back when the job is finished. Whole departments now supervise agents instead of doing the work themselves, and some are finding there is little left to supervise.",
+  "ko": "질문에 답하는 데 그치지 않고 일을 해내는 소프트웨어입니다. 단계를 계획하고, 도구를 사용하고, 스스로 결과를 점검하며, 일이 끝나면 돌아와 보고합니다. 이제 부서 전체가 직접 일하는 대신 에이전트를 감독하며, 감독할 일조차 별로 남지 않았다는 것을 깨닫는 부서도 있습니다."
+ },
  "ai_tutors": {
   "en": "AI Tutors",
   "ko": "AI 개인 교사"
+ },
+ "ai_tutors_desc": {
+  "en": "Every child gets a tutor of their own: endlessly patient, awake at midnight before the exam, and able to explain fractions a fourth way when the first three failed. Adults use them too, to learn a new trade in months rather than years. Whoever writes what the tutors teach now has the ear of a whole generation, and not everyone who wants that job is a teacher.",
+  "ko": "모든 아이에게 자신만의 가정교사가 생깁니다. 끝없이 인내하고, 시험 전날 자정에도 깨어 있으며, 분수를 세 번 설명해도 안 통하면 네 번째 방식으로 설명합니다. 어른들도 이를 이용해 몇 년이 아니라 몇 달 만에 새 직업을 배웁니다. 이 가정교사들이 가르칠 내용을 쓰는 사람은 이제 한 세대 전체의 귀를 쥐게 되며, 그 일을 원하는 사람 모두가 교사인 것은 아닙니다."
  },
  "aluminum_mass_production": {
   "en": "Aluminum Mass Production",
   "ko": "알루미늄 대량 생산"
  },
+ "aluminum_mass_production_desc": {
+  "en": "We've figured out how to make aluminum on a large scale. This lightweight metal is useful in all sorts of industries, so expect to see it everywhere.",
+  "ko": "알루미늄을 대량으로 만드는 방법을 알아냈습니다. 이 가벼운 금속은 온갖 산업에 쓸모가 있으니 곳곳에서 보게 될 것입니다."
+ },
  "aneutronic_fusion": {
   "en": "Aneutronic Fusion",
   "ko": "무중성자 핵융합"
+ },
+ "aneutronic_fusion_desc": {
+  "en": "Fusing protons with boron releases its energy as charged particles instead of neutrons, so the current can be drawn straight from the plasma with no boiler and no turbine. The reactors barely irradiate their own walls and leave no radioactive waste behind, though the fuel has to burn at temperatures that make an ordinary fusion plant look lukewarm.",
+  "ko": "양성자와 붕소를 융합하면 중성자 대신 대전 입자로 에너지가 방출되므로, 보일러나 터빈 없이 플라스마에서 직접 전류를 뽑아낼 수 있습니다. 원자로는 자기 벽에 거의 방사선을 쪼이지 않고 방사성 폐기물도 남기지 않습니다. 다만 연료를 태우려면 보통의 핵융합 발전소가 미지근해 보일 만큼 높은 온도가 필요합니다."
  },
  "animation": {
   "en": "Animation",
   "ko": "애니메이션"
  },
+ "animation_desc": {
+  "en": "By making drawings appear to move, we've created a new form of entertainment. It's a popular way to tell stories and express artistic ideas, for better or worse.",
+  "ko": "그림이 움직이는 것처럼 보이게 함으로써 새로운 형태의 오락을 만들어 냈습니다. 좋든 나쁘든, 이야기를 전하고 예술적 발상을 표현하는 인기 있는 방법입니다."
+ },
  "anti_sub_warfare": {
   "en": "Anti-Submarine Warfare",
   "ko": "대잠전"
+ },
+ "anti_sub_warfare_desc": {
+  "en": "With better sonar and torpedoes that can find their own way, we've gotten much better at hunting down enemy submarines. Our waters are now a little safer.",
+  "ko": "더 나은 음파 탐지기와 스스로 목표를 찾아가는 어뢰 덕분에 적 잠수함을 훨씬 잘 사냥하게 되었습니다. 이제 우리 바다가 조금 더 안전합니다."
  },
  "anti_war_movement": {
   "en": "Anti-War Movement",
   "ko": "반전 운동"
  },
+ "anti_war_movement_desc": {
+  "en": "It turns out that not everyone is a fan of war. These movements have a knack for shaping public opinion and can sometimes even force politicians to reconsider their military adventures.",
+  "ko": "알고 보니 모두가 전쟁을 좋아하는 것은 아니었습니다. 이 운동들은 여론을 움직이는 재주가 있으며, 때로는 정치인들이 군사적 모험을 다시 생각하게 만들기도 합니다."
+ },
  "antibiotic_mass_production": {
   "en": "Antibiotic Mass Production",
   "ko": "항생제 대량 생산"
+ },
+ "antibiotic_mass_production_desc": {
+  "en": "Now that we can produce antibiotics in large quantities, bacterial infections are no longer a death sentence. This has done wonders for public health and makes surgery a bit less of a gamble.",
+  "ko": "항생제를 대량으로 생산할 수 있게 되면서 세균 감염은 더 이상 사형 선고가 아닙니다. 공중 보건에 놀라운 효과를 냈고, 수술도 도박에 덜 가까워졌습니다."
  },
  "antimatter_production": {
   "en": "Antimatter Production",
   "ko": "반물질 생산"
  },
+ "antimatter_production_desc": {
+  "en": "We can now create antimatter on a large scale, a fuel source with an incredible energy density. This unlocks unprecedented power for our spacecraft and military hardware, revolutionizing how we operate.",
+  "ko": "이제 믿기 어려운 에너지 밀도를 지닌 연료인 반물질을 대규모로 만들 수 있습니다. 이는 우주선과 군사 장비에 전례 없는 동력을 열어 주며, 우리의 운용 방식을 혁신합니다."
+ },
  "art_deco_architecture": {
   "en": "Art Deco Architecture",
   "ko": "아르 데코 건축"
+ },
+ "art_deco_architecture_desc": {
+  "en": "A style defined by bold geometric shapes and lavish details. It's often used to show off wealth and [concept_prestige], making our cities look a bit more glamorous.",
+  "ko": "대담한 기하학적 형태와 화려한 장식이 특징인 양식입니다. 부와 [concept_prestige]을 과시하는 데 자주 쓰이며, 도시를 조금 더 화려해 보이게 합니다."
  },
  "artificial_intelligence": {
   "en": "Artificial General Intelligence",
   "ko": "범용 인공지능"
  },
+ "artificial_intelligence_desc": {
+  "en": "We're creating machines that can think and reason like humans. While this could transform industries from healthcare to finance, it does raise some rather tricky questions about our new creations.",
+  "ko": "우리는 사람처럼 생각하고 추론하는 기계를 만들고 있습니다. 이는 의료부터 금융까지 산업을 바꿔 놓을 수 있지만, 우리의 새 창조물에 대해 꽤 까다로운 질문도 던집니다."
+ },
  "asteroid_mining": {
   "en": "Asteroid Mining",
   "ko": "소행성 채굴"
+ },
+ "asteroid_mining_desc": {
+  "en": "Why limit ourselves to the resources on Earth? By mining asteroids, we could find valuable metals and minerals, fuel our space missions, and maybe even get rich in the process.",
+  "ko": "왜 지구의 자원에만 만족해야 합니까? 소행성을 채굴하면 귀중한 금속과 광물을 찾고, 우주 임무에 연료를 대며, 어쩌면 그 과정에서 부자가 될 수도 있습니다."
  },
  "augmented_reality_warfare": {
   "en": "Augmented Reality Warfare",
   "ko": "증강 현실전"
  },
+ "augmented_reality_warfare_desc": {
+  "en": "By overlaying digital information onto a soldier's view of the world, we can give them better situational awareness and targeting. It's a whole new way to experience the battlefield.",
+  "ko": "병사의 시야에 디지털 정보를 겹쳐 보여 주면 상황 인식과 조준 능력을 높일 수 있습니다. 전장을 경험하는 완전히 새로운 방식입니다."
+ },
  "automated_surveillance": {
   "en": "Automated Surveillance",
   "ko": "자동 감시"
+ },
+ "automated_surveillance_desc": {
+  "en": "With ground sensors and aerial drones, we can keep an eye on things without having to send people out. This makes our military operations more effective, if a bit intrusive.",
+  "ko": "지상 감지기와 무인 정찰기를 이용하면 사람을 보내지 않고도 상황을 감시할 수 있습니다. 조금 사생활을 침해하긴 해도 군사 작전의 효율을 높여 줍니다."
  },
  "autonomous_vehicles": {
   "en": "Autonomous Vehicles",
   "ko": "자율 주행 차량"
  },
+ "autonomous_vehicles_desc": {
+  "en": "Vehicles that can drive themselves are no longer a fantasy. They could revolutionize transportation, make our roads safer, and perhaps even put an end to traffic jams.",
+  "ko": "스스로 운전하는 차량은 더 이상 공상이 아닙니다. 교통을 혁신하고, 도로를 더 안전하게 만들며, 어쩌면 교통 체증마저 끝낼 수 있습니다."
+ },
  "autonomous_weapons": {
   "en": "Autonomous Weapons",
   "ko": "자율 무기"
+ },
+ "autonomous_weapons_desc": {
+  "en": "Machines that find, select and engage their targets without waiting for a human to approve each shot. They react faster than any soldier and never tire, and the debate over who answers for their mistakes has not slowed their spread.",
+  "ko": "인간의 발사 승인을 기다리지 않고 목표를 찾고, 선택하고, 교전하는 기계입니다. 어떤 병사보다 빠르게 반응하고 지치지 않으며, 그 실수에 누가 책임지느냐는 논쟁도 확산을 늦추지 못했습니다."
  },
  "barcodes_and_scanners": {
   "en": "Barcodes and Scanners",
   "ko": "바코드와 스캐너"
  },
+ "barcodes_and_scanners_desc": {
+  "en": "Those little black and white lines have changed the face of retail and logistics. Now we can track products and sales with a simple scan, making everything much more efficient.",
+  "ko": "작은 흑백의 선들이 소매업과 물류의 모습을 바꿨습니다. 이제 간단한 스캔 한 번으로 상품과 판매를 추적해, 모든 일이 훨씬 효율적이 됩니다."
+ },
  "bergius_process": {
   "en": "Bergius Process",
   "ko": "베르기우스법"
+ },
+ "bergius_process_desc": {
+  "en": "By hydrogenating coal at high temperatures and pressures, we can create synthetic fuel. A useful trick to have up our sleeve when oil is scarce.",
+  "ko": "석탄을 고온 고압에서 수소화하면 합성 연료를 만들 수 있습니다. 석유가 부족할 때를 위해 비장의 수로 두면 유용한 기술입니다."
  },
  "bioenhanced_soldiers": {
   "en": "Bioenhanced Soldiers",
   "ko": "생체 강화 병사"
  },
+ "bioenhanced_soldiers_desc": {
+  "en": "Through biotechnology and genetic engineering, we can make our soldiers stronger and smarter. This does, however, open up a rather unsettling debate about the limits of human augmentation.",
+  "ko": "생명 공학과 유전 공학을 통해 병사를 더 강하고 영리하게 만들 수 있습니다. 다만 인간 증강의 한계를 두고 다소 불편한 논쟁이 벌어집니다."
+ },
  "biohacking_and_human_augmentation": {
   "en": "Human Augmentation",
   "ko": "인간 증강"
+ },
+ "biohacking_and_human_augmentation_desc": {
+  "en": "From gene editing to neuroprosthetics, we're pushing the boundaries of what it means to be human. This raises all sorts of ethical questions about who gets to be augmented and what we're becoming.",
+  "ko": "유전자 편집부터 신경 보철까지, 우리는 인간이라는 것의 경계를 넓히고 있습니다. 누가 증강될 수 있으며 우리가 무엇이 되어 가는가 하는 온갖 윤리적 질문이 뒤따릅니다."
  },
  "biological_immortality": {
   "en": "Biological Immortality",
   "ko": "생물학적 불멸"
  },
+ "biological_immortality_desc": {
+  "en": "The idea of living forever is no longer just a dream. Through advancements in medicine and genetic engineering, we might just be able to cheat death itself.",
+  "ko": "영원히 산다는 생각은 더 이상 한낱 꿈이 아닙니다. 의학과 유전 공학의 발전을 통해 어쩌면 죽음마저 속일 수 있을지 모릅니다."
+ },
  "biotechnology": {
   "en": "Biotechnology",
   "ko": "생명공학"
+ },
+ "biotechnology_desc": {
+  "en": "With technologies like CRISPR, we can now edit genes with incredible precision. This is leading to breakthroughs in agriculture, medicine, and who knows what else.",
+  "ko": "CRISPR 같은 기술로 이제 놀라운 정밀도로 유전자를 편집할 수 있습니다. 농업과 의학, 그 밖의 알 수 없는 분야에서 돌파구가 열리고 있습니다."
  },
  "bombing_aircraft": {
   "en": "Bombing Aircraft",
   "ko": "폭격기"
  },
+ "bombing_aircraft_desc": {
+  "en": "These aircraft have changed the face of warfare. Now we can drop bombs on enemy targets and [concept_infrastructure] from a great distance, which is a very effective way to make a point.",
+  "ko": "이 항공기는 전쟁의 모습을 바꿨습니다. 이제 먼 거리에서 적의 목표와 [concept_infrastructure]에 폭탄을 떨어뜨릴 수 있으며, 이는 의사를 전달하는 매우 효과적인 방법입니다."
+ },
  "brain_computer_interfaces": {
   "en": "Brain-Computer Interfaces",
   "ko": "뇌-컴퓨터 인터페이스"
+ },
+ "brain_computer_interfaces_desc": {
+  "en": "We can now connect human brains directly to computers. This opens up amazing new possibilities for medicine, communication, and even enhancing our own abilities.",
+  "ko": "이제 인간의 뇌를 컴퓨터에 직접 연결할 수 있습니다. 의학과 의사소통, 나아가 우리 자신의 능력 향상에 놀라운 새 가능성이 열립니다."
  },
  "carbon_capture_and_storage": {
   "en": "Carbon Capture and Storage",
   "ko": "탄소 포집 및 저장"
  },
+ "carbon_capture_and_storage_desc": {
+  "en": "We can now catch the carbon dioxide in the flues of power plants, steelworks and other factories that burn coal and oil, compress it, and pump it into depleted oil fields and deep rock, where it stays. Machines with fans and chemical filters can also draw it straight out of the open air, though every ton taken that way costs far more power than catching it at the chimney.",
+  "ko": "이제 발전소, 제철소, 그 밖에 석탄과 석유를 태우는 공장의 배기가스에서 이산화탄소를 붙잡아 압축한 뒤, 고갈된 유전과 깊은 암반에 주입해 가둘 수 있습니다. 팬과 화학 필터를 갖춘 기계로 대기에서 직접 빨아들일 수도 있지만, 그렇게 거두는 1톤마다 굴뚝에서 붙잡는 것보다 훨씬 많은 전력이 듭니다."
+ },
  "cellular_networks": {
   "en": "Cellular Networks",
   "ko": "이동 통신망"
+ },
+ "cellular_networks_desc": {
+  "en": "The rise of cellular networks has meant we can now make phone calls from almost anywhere. This has changed the way we live and do business, for better or worse.",
+  "ko": "이동 통신망의 등장으로 이제 거의 어디서나 전화를 걸 수 있게 되었습니다. 좋든 나쁘든, 우리의 생활 방식과 사업 방식이 달라졌습니다."
  },
  "cislunar_infrastructure": {
   "en": "Cislunar Infrastructure",
   "ko": "지구-달 권역 기반 시설"
  },
+ "cislunar_infrastructure_desc": {
+  "en": "Relay satellites, orbital stations and landers that fly again and again turn the space between the Earth and the Moon into a working neighborhood. With them, settling other worlds becomes a question of cost rather than of daring.",
+  "ko": "중계 위성, 궤도 정거장, 몇 번이고 다시 날 수 있는 착륙선이 지구와 달 사이의 공간을 일상적인 생활권으로 만듭니다. 이를 갖추면 다른 천체에 정착하는 일은 용기가 아니라 비용의 문제가 됩니다."
+ },
  "civil_rights_movement": {
   "en": "Civil Rights Movement",
   "ko": "민권 운동"
+ },
+ "civil_rights_movement_desc": {
+  "en": "A movement aimed at ending racial segregation and [concept_discrimination]. It has fought for equal rights and opportunities for all, shaking the very foundations of society.",
+  "ko": "인종 분리와 [concept_discrimination]의 종식을 목표로 하는 운동입니다. 모두를 위한 평등한 권리와 기회를 위해 싸우며 사회의 근간을 흔들어 왔습니다."
  },
  "clean_energy_technologies": {
   "en": "Clean Energy Technologies",
   "ko": "청정에너지 기술"
  },
+ "clean_energy_technologies_desc": {
+  "en": "With solar panels and wind turbines, we can generate electricity without burning fossil fuels. This should help reduce our impact on the environment, assuming we can build enough of them.",
+  "ko": "태양광 패널과 풍력 터빈으로 화석 연료를 태우지 않고 전기를 만들 수 있습니다. 충분히 지을 수만 있다면 환경에 미치는 영향을 줄이는 데 도움이 될 것입니다."
+ },
  "cloud_computing": {
   "en": "Cloud Computing",
   "ko": "클라우드 컴퓨팅"
+ },
+ "cloud_computing_desc": {
+  "en": "By delivering computing services over the internet, we can now store and process data on a massive scale. It's a flexible and powerful tool for businesses and individuals alike.",
+  "ko": "인터넷을 통해 컴퓨팅 서비스를 제공함으로써 이제 데이터를 대규모로 저장하고 처리할 수 있습니다. 기업과 개인 모두에게 유연하고 강력한 도구입니다."
  },
  "combined_arms": {
   "en": "Combined Arms",
   "ko": "제병 협동"
  },
+ "combined_arms_desc": {
+  "en": "Our infantry, artillery and armor have trained to fight their own battles. Planned as one force, each covers the others' weaknesses: the guns lift their fire just ahead of the advancing infantry, the tanks drive through the gaps the infantry opens, and the infantry follows to hold the ground.",
+  "ko": "우리의 보병, 포병, 기갑은 각자의 전투를 치르도록 훈련받아 왔습니다. 하나의 전력으로 계획하면 각 병과가 서로의 약점을 메웁니다. 포병은 전진하는 보병 바로 앞으로 사격을 옮기고, 전차는 보병이 연 틈을 돌파하며, 보병은 뒤따라 진지를 확보합니다."
+ },
  "commercial_aviation": {
   "en": "Commercial Aviation",
   "ko": "상업 항공"
+ },
+ "commercial_aviation_desc": {
+  "en": "The widespread use of airplanes for travel and cargo has made the world a much smaller place. Now we can get to the other side of the globe in a matter of hours, for a price.",
+  "ko": "여행과 화물 운송에 비행기가 널리 쓰이면서 세계는 훨씬 좁아졌습니다. 이제 값만 치르면 몇 시간 만에 지구 반대편에 갈 수 있습니다."
  },
  "compact_fusion_reactors": {
   "en": "Compact Fusion Reactors",
   "ko": "소형 핵융합로"
  },
+ "compact_fusion_reactors_desc": {
+  "en": "These smaller, more efficient fusion reactors could be a game-changer. They promise to provide clean, cheap energy, if we can ever get them to work properly.",
+  "ko": "더 작고 효율적인 이 핵융합로는 판도를 바꿀 수 있습니다. 제대로 작동하게만 만들 수 있다면 깨끗하고 값싼 에너지를 약속합니다."
+ },
  "computer_aided_design": {
   "en": "Computer-Aided Design",
   "ko": "컴퓨터 지원 설계"
+ },
+ "computer_aided_design_desc": {
+  "en": "CAD has revolutionized engineering and manufacturing. Now we can create more complex and accurate designs, all with the help of a computer.",
+  "ko": "CAD는 공학과 제조업을 혁신했습니다. 이제 컴퓨터의 도움으로 더 복잡하고 정확한 설계를 만들 수 있습니다."
  },
  "computer_networks": {
   "en": "Computer Networks",
   "ko": "컴퓨터 네트워크"
  },
+ "computer_networks_desc": {
+  "en": "By connecting computers together, we can share data and resources. This simple idea laid the groundwork for the modern internet and all that comes with it.",
+  "ko": "컴퓨터를 서로 연결하면 데이터와 자원을 공유할 수 있습니다. 이 단순한 발상이 현대의 인터넷과 그에 따르는 모든 것의 기반을 닦았습니다."
+ },
  "computing_machines": {
   "en": "Computing Machines",
   "ko": "계산 기계"
+ },
+ "computing_machines_desc": {
+  "en": "Early computers and calculating devices have changed the way we process information. They've automated all sorts of tasks and led to huge advancements in many fields.",
+  "ko": "초기의 컴퓨터와 계산 장치는 정보를 처리하는 방식을 바꿨습니다. 온갖 작업을 자동화하고 여러 분야에서 큰 발전을 이끌었습니다."
  },
  "consumer_credit": {
   "en": "Consumer Credit",
   "ko": "소비자 신용"
  },
+ "consumer_credit_desc": {
+  "en": "A system that lets people buy things they can't afford. It's great for the economy, as long as everyone remembers to pay their bills.",
+  "ko": "살 여력이 없는 물건을 살 수 있게 해 주는 제도입니다. 모두가 청구서를 갚는 것만 잊지 않으면 경제에 아주 좋습니다."
+ },
  "containerization": {
   "en": "Containerization",
   "ko": "컨테이너화"
+ },
+ "containerization_desc": {
+  "en": "The simple act of putting goods in standardized containers has revolutionized global trade. Now we can move things around the world much more efficiently and cheaply.",
+  "ko": "상품을 규격화한 컨테이너에 담는 단순한 행위가 세계 무역을 혁신했습니다. 이제 세계 곳곳으로 물건을 훨씬 효율적이고 저렴하게 옮길 수 있습니다."
  },
  "contraceptive_pill": {
   "en": "Contraceptive Pill",
   "ko": "경구 피임약"
  },
+ "contraceptive_pill_desc": {
+  "en": "This little pill has had a huge impact on society. By giving women more control over their fertility, it has played a key role in family planning and women's liberation.",
+  "ko": "이 작은 알약은 사회에 막대한 영향을 미쳤습니다. 여성이 자신의 출산을 더 잘 통제할 수 있게 하여, 가족 계획과 여성 해방에 핵심적인 역할을 했습니다."
+ },
  "cryptography": {
   "en": "Cryptography",
   "ko": "암호학"
+ },
+ "cryptography_desc": {
+  "en": "The art of writing and solving codes. It's a crucial tool for keeping our communications secret and for breaking into the enemy's.",
+  "ko": "암호를 만들고 푸는 기술입니다. 우리의 통신을 비밀로 지키고 적의 통신을 뚫는 데 필수적인 도구입니다."
  },
  "cyber_warfare": {
   "en": "Cyber Warfare",
   "ko": "사이버전"
  },
+ "cyber_warfare_desc": {
+  "en": "As our world becomes more digital, so does warfare. We're now developing the tools to attack and defend in cyberspace, a new and invisible battlefield.",
+  "ko": "세상이 디지털화되면서 전쟁도 그렇게 되었습니다. 우리는 이제 보이지 않는 새 전장인 사이버 공간에서 공격하고 방어하는 도구를 개발하고 있습니다."
+ },
  "cybersecurity": {
   "en": "Cybersecurity",
   "ko": "사이버 보안"
+ },
+ "cybersecurity_desc": {
+  "en": "With our increasing reliance on digital technologies, we need new ways to protect ourselves from new threats. Cybersecurity is all about keeping our information and systems safe.",
+  "ko": "디지털 기술에 대한 의존이 커지면서 새로운 위협에서 스스로를 지킬 새 방법이 필요합니다. 사이버 보안은 정보와 시스템을 안전하게 지키는 일입니다."
  },
  "decline_of_organized_religion": {
   "en": "Decline of Organized Religion",
   "ko": "제도 종교의 쇠퇴"
  },
+ "decline_of_organized_religion_desc": {
+  "en": "It seems that fewer people are finding solace in organized religion these days. This trend towards secularism is changing our social norms, values, and even how we see ourselves.",
+  "ko": "요즘은 조직화된 종교에서 위안을 찾는 사람이 줄어드는 듯합니다. 이러한 세속화 경향은 사회 규범과 가치관, 심지어 우리가 자신을 보는 방식까지 바꾸고 있습니다."
+ },
+ "decolonization_desc": {
+  "en": "The dismantling of colonial empires has led to the birth of new nations and a redrawing of the world map. A messy but necessary process of change.",
+  "ko": "식민 제국의 해체는 새로운 국가들의 탄생과 세계 지도의 재편으로 이어졌습니다. 혼란스럽지만 꼭 필요한 변화의 과정입니다."
+ },
  "digital_education": {
   "en": "Digital Education",
   "ko": "디지털 교육"
+ },
+ "digital_education_desc": {
+  "en": "With online learning and multimedia resources, education is going digital. This could make learning more accessible and collaborative, if you have a good internet connection.",
+  "ko": "온라인 학습과 멀티미디어 자료 덕분에 교육이 디지털화되고 있습니다. 인터넷 연결만 좋다면 학습에 더 쉽게 접근하고 협력할 수 있습니다."
  },
  "digital_entertainment": {
   "en": "Digital Entertainment",
   "ko": "디지털 오락"
  },
+ "digital_entertainment_desc": {
+  "en": "From video games to streaming services, digital entertainment is reshaping how we spend our leisure time. There are now more ways than ever to be entertained, or distracted.",
+  "ko": "비디오 게임부터 스트리밍 서비스까지, 디지털 오락은 여가를 보내는 방식을 바꾸고 있습니다. 이제 즐기거나 한눈팔 방법이 그 어느 때보다 많습니다."
+ },
  "digital_telecommunications": {
   "en": "Digital Telecommunications",
   "ko": "디지털 통신"
+ },
+ "digital_telecommunications_desc": {
+  "en": "The switch from analog to digital has made our communication systems much more efficient and versatile. Now we can enjoy clearer calls and faster data, most of the time.",
+  "ko": "아날로그에서 디지털로의 전환은 통신 체계를 훨씬 효율적이고 다재다능하게 만들었습니다. 이제 대부분의 경우 더 또렷한 통화와 더 빠른 데이터를 누릴 수 있습니다."
  },
  "directed_energy_defenses": {
   "en": "Directed Energy Defenses",
   "ko": "지향성 에너지 방어"
  },
+ "directed_energy_defenses_desc": {
+  "en": "By using high-energy lasers, we can now shoot down incoming missiles and drones. It's a futuristic way to defend ourselves, and it looks impressive too.",
+  "ko": "고에너지 레이저로 이제 날아오는 미사일과 무인기를 격추할 수 있습니다. 스스로를 지키는 미래적인 방법이며, 보기에도 인상적입니다."
+ },
  "directed_energy_weapons": {
   "en": "Directed Energy Weapons",
   "ko": "지향성 에너지 무기"
+ },
+ "directed_energy_weapons_desc": {
+  "en": "We can now use high-energy lasers and microwaves as weapons. They offer a new level of precision for targeting and neutralizing threats.",
+  "ko": "이제 고에너지 레이저와 마이크로파를 무기로 쓸 수 있습니다. 위협을 조준하고 무력화하는 데 새로운 수준의 정밀도를 제공합니다."
  },
  "e-commerce": {
   "en": "E-Commerce",
   "ko": "전자 상거래"
  },
+ "e-commerce_desc": {
+  "en": "Thanks to the internet, we can now buy and sell goods from anywhere in the world. It's a convenient way to shop, and a great way for businesses to reach new customers.",
+  "ko": "인터넷 덕분에 이제 세계 어디에서든 상품을 사고팔 수 있습니다. 편리한 쇼핑 방법이자, 기업이 새 고객에게 다가가는 훌륭한 방법입니다."
+ },
  "early_nanotechnology": {
   "en": "Early Nanotechnology",
   "ko": "초기 나노 기술"
+ },
+ "early_nanotechnology_desc": {
+  "en": "We're just beginning to manipulate materials at the atomic level. This early work in nanotechnology could lead to some incredible breakthroughs in the future.",
+  "ko": "우리는 이제 막 원자 수준에서 물질을 다루기 시작했습니다. 나노 기술의 이러한 초기 연구는 미래에 놀라운 돌파구로 이어질 수 있습니다."
  },
  "electric_vehicles": {
   "en": "Electric Vehicles",
   "ko": "전기 자동차"
  },
+ "electric_vehicles_desc": {
+  "en": "Battery-electric powertrains overtake internal combustion for passenger transport. Charging infrastructure, regenerative braking, and rare-earth supply chains reshape automotive manufacturing.",
+  "ko": "배터리 전기 동력 장치가 승객 수송에서 내연 기관을 앞지릅니다. 충전 시설, 회생 제동, 희토류 공급망이 자동차 제조업을 재편합니다."
+ },
  "electronic_warfare": {
   "en": "Electronic Warfare",
   "ko": "전자전"
+ },
+ "electronic_warfare_desc": {
+  "en": "By disrupting enemy communications and radar, we can gain a significant advantage in battle. Electronic warfare is a new and subtle way to fight.",
+  "ko": "적의 통신과 레이더를 교란하면 전투에서 큰 우위를 얻을 수 있습니다. 전자전은 새롭고 은밀한 싸움 방식입니다."
  },
  "environmental_movement": {
   "en": "Environmental Movement",
   "ko": "환경 운동"
  },
+ "environmental_movement_desc": {
+  "en": "A movement dedicated to protecting our planet. It raises awareness about ecological issues and pushes for more sustainable ways of living.",
+  "ko": "지구를 보호하는 데 전념하는 운동입니다. 생태 문제에 대한 인식을 높이고 더 지속 가능한 생활 방식을 촉구합니다."
+ },
  "fiber_optics": {
   "en": "Fiber Optics",
   "ko": "광섬유"
+ },
+ "fiber_optics_desc": {
+  "en": "By sending data as pulses of light through thin glass strands, we can have faster and more efficient communication networks. It's the backbone of our modern digital world.",
+  "ko": "가는 유리 섬유를 통해 빛의 펄스로 데이터를 보내면 더 빠르고 효율적인 통신망을 갖출 수 있습니다. 현대 디지털 세계의 근간입니다."
  },
  "fluorescent_lamps": {
   "en": "Fluorescent Lamps",
   "ko": "형광등"
  },
+ "fluorescent_lamps_desc": {
+  "en": "These new lamps are much more efficient than the old arc lamps. They've made electrical lighting more widespread, and our cities a lot brighter.",
+  "ko": "이 새 전등은 옛 아크등보다 훨씬 효율적입니다. 전기 조명이 더 널리 퍼졌고, 우리의 도시는 훨씬 밝아졌습니다."
+ },
  "fusion_batteries": {
   "en": "Microfusion Cells",
   "ko": "초소형 핵융합 전지"
+ },
+ "fusion_batteries_desc": {
+  "en": "Imagine a battery that never needs recharging, because it isn't a battery at all. Microfusion cells are fusion reactors made small and safe enough to sit where a battery once did, running our vehicles, motors and appliances for years on a sip of fuel.",
+  "ko": "충전이 필요 없는 배터리를 상상해 보십시오. 애초에 배터리가 아니기 때문입니다. 초소형 핵융합 전지는 배터리 자리에 들어갈 만큼 작고 안전하게 만든 핵융합로로, 소량의 연료로 차량과 모터, 가전제품을 몇 년이고 움직입니다."
  },
  "fusion_power": {
   "en": "Fusion Power",
   "ko": "핵융합 발전"
  },
+ "fusion_power_desc": {
+  "en": "If we can harness the power of nuclear fusion, we could have a nearly limitless source of clean energy. It's the holy grail of energy production, but it's not quite here yet.",
+  "ko": "핵융합의 힘을 다룰 수 있다면 거의 무한한 청정 에너지원을 얻을 수 있습니다. 에너지 생산의 성배이지만, 아직 완전히 손에 넣지는 못했습니다."
+ },
  "gene_splicing": {
   "en": "Gene Splicing",
   "ko": "유전자 접합"
+ },
+ "gene_splicing_desc": {
+  "en": "By cutting and pasting DNA, we can now manipulate the very building blocks of life. This has opened up new possibilities for medicine and agriculture, as well as a host of ethical dilemmas.",
+  "ko": "DNA를 자르고 붙임으로써 이제 생명의 기본 구성 요소를 다룰 수 있습니다. 의학과 농업에 새로운 가능성이 열렸지만, 수많은 윤리적 딜레마도 생겨났습니다."
  },
  "generative_ai": {
   "en": "Generative AI",
   "ko": "생성형 AI"
  },
+ "generative_ai_desc": {
+  "en": "We now have AI that can create original content, from images to music to text. It's a powerful new tool for creativity, and it's getting better all the time.",
+  "ko": "이제 이미지부터 음악, 글까지 독창적인 콘텐츠를 만드는 AI가 있습니다. 창작을 위한 강력한 새 도구이며, 날이 갈수록 나아지고 있습니다."
+ },
  "genetic_engineering": {
   "en": "Genetic Engineering",
   "ko": "유전 공학"
+ },
+ "genetic_engineering_desc": {
+  "en": "By manipulating the genes of organisms, we can develop new medical treatments and improve our crops. It's a powerful technology, but one that we must wield with care.",
+  "ko": "생물의 유전자를 조작하면 새로운 치료법을 개발하고 작물을 개량할 수 있습니다. 강력한 기술이지만 신중하게 다루어야 합니다."
  },
  "geoengineering": {
   "en": "Geoengineering",
   "ko": "지구 공학"
  },
+ "geoengineering_desc": {
+  "en": "We have been changing the climate by accident for two centuries. Nothing but our nerve stops us doing it on purpose: aircraft could fly sulfate aerosols into the stratosphere and veil the sun within a year, at a price any large economy could pay. The haze would hide the warming, not remove it, and it would have to be kept up for as long as the carbon stays in the air. Smaller arts come with it: seeding clouds to bring rain in a drought, and to turn hail to rain before it falls.",
+  "ko": "우리는 두 세기 동안 우연히 기후를 바꿔 왔습니다. 이를 고의로 하지 못하게 막는 것은 우리의 배짱뿐입니다. 항공기가 성층권에 황산염 에어로졸을 뿌리면 1년 안에 태양을 가릴 수 있으며, 그 비용은 큰 경제라면 어느 나라든 감당할 수 있습니다. 이 연무는 온난화를 없애는 것이 아니라 가릴 뿐이며, 탄소가 대기에 남아 있는 한 계속 유지해야 합니다. 더 작은 기술도 따라옵니다. 가뭄에 비를 내리게 하고, 우박이 떨어지기 전에 비로 바꾸는 구름씨 뿌리기입니다."
+ },
  "globalization": {
   "en": "Globalization",
   "ko": "세계화"
+ },
+ "globalization_desc": {
+  "en": "The world is becoming more and more interconnected. This acceleration of trade, communication, and cultural exchange is bringing us closer together, for better or for worse.",
+  "ko": "세계는 점점 더 긴밀하게 연결되고 있습니다. 무역, 통신, 문화 교류의 이러한 가속은 좋든 나쁘든 우리를 더 가깝게 만듭니다."
  },
  "green_revolution": {
   "en": "Green Revolution",
   "ko": "녹색 혁명"
  },
+ "green_revolution_desc": {
+  "en": "A series of technological innovations in agriculture that have led to a huge increase in food production. It has helped to feed a growing world, but not without its own set of problems.",
+  "ko": "식량 생산의 대폭 증가를 이끈 일련의 농업 기술 혁신입니다. 늘어나는 세계 인구를 먹여 살리는 데 도움이 되었지만, 나름의 문제도 함께 가져왔습니다."
+ },
  "guided_missiles": {
   "en": "Guided Missiles",
   "ko": "유도 미사일"
+ },
+ "guided_missiles_desc": {
+  "en": "Now our missiles can find their own way to the target. This makes them much more accurate and effective, which is bad news for the enemy.",
+  "ko": "이제 미사일은 스스로 목표를 찾아갑니다. 훨씬 정확하고 효과적이며, 적에게는 나쁜 소식입니다."
  },
  "humanoid_robotics": {
   "en": "Humanoid Robotics",
   "ko": "휴머노이드 로봇 공학"
  },
+ "humanoid_robotics_desc": {
+  "en": "Robots built in our own shape can work in a world built for people: they climb stairs, open doors, stock shelves and fold laundry. Shops, warehouses and homes fill with tireless helpers, and the question of what the clerk and the porter will do next is no longer theoretical.",
+  "ko": "우리의 모습을 본떠 만든 로봇은 사람을 위해 지은 세계에서 일할 수 있습니다. 계단을 오르고, 문을 열고, 진열대를 채우고, 빨래를 갭니다. 가게와 창고와 집은 지치지 않는 일손으로 가득 차고, 직원과 짐꾼이 앞으로 무엇을 할 것인가는 더 이상 이론적인 질문이 아닙니다."
+ },
  "hydraulic_fracturing": {
   "en": "Hydraulic Fracturing",
   "ko": "수압 파쇄법"
+ },
+ "hydraulic_fracturing_desc": {
+  "en": "A controversial but effective way to extract natural gas and oil from underground. It's a boon for the energy industry, but not so much for the environment.",
+  "ko": "지하에서 천연가스와 석유를 뽑아내는 논란 많지만 효과적인 방법입니다. 에너지 산업에는 큰 도움이지만 환경에는 그리 좋지 않습니다."
  },
  "hypersonic_weapons": {
   "en": "Hypersonic Weapons",
   "ko": "극초음속 무기"
  },
+ "hypersonic_weapons_desc": {
+  "en": "Weapons that can travel at more than five times the speed of sound. They're incredibly fast and precise, and a real headache for our existing defense systems.",
+  "ko": "음속의 다섯 배 이상으로 날아가는 무기입니다. 믿기 어려울 만큼 빠르고 정밀하며, 기존 방어 체계에는 골칫거리입니다."
+ },
  "in_situ_resource_utilization": {
   "en": "In-Situ Resource Utilization",
   "ko": "현지 자원 활용"
+ },
+ "in_situ_resource_utilization_desc": {
+  "en": "Every kilogram lifted from Earth is expensive. By drawing oxygen, metals and glass from the dust and rock where our crews land, we can build and supply bases beyond Earth from materials already there.",
+  "ko": "지구에서 들어 올리는 1kg마다 값비쌉니다. 승무원이 착륙한 곳의 흙과 암석에서 산소, 금속, 유리를 뽑아내면, 이미 그곳에 있는 재료로 지구 너머의 기지를 짓고 보급할 수 있습니다."
  },
  "inertial_navigation_systems": {
   "en": "Inertial Navigation Systems",
   "ko": "관성 항법 장치"
  },
+ "inertial_navigation_systems_desc": {
+  "en": "Using gyroscopes and accelerometers, these systems can guide vehicles with incredible accuracy. They're especially useful for planes and ships, helping them to stay on course.",
+  "ko": "자이로스코프와 가속도계를 이용하는 이 장치는 놀라운 정확도로 이동체를 유도합니다. 특히 항공기와 선박이 항로를 유지하는 데 유용합니다."
+ },
  "infrared_night_vision": {
   "en": "Infrared Night Vision",
   "ko": "적외선 야간 투시"
+ },
+ "infrared_night_vision_desc": {
+  "en": "This technology allows us to see in the dark. It has changed the way we conduct military and security operations, turning night into day.",
+  "ko": "이 기술 덕분에 어둠 속에서도 볼 수 있습니다. 군사 및 보안 작전의 방식을 바꿔, 밤을 낮으로 만들었습니다."
  },
  "integrated_circuits": {
   "en": "Integrated Circuits",
   "ko": "집적 회로"
  },
+ "integrated_circuits_desc": {
+  "en": "By putting many electronic components onto a single chip, we can make our devices smaller, faster, and more powerful. It's the secret behind our modern electronics.",
+  "ko": "수많은 전자 부품을 칩 하나에 담으면 장치를 더 작고 빠르고 강력하게 만들 수 있습니다. 현대 전자 기기의 비결입니다."
+ },
  "intergovernmental_organizations": {
   "en": "Intergovernmental Organizations",
   "ko": "정부 간 기구"
+ },
+ "intergovernmental_organizations_desc": {
+  "en": "Formal organizations where countries can collaborate on specific issues. They're supposed to promote cooperation and make things more efficient, though that's not always the case.",
+  "ko": "국가들이 특정 사안에서 협력할 수 있는 공식 기구입니다. 협력을 증진하고 일을 더 효율적으로 만들어야 하지만, 늘 그런 것은 아닙니다."
  },
  "internet_of_things": {
   "en": "Internet of Things",
   "ko": "사물 인터넷"
  },
+ "internet_of_things_desc": {
+  "en": "Embedded sensors and connected devices weave a digital layer over physical [concept_infrastructure], generating continuous telemetry on factories, farms, transport, and homes.",
+  "ko": "내장 감지기와 연결된 장치들이 물리적 [concept_infrastructure] 위에 디지털 층을 짜 올려, 공장, 농장, 교통, 가정의 원격 측정 데이터를 끊임없이 생성합니다."
+ },
  "isoprene": {
   "en": "Isoprene",
   "ko": "이소프렌"
+ },
+ "isoprene_desc": {
+  "en": "A key ingredient in the production of synthetic rubber. It's a versatile material that's used in everything from tires to footwear.",
+  "ko": "합성 고무 생산의 핵심 원료입니다. 타이어부터 신발까지 온갖 물건에 쓰이는 다재다능한 소재입니다."
  },
  "jadc2": {
   "en": "Joint All-Domain Command and Control (JADC2)",
   "ko": "합동 전영역 지휘통제(JADC2)"
  },
+ "jadc2_desc": {
+  "en": "A military concept that aims to connect all of our forces across every domain. It's designed to improve our situational awareness and decision-making, making us a more effective fighting force.",
+  "ko": "모든 영역의 전력을 하나로 연결하려는 군사 개념입니다. 상황 인식과 의사 결정을 개선해 더 효과적인 전투력을 갖추도록 설계되었습니다."
+ },
  "jet_engine_technology": {
   "en": "Jet Engine Technology",
   "ko": "제트 엔진 기술"
+ },
+ "jet_engine_technology_desc": {
+  "en": "The jet engine has revolutionized aviation. It has allowed us to fly faster, farther, and higher than ever before, changing the face of both military and commercial air travel.",
+  "ko": "제트 엔진은 항공을 혁신했습니다. 그 어느 때보다 빠르고, 멀리, 높이 날 수 있게 되어 군용과 민간 항공 여행의 모습이 달라졌습니다."
  },
  "keynesian_economics": {
   "en": "Keynesian Economics",
   "ko": "케인스 경제학"
  },
+ "keynesian_economics_desc": {
+  "en": "An economic theory that advocates for government intervention to manage the economy. It's all about using public spending to stimulate growth and reduce unemployment, a popular idea in times of crisis.",
+  "ko": "정부가 경제 관리에 개입해야 한다고 주장하는 경제 이론입니다. 공공 지출로 성장을 자극하고 실업을 줄이는 것이 핵심이며, 위기 때 인기 있는 생각입니다."
+ },
  "knowledge_economy": {
   "en": "Knowledge Economy",
   "ko": "지식 경제"
+ },
+ "knowledge_economy_desc": {
+  "en": "In this new economy, knowledge is the most valuable commodity. The creation and use of information are now the main drivers of growth, which means we all need to be a bit smarter.",
+  "ko": "이 새로운 경제에서는 지식이 가장 귀중한 자산입니다. 정보의 생산과 활용이 이제 성장의 주된 동력이며, 그만큼 우리 모두 조금 더 똑똑해져야 합니다."
  },
  "lab-grown_food": {
   "en": "Lab-Grown Food",
   "ko": "배양 식품"
  },
+ "lab-grown_food_desc": {
+  "en": "We can now grow food in a lab, from cultured meat to other synthetic products. It could be a more sustainable and ethical way to feed the world, if people are willing to eat it.",
+  "ko": "이제 배양육부터 다른 합성 식품까지 실험실에서 식량을 기를 수 있습니다. 사람들이 기꺼이 먹어 준다면 더 지속 가능하고 윤리적으로 세계를 먹여 살리는 방법이 될 수 있습니다."
+ },
  "laser_technology": {
   "en": "Laser Technology",
   "ko": "레이저 기술"
+ },
+ "laser_technology_desc": {
+  "en": "The laser has found its way into all sorts of applications, from telecommunications to medicine to manufacturing. It's a precise and powerful tool with a seemingly endless number of uses.",
+  "ko": "레이저는 통신부터 의학, 제조까지 온갖 분야에 쓰이게 되었습니다. 정밀하고 강력한 도구이며, 쓰임새가 끝이 없어 보입니다."
  },
  "liquid_democracy": {
   "en": "Liquid Democracy",
   "ko": "유동 민주주의"
  },
+ "liquid_democracy_desc": {
+  "en": "With a secure digital identity for every citizen, a vote can be counted on any question at any time. Each voter decides an issue directly or lends the vote to someone they trust, and can take it back whenever they like. Trust still pools around a few popular delegates, but none of them keeps it a day longer than people allow.",
+  "ko": "모든 시민에게 안전한 디지털 신원이 있으면 어떤 사안이든 언제든 표를 집계할 수 있습니다. 유권자는 직접 결정하거나 신뢰하는 사람에게 표를 맡기고, 언제든 되찾을 수 있습니다. 신뢰는 여전히 몇몇 인기 있는 대리인에게 모이지만, 그들 누구도 사람들이 허락하는 것보다 하루라도 더 그 신뢰를 지니지 못합니다."
+ },
  "machine_learning": {
   "en": "Machine Learning",
   "ko": "기계 학습"
+ },
+ "machine_learning_desc": {
+  "en": "We can now build computers that can learn from data. This has led to a host of new technologies and applications, and it's only going to get more powerful.",
+  "ko": "이제 데이터에서 학습하는 컴퓨터를 만들 수 있습니다. 수많은 새 기술과 응용이 생겨났고, 앞으로 더욱 강력해질 것입니다."
  },
  "mainframe_computers": {
   "en": "Mainframe Computers",
   "ko": "메인프레임 컴퓨터"
  },
+ "mainframe_computers_desc": {
+  "en": "These large, powerful computers are the workhorses of big business and government. They're reliable and can handle massive amounts of data, making them essential for large-scale operations.",
+  "ko": "이 크고 강력한 컴퓨터는 대기업과 정부의 일꾼입니다. 믿음직하고 막대한 양의 데이터를 처리할 수 있어 대규모 운영에 필수적입니다."
+ },
  "marketing_research": {
   "en": "Marketing Research",
   "ko": "마케팅 조사"
+ },
+ "marketing_research_desc": {
+  "en": "By studying what consumers want, businesses can create more effective advertising and better products. It's all about understanding people's desires, and then selling them back to them.",
+  "ko": "소비자가 무엇을 원하는지 연구하면 더 효과적인 광고와 더 나은 상품을 만들 수 있습니다. 사람들의 욕망을 이해한 다음 그것을 다시 그들에게 파는 일입니다."
  },
  "mass_media": {
   "en": "Mass Media",
   "ko": "대중 매체"
  },
+ "mass_media_desc": {
+  "en": "Through various platforms, we can now spread information, entertainment, and news to a massive audience. This gives the media a powerful influence over public opinion and culture.",
+  "ko": "다양한 매체를 통해 이제 막대한 수의 사람에게 정보와 오락, 소식을 전할 수 있습니다. 이 덕분에 언론은 여론과 문화에 강력한 영향력을 갖습니다."
+ },
  "mental_health_awareness": {
   "en": "Mental Health Awareness",
   "ko": "정신 건강 인식"
+ },
+ "mental_health_awareness_desc": {
+  "en": "We're finally starting to understand the importance of mental well-being. This increased awareness is leading to better care, less stigma, and new ways to support those who are struggling.",
+  "ko": "마침내 정신적 안녕의 중요성을 이해하기 시작했습니다. 이러한 인식의 확산은 더 나은 치료, 낙인의 감소, 고통받는 이들을 돕는 새로운 방법으로 이어지고 있습니다."
  },
  "microprocessor": {
   "en": "Microprocessor",
   "ko": "마이크로프로세서"
  },
+ "microprocessor_desc": {
+  "en": "This tiny chip is the brain of our modern computers and electronic devices. Its invention has led to an explosion of technological innovation, changing the world in countless ways.",
+  "ko": "이 작은 칩은 현대 컴퓨터와 전자 기기의 두뇌입니다. 그 발명은 폭발적인 기술 혁신을 일으켜 셀 수 없이 많은 방식으로 세상을 바꿨습니다."
+ },
  "military_grade_cybersecurity": {
   "en": "Military-Grade Cybersecurity",
   "ko": "군사급 사이버 보안"
+ },
+ "military_grade_cybersecurity_desc": {
+  "en": "We're developing advanced techniques to protect our most sensitive information and systems from cyber threats. In the digital age, a strong defense is more important than ever.",
+  "ko": "우리는 가장 민감한 정보와 시스템을 사이버 위협에서 보호하는 첨단 기법을 개발하고 있습니다. 디지털 시대에는 튼튼한 방어가 그 어느 때보다 중요합니다."
  },
  "mind_backups": {
   "en": "Mind Backups",
   "ko": "정신 백업"
  },
+ "mind_backups_desc": {
+  "en": "The ability to store our memories and consciousness in digital form. It's a path to a kind of immortality, allowing us to live on long after our physical bodies have failed.",
+  "ko": "기억과 의식을 디지털 형태로 저장하는 능력입니다. 일종의 불멸로 가는 길로, 육신이 스러진 뒤에도 오래도록 살아갈 수 있게 합니다."
+ },
  "missile_defense_systems": {
   "en": "Missile Defense Systems",
   "ko": "미사일 방어 체계"
+ },
+ "missile_defense_systems_desc": {
+  "en": "With anti-ballistic missiles and laser interceptors, we can now defend against incoming missile attacks. This should improve our security and strategic stability, in theory.",
+  "ko": "탄도탄 요격 미사일과 레이저 요격기로 이제 날아오는 미사일 공격을 막을 수 있습니다. 이론상 우리의 안보와 전략적 안정이 향상될 것입니다."
  },
  "modern_automotive_technology": {
   "en": "Advanced Automotive Production Techniques",
   "ko": "첨단 자동차 생산 기법"
  },
+ "modern_automotive_technology_desc": {
+  "en": "By combining precision machining with modern features like coil spring suspension and electric starters, we're making our cars more comfortable and reliable than ever before.",
+  "ko": "정밀 가공에 코일 스프링 서스펜션과 전기 시동기 같은 현대적 기능을 더해, 자동차를 그 어느 때보다 편안하고 믿음직하게 만들고 있습니다."
+ },
  "modern_chemical_processes": {
   "en": "Modern Chemical Processes",
   "ko": "현대 화학 공정"
+ },
+ "modern_chemical_processes_desc": {
+  "en": "New processes like the Ostwald and Haber methods have revolutionized the chemical industry. We can now produce important chemicals and synthetic materials on a massive scale.",
+  "ko": "오스트발트법과 하버법 같은 새 공정이 화학 산업을 혁신했습니다. 이제 중요한 화학 물질과 합성 소재를 대규모로 생산할 수 있습니다."
  },
  "modern_management_techniques": {
   "en": "Modern Management Techniques",
   "ko": "현대 경영 기법"
  },
+ "modern_management_techniques_desc": {
+  "en": "New ways of organizing and managing our businesses and institutions are leading to greater efficiency and productivity. It's all about working smarter, not harder.",
+  "ko": "기업과 기관을 조직하고 관리하는 새로운 방식이 효율과 생산성을 높이고 있습니다. 더 열심히가 아니라 더 영리하게 일하는 것이 핵심입니다."
+ },
  "modern_material_science": {
   "en": "Modern Material Science",
   "ko": "현대 재료 과학"
+ },
+ "modern_material_science_desc": {
+  "en": "From graphene to metamaterials, we're creating new substances with unique properties. These advanced materials are set to revolutionize everything from electronics to aerospace.",
+  "ko": "그래핀부터 메타물질까지, 우리는 독특한 성질을 지닌 새 물질을 만들어 내고 있습니다. 이 첨단 소재는 전자부터 항공 우주까지 모든 것을 혁신할 것입니다."
  },
  "modern_materials": {
   "en": "Modern Materials",
   "ko": "현대 소재"
  },
+ "modern_materials_desc": {
+  "en": "New materials like fiberglass, nylon, and Teflon are stronger, lighter, and more versatile than what we had before. They've changed the way we build and manufacture things.",
+  "ko": "유리 섬유, 나일론, 테플론 같은 새 소재는 이전의 것보다 더 튼튼하고 가벼우며 다재다능합니다. 우리가 짓고 만드는 방식을 바꿨습니다."
+ },
  "modern_pharmaceuticals": {
   "en": "Modern Pharmaceuticals",
   "ko": "현대 제약"
+ },
+ "modern_pharmaceuticals_desc": {
+  "en": "With new drugs and vaccines, we've made huge strides in public health. People are living longer, healthier lives, all thanks to the miracles of modern medicine.",
+  "ko": "새로운 약과 백신으로 공중 보건에 큰 진전을 이뤘습니다. 현대 의학의 기적 덕분에 사람들은 더 오래, 더 건강하게 삽니다."
  },
  "modern_skyscrapers": {
   "en": "Modern Skyscrapers",
   "ko": "현대식 마천루"
  },
+ "modern_skyscrapers_desc": {
+  "en": "Thanks to new architectural designs and materials, we can now build taller and more impressive buildings. These skyscrapers have become symbols of our modern, urban world.",
+  "ko": "새로운 건축 설계와 소재 덕분에 이제 더 높고 인상적인 건물을 지을 수 있습니다. 이 마천루들은 현대 도시 세계의 상징이 되었습니다."
+ },
  "modern_tools": {
   "en": "Modern Tools",
   "ko": "현대식 도구"
+ },
+ "modern_tools_desc": {
+  "en": "Tools like forklifts have made our workplaces more efficient and safer. They've improved productivity and reduced the number of accidents, which is good for everyone.",
+  "ko": "지게차 같은 도구는 일터를 더 효율적이고 안전하게 만들었습니다. 생산성을 높이고 사고를 줄였으니, 모두에게 좋은 일입니다."
  },
  "modern_urban_planning": {
   "en": "Modern Urban Planning",
   "ko": "현대 도시 계획"
  },
+ "modern_urban_planning_desc": {
+  "en": "By planning our cities more systematically, we can create more efficient, sustainable, and pleasant places to live. It's a way to bring some order to the chaos of urban growth.",
+  "ko": "도시를 더 체계적으로 계획하면 더 효율적이고 지속 가능하며 쾌적한 거주지를 만들 수 있습니다. 도시 성장의 혼란에 질서를 가져오는 방법입니다."
+ },
  "modern_vaccines": {
   "en": "Modern Vaccines",
   "ko": "현대 백신"
+ },
+ "modern_vaccines_desc": {
+  "en": "Vaccines for diseases like diphtheria, tetanus, and tuberculosis have saved countless lives. They're a cornerstone of public health, protecting us from some of the world's most deadly diseases.",
+  "ko": "디프테리아, 파상풍, 결핵 같은 질병의 백신은 수많은 생명을 구했습니다. 공중 보건의 초석으로, 세계에서 가장 치명적인 질병들로부터 우리를 지켜 줍니다."
  },
  "molecular_assemblers": {
   "en": "Molecular Assemblers",
   "ko": "분자 조립기"
  },
+ "molecular_assemblers_desc": {
+  "en": "Imagine machines that can build things atom by atom. These molecular assemblers could create highly customized goods with incredible precision, changing the very nature of manufacturing.",
+  "ko": "원자 하나하나를 쌓아 물건을 만드는 기계를 상상해 보십시오. 이 분자 조립기는 놀라운 정밀도로 고도의 맞춤형 상품을 만들어, 제조업의 본질 자체를 바꿀 수 있습니다."
+ },
  "morphological_freedom": {
   "en": "Morphological Freedom",
   "ko": "형태의 자유"
+ },
+ "morphological_freedom_desc": {
+  "en": "Gene therapy and grown tissue can now change how a body looks as readily as a tailor alters a coat: skin and hair in any color, sex characteristics remade, fur and tails grown from a person's own cells. None of it makes anyone stronger or cleverer. It changes how people present themselves to the world, and that makes it a question for the law.",
+  "ko": "이제 유전자 치료와 배양 조직으로, 재단사가 외투를 고치듯 손쉽게 몸의 생김새를 바꿀 수 있습니다. 어떤 색의 피부와 머리카락, 새로 빚은 성적 특징, 자기 세포에서 길러 낸 털과 꼬리까지 가능합니다. 이 중 어느 것도 누구를 더 강하거나 영리하게 만들지는 않습니다. 사람이 세상에 자신을 드러내는 방식을 바꿀 뿐이며, 그래서 법의 문제가 됩니다."
  },
  "motorized_artillery": {
   "en": "Motorized Artillery",
   "ko": "차량화 포병"
  },
+ "motorized_artillery_desc": {
+  "en": "By putting our artillery on wheels, we've made it much more mobile and effective. Now our big guns can keep up with the rest of our ground forces.",
+  "ko": "포병에 바퀴를 달아 훨씬 기동성 있고 효과적으로 만들었습니다. 이제 대포가 나머지 지상군과 보조를 맞출 수 있습니다."
+ },
  "mrna_therapeutics": {
   "en": "mRNA Therapeutics",
   "ko": "mRNA 치료제"
+ },
+ "mrna_therapeutics_desc": {
+  "en": "Lipid-nanoparticle delivery of synthetic mRNA enables rapid-response vaccines and gene therapies. Outbreak response timelines collapse from years to months.",
+  "ko": "지질 나노 입자로 합성 mRNA를 전달하면 신속 대응 백신과 유전자 치료가 가능해집니다. 전염병 대응 기간이 몇 년에서 몇 달로 단축됩니다."
  },
  "naval_convoy_defense": {
   "en": "Naval Convoy Defense",
   "ko": "해상 호송 방어"
  },
+ "naval_convoy_defense_desc": {
+  "en": "New strategies and technologies are making our naval convoys safer. It's all about protecting the ships that carry our vital goods and personnel across the seas.",
+  "ko": "새로운 전략과 기술이 해군 수송대를 더 안전하게 만듭니다. 중요한 상품과 인력을 싣고 바다를 건너는 선박을 지키는 일입니다."
+ },
  "naval_fire_control_systems": {
   "en": "Naval Fire Control Systems",
   "ko": "함포 사격 통제 장치"
+ },
+ "naval_fire_control_systems_desc": {
+  "en": "Advanced systems for targeting and coordinating naval gunfire. They make our ships' weapons more accurate and deadly, which is always a plus in a [concept_naval_battle].",
+  "ko": "함포 사격을 조준하고 조율하는 첨단 체계입니다. 함선의 무기를 더 정확하고 치명적으로 만들며, [concept_naval_battle]에서는 언제나 반가운 일입니다."
  },
  "network_centric_warfare": {
   "en": "Network Centric Warfare",
   "ko": "네트워크 중심전"
  },
+ "network_centric_warfare_desc": {
+  "en": "By connecting all of our forces through advanced communication systems, we can improve our situational awareness and decision-making. It's a new way of fighting that leverages the power of information.",
+  "ko": "첨단 통신 체계로 모든 전력을 연결하면 상황 인식과 의사 결정을 개선할 수 있습니다. 정보의 힘을 활용하는 새로운 전쟁 방식입니다."
+ },
  "neural_lace": {
   "en": "Neural Lace",
   "ko": "신경 레이스"
+ },
+ "neural_lace_desc": {
+  "en": "A brain-computer interface that allows for a seamless connection between our minds and digital devices. It could enhance our cognitive abilities and give us direct control over technology.",
+  "ko": "우리의 정신과 디지털 장치를 매끄럽게 연결하는 뇌-컴퓨터 인터페이스입니다. 인지 능력을 높이고 기술을 직접 제어할 수 있게 해 줄 수 있습니다."
  },
  "nuclear_energy": {
   "en": "Nuclear Energy",
   "ko": "원자력"
  },
+ "nuclear_energy_desc": {
+  "en": "By harnessing the power of nuclear reactions, we've found a new and powerful source of energy. It has fueled our industries and reduced our reliance on fossil fuels, but it comes with its own set of risks.",
+  "ko": "핵반응의 힘을 이용해 새롭고 강력한 에너지원을 찾았습니다. 산업에 동력을 공급하고 화석 연료 의존을 줄였지만, 나름의 위험도 따릅니다."
+ },
  "nuclear_thermal_propulsion": {
   "en": "Nuclear Thermal Propulsion",
   "ko": "핵열 추진"
+ },
+ "nuclear_thermal_propulsion_desc": {
+  "en": "A reactor heats hydrogen to twice the exhaust velocity of the best chemical rockets, so the same burn needs far less propellant. A colony fleet that uses our [concept_sr_propellant_depots] to leave outside its launch window pays a much smaller premium for it.",
+  "ko": "원자로가 수소를 가열해 최고의 화학 로켓보다 배기 속도를 두 배로 높이므로, 같은 연소에 훨씬 적은 추진제가 듭니다. [concept_sr_propellant_depots]를 이용해 발사 시간대 밖에서 출발하는 식민 선단은 훨씬 적은 추가 비용을 냅니다."
  },
  "nuclear_weapons": {
   "en": "Nuclear Weapons",
   "ko": "핵무기"
  },
+ "nuclear_weapons_desc": {
+  "en": "The atomic bomb has changed the world forever. These incredibly powerful weapons have fundamentally altered the nature of warfare and ushered in a new era of global politics.",
+  "ko": "원자 폭탄은 세상을 영원히 바꿔 놓았습니다. 믿기 어려울 만큼 강력한 이 무기는 전쟁의 본질을 근본적으로 바꾸고 새로운 국제 정치 시대를 열었습니다."
+ },
  "orbital_manufacturing": {
   "en": "Orbital Manufacturing",
   "ko": "궤도 제조"
+ },
+ "orbital_manufacturing_desc": {
+  "en": "The unique environment of space allows us to create materials and products that are impossible to make on Earth. Orbital manufacturing could be the key to our future in space.",
+  "ko": "우주라는 특수한 환경에서는 지구에서 만들 수 없는 소재와 제품을 만들 수 있습니다. 궤도 제조는 우주에서의 우리 미래를 여는 열쇠가 될 수 있습니다."
  },
  "orbital_weapon_platforms": {
   "en": "Orbital Weapon Platforms",
   "ko": "궤도 무기 플랫폼"
  },
+ "orbital_weapon_platforms_desc": {
+  "en": "By placing weapons in space, we can have a global strike capability and a constant eye on our enemies. It's the ultimate high ground in modern warfare.",
+  "ko": "우주에 무기를 배치하면 전 지구 타격 능력과 적을 향한 끊임없는 감시를 갖추게 됩니다. 현대전의 궁극적인 고지입니다."
+ },
  "personal_appliances": {
   "en": "Personal Appliances",
   "ko": "개인용 가전"
+ },
+ "personal_appliances_desc": {
+  "en": "Refrigerators, washing machines, and air conditioners have made our lives much more comfortable and efficient. They've automated many of our daily chores, giving us more time for other things.",
+  "ko": "냉장고, 세탁기, 에어컨은 생활을 훨씬 편안하고 효율적으로 만들었습니다. 많은 일상 가사를 자동화해 다른 일에 쓸 시간을 더 주었습니다."
  },
  "personal_computers": {
   "en": "Personal Computers",
   "ko": "개인용 컴퓨터"
  },
+ "personal_computers_desc": {
+  "en": "The personal computer has brought the power of digital technology to the masses. It has changed the way we work, learn, and communicate, opening up a world of new possibilities.",
+  "ko": "개인용 컴퓨터는 디지털 기술의 힘을 대중에게 가져다주었습니다. 우리가 일하고, 배우고, 소통하는 방식을 바꾸며 새로운 가능성의 세계를 열었습니다."
+ },
  "personalized_medicine": {
   "en": "Personalized Medicine",
   "ko": "맞춤 의학"
+ },
+ "personalized_medicine_desc": {
+  "en": "By tailoring medical treatments to individual patients, we can make them more effective. It's a new approach to healthcare that takes into account our unique genetic and lifestyle factors.",
+  "ko": "환자 개개인에 맞춰 치료하면 효과를 높일 수 있습니다. 개인의 고유한 유전적, 생활 습관적 요인을 고려하는 새로운 의료 방식입니다."
  },
  "photocopiers": {
   "en": "Photocopiers",
   "ko": "복사기"
  },
+ "photocopiers_desc": {
+  "en": "The ability to quickly and easily make copies of documents has streamlined office work and improved productivity. It's a simple but essential tool in the modern workplace.",
+  "ko": "문서를 빠르고 쉽게 복사하는 능력은 사무 작업을 간소화하고 생산성을 높였습니다. 현대 일터에서 단순하지만 필수적인 도구입니다."
+ },
  "plastic_mass_production": {
   "en": "Plastic Mass Production",
   "ko": "플라스틱 대량 생산"
+ },
+ "plastic_mass_production_desc": {
+  "en": "The mass production of plastic has given us a wide range of new, lightweight, and durable products. It has also given us a massive environmental problem to deal with.",
+  "ko": "플라스틱의 대량 생산은 가볍고 튼튼한 새 제품을 폭넓게 선사했습니다. 그리고 우리가 처리해야 할 막대한 환경 문제도 안겨 주었습니다."
  },
  "pollution_control": {
   "en": "Pollution Control",
   "ko": "오염 규제"
  },
+ "pollution_control_desc": {
+  "en": "We're finally starting to clean up our act. By managing [concept_pollution_system] from our industries and cars, we can improve our air and water quality and protect public health.",
+  "ko": "마침내 뒷정리를 시작하고 있습니다. 산업과 자동차에서 나오는 [concept_pollution_system]을 관리하면 대기와 수질을 개선하고 공중 보건을 지킬 수 있습니다."
+ },
  "pop_culture": {
   "en": "Pop Culture",
   "ko": "대중문화"
+ },
+ "pop_culture_desc": {
+  "en": "From music and movies to fashion and fads, pop culture has a powerful influence on our society. It shapes our trends, our values, and even how we see the world.",
+  "ko": "음악과 영화부터 패션과 유행까지, 대중문화는 사회에 강력한 영향을 미칩니다. 우리의 유행과 가치관, 심지어 세상을 보는 방식까지 빚어냅니다."
  },
  "post-scarcity_economy": {
   "en": "Post-Scarcity Economy",
   "ko": "탈희소성 경제"
  },
+ "post-scarcity_economy_desc": {
+  "en": "What if we lived in a world where there was enough for everyone? A post-scarcity economy, made possible by advanced technology, could eliminate material want and redefine the very meaning of work.",
+  "ko": "모두에게 충분한 것이 있는 세상에 산다면 어떨까요? 첨단 기술이 가능하게 한 탈희소성 경제는 물질적 결핍을 없애고 노동의 의미 자체를 다시 정의할 수 있습니다."
+ },
  "post_work_society": {
   "en": "Post-Work Society",
   "ko": "탈노동 사회"
+ },
+ "post_work_society_desc": {
+  "en": "Machines now do most of the work that once paid the bills, and a basic income covers the rest. For the first time, most people choose how to spend their days: making art, studying, caring for others or arguing about politics. Not everyone knows what to do with the freedom.",
+  "ko": "이제 한때 생계를 책임지던 일의 대부분을 기계가 하고, 기본 소득이 나머지를 메웁니다. 처음으로 대부분의 사람이 하루를 어떻게 보낼지 선택합니다. 예술을 하고, 공부하고, 남을 돌보고, 정치를 두고 논쟁합니다. 모두가 이 자유로 무엇을 해야 할지 아는 것은 아닙니다."
  },
  "precision_guided_munitions": {
   "en": "Precision Guided Munitions",
   "ko": "정밀 유도 무기"
  },
+ "precision_guided_munitions_desc": {
+  "en": "Smart bombs and cruise missiles can now hit their targets with incredible accuracy. This makes our military strikes more effective and reduces collateral damage, at least in theory.",
+  "ko": "스마트 폭탄과 순항 미사일은 이제 놀라운 정확도로 목표를 타격합니다. 이론상 군사 공격은 더 효과적이 되고 부수적 피해는 줄어듭니다."
+ },
  "predictive_logistics": {
   "en": "Predictive Logistics",
   "ko": "예측 병참"
+ },
+ "predictive_logistics_desc": {
+  "en": "By using data to forecast our supply chain needs, we can make our logistics more efficient and less costly. It's a smarter way to get things where they need to go.",
+  "ko": "데이터로 공급망 수요를 예측하면 물류를 더 효율적이고 저렴하게 만들 수 있습니다. 물건을 필요한 곳에 보내는 더 영리한 방법입니다."
  },
  "prefabricated_construction": {
   "en": "Prefabricated Construction",
   "ko": "조립식 건축"
  },
+ "prefabricated_construction_desc": {
+  "en": "Standardized prefab building components - concrete panels, steel-frame modules, modular bathroom pods - slash construction time for housing, hospitals, and military bases. Postwar reconstruction speed defines the era.",
+  "ko": "콘크리트 패널, 철골 모듈, 모듈식 욕실 유닛 같은 표준화된 조립식 건축 부재는 주택, 병원, 군사 기지의 공사 기간을 크게 줄입니다. 전후 복구의 속도가 이 시대를 규정합니다."
+ },
  "programmable_matter": {
   "en": "Programmable Matter",
   "ko": "프로그래밍 가능 물질"
+ },
+ "programmable_matter_desc": {
+  "en": "Imagine materials that can change their shape, color, or texture on command. Programmable matter could be the next great leap in materials science, with endless possibilities.",
+  "ko": "명령에 따라 모양, 색, 질감을 바꾸는 소재를 상상해 보십시오. 프로그래밍 가능 물질은 끝없는 가능성을 지닌, 재료 과학의 다음 큰 도약이 될 수 있습니다."
  },
  "public_works_programs": {
   "en": "Public Works Programs",
   "ko": "공공사업 계획"
  },
+ "public_works_programs_desc": {
+  "en": "Government-funded projects to build [concept_infrastructure] and improve public utilities. They're a way to stimulate the economy and create jobs, especially in tough times.",
+  "ko": "[concept_infrastructure]을 건설하고 공공 시설을 개선하는 정부 재정 사업입니다. 특히 어려운 시기에 경제를 부양하고 일자리를 만드는 방법입니다."
+ },
  "quantum_communications": {
   "en": "Quantum Communications",
   "ko": "양자 통신"
+ },
+ "quantum_communications_desc": {
+  "en": "Quantum technology can provide us with unbreakable channels for communication. It's the ultimate in secure messaging, protecting our most sensitive information from prying eyes.",
+  "ko": "양자 기술은 깨뜨릴 수 없는 통신 경로를 제공합니다. 가장 민감한 정보를 엿보는 눈으로부터 지키는 궁극의 보안 통신입니다."
  },
  "quantum_computing": {
   "en": "Quantum Computing",
   "ko": "양자 컴퓨팅"
  },
+ "quantum_computing_desc": {
+  "en": "By harnessing the strange principles of quantum mechanics, we can build computers that are far more powerful than anything we have today. They could solve some of the world's most complex problems.",
+  "ko": "양자 역학의 기묘한 원리를 이용하면 오늘날의 어떤 것보다 훨씬 강력한 컴퓨터를 만들 수 있습니다. 세계에서 가장 복잡한 문제 중 일부를 풀 수 있을지도 모릅니다."
+ },
  "quantum_materials": {
   "en": "Quantum Materials",
   "ko": "양자 소재"
+ },
+ "quantum_materials_desc": {
+  "en": "Engineered substances with unique quantum properties. These materials could lead to breakthroughs in energy, computing, and telecommunications, changing the world as we know it.",
+  "ko": "독특한 양자적 성질을 지니도록 설계한 물질입니다. 이 소재는 에너지, 컴퓨팅, 통신의 돌파구로 이어져 우리가 아는 세상을 바꿀 수 있습니다."
  },
  "radar": {
   "en": "Radar",
   "ko": "레이더"
  },
+ "radar_desc": {
+  "en": "This technology allows us to detect objects at a great distance, even when we can't see them. It has been a crucial tool in military aviation and many other fields.",
+  "ko": "이 기술 덕분에 보이지 않아도 먼 거리의 물체를 탐지할 수 있습니다. 군용기와 그 밖의 여러 분야에서 필수적인 도구가 되었습니다."
+ },
  "rapid_deployment_forces": {
   "en": "Rapid Deployment Forces",
   "ko": "신속 전개군"
+ },
+ "rapid_deployment_forces_desc": {
+  "en": "Highly trained and specialized units that can be sent anywhere in the world at a moment's notice. They give us a flexible and effective way to respond to crises.",
+  "ko": "통보 즉시 세계 어디든 파견할 수 있는 고도로 훈련받은 전문 부대입니다. 위기에 유연하고 효과적으로 대응할 수단을 줍니다."
  },
  "recon_satellites": {
   "en": "Reconnaissance Satellites",
   "ko": "정찰 위성"
  },
+ "recon_satellites_desc": {
+  "en": "With satellites, we can now spy on any part of the world from space. This has revolutionized intelligence gathering, giving us an unprecedented view of our adversaries.",
+  "ko": "위성으로 이제 우주에서 세계 어디든 정찰할 수 있습니다. 정보 수집을 혁신하여 적국을 전례 없이 들여다볼 수 있게 되었습니다."
+ },
  "rejuvenation_therapies": {
   "en": "Rejuvenation Therapies",
   "ko": "회춘 요법"
+ },
+ "rejuvenation_therapies_desc": {
+  "en": "Senolytic drugs clear out worn-out cells, partial reprogramming winds others back, and failing organs are regrown rather than replaced. Those who can afford the treatments now age at half the old pace. It isn't immortality, but it buys a great deal of time.",
+  "ko": "노화 세포 제거제는 낡은 세포를 없애고, 부분 재프로그래밍은 다른 세포를 되돌리며, 쇠약한 장기는 교체하는 대신 다시 길러 냅니다. 치료비를 감당할 수 있는 사람은 이제 예전의 절반 속도로 늙습니다. 불멸은 아니지만 아주 많은 시간을 벌어 줍니다."
  },
  "reusable_rocketry": {
   "en": "Reusable Rocketry",
   "ko": "재사용 로켓 기술"
  },
+ "reusable_rocketry_desc": {
+  "en": "By making our rockets reusable, we can dramatically reduce the cost of space travel. This could open up a new era of exploration and commercial activity in space.",
+  "ko": "로켓을 재사용할 수 있게 만들면 우주여행 비용을 크게 줄일 수 있습니다. 우주에서의 탐사와 상업 활동의 새 시대가 열릴 수 있습니다."
+ },
  "robotics": {
   "en": "Industrial Robotics",
   "ko": "산업용 로봇 공학"
+ },
+ "robotics_desc": {
+  "en": "Industrial robots have transformed our factories. They can perform complex tasks with incredible precision and efficiency, making our production lines safer and more productive.",
+  "ko": "산업용 로봇은 공장을 바꿔 놓았습니다. 놀라운 정밀도와 효율로 복잡한 작업을 수행해, 생산 공정을 더 안전하고 생산적으로 만듭니다."
  },
  "rocketry": {
   "en": "Rocketry",
   "ko": "로켓 공학"
  },
+ "rocketry_desc": {
+  "en": "The development of rockets has given us powerful new weapons and the ability to explore space. It has been a key technology of the 20th century, with a profound impact on warfare and science.",
+  "ko": "로켓의 개발은 강력한 새 무기와 우주를 탐사할 능력을 주었습니다. 20세기의 핵심 기술로, 전쟁과 과학에 깊은 영향을 미쳤습니다."
+ },
  "rural_electrification": {
   "en": "Rural Electrification",
   "ko": "농촌 전기화"
+ },
+ "rural_electrification_desc": {
+  "en": "Bringing electricity to the countryside has improved the quality of life and created new economic opportunities for rural populations. It's a key step in modernizing a nation.",
+  "ko": "농촌에 전기를 공급함으로써 삶의 질이 높아지고 농촌 주민에게 새로운 경제적 기회가 생겼습니다. 국가 근대화의 핵심 단계입니다."
  },
  "satellite_communications": {
   "en": "Satellite Communications",
   "ko": "위성 통신"
  },
+ "satellite_communications_desc": {
+  "en": "Satellites have given us a global communication network. Now we can transmit information instantly across the world, making our planet a much more connected place.",
+  "ko": "위성은 우리에게 전 지구 통신망을 주었습니다. 이제 세계 어디로든 정보를 즉시 전달할 수 있어, 지구는 훨씬 더 연결된 곳이 되었습니다."
+ },
  "second_wave_feminism": {
   "en": "Second Wave Feminism",
   "ko": "제2물결 여성주의"
+ },
+ "second_wave_feminism_desc": {
+  "en": "This wave of feminism has fought for equality and personal rights for women. It has had a significant impact on our society, changing gender roles and legal norms.",
+  "ko": "이 페미니즘의 물결은 여성의 평등과 인격권을 위해 싸웠습니다. 성 역할과 법 규범을 바꾸며 사회에 큰 영향을 미쳤습니다."
  },
  "self_directed_evolution": {
   "en": "Self-Directed Evolution",
   "ko": "자기 주도 진화"
  },
+ "self_directed_evolution_desc": {
+  "en": "Gene editing has gone far past the surface. People grow new senses and run on engineered metabolisms, and parents can now give a child a body made for the deep ocean, the polar cold, low gravity or hard vacuum. In two generations a family could be a different kind of creature, and one it chose to become.",
+  "ko": "유전자 편집은 겉모습을 훨씬 넘어섰습니다. 사람들은 새로운 감각을 길러 내고 설계된 신진대사로 살아가며, 부모는 이제 아이에게 심해, 극지의 추위, 저중력, 혹은 완전한 진공을 위해 만든 몸을 줄 수 있습니다. 두 세대 안에 한 가문은 다른 종류의 생명체가 될 수 있으며, 그것은 스스로 선택한 모습입니다."
+ },
  "self_driving_laboratories": {
   "en": "Self-Driving Laboratories",
   "ko": "자율 실험실"
+ },
+ "self_driving_laboratories_desc": {
+  "en": "Robotic labs run by AI design an experiment, carry it out, read the results and choose the next one, around the clock. A search that once took a team of graduate students a decade can finish over a long weekend, provided someone remembers to restock the reagents.",
+  "ko": "AI가 운영하는 로봇 실험실이 밤낮없이 실험을 설계하고, 수행하고, 결과를 읽고, 다음 실험을 고릅니다. 대학원생 팀이 10년 걸리던 탐색이 긴 주말 동안 끝날 수 있습니다. 누군가 시약 채워 넣는 것만 기억한다면 말입니다."
  },
  "semiautomatic_rifle": {
   "en": "Semi-Automatic Rifle",
   "ko": "반자동 소총"
  },
+ "semiautomatic_rifle_desc": {
+  "en": "Semi-automatic rifles like the M1 Garand give our infantry a much higher rate of fire. This improves their firepower and makes them more effective in a firefight.",
+  "ko": "M1 개런드 같은 반자동 소총은 보병의 발사 속도를 크게 높입니다. 화력이 향상되어 총격전에서 더 효과적으로 싸웁니다."
+ },
  "sexual_revolution": {
   "en": "Sexual Revolution",
   "ko": "성 혁명"
+ },
+ "sexual_revolution_desc": {
+  "en": "A social movement that has challenged traditional ideas about sexuality and relationships. It has led to greater acceptance of premarital sex, contraception, and different family structures.",
+  "ko": "성과 인간관계에 대한 전통적 관념에 도전한 사회 운동입니다. 혼전 성관계, 피임, 다양한 가족 형태를 더 널리 받아들이게 했습니다."
  },
  "smart_grids": {
   "en": "Smart Grids",
   "ko": "스마트 그리드"
  },
+ "smart_grids_desc": {
+  "en": "By incorporating advanced technology into our electrical grids, we can make them more efficient, reliable, and sustainable. It's a smarter way to manage our power.",
+  "ko": "전력망에 첨단 기술을 접목하면 더 효율적이고 안정적이며 지속 가능하게 만들 수 있습니다. 전력을 관리하는 더 영리한 방법입니다."
+ },
  "social_justice_movements": {
   "en": "Social Justice Movements",
   "ko": "사회 정의 운동"
+ },
+ "social_justice_movements_desc": {
+  "en": "Movements that fight for equality, fairness, and human rights. They tackle issues like racial [concept_discrimination] and economic inequality, pushing for social change through activism and advocacy.",
+  "ko": "평등, 공정, 인권을 위해 싸우는 운동입니다. 인종 [concept_discrimination]과 경제적 불평등 같은 문제에 맞서 행동과 옹호 활동으로 사회 변화를 추진합니다."
  },
  "social_media": {
   "en": "Social Media",
   "ko": "소셜 미디어"
  },
+ "social_media_desc": {
+  "en": "Social media platforms have changed the way we communicate and share information. They've given everyone a voice, for better or for worse, and have had a huge impact on our culture and politics.",
+  "ko": "소셜 미디어 플랫폼은 우리가 소통하고 정보를 나누는 방식을 바꿨습니다. 좋든 나쁘든 누구에게나 목소리를 주었고, 문화와 정치에 막대한 영향을 미쳤습니다."
+ },
  "sonar": {
   "en": "Sonar",
   "ko": "소나"
+ },
+ "sonar_desc": {
+  "en": "By using sound to detect objects underwater, sonar has become an essential tool for naval defense. It helps us to find submarines and other underwater threats.",
+  "ko": "소리를 이용해 수중의 물체를 탐지하는 음파 탐지기는 해군 방어에 없어서는 안 될 도구가 되었습니다. 이를 통해 잠수함을 비롯한 수중의 위협을 찾아낼 수 있습니다."
  },
  "space_based_solar_power": {
   "en": "Space-Based Solar Power",
   "ko": "우주 태양광 발전"
  },
+ "space_based_solar_power_desc": {
+  "en": "By putting massive solar collectors in orbit, we could have a reliable and abundant source of clean energy. It's an ambitious idea, but one that could solve our energy problems for good.",
+  "ko": "거대한 태양광 집열판을 궤도에 올리면 안정적이고 풍부한 청정에너지원을 확보할 수 있습니다. 야심 찬 구상이지만, 에너지 문제를 영구히 해결할 수도 있습니다."
+ },
  "space_colonization": {
   "en": "Space Colonization",
   "ko": "우주 식민화"
+ },
+ "space_colonization_desc": {
+  "en": "As our own planet becomes more crowded, we may need to look to the stars for new places to live. Space colonization could be the next great chapter in human history.",
+  "ko": "우리 행성이 점점 붐비게 되면서, 새로운 삶의 터전을 찾아 별들로 눈을 돌려야 할지도 모릅니다. 우주 식민화는 인류 역사의 다음 위대한 장이 될 수 있습니다."
  },
  "space_elevator": {
   "en": "Space Elevator",
   "ko": "우주 엘리베이터"
  },
+ "space_elevator_desc": {
+  "en": "A hypothetical structure that would allow us to travel between Earth and space with ease. It would make space travel much cheaper and could accelerate our exploration of the cosmos.",
+  "ko": "지구와 우주 사이를 손쉽게 오갈 수 있게 해 줄 가상의 구조물입니다. 우주여행의 비용을 크게 낮추고 우주 탐사를 가속할 수 있습니다."
+ },
  "space_exploration": {
   "en": "Space Exploration",
   "ko": "우주 탐사"
+ },
+ "space_exploration_desc": {
+  "en": "Advancements in rocketry and satellite technology have allowed us to explore space. This has been a new era of scientific discovery and a testament to human ingenuity.",
+  "ko": "로켓 공학과 인공위성 기술의 발전으로 우주를 탐사할 수 있게 되었습니다. 이는 과학적 발견의 새 시대이자 인류의 창의력을 보여주는 증거입니다."
  },
  "space_militarization": {
   "en": "Space Militarization",
   "ko": "우주 군사화"
  },
+ "space_militarization_desc": {
+  "en": "As space becomes more important strategically, we're seeing a push to develop and deploy military capabilities there. This raises concerns about the weaponization of space and the need for new rules of engagement.",
+  "ko": "우주의 전략적 중요성이 커지면서, 우주에 군사 역량을 개발하고 배치하려는 움직임이 나타나고 있습니다. 이에 따라 우주의 무기화에 대한 우려가 일고 새로운 교전 수칙의 필요성이 제기됩니다."
+ },
  "stainless_steel_mass_production": {
   "en": "Stainless Steel Mass Production",
   "ko": "스테인리스강 대량 생산"
+ },
+ "stainless_steel_mass_production_desc": {
+  "en": "We can now produce stainless steel in large quantities. This corrosion-resistant and durable material is useful in a wide range of applications.",
+  "ko": "이제 스테인리스강을 대량으로 생산할 수 있습니다. 부식에 강하고 내구성이 뛰어난 이 소재는 폭넓은 분야에서 유용하게 쓰입니다."
  },
  "stealth_technology": {
   "en": "Stealth Technology",
   "ko": "스텔스 기술"
  },
+ "stealth_technology_desc": {
+  "en": "By using special materials and designs, we can make our military assets nearly invisible to radar and other [concept_detection] systems. It's a powerful advantage in modern warfare.",
+  "ko": "특수한 소재와 설계를 사용하면 군사 자산을 레이더를 비롯한 [concept_detection] 체계에 거의 보이지 않게 만들 수 있습니다. 이는 현대전에서 강력한 이점입니다."
+ },
  "supersonic_aircraft": {
   "en": "Supersonic Aircraft",
   "ko": "초음속 항공기"
+ },
+ "supersonic_aircraft_desc": {
+  "en": "Aircraft that can travel faster than the speed of sound. They've made air travel faster and have enhanced our military aviation capabilities.",
+  "ko": "소리보다 빠르게 날 수 있는 항공기입니다. 항공 여행을 더 빠르게 만들었고 군용기의 역량을 향상시켰습니다."
  },
  "supply_chain_management": {
   "en": "Supply Chain Management",
   "ko": "공급망 관리"
  },
+ "supply_chain_management_desc": {
+  "en": "By using technology and data to optimize our supply chains, we can make them more efficient and less costly. It's all about getting the right things to the right place at the right time.",
+  "ko": "기술과 데이터를 활용해 공급망을 최적화하면 효율은 높이고 비용은 줄일 수 있습니다. 핵심은 필요한 물건을 알맞은 때에 알맞은 곳으로 보내는 것입니다."
+ },
  "swarm_technology": {
   "en": "Swarm Technology",
   "ko": "군집 기술"
+ },
+ "swarm_technology_desc": {
+  "en": "By coordinating large groups of autonomous systems, we can create powerful new tools for reconnaissance, defense, and attack. The whole is truly greater than the sum of its parts.",
+  "ko": "대규모의 자율 체계 무리를 조율하면 정찰, 방어, 공격을 위한 강력한 새 도구를 만들 수 있습니다. 전체는 그야말로 부분의 합보다 큽니다."
  },
  "synthetic_biology": {
   "en": "Synthetic Biology",
   "ko": "합성 생물학"
  },
+ "synthetic_biology_desc": {
+  "en": "By designing and building new biological parts and systems, we can create solutions to some of the world's most pressing problems. It's a field with enormous potential, and some significant risks.",
+  "ko": "새로운 생물학적 부품과 체계를 설계하고 제작하면 세계에서 가장 시급한 문제들의 해법을 만들어낼 수 있습니다. 막대한 잠재력과 상당한 위험을 함께 지닌 분야입니다."
+ },
  "tactical_nuclear_weapons": {
   "en": "Tactical Nuclear Weapons",
   "ko": "전술 핵무기"
+ },
+ "tactical_nuclear_weapons_desc": {
+  "en": "Smaller, more versatile nuclear weapons that can be used on the battlefield. They expand our strategic options, but also make the use of nuclear weapons a more thinkable proposition.",
+  "ko": "전장에서 사용할 수 있는 더 작고 다재다능한 핵무기입니다. 전략적 선택지를 넓혀 주지만, 핵무기 사용을 더 생각해 볼 만한 일로 만들기도 합니다."
  },
  "telemedicine": {
   "en": "Telemedicine",
   "ko": "원격 의료"
  },
+ "telemedicine_desc": {
+  "en": "By delivering healthcare services remotely, we can improve access to care for people in underserved areas. It's a more efficient way to use our medical resources, and it's becoming more common all the time.",
+  "ko": "의료 서비스를 원격으로 제공하면 의료 취약 지역 주민들의 의료 접근성을 높일 수 있습니다. 의료 자원을 더 효율적으로 활용하는 방법이며, 갈수록 보편화되고 있습니다."
+ },
  "telepathic_communities": {
   "en": "Telepathic Communities",
   "ko": "텔레파시 공동체"
+ },
+ "telepathic_communities_desc": {
+  "en": "What if we could communicate directly from mind to mind? Telepathic communities, connected by brain-computer interfaces, could foster a new level of empathy and understanding.",
+  "ko": "마음에서 마음으로 직접 소통할 수 있다면 어떨까요? 뇌-컴퓨터 인터페이스로 연결된 텔레파시 공동체는 새로운 차원의 공감과 이해를 키워낼 수 있습니다."
  },
  "television": {
   "en": "Television",
@@ -711,56 +1419,116 @@
   "en": "Television Broadcasting",
   "ko": "텔레비전 방송"
  },
+ "television_broadcasting_desc": {
+  "en": "The rise of television has changed the way we get our news and entertainment. It has become a powerful force in shaping public opinion, for better or for worse.",
+  "ko": "텔레비전의 부상은 우리가 뉴스와 오락을 접하는 방식을 바꿔 놓았습니다. 좋든 나쁘든 여론을 형성하는 강력한 힘이 되었습니다."
+ },
+ "television_desc": {
+  "en": "Television has revolutionized entertainment and communication. It has become a powerful medium for spreading information and shaping public opinion, one flickering screen at a time.",
+  "ko": "텔레비전은 오락과 통신에 혁명을 일으켰습니다. 깜빡이는 화면 하나하나를 통해 정보를 퍼뜨리고 여론을 형성하는 강력한 매체가 되었습니다."
+ },
  "terraforming": {
   "en": "Terraforming",
   "ko": "테라포밍"
+ },
+ "terraforming_desc": {
+  "en": "Geoengineering proved that a planet's climate can be changed on purpose. Terraforming turns the same craft on other worlds: mirrors in orbit to warm Mars, factories to thicken its air, a sunshade to cool Venus. The work takes decades and the reward centuries, and the first children to walk under a Martian sky without a helmet have not yet been born.",
+  "ko": "지구공학은 행성의 기후를 의도적으로 바꿀 수 있음을 증명했습니다. 테라포밍은 같은 기술을 다른 천체에 적용합니다. 궤도의 거울로 화성을 데우고, 공장으로 화성의 대기를 두텁게 하며, 차광막으로 금성을 식힙니다. 작업에는 수십 년이 걸리고 그 결실을 누리는 데에는 수 세기가 걸리며, 화성의 하늘 아래를 헬멧 없이 걸을 첫 아이들은 아직 태어나지 않았습니다."
  },
  "terrorism_and_anti_terrorism": {
   "en": "Terrorism and Antiterrorism",
   "ko": "테러리즘과 대테러"
  },
+ "terrorism_and_anti_terrorism_desc": {
+  "en": "The rise of terrorism has forced us to develop new strategies to protect ourselves. This has redefined our national security priorities and led to a new era of global cooperation and conflict.",
+  "ko": "테러리즘의 대두로 우리는 스스로를 지키기 위한 새로운 전략을 개발해야만 했습니다. 이는 국가 안보의 우선순위를 다시 정하게 했고, 세계적 협력과 분쟁의 새 시대를 열었습니다."
+ },
  "transistors": {
   "en": "Transistor Technology",
   "ko": "트랜지스터 기술"
+ },
+ "transistors_desc": {
+  "en": "The transistor is the tiny switch that makes all of our modern electronics possible. Its invention has led to a revolution in computing and communication, changing the world in countless ways.",
+  "ko": "트랜지스터는 현대의 모든 전자 기기를 가능하게 하는 작은 스위치입니다. 그 발명은 컴퓨팅과 통신에 혁명을 일으켜 셀 수 없이 많은 방식으로 세상을 바꿨습니다."
  },
  "universal_basic_income": {
   "en": "Universal Basic Income",
   "ko": "보편적 기본소득"
  },
+ "universal_basic_income_desc": {
+  "en": "The idea of giving everyone a basic income is gaining traction as a way to address economic inequality and automation. It's a bold idea, but one that could reshape our society for the better.",
+  "ko": "모두에게 기본 소득을 지급하자는 구상이 경제적 불평등과 자동화에 대처하는 방안으로 힘을 얻고 있습니다. 대담한 발상이지만, 우리 사회를 더 나은 모습으로 바꿀 수도 있습니다."
+ },
  "universal_digital_identity": {
   "en": "Universal Digital Identity",
   "ko": "보편적 디지털 신원"
+ },
+ "universal_digital_identity_desc": {
+  "en": "State-issued digital identity becomes the substrate for voting, banking, healthcare, and movement. Privacy collapses into a binary: state-trusted or state-suspect.",
+  "ko": "국가가 발급하는 디지털 신원이 투표, 금융, 의료, 이동의 기반이 됩니다. 사생활은 국가가 신뢰하는 자와 국가가 의심하는 자라는 이분법으로 무너집니다."
  },
  "universal_translation": {
   "en": "Universal Translation",
   "ko": "만능 번역"
  },
+ "universal_translation_desc": {
+  "en": "Real-time translation in every earpiece and on every screen, cheap enough that the language a person was raised in no longer decides whom they can work, study or argue with. A farmer in Anatolia reads the Basque press, and a nurse from Kerala takes a shift in Tamil Nadu without learning a word of Tamil. Peoples kept apart for centuries by grammar can now meet as neighbors.",
+  "ko": "모든 이어폰과 모든 화면에서 이루어지는 실시간 번역이 충분히 저렴해지면서, 더 이상 어떤 언어를 쓰며 자랐는지가 누구와 함께 일하고 공부하고 논쟁할 수 있는지를 결정하지 않게 됩니다. 아나톨리아의 농부가 바스크 신문을 읽고, 케랄라 출신의 간호사가 타밀어 한마디 배우지 않고도 타밀 나두에서 교대 근무를 맡습니다. 수 세기 동안 문법으로 갈라져 있던 민족들이 이제 이웃으로 만날 수 있습니다."
+ },
  "unmanned_aerial_vehicles": {
   "en": "Unmanned Aerial Vehicles",
   "ko": "무인 항공기"
+ },
+ "unmanned_aerial_vehicles_desc": {
+  "en": "Drones have changed the face of warfare. They allow us to conduct surveillance and precision strikes without risking the lives of our pilots, giving us a powerful new tool in our military arsenal.",
+  "ko": "드론은 전쟁의 양상을 바꿔 놓았습니다. 조종사의 목숨을 걸지 않고도 감시와 정밀 타격을 수행할 수 있게 해 주어, 우리 군에 강력한 새 도구를 제공합니다."
  },
  "vactrains": {
   "en": "Vactrains",
   "ko": "진공 열차"
  },
+ "vactrains_desc": {
+  "en": "Pump the air out of a sealed tube and a maglev capsule inside meets almost nothing to slow it down. Superconducting magnets carry it at an airliner's speed for a fraction of the energy, and freight pods share the tubes around the clock. Cities five hundred miles apart are now less than an hour apart.",
+  "ko": "밀폐된 관에서 공기를 빼내면 그 안의 자기 부상 캡슐은 속도를 늦추는 저항을 거의 받지 않습니다. 초전도 자석이 훨씬 적은 에너지로 캡슐을 여객기의 속도로 실어 나르고, 화물 캡슐은 밤낮없이 관을 함께 이용합니다. 500마일 떨어진 도시들이 이제 한 시간 이내 거리가 되었습니다."
+ },
  "video_games": {
   "en": "Video Games",
   "ko": "비디오 게임"
+ },
+ "video_games_desc": {
+  "en": "Video games have become a massive new form of entertainment and art. They've had a huge influence on popular culture, and they're only getting more immersive and complex.",
+  "ko": "비디오 게임은 거대한 새 오락 및 예술 형식이 되었습니다. 대중문화에 막대한 영향을 끼쳐 왔으며, 갈수록 더 몰입감 있고 복잡해지고 있습니다."
  },
  "virtual_reality": {
   "en": "Virtual Reality",
   "ko": "가상 현실"
  },
+ "virtual_reality_desc": {
+  "en": "Virtual reality technologies can create incredibly immersive experiences for entertainment, education, and training. It's a new way to interact with the digital world, and it's full of potential.",
+  "ko": "가상 현실 기술은 오락, 교육, 훈련을 위한 놀라울 만큼 몰입감 있는 경험을 만들어낼 수 있습니다. 디지털 세계와 상호 작용하는 새로운 방식이며, 잠재력이 넘칩니다."
+ },
  "von_neumann_machines": {
   "en": "Von Neumann Machines",
   "ko": "폰 노이만 기계"
+ },
+ "von_neumann_machines_desc": {
+  "en": "John von Neumann asked whether a machine could build a copy of itself. Ours can: a seed factory digs its own ore, makes its own parts and assembles a second factory, and the two make four. Construction crews now mostly decide where the next copy goes. The plants that fabricate our colony modules copy themselves too, and the asteroid belt fills with miners nobody launched.",
+  "ko": "존 폰 노이만은 기계가 자신의 복제품을 만들 수 있는지 물었습니다. 우리의 기계는 할 수 있습니다. 씨앗 공장은 스스로 광석을 캐고 부품을 만들어 두 번째 공장을 조립하며, 그 둘은 넷을 만듭니다. 이제 건설 인력은 주로 다음 복제품을 어디에 둘지 결정합니다. 식민지 모듈을 제작하는 공장들도 스스로를 복제하며, 소행성대는 아무도 발사한 적 없는 채굴 기계들로 가득 찹니다."
  },
  "wireless_internet": {
   "en": "Wireless Internet (Wi-Fi)",
   "ko": "무선 인터넷(Wi-Fi)"
  },
+ "wireless_internet_desc": {
+  "en": "Wi-Fi has made it possible to connect to the internet without cables. It has made our lives more convenient and has revolutionized the way we work, communicate, and entertain ourselves.",
+  "ko": "와이파이 덕분에 케이블 없이 인터넷에 접속할 수 있게 되었습니다. 우리의 삶은 더 편리해졌고, 일하고 소통하고 여가를 즐기는 방식에 혁명이 일어났습니다."
+ },
  "world_wide_web": {
   "en": "World Wide Web",
   "ko": "월드 와이드 웹"
+ },
+ "world_wide_web_desc": {
+  "en": "The World Wide Web has transformed the way we access and share information. It has created a global platform for collaboration and innovation, connecting us all in a vast network of knowledge.",
+  "ko": "월드 와이드 웹은 우리가 정보에 접근하고 공유하는 방식을 바꿔 놓았습니다. 협력과 혁신을 위한 세계적인 토대를 만들어, 우리 모두를 거대한 지식의 그물망으로 연결합니다."
  }
 }

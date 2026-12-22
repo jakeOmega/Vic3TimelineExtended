@@ -3,9 +3,17 @@
   "en": "Peaceful Integration",
   "ko": "평화적 통합"
  },
+ "annex_subject_peaceful_action_name": {
+  "en": "Peaceful Integration",
+  "ko": "평화적 통합"
+ },
  "annex_subject_peaceful_action_notification_desc": {
   "en": "[INITIATOR_COUNTRY.GetName] has peacefully integrated [TARGET_COUNTRY.GetName].",
   "ko": "[INITIATOR_COUNTRY.GetName](이)가 [TARGET_COUNTRY.GetName](을)를 평화적으로 통합했습니다."
+ },
+ "annex_subject_peaceful_action_notification_name": {
+  "en": "Peaceful Integration",
+  "ko": "평화적 통합"
  },
  "annex_subject_peaceful_action_propose_name": {
   "en": "Propose Peaceful Integration",
@@ -207,6 +215,10 @@
   "en": "[INITIATOR_COUNTRY.GetName] has initiated [concept_decolonization_system] of [TARGET_COUNTRY.GetName].",
   "ko": "[INITIATOR_COUNTRY.GetName](이)가 [TARGET_COUNTRY.GetName]의 [concept_decolonization_system]를 개시했습니다."
  },
+ "decolonize_diplo_action_action_notification_name": {
+  "en": "Decolonization",
+  "ko": "탈식민지화"
+ },
  "decolonize_diplo_action_desc": {
   "en": "Release a colonial territory as an independent nation.",
   "ko": "식민 영토를 독립 국가로 해방합니다."
@@ -219,6 +231,10 @@
   "en": "End Diplomatic Alignment",
   "ko": "외교적 동조 종료"
  },
+ "diplomatic_alignment_action_name": {
+  "en": "Diplomatic Alignment",
+  "ko": "외교적 동조"
+ },
  "diplomatic_alignment_action_notification_break_desc": {
   "en": "[INITIATOR_COUNTRY.GetName] has ended their alignment of [TARGET_COUNTRY.GetName]'s foreign policy with their own.",
   "ko": "[INITIATOR_COUNTRY.GetName](이)가 [TARGET_COUNTRY.GetName]의 외교 정책을 자국에 맞추던 것을 끝냈습니다."
@@ -230,6 +246,14 @@
  "diplomatic_alignment_action_notification_desc": {
   "en": "[INITIATOR_COUNTRY.GetName] has aligned [TARGET_COUNTRY.GetName]'s foreign policy with their own.",
   "ko": "[INITIATOR_COUNTRY.GetName](이)가 [TARGET_COUNTRY.GetName]의 외교 정책을 자국에 맞추었습니다."
+ },
+ "diplomatic_alignment_action_notification_name": {
+  "en": "Diplomatic Alignment",
+  "ko": "외교적 동조"
+ },
+ "diplomatic_alignment_action_propose_name": {
+  "en": "Diplomatic Alignment",
+  "ko": "외교적 동조"
  },
  "diplomatic_alignment_desc": {
   "en": "Diplomatic Alignment is a [concept_diplomatic_action] that allows a country to influence the foreign policy of another country.",
@@ -299,9 +323,17 @@
   "en": "Foreign Affairs Ministry: Diplomacy Advance",
   "ko": "외무부: 외교 진전"
  },
+ "ministry_fa_diplomacy_advance_desc": {
+  "en": "A strong positive boost to ministry law enactment progress from a recent event.",
+  "ko": "최근 사건으로 부처 법 제정 진행도에 강한 긍정적 효과가 있습니다."
+ },
  "ministry_fa_diplomacy_cautious": {
   "en": "Foreign Affairs Ministry: Diplomacy Cautious Advance",
   "ko": "외무부: 외교의 신중한 진전"
+ },
+ "ministry_fa_diplomacy_cautious_desc": {
+  "en": "A smaller positive boost to ministry law enactment progress from a recent event.",
+  "ko": "최근 사건으로 부처 법 제정 진행도에 작은 긍정적 효과가 있습니다."
  },
  "ministry_fa_diplomacy_stall": {
   "en": "Foreign Affairs Ministry: Diplomacy Stall",
@@ -352,6 +384,14 @@
   "ko": "[Concept('concept_power_bloc_leader', '$concept_power_bloc_leader_short|q$')]은 외교적 동조 [concept_diplomatic_action]을 사용해 [concept_country]의 외교 정책을 [concept_power_bloc]에 맞출 수 있습니다."
  },
  "principle_diplomacy_1_desc": {
+  "en": "The [concept_power_bloc] encourages diplomacy and peaceful resolution of conflicts.",
+  "ko": "[concept_power_bloc]이 외교와 분쟁의 평화적 해결을 장려합니다."
+ },
+ "principle_diplomacy_2_desc": {
+  "en": "The [concept_power_bloc] encourages diplomacy and peaceful resolution of conflicts.",
+  "ko": "[concept_power_bloc]이 외교와 분쟁의 평화적 해결을 장려합니다."
+ },
+ "principle_diplomacy_3_desc": {
   "en": "The [concept_power_bloc] encourages diplomacy and peaceful resolution of conflicts.",
   "ko": "[concept_power_bloc]이 외교와 분쟁의 평화적 해결을 장려합니다."
  },
@@ -487,6 +527,10 @@
   "en": "#b [THIS.GetState.GetName]#!\\nIn your bombers' reach: your subject #v [THIS.GetState.MakeScope.Var('te_jmap_rch_via').GetCountry.GetName]#! holds a state in its strategic region, #v [THIS.GetState.GetStateRegion.GetStrategicRegion.GetNameNoFormatting]#!.",
   "ko": "#b [THIS.GetState.GetName]#!\\n우리 폭격기 사정권: 우리의 종속국 #v [THIS.GetState.MakeScope.Var('te_jmap_rch_via').GetCountry.GetName]#!(이)가 해당 전략 지역 #v [THIS.GetState.GetStateRegion.GetStrategicRegion.GetNameNoFormatting]#!에 주를 보유하고 있습니다."
  },
+ "te_rc_technology_embargo_pact_desc": {
+  "en": "[SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName] has placed [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName] under a technology embargo.",
+  "ko": "[SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName](이)가 [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]에 기술 금수를 부과했습니다."
+ },
  "te_seabed_administer_claims_pact_desc": {
   "en": "[SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName] administers the seabed claims of [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]",
   "ko": "[SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName](이)가 [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]의 해저 청구권을 관리합니다"
@@ -559,9 +603,17 @@
   "en": "[TARGET_COUNTRY.GetName] will not pledge their vote against the resolution.",
   "ko": "[TARGET_COUNTRY.GetName](은)는 결의안에 반대 투표하겠다고 약속하지 않을 것입니다."
  },
+ "un_secure_commitment_against_action_proposal_declined_name": {
+  "en": "Our approach was refused",
+  "ko": "우리의 요청이 거절됨"
+ },
  "un_secure_commitment_against_action_proposal_notification_desc": {
   "en": "[INITIATOR_COUNTRY.GetName] asks us to vote against the resolution before the [concept_un_general_assembly].",
   "ko": "[INITIATOR_COUNTRY.GetName](이)가 [concept_un_general_assembly]에 상정된 결의안에 반대 투표해 달라고 요청합니다."
+ },
+ "un_secure_commitment_against_action_proposal_notification_name": {
+  "en": "A request for our vote at the United Nations",
+  "ko": "국제 연합에서의 표결 요청"
  },
  "voluntary_union_proposal_accepted_desc": {
   "en": "[TARGET_COUNTRY.GetName] has accepted our proposal of voluntary union.",

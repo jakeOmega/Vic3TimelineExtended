@@ -11,6 +11,10 @@
   "en": "Bombay",
   "ko": "봄베이"
  },
+ "BOM_ADJ": {
+  "en": "Bombay",
+  "ko": "봄베이"
+ },
  "BUE": {
   "en": "Buenos Aires",
   "ko": "부에노스 아이레스"
@@ -55,6 +59,10 @@
   "en": "Dubai",
   "ko": "두바이"
  },
+ "DXB_ADJ": {
+  "en": "Dubai",
+  "ko": "두바이"
+ },
  "FIU": {
   "en": "Fiume",
   "ko": "피우메"
@@ -80,6 +88,10 @@
   "ko": "과야킬"
  },
  "HKG": {
+  "en": "Hong Kong",
+  "ko": "홍콩"
+ },
+ "HKG_ADJ": {
   "en": "Hong Kong",
   "ko": "홍콩"
  },
@@ -111,7 +123,15 @@
   "en": "New York",
   "ko": "뉴욕"
  },
+ "NYC_ADJ": {
+  "en": "New York",
+  "ko": "뉴욕"
+ },
  "OCL": {
+  "en": "Calabar",
+  "ko": "칼라바르"
+ },
+ "OCL_ADJ": {
   "en": "Calabar",
   "ko": "칼라바르"
  },

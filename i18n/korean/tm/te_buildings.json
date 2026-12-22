@@ -71,6 +71,10 @@
   "en": "Annual [concept_antimatter_facility] Progress",
   "ko": "연간 [concept_antimatter_facility] 진척도"
  },
+ "building_annual_antimatter_facility_progress_desc": {
+  "en": "[concept_antimatter_facility] Progress",
+  "ko": "[concept_antimatter_facility] 진척도"
+ },
  "building_annual_consciousness_network_progress": {
   "en": "Annual Consciousness Network Progress",
   "ko": "연간 의식 네트워크 진척도"
@@ -344,6 +348,10 @@
   "ko": "크로뮴 광산"
  },
  "building_chromium_mine_throughput_add": {
+  "en": "$building_chromium_mine$ building [concept_throughput]",
+  "ko": "$building_chromium_mine$ 건물 [concept_throughput]"
+ },
+ "building_chromium_mine_throughput_add_desc": {
   "en": "$building_chromium_mine$ building [concept_throughput]",
   "ko": "$building_chromium_mine$ 건물 [concept_throughput]"
  },
@@ -873,7 +881,7 @@
  },
  "building_generic_tank_farm": {
   "en": "Tank Farm",
-  "ko": "저장 탱크 단지"
+  "ko": "저유 탱크 단지"
  },
  "building_generic_tank_farm_desc": {
   "en": "An oil storage and refining depot with rows of massive tanks feeding petroleum products to industry and transport.",
@@ -939,6 +947,10 @@
   "en": "$building_graphite_mine$ building [concept_throughput]",
   "ko": "$building_graphite_mine$ 건물 [concept_throughput]"
  },
+ "building_graphite_mine_throughput_add_desc": {
+  "en": "$building_graphite_mine$ building [concept_throughput]",
+  "ko": "$building_graphite_mine$ 건물 [concept_throughput]"
+ },
  "building_great_indian_railway_jamalpur_works": {
   "en": "Great Indian Railway Jamalpur Works",
   "ko": "대인도 철도 자말푸르 공장"
@@ -986,6 +998,10 @@
  "building_group_bg_bureaucracy_throughput_add": {
   "en": "Government Administration [concept_throughput] Modifier",
   "ko": "정부 행정 청사 [concept_throughput] 변화 요인"
+ },
+ "building_group_bg_bureaucracy_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $bg_bureaucracy$ buildings",
+  "ko": "$bg_bureaucracy$ 건물의 투입과 산출 모두에 대한 보너스 또는 불이익"
  },
  "building_group_bg_clean_power_construction_efficiency_add": {
   "en": "$bg_clean_power$ Construction Efficiency",
@@ -1039,6 +1055,10 @@
   "en": "[concept_infrastructure_usage] of $bg_power$ buildings",
   "ko": "$bg_power$ 건물의 [concept_infrastructure_usage]"
  },
+ "building_group_bg_power_infrastructure_usage_mult_desc": {
+  "en": "A bonus or penalty to the [concept_infrastructure_usage] of $bg_power$ buildings",
+  "ko": "$bg_power$ 건물의 [concept_infrastructure_usage]에 대한 보너스 또는 불이익"
+ },
  "building_group_bg_power_throughput_add": {
   "en": "Power Plant [concept_throughput]",
   "ko": "발전소 [concept_throughput]"
@@ -1050,6 +1070,10 @@
  "building_group_bg_ship_construction_construction_efficiency_add": {
   "en": "$bg_ship_construction$ Construction Efficiency",
   "ko": "$bg_ship_construction$ 건설 효율"
+ },
+ "building_group_bg_ship_construction_construction_efficiency_add_desc": {
+  "en": "An increase or decrease to the weekly [concept_construction] progress for $bg_ship_construction$ buildings",
+  "ko": "$bg_ship_construction$ 건물의 주간 [concept_construction] 진척 증감"
  },
  "building_group_bg_trade_employee_mult": {
   "en": "Trade Employee Multiplier",
@@ -1063,9 +1087,17 @@
   "en": "Urban Facilities Employee Multiplier",
   "ko": "도시 시설 고용 인원 배수"
  },
+ "building_group_bg_urban_facilities_employee_mult_desc": {
+  "en": "A percentage change to the number of employees in $bg_urban_facilities$ buildings",
+  "ko": "$bg_urban_facilities$ 건물의 고용 인원 비율 증감"
+ },
  "building_group_te_construction_market_bg_employee_mult": {
   "en": "Construction Site [concept_workforce]",
   "ko": "건설 부지 [concept_workforce]"
+ },
+ "building_group_te_construction_market_bg_employee_mult_desc": {
+  "en": "A percentage change to the number of employees in $te_construction_market_bg$ buildings",
+  "ko": "$te_construction_market_bg$ 건물의 고용 인원 비율 증감"
  },
  "building_guinness_st_james_gate_brewery": {
   "en": "Guinness St. James's Gate Brewery",
@@ -1172,6 +1204,10 @@
   "ko": "산업 광물 및 소금 광산"
  },
  "building_industrial_mineral_salt_mine_throughput_add": {
+  "en": "$building_industrial_mineral_salt_mine$ building [concept_throughput]",
+  "ko": "$building_industrial_mineral_salt_mine$ 건물 [concept_throughput]"
+ },
+ "building_industrial_mineral_salt_mine_throughput_add_desc": {
   "en": "$building_industrial_mineral_salt_mine$ building [concept_throughput]",
   "ko": "$building_industrial_mineral_salt_mine$ 건물 [concept_throughput]"
  },
@@ -1295,6 +1331,10 @@
   "en": "$building_lithium_mine$ building [concept_throughput]",
   "ko": "$building_lithium_mine$ 건물 [concept_throughput]"
  },
+ "building_lithium_mine_throughput_add_desc": {
+  "en": "$building_lithium_mine$ building [concept_throughput]",
+  "ko": "$building_lithium_mine$ 건물 [concept_throughput]"
+ },
  "building_lkab_kiruna_mine": {
   "en": "LKAB Kiruna Iron Mine",
   "ko": "LKAB 키루나 철광산"
@@ -1316,6 +1356,10 @@
   "ko": "망가니즈 광산"
  },
  "building_manganese_mine_throughput_add": {
+  "en": "$building_manganese_mine$ building [concept_throughput]",
+  "ko": "$building_manganese_mine$ 건물 [concept_throughput]"
+ },
+ "building_manganese_mine_throughput_add_desc": {
   "en": "$building_manganese_mine$ building [concept_throughput]",
   "ko": "$building_manganese_mine$ 건물 [concept_throughput]"
  },
@@ -1495,6 +1539,10 @@
   "en": "$building_nickel_cobalt_mine$ building [concept_throughput]",
   "ko": "$building_nickel_cobalt_mine$ 건물 [concept_throughput]"
  },
+ "building_nickel_cobalt_mine_throughput_add_desc": {
+  "en": "$building_nickel_cobalt_mine$ building [concept_throughput]",
+  "ko": "$building_nickel_cobalt_mine$ 건물 [concept_throughput]"
+ },
  "building_nintendo_development_center": {
   "en": "Nintendo Development Center",
   "ko": "닌텐도 개발 센터"
@@ -1556,6 +1604,10 @@
   "ko": "심해 광산"
  },
  "building_ocean_mine_throughput_add": {
+  "en": "$building_ocean_mine$ building [concept_throughput]",
+  "ko": "$building_ocean_mine$ 건물 [concept_throughput]"
+ },
+ "building_ocean_mine_throughput_add_desc": {
   "en": "$building_ocean_mine$ building [concept_throughput]",
   "ko": "$building_ocean_mine$ 건물 [concept_throughput]"
  },
@@ -1667,6 +1719,10 @@
   "en": "$building_phosphate_mine$ building [concept_throughput]",
   "ko": "$building_phosphate_mine$ 건물 [concept_throughput]"
  },
+ "building_phosphate_mine_throughput_add_desc": {
+  "en": "$building_phosphate_mine$ building [concept_throughput]",
+  "ko": "$building_phosphate_mine$ 건물 [concept_throughput]"
+ },
  "building_pirelli_bicocca_plant": {
   "en": "Pirelli Bicocca Plant",
   "ko": "피렐리 비코카 공장"
@@ -1683,6 +1739,10 @@
   "en": "$building_platinum_group_metals_mine$ building [concept_throughput]",
   "ko": "$building_platinum_group_metals_mine$ 건물 [concept_throughput]"
  },
+ "building_platinum_group_metals_mine_throughput_add_desc": {
+  "en": "$building_platinum_group_metals_mine$ building [concept_throughput]",
+  "ko": "$building_platinum_group_metals_mine$ 건물 [concept_throughput]"
+ },
  "building_portalis_lyon_silk_house": {
   "en": "Portalis Lyon Silk House",
   "ko": "포르탈리스 리옹 비단 상회"
@@ -1695,6 +1755,10 @@
   "en": "$building_potash_mine$ building [concept_throughput]",
   "ko": "$building_potash_mine$ 건물 [concept_throughput]"
  },
+ "building_potash_mine_throughput_add_desc": {
+  "en": "$building_potash_mine$ building [concept_throughput]",
+  "ko": "$building_potash_mine$ 건물 [concept_throughput]"
+ },
  "building_power_bloc_hq": {
   "en": "Power Bloc Headquarters",
   "ko": "세력 블록 본부"
@@ -1704,6 +1768,10 @@
   "ko": "귀금속·희소 금속·기초 금속 광산"
  },
  "building_precious_minor_base_metal_mine_throughput_add": {
+  "en": "$building_precious_minor_base_metal_mine$ building [concept_throughput]",
+  "ko": "$building_precious_minor_base_metal_mine$ 건물 [concept_throughput]"
+ },
+ "building_precious_minor_base_metal_mine_throughput_add_desc": {
   "en": "$building_precious_minor_base_metal_mine$ building [concept_throughput]",
   "ko": "$building_precious_minor_base_metal_mine$ 건물 [concept_throughput]"
  },
@@ -1748,6 +1816,10 @@
   "ko": "희토류 금속 광산"
  },
  "building_rare_earth_metals_mine_throughput_add": {
+  "en": "$building_rare_earth_metals_mine$ building [concept_throughput]",
+  "ko": "$building_rare_earth_metals_mine$ 건물 [concept_throughput]"
+ },
+ "building_rare_earth_metals_mine_throughput_add_desc": {
   "en": "$building_rare_earth_metals_mine$ building [concept_throughput]",
   "ko": "$building_rare_earth_metals_mine$ 건물 [concept_throughput]"
  },
@@ -1913,7 +1985,7 @@
  },
  "building_saudi_aramco_abqaiq_plant": {
   "en": "Abqaiq Plant",
-  "ko": "아브카이크 공장"
+  "ko": "압카이크 처리 시설"
  },
  "building_schichau_elbing_shipyard": {
   "en": "Schichau-Werke Elbing",
@@ -2023,6 +2095,10 @@
   "en": "A free Solar Receiver slot: #v [GetPlayer.MakeScope.ScriptValue('solar_receiver_slots_remaining')|0]#! free across the country (levels [concept_under_construction] count as taken)",
   "ko": "빈 태양 에너지 수신소 자리: 전국에 #v [GetPlayer.MakeScope.ScriptValue('solar_receiver_slots_remaining')|0]#!개 남음 ([concept_under_construction] 단계도 차지한 것으로 셈)"
  },
+ "building_solar_receiver_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_solar_receiver$ buildings",
+  "ko": "$building_solar_receiver$ 건물의 투입과 산출 모두에 대한 보너스 또는 불이익"
+ },
  "building_sony_pictures_studios": {
   "en": "Sony Pictures Studios",
   "ko": "소니 픽처스 스튜디오"
@@ -2043,17 +2119,25 @@
   "en": "Space Elevator Construction Site",
   "ko": "우주 엘리베이터 건설 부지"
  },
+ "building_space_elevator_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_space_elevator$ buildings",
+  "ko": "$building_space_elevator$ 건물의 투입과 산출 모두에 대한 보너스 또는 불이익"
+ },
  "building_space_forces_base": {
   "en": "Space Forces Base",
   "ko": "우주군 기지"
  },
  "building_space_forces_base_desc": {
   "en": "Barracks and training halls for the people who crew our warships in space and fight as their marines. Each staffed level trains #v 1,000#! [concept_sr_space_personnel]. A point of fleet strength needs #v 100#! of them to crew it, or #v 50#! with $artificial_intelligence$. A marine battalion needs #v 1,000#!. So does a level of Spaceport, Defenses, Black Site, Training Ground or Nuclear Command Center at a colony of ours. When ships are destroyed or marines lost, the base's $spacers_no_icon$ die with them.",
-  "ko": "우주 군함에 승선해 해병으로 싸우는 사람들을 위한 병영과 훈련장입니다. 인력이 충원된 단계마다 #v 1,000#!명의 [concept_sr_space_personnel]을 훈련합니다. 선단 전력 1포인트에는 승무원으로 #v 100#!명이 필요하고, $artificial_intelligence$이 있으면 #v 50#!명이 필요합니다. 해병 대대에는 #v 1,000#!명이 필요합니다. 자국 식민지의 우주 공항, 방어 시설, 비밀 수용소, 훈련장, 핵 지휘소 1단계에도 같은 수가 필요합니다. 함선이 파괴되거나 해병을 잃으면 기지의 $spacers_no_icon$도 함께 죽습니다."
+  "ko": "우주 군함에 승선해 해병으로 싸우는 사람들을 위한 병영과 훈련장입니다. 인력이 충원된 단계마다 #v 1,000#!명의 [concept_sr_space_personnel]을 훈련합니다. 선단 전력 1포인트에는 승무원으로 #v 100#!명이 필요하고, $artificial_intelligence$이 있으면 #v 50#!명이 필요합니다. 해병 대대에는 #v 1,000#!명이 필요합니다. 자국 식민지의 우주공항, 방어 시설, 비밀 수용소, 훈련장, 핵 지휘소 1단계에도 같은 수가 필요합니다. 함선이 파괴되거나 해병을 잃으면 기지의 $spacers_no_icon$도 함께 죽습니다."
  },
  "building_space_mine": {
   "en": "Extraplanetary Mine",
   "ko": "외계 광산"
+ },
+ "building_space_mine_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_space_mine$ buildings",
+  "ko": "$building_space_mine$ 건물의 투입과 산출 모두에 대한 보너스 또는 불이익"
  },
  "building_space_program": {
   "en": "Space Program",
@@ -2071,6 +2155,10 @@
   "en": "Resort Colony",
   "ko": "휴양 식민지"
  },
+ "building_space_resort_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_space_resort$ buildings",
+  "ko": "$building_space_resort$ 건물의 투입과 산출 모두에 대한 보너스 또는 불이익"
+ },
  "building_spacex_starbase": {
   "en": "Starbase",
   "ko": "스타베이스"
@@ -2080,6 +2168,10 @@
   "ko": "특수 합금 금속 광산"
  },
  "building_specialty_alloy_metal_mine_throughput_add": {
+  "en": "$building_specialty_alloy_metal_mine$ building [concept_throughput]",
+  "ko": "$building_specialty_alloy_metal_mine$ 건물 [concept_throughput]"
+ },
+ "building_specialty_alloy_metal_mine_throughput_add_desc": {
   "en": "$building_specialty_alloy_metal_mine$ building [concept_throughput]",
   "ko": "$building_specialty_alloy_metal_mine$ 건물 [concept_throughput]"
  },
@@ -2095,17 +2187,33 @@
   "en": "$sr_site_name_arcadia_planitia$ Colony",
   "ko": "$sr_site_name_arcadia_planitia$ 식민지"
  },
+ "building_sr_site_arcadia_planitia_desc": {
+  "en": "The colony on $sr_site_name_arcadia_planitia$, named here so that the Cede Colony treaty article can move it from one country to another. It is never built.",
+  "ko": "$sr_site_name_arcadia_planitia$의 식민지로, 식민지 할양 조약 조항으로 한 국가에서 다른 국가로 넘길 수 있도록 여기에 이름을 올려 둔 것입니다. 실제로 건설되지는 않습니다."
+ },
  "building_sr_site_ariel": {
   "en": "$sr_site_name_ariel$ Colony",
   "ko": "$sr_site_name_ariel$ 식민지"
+ },
+ "building_sr_site_ariel_desc": {
+  "en": "The colony on $sr_site_name_ariel$, named here so that the Cede Colony treaty article can move it from one country to another. It is never built.",
+  "ko": "$sr_site_name_ariel$의 식민지로, 식민지 할양 조약 조항으로 한 국가에서 다른 국가로 넘길 수 있도록 여기에 이름을 올려 둔 것입니다. 실제로 건설되지는 않습니다."
  },
  "building_sr_site_callisto": {
   "en": "$sr_site_name_callisto$ Colony",
   "ko": "$sr_site_name_callisto$ 식민지"
  },
+ "building_sr_site_callisto_desc": {
+  "en": "The colony on $sr_site_name_callisto$, named here so that the Cede Colony treaty article can move it from one country to another. It is never built.",
+  "ko": "$sr_site_name_callisto$의 식민지로, 식민지 할양 조약 조항으로 한 국가에서 다른 국가로 넘길 수 있도록 여기에 이름을 올려 둔 것입니다. 실제로 건설되지는 않습니다."
+ },
  "building_sr_site_ceres": {
   "en": "$sr_site_name_ceres$ Colony",
   "ko": "$sr_site_name_ceres$ 식민지"
+ },
+ "building_sr_site_ceres_desc": {
+  "en": "The colony on $sr_site_name_ceres$, named here so that the Cede Colony treaty article can move it from one country to another. It is never built.",
+  "ko": "$sr_site_name_ceres$의 식민지로, 식민지 할양 조약 조항으로 한 국가에서 다른 국가로 넘길 수 있도록 여기에 이름을 올려 둔 것입니다. 실제로 건설되지는 않습니다."
  },
  "building_sr_site_daedalus": {
   "en": "$sr_site_name_daedalus$ Colony",
@@ -2119,137 +2227,273 @@
   "en": "$sr_site_name_enceladus$ Colony",
   "ko": "$sr_site_name_enceladus$ 식민지"
  },
+ "building_sr_site_enceladus_desc": {
+  "en": "The colony on $sr_site_name_enceladus$, named here so that the Cede Colony treaty article can move it from one country to another. It is never built.",
+  "ko": "$sr_site_name_enceladus$의 식민지로, 식민지 할양 조약 조항으로 한 국가에서 다른 국가로 넘길 수 있도록 여기에 이름을 올려 둔 것입니다. 실제로 건설되지는 않습니다."
+ },
  "building_sr_site_eris": {
   "en": "$sr_site_name_eris$ Colony",
   "ko": "$sr_site_name_eris$ 식민지"
+ },
+ "building_sr_site_eris_desc": {
+  "en": "The colony on $sr_site_name_eris$, named here so that the Cede Colony treaty article can move it from one country to another. It is never built.",
+  "ko": "$sr_site_name_eris$의 식민지로, 식민지 할양 조약 조항으로 한 국가에서 다른 국가로 넘길 수 있도록 여기에 이름을 올려 둔 것입니다. 실제로 건설되지는 않습니다."
  },
  "building_sr_site_europa": {
   "en": "$sr_site_name_europa$ Colony",
   "ko": "$sr_site_name_europa$ 식민지"
  },
+ "building_sr_site_europa_desc": {
+  "en": "The colony on $sr_site_name_europa$, named here so that the Cede Colony treaty article can move it from one country to another. It is never built.",
+  "ko": "$sr_site_name_europa$의 식민지로, 식민지 할양 조약 조항으로 한 국가에서 다른 국가로 넘길 수 있도록 여기에 이름을 올려 둔 것입니다. 실제로 건설되지는 않습니다."
+ },
  "building_sr_site_ganymede": {
   "en": "$sr_site_name_ganymede$ Colony",
   "ko": "$sr_site_name_ganymede$ 식민지"
+ },
+ "building_sr_site_ganymede_desc": {
+  "en": "The colony on $sr_site_name_ganymede$, named here so that the Cede Colony treaty article can move it from one country to another. It is never built.",
+  "ko": "$sr_site_name_ganymede$의 식민지로, 식민지 할양 조약 조항으로 한 국가에서 다른 국가로 넘길 수 있도록 여기에 이름을 올려 둔 것입니다. 실제로 건설되지는 않습니다."
  },
  "building_sr_site_haumea": {
   "en": "$sr_site_name_haumea$ Colony",
   "ko": "$sr_site_name_haumea$ 식민지"
  },
+ "building_sr_site_haumea_desc": {
+  "en": "The colony on $sr_site_name_haumea$, named here so that the Cede Colony treaty article can move it from one country to another. It is never built.",
+  "ko": "$sr_site_name_haumea$의 식민지로, 식민지 할양 조약 조항으로 한 국가에서 다른 국가로 넘길 수 있도록 여기에 이름을 올려 둔 것입니다. 실제로 건설되지는 않습니다."
+ },
  "building_sr_site_hellas_planitia": {
   "en": "$sr_site_name_hellas_planitia$ Colony",
   "ko": "$sr_site_name_hellas_planitia$ 식민지"
+ },
+ "building_sr_site_hellas_planitia_desc": {
+  "en": "The colony on $sr_site_name_hellas_planitia$, named here so that the Cede Colony treaty article can move it from one country to another. It is never built.",
+  "ko": "$sr_site_name_hellas_planitia$의 식민지로, 식민지 할양 조약 조항으로 한 국가에서 다른 국가로 넘길 수 있도록 여기에 이름을 올려 둔 것입니다. 실제로 건설되지는 않습니다."
  },
  "building_sr_site_himalia": {
   "en": "$sr_site_name_himalia$ Colony",
   "ko": "$sr_site_name_himalia$ 식민지"
  },
+ "building_sr_site_himalia_desc": {
+  "en": "The colony on $sr_site_name_himalia$, named here so that the Cede Colony treaty article can move it from one country to another. It is never built.",
+  "ko": "$sr_site_name_himalia$의 식민지로, 식민지 할양 조약 조항으로 한 국가에서 다른 국가로 넘길 수 있도록 여기에 이름을 올려 둔 것입니다. 실제로 건설되지는 않습니다."
+ },
  "building_sr_site_hygiea": {
   "en": "$sr_site_name_hygiea$ Colony",
   "ko": "$sr_site_name_hygiea$ 식민지"
+ },
+ "building_sr_site_hygiea_desc": {
+  "en": "The colony on $sr_site_name_hygiea$, named here so that the Cede Colony treaty article can move it from one country to another. It is never built.",
+  "ko": "$sr_site_name_hygiea$의 식민지로, 식민지 할양 조약 조항으로 한 국가에서 다른 국가로 넘길 수 있도록 여기에 이름을 올려 둔 것입니다. 실제로 건설되지는 않습니다."
  },
  "building_sr_site_iapetus": {
   "en": "$sr_site_name_iapetus$ Colony",
   "ko": "$sr_site_name_iapetus$ 식민지"
  },
+ "building_sr_site_iapetus_desc": {
+  "en": "The colony on $sr_site_name_iapetus$, named here so that the Cede Colony treaty article can move it from one country to another. It is never built.",
+  "ko": "$sr_site_name_iapetus$의 식민지로, 식민지 할양 조약 조항으로 한 국가에서 다른 국가로 넘길 수 있도록 여기에 이름을 올려 둔 것입니다. 실제로 건설되지는 않습니다."
+ },
  "building_sr_site_imbrium": {
   "en": "$sr_site_name_imbrium$ Colony",
   "ko": "$sr_site_name_imbrium$ 식민지"
+ },
+ "building_sr_site_imbrium_desc": {
+  "en": "The colony at $sr_site_name_imbrium$ on the Moon, named here so that the Cede Colony treaty article can move it from one country to another. It is never built.",
+  "ko": "달의 $sr_site_name_imbrium$에 있는 식민지로, 식민지 할양 조약 조항으로 한 국가에서 다른 국가로 넘길 수 있도록 여기에 이름을 올려 둔 것입니다. 실제로 건설되지는 않습니다."
  },
  "building_sr_site_io": {
   "en": "$sr_site_name_io$ Colony",
   "ko": "$sr_site_name_io$ 식민지"
  },
+ "building_sr_site_io_desc": {
+  "en": "The colony on $sr_site_name_io$, named here so that the Cede Colony treaty article can move it from one country to another. It is never built.",
+  "ko": "$sr_site_name_io$의 식민지로, 식민지 할양 조약 조항으로 한 국가에서 다른 국가로 넘길 수 있도록 여기에 이름을 올려 둔 것입니다. 실제로 건설되지는 않습니다."
+ },
  "building_sr_site_makemake": {
   "en": "$sr_site_name_makemake$ Colony",
   "ko": "$sr_site_name_makemake$ 식민지"
+ },
+ "building_sr_site_makemake_desc": {
+  "en": "The colony on $sr_site_name_makemake$, named here so that the Cede Colony treaty article can move it from one country to another. It is never built.",
+  "ko": "$sr_site_name_makemake$의 식민지로, 식민지 할양 조약 조항으로 한 국가에서 다른 국가로 넘길 수 있도록 여기에 이름을 올려 둔 것입니다. 실제로 건설되지는 않습니다."
  },
  "building_sr_site_marius_hills": {
   "en": "$sr_site_name_marius_hills$ Colony",
   "ko": "$sr_site_name_marius_hills$ 식민지"
  },
+ "building_sr_site_marius_hills_desc": {
+  "en": "The colony at $sr_site_name_marius_hills$ on the Moon, named here so that the Cede Colony treaty article can move it from one country to another. It is never built.",
+  "ko": "달의 $sr_site_name_marius_hills$에 있는 식민지로, 식민지 할양 조약 조항으로 한 국가에서 다른 국가로 넘길 수 있도록 여기에 이름을 올려 둔 것입니다. 실제로 건설되지는 않습니다."
+ },
  "building_sr_site_mercury": {
   "en": "$sr_site_name_mercury$ Colony",
   "ko": "$sr_site_name_mercury$ 식민지"
+ },
+ "building_sr_site_mercury_desc": {
+  "en": "The colony on $sr_site_name_mercury$, named here so that the Cede Colony treaty article can move it from one country to another. It is never built.",
+  "ko": "$sr_site_name_mercury$의 식민지로, 식민지 할양 조약 조항으로 한 국가에서 다른 국가로 넘길 수 있도록 여기에 이름을 올려 둔 것입니다. 실제로 건설되지는 않습니다."
  },
  "building_sr_site_mimas": {
   "en": "$sr_site_name_mimas$ Colony",
   "ko": "$sr_site_name_mimas$ 식민지"
  },
+ "building_sr_site_mimas_desc": {
+  "en": "The colony on $sr_site_name_mimas$, named here so that the Cede Colony treaty article can move it from one country to another. It is never built.",
+  "ko": "$sr_site_name_mimas$의 식민지로, 식민지 할양 조약 조항으로 한 국가에서 다른 국가로 넘길 수 있도록 여기에 이름을 올려 둔 것입니다. 실제로 건설되지는 않습니다."
+ },
  "building_sr_site_miranda": {
   "en": "$sr_site_name_miranda$ Colony",
   "ko": "$sr_site_name_miranda$ 식민지"
+ },
+ "building_sr_site_miranda_desc": {
+  "en": "The colony on $sr_site_name_miranda$, named here so that the Cede Colony treaty article can move it from one country to another. It is never built.",
+  "ko": "$sr_site_name_miranda$의 식민지로, 식민지 할양 조약 조항으로 한 국가에서 다른 국가로 넘길 수 있도록 여기에 이름을 올려 둔 것입니다. 실제로 건설되지는 않습니다."
  },
  "building_sr_site_oberon": {
   "en": "$sr_site_name_oberon$ Colony",
   "ko": "$sr_site_name_oberon$ 식민지"
  },
+ "building_sr_site_oberon_desc": {
+  "en": "The colony on $sr_site_name_oberon$, named here so that the Cede Colony treaty article can move it from one country to another. It is never built.",
+  "ko": "$sr_site_name_oberon$의 식민지로, 식민지 할양 조약 조항으로 한 국가에서 다른 국가로 넘길 수 있도록 여기에 이름을 올려 둔 것입니다. 실제로 건설되지는 않습니다."
+ },
  "building_sr_site_olympus_mons": {
   "en": "$sr_site_name_olympus_mons$ Colony",
   "ko": "$sr_site_name_olympus_mons$ 식민지"
+ },
+ "building_sr_site_olympus_mons_desc": {
+  "en": "The colony on $sr_site_name_olympus_mons$, named here so that the Cede Colony treaty article can move it from one country to another. It is never built.",
+  "ko": "$sr_site_name_olympus_mons$의 식민지로, 식민지 할양 조약 조항으로 한 국가에서 다른 국가로 넘길 수 있도록 여기에 이름을 올려 둔 것입니다. 실제로 건설되지는 않습니다."
  },
  "building_sr_site_pallas": {
   "en": "$sr_site_name_pallas$ Colony",
   "ko": "$sr_site_name_pallas$ 식민지"
  },
+ "building_sr_site_pallas_desc": {
+  "en": "The colony on $sr_site_name_pallas$, named here so that the Cede Colony treaty article can move it from one country to another. It is never built.",
+  "ko": "$sr_site_name_pallas$의 식민지로, 식민지 할양 조약 조항으로 한 국가에서 다른 국가로 넘길 수 있도록 여기에 이름을 올려 둔 것입니다. 실제로 건설되지는 않습니다."
+ },
  "building_sr_site_peary": {
   "en": "$sr_site_name_peary$ Colony",
   "ko": "$sr_site_name_peary$ 식민지"
+ },
+ "building_sr_site_peary_desc": {
+  "en": "The colony at $sr_site_name_peary$ on the Moon, named here so that the Cede Colony treaty article can move it from one country to another. It is never built.",
+  "ko": "달의 $sr_site_name_peary$에 있는 식민지로, 식민지 할양 조약 조항으로 한 국가에서 다른 국가로 넘길 수 있도록 여기에 이름을 올려 둔 것입니다. 실제로 건설되지는 않습니다."
  },
  "building_sr_site_pluto": {
   "en": "$sr_site_name_pluto$ Colony",
   "ko": "$sr_site_name_pluto$ 식민지"
  },
+ "building_sr_site_pluto_desc": {
+  "en": "The colony on $sr_site_name_pluto$, named here so that the Cede Colony treaty article can move it from one country to another. It is never built.",
+  "ko": "$sr_site_name_pluto$의 식민지로, 식민지 할양 조약 조항으로 한 국가에서 다른 국가로 넘길 수 있도록 여기에 이름을 올려 둔 것입니다. 실제로 건설되지는 않습니다."
+ },
  "building_sr_site_proteus": {
   "en": "$sr_site_name_proteus$ Colony",
   "ko": "$sr_site_name_proteus$ 식민지"
+ },
+ "building_sr_site_proteus_desc": {
+  "en": "The colony on $sr_site_name_proteus$, named here so that the Cede Colony treaty article can move it from one country to another. It is never built.",
+  "ko": "$sr_site_name_proteus$의 식민지로, 식민지 할양 조약 조항으로 한 국가에서 다른 국가로 넘길 수 있도록 여기에 이름을 올려 둔 것입니다. 실제로 건설되지는 않습니다."
  },
  "building_sr_site_psyche": {
   "en": "$sr_site_name_psyche$ Colony",
   "ko": "$sr_site_name_psyche$ 식민지"
  },
+ "building_sr_site_psyche_desc": {
+  "en": "The colony on $sr_site_name_psyche$, named here so that the Cede Colony treaty article can move it from one country to another. It is never built.",
+  "ko": "$sr_site_name_psyche$의 식민지로, 식민지 할양 조약 조항으로 한 국가에서 다른 국가로 넘길 수 있도록 여기에 이름을 올려 둔 것입니다. 실제로 건설되지는 않습니다."
+ },
  "building_sr_site_rhea": {
   "en": "$sr_site_name_rhea$ Colony",
   "ko": "$sr_site_name_rhea$ 식민지"
+ },
+ "building_sr_site_rhea_desc": {
+  "en": "The colony on $sr_site_name_rhea$, named here so that the Cede Colony treaty article can move it from one country to another. It is never built.",
+  "ko": "$sr_site_name_rhea$의 식민지로, 식민지 할양 조약 조항으로 한 국가에서 다른 국가로 넘길 수 있도록 여기에 이름을 올려 둔 것입니다. 실제로 건설되지는 않습니다."
  },
  "building_sr_site_sedna": {
   "en": "$sr_site_name_sedna$ Colony",
   "ko": "$sr_site_name_sedna$ 식민지"
  },
+ "building_sr_site_sedna_desc": {
+  "en": "The colony on $sr_site_name_sedna$, named here so that the Cede Colony treaty article can move it from one country to another. It is never built.",
+  "ko": "$sr_site_name_sedna$의 식민지로, 식민지 할양 조약 조항으로 한 국가에서 다른 국가로 넘길 수 있도록 여기에 이름을 올려 둔 것입니다. 실제로 건설되지는 않습니다."
+ },
  "building_sr_site_shackleton": {
   "en": "$sr_site_name_shackleton$ Colony",
   "ko": "$sr_site_name_shackleton$ 식민지"
+ },
+ "building_sr_site_shackleton_desc": {
+  "en": "The colony at $sr_site_name_shackleton$ on the Moon, named here so that the Cede Colony treaty article can move it from one country to another. It is never built.",
+  "ko": "달의 $sr_site_name_shackleton$에 있는 식민지로, 식민지 할양 조약 조항으로 한 국가에서 다른 국가로 넘길 수 있도록 여기에 이름을 올려 둔 것입니다. 실제로 건설되지는 않습니다."
  },
  "building_sr_site_titan": {
   "en": "$sr_site_name_titan$ Colony",
   "ko": "$sr_site_name_titan$ 식민지"
  },
+ "building_sr_site_titan_desc": {
+  "en": "The colony on $sr_site_name_titan$, named here so that the Cede Colony treaty article can move it from one country to another. It is never built.",
+  "ko": "$sr_site_name_titan$의 식민지로, 식민지 할양 조약 조항으로 한 국가에서 다른 국가로 넘길 수 있도록 여기에 이름을 올려 둔 것입니다. 실제로 건설되지는 않습니다."
+ },
  "building_sr_site_titania": {
   "en": "$sr_site_name_titania$ Colony",
   "ko": "$sr_site_name_titania$ 식민지"
+ },
+ "building_sr_site_titania_desc": {
+  "en": "The colony on $sr_site_name_titania$, named here so that the Cede Colony treaty article can move it from one country to another. It is never built.",
+  "ko": "$sr_site_name_titania$의 식민지로, 식민지 할양 조약 조항으로 한 국가에서 다른 국가로 넘길 수 있도록 여기에 이름을 올려 둔 것입니다. 실제로 건설되지는 않습니다."
  },
  "building_sr_site_tranquility": {
   "en": "$sr_site_name_tranquility$ Colony",
   "ko": "$sr_site_name_tranquility$ 식민지"
  },
+ "building_sr_site_tranquility_desc": {
+  "en": "The colony at $sr_site_name_tranquility$ on the Moon, named here so that the Cede Colony treaty article can move it from one country to another. It is never built.",
+  "ko": "달의 $sr_site_name_tranquility$에 있는 식민지로, 식민지 할양 조약 조항으로 한 국가에서 다른 국가로 넘길 수 있도록 여기에 이름을 올려 둔 것입니다. 실제로 건설되지는 않습니다."
+ },
  "building_sr_site_triton": {
   "en": "$sr_site_name_triton$ Colony",
   "ko": "$sr_site_name_triton$ 식민지"
+ },
+ "building_sr_site_triton_desc": {
+  "en": "The colony on $sr_site_name_triton$, named here so that the Cede Colony treaty article can move it from one country to another. It is never built.",
+  "ko": "$sr_site_name_triton$의 식민지로, 식민지 할양 조약 조항으로 한 국가에서 다른 국가로 넘길 수 있도록 여기에 이름을 올려 둔 것입니다. 실제로 건설되지는 않습니다."
  },
  "building_sr_site_utopia_planitia": {
   "en": "$sr_site_name_utopia_planitia$ Colony",
   "ko": "$sr_site_name_utopia_planitia$ 식민지"
  },
+ "building_sr_site_utopia_planitia_desc": {
+  "en": "The colony on $sr_site_name_utopia_planitia$, named here so that the Cede Colony treaty article can move it from one country to another. It is never built.",
+  "ko": "$sr_site_name_utopia_planitia$의 식민지로, 식민지 할양 조약 조항으로 한 국가에서 다른 국가로 넘길 수 있도록 여기에 이름을 올려 둔 것입니다. 실제로 건설되지는 않습니다."
+ },
  "building_sr_site_valles_marineris": {
   "en": "$sr_site_name_valles_marineris$ Colony",
   "ko": "$sr_site_name_valles_marineris$ 식민지"
+ },
+ "building_sr_site_valles_marineris_desc": {
+  "en": "The colony on $sr_site_name_valles_marineris$, named here so that the Cede Colony treaty article can move it from one country to another. It is never built.",
+  "ko": "$sr_site_name_valles_marineris$의 식민지로, 식민지 할양 조약 조항으로 한 국가에서 다른 국가로 넘길 수 있도록 여기에 이름을 올려 둔 것입니다. 실제로 건설되지는 않습니다."
  },
  "building_sr_site_venus": {
   "en": "$sr_site_name_venus$ Colony",
   "ko": "$sr_site_name_venus$ 식민지"
  },
+ "building_sr_site_venus_desc": {
+  "en": "The colony on $sr_site_name_venus$, named here so that the Cede Colony treaty article can move it from one country to another. It is never built.",
+  "ko": "$sr_site_name_venus$의 식민지로, 식민지 할양 조약 조항으로 한 국가에서 다른 국가로 넘길 수 있도록 여기에 이름을 올려 둔 것입니다. 실제로 건설되지는 않습니다."
+ },
  "building_sr_site_vesta": {
   "en": "$sr_site_name_vesta$ Colony",
   "ko": "$sr_site_name_vesta$ 식민지"
+ },
+ "building_sr_site_vesta_desc": {
+  "en": "The colony on $sr_site_name_vesta$, named here so that the Cede Colony treaty article can move it from one country to another. It is never built.",
+  "ko": "$sr_site_name_vesta$의 식민지로, 식민지 할양 조약 조항으로 한 국가에서 다른 국가로 넘길 수 있도록 여기에 이름을 올려 둔 것입니다. 실제로 건설되지는 않습니다."
  },
  "building_standard_oil_refinery": {
   "en": "Standard Oil Refinery",
@@ -2331,6 +2575,10 @@
   "en": "Beverage Concentrates Plant",
   "ko": "음료 농축액 공장"
  },
+ "building_synthetics_plant_drinks_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_synthetics_plant_drinks$",
+  "ko": "$building_synthetics_plant_drinks$의 투입과 산출 모두에 대한 보너스 또는 불이익"
+ },
  "building_synthetics_plant_fruit": {
   "en": "Cultured Produce Facility",
   "ko": "배양 농산물 시설"
@@ -2338,6 +2586,10 @@
  "building_synthetics_plant_meat": {
   "en": "Cultured Meat Plant",
   "ko": "배양육 공장"
+ },
+ "building_synthetics_plant_meat_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_synthetics_plant_meat$",
+  "ko": "$building_synthetics_plant_meat$의 투입과 산출 모두에 대한 보너스 또는 불이익"
  },
  "building_synthetics_plant_oil": {
   "en": "Synthetic Fuel Works",
@@ -2354,6 +2606,10 @@
  "building_synthetics_plant_opium": {
   "en": "Pharmaceutical Industries",
   "ko": "제약 산업"
+ },
+ "building_synthetics_plant_opium_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_synthetics_plant_opium$",
+  "ko": "$building_synthetics_plant_opium$의 투입과 산출 모두에 대한 보너스 또는 불이익"
  },
  "building_synthetics_plant_rubber": {
   "en": "Synthetic Rubber Works",
@@ -2375,9 +2631,17 @@
   "en": "$building_synthetics_plant_silk$ building [concept_throughput]",
   "ko": "$building_synthetics_plant_silk$ 건물 [concept_throughput]"
  },
+ "building_synthetics_plant_silk_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_synthetics_plant_silk$",
+  "ko": "$building_synthetics_plant_silk$의 투입과 산출 모두에 대한 보너스 또는 불이익"
+ },
  "building_synthetics_plant_sugar": {
   "en": "Artificial Sweeteners Plant",
   "ko": "인공 감미료 공장"
+ },
+ "building_synthetics_plant_sugar_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_synthetics_plant_sugar$",
+  "ko": "$building_synthetics_plant_sugar$의 투입과 산출 모두에 대한 보너스 또는 불이익"
  },
  "building_synthetics_plant_wood": {
   "en": "Phenolic Resin Panels Plant",
@@ -2431,7 +2695,15 @@
   "en": "Antimatter Facility Progress",
   "ko": "반물질 시설 진척도"
  },
+ "building_total_antimatter_facility_progress_desc": {
+  "en": "[concept_antimatter_facility] Progress",
+  "ko": "[concept_antimatter_facility] 진척도"
+ },
  "building_total_consciousness_network_progress": {
+  "en": "Consciousness Network Progress",
+  "ko": "의식 네트워크 진척도"
+ },
+ "building_total_consciousness_network_progress_desc": {
   "en": "Consciousness Network Progress",
   "ko": "의식 네트워크 진척도"
  },
@@ -2439,7 +2711,15 @@
   "en": "Mind Upload Nexus Progress",
   "ko": "정신 업로드 중추 진척도"
  },
+ "building_total_mind_upload_nexus_progress_desc": {
+  "en": "Mind Upload Nexus Progress",
+  "ko": "정신 업로드 중추 진척도"
+ },
  "building_total_nanofabrication_center_progress": {
+  "en": "Nanofabrication Center Progress",
+  "ko": "나노 제조 센터 진척도"
+ },
+ "building_total_nanofabrication_center_progress_desc": {
   "en": "Nanofabrication Center Progress",
   "ko": "나노 제조 센터 진척도"
  },
@@ -2447,11 +2727,23 @@
   "en": "Orbital Battlestation Progress",
   "ko": "궤도 전투 기지 진척도"
  },
+ "building_total_orbital_battlestation_progress_desc": {
+  "en": "Orbital Battlestation Progress",
+  "ko": "궤도 전투 기지 진척도"
+ },
  "building_total_solar_collector_progress": {
   "en": "Solar Collector Progress",
   "ko": "태양광 집광기 진척도"
  },
+ "building_total_solar_collector_progress_desc": {
+  "en": "Solar Collector Progress",
+  "ko": "태양광 집광기 진척도"
+ },
  "building_total_space_elevator_progress": {
+  "en": "Space Elevator Progress",
+  "ko": "우주 엘리베이터 진척도"
+ },
+ "building_total_space_elevator_progress_desc": {
   "en": "Space Elevator Progress",
   "ko": "우주 엘리베이터 진척도"
  },
@@ -2605,7 +2897,7 @@
  },
  "building_wonder_golden_bridge": {
   "en": "Golden Bridge",
-  "ko": "골든 브리지"
+  "ko": "황금 다리"
  },
  "building_wonder_golden_gate_bridge": {
   "en": "Golden Gate Bridge",

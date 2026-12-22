@@ -19,21 +19,41 @@
   "en": "Assimilation Drive",
   "ko": "융화 강행"
  },
+ "movement_crushed_assimilation_drive_modifier_desc": {
+  "en": "With the civil rights movement defeated, the state has accelerated its cultural [concept_assimilation] program.",
+  "ko": "민권 운동이 패배하자 국가는 문화 [concept_assimilation] 정책에 박차를 가했습니다."
+ },
  "movement_crushed_expulsion_modifier": {
   "en": "Minority Expulsion Program",
   "ko": "소수 집단 추방 계획"
+ },
+ "movement_crushed_expulsion_modifier_desc": {
+  "en": "The state is actively driving out unwanted minorities, encouraging or forcing their emigration.",
+  "ko": "국가가 원치 않는 비주류 집단을 적극적으로 몰아내며 이주를 부추기거나 강요하고 있습니다."
  },
  "movement_crushed_order_restored_modifier": {
   "en": "Order Restored",
   "ko": "질서 회복"
  },
+ "movement_crushed_order_restored_modifier_desc": {
+  "en": "The civil rights movement has been crushed. Social order is restored, though at the cost of international standing.",
+  "ko": "민권 운동이 진압되었습니다. 사회 질서는 회복되었지만, 국제적 평판은 대가를 치렀습니다."
+ },
  "movement_crushed_political_suppression_modifier": {
   "en": "Political Suppression of Minorities",
   "ko": "소수 집단 정치 탄압"
  },
+ "movement_crushed_political_suppression_modifier_desc": {
+  "en": "Discriminated communities have been stripped of what little political voice they had.",
+  "ko": "차별받는 공동체는 얼마 남지 않았던 정치적 목소리마저 빼앗겼습니다."
+ },
  "movement_crushed_segregation_enforced_modifier": {
   "en": "Segregation Enforced",
   "ko": "분리 정책 강제"
+ },
+ "movement_crushed_segregation_enforced_modifier_desc": {
+  "en": "With dissent silenced, the regime has tightened racial and cultural segregation under the full force of law.",
+  "ko": "반대의 목소리가 사라지자, 정권은 법의 힘을 총동원해 인종 및 문화 분리를 강화했습니다."
  },
  "movement_environmental": {
   "en": "Environmental Movement",

@@ -11,6 +11,10 @@
   "en": "Color each state by its Academics, in people. Universities and a literate, urban people draw them. Counted once a year. Map Options' Classes row colors them by their share of the people instead.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_academics_lo')|K]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_academics_hi')|K]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_academics_count_colors', 'te_jmap_color_in_force_none' )]",
   "ko": "각 주를 학자 수(명)에 따라 색칠합니다. 대학과 식자율 높은 도시 인구가 학자를 끌어들입니다. 매년 한 번 집계합니다. 지도 설정의 계급 행에서는 대신 인구 비율에 따라 색칠합니다.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_academics_lo')|K]#!에서 #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_academics_hi')|K]#!까지. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_academics_count_colors', 'te_jmap_color_in_force_none' )]"
  },
+ "te_jmap_pick_class_academics_share": {
+  "en": "Academics",
+  "ko": "학자"
+ },
  "te_jmap_pick_class_academics_share_colors": {
   "en": "$te_jmap_color_text_own$ From pale pink at the low end to wine at the high.",
   "ko": "$te_jmap_color_text_own$ 낮은 쪽은 옅은 분홍색, 높은 쪽은 포도주색입니다."
@@ -30,6 +34,10 @@
  "te_jmap_pick_class_aristocrats_count_desc": {
   "en": "Color each state by its Aristocrats, in people. Landed estates and serfdom keep them many; land reform and industry thin them. Counted once a year. Map Options' Classes row colors them by their share of the people instead.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_aristocrats_lo')|K]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_aristocrats_hi')|K]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_aristocrats_count_colors', 'te_jmap_color_in_force_none' )]",
   "ko": "각 주를 귀족 수(명)에 따라 색칠합니다. 대지주의 영지와 농노제는 귀족을 많이 남기고, 토지 개혁과 산업은 줄입니다. 매년 한 번 집계합니다. 지도 설정의 계급 행에서는 대신 인구 비율에 따라 색칠합니다.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_aristocrats_lo')|K]#!에서 #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_aristocrats_hi')|K]#!까지. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_aristocrats_count_colors', 'te_jmap_color_in_force_none' )]"
+ },
+ "te_jmap_pick_class_aristocrats_share": {
+  "en": "Aristocrats",
+  "ko": "귀족"
  },
  "te_jmap_pick_class_aristocrats_share_colors": {
   "en": "$te_jmap_color_text_own$ From pale blue at the low end to deep blue at the high.",
@@ -51,6 +59,10 @@
   "en": "Color each state by its Bureaucrats, in people. Government administration employs them, so capitals and well-run states hold the most. Counted once a year. Map Options' Classes row colors them by their share of the people instead.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_bureaucrats_lo')|K]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_bureaucrats_hi')|K]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_bureaucrats_count_colors', 'te_jmap_color_in_force_none' )]",
   "ko": "각 주를 관료 수(명)에 따라 색칠합니다. 정부 행정 청사가 관료를 고용하므로, 수도와 행정이 잘 갖춰진 주에 가장 많습니다. 매년 한 번 집계합니다. 지도 설정의 계급 행에서는 대신 인구 비율에 따라 색칠합니다.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_bureaucrats_lo')|K]#!에서 #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_bureaucrats_hi')|K]#!까지. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_bureaucrats_count_colors', 'te_jmap_color_in_force_none' )]"
  },
+ "te_jmap_pick_class_bureaucrats_share": {
+  "en": "Bureaucrats",
+  "ko": "관료"
+ },
  "te_jmap_pick_class_bureaucrats_share_colors": {
   "en": "$te_jmap_color_text_own$ From pale sage at the low end to olive at the high.",
   "ko": "$te_jmap_color_text_own$ 낮은 쪽은 옅은 세이지색, 높은 쪽은 올리브색입니다."
@@ -70,6 +82,10 @@
  "te_jmap_pick_class_capitalists_count_desc": {
   "en": "Color each state by its Capitalists, in people. They gather where industry and finance do, so a few great cities hold most of them. Counted once a year. Map Options' Classes row colors them by their share of the people instead.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_capitalists_lo')|K]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_capitalists_hi')|K]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_capitalists_count_colors', 'te_jmap_color_in_force_none' )]",
   "ko": "각 주를 자본가 수(명)에 따라 색칠합니다. 자본가는 산업과 금융이 모이는 곳에 모이므로, 몇몇 대도시에 대부분이 몰려 있습니다. 매년 한 번 집계합니다. 지도 설정의 계급 행에서는 대신 인구 비율에 따라 색칠합니다.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_capitalists_lo')|K]#!에서 #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_capitalists_hi')|K]#!까지. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_capitalists_count_colors', 'te_jmap_color_in_force_none' )]"
+ },
+ "te_jmap_pick_class_capitalists_share": {
+  "en": "Capitalists",
+  "ko": "자본가"
  },
  "te_jmap_pick_class_capitalists_share_colors": {
   "en": "$te_jmap_color_text_own$ From pale aqua at the low end to teal at the high.",
@@ -91,6 +107,10 @@
   "en": "Color each state by its Clergymen, in people. A state church and devout people keep them many. Counted once a year. Map Options' Classes row colors them by their share of the people instead.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_clergymen_lo')|K]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_clergymen_hi')|K]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_clergymen_count_colors', 'te_jmap_color_in_force_none' )]",
   "ko": "각 주를 성직자 수(명)에 따라 색칠합니다. 국교와 신심 깊은 인구는 성직자를 많이 남깁니다. 매년 한 번 집계합니다. 지도 설정의 계급 행에서는 대신 인구 비율에 따라 색칠합니다.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_clergymen_lo')|K]#!에서 #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_clergymen_hi')|K]#!까지. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_clergymen_count_colors', 'te_jmap_color_in_force_none' )]"
  },
+ "te_jmap_pick_class_clergymen_share": {
+  "en": "Clergymen",
+  "ko": "성직자"
+ },
  "te_jmap_pick_class_clergymen_share_colors": {
   "en": "$te_jmap_color_text_own$ From cream at the low end to gold at the high.",
   "ko": "$te_jmap_color_text_own$ 낮은 쪽은 크림색, 높은 쪽은 금색입니다."
@@ -110,6 +130,10 @@
  "te_jmap_pick_class_clerks_count_desc": {
   "en": "Color each state by its Clerks, in people. Offices, shops, railways and services employ them, more as an economy grows. Counted once a year. Map Options' Classes row colors them by their share of the people instead.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_clerks_lo')|K]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_clerks_hi')|K]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_clerks_count_colors', 'te_jmap_color_in_force_none' )]",
   "ko": "각 주를 직원 수(명)에 따라 색칠합니다. 사무실, 상점, 철도, 서비스업이 직원을 고용하며, 경제가 성장할수록 늘어납니다. 매년 한 번 집계합니다. 지도 설정의 계급 행에서는 대신 인구 비율에 따라 색칠합니다.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_clerks_lo')|K]#!에서 #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_clerks_hi')|K]#!까지. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_clerks_count_colors', 'te_jmap_color_in_force_none' )]"
+ },
+ "te_jmap_pick_class_clerks_share": {
+  "en": "Clerks",
+  "ko": "직원"
  },
  "te_jmap_pick_class_clerks_share_colors": {
   "en": "$te_jmap_color_text_own$ From pale green at the low end to forest green at the high.",
@@ -131,6 +155,10 @@
   "en": "Color each state by its Engineers, in people. Modern industry and its research employ them, so they follow the factories. Counted once a year. Map Options' Classes row colors them by their share of the people instead.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_engineers_lo')|K]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_engineers_hi')|K]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_engineers_count_colors', 'te_jmap_color_in_force_none' )]",
   "ko": "각 주를 공학자 수(명)에 따라 색칠합니다. 현대 산업과 그 연구가 공학자를 고용하므로, 공학자는 공장을 따라갑니다. 매년 한 번 집계합니다. 지도 설정의 계급 행에서는 대신 인구 비율에 따라 색칠합니다.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_engineers_lo')|K]#!에서 #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_engineers_hi')|K]#!까지. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_engineers_count_colors', 'te_jmap_color_in_force_none' )]"
  },
+ "te_jmap_pick_class_engineers_share": {
+  "en": "Engineers",
+  "ko": "공학자"
+ },
  "te_jmap_pick_class_engineers_share_colors": {
   "en": "$te_jmap_color_text_own$ From pale peach at the low end to burnt orange at the high.",
   "ko": "$te_jmap_color_text_own$ 낮은 쪽은 옅은 복숭아색, 높은 쪽은 짙은 주황색입니다."
@@ -150,6 +178,10 @@
  "te_jmap_pick_class_farmers_count_desc": {
   "en": "Color each state by its Farmers, in people. Commercial farms and ranches keep them, where the land feeds a market rather than a household. Counted once a year. Map Options' Classes row colors them by their share of the people instead.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_farmers_lo')|K]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_farmers_hi')|K]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_farmers_count_colors', 'te_jmap_color_in_force_none' )]",
   "ko": "각 주를 농부 수(명)에 따라 색칠합니다. 상업 농장과 목장이 농부를 유지하며, 땅이 가구가 아니라 시장을 먹여 살리는 곳입니다. 매년 한 번 집계합니다. 지도 설정의 계급 행에서는 대신 인구 비율에 따라 색칠합니다.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_farmers_lo')|K]#!에서 #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_farmers_hi')|K]#!까지. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_farmers_count_colors', 'te_jmap_color_in_force_none' )]"
+ },
+ "te_jmap_pick_class_farmers_share": {
+  "en": "Farmers",
+  "ko": "농부"
  },
  "te_jmap_pick_class_farmers_share_colors": {
   "en": "$te_jmap_color_text_own$ From pale sky blue at the low end to deep cerulean at the high.",
@@ -171,6 +203,10 @@
   "en": "Color each state by its Laborers, in people. Mines, plantations, ports and the first factories employ them; machines and better methods thin them. Counted once a year. Map Options' Classes row colors them by their share of the people instead.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_laborers_lo')|K]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_laborers_hi')|K]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_laborers_count_colors', 'te_jmap_color_in_force_none' )]",
   "ko": "각 주를 노무자 수(명)에 따라 색칠합니다. 광산, 대농장, 항구, 초기 공장이 노무자를 고용하며, 기계와 더 나은 방식은 이들을 줄입니다. 매년 한 번 집계합니다. 지도 설정의 계급 행에서는 대신 인구 비율에 따라 색칠합니다.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_laborers_lo')|K]#!에서 #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_laborers_hi')|K]#!까지. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_laborers_count_colors', 'te_jmap_color_in_force_none' )]"
  },
+ "te_jmap_pick_class_laborers_share": {
+  "en": "Laborers",
+  "ko": "노무자"
+ },
  "te_jmap_pick_class_laborers_share_colors": {
   "en": "$te_jmap_color_text_own$ From pale rose at the low end to brick red at the high.",
   "ko": "$te_jmap_color_text_own$ 낮은 쪽은 옅은 장미색, 높은 쪽은 벽돌색입니다."
@@ -190,6 +226,10 @@
  "te_jmap_pick_class_machinists_count_desc": {
   "en": "Color each state by its Machinists, in people. Factories and mechanized industry employ them, more as the machines spread. Counted once a year. Map Options' Classes row colors them by their share of the people instead.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_machinists_lo')|K]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_machinists_hi')|K]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_machinists_count_colors', 'te_jmap_color_in_force_none' )]",
   "ko": "각 주를 기계공 수(명)에 따라 색칠합니다. 공장과 기계화된 산업이 기계공을 고용하며, 기계가 퍼질수록 늘어납니다. 매년 한 번 집계합니다. 지도 설정의 계급 행에서는 대신 인구 비율에 따라 색칠합니다.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_machinists_lo')|K]#!에서 #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_machinists_hi')|K]#!까지. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_machinists_count_colors', 'te_jmap_color_in_force_none' )]"
+ },
+ "te_jmap_pick_class_machinists_share": {
+  "en": "Machinists",
+  "ko": "기계공"
  },
  "te_jmap_pick_class_machinists_share_colors": {
   "en": "$te_jmap_color_text_own$ From pale pink at the low end to raspberry at the high.",
@@ -211,6 +251,10 @@
   "en": "Color each state by its Officers, in people. Barracks and naval bases employ them to lead the soldiers. Counted once a year. Map Options' Classes row colors them by their share of the people instead.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_officers_lo')|K]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_officers_hi')|K]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_officers_count_colors', 'te_jmap_color_in_force_none' )]",
   "ko": "각 주를 장교 수(명)에 따라 색칠합니다. 병영과 해군 기지가 병사들을 이끌 장교를 고용합니다. 매년 한 번 집계합니다. 지도 설정의 계급 행에서는 대신 인구 비율에 따라 색칠합니다.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_officers_lo')|K]#!에서 #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_officers_hi')|K]#!까지. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_officers_count_colors', 'te_jmap_color_in_force_none' )]"
  },
+ "te_jmap_pick_class_officers_share": {
+  "en": "Officers",
+  "ko": "장교"
+ },
  "te_jmap_pick_class_officers_share_colors": {
   "en": "$te_jmap_color_text_own$ From pale straw at the low end to bronze at the high.",
   "ko": "$te_jmap_color_text_own$ 낮은 쪽은 옅은 밀짚색, 높은 쪽은 청동색입니다."
@@ -230,6 +274,10 @@
  "te_jmap_pick_class_peasants_count_desc": {
   "en": "Color each state by its Peasants, in people. Subsistence farming keeps them, outside the market economy; work elsewhere draws them off the land. Counted once a year. Map Options' Classes row colors them by their share of the people instead.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_peasants_lo')|K]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_peasants_hi')|K]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_peasants_count_colors', 'te_jmap_color_in_force_none' )]",
   "ko": "각 주를 소작농 수(명)에 따라 색칠합니다. 자경 농업이 시장 경제 밖에서 소작농을 붙들어 두며, 다른 곳의 일자리는 이들을 땅에서 끌어냅니다. 매년 한 번 집계합니다. 지도 설정의 계급 행에서는 대신 인구 비율에 따라 색칠합니다.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_peasants_lo')|K]#!에서 #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_peasants_hi')|K]#!까지. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_peasants_count_colors', 'te_jmap_color_in_force_none' )]"
+ },
+ "te_jmap_pick_class_peasants_share": {
+  "en": "Peasants",
+  "ko": "소작농"
  },
  "te_jmap_pick_class_peasants_share_colors": {
   "en": "$te_jmap_color_text_own$ From pale blue at the low end to steel blue at the high.",
@@ -251,6 +299,10 @@
   "en": "Color each state by its Shopkeepers, in people. Towns and trade keep them, selling what the farms and the factories make. Counted once a year. Map Options' Classes row colors them by their share of the people instead.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_shopkeepers_lo')|K]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_shopkeepers_hi')|K]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_shopkeepers_count_colors', 'te_jmap_color_in_force_none' )]",
   "ko": "각 주를 자영업자 수(명)에 따라 색칠합니다. 도시와 무역이 자영업자를 유지하며, 이들은 농장과 공장이 만든 것을 팝니다. 매년 한 번 집계합니다. 지도 설정의 계급 행에서는 대신 인구 비율에 따라 색칠합니다.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_shopkeepers_lo')|K]#!에서 #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_shopkeepers_hi')|K]#!까지. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_shopkeepers_count_colors', 'te_jmap_color_in_force_none' )]"
  },
+ "te_jmap_pick_class_shopkeepers_share": {
+  "en": "Shopkeepers",
+  "ko": "자영업자"
+ },
  "te_jmap_pick_class_shopkeepers_share_colors": {
   "en": "$te_jmap_color_text_own$ From pale mint at the low end to emerald at the high.",
   "ko": "$te_jmap_color_text_own$ 낮은 쪽은 옅은 민트색, 높은 쪽은 에메랄드색입니다."
@@ -270,6 +322,10 @@
  "te_jmap_pick_class_slaves_count_desc": {
   "en": "Color each state by its Slaves, in people. Only where the law allows slavery: plantations, mines and households hold them. Counted once a year. Map Options' Classes row colors them by their share of the people instead.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_slaves_lo')|K]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_slaves_hi')|K]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_slaves_count_colors', 'te_jmap_color_in_force_none' )]",
   "ko": "각 주를 노예 수(명)에 따라 색칠합니다. 법이 노예제를 허용하는 곳에만 있으며, 대농장, 광산, 가정이 노예를 부립니다. 매년 한 번 집계합니다. 지도 설정의 계급 행에서는 대신 인구 비율에 따라 색칠합니다.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_slaves_lo')|K]#!에서 #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_slaves_hi')|K]#!까지. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_slaves_count_colors', 'te_jmap_color_in_force_none' )]"
+ },
+ "te_jmap_pick_class_slaves_share": {
+  "en": "Slaves",
+  "ko": "노예"
  },
  "te_jmap_pick_class_slaves_share_colors": {
   "en": "$te_jmap_color_text_own$ From pale sand at the low end to umber at the high.",
@@ -291,6 +347,10 @@
   "en": "Color each state by its Soldiers, in people. Barracks and naval bases employ them; Armed Forces counts them with their Officers. Counted once a year. Map Options' Classes row colors them by their share of the people instead.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_soldiers_lo')|K]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_soldiers_hi')|K]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_soldiers_count_colors', 'te_jmap_color_in_force_none' )]",
   "ko": "각 주를 군인 수(명)에 따라 색칠합니다. 병영과 해군 기지가 군인을 고용하며, 군부는 이들을 장교와 함께 셉니다. 매년 한 번 집계합니다. 지도 설정의 계급 행에서는 대신 인구 비율에 따라 색칠합니다.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_soldiers_lo')|K]#!에서 #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_soldiers_hi')|K]#!까지. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_soldiers_count_colors', 'te_jmap_color_in_force_none' )]"
  },
+ "te_jmap_pick_class_soldiers_share": {
+  "en": "Soldiers",
+  "ko": "군인"
+ },
  "te_jmap_pick_class_soldiers_share_colors": {
   "en": "$te_jmap_color_text_own$ From pale lilac at the low end to plum at the high.",
   "ko": "$te_jmap_color_text_own$ 낮은 쪽은 옅은 라일락색, 높은 쪽은 자두색입니다."
@@ -299,6 +359,10 @@
   "en": "Color each state by its Soldiers as a share of its people. Barracks and naval bases employ them; Armed Forces counts them with their Officers. Counted once a year. Map Options' Classes row colors them by their people instead.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_soldiers_share_lo')|%1]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_soldiers_share_hi')|%1]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_straight', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_soldiers_share_colors', 'te_jmap_color_in_force' )]",
   "ko": "각 주를 인구 중 군인의 비율에 따라 색칠합니다. 병영과 해군 기지가 군인을 고용하며, 군부는 이들을 장교와 함께 셉니다. 매년 한 번 집계합니다. 지도 설정의 계급 행에서는 대신 인원수에 따라 색칠합니다.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_soldiers_share_lo')|%1]#!에서 #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_soldiers_share_hi')|%1]#!까지. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_straight', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_soldiers_share_colors', 'te_jmap_color_in_force' )]"
  },
+ "te_jmap_pick_class_spacers_count": {
+  "en": "Spacers",
+  "ko": "우주민"
+ },
  "te_jmap_pick_class_spacers_count_colors": {
   "en": "$te_jmap_color_text_own$ From pale periwinkle at the low end to indigo at the high. A state with none is pale.",
   "ko": "$te_jmap_color_text_own$ 낮은 쪽은 옅은 페리윙클색, 높은 쪽은 남색입니다. 한 명도 없는 주는 옅게 표시됩니다."
@@ -306,6 +370,10 @@
  "te_jmap_pick_class_spacers_count_desc": {
   "en": "Color each state by its Spacers, in people. Only Space Forces Bases employ them, to crew the fleets and fight as marines, so few states hold any. Counted once a year. Map Options' Classes row colors them by their share of the people instead.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_spacers_lo')|K]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_spacers_hi')|K]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_spacers_count_colors', 'te_jmap_color_in_force_none' )]",
   "ko": "각 주를 우주민 수(명)에 따라 색칠합니다. 우주군 기지만이 함대의 승무원이자 해병으로 싸울 우주민을 고용하므로, 우주민이 있는 주는 거의 없습니다. 매년 한 번 집계합니다. 지도 설정의 계급 행에서는 대신 인구 비율에 따라 색칠합니다.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_spacers_lo')|K]#!에서 #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_spacers_hi')|K]#!까지. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_spacers_count_colors', 'te_jmap_color_in_force_none' )]"
+ },
+ "te_jmap_pick_class_spacers_share": {
+  "en": "Spacers",
+  "ko": "우주민"
  },
  "te_jmap_pick_class_spacers_share_colors": {
   "en": "$te_jmap_color_text_own$ From pale periwinkle at the low end to indigo at the high.",

@@ -11,6 +11,10 @@
   "en": "Covert Warfare",
   "ko": "비밀전"
  },
+ "rule_cultural_friction_rule": {
+  "en": "Cultural Friction",
+  "ko": "문화적 마찰"
+ },
  "rule_cultural_hegemony_rule": {
   "en": "Cultural Hegemony",
   "ko": "문화 패권"
@@ -31,6 +35,10 @@
   "en": "Decolonization",
   "ko": "탈식민지화"
  },
+ "rule_demographics_rule": {
+  "en": "Demographics",
+  "ko": "인구통계"
+ },
  "rule_free_market_construction_rule": {
   "en": "Free Market Construction",
   "ko": "자유 시장 건설"
@@ -42,6 +50,10 @@
  "rule_global_warming_rule": {
   "en": "Global Warming",
   "ko": "지구 온난화"
+ },
+ "rule_grand_monuments_rule": {
+  "en": "Grand Monuments",
+  "ko": "대기념물"
  },
  "rule_heir_education_rule": {
   "en": "Heir Education",
@@ -59,6 +71,10 @@
   "en": "Social Movements",
   "ko": "사회 운동"
  },
+ "rule_space_race_rule": {
+  "en": "Space Race",
+  "ko": "우주 경쟁"
+ },
  "rule_te_batch_investment_rule": {
   "en": "Batched Private Investment",
   "ko": "민간 투자 일괄 처리"
@@ -70,6 +86,10 @@
  "rule_te_small_economy_construction_rule": {
   "en": "Small-Economy Construction",
   "ko": "소규모 경제 건설"
+ },
+ "rule_united_nations_rule": {
+  "en": "United Nations",
+  "ko": "국제 연합"
  },
  "rule_universal_aptitude_traits_rule": {
   "en": "Universal Aptitude Traits",
