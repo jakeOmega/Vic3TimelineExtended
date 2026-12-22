@@ -279,6 +279,9 @@ line gives no verdict.
    appears even after a revolt that took part of a state, the count may read 0:
    `scripts/analysis/save_country_probe.py --states` on a save shows each state's `te_dg_provinces`, which should be
    its province count, not 0.
+   **Seen 2026-12-22:** the engine does merge and split states: France's part of Constantine went from 2 provinces to 34
+   and from 57,345 people to 1,832,734. Since then such a year's people go to `te_dg_land_net`, not net migration: after
+   the line, the state's `te_dg_net_migration` reads 0 at the same census and `te_dg_land_net` about the change in people.
 ## Stronger demographic effects (2026-10-22)
 
 The effects design (`docs/superpowers/specs/2026-10-22-demographic-effects-impact-design.md`): Dynastic Wealth
