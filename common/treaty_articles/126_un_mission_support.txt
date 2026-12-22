@@ -34,6 +34,13 @@ te_un_mission_support = {
 
 	maintenance_paid_by = target_country
 
+	# The host is the one leaned on, so the line sits on its side: a donor that
+	# leads a power bloc gains leverage over it. Half what the mod's aid articles
+	# give, a third of vanilla's 300: the UN runs the mission, the donor only pays.
+	source_modifier = {
+		country_treaty_leverage_generation_add = 100
+	}
+
 	required_inputs = {
 		state
 		quantity

@@ -53,6 +53,12 @@ class MissionSupportTests(unittest.TestCase):
         self.assertLess(EVENT.index("remove_modifier = te_ta_un_support_paid"),
                         EVENT.index("name = te_ta_un_support_paid multiplier"))
 
+    def test_the_donor_gains_a_little_influence_over_the_host(self):
+        self.assertIn("country_treaty_leverage_generation_add = 100", block(SUPPORT, "source_modifier = {"))
+        self.assertNotIn("target_modifier", SUPPORT)
+        self.assertIn("max_target_involvement = 500", SUPPORT)
+        self.assertIn("target_involvement_applies_to = source_country", SUPPORT)
+
     def test_money_strengthens_but_is_no_contributor(self):
         self.assertIn("add = un_mission_funding_bonus", block(MISSION_VALUES, "un_mission_strength_value = {"))
         for name in ("un_mission_strength_heads", "un_mission_contributor_count"):
