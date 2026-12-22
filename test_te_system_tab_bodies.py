@@ -123,7 +123,6 @@ ANCHORED_SECTIONS = {
     "te_tax_light_section", "te_tax_politics_section", "te_un_sec_assembly",
     "te_un_sec_auth_history",
 }
-# The Space Race's sections still to be flowed (#2040).
 
 
 class FlowedSectionTest(unittest.TestCase):
