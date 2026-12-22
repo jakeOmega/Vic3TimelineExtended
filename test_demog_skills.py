@@ -78,6 +78,7 @@ class TestNames(unittest.TestCase):
         types = set(json.loads((VANILLA / "modifier_types.json").read_text(encoding="utf-8")))
         named = set(re.findall(r"modifier:(\w+)", VALUES.read_text(encoding="utf-8-sig")))
         self.assertGreater(len(named), 30)
+        types |= _mod_names("modifier_type_definitions", r"^(country_(?:em|m)igrant_skill_mult) = \{")
         self.assertEqual(sorted(named - types), [])
 
     def test_no_calendar(self):
@@ -86,7 +87,10 @@ class TestNames(unittest.TestCase):
         text = EFFECTS.read_text(encoding="utf-8-sig")
         uses = [ln.strip() for ln in text.splitlines() if "te_demog_year" in ln and "debug_log" not in ln]
         self.assertEqual(uses, ["var:te_dg_sk_year < te_demog_year",
-                                "set_variable = { name = te_dg_sk_year value = te_demog_year }"])
+                                "set_variable = { name = te_dg_sk_year value = te_demog_year }",
+                                "var:te_dg_sk_pool_year < te_demog_year",
+                                "set_variable = { name = te_dg_sk_pool_year value = te_demog_year }",
+                                "set_variable = { name = te_dg_sk_pool_year value = te_demog_year }"])
 
 
 class TestPopTypeOverrides(unittest.TestCase):
@@ -204,6 +208,39 @@ class TestSkills(unittest.TestCase):
         for call in ("te_demog_sk_store_area", "te_demog_sk_country_area"):
             self.assertEqual(sorted(re.findall(rf"{call} = \{{ A = (\w+) \}}", self.text)), sorted(SKILLS), call)
 
+    def test_the_pool_reads_every_weight(self):
+        """A profession missing from a skill's call would draw no training to its jobs."""
+        for a in SKILLS:
+            want = sorted(p for p, w in _weights(self.k).items() if a in w)
+            calls = re.findall(r"te_demog_sk_pool_add = \{ P = (\w+) A = (\w+) \}", _body(self.text, f"te_demog_sk_pool_call_{a}"))
+            self.assertEqual(sorted(calls), [(p, a) for p in want], a)
+        self.assertEqual(sorted(re.findall(r"te_demog_sk_pool_area = \{ A = (\w+) \}", self.text)), sorted(SKILLS))
+        country = _body(self.text, "te_demog_sk_country")
+        self.assertLess(country.index("te_demog_sk_pool = yes"), country.index("te_demog_sk_country_prof"))
+
+    def test_the_tooltips_show_the_pools_move(self):
+        loc = (ROOT / "localization" / "english" / "te_miscellaneous_l_english.yml").read_text(encoding="utf-8-sig")
+        for a in SKILLS:
+            line = re.search(rf"(?m)^ te_demog_st_sk_atl_{a}:0 .*$", loc).group(0)
+            self.assertIn(f"Var('te_dg_skp_{a}')", line)
+        self.assertEqual(self.k["te_demog_k_sk_pool"], 0.01)   # the Help page and the guide say 1%
+        self.assertIn("every state puts 1% of its skills into a national pool", loc)
+
+    def test_the_world_pool_covers_every_skill(self):
+        world = _body(self.text, "te_demog_sk_world")
+        for call in ("te_demog_sk_world_add", "te_demog_sk_world_store"):
+            self.assertEqual(sorted(re.findall(rf"{call} = \{{ A = (\w+) \}}", world)), sorted(SKILLS), call)
+        for a in SKILLS:
+            for part in ("wm", "wk"):
+                self.assertIn(f"name = te_sk_{part}_{a} value = 0", world)
+        on_actions = (ROOT / "common" / "on_actions" / "te_demog_on_actions.txt").read_text(encoding="utf-8-sig")
+        self.assertEqual(on_actions.count("te_demog_sk_world = yes"), 1)
+
+    def test_a_country_never_gains_by_losing_people(self):
+        extra = _body(VALUES.read_text(encoding="utf-8-sig"), "te_demog_sk_leaver_extra")
+        self.assertIn("min = 0", extra)
+        self.assertEqual(self.k["te_demog_k_sk_leaver"], 0.2)   # the Help page and the guide say 20%
+
     def test_every_feature_is_zeroed_and_summed(self):
         init, pop = _body(self.text, "te_demog_sk_walk_init"), _body(self.text, "te_demog_sk_walk_pop")
         for f in FEATURES:
@@ -256,12 +293,16 @@ class TestModifierTypes(unittest.TestCase):
     def test_every_type_is_read(self):
         named = set(re.findall(r"(?m)^(\w+) = \{", self.TYPES.read_text(encoding="utf-8-sig")))
         read = {f"state_skill_{a}_training_mult" for a in SKILLS} | {f"state_skill_need_{p}_add" for p in PROFESSIONS} \
-            | {f"state_skill_level_{p}_mult" for p in PROFESSIONS}
+            | {f"state_skill_level_{p}_mult" for p in PROFESSIONS} \
+            | {"country_migrant_skill_mult", "country_emigrant_skill_mult"}
         self.assertEqual(named, read)
         text = EFFECTS.read_text(encoding="utf-8-sig")
         self.assertIn("modifier:state_skill_$A$_training_mult", text)
         self.assertIn("modifier:state_skill_need_$P$_add", text)
         self.assertIn("modifier:state_skill_level_$P$_mult", text)
+        values = VALUES.read_text(encoding="utf-8-sig")
+        self.assertIn("modifier:country_migrant_skill_mult", _body(values, "te_demog_sk_arrival_draw"))
+        self.assertIn("modifier:country_emigrant_skill_mult", _body(values, "te_demog_sk_leaver_extra"))
 
     def test_schools_and_ministries_carry_the_training(self):
         text = (ROOT / "common" / "institutions" / "extra_institutions.txt").read_text(encoding="utf-8-sig")
@@ -291,12 +332,35 @@ def targets(pops, q=0.0, mu=None, k=None):
             for a, c in _coefficients(k).items()}
 
 
+def foreign_share(nets):
+    """The share of its states' migration that crossed a country's border, signed (te_demog_sk_foreign_share)."""
+    came, left = sum(n for n in nets if n > 0), -sum(n for n in nets if n < 0)
+    return 0.0 if came == left else (came - left) / max(came, left)
+
+
+def world(countries):
+    """What a head of the world's migrants brings of one skill: (net migrants, skill, leavers' extra, arrivals' draw)."""
+    left, came = [c for c in countries if c[0] < 0], [c for c in countries if c[0] > 0]
+    stock = sum(-n * s * (1 + extra) for n, s, extra, _ in left)
+    return stock / sum(-c[0] for c in left) * sum(c[0] for c in came) / sum(n * draw for n, _, _, draw in came)
+
+
 def step(s, t, entry, mig=0.0, country=0.0, adult=0.02):
     """One skill's year; None is a state new to the skills."""
     if s is None:
         return t
     s += (t - s) * (entry + (adult if t > s else 0))
     return s + (country - s) * mig
+
+
+def pool(states, rate=None):
+    """One skill's national pool over (skill, workforce, skill the jobs call for) states, as te_demog_sk_pool_area."""
+    rate = _constants()["te_demog_k_sk_pool"] if rate is None else rate
+    called = sum(d for _, _, d in states)
+    if called < 1:
+        return [s for s, _, _ in states]
+    per = sum(s * n for s, n, _ in states) / called
+    return [s + rate * (d * per / n - s) for s, n, d in states]
 
 
 def trained(skills, p, rise=0.0, k=None):
@@ -338,6 +402,32 @@ class TestModel(unittest.TestCase):
         self.assertGreater(q["clerks"], q["academics"])
         self.assertGreater(q["academics"], q["engineers"])
         self.assertGreater(q["engineers"], q["capitalists"])
+
+    def test_the_pool_moves_skill_and_makes_none(self):
+        states = [(0.8, 1000.0, 900.0), (0.8, 3000.0, 300.0), (0.3, 2000.0, 0.0)]
+        after = pool(states)
+        self.assertAlmostEqual(sum(s * n for s, (_, n, _) in zip(after, states)), sum(s * n for s, n, _ in states))
+        self.assertGreater(after[0], 0.8)
+        self.assertLess(after[1], 0.8)
+        self.assertAlmostEqual(after[2], 0.3 * 0.99)     # no jobs that use it: gives its 1%, gets nothing
+        self.assertEqual(pool([(0.5, 100.0, 40.0)]), [0.5])     # one state keeps what it has
+        self.assertEqual(pool([(0.5, 100.0, 0.0), (0.2, 50.0, 0.0)]), [0.5, 0.2])
+
+    def test_moves_inside_a_country_are_not_foreign(self):
+        self.assertEqual(foreign_share([500, -500]), 0)
+        self.assertEqual(foreign_share([500, 0]), 1)
+        self.assertAlmostEqual(foreign_share([500, -300]), 0.4)
+        self.assertAlmostEqual(foreign_share([300, -500]), -0.4)
+        self.assertAlmostEqual(foreign_share([300, -500]) * -500, 200)     # the country's own net
+
+    def test_the_world_pool_hands_out_what_a_head_of_leavers_brought(self):
+        plain = [(-300, 0.2, 0, 1), (-100, 0.6, 0, 1), (250, 0.8, 0, 1), (150, 0.4, 0, 1)]
+        self.assertAlmostEqual(world(plain), 0.3)
+        choosy = plain[:2] + [(250, 0.8, 0, 1.5), (150, 0.4, 0, 1)]
+        g = world(choosy)
+        self.assertLess(g, 0.3)          # the other country's arrivals bring less
+        self.assertGreater(g * 1.5, 0.3)
+        self.assertAlmostEqual((250 * 1.5 * g + 150 * g) / 400, 0.3)
 
     def test_a_raised_level_leaves_fewer_trained(self):
         s = targets(self.LITERATE)

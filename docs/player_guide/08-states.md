@@ -890,6 +890,18 @@ moves toward what the people can reach by a few percent a year, as the young
 replace the old, so a better school law pays off over a generation, and a
 neglected one costs you as slowly.
 
+Skilled people also move within your country. Each year every state puts 1% of its
+skills into a national pool, and the pool goes back out by the skill the states' jobs
+call for. States full of offices, factories and universities slowly gain, and farming
+states lose, but the country's total stays the same: only schools, literacy, wealth and
+immigration add to it.
+
+Migrants carry skills across borders. Those who leave are on average 20% more skilled
+than those who stay, so a country that loses people loses skill as well. Those who
+arrive bring what the world's migrants have that year, which the Demographics tab
+shows when you hover a skill. Immigration from poorly schooled countries lowers a
+well-schooled country's average for a time, and raises a backward one's.
+
 Each profession draws on a mix of skills and needs a certain level of them, high
 for engineers and officers, low for clerks and farmers. That gives the share of
 your workforce trained for it. The people already in the profession count among
