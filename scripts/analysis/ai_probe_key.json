@@ -119,7 +119,6 @@
   "lawgroup_national_bank",
   "lawgroup_ministry_of_the_environment",
   "lawgroup_resource_transition",
-  "lawgroup_capture_standard",
   "lawgroup_automation_policy",
   "lawgroup_ministry_of_culture",
   "lawgroup_ministry_of_labor",
@@ -171,8 +170,7 @@
    "law_national_supremacy",
    "law_racial_segregation",
    "law_cultural_exclusion",
-   "law_multicultural",
-   "law_confessional_citizenship"
+   "law_multicultural"
   ],
   "lawgroup_caste_hegemony": [
    "law_hindu_caste_enforced",
@@ -333,11 +331,7 @@
   "lawgroup_migration": [
    "law_no_migration_controls",
    "law_migration_controls",
-   "law_closed_borders",
-   "law_border_inspection",
-   "law_national_quotas",
-   "law_guest_workers",
-   "law_selective_immigration"
+   "law_closed_borders"
   ],
   "lawgroup_slavery": [
    "law_slavery_banned",
@@ -535,12 +529,6 @@
    "law_fossil_expansion_moratorium",
    "law_managed_fossil_phaseout"
   ],
-  "lawgroup_capture_standard": [
-   "law_capture_standard_none",
-   "law_capture_standard_1",
-   "law_capture_standard_2",
-   "law_capture_standard_3"
-  ],
   "lawgroup_automation_policy": [
    "law_unrestricted_automation",
    "law_robot_tax",
@@ -624,7 +612,6 @@
   "law_racial_segregation",
   "law_cultural_exclusion",
   "law_multicultural",
-  "law_confessional_citizenship",
   "law_hindu_caste_enforced",
   "law_hindu_caste_codified",
   "law_hindu_caste_not_enforced",
@@ -744,10 +731,6 @@
   "law_no_migration_controls",
   "law_migration_controls",
   "law_closed_borders",
-  "law_border_inspection",
-  "law_national_quotas",
-  "law_guest_workers",
-  "law_selective_immigration",
   "law_slavery_banned",
   "law_colonial_slavery",
   "law_debt_slavery",
@@ -884,10 +867,6 @@
   "law_unrestricted_extraction",
   "law_fossil_expansion_moratorium",
   "law_managed_fossil_phaseout",
-  "law_capture_standard_none",
-  "law_capture_standard_1",
-  "law_capture_standard_2",
-  "law_capture_standard_3",
   "law_unrestricted_automation",
   "law_robot_tax",
   "law_human_labor_quotas",
@@ -1758,7 +1737,6 @@
    "lw_national_bank",
    "lw_ministry_of_the_environment",
    "lw_resource_transition",
-   "lw_capture_standard",
    "lw_automation_policy",
    "lw_ministry_of_culture",
    "lw_ministry_of_labor",
