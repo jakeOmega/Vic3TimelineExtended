@@ -2,6 +2,13 @@
 
 Part of the [mod systems reference](../mod_systems.md), which indexes every system.
 
+## Migration Laws
+
+- **Five laws in `lawgroup_migration`** (owner, 2026-12-21). The base game's three filter by culture: a pop can move where its acceptance reaches `country_migration_restrictiveness_add`. Migration Controls sets it through its institution, 10 a level (`common/laws/modified.txt`, `extra_institutions.txt`). Under Universal Citizenship even a culture that shares nothing has 60 acceptance, so level 6 bars almost nobody.
+- **The mod's two** (`common/laws/te_migration_laws.txt`) are open to every culture. Guest Workers (`law_guest_workers`, Keynesian Economics) brings more people who assimilate more slowly. Selective Immigration (`law_selective_immigration`, Civil Rights Movement) brings fewer at a bureaucracy cost.
+- **They are laws of their own, not variants** of Migration Controls, because a variant takes its parent's stances and the nationalists who back controls oppose guest workers. Stances: `MIGRATION_STANCES` in `ideology_modifications.py`, and by hand in `extra_ideologies.txt`.
+- **Skill and families:** both laws also set how skilled the arrivals are and how many come as families, and other laws set how skilled the people who leave are: `demographics.md` § "Migration laws".
+
 ## Migration Crowding
 
 - **Purpose:** Reduces migration pull to heavily populated states. Prevents unrealistic population concentrations.

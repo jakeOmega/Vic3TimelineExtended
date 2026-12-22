@@ -381,7 +381,8 @@ DAILY_TESTS: tuple[Daily, ...] = (
           "cut without the census, which releases since 1.2.0 are not. 39 to 59 s in CI.",
           ("scripts/release/*", "common/modifier_type_definitions/demographics_*modifier_types.txt",
            "common/laws/te_demog_law_injections.txt", "common/technology/technologies/te_demog_tech_injections.txt",
-           "common/production_methods/te_skill_levels_generated_injects.txt")),
+           "common/production_methods/te_skill_levels_generated_injects.txt",
+           "common/laws/te_migrant_skill_law_injections.txt")),
     Daily("test_journal_map_scales.py",
           "The Map Room's generated color scales against their generator, at 291,000 points. Only the generator "
           "and its own files change them. About 85 s in CI before passed subtests stopped making reports, about "

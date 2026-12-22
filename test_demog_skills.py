@@ -294,7 +294,7 @@ class TestModifierTypes(unittest.TestCase):
         named = set(re.findall(r"(?m)^(\w+) = \{", self.TYPES.read_text(encoding="utf-8-sig")))
         read = {f"state_skill_{a}_training_mult" for a in SKILLS} | {f"state_skill_need_{p}_add" for p in PROFESSIONS} \
             | {f"state_skill_level_{p}_mult" for p in PROFESSIONS} \
-            | {"country_migrant_skill_mult", "country_emigrant_skill_mult"}
+            | {"country_migrant_skill_mult", "country_emigrant_skill_mult", "country_immigrant_family_add"}
         self.assertEqual(named, read)
         text = EFFECTS.read_text(encoding="utf-8-sig")
         self.assertIn("modifier:state_skill_$A$_training_mult", text)
@@ -303,6 +303,31 @@ class TestModifierTypes(unittest.TestCase):
         values = VALUES.read_text(encoding="utf-8-sig")
         self.assertIn("modifier:country_migrant_skill_mult", _body(values, "te_demog_sk_arrival_draw"))
         self.assertIn("modifier:country_emigrant_skill_mult", _body(values, "te_demog_sk_leaver_extra"))
+        demog = (ROOT / "common" / "script_values" / "te_demog_values.txt").read_text(encoding="utf-8-sig")
+        self.assertIn("owner.modifier:country_immigrant_family_add", _body(demog, "te_demog_family_law"))
+
+    def test_the_laws_carry_the_approved_migrant_figures(self):
+        """The owner's list of 2026-12-21 ("we can tweak numbers in playtesting"): who carries each migrant type."""
+        carried = {}
+        for folder in ("laws", "institutions"):
+            for path in sorted((ROOT / "common" / folder).glob("*.txt")):
+                name = None
+                for line in path.read_text(encoding="utf-8-sig").splitlines():
+                    top = re.match(r"(?:\w+:)?(\w+) = \{", line)
+                    name = top.group(1) if top else name
+                    m = re.match(r"\s+(country_(?:migrant_skill|emigrant_skill)_mult|country_immigrant_family_add) = (\S+)", line)
+                    if m:
+                        carried.setdefault(m.group(1), {})[name] = float(m.group(2))
+        self.assertEqual(carried, {
+            "country_migrant_skill_mult": {
+                "law_guest_workers": -0.15, "law_selective_immigration": 0.5, "law_ministry_of_science": 0.1,
+                "institution_migration_controls": 0.02},
+            "country_immigrant_family_add": {"law_guest_workers": -0.4, "law_selective_immigration": -0.15},
+            "country_emigrant_skill_mult": {
+                "law_closed_borders": -0.5, "law_outlawed_dissent": 0.2, "law_censorship": 0.1,
+                "law_protected_speech": -0.1, "law_serfdom": 0.1, "law_ministry_of_science": -0.1,
+                "law_minority_rights_violent_hostility": 0.4, "law_minority_rights_ghettoization": 0.25,
+                "law_minority_rights_discrimination": 0.1}})
 
     def test_schools_and_ministries_carry_the_training(self):
         text = (ROOT / "common" / "institutions" / "extra_institutions.txt").read_text(encoding="utf-8-sig")

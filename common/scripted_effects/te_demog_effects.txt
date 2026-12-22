@@ -1558,6 +1558,20 @@ te_demog_flows = {
 			min = 0
 		}
 	}
+	# arrivals only: the owner's migration law, after the cap above, so a law that keeps families out works however far
+	# they are past it (owner, 2026-12-21). What it takes goes to the labour kind; refugees keep their share.
+	if = {
+		limit = { local_var:te_dg_mig > 0 }
+		set_local_variable = {
+			name = te_dg_family
+			value = {
+				value = local_var:te_dg_family
+				add = te_demog_family_law
+				max = { value = 1 subtract = local_var:te_dg_refugee subtract = te_demog_k_labour_floor min = 0 }
+				min = 0
+			}
+		}
+	}
 	set_local_variable = { name = te_dg_labour value = { value = 1 subtract = local_var:te_dg_family subtract = local_var:te_dg_refugee min = 0 } }
 	set_local_variable = {
 		name = te_dg_labour_f

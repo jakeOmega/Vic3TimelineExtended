@@ -495,6 +495,22 @@ te_demog_arrivals_refugee = {
 	max = 1
 }
 
+# State scope: what the owner's migration law adds to families' share of the state's arrivals (country_immigrant_family_add),
+# for the share of them from abroad (te_dg_sk_fgn, last year's: te_demog_sk_foreign_share; none before a census).
+te_demog_family_law = {
+	value = 0
+	if = {
+		limit = {
+			owner = {
+				has_variable = te_dg_sk_fgn
+				var:te_dg_sk_fgn > 0
+			}
+		}
+		value = owner.modifier:country_immigrant_family_add
+		multiply = owner.var:te_dg_sk_fgn
+	}
+}
+
 # State scope: how far the census's drifted medicine is behind where it is heading, summed over health-care access and
 # the three treatments (only the shortfalls); 0 for a state without the census's medicine (the Causes of Death plan).
 # Medical Outreach's ai_weight reads it.

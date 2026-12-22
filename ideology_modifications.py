@@ -1122,6 +1122,48 @@ BODILY_AUTONOMY_STANCES = {
     )},
 }
 
+# --- lawgroup_migration (common/laws/te_migration_laws.txt) ---
+# Guest Workers and Selective Immigration, for the vanilla ideologies that have a view on migration: the base game's three
+# laws keep vanilla's stances. The mod's own ideologies carry the same two lines by hand in extra_ideologies.txt.
+# Nationalists oppose both kinds of foreigner, guest workers most; employers want the hands; humanitarians object to
+# workers brought in without their families; those who want learning from abroad back selection.
+def migration_constructor(guest, selective):
+    """The stance codes on Guest Workers and Selective Immigration, as (law, stance) pairs."""
+    return [("law_guest_workers", _STANCE_CODES[guest]), ("law_selective_immigration", _STANCE_CODES[selective])]
+
+
+MIGRATION_STANCES = {
+    "ideology_individualist": migration_constructor("+", "0"),
+    "ideology_isolationist": migration_constructor("-", "0"),
+    "ideology_populist": migration_constructor("-", "0"),
+    "ideology_internationalist": migration_constructor("0", "+"),
+    "ideology_reactionary": migration_constructor("-", "0"),
+    "ideology_defensist": migration_constructor("-", "0"),
+    "ideology_sovereignist": migration_constructor("-", "0"),
+    "ideology_malthusian": migration_constructor("+", "0"),
+    "ideology_rangaku": migration_constructor("0", "+"),
+    "ideology_universalist": migration_constructor("0", "+"),
+    "ideology_universalist_modern": migration_constructor("0", "+"),
+    "ideology_humanitarian": migration_constructor("-", "0"),
+    "ideology_sovereignist_leader": migration_constructor("-", "0"),
+    "ideology_mitogaku": migration_constructor("-", "-"),
+    "ideology_sovereignist_movement": migration_constructor("-", "0"),
+    "ideology_reactionary_movement": migration_constructor("-", "0"),
+    # One people: any foreigner is one too many, a trained one less so.
+    **{k: migration_constructor("--", "-") for k in (
+        "ideology_ethno_nationalist", "ideology_ethno_nationalist_movement", "ideology_shojoi",
+        "ideology_meiji_restorationist_movement_shojoi",
+    )},
+}
+# Vanilla gives these no view on migration, so the block names all five laws.
+_MIGRATION_NEUTRAL = [(law, "neutral") for law in (
+    "law_no_migration_controls", "law_migration_controls", "law_closed_borders")]
+MIGRATION_STANCES.update({
+    "ideology_proletarian": _MIGRATION_NEUTRAL + migration_constructor("-", "0"),  # hired to undercut the union wage
+    "ideology_plutocratic": _MIGRATION_NEUTRAL + migration_constructor("+", "+"),
+    "ideology_technocratic": _MIGRATION_NEUTRAL + migration_constructor("0", "+"),
+})
+
 # --- lawgroup_frontier_ai_control (era 13 spec § 7.1; common/laws/te_frontier_ai_laws.txt) ---
 # Who builds the most capable AI. Every list names all six laws, in file order
 # (the ideology_lawgroup audit; test_frontier_ai_control.py). The placeholder
@@ -4564,6 +4606,9 @@ for _ideology, _list in BODILY_AUTONOMY_STANCES.items():
     modifications.setdefault(_ideology, {})["lawgroup_bodily_autonomy"] = BODILY_AUTONOMY_LISTS[_list]
 for _ideology, _list in FRONTIER_AI_STANCES.items():
     modifications.setdefault(_ideology, {})["lawgroup_frontier_ai_control"] = FRONTIER_AI_LISTS[_list]
+for _ideology, _lines in MIGRATION_STANCES.items():
+    assert "lawgroup_migration" not in modifications.get(_ideology, {}), _ideology
+    modifications.setdefault(_ideology, {})["lawgroup_migration"] = _lines
 
 # --- Movement ideologies and the laws no government can leave (#1824, #1832) ---
 # A movement's activism takes MOVEMENT_RADICALISM_FROM_ACTIVE_LAW_STANCE

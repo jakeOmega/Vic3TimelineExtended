@@ -1593,6 +1593,9 @@ ICONS: dict[str, dict[str, dict]] = {
         # Prescribed Form (owner, 2026-11-04) borrowed Mandatory Augmentation's
         # icon until icon batch 10 (2026-11-06) painted its own.
         "law_prescribed_form": {"subject": "a row of identical plain grey artist's mannequins standing shoulder to shoulder on one long wooden stand", "seed": 1},
+        # Migration (a vanilla group): both borrow Migration Controls' icon until these are painted.
+        "law_guest_workers": {"subject": "a worn cardboard suitcase tied with string, a steel miner's helmet resting on top of it", "seed": None},
+        "law_selective_immigration": {"subject": "a closed passport lying on a rolled diploma tied with a ribbon", "seed": None},
         # Inheritance Laws
         "law_equal_inheritance": {"subject": "a long crusty loaf of bread cut into identical even slices on a wooden board", "seed": 2},
         # 2026-10-08 redesign (#822). Testation: a pen lying across the scroll

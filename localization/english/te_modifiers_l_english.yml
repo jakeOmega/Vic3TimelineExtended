@@ -157,6 +157,8 @@
  country_household_greenhouse_gas_emissions_mult_desc:0 "Changes the household fossil-heating contribution to climate emissions. Reductions stack and are capped at complete elimination."
  country_ideology_resistance_mult:0 "Ideology Resistance"
  country_ideology_resistance_mult_desc:0 "Resistance to foreign cultural influence from the [concept_cultural_hegemony_system]. Reduces the loss of [concept_legitimacy] from the [concept_foreign_cultural_benchmark]."
+ country_immigrant_family_add:0 "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Families Among Immigrants[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ country_immigrant_family_add_desc:0 "How many of the people who move here from abroad come as families rather than as workers alone. Fewer families means more workers and fewer children. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  country_inflation_anchoring_add:0 "Inflation Anchoring"
  country_inflation_anchoring_add_desc:0 "How much standing upward pressure on prices a credible central bank absorbs before it reaches them. It offsets the net pressure from wages and every other standing source, up to this much — and only ever downward to zero, so it never pushes prices down on its own. A bank markets believe can hold its target without holding the economy down to do it."
  country_inflation_pressure_add:0 "Price Pressure"

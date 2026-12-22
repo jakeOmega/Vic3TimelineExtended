@@ -902,6 +902,13 @@ arrive bring what the world's migrants have that year, which the Demographics ta
 shows when you hover a skill. Immigration from poorly schooled countries lowers a
 well-schooled country's average for a time, and raises a backward one's.
 
+Laws change who comes and who goes. Selective Immigration draws migrants 50% more
+skilled than the world's average, Guest Workers 15% less, and each level of the
+Migration Controls institution adds 2%. Both new laws also bring more workers and
+fewer families, Guest Workers most of all. Persecuting minorities, Outlawed Dissent,
+Censorship and Serfdom drive the trained abroad, while Protected Speech and the
+Ministry of Science help keep them. Closed Borders stops most of that loss.
+
 Each profession draws on a mix of skills and needs a certain level of them, high
 for engineers and officers, low for clerks and farmers. That gives the share of
 your workforce trained for it. The people already in the profession count among
