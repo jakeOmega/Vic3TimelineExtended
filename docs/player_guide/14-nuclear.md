@@ -1477,7 +1477,7 @@ upkeep while the treaty is in force.
 
 | Article | Parties | Effect |
 |---|---|---|
-| Nuclear Disarmament | The disarmed country concedes; the demander pays 200 | Warheads can no longer be used and are destroyed over 12 to 36 months, more slowly for a larger arsenal; progress, fielded missiles and submarines and Nuclear Power go at once. While it lasts no program runs, and the inspectors cost 5 legitimacy. If it ends early, the warheads left are the country's again; breaking it within its binding period adds 30 to the country's [case strength](10-united-nations.md) |
+| Nuclear Disarmament | The disarmed country concedes; the demander pays 200 | Stockpile and progress go to zero, fielded missiles and submarines and project progress are removed, Nuclear Power is lost, and no program runs while it lasts |
 | Nuclear Program Freeze | The frozen country concedes; the demander pays 100 | Funding held at zero; warheads and progress kept |
 | Nuclear Program Aid | A nuclear power helps a non-nuclear country and pays 500 | The recipient can run a program at any rank, at double the rate. Refused once the IAEA exists and United Nations authority is 60 or more |
 | Nuclear Basing | A nuclear power stations its weapons in a host and pays 100 | Its reach extends from the host's states, and it covers the host as a ready guarantor; not in your own subject. See [Range and Nuclear Basing](#range-and-nuclear-basing) |
