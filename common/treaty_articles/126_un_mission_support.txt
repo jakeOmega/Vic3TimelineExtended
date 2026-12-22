@@ -1,0 +1,232 @@
+﻿# =================================================================
+# TREATY ARTICLE: te_un_mission_support (#546)
+# A UN member pays for the UN mission in one state of another country.
+# Historical: the voluntary contributions that have paid for UN work
+# since the Congo operation of 1960, and UN trust funds.
+#
+# The SOURCE is the mission's host, since a state input lists the
+# source's states; the TARGET is the donor, which pays the money and the
+# upkeep. The payments raise the mission's strength
+# (un_mission_funding_bonus, un_mission_values.txt), never its count of
+# contributors, so money can't keep an unstaffed force in the field.
+# The money itself is te_ta_un_support_paid, from te_treaty_amounts.1.
+#
+# Bound to one mission: on entry the donor lists the mission's container
+# (un_ms_missions), and the article ends when the state's active mission
+# is not one it lists, so a later mission there never inherits it.
+# =================================================================
+te_un_mission_support = {
+	icon = "gfx/interface/icons/diplomatic_treaties_articles_icons/join_united_nations.dds"
+	kind = directed
+	cost = 50
+	relations_progress_per_day = 0.5
+	relations_improvement_max = 40
+	max_target_involvement = 500
+	target_involvement_applies_to = source_country
+
+	flags = {
+		can_be_renegotiated
+		friendly
+		giftable
+	}
+
+	usage_limit = once_per_side
+
+	maintenance_paid_by = target_country
+
+	required_inputs = {
+		state
+		quantity
+	}
+
+	unlocked_by_technologies = {
+		intergovernmental_organizations
+	}
+
+	# ROOT is the prospective host, scope:other_country the donor.
+	visible = {
+		any_scope_state = { un_mission_takes_support = yes }
+	}
+
+	possible = {
+		any_scope_state = { un_mission_takes_support = yes }
+		NOT = { has_war_with = scope:other_country }
+		custom_tooltip = {
+			text = te_un_support_donor_tt
+			scope:other_country = { un_mission_supporter_eligible = yes }
+		}
+	}
+
+	state_valid_trigger = {
+		scope:input = {
+			owner = root
+			un_mission_takes_support = yes
+		}
+	}
+
+	# Up to half a percent of the donor's GDP a year, what a UN program costs.
+	quantity_min_value = {
+		value = 500
+	}
+	quantity_max_value = {
+		value = scope:other_country.un_program_expense_value
+		floor = yes
+		min = 500
+	}
+
+	requirement_to_maintain = {
+		trigger = {
+			custom_tooltip = {
+				text = te_un_support_mission_tt
+				scope:article.input_state ?= {
+					owner = scope:source_country
+					un_mission_takes_support = yes
+				}
+				trigger_if = {
+					limit = { exists = scope:is_treaty_active }
+					scope:target_country = {
+						has_variable_list = un_ms_missions
+						is_target_in_variable_list = {
+							name = un_ms_missions
+							target = scope:article.input_state.var:un_msn_here
+						}
+					}
+				}
+			}
+		}
+	}
+	requirement_to_maintain = {
+		trigger = {
+			custom_tooltip = {
+				text = te_un_support_donor_tt
+				scope:target_country = {
+					un_mission_supporter_eligible = yes
+					NOT = { has_war_with = scope:source_country }
+				}
+			}
+		}
+	}
+
+	can_ratify = {
+		custom_tooltip = {
+			text = DUPLICATE_ARTICLE_SAME_INPUTS
+			no_duplicate_treaty_article = { ARTICLE_TYPE = te_un_mission_support }
+		}
+	}
+
+	on_entry_into_force = {
+		custom_tooltip_no_bullet = te_un_support_effect_tt
+		hidden_effect = {
+			scope:article_options ?= {
+				if = {
+					limit = { input_state ?= { un_mission_takes_support = yes } }
+					input_state = {
+						var:un_msn_here = { save_scope_as = un_ms_bound }
+					}
+					target_country = { un_mission_support_begin = yes }
+				}
+				target_country = { trigger_event = { id = te_treaty_amounts.1 days = 1 } }
+			}
+		}
+	}
+
+	ai = {
+		treaty_categories = { other }
+		article_ai_usage = { offer request }
+
+		# ROOT is the host, scope:other_country the donor: a tenth of a percent
+		# of the donor's GDP a year.
+		quantity_input_value = {
+			value = scope:other_country.un_program_expense_value
+			divide = 5
+			floor = yes
+			min = 500
+		}
+
+		evaluation_chance = {
+			value = 0
+			if = {
+				limit = {
+					un_mission_supporter_eligible = yes
+					has_global_variable_list = un_mission_registry
+					country_rank >= rank_value:minor_power
+				}
+				add = 0.1
+			}
+		}
+
+		inherent_accept_score = {
+			value = 0
+
+			# The donor weighs the mission as it does a contingent
+			# (un_mission_ai_join_score, about ROOT: its ties to the host, the
+			# mission's need and its age), less what the money is to it.
+			if = {
+				limit = { scope:target_country ?= this }
+				if = {
+					limit = {
+						scope:article.input_state ?= { un_mission_takes_support = yes }
+					}
+					add = {
+						desc = "te_un_support_ai_mission"
+						value = scope:article.input_state.var:un_msn_here.un_mission_ai_join_score
+					}
+				}
+				if = {
+					limit = { exists = scope:article.input_quantity }
+					# -5 at a tenth of a percent of GDP a year, -25 at the most.
+					subtract = {
+						desc = "DIPLOMATIC_ACCEPTANCE_INPUT_QUANTITY"
+						value = scope:article.input_quantity
+						divide = {
+							value = un_program_expense_value
+							min = 1
+						}
+						multiply = 25
+					}
+				}
+				if = {
+					limit = {
+						OR = {
+							in_default = yes
+							scaled_debt >= 0.5
+							is_at_war = yes
+						}
+					}
+					add = {
+						desc = "DIPLOMATIC_ACCEPTANCE_DEBT_TARGET"
+						value = -1000
+					}
+				}
+			}
+			# The host gains, unless the money comes from an enemy.
+			else = {
+				add = {
+					desc = "DIPLOMATIC_ACCEPTANCE_BASE"
+					value = 30
+				}
+				if = {
+					limit = {
+						OR = {
+							has_attitude = { who = scope:target_country attitude = antagonistic }
+							has_attitude = { who = scope:target_country attitude = belligerent }
+						}
+					}
+					add = {
+						desc = "AI_HOSTILE_ATTITUDE"
+						value = -50
+					}
+				}
+			}
+		}
+
+		# Treaty length, pattern A_target (te_treaty_length_ai_values.txt): the donor (target) commits its money.
+		contextual_accept_score = {
+			value = 0
+			add = {
+				desc = "DIPLOMATIC_ACCEPTANCE_BINDING_PERIOD"
+				value = te_treaty_binding_period_target_commitment_acceptance
+			}
+		}
+	}
+}

@@ -1070,6 +1070,16 @@ for peacekeeping and Stabilization if you run the peacekeeping program.
 Withdraw Contingent costs 2 standing and 10 relations with the host, and a
 peacekeeping or Stabilization mission left empty fails.
 
+A member of any rank can pay for a mission instead, with the UN Mission Support
+article (Intergovernmental Organizations) in a treaty with its host: at least
+£500 a week, at most half a percent of the donor's GDP a year. A sum equal to
+the mission's cost (5% a year of the state's share of its country's GDP, at least
+£5,000 a week) adds as much strength as one contributor, and all donors together
+less than two. Money doesn't count as a contributor, so it can't save
+a mission left empty. If the mission succeeds, a donor that paid at least a
+quarter of the cost for a year gains 2 standing and 10 relations with the host.
+The agreement ends with the mission, and electoral missions take no money.
+
 ![The UN Mission tile on a state panel: an aid mission three months in, working at ×1.31 strength, with no progress yet.](images/UN_mission.png)
 
 ## UN programs and great-power stances

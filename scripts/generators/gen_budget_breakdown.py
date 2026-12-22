@@ -62,6 +62,8 @@ SOURCES = {
             "un_peacekeeping_contributor_cost",
             "un_development_contributor_cost", "un_humanitarian_aid_cost", "un_humanitarian_token_cost",
             "un_observer_mission_cost", "un_peacekeeping_deployment_cost", "un_mission_service_cost",
+            # A donor's UN Mission Support treaties (#546)
+            "te_ta_un_support_paid",
             "un_dues_modifier", "un_loan_repayment_modifier", "te_seabed_royalty_modifier",
             # Paid to the UN only by a Law of the Sea party under regulation;
             # beside the royalty it is closest to (no category of its own).
