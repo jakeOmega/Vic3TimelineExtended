@@ -30,7 +30,7 @@ VALUES = script("common/script_values/te_lum_values.txt")
 EFFECTS = script("common/scripted_effects/te_lum_effects.txt")
 ON_ACTIONS = script("common/on_actions/te_lum_on_actions.txt")
 GUI = read("gui/te_luminaries.gui")
-LOC = dict(re.findall(r'(?m)^ ([\w.]+):\d* "(.*)"$',
+LOC = dict(re.findall(r'(?m)^ ([\w.]+):\d* "(.*)"(?: *#[^"]*)?$',
                       "\n".join(p.read_text(encoding="utf-8-sig") for p in (ROOT / "localization/english").glob("*.yml"))))
 TERMS = ("field", "accept", "free", "pay", "lang", "peace", "ties", "prize")
 

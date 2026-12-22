@@ -41,25 +41,6 @@ types te_world_events_types
 		}
 	}
 
-	### A past host or winner in a card's footer.
-	type te_we_past_item = flowcontainer {
-		direction = horizontal
-		spacing = 4
-		ignoreinvisible = yes
-		tooltip = "te_wr_tt"
-
-		tiny_flag = {
-			visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_wr_c_ok'), '(CFixedPoint)1' )]"
-			datacontext = "[ScriptContainer.MakeScope.Var('te_wr_c').GetCountry]"
-		}
-		textbox = {
-			autoresize = yes
-			align = left|nobaseline
-			using = te_nation_fontsize_row
-			text = "te_wr_past_t"
-		}
-	}
-
 	### One of the favorites: a click on the portrait opens the character.
 	type te_wp_candidate = widget {
 		size = { 536 34 }
@@ -114,6 +95,25 @@ types te_world_events_types
 				visible = "[Character.MakeScope.Var('te_wp_pct').IsSet]"
 				text = "te_wp_cand_pct"
 			}
+		}
+	}
+
+	### A past host or winner in a card's footer.
+	type te_we_past_item = flowcontainer {
+		direction = horizontal
+		spacing = 4
+		ignoreinvisible = yes
+		tooltip = "te_wr_tt"
+
+		tiny_flag = {
+			visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_wr_c_ok'), '(CFixedPoint)1' )]"
+			datacontext = "[ScriptContainer.MakeScope.Var('te_wr_c').GetCountry]"
+		}
+		textbox = {
+			autoresize = yes
+			align = left|nobaseline
+			using = te_nation_fontsize_row
+			text = "te_wr_past_t"
 		}
 	}
 

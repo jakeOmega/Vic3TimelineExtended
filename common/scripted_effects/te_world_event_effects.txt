@@ -216,14 +216,14 @@ te_wp_shortlist = {
 	}
 	ordered_in_global_list = {
 		variable = te_wp_pool
-		order_by = var:te_wp_sum
+		order_by = var:te_wp_sum  # REVIEWED 2026-12-22 (tooltip_walk_new): the button shows no effect tooltip, and is valid only once this list has been drawn up
 		min = 0
 		max = 4
 		check_range_bounds = no
 		add_to_global_variable_list = { name = te_wp_short target = this }
-		change_global_variable = { name = te_wp_total add = var:te_wp_sum }
+		change_global_variable = { name = te_wp_total add = var:te_wp_sum }  # REVIEWED 2026-12-22 (tooltip_walk_new): the button shows no effect tooltip, and is valid only once this list has been drawn up
 		change_global_variable = { name = te_wp_short_count add = 1 }
-		set_global_variable = { name = te_wp_last_sum value = var:te_wp_sum }
+		set_global_variable = { name = te_wp_last_sum value = var:te_wp_sum }  # REVIEWED 2026-12-22 (tooltip_walk_new): the button shows no effect tooltip, and is valid only once this list has been drawn up
 	}
 	if = {
 		limit = { has_global_variable_list = te_wp_short }
@@ -232,9 +232,9 @@ te_wp_shortlist = {
 			set_variable = {
 				name = te_wp_pct
 				value = {
-					value = var:te_wp_sum
+					value = var:te_wp_sum  # REVIEWED 2026-12-22 (tooltip_walk_new): the button shows no effect tooltip, and is valid only once this list has been drawn up
 					divide = {
-						value = global_var:te_wp_total
+						value = global_var:te_wp_total  # REVIEWED 2026-12-22 (tooltip_walk_new): the button shows no effect tooltip, and is valid only once this list has been drawn up
 						min = 1
 					}
 					multiply = 100
@@ -245,7 +245,7 @@ te_wp_shortlist = {
 	# Every one in the pool, best first: the first of a country is its best.
 	ordered_in_global_list = {
 		variable = te_wp_pool
-		order_by = var:te_wp_sum
+		order_by = var:te_wp_sum  # REVIEWED 2026-12-22 (tooltip_walk_new): the button shows no effect tooltip, and is valid only once this list has been drawn up
 		min = 0
 		max = 200
 		check_range_bounds = no
@@ -299,7 +299,7 @@ te_wp_read_rest = {
 		limit = { NOT = { has_variable = te_wp_lob } }
 		set_variable = { name = te_wp_lob value = 0 }
 	}
-	set_variable = { name = te_wp_sum value = te_wp_points }
+	set_variable = { name = te_wp_sum value = te_wp_points }  # REVIEWED 2026-12-22 (tooltip_walk_new): the button shows no effect tooltip, and is valid only once this list has been drawn up
 	add_to_global_variable_list = { name = te_wp_pool target = this }
 }
 
