@@ -7952,7 +7952,7 @@ REPLACE:ideology_plutocratic = {
 		law_closed_borders = neutral
 		law_guest_workers = approve
 		law_selective_immigration = approve
-		law_border_inspection = neutral
+		law_border_inspection = approve
 		law_national_quotas = disapprove
 	}
 	lawgroup_frontier_ai_control = {
@@ -9376,7 +9376,7 @@ REPLACE:ideology_reactionary = {
 		law_selective_immigration = neutral
 		law_guest_workers = disapprove
 		law_closed_borders = approve
-		law_migration_controls = strongly_approve
+		law_migration_controls = approve
 		law_no_migration_controls = disapprove
 	}
 	lawgroup_labour_associations = {
@@ -13379,7 +13379,7 @@ REPLACE:ideology_ethno_nationalist = {
 		law_border_inspection = neutral
 		law_selective_immigration = disapprove
 		law_guest_workers = strongly_disapprove
-		law_migration_controls = strongly_approve
+		law_migration_controls = approve
 		law_closed_borders = approve
 		law_no_migration_controls = disapprove
 	}
@@ -17106,7 +17106,7 @@ REPLACE:ideology_reactionary_movement = {
 		law_selective_immigration = neutral
 		law_guest_workers = disapprove
 		law_closed_borders = approve
-		law_migration_controls = strongly_approve
+		law_migration_controls = approve
 		law_no_migration_controls = disapprove
 	}
 }
@@ -17313,7 +17313,7 @@ REPLACE:ideology_ethno_nationalist_movement = {
 		law_border_inspection = neutral
 		law_selective_immigration = disapprove
 		law_guest_workers = strongly_disapprove
-		law_migration_controls = strongly_approve
+		law_migration_controls = approve
 		law_closed_borders = approve
 		law_no_migration_controls = disapprove
 	}
@@ -21894,7 +21894,7 @@ REPLACE:ideology_sovereignist = {
 		law_selective_immigration = neutral
 		law_guest_workers = disapprove
 		law_closed_borders = approve
-		law_migration_controls = strongly_approve
+		law_migration_controls = approve
 		law_no_migration_controls = disapprove
 	}
 }
@@ -21930,7 +21930,7 @@ REPLACE:ideology_sovereignist_leader = {
 		law_selective_immigration = neutral
 		law_guest_workers = disapprove
 		law_closed_borders = approve
-		law_migration_controls = strongly_approve
+		law_migration_controls = approve
 		law_no_migration_controls = disapprove
 	}
 	country_trigger = {
@@ -22037,7 +22037,7 @@ REPLACE:ideology_sovereignist_movement = {
 		law_selective_immigration = neutral
 		law_guest_workers = disapprove
 		law_closed_borders = approve
-		law_migration_controls = strongly_approve
+		law_migration_controls = approve
 		law_no_migration_controls = disapprove
 	}
 }

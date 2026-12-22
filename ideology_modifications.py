@@ -1124,7 +1124,7 @@ BODILY_AUTONOMY_STANCES = {
 
 # --- lawgroup_migration (common/laws/te_migration_laws.txt) ---
 # The mod's four laws, for the vanilla ideologies that have a view on migration: the base game's three laws keep vanilla's
-# stances. The mod's own ideologies carry the same four lines by hand in extra_ideologies.txt.
+# stances, but for the nationalists' on Migration Controls (below). The mod's own ideologies carry the same four lines by hand in extra_ideologies.txt.
 # Border Inspection sits between vanilla's stances on No Migration Controls and Migration Controls, National Quotas
 # between Migration Controls and Closed Borders; those who judge people one by one oppose choosing them by nation.
 # Nationalists oppose both kinds of foreigner, guest workers most; employers want the hands; humanitarians object to
@@ -1161,12 +1161,18 @@ MIGRATION_STANCES = {
         "ideology_shojoi", "ideology_meiji_restorationist_movement_shojoi",
     )},
 }
+# Vanilla has these strongly approve of Migration Controls, its only step short of closing the border. Rated level with
+# National Quotas it left nobody to ask for quotas, and no AI country had them by 1900 (owner, 2026-12-22): approve.
+for _ideology in ("ideology_reactionary", "ideology_reactionary_movement", "ideology_ethno_nationalist",
+                  "ideology_ethno_nationalist_movement", "ideology_sovereignist", "ideology_sovereignist_leader",
+                  "ideology_sovereignist_movement"):
+    MIGRATION_STANCES[_ideology].append(("law_migration_controls", "approve"))
 # Vanilla gives these no view on migration, so the block names all seven laws.
 _MIGRATION_NEUTRAL = [(law, "neutral") for law in (
     "law_no_migration_controls", "law_migration_controls", "law_closed_borders")]
 MIGRATION_STANCES.update({
     "ideology_proletarian": _MIGRATION_NEUTRAL + migration_constructor("-", "0", "0", "0"),  # hired to undercut the union wage
-    "ideology_plutocratic": _MIGRATION_NEUTRAL + migration_constructor("+", "+", "0", "-"),
+    "ideology_plutocratic": _MIGRATION_NEUTRAL + migration_constructor("+", "+", "+", "-"),  # hands, and some order at the port
     "ideology_technocratic": _MIGRATION_NEUTRAL + migration_constructor("0", "+", "0", "0"),
 })
 
