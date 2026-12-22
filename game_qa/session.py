@@ -272,10 +272,12 @@ LOAD_LEFT_FRONT_TRIES = 8
 # The errors after Start whose own code `enter_game` keeps (with the clicks added): they say more than not_entered.
 ENTER_KEPT = ("breakpoint_unverified", "tag_failed", "debugger", "watch_ended", "left_running")
 PROOF_S = 3.0                           # unpaused, to prove the game was entered
+PROOF_LONG_S = 12.0                     # and once more, before a save of unknown screen is taken for unentered
 FIRST_RATE = 1.5                        # game days a second at the speed the game loads with (live, 2026-11-10)
 MIN_WAIT_S = 1.0
 MAX_WAIT_S = 20.0
 MAX_ROUNDS = 20
+STILL_S = 60.0                          # unpaused this long in all with the date unmoved: `advance` stops trying
 WATCH_WAIT_S = 60.0                     # stop: for `watch` to see the game gone and return
 WATCH_POLL_S = 1.0
 RESTORE_RETRY_S = fixture.RESTORE_RETRY_S                 # stop: while `restore` refuses one of the reasons below
@@ -335,7 +337,7 @@ class SessionError(Exception):
     `game_may_be_up` when a game may have started all the same), bad_launch_reply, unknown_start, game_gone, no_window,
     breakpoint_unverified, debugger, no_stop, unexpected_stop, maybe_stopped, no_date, bad_date, tag_failed,
     use_read, unknown_setup, setup_not_logged, bad_reply, nothing_pending, bad_index, not_selected, id_unaddressable,
-    no_country, not_on_country_select, click_refused, click_unknown, console_not_open, keyboard_away,
+    no_country, click_refused, click_unknown, console_not_open, keyboard_away,
     keyboard_not_returned, wheel_refused, wheel_unknown, drag_refused, drag_unknown, not_entered, left_running,
     bad_days, stalled, not_started, stopped
     (also `start`'s, when a stop was asked while it ran), watch_ended, already_pending, add_mod_refused (with
@@ -2218,9 +2220,11 @@ class Session:
             self._tag(tag)
 
     def enter_game(self, via: str = "country") -> dict:
-        """Click the country the camera is on, then Start, and prove it by the date moving while unpaused. Only
-        the fixture opens on the country-select screen: with an owner's save it is refused
-        (`not_on_country_select`), and `advance` needs no entering.
+        """Click the country the camera is on, then Start, and prove it by the date moving while unpaused. The
+        fixture opens on the country-select screen. Any other save may open there too (an unattended run's save
+        does, under whatever name: a copy of the 1900 overnight save, 2026-12-22) or in play, and nothing known
+        in the file says which, so the date is asked first (`_in_play`): if it moves the reply is `already: true`
+        with `opened_in_play`, and nothing is clicked.
 
         `via="back"` clicks the screen's Back button instead (`_enter_back`, #1598): one click that depends on no
         camera and no window over the middle of the screen. Back enters the game as the played country (live,
@@ -2245,28 +2249,43 @@ class Session:
             raise SessionError("bad_argument", "enter-game goes in by %s, not %r" % (" or ".join(ENTER_VIA), via))
         self._require_game()
         self._refuse_if_left_running()
-        if not self._fixture_loaded:
-            raise SessionError("not_on_country_select", "the game was started on a save of the owner's, which "
-                               "opens in play: there is no country-select screen to click (advance works as it is)")
         with self._step("enter_game", via=via) as out:
-            result = self._enter() if via == "country" else self._enter_back()
+            result = None
+            if not self._fixture_loaded and not self._entered:
+                result = self._in_play()
+            if result is None:
+                result = self._enter() if via == "country" else self._enter_back()
             out.update(result)
         return result
 
+    def _in_play(self) -> dict | None:
+        """Whether a save that is not the harness's own opened in play: unpaused for PROOF_S, then for PROOF_LONG_S
+        if the date stood still, since clicks meant for the country-select screen must not land in a running game.
+        The reply of an entered game, with the dates, or None when the date never moved."""
+        before = self._date()
+        for seconds in (PROOF_S, PROOF_LONG_S):
+            after = self._run_for(seconds)
+            if _game_day(after) > _game_day(before):
+                self._entered = True
+                return {"entered": True, "already": True, "opened_in_play": True, "before": before, "after": after}
+        self._record("in_play", outcome="date_stood_still", date=before)
+        return None
+
     def advance(self, days: int) -> tuple[int, int, int]:
-        """Let at least `days` game days pass (entering the fixture's game first if need be); return the date
-        reached."""
+        """Let at least `days` game days pass, entering the game first if this session has not (`enter_game`, for
+        any save); return the date reached. Days that passed while a save was found to be in play count."""
         self._require_game()
         self._refuse_if_left_running()
         if isinstance(days, bool) or not isinstance(days, int) or days < 1:
             raise SessionError("bad_days", "days is a whole number of at least 1, not %r" % (days,))
-        if self._fixture_loaded and not self._entered:
-            start = tuple(self.enter_game()["after"])
-        else:
-            start = None
+        start = current = None
+        if not self._entered:
+            entered = self.enter_game()
+            current = tuple(entered["after"])
+            start = tuple(entered["before"]) if entered.get("opened_in_play") else current
         self._settles = []
         with self._step("advance", days=days) as out:
-            reached = self._advance(days, start, out)
+            reached = self._advance(days, start, out, current)
         return reached
 
     @property
@@ -4447,13 +4466,22 @@ class Session:
             raise SessionError("left_running", "an earlier round may have left the game running unpaused, so no more "
                                "time is let pass and nothing is clicked: stop the session", next=STOP_NEXT)
 
-    def _advance(self, days: int, start: tuple[int, int, int] | None, out: dict) -> tuple[int, int, int]:
+    def _advance(self, days: int, start: tuple[int, int, int] | None, out: dict,
+                 current: tuple[int, int, int] | None = None) -> tuple[int, int, int]:
+        """`current` is the date now where days have passed since `start` already. A date that stands still is
+        given longer rounds, and after STILL_S of them in a row the verb fails (`stalled`, with a screenshot)
+        rather than going through every round."""
         start = start or self._date()
-        rate, waited = FIRST_RATE, 0.0
-        current = start
+        rate, waited, still = FIRST_RATE, 0.0, 0.0
+        current = current or start
+        passed = _game_day(current) - _game_day(start)
+        out.update(start=start, reached=current, passed=passed, rounds=0)
+        if passed >= days:
+            return current
         for round_no in range(1, MAX_ROUNDS + 1):
             missing = days - (_game_day(current) - _game_day(start))
-            wait = min(max(missing / rate, MIN_WAIT_S), MAX_WAIT_S)
+            wait = min(max(missing / rate, MIN_WAIT_S, still), MAX_WAIT_S)
+            previous = current
             try:
                 current = self._run_for(wait)
             except BaseException:
@@ -4466,6 +4494,15 @@ class Session:
                 return current
             if passed > 0:
                 rate = passed / waited
+            still = 0.0 if _game_day(current) > _game_day(previous) else still + wait
+            if still >= STILL_S:
+                try:
+                    shot = str(self._shot())
+                except Exception as e:
+                    shot = "the screenshot failed: %s" % e
+                raise SessionError("stalled", "the date stood still at %s through %g s unpaused, with %d of %d days "
+                                   "passed: something holds the game (the screenshot shows its screen)"
+                                   % (current, still, passed, days), start=start, reached=current, screenshot=shot)
         raise SessionError("stalled", "%d of %d days passed in %d rounds" % (passed, days, MAX_ROUNDS),
                            start=start, reached=current)
 

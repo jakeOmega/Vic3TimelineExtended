@@ -3258,8 +3258,8 @@ class AdvanceTest(SessionTestCase):
     def test_advance_gives_up_after_twenty_rounds(self):
         self.started()
         self.session.enter_game()
-        self.game.days_per_second = 0.0
-        self.assertEqual(self.session_error(self.session.advance, 5).code, "stalled")
+        self.game.days_per_second = 0.1         # it moves in every round, but would need far more of them
+        self.assertEqual(self.session_error(self.session.advance, 500).code, "stalled")
         self.assertEqual(self.order.count("space"), 2 + 2 * session.MAX_ROUNDS)
         self.assertTrue(self.game.paused)
 
@@ -5082,14 +5082,45 @@ class MinorsTest(SessionTestCase):
         self.assertFalse(self.paths.overlay_dir.exists())
         self.assertEqual(self.start(setups={"border": "set_variable = x"})["snapshot"], SNAP)
 
-    def test_with_an_owners_save_there_is_no_country_select_to_click(self):
-        (self.user / "save games" / "france_1850.v3").write_bytes(b"the owner's own save")
-        self.started(save="france_1850")
+    def named_save(self, **start) -> None:
+        (self.user / "save games" / "france_1850.v3").write_bytes(b"a save not named as the harness names its own")
+        self.started(save="france_1850", **start)
+
+    def test_a_save_that_opens_in_play_is_advanced_without_a_click(self):
+        self.named_save()
         self.game.entered = True                # the owner's save opens in play
-        self.assertEqual(self.session_error(self.session.enter_game).code, "not_on_country_select")
+        reached = self.session.advance(30)
+        passed = (dt.date(*reached) - START_DATE).days
+        self.assertGreaterEqual(passed, 30)
+        self.assertEqual(self.game.clicks, [])
+        self.assertTrue(self.session.status()["entered"])
+        self.assertEqual(self.session.enter_game(), {"entered": True, "already": True})
+
+    def test_a_save_that_opens_on_the_country_select_screen_is_entered_whatever_its_name(self):
+        # Live 2026-12-22: a copy of the 1900 overnight save opened there, and `advance` passed no day.
+        self.named_save()
         reached = self.session.advance(3)
         self.assertGreaterEqual(dt.date(*reached), START_DATE + dt.timedelta(days=3))
-        self.assertEqual(self.game.clicks, [])
+        self.assertEqual(len(self.game.clicks), 2)                      # the country, then Start
+        self.assertTrue(self.session.status()["entered"])
+
+    def test_back_is_not_clicked_in_a_save_that_opened_in_play(self):
+        self.named_save()
+        self.game.entered = True
+        self.assertTrue(self.session.enter_game("back")["opened_in_play"])
+        self.assertEqual((self.game.clicks, self.game.back_clicks), ([], 0))
+
+    def test_a_date_that_stands_still_fails_the_advance_soon_with_a_screenshot(self):
+        self.named_save()
+        self.game.entered = True
+        self.session.enter_game()
+        self.game.entered = False               # something holds the game: unpausing moves nothing
+        began = self.game.now
+        error = self.session_error(self.session.advance, 30)
+        self.assertEqual(error.code, "stalled")
+        self.assertIn("stood still", error.detail)
+        self.assertIn("screenshot", error.info)
+        self.assertLess(self.game.now - began, 3 * session.STILL_S)
 
 
 class SelfChecksTest(SessionTestCase):
