@@ -1267,13 +1267,13 @@ Common undocumented-but-real triggers worth knowing: `has_treaty_defensive_pact_
   - `.GetLaw.GetName` — law stored in variable (PROVEN in vanilla)
   - `.GetBuildingType.GetName` — building type in variable (PROVEN in vanilla)
   - `.GetValue|0` — numeric value (PROVEN in vanilla)
-  - `.GetCountry.GetName` — **UNVERIFIED in this mod; did not work in testing.** Vanilla 1.14 does use `[ROOT.Var('current_expedition_location_var').GetCountry.GetName]` (`ep2_04_l_english.yml`) and `[...Var('coup_sponsor').GetCountry.GetAdjective]` (`ip4_misc_01_l_english.yml`) with a country stored via `prev`, so it may work — but until verified in-game here, use the capital workaround below (covert operation containers do: `iw_target_capital`), or the scripted-GUI workaround below it when the variable is not yours to change.
+  - `.GetCountry.GetName` — country stored in variable (seen working in this mod: `[ScriptContainer.MakeScope.Var('te_pa_ab_home').GetCountry.GetName]` in the Private Actors tab's Foreign Concessions Here drew "Hyundai of North American Union", flag and all (owner's game of 1998, seen 2026-12-18)). Vanilla uses `[ROOT.Var('current_expedition_location_var').GetCountry.GetName]` (`ep2_04_l_english.yml`) and `[...Var('coup_sponsor').GetCountry.GetAdjective]` (`ip4_misc_01_l_english.yml`) with a country stored via `prev`. Until 2026-12-22 this list called the chain broken here, and the two sections below were written as ways around it (`gui_modding_guide.md` gotcha #11).
 - **A law type in a variable** (Judiciary phase 2, 2026-10-25; unverified in game): `law_type = { save_scope_as = t }` from a law, then `set_variable = { name = X value = scope:t }`, read back as `has_law = var:X` or `var:X = { save_scope_as = u }` and `activate_law = scope:u`. Vanilla stores building types and laws (above), so it likely works; `TE_SELF_CHECK … judiciary_law_type_variable` in `debug.log` says whether it does (`docs/testing/judiciary-playtest.md`).
 - **`.GetName` directly on `Var()` does NOT work** — you must chain the type accessor first (e.g., `.GetState.GetName`, not just `.GetName`).
 - **Error symptom:** `Could not find data system function 'GetName' in '....MakeScope.Var('my_var').GetName'` — means you forgot the type accessor (`.GetCountry`, `.GetState`, etc.).
 
-### Workaround: Displaying a Country Name from a Variable
-`Var('X').GetCountry.GetName` does not work in practice (produces blank output). **Workaround:** store the target country's `capital` (a state) in the variable, then chain `.GetState.GetCountry.GetName`:
+### Displaying a Country Through a Stored Capital
+Not needed to print a country's name: `Var('X').GetCountry.GetName` works. Use it where a widget needs the country as its `datacontext`, or the text should name the capital or its present owner: store the target country's `capital` (a state) in the variable, then chain `.GetState.GetCountry.GetName`:
 ```
 # Script: scope into target country's capital before storing
 every_participant = {
@@ -1289,8 +1289,8 @@ every_participant = {
 [ROOT.GetCountry.MakeScope.Var('my_target').GetState.GetStateRegion.GetName]
 ```
 
-### Workaround 2: Rendering Country Variables You Must Not Change (scripted GUI + `ExecuteTooltip`)
-The capital workaround needs you to control the `set_variable` call. When you're building a *read-only view* over data someone else owns — a display widget over script containers, say — you can't add a capital variable, and `Var('X').GetCountry.GetName` is the chain that doesn't work here. Do the navigation in **script** instead and hand the GUI finished text:
+### Rendering a List of Countries (scripted GUI + `ExecuteTooltip`)
+A single variable is read directly (`Var('X').GetCountry.GetName`). For a *variable list* of countries, which loc can't walk, do the navigation in **script** instead and hand the GUI finished text:
 
 ```
 # common/scripted_guis/<x>_sguis.txt — vanilla's "SGUIs to build lists in loc"
@@ -2448,7 +2448,7 @@ Containers are also the way to store a *history* of a value. Vic3 variables hold
 - **Output goes to:** `debug.log` (in game logs directory).
 - **Scope interpolation:**
   - `ROOT` does NOT work: every `[ROOT.GetCountry.…]` logs `Promote 'ROOT' returned nullptr` and prints nothing. `THIS` does — vanilla's own `[THIS.GetCountry.GetNameNoFormatting]` (`00_code_on_actions.txt`, "Election Campaign Started - Tidore") prints the name (2026-09-26). So write `THIS`, and log from inside the scope you mean. Keep the `.GetCountry`: `THIS` is a scope object, so a bare `[THIS.GetNameNoFormatting]` is no function at all (`Could not find data system function 'GetNameNoFormatting' in 'THIS.GetNameNoFormatting'`) and the engine drops the whole line, figures and all. `[THIS.ScriptValue('x')]` and `[THIS.Var('x').GetValue]` are fine without it. Seabed claims' self-checks had 13 bare ones; the one that fired printed none of its per-country lines (fixed 2026-10-17).
-  - **A scope the script saves isn't reliably visible.** A hook's own named scopes print: on `on_war_end`, `[SCOPE.sCountry('actor').GetNameNoFormatting]` named both sides. But `save_scope_as = x` followed by `[SCOPE.sCountry('x').GetNameNoFormatting]` printed blank for three scopes in the 2026-10-08 demographics probe, and every variable read through `SCOPE.sCountry('x')` failed one way or another (the accessor table in § "`debug_log` Loc-String Templating Limitations"). To print a value from another scope, copy it into a global variable first and read it through a `SCOPE.ScriptValue` wrapper (`nd_log_context` does this for the nuclear observer records).
+  - **A scope the script saves isn't reliably visible.** A hook's own named scopes print: on `on_war_end`, `[SCOPE.sCountry('actor').GetNameNoFormatting]` named both sides. But `save_scope_as = x` followed by `[SCOPE.sCountry('x').GetNameNoFormatting]` printed blank for three scopes in the 2026-10-08 demographics probe, and every variable read through `SCOPE.sCountry('x')` failed one way or another (the accessor table in § "`debug_log` Loc-String Templating Limitations"). To print a value from another scope, copy it into a global variable first and read it through a `SCOPE.ScriptValue` wrapper (`nd_log_context` does this for the nuclear observer records). A `ScriptValue` whose value reads `scope:x` prints a wrong figure for the same reason, and a company's name never prints; `debug_log_scope_audit` flags both (#2315).
   - **Print names with `GetNameNoFormatting`, not `GetName`.** `GetName` renders the name with its tooltip markup, so `[THIS.Var('x').GetState.GetName]` logs `tooltippable_name tooltip:dw_1919667357,BQAAAA==,EMPTY_STRING,StateTooltip Home Counties!` instead of "Home Counties" (`primate_state_flag`, 2026-10-25). The figures after it still print.
   - **A line renders when it runs.** A global set to 1, logged, set to 2 and logged printed 1, then 2 (2026-10-08). Removing or overwriting a variable after its line is safe.
   - Scope type accessors: `sState`, `sCountry`, `sParty`, `sCharacter`, `sPop`, `gsInterestGroup` (not `sInterestGroup`, which does not exist), etc.

@@ -1271,9 +1271,13 @@ _DENIED_ACCESSORS_BY_CONTEXT: dict[str, dict[str, str]] = {
 # names instead: the accessor before one of these functions must be one the
 # data types say returns a Scope (or a TopScope, for `ScriptValue`) on some
 # type. `GetTarget` is the one such name that returns an object on other types
-# (a war goal's, a play's), so a `Var` after one of those slips through. A first
-# step is left alone, since what it is depends on where the loc renders: ROOT,
-# THIS and PREV are Scopes, a GUI datacontext named `Country` is not.
+# (a war goal's, a play's), so after it `target_reader_reason` asks the walk
+# what it was called on (#2316). A first step is judged by its name alone: ROOT,
+# THIS and PREV are Scopes, and so is a datacontext named `Scope`; a datacontext
+# or global named for anything else (`Country`, `GetPlayer`) is an object, since
+# no other type in the data types has these functions. An upper-case name
+# (`COUNTRY`, `SCOPE`) is left alone: what it holds depends on where the loc
+# renders.
 # test_localization_accessor_audit.py checks both sets against the data types
 # where a dump is at hand.
 SCOPE_RETURNING_ACCESSORS = frozenset({
@@ -1306,10 +1310,17 @@ _ALWAYS_SCOPE_ACCESSORS = frozenset({
 })
 
 
+# First steps written like a type or a global (`Country`, `GetPlayer`) that do
+# hold a script scope, or build one.
+_TYPED_FIRST_STEP_RE = re.compile(r"[A-Z][a-z]\w*$")
+_SCOPE_TYPED_FIRST_STEPS = frozenset({"Scope", "GetGlobalVariable", "GetGlobalVariableFromVariableMap"})
+_TOPSCOPE_TYPED_FIRST_STEPS = frozenset({"TopScope", "GuiScope"})
+
+
 def scope_reader_reason(chain: "Chain") -> str | None:
-    """Why a scope-only function in `chain` follows an accessor that returns no
-    scope, or why `MakeScope` follows one that already returns a scope; or None.
-    For the first, only an accessor before it counts, never the first step."""
+    """Why a scope-only function in `chain` follows an accessor, or a typed
+    first step, that is no scope, or why `MakeScope` follows one that already
+    returns a scope; or None."""
     for index in range(1, len(chain.steps)):
         if _step_name(chain.steps[index]) != "MakeScope":
             continue
@@ -1320,6 +1331,16 @@ def scope_reader_reason(chain: "Chain") -> str | None:
                 f"'{before}' is already a script scope, and a scope has no "
                 f"'MakeScope': drop it ('{before}.{after}'; the engine finds "
                 "no such promote and draws nothing)"
+            )
+    if len(chain.steps) > 1:
+        first, name = _step_name(chain.steps[0]), _step_name(chain.steps[1])
+        if (name in _SCOPE_READERS and _TYPED_FIRST_STEP_RE.match(first)
+                and first not in _SCOPE_TYPED_FIRST_STEPS
+                and not (name == "ScriptValue" and first in _TOPSCOPE_TYPED_FIRST_STEPS)):
+            return (
+                f"'{name}' is read off a script scope, and '{first}' is an "
+                f"object, not a scope: write '{chain.steps[0]}.MakeScope.{name}(…)' "
+                "(the engine finds no such promote there and draws nothing)"
             )
     for index in range(2, len(chain.steps)):
         name = _step_name(chain.steps[index])
@@ -1332,6 +1353,28 @@ def scope_reader_reason(chain: "Chain") -> str | None:
                 f"'{name}' is read off a script scope, and '{before}' returns "
                 f"an object, not a scope: write '{before}.MakeScope.{name}(…)' "
                 "(the engine finds no such promote there and draws nothing)"
+            )
+    return None
+
+
+# The types whose `GetTarget` returns the object itself (a Country), where a
+# JournalEntry's returns a Scope.
+_OBJECT_TARGET_TYPES = frozenset({"diplomatic_play", "war_goal", "war_goal_draft"})
+
+
+def target_reader_reason(chain: "Chain", context: str, catalog: dict[str, dict[str, str]]) -> str | None:
+    """Why a scope-only function follows a `GetTarget` that returns an object,
+    going by the type the walk has it called on; or None."""
+    for step in walk_chain(chain, context, catalog):
+        if step.name != "GetTarget" or step.receiver not in _OBJECT_TARGET_TYPES or step.last:
+            continue
+        name = _step_name(chain.steps[step.index + 1])
+        if name in _SCOPE_READERS:
+            return (
+                f"'{name}' is read off a script scope, and 'GetTarget' on a "
+                f"{step.receiver} returns an object, not a scope: write "
+                f"'GetTarget.MakeScope.{name}(…)' (the engine finds no such "
+                "promote there and draws nothing)"
             )
     return None
 
@@ -1691,7 +1734,8 @@ def validate_chain(chain: Chain, context: str, catalog: dict[str, dict[str, str]
 
     Each subsequent step must be a valid accessor on the prior step's resolved
     type per the catalog, and a scope-only function (`Var`, `ScriptValue`, …)
-    must follow an accessor that returns a scope (`scope_reader_reason`).
+    must follow an accessor that returns a scope (`scope_reader_reason`,
+    `target_reader_reason`).
     """
     if not chain.steps:
         return None
@@ -1710,7 +1754,7 @@ def validate_chain(chain: Chain, context: str, catalog: dict[str, dict[str, str]
             if _step_name(step_full) in denied_accessors:
                 return denied_accessors[_step_name(step_full)]
     # Names, not types, so it holds after an unknown first step too (#2297).
-    scope_reason = scope_reader_reason(chain)
+    scope_reason = scope_reader_reason(chain) or target_reader_reason(chain, context, catalog)
     if scope_reason is not None:
         return scope_reason
 
