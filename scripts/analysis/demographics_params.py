@@ -114,7 +114,7 @@ FAMILY_LIMITATION_MEANS = 0.6
 # Extraction Economy +5, Interventionism -5, Guilds and Chartered Monopolies and Freedom of
 # Contract +5, Antitrust Enforcement and Regulated Utilities -5. Public goods (2026-10-21): Private Health
 # Insurance, Private Schools, Terakoya and Traditional IP Protection +5, Strict IP Protection +10, Public Health
-# Insurance and Public Schools -5. Slavery (2026-10-21): Colonial Slavery, Legacy Slavery and Debt Slavery +10, Slave
+# Insurance, Public Schools and Tuition-Free Higher Education (#629) -5. Slavery (2026-10-21): Colonial Slavery, Legacy Slavery and Debt Slavery +10, Slave
 # Trade +5. Inheritance (2026-10-21, #822's has_law lookups until then; on the mod's laws and amendments in
 # extra_laws.txt and extra_amendments.txt, from 50): Primogeniture & Entail +30, Freedom of Testation +10, Customary
 # Inheritance none, Forced Heirship -25, State as Universal Heir and Possession by Use -50; Estate Duties -30, the

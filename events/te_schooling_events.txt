@@ -1,0 +1,278 @@
+﻿namespace = te_schooling_events
+
+# ======================================================================
+#  SCHOOLING EVENTS (issue #629)
+#
+#  .1-.3 each offer one amendment to the schools law in force
+#  (common/amendments/te_schooling_amendments.txt). te_edu_offer sends each
+#  once, from the monthly pulse, when its technology and a law that takes it
+#  are both held; a new schools law sends it again; an offer refused comes
+#  back at 2.5% a year (te_schooling_on_actions.txt). .90 is a hidden
+#  self-check.
+#  Docs: docs/systems/mod_systems/education.md § Schooling Amendments.
+# ======================================================================
+
+# ----------------------------------------------------------------------
+#  1 – Tuition-Free Higher Education
+# ----------------------------------------------------------------------
+te_schooling_events.1 = {
+	type = country_event
+	placement = root
+
+	title = te_schooling_events.1.t
+	desc = te_schooling_events.1.d
+	flavor = te_schooling_events.1.f
+
+	event_image = { texture = "gfx/event_pictures/student_protest_campus.dds" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = {
+		te_edu_ok_tuition_free = yes
+	}
+
+	immediate = {
+		te_edu_open_offer = { X = tuition_free FIRST = ig_intelligentsia SECOND = ig_trade_unions }
+	}
+
+	cancellation_trigger = {
+		NOT = { te_edu_ok_tuition_free = yes }
+	}
+
+	option = { # Attach the amendment
+		name = te_schooling_events.1.a
+		scope:schools_law = {
+			add_amendment = {
+				type = amendment_tuition_free_higher_education
+				sponsor = scope:schooling_sponsor_ig
+				cooldown = 60
+			}
+		}
+		scope:schooling_sponsor_ig = {
+			add_modifier = { name = ig_approval_positive_modifier days = normal_modifier_time is_decaying = yes }
+		}
+		ig:ig_landowners ?= {
+			add_modifier = { name = ig_approval_negative_modifier days = normal_modifier_time is_decaying = yes }
+		}
+		add_radicals = {
+			value = very_small_radicals
+			pop_type = aristocrats
+		}
+		hidden_effect = { te_edu_selfcheck_start = yes }
+		ai_chance = {
+			base = 2
+			modifier = {
+				trigger = { scope:schooling_sponsor_ig = { is_in_government = yes } }
+				add = 2
+			}
+			# the schools' bill is in bureaucracy
+			modifier = {
+				trigger = { bureaucracy < 0 }
+				factor = 0
+			}
+		}
+	}
+
+	option = { # Leave the law as it is
+		name = te_schooling_events.1.b
+		default_option = yes
+		scope:schooling_sponsor_ig = {
+			add_modifier = { name = ig_approval_negative_modifier days = normal_modifier_time is_decaying = yes }
+		}
+		add_loyalists = {
+			value = very_small_radicals
+			pop_type = aristocrats
+		}
+		ai_chance = {
+			base = 1
+			modifier = {
+				trigger = { ig:ig_landowners ?= { is_in_government = yes } }
+				add = 2
+			}
+		}
+	}
+}
+
+# ----------------------------------------------------------------------
+#  2 – Guaranteed Places
+# ----------------------------------------------------------------------
+te_schooling_events.2 = {
+	type = country_event
+	placement = root
+
+	title = te_schooling_events.2.t
+	desc = te_schooling_events.2.d
+	flavor = te_schooling_events.2.f
+
+	event_image = { texture = "gfx/event_pictures/student_protest_campus.dds" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = {
+		te_edu_ok_guaranteed_places = yes
+	}
+
+	immediate = {
+		te_edu_open_offer = { X = guaranteed_places FIRST = ig_intelligentsia SECOND = ig_trade_unions }
+	}
+
+	cancellation_trigger = {
+		NOT = { te_edu_ok_guaranteed_places = yes }
+	}
+
+	option = { # Attach the amendment
+		name = te_schooling_events.2.a
+		scope:schools_law = {
+			add_amendment = {
+				type = amendment_guaranteed_places
+				sponsor = scope:schooling_sponsor_ig
+				cooldown = 60
+			}
+		}
+		scope:schooling_sponsor_ig = {
+			add_modifier = { name = ig_approval_positive_modifier days = normal_modifier_time is_decaying = yes }
+		}
+		ig:ig_industrialists ?= {
+			add_modifier = { name = ig_approval_negative_modifier days = normal_modifier_time is_decaying = yes }
+		}
+		add_radicals = {
+			value = very_small_radicals
+			pop_type = capitalists
+		}
+		ai_chance = {
+			base = 2
+			modifier = {
+				trigger = { scope:schooling_sponsor_ig = { is_in_government = yes } }
+				add = 2
+			}
+			# the schools' bill is in bureaucracy
+			modifier = {
+				trigger = { bureaucracy < 0 }
+				factor = 0
+			}
+		}
+	}
+
+	option = { # Leave the law as it is
+		name = te_schooling_events.2.b
+		default_option = yes
+		scope:schooling_sponsor_ig = {
+			add_modifier = { name = ig_approval_negative_modifier days = normal_modifier_time is_decaying = yes }
+		}
+		add_loyalists = {
+			value = very_small_radicals
+			pop_type = capitalists
+		}
+		ai_chance = {
+			base = 1
+			modifier = {
+				trigger = { ig:ig_industrialists ?= { is_in_government = yes } }
+				add = 2
+			}
+		}
+	}
+}
+
+# ----------------------------------------------------------------------
+#  3 – Adult Education
+# ----------------------------------------------------------------------
+te_schooling_events.3 = {
+	type = country_event
+	placement = root
+
+	title = te_schooling_events.3.t
+	desc = te_schooling_events.3.d
+	flavor = te_schooling_events.3.f
+
+	event_image = { texture = "gfx/event_pictures/language_reform_classroom.dds" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = {
+		te_edu_ok_adult_education = yes
+	}
+
+	immediate = {
+		te_edu_open_offer = { X = adult_education FIRST = ig_trade_unions SECOND = ig_intelligentsia }
+	}
+
+	cancellation_trigger = {
+		NOT = { te_edu_ok_adult_education = yes }
+	}
+
+	option = { # Attach the amendment
+		name = te_schooling_events.3.a
+		scope:schools_law = {
+			add_amendment = {
+				type = amendment_adult_education
+				sponsor = scope:schooling_sponsor_ig
+				cooldown = 60
+			}
+		}
+		scope:schooling_sponsor_ig = {
+			add_modifier = { name = ig_approval_positive_modifier days = normal_modifier_time is_decaying = yes }
+		}
+		ig:ig_petty_bourgeoisie ?= {
+			add_modifier = { name = ig_approval_negative_modifier days = normal_modifier_time is_decaying = yes }
+		}
+		add_radicals = {
+			value = very_small_radicals
+			pop_type = shopkeepers
+		}
+		ai_chance = {
+			base = 2
+			modifier = {
+				trigger = { scope:schooling_sponsor_ig = { is_in_government = yes } }
+				add = 2
+			}
+			# the schools' bill is in bureaucracy
+			modifier = {
+				trigger = { bureaucracy < 0 }
+				factor = 0
+			}
+		}
+	}
+
+	option = { # Leave the law as it is
+		name = te_schooling_events.3.b
+		default_option = yes
+		scope:schooling_sponsor_ig = {
+			add_modifier = { name = ig_approval_negative_modifier days = normal_modifier_time is_decaying = yes }
+		}
+		add_loyalists = {
+			value = very_small_radicals
+			pop_type = shopkeepers
+		}
+		ai_chance = {
+			base = 1
+			modifier = {
+				trigger = { ig:ig_petty_bourgeoisie ?= { is_in_government = yes } }
+				add = 2
+			}
+		}
+	}
+}
+
+# ----------------------------------------------------------------------
+#  90 – Hidden: the verdict of te_edu_selfcheck_start, two weeks on
+# ----------------------------------------------------------------------
+te_schooling_events.90 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		te_edu_selfcheck_read = yes
+	}
+}

@@ -101,8 +101,9 @@ class ReleaseCensusInputsTest(unittest.TestCase):
         live = re.compile(rf"^\s*({'|'.join(wc)})\s*=")
         lines = [line for folder in ("laws", "amendments") for path in self.root.joinpath("common", folder).glob("*.txt")
                  for line in path.read_text(encoding="utf-8-sig").split("\n") if live.match(line)]
-        self.assertEqual(len(lines), 36, "5 inheritance laws and their 4 amendments, 8 land laws, Graduated Taxation, "
-                                         "3 economic systems, 4 antitrust laws, 5 health and school laws, 2 IP laws, "
+        self.assertEqual(len(lines), 37, "5 inheritance laws and their 4 amendments, 8 land laws, Graduated Taxation, "
+                                         "3 economic systems, 4 antitrust laws, 5 health and school laws, Tuition-Free Higher Education, "
+                                         "2 IP laws, "
                                          "4 slavery laws")
 
     def test_it_found_the_carriers(self):
