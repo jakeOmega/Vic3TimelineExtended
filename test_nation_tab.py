@@ -1077,9 +1077,33 @@ class TabLayoutTest(unittest.TestCase):
                 self.assertEqual(self.gui.count(f"using = te_nation_row_{row}\n")
                                  + politics.count(f"using = te_nation_row_{row}\n"), 1)
 
+    def test_a_score_rows_list_waits_behind_its_button(self):
+        """#1760 (owner, 2026-12-22): a row's list walks every timed modifier
+        every frame, so it is closed by default behind a button of its own,
+        drawn while the country holds one of the row's modifiers."""
+        effects = _type_body(self.gui, "te_nation_row_effects")
+        self.assertLess(effects.index('block "open" {}'), effects.index("te_nation_list = {"))
+        self.assertLess(effects.index('block "toggle" {}'), effects.index('block "open" {}'))
+        values = _read(gen.VALUES_OUT)
+        rows = [row for row in gen.ROWS if row not in gen.OPEN_ROWS]
+        self.assertEqual(self.gui.count("te_nation_row_effects = {\n"), len(rows))
+        for row in rows:
+            with self.subTest(row=row):
+                at = self.gui.index(f"using = te_nation_row_{row}\n")
+                block = self.gui[self.gui.rindex("te_nation_row_effects = {", 0, at):at]
+                flag = f"te_nation_row_{row}_open"
+                self.assertIn(f"onclick = \"[GetVariableSystem.Toggle('{flag}')]\"", block)
+                self.assertIn(f"visible = \"[GetVariableSystem.Exists('{flag}')]\"", block)
+                self.assertIn(f"ScriptValue('te_nation_row_{row}_count'), '(CFixedPoint)0' )", block)
+                counted = re.search(rf"^te_nation_row_{row}_count = \{{\n(.*?)^\}}", values, re.S | re.M).group(1)
+                self.assertEqual(sorted(re.findall(r"has_modifier = (\w+)", counted)),
+                                 sorted(_names_in(_template(self.generated, f"te_nation_row_{row}"))))
+        for row in gen.OPEN_ROWS:
+            self.assertNotIn(f"te_nation_row_{row}_count", values)
+
     def test_a_list_item_has_one_visible(self):
         # The filter is the item's only `visible` (gotcha #17).
-        body = self.gui[self.gui.index("type te_nation_list = "):self.gui.index("type te_nation_target_bar")]
+        body = _type_body(self.gui, "te_nation_list")
         item = body[body.index("item = {"):]
         self.assertNotIn("visible", item)
         self.assertIn('block "filter" {}', item)

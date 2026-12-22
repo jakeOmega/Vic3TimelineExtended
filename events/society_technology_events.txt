@@ -1701,7 +1701,7 @@ society_technology_events.18 = {
 	duration = 3
 	cooldown = { days = long_modifier_time }
 
-	trigger = { # REVIEWED 2026-11-13 (delayed_trigger): cancels: sent on the first colony, sr_colony_count set before the call and neither charter modifier nor ste_event_18_fired present; cancels if the charter came another way
+	trigger = { # REVIEWED 2026-11-13 (delayed_trigger): cancels: sent on the first colony, sr_colony_count set before the call and neither charter modifier nor ste_event_18_fired present; cancels if the charter came another way [3 calls]
 		NOT = { has_modifier = ste_space_colony_national }
 		NOT = { has_modifier = ste_space_colony_international }
 		NOT = { has_variable = ste_event_18_fired }
@@ -3218,7 +3218,7 @@ society_technology_events.33 = {
 
 	duration = 3
 
-	trigger = { # REVIEWED 2026-11-13 (delayed_trigger): scope:interference_target rides along from .32 through .14; a filter
+	trigger = { # REVIEWED 2026-11-13 (delayed_trigger): scope:interference_target rides along from .32 through .14; a filter [3 calls]
 		exists = scope:interference_target
 	}
 
@@ -3320,7 +3320,7 @@ society_technology_events.35 = {
 
 	duration = 3
 
-	trigger = { # REVIEWED 2026-11-13 (delayed_trigger): scope:telepathic_partner is saved by .21 and rides along through .34; a filter
+	trigger = { # REVIEWED 2026-11-13 (delayed_trigger): scope:telepathic_partner is saved by .21 and rides along through .34; a filter [2 calls]
 		exists = scope:telepathic_partner
 	}
 

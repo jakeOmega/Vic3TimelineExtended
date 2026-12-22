@@ -1435,7 +1435,7 @@ monument_events.20 = {
 # From gm_com_send_offer, which has written the record (gm_commission_effects.txt).
 # Titled for the moment that brings it (gm_com_occasion_name). The same offer
 # for players and the AI: the AI seizes it when not at war, not in hard times,
-# with under a year of government construction queued and no debt
+# with no debt and the means to finish it in the time given
 # (gm_com_ai_declines), and then queues the levels itself (gm_com_ai_queue).
 # Seize is the default: letting it pass costs nothing, and neither does an open
 # one that runs out. Each option's tooltip names what follows; the record
