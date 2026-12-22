@@ -963,6 +963,40 @@ class CartelCutTest(unittest.TestCase):
         _c, whole, _f = self.market(e, 0.3, [self.combined(abroad)], home)
         self.assertAlmostEqual(wealth, 2 * whole, places=6)
 
+    # The floor (issue #2280) ------------------------------------------------
+    def test_a_cartel_that_cuts_nothing_never_forms(self):
+        e = self.Engine()
+        # owning half of its sector: a bonus of 5% is a full cut of 2.5%, 6% the 3% a cartel needs, none is none
+        for bonus, own, hq, forms in ((0.0, 50, True, False), (0.05, 50, True, False), (0.0601, 50, True, True),
+                                      (0.2, 10, True, False), (0.2, 100, True, True), (0.2, 100, False, False)):
+            with self.subTest(bonus=bonus, own=own, hq=hq):
+                firm, _ = self.firm(e, bonus, 0, own, 100, hq=hq)
+                firm.vars.pop("te_pa_cartel")
+                firm.vars["te_pa_goal"] = 5
+                firm.values.update({"te_pa_cartel_banned": 0, "te_pa_v_power": 0.9,
+                                    "te_pa_cartel_form_line_value": 0.5, "te_pa_wait_over": 1})
+                body = [t for t in e.TRIGGERS["te_pa_can_form_cartel"] if t[0] != "te_pa_wait_over"]
+                self.assertEqual(e.trig(body, firm), forms)
+
+    def test_a_thin_cartel_ends_after_a_year_and_never_flaps(self):
+        e = self.Engine()
+        floor, form = (e.ev(f"te_pa_cartel_{k}_ratio", self.Scope("company")) for k in ("end", "form"))
+        self.assertGreater(form, floor)
+        self.assertEqual(e.ev("te_pa_cartel_thin_quarters", self.Scope("company")), 4)
+        # a quarter without its headquarters found says nothing
+        for bonus, hq, thin in ((0.03, True, True), (0.05, True, False), (0.03, False, False)):
+            with self.subTest(bonus=bonus, hq=hq):
+                firm, _ = self.firm(e, bonus, 50, 50, 100, hq=hq)
+                self.assertEqual(e.trig(e.TRIGGERS["te_pa_cartel_thin_now"], firm), thin)
+        quarter = (ROOT / TRUST_EFFECTS).read_text(encoding="utf-8-sig").split(
+            "\nte_pa_cartel_quarter = {")[1].split("\n}")[0]
+        flat = " ".join(quarter.split())
+        # a charter keeps it; the count is read before anything is applied, and starts again above the floor
+        self.assertIn("NOT = { has_variable = te_pa_charter } OR = { te_pa_v_power < te_pa_cartel_end_value AND = { "
+                      "has_variable = te_pa_cartel_thin var:te_pa_cartel_thin >= te_pa_cartel_thin_quarters } }", flat)
+        self.assertLess(flat.index("te_pa_cartel_ratio value"), flat.index("te_pa_cartel_thin_now = yes"))
+        self.assertIn("else_if = { limit = { te_pa_v_cartel_sector > 0 } te_pa_drop = { VAR = te_pa_cartel_thin } }", flat)
+
     def test_the_refresh_writes_the_cut_before_it_applies_it(self):
         text = (ROOT / TRUST_EFFECTS).read_text(encoding="utf-8-sig")
         quarter = text.split("\nte_pa_cartel_quarter = {")[1].split("\n}")[0]
