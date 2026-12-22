@@ -301,12 +301,13 @@ class TestModifierTypes(unittest.TestCase):
         read = {f"state_skill_{a}_training_mult" for a in SKILLS} | {f"state_skill_need_{p}_add" for p in PROFESSIONS} \
             | {f"state_skill_level_{p}_mult" for p in PROFESSIONS} \
             | {"country_migrant_skill_mult", "country_emigrant_skill_mult", "country_immigrant_family_add",
-               "country_refugee_intake_mult"}
+               "country_refugee_intake_mult", "state_adult_training_add"}
         self.assertEqual(named, read)
         text = EFFECTS.read_text(encoding="utf-8-sig")
         self.assertIn("modifier:state_skill_$A$_training_mult", text)
         self.assertIn("modifier:state_skill_need_$P$_add", text)
         self.assertIn("modifier:state_skill_level_$P$_mult", text)
+        self.assertIn("te_demog_k_sk_adult add = modifier:state_adult_training_add", text)
         values = VALUES.read_text(encoding="utf-8-sig")
         self.assertIn("modifier:country_migrant_skill_mult", _body(values, "te_demog_sk_arrival_draw"))
         self.assertIn("modifier:country_emigrant_skill_mult", _body(values, "te_demog_sk_leaver_extra"))

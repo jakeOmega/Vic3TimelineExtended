@@ -2,10 +2,13 @@
 # § "Create New Religion"). Players only, behind the Custom Religion Allowed rule.
 #
 # current_stage, the entry's page: 5 origin, 4 tradition, 1 doctrines, 6 preaching,
-# 2 traits, 3 name, 7 settlement. 1 to 4 keep the numbers the old wizard gave them.
+# 2 traits, 3 name, 8 property, 7 settlement. 1 to 4 keep the numbers the old wizard
+# gave them.
 #
 # te_cr_origin: 1 the ruler's revelation, 2 a prophet, 3 a popular movement,
 # 4 a reform inside the old church, 5 a learned society.
+# te_cr_property: 1 sold to the gentry, 2 kept for the state, 3 given to the new
+# faith, 4 left with the old faith.
 # te_cr_result: 1 a national church, 2 a plural settlement, 3 reconciliation.
 
 # Country scope. Adds N to a variable that may not exist yet.
@@ -476,6 +479,158 @@ te_cr_preach_month = {
 		set_variable = te_cr_ready_told
 		trigger_event = { id = te_custom_religion.3 }
 	}
+	else_if = {
+		limit = {
+			var:te_cr_ready >= 40
+			te_cr_tale_told = no
+		}
+		te_cr_tell_first_tale = yes
+	}
+	te_cr_promise_month = yes
+}
+
+# ---- The origins' stories (te_custom_religion_origins): one event at 40 Readiness and
+# one a year after the break. te_cr_tale, the origin told last, outlives an abandoned
+# founding, so giving a faith up and starting it again tells and pays nothing twice.
+
+te_cr_tell_first_tale = {
+	set_variable = { name = te_cr_tale value = var:te_cr_origin }
+	if = {
+		limit = { te_cr_origin_is = { N = 1 } }
+		trigger_event = { id = te_custom_religion_origins.10 }
+	}
+	else_if = {
+		limit = {
+			te_cr_origin_is = { N = 2 }
+			te_cr_has_prophet = yes
+		}
+		te_cr_prophet_wishes = yes
+	}
+	else_if = {
+		limit = { te_cr_origin_is = { N = 3 } }
+		trigger_event = { id = te_custom_religion_origins.30 }
+	}
+	# Once a game: a compromise taken and a second founding would pay twice
+	else_if = {
+		limit = {
+			te_cr_origin_is = { N = 4 }
+			NOT = { has_variable = te_cr_compromised }
+		}
+		trigger_event = { id = te_custom_religion_origins.40 }
+	}
+	else_if = {
+		limit = { te_cr_origin_is = { N = 5 } }
+		trigger_event = { id = te_custom_religion_origins.50 }
+	}
+}
+
+# What the prophet asks for, of what the country doesn't have: 1 the Devout in
+# government, 2 a law that binds the state to its faith. Nothing, where it has both.
+te_cr_prophet_wishes = {
+	random_list = {
+		0 = {
+			modifier = {
+				add = 1
+				te_cr_devout_govern = yes
+				te_cr_law_binds_faith = yes
+			}
+		}
+		0 = {
+			modifier = {
+				add = 1
+				te_cr_devout_govern = no
+			}
+			set_variable = { name = te_cr_wish value = 1 }
+			trigger_event = { id = te_custom_religion_origins.20 }
+		}
+		0 = {
+			modifier = {
+				add = 1
+				te_cr_law_binds_faith = no
+			}
+			set_variable = { name = te_cr_wish value = 2 }
+			trigger_event = { id = te_custom_religion_origins.20 }
+		}
+	}
+}
+
+# Country scope, monthly from the promise until it is kept, broken after two years, or
+# owed to nobody.
+te_cr_promise_month = {
+	if = {
+		limit = { has_variable = te_cr_promised }
+		change_variable = { name = te_cr_promised add = 1 }
+		if = {
+			limit = { te_cr_has_prophet = no }
+			remove_variable = te_cr_promised
+		}
+		else_if = {
+			limit = { te_cr_promise_met = yes }
+			remove_variable = te_cr_promised
+			trigger_event = { id = te_custom_religion_origins.21 }
+		}
+		else_if = {
+			limit = { var:te_cr_promised >= 24 }
+			remove_variable = te_cr_promised
+			trigger_event = { id = te_custom_religion_origins.22 }
+		}
+	}
+}
+
+# Country scope. The prophet is no longer ours once in exile, so the next month finds
+# the faith without one.
+te_cr_exile_prophet = {
+	random_scope_character = {
+		limit = { has_variable = te_cr_prophet }
+		remove_variable = te_cr_prophet
+		exile_character = yes
+	}
+}
+
+# Country scope, monthly while the faith settles. A prophet's second story is told when
+# the prophet is gone, whenever that is.
+te_cr_tell_second_tale = {
+	te_cr_add = { VAR = te_cr_since_break N = 1 }
+	if = {
+		limit = {
+			te_cr_origin_is = { N = 2 }
+			NOT = { has_variable = te_cr_second_tale }
+			NOT = { has_variable = te_cr_martyr }
+			te_cr_has_prophet = no
+		}
+		set_variable = te_cr_second_tale
+		trigger_event = { id = te_custom_religion_origins.23 }
+	}
+	else_if = {
+		limit = {
+			NOT = { has_variable = te_cr_second_tale }
+			NOT = { te_cr_origin_is = { N = 2 } }
+			var:te_cr_since_break >= 12
+		}
+		set_variable = te_cr_second_tale
+		if = {
+			limit = { te_cr_founder_reigns = yes }
+			trigger_event = { id = te_custom_religion_origins.11 }
+		}
+		else_if = {
+			limit = {
+				te_cr_origin_is = { N = 3 }
+				has_variable = te_cr_split
+			}
+			trigger_event = { id = te_custom_religion_origins.31 }
+		}
+		else_if = {
+			limit = { te_cr_origin_is = { N = 4 } }
+			trigger_event = { id = te_custom_religion_origins.41 }
+		}
+		else_if = {
+			limit = {
+				te_cr_origin_is = { N = 5 }
+				has_variable = te_cr_spread
+			}
+			trigger_event = { id = te_custom_religion_origins.51 }
+		}
+	}
 }
 
 # Country scope, ROOT the country, monthly while the faith settles. Conversion runs
@@ -537,6 +692,9 @@ te_cr_settle_month = {
 		else = { te_cr_convert_states = { SHARE = 0.0375 } }
 	}
 	te_cr_count_followers = yes
+	te_cr_protector_month = yes
+	te_cr_promise_month = yes
+	te_cr_tell_second_tale = yes
 }
 
 # SHARE is a literal: every use of convert_population seen gives it one, and a named
@@ -619,6 +777,19 @@ te_cr_clear_commitment = {
 	remove_variable = te_cr_awkward
 	remove_variable = te_cr_months
 	remove_variable = te_cr_step
+	remove_variable = te_cr_property
+	remove_variable = te_cr_accord
+	remove_variable = te_cr_backed
+	remove_variable = te_cr_protector
+	remove_variable = te_cr_demanded
+	remove_variable = te_cr_since_break
+	remove_variable = te_cr_second_tale
+	remove_variable = te_cr_wish
+	remove_variable = te_cr_promised
+	remove_variable = te_cr_prophet_cold
+	remove_variable = te_cr_split
+	remove_variable = te_cr_pace
+	remove_variable = te_cr_spread
 	te_cr_clear_kept = yes
 	remove_variable = te_cr_ap_landowners
 	remove_variable = te_cr_ap_industrialists
@@ -912,5 +1083,195 @@ te_cr_devout_traits = {
 		set_ig_trait = ig_trait:ig_trait_$T1$
 		set_ig_trait = ig_trait:ig_trait_$T2$
 		set_ig_trait = ig_trait:ig_trait_$T3$
+	}
+}
+
+# ---- The break: the old faith's property and the answer abroad ----
+
+# Country scope, ROOT the country, just before the state religion changes. The old
+# faith's share sets what its property is worth, so it is counted now.
+te_cr_settle_property = {
+	set_variable = { name = te_cr_seized value = 0 }
+	if = {
+		limit = { te_cr_property_is = { N = 1 } }
+		te_cr_seize = { VALUE = te_cr_sale_value }
+		add_modifier = { name = te_cr_estates_sold days = 3650 }
+		add_modifier = { name = te_cr_new_estates days = 3650 is_decaying = yes }
+	}
+	else_if = {
+		limit = { te_cr_property_is = { N = 2 } }
+		te_cr_seize = { VALUE = te_cr_state_estates_value }
+		add_modifier = { name = te_cr_estates_held days = 3650 }
+		set_variable = { name = te_cr_rent value = te_cr_rent_value }
+		set_variable = { name = te_cr_rent_years value = 10 }
+	}
+	else_if = {
+		limit = { te_cr_property_is = { N = 3 } }
+		add_modifier = { name = te_cr_estates_given days = 3650 }
+	}
+}
+
+# VALUE is a script value. What was taken is remembered: a reconciliation owes it back.
+te_cr_seize = {
+	add_treasury = $VALUE$
+	change_variable = { name = te_cr_seized add = $VALUE$ }
+}
+
+# Country scope, yearly: the rent of the estates the state kept, for ten years,
+# whether or not the founding has ended.
+te_cr_collect_rent = {
+	if = {
+		limit = {
+			has_variable = te_cr_rent
+			has_variable = te_cr_rent_years
+		}
+		add_treasury = var:te_cr_rent
+		if = {
+			limit = { has_variable = te_cr_seized }
+			change_variable = { name = te_cr_seized add = var:te_cr_rent }
+		}
+		change_variable = { name = te_cr_rent_years add = -1 }
+		if = {
+			limit = { var:te_cr_rent_years <= 0 }
+			te_cr_end_rent = yes
+		}
+	}
+}
+
+te_cr_end_rent = {
+	remove_variable = te_cr_rent
+	remove_variable = te_cr_rent_years
+}
+
+# Country scope, ROOT the country, just before the state religion changes. Every
+# country that cares loses relations by its own law, and remembers how much. Then the
+# protector of the old faith is found: the Pope's state for Catholics, or the most
+# prestigious country that keeps the faith as a state's.
+te_cr_break_abroad = {
+	religion = { save_scope_as = te_cr_old_faith_scope }
+	remove_variable = te_cr_protector
+	if = {
+		limit = {
+			country_has_state_religion = rel:catholic
+			c:PAP ?= { te_cr_can_protect = yes }
+		}
+		set_variable = { name = te_cr_protector value = c:PAP }
+	}
+	else = {
+		ordered_country = {
+			limit = { te_cr_can_protect = yes }
+			order_by = prestige
+			position = 0
+			check_range_bounds = no
+			save_scope_as = te_cr_protector_scope
+		}
+		if = {
+			limit = { exists = scope:te_cr_protector_scope }
+			set_variable = { name = te_cr_protector value = scope:te_cr_protector_scope }
+		}
+	}
+	every_country = {
+		limit = {
+			NOT = { this = ROOT }
+			te_cr_offense < 0
+		}
+		set_variable = { name = te_cr_relations_lost value = te_cr_offense }
+		set_variable = { name = te_cr_relations_lost_with value = ROOT }
+		change_relations = { country = ROOT value = te_cr_offense }
+	}
+	if = {
+		limit = { has_variable = te_cr_protector }
+		var:te_cr_protector = { save_scope_as = te_cr_protector_scope }
+		every_country = {
+			limit = {
+				NOT = { this = ROOT }
+				has_diplomatic_pact = { who = scope:te_cr_protector_scope type = rivalry }
+			}
+			change_relations = { country = ROOT value = 10 }
+		}
+	}
+}
+
+# Country scope, ROOT the country. Half of what the break cost abroad comes back.
+te_cr_mend_relations = {
+	every_country = {
+		limit = {
+			has_variable = te_cr_relations_lost
+			has_variable = te_cr_relations_lost_with
+			var:te_cr_relations_lost_with = ROOT
+		}
+		change_relations = { country = ROOT value = te_cr_relations_returned }
+		remove_variable = te_cr_relations_lost
+		remove_variable = te_cr_relations_lost_with
+	}
+}
+
+# Country scope, on a reconciliation: the old faith's property goes back, and with it
+# what each use of it gave and cost.
+te_cr_return_property = {
+	te_cr_end_rent = yes
+	remove_variable = te_cr_seized
+	if = {
+		limit = { has_modifier = te_cr_estates_sold }
+		remove_modifier = te_cr_estates_sold
+	}
+	if = {
+		limit = { has_modifier = te_cr_new_estates }
+		remove_modifier = te_cr_new_estates
+	}
+	if = {
+		limit = { has_modifier = te_cr_estates_held }
+		remove_modifier = te_cr_estates_held
+	}
+	if = {
+		limit = { has_modifier = te_cr_estates_given }
+		remove_modifier = te_cr_estates_given
+	}
+}
+
+te_cr_sign_accord_effect = {
+	set_variable = te_cr_accord
+	remove_variable = te_cr_backed
+	te_cr_mend_relations = yes
+}
+
+# Country scope. A member of a Religious power bloc whose leader keeps the old faith
+# can't refuse the protector and stay.
+te_cr_leave_bloc_of_old_faith = {
+	if = {
+		limit = { te_cr_in_bloc_of_old_faith = yes }
+		leave_power_bloc = yes
+	}
+}
+
+# Country scope, monthly while the faith settles: a protector that is gone, that has
+# left the old faith or that has warmed to us stops backing the old believers.
+te_cr_protector_month = {
+	if = {
+		limit = {
+			has_variable = te_cr_protector
+			te_cr_protector_stands = no
+		}
+		remove_variable = te_cr_protector
+		remove_variable = te_cr_backed
+	}
+	else_if = {
+		limit = {
+			has_variable = te_cr_backed
+			var:te_cr_protector ?= { relations:ROOT >= relations_threshold:cordial }
+		}
+		remove_variable = te_cr_backed
+	}
+}
+
+# Country scope, after the state religion changes: the Devout who stay conform, the
+# prophet among them.
+te_cr_clergy_conform = {
+	every_scope_character = {
+		limit = {
+			interest_group = ROOT.ig:ig_devout
+			NOT = { religion = ROOT.religion }
+		}
+		change_character_religion = ROOT.religion
 	}
 }

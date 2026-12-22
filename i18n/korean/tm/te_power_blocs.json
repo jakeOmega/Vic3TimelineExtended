@@ -1,0 +1,386 @@
+{
+ "power_bloc_banking_union_bool": {
+  "en": "[concept_banking_common_currency] Banking Union",
+  "ko": "[concept_banking_common_currency] 은행 동맹"
+ },
+ "power_bloc_banking_union_bool_desc": {
+  "en": "One supervisor and one deposit guarantee for the banks of every country using the currency, under any banking law but $law_unregulated_banking$. A [concept_banking_crash] spreads down the shared currency far less readily, and the leader pays a supervision cost for each adopter.",
+  "ko": "$law_unregulated_banking$ 이외의 모든 은행법 아래에서, 해당 통화를 사용하는 모든 국가의 은행을 하나의 감독 기구와 하나의 예금 보험이 맡습니다. [concept_banking_crash]가 공유 통화를 타고 번지기가 훨씬 어려워지며, 대표국은 통화를 도입한 국가마다 감독 비용을 냅니다."
+ },
+ "power_bloc_can_enact_decree_cultural_emigration_initiative_bool": {
+  "en": "Can Enact Cultural Emigration Initiative [Concept('concept_decree', 'Decree')]",
+  "ko": "문화적 국외 이주 사업 [Concept('concept_decree', '칙령')] 발령 가능"
+ },
+ "power_bloc_can_enact_decree_cultural_emigration_initiative_bool_desc": {
+  "en": "Can enact the Cultural Emigration Initiative [concept_decree], which encourages emigration of non-[concept_primary_cultures] to other countries.",
+  "ko": "[concept_primary_cultures]가 아닌 인구의 타국 이주를 장려하는 문화적 국외 이주 사업 [concept_decree]을 발령할 수 있습니다."
+ },
+ "power_bloc_can_enact_greenest_grass_campaign_bool": {
+  "en": "Can Enact Greenest Grass Campaign",
+  "ko": "살기 좋은 땅 홍보 운동 발령 가능"
+ },
+ "power_bloc_can_enact_greenest_grass_campaign_bool_desc": {
+  "en": "Can enact the Greenest Grass Campaign [concept_decree], an upgraded version of the Greener Grass Campaign decree.",
+  "ko": "녹지 확충 캠페인 칙령을 강화한 살기 좋은 땅 홍보 운동 [concept_decree]을 발령할 수 있습니다."
+ },
+ "power_bloc_can_give_development_aid_bool": {
+  "en": "Members Can Give Development Assistance",
+  "ko": "회원국의 개발 원조 제공 가능"
+ },
+ "power_bloc_can_give_development_aid_bool_desc": {
+  "en": "Can give development assistance to another country, at the cost of [concept_authority], raising the [concept_sol] of its poorest and increasing its dependence on the donor.",
+  "ko": "[concept_authority]를 대가로 다른 국가에 개발 원조를 제공하여, 가장 가난한 이들의 [concept_sol]을 높이고 공여국에 대한 의존도를 높일 수 있습니다."
+ },
+ "power_bloc_can_give_education_aid_bool": {
+  "en": "Members Can Give Education Aid",
+  "ko": "회원국의 교육 원조 제공 가능"
+ },
+ "power_bloc_can_give_education_aid_bool_desc": {
+  "en": "Can give educational assistance to another country, at the cost of [concept_bureaucracy], increasing [concept_education_access] in the target country.",
+  "ko": "[concept_bureaucracy]을 대가로 다른 국가에 교육 원조를 제공하여, 대상 국가의 [concept_education_access]을 높일 수 있습니다."
+ },
+ "power_bloc_can_give_healthcare_aid_bool": {
+  "en": "Members Can Give Healthcare Aid",
+  "ko": "회원국의 의료 원조 제공 가능"
+ },
+ "power_bloc_can_give_healthcare_aid_bool_desc": {
+  "en": "Can give healthcare aid to another country, at the cost of [concept_bureaucracy], widening [concept_health_care_access], decreasing mortality and increasing [concept_sol] in the target country.",
+  "ko": "[concept_bureaucracy]을 대가로 다른 국가에 의료 원조를 제공하여, 대상 국가의 [concept_health_care_access]을 넓히고 사망률을 낮추며 [concept_sol]을 높일 수 있습니다."
+ },
+ "power_bloc_can_give_humanitarian_aid_bool": {
+  "en": "Members Can Give Humanitarian Aid",
+  "ko": "회원국의 인도적 원조 제공 가능"
+ },
+ "power_bloc_can_give_humanitarian_aid_bool_desc": {
+  "en": "Can give humanitarian aid to assist the poor in another country, increasing [concept_influence] and improving relations.",
+  "ko": "다른 국가의 빈민을 돕는 인도적 원조를 제공하여, [concept_influence]을 높이고 관계를 개선할 수 있습니다."
+ },
+ "power_bloc_can_give_science_aid_2_bool": {
+  "en": "Members Can Give Large Science Aid",
+  "ko": "회원국의 대규모 과학 원조 제공 가능"
+ },
+ "power_bloc_can_give_science_aid_2_bool_desc": {
+  "en": "Can give science aid to another country, spending [concept_innovation], increasing [concept_technology_spread] in the target country.",
+  "ko": "[concept_innovation]을 소모해 다른 국가에 과학 원조를 제공하여, 대상 국가의 [concept_technology_spread]를 높일 수 있습니다."
+ },
+ "power_bloc_can_give_science_aid_bool": {
+  "en": "Members Can Give Science Aid",
+  "ko": "회원국의 과학 원조 제공 가능"
+ },
+ "power_bloc_can_give_science_aid_bool_desc": {
+  "en": "Can give science aid to another country, spending [concept_innovation], increasing [concept_technology_spread] in the target country.",
+  "ko": "[concept_innovation]을 소모해 다른 국가에 과학 원조를 제공하여, 대상 국가의 [concept_technology_spread]를 높일 수 있습니다."
+ },
+ "power_bloc_can_give_security_aid_bool": {
+  "en": "Members Can Give Security Aid",
+  "ko": "회원국의 안보 원조 제공 가능"
+ },
+ "power_bloc_can_give_security_aid_bool_desc": {
+  "en": "Can give security aid to another country, at the cost of [concept_bureaucracy], decreasing [concept_turmoil] in the target country.",
+  "ko": "[concept_bureaucracy]을 대가로 다른 국가에 안보 원조를 제공하여, 대상 국가의 [concept_turmoil]을 줄일 수 있습니다."
+ },
+ "power_bloc_can_use_crisis_resolution_bool": {
+  "en": "Leader Can Use Crisis Resolution [concept_diplomatic_action]",
+  "ko": "대표국의 위기 해결 [concept_diplomatic_action] 사용 가능"
+ },
+ "power_bloc_can_use_crisis_resolution_bool_desc": {
+  "en": "Leader can use the Crisis Resolution [concept_diplomatic_action] to resolve crises and stabilize [Concept('concept_power_bloc_member', '$concept_power_bloc_members|q$')], at the cost of [concept_authority].",
+  "ko": "대표국이 [concept_authority]를 대가로 위기 해결 [concept_diplomatic_action]을 사용해 위기를 해소하고 [Concept('concept_power_bloc_member', '$concept_power_bloc_members|q$')]을 안정시킬 수 있습니다."
+ },
+ "power_bloc_can_use_extend_influence_bool": {
+  "en": "Can Use Extend Influence [concept_diplomatic_action]",
+  "ko": "영향력 확대 [concept_diplomatic_action] 사용 가능"
+ },
+ "power_bloc_can_use_extend_influence_bool_desc": {
+  "en": "Can use the Extend Influence [concept_diplomatic_action] to increase the leverage of the [concept_power_bloc] in a [concept_country].",
+  "ko": "영향력 확대 [concept_diplomatic_action]을 사용해 [concept_country]에 대한 [concept_power_bloc]의 위상을 높일 수 있습니다."
+ },
+ "power_bloc_can_use_join_united_nations_bool": {
+  "en": "Leader Can Require UN Membership",
+  "ko": "대표국의 유엔 가입 요구 가능"
+ },
+ "power_bloc_can_use_join_united_nations_bool_desc": {
+  "en": "[Concept('concept_power_bloc_leader', '$concept_power_bloc_leader_short|q$')] can add the Require UN Membership article to treaties, binding another country into the United Nations.",
+  "ko": "[Concept('concept_power_bloc_leader', '$concept_power_bloc_leader_short|q$')]이 조약에 유엔 가입 의무 조항을 넣어, 다른 국가를 국제 연합에 가입시킬 수 있습니다."
+ },
+ "power_bloc_can_use_technology_embargo_bool": {
+  "en": "Leader Can Use Technology Embargo [concept_diplomatic_action]",
+  "ko": "대표국의 기술 금수 [concept_diplomatic_action] 사용 가능"
+ },
+ "power_bloc_can_use_technology_embargo_bool_desc": {
+  "en": "The [concept_power_bloc_leader] can place one [concept_country] outside the [concept_power_bloc] at a time under a $te_rc_technology_embargo$, cutting its [concept_technology_spread].",
+  "ko": "[concept_power_bloc_leader]은 [concept_power_bloc] 밖의 [concept_country] 한 곳을 한 번에 하나씩 $te_rc_technology_embargo$ 대상으로 지정해 [concept_technology_spread]를 차단할 수 있습니다."
+ },
+ "power_bloc_debt_administration_bool": {
+  "en": "Leader Guarantees Member Debts",
+  "ko": "대표국이 회원국 부채를 보증"
+ },
+ "power_bloc_debt_administration_bool_desc": {
+  "en": "Under the [concept_consortium_guarantee], the leader takes part of each member's debt-load [concept_banking_risk_premium] off it, and is called on when a member defaults.",
+  "ko": "[concept_consortium_guarantee]에 따라 대표국이 각 회원국의 부채 부담 [concept_banking_risk_premium] 일부를 대신 떠안으며, 회원국이 채무를 불이행하면 그 책임을 져야 합니다."
+ },
+ "power_bloc_fiscal_backstop_bool": {
+  "en": "Leader Is Lender of Last Resort to Adopters",
+  "ko": "대표국이 통화 도입국의 최종 대부자"
+ },
+ "power_bloc_fiscal_backstop_bool_desc": {
+  "en": "The leader backs every adopter's debts: it takes part of each one's debt-load [concept_banking_risk_premium] off it, and pays for that in premium of its own, scaled by the adopter's GDP beside its own. A default calls the guarantee.",
+  "ko": "대표국이 모든 통화 도입국의 부채를 뒷받침합니다. 각국의 부채 부담 [concept_banking_risk_premium] 일부를 덜어 주는 대신, 해당 국가의 GDP와 대표국 GDP의 비율에 비례한 가산금리를 스스로 부담합니다. 채무 불이행이 일어나면 보증이 발동됩니다."
+ },
+ "power_bloc_grid_interconnection_bool": {
+  "en": "Members’ Power Grids Interconnect",
+  "ko": "회원국 전력망 상호 연계"
+ },
+ "power_bloc_grid_interconnection_bool_desc": {
+  "en": "Members' $building_grid_transfer_station$s join where they border, and their undersea cables where either one's range reaches the other, as under a $grid_interconnection_agreement$.",
+  "ko": "$grid_interconnection_agreement$을 맺었을 때처럼, 회원국의 $building_grid_transfer_station$는 국경이 맞닿은 곳에서 서로 연결되고, 해저 케이블은 어느 한쪽의 범위가 다른 쪽에 닿는 곳에서 연결됩니다."
+ },
+ "power_bloc_leader_can_force_cultural_acceptance_bool": {
+  "en": "Leader Can Force Cultural Acceptance",
+  "ko": "대표국의 문화 수용 강제 가능"
+ },
+ "power_bloc_leader_can_force_cultural_acceptance_bool_desc": {
+  "en": "[Concept('concept_power_bloc_leader', '$concept_power_bloc_leader_short|q$')] can force [Concept('concept_power_bloc_member', '$concept_power_bloc_members|q$')] to add the leader's [concept_primary_cultures] to their primary cultures.",
+  "ko": "[Concept('concept_power_bloc_leader', '$concept_power_bloc_leader_short|q$')]이 [Concept('concept_power_bloc_member', '$concept_power_bloc_members|q$')]에게 대표국의 [concept_primary_cultures]를 자국 주류 문화에 추가하도록 강제할 수 있습니다."
+ },
+ "power_bloc_leader_can_force_cultural_adoption_bool": {
+  "en": "Leader Can Force Cultural Adoption",
+  "ko": "대표국의 문화 채택 강제 가능"
+ },
+ "power_bloc_leader_can_force_cultural_adoption_bool_desc": {
+  "en": "[Concept('concept_power_bloc_leader', '$concept_power_bloc_leader_short|q$')] can force [Concept('concept_power_bloc_member', '$concept_power_bloc_members|q$')] to replace their [concept_primary_cultures] with the leader's primary cultures.",
+  "ko": "[Concept('concept_power_bloc_leader', '$concept_power_bloc_leader_short|q$')]이 [Concept('concept_power_bloc_member', '$concept_power_bloc_members|q$')]에게 [concept_primary_cultures]를 대표국의 주류 문화로 바꾸도록 강제할 수 있습니다."
+ },
+ "power_bloc_research_pool_bool": {
+  "en": "Members’ Research Goes to the Leader",
+  "ko": "회원국의 연구를 대표국에 집중"
+ },
+ "power_bloc_research_pool_bool_desc": {
+  "en": "Members other than the [concept_power_bloc_leader] research nothing themselves. Each member sends the leader 75% of its weekly [concept_innovation], counted before its multipliers and after what its own programs spend. The leader's innovation cap rises by 10% of what the members send. Every member is given each [concept_technology] another member knows, once a month and whenever one acquires a new one.",
+  "ko": "[concept_power_bloc_leader] 이외의 회원국은 스스로 연구하지 않습니다. 각 회원국은 주간 [concept_innovation]의 75%를 대표국에 보내며, 이는 배율을 적용하기 전, 자체 계획에 쓰는 몫을 뺀 뒤를 기준으로 합니다. 대표국의 혁신 상한은 회원국이 보낸 양의 10%만큼 오릅니다. 모든 회원국은 다른 회원국이 아는 모든 [concept_technology]을 매달 한 번, 그리고 누군가 새 기술을 얻을 때마다 전수받습니다."
+ },
+ "power_bloc_reserve_currency_bool": {
+  "en": "[concept_banking_common_currency] Is a Reserve Currency",
+  "ko": "[concept_banking_common_currency]의 기축 통화 지위"
+ },
+ "power_bloc_reserve_currency_bool_desc": {
+  "en": "Once a member has adopted, every country anchored on the leader's money counts toward its [concept_banking_currency_reach], treaty peggers included, and the most the world's holdings can take off the leader's [concept_banking_credit_standing] is doubled.",
+  "ko": "회원국이 통화를 도입하고 나면, 조약으로 고정환율을 맺은 국가를 포함해 대표국 통화에 연동된 모든 국가가 대표국의 [concept_banking_currency_reach]에 반영되며, 세계의 보유 자산이 대표국의 [concept_banking_credit_standing]에서 덜어 줄 수 있는 최대치가 두 배가 됩니다."
+ },
+ "power_bloc_shared_currency_bool": {
+  "en": "Members May Adopt the [concept_banking_common_currency]",
+  "ko": "회원국의 [concept_banking_common_currency] 도입 가능"
+ },
+ "power_bloc_shared_currency_bool_desc": {
+  "en": "Any member may give up its own money for the leader's. How Banking Works, in the Banking tab, lists what adopting requires and what leaving costs.",
+  "ko": "모든 회원국은 자국 통화를 포기하고 대표국의 통화를 쓸 수 있습니다. 은행 탭의 '은행업의 원리'에 도입 조건과 탈퇴 비용이 정리되어 있습니다."
+ },
+ "power_bloc_technology_controls_bool": {
+  "en": "No $science_aid$ Outside the Bloc",
+  "ko": "블록 밖으로의 $science_aid$ 금지"
+ },
+ "power_bloc_technology_controls_bool_desc": {
+  "en": "Members can't propose $science_aid$ or $science_aid_2$ to a [concept_country] outside the [concept_power_bloc]. Treaties already signed are not affected.",
+  "ko": "회원국은 [concept_power_bloc] 밖의 [concept_country]에 $science_aid$나 $science_aid_2$를 제안할 수 없습니다. 이미 체결한 조약에는 영향이 없습니다."
+ },
+ "principle_group_artistic_expression": {
+  "en": "Artistic Expression",
+  "ko": "예술 표현"
+ },
+ "principle_group_artistic_expression_desc": {
+  "en": "The [concept_power_bloc] encourages artistic expression and the development of culture.",
+  "ko": "[concept_power_bloc]은 예술 표현과 문화 발전을 장려합니다."
+ },
+ "principle_group_conditionality": {
+  "en": "Conditionality",
+  "ko": "조건부 지원"
+ },
+ "principle_group_conditionality_desc": {
+  "en": "The terms on which the [concept_power_bloc] rescues a member that defaults: how much of its government the leader takes over, and for how long.",
+  "ko": "채무를 불이행한 회원국을 [concept_power_bloc]이 구제하는 조건입니다. 대표국이 해당 정부를 어느 정도까지, 얼마 동안 장악할지를 정합니다."
+ },
+ "principle_group_cultural_plurality": {
+  "en": "Cultural Plurality",
+  "ko": "문화 다원성"
+ },
+ "principle_group_cultural_plurality_desc": {
+  "en": "The [concept_power_bloc] encourages cultural plurality and understanding throughout its territories.",
+  "ko": "[concept_power_bloc]은 영역 전체에서 문화 다원성과 이해를 장려합니다."
+ },
+ "principle_group_cultural_unity": {
+  "en": "Cultural Unity",
+  "ko": "문화 통일"
+ },
+ "principle_group_cultural_unity_desc": {
+  "en": "The [concept_power_bloc] enforces cultural unity among its members in the public sphere.",
+  "ko": "[concept_power_bloc]은 공적 영역에서 회원국에 문화 통일을 강제합니다."
+ },
+ "principle_group_development_lending": {
+  "en": "Development Lending",
+  "ko": "개발 차관"
+ },
+ "principle_group_development_lending_desc": {
+  "en": "The [concept_power_bloc]'s richer members lend to its poorer ones: part of their private investment goes to build up the rest of the bloc.",
+  "ko": "[concept_power_bloc]의 부유한 회원국이 가난한 회원국에 돈을 빌려줍니다. 부유한 회원국의 민간 투자 일부가 블록의 나머지 지역을 일으키는 데 쓰입니다."
+ },
+ "principle_group_education": {
+  "en": "Education",
+  "ko": "교육"
+ },
+ "principle_group_education_desc": {
+  "en": "The [concept_power_bloc] encourages education and intellectual development.",
+  "ko": "[concept_power_bloc]이 교육과 지적 발전을 장려합니다."
+ },
+ "principle_group_engineering_and_logistics": {
+  "en": "Engineering and Logistics",
+  "ko": "공학 및 병참"
+ },
+ "principle_group_engineering_and_logistics_desc": {
+  "en": "The [concept_power_bloc] encourages military engineering and logistics development.",
+  "ko": "[concept_power_bloc]은 군사 공학과 병참의 발전을 장려합니다."
+ },
+ "principle_group_environmental_sustainability": {
+  "en": "Environmental Sustainability",
+  "ko": "환경 지속가능성"
+ },
+ "principle_group_environmental_sustainability_desc": {
+  "en": "The [concept_power_bloc] encourages environmental sustainability and the protection of the environment.",
+  "ko": "[concept_power_bloc]은 환경 지속가능성과 환경 보호를 장려합니다."
+ },
+ "principle_group_global_security": {
+  "en": "Global Security",
+  "ko": "세계 안보"
+ },
+ "principle_group_global_security_desc": {
+  "en": "The [concept_power_bloc] encourages global security and views its mandate as a protector of international peace.",
+  "ko": "[concept_power_bloc]은 세계 안보를 장려하며, 국제 평화의 수호자를 자신의 책무로 여깁니다."
+ },
+ "principle_group_healthcare": {
+  "en": "Healthcare",
+  "ko": "의료"
+ },
+ "principle_group_healthcare_desc": {
+  "en": "The [concept_power_bloc] encourages healthcare and the well-being of its citizens.",
+  "ko": "[concept_power_bloc]은 의료와 국민의 복리를 장려합니다."
+ },
+ "principle_group_military_training": {
+  "en": "Military Training",
+  "ko": "군사 훈련"
+ },
+ "principle_group_military_training_desc": {
+  "en": "The [concept_power_bloc] encourages military training and the development of military technology.",
+  "ko": "[concept_power_bloc]은 군사 훈련과 군사 기술 발전을 장려합니다."
+ },
+ "principle_group_monetary_union": {
+  "en": "Monetary Union",
+  "ko": "통화 동맹"
+ },
+ "principle_group_monetary_union_desc": {
+  "en": "The [concept_power_bloc] binds its members' money together — first their central banks, then their currency, and at last their debts.",
+  "ko": "[concept_power_bloc]이 회원국의 돈을 하나로 묶습니다. 먼저 중앙은행을, 다음으로 통화를, 마지막으로 부채를 묶습니다."
+ },
+ "principle_group_multilateral_institutions": {
+  "en": "Multilateral Institutions",
+  "ko": "다자 기구"
+ },
+ "principle_group_multilateral_institutions_desc": {
+  "en": "The [concept_power_bloc] anchors itself in the international order, building up the United Nations and binding its members through a web of treaties and institutions.",
+  "ko": "[concept_power_bloc]이 국제 연합을 키우고 조약과 기구의 그물망으로 회원국을 결속하며 국제 질서에 뿌리를 내립니다."
+ },
+ "principle_group_regime_authoritarian": {
+  "en": "Order and Stability",
+  "ko": "질서와 안정"
+ },
+ "principle_group_regime_authoritarian_desc": {
+  "en": "The [concept_power_bloc] stands for a firm hand. Governments hold more [concept_authority] in every member, turmoil does less harm and the armed forces gain clout.\\n\\n$te_pb_regime_swap_note$",
+  "ko": "[concept_power_bloc]은 강력한 통치를 표방합니다. 모든 회원국의 정부가 더 많은 [concept_authority]를 지니고, 갈등의 피해가 줄며, 군부의 정치력이 커집니다.\\n\\n$te_pb_regime_swap_note$"
+ },
+ "principle_group_regime_communist": {
+  "en": "World Revolution",
+  "ko": "세계 혁명"
+ },
+ "principle_group_regime_communist_desc": {
+  "en": "The [concept_power_bloc] stands for the workers' state. Trade unions gain clout in every member, heavy industry produces more and state enterprises pay more to the treasury.\\n\\n$te_pb_regime_swap_note$",
+  "ko": "[concept_power_bloc]은 노동자의 국가를 표방합니다. 모든 회원국에서 노동조합의 정치력이 커지고, 중공업 생산이 늘며, 국영 기업이 국고에 더 많이 납입합니다.\\n\\n$te_pb_regime_swap_note$"
+ },
+ "principle_group_regime_fascist": {
+  "en": "National Rebirth",
+  "ko": "민족 부흥"
+ },
+ "principle_group_regime_fascist_desc": {
+  "en": "The [concept_power_bloc] stands for the nation in arms. The armed forces gain clout in every member, more men can be conscripted and arms cost the state less.\\n\\n$te_pb_regime_swap_note$",
+  "ko": "[concept_power_bloc]은 무장한 민족을 표방합니다. 모든 회원국에서 군부의 정치력이 커지고, 더 많은 사람을 징병할 수 있으며, 국가의 무기 비용이 줄어듭니다.\\n\\n$te_pb_regime_swap_note$"
+ },
+ "principle_group_regime_liberal": {
+  "en": "Liberal Order",
+  "ko": "자유주의 질서"
+ },
+ "principle_group_regime_liberal_desc": {
+  "en": "The [concept_power_bloc] stands for government by consent. Members draw more migrants, their political movements make more loyalists and a weak government angers fewer people.\\n\\n$te_pb_regime_swap_note$",
+  "ko": "[concept_power_bloc]은 동의에 의한 통치를 표방합니다. 회원국은 더 많은 이민자를 끌어들이고, 정치 운동에서 충성파가 더 많이 생기며, 허약한 정부에 분노하는 사람이 줄어듭니다.\\n\\n$te_pb_regime_swap_note$"
+ },
+ "principle_group_regime_monarchist": {
+  "en": "Concert of Crowns",
+  "ko": "군주 협조 체제"
+ },
+ "principle_group_regime_monarchist_desc": {
+  "en": "The [concept_power_bloc] stands for the legitimacy of thrones. Landowners gain clout in every member, and courts lend their countries [concept_prestige] and [concept_legitimacy].\\n\\n$te_pb_regime_swap_note$",
+  "ko": "[concept_power_bloc]은 왕좌의 정통성을 표방합니다. 모든 회원국에서 지주의 정치력이 커지고, 궁정이 국가에 [concept_prestige]과 [concept_legitimacy]을 더해 줍니다.\\n\\n$te_pb_regime_swap_note$"
+ },
+ "principle_group_regime_socialist": {
+  "en": "Cooperative Commonwealth",
+  "ko": "협동 연방"
+ },
+ "principle_group_regime_socialist_desc": {
+  "en": "The [concept_power_bloc] stands for an economy run by those who work in it. Laborers and machinists gain clout in every member, workers qualify for better jobs faster and dependents are paid more.\\n\\n$te_pb_regime_swap_note$",
+  "ko": "[concept_power_bloc]은 일하는 사람들이 운영하는 경제를 표방합니다. 모든 회원국에서 노무자와 기계공의 정치력이 커지고, 노동자가 더 나은 직업의 자격을 더 빨리 갖추며, 피부양 인구가 더 많은 급여를 받습니다.\\n\\n$te_pb_regime_swap_note$"
+ },
+ "principle_group_regime_technocratic": {
+  "en": "Rule of Experts",
+  "ko": "전문가 통치"
+ },
+ "principle_group_regime_technocratic_desc": {
+  "en": "The [concept_power_bloc] stands for government by those trained to govern. The intelligentsia gains clout in every member, administrations produce more [concept_bureaucracy] and production research goes faster.\\n\\n$te_pb_regime_swap_note$",
+  "ko": "[concept_power_bloc]은 통치 훈련을 받은 사람들의 통치를 표방합니다. 모든 회원국에서 지식인의 정치력이 커지고, 행정 기관이 더 많은 [concept_bureaucracy]을 생산하며, 생산 연구가 빨라집니다.\\n\\n$te_pb_regime_swap_note$"
+ },
+ "principle_group_regime_theocratic": {
+  "en": "Community of the Faithful",
+  "ko": "신도 공동체"
+ },
+ "principle_group_regime_theocratic_desc": {
+  "en": "The [concept_power_bloc] stands for rule under one faith. The devout gain clout in every member, conversion to the state religion goes faster and governments hold more [concept_authority].\\n\\n$te_pb_regime_swap_note$",
+  "ko": "[concept_power_bloc]은 하나의 신앙에 의한 통치를 표방합니다. 모든 회원국에서 종교인의 정치력이 커지고, 국교로의 개종이 빨라지며, 정부가 더 많은 [concept_authority]를 지닙니다.\\n\\n$te_pb_regime_swap_note$"
+ },
+ "principle_group_rural": {
+  "en": "Rural Development",
+  "ko": "농촌 개발"
+ },
+ "principle_group_rural_desc": {
+  "en": "The [concept_power_bloc] encourages rural development and the improvement of rural [concept_infrastructure].",
+  "ko": "[concept_power_bloc]은 농촌 개발과 농촌 [concept_infrastructure] 개선을 장려합니다."
+ },
+ "principle_group_technology_controls": {
+  "en": "Technology Controls",
+  "ko": "기술 통제"
+ },
+ "principle_group_technology_controls_desc": {
+  "en": "The [concept_power_bloc] keeps what its members know among its members: no $science_aid$ leaves the bloc, members guard their research against foreign spies, and from tier III the leader can cut a rival's [concept_technology_spread].",
+  "ko": "[concept_power_bloc]은 회원국이 아는 것을 회원국 안에만 둡니다. $science_aid$는 블록 밖으로 나가지 않고, 회원국은 외국 첩자로부터 연구를 지키며, III단계부터 대표국이 경쟁국의 [concept_technology_spread]를 차단할 수 있습니다."
+ },
+ "principle_group_urban_planning": {
+  "en": "Urban Planning",
+  "ko": "도시 계획"
+ },
+ "principle_group_urban_planning_desc": {
+  "en": "The [concept_power_bloc] encourages urban planning and the development of cities.",
+  "ko": "[concept_power_bloc]은 도시 계획과 도시 발전을 장려합니다."
+ },
+ "principle_group_welfare": {
+  "en": "Welfare",
+  "ko": "복지"
+ },
+ "principle_group_welfare_desc": {
+  "en": "The [concept_power_bloc] encourages welfare and the well-being of its citizens.",
+  "ko": "[concept_power_bloc]은 복지와 국민의 복리를 장려합니다."
+ }
+}

@@ -2744,7 +2744,7 @@ class WideLayoutTest(unittest.TestCase):
                 self.assertEqual(re.findall(r'^\s*visible = "(.*)"$', body, re.M), [f"[{gate}]"])
                 self.assertIn("minimumsize = { 520 -1 }", body)
                 self.assertRegex(body, re.compile(
-                    r"flowcontainer = \{\s*using = te_own_country_only\s*parentanchor = hcenter\s*direction = vertical"
+                    r"flowcontainer = \{\s*using = te_own_country_only\s*minimumsize = \{ 520 -1 \}\s*direction = vertical"
                     r"\s*ignoreinvisible = yes\s*flowcontainer = \{\s*"
                     rf"datacontext = \"\[GetPlayerJournalEntry\('je_space_race_{m}'\)\]\"", re.S))
                 self.assertEqual(re.findall(r"\b(te_\w+) = \{", body), [f"te_sr_{m}_{part}"])

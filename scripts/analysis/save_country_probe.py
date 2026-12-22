@@ -26,6 +26,9 @@ Usage:
     save_country_probe.py [save.v3] --containers --tag-re '^iw_op_incite_autonomy$'
     save_country_probe.py [save.v3] --globals --var '^sr_site_(autonomy|pop|holder)_'
     save_country_probe.py --diff before.v3 after.v3 --globals --var '^sr_window_transit_'
+    save_country_probe.py [save.v3] --movements [--owner GBR] [--type '^movement_(labor|socialist)$']
+    save_country_probe.py [save.v3] --journal '^je_reform_or_revolution$' [--var '_var$']
+    save_country_probe.py [save.v3] --institutions [--owner GBR] [--type police] [--json]
 
 With no save named, the newest in the save folder is read. A country is shown if
 it matches every filter given: --tag (repeatable), --var / --modifier (a regex; it
@@ -42,7 +45,9 @@ laws to the active ones (likewise). Each save takes a few seconds.
 group, the state behind the engine's "Assertion failed: Country X already has an
 active law in group Y - two laws are active in the same group at once!" on load,
 with counts by group, by law pair and by the date the newer law became active.
---tag narrows it; it exits 1 when it finds any. It was built for exactly that
+--tag narrows it; it exits 1 when it finds any. This, --laws and --law (with
+--tag and --diff) read a plain-text save too, without the date a law became
+active or the enactment under way. It was built for exactly that
 assert: a save made before law_penal_labor_camps existed (PR #520), loaded after,
 came back with 115 countries holding it beside
 law_punishment_focused_criminal_justice, every one activated on the same day.
@@ -96,7 +101,7 @@ container when any one matches (#2395). --json writes the
 rows (script values as numbers, references resolved as printed) with the column
 names; --diff follows the ids across two saves. Both read a binary .v3, the raw
 gamestate out of one, or a plain-text save (debug mode writes these, the
-harness's AI games among them): the only modes here that read plain text, in
+harness's AI games among them), in
 about 15 s for a 205 MB save (a few seconds for a binary one). --expand, with countries,
 prints beneath each country every script container its shown variables and list
 items name, a list's in saved order: `--tag BYZ --var '^te_pa_ledger_view$'`
@@ -114,6 +119,19 @@ a country's or a container's variable of the same name is never taken for a
 global. Plain-text saves are read too. Built for the Space Race, which keeps
 each world's state in globals (sr_site_autonomy_<key>, sr_site_holder_<key>,
 sr_window_transit_*_<key>).
+
+--movements, --journal RE and --institutions read those instead (#1825), each with
+--owner, --json and --diff. A movement's row has its activism and stage, the
+workforce that backs it and its share of the country's workforce and political
+strength (the save holds no support figure: both are summed from the pops, and the
+game's own Support also counts agitators), whether it is suppressed or promoted,
+and whether it is raising a civil war. --journal reads the entries whose type the
+regex matches, one that belongs to no country among them (je_reform_or_revolution,
+whose variables no other mode reached; --owner none keeps to those): active or
+not, progress bars, modifiers, involved countries, variables, and the endings of
+past ones with the text key that says which ending it was. An institution's row has
+its level and the level it is moving to. Plain-text saves are read too. The
+layout and the code are in save_politics_probe.py.
 
 Law groups are not in the save. They come from the `group =` of each law
 definition, read with brace depth tracked: vanilla's common/laws (the game
@@ -1026,6 +1044,7 @@ class Save:
         self.path = Path(path)
         self.filters = filters
         self.blob = read_gamestate(path)
+        self.date = save_date(path, self.blob)
         heads = country_headers(self.blob)
         self.extent = {}
         for pos, (start, cid, tag, flags) in enumerate(heads):
@@ -1035,6 +1054,9 @@ class Save:
         self.journal = journal_entries(self.blob, filters.je)
         self.groups = known_law_groups() if groups is None else groups
         records, self.law_warning = law_records(self.blob)
+        self.index_laws(records)
+
+    def index_laws(self, records):
         self.active_laws, self.enacting = {}, {}
         for r in records:
             if r["active"]:
@@ -1104,6 +1126,8 @@ def fmt_value(v, tags):
 
 
 def fmt_flags(flags):
+    if flags is None:
+        return "not read"
     if not flags:
         return "none"
     return " ".join(
@@ -1194,12 +1218,65 @@ def save_timing(save_path, blob, recs):
     return save_hours(save_path, blob), timed_variable_durations()
 
 
+class TextLawSave(Save):
+    """The country tags and laws of a plain-text save (debug mode writes these); nothing else of a country is read."""
+
+    def __init__(self, path, filters, groups=None):  # not super's: there is no binary gamestate to decode
+        self.path = Path(path)
+        self.filters = filters
+        self.blob, self.date, self.tags = None, "?", {}
+        self.groups = known_law_groups() if groups is None else groups
+        pss = _pss()
+        records, unread = [], 0
+        with open(path, "rb") as handle:
+            for section, rid, fields, _ in pss.text_records(handle, {b"country_manager", b"laws"}):
+                if section == "date":
+                    self.date = rid
+                elif section == "country_manager":
+                    tag = fields.get("definition", "").strip('"')
+                    if tag:
+                        self.tags[rid] = tag
+                else:
+                    law, owner = fields.get("law", "").strip('"'), pss.text_int(fields, "country")
+                    if not law or owner is None:
+                        unread += 1
+                        continue
+                    records.append({"law": law, "country": owner, "active": fields.get("active") == "yes",
+                                    "since": None, "replaced": None, "enacting": None})
+        self.law_warning = None
+        if not records:
+            self.law_warning = "no law database (laws={ database={ ... } }) in the save; laws not read"
+        elif unread:
+            self.law_warning = f"{unread} law records without a law or a country; not read"
+        self.index_laws(records)
+
+    def record(self, cid):
+        return self.filters.trim({
+            "id": cid, "tag": self.tags[cid], "flags": None, "vars": {}, "timers": {}, "lists": {}, "modifiers": [],
+            "journal": [], "journal_modifiers": {}, "laws": self.laws_of(cid), "enacting": None, "warning": None})
+
+    def select(self):
+        wanted = (self.record(cid) for cid, tag in self.tags.items() if not self.filters.tags or tag in self.filters.tags)
+        return {rec["id"]: rec for rec in wanted if self.filters.matches(rec)}
+
+
+def is_plain_text(path):
+    with open(path, "rb") as handle:
+        return _pss().is_text_save(handle.read(4096))
+
+
+def open_save(path, filters, groups=None, laws_only=False):
+    """The save's reader. A plain-text save has one only where laws are all that is asked for; else PlainTextSave."""
+    laws_only = laws_only or bool((filters.laws or filters.law) and not (filters.var or filters.modifier or filters.je))
+    return (TextLawSave if laws_only and is_plain_text(path) else Save)(path, filters, groups)
+
+
 def report(save_path, filters, groups=None, expand=False):
     """expand: print beneath each country the script containers its shown variables and lists name (#2159)."""
-    save = Save(save_path, filters, groups)
+    save = open_save(save_path, filters, groups)
     recs = save.select()
     world = ScriptWorld(save_path, blob=save.blob) if expand and filters.shows("vars") else None
-    print(f"{save_path}  [{save_date(save_path, save.blob)}]  {len(save.tags)} country blocks, {len(recs)} shown")
+    print(f"{save_path}  [{save.date}]  {len(save.tags)} country blocks, {len(recs)} shown")
     if save.law_warning and filters.shows("laws"):
         print(f"  WARNING: {save.law_warning}")
     for warning in world.warnings if world else ():
@@ -1228,12 +1305,12 @@ def report_states(save_path, filters):
 
 def conflict_report(save_path, filters, groups=None):
     """Print every country holding two or more active laws in one group; return how many do."""
-    save = Save(save_path, filters, groups)
+    save = open_save(save_path, filters, groups, laws_only=True)
     active = {cid: recs for cid, recs in save.active_laws.items()
               if not filters.tags or save.tags.get(cid) in filters.tags}
     found = law_conflicts(active, save.groups)
     total = sum(len(recs) for recs in active.values())
-    print(f"{save_path}  [{save_date(save_path, save.blob)}]  {len(active)} countries with active laws ({total} laws),"
+    print(f"{save_path}  [{save.date}]  {len(active)} countries with active laws ({total} laws),"
           f" {len(found)} with two or more active in one group")
     if save.law_warning:
         print(f"  WARNING: {save.law_warning}")
@@ -1298,7 +1375,7 @@ def civil_war_outcome(ra, rz):
     is gone or has lost every flag — its dead record lingers for a couple of
     weeks. Covers either side winning.
     """
-    if len(ra) != 2:
+    if len(ra) != 2 or any(r["flags"] is None for r in (*ra.values(), *rz.values())):
         return None
     for survivor in ra:
         loser = next(cid for cid in ra if cid != survivor)
@@ -1373,12 +1450,15 @@ def diff_states(before, after, filters):
 
 def diff(before, after, filters, groups=None):
     """Per tag: objects gone and new, and what changed on each that survived."""
-    a, z = Save(before, filters, groups), Save(after, filters, groups)
+    a, z = open_save(before, filters, groups), open_save(after, filters, groups)
+    if (a.blob is None) != (z.blob is None):
+        raise PlainTextSave("one save is plain text and the other binary: only laws are read from the first kind, so "
+                            "--diff would show the rest as lost. Print each with --laws instead.")
     # A tag is in if any of its objects matches in either save; then all of its
     # objects are compared, so a civil war's two sides stay together even when
     # only one of them holds what the filters ask for.
     wanted = {r["tag"] for r in a.select().values()} | {r["tag"] for r in z.select().values()}
-    print(f"BEFORE {before}  [{save_date(before, a.blob)}]\nAFTER  {after}  [{save_date(after, z.blob)}]\n")
+    print(f"BEFORE {before}  [{a.date}]\nAFTER  {after}  [{z.date}]\n")
     for label, save in (("BEFORE", a), ("AFTER", z)):
         if save.law_warning:
             print(f"WARNING ({label}): {save.law_warning}\n")
@@ -2178,40 +2258,56 @@ def main(argv):
                         help="read the script containers instead (#2159): tag, parent, variables and lists, with "
                              "--owner (the parent country), --tag-re, --var, --sort, --json and --diff; plain-text "
                              "saves too")
-    parser.add_argument("--type", metavar="RE", help="with --companies: regex over company types")
+    parser.add_argument("--type", metavar="RE", help="with --companies, --movements or --institutions: regex over "
+                                                     "their types")
     parser.add_argument("--tag-re", metavar="RE", help="with --containers: regex over container tags; a container "
                                                        "is shown when any of its tags matches")
     parser.add_argument("--globals", action="store_true",
                         help="read the global variables and global variable lists instead (#2395), with --var, "
+                             "--json and --diff; plain-text saves too")
+    parser.add_argument("--movements", action="store_true",
+                        help="read the political movements instead (#1825): activism, backers, status, with --owner, "
+                             "--type, --json and --diff; plain-text saves too")
+    parser.add_argument("--journal", metavar="RE",
+                        help="read the journal entries of the types this regex matches instead (#1825), one that belongs "
+                             "to no country among them: status, bars, variables and endings, with --owner, --var, "
+                             "--json and --diff; plain-text saves too")
+    parser.add_argument("--institutions", action="store_true",
+                        help="read each country's institutions and their levels instead (#1825), with --owner, --type, "
                              "--json and --diff; plain-text saves too")
     parser.add_argument("--sort", metavar="VAR", help="with --companies or --containers: rows by this variable, "
                                                       "highest first")
     parser.add_argument("--expand", action="store_true",
                         help="with countries: print each script container a shown variable or list item names")
     parser.add_argument("--json", action="store_true",
-                        help="with --buildings, --companies, --containers or --globals: the rows as JSON")
+                        help="with --buildings, --companies, --containers, --globals, --movements, --journal or "
+                             "--institutions: the rows as JSON")
     args = parser.parse_args(argv)
     try:
         return run_args(args, parser)
     except PlainTextSave as exc:  # a debug-mode save: say what it is, not a traceback
-        print(f"{exc}\n--companies, --containers and --globals read plain-text saves.")
+        print(f"{exc}\n--companies, --containers, --globals, --movements, --journal and --institutions read "
+              "plain-text saves, and so do --laws, --law and --law-conflicts.")
         return 1
 
 
 def run_args(args, parser):
+    if args.movements or args.journal is not None or args.institutions:
+        return run_politics(args, parser)
     if args.globals:
         return run_globals(args, parser)
     if args.companies or args.containers:
         return run_world(args, parser)
     if args.type or args.tag_re or args.sort:
-        parser.error("--type goes with --companies, --tag-re with --containers, --sort with either")
+        parser.error("--type goes with --companies, --movements or --institutions, --tag-re with --containers, --sort with either")
     if args.expand and (args.buildings or args.states or args.owner or args.state or args.law_conflicts or args.diff):
         parser.error("--expand goes with countries (--tag, --var), not with --states, --buildings, --law-conflicts "
                      "or --diff")
     if args.buildings:
         return run_buildings(args, parser)
     if args.json:
-        parser.error("--json goes with --buildings, --companies, --containers or --globals")
+        parser.error("--json goes with --buildings, --companies, --containers, --globals, --movements, --journal or "
+                     "--institutions")
     if args.states or args.owner or args.state:
         return run_states(args, parser)
     filters = Filters(args.tag, args.var, args.modifier, args.je, args.laws, args.law)
@@ -2230,6 +2326,36 @@ def run_args(args, parser):
         return 1 if sum(conflict_report(save, filters) for save in saves) else 0
     for save in saves:
         report(save, filters, expand=args.expand)
+    return 0
+
+
+def run_politics(args, parser):
+    """--movements, --journal or --institutions (#1825): save_politics_probe.py."""
+    import save_politics_probe as politics
+
+    kinds = [k for k, on in (("movements", args.movements), ("journal", args.journal is not None),
+                             ("institutions", args.institutions)) if on]
+    if len(kinds) > 1:
+        parser.error("--movements, --journal and --institutions are read one at a time")
+    kind = kinds[0]
+    if (args.tag or args.modifier or args.je or args.laws or args.law or args.law_conflicts or args.states or args.state
+            or args.buildings or args.companies or args.containers or args.globals or args.tag_re or args.sort
+            or args.expand or (args.type if kind == "journal" else args.var)):
+        parser.error(f"--{kind} takes --owner, {'--var' if kind == 'journal' else '--type'}, --json and --diff")
+    filters = politics.PoliticsFilters(args.owner, args.journal if kind == "journal" else args.type, args.var)
+    if args.diff:
+        if len(args.saves) != 2:
+            parser.error("--diff takes exactly two saves: before after")
+        if args.json:
+            parser.error("--diff prints its changes as text; write each save's --json to compare tables")
+        politics.diff(*args.saves, kind, filters)
+        return 0
+    saves = args.saves or find_saves()[:1]
+    if not saves:
+        print("no save found")
+        return 1
+    for save in saves:
+        politics.report(save, kind, filters, args.json)
     return 0
 
 

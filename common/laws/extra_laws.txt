@@ -2987,6 +2987,11 @@ law_minority_rights_affirmative_action = {
 	modifier = {
 		country_bureaucracy_investment_cost_factor_mult = 0.2
 		state_min_cultural_acceptance_delta_add = 20
+		# Closes the heritage gap (owner, 2026-12-22): with Social Justice Movements' +5 on both, no shared heritage and
+		# a shared heritage group reach a shared trait's 20 under Assimilatory and Universal Citizenship, the two laws
+		# this one needs. The shared trait itself gets nothing. test_self_directed_evolution.py holds the sum.
+		country_acceptance_no_shared_heritage_trait_add = 15
+		country_acceptance_shared_heritage_trait_group_add = 5
 		country_assimilation_delta_threshold_add = -100
 		state_migration_pull_mult = 0.3
 

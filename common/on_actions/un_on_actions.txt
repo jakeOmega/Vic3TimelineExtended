@@ -15,6 +15,14 @@ un_events_on_action = {
 			remove_variable = un_mandate_current
 		}
 
+		# The entry back wherever the rule left no record of it (un_entry_due).
+		te_entry_net = {
+			JE = je_united_nations
+			NET = un_entry_net
+			DUE = un_entry_due
+			CHECK = un_entry_return
+		}
+
 		# The bound mandate's war support at Strong and above (redesign phase
 		# 5) is declared on je_united_nations.
 

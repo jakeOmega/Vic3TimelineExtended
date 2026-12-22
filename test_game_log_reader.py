@@ -925,6 +925,23 @@ class StackVanillaOnlyTests(unittest.TestCase):
         self.assertEqual(warnings, [])
 
 
+class SignatureLineEndTests(unittest.TestCase):
+    """A signature ending in <end of line> matches a line's last figure whole (#2041)."""
+
+    def test_only_minus_one_is_vanillas(self):
+        root = os.path.dirname(os.path.abspath(__file__))
+        _vanilla_bug_cache.clear()
+        _, by_basename, by_source, _ = load_vanilla_bug_registry(
+            os.path.join(root, "docs", "vanilla", "vanilla_known_bugs.md"))
+        text = "Trying to reshape data model with negative offset "
+        for offset, vanilla in (("-1", True), ("-1 ", True), ("-1\nnext line", True),
+                                ("-10", False), ("-19", False), ("-60", False), ("-100", False)):
+            entry = LogEntry("00:00:01", "pdx_gui_data_model.cpp:95", text + offset)
+            tag_vanilla_bugs([entry], by_basename, by_source, mod_root=root)
+            with self.subTest(offset=offset):
+                self.assertEqual(entry.vanilla_bug_ref is not None, vanilla)
+
+
 class LiveGamedatabaseNoiseTests(unittest.TestCase):
     """The culture merges' restated `has_indian_primary_culture` drops vanilla's
     copy at every launch (open_issues.md L31). A registry `- source:` matches an

@@ -1,5 +1,6 @@
 import contextlib
 import io
+import itertools
 import json
 import os
 import sys
@@ -424,19 +425,20 @@ class ParserSemanticsTests(unittest.TestCase):
             f.write(text)
         return path
 
-    def test_parse_file_duplicate_top_level_key_last_wins_and_warns(self):
-        """parse_file(apply_directives=True) used to hand the list to
-        merge_data and drop the whole file with AttributeError."""
+    def test_parse_file_duplicate_top_level_key_first_wins_and_warns(self):
+        """The engine keeps the first copy and logs `Duplicated key`; a script
+        value keeps its last. parse_file(apply_directives=True) used to hand
+        the list to merge_data and drop the whole file with AttributeError."""
         text = "a = { x = 1 }\nb = { y = 1 }\na = { x = 2 }\n"
-        for apply_directives in (True, False):
-            with self.subTest(apply_directives=apply_directives):
+        for apply_directives, script_values in itertools.product((True, False), repeat=2):
+            with self.subTest(apply_directives=apply_directives, script_values=script_values):
                 with tempfile.TemporaryDirectory() as tmp:
                     path = self._write(tmp, "dup.txt", text)
-                    parser = ParadoxFileParser()
+                    parser = ParadoxFileParser(script_values=script_values)
                     with self.assertLogs("paradox_file_parser", level="WARNING") as logs:
                         parser.parse_file(path, apply_directives=apply_directives)
                     self.assertEqual(parser.data, {
-                        "a": ("=", {"x": ("=", "2")}),
+                        "a": ("=", {"x": ("=", "2" if script_values else "1")}),
                         "b": ("=", {"y": ("=", "1")}),
                     })
                     self.assertEqual(len(logs.output), 1)

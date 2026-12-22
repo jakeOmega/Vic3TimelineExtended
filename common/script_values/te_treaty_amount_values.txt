@@ -372,3 +372,62 @@ te_ta_draft_lolr_cover_share = {
 		divide = 100
 	}
 }
+
+# --- Visa Waiver (#546) -------------------------------------------------------
+# The tourism throughput ROOT's waivers give every one of its states: a share
+# of te_visa_tourism_cap that rises with its partners' share of the world's
+# GDP, half of it at te_visa_partner_half (a tenth). Summed over partners
+# before the curve, so many small partners are worth one large one and no
+# number of treaties passes the cap. te_treaty_amounts.1 stores it as
+# var:te_visa_tourism; tourism_throughput_from_visa_waivers (tourism.txt)
+# reads that.
+te_visa_tourism_cap = 0.2
+te_visa_partner_half = 0.1
+te_visa_partner_share = {
+	value = 0
+	every_scope_treaty = {
+		every_scope_article = {
+			limit = { has_type = te_visa_waiver }
+			first_country = {
+				if = {
+					limit = { NOT = { this = root } }
+					add = gdp
+				}
+			}
+			second_country = {
+				if = {
+					limit = { NOT = { this = root } }
+					add = gdp
+				}
+			}
+		}
+	}
+	divide = {
+		value = un_world_gdp_value
+		min = 1
+	}
+}
+te_visa_tourism_bonus = {
+	value = te_visa_partner_share
+	divide = {
+		value = te_visa_partner_share
+		add = te_visa_partner_half
+	}
+	multiply = te_visa_tourism_cap
+}
+
+# --- UN Mission Support (#546) ------------------------------------------------
+# What ROOT pays a week to UN missions, over every article it is the donor of.
+te_ta_un_support_paid_sum = {
+	value = 0
+	every_scope_treaty = {
+		every_scope_article = {
+			limit = {
+				has_type = te_un_mission_support
+				target_country ?= root
+				exists = input_quantity
+			}
+			add = input_quantity
+		}
+	}
+}

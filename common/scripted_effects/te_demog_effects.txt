@@ -1124,6 +1124,7 @@ te_demog_close_accumulators = {
 # pensioners, the 10-14s' share, the sexes' rates and planned births' share.
 te_demog_work_setup = {
 	set_local_variable = { name = te_dg_child_work value = te_demog_child_work }
+	set_local_variable = { name = te_dg_school value = te_demog_school_years }
 	# the sexes' rates with call 3's participation inputs, each 0 to te_demog_k_rate_max (the game's units), and
 	# capacity's factor (demographics_model.sex_rates, capacity_at); te_demog_enter_bio_band multiplies its capacity
 	# by te_dg_wk_capm

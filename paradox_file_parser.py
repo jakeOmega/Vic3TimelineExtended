@@ -404,20 +404,18 @@ class ParadoxFileParser:
         a later FILE repeats a key: an `INJECT:x` duplicate injects into the
         earlier copy (lossless — how the engine applies successive INJECT
         blocks, e.g. the phase-1/phase-2 blocks per company in
-        common/company_types/extra_companies_vanilla_updates.txt), while a
-        plain or `REPLACE:` duplicate replaces the earlier copy — last wins,
-        which is what the apply_directives=False branch always did through
-        sequential dict.update. Replaced keys are logged as a warning because
-        a definition was discarded (the engine logs `Duplicated key X will
-        not be created` for such a file and may keep the first copy instead;
-        either way the file should be fixed); folded INJECT keys at debug
-        level. Previously the apply_directives=True branch passed the list to
+        common/company_types/extra_companies_vanilla_updates.txt), and a
+        `REPLACE:` duplicate replaces the earlier copy. A plain duplicate is
+        dropped, as the engine does (`Duplicated key X will not be created`),
+        except that a script value keeps its last copy (#1191). Either way a
+        definition was discarded, so the key is logged as a warning; folded
+        INJECT keys at debug level. Previously the apply_directives=True branch passed the list to
         merge_data and the resulting AttributeError dropped the whole file.
         """
         if not isinstance(parsed, list):
             return parsed
         merged = {}
-        replaced = []
+        discarded = []
         injected = []
         for item in parsed:
             for raw_key, value in item.items():
@@ -428,8 +426,10 @@ class ParadoxFileParser:
                         if raw_key not in injected:
                             injected.append(raw_key)
                         continue
-                    if raw_key not in replaced:
-                        replaced.append(raw_key)
+                    if raw_key not in discarded:
+                        discarded.append(raw_key)
+                    if directive is None and not self.script_values:
+                        continue
                 merged[raw_key] = value
         if injected:
             logger.debug(
@@ -437,17 +437,19 @@ class ParadoxFileParser:
                 file_path,
                 ", ".join(injected),
             )
-        if replaced:
+        if discarded:
             logger.warning(
                 "%s: top-level key(s) defined more than once: %s "
-                "(keeping the last definition of each)",
+                "(keeping one definition of each)",
                 file_path,
-                ", ".join(replaced),
+                ", ".join(discarded),
             )
         return merged
 
     def merge_data(self, new_data):
-        """Merge new data into self.data, new_data taking precedence.
+        """Merge new data into self.data, new_data taking precedence. This is
+        one layer over another; the engine's order across files is
+        mod_state.merge_in_load_order's.
 
         self.data is kept fully normalized (see _normalize_fully), so only the
         keys this call writes are normalized. Re-normalizing the whole

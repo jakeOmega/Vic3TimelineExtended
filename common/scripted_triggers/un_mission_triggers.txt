@@ -409,3 +409,26 @@ un_observer_request_can_table = {
 		is_at_war = no
 	}
 }
+
+# ---- UN Mission Support treaties (#546) ------------------------------------------------
+
+# The state holds an active mission a treaty can pay for: any kind but the
+# electoral observers, whom the UN's budget pays.
+# Scope: state
+un_mission_takes_support = {
+	var:un_msn_here ?= {
+		has_tag = un_msn_active
+		NOT = { has_tag = un_msn_electoral }
+	}
+}
+
+# The scoped country may pay for one: a member of any rank that conducts its
+# own foreign policy, pays its dues and is neither sanctioned nor in default.
+# Scope: country
+un_mission_supporter_eligible = {
+	je:je_united_nations ?= { has_modifier = un_member_modifier }
+	NOT = { un_representation_suspended = yes }
+	NOT = { un_dues_is_withholding = yes }
+	NOT = { has_variable = un_sanctions_target_on }
+	in_default = no
+}

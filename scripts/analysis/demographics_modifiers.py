@@ -47,20 +47,14 @@ def _u(v):
     return v[1] if isinstance(v, tuple) and len(v) == 2 and v[0] == "=" else v
 
 
-def _state(root):
+def _state(root, entity_types=None):
     import vanilla_parsed
     from mod_state import ModState
 
-    snap = Path(root) / "vanilla_parsed"
-    manifest = vanilla_parsed.read_manifest(str(snap)) or {}
-    vanilla = {}
-    for et in ENTITY_TYPES:
-        info = manifest.get("entity_types", {}).get(et)
-        if info:
-            with open(snap / info["file"], encoding="utf-8") as fh:
-                vanilla[et] = vanilla_parsed.decode(json.load(fh))
-    return ModState({et: "" for et in ENTITY_TYPES},
-                    {et: os.path.join(str(root), "common", d) for et, d in ENTITY_TYPES.items()},
+    entity_types = entity_types or ENTITY_TYPES
+    vanilla = vanilla_parsed.load_tables(entity_types, str(Path(root) / "vanilla_parsed"))
+    return ModState({et: "" for et in entity_types},
+                    {et: os.path.join(str(root), "common", d) for et, d in entity_types.items()},
                     vanilla_data=vanilla)
 
 
@@ -118,25 +112,61 @@ def _held(kind, key, techs, laws):
     return (kind == "law" and key in laws) or (kind == "technology" and key in techs)
 
 
-def state_institution_impact(techs=(), laws=(), root=ROOT):
+@functools.lru_cache(maxsize=None)
+def method_impact_lines(root=ROOT):
+    """{production method: ((field, value, scaled), ...)} for the mod's methods with an Impact of Institutions line
+    (the Consciousness Network's state_institution_impact_add; the Pentagon's on the Ministry of War). scaled: the line
+    sits in a workforce_scaled block, so it counts once per staffed level. Vanilla has none (its snapshot is not
+    read)."""
+    from paradox_file_parser import ParadoxFileParser
+
+    out = {}
+    for path in sorted((Path(root) / "common" / "production_methods").glob("*.txt")):
+        if "institution_impact_" not in path.read_text(encoding="utf-8-sig"):
+            continue
+        parser = ParadoxFileParser()
+        parser.parse_file(str(path))
+        for key, entry in parser.data.items():
+            lines = []
+            for block in ("state_modifiers", "country_modifiers"):
+                for scale, fields in (_u(_u(entry).get(block)) or {}).items() if isinstance(_u(entry), dict) else ():
+                    for field, value in (_u(fields) if isinstance(_u(fields), dict) else {}).items():
+                        if field == "state_institution_impact_add" or _COUNTRY_IMPACT.match(field):
+                            lines.append((field, float(_u(value)), scale == "workforce_scaled"))
+            if lines:
+                out[key.split(":")[-1]] = tuple(lines)
+    return out
+
+
+@functools.lru_cache(maxsize=None)
+def obstinate_movements(root=ROOT):
+    """The political movement types whose supporters make a state obstinate (can_cause_obstinance = yes)."""
+    ms = _state(root, {"Political Movements": "political_movements"})
+    return frozenset(key for key, entry in ms.get_data("Political Movements").items()
+                     if isinstance(_u(entry), dict) and _u(_u(entry).get("can_cause_obstinance")) == "yes")
+
+
+def state_institution_impact(techs=(), laws=(), root=ROOT, add=0.0):
     """A state's Impact of Institutions from its owner's laws and technologies: 1 + their state_institution_impact_add,
-    at least 0 (te_demog_institution_impact in script; #1046). The owner's laws reach every state it owns. What a save
-    alone can't give is left out: obstinance's -1.0 x its share and a building's method (the Consciousness Network's
-    +0.10), so a state with either reads high here."""
+    at least 0 (te_demog_institution_impact in script; #1046). The owner's laws reach every state it owns. add: what
+    the state itself has (its obstinance and its buildings' methods), which demographics_save_inputs.impact_adds reads
+    from a save."""
     techs, laws = set(techs), set(laws)
-    add = sum(v for (kind, key, field), v in _impact_lines(root).items()
-              if field == "state_institution_impact_add" and _held(kind, key, techs, laws))
+    add += sum(v for (kind, key, field), v in _impact_lines(root).items()
+               if field == "state_institution_impact_add" and _held(kind, key, techs, laws))
     return max(0.0, 1.0 + add)
 
 
-def country_institution_impacts(techs=(), laws=(), root=ROOT):
+def country_institution_impacts(techs=(), laws=(), root=ROOT, adds=None):
     """{institution: 1 + its country_institution_impact_<institution>_mult} from the owner's laws and technologies
-    (#1046: Total War's +0.25 on the Ministry of War). An institution with none is left out (1). Left out as well: a
-    building's method (the Pentagon's +0.10 on the Ministry of War) and an institution's own line (International Aid's
-    on Foreign Affairs), which a save's laws don't give. That the engine multiplies it with the state's Impact of
-    Institutions, rather than adding the two, is assumed: no demographic line has been read under both."""
+    (#1046: Total War's +0.25 on the Ministry of War) and adds, {institution: value}, its buildings' methods (the
+    Pentagon's +0.10; demographics_save_inputs.impact_adds). An institution with none is left out (1). Left out as
+    well: an institution's own line (International Aid's on Foreign Affairs), treaties, power bloc principles and
+    static modifiers, none of which reaches an institution with a demographic line. That the engine multiplies it with
+    the state's Impact of Institutions, rather than adding the two, is assumed: no demographic line has been read under
+    both."""
     techs, laws = set(techs), set(laws)
-    out = {}
+    out = {inst: 1.0 + v for inst, v in (adds or {}).items()}
     for (kind, key, field), v in _impact_lines(root).items():
         m = _COUNTRY_IMPACT.match(field)
         if m and _held(kind, key, techs, laws):
@@ -145,18 +175,19 @@ def country_institution_impacts(techs=(), laws=(), root=ROOT):
 
 
 def totals(carriers, techs=(), laws=(), institutions=None, incorporated=True, types=P.DEMOG_TYPES,
-           institution_impact=None, amendments=(), institution_impacts=None):
+           institution_impact=None, amendments=(), institution_impacts=None, impact_add=0.0, impacts_add=None):
     """{type: total} that one state reads: its owner's techs, laws and amendments and, in an incorporated
     state, each institution line times the owner's investment level in that institution, times the
     state's Impact of Institutions (1 + state_institution_impact_add, at least 0: Local Vernacular's -0.05,
     obstinance's -1.0 x its share; the probe session, 2026-10-11) and that institution's own impact (1 + the owner's
     country_institution_impact_<institution>_mult). institution_impact and institution_impacts None: the ones the
     owner's laws and technologies give (state_institution_impact(), country_institution_impacts(); #1046 found every
-    caller had read full impact)."""
+    caller had read full impact), with impact_add and impacts_add, what the state and the owner's buildings add to them
+    in a save (demographics_harness.impact_kwargs)."""
     if institution_impact is None:
-        institution_impact = state_institution_impact(techs, laws)
+        institution_impact = state_institution_impact(techs, laws, add=impact_add)
     if institution_impacts is None:
-        institution_impacts = country_institution_impacts(techs, laws)
+        institution_impacts = country_institution_impacts(techs, laws, adds=impacts_add)
     techs, laws, levels, amendments = set(techs), set(laws), institutions or {}, set(amendments)
 
     def scale(inst):

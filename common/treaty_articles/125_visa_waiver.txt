@@ -1,0 +1,212 @@
+﻿# =================================================================
+# TREATY ARTICLE: te_visa_waiver (#546)
+# Citizens of the two countries travel to each other without visas.
+# Historical: the Nordic Passport Union (1952), the U.S. Visa Waiver
+# Program (1986), Europe's bilateral visa agreements after 1945.
+#
+# Better relations, and tourism throughput in every state: the refresh
+# in te_treaty_amounts.1 stores var:te_visa_tourism from every waiver
+# the country holds together (te_visa_tourism_bonus), and each state's
+# monthly tourism refresh reads it. It moves no migration: visits are
+# not residence. It ends in war and when either side closes its borders.
+# =================================================================
+te_visa_waiver = {
+	icon = "gfx/interface/icons/diplomatic_treaties_articles_icons/cultural_exchange_program.dds"
+	kind = mutual
+	cost = 50
+
+	relations_progress_per_day = 0.5
+	relations_improvement_max = 40
+	max_target_involvement = 1000
+	target_involvement_applies_to = mutual
+
+	flags = {
+		show_in_lens
+		can_be_renegotiated
+		friendly
+	}
+
+	usage_limit = once_per_treaty
+
+	mutual_exclusions = {
+		te_visa_waiver
+	}
+
+	unlocked_by_technologies = {
+		international_relations
+	}
+
+	visible = {
+		always = yes
+	}
+
+	possible = {
+		has_diplomatic_relevance = scope:other_country
+		NOT = { is_country_type = decentralized }
+		scope:other_country = {
+			NOT = { is_country_type = decentralized }
+		}
+		NOT = { has_war_with = scope:other_country }
+		custom_tooltip = {
+			text = te_visa_waiver_borders_tt
+			NOT = { has_law = law_type:law_closed_borders }
+			scope:other_country = { NOT = { has_law = law_type:law_closed_borders } }
+		}
+	}
+
+	# Checked while it stands: a law passed later ends it, as a war does.
+	requirement_to_maintain = {
+		trigger = {
+			custom_tooltip = {
+				text = te_visa_waiver_borders_tt
+				scope:first_country = { NOT = { has_law = law_type:law_closed_borders } }
+				scope:second_country = { NOT = { has_law = law_type:law_closed_borders } }
+			}
+		}
+		show_about_to_break_warning = {
+			OR = {
+				scope:first_country = { is_enacting_law = law_type:law_closed_borders }
+				scope:second_country = { is_enacting_law = law_type:law_closed_borders }
+			}
+		}
+	}
+	requirement_to_maintain = {
+		trigger = {
+			custom_tooltip = {
+				text = te_visa_waiver_peace_tt
+				scope:first_country = { NOT = { has_war_with = scope:second_country } }
+			}
+		}
+	}
+
+	can_ratify = {
+		custom_tooltip = {
+			text = DUPLICATE_ARTICLE_SAME_INPUTS
+			NOT = {
+				scope:first_country = {
+					any_scope_treaty = {
+						binds = scope:second_country
+						hidden_trigger = {
+							OR = {
+								scope:treaty = {
+									is_renegotiation = no
+								}
+								scope:treaty.amended_treaty != this
+							}
+						}
+						any_scope_article = {
+							has_type = te_visa_waiver
+						}
+					}
+				}
+			}
+		}
+	}
+
+	on_entry_into_force = {
+		custom_tooltip_no_bullet = te_visa_waiver_tourism_tt
+		# The bonus a day later, not at the next month's refresh.
+		hidden_effect = {
+			scope:article_options ?= {
+				first_country = { trigger_event = { id = te_treaty_amounts.1 days = 1 } }
+				second_country = { trigger_event = { id = te_treaty_amounts.1 days = 1 } }
+			}
+		}
+	}
+
+	ai = {
+		treaty_categories = { other }
+		article_ai_usage = { offer request }
+
+		evaluation_chance = {
+			# Root-only proposal frequency; partner preferences belong in acceptance.
+			value = 0.05
+			if = {
+				limit = { has_law = law_type:law_closed_borders }
+				value = 0
+			}
+		}
+
+		inherent_accept_score = {
+			value = -10
+
+			# Mutual articles bind first/second, not other_country, here.
+			if = {
+				limit = { root = scope:first_country }
+				scope:second_country = { save_temporary_scope_as = te_treaty_partner }
+			}
+			else = {
+				scope:first_country = { save_temporary_scope_as = te_treaty_partner }
+			}
+
+			if = {
+				limit = {
+					OR = {
+						has_attitude = { who = scope:te_treaty_partner attitude = antagonistic }
+						has_attitude = { who = scope:te_treaty_partner attitude = domineering }
+						has_attitude = { who = scope:te_treaty_partner attitude = belligerent }
+					}
+				}
+				add = {
+					desc = "AI_HOSTILE_ATTITUDE"
+					value = -1000
+				}
+			}
+			# The more open the country's borders already are, the less it gives up.
+			if = {
+				limit = { has_law = law_type:law_no_migration_controls }
+				add = {
+					desc = "te_visa_ai_borders"
+					value = 10
+				}
+			}
+			else_if = {
+				limit = {
+					OR = {
+						has_law = law_type:law_migration_controls
+						has_law_or_variant = law_type:law_national_supremacy
+						has_law_or_variant = law_type:law_ethnostate
+					}
+				}
+				add = {
+					desc = "te_visa_ai_borders"
+					value = -20
+				}
+			}
+			if = {
+				limit = { is_in_same_power_bloc = scope:te_treaty_partner }
+				add = {
+					desc = "AI_SAME_POWER_BLOC"
+					value = 15
+				}
+			}
+			add = {
+				desc = "AI_CORDIAL_RELATIONS"
+				value = "relations(scope:te_treaty_partner)"
+				divide = 5
+				min = -30
+				max = 20
+			}
+			# A richer partner sends more visitors.
+			add = {
+				desc = "te_visa_ai_visitors"
+				value = scope:te_treaty_partner.gdp
+				divide = {
+					value = gdp
+					min = 1
+				}
+				multiply = 5
+				max = 10
+			}
+		}
+
+		# Treaty length, pattern B (te_treaty_length_ai_values.txt): both sides are bound, as in vanilla's alliance.
+		contextual_accept_score = {
+			value = 0
+			add = {
+				desc = "DIPLOMATIC_ACCEPTANCE_BINDING_PERIOD"
+				value = te_treaty_binding_period_mutual_acceptance
+			}
+		}
+	}
+}

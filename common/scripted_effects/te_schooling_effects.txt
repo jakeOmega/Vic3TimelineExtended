@@ -1,0 +1,127 @@
+﻿# ======================================================================
+#  SCHOOLING AMENDMENTS — scripted effects (issue #629)
+#  docs/systems/mod_systems/education.md § Schooling Amendments.
+# ======================================================================
+
+# Country scope, monthly. The first offer of each amendment, one a month at
+# most. te_edu_offered_<x> marks an offer made under the schools law in force.
+te_edu_offer = {
+	if = {
+		limit = {
+			NOT = { has_variable = te_edu_offered_tuition_free }
+			te_edu_ok_tuition_free = yes
+		}
+		trigger_event = { id = te_schooling_events.1 popup = yes }
+	}
+	else_if = {
+		limit = {
+			NOT = { has_variable = te_edu_offered_guaranteed_places }
+			te_edu_ok_guaranteed_places = yes
+		}
+		trigger_event = { id = te_schooling_events.2 popup = yes }
+	}
+	else_if = {
+		limit = {
+			NOT = { has_variable = te_edu_offered_adult_education }
+			te_edu_ok_adult_education = yes
+		}
+		trigger_event = { id = te_schooling_events.3 popup = yes }
+	}
+}
+
+# Country scope, in each event's immediate. $X$: the amendment's short name;
+# $FIRST$ / $SECOND$: the interest groups that ask, in order of preference.
+te_edu_open_offer = {
+	set_variable = te_edu_offered_$X$
+	set_variable = { name = te_ap_recent_petition years = 5 }
+	active_law:lawgroup_education_system ?= { save_scope_as = schools_law }
+	if = {
+		limit = { ig:$FIRST$ ?= { is_marginal = no } }
+		ig:$FIRST$ = { save_scope_as = schooling_sponsor_ig }
+	}
+	else = {
+		ig:$SECOND$ ?= { save_scope_as = schooling_sponsor_ig }
+	}
+}
+
+# Country scope, when a schools law takes effect: the old law took its
+# amendments along, so each may be offered once more. A change of the Children's
+# Rights law reopens only Guaranteed Places, which stands on it.
+te_edu_reopen_offers = {
+	if = {
+		limit = { has_variable = te_edu_offered_tuition_free }
+		remove_variable = te_edu_offered_tuition_free
+	}
+	if = {
+		limit = { has_variable = te_edu_offered_adult_education }
+		remove_variable = te_edu_offered_adult_education
+	}
+	te_edu_reopen_places = yes
+}
+te_edu_reopen_places = {
+	if = {
+		limit = { has_variable = te_edu_offered_guaranteed_places }
+		remove_variable = te_edu_offered_guaranteed_places
+	}
+}
+
+# Country scope, monthly. `possible` is not asked again once an amendment is in
+# force, so Guaranteed Places is lifted here when Compulsory Secondary
+# Education goes, or when the census stops (te_edu_places_fit).
+te_edu_amendment_upkeep = {
+	if = {
+		limit = {
+			NOT = { te_edu_places_fit = yes }
+			active_law:lawgroup_education_system ?= {
+				has_amendment = amendment_type:amendment_guaranteed_places
+			}
+		}
+		active_law:lawgroup_education_system ?= {
+			random_scope_amendment = {
+				limit = { amendment_type:amendment_guaranteed_places ?= this.type }
+				remove_amendment = yes
+			}
+		}
+	}
+}
+
+# Once a game (CLAUDE.md "In-game checks"): does a University's throughput scale
+# the training its method gives the state (state_pop_qualifications_mult), as it
+# does its innovation? Country scope, as Tuition-Free Higher Education is
+# attached, before its modifier counts: a state with a staffed University keeps
+# its figure, and te_schooling_events.90 reads it again two weeks later. The
+# smallest rise a level can give is 0.015 (0.1 x 15%).
+te_edu_selfcheck_start = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_edu_selfcheck_done }
+			any_scope_state = { te_edu_selfcheck_state = yes }
+		}
+		set_global_variable = te_edu_selfcheck_done
+		random_scope_state = {
+			limit = { te_edu_selfcheck_state = yes }
+			set_variable = { name = te_edu_chk_before value = modifier:state_pop_qualifications_mult }
+		}
+		trigger_event = { id = te_schooling_events.90 days = 14 }
+	}
+}
+te_edu_selfcheck_read = {
+	random_scope_state = {
+		limit = { has_variable = te_edu_chk_before }
+		set_variable = { name = te_edu_chk_after value = modifier:state_pop_qualifications_mult }
+		set_variable = {
+			name = te_edu_chk_rise
+			value = { value = var:te_edu_chk_after subtract = var:te_edu_chk_before }
+		}
+		if = {
+			limit = { var:te_edu_chk_rise >= 0.007 }
+			debug_log = "TE_SELF_CHECK OK university_training_throughput before=[THIS.Var('te_edu_chk_before').GetValue|3] after=[THIS.Var('te_edu_chk_after').GetValue|3]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN university_training_throughput before=[THIS.Var('te_edu_chk_before').GetValue|3] after=[THIS.Var('te_edu_chk_after').GetValue|3] (want a rise of 0.015 or more: Tuition-Free Higher Education adds 15% University throughput; see docs/testing/demographics-playtest.md)"
+		}
+		remove_variable = te_edu_chk_before
+		remove_variable = te_edu_chk_after
+		remove_variable = te_edu_chk_rise
+	}
+}

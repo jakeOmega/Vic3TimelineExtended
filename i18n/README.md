@@ -7,7 +7,7 @@ The mod is written in English. `localization/english/` is the only loc the repo 
 
 None of the generated `.yml` is committed. The translation memory is.
 
-Five languages have one: German (`german/`), Spanish (`spanish/`), Russian (`russian/`), Simplified Chinese (`simp_chinese/`) and Japanese (`japanese/`), all machine-translated.
+Six languages have one: German (`german/`), Spanish (`spanish/`), Russian (`russian/`), Simplified Chinese (`simp_chinese/`), Japanese (`japanese/`) and Korean (`korean/`), all machine-translated.
 
 ## What's here
 
@@ -22,14 +22,14 @@ Five languages have one: German (`german/`), Spanish (`spanish/`), Russian (`rus
 
 `scripts/i18n/translate_loc.py` keeps what differs between languages in four tables, each taken from what the base game's own loc does in that language (issue #566 has the survey):
 
-| Table | German | Spanish | Russian | Simplified Chinese | Japanese |
-|---|---|---|---|---|---|
-| `TM_FIELDS`: the TM field, and `--field`'s default | `de` | `es` | `ru` | `zh` | `ja` |
-| `COUNTRY_FORMS`: declined country names, reached through `GetAltName('<FORM>')` | seven forms per name (`NOM` … `NACH`), translated in the glossary chunk | none: names stay `GetName`, and merge rejects a `GetAltName` | none for now, as for Spanish: vanilla declines (`RU_CL_RP` …, issue #566), but the first run had no game files to read its forms from, so the brief phrases around the name («страна X») | none: Chinese doesn't decline | none: Japanese marks case with particles after the name (の, を, に) |
-| `QUOTES`, `QUOTE_MARKS`: the marks merge rewrites the English's `\"…\"` and a stray `"` into | „…“ with ‚…‘ inside | «…» with “…” inside | «…» with „…“ inside | “…” with ‘…’ inside, as vanilla | 「…」 with 『…』 inside, as vanilla |
-| `THOUSANDS_SEPARATOR`, `CLOSED_PERCENT`: what merge writes for 1,000, and whether 10 % closes up | 1.000, 10% | 1 000 with a no-break space, 10% | 1 000 with a no-break space, 10% | no entry: merge leaves 2.5 and 1,000 as written, as Chinese reads them; the brief asks for 10% | 10% closes up; 1,000 and 2.5 left as written |
+| Table | German | Spanish | Russian | Simplified Chinese | Japanese | Korean |
+|---|---|---|---|---|---|---|
+| `TM_FIELDS`: the TM field, and `--field`'s default | `de` | `es` | `ru` | `zh` | `ja` | `ko` |
+| `COUNTRY_FORMS`: declined country names, reached through `GetAltName('<FORM>')` | seven forms per name (`NOM` … `NACH`), translated in the glossary chunk | none: names stay `GetName`, and merge rejects a `GetAltName` | none for now, as for Spanish: vanilla declines (`RU_CL_RP` …, issue #566), but the first run had no game files to read its forms from, so the brief phrases around the name («страна X») | none: Chinese doesn't decline | none: Japanese marks case with particles after the name (の, を, に) | none: particles follow the name, written both ways when the name is unknown at writing time (`[X.GetName](이)가`, as vanilla) |
+| `QUOTES`, `QUOTE_MARKS`: the marks merge rewrites the English's `\"…\"` and a stray `"` into | „…“ with ‚…‘ inside | «…» with “…” inside | «…» with „…“ inside | “…” with ‘…’ inside, as vanilla | 「…」 with 『…』 inside, as vanilla | the English's own straight `\"…\"`, with `'…'` inside, as vanilla: `STRAIGHT_QUOTES` rewrites curly marks back to them |
+| `THOUSANDS_SEPARATOR`, `CLOSED_PERCENT`: what merge writes for 1,000, and whether 10 % closes up | 1.000, 10% | 1 000 with a no-break space, 10% | 1 000 with a no-break space, 10% | no entry: merge leaves 2.5 and 1,000 as written, as Chinese reads them; the brief asks for 10% | 10% closes up; 1,000 and 2.5 left as written | 10% closes up; 1,000 and 2.5 left as written |
 
-Chinese and Japanese also have a row in two smaller tables: `LENGTH_RATIO` (a translation may run from 0.12 to 1.0 times the English's length in Chinese and 0.15 to 1.2 in Japanese, against 0.6 to 2.2 for the others) and `UNINFLECTED` (`check-terms` looks for a rendering whole, with no stems). A new language needs a row in each table it differs in, a `BRIEF.md` (copy the nearest one and rewrite its grammar, number, quote and voice sections against the base game's loc in that language), and an empty `terms.json`. Pass `--language <folder>` to every command below; the default is German.
+Chinese, Japanese and Korean also have a row in two smaller tables: `LENGTH_RATIO` (a translation may run from 0.12 to 1.0 times the English's length in Chinese, 0.15 to 1.2 in Japanese and 0.18 to 1.2 in Korean, against 0.6 to 2.2 for the others) and `UNINFLECTED` (`check-terms` looks for a rendering whole, with no stems). A new language needs a row in each table it differs in, a `BRIEF.md` (copy the nearest one and rewrite its grammar, number, quote and voice sections against the base game's loc in that language), and an empty `terms.json`. Pass `--language <folder>` to every command below; the default is German.
 
 ## When the English changes
 
@@ -183,6 +183,13 @@ The Japanese run (2026-12-17) followed the Chinese one, in the same kind of cont
 - **A late glossary addition finds splits fast.** Adding the Private Actors and covert labels (姿勢, 責任, 受給資格あり, トラブル, 関与度, 捜査圧力, 露見度, 既得権化 …) to `terms.json` raised `check-terms` to 146 lines; one correction agent fixed 127 and left 15 that use the word in its ordinary sense (the climate's heat, "Trouble in" a place, military entrenchment), which `check-terms` still lists.
 - **Reference-only generated names in Japanese order** use の: `$company_X$の$te_pa_holding_town$`, `$building_X$の$te_pa_cut_word$`, `$building_X$の[concept_throughput]`, and `$movement_X_short$$te_pa_mv_word$` with no particle.
 - **Not checked without the game:** whether the game's Japanese font draws every kanji used (気閘 was swapped for エアロック for that reason), and whether panels sized for English look sparse.
+
+The Korean run (2026-12-22) translated the whole mod in one pass, like the Chinese and Japanese ones, with the base game's Korean loc (`VIC3_BASE_GAME=/home/user/vic3`): 61,495 keys, about 970,000 English words. `terms.json` was seeded from vanilla's Korean, then given the multi-word mod terms the other languages' lists share. The names and labels (4,811) went out as eight chunks, `prepare --templates` cut 74 content chunks, and their 2,130 examples stood for 24,937 copies. Sonnet agents went out eleven at a time. Merge rejected no line; `expand` left out 47 copies, all bare concept labels whose example had translated the display text, written by script. A pass over the English that `main` changed meanwhile (about 200 lines, nearly all shortened hovers) went by hand. Cost wasn't measured. What the run adds for the next language:
+
+- **Vanilla's Korean keeps straight quotes**, so `localize_quotes` works the other way round there (`STRAIGHT_QUOTES`): “…” from an agent becomes `\"…\"`, outside markup only, because a `'` inside a call would end its argument.
+- **Particles after an insert are written both ways, in one order.** Vanilla writes `(은)는`, `(이)가`, `(을)를`, `(와)과`; the agents also wrote `은(는)`, and a script turned 740 lines to vanilla's order. After swapping a term by script, fix the particle after it: 온전성은 became 내구도는. A script that resolves each `[concept_x]`, `[Concept('x','…')]` and `$key$` to its Korean and compares the particle after it with the last syllable found 107 wrong ones in 61,500 lines.
+- **A one-word English label shared by unrelated keys came out one way everywhere.** The names agents translate a repeated label once, so Eastern (a region of a regional bloc's name) read 동양 종교, from the religion filter; Southern read 남극해, the ocean; Free read 미사용. List every one-word label with more than one key, with its keys beside it, and read the list: 350 lines, 20 of them wrong.
+- **Not checked without the game:** the regional bloc names, assembled in English order, which Korean reads in the same order; whether the mod's fonts draw Hangul; and where lines break, since Korean breaks at spaces.
 
 The sixteenth update pass (2026-12-18) brought all five languages up together, in a cloud container with no game install: 440 keys and about 7,500 words of English each, 133 of them stale (80 small changes), with nothing for `respell` to keep; saving the memory pruned 227 entries per language whose English is gone. The largest families were Private Actors' privileges and liabilities (five renamed: Development Grants, State Golden Share, Internal Market Preemption, Political Neutrality Clause, Media Blackout), the space colonies' confederations, the Capture Standard laws, and 32 launch-window labels. One Sonnet agent per language took the names chunk (61 lines) in under a minute, and one more the single content chunk (333 lines, 12 template examples for 46 copies) in four to six minutes. Merge rejected no line. Fixes by script followed: about 90 lines over the five languages. What the pass adds for the next one:
 

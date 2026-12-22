@@ -1,0 +1,21 @@
+# Luminaries play-test checklist
+
+What only the game can show of the Luminaries system (2026-12-22, [`luminaries.md`](../systems/mod_systems/luminaries.md)).
+None of it gates a merge. Read `debug.log`, and search it for `te_lum`.
+
+## Self-checks
+
+| Name | What it checks | If BROKEN |
+|---|---|---|
+| `te_lum_role_kept` | From 1841, a luminary created four years before is alive and holds a role of the mod's own | The engine culls them. Give them vanilla's `character_role_notable` beside ours, or in its place with the kind told by `te_lum_job` |
+| `te_lum_move` | The first luminary to move lives in the new country and kept the role | `transfer_character` drops the role or fails. Add the role again after the transfer; if the transfer itself fails, create the character afresh in the new country and copy the `te_lum_*` variables |
+
+## To look at
+
+1. An AI makes offers: after ten years of an observer or ordinary game, some feed messages or `te_lum_no` lists show
+   AI offers answered. Nothing shows the player when it never happens.
+2. The rule switched off mid-game: within a month the section is gone, both modifiers are off, and no scientist or
+   artist is left in the character list.
+3. A revolution's winner: its luminaries, bonuses and list are right a month after the war.
+4. The window's rows: our appeal and the chance are figures, not blanks (a `GuiScope` with a character as
+   `scope:te_lum_c`, proven before only for markets and script containers).

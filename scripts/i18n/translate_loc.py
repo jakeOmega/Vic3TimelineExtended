@@ -69,7 +69,7 @@ DEV_ONLY_FILES = {"te_debug_tax_l_english.yml"}
 COUNTRY_FORMS = {"german": ("NOM", "GEN", "DAT", "AKK", "VON", "IN", "NACH")}
 
 # The translation-memory field holding each language's text.
-TM_FIELDS = {"german": "de", "spanish": "es", "russian": "ru", "simp_chinese": "zh", "japanese": "ja"}
+TM_FIELDS = {"german": "de", "spanish": "es", "russian": "ru", "simp_chinese": "zh", "japanese": "ja", "korean": "ko"}
 
 
 def country_forms(language: str) -> tuple[str, ...]:
@@ -392,8 +392,8 @@ def markup_profile(value: str) -> dict[str, Counter]:
 # warning. Chinese writes a word in one or two characters, so its text runs
 # about a third the length of the English. Japanese, with its kana endings,
 # runs a little longer: vanilla's Japanese is 0.16 to 1.1 times its English
-# for 99% of lines.
-LENGTH_RATIO = {"simp_chinese": (0.12, 1.0), "japanese": (0.15, 1.2)}
+# for 99% of lines, and its Korean 0.18 to 1.0.
+LENGTH_RATIO = {"simp_chinese": (0.12, 1.0), "japanese": (0.15, 1.2), "korean": (0.18, 1.2)}
 
 
 def check_translation(en: str, translated: str, language: str = "german") -> tuple[list[str], list[str]]:
@@ -442,7 +442,7 @@ THOUSANDS_SEPARATOR = {
     "french": " ", "spanish": " ", "polish": " ", "russian": " ",
 }
 # Languages whose official loc mostly writes 10%, not 10 %.
-CLOSED_PERCENT = {"german", "spanish", "russian", "simp_chinese", "japanese"}
+CLOSED_PERCENT = {"german", "spanish", "russian", "simp_chinese", "japanese", "korean"}
 _MARKUP = re.compile(r"\[[^\[\]]*\]|\$[^$]*\$|#[a-zA-Z_]+(?::\S*)?|@\w+!")
 _EN_DECIMAL = re.compile(r"(?<![\w.,])\d+\.\d+(?![.,]?\d)")
 _EN_THOUSANDS = re.compile(r"(?<![\w.,])\d{1,3}(?:,\d{3})+(?![.,]?\d)")
@@ -502,13 +502,20 @@ QUOTES = {"german": ("„", "“", "‚", "‘"), "spanish": ("«", "»", "“",
 # 「…」 with 『…』 inside, as its base game does.
 QUOTE_MARKS = {"german": ("„‚", "“”‘"), "spanish": ("«“", "»”"), "russian": ("«„", "»“”"),
                "simp_chinese": ("“‘", "”’"), "japanese": ("「『", "」』")}
+# Languages whose official translation keeps the English's straight quotes: \"…\"
+# outside, '…' inside. The value is what each typographic mark is rewritten to.
+STRAIGHT_QUOTES = {"korean": {"“": '\\"', "”": '\\"', "‘": "'", "’": "'"}}
 
 
 def localize_quotes(value: str, language: str) -> str:
     """Rewrite the English's escaped straight quotes (`\\"…\\"`), and a mark
     of the wrong shape („…” for „…“, “…” outermost in Spanish), as the
     language's own quotation marks, nesting the inner pair inside an outer
-    one. A value whose quotes don't pair up is returned unchanged."""
+    one. A value whose quotes don't pair up is returned unchanged. A language
+    that keeps straight quotes (`STRAIGHT_QUOTES`) gets the reverse rewrite."""
+    if language in STRAIGHT_QUOTES:  # markup left alone: a ' would end a call's argument
+        table = str.maketrans(STRAIGHT_QUOTES[language])
+        return "".join(text.translate(table) if is_prose else text for is_prose, text in _prose_segments(value))
     marks = QUOTES.get(language)
     if not marks:
         return value
@@ -1043,11 +1050,15 @@ def repair_bare_quotes(line: str, language: str = "german") -> str | None:
     """The value of a line whose text runs on past a bare `"` (the model closed
     „a quotation" with a plain quote mark): everything up to the line's last
     `"`, with each bare `"` inside turned into the language's opening or
-    closing mark („ or “) by whether a quotation is open. None if the line
-    doesn't have that shape, or the language has no marks listed."""
-    if language not in QUOTES:
+    closing mark („ or “) by whether a quotation is open, or escaped (`\\"`)
+    in a language that keeps straight quotes. None if the line doesn't have
+    that shape, or the language has no marks listed."""
+    if language in STRAIGHT_QUOTES:
+        opening = closing = '\\"'
+    elif language in QUOTES:
+        opening, closing = QUOTES[language][:2]
+    else:
         return None
-    opening, closing = QUOTES[language][:2]
     start = line.find('"', line.find(":"))
     end = line.rstrip().rfind('"')
     if start == -1 or end <= start:
@@ -1130,7 +1141,7 @@ def cmd_merge(args) -> int:
             else:
                 errors, warnings = ([] if value.strip() else ["empty translation"]), []
             if key in repaired:
-                opening, closing = QUOTES[language][:2]
+                opening, closing = QUOTES.get(language, ('\\"', '\\"'))[:2]
                 warnings = warnings + [f'bare " inside the value, repaired to {opening}…{closing}']
             if errors:
                 rejects[key] = errors
@@ -1207,8 +1218,9 @@ def cmd_prompt(args) -> int:
 # a four-letter stem would miss the other cases.
 MIN_STEM = {"ru": 3}
 # Chinese and Japanese don't inflect nouns, and \w+ reads a whole clause as
-# one word: their renderings must appear as written.
-UNINFLECTED = {"zh", "ja"}
+# one word: their renderings must appear as written. Korean attaches its
+# particles after an unchanged noun, so it is checked the same way.
+UNINFLECTED = {"zh", "ja", "ko"}
 
 
 def load_accepted(language: str) -> dict[str, dict[str, str]]:
