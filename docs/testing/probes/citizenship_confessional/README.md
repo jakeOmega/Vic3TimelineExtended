@@ -8,7 +8,7 @@ Build: branch `claude/project-thread-eey37g` (main merged in, with the language 
 1. `run-setup cit_read` (before), `run-setup cit_on`, `enter-game`, `advance 2`, `run-setup cit_read`, `advance 43`,
    `run-setup cit_read`, `selfchecks`.
 2. Leaving the law: `run-setup res_on`, `advance 2`, `run-setup cit_read`.
-3. The amendment passed on 2026-12-22. Only a shot of its event is missing: `console "event amendment_petition_events.29"`,
+3. The amendment passed on 2026-12-22. Only a shot of its event is missing: `console "event amendment_petition_events.30"`,
    then `shot`: it must have a picture and real text. Then `stop`.
 4. A shot of a north German Catholic pop's acceptance tooltip in Brandenburg while the law is in force, if it can be
    reached in a click or two: it lists every contribution.

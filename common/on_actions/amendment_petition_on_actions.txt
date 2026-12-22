@@ -308,7 +308,7 @@ te_amendment_petition_first_past_the_post = {
 te_amendment_petition_naturalization_by_residence = {
 	random_events = {
 		975 = 0
-		25 = amendment_petition_events.29
+		25 = amendment_petition_events.30
 	}
 }
 
@@ -316,7 +316,7 @@ te_amendment_petition_naturalization_by_residence = {
 te_amendment_petition_citizenship_through_service = {
 	random_events = {
 		750 = 0
-		250 = amendment_petition_events.30
+		250 = amendment_petition_events.31
 	}
 }
 
@@ -325,6 +325,6 @@ te_amendment_petition_citizenship_through_service = {
 te_amendment_petition_citizenship_by_investment = {
 	random_events = {
 		975 = 0
-		25 = amendment_petition_events.31
+		25 = amendment_petition_events.32
 	}
 }

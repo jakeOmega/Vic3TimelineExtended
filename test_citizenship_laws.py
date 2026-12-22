@@ -187,8 +187,8 @@ class ClassLawTests(unittest.TestCase):
 
 class AmendmentTests(unittest.TestCase):
     def test_every_way_in_names_the_allowed_laws(self):
-        for name, event in (("naturalization_by_residence", 93), ("citizenship_through_service", 94),
-                            ("citizenship_by_investment", 95)):
+        for name, event in (("naturalization_by_residence", 94), ("citizenship_through_service", 95),
+                            ("citizenship_by_investment", 96)):
             with self.subTest(amendment=name):
                 body = re.sub(r"#.*", "", _entry("common/amendments/extra_amendments.txt", f"amendment_{name}"))
                 allowed = set(re.search(r"allowed_laws = \{(.*?)\}", body, re.S).group(1).split())

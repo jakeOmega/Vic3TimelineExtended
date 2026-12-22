@@ -44,15 +44,15 @@ A pop's acceptance is the sum of its culture lines (the citizenship law) and its
 
 ## Citizenship Through Service and Citizenship by Investment
 
-- **Citizenship Through Service** (`amendment_citizenship_through_service`): soldiers, officers and spacers stand at 60 or more. On Subjecthood and its Russian variant, Racialized, Cultural, Assimilatory and Confessional Citizenship. Armed Forces. Ways in: `extra_law_events.94`; petition `amendment_petition_events.30`, at war with soldiers below 60.
-- **Citizenship by Investment** (`amendment_citizenship_by_investment`): the upper class stands at 60 or more. On the same laws without Subjecthood. Industrialists. Ways in: `extra_law_events.95`; petition `amendment_petition_events.31`, with owners below 60.
+- **Citizenship Through Service** (`amendment_citizenship_through_service`): soldiers, officers and spacers stand at 60 or more. On Subjecthood and its Russian variant, Racialized, Cultural, Assimilatory and Confessional Citizenship. Armed Forces. Ways in: `extra_law_events.95`; petition `amendment_petition_events.31`, at war with soldiers below 60.
+- **Citizenship by Investment** (`amendment_citizenship_by_investment`): the upper class stands at 60 or more. On the same laws without Subjecthood. Industrialists. Ways in: `extra_law_events.96`; petition `amendment_petition_events.32`, with owners below 60.
 - **Later:** a Civilian Service Alternative giving bureaucrats the soldiers' standing, once Service Citizenship has been played.
 
 ## Naturalization by Residence (`amendment_naturalization_by_residence`)
 
 - **Rule:** `state_yearly_cultural_acceptance_add = 1` on Cultural, Assimilatory, Universal or Service Citizenship. `state_yearly_cultural_acceptance_add_on_action` pays it monthly beside the engine's own decay of a new community's delta (a point a year), so 40 points close in about 20 years. It changes nothing for a culture with no delta.
 - **Not on** the laws that decide by blood, race or faith.
-- **Ways in:** `extra_law_events.93` in the debate pool; petition `amendment_petition_events.29` (`amendments.md`).
+- **Ways in:** `extra_law_events.94` in the debate pool; petition `amendment_petition_events.30` (`amendments.md`).
 
 ## What Reads a Citizenship Law
 
