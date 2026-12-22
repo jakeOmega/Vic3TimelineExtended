@@ -1151,6 +1151,12 @@ trigger_mass_migration = {
 			scope:migration_target = {
 				te_demog_note_expelled = { SIDE = i NAME = te_dg_rs_in }
 			}
+			if = {
+				limit = { local_var:te_dg_expelled >= 5000 }
+				set_variable = { name = te_dg_expelled_log value = local_var:te_dg_expelled }
+				debug_log = "TE_INFO expulsion state=[THIS.GetState.GetNameNoFormatting] owner=[THIS.GetState.GetOwner.GetTagName] culture=[SCOPE.sCulture('curr_culture').GetName] people=[THIS.Var('te_dg_expelled_log').GetValue|0] to=[SCOPE.sState('migration_target').GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
+				remove_variable = te_dg_expelled_log
+			}
 		}
 
 		if = {

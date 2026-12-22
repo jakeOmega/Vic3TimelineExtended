@@ -2053,6 +2053,7 @@ te_demog_k_flight_near = { value = 0.66667 }
 te_demog_k_flight_room = { value = 0.02 }
 te_demog_k_flight_group_min = { value = 500 }
 te_demog_k_flight_pop_min = { value = 100 }
+te_demog_k_flight_bar_ease = { value = 20 }
 te_demog_k_flight_bar_level = { value = 5 }
 te_demog_k_on_top_scale_min = { value = -1 }
 te_demog_k_on_top_factor_min = { value = 0.01 }
