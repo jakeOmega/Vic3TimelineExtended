@@ -39,11 +39,15 @@ sr_launch_has_fusion = {
 # Antimatter Yards, which buy the Antimatter that fills its tanks (the antimatter
 # good, 2026-12; until then a built Antimatter Containment Facility). The
 # fastest of the four (sr_drive_level 3).
+# The building is looked up in each state (b:), not found by a walk of every
+# building we own: the Space Race panel reads the drive many times a frame, and
+# that walk led its script profile in the USA of 2043 (#2080).
 sr_launch_has_antimatter = {
 	modifier:country_sr_drive_antimatter_bool = yes
-	any_scope_building = {
-		is_building_type = building_space_command
-		has_active_production_method = pm_sr_space_command_antimatter_yards
+	any_scope_state = {
+		b:building_space_command ?= {
+			has_active_production_method = pm_sr_space_command_antimatter_yards
+		}
 	}
 }
 

@@ -12,7 +12,7 @@
 # `valid` is read on drawn frames, not ticks, about 200 times a game day
 # (docs/audits/late_game_performance.md, vanilla's low_expected_sol_in_state).
 # So these test the game rule and variables first and walk no list:
-# sr_launch_site_lost walks every building the country has, and is left out.
+# sr_launch_site_lost walks every state the country has, and is left out.
 # While a Space Program's state is occupied under Full Colonies it makes no
 # points, and the alerts may still show on the method's rate; the Modules
 # view's next-module line says "stopped".
