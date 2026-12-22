@@ -106,7 +106,7 @@ types un_authority_widget_types
 	### ======================================================================
 	type te_un_sec_why = flowcontainer {
 		direction = vertical
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
 		spacing = 4
 
@@ -700,42 +700,48 @@ types un_authority_widget_types
 			# Stop while we hold that stance; nobody else sees either. Each pair
 			# takes turns in one slot, so the row is 236 + 4 + 236 = 476 wide
 			# whichever shows (un_act_row).
-			un_act_row = {
+			flowcontainer = {
 				visible = "[Or( Or( GetScriptedGui('un_act_champion_order_sgui').IsShown( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End ), GetScriptedGui('un_act_stop_championing_sgui').IsShown( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End ) ), Or( GetScriptedGui('un_act_undermine_order_sgui').IsShown( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End ), GetScriptedGui('un_act_stop_undermining_sgui').IsShown( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End ) ) )]"
-				blockoverride "act_row" {
-					un_act_slot = {
-						un_act_control = {
-							blockoverride "act_context" {
-								datacontext = "[GetScriptedGui('un_act_champion_order_sgui')]"
+				direction = vertical
+				ignoreinvisible = yes
+				minimumsize = { 480 -1 }
+
+				un_act_row = {
+					blockoverride "act_row" {
+						un_act_slot = {
+							un_act_control = {
+								blockoverride "act_context" {
+									datacontext = "[GetScriptedGui('un_act_champion_order_sgui')]"
+								}
+								blockoverride "act_label" {
+									text = "je_un_act_champion_label"
+								}
 							}
-							blockoverride "act_label" {
-								text = "je_un_act_champion_label"
-							}
-						}
-						un_act_control = {
-							blockoverride "act_context" {
-								datacontext = "[GetScriptedGui('un_act_stop_championing_sgui')]"
-							}
-							blockoverride "act_label" {
-								text = "je_un_act_stop_championing_label"
-							}
-						}
-					}
-					un_act_slot = {
-						un_act_control = {
-							blockoverride "act_context" {
-								datacontext = "[GetScriptedGui('un_act_undermine_order_sgui')]"
-							}
-							blockoverride "act_label" {
-								text = "je_un_act_undermine_label"
+							un_act_control = {
+								blockoverride "act_context" {
+									datacontext = "[GetScriptedGui('un_act_stop_championing_sgui')]"
+								}
+								blockoverride "act_label" {
+									text = "je_un_act_stop_championing_label"
+								}
 							}
 						}
-						un_act_control = {
-							blockoverride "act_context" {
-								datacontext = "[GetScriptedGui('un_act_stop_undermining_sgui')]"
+						un_act_slot = {
+							un_act_control = {
+								blockoverride "act_context" {
+									datacontext = "[GetScriptedGui('un_act_undermine_order_sgui')]"
+								}
+								blockoverride "act_label" {
+									text = "je_un_act_undermine_label"
+								}
 							}
-							blockoverride "act_label" {
-								text = "je_un_act_stop_undermining_label"
+							un_act_control = {
+								blockoverride "act_context" {
+									datacontext = "[GetScriptedGui('un_act_stop_undermining_sgui')]"
+								}
+								blockoverride "act_label" {
+									text = "je_un_act_stop_undermining_label"
+								}
 							}
 						}
 					}

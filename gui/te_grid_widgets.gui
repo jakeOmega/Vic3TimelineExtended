@@ -972,7 +972,7 @@ types te_grid_widget_types
 
 	type te_grid_grids_panel = flowcontainer {
 		direction = vertical
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
 
 		te_grid_panel = {
@@ -1197,7 +1197,7 @@ types te_grid_widget_types
 
 	type te_grid_stations_panel = flowcontainer {
 		direction = vertical
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
 
 		te_grid_panel = {
@@ -1253,21 +1253,27 @@ types te_grid_widget_types
 				### ten are listed. It changes only what this panel shows
 				### (a GetVariableSystem key), so another country's tab has it
 				### too.
-				button = {
+				flowcontainer = {
 					visible = "[GreaterThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_grid_stations') ), '(int32)10' )]"
-					using = default_button_action
-					size = { 240 28 }
-					parentanchor = hcenter
-					onclick = "[GetVariableSystem.Toggle('te_grid_stations_all_open')]"
-					tooltip = "te_grid_stations_show_tt"
+					direction = vertical
+					ignoreinvisible = yes
+					minimumsize = { 480 -1 }
 
-					textbox = {
-						parentanchor = center
-						align = center|nobaseline
-						autoresize = yes
-						max_width = 230
-						using = te_grid_fontsize_row
-						text = "[SelectLocalization( Not( GetVariableSystem.Exists('te_grid_stations_all_open') ), 'te_grid_stations_show_all', 'te_grid_stations_show_first' )]"
+					button = {
+						using = default_button_action
+						size = { 240 28 }
+						parentanchor = hcenter
+						onclick = "[GetVariableSystem.Toggle('te_grid_stations_all_open')]"
+						tooltip = "te_grid_stations_show_tt"
+
+						textbox = {
+							parentanchor = center
+							align = center|nobaseline
+							autoresize = yes
+							max_width = 230
+							using = te_grid_fontsize_row
+							text = "[SelectLocalization( Not( GetVariableSystem.Exists('te_grid_stations_all_open') ), 'te_grid_stations_show_all', 'te_grid_stations_show_first' )]"
+						}
 					}
 				}
 			}
@@ -1391,7 +1397,7 @@ types te_grid_widget_types
 	type te_grid_next_panel = flowcontainer {
 		using = te_own_country_only
 		direction = vertical
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
 
 		te_grid_panel = {
