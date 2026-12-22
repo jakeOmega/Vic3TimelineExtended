@@ -521,7 +521,8 @@ te_demog_sk_foreign_share = {
 # last count's net emigrants bring their country's skill, x (1 + te_demog_sk_leaver_extra); the net immigrants share it out,
 # each country's x te_demog_sk_arrival_draw, scaled so that a head of immigrants brings on average what a head of emigrants
 # took. A country that draws above the average so leaves less for the others. Before anyone has moved it is the world's mean.
-# And the refugees (te_dg_wref): the share of the leavers who fled (te_dg_ref_out), scaled so that the arrivals hold the same
+# And the refugees (te_dg_wref), among the engine's own moves only (te_dg_ref_net: those who fled across borders by
+# te_demog_rf_flight have a place already): the share of the leavers who fled (te_dg_ref_oute), scaled so that the arrivals hold the same
 # share once each country has taken its own x te_demog_refugee_intake. Where every country is closed to them nobody arrives as one.
 te_demog_sk_world = {
 	set_local_variable = { name = te_sk_wn value = 0 }
@@ -530,6 +531,8 @@ te_demog_sk_world = {
 	set_local_variable = { name = te_sk_wdraw value = 0 }
 	set_local_variable = { name = te_sk_wfled value = 0 }
 	set_local_variable = { name = te_sk_wtake value = 0 }
+	set_local_variable = { name = te_sk_wrout value = 0 }
+	set_local_variable = { name = te_sk_wrin value = 0 }
 	set_local_variable = { name = te_sk_wm_letters value = 0 }
 	set_local_variable = { name = te_sk_wk_letters value = 0 }
 	set_local_variable = { name = te_sk_wm_science value = 0 }
@@ -556,10 +559,6 @@ te_demog_sk_world = {
 			limit = { var:te_dg_net_migration < 0 }
 			set_local_variable = { name = te_sk_wmv value = { value = var:te_dg_net_migration divide = -1000 } }
 			change_local_variable = { name = te_sk_wout add = local_var:te_sk_wmv }
-			if = {
-				limit = { has_variable = te_dg_ref_out }
-				change_local_variable = { name = te_sk_wfled add = { value = local_var:te_sk_wmv multiply = var:te_dg_ref_out } }
-			}
 			change_local_variable = { name = te_sk_wmv multiply = { value = 1 add = te_demog_sk_leaver_extra } }
 		}
 		else_if = {
@@ -567,7 +566,23 @@ te_demog_sk_world = {
 			set_local_variable = { name = te_sk_wmi value = { value = var:te_dg_net_migration divide = 1000 } }
 			change_local_variable = { name = te_sk_win add = local_var:te_sk_wmi }
 			change_local_variable = { name = te_sk_wdraw add = { value = local_var:te_sk_wmi multiply = te_demog_sk_arrival_draw } }
-			change_local_variable = { name = te_sk_wtake add = { value = local_var:te_sk_wmi multiply = te_demog_refugee_intake } }
+		}
+		# the refugees, among the engine's own moves (te_demog_rf_country_store)
+		if = {
+			limit = {
+				has_variable = te_dg_ref_net
+				has_variable = te_dg_ref_oute
+			}
+			set_local_variable = { name = te_sk_wri value = { value = var:te_dg_ref_net divide = 1000 } }
+			if = {
+				limit = { local_var:te_sk_wri < 0 }
+				change_local_variable = { name = te_sk_wrout subtract = local_var:te_sk_wri }
+				change_local_variable = { name = te_sk_wfled subtract = { value = local_var:te_sk_wri multiply = var:te_dg_ref_oute } }
+			}
+			else = {
+				change_local_variable = { name = te_sk_wrin add = local_var:te_sk_wri }
+				change_local_variable = { name = te_sk_wtake add = { value = local_var:te_sk_wri multiply = te_demog_refugee_intake } }
+			}
 		}
 		te_demog_sk_world_add = { A = letters }
 		te_demog_sk_world_add = { A = science }
@@ -585,15 +600,15 @@ te_demog_sk_world = {
 	set_global_variable = { name = te_dg_wref value = 0 }
 	if = {
 		limit = {
-			local_var:te_sk_wout > 0.1
+			local_var:te_sk_wrout > 0.1
 			local_var:te_sk_wtake > 0.1
 		}
 		set_global_variable = {
 			name = te_dg_wref
 			value = {
 				value = local_var:te_sk_wfled
-				divide = { value = local_var:te_sk_wout min = 0.1 }
-				multiply = local_var:te_sk_win
+				divide = { value = local_var:te_sk_wrout min = 0.1 }
+				multiply = local_var:te_sk_wrin
 				divide = { value = local_var:te_sk_wtake min = 0.1 }
 			}
 		}

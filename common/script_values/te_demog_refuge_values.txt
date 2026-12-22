@@ -1,0 +1,132 @@
+﻿# ============================================================================
+# DEMOGRAPHICS — refugees fleeing across borders: the figures (2026-12-22)
+# ============================================================================
+# Effects and the design: common/scripted_effects/te_demog_refuge_effects.txt. Constants: te_demog_k_flight_*
+# (demographics_params.FLIGHT_*). Twins: demographics_model.flight_share, host_room.
+# ============================================================================
+
+# State scope: the share of its people who flee abroad this year: trouble x te_demog_k_flight_rate, less those who fled
+# abroad by the engine's own migration at the last step. 0 below te_demog_k_flight_trouble_min.
+te_demog_rf_share = {
+	value = 0
+	if = {
+		limit = { te_demog_crisis >= te_demog_k_flight_trouble_min }
+		value = te_demog_crisis
+		multiply = te_demog_k_flight_rate
+		subtract = te_demog_rf_left_share
+	}
+	min = 0
+}
+
+# State scope: the engine's own leavers at the last step who fled abroad, as a share of the state's people: its loss
+# without the known moves (te_dg_rs_net) x its refugees' share x the share of its owner's leavers who went abroad.
+te_demog_rf_left_share = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_dg_ref_share
+			has_variable = te_dg_net_migration
+			has_variable = te_dg_people
+			owner = {
+				has_variable = te_dg_sk_fgn
+				var:te_dg_sk_fgn < 0
+			}
+		}
+		if = {
+			limit = { has_variable = te_dg_rs_net }
+			add = var:te_dg_rs_net
+		}
+		subtract = var:te_dg_net_migration
+		min = 0
+		divide = { value = var:te_dg_people min = 1 }
+		multiply = var:te_dg_ref_share
+		multiply = owner.var:te_dg_sk_fgn
+		multiply = -1
+	}
+}
+
+# Country scope: how many more refugees it has room for until its next census: te_demog_k_flight_room of its people x its
+# Refugee Intake, less those it took in since the last (te_dg_rf_took).
+te_demog_rf_room = {
+	value = te_demog_total_population
+	multiply = te_demog_k_flight_room
+	multiply = te_demog_refugee_intake
+	if = {
+		limit = { has_variable = te_dg_rf_took }
+		subtract = var:te_dg_rf_took
+	}
+	min = 0
+}
+
+# State scope: the acceptance scope:curr_culture's refugees need here: the owner's migration restrictiveness, less
+# te_demog_k_flight_bar_level a level of its Ministry of Refugee Affairs.
+te_demog_rf_bar = {
+	value = owner.modifier:country_migration_restrictiveness_add
+	subtract = {
+		value = owner.te_budget_level_institution_ministry_of_refugee_affairs
+		multiply = te_demog_k_flight_bar_level
+	}
+}
+
+# State scope: how welcome scope:curr_culture is, by its acceptance, twice over among its own nation: the steps of
+# migration_attraction_script_value.
+te_demog_rf_welcome = {
+	value = 1
+	if = {
+		limit = { state_cultural_acceptance = { target = scope:curr_culture value < 40 } }
+		multiply = 0.2
+	}
+	else_if = {
+		limit = { state_cultural_acceptance = { target = scope:curr_culture value < 60 } }
+		multiply = 0.4
+	}
+	else_if = {
+		limit = { state_cultural_acceptance = { target = scope:curr_culture value < 80 } }
+		multiply = 0.6
+	}
+	if = {
+		limit = { owner = { country_has_primary_culture = scope:curr_culture } }
+		multiply = 2
+	}
+}
+
+# Country scope: a host's place in the order: its best state's pull at its last census x its intake x its capital's
+# welcome x how much of the group (local te_rf_pass) it has room for.
+te_demog_rf_host_score = {
+	value = var:te_dg_rf_pull
+	multiply = te_demog_refugee_intake
+	if = {
+		limit = { exists = capital }
+		multiply = capital.te_demog_rf_welcome
+	}
+	multiply = {
+		value = te_demog_rf_room
+		divide = { value = local_var:te_rf_pass min = 1 }
+		max = 1
+	}
+}
+
+# State scope: a host's states in order: pull x welcome, less the more refugees it took in since its last census (halved
+# at a twentieth of its people), so a year's flights spread over the country.
+te_demog_rf_state_score = {
+	value = migration_pull
+	min = 0.1
+	multiply = te_demog_rf_welcome
+	if = {
+		limit = { has_variable = te_dg_rf_i }
+		divide = {
+			value = var:te_dg_rf_i
+			multiply = 20
+			divide = { value = state_population min = 1 }
+			add = 1
+		}
+	}
+}
+
+# Pop scope, in te_demog_rf_move: the pop's part of the group. Multiplied before it is divided: the engine keeps five
+# decimals, and 500 people of a culture of 25 million are 0.00002 of it.
+te_demog_rf_pop_part = {
+	value = total_size
+	multiply = local_var:te_rf_take
+	divide = { value = local_var:te_rf_have min = 1 }
+}

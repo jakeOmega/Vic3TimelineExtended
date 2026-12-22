@@ -771,6 +771,9 @@ te_demog_seed = {
 	}
 	# and Internal Resettlement's known moves (te_demog_resettle_effects.txt)
 	te_demog_rs_clear = yes
+	# with the refugees among them, twice: the counters, then the step's figures they became
+	te_demog_rf_take = yes
+	te_demog_rf_take = yes
 	# no migration yet (only a step's flows write it): the country's census sums it over every state with a census
 	set_variable = { name = te_dg_net_migration value = 0 }
 	set_variable = { name = te_dg_mig_raw value = 0 }
@@ -1497,6 +1500,7 @@ te_demog_flows = {
 		change_local_variable = { name = te_dg_mig subtract = local_var:te_dg_rs_in }
 		change_local_variable = { name = te_dg_mig add = local_var:te_dg_rs_out }
 		te_demog_rs_selfcheck = yes
+		te_demog_rf_selfcheck = yes
 	}
 	# the self-check rate_below_measured (te_demog_rate_effects.txt): an armed state's verdict, and a candidate
 	te_demog_rbm_selfcheck_flows = yes
@@ -2680,6 +2684,7 @@ te_demog_country_census = {
 	set_local_variable = { name = te_dg_c_ref_out value = 0 }
 	set_local_variable = { name = te_dg_c_ref_fled value = 0 }
 	set_local_variable = { name = te_dg_c_ref_in value = 0 }
+	te_demog_rf_country_init = yes
 	# 1 once any of its states' figures came from a step (te_demog_set_trend)
 	set_local_variable = { name = te_dg_c_stepped value = 0 }
 	set_local_variable = { name = te_dg_c_tfr_w value = 0 }
@@ -2815,6 +2820,7 @@ te_demog_country_census = {
 			limit = { has_variable = te_dg_mig_raw }
 			change_local_variable = { name = te_dg_c_mig_raw add = var:te_dg_mig_raw }
 		}
+		te_demog_rf_country_add = yes
 		# the engine's own migration: the known moves (te_dg_rs_net) are booked by their own profiles
 		set_local_variable = { name = te_dg_c_s_mig value = var:te_dg_net_migration }
 		if = {
@@ -2967,6 +2973,7 @@ te_demog_country_census = {
 			}
 			set_variable = { name = te_dg_ref_in value = { value = local_var:te_dg_c_ref_fled add = local_var:te_dg_c_ref_abroad divide = { value = local_var:te_dg_c_ref_most min = 1 } max = 1 } }
 		}
+		te_demog_rf_country_store = yes
 		set_variable = { name = te_dg_tfr value = { value = local_var:te_dg_c_tfr_w divide = { value = local_var:te_dg_c_women min = 1 } } }
 		set_variable = { name = te_dg_e0 value = { value = local_var:te_dg_c_e0_w divide = { value = local_var:te_dg_c_pm min = 0.00001 } } }
 		# women's and men's, the same weights (issue #1029: the Life Expectancy hover)
