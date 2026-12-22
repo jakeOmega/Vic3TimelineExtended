@@ -166,7 +166,7 @@
 #                       trouble (te_demog_crisis), arrivals by the owner's te_dg_ref_in; no variable when none were
 #   te_dg_ref_in        country: the share of its states' arrivals who are refugees from its own losing states, from its last
 #                       census (te_demog_country_census), read by the next year's steps (te_demog_arrivals_refugee).
-#                       Arrivals from abroad count as no refugees until the world migrant pool says what they fled
+#                       Arrivals from abroad count as no refugees (the world migrant pool doesn't say yet what they fled)
 #   te_dg_inflow_years  state: consecutive steps of net inflow (chain migration)
 #   te_dg_war_seen      country: the dead of all its wars at the last monthly pulse
 #   te_dg_war_year      country: the year's rise in war dead, until its yearly pulse (read by the
