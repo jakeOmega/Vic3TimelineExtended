@@ -208,7 +208,7 @@ One comment on an event's opening line is read by every audit that reads that li
 | `localization_accessor_audit` | `python3 localization_accessor_audit.py --strict` | `docs/engine/localization_accessor_report.md` | The catalog knows what vanilla's loc calls. An accessor the engine has and vanilla's loc never uses flags too: add it to `_BUILTIN_ACCESSORS_BY_TYPE` instead of suppressing (#348; its row in python_tools.md). |
 | `gui_reference_audit` | `python3 gui_reference_audit.py --strict` | `docs/engine/gui_reference_report.md` | Takes no suppression: fix the reference. Vanilla-unavailable categories and dynamic saved-scope bindings are warnings. |
 | `texture_reference_audit` | `python3 texture_reference_audit.py --strict` | `docs/engine/texture_reference_report.md` | Vanilla's files come from docs/engine/vanilla_asset_paths.txt, the mod's from `git ls-files gfx/`, so it runs in a checkout without gfx/. |
-| `long_tooltip_audit` | `python3 long_tooltip_audit.py --strict` | `docs/engine/long_tooltip_report.md` | Keys over the limit only since custom loc is counted (#2293) sit in docs/audits/long_tooltip_backlog.json: each passes while no longer than recorded there. Trim one, then run `--prune-backlog`; never add to the list. |
+| `long_tooltip_audit` | `python3 long_tooltip_audit.py --strict` | `docs/engine/long_tooltip_report.md` |  |
 | `modifier_name_audit` | `python3 modifier_name_audit.py --strict` | `docs/engine/modifier_name_report.md` |  |
 | `hidden_modifier_audit` | `python3 hidden_modifier_audit.py --strict` | `docs/engine/hidden_modifier_report.md` |  |
 | `button_reason_audit` | `python3 button_reason_audit.py --strict` | `docs/engine/button_reason_report.md` |  |

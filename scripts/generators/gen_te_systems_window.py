@@ -766,7 +766,8 @@ def _sr_own(m: str, inner: list[str], spacing: bool = True) -> list[str]:
     entry's datacontext on a child of the guard (gotcha #29), holding inner."""
     return (["flowcontainer = {",
              "\tusing = te_own_country_only",
-             "\tparentanchor = hcenter",
+             # no anchor: it flows under the overview as that grows (gotcha #52, #2040)
+             "\tminimumsize = { 520 -1 }",
              "\tdirection = vertical",
              "\tignoreinvisible = yes",
              "",
@@ -805,6 +806,9 @@ def _milestone(m: str) -> list[str]:
     own = _sr_own(m, status + [SR_EFFECTS] + SR_OPEN_JOURNAL)
     return ([f"### {m}",
              "te_system_tab_frame = {",
+             # no anchor: the frames stack, and one that grows moves the next down
+             # (gotcha #52, #2040); each is as wide as its header
+             '\tblockoverride "tab_anchor" {}',
              '\tblockoverride "tab_country" {}',
              f'\tvisible = "[{shown(f"te_window_space_race_{m}_sgui", COUNTRY_ROOT)}]"',
              '\tblockoverride "tab_header" {',
