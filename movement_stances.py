@@ -595,6 +595,19 @@ def load_state(mod_path: str):
     return ModState(base, mod, vanilla_data=snap.data), snap.data
 
 
+def standing_report(merged: dict, vanilla: dict, carriers, seeded) -> dict:
+    """What `--standing` prints and /movement-stances/standing answers: the grievances
+    the mod makes worse than vanilla, then vanilla's own. `merged` and `vanilla` are
+    {entity type: data}."""
+    def run(data, carriers_, seeded_):
+        return standing_grievances(data.get("Political Movements") or {}, data.get("Ideologies") or {},
+                                   data.get("Laws") or {}, data.get("Technologies") or {}, carriers_, seeded_)
+    all_rows, base = run(merged, carriers, seeded), run(vanilla, frozenset(), frozenset())
+    return {"made_by_the_mod": new_grievances(all_rows, base),
+            "vanilla": [r for r in base["rows"] if r["verdict"] != "answered"],
+            "unknown_technologies": all_rows["unknown_technologies"]}
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     what = ap.add_mutually_exclusive_group(required=True)
@@ -621,16 +634,8 @@ def main(argv=None) -> int:
     if args.movements:
         out = movement_catalog(movements, ideologies)
     elif args.standing:
-        def run(data, carriers_, seeded):
-            return standing_grievances(data.get("Political Movements") or {}, data.get("Ideologies") or {},
-                                       data.get("Laws") or {}, data.get("Technologies") or {},
-                                       carriers_, seeded)
-        merged = run({et: ms.get_data(et) or {} for et in ENTITY_TYPES}, carriers,
-                     history_seeded_laws(args.mod_path))
-        base = run(vanilla, frozenset(), frozenset())
-        out = {"made_by_the_mod": new_grievances(merged, base),
-               "vanilla": [r for r in base["rows"] if r["verdict"] != "answered"],
-               "unknown_technologies": merged["unknown_technologies"]}
+        out = standing_report({et: ms.get_data(et) or {} for et in ENTITY_TYPES}, vanilla, carriers,
+                              history_seeded_laws(args.mod_path))
     elif args.gaps:
         out = stance_gaps(movements, ideologies, laws, carriers,
                           set(vanilla.get("Law Groups") or {}))
