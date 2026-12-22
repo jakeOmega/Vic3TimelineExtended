@@ -1,0 +1,161 @@
+"""The custom religion's founding: its pages, its teardown and its one refresh site.
+
+docs/systems/journal_entry_systems.md § "Create New Religion". No game install needed.
+"""
+import os
+import re
+import unittest
+
+REPO = os.path.dirname(os.path.abspath(__file__))
+
+
+def _read(*parts):
+    with open(os.path.join(REPO, "common", *parts), encoding="utf-8-sig") as fh:
+        return re.sub(r"#[^\n]*", "", fh.read())
+
+
+def _block(text, name):
+    """The top-level definition `name = { ... }`."""
+    found = re.search(rf"^{re.escape(name)} = \{{.*?^\}}", text, re.M | re.S)
+    if not found:
+        raise AssertionError(f"{name} is not defined")
+    return found.group(0)
+
+
+EFFECTS = _read("scripted_effects", "te_custom_religion_effects.txt")
+VALUES = _read("script_values", "te_custom_religion_values.txt")
+MODIFIERS = _read("static_modifiers", "te_custom_religion_modifiers.txt")
+PICKS = _read("scripted_buttons", "timeline_extended_scripted_buttons.txt")
+BUTTONS = _read("scripted_buttons", "te_custom_religion_buttons.txt")
+ENTRY = _block(_read("journal_entries", "timeline_extended_journal_entries.txt"),
+               "je_create_new_religion")
+COMMITS = re.findall(
+    r"te_cr_commit_doctrine = \{ D = (\w+) LIKE = (\w+) HATE = (\w+) MV = (\w+) "
+    r"FAV = (\d) A1 = (\d) A2 = (\d) A3 = (\d) \}", EFFECTS)
+RECORDED = set(re.findall(r"te_cr_record_ideology = \{ I = (\w+) \}", EFFECTS))
+
+
+class DoctrineTests(unittest.TestCase):
+    def test_every_doctrine_button_is_committed_once(self):
+        offered = set(re.findall(r"^select_ideology_(\w+) = ", PICKS, re.M))
+        self.assertEqual(len(offered), 24)
+        self.assertEqual(sorted(offered), sorted(c[0] for c in COMMITS))
+
+    def test_the_buttons_preview_the_fit_the_commitment_books(self):
+        for d, _like, _hate, _mv, fav, *awkward in COMMITS:
+            with self.subTest(doctrine=d):
+                button = _block(PICKS, f"select_ideology_{d}")
+                self.assertIn(f"TE_CR_DOCTRINE_{d.upper()}_TT", button)
+                self.assertEqual("TE_CR_DOCTRINE_FAVORED_TT" in button, fav != "0")
+                if fav != "0":
+                    self.assertIn(f"te_cr_origin_is = {{ N = {fav} }}", button)
+                self.assertEqual("TE_CR_DOCTRINE_AWKWARD_TT" in button, awkward[0] != "0")
+                if awkward[0] != "0":
+                    self.assertIn("A1 = {} A2 = {} A3 = {}".format(*awkward), button)
+
+    def test_the_tooltip_names_the_groups_the_commitment_books(self):
+        loc = {}
+        folder = os.path.join(REPO, "localization", "english")
+        for name in os.listdir(folder):
+            if name.endswith(".yml"):
+                with open(os.path.join(folder, name), encoding="utf-8-sig") as fh:
+                    loc.update(re.findall(r'^ (TE_CR_DOCTRINE_\w+):\d* "(.*)"$', fh.read(), re.M))
+        for d, like, hate, mv, *_ in COMMITS:
+            with self.subTest(doctrine=d):
+                text = loc[f"TE_CR_DOCTRINE_{d.upper()}_TT"]
+                self.assertRegex(text, rf"ig_{like}'.*?#G \+2#!.*ig_{hate}'.*?#R -2#!")
+                self.assertIn(f"$movement_{mv}$", text)
+
+    def test_every_awkward_doctrine_can_be_eased_by_a_council(self):
+        awkward = {(c[0], c[2]) for c in COMMITS if c[5] != "0"}
+        eased = set(re.findall(r"te_cr_ease_doctrine = \{ D = (\w+) HATE = (\w+) \}", EFFECTS))
+        self.assertEqual(awkward, eased)
+
+    def test_every_group_and_movement_is_declared_and_cleared(self):
+        clear = _block(EFFECTS, "te_cr_clear_commitment")
+        groups = {c[1] for c in COMMITS} | {c[2] for c in COMMITS}
+        movements = {c[3] for c in COMMITS}
+        pairs = [(f"te_cr_view_{g}", f"te_cr_ap_{g}") for g in groups]
+        pairs += [(f"te_cr_cause_{m}", f"te_cr_mv_{m}") for m in movements]
+        for modifier, var in pairs:
+            with self.subTest(modifier=modifier):
+                self.assertIn(f"modifier = {modifier}\n", ENTRY)
+                self.assertIn(f"add = var:{var}\n", ENTRY)
+                self.assertRegex(MODIFIERS, rf"(?m)^{modifier} = ")
+                self.assertIn(f"remove_variable = {var}\n", clear)
+        for d, *_rest in COMMITS:
+            if _rest[4] != "0":
+                self.assertIn(f"remove_variable = te_cr_awk_{d}\n", clear)
+
+
+class PageTests(unittest.TestCase):
+    def test_every_page_has_a_status_line(self):
+        pages = set(re.findall(r"name = current_stage value = (\d)", EFFECTS + PICKS + BUTTONS + ENTRY))
+        self.assertEqual(pages, set("1234567"))
+        for page in pages:
+            self.assertIn(f"desc = je_create_new_religion_status_{page}\n", ENTRY)
+
+    def test_every_founding_button_is_on_the_entry(self):
+        for name in re.findall(r"^(te_cr_\w+) = ", BUTTONS, re.M):
+            self.assertIn(f"scripted_button = {name}\n", ENTRY)
+
+    def test_the_founding_clears_what_it_holds_when_it_ends(self):
+        outcomes = ENTRY.split("\toutcome = {")[1:]
+        self.assertEqual(len(outcomes), 4)
+        for outcome in outcomes:
+            self.assertIn("te_cr_clear_commitment = yes", outcome)
+            self.assertIn("te_cr_refresh_standing = yes", outcome)
+
+
+class ConversionTests(unittest.TestCase):
+    def test_the_ladder_rounds_to_the_nearest_step(self):
+        ladder = _block(EFFECTS, "te_cr_settle_month")
+        shares = [float(s) for s in re.findall(r"SHARE = ([\d.]+)", ladder)]
+        lines = [float(s) for s in re.findall(r"te_cr_step < ([\d.]+)", ladder)]
+        self.assertEqual(len(shares), len(lines) + 1)
+        month = _block(VALUES, "te_cr_convert_month")
+        low, high = (float(re.search(rf"\t{k} = ([\d.]+)", month).group(1)) for k in ("min", "max"))
+        self.assertAlmostEqual(shares[0] * 100, low * 3)
+        self.assertAlmostEqual(shares[-1] * 100, high * 3)
+        for line, below, above in zip(lines, shares, shares[1:]):
+            self.assertAlmostEqual(line, (below + above) * 50)
+
+
+class DevoutTests(unittest.TestCase):
+    def test_what_is_recorded_is_restored_kept_and_put_forward(self):
+        restored = set(re.findall(r"te_cr_restore_ideology = \{ I = (\w+) \}", EFFECTS))
+        kept = set(re.findall(r"te_cr_keep_ideology = \{ I = (\w+) \}", PICKS))
+        forward = set(re.findall(r"te_cr_mark_kept = \{ I = (\w+) \}", EFFECTS))
+        self.assertTrue(RECORDED)
+        self.assertEqual(RECORDED, restored)
+        self.assertEqual(RECORDED, kept)
+        self.assertEqual(RECORDED, forward)
+        for name in RECORDED:
+            self.assertIn(f"desc = te_cr_rate_keeps_{name}\n", ENTRY)
+
+    def test_the_ideologies_are_recorded_before_they_go(self):
+        button = _block(PICKS, "create_new_religion")
+        self.assertLess(button.index("te_cr_record_devout = yes"),
+                        button.index("remove_all_ideologies = yes"))
+        self.assertLess(button.index("remove_all_ideologies = yes"),
+                        button.index("te_cr_keep_ideology = "))
+
+
+class StandingTests(unittest.TestCase):
+    def test_the_lasting_modifiers_have_one_refresh_site(self):
+        refresh = _block(EFFECTS, "te_cr_refresh_standing")
+        for name in ("te_cr_revelation", "te_cr_national_church",
+                     "te_cr_plural_settlement", "te_cr_peoples_church"):
+            with self.subTest(modifier=name):
+                self.assertEqual(refresh.count(f"add_modifier = {{ name = {name} }}"), 1)
+                self.assertEqual(refresh.count(f"remove_modifier = {name}\n"), 1)
+                elsewhere = EFFECTS.replace(refresh, "")
+                self.assertNotIn(f"name = {name} }}", elsewhere)
+
+    def test_a_civil_wars_winner_gets_them_back(self):
+        won = _read("on_actions", "te_civil_war_on_actions.txt")
+        self.assertIn("te_cr_refresh_standing = yes", _block(won, "te_civil_war_on_won"))
+
+
+if __name__ == "__main__":
+    unittest.main()

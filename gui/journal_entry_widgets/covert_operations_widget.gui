@@ -75,8 +75,8 @@
 ###   this pass added there read the container and GetPlayer, never
 ###   JournalEntry.
 ### * Target country names go through the stored capital state
-###   (`iw_target_capital`), because Var().GetCountry.GetName renders blank in
-###   this mod — docs/guides/gui_modding_guide.md gotcha #11.
+###   (`iw_target_capital`), which the rows' datacontexts need too
+###   (docs/guides/gui_modding_guide.md gotchas #11 and #15).
 ### * All three roots, and the composers they wrap, are gated on
 ###   [JournalEntry.IsActive]: the entry has is_shown_when_inactive, so without
 ###   the gate every display read would run for countries that have none of

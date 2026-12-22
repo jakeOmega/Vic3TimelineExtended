@@ -438,7 +438,7 @@ Editing rules:
 - Never compare a game number against a literal in the `.gui`. The phase lines read `iw_phase` (1/2/3) and `iw_phase_months_left`, written by `covert_op_refresh_phase`; the 6- and 12-month thresholds are the named values `covert_op_phase_2_month` / `covert_op_phase_3_month`, which `covert_op_is_established` / `covert_op_is_fully_operational` and the refresh test and the loc prints.
 - Anything the widget needs to know but cannot ask goes through an `is_shown`-only scripted GUI: `covert_ops_dormant_sgui`, `covert_funding_ready_sgui`, `covert_last_exposed_known_sgui`, `covert_ops_phase_ready_sgui`, `covert_ops_priority_ready_sgui`.
 - Panel numbers come from `MakeScope.ScriptValue`; `GetModifier.GetValueWithBreakdownFor` is for tooltips only, so if that chain fails in-game the panel still reads correctly and only the hover is lost.
-- Target country names go through the stored capital state (`iw_target_capital`, refreshed monthly inside `covert_op_refresh_detection`) because `Var().GetCountry.GetName` renders blank in this mod (`gui_modding_guide.md` gotcha #11). The last-exposed attacker is stored as the **country** instead and named by navigating into it in script, so an annexed attacker degrades to an anonymous line.
+- Target country names go through the stored capital state (`iw_target_capital`, refreshed monthly inside `covert_op_refresh_detection`) from when `Var().GetCountry.GetName` was thought to draw blank; it does draw (`gui_modding_guide.md` gotcha #11), and the state still works. The last-exposed attacker is stored as the **country** instead and named by navigating into it in script, so an annexed attacker degrades to an anonymous line.
 - A tooltip inside an operation or network row renders with the row's `ScriptContainer` only (`gui_modding_guide.md` gotcha #24), so the tooltips the style-guide pass added there read the container and `GetPlayer.MakeScope`, never `JournalEntry`.
 - All three roots, and the overview and composers they wrap, are gated on `[JournalEntry.IsActive]`: the entry has `is_shown_when_inactive`, so without the gate every display read would run for countries that have none of these variables (gotcha #14).
 
@@ -1028,7 +1028,7 @@ Two display-only siblings share the same `op` contract: `un_chamber_propose_row_
 - **Veto confirmation.** A scripted GUI's `confirm_title` / `confirm_text` are documented in `game/common/scripted_guis/scripted_guis.md` but used nowhere in vanilla, so there is no syntax to copy and no way to test one without running the game. The veto is armed instead, out of the `GetVariableSystem` state this widget already uses for its expanders: **Veto…** arms `un_chamber_veto_armed`, **Confirm the Veto** executes and disarms, **Think Again** disarms. The flag is client-side and never saved; it can survive a panel close, so an armed veto shows **Confirm the Veto** when the card is reopened.
 - **One implementation per proposal.** The six original member-initiated topics' `visible` / `possible` / `effect` moved out of `common/scripted_buttons/un_buttons.txt` into `un_propose_<key>_available` / `_possible` (`common/scripted_triggers/un_propose_triggers.txt`) and `un_propose_<key>_effect` (`common/scripted_effects/un_propose_effects.txt`). The buttons keep `name`, `desc`, `ai_chance` and a `visible` that calls `_available` behind cheap gates (below). The propose buttons are the AI's only proposal path. Since the 2026-10-27 audit (UN-9) they carry `is_ai = yes` like every other button on the entry, the mechanism Banking proved; a human tables from the General Assembly's Propose rows, which ask the same triggers. Each button's `visible` asks its `possible`'s cheap gates (`un_propose_ai_floor_open` and the topic's own: cooldown, influence, charter level, rank; charter reform and sanctions ask the rank first) before the case scan in `_available` (2026-11-12): the scans cost up to 3 ms a call in a 1931 game, and the gates refuse nearly every tabling. `test_un_propose_ai_gates.py` fails when a `visible` asks a gate its `possible` does not, which would stop the AI tabling something it may.
 - **Target preview.** Rows for the five topics that name a country call the proposal's own selector (`un_propose_condemn_select_target`, `..._sanctions_...`, `..._expulsion_...`, `..._refugee_...`, `un_mandate_select_case`), which leaves the pick in a temporary scope; the proposal promotes the same scope to `scope:un_vote_target`. Preview and proposal are the same line of script, so they cannot name different countries. Condemnation and sanctions picked with `random_country`, which cannot be previewed — a row promising one rival while the motion censures another would be worse than no preview. Both selectors now branch on `is_ai`: a **human** proposer gets the highest-ranked eligible rival, as the expulsion button always has, so the preview is honest; the **AI keeps its `random_country` pick** over the identical eligibility pool. Nothing the AI does changed.
-- **No target picker.** The player takes the automatic pick; it cannot choose among eligible targets. A datamodel of countries would need `Scope.GetCountry` on the items of a `GetList` datamodel — a chain with no vanilla GUI usage at all (vanilla's single `GetList` datamodel, `ep2_japan_widgets.gui:527`, holds characters and reads `Scope.GetCharacter`), and `Var(...).GetCountry.GetName` is already recorded as rendering blank in this mod. Cycling an index is no better: `ordered_country` with a script-value `position` has no vanilla precedent either. Building the list would also mean writing gameplay variables for a UI concern and refreshing them from a pulse. Previewing the automatic pick was taken as the conservative option; a picker is a follow-up if the chain is ever confirmed in-game.
+- **No target picker.** The player takes the automatic pick; it cannot choose among eligible targets. A datamodel of countries would need `Scope.GetCountry` on the items of a `GetList` datamodel — a chain with no vanilla GUI usage at all (vanilla's single `GetList` datamodel, `ep2_japan_widgets.gui:527`, holds characters and reads `Scope.GetCharacter`) and nobody has seen drawn (`Var(...).GetCountry.GetName` works in loc, which doesn't settle it: `gui_modding_guide.md` gotchas #11 and #15). Cycling an index is no better: `ordered_country` with a script-value `position` has no vanilla precedent either. Building the list would also mean writing gameplay variables for a UI concern and refreshing them from a pulse. Previewing the automatic pick was taken as the conservative option; a picker is a follow-up if the chain is ever confirmed in-game.
 - **Why the proposal list is thirty-five GUI rows and not one script-built block.** Tooltip generation prints a scope's own `custom_tooltip` lines before the lines its nested country-scope blocks produce (found in the first play test — it is why `un_chamber_ballot_lines` now makes every entry self-describing instead of putting a header above each side). Structure that has to interleave therefore cannot come from ordering inside one effect. Each row is its own widget with its own `ExecuteTooltip` call, so its topic, rule, target preview and status stay together whatever the renderer does with order. The target-preview lines print at country scope rather than inside a country block. Like `je_un_chamber_proposer` / `_target` / `_vetoer`, they print the name with `GetName` alone, which already carries the flag; an explicit `GetFlagTextIcon` doubled it in game (`gui_modding_guide.md` gotcha 19).
 - **Which topics are proposable.** All thirty-five, listed above (charter reform joined in phase 2; the docket also offers it through `un_events.6`, under the same gates; the nine phase 7 decisions, requests and institutions at ops 20-28 wait for their charter reform, if any, and the row says which; the petition to lift sanctions at op 30 needs none, and only a member under sanctions has a case). The eighteen conventions (ops 7-19, 29 and 31-34: human rights, ICC, NPT, climate, pandemic, refugee, heritage, decolonization, space, law of the sea, — since 2026-09-26 — the physical protection of nuclear material, offered only once warheads have gone missing, and since phase 7 cultural diversity and the prohibition of nuclear weapons, each after its charter reform, the Single Convention on Narcotic Drugs once a member researches antibiotic mass production, and the Global Commons' Antarctic Treaty, once a country runs an Antarctic research station, and anti-satellite moratorium, once a destructive strike has been made, and the Convention on the Settlement of Outer Space, under Full Colonies once someone holds a colony) became proposable later; before that they reached the floor only when the docket offered them to a delegation (redesign phase 4, `un_docket_effects.txt`) through their proposer events in `events/un_events.txt`, and the chamber listed them under "Raised as Assembly business" with no control. The docket still offers them, a human delegation first, and each row says when.
 - **The conventions share their gates and their terms with the docket.** Each has `un_propose_<key>_in_force` (its agency founded, or for decolonization its regime standing — the row says "in force" and the button stays disabled), `un_propose_<key>_qualifies` (the per-country conditions: technology, rank, not already a party, no recent refusal) and the docket's own `un_docket_topic_open_<key>` (not in force, not on cooldown, the authority threshold). `un_docket_may_propose_<key>` is now `un_docket_can_be_offered` plus `_qualifies`, so the docket and the chamber ask the same questions, and the docket's clauses carry the tooltips the Propose button shows. What tabling does — the IG reactions and the vote — is `un_propose_<key>_table`, which the proposer event's first option calls too. The ICC waits for the Declaration of Human Rights on our own motion, as the docket's Assembly business does. The refugee resolution names the country the displaced flee; its selector (`un_propose_refugee_select_target`) is shared with `un_events.18`'s `immediate` and previewed in the row, deterministic for a human and random for the AI, as condemnation's is.
@@ -1682,42 +1682,42 @@ Models failed state mechanics. When a country's average standard of living drops
 
 ## Create New Religion (`je_create_new_religion`)
 
-**File:** `common/journal_entries/timeline_extended_journal_entries.txt`
+**Files:** the entry in `common/journal_entries/timeline_extended_journal_entries.txt`; its logic in `te_custom_religion_*.txt` (scripted effects, triggers, values, buttons, static modifiers, on-actions, the bar) and `events/te_custom_religion_events.txt`; the pick buttons, Back, Next and the proclamation in `common/scripted_buttons/timeline_extended_scripted_buttons.txt`.
 **Group:** `je_group_internal_affairs`
 
 ### Purpose
-Player-only journal entry providing a multi-stage wizard for creating a custom religion with chosen ideologies, traits, name, and religious group.
+Players only, behind the Custom Religion Allowed rule. A founding of 10 to 20 years: an origin, preaching, the break with the old church, and a settlement that ends one of three ways (owner, 2026-12-22).
 
-### Key Mechanics
-- **Player-only:** `is_ai = no`
-- **Trigger:** No custom religions exist yet + custom religions game rule enabled
-- **Multi-stage UI:** Navigated via `custom_religion_back` / `custom_religion_next` buttons
-- **Completion:** `country_has_any_custom_religion = yes`
+### Pages (`current_stage`)
+| Page | Order | What happens |
+|---|---|---|
+| 5 | 1st | Origin (`te_cr_origin`: 1 ruler, 2 prophet, 3 popular movement, 4 reform, 5 learned society) |
+| 4 | 2nd | Tradition. A reform (4) can keep only the old faith's |
+| 1 | 3rd | Three doctrines, then **Commit**. Nothing before it costs anything, and Back is free |
+| 6 | 4th | Preaching: `te_cr_ready` (Readiness) grows monthly by `te_cr_preach_rate`, 1 to 8 |
+| 2, 3 | 5th | Traits and the name, from 50 Readiness. Preaching goes on behind them |
+| 7 | 6th | Settlement, from **Create New Religion** to an ending |
 
-### Variables
+Pages 1 to 4 keep the numbers the old four-step wizard gave them, so the pick buttons' gates didn't change.
+
+### Rules to keep
+- **Readiness is not a count of believers.** It measures how prepared the government is, and the bar and the status text say so. Believers are pops: `te_cr_following` is their share, counted once a month.
+- **The commitment's effects are scaling modifiers on the entry** (`te_cr_view_*` for interest groups, `te_cr_cause_*` for movements, and three for the origins), read from variables `te_cr_commit_doctrine` books. They end with the variables, through `te_cr_clear_commitment`. Never add or remove them by script.
+- **A doctrine's supporters, opponents, movement and origins sit in one row**, its `te_cr_commit_doctrine` call. The pick button's preview repeats the origins and `TE_CR_DOCTRINE_*_TT` the rest; `test_custom_religion_founding.py` compares them.
+- **What lasts goes through `te_cr_refresh_standing`** and nowhere else: the founder's authority, the national church, the plural settlement, the popular church's legitimacy. It runs at the break, at each ending, on a new ruler, yearly, and for a civil war's winner.
+- **`te_cr_result` ends the founding** (1 national church at 50% following, 2 plural settlement from 25%, 3 reconciliation). A concluded entry doesn't return, so a country founds one faith a game.
+- **Conversion runs quarterly on a ladder of literals** (`te_cr_settle_month`): `convert_population` is only known to take a literal, and it converts a share of those not yet in the faith.
+- **The Devout's old ideologies are recorded at the break** (`te_cr_had_*`) and given back on reconciliation, with the name and traits vanilla's `ig_devout` `on_enable` gives the old state religion. An ideology missing from `te_cr_record_devout` is lost, so add any new one the Devout can hold.
+
+### Other variables
 | Variable | Description |
 |----------|-------------|
-| `selected_idelogies` | Ideology selection bitmap |
-| `selected_traits` | Trait selection bitmap |
-| `selected_name` | Name variant index |
-| `selected_religion_group` | Religion group choice |
-| `current_stage` | UI stage (1-based) |
-
-### Buttons (76+)
-Organized by selection category:
-- **Economy ideology:** 6 variants (traditionalist, free market, socialist, social democratic, imperial cult, theocratic)
-- **Society ideology:** 6 variants
-- **Governance ideology:** 6 variants
-- **Outlook ideology:** 6 variants
-- **Loyalty traits:** 6 variants
-- **Happiness traits:** 6 variants
-- **Unhappiness traits:** 6 variants
-- **Name:** 32 variants (a through z, then aa through af), drawn through `custom_religion_custom_loc`
-- **Religion group:** 7 variants (christian, muslim, judaism, eastern, animist, buddhist, custom)
-- **Navigation:** back, next
-- **Submit:** `create_new_religion`
-
-Each category uses select/deselect toggle pairs.
+| `selected_idelogies`, `selected_traits`, `selected_name`, `selected_religion_group` | How many picks each page holds |
+| `custom_religion_*_selected` | One flag a pick |
+| `te_cr_old_faith` | The state religion when preaching began |
+| `te_cr_founder` (on the ruler), `te_cr_prophet` (on the character) | Who began the faith |
+| `te_cr_fit`, `te_cr_awkward`, `te_cr_awk_*` | How the doctrines suit the origin; a council spends 10 Readiness to ease one |
+| `te_cr_keep_*` | The ideology the clergy put forward for a reform to keep |
 
 ---
 

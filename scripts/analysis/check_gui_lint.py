@@ -37,6 +37,11 @@ ERROR (exit 1):
     or GetPlayer.GetCustom): the game logs "New data types does not contain a
     'Country' data context" at every draw (a WARN for one already on --base;
     test_check_gui_lint.py checks every English loc value)
+  - a tooltip's key, or a key SelectLocalization picks for a text, in an item
+    of a script list (datamodel = "[...GetList('x')]") that reads a data
+    context the item does not set (Country., State., JournalEntry.): the same
+    four log lines a draw. Every .gui is read, whatever files are named; the
+    rules are in gui_item_context.py (test_check_gui_lint.py, over the mod)
 WARN:
   - "unproven": a widget type, property, blockoverride name, data function,
     .Method or texture path that no .gui on --base uses and no .gui here
@@ -57,8 +62,12 @@ import os
 import re
 import subprocess
 import sys
+from pathlib import Path
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path[:0] = [os.path.dirname(os.path.dirname(HERE)), HERE]
+import gui_item_context  # noqa: E402
+import gui_tree  # noqa: E402
 from gui_reference_audit import defined_names  # noqa: E402
 
 IDENT_BRACE = re.compile(r"\b([A-Za-z_]\w*)\s*=\s*\{")
@@ -796,6 +805,16 @@ class Linter:
             sev = "ERROR" if key in self.added_loc_keys else "WARN"
             self.report(sev, "loc", 0, custom_loc_context_message(key, entry, root, types))
 
+    def lint_item_context(self):
+        """Tooltips and picked text in a script list's item that read data the item does not have, over the whole
+        checkout: a loc edit breaks one as easily as a .gui edit does."""
+        trees = {p.replace(os.sep, "/"): gui_tree.parse_file(Path(self._path(p)))
+                 for p in self._glob("gui/**/*.gui")}
+        checker = gui_item_context.ItemContexts(trees, self.mod_loc, loc_roots, loc_args, bracket_exprs)
+        for f in checker.run():
+            self.report("ERROR", f.path, f.line, gui_item_context.message(f))
+        return checker
+
     def lint_added_loc(self):
         # te_unused holds keys nothing renders; organize_loc moving a key there
         # is not an added value.
@@ -855,6 +874,7 @@ def main(argv=None):
         linter.lint_file(f)
     linter.lint_added_loc()
     linter.lint_custom_loc()
+    linter.lint_item_context()
     for sev, path, line, msg in linter.findings:
         print(f"{sev} {path}:{line}: {msg}")
     errors = sum(1 for f in linter.findings if f[0] == "ERROR")
