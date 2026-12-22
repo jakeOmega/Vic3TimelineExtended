@@ -1523,7 +1523,7 @@ class BackstopSumsTest(unittest.TestCase):
     # Each term of te_mon_arr_recipient_value -> what draws it: a row's display
     # value, or the list of a row per partner.
     RECEIVED = {"te_mon_swap_premium_cut": "GetList('te_mon_bs_swap_from')",
-                "te_mon_lolr_relief": "GetList('te_mon_bs_lolr_from')",
+                "te_mon_lolr_treaty_relief": "GetList('te_mon_bs_lolr_from')",
                 "te_mon_union_recipient_value": "te_mon_bs_union_received_display",
                 "te_cred_guarantee_relief": "te_mon_bs_cred_received_display"}
 
