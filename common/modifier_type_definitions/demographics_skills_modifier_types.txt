@@ -191,3 +191,12 @@ country_immigrant_family_add = {
 	decimals = 0
 	script_only = yes
 }
+# How readily a country takes in refugees, on a base of 100% (te_demog_refugee_intake, read once a year; script-only). On the
+# migration laws, the Migration Controls and Ministry of Refugee Affairs institutions, the UN refugee convention's modifiers
+# and the climate-refugee event's (owner, 2026-12-22: the refugee design).
+country_refugee_intake_mult = {
+	color = good
+	percent = yes
+	decimals = 0
+	script_only = yes
+}

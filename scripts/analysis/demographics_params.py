@@ -1014,7 +1014,8 @@ LABOUR_FLOOR = 0.1
 # every state of the country, and arrivals took the trouble of the state they came to.
 CRISIS_TURMOIL_MIN = 0.15         # turmoil below it makes no refugees (vanilla's MASS_MIGRATION_ORIGIN_MIN_TURMOIL)
 CRISIS_OCCUPIED = 0.3             # at war, x the share of the country the enemy holds
-CRISIS_FAMINE = 0.6               # a famine in the state
+CRISIS_FAMINE = 0.6               # a famine in the state, or CRISIS_SEVERE_MIN of its people severely starving
+CRISIS_SEVERE_MIN = 0.05
 # ---- The residual's booking keeps the structure plausible (migrant booking, 2026-10-12) ---------------------------
 # docs/testing/demographics-migrant-booking-2026-10-12.md. The residual is the engine's own migration (its per-state
 # weekly statistics agree with it, in starving states too), and the engine moves whole pops, which have no age or sex:

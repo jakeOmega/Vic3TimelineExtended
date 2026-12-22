@@ -794,6 +794,8 @@ class _Engine:
             return self.trigger_fixtures["is_homeland_of_country_cultures"]
         if key == "has_local_variable":
             return arg in self.locals
+        if key == "has_global_variable":
+            return f"global_var:{arg}" in self.fixtures
         if key == "has_modifier":
             return arg in self.modifiers
         if key == "has_decree":

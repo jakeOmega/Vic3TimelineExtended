@@ -78,7 +78,7 @@ class TestNames(unittest.TestCase):
         types = set(json.loads((VANILLA / "modifier_types.json").read_text(encoding="utf-8")))
         named = set(re.findall(r"modifier:(\w+)", VALUES.read_text(encoding="utf-8-sig")))
         self.assertGreater(len(named), 30)
-        types |= _mod_names("modifier_type_definitions", r"^(country_(?:em|m)igrant_skill_mult) = \{")
+        types |= _mod_names("modifier_type_definitions", r"^(country_(?:(?:em|m)igrant_skill|refugee_intake)_mult) = \{")
         self.assertEqual(sorted(named - types), [])
 
     def test_no_calendar(self):
@@ -294,7 +294,8 @@ class TestModifierTypes(unittest.TestCase):
         named = set(re.findall(r"(?m)^(\w+) = \{", self.TYPES.read_text(encoding="utf-8-sig")))
         read = {f"state_skill_{a}_training_mult" for a in SKILLS} | {f"state_skill_need_{p}_add" for p in PROFESSIONS} \
             | {f"state_skill_level_{p}_mult" for p in PROFESSIONS} \
-            | {"country_migrant_skill_mult", "country_emigrant_skill_mult", "country_immigrant_family_add"}
+            | {"country_migrant_skill_mult", "country_emigrant_skill_mult", "country_immigrant_family_add",
+               "country_refugee_intake_mult"}
         self.assertEqual(named, read)
         text = EFFECTS.read_text(encoding="utf-8-sig")
         self.assertIn("modifier:state_skill_$A$_training_mult", text)

@@ -204,6 +204,7 @@ institution_ministry_of_refugee_affairs = {
 		country_mass_migration_attraction_mult = 0.1
 		country_loyalism_increases_full_acceptance_mult = -0.05
 		state_assimilation_mult = -0.05
+		country_refugee_intake_mult = 0.1	# the census
 	}
 }
 
@@ -332,6 +333,7 @@ institution_migration_controls = {
 		country_mass_migration_attraction_mult = -0.1
 		country_migration_restrictiveness_add = 10
 		country_migrant_skill_mult = 0.02	# the census: literacy tests at the border (owner, 2026-12-21)
+		country_refugee_intake_mult = -0.05	# the census
 		country_leverage_resistance_mult = 0.05
 	}
 }

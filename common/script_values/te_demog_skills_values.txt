@@ -218,18 +218,35 @@ te_demog_sk_entry = {
 }
 
 # Country scope: how much more skilled its emigrants are than its people, and its immigrants than the world's migrants (1 is
-# the same).
+# the same). Refugees are neither chosen nor choose: of them a country's emigrants are no more skilled than its people but for
+# the laws that drive the trained out, and its immigrants bring what the world's migrants have whatever its own laws.
 te_demog_sk_leaver_extra = {
 	value = te_demog_k_sk_leaver
+	if = {
+		limit = { has_variable = te_dg_ref_out }
+		multiply = { value = 1 subtract = var:te_dg_ref_out }
+	}
 	add = modifier:country_emigrant_skill_mult
 	min = 0
 	max = te_demog_k_sk_leaver_max
 }
 te_demog_sk_arrival_draw = {
-	value = 1
-	add = modifier:country_migrant_skill_mult
+	value = modifier:country_migrant_skill_mult
+	if = {
+		limit = { has_variable = te_dg_ref_fgn }
+		multiply = { value = 1 subtract = var:te_dg_ref_fgn }
+	}
+	add = 1
 	min = 0.25
 	max = 2
+}
+
+# Country scope: how readily it takes refugees in, 1 being the average: its share of refugees among its immigrants against the
+# world's (te_dg_ref_fgn).
+te_demog_refugee_intake = {
+	value = 1
+	add = modifier:country_refugee_intake_mult
+	min = 0
 }
 
 # State scope: workers per migrant over workers per resident, from the last count's migrants (te_dg_mig_wk) and people: the
