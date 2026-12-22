@@ -66,7 +66,7 @@ class ConfidenceTerm(unittest.TestCase):
 
     def test_the_tooltip_prints_the_term_the_target_uses(self):
         loc = (ROOT / 'localization/english/te_miscellaneous_l_english.yml').read_text(encoding='utf-8-sig')
-        tip = re.search(r'^ banking_dash_mon_fx_tt:0 "(.*)"$', loc, re.M).group(1)
+        tip = re.search(r'^ banking_dash_mon_fx_tt:0 "(.*)"(?:\s*#[^"]*)?$', loc, re.M).group(1)
         self.assertIn("ScriptValue('te_mon_fx_term_confidence')", tip)
         self.assertNotIn("ScriptValue('te_mon_fx_term_inflation')", tip)
         # The why moved to How Banking Works, The Exchange Rate (GUI audit BNK-1).

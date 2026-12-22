@@ -44,7 +44,7 @@
 # listed the rules ran over the law's name and art. The rules are effect lines
 # in each restrictive law's on_enact (what the enactment preview shows, as
 # law_direct_democracy does for Collective Governance), and the hover on the
-# Fossil Transition section's law line repeats them (rt_law_effects). The
+# Fossil Transition section's law line gives them, shortened (rt_law_effects). The
 # concept [concept_fossil_transition] explains the whole.
 #
 # The AI's enactment weights live in common/script_values/resource_transition_values.txt.
