@@ -2,6 +2,8 @@
 # a custom religion" flow (the `select_*` / `create_custom_religion` buttons in `timeline_extended_scripted_buttons.txt`) and
 # the `country_has_any_custom_religion` trigger in `misc_triggers.txt`. Each
 # entry mirrors the closest vanilla heritage so pops/triggers behave coherently.
+# The icons are vanilla ones on loan until the next icon pass: `religion` in
+# scripts/image_pipeline/icon_prompts.py has a subject for each.
 custom_religion_christian = {
 	icon = "gfx/interface/icons/religion_icons/catholic.dds"
 	heritage = heritage_christian

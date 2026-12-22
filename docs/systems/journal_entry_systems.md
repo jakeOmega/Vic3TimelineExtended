@@ -1712,7 +1712,7 @@ Organized by selection category:
 - **Loyalty traits:** 6 variants
 - **Happiness traits:** 6 variants
 - **Unhappiness traits:** 6 variants
-- **Name:** 20 variants (a through t)
+- **Name:** 32 variants (a through z, then aa through af), drawn through `custom_religion_custom_loc`
 - **Religion group:** 7 variants (christian, muslim, judaism, eastern, animist, buddhist, custom)
 - **Navigation:** back, next
 - **Submit:** `create_new_religion`

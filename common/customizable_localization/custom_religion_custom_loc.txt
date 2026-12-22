@@ -88,6 +88,54 @@ custom_religion_custom_loc = {
 		trigger = { has_variable = custom_religion_name_t_selected }
 		localization_key = custom_religion_name_t
 	}
+	text = {
+		trigger = { has_variable = custom_religion_name_u_selected }
+		localization_key = custom_religion_name_u
+	}
+	text = {
+		trigger = { has_variable = custom_religion_name_v_selected }
+		localization_key = custom_religion_name_v
+	}
+	text = {
+		trigger = { has_variable = custom_religion_name_w_selected }
+		localization_key = custom_religion_name_w
+	}
+	text = {
+		trigger = { has_variable = custom_religion_name_x_selected }
+		localization_key = custom_religion_name_x
+	}
+	text = {
+		trigger = { has_variable = custom_religion_name_y_selected }
+		localization_key = custom_religion_name_y
+	}
+	text = {
+		trigger = { has_variable = custom_religion_name_z_selected }
+		localization_key = custom_religion_name_z
+	}
+	text = {
+		trigger = { has_variable = custom_religion_name_aa_selected }
+		localization_key = custom_religion_name_aa
+	}
+	text = {
+		trigger = { has_variable = custom_religion_name_ab_selected }
+		localization_key = custom_religion_name_ab
+	}
+	text = {
+		trigger = { has_variable = custom_religion_name_ac_selected }
+		localization_key = custom_religion_name_ac
+	}
+	text = {
+		trigger = { has_variable = custom_religion_name_ad_selected }
+		localization_key = custom_religion_name_ad
+	}
+	text = {
+		trigger = { has_variable = custom_religion_name_ae_selected }
+		localization_key = custom_religion_name_ae
+	}
+	text = {
+		trigger = { has_variable = custom_religion_name_af_selected }
+		localization_key = custom_religion_name_af
+	}
 	# A player country that founded none, looking at someone else's.
 	text = {
 		trigger = { always = yes }
