@@ -993,6 +993,15 @@ select_ideology_traditionalist_economy = {
 	}
 
 	effect = {
+		custom_tooltip = TE_CR_DOCTRINE_TRADITIONALIST_ECONOMY_TT
+		if = {
+			limit = { te_cr_origin_is = { N = 4 } }
+			custom_tooltip = TE_CR_DOCTRINE_FAVORED_TT
+		}
+		if = {
+			limit = { te_cr_origin_is_one_of = { A1 = 5 A2 = 0 A3 = 0 } }
+			custom_tooltip = TE_CR_DOCTRINE_AWKWARD_TT
+		}
 		hidden_effect = {
 			set_variable = {
 				name = custom_religion_ideology_traditionalist_economy_selected
@@ -1068,6 +1077,7 @@ select_ideology_free_market_economy = {
 	}
 
 	effect = {
+		custom_tooltip = TE_CR_DOCTRINE_FREE_MARKET_ECONOMY_TT
 		hidden_effect = {
 			set_variable = {
 				name = custom_religion_ideology_free_market_economy_selected
@@ -1143,6 +1153,11 @@ select_ideology_socialist_economy = {
 	}
 
 	effect = {
+		custom_tooltip = TE_CR_DOCTRINE_SOCIALIST_ECONOMY_TT
+		if = {
+			limit = { te_cr_origin_is_one_of = { A1 = 4 A2 = 0 A3 = 0 } }
+			custom_tooltip = TE_CR_DOCTRINE_AWKWARD_TT
+		}
 		hidden_effect = {
 			set_variable = {
 				name = custom_religion_ideology_socialist_economy_selected
@@ -1218,6 +1233,11 @@ select_ideology_social_democratic_economy = {
 	}
 
 	effect = {
+		custom_tooltip = TE_CR_DOCTRINE_SOCIAL_DEMOCRATIC_ECONOMY_TT
+		if = {
+			limit = { te_cr_origin_is = { N = 3 } }
+			custom_tooltip = TE_CR_DOCTRINE_FAVORED_TT
+		}
 		hidden_effect = {
 			set_variable = {
 				name = custom_religion_ideology_social_democratic_economy_selected
@@ -1293,6 +1313,15 @@ select_ideology_imperial_cult_economy = {
 	}
 
 	effect = {
+		custom_tooltip = TE_CR_DOCTRINE_IMPERIAL_CULT_ECONOMY_TT
+		if = {
+			limit = { te_cr_origin_is = { N = 1 } }
+			custom_tooltip = TE_CR_DOCTRINE_FAVORED_TT
+		}
+		if = {
+			limit = { te_cr_origin_is_one_of = { A1 = 3 A2 = 0 A3 = 0 } }
+			custom_tooltip = TE_CR_DOCTRINE_AWKWARD_TT
+		}
 		hidden_effect = {
 			set_variable = {
 				name = custom_religion_ideology_imperial_cult_economy_selected
@@ -1368,6 +1397,11 @@ select_ideology_theocratic_economy = {
 	}
 
 	effect = {
+		custom_tooltip = TE_CR_DOCTRINE_THEOCRATIC_ECONOMY_TT
+		if = {
+			limit = { te_cr_origin_is = { N = 2 } }
+			custom_tooltip = TE_CR_DOCTRINE_FAVORED_TT
+		}
 		hidden_effect = {
 			set_variable = {
 				name = custom_religion_ideology_theocratic_economy_selected
@@ -1443,6 +1477,15 @@ select_ideology_traditionalist_society = {
 	}
 
 	effect = {
+		custom_tooltip = TE_CR_DOCTRINE_TRADITIONALIST_SOCIETY_TT
+		if = {
+			limit = { te_cr_origin_is = { N = 4 } }
+			custom_tooltip = TE_CR_DOCTRINE_FAVORED_TT
+		}
+		if = {
+			limit = { te_cr_origin_is_one_of = { A1 = 5 A2 = 0 A3 = 0 } }
+			custom_tooltip = TE_CR_DOCTRINE_AWKWARD_TT
+		}
 		hidden_effect = {
 			set_variable = {
 				name = custom_religion_ideology_traditionalist_society_selected
@@ -1518,6 +1561,15 @@ select_ideology_inclusive_society = {
 	}
 
 	effect = {
+		custom_tooltip = TE_CR_DOCTRINE_INCLUSIVE_SOCIETY_TT
+		if = {
+			limit = { te_cr_origin_is = { N = 3 } }
+			custom_tooltip = TE_CR_DOCTRINE_FAVORED_TT
+		}
+		if = {
+			limit = { te_cr_origin_is_one_of = { A1 = 1 A2 = 0 A3 = 0 } }
+			custom_tooltip = TE_CR_DOCTRINE_AWKWARD_TT
+		}
 		hidden_effect = {
 			set_variable = {
 				name = custom_religion_ideology_inclusive_society_selected
@@ -1593,6 +1645,15 @@ select_ideology_totalitarian_society = {
 	}
 
 	effect = {
+		custom_tooltip = TE_CR_DOCTRINE_TOTALITARIAN_SOCIETY_TT
+		if = {
+			limit = { te_cr_origin_is = { N = 1 } }
+			custom_tooltip = TE_CR_DOCTRINE_FAVORED_TT
+		}
+		if = {
+			limit = { te_cr_origin_is_one_of = { A1 = 3 A2 = 0 A3 = 0 } }
+			custom_tooltip = TE_CR_DOCTRINE_AWKWARD_TT
+		}
 		hidden_effect = {
 			set_variable = {
 				name = custom_religion_ideology_totalitarian_society_selected
@@ -1668,6 +1729,11 @@ select_ideology_meritocratic_society = {
 	}
 
 	effect = {
+		custom_tooltip = TE_CR_DOCTRINE_MERITOCRATIC_SOCIETY_TT
+		if = {
+			limit = { te_cr_origin_is = { N = 5 } }
+			custom_tooltip = TE_CR_DOCTRINE_FAVORED_TT
+		}
 		hidden_effect = {
 			set_variable = {
 				name = custom_religion_ideology_meritocratic_society_selected
@@ -1743,6 +1809,15 @@ select_ideology_imperial_cult_society = {
 	}
 
 	effect = {
+		custom_tooltip = TE_CR_DOCTRINE_IMPERIAL_CULT_SOCIETY_TT
+		if = {
+			limit = { te_cr_origin_is = { N = 1 } }
+			custom_tooltip = TE_CR_DOCTRINE_FAVORED_TT
+		}
+		if = {
+			limit = { te_cr_origin_is_one_of = { A1 = 3 A2 = 0 A3 = 0 } }
+			custom_tooltip = TE_CR_DOCTRINE_AWKWARD_TT
+		}
 		hidden_effect = {
 			set_variable = {
 				name = custom_religion_ideology_imperial_cult_society_selected
@@ -1818,6 +1893,11 @@ select_ideology_theocratic_society = {
 	}
 
 	effect = {
+		custom_tooltip = TE_CR_DOCTRINE_THEOCRATIC_SOCIETY_TT
+		if = {
+			limit = { te_cr_origin_is = { N = 2 } }
+			custom_tooltip = TE_CR_DOCTRINE_FAVORED_TT
+		}
 		hidden_effect = {
 			set_variable = {
 				name = custom_religion_ideology_theocratic_society_selected
@@ -1893,6 +1973,15 @@ select_ideology_aristocratic_governance = {
 	}
 
 	effect = {
+		custom_tooltip = TE_CR_DOCTRINE_ARISTOCRATIC_GOVERNANCE_TT
+		if = {
+			limit = { te_cr_origin_is = { N = 1 } }
+			custom_tooltip = TE_CR_DOCTRINE_FAVORED_TT
+		}
+		if = {
+			limit = { te_cr_origin_is_one_of = { A1 = 3 A2 = 0 A3 = 0 } }
+			custom_tooltip = TE_CR_DOCTRINE_AWKWARD_TT
+		}
 		hidden_effect = {
 			set_variable = {
 				name = custom_religion_ideology_aristocratic_governance_selected
@@ -1968,6 +2057,15 @@ select_ideology_technocratic_governance = {
 	}
 
 	effect = {
+		custom_tooltip = TE_CR_DOCTRINE_TECHNOCRATIC_GOVERNANCE_TT
+		if = {
+			limit = { te_cr_origin_is = { N = 5 } }
+			custom_tooltip = TE_CR_DOCTRINE_FAVORED_TT
+		}
+		if = {
+			limit = { te_cr_origin_is_one_of = { A1 = 2 A2 = 0 A3 = 0 } }
+			custom_tooltip = TE_CR_DOCTRINE_AWKWARD_TT
+		}
 		hidden_effect = {
 			set_variable = {
 				name = custom_religion_ideology_technocratic_governance_selected
@@ -2043,6 +2141,15 @@ select_ideology_republican_governance = {
 	}
 
 	effect = {
+		custom_tooltip = TE_CR_DOCTRINE_REPUBLICAN_GOVERNANCE_TT
+		if = {
+			limit = { te_cr_origin_is = { N = 3 } }
+			custom_tooltip = TE_CR_DOCTRINE_FAVORED_TT
+		}
+		if = {
+			limit = { te_cr_origin_is_one_of = { A1 = 1 A2 = 0 A3 = 0 } }
+			custom_tooltip = TE_CR_DOCTRINE_AWKWARD_TT
+		}
 		hidden_effect = {
 			set_variable = {
 				name = custom_religion_ideology_republican_governance_selected
@@ -2118,6 +2225,11 @@ select_ideology_corporate_governance = {
 	}
 
 	effect = {
+		custom_tooltip = TE_CR_DOCTRINE_CORPORATE_GOVERNANCE_TT
+		if = {
+			limit = { te_cr_origin_is_one_of = { A1 = 2 A2 = 3 A3 = 4 } }
+			custom_tooltip = TE_CR_DOCTRINE_AWKWARD_TT
+		}
 		hidden_effect = {
 			set_variable = {
 				name = custom_religion_ideology_corporate_governance_selected
@@ -2193,6 +2305,15 @@ select_ideology_imperial_cult_governance = {
 	}
 
 	effect = {
+		custom_tooltip = TE_CR_DOCTRINE_IMPERIAL_CULT_GOVERNANCE_TT
+		if = {
+			limit = { te_cr_origin_is = { N = 1 } }
+			custom_tooltip = TE_CR_DOCTRINE_FAVORED_TT
+		}
+		if = {
+			limit = { te_cr_origin_is_one_of = { A1 = 3 A2 = 0 A3 = 0 } }
+			custom_tooltip = TE_CR_DOCTRINE_AWKWARD_TT
+		}
 		hidden_effect = {
 			set_variable = {
 				name = custom_religion_ideology_imperial_cult_governance_selected
@@ -2268,6 +2389,15 @@ select_ideology_theocratic_governance = {
 	}
 
 	effect = {
+		custom_tooltip = TE_CR_DOCTRINE_THEOCRATIC_GOVERNANCE_TT
+		if = {
+			limit = { te_cr_origin_is = { N = 2 } }
+			custom_tooltip = TE_CR_DOCTRINE_FAVORED_TT
+		}
+		if = {
+			limit = { te_cr_origin_is_one_of = { A1 = 5 A2 = 0 A3 = 0 } }
+			custom_tooltip = TE_CR_DOCTRINE_AWKWARD_TT
+		}
 		hidden_effect = {
 			set_variable = {
 				name = custom_religion_ideology_theocratic_governance_selected
@@ -2343,6 +2473,11 @@ select_ideology_pacifist_outlook = {
 	}
 
 	effect = {
+		custom_tooltip = TE_CR_DOCTRINE_PACIFIST_OUTLOOK_TT
+		if = {
+			limit = { te_cr_origin_is = { N = 3 } }
+			custom_tooltip = TE_CR_DOCTRINE_FAVORED_TT
+		}
 		hidden_effect = {
 			set_variable = {
 				name = custom_religion_ideology_pacifist_outlook_selected
@@ -2418,6 +2553,7 @@ select_ideology_militarist_outlook = {
 	}
 
 	effect = {
+		custom_tooltip = TE_CR_DOCTRINE_MILITARIST_OUTLOOK_TT
 		hidden_effect = {
 			set_variable = {
 				name = custom_religion_ideology_militarist_outlook_selected
@@ -2493,6 +2629,7 @@ select_ideology_isolationist_outlook = {
 	}
 
 	effect = {
+		custom_tooltip = TE_CR_DOCTRINE_ISOLATIONIST_OUTLOOK_TT
 		hidden_effect = {
 			set_variable = {
 				name = custom_religion_ideology_isolationist_outlook_selected
@@ -2568,6 +2705,7 @@ select_ideology_exploitative_outlook = {
 	}
 
 	effect = {
+		custom_tooltip = TE_CR_DOCTRINE_EXPLOITATIVE_OUTLOOK_TT
 		hidden_effect = {
 			set_variable = {
 				name = custom_religion_ideology_exploitative_outlook_selected
@@ -2643,6 +2781,7 @@ select_ideology_imperialist_outlook = {
 	}
 
 	effect = {
+		custom_tooltip = TE_CR_DOCTRINE_IMPERIALIST_OUTLOOK_TT
 		hidden_effect = {
 			set_variable = {
 				name = custom_religion_ideology_imperialist_outlook_selected
@@ -2718,6 +2857,11 @@ select_ideology_theocratic_outlook = {
 	}
 
 	effect = {
+		custom_tooltip = TE_CR_DOCTRINE_THEOCRATIC_OUTLOOK_TT
+		if = {
+			limit = { te_cr_origin_is = { N = 2 } }
+			custom_tooltip = TE_CR_DOCTRINE_FAVORED_TT
+		}
 		hidden_effect = {
 			set_variable = {
 				name = custom_religion_ideology_theocratic_outlook_selected
@@ -6373,6 +6517,10 @@ select_christian = {
 			text = CNR_REQ_TRADITION_ROOM_TT
 			var:selected_religion_group < 1
 		}
+		custom_tooltip = {
+			text = TE_CR_REQ_OLD_TRADITION_TT
+			te_cr_tradition_open = { T = christian }
+		}
 	}
 
 	effect = {
@@ -6437,6 +6585,10 @@ select_muslim = {
 		custom_tooltip = {
 			text = CNR_REQ_TRADITION_ROOM_TT
 			var:selected_religion_group < 1
+		}
+		custom_tooltip = {
+			text = TE_CR_REQ_OLD_TRADITION_TT
+			te_cr_tradition_open = { T = muslim }
 		}
 	}
 
@@ -6503,6 +6655,10 @@ select_judaism = {
 			text = CNR_REQ_TRADITION_ROOM_TT
 			var:selected_religion_group < 1
 		}
+		custom_tooltip = {
+			text = TE_CR_REQ_OLD_TRADITION_TT
+			te_cr_tradition_open = { T = jewish }
+		}
 	}
 
 	effect = {
@@ -6567,6 +6723,10 @@ select_eastern = {
 		custom_tooltip = {
 			text = CNR_REQ_TRADITION_ROOM_TT
 			var:selected_religion_group < 1
+		}
+		custom_tooltip = {
+			text = TE_CR_REQ_OLD_TRADITION_TT
+			te_cr_tradition_open = { T = eastern }
 		}
 	}
 
@@ -6633,6 +6793,10 @@ select_animist = {
 			text = CNR_REQ_TRADITION_ROOM_TT
 			var:selected_religion_group < 1
 		}
+		custom_tooltip = {
+			text = TE_CR_REQ_OLD_TRADITION_TT
+			te_cr_tradition_open = { T = animist }
+		}
 	}
 
 	effect = {
@@ -6697,6 +6861,10 @@ select_buddhist = {
 		custom_tooltip = {
 			text = CNR_REQ_TRADITION_ROOM_TT
 			var:selected_religion_group < 1
+		}
+		custom_tooltip = {
+			text = TE_CR_REQ_OLD_TRADITION_TT
+			te_cr_tradition_open = { T = buddhist }
 		}
 	}
 
@@ -6763,6 +6931,10 @@ select_custom = {
 			text = CNR_REQ_TRADITION_ROOM_TT
 			var:selected_religion_group < 1
 		}
+		custom_tooltip = {
+			text = TE_CR_REQ_OLD_TRADITION_TT
+			te_cr_tradition_open_custom = yes
+		}
 	}
 
 	effect = {
@@ -6815,7 +6987,12 @@ custom_religion_back = {
 	desc = "CUSTOM_RELIGION_BACK_DESC"
 
 	visible = {
-		var:current_stage > 1
+		OR = {
+			var:current_stage = 4
+			var:current_stage = 1
+			var:current_stage = 2
+			var:current_stage = 3
+		}
 	}
 
 	ai_chance = {
@@ -6823,17 +7000,26 @@ custom_religion_back = {
 	}
 
 	possible = {
-		custom_tooltip = {
-			text = CNR_REQ_PAST_FIRST_STEP_TT
-			var:current_stage > 1
-		}
+		always = yes
 	}
 
+	# The pages' order is 5, 4, 1, then 6, 2, 3 (te_custom_religion_effects.txt)
 	effect = {
 		hidden_effect = {
-			change_variable = {
-				name = current_stage
-				subtract = 1
+			if = {
+				limit = { var:current_stage = 4 }
+				set_variable = { name = current_stage value = 5 }
+			}
+			else_if = {
+				limit = { var:current_stage = 1 }
+				set_variable = { name = current_stage value = 4 }
+			}
+			else_if = {
+				limit = { var:current_stage = 2 }
+				set_variable = { name = current_stage value = 6 }
+			}
+			else = {
+				set_variable = { name = current_stage value = 2 }
 			}
 		}
 	}
@@ -6846,16 +7032,12 @@ custom_religion_next = {
 	visible = {
 		OR = {
 			AND = {
-				var:selected_idelogies = 3
-				var:current_stage = 1
+				var:selected_religion_group = 1
+				var:current_stage = 4
 			}
 			AND = {
 				var:selected_traits = 3
 				var:current_stage = 2
-			}
-			AND = {
-				var:selected_name = 1
-				var:current_stage = 3
 			}
 		}
 	}
@@ -6870,9 +7052,12 @@ custom_religion_next = {
 
 	effect = {
 		hidden_effect = {
-			change_variable = {
-				name = current_stage
-				add = 1
+			if = {
+				limit = { var:current_stage = 4 }
+				set_variable = { name = current_stage value = 1 }
+			}
+			else = {
+				set_variable = { name = current_stage value = 3 }
 			}
 		}
 	}
@@ -6887,7 +7072,8 @@ create_new_religion = {
 		var:selected_traits = 3
 		var:selected_name = 1
 		var:selected_religion_group = 1
-		var:current_stage = 4
+		var:current_stage = 3
+		te_cr_preaching = yes
 	}
 
 	ai_chance = {
@@ -6901,26 +7087,32 @@ create_new_religion = {
 	# The effect is left open, so the button's tooltip lists what Proclaiming
 	# does (GUI audit JE-2): the state religion, the ruler's and heir's
 	# conversion, and the Devout's new ideologies and traits render as engine
-	# lines. Only the scope bookkeeping is hidden, and the three iterators,
-	# which would list every character and state, say what they do in one
-	# line each.
+	# lines. The scope bookkeeping is hidden, and what runs over characters or
+	# states says what it does in one line. The Devout's ideologies are recorded
+	# before they go, for a reconciliation.
 	effect = {
-		custom_tooltip = {
-			text = CREATE_NEW_RELIGION_EXILE_TT
-			every_scope_character = {
-				# The throne and the commands stay filled: only the Devout's
-				# politicians and agitators leave.
-				limit = {
-					interest_group = ROOT.ig:ig_devout
-					NOR = {
-						is_ruler_of_own_country = yes
-						is_heir_of_own_country = yes
-						has_role_of_type = general
-						has_role_of_type = admiral
-					}
-				}
-				exile_character = yes
+		if = {
+			limit = { NOT = { te_cr_origin_is = { N = 4 } } }
+			custom_tooltip = CREATE_NEW_RELIGION_EXILE_TT
+		}
+		if = {
+			limit = {
+				te_cr_origin_is = { N = 2 }
+				te_cr_has_prophet = yes
 			}
+			custom_tooltip = TE_CR_PROPHET_LEADS_TT
+		}
+		if = {
+			limit = { var:te_cr_ready < 100 }
+			custom_tooltip = {
+				text = TE_CR_BREAK_RADICALS_TT
+				religion = { save_scope_as = te_cr_old_church }
+				add_radicals = { value = te_cr_break_radicals religion = scope:te_cr_old_church }
+			}
+		}
+		hidden_effect = {
+			te_cr_break_with_clergy = yes
+			te_cr_record_devout = yes
 		}
 		hidden_effect = {
 			if = {
@@ -6967,6 +7159,7 @@ create_new_religion = {
 			}
 		}
 		set_state_religion = scope:custom_religion_scope
+		hidden_effect = { state_religion_switch_effect = yes }
 		ruler = {
 			change_character_religion = scope:custom_religion_scope
 		}
@@ -7074,6 +7267,28 @@ create_new_religion = {
 				limit = { ROOT = { has_variable = custom_religion_ideology_theocratic_outlook_selected }}
 				add_ideology = ideology_custom_religion_theocratic_outlook
 			}
+			# a reform keeps one of the clergy's old ideologies
+			ROOT = {
+				te_cr_keep_ideology = { I = pious }
+				te_cr_keep_ideology = { I = moralist }
+				te_cr_keep_ideology = { I = patriarchal }
+				te_cr_keep_ideology = { I = corporatist }
+				te_cr_keep_ideology = { I = laissez_faire }
+				te_cr_keep_ideology = { I = buddhist_moralist }
+				te_cr_keep_ideology = { I = shinto_moralist }
+				te_cr_keep_ideology = { I = hindu_moralist }
+				te_cr_keep_ideology = { I = hindu_moralist_british_india }
+				te_cr_keep_ideology = { I = sikh_moralist }
+				te_cr_keep_ideology = { I = papal_moralist }
+				te_cr_keep_ideology = { I = montenegrin_moralist }
+				te_cr_keep_ideology = { I = confucian }
+				te_cr_keep_ideology = { I = orthodox_patriarch }
+				te_cr_keep_ideology = { I = russian_patriarch }
+				te_cr_keep_ideology = { I = oriental_orthodox_patriarch }
+				te_cr_keep_ideology = { I = ibadi_shura }
+				te_cr_keep_ideology = { I = ibadi_imamate }
+				te_cr_keep_ideology = { I = islamic_inheritance }
+			}
 			# set ig traits
 			if = {
 				limit = { ROOT = { has_variable = custom_religion_trait_traditionalist_loyal_selected }}
@@ -7157,7 +7372,7 @@ create_new_religion = {
 				}
 				convert_population = {
 					target = scope:custom_religion_scope
-					value = 0.2
+					value = 0.1
 				}
 			}
 		}
@@ -7171,8 +7386,27 @@ create_new_religion = {
 				}
 				convert_population = {
 					target = scope:custom_religion_scope
-					value = 0.1
+					value = 0.03
 				}
+			}
+		}
+		custom_tooltip = {
+			text = TE_CR_SETTLEMENT_BEGINS_TT
+			set_variable = { name = current_stage value = 7 }
+			set_variable = te_cr_broke
+			set_variable = { name = te_cr_months value = 0 }
+		}
+		if = {
+			limit = { te_cr_origin_is = { N = 1 } }
+			show_as_tooltip = { add_modifier = { name = te_cr_revelation } }
+		}
+		hidden_effect = {
+			te_cr_count_followers = yes
+			te_cr_refresh_standing = yes
+			if = {
+				limit = { NOT = { has_global_variable = te_sc_custom_religion_break } }
+				set_global_variable = te_sc_custom_religion_break
+				trigger_event = { id = te_custom_religion.90 days = 7 }
 			}
 		}
 	}

@@ -933,7 +933,7 @@ class ReviewFixesTest(unittest.TestCase):
         self.assertIn("te_pa_gen_camp_mv_for = { TEST = te_pa_mv_money_for ", block(CAMP_EFFECTS, "te_pa_camp_mv_pick"))
         excluded = set(cfg.MOVEMENT_MONEY_EXCLUDED)
         self.assertEqual(excluded, {"movement_cultural_majority", "movement_cultural_minority",
-                                    "movement_religious_majority", "movement_religious_minority"})
+                                    "movement_minority_rights", "movement_religious_majority", "movement_religious_minority"})
         fundable = set(re.findall(r"is_political_movement_type = (movement_\w+)",
                                   block(GEN_TRIGGERS, "te_pa_gen_mv_fundable")))
         modifiers = set(re.findall(r"(?m)^te_pa_mvmoney_(movement_\w+) = \{", text(GEN_MODIFIERS)))

@@ -1122,7 +1122,7 @@ BODILY_AUTONOMY_STANCES = {
     )},
 }
 
-# --- lawgroup_migration (common/laws/te_migration_laws.txt) ---
+# --- lawgroup_migration (common/laws/02_migration.txt) ---
 # The mod's four laws, for the vanilla ideologies that have a view on migration: the base game's three laws keep vanilla's
 # stances, but for the nationalists' on Migration Controls (below). The mod's own ideologies carry the same four lines by hand in extra_ideologies.txt.
 # Border Inspection sits between vanilla's stances on No Migration Controls and Migration Controls, National Quotas

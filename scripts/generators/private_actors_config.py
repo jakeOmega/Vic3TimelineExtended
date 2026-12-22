@@ -166,6 +166,7 @@ NUMBERS = {
 MOVEMENT_MONEY_EXCLUDED = (
     "movement_cultural_majority",
     "movement_cultural_minority",
+    "movement_minority_rights",
     "movement_religious_majority",
     "movement_religious_minority",
 )

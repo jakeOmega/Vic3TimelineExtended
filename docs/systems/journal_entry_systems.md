@@ -731,7 +731,7 @@ Allows monarchies to shape their heir's education through active focus choices. 
 **File:** `common/journal_entries/je_united_nations.txt`
 **Group:** `je_group_te_systems` (Timeline Extended Systems)
 
-**Switched off mid-game** (2026-11-08). A game rule can be changed mid-game, from the screen that changes country, and `disable_evaluation` touches only inactive records, so after the rule was switched off membership, the 53 declared modifiers and the pulse ran on, and the global pulse would have let a memberless UN decline into a dissolution, events and all. The entry now ends through a hidden invalid outcome on the rule, and `un_stop_for_rule` (from that outcome and monthly from `un_global_authority_on_action` while the rule is off) ends the organisation quietly: `un_dissolve_quiet`, the second half of `un_dissolve` (business, missions, mandates voided with the holder's notice as the rule-off sweep always did, every country stripped by `un_dissolve_strip_country`, the headquarters, the agencies, the charter, the globals), with no dissolution record, refounding cooldown, `un_events.30` or bloc vacuum. A founding conference breaks up, and a vacuum modifier left from an earlier dissolution comes off. The global pulse's ladder, docket and conference run only with the rule. Timed penalties and costs run out as after a dissolution. Switched back on, the entry doesn't return. Play-test: `docs/testing/rules-off-midgame-playtest.md`.
+**Switched off mid-game** (2026-11-08). A game rule can be changed mid-game, from the screen that changes country, and `disable_evaluation` touches only inactive records, so after the rule was switched off membership, the 53 declared modifiers and the pulse ran on, and the global pulse would have let a memberless UN decline into a dissolution, events and all. The entry now ends through a hidden invalid outcome on the rule, and `un_stop_for_rule` (from that outcome and monthly from `un_global_authority_on_action` while the rule is off) ends the organisation quietly: `un_dissolve_quiet`, the second half of `un_dissolve` (business, missions, mandates voided with the holder's notice as the rule-off sweep always did, every country stripped by `un_dissolve_strip_country`, the headquarters, the agencies, the charter, the globals), with no dissolution record, refounding cooldown, `un_events.30` or bloc vacuum. A founding conference breaks up, and a vacuum modifier left from an earlier dissolution comes off. The global pulse's ladder, docket and conference run only with the rule. Timed penalties and costs run out as after a dissolution. Switched back on, the entry returns within two months where its gate is met (`un_entry_due`, through `te_entry_net`; #1826), and the organisation is founded anew. Play-test: `docs/testing/rules-off-midgame-playtest.md`.
 
 ### Purpose
 Simulates an intergovernmental organization with membership, authority, Security Council mechanics, and specialized agencies. Visible when any country has Intergovernmental Organizations tech OR the UN has been founded.
@@ -1682,42 +1682,42 @@ Models failed state mechanics. When a country's average standard of living drops
 
 ## Create New Religion (`je_create_new_religion`)
 
-**File:** `common/journal_entries/timeline_extended_journal_entries.txt`
+**Files:** the entry in `common/journal_entries/timeline_extended_journal_entries.txt`; its logic in `te_custom_religion_*.txt` (scripted effects, triggers, values, buttons, static modifiers, on-actions, the bar) and `events/te_custom_religion_events.txt`; the pick buttons, Back, Next and the proclamation in `common/scripted_buttons/timeline_extended_scripted_buttons.txt`.
 **Group:** `je_group_internal_affairs`
 
 ### Purpose
-Player-only journal entry providing a multi-stage wizard for creating a custom religion with chosen ideologies, traits, name, and religious group.
+Players only, behind the Custom Religion Allowed rule. A founding of 10 to 20 years: an origin, preaching, the break with the old church, and a settlement that ends one of three ways (owner, 2026-12-22).
 
-### Key Mechanics
-- **Player-only:** `is_ai = no`
-- **Trigger:** No custom religions exist yet + custom religions game rule enabled
-- **Multi-stage UI:** Navigated via `custom_religion_back` / `custom_religion_next` buttons
-- **Completion:** `country_has_any_custom_religion = yes`
+### Pages (`current_stage`)
+| Page | Order | What happens |
+|---|---|---|
+| 5 | 1st | Origin (`te_cr_origin`: 1 ruler, 2 prophet, 3 popular movement, 4 reform, 5 learned society) |
+| 4 | 2nd | Tradition. A reform (4) can keep only the old faith's |
+| 1 | 3rd | Three doctrines, then **Commit**. Nothing before it costs anything, and Back is free |
+| 6 | 4th | Preaching: `te_cr_ready` (Readiness) grows monthly by `te_cr_preach_rate`, 1 to 8 |
+| 2, 3 | 5th | Traits and the name, from 50 Readiness. Preaching goes on behind them |
+| 7 | 6th | Settlement, from **Create New Religion** to an ending |
 
-### Variables
+Pages 1 to 4 keep the numbers the old four-step wizard gave them, so the pick buttons' gates didn't change.
+
+### Rules to keep
+- **Readiness is not a count of believers.** It measures how prepared the government is, and the bar and the status text say so. Believers are pops: `te_cr_following` is their share, counted once a month.
+- **The commitment's effects are scaling modifiers on the entry** (`te_cr_view_*` for interest groups, `te_cr_cause_*` for movements, and three for the origins), read from variables `te_cr_commit_doctrine` books. They end with the variables, through `te_cr_clear_commitment`. Never add or remove them by script.
+- **A doctrine's supporters, opponents, movement and origins sit in one row**, its `te_cr_commit_doctrine` call. The pick button's preview repeats the origins and `TE_CR_DOCTRINE_*_TT` the rest; `test_custom_religion_founding.py` compares them.
+- **What lasts goes through `te_cr_refresh_standing`** and nowhere else: the founder's authority, the national church, the plural settlement, the popular church's legitimacy. It runs at the break, at each ending, on a new ruler, yearly, and for a civil war's winner.
+- **`te_cr_result` ends the founding** (1 national church at 50% following, 2 plural settlement from 25%, 3 reconciliation). A concluded entry doesn't return, so a country founds one faith a game.
+- **Conversion runs quarterly on a ladder of literals** (`te_cr_settle_month`): `convert_population` is only known to take a literal, and it converts a share of those not yet in the faith.
+- **The Devout's old ideologies are recorded at the break** (`te_cr_had_*`) and given back on reconciliation, with the name and traits vanilla's `ig_devout` `on_enable` gives the old state religion. An ideology missing from `te_cr_record_devout` is lost, so add any new one the Devout can hold.
+
+### Other variables
 | Variable | Description |
 |----------|-------------|
-| `selected_idelogies` | Ideology selection bitmap |
-| `selected_traits` | Trait selection bitmap |
-| `selected_name` | Name variant index |
-| `selected_religion_group` | Religion group choice |
-| `current_stage` | UI stage (1-based) |
-
-### Buttons (76+)
-Organized by selection category:
-- **Economy ideology:** 6 variants (traditionalist, free market, socialist, social democratic, imperial cult, theocratic)
-- **Society ideology:** 6 variants
-- **Governance ideology:** 6 variants
-- **Outlook ideology:** 6 variants
-- **Loyalty traits:** 6 variants
-- **Happiness traits:** 6 variants
-- **Unhappiness traits:** 6 variants
-- **Name:** 32 variants (a through z, then aa through af), drawn through `custom_religion_custom_loc`
-- **Religion group:** 7 variants (christian, muslim, judaism, eastern, animist, buddhist, custom)
-- **Navigation:** back, next
-- **Submit:** `create_new_religion`
-
-Each category uses select/deselect toggle pairs.
+| `selected_idelogies`, `selected_traits`, `selected_name`, `selected_religion_group` | How many picks each page holds |
+| `custom_religion_*_selected` | One flag a pick |
+| `te_cr_old_faith` | The state religion when preaching began |
+| `te_cr_founder` (on the ruler), `te_cr_prophet` (on the character) | Who began the faith |
+| `te_cr_fit`, `te_cr_awkward`, `te_cr_awk_*` | How the doctrines suit the origin; a council spends 10 Readiness to ease one |
+| `te_cr_keep_*` | The ideology the clergy put forward for a reform to keep |
 
 ---
 
@@ -1726,7 +1726,7 @@ Each category uses select/deselect toggle pairs.
 **File:** `common/journal_entries/world_war_je.txt`
 **Group:** `je_group_foreign_affairs`
 
-**Switched off mid-game** (2026-11-08). A game rule can be changed mid-game, from the screen that changes country, and `disable_evaluation` touches only inactive records, so the entry ran on after its rule was switched off. A hidden invalid outcome on the rule, after the failure outcome, ends it with its modifiers and runs `ww_stop_for_rule` (what completion clears, and the latches). `world_war_events_on_action`, otherwise empty, runs the same each month for any country still holding a world war variable, the war's target and late joiners included, so a stale `ww_active_phase` can't block a later world war (`world_war_conditions_met`). `ww_on_wargoal_enforced` asks the rule. A war under way goes on as an ordinary war. Switched back on, the entry doesn't return. Play-test: `docs/testing/rules-off-midgame-playtest.md`.
+**Switched off mid-game** (2026-11-08). A game rule can be changed mid-game, from the screen that changes country, and `disable_evaluation` touches only inactive records, so the entry ran on after its rule was switched off. A hidden invalid outcome on the rule, after the failure outcome, ends it with its modifiers and runs `ww_stop_for_rule` (what completion clears, and the latches). `world_war_events_on_action`, otherwise empty, runs the same each month for any country still holding a world war variable, the war's target and late joiners included, so a stale `ww_active_phase` can't block a later world war (`world_war_conditions_met`). `ww_on_wargoal_enforced` asks the rule. A war under way goes on as an ordinary war. Switched back on, the entry returns within two months where its conditions are met (`ww_entry_due`, through `te_entry_net`), unless the rule ended a world war (`ww_ended_by_rule`; #1826). Play-test: `docs/testing/rules-off-midgame-playtest.md`.
 
 ### Purpose
 Models a World War lifecycle from rising tensions through active total war to post-war resolution. Great powers track ideological tensions, war phases, and post-war cleanup.

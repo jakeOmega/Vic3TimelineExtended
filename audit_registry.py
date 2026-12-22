@@ -741,9 +741,6 @@ AUDITS: tuple[Audit, ...] = (
         "How, or in a concept the tooltip links.",
         where="trailing on the key's loc line",
         tags=("long_tooltip",),
-        note="Keys over the limit only since custom loc is counted (#2293) sit in "
-             "docs/audits/long_tooltip_backlog.json: each passes while no longer than recorded there. "
-             "Trim one, then run `--prune-backlog`; never add to the list.",
     ),
     Audit(
         "modifier_name_audit",
