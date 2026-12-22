@@ -17,7 +17,8 @@ namespace = te_lolr
 # saves the ward as scope:te_lolr_ward and sets the ward's five-year cooldown
 # itself, so there is no `trigger` block — the te_peg.1 rule.
 #
-# HONOUR pays 5% of the WARD'S GDP across and keeps the article. RENEGE leaves
+# HONOUR pays 5% of the WARD'S GDP across, times the treaty's cover (#544,
+# te_mon_lolr_called_cost), and keeps the article. RENEGE leaves
 # the treaty, costs prestige and infamy, and starts te_mon_lolr_suspended_months
 # on the guarantor — which te_mon_lolr_is_effective reads from every OTHER
 # ward's side: guarantees are only worth the last one honoured.
@@ -70,15 +71,15 @@ te_lolr.1 = {
 		custom_tooltip = te_lolr_calls_tt
 
 		add_treasury = {
-			value = scope:te_lolr_ward.te_mon_lolr_honour_cost
+			value = scope:te_lolr_ward.te_mon_lolr_called_cost
 			multiply = -1
 		}
 		scope:te_lolr_ward = {
 			hidden_effect = {
-				set_variable = { name = te_lolr_paid value = te_mon_lolr_honour_cost days = 120 }
+				set_variable = { name = te_lolr_paid value = te_mon_lolr_called_cost days = 120 }
 				set_variable = { name = te_lolr_answer value = 1 days = 120 }
 			}
-			add_treasury = te_mon_lolr_honour_cost
+			add_treasury = te_mon_lolr_called_cost
 			change_relations = {
 				country = root
 				value = 25
