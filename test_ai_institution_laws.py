@@ -39,6 +39,9 @@ INJECTED = {
                                    "institution_modifier); vanilla's weight stands",
 }
 
+# Laws no country can enact (can_enact asks for a debug variable), so there is no weight to check.
+NOT_ENACTABLE = {"law_te_probe_carrier"}
+
 # Vanilla 1.15.1, game/common/defines/00_ai.txt (NAI). The mod leaves all three alone.
 VANILLA_SPENDING = {
     "MAX_INSTITUTION_SPENDING_BASE": 0.015,
@@ -110,12 +113,23 @@ class InstitutionLawTests(unittest.TestCase):
     def setUpClass(cls):
         cls.carried = institution_by_law()
         cls.laws = [(name, file, institution, block) for name, file, institution, block in institution_laws()
-                    if not name.startswith("INJECT:")]
+                    if not name.startswith("INJECT:") and name not in NOT_ENACTABLE]
         cls.dead = {name for name, _, institution, block in cls.laws if guaranteed(block, institution, cls.carried)}
 
     @staticmethod
     def branch(institution):
         return ["if", [["limit", [[CHECK, [["INSTITUTION", institution]]]]], ["add", WEIGHT]]]
+
+    def test_every_institution_has_a_law(self):
+        """One without logs "No Laws unlock this Institution!" at load (the overnight run of 2026-12-22)."""
+        names = {name for path in sorted((ROOT / "common/institutions").glob("*.txt"))
+                 for name, _, _ in entries(parse(path)) if ":" not in name}
+        self.assertIn("institution_migration_controls", names)
+        self.assertEqual(sorted(names - set(self.carried.values())), [])
+
+    def test_the_retired_institution_reaches_no_country(self):
+        laws = {law for law, institution in self.carried.items() if institution == "institution_migration_controls"}
+        self.assertEqual(laws, NOT_ENACTABLE)
 
     def test_every_law_that_can_found_an_institution_carries_the_staffing_check(self):
         missing = []

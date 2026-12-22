@@ -8,6 +8,10 @@ law_te_probe_carrier = {
 	is_visible = { has_variable = te_tp_armed }
 	can_enact = { has_variable = te_tp_armed }
 	ai_enact_weight_modifier = { value = -100000 }
+	# Not a probe: the retired Migration Controls institution, which has no effects, needs some law that grants it or the
+	# game logs "No Laws unlock this Institution!" at load. No country can hold this one unless a debug event arms it.
+	# If this file goes, move the line to another law nobody can enact (extra_institutions.txt).
+	institution = institution_migration_controls
 	tax_modifier_very_low = {
 		tax_income_add = 0
 		tax_dividends_add = 0
