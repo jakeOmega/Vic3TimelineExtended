@@ -83,6 +83,22 @@ Part of the [mod systems reference](../mod_systems.md), which indexes every syst
 - **Readers:** the Settlement Authority's `ai_value` (10%; 5% as first written, raised by the owner on 2026-10-17), the Greenest Grass Campaign's and Recruitment Drive's `ai_weight` (10%), and `migration_attraction_script_value` (10%, the mass-migration destination). The Demographics census stores it at its walk (`te_dg_unemp`), which its youth bulge, event wave, pension AI and panel read (owner, 2026-10-17: one source); a state the census walks before the conversion's own walk has reached it takes the census walk's workforce share as `te_unemp_wf_share`, the same sum. Vanilla's own readers (Greener Grass, the Spanish flu, cultural communities) still read the engine's figure. Not for a scripted GUI or loc, which read the trigger as none (`scripting_best_practices.md` § The op slots).
 - **Self-check:** `unemployment_share_read` (`docs/testing/ai-economy-playtest.md` § Unemployment as a share of the workforce).
 
+## Homeland Acceptance
+
+`country_acceptance_homeland_add` raises (or lowers) acceptance for pops living in their culture's homeland. Only laws carry it:
+
+| Law | Points | From |
+|---|---|---|
+| Sovereign Subjecthood, Official Nationality | +30 | vanilla |
+| No Colonial Affairs | +10 | vanilla |
+| Multilingual Federalism | +15 | mod |
+| Local Vernacular | 0 (−5 away from the homeland) | mod |
+| Civic Monolingualism, Linguistic Purity, State-Led Language Reform, Ubiquitous Translation | −5 | mod |
+
+The owner's rule (2026-12-22): Sovereign Subjecthood stays the largest single boost, and with No Colonial Affairs and Multilingual Federalism it should give decent acceptance at home (55). Every language law went down by 5 together, so the gaps between them are as they were. Before, Local Vernacular's +5 put Austria's Czechs, Hungarians and Italians and Russia's Ukrainians on exactly 80, full acceptance, from the first day; now they start on 75, as in the base game. At −10, most of British India's natives would sit exactly on 40. `test_homeland_acceptance.py` holds the table.
+
+`country_acceptance_not_homeland_add` is the opposite line, for pops away from home. A colony's natives are at home, so it does nothing for them.
+
 ## Dynamic Homeland Progress
 
 - **Parallel per-culture tracks:** each eligible culture gets its own script container and progress bar. All eligible homelands can form or decay simultaneously. A new candidate begins at zero and cannot inherit another culture's progress. Containers are parented to the state, kept in separate creation/removal lists, and removed from the list before destruction.
