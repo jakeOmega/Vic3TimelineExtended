@@ -15,7 +15,8 @@ Build: branch `claude/project-thread-eey37g` (main merged in, with the language 
 
 **Passed on 2026-12-22** (commit 0ce8a3292, two pops counted): January 2, before the law, `below_100=0`, `homeland=5`;
 January 9, `below_100=0`, `homeland=-5`; February 11, `confessional_primary` OK (below 70, above 69); February 23, both
-pops `below_75`. `capital_delta` was 0 throughout. Leaving the law was not read.
+pops `below_75`. `capital_delta` was 0 throughout. A week
+after leaving for Assimilatory Citizenship `homeland` read 5 again and the pops still read `below_75`: the way back lags too.
 
 What the capital's Catholics should read, by the sums in `docs/systems/mod_systems/citizenship.md`:
 
