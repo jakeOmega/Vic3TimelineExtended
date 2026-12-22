@@ -564,7 +564,11 @@ share rose 2.4 points against 0.5 in their neighbors', literacy fell 1.5 points 
 with the terms than without, and unemployment rose about 2 points more; the census resetting the older save's skills hid
 any cost to those.
 
-1. **The same save again, on the fixed build.** No `demog_runaway` line for a state's people, and no state in severe
-   starvation holds `te_demog_census_turnover_births`. In the affected states population keeps its trend, and literacy,
-   wealth and employment hold beside their neighbors'. Literacy falling faster with the terms than without: halve
-   `WF_TURNOVER_MAX`, or set it to 0 for the lead alone.
+**Passed on the fixed build (2026-12-22, the same save and dates).** Oklahoma held no term in its famine and a normal one
+after it (355,000 people in 1929); the largest term was 0.71, and no state holding one moved by 10% in a quarter. Against
+160 states without it in the same countries, 31 with it gained 2.0 points more workforce share and 1.1 points less literacy,
+which fell no faster in the quarters with the terms than without. Four small, hungry states whose births the engine didn't
+floor held it, and it stayed at its size there.
+
+Still open, on any later save whose skills this build has already counted: skills in the affected states hold beside their
+neighbors' over a few years. If they fall, halve `WF_TURNOVER_MAX`.
