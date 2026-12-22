@@ -801,7 +801,7 @@ tourism off entirely.
 
 ### Tourism throughput
 
-Five sources set a state's throughput bonus, and each capped one shows a bar
+Four sources set a state's throughput bonus, and each capped one shows a bar
 toward its cap:
 
 | Source | Bonus | Cap |
@@ -810,7 +810,6 @@ toward its cap:
 | Art | +1% per Creative Industry level up to 20, +0.25% up to 100, +0.05% up to 500, +0.01% up to 1,500 | +70% |
 | Parks | +25% with a National Park, rising with Base Appeal to +37.5% | +37.5% |
 | Skyscraper | +10% | none |
-| Visa Waivers | From the [treaty article](09-diplomacy.md), by the share of the world's GDP your partners hold together: +10% at a tenth of it, +15% at three tenths | +20%, never quite reached |
 
 Railways and Highways raise Excess Infrastructure by supplying infrastructure.
 Each building you add uses some, so a crowded industrial state has little to
