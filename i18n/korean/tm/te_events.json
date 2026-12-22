@@ -9437,7 +9437,7 @@
  },
  "international_relations_events.201.f": {
   "en": "The chief of the general staff and an official from the treasury put their cases to the government in turn.\\n\\n\\\"If we begin this year, the new divisions are ready in three, and for some years after that [SCOPE.sCountry('arms_race_instigator').GetName] cannot match them. A war we are known to win is a war nobody starts.\\\"\\n\\n\\\"And if they match us anyway, we pay for an army twice the size to stand where we stand today. The bill falls on the years in which we meant to build railways and schools.\\\"\\n\\n\\\"Then we stand there with twice the army, and they have paid as much as we have for theirs.\\\"\\n\\n\\\"I am asking you what we stop paying for. Name it, and I will cost it.\\\"",
-  "ko": "일반 참모총장과 재무 당국의 관리가 차례로 정부에 의견을 올린다.\\n\\n\\\"올해 시작하면 3년 안에 새 사단이 갖춰지고, 그 뒤 몇 년 동안 [SCOPE.sCountry('arms_race_instigator').GetName](은)는 따라올 수 없습니다. 우리가 이길 것이 뻔한 전쟁은 아무도 시작하지 않습니다.\\\"\\n\\n\\\"그래도 그들이 따라온다면, 지금과 같은 자리에 서기 위해 두 배 크기의 군대에 돈을 쓰는 셈입니다. 그 청구서는 우리가 철도와 학교를 지으려던 해에 날아옵니다.\\\"\\n\\n\\\"그렇다면 두 배의 군대를 가지고 그 자리에 서는 것이고, 그들도 자기 군대에 우리만큼 돈을 쓴 것입니다.\\\"\\n\\n\\\"제가 묻는 것은 무엇에 돈을 끊느냐입니다. 말씀해 주시면 비용을 계산하겠습니다.\\\""
+  "ko": "참모총장과 재무 당국의 관리가 차례로 정부에 의견을 올린다.\\n\\n\\\"올해 시작하면 3년 안에 새 사단이 갖춰지고, 그 뒤 몇 년 동안 [SCOPE.sCountry('arms_race_instigator').GetName](은)는 따라올 수 없습니다. 우리가 이길 것이 뻔한 전쟁은 아무도 시작하지 않습니다.\\\"\\n\\n\\\"그래도 그들이 따라온다면, 지금과 같은 자리에 서기 위해 두 배 크기의 군대에 돈을 쓰는 셈입니다. 그 청구서는 우리가 철도와 학교를 지으려던 해에 날아옵니다.\\\"\\n\\n\\\"그렇다면 두 배의 군대를 가지고 그 자리에 서는 것이고, 그들도 자기 군대에 우리만큼 돈을 쓴 것입니다.\\\"\\n\\n\\\"제가 묻는 것은 무엇에 돈을 끊느냐입니다. 말씀해 주시면 비용을 계산하겠습니다.\\\""
  },
  "international_relations_events.201.t": {
   "en": "Plans on the Table",
@@ -13597,7 +13597,7 @@
  },
  "monument_trophy_events.1.f": {
   "en": "To the general staff, from the officer commanding our troops in [SCOPE.sState('monument_state').GetName]. The monument here is under our guard, and the townspeople come every day to see that it is still standing. Our engineers say that part of it could be taken down in pieces, numbered, crated and sent home while we hold the state, if the staff will send the men and the transport. They warn that what is taken apart in a hurry is seldom put back as it was. Some of my officers point to the Quadriga, which Napoleon's army carried off the Brandenburg Gate to Paris, and say this is how such things have always been done. Others say the people here will not forget who took it. I await the staff's order.",
-  "ko": "[SCOPE.sState('monument_state').GetName] 주둔 부대 지휘관이 일반 참모에 보고합니다. 이곳의 기념물은 우리 경비 아래 있으며, 주민들은 그것이 아직 서 있는지 보러 매일 찾아옵니다. 공병들은 참모부가 인력과 수송 수단을 보내 준다면, 우리가 주를 점령하는 동안 일부를 해체해 번호를 매기고 포장하여 본국으로 보낼 수 있다고 합니다. 급히 해체한 것은 원래대로 복원되는 일이 드물다고도 경고합니다. 일부 장교는 나폴레옹 군대가 브란덴부르크 문에서 파리로 가져간 콰드리가를 들며, 이런 일은 늘 그렇게 해 왔다고 말합니다. 다른 이들은 이곳 사람들이 누가 가져갔는지 잊지 않을 것이라고 합니다. 참모부의 명령을 기다립니다."
+  "ko": "[SCOPE.sState('monument_state').GetName] 주둔 부대 지휘관이 총참모부에 보고합니다. 이곳의 기념물은 우리 경비 아래 있으며, 주민들은 그것이 아직 서 있는지 보러 매일 찾아옵니다. 공병들은 참모부가 인력과 수송 수단을 보내 준다면, 우리가 주를 점령하는 동안 일부를 해체해 번호를 매기고 포장하여 본국으로 보낼 수 있다고 합니다. 급히 해체한 것은 원래대로 복원되는 일이 드물다고도 경고합니다. 일부 장교는 나폴레옹 군대가 브란덴부르크 문에서 파리로 가져간 콰드리가를 들며, 이런 일은 늘 그렇게 해 왔다고 말합니다. 다른 이들은 이곳 사람들이 누가 가져갔는지 잊지 않을 것이라고 합니다. 참모부의 명령을 기다립니다."
  },
  "monument_trophy_events.1.t": {
   "en": "Within Our Reach",
@@ -14741,7 +14741,7 @@
  },
  "nuclear_crisis.4.d": {
   "en": "The deadline we set [SCOPE.sCountry('nd_target').GetName] has passed, and our demand has not been met. Whatever we do next will be taken as the true measure of our warning: by [SCOPE.sCountry('nd_target').GetName], by our own general staff, and by every government that has learned of it.",
-  "ko": "우리가 [SCOPE.sCountry('nd_target').GetName]에 정한 기한이 지났지만 요구는 충족되지 않았다. 이제 우리가 무엇을 하든 [SCOPE.sCountry('nd_target').GetName]도, 우리의 일반 참모도, 이를 알게 된 모든 정부도 그것을 우리 경고의 진짜 의미로 받아들일 것이다."
+  "ko": "우리가 [SCOPE.sCountry('nd_target').GetName]에 정한 기한이 지났지만 요구는 충족되지 않았다. 이제 우리가 무엇을 하든 [SCOPE.sCountry('nd_target').GetName]도, 우리의 총참모부도, 이를 알게 된 모든 정부도 그것을 우리 경고의 진짜 의미로 받아들일 것이다."
  },
  "nuclear_crisis.4.d_public": {
   "en": "The deadline in our public ultimatum to [SCOPE.sCountry('nd_target').GetName] has passed without an answer that settles it. We set that deadline in public, and every government knows that it has passed.",
@@ -14753,7 +14753,7 @@
  },
  "nuclear_crisis.4.f": {
   "en": "\\\"I drafted our warning, and I report to the government this morning that the deadline in it has passed. I wrote that deadline so that it could not be read two ways. Their embassy has sent nothing since. Their leaders have appeared in public as usual, and as far as our reports show their forces have not moved. They may have decided that we will not act. They may have decided that we will, and be waiting to see our first step before they choose their own. I cannot tell you which. I can tell you that the general staff has asked for its instructions by tonight, and that whatever we send it, they and every other government will read as what the warning meant.\\\"",
-  "ko": "\\\"우리의 경고문을 작성한 사람으로서, 오늘 아침 정부에 기한이 지났음을 보고합니다. 저는 그 기한을 두 가지로 읽힐 수 없게 썼습니다. 저쪽 대사관은 그 뒤로 아무것도 보내지 않았습니다. 지도자들은 평소처럼 공개 석상에 나타났고, 우리 보고에 따르면 전력도 움직이지 않았습니다. 우리가 행동하지 않을 것이라고 판단했을 수도 있습니다. 행동할 것이라고 판단하고, 우리의 첫 조치를 본 뒤에 자신들의 수를 고르려고 기다리는 것일 수도 있습니다. 어느 쪽인지는 말씀드릴 수 없습니다. 총참모부가 오늘 밤까지 지시를 달라고 했고, 우리가 무엇을 보내든 일반 참모와 다른 모든 정부는 그것을 경고의 참뜻으로 읽을 것이라는 점은 말씀드릴 수 있습니다.\\\""
+  "ko": "\\\"우리의 경고문을 작성한 사람으로서, 오늘 아침 정부에 기한이 지났음을 보고합니다. 저는 그 기한을 두 가지로 읽힐 수 없게 썼습니다. 저쪽 대사관은 그 뒤로 아무것도 보내지 않았습니다. 지도자들은 평소처럼 공개 석상에 나타났고, 우리 보고에 따르면 전력도 움직이지 않았습니다. 우리가 행동하지 않을 것이라고 판단했을 수도 있습니다. 행동할 것이라고 판단하고, 우리의 첫 조치를 본 뒤에 자신들의 수를 고르려고 기다리는 것일 수도 있습니다. 어느 쪽인지는 말씀드릴 수 없습니다. 총참모부가 오늘 밤까지 지시를 달라고 했고, 우리가 무엇을 보내든 총참모부와 다른 모든 정부는 그것을 경고의 참뜻으로 읽을 것이라는 점은 말씀드릴 수 있습니다.\\\""
  },
  "nuclear_crisis.4.g": {
   "en": "We told them what would happen. Now it happens.",
@@ -15605,7 +15605,7 @@
  },
  "nuclear_incident.50.d_militarist": {
   "en": "The proposal has not come up from the general staff. It has come down from the top. With the army's full backing, the leadership wants to know why [SCOPE.sCountry('nd_mw_enemy').GetName] is still fighting when it cannot answer a nuclear weapon and no one has promised to answer for it. One strike, they say, would end the war and show the world what we are. The order is expected.",
-  "ko": "이 제안은 일반 참모에서 올라온 것이 아니다. 위에서 내려온 것이다. 군부의 전폭적인 지지를 받는 지도부는, 핵무기에 대응할 수 없고 대신 대응해 주겠다는 약속도 없는 [SCOPE.sCountry('nd_mw_enemy').GetName](이)가 왜 아직도 싸우고 있는지 알고 싶어 한다. 한 번의 공격이면 전쟁이 끝나고 우리가 어떤 나라인지 세계에 보여 줄 것이라고 한다. 명령이 나올 것으로 보인다."
+  "ko": "이 제안은 총참모부에서 올라온 것이 아니다. 위에서 내려온 것이다. 군부의 전폭적인 지지를 받는 지도부는, 핵무기에 대응할 수 없고 대신 대응해 주겠다는 약속도 없는 [SCOPE.sCountry('nd_mw_enemy').GetName](이)가 왜 아직도 싸우고 있는지 알고 싶어 한다. 한 번의 공격이면 전쟁이 끝나고 우리가 어떤 나라인지 세계에 보여 줄 것이라고 한다. 명령이 나올 것으로 보인다."
  },
  "nuclear_incident.50.f": {
   "en": "The chief of the general staff and a senior adviser to the government, after the proposal was put.\\n\\n\\\"They have no weapon of their own, and nobody who will answer for them. That is the whole of the case, and it will not be true forever.\\\"\\n\\n\\\"It is true today. What happens to our standing with every government that has no weapon, and every government building one, after we use ours?\\\"\\n\\n\\\"I can tell you what happens to our soldiers if we do not. I sign the letters to their families, and every month this goes on there are more of them.\\\"\\n\\n\\\"Then you and I will answer for the dead on the other side as well. Put it in writing, with the target and the losses you expect on both sides, and the government will decide tonight.\\\"",
@@ -18337,7 +18337,7 @@
  },
  "social_tensions_events.8.f": {
   "en": "To the general staff, from the officer receiving returned prisoners. Most of the men I interviewed this week were held in the same camp, and their accounts agree. Prisoners were counted in the yard each morning. On some mornings the count was lower than the night before, and the guards gave no reason. Several men saw prisoners taken from the huts after dark and did not see them again. One man has the marks of beatings on his back and legs, which the doctor has recorded. Most would not describe the rest, and I did not press them. I attach their statements, signed where the men were willing to sign, and the doctor's report.",
-  "ko": "귀환 포로 인수 장교가 일반 참모에 보고합니다. 이번 주에 면담한 병사 대부분은 같은 수용소에 억류되어 있었고, 진술이 일치합니다. 포로들은 매일 아침 마당에서 인원 점검을 받았습니다. 어떤 아침에는 전날 밤보다 수가 적었으며, 경비병은 이유를 말하지 않았습니다. 몇몇 병사는 어두워진 뒤 막사에서 끌려 나가는 포로를 보았고, 다시는 보지 못했습니다. 한 병사는 등과 다리에 구타 흔적이 있어 군의관이 기록했습니다. 대부분은 나머지 일을 말하려 하지 않았고, 저도 캐묻지 않았습니다. 서명에 응한 병사의 것은 서명을 받은 진술서와, 군의관의 보고서를 첨부합니다."
+  "ko": "귀환 포로 인수 장교가 총참모부에 보고합니다. 이번 주에 면담한 병사 대부분은 같은 수용소에 억류되어 있었고, 진술이 일치합니다. 포로들은 매일 아침 마당에서 인원 점검을 받았습니다. 어떤 아침에는 전날 밤보다 수가 적었으며, 경비병은 이유를 말하지 않았습니다. 몇몇 병사는 어두워진 뒤 막사에서 끌려 나가는 포로를 보았고, 다시는 보지 못했습니다. 한 병사는 등과 다리에 구타 흔적이 있어 군의관이 기록했습니다. 대부분은 나머지 일을 말하려 하지 않았고, 저도 캐묻지 않았습니다. 서명에 응한 병사의 것은 서명을 받은 진술서와, 군의관의 보고서를 첨부합니다."
  },
  "social_tensions_events.8.t": {
   "en": "The Count in the Yard",
@@ -31433,7 +31433,7 @@
  },
  "wonder_events.25.f": {
   "en": "From the battlestation's weapons officer, the points of the strike system the general staff asked to have explained:\\n\\nEach projectile is a solid rod of tungsten, chosen because it is dense and does not melt on the way down.\\nThere is no explosive in it. It does its damage by speed alone, so it can be stored aboard the station for years with no maintenance.\\nNo radiation is released, so our own troops can enter the target area once the strike is over.\\nA strike needs the station to be over the right part of the world, so the time from order to impact depends on where the target is.\\nEach rod is used once, and replacements have to be lifted to orbit, so the general staff should know how many are aboard before it gives an order.",
-  "ko": "전투 기지의 무기 장교가 일반 참모의 요청에 따라 타격 체계의 요점을 설명합니다:\\n\\n각 발사체는 밀도가 높고 낙하 중에 녹지 않아 선택된 텅스텐 봉입니다.\\n폭약은 들어 있지 않습니다. 속도만으로 피해를 주므로 유지 보수 없이 수년간 기지에 보관할 수 있습니다.\\n방사선이 방출되지 않으므로 타격이 끝나면 아군이 목표 지역에 진입할 수 있습니다.\\n타격하려면 기지가 해당 지역 상공에 있어야 하므로, 명령부터 탄착까지의 시간은 목표의 위치에 따라 달라집니다.\\n각 봉은 한 번만 쓸 수 있고 보충분은 궤도로 올려야 하므로, 총참모부는 명령을 내리기 전에 몇 발이 실려 있는지 알아야 합니다."
+  "ko": "전투 기지의 무기 장교가 총참모부의 요청에 따라 타격 체계의 요점을 설명합니다:\\n\\n각 발사체는 밀도가 높고 낙하 중에 녹지 않아 선택된 텅스텐 봉입니다.\\n폭약은 들어 있지 않습니다. 속도만으로 피해를 주므로 유지 보수 없이 수년간 기지에 보관할 수 있습니다.\\n방사선이 방출되지 않으므로 타격이 끝나면 아군이 목표 지역에 진입할 수 있습니다.\\n타격하려면 기지가 해당 지역 상공에 있어야 하므로, 명령부터 탄착까지의 시간은 목표의 위치에 따라 달라집니다.\\n각 봉은 한 번만 쓸 수 있고 보충분은 궤도로 올려야 하므로, 총참모부는 명령을 내리기 전에 몇 발이 실려 있는지 알아야 합니다."
  },
  "wonder_events.25.t": {
   "en": "Rods from God",
@@ -31529,7 +31529,7 @@
  },
  "wonder_events.32.f": {
   "en": "\\\"You asked the general staff to explain in plain words what the prototypes change, and I will. A warhead with a small fraction of a gram of antimatter in it fits anything that now carries a conventional shell or missile, and it strikes as hard as a bomb many times its size. An engine catalyzed with antimatter lets a ship or a supply column run for months on what it carries at the start, so our formations stop depending on fuel depots that an enemy can find and destroy. The facility cannot supply both programs at full speed. We recommend choosing one now and the other when the output allows.\\\"",
-  "ko": "\\\"일반 참모에게 시제품이 무엇을 바꾸는지 쉬운 말로 설명하라고 하셨으니 그러겠습니다. 1그램의 극히 일부만 되는 반물질을 넣은 핵탄두는 지금 재래식 포탄이나 미사일을 싣는 무엇에든 들어가며, 그 크기의 몇 배나 되는 폭탄만큼 강하게 타격합니다. 반물질 촉매 엔진은 처음에 실은 것만으로 함선이나 보급 대열이 몇 달을 달릴 수 있게 하여, 우리 부대는 적이 찾아내 파괴할 수 있는 연료 저장소에 더는 의존하지 않게 됩니다. 시설은 두 계획을 모두 전속력으로 뒷받침할 수 없습니다. 지금 하나를 고르고, 생산량이 허락할 때 나머지를 고르시기를 권고합니다.\\\""
+  "ko": "\\\"총참모부에 시제품이 무엇을 바꾸는지 쉬운 말로 설명하라고 하셨으니 그러겠습니다. 1그램의 극히 일부만 되는 반물질을 넣은 핵탄두는 지금 재래식 포탄이나 미사일을 싣는 무엇에든 들어가며, 그 크기의 몇 배나 되는 폭탄만큼 강하게 타격합니다. 반물질 촉매 엔진은 처음에 실은 것만으로 함선이나 보급 대열이 몇 달을 달릴 수 있게 하여, 우리 부대는 적이 찾아내 파괴할 수 있는 연료 저장소에 더는 의존하지 않게 됩니다. 시설은 두 계획을 모두 전속력으로 뒷받침할 수 없습니다. 지금 하나를 고르고, 생산량이 허락할 때 나머지를 고르시기를 권고합니다.\\\""
  },
  "wonder_events.32.t": {
   "en": "The Power of Annihilation",
@@ -32037,7 +32037,7 @@
  },
  "world_war_events.31.f": {
   "en": "\\\"You have come from the government to ask how far we got, so I will tell you. We took their first trench on the second morning and held it until evening. Then their reserves came up from the rear by train, and by midnight we were back where we had started. It was the same the time before. The wire was cut in some places and not in others, and where it was not, we lost most of a battalion. My officers did everything that was asked of them. I have written it all down for the general staff, with the names of the dead, and I will give you a copy to take back with you.\\\"",
-  "ko": "\\\"정부에서 우리가 어디까지 갔는지 물으러 오셨으니 말씀드리지요. 둘째 날 아침에 저들의 첫 참호를 점령해 저녁까지 지켰습니다. 그러자 후방에서 예비대가 기차로 올라왔고, 자정 무렵에는 출발했던 자리로 돌아와 있었습니다. 지난번도 똑같았습니다. 철조망은 어떤 곳은 끊겼고 어떤 곳은 끊기지 않았는데, 끊기지 않은 곳에서 대대 대부분을 잃었습니다. 제 장교들은 요구받은 일을 모두 해냈습니다. 일반 참모에게 낼 보고를 전사자 이름과 함께 모두 적어 두었으니, 돌아가실 때 사본을 드리겠습니다.\\\""
+  "ko": "\\\"정부에서 우리가 어디까지 갔는지 물으러 오셨으니 말씀드리지요. 둘째 날 아침에 저들의 첫 참호를 점령해 저녁까지 지켰습니다. 그러자 후방에서 예비대가 기차로 올라왔고, 자정 무렵에는 출발했던 자리로 돌아와 있었습니다. 지난번도 똑같았습니다. 철조망은 어떤 곳은 끊겼고 어떤 곳은 끊기지 않았는데, 끊기지 않은 곳에서 대대 대부분을 잃었습니다. 제 장교들은 요구받은 일을 모두 해냈습니다. 총참모부에 낼 보고를 전사자 이름과 함께 모두 적어 두었으니, 돌아가실 때 사본을 드리겠습니다.\\\""
  },
  "world_war_events.31.t": {
   "en": "The Same Line",
