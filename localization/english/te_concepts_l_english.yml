@@ -336,6 +336,7 @@
  amendment_undivided_farm_succession_desc:0 "An [concept_amendment] letting one heir take the family farm whole and pay the others out. Under Forced Heirship, peasants no longer have fewer children to keep the plot whole. In farming states, the siblings who do not inherit leave the land, so migration rises. The rise scales with the state's share of Peasants and Farmers, and it is refreshed at each state's yearly update. The amendment also raises the target of the [concept_inheritance_concentration] by #v 10#!."
  amendment_whistleblower_shield:0 "Whistleblower Protection Act"
  amendment_whistleblower_shield_desc:0 "An [concept_amendment] protecting government employees who expose malfeasance from prosecution, boosting transparency at the cost of state authority."
+ amendment_worker_board_seats_desc:0 "An [concept_amendment] letting the workers of every large company elect members of its board. The workers' members see what the company pays for, so no company breaks a strike, and they press it to retrain workers it no longer needs, so displaced workers find other work faster."
  anglo_union:0 "Anglosphere"
  anti_colonial_momentum_modifier_desc:0 "The crackdown on anti-colonial intellectuals has only strengthened their movement."
  anti_minority_boycott_modifier_desc:0 "State-encouraged boycotts of minority businesses are deepening social divisions and breeding resentment."

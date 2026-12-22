@@ -1,0 +1,24 @@
+﻿# The Wage Pact (events/te_labor_events.txt; docs/systems/mod_systems/labor_association_laws.md).
+
+# Country, five years. Displaced workers also find other work faster while it
+# holds (te_ap_disp_drain_labor_value).
+te_wage_pact_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	# More than Sectoral Bargaining's own +0.004, so the pact turns wages from
+	# a push on prices into a small brake.
+	country_wage_pressure_add = -0.006
+	# Takes back Sectoral Bargaining's higher floor under pay.
+	building_minimum_wage_mult = -0.1
+}
+
+# An interest group, five years, decaying: the side the decision favored, and
+# the other.
+te_wage_pact_welcomed = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	interest_group_approval_add = 2
+}
+
+te_wage_pact_resented = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	interest_group_approval_add = -2
+}
