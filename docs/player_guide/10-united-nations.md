@@ -374,7 +374,6 @@ Punitive topics need grounds. Every country has a **case strength** from 0 to
 | Court ruling defied | 6 |
 | Mandate abused | 20 |
 | Severe covert operation exposed | 15 |
-| Other covert operation exposed, if the target brings the evidence | 8 |
 | Nuclear first strike | 40 |
 | Tactical nuclear strike | 20 |
 | Nuclear retaliation | 10 |

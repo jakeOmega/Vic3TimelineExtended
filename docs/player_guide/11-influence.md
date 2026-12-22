@@ -796,19 +796,18 @@ figures.
 
 A country that catches your operation decides first whether to expose it. If it
 runs a Covert Warfare journal entry of its own, a player gets an event, A
-Foreign Operation Uncovered, with up to four ways to expose it and "Let it
-run, and watch"; a country without the entry exposes at once, and the AI chooses by
+Foreign Operation Uncovered, with three ways to expose it and "Let it run, and
+watch"; a country without the entry exposes at once, and the AI chooses by
 chance (see [How the AI runs covert
 operations](#how-the-ai-runs-covert-operations)).
 
-The exposures differ in what follows once the exposure is settled:
+The three exposures differ in what follows once the exposure is settled:
 
 | Option | What follows |
 |---|---|
 | Expose them and shore up our counterintelligence | Counterintelligence Alert: +6 intelligence capacity and more separatism and coup resistance, fading over five years. A second exposure renews it rather than adding a second. |
-| Expose them and expel their diplomats | −25 relations; the sponsor's network inside your country loses another 25, and any network you run inside theirs loses 25 when they answer in kind. Neither country can improve relations with the other for five years, or sign a new treaty with it for one. |
+| Expose them and expel their diplomats | −25 relations; the sponsor's network inside your country loses another 25, and any network you run inside theirs loses 25 when they answer in kind. |
 | Expose them and turn it against them | A network of up to 25 inside the sponsor's country. Without a Covert Warfare journal entry by then, you shore up instead. |
-| Expose them and bring the evidence to the United Nations | +8 to the sponsor's [case strength](10-united-nations.md). Any network you run inside the sponsor loses 25, and all three of your covert defenses drop by 10, recovering over five years. Offered to United Nations members, for operations that are not severe (a severe one goes on the record by itself) and by a country you are not at war with. |
 
 A notification reports the follow-up once it lands. If you would rather not be
 asked each time, the Counterintelligence section's standing order settles every
@@ -841,7 +840,7 @@ counterintelligence.
 
 A country that exposed your operation without choosing a follow-up (one without
 a Covert Warfare journal entry, or an AI) gets the Foreign Interference Detected
-event, which names you and the operation, and offers the same follow-ups.
+event, which names you and the operation, and offers the same three follow-ups.
 That event fires at most once every two years per country.
 
 When you are the target, the Spy Caught icon and the Last Caught line in the
