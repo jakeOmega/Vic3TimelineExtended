@@ -1,0 +1,16 @@
+﻿# The Wage Pact's yearly roll (events/te_labor_events.txt).
+
+on_yearly_pulse_country = {
+	on_actions = {
+		te_wage_pact_yearly
+	}
+}
+
+# High inflation or a slump seldom lasts, so it rolls high: 25% a year while
+# the country qualifies.
+te_wage_pact_yearly = {
+	random_events = {
+		750 = 0
+		250 = te_labor_events.1
+	}
+}

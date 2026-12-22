@@ -38,11 +38,14 @@ TE_AP_DISPLACEMENT_ROBOT_TAX_FACTOR = 0.5
 # proportion, so a country short of workers is barely charged for automating.
 TE_AP_DISP_UNEMP_FULL = 0.1
 # The share of the pool that finds other work each month: about an
-# eleven-month half-life, faster with schools and retraining.
+# eleven-month half-life, faster with schools, retraining, workers on company
+# boards and a wage pact.
 TE_AP_DISP_DRAIN_BASE = 0.06
 TE_AP_DISP_DRAIN_PUBLIC_SCHOOLS = 0.02
 TE_AP_DISP_DRAIN_OTHER_SCHOOLS = 0.01
 TE_AP_DISP_DRAIN_RETRAINING = 0.02
+TE_AP_DISP_DRAIN_BOARD_SEATS = 0.02
+TE_AP_DISP_DRAIN_WAGE_PACT = 0.02
 # How fast the high-water mark of automated levels follows them down, a month:
 # a building that leaves a robotic method and returns within months displaces
 # almost no one a second time.
@@ -254,12 +257,13 @@ te_ap_disp_inflow_value = {
 }
 
 # The share of the pool that drains each month: TE_AP_DISP_DRAIN_BASE, more
-# under a schools law and while a retraining programme runs. Law and modifier
-# checks only, so the panels may read it.
+# under a schools law, while a retraining programme runs, with Worker Board
+# Seats and during a Wage Pact. Law, amendment and modifier checks only, so the panels may read it.
 te_ap_disp_drain_value = {
 	value = TE_AP_DISP_DRAIN_BASE
 	add = te_ap_disp_drain_schools_value
 	add = te_ap_disp_drain_retraining_value
+	add = te_ap_disp_drain_labor_value
 }
 
 te_ap_disp_drain_schools_value = {
@@ -290,6 +294,28 @@ te_ap_disp_drain_retraining_value = {
 		}
 		value = TE_AP_DISP_DRAIN_RETRAINING
 	}
+}
+
+# The labor laws' part (labor_association_laws.md): each adds its own.
+te_ap_disp_drain_labor_value = {
+	value = 0
+	if = {
+		limit = {
+			active_law:lawgroup_labour_associations ?= {
+				has_amendment = amendment_type:amendment_worker_board_seats
+			}
+		}
+		add = TE_AP_DISP_DRAIN_BOARD_SEATS
+	}
+	if = {
+		limit = { has_modifier = te_wage_pact_modifier }
+		add = TE_AP_DISP_DRAIN_WAGE_PACT
+	}
+}
+
+# The Wage Pact's part, for its option's tooltip.
+te_ap_disp_drain_wage_pact_display = {
+	value = TE_AP_DISP_DRAIN_WAGE_PACT
 }
 
 # Next month's pool: what is left after the drain, plus the inflow.
@@ -438,7 +464,7 @@ te_ap_disp_unemp_display = {
 }
 
 # The drain a month, as a share, and the pool's half-life it gives, in months
-# (ln 2 over the drain, near enough for drains of 0.06 to 0.1).
+# (ln 2 over the drain, near enough for drains of 0.06 to 0.14).
 te_ap_disp_halflife_display = {
 	value = 0.693
 	divide = te_ap_disp_drain_value

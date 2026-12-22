@@ -585,6 +585,9 @@ class DisplacementTest(unittest.TestCase):
         self.assertIn(f"adds {_const('TE_AP_DISP_DRAIN_PUBLIC_SCHOOLS') * 100:g} points", drains)
         self.assertIn(f"add {_const('TE_AP_DISP_DRAIN_OTHER_SCHOOLS') * 100:g}.", drains)
         self.assertIn(f"adds {_const('TE_AP_DISP_DRAIN_RETRAINING') * 100:g} while", drains)
+        self.assertEqual(_const("TE_AP_DISP_DRAIN_BOARD_SEATS"), _const("TE_AP_DISP_DRAIN_WAGE_PACT"))
+        self.assertIn(f"$amendment_worker_board_seats$ adds {_const('TE_AP_DISP_DRAIN_BOARD_SEATS') * 100:g}, and so does",
+                      drains)
         self.assertIn("half as many", _loc_value("te_ap_law_displacement_half_tt"))
         laws = _read(LAWS)
         self.assertIn("te_ap_law_displacement_tt", _top_level(laws, "law_unrestricted_automation"))

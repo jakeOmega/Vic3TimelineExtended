@@ -848,6 +848,71 @@ amendment_spoils_system = {
 }
 
 # ======================================================================
+#  LABOR ASSOCIATIONS
+#  Docs: docs/systems/mod_systems/labor_association_laws.md
+# ======================================================================
+
+# Worker Board Seats - the workers of every large company elect members of its
+# board: West Germany's coal and steel codetermination (1951) and its
+# Mitbestimmungsgesetz (1976), and Sweden's board representation (1973). Its
+# parent is Sectoral Bargaining, so interest groups take the same stance on
+# it. Not under state-controlled unions, whose delegates would be the
+# state's, nor under Factory Councils, which already run the works. Script
+# reads it twice: no firm can break a strike (te_pa_sb_barred_law) and
+# displaced workers find work faster (te_ap_disp_drain_labor_value).
+amendment_worker_board_seats = {
+	parent = law_sectoral_bargaining
+
+	allowed_laws = {
+		law_right_to_associate
+		law_sectoral_bargaining
+	}
+
+	modifier = {
+		interest_group_ig_trade_unions_pol_str_mult = 0.05
+		state_radicals_from_political_movements_mult = -0.05
+		# Owners are slower to put money into a board they share.
+		country_company_construction_efficiency_bonus_add = -0.05
+	}
+
+	# Companies with boards to sit on, and private owners.
+	possible = {
+		has_technology_researched = modern_management_techniques
+		NOR = {
+			has_law = law_type:law_command_economy
+			has_law = law_type:law_cooperative_ownership
+			has_law = law_type:law_industry_banned
+		}
+	}
+
+	would_sponsor = {
+		OR = {
+			is_interest_group_type = ig_trade_unions
+			AND = {
+				exists = scope:approval
+				scope:approval > 0
+			}
+		}
+	}
+
+	ai_will_revoke = {
+		any_interest_group = {
+			is_in_government = yes
+			law_stance = {
+				law = law_type:law_sectoral_bargaining
+				value < neutral
+			}
+		}
+	}
+
+	can_repeal = {
+		legitimacy >= legitimacy_to_repeal_amendment
+	}
+
+	amendment_activism_multiplier = 0.5
+}
+
+# ======================================================================
 #  POLICING
 #  Spec: docs/superpowers/archive/specs/2026-10-04-policing-laws-design.md
 # ======================================================================
