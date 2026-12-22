@@ -426,7 +426,6 @@ st_dp_escalation_weekly_schedule = {
 on_yearly_pulse_state = {
 	on_actions = {
 		global_warming_update_on_action
-		violent_hostility_on_action
 		migration_crowding_on_action
 		religious_mission_conversion_on_action
 		free_port_tariff_update_on_action
@@ -1890,6 +1889,7 @@ state_yearly_cultural_acceptance_add_on_action = {
 	}
 }
 
+# Hooked in te_demog_on_actions.txt, after the census: see there.
 violent_hostility_on_action = {
 	effect = {
 		save_scope_as = curr_state
@@ -1982,7 +1982,7 @@ violent_hostility_on_action = {
 							}
 							state_region = { add_devastation = 25 } # percent: the effect takes 0..100, the trigger reads 0..1
 							trigger_mass_migration = {
-								POP_RATIO = 0.8
+								POP_RATIO = 0.3 # owner, 2026-12-22 (was 0.8, which emptied a country's minorities in a year or two)
 							}
 						}
 					}
@@ -2045,7 +2045,7 @@ violent_hostility_on_action = {
 							}
 							state_region = { add_devastation = 10 }
 							trigger_mass_migration = {
-								POP_RATIO = 0.5
+								POP_RATIO = 0.1 # owner, 2026-12-22 (was 0.5)
 							}
 						}
 					}

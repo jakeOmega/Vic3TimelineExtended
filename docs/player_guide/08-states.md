@@ -919,8 +919,9 @@ refugees.
 Under Full, a state in serious trouble sends up to 2% of its people abroad each
 year. Two thirds go to neighboring countries first, the rest farther. A country
 takes in up to 2% of its own population a year, more or less with its Refugee
-Intake, and only cultures it accepts well enough. Each level of the Ministry of
-Refugee Affairs lowers the acceptance refugees need by 5. Closed Borders takes
+Intake, and only cultures it accepts well enough. Refugees need 20 less acceptance
+than other migrants, and 5 less again for each level of the Ministry of Refugee
+Affairs. Closed Borders takes
 nobody, and neither do countries in serious trouble or at war with the one people
 flee. The Net Migration tooltip counts those who left and those who came.
 
