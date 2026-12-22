@@ -1,0 +1,159 @@
+﻿# Custom religion: the founding (te_custom_religion_effects.txt).
+#
+# Declared on je_create_new_religion as scaling modifiers, from the commitment to the
+# settlement. Never add or remove these by script.
+
+te_cr_revelation_doubted = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	country_legitimacy_base_add = -10
+}
+
+te_cr_ferment = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_authority_mult = -0.1
+}
+
+te_cr_prophets_following = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	interest_group_ig_devout_pol_str_mult = 0.25
+}
+
+# One point of approval; the multiplier is the doctrines' total for the group (te_cr_ap_*).
+te_cr_view_landowners = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	interest_group_ig_landowners_approval_add = 1
+}
+
+te_cr_view_industrialists = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	interest_group_ig_industrialists_approval_add = 1
+}
+
+te_cr_view_trade_unions = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	interest_group_ig_trade_unions_approval_add = 1
+}
+
+te_cr_view_intelligentsia = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	interest_group_ig_intelligentsia_approval_add = 1
+}
+
+te_cr_view_armed_forces = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	interest_group_ig_armed_forces_approval_add = 1
+}
+
+te_cr_view_petty_bourgeoisie = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	interest_group_ig_petty_bourgeoisie_approval_add = 1
+}
+
+te_cr_view_rural_folk = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	interest_group_ig_rural_folk_approval_add = 1
+}
+
+# One doctrine; the multiplier is how many the movement shares (te_cr_mv_*).
+te_cr_cause_anti_war = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	state_pop_support_movement_anti_war_mult = 0.25
+}
+
+te_cr_cause_cultural_majority = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	state_pop_support_movement_cultural_majority_mult = 0.25
+}
+
+te_cr_cause_fascist = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	state_pop_support_movement_fascist_mult = 0.25
+}
+
+te_cr_cause_labor = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	state_pop_support_movement_labor_mult = 0.25
+}
+
+te_cr_cause_liberal = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	state_pop_support_movement_liberal_mult = 0.25
+}
+
+te_cr_cause_minority_rights = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	state_pop_support_movement_minority_rights_mult = 0.25
+}
+
+te_cr_cause_positivist = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	state_pop_support_movement_positivist_mult = 0.25
+}
+
+te_cr_cause_radical = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	state_pop_support_movement_radical_mult = 0.25
+}
+
+te_cr_cause_reactionary = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	state_pop_support_movement_reactionary_mult = 0.25
+}
+
+te_cr_cause_religious_majority = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	state_pop_support_movement_religious_majority_mult = 0.25
+}
+
+te_cr_cause_royalist_absolutist = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	state_pop_support_movement_royalist_absolutist_mult = 0.25
+}
+
+te_cr_cause_socialist = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	state_pop_support_movement_socialist_mult = 0.25
+}
+
+te_cr_cause_utilitarian = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	state_pop_support_movement_utilitarian_mult = 0.25
+}
+
+# On the country, from te_cr_refresh_standing alone.
+
+te_cr_revelation = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_authority_mult = 0.15
+}
+
+te_cr_national_church = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_prestige_mult = 0.1
+	country_authority_mult = 0.1
+}
+
+te_cr_plural_settlement = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_prestige_mult = 0.05
+	state_radicals_from_political_movements_mult = -0.1
+}
+
+te_cr_peoples_church = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_legitimacy_base_add = 5
+}
+
+# On the country, timed: the state went back to the old church.
+
+te_cr_reconciled = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	country_legitimacy_base_add = -20
+}
+
+# On the prophet.
+
+te_cr_prophet_renown = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	character_popularity_add = 50
+}

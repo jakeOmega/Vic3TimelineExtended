@@ -5967,6 +5967,28 @@
  te_culture_merge.4.t:0 "The [SCOPE.sCulture('te_cm_ev_result').GetName] Merge Is Complete"
 
 #
+# TE_CUSTOM_RELIGION
+#
+ te_custom_religion.1.a:0 "The vision was true. I will carry it on."
+ te_custom_religion.1.a.tt:0 "Readiness falls by #R 25#!. The new ruler takes up the faith as its founder."
+ te_custom_religion.1.b:0 "Let it be buried with the one who saw it."
+ te_custom_religion.1.d:0 "The faith we are preaching began with a vision, and the ruler who had it no longer rules. The preachers want to know whether [ROOT.GetCountry.GetRuler.GetFullName] will put their own name to it. The clergy of the old faith have sent word that they would forget the matter if we did."
+ te_custom_religion.1.f:0 "To the government, from the preachers of the new faith.\n\nWe were taught that the vision was given to one person. We have been asked in every town since the news whether it can be given to a second, and we have told people that the answer will come from the capital. Some of us think the vision was true whoever holds the seal. Others joined because they trusted the one who told it. Attendance has fallen since the news came. We have kept the meetings open and the collections separate, and we ask for instructions."
+ te_custom_religion.1.t:0 "Without the Visionary"
+ te_custom_religion.2.a:0 "Then let the whole country mourn a martyr."
+ te_custom_religion.2.a.tt:0 "Readiness rises by #G 20#!"
+ te_custom_religion.2.b:0 "No processions. The faith is larger than one preacher."
+ te_custom_religion.2.b.tt:0 "Readiness stays as it is"
+ te_custom_religion.2.d:0 "The prophet of the new faith is gone from the country, and the followers will not be back at work this week. They are asking the government to name the prophet a martyr. The preachers say that a public mourning would settle the undecided. The police expect trouble at every gathering."
+ te_custom_religion.2.f:0 "The followers had been told to go home and had not. They sat on the floor of the hall where the prophet used to speak, in rows, facing the front. Someone had left the lamp burning beside the chair. A woman near the door was teaching a child the words, a line at a time, and the child kept getting the third line wrong. More people came in, saw where the others were looking, and sat down."
+ te_custom_religion.2.t:0 "The Empty Place"
+ te_custom_religion.3.a:0 "Tell them the day is close."
+ te_custom_religion.3.a.tt:0 "We can now proclaim the faith without making [Concept('concept_radical', 'radicals')] of old believers, through #b Prepare the Break#! in the #b $je_create_new_religion$#! journal entry"
+ te_custom_religion.3.d:0 "Every office of the government now has its instructions for the day the new faith becomes the state's. The oaths have been rewritten and the preachers have been given their districts. Officials who will not serve the new faith have said so and been replaced. They are waiting for the proclamation."
+ te_custom_religion.3.f:0 "Notes for officials, to be opened on the day of the proclamation:\n\nThe old form of the oath is no longer valid. Use the enclosed one.\nRegisters of births, marriages and deaths stay where they are until you are told otherwise.\nNobody is to be asked which faith they hold when they come to an office on ordinary business.\nA preacher who asks for the keys to a building must show a letter from the capital.\nReport any disturbance the same day."
+ te_custom_religion.3.t:0 "Ready for the Break"
+
+#
 # TE_DEBUG_CC
 #
  te_debug_cc.1.a:0 "Close."
