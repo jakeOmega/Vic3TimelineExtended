@@ -1,9 +1,11 @@
-﻿# The mod's two migration laws (owner, 2026-12-21). The base game's three filter
-# migrants by culture only: a pop moves where its acceptance reaches the
-# country's restrictiveness. These two are open to every culture and choose by
-# something else: Guest Workers by who can work, Selective Immigration by
-# training. Neither runs the Migration Controls institution, whose levels are a
-# cultural filter (common/laws/modified.txt).
+﻿# The mod's two migration laws (owner, 2026-12-21). Like the base game's three,
+# each sets the acceptance a pop needs to move here, in a ladder fixed by law
+# (owner, 2026-12-22): none under No Migration Controls, 40 for Guest Workers,
+# 50 for Selective Immigration, 60 for Migration Controls at level 6, 101 for
+# Closed Borders. A culture that shares nothing has 20 acceptance under National
+# Supremacy, 40 under Cultural Exclusion and 60 under Universal Citizenship
+# (common/laws/modified.txt), so each step bars strangers under one more of them.
+# Guest Workers then chooses by who can work, Selective Immigration by training.
 #
 # Both are laws of their own, not variants of Migration Controls: a variant
 # takes its parent's ideology stances, and the nationalists who back controls
@@ -31,6 +33,7 @@ law_guest_workers = {
 	}
 
 	modifier = {
+		country_migration_restrictiveness_add = 40
 		country_mass_migration_attraction_mult = 0.25
 		state_migration_pull_mult = 0.1
 		# Hired for a term and housed apart, few take up the majority's ways.
@@ -51,7 +54,7 @@ law_guest_workers = {
 	}
 }
 
-# Canada's points system (1967): any nationality, chosen by schooling and trade.
+# Canada's points system (1967): chosen by schooling and trade.
 law_selective_immigration = {
 	group = lawgroup_migration
 
@@ -68,6 +71,7 @@ law_selective_immigration = {
 	}
 
 	modifier = {
+		country_migration_restrictiveness_add = 50
 		country_mass_migration_attraction_mult = -0.4
 		# Every application is examined.
 		country_bureaucracy_investment_cost_factor_mult = 0.05
