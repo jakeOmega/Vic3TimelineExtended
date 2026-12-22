@@ -872,7 +872,7 @@ class TestRelease(unittest.TestCase):
         script = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(script)
         with tempfile.TemporaryDirectory() as tmp:
-            for rel in (script.TYPES_FILE, script.TRIGGERS, script.RULES, MS_MODIFIERS.relative_to(ROOT)):
+            for rel in (*script.TYPES_FILES, script.TRIGGERS, script.RULES, MS_MODIFIERS.relative_to(ROOT)):
                 (Path(tmp) / rel).parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy(ROOT / rel, Path(tmp) / rel)
             script.run(tmp)
