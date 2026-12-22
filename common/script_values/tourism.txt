@@ -2847,6 +2847,18 @@ tourism_throughput_from_skyscraper = {
 	}
 }
 
+# Visitors from the partners of the owner's Visa Waivers (#546): stored on the
+# country by te_treaty_amounts.1, at most te_visa_tourism_cap (+20%).
+tourism_throughput_from_visa_waivers = {
+	value = 0
+	owner ?= {
+		if = {
+			limit = { has_variable = te_visa_tourism }
+			add = var:te_visa_tourism
+		}
+	}
+}
+
 # Decree bonus: now applied via building_tourism_industry_throughput_add on decree_promote_tourism
 # tourism_throughput_from_decree: REMOVED (moved to decree modifier block)
 
@@ -2907,6 +2919,7 @@ total_tourism_throughput_bonus_percent = {
 	add = tourism_throughput_from_art
 	add = tourism_throughput_from_parks
 	add = tourism_throughput_from_skyscraper
+	add = tourism_throughput_from_visa_waivers
 	# Decree now handled via decree modifier block
 }
 
@@ -2957,6 +2970,15 @@ tourism_fill_art_pct = {
 tourism_fill_parks_pct = {
 	value = tourism_throughput_from_parks
 	divide = 0.375
+	multiply = 100
+	min = 0
+	max = 100
+}
+
+# Cap +20% (te_visa_tourism_cap), approached and never reached.
+tourism_fill_visa_waivers_pct = {
+	value = tourism_throughput_from_visa_waivers
+	divide = te_visa_tourism_cap
 	multiply = 100
 	min = 0
 	max = 100
