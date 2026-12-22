@@ -7272,6 +7272,25 @@
  te_peg.3.t:0 "The Suspension Lapses"
 
 #
+# TE_SCHOOLING_EVENTS
+#
+ te_schooling_events.1.a:0 "The state will pay for those who can do the work."
+ te_schooling_events.1.b:0 "Whoever wants a degree can pay for it."
+ te_schooling_events.1.d:0 "Students pay fees to study at a university, and most families cannot afford them. The [SCOPE.gsInterestGroup('schooling_sponsor_ig').GetName] ask for an [concept_amendment] to [SCOPE.sLaw('schools_law').GetName] under which the state pays the fees instead. More of the young would go on to a university, and fewer would start work straight from school. The owners of the great estates say that they would be taxed for the schooling of other people's children."
+ te_schooling_events.1.f:0 "\"I teach the oldest class at my school, so I am the one the pupils come to when they have to decide. This year I told four of them that they should go on to a university. One has parents who can pay, and she is going. The second has an uncle who will lend him the money for one year, and he hopes to find the rest while he studies. The other two thanked me and said they had already asked at home. They are both good at mathematics, better than I was at their age. I have been asked to speak to the government for the teachers of this district, and I would like to talk about those two.\""
+ te_schooling_events.1.t:0 "Who Pays the Fees"
+ te_schooling_events.2.a:0 "Everyone who finishes will have somewhere to go."
+ te_schooling_events.2.b:0 "Seventeen is old enough to find a job."
+ te_schooling_events.2.d:0 "The law keeps everyone at school until 17, and many leave with no course or training to go on to. The [SCOPE.gsInterestGroup('schooling_sponsor_ig').GetName] ask for an [concept_amendment] to [SCOPE.sLaw('schools_law').GetName] promising a place to everyone who finishes: at a university, at a college or in a trade. The young would start work a year later. Employers say they need them now."
+ te_schooling_events.2.f:0 "Report of the secondary school heads on what their leavers do next. In the last week of the school year we asked everyone who was leaving where they were going. A third had a place at a university or a college. A third had found work. The rest wrote that they were waiting to hear, or left the line empty. We went back to those who left it empty. Several had applied to a course that was already full. Others had wanted to learn a trade and had found no one in it who would take them on. We think that a pupil who has finished school should be told, before the last day, where there is a place for them. The figures for each school are enclosed."
+ te_schooling_events.2.t:0 "What Comes After School"
+ te_schooling_events.3.a:0 "Keep the schools open in the evening."
+ te_schooling_events.3.b:0 "They had their schooling when they were young."
+ te_schooling_events.3.d:0 "Most working people left school long ago and have been taught little since. The [SCOPE.gsInterestGroup('schooling_sponsor_ig').GetName] ask for an [concept_amendment] to [SCOPE.sLaw('schools_law').GetName] opening evening classes for adults and broadcasting courses that people can follow at home. Shopkeepers and small employers say they will be the ones asked to spare their staff for it."
+ te_schooling_events.3.f:0 "The desks had been made for children, and the men and women who came in from work sat at them sideways. The teacher had written a sum on the board and was going from row to row. A woman in the second row had taken off her coat and then put it on again, because the heating went off when the children went home. She had filled a page and crossed most of it out. The man beside her turned his own page toward her and pointed to the line where he had carried the figure over. She read it through twice and started the sum again underneath."
+ te_schooling_events.3.t:0 "The Evening Class"
+
+#
 # TE_SEABED
 #
  te_seabed.10.a:0 "Close the rest of the field as a reserve."

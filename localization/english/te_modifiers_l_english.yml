@@ -861,6 +861,8 @@
  ship_battle_against_ship_type_swarm_coordination_vessel_accuracy_mult_desc:0 "$ship_accuracy_add_desc$"
  ship_battle_against_ship_type_swarm_coordination_vessel_hull_damage_mult:0 "$ship_type_swarm_coordination_vessel$ $ship_hull_damage_add$"
  ship_battle_against_ship_type_swarm_coordination_vessel_hull_damage_mult_desc:0 "$ship_hull_damage_add_desc$"
+ state_adult_training_add:0 "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Adult Learning a Year[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ state_adult_training_add_desc:0 "When a state can teach more than its people know, adults make up part of the difference each year. The usual share is 2%, and this adds to it. Used by the census for Skills on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  state_ageing_rate_add:0 "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Aging in Longevity Care[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  state_ageing_rate_add_desc:0 "How much more slowly the bodies of people in longevity care age: at -10% a body ages nine-tenths of a year each year, at -100% it stops aging. Who is in care depends on the health laws, the augmentation laws and wealth. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  state_arable_land_mult:0 "Arable Land"

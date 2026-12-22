@@ -303,7 +303,10 @@ te_demog_sk_store_area = {
 		set_local_variable = { name = te_sk_rate value = local_var:te_sk_entry }
 		if = {
 			limit = { local_var:te_sk_t_$A$ > var:te_dg_sk_$A$ }
-			change_local_variable = { name = te_sk_rate add = te_demog_k_sk_adult }
+			change_local_variable = {
+				name = te_sk_rate
+				add = { value = te_demog_k_sk_adult add = modifier:state_adult_training_add min = 0 }
+			}
 		}
 		set_local_variable = {
 			name = te_sk_h
