@@ -40152,8 +40152,8 @@ te_pa_gen_odb_ethno_nationalist_movement_citizenship_narrow = {
 # none (od_best_candidates).
 te_pa_gen_odb_ethno_nationalist_movement_migration = {
 	value = 0
-	if = { limit = { owner = { NOT = { has_law = law_type:law_migration_controls } any_law = { type = law_type:law_migration_controls law_is_available = yes } NOT = { OR = { has_law = law_type:law_migration_controls has_law = law_type:law_national_quotas } } NOT = { te_pa_said_no = { LAW = law_migration_controls } } } } value = 5079 }
-	else_if = { limit = { owner = { NOT = { has_law = law_type:law_national_quotas } any_law = { type = law_type:law_national_quotas law_is_available = yes } NOT = { OR = { has_law = law_type:law_migration_controls has_law = law_type:law_national_quotas } } NOT = { te_pa_said_no = { LAW = law_national_quotas } } } } value = 5207 }
+	if = { limit = { owner = { NOT = { has_law = law_type:law_national_quotas } any_law = { type = law_type:law_national_quotas law_is_available = yes } NOT = { OR = { has_law = law_type:law_national_quotas } } NOT = { te_pa_said_no = { LAW = law_national_quotas } } } } value = 5207 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_migration_controls } any_law = { type = law_type:law_migration_controls law_is_available = yes } NOT = { OR = { has_law = law_type:law_closed_borders has_law = law_type:law_migration_controls has_law = law_type:law_national_quotas } } NOT = { te_pa_said_no = { LAW = law_migration_controls } } } } value = 4079 }
 	else_if = { limit = { owner = { NOT = { has_law = law_type:law_closed_borders } any_law = { type = law_type:law_closed_borders law_is_available = yes } NOT = { OR = { has_law = law_type:law_closed_borders has_law = law_type:law_migration_controls has_law = law_type:law_national_quotas } } NOT = { te_pa_said_no = { LAW = law_closed_borders } } } } value = 4088 }
 }
 
@@ -41518,8 +41518,8 @@ te_pa_gen_odb_reactionary_movement_governance_principles = {
 # (od_best_candidates).
 te_pa_gen_odb_reactionary_movement_migration = {
 	value = 0
-	if = { limit = { owner = { NOT = { has_law = law_type:law_migration_controls } any_law = { type = law_type:law_migration_controls law_is_available = yes } NOT = { OR = { has_law = law_type:law_migration_controls has_law = law_type:law_national_quotas } } NOT = { te_pa_said_no = { LAW = law_migration_controls } } } } value = 5079 }
-	else_if = { limit = { owner = { NOT = { has_law = law_type:law_national_quotas } any_law = { type = law_type:law_national_quotas law_is_available = yes } NOT = { OR = { has_law = law_type:law_migration_controls has_law = law_type:law_national_quotas } } NOT = { te_pa_said_no = { LAW = law_national_quotas } } } } value = 5207 }
+	if = { limit = { owner = { NOT = { has_law = law_type:law_national_quotas } any_law = { type = law_type:law_national_quotas law_is_available = yes } NOT = { OR = { has_law = law_type:law_national_quotas } } NOT = { te_pa_said_no = { LAW = law_national_quotas } } } } value = 5207 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_migration_controls } any_law = { type = law_type:law_migration_controls law_is_available = yes } NOT = { OR = { has_law = law_type:law_closed_borders has_law = law_type:law_migration_controls has_law = law_type:law_national_quotas } } NOT = { te_pa_said_no = { LAW = law_migration_controls } } } } value = 4079 }
 	else_if = { limit = { owner = { NOT = { has_law = law_type:law_closed_borders } any_law = { type = law_type:law_closed_borders law_is_available = yes } NOT = { OR = { has_law = law_type:law_closed_borders has_law = law_type:law_migration_controls has_law = law_type:law_national_quotas } } NOT = { te_pa_said_no = { LAW = law_closed_borders } } } } value = 4088 }
 }
 
