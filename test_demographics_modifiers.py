@@ -790,6 +790,12 @@ class TestModifierNamesRenderWithNoPlayer(unittest.TestCase):
             for entry, plain in self.GUARD.findall(value):
                 guarded[entry] = plain
                 self.assertIn(plain, self.loc, key)
+        # The skill levels' descriptions guard a script value the same way, not a GetCustom.
+        rises = {entry for entry in guarded if entry.startswith("te_demog_sk_rise_")}
+        self.assertEqual(len(rises), 11)
+        for entry in rises:
+            self.assertEqual(guarded.pop(entry), "te_demog_census_off_none", entry)
+            self.assertIn(f"GetPlayer.MakeScope.ScriptValue('{entry}')", self.loc[entry + "_ingame"])
         self.assertEqual(set(guarded), {"te_demog_census_off_name", "te_demog_census_off_desc", "te_demog_line_name",
                                         "te_demog_census_off_open",
                                         "te_demog_wf_replaced_name", "te_demog_wf_womens_name",
