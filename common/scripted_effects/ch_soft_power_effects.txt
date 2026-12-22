@@ -6,10 +6,13 @@
 # income and the five acts on ourselves, which the panel and the AI share.
 # ============================================================================
 
-# Monthly, for every country with the Ministry of Culture. Scope: country.
+# Monthly, for every country whose journal entry stands; the monthly update that
+# calls this runs for every country from game start, and a stock must not build
+# before the panel that spends it. The Ministry of Culture is not needed: without
+# it ch_soft_power_income is lower. Scope: country.
 ch_soft_power_monthly = {
 	if = {
-		limit = { has_law = law_type:law_ministry_of_culture }
+		limit = { has_journal_entry = je_cultural_hegemony }
 		if = {
 			limit = { NOT = { has_variable = ch_soft_power } }
 			set_variable = { name = ch_soft_power value = 0 }

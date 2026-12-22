@@ -1175,6 +1175,8 @@ ORG_DEMAND_LAWS: tuple = (
     "law_creative_commons", "law_corporate_genetic_licensing", "law_unrestricted_automation",
     # Slice E's (the pan-religious type), by slice B's rule, less the laws already listed.
     "law_religious_schools",
+    # National Quotas (2026-12-22): the ethno-nationalist and reactionary movements strongly approve it.
+    "law_national_quotas",
 )
 
 # The breadth ladders (the review of 2026-12-04): the citizenship and minority-rights laws from the narrowest to the

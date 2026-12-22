@@ -38,7 +38,7 @@ class StockTests(unittest.TestCase):
     def test_income_is_the_base_plus_the_share(self):
         values = read(VALUES)
         self.assertRegex(values, r"(?m)^ch_soft_power_income_base = 2$")
-        income = block(values, "ch_soft_power_income")
+        income = block(values, "ch_soft_power_income_full")
         self.assertIn("add = var:ch_total", income)
         # Art, Tourism and Digital Culture pay through a modifier, so their tooltips show it.
         self.assertIn("add = modifier:country_ch_soft_power_income_add", income)
@@ -54,13 +54,23 @@ class StockTests(unittest.TestCase):
         self.assertRegex(values, r"(?m)^ch_soft_power_cap_months = 36$")
         self.assertRegex(values, r"(?m)^ch_soft_power_cap_min = 100$")
         self.assertRegex(block(values, "ch_soft_power_cap"),
-                         r"value = ch_soft_power_income\n\tmultiply = ch_soft_power_cap_months\n\tmin = ch_soft_power_cap_min")
+                         r"value = ch_soft_power_income_full\n\tmultiply = ch_soft_power_cap_months\n\tmin = ch_soft_power_cap_min")
 
     def test_a_full_stock_earns_nothing_and_income_never_passes_the_cap(self):
         monthly = block(read(EFFECTS), "ch_soft_power_monthly")
         self.assertRegex(monthly, r"limit = \{ var:ch_soft_power < ch_soft_power_cap \}\n\t\t\tchange_variable = \{ name = ch_soft_power add = ch_soft_power_income \}")
         self.assertIn("set_variable = { name = ch_soft_power value = ch_soft_power_cap }", monthly)
-        self.assertIn("has_law = law_type:law_ministry_of_culture", monthly)
+        self.assertIn("limit = { has_journal_entry = je_cultural_hegemony }", monthly)
+
+    def test_without_the_ministry_income_halves_and_the_cap_and_acts_do_not_change(self):
+        values = read(VALUES)
+        self.assertRegex(values, r"(?m)^ch_soft_power_no_ministry_mult = 0\.5$")
+        self.assertRegex(block(values, "ch_soft_power_income"),
+                         r"value = ch_soft_power_income_full\n\tif = \{\n\t\tlimit = \{ NOT = \{ has_law = law_type:law_ministry_of_culture \} \}\n"
+                         r"\t\tmultiply = ch_soft_power_no_ministry_mult")
+        for text in (block(values, "ch_soft_power_income_full"), block(values, "ch_soft_power_cap"),
+                     read(TRIGGERS), read(EFFECTS)):
+            self.assertNotIn("has_law = law_type:law_ministry_of_culture", text)
 
     def test_the_monthly_update_runs_it(self):
         self.assertIn("ch_soft_power_monthly = yes", block(read(MAIN_EFFECTS), "ch_monthly_country_update"))

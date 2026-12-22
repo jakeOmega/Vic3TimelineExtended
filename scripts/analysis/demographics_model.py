@@ -1105,6 +1105,34 @@ def origin_trouble(devastation=0.0, turmoil=0.0, occupied=0.0, famine=False):
                  + P.CRISIS_OCCUPIED * clamp(occupied, 0.0, 1.0), 0.0, 1.0)
 
 
+def flight_share(trouble, left=0.0):
+    """The share of a state's people who flee abroad in a year (te_demog_rf_share): FLIGHT_RATE x trouble from
+    FLIGHT_TROUBLE_MIN, less the share who left by the engine's own migration as refugees (`left`)."""
+    return max(0.0, P.FLIGHT_RATE * trouble - left) if trouble >= P.FLIGHT_TROUBLE_MIN else 0.0
+
+
+def flight_groups(people, rooms):
+    """One pass of te_demog_rf_hosts: `people` over up to three hosts in order, by the room each has: half, half of the
+    rest, the rest; with fewer hosts the last takes the rest too. A share under FLIGHT_GROUP_MIN isn't split off, and a
+    group under it isn't sent."""
+    out = []
+    for k, room in enumerate(rooms[:3], 1):
+        take = people / 2 if k < 3 and people / 2 >= P.FLIGHT_GROUP_MIN else people
+        take = min(take, room)
+        take = take if take >= P.FLIGHT_GROUP_MIN else 0.0
+        out.append(take)
+        people -= take
+    if 0 < len(out) < 3:
+        more = min(people, rooms[len(out) - 1] - out[-1])
+        out[-1] += more if more >= P.FLIGHT_GROUP_MIN else 0.0
+    return out
+
+
+def host_room(people, intake=1.0, took=0.0):
+    """How many more refugees a country has room for until its next census (te_demog_rf_room)."""
+    return max(0.0, P.FLIGHT_ROOM * people * intake - took)
+
+
 def world_refugee_share(countries):
     """Global te_dg_wref (te_demog_sk_world), from [(a country's net migration, the share of its departures who fled, its
     Refugee Intake)]: a country's immigrants are refugees at this x its intake, so the arrivals hold as many as left."""

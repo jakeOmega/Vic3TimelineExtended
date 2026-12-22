@@ -2047,6 +2047,13 @@ te_demog_k_crisis_turmoil_min = { value = 0.15 }
 te_demog_k_crisis_occupied = { value = 0.3 }
 te_demog_k_crisis_famine = { value = 0.6 }
 te_demog_k_crisis_severe_min = { value = 0.05 }
+te_demog_k_flight_rate = { value = 0.02 }
+te_demog_k_flight_trouble_min = { value = 0.25 }
+te_demog_k_flight_near = { value = 0.66667 }
+te_demog_k_flight_room = { value = 0.02 }
+te_demog_k_flight_group_min = { value = 500 }
+te_demog_k_flight_pop_min = { value = 100 }
+te_demog_k_flight_bar_level = { value = 5 }
 te_demog_k_on_top_scale_min = { value = -1 }
 te_demog_k_on_top_factor_min = { value = 0.01 }
 te_demog_k_window_start_weight = { value = 0.5 }
