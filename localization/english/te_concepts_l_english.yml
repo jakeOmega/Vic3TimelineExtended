@@ -3490,7 +3490,7 @@
  te_cr_plural_settlement_desc:0 "We founded a faith and left the old believers to keep theirs."
  te_cr_prophet_renown_desc:0 "This preacher speaks for a new faith."
  te_cr_prophets_following_desc:0 "The prophet's followers fill the meetings of the clergy."
- te_cr_readiness_bar_desc:0 "Readiness measures how prepared the government and its institutions are to make the new faith official. It does not count believers. Those are pops, and the population panel shows them."
+ te_cr_readiness_bar_desc:0 "How prepared the government is, not how many believe"
  te_cr_reconciled:0 "Return to the Old Faith"
  te_cr_reconciled_desc:0 "The government founded a faith and then gave it up."
  te_cr_revelation:0 "The Ruler’s Revelation"
