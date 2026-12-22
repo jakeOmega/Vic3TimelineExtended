@@ -216,15 +216,16 @@ def read_lists(items):
     return out
 
 
-def database_records(blob, header, what, warnings):
-    """[(id, items)] for each block record of the database `header` opens; a warning when it is missing or twice."""
+def database_records(blob, header, what, warnings, fx=False):
+    """[(id, items)] for each block record of the database `header` opens; a warning when it is missing or twice. fx:
+    a fixed-point figure (0x0167) as ("fx", its i64), as parse_block has it."""
     at = blob.find(header)
     if at == -1:
         warnings.append(f"no {what} database in the gamestate; {what} not read")
         return []
     if blob.find(header, at + 1) != -1:
         warnings.append(f"two {what} databases in the gamestate; the first is read")
-    items, _ = parse_block(blob, at)
+    items, _ = parse_block(blob, at, fx)
     return [(k[1], v) for k, v in get(items, KEY_DATABASE) or [] if isinstance(v, list) and k and k[0] == "int"]
 
 
@@ -469,16 +470,18 @@ def brace_delta(line):
     return lead, bare.count(b"{") - bare.count(b"}"), rest
 
 
-def text_records(handle):
+def text_records(handle, sections=TEXT_SECTIONS, kept_blocks=TEXT_KEPT_BLOCKS, whole=()):
     """(section, record id, {depth-3 field: value}, {kept block: its text}) for each record of the wanted database
-    sections, and ("variables", None, {}, {"variables": text}) for the top-level variables; ("date", value, ...) once."""
-    depth, section, rec, kept, block_name = 0, None, None, None, None
+    `sections`, with the depth-3 blocks named in `kept_blocks`; ("variables", None, {}, {"variables": text}) for the
+    top-level variables where they are asked for; ("date", value, ...) once; and, for a section's depth-1 block named in
+    `whole` (concluded_journal_entries), (that name, None, {}, {name: text})."""
+    depth, section, rec, kept, block_name, whole_name = 0, None, None, None, None, None
     for line in handle:
         lead, delta, rest = brace_delta(line)
         before, at, depth = depth, depth - lead, depth + delta
         if before == 0:
             key, _, value = rest.partition(b"=")
-            section = key if delta > 0 and key in TEXT_SECTIONS else None
+            section = key if delta > 0 and key in sections else None
             if key == b"date" and delta == 0:
                 yield "date", value.strip().decode(), {}, {}
             if section == b"variables":
@@ -492,7 +495,15 @@ def text_records(handle):
                 yield "variables", None, {}, {"variables": b"".join(kept).decode("utf-8", "replace")}
                 section = None
             continue
-        if rec is None:
+        if whole_name is not None:
+            kept.append(line)
+            if depth <= 1:
+                name, whole_name = whole_name.decode(), None
+                yield name, None, {}, {name: b"".join(kept).decode("utf-8", "replace")}
+        elif rec is None:
+            if at == 1 and delta > 0 and rest.partition(b"=")[0] in whole:
+                whole_name, kept = rest.partition(b"=")[0], [line]
+                continue
             match = TEXT_RECORD.match(rest) if at == 2 and delta > 0 else None
             if match:
                 rec, fields, blocks, block_name = int(match.group(1)), {}, {}, None
@@ -503,7 +514,7 @@ def text_records(handle):
                     block_name = None
             elif at == 3 and b"=" in rest:
                 key, _, value = rest.partition(b"=")
-                if key in TEXT_KEPT_BLOCKS and key not in blocks:  # a block on one line, `parent={ ... }`, too
+                if key in kept_blocks and key not in blocks:  # a block on one line, `parent={ ... }`, too
                     blocks[key] = [rest + b"\n"]
                     block_name = key if delta > 0 else None
                 elif delta == 0:

@@ -2113,6 +2113,11 @@ class MovementEndpointTests(unittest.TestCase):
             with self.subTest(path=path):
                 self.assertEqual(self.get(path)[0], status)
 
+    def test_standing(self):
+        status, body = self.get("/movement-stances/standing")
+        self.assertEqual(status, 200)
+        self.assertEqual(set(body), {"made_by_the_mod", "vanilla", "unknown_technologies"})
+
     def test_gaps(self):
         status, body = self.get("/movement-stances/gaps")
         self.assertEqual(status, 200)

@@ -1175,7 +1175,7 @@ class AnalysisRoutes:
 
     def _movement_stances(self, parts, params):
         """GET /movement-stances?lawgroup=<g>|law=<l>[&current=<law>],
-        GET /movement-stances/gaps"""
+        GET /movement-stances/gaps, GET /movement-stances/standing"""
         srv = server_state()
         import movement_stances
         from ideology_lawgroup_audit import carrier_laws, law_groups
@@ -1192,6 +1192,12 @@ class AnalysisRoutes:
                 movements, ideologies, laws, carriers,
                 set(vanilla_groups.data) if vanilla_groups is not None else None,
             )
+        if parts == ["standing"]:
+            types = movement_stances.ENTITY_TYPES
+            base = {et: srv.ms.base_parsers[et].data for et in types if et in srv.ms.base_parsers}
+            return movement_stances.standing_report(
+                {et: srv.ms.get_data(et) or {} for et in types}, base, carriers,
+                movement_stances.history_seeded_laws(srv.mod_path))
         if parts:
             raise srv.NotFound("/movement-stances/" + "/".join(parts))
         lawgroup = (params.get("lawgroup") or [None])[0]
