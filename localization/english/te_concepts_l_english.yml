@@ -3733,7 +3733,7 @@
  te_spacers_class_caste_desc:0 "The people of the Space Forces Bases, who crew the fleets and fight as their marines."
  te_spacers_class_desc:0 "The people of the Space Forces Bases, who crew the fleets and fight as their marines."
  te_spacers_class_edo_desc:0 "The people of the Space Forces Bases, who crew the fleets and fight as their marines."
- te_ta_army_over_limit_desc:0 "Our army is larger than the battalion limit we accepted in a $forced_disarmament$. It fights with the strength of the battalions the limit allows, and is at most 75% weaker."
+ te_ta_army_over_limit_desc:0 "Our army is larger than the battalion limit we accepted in a $forced_disarmament$. Each month of peace above the limit adds [concept_infamy]: #v 1#! for an army twice the limit and at most #v 1.5#!, until our infamy reaches #v 50#!. Our infamy also fades more slowly. Downsize our barracks to comply."
  te_ta_dev_aid_influence_desc:0 "The influence our Development Assistance costs above its first level: 50 a week for each level above 1."
  te_ta_dev_aid_received_desc:0 "Lower-strata standard of living from the Development Assistance we receive: one more than the aid level, for each donor."
  te_ta_education_aid_given_desc:0 "What our Education Aid costs: 10% more for our own schools for each aid level we give."

@@ -50,6 +50,7 @@ te_treaty_amounts.1 = {
 			has_modifier = te_ta_nuclear_aid_given
 			has_modifier = te_ta_nuclear_aid_received
 			has_modifier = te_ta_army_over_limit
+			has_variable = te_ta_army_limit
 		}
 	}
 
@@ -116,9 +117,7 @@ te_treaty_amounts.1 = {
 			limit = { te_ta_nuclear_aid_steps_received > 0 }
 			add_modifier = { name = te_ta_nuclear_aid_received multiplier = te_ta_nuclear_aid_steps_received }
 		}
-		if = {
-			limit = { te_ta_army_over_pct > 0 }
-			add_modifier = { name = te_ta_army_over_limit multiplier = te_ta_army_over_pct }
-		}
+		# Forced Disarmament's battalion limit (te_treaty_amount_effects.txt)
+		te_ta_army_limit_refresh = yes
 	}
 }

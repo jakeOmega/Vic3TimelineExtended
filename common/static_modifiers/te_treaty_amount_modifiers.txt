@@ -90,10 +90,10 @@ te_ta_nuclear_aid_given = {
 	country_weekly_innovation_add = -1
 }
 
-# Forced Disarmament, a country whose army is over its battalion limit: 1% off
-# its army's offense and defense a point (te_ta_army_over_pct).
+# Forced Disarmament, a country whose army is over its battalion limit, a year
+# after signing: the mark of the breach. Its infamy fades 1% slower a point
+# (te_ta_army_over_pct); the infamy itself is te_treaty_amounts.1's.
 te_ta_army_over_limit = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
-	unit_army_offense_mult = -0.01
-	unit_army_defense_mult = -0.01
+	country_infamy_decay_mult = -0.01
 }

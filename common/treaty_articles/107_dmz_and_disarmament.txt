@@ -338,8 +338,9 @@ forced_disarmament = {  # REVIEWED 2026-11-03 (involvement): an imposed restrict
 	usage_limit = once_per_side
 
 	# Negotiated amount (#544): the battalion limit, Versailles's 100,000 men. A
-	# tenth of the source's army to the whole of it. Nothing is disbanded: an
-	# army over the limit fights that much weaker (te_ta_army_over_limit, from
+	# tenth of the source's army to the whole of it. A year after signing, an
+	# army over the limit costs infamy each month of peace, and an AI cuts its
+	# barracks to the limit (te_treaty_amount_effects.txt, from
 	# te_treaty_amounts.1's monthly refresh). An article signed before it took a
 	# limit has none.
 	required_inputs = {
@@ -392,7 +393,10 @@ forced_disarmament = {  # REVIEWED 2026-11-03 (involvement): an imposed restrict
 		# The limit a day later, not at the next month's refresh.
 		hidden_effect = {
 			scope:article_options ?= {
-				source_country = { trigger_event = { id = te_treaty_amounts.1 days = 1 } }
+				source_country = {
+					set_variable = { name = te_ta_army_limit_grace days = 365 }
+					trigger_event = { id = te_treaty_amounts.1 days = 1 }
+				}
 			}
 		}
 		scope:article_options = {

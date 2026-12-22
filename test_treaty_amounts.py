@@ -47,7 +47,10 @@ def strip_comments(text):
 
 ARTICLES = read("common/treaty_articles/extra_treaty_articles.txt")
 SWAP = read("common/treaty_articles/111_swap_line.txt")
-EVENT = strip_comments(read("events/te_treaty_amounts_events.txt"))
+ARMY = strip_comments(read("common/scripted_effects/te_treaty_amount_effects.txt"))
+# The refresh, with the army limit's part of it written in where it is called.
+EVENT = strip_comments(read("events/te_treaty_amounts_events.txt")).replace(
+    "te_ta_army_limit_refresh = yes", block(ARMY, "te_ta_army_limit_refresh = {"))
 MODIFIERS = strip_comments(read("common/static_modifiers/te_treaty_amount_modifiers.txt"))
 VALUES = strip_comments(read("common/script_values/te_treaty_amount_values.txt"))
 MON_VALUES = strip_comments(read("common/script_values/te_monetary_arrangement_script_values.txt"))
@@ -219,13 +222,36 @@ class ArmyLimitTests(unittest.TestCase):
         self.assertIn("te_ta_army_limit_ai", block(DISARM, "quantity_input_value = {"))
         self.assertIn("te_treaty_amounts.1", block(DISARM, "on_entry_into_force = {"))
 
-    def test_an_article_with_no_limit_weakens_nobody(self):
-        body = block(VALUES, "te_ta_article_army_over_pct = {")
-        self.assertIn("exists = input_quantity", block(body, "limit = {"))
+    def test_an_article_with_no_limit_binds_nobody(self):
+        refresh = block(ARMY, "te_ta_army_limit_refresh = {")
+        self.assertIn("exists = input_quantity", refresh)
+        self.assertLess(refresh.index("remove_variable = te_ta_army_limit"),
+                        refresh.index("name = te_ta_army_limit value = prev.input_quantity"))
+        self.assertIn("has_variable = te_ta_army_limit", block(VALUES, "te_ta_army_excess = {"))
 
-    def test_the_weakening_is_capped_short_of_everything(self):
-        self.assertIn("max = te_ta_army_over_pct_cap", block(VALUES, "te_ta_article_army_over_pct = {"))
-        self.assertLess(int(value_of("te_ta_army_over_pct_cap", VALUES)), 100)
+    def test_the_breach_costs_infamy_in_peace_after_a_grace(self):
+        refresh = block(ARMY, "te_ta_army_limit_refresh = {")
+        for line in ("is_at_war = no", "is_diplomatic_play_committed_participant = no",
+                     "NOT = { has_variable = te_ta_army_limit_grace }",
+                     "infamy < te_ta_army_infamy_ceiling", "change_infamy = te_ta_army_over_infamy"):
+            with self.subTest(line=line):
+                self.assertIn(line, refresh)
+        self.assertIn("name = te_ta_army_limit_grace days = 365", DISARM)
+        # The figures the texts give: 1 a month at twice the limit, 1.5 at most.
+        per_pct = float(value_of("te_ta_army_infamy_per_pct", VALUES))
+        self.assertAlmostEqual(50 * per_pct, 1.0)
+        self.assertAlmostEqual(float(value_of("te_ta_army_over_pct_cap", VALUES)) * per_pct, 1.5)
+        self.assertEqual(value_of("te_ta_army_infamy_ceiling", VALUES), "50")
+
+    def test_only_an_ai_has_its_barracks_cut(self):
+        refresh = block(ARMY, "te_ta_army_limit_refresh = {")
+        self.assertRegex(refresh, r"limit = \{ is_ai = yes \}\s*te_ta_army_ai_cut = yes")
+        self.assertEqual(ARMY.count("te_ta_army_ai_cut = yes"), 1)
+
+    def test_the_ai_wants_no_army_over_its_limit(self):
+        inject = strip_comments(read("common/script_values/zz_te_army_limit_injections.txt"))
+        body = block(inject, "INJECT:wanted_army_size_script_value = {")
+        self.assertIn("max = var:te_ta_army_limit", body)
 
 
 class ReceivershipPaymentTests(unittest.TestCase):

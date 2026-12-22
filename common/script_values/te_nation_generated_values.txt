@@ -2955,33 +2955,6 @@ te_nation_type_state_education_access_add_count = {
 	}
 }
 
-# Used by: the state_health_care_access_add row
-te_nation_type_state_health_care_access_add_count = {
-	value = 0
-	if = {
-		limit = { has_modifier = te_ta_healthcare_aid_received }
-		add = 1
-	}
-}
-
-# Used by: the state_medical_diffusion_add row
-te_nation_type_state_medical_diffusion_add_count = {
-	value = 0
-	if = {
-		limit = { has_modifier = te_ta_healthcare_aid_received }
-		add = 1
-	}
-}
-
-# Used by: the state_infection_treatment_add row
-te_nation_type_state_infection_treatment_add_count = {
-	value = 0
-	if = {
-		limit = { has_modifier = te_ta_healthcare_aid_received }
-		add = 1
-	}
-}
-
 # Used by: the acceptance subheading
 te_nation_group_acceptance_count = {
 	value = 0
@@ -4947,6 +4920,10 @@ te_nation_group_standing_count = {
 		add = 1
 	}
 	if = {
+		limit = { has_modifier = te_ta_army_over_limit }
+		add = 1
+	}
+	if = {
 		limit = { has_modifier = te_ta_dev_aid_influence }
 		add = 1
 	}
@@ -5254,6 +5231,10 @@ te_nation_type_country_infamy_decay_mult_count = {
 		limit = { has_modifier = decol_support_reputation_modifier }
 		add = 1
 	}
+	if = {
+		limit = { has_modifier = te_ta_army_over_limit }
+		add = 1
+	}
 }
 
 # Used by: the country_leverage_generation_mult row
@@ -5338,10 +5319,6 @@ te_nation_group_commitments_count = {
 		limit = { has_modifier = gp_anti_colonial_policy_modifier }
 		add = 1
 	}
-	if = {
-		limit = { has_modifier = te_ta_army_over_limit }
-		add = 1
-	}
 }
 
 # Used by: the country_colonial_stability_drift_add row
@@ -5349,24 +5326,6 @@ te_nation_type_country_colonial_stability_drift_add_count = {
 	value = 0
 	if = {
 		limit = { has_modifier = gp_anti_colonial_policy_modifier }
-		add = 1
-	}
-}
-
-# Used by: the unit_army_offense_mult row
-te_nation_type_unit_army_offense_mult_count = {
-	value = 0
-	if = {
-		limit = { has_modifier = te_ta_army_over_limit }
-		add = 1
-	}
-}
-
-# Used by: the unit_army_defense_mult row
-te_nation_type_unit_army_defense_mult_count = {
-	value = 0
-	if = {
-		limit = { has_modifier = te_ta_army_over_limit }
 		add = 1
 	}
 }

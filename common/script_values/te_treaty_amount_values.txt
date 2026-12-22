@@ -240,40 +240,54 @@ te_ta_nuclear_aid_innovation_given = {
 }
 
 # --- Forced Disarmament's battalion limit ------------------------------------
-# Article scope: how much weaker the disarmed country's army is made, in
-# percent: the share of it over the limit, so an army twice its limit fights at
-# half strength, and no more than te_ta_army_over_pct_cap. army_size counts
-# regular battalions, not conscripts.
-te_ta_article_army_over_pct = {
+# var:te_ta_army_limit is the country's strictest limit, unset with none
+# (te_ta_army_limit_refresh). army_size counts regular battalions, not
+# conscripts.
+# Country scope: the battalions over the limit.
+te_ta_army_excess = {
 	value = 0
 	if = {
-		limit = {
-			exists = input_quantity
-			source_country = { army_size > prev.input_quantity }
-		}
-		value = source_country.army_size
-		subtract = input_quantity
-		multiply = 100
-		divide = {
-			value = source_country.army_size
-			min = 1
-		}
-		max = te_ta_army_over_pct_cap
+		limit = { has_variable = te_ta_army_limit }
+		add = army_size
+		subtract = var:te_ta_army_limit
+		min = 0
 	}
 }
 
-# ROOT's own: the strictest limit counts, not the sum of two demanders'.
+# Country scope: the share of its army over the limit, in percent (50 for an
+# army twice its limit), at most te_ta_army_over_pct_cap.
 te_ta_army_over_pct = {
-	value = 0
-	every_scope_treaty = {
-		every_scope_article = {
-			limit = {
-				has_type = forced_disarmament
-				source_country ?= root
-			}
-			min = te_ta_article_army_over_pct
-		}
+	value = te_ta_army_excess
+	multiply = 100
+	divide = {
+		value = army_size
+		min = 1
 	}
+	max = te_ta_army_over_pct_cap
+}
+
+# The infamy a month over the limit costs: 1 for an army twice its limit, 1.5
+# at most (te_ta_army_over_limit's text gives both figures). None is added from
+# te_ta_army_infamy_ceiling up, so the breach alone makes nobody a pariah.
+te_ta_army_infamy_per_pct = 0.02
+te_ta_army_infamy_ceiling = 50
+te_ta_army_over_infamy = {
+	value = te_ta_army_over_pct
+	multiply = te_ta_army_infamy_per_pct
+}
+
+# State scope: its barracks' levels, one battalion each, and the same turned
+# round, for ordering the smallest first.
+te_ta_barracks_level = {
+	value = 0
+	if = {
+		limit = { has_building = building_barrack }
+		add = b:building_barrack.level
+	}
+}
+te_ta_barracks_level_ascending = {
+	value = te_ta_barracks_level
+	multiply = -1
 }
 
 # The range of the limit, for the source country: a tenth of its army (at

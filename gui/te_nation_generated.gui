@@ -314,21 +314,6 @@ types te_nation_generated_types
 				text = "te_nation_type_state_education_access_add"
 				tooltip = "te_nation_type_state_education_access_add_tt"
 			}
-			te_nation_row = {
-				visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_nation_type_state_health_care_access_add_count'), '(CFixedPoint)0' )]"
-				text = "te_nation_type_state_health_care_access_add"
-				tooltip = "te_nation_type_state_health_care_access_add_tt"
-			}
-			te_nation_row = {
-				visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_nation_type_state_medical_diffusion_add_count'), '(CFixedPoint)0' )]"
-				text = "te_nation_type_state_medical_diffusion_add"
-				tooltip = "te_nation_type_state_medical_diffusion_add_tt"
-			}
-			te_nation_row = {
-				visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_nation_type_state_infection_treatment_add_count'), '(CFixedPoint)0' )]"
-				text = "te_nation_type_state_infection_treatment_add"
-				tooltip = "te_nation_type_state_infection_treatment_add_tt"
-			}
 		}
 
 		flowcontainer = {
@@ -816,16 +801,6 @@ types te_nation_generated_types
 				visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_nation_type_country_colonial_stability_drift_add_count'), '(CFixedPoint)0' )]"
 				text = "te_nation_type_country_colonial_stability_drift_add"
 				tooltip = "te_nation_type_country_colonial_stability_drift_add_tt"
-			}
-			te_nation_row = {
-				visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_nation_type_unit_army_offense_mult_count'), '(CFixedPoint)0' )]"
-				text = "te_nation_type_unit_army_offense_mult"
-				tooltip = "te_nation_type_unit_army_offense_mult_tt"
-			}
-			te_nation_row = {
-				visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_nation_type_unit_army_defense_mult_count'), '(CFixedPoint)0' )]"
-				text = "te_nation_type_unit_army_defense_mult"
-				tooltip = "te_nation_type_unit_army_defense_mult_tt"
 			}
 		}
 

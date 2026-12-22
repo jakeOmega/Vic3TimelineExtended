@@ -18414,7 +18414,7 @@
  te_ta_ai_army_limit:0 "from the limit on the army"
  te_ta_ai_receivership_payment:0 "from the size of the monthly payment"
  te_ta_ai_swap_size:0 "from the size of the line"
- te_ta_army_limit_tt:0 "The treaty limits the source country's regular army to an agreed number of battalions. An army above the limit fights with the strength of the battalions allowed, and is at most #v 75%#! weaker. No battalion is disbanded."
+ te_ta_army_limit_tt:0 "The treaty limits the source country's regular army to an agreed number of battalions. It has a year to comply. After that, each month of peace with an army above the limit adds [concept_infamy]: #v 1#! for an army twice the limit and at most #v 1.5#!, until infamy reaches #v 50#!. No battalion is disbanded for us, so barracks must be downsized to comply."
  te_ta_army_over_limit:0 "Army Over Its Treaty Limit"
  te_ta_dev_aid_influence:0 "Development Assistance Given"
  te_ta_dev_aid_received:0 "Development Assistance Received"
