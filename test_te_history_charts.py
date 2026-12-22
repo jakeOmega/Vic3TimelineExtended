@@ -1080,6 +1080,29 @@ class PlotTest(unittest.TestCase):
                 with self.subTest(chart=chart.id, size=size.name):
                     self.check_plots(_type_body(self.text, gen.wrapper_name(chart, size)), chart, size)
 
+    def test_a_shorter_range_says_when_it_holds_nothing(self):
+        """A store whose newest sample is older than a shorter range draws no
+        bar there and isn't empty, so the plot area says so (#2041). The line
+        shows with its own range only, never for the longest."""
+        values = _strip_comments(_read(os.path.join(REPO, "common", "script_values", "te_history_values.txt")))
+        newest = {"te_hist": "te_hist_cur_i", "te_dg_hist": "te_dg_hist_year", "te_yhist": "te_yhist_year",
+                  "ch_model_hist": "ch_model_hist_last_y"}
+        for name, store in gen.STORES.items():
+            body = re.search(rf"^{store.idle} = \{{(.*?)^\}}", values, re.M | re.S).group(1)
+            self.assertRegex(body, rf"has_(global_)?variable = {newest[name]}\b", name)
+            self.assertRegex(body, rf"subtract = (global_)?var:{newest[name]}\b", name)
+        for chart in gen.CHARTS:
+            rng, store = gen.RANGES[chart.range], gen.STORES[chart.store]
+            for size in gen.SIZES:
+                body = _type_body(self.text, gen.wrapper_name(chart, size))
+                notes = re.findall(r'widget = \{\s*visible = "\[([^"]*)\]"\s*size = \{ 100% 100% \}\s*alwaystransparent = yes'
+                                   r'\s*textbox = \{\s*visible = "\[([^"]*)\]"[^}]*text = "te_hist_range_empty"', body)
+                with self.subTest(chart=chart.id, size=size.name):
+                    self.assertEqual(notes, [
+                        (rng.shown(v), f"And( Not( IsDataModelEmpty( {store.samples} ) ), GreaterThanOrEqualTo_CFixedPoint( "
+                                       f"Country.MakeScope.ScriptValue( '{store.idle}' ), '(CFixedPoint){n}' ) )")
+                        for v, n in list(zip(rng.values, rng.samples))[:-1]])
+
     def test_the_type_reads_no_range(self):
         """The chart type's own plot_layouts is empty and its plot tests no
         sample, so the default range lives in the generator alone."""

@@ -1706,9 +1706,9 @@ gm_state_changed_hands = {
 		}
 	}
 	# The country it left: its rows (gm_states) and the overview's figures
-	# without it now, not at its next monthly refresh. Display only: its
-	# national effects still follow at that refresh, as before. The monuments
-	# beside it have moved to the new owner's list above.
+	# without it now, and its national effects by a refresh of its own, as the
+	# new owner's below (2026-12-22, #2041: they waited for its next monthly
+	# refresh). The monuments beside it have moved to the new owner's list above.
 	if = {
 		limit = { exists = scope:gm_ov_old_owner }
 		scope:gm_ov_old_owner = {
@@ -1717,6 +1717,7 @@ gm_state_changed_hands = {
 				remove_list_variable = { name = gm_states target = scope:gm_ov_moved_state }
 			}
 			gm_ov_store = yes
+			trigger_event = { id = monument_events.20 }
 		}
 	}
 	owner = { trigger_event = { id = monument_events.20 } }

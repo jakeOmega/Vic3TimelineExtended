@@ -111,6 +111,36 @@ types te_history_charts_generated_types
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
 					}
 				}
+				widget = {
+					visible = "[GetVariableSystem.HasValue( 'te_hist_range', '1' )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_months' ), '(CFixedPoint)12' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 420
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
+					}
+				}
+				widget = {
+					visible = "[Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_months' ), '(CFixedPoint)60' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 420
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
+					}
+				}
 			}
 			blockoverride "chart_title_width" {
 				max_width = 456
@@ -220,6 +250,36 @@ types te_history_charts_generated_types
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
+					}
+				}
+				widget = {
+					visible = "[GetVariableSystem.HasValue( 'te_hist_range', '1' )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_months' ), '(CFixedPoint)12' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 1000
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
+					}
+				}
+				widget = {
+					visible = "[Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_months' ), '(CFixedPoint)60' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 1000
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
 					}
 				}
 			}
@@ -352,6 +412,36 @@ types te_history_charts_generated_types
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
+					}
+				}
+				widget = {
+					visible = "[GetVariableSystem.HasValue( 'te_hist_range', '1' )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_months' ), '(CFixedPoint)12' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 420
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
+					}
+				}
+				widget = {
+					visible = "[Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_months' ), '(CFixedPoint)60' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 420
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
 					}
 				}
 			}
@@ -491,6 +581,36 @@ types te_history_charts_generated_types
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
 					}
 				}
+				widget = {
+					visible = "[GetVariableSystem.HasValue( 'te_hist_range', '1' )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_months' ), '(CFixedPoint)12' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 1000
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
+					}
+				}
+				widget = {
+					visible = "[Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_months' ), '(CFixedPoint)60' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 1000
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
+					}
+				}
 			}
 			blockoverride "chart_text_width" {
 				max_width = 1684
@@ -602,6 +722,36 @@ types te_history_charts_generated_types
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
+					}
+				}
+				widget = {
+					visible = "[GetVariableSystem.HasValue( 'te_hist_range', '1' )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_months' ), '(CFixedPoint)12' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 420
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
+					}
+				}
+				widget = {
+					visible = "[Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_months' ), '(CFixedPoint)60' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 420
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
 					}
 				}
 			}
@@ -722,6 +872,36 @@ types te_history_charts_generated_types
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
 					}
 				}
+				widget = {
+					visible = "[GetVariableSystem.HasValue( 'te_hist_range', '1' )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_months' ), '(CFixedPoint)12' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 1000
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
+					}
+				}
+				widget = {
+					visible = "[Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_months' ), '(CFixedPoint)60' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 1000
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
+					}
+				}
 			}
 			blockoverride "chart_text_width" {
 				max_width = 1684
@@ -833,6 +1013,36 @@ types te_history_charts_generated_types
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
+					}
+				}
+				widget = {
+					visible = "[GetVariableSystem.HasValue( 'te_hist_range', '1' )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_months' ), '(CFixedPoint)12' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 420
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
+					}
+				}
+				widget = {
+					visible = "[Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_months' ), '(CFixedPoint)60' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 420
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
 					}
 				}
 			}
@@ -951,6 +1161,36 @@ types te_history_charts_generated_types
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
+					}
+				}
+				widget = {
+					visible = "[GetVariableSystem.HasValue( 'te_hist_range', '1' )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_months' ), '(CFixedPoint)12' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 1000
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
+					}
+				}
+				widget = {
+					visible = "[Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_months' ), '(CFixedPoint)60' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 1000
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
 					}
 				}
 			}
@@ -1077,6 +1317,36 @@ types te_history_charts_generated_types
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
+					}
+				}
+				widget = {
+					visible = "[GetVariableSystem.HasValue( 'te_hist_range', '1' )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_months' ), '(CFixedPoint)12' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 420
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
+					}
+				}
+				widget = {
+					visible = "[Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_months' ), '(CFixedPoint)60' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 420
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
 					}
 				}
 			}
@@ -1210,6 +1480,36 @@ types te_history_charts_generated_types
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
 					}
 				}
+				widget = {
+					visible = "[GetVariableSystem.HasValue( 'te_hist_range', '1' )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_months' ), '(CFixedPoint)12' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 1000
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
+					}
+				}
+				widget = {
+					visible = "[Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_months' ), '(CFixedPoint)60' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 1000
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
+					}
+				}
 			}
 			blockoverride "chart_text_width" {
 				max_width = 1684
@@ -1321,6 +1621,36 @@ types te_history_charts_generated_types
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
+					}
+				}
+				widget = {
+					visible = "[GetVariableSystem.HasValue( 'te_hist_range', '1' )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_months' ), '(CFixedPoint)12' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 420
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
+					}
+				}
+				widget = {
+					visible = "[Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_months' ), '(CFixedPoint)60' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 420
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
 					}
 				}
 			}
@@ -1439,6 +1769,36 @@ types te_history_charts_generated_types
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
+					}
+				}
+				widget = {
+					visible = "[GetVariableSystem.HasValue( 'te_hist_range', '1' )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_months' ), '(CFixedPoint)12' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 1000
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
+					}
+				}
+				widget = {
+					visible = "[Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_months' ), '(CFixedPoint)60' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 1000
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
 					}
 				}
 			}
@@ -1565,6 +1925,36 @@ types te_history_charts_generated_types
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
+					}
+				}
+				widget = {
+					visible = "[GetVariableSystem.HasValue( 'te_hist_range', '1' )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_months' ), '(CFixedPoint)12' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 420
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
+					}
+				}
+				widget = {
+					visible = "[Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_months' ), '(CFixedPoint)60' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 420
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
 					}
 				}
 			}
@@ -1698,6 +2088,36 @@ types te_history_charts_generated_types
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
 					}
 				}
+				widget = {
+					visible = "[GetVariableSystem.HasValue( 'te_hist_range', '1' )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_months' ), '(CFixedPoint)12' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 1000
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
+					}
+				}
+				widget = {
+					visible = "[Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_months' ), '(CFixedPoint)60' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 1000
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
+					}
+				}
 			}
 			blockoverride "chart_text_width" {
 				max_width = 1684
@@ -1821,6 +2241,36 @@ types te_history_charts_generated_types
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
+					}
+				}
+				widget = {
+					visible = "[GetVariableSystem.HasValue( 'te_hist_range', '1' )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_months' ), '(CFixedPoint)12' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 420
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
+					}
+				}
+				widget = {
+					visible = "[Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_months' ), '(CFixedPoint)60' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 420
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
 					}
 				}
 			}
@@ -1953,6 +2403,36 @@ types te_history_charts_generated_types
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
 					}
 				}
+				widget = {
+					visible = "[GetVariableSystem.HasValue( 'te_hist_range', '1' )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_months' ), '(CFixedPoint)12' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 1000
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
+					}
+				}
+				widget = {
+					visible = "[Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_months' ), '(CFixedPoint)60' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 1000
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
+					}
+				}
 			}
 			blockoverride "chart_text_width" {
 				max_width = 1684
@@ -2056,6 +2536,36 @@ types te_history_charts_generated_types
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
+					}
+				}
+				widget = {
+					visible = "[GetVariableSystem.HasValue( 'te_hist_range', '1' )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_months' ), '(CFixedPoint)12' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 420
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
+					}
+				}
+				widget = {
+					visible = "[Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_months' ), '(CFixedPoint)60' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 420
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
 					}
 				}
 			}
@@ -2168,6 +2678,36 @@ types te_history_charts_generated_types
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
 					}
 				}
+				widget = {
+					visible = "[GetVariableSystem.HasValue( 'te_hist_range', '1' )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_months' ), '(CFixedPoint)12' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 1000
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
+					}
+				}
+				widget = {
+					visible = "[Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_months' ), '(CFixedPoint)60' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 1000
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
+					}
+				}
 			}
 			blockoverride "chart_text_width" {
 				max_width = 1684
@@ -2271,6 +2811,36 @@ types te_history_charts_generated_types
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
+					}
+				}
+				widget = {
+					visible = "[GetVariableSystem.HasValue( 'te_hist_range', '1' )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_months' ), '(CFixedPoint)12' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 420
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
+					}
+				}
+				widget = {
+					visible = "[Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_months' ), '(CFixedPoint)60' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 420
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
 					}
 				}
 			}
@@ -2383,6 +2953,36 @@ types te_history_charts_generated_types
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
 					}
 				}
+				widget = {
+					visible = "[GetVariableSystem.HasValue( 'te_hist_range', '1' )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_months' ), '(CFixedPoint)12' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 1000
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
+					}
+				}
+				widget = {
+					visible = "[Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_months' ), '(CFixedPoint)60' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 1000
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
+					}
+				}
 			}
 			blockoverride "chart_text_width" {
 				max_width = 1684
@@ -2486,6 +3086,36 @@ types te_history_charts_generated_types
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
+					}
+				}
+				widget = {
+					visible = "[GetVariableSystem.HasValue( 'te_hist_range', '1' )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_months' ), '(CFixedPoint)12' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 420
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
+					}
+				}
+				widget = {
+					visible = "[Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_months' ), '(CFixedPoint)60' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 420
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
 					}
 				}
 			}
@@ -2598,6 +3228,36 @@ types te_history_charts_generated_types
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
 					}
 				}
+				widget = {
+					visible = "[GetVariableSystem.HasValue( 'te_hist_range', '1' )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_months' ), '(CFixedPoint)12' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 1000
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
+					}
+				}
+				widget = {
+					visible = "[Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_months' ), '(CFixedPoint)60' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 1000
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
+					}
+				}
 			}
 			blockoverride "chart_text_width" {
 				max_width = 1684
@@ -2701,6 +3361,36 @@ types te_history_charts_generated_types
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
+					}
+				}
+				widget = {
+					visible = "[GetVariableSystem.HasValue( 'te_hist_range', '1' )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_months' ), '(CFixedPoint)12' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 420
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
+					}
+				}
+				widget = {
+					visible = "[Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_months' ), '(CFixedPoint)60' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 420
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
 					}
 				}
 			}
@@ -2813,6 +3503,36 @@ types te_history_charts_generated_types
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
 					}
 				}
+				widget = {
+					visible = "[GetVariableSystem.HasValue( 'te_hist_range', '1' )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_months' ), '(CFixedPoint)12' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 1000
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
+					}
+				}
+				widget = {
+					visible = "[Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_months' ), '(CFixedPoint)60' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 1000
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
+					}
+				}
 			}
 			blockoverride "chart_text_width" {
 				max_width = 1684
@@ -2916,6 +3636,36 @@ types te_history_charts_generated_types
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
+					}
+				}
+				widget = {
+					visible = "[GetVariableSystem.HasValue( 'te_hist_range', '1' )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_months' ), '(CFixedPoint)12' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 420
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
+					}
+				}
+				widget = {
+					visible = "[Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_months' ), '(CFixedPoint)60' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 420
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
 					}
 				}
 			}
@@ -3028,6 +3778,36 @@ types te_history_charts_generated_types
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
 					}
 				}
+				widget = {
+					visible = "[GetVariableSystem.HasValue( 'te_hist_range', '1' )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_months' ), '(CFixedPoint)12' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 1000
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
+					}
+				}
+				widget = {
+					visible = "[Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_months' ), '(CFixedPoint)60' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 1000
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
+					}
+				}
 			}
 			blockoverride "chart_text_width" {
 				max_width = 1684
@@ -3131,6 +3911,36 @@ types te_history_charts_generated_types
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
+					}
+				}
+				widget = {
+					visible = "[GetVariableSystem.HasValue( 'te_hist_range', '1' )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_months' ), '(CFixedPoint)12' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 420
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
+					}
+				}
+				widget = {
+					visible = "[Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_months' ), '(CFixedPoint)60' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 420
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
 					}
 				}
 			}
@@ -3243,6 +4053,36 @@ types te_history_charts_generated_types
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
 					}
 				}
+				widget = {
+					visible = "[GetVariableSystem.HasValue( 'te_hist_range', '1' )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_months' ), '(CFixedPoint)12' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 1000
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
+					}
+				}
+				widget = {
+					visible = "[Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_months' ), '(CFixedPoint)60' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 1000
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
+					}
+				}
 			}
 			blockoverride "chart_text_width" {
 				max_width = 1684
@@ -3346,6 +4186,36 @@ types te_history_charts_generated_types
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
+					}
+				}
+				widget = {
+					visible = "[GetVariableSystem.HasValue( 'te_hist_range', '1' )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_months' ), '(CFixedPoint)12' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 420
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
+					}
+				}
+				widget = {
+					visible = "[Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_months' ), '(CFixedPoint)60' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 420
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
 					}
 				}
 			}
@@ -3458,6 +4328,36 @@ types te_history_charts_generated_types
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
 					}
 				}
+				widget = {
+					visible = "[GetVariableSystem.HasValue( 'te_hist_range', '1' )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_months' ), '(CFixedPoint)12' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 1000
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
+					}
+				}
+				widget = {
+					visible = "[Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_months' ), '(CFixedPoint)60' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 1000
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
+					}
+				}
 			}
 			blockoverride "chart_text_width" {
 				max_width = 1684
@@ -3561,6 +4461,36 @@ types te_history_charts_generated_types
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
+					}
+				}
+				widget = {
+					visible = "[GetVariableSystem.HasValue( 'te_hist_range', '1' )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_months' ), '(CFixedPoint)12' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 420
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
+					}
+				}
+				widget = {
+					visible = "[Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_months' ), '(CFixedPoint)60' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 420
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
 					}
 				}
 			}
@@ -3673,6 +4603,36 @@ types te_history_charts_generated_types
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
 					}
 				}
+				widget = {
+					visible = "[GetVariableSystem.HasValue( 'te_hist_range', '1' )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_months' ), '(CFixedPoint)12' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 1000
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
+					}
+				}
+				widget = {
+					visible = "[Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_months' ), '(CFixedPoint)60' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 1000
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
+					}
+				}
 			}
 			blockoverride "chart_text_width" {
 				max_width = 1684
@@ -3776,6 +4736,36 @@ types te_history_charts_generated_types
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
+					}
+				}
+				widget = {
+					visible = "[GetVariableSystem.HasValue( 'te_hist_range', '1' )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_months' ), '(CFixedPoint)12' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 420
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
+					}
+				}
+				widget = {
+					visible = "[Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_months' ), '(CFixedPoint)60' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 420
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
 					}
 				}
 			}
@@ -3888,6 +4878,36 @@ types te_history_charts_generated_types
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
 					}
 				}
+				widget = {
+					visible = "[GetVariableSystem.HasValue( 'te_hist_range', '1' )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_months' ), '(CFixedPoint)12' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 1000
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
+					}
+				}
+				widget = {
+					visible = "[Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_months' ), '(CFixedPoint)60' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 1000
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
+					}
+				}
 			}
 			blockoverride "chart_text_width" {
 				max_width = 1684
@@ -3991,6 +5011,36 @@ types te_history_charts_generated_types
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
+					}
+				}
+				widget = {
+					visible = "[GetVariableSystem.HasValue( 'te_hist_range', '1' )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_months' ), '(CFixedPoint)12' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 420
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
+					}
+				}
+				widget = {
+					visible = "[Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_months' ), '(CFixedPoint)60' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 420
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
 					}
 				}
 			}
@@ -4101,6 +5151,36 @@ types te_history_charts_generated_types
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
+					}
+				}
+				widget = {
+					visible = "[GetVariableSystem.HasValue( 'te_hist_range', '1' )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_months' ), '(CFixedPoint)12' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 1000
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
+					}
+				}
+				widget = {
+					visible = "[Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_months' ), '(CFixedPoint)60' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 1000
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
 					}
 				}
 			}
@@ -4306,6 +5386,66 @@ types te_history_charts_generated_types
 						blockoverride "sample_datamodel" {
 
 							datamodel = "[Country.MakeScope.GetList('te_dg_hist')]"
+
+						}
+
+					}
+
+					widget = {
+
+						visible = "[GetVariableSystem.HasValue( 'te_demog_hist_range', '5' )]"
+
+						size = { 100% 100% }
+
+						alwaystransparent = yes
+
+						textbox = {
+
+							visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_dg_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_census_years' ), '(CFixedPoint)5' ) )]"
+
+							parentanchor = center
+
+							autoresize = yes
+
+							multiline = yes
+
+							max_width = 420
+
+							align = hcenter|nobaseline
+
+							using = fontsize_medium
+
+							text = "te_hist_range_empty"
+
+						}
+
+					}
+
+					widget = {
+
+						visible = "[GetVariableSystem.HasValue( 'te_demog_hist_range', '20' )]"
+
+						size = { 100% 100% }
+
+						alwaystransparent = yes
+
+						textbox = {
+
+							visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_dg_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_census_years' ), '(CFixedPoint)20' ) )]"
+
+							parentanchor = center
+
+							autoresize = yes
+
+							multiline = yes
+
+							max_width = 420
+
+							align = hcenter|nobaseline
+
+							using = fontsize_medium
+
+							text = "te_hist_range_empty"
 
 						}
 
@@ -4554,6 +5694,66 @@ types te_history_charts_generated_types
 						}
 
 					}
+
+					widget = {
+
+						visible = "[GetVariableSystem.HasValue( 'te_demog_hist_range', '5' )]"
+
+						size = { 100% 100% }
+
+						alwaystransparent = yes
+
+						textbox = {
+
+							visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_dg_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_census_years' ), '(CFixedPoint)5' ) )]"
+
+							parentanchor = center
+
+							autoresize = yes
+
+							multiline = yes
+
+							max_width = 1000
+
+							align = hcenter|nobaseline
+
+							using = fontsize_medium
+
+							text = "te_hist_range_empty"
+
+						}
+
+					}
+
+					widget = {
+
+						visible = "[GetVariableSystem.HasValue( 'te_demog_hist_range', '20' )]"
+
+						size = { 100% 100% }
+
+						alwaystransparent = yes
+
+						textbox = {
+
+							visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_dg_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_census_years' ), '(CFixedPoint)20' ) )]"
+
+							parentanchor = center
+
+							autoresize = yes
+
+							multiline = yes
+
+							max_width = 1000
+
+							align = hcenter|nobaseline
+
+							using = fontsize_medium
+
+							text = "te_hist_range_empty"
+
+						}
+
+					}
 					textbox = {
 						parentanchor = left|top
 						position = { 8 6 }
@@ -4785,6 +5985,66 @@ types te_history_charts_generated_types
 						blockoverride "sample_datamodel" {
 
 							datamodel = "[Country.MakeScope.GetList('te_dg_hist')]"
+
+						}
+
+					}
+
+					widget = {
+
+						visible = "[GetVariableSystem.HasValue( 'te_demog_hist_range', '5' )]"
+
+						size = { 100% 100% }
+
+						alwaystransparent = yes
+
+						textbox = {
+
+							visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_dg_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_census_years' ), '(CFixedPoint)5' ) )]"
+
+							parentanchor = center
+
+							autoresize = yes
+
+							multiline = yes
+
+							max_width = 420
+
+							align = hcenter|nobaseline
+
+							using = fontsize_medium
+
+							text = "te_hist_range_empty"
+
+						}
+
+					}
+
+					widget = {
+
+						visible = "[GetVariableSystem.HasValue( 'te_demog_hist_range', '20' )]"
+
+						size = { 100% 100% }
+
+						alwaystransparent = yes
+
+						textbox = {
+
+							visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_dg_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_census_years' ), '(CFixedPoint)20' ) )]"
+
+							parentanchor = center
+
+							autoresize = yes
+
+							multiline = yes
+
+							max_width = 420
+
+							align = hcenter|nobaseline
+
+							using = fontsize_medium
+
+							text = "te_hist_range_empty"
 
 						}
 
@@ -5039,6 +6299,66 @@ types te_history_charts_generated_types
 						}
 
 					}
+
+					widget = {
+
+						visible = "[GetVariableSystem.HasValue( 'te_demog_hist_range', '5' )]"
+
+						size = { 100% 100% }
+
+						alwaystransparent = yes
+
+						textbox = {
+
+							visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_dg_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_census_years' ), '(CFixedPoint)5' ) )]"
+
+							parentanchor = center
+
+							autoresize = yes
+
+							multiline = yes
+
+							max_width = 1000
+
+							align = hcenter|nobaseline
+
+							using = fontsize_medium
+
+							text = "te_hist_range_empty"
+
+						}
+
+					}
+
+					widget = {
+
+						visible = "[GetVariableSystem.HasValue( 'te_demog_hist_range', '20' )]"
+
+						size = { 100% 100% }
+
+						alwaystransparent = yes
+
+						textbox = {
+
+							visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_dg_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_census_years' ), '(CFixedPoint)20' ) )]"
+
+							parentanchor = center
+
+							autoresize = yes
+
+							multiline = yes
+
+							max_width = 1000
+
+							align = hcenter|nobaseline
+
+							using = fontsize_medium
+
+							text = "te_hist_range_empty"
+
+						}
+
+					}
 					textbox = {
 						parentanchor = left|top
 						position = { 8 6 }
@@ -5238,6 +6558,66 @@ types te_history_charts_generated_types
 						blockoverride "sample_datamodel" {
 
 							datamodel = "[Country.MakeScope.GetList('te_dg_hist')]"
+
+						}
+
+					}
+
+					widget = {
+
+						visible = "[GetVariableSystem.HasValue( 'te_demog_hist_range', '5' )]"
+
+						size = { 100% 100% }
+
+						alwaystransparent = yes
+
+						textbox = {
+
+							visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_dg_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_census_years' ), '(CFixedPoint)5' ) )]"
+
+							parentanchor = center
+
+							autoresize = yes
+
+							multiline = yes
+
+							max_width = 420
+
+							align = hcenter|nobaseline
+
+							using = fontsize_medium
+
+							text = "te_hist_range_empty"
+
+						}
+
+					}
+
+					widget = {
+
+						visible = "[GetVariableSystem.HasValue( 'te_demog_hist_range', '20' )]"
+
+						size = { 100% 100% }
+
+						alwaystransparent = yes
+
+						textbox = {
+
+							visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_dg_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_census_years' ), '(CFixedPoint)20' ) )]"
+
+							parentanchor = center
+
+							autoresize = yes
+
+							multiline = yes
+
+							max_width = 420
+
+							align = hcenter|nobaseline
+
+							using = fontsize_medium
+
+							text = "te_hist_range_empty"
 
 						}
 
@@ -5454,6 +6834,66 @@ types te_history_charts_generated_types
 						}
 
 					}
+
+					widget = {
+
+						visible = "[GetVariableSystem.HasValue( 'te_demog_hist_range', '5' )]"
+
+						size = { 100% 100% }
+
+						alwaystransparent = yes
+
+						textbox = {
+
+							visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_dg_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_census_years' ), '(CFixedPoint)5' ) )]"
+
+							parentanchor = center
+
+							autoresize = yes
+
+							multiline = yes
+
+							max_width = 1000
+
+							align = hcenter|nobaseline
+
+							using = fontsize_medium
+
+							text = "te_hist_range_empty"
+
+						}
+
+					}
+
+					widget = {
+
+						visible = "[GetVariableSystem.HasValue( 'te_demog_hist_range', '20' )]"
+
+						size = { 100% 100% }
+
+						alwaystransparent = yes
+
+						textbox = {
+
+							visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_dg_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_census_years' ), '(CFixedPoint)20' ) )]"
+
+							parentanchor = center
+
+							autoresize = yes
+
+							multiline = yes
+
+							max_width = 1000
+
+							align = hcenter|nobaseline
+
+							using = fontsize_medium
+
+							text = "te_hist_range_empty"
+
+						}
+
+					}
 					textbox = {
 						parentanchor = left|top
 						position = { 8 6 }
@@ -5653,6 +7093,66 @@ types te_history_charts_generated_types
 						blockoverride "sample_datamodel" {
 
 							datamodel = "[Country.MakeScope.GetList('te_dg_hist')]"
+
+						}
+
+					}
+
+					widget = {
+
+						visible = "[GetVariableSystem.HasValue( 'te_demog_hist_range', '5' )]"
+
+						size = { 100% 100% }
+
+						alwaystransparent = yes
+
+						textbox = {
+
+							visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_dg_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_census_years' ), '(CFixedPoint)5' ) )]"
+
+							parentanchor = center
+
+							autoresize = yes
+
+							multiline = yes
+
+							max_width = 420
+
+							align = hcenter|nobaseline
+
+							using = fontsize_medium
+
+							text = "te_hist_range_empty"
+
+						}
+
+					}
+
+					widget = {
+
+						visible = "[GetVariableSystem.HasValue( 'te_demog_hist_range', '20' )]"
+
+						size = { 100% 100% }
+
+						alwaystransparent = yes
+
+						textbox = {
+
+							visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_dg_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_census_years' ), '(CFixedPoint)20' ) )]"
+
+							parentanchor = center
+
+							autoresize = yes
+
+							multiline = yes
+
+							max_width = 420
+
+							align = hcenter|nobaseline
+
+							using = fontsize_medium
+
+							text = "te_hist_range_empty"
 
 						}
 
@@ -5869,6 +7369,66 @@ types te_history_charts_generated_types
 						}
 
 					}
+
+					widget = {
+
+						visible = "[GetVariableSystem.HasValue( 'te_demog_hist_range', '5' )]"
+
+						size = { 100% 100% }
+
+						alwaystransparent = yes
+
+						textbox = {
+
+							visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_dg_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_census_years' ), '(CFixedPoint)5' ) )]"
+
+							parentanchor = center
+
+							autoresize = yes
+
+							multiline = yes
+
+							max_width = 1000
+
+							align = hcenter|nobaseline
+
+							using = fontsize_medium
+
+							text = "te_hist_range_empty"
+
+						}
+
+					}
+
+					widget = {
+
+						visible = "[GetVariableSystem.HasValue( 'te_demog_hist_range', '20' )]"
+
+						size = { 100% 100% }
+
+						alwaystransparent = yes
+
+						textbox = {
+
+							visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_dg_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_census_years' ), '(CFixedPoint)20' ) )]"
+
+							parentanchor = center
+
+							autoresize = yes
+
+							multiline = yes
+
+							max_width = 1000
+
+							align = hcenter|nobaseline
+
+							using = fontsize_medium
+
+							text = "te_hist_range_empty"
+
+						}
+
+					}
 					textbox = {
 						parentanchor = left|top
 						position = { 8 6 }
@@ -6068,6 +7628,66 @@ types te_history_charts_generated_types
 						blockoverride "sample_datamodel" {
 
 							datamodel = "[Country.MakeScope.GetList('te_dg_hist')]"
+
+						}
+
+					}
+
+					widget = {
+
+						visible = "[GetVariableSystem.HasValue( 'te_demog_hist_range', '5' )]"
+
+						size = { 100% 100% }
+
+						alwaystransparent = yes
+
+						textbox = {
+
+							visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_dg_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_census_years' ), '(CFixedPoint)5' ) )]"
+
+							parentanchor = center
+
+							autoresize = yes
+
+							multiline = yes
+
+							max_width = 420
+
+							align = hcenter|nobaseline
+
+							using = fontsize_medium
+
+							text = "te_hist_range_empty"
+
+						}
+
+					}
+
+					widget = {
+
+						visible = "[GetVariableSystem.HasValue( 'te_demog_hist_range', '20' )]"
+
+						size = { 100% 100% }
+
+						alwaystransparent = yes
+
+						textbox = {
+
+							visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_dg_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_census_years' ), '(CFixedPoint)20' ) )]"
+
+							parentanchor = center
+
+							autoresize = yes
+
+							multiline = yes
+
+							max_width = 420
+
+							align = hcenter|nobaseline
+
+							using = fontsize_medium
+
+							text = "te_hist_range_empty"
 
 						}
 
@@ -6280,6 +7900,66 @@ types te_history_charts_generated_types
 						blockoverride "sample_datamodel" {
 
 							datamodel = "[Country.MakeScope.GetList('te_dg_hist')]"
+
+						}
+
+					}
+
+					widget = {
+
+						visible = "[GetVariableSystem.HasValue( 'te_demog_hist_range', '5' )]"
+
+						size = { 100% 100% }
+
+						alwaystransparent = yes
+
+						textbox = {
+
+							visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_dg_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_census_years' ), '(CFixedPoint)5' ) )]"
+
+							parentanchor = center
+
+							autoresize = yes
+
+							multiline = yes
+
+							max_width = 1000
+
+							align = hcenter|nobaseline
+
+							using = fontsize_medium
+
+							text = "te_hist_range_empty"
+
+						}
+
+					}
+
+					widget = {
+
+						visible = "[GetVariableSystem.HasValue( 'te_demog_hist_range', '20' )]"
+
+						size = { 100% 100% }
+
+						alwaystransparent = yes
+
+						textbox = {
+
+							visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_dg_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_census_years' ), '(CFixedPoint)20' ) )]"
+
+							parentanchor = center
+
+							autoresize = yes
+
+							multiline = yes
+
+							max_width = 1000
+
+							align = hcenter|nobaseline
+
+							using = fontsize_medium
+
+							text = "te_hist_range_empty"
 
 						}
 
@@ -6561,6 +8241,66 @@ types te_history_charts_generated_types
 						blockoverride "sample_datamodel" {
 
 							datamodel = "[Country.MakeScope.GetList('te_dg_hist')]"
+
+						}
+
+					}
+
+					widget = {
+
+						visible = "[GetVariableSystem.HasValue( 'te_demog_hist_range', '5' )]"
+
+						size = { 100% 100% }
+
+						alwaystransparent = yes
+
+						textbox = {
+
+							visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_dg_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_census_years' ), '(CFixedPoint)5' ) )]"
+
+							parentanchor = center
+
+							autoresize = yes
+
+							multiline = yes
+
+							max_width = 420
+
+							align = hcenter|nobaseline
+
+							using = fontsize_medium
+
+							text = "te_hist_range_empty"
+
+						}
+
+					}
+
+					widget = {
+
+						visible = "[GetVariableSystem.HasValue( 'te_demog_hist_range', '20' )]"
+
+						size = { 100% 100% }
+
+						alwaystransparent = yes
+
+						textbox = {
+
+							visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_dg_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_census_years' ), '(CFixedPoint)20' ) )]"
+
+							parentanchor = center
+
+							autoresize = yes
+
+							multiline = yes
+
+							max_width = 420
+
+							align = hcenter|nobaseline
+
+							using = fontsize_medium
+
+							text = "te_hist_range_empty"
 
 						}
 
@@ -6860,6 +8600,66 @@ types te_history_charts_generated_types
 						}
 
 					}
+
+					widget = {
+
+						visible = "[GetVariableSystem.HasValue( 'te_demog_hist_range', '5' )]"
+
+						size = { 100% 100% }
+
+						alwaystransparent = yes
+
+						textbox = {
+
+							visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_dg_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_census_years' ), '(CFixedPoint)5' ) )]"
+
+							parentanchor = center
+
+							autoresize = yes
+
+							multiline = yes
+
+							max_width = 1000
+
+							align = hcenter|nobaseline
+
+							using = fontsize_medium
+
+							text = "te_hist_range_empty"
+
+						}
+
+					}
+
+					widget = {
+
+						visible = "[GetVariableSystem.HasValue( 'te_demog_hist_range', '20' )]"
+
+						size = { 100% 100% }
+
+						alwaystransparent = yes
+
+						textbox = {
+
+							visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_dg_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_census_years' ), '(CFixedPoint)20' ) )]"
+
+							parentanchor = center
+
+							autoresize = yes
+
+							multiline = yes
+
+							max_width = 1000
+
+							align = hcenter|nobaseline
+
+							using = fontsize_medium
+
+							text = "te_hist_range_empty"
+
+						}
+
+					}
 					textbox = {
 						parentanchor = left|top
 						position = { 8 6 }
@@ -7057,6 +8857,66 @@ types te_history_charts_generated_types
 						blockoverride "sample_datamodel" {
 
 							datamodel = "[Country.MakeScope.GetList('te_dg_hist')]"
+
+						}
+
+					}
+
+					widget = {
+
+						visible = "[GetVariableSystem.HasValue( 'te_demog_hist_range', '5' )]"
+
+						size = { 100% 100% }
+
+						alwaystransparent = yes
+
+						textbox = {
+
+							visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_dg_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_census_years' ), '(CFixedPoint)5' ) )]"
+
+							parentanchor = center
+
+							autoresize = yes
+
+							multiline = yes
+
+							max_width = 420
+
+							align = hcenter|nobaseline
+
+							using = fontsize_medium
+
+							text = "te_hist_range_empty"
+
+						}
+
+					}
+
+					widget = {
+
+						visible = "[GetVariableSystem.HasValue( 'te_demog_hist_range', '20' )]"
+
+						size = { 100% 100% }
+
+						alwaystransparent = yes
+
+						textbox = {
+
+							visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_dg_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_census_years' ), '(CFixedPoint)20' ) )]"
+
+							parentanchor = center
+
+							autoresize = yes
+
+							multiline = yes
+
+							max_width = 420
+
+							align = hcenter|nobaseline
+
+							using = fontsize_medium
+
+							text = "te_hist_range_empty"
 
 						}
 
@@ -7273,6 +9133,66 @@ types te_history_charts_generated_types
 						}
 
 					}
+
+					widget = {
+
+						visible = "[GetVariableSystem.HasValue( 'te_demog_hist_range', '5' )]"
+
+						size = { 100% 100% }
+
+						alwaystransparent = yes
+
+						textbox = {
+
+							visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_dg_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_census_years' ), '(CFixedPoint)5' ) )]"
+
+							parentanchor = center
+
+							autoresize = yes
+
+							multiline = yes
+
+							max_width = 1000
+
+							align = hcenter|nobaseline
+
+							using = fontsize_medium
+
+							text = "te_hist_range_empty"
+
+						}
+
+					}
+
+					widget = {
+
+						visible = "[GetVariableSystem.HasValue( 'te_demog_hist_range', '20' )]"
+
+						size = { 100% 100% }
+
+						alwaystransparent = yes
+
+						textbox = {
+
+							visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_dg_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_census_years' ), '(CFixedPoint)20' ) )]"
+
+							parentanchor = center
+
+							autoresize = yes
+
+							multiline = yes
+
+							max_width = 1000
+
+							align = hcenter|nobaseline
+
+							using = fontsize_medium
+
+							text = "te_hist_range_empty"
+
+						}
+
+					}
 					textbox = {
 						parentanchor = left|top
 						position = { 8 6 }
@@ -7470,6 +9390,66 @@ types te_history_charts_generated_types
 						blockoverride "sample_datamodel" {
 
 							datamodel = "[Country.MakeScope.GetList('te_dg_hist')]"
+
+						}
+
+					}
+
+					widget = {
+
+						visible = "[GetVariableSystem.HasValue( 'te_demog_hist_range', '5' )]"
+
+						size = { 100% 100% }
+
+						alwaystransparent = yes
+
+						textbox = {
+
+							visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_dg_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_census_years' ), '(CFixedPoint)5' ) )]"
+
+							parentanchor = center
+
+							autoresize = yes
+
+							multiline = yes
+
+							max_width = 420
+
+							align = hcenter|nobaseline
+
+							using = fontsize_medium
+
+							text = "te_hist_range_empty"
+
+						}
+
+					}
+
+					widget = {
+
+						visible = "[GetVariableSystem.HasValue( 'te_demog_hist_range', '20' )]"
+
+						size = { 100% 100% }
+
+						alwaystransparent = yes
+
+						textbox = {
+
+							visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_dg_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_census_years' ), '(CFixedPoint)20' ) )]"
+
+							parentanchor = center
+
+							autoresize = yes
+
+							multiline = yes
+
+							max_width = 420
+
+							align = hcenter|nobaseline
+
+							using = fontsize_medium
+
+							text = "te_hist_range_empty"
 
 						}
 
@@ -7682,6 +9662,66 @@ types te_history_charts_generated_types
 						blockoverride "sample_datamodel" {
 
 							datamodel = "[Country.MakeScope.GetList('te_dg_hist')]"
+
+						}
+
+					}
+
+					widget = {
+
+						visible = "[GetVariableSystem.HasValue( 'te_demog_hist_range', '5' )]"
+
+						size = { 100% 100% }
+
+						alwaystransparent = yes
+
+						textbox = {
+
+							visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_dg_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_census_years' ), '(CFixedPoint)5' ) )]"
+
+							parentanchor = center
+
+							autoresize = yes
+
+							multiline = yes
+
+							max_width = 1000
+
+							align = hcenter|nobaseline
+
+							using = fontsize_medium
+
+							text = "te_hist_range_empty"
+
+						}
+
+					}
+
+					widget = {
+
+						visible = "[GetVariableSystem.HasValue( 'te_demog_hist_range', '20' )]"
+
+						size = { 100% 100% }
+
+						alwaystransparent = yes
+
+						textbox = {
+
+							visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_dg_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_census_years' ), '(CFixedPoint)20' ) )]"
+
+							parentanchor = center
+
+							autoresize = yes
+
+							multiline = yes
+
+							max_width = 1000
+
+							align = hcenter|nobaseline
+
+							using = fontsize_medium
+
+							text = "te_hist_range_empty"
 
 						}
 
@@ -8000,6 +10040,36 @@ types te_history_charts_generated_types
 						datamodel = "[GetGlobalVariable('ch_model_hist_store').GetList('ch_model_hist')]"
 					}
 				}
+				widget = {
+					visible = "[GetVariableSystem.HasValue( 'ch_model_hist_range', '5' )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( GetGlobalVariable('ch_model_hist_store').GetList('ch_model_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_model_years' ), '(CFixedPoint)5' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 420
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
+					}
+				}
+				widget = {
+					visible = "[GetVariableSystem.HasValue( 'ch_model_hist_range', '20' )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( GetGlobalVariable('ch_model_hist_store').GetList('ch_model_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_model_years' ), '(CFixedPoint)20' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 420
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
+					}
+				}
 				textbox = {
 					parentanchor = left|top
 					position = { 8 6 }
@@ -8307,6 +10377,36 @@ types te_history_charts_generated_types
 						datamodel = "[GetGlobalVariable('ch_model_hist_store').GetList('ch_model_hist')]"
 					}
 				}
+				widget = {
+					visible = "[GetVariableSystem.HasValue( 'ch_model_hist_range', '5' )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( GetGlobalVariable('ch_model_hist_store').GetList('ch_model_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_model_years' ), '(CFixedPoint)5' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 1000
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
+					}
+				}
+				widget = {
+					visible = "[GetVariableSystem.HasValue( 'ch_model_hist_range', '20' )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( GetGlobalVariable('ch_model_hist_store').GetList('ch_model_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_model_years' ), '(CFixedPoint)20' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 1000
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
+					}
+				}
 				textbox = {
 					parentanchor = left|top
 					position = { 8 6 }
@@ -8435,6 +10535,36 @@ types te_history_charts_generated_types
 						datamodel = "[Country.MakeScope.GetList('te_yhist')]"
 					}
 				}
+				widget = {
+					visible = "[GetVariableSystem.HasValue( 'te_yhist_range', '5' )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_yhist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_years' ), '(CFixedPoint)5' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 420
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
+					}
+				}
+				widget = {
+					visible = "[GetVariableSystem.HasValue( 'te_yhist_range', '20' )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_yhist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_years' ), '(CFixedPoint)20' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 420
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
+					}
+				}
 			}
 			blockoverride "chart_title_width" {
 				max_width = 456
@@ -8551,6 +10681,36 @@ types te_history_charts_generated_types
 						datamodel = "[Country.MakeScope.GetList('te_yhist')]"
 					}
 				}
+				widget = {
+					visible = "[GetVariableSystem.HasValue( 'te_yhist_range', '5' )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_yhist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_years' ), '(CFixedPoint)5' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 1000
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
+					}
+				}
+				widget = {
+					visible = "[GetVariableSystem.HasValue( 'te_yhist_range', '20' )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_yhist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_years' ), '(CFixedPoint)20' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 1000
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
+					}
+				}
 			}
 			blockoverride "chart_text_width" {
 				max_width = 1684
@@ -8661,6 +10821,36 @@ types te_history_charts_generated_types
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_yhist')]"
+					}
+				}
+				widget = {
+					visible = "[GetVariableSystem.HasValue( 'te_yhist_range', '5' )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_yhist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_years' ), '(CFixedPoint)5' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 420
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
+					}
+				}
+				widget = {
+					visible = "[GetVariableSystem.HasValue( 'te_yhist_range', '20' )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_yhist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_years' ), '(CFixedPoint)20' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 420
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
 					}
 				}
 			}
@@ -8779,6 +10969,36 @@ types te_history_charts_generated_types
 						datamodel = "[Country.MakeScope.GetList('te_yhist')]"
 					}
 				}
+				widget = {
+					visible = "[GetVariableSystem.HasValue( 'te_yhist_range', '5' )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_yhist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_years' ), '(CFixedPoint)5' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 1000
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
+					}
+				}
+				widget = {
+					visible = "[GetVariableSystem.HasValue( 'te_yhist_range', '20' )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_yhist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_years' ), '(CFixedPoint)20' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 1000
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
+					}
+				}
 			}
 			blockoverride "chart_text_width" {
 				max_width = 1684
@@ -8889,6 +11109,36 @@ types te_history_charts_generated_types
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_yhist')]"
+					}
+				}
+				widget = {
+					visible = "[GetVariableSystem.HasValue( 'te_yhist_range', '5' )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_yhist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_years' ), '(CFixedPoint)5' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 420
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
+					}
+				}
+				widget = {
+					visible = "[GetVariableSystem.HasValue( 'te_yhist_range', '20' )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_yhist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_years' ), '(CFixedPoint)20' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 420
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
 					}
 				}
 			}
@@ -9007,6 +11257,36 @@ types te_history_charts_generated_types
 						datamodel = "[Country.MakeScope.GetList('te_yhist')]"
 					}
 				}
+				widget = {
+					visible = "[GetVariableSystem.HasValue( 'te_yhist_range', '5' )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_yhist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_years' ), '(CFixedPoint)5' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 1000
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
+					}
+				}
+				widget = {
+					visible = "[GetVariableSystem.HasValue( 'te_yhist_range', '20' )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_yhist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_years' ), '(CFixedPoint)20' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 1000
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
+					}
+				}
 			}
 			blockoverride "chart_text_width" {
 				max_width = 1684
@@ -9117,6 +11397,36 @@ types te_history_charts_generated_types
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_yhist')]"
+					}
+				}
+				widget = {
+					visible = "[GetVariableSystem.HasValue( 'te_yhist_range', '5' )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_yhist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_years' ), '(CFixedPoint)5' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 420
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
+					}
+				}
+				widget = {
+					visible = "[GetVariableSystem.HasValue( 'te_yhist_range', '20' )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_yhist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_years' ), '(CFixedPoint)20' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 420
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
 					}
 				}
 			}
@@ -9235,6 +11545,36 @@ types te_history_charts_generated_types
 						datamodel = "[Country.MakeScope.GetList('te_yhist')]"
 					}
 				}
+				widget = {
+					visible = "[GetVariableSystem.HasValue( 'te_yhist_range', '5' )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_yhist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_years' ), '(CFixedPoint)5' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 1000
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
+					}
+				}
+				widget = {
+					visible = "[GetVariableSystem.HasValue( 'te_yhist_range', '20' )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_yhist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_years' ), '(CFixedPoint)20' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 1000
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
+					}
+				}
 			}
 			blockoverride "chart_text_width" {
 				max_width = 1684
@@ -9345,6 +11685,36 @@ types te_history_charts_generated_types
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_yhist')]"
+					}
+				}
+				widget = {
+					visible = "[GetVariableSystem.HasValue( 'te_yhist_range', '5' )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_yhist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_years' ), '(CFixedPoint)5' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 420
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
+					}
+				}
+				widget = {
+					visible = "[GetVariableSystem.HasValue( 'te_yhist_range', '20' )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_yhist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_years' ), '(CFixedPoint)20' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 420
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
 					}
 				}
 			}
@@ -9463,6 +11833,36 @@ types te_history_charts_generated_types
 						datamodel = "[Country.MakeScope.GetList('te_yhist')]"
 					}
 				}
+				widget = {
+					visible = "[GetVariableSystem.HasValue( 'te_yhist_range', '5' )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_yhist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_years' ), '(CFixedPoint)5' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 1000
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
+					}
+				}
+				widget = {
+					visible = "[GetVariableSystem.HasValue( 'te_yhist_range', '20' )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_yhist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_years' ), '(CFixedPoint)20' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 1000
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
+					}
+				}
 			}
 			blockoverride "chart_text_width" {
 				max_width = 1684
@@ -9573,6 +11973,36 @@ types te_history_charts_generated_types
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_yhist')]"
+					}
+				}
+				widget = {
+					visible = "[GetVariableSystem.HasValue( 'te_yhist_range', '5' )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_yhist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_years' ), '(CFixedPoint)5' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 420
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
+					}
+				}
+				widget = {
+					visible = "[GetVariableSystem.HasValue( 'te_yhist_range', '20' )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_yhist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_years' ), '(CFixedPoint)20' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 420
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
 					}
 				}
 			}
@@ -9691,6 +12121,36 @@ types te_history_charts_generated_types
 						datamodel = "[Country.MakeScope.GetList('te_yhist')]"
 					}
 				}
+				widget = {
+					visible = "[GetVariableSystem.HasValue( 'te_yhist_range', '5' )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_yhist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_years' ), '(CFixedPoint)5' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 1000
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
+					}
+				}
+				widget = {
+					visible = "[GetVariableSystem.HasValue( 'te_yhist_range', '20' )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_yhist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_years' ), '(CFixedPoint)20' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 1000
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
+					}
+				}
 			}
 			blockoverride "chart_text_width" {
 				max_width = 1684
@@ -9799,6 +12259,36 @@ types te_history_charts_generated_types
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
+					}
+				}
+				widget = {
+					visible = "[GetVariableSystem.HasValue( 'te_hist_range', '1' )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_months' ), '(CFixedPoint)12' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 420
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
+					}
+				}
+				widget = {
+					visible = "[Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_months' ), '(CFixedPoint)60' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 420
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
 					}
 				}
 			}
@@ -9912,6 +12402,36 @@ types te_history_charts_generated_types
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
+					}
+				}
+				widget = {
+					visible = "[GetVariableSystem.HasValue( 'te_hist_range', '1' )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_months' ), '(CFixedPoint)12' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 1000
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
+					}
+				}
+				widget = {
+					visible = "[Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_months' ), '(CFixedPoint)60' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 1000
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
 					}
 				}
 			}
@@ -10041,6 +12561,36 @@ types te_history_charts_generated_types
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
+					}
+				}
+				widget = {
+					visible = "[GetVariableSystem.HasValue( 'te_hist_range', '1' )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_months' ), '(CFixedPoint)12' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 420
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
+					}
+				}
+				widget = {
+					visible = "[Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_months' ), '(CFixedPoint)60' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 420
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
 					}
 				}
 			}
@@ -10173,6 +12723,36 @@ types te_history_charts_generated_types
 					}
 					blockoverride "sample_datamodel" {
 						datamodel = "[Country.MakeScope.GetList('te_hist')]"
+					}
+				}
+				widget = {
+					visible = "[GetVariableSystem.HasValue( 'te_hist_range', '1' )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_months' ), '(CFixedPoint)12' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 1000
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
+					}
+				}
+				widget = {
+					visible = "[Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) )]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+					textbox = {
+						visible = "[And( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_hist') ) ), GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_idle_months' ), '(CFixedPoint)60' ) )]"
+						parentanchor = center
+						autoresize = yes
+						multiline = yes
+						max_width = 1000
+						align = hcenter|nobaseline
+						using = fontsize_medium
+						text = "te_hist_range_empty"
 					}
 				}
 			}

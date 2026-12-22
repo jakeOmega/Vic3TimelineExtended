@@ -1094,7 +1094,7 @@ class StoredOverviewTest(unittest.TestCase):
         self.assertLess(hands.index("save_scope_as = gm_ov_old_owner"), hands.index("gm_remove_state_var = { VAR = gm_tr_offered_to }"))
         tail = ("if = { limit = { exists = scope:gm_ov_old_owner } scope:gm_ov_old_owner = { if = { limit = { "
                 "has_variable_list = gm_states } remove_list_variable = { name = gm_states target = "
-                "scope:gm_ov_moved_state } } gm_ov_store = yes } } owner = { trigger_event = { id = monument_events.20 } }")
+                "scope:gm_ov_moved_state } } gm_ov_store = yes trigger_event = { id = monument_events.20 } } } owner = { trigger_event = { id = monument_events.20 } }")
         self.assertTrue(hands.endswith(tail), hands[-400:])
         # After the monuments beside it have moved to the new owner's list.
         self.assertLess(hands.index("gm_remove_state_var = { VAR = gm_tr_unearthed_for_com }"), hands.index(tail))

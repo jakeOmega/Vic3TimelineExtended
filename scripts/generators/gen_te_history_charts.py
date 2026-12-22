@@ -247,10 +247,12 @@ class Store:
     samples  the list, as a datamodel reads it
     now      the script value for this month or year, in the index's units
     index    the container's variable holding its own month or year
+    idle     the script value for the newest sample's age, in the same units
     """
     samples: str
     now: str
     index: str
+    idle: str
 
     def age(self) -> str:
         return f"Subtract_CFixedPoint( {self.now}, ScriptContainer.GetVariableValue( '{self.index}' ) )"
@@ -266,17 +268,20 @@ class Store:
 STORES = {
     # monthly, every country's (te_history_effects.txt): 240 at most, 20 years
     "te_hist": Store("Country.MakeScope.GetList('te_hist')",
-                     "Country.MakeScope.ScriptValue( 'te_history_month_index' )", "te_hist_i"),
+                     "Country.MakeScope.ScriptValue( 'te_history_month_index' )", "te_hist_i", "te_history_idle_months"),
     # Demographics' yearly census history (te_demog_history_effects.txt): 100 at most
     "te_dg_hist": Store("Country.MakeScope.GetList('te_dg_hist')",
-                        "Country.MakeScope.ScriptValue( 'te_history_current_year' )", "te_hist_i"),
+                        "Country.MakeScope.ScriptValue( 'te_history_current_year' )", "te_hist_i",
+                        "te_history_idle_census_years"),
     # Cultural Hegemony's world models, once on a global container
     # (te_history_cultural_hegemony_effects.txt): 100 at most
     "ch_model_hist": Store("GetGlobalVariable('ch_model_hist_store').GetList('ch_model_hist')",
-                           "Country.MakeScope.ScriptValue( 'te_history_current_year' )", "te_hist_y"),
+                           "Country.MakeScope.ScriptValue( 'te_history_current_year' )", "te_hist_y",
+                           "te_history_idle_model_years"),
     # the slow series' shared yearly store (te_history_yearly_effects.txt): 100 at most
     "te_yhist": Store("Country.MakeScope.GetList('te_yhist')",
-                        "Country.MakeScope.ScriptValue( 'te_history_current_year' )", "te_hist_i"),
+                        "Country.MakeScope.ScriptValue( 'te_history_current_year' )", "te_hist_i",
+                        "te_history_idle_years"),
 }
 
 
@@ -523,6 +528,25 @@ def plot_layouts(dims: Dims, rng: Range, store: Store) -> list[str]:
                 out += [f"\t{ln}" for ln in _override(
                     "sample_visible", [f"visible = \"[LessThan_CFixedPoint( {store.age()}, '(CFixedPoint){n}' )]\""])]
             out.append("}")
+    return out + range_notes(dims, rng, store)
+
+
+def range_notes(dims: Dims, rng: Range, store: Store) -> list[str]:
+    """A shorter range's line for a store whose newest sample is older than the
+    range (a country no longer tracked, or a rule switched off): the plot draws
+    no bar, and the chart's own empty state reads the store, which isn't empty.
+    The longest range has none, since it draws whatever the store holds. The
+    line sits in a holder shown with its range, so only the range on screen
+    reads the store."""
+    out = []
+    for v, n in zip(rng.values[:-1], rng.samples[:-1]):
+        stale = (f"GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue( '{store.idle}' ), "
+                 f"'(CFixedPoint){n}' )")
+        out += ["widget = {", f'\tvisible = "[{rng.shown(v)}]"', "\tsize = { 100% 100% }", "\talwaystransparent = yes",
+                "\ttextbox = {", f'\t\tvisible = "[And( Not( IsDataModelEmpty( {store.samples} ) ), {stale} )]"',
+                "\t\tparentanchor = center", "\t\tautoresize = yes", "\t\tmultiline = yes",
+                f"\t\tmax_width = {dims.empty_w}", "\t\talign = hcenter|nobaseline", "\t\tusing = fontsize_medium",
+                '\t\ttext = "te_hist_range_empty"', "\t}", "}"]
     return out
 
 

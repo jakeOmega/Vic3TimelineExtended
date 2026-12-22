@@ -76,6 +76,48 @@ te_history_since_month = {
 	value = var:te_hist_since_mo
 }
 
+# How long ago each store's newest sample was taken, in the store's own units
+# (months for te_hist, years for the others), for the charts' "nothing in these
+# years" line: a shorter range draws no bar once this reaches its length, as
+# after the country stopped being tracked (gen_te_history_charts.py,
+# range_notes). 0 while the store has recorded nothing.
+# Scope: country (the Cultural Hegemony store is global, whatever the scope)
+te_history_idle_months = {
+	value = 0
+	if = {
+		limit = { has_variable = te_hist_cur_i }
+		value = te_history_month_index
+		subtract = var:te_hist_cur_i
+	}
+}
+
+te_history_idle_census_years = {
+	value = 0
+	if = {
+		limit = { has_variable = te_dg_hist_year }
+		value = year
+		subtract = var:te_dg_hist_year
+	}
+}
+
+te_history_idle_years = {
+	value = 0
+	if = {
+		limit = { has_variable = te_yhist_year }
+		value = year
+		subtract = var:te_yhist_year
+	}
+}
+
+te_history_idle_model_years = {
+	value = 0
+	if = {
+		limit = { has_global_variable = ch_model_hist_last_y }
+		value = year
+		subtract = global_var:ch_model_hist_last_y
+	}
+}
+
 # Eviction order for the sample lists. Evaluated in sample-container scope by
 # `ordered_in_list`/`ordered_in_global_list`, so position 0 is the oldest
 # sample no matter what order the engine keeps the list in.
