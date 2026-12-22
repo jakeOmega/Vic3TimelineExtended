@@ -55,6 +55,32 @@ law_border_inspection = {
 		country_refugee_intake_mult = -0.1
 	}
 
+	# Vanilla's Migration Controls does the same: the Chinese missions lose the states they were let into.
+	on_enact = {
+		if = {
+			limit = {
+				c:CHI ?= this
+				has_journal_entry = je_chinese_missions
+			}
+			every_scope_state = {
+				limit = {
+					NOT = {
+						any_neighbouring_state = {
+							is_treaty_port = yes
+							owner = {
+								religion = {
+									has_discrimination_trait = heritage_christian
+								}
+							}
+						}
+					}
+					has_variable = open_to_missionaries_state
+				}
+				remove_variable = open_to_missionaries_state
+			}
+		}
+	}
+
 	ai_enact_weight_modifier = {
 		value = 0
 
@@ -90,6 +116,32 @@ law_national_quotas = {
 		# The census.
 		country_migrant_skill_mult = 0.1
 		country_refugee_intake_mult = -0.6
+	}
+
+	# Vanilla's Migration Controls does the same: the Chinese missions lose the states they were let into.
+	on_enact = {
+		if = {
+			limit = {
+				c:CHI ?= this
+				has_journal_entry = je_chinese_missions
+			}
+			every_scope_state = {
+				limit = {
+					NOT = {
+						any_neighbouring_state = {
+							is_treaty_port = yes
+							owner = {
+								religion = {
+									has_discrimination_trait = heritage_christian
+								}
+							}
+						}
+					}
+					has_variable = open_to_missionaries_state
+				}
+				remove_variable = open_to_missionaries_state
+			}
+		}
 	}
 
 	ai_enact_weight_modifier = {
