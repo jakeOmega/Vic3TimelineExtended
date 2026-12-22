@@ -3650,9 +3650,11 @@ def _frac(name: str) -> str:
 
 
 def fleet_flag(n: int) -> str:
-    """The client-side flag that rolls slot n's card up. It says its default,
-    as the sections' flags do: the card is open until closed."""
-    return f"sr_panel_fleet_{n}_closed"
+    """The client-side flag that rolls slot n's card down. It says its default, as
+    the sections' flags do: the card is rolled up until opened, since an open one
+    reads its orders' gates every frame and the Fleets window gives the same page
+    (#2053)."""
+    return f"sr_panel_fleet_{n}_open"
 
 
 # The Fleets window (te_sr_fleet_popup; the owner, 2026-11-25): the client-side
@@ -3693,7 +3695,7 @@ def _fleet_blocks(n: int) -> list[str]:
     """Slot n's blocks, for its card in Space Fleets (te_sr_fleet_row) and its page
     in the Fleets window (te_sr_fleet_page): the card takes them all, the page
     the ones its type has (_FLEET_ROW_ONLY out), with its own (_fleet_page)."""
-    closed = f"GetVariableSystem.Exists('{fleet_flag(n)}')"
+    opened = f"GetVariableSystem.Exists('{fleet_flag(n)}')"
     toggle = f"onclick = \"[GetVariableSystem.Toggle('{fleet_flag(n)}')]\""
     # Strength now to a tenth, beside full's whole hulls: |0 truncates, so a lone
     # damaged hull at 0.675 read "0/1" (the owner, 2026-12-05).
@@ -3708,14 +3710,14 @@ def _fleet_blocks(n: int) -> list[str]:
     out += _override("fl_where", f"text = \"[JournalEntry.GetCountry.GetCustom('sr_fl_{n}_where_name')]\"")
     # The arrow at the head's end opens the Fleets window on this fleet.
     out += _override("fl_open", _open_fleet(n))
-    out += _override("fl_roll_up", f'visible = "[Not( {closed} )]"', toggle)
-    out += _override("fl_rolled_visible", f'visible = "[{closed}]"')
+    out += _override("fl_roll_up", f'visible = "[{opened}]"', toggle)
+    out += _override("fl_rolled_visible", f'visible = "[Not( {opened} )]"')
     out += _override("fl_strength_brief", strength, roles_tt)
     out += _override("fl_roll_down", toggle)
     out += _override("fl_transit_visible", f'visible = "[{_eq(f"sr_disp_fl_{n}", 2)}]"')
     out += _override("fl_transit", f'text = "je_space_race_widget_fl_{n}_transit"')
     out += _override("fl_transit_frac", _frac(f"sr_disp_fl_{n}_transit_frac"))
-    out += _override("fl_body_visible", f'visible = "[Not( {closed} )]"')
+    out += _override("fl_body_visible", f'visible = "[{opened}]"')
     # Its ships by role: the icon lit with any hull, damaged or not, dimmed with
     # none; the figure its strength now, to a tenth.
     out += _override("fl_roles_tooltip", roles_tt)
@@ -4397,7 +4399,7 @@ def render_gui() -> str:
            "### Solar System Colonization's Fleets and Locations rows, from",
            "### gen_space_fleets (slice 6 design § 16). The row types are in",
            "### space_race_widget.gui: te_sr_fleet_row (Space Fleets, a card per slot,",
-           "### rolled up and down on its own client-side flag, sr_panel_fleet_<n>_closed) and",
+           "### rolled up and down on its own client-side flag, sr_panel_fleet_<n>_open) and",
            "### te_sr_location_cell (Locations, a column per location). Each value is a display",
            "### value of sr_fleets_display_generated.txt; the scripted GUIs are in",
            "### sr_fleet_sguis.txt and take the slot as scope:op. Then the popups'",
