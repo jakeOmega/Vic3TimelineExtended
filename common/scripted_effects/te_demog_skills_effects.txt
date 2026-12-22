@@ -14,7 +14,8 @@
 # the profession, te_dg_skt_<p> that share with every skill at its target, te_dg_skl_<p> the level, te_dg_sko_<p> the spare
 # people, te_dg_ske_<p> the employed, te_dg_skr_<p> the trained people per employed worker (1 is none to spare); te_dg_sk_w
 # the state's non-slave workforce, te_dg_sk_year the year of the last update. Country: the same but the level,
-# workforce-weighted or summed over the states.
+# workforce-weighted or summed over the states. te_dg_skp_<a> is what the country's pool last added to a state's skill (or
+# took); te_dg_sk_pool_year the year of the country's last pool.
 #
 # The sums ride the census's own pop walk (te_demog_work_walk_init, _pop, _store in te_demog_effects.txt), so they run
 # where the cohorts run (Full and Display only); the country's means close its census (te_demog_country_census).
@@ -279,6 +280,10 @@ te_demog_sk_store_area = {
 	set_local_variable = { name = te_sk_h_$A$ value = local_var:te_sk_h }
 	set_variable = { name = te_dg_sk_$A$ value = local_var:te_sk_h }
 	set_variable = { name = te_dg_skt_$A$ value = local_var:te_sk_t_$A$ }
+	if = {
+		limit = { NOT = { has_variable = te_dg_skp_$A$ } }
+		set_variable = { name = te_dg_skp_$A$ value = 0 }
+	}
 }
 
 # THIS = a state, from te_demog_sk_walk_store: skill $A$'s part of profession $P$'s weighted mean, now and at the target.
@@ -307,10 +312,147 @@ te_demog_sk_prof = {
 	set_variable = { name = te_dg_skr_$P$ value = { value = local_var:te_sk_tr divide = { value = local_var:te_sk_emp_$P$ min = 1 } max = 999 } }
 }
 
+# THIS = a country, from te_demog_sk_country: once a census year, skilled people move between its states. Each state puts
+# te_demog_k_sk_pool of each skill (its skill x its workforce) into the country's pool, and the pool goes back out in
+# proportion to the skill the states' jobs call for: over the professions, the employed x the level x the skill's weight.
+# What the states get adds up to what they gave, so jobs move training and never make it (Jake, 2026-12-21: training must not
+# follow jobs). The start year only marks the year: 1836 opens at the states' own targets. A state's trained shares follow
+# at its next yearly update.
+te_demog_sk_pool = {
+	if = {
+		limit = {
+			has_variable = te_dg_sk_pool_year
+			var:te_dg_sk_pool_year < te_demog_year
+		}
+		te_demog_sk_pool_area = { A = letters }
+		te_demog_sk_pool_area = { A = science }
+		te_demog_sk_pool_area = { A = mechanics }
+		te_demog_sk_pool_area = { A = crafts }
+		te_demog_sk_pool_area = { A = commerce }
+		te_demog_sk_pool_area = { A = command }
+		set_variable = { name = te_dg_sk_pool_year value = te_demog_year }
+	}
+	else_if = {
+		limit = { NOT = { has_variable = te_dg_sk_pool_year } }
+		set_variable = { name = te_dg_sk_pool_year value = te_demog_year }
+	}
+}
+
+# THIS = a country, from te_demog_sk_pool: skill $A$'s pool, collected and handed back.
+te_demog_sk_pool_area = {
+	set_local_variable = { name = te_sk_ps value = 0 }
+	set_local_variable = { name = te_sk_pd value = 0 }
+	every_scope_state = {
+		limit = {
+			has_variable = te_dg_sk_$A$
+			var:te_dg_sk_w > 0
+		}
+		te_demog_sk_pool_call_$A$ = yes
+		change_local_variable = { name = te_sk_ps add = { value = var:te_dg_sk_$A$ multiply = var:te_dg_sk_w } }
+		change_local_variable = { name = te_sk_pd add = local_var:te_sk_pn }
+	}
+	if = {
+		limit = { local_var:te_sk_pd >= 1 }
+		# the country's skill per unit called for: a state gets the pool's share of what its jobs would hold of it
+		set_local_variable = { name = te_sk_pr value = { value = local_var:te_sk_ps divide = { value = local_var:te_sk_pd min = 1 } } }
+		every_scope_state = {
+			limit = {
+				has_variable = te_dg_sk_$A$
+				var:te_dg_sk_w > 0
+			}
+			te_demog_sk_pool_call_$A$ = yes
+			set_variable = {
+				name = te_dg_skp_$A$
+				value = {
+					value = local_var:te_sk_pn
+					multiply = local_var:te_sk_pr
+					divide = { value = var:te_dg_sk_w min = 1 }
+					subtract = var:te_dg_sk_$A$
+					multiply = te_demog_k_sk_pool
+				}
+			}
+			change_variable = { name = te_dg_sk_$A$ add = var:te_dg_skp_$A$ }
+		}
+	}
+}
+
+# THIS = a state, from te_demog_sk_pool_area: the Letters its jobs call for (te_sk_pn).
+te_demog_sk_pool_call_letters = {
+	set_local_variable = { name = te_sk_pn value = 0 }
+	te_demog_sk_pool_add = { P = academics A = letters }
+	te_demog_sk_pool_add = { P = aristocrats A = letters }
+	te_demog_sk_pool_add = { P = bureaucrats A = letters }
+	te_demog_sk_pool_add = { P = capitalists A = letters }
+	te_demog_sk_pool_add = { P = clergymen A = letters }
+	te_demog_sk_pool_add = { P = clerks A = letters }
+	te_demog_sk_pool_add = { P = officers A = letters }
+	te_demog_sk_pool_add = { P = shopkeepers A = letters }
+}
+
+# THIS = a state, from te_demog_sk_pool_area: the Science its jobs call for (te_sk_pn).
+te_demog_sk_pool_call_science = {
+	set_local_variable = { name = te_sk_pn value = 0 }
+	te_demog_sk_pool_add = { P = academics A = science }
+	te_demog_sk_pool_add = { P = clerks A = science }
+	te_demog_sk_pool_add = { P = engineers A = science }
+	te_demog_sk_pool_add = { P = machinists A = science }
+	te_demog_sk_pool_add = { P = officers A = science }
+}
+
+# THIS = a state, from te_demog_sk_pool_area: the Mechanics its jobs call for (te_sk_pn).
+te_demog_sk_pool_call_mechanics = {
+	set_local_variable = { name = te_sk_pn value = 0 }
+	te_demog_sk_pool_add = { P = engineers A = mechanics }
+	te_demog_sk_pool_add = { P = machinists A = mechanics }
+}
+
+# THIS = a state, from te_demog_sk_pool_area: the Crafts its jobs call for (te_sk_pn).
+te_demog_sk_pool_call_crafts = {
+	set_local_variable = { name = te_sk_pn value = 0 }
+	te_demog_sk_pool_add = { P = farmers A = crafts }
+	te_demog_sk_pool_add = { P = machinists A = crafts }
+	te_demog_sk_pool_add = { P = shopkeepers A = crafts }
+}
+
+# THIS = a state, from te_demog_sk_pool_area: the Commerce its jobs call for (te_sk_pn).
+te_demog_sk_pool_call_commerce = {
+	set_local_variable = { name = te_sk_pn value = 0 }
+	te_demog_sk_pool_add = { P = aristocrats A = commerce }
+	te_demog_sk_pool_add = { P = bureaucrats A = commerce }
+	te_demog_sk_pool_add = { P = capitalists A = commerce }
+	te_demog_sk_pool_add = { P = clerks A = commerce }
+	te_demog_sk_pool_add = { P = farmers A = commerce }
+	te_demog_sk_pool_add = { P = shopkeepers A = commerce }
+}
+
+# THIS = a state, from te_demog_sk_pool_area: the Command its jobs call for (te_sk_pn).
+te_demog_sk_pool_call_command = {
+	set_local_variable = { name = te_sk_pn value = 0 }
+	te_demog_sk_pool_add = { P = aristocrats A = command }
+	te_demog_sk_pool_add = { P = capitalists A = command }
+	te_demog_sk_pool_add = { P = clergymen A = command }
+	te_demog_sk_pool_add = { P = officers A = command }
+}
+
+# THIS = a state, from te_demog_sk_pool_call_<a>: what profession $P$'s workers call for of skill $A$.
+te_demog_sk_pool_add = {
+	if = {
+		limit = {
+			has_variable = te_dg_ske_$P$
+			has_variable = te_dg_skl_$P$
+		}
+		change_local_variable = {
+			name = te_sk_pn
+			add = { value = var:te_dg_ske_$P$ multiply = var:te_dg_skl_$P$ multiply = te_demog_k_sk_w_$P$_$A$ }
+		}
+	}
+}
+
 # THIS = a country, at the end of its census (te_demog_country_census): each profession's trained share and each skill over
-# its states, weighted by their workforce, and the trained people per employed worker; then, for a tracked country, one
+# its states, weighted by their workforce, and the trained people per employed worker, after the year's pool; then, for a tracked country, one
 # TE_INFO demog_skills line a year (trained share/trained per job by profession, skill/target by skill).
 te_demog_sk_country = {
+	te_demog_sk_pool = yes
 	set_local_variable = { name = te_sk_cw value = 0 }
 	every_scope_state = {
 		limit = { has_variable = te_dg_sk_w }

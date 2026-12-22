@@ -106,7 +106,8 @@ fall to 0.8 in 2062): his country's workers of 1994 are at ×3.1 for academics, 
    `scripts/generators/gen_skill_levels.py`) and eight technologies (`state_skill_level_<profession>_mult`). Left off it when
    built, because the method leaves the profession no jobs: AI management in most factories and power plants, Robotic Service
    Providers, Autonomous Logistics; and Conscription Centers, which employ nobody of their own.
-3. **Country pool:** scarce skills move between a country's states, the country's total unchanged.
+3. **Country pool (built):** once a year each state gives 1% of each skill's stock (S × N) to its country, and gets back a
+   share in proportion to the skill its jobs call for, `D = Σj employed[j] × L[j] × w[j,i]`. The country's total is unchanged.
 4. **Global migrant pool:** leavers average their skills into global figures, arrivals draw from them as laws and policies
    allow, and drawing above the average lowers it. Net flows only.
 5. **An AI run,** to see whether AI countries value schools and the ministries enough, and that jobs fill.
@@ -124,6 +125,7 @@ Claude's, for the owner to overrule:
   profession.
 - Aristocrats' level is set so they never run short, and clergymen's to 1.3.
 - e kept between 0.5% and 6%.
+- The country pool's 1% a year, and its shares by the skill jobs call for, not by headcount.
 
 ## 7. Open questions
 
