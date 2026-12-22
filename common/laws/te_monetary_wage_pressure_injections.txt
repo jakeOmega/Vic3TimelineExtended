@@ -19,6 +19,7 @@
 #   law_wage_subsidies         +0.2     law_factory_councils        +0.5
 #   law_old_age_pension        +0.2
 #   law_universal_basic_income +0.5  <- NOT HERE: see below
+#   law_sectoral_bargaining    +0.4  <- NOT HERE: see below
 #
 # WHY IT IS A VISIBLE MODIFIER ON THE LAW and not a law check inside the
 # monthly update. §9.4 asks for it explicitly: the effect is never hidden, so
@@ -34,9 +35,10 @@
 # country on anti-strike laws neither collects a dividend for it nor gets a
 # negative spiral. Its -0.2pp is worth exactly -0.2pp, at every inflation rate.
 #
-# ONE LAW IS MISSING FROM THIS FILE ON PURPOSE. law_universal_basic_income is
-# MOD-OWNED (common/laws/extra_laws.txt), so its +0.5 is written straight into
-# its own `modifier = { }` block rather than injected into it. INJECTing a law
+# TWO LAWS ARE MISSING FROM THIS FILE ON PURPOSE. law_universal_basic_income
+# (common/laws/extra_laws.txt) and law_sectoral_bargaining
+# (common/laws/te_labor_association_laws.txt) are MOD-OWNED, so each writes its
+# value straight into its own `modifier = { }` block rather than injected into it. INJECTing a law
 # the mod itself declares would put the value a brace away from the block that
 # already exists, for no gain.
 #

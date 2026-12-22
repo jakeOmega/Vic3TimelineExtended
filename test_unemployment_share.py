@@ -29,6 +29,8 @@ DEMOG_VALUES = [os.path.join(REPO, "common", "script_values", name) for name in
 # Demographics self-check that had its own wrapper, unemployment_rate_read, was retired: #1046).
 ENGINE_READERS = {
     "common/script_values/te_unemployment_values.txt": ["te_state_unemployment_share", "te_unemp_engine_read"],
+    # Vanilla's own Luddite leader weights, restated because the mod's stance on Sectoral Bargaining needs a REPLACE.
+    "common/ideologies/modified.txt": ["REPLACE:ideology_luddite"],
 }
 
 # (file, the block that reads, the comparison it makes): the readers the conversion replaced, thresholds unchanged.

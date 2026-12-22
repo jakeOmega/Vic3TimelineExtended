@@ -772,7 +772,7 @@ te_pa_fv_peace_years = 5
 # Against: its executive's Paternalism below 0 (it gives up what it believes in); the Labour Associations law makes
 # strikebreaking lawful and open (it gives up a right: te_pa_sb_open_law, § The Workforce); where the law forbids it
 # (Right to Associate: only in secret) or a court bars it from hiring men (te_pa_sb_barred_until), little is given
-# up. Under Corporatized Unions or Factory Councils there is no strikebreaking at all: the request is greyed.
+# up. Under State-Controlled Unions or Factory Councils there is no strikebreaking at all: the request is greyed.
 te_pa_fv_peace_patern = 0.5
 # Named apart from the trigger te_pa_fv_peace_open (the request is open): a trigger and a value of one name read as
 # the value wherever a trigger is meant, and the AI's Keep the Peace failed on it every quarter (2026-12-01).
