@@ -16064,8 +16064,8 @@
   "de": "\\n#bold Unsere Ideologie:#! #tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_world_war_camps_tt Blockfrei#!, dem kein Lager entgegensteht"
  },
  "je_world_war_invalid_conclusion_desc": {
-  "en": "The $concept_journal_entry$ ended when the World War game rule was switched off, or was switched to Late Unlock before $combined_arms$. If the rule was switched off, the entry won't return this campaign. If it was switched to Late Unlock, the entry returns at $combined_arms$ once no world war is winding down.",
-  "de": "Der $concept_journal_entry$ endete, als die Spielregel Weltkrieg ausgeschaltet oder auf Späte Freischaltung vor $combined_arms$ gestellt wurde. Wurde die Regel ausgeschaltet, kehrt der Eintrag in dieser Kampagne nicht zurück. Wurde sie auf Späte Freischaltung gestellt, kehrt der Eintrag mit $combined_arms$ zurück, sobald kein Weltkrieg abklingt."
+  "en": "The $concept_journal_entry$ ended when the World War game rule was switched off, or was switched to Late Unlock before $combined_arms$. If the rule was switched off, the entry returns once it is switched on again, unless a world war was under way or winding down. If it was switched to Late Unlock, the entry returns at $combined_arms$ once no world war is winding down.",
+  "de": "Der $concept_journal_entry$ endete, als die Spielregel Weltkrieg ausgeschaltet oder auf Späte Freischaltung vor $combined_arms$ gestellt wurde. Wurde die Regel ausgeschaltet, kehrt der Eintrag zurück, sobald sie wieder eingeschaltet wird, es sei denn, ein Weltkrieg war im Gange oder klang ab. Wurde sie auf Späte Freischaltung gestellt, kehrt der Eintrag mit $combined_arms$ zurück, sobald kein Weltkrieg abklingt."
  },
  "je_world_war_reason": {
   "en": "Ideological tensions between the [Concept('concept_great_power', 'great powers')] are escalating. Democratic, fascist, and communist blocs eye one another with growing hostility. The world teeters on the brink of a conflict unlike any before. Pick a side, prepare, or try to stop it.",

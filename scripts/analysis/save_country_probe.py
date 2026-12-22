@@ -26,6 +26,9 @@ Usage:
     save_country_probe.py [save.v3] --containers --tag-re '^iw_op_incite_autonomy$'
     save_country_probe.py [save.v3] --globals --var '^sr_site_(autonomy|pop|holder)_'
     save_country_probe.py --diff before.v3 after.v3 --globals --var '^sr_window_transit_'
+    save_country_probe.py [save.v3] --movements [--owner GBR] [--type '^movement_(labor|socialist)$']
+    save_country_probe.py [save.v3] --journal '^je_reform_or_revolution$' [--var '_var$']
+    save_country_probe.py [save.v3] --institutions [--owner GBR] [--type police] [--json]
 
 With no save named, the newest in the save folder is read. A country is shown if
 it matches every filter given: --tag (repeatable), --var / --modifier (a regex; it
@@ -98,7 +101,8 @@ container when any one matches (#2395). --json writes the
 rows (script values as numbers, references resolved as printed) with the column
 names; --diff follows the ids across two saves. Both read a binary .v3, the raw
 gamestate out of one, or a plain-text save (debug mode writes these, the
-harness's AI games among them), in about 15 s for a 205 MB save (a few seconds for a binary one). --expand, with countries,
+harness's AI games among them), in
+about 15 s for a 205 MB save (a few seconds for a binary one). --expand, with countries,
 prints beneath each country every script container its shown variables and list
 items name, a list's in saved order: `--tag BYZ --var '^te_pa_ledger_view$'`
 is a country's Private Actors ledger, newest first. Built for Private Actors,
@@ -115,6 +119,19 @@ a country's or a container's variable of the same name is never taken for a
 global. Plain-text saves are read too. Built for the Space Race, which keeps
 each world's state in globals (sr_site_autonomy_<key>, sr_site_holder_<key>,
 sr_window_transit_*_<key>).
+
+--movements, --journal RE and --institutions read those instead (#1825), each with
+--owner, --json and --diff. A movement's row has its activism and stage, the
+workforce that backs it and its share of the country's workforce and political
+strength (the save holds no support figure: both are summed from the pops, and the
+game's own Support also counts agitators), whether it is suppressed or promoted,
+and whether it is raising a civil war. --journal reads the entries whose type the
+regex matches, one that belongs to no country among them (je_reform_or_revolution,
+whose variables no other mode reached; --owner none keeps to those): active or
+not, progress bars, modifiers, involved countries, variables, and the endings of
+past ones with the text key that says which ending it was. An institution's row has
+its level and the level it is moving to. Plain-text saves are read too. The
+layout and the code are in save_politics_probe.py.
 
 Law groups are not in the save. They come from the `group =` of each law
 definition, read with brace depth tracked: vanilla's common/laws (the game
@@ -2241,41 +2258,56 @@ def main(argv):
                         help="read the script containers instead (#2159): tag, parent, variables and lists, with "
                              "--owner (the parent country), --tag-re, --var, --sort, --json and --diff; plain-text "
                              "saves too")
-    parser.add_argument("--type", metavar="RE", help="with --companies: regex over company types")
+    parser.add_argument("--type", metavar="RE", help="with --companies, --movements or --institutions: regex over "
+                                                     "their types")
     parser.add_argument("--tag-re", metavar="RE", help="with --containers: regex over container tags; a container "
                                                        "is shown when any of its tags matches")
     parser.add_argument("--globals", action="store_true",
                         help="read the global variables and global variable lists instead (#2395), with --var, "
+                             "--json and --diff; plain-text saves too")
+    parser.add_argument("--movements", action="store_true",
+                        help="read the political movements instead (#1825): activism, backers, status, with --owner, "
+                             "--type, --json and --diff; plain-text saves too")
+    parser.add_argument("--journal", metavar="RE",
+                        help="read the journal entries of the types this regex matches instead (#1825), one that belongs "
+                             "to no country among them: status, bars, variables and endings, with --owner, --var, "
+                             "--json and --diff; plain-text saves too")
+    parser.add_argument("--institutions", action="store_true",
+                        help="read each country's institutions and their levels instead (#1825), with --owner, --type, "
                              "--json and --diff; plain-text saves too")
     parser.add_argument("--sort", metavar="VAR", help="with --companies or --containers: rows by this variable, "
                                                       "highest first")
     parser.add_argument("--expand", action="store_true",
                         help="with countries: print each script container a shown variable or list item names")
     parser.add_argument("--json", action="store_true",
-                        help="with --buildings, --companies, --containers or --globals: the rows as JSON")
+                        help="with --buildings, --companies, --containers, --globals, --movements, --journal or "
+                             "--institutions: the rows as JSON")
     args = parser.parse_args(argv)
     try:
         return run_args(args, parser)
     except PlainTextSave as exc:  # a debug-mode save: say what it is, not a traceback
-        print(f"{exc}\n--companies, --containers and --globals read plain-text saves, and so do --laws, "
-              "--law and --law-conflicts.")
+        print(f"{exc}\n--companies, --containers, --globals, --movements, --journal and --institutions read "
+              "plain-text saves, and so do --laws, --law and --law-conflicts.")
         return 1
 
 
 def run_args(args, parser):
+    if args.movements or args.journal is not None or args.institutions:
+        return run_politics(args, parser)
     if args.globals:
         return run_globals(args, parser)
     if args.companies or args.containers:
         return run_world(args, parser)
     if args.type or args.tag_re or args.sort:
-        parser.error("--type goes with --companies, --tag-re with --containers, --sort with either")
+        parser.error("--type goes with --companies, --movements or --institutions, --tag-re with --containers, --sort with either")
     if args.expand and (args.buildings or args.states or args.owner or args.state or args.law_conflicts or args.diff):
         parser.error("--expand goes with countries (--tag, --var), not with --states, --buildings, --law-conflicts "
                      "or --diff")
     if args.buildings:
         return run_buildings(args, parser)
     if args.json:
-        parser.error("--json goes with --buildings, --companies, --containers or --globals")
+        parser.error("--json goes with --buildings, --companies, --containers, --globals, --movements, --journal or "
+                     "--institutions")
     if args.states or args.owner or args.state:
         return run_states(args, parser)
     filters = Filters(args.tag, args.var, args.modifier, args.je, args.laws, args.law)
@@ -2294,6 +2326,36 @@ def run_args(args, parser):
         return 1 if sum(conflict_report(save, filters) for save in saves) else 0
     for save in saves:
         report(save, filters, expand=args.expand)
+    return 0
+
+
+def run_politics(args, parser):
+    """--movements, --journal or --institutions (#1825): save_politics_probe.py."""
+    import save_politics_probe as politics
+
+    kinds = [k for k, on in (("movements", args.movements), ("journal", args.journal is not None),
+                             ("institutions", args.institutions)) if on]
+    if len(kinds) > 1:
+        parser.error("--movements, --journal and --institutions are read one at a time")
+    kind = kinds[0]
+    if (args.tag or args.modifier or args.je or args.laws or args.law or args.law_conflicts or args.states or args.state
+            or args.buildings or args.companies or args.containers or args.globals or args.tag_re or args.sort
+            or args.expand or (args.type if kind == "journal" else args.var)):
+        parser.error(f"--{kind} takes --owner, {'--var' if kind == 'journal' else '--type'}, --json and --diff")
+    filters = politics.PoliticsFilters(args.owner, args.journal if kind == "journal" else args.type, args.var)
+    if args.diff:
+        if len(args.saves) != 2:
+            parser.error("--diff takes exactly two saves: before after")
+        if args.json:
+            parser.error("--diff prints its changes as text; write each save's --json to compare tables")
+        politics.diff(*args.saves, kind, filters)
+        return 0
+    saves = args.saves or find_saves()[:1]
+    if not saves:
+        print("no save found")
+        return 1
+    for save in saves:
+        politics.report(save, kind, filters, args.json)
     return 0
 
 

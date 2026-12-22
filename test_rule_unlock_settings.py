@@ -348,11 +348,12 @@ WW_JE = ROOT / "common/journal_entries/world_war_je.txt"
 WW_TRIGGERS = ROOT / "common/scripted_triggers/world_war_triggers.txt"
 WW_BUTTONS = ROOT / "common/scripted_buttons/world_war_buttons.txt"
 WW_EFFECTS = ROOT / "common/scripted_effects/te_event_agency_ww_effects.txt"
+ENTRY_NET = ROOT / "common/scripted_effects/te_entry_net_effects.txt"
 WW_ON_ACTIONS = ROOT / "common/on_actions/extra_on_actions.txt"
 WW_EVENTS = ROOT / "events/world_war_events.txt"
 
 
-class WorldWarEarlyUnlockTest(unittest.TestCase):
+class WorldWarEarlyUnlockTest(EntryNetShape, unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
@@ -493,8 +494,11 @@ class WorldWarEarlyUnlockTest(unittest.TestCase):
         # after a world war: the teardown and the monthly sweep clear every power's phase variables, so
         # world_war_conditions_met finds no ww_active_phase, the net finds no ww_peace_concluded, and two
         # opposed observer powers could start a second world war under the late unlock (review of #1823).
+        # The rule's own way back is ww_entry_due, which asks that no world war was cut short (below).
         self.assertIn("effect = { ww_stop_for_rule = yes if = { limit = { te_world_war_on = yes } "
-                      "set_variable = ww_reopen_at_gate } }", invalid)
+                      "set_variable = ww_reopen_at_gate } else = { every_country = { limit = { "
+                      "ww_holds_war_state = yes NOT = { has_journal_entry = je_world_war } } "
+                      "ww_stop_for_rule = yes } } }", invalid)
         net = words(braced(code(WW_ON_ACTIONS), r"^world_war_events_on_action = \{"))
         self.assertIn("te_world_war_on = yes ww_era_reached = yes NOT = { ww_resting_after_early_war = yes }", net)
         self.assertIn("add_journal_entry = { type = je_world_war }", net)
@@ -503,6 +507,37 @@ class WorldWarEarlyUnlockTest(unittest.TestCase):
         rules = loc(RULES_LOC)
         self.assertIn("$trench_works$", rules["setting_world_war_early_unlock_desc"])
         self.assertIn("$combined_arms$", rules["setting_world_war_enabled_desc"])
+
+    def test_the_rule_back_on_brings_the_entry_back_unless_it_cut_a_world_war_short(self):
+        """#1826, the owner's choice of 2026-12-22."""
+        due = words(braced(self.triggers, r"^ww_entry_due = \{"))
+        for part in ("te_world_war_on = yes", "country_rank >= rank_value:great_power",
+                     "NOT = { has_journal_entry = je_world_war }", "NOT = { has_inactive_journal_entry = je_world_war }",
+                     "NOT = { has_global_variable = ww_ended_by_rule }", "NOT = { has_variable = ww_entry_resolved }",
+                     "NOT = { ww_resting_after_early_war = yes }", "is_revolutionary = no",
+                     words(braced(self.triggers, r"^ww_era_reached = \{"))):
+            self.assertIn(part, due)
+        self.assertTrue(due.endswith("ww_opposed_great_power_exists = yes "
+                                     "NOT = { any_country = { has_variable = ww_peace_concluded } }"),
+                        "the tests that walk every country come last")
+        # The mark goes on before the variables it reads are cleared, only with the rule off, and nothing removes it.
+        stop = words(braced(code(WW_EFFECTS), r"^ww_stop_for_rule = \{"))
+        self.assertTrue(stop.startswith("if = { limit = { NOT = { te_world_war_on = yes } OR = { has_variable = "
+                                        "ww_active_phase has_variable = ww_peace_concluded } } "
+                                        "set_global_variable = ww_ended_by_rule }"), stop[:200])
+        for path in [*ROOT.glob("common/**/*.txt"), *ROOT.glob("events/*.txt")]:
+            if "ww_ended_by_rule" in path.read_text(encoding="utf-8-sig"):
+                self.assertNotIn("remove_global_variable = ww_ended_by_rule", code(path))
+        pulse = words(braced(code(WW_ON_ACTIONS), r"^world_war_events_on_action = \{"))
+        self.assertIn("te_entry_net = { JE = je_world_war NET = ww_entry_net DUE = ww_entry_due "
+                      "CHECK = ww_entry_return }", pulse)
+
+    def test_the_shared_net_has_the_nets_shape(self):
+        text = words(braced(code(ENTRY_NET), r"^te_entry_net = \{"))
+        for param, value in (("JE", "je_x"), ("NET", "x_net"), ("DUE", "x_due"), ("CHECK", "x_return")):
+            text = text.replace(f"${param}$", value)
+        self.assertNotIn("$", text)
+        self.assert_net_shape(text, "x_net", "te_entry_net_country", "x_due", "je_x")
 
 
 # --- United Nations ------------------------------------------------------------------------------------------------
@@ -520,6 +555,17 @@ class UnitedNationsEarlyUnlockTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.membership = code(UN_MEMBERSHIP)
+
+    def test_the_rule_back_on_brings_the_entry_back(self):
+        """#1826: the organisation ended with the rule, so the entry is what lets a power found it anew."""
+        due = words(braced(self.membership, r"^un_entry_due = \{"))
+        for part in ("te_united_nations_on = yes", "NOT = { has_journal_entry = je_united_nations }",
+                     "NOT = { has_inactive_journal_entry = je_united_nations }",
+                     "NOT = { is_country_type = decentralized }", "is_revolutionary = no"):
+            self.assertIn(part, due)
+        self.assertTrue(due.endswith("un_entry_unlocked = yes"))
+        self.assertIn("te_entry_net = { JE = je_united_nations NET = un_entry_net DUE = un_entry_due "
+                      "CHECK = un_entry_return }", words(braced(code(UN_ON_ACTIONS), r"^un_events_on_action = \{")))
 
     def test_late_is_todays_gate(self):
         unlocked = braced(self.membership, r"^un_entry_unlocked = \{")

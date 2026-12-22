@@ -406,7 +406,10 @@ def filter_external_mods(entries: list[LogEntry]) -> list[LogEntry]:
 # We extract every `path:lines` pair from the heading and the first line of the
 # fenced code block (if any) as a message-substring signature. Matching is by
 # file basename + signature substring (case-insensitive); line numbers are
-# ignored because they shift between vanilla version bumps.
+# ignored because they shift between vanilla version bumps. A signature that
+# ends in SIGNATURE_LINE_END matches only at the end of a line, for a message
+# whose last figure decides whose it is (`offset -1`, not `offset -10`).
+SIGNATURE_LINE_END = "<end of line>"
 _HEADING_RE = re.compile(r"^###\s+(.*)$")
 _SECTION_RE = re.compile(r"^##\s+(.*)$")
 _PATH_REF_RE = re.compile(r"`([A-Za-z0-9_./-]+\.(?:txt|gui|yml|yaml))(?::[0-9,\s\-]+)?`")
@@ -1121,8 +1124,15 @@ _LINE_NUM_RE = re.compile(r":\d+")
 
 def _normalize_for_signature_match(s: str) -> str:
     """Lowercase + collapse `:NNN` line references so version-shifted line numbers
-    don't break the substring match."""
-    return _LINE_NUM_RE.sub(":N", s.lower())
+    don't break the substring match. A signature's SIGNATURE_LINE_END becomes
+    the line break that _signature_haystack gives every message's lines."""
+    return _LINE_NUM_RE.sub(":N", s.lower().replace(SIGNATURE_LINE_END, "\n"))
+
+
+def _signature_haystack(message: str) -> str:
+    """The message as signatures are looked for in it: normalized, each line
+    ended by a break and nothing else."""
+    return "".join(line.rstrip() + "\n" for line in _normalize_for_signature_match(message).split("\n"))
 
 
 def mod_frame_test(mod_root: str | None):
@@ -1189,7 +1199,7 @@ def tag_vanilla_bugs(
         # without later passes overwriting earlier matches.
         if e.vanilla_bug_ref is not None:
             continue
-        norm_msg = _normalize_for_signature_match(e.message)
+        norm_msg = _signature_haystack(e.message)
         mod_frame: list[bool] = []  # computed on first need
 
         def matches(ref: VanillaBugRef) -> bool:
@@ -1847,7 +1857,7 @@ def untag_mod_gui_fetches(entries: list[LogEntry], refs: ModGuiRefs,
         return hit
 
     def _matching(e: LogEntry, quote_at: int) -> tuple[list[VanillaBugRef], list[VanillaBugRef]]:
-        norm = _normalize_for_signature_match(e.message)
+        norm = _signature_haystack(e.message)
         generic: list[VanillaBugRef] = []
         naming: list[VanillaBugRef] = []
         for index in registries:

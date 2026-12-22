@@ -417,7 +417,7 @@ Since 1.13.9 the engine also tracks **movement defeat**: a movement defeated in 
 
 ### 8.6 Obstinance — the politics → state crossloop
 
-When a **cultural / religious / pan-national** movement reaches the obstinate (50+ activism) tier, it starts contributing per-state **obstinance** in states where its supporting pops live. Obstinance is a state-level modifier that accumulates from the workforce share supporting obstinate movements; it caps at a moderate ceiling.
+When a **cultural / religious / pan-national** movement reaches the obstinate (50+ activism) tier, it starts contributing per-state **obstinance** in states where its supporting pops live. Obstinance is a state-level modifier that accumulates from the workforce share supporting obstinate movements; it caps at a moderate ceiling. The amount is the supporters' **workforce over the state's whole population**, although the concept's text says a fraction of the workforce (measured 2026-12-22 on a 1900 save: Connaught, where 41% of the workforce and 9.8% of the people backed one, lost 49% of its institutions' effect). A state takes that amount over `OBSTINANCE_MAX` (0.2) of `state_obstinance`, all of it from 20% up.
 
 What obstinance does to the state: linear scaling penalties to tax collection, assimilation, conversion, conscript supply, and institution effectiveness. Foreign powers can also bump obstinance via the diplomatic *Support Separatism* action — this is the fully-qualified path from foreign-policy meddling to internal state-level dysfunction.
 

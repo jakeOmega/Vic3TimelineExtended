@@ -1579,7 +1579,7 @@ class WorldArgumentTests(unittest.TestCase):
     def test_a_plain_text_save_in_a_country_mode_points_at_the_flags_that_read_it(self):
         code, text = run_probe(text_world('country_mode_text.v3'), '--tag', 'GER')
         self.assertEqual(code, 1)
-        self.assertIn('--companies, --containers and --globals read plain-text saves', text)
+        self.assertIn('--movements, --journal and --institutions read plain-text saves', text)
         self.assertIn('--law-conflicts', text)
 
 
