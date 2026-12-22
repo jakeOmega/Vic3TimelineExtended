@@ -116,7 +116,7 @@ armed forces.
 | Article | Unlocked by | Enforceable | What it does |
 |---|---|---|---|
 | Demilitarized Zone | International Relations | Yes | No conscription, Barracks, Naval Fortifications or Military Bases in the chosen state; an existing Military Base is dismantled. While it stands the conceding country uses 25 authority and loses 5 prestige. |
-| Forced Disarmament | Intergovernmental Organizations | Yes | Military wages −25%, conscription halved, military industry throughput −25% and −10 prestige. Every Arms Industry, Artillery Foundry, Munition Plant, Naval Administration, Naval Fortification, Naval Logistics Center and Military Base in the conceding country is dismantled. Shipyards and Military Shipyards are spared, but while the article stands the country can build no warships, only supply ships. The draft also sets a battalion limit, from a tenth of its army to all of it. After a year's grace, an army over the limit adds infamy every month of peace, 1 a month at twice the limit and at most 1.5, until infamy reaches 50; downsize barracks to comply. A stricter limit costs more infamy as a war goal. |
+| Forced Disarmament | Intergovernmental Organizations | Yes | Military wages −25%, conscription halved, military industry throughput −25% and −10 prestige. Every Arms Industry, Artillery Foundry, Munition Plant, Naval Administration, Naval Fortification, Naval Logistics Center and Military Base in the conceding country is dismantled. Shipyards and Military Shipyards are spared, but while the article stands the country can build no warships, only supply ships. |
 | Intelligence Sharing Pact | Intergovernmental Organizations | No | Mutual, between two major powers or greater that have both established a Ministry of Intelligence and Security: +3 intelligence capacity, a stronger but costlier intelligence ministry, and a [defense shield](#the-intelligence-sharing-pacts-defense-shield). Costs each side 1 infamy. |
 | Joint Military Exercises | Combined Arms | No | Mutual: +25% army experience gain and admiral rank impact, military goods 5% costlier for each treaty that carries it. Needs an alliance or defensive pact, already in force or in the same treaty, a subject relation between the two, or a shared Military Treaty bloc. Each country can hold it in at most three treaties. |
 
@@ -154,16 +154,13 @@ can pay 0.5% of your GDP for better relations with the donor, or let it decide.
 | Request Influence | A country outside any bloc, to a bloc leader | The leader gains leverage over you very fast, so it can soon invite you into its bloc. It is the way for a player to join a bloc: an AI leader accepts readily, but an AI country essentially never agrees to be the one asking. |
 | Extend Influence | Bloc leader | The leader gains leverage over the other country. |
 | Crisis Resolution | Bloc leader | The recipient gets +40 minimum legitimacy, lower liberty desire and half the radicalism from enacting unpopular laws. |
-| Education Aid | A more literate member | +10% to +30% education access, by aid level, for a recipient with a weak Ministry of Education or none. |
-| Healthcare Aid | A member with a Ministry of Health at level 3+ | For a recipient with a weak health system, by aid level: +1 to +3 standard of living and, under Demographics' Full setting, 10 to 30 points of health care access, faster spread of medicine and some treatment of infection even without the technologies; without it, −5% to −15% mortality. |
-| Security Aid | A member with a Ministry of Public Safety at level 3+ | −20% to −60% turmoil effects, by aid level, and lower liberty desire for a recipient with weak policing. |
+| Education Aid | A more literate member | +10% education access for a recipient with a weak Ministry of Education or none. |
+| Healthcare Aid | A member with a Ministry of Health at level 3+ | For a recipient with a weak health system: +1 standard of living and, under Demographics' Full setting, 10 points of health care access, faster spread of medicine and some treatment of infection even without the technologies; without it, −5% mortality. |
+| Security Aid | A member with a Ministry of Public Safety at level 3+ | −20% turmoil effects and lower liberty desire for a recipient with weak policing. |
 | Development Assistance | A member | At an aid level of 1 to 5 set in the draft, +2 to +6 standard of living for the lower strata of a recipient whose primary cultures average below 15. Each level above 1 costs the donor 50 influence a week. |
 | Modernization Aid | A member with more technologies and a Ministry of Science at level 2+ | The donor gives 25 to 100 weekly innovation, set in the draft, and the recipient gains as much technology spread. |
 | Extensive Modernization Aid | A member with a Ministry of Science at level 4+ | The same at 100 to 400. It requires Modernization Aid. |
 | Reduce Subject Liberty | A subject, to its overlord | Lowers the subject's liberty desire. The overlord pays its influence. |
-
-Education, Healthcare and Security Aid take an aid level of 1 to 5, set in the
-draft. Each level costs the donor 10% more for its own ministry of that kind.
 
 The remaining articles belong to systems with chapters of their own.
 
