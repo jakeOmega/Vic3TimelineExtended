@@ -644,6 +644,58 @@ def _doc_tables(heading):
     return rows
 
 
+SKILLS = ["letters", "science", "mechanics", "crafts", "commerce", "command"]
+
+
+class SkillsSectionTest(unittest.TestCase):
+    """The Skills section, country and state: a cell per skill, then the professions by strata, each with its skills."""
+
+    # Vanilla's default hierarchy (common/social_classes/00_default.txt, 1.15; not in vanilla_parsed, so copied here).
+    STRATA = {
+        "UPPER": {"aristocrats", "capitalists"},
+        "MIDDLE": {"academics", "bureaucrats", "clergymen", "engineers", "farmers", "officers", "shopkeepers"},
+        "LOWER": {"clerks", "machinists"},
+    }
+
+    @classmethod
+    def setUpClass(cls):
+        widgets = _read(WIDGETS)
+        cls.hosts = {scope: _type_body(widgets, name) for scope, name in
+                     (("Country", "te_demog_sec_skills"), ("State", "te_state_demog_skills"))}
+        cls.weights = {}
+        values = _read(os.path.join(os.path.dirname(GUI), "common", "script_values", "te_demog_skills_values.txt"))
+        for prof, skill, weight in re.findall(r"(?m)^te_demog_k_sk_w_(\w+?)_(\w+) = ([\d.]+)", values):
+            cls.weights.setdefault(prof, {})[skill] = float(weight)
+
+    def test_each_skill_shows_its_target_only_when_it_differs(self):
+        for scope, body in self.hosts.items():
+            cells = _instances(body, "te_demog_sk_cell")
+            self.assertEqual(len(cells), 6)
+            for skill, cell in zip(SKILLS, cells):
+                with self.subTest(scope=scope, skill=skill):
+                    self.assertIn(f"te_demog_sk_icon_{skill} = {{", _override(cell, "icon"))
+                    self.assertIn(f'"te_demog_sk_area_{skill}"', _override(cell, "caption"))
+                    self.assertRegex(_override(cell, "value"),
+                                     rf"GreaterThan_CFixedPoint\( Abs_CFixedPoint\( Subtract_CFixedPoint\( "
+                                     rf"{scope}\.MakeScope\.Var\('te_dg_skt_{skill}'\)\.GetValue, "
+                                     rf"{scope}\.MakeScope\.Var\('te_dg_sk_{skill}'\)\.GetValue \) \), "
+                                     rf"'\(CFixedPoint\)0\.01' \), '\w+_av_{skill}', '\w+_now_{skill}'")
+
+    def test_each_profession_stands_in_its_strata_with_its_heaviest_skills(self):
+        for scope, body in self.hosts.items():
+            groups = re.split(r'text = "POP_(\w+)_STRATA"', body)[1:]
+            self.assertEqual(groups[::2], list(self.STRATA))
+            for strata, group in zip(groups[::2], groups[1::2]):
+                rows = _instances(group, "te_demog_sk_prof_row")
+                profs = [re.search(r"GetPopType\('(\w+)'\)", _override(r, "row_label")).group(1) for r in rows]
+                self.assertEqual((len(profs), set(profs)), (len(self.STRATA[strata]), self.STRATA[strata]))
+                for prof, row in zip(profs, rows):
+                    with self.subTest(scope=scope, profession=prof):
+                        weights = self.weights[prof]
+                        drawn = re.findall(r"te_demog_sk_icon_(\w+)", _override(row, "row_skills"))
+                        self.assertEqual(drawn, sorted(weights, key=lambda a: (-weights[a], SKILLS.index(a)))[:3])
+
+
 class IconsTest(unittest.TestCase):
     """docs/systems/demographics_gui_icons.md lists every overview cell's and pip's icon (rule 10)."""
 
@@ -707,6 +759,15 @@ class IconsTest(unittest.TestCase):
             drawn = re.findall(r'size = \{ (\d+) \d+ \}\s*texture = "([^"]+)"', body)
             self.assertEqual([(f"{size} px", tex) for size, tex in drawn],
                              [(size, tex) for _, tex, size, _ in self.pips])
+
+    def test_each_skill_draws_the_listed_icon(self):
+        rows = [(r[0].lower(), r[1].strip("`"), r[3].strip("`")) for r in _doc_tables("Skill icons")]
+        self.assertEqual([r[0] for r in rows], SKILLS)
+        for skill, icon, proposed in rows:
+            with self.subTest(skill=skill):
+                body = _type_body(self.widgets, f"te_demog_sk_icon_{skill}")
+                self.assertEqual(re.findall(r'texture = "([^"]+)"', body), [icon])
+                self.assertTrue(proposed.startswith(PIE_DIR), proposed)
 
     def test_the_proposed_files_are_the_panels_own(self):
         for _, _, proposed in self.cells:

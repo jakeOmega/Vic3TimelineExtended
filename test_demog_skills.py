@@ -328,7 +328,7 @@ class TestModifierTypes(unittest.TestCase):
         self.assertEqual(carried, {
             "country_migrant_skill_mult": {
                 "law_guest_workers": -0.15, "law_selective_immigration": 0.5, "law_ministry_of_science": 0.1,
-                "institution_migration_controls": 0.02},
+                "law_border_inspection": 0.05, "law_migration_controls": 0.1, "law_national_quotas": 0.1},
             "country_immigrant_family_add": {"law_guest_workers": -0.4, "law_selective_immigration": -0.15},
             "country_emigrant_skill_mult": {
                 "law_closed_borders": -0.5, "law_outlawed_dissent": 0.2, "law_censorship": 0.1,

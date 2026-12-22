@@ -20397,6 +20397,10 @@ te_pa_od_law_c = {
 		localization_key = law_religious_schools
 	}
 	text = {
+		trigger = { var:te_pa_l_olaw ?= 207 }
+		localization_key = law_national_quotas
+	}
+	text = {
 		localization_key = te_pa_od_law_none
 	}
 }
@@ -21228,6 +21232,10 @@ te_pa_od_law_rpt = {
 	text = {
 		trigger = { var:te_pa_r_opt_law ?= 206 }
 		localization_key = law_religious_schools
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 207 }
+		localization_key = law_national_quotas
 	}
 	text = {
 		localization_key = te_pa_od_law_none
@@ -22063,6 +22071,10 @@ te_pa_od_law_rpl = {
 		localization_key = law_religious_schools
 	}
 	text = {
+		trigger = { var:te_pa_r_opl_law ?= 207 }
+		localization_key = law_national_quotas
+	}
+	text = {
 		localization_key = te_pa_od_law_none
 	}
 }
@@ -22894,6 +22906,10 @@ te_pa_od_law_rdm = {
 	text = {
 		trigger = { var:te_pa_r_odemand ?= 206 }
 		localization_key = law_religious_schools
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 207 }
+		localization_key = law_national_quotas
 	}
 	text = {
 		localization_key = te_pa_od_law_none
@@ -23729,6 +23745,10 @@ te_pa_od_law_cn = {
 		localization_key = law_religious_schools
 	}
 	text = {
+		trigger = { var:te_pa_od_stage ?= 207 }
+		localization_key = law_national_quotas
+	}
+	text = {
 		localization_key = te_pa_od_law_none
 	}
 }
@@ -24560,6 +24580,10 @@ te_pa_pje_olaw_1 = {
 	text = {
 		trigger = { var:te_pa_pje_olaw_1 ?= 206 }
 		localization_key = law_religious_schools
+	}
+	text = {
+		trigger = { var:te_pa_pje_olaw_1 ?= 207 }
+		localization_key = law_national_quotas
 	}
 	text = {
 		localization_key = te_pa_od_law_none
@@ -25395,6 +25419,10 @@ te_pa_pje_olaw_2 = {
 		localization_key = law_religious_schools
 	}
 	text = {
+		trigger = { var:te_pa_pje_olaw_2 ?= 207 }
+		localization_key = law_national_quotas
+	}
+	text = {
 		localization_key = te_pa_od_law_none
 	}
 }
@@ -26226,6 +26254,10 @@ te_pa_pje_olaw_3 = {
 	text = {
 		trigger = { var:te_pa_pje_olaw_3 ?= 206 }
 		localization_key = law_religious_schools
+	}
+	text = {
+		trigger = { var:te_pa_pje_olaw_3 ?= 207 }
+		localization_key = law_national_quotas
 	}
 	text = {
 		localization_key = te_pa_od_law_none
@@ -27061,6 +27093,10 @@ te_pa_pje_olaw_4 = {
 		localization_key = law_religious_schools
 	}
 	text = {
+		trigger = { var:te_pa_pje_olaw_4 ?= 207 }
+		localization_key = law_national_quotas
+	}
+	text = {
 		localization_key = te_pa_od_law_none
 	}
 }
@@ -27894,6 +27930,10 @@ te_pa_pje_olaw_5 = {
 		localization_key = law_religious_schools
 	}
 	text = {
+		trigger = { var:te_pa_pje_olaw_5 ?= 207 }
+		localization_key = law_national_quotas
+	}
+	text = {
 		localization_key = te_pa_od_law_none
 	}
 }
@@ -28725,6 +28765,10 @@ te_pa_pje_olaw_6 = {
 	text = {
 		trigger = { var:te_pa_pje_olaw_6 ?= 206 }
 		localization_key = law_religious_schools
+	}
+	text = {
+		trigger = { var:te_pa_pje_olaw_6 ?= 207 }
+		localization_key = law_national_quotas
 	}
 	text = {
 		localization_key = te_pa_od_law_none

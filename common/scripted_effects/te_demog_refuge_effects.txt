@@ -1,0 +1,353 @@
+﻿# ============================================================================
+# DEMOGRAPHICS — refugees fleeing across borders (2026-12-22)
+# ============================================================================
+# docs/systems/mod_systems/demographics.md § Refugees across borders. Under Full, once a year after its census step, a
+# state in serious trouble (te_demog_crisis at te_demog_k_flight_trouble_min or more) sends up to te_demog_k_flight_rate x
+# trouble of its people abroad (owner, 2026-12-22: up to 2% a year), less those the engine's own migration already took.
+#
+# WHO. Each culture by its size in the state, a group to a host at least te_demog_k_flight_group_min. Never slaves:
+# move_partial_pop would free them.
+# WHERE. Two thirds to neighboring countries, the rest, and whoever found no room there, anywhere else: up to three hosts
+# each, by te_demog_rf_host_score, and in each the state that scores best. A host's room is te_demog_k_flight_room of its
+# people a year x its Refugee Intake. Not hosts (te_demog_rf_state_open): Closed Borders, an acceptance below what the law
+# asks, a country at war with the one they flee, and places in serious trouble themselves. Whoever nobody takes stays.
+# THE CENSUS. Known moves of refugees at both ends (te_demog_note_expelled, te_demog_resettle_effects.txt), which also
+# counts them as moves abroad (te_dg_rf_o, te_dg_rf_i) beside Violent Hostility's expulsions.
+#
+# Variables. State: te_dg_rf_o, te_dg_rf_i (refugees sent and taken abroad since its last step), te_dg_rf_out, te_dg_rf_in
+# (the last step's). Country: te_dg_rf_pull (its best state's pull), te_dg_rf_trouble (its states' trouble by people) and
+# te_dg_rf_took (refugees since its last census), Full only; te_dg_rf_out, te_dg_rf_in (the last census's).
+# Globals: te_dg_rf_w_need, te_dg_rf_w_out, te_dg_rf_w_states (the calendar year's, in thousands and states).
+# ============================================================================
+
+# THIS = ROOT = a state, on its yearly pulse after its census step (te_demog_state_yearly_on_action).
+te_demog_rf_flight = {
+	if = {
+		limit = {
+			te_demog_effects_run = yes
+			te_demog_has_census = yes
+			te_demog_crisis >= te_demog_k_flight_trouble_min
+			exists = owner
+		}
+		set_local_variable = { name = te_rf_share value = te_demog_rf_share }
+		set_local_variable = { name = te_rf_all value = { value = state_population multiply = local_var:te_rf_share } }
+		if = {
+			limit = { local_var:te_rf_all >= te_demog_k_flight_group_min }
+			save_temporary_scope_as = te_rf_from
+			owner = { save_temporary_scope_as = te_rf_owner }
+			set_local_variable = { name = te_rf_need_all value = 0 }
+			set_local_variable = { name = te_rf_out_all value = 0 }
+			every_scope_culture = {
+				save_temporary_scope_as = curr_culture
+				scope:te_rf_from = { te_demog_rf_culture = yes }
+			}
+			te_demog_rf_note_world = yes
+		}
+	}
+}
+
+# THIS = scope:te_rf_from: scope:curr_culture's group.
+te_demog_rf_culture = {
+	set_local_variable = { name = te_rf_have value = 0 }
+	every_scope_pop = {
+		limit = {
+			culture = scope:curr_culture
+			NOT = { is_pop_type = slaves }
+		}
+		change_local_variable = { name = te_rf_have add = total_size }
+	}
+	set_local_variable = { name = te_rf_left value = { value = local_var:te_rf_have multiply = local_var:te_rf_share } }
+	if = {
+		limit = { local_var:te_rf_left >= te_demog_k_flight_group_min }
+		change_local_variable = { name = te_rf_need_all add = local_var:te_rf_left }
+		set_local_variable = { name = te_rf_far value = { value = 1 subtract = te_demog_k_flight_near multiply = local_var:te_rf_left } }
+		# the neighbors' two thirds
+		set_local_variable = { name = te_rf_near value = 1 }
+		set_local_variable = { name = te_rf_pass value = { value = local_var:te_rf_left subtract = local_var:te_rf_far } }
+		te_demog_rf_hosts = yes
+		# everyone who hasn't left yet
+		set_local_variable = { name = te_rf_near value = 0 }
+		set_local_variable = { name = te_rf_pass value = local_var:te_rf_left }
+		te_demog_rf_hosts = yes
+		# and whoever found no room farther off: the neighbors once more
+		if = {
+			limit = { local_var:te_rf_left >= te_demog_k_flight_group_min }
+			set_local_variable = { name = te_rf_near value = 1 }
+			set_local_variable = { name = te_rf_pass value = local_var:te_rf_left }
+			te_demog_rf_hosts = yes
+		}
+	}
+}
+
+# THIS = scope:te_rf_from: local te_rf_pass people to up to three hosts, neighbors (te_rf_near 1) or not: the first takes
+# half, the second half of the rest, the third the rest, each within its room; a remainder too small to share goes whole.
+te_demog_rf_hosts = {
+	set_local_variable = { name = te_rf_k value = 0 }
+	if = {
+		limit = { local_var:te_rf_pass >= te_demog_k_flight_group_min }
+		ordered_country = {
+			limit = { te_demog_rf_host = yes }
+			order_by = te_demog_rf_host_score
+			max = 3
+			check_range_bounds = no
+			change_local_variable = { name = te_rf_k add = 1 }
+			set_local_variable = { name = te_rf_take value = local_var:te_rf_pass }
+			set_local_variable = { name = te_rf_half value = { value = local_var:te_rf_pass divide = 2 } }
+			if = {
+				limit = {
+					local_var:te_rf_k < 3
+					local_var:te_rf_half >= te_demog_k_flight_group_min
+				}
+				set_local_variable = { name = te_rf_take value = local_var:te_rf_half }
+			}
+			save_temporary_scope_as = te_rf_host
+			te_demog_rf_send = yes
+		}
+		# fewer than three: the last takes the rest too
+		if = {
+			limit = {
+				local_var:te_rf_k > 0
+				local_var:te_rf_k < 3
+				local_var:te_rf_pass >= te_demog_k_flight_group_min
+			}
+			set_local_variable = { name = te_rf_take value = local_var:te_rf_pass }
+			scope:te_rf_host = { te_demog_rf_send = yes }
+		}
+	}
+}
+
+# THIS = a host: local te_rf_take people, within its room, to the state of its that scores best.
+te_demog_rf_send = {
+	set_local_variable = { name = te_rf_room value = te_demog_rf_room }
+	if = {
+		limit = { local_var:te_rf_take > local_var:te_rf_room }
+		set_local_variable = { name = te_rf_take value = local_var:te_rf_room }
+	}
+	if = {
+		limit = { local_var:te_rf_take >= te_demog_k_flight_group_min }
+		set_local_variable = { name = te_dg_expelled value = 0 }
+		ordered_scope_state = {
+			limit = { te_demog_rf_state_open = yes }
+			order_by = te_demog_rf_state_score
+			max = 1
+			check_range_bounds = no
+			save_temporary_scope_as = te_rf_to
+			scope:te_rf_from = { te_demog_rf_move = yes }
+		}
+		if = {
+			limit = { local_var:te_dg_expelled > 0 }
+			if = {
+				limit = { has_variable = te_dg_rf_took }
+				change_variable = { name = te_dg_rf_took add = local_var:te_dg_expelled }
+			}
+			else = {
+				set_variable = { name = te_dg_rf_took value = local_var:te_dg_expelled }
+			}
+		}
+	}
+}
+
+# THIS = scope:te_rf_from: local te_rf_take of scope:curr_culture's people to scope:te_rf_to, by pop. A pop whose part is
+# under the minimum move (te_demog_k_flight_pop_min, or a twentieth of the group) passes it to the next, so a group is at
+# most about twenty pops and keeps its size. Sets local te_dg_expelled, the people moved, and books them at both ends.
+te_demog_rf_move = {
+	set_local_variable = { name = te_rf_step value = { value = local_var:te_rf_take divide = 20 min = te_demog_k_flight_pop_min } }
+	set_local_variable = { name = te_rf_carry value = 0 }
+	every_scope_pop = {
+		limit = {
+			culture = scope:curr_culture
+			NOT = { is_pop_type = slaves }
+		}
+		change_local_variable = { name = te_rf_carry add = te_demog_rf_pop_part }
+		set_local_variable = { name = te_rf_most value = { value = total_size divide = 2 } }
+		if = {
+			limit = {
+				local_var:te_rf_carry >= local_var:te_rf_step
+				local_var:te_rf_carry <= local_var:te_rf_most
+			}
+			set_local_variable = { name = te_rf_go value = { value = local_var:te_rf_carry floor = yes } }
+			move_partial_pop = {
+				state = scope:te_rf_to
+				population = { value = local_var:te_rf_go }
+			}
+			change_local_variable = { name = te_dg_expelled add = local_var:te_rf_go }
+			change_local_variable = { name = te_rf_carry subtract = local_var:te_rf_go }
+		}
+	}
+	if = {
+		limit = { local_var:te_dg_expelled > 0 }
+		te_demog_note_expelled = { SIDE = o NAME = te_dg_rs_out }
+		scope:te_rf_to = {
+			te_demog_note_expelled = { SIDE = i NAME = te_dg_rs_in }
+		}
+		change_local_variable = { name = te_rf_have subtract = local_var:te_dg_expelled }
+		change_local_variable = { name = te_rf_left subtract = local_var:te_dg_expelled }
+		change_local_variable = { name = te_rf_pass subtract = local_var:te_dg_expelled }
+		change_local_variable = { name = te_rf_out_all add = local_var:te_dg_expelled }
+	}
+}
+
+# THIS = scope:te_rf_from, after its flight: the world's yearly sums (te_demog_rf_world_report), in thousands.
+te_demog_rf_note_world = {
+	if = {
+		limit = { NOT = { has_global_variable = te_dg_rf_w_need } }
+		set_global_variable = { name = te_dg_rf_w_need value = 0 }
+		set_global_variable = { name = te_dg_rf_w_out value = 0 }
+		set_global_variable = { name = te_dg_rf_w_states value = 0 }
+	}
+	change_global_variable = { name = te_dg_rf_w_need add = { value = local_var:te_rf_need_all divide = 1000 } }
+	change_global_variable = { name = te_dg_rf_w_out add = { value = local_var:te_rf_out_all divide = 1000 } }
+	change_global_variable = { name = te_dg_rf_w_states add = 1 }
+}
+
+# No scope: once a calendar year (te_demog_world_on_action), under Full: the year's flights in one log line, then the sums
+# start again. The once-a-game self-check refugee_hosts takes the first year 100,000 people or more would have fled: a world
+# where not one of them found a host means the choice of hosts doesn't work.
+te_demog_rf_world_report = {
+	if = {
+		limit = { has_global_variable = te_dg_rf_w_need }
+		debug_log = "TE_INFO refugee_flight states=[GetGlobalVariable('te_dg_rf_w_states').GetValue|0] wanted_k=[GetGlobalVariable('te_dg_rf_w_need').GetValue|1] moved_k=[GetGlobalVariable('te_dg_rf_w_out').GetValue|1] (thousands who fled abroad in the last year, and who would have if every host had room) date=[TimeKeeper.GetCurrentDate.GetString]"
+		if = {
+			limit = {
+				global_var:te_dg_rf_w_need >= 100
+				NOT = { has_global_variable = te_demog_rf_hosts_selfcheck_done }
+			}
+			set_global_variable = te_demog_rf_hosts_selfcheck_done
+			if = {
+				limit = { global_var:te_dg_rf_w_out > 0 }
+				debug_log = "TE_SELF_CHECK OK refugee_hosts wanted_k=[GetGlobalVariable('te_dg_rf_w_need').GetValue|1] moved_k=[GetGlobalVariable('te_dg_rf_w_out').GetValue|1] (people fleeing states in serious trouble find countries that take them) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN refugee_hosts wanted_k=[GetGlobalVariable('te_dg_rf_w_need').GetValue|1] moved_k=0 (nobody found a host anywhere: te_demog_rf_host or te_demog_rf_state_open lets no country through; see docs/testing/demographics-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+		}
+		remove_global_variable = te_dg_rf_w_need
+		remove_global_variable = te_dg_rf_w_out
+		remove_global_variable = te_dg_rf_w_states
+	}
+}
+
+# THIS = a state at its census step (te_demog_flows), once the residual (local te_dg_mig, before the noise band) has had the
+# known moves taken out. The once-a-game self-check refugee_flight_left: at the first step of a state that sent 5,000
+# refugees or more abroad and 0.5% of its people, the rest must not be far above zero. Moves booked that never left the
+# state leave the rest at plus the number sent; BROKEN above half of it.
+te_demog_rf_selfcheck = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_demog_rf_selfcheck_done }
+			has_variable = te_dg_rf_out
+			var:te_dg_rf_out >= 5000
+			# a change of borders brings or takes people of its own (te_dg_land_net)
+			local_var:te_dg_land < 1
+		}
+		set_local_variable = { name = te_rf_chk_min value = { value = var:te_dg_people multiply = 0.005 } }
+		if = {
+			limit = { var:te_dg_rf_out >= local_var:te_rf_chk_min }
+			set_global_variable = te_demog_rf_selfcheck_done
+			set_variable = { name = te_dg_rf_chk_rest value = local_var:te_dg_mig }
+			set_local_variable = { name = te_rf_chk_top value = { value = var:te_dg_rf_out divide = 2 } }
+			if = {
+				limit = { local_var:te_dg_mig <= local_var:te_rf_chk_top }
+				debug_log = "TE_SELF_CHECK OK refugee_flight_left state=[THIS.GetState.GetNameNoFormatting] sent=[THIS.Var('te_dg_rf_out').GetValue|0] rest=[THIS.Var('te_dg_rf_chk_rest').GetValue|0] people=[THIS.Var('te_dg_people').GetValue|0] (the refugees counted out are in the state's population change) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN refugee_flight_left state=[THIS.GetState.GetNameNoFormatting] sent=[THIS.Var('te_dg_rf_out').GetValue|0] rest=[THIS.Var('te_dg_rf_chk_rest').GetValue|0] people=[THIS.Var('te_dg_people').GetValue|0] (about plus the number sent means they were counted out and never left; see docs/testing/demographics-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			remove_variable = te_dg_rf_chk_rest
+		}
+	}
+}
+
+# THIS = a state at its census step (te_demog_rs_take): the refugees it sent abroad and took from there since the last
+# become the step's own (te_dg_rf_out, te_dg_rf_in), which its owner's census sums.
+te_demog_rf_take = {
+	te_demog_rf_take_side = { FROM = te_dg_rf_o TO = te_dg_rf_out }
+	te_demog_rf_take_side = { FROM = te_dg_rf_i TO = te_dg_rf_in }
+}
+
+te_demog_rf_take_side = {
+	if = {
+		limit = { has_variable = $TO$ }
+		remove_variable = $TO$
+	}
+	if = {
+		limit = { has_variable = $FROM$ }
+		set_variable = { name = $TO$ value = var:$FROM$ }
+		remove_variable = $FROM$
+	}
+}
+
+# THIS = a country in te_demog_country_census: the locals of its walk.
+te_demog_rf_country_init = {
+	set_local_variable = { name = te_dg_c_rf_out value = 0 }
+	set_local_variable = { name = te_dg_c_rf_in value = 0 }
+	set_local_variable = { name = te_dg_c_rf_pull value = 0 }
+	set_local_variable = { name = te_dg_c_rf_tr value = 0 }
+}
+
+# THIS = one of its census states (local te_dg_c_s_pm, its people in millions).
+te_demog_rf_country_add = {
+	if = {
+		limit = { has_variable = te_dg_rf_out }
+		change_local_variable = { name = te_dg_c_rf_out add = var:te_dg_rf_out }
+	}
+	if = {
+		limit = { has_variable = te_dg_rf_in }
+		change_local_variable = { name = te_dg_c_rf_in add = var:te_dg_rf_in }
+	}
+	if = {
+		limit = { te_demog_effects_run = yes }
+		change_local_variable = { name = te_dg_c_rf_tr add = { value = te_demog_crisis multiply = local_var:te_dg_c_s_pm } }
+		set_local_variable = { name = te_dg_c_s_pull value = migration_pull }
+		if = {
+			limit = { local_var:te_dg_c_s_pull > local_var:te_dg_c_rf_pull }
+			set_local_variable = { name = te_dg_c_rf_pull value = local_var:te_dg_c_s_pull }
+		}
+	}
+}
+
+# THIS = the country, after the walk and te_dg_ref_out, te_dg_ref_fgn and te_dg_ref_in, which are the engine's own moves':
+# what its year as a host starts from, and the refugees who fled across its borders put into the two shares the skills
+# read (te_dg_ref_out, te_dg_ref_fgn). te_dg_ref_oute and te_dg_ref_net keep the engine's own leavers' share and net
+# migration for the world pool (te_demog_sk_world): the known refugees have a place already.
+te_demog_rf_country_store = {
+	set_variable = { name = te_dg_rf_out value = local_var:te_dg_c_rf_out }
+	set_variable = { name = te_dg_rf_in value = local_var:te_dg_c_rf_in }
+	set_variable = { name = te_dg_ref_oute value = var:te_dg_ref_out }
+	set_variable = { name = te_dg_ref_net value = { value = local_var:te_dg_c_mig add = local_var:te_dg_c_rf_out subtract = local_var:te_dg_c_rf_in } }
+	if = {
+		limit = { local_var:te_dg_c_rf_out > 0 }
+		set_variable = {
+			name = te_dg_ref_out
+			value = {
+				value = local_var:te_dg_c_ref_fled
+				add = local_var:te_dg_c_rf_out
+				divide = { value = local_var:te_dg_c_ref_out add = local_var:te_dg_c_rf_out min = 1 }
+				max = 1
+			}
+		}
+	}
+	if = {
+		limit = { local_var:te_dg_c_rf_in > 0 }
+		set_local_variable = { name = te_dg_c_rf_eng value = { value = var:te_dg_ref_net min = 0 } }
+		set_variable = {
+			name = te_dg_ref_fgn
+			value = {
+				value = var:te_dg_ref_fgn
+				multiply = local_var:te_dg_c_rf_eng
+				add = local_var:te_dg_c_rf_in
+				divide = { value = local_var:te_dg_c_rf_eng add = local_var:te_dg_c_rf_in min = 1 }
+				max = 1
+			}
+		}
+	}
+	if = {
+		limit = { has_variable = te_dg_rf_took }
+		remove_variable = te_dg_rf_took
+	}
+	if = {
+		limit = { te_demog_effects_run = yes }
+		set_variable = { name = te_dg_rf_pull value = local_var:te_dg_c_rf_pull }
+		set_variable = { name = te_dg_rf_trouble value = { value = local_var:te_dg_c_rf_tr divide = { value = local_var:te_dg_c_pm min = 0.00001 } } }
+	}
+}

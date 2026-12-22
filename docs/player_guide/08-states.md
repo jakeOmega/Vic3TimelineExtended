@@ -903,18 +903,26 @@ shows when you hover a skill. Immigration from poorly schooled countries lowers 
 well-schooled country's average for a time, and raises a backward one's.
 
 Laws change who comes and who goes. Selective Immigration draws migrants 50% more
-skilled than the world's average, Guest Workers 15% less, and each level of the
-Migration Controls institution adds 2%. Both new laws also bring more workers and
-fewer families, Guest Workers most of all. Persecuting minorities, Outlawed Dissent,
+skilled than the world's average, Guest Workers 15% less, while Migration Controls
+and National Quotas add 10%. Selective Immigration and Guest Workers also bring more
+workers and fewer families, Guest Workers most of all. Persecuting minorities, Outlawed Dissent,
 Censorship and Serfdom drive the trained abroad, while Protected Speech and the
 Ministry of Science help keep them. Closed Borders stops most of that loss.
 
 People who flee devastation, famine, unrest or occupation count as refugees, and
 they come at every age. Refugee Intake sets how many of a country's immigrants are
 refugees: the Ministry of Refugee Affairs raises it 10% a level and the UN refugee
-convention up to 25%, while Migration Controls lowers it 5% a level and Guest
-Workers and Selective Immigration 40%. A law's skill bonus never applies to
+convention up to 25%, while Migration Controls lowers it 30%, Guest Workers
+and Selective Immigration 40% and National Quotas 60%. A law's skill bonus never applies to
 refugees.
+
+Under Full, a state in serious trouble sends up to 2% of its people abroad each
+year. Two thirds go to neighboring countries first, the rest farther. A country
+takes in up to 2% of its own population a year, more or less with its Refugee
+Intake, and only cultures it accepts well enough. Each level of the Ministry of
+Refugee Affairs lowers the acceptance refugees need by 5. Closed Borders takes
+nobody, and neither do countries in serious trouble or at war with the one people
+flee. The Net Migration tooltip counts those who left and those who came.
 
 Each profession draws on a mix of skills and needs a certain level of them, high
 for engineers and officers, low for clerks and farmers. That gives the share of
@@ -1019,7 +1027,7 @@ them, and some break the figure down for your capital.
 | Work and Retirement | The workforce as the working-age share times the share of them at work, plus those still working past the working ages; old age from (the age with fifteen years of life left; None when no age has); under Old Age Pension the pension age with its five buttons, the pensioners and, under Full, the pension bill; then health need against 1836's, the men of fighting age with the conscription they give, and young adults where they are many while work is short, with up to ten of the states where they are, strongest first. |
 | Longevity | Once longevity care exists: Living to 100, the mean biological age beside the calendar one, the share of people within the care's reach, with the health system's part and the wealth from which the market brings it, and the longevity gap. |
 | Family Policy | Under Full, your Family & Reproductive Policy law and the measures it allows, each with its running cost, its term and a button; the measures only other laws allow, dimmed. See [Family policy measures](#family-policy-measures). |
-| Skills | The six skills, now and where each is heading; then, for each profession that asks for qualifications, the share of the workforce trained for it and, under Full, how many trained people there are for each job filled in it: 1.0 means nobody is left to hire. Hover a row for what raises the skill, or for the profession's mix and counts. The skills themselves are described above. |
+| Skills | The six skills, each with its figure now and, where it is moving, the one it is heading for; then the professions that ask for qualifications, by strata. Beside each stand the icons of the skills it uses, the most important first (up to three), the share of the workforce trained for it and, under Full, how many trained people there are for each job filled in it: 1.0 means nobody is left to hire. Hover a skill for what raises it, or a profession for its mix and counts. The skills themselves are described above. |
 | History | Eight charts by year, over 5, 20 or 100 years: births and deaths per 1,000 people, net migration, life expectancy, children per woman, median age, deaths by cause, the Gini coefficient and Dynastic Wealth. A mark over a year shows war dead (your wars killed more than 1 in 100,000 of your people that year), a famine or a demographic event. |
 | Wealth | The Gini coefficient, the average income of each stratum, a line naming which of four kinds of inequality the two figures make (Old Money, New Money, Quiet Dynasties or Broad Middle; the Gini is high from 0.40 and Dynastic Wealth above 50), and what sets the Dynastic Wealth target, with your states highest and lowest in it; the arrow beside each opens it. |
 | Where people live | Urban share, the largest city's share of urban people, the effective number of cities, the urban pattern, how many of your states are Metropolises with up to ten of them listed, your largest cities (three, and up to ten under Show All), each a town named on the map with the people it is estimated to hold, and your three largest urban states. Under Full, the urban pattern's tooltip shows its effects. |

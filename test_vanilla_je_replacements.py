@@ -2,7 +2,8 @@
 
 te_vanilla_opium.txt closes The Opium Trade at the International Opium Convention;
 te_vanilla_turtle_island.txt keeps The Nations of Turtle Island off North American
-unions; te_vanilla_war_nursing.txt lets War Wounded count Medevac Helicopters. Each
+unions; te_vanilla_war_nursing.txt lets War Wounded count Medevac Helicopters;
+te_vanilla_ethno_nationalist.txt takes National Quotas for a strict migration law. Each
 is vanilla's entry (vanilla_parsed, 1.15) plus lines marked MOD, so once those come
 out (or, where a MOD line edits one of vanilla's, vanilla's line goes back) the entry
 must equal vanilla's: a vanilla patch that moves the entry fails here, and the copy
@@ -22,6 +23,7 @@ ROOT = Path(__file__).resolve().parent
 OPIUM = "common/journal_entries/te_vanilla_opium.txt"
 TURTLE = "common/journal_entries/te_vanilla_turtle_island.txt"
 WAR_NURSING = "common/journal_entries/te_vanilla_war_nursing.txt"
+ETHNO = "common/journal_entries/te_vanilla_ethno_nationalist.txt"
 VANILLA_JES = "vanilla_parsed/common/journal_entries.json"
 UNION = {"te_is_north_american_capable_union": "yes"}
 FIRST_AID = "mobilization_option:mobilization_option_first_aid"
@@ -92,6 +94,11 @@ class ReplacementTest(unittest.TestCase):
         for gate in ("is_shown_in_lobby", "is_shown_when_inactive"):
             remove(mine[gate], "NOT", UNION)
         self.assertEqual(mine, self.vanilla["je_unite_the_nations"])
+
+    def test_ethno_nationalist_is_vanilla_but_for_national_quotas(self):
+        mine = self.entry(ETHNO, "je_ethno_nationalist")
+        remove(outcome(mine, "complete")["trigger"]["OR"], "has_law_or_variant", "law_type:law_national_quotas")
+        self.assertEqual(mine, self.vanilla["je_ethno_nationalist"])
 
     def test_war_wounded_is_vanilla_but_for_the_medical_options(self):
         """Three of vanilla's tests read the medical triggers, and one block is added.

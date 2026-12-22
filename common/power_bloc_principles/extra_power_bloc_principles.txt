@@ -4859,7 +4859,7 @@ principle_monetary_union_5 = {
 }
 
 # Vanilla 1.14.5's principle_freedom_of_movement_1, unchanged except for the
-# te_pb_principle_slot_free line. It is the one vanilla principle with its own
+# te_pb_principle_slot_free line and National Quotas in the AI's weight. It is the one vanilla principle with its own
 # `possible`, so the generated INJECT (te_principle_slot_gates_generated.txt)
 # can't add the slot limit without a second `possible` block. Re-copy it when a
 # vanilla patch changes it.
@@ -4904,7 +4904,10 @@ REPLACE:principle_freedom_of_movement_1 = {
 
 		if = {
 			limit = {
-				has_law_or_variant = law_type:law_migration_controls
+				OR = {
+					has_law_or_variant = law_type:law_migration_controls
+					has_law_or_variant = law_type:law_national_quotas
+				}
 			}
 			multiply = 0.5
 		}

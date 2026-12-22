@@ -2050,10 +2050,9 @@ types cultural_hegemony_widget_types
 				maximumsize = { 480 -1 }
 				align = hcenter|nobaseline
 				using = ch_fontsize_row
-				text = "je_ch_softpower_needs_ministry"
+				text = "je_ch_softpower_no_ministry"
 			}
 			textbox = {
-				visible = "[Not(GetScriptedGui('ch_ministry_missing_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ))]"
 				parentanchor = hcenter
 				autoresize = yes
 				multiline = yes
@@ -2121,7 +2120,6 @@ types cultural_hegemony_widget_types
 				text = "je_ch_softpower_running_court"
 			}
 			ch_programme_row = {
-				visible = "[Not(GetScriptedGui('ch_ministry_missing_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ))]"
 				blockoverride "programme_label" {
 					text = "je_ch_softpower_act_renaissance"
 					tooltip = "je_ch_softpower_act_renaissance_tt"
@@ -2144,7 +2142,6 @@ types cultural_hegemony_widget_types
 				}
 			}
 			ch_programme_row = {
-				visible = "[Not(GetScriptedGui('ch_ministry_missing_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ))]"
 				blockoverride "programme_label" {
 					text = "je_ch_softpower_act_rehabilitation"
 					tooltip = "je_ch_softpower_act_rehabilitation_tt"
@@ -2167,7 +2164,7 @@ types cultural_hegemony_widget_types
 				}
 			}
 			ch_programme_row = {
-				visible = "[And( Not(GetScriptedGui('ch_ministry_missing_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )), GetScriptedGui('ch_act_rally_shown_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ) )]"
+				visible = "[GetScriptedGui('ch_act_rally_shown_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"
 				blockoverride "programme_label" {
 					text = "je_ch_softpower_act_rally"
 					tooltip = "je_ch_softpower_act_rally_tt"
@@ -2190,7 +2187,6 @@ types cultural_hegemony_widget_types
 				}
 			}
 			ch_programme_row = {
-				visible = "[Not(GetScriptedGui('ch_ministry_missing_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ))]"
 				blockoverride "programme_label" {
 					text = "je_ch_softpower_act_festival"
 					tooltip = "je_ch_softpower_act_festival_tt"
@@ -2213,7 +2209,6 @@ types cultural_hegemony_widget_types
 				}
 			}
 			ch_programme_row = {
-				visible = "[Not(GetScriptedGui('ch_ministry_missing_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ))]"
 				blockoverride "programme_label" {
 					text = "je_ch_softpower_act_accord"
 					tooltip = "je_ch_softpower_act_accord_tt"
@@ -2236,7 +2231,6 @@ types cultural_hegemony_widget_types
 				}
 			}
 			textbox = {
-				visible = "[Not(GetScriptedGui('ch_ministry_missing_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ))]"
 				parentanchor = hcenter
 				autoresize = yes
 				multiline = yes

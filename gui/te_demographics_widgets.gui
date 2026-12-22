@@ -7121,9 +7121,145 @@ types te_demographics_widgets
 	}
 
 
+	### A skill's cell in the Skills section: its icon, its name, and under them where it stands and, when that differs at
+	### the two decimals shown, where it is heading. Three to a row, 3 x 157 + 2 x 4 = 479. The name and the figures take
+	### 149 (test_demographics_layout's WidthTest). The instance sets the tooltip, "icon" (a te_demog_sk_icon_* type),
+	### "caption" and "value".
+	type te_demog_sk_cell = widget {
+		size = { 157 92 }
+
+		background = {
+			using = entry_bg_simple
+		}
+
+		widget = {
+			size = { 44 44 }
+			position = { 0 4 }
+			parentanchor = top|hcenter
+			block "icon" {}
+		}
+		textbox = {
+			position = { 0 48 }
+			parentanchor = top|hcenter
+			autoresize = yes
+			max_width = 149
+			elide = right
+			align = hcenter|nobaseline
+			using = te_demog_fontsize_overview
+			block "caption" {}
+		}
+		textbox = {
+			position = { 0 68 }
+			parentanchor = top|hcenter
+			autoresize = yes
+			max_width = 149
+			elide = right
+			align = hcenter|nobaseline
+			using = te_demog_fontsize_overview
+			block "value" {}
+		}
+	}
+
+	### A profession's row: its name, the icons of the (at most three) skills it draws on, the heaviest first, and the
+	### share trained for it. 126 + 76 + 262 and two 8 px gaps = 480.
+	type te_demog_sk_prof_row = flowcontainer {
+		direction = horizontal
+		spacing = 8
+
+		textbox = {
+			autoresize = yes
+			minimumsize = { 126 -1 }
+			maximumsize = { 126 -1 }
+			parentanchor = vcenter
+			align = left|nobaseline
+			using = te_demog_fontsize_row
+			elide = right
+			block "row_label" {}
+		}
+		widget = {
+			size = { 76 24 }
+			parentanchor = vcenter
+
+			flowcontainer = {
+				direction = horizontal
+				parentanchor = left|vcenter
+				spacing = 2
+				block "row_skills" {}
+			}
+		}
+		textbox = {
+			autoresize = yes
+			minimumsize = { 262 -1 }
+			maximumsize = { 262 -1 }
+			parentanchor = vcenter
+			align = right|nobaseline
+			using = te_demog_fontsize_row
+			block "row_value" {}
+		}
+	}
+
+	### Each skill's icon, 24 square in a profession's row (its cell sets 44). Placeholders: the textures are listed in
+	### docs/systems/demographics_gui_icons.md, and these six lines are the only ones to change.
+	type te_demog_sk_icon_letters = icon {
+		block "size" {
+			size = { 24 24 }
+		}
+		texture = "gfx/interface/icons/ch_icons/specialty_language.dds"
+		block "tooltip" {
+			tooltip = "te_demog_sk_area_letters"
+		}
+	}
+	type te_demog_sk_icon_science = icon {
+		block "size" {
+			size = { 24 24 }
+		}
+		texture = "gfx/interface/icons/ch_icons/specialty_science.dds"
+		block "tooltip" {
+			tooltip = "te_demog_sk_area_science"
+		}
+	}
+	type te_demog_sk_icon_mechanics = icon {
+		block "size" {
+			size = { 24 24 }
+		}
+		texture = "gfx/interface/icons/ch_icons/specialty_industry.dds"
+		block "tooltip" {
+			tooltip = "te_demog_sk_area_mechanics"
+		}
+	}
+	type te_demog_sk_icon_crafts = icon {
+		block "size" {
+			size = { 24 24 }
+		}
+		texture = "gfx/interface/icons/goods_icons/tools.dds"
+		block "tooltip" {
+			tooltip = "te_demog_sk_area_crafts"
+		}
+	}
+	type te_demog_sk_icon_commerce = icon {
+		block "size" {
+			size = { 24 24 }
+		}
+		texture = "gfx/interface/icons/ch_icons/specialty_commerce.dds"
+		block "tooltip" {
+			tooltip = "te_demog_sk_area_commerce"
+		}
+	}
+	type te_demog_sk_icon_command = icon {
+		block "size" {
+			size = { 24 24 }
+		}
+		texture = "gfx/interface/icons/ch_icons/specialty_martial.dds"
+		block "tooltip" {
+			tooltip = "te_demog_sk_area_command"
+		}
+	}
+
 	### Skills (te_demog_skills_effects.txt; demographics.md § Skills): the six skills, now and where they are heading, then
-	### each profession's trained share of the country's workforce and its trained people per worker in it, over its states.
-	### Under Display only the census sets no qualifications, so the rows show the trained share alone and the intro says so.
+	### by strata (the base game's default hierarchy) each profession's skills, its trained share of the country's workforce
+	### and its trained people per worker in it, over its states. Under Display only the census sets no qualifications, so
+	### the rows show the trained share alone. The system is explained in concept_skills, concept_trained_workforce and the
+	### Help page, not here (owner, 2026-12-22).
 	type te_demog_sec_skills = flowcontainer {
 		direction = vertical
 		parentanchor = hcenter
@@ -7159,166 +7295,280 @@ types te_demographics_widgets
 				ignoreinvisible = yes
 				spacing = 3
 
-				te_demog_text = {
-					text = "[SelectLocalization( GetScriptedGui('te_demog_work_full_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), 'te_demog_sk_intro_full', 'te_demog_sk_intro_disp' )]"
-				}
-				te_demog_text = {
-					text = "te_demog_sk_areas_head"
-				}
-				te_demog_figure_row = {
-					tooltip = "te_demog_sk_atl_letters"
-					blockoverride "row_label" {
-						text = "te_demog_sk_area_letters"
+				flowcontainer = {
+					direction = horizontal
+					spacing = 4
+
+					te_demog_sk_cell = {
+						tooltip = "te_demog_sk_atl_letters"
+						blockoverride "icon" {
+							te_demog_sk_icon_letters = {
+								blockoverride "size" {
+									size = { 44 44 }
+								}
+								blockoverride "tooltip" {}
+							}
+						}
+						blockoverride "caption" {
+							text = "te_demog_sk_area_letters"
+						}
+						blockoverride "value" {
+							text = "[SelectLocalization( GreaterThan_CFixedPoint( Abs_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.Var('te_dg_skt_letters').GetValue, Country.MakeScope.Var('te_dg_sk_letters').GetValue ) ), '(CFixedPoint)0.01' ), 'te_demog_sk_av_letters', 'te_demog_sk_now_letters' )]"
+						}
 					}
-					blockoverride "row_value" {
-						text = "te_demog_sk_av_letters"
+					te_demog_sk_cell = {
+						tooltip = "te_demog_sk_atl_science"
+						blockoverride "icon" {
+							te_demog_sk_icon_science = {
+								blockoverride "size" {
+									size = { 44 44 }
+								}
+								blockoverride "tooltip" {}
+							}
+						}
+						blockoverride "caption" {
+							text = "te_demog_sk_area_science"
+						}
+						blockoverride "value" {
+							text = "[SelectLocalization( GreaterThan_CFixedPoint( Abs_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.Var('te_dg_skt_science').GetValue, Country.MakeScope.Var('te_dg_sk_science').GetValue ) ), '(CFixedPoint)0.01' ), 'te_demog_sk_av_science', 'te_demog_sk_now_science' )]"
+						}
 					}
-				}
-				te_demog_figure_row = {
-					tooltip = "te_demog_sk_atl_science"
-					blockoverride "row_label" {
-						text = "te_demog_sk_area_science"
-					}
-					blockoverride "row_value" {
-						text = "te_demog_sk_av_science"
-					}
-				}
-				te_demog_figure_row = {
-					tooltip = "te_demog_sk_atl_mechanics"
-					blockoverride "row_label" {
-						text = "te_demog_sk_area_mechanics"
-					}
-					blockoverride "row_value" {
-						text = "te_demog_sk_av_mechanics"
-					}
-				}
-				te_demog_figure_row = {
-					tooltip = "te_demog_sk_atl_crafts"
-					blockoverride "row_label" {
-						text = "te_demog_sk_area_crafts"
-					}
-					blockoverride "row_value" {
-						text = "te_demog_sk_av_crafts"
-					}
-				}
-				te_demog_figure_row = {
-					tooltip = "te_demog_sk_atl_commerce"
-					blockoverride "row_label" {
-						text = "te_demog_sk_area_commerce"
-					}
-					blockoverride "row_value" {
-						text = "te_demog_sk_av_commerce"
-					}
-				}
-				te_demog_figure_row = {
-					tooltip = "te_demog_sk_atl_command"
-					blockoverride "row_label" {
-						text = "te_demog_sk_area_command"
-					}
-					blockoverride "row_value" {
-						text = "te_demog_sk_av_command"
+					te_demog_sk_cell = {
+						tooltip = "te_demog_sk_atl_mechanics"
+						blockoverride "icon" {
+							te_demog_sk_icon_mechanics = {
+								blockoverride "size" {
+									size = { 44 44 }
+								}
+								blockoverride "tooltip" {}
+							}
+						}
+						blockoverride "caption" {
+							text = "te_demog_sk_area_mechanics"
+						}
+						blockoverride "value" {
+							text = "[SelectLocalization( GreaterThan_CFixedPoint( Abs_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.Var('te_dg_skt_mechanics').GetValue, Country.MakeScope.Var('te_dg_sk_mechanics').GetValue ) ), '(CFixedPoint)0.01' ), 'te_demog_sk_av_mechanics', 'te_demog_sk_now_mechanics' )]"
+						}
 					}
 				}
-				te_demog_text = {
-					text = "te_demog_sk_profs_head"
+				flowcontainer = {
+					direction = horizontal
+					spacing = 4
+
+					te_demog_sk_cell = {
+						tooltip = "te_demog_sk_atl_crafts"
+						blockoverride "icon" {
+							te_demog_sk_icon_crafts = {
+								blockoverride "size" {
+									size = { 44 44 }
+								}
+								blockoverride "tooltip" {}
+							}
+						}
+						blockoverride "caption" {
+							text = "te_demog_sk_area_crafts"
+						}
+						blockoverride "value" {
+							text = "[SelectLocalization( GreaterThan_CFixedPoint( Abs_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.Var('te_dg_skt_crafts').GetValue, Country.MakeScope.Var('te_dg_sk_crafts').GetValue ) ), '(CFixedPoint)0.01' ), 'te_demog_sk_av_crafts', 'te_demog_sk_now_crafts' )]"
+						}
+					}
+					te_demog_sk_cell = {
+						tooltip = "te_demog_sk_atl_commerce"
+						blockoverride "icon" {
+							te_demog_sk_icon_commerce = {
+								blockoverride "size" {
+									size = { 44 44 }
+								}
+								blockoverride "tooltip" {}
+							}
+						}
+						blockoverride "caption" {
+							text = "te_demog_sk_area_commerce"
+						}
+						blockoverride "value" {
+							text = "[SelectLocalization( GreaterThan_CFixedPoint( Abs_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.Var('te_dg_skt_commerce').GetValue, Country.MakeScope.Var('te_dg_sk_commerce').GetValue ) ), '(CFixedPoint)0.01' ), 'te_demog_sk_av_commerce', 'te_demog_sk_now_commerce' )]"
+						}
+					}
+					te_demog_sk_cell = {
+						tooltip = "te_demog_sk_atl_command"
+						blockoverride "icon" {
+							te_demog_sk_icon_command = {
+								blockoverride "size" {
+									size = { 44 44 }
+								}
+								blockoverride "tooltip" {}
+							}
+						}
+						blockoverride "caption" {
+							text = "te_demog_sk_area_command"
+						}
+						blockoverride "value" {
+							text = "[SelectLocalization( GreaterThan_CFixedPoint( Abs_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.Var('te_dg_skt_command').GetValue, Country.MakeScope.Var('te_dg_sk_command').GetValue ) ), '(CFixedPoint)0.01' ), 'te_demog_sk_av_command', 'te_demog_sk_now_command' )]"
+						}
+					}
 				}
-				te_demog_figure_row = {
+				te_demog_subheader = {
+					blockoverride "subheader_text" {
+						text = "POP_UPPER_STRATA"
+					}
+				}
+				te_demog_sk_prof_row = {
 					tooltip = "te_demog_sk_tt_aristocrats"
 					blockoverride "row_label" {
 						text = "[GetPopType('aristocrats').GetName]"
+					}
+					blockoverride "row_skills" {
+						te_demog_sk_icon_command = {}
+						te_demog_sk_icon_letters = {}
+						te_demog_sk_icon_commerce = {}
 					}
 					blockoverride "row_value" {
 						text = "[SelectLocalization( GetScriptedGui('te_demog_work_full_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), 'te_demog_sk_full_aristocrats', 'te_demog_sk_disp_aristocrats' )]"
 					}
 				}
-				te_demog_figure_row = {
+				te_demog_sk_prof_row = {
 					tooltip = "te_demog_sk_tt_capitalists"
 					blockoverride "row_label" {
 						text = "[GetPopType('capitalists').GetName]"
+					}
+					blockoverride "row_skills" {
+						te_demog_sk_icon_commerce = {}
+						te_demog_sk_icon_command = {}
+						te_demog_sk_icon_letters = {}
 					}
 					blockoverride "row_value" {
 						text = "[SelectLocalization( GetScriptedGui('te_demog_work_full_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), 'te_demog_sk_full_capitalists', 'te_demog_sk_disp_capitalists' )]"
 					}
 				}
-				te_demog_figure_row = {
+				te_demog_subheader = {
+					blockoverride "subheader_text" {
+						text = "POP_MIDDLE_STRATA"
+					}
+				}
+				te_demog_sk_prof_row = {
 					tooltip = "te_demog_sk_tt_academics"
 					blockoverride "row_label" {
 						text = "[GetPopType('academics').GetName]"
+					}
+					blockoverride "row_skills" {
+						te_demog_sk_icon_science = {}
+						te_demog_sk_icon_letters = {}
 					}
 					blockoverride "row_value" {
 						text = "[SelectLocalization( GetScriptedGui('te_demog_work_full_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), 'te_demog_sk_full_academics', 'te_demog_sk_disp_academics' )]"
 					}
 				}
-				te_demog_figure_row = {
+				te_demog_sk_prof_row = {
 					tooltip = "te_demog_sk_tt_bureaucrats"
 					blockoverride "row_label" {
 						text = "[GetPopType('bureaucrats').GetName]"
+					}
+					blockoverride "row_skills" {
+						te_demog_sk_icon_letters = {}
+						te_demog_sk_icon_commerce = {}
 					}
 					blockoverride "row_value" {
 						text = "[SelectLocalization( GetScriptedGui('te_demog_work_full_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), 'te_demog_sk_full_bureaucrats', 'te_demog_sk_disp_bureaucrats' )]"
 					}
 				}
-				te_demog_figure_row = {
+				te_demog_sk_prof_row = {
 					tooltip = "te_demog_sk_tt_officers"
 					blockoverride "row_label" {
 						text = "[GetPopType('officers').GetName]"
+					}
+					blockoverride "row_skills" {
+						te_demog_sk_icon_command = {}
+						te_demog_sk_icon_letters = {}
+						te_demog_sk_icon_science = {}
 					}
 					blockoverride "row_value" {
 						text = "[SelectLocalization( GetScriptedGui('te_demog_work_full_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), 'te_demog_sk_full_officers', 'te_demog_sk_disp_officers' )]"
 					}
 				}
-				te_demog_figure_row = {
+				te_demog_sk_prof_row = {
 					tooltip = "te_demog_sk_tt_clergymen"
 					blockoverride "row_label" {
 						text = "[GetPopType('clergymen').GetName]"
+					}
+					blockoverride "row_skills" {
+						te_demog_sk_icon_letters = {}
+						te_demog_sk_icon_command = {}
 					}
 					blockoverride "row_value" {
 						text = "[SelectLocalization( GetScriptedGui('te_demog_work_full_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), 'te_demog_sk_full_clergymen', 'te_demog_sk_disp_clergymen' )]"
 					}
 				}
-				te_demog_figure_row = {
+				te_demog_sk_prof_row = {
 					tooltip = "te_demog_sk_tt_engineers"
 					blockoverride "row_label" {
 						text = "[GetPopType('engineers').GetName]"
+					}
+					blockoverride "row_skills" {
+						te_demog_sk_icon_science = {}
+						te_demog_sk_icon_mechanics = {}
 					}
 					blockoverride "row_value" {
 						text = "[SelectLocalization( GetScriptedGui('te_demog_work_full_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), 'te_demog_sk_full_engineers', 'te_demog_sk_disp_engineers' )]"
 					}
 				}
-				te_demog_figure_row = {
-					tooltip = "te_demog_sk_tt_clerks"
-					blockoverride "row_label" {
-						text = "[GetPopType('clerks').GetName]"
-					}
-					blockoverride "row_value" {
-						text = "[SelectLocalization( GetScriptedGui('te_demog_work_full_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), 'te_demog_sk_full_clerks', 'te_demog_sk_disp_clerks' )]"
-					}
-				}
-				te_demog_figure_row = {
-					tooltip = "te_demog_sk_tt_machinists"
-					blockoverride "row_label" {
-						text = "[GetPopType('machinists').GetName]"
-					}
-					blockoverride "row_value" {
-						text = "[SelectLocalization( GetScriptedGui('te_demog_work_full_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), 'te_demog_sk_full_machinists', 'te_demog_sk_disp_machinists' )]"
-					}
-				}
-				te_demog_figure_row = {
+				te_demog_sk_prof_row = {
 					tooltip = "te_demog_sk_tt_shopkeepers"
 					blockoverride "row_label" {
 						text = "[GetPopType('shopkeepers').GetName]"
+					}
+					blockoverride "row_skills" {
+						te_demog_sk_icon_commerce = {}
+						te_demog_sk_icon_crafts = {}
+						te_demog_sk_icon_letters = {}
 					}
 					blockoverride "row_value" {
 						text = "[SelectLocalization( GetScriptedGui('te_demog_work_full_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), 'te_demog_sk_full_shopkeepers', 'te_demog_sk_disp_shopkeepers' )]"
 					}
 				}
-				te_demog_figure_row = {
+				te_demog_sk_prof_row = {
 					tooltip = "te_demog_sk_tt_farmers"
 					blockoverride "row_label" {
 						text = "[GetPopType('farmers').GetName]"
 					}
+					blockoverride "row_skills" {
+						te_demog_sk_icon_crafts = {}
+						te_demog_sk_icon_commerce = {}
+					}
 					blockoverride "row_value" {
 						text = "[SelectLocalization( GetScriptedGui('te_demog_work_full_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), 'te_demog_sk_full_farmers', 'te_demog_sk_disp_farmers' )]"
+					}
+				}
+				te_demog_subheader = {
+					blockoverride "subheader_text" {
+						text = "POP_LOWER_STRATA"
+					}
+				}
+				te_demog_sk_prof_row = {
+					tooltip = "te_demog_sk_tt_clerks"
+					blockoverride "row_label" {
+						text = "[GetPopType('clerks').GetName]"
+					}
+					blockoverride "row_skills" {
+						te_demog_sk_icon_letters = {}
+						te_demog_sk_icon_commerce = {}
+						te_demog_sk_icon_science = {}
+					}
+					blockoverride "row_value" {
+						text = "[SelectLocalization( GetScriptedGui('te_demog_work_full_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), 'te_demog_sk_full_clerks', 'te_demog_sk_disp_clerks' )]"
+					}
+				}
+				te_demog_sk_prof_row = {
+					tooltip = "te_demog_sk_tt_machinists"
+					blockoverride "row_label" {
+						text = "[GetPopType('machinists').GetName]"
+					}
+					blockoverride "row_skills" {
+						te_demog_sk_icon_mechanics = {}
+						te_demog_sk_icon_crafts = {}
+						te_demog_sk_icon_science = {}
+					}
+					blockoverride "row_value" {
+						text = "[SelectLocalization( GetScriptedGui('te_demog_work_full_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), 'te_demog_sk_full_machinists', 'te_demog_sk_disp_machinists' )]"
 					}
 				}
 			}
@@ -7361,166 +7611,280 @@ types te_demographics_widgets
 				ignoreinvisible = yes
 				spacing = 3
 
-				te_demog_text = {
-					text = "[SelectLocalization( GetScriptedGui('te_demog_state_full_sgui').IsShown( GuiScope.SetRoot( State.MakeScope ).End ), 'te_demog_st_sk_intro_full', 'te_demog_st_sk_intro_disp' )]"
-				}
-				te_demog_text = {
-					text = "te_demog_st_sk_areas_head"
-				}
-				te_demog_figure_row = {
-					tooltip = "te_demog_st_sk_atl_letters"
-					blockoverride "row_label" {
-						text = "te_demog_sk_area_letters"
+				flowcontainer = {
+					direction = horizontal
+					spacing = 4
+
+					te_demog_sk_cell = {
+						tooltip = "te_demog_st_sk_atl_letters"
+						blockoverride "icon" {
+							te_demog_sk_icon_letters = {
+								blockoverride "size" {
+									size = { 44 44 }
+								}
+								blockoverride "tooltip" {}
+							}
+						}
+						blockoverride "caption" {
+							text = "te_demog_sk_area_letters"
+						}
+						blockoverride "value" {
+							text = "[SelectLocalization( GreaterThan_CFixedPoint( Abs_CFixedPoint( Subtract_CFixedPoint( State.MakeScope.Var('te_dg_skt_letters').GetValue, State.MakeScope.Var('te_dg_sk_letters').GetValue ) ), '(CFixedPoint)0.01' ), 'te_demog_st_sk_av_letters', 'te_demog_st_sk_now_letters' )]"
+						}
 					}
-					blockoverride "row_value" {
-						text = "te_demog_st_sk_av_letters"
+					te_demog_sk_cell = {
+						tooltip = "te_demog_st_sk_atl_science"
+						blockoverride "icon" {
+							te_demog_sk_icon_science = {
+								blockoverride "size" {
+									size = { 44 44 }
+								}
+								blockoverride "tooltip" {}
+							}
+						}
+						blockoverride "caption" {
+							text = "te_demog_sk_area_science"
+						}
+						blockoverride "value" {
+							text = "[SelectLocalization( GreaterThan_CFixedPoint( Abs_CFixedPoint( Subtract_CFixedPoint( State.MakeScope.Var('te_dg_skt_science').GetValue, State.MakeScope.Var('te_dg_sk_science').GetValue ) ), '(CFixedPoint)0.01' ), 'te_demog_st_sk_av_science', 'te_demog_st_sk_now_science' )]"
+						}
 					}
-				}
-				te_demog_figure_row = {
-					tooltip = "te_demog_st_sk_atl_science"
-					blockoverride "row_label" {
-						text = "te_demog_sk_area_science"
-					}
-					blockoverride "row_value" {
-						text = "te_demog_st_sk_av_science"
-					}
-				}
-				te_demog_figure_row = {
-					tooltip = "te_demog_st_sk_atl_mechanics"
-					blockoverride "row_label" {
-						text = "te_demog_sk_area_mechanics"
-					}
-					blockoverride "row_value" {
-						text = "te_demog_st_sk_av_mechanics"
-					}
-				}
-				te_demog_figure_row = {
-					tooltip = "te_demog_st_sk_atl_crafts"
-					blockoverride "row_label" {
-						text = "te_demog_sk_area_crafts"
-					}
-					blockoverride "row_value" {
-						text = "te_demog_st_sk_av_crafts"
-					}
-				}
-				te_demog_figure_row = {
-					tooltip = "te_demog_st_sk_atl_commerce"
-					blockoverride "row_label" {
-						text = "te_demog_sk_area_commerce"
-					}
-					blockoverride "row_value" {
-						text = "te_demog_st_sk_av_commerce"
-					}
-				}
-				te_demog_figure_row = {
-					tooltip = "te_demog_st_sk_atl_command"
-					blockoverride "row_label" {
-						text = "te_demog_sk_area_command"
-					}
-					blockoverride "row_value" {
-						text = "te_demog_st_sk_av_command"
+					te_demog_sk_cell = {
+						tooltip = "te_demog_st_sk_atl_mechanics"
+						blockoverride "icon" {
+							te_demog_sk_icon_mechanics = {
+								blockoverride "size" {
+									size = { 44 44 }
+								}
+								blockoverride "tooltip" {}
+							}
+						}
+						blockoverride "caption" {
+							text = "te_demog_sk_area_mechanics"
+						}
+						blockoverride "value" {
+							text = "[SelectLocalization( GreaterThan_CFixedPoint( Abs_CFixedPoint( Subtract_CFixedPoint( State.MakeScope.Var('te_dg_skt_mechanics').GetValue, State.MakeScope.Var('te_dg_sk_mechanics').GetValue ) ), '(CFixedPoint)0.01' ), 'te_demog_st_sk_av_mechanics', 'te_demog_st_sk_now_mechanics' )]"
+						}
 					}
 				}
-				te_demog_text = {
-					text = "te_demog_sk_profs_head"
+				flowcontainer = {
+					direction = horizontal
+					spacing = 4
+
+					te_demog_sk_cell = {
+						tooltip = "te_demog_st_sk_atl_crafts"
+						blockoverride "icon" {
+							te_demog_sk_icon_crafts = {
+								blockoverride "size" {
+									size = { 44 44 }
+								}
+								blockoverride "tooltip" {}
+							}
+						}
+						blockoverride "caption" {
+							text = "te_demog_sk_area_crafts"
+						}
+						blockoverride "value" {
+							text = "[SelectLocalization( GreaterThan_CFixedPoint( Abs_CFixedPoint( Subtract_CFixedPoint( State.MakeScope.Var('te_dg_skt_crafts').GetValue, State.MakeScope.Var('te_dg_sk_crafts').GetValue ) ), '(CFixedPoint)0.01' ), 'te_demog_st_sk_av_crafts', 'te_demog_st_sk_now_crafts' )]"
+						}
+					}
+					te_demog_sk_cell = {
+						tooltip = "te_demog_st_sk_atl_commerce"
+						blockoverride "icon" {
+							te_demog_sk_icon_commerce = {
+								blockoverride "size" {
+									size = { 44 44 }
+								}
+								blockoverride "tooltip" {}
+							}
+						}
+						blockoverride "caption" {
+							text = "te_demog_sk_area_commerce"
+						}
+						blockoverride "value" {
+							text = "[SelectLocalization( GreaterThan_CFixedPoint( Abs_CFixedPoint( Subtract_CFixedPoint( State.MakeScope.Var('te_dg_skt_commerce').GetValue, State.MakeScope.Var('te_dg_sk_commerce').GetValue ) ), '(CFixedPoint)0.01' ), 'te_demog_st_sk_av_commerce', 'te_demog_st_sk_now_commerce' )]"
+						}
+					}
+					te_demog_sk_cell = {
+						tooltip = "te_demog_st_sk_atl_command"
+						blockoverride "icon" {
+							te_demog_sk_icon_command = {
+								blockoverride "size" {
+									size = { 44 44 }
+								}
+								blockoverride "tooltip" {}
+							}
+						}
+						blockoverride "caption" {
+							text = "te_demog_sk_area_command"
+						}
+						blockoverride "value" {
+							text = "[SelectLocalization( GreaterThan_CFixedPoint( Abs_CFixedPoint( Subtract_CFixedPoint( State.MakeScope.Var('te_dg_skt_command').GetValue, State.MakeScope.Var('te_dg_sk_command').GetValue ) ), '(CFixedPoint)0.01' ), 'te_demog_st_sk_av_command', 'te_demog_st_sk_now_command' )]"
+						}
+					}
 				}
-				te_demog_figure_row = {
+				te_demog_subheader = {
+					blockoverride "subheader_text" {
+						text = "POP_UPPER_STRATA"
+					}
+				}
+				te_demog_sk_prof_row = {
 					tooltip = "te_demog_st_sk_tt_aristocrats"
 					blockoverride "row_label" {
 						text = "[GetPopType('aristocrats').GetName]"
+					}
+					blockoverride "row_skills" {
+						te_demog_sk_icon_command = {}
+						te_demog_sk_icon_letters = {}
+						te_demog_sk_icon_commerce = {}
 					}
 					blockoverride "row_value" {
 						text = "[SelectLocalization( GetScriptedGui('te_demog_state_full_sgui').IsShown( GuiScope.SetRoot( State.MakeScope ).End ), 'te_demog_st_sk_full_aristocrats', 'te_demog_st_sk_disp_aristocrats' )]"
 					}
 				}
-				te_demog_figure_row = {
+				te_demog_sk_prof_row = {
 					tooltip = "te_demog_st_sk_tt_capitalists"
 					blockoverride "row_label" {
 						text = "[GetPopType('capitalists').GetName]"
+					}
+					blockoverride "row_skills" {
+						te_demog_sk_icon_commerce = {}
+						te_demog_sk_icon_command = {}
+						te_demog_sk_icon_letters = {}
 					}
 					blockoverride "row_value" {
 						text = "[SelectLocalization( GetScriptedGui('te_demog_state_full_sgui').IsShown( GuiScope.SetRoot( State.MakeScope ).End ), 'te_demog_st_sk_full_capitalists', 'te_demog_st_sk_disp_capitalists' )]"
 					}
 				}
-				te_demog_figure_row = {
+				te_demog_subheader = {
+					blockoverride "subheader_text" {
+						text = "POP_MIDDLE_STRATA"
+					}
+				}
+				te_demog_sk_prof_row = {
 					tooltip = "te_demog_st_sk_tt_academics"
 					blockoverride "row_label" {
 						text = "[GetPopType('academics').GetName]"
+					}
+					blockoverride "row_skills" {
+						te_demog_sk_icon_science = {}
+						te_demog_sk_icon_letters = {}
 					}
 					blockoverride "row_value" {
 						text = "[SelectLocalization( GetScriptedGui('te_demog_state_full_sgui').IsShown( GuiScope.SetRoot( State.MakeScope ).End ), 'te_demog_st_sk_full_academics', 'te_demog_st_sk_disp_academics' )]"
 					}
 				}
-				te_demog_figure_row = {
+				te_demog_sk_prof_row = {
 					tooltip = "te_demog_st_sk_tt_bureaucrats"
 					blockoverride "row_label" {
 						text = "[GetPopType('bureaucrats').GetName]"
+					}
+					blockoverride "row_skills" {
+						te_demog_sk_icon_letters = {}
+						te_demog_sk_icon_commerce = {}
 					}
 					blockoverride "row_value" {
 						text = "[SelectLocalization( GetScriptedGui('te_demog_state_full_sgui').IsShown( GuiScope.SetRoot( State.MakeScope ).End ), 'te_demog_st_sk_full_bureaucrats', 'te_demog_st_sk_disp_bureaucrats' )]"
 					}
 				}
-				te_demog_figure_row = {
+				te_demog_sk_prof_row = {
 					tooltip = "te_demog_st_sk_tt_officers"
 					blockoverride "row_label" {
 						text = "[GetPopType('officers').GetName]"
+					}
+					blockoverride "row_skills" {
+						te_demog_sk_icon_command = {}
+						te_demog_sk_icon_letters = {}
+						te_demog_sk_icon_science = {}
 					}
 					blockoverride "row_value" {
 						text = "[SelectLocalization( GetScriptedGui('te_demog_state_full_sgui').IsShown( GuiScope.SetRoot( State.MakeScope ).End ), 'te_demog_st_sk_full_officers', 'te_demog_st_sk_disp_officers' )]"
 					}
 				}
-				te_demog_figure_row = {
+				te_demog_sk_prof_row = {
 					tooltip = "te_demog_st_sk_tt_clergymen"
 					blockoverride "row_label" {
 						text = "[GetPopType('clergymen').GetName]"
+					}
+					blockoverride "row_skills" {
+						te_demog_sk_icon_letters = {}
+						te_demog_sk_icon_command = {}
 					}
 					blockoverride "row_value" {
 						text = "[SelectLocalization( GetScriptedGui('te_demog_state_full_sgui').IsShown( GuiScope.SetRoot( State.MakeScope ).End ), 'te_demog_st_sk_full_clergymen', 'te_demog_st_sk_disp_clergymen' )]"
 					}
 				}
-				te_demog_figure_row = {
+				te_demog_sk_prof_row = {
 					tooltip = "te_demog_st_sk_tt_engineers"
 					blockoverride "row_label" {
 						text = "[GetPopType('engineers').GetName]"
+					}
+					blockoverride "row_skills" {
+						te_demog_sk_icon_science = {}
+						te_demog_sk_icon_mechanics = {}
 					}
 					blockoverride "row_value" {
 						text = "[SelectLocalization( GetScriptedGui('te_demog_state_full_sgui').IsShown( GuiScope.SetRoot( State.MakeScope ).End ), 'te_demog_st_sk_full_engineers', 'te_demog_st_sk_disp_engineers' )]"
 					}
 				}
-				te_demog_figure_row = {
-					tooltip = "te_demog_st_sk_tt_clerks"
-					blockoverride "row_label" {
-						text = "[GetPopType('clerks').GetName]"
-					}
-					blockoverride "row_value" {
-						text = "[SelectLocalization( GetScriptedGui('te_demog_state_full_sgui').IsShown( GuiScope.SetRoot( State.MakeScope ).End ), 'te_demog_st_sk_full_clerks', 'te_demog_st_sk_disp_clerks' )]"
-					}
-				}
-				te_demog_figure_row = {
-					tooltip = "te_demog_st_sk_tt_machinists"
-					blockoverride "row_label" {
-						text = "[GetPopType('machinists').GetName]"
-					}
-					blockoverride "row_value" {
-						text = "[SelectLocalization( GetScriptedGui('te_demog_state_full_sgui').IsShown( GuiScope.SetRoot( State.MakeScope ).End ), 'te_demog_st_sk_full_machinists', 'te_demog_st_sk_disp_machinists' )]"
-					}
-				}
-				te_demog_figure_row = {
+				te_demog_sk_prof_row = {
 					tooltip = "te_demog_st_sk_tt_shopkeepers"
 					blockoverride "row_label" {
 						text = "[GetPopType('shopkeepers').GetName]"
+					}
+					blockoverride "row_skills" {
+						te_demog_sk_icon_commerce = {}
+						te_demog_sk_icon_crafts = {}
+						te_demog_sk_icon_letters = {}
 					}
 					blockoverride "row_value" {
 						text = "[SelectLocalization( GetScriptedGui('te_demog_state_full_sgui').IsShown( GuiScope.SetRoot( State.MakeScope ).End ), 'te_demog_st_sk_full_shopkeepers', 'te_demog_st_sk_disp_shopkeepers' )]"
 					}
 				}
-				te_demog_figure_row = {
+				te_demog_sk_prof_row = {
 					tooltip = "te_demog_st_sk_tt_farmers"
 					blockoverride "row_label" {
 						text = "[GetPopType('farmers').GetName]"
 					}
+					blockoverride "row_skills" {
+						te_demog_sk_icon_crafts = {}
+						te_demog_sk_icon_commerce = {}
+					}
 					blockoverride "row_value" {
 						text = "[SelectLocalization( GetScriptedGui('te_demog_state_full_sgui').IsShown( GuiScope.SetRoot( State.MakeScope ).End ), 'te_demog_st_sk_full_farmers', 'te_demog_st_sk_disp_farmers' )]"
+					}
+				}
+				te_demog_subheader = {
+					blockoverride "subheader_text" {
+						text = "POP_LOWER_STRATA"
+					}
+				}
+				te_demog_sk_prof_row = {
+					tooltip = "te_demog_st_sk_tt_clerks"
+					blockoverride "row_label" {
+						text = "[GetPopType('clerks').GetName]"
+					}
+					blockoverride "row_skills" {
+						te_demog_sk_icon_letters = {}
+						te_demog_sk_icon_commerce = {}
+						te_demog_sk_icon_science = {}
+					}
+					blockoverride "row_value" {
+						text = "[SelectLocalization( GetScriptedGui('te_demog_state_full_sgui').IsShown( GuiScope.SetRoot( State.MakeScope ).End ), 'te_demog_st_sk_full_clerks', 'te_demog_st_sk_disp_clerks' )]"
+					}
+				}
+				te_demog_sk_prof_row = {
+					tooltip = "te_demog_st_sk_tt_machinists"
+					blockoverride "row_label" {
+						text = "[GetPopType('machinists').GetName]"
+					}
+					blockoverride "row_skills" {
+						te_demog_sk_icon_mechanics = {}
+						te_demog_sk_icon_crafts = {}
+						te_demog_sk_icon_science = {}
+					}
+					blockoverride "row_value" {
+						text = "[SelectLocalization( GetScriptedGui('te_demog_state_full_sgui').IsShown( GuiScope.SetRoot( State.MakeScope ).End ), 'te_demog_st_sk_full_machinists', 'te_demog_st_sk_disp_machinists' )]"
 					}
 				}
 			}

@@ -167,7 +167,7 @@ class HostingTests(unittest.TestCase):
         self.assertIn("15", loc()["concept_ch_world_event_desc"])
 
     def test_the_hosts_year_pays_soft_power(self):
-        income = block(read(SOFT_POWER_VALUES), "ch_soft_power_income")
+        income = block(read(SOFT_POWER_VALUES), "ch_soft_power_income_full")
         self.assertRegex(income, r"limit = \{ has_modifier = ch_we_hosting \}\s*add = ch_we_hosting_income")
         c = constants(read(VALUES))
         self.assertIn(f"+{c['ch_we_hosting_income']} [concept_ch_soft_power] a month", loc()["ch_we_hosting_tt"])

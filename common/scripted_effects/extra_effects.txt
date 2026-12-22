@@ -1117,25 +1117,17 @@ nuclear_strike_pm_restore = {
 # The census books the people moved as refugees at both ends: known moves, by the refugee kind's profile
 # (te_demog_resettle_effects.txt; code 4 is demographics_params.RESETTLE_PROFILES' special_settlements, all refugees).
 trigger_mass_migration = {
+	# where refugees may go (te_demog_triggers.txt): abroad, not closed, not at war with the country expelling them
+	owner = { save_temporary_scope_as = te_rf_owner }
 	if = {
 		limit = {
 			any_state = {
-				NOT = { owner = { has_law = law_type:law_closed_borders } }
-				state_cultural_acceptance = {
-					target = scope:curr_culture
-					value > owner.modifier:country_migration_restrictiveness_add
-				}
-				NOT = { owner = PREV.owner }
+				te_demog_rf_state_open = yes
 			}
 		}
 		ordered_state = {
 			limit = {
-				NOT = { owner = { has_law = law_type:law_closed_borders } }
-				state_cultural_acceptance = {
-					target = scope:curr_culture
-					value > owner.modifier:country_migration_restrictiveness_add
-				}
-				NOT = { owner = PREV.owner }
+				te_demog_rf_state_open = yes
 			}
 			order_by = migration_attraction_script_value
 			position = 0

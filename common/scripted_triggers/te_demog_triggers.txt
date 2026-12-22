@@ -235,3 +235,44 @@ te_demog_world_counted = {
 	has_variable = te_dg_median
 	has_variable = te_dg_w1549
 }
+
+# Country scope: it can take refugees of scope:curr_culture from scope:te_rf_owner this year (te_demog_rf_hosts): the cheap
+# tests first, then a state open to them. Local te_rf_near: 1 for neighbors, 0 for everyone else.
+te_demog_rf_host = {
+	NOT = { this = scope:te_rf_owner }
+	has_variable = te_dg_rf_pull
+	var:te_dg_rf_pull > 0
+	has_variable = te_dg_rf_trouble
+	var:te_dg_rf_trouble < te_demog_k_flight_trouble_min
+	NOT = { is_country_type = decentralized }
+	NOT = { has_law = law_type:law_closed_borders }
+	NOT = { has_war_with = scope:te_rf_owner }
+	te_demog_rf_room >= te_demog_k_flight_group_min
+	OR = {
+		AND = {
+			local_var:te_rf_near > 0
+			is_adjacent_to_country = scope:te_rf_owner
+		}
+		AND = {
+			local_var:te_rf_near < 1
+			NOT = { is_adjacent_to_country = scope:te_rf_owner }
+		}
+	}
+	any_scope_state = { te_demog_rf_state_open = yes }
+}
+
+# State scope: open to refugees of scope:curr_culture from scope:te_rf_owner's country: abroad, not under Closed Borders,
+# not at war with it, accepting enough (te_demog_rf_bar) and not in serious trouble itself. Needs no census: Violent
+# Hostility's expulsions (trigger_mass_migration) choose by it too.
+te_demog_rf_state_open = {
+	owner = {
+		NOT = { this = scope:te_rf_owner }
+		NOT = { has_law = law_type:law_closed_borders }
+		NOT = { has_war_with = scope:te_rf_owner }
+	}
+	state_cultural_acceptance = {
+		target = scope:curr_culture
+		value > te_demog_rf_bar
+	}
+	te_demog_crisis < te_demog_k_flight_trouble_min
+}
