@@ -1696,7 +1696,8 @@ Players only, behind the Custom Religion Allowed rule. A founding of 10 to 20 ye
 | 1 | 3rd | Three doctrines, then **Commit**. Nothing before it costs anything, and Back is free |
 | 6 | 4th | Preaching: `te_cr_ready` (Readiness) grows monthly by `te_cr_preach_rate`, 1 to 8 |
 | 2, 3 | 5th | Traits and the name, from 50 Readiness. Preaching goes on behind them |
-| 7 | 6th | Settlement, from **Create New Religion** to an ending |
+| 8 | 6th | What happens to the old faith's property (`te_cr_property`: 1 sold, 2 kept, 3 given, 4 left) |
+| 7 | 7th | Settlement, from **Create New Religion** to an ending |
 
 Pages 1 to 4 keep the numbers the old four-step wizard gave them, so the pick buttons' gates didn't change.
 
@@ -1708,6 +1709,12 @@ Pages 1 to 4 keep the numbers the old four-step wizard gave them, so the pick bu
 - **`te_cr_result` ends the founding** (1 national church at 50% following, 2 plural settlement from 25%, 3 reconciliation). A concluded entry doesn't return, so a country founds one faith a game.
 - **Conversion runs quarterly on a ladder of literals** (`te_cr_settle_month`): `convert_population` is only known to take a literal, and it converts a share of those not yet in the faith.
 - **The Devout's old ideologies are recorded at the break** (`te_cr_had_*`) and given back on reconciliation, with the name and traits vanilla's `ig_devout` `on_enable` gives the old state religion. An ideology missing from `te_cr_record_devout` is lost, so add any new one the Devout can hold.
+
+### The break abroad
+- **Order.** `te_cr_break_abroad` and `te_cr_settle_property` run before `set_state_religion`: both read the old faith as the state's.
+- **Relations.** `te_cr_offense` runs in each country. Leaving the tradition always costs more than a schism within it, and the country's own law sets how much it cares (owner, 2026-12-22). Each country remembers its loss (`te_cr_relations_lost`), and an accord or a reconciliation returns half, once.
+- **The protector** (`te_cr_protector`) is the Papal States for Catholics, else the most prestigious country with the old faith under State Religion or Theocracy. It asks for an accord 60 days on (`te_custom_religion.10`). Refused, or ignored and unlucky, it backs the old believers (`te_cr_backed`) until the accord, Cordial relations or its own change of faith. A member of a Religious bloc whose leader keeps the old faith leaves the bloc if it doesn't sign.
+- **Property.** The money scales with GDP, the old faith's share when the page opens (`te_cr_old_share`) and the church law. `te_cr_seized` keeps the running total, the state's rents included, for a reconciliation to repay, twice over after a sale. Rents run on `te_cr_collect_rent` from the country's yearly pulse, so they outlast the entry.
 
 ### Other variables
 | Variable | Description |
