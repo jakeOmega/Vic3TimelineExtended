@@ -377,6 +377,8 @@ te_demog_world_on_action = {
 				}
 			}
 			te_demog_world_compare = yes
+			# what the world's migrants bring of each skill (te_demog_skills_effects.txt)
+			te_demog_sk_world = yes
 		}
 	}
 }

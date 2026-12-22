@@ -1547,6 +1547,11 @@ te_demog_flows = {
 	# the migrant booking (2026-10-12): the labour kind's sex split corrects itself, then the profile, then the cap
 	te_demog_labour_balance = yes
 	te_demog_set_profile = yes
+	# the share of the migrants of working age, for the skills they bring (te_demog_sk_migrant_workers)
+	set_variable = {
+		name = te_dg_mig_wk
+		value = { value = 1 subtract = local_var:te_dg_pf0 subtract = local_var:te_dg_pm0 subtract = local_var:te_dg_pf4 subtract = local_var:te_dg_pm4 min = 0 }
+	}
 	te_demog_migrant_rates = yes
 	# chain migration: consecutive years of net inflow, counted after the profile
 	# read last year's count (the model's inp.inflow_years)

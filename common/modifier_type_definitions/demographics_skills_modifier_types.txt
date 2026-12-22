@@ -167,3 +167,18 @@ state_skill_level_shopkeepers_mult = {
 	decimals = 0
 	script_only = yes
 }
+# Migrants (te_demog_sk_world, te_demog_sk_walk_store; read with modifier: in country scope, once a year): how much more
+# skilled a country's immigrants are than the world's migrants, and its emigrants than the people who stay. No carrier yet:
+# the migration laws' (owner, 2026-12-21).
+country_migrant_skill_mult = {
+	color = good
+	percent = yes
+	decimals = 0
+	script_only = yes
+}
+country_emigrant_skill_mult = {
+	color = bad
+	percent = yes
+	decimals = 0
+	script_only = yes
+}
