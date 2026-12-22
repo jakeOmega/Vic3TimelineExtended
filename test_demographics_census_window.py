@@ -199,17 +199,17 @@ class StripTest(unittest.TestCase):
                           "Country.MakeScope ).End )", strip_shown)
         strip = block_from(self.generated, self.generated.index("type te_ni_strips"))
         keys = 1 + len(gen.ni_tabs())
-        self.assertEqual(set(re.findall(r'blockoverride "(\w+?)_button', strip)),
-                         set(gen.SLOTS[:min(keys, gen.NI_PER_STRIP)]), "a slot a tab, the rest hidden")
+        self.assertEqual(strip.count("te_tab_cell = {"), keys, "a cell a tab")
         self.assertIn('text = "te_pop_browser_tab_pops"', strip)
         self.assertIn('text = "te_window_tab_demographics"', strip)
 
     def test_the_demographics_tab_opens_with_the_countrys_first_census(self):
         strip = block_from(self.generated, self.generated.index("type te_ni_strips"))
-        click = block_from(strip, strip.index('blockoverride "second_button_click"'))
+        demographics = strip.split("te_tab_cell = {")[2]
+        click = block_from(demographics, demographics.index('blockoverride "cell_button_click"'))
         self.assertIn(f'enabled = "[And( {RULE}, {UNLOCK} )]"', click)
         self.assertIn(f"GetVariableSystem.Set('{FLAG}', '{FLAG_VALUE}')", click)
-        first = block_from(strip, strip.index('blockoverride "first_button_click"'))
+        first = block_from(strip, strip.index('blockoverride "cell_button_click"'))
         self.assertIn(f"GetVariableSystem.Set('{FLAG}', 'pops')", first)
         self.assertEqual(_template(self.generated, "te_ni_demographics_selected"), SHOWN)
 

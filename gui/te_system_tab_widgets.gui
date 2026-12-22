@@ -544,6 +544,70 @@ types te_system_tab_widgets
 	}
 	### --- end other countries' panels ----------------------------------------
 
+	### One tab of a fixed size, for strips set side by side: vanilla's
+	### tab_buttons shares its width among the tabs it shows, so a tab hidden by
+	### a game rule widened the rest (#2039). The two halves are a vanilla
+	### slot's, filling the widget (as lens_toolbar.gui's lens_tab_button does),
+	### and the widget hides with its tab. It goes straight in an hbox between
+	### two expands (seen in game 2026-12-22). Its blocks are a slot's, named "cell":
+	###   cell_size                       the size
+	###   cell_shown                      the tab's strip gate
+	###   cell_input                      its shortcut, tab_1 to tab_5
+	###   cell_button, _selected          the name in each half
+	###   cell_button_tooltip, _click
+	###   cell_button_visibility          the selected half's
+	###   cell_button_visibility_checked  the other half's
+	type te_tab_cell = widget {
+		block "cell_size" {
+			size = { 105 44 }
+		}
+		block "cell_shown" {}
+
+		tab_button = {
+			size = { 100% 100% }
+			block "cell_button_visibility_checked" {
+				visible = no
+			}
+			block "cell_button_tooltip" {}
+			block "cell_input" {}
+			using = tooltip_above
+			block "cell_button_click" {}
+
+			textbox = {
+				block "cell_button" {
+					raw_text = "Placeholder"
+				}
+				default_format = "#title"
+				using = tab_text_properties
+			}
+		}
+		icon = {
+			using = selected_tabs
+			size = { 100% 100% }
+			block "cell_button_visibility" {
+				visible = no
+			}
+
+			textbox = {
+				block "cell_button_selected" {
+					raw_text = "#BOLD Placeholder#!"
+				}
+				default_format = "#variable"
+				using = tab_text_properties
+			}
+		}
+	}
+
+	### tab_buttons' end divider, for a strip of te_tab_cell.
+	type te_tab_divider = icon {
+		texture = "gfx/interface/tabs/tab_divider.dds"
+		layoutpolicy_horizontal = fixed
+		layoutpolicy_vertical = expanding
+		size = { 5 -1 }
+		spriteType = Corneredstretched
+		spriteborder = { 0 20 }
+	}
+
 	### Vanilla's tab_buttons (gui/shared/tab_bars.gui), copied verbatim with a
 	### sixth slot (sixth_button* blocks) before the end divider, for a strip that
 	### needs six: diplomatic_overview.gui (vanilla's five and the UN), and Budget
