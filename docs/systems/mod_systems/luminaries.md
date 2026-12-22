@@ -1,0 +1,78 @@
+# Luminaries
+
+Part of the [mod systems reference](../mod_systems.md), which indexes every system.
+
+## Purpose and Design
+
+**What it is:** named scientists and artists, as characters. A country with good schools produces them, each gives the
+country it lives in a small bonus, and each leaves for a country that suits it better. The player keeps ours by fixing
+what drives them away, and invites others' with Offer a Chair. Approved by the owner on 2026-12-22 from a proposal and
+a mock-up. The prize, its founding event and the luminaries' public stands are the second step; pioneers and stars the
+third. Neither is built.
+
+**The owner's rulings (2026-12-22):** a country's strength in a luminary's field draws them; the panel uses the game's
+own modifier names; the biggest reason for leaving is named as such; an offer can be paid in money or in Soft Power,
+and the money price is never a share of GDP; no event tells of a departure, only a top-bar alert.
+
+**Files:** `te_lum_*` in `common/` (`script_values`, `scripted_triggers`, `scripted_effects`, `on_actions`,
+`scripted_guis`, `customizable_localization`, `messages`), `common/character_roles/te_luminary_roles.txt`, the two
+modifiers `te_lum_scientists` and `te_lum_artists`, the alert `te_lum_leaving`, `gui/te_luminaries.gui`, and
+`test_luminaries.py`. Every variable is listed at the head of `te_lum_effects.txt`.
+
+## Who Appears
+
+- **Weight.** Once a year each country gets a weight for scientists and one for artists (`te_lum_weight_sci`,
+  `te_lum_weight_art`): literate people against 20 million, times literacy, times up to 3 for university or arts
+  academy levels (25 levels double it). Free speech law moves the artists' weight.
+- **Chance.** A country's yearly chance is its share of the world's weight times `te_lum_world_births` (160%), at most
+  40%, then 25% lower for each luminary it has. So numbers settle by themselves, and a great power doesn't hold them
+  all. The month's roll is split in two (`te_lum_roll_high`, `te_lum_roll_low`), so no fraction reaches a `chance`.
+- **The person.** Culture, religion and home state come from a random pop of an educated profession, so a people kept
+  out of school yields nobody. The interest group is the Intelligentsia. Scientists lean pacifist or humanitarian (10%
+  each); every other ideology stays possible. 15% are women.
+- **The start.** The first month the rule finds nothing rolls eight years of births at once (`te_lum_world_start`).
+
+## Appeal and Leaving
+
+`te_lum_appeal` is a country-scope value that reads `scope:te_lum_c`: 40, plus
+
+| Term | Range |
+|---|---|
+| Strength in their field: levels against the world's most, 25% less for each other luminary of the kind there | 0 to 20 |
+| Acceptance of their culture | -30 to 0 |
+| Free speech: Outlawed Dissent -20, Censorship -15, Right of Assembly 0, Protected Speech +10 | -20 to 10 |
+| Average standard of living | 0 to 10 |
+| A shared language, abroad | 5 |
+| War | -10 |
+| Ties, where they live | 20 |
+
+Home and the best country abroad are read each month and stored on the luminary, term by term, so the panel reads
+variables. The best country is searched for once a year for each luminary, or when the last one no longer takes them
+(`te_lum_takes`: at peace with home, not decentralized, and its migration law admits them).
+
+Abroad ahead of home makes them **Leaving**, with 12 months to go; within 10, **Tempted**; home under Closed Borders,
+**Kept In**, for half the bonus. Home pulling level ends the countdown. `te_lum_fx_*` store what each fix is worth, and
+the panel says which is enough alone.
+
+## Offer a Chair
+
+At most two offers open. The chance is 50%, plus 2% for each point our appeal, with 15 for the chair, is above home's
+(5% to 95%). The answer comes in two to six months, and only a yes is paid for: the price of one university level at
+our construction prices and 10 relations, or 100 Soft Power. An offer we can no longer pay, or they can no longer take,
+lapses with a notice. A refusal bars us for five years. AI major and great powers with reserves in hand make one now
+and then, to someone likelier than not to come.
+
+## Pulses and Traps
+
+- **Two pulses.** The global month and year (`on_monthly_pulse`, `on_yearly_pulse`) update the luminaries and touch no
+  modifier, because `add_modifier`'s `multiplier` is read against ROOT and those pulses have none. Each country's own
+  month is the one place that lays the two bonuses (`te_lum_bonus`).
+- **A revolution's winner** inherits the variables and neither lists nor modifiers; its next month lays them afresh.
+- **A role of the mod's own** has no archetype and no `career_length`, as vanilla's `character_role_notable`. Whether
+  the engine keeps such a character is read by the self-check `te_lum_role_kept`, and a move by `te_lum_move`
+  (`docs/testing/luminaries-playtest.md`).
+- **Annexation** takes the annexed country's characters with it, luminaries included.
+- **Those who died** can't be shown: the panel's list of those who left holds the living only.
+- **Switched off mid-game**, the next global month takes the roles off (`te_lum_world_teardown`) and each country's
+  month its state (`te_lum_country_teardown`).
+- **Placeholder icons:** the cells and the alert use Cultural Hegemony's specialty icons and its laurel.

@@ -337,6 +337,69 @@ CENSUS_SAVE = ("SAV0100census-test\nmeta_data={\n\tversion=\"1.15.3\"\n}\ncountr
                "\t}\n}\n")
 
 
+class TestImpactOfInstitutions(unittest.TestCase):
+    """#1046: what a state and its owner's buildings add to the Impact of Institutions (state_obstinance, impact_adds)."""
+
+    POPS = (("7", "1", 100, 300, {"20": 30, "21": 10, "22": 40}),   # 30 of 400 people back a radical one
+            ("8", "2", 100, 100, {"20": 60, "23": 5}))              # 60 of 200: past the 0.2 cap
+    # 20 can cause obstinance and is radical, 21 can but is calm, 22 is radical but of a type that can't, 23 is gone
+    MOVEMENTS = (("20", "movement_cultural_minority", 0.5), ("21", "movement_religious_minority", 0.49),
+                 ("22", "movement_land_reform", 0.9))
+    BUILDINGS = (("1", 0.5, "pm_consciousness_network"), ("2", 2, "pm_wonder_pentagon"), ("2", 1, "pm_simple_farming"))
+
+    def sections(self):
+        def block(name, records):
+            return [f"{name}={{", "\tdatabase={", *(line for rid, lines in records
+                                                   for line in (f"{rid}={{", *lines, "}")), "\t}", "}"]
+
+        lines = ["SAV0100impact", "meta_data={", '\tversion="1.15.3"', "}"]
+        lines += block("pops", [(pid, ["\ttype=laborers", f"\tworkforce={w}", f"\tdependents={d}",
+                                       "\tpolitical_movement_support={",
+                                       *(f"\t\t{m}={n}" for m, n in support.items()), "\t}", f"\tlocation={sid}"])
+                                for pid, sid, w, d, support in self.POPS])
+        lines += block("country_manager", [("3", ['\tdefinition="TST"'])])
+        lines += block("states", [(sid, ["\tcountry=3", "\tincorporation=1"]) for sid in ("1", "2")])
+        lines += block("political_movement_manager",
+                       [(mid, ["\tidentity={", f"\t\ttype={kind}", "\t}", f"\tradicalism={rad}",
+                               "\tvariables={", "\t\ttype=value", "\t}"]) for mid, kind, rad in self.MOVEMENTS])
+        lines += block("building_manager",
+                       [(str(i), ["\tbuilding=building_x", f"\tstate={sid}", f"\tstaffing={staff}",
+                                  f'\tproduction_methods={{ "pm_a" "{pm}" }}'])
+                        for i, (sid, staff, pm) in enumerate(self.BUILDINGS)])
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "impact.v3"
+            path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+            return S.read_sections(path)
+
+    def test_obstinance_is_the_backers_over_all_the_people(self):
+        got = S.state_obstinance(self.sections())
+        self.assertEqual(set(got), {"1", "2"})
+        self.assertAlmostEqual(got["1"], 30 / 400)
+        self.assertAlmostEqual(got["2"], 60 / 200)
+
+    def test_obstinance_and_methods_reach_the_inputs(self):
+        sections = self.sections()
+        states = {sid: st for sid, st, _inc in S.state_inputs(sections)["TST"]}
+        self.assertAlmostEqual(states["1"].impact_add, -(30 / 400) / 0.2 + 0.10 * 0.5)
+        self.assertAlmostEqual(states["2"].impact_add, -1.0)   # the whole modifier, and no more, past the cap
+        self.assertEqual(states["1"].impacts_add, {"institution_ministry_of_war": 0.2})   # two staffed levels
+        whole = S.country_inputs(sections)["TST"]
+        self.assertAlmostEqual(whole.impact_add, (400 * states["1"].impact_add - 200) / 600)
+
+    def test_the_harness_scales_institution_lines_by_it(self):
+        import demographics_harness as H
+        import demographics_modifiers as DM
+        st = S.CountryInputs("TST", laws={"law_public_health_insurance"},
+                             institutions={"institution_health_system": 4}, population=1.0)
+        carriers = DM.load_carriers()
+        full = H.inputs_for(st, carriers).mods["state_health_care_access_add"]
+        st.impact_add = -0.25
+        self.assertAlmostEqual(H.inputs_for(st, carriers).mods["state_health_care_access_add"], 0.75 * full)
+
+    def test_a_save_without_movements_or_buildings_adds_nothing(self):
+        self.assertEqual(S.impact_adds(S.read_sections(SLICE)), ({}, {}))
+
+
 class TestCensusInputs(unittest.TestCase):
     """#2234: a country's stored census inputs (te_dg_acc, the treatments, the stored SoL and literacy, the urban
     share, the cause multipliers), each the people-weighted mean over the states it owns."""

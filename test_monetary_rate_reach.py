@@ -333,5 +333,21 @@ class Text(unittest.TestCase):
         self.assertIn('a sixth of the distance', flat)
 
 
+
+class AiMandate(unittest.TestCase):
+    """High debt no longer sends an AI's bank to growth (#1084, owner 2026-12-22): only a war does, and only while
+    the country owes under half its limit."""
+
+    def test_growth_only_at_war_with_low_debt(self):
+        text = (ROOT / 'common/scripted_effects/te_monetary_effects.txt').read_text(encoding='utf-8-sig')
+        body = text[text.index('te_monetary_ai_mandate_rule = {'):]
+        body = body[:body.index('\n}\n')]
+        flat = re.sub(r'\s+', ' ', re.sub(r'#[^\n]*', '', body))
+        self.assertIn('if = { limit = { is_at_war = yes scaled_debt < 0.5 } '
+                      'set_variable = { name = te_mon_mandate value = 2 } } '
+                      'else = { set_variable = { name = te_mon_mandate value = 1 } }', flat)
+        self.assertEqual(flat.count('te_mon_mandate value = 2'), 1)
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -1,0 +1,218 @@
+{
+ "mobilization_option_advanced_logistical_support": {
+  "en": "Advanced Logistical Support",
+  "ko": "첨단 병참 지원"
+ },
+ "mobilization_option_advanced_logistical_support_desc": {
+  "en": "Advanced logistical support, including space transport and orbital communications.",
+  "ko": "우주 수송과 궤도 통신을 포함한 첨단 병참 지원입니다."
+ },
+ "mobilization_option_air_transport": {
+  "en": "Air Transport",
+  "ko": "항공 수송"
+ },
+ "mobilization_option_air_transport_desc": {
+  "en": "Air transport can quickly deploy troops and supplies to the front lines, increasing the speed and flexibility of military operations.",
+  "ko": "항공 수송은 병력과 보급품을 최전선에 신속히 전개해 군사 작전의 속도와 유연성을 높일 수 있습니다."
+ },
+ "mobilization_option_amphibious_warfare": {
+  "en": "Amphibious Warfare Training",
+  "ko": "상륙전 훈련"
+ },
+ "mobilization_option_amphibious_warfare_desc": {
+  "en": "Amphibious warfare training can improve the combat effectiveness of soldiers in amphibious operations.",
+  "ko": "상륙전 훈련은 상륙 작전에서 군인의 전투 효율을 높일 수 있습니다."
+ },
+ "mobilization_option_appliances": {
+  "en": "Appliances",
+  "ko": "가전제품"
+ },
+ "mobilization_option_appliances_desc": {
+  "en": "Appliances can improve the quality of life for soldiers by providing them with modern conveniences.",
+  "ko": "가전제품은 현대적인 편의를 제공해 군인의 생활의 질을 높일 수 있습니다."
+ },
+ "mobilization_option_coffee": {
+  "en": "Coffee",
+  "ko": "커피"
+ },
+ "mobilization_option_coffee_desc": {
+  "en": "Keep our troops alert and awake with a steady supply of coffee.",
+  "ko": "커피를 꾸준히 보급해 병사들이 깨어 있고 경계를 늦추지 않게 합니다."
+ },
+ "mobilization_option_cyberwarfare_team": {
+  "en": "Cyberwarfare Team",
+  "ko": "사이버전 팀"
+ },
+ "mobilization_option_cyberwarfare_team_desc": {
+  "en": "Cyberwarfare teams can disrupt enemy computer systems.",
+  "ko": "사이버전 팀은 적의 컴퓨터 시스템을 교란할 수 있습니다."
+ },
+ "mobilization_option_directed_energy_defenses": {
+  "en": "Directed Energy Defenses",
+  "ko": "지향성 에너지 방어"
+ },
+ "mobilization_option_directed_energy_defenses_desc": {
+  "en": "Directed energy defenses can protect against aerial threats using high-energy lasers.",
+  "ko": "지향성 에너지 방어는 고에너지 레이저로 공중 위협을 막을 수 있습니다."
+ },
+ "mobilization_option_electronic_warfare": {
+  "en": "Electronic Warfare Team",
+  "ko": "전자전 팀"
+ },
+ "mobilization_option_electronic_warfare_desc": {
+  "en": "Electronic warfare teams can disrupt enemy communications.",
+  "ko": "전자전 팀은 적의 통신을 교란할 수 있습니다."
+ },
+ "mobilization_option_entrenchment": {
+  "en": "Entrenchment",
+  "ko": "참호 구축"
+ },
+ "mobilization_option_entrenchment_desc": {
+  "en": "Entrenchment can improve the defensive capabilities of soldiers, making them harder to dislodge from fortified positions.",
+  "ko": "참호 구축은 군인의 방어 능력을 높여, 요새화된 진지에서 몰아내기 어렵게 만들 수 있습니다."
+ },
+ "mobilization_option_exoskeleton_suits": {
+  "en": "Exoskeleton Suits",
+  "ko": "외골격 슈트"
+ },
+ "mobilization_option_exoskeleton_suits_desc": {
+  "en": "Exoskeleton suits can enhance the strength and endurance of soldiers, improving their combat effectiveness.",
+  "ko": "외골격 슈트는 군인의 힘과 지구력을 강화해 전투 효율을 높일 수 있습니다."
+ },
+ "mobilization_option_extensive_logistical_support": {
+  "en": "Extensive Logistical Support",
+  "ko": "광범위한 병참 지원"
+ },
+ "mobilization_option_extensive_logistical_support_desc": {
+  "en": "Extensive logistical support, including telecommunication networks and motorized transport.",
+  "ko": "통신망과 차량 수송을 포함한 광범위한 병참 지원입니다."
+ },
+ "mobilization_option_flight_simulators": {
+  "en": "Flight Simulators",
+  "ko": "비행 시뮬레이터"
+ },
+ "mobilization_option_flight_simulators_desc": {
+  "en": "Flight simulators can improve the combat effectiveness of pilots.",
+  "ko": "비행 시뮬레이터는 조종사의 전투 효율을 높일 수 있습니다."
+ },
+ "mobilization_option_home_communications": {
+  "en": "Home Communications",
+  "ko": "고향과의 통신"
+ },
+ "mobilization_option_home_communications_desc": {
+  "en": "Home communications can improve the morale of soldiers by allowing them to stay in touch with their families and loved ones.",
+  "ko": "고향과의 통신은 군인이 가족 및 사랑하는 사람들과 연락을 이어갈 수 있게 해 사기를 높일 수 있습니다."
+ },
+ "mobilization_option_jungle_combat_training": {
+  "en": "Jungle Combat Training",
+  "ko": "정글 전투 훈련"
+ },
+ "mobilization_option_jungle_combat_training_desc": {
+  "en": "Jungle combat training can improve the combat effectiveness of soldiers in dense tropical environments.",
+  "ko": "정글 전투 훈련은 울창한 열대 환경에서 군인의 전투 효율을 높일 수 있습니다."
+ },
+ "mobilization_option_logistical_support": {
+  "en": "Logistical Support",
+  "ko": "병참 지원"
+ },
+ "mobilization_option_logistical_support_desc": {
+  "en": "Logistical support, including supply depots and train transport.",
+  "ko": "보급 창고와 열차 수송을 포함한 병참 지원입니다."
+ },
+ "mobilization_option_mandatory_enhancement": {
+  "en": "Mandatory Bioenhancement",
+  "ko": "의무 생체 강화"
+ },
+ "mobilization_option_mandatory_enhancement_desc": {
+  "en": "Mandatory bioenhancement can improve the physical and mental capabilities of soldiers, enhancing their combat effectiveness.",
+  "ko": "의무 생체 강화는 군인의 신체 및 정신 능력을 향상해 전투 효율을 높일 수 있습니다."
+ },
+ "mobilization_option_medevac_helicopters": {
+  "en": "Medevac Helicopters",
+  "ko": "의무 후송 헬리콥터"
+ },
+ "mobilization_option_medevac_helicopters_desc": {
+  "en": "Medevac helicopters can quickly transport injured soldiers to medical facilities, reducing casualties and improving morale.",
+  "ko": "의무 후송 헬리콥터는 부상병을 의료 시설로 신속히 이송해 사상자를 줄이고 사기를 높일 수 있습니다."
+ },
+ "mobilization_option_missile_defense_system": {
+  "en": "Missile Defense System",
+  "ko": "미사일 방어 체계"
+ },
+ "mobilization_option_missile_defense_system_desc": {
+  "en": "Missile defense systems can intercept and destroy incoming missiles.",
+  "ko": "미사일 방어 체계는 날아오는 미사일을 요격해 파괴할 수 있습니다."
+ },
+ "mobilization_option_modern_logistical_support": {
+  "en": "Modern Logistical Support",
+  "ko": "현대적 병참 지원"
+ },
+ "mobilization_option_modern_logistical_support_desc": {
+  "en": "Modern logistical support, including air transport and satellite communications.",
+  "ko": "항공 수송과 위성 통신을 포함한 현대적 병참 지원입니다."
+ },
+ "mobilization_option_molecular_scanners": {
+  "en": "Molecular Scanners",
+  "ko": "분자 스캐너"
+ },
+ "mobilization_option_molecular_scanners_desc": {
+  "en": "Molecular scanners can detect and identify biological and chemical agents, providing crucial information for military operations.",
+  "ko": "분자 스캐너는 생물 및 화학 작용제를 탐지하고 식별해 군사 작전에 중요한 정보를 제공할 수 있습니다."
+ },
+ "mobilization_option_mountain_combat_training": {
+  "en": "Mountain Combat Training",
+  "ko": "산악 전투 훈련"
+ },
+ "mobilization_option_mountain_combat_training_desc": {
+  "en": "Mountain combat training can improve the combat effectiveness of soldiers in rugged mountainous terrain.",
+  "ko": "산악 전투 훈련은 험준한 산악 지형에서 군인의 전투 효율을 높일 수 있습니다."
+ },
+ "mobilization_option_night_vision_gear": {
+  "en": "Night Vision Gear",
+  "ko": "야간 투시 장비"
+ },
+ "mobilization_option_night_vision_gear_desc": {
+  "en": "Night vision gear can improve the effectiveness of soldiers in low-light conditions.",
+  "ko": "야간 투시 장비는 어두운 환경에서 군인의 효율을 높일 수 있습니다."
+ },
+ "mobilization_option_radar": {
+  "en": "Radar Equipment",
+  "ko": "레이더 장비"
+ },
+ "mobilization_option_radar_desc": {
+  "en": "Radar equipment can detect and track enemy aircraft.",
+  "ko": "레이더 장비는 적 항공기를 탐지하고 추적할 수 있습니다."
+ },
+ "mobilization_option_robotic_assistance": {
+  "en": "Robotic Assistance",
+  "ko": "로봇 지원"
+ },
+ "mobilization_option_robotic_assistance_desc": {
+  "en": "Robotic assistance can improve the efficiency of military operations by automating various tasks and reducing the need for human labor.",
+  "ko": "로봇 지원은 다양한 작업을 자동화하고 인력의 필요를 줄여 군사 작전의 효율을 높일 수 있습니다."
+ },
+ "mobilization_option_space_recon": {
+  "en": "Space Recon",
+  "ko": "우주 정찰"
+ },
+ "mobilization_option_space_recon_desc": {
+  "en": "Space reconnaissance satellites can provide valuable intelligence on enemy troop movements and positions.",
+  "ko": "우주 정찰 위성은 적 병력의 이동과 위치에 관한 귀중한 정보를 제공할 수 있습니다."
+ },
+ "mobilization_option_space_transport": {
+  "en": "Space Transport",
+  "ko": "우주 수송"
+ },
+ "mobilization_option_space_transport_desc": {
+  "en": "Space transport can quickly deploy troops and supplies to the front lines, increasing the speed and flexibility of military operations.",
+  "ko": "우주 수송은 병력과 보급품을 최전선에 신속히 전개해 군사 작전의 속도와 유연성을 높일 수 있습니다."
+ },
+ "mobilization_option_voluntary_enhancement": {
+  "en": "Voluntary Bioenhancement",
+  "ko": "자발적 생체 강화"
+ },
+ "mobilization_option_voluntary_enhancement_desc": {
+  "en": "Voluntary bioenhancement can improve the physical and mental capabilities of soldiers, enhancing their combat effectiveness.",
+  "ko": "자발적 생체 강화는 군인의 신체 및 정신 능력을 향상해 전투 효율을 높일 수 있습니다."
+ }
+}

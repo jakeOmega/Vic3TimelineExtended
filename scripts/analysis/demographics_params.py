@@ -198,11 +198,15 @@ MEANS_ACCESS_BASE = 0.3
 # Participation (late-game §2.1; #894): people x start(calendar age) x [below the end of the working ages ? 1 : the
 # after-pension share] x capacity(biological age) x the sex's rate.
 CHILD_WORK_AGE = 10            # calendar: the 10-14s work at the childrens'-rights laws' share (parent §7)
-WORKING_AGE = 15               # calendar: everyone from here
+WORKING_AGE = 15               # calendar: everyone from here, but for the years the law keeps them at school (below)
 # The 10-14s' share at work, within 0-1: a census-only type on the childrens'-rights laws (since 2026-10-17, so a law's
 # tooltip says it; te_demog_law_injections.txt): Child Labor Allowed 0.3, Restricted Child Labor 0.1, Compulsory Primary
 # School none. In DEMOG_TYPES (below).
 CHILD_WORK_TYPE = "state_child_labor_participation_add"
+# The years past WORKING_AGE before people start work (issue #629, 2026-12-22): a census-only type on Compulsory Secondary
+# Education (+2: work from 17). A part of a year is the share of that year of age at school. At most SCHOOL_YEARS_MAX.
+SCHOOL_YEARS_TYPE = "state_school_years_add"
+SCHOOL_YEARS_MAX = 8
 CAPACITY = {0: 1.0, 60: 1.0, 65: 0.95, 70: 0.85, 75: 0.7, 80: 0.5, 85: 0.2}   # by biological band start
 AFTER_PENSION_SHARE = 0.3      # the share of the eligible who keep working, x capacity
 # The sexes' rates are in the game's units (owner, 2026-10-20): the historical rates (men 0.92, women 0.05 to the men's,
@@ -248,7 +252,7 @@ PARTICIPATION_TYPES = (MALE_PARTICIPATION_TYPE, PARTICIPATION_TYPE, CAPACITY_TYP
 # malaria_prevention at 1 (te_demog_tech_injections.txt).
 MALARIA_CONTROL_TYPE = "state_malaria_control_add"
 DEMOG_TYPES = (DEMOG_MORTALITY_TYPES + DEMOG_FERTILITY_TYPES + (DIFFUSION_TYPE,) + PARTICIPATION_TYPES
-               + (MALARIA_CONTROL_TYPE, CHILD_WORK_TYPE))
+               + (MALARIA_CONTROL_TYPE, CHILD_WORK_TYPE, SCHOOL_YEARS_TYPE))
 
 # ---- Phase 2 step 2: the workforce, pensions and health costs ------------------------------------------------------
 # docs/superpowers/archive/specs/2026-10-12-demographics-phase2-consequences-design.md §2 and §5. Everything here acts under

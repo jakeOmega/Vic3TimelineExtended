@@ -1269,8 +1269,8 @@ te_monetary_update_monetisation = {
 #      act yet, te_mandate.1 asks for one, and meanwhile the AI keeps its rule
 #      and a player's bank its mandate.
 #   2. THE AI'S RULE (te_monetary_ai_mandate_rule): gold standard -> peg
-#      defence; at war or scaled_debt >= 0.5 -> growth; otherwise the Dual
-#      Mandate, waiting out the lock like a player.
+#      defence; at war with scaled_debt under 0.5 -> growth; otherwise the
+#      Dual Mandate, waiting out the lock like a player.
 #   3. NO JOURNAL ENTRY: the Dual Mandate.
 #   4. A PLAYER WITHOUT INDEPENDENCE: whatever the dashboard last set.
 # Then te_monetary_settle_mandate_change charges any change: the lock, the
@@ -1637,9 +1637,11 @@ te_monetary_clear_pending_mandate = {
 	set_variable = { name = te_mon_mandate_pending_months value = 0 }
 }
 
-# AI MANDATE RULE (§6): gold standard -> peg defence; at war or scaled_debt >=
-# 0.5 -> growth; otherwise the Dual Mandate. An AI under independence runs it
-# only until its act passes.
+# AI MANDATE RULE (§6): gold standard -> peg defence; at war with scaled_debt
+# under 0.5 -> growth; otherwise the Dual Mandate. An AI under independence runs
+# it only until its act passes. High debt chose growth too until 2026-12-22: it
+# held an indebted bank's rate down as its inflation rose, which helped push
+# China into the 2045 trap (#1084, the owner's choice).
 #
 # THE LOCK BINDS IT TOO (#799): between two ordinary mandates the AI waits out
 # te_mon_mandate_lock_months like a player at the dashboard, which also stops a
@@ -1664,10 +1666,8 @@ te_monetary_ai_mandate_rule = {
 		}
 		if = {
 			limit = {
-				OR = {
-					is_at_war = yes
-					scaled_debt >= 0.5
-				}
+				is_at_war = yes
+				scaled_debt < 0.5
 			}
 			set_variable = { name = te_mon_mandate value = 2 }
 		}

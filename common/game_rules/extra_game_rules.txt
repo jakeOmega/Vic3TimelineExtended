@@ -777,3 +777,23 @@ cultural_friction_rule = {
 		flag = te_cultural_friction_disabled
 	}
 }
+
+# Luminaries (docs/systems/mod_systems/luminaries.md): named scientists and
+# artists who make their name in a country, help it, and leave for one that
+# suits them better. On by default. Read only through te_lum_on
+# (te_lum_triggers.txt), written against the disabled setting, so a game begun
+# before the rule runs it from its next month. Switched off mid-game, the next
+# monthly pulse sends the luminaries back to private life
+# (te_lum_world_teardown) and each country's takes its bonuses off; on again,
+# the world starts afresh.
+te_luminaries_rule = {
+	default = te_luminaries_enabled
+
+	te_luminaries_enabled = {
+		flag = te_luminaries_enabled
+	}
+
+	te_luminaries_disabled = {
+		flag = te_luminaries_disabled
+	}
+}

@@ -315,5 +315,145 @@ te_cr_reconcile = {
 			state_religion_switch_effect = yes
 		}
 		add_modifier = { name = te_cr_reconciled days = 1825 }
+		if = {
+			limit = { te_cr_owed > 0 }
+			add_treasury = te_cr_owed_payment
+		}
+		custom_tooltip = {
+			text = TE_CR_RECONCILE_RELATIONS_TT
+			te_cr_mend_relations = yes
+			te_cr_return_property = yes
+		}
+	}
+}
+
+te_cr_property_sell = {
+	name = "TE_CR_PROPERTY_SELL"
+	desc = "TE_CR_PROPERTY_SELL_DESC"
+
+	visible = {
+		te_cr_preaching = yes
+		var:current_stage = 8
+		NOT = { te_cr_property_is = { N = 1 } }
+	}
+
+	ai_chance = {
+		value = 0
+	}
+
+	possible = {
+		always = yes
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = TE_CR_PROPERTY_SELL_TT
+			set_variable = { name = te_cr_property value = 1 }
+		}
+	}
+}
+
+te_cr_property_keep = {
+	name = "TE_CR_PROPERTY_KEEP"
+	desc = "TE_CR_PROPERTY_KEEP_DESC"
+
+	visible = {
+		te_cr_preaching = yes
+		var:current_stage = 8
+		NOT = { te_cr_property_is = { N = 2 } }
+	}
+
+	ai_chance = {
+		value = 0
+	}
+
+	possible = {
+		always = yes
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = TE_CR_PROPERTY_KEEP_TT
+			set_variable = { name = te_cr_property value = 2 }
+		}
+	}
+}
+
+te_cr_property_give = {
+	name = "TE_CR_PROPERTY_GIVE"
+	desc = "TE_CR_PROPERTY_GIVE_DESC"
+
+	visible = {
+		te_cr_preaching = yes
+		var:current_stage = 8
+		NOT = { te_cr_property_is = { N = 3 } }
+	}
+
+	ai_chance = {
+		value = 0
+	}
+
+	possible = {
+		always = yes
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = TE_CR_PROPERTY_GIVE_TT
+			set_variable = { name = te_cr_property value = 3 }
+		}
+	}
+}
+
+te_cr_property_leave = {
+	name = "TE_CR_PROPERTY_LEAVE"
+	desc = "TE_CR_PROPERTY_LEAVE_DESC"
+
+	visible = {
+		te_cr_preaching = yes
+		var:current_stage = 8
+		NOT = { te_cr_property_is = { N = 4 } }
+	}
+
+	ai_chance = {
+		value = 0
+	}
+
+	possible = {
+		always = yes
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = TE_CR_PROPERTY_LEAVE_TT
+			set_variable = { name = te_cr_property value = 4 }
+		}
+	}
+}
+
+te_cr_sign_accord = {
+	name = "TE_CR_SIGN_ACCORD"
+	desc = "TE_CR_SIGN_ACCORD_DESC"
+
+	visible = {
+		te_cr_settling = yes
+		te_cr_protector_stands = yes
+		has_variable = te_cr_demanded
+		NOT = { has_variable = te_cr_accord }
+	}
+
+	ai_chance = {
+		value = 0
+	}
+
+	possible = {
+		always = yes
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = TE_CR_ACCORD_TT
+			te_cr_sign_accord_effect = yes
+		}
 	}
 }

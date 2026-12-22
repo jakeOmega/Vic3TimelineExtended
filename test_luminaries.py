@@ -1,0 +1,166 @@
+"""Luminaries (docs/systems/mod_systems/luminaries.md): scientist and artist characters, their appeal and their moves.
+
+Holds the parts to each other where the game would fail without a word: the figures the text states to the script's,
+the terms stored on a luminary to the terms of the sum, the bonuses to the one pulse that has a ROOT to scale them, the
+teardown to every country variable the system sets, and each text a chosen line or a feed message needs.
+"""
+import re
+import unittest
+from pathlib import Path
+
+from blanked_text import blank_comments_and_strings
+
+ROOT = Path(__file__).resolve().parent
+
+
+def read(rel: str) -> str:
+    return (ROOT / rel).read_text(encoding="utf-8-sig")
+
+
+def script(rel: str) -> str:
+    return blank_comments_and_strings(read(rel))[0]
+
+
+def block(text: str, name: str) -> str:
+    start = re.search(rf"(?m)^{name} = \{{", text).end()
+    return text[start:text.index("\n}", start)]
+
+
+VALUES = script("common/script_values/te_lum_values.txt")
+EFFECTS = script("common/scripted_effects/te_lum_effects.txt")
+ON_ACTIONS = script("common/on_actions/te_lum_on_actions.txt")
+GUI = read("gui/te_luminaries.gui")
+LOC = dict(re.findall(r'(?m)^ ([\w.]+):\d* "(.*)"$',
+                      "\n".join(p.read_text(encoding="utf-8-sig") for p in (ROOT / "localization/english").glob("*.yml"))))
+TERMS = ("field", "accept", "free", "pay", "lang", "peace", "ties")
+
+
+def constant(name: str) -> float:
+    return float(re.search(rf"(?m)^{name} = (-?[\d.]+)$", VALUES).group(1))
+
+
+class AppealTest(unittest.TestCase):
+    def test_the_sum_and_the_stored_terms_are_the_same_seven(self):
+        self.assertEqual(sorted(re.findall(r"add = te_lum_t_(\w+)", block(VALUES, "te_lum_appeal"))), sorted(TERMS))
+        stored = re.findall(r"te_lum_\$W\$_(\w+) value = scope:\$FROM\$\.te_lum_t_(\w+)", block(EFFECTS, "te_lum_read"))
+        self.assertEqual(sorted(stored), sorted((t, t) for t in TERMS))
+
+    def test_the_breakdown_prints_every_term(self):
+        for term in TERMS:
+            with self.subTest(term=term):
+                self.assertIn(f"$te_lum_term_{term}$", LOC["te_lum_appeal_tt"])
+                self.assertIn(f"$te_lum_term_{term}$", LOC["te_lum_home_tt"])
+        self.assertIn("Base: #v 40#!", LOC["te_lum_appeal_tt"])
+        self.assertRegex(block(VALUES, "te_lum_appeal"), r"value = 40\b")
+
+    def test_each_reason_has_its_line_in_the_card_and_the_alert(self):
+        codes = {"1"} | set(re.findall(r"te_lum_why_try = \{ TERM = \w+ CODE = (\d) \}", EFFECTS))
+        self.assertEqual(codes, set("12345"))
+        for term in ("free", "accept", "field", "pay", "peace"):
+            with self.subTest(term=term):
+                self.assertIn(f"te_lum_why_{term}", LOC)
+                self.assertIn(f"te_lum_al_why_{term}", LOC)
+
+
+class StatedFiguresTest(unittest.TestCase):
+    """Figures written as words or digits in the text."""
+
+    def test_the_bonuses(self):
+        modifiers = script("common/static_modifiers/extra_modifiers.txt")
+        self.assertIn("country_tech_research_speed_mult = 0.05", block(modifiers, "te_lum_scientists"))
+        self.assertIn("building_group_bg_arts_throughput_add = 0.05", block(modifiers, "te_lum_artists"))
+        for key in ("te_lum_effect_sci", "te_lum_effect_art"):
+            self.assertIn("+5%", LOC[key])
+        for name in ("te_lum_bonus_sci", "te_lum_bonus_art"):
+            self.assertIn("multiply = 5", block(VALUES, name))
+
+    def test_the_offer(self):
+        self.assertEqual((constant("te_lum_offer_base"), constant("te_lum_offer_per_point")), (50, 2))
+        self.assertIn("#v 50%#! to start, plus #v 2%#!", LOC["te_lum_offer_tt"])
+        chance = block(VALUES, "te_lum_offer_chance")
+        self.assertIn("min = 5", chance)
+        self.assertIn("max = 95", chance)
+        self.assertEqual(constant("te_lum_refuse_months"), 60)
+        self.assertIn("five years", LOC["te_lum_offer_tt"])
+        self.assertEqual(constant("te_lum_offer_relations"), -10)
+        self.assertIn("#N 10#!", LOC["te_lum_pay_money_line"])
+        self.assertEqual(constant("te_lum_chair_soft"), 100)
+        self.assertIn("#v 100#!", LOC["te_lum_pay_soft_line"])
+        self.assertEqual(constant("te_lum_offers_max"), 2)
+        self.assertIn("two offers", LOC["te_lum_need_slot_tt"])
+
+    def test_an_answer_comes_within_six_months(self):
+        months = [int(n) for n in re.findall(r"name = te_lum_ofr_m value = (\d+)", block(EFFECTS, "te_lum_offer"))]
+        self.assertEqual((min(months), max(months)), (2, 6))
+        self.assertIn("within six months", LOC["te_lum_note"])
+
+    def test_a_year_to_leave(self):
+        self.assertEqual(constant("te_lum_leave_months"), 12)
+        self.assertIn("for 12 months", LOC["te_lum_appeal_tt"])
+
+
+class PulseTest(unittest.TestCase):
+    def test_only_the_countrys_own_month_lays_a_modifier(self):
+        """A multiplier is read against ROOT, and the global pulses have none."""
+        names = re.findall(r"(?m)^(\w+) = \{", EFFECTS)
+        adds = [n for n in names if "add_modifier = {" in block(EFFECTS, n)]
+        self.assertEqual(adds, ["te_lum_bonus"])
+        self.assertEqual([n for n in names if re.search(r"te_lum_bonus = \{ K", block(EFFECTS, n))],
+                         ["te_lum_country_month"])
+        self.assertEqual(ON_ACTIONS.count("te_lum_country_month = yes"), 1)
+        self.assertIn("te_lum_country_month = yes", block(ON_ACTIONS, "te_lum_country_month_on_action"))
+
+    def test_a_country_teardown_removes_what_the_system_sets(self):
+        teardown = block(EFFECTS, "te_lum_country_teardown")
+        for name in ("te_lum_n_sci", "te_lum_n_art", "te_lum_b_sci", "te_lum_b_art", "te_lum_alert", "te_lum_ofr_n",
+                     "te_lum_rank", "te_lum_p", "te_lum_sci"):
+            with self.subTest(variable=name):
+                self.assertRegex(teardown, rf"remove_variable = {name}\b")
+        for name in ("te_lum_mine", "te_lum_gone", "te_lum_rows"):
+            with self.subTest(list=name):
+                self.assertIn(f"clear_variable_list = {name}", teardown)
+
+    def test_the_money_and_the_soft_power_are_paid_on_acceptance_only(self):
+        self.assertNotRegex(block(EFFECTS, "te_lum_offer"), r"add_treasury|ch_soft_power subtract")
+        answer = block(EFFECTS, "te_lum_offer_answer")
+        accepted = answer[answer.index("limit = { has_variable = te_lum_yes }"):answer.index("name = te_lum_no target")]
+        self.assertIn("add_treasury", accepted)
+        self.assertIn("name = ch_soft_power subtract = te_lum_chair_soft", accepted)
+        self.assertEqual(answer.count("add_treasury"), 1)
+
+
+class TextTest(unittest.TestCase):
+    def test_every_job_has_a_word_and_a_kind(self):
+        jobs = {int(n) for n in re.findall(r"name = te_lum_job value = (\d+)", EFFECTS)}
+        self.assertEqual(jobs, set(range(1, 7)) | set(range(11, 18)))
+        custom = script("common/customizable_localization/te_lum_custom_loc.txt")
+        for name in ("te_lum_job_word", "te_lum_job_low"):
+            self.assertEqual({int(n) for n in re.findall(r"te_lum_job \?= (\d+)", block(custom, name))}, jobs)
+
+    def test_every_chosen_line_exists(self):
+        custom = read("common/customizable_localization/te_lum_custom_loc.txt")
+        for key in re.findall(r"localization_key = (te_\w+)", custom):
+            with self.subTest(key=key):
+                self.assertIn(key, LOC)
+
+    def test_every_message_has_its_texts(self):
+        messages = re.findall(r"(?m)^(te_lum_\w+) = \{", script("common/messages/te_lum_messages.txt"))
+        self.assertEqual(set(messages), set(re.findall(r"post_notification = (\w+)", EFFECTS)))
+        for name in messages:
+            for part in ("name", "desc", "tooltip"):
+                self.assertIn(f"notification_{name}_{part}", LOC)
+
+
+class PanelTest(unittest.TestCase):
+    def test_every_op_is_one_the_view_effect_knows(self):
+        ops = {int(n) for n in re.findall(r"AddScope\( 'op', MakeScopeValue\( '\(CFixedPoint\)(\d+)'", GUI)}
+        self.assertEqual(ops, {1, 2, 3, 4, 10, 11, 12, 21, 22, 31, 32, 33})
+
+    def test_the_popup_is_mounted_once_and_opened(self):
+        self.assertEqual(read("gui/te_popups.gui").count("te_lum_world_popup = {}"), 1)
+        self.assertIn("Set('te_popup', 'luminaries')", GUI)
+        self.assertIn("HasValue('te_popup', 'luminaries')", GUI)
+
+
+if __name__ == "__main__":
+    unittest.main()

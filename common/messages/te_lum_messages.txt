@@ -1,0 +1,41 @@
+﻿# ============================================================================
+# LUMINARIES: feed messages (docs/systems/mod_systems/luminaries.md)
+# ============================================================================
+# Each names the luminary, scope:te_lum_c, and the country at the other end,
+# scope:te_lum_home_c or scope:te_lum_dest, saved before the post.
+# ============================================================================
+
+te_lum_appeared = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = good
+}
+
+te_lum_arrived = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = good
+}
+
+te_lum_left = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/interest_group_bad.dds"
+	notification_type = feed
+	color = bad
+}
+
+te_lum_offer_refused = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/interest_group_bad.dds"
+	notification_type = feed
+	color = bad
+}
+
+te_lum_offer_lapsed = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/interest_group_bad.dds"
+	notification_type = feed
+	color = neutral
+}

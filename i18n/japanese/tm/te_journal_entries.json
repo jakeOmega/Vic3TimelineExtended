@@ -15844,8 +15844,8 @@
   "ja": "\\n#bold 我々のイデオロギー：#! #tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_world_war_camps_tt 非同盟#!。どの陣営とも対立しない"
  },
  "je_world_war_invalid_conclusion_desc": {
-  "en": "The $concept_journal_entry$ ended when the World War game rule was switched off, or was switched to Late Unlock before $combined_arms$. If the rule was switched off, the entry won't return this campaign. If it was switched to Late Unlock, the entry returns at $combined_arms$ once no world war is winding down.",
-  "ja": "$concept_journal_entry$は、世界大戦のゲームルールが無効にされたか、$combined_arms$より前に後期解禁へ切り替えられたため終了した。ルールが無効にされた場合、この記事はこのキャンペーンでは戻らない。後期解禁に切り替えられた場合は、世界大戦が収束に向かっていない状態で$combined_arms$に達した時点で戻る。"
+  "en": "The $concept_journal_entry$ ended when the World War game rule was switched off, or was switched to Late Unlock before $combined_arms$. If the rule was switched off, the entry returns once it is switched on again, unless a world war was under way or winding down. If it was switched to Late Unlock, the entry returns at $combined_arms$ once no world war is winding down.",
+  "ja": "$concept_journal_entry$は、世界大戦のゲームルールが無効にされたか、$combined_arms$より前に後期解禁へ切り替えられたため終了した。ルールが無効にされた場合、世界大戦の最中または収束中でなかったなら、ルールを再び有効にするとこの記事は戻る。後期解禁に切り替えられた場合は、世界大戦が収束に向かっていない状態で$combined_arms$に達した時点で戻る。"
  },
  "je_world_war_reason": {
   "en": "Ideological tensions between the [Concept('concept_great_power', 'great powers')] are escalating. Democratic, fascist, and communist blocs eye one another with growing hostility. The world teeters on the brink of a conflict unlike any before. Pick a side, prepare, or try to stop it.",
