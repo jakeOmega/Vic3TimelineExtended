@@ -17,7 +17,8 @@ te_enact_law.1 = {
 	hidden = yes
 
 	immediate = {
-		te_enact_law_check = { BEFORE = 0 }
+		te_enact_law_check = { AS = te_enact_law BEFORE = 0 }
+		te_enact_law_check = { AS = te_enact_law_2 BEFORE = 0 }
 	}
 }
 
@@ -27,7 +28,8 @@ te_enact_law.2 = {
 	hidden = yes
 
 	immediate = {
-		te_enact_law_check = { BEFORE = 1 }
+		te_enact_law_check = { AS = te_enact_law BEFORE = 1 }
+		te_enact_law_check = { AS = te_enact_law_2 BEFORE = 1 }
 	}
 }
 
@@ -39,6 +41,7 @@ te_enact_law.3 = {
 	hidden = yes
 
 	immediate = {
-		te_enact_law_repair = yes
+		te_enact_law_repair = { AS = te_enact_law }
+		te_enact_law_repair = { AS = te_enact_law_2 }
 	}
 }

@@ -1974,6 +1974,21 @@ sr_site_seize = {
 			subtract = local_var:sr_cb_toll
 		}
 	}
+	# An ally's colony freed: only the toll is spent, and the rest stay aboard, so
+	# they never go on the holder's books (#2022). It has its militia, and lands
+	# marines of its own.
+	if = {
+		limit = {
+			NOT = { has_global_variable = sr_site_free_$KEY$ }
+			has_global_variable = sr_site_occupier_$KEY$
+			global_var:sr_site_holder_$KEY$ ?= {
+				NOT = { this = prev }
+				NOT = { has_war_with = prev }
+			}
+		}
+		set_local_variable = { name = sr_cb_pay value = local_var:sr_cb_toll }
+		set_local_variable = { name = sr_cb_landed value = 0 }
+	}
 	set_local_variable = {
 		name = sr_pers_lost
 		value = {
@@ -2044,13 +2059,21 @@ sr_site_occupy = {
 
 # THIS (the holder, or one not at war with it) frees the world KEY: the
 # occupier's garrison is gone, and dies (space forces personnel design § 5.1),
-# the liberators' marines stand there.
+# the holder's landed marines stand there; an ally's stay aboard its fleet
+# (sr_site_seize), and the colony has no garrison.
 sr_site_liberate = {
 	# As at an occupation: the garrison's battalions die, with the figure kept for .102.
 	sr_site_note_marines_dead = { KEY = $KEY$ MARINES = sr_site_shared_marines_$KEY$ NOTICE = yes }
 	sr_site_occupation_notice = { KEY = $KEY$ INDEX = $INDEX$ KIND = 3 }
 	remove_global_variable = sr_site_occupier_$KEY$
-	set_global_variable = { name = sr_site_marines_$KEY$ value = local_var:sr_cb_landed }
+	if = {
+		limit = { local_var:sr_cb_landed > 0 }
+		set_global_variable = { name = sr_site_marines_$KEY$ value = local_var:sr_cb_landed }
+	}
+	else_if = {
+		limit = { has_global_variable = sr_site_marines_$KEY$ }
+		remove_global_variable = sr_site_marines_$KEY$
+	}
 	sr_site_sync = { KEY = $KEY$ }
 	sr_sites_refresh_players = yes
 	set_global_variable = { name = sr_cb_log_world value = $INDEX$ }

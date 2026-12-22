@@ -51,8 +51,12 @@ class StockTest(unittest.TestCase):
 
     def test_the_stock_adds_to_the_laws_credibility_where_a_bank_sets_its_rate(self):
         own = block(VALUES, "te_mon_credibility_c_own")
-        self.assertIn("te_mon_is_metallic = no te_mon_is_state_banking = no te_mon_has_dial = yes "
-                      "has_variable = te_mon_cred_stock } add = var:te_mon_cred_stock min = 0", own)
+        self.assertIn("limit = { te_mon_cred_stock_counts = yes has_variable = te_mon_cred_stock } "
+                      "add = var:te_mon_cred_stock min = 0", own)
+        # In a command economy too, which has no dial: there the record is of the plan's figures (.116).
+        self.assertEqual(block(read("common/scripted_triggers/te_monetary_triggers.txt"), "te_mon_cred_stock_counts"),
+                         "te_mon_full_system = yes te_mon_is_metallic = no OR = { te_mon_is_command = yes "
+                         "AND = { te_mon_has_dial = yes te_mon_is_state_banking = no } }")
 
     def test_every_change_is_clamped(self):
         body = block(EFFECTS, "te_mon_cred_stock_change")
@@ -70,6 +74,12 @@ class StockTest(unittest.TestCase):
                       "te_mon_cred_stock_affirm }", flat)
         self.assertIn("custom_tooltip = banking_cycle_events.16.b.cred_tt te_mon_cred_stock_change = { ADD = "
                       "te_mon_cred_stock_override }", flat)
+        # The planned and cooperative debates too, under their own words, where the record counts.
+        for event in ("116", "166"):
+            for option, value in (("a", "affirm"), ("b", "override")):
+                self.assertIn("limit = { te_mon_cred_stock_counts = yes } custom_tooltip = "
+                              f"banking_cycle_events.{event}.{option}.cred_tt te_mon_cred_stock_change = {{ ADD = "
+                              f"te_mon_cred_stock_{value} }}", flat)
         settle = block(read("common/scripted_effects/te_monetary_effects.txt"), "te_monetary_settle_mandate_change")
         self.assertIn("te_mon_cred_stock_change = { ADD = te_mon_cred_stock_loosen_cost }", settle)
         self.assertEqual(block(VALUES, "te_mon_cred_stock_loosen_cost"),

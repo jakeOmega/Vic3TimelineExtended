@@ -4040,23 +4040,23 @@ extra_law_events.36 = {
 		# Revert the specific radical law to a moderate alternative
 		if = {
 			limit = { var:radical_law_backlash_type = 1 }
-			te_enact_law_checked = { LAW = law_type:law_traditional_family_structure }
+			te_enact_law_checked = { LAW = law_type:law_traditional_family_structure AS = te_enact_law }
 		}
 		if = {
 			limit = { var:radical_law_backlash_type = 2 }
-			te_enact_law_checked = { LAW = law_type:law_freedom_of_conscience }
+			te_enact_law_checked = { LAW = law_type:law_freedom_of_conscience AS = te_enact_law }
 		}
 		if = {
 			limit = { var:radical_law_backlash_type = 3 }
-			te_enact_law_checked = { LAW = law_type:law_interventionism }
+			te_enact_law_checked = { LAW = law_type:law_interventionism AS = te_enact_law }
 		}
 		if = {
 			limit = { var:radical_law_backlash_type = 4 }
-			te_enact_law_checked = { LAW = law_type:law_interventionism }
+			te_enact_law_checked = { LAW = law_type:law_interventionism AS = te_enact_law }
 		}
 		if = {
 			limit = { var:radical_law_backlash_type = 5 }
-			te_enact_law_checked = { LAW = law_type:law_homesteading }
+			te_enact_law_checked = { LAW = law_type:law_homesteading AS = te_enact_law }
 		}
 		add_modifier = {
 			name = radical_law_retreat

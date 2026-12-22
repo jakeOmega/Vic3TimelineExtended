@@ -1,0 +1,24 @@
+﻿# The mod's AI defines that must win over another mod's. Per define the later file's value holds (which is how
+# extra_defines.txt overrides vanilla's 00_ai.txt), and files are read in name order, so this one is named to sort
+# last. Kuromi's AI (Workshop 3227982912; its kai_ai.txt, which sorts after extra_defines.txt) sets all three on the
+# premise that a failed switch "can be switched back with relatively little harm" (#1821). Under this mod's
+# retooling that doesn't hold. Every other AI define stays in extra_defines.txt, and follows that mod where both set it.
+
+# AI production-method hysteresis. Vanilla tunes these for free switching
+# (RETOOLING_WEEKS = 0, empty pm_retooling). Here, where the setting charges
+# it, a switch costs five years of retooling (script puts te_pm_retooling on
+# the building), +1,000% construction input falling to nothing: 1,300 construction
+# for each 1 construction a week of maintenance, £195,000 per level of a port,
+# railway or power plant at base price. Spread over five years (a downgrade,
+# usually a price swing) that is a 23-150% better AI score per level for those
+# buildings; over twenty years (an upgrade), 6-38%. 0.6 and 0.9 ask for 67% and
+# 11%. Arithmetic and observer-game evidence: docs/systems/mod_systems/construction.md
+# § Construction as a Market Good, "AI production-method switching".
+# Only AI choices read these; players are untouched.
+NAI = {
+	PRODUCTION_METHOD_STICKINESS_UPGRADE = 0.9		# vanilla 0.95. Score of non-current method is multiplied by this when it produces more goods base value in total
+	PRODUCTION_METHOD_STICKINESS_DOWNGRADE = 0.6	# vanilla 0.75. Score of non-current method is multiplied by this when it produces less (or equal) goods base value in total
+	# Vanilla's own figure, restated only so that another mod's doesn't stand (Kuromi's AI has 0.95): a method whose
+	# inputs the market can't supply still scores a hundredth.
+	PRODUCTION_METHOD_INCREASE_OUTPUT_PENALTY_FACTOR = 0.01	# vanilla 0.01
+}

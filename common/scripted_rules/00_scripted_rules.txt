@@ -232,6 +232,13 @@ can_sign_treaty_with = {
 	}
 	root = {
 		NOT = { is_diplomatic_play_enemy_of = scope:other_country }
+		# TE: no treaties for a year after an exposed operation's target expels
+		# the diplomats (covert_expel_diplomats, #802).
+		custom_tooltip = {
+			text = te_expelled_diplomats_treaty_tt
+			NOT = { var:te_expelled_diplomats_of ?= scope:other_country }
+			scope:other_country = { NOT = { var:te_expelled_diplomats_of ?= root } }
+		}
 	}
 }
 
