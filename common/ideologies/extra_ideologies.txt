@@ -1633,6 +1633,8 @@ ideology_custom_religion_traditionalist_society = {
 		law_closed_borders = approve
 		law_guest_workers = disapprove
 		law_selective_immigration = neutral
+		law_border_inspection = neutral
+		law_national_quotas = approve
 	}
 
 	lawgroup_bodily_autonomy = {
@@ -1743,6 +1745,8 @@ ideology_custom_religion_inclusive_society = {
 		law_closed_borders = strongly_disapprove
 		law_guest_workers = neutral
 		law_selective_immigration = approve
+		law_border_inspection = approve
+		law_national_quotas = disapprove
 	}
 
 	lawgroup_bodily_autonomy = {
@@ -1853,6 +1857,8 @@ ideology_custom_religion_totalitarian_society = {
 		law_closed_borders = approve
 		law_guest_workers = disapprove
 		law_selective_immigration = neutral
+		law_border_inspection = neutral
+		law_national_quotas = approve
 	}
 
 	lawgroup_bodily_autonomy = {
@@ -1963,6 +1969,8 @@ ideology_custom_religion_meritocratic_society = {
 		law_closed_borders = disapprove
 		law_guest_workers = neutral
 		law_selective_immigration = strongly_approve
+		law_border_inspection = approve
+		law_national_quotas = neutral
 	}
 
 	lawgroup_bodily_autonomy = {
@@ -2073,6 +2081,8 @@ ideology_custom_religion_imperial_cult_society = {
 		law_closed_borders = disapprove
 		law_guest_workers = neutral
 		law_selective_immigration = neutral
+		law_border_inspection = approve
+		law_national_quotas = neutral
 	}
 
 	lawgroup_bodily_autonomy = {
@@ -2183,6 +2193,8 @@ ideology_custom_religion_theocratic_society = {
 		law_closed_borders = strongly_approve
 		law_guest_workers = strongly_disapprove
 		law_selective_immigration = disapprove
+		law_border_inspection = neutral
+		law_national_quotas = approve
 	}
 
 	lawgroup_judiciary = {

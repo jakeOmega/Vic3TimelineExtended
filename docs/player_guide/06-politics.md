@@ -1,6 +1,6 @@
 # Government, laws and characters
 
-The mod adds 166 laws, most of them in 39 new law groups, with the institutions,
+The mod adds 170 laws, most of them in 39 new law groups, with the institutions,
 amendments, government types, ideologies, parties and movements that go with
 them. The new law groups exist from 1836: every country starts with a law in
 each, and most of the others unlock with technology. The chapter also covers
@@ -13,7 +13,7 @@ default) and State Collapse, which has no rule.
 
 The new law groups sit beside the base game's in the laws panel. Sixteen of them
 are ministries, covered in [Ministries](#ministries). The other twenty-three are
-grouped here by theme, and fifteen further laws join base-game law groups.
+grouped here by theme, and nineteen further laws join base-game law groups.
 
 Many laws need another law in force, and some can't stand beside one. Anarchy
 needs Cooperative Ownership, for example, and Cooperative Ownership needs a
@@ -365,8 +365,10 @@ far this year and what moves it.
 | Algorithmic Governance | Distribution of Power | Artificial General Intelligence | Machines hold supreme authority and run the administration too. |
 | Liquid Democracy | Distribution of Power | Liquid Democracy | Everyone votes on every question or lends the vote to someone they trust, and can take it back at any time. A voting law with Universal Suffrage's franchise: ideological incoherence costs less legitimacy and enacted laws stir their opponents less, but laws pass more slowly. With Neural Lace you also gain the Continuous Vote, checked once a year: more enactment success and fewer radicals from movements, but the groups in government draw less support. Women's Suffrage, Elected Bureaucrats, the campaign finance laws and the Tradition of Free Elections work with it as with any voting law; First Past the Post and the voting-age amendments don't. |
 | Neocolonialism | Colonization | Decolonization | See [Colonial empires and decolonization](12-decolonization.md). |
-| Guest Workers | Migration | Keynesian Economics | Open to every culture: 25% more mass migration attraction and 10% more migration pull; −25% assimilation. Arrivals are less skilled and few bring families; see [Demographics](08-states.md#demographics) |
-| Selective Immigration | Migration | Civil Rights Movement | Open to every culture, but 40% less mass migration attraction and 5% more institution bureaucracy cost. Takes the best trained of the world's migrants; see [Demographics](08-states.md#demographics) |
+| Border Inspection | Migration | From the start | A pop needs 40 acceptance to move in, against 60 under Migration Controls. 10% less mass migration attraction |
+| National Quotas | Migration | Identification Documents | A pop needs 80 acceptance to move in. 50% less mass migration attraction and 20% more resistance to foreign leverage |
+| Guest Workers | Migration | Keynesian Economics | A pop needs 40 acceptance to move in. 25% more mass migration attraction and 10% more migration pull; −25% assimilation. Arrivals are less skilled and few bring families; see [Demographics](08-states.md#demographics) |
+| Selective Immigration | Migration | Civil Rights Movement | A pop needs 50 acceptance to move in. 40% less mass migration attraction and 5% more institution bureaucracy cost. Takes the best trained of the world's migrants; see [Demographics](08-states.md#demographics) |
 | Private Policing | Policing | Computer Networks, with Laissez-Faire or Interventionism | Licensed private firms do most police work for whoever pays them; see [Who polices](#who-polices). |
 | Private Military Contractors | Army Model | Guided Missiles | Deniable force: 20% less infamy, faster infamy decay, fewer radicals from conquest and +0.25 war support a month, but casualties cost 30% more war support; −10% authority, 30% less conscription, 20% costlier military goods and −10% unit offense and defense. |
 | Littoral Defense | Navy Model | Naval Convoy Defense | A coastal navy: ships operate only half as far from port, torpedo craft build faster and capital ships slower, navy goods cost 20% less, and Naval Fortifications get two more levels and resist invasion better. Coastal countries only. |
@@ -732,14 +734,6 @@ funded below its cap, or missing once you have researched the Environmental
 Movement technology. The Anti-War Movement does the same over the foreign
 affairs, international aid and refugee ministries (see [New political
 movements](#new-political-movements)).
-
-The mod also adds one institution that isn't a ministry: the base game's
-Migration Controls law now sets up a Migration Controls institution in place of
-its flat restriction. Each level raises migration restrictiveness, the
-acceptance a pop needs to move to your country, by 10, so six levels match the
-base law. Each level also cuts mass migration attraction by 10% and adds 5%
-resistance to foreign leverage. The institution costs a tenth of the usual
-bureaucracy, and countries that start with the law begin at level 6.
 
 ## Amendments to the mod's laws
 

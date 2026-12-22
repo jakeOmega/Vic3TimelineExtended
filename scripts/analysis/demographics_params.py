@@ -1016,6 +1016,15 @@ CRISIS_TURMOIL_MIN = 0.15         # turmoil below it makes no refugees (vanilla'
 CRISIS_OCCUPIED = 0.3             # at war, x the share of the country the enemy holds
 CRISIS_FAMINE = 0.6               # a famine in the state, or CRISIS_SEVERE_MIN of its people severely starving
 CRISIS_SEVERE_MIN = 0.05
+# Flight across borders (Full only; te_demog_refuge_effects.txt; 2026-12-22). In 16 of the owner's saves the engine sent
+# practically nobody abroad from starving, occupied or restless states, so a state in serious trouble sends its own.
+FLIGHT_RATE = 0.02                # x trouble: the share of a state's people who flee abroad a year (owner, 2026-12-22)
+FLIGHT_TROUBLE_MIN = 0.25         # trouble below it sends nobody; a state or country at it takes nobody in
+FLIGHT_NEAR_SHARE = 2 / 3         # of them to neighboring countries first; whoever finds no room goes on farther
+FLIGHT_ROOM = 0.02                # a country's yearly room for them, of its people, x its Refugee Intake
+FLIGHT_GROUP_MIN = 500            # a culture's group to one host: fewer stay where they are
+FLIGHT_POP_MIN = 100              # one pop's move, so a flight makes few small pops
+FLIGHT_BAR_LEVEL = 5              # acceptance a Ministry of Refugee Affairs level takes off what a refugee needs
 # ---- The residual's booking keeps the structure plausible (migrant booking, 2026-10-12) ---------------------------
 # docs/testing/demographics-migrant-booking-2026-10-12.md. The residual is the engine's own migration (its per-state
 # weekly statistics agree with it, in starving states too), and the engine moves whole pops, which have no age or sex:

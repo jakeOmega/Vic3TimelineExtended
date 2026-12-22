@@ -669,6 +669,21 @@ te_demog_mig_rate_sgui = {
 	is_valid = { always = no }
 	effect = { }
 }
+# Refugees left or came across the country's borders at its last census (te_demog_refuge_effects.txt).
+te_demog_refugees_sgui = {
+	scope = country
+	is_shown = {
+		has_variable = te_dg_rf_out
+		has_variable = te_dg_rf_in
+		OR = {
+			var:te_dg_rf_out > 0
+			var:te_dg_rf_in > 0
+		}
+	}
+	ai_is_valid = { always = no }
+	is_valid = { always = no }
+	effect = { }
+}
 te_demog_state_mig_rate_sgui = {
 	scope = state
 	is_shown = { has_variable = te_dg_mig_rate }
