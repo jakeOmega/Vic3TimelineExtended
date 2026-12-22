@@ -175,6 +175,32 @@ gm_com_target_levels = {
 	}
 }
 
+# The AI's weeks to finish an offered opportunity in a market game: the government
+# queue ahead of it and the target's levels, at what the government can pay for a
+# week (te_construction_market_ai_affordable_purchase). gm_com_ai_declines sets it
+# against the time the opportunity gives.
+gm_com_ai_build_weeks = {
+	value = te_construction_market_government_queue_points
+	add = {
+		value = gm_com_target_levels
+		multiply = construction_cost_grand_monument
+	}
+	divide = {
+		value = 0
+		if = {
+			limit = { has_variable = te_construction_market_price_stabilizer }
+			value = te_construction_market_ai_affordable_purchase
+		}
+		min = 0.01
+	}
+}
+
+gm_com_time_weeks = {
+	value = gm_com_time_months
+	multiply = 52
+	divide = 12
+}
+
 # What Raise It costs in construction: the missing levels at a level's price.
 gm_disp_com_raise_cost = {
 	value = gm_com_levels_to_go

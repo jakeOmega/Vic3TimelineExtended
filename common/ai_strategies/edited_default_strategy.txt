@@ -178,8 +178,132 @@
 
 	# How much construction output should the AI aim for
 	# Using this value in other strategies will function additively
+	# The mod's (#1771): 0 in a market game, where the AI builds no Construction Site and script buys its construction
+	# (te_construction_market_ai_purchase_target). In a direct game the site is the Construction Sector and the engine
+	# plans it from this target, so vanilla's formula is restated whole (1.15.3), since an injected script value
+	# replaces vanilla's. Until 2026-12-22 the target was 0 there too, which made every site excess: a likely reason
+	# AI countries downsized them all (TE_SELF_CHECK direct_ai_sites_kept). test_ai_construction_target.py.
 	wanted_construction_output = {
-		value = 0
+		# Vanilla's 2 to 10 for the base game's free construction, by its Base Construction Capacity rule. A direct
+		# game gives every country a flat 10 (te_direct_construction_base_modifier).
+		value = 10
+
+		add = {
+			value = investment_pool_income
+			subtract = 7500 # So small nations don't overshoot early on
+			divide = 750 # 1 construction output per this much into the investment pool
+			min = 0
+		}
+
+		add = {
+			value = fixed_income
+
+			divide = 5000 # 1 construction output per this much income
+
+			min = 0
+			max = 200 # Above a certain point more government income isn't going to lead to more AI government construction
+		}
+
+		add = {
+			value = total_population
+
+			divide = 2000000 # 1 construction output per this much population
+			max = 100
+		}
+
+		# Kickstart private investors If above this population value
+		if = {
+			limit = {
+				total_population >= 2000000
+			}
+			add = 10
+		}
+
+		# Add a baseline for high rank
+		if = {
+			limit = { country_rank >= rank_value:great_power }
+			add = 75
+		}
+		else_if = {
+			limit = {
+				country_rank >= rank_value:major_power
+			}
+			add = 50
+		}
+		else_if = {
+			limit = {
+				country_rank >= rank_value:unrecognized_major_power
+			}
+			add = 25
+		}
+
+		# If trying to industrialize
+		if = {
+			limit = {
+				OR = {
+					has_strategy = ai_strategy_resource_expansion
+					has_strategy = ai_strategy_industrial_expansion
+				}
+			}
+			multiply = 1.25
+		}
+
+		# If has Grunderzeit
+		if = {
+			limit = {
+				has_journal_entry = je_grunderzeit
+			}
+			multiply = 1.5
+		}
+
+		# If has a Five-Year Plan
+		if = {
+			limit = {
+				has_journal_entry = je_five_year_plan
+			}
+			multiply = 1.5
+		}
+
+		if = {
+			limit = {
+				OR = {
+					has_journal_entry = je_meiji_restoration
+					has_journal_entry = je_meiji_main
+				}
+			}
+			multiply = 2.0
+		}
+
+		if = {
+			limit = { has_law_or_variant = law_type:law_traditionalism }
+			multiply = 0.5
+		}
+
+		if = {
+			limit = { has_strategy = ai_strategy_maintain_mandate_of_heaven }
+			multiply = 0.1
+		}
+
+		# Multiply final value by diplomatic pact expenses ratio - countries paying a lot to pacts have lower spending ambitions
+		multiply = {
+			value = 1
+			subtract = diplomatic_pact_expense_ratio
+		}
+
+		if = { # Ensure that countries where construction sectors would be extremely volatile do not construct them
+			limit = {
+				total_population <= 250000
+			}
+			multiply = 0
+		}
+
+		min = 0
+
+		# A market game: no target (see above).
+		if = {
+			limit = { te_free_market_construction_on = yes }
+			multiply = 0
+		}
 	}
 
 	# Set the weights for combat unit groups, this determines the ratio that the AI aims to have of each, and thus what unit types it adds to formations
