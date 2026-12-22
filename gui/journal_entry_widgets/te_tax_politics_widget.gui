@@ -840,7 +840,7 @@ types te_tax_politics_widget_types
 	### a few months, a conflicting one only dropped.
 	type te_tax_pending_section = flowcontainer {
 		direction = vertical
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
 		spacing = 2
 		visible = "[Or( GetScriptedGui('te_tax_show_package_a_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), GetScriptedGui('te_tax_show_package_b_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ) )]"
@@ -1193,7 +1193,7 @@ types te_tax_politics_widget_types
 	### the history.
 	type te_tax_obligations_section = flowcontainer {
 		direction = vertical
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
 		spacing = 2
 		visible = "[And( Country.IsLocalPlayer, GetScriptedGui('te_tax_show_obligations_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ) )]"

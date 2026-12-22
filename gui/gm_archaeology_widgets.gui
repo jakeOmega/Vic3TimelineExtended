@@ -195,7 +195,7 @@ types gm_archaeology_widget_types
 	### Monuments Work's Archaeology.
 	type te_gm_sec_archaeology = flowcontainer {
 		direction = vertical
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
 		spacing = 4
 		visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('gm_arch_disp_shown'), '(CFixedPoint)1' )]"

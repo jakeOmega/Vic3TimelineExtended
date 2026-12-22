@@ -546,7 +546,7 @@ types nuclear_program_widget_types
 	### the last use in war, and its chart (nuclear_taboo_values.txt).
 	type te_nuclear_sec_taboo = flowcontainer {
 		direction = vertical
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
 		spacing = 2
 		visible = "[GetScriptedGui('nd_taboo_exists_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"
@@ -786,7 +786,7 @@ types nuclear_program_widget_types
 	### the two combine is in How Nuclear Weapons Work.
 	type te_nuclear_sec_delivery = flowcontainer {
 		direction = vertical
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
 		spacing = 2
 		using = te_own_country_only
@@ -859,7 +859,7 @@ types nuclear_program_widget_types
 	### reads a store the first ranking has not made yet.
 	type te_nuclear_sec_powers = flowcontainer {
 		direction = vertical
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
 		spacing = 2
 		visible = "[And( GetScriptedGui('nd_taboo_exists_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), GetScriptedGui('nd_powers_listed_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ) )]"
