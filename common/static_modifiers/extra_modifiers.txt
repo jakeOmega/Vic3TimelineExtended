@@ -9183,3 +9183,16 @@ ch_sponsor_orgs_influence = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
 	country_influence_cost_add = 50
 }
+
+# Luminaries (docs/systems/mod_systems/luminaries.md): one scientist's worth and
+# one artist's, laid with a multiplier of how many live here each month
+# (te_lum_bonus, te_lum_effects.txt).
+te_lum_scientists = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+	country_tech_research_speed_mult = 0.05
+}
+
+te_lum_artists = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	building_group_bg_arts_throughput_add = 0.05
+}

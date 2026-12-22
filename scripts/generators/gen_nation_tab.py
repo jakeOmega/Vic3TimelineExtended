@@ -170,6 +170,8 @@ SECTIONS = {
         "sr_resort_room_*",
         # The Mind Upload Nexus's research at its hosted minds (the Demographics rule's uploaded minds, under Full)
         "te_demog_um_research",
+        # The scientists and artists who live here (te_lum_bonus)
+        "te_lum_scientists", "te_lum_artists",
     ),
     "international": (
         # The sanctions a country enforces (the conventions, the regime terms, embargoes, the sanctions
@@ -503,6 +505,8 @@ SOURCE_GROUPS = {
     # A dynasty's continuity
     "inheritance": ("inh_*",),
     "tax_relief": ("te_tax_relief_*",),
+    # The scientists and artists who live here (te_lum_bonus)
+    "luminaries": ("te_lum_*",),
     # The tax code's interest-group views, all eight groups' in one: each group's
     # four bands read the same ("Opposes the Tax Code"), and a list matches the
     # text, so a band split across two groups would show under the wrong flag
@@ -644,6 +648,7 @@ STATUS_ROWS = {
 
 # Types the tab's modifiers carry that get no row, each with what shows them.
 NOT_A_ROW = {
+    "building_group_bg_arts_throughput_add": "the artists who live here; the Luminaries section's Artists cell gives it",
     "country_aristocrats_pol_str_mult": "row: Wealth Concentration (Great Family Fortunes, Dispersed Wealth)",
     "country_capitalists_pol_str_mult": "row: Wealth Concentration (Great Family Fortunes)",
     "country_construction_goods_cost_mult": "row: Construction Cost",

@@ -462,6 +462,19 @@ te_nation_src_tax_relief_count = {
 	}
 }
 
+# Used by: the monthly pulse, for te_nation_src_luminaries
+te_nation_src_luminaries_count = {
+	value = 0
+	if = {
+		limit = { has_modifier = te_lum_artists }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_lum_scientists }
+		add = 1
+	}
+}
+
 # Used by: the monthly pulse, for te_nation_src_tax_views
 te_nation_src_tax_views_count = {
 	value = 0
@@ -900,7 +913,7 @@ te_nation_src_treaty_aid_count = {
 te_nation_list_governance_count = {
 	value = 0
 	if = {
-		limit = { has_variable = te_nation_src_set_efef7e8e }
+		limit = { has_variable = te_nation_src_set_11805cfe }
 		if = {
 			limit = { var:te_nation_src_governance > 0 }
 			add = te_nation_src_governance_count
@@ -916,7 +929,7 @@ te_nation_list_governance_count = {
 te_nation_list_society_count = {
 	value = 0
 	if = {
-		limit = { has_variable = te_nation_src_set_efef7e8e }
+		limit = { has_variable = te_nation_src_set_11805cfe }
 		if = {
 			limit = { var:te_nation_src_living_standards > 0 }
 			add = te_nation_src_living_standards_count
@@ -967,7 +980,7 @@ te_nation_list_society_count = {
 te_nation_list_economy_count = {
 	value = 0
 	if = {
-		limit = { has_variable = te_nation_src_set_efef7e8e }
+		limit = { has_variable = te_nation_src_set_11805cfe }
 		if = {
 			limit = { var:te_nation_src_construction > 0 }
 			add = te_nation_src_construction_count
@@ -1011,7 +1024,11 @@ te_nation_list_economy_count = {
 te_nation_list_science_and_space_count = {
 	value = 0
 	if = {
-		limit = { has_variable = te_nation_src_set_efef7e8e }
+		limit = { has_variable = te_nation_src_set_11805cfe }
+		if = {
+			limit = { var:te_nation_src_luminaries > 0 }
+			add = te_nation_src_luminaries_count
+		}
 		if = {
 			limit = { var:te_nation_src_transhumanism > 0 }
 			if = {
@@ -1034,7 +1051,7 @@ te_nation_list_science_and_space_count = {
 te_nation_list_international_count = {
 	value = 0
 	if = {
-		limit = { has_variable = te_nation_src_set_efef7e8e }
+		limit = { has_variable = te_nation_src_set_11805cfe }
 		if = {
 			limit = { var:te_nation_src_nuclear_order > 0 }
 			add = te_nation_src_nuclear_order_count
@@ -3990,6 +4007,10 @@ te_nation_types_science_and_space_count = {
 		add = 1
 	}
 	if = {
+		limit = { has_modifier = te_lum_scientists }
+		add = 1
+	}
+	if = {
 		limit = { has_modifier = te_orbital_debris }
 		add = 1
 	}
@@ -4103,6 +4124,10 @@ te_nation_group_research_count = {
 		add = 1
 	}
 	if = {
+		limit = { has_modifier = te_lum_scientists }
+		add = 1
+	}
+	if = {
 		limit = { has_modifier = te_ta_innovation_given }
 		add = 1
 	}
@@ -4189,6 +4214,10 @@ te_nation_type_country_tech_research_speed_mult_count = {
 	}
 	if = {
 		limit = { has_modifier = te_demog_um_research }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_lum_scientists }
 		add = 1
 	}
 }

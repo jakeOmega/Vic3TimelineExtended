@@ -964,6 +964,8 @@ class TabLayoutTest(unittest.TestCase):
         sections = [f"te_nation_section_{s}" for s in gen.SECTIONS]
         # GDP by Good follows the Economy: a section with no modifiers, so none of the registry's (test_gdp_goods.py).
         sections.insert(sections.index("te_nation_section_economy") + 1, "te_nation_section_gdp")
+        # Luminaries, a system's own section (te_luminaries.gui, test_luminaries.py).
+        sections.insert(sections.index("te_nation_section_governance") + 1, "te_nation_section_luminaries")
         self.assertEqual(order, ["te_nation_overview_panel"] + sections
                          + ["te_nation_sources_panel", "te_nation_all_panel"])
         self.assertNotIn("te_nation_how_panel", self.gui)
@@ -986,15 +988,15 @@ class TabLayoutTest(unittest.TestCase):
         # balanced by height, in the tab's order (2026-11-24: 740, 800, 840 in a great power's 2032); GDP by Good
         # (2026-12-02) follows the Economy, so it ends column 2 in the tab's order
         self.assertEqual(columns, [
-            ["te_nation_overview_panel", "te_nation_section_governance"],
+            ["te_nation_overview_panel", "te_nation_section_governance", "te_nation_section_luminaries"],
             ["te_nation_section_society", "te_nation_section_economy", "te_nation_section_gdp"],
             column_3])
         # Full screen each heading is its column's 520, not the side panel's 554
         # (te_nation_header's te_nation_header_size), so two columns' headings
         # stand 30 apart instead of meeting across the gutter.
         wide = _type_body(self.gui, "te_nation_wide_sections")
-        headed = [s for s in sum(columns, []) if "te_nation_header = {" in _type_body(self.gui, s)]
-        self.assertEqual(len(headed), 6)
+        headed = [s for s in sum(columns, []) if "te_nation_header = {" in _type_body(self.gui + _read(ROOT / "gui" / "te_luminaries.gui"), s)]
+        self.assertEqual(len(headed), 7)
         for section in headed:
             with self.subTest(section=section):
                 self.assertRegex(wide, rf'{section} = \{{\s*blockoverride "te_nation_header_size" \{{\s*'
@@ -1372,10 +1374,13 @@ class TabLayoutTest(unittest.TestCase):
 class ForeignViewTest(unittest.TestCase):
     """Another country's Nation tab, in National Info (spec
     2026-11-02-charts-help-national-info § 6.4: Nation shows another country
-    everything; its Hidden column is empty). test_te_system_tab_bodies.py's
+    everything; its Hidden column is empty), except Luminaries' controls and
+    its advice on keeping one, which are the player's (GUARDED). test_te_system_tab_bodies.py's
     BindingTest holds its reads to the shown Country and GuardTest its
     controls to te_own_country_only; this holds the tab to having nothing to
     hide and nothing that acts."""
+
+    GUARDED = {"te_lum_card", "te_nation_section_luminaries", "te_lum_view_button"}
 
     def test_nothing_is_hidden_and_nothing_acts(self):
         from gui_test_helpers import CONTROL, GUARD, mod_types, type_closure
@@ -1384,7 +1389,8 @@ class ForeignViewTest(unittest.TestCase):
         types = mod_types()
         closure = type_closure({tab.wide}, types)
         self.assertGreater(len(closure), 15)
-        for name in sorted(closure):
+        self.assertLessEqual(self.GUARDED, closure)
+        for name in sorted(closure - self.GUARDED):
             body = types[name].body
             with self.subTest(type=name):
                 self.assertNotIn(GUARD, body, "nothing on the Nation tab is private (spec § 6.4)")

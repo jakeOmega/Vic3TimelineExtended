@@ -651,3 +651,7 @@ concept_ch_soft_power = {}
 concept_ch_institute = {}
 concept_ch_benchmark_power = {}
 concept_ch_world_event = {}
+
+# Luminaries (docs/systems/mod_systems/luminaries.md)
+concept_te_luminary = {}
+concept_te_lum_appeal = {}
