@@ -86,7 +86,10 @@ class TestNames(unittest.TestCase):
         text = EFFECTS.read_text(encoding="utf-8-sig")
         uses = [ln.strip() for ln in text.splitlines() if "te_demog_year" in ln and "debug_log" not in ln]
         self.assertEqual(uses, ["var:te_dg_sk_year < te_demog_year",
-                                "set_variable = { name = te_dg_sk_year value = te_demog_year }"])
+                                "set_variable = { name = te_dg_sk_year value = te_demog_year }",
+                                "var:te_dg_sk_pool_year < te_demog_year",
+                                "set_variable = { name = te_dg_sk_pool_year value = te_demog_year }",
+                                "set_variable = { name = te_dg_sk_pool_year value = te_demog_year }"])
 
 
 class TestPopTypeOverrides(unittest.TestCase):
@@ -204,6 +207,24 @@ class TestSkills(unittest.TestCase):
         for call in ("te_demog_sk_store_area", "te_demog_sk_country_area"):
             self.assertEqual(sorted(re.findall(rf"{call} = \{{ A = (\w+) \}}", self.text)), sorted(SKILLS), call)
 
+    def test_the_pool_reads_every_weight(self):
+        """A profession missing from a skill's call would draw no training to its jobs."""
+        for a in SKILLS:
+            want = sorted(p for p, w in _weights(self.k).items() if a in w)
+            calls = re.findall(r"te_demog_sk_pool_add = \{ P = (\w+) A = (\w+) \}", _body(self.text, f"te_demog_sk_pool_call_{a}"))
+            self.assertEqual(sorted(calls), [(p, a) for p in want], a)
+        self.assertEqual(sorted(re.findall(r"te_demog_sk_pool_area = \{ A = (\w+) \}", self.text)), sorted(SKILLS))
+        country = _body(self.text, "te_demog_sk_country")
+        self.assertLess(country.index("te_demog_sk_pool = yes"), country.index("te_demog_sk_country_prof"))
+
+    def test_the_tooltips_show_the_pools_move(self):
+        loc = (ROOT / "localization" / "english" / "te_miscellaneous_l_english.yml").read_text(encoding="utf-8-sig")
+        for a in SKILLS:
+            line = re.search(rf"(?m)^ te_demog_st_sk_atl_{a}:0 .*$", loc).group(0)
+            self.assertIn(f"Var('te_dg_skp_{a}')", line)
+        self.assertEqual(self.k["te_demog_k_sk_pool"], 0.01)   # the Help page and the guide say 1%
+        self.assertIn("every state puts 1% of its skills into a national pool", loc)
+
     def test_every_feature_is_zeroed_and_summed(self):
         init, pop = _body(self.text, "te_demog_sk_walk_init"), _body(self.text, "te_demog_sk_walk_pop")
         for f in FEATURES:
@@ -299,6 +320,16 @@ def step(s, t, entry, mig=0.0, country=0.0, adult=0.02):
     return s + (country - s) * mig
 
 
+def pool(states, rate=None):
+    """One skill's national pool over (skill, workforce, skill the jobs call for) states, as te_demog_sk_pool_area."""
+    rate = _constants()["te_demog_k_sk_pool"] if rate is None else rate
+    called = sum(d for _, _, d in states)
+    if called < 1:
+        return [s for s, _, _ in states]
+    per = sum(s * n for s, n, _ in states) / called
+    return [s + rate * (d * per / n - s) for s, n, d in states]
+
+
 def trained(skills, p, rise=0.0, k=None):
     k = k or _constants()
     return min(1, sum(w * skills[a] for a, w in _weights(k)[p].items()) / max(k[f"te_demog_k_sk_l_{p}"] * (1 + rise), 0.1))
@@ -338,6 +369,16 @@ class TestModel(unittest.TestCase):
         self.assertGreater(q["clerks"], q["academics"])
         self.assertGreater(q["academics"], q["engineers"])
         self.assertGreater(q["engineers"], q["capitalists"])
+
+    def test_the_pool_moves_skill_and_makes_none(self):
+        states = [(0.8, 1000.0, 900.0), (0.8, 3000.0, 300.0), (0.3, 2000.0, 0.0)]
+        after = pool(states)
+        self.assertAlmostEqual(sum(s * n for s, (_, n, _) in zip(after, states)), sum(s * n for s, n, _ in states))
+        self.assertGreater(after[0], 0.8)
+        self.assertLess(after[1], 0.8)
+        self.assertAlmostEqual(after[2], 0.3 * 0.99)     # no jobs that use it: gives its 1%, gets nothing
+        self.assertEqual(pool([(0.5, 100.0, 40.0)]), [0.5])     # one state keeps what it has
+        self.assertEqual(pool([(0.5, 100.0, 0.0), (0.2, 50.0, 0.0)]), [0.5, 0.2])
 
     def test_a_raised_level_leaves_fewer_trained(self):
         s = targets(self.LITERATE)
