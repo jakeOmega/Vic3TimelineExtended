@@ -21292,8 +21292,8 @@
   "ko": "이 핵 위기는 끝났습니다."
  },
  "nd_alert_exchange_live": {
-  "en": "A nuclear exchange is open between us and [GetPlayer.MakeScope.Var('nd_exchange_opponent').GetCountry.GetName], though we are at peace, and either side may answer with nuclear weapons while it lasts. After seven days with no launch, both governments decide whether to stand down. If both do, the exchange ends in a five-year truce. If either refuses, a conventional war follows.",
-  "ko": "평시이지만 우리와 [GetPlayer.MakeScope.Var('nd_exchange_opponent').GetCountry.GetName] 사이에 핵 공방이 열려 있으며, 지속되는 동안 어느 쪽이든 핵무기로 대응할 수 있습니다. 7일 동안 발사가 없으면 양국 정부가 물러설지 결정합니다. 양측 모두 물러서면 핵 공방은 5년 휴전으로 끝납니다. 어느 한쪽이 거부하면 재래식 전쟁이 이어집니다."
+  "en": "A nuclear exchange is open between us and [GetPlayer.MakeScope.Var('nd_exchange_opponent').GetCountry.GetName], though we are at peace, and either side may answer with nuclear weapons while it lasts. After seven days with no launch, the government that launched first makes an offer and the other answers it. If both stand down, the exchange ends in a five-year truce. If either refuses, a conventional war follows.",
+  "ko": "평시이지만 우리와 [GetPlayer.MakeScope.Var('nd_exchange_opponent').GetCountry.GetName] 사이에 핵 공방이 열려 있으며, 지속되는 동안 어느 쪽이든 핵무기로 대응할 수 있습니다. 7일 동안 발사가 없으면 먼저 발사한 정부가 제안하고 상대가 답합니다. 양측 모두 물러서면 핵 공방은 5년 휴전으로 끝납니다. 어느 한쪽이 거부하면 재래식 전쟁이 이어집니다."
  },
  "nd_alert_exchange_over": {
   "en": "This nuclear exchange is over.",
@@ -21906,6 +21906,10 @@
  "nd_doctrine_short_5": {
   "en": "Warfighting",
   "ko": "전쟁 수행"
+ },
+ "nd_exchange_terms_accepted": {
+  "en": "Answered for a Nuclear Strike",
+  "ko": "핵 공격에 대한 책임 이행"
  },
  "nd_focus_row_1_held": {
   "en": "Warheads: #v [Country.MakeScope.ScriptValue('nd_display_proj_share_1')|%0]#!, held at our ceiling",
@@ -23400,16 +23404,36 @@
   "ko": "우리의 교리가 시행된 지 최소 2년이 됨"
  },
  "nd_tt_exchange_accept": {
-  "en": "If both governments stand down, the nuclear exchange ends without a conventional war and a #v five-year#! truce binds us both. If either refuses, war follows. Another launch cancels these decisions and restarts the quiet period",
-  "ko": "양국 정부가 모두 물러서면 핵 공방은 재래식 전쟁 없이 끝나고 #v 5년#!간의 휴전이 양국을 구속합니다. 어느 한쪽이라도 거부하면 전쟁이 이어집니다. 다시 발사가 일어나면 이 결정들은 취소되고 잠잠한 기간이 다시 시작됩니다"
+  "en": "If both governments stand down, the nuclear exchange ends without a conventional war and a #v five-year#! truce binds us both. Another launch cancels the offer and restarts the quiet period",
+  "ko": "양국 정부가 모두 물러서면 핵 공방은 재래식 전쟁 없이 끝나고 #v 5년#!간의 휴전이 양국을 구속합니다. 다시 발사가 일어나면 제안은 취소되고 잠잠한 기간이 다시 시작됩니다"
+ },
+ "nd_tt_exchange_plain_offer": {
+  "en": "[SCOPE.sCountry('nd_exchange_offer_enemy').GetName] is asked to stand down as we do. If it accepts, the nuclear exchange ends and a #v five-year#! truce binds us both. If it refuses, war follows",
+  "ko": "우리가 물러서는 만큼 [SCOPE.sCountry('nd_exchange_offer_enemy').GetName]에도 물러서라고 요청합니다. 수락하면 핵 공방이 끝나고 #v 5년#!간의 휴전이 양국을 구속합니다. 거부하면 전쟁이 이어집니다"
  },
  "nd_tt_exchange_refuse": {
-  "en": "Once both governments have answered, a refusal starts a conventional war. Accepting on the other side cannot prevent it",
-  "ko": "양국 정부가 모두 답한 뒤 거부가 있으면 재래식 전쟁이 시작됩니다. 상대편의 수락으로는 막을 수 없습니다"
+  "en": "A conventional war starts between us and [SCOPE.sCountry('nd_exchange_offer_enemy').GetName]. Until it is under way, either side may still answer with nuclear weapons",
+  "ko": "우리와 [SCOPE.sCountry('nd_exchange_offer_enemy').GetName] 사이에 재래식 전쟁이 시작됩니다. 전쟁이 시작되기 전까지는 어느 쪽이든 핵무기로 대응할 수 있습니다"
  },
  "nd_tt_exchange_stale": {
   "en": "Another launch or the end of this exchange has withdrawn this offer. This decision has no effect",
   "ko": "다시 발사가 일어났거나 이 교전이 끝나 제안이 철회되었습니다. 이 결정은 효과가 없습니다"
+ },
+ "nd_tt_exchange_terms_offer": {
+  "en": "If [SCOPE.sCountry('nd_exchange_offer_enemy').GetName] accepts, launch authority returns to $nd_authority_1$, our prestige falls by #R 10%#!, fading over five years, and the nuclear exchange ends in a #v five-year#! truce. If it refuses, we give nothing and war follows. An AI government is much more likely to accept terms than a plain stand-down",
+  "ko": "[SCOPE.sCountry('nd_exchange_offer_enemy').GetName](이)가 수락하면 발사 권한이 $nd_authority_1$ 단계로 돌아가고, 우리 위신이 #R 10%#! 떨어졌다가 5년에 걸쳐 회복되며, 핵 공방은 #v 5년#! 휴전으로 끝납니다. 거부하면 우리는 아무것도 내주지 않으며 전쟁이 이어집니다. AI 정부는 단순한 철수 제안보다 조건이 있는 제안을 받아들일 가능성이 훨씬 높습니다"
+ },
+ "nd_tt_exchange_terms_pay": {
+  "en": "If [SCOPE.sCountry('nd_exchange_offer_enemy').GetName] accepts, we pay it reparations of @money!#v [ROOT.GetCountry.MakeScope.Var('nd_exchange_reparations').GetValue|K]#!",
+  "ko": "[SCOPE.sCountry('nd_exchange_offer_enemy').GetName](이)가 수락하면 배상금 @money!#v [ROOT.GetCountry.MakeScope.Var('nd_exchange_reparations').GetValue|K]#!(을)를 지급합니다"
+ },
+ "nd_tt_exchange_terms_receive": {
+  "en": "[SCOPE.sCountry('nd_exchange_offer_enemy').GetName] pays us reparations of @money!#v [SCOPE.sCountry('nd_exchange_offer_enemy').MakeScope.Var('nd_exchange_reparations').GetValue|K]#!, and we give up the right to open a crisis over the strike",
+  "ko": "[SCOPE.sCountry('nd_exchange_offer_enemy').GetName](이)가 우리에게 배상금 @money!#v [SCOPE.sCountry('nd_exchange_offer_enemy').MakeScope.Var('nd_exchange_reparations').GetValue|K]#!(을)를 지급하며, 우리는 그 공격을 두고 위기를 일으킬 권리를 포기합니다"
+ },
+ "nd_tt_exchange_terms_received": {
+  "en": "[SCOPE.sCountry('nd_exchange_offer_enemy').GetName] returns its launch authority to $nd_authority_1$ and loses prestige",
+  "ko": "[SCOPE.sCountry('nd_exchange_offer_enemy').GetName](이)가 발사 권한을 $nd_authority_1$ 단계로 되돌리고 위신을 잃습니다"
  },
  "nd_tt_exercise_continued": {
   "en": "The exercise continues for six more weeks, and so does their alarm",

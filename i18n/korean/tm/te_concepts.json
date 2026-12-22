@@ -9487,6 +9487,10 @@
   "en": "Nuclear weapons are an instrument of any war we fight.",
   "ko": "핵무기는 우리가 치르는 모든 전쟁의 도구입니다."
  },
+ "nd_exchange_terms_accepted_desc": {
+  "en": "We admitted that our nuclear launch was a mistake, and paid for it.",
+  "ko": "우리는 우리의 핵 발사가 실수였음을 인정하고 대가를 치렀습니다."
+ },
  "nd_exercise_cost": {
   "en": "Nuclear Exercises and Alerts",
   "ko": "핵 훈련 및 경계"
