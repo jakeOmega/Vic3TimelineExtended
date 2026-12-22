@@ -998,25 +998,22 @@ Crisis danger adds a separate weekly exposure to that base. At High Alert it
 adds 0.5% at danger 25–49, 3.5% at 50–74 and 8.5% at 75–100, before the same
 modifiers. A war with an enemy believed armed adds the same as danger 50–74, or
 as 75–100 when either side holds goals on the other's incorporated states, is
-losing, or has been struck; alongside a crisis the higher applies. Heightened
-takes six tenths of that addition and Routine one quarter. This crisis exposure
-only ever produces a misreading (a false warning, a mistaken exercise or a
-commander cut off), never a weapons accident, so it needs one of those to be
-possible: none is at Recessed, and at Routine only a cut-off commander under
-delegation or launch on warning is. In a war outside a crisis, a false warning
-that your government had to decide on is followed by ten weeks without another.
-Meaningful exposure is capped at 35% per country per week. The Nuclear Posture
-section's incident exposure reads Extreme in a dangerous crisis. Two High Alert
-countries at danger 75 or higher, with reliability 60, no strain and
-Existential Deterrence, have about a 28% chance of at least one meaningful
-incident over two weekly checks each.
+losing, or has been struck; alongside a crisis the higher applies. Heightened takes six tenths of that addition and Routine one
+quarter. This crisis exposure only ever produces a misreading (a false warning,
+a mistaken exercise or a commander cut off), never a weapons accident, so it
+needs one of those to be possible: none is at Recessed, and at Routine only a
+cut-off commander under delegation or launch on warning is. Meaningful exposure
+is capped at 35% per country per week. The Nuclear Posture section's incident
+exposure reads Extreme in a dangerous crisis. Two High Alert countries at danger 75 or higher, with reliability 60,
+no strain and Existential Deterrence, have about a 28% chance of at least one
+meaningful incident over two weekly checks each.
 
 No posture is safe. Over an eight-week Acute crisis between two AI powers at
-High Alert, the chance that one of them launches when nobody attacked runs from
-about 2% (Central Authorization with full safeguards) through about 5%
+High Alert, the chance that one of them launches when nobody attacked runs
+from about 2% (Central Authorization with full safeguards) through about 5%
 (Delegation with full safeguards, or Central with none) to about 27% (Launch on
 Warning with none). A year of war between two AI powers under Central
-Authorization at High Alert carries about 11%, about 19% when the war threatens
+Authorization at High Alert carries about 9%, about 19% when the war threatens
 either side. Under Central Authorization those figures come from the AI
 governments' launch orders; a player's government launches only on its own
 order.
@@ -1067,28 +1064,24 @@ afterwards (see [Nuclear doctrine](#nuclear-doctrine)).
 
 While the exchange is open, a red Nuclear Exchange Under Way alert at the top
 of the screen names the other country, on both sides. After at least seven days
-without another launch, the next weekly review asks the government that
-launched first what it will offer. Full terms are reparations, launch authority
-returned to Central Authorization and a loss of prestige; the other choices are
-a plain stand-down and war. The struck country then answers the offer. If it
-accepts, the exchange ends without a conventional war, a five-year truce binds
-the two countries, and any terms are carried out. If either refuses, a
-conventional war starts, with the refusing country as initiator, and either
-side may still answer the strike with nuclear weapons until the war is under
-way. If no war has begun two weeks after the refusal, the exchange ends and
-both governments are told. Another launch cancels any offer and starts the
-quiet period again. An old offer cannot settle a renewed exchange. A recalled
-order is now a fallback for an invalid launch context, rather than the
-automatic result of being at peace.
+without another launch, the next weekly review offers both governments "After
+the Exchange". If both stand down, the exchange ends
+without a conventional war and a five-year truce binds the two countries. If
+either refuses, a conventional war starts after both have answered. The
+refusing country initiates it, and either side may still answer the strike
+with nuclear weapons until the war is under way. If no war has begun two weeks
+after the refusal, the exchange ends and both governments are told. Another
+launch cancels earlier votes and starts the quiet period again. An old offer
+cannot settle a renewed exchange. A recalled order is now a fallback for an
+invalid launch context, rather than the automatic result of being at peace.
 
-An AI government that launched by mistake usually offers at least a stand-down,
-and is readier to offer full terms after striking several states. One that was
-struck is much likelier to accept full terms. It refuses a plain stand-down
-more often: more so if it took the blow without answering, for every state of
-its that was hit, and if its army is half again the launcher's and can reach
-it. An AI whose enemy's army is half again its own, and can reach it, leans to
-standing down. An army can reach a country it has a land route to, or one it
-can ship as much army strength to at once as the country has.
+An AI government that launched by mistake usually stands down. One that was
+struck refuses more often: more so if it took the blow without answering,
+for every state of its that was hit, and if its army is half again the
+launcher's and can reach it. An AI whose enemy's army is half again its own,
+and can reach it, leans to standing down. An army can reach a country it has a
+land route to, or one it can ship as much army strength to at once as the
+country has.
 
 ### The Monopoly Window
 
