@@ -321,7 +321,7 @@ class TestModifierTypes(unittest.TestCase):
         for p in PROFESSIONS:
             with self.subTest(profession=p):
                 for name in (f"te_demog_sk_rise_{p}", f"te_demog_sk_rise_st_{p}"):
-                    self.assertIn(f"divide = te_demog_k_sk_l_{p}\n", _body(values, name))
+                    self.assertIn(f"divide = {{ value = te_demog_k_sk_l_{p} min = 0.1 }}", _body(values, name))
                 for key in (f"state_skill_need_{p}_add_desc", f"state_skill_level_{p}_mult_desc"):
                     self.assertRegex(loc, rf"(?m)^ {key}:0 .*'te_demog_sk_rise_{p}_ingame'.*\[concept_trained_workforce\]")
                 self.assertRegex(loc, rf"(?m)^ te_demog_sk_rise_{p}_now:0 .*ScriptValue\('te_demog_sk_rise_{p}'\)\|%0\]")
