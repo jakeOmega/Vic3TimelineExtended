@@ -1176,6 +1176,36 @@ MIGRATION_STANCES.update({
     "ideology_technocratic": _MIGRATION_NEUTRAL + migration_constructor("0", "+", "0", "0"),
 })
 
+# --- lawgroup_labour_associations (common/laws/te_labor_association_laws.txt) ---
+# The mod's one law, Sectoral Bargaining, for every vanilla ideology with a view on the group; the base game's six laws
+# keep vanilla's stances. It is the reformist unions' goal, so whoever backs unions within the existing order rates it
+# above Right to Associate: rated level, nobody would ask for it (National Quotas, 2026-12-22). Revolutionaries see a
+# settlement that keeps the owners, corporatists unions free of the state, and the old order and employers a union with a
+# seat at every table. No ideology in extra_ideologies.txt has a view on the group.
+LABOR_ASSOCIATION_STANCES = {
+    **{k: "++" for k in (
+        "ideology_populist", "ideology_labor_movement", "ideology_reformer", "ideology_state_socialist",
+        "ideology_state_socialist_movement",
+    )},
+    # Socialists of every kind, some of whom want more; and those the machine put out of work.
+    **{k: "+" for k in ("ideology_socialist_movement", "ideology_luddite")},
+    **{k: "0" for k in (
+        "ideology_radical", "ideology_radical_movement", "ideology_bonapartist", "ideology_bonapartist_movement",
+        "ideology_modernizer_leader", "ideology_modernizer_movement_1", "ideology_national_liberal_movement",
+        "ideology_anti_communist_movement", "ideology_defensist",
+    )},
+    **{k: "-" for k in (
+        "ideology_communist", "ideology_communist_leader", "ideology_communist_movement", "ideology_vanguardist",
+        "ideology_revolutionary_socialist_movement", "ideology_anarchist", "ideology_anarchist_movement",
+        "ideology_corporatist", "ideology_corporatist_leader", "ideology_corporatist_movement", "ideology_fascist",
+        "ideology_integralist", "ideology_integralist_movement", "ideology_traditionalist",
+        "ideology_traditionalist_minoritarian", "ideology_reactionary", "ideology_legitimist",
+        "ideology_legitimist_movement", "ideology_orleanist", "ideology_orleanist_movement",
+        "ideology_tokugawa_loyalist_movement", "ideology_tokugawa_loyalist_movement_2",
+    )},
+    **{k: "--" for k in ("ideology_individualist", "ideology_market_liberal")},
+}
+
 # --- lawgroup_frontier_ai_control (era 13 spec § 7.1; common/laws/te_frontier_ai_laws.txt) ---
 # Who builds the most capable AI. Every list names all six laws, in file order
 # (the ideology_lawgroup audit; test_frontier_ai_control.py). The placeholder
@@ -4621,6 +4651,10 @@ for _ideology, _list in FRONTIER_AI_STANCES.items():
 for _ideology, _lines in MIGRATION_STANCES.items():
     assert "lawgroup_migration" not in modifications.get(_ideology, {}), _ideology
     modifications.setdefault(_ideology, {})["lawgroup_migration"] = _lines
+for _ideology, _code in LABOR_ASSOCIATION_STANCES.items():
+    assert "lawgroup_labour_associations" not in modifications.get(_ideology, {}), _ideology
+    modifications.setdefault(_ideology, {})["lawgroup_labour_associations"] = [
+        ("law_sectoral_bargaining", _STANCE_CODES[_code])]
 
 # --- Movement ideologies and the laws no government can leave (#1824, #1832) ---
 # A movement's activism takes MOVEMENT_RADICALISM_FROM_ACTIVE_LAW_STANCE

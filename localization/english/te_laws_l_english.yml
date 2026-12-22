@@ -298,6 +298,8 @@
  law_restorative_justice_desc:0 "A criminal justice system that focuses on repairing harm caused by criminal behavior."
  law_robot_tax:0 "Robot Tax"
  law_robot_tax_desc:0 "A machine that does a worker's job pays toward the state the worker once paid for. The robots stay at their posts, and their owners pay for the privilege."
+ law_sectoral_bargaining:0 "Sectoral Bargaining"
+ law_sectoral_bargaining_desc:0 "Once a year the unions and the employers' federation sit down and sign one agreement for the whole industry. Its pay and hours bind every firm in the trade, whether or not anyone there has joined a union."
  law_selective_immigration:0 "Selective Immigration"
  law_selective_immigration_desc:0 "Those who wish to settle must apply. Officials score each application on schooling, trade and language, and admit those with the most points."
  law_state_ai_monopoly:0 "State Monopoly"

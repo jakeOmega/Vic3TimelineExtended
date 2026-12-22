@@ -411,7 +411,7 @@ te_pa_p_dominance_value = {
 # 6. Labor peace: turmoil and radicals at its seat (both 0 to 1, their mean scaled, at most 60), a labor law being
 # enacted that burdens it, vanilla's Strike entry, and (Task 6) the years a harsh company town of its has stood; times
 # 0.75, 1 or 1.25 by how many people a level of its buildings employs (te_pa_gen_labor_band, from te_pa_g_jobs); at
-# half under Corporatized Unions and 0 while arbitrated (te_pa_p_labor_factor, te_pa_workforce_values.txt).
+# half under State-Controlled Unions, three quarters under Sectoral Bargaining and 0 while arbitrated (te_pa_p_labor_factor, te_pa_workforce_values.txt).
 # ---------------------------------------------------------------------------
 
 te_pa_p_labor_unrest_scale = 150
@@ -473,7 +473,7 @@ te_pa_p_labor_value = {
 	# none runs (every firm on main, where nothing sets the mark: test_pa_orgv.py's model).
 	add = te_pa_p_labor_org_strike
 	multiply = te_pa_p_labor_staff_factor
-	# Task 6 (§§ 9.2, 9.4): half under Corporatized Unions, 0 for the two years an arbitration holds.
+	# Task 6 (§§ 9.2, 9.4): half under State-Controlled Unions, three quarters under Sectoral Bargaining, 0 for the two years an arbitration holds.
 	multiply = te_pa_p_labor_factor
 	min = 0
 	max = te_pa_pressure_max

@@ -225,8 +225,8 @@ def cut(pressure, bare):
 
 
 SPEECH = ("law_protected_speech", "law_right_of_assembly", "law_censorship", "law_outlawed_dissent", "law_free_speech")
-ASSOC = ("law_factory_councils", "law_right_to_associate", "law_corporatized_unions", "law_anti_strike_laws",
-         "law_combination_acts", "law_guild_system", "law_no_union_rights")
+ASSOC = ("law_factory_councils", "law_right_to_associate", "law_sectoral_bargaining", "law_corporatized_unions",
+         "law_anti_strike_laws", "law_combination_acts", "law_guild_system", "law_no_union_rights")
 IP = ("law_strict_ip_protection", "law_no_ip_protection", "law_creative_commons", "law_open_source_innovation",
       "law_state_intellectual_property")
 
@@ -344,7 +344,7 @@ def old_ceiling(h, f: Facts, e: dict) -> float:
                       else -10 if "law_censorship" in laws else -20 if "law_outlawed_dissent" in laws else 0)
             assoc = 0
             if e["te_pa_gen_org_arch"] == 1:
-                assoc = (20 if laws & {"law_factory_councils", "law_right_to_associate"}
+                assoc = (20 if laws & {"law_factory_councils", "law_right_to_associate", "law_sectoral_bargaining"}
                          else 10 if "law_corporatized_unions" in laws else -10 if "law_anti_strike_laws" in laws
                          else -20 if laws & {"law_combination_acts", "law_guild_system"} else 0)
             bare = clamp(40 + post + speech + assoc + 10 * ("te_pa_org_recog" in f.vars)

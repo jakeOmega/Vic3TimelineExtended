@@ -49,7 +49,7 @@ te_pa_gen_un_lean_scale = 20
 # te_pa_gen_ver, te_pa_st_gen_ver), and a stale one is re-derived or lapses (te_pa_gen_ver_check,
 # te_pa_gen_ver_state, te_pa_core_effects.txt), but for one the present numbering strictly extends
 # (te_pa_gen_ver_compatible: private_actors_config.COMPATIBLE_VERSIONS), which is only re-stamped.
-te_pa_gen_version = 39595
+te_pa_gen_version = 12029
 
 # Each good a sector reads: the home market's price over base, less 1, signed, built from both clamped
 # halves (scripting_best_practices.md § "Is it signed below base price?"). te_pa_gen_price_<good> is
@@ -951,6 +951,16 @@ te_pa_gen_stance_law_neocolonialism = {
 	max = 2
 }
 
+# 63. law_sectoral_bargaining (lawgroup_labour_associations): Trade Unions +15% political strength, wage
+# pressure +0.004 and a higher minimum wage, but one rate for every rival and Labor Peace at three quarters:
+# no worse for a firm than Right to Associate (§ 9.2).
+te_pa_gen_stance_law_sectoral_bargaining = {
+	value = 0
+	add = { value = te_pa_gen_labor_band multiply = -0.5 }
+	min = -2
+	max = 2
+}
+
 # Scope: a company. Its stance on the law the home country is enacting; 0 when none, or not covered.
 te_pa_gen_stance_enacting = {
 	value = 0
@@ -1011,6 +1021,7 @@ te_pa_gen_stance_enacting = {
 		else_if = { limit = { owner = { is_enacting_law = law_type:law_colonial_resettlement } } value = te_pa_gen_stance_law_colonial_resettlement }
 		else_if = { limit = { owner = { is_enacting_law = law_type:law_colonial_exploitation } } value = te_pa_gen_stance_law_colonial_exploitation }
 		else_if = { limit = { owner = { is_enacting_law = law_type:law_neocolonialism } } value = te_pa_gen_stance_law_neocolonialism }
+		else_if = { limit = { owner = { is_enacting_law = law_type:law_sectoral_bargaining } } value = te_pa_gen_stance_law_sectoral_bargaining }
 	}
 }
 
@@ -1137,6 +1148,7 @@ te_pa_gen_side_enacting = {
 		else_if = { limit = { owner = { is_enacting_law = law_type:law_colonial_resettlement } } value = te_pa_gen_stance_law_colonial_resettlement }
 		else_if = { limit = { owner = { is_enacting_law = law_type:law_colonial_exploitation } } value = te_pa_gen_stance_law_colonial_exploitation }
 		else_if = { limit = { owner = { is_enacting_law = law_type:law_neocolonialism } } value = te_pa_gen_stance_law_neocolonialism }
+		else_if = { limit = { owner = { is_enacting_law = law_type:law_sectoral_bargaining } } value = te_pa_gen_stance_law_sectoral_bargaining }
 	}
 }
 
@@ -1162,6 +1174,7 @@ te_pa_gen_stance_in_force_worst = {
 	else_if = { limit = { owner = { has_law = law_type:law_right_to_associate } } max = te_pa_gen_stance_law_right_to_associate }
 	else_if = { limit = { owner = { has_law = law_type:law_corporatized_unions } } max = te_pa_gen_stance_law_corporatized_unions }
 	else_if = { limit = { owner = { has_law = law_type:law_factory_councils } } max = te_pa_gen_stance_law_factory_councils }
+	else_if = { limit = { owner = { has_law = law_type:law_sectoral_bargaining } } max = te_pa_gen_stance_law_sectoral_bargaining }
 	if = { limit = { owner = { has_law = law_type:law_pro_labor_ministry_of_labor } } max = te_pa_gen_stance_law_pro_labor_ministry_of_labor }
 	else_if = { limit = { owner = { has_law = law_type:law_pro_capital_ministry_of_labor } } max = te_pa_gen_stance_law_pro_capital_ministry_of_labor }
 	if = { limit = { owner = { has_law = law_type:law_guilds_chartered_monopolies } } max = te_pa_gen_stance_law_guilds_chartered_monopolies }
@@ -1262,6 +1275,7 @@ te_pa_gen_try_chance = {
 	else_if = { limit = { var:te_pa_g_law_try ?= 60 } owner = { add = "enactment_chance_for_law(law_type:law_colonial_resettlement)" } }
 	else_if = { limit = { var:te_pa_g_law_try ?= 61 } owner = { add = "enactment_chance_for_law(law_type:law_colonial_exploitation)" } }
 	else_if = { limit = { var:te_pa_g_law_try ?= 62 } owner = { add = "enactment_chance_for_law(law_type:law_neocolonialism)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 63 } owner = { add = "enactment_chance_for_law(law_type:law_sectoral_bargaining)" } }
 }
 
 # Scope: a country. Ask 4's law, Antitrust Enforcement (te_pa_pt_ask_antitrust): its chance to advance if
@@ -1356,6 +1370,7 @@ te_pa_gen_stance_best_available = {
 	if = { limit = { te_pa_gen_stance_law_colonial_resettlement > 0 owner = { te_pa_gen_law_open_law_colonial_resettlement = yes } } min = te_pa_gen_stance_law_colonial_resettlement }
 	if = { limit = { te_pa_gen_stance_law_colonial_exploitation > 0 owner = { te_pa_gen_law_open_law_colonial_exploitation = yes } } min = te_pa_gen_stance_law_colonial_exploitation }
 	if = { limit = { te_pa_gen_stance_law_neocolonialism > 0 owner = { te_pa_gen_law_open_law_neocolonialism = yes } } min = te_pa_gen_stance_law_neocolonialism }
+	if = { limit = { te_pa_gen_stance_law_sectoral_bargaining > 0 owner = { te_pa_gen_law_open_law_sectoral_bargaining = yes } } min = te_pa_gen_stance_law_sectoral_bargaining }
 }
 
 # Scope: a company. Its executive's temperament on each axis (§ 5.3; private_actors_config.TRAIT_TEMPERAMENT
@@ -24712,6 +24727,7 @@ te_pa_gen_enacting_law_index = {
 		else_if = { limit = { is_enacting_law = law_type:law_colonial_resettlement } value = 60 }
 		else_if = { limit = { is_enacting_law = law_type:law_colonial_exploitation } value = 61 }
 		else_if = { limit = { is_enacting_law = law_type:law_neocolonialism } value = 62 }
+		else_if = { limit = { is_enacting_law = law_type:law_sectoral_bargaining } value = 63 }
 	}
 }
 
@@ -27442,6 +27458,13 @@ te_pa_gen_ig_stake_stance = {
 		else_if = { limit = { law_stance = { law = law_type:law_neocolonialism value < disapprove } } value = -2 }
 		else_if = { limit = { law_stance = { law = law_type:law_neocolonialism value < neutral } } value = -1 }
 	}
+	if = {
+		limit = { scope:te_pa_stake_firm ?= { var:te_pa_stake_law ?= 63 } }
+		if = { limit = { law_stance = { law = law_type:law_sectoral_bargaining value > approve } } value = 2 }
+		else_if = { limit = { law_stance = { law = law_type:law_sectoral_bargaining value > neutral } } value = 1 }
+		else_if = { limit = { law_stance = { law = law_type:law_sectoral_bargaining value < disapprove } } value = -2 }
+		else_if = { limit = { law_stance = { law = law_type:law_sectoral_bargaining value < neutral } } value = -1 }
+	}
 }
 
 # Scope: an interest group. Its type's number (the groups by key, from 1), 0 for none listed.
@@ -27648,6 +27671,7 @@ te_pa_gen_tip_law_index = {
 		else_if = { limit = { scope:te_pa_tip_law.type = law_type:law_colonial_resettlement } value = 60 }
 		else_if = { limit = { scope:te_pa_tip_law.type = law_type:law_colonial_exploitation } value = 61 }
 		else_if = { limit = { scope:te_pa_tip_law.type = law_type:law_neocolonialism } value = 62 }
+		else_if = { limit = { scope:te_pa_tip_law.type = law_type:law_sectoral_bargaining } value = 63 }
 	}
 }
 
@@ -27876,6 +27900,10 @@ te_pa_gen_tip_shown = {
 		else_if = {
 			limit = { scope:te_pa_tip_law.type = law_type:law_neocolonialism }
 			if = { limit = { any_company = { has_variable = te_pa_init te_pa_gen_stance_law_neocolonialism != 0 } } value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_sectoral_bargaining }
+			if = { limit = { any_company = { has_variable = te_pa_init te_pa_gen_stance_law_sectoral_bargaining != 0 } } value = 1 }
 		}
 	}
 }
@@ -28106,6 +28134,10 @@ te_pa_gen_tip_n_for = {
 			limit = { scope:te_pa_tip_law.type = law_type:law_neocolonialism }
 			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_neocolonialism > 0 } add = 1 }
 		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_sectoral_bargaining }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_sectoral_bargaining > 0 } add = 1 }
+		}
 	}
 }
 
@@ -28334,6 +28366,10 @@ te_pa_gen_tip_n_against = {
 		else_if = {
 			limit = { scope:te_pa_tip_law.type = law_type:law_neocolonialism }
 			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_neocolonialism < 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_sectoral_bargaining }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_sectoral_bargaining < 0 } add = 1 }
 		}
 	}
 }
@@ -29093,6 +29129,7 @@ te_pa_gen_law_index_law_frontier_colonization = 59
 te_pa_gen_law_index_law_colonial_resettlement = 60
 te_pa_gen_law_index_law_colonial_exploitation = 61
 te_pa_gen_law_index_law_neocolonialism = 62
+te_pa_gen_law_index_law_sectoral_bargaining = 63
 
 # Scope: a company. Its side (-2 to 2) on the law its country's petition is about (the owner's
 # te_pa_pt_law, the law table's number): who stands for and against a petition for a law; 0 with none.
@@ -29161,6 +29198,7 @@ te_pa_gen_stance_petition = {
 	else_if = { limit = { owner = { var:te_pa_pt_law ?= 60 } } value = te_pa_gen_stance_law_colonial_resettlement }
 	else_if = { limit = { owner = { var:te_pa_pt_law ?= 61 } } value = te_pa_gen_stance_law_colonial_exploitation }
 	else_if = { limit = { owner = { var:te_pa_pt_law ?= 62 } } value = te_pa_gen_stance_law_neocolonialism }
+	else_if = { limit = { owner = { var:te_pa_pt_law ?= 63 } } value = te_pa_gen_stance_law_sectoral_bargaining }
 }
 
 # Scope: an interest group. Its stance on the law its country's petition is about (the owner's te_pa_pt_law),
@@ -29600,6 +29638,13 @@ te_pa_gen_ig_petition_stance = {
 		else_if = { limit = { law_stance = { law = law_type:law_neocolonialism value > neutral } } value = 1 }
 		else_if = { limit = { law_stance = { law = law_type:law_neocolonialism value < disapprove } } value = -2 }
 		else_if = { limit = { law_stance = { law = law_type:law_neocolonialism value < neutral } } value = -1 }
+	}
+	if = {
+		limit = { owner ?= { var:te_pa_pt_law ?= 63 } }
+		if = { limit = { law_stance = { law = law_type:law_sectoral_bargaining value > approve } } value = 2 }
+		else_if = { limit = { law_stance = { law = law_type:law_sectoral_bargaining value > neutral } } value = 1 }
+		else_if = { limit = { law_stance = { law = law_type:law_sectoral_bargaining value < disapprove } } value = -2 }
+		else_if = { limit = { law_stance = { law = law_type:law_sectoral_bargaining value < neutral } } value = -1 }
 	}
 }
 
@@ -31114,7 +31159,7 @@ te_pa_gen_fv_law_group = {
 	if = { limit = { OR = { var:te_pa_fv_law ?= 1 var:te_pa_fv_law ?= 2 var:te_pa_fv_law ?= 3 var:te_pa_fv_law ?= 4 var:te_pa_fv_law ?= 5 var:te_pa_fv_law ?= 6 var:te_pa_fv_law ?= 7 var:te_pa_fv_law ?= 8 } } value = 1 }  # lawgroup_economic_system
 	else_if = { limit = { OR = { var:te_pa_fv_law ?= 9 var:te_pa_fv_law ?= 10 var:te_pa_fv_law ?= 11 } } value = 2 }  # lawgroup_labor_rights
 	else_if = { limit = { OR = { var:te_pa_fv_law ?= 12 var:te_pa_fv_law ?= 13 var:te_pa_fv_law ?= 14 } } value = 3 }  # lawgroup_childrens_rights
-	else_if = { limit = { OR = { var:te_pa_fv_law ?= 15 var:te_pa_fv_law ?= 16 var:te_pa_fv_law ?= 17 var:te_pa_fv_law ?= 18 var:te_pa_fv_law ?= 19 var:te_pa_fv_law ?= 20 } } value = 4 }  # lawgroup_labour_associations
+	else_if = { limit = { OR = { var:te_pa_fv_law ?= 15 var:te_pa_fv_law ?= 16 var:te_pa_fv_law ?= 17 var:te_pa_fv_law ?= 18 var:te_pa_fv_law ?= 19 var:te_pa_fv_law ?= 20 var:te_pa_fv_law ?= 63 } } value = 4 }  # lawgroup_labour_associations
 	else_if = { limit = { OR = { var:te_pa_fv_law ?= 21 var:te_pa_fv_law ?= 22 var:te_pa_fv_law ?= 23 } } value = 5 }  # lawgroup_ministry_of_labor
 	else_if = { limit = { OR = { var:te_pa_fv_law ?= 24 var:te_pa_fv_law ?= 25 var:te_pa_fv_law ?= 26 var:te_pa_fv_law ?= 27 var:te_pa_fv_law ?= 28 var:te_pa_fv_law ?= 29 } } value = 6 }  # lawgroup_antitrust
 	else_if = { limit = { OR = { var:te_pa_fv_law ?= 30 var:te_pa_fv_law ?= 31 var:te_pa_fv_law ?= 32 } } value = 7 }  # lawgroup_resource_transition
@@ -31280,6 +31325,7 @@ te_pa_gen_want_chance = {
 	else_if = { limit = { var:te_pa_want_law ?= 60 } owner = { add = "enactment_chance_for_law(law_type:law_colonial_resettlement)" } }
 	else_if = { limit = { var:te_pa_want_law ?= 61 } owner = { add = "enactment_chance_for_law(law_type:law_colonial_exploitation)" } }
 	else_if = { limit = { var:te_pa_want_law ?= 62 } owner = { add = "enactment_chance_for_law(law_type:law_neocolonialism)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 63 } owner = { add = "enactment_chance_for_law(law_type:law_sectoral_bargaining)" } }
 }
 
 # Scope: a company, its home read through owner. The chance that an enactment of the law numbered by te_pa_want_law stalls (its stall chance)
@@ -31341,6 +31387,7 @@ te_pa_gen_want_stall = {
 	else_if = { limit = { var:te_pa_want_law ?= 60 } owner = { add = "stall_chance_for_law(law_type:law_colonial_resettlement)" } }
 	else_if = { limit = { var:te_pa_want_law ?= 61 } owner = { add = "stall_chance_for_law(law_type:law_colonial_exploitation)" } }
 	else_if = { limit = { var:te_pa_want_law ?= 62 } owner = { add = "stall_chance_for_law(law_type:law_neocolonialism)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 63 } owner = { add = "stall_chance_for_law(law_type:law_sectoral_bargaining)" } }
 }
 
 # Scope: a company, its home read through owner. The chance that an enactment of the law numbered by te_pa_camp_law advances (its enactment chance)
@@ -31402,6 +31449,7 @@ te_pa_gen_camp_chance = {
 	else_if = { limit = { var:te_pa_camp_law ?= 60 } owner = { add = "enactment_chance_for_law(law_type:law_colonial_resettlement)" } }
 	else_if = { limit = { var:te_pa_camp_law ?= 61 } owner = { add = "enactment_chance_for_law(law_type:law_colonial_exploitation)" } }
 	else_if = { limit = { var:te_pa_camp_law ?= 62 } owner = { add = "enactment_chance_for_law(law_type:law_neocolonialism)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 63 } owner = { add = "enactment_chance_for_law(law_type:law_sectoral_bargaining)" } }
 }
 
 # Scope: a company, its home read through owner. The chance that an enactment of the law numbered by te_pa_camp_law stalls (its stall chance)
@@ -31463,6 +31511,7 @@ te_pa_gen_camp_stall = {
 	else_if = { limit = { var:te_pa_camp_law ?= 60 } owner = { add = "stall_chance_for_law(law_type:law_colonial_resettlement)" } }
 	else_if = { limit = { var:te_pa_camp_law ?= 61 } owner = { add = "stall_chance_for_law(law_type:law_colonial_exploitation)" } }
 	else_if = { limit = { var:te_pa_camp_law ?= 62 } owner = { add = "stall_chance_for_law(law_type:law_neocolonialism)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 63 } owner = { add = "stall_chance_for_law(law_type:law_sectoral_bargaining)" } }
 }
 
 # Scope: a country. The chance that an enactment of the law numbered by te_pa_pt_law advances (its enactment chance)
@@ -31524,6 +31573,7 @@ te_pa_gen_pt_chance = {
 	else_if = { limit = { var:te_pa_pt_law ?= 60 } add = "enactment_chance_for_law(law_type:law_colonial_resettlement)" }
 	else_if = { limit = { var:te_pa_pt_law ?= 61 } add = "enactment_chance_for_law(law_type:law_colonial_exploitation)" }
 	else_if = { limit = { var:te_pa_pt_law ?= 62 } add = "enactment_chance_for_law(law_type:law_neocolonialism)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 63 } add = "enactment_chance_for_law(law_type:law_sectoral_bargaining)" }
 }
 
 # Scope: a country. The chance that an enactment of the law numbered by te_pa_pt_law stalls (its stall chance)
@@ -31585,6 +31635,7 @@ te_pa_gen_pt_stall = {
 	else_if = { limit = { var:te_pa_pt_law ?= 60 } add = "stall_chance_for_law(law_type:law_colonial_resettlement)" }
 	else_if = { limit = { var:te_pa_pt_law ?= 61 } add = "stall_chance_for_law(law_type:law_colonial_exploitation)" }
 	else_if = { limit = { var:te_pa_pt_law ?= 62 } add = "stall_chance_for_law(law_type:law_neocolonialism)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 63 } add = "stall_chance_for_law(law_type:law_sectoral_bargaining)" }
 }
 
 # Scope: a political movement. Its type's number (the types by key, from 1: the movement NameLocs), 0 for
@@ -32388,6 +32439,7 @@ te_pa_gen_od_law_n = {
 		else_if = { limit = { this = law_type:law_unrestricted_automation } add = 205 }
 		else_if = { limit = { this = law_type:law_religious_schools } add = 206 }
 		else_if = { limit = { this = law_type:law_national_quotas } add = 207 }
+		else_if = { limit = { this = law_type:law_sectoral_bargaining } add = 208 }
 	}
 }
 
@@ -39645,6 +39697,41 @@ te_pa_gen_od_gov_stance = {
 			}
 		}
 	}
+	if = {
+		limit = { var:te_pa_org_pt_law ?= 208 }
+		owner = {
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_sectoral_bargaining value > approve }
+				}
+				add = 2
+			}
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_sectoral_bargaining value > neutral }
+					law_stance = { law = law_type:law_sectoral_bargaining value <= approve }
+				}
+				add = 1
+			}
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_sectoral_bargaining value < disapprove }
+				}
+				add = -2
+			}
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_sectoral_bargaining value < neutral }
+					law_stance = { law = law_type:law_sectoral_bargaining value >= disapprove }
+				}
+				add = -1
+			}
+		}
+	}
 }
 
 # Scope: a political movement, an organization. The law of lawgroup_bureaucracy that
@@ -39823,8 +39910,9 @@ te_pa_gen_odb_anti_communist_movement_labour_associations = {
 	value = 0
 	if = { limit = { owner = { te_pa_gen_law_open_law_right_to_associate = yes NOT = { OR = { has_law = law_type:law_anti_strike_laws has_law = law_type:law_right_to_associate } } NOT = { te_pa_said_no = { LAW = law_right_to_associate } } } } value = 4003 }
 	else_if = { limit = { owner = { te_pa_gen_law_open_law_anti_strike_laws = yes NOT = { OR = { has_law = law_type:law_anti_strike_laws has_law = law_type:law_right_to_associate } } NOT = { te_pa_said_no = { LAW = law_anti_strike_laws } } } } value = 4077 }
-	else_if = { limit = { owner = { te_pa_gen_law_open_law_combination_acts = yes NOT = { OR = { has_law = law_type:law_anti_strike_laws has_law = law_type:law_combination_acts has_law = law_type:law_corporatized_unions has_law = law_type:law_right_to_associate } } NOT = { te_pa_said_no = { LAW = law_combination_acts } } } } value = 3102 }
-	else_if = { limit = { owner = { te_pa_gen_law_open_law_corporatized_unions = yes NOT = { OR = { has_law = law_type:law_anti_strike_laws has_law = law_type:law_combination_acts has_law = law_type:law_corporatized_unions has_law = law_type:law_right_to_associate } } NOT = { te_pa_said_no = { LAW = law_corporatized_unions } } } } value = 3106 }
+	else_if = { limit = { owner = { te_pa_gen_law_open_law_combination_acts = yes NOT = { OR = { has_law = law_type:law_anti_strike_laws has_law = law_type:law_combination_acts has_law = law_type:law_corporatized_unions has_law = law_type:law_right_to_associate has_law = law_type:law_sectoral_bargaining } } NOT = { te_pa_said_no = { LAW = law_combination_acts } } } } value = 3102 }
+	else_if = { limit = { owner = { te_pa_gen_law_open_law_corporatized_unions = yes NOT = { OR = { has_law = law_type:law_anti_strike_laws has_law = law_type:law_combination_acts has_law = law_type:law_corporatized_unions has_law = law_type:law_right_to_associate has_law = law_type:law_sectoral_bargaining } } NOT = { te_pa_said_no = { LAW = law_corporatized_unions } } } } value = 3106 }
+	else_if = { limit = { owner = { te_pa_gen_law_open_law_sectoral_bargaining = yes NOT = { OR = { has_law = law_type:law_anti_strike_laws has_law = law_type:law_combination_acts has_law = law_type:law_corporatized_unions has_law = law_type:law_right_to_associate has_law = law_type:law_sectoral_bargaining } } NOT = { te_pa_said_no = { LAW = law_sectoral_bargaining } } } } value = 3208 }
 }
 
 # Scope: a political movement, an organization. The law of lawgroup_slavery that
@@ -40384,9 +40472,10 @@ te_pa_gen_odb_labor_movement_labor_rights = {
 # (od_best_candidates).
 te_pa_gen_odb_labor_movement_labour_associations = {
 	value = 0
-	if = { limit = { owner = { te_pa_gen_law_open_law_factory_councils = yes NOT = { OR = { has_law = law_type:law_factory_councils } } NOT = { te_pa_said_no = { LAW = law_factory_councils } } } } value = 5004 }
-	else_if = { limit = { owner = { te_pa_gen_law_open_law_right_to_associate = yes NOT = { OR = { has_law = law_type:law_factory_councils has_law = law_type:law_right_to_associate } } NOT = { te_pa_said_no = { LAW = law_right_to_associate } } } } value = 4003 }
-	else_if = { limit = { owner = { te_pa_gen_law_open_law_corporatized_unions = yes NOT = { OR = { has_law = law_type:law_corporatized_unions has_law = law_type:law_factory_councils has_law = law_type:law_right_to_associate } } NOT = { te_pa_said_no = { LAW = law_corporatized_unions } } } } value = 3106 }
+	if = { limit = { owner = { te_pa_gen_law_open_law_factory_councils = yes NOT = { OR = { has_law = law_type:law_factory_councils has_law = law_type:law_sectoral_bargaining } } NOT = { te_pa_said_no = { LAW = law_factory_councils } } } } value = 5004 }
+	else_if = { limit = { owner = { te_pa_gen_law_open_law_sectoral_bargaining = yes NOT = { OR = { has_law = law_type:law_factory_councils has_law = law_type:law_sectoral_bargaining } } NOT = { te_pa_said_no = { LAW = law_sectoral_bargaining } } } } value = 5208 }
+	else_if = { limit = { owner = { te_pa_gen_law_open_law_right_to_associate = yes NOT = { OR = { has_law = law_type:law_factory_councils has_law = law_type:law_right_to_associate has_law = law_type:law_sectoral_bargaining } } NOT = { te_pa_said_no = { LAW = law_right_to_associate } } } } value = 4003 }
+	else_if = { limit = { owner = { te_pa_gen_law_open_law_corporatized_unions = yes NOT = { OR = { has_law = law_type:law_corporatized_unions has_law = law_type:law_factory_councils has_law = law_type:law_right_to_associate has_law = law_type:law_sectoral_bargaining } } NOT = { te_pa_said_no = { LAW = law_corporatized_unions } } } } value = 3106 }
 }
 
 # Scope: a political movement, an organization. The law of lawgroup_ministry_of_labor that
@@ -41705,8 +41794,9 @@ te_pa_gen_odb_socialist_movement_labor_rights = {
 te_pa_gen_odb_socialist_movement_labour_associations = {
 	value = 0
 	if = { limit = { owner = { te_pa_gen_law_open_law_factory_councils = yes NOT = { OR = { has_law = law_type:law_factory_councils } } NOT = { te_pa_said_no = { LAW = law_factory_councils } } } } value = 5004 }
-	else_if = { limit = { owner = { te_pa_gen_law_open_law_right_to_associate = yes NOT = { OR = { has_law = law_type:law_factory_councils has_law = law_type:law_right_to_associate } } NOT = { te_pa_said_no = { LAW = law_right_to_associate } } } } value = 4003 }
-	else_if = { limit = { owner = { te_pa_gen_law_open_law_corporatized_unions = yes NOT = { OR = { has_law = law_type:law_corporatized_unions has_law = law_type:law_factory_councils has_law = law_type:law_right_to_associate } } NOT = { te_pa_said_no = { LAW = law_corporatized_unions } } } } value = 3106 }
+	else_if = { limit = { owner = { te_pa_gen_law_open_law_right_to_associate = yes NOT = { OR = { has_law = law_type:law_factory_councils has_law = law_type:law_right_to_associate has_law = law_type:law_sectoral_bargaining } } NOT = { te_pa_said_no = { LAW = law_right_to_associate } } } } value = 4003 }
+	else_if = { limit = { owner = { te_pa_gen_law_open_law_sectoral_bargaining = yes NOT = { OR = { has_law = law_type:law_factory_councils has_law = law_type:law_right_to_associate has_law = law_type:law_sectoral_bargaining } } NOT = { te_pa_said_no = { LAW = law_sectoral_bargaining } } } } value = 4208 }
+	else_if = { limit = { owner = { te_pa_gen_law_open_law_corporatized_unions = yes NOT = { OR = { has_law = law_type:law_corporatized_unions has_law = law_type:law_factory_councils has_law = law_type:law_right_to_associate has_law = law_type:law_sectoral_bargaining } } NOT = { te_pa_said_no = { LAW = law_corporatized_unions } } } } value = 3106 }
 }
 
 # Scope: a political movement, an organization. The law of lawgroup_ministry_of_labor that
@@ -41798,9 +41888,10 @@ te_pa_gen_odb_state_socialist_movement_labor_rights = {
 # none (od_best_candidates).
 te_pa_gen_odb_state_socialist_movement_labour_associations = {
 	value = 0
-	if = { limit = { owner = { te_pa_gen_law_open_law_right_to_associate = yes NOT = { OR = { has_law = law_type:law_right_to_associate } } NOT = { te_pa_said_no = { LAW = law_right_to_associate } } } } value = 4003 }
-	else_if = { limit = { owner = { te_pa_gen_law_open_law_anti_strike_laws = yes NOT = { OR = { has_law = law_type:law_anti_strike_laws has_law = law_type:law_corporatized_unions has_law = law_type:law_right_to_associate } } NOT = { te_pa_said_no = { LAW = law_anti_strike_laws } } } } value = 3077 }
-	else_if = { limit = { owner = { te_pa_gen_law_open_law_corporatized_unions = yes NOT = { OR = { has_law = law_type:law_anti_strike_laws has_law = law_type:law_corporatized_unions has_law = law_type:law_right_to_associate } } NOT = { te_pa_said_no = { LAW = law_corporatized_unions } } } } value = 3106 }
+	if = { limit = { owner = { te_pa_gen_law_open_law_sectoral_bargaining = yes NOT = { OR = { has_law = law_type:law_sectoral_bargaining } } NOT = { te_pa_said_no = { LAW = law_sectoral_bargaining } } } } value = 5208 }
+	else_if = { limit = { owner = { te_pa_gen_law_open_law_right_to_associate = yes NOT = { OR = { has_law = law_type:law_right_to_associate has_law = law_type:law_sectoral_bargaining } } NOT = { te_pa_said_no = { LAW = law_right_to_associate } } } } value = 4003 }
+	else_if = { limit = { owner = { te_pa_gen_law_open_law_anti_strike_laws = yes NOT = { OR = { has_law = law_type:law_anti_strike_laws has_law = law_type:law_corporatized_unions has_law = law_type:law_right_to_associate has_law = law_type:law_sectoral_bargaining } } NOT = { te_pa_said_no = { LAW = law_anti_strike_laws } } } } value = 3077 }
+	else_if = { limit = { owner = { te_pa_gen_law_open_law_corporatized_unions = yes NOT = { OR = { has_law = law_type:law_anti_strike_laws has_law = law_type:law_corporatized_unions has_law = law_type:law_right_to_associate has_law = law_type:law_sectoral_bargaining } } NOT = { te_pa_said_no = { LAW = law_corporatized_unions } } } } value = 3106 }
 }
 
 # Scope: a political movement, an organization. The law of lawgroup_taxation that
@@ -43120,6 +43211,7 @@ te_pa_gen_od_hostile_n = {
 	else_if = { limit = { var:te_pa_org_demand ?= 205 } owner = { every_interest_group = { limit = { is_in_government = yes law_stance = { law = law_type:law_unrestricted_automation value < neutral } } add = 1 } } }
 	else_if = { limit = { var:te_pa_org_demand ?= 206 } owner = { every_interest_group = { limit = { is_in_government = yes law_stance = { law = law_type:law_religious_schools value < neutral } } add = 1 } } }
 	else_if = { limit = { var:te_pa_org_demand ?= 207 } owner = { every_interest_group = { limit = { is_in_government = yes law_stance = { law = law_type:law_national_quotas value < neutral } } add = 1 } } }
+	else_if = { limit = { var:te_pa_org_demand ?= 208 } owner = { every_interest_group = { limit = { is_in_government = yes law_stance = { law = law_type:law_sectoral_bargaining value < neutral } } add = 1 } } }
 }
 
 # Privileges and Liabilities (private_actors_config.PV_GRANTS; the privileges spec, docs/superpowers/specs/
@@ -43973,7 +44065,7 @@ te_pa_gen_pv_rva_media = { value = te_pa_gen_pv_media_rv_appr multiply = te_pa_g
 # excl: Exclusive Representation: the one body the state deals with for its group. Its open body's ceiling
 # +20, its dues x1.5, militancy -5; every other organization backing its group has its open body's ceiling -15
 # and can't be recognized. Only for a recognized organization whose group no other recognized organization
-# backs; cheaper under Corporatized Unions.
+# backs; cheaper under State-Controlled Unions.
 te_pa_gen_pv_excl_weight = 2
 te_pa_gen_pv_excl_rv_griev = 3
 te_pa_gen_pv_excl_rv_favor = -30

@@ -1605,6 +1605,8 @@ ICONS: dict[str, dict[str, dict]] = {
         "law_guest_workers": {"subject": "a worn cardboard suitcase tied with string, a steel miner's helmet resting on top of it", "seed": None},
         "law_selective_immigration": {"subject": "a closed passport lying on a rolled diploma tied with a ribbon", "seed": None},
         "law_national_quotas": {"subject": "an iron turnstile gate standing beside a tall stack of paper tickets", "seed": None},
+        # Labor Associations (a vanilla group): borrows Right to Associate's icon until it is painted.
+        "law_sectoral_bargaining": {"subject": "two fountain pens crossed over one thick bound agreement with a red ribbon marker", "seed": None},
         # Inheritance Laws
         "law_equal_inheritance": {"subject": "a long crusty loaf of bread cut into identical even slices on a wooden board", "seed": 2},
         # 2026-10-08 redesign (#822). Testation: a pen lying across the scroll

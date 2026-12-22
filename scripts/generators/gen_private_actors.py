@@ -852,7 +852,8 @@ class Law:
 def law_catalog(data: Data) -> list[Law]:
     """The covered laws that exist, in the table's order, numbered from 1; then the trade policies a firm may ask
     for (cfg.TRADE_POLICIES' candidates, the owner's of 2026-11-29), numbered after them; then the groups added
-    later (cfg.LAW_GROUPS_AFTER_TRADE: the Colonization group, 2026-12-11), so no number a save holds moves. A candidate's one term is its protection stance signed by the move (cfg.trade)."""
+    later (cfg.LAW_GROUPS_AFTER_TRADE: the Colonization group, 2026-12-11); then the laws added later to a group
+    numbered before (cfg.LAWS_APPENDED), so no number a save holds moves. A candidate's one term is its protection stance signed by the move (cfg.trade)."""
     def gate(group):
         found = data.group_gate(group)
         return _script(found) if found is not None else ""
@@ -862,7 +863,7 @@ def law_catalog(data: Data) -> list[Law]:
     def table(groups):
         for group in groups:
             for key, row in cfg.LAW_TABLE[group].items():
-                if key in data.laws:
+                if key in data.laws and key not in cfg.LAWS_APPENDED:
                     laws.append(Law(key, group, len(laws) + 1, row, tuple(data.law_techs(key)),
                                     data.law_has_can_enact(key), gate(group)))
 
@@ -874,6 +875,12 @@ def law_catalog(data: Data) -> list[Law]:
                             data.law_has_can_enact(key), gate(cfg.TRADE_POLICY_GROUP)))
     # groups added after the trade candidates were numbered (cfg.LAW_GROUPS_AFTER_TRADE), so no number moves
     table(cfg.LAW_GROUPS_AFTER_TRADE)
+    # laws added to a group numbered before them (cfg.LAWS_APPENDED)
+    for key in cfg.LAWS_APPENDED:
+        group = next(group for group, rows in cfg.LAW_TABLE.items() if key in rows)
+        if key in data.laws:
+            laws.append(Law(key, group, len(laws) + 1, cfg.LAW_TABLE[group][key], tuple(data.law_techs(key)),
+                            data.law_has_can_enact(key), gate(group)))
     return laws
 
 

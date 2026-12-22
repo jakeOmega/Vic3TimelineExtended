@@ -21654,6 +21654,7 @@ te_pa_gen_law_pick = {
 	te_pa_gen_law_pick_in_force = { LAW = law_colonial_resettlement N = 60 }
 	te_pa_gen_law_pick_in_force = { LAW = law_colonial_exploitation N = 61 }
 	te_pa_gen_law_pick_in_force = { LAW = law_neocolonialism N = 62 }
+	te_pa_gen_law_pick_in_force = { LAW = law_sectoral_bargaining N = 63 }
 	te_pa_gen_law_pick_open = { LAW = law_traditionalism N = 1 SIDE = te_pa_gen_stance_law_traditionalism }
 	te_pa_gen_law_pick_open = { LAW = law_interventionism N = 2 SIDE = te_pa_gen_stance_law_interventionism }
 	te_pa_gen_law_pick_open = { LAW = law_agrarianism N = 3 SIDE = te_pa_gen_stance_law_agrarianism }
@@ -21709,6 +21710,7 @@ te_pa_gen_law_pick = {
 	te_pa_gen_law_pick_open = { LAW = law_colonial_resettlement N = 60 SIDE = te_pa_gen_stance_law_colonial_resettlement }
 	te_pa_gen_law_pick_open = { LAW = law_colonial_exploitation N = 61 SIDE = te_pa_gen_stance_law_colonial_exploitation }
 	te_pa_gen_law_pick_open = { LAW = law_neocolonialism N = 62 SIDE = te_pa_gen_stance_law_neocolonialism }
+	te_pa_gen_law_pick_open = { LAW = law_sectoral_bargaining N = 63 SIDE = te_pa_gen_stance_law_sectoral_bargaining }
 	if = {
 		limit = {
 			has_variable = te_pa_g_law_kept_score
@@ -21788,6 +21790,7 @@ te_pa_gen_law_pick = {
 		te_pa_gen_law_pick_enacting = { LAW = law_colonial_resettlement N = 60 SIDE = te_pa_gen_stance_law_colonial_resettlement }
 		te_pa_gen_law_pick_enacting = { LAW = law_colonial_exploitation N = 61 SIDE = te_pa_gen_stance_law_colonial_exploitation }
 		te_pa_gen_law_pick_enacting = { LAW = law_neocolonialism N = 62 SIDE = te_pa_gen_stance_law_neocolonialism }
+		te_pa_gen_law_pick_enacting = { LAW = law_sectoral_bargaining N = 63 SIDE = te_pa_gen_stance_law_sectoral_bargaining }
 	}
 }
 
@@ -22301,6 +22304,17 @@ te_pa_gen_law_selfcheck = {
 		change_variable = { name = te_pa_sc_law_open add = 1 }
 		if = {
 			limit = { NOT = { has_technology_researched = decolonization } }
+			change_variable = { name = te_pa_sc_law_open_untech add = 1 }
+		}
+	}
+	if = {
+		limit = {
+			NOT = { has_law = law_type:law_sectoral_bargaining }
+			any_law = { type = law_type:law_sectoral_bargaining law_is_available = yes }
+		}
+		change_variable = { name = te_pa_sc_law_open add = 1 }
+		if = {
+			limit = { NOT = { has_technology_researched = political_agitation } }
 			change_variable = { name = te_pa_sc_law_open_untech add = 1 }
 		}
 	}
@@ -100759,6 +100773,7 @@ te_pa_gen_labor_law_pick = {
 	te_pa_gen_labor_pick_open = { LAW = law_factory_councils N = 20 }
 	te_pa_gen_labor_pick_open = { LAW = law_pro_labor_ministry_of_labor N = 22 }
 	te_pa_gen_labor_pick_open = { LAW = law_pro_capital_ministry_of_labor N = 23 }
+	te_pa_gen_labor_pick_open = { LAW = law_sectoral_bargaining N = 63 }
 	if = {
 		limit = {
 			has_variable = te_pa_g_law_kept_score
@@ -100864,6 +100879,7 @@ te_pa_gen_camp_mv_for = {
 	else_if = { limit = { var:te_pa_camp_law ?= 60 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_colonial_resettlement value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
 	else_if = { limit = { var:te_pa_camp_law ?= 61 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_colonial_exploitation value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
 	else_if = { limit = { var:te_pa_camp_law ?= 62 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_neocolonialism value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_camp_law ?= 63 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_sectoral_bargaining value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
 }
 
 # Scope: a company, its home read through owner. The movement with the most support that stands against the law numbered by
@@ -100926,6 +100942,7 @@ te_pa_gen_camp_mv_against = {
 	else_if = { limit = { var:te_pa_camp_law ?= 60 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_colonial_resettlement value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
 	else_if = { limit = { var:te_pa_camp_law ?= 61 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_colonial_exploitation value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
 	else_if = { limit = { var:te_pa_camp_law ?= 62 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_neocolonialism value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_camp_law ?= 63 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_sectoral_bargaining value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
 }
 
 # Scope: a country. The movement with the most support that stands against the law numbered by
@@ -100988,6 +101005,7 @@ te_pa_gen_pt_mv_against = {
 	else_if = { limit = { var:te_pa_pt_law ?= 60 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_colonial_resettlement value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
 	else_if = { limit = { var:te_pa_pt_law ?= 61 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_colonial_exploitation value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
 	else_if = { limit = { var:te_pa_pt_law ?= 62 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_neocolonialism value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 63 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_sectoral_bargaining value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
 }
 
 # The campaign for a law's movement money (the third pass's laws track, L1; te_pa_campaign_effects.txt calls these).
@@ -115608,6 +115626,16 @@ te_pa_gen_tip_names_for = {
 				custom_tooltip_no_bullet = $LINE$
 			}
 		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_sectoral_bargaining }
+			ordered_company = {
+				limit = { has_variable = te_pa_init te_pa_gen_stance_law_sectoral_bargaining > 0 }
+				order_by = te_pa_v_power
+				max = $MAX$
+				check_range_bounds = no
+				custom_tooltip_no_bullet = $LINE$
+			}
+		}
 	}
 }
 
@@ -116168,6 +116196,16 @@ te_pa_gen_tip_names_against = {
 				custom_tooltip_no_bullet = $LINE$
 			}
 		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_sectoral_bargaining }
+			ordered_company = {
+				limit = { has_variable = te_pa_init te_pa_gen_stance_law_sectoral_bargaining < 0 }
+				order_by = te_pa_v_power
+				max = $MAX$
+				check_range_bounds = no
+				custom_tooltip_no_bullet = $LINE$
+			}
+		}
 	}
 }
 
@@ -116300,6 +116338,7 @@ te_pa_gen_law_n_no = {
 	else_if = { limit = { var:$VAR$ ?= 60 } te_pa_no_law = { LAW = law_colonial_resettlement } te_pa_no_firms = { LAW = law_colonial_resettlement } te_pa_no_orgs = { LAW = law_colonial_resettlement } }
 	else_if = { limit = { var:$VAR$ ?= 61 } te_pa_no_law = { LAW = law_colonial_exploitation } te_pa_no_firms = { LAW = law_colonial_exploitation } te_pa_no_orgs = { LAW = law_colonial_exploitation } }
 	else_if = { limit = { var:$VAR$ ?= 62 } te_pa_no_law = { LAW = law_neocolonialism } te_pa_no_firms = { LAW = law_neocolonialism } te_pa_no_orgs = { LAW = law_neocolonialism } }
+	else_if = { limit = { var:$VAR$ ?= 63 } te_pa_no_law = { LAW = law_sectoral_bargaining } te_pa_no_firms = { LAW = law_sectoral_bargaining } te_pa_no_orgs = { LAW = law_sectoral_bargaining } }
 }
 
 # Scope: a country (scope:te_pa_home; the petitioner marked, te_pa_no_mark_asker). Its variable VAR holds the
@@ -116368,6 +116407,7 @@ te_pa_gen_law_n_not_now = {
 	else_if = { limit = { var:$VAR$ ?= 60 } te_pa_nn_law_asker = { LAW = law_colonial_resettlement } te_pa_nn_firms = { LAW = law_colonial_resettlement } te_pa_nn_orgs = { LAW = law_colonial_resettlement } te_pa_nn_law_step = { LAW = law_colonial_resettlement } }
 	else_if = { limit = { var:$VAR$ ?= 61 } te_pa_nn_law_asker = { LAW = law_colonial_exploitation } te_pa_nn_firms = { LAW = law_colonial_exploitation } te_pa_nn_orgs = { LAW = law_colonial_exploitation } te_pa_nn_law_step = { LAW = law_colonial_exploitation } }
 	else_if = { limit = { var:$VAR$ ?= 62 } te_pa_nn_law_asker = { LAW = law_neocolonialism } te_pa_nn_firms = { LAW = law_neocolonialism } te_pa_nn_orgs = { LAW = law_neocolonialism } te_pa_nn_law_step = { LAW = law_neocolonialism } }
+	else_if = { limit = { var:$VAR$ ?= 63 } te_pa_nn_law_asker = { LAW = law_sectoral_bargaining } te_pa_nn_firms = { LAW = law_sectoral_bargaining } te_pa_nn_orgs = { LAW = law_sectoral_bargaining } te_pa_nn_law_step = { LAW = law_sectoral_bargaining } }
 }
 
 # Scope: a country (scope:te_pa_home; the petitioner marked, te_pa_no_mark_asker). Its variable VAR holds a
@@ -116582,6 +116622,7 @@ te_pa_gen_od_no = {
 	else_if = { limit = { var:$VAR$ ?= 205 } te_pa_no_law = { LAW = law_unrestricted_automation } te_pa_no_firms = { LAW = law_unrestricted_automation } te_pa_no_orgs = { LAW = law_unrestricted_automation } }
 	else_if = { limit = { var:$VAR$ ?= 206 } te_pa_no_law = { LAW = law_religious_schools } te_pa_no_orgs = { LAW = law_religious_schools } }
 	else_if = { limit = { var:$VAR$ ?= 207 } te_pa_no_law = { LAW = law_national_quotas } te_pa_no_orgs = { LAW = law_national_quotas } }
+	else_if = { limit = { var:$VAR$ ?= 208 } te_pa_no_law = { LAW = law_sectoral_bargaining } te_pa_no_firms = { LAW = law_sectoral_bargaining } te_pa_no_orgs = { LAW = law_sectoral_bargaining } }
 }
 
 # Scope: a country (scope:te_pa_home; the petitioner marked, te_pa_no_mark_asker). Its variable VAR holds a
@@ -116795,6 +116836,7 @@ te_pa_gen_od_not_now = {
 	else_if = { limit = { var:$VAR$ ?= 205 } te_pa_nn_law_asker = { LAW = law_unrestricted_automation } te_pa_nn_firms = { LAW = law_unrestricted_automation } te_pa_nn_orgs = { LAW = law_unrestricted_automation } te_pa_nn_law_step = { LAW = law_unrestricted_automation } }
 	else_if = { limit = { var:$VAR$ ?= 206 } te_pa_nn_law_asker = { LAW = law_religious_schools } te_pa_nn_orgs = { LAW = law_religious_schools } te_pa_nn_law_step = { LAW = law_religious_schools } }
 	else_if = { limit = { var:$VAR$ ?= 207 } te_pa_nn_law_asker = { LAW = law_national_quotas } te_pa_nn_orgs = { LAW = law_national_quotas } te_pa_nn_law_step = { LAW = law_national_quotas } }
+	else_if = { limit = { var:$VAR$ ?= 208 } te_pa_nn_law_asker = { LAW = law_sectoral_bargaining } te_pa_nn_firms = { LAW = law_sectoral_bargaining } te_pa_nn_orgs = { LAW = law_sectoral_bargaining } te_pa_nn_law_step = { LAW = law_sectoral_bargaining } }
 }
 
 # Scope: a country, te_pa_actions_resume (the rule on again; scope:te_pa_home saved, te_pa_off_gap the months
@@ -116925,6 +116967,8 @@ te_pa_gen_no_resume = {
 	te_pa_month_shift = { VAR = te_pa_putoff_until_law_colonial_exploitation }
 	te_pa_month_shift = { VAR = te_pa_lawbar_law_neocolonialism }
 	te_pa_month_shift = { VAR = te_pa_putoff_until_law_neocolonialism }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_sectoral_bargaining }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_sectoral_bargaining }
 	te_pa_month_shift = { VAR = te_pa_lawbar_law_statutory_courts }
 	te_pa_month_shift = { VAR = te_pa_putoff_until_law_statutory_courts }
 	te_pa_month_shift = { VAR = te_pa_lawbar_law_revolutionary_guard }
