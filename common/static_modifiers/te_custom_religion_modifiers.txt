@@ -120,6 +120,12 @@ te_cr_cause_utilitarian = {
 	state_pop_support_movement_utilitarian_mult = 0.25
 }
 
+# While the old faith's protector backs the old believers (te_cr_backed).
+te_cr_protector_backing = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	state_pop_support_movement_religious_minority_mult = 0.5
+}
+
 # On the country, from te_cr_refresh_standing alone.
 
 te_cr_revelation = {
@@ -149,6 +155,35 @@ te_cr_peoples_church = {
 te_cr_reconciled = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
 	country_legitimacy_base_add = -20
+}
+
+# On the country, timed, from the break: the old faith's property.
+
+te_cr_estates_sold = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	interest_group_ig_landowners_approval_add = 3
+}
+
+te_cr_new_estates = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	interest_group_ig_landowners_pol_str_mult = 0.25
+}
+
+te_cr_estates_held = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	country_authority_mult = 0.05
+	interest_group_ig_landowners_approval_add = -2
+}
+
+te_cr_estates_given = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	interest_group_ig_devout_approval_add = 5
+}
+
+# On the country, timed: the protector's demand refused.
+te_cr_defiance = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_prestige_mult = 0.05
 }
 
 # On the prophet.

@@ -33,6 +33,7 @@ ALERTS = {
     "iw_detection_high": (SYSTEM_ALERTS, "te_covert_warfare_on", "yellow", "military|te_covert"),
     "banking_crash_risk": (SYSTEM_ALERTS, "te_banking_cycle_running", "yellow", "budget|te_banking"),
     "te_seabed_claims_unused": (SYSTEM_ALERTS, "te_global_commons_enabled", "green", "construction|default"),
+    "te_lum_leaving": (SYSTEM_ALERTS, "te_lum_on", "yellow", "politics|default"),
     "sr_rival_may_lead": (SPACE_ALERTS, "sr_space_race_on", "yellow", "journal"),
     "sr_colony_demand_ahead": (SPACE_ALERTS, "sr_colonies_contested_enabled", "yellow", "journal"),
     "sr_colony_break_ahead": (SPACE_ALERTS, "sr_colonies_contested_enabled", "red", "journal"),
@@ -163,13 +164,13 @@ class GoneRecordTest(unittest.TestCase):
     def test_each_custom_loc_asks_first_whether_the_record_is_gone(self):
         loc = "\n".join(p.read_text(encoding="utf-8-sig") for p in (ROOT / "localization/english").rglob("*.yml"))
         custom = {}
-        for name in ("te_pa_custom_loc.txt", "nuclear_deterrence_custom_loc.txt"):
+        for name in ("te_pa_custom_loc.txt", "nuclear_deterrence_custom_loc.txt", "te_lum_custom_loc.txt"):
             custom.update(parse_text(text(f"common/customizable_localization/{name}")))
         cases = {"te_pa_alert_move_pending": "te_pa_move_firm", "te_pa_alert_move_due": "te_pa_move_firm",
                  "te_pa_alert_org_pt_pending": "te_pa_move_org", "te_pa_alert_org_pt_due": "te_pa_move_org",
                  "te_pa_alert_org_deed": "te_pa_c_deed_state",
                  "nd_alert_crisis": "nd_crisis_opponent", "nd_alert_crisis_acute": "nd_crisis_opponent",
-                 "nd_alert_exchange": "nd_exchange_opponent"}
+                 "nd_alert_exchange": "nd_exchange_opponent", "te_lum_alert_leaving": "te_lum_alert"}
         for name, variable in cases.items():
             with self.subTest(name=name):
                 self.assertRegex(loc, rf"(?m)^ alert_\w+_desc:0 \"\[GetPlayer\.GetCustom\('{name}_text'\)\]\"$")

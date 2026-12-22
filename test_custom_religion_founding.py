@@ -91,7 +91,7 @@ class DoctrineTests(unittest.TestCase):
 class PageTests(unittest.TestCase):
     def test_every_page_has_a_status_line(self):
         pages = set(re.findall(r"name = current_stage value = (\d)", EFFECTS + PICKS + BUTTONS + ENTRY))
-        self.assertEqual(pages, set("1234567"))
+        self.assertEqual(pages, set("12345678"))
         for page in pages:
             self.assertIn(f"desc = je_create_new_religion_status_{page}\n", ENTRY)
 
@@ -139,6 +139,35 @@ class DevoutTests(unittest.TestCase):
                         button.index("remove_all_ideologies = yes"))
         self.assertLess(button.index("remove_all_ideologies = yes"),
                         button.index("te_cr_keep_ideology = "))
+
+
+class AbroadTests(unittest.TestCase):
+    """The owner's ruling: leaving the tradition offends more than a schism within it."""
+
+    def test_leaving_the_tradition_always_offends_more(self):
+        offense = _block(VALUES, "te_cr_offense")
+        cut = offense.index("else_if = {\n\t\tlimit = { religion = ")
+        same_faith = [int(n) for n in re.findall(r"subtract = (\d+)", offense[:cut])]
+        same_tradition = [int(n) for n in re.findall(r"subtract = (\d+)", offense[cut:])]
+        self.assertEqual(same_faith, [10, 30, 25, 40])       # conscience, state church; schism then apostasy
+        self.assertEqual(same_tradition, [10, 15, 25])       # a schism costs nothing under conscience
+        self.assertGreater(same_faith[2], same_faith[0])
+        self.assertGreater(same_faith[3], same_faith[1])
+        self.assertGreater(same_tradition[2], same_tradition[0])
+
+    def test_the_break_abroad_reads_the_old_faith(self):
+        button = _block(PICKS, "create_new_religion")
+        change = button.index("set_state_religion = ")
+        for call in ("te_cr_break_abroad = yes", "te_cr_settle_property = yes"):
+            self.assertLess(button.index(call), change)
+        self.assertLess(change, button.index("te_cr_clergy_conform = yes"))
+
+    def test_a_reconciliation_ends_what_the_property_gave(self):
+        given = set(re.findall(r"add_modifier = \{ name = (\w+)", _block(EFFECTS, "te_cr_settle_property")))
+        back = set(re.findall(r"remove_modifier = (\w+)", _block(EFFECTS, "te_cr_return_property")))
+        self.assertEqual(len(given), 4)
+        self.assertEqual(given, back)
+        self.assertIn("te_cr_return_property = yes", _block(BUTTONS, "te_cr_reconcile"))
 
 
 class StandingTests(unittest.TestCase):

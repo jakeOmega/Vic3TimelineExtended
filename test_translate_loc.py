@@ -279,6 +279,18 @@ class QuoteFormatTests(unittest.TestCase):
     def test_japanese_corner_brackets_with_double_inside(self):
         self.assertEqual(t.localize_quotes('彼は\\"『はい』と言おう\\"と言った', "japanese"), "彼は「『はい』と言おう」と言った")
 
+    def test_korean_keeps_straight_quotes(self):
+        self.assertEqual(t.localize_quotes("“우리는 ‘예’라고 했다.”", "korean"), "\\\"우리는 '예'라고 했다.\\\"")
+        straight = '\\"우리는 \'예\'라고 했다.\\"'
+        self.assertEqual(t.localize_quotes(straight, "korean"), straight)
+
+    def test_korean_quotes_leave_markup_alone(self):
+        value = "[Concept('concept_x', '‘가’')] ‘나’"
+        self.assertEqual(t.localize_quotes(value, "korean"), "[Concept('concept_x', '‘가’')] '나'")
+
+    def test_korean_bare_quote_is_escaped(self):
+        self.assertEqual(t.repair_bare_quotes(' key:0 "그는 "예"라고 했다."', "korean"), '그는 \\"예\\"라고 했다.')
+
     def test_spanish_apostrophe_is_not_a_quote(self):
         self.assertEqual(t.localize_quotes('O’Higgins dijo \\"no\\"', "spanish"), "O’Higgins dijo «no»")
 
@@ -348,6 +360,18 @@ class RussianTermCheckTests(unittest.TestCase):
         }
         self.assertEqual(t.term_mismatches(tm, {"Regional Bloc": "地域ブロック"}, "ja"),
                          [("b", "Regional Bloc", "地域ブロック")])
+
+    def test_korean_renderings_must_appear_whole_with_any_particle(self):
+        tm = {
+            "a": {"en": "The Regional Bloc grows.", "ko": "지역 블록이 성장합니다."},
+            "b": {"en": "The Regional Bloc grows.", "ko": "지역 연합이 성장합니다."},
+        }
+        self.assertEqual(t.term_mismatches(tm, {"Regional Bloc": "지역 블록"}, "ko"),
+                         [("b", "Regional Bloc", "지역 블록")])
+
+    def test_korean_length_ratio_allows_shorter_text(self):
+        en = "Raises the legitimacy of the government by a small amount."
+        self.assertEqual(t.check_translation(en, "정부의 정통성을 조금 높입니다.", "korean"), ([], []))
 
     def test_japanese_length_ratio_allows_shorter_text(self):
         en = "Raises the legitimacy of the government by a small amount."

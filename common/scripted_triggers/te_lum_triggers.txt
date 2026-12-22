@@ -1,0 +1,101 @@
+﻿# ============================================================================
+# LUMINARIES: triggers (docs/systems/mod_systems/luminaries.md)
+# ============================================================================
+
+# The rule, read against its disabled setting so that a game begun before the
+# rule existed runs the system.
+te_lum_on = {
+	NOT = { has_game_rule = te_luminaries_disabled }
+}
+
+# Whether this country takes scope:te_lum_c in: it isn't where they live, it
+# isn't at war with it, and its migration law admits someone it accepts as much
+# as it accepts them (the thresholds of migration_laws.md).
+# Scope: country, with scope:te_lum_c the luminary and scope:te_lum_home_c home.
+te_lum_takes = {
+	NOT = { is_country_type = decentralized }
+	NOT = { this = scope:te_lum_home_c }
+	NOT = { has_war_with = scope:te_lum_home_c }
+	NOT = { has_law = law_type:law_closed_borders }
+	trigger_if = {
+		limit = { has_law = law_type:law_national_quotas }
+		scope:te_lum_c = { character_acceptance = { target = prev value >= acceptance_status_5 } }
+	}
+	trigger_else_if = {
+		limit = { has_law = law_type:law_migration_controls }
+		scope:te_lum_c = { character_acceptance = { target = prev value >= acceptance_status_4 } }
+	}
+	trigger_else_if = {
+		limit = { has_law = law_type:law_selective_immigration }
+		scope:te_lum_c = { character_acceptance = { target = prev value >= 50 } }
+	}
+	trigger_else_if = {
+		limit = {
+			OR = {
+				has_law = law_type:law_border_inspection
+				has_law = law_type:law_guest_workers
+			}
+		}
+		scope:te_lum_c = { character_acceptance = { target = prev value >= acceptance_status_3 } }
+	}
+}
+
+# What Offer a Chair needs, one reason a line on its button.
+# Scope: the country offering; scope:te_lum_c the luminary.
+te_lum_can_offer = {
+	te_lum_on = yes
+	exists = scope:te_lum_c
+	scope:te_lum_c = {
+		is_character_alive = yes
+		exists = owner
+		NOT = { owner = prev }
+		custom_tooltip = {
+			text = te_lum_need_no_offer_tt
+			NOT = { has_variable = te_lum_ofr_by }
+		}
+		custom_tooltip = {
+			text = te_lum_need_not_refused_tt
+			trigger_if = {
+				limit = { has_variable_list = te_lum_no }
+				NOT = { is_target_in_variable_list = { name = te_lum_no target = prev } }
+			}
+		}
+		custom_tooltip = {
+			text = te_lum_need_home_open_tt
+			owner = { NOT = { has_law = law_type:law_closed_borders } }
+		}
+	}
+	custom_tooltip = {
+		text = te_lum_need_open_borders_tt
+		NOT = { has_law = law_type:law_closed_borders }
+	}
+	custom_tooltip = {
+		text = te_lum_need_peace_tt
+		scope:te_lum_c.owner = { NOT = { has_war_with = prev } }
+	}
+	custom_tooltip = {
+		text = te_lum_need_slot_tt
+		te_lum_offers_open < te_lum_offers_max
+	}
+	trigger_if = {
+		limit = { te_lum_pays_soft = yes }
+		custom_tooltip = {
+			text = te_lum_need_soft_tt
+			ch_soft_power_value >= te_lum_chair_soft
+		}
+	}
+	trigger_else = {
+		custom_tooltip = {
+			text = te_lum_need_money_tt
+			in_default = no
+			gold_reserves >= te_lum_chair_cost
+		}
+	}
+}
+
+# Whether this country's offers are paid in Soft Power: its choice in the
+# window, while the Cultural Hegemony entry that earns it is open.
+te_lum_pays_soft = {
+	has_journal_entry = je_cultural_hegemony
+	has_variable = te_lum_pay_soft
+}

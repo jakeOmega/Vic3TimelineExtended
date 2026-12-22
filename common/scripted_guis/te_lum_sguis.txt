@@ -1,0 +1,95 @@
+﻿# ============================================================================
+# LUMINARIES: buttons (docs/systems/mod_systems/luminaries.md)
+# ============================================================================
+# scope = the player's country. Offer a Chair takes the row's luminary as
+# scope:te_lum_c. The rest set the window's and the panel's order, filter and
+# way of paying from scope:op, and write the list again at once.
+# ============================================================================
+
+te_lum_offer_sgui = {
+	scope = country
+	saved_scopes = { te_lum_c }
+
+	is_shown = {
+		te_lum_on = yes
+	}
+
+	ai_is_valid = {
+		always = no
+	}
+
+	is_valid = {
+		te_lum_can_offer = yes
+	}
+
+	effect = {
+		te_lum_offer = yes
+	}
+}
+
+# op: 1 to 4 the order (te_lum_sort), 10 to 12 the filter, 21 pay in money, 22
+# in Soft Power, 31 to 33 the panel's own order (te_lum_msort).
+te_lum_view_sgui = {
+	scope = country
+	saved_scopes = { op }
+
+	is_shown = {
+		te_lum_on = yes
+	}
+
+	ai_is_valid = {
+		always = no
+	}
+
+	is_valid = {
+		trigger_if = {
+			limit = {
+				exists = scope:op
+				scope:op = 22
+			}
+			custom_tooltip = {
+				text = te_lum_need_hegemony_tt
+				has_journal_entry = je_cultural_hegemony
+			}
+		}
+	}
+
+	effect = {
+		if = {
+			limit = { scope:op <= 4 }
+			set_variable = { name = te_lum_sort value = scope:op }
+		}
+		else_if = {
+			limit = { scope:op <= 12 }
+			set_variable = {
+				name = te_lum_filter
+				value = {
+					value = scope:op
+					subtract = 10
+				}
+			}
+		}
+		else_if = {
+			limit = { scope:op = 21 }
+			remove_variable = te_lum_pay_soft
+		}
+		else_if = {
+			limit = { scope:op = 22 }
+			set_variable = { name = te_lum_pay_soft value = 1 }
+		}
+		else = {
+			set_variable = {
+				name = te_lum_msort
+				value = {
+					value = scope:op
+					subtract = 30
+				}
+			}
+			te_lum_count = yes
+		}
+		if = {
+			limit = { scope:op <= 12 }
+			te_lum_rows_write = yes
+		}
+	}
+}

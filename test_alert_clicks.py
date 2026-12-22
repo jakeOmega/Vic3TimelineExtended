@@ -60,6 +60,7 @@ CLICKS = {
     "te_alert_click_sr_tab": {"sr_rival_may_lead"},
     "te_alert_click_ce_tab": {"colonial_empire_falling"},
     "te_alert_click_seabed_tab": {"te_seabed_claims_unused"},
+    "te_alert_click_nation_tab": {"te_lum_leaving"},
 }
 FIRM = "GetPlayer.MakeScope.Var('te_pa_move_firm').GetCompany"
 ORG = "GetPlayer.MakeScope.Var('te_pa_move_org').GetPoliticalMovement"
@@ -77,6 +78,7 @@ TAB_CLICKS = {
     "te_alert_click_sr_tab": ("space_race", []),
     "te_alert_click_ce_tab": ("colonial_empire", []),
     "te_alert_click_seabed_tab": ("seabed", []),
+    "te_alert_click_nation_tab": ("nation", []),
 }
 # The mod's alerts that have no click here: each opens a tab of the mod's own on a vanilla panel through open_panel.
 OWN_TAB_PANELS = {"military|te_nuclear", "military|te_covert", "budget|te_banking"}
@@ -442,6 +444,7 @@ class ClickTest(unittest.TestCase):
             "sr_rival_may_lead": "$te_window_tab_space_race$ " + window,
             "colonial_empire_falling": "$te_window_tab_colonial_empire$ " + window,
             "te_seabed_claims_unused": "$te_window_tab_seabed$ " + window,
+            "te_lum_leaving": "$te_window_tab_nation$ " + window,
         }
         for name, action in expected.items():
             with self.subTest(alert=name):
