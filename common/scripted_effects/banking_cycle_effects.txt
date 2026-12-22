@@ -1947,10 +1947,11 @@ banking_contagion_crash_check = {
 		change_variable = { name = crash_severity multiply = banking_contagion_severity_economy_mult }
 		# [Monetary policy 5a, §15A.2] A lender of last resort whose word is still
 		# good: an imported panic starts a fifth less deep, because depositors know
-		# who stands behind the banks. Off while the guarantor's renege clock runs.
+		# who stands behind the banks. A treaty guarantee's cover scales it (#544).
+		# Off while the guarantor's renege clock runs.
 		if = {
 			limit = { te_mon_has_effective_backstop = yes }
-			change_variable = { name = crash_severity multiply = 0.8 }
+			change_variable = { name = crash_severity multiply = te_mon_backstop_panic_factor }
 		}
 		# Clamp severity to 100
 		if = {
