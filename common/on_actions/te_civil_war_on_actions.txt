@@ -384,6 +384,10 @@ te_civil_war_on_won = {
 			trigger_event = { id = te_scaling_selfcheck.1 days = 30 }
 		}	# TEMPORARY (#1404): te_scaling_selfcheck_effects.txt
 		te_pa_repair_after_civil_war = yes		# Private Actors: probe 8, the firms' records (te_pa_core_effects.txt)
+		if = {
+			limit = { has_variable = te_cr_origin }
+			te_cr_refresh_standing = yes
+		}	# Custom religion: the founding's lasting modifiers
 		te_civil_war_repoint_uprisings = yes
 		te_civil_war_clear = yes
 	}

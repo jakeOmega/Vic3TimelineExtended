@@ -1,0 +1,269 @@
+﻿# Custom religion: the founding (te_custom_religion_effects.txt). Country scope.
+
+# Readiness gained a month while the faith is preached.
+te_cr_preach_rate = {
+	value = 3
+	if = {
+		limit = { has_law = law_type:law_freedom_of_conscience }
+		add = 1
+	}
+	if = {
+		limit = {
+			OR = {
+				has_law = law_type:law_state_religion
+				has_law = law_type:law_theocracy
+			}
+		}
+		subtract = 1
+	}
+	if = {
+		limit = { has_law = law_type:law_state_atheism }
+		subtract = 2
+	}
+	subtract = te_cr_clergy_resistance
+	add = te_cr_movement_help
+	if = {
+		limit = { NOT = { has_variable = te_cr_same_tradition } }
+		subtract = 1
+	}
+	if = {
+		limit = { has_variable = te_cr_fit }
+		add = var:te_cr_fit
+	}
+	add = te_cr_origin_help
+	min = 1
+	max = 8
+}
+
+# Half a point for each 10% of the Devout's clout, while they are unhappy and out of government.
+te_cr_clergy_resistance = {
+	value = 0
+	if = {
+		limit = {
+			ig:ig_devout ?= {
+				is_in_government = no
+				ig_approval < 0
+			}
+		}
+		add = ig:ig_devout.ig_clout
+		multiply = 5
+	}
+}
+
+# Half a point for each doctrine an active movement shares.
+te_cr_movement_help = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cr_mv_anti_war
+			any_political_movement = { is_political_movement_type = movement_anti_war }
+		}
+		add = var:te_cr_mv_anti_war
+	}
+	if = {
+		limit = {
+			has_variable = te_cr_mv_cultural_majority
+			any_political_movement = { is_political_movement_type = movement_cultural_majority }
+		}
+		add = var:te_cr_mv_cultural_majority
+	}
+	if = {
+		limit = {
+			has_variable = te_cr_mv_fascist
+			any_political_movement = { is_political_movement_type = movement_fascist }
+		}
+		add = var:te_cr_mv_fascist
+	}
+	if = {
+		limit = {
+			has_variable = te_cr_mv_labor
+			any_political_movement = { is_political_movement_type = movement_labor }
+		}
+		add = var:te_cr_mv_labor
+	}
+	if = {
+		limit = {
+			has_variable = te_cr_mv_liberal
+			any_political_movement = { is_political_movement_type = movement_liberal }
+		}
+		add = var:te_cr_mv_liberal
+	}
+	if = {
+		limit = {
+			has_variable = te_cr_mv_minority_rights
+			any_political_movement = { is_political_movement_type = movement_minority_rights }
+		}
+		add = var:te_cr_mv_minority_rights
+	}
+	if = {
+		limit = {
+			has_variable = te_cr_mv_positivist
+			any_political_movement = { is_political_movement_type = movement_positivist }
+		}
+		add = var:te_cr_mv_positivist
+	}
+	if = {
+		limit = {
+			has_variable = te_cr_mv_radical
+			any_political_movement = { is_political_movement_type = movement_radical }
+		}
+		add = var:te_cr_mv_radical
+	}
+	if = {
+		limit = {
+			has_variable = te_cr_mv_reactionary
+			any_political_movement = { is_political_movement_type = movement_reactionary }
+		}
+		add = var:te_cr_mv_reactionary
+	}
+	if = {
+		limit = {
+			has_variable = te_cr_mv_religious_majority
+			any_political_movement = { is_political_movement_type = movement_religious_majority }
+		}
+		add = var:te_cr_mv_religious_majority
+	}
+	if = {
+		limit = {
+			has_variable = te_cr_mv_royalist_absolutist
+			any_political_movement = { is_political_movement_type = movement_royalist_absolutist }
+		}
+		add = var:te_cr_mv_royalist_absolutist
+	}
+	if = {
+		limit = {
+			has_variable = te_cr_mv_socialist
+			any_political_movement = { is_political_movement_type = movement_socialist }
+		}
+		add = var:te_cr_mv_socialist
+	}
+	if = {
+		limit = {
+			has_variable = te_cr_mv_utilitarian
+			any_political_movement = { is_political_movement_type = movement_utilitarian }
+		}
+		add = var:te_cr_mv_utilitarian
+	}
+	multiply = 0.5
+}
+
+te_cr_origin_help = {
+	value = 0
+	if = {
+		limit = {
+			te_cr_origin_is = { N = 1 }
+			exists = ruler
+		}
+		add = ruler.popularity
+		divide = 50
+		min = -2
+		max = 2
+	}
+	else_if = {
+		limit = {
+			te_cr_origin_is = { N = 2 }
+			te_cr_has_prophet = yes
+		}
+		add = 1.5
+	}
+	else_if = {
+		limit = {
+			te_cr_origin_is = { N = 4 }
+			ig:ig_devout ?= { ig_approval > 0 }
+		}
+		add = 1
+	}
+	else_if = {
+		limit = { te_cr_origin_is = { N = 5 } }
+		subtract = 1
+	}
+}
+
+# The share of the old believers a break short of 100 Readiness turns into radicals:
+# 1% for every 5 points, and half that for a reform inside the old church.
+te_cr_break_radicals = {
+	value = 100
+	if = {
+		limit = { has_variable = te_cr_ready }
+		subtract = var:te_cr_ready
+	}
+	min = 0
+	divide = 500
+	if = {
+		limit = { te_cr_origin_is = { N = 4 } }
+		multiply = 0.5
+	}
+}
+
+te_cr_break_radicals_percent = {
+	value = te_cr_break_radicals
+	multiply = 100
+}
+
+# The percentage of everyone still outside the faith who convert in a month.
+te_cr_convert_month = {
+	value = 0.5
+	if = {
+		limit = { te_cr_origin_is = { N = 3 } }
+		multiply = 1.5
+	}
+	else_if = {
+		limit = { te_cr_origin_is = { N = 5 } }
+		multiply = 0.75
+	}
+	if = {
+		limit = {
+			OR = {
+				has_law = law_type:law_state_religion
+				has_law = law_type:law_theocracy
+			}
+		}
+		multiply = 1.25
+	}
+	else_if = {
+		limit = { has_law = law_type:law_freedom_of_conscience }
+		multiply = 0.75
+	}
+	else_if = {
+		limit = {
+			OR = {
+				has_law = law_type:law_total_separation
+				has_law = law_type:law_state_atheism
+			}
+		}
+		multiply = 0.5
+	}
+	min = 0.25
+	max = 1.25
+}
+
+te_cr_convert_quarter = {
+	value = te_cr_convert_month
+	multiply = 3
+}
+
+# The percentage of the country that follows the state religion. ROOT is the country.
+te_cr_following_now = {
+	value = 0
+	every_scope_state = {
+		every_scope_pop = {
+			limit = { religion = ROOT.religion }
+			add = total_size
+		}
+	}
+	divide = { value = total_population min = 1 }
+	multiply = 100
+}
+
+# The bar's reading: full once the faith is the state's.
+te_cr_readiness_shown = {
+	value = 0
+	if = {
+		limit = { te_cr_settling = yes }
+		add = 100
+	}
+	else_if = {
+		limit = { has_variable = te_cr_ready }
+		add = var:te_cr_ready
+	}
+}
