@@ -21,7 +21,7 @@ types banking_layout_widget_types
 	### rewrapped above it (gui_modding_guide.md gotcha #52; from #2016).
 	type te_banking_status_sections = flowcontainer {
 		direction = vertical
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
 		spacing = 2
 		visible = "[GetScriptedGui('te_budget_banking_tab_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"

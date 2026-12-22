@@ -614,7 +614,7 @@ types te_tax_overview_widget_types
 	### ======================================================================
 	type te_tax_enacted_table = flowcontainer {
 		direction = vertical
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
 		spacing = 2
 

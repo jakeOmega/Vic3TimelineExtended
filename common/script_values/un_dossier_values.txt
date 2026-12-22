@@ -12,7 +12,8 @@
 #   un_dos_defiance     binding resolutions refused, sanctions busted, the
 #                       court defied
 #   un_dos_violation    authorized mandates violated or abandoned
-#   un_dos_covert       severe covert operations exposed
+#   un_dos_covert       severe covert operations exposed, and lesser ones whose
+#                       target brings the evidence (#802)
 #   un_dos_nuclear      nuclear use, and nuclear programmes referred to the
 #                       Assembly under the Non-Proliferation Treaty (#448)
 #   un_dos_asat         destructive anti-satellite strikes (Global Commons
@@ -64,6 +65,8 @@ un_dos_points_busting = { value = 8 }
 un_dos_points_court = { value = 6 }
 un_dos_points_violation = { value = 20 }
 un_dos_points_covert = { value = 15 }
+# A lesser operation, when its target brings the evidence (covert_un_case_bring).
+un_dos_points_covert_brought = { value = 8 }
 un_dos_points_first_strike = { value = 40 }
 un_dos_points_tactical = { value = 20 }
 un_dos_points_retaliation = { value = 10 }

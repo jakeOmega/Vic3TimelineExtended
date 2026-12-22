@@ -14,7 +14,7 @@
 #   THE DEBTOR gets the guarantee's relief (te_mon_lolr_relief, through the
 #   te_mon_receivership role flag) — creditors ARE reassured by a receiver,
 #   which is why the instrument existed — and pays for it every month:
-#   te_mon_receivership_take, 0.1% of its GDP, straight to the receiver ("the
+#   te_mon_receivership_take, 0.05% to 0.3% of its GDP as agreed, straight to the receiver ("the
 #   customs receipts"), plus -10 legitimacy for ceding its treasury. Its
 #   default under a receivership pays it nothing: te_monetary_on_country_default
 #   tests the GUARANTEE, not this, so there is no te_lolr.1 and the ward's call
@@ -47,8 +47,9 @@ debt_receivership = {
 	max_target_involvement = 2000
 	target_involvement_applies_to = source_country
 
+	# No show_in_lens: the engine refuses an article with required_inputs in
+	# the map lens (logs an error and drops it).
 	flags = {
-		show_in_lens
 		can_be_enforced
 		can_be_renegotiated
 		hostile
@@ -58,6 +59,22 @@ debt_receivership = {
 	# it gets back is te_mon_receivership_take, which dwarfs it.
 	maintenance_paid_by = target_country
 	usage_limit = once_per_treaty
+
+	# Negotiated amount (#544): the monthly payment in basis points of the
+	# debtor's GDP, 5 to 30, 10 (0.1%) the old fixed payment.
+	# te_mon_receivership_take_share reads it through the debtor's
+	# te_mon_receivership_bp, which the monthly discovery copies from the
+	# article. A heavier payment leaves the debtor less to work its debt down
+	# with, and so puts off the exit ramp; as a war goal it costs more infamy.
+	required_inputs = {
+		quantity
+	}
+	quantity_min_value = {
+		value = te_mon_receivership_bp_min
+	}
+	quantity_max_value = {
+		value = te_mon_receivership_bp_max
+	}
 
 	# Two names behind one debt are not two rescues. Declared in 112 too.
 	mutual_exclusions = {
@@ -80,13 +97,6 @@ debt_receivership = {
 		# handed the debtor leverage over the country running its treasury. The
 		# DEBTOR is the source.
 		country_treaty_leverage_generation_add = 500
-	}
-
-	# Lens (1.15 show_in_lens flag): the world-wide half of `visible`, so the
-	# article leaves the lens when its system is off. The rest of `visible`
-	# reads the viewer as the source, which the lens viewer need not be.
-	show_in_lens = {
-		te_mon_full_system = yes
 	}
 
 	visible = {
@@ -234,6 +244,9 @@ debt_receivership = {
 		treaty_categories = { economy }
 		# REQUEST ONLY: nobody offers to have its treasury taken over.
 		article_ai_usage = { request }
+		quantity_input_value = {
+			value = te_mon_receivership_bp_default
+		}
 
 		evaluation_chance = {
 			# Root-only proposal frequency; partner preferences belong in acceptance.
@@ -261,6 +274,13 @@ debt_receivership = {
 					desc = "te_ai_receivership_base"
 					value = -10
 				}
+				# The payment (#544): -1 a basis point above the default.
+				add = {
+					desc = "te_ta_ai_receivership_payment"
+					value = te_ta_draft_receivership_bp
+					subtract = te_mon_receivership_bp_default
+					multiply = -1
+				}
 				if = {
 					limit = {
 						OR = {
@@ -277,6 +297,13 @@ debt_receivership = {
 			}
 			# --- the RECEIVER'S side ----------------------------------------
 			else = {
+				# The payment (#544): +0.5 a basis point above the default.
+				add = {
+					desc = "te_ta_ai_receivership_payment"
+					value = te_ta_draft_receivership_bp
+					subtract = te_mon_receivership_bp_default
+					multiply = 0.5
+				}
 				if = {
 					limit = {
 						exists = scope:source_country.market.owner
@@ -368,6 +395,18 @@ debt_receivership = {
 					divide = 20000000
 					add = 1
 					max = 2.0
+				}
+			}
+			# A heavier payment costs more: x0.88 at 5 basis points, x1 at 10,
+			# x1.5 at 30.
+			if = {
+				limit = { exists = scope:quantity }
+				multiply = {
+					desc = "te_ta_infamy_receivership_payment"
+					value = scope:quantity
+					subtract = te_mon_receivership_bp_default
+					divide = 40
+					add = 1
 				}
 			}
 		}

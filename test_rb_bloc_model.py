@@ -69,6 +69,9 @@ class OverseasTest(unittest.TestCase):
             adj[b].add(a)
         adj["S15"].add("FRONTIER")
         adj["FRONTIER"].add("S15")
+        # A neighbour that another country owns is no land link: ISLAND touches only YYY's part of S0.
+        adj = {f"{k}|XXX": {f"{n}|XXX" for n in v} for k, v in adj.items()}
+        adj["ISLAND|XXX"].add("S0|YYY")
         c = model.Country("XXX", recs, adj)
         for _ in range(3):
             c.refresh()
