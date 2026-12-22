@@ -620,6 +620,15 @@ TITLE_HOOK = "te_tab_header_size"
 TITLE_HEIGHT = 44
 
 
+# What te_system_tab_frame draws under a tab's sections, the entry's modifier
+# strip and Open Journal Entry, flows in slots of the column's width with no
+# anchor (gui_modding_guide.md gotcha #52, #2040). Full screen's column is the
+# title's, so its mounts widen the two slots to it; a tab without an entry has
+# neither, and the override finds no block.
+FOOT_SIZES = ['blockoverride "te_tab_foot_strip_size" {', f"\tminimumsize = {{ {WIDE_WIDTH} -1 }}", "}",
+              'blockoverride "te_tab_foot_button_size" {', f"\tsize = {{ {WIDE_WIDTH} 32 }}", "}"]
+
+
 def _title_size(width: int = WIDE_WIDTH) -> str:
     return f"size = {{ {width} {TITLE_HEIGHT} }}"
 
@@ -655,10 +664,11 @@ def _wide_content(tab: Tab) -> list[str]:
         return ([f"{tab.body} = {{", f'\tblockoverride "{tab.layout}" {{']
                 + [f"\t\t{ln}" for ln in _page_title(*own)]
                 + [f"\t\t{tab.wide} = {{}}", "\t}", "}"])
-    return [f"{tab.body} = {{",
-            f'\tblockoverride "{TITLE_HOOK}" {{', f"\t\t{_title_size()}", "\t}",
+    return ([f"{tab.body} = {{",
+             f'\tblockoverride "{TITLE_HOOK}" {{', f"\t\t{_title_size()}", "\t}"]
+            + [f"\t{ln}" for ln in FOOT_SIZES] + [
             f'\tblockoverride "{tab.layout}" {{', f"\t\t{tab.wide} = {{}}", "\t}",
-            "}"]
+            "}"])
 
 
 def _mount(tab: Tab, wide: bool = False) -> list[str]:
@@ -746,14 +756,17 @@ SR_HEADER_SIZE = ['blockoverride "size" {',
 # Open Journal Entry, the frame's own link (te_system_tab_frame's
 # tab_open_journal default), at its size and with the tab's tooltip; a
 # milestone frame draws it inside the player's own part, under the entry.
-SR_OPEN_JOURNAL = ["button = {",
+SR_OPEN_JOURNAL = ["widget = {",
                    '\tvisible = "[JournalEntry.IsActive]"',
-                   "\tusing = default_button",
-                   "\tparentanchor = hcenter",
-                   "\tsize = { 480 32 }",
-                   '\ttext = "te_system_tab_open_journal"',
-                   '\ttooltip = "te_window_space_race_open_journal_tt"',
-                   '\tonclick = "[InformationPanelBar.OpenJournalEntryPanel(JournalEntry.AccessSelf)]"',
+                   "\tsize = { 520 32 }",
+                   "\tbutton = {",
+                   "\t\tusing = default_button",
+                   "\t\tparentanchor = center",
+                   "\t\tsize = { 480 32 }",
+                   '\t\ttext = "te_system_tab_open_journal"',
+                   '\t\ttooltip = "te_window_space_race_open_journal_tt"',
+                   '\t\tonclick = "[InformationPanelBar.OpenJournalEntryPanel(JournalEntry.AccessSelf)]"',
+                   "\t}",
                    "}"]
 
 

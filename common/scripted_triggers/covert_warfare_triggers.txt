@@ -893,3 +893,28 @@ covert_ai_alerted = {
 		}
 	}
 }
+
+# The evidence of an operation exposed against us can go to the United Nations
+# (#802): the UN stands, we are a member, the operation is not a severe one
+# (covert_warfare.1 records those by itself) and we are not at war with the
+# country behind it.
+# Parameters: $TARGET$ = the perpetrator (a scope: reference)
+#             $VAR$ = the variable on us holding the operation's type code
+# Scope: the defender
+covert_can_bring_un_case = {
+	has_global_variable = un_founded
+	je:je_united_nations ?= { has_modifier = un_member_modifier }
+	has_variable = $VAR$
+	NOT = { covert_code_tier_severe = { VAR = $VAR$ } }
+	NOT = { has_war_with = $TARGET$ }
+}
+
+# We would rather not break with this country: an ally, or on cordial
+# terms or better. For the AI's answer to an exposure (#802).
+# Scope: the defender
+covert_close_to = {
+	OR = {
+		has_treaty_alliance_with = { TARGET = $TARGET$ }
+		$TARGET$.relations:this >= relations_threshold:cordial
+	}
+}

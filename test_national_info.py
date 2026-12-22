@@ -474,15 +474,15 @@ def _close_paren(text, open_paren):
 
 
 def _without_title(lines):
-    """A full-screen mount's lines less its title across the frame (the
+    """A full-screen mount's lines less what widens it to the frame (the
     window's own, spec § 7.1): the te_tab_header_size override, or the page's
-    title a body with no header gets."""
+    title a body with no header gets, and the foot's two slots."""
     out, skip = [], None
     for ln in lines:
         if skip is not None:
             skip = None if ln == skip else skip
             continue
-        m = re.match(rf'^(\t*)(?:blockoverride "{gen.TITLE_HOOK}" \{{|default_header = \{{)$', ln)
+        m = re.match(rf'^(\t*)(?:blockoverride "(?:{gen.TITLE_HOOK}|te_tab_foot_\w+)" \{{|default_header = \{{)$', ln)
         if m:
             skip = m.group(1) + "}"
             continue

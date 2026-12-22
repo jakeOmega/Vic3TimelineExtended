@@ -2025,7 +2025,11 @@ Items 3 and 6 were addressed by #1713. The knockout runs of 2026-11-13
     out, for the owner: draw each row's one to four modifiers as fixed
     widgets shown on `has_modifier` (loses the timed modifier's own tooltip
     and expiry date), or fold the lists behind a toggle like All Modifiers'.
-    The last 2.7 ms are the sections' rows and bars.
+    The last 2.7 ms are the sections' rows and bars. **Done, 2026-12-22**
+    (the owner's choice, #1760): each row's list sits behind its own Show
+    Effects button, closed by default, so a closed list walks nothing.
+    Judicial Independence's list had moved to the National Politics tab,
+    where it and two others stay open. Not measured again.
 17. **The journal-entry update interval** (2026-11-13). Under 1% of the day
     by its task; four runs at three times the default read 6% faster and a
     run at a quarter of it read no slower, which is unresolved ("Journal

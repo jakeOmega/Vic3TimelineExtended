@@ -94,7 +94,7 @@ types te_bulk_tariffs
 				texture = "gfx/interface/icons/trade_icons/max_tariffs.dds"
 			}
 			blockoverride "click" {
-				enabled = "[And( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('te_bulk_tariff_import_max_tariffs_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
+				enabled = "[And( Not( GetMetaPlayer.IsObserver ), And( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('te_bulk_tariff_import_max_tariffs_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"
 				onclick = "[GetScriptedGui('te_bulk_tariff_import_max_tariffs_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 				using = decrease_button_sound
 			}
@@ -112,7 +112,7 @@ types te_bulk_tariffs
 				texture = "gfx/interface/icons/trade_icons/high_tariffs.dds"
 			}
 			blockoverride "click" {
-				enabled = "[And( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('te_bulk_tariff_import_high_tariffs_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
+				enabled = "[And( Not( GetMetaPlayer.IsObserver ), And( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('te_bulk_tariff_import_high_tariffs_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"
 				onclick = "[GetScriptedGui('te_bulk_tariff_import_high_tariffs_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 				using = decrease_button_sound
 			}
@@ -130,7 +130,7 @@ types te_bulk_tariffs
 				texture = "gfx/interface/icons/trade_icons/low_tariffs.dds"
 			}
 			blockoverride "click" {
-				enabled = "[And( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('te_bulk_tariff_import_low_tariffs_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
+				enabled = "[And( Not( GetMetaPlayer.IsObserver ), And( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('te_bulk_tariff_import_low_tariffs_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"
 				onclick = "[GetScriptedGui('te_bulk_tariff_import_low_tariffs_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 				using = decrease_button_sound
 			}
@@ -148,7 +148,7 @@ types te_bulk_tariffs
 				texture = "gfx/interface/icons/trade_icons/no_tariffs_no_subvention.dds"
 			}
 			blockoverride "click" {
-				enabled = "[And( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('te_bulk_tariff_import_no_tariffs_or_subventions_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
+				enabled = "[And( Not( GetMetaPlayer.IsObserver ), And( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('te_bulk_tariff_import_no_tariffs_or_subventions_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"
 				onclick = "[GetScriptedGui('te_bulk_tariff_import_no_tariffs_or_subventions_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 				using = increase_button_sound
 			}
@@ -166,7 +166,7 @@ types te_bulk_tariffs
 				texture = "gfx/interface/icons/trade_icons/low_subvention.dds"
 			}
 			blockoverride "click" {
-				enabled = "[And( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('te_bulk_tariff_import_low_subventions_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
+				enabled = "[And( Not( GetMetaPlayer.IsObserver ), And( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('te_bulk_tariff_import_low_subventions_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"
 				onclick = "[GetScriptedGui('te_bulk_tariff_import_low_subventions_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 				using = increase_button_sound
 			}
@@ -184,7 +184,7 @@ types te_bulk_tariffs
 				texture = "gfx/interface/icons/trade_icons/high_subvention.dds"
 			}
 			blockoverride "click" {
-				enabled = "[And( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('te_bulk_tariff_import_high_subventions_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
+				enabled = "[And( Not( GetMetaPlayer.IsObserver ), And( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('te_bulk_tariff_import_high_subventions_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"
 				onclick = "[GetScriptedGui('te_bulk_tariff_import_high_subventions_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 				using = increase_button_sound
 			}
@@ -202,7 +202,7 @@ types te_bulk_tariffs
 				texture = "gfx/interface/icons/trade_icons/max_subvention.dds"
 			}
 			blockoverride "click" {
-				enabled = "[And( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('te_bulk_tariff_import_max_subventions_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
+				enabled = "[And( Not( GetMetaPlayer.IsObserver ), And( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('te_bulk_tariff_import_max_subventions_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"
 				onclick = "[GetScriptedGui('te_bulk_tariff_import_max_subventions_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 				using = increase_button_sound
 			}
@@ -226,7 +226,7 @@ types te_bulk_tariffs
 				texture = "gfx/interface/icons/trade_icons/max_tariffs.dds"
 			}
 			blockoverride "click" {
-				enabled = "[And( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('te_bulk_tariff_export_max_tariffs_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
+				enabled = "[And( Not( GetMetaPlayer.IsObserver ), And( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('te_bulk_tariff_export_max_tariffs_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"
 				onclick = "[GetScriptedGui('te_bulk_tariff_export_max_tariffs_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 				using = decrease_button_sound
 			}
@@ -244,7 +244,7 @@ types te_bulk_tariffs
 				texture = "gfx/interface/icons/trade_icons/high_tariffs.dds"
 			}
 			blockoverride "click" {
-				enabled = "[And( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('te_bulk_tariff_export_high_tariffs_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
+				enabled = "[And( Not( GetMetaPlayer.IsObserver ), And( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('te_bulk_tariff_export_high_tariffs_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"
 				onclick = "[GetScriptedGui('te_bulk_tariff_export_high_tariffs_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 				using = decrease_button_sound
 			}
@@ -262,7 +262,7 @@ types te_bulk_tariffs
 				texture = "gfx/interface/icons/trade_icons/low_tariffs.dds"
 			}
 			blockoverride "click" {
-				enabled = "[And( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('te_bulk_tariff_export_low_tariffs_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
+				enabled = "[And( Not( GetMetaPlayer.IsObserver ), And( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('te_bulk_tariff_export_low_tariffs_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"
 				onclick = "[GetScriptedGui('te_bulk_tariff_export_low_tariffs_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 				using = decrease_button_sound
 			}
@@ -280,7 +280,7 @@ types te_bulk_tariffs
 				texture = "gfx/interface/icons/trade_icons/no_tariffs_no_subvention.dds"
 			}
 			blockoverride "click" {
-				enabled = "[And( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('te_bulk_tariff_export_no_tariffs_or_subventions_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
+				enabled = "[And( Not( GetMetaPlayer.IsObserver ), And( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('te_bulk_tariff_export_no_tariffs_or_subventions_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"
 				onclick = "[GetScriptedGui('te_bulk_tariff_export_no_tariffs_or_subventions_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 				using = increase_button_sound
 			}
@@ -298,7 +298,7 @@ types te_bulk_tariffs
 				texture = "gfx/interface/icons/trade_icons/low_subvention.dds"
 			}
 			blockoverride "click" {
-				enabled = "[And( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('te_bulk_tariff_export_low_subventions_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
+				enabled = "[And( Not( GetMetaPlayer.IsObserver ), And( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('te_bulk_tariff_export_low_subventions_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"
 				onclick = "[GetScriptedGui('te_bulk_tariff_export_low_subventions_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 				using = increase_button_sound
 			}
@@ -316,7 +316,7 @@ types te_bulk_tariffs
 				texture = "gfx/interface/icons/trade_icons/high_subvention.dds"
 			}
 			blockoverride "click" {
-				enabled = "[And( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('te_bulk_tariff_export_high_subventions_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
+				enabled = "[And( Not( GetMetaPlayer.IsObserver ), And( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('te_bulk_tariff_export_high_subventions_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"
 				onclick = "[GetScriptedGui('te_bulk_tariff_export_high_subventions_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 				using = increase_button_sound
 			}
@@ -334,7 +334,7 @@ types te_bulk_tariffs
 				texture = "gfx/interface/icons/trade_icons/max_subvention.dds"
 			}
 			blockoverride "click" {
-				enabled = "[And( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('te_bulk_tariff_export_max_subventions_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
+				enabled = "[And( Not( GetMetaPlayer.IsObserver ), And( GetScriptedGui('te_tax_native_tariff_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('te_bulk_tariff_export_max_subventions_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"
 				onclick = "[GetScriptedGui('te_bulk_tariff_export_max_subventions_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 				using = increase_button_sound
 			}

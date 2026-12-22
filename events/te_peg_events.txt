@@ -645,7 +645,7 @@ te_peg.3 = {
 			}
 			cancel_enactment = yes
 		}
-		te_enact_law_checked = { LAW = law_type:law_fiat_currency }
+		te_enact_law_checked = { LAW = law_type:law_fiat_currency AS = te_enact_law }
 		# Step 10 removes this from any country off the gold law too; doing it
 		# here as well takes it off the same day.
 		if = {

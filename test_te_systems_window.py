@@ -925,8 +925,10 @@ class TabContentTest(unittest.TestCase):
         self.assertEqual(shown[:1] + live, types)
         self.assertEqual(shown[1:], ["te_sr_sec_colonies_brief"] if m == "solar_colonization" else [])
         self.assertNotIn("JournalEntry", content[:guard])
+        # a fixed slot, unanchored, the button centered in it (gotcha #52, #2040)
+        self.assertRegex(own, r'widget = \{\s*visible = "\[JournalEntry\.IsActive\]"\s*size = \{ 520 32 \}\s*button = \{')
         button = own[own.index("button = {"):]
-        for line in ('visible = "[JournalEntry.IsActive]"', "size = { 480 32 }", 'text = "te_system_tab_open_journal"',
+        for line in ("parentanchor = center", "size = { 480 32 }", 'text = "te_system_tab_open_journal"',
                      'tooltip = "te_window_space_race_open_journal_tt"',
                      'onclick = "[InformationPanelBar.OpenJournalEntryPanel(JournalEntry.AccessSelf)]"'):
             self.assertIn(line, button)
@@ -1282,6 +1284,9 @@ class WideTest(unittest.TestCase):
                     # ^ and $ without re.M: the whole content is the body, its title's width and its layout
                     self.assertRegex(content, rf'^\t+{t.body} = \{{\n'
                                               rf'\t+blockoverride "{gen.TITLE_HOOK}" \{{\n\t+size = \{{ 1620 44 \}}\n\t+\}}\n'
+                                              # the foot's two slots, as wide as the title, so they stay centered
+                                              r'\t+blockoverride "te_tab_foot_strip_size" \{\n\t+minimumsize = \{ 1620 -1 \}\n\t+\}\n'
+                                              r'\t+blockoverride "te_tab_foot_button_size" \{\n\t+size = \{ 1620 32 \}\n\t+\}\n'
                                               rf'\t+blockoverride "{t.layout}" \{{\n'
                                               rf'\t+{t.wide} = \{{\}}\n\t+\}}\n\t+\}}\n\t+\}}$')
         at = [column.index(f'name = "te_systems_window_{t.key}_tab_wide"') for t in gen.TABS]

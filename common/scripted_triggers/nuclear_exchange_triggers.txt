@@ -47,6 +47,12 @@ nd_exchange_offer_valid = {
 	nd_exchange_quiet_days >= 7
 }
 
+# The victim's scope: the launcher's offer on the table carries full terms.
+nd_exchange_offered_full_terms = {
+	var:nd_exchange_role ?= 2
+	var:nd_exchange_opponent ?= { var:nd_exchange_terms ?= 1 }
+}
+
 nd_peacetime_incident_dispatch = {
 	nd_in_peacetime_exchange_with = { ENEMY = scope:nd_strike_victim }
 	OR = {

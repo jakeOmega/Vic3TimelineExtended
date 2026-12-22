@@ -10,7 +10,9 @@
 # its own rate. Lenders and expectations remember how a government has treated
 # its bank: affirming independence builds it (banking_cycle_events.16 A), an
 # override spends it (.16 B), and so does each step of loosening the mandate
-# (te_monetary_settle_mandate_change). It fades by te_mon_cred_stock_decay a
+# (te_monetary_settle_mandate_change). The planned and cooperative debates (.116
+# and .166) do the same: in a command economy the record is of the plan's
+# figures, and it counts there too (te_mon_cred_stock_counts). It fades by te_mon_cred_stock_decay a
 # month, so the record of a decade ago still counts for something and that of
 # a generation ago for little. It is a variable, so a revolution's winner keeps
 # the nation's record.

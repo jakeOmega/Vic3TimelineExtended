@@ -2482,3 +2482,40 @@ nd_upkeep_subs_line = {
 		localization_key = nd_empty
 	}
 }
+
+# The top-bar alerts' texts (#2251), as te_pa_fm_kind_now does for A Move Abroad: the top bar can keep an alert after
+# its `valid` turns false and reads its text then, so each text's first line is for the record gone, and reads none of
+# it (common/alert_types/te_system_alerts.txt). test_top_bar_alerts.py holds every alert that reads a scope out of a variable to this.
+nd_alert_crisis_text = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { NOT = { has_variable = nd_crisis_opponent } }
+		localization_key = nd_alert_crisis_over
+	}
+	text = {
+		localization_key = nd_alert_crisis_live
+	}
+}
+nd_alert_crisis_acute_text = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { NOT = { has_variable = nd_crisis_opponent } }
+		localization_key = nd_alert_crisis_over
+	}
+	text = {
+		localization_key = nd_alert_crisis_acute_live
+	}
+}
+nd_alert_exchange_text = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { NOT = { has_variable = nd_exchange_opponent } }
+		localization_key = nd_alert_exchange_over
+	}
+	text = {
+		localization_key = nd_alert_exchange_live
+	}
+}
