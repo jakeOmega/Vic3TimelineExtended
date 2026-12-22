@@ -1005,11 +1005,16 @@ WOMEN_WORKER_PARITY = 0.5
 FAMILY_BASE = 0.2417
 CHAIN_STEP, CHAIN_CAP = 0.02, 0.2  # per consecutive year of net inflow, at most
 # Labour migrants' least share of a migration, where refugees leave room for it (#1067, owner 2026-12-18: about 10%).
-# Families' weight stops short of it: with every transport tech and ten years of inflow it passed 1 - refugees, and at
-# war (CRISIS_AT_WAR) it did so from the first steamers, so a state's migrants had no workers at all. Refugees above
+# Families' weight stops short of it: with every transport tech and ten years of inflow it passed 1 - refugees, and with
+# refugees at 0.3 it did so from the first steamers, so a state's migrants had no workers at all. Refugees above
 # 1 - LABOUR_FLOOR still take the whole remainder.
 LABOUR_FLOOR = 0.1
-CRISIS_AT_WAR = 0.3               # refugees' weight while the owner is at war, before devastation and turmoil
+# The trouble a state's people leave (te_demog_crisis, demographics_model.origin_trouble; 2026-12-22): refugees' share of
+# its departures. Its devastation counts whole. Until 2026-12-22 turmoil counted whole too, a war anywhere added 0.3 to
+# every state of the country, and arrivals took the trouble of the state they came to.
+CRISIS_TURMOIL_MIN = 0.15         # turmoil below it makes no refugees (vanilla's MASS_MIGRATION_ORIGIN_MIN_TURMOIL)
+CRISIS_OCCUPIED = 0.3             # at war, x the share of the country the enemy holds
+CRISIS_FAMINE = 0.6               # a famine in the state
 # ---- The residual's booking keeps the structure plausible (migrant booking, 2026-10-12) ---------------------------
 # docs/testing/demographics-migrant-booking-2026-10-12.md. The residual is the engine's own migration (its per-state
 # weekly statistics agree with it, in starving states too), and the engine moves whole pops, which have no age or sex:

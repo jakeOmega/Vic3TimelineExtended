@@ -1726,7 +1726,7 @@ class TestRebook(unittest.TestCase):
         self.assertEqual(RB.transport_techs(), techs)
         self.assertLessEqual({"law_women_in_the_fields", "law_women_own_property", "law_women_in_the_workplace",
                               "law_womens_suffrage", "law_protected_class"}, RB.women_laws())
-        country = {"laws": frozenset({"law_protected_class"}), "techs": techs, "at_war": False}
+        country = {"laws": frozenset({"law_protected_class"}), "techs": techs}
         inp = RB.inputs({"owner": "3", "vars": {}}, None, country, 1990, {})
         self.assertAlmostEqual(inp.mods[P.WOMENS_WORK_TYPE], 0.2, places=9)
         self.assertAlmostEqual(M.women_worker_share(inp), M.women_worker_share(

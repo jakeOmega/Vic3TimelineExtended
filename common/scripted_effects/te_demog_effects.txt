@@ -162,6 +162,11 @@
 #                       Net Migration); a country's from its states' sums
 #   te_dg_mig_raw       state: the whole residual before the noise band, known moves included; the country's sum of it
 #                       (te_demog_country_census) is the census log's gate figure
+#   te_dg_ref_share     state: the share of the last step's migrants booked as refugees, 0-1: departures by the state's own
+#                       trouble (te_demog_crisis), arrivals by the owner's te_dg_ref_in; no variable when none were
+#   te_dg_ref_in        country: the share of its states' arrivals who are refugees from its own losing states, from its last
+#                       census (te_demog_country_census), read by the next year's steps (te_demog_arrivals_refugee).
+#                       Arrivals from abroad count as no refugees until the world migrant pool says what they fled
 #   te_dg_inflow_years  state: consecutive steps of net inflow (chain migration)
 #   te_dg_war_seen      country: the dead of all its wars at the last monthly pulse
 #   te_dg_war_year      country: the year's rise in war dead, until its yearly pulse (read by the
@@ -766,6 +771,10 @@ te_demog_seed = {
 	# no migration yet (only a step's flows write it): the country's census sums it over every state with a census
 	set_variable = { name = te_dg_net_migration value = 0 }
 	set_variable = { name = te_dg_mig_raw value = 0 }
+	if = {
+		limit = { has_variable = te_dg_ref_share }
+		remove_variable = te_dg_ref_share
+	}
 	set_variable = { name = te_dg_pf value = 0 }
 	set_variable = { name = te_dg_pm value = 0 }
 	set_variable = { name = te_dg_pa value = 300 }
@@ -1517,7 +1526,25 @@ te_demog_flows = {
 		set_variable = { name = te_dg_inflow_years value = 0 }
 	}
 	# the profile (demographics_model.migrant_profile)
-	set_local_variable = { name = te_dg_refugee value = te_demog_crisis }
+	# refugees: departures by this state's own trouble; arrivals by what the people moving inside the country left, a year
+	# behind (te_dg_ref_in): a calm state takes refugees in, and its own trouble says nothing about where they came from
+	set_local_variable = { name = te_dg_refugee value = 0 }
+	if = {
+		limit = { local_var:te_dg_mig_out > 0 }
+		set_local_variable = { name = te_dg_refugee value = te_demog_crisis }
+	}
+	else_if = {
+		limit = { local_var:te_dg_mig_in > 0 }
+		set_local_variable = { name = te_dg_refugee value = te_demog_arrivals_refugee }
+	}
+	if = {
+		limit = { local_var:te_dg_refugee > 0 }
+		set_variable = { name = te_dg_ref_share value = local_var:te_dg_refugee }
+	}
+	else_if = {
+		limit = { has_variable = te_dg_ref_share }
+		remove_variable = te_dg_ref_share
+	}
 	# women's share of the workers over parity: the labour kind's women follow it and the jobs (2026-10-25)
 	set_local_variable = { name = te_dg_wpar value = { value = local_var:te_dg_fws divide = { value = te_demog_k_women_worker_parity min = 0.01 } } }
 	set_local_variable = {
@@ -2626,6 +2653,11 @@ te_demog_country_census = {
 	set_local_variable = { name = te_dg_c_deaths value = 0 }
 	set_local_variable = { name = te_dg_c_mig value = 0 }
 	set_local_variable = { name = te_dg_c_mig_raw value = 0 }
+	# the refugees among the moves inside the country (te_dg_ref_in): its losing states' departures, those of them who
+	# fled, and its gaining states' arrivals
+	set_local_variable = { name = te_dg_c_ref_out value = 0 }
+	set_local_variable = { name = te_dg_c_ref_fled value = 0 }
+	set_local_variable = { name = te_dg_c_ref_in value = 0 }
 	# 1 once any of its states' figures came from a step (te_demog_set_trend)
 	set_local_variable = { name = te_dg_c_stepped value = 0 }
 	set_local_variable = { name = te_dg_c_tfr_w value = 0 }
@@ -2761,6 +2793,24 @@ te_demog_country_census = {
 			limit = { has_variable = te_dg_mig_raw }
 			change_local_variable = { name = te_dg_c_mig_raw add = var:te_dg_mig_raw }
 		}
+		# the engine's own migration: the known moves (te_dg_rs_net) are booked by their own profiles
+		set_local_variable = { name = te_dg_c_s_mig value = var:te_dg_net_migration }
+		if = {
+			limit = { has_variable = te_dg_rs_net }
+			change_local_variable = { name = te_dg_c_s_mig subtract = var:te_dg_rs_net }
+		}
+		if = {
+			limit = { local_var:te_dg_c_s_mig > 0 }
+			change_local_variable = { name = te_dg_c_ref_in add = local_var:te_dg_c_s_mig }
+		}
+		else_if = {
+			limit = { local_var:te_dg_c_s_mig < 0 }
+			change_local_variable = { name = te_dg_c_ref_out subtract = local_var:te_dg_c_s_mig }
+			if = {
+				limit = { has_variable = te_dg_ref_share }
+				change_local_variable = { name = te_dg_c_ref_fled subtract = { value = local_var:te_dg_c_s_mig multiply = var:te_dg_ref_share } }
+			}
+		}
 		change_local_variable = { name = te_dg_c_tfr_w add = { value = var:te_dg_tfr multiply = var:te_dg_w1549 } }
 		# the projection's: the model's own children per woman (phase 2 step 4), the shown one where a state
 		# has none yet (an old save's, before its next step)
@@ -2868,6 +2918,21 @@ te_demog_country_census = {
 		set_variable = { name = te_dg_net_migration value = local_var:te_dg_c_mig }
 		set_variable = { name = te_dg_mig_rate value = { value = local_var:te_dg_c_mig divide = { value = local_var:te_dg_c_people min = 1 } multiply = 1000 } }
 		set_variable = { name = te_dg_mig_raw value = local_var:te_dg_c_mig_raw }
+		# The refugees' share of its arrivals (demographics_model.country_refugee_share). The people who moved inside the
+		# country are the smaller of what its states lost and gained, the fled share of them refugees; the rest of the
+		# arrivals came from abroad, with none. That is the fled over the larger of the two sums.
+		set_variable = { name = te_dg_ref_in value = 0 }
+		if = {
+			limit = {
+				local_var:te_dg_c_ref_in > 0
+				local_var:te_dg_c_ref_fled > 0
+			}
+			if = {
+				limit = { local_var:te_dg_c_ref_out > local_var:te_dg_c_ref_in }
+				set_local_variable = { name = te_dg_c_ref_in value = local_var:te_dg_c_ref_out }
+			}
+			set_variable = { name = te_dg_ref_in value = { value = local_var:te_dg_c_ref_fled divide = { value = local_var:te_dg_c_ref_in min = 1 } max = 1 } }
+		}
 		set_variable = { name = te_dg_tfr value = { value = local_var:te_dg_c_tfr_w divide = { value = local_var:te_dg_c_women min = 1 } } }
 		set_variable = { name = te_dg_e0 value = { value = local_var:te_dg_c_e0_w divide = { value = local_var:te_dg_c_pm min = 0.00001 } } }
 		# women's and men's, the same weights (issue #1029: the Life Expectancy hover)

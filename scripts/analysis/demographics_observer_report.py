@@ -91,8 +91,9 @@ FIELDS = ("tag", "year", "people", "median", "tfr", "e0", "e65", "imr", "cbr", "
           "working", "old", "sex_balance", "gini", "wc", "primacy", "crisis", "devastation", "turmoil")
 # fields later lines carry: mig_raw per 1,000 people, signed; lag a count; from phase 2 step 4, the census's
 # births and deaths terms in force (m_b, m_d) and the step's on-top scales (bz, dz), people-weighted over the
-# country's census states, the share of its people in clamped states, and war (1 at war)
-OPTIONAL = ("mig_raw", "lag", "m_b", "m_d", "bz", "dz", "clamped", "war")
+# country's census states, the share of its people in clamped states, and war (1 at war); from 2026-12-22, ref_in,
+# the share of its states' arrivals who are refugees from its own states
+OPTIONAL = ("mig_raw", "lag", "m_b", "m_d", "bz", "dz", "clamped", "war", "ref_in")
 TEXT_OPTIONAL = ("date",)       # the calendar date, e.g. "January 8, 2069"
 MONTHS = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
           "November", "December")
