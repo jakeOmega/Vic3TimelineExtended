@@ -892,6 +892,10 @@ class TransitTest(unittest.TestCase):
         self.assertIn("modifier:country_sr_drive_antimatter_bool = yes", antimatter)
         # The drive runs on Antimatter Yards, which buy the good (2026-12), not on a built Facility.
         self.assertIn("has_active_production_method = pm_sr_space_command_antimatter_yards", antimatter)
+        # Looked up in each state: the panel reads the drive many times a frame, and
+        # a walk of every building the country has led its script profile (#2080).
+        self.assertRegex(antimatter, r"any_scope_state = \{\s*b:building_space_command \?= \{")
+        self.assertNotIn("scope_building", antimatter)
         for body in (fusion, antimatter):
             self.assertNotIn("has_technology_researched", body)
 
