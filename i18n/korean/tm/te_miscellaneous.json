@@ -41895,6 +41895,14 @@
   "en": " The $rule_te_small_economy_construction_rule$ game rule has been changed since the last yearly update, and its new setting applies from the next one.",
   "ko": " 마지막 연례 갱신 이후 $rule_te_small_economy_construction_rule$ 게임 규칙이 변경되었으며, 새 설정은 다음 갱신부터 적용됩니다."
  },
+ "te_nation_effects_hide": {
+  "en": "Hide Effects",
+  "ko": "효과 숨기기"
+ },
+ "te_nation_effects_show": {
+  "en": "Show Effects",
+  "ko": "효과 표시"
+ },
  "te_nation_gdpg_fewer": {
   "en": "Show Fewer",
   "ko": "간략히 표시"

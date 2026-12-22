@@ -400,8 +400,12 @@
   "ko": "기타 지출"
  },
  "te_budget_chart_other_expense_tt": {
-  "en": "What the rows above leave of the budget's weekly expenses: temporary flows and uncategorized items.",
-  "ko": "예산의 주간 지출에서 위 항목들을 뺀 나머지로, 일시적 흐름과 미분류 항목입니다."
+  "en": "What the game's weekly total holds beyond the rows above: temporary flows and uncategorized items. It is negative when the total leaves out part of a row.[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.GetWelfarePaymentsExpenses, '(CFixedPoint)0' ), 'te_budget_chart_other_expense_welfare', 'te_pa_empty' )]",
+  "ko": "게임이 집계한 주간 총액 가운데 위 항목들에 들지 않는 부분으로, 일시적 흐름과 미분류 항목입니다. 총액에서 어떤 항목의 일부가 빠지면 음수가 됩니다.[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.GetWelfarePaymentsExpenses, '(CFixedPoint)0' ), 'te_budget_chart_other_expense_welfare', 'te_pa_empty' )]"
+ },
+ "te_budget_chart_other_expense_welfare": {
+  "en": "\\n\\nWelfare Payments read 0 this week. If the country pays welfare, the payments are counted here.",
+  "ko": "\\n\\n이번 주 복지 급여가 0으로 표시됩니다. 국가가 복지 급여를 지급한다면 그 금액은 여기에 집계됩니다."
  },
  "te_budget_chart_other_income": {
   "en": "Other Income",

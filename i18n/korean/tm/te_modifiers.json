@@ -1251,6 +1251,14 @@
   "en": "With Algorithmic Governance, the system that writes the law also judges it.",
   "ko": "알고리즘 통치에서는 법을 만드는 시스템이 법을 심판하기도 합니다."
  },
+ "country_pa_action_backlash_mult": {
+  "en": "Backlash to Actions Against Firms and Organizations",
+  "ko": "회사와 조직에 대한 조치의 반발"
+ },
+ "country_pa_action_backlash_mult_desc": {
+  "en": "How much more or less backlash there is when the state moves against a firm or an organization: the [concept_approval] it loses with their backers and the [Concept('concept_radical','radicals')] it makes. An inquiry, an audit, a suit, a levy and an imposed liability all count.",
+  "ko": "국가가 회사나 조직에 맞서 움직일 때 생기는 반발의 증감입니다. 반발은 그 후원 세력에게서 잃는 [concept_approval]와 그로 인해 생기는 [Concept('concept_radical','급진파')]입니다. 조사, 감사, 소송, 부담금, 강제 부과된 책무가 모두 포함됩니다."
+ },
  "country_participant_diplomatic_play_escalation_weekly_add": {
   "en": "Weekly Escalation in [Concept('concept_diplomatic_play', 'Diplomatic Plays')] You Joined",
   "ko": "자신이 참여한 [Concept('concept_diplomatic_play', '외교전')]의 주간 단계적 확대"
