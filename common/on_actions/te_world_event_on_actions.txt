@@ -1,0 +1,81 @@
+﻿# ============================================================================
+# THE WORLD PRIZE: hooks (docs/systems/mod_systems/world_events.md)
+# ============================================================================
+# The prize's month runs from te_lum_world_month_on_action, after the
+# luminaries' own. These are the deeds the jury for Peace counts, and the year's
+# check that the founder's name still reads.
+
+# Root = a war leader
+on_peace_agreement_signed_war_leader = {
+	on_actions = { te_wp_peace_signed }
+}
+te_wp_peace_signed = {
+	effect = { te_wp_deed = { N = te_wp_deed_war WHY = 1 } }
+}
+
+# Root = Releasing Country
+on_country_released_as_independent = {
+	on_actions = { te_wp_country_freed }
+}
+te_wp_country_freed = {
+	effect = { te_wp_freed_one = yes }
+}
+
+# Root = the play. A ruler honored for peace who starts a war is remembered.
+on_diplo_play_war_start = {
+	on_actions = { te_wp_war_started }
+}
+te_wp_war_started = {
+	effect = {
+		initiator ?= {
+			if = {
+				limit = { has_modifier = te_wp_peacemaker }
+				remove_modifier = te_wp_peacemaker
+				add_modifier = { name = te_wp_peace_broken years = 5 }
+			}
+		}
+	}
+}
+
+# The window's calendar, bidders and records, whichever of the systems it shows
+# are running.
+on_monthly_pulse = {
+	on_actions = { te_we_month_on_action }
+}
+te_we_month_on_action = {
+	trigger = {
+		OR = {
+			has_global_variable = ch_we_fair_stage
+			te_lum_on = yes
+		}
+	}
+	effect = { te_we_month = yes }
+}
+
+on_yearly_pulse = {
+	on_actions = { te_wp_founder_check }
+}
+te_wp_founder_check = {
+	trigger = {
+		has_global_variable = te_wp_founded
+		NOT = { has_global_variable = te_selfcheck_wp_founder_done }
+		te_history_month_index >= {
+			value = global_var:te_wp_founded
+			add = 60
+		}
+	}
+	effect = {
+		set_global_variable = { name = te_selfcheck_wp_founder_done value = yes }
+		if = {
+			limit = {
+				has_global_variable = te_wp_founder
+				exists = global_var:te_wp_founder
+				global_var:te_wp_co ?= { exists = executive }
+			}
+			debug_log = "TE_SELF_CHECK OK te_wp_founder (five years on the World Prize's founder still reads, and their company has an executive) name=[GetGlobalVariable('te_wp_founder').GetCharacter.GetLastName] date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN te_wp_founder (the World Prize's founder is gone from the void, or their company has gone or has no executive: docs/testing/world-events-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+	}
+}

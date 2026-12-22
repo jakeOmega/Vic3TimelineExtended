@@ -10,7 +10,7 @@
 #   te_lum_scan        months to the next look at the whole world
 #   te_lum_b_c         the country abroad that appeals to them most
 #   te_lum_h_<term>, te_lum_b_<term>   what home and that country come to on
-#                      field, accept, free, pay, lang, peace, ties, and all
+#                      field, accept, free, pay, lang, peace, ties, prize, and all
 #   te_lum_why         the biggest reason abroad leads (1 free, 2 accept,
 #                      3 field, 4 pay, 5 peace)
 #   te_lum_fx_<fix>    what would keep them, in points: free, accept, field
@@ -19,7 +19,7 @@
 #                      whom, months to the answer, set when paid in Soft Power
 #   te_lum_no (list), te_lum_no_m   who they have refused, and for how long
 # On the country: te_lum_n_sci, te_lum_n_art (how many live here), te_lum_b_sci,
-# te_lum_b_art (what they count for: a Kept In one is half), te_lum_mine (list,
+# te_lum_b_art (what they count for: a Kept In one is half, a laureate two), te_lum_mine (list,
 # in the panel's order), te_lum_gone (list, who left us), te_lum_uni, te_lum_arts,
 # te_lum_p, te_lum_sci (yearly), te_lum_alert (who leaves soonest), te_lum_ofr_n,
 # and a player's te_lum_rows (the window's list) with its filter, order and
@@ -227,6 +227,7 @@ te_lum_read = {
 	set_variable = { name = te_lum_$W$_lang value = scope:$FROM$.te_lum_t_lang }
 	set_variable = { name = te_lum_$W$_peace value = scope:$FROM$.te_lum_t_peace }
 	set_variable = { name = te_lum_$W$_ties value = scope:$FROM$.te_lum_t_ties }
+	set_variable = { name = te_lum_$W$_prize value = scope:$FROM$.te_lum_t_prize }
 	set_variable = { name = te_lum_$W$_all value = scope:$FROM$.te_lum_appeal }
 }
 
@@ -683,6 +684,11 @@ te_lum_count_one = {
 	if = {
 		limit = { scope:te_lum_counting = { var:te_lum_state ?= 3 } }
 		change_variable = { name = te_lum_b_$K$ add = 0.5 }
+	}
+	else_if = {
+		# A World Prize laureate counts for two.
+		limit = { scope:te_lum_counting = { has_variable = te_wp_won } }
+		change_variable = { name = te_lum_b_$K$ add = 2 }
 	}
 	else = {
 		change_variable = { name = te_lum_b_$K$ add = 1 }

@@ -18,10 +18,13 @@ te_lum_world_month_on_action = {
 				te_lum_world_start = yes
 			}
 			te_lum_world_month = yes
+			# The World Prize's month, after the luminaries' (te_world_event_effects.txt).
+			te_wp_world_month = yes
 		}
 		else_if = {
 			limit = { has_global_variable = te_lum_started }
 			te_lum_world_teardown = yes
+			te_wp_world_teardown = yes
 		}
 	}
 }
@@ -84,6 +87,7 @@ te_lum_country_month_on_action = {
 				NOT = { is_country_type = decentralized }
 			}
 			te_lum_country_month = yes
+			te_wp_country_month = yes
 		}
 		else_if = {
 			limit = {
@@ -94,6 +98,7 @@ te_lum_country_month_on_action = {
 				}
 			}
 			te_lum_country_teardown = yes
+			te_wp_country_teardown = yes
 		}
 	}
 }

@@ -72,6 +72,14 @@ te_lum_effect_line = {
 	type = character
 	random_valid = no
 	text = {
+		trigger = { has_role = character_role_te_scientist has_variable = te_wp_won }
+		localization_key = te_lum_effect_sci_won
+	}
+	text = {
+		trigger = { has_role = character_role_te_artist has_variable = te_wp_won }
+		localization_key = te_lum_effect_art_won
+	}
+	text = {
 		trigger = { has_role = character_role_te_scientist }
 		localization_key = te_lum_effect_sci
 	}

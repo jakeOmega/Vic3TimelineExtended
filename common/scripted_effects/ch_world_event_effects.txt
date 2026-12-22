@@ -57,14 +57,14 @@ ch_we_monthly = {
 			}
 		}
 	}
-	ch_we_tick = { E = fair CODE = 1 CALL = ch_world_events.1 GAP = 12 }
-	ch_we_tick = { E = games CODE = 2 CALL = ch_world_events.2 GAP = 0 }
-	ch_we_tick = { E = cup CODE = 3 CALL = ch_world_events.3 GAP = 0 }
+	ch_we_tick = { E = fair CODE = 1 GAP = 12 }
+	ch_we_tick = { E = games CODE = 2 GAP = 0 }
+	ch_we_tick = { E = cup CODE = 3 GAP = 0 }
 }
 
 # One month of one event. $E$ fair, games or cup; $CODE$ 1 to 3, what the
-# events' text reads the event's name from (var:ch_we_event_code); $CALL$ the
-# call event; $GAP$ the months between its year and the next call.
+# events' text reads the event's name from (var:ch_we_event_code); $GAP$ the
+# months between its year and the next call.
 # Stages (global_var:ch_we_$E$_stage): 0 waiting for the call, 1 the call is
 # open, 2 a host is building. global_var:ch_we_$E$_timer counts the months
 # left in the stage.
@@ -83,7 +83,7 @@ ch_we_tick = {
 			set_global_variable = { name = ch_we_$E$_stage value = 1 }
 			set_global_variable = { name = ch_we_$E$_timer value = ch_we_call_months }
 			set_global_variable = { name = ch_we_$E$_wsum value = 0 }
-			# the AI answers first, so a player's event shows its chance
+			# the AI answers first, so a player's window shows its chance
 			# against their bids
 			every_country = {
 				limit = {
@@ -105,24 +105,20 @@ ch_we_tick = {
 					ch_we_place_bid = { E = $E$ TIER = 1 }
 				}
 			}
-			# a player answers by its standing instruction: 1 never, 2 a
-			# modest bid, none set asks
+			# A player's standing instruction may answer: 2 a modest bid.
+			# With none set the alert te_we_bids_open asks, and the World
+			# Events window takes the bid (te_we_bid_sgui); 1 is never.
 			every_country = {
 				limit = {
 					is_ai = no
 					has_journal_entry = je_cultural_hegemony
 					has_variable = ch_soft_power
 					var:ch_soft_power >= ch_we_bid_cost_1
-					NOT = { var:ch_we_$E$_standing ?= 1 }
+					var:ch_we_$E$_standing ?= 2
 				}
-				if = {
-					limit = { var:ch_we_$E$_standing ?= 2 }
-					ch_we_place_bid = { E = $E$ TIER = 1 }
-				}
-				else = {
-					trigger_event = { id = $CALL$ }
-				}
+				ch_we_place_bid = { E = $E$ TIER = 1 }
 			}
+			te_we_bidders = { E = $E$ }
 		}
 		# ---- the award ----
 		else_if = {
@@ -209,6 +205,22 @@ ch_we_tick = {
 						multiplier = ch_we_weekly_cost
 					}
 				}
+				# A player who bid hears of it in an event, any other in the
+				# feed.
+				every_country = {
+					limit = {
+						is_ai = no
+						has_journal_entry = je_cultural_hegemony
+					}
+					set_variable = { name = ch_we_event_code value = $CODE$ }
+					if = {
+						limit = { has_variable = ch_we_$E$_bid }
+						trigger_event = { id = ch_world_events.5 }
+					}
+					else = {
+						post_notification = te_we_host_chosen
+					}
+				}
 				every_country = {
 					limit = { has_variable = ch_we_$E$_bid }
 					if = {
@@ -229,14 +241,6 @@ ch_we_tick = {
 					}
 					remove_variable = ch_we_$E$_bid
 					remove_variable = ch_we_$E$_w
-				}
-				every_country = {
-					limit = {
-						is_ai = no
-						has_journal_entry = je_cultural_hegemony
-					}
-					set_variable = { name = ch_we_event_code value = $CODE$ }
-					trigger_event = { id = ch_world_events.5 }
 				}
 				set_global_variable = { name = ch_we_$E$_stage value = 2 }
 				set_global_variable = { name = ch_we_$E$_timer value = ch_we_build_months }
@@ -399,6 +403,7 @@ ch_we_tick = {
 					limit = { has_variable = ch_we_$E$_boycott }
 					remove_variable = ch_we_$E$_boycott
 				}
+				te_we_log_host = { E = $E$ CODE = $CODE$ }
 				set_global_variable = { name = ch_we_$E$_last_host value = scope:ch_we_host }
 				remove_global_variable = ch_we_$E$_host
 				set_global_variable = { name = ch_we_$E$_stage value = 0 }

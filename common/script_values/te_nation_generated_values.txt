@@ -494,6 +494,10 @@ te_nation_src_luminaries_count = {
 		limit = { has_modifier = te_lum_scientists }
 		add = 1
 	}
+	if = {
+		limit = { has_modifier = te_wp_seat_here }
+		add = 1
+	}
 }
 
 # Used by: the monthly pulse, for te_nation_src_tax_views
@@ -4914,6 +4918,10 @@ te_nation_types_international_count = {
 		add = 1
 	}
 	if = {
+		limit = { has_modifier = te_wp_seat_here }
+		add = 1
+	}
+	if = {
 		limit = { has_modifier = un_antarctic_policy_modifier }
 		add = 1
 	}
@@ -5103,6 +5111,10 @@ te_nation_group_standing_count = {
 		add = 1
 	}
 	if = {
+		limit = { has_modifier = te_wp_seat_here }
+		add = 1
+	}
+	if = {
 		limit = { has_modifier = un_antarctic_policy_modifier }
 		add = 1
 	}
@@ -5242,6 +5254,10 @@ te_nation_type_country_prestige_mult_count = {
 	}
 	if = {
 		limit = { has_modifier = te_debris_cleaner_prestige }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_wp_seat_here }
 		add = 1
 	}
 }

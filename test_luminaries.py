@@ -32,7 +32,7 @@ ON_ACTIONS = script("common/on_actions/te_lum_on_actions.txt")
 GUI = read("gui/te_luminaries.gui")
 LOC = dict(re.findall(r'(?m)^ ([\w.]+):\d* "(.*)"$',
                       "\n".join(p.read_text(encoding="utf-8-sig") for p in (ROOT / "localization/english").glob("*.yml"))))
-TERMS = ("field", "accept", "free", "pay", "lang", "peace", "ties")
+TERMS = ("field", "accept", "free", "pay", "lang", "peace", "ties", "prize")
 
 
 def constant(name: str) -> float:
@@ -40,7 +40,7 @@ def constant(name: str) -> float:
 
 
 class AppealTest(unittest.TestCase):
-    def test_the_sum_and_the_stored_terms_are_the_same_seven(self):
+    def test_the_sum_and_the_stored_terms_are_the_same_eight(self):
         self.assertEqual(sorted(re.findall(r"add = te_lum_t_(\w+)", block(VALUES, "te_lum_appeal"))), sorted(TERMS))
         stored = re.findall(r"te_lum_\$W\$_(\w+) value = scope:\$FROM\$\.te_lum_t_(\w+)", block(EFFECTS, "te_lum_read"))
         self.assertEqual(sorted(stored), sorted((t, t) for t in TERMS))
