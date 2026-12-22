@@ -20,7 +20,7 @@
 # "has_game_rule on a Setting No File Defines Is True"), and vanilla's one script reader,
 # ai_strategy_default's wanted_construction_output (00_default_strategy.txt), names
 # free_construction_unscaled. It logged no error at load, so whether it now takes Maximum's
-# branch (+10 for every country) is unread; the mod's INJECT may replace that field anyway (#1771).
+# branch (+10 for every country) is unread; the mod's INJECT restates that field without the read (#1771).
 # test_free_construction_rule.py keeps this file in step with vanilla's.
 free_construction = {
 	default = free_construction_scaled_player_exemption

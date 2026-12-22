@@ -22,13 +22,20 @@ at the caller that names it, and the `te_debug_*` harnesses are read too.
 Each target falls in one class:
 
 - `likely_false`: something at a call site says the trigger cannot yet hold.
-  `modifier_same_block`: the trigger reads `has_modifier = X` (or its `NOT`)
-  and the calling entity adds (removes) `X` before the call, which that
-  block cannot see yet. `law_lag`: the trigger reads `modifier:` sums,
+  `modifier_same_block`: the trigger reads `has_modifier = X` (or its `NOT`),
+  at any depth and through the mod's scripted triggers, and the calling
+  entity adds (removes) `X` before the call, which that block cannot see
+  yet. `unmeasured_same_block`: the same with `has_amendment` after an
+  `add_amendment`, or `has_journal_entry` after an `add_journal_entry`:
+  nobody has measured whether the block sees them. (`activate_law` takes
+  effect at once, so `has_law` after it is no flag.) `set_after_call`: the
+  trigger needs a variable or a variable list that the entity writes only
+  after the call. `law_lag`: the trigger reads `modifier:` sums,
   directly or through a mod scripted trigger or script value, and the call
   is made where a law has just changed (a law's file, an on_action run from
-  `on_law_activated`, or after an `activate_law` in the same entity): the
-  new law is not in `modifier:` reads that day.
+  `on_law_activated`, a scripted effect either of them reaches, or after an
+  `activate_law` in the same entity): the new law is not in `modifier:`
+  reads that day.
 - `set_before`: at every call, each condition of the trigger is either
   tested by a `limit` the call sits inside (an `if` or an iterator on the
   way to it, or the calling event's own `trigger` for a call in its
@@ -47,10 +54,15 @@ Each target falls in one class:
   the engine reads the trigger again on the day the event is due, which the
   self-check `delayed_trigger_fire_probe` settles, and the report lists those
   apart.
+- `recount`: a review whose call count is out of date. A review speaks for
+  the calls that existed when it was written, so it says how many it read:
+  one when it says nothing, else `[3 calls]` anywhere in its reason. A new
+  delayed call to the event, or one gone, fails until someone reads the
+  trigger against the calls again and corrects the figure (#1772).
 - `review`: the rest.
 
-`likely_false` and `review` are the flags: `--strict` fails on them, and on a
-tag on an event that is no longer a delayed target with a trigger.
+`likely_false`, `recount` and `review` are the flags: `--strict` fails on
+them, and on a tag on an event that is no longer a delayed target with a trigger.
 
 The fix for a trigger that waits for something to become true is no
 top-level `trigger` and the conditions in `immediate` as
@@ -81,6 +93,7 @@ TAG = "delayed_trigger"
 REPORT = os.path.join("docs", "engine", "delayed_event_trigger_report.md")
 
 _TOKEN_RE = re.compile(r'"[^"\n]*"|[{}]|\?=|[<>!=]=?|[^\s{}<>!=?"]+')
+_CALLS_RE = re.compile(r"\[(\d+) calls?\]")
 _OPS = {"=", "?=", "<", ">", "<=", ">=", "!="}
 
 
@@ -193,9 +206,15 @@ class Target:
     cls: str = "review"
 
     @property
+    def reviewed_calls(self) -> int:
+        """How many calls the review says it read."""
+        m = _CALLS_RE.search(self.exemption["rationale"]) if self.exemption else None
+        return int(m.group(1)) if m else 1
+
+    @property
     def cancels(self) -> bool:
         """A review saying the trigger also cancels the event."""
-        return bool(self.exemption) and self.exemption["rationale"].lower().startswith("cancels")
+        return self.cls == "reviewed" and bool(self.exemption) and self.exemption["rationale"].lower().startswith("cancels")
 
 
 @dataclass
@@ -222,7 +241,7 @@ class AuditResult(_AuditResult):
 
     @property
     def unreviewed(self) -> list[Target]:
-        return [t for t in self.flags if t.cls in ("likely_false", "review")]
+        return [t for t in self.flags if t.cls in ("likely_false", "recount", "review")]
 
     @property
     def exemptions(self) -> list[Target]:
@@ -271,6 +290,60 @@ def _modifier_name(node: Node) -> str | None:
     return name.value if name is not None else None
 
 
+_AMENDS = {"add_amendment": "has_amendment", "add_journal_entry": "has_journal_entry"}
+_WRITES = {"set_variable", "set_global_variable", "add_to_variable_list", "add_to_global_variable_list"}
+_LIST_TESTS = {"is_target_in_variable_list", "is_target_in_global_variable_list"}
+
+
+def _type_name(node: Node) -> str | None:
+    if node.value is not None:
+        return node.value
+    kind = node.child("type")
+    return kind.value if kind is not None else None
+
+
+def _tests(node: Node, helpers: dict[str, Node], negated: bool = False, open_: tuple = ()):
+    """`(key, name, negated)` for each named test the block holds at any depth
+    (`has_modifier = X`, `has_variable = X`, a variable list walked or
+    searched, ...), through the mod's scripted triggers. Scopes are not
+    followed: a test on another scope is listed like one on this."""
+    for n in node.children:
+        flips = n.key in ("NOT", "NOR", "NAND")
+        if n.value is not None:
+            if n.key in helpers and n.key not in open_ and len(open_) < 4:
+                yield from _tests(helpers[n.key], helpers, negated ^ (n.value == "no"), open_ + (n.key,))
+            else:
+                yield n.key, n.value, negated
+            continue
+        if n.key in _LIST_TESTS or (n.key.startswith("any_in_") and n.child("variable") is not None):
+            name = n.child("name") if n.key in _LIST_TESTS else n.child("variable")
+            if name is not None and name.value:
+                yield "list", name.value, negated
+        yield from _tests(n, helpers, negated ^ flips, open_)
+
+
+def _same_block_reasons(trigger: Node, helpers: dict[str, Node], before: list[Node], after: list[Node]) -> list[str]:
+    """Why the trigger can't hold, or may not, given what runs before and
+    after the call in the calling entity."""
+    added = {_modifier_name(m) for m in before if m.key == "add_modifier"}
+    removed = {_modifier_name(m) for m in before if m.key == "remove_modifier"}
+    given = {(_AMENDS[m.key], _type_name(m)) for m in before if m.key in _AMENDS}
+    late = ({_modifier_name(m) for m in after if m.key in _WRITES}
+            - {_modifier_name(m) for m in before if m.key in _WRITES})
+    reasons = []
+    for key, name, negated in _tests(trigger, helpers):
+        if key == "has_modifier" and not negated and name in added:
+            reasons.append(f"modifier_same_block: `{name}` is added before the call")
+        elif key == "has_modifier" and negated and name in removed:
+            reasons.append(f"modifier_same_block: `{name}` is removed before the call")
+        elif (key, name) in given and not negated:
+            reasons.append(f"unmeasured_same_block: `{name}` is added before the call, and whether the same block "
+                           "sees it is not known")
+        elif (key == "list" or key.startswith("has_") and "variable" in key) and not negated and name in late:
+            reasons.append(f"set_after_call: `{name}` is written only after the call")
+    return list(dict.fromkeys(reasons))
+
+
 _EXCLUSIVE_PARENTS = {"random_list", "switch", "first_valid"}
 _NOT_RUN = {"limit", "trigger", "ai_chance", "weight", "possible", "potential", "is_shown",
             "is_valid", "visible", "cancel", "is_triggered_only", "title", "desc", "flavor"}
@@ -308,6 +381,24 @@ def _run_before(entity: Node, call: Node) -> list[Node]:
             if child.key in ("else", "else_if") and sib.key in ("if", "else_if"):
                 continue
             out.extend(m for m in sib.walk())
+    return out
+
+
+def _run_after(entity: Node, call: Node) -> list[Node]:
+    """The nodes that can run after `call` in its entity: `_run_before`'s
+    walk, over the later siblings."""
+    path = _path(entity, call) or [entity, call]
+    out: list[Node] = []
+    for parent, child in zip(path, path[1:]):
+        if parent.key in _EXCLUSIVE_PARENTS:
+            continue
+        later = parent.children[next(i for i, c in enumerate(parent.children) if c is child) + 1:]
+        for sib in later:
+            if sib.key in _NOT_RUN or (sib.key == "option" and child.key == "option" and parent is entity):
+                continue
+            if child.key in ("if", "else_if") and sib.key in ("else", "else_if"):
+                continue
+            out.extend(sib.walk())
     return out
 
 
@@ -402,19 +493,35 @@ class _Files:
         return None
 
 
-def _sites(mod_path: str):
+def _law_effects(g, law_hooks: set[str]) -> set[str]:
+    """The scripted effects a law's own file or an `on_law_activated` hook
+    calls, directly or through others."""
+    callees: dict[str, set[str]] = {}
+    for callee, calls in g.effect_calls.items():
+        for (rel, _ln, _pk, _sw, _conds, entity, kind, _params) in calls:
+            from_law = rel.replace(os.sep, "/").startswith("common/laws/") or (kind == "on_action" and entity in law_hooks)
+            callees.setdefault("" if from_law else entity, set()).add(callee)
+    reached: set[str] = set()
+    todo = list(callees.get("", ()))
+    while todo:
+        name = todo.pop()
+        if name not in reached:
+            reached.add(name)
+            todo.extend(callees.get(name, ()))
+    return reached
+
+
+def _sites(g):
     """`(event id, file, line, entity, delay)` for every delayed
     `trigger_event`; an id passed as `$EVENT$` is read at the caller that
     names it, as `script_call_graph` does."""
-    import event_context_audit as eca
     import script_call_graph as scg
 
-    g = eca.build_graph(mod_path, include_console=True, strip_directives=True)
     seen = set()
     for raw_id, sites in sorted(g.sites_by_event.items()):
         eid = raw_id.strip('"')
         for s in sites:
-            if s.via != "trigger_event" or not s.delayed or scg._a_caller_fills_zero(g, s):
+            if s.via != "trigger_event" or not s.delayed or scg.every_caller_fills_zero(g, s):
                 continue
             if s.origin and not s.param_event:
                 file, line, entity = s.origin  # a literal id inside `$WHO$ = { … }`
@@ -443,10 +550,13 @@ def audit(mod_state=None, mod_path: str | None = None) -> AuditResult:
     helpers.update(_defined_names(mod_path, os.path.join("common", "script_values")))
     law_hooks = _law_hook_on_actions(mod_path)
     files = _Files(mod_path)
+    import event_context_audit as eca
+    graph = eca.build_graph(mod_path, include_console=True, strip_directives=True)
+    law_effects = _law_effects(graph, law_hooks)
 
     result = AuditResult()
     by_event: dict[str, list[Call]] = {}
-    for target, rel, line, entity_name, delay in _sites(mod_path):
+    for target, rel, line, entity_name, delay in _sites(graph):
         result.calls += 1
         call = Call(rel, line, entity_name, delay)
         by_event.setdefault(target, []).append(call)
@@ -458,20 +568,12 @@ def audit(mod_state=None, mod_path: str | None = None) -> AuditResult:
             continue
         entity, node = found
         before = _run_before(entity, node)
-        added = {_modifier_name(m) for m in before if m.key == "add_modifier"}
-        removed = {_modifier_name(m) for m in before if m.key == "remove_modifier"}
         held, set_vars = _holds_at(entity, node)
-        reasons = []
-        for cond in trigger.children:
-            if cond.key == "has_modifier" and cond.value in added:
-                reasons.append(f"modifier_same_block: `{cond.value}` is added before the call")
-            elif cond.key == "NOT":
-                inner = cond.child("has_modifier")
-                if inner is not None and inner.value in removed:
-                    reasons.append(f"modifier_same_block: `{inner.value}` is removed before the call")
+        reasons = _same_block_reasons(trigger, helpers, before, _run_after(entity, node))
         law_context = (
             rel.startswith("common/laws/")
             or entity_name in law_hooks
+            or entity_name in law_effects
             or any(m.key == "activate_law" for m in before)
         )
         if law_context and _reads_modifier(trigger, helpers):
@@ -500,7 +602,7 @@ def audit(mod_state=None, mod_path: str | None = None) -> AuditResult:
         )
         t.exemption = parse_reviewed(trigger.comment, (TAG,))
         if t.exemption:
-            t.cls = "reviewed"
+            t.cls = "reviewed" if t.reviewed_calls == len(calls) else "recount"
         elif any(c.reason for c in calls):
             t.cls = "likely_false"
         elif all(c.set_before for c in calls):
@@ -519,6 +621,7 @@ def audit(mod_state=None, mod_path: str | None = None) -> AuditResult:
 
 _HEADINGS = (
     ("likely_false", "Likely false when queued"),
+    ("recount", "Reviewed for another number of calls: read the trigger against each call again"),
     ("review", "Not reviewed: read the trigger against each call"),
     ("set_before", "Restated or set by the caller before the call"),
     ("reviewed", "Reviewed: true when queued"),
@@ -551,7 +654,8 @@ def render_report(result: AuditResult) -> str:
         "`trigger` and the conditions in `immediate` as `if = { limit = { ... } }`; for a visible event, a",
         "hidden relay with no trigger that opens it on the day (`te_judiciary_events.7`, `.8`,",
         "`decolonization_events.81`). One checked is marked `# REVIEWED YYYY-MM-DD (delayed_trigger): why`",
-        "on its `trigger = {` line; a rationale starting \"cancels\" marks a trigger that also stops an event",
+        "on its `trigger = {` line, with `[3 calls]` in the reason when more than one call queues it, so that",
+        "a new call asks for a new look (#1772); a rationale starting \"cancels\" marks a trigger that also stops an event",
         "whose premise went away during the delay, which works only if the engine reads the trigger again",
         "when the event is due (self-check `delayed_trigger_fire_probe`).",
         "",
@@ -629,7 +733,11 @@ def main(argv: list[str] | None = None) -> int:
             write_text(os.path.join(mod_path, REPORT), report)
             return None
         if args.strict:
-            lines = [f"{t.file}:{t.line}: {t.event} ({t.cls})" for t in result.unreviewed]
+            lines = [f"{t.file}:{t.line}: {t.event} ({t.cls})"
+                     + (f": the review read {t.reviewed_calls} call(s) and {len(t.calls)} queue it now: read the "
+                        f"trigger against each, then put `[{len(t.calls)} calls]` in the reason"
+                        if t.cls == "recount" else "")
+                     for t in result.unreviewed]
             lines += [f"{s.file}:{s.line}: {s.event} (stale delayed_trigger tag)" for s in result.stale]
             return "\n".join(lines) if lines else f"{len(result.targets)} delayed targets with a trigger, all reviewed."
         return report

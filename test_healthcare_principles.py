@@ -62,6 +62,11 @@ def _block(body, name):
     return {k: 1.0 if v == "yes" else float(v) for k, v in re.findall(r"(?m)^\s*(\w+) = (\S+)\s*$", found.group(1))}
 
 
+def _entry_lines(text, name):
+    """{field: value} of a flat top-level entry's numeric lines."""
+    return {k: float(v) for k, v in re.findall(r"(?m)^\s*(\w+) = (-?[\d.]+)\s*$", _entry(text, name))}
+
+
 class TestHealthcarePrinciples(unittest.TestCase):
 
     @classmethod
@@ -117,13 +122,16 @@ class TestHealthcareAid(unittest.TestCase):
 
     ARTICLES = ROOT / "common" / "treaty_articles" / "extra_treaty_articles.txt"
 
+    MODIFIERS = ROOT / "common" / "static_modifiers" / "te_treaty_amount_modifiers.txt"
+
     def test_the_recipient_takes_access_and_the_absorbed_line(self):
-        body = _entry(self.ARTICLES.read_text(encoding="utf-8-sig"), "healthcare_aid")
-        self.assertEqual(_block(body, "target_modifier"), {
-            "country_treaty_leverage_generation_add": 200.0, ACCESS: 0.1, SPREAD: 0.1,
-            "state_infection_treatment_add": 0.1, ABSORBED: -0.05,
-            "state_standard_of_living_add": 1.0})
-        self.assertEqual(_block(body, "source_modifier"), {COST: 0.1})
+        """Half of each line a step, level + 1 steps (#544): test_treaty_amounts.py holds level 1 to the old figures."""
+        text = self.MODIFIERS.read_text(encoding="utf-8-sig")
+        received = _entry_lines(text, "te_ta_healthcare_aid_received")
+        self.assertEqual(received, {
+            ACCESS: 0.05, SPREAD: 0.05, "state_infection_treatment_add": 0.05, ABSORBED: -0.025,
+            "state_standard_of_living_add": 0.5})
+        self.assertEqual(_entry_lines(text, "te_ta_healthcare_aid_given"), {COST: 0.1})
 
     def test_no_engine_mortality_line_is_left_on_top(self):
         """state_mortality_mult sat on top of the census's rate under Full; with it went its cause tag."""

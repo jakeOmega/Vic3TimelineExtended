@@ -372,6 +372,13 @@ nd_incident_coverup_exposed = {
 	country_prestige_mult = -0.05
 }
 
+# The launcher of an accidental strike answered for it in full terms the victim
+# accepted (nd_exchange_honor_terms).
+nd_exchange_terms_accepted = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_prestige_mult = -0.1
+}
+
 # Radioactive contamination around a weapons accident (state scope).
 nd_weapons_accident_contamination = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds

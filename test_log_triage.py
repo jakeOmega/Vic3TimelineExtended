@@ -607,6 +607,78 @@ class HarnessSessionTests(unittest.TestCase):
         block = section(fx.report(harness_root=self.root, harness_since=dt.date(2026, 11, 20)), "Harness sessions")
         self.assertIn("settled_check: 1 save", block)
 
+    def record(self, text, apply=True, newline="\n"):
+        path = os.path.join(self.docs, "docs", "testing", "y-playtest.md")
+        with open(path, "wb") as fh:
+            fh.write(text.replace("\n", newline).encode("utf-8"))
+        out = log_triage.record_verdicts(self.root, dt.date(2026, 11, 20), self.docs, apply=apply,
+                                         tz=dt.timezone(dt.timedelta(hours=-7)))
+        with open(path, "rb") as fh:
+            return "\n".join(out), fh.read().decode("utf-8")
+
+    @staticmethod
+    def ok(name, rest=""):
+        return (name, "OK", "session", f"effects.txt:3: TE_SELF_CHECK OK {name}{rest}")
+
+    def test_record_verdicts_writes_the_row(self):
+        line = " date=January 21, 1837 country=OZH slack=0.863 (the pool is read)"
+        self.run_folder("20261121T100000Z", self.summary("te_qa_fixture_aaa", [self.ok("one_check", line)]))
+        self.run_folder("20261122T020000Z", self.summary("te_qa_fixture_bbb", [self.ok("one_check", line)]))
+        table = "| Check | Expect |\n|---|---|\n| `one_check` (probe 2) | a verdict |\n"
+        verdict = ("**OK 2026-11-21** (the QA harness, fixture bbb, run 20261122T020000Z, January 21, 1837: "
+                   "`country=OZH slack=0.863`; OK in all 2 runs that read it, 2 fixtures since 2026-11-21)")
+        out, text = self.record(table, apply=False)
+        self.assertEqual(text, table)
+        self.assertIn(f"docs/testing/y-playtest.md:3 one_check: {verdict}", out)
+        # After the bracketed label (test_private_actors_trust.py reads a row's opening), line endings kept.
+        out, text = self.record(table, newline="\r\n")
+        self.assertEqual(text, table.replace("(probe 2)", f"(probe 2) {verdict}").replace("\n", "\r\n"))
+        # Written once: the row now holds a dated verdict.
+        again = log_triage.record_verdicts(self.root, dt.date(2026, 11, 20), self.docs, apply=True)
+        self.assertEqual(again, ["0 verdicts written"])
+
+    def test_record_verdicts_stays_out_of_a_bold_run_and_escapes_a_pipe(self):
+        self.run_folder("20261121T200000Z", self.summary("te_qa_copy_a", [self.ok("one_check", " (left | right)")]))
+        _out, text = self.record("| **Self-check `one_check`.** Reads a\\|b. | x |\n")
+        self.assertEqual(text, "| **Self-check `one_check`.** Reads a\\|b. **OK 2026-11-21** (the QA harness, "
+                               "save te_qa_copy_a, run 20261121T200000Z: left \\| right) | x |\n")
+
+    def test_record_verdicts_leaves_the_rest_to_a_person(self):
+        self.run_folder("20261121T200000Z", self.summary("te_qa_copy_a", [
+            ("bad_check", "BROKEN", "session", "TE_SELF_CHECK BROKEN bad_check"),
+            ("info_check", "INFO", "session", "TE_SELF_CHECK INFO info_check"),
+            self.ok("bad_check_2"), self.ok("rowless_check"), self.ok("twin_a"), self.ok("twin_b"),
+            self.ok("split_check"), ("lone_check", "OK", "session (not vouched for)", "TE_SELF_CHECK OK lone_check")]))
+        self.run_folder("20261122T200000Z", self.summary("te_qa_copy_a", [self.ok("bad_check")]))
+        table = ("| `bad_check` | x |\n| `info_check` | x |\n| `twin_a`, `twin_b` | x |\n| `lone_check` | x |\n"
+                 "| `TE_SELF_CHECK OK split_check` | x |\n| `TE_SELF_CHECK BROKEN split_check` | x |\n\n"
+                 "`rowless_check` waits.\n")
+        out, text = self.record(table)
+        self.assertEqual([ln.split(":")[0].strip() for ln in out.split("\n") if ln.startswith("  ")][1:],
+                         ["bad_check", "bad_check_2", "info_check", "lone_check", "rowless_check", "twin_a", "twin_b"])
+        self.assertIn("bad_check: a BROKEN reading", out)
+        self.assertIn("info_check: read INFO, not only OK", out)
+        self.assertIn("rowless_check: no table row names it", out)
+        self.assertIn("twin_a: its row (y-playtest.md:3) also names twin_b", out)
+        # A check with a row for each verdict takes it in the OK row.
+        self.assertIn("| `TE_SELF_CHECK OK split_check` **OK 2026-11-21**", text)
+        self.assertIn("| `TE_SELF_CHECK BROKEN split_check` | x |", text)
+        self.assertEqual(text.count("**OK"), 1)
+
+    def test_record_verdicts_writes_into_play_test_lists_only(self):
+        self.run_folder("20261121T200000Z", self.summary("te_qa_copy_a", [self.ok("one_check")]))
+        path = os.path.join(self.docs, "docs", "testing", "evidence.md")
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write("| `one_check` | x |\n")
+        out = log_triage.record_verdicts(self.root, dt.date(2026, 11, 20), self.docs, apply=True)
+        self.assertEqual(out[0], "0 verdicts written")
+        self.assertIn("  one_check: no play-test list has a row for it, only evidence.md:1", out)
+
+    def test_a_verdict_in_prose_does_not_record_a_check_with_a_row(self):
+        lists = {"a-playtest.md": "| `one_check` | x |\n\n`one_check` read OK 2026-12-01.\n"}
+        self.assertFalse(log_triage._verdict_recorded("one_check", lists))
+        self.assertTrue(log_triage._verdict_recorded("one_check", {"a-playtest.md": "`one_check` read OK 2026-12-01.\n"}))
+
     def test_no_backup_root_or_no_session(self):
         self.assertEqual(log_triage.harness_sessions(None, dt.date(2026, 11, 20), self.docs),
                          ["  no run folders under (no game_qa_backup_path)"])
