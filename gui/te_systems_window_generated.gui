@@ -2131,6 +2131,7 @@ types te_systems_window_generated_types
 
 		### suborbital
 		te_system_tab_frame = {
+			blockoverride "tab_anchor" {}
 			blockoverride "tab_country" {}
 			visible = "[GetScriptedGui('te_window_space_race_suborbital_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"
 			blockoverride "tab_header" {
@@ -2156,7 +2157,7 @@ types te_systems_window_generated_types
 				### The player's own: the live sections and Open Journal Entry, under the entry.
 				flowcontainer = {
 					using = te_own_country_only
-					parentanchor = hcenter
+					minimumsize = { 520 -1 }
 					direction = vertical
 					ignoreinvisible = yes
 
@@ -2191,6 +2192,7 @@ types te_systems_window_generated_types
 
 		### orbital
 		te_system_tab_frame = {
+			blockoverride "tab_anchor" {}
 			blockoverride "tab_country" {}
 			visible = "[GetScriptedGui('te_window_space_race_orbital_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"
 			blockoverride "tab_header" {
@@ -2216,7 +2218,7 @@ types te_systems_window_generated_types
 				### The player's own: the live sections and Open Journal Entry, under the entry.
 				flowcontainer = {
 					using = te_own_country_only
-					parentanchor = hcenter
+					minimumsize = { 520 -1 }
 					direction = vertical
 					ignoreinvisible = yes
 
@@ -2251,6 +2253,7 @@ types te_systems_window_generated_types
 
 		### moon_landing
 		te_system_tab_frame = {
+			blockoverride "tab_anchor" {}
 			blockoverride "tab_country" {}
 			visible = "[GetScriptedGui('te_window_space_race_moon_landing_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"
 			blockoverride "tab_header" {
@@ -2276,7 +2279,7 @@ types te_systems_window_generated_types
 				### The player's own: the live sections and Open Journal Entry, under the entry.
 				flowcontainer = {
 					using = te_own_country_only
-					parentanchor = hcenter
+					minimumsize = { 520 -1 }
 					direction = vertical
 					ignoreinvisible = yes
 
@@ -2311,6 +2314,7 @@ types te_systems_window_generated_types
 
 		### probe
 		te_system_tab_frame = {
+			blockoverride "tab_anchor" {}
 			blockoverride "tab_country" {}
 			visible = "[GetScriptedGui('te_window_space_race_probe_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"
 			blockoverride "tab_header" {
@@ -2336,7 +2340,7 @@ types te_systems_window_generated_types
 				### The player's own: the live sections and Open Journal Entry, under the entry.
 				flowcontainer = {
 					using = te_own_country_only
-					parentanchor = hcenter
+					minimumsize = { 520 -1 }
 					direction = vertical
 					ignoreinvisible = yes
 
@@ -2371,6 +2375,7 @@ types te_systems_window_generated_types
 
 		### mars_landing
 		te_system_tab_frame = {
+			blockoverride "tab_anchor" {}
 			blockoverride "tab_country" {}
 			visible = "[GetScriptedGui('te_window_space_race_mars_landing_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"
 			blockoverride "tab_header" {
@@ -2396,7 +2401,7 @@ types te_systems_window_generated_types
 				### The player's own: the live sections and Open Journal Entry, under the entry.
 				flowcontainer = {
 					using = te_own_country_only
-					parentanchor = hcenter
+					minimumsize = { 520 -1 }
 					direction = vertical
 					ignoreinvisible = yes
 
@@ -2431,6 +2436,7 @@ types te_systems_window_generated_types
 
 		### interstellar_probe
 		te_system_tab_frame = {
+			blockoverride "tab_anchor" {}
 			blockoverride "tab_country" {}
 			visible = "[GetScriptedGui('te_window_space_race_interstellar_probe_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"
 			blockoverride "tab_header" {
@@ -2456,7 +2462,7 @@ types te_systems_window_generated_types
 				### The player's own: the live sections and Open Journal Entry, under the entry.
 				flowcontainer = {
 					using = te_own_country_only
-					parentanchor = hcenter
+					minimumsize = { 520 -1 }
 					direction = vertical
 					ignoreinvisible = yes
 
@@ -2491,6 +2497,7 @@ types te_systems_window_generated_types
 
 		### interstellar_results
 		te_system_tab_frame = {
+			blockoverride "tab_anchor" {}
 			blockoverride "tab_country" {}
 			visible = "[GetScriptedGui('te_window_space_race_interstellar_results_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"
 			blockoverride "tab_header" {
@@ -2516,7 +2523,7 @@ types te_systems_window_generated_types
 				### The player's own: the live sections and Open Journal Entry, under the entry.
 				flowcontainer = {
 					using = te_own_country_only
-					parentanchor = hcenter
+					minimumsize = { 520 -1 }
 					direction = vertical
 					ignoreinvisible = yes
 
@@ -2548,6 +2555,7 @@ types te_systems_window_generated_types
 
 		### solar_colonization
 		te_system_tab_frame = {
+			blockoverride "tab_anchor" {}
 			blockoverride "tab_country" {}
 			visible = "[GetScriptedGui('te_window_space_race_solar_colonization_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"
 			blockoverride "tab_header" {
@@ -2574,7 +2582,7 @@ types te_systems_window_generated_types
 				### The player's own: the live sections and Open Journal Entry, under the entry.
 				flowcontainer = {
 					using = te_own_country_only
-					parentanchor = hcenter
+					minimumsize = { 520 -1 }
 					direction = vertical
 					ignoreinvisible = yes
 
@@ -2623,7 +2631,7 @@ types te_systems_window_generated_types
 
 		flowcontainer = {
 			using = te_own_country_only
-			parentanchor = hcenter
+			minimumsize = { 520 -1 }
 			direction = vertical
 			ignoreinvisible = yes
 
@@ -2650,7 +2658,7 @@ types te_systems_window_generated_types
 
 		flowcontainer = {
 			using = te_own_country_only
-			parentanchor = hcenter
+			minimumsize = { 520 -1 }
 			direction = vertical
 			ignoreinvisible = yes
 

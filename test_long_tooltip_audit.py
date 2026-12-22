@@ -5,7 +5,7 @@ one or two `.gui` files. The crux is the rendered length (splices expanded,
 a `GetCustom` its entry's longest branch, a concept its name, each other
 `[...]` and icons one character, format codes none), which references count
 (`text`, `tooltip`, `Localize`, `SelectLocalization`), what counts as a How
-section, the tagged suppression, stale tags included, and the backlog.
+section, the tagged suppression, stale tags included.
 """
 from __future__ import annotations
 
@@ -243,14 +243,12 @@ class RepoTests(unittest.TestCase):
             os.path.join(root, "server", "post_load.py"))["POST_LOAD_AUDITS"])
 
     def test_the_mod_has_no_failing_flag(self):
-        # CI runs it --strict (#1213): every flag is fixed, carries its
-        # check-tagged REVIEWED comment or is in the backlog at no more than
-        # its recorded length (#2293), and no tag or backlog entry is stale.
+        # CI runs it --strict (#1213): every flag is fixed or carries its
+        # check-tagged REVIEWED comment, and no tag is stale.
         from path_constants import mod_path
         result = audit(mod_path)
         self.assertEqual(result.unreviewed, [])
         self.assertEqual(result.stale, [])
-        self.assertEqual(result.stale_backlog, [])
 
     def test_ci_runs_it_strict(self):
         import audit_registry  # CI runs the registry's audits (scripts/run_audits.py)
@@ -325,59 +323,6 @@ class CustomLocTests(_Fixture):
         self.assertEqual(self.keys(result), ["te_tt"])
         self.assertEqual(result.flags[0].via, [(THRESHOLD + 1, ["te_status", "te_status_long"])])
         self.assertIn("`te_status → te_status_long` (501)", render_report(result))
-
-
-class BacklogTests(_Fixture):
-    def backlog(self, **keys: int) -> None:
-        path = os.path.join(self.root, "docs", "audits", "long_tooltip_backlog.json")
-        os.makedirs(os.path.dirname(path), exist_ok=True)
-        with open(path, "w", encoding="utf-8") as fh:
-            json.dump({"keys": keys}, fh)
-
-    def read_backlog(self) -> dict:
-        with open(os.path.join(self.root, "docs", "audits", "long_tooltip_backlog.json"), encoding="utf-8") as fh:
-            return json.load(fh)["keys"]
-
-    def one_long_key(self, extra: str = "", tag: str = "") -> None:
-        self.loc(f'te_tt:0 "{LONG}{extra}"{tag}', 'te_ok:0 "short"')
-        self.gui('widget = { tooltip = "te_tt" }\nwidget = { tooltip = "te_ok" }\n')
-
-    def test_a_listed_key_passes_while_no_longer_than_recorded(self):
-        self.one_long_key()
-        self.backlog(te_tt=THRESHOLD + 1)
-        result = audit(self.root)
-        self.assertEqual([f.key for f in result.backlog], ["te_tt"])
-        self.assertFalse(result.failed)
-
-    def test_a_listed_key_that_grew_fails(self):
-        self.one_long_key(extra="more")
-        self.backlog(te_tt=THRESHOLD + 1)
-        result = audit(self.root)
-        self.assertEqual([f.key for f in result.unreviewed], ["te_tt"])
-        self.assertTrue(result.failed)
-
-    def test_an_entry_for_a_short_missing_or_tagged_key_is_stale(self):
-        self.one_long_key(tag=f" # REVIEWED 2026-12-18 ({CHECK}): a card on purpose")
-        self.backlog(te_tt=900, te_ok=900, te_gone=900)
-        result = audit(self.root)
-        self.assertEqual(result.stale_backlog, ["te_gone", "te_ok", "te_tt"])
-        self.assertTrue(result.failed)
-        self.assertEqual(result.stale, [])  # the tag itself does its work
-
-    def test_prune_drops_stale_entries_and_lowers_lengths(self):
-        self.one_long_key()
-        self.backlog(te_tt=900, te_ok=900)
-        with contextlib.redirect_stdout(io.StringIO()) as out:
-            self.assertEqual(main(["--mod-path", self.root, "--prune-backlog", "--strict"]), 0)
-        self.assertIn("1 entries dropped, 1 lengths lowered", out.getvalue())
-        self.assertEqual(self.read_backlog(), {"te_tt": THRESHOLD + 1})
-
-    def test_prune_never_adds_or_raises(self):
-        self.one_long_key(extra="more")
-        self.backlog(te_tt=THRESHOLD + 1)
-        with contextlib.redirect_stdout(io.StringIO()):
-            self.assertEqual(main(["--mod-path", self.root, "--prune-backlog", "--strict"]), 1)
-        self.assertEqual(self.read_backlog(), {"te_tt": THRESHOLD + 1})
 
 
 if __name__ == "__main__":
