@@ -1122,6 +1122,24 @@ BODILY_AUTONOMY_STANCES = {
     )},
 }
 
+# --- lawgroup_childrens_rights (common/laws/te_childrens_rights_laws.txt) ---
+# Compulsory Secondary Education (#629), for every vanilla ideology with a view on the group. The reformers who only
+# approve of primary school want this more, so that someone asks for the step on; those who already strongly approve
+# of primary school rate the two alike; employers lose two years of workers. The farms lose them too, so Agrarian
+# gets a list of its own (after `modifications`). The mod's own ideologies carry the line in extra_ideologies.txt.
+CHILDRENS_RIGHTS_STANCES = {
+    **{k: "++" for k in (
+        "ideology_reformer", "ideology_humanitarian", "ideology_humanitarian_royalist", "ideology_labor_movement",
+        "ideology_modernizer", "ideology_modernizer_movement_2", "ideology_regenerator", "ideology_egalitarian",
+        "ideology_egalitarian_modern", "ideology_materialist", "ideology_utilitarian_millian",
+        "ideology_utilitarian_leader", "ideology_utilitarian_movement",
+    )},
+    "ideology_oriental_orthodox_patriarch": "+",
+    "ideology_laissez_faire": "-",
+    "ideology_interventionist": "-",
+    "ideology_market_liberal": "--",
+}
+
 # --- lawgroup_migration (common/laws/te_migration_laws.txt) ---
 # The mod's four laws, for the vanilla ideologies that have a view on migration: the base game's three laws keep vanilla's
 # stances, but for the nationalists' on Migration Controls (below). The mod's own ideologies carry the same four lines by hand in extra_ideologies.txt.
@@ -4618,6 +4636,16 @@ for _ideology, _list in BODILY_AUTONOMY_STANCES.items():
     modifications.setdefault(_ideology, {})["lawgroup_bodily_autonomy"] = BODILY_AUTONOMY_LISTS[_list]
 for _ideology, _list in FRONTIER_AI_STANCES.items():
     modifications.setdefault(_ideology, {})["lawgroup_frontier_ai_control"] = FRONTIER_AI_LISTS[_list]
+for _ideology, _code in CHILDRENS_RIGHTS_STANCES.items():
+    modifications.setdefault(_ideology, {})["lawgroup_childrens_rights"] = [
+        ("law_compulsory_secondary_education", _STANCE_CODES[_code])]
+# Agrarian, the Rural Folk's, has no list in the base game: neutral on the laws up to primary school.
+modifications.setdefault("ideology_agrarian", {})["lawgroup_childrens_rights"] = [
+    ("law_child_labor_allowed", "neutral"),
+    ("law_restricted_child_labor", "neutral"),
+    ("law_compulsory_primary_school", "neutral"),
+    ("law_compulsory_secondary_education", "disapprove"),
+]
 for _ideology, _lines in MIGRATION_STANCES.items():
     assert "lawgroup_migration" not in modifications.get(_ideology, {}), _ideology
     modifications.setdefault(_ideology, {})["lawgroup_migration"] = _lines

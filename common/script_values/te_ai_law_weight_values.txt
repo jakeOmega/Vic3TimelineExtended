@@ -26,11 +26,23 @@
 # two or three enactments on it.
 TE_AI_LITERACY_LAW_WEIGHT = 500
 
-# Public Schools and Compulsory Primary School (ai_literacy_law_injections.txt).
+# Public Schools (ai_literacy_law_injections.txt).
 te_ai_literacy_law_weight = {
 	value = 0
 	if = {
 		limit = { te_ai_research_at_innovation_cap = yes }
+		value = TE_AI_LITERACY_LAW_WEIGHT
+	}
+}
+
+# Compulsory Primary School: the same, but never from Compulsory Secondary Education, which would be a step back.
+te_ai_primary_school_law_weight = {
+	value = 0
+	if = {
+		limit = {
+			te_ai_research_at_innovation_cap = yes
+			NOT = { has_law_or_variant = law_type:law_compulsory_secondary_education }
+		}
 		value = TE_AI_LITERACY_LAW_WEIGHT
 	}
 }

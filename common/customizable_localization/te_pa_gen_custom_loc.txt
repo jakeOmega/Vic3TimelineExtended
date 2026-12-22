@@ -543,6 +543,10 @@ te_pa_row_reason_law = {
 		localization_key = law_neocolonialism
 	}
 	text = {
+		trigger = { var:te_pa_r_reason_law ?= 63 }
+		localization_key = law_compulsory_secondary_education
+	}
+	text = {
 		localization_key = te_pa_law_unknown
 	}
 }
@@ -798,6 +802,10 @@ te_pa_row_enacting_law = {
 	text = {
 		trigger = { var:te_pa_r_enacting_law ?= 62 }
 		localization_key = law_neocolonialism
+	}
+	text = {
+		trigger = { var:te_pa_r_enacting_law ?= 63 }
+		localization_key = law_compulsory_secondary_education
 	}
 	text = {
 		localization_key = te_pa_law_unknown
@@ -1338,6 +1346,10 @@ te_pa_ledger_law = {
 		localization_key = law_neocolonialism
 	}
 	text = {
+		trigger = { var:te_pa_l_law ?= 63 }
+		localization_key = law_compulsory_secondary_education
+	}
+	text = {
 		localization_key = te_pa_law_unknown
 	}
 }
@@ -1759,6 +1771,10 @@ te_pa_pv_law_1 = {
 		localization_key = law_neocolonialism
 	}
 	text = {
+		trigger = { var:te_pa_pv_s1 ?= 63 }
+		localization_key = law_compulsory_secondary_education
+	}
+	text = {
 		localization_key = te_pa_law_unknown
 	}
 }
@@ -2014,6 +2030,10 @@ te_pa_pv_law_2 = {
 	text = {
 		trigger = { var:te_pa_pv_s2 ?= 62 }
 		localization_key = law_neocolonialism
+	}
+	text = {
+		trigger = { var:te_pa_pv_s2 ?= 63 }
+		localization_key = law_compulsory_secondary_education
 	}
 	text = {
 		localization_key = te_pa_law_unknown
@@ -2273,6 +2293,10 @@ te_pa_pv_law_3 = {
 		localization_key = law_neocolonialism
 	}
 	text = {
+		trigger = { var:te_pa_pv_s3 ?= 63 }
+		localization_key = law_compulsory_secondary_education
+	}
+	text = {
 		localization_key = te_pa_law_unknown
 	}
 }
@@ -2530,6 +2554,10 @@ te_pa_pol_side_law = {
 		localization_key = law_neocolonialism
 	}
 	text = {
+		trigger = { var:te_pa_side_law ?= 63 }
+		localization_key = law_compulsory_secondary_education
+	}
+	text = {
 		localization_key = te_pa_law_unknown
 	}
 }
@@ -2785,6 +2813,10 @@ te_pa_row_move_law = {
 	text = {
 		trigger = { var:te_pa_r_move_law ?= 62 }
 		localization_key = law_neocolonialism
+	}
+	text = {
+		trigger = { var:te_pa_r_move_law ?= 63 }
+		localization_key = law_compulsory_secondary_education
 	}
 	text = {
 		localization_key = te_pa_law_unknown
@@ -3325,6 +3357,10 @@ te_pa_pt_law_name = {
 		localization_key = law_neocolonialism
 	}
 	text = {
+		trigger = { var:te_pa_pt_law ?= 63 }
+		localization_key = law_compulsory_secondary_education
+	}
+	text = {
 		localization_key = te_pa_law_unknown
 	}
 }
@@ -3861,6 +3897,10 @@ te_pa_row_pl_law = {
 	text = {
 		trigger = { var:te_pa_r_pl_law ?= 62 }
 		localization_key = law_neocolonialism
+	}
+	text = {
+		trigger = { var:te_pa_r_pl_law ?= 63 }
+		localization_key = law_compulsory_secondary_education
 	}
 	text = {
 		localization_key = te_pa_law_unknown
@@ -5890,6 +5930,10 @@ te_pa_row_camp_law = {
 		localization_key = law_neocolonialism
 	}
 	text = {
+		trigger = { var:te_pa_r_camp_law ?= 63 }
+		localization_key = law_compulsory_secondary_education
+	}
+	text = {
 		localization_key = te_pa_law_unknown
 	}
 }
@@ -6974,6 +7018,10 @@ te_pa_fw_law_name = {
 	text = {
 		trigger = { var:te_pa_r_fw_law ?= 62 }
 		localization_key = law_neocolonialism
+	}
+	text = {
+		trigger = { var:te_pa_r_fw_law ?= 63 }
+		localization_key = law_compulsory_secondary_education
 	}
 	text = {
 		localization_key = te_pa_law_unknown
@@ -11154,6 +11202,10 @@ te_pa_pje_law_1 = {
 		localization_key = law_neocolonialism
 	}
 	text = {
+		trigger = { var:te_pa_pje_flaw_1 ?= 63 }
+		localization_key = law_compulsory_secondary_education
+	}
+	text = {
 		localization_key = te_pa_law_unknown
 	}
 }
@@ -11409,6 +11461,10 @@ te_pa_pje_law_2 = {
 	text = {
 		trigger = { var:te_pa_pje_flaw_2 ?= 62 }
 		localization_key = law_neocolonialism
+	}
+	text = {
+		trigger = { var:te_pa_pje_flaw_2 ?= 63 }
+		localization_key = law_compulsory_secondary_education
 	}
 	text = {
 		localization_key = te_pa_law_unknown
@@ -11668,6 +11724,10 @@ te_pa_pje_law_3 = {
 		localization_key = law_neocolonialism
 	}
 	text = {
+		trigger = { var:te_pa_pje_flaw_3 ?= 63 }
+		localization_key = law_compulsory_secondary_education
+	}
+	text = {
 		localization_key = te_pa_law_unknown
 	}
 }
@@ -11923,6 +11983,10 @@ te_pa_pje_law_4 = {
 	text = {
 		trigger = { var:te_pa_pje_flaw_4 ?= 62 }
 		localization_key = law_neocolonialism
+	}
+	text = {
+		trigger = { var:te_pa_pje_flaw_4 ?= 63 }
+		localization_key = law_compulsory_secondary_education
 	}
 	text = {
 		localization_key = te_pa_law_unknown
@@ -12182,6 +12246,10 @@ te_pa_pje_law_5 = {
 		localization_key = law_neocolonialism
 	}
 	text = {
+		trigger = { var:te_pa_pje_flaw_5 ?= 63 }
+		localization_key = law_compulsory_secondary_education
+	}
+	text = {
 		localization_key = te_pa_law_unknown
 	}
 }
@@ -12437,6 +12505,10 @@ te_pa_pje_law_6 = {
 	text = {
 		trigger = { var:te_pa_pje_flaw_6 ?= 62 }
 		localization_key = law_neocolonialism
+	}
+	text = {
+		trigger = { var:te_pa_pje_flaw_6 ?= 63 }
+		localization_key = law_compulsory_secondary_education
 	}
 	text = {
 		localization_key = te_pa_law_unknown
@@ -20401,6 +20473,10 @@ te_pa_od_law_c = {
 		localization_key = law_national_quotas
 	}
 	text = {
+		trigger = { var:te_pa_l_olaw ?= 208 }
+		localization_key = law_compulsory_secondary_education
+	}
+	text = {
 		localization_key = te_pa_od_law_none
 	}
 }
@@ -21236,6 +21312,10 @@ te_pa_od_law_rpt = {
 	text = {
 		trigger = { var:te_pa_r_opt_law ?= 207 }
 		localization_key = law_national_quotas
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 208 }
+		localization_key = law_compulsory_secondary_education
 	}
 	text = {
 		localization_key = te_pa_od_law_none
@@ -22075,6 +22155,10 @@ te_pa_od_law_rpl = {
 		localization_key = law_national_quotas
 	}
 	text = {
+		trigger = { var:te_pa_r_opl_law ?= 208 }
+		localization_key = law_compulsory_secondary_education
+	}
+	text = {
 		localization_key = te_pa_od_law_none
 	}
 }
@@ -22910,6 +22994,10 @@ te_pa_od_law_rdm = {
 	text = {
 		trigger = { var:te_pa_r_odemand ?= 207 }
 		localization_key = law_national_quotas
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 208 }
+		localization_key = law_compulsory_secondary_education
 	}
 	text = {
 		localization_key = te_pa_od_law_none
@@ -23749,6 +23837,10 @@ te_pa_od_law_cn = {
 		localization_key = law_national_quotas
 	}
 	text = {
+		trigger = { var:te_pa_od_stage ?= 208 }
+		localization_key = law_compulsory_secondary_education
+	}
+	text = {
 		localization_key = te_pa_od_law_none
 	}
 }
@@ -24584,6 +24676,10 @@ te_pa_pje_olaw_1 = {
 	text = {
 		trigger = { var:te_pa_pje_olaw_1 ?= 207 }
 		localization_key = law_national_quotas
+	}
+	text = {
+		trigger = { var:te_pa_pje_olaw_1 ?= 208 }
+		localization_key = law_compulsory_secondary_education
 	}
 	text = {
 		localization_key = te_pa_od_law_none
@@ -25423,6 +25519,10 @@ te_pa_pje_olaw_2 = {
 		localization_key = law_national_quotas
 	}
 	text = {
+		trigger = { var:te_pa_pje_olaw_2 ?= 208 }
+		localization_key = law_compulsory_secondary_education
+	}
+	text = {
 		localization_key = te_pa_od_law_none
 	}
 }
@@ -26258,6 +26358,10 @@ te_pa_pje_olaw_3 = {
 	text = {
 		trigger = { var:te_pa_pje_olaw_3 ?= 207 }
 		localization_key = law_national_quotas
+	}
+	text = {
+		trigger = { var:te_pa_pje_olaw_3 ?= 208 }
+		localization_key = law_compulsory_secondary_education
 	}
 	text = {
 		localization_key = te_pa_od_law_none
@@ -27097,6 +27201,10 @@ te_pa_pje_olaw_4 = {
 		localization_key = law_national_quotas
 	}
 	text = {
+		trigger = { var:te_pa_pje_olaw_4 ?= 208 }
+		localization_key = law_compulsory_secondary_education
+	}
+	text = {
 		localization_key = te_pa_od_law_none
 	}
 }
@@ -27934,6 +28042,10 @@ te_pa_pje_olaw_5 = {
 		localization_key = law_national_quotas
 	}
 	text = {
+		trigger = { var:te_pa_pje_olaw_5 ?= 208 }
+		localization_key = law_compulsory_secondary_education
+	}
+	text = {
 		localization_key = te_pa_od_law_none
 	}
 }
@@ -28769,6 +28881,10 @@ te_pa_pje_olaw_6 = {
 	text = {
 		trigger = { var:te_pa_pje_olaw_6 ?= 207 }
 		localization_key = law_national_quotas
+	}
+	text = {
+		trigger = { var:te_pa_pje_olaw_6 ?= 208 }
+		localization_key = law_compulsory_secondary_education
 	}
 	text = {
 		localization_key = te_pa_od_law_none

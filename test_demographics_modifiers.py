@@ -143,7 +143,7 @@ class TestCarriersInTheGameFiles(unittest.TestCase):
                    # the laws' other terms (2026-10-17): the childrens'-rights laws' 10-14s at work, the church laws'
                    # weight on Family Limitation, impartible inheritance's Late Marriage (Undivided Farm Succession is
                    # an amendment)
-                   P.CHILD_WORK_TYPE: {"law"}, P.FL_LITERACY_TYPE: {"law"}, P.LM_FARMS_TYPE: {"law", "amendment"},
+                   P.CHILD_WORK_TYPE: {"law"}, P.SCHOOL_YEARS_TYPE: {"law"}, P.FL_LITERACY_TYPE: {"law"}, P.LM_FARMS_TYPE: {"law", "amendment"},
                    # stage 3 (2026-10-19): the migrant profile's transport technologies
                    P.FAMILY_MIGRATION_TYPE: {"technology"}}
         for c in self.carriers:
@@ -185,13 +185,14 @@ class TestCarriersInTheGameFiles(unittest.TestCase):
     def test_the_laws_other_census_terms_sit_on_their_laws(self):
         """Each was a has_law lookup until 2026-10-17; now the law carries its value, so its tooltip says what the census
         does with it. A variant carries its parent's (the Millet System and People of the Book, State Religion's)."""
-        types = (P.CHILD_WORK_TYPE, P.LM_FARMS_TYPE, P.FL_LITERACY_TYPE)
+        types = (P.CHILD_WORK_TYPE, P.SCHOOL_YEARS_TYPE, P.LM_FARMS_TYPE, P.FL_LITERACY_TYPE)
         carried = {}
         for c in self.carriers:
             if c.type in types:
                 carried.setdefault(c.type, {})[c.key] = c.value
         self.assertEqual(carried, {
             P.CHILD_WORK_TYPE: {"law_child_labor_allowed": 0.3, "law_restricted_child_labor": 0.1},
+            P.SCHOOL_YEARS_TYPE: {"law_compulsory_secondary_education": 2.0},
             P.LM_FARMS_TYPE: {"law_primogeniture": 0.15, "amendment_undivided_farm_succession": 0.15},
             P.FL_LITERACY_TYPE: {"law_state_religion": -0.5, "law_millet_system": -0.5, "law_people_of_the_book": -0.5,
                                  "law_caesaropapism": -0.5, "law_total_separation": 0.5, "law_state_atheism": 0.5}})

@@ -1177,6 +1177,8 @@ ORG_DEMAND_LAWS: tuple = (
     "law_religious_schools",
     # National Quotas (2026-12-22): the ethno-nationalist and reactionary movements strongly approve it.
     "law_national_quotas",
+    # Compulsory Secondary Education (#629, 2026-12-22): the labor, utilitarian and modernizer movements do.
+    "law_compulsory_secondary_education",
 )
 
 # The breadth ladders (the review of 2026-12-04): the citizenship and minority-rights laws from the narrowest to the
@@ -1841,6 +1843,10 @@ LAW_TABLE = {
                 "change to staffing than the wage laws."
             ),
         ),
+        "law_compulsory_secondary_education": row(
+            labor(-1),
+            why="Two years of everyone's work goes to school (#629): twice Compulsory Primary School's pull on staffing.",
+        ),
     },
     "lawgroup_labour_associations": {
         "law_guild_system": row(
@@ -2111,6 +2117,12 @@ LAW_TABLE = {
 # were numbered moves no number a save holds (each one needs a COMPATIBLE_VERSIONS entry for the numbering before it).
 LAW_GROUPS_AFTER_TRADE: tuple = ("lawgroup_colonization",)
 
+# The laws added to a group already numbered, numbered after every other in this order, for the same reason. A new one
+# goes at the end, and the version before it gets a COMPATIBLE_VERSIONS entry.
+LAWS_APPENDED: tuple = (
+    "law_compulsory_secondary_education",  # 2026-12-22 (#629)
+)
+
 # ---------------------------------------------------------------------------
 # Issue #2188: the laws that, enacted, would outlaw a cartel a firm holds or take its monopoly charter (§ 6.4's stall),
 # and for which firm. Where one holds, the firm's side on that law is against it (CARTEL_SIDE), whatever LAW_TABLE
@@ -2338,6 +2350,7 @@ COMPATIBLE_VERSIONS = {
     74687: 62,  # Universal Translation appended to the researchable technologies on 2026-12-14 (RESEARCH_APPENDED)
     90111: 62,  # Antimatter appended to the goods on 2026-12-16 (GOODS_APPENDED)
     35226: 62,  # the Antimatter Containment Facility appended to the building types on 2026-12-17 (BUILDINGS_APPENDED)
+    39595: 62,  # law 63 (Compulsory Secondary Education) appended on 2026-12-22 (LAWS_APPENDED); 1 to 62 unchanged
 }
 
 # Goods left out of the numbered goods list, so adding them renumbers nothing a save holds (the generator's version
@@ -2355,7 +2368,7 @@ GOODS_APPENDED = (
 )
 
 # How many of GOODS_APPENDED a COMPATIBLE_VERSIONS entry numbered, where any: an unlisted version numbered none.
-COMPATIBLE_GOODS_APPENDED: dict[int, int] = {35226: 1}
+COMPATIBLE_GOODS_APPENDED: dict[int, int] = {35226: 1, 39595: 1}
 
 # The sector technologies (the technologies that unlock a sector's buildings' methods) added after the alphabetical
 # numbering was first saved, numbered after every other in this order, as GOODS_APPENDED.
@@ -2364,7 +2377,7 @@ SECTOR_TECHS_APPENDED = (
 )
 
 # How many of SECTOR_TECHS_APPENDED a COMPATIBLE_VERSIONS entry numbered, where any: an unlisted version numbered none.
-COMPATIBLE_SECTOR_TECHS_APPENDED: dict[int, int] = {35226: 1}
+COMPATIBLE_SECTOR_TECHS_APPENDED: dict[int, int] = {35226: 1, 39595: 1}
 
 # The building types added to a sector after the alphabetical numbering was first saved, numbered after every other
 # in this order, as GOODS_APPENDED (gen_pa_privatize numbers its building types the same way, so a works under way
@@ -2374,7 +2387,7 @@ BUILDINGS_APPENDED = (
 )
 
 # How many of BUILDINGS_APPENDED a COMPATIBLE_VERSIONS entry numbered, where any: an unlisted version numbered none.
-COMPATIBLE_BUILDINGS_APPENDED: dict[int, int] = {}
+COMPATIBLE_BUILDINGS_APPENDED: dict[int, int] = {39595: 1}
 
 # The researchable technologies added after the alphabetical numbering was first saved, numbered after every other
 # in this order (research_catalog), so a new technology moves no number a save holds. A new one goes at the end, and
@@ -2384,7 +2397,7 @@ RESEARCH_APPENDED = (
 )
 
 # How many of RESEARCH_APPENDED a COMPATIBLE_VERSIONS entry numbered, where any: an unlisted version numbered none.
-COMPATIBLE_RESEARCH_APPENDED: dict[int, int] = {90111: 1, 35226: 1}
+COMPATIBLE_RESEARCH_APPENDED: dict[int, int] = {90111: 1, 35226: 1, 39595: 1}
 
 # ---------------------------------------------------------------------------
 # Temperament (§ 5.3): what the executive's personality traits and ideology say about the firm
