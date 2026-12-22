@@ -381,16 +381,7 @@ REPLACE:law_national_supremacy = {
 	progressiveness = -25
 
 	on_enact = {
-		if = {
-			# The laws that favor minorities lapse with the change and can be passed again under this one.
-			limit = {
-				OR = {
-					has_law = law_type:law_minority_rights_protection
-					has_law = law_type:law_minority_rights_affirmative_action
-				}
-			}
-			activate_law = law_type:law_minority_rights_indifference
-		}
+		# No reset of Protection or Affirmative Action: both can be held under this law (owner, 2026-12-22).
 		recalculate_pop_ig_support = yes
 		if = {
 			limit = {
