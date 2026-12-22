@@ -833,6 +833,11 @@ CELLS = {
         ("te_sr_land_row", 'text = "je_space_race_widget_ld_embark_button"'), r"je_space_race_widget_ld_embark_button"),
     "the Marines popup's amount label (te_sr_land_slot)": (
         ("te_sr_land_slot", 'text = "je_space_race_widget_ld_amount"'), r"je_space_race_widget_ld_amount"),
+    "the Marines popup's boarding label (te_sr_land_slot)": (
+        ("te_sr_land_slot", 'text = "je_space_race_widget_ld_board"'), r"je_space_race_widget_ld_board"),
+    **{f"the Marines popup's boarding button: {word} (te_sr_land_slot)": (
+        ("te_sr_land_slot", f'text = "je_space_race_widget_ld_board_{word}"'), f"je_space_race_widget_ld_board_{word}")
+       for word in ("normal", "first", "last")},
     # The Found popup (colony ships Stage 3; § 14): the colony ship strength aboard,
     # the columns' heads, a world's holder word and Found.
     **{f"the Found popup's {what} (te_sr_found_slot)": (

@@ -149,6 +149,39 @@ class AlertShapeTest(unittest.TestCase):
                 self.assertTrue(tracked or (ROOT / texture).exists(), texture)
 
 
+class GoneRecordTest(unittest.TestCase):
+    """#2251: the top bar can keep an alert after its `valid` turns false and reads its text then, so a text that reads
+    a scope out of a variable goes through a custom loc whose first line is for the variable gone."""
+
+    SCOPE_READ = re.compile(r"\.Var\('(\w+)'\)\.Get(?!Value\b)")
+
+    def test_no_desc_reads_a_scope_out_of_a_variable_itself(self):
+        for key, value in re.findall(r"(?m)^ (alert_\w+_desc):0 \"(.*)\"$", text(NOTIFICATIONS)):
+            with self.subTest(key=key):
+                self.assertIsNone(self.SCOPE_READ.search(value), "send it through a custom loc, as #2251's do")
+
+    def test_each_custom_loc_asks_first_whether_the_record_is_gone(self):
+        loc = "\n".join(p.read_text(encoding="utf-8-sig") for p in (ROOT / "localization/english").rglob("*.yml"))
+        custom = {}
+        for name in ("te_pa_custom_loc.txt", "nuclear_deterrence_custom_loc.txt"):
+            custom.update(parse_text(text(f"common/customizable_localization/{name}")))
+        cases = {"te_pa_alert_move_pending": "te_pa_move_firm", "te_pa_alert_move_due": "te_pa_move_firm",
+                 "te_pa_alert_org_pt_pending": "te_pa_move_org", "te_pa_alert_org_pt_due": "te_pa_move_org",
+                 "te_pa_alert_org_deed": "te_pa_c_deed_state",
+                 "nd_alert_crisis": "nd_crisis_opponent", "nd_alert_crisis_acute": "nd_crisis_opponent",
+                 "nd_alert_exchange": "nd_exchange_opponent"}
+        for name, variable in cases.items():
+            with self.subTest(name=name):
+                self.assertRegex(loc, rf"(?m)^ alert_\w+_desc:0 \"\[GetPlayer\.GetCustom\('{name}_text'\)\]\"$")
+                gone, live = [dict((k, v) for k, _o, v in items(v)) for k, _o, v in items(custom[f"{name}_text"][1])
+                              if k == "text"]
+                self.assertEqual(gone["trigger"], {"NOT": ("=", {"has_variable": ("=", variable)})})
+                self.assertEqual(live, {"localization_key": f"{name}_live"})
+                over = re.search(rf"(?m)^ {gone['localization_key']}:0 \"(.*)\"$", loc)
+                self.assertNotIn("[", over.group(1))
+                self.assertRegex(loc, rf"(?m)^ {name}_live:0 \"")
+
+
 class PerFrameCostTest(unittest.TestCase):
     """No `valid` walks a list, through anything it calls; the covert alert walks our own operations only."""
 

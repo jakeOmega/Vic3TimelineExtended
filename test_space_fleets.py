@@ -125,7 +125,8 @@ class SlotTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.generated = _strip(_raw(gsf.ROOT / gsf.EFFECTS_OUT))
-        cls.hand = _strip(_raw(FLEET_EFFECTS)) + _strip(_raw(COMBAT_EFFECTS)) + _strip(_raw(COLONY_SHIP_EFFECTS))
+        cls.hand = _strip(_raw(FLEET_EFFECTS)) + _strip(_raw(COMBAT_EFFECTS)) + _strip(_raw(COLONY_SHIP_EFFECTS)) + _strip(_raw(
+            ROOT / "common/scripted_effects/sr_space_forces_effects.txt"))
 
     def test_every_slot_action_is_defined(self):
         for action in gsf.SLOT_ACTIONS:
@@ -238,8 +239,9 @@ class FullColoniesGateTest(unittest.TestCase):
         # sr_fleet_set_stance_sgui, § 5.1); 25 with Pursue (sr_fleet_pursue_sgui, § 6)
         # 28 with colony ships' Dispatch and Found (sr_cf_dispatch_mode_sgui,
         # sr_fleet_found_sgui, sr_fleet_found_on_sgui; colony ships Stage 3); 29 with
-        # Disband (sr_fleet_disband_sgui, #2387); 30 with Leg Out (sr_fleet_slow_sgui, #2419)
-        self.assertEqual(len(names), 30)
+        # Disband (sr_fleet_disband_sgui, #2387); 30 with Leg Out (sr_fleet_slow_sgui, #2419);
+        # 31 with the marines' boarding order (sr_fleet_board_sgui, #2022)
+        self.assertEqual(len(names), 31)
         for name in names:
             with self.subTest(sgui=name):
                 self.assertIn("sr_colonies_full_enabled = yes", _block(sguis, name))
@@ -884,7 +886,7 @@ class PauseTest(unittest.TestCase):
         # In the AI branch of the country's month, after its construction.
         month = _block(self.effects, "sr_fl_country_month")
         self.assertRegex(month, r"limit = \{ is_ai = yes \}\s*sr_fl_ai_review = yes\s*sr_sc_ai_pause_review = yes\s*"
-                                r"sr_pers_ai_priority = yes\s*\}")
+                                r"sr_pers_ai_priority = yes\s*sr_pers_ai_board = yes\s*\}")
         self.assertLess(month.index("sr_sc_month = yes"), month.index("sr_sc_ai_pause_review = yes"))
 
     def test_orders_the_reserve_and_auto_are_untouched(self):
@@ -907,9 +909,11 @@ class PauseTest(unittest.TestCase):
         # (space forces personnel design § 4).
         self.assertTrue(_block(self.effects, "sr_sc_month").rstrip().endswith("\n\tsr_sc_pause_apply = yes"))
         country = _block(self.effects, "sr_fl_country_month")
-        self.assertRegex(country, r"sr_sc_month = yes\s*if = \{\s*limit = \{ sr_pers_marines_first_on = yes \}\s*"
+        self.assertRegex(country, r"sr_sc_month = yes\s*sr_fl_each_slot = \{ DO = board_first \}\s*"
+                                  r"if = \{\s*limit = \{ sr_pers_marines_first_on = yes \}\s*"
                                   r"sr_fl_each_slot = \{ DO = month \}\s*sr_reserve_auto_step = yes\s*\}\s*"
-                                  r"else = \{\s*sr_reserve_auto_step = yes\s*sr_fl_each_slot = \{ DO = month \}\s*\}")
+                                  r"else = \{\s*sr_reserve_auto_step = yes\s*sr_fl_each_slot = \{ DO = month \}\s*\}\s*"
+                                  r"sr_fl_each_slot = \{ DO = board_last \}")
         for lim in _enclosing_limits(country, country.index("sr_reserve_auto_step = yes")):
             self.assertNotIn("sr_sc_is_paused", lim)
         # Only Space Command's own month, its panel, its button and the AI read it.
@@ -1709,7 +1713,9 @@ class GroundReserveTest(unittest.TestCase):
                 self.assertIn(f"sr_reserve_{role.key}_hulls = {{ value = sr_reserve_{role.key}_value add = 0.001 floor = yes }}",
                               self.values)
         self.assertIn("sr_fl_fill_at = { N = $N$ }", body)
-        self.assertTrue(body.rstrip().endswith("sr_fl_marines_refill_at = { N = $N$ }"))
+        # A fleet that boards Last leaves its marines to the month's last turn (#2022).
+        self.assertRegex(body, r"if = \{\s*limit = \{ NOT = \{ sr_fl_\$N\$_board_value = 2 \} \}\s*"
+                               r"sr_fl_marines_refill_at = \{ N = \$N\$ \}\s*\}\s*$")
         # Every launch is gated on a crew for a whole hull.
         self.assertIn("sr_pers_can_crew_launch = yes", _block(self.earth, "sr_reserve_auto_step"))
         self.assertIn("sr_pers_can_crew_launch = yes", _block(self.earth, "sr_reserve_launch"))

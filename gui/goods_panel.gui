@@ -1744,7 +1744,7 @@ types "production_method_items" {
 		block "tooltip" {
 			### MOD: Tax Code: a greyed toggle says the tax code sets the taxed goods (GUI audit TAX-11).
 			# vanilla: tooltip = "[Goods.GetTaxDesc(GetMetaPlayer.GetPlayedOrObservedCountry)]"
-			tooltip = "[Concatenate( SelectLocalization( GetScriptedGui('te_tax_native_goods_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'te_tax_empty', 'te_tax_tt_native_locked_goods' ), Concatenate( SelectLocalization( GetScriptedGui('te_tax_native_goods_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'te_tax_empty', 'te_tt_break' ), Goods.GetTaxDesc(GetMetaPlayer.GetPlayedOrObservedCountry)  ) )]"
+			tooltip = "[Concatenate( SelectLocalization( Not( And( Not( GetMetaPlayer.IsObserver ), Not( GetScriptedGui('te_tax_native_goods_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) ), 'te_tax_empty', 'te_tax_tt_native_locked_goods' ), Concatenate( SelectLocalization( Not( And( Not( GetMetaPlayer.IsObserver ), Not( GetScriptedGui('te_tax_native_goods_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) ), 'te_tax_empty', 'te_tt_break' ), Goods.GetTaxDesc(GetMetaPlayer.GetPlayedOrObservedCountry)  ) )]"
 			### END MOD ###
 		}
 
@@ -1752,7 +1752,7 @@ types "production_method_items" {
 			### MOD: Tax Code: greyed while the legislated tax code sets the taxed goods (te_tax_native_goods_controls_sgui).
 			# Every goods view instantiates this type: this file, goods_state_panel.gui and custom_tooltip.gui.
 			# vanilla: enabled = "[IsValid( Goods.ToggleTaxation(GetMetaPlayer.GetPlayedOrObservedCountry) )]"
-			enabled = "[And( GetScriptedGui('te_tax_native_goods_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), IsValid( Goods.ToggleTaxation(GetMetaPlayer.GetPlayedOrObservedCountry) ) )]"
+			enabled = "[And( Not( GetMetaPlayer.IsObserver ), And( GetScriptedGui('te_tax_native_goods_controls_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), IsValid( Goods.ToggleTaxation(GetMetaPlayer.GetPlayedOrObservedCountry) ) ) )]"
 			### END MOD ###
 		}
 

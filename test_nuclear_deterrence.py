@@ -2147,7 +2147,7 @@ class TestActionPreview(unittest.TestCase):
             self.assertIn(n, loc_value("nd_tt_open_stakes_private"))
 
 
-READINESS_FACTOR_WORDS = {"recessed": "half", "routine": "four fifths", "heightened": "nine tenths"}
+READINESS_FACTOR_WORDS = {"recessed": "half", "routine": "80%", "heightened": "90%"}
 
 
 class TestEffectiveSurvivability(unittest.TestCase):
@@ -2199,7 +2199,7 @@ class TestEffectiveSurvivability(unittest.TestCase):
         self.assertIn("ScriptValue('nd_effective_survivability')", survivability_tt)
         self.assertIn("50", survivability_tt)
         for factor, words in READINESS_FACTOR_WORDS.items():
-            self.assertEqual(self.factors[factor], {"half": 0.5, "four fifths": 0.8, "nine tenths": 0.9}[words])
+            self.assertEqual(self.factors[factor], {"half": 0.5, "80%": 0.8, "90%": 0.9}[words])
             self.assertIn(words, survivability_tt)
 
 

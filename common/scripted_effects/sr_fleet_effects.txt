@@ -517,9 +517,13 @@ sr_fl_month_at = {
 			}
 			set_variable = { name = sr_fl_$N$_supply value = sr_fl_$N$_endurance }
 			# Marines come aboard at Earth up to the carriers' room, and only as far
-			# as the personnel allow (space forces personnel design § 4).
+			# as the personnel allow (space forces personnel design § 4). A fleet
+			# that boards Last waits for its turn (sr_fl_board_last_at).
 			if = {
-				limit = { var:sr_fl_$N$_loc = 1 }
+				limit = {
+					var:sr_fl_$N$_loc = 1
+					NOT = { sr_fl_$N$_board_value = 2 }
+				}
 				sr_fl_marines_refill_at = { N = $N$ }
 			}
 		}
@@ -1050,6 +1054,7 @@ sr_fl_country_month = {
 	sr_fl_cf_points_migrate = yes
 	sr_pers_migrate_once = yes
 	sr_sc_month = yes
+	sr_fl_each_slot = { DO = board_first }
 	if = {
 		limit = { sr_pers_marines_first_on = yes }
 		sr_fl_each_slot = { DO = month }
@@ -1059,6 +1064,7 @@ sr_fl_country_month = {
 		sr_reserve_auto_step = yes
 		sr_fl_each_slot = { DO = month }
 	}
+	sr_fl_each_slot = { DO = board_last }
 	sr_fl_upkeep_refresh = yes
 	sr_fl_ws_refresh = yes
 	sr_orbital_superiority_refresh = yes
@@ -1067,6 +1073,7 @@ sr_fl_country_month = {
 		sr_fl_ai_review = yes
 		sr_sc_ai_pause_review = yes
 		sr_pers_ai_priority = yes
+		sr_pers_ai_board = yes
 	}
 	sr_pers_close = yes
 	if = {
@@ -1503,8 +1510,8 @@ sr_site_garrison_take_effect = {
 }
 
 # Called from sr_site_transfer (global scope, scope:sr_site_to_<key> and,
-# for a treaty, scope:sr_site_from_<key> saved). Marines stay with the world
-# when the new holder is their owner's ally; otherwise they come home; a dead
+# for a treaty, scope:sr_site_from_<key> saved). Its marines come home, to an
+# ally's gain too, or they would go on the new holder's books (#2022); a dead
 # holder's are lost. While it is occupied they are the occupier's, and stay.
 sr_site_transfer_marines = {
 	if = {
@@ -1514,19 +1521,9 @@ sr_site_transfer_marines = {
 		}
 		if = {
 			limit = { scope:sr_site_from_$KEY$ ?= { is_country_alive = yes } }
-			if = {
-				limit = {
-					scope:sr_site_from_$KEY$ = {
-						NOT = { has_treaty_alliance_with = { TARGET = scope:sr_site_to_$KEY$ } }
-					}
-				}
-				scope:sr_site_from_$KEY$ = { sr_fl_marines_home = { AMOUNT = sr_site_marines_value_$KEY$ } }
-				remove_global_variable = sr_site_marines_$KEY$
-			}
+			scope:sr_site_from_$KEY$ = { sr_fl_marines_home = { AMOUNT = sr_site_marines_value_$KEY$ } }
 		}
-		else = {
-			remove_global_variable = sr_site_marines_$KEY$
-		}
+		remove_global_variable = sr_site_marines_$KEY$
 	}
 }
 

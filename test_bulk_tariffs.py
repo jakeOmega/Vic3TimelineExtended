@@ -233,7 +233,8 @@ class GuiTest(unittest.TestCase):
             for (level, _), item in zip(LEVELS, bar):
                 with self.subTest(dir=d, level=level):
                     sg = f"GetScriptedGui('te_bulk_tariff_{d}_{level}_sgui')"
-                    self.assertIn(f'enabled = "[And( {NATIVE_GATE}, {sg}.IsValid( {SCOPE} ) )]"', item)
+                    self.assertIn(f'enabled = "[And( Not( GetMetaPlayer.IsObserver ), '
+                                  f'And( {NATIVE_GATE}, {sg}.IsValid( {SCOPE} ) ) )]"', item)
                     self.assertIn(f'onclick = "[{sg}.Execute( {SCOPE} )]"', item)
                     self.assertIn(f"{sg}.IsValidTooltip( {SCOPE} )", item)
                     self.assertIn(f"{sg}.ExecuteTooltip( {SCOPE} )", item)

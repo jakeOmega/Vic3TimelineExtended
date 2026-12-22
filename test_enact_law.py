@@ -62,7 +62,12 @@ class CallSiteTests(unittest.TestCase):
                 body = _options(_def(_read("events", file), event))[option]
                 self.assertNotIn("activate_law", body)
                 self.assertNotIn("enact_law =", body)
-                self.assertEqual(re.findall(r"te_enact_law_checked\s*=\s*\{\s*LAW\s*=\s*(\S+)\s*\}", body), laws)
+                calls = re.findall(r"te_enact_law_checked\s*=\s*\{\s*LAW\s*=\s*(\S+)\s+AS\s*=\s*(\S+)\s*\}", body)
+                self.assertEqual([law for law, _name in calls], laws)
+                # #2317: laws one pick can pass together are saved under names of their own
+                names = ["te_enact_law_2" if law.endswith("law_parliamentary_republic") else "te_enact_law"
+                         for law in laws]
+                self.assertEqual([name for _law, name in calls], names)
 
     def test_no_other_site_calls_the_check(self):
         """The check's fallback is activate_law, which is what the first six did before: a new caller is a decision of
@@ -85,7 +90,7 @@ class CheckTests(unittest.TestCase):
         self.assertLess(effect.index("hidden_effect"), effect.index("enact_law = $LAW$"))
         guard = _block(hidden, "if")
         self.assertIn("NOT = { has_law = $LAW$ }", _block(guard, "limit"))
-        self.assertIn("$LAW$ = { save_scope_as = te_enact_law }", guard)
+        self.assertIn("$LAW$ = { save_scope_as = $AS$ }", guard)
         # which event records the country at the call: in a civil war first, then whether an enactment was running
         civil_war = _block(guard, "if")
         self.assertIn("te_enact_law_in_civil_war = yes", _block(civil_war, "limit"))
@@ -98,9 +103,12 @@ class CheckTests(unittest.TestCase):
         self.assertNotIn("enact_law =", hidden)
 
     def test_the_events_take_no_trigger_and_pass_what_ran_before(self):
-        for event_id, immediate in (("te_enact_law.1", "te_enact_law_check = { BEFORE = 0 }"),
-                                    ("te_enact_law.2", "te_enact_law_check = { BEFORE = 1 }"),
-                                    ("te_enact_law.3", "te_enact_law_repair = yes")):
+        for event_id, immediate in (("te_enact_law.1", "te_enact_law_check = { AS = te_enact_law BEFORE = 0 } "
+                                     "te_enact_law_check = { AS = te_enact_law_2 BEFORE = 0 }"),
+                                    ("te_enact_law.2", "te_enact_law_check = { AS = te_enact_law BEFORE = 1 } "
+                                     "te_enact_law_check = { AS = te_enact_law_2 BEFORE = 1 }"),
+                                    ("te_enact_law.3", "te_enact_law_repair = { AS = te_enact_law } "
+                                     "te_enact_law_repair = { AS = te_enact_law_2 }")):
             with self.subTest(event=event_id):
                 event = _def(EVENTS, event_id)
                 self.assertIn("hidden = yes", event)
@@ -110,15 +118,15 @@ class CheckTests(unittest.TestCase):
     def test_the_check_falls_back_to_activate_law(self):
         repair = _def(EFFECTS, "te_enact_law_repair")
         guard = _block(repair, "limit")
-        self.assertIn("exists = scope:te_enact_law", guard)
-        self.assertIn("NOT = { has_law = scope:te_enact_law }", guard)
-        self.assertIn("activate_law = scope:te_enact_law", repair)
+        self.assertIn("exists = scope:$AS$", guard)
+        self.assertIn("NOT = { has_law = scope:$AS$ }", guard)
+        self.assertIn("activate_law = scope:$AS$", repair)
         cancel = repair.index("cancel_enactment = yes")
-        self.assertLess(cancel, repair.index("activate_law = scope:te_enact_law"))
-        self.assertIn("is_enacting_law = scope:te_enact_law", repair[:cancel])
+        self.assertLess(cancel, repair.index("activate_law = scope:$AS$"))
+        self.assertIn("is_enacting_law = scope:$AS$", repair[:cancel])
         # the check repairs whatever its verdict, after judging (the BROKEN line reads the enactment first)
         check = _def(EFFECTS, "te_enact_law_check")
-        self.assertTrue(check.rstrip().endswith("te_enact_law_repair = yes"))
+        self.assertTrue(check.rstrip().endswith("te_enact_law_repair = { AS = $AS$ }"))
         self.assertEqual(check.count("activate_law"), 0)
 
     def test_a_country_in_a_civil_war_gets_no_verdict(self):
@@ -129,7 +137,7 @@ class CheckTests(unittest.TestCase):
         # a day on as well: an undelayed option can run while an uprising's laws are still being built
         check = _def(EFFECTS, "te_enact_law_check")
         judged = _block(check, "limit")
-        self.assertIn("exists = scope:te_enact_law", judged)
+        self.assertIn("exists = scope:$AS$", judged)
         self.assertIn("te_enact_law_in_civil_war = no", judged)
         self.assertNotIn("te_enact_law_repair", _block(check, "if"))
 
