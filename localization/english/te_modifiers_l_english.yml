@@ -1707,6 +1707,8 @@
  state_pop_support_movement_environmental_mult:0 "$movement_environmental_name$ [concept_pop] Attraction"
  state_pop_support_movement_environmental_mult_desc:0 "An increase or decrease to the share of [Concept('concept_pop', 'pops')] attracted to the $movement_environmental_name$."
  state_pop_support_movement_land_reform_mult_desc:0 "$political_movement_pop_attraction_mult_desc$"
+ state_pop_support_movement_minority_rights_mult:0 "$movement_minority_rights$ [concept_pop] Attraction"
+ state_pop_support_movement_minority_rights_mult_desc:0 "An increase or decrease to the share of [Concept('concept_pop', 'pops')] attracted to the $movement_minority_rights$."
  state_pop_support_movement_technocratic_mult:0 "$movement_technocratic_name$ [concept_pop] Attraction"
  state_pop_support_movement_technocratic_mult_desc:0 "An increase or decrease to the share of [Concept('concept_pop', 'pops')] attracted to the $movement_technocratic_name$."
  state_pop_support_movement_transhumanist_mult:0 "$movement_transhumanist_name$ [concept_pop] Attraction"

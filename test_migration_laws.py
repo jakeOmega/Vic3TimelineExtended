@@ -5,6 +5,9 @@ import re
 import unittest
 from pathlib import Path
 
+import vanilla_parsed
+from mod_state import parser_for
+
 ROOT = Path(__file__).resolve().parent
 
 
@@ -17,22 +20,17 @@ def _sum(body: str, prefix: str) -> int:
     return sum(int(v) for v in re.findall(rf"^\s*{prefix}_add = (-?\d+)", body, re.M))
 
 
-NEW = "common/laws/te_migration_laws.txt"
+FILE = "common/laws/02_migration.txt"  # the base game's file name: it replaces that file
+VANILLA = ("law_no_migration_controls", "law_migration_controls", "law_closed_borders")
 LADDER = {"law_no_migration_controls": 0, "law_border_inspection": 40, "law_guest_workers": 40,
           "law_selective_immigration": 50, "law_migration_controls": 60, "law_national_quotas": 80,
           "law_closed_borders": 101}
 
 
-def _vanilla(law: str) -> int:
-    laws = json.loads((ROOT / "vanilla_parsed/common/laws.json").read_text(encoding="utf-8"))
-    values = re.findall(r'"country_migration_restrictiveness_add": \["=", "(-?\d+)"\]', json.dumps(laws.get(law, {})))
-    return sum(map(int, values))
-
-
 class MigrationLawTests(unittest.TestCase):
     def test_the_ladder(self):
-        """Vanilla's figure and every line the mod adds, in any law file."""
-        got = {law: _vanilla(law) for law in LADDER}
+        """Every line on them, in any law file; the base game's own three laws are restated in FILE."""
+        got = {law: 0 for law in LADDER}
         for path in sorted((ROOT / "common/laws").glob("*.txt")):
             law = None
             for line in path.read_text(encoding="utf-8-sig").splitlines():
@@ -42,6 +40,25 @@ class MigrationLawTests(unittest.TestCase):
                 if m:
                     got[law] = got.get(law, 0) + int(m.group(1))
         self.assertEqual(got, LADDER)
+
+    def test_listed_from_open_to_closed(self):
+        """File order is the law panel's order, and the first law is the one a country without history's gets."""
+        text = (ROOT / FILE).read_text(encoding="utf-8-sig")
+        self.assertEqual(re.findall(r"^(\w+) = \{", text, re.M), list(LADDER))
+        self.assertEqual(list(LADDER.values()), sorted(LADDER.values()))
+        # A second file with a law of the group would put it outside this order.
+        for path in (ROOT / "common/laws").glob("*.txt"):
+            if path.name != Path(FILE).name:
+                self.assertNotIn("group = lawgroup_migration", path.read_text(encoding="utf-8-sig"), path.name)
+
+    def test_the_base_games_laws_are_unchanged(self):
+        """FILE replaces the base game's: port what a patch changes in these three, or adds to the group."""
+        snapshot = vanilla_parsed.decode(json.loads((ROOT / "vanilla_parsed/common/laws.json").read_text(encoding="utf-8")))
+        ours = parser_for("laws")
+        ours.parse_file(str(ROOT / FILE), apply_directives=False)
+        for law in VANILLA:
+            self.assertEqual(ours.data[law], snapshot[law], law)
+        self.assertEqual([law for law, body in snapshot.items() if "'lawgroup_migration'" in str(body)], list(VANILLA))
 
     def test_no_institution_moves_it(self):
         for path in (ROOT / "common/institutions").glob("*.txt"):
