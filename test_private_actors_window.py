@@ -2361,7 +2361,7 @@ class ConcessionSurfacesTest(unittest.TestCase):
         tt = self.rendered("te_pa_row_rights_pledge_tt")
         for name in ("Investment Rights", "te_pa_rp_kept_conn", "te_pa_pt_refuse_conn", "te_pa_r_rp_left"):
             self.assertIn(name, tt)
-        self.assertIn("refusal", tt)
+        self.assertIn("refused", tt)
         # the rights track's third pass (R4): the ways it could be kept, named with the grantor where the host's
         # overlord grants its rights (te_pa_rp_row_ways), and the reach in a word on the line (te_pa_rp_row_word)
         self.assertIn("GetCustom('te_pa_rp_row_ways')", self.loc["te_pa_row_rights_pledge_tt"])

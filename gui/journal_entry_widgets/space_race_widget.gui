@@ -9684,6 +9684,63 @@ types space_race_widget_types
 					}
 				}
 			}
+			### When this fleet's marines board at Earth (sr_fleet_board_sgui).
+			flowcontainer = {
+				direction = horizontal
+				ignoreinvisible = yes
+				spacing = 4
+				margin = { 4 1 }
+
+				textbox = {
+					size = { 180 26 }
+					align = left|nobaseline
+					using = te_sr_fontsize_row
+					elide = right
+					text = "je_space_race_widget_ld_board"
+				}
+				widget = {
+					size = { 96 26 }
+
+					button = {
+						using = default_button_action
+						size = { 100% 100% }
+						block "ld_board_button" {}
+
+						textbox = {
+							parentanchor = center
+							align = center|nobaseline
+							autoresize = yes
+							max_width = 88
+							elide = right
+							using = te_sr_fontsize_row
+							text = "je_space_race_widget_ld_board_normal"
+							block "ld_board_0_visible" {}
+						}
+
+						textbox = {
+							parentanchor = center
+							align = center|nobaseline
+							autoresize = yes
+							max_width = 88
+							elide = right
+							using = te_sr_fontsize_row
+							text = "je_space_race_widget_ld_board_first"
+							block "ld_board_1_visible" {}
+						}
+
+						textbox = {
+							parentanchor = center
+							align = center|nobaseline
+							autoresize = yes
+							max_width = 88
+							elide = right
+							using = te_sr_fontsize_row
+							text = "je_space_race_widget_ld_board_last"
+							block "ld_board_2_visible" {}
+						}
+					}
+				}
+			}
 			### The heads, te_sr_land_row's widths.
 			flowcontainer = {
 				direction = horizontal

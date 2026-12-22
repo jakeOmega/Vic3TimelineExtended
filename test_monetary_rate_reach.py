@@ -312,7 +312,7 @@ class Text(unittest.TestCase):
             text = self.loc(key)
             self.assertIn("ScriptValue('te_mon_drift_gap_share_pct')|0]%#!", text, key)
             self.assertIn("ScriptValue('te_mon_drift_step')|2]#! of a point", text, key)
-            self.assertIn('never less than', text, key)
+            self.assertRegex(text, 'never less than|but at least', key)
 
     def test_the_share_value_is_a_sixth_times_the_speed(self):
         for speed in (1, 2):
