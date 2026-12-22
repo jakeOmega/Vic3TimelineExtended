@@ -101,6 +101,10 @@
 #                                       a commission somebody else appointed
 #   te_mon_receiver         scope       ...and whose. Same scope-variable
 #                                       contract as te_mon_anchor
+#   te_mon_receivership_bp  5-30 / absent  [#544] the payment agreed in the
+#                                       article, basis points of GDP a month
+#   te_mon_lolr_cover_pct   25-100 / absent  [#544] the ward's: how much of the
+#                                       full guarantee its treaty covers
 #   te_mon_receivership_clear_months 0-12  [6c] consecutive months the debtor has
 #                                       been under scaled_debt 0.25 and out of
 #                                       default. At 12 the receivership ends
@@ -357,6 +361,38 @@ te_mon_lolr_relief = {
 	multiply = te_mon_lolr_relief_share
 }
 
+# The negotiated cover (#544): the share of the full guarantee a treaty
+# guarantor stands behind, 0.25 to 1; all of it for one signed before it took a
+# cover. Ward scope. te_mon_lolr_cover_pct is the treaty's, so only what the
+# TREATY guarantee pays reads it: a receivership, a union's backstop and a
+# consortium's guarantee pay te_mon_lolr_relief in full.
+te_mon_lolr_cover_pct_min = 25
+te_mon_lolr_cover_share = {
+	value = 1
+	if = {
+		limit = { has_variable = te_mon_lolr_cover_pct }
+		value = var:te_mon_lolr_cover_pct
+		divide = 100
+	}
+}
+
+te_mon_lolr_treaty_relief = {
+	value = te_mon_lolr_relief
+	multiply = te_mon_lolr_cover_share
+}
+
+# How deep an imported panic starts for a country somebody stands behind: a
+# fifth less deep, or that fifth times a treaty guarantee's cover.
+te_mon_backstop_panic_factor = {
+	value = 0.8
+	if = {
+		limit = { te_mon_lolr_is_effective = yes }
+		value = te_mon_lolr_cover_share
+		multiply = -0.2
+		add = 1
+	}
+}
+
 # The calls made BEFORE the one being priced right now. te_monetary_on_country_
 # default increments the counter and then dispatches te_lolr.1, so everything
 # that prices THIS call — the honour cost, te_lolr.1's odds, the cooldown the
@@ -394,6 +430,16 @@ te_mon_lolr_honour_cost = {
 	multiply = te_mon_lolr_honour_multiplier
 }
 
+# ...and what te_lolr.1 charges: the same times the treaty's cover (#544), or in
+# full where the caller is a union's leader, who signed nothing. Ward scope.
+te_mon_lolr_called_cost = {
+	value = te_mon_lolr_honour_cost
+	if = {
+		limit = { te_mon_lolr_is_effective = yes }
+		multiply = te_mon_lolr_cover_share
+	}
+}
+
 te_mon_lolr_suspension_months = { value = 60 }
 
 # The WARD'S cooldown before its next default may call the guarantee again:
@@ -427,8 +473,22 @@ te_mon_lolr_calls_cap = { value = 5 }
 # the counter never moves while the commission sits.
 # A Creditors' Consortium's Conditionality raises it for a receivership its
 # leader runs (te_cred_receivership_take_extra: up to 0.25%).
+# The article's own payment, in basis points of the debtor's GDP (#544); 10 for
+# a receivership with no agreed payment (a treaty-less one, or one signed before
+# it took a payment). 30 is 3.6% of GDP a year.
+te_mon_receivership_bp_default = 10
+te_mon_receivership_bp_min = 5
+te_mon_receivership_bp_max = 30
+te_mon_receivership_bp_or_default = {
+	value = te_mon_receivership_bp_default
+	if = {
+		limit = { has_variable = te_mon_receivership_bp }
+		value = var:te_mon_receivership_bp
+	}
+}
 te_mon_receivership_take_share = {
-	value = 0.001
+	value = te_mon_receivership_bp_or_default
+	divide = 10000
 	add = te_cred_receivership_take_extra
 }
 
@@ -475,7 +535,7 @@ te_mon_arr_swap_cost_to_root = {
 
 # What one guarantee costs ROOT. Ward scope.
 te_mon_arr_lolr_cost_to_root = {
-	value = te_mon_lolr_relief
+	value = te_mon_lolr_treaty_relief
 	multiply = te_mon_arr_gdp_ratio_to_root
 }
 
@@ -523,7 +583,7 @@ te_mon_arr_recipient_value = {
 	# other by type, and the else_if says so anyway.
 	if = {
 		limit = { te_mon_lolr_is_effective = yes }
-		add = te_mon_lolr_relief
+		add = te_mon_lolr_treaty_relief
 	}
 	else_if = {
 		limit = { te_mon_is_under_receivership = yes }
@@ -738,7 +798,7 @@ te_mon_bs_lolr_received_display = {
 	value = 0
 	if = {
 		limit = { te_mon_lolr_is_effective = yes }
-		value = te_mon_lolr_relief
+		value = te_mon_lolr_treaty_relief
 	}
 }
 

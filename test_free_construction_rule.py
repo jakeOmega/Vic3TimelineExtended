@@ -6,7 +6,7 @@ Maximum, flag `free_construction_unscaled`. None carries an `apply_modifier`. Th
 scale the static modifier `country_gdp_construction` (+10 construction) to GDP, and the mod empties that modifier
 (`REPLACE:country_gdp_construction = {}`), so no setting moves a country's construction. The one script reader is
 vanilla's AI construction target, `ai_strategy_default`'s `wanted_construction_output`, which the mod's INJECT
-sets to 0 (whether that replaces vanilla's field is #1771).
+restates without the read (test_ai_construction_target.py).
 
 `common/game_rules` takes no REPLACE:, so `00_a_te_free_construction.txt` is a bare copy whose name sorts before
 vanilla's file: the engine keeps a key's first bare definition in the folders probed
