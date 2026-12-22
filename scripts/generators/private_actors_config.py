@@ -325,8 +325,8 @@ ORG_RECORD_PV_FLAGS: tuple = ("te_pa_pv_ovo_neg", "te_pa_pv_ovo_ask", "te_pa_pv_
 # Recognize and Lift the Ban paid Favor and the last offer of terms (the once-in-N rules), the government's last
 # broken pledge to it, a Rally's end and the ban's backlash's end (§ 21.9: untimed modifiers on the movement, removed at
 # the quarter when the stamp passes); and whether its ban came in the year after a defeated uprising, so it costs no
-# legitimacy (§ 9.2); and whether an AI government's pairing (§ 15 step 2) suppressed its movement, so that pairing lets
-# go only a suppression of its own (te_pa_org_ai_supp). A movement that disbands drops its case and Sweep (§ 21.12:
+# legitimacy (§ 9.2); and, in saves from before #2717 only, whether an AI government's pairing with vanilla's
+# suppression (§ 15 step 2, retired) suppressed its movement, so that te_pa_org_ai_unpair lets it go (te_pa_org_ai_supp). A movement that disbands drops its case and Sweep (§ 21.12:
 # they close with no verdict, te_pa_org_suspend) and the pairing's mark (its suppression goes with it) before the
 # mirror's last write; the rest wait with the record.
 ORG_RECORD_STATE: tuple = (
@@ -403,7 +403,7 @@ ORG_RECORD_B1: tuple = (
 # Sweep and the rule's teardown end the administration there).
 ORG_RECORD_C_STAMPS: tuple = ("te_pa_org_disobey_month", "te_pa_org_parallel_until")
 ORG_RECORD_C: tuple = (*ORG_RECORD_C_STAMPS, "te_pa_org_parallel_at")
-# The fields of ORG_RECORD_STATE that are not month stamps: the free ban's flag and the AI pairing's mark.
+# The fields of ORG_RECORD_STATE that are not month stamps: the free ban's flag and the retired AI pairing's mark.
 ORG_RECORD_STATE_FLAGS: tuple = ("te_pa_org_ban_free", "te_pa_org_ai_supp")
 # Militancy's terms (§ 8.1), in the order the hover lists them: each a value te_pa_ml_<term>_value
 # (common/script_values/te_pa_org_values.txt), written to the record as te_pa_ml_<term> at each quarter and copied to the

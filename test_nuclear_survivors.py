@@ -436,7 +436,7 @@ class TestDecapitationScript(unittest.TestCase):
         self.assertIn("#G +1#! for each 10 above 50, #R −1#! for each 10 below", loc_value("nd_w_reliability_tt"))
         for key in ("sr_mod_queue_bunker_tt", "je_space_race_widget_mod_bunker_tt"):
             self.assertIn("#v +2#! [concept_command_redundancy], at most #v +6#!", loc_value(key), key)
-        self.assertIn("three in four when twice as many land", loc_value("nd_w_strike_mission_3_tt"))
+        self.assertIn("75% when twice as many land", loc_value("nd_w_strike_mission_3_tt"))
 
 
 class TestWorldsView(unittest.TestCase):

@@ -99,7 +99,8 @@ from the start, a basin's states never held more than one distant licence
 at three levels a month (test_seabed_local_only.py, which keeps that pace).
 At build_pace() on the pools of 2026-11-15, fifteen a month, two turned up
 in 6 of 30 worlds: a country queues past its local room in two basins in
-one month and the first basin's extra level takes the second's last claim.
+one month and the first basin's extra level takes the second's last claim
+(accepted by the owner 2026-12-22, #1840).
 The setting changes nothing already built or queued.
 
 SPONSOR CONTRACTORS' FLOORS (seabed claims spec § 2.2). At the year's first
