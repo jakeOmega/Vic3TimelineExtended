@@ -775,11 +775,11 @@ te_cr_restore_devout = {
 		limit = {
 			country_has_state_religion = rel:protestant
 			OR = {
-				country_has_primary_culture = cu:british
-				country_has_primary_culture = cu:irish
-				country_has_primary_culture = cu:australian
-				country_has_primary_culture = cu:anglo_canadian
-				country_has_primary_culture = cu:maori
+				country_has_primary_culture = cu:british # REVIEWED 2026-12-22 (culture_merge_ref): restores the name vanilla's ig_devout on_enable gives, which tests these parts alone
+				country_has_primary_culture = cu:irish # REVIEWED 2026-12-22 (culture_merge_ref): restores the name vanilla's ig_devout on_enable gives, which tests these parts alone
+				country_has_primary_culture = cu:australian # REVIEWED 2026-12-22 (culture_merge_ref): restores the name vanilla's ig_devout on_enable gives, which tests these parts alone
+				country_has_primary_culture = cu:anglo_canadian # REVIEWED 2026-12-22 (culture_merge_ref): restores the name vanilla's ig_devout on_enable gives, which tests these parts alone
+				country_has_primary_culture = cu:maori # REVIEWED 2026-12-22 (culture_merge_ref): restores the name vanilla's ig_devout on_enable gives, which tests these parts alone
 			}
 		}
 		ig:ig_devout ?= { set_interest_group_name = ig_anglican_church }
@@ -787,28 +787,28 @@ te_cr_restore_devout = {
 	else_if = {
 		limit = {
 			country_has_state_religion = rel:protestant
-			country_has_primary_culture = cu:danish
+			country_has_primary_culture = cu:danish # REVIEWED 2026-12-22 (culture_merge_ref): restores the name vanilla's ig_devout on_enable gives, which tests these parts alone
 		}
 		ig:ig_devout ?= { set_interest_group_name = ig_church_of_denmark }
 	}
 	else_if = {
 		limit = {
 			country_has_state_religion = rel:protestant
-			country_has_primary_culture = cu:norwegian
+			country_has_primary_culture = cu:norwegian # REVIEWED 2026-12-22 (culture_merge_ref): restores the name vanilla's ig_devout on_enable gives, which tests these parts alone
 		}
 		ig:ig_devout ?= { set_interest_group_name = ig_church_of_norway }
 	}
 	else_if = {
 		limit = {
 			country_has_state_religion = rel:protestant
-			country_has_primary_culture = cu:finnish
+			country_has_primary_culture = cu:finnish # REVIEWED 2026-12-22 (culture_merge_ref): restores the name vanilla's ig_devout on_enable gives, which tests these parts alone
 		}
 		ig:ig_devout ?= { set_interest_group_name = ig_church_of_finland }
 	}
 	else_if = {
 		limit = {
 			country_has_state_religion = rel:protestant
-			country_has_primary_culture = cu:swedish
+			country_has_primary_culture = cu:swedish # REVIEWED 2026-12-22 (culture_merge_ref): restores the name vanilla's ig_devout on_enable gives, which tests these parts alone
 		}
 		ig:ig_devout ?= { set_interest_group_name = ig_church_of_sweden }
 	}
@@ -816,10 +816,10 @@ te_cr_restore_devout = {
 		limit = {
 			country_has_state_religion = rel:protestant
 			OR = {
-				country_has_primary_culture = cu:yankee
-				country_has_primary_culture = cu:dixie
-				country_has_primary_culture = cu:afro_american
-				country_has_primary_culture = cu:cherokee
+				country_has_primary_culture = cu:yankee # REVIEWED 2026-12-22 (culture_merge_ref): restores the name vanilla's ig_devout on_enable gives, which tests these parts alone
+				country_has_primary_culture = cu:dixie # REVIEWED 2026-12-22 (culture_merge_ref): restores the name vanilla's ig_devout on_enable gives, which tests these parts alone
+				country_has_primary_culture = cu:afro_american # REVIEWED 2026-12-22 (culture_merge_ref): restores the name vanilla's ig_devout on_enable gives, which tests these parts alone
+				country_has_primary_culture = cu:cherokee # REVIEWED 2026-12-22 (culture_merge_ref): restores the name vanilla's ig_devout on_enable gives, which tests these parts alone
 			}
 		}
 		ig:ig_devout ?= { set_interest_group_name = ig_evangelicals }

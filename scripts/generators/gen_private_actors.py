@@ -1121,7 +1121,7 @@ class Plan:
     def fundable_movements(self) -> list[str]:
         """The movement types the firms' money can move (the third pass's laws track, L1): those whose pop-support
         modifier, ``state_pop_support_movement_<type>_mult``, a definition registers (vanilla registers it for 33 of
-        its movements, the mod for three of its four, movement_modifier_types.txt), less the cultural and religious
+        its movements, the mod for its own, movement_modifier_types.txt), less the cultural and religious
         movements (private_actors_config.MOVEMENT_MONEY_EXCLUDED, the owner's rule: no mechanic that targets a culture
         or a religion). Money for a movement of any other type goes to patronage, as a firm's money did before."""
         return [m for m in self.movements
