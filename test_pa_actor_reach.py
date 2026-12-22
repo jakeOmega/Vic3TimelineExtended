@@ -77,7 +77,7 @@ MA_ROOTS = {
     "te_pa_org_monthly@every_political_movement#1": PM,
     # Organizations A1b: the state's actions and the requests, each a movement-scope effect a scripted GUI, a stage
     # event's option or the AI quarter calls inside the row's actor or the saved movement (te_pa_osa_effects.txt); the
-    # AI quarter's walks over the country's movements (its pairing, then its three passes, Armed, Underground and open);
+    # AI quarter's walks over the country's movements (the retired pairing's release, then its three passes, Armed, Underground and open);
     # and the teardown's walk that takes the movements' modifiers. The turn's, quarter's and month's steps (te_pa_org_turn,
     # te_pa_osa_quarter, te_pa_osa_month) are reached from te_pa_ma_turn, te_pa_ma_quarter_one and te_pa_org_monthly.
     "te_pa_osa_inquiry": PM,
@@ -412,11 +412,9 @@ REF_KINDS = {
     ("scope", "te_pa_org_ledger_mv"): "movement",  # te_pa_org_stage_set's line code read off the movement
     ("scope", "te_pa_org_mv"): "movement",      # te_pa_org_month: its movement, for the civil war's link
     # organizations A1b: the actor an action is taken on (a firm's for the firms' actions, an organization's for the
-    # state's actions against it and its requests: te_pa_sa_cost reads its kind first), a stage event's movement, and
-    # the org_ai_suppress self-check's movement
+    # state's actions against it and its requests: te_pa_sa_cost reads its kind first) and a stage event's movement
     ("scope", "te_pa_act_firm"): "either",
     ("scope", "te_pa_org_ev_mv"): "movement",
-    ("scope", "te_pa_sc_supp_mv"): "movement",
     # the privileges spec's package 5: counter-polarization's overmighty organization and rival movement
     # (te_pa_pv_counter_quarter, te_pa_pv_counter_note), the notice's organization, and a ledger line's other movement
     ("scope", "te_pa_pv_cr_org"): "movement",

@@ -647,7 +647,9 @@ covert_warfare.2 = {
 	# country than the exposure did (covert_net_expel), and relations fall. An
 	# expulsion is answered in kind, so any network of ours inside theirs
 	# loses the same: (a) protects, (b) strikes back in secret, (c) answers in
-	# the open. Until #448 this option took 1 infamy off us, all that was left
+	# the open. Since #802 it also stops the two improving relations (vanilla's
+	# own expelled-diplomats mark, five years) and signing treaties for a year
+	# (covert_expel_diplomats). Until #448 this option took 1 infamy off us, all that was left
 	# of what "Retaliate in kind" did before #430. It needs the perpetrator,
 	# like (b), and is hidden without one.
 	option = {
@@ -659,8 +661,7 @@ covert_warfare.2 = {
 		}
 		custom_tooltip = {
 			text = covert_warfare.2.c_tt
-			scope:iw_exposed_by = { covert_net_expel = { TARGET = ROOT } }
-			covert_net_expel = { TARGET = scope:iw_exposed_by }
+			covert_expel_diplomats = { TARGET = scope:iw_exposed_by }
 		}
 		change_relations = {
 			country = scope:iw_exposed_by
@@ -690,6 +691,56 @@ covert_warfare.2 = {
 				}
 				factor = 0.2
 			}
+			# Five years without better relations and a year without treaties
+			# (#802) cost more with a country we are close to.
+			modifier = {
+				trigger = { covert_close_to = { TARGET = scope:iw_exposed_by } }
+				factor = 0.2
+			}
+		}
+	}
+
+	# Bring the evidence to the United Nations (#802): an entry in the
+	# perpetrator's case file, for the operations covert_warfare.1 does not
+	# record by itself (it writes the severe ones). Proving it shows how we
+	# knew, which costs us our own network over there and some covert defense.
+	option = {
+		name = covert_warfare.2.un
+		trigger = {
+			exists = scope:iw_exposed_by
+			scope:iw_exposed_by = { is_country_alive = yes }
+			NOT = { this = scope:iw_exposed_by }
+			covert_can_bring_un_case = { TARGET = scope:iw_exposed_by VAR = iw_last_exposed_type }
+		}
+		custom_tooltip = {
+			text = covert_warfare.2.un_tt
+			covert_un_case_bring = { TARGET = scope:iw_exposed_by }
+		}
+
+		ai_chance = {
+			base = 3
+			modifier = {
+				trigger = { any_rival_country = { THIS = scope:iw_exposed_by } }
+				add = 5
+			}
+			# As for (c): keep a network that reports on them, and spare a
+			# country we are close to.
+			modifier = {
+				trigger = {
+					has_variable_list = iw_nets
+					any_in_list = {
+						variable = iw_nets
+						var:iw_target ?= scope:iw_exposed_by
+						has_variable = iw_net_intel_tier
+						var:iw_net_intel_tier >= 1
+					}
+				}
+				factor = 0.2
+			}
+			modifier = {
+				trigger = { covert_close_to = { TARGET = scope:iw_exposed_by } }
+				factor = 0.2
+			}
 		}
 	}
 }
@@ -705,9 +756,10 @@ covert_warfare.2 = {
 # While this is open the operation carries iw_catch_pending and is not rolled
 # again; `after` clears it. Not behind covert_warfare.2's 24-month cooldown:
 # every catch reaches the target.
-#   a, expel, turn. Expose them (covert_catch_expose): covert_warfare.1 on
+#   a, expel, turn, un. Expose them (covert_catch_expose): covert_warfare.1 on
 #      the attacker, with the follow-up chosen here: shore up our
-#      counterintelligence, expel their diplomats, or turn it against them
+#      counterintelligence, expel their diplomats, turn it against them, or
+#      bring the evidence to the United Nations (#802)
 #      (covert_exposure_fire_with_response). covert_warfare.1's `after`
 #      applies it and posts a notice, in place of covert_warfare.2 (owner,
 #      2026-11-04). If an exposure of that attacker is already in flight, the
@@ -771,7 +823,7 @@ covert_warfare.3 = {
 
 	# Expose them, with the follow-up chosen here (owner, 2026-11-04): it
 	# rides with the exposure and lands when covert_warfare.1 resolves, so no
-	# second event asks again. The three differ only in the follow-up; what
+	# second event asks again. They differ only in the follow-up; what
 	# exposing does, and the wait while another exposure of this attacker is
 	# open, are covert_catch_expose's.
 	option = {
@@ -820,6 +872,24 @@ covert_warfare.3 = {
 				scope:iw_catcher_attacker = { is_country_alive = yes }
 			}
 			custom_tooltip = covert_warfare.3.turn_tt
+		}
+	}
+
+	# Hidden without a United Nations we belong to, for a severe operation
+	# (the exposure records that one by itself) and while we are at war.
+	option = {
+		name = covert_warfare.3.un
+		trigger = {
+			covert_can_bring_un_case = { TARGET = scope:iw_catcher_attacker VAR = iw_caught_type_code }
+		}
+
+		covert_catch_expose = { RESPONSE = 4 }
+		if = {
+			limit = {
+				exists = scope:iw_caught_op
+				scope:iw_catcher_attacker = { is_country_alive = yes }
+			}
+			custom_tooltip = covert_warfare.3.un_tt
 		}
 	}
 

@@ -534,63 +534,72 @@ te_construction_market_ai_purchase_floor = {
 	}
 }
 
+# What a government can pay for in a week, whatever is in its queue: the larger of
+# the surplus term and the floor. The purchase below is this, while a level is
+# queued and up to what the queue can take; an AI weighing new work (a Grand
+# Monument opportunity, gm_com_ai_build_weeks) reads this, since its purchase is 0
+# while its queue is empty.
+te_construction_market_ai_affordable_purchase = {
+	value = net_fixed_income
+	min = 0
+	divide = var:te_construction_market_price_stabilizer
+	multiply = {
+		add = scaled_gold_reserves
+		subtract = scaled_debt
+		add = 1
+		# THE RATE, above: credit at a low rate, a reserve at a high one.
+		add = te_construction_market_ai_credit_term
+		subtract = te_construction_market_ai_reserve_term
+
+		# Bankruptcy-avoidance brake: when reserves are thin under shock
+		# (war or financial-cycle stress), cut spending PROPORTIONALLY
+		# rather than waiting for debt to spike. Linear sliding scale —
+		# avoids cliff effects that would cascade economic shocks.
+		#
+		# scaled_gold_reserves runs ~0 (empty) to ~1 (well-stocked).
+		# Subtracting (target - reserves) when reserves < target eats
+		# into the multiplier; the higher the target (war/banking stress),
+		# the deeper the cut while reserves are thin.
+
+		# Wartime: target adequate reserves of ~0.5 scaled
+		if = {
+			limit = {
+				is_at_war = yes
+				scaled_gold_reserves < 0.5
+			}
+			subtract = {
+				value = 0.5
+				subtract = scaled_gold_reserves
+			}
+		}
+
+		# Banking cycle stress (high bubble pressure or active crash):
+		# target ~0.3 scaled — modest extra caution
+		if = {
+			limit = {
+				has_variable = bubble_pressure
+				var:bubble_pressure >= 50
+				scaled_gold_reserves < 0.3
+			}
+			subtract = {
+				value = 0.3
+				subtract = scaled_gold_reserves
+			}
+		}
+
+		# Floor at 0.1× — never fully halt; AI should keep some momentum
+		min = 0.1
+	}
+	min = te_construction_market_ai_purchase_floor
+}
+
 te_construction_market_ai_purchase_target = {
 	if = {
 		limit = {
 			is_construction_paused = no
 			construction_queue_num_queued_government_levels > 0
 		}
-		value = net_fixed_income
-		min = 0
-		divide = var:te_construction_market_price_stabilizer
-		multiply = {
-			add = scaled_gold_reserves
-			subtract = scaled_debt
-			add = 1
-			# THE RATE, above: credit at a low rate, a reserve at a high one.
-			add = te_construction_market_ai_credit_term
-			subtract = te_construction_market_ai_reserve_term
-
-			# Bankruptcy-avoidance brake: when reserves are thin under shock
-			# (war or financial-cycle stress), cut spending PROPORTIONALLY
-			# rather than waiting for debt to spike. Linear sliding scale —
-			# avoids cliff effects that would cascade economic shocks.
-			#
-			# scaled_gold_reserves runs ~0 (empty) to ~1 (well-stocked).
-			# Subtracting (target - reserves) when reserves < target eats
-			# into the multiplier; the higher the target (war/banking stress),
-			# the deeper the cut while reserves are thin.
-
-			# Wartime: target adequate reserves of ~0.5 scaled
-			if = {
-				limit = {
-					is_at_war = yes
-					scaled_gold_reserves < 0.5
-				}
-				subtract = {
-					value = 0.5
-					subtract = scaled_gold_reserves
-				}
-			}
-
-			# Banking cycle stress (high bubble pressure or active crash):
-			# target ~0.3 scaled — modest extra caution
-			if = {
-				limit = {
-					has_variable = bubble_pressure
-					var:bubble_pressure >= 50
-					scaled_gold_reserves < 0.3
-				}
-				subtract = {
-					value = 0.3
-					subtract = scaled_gold_reserves
-				}
-			}
-
-			# Floor at 0.1× — never fully halt; AI should keep some momentum
-			min = 0.1
-		}
-		min = te_construction_market_ai_purchase_floor
+		value = te_construction_market_ai_affordable_purchase
 		max = {
 			value = construction_queue_num_queued_government_levels
 			multiply = modifier:country_max_weekly_construction_progress_add

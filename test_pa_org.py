@@ -378,7 +378,7 @@ class GateTest(unittest.TestCase):
         self.assertIn("has_variable = te_pa_mam_stage_$MV$", block(ORG_EFFECTS, "te_pa_org_took_power_mark"))
         self.assertIn("te_pa_gen_org_built = yes", block(ORG_EFFECTS, "te_pa_org_took_power_read"))
         self.assertRegex(block(TRIGGERS_OSA, "te_pa_osa_is_org"), r"te_pa_gen_org_built = yes")
-        # The pairing and the three steps walk live organizations only (the review of #2255: never one frozen in its
+        # The old pairing's release (#2717) and the three steps walk live organizations only (the review of #2255: never one frozen in its
         # movement's uprising), and the live test holds the built gate through te_pa_osa_is_org.
         quarter = re.sub(r"\s+", " ", block(EFFECTS_OSA, "te_pa_org_ai_quarter"))
         self.assertEqual(quarter.count("limit = { te_pa_osa_live = yes"), 4)
@@ -1065,9 +1065,8 @@ class UprisingTest(unittest.TestCase):
 
     def test_the_pairings_suppression_ends_with_the_rule_and_with_its_movement(self):
         # The review of A1b (PR #2255): vanilla's suppression costs authority each week, so the rule off lets go of the
-        # one the AI pairing placed (the pairing places it again at the first quarter back); a disbanding drops the
-        # pairing's mark before the mirror's last write, or a re-formed movement, not suppressed, carried it and the
-        # org_ai_suppress self-check read BROKEN.
+        # one the AI pairing placed; a disbanding drops the pairing's mark before the mirror's last write, or a re-formed
+        # movement, not suppressed, carried it. The pairing is retired (#2717): only an old save holds the mark.
         osa = "common/scripted_effects/te_pa_osa_effects.txt"
         teardown = re.sub(r"\s+", " ", block(osa, "te_pa_osa_teardown"))
         self.assertIn("if = { limit = { has_variable = te_pa_org_ai_supp } set_suppression = no "

@@ -408,7 +408,7 @@ class DecisionSectionTest(unittest.TestCase):
 
     def test_gated_on_the_contested_count(self):
         sec = _squash(_strip_comments(_type_body(_gui(), "te_gm_sec_decisions")))
-        self.assertTrue(sec.startswith("direction = vertical parentanchor = hcenter ignoreinvisible = yes spacing = 4 "
+        self.assertTrue(sec.startswith("direction = vertical minimumsize = { 520 -1 } ignoreinvisible = yes spacing = 4 "
                                        "visible = \"[GreaterThan_CFixedPoint( Country.MakeScope"
                                        ".ScriptValue('gm_disp_count_contested'), '(CFixedPoint)0' )]\""))
         self.assertIn('text = "gm_je_decisions_header"', sec)

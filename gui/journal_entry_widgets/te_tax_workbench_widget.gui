@@ -643,7 +643,7 @@ types te_tax_workbench_widget_types
 	type te_tax_workbench_section = flowcontainer {
 		using = te_own_country_only
 		direction = vertical
-		parentanchor = hcenter
+		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
 		spacing = 2
 
@@ -1154,7 +1154,6 @@ types te_tax_workbench_widget_types
 					button = {
 						using = default_button
 						using = te_tax_fontsize_row
-						parentanchor = hcenter
 						size = { 480 30 }
 						text = "[SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_tax_view_dr_regrel_on'), '(CFixedPoint)0' ), 'te_tax_wb_relief_choose', 'te_tax_wb_relief_choose_again' )]"
 						enabled = "[GetScriptedGui('te_tax_cmd_draft_relief_choose_sgui').IsValid( GuiScope.SetRoot( Country.MakeScope ).End )]"
