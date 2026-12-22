@@ -98,6 +98,14 @@ te_ta_army_over_limit = {
 	country_infamy_decay_mult = -0.01
 }
 
+# UN Mission Support, the donor: one pound a week a point
+# (te_ta_un_support_paid_sum).
+te_ta_un_support_paid = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+	country_te_budget_expense_un_add = 1
+}
+
 # The articles that scale with the partners (te_treaty_amount_values.txt,
 # "Articles that scale with the partners"). Unlike the units above, each holds
 # the MOST the article gives; its multiplier runs from 0 to 1.
