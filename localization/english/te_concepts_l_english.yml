@@ -2390,6 +2390,7 @@
  nd_doctrine_mod_4_desc:0 "Our threats are backed by a willingness to strike first."
  nd_doctrine_mod_5_desc:0 "Nuclear weapons are an instrument of any war we fight."
  nd_empty:0 ""
+ nd_exchange_terms_accepted_desc:0 "We admitted that our nuclear launch was a mistake, and paid for it."
  nd_exercise_cost:0 "Nuclear Exercises and Alerts"
  nd_exercise_cost_desc:0 "The cost of exercises, scrambles and emergency repairs to our nuclear forces."
  nd_fallout_tt:0 "Fallout settles on every neighboring state, whoever owns it, killing 1% of its people and adding #b Nuclear Fallout#! for a year. A neighbor that is neither side loses #R 15#! relations with the striker. The smoke and dust darken the sky worldwide, cooling the climate for a year or two."
