@@ -2872,3 +2872,25 @@ sr_ebase_move_notice = {
 	notification_type = feed
 	color = neutral
 }
+
+# The end of a Nuclear Disarmament treaty's destruction of warheads (#286).
+nd_treaty_disarm_done = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/diplomatic_play.dds"
+	notification_type = feed
+	color = neutral
+}
+
+nd_treaty_disarm_stopped = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/diplomatic_play.dds"
+	notification_type = feed
+	color = neutral
+}
+
+nd_treaty_disarm_verified = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/diplomatic_play.dds"
+	notification_type = feed
+	color = good
+}

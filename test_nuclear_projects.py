@@ -1402,12 +1402,12 @@ class TestReviewFixes2b(unittest.TestCase):
         for name in self.REACH:
             self.assertIn(f"if = {{ limit = {{ has_variable = {name} }} remove_variable = {name} }}", others)
 
-    def test_disarmament_rebuilds_reach_after_the_zeroing(self):
+    def test_disarmament_rebuilds_reach_after_the_treaty_takes_the_arsenal(self):
         article = squash(strip_comments(block(read(ARTICLES), "nuclear_disarmament")))
         entry = article[article.index("on_entry_into_force"):]
-        zeroed = entry.index("set_variable = { name = nuclear_weapon_stockpile value = 0 }")
-        self.assertLess(entry.index("nd_delivery_remove_legs = yes"), zeroed)
-        self.assertGreater(entry.index("nd_reach_refresh = yes"), zeroed)
+        taken = entry.index("nd_treaty_disarm_begin = yes")
+        self.assertLess(entry.index("nd_delivery_remove_legs = yes"), taken)
+        self.assertGreater(entry.index("nd_reach_refresh = yes"), taken)
         # nd_is_armed reads the variable, so the rebuild sees the zero at once.
         self.assertIn("var:nuclear_weapon_stockpile >= 1",
                       squash(block(strip_comments(read(DETERRENCE_TRIGGERS)), "nd_is_armed")))

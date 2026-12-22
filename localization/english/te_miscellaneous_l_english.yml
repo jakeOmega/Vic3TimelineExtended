@@ -7451,6 +7451,7 @@
  nuclear_program_status_project_icbms:0 "Our program is building an ICBM force."
  nuclear_program_status_project_subs:0 "Our program is building missile submarines."
  nuclear_program_status_renounced:0 "We gave up the bomb of our own accord. Taking it up again is a decision."
+ nuclear_program_status_treaty_disarming:0 "#R Our warheads are being destroyed#! under a disarmament treaty: #v [GetPlayer.MakeScope.ScriptValue('nd_stockpile')|0]#! left, the last to go in #v [GetPlayer.MakeScope.Var('nd_treaty_disarm_left').GetValue|0]#! months. Until then none of them can be used."
  nuclear_program_status_unfunded:0 "Our weapons program is authorized but has no funding."
  nuclear_program_tt_funding_above_zero:0 "Program funding is above zero"
  nuclear_program_tt_has_programme:0 "We have the science and the standing to run a weapons program"

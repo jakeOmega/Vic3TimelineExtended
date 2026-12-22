@@ -4551,6 +4551,82 @@ nd_readiness_step_down = {
 	}
 }
 
+# ---- A Nuclear Disarmament treaty destroys the warheads over time (#286) ----
+# On the schedule of a voluntary dismantling (nd_taboo_dismantle_months_value:
+# 12 to 36 months). nd_treaty_disarm_left = months to go, on the disarming
+# country only. Kept apart from nd_dismantle_*, which can be halted at a price,
+# holds the program and ends in the rewards of a renunciation; a dismantling of
+# our own under way ends here, and the treaty takes it over.
+# The country is unarmed from the first day: nd_is_armed reads the treaty's
+# modifier. What a treaty that ends early leaves is an arsenal again.
+# Scope: country (nuclear_disarmament's on_entry_into_force)
+nd_treaty_disarm_begin = {
+	if = {
+		limit = { has_variable = nd_dismantle_months_left }
+		remove_variable = nd_dismantle_months_left
+	}
+	if = {
+		limit = { nd_stockpile > 0 }
+		set_variable = { name = nd_treaty_disarm_left value = nd_taboo_dismantle_months_value }
+		nd_snap_public_estimate = yes
+	}
+	else = {
+		set_variable = { name = nuclear_weapon_stockpile value = 0 }
+	}
+}
+
+# One month of it: an even share of what is left, and the inspectors' count is
+# public. Not the entry's pulse: a disarmed country may not have the entry.
+# Scope: country, ROOT the same (nd_country_monthly_cleanup)
+nd_treaty_disarm_step = {
+	if = {
+		limit = { has_variable = nd_treaty_disarm_left }
+		# The treaty is over, or a revolution's winner inherited the count
+		# without it: the rest are ours again.
+		if = {
+			limit = { NOT = { modifier:country_nuclear_disarmament_bool = yes } }
+			remove_variable = nd_treaty_disarm_left
+			if = {
+				limit = { nd_stockpile > 0 }
+				post_notification = nd_treaty_disarm_stopped
+			}
+			debug_log = "TE_NUCLEAR: type=treaty_disarm; action=stopped; country=[THIS.GetCountry.GetNameNoFormatting]"
+		}
+		else = {
+			set_variable = { name = nd_treaty_disarm_now value = nd_treaty_disarm_this_month_value }
+			change_variable = { name = nuclear_weapon_stockpile subtract = var:nd_treaty_disarm_now }
+			remove_variable = nd_treaty_disarm_now
+			change_variable = { name = nd_treaty_disarm_left subtract = 1 }
+			if = {
+				limit = {
+					OR = {
+						var:nd_treaty_disarm_left <= 0
+						nd_stockpile <= 0
+					}
+				}
+				set_variable = { name = nuclear_weapon_stockpile value = 0 }
+				remove_variable = nd_treaty_disarm_left
+				save_scope_as = nd_treaty_disarmed
+				post_notification = nd_treaty_disarm_done
+				every_scope_treaty = {
+					limit = {
+						any_scope_article = {
+							has_type = nuclear_disarmament
+							source_country = scope:nd_treaty_disarmed
+						}
+					}
+					every_scope_article = {
+						limit = { has_type = nuclear_disarmament }
+						target_country = { post_notification = nd_treaty_disarm_verified }
+					}
+				}
+				debug_log = "TE_NUCLEAR: type=treaty_disarm; action=done; country=[THIS.GetCountry.GetNameNoFormatting]"
+			}
+			nd_snap_public_estimate = yes
+		}
+	}
+}
+
 # ----------------------------------------------------------------------------
 # CLEANUP OUTSIDE THE ENTRY — on_monthly_pulse_country
 # ----------------------------------------------------------------------------
@@ -4561,6 +4637,7 @@ nd_readiness_step_down = {
 # entry is active, nd_monthly_update does the same for an unarmed country. Cheap: one has_variable for every country
 # that never had the entry.
 nd_country_monthly_cleanup = {
+	nd_treaty_disarm_step = yes
 	if = {
 		limit = { has_variable = nd_exchange_id }
 		if = {
