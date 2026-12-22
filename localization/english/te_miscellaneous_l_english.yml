@@ -3532,6 +3532,7 @@
  covert_secure_material_action_action_notification_name:0 "Secure Loose Material Operation Begun"
  covert_secure_material_action_action_propose_name:0 "Start Searching for Loose Material"
  covert_secure_material_extra_tt:0 "No effect on the target. Once established, a monthly chance of finding one of the warheads missing from its arsenal, which is destroyed on the spot."
+ covert_sources_revealed_modifier:0 "Sources Revealed"
  covert_space_espionage_action:0 "Covert: $iw_op_name_space_espionage$"
  covert_space_espionage_action_action_break_name:0 "Cancel Space Program Espionage"
  covert_space_espionage_action_action_notification_break_name:0 "Space Program Espionage Canceled"
