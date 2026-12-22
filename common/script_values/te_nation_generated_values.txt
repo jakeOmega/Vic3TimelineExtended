@@ -1058,6 +1058,63 @@ te_nation_list_international_count = {
 	}
 }
 
+# Used by: the Nation tab's algorithmic_mandate row, its Show Effects button (gui/te_nation_tab.gui)
+te_nation_row_algorithmic_mandate_count = {
+	value = 0
+	if = {
+		limit = { has_modifier = algorithmic_mandate }
+		add = 1
+	}
+}
+
+# Used by: the Nation tab's wealth_concentration row, its Show Effects button (gui/te_nation_tab.gui)
+te_nation_row_wealth_concentration_count = {
+	value = 0
+	if = {
+		limit = { has_modifier = inh_dispersed_wealth }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = inh_great_fortunes }
+		add = 1
+	}
+}
+
+# Used by: the Nation tab's construction_cost row, its Show Effects button (gui/te_nation_tab.gui)
+te_nation_row_construction_cost_count = {
+	value = 0
+	if = {
+		limit = { has_modifier = construction_cost_scaling }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = construction_cost_scaling_direct }
+		add = 1
+	}
+}
+
+# Used by: the Nation tab's private_construction row, its Show Effects button (gui/te_nation_tab.gui)
+te_nation_row_private_construction_count = {
+	value = 0
+	if = {
+		limit = { has_modifier = overinvestment_modifier }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = too_much_private_construction }
+		add = 1
+	}
+}
+
+# Used by: the Nation tab's global_tech row, its Show Effects button (gui/te_nation_tab.gui)
+te_nation_row_global_tech_count = {
+	value = 0
+	if = {
+		limit = { has_modifier = global_technological_development }
+		add = 1
+	}
+}
+
 # Used by: the Nation tab's Where These Come From panel (gui/te_nation_tab.gui)
 te_nation_lists_count = {
 	value = 0

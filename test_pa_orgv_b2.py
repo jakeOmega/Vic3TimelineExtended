@@ -305,7 +305,7 @@ class WiringTest(unittest.TestCase):
 
     def test_the_ai_step_three(self):
         quarter = flat(OSA_EFFECTS, "te_pa_org_ai_quarter")
-        self.assertLess(quarter.index("te_pa_org_ai_pair = yes"), quarter.index("te_pa_org_ai_deed = yes"))
+        self.assertLess(quarter.index("te_pa_org_ai_unpair = yes"), quarter.index("te_pa_org_ai_deed = yes"))
         self.assertLess(quarter.index("te_pa_org_ai_deed = yes"), quarter.index("te_pa_org_ai_armed = yes"))
         self.assertIn("has_variable = te_pa_c_deed_until", quarter)
         ai = flat(B2_EFFECTS, "te_pa_org_ai_deed")

@@ -12331,6 +12331,8 @@
  te_nation_construction_slack_unread:0 "Peasants and unemployed are first counted at the next yearly update. Until then the share is the one that matches the scaling already in force."
  te_nation_construction_small_pending:0 " The $rule_te_small_economy_construction_rule$ game rule has been changed since the last yearly update, and its new setting applies from the next one."
  te_nation_construction_small_settled:0 ""
+ te_nation_effects_hide:0 "Hide Effects"
+ te_nation_effects_show:0 "Show Effects"
  te_nation_gdpg_fewer:0 "Show Fewer"
  te_nation_gdpg_gdp_row:0 "$GDP_SHORT$: @money!#v [Country.MakeScope.ScriptValue('te_gdpg_gdp_w_disp')|D]#! a week"
  te_nation_gdpg_gdp_row_tt:0 "#header GDP a Week#!\n$TOOLTIP_DELIMITER$\nThis figure is the country's yearly $GDP_SHORT$ divided by 52. It is read at the same monthly count as the goods.\n\n$GDP_SHORT$ counts only the value that each building adds. That value is the building's sales minus the cost of its inputs. Therefore, $GDP_SHORT$ counts each good once, and it is smaller than the gross output above."
