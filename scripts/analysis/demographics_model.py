@@ -988,16 +988,18 @@ def workforce_pull_share(cbr):
     return b * (1 - b / 2 + b * b / 6)
 
 
-def workforce_lead(target_w, remainder, wbase, engine, cbr):
+def workforce_lead(target_w, remainder, wbase, engine, cbr, slaves=False):
     """W's lead past its target at a census step (te_demog_workforce_lead): as much as makes the game's figure (engine,
     the walk's te_dg_wf_engine) close P.WF_LEAD_HALF of its gap to the aim (wbase + target_w + remainder) in the census
     year to come, at most P.WF_LEAD_CAP either way; a lead up never takes the highest pop base + W + the remainder past
-    P.WF_POP_RATIO_MAX (it takes the lead only, never the target)."""
+    P.WF_POP_RATIO_MAX (it takes the lead only, never the target). slaves: whether the state has slaves or its owner
+    allows them (not te_demog_wf_no_slaves), which makes the highest base theirs."""
     gap = wbase + target_w + remainder - engine
     lead = gap * (P.WF_LEAD_HALF / max(workforce_pull_share(cbr), P.WF_PULL_SHARE_MIN) - 1)
     lead = max(-P.WF_LEAD_CAP, min(P.WF_LEAD_CAP, lead))
     if lead > 0:
-        lead = min(lead, max(0.0, P.WF_POP_RATIO_MAX - P.POP_BASE_RATIO_MAX - remainder - target_w))
+        base_max = P.POP_BASE_RATIO_MAX if slaves else P.POP_BASE_RATIO_MAX_FREE
+        lead = min(lead, max(0.0, P.WF_POP_RATIO_MAX - base_max - remainder - target_w))
     return lead
 
 

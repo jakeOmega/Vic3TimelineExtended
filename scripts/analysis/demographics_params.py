@@ -270,13 +270,16 @@ POP_BASE_RATIO_MIN = min(min(POP_BASE_RATIO.values()), POP_BASE_RATIO_DEFAULT)  
 # cover half a move, and one at 6 never does. So at each census step W runs past its target by as much as makes the
 # game's figure close WF_LEAD_HALF of its gap to the aim in the census year to come, at most WF_LEAD_CAP either way:
 # lead = gap x (WF_LEAD_HALF / (1 - e^-b) - 1). It shrinks as the gap closes, so the figure ends on the aim, the saves'
-# steady 0.01-0.03 off it included. The lead never takes the highest pop base (slaves' 0.5) + W + the lines on top past
-# WF_POP_RATIO_MAX, and never takes W's target itself (late-game call 10: no cap on it). The self-check
-# workforce_pull_births reads a capital's move a year on against the births' prediction.
+# steady 0.01-0.03 off it included. The lead never takes the highest pop base a state can hold + W + the lines on top
+# past WF_POP_RATIO_MAX: slaves' 0.5 where the state has slaves or its owner allows them, the define's 0.25 elsewhere
+# (2026-12-22; until then slaves' base held everywhere and stopped every state's pops at 0.70, where 98% of the owner's
+# people sat in 2013, 0.11 under their aim). It never takes W's target itself (late-game call 10: no cap on it).
+# The self-check workforce_pull_births reads a capital's move a year on against the births' prediction.
 WF_LEAD_HALF = 0.5             # the share of the gap the game's figure is to close in one census year
-WF_LEAD_CAP = 0.20             # the lead's size either way, past the target
+WF_LEAD_CAP = 0.70             # the lead's size either way, past the target (0.2 until 2026-12-22): the ceiling binds first
 WF_POP_RATIO_MAX = 0.95        # the lead's ceiling: no pop set past this by the lead
 POP_BASE_RATIO_MAX = max(max(POP_BASE_RATIO.values()), POP_BASE_RATIO_DEFAULT)   # slaves' 0.5
+POP_BASE_RATIO_MAX_FREE = max([POP_BASE_RATIO_DEFAULT] + [v for k, v in POP_BASE_RATIO.items() if k != "slaves"])
 WF_PULL_B_MAX = 0.5            # births per head a step at most, in the pull's share (a clamp on te_dg_cbr / 1000)
 WF_PULL_SHARE_MIN = 0.0001     # the pull's share at least this as a divisor (no births: the lead stands at its cap)
 # The pension setting (late-game §2.2): five positions, the country variable te_dg_pension_pos (absent = Standard).
