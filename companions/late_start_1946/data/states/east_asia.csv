@@ -1,0 +1,64 @@
+state,owner,splits,claims,sources,note
+DZUNGARIA,CHI,,,,"Ili rebels held the northwest; a truce was signed on January 2, 1946"
+TIANSHAN,CHI,,,,
+SICHUAN,CHI,,,,
+YUNNAN,CHI,,,,
+GUIZHOU,CHI,,,,
+SHAOZHOU,CHI,"near:114.1,22.1>GBR*",,,Hong Kong
+ALXA,CHI,,,,
+HINGGAN,CHI,lon>111>PCN,,,
+GUANGXI,CHI,,,,
+BEIJING,CHI,lat>40.6>PCN,,,Chengde and Zhangjiakou
+SHENGJING,CHI,"near:121.7,39.0>RUS*",,,Port Arthur and Dalian leased to the USSR
+OUTER_MANCHURIA,RUS,,,,
+SOUTHERN_MANCHURIA,PCN,,,,"Still occupied by the Red Army, which left by May 1946"
+NORTHERN_MANCHURIA,PCN,,,,"Still occupied by the Red Army, which left by May 1946"
+SHANXI,CHI,lat>38.5>PCN,,,
+NINGXIA,CHI,,,,
+GANSU,CHI,,,,
+XIAN,CHI,lat>36>PCN,,,Yan’an
+QINGHAI,CHI,,,,
+CHONGQING,CHI,,,,
+GUANGDONG,CHI,old:POR>POR*,,,Macau
+FUJIAN,CHI,,,,
+ZHEJIANG,CHI,,,,
+JIANGSU,CHI,,,,
+NANJING,CHI,,,,
+HENAN,CHI,,,,
+ZHILI,CHI,lat<38.6>PCN,,,
+JIANGXI,CHI,,,,
+SOUTHERN_ANHUI,CHI,,,,
+NORTHERN_ANHUI,CHI,,,,
+WESTERN_HUBEI,CHI,,,,
+EASTERN_HUBEI,CHI,,,,
+HUNAN,CHI,,,,
+FORMOSA,CHI,,,,
+SHANDONG,PCN,,,,Nationalists held Jinan and Qingdao
+SUZHOU,CHI,,,,
+ULIASTAI,MGL,,,,"Recognized by China on January 5, 1946"
+URGA,MGL,,,,"Recognized by China on January 5, 1946"
+CAMBODIA,INC,old:SIA>SIA,,,Thailand held Battambang and Siem Reap until late 1946
+BANGKOK,SIA,,,,
+TONKIN,VNM,,,,"Democratic Republic of Vietnam, declared September 2, 1945"
+ANNAM,VNM,,,,"Democratic Republic of Vietnam, declared September 2, 1945"
+MEKONG,INC,,,,
+LAOS,INC,"box:100,101.3,17,20.2>SIA",,,Thailand held Sainyabuli until late 1946
+CHIANG_MAI,SIA,,,,
+NAKHON_RATCHASIMA,SIA,,,,
+SAKHALIN,RUS,,,,
+HOKKAIDO,JAP,,,,
+TOHOKU,JAP,,,,
+KANTO,JAP,"near:141.3,24.1>USA*",,,Bonin Islands under the US Navy
+TOKAI,JAP,,,,
+HOKUSHINETSU,JAP,,,,
+KANSAI,JAP,,,,
+KYOTO,JAP,,,,
+KYUSHU,JAP,,,,
+RYUKYU_ISLANDS,USA*,,,,
+CHUGOKU,JAP,,,,
+SHIKOKU,JAP,,,,
+SEOUL,SKO,lat>38>NKO,,,
+BUSAN,SKO,,,,
+YANGHO,SKO,,,,
+SARIWON,NKO,,,,
+PYONGYANG,NKO,,,,

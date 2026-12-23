@@ -1,0 +1,41 @@
+state,owner,splits,claims,sources,note
+NEJD,ARA,,,,
+OMAN,OMA,,,,British protected state
+ABU_DHABI,ABU,"near:50.6,25.9>BHN; box:51.0,51.5,24,26>QTR",,,British protected states; Bahrain and Qatar split off
+YEMEN,YEM,lon>44.5&lat<14.6>GBR*; old:MAH>GBR*; old:KAT>GBR*,,,Aden and its protectorates British
+HEDJAZ,ARA,,,,
+HAIL,ARA,,,,
+CYPRUS,GBR,,,,
+TRANSJORDAN,EOT,,,,British mandate until March 1946
+PALESTINE,GBR*,,,,British mandate
+LEBANON,LEB,,,,
+SYRIA,SYR,,,,
+ALEPPO,SYR,,,,
+BAGHDAD,IRQ,,,,
+MOSUL,IRQ,,,,
+DEIR_EZ_ZOR,SYR,,,,
+BASRA,IRQ,"near:47.2,29.3>KUW; near:47.8,29.5>KUW; near:47.9,28.7>KUW",,,Kuwait
+FARS,PER,,,,
+LARISTAN,PER,,,,
+KERMAN,PER,,,,
+SISTAN,PER,,,,
+KHORASAN,PER,,,,
+KHUZESTAN,PER,,,,
+ISFAHAN,PER,,,,
+MAZANDARAN,PER,,,,
+IRAKAJEMI,PER,,,,
+SEMNAN,PER,,,,
+TABRIZ,PER,,,,"Soviet-backed separatist governments, not shown"
+URMIA,PER,,,,
+LURISTAN,PER,,,,
+PERSIAN_KURDISTAN,PER,,,,"Soviet-backed separatist governments, not shown"
+HUDAVENDIGAR,TUR,,,,
+AYDIN,TUR,,,,
+KONYA,TUR,,,,
+KASTAMONU,TUR,,,,
+DIYARBAKIR,TUR,,,,
+ADANA,TUR,,,,
+TRABZON,TUR,,,,
+ERZURUM,TUR,,,,
+ANKARA,TUR,,,,
+KARS,TUR,,,,

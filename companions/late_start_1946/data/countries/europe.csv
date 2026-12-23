@@ -1,0 +1,5 @@
+tag,name,adjective,type,tier,cultures,capital,color,sources,note
+GUS,American Zone,American Zone,recognized,kingdom,south_german,BAVARIA,92 124 190,,
+GUK,British Zone,British Zone,recognized,kingdom,north_german,RUHR,214 120 120,,
+GFR,French Zone,French Zone,recognized,kingdom,south_german north_german,RHINELAND,70 96 150,,
+GSV,Soviet Zone,Soviet Zone,recognized,kingdom,north_german,BRANDENBURG,168 62 48,,

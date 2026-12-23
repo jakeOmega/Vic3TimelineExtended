@@ -1,0 +1,16 @@
+state,owner,splits,claims,sources,note
+SAN_SALVADOR,ELS,,,,
+GUATEMALA,GUA,old:GBR>GBR*,GUA,belize_country_study,British Honduras; the 1945 constitution claimed it for Guatemala
+HONDURAS,HON,,,,
+NICARAGUA,NIC,,,,
+COSTA_RICA,COS,,,,
+PANAMA,PNM,"near:-79.8,8.9>USA*",,,Canal Zone
+HAITI,HAI,,,,
+SANTO_DOMINGO,DOM,,,,
+PUERTO_RICO,USA*,,,,
+BAHAMAS,GBR*,,,,
+WEST_INDIES,GBR*,old:FRA>FRA*; old:DEN>USA*; old:NET>NET*; old:VNZ>VNZ,,,
+JAMAICA,GBR*,,,,
+WESTERN_CUBA,CUB,,,,
+EASTERN_CUBA,CUB,,,,
+CENTRAL_CUBA,CUB,,,,

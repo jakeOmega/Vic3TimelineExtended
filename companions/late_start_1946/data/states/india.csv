@@ -1,0 +1,33 @@
+state,owner,splits,claims,sources,note
+BIHAR,HND,,,,
+WEST_BENGAL,HND,,,,
+EAST_BENGAL,HND,,,,
+ASSAM,HND,,,,
+DELHI,HND,,,,
+AWADH,HND,,,,
+AGRA,HND,,,,
+GUJARAT,HND,old:POR>POR*,,,Portuguese India
+BUNDELKHAND,HND,,,,
+MALWA,HND,,,,
+KASHMIR,HND,,,,
+PUNJAB,HND,,,,
+HILL_PUNJAB,HND,,,,
+CENTRAL_PROVINCES,HND,,,,
+SINDH,HND,,,,
+RAJPUTANA,HND,,,,
+CEYLON,CEY,old:MLD>GBR*; old:GBR>GBR*,,,"British colony, subject"
+INDIAN_OCEAN_TERRITORY,GBR*,old:FRA>FRA*,,,
+ORISSA,HND,,,,
+CIRCARS,HND,,,,
+MYSORE,HND,,,,
+TRAVANCORE,HND,,,,
+MADRAS,HND,old:FRA>FRA*,,,Pondicherry
+KURNOOL,HND,,,,
+HYDERABAD,HND,,,,
+BOMBAY,HND,old:POR>POR*,,,Portuguese India
+TENASSERIM,BUR,old:SIA>SIA,,,"British colony, subject"
+KACHIN,BUR,,,,
+SHAN_STATES,BUR,,,,
+MANDALAY,BUR,,,,
+PEGU,BUR,"near:92.8,12.1>HND*; near:93.6,7.5>HND*",,,Andaman and Nicobar Islands Indian
+ARAKAN,BUR,,,,

@@ -1,0 +1,33 @@
+state,owner,splits,claims,sources,note
+LOWER_EGYPT,EGY,,,,
+UPPER_EGYPT,EGY,,,,
+MIDDLE_EGYPT,EGY,,,,
+EGYPTIAN_DESERT,EGY,,,,
+MATRUH,EGY,,,,
+SINAI,EGY,,,,
+ERITREA,GBR*,old:AWS>FRA*,,,British Military Administration; French Somaliland split off
+DONGOLA,SUD,,,,"Anglo-Egyptian Sudan, British subject"
+KORDOFAN,SUD,,,,"Anglo-Egyptian Sudan, British subject"
+DARFUR,SUD,,,,"Anglo-Egyptian Sudan, British subject"
+BLUE_NILE,SUD,,,,"Anglo-Egyptian Sudan, British subject"
+MARRAKECH,MOR,,,,French protectorate
+FEZ,MOR,,,,French protectorate
+AL_RIF,SPA*,,,,Tangier back to the international zone in October 1945; not split yet
+INNER_MOROCCO,MOR,old:TEK>SPA*,,,
+ALGIERS,FRA,,,,
+CONSTANTINE,FRA,,,,
+ORAN,FRA,,,,
+TUNISIA,TUN,,,,French protectorate
+TRIPOLI,GBR*,,,,British Military Administration
+LIBYA,GBR*,,,,British Military Administration
+LIBYAN_DESERT,FRA*,old:ZWY>GBR*,,,French-held Fezzan
+SAHARA,FRA*,,,,
+EAST_SAHARA,FRA*,,,,
+WEST_SAHARA,SPA*,,,,
+MAURITANIA,FRA*,,,,
+INNER_MAURITANIA,FRA*,,,,
+EASTERN_MALI,FRA*,,,,
+WESTERN_MALI,FRA*,,,,
+TIMBUKTU,FRA*,,,,
+NIGER,FRA*,,,,
+CHAD,FRA*,,,,

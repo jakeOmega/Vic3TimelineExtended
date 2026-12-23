@@ -1,0 +1,61 @@
+state,owner,splits,claims,sources,note
+IVORY_COAST,FRA*,,,,
+WINDWARD_COAST,FRA*,,,,
+SENEGAL,FRA*,old:SIL>GBR*,,,
+SIERRA_LEONE,GBR*,,,,
+VOLTA,FRA*,,,,
+LIBERIA,LIB,,,,
+HAUSALAND,GBR*,,,,
+BENIN,GBR*,,,,
+YORUBA_STATES,GBR*,,,,
+NIGER_DELTA,GBR*,,,,
+OUTER_HAUSALAND,FRA*,,,,
+BORNU,GBR*,,,,
+NIGERIA,GBR*,,,,
+EAST_HAUSALAND,GBR*,,,,
+GUINEA,FRA*,old:POR>POR*; old:KBU>POR*,,,
+GOLD_COAST,GBR*,,,,
+TOGO,FRA*,"near:0.5,6.8>GBR*",,,
+DAHOMEY,FRA*,,,,
+LINDI,GBR*,,,,
+ZANZIBAR,GBR*,,,,
+TANGANYIKA,GBR*,old:RWD>BEL*; old:BRD>BEL*,,,
+KENYA,GBR*,,,,
+RIFT_VALLEY,GBR*,,,,
+OROMIA,ETH,,,,Ogaden under British administration until 1948
+AMHARA,ETH,,,,
+GONDER,ETH,,,,
+KAZEMBE,GBR*,,,,
+SOMALILAND,GBR*,,,,"Includes Italian Somalia, under British Military Administration"
+SOUTH_MADAGASCAR,FRA*,,,,
+NORTH_MADAGASCAR,FRA*,,,,
+UGANDA,GBR*,,,,
+EQUATORIA,SUD,,,,"Anglo-Egyptian Sudan, British subject"
+MOCAMBIQUE,POR*,,,,
+WADDAI,FRA*,,,,
+NORTH_CAMEROON,FRA*,,,,
+SOUTH_CAMEROON,FRA*,old:SIL>SPA*; old:POR>POR*,,,
+UBANGI_SHARI,FRA*,,,,
+CONGO,FRA*,,,,
+CONGO_ORIENTALE,BEL*,,,,
+KASAI,BEL*,,,,
+BAS_CONGO,BEL*,"near:12.9,-5.0>POR*",,,Cabinda
+EQUATEUR,BEL*,,,,
+NORTH_ANGOLA,POR*,,,,
+SOUTH_ANGOLA,POR*,,,,
+EAST_ANGOLA,POR*,,,,
+KATANGA,BEL*,,,,
+GABON,FRA*,"box:9.0,11.4,1.0,2.2>SPA*",,,Spanish Guinea
+ZAMBIA,GBR*,,,,
+ZAMBEZIA,POR*,,,,
+ZAMBEZI,RHS,,,,"Southern Rhodesia, self-governing British subject"
+NAMAQUALAND,SAF*,,,,South West Africa mandate
+HEREROLAND,SAF*,,,,South West Africa mandate
+ZULULAND,SAF,old:BST>GBR*,,,Basutoland
+VRYSTAAT,SAF,,,,
+TRANSVAAL,SAF,old:SWZ>GBR*,,,Swaziland
+EASTERN_CAPE,SAF,,,,
+CAPE_COLONY,SAF,,,,
+NORTHERN_CAPE,SAF,,,,
+BOTSWANA,GBR*,,,,
+LOURENCO_MARQUES,POR*,,,,

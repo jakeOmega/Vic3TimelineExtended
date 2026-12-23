@@ -1,0 +1,29 @@
+state,owner,splits,claims,sources,note
+MALAYA,GBR*,,,,
+NORTH_BORNEO,GBR*,,,,
+WEST_BORNEO,DEI,,,,Dutch subject
+EAST_BORNEO,DEI,,,,Dutch subject
+WEST_JAVA,DEI,,,,Dutch subject
+EAST_JAVA,IDN,"near:105.8,-10.3>GBR*; near:97,-12>GBR*",,,"Republic of Indonesia, declared August 17, 1945; the Dutch and British held only coastal cities"
+CENTRAL_JAVA,IDN,,,,"Republic of Indonesia, declared August 17, 1945; the Dutch and British held only coastal cities"
+NORTH_SUMATRA,IDN,,,,"Republic of Indonesia, declared August 17, 1945; the Dutch and British held only coastal cities"
+SOUTH_SUMATRA,IDN,,,,"Republic of Indonesia, declared August 17, 1945; the Dutch and British held only coastal cities"
+ACEH,IDN,,,,"Republic of Indonesia, declared August 17, 1945; the Dutch and British held only coastal cities"
+WESTERN_NEW_GUINEA,DEI,,,,Dutch subject
+MOLUCCAS,DEI,,,,Dutch subject
+CELEBES,DEI,,,,Dutch subject
+EASTERN_NEW_GUINEA,AST*,,,,
+SUNDA_ISLANDS,DEI,old:POR&lon>125>POR*,,,Portuguese Timor
+MINDANAO,PHI,,,,"American commonwealth until July 4, 1946"
+LUZON,PHI,,,,"American commonwealth until July 4, 1946"
+VISAYAS,PHI,,,,"American commonwealth until July 4, 1946"
+WEST_MICRONESIA,USA*,"near:126.8,4.2>DEI",,,
+EAST_MICRONESIA,USA*,"near:177.7,-7.4>GBR*",,,
+SOLOMON_ISLANDS,GBR*,,,,
+NAURU,AST*,,,,
+FIJI,GBR*,,,,
+VANUATU,GBR*,,,,
+KANAK,FRA*,,,,
+BOUGAINVILLE,AST*,,,,
+TAHITI,FRA*,,,,
+TONGA,TNG,,,,British protected state
