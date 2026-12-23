@@ -1,0 +1,23 @@
+﻿GUS = {
+	dynamic_country_name = {
+		name = te_late_start_west_germany
+		adjective = te_late_start_west_germany_adj
+		is_main_tag_only = yes
+		priority = 10
+		trigger = {
+			scope:actor ?= { has_variable = te_late_start_divided_germany }
+		}
+	}
+}
+
+GSV = {
+	dynamic_country_name = {
+		name = te_late_start_east_germany
+		adjective = te_late_start_east_germany_adj
+		is_main_tag_only = yes
+		priority = 10
+		trigger = {
+			scope:actor ?= { has_variable = te_late_start_divided_germany }
+		}
+	}
+}

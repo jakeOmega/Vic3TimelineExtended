@@ -24,7 +24,7 @@ One row a person: `tag,first,last,roles,born,female,culture,religion,interest_gr
    the one who commands it; the others wait in reserve.
 5. `born` is a full date, `1884.5.8`. If only the year is known use July 1 and say so. `female` is `yes` or empty.
 6. `culture`, `religion`, `ideology` and `traits` use the game's names without prefix (`liberal_leader`,
-   `communist_leader`, `vanguardist`, `moderate`, `market_liberal`, `social_democrat` and so on). An empty religion is
+   `communist_leader`, `vanguardist`, `moderate`, `market_liberal`, `reformer`, `state_socialist` and so on). An empty religion is
    the culture's own, and an empty ideology is `moderate`. One to three traits, separated by `;`, among them at most one
    of each skill.
 7. Only people alive on that day, in the post they held that day. Those jailed or in exile are left out.
@@ -44,7 +44,8 @@ One row for each army or fleet: `tag,name,kind,base,men,mix,ships,raised,command
 4. `raised` lists the states the men came from, weighted: `NEW_YORK=3;TEXAS=2;OHIO`. Empty means the base. Name them
    for any army over 150,000. For a garrison overseas, name states at home.
 5. `mix` is the percentage that is not infantry: `armor`, `artillery`, `aircraft`, `marines`, as `armor=10;artillery=15`.
-   The tool gives each the best type the country's technology allows.
+   The tool gives each the best type the country's technology allows. Without tanks, `armor` is cavalry; without bombers,
+   `aircraft` is infantry.
 6. `ships` counts real ships in commission or ready reserve, as `carrier=8;battleship=4;heavy_cruiser=12;light_cruiser=20;
    destroyer=120;submarine=60;transport=80;coastal=2`. One ship in the game stands for one real one, or for four
    destroyers, submarines or transports. Leave out patrol craft and mothballed ships. A fleet has no `men` or `mix`.

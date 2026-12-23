@@ -1,0 +1,4 @@
+﻿te_late_start_army_overruled = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	interest_group_approval_add = -3
+}

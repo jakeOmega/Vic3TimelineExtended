@@ -59,7 +59,7 @@ def entries(kind: str, folder: str) -> dict[str, dict]:
     found = {name: entry[1] for name, entry in vanilla_parsed.parsed_entities((kind,))[kind].items()}
     for path in sorted((REPO / "common" / folder).glob("*.txt")):
         parser = ParadoxFileParser()
-        parser.parse_file(str(path))
+        parser.parse_file(str(path), apply_directives=False)        # so that an INJECT keeps vanilla's lines
         for name, (_, block) in parser.data.items():
             if isinstance(block, dict):
                 plain = name.split(":")[-1]
@@ -123,7 +123,8 @@ def battalions(row: dict[str, str]) -> dict[tuple[str, str], int]:
     homes = split(total, amounts(row["raised"]) or {row["base"]: 1})
     found: dict[tuple[str, str], int] = defaultdict(int)
     line = [unit for kind, n in kinds.items()
-            for unit in [best("unit", "combat_unit_type_", UNITS[kind], techs) or "combat_unit_type_irregular_infantry"] * n]
+            for unit in [best("unit", "combat_unit_type_", UNITS[kind], techs)
+                         or best("unit", "combat_unit_type_", UNITS["infantry"], techs)] * n]
     slots = [state for state, n in homes.items() for _ in range(n)]
     # Deal the units out evenly, so that every home state raises some of each kind
     step = next(k for k in range(max(1, int(total * 0.618)), total + 2) if _coprime(k, total))
