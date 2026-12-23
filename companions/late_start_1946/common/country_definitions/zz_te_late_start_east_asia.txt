@@ -32,7 +32,7 @@ INC = { # French Indochina
 	capital = STATE_MEKONG
 }
 
-VNM = { # North Vietnam
+VNM = { # Vietnam
 	color = { 190 150 40 }
 	country_type = unrecognized
 	tier = kingdom
