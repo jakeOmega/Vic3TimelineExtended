@@ -1,0 +1,10 @@
+﻿# AI institution scores (common/ai_strategies/edited_default_strategy.txt; docs/systems/mod_systems/ai.md § AI
+# Institution Scores: Schools, #1877).
+#
+# Under this literacy an AI country puts the schools first. The innovation cap is 50 and 150 more at full literacy, and
+# technology spreads faster with it, so literacy pays until nearly everyone reads.
+te_ai_schools_literacy_target = 0.9
+# What it adds to the schools' 10. The political agendas add 50 to 150 to the institutions each favours, so 100 puts the
+# schools level with a favored institution, or ahead of it where the agenda favors them too. It stays under a promised
+# level's 200 (te_tax_ai_promise_institution_score).
+te_ai_schools_literacy_score = 100

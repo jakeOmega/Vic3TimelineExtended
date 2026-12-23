@@ -48,6 +48,18 @@ te_ai_build_pass_university_weeks = {
 		min = 1
 	}
 }
+# The same for a university behind what the government has queued, each queued level at the points the plant pass
+# also counts (400).
+te_ai_build_pass_university_behind_weeks = {
+	value = construction_queue_num_queued_government_levels
+	multiply = TE_CONSTRUCTION_MARKET_QUEUED_LEVEL_POINTS
+	add = construction_cost_medium
+	multiply = var:te_construction_market_price_stabilizer
+	divide = {
+		value = net_fixed_income
+		min = 1
+	}
+}
 te_ai_build_pass_administration_weeks = {
 	value = construction_cost_very_low
 	multiply = var:te_construction_market_price_stabilizer

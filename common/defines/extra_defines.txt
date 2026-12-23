@@ -39,10 +39,16 @@ NAI = {
 	# THE PASS): at a high rate the AI's purchase holds back until it keeps a reserve of up to vanilla's tenth, at a
 	# low one it may run a small debt, and a monthly pass queues for a government the engine leaves with nothing
 	# queued, in debt among them (no gate reaches a country in debt, which holds no reserves: 82 of those 112 years).
-	# Vanilla's money-spending gate of the same 0.1 (MONEY_SPENDING_MIN_GOLD_RESERVE_FRACTION_TO_ADD_SHOULD_HAVE) is
-	# left alone; TE_SELF_CHECK ai_reserve_gate reads which of the two holds universities back. The tables, the risks
-	# and the fallbacks: docs/systems/mod_systems/ai.md § AI Government Construction.
+	# The money-spending gate of the same 0.1 is lowered below; TE_SELF_CHECK ai_reserve_gate reads whether universities
+	# follow. The tables, the risks and the fallbacks: docs/systems/mod_systems/ai.md § AI Government Construction.
 	CONSTRUCTION_RESERVES_NEW_CONSTRUCTIONS = 0.02
+
+	# The same for the budget AI (#1877, 2026-12-23): vanilla 0.1, "if we don't have at least this fraction of gold
+	# reserves, don't increase spending on a 'should-have'", universities among them. In the AI-only run of 1836-1935,
+	# with the gate above already at 0.02, great and major powers at peace and short of innovation mostly added 0.1 to 0.4
+	# university levels a year with reserves under a tenth and 1 to 2 with more, at like surpluses. The budget AI's
+	# ratio test (income 1.2 times expenses, or a surplus of 15,000) still holds each addition.
+	MONEY_SPENDING_MIN_GOLD_RESERVE_FRACTION_TO_ADD_SHOULD_HAVE = 0.02		# vanilla 0.1
 }
 
 NPolitics = {

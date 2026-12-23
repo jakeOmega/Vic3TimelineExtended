@@ -98,13 +98,15 @@ NAI = {
     "MONEY_SPENDING_MIN_RATIO_TO_ADD_SHOULD_HAVE": 1.2,
     "MONEY_SPENDING_MIN_SURPLUS_TO_IGNORE_RATIO_FOR_SHOULD_HAVE": 15000,
     "MONEY_SPENDING_INNOVATION_DESIRED_THRESHOLD": 1.0,
+    "MONEY_SPENDING_MIN_GOLD_RESERVE_FRACTION_TO_ADD_SHOULD_HAVE": 0.1,
 }
-# The one the mod sets (common/defines/extra_defines.txt, NAI): the reserve gate on a new construction, lowered from
-# vanilla's 0.1 so that a government with a surplus queues without first saving a tenth (#1877; ai.md § AI Government
+# The two the mod sets (common/defines/extra_defines.txt, NAI): the reserve gate on a new construction, and the budget
+# AI's on should-have spending, universities among it, lowered from vanilla's 0.1 so that a government with a surplus queues without first saving a tenth (#1877; ai.md § AI Government
 # Construction). The floor keeps vanilla's tenth (FLOOR_FULL_RESERVES): what the floor draws from reserves is not
 # what the gate decides.
 MOD_NAI = {
     "CONSTRUCTION_RESERVES_NEW_CONSTRUCTIONS": 0.02,
+    "MONEY_SPENDING_MIN_GOLD_RESERVE_FRACTION_TO_ADD_SHOULD_HAVE": 0.02,
 }
 
 _PARSED = {}

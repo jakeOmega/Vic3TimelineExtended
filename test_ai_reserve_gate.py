@@ -2,8 +2,7 @@
 
 - common/defines/extra_defines.txt sets NAI CONSTRUCTION_RESERVES_NEW_CONSTRUCTIONS to 0.02 (vanilla 0.1).
   test_construction_market_ai_purchase.py (Constants) pins the value and that the purchase floor keeps vanilla's tenth.
-  Here: the line's comment, and that vanilla's other reserve gate of the same 0.1 is left alone, since the
-  self-check's BROKEN names lowering it as the fallback.
+  Here: the line's comment, and that vanilla's other reserve gate of the same 0.1 is lowered beside it.
 - TE_SELF_CHECK ai_reserve_gate (common/on_actions/te_ai_reserve_gate_selfcheck_on_actions.txt, with its trigger and
   values files): does an AI government with reserves under vanilla's 0.1 queue a university.
 
@@ -18,7 +17,6 @@ from vanilla_parsed import vanilla_define
 
 ROOT = Path(__file__).resolve().parent
 DEFINES = ROOT / "common/defines/extra_defines.txt"
-DEFINES_DIR = ROOT / "common/defines"
 SELFCHECK = ROOT / "common/on_actions/te_ai_reserve_gate_selfcheck_on_actions.txt"
 SELFCHECK_VALUES = ROOT / "common/script_values/te_ai_reserve_gate_selfcheck_values.txt"
 SELFCHECK_TRIGGERS = ROOT / "common/scripted_triggers/te_ai_reserve_gate_selfcheck_triggers.txt"
@@ -29,7 +27,7 @@ SYSTEM_DOC = ROOT / "docs/systems/mod_systems/ai.md"
 GATE = "CONSTRUCTION_RESERVES_NEW_CONSTRUCTIONS"
 VANILLA_GATE = 0.1
 # Vanilla 1.15.1 (common/defines/00_ai.txt): "If we don't have at least this fraction of gold reserves, don't increase
-# spending on a 'should-have'". Left at vanilla's; the self-check's BROKEN fallback is to lower it too.
+# spending on a 'should-have'". Lowered too since 2026-12-23; the self-check's BROKEN fallback is to put it back.
 SHOULD_HAVE_GATE = "MONEY_SPENDING_MIN_GOLD_RESERVE_FRACTION_TO_ADD_SHOULD_HAVE"
 VANILLA_SHOULD_HAVE_GATE = 0.1
 
@@ -68,16 +66,14 @@ class TheDefine(unittest.TestCase):
             block.insert(0, above.pop().strip())
         comment = "\n".join(block)
         for part in ("vanilla 0.1", "#1877", "THE RATE and\n# THE PASS", "ai.md § AI Government Construction",
-                     SHOULD_HAVE_GATE, "TE_SELF_CHECK", "ai_reserve_gate", "holds no reserves"):
+                     "money-spending gate", "TE_SELF_CHECK", "ai_reserve_gate", "holds no reserves"):
             with self.subTest(part=part):
                 self.assertIn(part, comment)
 
-    def test_vanillas_should_have_gate_is_left_alone(self):
-        # Lowering it is the self-check's BROKEN fallback: a mod line that sets it changes what OK and BROKEN mean.
-        for path in sorted(DEFINES_DIR.glob("*.txt")):
-            with self.subTest(file=path.name):
-                text = _strip_comments(path.read_text(encoding="utf-8-sig"))
-                self.assertNotRegex(text, rf"\b{SHOULD_HAVE_GATE}\s*=")
+    def test_the_should_have_gate_is_lowered_to_the_same_figure(self):
+        # The self-check reads the two together: with one at vanilla's, OK and BROKEN would mean something else.
+        text = _strip_comments(DEFINES.read_text(encoding="utf-8-sig"))
+        self.assertEqual([float(v) for v in re.findall(rf"\b{SHOULD_HAVE_GATE}\s*=\s*([0-9.]+)", text)], [_mod_gate()])
 
     def test_matches_vanilla(self):
         # vanilla_parsed/defines.json (#1879), so it runs in CI too.
