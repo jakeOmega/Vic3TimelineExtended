@@ -266,6 +266,14 @@ class KeysTest(BackendCase):
         self.call("keys", pid=7, steps=[{"text": "a\U0001F600b"}])
         self.assertEqual(self.backend.sent, [("text", "a"), ("text", "\U0001F600"), ("text", "b")])
 
+    def test_desk_says_what_is_in_the_way_and_keeps_the_display_on_only_when_asked(self):
+        self.backend.desk = ("GameAssist.exe", True, "Screen-saver")
+        out = self.call("desk")
+        self.assertEqual((out["front"], out["screensaver"], out["desktop"]), ("GameAssist.exe", True, "Screen-saver"))
+        self.assertEqual(self.backend.awake, 0)
+        self.call("desk", keep_awake=True)
+        self.assertEqual((self.backend.awake, self.backend.sent), (1, []))
+
     def test_the_foreground_is_checked_before_every_character(self):
         looked = []
         self.backend.on_foreground_check = lambda: looked.append(1)
