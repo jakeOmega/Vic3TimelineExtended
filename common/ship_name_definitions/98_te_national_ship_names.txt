@@ -1,0 +1,2094 @@
+﻿# ============================================================================
+# NATIONAL NAMES FOR THE MOD'S SHIP TYPES
+# ============================================================================
+# Vanilla's national name lists cover only vanilla's ship types, so a mod type
+# came out as "Fleet Carrier No. 1" or with a generic name. Each list here
+# gives the mod's types names from vanilla's list of the same navy and class;
+# the carrier and submarine lists are the mod's own. A country with no list
+# uses 99_extra_ship_name_definitions_fallbacks.txt. test_national_names.py.
+# ============================================================================
+
+te_ship_names_brazilian_capital_ships = {
+	name = "shipname_default_format"
+	selection_weight = 10
+	country = BRZ
+	allowed_ship_types = { ship_type_arsenal_ship ship_type_hypersonic_missile_platform ship_type_stealth_battlecruiser ship_type_antimatter_battleship }
+	properties = {
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_blank"
+		}
+		{
+			type = name_list
+			key = "SHIP_NAMESAKE"
+			name_list = { sn_pedro_ii }
+		}
+	}
+}
+
+te_ship_names_brazilian_cruisers = {
+	name = "shipname_default_format"
+	selection_weight = 10
+	country = BRZ
+	allowed_ship_types = { ship_type_pulsed_laser_escort ship_type_swarm_coordination_vessel ship_type_networked_air_defense_cruiser ship_type_expeditionary_sea_base ship_type_expeditionary_fast_transport ship_type_amphibious_assault_ship ship_type_marine_assault_ship ship_type_orbital_support_amphibious_mothership }
+	properties = {
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_blank"
+		}
+		{
+			type = name_list
+			key = "SHIP_NAMESAKE"
+			name_list = {
+				sn_constituiC_A_o sn_principe_imperial sn_bahiana sn_paraguassU_ sn_campista sn_nictheroy
+				sn_paulista sn_imperatriz sn_dous_de_dezembro
+			}
+		}
+	}
+}
+
+te_ship_names_chinese_capital_ships = {
+	name = "shipname_default_format"
+	selection_weight = 10
+	country = CHI
+	allowed_ship_types = { ship_type_arsenal_ship ship_type_hypersonic_missile_platform ship_type_stealth_battlecruiser ship_type_antimatter_battleship }
+	properties = {
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_blank"
+		}
+		{
+			type = name_list
+			key = "SHIP_NAMESAKE"
+			name_list = {
+				sn_ting_yuen sn_chen_yuen sn_ping_yuen sn_lung_wei
+			}
+		}
+	}
+}
+
+te_ship_names_chinese_cruisers = {
+	name = "shipname_default_format"
+	selection_weight = 10
+	country = CHI
+	allowed_ship_types = { ship_type_pulsed_laser_escort ship_type_swarm_coordination_vessel ship_type_networked_air_defense_cruiser ship_type_expeditionary_sea_base ship_type_expeditionary_fast_transport ship_type_amphibious_assault_ship ship_type_marine_assault_ship ship_type_orbital_support_amphibious_mothership }
+	properties = {
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_blank"
+		}
+		{
+			type = name_list
+			key = "SHIP_NAMESAKE"
+			name_list = {
+				sn_chao_yung sn_yang_wei sn_tsi_yuen sn_nan_chen sn_nan_shui sn_chih_yuen
+				sn_ching_yuen sn_king_yuen sn_lai_yuen sn_yang_wu sn_hai_an sn_chen_an
+				sn_yu_yuen sn_kai_chi sn_ching_ching sn_huan_tai sn_pao_min sn_kuang_yi
+				sn_kuang_ping sn_fu_ching sn_kuang_ting sn_hai_chi sn_hai_tien sn_hai_yung
+				sn_hai_shew sn_hai_chen sn_chao_ho sn_ying_swei sn_fei_hung sn_ning_hai
+				sn_ping_hai sn_yat_sen
+			}
+		}
+	}
+}
+
+te_ship_names_chinese_destroyers = {
+	name = "shipname_default_format"
+	selection_weight = 10
+	country = CHI
+	allowed_ship_types = { ship_type_asw_destroyer ship_type_guided_missile_ship }
+	properties = {
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_blank"
+		}
+		{
+			type = name_list
+			key = "SHIP_NAMESAKE"
+			name_list = {
+				sn_keang_soo sn_chen_wu sn_pekin sn_chin_tai sn_china sn_i_tung
+				sn_kwang_tung sn_pai_yueh sn_tien_tsin sn_san_wei sn_amoy sn_kuang_wan
+				sn_mokeden sn_te_sheng sn_thule sn_dai_ching sn_kiang_soo sn_chih_kiang
+				sn_hui_chi sn_tien_chi sn_wan_nien_ching sn_tsao_chiang sn_tse_hai sn_mei_yuen
+				sn_foo_hsing sn_wei_ching sn_chen_hai sn_chen_wei sn_fu_po sn_an_lan
+				sn_fei_yun sn_chi_an sn_yuan_kai sn_king_ou sn_tiong_sing sn_yi_hsiang
+				sn_teng_ying_chow sn_wei_yuen sn_chao_wu sn_teng_ching sn_heng_hai sn_yung_pao
+				sn_hai_ching sn_chen_hang sn_tai_ya sn_tai_an sn_kang_chi sn_fu_chi
+				sn_li_yun sn_min_chien sn_tau_hai sn_fu_sheng sn_chen_sheng sn_lung_hsiang
+				sn_hu_wei sn_fei_ting sn_kung_ting sn_tse_tien sn_chen_pei sn_chen_nan
+			}
+		}
+	}
+}
+
+te_ship_names_french_capital_ships = {
+	name = "shipname_default_format"
+	selection_weight = 10
+	country = FRA
+	allowed_ship_types = { ship_type_arsenal_ship ship_type_hypersonic_missile_platform ship_type_stealth_battlecruiser ship_type_antimatter_battleship }
+	properties = {
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_blank"
+		}
+		{
+			type = name_list
+			key = "SHIP_NAMESAKE"
+			name_list = {
+				sn_montebello sn_suffren sn_diadE_me sn_trident sn_marengo sn_breslaw
+				sn_alger sn_couronne sn_nestor sn_triton sn_ville_de_marseille sn_scipion
+				sn_duquesne sn_iE_na sn_santi_petri sn_ocE_an sn_majestueux sn_austerlitz
+				sn_wagram sn_souverain sn_trocadE_ro sn_commerce sn_magnifique sn_neptune
+				sn_gE_nE_reux sn_jupiter sn_algE_siras sn_ville_de_paris sn_louis_xiv sn_friedland
+				sn_formidable sn_tage sn_hercule sn_jemappes sn_fleurus sn_ulm
+				sn_duguay_trouin sn_annibal sn_turenne sn_henri_iv sn_navarin sn_ajax
+				sn_bucentaure sn_eole sn_duguesclin sn_bayard sn_alexandre sn_fontenoy
+				sn_achille sn_inflexible sn_diomE_de sn_hector sn_sceptre sn_castiglione
+				sn_argonaute
+			}
+		}
+	}
+}
+
+te_ship_names_french_cruisers = {
+	name = "shipname_default_format"
+	selection_weight = 10
+	country = FRA
+	allowed_ship_types = { ship_type_pulsed_laser_escort ship_type_swarm_coordination_vessel ship_type_networked_air_defense_cruiser ship_type_expeditionary_sea_base ship_type_expeditionary_fast_transport ship_type_amphibious_assault_ship ship_type_marine_assault_ship ship_type_orbital_support_amphibious_mothership }
+	properties = {
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_blank"
+		}
+		{
+			type = name_list
+			key = "SHIP_NAMESAKE"
+			name_list = {
+				sn_iphigE_nie sn_bellone sn_artE_mise sn_amphitrite sn_pallas sn_surveillante
+				sn_minerve sn_indE_pendante sn_andromE_de sn_mE_dE_e sn_galathE_e sn_victoire
+				sn_armide sn_magicienne sn_circE_ sn_arE_thuse sn_cybE_le sn_proserpine
+				sn_calypso sn_dryade sn_herminie sn_atalante sn_syrE_ne sn_vE_nus
+				sn_guerriE_re sn_terpsichore sn_melpomE_ne sn_uranie sn_belle_poule sn_amazO_ne
+				sn_flore sn_junon sn_aurore sn_hermoine sn_constance sn_thE_tis
+				sn_sapho sn_boussole sn_alcmE_ne sn_sabine sn_berceau sn_cornaline
+				sn_didon sn_astrE_e sn_hE_roI_ne sn_ariane sn_thisbE_ sn_renomE_e
+				sn_sE_millante sn_andromaque sn_forte sn_persE_vE_rante sn_vengeance sn_entreprenante
+				sn_sE_miramis sn_duchesse_d_orlE_ans sn_gloire sn_poursuivante sn_niobE_ sn_clE_opA_tre
+			}
+		}
+	}
+}
+
+te_ship_names_french_destroyers = {
+	name = "shipname_default_format"
+	selection_weight = 10
+	country = FRA
+	allowed_ship_types = { ship_type_asw_destroyer ship_type_guided_missile_ship }
+	properties = {
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_blank"
+		}
+		{
+			type = name_list
+			key = "SHIP_NAMESAKE"
+			name_list = {
+				sn_durandal sn_hallebarde sn_fauconneau sn_espingole sn_pique sn_E_pE_e
+				sn_framE_e sn_yatagan sn_pertuisane sn_escopette sn_flamberge sn_rapiE_re
+				sn_carabine sn_sarbacane sn_arquebuse sn_arbalE_te sn_mousquet sn_javeline
+				sn_sagaie sn_E_pieu sn_harpon sn_fronde sn_francisque sn_sabre
+				sn_dard sn_baliste sn_mousqueton sn_arc sn_pistolet sn_bE_lier
+				sn_catapulte sn_bombarde sn_stylet sn_tromblon sn_pierrier sn_obusier
+				sn_mortier sn_claymore sn_carquois sn_trident sn_fleuret sn_coutelas
+				sn_cognE_e sn_hache sn_massue sn_glaive sn_poignard sn_sabretache
+				sn_oriflamme sn_E_tendard sn_fanion sn_sape sn_gabion sn_branlebas
+				sn_fanfare sn_spahi sn_hussard sn_carabinier sn_lansquenet sn_mameluck
+			}
+		}
+	}
+}
+
+te_ship_names_austrian_cruisers = {
+	name = "shipname_default_format"
+	selection_weight = 10
+	culture = south_german # REVIEWED 2026-12-23 (culture_merge_ref): cm_german sails under the German names, and a Pan-European navy keeps the general ones
+	allowed_ship_types = { ship_type_pulsed_laser_escort ship_type_swarm_coordination_vessel ship_type_networked_air_defense_cruiser ship_type_expeditionary_sea_base ship_type_expeditionary_fast_transport ship_type_amphibious_assault_ship ship_type_marine_assault_ship ship_type_orbital_support_amphibious_mothership }
+	properties = {
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_sms"
+			quick_trigger_required_law = law_monarchy
+			quick_trigger_country_leader_female = no
+		}
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_ims"
+			quick_trigger_required_law = law_monarchy
+			quick_trigger_country_leader_female = yes
+		}
+		{
+			type = name_list
+			key = "SHIP_NAMESAKE"
+			name_list = {
+				sn_novara sn_schwarzenberg sn_radetzky sn_adria sn_donau sn_laudon
+				sn_kaiserin_und_kO_nigin_maria_theresia sn_kaiser_karl_vi sn_sankt_georg sn_zara sn_spalato sn_sebenico
+				sn_lussin sn_panther sn_leopard sn_tiger sn_kaiser_franz_joseph_i sn_kaiserin_elisabeth
+				sn_aspern sn_szigetvA_r sn_zenta sn_admiral_spaun sn_saida sn_helgoland
+			}
+		}
+	}
+}
+
+te_ship_names_austrian_capital_ships = {
+	name = "shipname_default_format"
+	selection_weight = 10
+	culture = south_german # REVIEWED 2026-12-23 (culture_merge_ref): cm_german sails under the German names, and a Pan-European navy keeps the general ones
+	allowed_ship_types = { ship_type_arsenal_ship ship_type_hypersonic_missile_platform ship_type_stealth_battlecruiser ship_type_antimatter_battleship }
+	properties = {
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_sms"
+			quick_trigger_required_law = law_monarchy
+			quick_trigger_country_leader_female = no
+		}
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_ims"
+			quick_trigger_required_law = law_monarchy
+			quick_trigger_country_leader_female = yes
+		}
+		{
+			type = name_list
+			key = "SHIP_NAMESAKE"
+			name_list = {
+				sn_kaiser sn_drache sn_salamander sn_kaiser_max sn_prinz_eugen sn_don_juan_d_austria
+				sn_erzherzog_ferdinand_max sn_habsburg sn_lissa sn_custoza sn_erzherzog_albrecht sn_tegetthoff
+				sn_kronprinz_erzherzog_rudolf sn_kronprinzessin_erzherzogin_stephanie sn_budapest sn_monarch sn_wien sn_A_rpA_d
+				sn_babenberg sn_erzherzog_karl sn_erzherzog_friedrich sn_erzherzog_franz_ferdinand sn_radetzky sn_zrI_nyi
+				sn_viribus_unitis sn_szent_istvA_n
+			}
+		}
+	}
+}
+
+te_ship_names_austrian_destroyers = {
+	name = "shipname_austrian_torpedo_boats_format"
+	selection_weight = 10
+	culture = south_german # REVIEWED 2026-12-23 (culture_merge_ref): cm_german sails under the German names, and a Pan-European navy keeps the general ones
+	allowed_ship_types = { ship_type_asw_destroyer ship_type_guided_missile_ship }
+	properties = {
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_sms"
+			quick_trigger_required_law = law_monarchy
+			quick_trigger_country_leader_female = no
+		}
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_ims"
+			quick_trigger_required_law = law_monarchy
+			quick_trigger_country_leader_female = yes
+		}
+		{
+			type = name_list
+			key = "SHIP_NAMESAKE"
+			name_list = {
+				sn_meteor sn_blitz sn_komet sn_planet sn_trabant sn_satellit
+				sn_magnet sn_csikO_s sn_dinara sn_huszA_r sn_pandur sn_reka
+				sn_scharfschU_tze sn_streiter sn_turul sn_ulan sn_uskoke sn_velebit
+				sn_wildfang sn_warasdiner sn_balaton sn_csepel sn_lika sn_orjen
+				sn_tA_tra sn_triglav sn_dukla sn_uzsok sn_adler sn_falke
+				sn_kiebitz sn_kukuk sn_staar sn_krA_he sn_rabe sn_elster
+				sn_gaukler sn_flamingo sn_sekretA_r sn_weihe sn_marabu sn_harpie
+				sn_sperber sn_habicht sn_bussard sn_condor sn_geier sn_uhu
+				sn_wU_rger sn_kranich sn_reiher sn_ibis sn_natter sn_viper
+				sn_python sn_kI_gyO_ sn_boa sn_cobra sn_kaiman sn_anaconda
+			}
+		}
+	}
+}
+
+te_ship_names_german_cruisers = {
+	name = "shipname_default_format"
+	selection_weight = 10
+	culture = north_german # REVIEWED 2026-12-23 (culture_merge_ref): its copy for cm_german is in te_ship_names_merged_german_*; a Pan-European navy keeps the general names
+	allowed_ship_types = { ship_type_pulsed_laser_escort ship_type_swarm_coordination_vessel ship_type_networked_air_defense_cruiser ship_type_expeditionary_sea_base ship_type_expeditionary_fast_transport ship_type_amphibious_assault_ship ship_type_marine_assault_ship ship_type_orbital_support_amphibious_mothership }
+	properties = {
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_sms"
+			quick_trigger_required_law = law_monarchy
+			quick_trigger_country_leader_female = no
+		}
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_ims"
+			quick_trigger_required_law = law_monarchy
+			quick_trigger_country_leader_female = yes
+		}
+		{
+			type = name_list
+			key = "SHIP_NAMESAKE"
+			name_list = {
+				sn_irene sn_prinzess_wilhelm sn_kaiserin_augusta sn_victoria_louise sn_hertha sn_freya
+				sn_vineta sn_hansa sn_schwalbe sn_sperber sn_bussard sn_falke
+				sn_seeadler sn_condor sn_cormoran sn_geier sn_gefion sn_fU_rst_bismarck
+				sn_prinz_heinrich sn_prinz_adalbert sn_friedrich_carl sn_roon sn_yorck sn_scharnhorst
+				sn_gneisenau sn_blU_cher sn_gazelle sn_niobe sn_nymphe sn_thetis
+				sn_ariadne sn_amazone sn_medusa sn_frauenlob sn_arcona sn_undine
+				sn_bremen sn_hamburg sn_berlin sn_lU_beck sn_mU_nchen sn_leipzig
+				sn_danzig sn_kO_nigsberg sn_nU_rnberg sn_stuttgart sn_stettin sn_dresden
+				sn_emden sn_kolberg sn_mainz sn_cO_ln sn_augsburg sn_magdeburg
+				sn_breslau sn_strassburg sn_stralsund sn_karlsruhe sn_rostock sn_graudenz
+			}
+		}
+	}
+}
+
+te_ship_names_german_capital_ships = {
+	name = "shipname_default_format"
+	selection_weight = 10
+	culture = north_german # REVIEWED 2026-12-23 (culture_merge_ref): its copy for cm_german is in te_ship_names_merged_german_*; a Pan-European navy keeps the general names
+	allowed_ship_types = { ship_type_arsenal_ship ship_type_hypersonic_missile_platform ship_type_stealth_battlecruiser ship_type_antimatter_battleship }
+	properties = {
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_sms"
+			quick_trigger_required_law = law_monarchy
+			quick_trigger_country_leader_female = no
+		}
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_ims"
+			quick_trigger_required_law = law_monarchy
+			quick_trigger_country_leader_female = yes
+		}
+		{
+			type = name_list
+			key = "SHIP_NAMESAKE"
+			name_list = {
+				sn_arminius sn_prinz_adalbert sn_friedrich_carl sn_kronprinz sn_kO_nig_wilhelm sn_hansa
+				sn_preussen sn_friedrich_der_grosse sn_grosser_kurfU_rst sn_kaiser sn_deutschland sn_sachsen
+				sn_bayern sn_wU_rttemberg sn_baden sn_oldenburg sn_brandenburg sn_kurfU_rst_friedrich_wilhelm
+				sn_weissenburg sn_wO_rth sn_kaiser_friedrich_iii sn_kaiser_wilhelm_ii sn_kaiser_wilhelm_der_grosse sn_kaiser_karl_der_grosse
+				sn_kaiser_barbarossa sn_wittelsbach sn_wettin sn_zA_hringen sn_schwaben sn_mecklenburg
+				sn_braunschweig sn_elsass sn_hessen sn_lothringen sn_hannover sn_pommern
+				sn_schlesien sn_schleswig_holstein sn_nassau sn_westfalen sn_rheinland sn_posen
+				sn_helgoland sn_ostfriesland sn_thU_ringen sn_kaiserin sn_prinzregent_luitpold sn_kO_nig_albert
+				sn_kO_nig sn_markgraf
+			}
+		}
+	}
+}
+
+te_ship_names_british_capital_ships = {
+	name = "shipname_default_format"
+	selection_weight = 10
+	country = GBR
+	allowed_ship_types = { ship_type_arsenal_ship ship_type_hypersonic_missile_platform ship_type_stealth_battlecruiser ship_type_antimatter_battleship }
+	properties = {
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_hms"
+			quick_trigger_required_law = law_monarchy
+		}
+		{
+			type = name_list
+			key = "SHIP_NAMESAKE"
+			name_list = {
+				sn_princess_charlotte sn_asia sn_bellerophon sn_rodney sn_vanguard sn_pembroke
+				sn_russell sn_donegal sn_edinburgh sn_hastings sn_malabar sn_minden
+				sn_talavera sn_hercules sn_cornwallis sn_melville sn_wellesly sn_britannia
+				sn_san_josef sn_nelson sn_neptune sn_prince_regent sn_st_vincent sn_hibernia
+				sn_impregnable sn_queen_charlotte sn_ganges sn_egmont sn_illustrious sn_pitt
+				sn_revenge sn_victory sn_royal_william sn_waterloo sn_albion sn_anson
+				sn_greenwich sn_mulgrave sn_venerable sn_monmouth sn_duncan sn_warspite
+				sn_ajax sn_benbow sn_carnatic sn_sultan sn_royal_adelaide sn_windsor_castle
+				sn_caledonia sn_calcutta sn_clarence sn_thunderer sn_vengeance sn_agincourt
+				sn_armada sn_belleisle sn_bombay sn_canopus sn_foudroyant sn_invincible
+			}
+		}
+	}
+}
+
+te_ship_names_british_cruisers = {
+	name = "shipname_default_format"
+	selection_weight = 10
+	country = GBR
+	allowed_ship_types = { ship_type_pulsed_laser_escort ship_type_swarm_coordination_vessel ship_type_networked_air_defense_cruiser ship_type_expeditionary_sea_base ship_type_expeditionary_fast_transport ship_type_amphibious_assault_ship ship_type_marine_assault_ship ship_type_orbital_support_amphibious_mothership }
+	properties = {
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_hms"
+			quick_trigger_required_law = law_monarchy
+		}
+		{
+			type = name_list
+			key = "SHIP_NAMESAKE"
+			name_list = {
+				sn_shannon sn_nelson sn_northampton sn_imperieuse sn_warspite sn_orlando
+				sn_australia sn_undaunted sn_narcissus sn_galatea sn_immortalite sn_aurora
+				sn_blake sn_blenheim sn_edgar sn_hawke sn_endymion sn_royal_arthur
+				sn_gibraltar sn_grafton sn_st_george sn_theseus sn_crescent sn_powerful
+				sn_terrible sn_diadem sn_niobe sn_europa sn_andromeda sn_amphitrite
+				sn_argonaut sn_ariadne sn_spartiate sn_cressy sn_sutlej sn_aboukir
+				sn_hogue sn_bacchante sn_euryalus sn_drake sn_good_hope sn_king_alfred
+				sn_leviathan sn_monmouth sn_bedford sn_essex sn_kent sn_berwick
+				sn_cornwall sn_cumberland sn_donegal sn_lancaster sn_suffolk sn_devonshire
+				sn_hampshire sn_carnarvon sn_antrim sn_roxburgh sn_argyll sn_duke_of_edinburgh
+			}
+		}
+	}
+}
+
+te_ship_names_british_destroyers = {
+	name = "shipname_default_format"
+	selection_weight = 10
+	country = GBR
+	allowed_ship_types = { ship_type_asw_destroyer ship_type_guided_missile_ship }
+	properties = {
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_hms"
+			quick_trigger_required_law = law_monarchy
+		}
+		{
+			type = name_list
+			key = "SHIP_NAMESAKE"
+			name_list = {
+				sn_daring sn_decoy sn_havock sn_hornet sn_ferret sn_lynx
+				sn_ardent sn_boxer sn_bruizer sn_charger sn_dasher sn_hasty
+				sn_banshee sn_contest sn_dragon sn_conflict sn_teazer sn_wizard
+				sn_fervent sn_zephyr sn_handy sn_hart sn_hunter sn_hardy
+				sn_haughty sn_janus sn_lightning sn_porcupine sn_sunfish sn_opossum
+				sn_ranger sn_rocket sn_shark sn_surly sn_salmon sn_snapper
+				sn_sturgeon sn_starfish sn_skate sn_swordfish sn_spitfire sn_zebra
+				sn_quail sn_sparrowhawk sn_thrasher sn_virago sn_earnest sn_griffon
+				sn_locust sn_panther sn_seal sn_wolf sn_lively sn_sprightly
+				sn_success sn_spiteful sn_peterel sn_myrmidon sn_syren sn_albacore
+			}
+		}
+	}
+}
+
+te_ship_names_spanish_capital_ships = {
+	name = "shipname_default_format"
+	selection_weight = 10
+	country = SPA
+	allowed_ship_types = { ship_type_arsenal_ship ship_type_hypersonic_missile_platform ship_type_stealth_battlecruiser ship_type_antimatter_battleship }
+	properties = {
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_blank"
+		}
+		{
+			type = name_list
+			key = "SHIP_NAMESAKE"
+			name_list = {
+				sn_hE_roe sn_guerrero sn_soberano sn_reina_doN_a_isabel_ii sn_rey_don_francisco_de_asI_s sn_numancia
+				sn_tetuan sn_arapiles sn_vitoria sn_zaragoza sn_sagunto sn_mendez_nunez
+				sn_espaN_a sn_alfonso_xiii sn_jaime_i
+			}
+		}
+	}
+}
+
+te_ship_names_spanish_cruisers = {
+	name = "shipname_default_format"
+	selection_weight = 10
+	country = SPA
+	allowed_ship_types = { ship_type_pulsed_laser_escort ship_type_swarm_coordination_vessel ship_type_networked_air_defense_cruiser ship_type_expeditionary_sea_base ship_type_expeditionary_fast_transport ship_type_amphibious_assault_ship ship_type_marine_assault_ship ship_type_orbital_support_amphibious_mothership }
+	properties = {
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_blank"
+		}
+		{
+			type = name_list
+			key = "SHIP_NAMESAKE"
+			name_list = {
+				sn_perla sn_esperanza sn_restauraciO_n sn_maria_cristina sn_cortes sn_isabel_ii
+				sn_berenguela sn_petronila sn_reina_blanca sn_princesa_de_asturias sn_blanca sn_cartagena
+				sn_asturias sn_concepciO_n sn_nuestra_seN_ora_del_carmE_n sn_carmE_n sn_lealtad sn_nuestra_seN_ora_del_triunfo
+				sn_resoluciO_n sn_villa_de_madrid sn_gerona sn_almansa sn_navas_de_tolosa sn_mE_ndez_nU_N_ez
+				sn_santa_isabel sn_don_A_lvaro_de_bazA_n sn_congreso sn_andalucI_a sn_penI_nsula sn_piles
+				sn_vulcano sn_alerta sn_vigilante sn_reina_de_castilla sn_magallanes sn_elcano
+				sn_lepanto sn_leO_n sn_castilla sn_satE_lite sn_don_juan_de_austria sn_narvA_ez
+				sn_velasco sn_conde_de_regla sn_conde_de_venadito sn_neptuno sn_guadalquivir sn_general_lezo
+				sn_general_liniers sn_churruca sn_victoria_de_las_tunas sn_ferrolano sn_gaditano sn_blasco_de_garay
+				sn_colO_n sn_pizarro sn_antonio_ulloa sn_jorge_juan sn_vasco_nU_N_ez_de_balboa sn_hernA_n_cortE_s
+			}
+		}
+	}
+}
+
+te_ship_names_spanish_destroyers = {
+	name = "shipname_default_format"
+	selection_weight = 10
+	country = SPA
+	allowed_ship_types = { ship_type_asw_destroyer ship_type_guided_missile_ship }
+	properties = {
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_blank"
+		}
+		{
+			type = name_list
+			key = "SHIP_NAMESAKE"
+			name_list = {
+				sn_destructor sn_furor sn_pluton sn_terror sn_audaz sn_osado
+				sn_proserpina sn_bustamante sn_villamil sn_cadarso sn_temerario sn_nueva_espaN_a
+				sn_martI_n_alonso_pinzO_n sn_galicia sn_marquE_s_de_molins sn_vicente_yaN_ez_pinzO_n sn_filipinas sn_alsedo
+				sn_velasco sn_lazaga sn_sanchez_barcA_iztegui sn_josE__luis_dI_ez sn_almirante_ferrA_ndiz sn_lepanto
+				sn_churruca sn_alcalA__galiano sn_almirante_valdE_s sn_almirante_antequera sn_almirante_miranda sn_ciscar
+				sn_escaN_o sn_gravina sn_jorge_juan sn_ulloa sn_cA_stor sn_pO_lux
+				sn_rigel sn_juliA_n_ordO_N_ez sn_acevedo sn_retamosa sn_oriO_n sn_barcelO_
+				sn_habana sn_azor sn_halcO_n sn_ariete sn_rayo sn_ejE_rcito
+			}
+		}
+	}
+}
+
+te_ship_names_portuguese_capital_ships = {
+	name = "shipname_default_format"
+	selection_weight = 10
+	country = POR
+	allowed_ship_types = { ship_type_arsenal_ship ship_type_hypersonic_missile_platform ship_type_stealth_battlecruiser ship_type_antimatter_battleship }
+	properties = {
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_blank"
+		}
+		{
+			type = name_list
+			key = "SHIP_NAMESAKE"
+			name_list = {
+				sn_dom_joA_o_vi sn_sA_o_vicente sn_vasco_da_gama sn_assunC_A_o sn_sA_o_sebastiA_o sn_santa_teresa
+				sn_thetis sn_santo_antO_nio sn_golfinho sn_amazO_nia sn_pE_rola sn_tritA_o
+			}
+		}
+	}
+}
+
+te_ship_names_portuguese_cruisers = {
+	name = "shipname_default_format"
+	selection_weight = 10
+	country = POR
+	allowed_ship_types = { ship_type_pulsed_laser_escort ship_type_swarm_coordination_vessel ship_type_networked_air_defense_cruiser ship_type_expeditionary_sea_base ship_type_expeditionary_fast_transport ship_type_amphibious_assault_ship ship_type_marine_assault_ship ship_type_orbital_support_amphibious_mothership }
+	properties = {
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_blank"
+		}
+		{
+			type = name_list
+			key = "SHIP_NAMESAKE"
+			name_list = {
+				sn_duquesa_de_braganza sn_dom_pedro sn_rainha_de_portugal sn_dona_maria_ii sn_rainha_dona_amE_lia sn_repU_blica
+				sn_vasco_da_gama sn_adamastor sn_sA_o_gabriel sn_sA_o_rafael sn_dom_carlos_i
+			}
+		}
+	}
+}
+
+te_ship_names_italian_capital_ships = {
+	name = "shipname_default_format"
+	selection_weight = 10
+	culture = north_italian # REVIEWED 2026-12-23 (culture_merge_ref): its copy for cm_italian is in te_ship_names_merged_italian_*; a Latin or Pan-European navy keeps the general names
+	allowed_ship_types = { ship_type_arsenal_ship ship_type_hypersonic_missile_platform ship_type_stealth_battlecruiser ship_type_antimatter_battleship }
+	properties = {
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_rn"
+			quick_trigger_forbidden_law = law_monarchy
+		}
+		{
+			type = name_list
+			key = "SHIP_NAMESAKE"
+			name_list = {
+				sn_formidabile sn_terribile sn_principe_di_carignano sn_messina sn_conte_verde sn_re_d_italia
+				sn_re_di_portogallo sn_regina_maria_pia sn_san_martino sn_castelfidardo sn_ancona sn_roma
+				sn_venezia sn_affondatore sn_principe_amedeo sn_palestro sn_duilio sn_enrico_dandolo
+				sn_italia sn_lepanto sn_ruggiero_di_lauria sn_francesco_morosini sn_andrea_doria sn_re_umberto
+				sn_sicilia sn_sardegna sn_ammiraglio_di_saint_bon sn_emanuele_filiberto sn_regina_margherita sn_benedetto_brin
+				sn_regina_elena sn_vittorio_emanuele sn_napoli sn_dante_alighieri sn_conte_di_cavour sn_giulio_cesare
+				sn_leonardo_da_vinci sn_francesco_caracciolo sn_cristoforo_colombo sn_marcantonio_colonna sn_littorio sn_vittorio_veneto
+				sn_impero
+			}
+		}
+	}
+}
+
+te_ship_names_italian_cruisers = {
+	name = "shipname_default_format"
+	selection_weight = 10
+	culture = north_italian # REVIEWED 2026-12-23 (culture_merge_ref): its copy for cm_italian is in te_ship_names_merged_italian_*; a Latin or Pan-European navy keeps the general names
+	allowed_ship_types = { ship_type_pulsed_laser_escort ship_type_swarm_coordination_vessel ship_type_networked_air_defense_cruiser ship_type_expeditionary_sea_base ship_type_expeditionary_fast_transport ship_type_amphibious_assault_ship ship_type_marine_assault_ship ship_type_orbital_support_amphibious_mothership }
+	properties = {
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_rn"
+			quick_trigger_forbidden_law = law_monarchy
+		}
+		{
+			type = name_list
+			key = "SHIP_NAMESAKE"
+			name_list = {
+				sn_vittorio_emanuele sn_san_michele sn_carlo_alberto sn_des_geneys sn_euridice sn_governolo
+				sn_costituzione sn_partenope sn_sirena sn_regina_isabella sn_urania sn_amalia
+				sn_cristina sn_tronto sn_indipendenza sn_tukery sn_stabia sn_principessa_clotilde
+				sn_garigliano sn_giovanni_bausan sn_etna sn_vesuvio sn_stromboli sn_ettore_fieramosca
+				sn_dogali sn_piemonte sn_umbria sn_lombardia sn_etruria sn_liguria
+				sn_elba sn_puglia sn_calabria sn_libia sn_quarto sn_nino_bixio
+				sn_marsala sn_campania sn_basilicata sn_pietro_micca sn_tripoli sn_goito
+				sn_monzambano sn_montebello sn_confienza sn_folgore sn_saetta sn_minerva
+				sn_iride sn_aretusa sn_caprera sn_calatafimi sn_agordat sn_coatit
+				sn_aquila sn_sparviero sn_nibbio sn_falco sn_taranto sn_bari
+			}
+		}
+	}
+}
+
+te_ship_names_italian_destroyers = {
+	name = "shipname_default_format"
+	selection_weight = 10
+	culture = north_italian # REVIEWED 2026-12-23 (culture_merge_ref): its copy for cm_italian is in te_ship_names_merged_italian_*; a Latin or Pan-European navy keeps the general names
+	allowed_ship_types = { ship_type_asw_destroyer ship_type_guided_missile_ship }
+	properties = {
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_rn"
+			quick_trigger_forbidden_law = law_monarchy
+		}
+		{
+			type = name_list
+			key = "SHIP_NAMESAKE"
+			name_list = {
+				sn_fulmine sn_lampo sn_freccia sn_dardo sn_strale sn_euro
+				sn_ostro sn_nembo sn_turbine sn_aquilone sn_borea sn_zeffiro
+				sn_espero sn_artigliere sn_bersagliere sn_corazziiere sn_garibaldino sn_granatiere
+				sn_lanciere sn_alpino sn_carabiniere sn_fuciliere sn_pontiere sn_ascaro
+				sn_impetuoso sn_impavido sn_insidioso sn_irrequieto sn_indomito sn_intrepido
+				sn_ardito sn_ardente sn_audace sn_animoso sn_rosolino_pilo sn_giuseppe_cesare_abba
+				sn_pilade_bronzetti sn_giuseppe_missori sn_antonio_mosto sn_ippolito_nievo sn_francesco_nullo sn_simone_schiaffino
+				sn_alessandro_poerio sn_cesare_rossarol sn_guglielmo_pepe sn_aquila sn_falco sn_nibbio
+				sn_sparviero sn_carlo_mirabello sn_carlo_alberto_racchia sn_augusto_riboty sn_giuseppe_la_masa sn_angelo_bassini
+				sn_agostino_bertani sn_benedetto_cairoli sn_giacinto_carini sn_nicola_fabrizi sn_giuseppe_la_farina sn_giacomo_medici
+			}
+		}
+	}
+}
+
+te_ship_names_japanese_capital_ships = {
+	name = "shipname_default_format"
+	selection_weight = 10
+	culture = japanese # REVIEWED 2026-12-23 (culture_merge_ref): a merged East Asian or Pan-Asian navy is not the Japanese one, and keeps the general names
+	allowed_ship_types = { ship_type_arsenal_ship ship_type_hypersonic_missile_platform ship_type_stealth_battlecruiser ship_type_antimatter_battleship }
+	properties = {
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_blank"
+		}
+		{
+			type = name_list
+			key = "SHIP_NAMESAKE"
+			name_list = {
+				sn_fuji sn_yashima sn_shikishima sn_hatsuse sn_asahi sn_mikasa
+				sn_tango sn_sagami sn_suwo sn_hizen sn_iwami sn_katori
+				sn_kashima sn_satsuma sn_aki sn_kawachi sn_settsu sn_fusO_
+				sn_yamashiro sn_ise sn_hyU_ga sn_nagato sn_mutsu sn_tosa
+				sn_kaga sn_kii sn_owari sn_kongO_ sn_hiei sn_haruna
+				sn_kirishima sn_yamato sn_musashi
+			}
+		}
+	}
+}
+
+te_ship_names_japanese_cruisers = {
+	name = "shipname_default_format"
+	selection_weight = 10
+	culture = japanese # REVIEWED 2026-12-23 (culture_merge_ref): a merged East Asian or Pan-Asian navy is not the Japanese one, and keeps the general names
+	allowed_ship_types = { ship_type_pulsed_laser_escort ship_type_swarm_coordination_vessel ship_type_networked_air_defense_cruiser ship_type_expeditionary_sea_base ship_type_expeditionary_fast_transport ship_type_amphibious_assault_ship ship_type_marine_assault_ship ship_type_orbital_support_amphibious_mothership }
+	properties = {
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_blank"
+		}
+		{
+			type = name_list
+			key = "SHIP_NAMESAKE"
+			name_list = {
+				sn_tsukushi sn_naniwa sn_takachiho sn_unebi sn_takao sn_yaeyama
+				sn_chiyoda sn_chishima sn_matsushima sn_itsukushima sn_hashidate sn_yoshino
+				sn_akitsushima sn_tatsuta sn_izumi sn_saien sn_suma sn_akashi
+				sn_chitose sn_kasagi sn_takasago sn_miyako sn_chihaya sn_niitaka
+				sn_tsushima sn_otowa sn_suzuya sn_soya sn_tsugaru sn_yodo
+				sn_mogami sn_tone sn_chikuma sn_hirado sn_yahagi sn_tenryU_
+				sn_kuma sn_tama sn_kiso sn_kitakami sn_O_i sn_nagara
+				sn_natori sn_kinu sn_yura sn_isuzu sn_abukuma sn_sendai
+				sn_jintsU_ sn_naka sn_yU_bari sn_katori sn_kashima sn_kashii
+				sn_agano sn_noshiro sn_sakawa sn_O_yodo sn_ioshima sn_yasoshima
+			}
+		}
+	}
+}
+
+te_ship_names_japanese_destroyers = {
+	name = "shipname_default_format"
+	selection_weight = 10
+	culture = japanese # REVIEWED 2026-12-23 (culture_merge_ref): a merged East Asian or Pan-Asian navy is not the Japanese one, and keeps the general names
+	allowed_ship_types = { ship_type_asw_destroyer ship_type_guided_missile_ship }
+	properties = {
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_blank"
+		}
+		{
+			type = name_list
+			key = "SHIP_NAMESAKE"
+			name_list = {
+				sn_murakumo sn_shinonome sn_yU_giri sn_shiranui sn_kagerO_ sn_usugumo
+				sn_ikazuchi sn_inazuma sn_akebono sn_sazanami sn_niji sn_oboro
+				sn_shirataka sn_hayabusa sn_manazuru sn_kasasagi sn_chidori sn_kari
+				sn_aotaka sn_hato sn_tsubame sn_hibari sn_kiji sn_hashitaka
+				sn_sagi sn_uzura sn_kamome sn_O_tori sn_shirakumo sn_asashio
+				sn_akatsuki sn_kasumi sn_harusame sn_murasame sn_hayatori sn_asagiri
+				sn_ariake sn_fubuki sn_arare sn_kamikaze sn_hatsushimo sn_yayoi
+				sn_ushio sn_nenohi sn_kisaragi sn_wakaba sn_asakaze sn_harukaze
+				sn_hatsuyuki sn_yU_gure sn_shigure sn_yU_dachi sn_oite sn_shiratsuyu
+				sn_hibiki sn_mikazuki sn_shirayuki sn_nowaki sn_asatsuyu sn_yU_nagi
+			}
+		}
+	}
+}
+
+te_ship_names_dutch_cruisers = {
+	name = "shipname_default_format"
+	selection_weight = 10
+	country = NET
+	allowed_ship_types = { ship_type_pulsed_laser_escort ship_type_swarm_coordination_vessel ship_type_networked_air_defense_cruiser ship_type_expeditionary_sea_base ship_type_expeditionary_fast_transport ship_type_amphibious_assault_ship ship_type_marine_assault_ship ship_type_orbital_support_amphibious_mothership }
+	properties = {
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_zrms"
+			quick_trigger_required_law = law_monarchy
+			quick_trigger_country_leader_female = no
+		}
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_hrms"
+			quick_trigger_required_law = law_monarchy
+			quick_trigger_country_leader_female = yes
+		}
+		{
+			type = name_list
+			key = "SHIP_NAMESAKE"
+			name_list = {
+				sn_rhijn sn_amstel sn_diana sn_schelde sn_sambre sn_maas
+				sn_rupel sn_bellona sn_algiers sn_rotterdam sn_palembang sn_jason
+				sn_ceres sn_zaan sn_euridice sn_kenau_hasselaar sn_maria_reygersbergen sn_amphitrite
+				sn_yssel sn_lek sn_holland sn_juno sn_argo sn_waal
+				sn_doggersbank
+			}
+		}
+	}
+}
+
+te_ship_names_dutch_capital_ships = {
+	name = "shipname_default_format"
+	selection_weight = 10
+	country = NET
+	allowed_ship_types = { ship_type_arsenal_ship ship_type_hypersonic_missile_platform ship_type_stealth_battlecruiser ship_type_antimatter_battleship }
+	properties = {
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_zrms"
+			quick_trigger_required_law = law_monarchy
+			quick_trigger_country_leader_female = no
+		}
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_hrms"
+			quick_trigger_required_law = law_monarchy
+			quick_trigger_country_leader_female = yes
+		}
+		{
+			type = name_list
+			key = "SHIP_NAMESAKE"
+			name_list = {
+				sn_zeeuw sn_neptunus sn_waterloo sn_kortenaar sn_jupiter sn_zeeland
+				sn_tromp sn_de_ruyter sn_piet_hein
+			}
+		}
+	}
+}
+
+te_ship_names_ottoman_capital_ships = {
+	name = "shipname_default_format"
+	selection_weight = 10
+	country = TUR
+	allowed_ship_types = { ship_type_arsenal_ship ship_type_hypersonic_missile_platform ship_type_stealth_battlecruiser ship_type_antimatter_battleship }
+	properties = {
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_blank"
+		}
+		{
+			type = name_list
+			key = "SHIP_NAMESAKE"
+			name_list = {
+				sn_mahmudiye sn_mesudiye sn_selimiye sn_fethiye sn_memdU_hiye sn_teS_rifiye
+				sn_mukaddime_i_hayr sn_peyk_i_meserret sn_rehber_i_nusret sn_burc_I__zafer sn_nusretiye sn_fevziye
+				sn_necm_i_S_evket sn_adliye sn_I_clA_liye sn_abdU_l_kadir sn_barbaros_hayreddin sn_turgut_reis
+				sn_reS_adiye sn_fatih_sultan_mehmed sn_sultA_n_osmA_n_I__evvel sn_yavU_z_sultA_n_selI_m sn_kU_h_I__revA_n sn_fA_tih_i_bahrI_
+				sn_bahr_I__zafer sn_melik_I__bahri sn_anka_I__bahri sn_fethU_l_fettah sn_nU_vid_I__fU_tuh sn_peleng_I__bahri
+				sn_tevfikullah sn_feyz_I__hU_da sn_mansuriye sn_I_nayet_I__hakk sn_S_ehbaz_I__bahri sn_ukA_b_I__bahri
+				sn_sedd_U_l_bahir sn_tavus_I__bahri sn_tevfik_numa sn_kilid_i_bahri sn_sayyad_i_bahri sn_gU_lbang_i_nusrat
+				sn_cebel_andaz sn_teS_vikiy sn_badI__i_nusret
+			}
+		}
+	}
+}
+
+te_ship_names_ottoman_cruisers = {
+	name = "shipname_default_format"
+	selection_weight = 10
+	country = TUR
+	allowed_ship_types = { ship_type_pulsed_laser_escort ship_type_swarm_coordination_vessel ship_type_networked_air_defense_cruiser ship_type_expeditionary_sea_base ship_type_expeditionary_fast_transport ship_type_amphibious_assault_ship ship_type_marine_assault_ship ship_type_orbital_support_amphibious_mothership }
+	properties = {
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_blank"
+		}
+		{
+			type = name_list
+			key = "SHIP_NAMESAKE"
+			name_list = {
+				sn_hI_fz_I__rahman sn_kA_id_i_zafer sn_nesI_m_i_zafer sn_S_eref_resA_n sn_avnillah sn_yA_ver_i_tevfI_k
+				sn_fazlullah sn_mazhar_I__tevfI_k sn_zafer sn_pertev_feS_A_n sn_suriye sn_tA_ir_i_bahrI_
+				sn_mirA_t_I__zafer sn_muI_n_i_rahmet sn_S_adiye sn_nA_vek_i_bahrI_ sn_nizA_miye sn_pI_r_i_S_evket
+				sn_S_ihA_b_I__bahrI_ sn_reS_id sn_dimyA_d sn_nacm_i_zafer sn_taif sn_mecidiye
+				sn_saik_i_S_adi sn_feyzA__i_bahrI_ sn_mubir_i_sU_rur sn_zI_r_i_cihat sn_serafeddin sn_fevz_i_nusret
+				sn_feyz_i_mirA_c sn_keyvA_n_I__bahrI_ sn_menba_I__nusret sn_pertev_i_nusret sn_badI__i_nusret sn_bed_i_nusret
+				sn_beS_ir_i_zafer sn_gurre_i_nusret sn_mU_jde_resA_n sn_nusret_aver sn_mecrA__yI__zafer sn_mazhar_I__hidA_yet
+				sn_mazhar_I__saadet sn_mebdA__i_nusret sn_raad_I__bahri sn_berk_i_bahri sn_berk_i_hafI_z sn_S_ihab_I__sakI_b
+				sn_cedid_bomba sn_meskeni_gazi sn_bedr_i_zafer sn_fahki_i_zafer sn_I_skenderiye sn_rahbar_I__A_lem
+				sn_alA_met_i_nusrat
+			}
+		}
+	}
+}
+
+te_ship_names_egyptian_capital_ships = {
+	name = "shipname_default_format"
+	selection_weight = 10
+	country = EGY
+	allowed_ship_types = { ship_type_arsenal_ship ship_type_hypersonic_missile_platform ship_type_stealth_battlecruiser ship_type_antimatter_battleship }
+	properties = {
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_blank"
+		}
+		{
+			type = name_list
+			key = "SHIP_NAMESAKE"
+			name_list = {
+				sn_akka sn_misr sn_homs sn_iskandariyya sn_mahalla_al_kubra sn_mansura
+				sn_baylan sn_abu_qir sn_halab sn_sham sn_fayyum sn_bani_suwayf
+				sn_mohamed_ali sn_ibrahim sn_rachid sn_al_qahirah sn_konya
+			}
+		}
+	}
+}
+
+te_ship_names_egyptian_cruisers = {
+	name = "shipname_default_format"
+	selection_weight = 10
+	country = EGY
+	allowed_ship_types = { ship_type_pulsed_laser_escort ship_type_swarm_coordination_vessel ship_type_networked_air_defense_cruiser ship_type_expeditionary_sea_base ship_type_expeditionary_fast_transport ship_type_amphibious_assault_ship ship_type_marine_assault_ship ship_type_orbital_support_amphibious_mothership }
+	properties = {
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_blank"
+		}
+		{
+			type = name_list
+			key = "SHIP_NAMESAKE"
+			name_list = {
+				sn_buhayra sn_kafr_al_shaykh sn_rashid sn_zir_al_jihad sn_dumyat sn_miftah_al_jihad
+				sn_minufiyya sn_murshid_al_jihad sn_ihsaniyya sn_surayya sn_zafariyya
+			}
+		}
+	}
+}
+
+te_ship_names_russian_capital_ships = {
+	name = "shipname_default_format"
+	selection_weight = 10
+	country = RUS
+	allowed_ship_types = { ship_type_arsenal_ship ship_type_hypersonic_missile_platform ship_type_stealth_battlecruiser ship_type_antimatter_battleship }
+	properties = {
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_blank"
+		}
+		{
+			type = name_list
+			key = "SHIP_NAMESAKE"
+			name_list = {
+				sn_imperator_alexander sn_imperator_pyotr_i sn_svyatoy_georgiy_pobedonosets sn_kronshtadt sn_emgeiten sn_imperatritsa_alexandra
+				sn_gangut sn_lefort sn_ne_tron_menia sn_poltava sn_vladimir sn_arsis
+				sn_berezino sn_borodino sn_brien sn_ferchampenuaz sn_iezekiil sn_katsbakh
+				sn_krasnoy sn_kulm sn_leiptsig sn_lesnoe sn_narva sn_oryol
+				sn_ostrolenka sn_pamyat_azova sn_prokhor sn_smolensk sn_sysoy_velikiy sn_velikiy_knyaz_mikhail
+				sn_varshava sn_parizh sn_adrianopol sn_anapa sn_chesma sn_imperatritsa_ekaterina_ii
+				sn_imperatritsa_mariya sn_pamyat_evstafiya sn_panteleymon sn_siliastriya sn_ioann_zlatoust sn_parmen
+				sn_pimen sn_rossiya sn_vola sn_konstantin sn_tri_svyatitelya sn_sultan_mahmud
+				sn_retvizan sn_finland sn_ingermanland sn_andrei sn_vyborg sn_vilagosh
+				sn_imperator_nikolai_i sn_trekh_ierarkhov sn_arkhangel_gavriil sn_selafail sn_uriil sn_varna
+			}
+		}
+	}
+}
+
+te_ship_names_russian_cruisers = {
+	name = "shipname_default_format"
+	selection_weight = 10
+	country = RUS
+	allowed_ship_types = { ship_type_pulsed_laser_escort ship_type_swarm_coordination_vessel ship_type_networked_air_defense_cruiser ship_type_expeditionary_sea_base ship_type_expeditionary_fast_transport ship_type_amphibious_assault_ship ship_type_marine_assault_ship ship_type_orbital_support_amphibious_mothership }
+	properties = {
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_blank"
+		}
+		{
+			type = name_list
+			key = "SHIP_NAMESAKE"
+			name_list = {
+				sn_alexander_nevskiy sn_pallada sn_alexandra sn_amfitrida sn_avrora sn_bellona
+				sn_diana sn_ekaterina sn_elisaveta sn_kastor sn_mariya sn_melpomena
+				sn_neva sn_olga sn_pomona sn_prints_oranskiy sn_prozerpina sn_tserera
+				sn_venus sn_yunona sn_elena sn_knyaz_varshavskiy sn_agatopol sn_arkhipelag
+				sn_burgas sn_enos sn_erivan sn_tenedos sn_varna sn_anna
+				sn_flora sn_knyaginya_lovich sn_shtandart sn_brailov sn_tsesarevitch sn_tsesarevna
+				sn_konstantin sn_mesemvriya sn_sizopol sn_midiya sn_kagul sn_kovarna
+				sn_kulevtchi
+			}
+		}
+	}
+}
+
+te_ship_names_russian_destroyers = {
+	name = "shipname_default_format"
+	selection_weight = 10
+	country = RUS
+	allowed_ship_types = { ship_type_asw_destroyer ship_type_guided_missile_ship }
+	properties = {
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_blank"
+		}
+		{
+			type = name_list
+			key = "SHIP_NAMESAKE"
+			name_list = {
+				sn_sokol sn_yastreb sn_korshun sn_nyrok sn_voron sn_gagara
+				sn_filin sn_sova sn_albatros sn_berkut sn_krechet sn_lebed
+				sn_pelikan sn_pavlin sn_fazan sn_kondor sn_bekas sn_smelyi
+				sn_skoryi sn_statnyi sn_steregushchiy sn_strashnyi sn_storozhevoy sn_silnyi
+				sn_stroynyi sn_razyashchiy sn_rastoropnyi sn_leitenant_burakov sn_kit sn_delfin
+				sn_skat sn_kasatka sn_forel sn_sterliad sn_osiotr sn_kefal
+				sn_losos sn_som sn_buinyi sn_boikiy sn_burnyi sn_bystryi
+				sn_bravyi sn_blestyashchiy sn_bedovyi sn_bodryi sn_bezuprechnyi sn_vidnyi
+				sn_groznyi sn_gromkiy sn_gromiashchiy sn_zavetnyi sn_zavidny sn_zhivoy
+				sn_zhutkiy sn_zharkiy sn_zhivuchiy sn_leitenant_pushchin sn_zvonkiy sn_zorkiy
+			}
+		}
+	}
+}
+
+te_ship_names_norwegian_destroyers = {
+	name = "shipname_default_format"
+	selection_weight = 10
+	country = NOR
+	allowed_ship_types = { ship_type_asw_destroyer ship_type_guided_missile_ship }
+	properties = {
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_blank"
+		}
+		{
+			type = name_list
+			key = "SHIP_NAMESAKE"
+			name_list = {
+				sn_rap sn_ulven sn_lyn sn_pil sn_snar sn_orm
+				sn_kjell sn_myg sn_oter sn_raket sn_varg sn_glimt
+				sn_djerv sn_storm sn_brand sn_trods sn_dristig sn_laks
+				sn_sild sn_sael sn_skrei sn_hauk sn_falk sn_oern
+				sn_ravn sn_grib sn_jo sn_lom sn_skarv sn_teist
+				sn_trygg sn_snoegg sn_stegg sn_rjukan sn_sarpen sn_lougen
+				sn_glommen sn_frithjof sn_vale sn_brage sn_nor sn_uller
+				sn_vidar sn_gor sn_tyr sn_oernen sn_nordstjernen sn_ellida
+				sn_nornen sn_draug sn_troll sn_garm sn_sleipner sn_gyller
+				sn_aeger
+			}
+		}
+	}
+}
+
+te_ship_names_norwegian_capital_ships = {
+	name = "shipname_default_format"
+	selection_weight = 10
+	country = NOR
+	allowed_ship_types = { ship_type_arsenal_ship ship_type_hypersonic_missile_platform ship_type_stealth_battlecruiser ship_type_antimatter_battleship }
+	properties = {
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_blank"
+		}
+		{
+			type = name_list
+			key = "SHIP_NAMESAKE"
+			name_list = {
+				sn_tordenskjold sn_harald_haarfagre sn_eidsvold sn_norge sn_bjoergvin sn_nidaros
+				sn_skorpionen sn_mjoelner sn_thrudvang sn_thor
+			}
+		}
+	}
+}
+
+te_ship_names_norwegian_cruisers = {
+	name = "shipname_default_format"
+	selection_weight = 10
+	country = NOR
+	allowed_ship_types = { ship_type_pulsed_laser_escort ship_type_swarm_coordination_vessel ship_type_networked_air_defense_cruiser ship_type_expeditionary_sea_base ship_type_expeditionary_fast_transport ship_type_amphibious_assault_ship ship_type_marine_assault_ship ship_type_orbital_support_amphibious_mothership }
+	properties = {
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_blank"
+		}
+		{
+			type = name_list
+			key = "SHIP_NAMESAKE"
+			name_list = {
+				sn_freia sn_desideira sn_st_olaf sn_kong_sverre
+			}
+		}
+	}
+}
+
+te_ship_names_swedish_capital_ships = {
+	name = "shipname_default_format"
+	selection_weight = 10
+	country = SWE
+	allowed_ship_types = { ship_type_arsenal_ship ship_type_hypersonic_missile_platform ship_type_stealth_battlecruiser ship_type_antimatter_battleship }
+	properties = {
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_blank"
+		}
+		{
+			type = name_list
+			key = "SHIP_NAMESAKE"
+			name_list = {
+				sn_carl_xiii sn_carl_johan sn_fO_rsigtigheten sn_AE_ran sn_dristigheten sn_fA_derneslandet
+				sn_gustaf_den_store sn_manligheten sn_prins_oscar sn_wasa sn_stockholm sn_skandinavien
+			}
+		}
+	}
+}
+
+te_ship_names_swedish_cruisers = {
+	name = "shipname_default_format"
+	selection_weight = 10
+	country = SWE
+	allowed_ship_types = { ship_type_pulsed_laser_escort ship_type_swarm_coordination_vessel ship_type_networked_air_defense_cruiser ship_type_expeditionary_sea_base ship_type_expeditionary_fast_transport ship_type_amphibious_assault_ship ship_type_marine_assault_ship ship_type_orbital_support_amphibious_mothership }
+	properties = {
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_blank"
+		}
+		{
+			type = name_list
+			key = "SHIP_NAMESAKE"
+			name_list = {
+				sn_camilla sn_euridice sn_galathea sn_josephine sn_af_chapman sn_desiree
+				sn_freya sn_jarramas sn_najaden sn_gO_teborg sn_karlskrona sn_desireE_
+				sn_eugenie sn_norrkO_ping sn_O_rnen sn_jacob_bagge sn_claes_horn sn_claes_uggla
+				sn_psilander sn_fylgia sn_clas_fleming sn_gotland sn_hO_ken sn_hoken
+				sn_hjorten sn_nikolaus sn_postiljon sn_fredrika_amalia sn_sundsvall sn_nordstjAE_rnan
+				sn_uttern sn_abraham sn_delfin sn_fama sn_kastor sn_pollux
+				sn_stenbocken sn_riga sn_jagaren sn_svan sn_neptunus sn_falken
+				sn_stralsund sn_fridericus sn_marstrand sn_varberg sn_rosen sn_ruschenfelt
+				sn_AE_lfsborg sn_frO_ken_eleonora sn_nya_delfin sn_snarsven sn_snaren_sven sn_charlotta
+				sn_prins_fredrik_wilhelm sn_nya_falken sn_reval sn_wolgast sn_st_mathias sn_st_thomas
+			}
+		}
+	}
+}
+
+te_ship_names_danish_capital_ships = {
+	name = "shipname_default_format"
+	selection_weight = 10
+	country = DEN
+	allowed_ship_types = { ship_type_arsenal_ship ship_type_hypersonic_missile_platform ship_type_stealth_battlecruiser ship_type_antimatter_battleship }
+	properties = {
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_blank"
+		}
+		{
+			type = name_list
+			key = "SHIP_NAMESAKE"
+			name_list = {
+				sn_dronning_maria sn_waldemar sn_frederik_vi sn_skiold sn_danmark sn_phOE_nix
+			}
+		}
+	}
+}
+
+te_ship_names_danish_cruisers = {
+	name = "shipname_default_format"
+	selection_weight = 10
+	country = DEN
+	allowed_ship_types = { ship_type_pulsed_laser_escort ship_type_swarm_coordination_vessel ship_type_networked_air_defense_cruiser ship_type_expeditionary_sea_base ship_type_expeditionary_fast_transport ship_type_amphibious_assault_ship ship_type_marine_assault_ship ship_type_orbital_support_amphibious_mothership }
+	properties = {
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_blank"
+		}
+		{
+			type = name_list
+			key = "SHIP_NAMESAKE"
+			name_list = {
+				sn_freia sn_rota sn_havfruen sn_bellona sn_najaden sn_perlen
+				sn_venus sn_minerva sn_nymphen sn_fylla
+			}
+		}
+	}
+}
+
+te_ship_names_us_capital_ships = {
+	name = "shipname_default_format"
+	selection_weight = 10
+	country = USA
+	allowed_ship_types = { ship_type_arsenal_ship ship_type_hypersonic_missile_platform ship_type_stealth_battlecruiser ship_type_antimatter_battleship }
+	properties = {
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_uss"
+		}
+		{
+			type = name_list
+			key = "SHIP_NAMESAKE"
+			name_list = {
+				sn_north_carolina sn_franklin sn_washington sn_ohio sn_columbus sn_delaware
+				sn_alabama sn_vermont sn_virginia sn_pennsylvania sn_new_york sn_new_hampshire
+			}
+		}
+	}
+}
+
+te_ship_names_us_cruisers = {
+	name = "shipname_default_format"
+	selection_weight = 10
+	country = USA
+	allowed_ship_types = { ship_type_pulsed_laser_escort ship_type_swarm_coordination_vessel ship_type_networked_air_defense_cruiser ship_type_expeditionary_sea_base ship_type_expeditionary_fast_transport ship_type_amphibious_assault_ship ship_type_marine_assault_ship ship_type_orbital_support_amphibious_mothership }
+	properties = {
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_uss"
+		}
+		{
+			type = name_list
+			key = "SHIP_NAMESAKE"
+			name_list = {
+				sn_guerriere sn_java sn_united_states sn_hudson sn_independence sn_constitution
+				sn_potomac sn_brandywine sn_constellation sn_santee sn_cumberland sn_sabine
+				sn_savannah sn_raritan sn_columbia sn_st_lawrence sn_macedonian
+			}
+		}
+	}
+}
+
+te_ship_names_us_destroyers = {
+	name = "shipname_default_format"
+	selection_weight = 10
+	country = USA
+	allowed_ship_types = { ship_type_asw_destroyer ship_type_guided_missile_ship }
+	properties = {
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_uss"
+		}
+		{
+			type = name_list
+			key = "SHIP_NAMESAKE"
+			name_list = {
+				sn_duncan sn_parker sn_sampson sn_murray sn_crane sn_hart
+				sn_talbot sn_badger sn_walker sn_fox sn_morris sn_bruce
+			}
+		}
+	}
+}
+
+te_ship_names_us_carriers = {
+	name = "shipname_default_format"
+	selection_weight = 10
+	country = USA
+	allowed_ship_types = { ship_type_fleet_carrier ship_type_nuclear_supercarrier }
+	properties = {
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_uss"
+		}
+		{
+			type = name_list
+			key = "SHIP_NAMESAKE"
+			name_list = {
+				sn_enterprise sn_te_lexington sn_te_saratoga sn_ranger sn_te_yorktown sn_hornet
+				sn_te_wasp sn_essex sn_intrepid sn_franklin sn_te_ticonderoga sn_te_bunker_hill
+				sn_constellation sn_independence sn_te_princeton sn_america sn_united_states sn_te_bon_homme_richard
+				sn_te_hancock sn_te_oriskany sn_te_bennington sn_te_valley_forge sn_constitution
+			}
+		}
+	}
+}
+
+te_ship_names_british_carriers = {
+	name = "shipname_default_format"
+	selection_weight = 10
+	country = GBR
+	allowed_ship_types = { ship_type_fleet_carrier ship_type_nuclear_supercarrier }
+	properties = {
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_hms"
+			quick_trigger_required_law = law_monarchy
+		}
+		{
+			type = name_list
+			key = "SHIP_NAMESAKE"
+			name_list = {
+				sn_ark_royal sn_eagle sn_hermes sn_illustrious sn_victorious sn_formidable
+				sn_te_indomitable sn_implacable sn_indefatigable sn_furious sn_glorious sn_courageous
+				sn_argus sn_albion sn_te_bulwark sn_centaur sn_invincible sn_audacious
+				sn_ocean sn_triumph sn_theseus sn_te_glory sn_vengeance sn_magnificent
+				sn_queen_elizabeth sn_prince_of_wales
+			}
+		}
+	}
+}
+
+te_ship_names_french_carriers = {
+	name = "shipname_default_format"
+	selection_weight = 10
+	country = FRA
+	allowed_ship_types = { ship_type_fleet_carrier ship_type_nuclear_supercarrier }
+	properties = {
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_blank"
+		}
+		{
+			type = name_list
+			key = "SHIP_NAMESAKE"
+			name_list = {
+				sn_te_bearn sn_te_la_fayette sn_te_arromanches sn_te_dixmude sn_te_richelieu sn_jeanne_d_arc
+				sn_te_jean_bart sn_te_charlemagne sn_te_colbert sn_vauban sn_te_dunkerque sn_te_provence
+				sn_te_bretagne sn_te_normandie sn_te_alsace sn_te_bourgogne
+			}
+		}
+	}
+}
+
+te_ship_names_russian_carriers = {
+	name = "shipname_default_format"
+	selection_weight = 10
+	country = RUS
+	allowed_ship_types = { ship_type_fleet_carrier ship_type_nuclear_supercarrier }
+	properties = {
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_blank"
+		}
+		{
+			type = name_list
+			key = "SHIP_NAMESAKE"
+			name_list = {
+				sn_te_kiev sn_te_minsk sn_te_novorossiysk sn_te_baku sn_riga sn_te_tbilisi
+				sn_te_varyag sn_te_moskva sn_sevastopol sn_te_admiral_ushakov sn_te_admiral_nakhimov sn_petropavlovsk
+				sn_te_arkhangelsk sn_te_vladivostok sn_kazan
+			}
+		}
+	}
+}
+
+te_ship_names_chinese_carriers = {
+	name = "shipname_default_format"
+	selection_weight = 10
+	country = CHI
+	allowed_ship_types = { ship_type_fleet_carrier ship_type_nuclear_supercarrier }
+	properties = {
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_blank"
+		}
+		{
+			type = name_list
+			key = "SHIP_NAMESAKE"
+			name_list = {
+				sn_te_liaoning sn_te_shandong sn_te_fujian sn_te_guangdong sn_te_zhejiang sn_te_jiangsu
+				sn_te_sichuan sn_te_hunan sn_te_hubei sn_te_hebei sn_te_henan sn_te_yunnan
+				sn_te_guangxi sn_te_anhui sn_te_zheng_he
+			}
+		}
+	}
+}
+
+te_ship_names_italian_carriers = {
+	name = "shipname_default_format"
+	selection_weight = 10
+	culture = north_italian # REVIEWED 2026-12-23 (culture_merge_ref): its copy for cm_italian is in te_ship_names_merged_italian_*; a Latin or Pan-European navy keeps the general names
+	allowed_ship_types = { ship_type_fleet_carrier ship_type_nuclear_supercarrier }
+	properties = {
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_rn"
+			quick_trigger_forbidden_law = law_monarchy
+		}
+		{
+			type = name_list
+			key = "SHIP_NAMESAKE"
+			name_list = {
+				sn_aquila sn_sparviero sn_falco sn_giuseppe_garibaldi sn_conte_di_cavour sn_trieste
+				sn_andrea_doria sn_cristoforo_colombo sn_italia sn_vittorio_veneto sn_te_amerigo_vespucci
+			}
+		}
+	}
+}
+
+te_ship_names_german_carriers = {
+	name = "shipname_default_format"
+	selection_weight = 10
+	culture = north_german # REVIEWED 2026-12-23 (culture_merge_ref): its copy for cm_german is in te_ship_names_merged_german_*; a Pan-European navy keeps the general names
+	allowed_ship_types = { ship_type_fleet_carrier ship_type_nuclear_supercarrier }
+	properties = {
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_sms"
+			quick_trigger_required_law = law_monarchy
+			quick_trigger_country_leader_female = no
+		}
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_ims"
+			quick_trigger_required_law = law_monarchy
+			quick_trigger_country_leader_female = yes
+		}
+		{
+			type = name_list
+			key = "SHIP_NAMESAKE"
+			name_list = {
+				sn_te_graf_zeppelin sn_deutschland sn_europa sn_te_seydlitz sn_hansa sn_te_weser
+				sn_te_jade sn_te_elbe sn_te_potsdam sn_gneisenau sn_scharnhorst sn_blU_cher
+				sn_te_bismarck sn_te_germania
+			}
+		}
+	}
+}
+
+te_ship_names_spanish_carriers = {
+	name = "shipname_default_format"
+	selection_weight = 10
+	country = SPA
+	allowed_ship_types = { ship_type_fleet_carrier ship_type_nuclear_supercarrier }
+	properties = {
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_blank"
+		}
+		{
+			type = name_list
+			key = "SHIP_NAMESAKE"
+			name_list = {
+				sn_te_dedalo sn_te_principe_de_asturias sn_te_pelayo sn_canarias sn_baleares sn_galicia
+				sn_castilla sn_navarra sn_aragO_n sn_elcano sn_magallanes
+			}
+		}
+	}
+}
+
+te_ship_names_brazilian_carriers = {
+	name = "shipname_default_format"
+	selection_weight = 10
+	country = BRZ
+	allowed_ship_types = { ship_type_fleet_carrier ship_type_nuclear_supercarrier }
+	properties = {
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_blank"
+		}
+		{
+			type = name_list
+			key = "SHIP_NAMESAKE"
+			name_list = {
+				sn_te_minas_gerais sn_te_sao_paulo sn_te_bahia sn_te_rio_de_janeiro sn_te_pernambuco sn_te_amazonas
+				sn_te_atlantico sn_te_riachuelo sn_te_tiradentes
+			}
+		}
+	}
+}
+
+te_ship_names_japanese_carriers = {
+	name = "shipname_default_format"
+	selection_weight = 10
+	culture = japanese # REVIEWED 2026-12-23 (culture_merge_ref): a merged East Asian or Pan-Asian navy is not the Japanese one, and keeps the general names
+	allowed_ship_types = { ship_type_fleet_carrier ship_type_nuclear_supercarrier }
+	properties = {
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_blank"
+		}
+		{
+			type = name_list
+			key = "SHIP_NAMESAKE"
+			name_list = {
+				sn_akagi sn_kaga sn_sO_ryU_ sn_hiryU_ sn_shO_kaku sn_zuikaku
+				sn_taihO_ sn_amagi sn_unryU_ sn_katsuragi sn_kasagi sn_aso
+				sn_ikoma sn_shinano sn_hO_shO_ sn_ryU_jO_ sn_zuihO_ sn_shO_hO_
+				sn_jun_yO_ sn_hiyO_ sn_ibuki sn_taiyO_ sn_unyO_ sn_chU_yO_
+				sn_kaiyO_ sn_ryU_hO_ sn_shin_yO_
+			}
+		}
+	}
+}
+
+te_ship_names_us_submarines = {
+	name = "shipname_default_format"
+	selection_weight = 10
+	country = USA
+	allowed_ship_types = { ship_type_nuclear_submarine ship_type_stealth_attack_submarine }
+	properties = {
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_uss"
+		}
+		{
+			type = name_list
+			key = "SHIP_NAMESAKE"
+			name_list = {
+				sn_nautilus sn_seawolf sn_skate sn_te_skipjack sn_triton sn_te_thresher
+				sn_sturgeon sn_swordfish sn_te_halibut sn_te_tang sn_te_wahoo sn_te_barb
+				sn_te_gato sn_te_trout sn_te_grayling sn_te_pargo sn_te_tautog sn_te_permit
+				sn_te_plunger sn_te_barracuda
+			}
+		}
+	}
+}
+
+te_ship_names_british_submarines = {
+	name = "shipname_default_format"
+	selection_weight = 10
+	country = GBR
+	allowed_ship_types = { ship_type_nuclear_submarine ship_type_stealth_attack_submarine }
+	properties = {
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_hms"
+			quick_trigger_required_law = law_monarchy
+		}
+		{
+			type = name_list
+			key = "SHIP_NAMESAKE"
+			name_list = {
+				sn_valiant sn_warspite sn_conqueror sn_courageous sn_resolution sn_repulse
+				sn_renown sn_revenge sn_swiftsure sn_te_sovereign sn_superb sn_sceptre
+				sn_spartan sn_splendid sn_trafalgar sn_turbulent sn_te_tireless sn_torbay
+				sn_trenchant sn_te_talent sn_vigilant sn_te_astute sn_te_ambush sn_te_artful
+				sn_agamemnon sn_anson
+			}
+		}
+	}
+}
+
+te_ship_names_french_submarines = {
+	name = "shipname_default_format"
+	selection_weight = 10
+	country = FRA
+	allowed_ship_types = { ship_type_nuclear_submarine ship_type_stealth_attack_submarine }
+	properties = {
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_blank"
+		}
+		{
+			type = name_list
+			key = "SHIP_NAMESAKE"
+			name_list = {
+				sn_te_le_redoutable sn_le_terrible sn_te_le_foudroyant sn_l_indomptable sn_te_le_tonnant sn_te_l_inflexible
+				sn_le_triomphant sn_te_le_temeraire sn_te_le_vigilant sn_te_rubis sn_te_saphir sn_te_casabianca
+				sn_te_emeraude sn_te_amethyste sn_te_perle sn_te_narval sn_te_marsouin sn_te_dauphin
+				sn_te_requin
+			}
+		}
+	}
+}
+
+te_ship_names_russian_submarines = {
+	name = "shipname_default_format"
+	selection_weight = 10
+	country = RUS
+	allowed_ship_types = { ship_type_nuclear_submarine ship_type_stealth_attack_submarine }
+	properties = {
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_blank"
+		}
+		{
+			type = name_list
+			key = "SHIP_NAMESAKE"
+			name_list = {
+				sn_te_akula sn_te_bars sn_te_tigr sn_pantera sn_te_volk sn_leopard
+				sn_te_gepard sn_te_vepr sn_te_rys sn_te_puma sn_te_narval sn_kit
+				sn_kasatka sn_delfin sn_te_morzh sn_te_sterlyad sn_te_osetr sn_te_karp
+			}
+		}
+	}
+}
+
+te_ship_names_italian_submarines = {
+	name = "shipname_default_format"
+	selection_weight = 10
+	culture = north_italian # REVIEWED 2026-12-23 (culture_merge_ref): its copy for cm_italian is in te_ship_names_merged_italian_*; a Latin or Pan-European navy keeps the general names
+	allowed_ship_types = { ship_type_nuclear_submarine ship_type_stealth_attack_submarine }
+	properties = {
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_rn"
+			quick_trigger_forbidden_law = law_monarchy
+		}
+		{
+			type = name_list
+			key = "SHIP_NAMESAKE"
+			name_list = {
+				sn_delfino sn_te_tricheco sn_te_squalo sn_te_narvalo sn_te_foca sn_te_otaria
+				sn_medusa sn_te_argonauta sn_te_salpa sn_te_jalea sn_te_velella sn_te_marlin
+				sn_te_barbarigo sn_te_morosini sn_te_mocenigo sn_te_dandolo
+			}
+		}
+	}
+}
+
+te_ship_names_japanese_submarines = {
+	name = "shipname_default_format"
+	selection_weight = 10
+	culture = japanese # REVIEWED 2026-12-23 (culture_merge_ref): a merged East Asian or Pan-Asian navy is not the Japanese one, and keeps the general names
+	allowed_ship_types = { ship_type_nuclear_submarine ship_type_stealth_attack_submarine }
+	properties = {
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_blank"
+		}
+		{
+			type = name_list
+			key = "SHIP_NAMESAKE"
+			name_list = {
+				sn_sO_ryU_ sn_unryU_ sn_te_hakuryu sn_te_kenryu sn_te_zuiryu sn_te_kokuryu
+				sn_te_jinryu sn_te_sekiryu sn_te_seiryu sn_te_shoryu sn_te_oryu sn_te_toryu
+				sn_oyashio sn_michishio sn_te_uzushio sn_te_makishio sn_te_isoshio sn_te_narushio
+				sn_kuroshio sn_te_takashio sn_te_yaeshio sn_te_setoshio sn_te_mochishio
+			}
+		}
+	}
+}
+
+te_ship_names_german_submarines = {
+	name = "shipname_german_submarines_format"
+	selection_weight = 10
+	culture = north_german # REVIEWED 2026-12-23 (culture_merge_ref): its copy for cm_german is in te_ship_names_merged_german_*; a Pan-European navy keeps the general names
+	allowed_ship_types = { ship_type_nuclear_submarine ship_type_stealth_attack_submarine ship_type_autonomous_swarm_submarine }
+	properties = {
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_sm"
+			quick_trigger_required_law = law_monarchy
+			quick_trigger_country_leader_female = no
+		}
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_im"
+			quick_trigger_required_law = law_monarchy
+			quick_trigger_country_leader_female = yes
+		}
+		{
+			type = ordinal_number
+			key = "NUM"
+		}
+	}
+}
+
+te_ship_names_austrian_submarines = {
+	name = "shipname_german_submarines_format"
+	selection_weight = 10
+	culture = south_german # REVIEWED 2026-12-23 (culture_merge_ref): cm_german sails under the German names, and a Pan-European navy keeps the general ones
+	allowed_ship_types = { ship_type_nuclear_submarine ship_type_stealth_attack_submarine ship_type_autonomous_swarm_submarine }
+	properties = {
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_sm"
+			quick_trigger_required_law = law_monarchy
+			quick_trigger_country_leader_female = no
+		}
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_im"
+			quick_trigger_required_law = law_monarchy
+			quick_trigger_country_leader_female = yes
+		}
+		{
+			type = ordinal_number
+			key = "NUM"
+		}
+	}
+}
+
+# ============================================================================
+# The German and Italian lists again, for the cultures a merge puts in the place
+# of the German and Italian ones: `culture` takes one name, so each needs its own.
+# ============================================================================
+
+te_ship_names_merged_german_cruisers = {
+	name = "shipname_default_format"
+	selection_weight = 10
+	culture = cm_german # REVIEWED 2026-12-23 (culture_merge_ref): a wider merge (Latin, Pan-European) keeps the general names
+	allowed_ship_types = { ship_type_pulsed_laser_escort ship_type_swarm_coordination_vessel ship_type_networked_air_defense_cruiser ship_type_expeditionary_sea_base ship_type_expeditionary_fast_transport ship_type_amphibious_assault_ship ship_type_marine_assault_ship ship_type_orbital_support_amphibious_mothership }
+	properties = {
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_sms"
+			quick_trigger_required_law = law_monarchy
+			quick_trigger_country_leader_female = no
+		}
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_ims"
+			quick_trigger_required_law = law_monarchy
+			quick_trigger_country_leader_female = yes
+		}
+		{
+			type = name_list
+			key = "SHIP_NAMESAKE"
+			name_list = {
+				sn_irene sn_prinzess_wilhelm sn_kaiserin_augusta sn_victoria_louise sn_hertha sn_freya
+				sn_vineta sn_hansa sn_schwalbe sn_sperber sn_bussard sn_falke
+				sn_seeadler sn_condor sn_cormoran sn_geier sn_gefion sn_fU_rst_bismarck
+				sn_prinz_heinrich sn_prinz_adalbert sn_friedrich_carl sn_roon sn_yorck sn_scharnhorst
+				sn_gneisenau sn_blU_cher sn_gazelle sn_niobe sn_nymphe sn_thetis
+				sn_ariadne sn_amazone sn_medusa sn_frauenlob sn_arcona sn_undine
+				sn_bremen sn_hamburg sn_berlin sn_lU_beck sn_mU_nchen sn_leipzig
+				sn_danzig sn_kO_nigsberg sn_nU_rnberg sn_stuttgart sn_stettin sn_dresden
+				sn_emden sn_kolberg sn_mainz sn_cO_ln sn_augsburg sn_magdeburg
+				sn_breslau sn_strassburg sn_stralsund sn_karlsruhe sn_rostock sn_graudenz
+			}
+		}
+	}
+}
+
+te_ship_names_merged_german_capital_ships = {
+	name = "shipname_default_format"
+	selection_weight = 10
+	culture = cm_german # REVIEWED 2026-12-23 (culture_merge_ref): a wider merge (Latin, Pan-European) keeps the general names
+	allowed_ship_types = { ship_type_arsenal_ship ship_type_hypersonic_missile_platform ship_type_stealth_battlecruiser ship_type_antimatter_battleship }
+	properties = {
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_sms"
+			quick_trigger_required_law = law_monarchy
+			quick_trigger_country_leader_female = no
+		}
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_ims"
+			quick_trigger_required_law = law_monarchy
+			quick_trigger_country_leader_female = yes
+		}
+		{
+			type = name_list
+			key = "SHIP_NAMESAKE"
+			name_list = {
+				sn_arminius sn_prinz_adalbert sn_friedrich_carl sn_kronprinz sn_kO_nig_wilhelm sn_hansa
+				sn_preussen sn_friedrich_der_grosse sn_grosser_kurfU_rst sn_kaiser sn_deutschland sn_sachsen
+				sn_bayern sn_wU_rttemberg sn_baden sn_oldenburg sn_brandenburg sn_kurfU_rst_friedrich_wilhelm
+				sn_weissenburg sn_wO_rth sn_kaiser_friedrich_iii sn_kaiser_wilhelm_ii sn_kaiser_wilhelm_der_grosse sn_kaiser_karl_der_grosse
+				sn_kaiser_barbarossa sn_wittelsbach sn_wettin sn_zA_hringen sn_schwaben sn_mecklenburg
+				sn_braunschweig sn_elsass sn_hessen sn_lothringen sn_hannover sn_pommern
+				sn_schlesien sn_schleswig_holstein sn_nassau sn_westfalen sn_rheinland sn_posen
+				sn_helgoland sn_ostfriesland sn_thU_ringen sn_kaiserin sn_prinzregent_luitpold sn_kO_nig_albert
+				sn_kO_nig sn_markgraf
+			}
+		}
+	}
+}
+
+te_ship_names_merged_italian_capital_ships = {
+	name = "shipname_default_format"
+	selection_weight = 10
+	culture = cm_italian # REVIEWED 2026-12-23 (culture_merge_ref): a wider merge (Latin, Pan-European) keeps the general names
+	allowed_ship_types = { ship_type_arsenal_ship ship_type_hypersonic_missile_platform ship_type_stealth_battlecruiser ship_type_antimatter_battleship }
+	properties = {
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_rn"
+			quick_trigger_forbidden_law = law_monarchy
+		}
+		{
+			type = name_list
+			key = "SHIP_NAMESAKE"
+			name_list = {
+				sn_formidabile sn_terribile sn_principe_di_carignano sn_messina sn_conte_verde sn_re_d_italia
+				sn_re_di_portogallo sn_regina_maria_pia sn_san_martino sn_castelfidardo sn_ancona sn_roma
+				sn_venezia sn_affondatore sn_principe_amedeo sn_palestro sn_duilio sn_enrico_dandolo
+				sn_italia sn_lepanto sn_ruggiero_di_lauria sn_francesco_morosini sn_andrea_doria sn_re_umberto
+				sn_sicilia sn_sardegna sn_ammiraglio_di_saint_bon sn_emanuele_filiberto sn_regina_margherita sn_benedetto_brin
+				sn_regina_elena sn_vittorio_emanuele sn_napoli sn_dante_alighieri sn_conte_di_cavour sn_giulio_cesare
+				sn_leonardo_da_vinci sn_francesco_caracciolo sn_cristoforo_colombo sn_marcantonio_colonna sn_littorio sn_vittorio_veneto
+				sn_impero
+			}
+		}
+	}
+}
+
+te_ship_names_merged_italian_cruisers = {
+	name = "shipname_default_format"
+	selection_weight = 10
+	culture = cm_italian # REVIEWED 2026-12-23 (culture_merge_ref): a wider merge (Latin, Pan-European) keeps the general names
+	allowed_ship_types = { ship_type_pulsed_laser_escort ship_type_swarm_coordination_vessel ship_type_networked_air_defense_cruiser ship_type_expeditionary_sea_base ship_type_expeditionary_fast_transport ship_type_amphibious_assault_ship ship_type_marine_assault_ship ship_type_orbital_support_amphibious_mothership }
+	properties = {
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_rn"
+			quick_trigger_forbidden_law = law_monarchy
+		}
+		{
+			type = name_list
+			key = "SHIP_NAMESAKE"
+			name_list = {
+				sn_vittorio_emanuele sn_san_michele sn_carlo_alberto sn_des_geneys sn_euridice sn_governolo
+				sn_costituzione sn_partenope sn_sirena sn_regina_isabella sn_urania sn_amalia
+				sn_cristina sn_tronto sn_indipendenza sn_tukery sn_stabia sn_principessa_clotilde
+				sn_garigliano sn_giovanni_bausan sn_etna sn_vesuvio sn_stromboli sn_ettore_fieramosca
+				sn_dogali sn_piemonte sn_umbria sn_lombardia sn_etruria sn_liguria
+				sn_elba sn_puglia sn_calabria sn_libia sn_quarto sn_nino_bixio
+				sn_marsala sn_campania sn_basilicata sn_pietro_micca sn_tripoli sn_goito
+				sn_monzambano sn_montebello sn_confienza sn_folgore sn_saetta sn_minerva
+				sn_iride sn_aretusa sn_caprera sn_calatafimi sn_agordat sn_coatit
+				sn_aquila sn_sparviero sn_nibbio sn_falco sn_taranto sn_bari
+			}
+		}
+	}
+}
+
+te_ship_names_merged_italian_destroyers = {
+	name = "shipname_default_format"
+	selection_weight = 10
+	culture = cm_italian # REVIEWED 2026-12-23 (culture_merge_ref): a wider merge (Latin, Pan-European) keeps the general names
+	allowed_ship_types = { ship_type_asw_destroyer ship_type_guided_missile_ship }
+	properties = {
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_rn"
+			quick_trigger_forbidden_law = law_monarchy
+		}
+		{
+			type = name_list
+			key = "SHIP_NAMESAKE"
+			name_list = {
+				sn_fulmine sn_lampo sn_freccia sn_dardo sn_strale sn_euro
+				sn_ostro sn_nembo sn_turbine sn_aquilone sn_borea sn_zeffiro
+				sn_espero sn_artigliere sn_bersagliere sn_corazziiere sn_garibaldino sn_granatiere
+				sn_lanciere sn_alpino sn_carabiniere sn_fuciliere sn_pontiere sn_ascaro
+				sn_impetuoso sn_impavido sn_insidioso sn_irrequieto sn_indomito sn_intrepido
+				sn_ardito sn_ardente sn_audace sn_animoso sn_rosolino_pilo sn_giuseppe_cesare_abba
+				sn_pilade_bronzetti sn_giuseppe_missori sn_antonio_mosto sn_ippolito_nievo sn_francesco_nullo sn_simone_schiaffino
+				sn_alessandro_poerio sn_cesare_rossarol sn_guglielmo_pepe sn_aquila sn_falco sn_nibbio
+				sn_sparviero sn_carlo_mirabello sn_carlo_alberto_racchia sn_augusto_riboty sn_giuseppe_la_masa sn_angelo_bassini
+				sn_agostino_bertani sn_benedetto_cairoli sn_giacinto_carini sn_nicola_fabrizi sn_giuseppe_la_farina sn_giacomo_medici
+			}
+		}
+	}
+}
+
+te_ship_names_merged_italian_carriers = {
+	name = "shipname_default_format"
+	selection_weight = 10
+	culture = cm_italian # REVIEWED 2026-12-23 (culture_merge_ref): a wider merge (Latin, Pan-European) keeps the general names
+	allowed_ship_types = { ship_type_fleet_carrier ship_type_nuclear_supercarrier }
+	properties = {
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_rn"
+			quick_trigger_forbidden_law = law_monarchy
+		}
+		{
+			type = name_list
+			key = "SHIP_NAMESAKE"
+			name_list = {
+				sn_aquila sn_sparviero sn_falco sn_giuseppe_garibaldi sn_conte_di_cavour sn_trieste
+				sn_andrea_doria sn_cristoforo_colombo sn_italia sn_vittorio_veneto sn_te_amerigo_vespucci
+			}
+		}
+	}
+}
+
+te_ship_names_merged_german_carriers = {
+	name = "shipname_default_format"
+	selection_weight = 10
+	culture = cm_german # REVIEWED 2026-12-23 (culture_merge_ref): a wider merge (Latin, Pan-European) keeps the general names
+	allowed_ship_types = { ship_type_fleet_carrier ship_type_nuclear_supercarrier }
+	properties = {
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_sms"
+			quick_trigger_required_law = law_monarchy
+			quick_trigger_country_leader_female = no
+		}
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_ims"
+			quick_trigger_required_law = law_monarchy
+			quick_trigger_country_leader_female = yes
+		}
+		{
+			type = name_list
+			key = "SHIP_NAMESAKE"
+			name_list = {
+				sn_te_graf_zeppelin sn_deutschland sn_europa sn_te_seydlitz sn_hansa sn_te_weser
+				sn_te_jade sn_te_elbe sn_te_potsdam sn_gneisenau sn_scharnhorst sn_blU_cher
+				sn_te_bismarck sn_te_germania
+			}
+		}
+	}
+}
+
+te_ship_names_merged_italian_submarines = {
+	name = "shipname_default_format"
+	selection_weight = 10
+	culture = cm_italian # REVIEWED 2026-12-23 (culture_merge_ref): a wider merge (Latin, Pan-European) keeps the general names
+	allowed_ship_types = { ship_type_nuclear_submarine ship_type_stealth_attack_submarine }
+	properties = {
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_rn"
+			quick_trigger_forbidden_law = law_monarchy
+		}
+		{
+			type = name_list
+			key = "SHIP_NAMESAKE"
+			name_list = {
+				sn_delfino sn_te_tricheco sn_te_squalo sn_te_narvalo sn_te_foca sn_te_otaria
+				sn_medusa sn_te_argonauta sn_te_salpa sn_te_jalea sn_te_velella sn_te_marlin
+				sn_te_barbarigo sn_te_morosini sn_te_mocenigo sn_te_dandolo
+			}
+		}
+	}
+}
+
+te_ship_names_merged_german_submarines = {
+	name = "shipname_german_submarines_format"
+	selection_weight = 10
+	culture = cm_german # REVIEWED 2026-12-23 (culture_merge_ref): a wider merge (Latin, Pan-European) keeps the general names
+	allowed_ship_types = { ship_type_nuclear_submarine ship_type_stealth_attack_submarine ship_type_autonomous_swarm_submarine }
+	properties = {
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_sm"
+			quick_trigger_required_law = law_monarchy
+			quick_trigger_country_leader_female = no
+		}
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_im"
+			quick_trigger_required_law = law_monarchy
+			quick_trigger_country_leader_female = yes
+		}
+		{
+			type = ordinal_number
+			key = "NUM"
+		}
+	}
+}
