@@ -1136,7 +1136,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_construction_sector"
 				add_ownership = {
-					country = { country = "c:GBR" levels = 5 }
+					country = { country = "c:GBR" levels = 6 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_steel_frame_buildings" "pm_no_construction_automation" "pm_construction_no_effect" "pm_maintenance" }
@@ -1208,7 +1208,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_railway"
 				add_ownership = {
-					country = { country = "c:GBR" levels = 2 }
+					country = { country = "c:GBR" levels = 3 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_electric_trains" "pm_no_passenger_trains" "pm_maintenance_graded_light" }
@@ -2333,7 +2333,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_sugar_plantation"
 				add_ownership = {
-					building = { type = "building_manor_house" country = "c:GBR" levels = 3 region = "STATE_KENYA" }
+					building = { type = "building_manor_house" country = "c:GBR" levels = 4 region = "STATE_KENYA" }
 				}
 				reserves = 1
 				activate_production_methods = { "automatic_irrigation_building_sugar_plantation" "centrifugal_machine_sugar" "default_labour" "pm_road_carts" "pm_hand_harvesting" "pm_no_carbon_capture_refinement_building_sugar_plantation" }
@@ -3400,6 +3400,14 @@ BUILDINGS = {
 	}
 	s:STATE_RIFT_VALLEY = {
 		region_state:GBR = {
+			create_building = {
+				building = "building_coal_mine"
+				add_ownership = {
+					building = { type = "building_financial_district" country = "c:GBR" levels = 1 region = "STATE_HOME_COUNTIES" }
+				}
+				reserves = 1
+				activate_production_methods = { "pm_condensing_engine_pump_building_coal_mine" "pm_dynamite_building_coal_mine" "pm_no_steam_automation" "pm_road_carts" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_coal_mine" "pm_carbon_capture_na_steam_automation_building_coal_mine" }
+			}
 			create_building = {
 				building = "building_sugar_plantation"
 				add_ownership = {

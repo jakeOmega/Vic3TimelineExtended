@@ -144,6 +144,9 @@ GLOBAL = {
 	set_global_variable = suez_canal_complete
 	set_global_variable = panama_canal_complete
 	set_global_variable = ch_we_greek_games
+	# The main mod would place the landmarks of 1836 under their owners of 1836; te_late_start_place_monuments does it instead
+	set_global_variable = gm_landmarks_seeded
+	set_global_variable = gm_landmarks_seeded_2
 	# The Red Scare waits for this, which only researching the technology in play would set
 	set_global_variable = labour_movement_researched
 	every_country = {

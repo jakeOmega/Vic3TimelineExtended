@@ -2781,7 +2781,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:JAP" levels = 2 region = "STATE_KANTO" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_baking_powder" "pm_disabled_canning" "pm_disabled_distillery" "pm_manual_dough_processing" "pm_maintenance" "pm_carbon_capture_na_canning" }
+				activate_production_methods = { "pm_baking_powder" "pm_disabled_canning" "pm_patent_stills" "pm_manual_dough_processing" "pm_maintenance" "pm_carbon_capture_na_canning" }
 			}
 			create_building = {
 				building = "building_furniture_manufactory"
@@ -4248,7 +4248,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:JAP" levels = 1 region = "STATE_KANTO" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_baking_powder" "pm_disabled_canning" "pm_disabled_distillery" "pm_manual_dough_processing" "pm_maintenance" "pm_carbon_capture_na_canning" }
+				activate_production_methods = { "pm_baking_powder" "pm_disabled_canning" "pm_patent_stills" "pm_manual_dough_processing" "pm_maintenance" "pm_carbon_capture_na_canning" }
 			}
 			create_building = {
 				building = "building_iron_mine"
@@ -7932,7 +7932,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:JAP" levels = 2 region = "STATE_KANTO" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_baking_powder" "pm_disabled_canning" "pm_patent_stills" "pm_manual_dough_processing" "pm_maintenance" "pm_carbon_capture_na_canning" }
+				activate_production_methods = { "pm_baking_powder" "pm_disabled_canning" "pm_disabled_distillery" "pm_manual_dough_processing" "pm_maintenance" "pm_carbon_capture_na_canning" }
 			}
 			create_building = {
 				building = "building_furniture_manufactory"

@@ -82,6 +82,11 @@ big ships and flagships, and `data/ship_designs.csv` holds the design each type 
 [docs/people_method.md](docs/people_method.md) has the rules. Run `build_economy.py` after a change to `data/forces/`, because arms factories are sized to the armies.
 `tools/read_fleets.py` lists each country's ships and designs in a save, to see what the AI did with them.
 
+## Culture and famous people
+
+`data/culture/` holds the luminaries, past world events, specialties, monuments and trophies, and `tools/build_culture.py`
+turns them into script. [docs/culture_method.md](docs/culture_method.md) has the rules.
+
 ## Written by hand
 
 - `common/history/extra_history.txt`, and the relations, treaties and power blocs in `common/history/`.
@@ -103,6 +108,8 @@ big ships and flagships, and `data/ship_designs.csv` holds the design each type 
 - `common/journal_entries/te_late_start_retired_entries.txt` and the flags at the end of `extra_history.txt` close
   vanilla's journal entries about events that were over by 1946. [docs/vanilla_content.md](docs/vanilla_content.md)
   explains the inventory they follow.
+- `common/scripted_effects/te_late_start_culture.txt` and `common/on_actions/zz_te_late_start_culture_on_actions.txt`: how
+  the culture tables are laid down, the Nobel Prize, the Games of 1948 and the Cup of 1950.
 - `common/history/buildings/te_late_start_landmarks.txt`: the canals and landmarks standing in 1946.
 - The `zz_te_late_start_retired_events.txt` files in `events/` and its folders, the closed pools at the end of the
   on_actions file and more flags do the same for 116 of vanilla's 2,407 events, from

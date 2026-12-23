@@ -1,0 +1,69 @@
+tag,state,first,last,job,since,born,female,culture,religion,ideology,traits,laureate,note
+USA,NEW_JERSEY,Albert,Einstein,physicist,1905-11,1879.3.14,,ashkenazi,jewish,pacifist,erudite;direct,1921,Princeton since 1933
+USA,CALIFORNIA,J. Robert,Oppenheimer,physicist,1939-07,1904.4.22,,ashkenazi,jewish,humanitarian,erudite;charismatic,,Left Los Alamos in October 1945 for California
+USA,ILLINOIS,Enrico,Fermi,physicist,1934-05,1901.9.29,,north_italian,catholic,moderate,erudite;meticulous,1938,Back at Chicago from Los Alamos
+USA,NEW_JERSEY,John,von Neumann,mathematician,1928-08,1903.12.28,,ashkenazi,catholic,jingoist_leader,erudite;innovative,,"Princeton; pressed for a hard line on the Soviet Union, so jingoist"
+USA,CALIFORNIA,Linus,Pauling,chemist,1931-04,1901.2.28,,yankee,protestant,pacifist,erudite;innovative,,Pasadena; won only in 1954
+USA,MISSISSIPPI,William,Faulkner,novelist,1929-10,1897.9.25,,dixie,protestant,moderate,literary;reserved,,Won only in 1949
+USA,CALIFORNIA,Thomas,Mann,novelist,1901-10,1875.6.6,,north_german,protestant,humanitarian,literary;imposing,1929,In Pacific Palisades since 1942; American citizen since 1944
+USA,CALIFORNIA,Igor,Stravinsky,composer,1910-06,1882.6.17,,russian,orthodox,moderate,innovative;meticulous,,Hollywood; American citizen since December 1945
+USA,CALIFORNIA,Walt,Disney,filmmaker,1928-11,1901.12.5,,yankee,protestant,market_liberal,innovative;ambitious,,Counted as a filmmaker
+USA,CALIFORNIA,Humphrey,Bogart,film_star,1941-10,1899.12.25,,yankee,protestant,liberal_leader,direct;reserved,,Known from The Maltese Falcon
+USA,NEW_YORK,Louis,Armstrong,singer,1926-02,1901.8.4,,afro_american,catholic,moderate,charismatic;innovative,,"New York (Queens) since 1943; singers are the only musicians among the stars"
+USA,MICHIGAN,Joe,Louis,athlete,1937-06,1914.5.13,,afro_american,protestant,moderate,honorable;reserved,,"World heavyweight champion since June 1937, so the mod retires Louis in June 1947"
+USA,VIRGINIA,Richard E.,Byrd,explorer,1929-11,1888.10.25,,dixie,protestant,moderate,explorer;ambitious,,"Flew over the South Pole in November 1929; Operation Highjump sailed in 1946"
+GBR,HOME_COUNTIES,Alexander,Fleming,physician,1929-06,1881.8.6,,scottish,protestant,moderate,erudite;reserved,1945,
+GBR,EAST_ANGLIA,Paul,Dirac,physicist,1928-02,1902.8.8,,british,atheist,moderate,erudite;reserved,1933,Cambridge
+GBR,HOME_COUNTIES,Alan,Turing,mathematician,1937-01,1912.6.23,,british,atheist,moderate,erudite;innovative,,At the National Physical Laboratory; the wartime work was secret
+GBR,MIDLANDS,Dorothy,Hodgkin,chemist,1940-06,1910.5.12,yes,british,protestant,pacifist,erudite;persistent,,Oxford; won only in 1964
+GBR,MIDLANDS,Frank,Whittle,engineer,1941-05,1907.6.1,,british,protestant,state_socialist,engineer;persistent,,First British jet flight in May 1941
+GBR,HOME_COUNTIES,George,Orwell,novelist,1937-03,1903.6.25,,british,protestant,humanitarian,literary;direct,,Animal Farm came out in August 1945; democratic socialist
+GBR,HOME_COUNTIES,T. S.,Eliot,poet,1922-10,1888.9.26,,british,protestant,traditionalist,literary;meticulous,,British subject since 1927; won only in 1948
+GBR,EAST_ANGLIA,Benjamin,Britten,composer,1937-08,1913.11.22,,british,protestant,pacifist,innovative;reserved,,Peter Grimes opened in June 1945
+GBR,HOME_COUNTIES,Henry,Moore,sculptor,1931-04,1898.7.30,,british,protestant,moderate,innovative;persistent,,Much Hadham
+GBR,HOME_COUNTIES,Laurence,Olivier,film_star,1939-04,1907.5.22,,british,protestant,moderate,charismatic;ambitious,,
+GBR,HOME_COUNTIES,Vera,Lynn,singer,1939-09,1917.3.20,yes,british,protestant,moderate,charismatic;tactful,,
+FRA,ILE_DE_FRANCE,Irène,Joliot-Curie,chemist,1934-02,1897.9.12,yes,french,atheist,feminist,erudite;persistent,1935,Shared the prize; one of the couple stands for both
+FRA,ILE_DE_FRANCE,Louis,de Broglie,physicist,1924-11,1892.8.15,,french,catholic,moderate,erudite;reserved,1929,
+FRA,ILE_DE_FRANCE,Pablo,Picasso,painter,1907-07,1881.10.25,,spanish,atheist,communist_leader,innovative;arrogant,,Paris; joined the Communists in October 1944
+FRA,PROVENCE,Henri,Matisse,painter,1905-10,1869.12.31,,french,catholic,moderate,innovative;persistent,,Vence
+FRA,ILE_DE_FRANCE,Albert,Camus,novelist,1940-01,1913.11.7,,french,atheist,humanitarian,literary;direct,,The Stranger was 1942 and Combat 1944; dated early so that the 1948 prize may consider Camus
+FRA,ILE_DE_FRANCE,Jean-Paul,Sartre,playwright,1938-04,1905.6.21,,french,atheist,radical,literary;direct,,
+FRA,ILE_DE_FRANCE,Édith,Piaf,singer,1935-10,1915.12.19,yes,french,catholic,moderate,charismatic;romantic,,
+RUS,MOSCOW,Pyotr,Kapitsa,physicist,1934-04,1894.7.9,,russian,atheist,moderate,erudite;direct,,Won only in 1978
+RUS,MOSCOW,Igor,Kurchatov,physicist,1935-04,1903.1.12,,russian,atheist,communist_leader,erudite;persistent,,Leads the bomb project
+RUS,MOSCOW,Andrey,Kolmogorov,mathematician,1933-04,1903.4.25,,russian,atheist,moderate,erudite;innovative,,
+RUS,MOSCOW,Sergei,Korolev,engineer,1933-08,1907.1.12,,ukrainian,atheist,moderate,engineer;ambitious,,First Soviet liquid-fuel rocket in August 1933; in Germany studying the V-2 at the turn of the year
+RUS,MOSCOW,Dmitri,Shostakovich,composer,1926-05,1906.9.25,,russian,atheist,moderate,innovative;cautious,,
+RUS,MOSCOW,Sergei,Eisenstein,filmmaker,1925-12,1898.1.22,,ashkenazi,atheist,communist_leader,innovative;ambitious,,"Born in Riga; the film industry was back from Alma-Ata"
+RUS,INGRIA,Anna,Akhmatova,poet,1912-03,1889.6.23,yes,russian,orthodox,moderate,literary;persistent,,Leningrad; denounced in August 1946
+RUS,MOSCOW,Lyubov,Orlova,film_star,1934-12,1902.2.11,yes,russian,atheist,communist_leader,charismatic;ambitious,,
+RUS,MOSCOW,Mikhail,Gromov,aviator,1937-07,1899.2.24,,russian,atheist,communist_leader,brave;persistent,,Flew from Moscow over the Pole to California in July 1937
+GUK,HANNOVER,Max,Planck,physicist,1900-12,1858.4.23,,north_german,protestant,moderate,erudite;honorable,1918,Göttingen
+GUK,HANNOVER,Werner,Heisenberg,physicist,1925-09,1901.12.5,,south_german,protestant,moderate,erudite;ambitious,1932,"Interned at Farm Hall in England until January 3, 1946, then Göttingen"
+DEN,ZEALAND,Niels,Bohr,physicist,1913-07,1885.10.7,,danish,protestant,humanitarian,erudite;tactful,1922,Back in Copenhagen since August 1945
+SWE,SVEALAND,Lise,Meitner,physicist,1939-02,1878.11.7,yes,south_german,protestant,pacifist,erudite;honorable,,Stockholm since 1938
+SWI,WEST_SWITZERLAND,Auguste,Piccard,explorer,1931-05,1884.1.28,,french,protestant,moderate,explorer;innovative,,Stratosphere by balloon in May 1931; the bathyscaphe was being built. French speakers of Switzerland are French in the game
+SWI,EAST_SWITZERLAND,Hermann,Hesse,novelist,1919-06,1877.7.2,,alemannic,protestant,pacifist,literary;reserved,,"Montagnola, in the Ticino; won only in November 1946"
+IRE,LEINSTER,Erwin,Schrödinger,physicist,1926-03,1887.8.12,,south_german,catholic,moderate,erudite;romantic,1933,Dublin since 1939
+ITA,LAZIO,Roberto,Rossellini,filmmaker,1941-10,1906.5.8,,south_italian,catholic,moderate,innovative;hedonist,,"Rome, Open City came out in September 1945"
+ITA,LOMBARDY,Fausto,Coppi,athlete,1940-06,1919.9.15,,north_italian,catholic,moderate,persistent;reserved,,Won the Giro in June 1940
+HND,MYSORE,C. V.,Raman,physicist,1928-02,1888.11.7,,tamil,hindu,moderate,erudite;arrogant,1930,Bangalore
+HND,BOMBAY,K. L.,Saigal,singer,1935-10,1904.4.11,,panjabi,hindu,moderate,charismatic;hedonist,,Bombay
+CHI,YUNNAN,Luogeng,Hua,mathematician,1940-02,1910.11.12,,han,confucian,moderate,erudite;persistent,,Kunming
+CHI,BEIJING,Baishi,Qi,painter,1917-06,1864.1.1,,han,confucian,traditionalist,aesthete;persistent,,Peiping
+CHI,SUZHOU,Lanfang,Mei,singer,1919-05,1894.10.22,,han,confucian,moderate,charismatic;honorable,,Shanghai; an opera singer among the stars
+JAP,KYOTO,Hideki,Yukawa,physicist,1935-02,1907.1.23,,japanese,mahayana,moderate,erudite;reserved,,Won only in 1949
+JAP,KANTO,Akira,Kurosawa,filmmaker,1943-03,1910.3.23,,japanese,mahayana,humanitarian,innovative;meticulous,,
+CHL,SANTIAGO,Gabriela,Mistral,poet,1922-06,1889.4.7,yes,chilean,catholic,humanitarian,literary;reserved,1945,Consul in Brazil at the time; counted at home
+MEX,MEXICO,Diego,Rivera,painter,1923-06,1886.12.8,,mexican,atheist,communist_leader,innovative;hedonist,,
+ARG,BUENOS_AIRES,Jorge Luis,Borges,novelist,1941-12,1899.8.24,,platinean,catholic,liberal_leader,literary;erudite,,The Garden of Forking Paths
+ARG,BUENOS_AIRES,Bernardo,Houssay,physician,1930-06,1887.4.10,,platinean,catholic,liberal_leader,erudite;persistent,,Won only in 1947
+BRZ,RIO_DE_JANEIRO,Heitor,Villa-Lobos,composer,1922-02,1887.3.5,,brazilian,catholic,moderate,innovative;charismatic,,
+BRZ,SAO_PAULO,Leônidas,da Silva,athlete,1938-06,1913.9.6,,afro_brazilian,catholic,moderate,charismatic;persistent,,Top scorer of the 1938 World Cup
+EGY,LOWER_EGYPT,Umm,Kulthum,singer,1928-06,1898.12.31,yes,misri,sunni,moderate,charismatic;honorable,,Birth date disputed (1898 to 1904)
+CAN,QUEBEC,Maurice,Richard,athlete,1945-03,1921.8.4,,franco_canadian,catholic,moderate,direct;persistent,,Fifty goals in fifty games
+FIN,UUSIMAA,Jean,Sibelius,composer,1899-11,1865.12.8,,finnish,protestant,moderate,reserved;innovative,,Järvenpää
+NOR,EASTERN_NORWAY,Sigrid,Undset,novelist,1920-10,1882.5.20,yes,norwegian,catholic,moderate,literary;pious,1928,Back in Lillehammer since 1945
+HUN,CENTRAL_HUNGARY,Albert,Szent-Györgyi,biologist,1931-06,1893.9.16,,hungarian,protestant,humanitarian,erudite;brave,1937,Budapest
+YUG,WESTERN_SERBIA,Ivo,Andrić,novelist,1945-03,1892.10.9,,croat,catholic,moderate,literary;reserved,,The Bridge on the Drina; won only in 1961
