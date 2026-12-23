@@ -30,6 +30,9 @@ The rules for the owner, claim, country and subject tables in `data/`. Jake appr
 6. **Incorporated or not:** a state is incorporated where its people had the rights and administration of the homeland, and
    otherwise takes a `*`. League mandates, protectorates run directly, occupied land and colonies are unincorporated.
    French Algeria's three departments are incorporated.
+   A homeland's own territory counts as incorporated when national law made it part of the nation and its people full
+   citizens, even without a vote for the legislature: Alaska, Hawaii, Yukon, and the national territories of Argentina,
+   Brazil and Mexico. Canada's Northwest Territories, run from Ottawa by an appointed council, are unincorporated.
 7. **A condominium** goes to the partner that did most of the governing. If they shared it evenly, as in the New Hebrides,
    pick one. The other partner gets a claim, whether or not it disputed anything, and the note says it was ruled jointly.
 8. **Subject or independent:** a country is a subject when a treaty or an occupation gave the overlord formal control of its
