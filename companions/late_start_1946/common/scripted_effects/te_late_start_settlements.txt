@@ -27,6 +27,7 @@ te_late_start_unrest_in_the_north = {
 # Any scope: British India becomes India and Pakistan. The game's Punjab is Pakistan's half of the province but for
 # Amritsar (xCEAF5E), so Pakistan takes the state and hands that province back. STATE_HILL_PUNJAB, STATE_WEST_BENGAL and
 # STATE_ASSAM are all on India's side of the 1947 line, and STATE_EAST_BENGAL, with Sylhet, on Pakistan's.
+# Kalat, most of STATE_BALUCHISTAN, held out until March 1948; Gwadar stays Oman's.
 te_late_start_partition_india = {
 	c:HND ?= {
 		if = {
@@ -42,6 +43,8 @@ te_late_start_partition_india = {
 			state = s:STATE_SINDH.region_state:HND
 			state = s:STATE_PUNJAB.region_state:HND
 			state = s:STATE_PASHTUNISTAN.region_state:HND
+			state = s:STATE_QUETTA.region_state:HND
+			state = s:STATE_BALUCHISTAN.region_state:HND
 			state = s:STATE_EAST_BENGAL.region_state:HND
 			on_created = {
 				set_country_type = recognized
