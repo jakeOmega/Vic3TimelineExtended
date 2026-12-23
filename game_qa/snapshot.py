@@ -4,8 +4,9 @@ Layout under the backup root:
 
     store/<sha256[:2]>/<sha256>     one copy of each distinct file content, shared by every snapshot
     snapshots/<id>/manifest.json    the files taken (size, mtime, hash), the listing of the folders, the size
-                                    and mtime of everything listed in `save games/` (`save_stats`), and the
-                                    folders directly in `logs/` (`log_folders`)
+                                    and mtime of everything listed in `save games/` (`save_stats`), the
+                                    folders directly in `logs/` (`log_folders`), and the logs that could not
+                                    be read (`unread`)
     snapshots/<id>/journal.jsonl    what the run did: armed, playset, playset_written, started, watching,
                                     watch_resumed, heartbeat, look_failed, other_game, game_exited,
                                     playset_restored, restored, held
@@ -20,6 +21,7 @@ added to here, so every snapshot stays restorable on its own while others are pr
 from __future__ import annotations
 
 import contextlib
+import errno
 import fnmatch
 import hashlib
 import json
@@ -29,7 +31,7 @@ import shutil
 import stat
 import tempfile
 from collections.abc import Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path, PurePosixPath
 
@@ -98,6 +100,11 @@ class Snapshot:
     # Every folder directly in logs/ when taken ("logs/<name>"); None for a manifest written before they were
     # recorded (#1758), or one whose record does not read.
     log_folders: frozenset[str] | None = None
+    # (st_size, st_mtime_ns) of each `logs/` file that could not be read when taken, so no copy of it exists: on a PC
+    # whose OneDrive app is not running, a log kept only in OneDrive's cloud answers a read with EIO (Jake's laptop,
+    # 2026-12-23: 74 old conflict copies from other PCs). Such a file is in `listing` and not in `files`. Any other
+    # file that cannot be read stops `take`.
+    unread: dict[str, tuple[int, int]] = field(default_factory=dict)
 
 
 # --- small helpers ---------------------------------------------------------------------------
@@ -211,6 +218,13 @@ def listed_spelling(rel: str, scan: dict[str, os.stat_result]) -> str:
     return next((listed for listed in sorted(scan) if listed.lower() == lower), rel)
 
 
+def cannot_be_read(rel: str, error: OSError) -> bool:
+    """Whether `error`, from reading `rel`, is one the snapshot goes on past: an EIO on a file in logs/, which is how
+    WSL answers for a file kept only in OneDrive's cloud while OneDrive is not running (`Snapshot.unread`). A save or
+    a settings file is never passed over: without a copy the run could cost the owner it."""
+    return error.errno == errno.EIO and rel.startswith(LOG_FOLDER + "/")
+
+
 def _check_backup_root(user_data: Path, backup_root: Path) -> None:
     if not backup_root.parent.is_dir():
         raise BackupRootError(f"the folder that should hold the backups does not exist: {backup_root.parent}")
@@ -280,7 +294,8 @@ def _ordered_id(taken: datetime, previous: Sequence[Snapshot]) -> tuple[str, int
 
 
 def _write_manifest(folder: Path, taken: datetime, files: dict[str, Entry], listing: frozenset[str],
-                    save_stats: dict[str, tuple[int, int]], log_folders: frozenset[str]) -> None:
+                    save_stats: dict[str, tuple[int, int]], log_folders: frozenset[str],
+                    unread: dict[str, tuple[int, int]]) -> None:
     manifest = {
         "version": MANIFEST_VERSION,
         "created": taken.strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -295,6 +310,8 @@ def _write_manifest(folder: Path, taken: datetime, files: dict[str, Entry], list
         },
         # Another such key (#1758).
         "log_folders": sorted(log_folders),
+        # And another: the logs with no copy here, as `save_stats` gives the saves.
+        "unread": {name: {"size": size, "mtime_ns": mtime_ns} for name, (size, mtime_ns) in sorted(unread.items())},
     }
     temp = folder / (MANIFEST_NAME + ".tmp")
     with open(temp, "w", encoding="utf-8") as handle:
@@ -322,6 +339,8 @@ def take(
 
     Only regular files are copied. `listing` also names symlinks and other non-directories. `save_stats` gives
     the size and mtime_ns of every `listing` name in `save games/`, as the scan's lstat saw it (a link's own).
+    A log that answers with EIO is left out of `files` and named in `unread` (`cannot_be_read`); any other file
+    that cannot be read raises.
 
     A file whose size and mtime_ns both match the previous snapshot's entry, and whose content is
     still in the store, keeps that entry's hash without being read. Every other file is hashed.
@@ -384,15 +403,21 @@ def take(
     backup_root.mkdir(exist_ok=True)
     store.mkdir(exist_ok=True)
     snapshots.mkdir(exist_ok=True)
-    for rel in to_read:
-        files[rel] = _store_file(user_data / rel, store)
+    unread: dict[str, tuple[int, int]] = {}
+    for rel, st in to_read.items():
+        try:
+            files[rel] = _store_file(user_data / rel, store)
+        except OSError as error:
+            if not cannot_be_read(rel, error):
+                raise
+            unread[rel] = (st.st_size, st.st_mtime_ns)
     files = {rel: files[rel] for rel in sorted(files)}
 
     taken = _utc(now) if now is not None else _drive_clock(snapshots)
     base_id, first_number = _ordered_id(taken, previous)
     snapshot_id, folder = _new_snapshot_dir(snapshots, base_id, first_number)
     try:
-        _write_manifest(folder, taken, files, listing, save_stats, log_folders)
+        _write_manifest(folder, taken, files, listing, save_stats, log_folders, unread)
     except BaseException:
         # Clear our own unfinished folder. rmdir cannot remove one that holds a manifest, so
         # a snapshot that was committed before the failure is never deleted by the run that made it.
@@ -402,7 +427,7 @@ def take(
             folder.rmdir()
         raise
     return Snapshot(id=snapshot_id, dir=folder, files=files, listing=listing, save_stats=save_stats,
-                    log_folders=log_folders)
+                    log_folders=log_folders, unread=unread)
 
 
 def _int(value) -> bool:
@@ -445,6 +470,21 @@ def _read_log_folders(raw) -> frozenset[str] | None:
     return frozenset(names)
 
 
+def _read_unread(raw, listing: frozenset[str]) -> dict[str, tuple[int, int]]:
+    """The manifest's `unread`: empty when there is none (a manifest written before it was recorded) or it does not
+    read, that is not a mapping of listed `logs/` names to whole-number sizes and times. Never a reason to refuse
+    the rest."""
+    if not isinstance(raw, dict):
+        return {}
+    found = {}
+    for name, value in raw.items():
+        if name not in listing or not name.startswith(LOG_FOLDER + "/") or not isinstance(value, dict) \
+                or not _int(value.get("size")) or not _int(value.get("mtime_ns")):
+            return {}
+        found[name] = (value["size"], value["mtime_ns"])
+    return found
+
+
 def load(snapshot_dir: Path) -> Snapshot:
     """Read a finished snapshot. FileNotFoundError if it has no manifest, ValueError if it is unreadable.
 
@@ -467,7 +507,8 @@ def load(snapshot_dir: Path) -> Snapshot:
         raise ValueError(f"unreadable manifest in {snapshot_dir}: {error!r}") from error
     save_stats = _read_save_stats(manifest.get("save_stats"), listing)
     return Snapshot(id=snapshot_dir.name, dir=snapshot_dir, files=files, listing=listing, save_stats=save_stats,
-                    log_folders=_read_log_folders(manifest.get("log_folders")))
+                    log_folders=_read_log_folders(manifest.get("log_folders")),
+                    unread=_read_unread(manifest.get("unread"), listing))
 
 
 def all_snapshots(backup_root: Path) -> list[Snapshot]:

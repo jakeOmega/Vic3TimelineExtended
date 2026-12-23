@@ -6,10 +6,12 @@ played by the test itself: it edits files between `run_started` and `finish`.
 """
 
 import dataclasses
+import errno
 import hashlib
 import json
 import math
 import os
+import shutil
 import tempfile
 import time
 import unittest
@@ -469,6 +471,54 @@ class LeftBehindTests(RestoreTestCase):
         finish(snap)
         snap.log_folders = None                         # a manifest from before #1758
         self.assertEqual(restore.restore(snap, self.user, other_game_running=False).left_behind, [])
+
+
+class UnreadLogTests(RestoreTestCase):
+    """A log the snapshot could not read (`Snapshot.unread`) has no copy: the restore neither removes it nor stops
+    on it, and names it when the run changed it."""
+
+    REL = "logs/gui-pickle-12.log"
+
+    def unread_run(self) -> snapshot.Snapshot:
+        (self.user / "logs").mkdir(exist_ok=True)
+        (self.user / self.REL).write_text("old", encoding="utf-8")
+        snap = self.run_started()
+        st = os.lstat(self.user / self.REL)
+        del snap.files[self.REL]
+        snap.unread = {self.REL: (st.st_size, st.st_mtime_ns)}
+        finish(snap)
+        return snap
+
+    def test_one_that_still_cannot_be_read_is_left_alone(self):
+        snap = self.unread_run()
+        real = shutil.copy2
+
+        def copy2(source, target):
+            if str(source).endswith("gui-pickle-12.log"):
+                Path(target).write_bytes(b"")
+                raise OSError(errno.EIO, "Input/output error")
+            return real(source, target)
+
+        with mock.patch.object(restore.shutil, "copy2", side_effect=copy2):
+            out = restore.restore(snap, self.user, other_game_running=False)
+        self.assertEqual((out.held, out.not_put_back), (False, []))
+        self.assertNotIn(self.REL, out.removed)
+        self.assertEqual((self.user / self.REL).read_text("utf-8"), "old")
+        self.assertFalse((snap.dir / restore.RUN_LOGS_NAME / "gui-pickle-12.log").exists())
+
+    def test_one_the_run_changed_is_named(self):
+        snap = self.unread_run()
+        (self.user / self.REL).write_text("the run's", encoding="utf-8")
+        out = restore.restore(snap, self.user, other_game_running=False)
+        self.assertEqual((out.held, out.not_put_back), (False, [self.REL]))
+        self.assertEqual(snapshot.journal(snap)[-1]["not_put_back"], [self.REL])
+
+    def test_an_unreadable_log_the_snapshot_did_read_still_raises(self):
+        snap = self.unread_run()
+        snap.unread = {}
+        with mock.patch.object(restore.shutil, "copy2", side_effect=OSError(errno.EIO, "Input/output error")), \
+                self.assertRaises(OSError):
+            restore.restore(snap, self.user, other_game_running=False)
 
 
 class TickTaskTimingsTests(RestoreTestCase):

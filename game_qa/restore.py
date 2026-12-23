@@ -114,6 +114,9 @@ class Outcome:
     # since the restore removes no folder. Empty when there are none, when logs/ was left alone, and for a snapshot
     # that named no folders (taken before they were recorded).
     left_behind: list[str] = field(default_factory=list)
+    # Logs the snapshot could not read (`Snapshot.unread`), so has no copy of, that the run changed or removed: they
+    # cannot be put back. Empty when there are none, and when logs/ was left alone.
+    not_put_back: list[str] = field(default_factory=list)
 
 
 # A file's size and mtime_ns as compare saw them, or None if it was absent.
@@ -458,7 +461,8 @@ def _copy_logs_out(snap: Snapshot, user_data: Path, run_logs_dir: Path) -> None:
     """Copy every live `logs/*` file to `run_logs_dir`, which is made only if there is something to copy.
 
     A log that is already there is copied again, except when the live file is by now the snapshot's own
-    version (a restore that ran before put the owner's log back): that copy is the run's and stays.
+    version (a restore that ran before put the owner's log back): that copy is the run's and stays. One the
+    snapshot could not read (`Snapshot.unread`) and that still cannot be read is the owner's, not the run's: skipped.
     """
     try:
         entries = sorted(os.scandir(user_data / "logs"), key=lambda entry: entry.name)
@@ -473,7 +477,14 @@ def _copy_logs_out(snap: Snapshot, user_data: Path, run_logs_dir: Path) -> None:
             if owners is not None and _sha256(Path(entry.path)) == owners.sha256:
                 continue
         run_logs_dir.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(entry.path, target)
+        rel = f"logs/{entry.name}"
+        try:
+            shutil.copy2(entry.path, target)
+        except OSError as error:
+            if rel not in snap.unread or not snapshot.cannot_be_read(rel, error):
+                raise
+            with contextlib.suppress(FileNotFoundError):    # the copy it began
+                os.unlink(target)
 
 
 def _stage(source: Path, entry: Entry, target: Path) -> Path:
@@ -673,7 +684,8 @@ def restore(
     program holds open stops the restore with everything else back: `_put_back`); puts the recorded time back on the files
     the run wrote again with the same bytes (`_retouched`; listed as `retimed`, in the Outcome and, when there
     are some, in the journal entry); names the folders in logs/ the snapshot did not list, which it leaves where they
-    are (`left_behind`, #1758: it removes no folder); records `restored` with the names.
+    are (`left_behind`, #1758: it removes no folder), and the logs it has no copy of that the run changed
+    (`not_put_back`); records `restored` with the names.
 
     Just before each change the file is looked at again. If it is no longer as it was compared, the restore
     stops, records `held` with the reason `modified_during_restore` and the file, and returns what it had
@@ -738,10 +750,17 @@ def restore(
         return _hold(snap, "manual_save_changed", now, found, files=changed_saves, restored=restored, removed=removed,
                      retimed=retimed)
     left = left_behind(snap, user_data) if logs else []
+    lost = not_put_back(snap, user_data) if logs else []
     done = {"restored": restored, "removed": removed, **({"retimed": retimed} if retimed else {}),
-            **({"manual_saves": found} if found else {}), **({"left_behind": left} if left else {})}
+            **({"manual_saves": found} if found else {}), **({"left_behind": left} if left else {}),
+            **({"not_put_back": lost} if lost else {})}
     snapshot.record(snap, "restored", now=now, **done)
-    return Outcome(restored, removed, False, "", retimed, found, left)
+    return Outcome(restored, removed, False, "", retimed, found, left, lost)
+
+
+def not_put_back(snap: Snapshot, user_data: Path) -> list[str]:
+    """The logs `snap` could not read (`Snapshot.unread`) that have another size or time now, or are gone, sorted."""
+    return sorted(rel for rel, was in snap.unread.items() if _signature(Path(user_data) / rel, follow=False) != was)
 
 
 def left_behind(snap: Snapshot, user_data: Path) -> list[str]:
