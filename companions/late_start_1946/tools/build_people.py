@@ -150,6 +150,18 @@ def fleet(row: dict[str, str]) -> dict[str, int]:
     return dict(found)
 
 
+def people_of(culture: str, religion: str) -> tuple[str, str]:
+    """The culture and religion someone has once the merged cultures are one. Bavarians stay Catholic though Germans are
+    Protestant by default; an empty religion means the culture's own."""
+    result = build_map.merged_cultures().get(culture, culture)
+
+    def faith(name: str) -> str:
+        return entries("Cultures", "cultures")[name]["religion"][1]
+    if result != culture and not religion and faith(culture) != faith(result):
+        religion = faith(culture)
+    return result, religion
+
+
 def key(text: str) -> str:
     plain = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
     return re.sub(r"\W+", "_", plain.lower()).strip("_")
@@ -266,9 +278,10 @@ def outputs() -> dict[Path, str]:
             if leads:
                 home = bases.get(leads) or build_nations.capitals()[tag]
                 lines += [f"\tcommander_rank = commander_rank_{ranks.get(leads, 2)}", f"\thq = {regions()[home]}"]
-            lines.append(f"\tculture = cu:{row['culture']}")
-            if row["religion"]:
-                lines.append(f"\treligion = rel:{row['religion']}")
+            culture, religion = people_of(row["culture"], row["religion"])
+            lines.append(f"\tculture = cu:{culture}")
+            if religion:
+                lines.append(f"\treligion = rel:{religion}")
             lines += [f"\tinterest_group = ig_{row['interest_group']}", f"\tideology = ideology_{row['ideology'] or 'moderate'}"]
             if row["home"]:
                 lines.append(f"\thome_region = STATE_{row['home']}")

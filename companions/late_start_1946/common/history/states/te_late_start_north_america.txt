@@ -7,6 +7,7 @@ STATES = {
 		}
 		add_homeland = cu:dixie
 		add_homeland = cu:yankee
+		add_homeland = cu:cm_american
 	}
 	s:STATE_LOUISIANA = {
 		create_state = {
@@ -17,6 +18,7 @@ STATES = {
 		add_homeland = cu:afro_american
 		add_homeland = cu:cajun
 		add_homeland = cu:afro_antillean
+		add_homeland = cu:cm_american
 	}
 	s:STATE_NEW_YORK = {
 		create_state = {
@@ -25,6 +27,7 @@ STATES = {
 		}
 		add_homeland = cu:yankee
 		add_homeland = cu:iroquoian
+		add_homeland = cu:cm_american
 	}
 	s:STATE_VIRGINIA = {
 		create_state = {
@@ -32,6 +35,7 @@ STATES = {
 			owned_provinces = { xC0B0C0 x50F06C x90316A xC8ABE0 x4BD8B5 x056BA1 x76D2B5 xB5B538 xF00080 x304080 xBF8CE2 x40B0C0 x79AC2A x806B93 x9D6816 xB0C000 xAA8809 x08C98C xF13564 xC070C0 x29E263 x355247 x8D147E x8E2B78 x95CEBC xF47C46 x764809 x7C5B12 }
 		}
 		add_homeland = cu:dixie
+		add_homeland = cu:cm_american
 	}
 	s:STATE_ALASKA = {
 		create_state = {
@@ -138,6 +142,7 @@ STATES = {
 		add_homeland = cu:dixie
 		add_homeland = cu:cherokee
 		add_homeland = cu:cajun
+		add_homeland = cu:cm_american
 	}
 	s:STATE_MISSOURI = {
 		create_state = {
@@ -147,6 +152,7 @@ STATES = {
 		add_homeland = cu:dixie
 		add_homeland = cu:yankee
 		add_homeland = cu:cajun
+		add_homeland = cu:cm_american
 	}
 	s:STATE_IOWA = {
 		create_state = {
@@ -155,6 +161,7 @@ STATES = {
 		}
 		add_homeland = cu:yankee
 		add_homeland = cu:dakota
+		add_homeland = cu:cm_american
 	}
 	s:STATE_MINNESOTA = {
 		create_state = {
@@ -164,6 +171,7 @@ STATES = {
 		add_homeland = cu:yankee
 		add_homeland = cu:dakota
 		add_homeland = cu:algonquian
+		add_homeland = cu:cm_american
 	}
 	s:STATE_WISCONSIN = {
 		create_state = {
@@ -173,6 +181,7 @@ STATES = {
 		add_homeland = cu:yankee
 		add_homeland = cu:dakota
 		add_homeland = cu:algonquian
+		add_homeland = cu:cm_american
 	}
 	s:STATE_INDIANA = {
 		create_state = {
@@ -180,6 +189,7 @@ STATES = {
 			owned_provinces = { x27EF03 xC9A306 x708040 x2A554C xF13865 x4BAF24 x5DA55B x73BE17 xF04080 xE36812 x71AF12 x89D198 x005339 xED4D2B x26B0DF xE2E68F xC02000 x30D889 x285A9A xE236DD x9977A5 x886CA2 x9CE5F6 xE12B89 xC72917 }
 		}
 		add_homeland = cu:yankee
+		add_homeland = cu:cm_american
 	}
 	s:STATE_MICHIGAN = {
 		create_state = {
@@ -188,6 +198,7 @@ STATES = {
 		}
 		add_homeland = cu:yankee
 		add_homeland = cu:algonquian
+		add_homeland = cu:cm_american
 	}
 	s:STATE_OHIO = {
 		create_state = {
@@ -195,6 +206,7 @@ STATES = {
 			owned_provinces = { xAD9F9F x000090 xBF2D59 xE4C01C x255558 x638C4B xA8C954 xB61C8A xA73D1F x704000 xC8B64B xEDCEDA x214D38 xFC90A5 x02EC28 xC08BCD x8B892B xD0C0C0 x2158FB x6CD2A5 xD043D4 x74A939 xB0C080 xA92D73 x4A3037 xC31F42 xF04000 x131587 xE39685 }
 		}
 		add_homeland = cu:yankee
+		add_homeland = cu:cm_american
 	}
 	s:STATE_KENTUCKY = {
 		create_state = {
@@ -203,6 +215,7 @@ STATES = {
 		}
 		add_homeland = cu:dixie
 		add_homeland = cu:yankee
+		add_homeland = cu:cm_american
 	}
 	s:STATE_TENNESSEE = {
 		create_state = {
@@ -212,6 +225,7 @@ STATES = {
 		add_homeland = cu:dixie
 		add_homeland = cu:yankee
 		add_homeland = cu:cherokee
+		add_homeland = cu:cm_american
 	}
 	s:STATE_MISSISSIPPI = {
 		create_state = {
@@ -220,6 +234,7 @@ STATES = {
 		}
 		add_homeland = cu:dixie
 		add_homeland = cu:afro_american
+		add_homeland = cu:cm_american
 	}
 	s:STATE_ALABAMA = {
 		create_state = {
@@ -230,6 +245,7 @@ STATES = {
 		add_homeland = cu:afro_american
 		add_homeland = cu:muskogean
 		add_homeland = cu:cherokee
+		add_homeland = cu:cm_american
 	}
 	s:STATE_FLORIDA = {
 		create_state = {
@@ -239,6 +255,7 @@ STATES = {
 		add_homeland = cu:dixie
 		add_homeland = cu:afro_american
 		add_homeland = cu:muskogean
+		add_homeland = cu:cm_american
 	}
 	s:STATE_GEORGIA = {
 		create_state = {
@@ -248,6 +265,7 @@ STATES = {
 		add_homeland = cu:dixie
 		add_homeland = cu:afro_american
 		add_homeland = cu:cherokee
+		add_homeland = cu:cm_american
 	}
 	s:STATE_WEST_VIRGINIA = {
 		create_state = {
@@ -256,6 +274,7 @@ STATES = {
 		}
 		add_homeland = cu:dixie
 		add_homeland = cu:yankee
+		add_homeland = cu:cm_american
 	}
 	s:STATE_MARYLAND = {
 		create_state = {
@@ -264,6 +283,7 @@ STATES = {
 		}
 		add_homeland = cu:dixie
 		add_homeland = cu:yankee
+		add_homeland = cu:cm_american
 	}
 	s:STATE_DELAWARE = {
 		create_state = {
@@ -272,6 +292,7 @@ STATES = {
 		}
 		add_homeland = cu:dixie
 		add_homeland = cu:yankee
+		add_homeland = cu:cm_american
 	}
 	s:STATE_PENNSYLVANIA = {
 		create_state = {
@@ -279,6 +300,7 @@ STATES = {
 			owned_provinces = { xB00000 x703866 x75195D xDD6B3C xAF1AEE x308080 xACC198 x4CB9DF xF08080 x038B77 xBC1A94 x345319 x0804CE xB7EDCF x56401E xCDBD85 x265ADC xC786AB x976E86 xF1C228 xC0C080 x242311 x501463 x7CF534 xAC9DC0 x67DB6F xE2ACEE x691121 x413E60 x6C494D x8C787A x533151 xC4DED4 x606D4F }
 		}
 		add_homeland = cu:yankee
+		add_homeland = cu:cm_american
 	}
 	s:STATE_NEW_JERSEY = {
 		create_state = {
@@ -286,6 +308,7 @@ STATES = {
 			owned_provinces = { xF00000 x503169 x552873 xA14B4E x716F90 }
 		}
 		add_homeland = cu:yankee
+		add_homeland = cu:cm_american
 	}
 	s:STATE_ILLINOIS = {
 		create_state = {
@@ -293,6 +316,7 @@ STATES = {
 			owned_provinces = { x00A080 x22BBD7 x6D1F7A x4A94CA x908040 x2B0E33 xD998BB x2938A5 x746E6F x1B1B01 x0212BC x6D8AAA xF82338 xBD8B8B x26D283 x6B3BE8 x4E0162 x3FEEB5 x33B258 xB90E0D x9EA280 x977A71 xCD3BFC xA53D3B x585A65 xBCB645 x999D9F x806000 x7A2E59 xA36021 x67EB18 x445F91 x34036E x50C040 x6F02DA xAD5337 x2FBF72 x543986 xEB7340 xF68D89 x108040 x7514E0 }
 		}
 		add_homeland = cu:yankee
+		add_homeland = cu:cm_american
 	}
 	s:STATE_RHODE_ISLAND = {
 		create_state = {
@@ -300,6 +324,7 @@ STATES = {
 			owned_provinces = { x939ACE x1A77EA xC5CE93 }
 		}
 		add_homeland = cu:yankee
+		add_homeland = cu:cm_american
 	}
 	s:STATE_CONNECTICUT = {
 		create_state = {
@@ -307,6 +332,7 @@ STATES = {
 			owned_provinces = { x3040C0 x7DE678 x9D3A73 }
 		}
 		add_homeland = cu:yankee
+		add_homeland = cu:cm_american
 	}
 	s:STATE_MASSACHUSETTS = {
 		create_state = {
@@ -314,6 +340,7 @@ STATES = {
 			owned_provinces = { xA58ED2 x211ECF x13444D x382709 xB040C0 x8D8744 }
 		}
 		add_homeland = cu:yankee
+		add_homeland = cu:cm_american
 	}
 	s:STATE_NEW_HAMPSHIRE = {
 		create_state = {
@@ -321,6 +348,7 @@ STATES = {
 			owned_provinces = { x30C040 xBB7965 x1DC591 xDB930D x3E6BAD xD871BE x2B5499 xB16D83 x92CF0F }
 		}
 		add_homeland = cu:yankee
+		add_homeland = cu:cm_american
 	}
 	s:STATE_VERMONT = {
 		create_state = {
@@ -328,6 +356,7 @@ STATES = {
 			owned_provinces = { xB0C040 x34FFC4 x142566 x30F1AF x3FA10D x38CCDA }
 		}
 		add_homeland = cu:yankee
+		add_homeland = cu:cm_american
 	}
 	s:STATE_MAINE = {
 		create_state = {
@@ -335,6 +364,7 @@ STATES = {
 			owned_provinces = { x6B3A42 xF2502E x1CA7B0 xBD7C03 x6AE419 xC2B02B xC4CDFC x8F9450 xD68A28 x990681 x54816B xD64964 xEFC355 x7182E8 xFBEDD6 x8243C0 x59DEDF xFB9715 x262924 x6E757B xFCFF52 xF080C0 xA5DE9D x441473 x5806F4 x1E33E8 xB04040 }
 		}
 		add_homeland = cu:yankee
+		add_homeland = cu:cm_american
 	}
 	s:STATE_NORTH_CAROLINA = {
 		create_state = {
@@ -343,6 +373,7 @@ STATES = {
 		}
 		add_homeland = cu:dixie
 		add_homeland = cu:cherokee
+		add_homeland = cu:cm_american
 	}
 	s:STATE_UTAH = {
 		create_state = {
@@ -359,6 +390,7 @@ STATES = {
 		add_homeland = cu:dixie
 		add_homeland = cu:afro_american
 		add_homeland = cu:cherokee
+		add_homeland = cu:cm_american
 	}
 	s:STATE_HAWAIIAN_ISLANDS = {
 		create_state = {
@@ -478,6 +510,7 @@ STATES = {
 		add_homeland = cu:afro_american
 		add_homeland = cu:mexican
 		add_homeland = cu:comanche
+		add_homeland = cu:cm_american
 	}
 	s:STATE_NEVADA = {
 		create_state = {

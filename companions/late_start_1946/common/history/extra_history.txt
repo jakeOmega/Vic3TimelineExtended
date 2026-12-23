@@ -141,6 +141,21 @@ GLOBAL = {
 	s:STATE_WEST_VIRGINIA = {
 		set_variable = { name = usa_state_flag_block value = yes }
 	}
+	# Culture merges complete before the start: data/merged_cultures.csv, which the tools give the people, leaders and
+	# homelands by. Then the main mod's monthly upkeep, so that no country opens with a primary culture nobody has: the
+	# old halves of these four, and the merged cultures the main mod adds to definitions such as Canada's.
+	te_late_start_merged_culture = { MERGE = american CULTURE = yankee RESULT = cm_american }
+	te_late_start_merged_culture = { MERGE = american CULTURE = dixie RESULT = cm_american }
+	te_late_start_merged_culture = { MERGE = german CULTURE = north_german RESULT = cm_german }
+	te_late_start_merged_culture = { MERGE = german CULTURE = south_german RESULT = cm_german }
+	te_late_start_merged_culture = { MERGE = italian CULTURE = north_italian RESULT = cm_italian }
+	te_late_start_merged_culture = { MERGE = italian CULTURE = south_italian RESULT = cm_italian }
+	te_late_start_merged_culture = { MERGE = french CULTURE = occitan RESULT = french }
+	every_country = {
+		limit = { any_scope_state = { always = yes } }
+		te_cmg_monthly_country = yes
+		te_cmg_strip_untouched_results = yes
+	}
 	# Grand Monuments: founding years, and every country standing at the start marked
 	gm_com_seed = yes
 	# Demographics: the countries where most couples already limited their families

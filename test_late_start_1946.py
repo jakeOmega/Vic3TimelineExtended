@@ -12,6 +12,7 @@ from pathlib import Path
 
 import conftest  # noqa: F401  (stands in for the game's paths)
 from load_order_audit import load_state
+from scripts.generators import culture_merges_config as cfg
 
 REPO = Path(__file__).resolve().parent
 MOD = REPO / "companions" / "late_start_1946"
@@ -200,6 +201,48 @@ class EconomyTest(unittest.TestCase):
         for _, _, text in blocks("buildings"):
             for tag, state in re.findall(r'country = "c:(\w+)" levels = \d+ region = "STATE_(\w+)"', text):
                 self.assertIn(tag, self.owners[state])
+
+
+class MergedCulturesTest(unittest.TestCase):
+    """The cultures that had become one by 1946 are one everywhere, and the main mod's culture merges are told so."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.build = load_tool()
+        cls.rows = cls.build.read_table(MOD / "data" / "merged_cultures.csv")
+
+    def test_the_table_takes_every_core_culture_of_its_merges_and_no_other(self):
+        for key in {r["merge"] for r in self.rows}:
+            merge = cfg.merge_by_key(key)
+            core = {c for part in merge.core for c in part.cultures} - {merge.result}
+            self.assertEqual(core, {r["culture"] for r in self.rows if r["merge"] == key}, key)
+            self.assertEqual({merge.result}, {r["result"] for r in self.rows if r["merge"] == key}, key)
+
+    def test_the_start_marks_each_as_switched(self):
+        text = (MOD / "common" / "history" / "extra_history.txt").read_text(encoding="utf-8-sig")
+        calls = re.findall(r"te_late_start_merged_culture = { MERGE = (\w+) CULTURE = (\w+) RESULT = (\w+) }", text)
+        self.assertEqual([(r["merge"], r["culture"], r["result"]) for r in self.rows], calls)
+
+    def test_nobody_has_an_old_culture(self):
+        old = "|".join(r["culture"] for r in self.rows)
+        for folder in ("history/pops", "character_templates"):
+            for path in (MOD / "common" / folder).iterdir():
+                self.assertEqual([], re.findall(rf"culture = (?:cu:)?(?:{old})\b", path.read_text(encoding="utf-8-sig")), path.name)
+
+    def test_a_homeland_is_the_merged_cultures_too(self):
+        merged = self.build.merged_cultures()
+        for path in (MOD / "common" / "history" / "states").iterdir():
+            for state in re.split(r"^\ts:STATE_", path.read_text(encoding="utf-8-sig"), flags=re.M)[1:]:
+                homelands = re.findall(r"add_homeland = cu:(\w+)", state)
+                self.assertEqual(len(homelands), len(set(homelands)), state.split()[0])
+                self.assertLessEqual({merged[c] for c in homelands if c in merged}, set(homelands), state.split()[0])
+
+    def test_a_merged_person_keeps_the_faith_of_the_old_culture(self):
+        people = load_tool("build_people")
+        self.assertEqual(("cm_german", "catholic"), people.people_of("south_german", ""))
+        self.assertEqual(("cm_german", "protestant"), people.people_of("south_german", "protestant"))
+        self.assertEqual(("cm_german", ""), people.people_of("north_german", ""))
+        self.assertEqual(("afro_american", ""), people.people_of("afro_american", ""))
 
 
 class PeopleTest(unittest.TestCase):

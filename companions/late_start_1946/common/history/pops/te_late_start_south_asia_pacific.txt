@@ -285,7 +285,7 @@ POPS = {
 		}
 		region_state:USA = {
 			create_pop = { culture = micronesian size = 62370 }
-			create_pop = { culture = yankee size = 630 }
+			create_pop = { culture = cm_american size = 630 }
 		}
 	}
 	s:STATE_FIJI = {
@@ -541,8 +541,8 @@ POPS = {
 			create_pop = { culture = british size = 206150 }
 			create_pop = { culture = irish size = 29450 }
 			create_pop = { culture = aborigine size = 29450 }
-			create_pop = { culture = north_italian size = 29450 }
-			create_pop = { culture = south_german size = 29450 }
+			create_pop = { culture = cm_italian size = 29450 }
+			create_pop = { culture = cm_german religion = catholic size = 29450 }
 		}
 	}
 	s:STATE_NORTHERN_TERRITORY = {
@@ -630,8 +630,8 @@ POPS = {
 			create_pop = { culture = british size = 77350 }
 			create_pop = { culture = irish size = 11050 }
 			create_pop = { culture = aborigine size = 11050 }
-			create_pop = { culture = north_italian size = 11050 }
-			create_pop = { culture = south_german size = 11050 }
+			create_pop = { culture = cm_italian size = 11050 }
+			create_pop = { culture = cm_german religion = catholic size = 11050 }
 		}
 	}
 	s:STATE_RAJPUTANA = {
@@ -678,8 +678,8 @@ POPS = {
 			create_pop = { culture = british size = 44800 }
 			create_pop = { culture = irish size = 6400 }
 			create_pop = { culture = aborigine size = 6400 }
-			create_pop = { culture = north_italian size = 6400 }
-			create_pop = { culture = south_german size = 6400 }
+			create_pop = { culture = cm_italian size = 6400 }
+			create_pop = { culture = cm_german religion = catholic size = 6400 }
 		}
 	}
 	s:STATE_SOUTH_ISLAND = {
@@ -756,8 +756,8 @@ POPS = {
 			create_pop = { culture = british size = 17710 }
 			create_pop = { culture = irish size = 2530 }
 			create_pop = { culture = aborigine size = 2530 }
-			create_pop = { culture = north_italian size = 2530 }
-			create_pop = { culture = south_german size = 2530 }
+			create_pop = { culture = cm_italian size = 2530 }
+			create_pop = { culture = cm_german religion = catholic size = 2530 }
 		}
 	}
 	s:STATE_TENASSERIM = {
@@ -785,7 +785,7 @@ POPS = {
 	s:STATE_TONGA = {
 		region_state:USA = {
 			create_pop = { culture = polynesian size = 16830 }
-			create_pop = { culture = yankee size = 170 }
+			create_pop = { culture = cm_american size = 170 }
 		}
 		region_state:TNG = {
 			create_pop = { culture = polynesian size = 60390 }
@@ -820,8 +820,8 @@ POPS = {
 			create_pop = { culture = british size = 141050 }
 			create_pop = { culture = irish size = 20150 }
 			create_pop = { culture = aborigine size = 20150 }
-			create_pop = { culture = north_italian size = 20150 }
-			create_pop = { culture = south_german size = 20150 }
+			create_pop = { culture = cm_italian size = 20150 }
+			create_pop = { culture = cm_german religion = catholic size = 20150 }
 		}
 	}
 	s:STATE_VISAYAS = {
@@ -839,8 +839,8 @@ POPS = {
 			create_pop = { culture = british size = 35840 }
 			create_pop = { culture = irish size = 5120 }
 			create_pop = { culture = aborigine size = 5120 }
-			create_pop = { culture = north_italian size = 5120 }
-			create_pop = { culture = south_german size = 5120 }
+			create_pop = { culture = cm_italian size = 5120 }
+			create_pop = { culture = cm_german religion = catholic size = 5120 }
 		}
 	}
 	s:STATE_WESTERN_NEW_GUINEA = {
@@ -895,7 +895,7 @@ POPS = {
 		}
 		region_state:USA = {
 			create_pop = { culture = micronesian size = 43200 }
-			create_pop = { culture = yankee size = 1800 }
+			create_pop = { culture = cm_american size = 1800 }
 		}
 	}
 }

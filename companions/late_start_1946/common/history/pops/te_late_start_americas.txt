@@ -11,13 +11,13 @@ POPS = {
 	}
 	s:STATE_ALABAMA = {
 		region_state:USA = {
-			create_pop = { culture = dixie size = 1947459 }
+			create_pop = { culture = cm_american size = 1947459 }
 			create_pop = { culture = afro_american size = 963541 }
 		}
 	}
 	s:STATE_ALASKA = {
 		region_state:USA = {
-			create_pop = { culture = yankee size = 63860 }
+			create_pop = { culture = cm_american size = 63860 }
 			create_pop = { culture = inuit size = 16480 }
 			create_pop = { culture = athabaskan size = 11330 }
 			create_pop = { culture = salish size = 6180 }
@@ -27,7 +27,7 @@ POPS = {
 	s:STATE_ALBERTA = {
 		region_state:CAN = {
 			create_pop = { culture = anglo_canadian size = 449680 }
-			create_pop = { culture = north_german size = 88330 }
+			create_pop = { culture = cm_german size = 88330 }
 			create_pop = { culture = ukrainian size = 88330 }
 			create_pop = { culture = norwegian size = 64240 }
 			create_pop = { culture = franco_canadian size = 40150 }
@@ -43,14 +43,14 @@ POPS = {
 			create_pop = { culture = guarani size = 4444 }
 			create_pop = { culture = south_andean size = 2222 }
 			create_pop = { culture = spanish size = 3333 }
-			create_pop = { culture = north_italian size = 2222 }
+			create_pop = { culture = cm_italian size = 2222 }
 			create_pop = { culture = polish size = 1666 }
 			create_pop = { culture = ukrainian size = 1666 }
 		}
 		region_state:PRG = {
 			create_pop = { culture = platinean size = 19000 }
 			create_pop = { culture = guarani size = 30000 }
-			create_pop = { culture = north_german size = 1000 }
+			create_pop = { culture = cm_german size = 1000 }
 		}
 	}
 	s:STATE_AMAZONAS = {
@@ -77,7 +77,7 @@ POPS = {
 			create_pop = { culture = south_andean size = 145873 }
 			create_pop = { culture = patagonian size = 8015 }
 			create_pop = { culture = spanish size = 2404 }
-			create_pop = { culture = north_german size = 2404 }
+			create_pop = { culture = cm_german size = 2404 }
 			create_pop = { culture = croat size = 802 }
 			create_pop = { culture = aimara size = 802 }
 		}
@@ -85,17 +85,17 @@ POPS = {
 	s:STATE_ARAUCANIA = {
 		region_state:ARG = {
 			create_pop = { culture = platinean size = 3479 }
-			create_pop = { culture = north_italian size = 392 }
+			create_pop = { culture = cm_italian size = 392 }
 			create_pop = { culture = spanish size = 539 }
 			create_pop = { culture = patagonian size = 245 }
 			create_pop = { culture = south_andean size = 196 }
-			create_pop = { culture = north_german size = 49 }
+			create_pop = { culture = cm_german size = 49 }
 		}
 		region_state:CHL = {
 			create_pop = { culture = south_andean size = 394849 }
 			create_pop = { culture = patagonian size = 21695 }
 			create_pop = { culture = spanish size = 6508 }
-			create_pop = { culture = north_german size = 6508 }
+			create_pop = { culture = cm_german size = 6508 }
 			create_pop = { culture = croat size = 2170 }
 			create_pop = { culture = aimara size = 2170 }
 		}
@@ -113,7 +113,7 @@ POPS = {
 	}
 	s:STATE_ARIZONA = {
 		region_state:USA = {
-			create_pop = { culture = yankee size = 410872 }
+			create_pop = { culture = cm_american size = 410872 }
 			create_pop = { culture = afro_american size = 20328 }
 			create_pop = { culture = mexican size = 123200 }
 			create_pop = { culture = navajo size = 36960 }
@@ -123,7 +123,7 @@ POPS = {
 	}
 	s:STATE_ARKANSAS = {
 		region_state:USA = {
-			create_pop = { culture = dixie size = 1376502 }
+			create_pop = { culture = cm_american size = 1376502 }
 			create_pop = { culture = afro_american size = 420498 }
 		}
 	}
@@ -146,16 +146,15 @@ POPS = {
 			create_pop = { culture = oodham size = 2003 }
 			create_pop = { culture = apache size = 401 }
 			create_pop = { culture = han size = 601 }
-			create_pop = { culture = north_german size = 2003 }
+			create_pop = { culture = cm_german size = 2003 }
 		}
 	}
 	s:STATE_BAJIO = {
 		region_state:MEX = {
 			create_pop = { culture = mexican size = 1926658 }
-			create_pop = { culture = nahua size = 179224 }
+			create_pop = { culture = nahua size = 268836 }
 			create_pop = { culture = tarascan size = 15682 }
 			create_pop = { culture = zapotec size = 6721 }
-			create_pop = { culture = nahua size = 89612 }
 			create_pop = { culture = spanish size = 22403 }
 		}
 	}
@@ -163,7 +162,7 @@ POPS = {
 		region_state:PRG = {
 			create_pop = { culture = platinean size = 437000 }
 			create_pop = { culture = guarani size = 690000 }
-			create_pop = { culture = north_german size = 23000 }
+			create_pop = { culture = cm_german size = 23000 }
 		}
 	}
 	s:STATE_BERMUDA = {
@@ -186,7 +185,7 @@ POPS = {
 	s:STATE_BRITISH_COLUMBIA = {
 		region_state:CAN = {
 			create_pop = { culture = anglo_canadian size = 811800 }
-			create_pop = { culture = north_german size = 40590 }
+			create_pop = { culture = cm_german size = 40590 }
 			create_pop = { culture = norwegian size = 49500 }
 			create_pop = { culture = han size = 19800 }
 			create_pop = { culture = japanese size = 6930 }
@@ -199,11 +198,11 @@ POPS = {
 	s:STATE_BUENOS_AIRES = {
 		region_state:ARG = {
 			create_pop = { culture = platinean size = 3890700 }
-			create_pop = { culture = south_italian size = 1556280 }
+			create_pop = { culture = cm_italian size = 1556280 }
 			create_pop = { culture = spanish size = 1131840 }
 			create_pop = { culture = ashkenazi size = 212220 }
 			create_pop = { culture = polish size = 141480 }
-			create_pop = { culture = north_german size = 141480 }
+			create_pop = { culture = cm_german size = 141480 }
 		}
 	}
 	s:STATE_CAJAMARCA = {
@@ -219,11 +218,11 @@ POPS = {
 	}
 	s:STATE_CALIFORNIA = {
 		region_state:USA = {
-			create_pop = { culture = yankee size = 6758213 }
+			create_pop = { culture = cm_american size = 6758213 }
 			create_pop = { culture = afro_american size = 315447 }
 			create_pop = { culture = mexican size = 669130 }
-			create_pop = { culture = north_italian size = 382360 }
-			create_pop = { culture = north_german size = 382360 }
+			create_pop = { culture = cm_italian size = 382360 }
+			create_pop = { culture = cm_german size = 382360 }
 			create_pop = { culture = irish size = 286770 }
 			create_pop = { culture = portuguese size = 191180 }
 			create_pop = { culture = ashkenazi size = 286770 }
@@ -265,7 +264,7 @@ POPS = {
 			create_pop = { culture = guarani size = 35528 }
 			create_pop = { culture = south_andean size = 17764 }
 			create_pop = { culture = spanish size = 26646 }
-			create_pop = { culture = north_italian size = 17764 }
+			create_pop = { culture = cm_italian size = 17764 }
 			create_pop = { culture = polish size = 13323 }
 			create_pop = { culture = ukrainian size = 13323 }
 		}
@@ -285,28 +284,28 @@ POPS = {
 			create_pop = { culture = oodham size = 7417 }
 			create_pop = { culture = apache size = 1483 }
 			create_pop = { culture = han size = 2225 }
-			create_pop = { culture = north_german size = 7417 }
+			create_pop = { culture = cm_german size = 7417 }
 		}
 	}
 	s:STATE_COLORADO = {
 		region_state:USA = {
-			create_pop = { culture = yankee size = 982851 }
+			create_pop = { culture = cm_american size = 982851 }
 			create_pop = { culture = afro_american size = 15639 }
 			create_pop = { culture = mexican size = 108270 }
-			create_pop = { culture = north_german size = 72180 }
-			create_pop = { culture = south_italian size = 24060 }
+			create_pop = { culture = cm_german size = 72180 }
+			create_pop = { culture = cm_italian size = 24060 }
 		}
 	}
 	s:STATE_CONNECTICUT = {
 		region_state:USA = {
-			create_pop = { culture = yankee size = 926316 }
+			create_pop = { culture = cm_american size = 926316 }
 			create_pop = { culture = afro_american size = 45744 }
-			create_pop = { culture = south_italian size = 324020 }
+			create_pop = { culture = cm_italian size = 324020 }
 			create_pop = { culture = irish size = 190600 }
 			create_pop = { culture = polish size = 171540 }
 			create_pop = { culture = franco_canadian size = 95300 }
 			create_pop = { culture = ashkenazi size = 95300 }
-			create_pop = { culture = north_german size = 57180 }
+			create_pop = { culture = cm_german size = 57180 }
 		}
 	}
 	s:STATE_CORRIENTES = {
@@ -315,7 +314,7 @@ POPS = {
 			create_pop = { culture = guarani size = 30068 }
 			create_pop = { culture = south_andean size = 15034 }
 			create_pop = { culture = spanish size = 22551 }
-			create_pop = { culture = north_italian size = 15034 }
+			create_pop = { culture = cm_italian size = 15034 }
 			create_pop = { culture = polish size = 11276 }
 			create_pop = { culture = ukrainian size = 11276 }
 		}
@@ -339,16 +338,16 @@ POPS = {
 	}
 	s:STATE_DELAWARE = {
 		region_state:USA = {
-			create_pop = { culture = yankee size = 222456 }
+			create_pop = { culture = cm_american size = 222456 }
 			create_pop = { culture = afro_american size = 40664 }
-			create_pop = { culture = south_italian size = 11960 }
+			create_pop = { culture = cm_italian size = 11960 }
 			create_pop = { culture = polish size = 11960 }
 			create_pop = { culture = irish size = 11960 }
 		}
 	}
 	s:STATE_DISTRICT_OF_COLUMBIA = {
 		region_state:USA = {
-			create_pop = { culture = yankee size = 539400 }
+			create_pop = { culture = cm_american size = 539400 }
 			create_pop = { culture = afro_american size = 296670 }
 			create_pop = { culture = ashkenazi size = 35960 }
 			create_pop = { culture = irish size = 26970 }
@@ -360,7 +359,7 @@ POPS = {
 			create_pop = { culture = oodham size = 5622 }
 			create_pop = { culture = apache size = 1124 }
 			create_pop = { culture = han size = 1687 }
-			create_pop = { culture = north_german size = 5622 }
+			create_pop = { culture = cm_german size = 5622 }
 		}
 	}
 	s:STATE_EASTERN_CUBA = {
@@ -383,7 +382,7 @@ POPS = {
 	}
 	s:STATE_FLORIDA = {
 		region_state:USA = {
-			create_pop = { culture = dixie size = 1769000 }
+			create_pop = { culture = cm_american size = 1769000 }
 			create_pop = { culture = afro_american size = 585600 }
 			create_pop = { culture = caribeno size = 36600 }
 			create_pop = { culture = ashkenazi size = 48800 }
@@ -391,7 +390,7 @@ POPS = {
 	}
 	s:STATE_GEORGIA = {
 		region_state:USA = {
-			create_pop = { culture = dixie size = 2188350 }
+			create_pop = { culture = cm_american size = 2188350 }
 			create_pop = { culture = afro_american size = 1053650 }
 		}
 	}
@@ -414,7 +413,7 @@ POPS = {
 		region_state:GUA = {
 			create_pop = { culture = mayan size = 1360800 }
 			create_pop = { culture = central_american size = 1151640 }
-			create_pop = { culture = north_german size = 7560 }
+			create_pop = { culture = cm_german size = 7560 }
 		}
 	}
 	s:STATE_GUAVIARE = {
@@ -469,7 +468,7 @@ POPS = {
 	s:STATE_HAWAIIAN_ISLANDS = {
 		region_state:USA = {
 			create_pop = { culture = japanese size = 165000 }
-			create_pop = { culture = yankee size = 110000 }
+			create_pop = { culture = cm_american size = 110000 }
 			create_pop = { culture = hawaiian size = 85000 }
 			create_pop = { culture = filipino size = 60000 }
 			create_pop = { culture = han size = 30000 }
@@ -499,7 +498,7 @@ POPS = {
 	}
 	s:STATE_IDAHO = {
 		region_state:USA = {
-			create_pop = { culture = yankee size = 482532 }
+			create_pop = { culture = cm_american size = 482532 }
 			create_pop = { culture = afro_american size = 1018 }
 			create_pop = { culture = nez_perce size = 5090 }
 			create_pop = { culture = mexican size = 5090 }
@@ -509,13 +508,13 @@ POPS = {
 	}
 	s:STATE_ILLINOIS = {
 		region_state:USA = {
-			create_pop = { culture = yankee size = 3922555 }
+			create_pop = { culture = cm_american size = 3922555 }
 			create_pop = { culture = afro_american size = 521920 }
 			create_pop = { culture = polish size = 733950 }
-			create_pop = { culture = north_german size = 897050 }
+			create_pop = { culture = cm_german size = 897050 }
 			create_pop = { culture = irish size = 489300 }
 			create_pop = { culture = ashkenazi size = 407750 }
-			create_pop = { culture = south_italian size = 407750 }
+			create_pop = { culture = cm_italian size = 407750 }
 			create_pop = { culture = swedish size = 326200 }
 			create_pop = { culture = czech size = 244650 }
 			create_pop = { culture = lithuanian size = 122325 }
@@ -524,17 +523,17 @@ POPS = {
 	}
 	s:STATE_INDIANA = {
 		region_state:USA = {
-			create_pop = { culture = yankee size = 3161508 }
+			create_pop = { culture = cm_american size = 3161508 }
 			create_pop = { culture = afro_american size = 151782 }
-			create_pop = { culture = north_german size = 296160 }
+			create_pop = { culture = cm_german size = 296160 }
 			create_pop = { culture = polish size = 92550 }
 		}
 	}
 	s:STATE_IOWA = {
 		region_state:USA = {
-			create_pop = { culture = yankee size = 1808311 }
+			create_pop = { culture = cm_american size = 1808311 }
 			create_pop = { culture = afro_american size = 17269 }
-			create_pop = { culture = north_german size = 419390 }
+			create_pop = { culture = cm_german size = 419390 }
 			create_pop = { culture = norwegian size = 74010 }
 			create_pop = { culture = swedish size = 74010 }
 			create_pop = { culture = dutch size = 74010 }
@@ -543,10 +542,9 @@ POPS = {
 	s:STATE_JALISCO = {
 		region_state:MEX = {
 			create_pop = { culture = mexican size = 2805148 }
-			create_pop = { culture = nahua size = 260944 }
+			create_pop = { culture = nahua size = 391416 }
 			create_pop = { culture = tarascan size = 22833 }
 			create_pop = { culture = zapotec size = 9785 }
-			create_pop = { culture = nahua size = 130472 }
 			create_pop = { culture = spanish size = 32618 }
 		}
 	}
@@ -565,33 +563,33 @@ POPS = {
 			create_pop = { culture = guarani size = 17864 }
 			create_pop = { culture = south_andean size = 8932 }
 			create_pop = { culture = spanish size = 13398 }
-			create_pop = { culture = north_italian size = 8932 }
+			create_pop = { culture = cm_italian size = 8932 }
 			create_pop = { culture = polish size = 6699 }
 			create_pop = { culture = ukrainian size = 6699 }
 		}
 	}
 	s:STATE_KANSAS = {
 		region_state:USA = {
-			create_pop = { culture = yankee size = 1539665 }
+			create_pop = { culture = cm_american size = 1539665 }
 			create_pop = { culture = afro_american size = 66785 }
-			create_pop = { culture = north_german size = 180500 }
+			create_pop = { culture = cm_german size = 180500 }
 			create_pop = { culture = mexican size = 18050 }
 		}
 	}
 	s:STATE_KENTUCKY = {
 		region_state:USA = {
-			create_pop = { culture = dixie size = 2509749 }
+			create_pop = { culture = cm_american size = 2509749 }
 			create_pop = { culture = afro_american size = 196031 }
-			create_pop = { culture = north_german size = 55220 }
+			create_pop = { culture = cm_german size = 55220 }
 		}
 	}
 	s:STATE_LA_PAMPA = {
 		region_state:ARG = {
 			create_pop = { culture = platinean size = 1119456 }
-			create_pop = { culture = north_italian size = 292032 }
+			create_pop = { culture = cm_italian size = 292032 }
 			create_pop = { culture = spanish size = 146016 }
 			create_pop = { culture = ashkenazi size = 16224 }
-			create_pop = { culture = north_german size = 32448 }
+			create_pop = { culture = cm_german size = 32448 }
 			create_pop = { culture = alemannic size = 16224 }
 		}
 	}
@@ -620,23 +618,23 @@ POPS = {
 			create_pop = { culture = south_andean size = 1733823 }
 			create_pop = { culture = patagonian size = 95265 }
 			create_pop = { culture = spanish size = 28580 }
-			create_pop = { culture = north_german size = 28580 }
+			create_pop = { culture = cm_german size = 28580 }
 			create_pop = { culture = croat size = 9526 }
 			create_pop = { culture = aimara size = 9526 }
 		}
 	}
 	s:STATE_LOUISIANA = {
 		region_state:USA = {
-			create_pop = { culture = dixie size = 1196208 }
+			create_pop = { culture = cm_american size = 1196208 }
 			create_pop = { culture = afro_american size = 874152 }
 			create_pop = { culture = cajun size = 408960 }
 			create_pop = { culture = afro_antillean size = 25560 }
-			create_pop = { culture = south_italian size = 51120 }
+			create_pop = { culture = cm_italian size = 51120 }
 		}
 	}
 	s:STATE_MAINE = {
 		region_state:USA = {
-			create_pop = { culture = yankee size = 623168 }
+			create_pop = { culture = cm_american size = 623168 }
 			create_pop = { culture = afro_american size = 832 }
 			create_pop = { culture = franco_canadian size = 166400 }
 			create_pop = { culture = irish size = 41600 }
@@ -646,7 +644,7 @@ POPS = {
 		region_state:CAN = {
 			create_pop = { culture = anglo_canadian size = 392580 }
 			create_pop = { culture = ukrainian size = 101780 }
-			create_pop = { culture = north_german size = 79970 }
+			create_pop = { culture = cm_german size = 79970 }
 			create_pop = { culture = franco_canadian size = 50890 }
 			create_pop = { culture = polish size = 36350 }
 			create_pop = { culture = ashkenazi size = 21810 }
@@ -664,21 +662,21 @@ POPS = {
 	}
 	s:STATE_MARYLAND = {
 		region_state:USA = {
-			create_pop = { culture = yankee size = 1450170 }
+			create_pop = { culture = cm_american size = 1450170 }
 			create_pop = { culture = afro_american size = 365310 }
-			create_pop = { culture = north_german size = 132840 }
+			create_pop = { culture = cm_german size = 132840 }
 			create_pop = { culture = irish size = 66420 }
 			create_pop = { culture = polish size = 66420 }
 			create_pop = { culture = ashkenazi size = 88560 }
-			create_pop = { culture = south_italian size = 44280 }
+			create_pop = { culture = cm_italian size = 44280 }
 		}
 	}
 	s:STATE_MASSACHUSETTS = {
 		region_state:USA = {
-			create_pop = { culture = yankee size = 1959384 }
+			create_pop = { culture = cm_american size = 1959384 }
 			create_pop = { culture = afro_american size = 62916 }
 			create_pop = { culture = irish size = 988680 }
-			create_pop = { culture = south_italian size = 494340 }
+			create_pop = { culture = cm_italian size = 494340 }
 			create_pop = { culture = franco_canadian size = 404460 }
 			create_pop = { culture = portuguese size = 179760 }
 			create_pop = { culture = ashkenazi size = 224700 }
@@ -697,23 +695,22 @@ POPS = {
 	s:STATE_MEXICO = {
 		region_state:MEX = {
 			create_pop = { culture = mexican size = 5555170 }
-			create_pop = { culture = nahua size = 516760 }
+			create_pop = { culture = nahua size = 775140 }
 			create_pop = { culture = tarascan size = 45216 }
 			create_pop = { culture = zapotec size = 19378 }
-			create_pop = { culture = nahua size = 258380 }
 			create_pop = { culture = spanish size = 64595 }
 		}
 	}
 	s:STATE_MICHIGAN = {
 		region_state:USA = {
-			create_pop = { culture = yankee size = 3230700 }
+			create_pop = { culture = cm_american size = 3230700 }
 			create_pop = { culture = afro_american size = 334818 }
 			create_pop = { culture = polish size = 528660 }
-			create_pop = { culture = north_german size = 587400 }
+			create_pop = { culture = cm_german size = 587400 }
 			create_pop = { culture = dutch size = 293700 }
 			create_pop = { culture = finnish size = 117480 }
 			create_pop = { culture = irish size = 234960 }
-			create_pop = { culture = south_italian size = 176220 }
+			create_pop = { culture = cm_italian size = 176220 }
 			create_pop = { culture = anglo_canadian size = 352440 }
 			create_pop = { culture = algonquian size = 17622 }
 		}
@@ -726,9 +723,9 @@ POPS = {
 	}
 	s:STATE_MINNESOTA = {
 		region_state:USA = {
-			create_pop = { culture = yankee size = 1208428 }
+			create_pop = { culture = cm_american size = 1208428 }
 			create_pop = { culture = afro_american size = 10936 }
-			create_pop = { culture = north_german size = 601480 }
+			create_pop = { culture = cm_german size = 601480 }
 			create_pop = { culture = norwegian size = 382760 }
 			create_pop = { culture = swedish size = 355420 }
 			create_pop = { culture = finnish size = 82020 }
@@ -748,26 +745,25 @@ POPS = {
 	}
 	s:STATE_MISSISSIPPI = {
 		region_state:USA = {
-			create_pop = { culture = dixie size = 1095984 }
+			create_pop = { culture = cm_american size = 1095984 }
 			create_pop = { culture = afro_american size = 968016 }
 		}
 	}
 	s:STATE_MISSOURI = {
 		region_state:USA = {
-			create_pop = { culture = dixie size = 1532114 }
+			create_pop = { culture = cm_american size = 2955594 }
 			create_pop = { culture = afro_american size = 265966 }
-			create_pop = { culture = north_german size = 374600 }
+			create_pop = { culture = cm_german size = 374600 }
 			create_pop = { culture = irish size = 112380 }
-			create_pop = { culture = south_italian size = 37460 }
-			create_pop = { culture = yankee size = 1423480 }
+			create_pop = { culture = cm_italian size = 37460 }
 		}
 	}
 	s:STATE_MONTANA = {
 		region_state:USA = {
-			create_pop = { culture = yankee size = 379332 }
+			create_pop = { culture = cm_american size = 379332 }
 			create_pop = { culture = afro_american size = 1028 }
 			create_pop = { culture = norwegian size = 41120 }
-			create_pop = { culture = north_german size = 46260 }
+			create_pop = { culture = cm_german size = 46260 }
 			create_pop = { culture = irish size = 25700 }
 			create_pop = { culture = siouan size = 10280 }
 			create_pop = { culture = salish size = 5140 }
@@ -776,9 +772,9 @@ POPS = {
 	}
 	s:STATE_NEBRASKA = {
 		region_state:USA = {
-			create_pop = { culture = yankee size = 859104 }
+			create_pop = { culture = cm_american size = 859104 }
 			create_pop = { culture = afro_american size = 16328 }
-			create_pop = { culture = north_german size = 251200 }
+			create_pop = { culture = cm_german size = 251200 }
 			create_pop = { culture = czech size = 62800 }
 			create_pop = { culture = swedish size = 62800 }
 			create_pop = { culture = dakota size = 3768 }
@@ -786,9 +782,9 @@ POPS = {
 	}
 	s:STATE_NEVADA = {
 		region_state:USA = {
-			create_pop = { culture = yankee size = 124696 }
+			create_pop = { culture = cm_american size = 124696 }
 			create_pop = { culture = afro_american size = 2574 }
-			create_pop = { culture = north_italian size = 5720 }
+			create_pop = { culture = cm_italian size = 5720 }
 			create_pop = { culture = basque size = 2860 }
 			create_pop = { culture = paiute size = 4290 }
 			create_pop = { culture = mexican size = 2860 }
@@ -806,14 +802,14 @@ POPS = {
 		region_state:CAN = {
 			create_pop = { culture = anglo_canadian size = 893000 }
 			create_pop = { culture = franco_canadian size = 235000 }
-			create_pop = { culture = north_german size = 23500 }
+			create_pop = { culture = cm_german size = 23500 }
 			create_pop = { culture = scottish_gaelic size = 17625 }
 			create_pop = { culture = algonquian size = 5875 }
 		}
 	}
 	s:STATE_NEW_HAMPSHIRE = {
 		region_state:USA = {
-			create_pop = { culture = yankee size = 340366 }
+			create_pop = { culture = cm_american size = 340366 }
 			create_pop = { culture = afro_american size = 494 }
 			create_pop = { culture = franco_canadian size = 118560 }
 			create_pop = { culture = irish size = 34580 }
@@ -821,18 +817,18 @@ POPS = {
 	}
 	s:STATE_NEW_JERSEY = {
 		region_state:USA = {
-			create_pop = { culture = yankee size = 1971988 }
+			create_pop = { culture = cm_american size = 1971988 }
 			create_pop = { culture = afro_american size = 274012 }
-			create_pop = { culture = south_italian size = 718720 }
+			create_pop = { culture = cm_italian size = 718720 }
 			create_pop = { culture = irish size = 449200 }
-			create_pop = { culture = north_german size = 404280 }
+			create_pop = { culture = cm_german size = 404280 }
 			create_pop = { culture = polish size = 359360 }
 			create_pop = { culture = ashkenazi size = 314440 }
 		}
 	}
 	s:STATE_NEW_MEXICO = {
 		region_state:USA = {
-			create_pop = { culture = yankee size = 277134 }
+			create_pop = { culture = cm_american size = 277134 }
 			create_pop = { culture = afro_american size = 6171 }
 			create_pop = { culture = mexican size = 235620 }
 			create_pop = { culture = navajo size = 22440 }
@@ -842,13 +838,13 @@ POPS = {
 	}
 	s:STATE_NEW_YORK = {
 		region_state:USA = {
-			create_pop = { culture = yankee size = 4823280 }
+			create_pop = { culture = cm_american size = 4823280 }
 			create_pop = { culture = afro_american size = 723492 }
 			create_pop = { culture = ashkenazi size = 2143680 }
-			create_pop = { culture = south_italian size = 2009700 }
+			create_pop = { culture = cm_italian size = 2009700 }
 			create_pop = { culture = irish size = 1607760 }
 			create_pop = { culture = polish size = 803880 }
-			create_pop = { culture = north_german size = 1071840 }
+			create_pop = { culture = cm_german size = 1071840 }
 			create_pop = { culture = caribeno size = 200970 }
 			create_pop = { culture = iroquoian size = 13398 }
 		}
@@ -870,17 +866,17 @@ POPS = {
 	}
 	s:STATE_NORTH_CAROLINA = {
 		region_state:USA = {
-			create_pop = { culture = dixie size = 2716498 }
+			create_pop = { culture = cm_american size = 2716498 }
 			create_pop = { culture = afro_american size = 982090 }
 			create_pop = { culture = cherokee size = 7412 }
 		}
 	}
 	s:STATE_NORTH_DAKOTA = {
 		region_state:USA = {
-			create_pop = { culture = yankee size = 240540 }
+			create_pop = { culture = cm_american size = 240540 }
 			create_pop = { culture = afro_american size = 570 }
 			create_pop = { culture = norwegian size = 165300 }
-			create_pop = { culture = north_german size = 136800 }
+			create_pop = { culture = cm_german size = 136800 }
 			create_pop = { culture = ukrainian size = 17100 }
 			create_pop = { culture = dakota size = 9690 }
 		}
@@ -904,12 +900,12 @@ POPS = {
 	}
 	s:STATE_OHIO = {
 		region_state:USA = {
-			create_pop = { culture = yankee size = 4710024 }
+			create_pop = { culture = cm_american size = 4710024 }
 			create_pop = { culture = afro_american size = 435696 }
-			create_pop = { culture = north_german size = 826320 }
+			create_pop = { culture = cm_german size = 826320 }
 			create_pop = { culture = polish size = 300480 }
 			create_pop = { culture = slovak size = 300480 }
-			create_pop = { culture = south_italian size = 300480 }
+			create_pop = { culture = cm_italian size = 300480 }
 			create_pop = { culture = hungarian size = 187800 }
 			create_pop = { culture = irish size = 300480 }
 			create_pop = { culture = ashkenazi size = 150240 }
@@ -917,20 +913,19 @@ POPS = {
 	}
 	s:STATE_OKLAHOMA = {
 		region_state:USA = {
-			create_pop = { culture = dixie size = 1255520 }
+			create_pop = { culture = cm_american size = 1893920 }
 			create_pop = { culture = afro_american size = 148960 }
 			create_pop = { culture = cherokee size = 42560 }
 			create_pop = { culture = muskogean size = 31920 }
 			create_pop = { culture = siouan size = 10640 }
-			create_pop = { culture = yankee size = 638400 }
 		}
 	}
 	s:STATE_ONTARIO = {
 		region_state:CAN = {
 			create_pop = { culture = anglo_canadian size = 3248000 }
 			create_pop = { culture = franco_canadian size = 365400 }
-			create_pop = { culture = north_german size = 162400 }
-			create_pop = { culture = north_italian size = 60900 }
+			create_pop = { culture = cm_german size = 162400 }
+			create_pop = { culture = cm_italian size = 60900 }
 			create_pop = { culture = ukrainian size = 60900 }
 			create_pop = { culture = polish size = 81200 }
 			create_pop = { culture = ashkenazi size = 60900 }
@@ -939,9 +934,9 @@ POPS = {
 	}
 	s:STATE_OREGON = {
 		region_state:USA = {
-			create_pop = { culture = yankee size = 1138638 }
+			create_pop = { culture = cm_american size = 1138638 }
 			create_pop = { culture = afro_american size = 8028 }
-			create_pop = { culture = north_german size = 107040 }
+			create_pop = { culture = cm_german size = 107040 }
 			create_pop = { culture = norwegian size = 40140 }
 			create_pop = { culture = swedish size = 40140 }
 			create_pop = { culture = salish size = 4014 }
@@ -949,7 +944,7 @@ POPS = {
 	}
 	s:STATE_PANAMA = {
 		region_state:USA = {
-			create_pop = { culture = yankee size = 30250 }
+			create_pop = { culture = cm_american size = 30250 }
 			create_pop = { culture = afro_caribbean size = 22000 }
 			create_pop = { culture = central_american size = 2750 }
 		}
@@ -981,8 +976,8 @@ POPS = {
 			create_pop = { culture = sulista size = 1025666 }
 			create_pop = { culture = brazilian size = 99258 }
 			create_pop = { culture = afro_brazilian size = 115801 }
-			create_pop = { culture = north_german size = 181973 }
-			create_pop = { culture = north_italian size = 165430 }
+			create_pop = { culture = cm_german size = 181973 }
+			create_pop = { culture = cm_italian size = 165430 }
 			create_pop = { culture = polish size = 49629 }
 			create_pop = { culture = japanese size = 8272 }
 			create_pop = { culture = guarani size = 8272 }
@@ -1002,19 +997,19 @@ POPS = {
 	s:STATE_PATAGONIA = {
 		region_state:ARG = {
 			create_pop = { culture = platinean size = 231886 }
-			create_pop = { culture = north_italian size = 26128 }
+			create_pop = { culture = cm_italian size = 26128 }
 			create_pop = { culture = spanish size = 35926 }
 			create_pop = { culture = patagonian size = 16330 }
 			create_pop = { culture = south_andean size = 13064 }
-			create_pop = { culture = north_german size = 3266 }
+			create_pop = { culture = cm_german size = 3266 }
 		}
 	}
 	s:STATE_PENNSYLVANIA = {
 		region_state:USA = {
-			create_pop = { culture = yankee size = 3798410 }
+			create_pop = { culture = cm_american size = 3798410 }
 			create_pop = { culture = afro_american size = 542630 }
-			create_pop = { culture = north_german size = 1677220 }
-			create_pop = { culture = south_italian size = 986600 }
+			create_pop = { culture = cm_german size = 1677220 }
+			create_pop = { culture = cm_italian size = 986600 }
 			create_pop = { culture = polish size = 789280 }
 			create_pop = { culture = irish size = 887940 }
 			create_pop = { culture = slovak size = 493300 }
@@ -1050,7 +1045,7 @@ POPS = {
 		region_state:USA = {
 			create_pop = { culture = caribeno size = 1596000 }
 			create_pop = { culture = afro_caribeno size = 483000 }
-			create_pop = { culture = yankee size = 21000 }
+			create_pop = { culture = cm_american size = 21000 }
 		}
 	}
 	s:STATE_QUEBEC = {
@@ -1058,16 +1053,16 @@ POPS = {
 			create_pop = { culture = franco_canadian size = 2916000 }
 			create_pop = { culture = anglo_canadian size = 504000 }
 			create_pop = { culture = ashkenazi size = 72000 }
-			create_pop = { culture = south_italian size = 36000 }
+			create_pop = { culture = cm_italian size = 36000 }
 			create_pop = { culture = irish size = 54000 }
 			create_pop = { culture = cree size = 18000 }
 		}
 	}
 	s:STATE_RHODE_ISLAND = {
 		region_state:USA = {
-			create_pop = { culture = yankee size = 319550 }
+			create_pop = { culture = cm_american size = 319550 }
 			create_pop = { culture = afro_american size = 11550 }
-			create_pop = { culture = south_italian size = 146300 }
+			create_pop = { culture = cm_italian size = 146300 }
 			create_pop = { culture = franco_canadian size = 115500 }
 			create_pop = { culture = irish size = 115500 }
 			create_pop = { culture = portuguese size = 38500 }
@@ -1079,7 +1074,7 @@ POPS = {
 			create_pop = { culture = brazilian size = 3198720 }
 			create_pop = { culture = afro_brazilian size = 1499400 }
 			create_pop = { culture = portuguese size = 249900 }
-			create_pop = { culture = north_italian size = 49980 }
+			create_pop = { culture = cm_italian size = 49980 }
 		}
 	}
 	s:STATE_RIO_GRANDE = {
@@ -1088,7 +1083,7 @@ POPS = {
 			create_pop = { culture = oodham size = 18800 }
 			create_pop = { culture = apache size = 3760 }
 			create_pop = { culture = han size = 5640 }
-			create_pop = { culture = north_german size = 18800 }
+			create_pop = { culture = cm_german size = 18800 }
 		}
 	}
 	s:STATE_RIO_GRANDE_DO_NORTE = {
@@ -1103,8 +1098,8 @@ POPS = {
 			create_pop = { culture = sulista size = 2328038 }
 			create_pop = { culture = brazilian size = 225294 }
 			create_pop = { culture = afro_brazilian size = 262843 }
-			create_pop = { culture = north_german size = 413039 }
-			create_pop = { culture = north_italian size = 375490 }
+			create_pop = { culture = cm_german size = 413039 }
+			create_pop = { culture = cm_italian size = 375490 }
 			create_pop = { culture = polish size = 112647 }
 			create_pop = { culture = japanese size = 18774 }
 			create_pop = { culture = guarani size = 18774 }
@@ -1113,11 +1108,11 @@ POPS = {
 	s:STATE_RIO_NEGRO = {
 		region_state:ARG = {
 			create_pop = { culture = platinean size = 538535 }
-			create_pop = { culture = north_italian size = 60680 }
+			create_pop = { culture = cm_italian size = 60680 }
 			create_pop = { culture = spanish size = 83435 }
 			create_pop = { culture = patagonian size = 37925 }
 			create_pop = { culture = south_andean size = 30340 }
-			create_pop = { culture = north_german size = 7585 }
+			create_pop = { culture = cm_german size = 7585 }
 		}
 	}
 	s:STATE_SANTA_CATARINA = {
@@ -1125,8 +1120,8 @@ POPS = {
 			create_pop = { culture = sulista size = 850826 }
 			create_pop = { culture = brazilian size = 82338 }
 			create_pop = { culture = afro_brazilian size = 96061 }
-			create_pop = { culture = north_german size = 150953 }
-			create_pop = { culture = north_italian size = 137230 }
+			create_pop = { culture = cm_german size = 150953 }
+			create_pop = { culture = cm_italian size = 137230 }
 			create_pop = { culture = polish size = 41169 }
 			create_pop = { culture = japanese size = 6862 }
 			create_pop = { culture = guarani size = 6862 }
@@ -1144,10 +1139,10 @@ POPS = {
 	s:STATE_SANTA_FE = {
 		region_state:ARG = {
 			create_pop = { culture = platinean size = 1675182 }
-			create_pop = { culture = north_italian size = 437004 }
+			create_pop = { culture = cm_italian size = 437004 }
 			create_pop = { culture = spanish size = 218502 }
 			create_pop = { culture = ashkenazi size = 24278 }
-			create_pop = { culture = north_german size = 48556 }
+			create_pop = { culture = cm_german size = 48556 }
 			create_pop = { culture = alemannic size = 24278 }
 		}
 	}
@@ -1156,7 +1151,7 @@ POPS = {
 			create_pop = { culture = south_andean size = 2591771 }
 			create_pop = { culture = patagonian size = 142405 }
 			create_pop = { culture = spanish size = 42722 }
-			create_pop = { culture = north_german size = 42722 }
+			create_pop = { culture = cm_german size = 42722 }
 			create_pop = { culture = croat size = 14240 }
 			create_pop = { culture = aimara size = 14240 }
 		}
@@ -1180,8 +1175,7 @@ POPS = {
 			create_pop = { culture = paulista size = 5072220 }
 			create_pop = { culture = brazilian size = 654480 }
 			create_pop = { culture = afro_brazilian size = 899910 }
-			create_pop = { culture = south_italian size = 572670 }
-			create_pop = { culture = north_italian size = 245430 }
+			create_pop = { culture = cm_italian size = 818100 }
 			create_pop = { culture = japanese size = 204525 }
 			create_pop = { culture = portuguese size = 286335 }
 			create_pop = { culture = spanish size = 204525 }
@@ -1191,7 +1185,7 @@ POPS = {
 	s:STATE_SASKATCHEWAN = {
 		region_state:CAN = {
 			create_pop = { culture = anglo_canadian size = 408170 }
-			create_pop = { culture = north_german size = 141610 }
+			create_pop = { culture = cm_german size = 141610 }
 			create_pop = { culture = ukrainian size = 83300 }
 			create_pop = { culture = norwegian size = 66640 }
 			create_pop = { culture = franco_canadian size = 49980 }
@@ -1207,7 +1201,7 @@ POPS = {
 			create_pop = { culture = oodham size = 5697 }
 			create_pop = { culture = apache size = 1139 }
 			create_pop = { culture = han size = 1709 }
-			create_pop = { culture = north_german size = 5697 }
+			create_pop = { culture = cm_german size = 5697 }
 		}
 	}
 	s:STATE_SONORA = {
@@ -1216,7 +1210,7 @@ POPS = {
 			create_pop = { culture = oodham size = 4413 }
 			create_pop = { culture = apache size = 883 }
 			create_pop = { culture = han size = 1324 }
-			create_pop = { culture = north_german size = 4413 }
+			create_pop = { culture = cm_german size = 4413 }
 		}
 	}
 	s:STATE_SOUTH_ATLANTIC_ISLANDS = {
@@ -1227,15 +1221,15 @@ POPS = {
 	}
 	s:STATE_SOUTH_CAROLINA = {
 		region_state:USA = {
-			create_pop = { culture = dixie size = 1161600 }
+			create_pop = { culture = cm_american size = 1161600 }
 			create_pop = { culture = afro_american size = 774400 }
 		}
 	}
 	s:STATE_SOUTH_DAKOTA = {
 		region_state:USA = {
-			create_pop = { culture = yankee size = 343392 }
+			create_pop = { culture = cm_american size = 343392 }
 			create_pop = { culture = afro_american size = 588 }
-			create_pop = { culture = north_german size = 129360 }
+			create_pop = { culture = cm_german size = 129360 }
 			create_pop = { culture = norwegian size = 88200 }
 			create_pop = { culture = dakota size = 26460 }
 		}
@@ -1245,23 +1239,23 @@ POPS = {
 			create_pop = { culture = south_andean size = 94731 }
 			create_pop = { culture = patagonian size = 5205 }
 			create_pop = { culture = spanish size = 1562 }
-			create_pop = { culture = north_german size = 1562 }
+			create_pop = { culture = cm_german size = 1562 }
 			create_pop = { culture = croat size = 520 }
 			create_pop = { culture = aimara size = 520 }
 		}
 	}
 	s:STATE_TENNESSEE = {
 		region_state:USA = {
-			create_pop = { culture = dixie size = 2566790 }
+			create_pop = { culture = cm_american size = 2566790 }
 			create_pop = { culture = afro_american size = 507210 }
 		}
 	}
 	s:STATE_TEXAS = {
 		region_state:USA = {
-			create_pop = { culture = dixie size = 4678050 }
+			create_pop = { culture = cm_american size = 4678050 }
 			create_pop = { culture = afro_american size = 971595 }
 			create_pop = { culture = mexican size = 1079550 }
-			create_pop = { culture = north_german size = 359850 }
+			create_pop = { culture = cm_german size = 359850 }
 			create_pop = { culture = czech size = 107955 }
 		}
 	}
@@ -1271,7 +1265,7 @@ POPS = {
 			create_pop = { culture = guarani size = 43368 }
 			create_pop = { culture = south_andean size = 21684 }
 			create_pop = { culture = spanish size = 32526 }
-			create_pop = { culture = north_italian size = 21684 }
+			create_pop = { culture = cm_italian size = 21684 }
 			create_pop = { culture = polish size = 16263 }
 			create_pop = { culture = ukrainian size = 16263 }
 		}
@@ -1280,14 +1274,14 @@ POPS = {
 		region_state:URU = {
 			create_pop = { culture = platinean size = 1613200 }
 			create_pop = { culture = spanish size = 239800 }
-			create_pop = { culture = north_italian size = 261600 }
+			create_pop = { culture = cm_italian size = 261600 }
 			create_pop = { culture = afro_brazilian size = 43600 }
 			create_pop = { culture = ashkenazi size = 21800 }
 		}
 	}
 	s:STATE_UTAH = {
 		region_state:USA = {
-			create_pop = { culture = yankee size = 584408 }
+			create_pop = { culture = cm_american size = 584408 }
 			create_pop = { culture = afro_american size = 2552 }
 			create_pop = { culture = danish size = 38280 }
 			create_pop = { culture = paiute size = 3190 }
@@ -1298,16 +1292,15 @@ POPS = {
 	s:STATE_VERACRUZ = {
 		region_state:MEX = {
 			create_pop = { culture = mexican size = 1869210 }
-			create_pop = { culture = nahua size = 173880 }
+			create_pop = { culture = nahua size = 260820 }
 			create_pop = { culture = tarascan size = 15214 }
 			create_pop = { culture = zapotec size = 6520 }
-			create_pop = { culture = nahua size = 86940 }
 			create_pop = { culture = spanish size = 21735 }
 		}
 	}
 	s:STATE_VERMONT = {
 		region_state:USA = {
-			create_pop = { culture = yankee size = 266418 }
+			create_pop = { culture = cm_american size = 266418 }
 			create_pop = { culture = afro_american size = 342 }
 			create_pop = { culture = franco_canadian size = 58140 }
 			create_pop = { culture = irish size = 17100 }
@@ -1315,17 +1308,17 @@ POPS = {
 	}
 	s:STATE_VIRGINIA = {
 		region_state:USA = {
-			create_pop = { culture = dixie size = 2473240 }
+			create_pop = { culture = cm_american size = 2473240 }
 			create_pop = { culture = afro_american size = 738760 }
 		}
 	}
 	s:STATE_WASHINGTON = {
 		region_state:USA = {
-			create_pop = { culture = yankee size = 1759472 }
+			create_pop = { culture = cm_american size = 1759472 }
 			create_pop = { culture = afro_american size = 22880 }
 			create_pop = { culture = norwegian size = 160160 }
 			create_pop = { culture = swedish size = 137280 }
-			create_pop = { culture = north_german size = 183040 }
+			create_pop = { culture = cm_german size = 183040 }
 			create_pop = { culture = salish size = 16016 }
 			create_pop = { culture = japanese size = 9152 }
 		}
@@ -1356,7 +1349,7 @@ POPS = {
 		region_state:USA = {
 			create_pop = { culture = afro_caribbean size = 21320 }
 			create_pop = { culture = caribeno size = 2600 }
-			create_pop = { culture = yankee size = 1300 }
+			create_pop = { culture = cm_american size = 1300 }
 			create_pop = { culture = danish size = 780 }
 		}
 		region_state:VNZ = {
@@ -1379,18 +1372,17 @@ POPS = {
 	}
 	s:STATE_WEST_VIRGINIA = {
 		region_state:USA = {
-			create_pop = { culture = dixie size = 1132120 }
+			create_pop = { culture = cm_american size = 1643400 }
 			create_pop = { culture = afro_american size = 109560 }
-			create_pop = { culture = south_italian size = 54780 }
+			create_pop = { culture = cm_italian size = 54780 }
 			create_pop = { culture = polish size = 18260 }
-			create_pop = { culture = yankee size = 511280 }
 		}
 	}
 	s:STATE_WISCONSIN = {
 		region_state:USA = {
-			create_pop = { culture = yankee size = 1580333 }
+			create_pop = { culture = cm_american size = 1580333 }
 			create_pop = { culture = afro_american size = 22169 }
-			create_pop = { culture = north_german size = 1045110 }
+			create_pop = { culture = cm_german size = 1045110 }
 			create_pop = { culture = polish size = 285030 }
 			create_pop = { culture = norwegian size = 221690 }
 			create_pop = { culture = algonquian size = 12668 }
@@ -1398,9 +1390,9 @@ POPS = {
 	}
 	s:STATE_WYOMING = {
 		region_state:USA = {
-			create_pop = { culture = yankee size = 224028 }
+			create_pop = { culture = cm_american size = 224028 }
 			create_pop = { culture = afro_american size = 2032 }
-			create_pop = { culture = north_german size = 17780 }
+			create_pop = { culture = cm_german size = 17780 }
 			create_pop = { culture = mexican size = 7620 }
 			create_pop = { culture = siouan size = 2540 }
 		}
@@ -1425,10 +1417,9 @@ POPS = {
 	s:STATE_ZACATECAS = {
 		region_state:MEX = {
 			create_pop = { culture = mexican size = 685076 }
-			create_pop = { culture = nahua size = 63728 }
+			create_pop = { culture = nahua size = 95592 }
 			create_pop = { culture = tarascan size = 5576 }
 			create_pop = { culture = zapotec size = 2390 }
-			create_pop = { culture = nahua size = 31864 }
 			create_pop = { culture = spanish size = 7966 }
 		}
 	}
