@@ -4,7 +4,7 @@ BUILDINGS = {
 		region_state:SIA = {
 			create_building = {
 				building = "building_naval_administration"
-				add_ownership = { country = { country = "c:SIA" levels = 1 } }
+				add_ownership = { country = { country = "c:SIA" levels = 2 } }
 				reserves = 1
 				activate_production_methods = { "pm_simple_sailor_recruitment" }
 			}
@@ -14,7 +14,7 @@ BUILDINGS = {
 		region_state:JAP = {
 			create_building = {
 				building = "building_naval_administration"
-				add_ownership = { country = { country = "c:JAP" levels = 1 } }
+				add_ownership = { country = { country = "c:JAP" levels = 2 } }
 				reserves = 1
 				activate_production_methods = { "pm_simple_sailor_recruitment" }
 			}

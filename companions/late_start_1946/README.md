@@ -11,11 +11,10 @@ crash, the last three to August 1947.
   Workshop mod Cold War Era (1950) works this way on game 1.15.3.
 - `common/history/extra_history.txt` replaces the main mod's file of that name, which gives every country its 1836 laws.
   What a new system in the main mod adds there has to be added here too.
-- `debug.log` carries these `TE_SELF_CHECK` lines: `late_start_date`, `late_start_map`, `late_start_people`,
-  `late_start_cultures`, `late_start_buildings`, after a month `late_start_month`, `late_start_literacy`, `late_start_power`,
-  `late_start_ages`, `late_start_treasuries` and `late_start_services`, `late_start_punjab` in the month
-  after India is divided, and `late_start_transfers` in December 1946. `TE_LATE_START` lines say which rulers or laws did not hold.
-  If that one says BROKEN, take the `if` on `xCEAF5E` out of `te_late_start_partition_india`: Pakistan then keeps
+- `debug.log` carries `TE_SELF_CHECK` lines whose names start with `late_start_`: some as the campaign opens, most after a
+  month, a few in March or April 1946, `late_start_punjab` in the month after India is divided, and `late_start_transfers`
+  in December 1946. The playtest list says what each means. `TE_LATE_START` lines say which rulers or laws did not hold. If `late_start_punjab` says BROKEN, take
+  the `if` on `xCEAF5E` out of `te_late_start_partition_india`: Pakistan then keeps
   the state whole.
 
 ## The political map
@@ -38,14 +37,6 @@ crash, the last three to August 1947.
 [docs/economy_method.md](docs/economy_method.md) says how, and what is still rough. Run it after any edit to `data/`.
 `tools/estimate_economy.py` then works out prices, GDP and each building's profit from the files, without the game.
 
-## Ages
-
-The main mod's census keeps each state's people by age and sex. `data/ages/` has the UN's figures for 1946 and says which
-country's ages each territory takes, so the Soviet Union opens with two men to three women of working age.
-[docs/ages_method.md](docs/ages_method.md) has the rules. `tools/build_ages.py` writes
-`common/scripted_effects/te_demog_start_ring.txt`, which replaces the main mod's file of that name. Run it after an edit
-to `data/ages/` or to the map; `build_ages.py report` shows what the ages do to each country's workforce.
-
 ## Public services, debt and gold
 
 `data/services.csv` gives each country's schools, hospitals, police, pensions and ministries, and its debt or gold.
@@ -58,6 +49,14 @@ since laws decide which services a country has, and after a change to literacy o
 `data/companies.csv` scores the companies of each country and says which ones it starts with.
 `tools/build_companies.py` hands them buildings out of what `build_economy.py` made and founds them, as that tool's last step.
 [docs/companies_method.md](docs/companies_method.md) has the score, the rules and what the companies do to the economy.
+
+## Ages
+
+The main mod's census keeps each state's people by age and sex. `data/ages/` has the UN's figures for 1946 and says which
+country's ages each territory takes, so the Soviet Union opens with two men to three women of working age.
+[docs/ages_method.md](docs/ages_method.md) has the rules. `tools/build_ages.py` writes
+`common/scripted_effects/te_demog_start_ring.txt`, which replaces the main mod's file of that name. Run it after an edit
+to `data/ages/` or to the map; `build_ages.py report` shows what the ages do to each country's workforce.
 
 ## Merged cultures
 
@@ -78,8 +77,15 @@ the atomic bombs in Japan is written by hand, in `common/scripted_effects/te_lat
 ## Leaders and forces
 
 `data/leaders/` and `data/forces/` hold who led each country and what it had under arms, and `tools/build_people.py`
-writes the characters, formations and naval bases (battalions bring their own barracks).
+writes the characters, formations and naval bases (battalions bring their own barracks). `data/ship_names.csv` names the
+big ships and flagships, and `data/ship_designs.csv` holds the design each type of ship starts with.
 [docs/people_method.md](docs/people_method.md) has the rules. Run `build_economy.py` after a change to `data/forces/`, because arms factories are sized to the armies.
+`tools/read_fleets.py` lists each country's ships and designs in a save, to see what the AI did with them.
+
+## Culture and famous people
+
+`data/culture/` holds the luminaries, past world events, specialties, monuments and trophies, and `tools/build_culture.py`
+turns them into script. [docs/culture_method.md](docs/culture_method.md) has the rules.
 
 ## Written by hand
 
@@ -97,11 +103,16 @@ writes the characters, formations and naval bases (battalions bring their own ba
 - The United Nations, founded in the first months with its real founding members, through the main mod's own effects.
 - `common/character_templates/zz_te_late_start_executives.txt`: the heads of Misr and A. P. Møller, whose last years vanilla
   has swapped.
+- The colonial empires, spy networks, rocket research and expected living standards of 1946, in
+  `common/scripted_effects/te_late_start_systems.txt`. [docs/systems_method.md](docs/systems_method.md) has the figures
+  and their sources. `common/script_values/te_late_start_expectations.txt` follows `data/prewar_incomes.csv`: change both.
 - `common/scripted_triggers/te_start_date_triggers.txt` replaces the main mod's file of that name, so that its rules about
   "after the start date" mean 1946.
 - `common/journal_entries/te_late_start_retired_entries.txt` and the flags at the end of `extra_history.txt` close
   vanilla's journal entries about events that were over by 1946. [docs/vanilla_content.md](docs/vanilla_content.md)
   explains the inventory they follow.
+- `common/scripted_effects/te_late_start_culture.txt` and `common/on_actions/zz_te_late_start_culture_on_actions.txt`: how
+  the culture tables are laid down, the Nobel Prize, the Games of 1948 and the Cup of 1950.
 - `common/history/buildings/te_late_start_landmarks.txt`: the canals and landmarks standing in 1946.
 - The `zz_te_late_start_retired_events.txt` files in `events/` and its folders, the closed pools at the end of the
   on_actions file and more flags do the same for 116 of vanilla's 2,407 events, from

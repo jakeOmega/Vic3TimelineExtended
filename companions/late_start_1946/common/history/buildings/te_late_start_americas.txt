@@ -1895,7 +1895,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CAN" levels = 1 region = "STATE_ONTARIO" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_open_hearth_process" "pm_watertube_boiler_building_steel_mill" "pm_no_emissions_control" "pm_maintenance" "pm_no_carbon_capture_steelmaking_process" "pm_no_carbon_capture_automation_building_steel_mill" }
+				activate_production_methods = { "pm_open_hearth_process" "pm_rotary_valve_engine_building_steel_mill" "pm_no_emissions_control" "pm_maintenance" "pm_no_carbon_capture_steelmaking_process" "pm_no_carbon_capture_automation_building_steel_mill" }
 			}
 			create_building = {
 				building = "building_sulfur_mine"
@@ -6367,7 +6367,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_tobacco_plantation"
 				add_ownership = {
-					building = { type = "building_tobacco_plantation" country = "c:USA" levels = 18 region = "STATE_ILLINOIS" }
+					building = { type = "building_tobacco_plantation" country = "c:USA" levels = 19 region = "STATE_ILLINOIS" }
 				}
 				reserves = 1
 				activate_production_methods = { "automatic_irrigation_building_tobacco_plantation" "electric_rollers" "radio_stations_tobacco" "pm_steam_rail_transport" "pm_hand_harvesting" }
@@ -12495,7 +12495,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_construction_sector"
 				add_ownership = {
-					country = { country = "c:USA" levels = 10 }
+					country = { country = "c:USA" levels = 11 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_arc_welded_buildings" "pm_no_construction_automation" "pm_construction_no_effect" "pm_maintenance" }
@@ -12695,7 +12695,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_railway"
 				add_ownership = {
-					country = { country = "c:USA" levels = 20 }
+					country = { country = "c:USA" levels = 21 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_diesel_trains" "pm_steel_passenger_carriages" "pm_maintenance_graded_light" }
@@ -17736,7 +17736,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_motor_industry"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 6 region = "STATE_NEW_YORK" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 5 region = "STATE_NEW_YORK" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_diesel_engines" "pm_rotary_valve_engine_building_motor_industry" "pm_maintenance" "pm_no_carbon_capture_base_building_motor_industry" "pm_no_carbon_capture_automation_building_motor_industry" }

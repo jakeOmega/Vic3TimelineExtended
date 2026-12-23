@@ -15,7 +15,7 @@ PCN,Shanxi-Chahar-Hebei Field Army,army,BEIJING,180,,,BEIJING=2;ZHILI=2,Nie,,Est
 PCN,Shanxi-Suiyuan and Yan'an Armies,army,SHANXI,110,,,SHANXI=2;XIAN=1;HINGGAN=1,He,,Estimate
 MGL,Mongolian People's Army,army,URGA,40,armor=25,,URGA=3;ULIASTAI=2,Khorloogiin,choibalsan,"Estimate, half of the 80,000 it was said to have before cuts in 1949. Mostly cavalry, with a little armor"
 JAP,Demobilization Bureaus,army,KANTO,10,,,KANTO,,shidehara_cabinet,"Japan had no army: the ministries became demobilization offices on December 1, 1945. The smallest force that lets the country work, for the palace guard and the offices"
-JAP,Repatriation and Minesweeping Fleet,fleet,KANTO,,,transport=60;destroyer=20,KYUSHU=1;CHUGOKU=1;KANTO=1,,,"Estimate. Disarmed ships that brought people home; most were given up or scrapped by 1948, so a treaty should keep Japan from fighting with them"
+JAP,Repatriation and Minesweeping Fleet,fleet,KANTO,,,transport=80,KYUSHU=1;CHUGOKU=1;KANTO=1,,japan_repatriation,"Disarmed ships that brought people home: 172 former navy ships at the peak, most of them small escorts, here as transports. Most were given up or scrapped by 1948"
 SKO,Korean Constabulary,army,SEOUL,5,,,SEOUL,,,"Founded on January 15, 1946; about 5,000 men by the end of the year. American troops are in the American rows"
 NKO,Peace Preservation Corps,army,PYONGYANG,20,,,PYONGYANG=2;SARIWON=1,Choe,,Estimate of the security units that became the army in 1948. Soviet troops are in the Soviet rows
 VNM,National Guard,army,TONKIN,45,,,TONKIN=2;ANNAM=1,Vo,,"Estimate. About 50,000 regulars by the end of 1945 over both rows, and militia who fought in the south"

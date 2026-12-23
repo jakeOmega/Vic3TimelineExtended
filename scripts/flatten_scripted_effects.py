@@ -45,8 +45,9 @@ EFFECTS_DIR = Path("common") / "scripted_effects"
 OUT_DIR = REPO_ROOT / "build" / "flat"
 
 # Names a session outside the mod's own script calls (the QA harness's setups and the console), and names a companion mod
-# replaces by a file of the same path (companions/late_start_1946). Kept as effects.
-KEEP: frozenset[str] = frozenset({"te_demog_start_ring"})
+# replaces by a file of the same path (companions/late_start_1946), and te_demog_rf_move, which its transfers of Germans
+# call. Kept as effects.
+KEEP: frozenset[str] = frozenset({"te_demog_start_ring", "te_demog_rf_move"})
 
 _IDENT = re.compile(r"(?<![\w$.:@])[A-Za-z_][A-Za-z0-9_]*(?![\w$])")
 _PARAM = re.compile(r"\$([A-Za-z0-9_]+)(?:\|([^$]*))?\$")
