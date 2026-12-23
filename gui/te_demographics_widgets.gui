@@ -7198,7 +7198,7 @@ types te_demographics_widgets
 		}
 	}
 
-	### Each skill's icon, 24 square in a profession's row (its cell sets 44). Some are placeholders: the textures are listed in
+	### Each skill's icon, 24 square in a profession's row (its cell sets 44). The textures are listed in
 	### docs/systems/demographics_gui_icons.md, and these six lines are the only ones to change.
 	type te_demog_sk_icon_letters = icon {
 		block "size" {
@@ -7249,7 +7249,7 @@ types te_demographics_widgets
 		block "size" {
 			size = { 24 24 }
 		}
-		texture = "gfx/interface/icons/ch_icons/specialty_martial.dds"
+		texture = "gfx/interface/icons/demographics_icons/skill_command.dds"
 		block "tooltip" {
 			tooltip = "te_demog_sk_area_command"
 		}

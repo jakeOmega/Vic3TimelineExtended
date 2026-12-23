@@ -41,7 +41,7 @@ Once deaths by cause are counted (the cell's ready scripted GUI, `te_demog_dc_re
 
 ## Skill icons
 
-The Skills section's six skills: 44 px in a skill's cell, 24 px beside a profession that uses it, so each must still read at 24. Each texture is set once, in its `te_demog_sk_icon_*` type. All were painted on 2026-12-22 but Command, a placeholder (Cultural Hegemony's Martial specialty) until the next render.
+The Skills section's six skills: 44 px in a skill's cell, 24 px beside a profession that uses it, so each must still read at 24. Each texture is set once, in its `te_demog_sk_icon_*` type. All were painted on 2026-12-22, Command a day later.
 
 | Skill | Icon | Final art | File |
 |---|---|---|---|
@@ -50,7 +50,7 @@ The Skills section's six skills: 44 px in a skill's cell, 24 px beside a profess
 | Mechanics | `gfx/interface/icons/demographics_icons/skill_mechanics.dds` | a copper-brown gear wheel with a spanner across it | `gfx/interface/icons/demographics_icons/skill_mechanics.dds` |
 | Crafts | `gfx/interface/icons/demographics_icons/skill_crafts.dds` | a wooden carpenter's hand plane | `gfx/interface/icons/demographics_icons/skill_crafts.dds` |
 | Commerce | `gfx/interface/icons/demographics_icons/skill_commerce.dds` | a leather coin purse spilling gold coins | `gfx/interface/icons/demographics_icons/skill_commerce.dds` |
-| Command | `gfx/interface/icons/ch_icons/specialty_martial.dds` | an officer's dark red bicorne hat | `gfx/interface/icons/demographics_icons/skill_command.dds` |
+| Command | `gfx/interface/icons/demographics_icons/skill_command.dds` | an officer's dark red cap with gold braid | `gfx/interface/icons/demographics_icons/skill_command.dds` |
 
 ## History pips
 
