@@ -3,7 +3,7 @@
 A separate mod, switched on in the playset **after** Vic3TimelineExtended. `scripts/deploy.sh` doesn't copy it.
 
 The 1946 map, governments, laws, technology, people, buildings, leaders, armies, navies and treaties are in, and so are
-nine events for the settlements that were still open. **It hasn't been loaded in the game**: only the date change has.
+events for the settlements that were still open and for NATO. **It hasn't been loaded in the game**: only the date change has.
 
 - The date is `NGame.START_DATE`. The last define loaded wins, so the file keeps its `zz_` prefix.
 - `replace_paths` in `.metadata/metadata.json` drops vanilla's files from the history folders this mod rewrites. The
@@ -46,6 +46,9 @@ rules. Run `build_economy.py` after a change to `data/forces/`, because arms fac
 - `events/te_late_start_events.txt`: Iran, Tabriz, Trieste, India, Palestine, Germany and Indonesia. The monthly pulse in
   `common/on_actions/zz_te_late_start_on_actions.txt` sends each on about its real date. The first option is what
   happened, and the AI nearly always takes it. The effects are in `common/scripted_effects/te_late_start_settlements.txt`.
+- NATO, events 10 to 17 of the same file, from April 1949 while the USSR leads a bloc. The United States gives up its own
+  bloc to found it, each founding member is asked, and Britain chooses between NATO and its own bloc. Needs the DLC that
+  brings power blocs.
 - The United Nations, founded in the first months with its real founding members, through the main mod's own effects.
 - `common/scripted_triggers/te_start_date_triggers.txt` replaces the main mod's file of that name, so that its rules about
   "after the start date" mean 1946.

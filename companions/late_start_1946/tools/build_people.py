@@ -155,6 +155,44 @@ def key(text: str) -> str:
     return re.sub(r"\W+", "_", plain.lower()).strip("_")
 
 
+def ruler_problems(rows: list[dict[str, str]]) -> list[str]:
+    """Rulers the game replaces as the campaign opens, by the country's laws (the first test game's log)."""
+    found = []
+    for row in rows:
+        roles = build_map.tags(row["roles"])
+        if "ruler" not in roles or row["tag"] not in nations():
+            continue
+        laws = nations()[row["tag"]][2]
+        votes = not laws & {"law_autocracy", "law_oligarchy", "law_elder_council"}
+        if laws & {"law_monarchy", "law_theocracy", "law_corporate_state"} or not votes:
+            if "ig_leader" in roles and row["tag"] != "NEW":     # the log asked the opposite of Newfoundland's, unexplained
+                found.append(f"{row['tag']} {row['last']}: without a vote for the head of state, a ruler can't lead an interest group")
+        elif laws & {"law_presidential_republic", "law_single_party_state"} and "ig_leader" not in roles:
+            found.append(f"{row['tag']} {row['last']}: an elected president has to lead an interest group")
+    return found
+
+
+def barracks_limit(tag: str) -> int:
+    """The most barracks one state may have, from the country's army law and technologies."""
+    _, techs, laws = nations()[tag]
+    held = [entries("Laws", "laws")[law] for law in laws]
+    held += [entries("Technologies", "technology/technologies")[tech] for tech in techs]
+    modifiers = [block["modifier"][1] for block in held if "modifier" in block]
+    return sum(int(m["state_building_barrack_max_level_add"][1]) for m in modifiers
+               if isinstance(m, dict) and "state_building_barrack_max_level_add" in m)
+
+
+def barracks_problems() -> list[str]:
+    wanted: dict[tuple[str, str], int] = defaultdict(int)
+    for group in GROUPS:
+        for row in build_nations.read_rows("forces", group):
+            if row["kind"] == "army" and row["tag"] in nations():
+                for (state, _), n in battalions(row).items():
+                    wanted[row["tag"], state] += n
+    return [f"forces: {tag} raises {n} battalions in {state}, over the {barracks_limit(tag)} its laws allow"
+            for (tag, state), n in sorted(wanted.items()) if n > barracks_limit(tag)]
+
+
 def leader_problems(row: dict[str, str]) -> list[str]:
     found = []
     roles = build_map.tags(row["roles"])
@@ -169,6 +207,8 @@ def leader_problems(row: dict[str, str]) -> list[str]:
                                          ("ideology", "Ideologies", "ideologies", "ideology_")):
         if row[column] and prefix + row[column] not in entries(kind, folder):
             found.append(f"no {column} {row[column]!r}")
+        elif kind == "Ideologies" and row[column] and entries(kind, folder)[prefix + row[column]].get("character_ideology", ("=", "no"))[1] != "yes":
+            found.append(f"{row[column]!r} is an interest group's ideology, not a person's")
     if not row["culture"]:
         found.append("no culture")
     if row["interest_group"] not in build_nations.INTEREST_GROUPS:
@@ -223,11 +263,49 @@ def problems() -> list[str]:
             found += [f"leaders/{group}: {t} has two rows with the role {role}" for t in sorted({t for t in who if who.count(t) > 1})]
         chiefs = [(r["tag"], r["interest_group"]) for r in leaders if "ig_leader" in build_map.tags(r["roles"])]
         found += [f"leaders/{group}: two leaders for {t}'s {i}" for t, i in sorted({c for c in chiefs if chiefs.count(c) > 1})]
-    return found
+        found += [f"leaders/{group}: {p}" for p in ruler_problems(leaders)]
+    return found or barracks_problems()
+
+
+def early_laws() -> list[tuple[str, str]]:
+    """(country, law) wherever the table gives a law before the technology that unlocks it. The game warns of each."""
+    return [(tag, law) for tag, (_, techs, laws) in sorted(nations().items()) for law in sorted(laws)
+            if not set(entries("Laws", "laws")[law].get("unlocking_technologies", ("", []))[1]) <= techs]
+
+
+def checks(rulers: dict[str, str]) -> str:
+    """Scripted effects that put back the rulers the game replaced, and that log rulers and laws it did not keep."""
+    lines = [STAMP, "", "# As the campaign opens: the table's rulers, wherever the game has put another person in the post",
+             "te_late_start_restore_rulers = {"]
+    for tag, template in sorted(rulers.items()):
+        lines += [f"\tc:{tag} ?= {{", "\t\tif = {", "\t\t\tlimit = {",
+                  f"\t\t\t\tNOT = {{ ruler ?= {{ has_template = {template} }} }}",
+                  f"\t\t\t\tany_scope_character = {{ has_template = {template} }}", "\t\t\t}",
+                  "\t\t\trandom_scope_character = {", f"\t\t\t\tlimit = {{ has_template = {template} }}",
+                  "\t\t\t\tset_character_as_ruler = yes", "\t\t\t}",
+                  f'\t\t\tdebug_log = "TE_LATE_START ruler put back {tag}"', "\t\t}", "\t}"]
+    lines += ["}", "", "# A month in: who is not in the post. A death or a vote can be the reason",
+              "te_late_start_log_rulers = {"]
+    for tag, template in sorted(rulers.items()):
+        lines += [f"\tc:{tag} ?= {{", "\t\tif = {",
+                  f"\t\t\tlimit = {{ NOT = {{ ruler ?= {{ has_template = {template} }} }} }}",
+                  f'\t\t\tdebug_log = "TE_LATE_START ruler lost {tag}"', "\t\t}", "\t}"]
+    lines += ["}", "", "# A month in: the laws given before their technology, which the game warns of and should keep",
+              "te_late_start_log_laws = {"]
+    early: dict[str, list[str]] = defaultdict(list)
+    for tag, law in early_laws():
+        early[tag].append(law)
+    for tag, laws in early.items():
+        lines.append(f"\tc:{tag} ?= {{")
+        for law in laws:
+            lines += ["\t\tif = {", f"\t\t\tlimit = {{ NOT = {{ has_law_or_variant = law_type:{law} }} }}",
+                      f'\t\t\tdebug_log = "TE_LATE_START law lost {tag} {law}"', "\t\t}"]
+        lines.append("\t}")
+    return "\n".join([*lines, "}", ""])
 
 
 def outputs() -> dict[Path, str]:
-    found, names = {}, {}
+    found, names, rulers = {}, {}, {}
     common = ROOT / "common"
 
     def name(text: str) -> str:
@@ -253,6 +331,8 @@ def outputs() -> dict[Path, str]:
             leads = (tag, row["last"]) if {"general", "admiral"} & set(roles) else None
             if leads:
                 made[leads] = template
+            if "ruler" in roles:
+                rulers[tag] = template
             lines = [f"{template} = {{"]
             if row["first"]:
                 lines.append(f"\tfirst_name = {name(row['first'])}")
@@ -317,6 +397,8 @@ def outputs() -> dict[Path, str]:
                       f'\t\t\t\tadd_ownership = {{ country = {{ country = "c:{tag}" levels = {levels} }} }}',
                       "\t\t\t\treserves = 1", f'\t\t\t\tactivate_production_methods = {{ "{method}" }}', "\t\t\t}", "\t\t}", "\t}"]
         found[common / "history" / "buildings" / f"te_late_start_{group}_forces.txt"] = "\n".join([*lines, "}", ""])
+    if rulers:
+        found[common / "scripted_effects" / "te_late_start_checks.txt"] = checks(rulers)
     if names:
         lines = ["l_english:", f" {STAMP}", *(f' {k}:0 "{v}"' for k, v in sorted(names.items()))]
         found[ROOT / "localization" / "english" / "te_late_start_people_l_english.yml"] = "\n".join([*lines, ""])

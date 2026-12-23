@@ -1,12 +1,12 @@
 # How the 1946 political map is made
 
-The rules for the owner, claim, country and subject tables in `data/`. Jake approved the choices marked (Jake) on
+The rules for the owner, claim, country and subject tables in `data/`. The owner approved the choices marked (owner) on
 2026-12-23. If a case fits no rule here, ask the planning thread to add one rather than deciding it for one region.
 
 ## Whose land is it
 
 1. **The map shows January 1, 1946.** Later changes, however soon, belong to play.
-2. **The owner is whoever controlled the land that day** (Jake), not who had the better title. A government counts when it
+2. **The owner is whoever controlled the land that day** (owner), not who had the better title. A government counts when it
    ran the towns, taxes and police of the area, so Communist China, Vietnam and the Indonesian Republic exist from
    the start.
 3. **Land under military occupation** goes to an occupation country where one is on the map (the four German zones, the
@@ -17,13 +17,13 @@ The rules for the owner, claim, country and subject tables in `data/`. Jake appr
 4. **A province is never cut.** It goes to whoever held its main town, or the larger part if it has none. The exception is
    Burgenland, whose province goes to Austria for its larger part, though its main town, Sopron, was Hungarian. Leave out
    anything smaller than a province. Berlin is one province, so it's in the Soviet zone, with the four-power status left to
-   phase 4 (Jake).
+   phase 4 (owner).
 5. **A colony is a country of its own** when it had its own government and army or budget on a large scale (British India,
    the Dutch East Indies, French Indochina). Other colonies are owned directly and unincorporated. In Africa, only
-   Sudan, Morocco, Tunisia and Southern Rhodesia are countries under an overlord (Jake).
+   Sudan, Morocco, Tunisia and Southern Rhodesia are countries under an overlord (owner).
    Two more cases:
    - **Princely states inside British India** stay part of it, though they ran their own affairs. Name the large ones in
-     the notes. Jake may change this at the end of phase 1.
+     the notes. The owner may change this at the end of phase 1.
    - **A protected state outside a colony**, with its own ruler and administration and its own treaty with the
      protecting power, is a protectorate if the game has a tag for it and it fills at least a province: the Gulf states,
      Tonga, Bhutan, the Maldives. One under military administration that day, such as Brunei, is the occupier's land. In
@@ -39,14 +39,14 @@ The rules for the owner, claim, country and subject tables in `data/`. Jake appr
 8. **Subject or independent:** a country is a subject when a treaty or an occupation gave the overlord formal control of its
    government or foreign affairs. Aid, influence or troops nearby don't make one, so Tabriz and Mahabad are independent.
    Canada, Australia, New Zealand and South Africa are the exception: they ran their own foreign policy, but stay British
-   `dominion`s, their title at the time. The main mod gives a dominion its own UN seat. Jake may change this at the end of
+   `dominion`s, their title at the time. The main mod gives a dominion its own UN seat. The owner may change this at the end of
    phase 1.
 9. A country holds at most one part of a state region, and it can't be half incorporated. Homelands stay vanilla's until
    phase 3.
 
 ## Who claims it
 
-Disputed regions carry claims (Jake). In the game a claim covers a **whole state region**, so one on a split region reads
+Disputed regions carry claims (owner). In the game a claim covers a **whole state region**, so one on a split region reads
 as a claim on every other owner's part.
 
 Give country X a claim on a state when all three hold:
@@ -130,9 +130,9 @@ GUATEMALA,GUA,old:GBR>GBR*,GUA,belize_country_study,British Honduras; the 1945 c
 
 ## Changes already in motion
 
-Jake asked on 2026-12-23 for a list of territorial changes that were plausibly under way on January 1, 1946, as vanilla's
+The owner asked on 2026-12-23 for a list of territorial changes that were plausibly under way on January 1, 1946, as vanilla's
 Conference of London settles the Dutch-Belgian border. It's a catalog for now. Phase 4 decides which become journal
-entries or events, and Jake approves that list first. Nothing in it changes the map or adds a claim.
+entries or events, and the owner approves that list first. Nothing in it changes the map or adds a claim.
 
 **`data/pending_changes/<group>.csv`**, one row per question to be settled, in the group that holds the land:
 

@@ -20,8 +20,14 @@ files, in about a minute; `--check` says whether they are current; `report` prin
 5. **By state.** Farms and mines go where the land and deposits are, factories where industrial workers and people are.
    Government offices, universities, railways, power plants and ports follow population and what the state's buildings
    use. Every coastal state gets at least one port, because without one a state overseas is cut off from its market.
+   A split state's land and deposits are shared as the game does: a prime province counts five times, an impassable one
+   not at all, and the result is rounded (matched against the first test game's log).
 6. **Owners.** The state owns public buildings, and all industry under state-run economies. Farms belong to landowners,
    to their workers, or to cooperatives, by the law on land. The rest belongs to investors in the country's largest state.
+
+7. **Farmland.** Vanilla's arable land suits 1836. Where over 70,000 farm people would share one unit, `te_late_start_add_farmland`
+   adds land as the campaign opens (Java, Tonkin, Shandong and about thirty more); then every country gets at once the land
+   the main mod gives for its technology.
 
 ## What it leaves rough
 

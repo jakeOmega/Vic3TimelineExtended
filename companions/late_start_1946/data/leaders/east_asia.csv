@@ -47,7 +47,7 @@ SKO,Song-su,Kim,ig_leader,1891.10.11,,korean,,landowners,liberal_leader,cautious
 SKO,Woon-hyung,Lyuh,ig_leader,1886.5.25,,korean,protestant,intelligentsia,reformer,charismatic;inspirational_orator,SEOUL,,"Leader of the People's Party, and of the People's Republic the Americans refused to recognize"
 SKO,Hon-yong,Pak,ig_leader,1900.5.28,,korean,atheist,trade_unions,communist_leader,persistent;basic_political_operator,YANGHO,,"Head of the Korean Communist Party, in Seoul"
 SKO,Ku,Kim,ig_leader,1876.8.29,,korean,,armed_forces,sovereignist_leader,brave;firebrand,PYONGYANG,,Head of the Provisional Government that came home from Chongqing in November 1945 without recognition
-NKO,Ivan,Chistyakov,ruler;ig_leader,1900.9.27,,russian,atheist,armed_forces,vanguardist,brave;experienced_offensive_planner,TVER,chistyakov,"Commander of the Soviet 25th Army, who ran the north; Terenty Shtykov had the political say"
+NKO,Ivan,Chistyakov,ruler,1900.9.27,,russian,atheist,armed_forces,vanguardist,brave;experienced_offensive_planner,TVER,chistyakov,"Commander of the Soviet 25th Army, who ran the north; Terenty Shtykov had the political say"
 NKO,Il-sung,Kim,ig_leader,1912.4.15,,korean,atheist,trade_unions,vanguardist,ambitious;ruthless;experienced_political_operator,PYONGYANG,,Head of the Communists' northern bureau since December 1945
 NKO,Man-sik,Cho,ig_leader,1883.2.1,,korean,protestant,petty_bourgeoisie,sovereignist_leader,honorable;pious,PYONGYANG,,"Leader of the Democratic Party. The Soviets arrested him on January 5, 1946 for opposing trusteeship"
 NKO,Tu-bong,Kim,ig_leader,1889.2.16,,korean,atheist,intelligentsia,communist_leader,erudite,BUSAN,kim_tu_bong,"Linguist and head of the Korean independence league, back from Yan'an in December 1945"
@@ -59,9 +59,9 @@ VNM,Tuong Tam,Nguyen,ig_leader,1906.7.25,,vietnamese,,petty_bourgeoisie,sovereig
 VNM,Huu Tu,Le,ig_leader,1896.10.28,,vietnamese,catholic,devout,moderate,pious;honorable,TONKIN,,Bishop of Phat Diem and an adviser to Ho Chi Minh
 VNM,Binh,Nguyen,general,1908.7.30,,vietnamese,,armed_forces,sovereignist_leader,brave;ruthless;basic_offensive_planner,TONKIN,nguyen_binh,Sent south in late 1945 to command the resistance
 LAO,Khammao,Vilay,ig_leader,1892.9.23,,lao,,intelligentsia,moderate,compliant;basic_political_operator,LAOS,,"Prime minister of the Lao Issara government, also called Xieng Mao"
-LAO,Prince,Phetsarath,ruler;ig_leader,1890.1.19,,lao,,landowners,sovereignist_leader,charismatic;experienced_political_operator,LAOS,phetsarath,"Head of state from October 12, 1945 to April 1946, after he had the king deposed; until then the viceroy"
+LAO,Prince,Phetsarath,ruler,1890.1.19,,lao,,landowners,sovereignist_leader,charismatic;experienced_political_operator,LAOS,phetsarath,"Head of state from October 12, 1945 to April 1946, after he had the king deposed; until then the viceroy"
 LAO,Prince,Souphanouvong,ig_leader;general,1909.7.13,,lao,,armed_forces,anti_colonialist_leader,ambitious;engineer;basic_offensive_planner,LAOS,,"Foreign minister and commander, who came from Vietnam with its support"
-INC,Georges Thierry,d'Argenlieu,ruler;ig_leader,1889.8.7,,french,catholic,armed_forces,authoritarian,pious;imperious,BRITTANY,argenlieu,High commissioner since August 1945; an admiral and a Carmelite monk
+INC,Georges Thierry,d'Argenlieu,ruler,1889.8.7,,french,catholic,armed_forces,authoritarian,pious;imperious,BRITTANY,argenlieu,High commissioner since August 1945; an admiral and a Carmelite monk
 INC,Philippe,Leclerc,general,1902.11.22,,french,catholic,armed_forces,moderate,brave;expert_offensive_planner,PICARDY,,Commander of the French forces in the Far East
 INC,Van Thinh,Nguyen,ig_leader,1888.7.1,,vietnamese,,landowners,moderate,honorable,MEKONG,,"Doctor and rice planter, who headed the Cochinchinese republic in June 1946. Only the year of birth is known"
 INC,Sihanouk,Norodom,ig_leader,1922.10.31,,khmer,,devout,royalist,charismatic;ambitious,CAMBODIA,,"King of Cambodia, which has no country of its own on the map"
@@ -71,7 +71,7 @@ SIA,Seni,Pramoj,ig_leader,1905.5.26,,thai,,petty_bourgeoisie,liberal_leader,hono
 SIA,Pridi,Banomyong,ig_leader,1900.5.11,,thai,,intelligentsia,reformer,tactful;experienced_political_operator,BANGKOK,,Regent until December 1945 and leader of the Free Thai
 SIA,Khuang,Aphaiwong,ig_leader,1902.5.17,,thai,,landowners,market_liberal,charismatic;basic_political_operator,CAMBODIA,khuang,"Conservative leader, born in Battambang, and prime minister from January 31, 1946"
 SIA,Adun,Adundetcharat,ig_leader;general,1894.6.28,,thai,,armed_forces,moderate,reserved;basic_defensive_strategist,BANGKOK,,"The police chief who joined the Free Thai, and army commander later in 1946"
-XIN,Elihan,Tore,ruler;ig_leader,1884.3.21,,uzbek,,devout,theocrat,pious;inspirational_orator,SEMIRECHE,elihan_tore,"President of the republic, an Uzbek cleric from Tokmak"
+XIN,Elihan,Tore,ruler,1884.3.21,,uzbek,,devout,theocrat,pious;inspirational_orator,SEMIRECHE,elihan_tore,"President of the republic, an Uzbek cleric from Tokmak"
 XIN,Ehmetjan,Qasimi,ig_leader,1914.4.15,,uighur,,intelligentsia,anti_colonialist_leader,tactful;experienced_diplomat,DZUNGARIA,,"Leader of the Soviet-schooled reformers, who negotiated the agreement of January 2, 1946"
 XIN,Ishaq Beg,Munonov,ig_leader;general,1902.7.1,,kirgiz,,armed_forces,anti_colonialist_leader,brave;experienced_cavalry_commander,TIANSHAN,,Kirghiz commander of the Ili National Army. Only the year of birth is known
 XIN,Osman,Batur,ig_leader;general,1899.7.1,,kazak,,rural_folk,traditionalist,brave;wrathful;bandit,DZUNGARIA,osman_batur,"Kazakh chief of the Altai, who turned on the republic in 1946. Only the year of birth is known"

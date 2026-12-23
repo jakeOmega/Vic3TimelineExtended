@@ -61,7 +61,6 @@ CHARACTERS = {
 		create_character = { template = te_late_start_ALB_enver_hoxha }
 	}
 	c:AUS ?= {
-		create_character = { template = te_late_start_AUS_karl_renner }
 		create_character = { template = te_late_start_AUS_leopold_figl }
 		create_character = { template = te_late_start_AUS_adolf_scharf }
 	}
@@ -109,11 +108,9 @@ CHARACTERS = {
 		create_character = { template = te_late_start_HUN_jozsef_mindszenty }
 	}
 	c:ICL ?= {
-		create_character = { template = te_late_start_ICL_sveinn_bjornsson }
 		create_character = { template = te_late_start_ICL_olafur_thors }
 	}
 	c:IRE ?= {
-		create_character = { template = te_late_start_IRE_sean_t_o_kelly }
 		create_character = { template = te_late_start_IRE_eamon_de_valera }
 		create_character = { template = te_late_start_IRE_richard_mulcahy }
 		create_character = { template = te_late_start_IRE_william_norton }

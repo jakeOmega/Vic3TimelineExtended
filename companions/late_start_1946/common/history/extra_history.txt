@@ -108,6 +108,8 @@ GLOBAL = {
 
 	# Vanilla journal entries that were over by 1946, closed through the flag each sets when it ends. Those without a flag
 	# are replaced in common/journal_entries/te_late_start_retired_entries.txt.
+	# Russia's in 1917: until a workers' revolution, vanilla lets nobody have a council republic
+	add_to_global_variable_map = { name = first_proletarian_revolution key = s:STATE_INGRIA value = 1917 }
 	set_global_variable = alaska_sold
 	set_global_variable = schleswig_holstein_question_solved
 	set_global_variable = trans_siberian_done

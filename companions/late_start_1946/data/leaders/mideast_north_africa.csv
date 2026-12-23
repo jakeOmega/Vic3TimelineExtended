@@ -43,21 +43,21 @@ AZB,Jafar,Kaviani,general,1895.7.1,,azerbaijani,,armed_forces,communist_leader,d
 AZB,Gholam Yahya,Daneshian,general,1906.7.1,,azerbaijani,,armed_forces,vanguardist,ruthless;basic_offensive_planner,TABRIZ,daneshian,Commander of the People's Army and deputy minister of war. Only the birth year is known
 KUR,Qazi,Muhammad,ruler;ig_leader,1893.5.1,,kurdish,,landowners,anti_colonialist_leader,honorable;pious,URMIA,qazi_muhammad,"Leader in Mahabad; president once the republic was declared on January 22, 1946"
 KUR,Mustafa,Barzani,general,1903.3.14,,kurdish,,armed_forces,ethno_nationalist,brave;mountain_commander;experienced_offensive_planner,MOSUL,qazi_muhammad,Crossed from Iraq in October 1945 with his fighters
-ARA,King Abdulaziz,Al Saud,ruler;ig_leader,1875.1.15,,bedouin,,landowners,royalist,charismatic;experienced_political_operator,NEJD,,"King, known abroad as Ibn Saud. Sources give 1875 to 1880 for his birth"
+ARA,King Abdulaziz,Al Saud,ruler,1875.1.15,,bedouin,,landowners,royalist,charismatic;experienced_political_operator,NEJD,,"King, known abroad as Ibn Saud. Sources give 1875 to 1880 for his birth"
 ARA,Crown Prince Saud,bin Abdulaziz,heir,1902.1.12,,bedouin,,landowners,royalist,hedonist,NEJD,,Crown prince since 1933
 ARA,Muhammad ibn Ibrahim,Al ash-Sheikh,ig_leader,1893.7.1,,bedouin,,devout,theocrat,pious;erudite,NEJD,,Leading scholar of the kingdom. Only the birth year is known
 ARA,Prince Mansour,bin Abdulaziz,general,1921.7.1,,bedouin,,armed_forces,royalist,innovative,NEJD,,Minister of defense since 1943. Only the birth year is known
-YEM,Imam Yahya,Hamid ed-Din,ruler;ig_leader,1869.6.18,,yemenite,shiite,devout,theocrat,pious;cautious;experienced_political_operator,YEMEN,,Imam since 1904
+YEM,Imam Yahya,Hamid ed-Din,ruler,1869.6.18,,yemenite,shiite,devout,theocrat,pious;cautious;experienced_political_operator,YEMEN,,Imam since 1904
 YEM,Prince Ahmad,bin Yahya,heir,1891.6.18,,yemenite,shiite,devout,theocrat,cruel;brave,YEMEN,,Crown prince and governor in Taiz
-OMA,Sultan Said,bin Taimur,ruler;ig_leader,1910.8.13,,bedouin,ibadi,landowners,traditionalist,cautious;reserved,OMAN,,Sultan since 1932
+OMA,Sultan Said,bin Taimur,ruler,1910.8.13,,bedouin,ibadi,landowners,traditionalist,cautious;reserved,OMAN,,Sultan since 1932
 OMA,Prince Qaboos,bin Said,heir,1940.11.18,,bedouin,ibadi,landowners,child,trait_child,OMAN,,Aged five
-IMO,Imam Muhammad,al-Khalili,ruler;ig_leader,1881.7.1,,bedouin,ibadi,devout,theocrat,pious;honorable,OMAN,,Imam since 1920. The birth year is uncertain. Only the birth year is known
-ABU,Sheikh Shakhbut,Al Nahyan,ruler;ig_leader,1905.6.1,,bedouin,,landowners,traditionalist,cautious;reserved,ABU_DHABI,,Ruler of Abu Dhabi since 1928; stands for all the Trucial sheikhs
-QTR,Sheikh Abdullah,Al Thani,ruler;ig_leader,1880.7.1,,bedouin,,landowners,traditionalist,cautious,ABU_DHABI,,Ruler since 1913. Sources differ on the birth year. Only the birth year is known
+IMO,Imam Muhammad,al-Khalili,ruler,1881.7.1,,bedouin,ibadi,devout,theocrat,pious;honorable,OMAN,,Imam since 1920. The birth year is uncertain. Only the birth year is known
+ABU,Sheikh Shakhbut,Al Nahyan,ruler,1905.6.1,,bedouin,,landowners,traditionalist,cautious;reserved,ABU_DHABI,,Ruler of Abu Dhabi since 1928; stands for all the Trucial sheikhs
+QTR,Sheikh Abdullah,Al Thani,ruler,1880.7.1,,bedouin,,landowners,traditionalist,cautious,ABU_DHABI,,Ruler since 1913. Sources differ on the birth year. Only the birth year is known
 QTR,Sheikh Hamad,bin Abdullah,heir,1896.7.1,,bedouin,,landowners,traditionalist,ambitious,ABU_DHABI,,"Heir, and did much of the ruling by then. Only the birth year is known"
-KUW,Sheikh Ahmad,Al-Jaber Al-Sabah,ruler;ig_leader,1885.7.1,,bedouin,,landowners,traditionalist,cautious;basic_diplomat,BASRA,,Ruler since 1921. Only the birth year is known
+KUW,Sheikh Ahmad,Al-Jaber Al-Sabah,ruler,1885.7.1,,bedouin,,landowners,traditionalist,cautious;basic_diplomat,BASRA,,Ruler since 1921. Only the birth year is known
 KUW,Sheikh Abdullah,Al-Salim Al-Sabah,heir,1895.7.1,,bedouin,,industrialists,reformer,tactful;reserved,BASRA,,"Ahmad's cousin, who followed him in 1950. Only the birth year is known"
-BHN,Sheikh Salman,Al Khalifa,ruler;ig_leader,1894.10.2,,bedouin,,landowners,traditionalist,tactful,ABU_DHABI,,Ruler since 1942
+BHN,Sheikh Salman,Al Khalifa,ruler,1894.10.2,,bedouin,,landowners,traditionalist,tactful,ABU_DHABI,,Ruler since 1942
 BHN,Sheikh Isa,bin Salman,heir,1931.6.3,,bedouin,,landowners,traditionalist,tactful,ABU_DHABI,,Eldest son
 BHN,Charles,Belgrave,ig_leader,1894.12.9,,british,,industrialists,moderate,meticulous;master_bureaucrat,HOME_COUNTIES,,British adviser to the rulers since 1926
 AFG,King Mohammed,Zahir Shah,ruler,1914.10.15,,pashtun,,landowners,royalist,cautious;aesthete,KABUL,zahir_shah,King since 1933; his uncles ruled for him
@@ -69,7 +69,7 @@ NEP,King Tribhuvan,Shah,ruler,1906.6.30,,nepali,,devout,reformer,reserved;hedoni
 NEP,Prince Mahendra,Shah,heir,1920.6.11,,nepali,,devout,royalist,ambitious,HIMALAYAS,,
 NEP,Padma Shumsher,Rana,ig_leader,1882.12.5,,nepali,,landowners,reformer,cautious;honorable,HIMALAYAS,,Hereditary prime minister since November 1945
 NEP,Mohan Shumsher,Jang Bahadur Rana,ig_leader;general,1885.12.23,,nepali,,armed_forces,traditionalist,imperious;basic_defensive_strategist,HIMALAYAS,,Next in line to be prime minister and commander-in-chief
-BHU,King Jigme,Wangchuck,ruler;ig_leader,1905.7.1,,tibetan,,landowners,traditionalist,meticulous,EASTERN_HIMALAYAS,bhutan_treaty,King since 1926. Only the birth year is known
+BHU,King Jigme,Wangchuck,ruler,1905.7.1,,tibetan,,landowners,traditionalist,meticulous,EASTERN_HIMALAYAS,bhutan_treaty,King since 1926. Only the birth year is known
 BHU,Prince Jigme Dorji,Wangchuck,heir,1929.5.2,,tibetan,,landowners,reformer,tactful,EASTERN_HIMALAYAS,,
 TIB,"Tenzin Gyatso,",the 14th Dalai Lama,ruler,1935.7.6,,tibetan,,devout,child,trait_child,LHASA,,Aged ten; the Taktra Rinpoche was regent
 TIB,Ngawang Sungrab,Taktra,ig_leader,1874.7.1,,tibetan,,devout,theocrat,pious;persistent,LHASA,taktra,Regent since 1941. Only the birth year is known
@@ -86,4 +86,4 @@ TUN,Bey Muhammad VIII,al-Amin,ruler,1881.9.4,,maghrebi,,landowners,royalist,rese
 TUN,Prince Ezzeddine,Bey,heir,1882.7.1,,maghrebi,,landowners,royalist,ambitious,TUNISIA,,"Next oldest of the family, which was the rule for heirs. Only the birth year is known"
 TUN,Charles,Mast,ig_leader,1889.1.7,,french,,industrialists,moderate,direct;basic_colonial_administrator,ILE_DE_FRANCE,,"General, and resident-general since 1943"
 TUN,Farhat,Hached,ig_leader,1914.2.2,,maghrebi,,trade_unions,anti_colonialist_leader,persistent;inspirational_orator,TUNISIA,,Union leader; founded the national federation in January 1946
-TAN,Luís,Magalhães Correia,ruler;ig_leader,1873.7.1,,portuguese,,industrialists,moderate,meticulous;basic_diplomat,ESTREMADURA,tangier_rulers,"Portuguese admiral, administrator since October 11, 1945. The birth year is from memory. Only the birth year is known"
+TAN,Luís,Magalhães Correia,ruler,1873.7.1,,portuguese,,industrialists,moderate,meticulous;basic_diplomat,ESTREMADURA,tangier_rulers,"Portuguese admiral, administrator since October 11, 1945. The birth year is from memory. Only the birth year is known"

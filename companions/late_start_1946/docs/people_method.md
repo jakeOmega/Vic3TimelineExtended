@@ -20,6 +20,11 @@ One row a person: `tag,first,last,roles,born,female,culture,religion,interest_gr
 3. **`ig_leader`** heads an interest group: the prime minister or party leader a player would expect. Give the ruling
    groups first. For the United States, the Soviet Union, Britain, France, both Chinas, India and Japan aim for six of the
    eight groups; elsewhere one to three. A ruler can hold this role too (`ruler;ig_leader`).
+   The game replaces a ruler who doesn't fit the government, so: without a vote for the head of state (monarchy, theocracy,
+   autocracy, oligarchy) the ruler leads **no** interest group; an elected or single-party president **leads** one; in a
+   parliamentary republic the ruler is best the leader of the strongest governing group. Where a president matters more
+   (de Gaulle, Mannerheim, Beneš) give the president: `te_late_start_restore_rulers` puts the table's ruler back as the
+   campaign opens.
 4. **`general` and `admiral`**: one to four for a country with a real army, more for the big ones. A row of `forces` names
    the one who commands it; the others wait in reserve.
 5. `born` is a full date, `1884.5.8`. If only the year is known use July 1 and say so. `female` is `yes` or empty.
@@ -49,4 +54,6 @@ One row for each army or fleet: `tag,name,kind,base,men,mix,ships,raised,command
 6. `ships` counts real ships in commission or ready reserve, as `carrier=8;battleship=4;heavy_cruiser=12;light_cruiser=20;
    destroyer=120;submarine=60;transport=80;coastal=2`. One ship in the game stands for one real one, or for four
    destroyers, submarines or transports. Leave out patrol craft and mothballed ships. A fleet has no `men` or `mix`.
-7. `commander` is the last name of a general or admiral in `leaders`.
+7. A state can't raise more battalions than its country's army law allows: 5 under `national_militia`, 25 under
+   `peasant_levies`, 100 under `professional_army` or `mass_conscription`. Give a country with a real army one of the last two.
+8. `commander` is the last name of a general or admiral in `leaders`.

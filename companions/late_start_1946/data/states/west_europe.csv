@@ -61,7 +61,7 @@ WESTPHALIA,GUK,,,british_zone;allied_germany,
 ANHALT,GSV,,,allied_germany;zones_agreement_1945,
 RHINELAND,GFR,,,french_zone,"Includes the Saar, separated only in February 1946"
 NORTH_RHINE,GUK,"near:6.18,50.36>BEL; lat<50.5>GFR",,british_zone;french_zone;eupen_malmedy;frus_dutch_claim,"Eupen-Malmedy is Belgian again; Koblenz, Mayen and the southern Eifel are in the French zone. The Dutch claim to German border land came only in November 1946"
-BRANDENBURG,GSV,lon>14.6>POL,,potsdam_agreement;oder_neisse;zones_agreement_1945,"Oder-Neisse line. Berlin (one province) is left in the Soviet zone, with the four-power status left to phase 4 (Jake)"
+BRANDENBURG,GSV,lon>14.6>POL,,potsdam_agreement;oder_neisse;zones_agreement_1945,"Oder-Neisse line. Berlin (one province) is left in the Soviet zone, with the four-power status left to phase 4 (owner)"
 SCHLESWIG_HOLSTEIN,GUK,old:SCH&lat>54.9>DEN,,british_zone;schleswig_1920,"North Schleswig (Tønder, Aabenraa, Sønderborg) has been Danish since 1920"
 WURTTEMBERG,GUS,lat<48.55>GFR,,us_zone;french_zone,"The French held the south: Tübingen, Hohenzollern and Upper Swabia"
 BADEN,GUS,lat<48.8>GFR,,us_zone;french_zone,"The French held the south, from Baden-Baden"

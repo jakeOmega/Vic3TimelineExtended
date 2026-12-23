@@ -196,6 +196,32 @@ class EconomyTest(unittest.TestCase):
                 self.assertEqual(set(), set(used) - set().union(*sets), f"{kind} in {state}")
                 self.assertTrue(all(len(s & set(used)) <= 1 for s in sets), f"{kind} in {state}: two methods of one group")
 
+    def test_split_states_stay_within_the_land_and_deposits_the_game_gives_them(self):
+        text = "".join(p.read_text(encoding="utf-8-sig") for p in sorted((REPO / "map_data" / "state_regions").glob("*.txt")))
+        held = self.build.ownership()
+        for region in re.split(r"^STATE_", text, flags=re.M)[1:]:
+            state = region.split()[0]
+            if len(self.owners.get(state, ())) < 2:
+                continue
+            listed = {key: set(re.findall(r"\bx[0-9A-F]{6}\b", (re.search(rf"\b{key} = {{(.*?)}}", region, re.S) or ["", ""])[1]))
+                      for key in ("provinces", "prime_land", "impassable")}
+
+            def weight(provinces):
+                return sum(5 if p in listed["prime_land"] else 1 for p in provinces if p not in listed["impassable"])
+            caps = Counter()
+            for kind, n in re.findall(r"(building_\w+) = (\d+)", region) + re.findall(
+                    r'type = "(building_\w+)"[^}]*?discovered_amount = (\d+)', region):
+                caps[kind] += int(n)
+            for owner_state, owner, made in blocks("buildings"):
+                if owner_state != state:
+                    continue
+                share = weight(p for tag, ps in held[state].items() if tag.rstrip("*") == owner for p in ps) / weight(listed["provinces"])
+                for part in made.split("create_building")[1:]:
+                    kind = re.search(r'building = "(building_\w+)"', part)[1]
+                    if kind in caps:
+                        levels = sum(int(n) for n in re.findall(r"levels = (\d+)", part))
+                        self.assertLessEqual(levels, round(caps[kind] * share), f"{kind} of {owner} in {state}")
+
     def test_owners_of_buildings_hold_the_state_they_sit_in(self):
         for _, _, text in blocks("buildings"):
             for tag, state in re.findall(r'country = "c:(\w+)" levels = \d+ region = "STATE_(\w+)"', text):
@@ -221,10 +247,21 @@ class PeopleTest(unittest.TestCase):
     def test_mistakes_in_a_leader(self):
         self.assertEqual([], self.people.leader_problems(self.TRUMAN))
         for column, value, said in (("roles", "king", "no role"), ("born", "1884", "is not a date"), ("culture", "texan", "no culture"),
-                                    ("ideology", "democrat", "no ideology"), ("traits", "honest", "no trait"),
+                                    ("ideology", "democrat", "no ideology"),
+                                    ("ideology", "agrarian", "not a person's"), ("traits", "honest", "no trait"),
                                     ("interest_group", "voters", "no interest group"), ("home", "MISSOURA", "no state")):
             found = self.people.leader_problems(self.TRUMAN | {column: value})
             self.assertTrue(any(said in line for line in found), (column, found))
+
+    def test_a_ruler_the_game_would_replace_is_reported(self):
+        self.assertEqual([], self.people.ruler_problems([self.TRUMAN]))
+        self.assertTrue(self.people.ruler_problems([self.TRUMAN | {"roles": "ruler"}]))
+        king = self.TRUMAN | {"tag": "ARA", "roles": "ruler"}
+        self.assertEqual([], self.people.ruler_problems([king]))
+        self.assertTrue(self.people.ruler_problems([king | {"roles": "ruler;ig_leader"}]))
+
+    def test_the_army_law_limits_a_states_barracks(self):
+        self.assertEqual((5, 100), (self.people.barracks_limit("LAO"), self.people.barracks_limit("CHI")))
 
     def test_mistakes_in_an_army(self):
         self.assertEqual([], self.people.force_problems(self.ARMY))
@@ -250,20 +287,21 @@ class SettlementsTest(unittest.TestCase):
         cls.events = read("events/te_late_start_events.txt")
         cls.pulse = read("common/on_actions/zz_te_late_start_on_actions.txt")
         cls.effects = "".join(read(f"common/scripted_effects/{p.name}") for p in (MOD / "common" / "scripted_effects").iterdir())
+        cls.triggers = "".join(read(f"common/scripted_triggers/{p.name}") for p in (MOD / "common" / "scripted_triggers").iterdir())
         cls.loc = (MOD / "localization" / "english" / "te_late_start_l_english.yml").read_text(encoding="utf-8-sig")
 
     def test_every_event_is_sent(self):
         events = set(re.findall(r"^(te_late_start\.\d+) = {", self.events, re.M))
-        self.assertEqual(events, set(re.findall(r"\bid = (te_late_start\.\d+)", self.pulse + self.events)))
+        self.assertEqual(events, set(re.findall(r"\bid = (te_late_start\.\d+)", self.pulse + self.events + self.effects)))
 
     def test_every_text_exists(self):
-        wanted = set(re.findall(r"\b(?:title|desc|flavor|name|custom_tooltip) = (te_late_start[\w.]+)", self.events))
+        wanted = set(re.findall(r"\b(?:title|desc|flavor|name|custom_tooltip) = (te_late_start[\w.]+)", self.events + self.effects))
         modifiers = {"te_late_start_army_overruled"}
         self.assertEqual(set(), {k for k in wanted | modifiers if f" {k}:" not in self.loc})
 
-    def test_every_effect_called_exists(self):
-        called = set(re.findall(r"\b(te_late_start_\w+) = (?:yes|{ TAG)", self.events + self.pulse + self.effects))
-        self.assertEqual(set(), called - set(re.findall(r"^(te_late_start_\w+) = {", self.effects, re.M)))
+    def test_every_effect_and_trigger_called_exists(self):
+        called = set(re.findall(r"\b(te_late_start_\w+) = (?:yes|{ TAG)", self.events + self.pulse + self.effects + self.triggers))
+        self.assertEqual(set(), called - set(re.findall(r"^(te_late_start_\w+) = {", self.effects + self.triggers, re.M)))
 
     def test_provinces_moved_by_an_event_are_in_their_state(self):
         owners = load_tool().ownership()
@@ -274,7 +312,7 @@ class SettlementsTest(unittest.TestCase):
 class NationsTest(unittest.TestCase):
     """What a country starts with follows from its row, and each mistake in a row is reported."""
 
-    USA = {"tag": "USA", "profile": "western_democracy", "laws": "", "production": "6", "military": "6",
+    USA = {"tag": "USA", "profile": "western_democracy", "laws": "homesteading", "production": "6", "military": "6",
            "society": "6", "techs": "", "ruling": "trade_unions", "election": "1948.11.2", "sources": "", "note": ""}
 
     @classmethod
@@ -286,6 +324,10 @@ class NationsTest(unittest.TestCase):
 
     def assert_reported(self, found: list[str], text: str):
         self.assertTrue(any(text in line for line in found), found)
+
+    def test_a_law_from_another_part_of_the_world_is_reported(self):
+        for law in ("peasant_proprietorship", "manorialism", "factory_councils"):
+            self.assert_reported(self.problems_with(laws=law), f"law_{law}")
 
     def test_every_profile_is_whole_and_consistent(self):
         groups = {law["group"] for law in self.nations.laws().values()} - self.nations.SPECIAL_LAWGROUPS

@@ -115,6 +115,30 @@ def law_problems(held: dict[str, str]) -> list[str]:
     return found
 
 
+@cache
+def new_world() -> frozenset[str]:
+    """The states vanilla's geography puts outside the old world, which decides between the two smallholder laws."""
+    return frozenset(build_map.ownership(("north_america", "central_america", "south_america", "australasia")))
+
+
+def place_problems(tag: str, held: dict[str, str]) -> list[str]:
+    """Laws the game only allows some countries: it warned of each of these in the first test game."""
+    land = held["lawgroup_land_reform"]
+    found = []
+    smallholders = "law_homesteading" if capitals().get(tag) in new_world() else "law_peasant_proprietorship"
+    if land in ("law_homesteading", "law_peasant_proprietorship") and land != smallholders:
+        found.append(f"its capital's part of the world has {smallholders}, not {land}")
+    if land == "law_latifundias" and tag not in {"SPA", "POR", "ITA"} and capitals().get(tag) not in new_world():
+        found.append("law_latifundias is only for Spanish, Portuguese and Italian speakers: use law_tenant_farmers")
+    if land == "law_manorialism":
+        found.append("law_manorialism is only for Austria, Poles and Romanians: use law_tenant_farmers or law_serfdom")
+    found += [f"{law} is only for decentralized countries" for law in ("law_chiefdom", "law_elder_council")
+              if law in held.values()]
+    if "law_factory_councils" in held.values():
+        found.append("law_factory_councils only comes from a workers' revolution: use law_corporatized_unions")
+    return found
+
+
 def owners(group: str) -> dict[str, set[str]]:
     """{country: the states it holds land in}, in one group's tables."""
     held: dict[str, set[str]] = {}
@@ -145,7 +169,7 @@ def nation_problems(row: dict[str, str]) -> list[str]:
     for category in CATEGORIES:
         if not re.fullmatch(r"[1-6](\.\d)?", row[category]):
             return [f"{category} level {row[category]!r} isn't a number from 1 to 6.9"]
-    found = law_problems(nation_laws(row))
+    found = law_problems(nation_laws(row)) + place_problems(row["tag"], nation_laws(row))
     known = nation_techs(row)
     for tech in sorted(known):
         missing = [t for t in technologies()[tech][2] if t not in known]
@@ -255,6 +279,8 @@ def render(group: str) -> str:
         lines += [f"\t\tadd_era_researched = era_{e}" for e in eras]
         lines += [f"\t\tadd_technology_researched = {t}" for t in technologies()
                   if t in known and technologies()[t][0] not in eras]
+        if row["tag"] == "JAP":     # vanilla starts it with the samurai order, whose laws bar half of the modern ones
+            lines.append("\t\tset_social_hierarchy = default_social_hierarchy")
         lines += [f"\t\tactivate_law = law_type:{law}" for law in nation_laws(row).values()]
         if row["election"]:
             lines.append(f"\t\tset_next_election_date = {row['election']}")

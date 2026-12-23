@@ -31,6 +31,10 @@ no row here.
    power, free speech, slavery and caste. Leave the rest to the profile unless you know it's wrong.
 3. **Go by what was in force that day**, not what a constitution promised. A single-party state that held elections is
    still `single_party_state`. A law passed later in 1946 belongs to play.
+   Some laws belong to a part of the world or a way to power, and the tool refuses them elsewhere: `homesteading` in the
+   Americas and Australasia and `peasant_proprietorship` in the rest, `latifundias` outside Latin America only for Spain,
+   Portugal and Italy, `manorialism`, `chiefdom`, `elder_council` and `factory_councils` for nobody here.
+   A law ahead of its technology is fine: the game warns once and keeps it, and `te_late_start_log_laws` logs any it drops.
 4. The tool refuses laws that bar each other or lack one they need, because the main mod would swap them in the first
    month. When history doesn't fit, take the nearest legal set and say so in the note.
 5. **`ruling`** lists the interest groups behind the government, one to three of `armed_forces`, `devout`, `industrialists`,
@@ -111,7 +115,7 @@ Run the tool from the repository root as `.venv/bin/python companions/late_start
 3. Fill in `nations` first, all rows roughly, then the sources and exceptions. Then do `economy`.
 4. Run the tool with no argument. It prints what is wrong, and writes the game files once nothing is.
 5. Run `test_late_start_1946.py`, commit, and push to your own branch without a pull request. Tell the planning thread the
-   branch, the rows without a source, the laws that history wanted and the game refused, and any call Jake should make.
+   branch, the rows without a source, the laws that history wanted and the game refused, and any call the owner should make.
 
 The planning thread keeps this file, the tools, the profiles and the test. It also turns `economy` into populations and
 buildings, and sets up what isn't one country's: subjects, truces and the global settings.

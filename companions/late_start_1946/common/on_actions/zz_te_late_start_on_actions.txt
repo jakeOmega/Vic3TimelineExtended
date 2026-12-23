@@ -19,6 +19,10 @@ on_monthly_pulse = {
 # Does the campaign open on the new date, and did the setup reach the map?
 te_late_start_selfcheck_start = {
 	effect = {
+		te_late_start_restore_rulers = yes
+		te_late_start_add_farmland = yes
+		# The main mod adds the land a country's technology opens up at the first yearly pulse: here it is owed at once
+		every_country = { trigger_event = { id = minor_events_timelineextended.1 } }
 		if = {
 			limit = {
 				game_date >= 1946.1.1
@@ -85,6 +89,8 @@ te_late_start_selfcheck_month = {
 			}
 			set_global_variable = { name = te_late_start_month_done value = 1 }
 			debug_log = "TE_SELF_CHECK OK late_start_month date=[TimeKeeper.GetCurrentDate.GetString]"
+			te_late_start_log_rulers = yes
+			te_late_start_log_laws = yes
 			# Balance, for tuning tools/build_economy.py: money, people, standard of living
 			c:USA ?= { te_late_start_log_balance = yes }
 			c:GBR ?= { te_late_start_log_balance = yes }
@@ -301,6 +307,18 @@ te_late_start_settlements = {
 			}
 			set_global_variable = te_late_start_sent_9
 			c:NET = { trigger_event = { id = te_late_start.9 popup = yes } }
+		}
+		# NATO was signed on April 4, 1949. The offer waits for a Soviet bloc to stand against, and needs the DLC for blocs
+		if = {
+			limit = {
+				game_date >= 1949.3.20
+				NOT = { has_global_variable = te_late_start_sent_10 }
+				has_dlc_feature = power_bloc_features
+				c:USA ?= { is_subject = no }
+				c:RUS ?= { is_power_bloc_leader = yes }
+			}
+			set_global_variable = te_late_start_sent_10
+			c:USA = { trigger_event = { id = te_late_start.10 popup = yes } }
 		}
 	}
 }

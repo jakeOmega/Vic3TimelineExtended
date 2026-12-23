@@ -61,8 +61,7 @@ GFR,Leo,Wohleb,ig_leader,1888.9.2,,south_german,,devout,traditionalist,tactful;b
 GFR,Carlo,Schmid,ig_leader,1896.12.3,,south_german,,intelligentsia,reformer,erudite;tolerant,WURTTEMBERG,,Social Democratic head of Württemberg-Hohenzollern. Born in France
 ALB,Enver,Hoxha,ruler;ig_leader,1908.10.16,,albanian,atheist,rural_folk,vanguardist,ruthless;experienced_political_operator,ALBANIA,state_leaders_1946,Head of the government and the party. Omer Nishani was the formal head of state
 ALB,Spiro,Moisiu,general,1900.5.5,,albanian,,armed_forces,communist_leader,honorable;basic_defensive_strategist,ALBANIA,,Chief of the general staff
-AUS,Karl,Renner,ruler,1870.12.14,,south_german,,trade_unions,reformer,tactful;experienced_political_operator,MORAVIA,state_leaders_1946,"Federal president since December 20, 1945"
-AUS,Leopold,Figl,ig_leader,1902.10.2,,south_german,,devout,moderate,honorable;basic_political_operator,AUSTRIA,,"Chancellor since December 20, 1945, from the People's Party"
+AUS,Leopold,Figl,ruler;ig_leader,1902.10.2,,south_german,,devout,moderate,honorable;basic_political_operator,AUSTRIA,,"Chancellor since December 20, 1945, from the People's Party. The game makes the leader of the governing party a parliament's ruler, so he stands in for the president"
 AUS,Adolf,Schärf,ig_leader,1890.4.20,,south_german,,trade_unions,reformer,reserved;basic_political_operator,MORAVIA,,Vice chancellor and leader of the Socialists
 BEL,Prince,Charles,ruler,1903.10.10,,flemish,,landowners,moderate,reserved;aesthete,FLANDERS,state_leaders_1946,"Regent since September 1944, because parliament kept his brother Leopold III abroad"
 BEL,Prince,Baudouin,heir,1930.9.7,,flemish,,landowners,moderate,reserved;pious,FLANDERS,,"Next in line, though he lived in Switzerland with his father. Without him the game would invent an heir"
@@ -90,20 +89,18 @@ FIN,Juho Kusti,Paasikivi,ig_leader,1870.11.27,,finnish,,intelligentsia,moderate,
 FIN,Karl-August,Fagerholm,ig_leader,1901.12.31,,swedish,,trade_unions,reformer,tolerant;basic_political_operator,UUSIMAA,,Social Democratic speaker of parliament
 FIN,Urho,Kekkonen,ig_leader,1900.9.3,,finnish,,rural_folk,moderate,ambitious;experienced_political_operator,KUOPIO,,Agrarian minister of justice
 FIN,Jarl,Lundqvist,general,1896.7.15,,swedish,,armed_forces,moderate,meticulous;basic_defensive_strategist,UUSIMAA,,Commander of the defense forces
-GRE,Archbishop,Damaskinos,ruler;ig_leader,1891.3.3,,greek,,devout,moderate,imposing;basic_political_operator,PELOPONNESE,state_leaders_1946,"Regent since December 31, 1944"
+GRE,Archbishop,Damaskinos,ruler,1891.3.3,,greek,,devout,moderate,imposing;basic_political_operator,PELOPONNESE,state_leaders_1946,"Regent since December 31, 1944"
 GRE,King,George II,heir,1890.7.19,,greek,,landowners,royalist,reserved;persistent,ATTICA,,In exile in London until September 1946. Kept as heir so that the crown goes back to him
 GRE,Themistoklis,Sofoulis,ig_leader,1860.11.24,,greek,,intelligentsia,liberal_leader,persistent;experienced_political_operator,EAST_AEGEAN_ISLANDS,,Liberal prime minister since November 1945
 GRE,Konstantinos,Tsaldaris,ig_leader,1884.4.14,,greek,,petty_bourgeoisie,royalist,direct;basic_political_operator,ATTICA,,Leader of the People's Party. Born in Alexandria
 GRE,Nikos,Zachariadis,ig_leader,1903.4.27,,greek,atheist,trade_unions,vanguardist,ruthless;firebrand,ATTICA,,"Leader of the Communists, freed from Dachau in 1945. Born in the Ottoman Empire"
 GRE,Thrasyvoulos,Tsakalotos,general,1897.4.3,,greek,,armed_forces,moderate,brave;experienced_offensive_planner,THESSALIA,,Led the mountain brigade in Italy
-HUN,Zoltán,Tildy,ruler;ig_leader,1889.11.18,,hungarian,,rural_folk,moderate,honorable;basic_political_operator,TRANSDANUBIA,state_leaders_1946,"Prime minister and one of the three members of the National High Council that stood in for a king. President from February 1, 1946"
+HUN,Zoltán,Tildy,ruler,1889.11.18,,hungarian,,rural_folk,moderate,honorable;basic_political_operator,TRANSDANUBIA,state_leaders_1946,"Prime minister and one of the three members of the National High Council that stood in for a king. President from February 1, 1946"
 HUN,Mátyás,Rákosi,ig_leader,1892.3.9,,hungarian,atheist,trade_unions,vanguardist,ruthless;experienced_political_operator,DELVIDEK,,Communist leader
 HUN,József,Mindszenty,ig_leader,1892.3.29,,hungarian,,devout,royalist,pious;persistent,TRANSDANUBIA,,Archbishop of Esztergom since autumn 1945
 HUN,Jenő,Tombor,general,1880.3.3,,hungarian,,armed_forces,moderate,honorable;basic_defensive_strategist,CENTRAL_HUNGARY,,Minister of defense
-ICL,Sveinn,Björnsson,ruler,1881.2.27,,icelandic,,intelligentsia,moderate,tactful;experienced_diplomat,ICELAND,state_leaders_1946,President. Born in Copenhagen
-ICL,Ólafur,Thors,ig_leader,1892.1.19,,icelandic,,industrialists,moderate,charismatic;experienced_entrepreneur,ICELAND,,"Prime minister, from the Independence Party"
-IRE,Seán T.,O'Kelly,ruler,1882.8.25,,irish,,petty_bourgeoisie,republican_leader,tactful;basic_political_operator,LEINSTER,state_leaders_1946,President since June 1945
-IRE,Éamon,de Valera,ig_leader,1882.10.14,,irish,,rural_folk,republican_leader,reserved;expert_political_operator,MUNSTER,,Prime minister. Born in New York
+ICL,Ólafur,Thors,ruler;ig_leader,1892.1.19,,icelandic,,industrialists,moderate,charismatic;experienced_entrepreneur,ICELAND,,"Prime minister, from the Independence Party. The game makes the leader of the governing party a parliament's ruler, so he stands in for the president"
+IRE,Éamon,de Valera,ruler;ig_leader,1882.10.14,,irish,,rural_folk,republican_leader,reserved;expert_political_operator,MUNSTER,,"Prime minister. Born in New York. The game makes the leader of the governing party a parliament's ruler, so he stands in for the president"
 IRE,Richard,Mulcahy,ig_leader,1886.5.10,,irish,,industrialists,moderate,direct;basic_political_operator,MUNSTER,,Leader of Fine Gael
 IRE,William,Norton,ig_leader,1900.7.1,,irish,,trade_unions,reformer,direct;basic_political_operator,LEINSTER,,Leader of the Labour Party. Only the year of birth is known here
 IRE,Daniel,McKenna,general,1892.7.1,,irish,,armed_forces,moderate,meticulous;basic_defensive_strategist,ULSTER,,Chief of staff. Only the year of birth is known here
@@ -129,11 +126,11 @@ NOR,Crown Prince,Olav,heir,1903.7.2,,norwegian,,landowners,moderate,brave,EASTER
 NOR,Einar,Gerhardsen,ig_leader,1897.5.10,,norwegian,,trade_unions,reformer,honorable;experienced_political_operator,EASTERN_NORWAY,,Labour prime minister
 NOR,C. J.,Hambro,ig_leader,1885.1.5,,norwegian,,petty_bourgeoisie,moderate,direct;experienced_diplomat,WESTERN_NORWAY,,Leader of the Conservatives
 NOR,Otto,Ruge,general,1882.1.9,,norwegian,,armed_forces,moderate,honorable;experienced_defensive_strategist,EASTERN_NORWAY,,Commander in chief until January 1946
-POL,Bolesław,Bierut,ruler;ig_leader,1892.4.18,,polish,atheist,trade_unions,vanguardist,compliant;basic_political_operator,LESSER_POLAND,state_leaders_1946,President of the State National Council
+POL,Bolesław,Bierut,ruler,1892.4.18,,polish,atheist,trade_unions,vanguardist,compliant;basic_political_operator,LESSER_POLAND,state_leaders_1946,President of the State National Council
 POL,Stanisław,Mikołajczyk,ig_leader,1901.7.18,,polish,,rural_folk,land_reformer,persistent;experienced_political_operator,POSEN,,Leader of the Polish People's Party and deputy prime minister. Born in Westphalia
 POL,Cardinal August,Hlond,ig_leader,1881.7.5,,polish,,devout,traditionalist,pious;persistent,UPPER_SILESIA,,Primate of Poland
 POL,Michał,Rola-Żymierski,general;ig_leader,1890.9.4,,polish,,armed_forces,communist_leader,ambitious;basic_offensive_planner,WEST_GALICIA,,Marshal and minister of defense
-POR,António de Oliveira,Salazar,ruler;ig_leader,1889.4.28,,portuguese,,devout,corporatist_leader,reserved;expert_political_operator,BEIRA,state_leaders_1946,"Prime minister since 1932, who ruled in place of President Carmona"
+POR,António de Oliveira,Salazar,ruler,1889.4.28,,portuguese,,devout,corporatist_leader,reserved;expert_political_operator,BEIRA,state_leaders_1946,"Prime minister since 1932, who ruled in place of President Carmona"
 POR,Óscar,Carmona,ig_leader,1869.11.24,,portuguese,,armed_forces,authoritarian,tactful;elder,ESTREMADURA,,President since 1926
 POR,Fernando,Santos Costa,general,1899.12.19,,portuguese,,armed_forces,authoritarian,persistent;basic_defensive_strategist,BEIRA,,Minister of war
 ROM,King,Michael,ruler,1921.10.25,,romanian,,landowners,moderate,honorable;brave,WALLACHIA,state_leaders_1946,King since 1940. On strike against his own government until early January 1946
@@ -141,7 +138,7 @@ ROM,Petru,Groza,ig_leader,1884.12.7,,romanian,,rural_folk,land_reformer,charisma
 ROM,Gheorghe,Gheorghiu-Dej,ig_leader,1901.11.8,,romanian,atheist,trade_unions,vanguardist,ruthless;experienced_political_operator,MOLDAVIA,,Communist leader and minister of transport
 ROM,Iuliu,Maniu,ig_leader,1873.1.8,,romanian,,intelligentsia,liberal_leader,honorable;experienced_political_operator,NORTHERN_TRANSYLVANIA,,"Leader of the National Peasants, in opposition"
 ROM,Constantin,Vasiliu-Rășcanu,general,1887.7.1,,romanian,,armed_forces,moderate,compliant;basic_offensive_planner,MOLDAVIA,,Minister of war. Only the year of birth is known here
-SPA,Francisco,Franco,ruler;ig_leader;general,1892.12.4,,spanish,,armed_forces,authoritarian,cautious;expert_political_operator;experienced_defensive_strategist,GALICIA,state_leaders_1946,Head of state and government
+SPA,Francisco,Franco,ruler;general,1892.12.4,,spanish,,armed_forces,authoritarian,cautious;expert_political_operator;experienced_defensive_strategist,GALICIA,state_leaders_1946,Head of state and government
 SPA,Alberto,Martín-Artajo,ig_leader,1905.10.2,,spanish,,devout,corporatist_leader,pious;basic_diplomat,NEW_CASTILE,,"Foreign minister, from Catholic Action"
 SPA,José Antonio,Girón,ig_leader,1911.8.28,,spanish,,trade_unions,fascist,ambitious;demagogue,LEON,,"Minister of labor, from the Falange"
 SPA,Agustín,Muñoz Grandes,general,1896.1.27,,spanish,,armed_forces,fascist,brave;experienced_offensive_planner,NEW_CASTILE,,"Commander of the Madrid region, former commander of the Blue Division"

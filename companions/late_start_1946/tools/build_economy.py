@@ -21,6 +21,8 @@ import numpy as np
 from scipy.optimize import linprog
 from scipy.sparse import csr_matrix, hstack, identity, lil_matrix, vstack
 
+FARM_PEOPLE = 70_000        # the most people living from farming on one unit of arable land
+
 ROOT = Path(__file__).resolve().parents[1]
 REPO = ROOT.parents[1]
 DATA = ROOT / "data"
@@ -195,6 +197,8 @@ def regions() -> dict[str, dict]:
                 "arable": float(body(block["arable_land"])) if "arable_land" in block else 0.0,
                 "grows": {b.strip('"') for b in plain(block, "arable_resources")},
                 "caps": caps, "hidden": hidden, "port": "port" in block,
+                **{key: {p.strip('"').upper().replace("X", "x") for p in plain(block, key)}
+                   for key in ("prime_land", "impassable")},
             }
     return found
 
@@ -219,7 +223,7 @@ class Territory:
     industry: float
     literacy: float
     people: dict[str, float]            # {state: people}
-    share: dict[str, float]             # {state: part of the state region it holds}
+    share: dict[str, float]             # {state: part of the state region's land and resources it gets}
     parts: list["Territory"] = field(default_factory=list)
     techs: frozenset[str] = frozenset()
     laws: frozenset[str] = frozenset()
@@ -251,9 +255,9 @@ class Territory:
     def cap(self, building: str) -> float:
         """The most levels its land allows."""
         if building in FARMS:
-            return sum(regions()[s]["arable"] * self.share[s] for s in self.people if building in regions()[s]["grows"])
+            return sum(round(regions()[s]["arable"] * self.share[s]) for s in self.people if building in regions()[s]["grows"])
         if building in WILD | MINES:
-            return sum(regions()[s]["caps"].get(building, 0) * self.share[s] for s in self.people)
+            return sum(round(regions()[s]["caps"].get(building, 0) * self.share[s]) for s in self.people)
         if building in ("building_port", "building_shipyard"):
             return math.inf if any(regions()[s]["port"] for s in self.people) else 0
         return math.inf
@@ -271,6 +275,13 @@ def merge(rows: list[Territory]) -> Territory:
                      {s: n for t in rows for s, n in t.share.items()}, rows)
 
 
+def weight(state: str, provinces) -> int:
+    """What the game divides a split state's land and resources by: a prime province counts five times, an impassable
+    one not at all. The first test game's log gave the rounded shares (December 23, 2026), and this matches them all."""
+    region = regions()[state]
+    return sum(5 if p in region["prime_land"] else 1 for p in provinces if p not in region["impassable"])
+
+
 @cache
 def territories() -> list[Territory]:
     found = []
@@ -280,15 +291,16 @@ def territories() -> list[Territory]:
         land = build_map.ownership(areas)
         named = {(r["owner"], s) for r in rows for s in build_map.tags(r["states"])}
         for row in rows:
-            tag, share = row["owner"], {}
+            tag, share, area = row["owner"], {}, {}
             for state, parts in land.items():
                 held = [p for t, p in parts.items() if t.rstrip("*") == tag]
                 listed = state in build_map.tags(row["states"])
                 if held and (listed or (not row["states"] and (tag, state) not in named)):
-                    total = len({p for part in vanilla[state]["parts"] for p in part["provinces"]})
-                    share[state] = len(held[0]) / total
+                    whole = {p for part in vanilla[state]["parts"] for p in part["provinces"]}
+                    share[state] = weight(state, held[0]) / weight(state, whole)
+                    area[state] = len(held[0]) / len(whole)
             known = {s: 1000 * n for s, n in build_nations.known_populations(row).items()}
-            old = {s: max(1.0, sum(pops_1836().get(s, {}).values())) * share[s] for s in share if s not in known}
+            old = {s: max(1.0, sum(pops_1836().get(s, {}).values())) * area[s] for s in share if s not in known}
             left = 1000 * float(row["population"]) - sum(known.values())
             total = sum(old.values())
             people = {s: known.get(s, 0) or max(1000.0, left * old[s] / total) for s in share}
@@ -411,7 +423,7 @@ def solve(members: list[Territory], foreign: dict[str, float]) -> dict[str, tupl
     for j, t in enumerate(members):
         for i, r in enumerate(t.recipes, starts[j]):
             land[j, i] = float(r.building in FARMS)
-    acres = np.array([sum(regions()[s]["arable"] * t.share[s] for s in t.people) for t in members])
+    acres = np.array([sum(round(regions()[s]["arable"] * t.share[s]) for s in t.people) for t in members])
     imports = np.array([foreign.get(good, 0) for good in goods] + [0.0] * 3 * m)
     supply: dict[str, float] = {}
     for _ in range(3):
@@ -606,9 +618,9 @@ def settle(zone: Territory) -> dict[str, list[Site]]:
             share, t = zone.share[s], part_of[s]
             if building in FARMS:
                 weights[s] = land[s]["arable"] * share * (building in land[s]["grows"])
-                caps[s] = max(0.0, land[s]["arable"] * share - left[s]) if weights[s] else 0
+                caps[s] = max(0, round(land[s]["arable"] * share) - left[s]) if weights[s] else 0
             elif building in WILD | MINES:
-                weights[s] = caps[s] = land[s]["caps"].get(building, 0) * share
+                weights[s] = caps[s] = round(land[s]["caps"].get(building, 0) * share)
             else:
                 weights[s] = n * (t.industry if building in FACTORIES else max(0.05, 1 - t.farm))
                 caps[s] = math.inf
@@ -685,6 +697,17 @@ def cultures() -> dict[tuple[str, str], list[tuple[str, str, float]]]:
     return found
 
 
+def farmland() -> dict[str, int]:
+    """{state: arable land to add}, so that no state has over FARM_PEOPLE for each unit. Vanilla's figures suit 1836: Java
+    had 60 units for a sixth of its people of 1946, and in the first test game a child born there lived a year or five."""
+    farmers: dict[str, float] = defaultdict(float)
+    for t in territories():
+        for s, n in t.people.items():
+            farmers[s] += n * t.farm
+    extra = {s: math.ceil(n / FARM_PEOPLE - regions()[s]["arable"]) for s, n in sorted(farmers.items())}
+    return {s: n for s, n in extra.items() if n > 0}
+
+
 def outputs() -> dict[Path, str]:
     """The game files, one of each kind for a group."""
     places, _, books, flows = world()
@@ -746,6 +769,10 @@ def outputs() -> dict[Path, str]:
                 lines += [f"\ts:STATE_{s} = {{", *inner, "\t}"]
             found[history / folder / f"te_late_start_{group}.txt"] = "\n".join([*lines, "}", ""])
     found[history / "production_methods" / "te_late_start_towns.txt"] = "\n".join([STAMP, "PRODUCTION_METHODS = {", *towns, "}", ""])
+    lines = [STAMP, "", "# Land for the states whose farmers have multiplied since 1836. Before the land technology adds",
+             "te_late_start_add_farmland = {",
+             *(f"\ts:STATE_{s} = {{ add_arable_land = {n} }}" for s, n in farmland().items()), "}", ""]
+    found[ROOT / "common" / "scripted_effects" / "te_late_start_farmland.txt"] = "\n".join(lines)
     return found
 
 
