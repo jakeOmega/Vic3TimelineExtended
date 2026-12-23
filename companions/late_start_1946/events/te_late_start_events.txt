@@ -401,6 +401,11 @@ te_late_start.6 = {
 
 	option = {
 		name = te_late_start.6.b
+		trigger = {
+			exists = c:RUS
+			exists = c:GSV
+			c:GSV = { is_subject_of = c:RUS }
+		}
 		custom_tooltip = te_late_start_germany_offer
 		c:RUS ?= { trigger_event = { id = te_late_start.7 days = 7 } }
 		if = {
@@ -436,7 +441,7 @@ te_late_start.7 = {
 
 	duration = 3
 
-	trigger = {
+	trigger = { # REVIEWED 2026-12-23 (delayed_trigger): te_late_start.6 and its second option need the same four zones; cancels if one is gone within the seven days
 		c:RUS ?= this
 		exists = c:GSV
 		c:GSV = { is_subject_of = ROOT }

@@ -1,0 +1,199 @@
+﻿# Vanilla journal entries about events that were over by 1946 and that nothing else would keep from opening. Each is
+# replaced by an entry that never shows and never opens, as vanilla's own je_global_test is written. Entries with a
+# "done" flag of their own are closed through it in common/history/extra_history.txt instead.
+
+# The scramble was over by 1914.
+REPLACE:je_scramble_for_africa = {
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	group = je_group_foreign_affairs
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# The settling of the American West.
+REPLACE:je_american_west_migration = {
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	group = je_group_foreign_affairs
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# Unification before 1871. Germany's division has its own events (te_late_start.6 and .7).
+REPLACE:je_german_unification_idea = {
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+	group = je_group_german_unification
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# The Balkan nations have their own states.
+REPLACE:je_balkan_national_awakenings = {
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	group = je_group_internal_affairs
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# Moldavia and Wallachia united in 1859.
+REPLACE:je_unite_the_principalities = {
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	group = je_group_historical_content
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# Bulgaria's army building before 1912.
+REPLACE:je_prussia_of_the_balkans = {
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	group = je_group_historical_content
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# The settling of Hokkaido.
+REPLACE:je_taming_the_north = {
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	group = je_group_historical_content
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# Poland under the partitions.
+REPLACE:je_christ_of_nations = {
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+	group = je_group_poland
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# The Taiping rebellion.
+REPLACE:je_heavenly_kingdom_main = {
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+	group = je_group_qing
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# The missions of the treaty-port years.
+REPLACE:je_chinese_missions = {
+	icon = "gfx/interface/icons/religion_icons/protestant.dds"
+	group = je_group_qing
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# The years before 1914.
+REPLACE:je_belle_epoque = {
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	group = je_group_crises
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# Tried in the 1920s and given up.
+REPLACE:je_prohibition = {
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+	group = je_group_internal_affairs
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# The Habsburg building project in Vienna.
+REPLACE:je_kaiserforum = {
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+	group = je_group_technology
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# Yugoslavia exists.
+REPLACE:je_yugoslavia = {
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+	group = je_group_historical_content
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}

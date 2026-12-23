@@ -45,6 +45,11 @@ rules. Run `build_economy.py` after a change to `data/forces/`, because arms fac
   `common/on_actions/zz_te_late_start_on_actions.txt` sends each on about its real date. The first option is what
   happened, and the AI nearly always takes it. The effects are in `common/scripted_effects/te_late_start_settlements.txt`.
 - The United Nations, founded in the first months with its real founding members, through the main mod's own effects.
+- `common/scripted_triggers/te_start_date_triggers.txt` replaces the main mod's file of that name, so that its rules about
+  "after the start date" mean 1946.
+- `common/journal_entries/te_late_start_retired_entries.txt` and the flags at the end of `extra_history.txt` close
+  vanilla's journal entries about events that were over by 1946. The list comes from reading each entry's conditions, so
+  a game may still show one it missed.
 
 The main mod's audits don't read this folder. To run them, copy `common/`, `events/` and `localization/` over a scratch
 copy of the repository and run `scripts/run_audits.py` there.

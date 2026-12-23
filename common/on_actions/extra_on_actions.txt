@@ -645,7 +645,7 @@ te_law_sweep_notice_from_law_scope = {
 		if = {
 			limit = { owner = { has_variable = te_law_sweep_replacing } }
 			if = {
-				limit = { game_date > 1836.3.1 }
+				limit = { te_past_start_months = yes }
 				save_scope_as = te_law_sweep_new_law
 				owner = { post_notification = te_law_replaced_notice }
 				# Self-check (#1852): whether a replacement lands in a country
@@ -2096,7 +2096,7 @@ fix_incompatible_laws = {
 te_fix_inconsistent_laws_from_law_scope = {
 	effect = {
 		if = {
-			limit = { game_date > 1836.1.1 }
+			limit = { te_past_start_date = yes }
 			owner = {
 				te_fix_inconsistent_laws = yes
 			}

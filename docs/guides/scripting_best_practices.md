@@ -7207,3 +7207,11 @@ An `=` followed by a script-value block is not a comparison when its left side i
 ## A Timed Lock Behind `on_monthly_pulse_country` Runs More Than Once a Month
 
 The country pulse falls on a different day for each country, so "the first country to take a 25-day global lock" comes round every 25 to 26 days, not every month. World Events counted about fourteen months a year this way. Put a job for the world on `on_monthly_pulse`, which has no scope and fires once a month; a lock on the country pulse is only for work that may safely repeat.
+
+## The start date is `te_past_start_date`, never a literal date
+
+History's `activate_law` lines fire the law hooks on the start date, so a rule about laws enacted in play must skip that
+day. Test `te_past_start_date = yes` (or `te_past_start_months = yes`, two months on) from
+`common/scripted_triggers/te_start_date_triggers.txt`, not `game_date > 1836.1.1`. The 1946 start
+(`companions/late_start_1946`) replaces that file. With the literal date, every 1946 law counted as enacted in play while
+history was still setting the others, and the consistency sweep would have replaced some of them.

@@ -1,0 +1,12 @@
+﻿# The start date, in one place, so that a companion mod with another start date (companions/late_start_1946) can replace
+# this file and leave the rules that read it alone.
+# Any scope. True after the day the game starts on. History's activate_law lines fire the law hooks on that day, so a rule
+# about laws enacted in play tests this first. Vanilla tells the start apart the same way (01_character_ideologies.txt).
+te_past_start_date = {
+	game_date > 1836.1.1
+}
+
+# Any scope. True once the first two months are over. A monthly pulse may reach a country on any day of its first month.
+te_past_start_months = {
+	game_date > 1836.3.1
+}

@@ -1,0 +1,36 @@
+# 1946 start play-test list
+
+What only the game can show about `companions/late_start_1946`. Nothing but the bare date change has been loaded so far.
+
+## How to run
+
+1. Deploy the main mod from the same branch: the companion needs its `common/scripted_triggers/te_start_date_triggers.txt`.
+2. Copy `companions/late_start_1946` to the mod folder as a mod of its own and put it after the main mod in the playset.
+3. Start a new game as an observer and let it run to January 1947.
+4. Run `python3 scripts/analysis/log_triage.py`.
+
+## Self-checks
+
+Each prints one `TE_SELF_CHECK OK` or `BROKEN` line to `debug.log`.
+
+| Name | What it reads | If BROKEN |
+|---|---|---|
+| `late_start_date` | The game starts on January 1, 1946 | Load order, or the defines file |
+| `late_start_map` | Hawaii, the bomb, women's suffrage, no Prussia, two Chinas | A `replace_paths` entry in `.metadata/metadata.json` |
+| `late_start_people` | US and Indian population | `common/history/pops` |
+| `late_start_buildings` | American states with engine factories | `common/history/buildings` |
+| `late_start_month` | The first month passed | The crash log |
+
+`TE_LATE_START` lines give each large country's GDP, population, standard of living and budget. Compare them with
+`data/economy/`.
+
+## Look for
+
+- **Laws after a month.** A country's laws still match `data/nations/`. The main mod's consistency sweep runs monthly and
+  may replace a pair it doesn't allow.
+- **Unemployment and prices in the first year.** Goods at the price cap in the US, Soviet, Chinese or Indian market mean
+  the building model missed a demand.
+- **Armies.** Barracks full, and no army disbanded in the first month.
+- **Journal.** Any entry about the 19th century that still shows. Retire it in `te_late_start_retired_entries.txt`.
+- **The United Nations.** Founded in the first months with about 50 members and five permanent ones.
+- **The settlements.** India, Palestine and Germany split along the right states (`event te_late_start.4`, `.5`, `.6`).
