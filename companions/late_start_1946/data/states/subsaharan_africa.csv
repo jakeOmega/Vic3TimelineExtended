@@ -22,11 +22,11 @@ ZANZIBAR,GBR*,,,un_resolution_66;un_resolution_63,"Zanzibar, a British protector
 TANGANYIKA,GBR*,old:RWD>BEL*; old:BRD>BEL*,,un_resolution_63;natural_earth,"British mandate, with the Belgian mandate of Ruanda-Urundi split off"
 KENYA,GBR*,,,un_resolution_66,
 RIFT_VALLEY,GBR*,,,un_resolution_66,
-OROMIA,ETH,"old:OGD>GBR*; near:42.79,9.84>GBR*",ETH,un_founders;frus_ogaden_1944;hansard_ogaden_1948;haud_treaty_1954,"Ethiopia left the Ogaden and the Reserved Area, with Jijiga, under British Military Administration in the 1944 agreement and kept its claim to sovereignty. The western line is approximate: no source found maps it"
+OROMIA,ETH,"old:OGD>GBR*; lon>42.6>GBR*; near:42.49,10.53>GBR*; box:41.4,42.3,5.3,6.1>GBR*",ETH,un_founders;rennell_bma;treccani_aoi;hansard_ogaden_1948;haud_treaty_1954,"Under the 1944 agreement Britain ran the Ogaden and the Reserved Area (Jijiga and Aysha), and Ethiopia kept its sovereignty. The Reserved Area follows the 1944 schedule. The Ogaden follows the limits Italy gave it in 1936, the Dacata, Uebi Gestro and Ganale Doria rivers, placed to about a province. The British cantonment in Dire Dawa is too small to show"
 AMHARA,ETH,,,un_founders,
 GONDER,ETH,,,un_founders,
 KAZEMBE,GBR*,,,un_resolution_66,Northern Rhodesia and northern Nyasaland
-SOMALILAND,GBR*,,ETH;ITA,un_resolution_66;bma_somalia;frus_ethiopia_claim_1945;frus_de_gasperi_1945;italy_peace_treaty,"British Somaliland, and Italian Somaliland under British Military Administration. Ethiopia claimed Italian Somaliland in notes of August and September 1945. It was still Italian in law until the 1947 peace treaty, though De Gasperi was ready to discuss a trusteeship. Neither claimed British Somaliland"
+SOMALILAND,GBR*,,ETH;ITA,un_resolution_66;rennell_bma;frus_ethiopia_claim_1945;frus_de_gasperi_1945;italy_peace_treaty,"British Somaliland, and Italian Somaliland under British Military Administration. Ethiopia claimed Italian Somaliland in notes of August and September 1945. It was still Italian in law until the 1947 peace treaty, though De Gasperi was ready to discuss a trusteeship. Neither claimed British Somaliland"
 SOUTH_MADAGASCAR,FRA*,,,un_resolution_66,"With the Comoros, one of the dependencies of Madagascar"
 NORTH_MADAGASCAR,FRA*,,,un_resolution_66,
 UGANDA,GBR*,,,un_resolution_66,
