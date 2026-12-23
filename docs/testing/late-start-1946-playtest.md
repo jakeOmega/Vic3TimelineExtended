@@ -28,6 +28,8 @@ Each prints one `TE_SELF_CHECK OK` or `BROKEN` line to `debug.log`.
 | `late_start_war_damage_fades` | A month in, the Ruhr has fallen from 42 points of devastation to about 39 | At 0, the game cleared it after the start: call `te_late_start_war_damage` ten days in. Still at 42, no decay: look for battles or a modifier on `state_devastation_decay_mult` |
 | `late_start_ages` | A month in, the census has about 65 Soviet men to 100 women aged 20 to 59, and about 99 American (silent with the census off) | The companion's `te_demog_start_ring.txt` did not replace the main mod's: check the load order, and that the deployed main mod has the file on its own |
 | `late_start_transfers` | In December 1946, about 300,000 Germans are left in Czechoslovakia, 1.5 million have come to the American zone and 1.2 million to the Soviet zone | Few left but few arrived: `te_demog_rf_move` lost its count. Many left: it moved nobody, or Czechoslovakia chose late. Compare with `resettle_moves_booked` |
+| `late_start_money` | A month in, Hungary is in hyperinflation, French prices rise more than 20% a year, British and American rates are under 3 and 2, and Panama uses the dollar | The main mod did not keep `zz_te_late_start_money.txt`, or its monthly update runs after `te_late_start_money_month` |
+| `late_start_currency_areas` | Australia, Egypt and British India follow the pound, Canada and Mexico the dollar, Morocco the franc | If only India is tied, the history treaties failed: set `te_mon_debug_anchor` and `te_mon_debug_anchor_on = 1` on each country instead |
 | `late_start_nato` | A month after the US founds NATO (April 1949) and after each country accepts, one line each: the US leads it with Defensive Cooperation III, and the country is a member | The line says which step failed: `create_power_bloc`, a principle above tier I at founding, or `join_power_bloc` |
 
 `TE_LATE_START ruler put back <TAG>` is the start correcting the game. `ruler lost <TAG>` or `law lost <TAG> <law>`, a month
@@ -76,6 +78,11 @@ beside the real incomes.
 - **Journal.** Any entry about the 19th century that still shows. Retire it in `te_late_start_retired_entries.txt`.
 - **The United Nations.** Founded in the first months with about 50 members and five permanent ones.
 - **The settlements.** India, Palestine and Germany split along the right states (`event te_late_start.4`, `.5`, `.6`).
+- **Money.** `TE_LATE_START money` lines come with each census, and `build_money.py game <every debug.log>` lists them.
+  Hungary has a new currency and about 5% inflation from August 1946. The bank cycle stays near 50 until 1948. Pegs with
+  high inflation, such as Mexico, Ecuador and Morocco, may break early.
+- **The loan.** As the US, `event te_late_start.26`, then as Britain `te_late_start.27`: Britain's debt falls by about 9% of
+  its GDP and America's gold by the same sum. `event te_late_start.30` as the Netherlands ties its rate to America's.
 - **Newfoundland.** As Canada, `event te_late_start.19`: the first option takes it in as an incorporated state. The second,
   and self-government in `event te_late_start.18`, make it a dominion with universal suffrage.
 - **The transfers of Germans.** By 1948, are Lower Silesia's and Pomerania's farms and factories staffed again, or do they

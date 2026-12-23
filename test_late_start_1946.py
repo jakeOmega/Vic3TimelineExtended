@@ -68,7 +68,7 @@ class MapTablesTest(unittest.TestCase):
 
     def test_game_files_are_current(self):
         outputs = self.build.outputs()
-        for name in ("build_nations", "build_people", "build_services", "build_ages", "build_culture"):
+        for name in ("build_nations", "build_people", "build_services", "build_ages", "build_culture", "build_money"):
             outputs |= load_tool(name).outputs()
         for path, text in outputs.items():
             self.assertEqual(text, path.read_text(encoding="utf-8-sig"), f"{path.name}: run its tool in tools/")
@@ -215,6 +215,55 @@ class ServicesTest(unittest.TestCase):
         effects = (MOD / "common/scripted_effects/te_late_start_effects.txt").read_text(encoding="utf-8-sig")
         for field in figures:
             self.assertIn(f"{field}=[THIS.ScriptValue('te_late_start_budget_{field}')", effects)
+
+
+class MoneyTest(unittest.TestCase):
+    """Inflation, interest rates and currency areas: data/money.csv and what tools/build_money.py makes of it."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tool = load_tool("build_money")
+
+    def broken(self, tag: str, **values: str) -> str:
+        """What the tool reports with one row changed."""
+        rows = {t: dict(row) for t, row in self.tool.rows().items()}
+        rows.setdefault(tag, dict.fromkeys(rows["USA"], "") | {"tag": tag, "inflation": "2", "rate": "2"}).update(values)
+        with mock.patch.object(self.tool, "rows", lambda: rows):
+            return "\n".join(self.tool.problems())
+
+    def test_table_has_no_problems(self):
+        self.assertEqual([], self.tool.problems())
+
+    def test_mistakes_are_reported(self):
+        self.assertIn("RUS has coin, gold or a plan", self.broken("RUS"))
+        self.assertIn("FRA starts in hyperinflation", self.broken("FRA", inflation="60"))
+        self.assertIn("AST can't be tied to CAN", self.broken("AST", peg="CAN"))
+        self.assertIn("NZL can't be tied to GBR", self.broken("GBR", peg="USA"))
+        self.assertIn("cites ['nope']", self.broken("GBR", sources="nope"))
+
+    def test_every_country_with_paper_money_has_a_row(self):
+        paper = set()
+        for tag, row in self.tool.nations().items():
+            laws = set(self.tool.build_nations.nation_laws(row).values())
+            if "law_fiat_currency" in laws and "law_command_economy" not in laws:
+                paper.add(tag)
+        self.assertEqual(set(), paper - set(self.tool.rows()))
+
+    def test_only_three_start_in_hyperinflation(self):
+        rows = self.tool.rows()
+        self.assertEqual({"HUN", "ROM", "CHI"}, {tag for tag, row in rows.items() if self.tool.inflation(row) >= 50})
+
+    def test_reads_a_game_log(self):
+        line = "x TE_LATE_START money January 1, 1946 | HUN inflation=100.0 expected=100.0 rate=3.0 tied=0 cycle=50"
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "debug.log"
+            path.write_text(line, encoding="utf-8")
+            date, figures = self.tool.read_logs([str(path)])["HUN"][0]
+        self.assertEqual("January 1, 1946", date)
+        self.assertEqual((100, 3), (figures["inflation"], figures["rate"]))
+        effects = (MOD / "common/scripted_effects/te_late_start_money.txt").read_text(encoding="utf-8-sig")
+        for field in figures:
+            self.assertIn(f"{field}=[THIS.ScriptValue('te_late_start_money_{field}')", effects)
 
 
 def blocks(folder: str):
@@ -757,9 +806,10 @@ class SettlementsTest(unittest.TestCase):
 
     def test_every_text_exists(self):
         # A variable's name is no text
-        script = re.sub(r"\b(?:set|change)_variable = {\s*name = \w+", "", self.events + self.effects)
+        script = re.sub(r"\b(?:set|change)_(?:global_)?variable = {\s*name = \w+", "", self.events + self.effects)
         wanted = set(re.findall(r"\b(?:title|desc|flavor|name|custom_tooltip) = (te_late_start[\w.]+)", script))
-        modifiers = {"te_late_start_army_overruled", "te_late_start_empty_farms", "te_late_start_newcomers_unhoused"}
+        modifiers = {"te_late_start_army_overruled", "te_late_start_empty_farms", "te_late_start_newcomers_unhoused",
+                     "te_late_start_price_controls", "te_late_start_pound_kept"}
         self.assertEqual(set(), {k for k in wanted | modifiers if f" {k}:" not in self.loc})
 
     def test_every_effect_and_trigger_called_exists(self):

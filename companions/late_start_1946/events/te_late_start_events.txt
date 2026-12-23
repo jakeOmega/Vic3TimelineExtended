@@ -9,6 +9,8 @@
 # 20 a hidden step: the power comes on
 # 21 to 25 the transfers of Germans under the Potsdam agreement (common/scripted_effects/te_late_start_transfers.txt):
 # 21 Czechoslovakia, 22 Poland and 23 Hungary decide  24 the power that holds a zone, in winter  25 the zone itself
+# 26 America votes on the loan to Britain  27 Britain takes it  28 or is refused  29 the pound becomes convertible
+# 30 a member of the Monetary Fund sets its parity
 
 te_late_start.1 = {
 	# REVIEWED 2026-12-23 (system_ungated): the UN has stood since October 1945 in this start, whatever the UN rule says
@@ -1370,5 +1372,252 @@ te_late_start.25 = {
 			add_radicals_in_state = { value = 0.03 strata = lower }
 		}
 		ai_chance = { base = 2 }
+	}
+}
+
+
+te_late_start.26 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_late_start.26.t
+	desc = te_late_start.26.d
+	flavor = te_late_start.26.f
+
+	event_image = { texture = "gfx/event_pictures/banking_boardroom.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-23 (delayed_trigger): the date check in zz_te_late_start_on_actions.txt tests that both countries exist when it queues this; cancels if one is gone or they are at war
+		c:USA ?= this
+		exists = c:GBR
+		NOT = { has_war_with = c:GBR }
+	}
+
+	option = {
+		name = te_late_start.26.a
+		default_option = yes
+		custom_tooltip = te_late_start_loan_lent
+		hidden_effect = {
+			c:GBR = { trigger_event = { id = te_late_start.27 days = 2 popup = yes } }
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = 20 }
+		}
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_late_start.26.b
+		custom_tooltip = te_late_start_loan_not_lent
+		hidden_effect = {
+			c:GBR = { trigger_event = { id = te_late_start.28 days = 2 popup = yes } }
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = -30 }
+		}
+		ai_chance = { base = 2 }
+	}
+}
+
+te_late_start.27 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_late_start.27.t
+	desc = te_late_start.27.d
+	flavor = te_late_start.27.f
+
+	event_image = { texture = "gfx/event_pictures/state_bank_reserves.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-23 (delayed_trigger): te_late_start.26 queues this for Britain and tests the same things; cancels if they are at war by then
+		c:GBR ?= this
+		exists = c:USA
+		NOT = { has_war_with = c:USA }
+	}
+
+	option = {
+		name = te_late_start.27.a
+		default_option = yes
+		custom_tooltip = te_late_start_loan_terms
+		te_late_start_take_loan = yes
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_late_start.27.b
+		custom_tooltip = te_late_start_loan_declined
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -10 }
+		}
+		ai_chance = { base = 1 }
+	}
+}
+
+te_late_start.28 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_late_start.28.t
+	desc = te_late_start.28.d
+	flavor = te_late_start.28.f
+
+	event_image = { texture = "gfx/event_pictures/trade_commerce_port.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-23 (delayed_trigger): te_late_start.26 queues this for Britain, which is all it asks
+		c:GBR ?= this
+	}
+
+	option = {
+		name = te_late_start.28.a
+		default_option = yes
+		custom_tooltip = te_late_start_loan_refused
+		ai_chance = { base = 20 }
+	}
+}
+
+te_late_start.29 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_late_start.29.t
+	desc = te_late_start.29.d
+	flavor = te_late_start.29.f
+
+	event_image = { texture = "gfx/event_pictures/bank_run_crowd.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-23 (delayed_trigger): the call tests the loan first, and nothing takes it back
+		c:GBR ?= this
+		has_global_variable = te_late_start_loan
+	}
+
+	option = {
+		name = te_late_start.29.a
+		default_option = yes
+		add_treasury = te_late_start_dollars_lost
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -10 }
+		}
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_late_start.29.b
+		add_treasury = te_late_start_dollars_all_lost
+		add_modifier = {
+			name = te_late_start_pound_kept
+			years = 5
+		}
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = 15 }
+		}
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = te_late_start.29.c
+		trigger = { te_mon_is_anchored = no }
+		add_treasury = te_late_start_dollars_lost
+		te_mon_effect_fx_shock_tt = { TEXT = TE_FX_SHOCK_MINUS_10_DESC POINTS = -26 }
+		add_radicals = {
+			value = small_radicals
+			strata = middle
+		}
+		ai_chance = { base = 2 }
+	}
+}
+
+te_late_start.30 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_late_start.30.t
+	desc = te_late_start.30.d
+	flavor = te_late_start.30.f
+
+	event_image = { texture = "gfx/event_pictures/peace_conference_grand.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-23 (delayed_trigger): [16 calls] a country already tied, or with no money of its own to tie, is meant to be skipped when this is queued; cancels if it became so since
+		exists = c:USA
+		te_mon_full_system = yes
+		NOT = { c:USA = this }
+		NOT = { has_war_with = c:USA }
+		te_mon_can_peg_to = { OTHER = c:USA }
+		te_mon_is_anchored = no
+	}
+
+	option = {
+		name = te_late_start.30.a
+		default_option = yes
+		custom_tooltip = te_late_start_parity_fixed
+		te_late_start_fix_to_dollar = yes
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = 10 }
+		}
+		ai_chance = {
+			base = 20
+			# Britain and France led currency areas of their own, which this would end
+			modifier = {
+				trigger = {
+					OR = {
+						c:GBR ?= this
+						c:FRA ?= this
+					}
+				}
+				add = -20
+			}
+			# Fast inflation breaks a fixed parity within a few years
+			modifier = {
+				trigger = {
+					has_variable = te_inflation
+					var:te_inflation > 10
+				}
+				add = -15
+			}
+		}
+	}
+
+	option = {
+		name = te_late_start.30.b
+		custom_tooltip = te_late_start_parity_declared
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = 5 }
+		}
+		ai_chance = { base = 5 }
+	}
+
+	option = {
+		name = te_late_start.30.c
+		custom_tooltip = te_late_start_fund_left
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -15 }
+		}
+		ai_chance = { base = 0 }
 	}
 }

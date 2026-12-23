@@ -44,6 +44,12 @@ crash, the last three to August 1947.
 country needs for them. [docs/services_method.md](docs/services_method.md) has the rules. Run it after `build_nations.py`,
 since laws decide which services a country has, and after a change to literacy or income in `data/economy/`.
 
+## Inflation, interest rates and currency areas
+
+`data/money.csv` gives each country's inflation, its bank's rate, whose money it follows and when price controls end.
+`tools/build_money.py` writes them. [docs/money_method.md](docs/money_method.md) has the rules. Run it after
+`build_nations.py`, since a country needs paper money to have a row.
+
 ## Companies
 
 `data/companies.csv` scores the companies of each country and says which ones it starts with.
@@ -97,6 +103,8 @@ turns them into script. [docs/culture_method.md](docs/culture_method.md) has the
 - The transfers of Germans out of Czechoslovakia, Poland and Hungary, events 21 to 25 of the same file, with the trains in
   `common/scripted_effects/te_late_start_transfers.txt`. [docs/transfers_method.md](docs/transfers_method.md) has the
   numbers, the routes and their sources.
+- Money, events 26 to 30 of the same file: the American loan to Britain, the convertible pound of 1947 and the parities of
+  the Monetary Fund. The effects are in `common/scripted_effects/te_late_start_money.txt`.
 - NATO, events 10 to 17 of the same file, from April 1949 while the USSR leads a bloc. The United States gives up its own
   bloc to found it, each founding member is asked, and Britain chooses between NATO and its own bloc. Needs the DLC that
   brings power blocs.

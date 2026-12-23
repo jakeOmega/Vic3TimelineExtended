@@ -14,3 +14,13 @@ te_late_start_newcomers_unhoused = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
 	state_mortality_mult = 0.05
 }
+
+# Nothing but a clock and its description: te_late_start_hold_money does the work while it lasts
+te_late_start_price_controls = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+}
+
+te_late_start_pound_kept = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	country_prestige_mult = 0.1
+}

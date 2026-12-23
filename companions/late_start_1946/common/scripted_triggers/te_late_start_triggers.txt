@@ -79,3 +79,22 @@ te_late_start_trains_go_on = {
 		te_late_start_newcomers < 1500000
 	}
 }
+
+# Country scope: do price and credit controls hold, here or in the country our money follows?
+te_late_start_under_controls = {
+	OR = {
+		has_modifier = te_late_start_price_controls
+		AND = {
+			te_mon_is_anchored = yes
+			exists = var:te_mon_anchor
+			var:te_mon_anchor = { has_modifier = te_late_start_price_controls }
+		}
+	}
+}
+
+# Country scope: is our money tied to TAG's?
+te_late_start_tied_to = {
+	te_mon_is_anchored = yes
+	exists = c:$TAG$
+	var:te_mon_anchor = c:$TAG$
+}

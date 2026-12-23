@@ -1,0 +1,78 @@
+tag,cpi_1946,cpi_1947,inflation,expected,rate,peg,until,end,sources,note
+USA,8.5,14.4,2,2,0.5,,1951.3.1,,gmd_prices;fed_accord,"Prices were still held by controls, which lapsed in June 1946, so the start takes the 2% of the year before. The Federal Reserve kept bills at 0.375% until its agreement with the Treasury in March 1951"
+GBR,3.1,7.0,,,2,,1951.11.1,,gmd_prices,"Bank Rate stood at 2% from 1939 until November 1951 (from memory). Anchor of the sterling area, so never pegged to the dollar itself"
+FRA,52.6,49.2,,,1.6,,1949.1.1,,gmd_prices;bls_1946,"Controls broke down after 1945 and prices settled only at the end of 1948. Its zones in Germany, Indochina, Morocco and Tunisia follow its rate"
+ITA,18.0,62.1,45,,4,,1947.11.1,,gmd_prices,"Prices nearly doubled in 1945, paused in early 1946 and rose again. Einaudi stopped them in the autumn of 1947"
+HUN,,12.3,100,100,3,,1946.8.1,reform,gmd_prices;pengo;kumar_hungary,"The worst inflation on record, far past the 100% at which the game stops counting. The forint replaced the pengo on August 1, 1946"
+ROM,515.2,1180.9,100,80,5,,1947.8.15,reform,gmd_prices;romania_leu,"Prices rose sixfold in 1946 and twelvefold in 1947. The new leu came on August 15, 1947"
+CHI,132.0,612.5,100,100,3,,1948.8.19,crisis,gmd_prices;gold_yuan,"The government printed money to pay for the war. The gold yuan of August 19, 1948 failed too, so the AI may choose badly here"
+PCN,,,48,10,3,,1949.12.1,,,"The base areas issued their own notes, which fell with the national currency. From memory"
+XIN,,,48,5,3,,,,,The East Turkestan Republic printed its own notes. From memory
+GRE,1138.5,18.9,45,2,7,,,,gmd_prices;greece_hyper;bis_1947,"Hyperinflation came back in late 1945 and ended with the loan and reform of January and February 1946, so the start is high but nobody expects it to last"
+POL,19.9,33.2,30,5,4,,,,gmd_prices,Prices rose fastest before the figures begin
+BUL,12.4,11.0,,,4.5,,,,gmd_prices,
+AUS,27.5,100.7,,,3.5,,,,gmd_prices,"A new schilling in December 1945, and a second reform in December 1947"
+FIN,59.3,29.9,,,4,,1948.1.1,,gmd_prices,Three devaluations in 1945
+GUS,8.9,7.1,,,3.5,,1948.6.20,,gmd_prices,"Prices were frozen by the occupiers and cigarettes were the real money, until the Deutsche Mark of June 20, 1948"
+GUK,8.9,7.1,,,3.5,,1948.6.20,,gmd_prices,As the American zone
+GFR,8.9,7.1,,,3.5,,1948.6.20,,gmd_prices,As the American zone
+GSV,8.9,7.1,,,3.5,,1948.6.20,,gmd_prices,"As the western zones. The Soviet command economy has no interest rate to follow, so it keeps its own"
+BEL,-11.5,1.8,,,1.5,,,,gmd_prices,"The Gutt reform of October 1944 took most notes out of circulation, and prices were falling"
+LUX,,,2,,1.5,,,,,The Belgian franc was legal tender beside its own
+NET,9.1,3.6,,,2.5,,,,gmd_prices,Notes were called in and accounts frozen in September 1945
+NOR,2.1,0.5,,,2.5,,,,gmd_prices,
+SWE,0.4,2.9,,,2.5,,,,gmd_prices,
+DEN,-0.6,2.5,,,3.5,,,,gmd_prices,
+SWI,-0.6,4.5,,,1.5,,,,gmd_prices,
+SPA,29.2,16.3,,,3.2,,,,gmd_prices,
+POR,13.8,3.1,,,2.5,,,,gmd_prices,
+IRE,-1.4,5.7,,,2.5,GBR,,,gmd_prices;sterling_area,The Irish pound was fixed at one pound sterling
+ICL,5.6,7.6,,,5,GBR,,,gmd_prices;sterling_area,
+CZH,,,5,,2.5,,,,,Notes were exchanged and accounts frozen in November 1945. The figure is a guess
+YUG,,,5,,3,,,,,A new dinar in April 1945. The figure is a guess
+ALB,,,5,,3,,,,,A guess
+TUR,4.3,-6.6,,,4,,,,gmd_prices,
+CAN,3.1,9.0,,,1.5,USA,,,gmd_prices,"Fixed at 1.10 to the American dollar, and at par from July 1946. The only dominion outside the sterling area"
+AST,0.8,3.9,,,4.25,GBR,,,gmd_prices;sterling_area,
+NZL,0.8,3.3,,,1.5,GBR,,,gmd_prices;sterling_area,
+SAF,1.5,4.2,,,3,GBR,,,gmd_prices;sterling_area,
+HND,7.7,17.8,,,3,,,,gmd_prices;sterling_area,"On sterling through its overlord, by the main mod's rule for colonies"
+EGY,2.1,-3.1,,,3,GBR,,,gmd_prices;sterling_area,Left the sterling area in July 1947
+IRQ,-2.9,5.8,,,3,GBR,,,gmd_prices;sterling_area,
+SYR,,,-3,,3,,,,,"As Lebanon, whose money came from the same bank"
+LEB,-9.3,-8.7,,,3,,,,gmd_prices,Prices fell once the Allied armies stopped spending
+PER,-10.8,1.2,,,4,,,,gmd_prices,Prices fell once the Allied armies stopped spending
+MOR,56.8,57.5,,,1.6,FRA,,,gmd_prices,Its franc was at par with the French franc. From memory
+TUN,49.6,67.1,,,1.6,FRA,,,gmd_prices,Its franc was at par with the French franc. From memory
+ETH,,,2,,3,,,,,The Ethiopian dollar replaced coin and East African shillings in 1945. The figure is a guess
+AFG,,,5,,3,,,,,A guess
+INC,225.0,34.6,48,5,1.6,,,,gmd_prices;piastre,"The piaster was tied to the franc at 17 from December 1945, well above its worth. The index more than tripled in 1946"
+VNM,,,48,5,3,,,,,"As Indochina: the same piaster, and notes of its own from late 1945"
+IDN,,,48,5,3,,,,,"The Republic still used Japanese occupation notes. The figure is that of the whole archipelago, 73% in 1946"
+PHI,-25.0,-25.7,,,1,,,,gmd_prices,Prices fell from their wartime peak. On the dollar through its overlord
+SKO,,,48,5,3,,,,,Prices rose several times over after the Japanese left. From memory
+NKO,,,10,,3,,,,,Soviet army notes circulated until December 1947. A guess
+JAP,90.7,114.4,,,3.65,,1949.4.1,,gmd_prices,Old notes were exchanged in February 1946. Joseph Dodge's budget of 1949 stopped the inflation
+SIA,17.9,17.9,,,7,,,,gmd_prices,
+MEX,24.6,12.3,,,4.5,USA,,,gmd_prices,4.85 to the dollar since 1941
+GUA,19.0,2.1,,,3,USA,,,gmd_prices,At par since 1925
+ELS,-1.7,6.8,,,4,USA,,,gmd_prices,2.50 since 1934
+HON,2.5,0.6,,,3,USA,,,gmd_prices,"2.00 since the 1920s, and American coins circulated"
+NIC,-19.6,8.1,,,3,USA,,,gmd_prices,5.00 since 1939
+COS,4.0,13.7,,,3,USA,,,gmd_prices,5.62 since 1937
+CUB,9.6,17.1,,,3,USA,,,gmd_prices,"At par, and the dollar was legal tender"
+HAI,,,3,,3,USA,,,gmd_prices,5.00 since 1919. The inflation figure is a guess
+CLM,18.5,12.5,,,4,USA,,,gmd_prices,1.75 since 1935
+VNZ,5.9,10.6,,,2.5,USA,,,gmd_prices,3.35 since 1941
+ECU,22.8,64.8,,,7,USA,,,gmd_prices,Between 13.50 and 14.10 since 1943
+BOL,13.7,26.9,,,5,USA,,,gmd_prices,42 since 1943
+PNM,8.0,10.9,2,2,3,dollars,,,gmd_prices,The dollar has been the paper money since 1904. The main mod holds inflation near 2 in a country that uses the dollar
+DOM,4.0,11.6,2,2,3,dollars,,,gmd_prices;dominican_peso,The dollar was the paper money until October 1947. The main mod holds inflation near 2 in a country that uses the dollar
+PEU,9.4,29.2,,,5,,,,gmd_prices,
+CHL,16.0,33.6,,,4.5,,,,gmd_prices,
+ARG,17.7,13.5,,,3.5,,,,gmd_prices,
+URU,10.7,15.5,,,3,,,,gmd_prices,
+PRG,9.8,31.5,,,3,,,,gmd_prices,"A new currency, the guarani, in 1943"
+BRZ,13.9,7.8,,,6,,,,gmd_prices,
+TRE,,,45,6,2,,1947.11.1,,,"As Italy, whose lira it used"
+TNG,,,2,,3,GBR,,,,"Its pound was tied to sterling. A guess"
