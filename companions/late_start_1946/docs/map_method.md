@@ -19,10 +19,19 @@ The rules for the owner, claim, country and subject tables in `data/`. Jake appr
 5. **A colony is a country of its own** when it had its own government and army or budget on a large scale (British India,
    the Dutch East Indies, French Indochina). Other colonies are owned directly and unincorporated. In Africa, only
    Sudan, Morocco, Tunisia and Southern Rhodesia are countries under an overlord (Jake).
+   Two more cases:
+   - **Princely states inside British India** stay part of it, though they ran their own affairs. Name the large ones in
+     the notes. Jake may change this at the end of phase 1.
+   - **A protected state outside a colony**, with its own ruler and administration and its own treaty with the
+     protecting power, is a protectorate if the game has a tag for it and it fills at least a province: the Gulf states,
+     Tonga, Bhutan, the Maldives. One under military administration that day, such as Brunei, is the occupier's land. In
+     Africa the list above stands.
 6. **Incorporated or not:** a state is incorporated where its people had the rights and administration of the homeland, and
    otherwise takes a `*`. League mandates, protectorates run directly, occupied land and colonies are unincorporated.
    French Algeria's three departments are incorporated.
-7. A country holds at most one part of a state region, and it can't be half incorporated. Homelands stay vanilla's until
+7. **A condominium** goes to the partner that did most of the governing. If they shared it evenly, as in the New Hebrides,
+   pick one. The other partner gets a claim, whether or not it disputed anything, and the note says it was ruled jointly.
+8. A country holds at most one part of a state region, and it can't be half incorporated. Homelands stay vanilla's until
    phase 3.
 
 ## Who claims it
