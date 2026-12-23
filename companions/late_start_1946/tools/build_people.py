@@ -215,6 +215,8 @@ def problems() -> list[str]:
                 found += [f"{where}: no source {k!r}" for k in build_map.tags(row["sources"]) if k not in sources]
                 if row.get("commander") and (row["tag"], row["commander"]) not in commanders:
                     found.append(f"{where}: no general or admiral {row['commander']!r} in leaders/{group}")
+        chiefs = [(r["tag"], r["last"]) for r in leaders if {"general", "admiral"} & set(build_map.tags(r["roles"]))]
+        found += [f"leaders/{group}: {t} has two commanders called {n}" for t, n in sorted({c for c in chiefs if chiefs.count(c) > 1})]
         for role in ("ruler", "heir"):
             who = [r["tag"] for r in leaders if role in build_map.tags(r["roles"])]
             found += [f"leaders/{group}: {t} has two rows with the role {role}" for t in sorted({t for t in who if who.count(t) > 1})]
@@ -247,7 +249,9 @@ def outputs() -> dict[Path, str]:
         for row in leaders:
             tag, roles = row["tag"], build_map.tags(row["roles"])
             template = f"te_late_start_{tag}_{key(row['first'] + ' ' + row['last'])}"
-            made[tag, row["last"]] = template
+            leads = (tag, row["last"]) if {"general", "admiral"} & set(roles) else None
+            if leads:
+                made[leads] = template
             lines = [f"{template} = {{"]
             if row["first"]:
                 lines.append(f"\tfirst_name = {name(row['first'])}")
@@ -258,9 +262,9 @@ def outputs() -> dict[Path, str]:
                 lines.append("\tnoble = yes")
             lines += [f"\t{flag} = yes" for role, flag in zip(ROLES, ("ruler", "heir", "ig_leader", "is_general", "is_admiral"))
                       if role in roles]
-            if {"general", "admiral"} & set(roles):
-                home = bases.get((tag, row["last"])) or build_nations.capitals()[tag]
-                lines += [f"\tcommander_rank = commander_rank_{ranks.get((tag, row['last']), 2)}", f"\thq = {regions()[home]}"]
+            if leads:
+                home = bases.get(leads) or build_nations.capitals()[tag]
+                lines += [f"\tcommander_rank = commander_rank_{ranks.get(leads, 2)}", f"\thq = {regions()[home]}"]
             lines.append(f"\tculture = cu:{row['culture']}")
             if row["religion"]:
                 lines.append(f"\treligion = rel:{row['religion']}")
@@ -270,7 +274,7 @@ def outputs() -> dict[Path, str]:
             if row["traits"]:
                 lines.append(f"\ttraits = {{ {' '.join(build_map.tags(row['traits']))} }}")
             templates += [*lines, "}"]
-            if (tag, row["last"]) not in bases:
+            if leads not in bases:
                 characters[tag].append(f"\t\tcreate_character = {{ template = {template} }}")
         if leaders:
             found[common / "character_templates" / f"te_late_start_{group}.txt"] = "\n".join([*templates, ""])
