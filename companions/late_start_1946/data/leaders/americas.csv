@@ -1,0 +1,12 @@
+tag,first,last,roles,born,female,culture,religion,interest_group,ideology,traits,home,sources,note
+USA,Harry S.,Truman,ruler;ig_leader,1884.5.8,,dixie,,trade_unions,reformer,direct;experienced_political_operator,MISSOURI,,"President since April 12, 1945"
+USA,Robert A.,Taft,ig_leader,1889.9.8,,yankee,,industrialists,market_liberal,meticulous;experienced_political_operator,OHIO,,"Leader of the conservative Republicans in the Senate"
+USA,Henry A.,Wallace,ig_leader,1888.10.7,,yankee,,intelligentsia,humanitarian,innovative;tactful,IOWA,,"Secretary of commerce until September 1946"
+USA,Thomas E.,Dewey,ig_leader,1902.3.24,,yankee,,petty_bourgeoisie,liberal_leader,ambitious;experienced_political_operator,NEW_YORK,,"Governor of New York, and the Republican candidate in 1944"
+USA,Richard,"Russell Jr.",ig_leader,1897.11.2,,dixie,,landowners,ethno_nationalist,bigoted;experienced_political_operator,GEORGIA,,"Leader of the southern Democrats in the Senate"
+USA,Clinton,Anderson,ig_leader,1895.10.23,,yankee,,rural_folk,moderate,tactful;basic_political_operator,NEW_MEXICO,,"Secretary of agriculture"
+USA,Dwight D.,Eisenhower,ig_leader;general,1890.10.14,,yankee,,armed_forces,moderate,tactful;expert_offensive_planner,KANSAS,,"Army chief of staff since November 1945"
+USA,Douglas,MacArthur,general,1880.1.26,,yankee,,armed_forces,jingoist_leader,arrogant;experienced_offensive_planner,ARKANSAS,,"Supreme commander in Japan. The state he was born in"
+USA,Joseph T.,McNarney,general,1893.8.28,,yankee,,armed_forces,moderate,meticulous;basic_defensive_strategist,PENNSYLVANIA,,"Commander in Europe since November 1945"
+USA,Chester W.,Nimitz,admiral,1885.2.24,,dixie,,armed_forces,moderate,tactful;expert_naval_commander,TEXAS,,"Chief of naval operations since December 15, 1945"
+USA,John H.,Towers,admiral,1885.1.30,,dixie,,armed_forces,moderate,innovative;experienced_naval_commander,GEORGIA,,"Took over the Pacific Fleet early in 1946"

@@ -306,7 +306,7 @@ def zones() -> list[Territory]:
         zone = merge(rows)
         zone.techs = frozenset(build_nations.nation_techs(nations[tag]))
         zone.laws = frozenset(build_nations.nation_laws(nations[tag]).values())
-        for building in SECTORS:
+        for building in sorted(SECTORS):      # in one order, so that every run gives the same answer
             if zone.cap(building) >= 1:
                 zone.recipes += recipes(building, zone.techs, zone.laws, zone.income)
         found.append(zone)
@@ -636,14 +636,14 @@ def owner_lines(site: Site, tag: str, state: str, laws: frozenset[str], center: 
               "building_construction_sector"}
     farm = site.building in FARMS | WILD
     if site.building in public or ("law_command_economy" in laws and not farm):
-        return [f"country = {{ country = c:{tag} levels = {site.levels} }}"]
+        return [f'country = {{ country = "c:{tag}" levels = {site.levels} }}']
     if farm and laws & {"law_collectivized_agriculture", "law_peasant_proprietorship", "law_homesteading"}:
         kind, place = site.building, state
     elif farm:
         kind, place = "building_manor_house", state
     else:
         kind, place = "building_financial_district", center
-    return [f"building = {{ type = {kind} country = c:{tag} levels = {site.levels} region = STATE_{place} }}"]
+    return [f'building = {{ type = "{kind}" country = "c:{tag}" levels = {site.levels} region = "STATE_{place}" }}']
 
 
 def cultures() -> dict[tuple[str, str], list[tuple[str, str, float]]]:
@@ -697,10 +697,10 @@ def outputs() -> dict[Path, str]:
             lines += [f"\t\t\tforce_resource_discovery = {b.building}" for b in sites[s]
                       if b.building in regions()[s]["hidden"] for _ in range(4)]
             for b in sites[s]:
-                lines += ["\t\t\tcreate_building = {", f"\t\t\t\tbuilding = {b.building}", "\t\t\t\tadd_ownership = {"]
+                lines += ["\t\t\tcreate_building = {", f'\t\t\t\tbuilding = "{b.building}"', "\t\t\t\tadd_ownership = {"]
                 lines += [f"\t\t\t\t\t{line}" for line in owner_lines(b, tag, s, zone.laws, center[tag])]
                 lines += ["\t\t\t\t}", "\t\t\t\treserves = 1",
-                          f"\t\t\t\tactivate_production_methods = {{ {' '.join(b.methods)} }}", "\t\t\t}"]
+                          "\t\t\t\tactivate_production_methods = { " + " ".join(f'"{m}"' for m in b.methods) + " }", "\t\t\t}"]
             built[area[s]][s] += [*lines, "\t\t}"]
     seen = set()
     for zone in sorted(places, key=lambda z: -z.population):

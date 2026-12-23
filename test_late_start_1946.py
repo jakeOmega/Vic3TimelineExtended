@@ -50,12 +50,12 @@ class MapTablesTest(unittest.TestCase):
             self.assertEqual(want, have, state)
 
     def test_game_files_are_current(self):
-        outputs = self.build.outputs() | load_tool("build_nations").outputs()
+        outputs = self.build.outputs() | load_tool("build_nations").outputs() | load_tool("build_people").outputs()
         for path, text in outputs.items():
             self.assertEqual(text, path.read_text(encoding="utf-8-sig"), f"{path.name}: run its tool in tools/")
         written = set(outputs) | {MOD / "common" / "history" / "extra_history.txt"}
         written |= {path for folder in ECONOMY for path in (MOD / "common" / "history" / folder).iterdir()}
-        for folder in ("common/history", "common/country_definitions", "localization"):
+        for folder in ("common/history", "common/country_definitions", "common/character_templates", "localization"):
             for path in (MOD / folder).rglob("*.*"):
                 self.assertIn(path, written, "nothing writes this file")
 
@@ -174,17 +174,55 @@ class EconomyTest(unittest.TestCase):
         for state, owner, text in blocks("buildings"):
             self.assertIn(owner, self.owners.get(state, ()), f"{owner} does not hold {state}")
             for part in text.split("create_building")[1:]:
-                kind = re.search(r"building = (building_\w+)", part)[1]
+                kind = re.search(r'building = "(building_\w+)"', part)[1]
                 self.assertIn(kind, buildings)
-                used = re.search(r"activate_production_methods = { (.*?) }", part)[1].split()
+                used = re.search(r"activate_production_methods = { (.*?) }", part)[1].replace('"', "").split()
                 sets = [set(names(groups[g], "production_methods")) for g in names(buildings[kind], "production_method_groups")]
                 self.assertEqual(set(), set(used) - set().union(*sets), f"{kind} in {state}")
                 self.assertTrue(all(len(s & set(used)) <= 1 for s in sets), f"{kind} in {state}: two methods of one group")
 
     def test_owners_of_buildings_hold_the_state_they_sit_in(self):
         for _, _, text in blocks("buildings"):
-            for tag, state in re.findall(r"country = c:(\w+) levels = \d+ region = STATE_(\w+)", text):
+            for tag, state in re.findall(r'country = "c:(\w+)" levels = \d+ region = "STATE_(\w+)"', text):
                 self.assertIn(tag, self.owners[state])
+
+
+class PeopleTest(unittest.TestCase):
+    """The tables of leaders and forces hold together, and each mistake in a row is reported."""
+
+    TRUMAN = {"tag": "USA", "first": "Harry S.", "last": "Truman", "roles": "ruler;ig_leader", "born": "1884.5.8", "female": "",
+              "culture": "dixie", "religion": "", "interest_group": "trade_unions", "ideology": "reformer", "traits": "direct",
+              "home": "MISSOURI", "sources": "", "note": ""}
+    ARMY = {"tag": "USA", "name": "Army", "kind": "army", "base": "VIRGINIA", "men": "500", "mix": "armor=10;aircraft=20",
+            "ships": "", "raised": "OHIO=3;TEXAS", "commander": "", "sources": "", "note": ""}
+
+    @classmethod
+    def setUpClass(cls):
+        cls.people = load_tool("build_people")
+
+    def test_tables_have_no_problems(self):
+        self.assertEqual([], self.people.problems())
+
+    def test_mistakes_in_a_leader(self):
+        self.assertEqual([], self.people.leader_problems(self.TRUMAN))
+        for column, value, said in (("roles", "king", "no role"), ("born", "1884", "is not a date"), ("culture", "texan", "no culture"),
+                                    ("ideology", "democrat", "no ideology"), ("traits", "honest", "no trait"),
+                                    ("interest_group", "voters", "no interest group"), ("home", "MISSOURA", "no state")):
+            found = self.people.leader_problems(self.TRUMAN | {column: value})
+            self.assertTrue(any(said in line for line in found), (column, found))
+
+    def test_mistakes_in_an_army(self):
+        self.assertEqual([], self.people.force_problems(self.ARMY))
+        for column, value, said in (("base", "ONTARIO", "holds no land"), ("raised", "", "name the states"), ("men", "many", "is not a number"),
+                                    ("mix", "cavalry=5", "no kind of unit"), ("kind", "navy", "not army or fleet")):
+            found = self.people.force_problems(self.ARMY | {column: value})
+            self.assertTrue(any(said in line for line in found), (column, found))
+
+    def test_an_army_is_shared_out_whole(self):
+        units = self.people.battalions(self.ARMY)
+        self.assertEqual(100, sum(units.values()))
+        self.assertEqual(75, sum(n for (state, _), n in units.items() if state == "OHIO"))
+        self.assertEqual(20, sum(n for (_, unit), n in units.items() if "aircraft" in unit))
 
 
 class NationsTest(unittest.TestCase):
