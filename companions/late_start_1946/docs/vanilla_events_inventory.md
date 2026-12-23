@@ -6,14 +6,14 @@ Of vanilla's 2,407 events:
 
 | Recommendation | Events | Meaning |
 |---|---|---|
-| Already off | 844 | Can't fire in the 1946 start as it stands |
+| Already off | 843 | Can't fire in the 1946 start as it stands |
 | **Disable** | **116** | Would fire, and belongs to another century |
 | Optional | 27 | Dated in tone or unlikely, and harmless |
-| Keep | 778 | Generic, or fits 1946 |
+| Keep | 779 | Generic, or fits 1946 |
 | Follows the entry | 575 | Only a journal entry that can still open fires it |
 | Follows the decision | 67 | Only a decision, a diplomatic action or a treaty article fires it |
 
-The work to disable all 116: 8 pools to close (which covers 63 of them), 16 flags to set and 19 events to replace. The remaining ones only follow from those.
+The work to disable all 116: 8 pools to close (which covers 63 of them), 15 flags to set and 20 events to replace. The remaining ones only follow from those.
 
 The Conference of London is on the list: `treaty_of_london_events.1` needs only that the Netherlands exists, so it fires in the first month.
 
@@ -23,7 +23,7 @@ The table of all 2,407 events is [data/vanilla_events.csv](../data/vanilla_event
 
 1. **Set a flag** the event already reads, in `common/history/extra_history.txt`. This is how the companion closes entries today, and it is the safest. Each flag below was checked for what else reads it, in vanilla and in the main mod.
 2. **Close a pool.** Vanilla's timed events sit in named on_actions, and the pools below have no trigger of their own. The companion can add one in its own file: `tech_monthly_events = { trigger = { always = no } }`. Paradox's `_on_actions.md` allows a second file to add a trigger where the first has none. **We haven't tried it in the game**, so check the log after the first run. Never do this to `on_yearly_events` or the country pulses: they carry the main mod's events.
-3. **Replace the event** with a stub of the same id and `trigger = { always = no }`. The copy the game reads first wins, so the stub's file name has to sort before vanilla's (`00_...`). That order rests on one earlier observation, within one mod; it logs a `Duplicated event ID` line for each stub. Test one before writing all 19.
+3. **Replace the event** with a stub of the same id and `trigger = { always = no }`. The copy the game reads first wins, so the stub's file name has to sort before vanilla's (`00_...`). That order rests on one earlier observation, within one mod; it logs a `Duplicated event ID` line for each stub. Test one before writing all 20.
 
 ## Disable: whole pools
 
@@ -50,7 +50,7 @@ All of these are tried every month.
 | `dominican_events.4` Liberty and Security | The 1844 republic asks France, Spain or the US for protection. Needs only an independent Dominican Republic at peace. | DOM | Flag: set global variable dominican_independence_happened_var. Takes dominican_events.5 with it. |
 | `spanish_new_world_events.1` The Spanish Main | Spain weighs reconquering its lost American empire. Needs only Spain at peace; it opens Reconquista or Hispanoamerica. | SPA | Flag: set global variable je_spanish_new_world_dummy_happened_var. |
 | `iberia.1` One Peninsula | Iberian union, a nineteenth-century idea; it opens The Iberian Union (je_iberia). Spain or Portugal, at once. | POR SPA | Flag: set against_iberian_unification on SPA and POR. Takes iberia.11 with it. |
-| `positivism.1` To Venerate Mankind | Comte founds positivism (1842). Needs only the owner of Ile-de-France. | FRA | Flag: set global variable positivism_invented. The flag also lets the positivist ideology and The Positive Stage (je_positivist_movement) open, so close that entry too, or use a stub instead. |
+| `positivism.1` To Venerate Mankind | Comte founds positivism (1842). Needs only the owner of Ile-de-France. | FRA | Stub: redefine the event so it never fires. Not its flag positivism_invented: that opens The Positive Stage (je_positivist_movement) and the positivist ideology. |
 | `opium_wars.1` Opium Crisis | The road to the Opium War. An unrecognized country of over 5 million that imports its opium; a flag on every country covers whichever qualify. | unrecognized countries of over 5 million that import opium | Flag: set opium_wars_start_var on every country. Takes opium_wars.2 with it. |
 | `marx_events.1` The Communist Manifesto | Marx and Engels publish the Manifesto (1848). Any country with trade unions that matter and a free agitator slot. | nearly every country | Stub: redefine the event so it never fires. Not the flag marx_happened: it opens Reform or Revolution (je_reform_or_revolution). Takes marx_events.2, marx_events.3, marx_events.4 with it. |
 | `amazonas.1` Taming Amazonia | The rubber boom of the 1880s; it opens Exploiting the Amazon (je_amazonas). Any country at peace with unused rubber land in the Amazon. | whoever holds unused rubber land in the Amazon | Stub: redefine the event so it never fires. |
@@ -128,7 +128,7 @@ All of these are tried every month.
 
 ## Keep
 
-778 events, by what fires them. I judged these by batch, from their conditions, their titles and a sample of their texts, and didn't read every text in full.
+779 events, by what fires them. I judged these by batch, from their conditions, their titles and a sample of their texts, and didn't read every text in full.
 
 - **Law debates** (about 290), **elections** (88), **revolutions** (75) and **secessions** (21), and the pools for lobbies, exiles, movements, coups, famines, strikes, disasters, discrimination, petitions and regencies. These are generic.
 - **Resource discoveries and production** events: gold, oil and rubber, and production methods.
@@ -137,155 +137,159 @@ All of these are tried every month.
 
 ## Events that follow a journal entry
 
-These 143 entries can still open by my reading, and 575 events depend on them alone. Whether to close an entry is for the inventory of journal entries; closing one takes its events with it. Four of them open only through an event on the disable list, so they go with it: `je_conference_of_london` (`treaty_of_london_events.1`), `je_amazonas` (`amazonas.1`), `je_krakatoa` (`krakatoa.1`) and `je_dreyfus_affair` (`dreyfus.1`). `je_iberia` mostly follows `iberia.1`; the provisional government events of Spain and Portugal can open it too.
+575 events depend on a journal entry alone, so what happens to the entry decides them. [vanilla_content.md](vanilla_content.md), the inventory of entries and decisions, judges the entries more closely than my check did: by its recommendations 305 of these events go with an entry to disable, 126 belong to an entry that can't open in 1946, 30 to one that is to be reworked or is a matter of taste, and 114 stay.
 
-| Entry | Events only it fires |
-|---|---|
-| `je_abolish_monarchy` | `1848` 2 |
-| `je_acre_dispute` | `acre_dispute` 3, 4 |
-| `je_age_of_princes` | `ethiopia` 1; `formation` 4 |
-| `je_agricultural_development` | `coffee_with_milk` 1, 2, 3, 5 |
-| `je_amazonas` | `acre_dispute` 1, 2; `amazonas` 2, 3, 4, 5, 6, 7, 8 |
-| `je_anarchy` | `communism` 4 |
-| `je_andean_federation` | `andean_federation` 1, 2 |
-| `je_antarctica` | `cold` 1, 2, 3, 4, 5, 6, 8, 9, 11, 12, 13; `expedition_events` 20 |
-| `je_atocha_railway` | `atocha_railway` 1, 2 |
-| `je_australia` | `can_aus` 3, 4, 7, 8 |
-| `je_austrian_neo_absolutism` | `austria_events` 1, 2, 5 |
-| `je_autocracy` | `autocracy` 1 |
-| `je_belarus_cultural_renaissance` | `cultural_renaissances_events` 6, 7, 8, 9, 10 |
-| `je_bolsheviks` | `bolsheviks` 1, 2, 3, 4, 5 |
-| `je_brazil_navy` | `brazil_navy` 1, 2, 3, 4 |
-| `je_canada` | `can_aus` 1, 2, 5, 6 |
-| `je_caudillo` | `caudillo` 2, 3, 4, 6 |
-| `je_cement_the_rightful_dynasty` | `french_pretenders_pulse` 1, 4, 5 |
-| `je_central_africa_expedition` | `expedition_events` 520, 530, 540, 541, 542, 550, 560, 570, 695, 20, 30, 31, 32, 41, 70, 90, 130, 140, 150, 160 |
-| `je_central_america_migration` | `sa_migration` 1, 2, 3 |
-| `je_circassian_expulsions` | `caucasus_expulsions` 1, 2, 3 |
-| `je_coffee_with_milk` | `coffee_with_milk` 4, 6, 8, 9, 10, 11, 12, 13, 14, 15, 16 |
-| `je_colonial_administration` | `colonial_administration_events` 1 |
-| `je_colonize_korea` | `korea_colonization` 2, 3 |
-| `je_communism_1` | `communism` 1, 10, 11 |
-| `je_confederation_of_the_rhine` | `rhine_confederation` 1 |
-| `je_conference_of_london` | `treaty_of_london_events` 4, 5 |
-| `je_congo_expedition` | `expedition_events` 560, 620, 630, 640, 641, 642, 650, 651, 652, 660, 670, 680, 690, 695, 20, 30, 31, 32, 40, 41, 50, 51, 52, 53, 70, 90, 120, 130, 140, 150, 160 |
-| `je_conquest_of_central_asia` | `russian_central_asia` 1, 2 |
-| `je_conquest_of_tetouan` | `spanish_africa` 1, 10 |
-| `je_cristo_redentor` | `cristo_redentor` 1, 2 |
-| `je_danubian_federation` | `austria_federation` 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 |
-| `je_danubian_federation_observer` | `austria_federation` 14, 15, 16 |
-| `je_divided_monarchists` | `french_pretenders` 1, 5, 6, 10, 11; `french_pretenders_pulse` 2, 3, 10, 11, 12, 13, 14, 15, 16, 17, 18 |
-| `je_donghak_movement` | `gg_korea` 1, 2, 4 |
-| `je_dreyfus_affair` | `dreyfus` 4, 5, 6, 7, 8, 9 |
-| `je_earn_recognition` | `earn_recognition_events` 1 |
-| `je_eastern_question_austria` | `eastern_question_austria` 2 |
-| `je_elevate_buddhism` | `japan_religion` 6, 7, 8, 9, 12 |
-| `je_ethical_policy` | `east_indies` 3 |
-| `je_ethno_nationalist` | `fascism_events` 6 |
-| `je_extraordinary_commission` | `communism` 3, 5 |
-| `je_filipino_ethnogenesis` | `philippines` 11, 12 |
-| `je_five_year_plan` | `communism` 12, 13 |
-| `je_forest_of_bayonets` | `1848` 4; `peoples_springtime` 1 |
-| `je_free_state` | `congo_free_state_events` 1, 2, 3, 4, 5, 6 |
-| `je_french_natural_borders` | `natural_borders` 1, 2, 4 |
-| `je_gran_colombia` | `gran_colombia` 1, 2 |
-| `je_gran_teatro` | `gran_teatro` 1, 2 |
-| `je_grand_exhibition` | `exhibition_events` 1, 2, 3, 4, 5, 6, 7, 8 |
-| `je_guinean_conquest` | `spanish_africa` 10 |
-| `je_gyojo_shinwon` | `gg_korea` 5, 6 |
-| `je_hispanoamerica` | `spanish_new_world_events` 3 |
-| `je_iberia` | `iberia` 2, 3 |
-| `je_ig_suppression_1` | `ig_suppression_events` 2, 3, 4, 5, 6, 7, 1000, 1001, 1003 |
-| `je_indian_famines` | `indian_famines` 1, 4 |
-| `je_indochina` | `indochina` 4 |
-| `je_ip4_coup` | `coup_pulse_events` 1, 2, 3, 4, 5, 6, 7, 8, 9, 10; `ip4_coup` 3, 4 |
-| `je_isabel` | `pedro` 13 |
-| `je_king_in_parliament` | `autocracy` 4 |
-| `je_krakatoa` | `krakatoa` 3, 4 |
-| `je_la_plata` | `la_plata` 1, 2 |
-| `je_land_reclamation` | `land_reclamation` 1 |
-| `je_law_imposition` | `law_imposition_events` 2 |
-| `je_manifest_destiny_frontier_wars` | `manifest_destiny` 3 |
-| `je_manila_cathedral` | `manila_cathedral` 1, 2 |
-| `je_moroccan_conquest` | `spanish_africa` 10 |
-| `je_new_republic` | `BRZ_vargas` 2, 3, 4, 5, 6, 7, 8 |
-| `je_niger_river_expedition` | `expedition_events` 560, 695, 20, 30, 31, 32, 40, 41, 50, 51, 52, 53, 60, 70, 80, 81, 82, 83, 90, 100, 101, 102, 120, 130, 140, 150, 160 |
-| `je_nihilist_movement` | `nihilism` 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 |
-| `je_opium_obsession` | `tenpo_events` 6; `opium_wars` 3, 4, 6, 7 |
-| `je_opium_wars` | `opium_wars` 5 |
-| `je_oregon` | `oregon` 2, 3, 4 |
-| `je_panama_survey` | `canal_events` 101 |
-| `je_pedro_brazil` | `pedro` 2, 4, 5, 6, 7, 8, 9, 11, 12; `lusofonia` 4 |
-| `je_pena_palace` | `pena_palace` 1, 2 |
-| `je_philippines_main` | `philippines` 1, 2, 3, 5 |
-| `je_populist_unrest` | `BRZ_populism` 1, 2, 3, 4, 5, 6, 7, 8, 9; `BRZ_vargas` 1 |
-| `je_portugal_and_brazil` | `lusofonia` 2 |
-| `je_portugal_regeneration` | `portugal_regeneration` 1, 2, 3 |
-| `je_portugal_regeneration_agriculture` | `portugal_regeneration` 4 |
-| `je_portugal_regeneration_institutions` | `portugal_regeneration` 6 |
-| `je_portugal_regeneration_public_works` | `portugal_regeneration` 5 |
-| `je_portugal_united_kingdom` | `lusofonia` 3 |
-| `je_portuguese_colonialism` | `portuguese_colonialism` 1, 2, 3 |
-| `je_positivist_movement` | `positivism` 2, 3, 4; `positivism_pulse` 1, 2, 3, 4, 5 |
-| `je_princely_states` | `princely_states` 1, 2, 3, 4 |
-| `je_reconquista` | `spanish_new_world_events` 2, 4 |
-| `je_red_summer` | `peoples_springtime` 7, 8, 71 |
-| `je_reform_indies` | `east_indies` 2 |
-| `je_reform_or_revolution` | `reform_or_revolution` 1, 2, 3 |
-| `je_reunify_china` | `warlord_china_events` 101 |
-| `je_risorgimento` | `italian_unification` 2, 4, 5, 6, 10 |
-| `je_rlit_crossroads` | `rlit` 016, 017, 018, 019, 020, 021, 022, 023, 024, 025, 026, 027, 029, 033, 035, 036 |
-| `je_russification` | `russification` 1, 2, 3, 4, 5, 6 |
-| `je_sagrada_familia` | `sagrada_familia` 1, 4 |
-| `je_scotland_yard` | `scotland_yard` 1 |
-| `je_serial_killer` | `crime_events` 11, 12, 13 |
-| `je_shinbutsu_bunri` | `japan_religion` 1, 2, 3, 4, 5, 6, 11, 13 |
-| `je_silkworm_diseases` | `silkworm_diseases` 2, 3, 4, 5, 6, 7, 8, 9 |
-| `je_skyscraper_construction` | `skyscraper` 2 |
-| `je_skyscraper_site` | `skyscraper` 1 |
-| `je_social_revolution` | `communism` 6 |
-| `je_sol_1` | `sol_events` 1, 2, 3, 4, 5, 6 |
-| `je_south_america_migration` | `sa_migration` 1, 2, 3 |
-| `je_south_american_national_identity` | `culture_south_america` 2, 3 |
-| `je_south_american_national_identity_emergence` | `culture_south_america` 1, 4 |
-| `je_spa_economic_regeneration_land_reform` | `spa_economic_regeneration_events` 2 |
-| `je_spa_economic_regeneration_light_industry` | `spa_economic_regeneration_events` 2 |
-| `je_spa_economic_regeneration_master` | `spa_economic_regeneration_events` 1, 4, 5, 6 |
-| `je_spa_economic_regeneration_mining` | `spa_economic_regeneration_events` 2, 3 |
-| `je_spa_economic_regeneration_modernise_agriculture` | `spa_economic_regeneration_events` 2 |
-| `je_spa_economic_regeneration_railways` | `spa_economic_regeneration_events` 2 |
-| `je_spa_economic_regeneration_ultramar` | `spa_economic_regeneration_events` 2 |
-| `je_spain_provisional_government` | `spain_provisional_government` 1, 2, 4, 5, 6, 7, 8, 11, 41, 71 |
-| `je_spanish_anarchism` | `anarchism_events` 5, 6, 7 |
-| `je_spanish_flu` | `plague` 2, 7, 8, 9, 200 |
-| `je_spoils_of_war` | `balkan_wars` 9 |
-| `je_standestaat` | `austrian_fascism` 1, 2, 3 |
-| `je_state_and_revolution` | `communism` 14 |
-| `je_strike` | `strike` 1, 2, 3, 4, 8, 9 |
-| `je_suez_survey` | `canal_events` 100 |
-| `je_suffragists` | `suffragist_events` 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 |
-| `je_technocracy` | `technocracy` 4 |
-| `je_the_balkan_league` | `balkan_wars` 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14 |
-| `je_the_eastern_border` | `russo_chinese` 1, 2, 3, 4 |
-| `je_the_pink_map` | `portuguese_colonialism` 8, 9 |
-| `je_the_red_scare` | `red_scare` 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 20 |
-| `je_the_two_spains` | `carlist_war` 3, 4; `two_spains` 1, 2, 3 |
-| `je_tibet_expedition` | `tibet_expedition_events` 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 18, 19, 20, 21, 22, 26, 27, 29 |
-| `je_tp_fav_rasputin` | `rasputin` 2, 3, 4, 5 |
-| `je_ukraine_cultural_renaissance` | `cultural_renaissances_events` 1, 2, 3, 4, 5 |
-| `je_unify_afghanistan` | `gg_afghanistan` 3 |
-| `je_urbanization_events_1` | `urbanization_events` 1 |
-| `je_urbanization_events_2` | `urbanization_events` 2, 4, 5, 6 |
-| `je_veiled_protectorate` | `veiled_protectorate` 1 |
-| `je_vernacular_policy` | `vernacular_events` 1, 2, 3 |
-| `je_victoria_terminus` | `victoria_terminus` 1, 2 |
-| `je_war_nursing` | `nursing_events` 1, 2, 3, 4 |
-| `je_west_america_expedition` | `expedition_events` 560, 20, 140, 220, 221, 222, 230, 231, 232, 233, 240, 250, 251, 252, 253, 260, 261, 262, 263, 270, 280, 281, 282, 290, 291, 292, 293, 294, 295, 296, 297 |
-| `je_western_saharan_conquest` | `spanish_africa` 10 |
-| `je_zaibatsu` | `zaibatsu` 1, 2 |
-| `slave_owner_paranoia` | `slave_owner_paranoia_events` 1, 2, 3 |
+Four entries open only through an event on the disable list: `je_conference_of_london` (`treaty_of_london_events.1`), `je_amazonas` (`amazonas.1`), `je_krakatoa` (`krakatoa.1`) and `je_dreyfus_affair` (`dreyfus.1`). `je_iberia` mostly follows `iberia.1`; the provisional government events of Spain and Portugal can open it too.
+
+| Entry | The entry inventory says | Events only it fires |
+|---|---|---|
+| `je_agricultural_development` | disable | `coffee_with_milk` 1, 2, 3, 5 |
+| `je_amazonas` | disable | `acre_dispute` 1, 2; `amazonas` 2, 3, 4, 5, 6, 7, 8 |
+| `je_antarctica` | disable | `cold` 1, 2, 3, 4, 5, 6, 8, 9, 11, 12, 13; `expedition_events` 20 |
+| `je_atocha_railway` | disable | `atocha_railway` 1, 2 |
+| `je_australia` | disable | `can_aus` 3, 4, 7, 8 |
+| `je_brazil_navy` | disable | `brazil_navy` 1, 2, 3, 4 |
+| `je_central_africa_expedition` | disable | `expedition_events` 520, 530, 540, 541, 542, 550, 560, 570, 695, 20, 30, 31, 32, 41, 70, 90, 130, 140, 150, 160 |
+| `je_coffee_with_milk` | disable | `coffee_with_milk` 4, 6, 8, 9, 10, 11, 12, 13, 14, 15, 16 |
+| `je_colonial_administration` | disable | `colonial_administration_events` 1 |
+| `je_colonize_korea` | disable | `korea_colonization` 2, 3 |
+| `je_confederation_of_the_rhine` | disable | `rhine_confederation` 1 |
+| `je_conference_of_london` | disable | `treaty_of_london_events` 4, 5 |
+| `je_congo_expedition` | disable | `expedition_events` 560, 620, 630, 640, 641, 642, 650, 651, 652, 660, 670, 680, 690, 695, 20, 30, 31, 32, 40, 41, 50, 51, 52, 53, 70, 90, 120, 130, 140, 150, 160 |
+| `je_conquest_of_central_asia` | disable | `russian_central_asia` 1, 2 |
+| `je_conquest_of_tetouan` | disable | `spanish_africa` 1, 10 |
+| `je_cristo_redentor` | disable | `cristo_redentor` 1, 2 |
+| `je_danubian_federation` | disable | `austria_federation` 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 |
+| `je_donghak_movement` | disable | `gg_korea` 1, 2, 4 |
+| `je_dreyfus_affair` | disable | `dreyfus` 4, 5, 6, 7, 8, 9 |
+| `je_elevate_buddhism` | disable | `japan_religion` 6, 7, 8, 9, 12 |
+| `je_forest_of_bayonets` | disable | `1848` 4; `peoples_springtime` 1 |
+| `je_french_natural_borders` | disable | `natural_borders` 1, 2, 4 |
+| `je_gran_teatro` | disable | `gran_teatro` 1, 2 |
+| `je_guinean_conquest` | disable | `spanish_africa` 10 |
+| `je_hispanoamerica` | disable | `spanish_new_world_events` 3 |
+| `je_iberia` | disable | `iberia` 2, 3 |
+| `je_indochina` | disable | `indochina` 4 |
+| `je_krakatoa` | disable | `krakatoa` 3, 4 |
+| `je_manifest_destiny_frontier_wars` | disable | `manifest_destiny` 3 |
+| `je_moroccan_conquest` | disable | `spanish_africa` 10 |
+| `je_niger_river_expedition` | disable | `expedition_events` 560, 695, 20, 30, 31, 32, 40, 41, 50, 51, 52, 53, 60, 70, 80, 81, 82, 83, 90, 100, 101, 102, 120, 130, 140, 150, 160 |
+| `je_nihilist_movement` | disable | `nihilism` 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 |
+| `je_opium_obsession` | disable | `tenpo_events` 6; `opium_wars` 3, 4, 6, 7 |
+| `je_opium_wars` | disable | `opium_wars` 5 |
+| `je_panama_survey` | disable | `canal_events` 101 |
+| `je_pena_palace` | disable | `pena_palace` 1, 2 |
+| `je_philippines_main` | disable | `philippines` 1, 2, 3, 5 |
+| `je_populist_unrest` | disable | `BRZ_populism` 1, 2, 3, 4, 5, 6, 7, 8, 9; `BRZ_vargas` 1 |
+| `je_portugal_and_brazil` | disable | `lusofonia` 2 |
+| `je_portugal_regeneration` | disable | `portugal_regeneration` 1, 2, 3 |
+| `je_portuguese_colonialism` | disable | `portuguese_colonialism` 1, 2, 3 |
+| `je_positivist_movement` | disable | `positivism` 2, 3, 4; `positivism_pulse` 1, 2, 3, 4, 5 |
+| `je_reconquista` | disable | `spanish_new_world_events` 2, 4 |
+| `je_reform_indies` | disable | `east_indies` 2 |
+| `je_risorgimento` | disable | `italian_unification` 2, 4, 5, 6, 10 |
+| `je_rlit_crossroads` | disable | `rlit` 016, 017, 018, 019, 020, 021, 022, 023, 024, 025, 026, 027, 029, 033, 035, 036 |
+| `je_russification` | disable | `russification` 1, 2, 3, 4, 5, 6 |
+| `je_serial_killer` | disable | `crime_events` 11, 12, 13 |
+| `je_spa_economic_regeneration_master` | disable | `spa_economic_regeneration_events` 1, 4, 5, 6 |
+| `je_standestaat` | disable | `austrian_fascism` 1, 2, 3 |
+| `je_suez_survey` | disable | `canal_events` 100 |
+| `je_the_balkan_league` | disable | `balkan_wars` 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14 |
+| `je_the_eastern_border` | disable | `russo_chinese` 1, 2, 3, 4 |
+| `je_the_two_spains` | disable | `carlist_war` 3, 4; `two_spains` 1, 2, 3 |
+| `je_tibet_expedition` | disable | `tibet_expedition_events` 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 18, 19, 20, 21, 22, 26, 27, 29 |
+| `je_west_america_expedition` | disable | `expedition_events` 560, 20, 140, 220, 221, 222, 230, 231, 232, 233, 240, 250, 251, 252, 253, 260, 261, 262, 263, 270, 280, 281, 282, 290, 291, 292, 293, 294, 295, 296, 297 |
+| `je_western_saharan_conquest` | disable | `spanish_africa` 10 |
+| `je_zaibatsu` | disable | `zaibatsu` 1, 2 |
+| `je_canada` | rework | `can_aus` 1, 2, 5, 6 |
+| `je_filipino_ethnogenesis` | rework | `philippines` 11, 12 |
+| `je_manila_cathedral` | rework | `manila_cathedral` 1, 2 |
+| `je_south_american_national_identity_emergence` | rework | `culture_south_america` 1, 4 |
+| `je_the_red_scare` | rework | `red_scare` 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 20 |
+| `je_scotland_yard` | optional | `scotland_yard` 1 |
+| `je_spanish_anarchism` | optional | `anarchism_events` 5, 6, 7 |
+| `je_abolish_monarchy` | keep | `1848` 2 |
+| `je_anarchy` | keep | `communism` 4 |
+| `je_andean_federation` | keep | `andean_federation` 1, 2 |
+| `je_autocracy` | keep | `autocracy` 1 |
+| `je_belarus_cultural_renaissance` | keep | `cultural_renaissances_events` 6, 7, 8, 9, 10 |
+| `je_central_america_migration` | keep | `sa_migration` 1, 2, 3 |
+| `je_communism_1` | keep | `communism` 1, 10, 11 |
+| `je_earn_recognition` | keep | `earn_recognition_events` 1 |
+| `je_ethno_nationalist` | keep | `fascism_events` 6 |
+| `je_extraordinary_commission` | keep | `communism` 3, 5 |
+| `je_five_year_plan` | keep | `communism` 12, 13 |
+| `je_gran_colombia` | keep | `gran_colombia` 1, 2 |
+| `je_grand_exhibition` | keep | `exhibition_events` 1, 2, 3, 4, 5, 6, 7, 8 |
+| `je_ig_suppression_1` | keep | `ig_suppression_events` 2, 3, 4, 5, 6, 7, 1000, 1001, 1003 |
+| `je_indian_famines` | keep | `indian_famines` 1, 4 |
+| `je_ip4_coup` | keep | `coup_pulse_events` 1, 2, 3, 4, 5, 6, 7, 8, 9, 10; `ip4_coup` 3, 4 |
+| `je_king_in_parliament` | keep | `autocracy` 4 |
+| `je_la_plata` | keep | `la_plata` 1, 2 |
+| `je_land_reclamation` | keep | `land_reclamation` 1 |
+| `je_law_imposition` | keep | `law_imposition_events` 2 |
+| `je_sagrada_familia` | keep | `sagrada_familia` 1, 4 |
+| `je_skyscraper_construction` | keep | `skyscraper` 2 |
+| `je_skyscraper_site` | keep | `skyscraper` 1 |
+| `je_social_revolution` | keep | `communism` 6 |
+| `je_sol_1` | keep | `sol_events` 1, 2, 3, 4, 5, 6 |
+| `je_south_america_migration` | keep | `sa_migration` 1, 2, 3 |
+| `je_spanish_flu` | keep | `plague` 2, 7, 8, 9, 200 |
+| `je_state_and_revolution` | keep | `communism` 14 |
+| `je_strike` | keep | `strike` 1, 2, 3, 4, 8, 9 |
+| `je_suffragists` | keep | `suffragist_events` 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 |
+| `je_technocracy` | keep | `technocracy` 4 |
+| `je_ukraine_cultural_renaissance` | keep | `cultural_renaissances_events` 1, 2, 3, 4, 5 |
+| `je_urbanization_events_1` | keep | `urbanization_events` 1 |
+| `je_urbanization_events_2` | keep | `urbanization_events` 2, 4, 5, 6 |
+| `je_vernacular_policy` | keep | `vernacular_events` 1, 2, 3 |
+| `je_war_nursing` | keep | `nursing_events` 1, 2, 3, 4 |
+| `slave_owner_paranoia` | keep | `slave_owner_paranoia_events` 1, 2, 3 |
+| `je_acre_dispute` | can't open | `acre_dispute` 3, 4 |
+| `je_age_of_princes` | can't open | `ethiopia` 1; `formation` 4 |
+| `je_austrian_neo_absolutism` | can't open | `austria_events` 1, 2, 5 |
+| `je_bolsheviks` | can't open | `bolsheviks` 1, 2, 3, 4, 5 |
+| `je_caudillo` | can't open | `caudillo` 2, 3, 4, 6 |
+| `je_cement_the_rightful_dynasty` | can't open | `french_pretenders_pulse` 1, 4, 5 |
+| `je_circassian_expulsions` | can't open | `caucasus_expulsions` 1, 2, 3 |
+| `je_danubian_federation_observer` | can't open | `austria_federation` 14, 15, 16 |
+| `je_divided_monarchists` | can't open | `french_pretenders` 1, 5, 6, 10, 11; `french_pretenders_pulse` 2, 3, 10, 11, 12, 13, 14, 15, 16, 17, 18 |
+| `je_eastern_question_austria` | can't open | `eastern_question_austria` 2 |
+| `je_ethical_policy` | can't open | `east_indies` 3 |
+| `je_free_state` | can't open | `congo_free_state_events` 1, 2, 3, 4, 5, 6 |
+| `je_gyojo_shinwon` | can't open | `gg_korea` 5, 6 |
+| `je_isabel` | can't open | `pedro` 13 |
+| `je_new_republic` | can't open | `BRZ_vargas` 2, 3, 4, 5, 6, 7, 8 |
+| `je_oregon` | can't open | `oregon` 2, 3, 4 |
+| `je_pedro_brazil` | can't open | `pedro` 2, 4, 5, 6, 7, 8, 9, 11, 12; `lusofonia` 4 |
+| `je_portugal_regeneration_agriculture` | can't open | `portugal_regeneration` 4 |
+| `je_portugal_regeneration_institutions` | can't open | `portugal_regeneration` 6 |
+| `je_portugal_regeneration_public_works` | can't open | `portugal_regeneration` 5 |
+| `je_portugal_united_kingdom` | can't open | `lusofonia` 3 |
+| `je_princely_states` | can't open | `princely_states` 1, 2, 3, 4 |
+| `je_red_summer` | can't open | `peoples_springtime` 7, 8, 71 |
+| `je_reform_or_revolution` | can't open | `reform_or_revolution` 1, 2, 3 |
+| `je_reunify_china` | can't open | `warlord_china_events` 101 |
+| `je_shinbutsu_bunri` | can't open | `japan_religion` 1, 2, 3, 4, 5, 6, 11, 13 |
+| `je_silkworm_diseases` | can't open | `silkworm_diseases` 2, 3, 4, 5, 6, 7, 8, 9 |
+| `je_south_american_national_identity` | can't open | `culture_south_america` 2, 3 |
+| `je_spa_economic_regeneration_land_reform` | can't open | `spa_economic_regeneration_events` 2 |
+| `je_spa_economic_regeneration_light_industry` | can't open | `spa_economic_regeneration_events` 2 |
+| `je_spa_economic_regeneration_mining` | can't open | `spa_economic_regeneration_events` 2, 3 |
+| `je_spa_economic_regeneration_modernise_agriculture` | can't open | `spa_economic_regeneration_events` 2 |
+| `je_spa_economic_regeneration_railways` | can't open | `spa_economic_regeneration_events` 2 |
+| `je_spa_economic_regeneration_ultramar` | can't open | `spa_economic_regeneration_events` 2 |
+| `je_spain_provisional_government` | can't open | `spain_provisional_government` 1, 2, 4, 5, 6, 7, 8, 11, 41, 71 |
+| `je_spoils_of_war` | can't open | `balkan_wars` 9 |
+| `je_the_pink_map` | can't open | `portuguese_colonialism` 8, 9 |
+| `je_tp_fav_rasputin` | can't open | `rasputin` 2, 3, 4, 5 |
+| `je_unify_afghanistan` | can't open | `gg_afghanistan` 3 |
+| `je_veiled_protectorate` | can't open | `veiled_protectorate` 1 |
+| `je_victoria_terminus` | can't open | `victoria_terminus` 1, 2 |
 
 ## Events that follow a decision or an action
+
+The other inventory recommends closing the expeditions, both canal surveys, Manifest Destiny and the founding of Budapest, and finds that most of the rest can't be taken in 1946.
 
 - **Expeditions** (`niger_river_`, `congo_river_`, `central_africa_`, `west_america_`, `antarctica_` and `tibet_expedition`): `expedition_events`, `ai_expedition_simulator`, `cold`, `tibet_expedition_events`. Only Antarctica was still a place to explore in 1946.
 - **Canals** (`suez_canal_purchase`, `panama_canal_purchase`): `canal_events.1` to `.8`. Both canals were built.
@@ -298,5 +302,6 @@ These 143 entries can still open by my reading, and 575 events depend on them al
 
 - It comes from reading the script, not from the game. I followed every event back to what fires it, and checked its conditions against the companion's 1946 countries, laws, technologies, flags and dates.
 - An event is marked already off only when some condition can't be met, or when it needs one of vanilla's own characters, whom the companion doesn't use. If the companion later sets a new flag or adds a tag, that can change.
+- 32 of the events marked already off can fire once a country is formed that doesn't exist at the start, such as a united India (BHT), a Baltic or Scandinavian union, or Austria-Hungary. The table says so in each row. Most announce the new country or belong to The Federation of India, and can stay.
 - The "who" column says which countries pass the conditions the script states about themselves. Conditions I couldn't settle count as passed, so it is an upper limit.
 - A side finding: vanilla's Karl von Vogelsang (born 1818) may still be drawn as an Austrian politician, because his template runs until 1990.
