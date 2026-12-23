@@ -228,6 +228,13 @@ class EconomyTest(unittest.TestCase):
             for tag, state in re.findall(r'country = "c:(\w+)" levels = \d+ region = "STATE_(\w+)"', text):
                 self.assertIn(tag, self.owners[state])
 
+    def test_factories_run_on_methods_of_1946(self):
+        """The first four test games had steel, mines and power on methods of the 1950s, which mostly fed each other."""
+        text = "".join(p.read_text(encoding="utf-8-sig") for p in (MOD / "common" / "history" / "buildings").glob("*.txt"))
+        for late in ("pm_oil-fired_plant", "pm_electric_arc_process", "pm_chromium_substitution", "pm_continuous_casting",
+                     "pm_high_pressure_hydraulic_pump", "pm_catalytic_cracking"):
+            self.assertNotIn(late, text)
+
 
 class MergedCulturesTest(unittest.TestCase):
     """The cultures that had become one by 1946 are one everywhere, and the main mod's culture merges are told so."""

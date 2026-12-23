@@ -15,10 +15,17 @@ files, in about a minute; `--check` says whether they are current; `report` prin
 3. **Buildings.** A linear program picks how many levels of each building, and which production methods, make every
    market produce what its people and factories use, while farm, industry and service jobs come out as the tables say.
    Each country only uses methods its technology and laws allow; poor ones use older methods than their technology does.
+   Methods from the newest technology era are left out but for a few (`IN_USE`), and so are oil-fired power and
+   electric arc steel (`NOT_YET`), because factories had not changed over by 1946. The game's AI and players switch to them from there.
    What armies and fleets use, from `data/forces/`, is part of that, so rerun this after a change there.
    A country's buildings may add no more value than its real income allows (`Territory.output`), so jobs give way
    where the game's methods make too much for the workers a poor country had. The rest work their own land.
+   The game sets how many town centers there are: a level for each 50 urbanization of the other buildings, subsistence
+   farms apart (matched against the logs of the test games, within 5% for the big countries). The program holds to that,
+   and picks what each center makes to fit the buyers.
 4. **Trade.** Goods tied to land (oil, rubber, metals, crops) flow between markets, and trade centers are sized to that.
+   A market that can't make what it promised to sell sells less. Where a market is short, the program spreads the
+   shortage over many goods: past a third of what people want, each unit missing counts double.
 5. **By state.** Farms and mines go where the land and deposits are, factories where industrial workers and people are.
    Government offices, universities, railways, power plants and ports follow population and what the state's buildings
    use. A country without a coast trades through a neighbor's ports, by a transit rights article in
@@ -36,6 +43,7 @@ files, in about a minute; `--check` says whether they are current; `report` prin
 
 - Factories follow population, not real industrial districts, except where a region gave `state_pops`. American states
   have their real populations and an estimated industry.
+- Railways are sized for infrastructure, so transportation is cheap in rich countries.
 - War damage is only in the income figures.
 - Living standards in the model sit at its ceiling nearly everywhere, so real ones in the game may start lower.
 - The game works out wealth again when a new game starts, and comes out much lower in rich countries.
@@ -50,3 +58,8 @@ files, in about a minute; `--check` says whether they are current; `report` prin
 buildings are, which shows whether output is held back by buyers, workers or a missing good. `tools/read_census.py <every debug.log>` sets them beside the real
 incomes in the tables. If a good is short everywhere, change the demand in `wants()`; if a country is too poor or too
 rich, change its `gdp` in the table first.
+
+What the first four test games showed: with the newest methods, steel mills alone used a third of America's electricity,
+and motors, oil and power plants mostly fed each other. Towns sold three times the services people bought. In the fourth
+game's January 1947, nine tenths of America's power plants and a third of its factories were less than half staffed, and
+its peasants had risen from 3% to 17%. The methods and the town centers above are the answer to that.

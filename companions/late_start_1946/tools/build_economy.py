@@ -55,6 +55,14 @@ LOCAL = ("services", "transportation", "electricity")
 LATER = {"electronic_components", "robotics", "digital_assets", "digital_access", "launch_capacity",
          "advanced_materials", "antimatter", "tech_metals", "motor_ships", "magnetic_drive_ships", "grid_power",
          "works_investment", "consumer_appliances", "tourism", "clippers"}
+# Factories of 1946 ran on the methods of a technology era before what their country knew: the newest era's (stainless
+# and aluminum by electricity, hydraulic mines, continuous casting) spread in the 1950s. These few were already at work.
+NEWEST = "era_6"
+IN_USE = {"pm_semiautomatic_rifles", "pm_sound_film", "pm_styrene_butadiene_rubber", "pm_nylon"}
+# America made half its power from coal and a third from rivers, which the game hasn't got, and nine tenths of its steel in
+# open hearths. Oil and the electric arc came later.
+NOT_YET = {"pm_oil-fired_plant", "pm_power_centralized_control_systems", "pm_electric_arc_process"}
+URBANIZATION = 50           # the game's town centers: a level for each so much urbanization, outside subsistence farms
 TRADED = ("oil", "rubber", "coal", "iron", "lead", "copper", "sulfur", "wood", "hardwood", "fabric", "silk", "dye",
           "grain", "meat", "fruit", "sugar", "coffee", "tea", "tobacco", "wine", "opium")
 
@@ -126,6 +134,25 @@ class Recipe:
 
 
 @cache
+def eras() -> dict[str, str]:
+    """{technology: its era}."""
+    import vanilla_parsed
+    from paradox_file_parser import ParadoxFileParser
+    sources = [vanilla_parsed.parsed_entities(("Technologies",))["Technologies"]]
+    for path in sorted((REPO / "common" / "technology" / "technologies").glob("*.txt")):
+        parser = ParadoxFileParser()
+        parser.parse_file(str(path))
+        sources.append(parser.data)
+    return {name.split(":")[-1]: str(body(block["era"])) for source in sources for name, entry in source.items()
+            if isinstance(block := body(entry), dict) and "era" in block}
+
+
+def in_use(name: str) -> bool:
+    """Whether a production method was already common in 1946."""
+    return name in IN_USE or (name not in NOT_YET and all(eras().get(t, "") < NEWEST for t in method(name).techs))
+
+
+@cache
 def recipes(building: str, techs: frozenset[str], laws: frozenset[str], gdp: float) -> list[Recipe]:
     """The ways a country can run a building: its best base method, with each kind of product it can add."""
     return [r for r in ways(building, techs, laws, gdp) if any(v > 0 for v in r.goods.values())][:16]
@@ -142,13 +169,15 @@ def ways(building: str, techs: frozenset[str], laws: frozenset[str], gdp: float)
         for name in plain(game()["PM Groups"][group], "production_methods"):
             m = method(name)
             if (set(m.techs) <= techs and (not m.laws or laws & set(m.laws)) and not laws & set(m.barred)
-                    and not m.special and not set(m.goods) & LATER):
+                    and not m.special and not set(m.goods) & LATER and in_use(name)):
                 known.append(name)
         longer = []
         for combo in combos:
             allowed = [n for n in known if not method(n).after or set(method(n).after) & set(combo)]
             if not allowed:
                 picked = [None]
+            elif i == 0 and building == "building_urban_center":
+                picked = allowed        # the game sets how many there are, so what each makes has to fit the buyers
             elif i == 0:
                 picked = allowed[-1:] if gdp >= 1500 or len(allowed) < 3 else allowed[-2:-1]
             elif re.search(r"emission|carbon|environment|precision|brand|maintenance", group):
@@ -256,8 +285,9 @@ class Territory:
     def output(self) -> float:
         """The value its buildings may add in a week, at base prices. The game's money spreads incomes less than history
         did, because people without a job still feed themselves and even the poor buy what a wealth of 5 or 6 asks for:
-        the American figure is what full employment gives, and others fall from it by a power below one."""
-        return self.population * 7.2 / 52 * (self.gdp / 9042) ** 0.85
+        the American figure is what full employment gives, and others fall from it by a power below one. At 0.95 the poor
+        of India, China and Japan could buy only a fifth of what they need."""
+        return self.population * 5.4 / 52 * (self.gdp / 9042) ** 0.85
 
     def cap(self, building: str) -> float:
         """The most levels its land allows."""
@@ -360,6 +390,14 @@ def needs(wealth: float) -> dict[str, float]:
     return {k: a.get(k, 0) * (low + 1 - wealth) + b.get(k, 0) * (wealth - low) for k in a.keys() | b.keys()}
 
 
+def offices(t: Territory) -> list[tuple[str, float, Recipe]]:
+    """[(building, levels, how it runs)] for the state's offices and universities, which follow population and income."""
+    per_million = {"building_government_administration": 3.0 * min(1.4, 0.6 + t.gdp / 5000),
+                   "building_university": min(1.5, t.gdp / 4000)}
+    return [(building, n * t.population / 1e6, options[-1]) for building, n in per_million.items()
+            if (options := ways(building, t.techs, t.laws, t.income))]
+
+
 def wants(t: Territory, supply: dict[str, float]) -> dict[str, float]:
     """The goods a territory's people would buy, given how well each good is supplied (0 to 1)."""
     workers = t.workforce * (1 - t.farm * (1 - t.market_farm) * 0.85)
@@ -379,9 +417,11 @@ def wants(t: Territory, supply: dict[str, float]) -> dict[str, float]:
         for good, weight in weights.items():
             if total:
                 found[good] += spenders * value * weight / total / price(good)
-    # New building beyond repairs, and the paper and telephones of offices
+    # New building beyond repairs, and what offices and universities use
     found["construction"] += t.population / 1e6 * 1.2 * t.gdp / 1000
-    found["paper"] += t.population / 1e6 * 40 * min(2, t.gdp / 1500)
+    for _, levels, recipe in offices(t):
+        for good, amount in recipe.goods.items():
+            found[good] -= levels * amount
     # Shipping, which the game needs between a market's coasts
     found["merchant_marine"] += t.population / 1e6 * 4 * t.gdp / 1000
     return found
@@ -426,6 +466,14 @@ def solve(members: list[Territory], foreign: dict[str, float]) -> dict[str, tupl
             elif own and building not in FACTORIES and top[own[0]] < math.inf:
                 limits[k * m + j, own] = 1          # its recipes share one piece of land
                 caps[k * m + j] = members[j].cap(building) if members[j].cap(building) < math.inf else 1e9
+    # The game sets the level of town centers from the urbanization of everything else, their owners' offices included
+    towns, offices_towns = lil_matrix((2 * m, n)), np.zeros(2 * m)
+    for j, t in enumerate(members):
+        for i, r in enumerate(t.recipes, starts[j]):
+            towns[2 * j, i] = URBANIZATION if r.building == "building_urban_center" else -urbanization(r.building)
+            towns[2 * j + 1, i] = -towns[2 * j, i]
+        base = sum(levels * urbanization(building) for building, levels, _ in offices(t))
+        offices_towns[2 * j:2 * j + 2] = base + URBANIZATION, URBANIZATION - base
     land = lil_matrix((m, n))
     for j, t in enumerate(members):
         for i, r in enumerate(t.recipes, starts[j]):
@@ -445,21 +493,26 @@ def solve(members: list[Territory], foreign: dict[str, float]) -> dict[str, tupl
                 if good in at or good in LOCAL:
                     want[at[good] if good in at else g + 3 * j + LOCAL.index(good), j] = amount
         spending = np.asarray(want.T @ prices).ravel()
-        # Unknowns: levels, living standards, shortages, gluts, jobs not filled, and those past two fifths of a sector
-        cost = np.concatenate([np.zeros(n), -1.5 * spending, 2 * prices, 0.3 * prices[:g], np.zeros(3 * m),
+        # Unknowns: levels, living standards, shortages up to a third of what people want, the worse ones past that,
+        # gluts, jobs not filled, and those past two fifths of a sector
+        bearable = np.asarray(want.sum(1)).ravel() / 3 + np.maximum(-imports, 0) / 2
+        cost = np.concatenate([np.zeros(n), -1.5 * spending, 2 * prices, 4 * prices, 0.3 * prices,
                                np.full(3 * m, 0.15), np.full(3 * m, 1.0)])
-        equal = hstack([net, -want, identity(rows), -identity(rows), csr_matrix((rows, 6 * m))])
-        filled = hstack([work, csr_matrix((3 * m, m + 2 * rows)), identity(3 * m), identity(3 * m)])
+        equal = hstack([net, -want, identity(rows), identity(rows), -identity(rows), csr_matrix((rows, 6 * m))])
+        filled = hstack([work, csr_matrix((3 * m, m + 3 * rows)), identity(3 * m), identity(3 * m)])
         below = vstack([
             -filled,
-            hstack([work, csr_matrix((3 * m, m + 2 * rows + 6 * m))]),
-            hstack([limits, csr_matrix((limits.shape[0], m + 2 * rows + 6 * m))]),
-            hstack([land, csr_matrix((m, m + 2 * rows + 6 * m))]),
-            hstack([added, csr_matrix((m, m + 2 * rows + 6 * m))]),
+            hstack([work, csr_matrix((3 * m, m + 3 * rows + 6 * m))]),
+            hstack([limits, csr_matrix((limits.shape[0], m + 3 * rows + 6 * m))]),
+            hstack([land, csr_matrix((m, m + 3 * rows + 6 * m))]),
+            hstack([added, csr_matrix((m, m + 3 * rows + 6 * m))]),
+            hstack([towns, csr_matrix((2 * m, m + 3 * rows + 6 * m))]),
         ])
-        ceilings = np.concatenate([-targets, 1.1 * targets + 500, caps, acres, [t.output for t in members]])
-        bounds = [(0, v) for v in top] + [(0.2, 1.2)] * m + [(0, None)] * (2 * rows) \
-            + [(0, 0.4 * v) for v in targets] + [(0, None)] * (3 * m)
+        most = 1.1 * targets + 500
+        most[2::3] = 1e9            # town centers come with the rest, whatever the table says
+        ceilings = np.concatenate([-targets, most, caps, acres, [t.output for t in members], offices_towns])
+        bounds = [(0, v) for v in top] + [(0.65, 1.1)] * m + [(0, v) for v in bearable] \
+            + [(0, None)] * (2 * rows) + [(0, 0.4 * v) for v in targets] + [(0, None)] * (3 * m)
         answer = linprog(cost, below.tocsr(), ceilings, equal.tocsr(), -imports, bounds, method="highs")
         if not answer.success:
             raise ValueError(f"{members[0].owner}'s market has no solution: {answer.message}")
@@ -532,8 +585,20 @@ def world() -> tuple[list[Territory], dict, dict, dict]:
                 for tag, members in found.items()}
     books = {tag: solve(members, needs_of[tag]) for tag, members in found.items()}
     flows = trade(found, books)
-    books = {tag: solve(members, {good: flows.get(tag, {}).get(good, 0) + needs_of[tag].get(good, 0)
-                                  for good in flows.get(tag, {}).keys() | needs_of[tag].keys()}) for tag, members in found.items()}
+
+    def again() -> dict[str, dict[str, tuple[float, float]]]:
+        return {tag: solve(members, {good: flows.get(tag, {}).get(good, 0) + needs_of[tag].get(good, 0)
+                                     for good in flows.get(tag, {}).keys() | needs_of[tag].keys()}) for tag, members in found.items()}
+
+    books = again()
+    # A market short of what it promised to sell sells less, and the buyers get that much less
+    for good in {good for flow in flows.values() for good in flow}:
+        sold = {tag: flow[good] for tag, flow in flows.items() if flow.get(good, 0) < 0}
+        kept = {tag: flow * min(1.0, books[tag][good][0] / books[tag][good][1]) for tag, flow in sold.items()}
+        for tag, flow in flows.items():
+            if good in flow:
+                flow[good] = kept[tag] if tag in kept else flow[good] * sum(kept.values()) / sum(sold.values())
+    books = again()
     return places, found, books, flows
 
 
@@ -585,8 +650,8 @@ def growth(kind: str) -> dict[str, float]:
 
 
 @cache
-def usage(building: str) -> float:
-    """The infrastructure one level uses, which a building group takes from its parent if it doesn't say."""
+def from_group(building: str, key: str) -> float:
+    """What a level of a building counts for one key of its building group, which takes it from its parent if silent."""
     import conftest  # noqa: F401
     from load_order_audit import load_state
     groups = game().get("Building Groups") or {k: body(v) for k, v in load_state(str(REPO)).get_data("Building Groups").items()}
@@ -594,10 +659,20 @@ def usage(building: str) -> float:
     name = str(body(game()["Buildings"][building]["building_group"]))
     while name:
         block = groups[name]
-        if "infrastructure_usage_per_level" in block:
-            return float(body(block["infrastructure_usage_per_level"]))
+        if key in block:
+            return float(body(block[key]))
         name = str(body(block["parent_group"])) if "parent_group" in block else ""
     return 0.0
+
+
+def usage(building: str) -> float:
+    """The infrastructure one level uses."""
+    return from_group(building, "infrastructure_usage_per_level")
+
+
+def urbanization(building: str) -> float:
+    """What a level adds to its state's urbanization, with the financial district that owns a private factory or mine."""
+    return from_group(building, "urbanization") + 5 * (building in FACTORIES | MINES | {"building_power_plant"})
 
 
 @dataclass
@@ -657,11 +732,10 @@ def settle(zone: Territory) -> dict[str, list[Site]]:
                 found[s].append(Site(building, levels[s], best.methods))
     for s, n in states.items():
         served = part_of[s]
-        for building, per_million in (("building_government_administration", 3.0 * min(1.4, 0.6 + zone.gdp / 5000)),
-                                      ("building_university", min(1.5, served.gdp / 4000))):
-            options = ways(building, zone.techs, zone.laws, zone.income)
-            if options and (levels := round(n / 1e6 * per_million)):
-                found[s].append(Site(building, levels, options[-1].methods))
+        for building, total, recipe in offices(zone):
+            each = min(1.5, served.gdp / 4000) * n / 1e6 if building == "building_university" else total * n / zone.population
+            if levels := round(each):
+                found[s].append(Site(building, levels, recipe.methods))
         # Without a port, a state overseas is cut off from its market
         docks = recipes("building_port", zone.techs, zone.laws, zone.income)
         if docks and land[s]["port"] and not any(b.building == "building_port" for b in found[s]):
