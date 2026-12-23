@@ -83,10 +83,10 @@ class RoundTripTest(ConsoleTestCase):
 
     def test_a_text_longer_than_clear_line_can_clear_is_refused_before_any_key(self):
         self.game.console_open = True
-        self.assertEqual(self.fail_code("x" * (console.CLEAR_BACKSPACES + 1)), "bad_text")
+        self.assertEqual(self.fail_code("x" * (console.MAX_TEXT + 1)), "bad_text")
         self.assertEqual(self.game.steps, [])
-        self.console.run("x" * console.CLEAR_BACKSPACES, reply=False)           # the longest that is allowed
-        self.assertEqual(self.game.steps, [{"text": "x" * console.CLEAR_BACKSPACES}, ENTER])
+        self.console.run("x" * console.MAX_TEXT, reply=False)           # the longest that is allowed
+        self.assertEqual(self.game.steps, [{"text": "x" * console.MAX_TEXT}, ENTER])
 
     def test_game_exit_mid_command_raises_game_gone(self):
         self.game.console_open = True
@@ -666,6 +666,12 @@ class StrandedTextTest(ConsoleTestCase):
         self.console.run("tag GBR", reply=False)
         self.assertEqual(self.history.read_text(encoding="utf-8"), "tag GBR\n")
 
+    def test_clear_line_sends_enough_backspaces_for_the_longest_text_typed(self):
+        self.console.run("x" * 100, reply=False)            # #2015: longer than the usual 64
+        self.game.steps.clear()
+        self.console.clear_line()
+        self.assertEqual(self.game.steps, [{"scan": 0x0E}] * 100)
+
     def test_nothing_clears_the_line_by_itself(self):
         self.strand()
         self.assertEqual(self.fail_code("tag GBR"), "stranded_text")
@@ -1216,7 +1222,7 @@ class SendTest(ConsoleTestCase):
 
     def test_send_refuses_what_run_refuses_before_any_key(self):
         self.open()
-        for text in ("", "   ", "a\nb", "a\rb", "\u00e9", "x" * (console.CLEAR_BACKSPACES + 1)):
+        for text in ("", "   ", "a\nb", "a\rb", "\u00e9", "x" * (console.MAX_TEXT + 1)):
             with self.subTest(text=text), self.assertRaises(console.ConsoleError) as e:
                 self.console.send(text)
             self.assertEqual(e.exception.code, "bad_text")

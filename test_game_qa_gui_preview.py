@@ -196,6 +196,55 @@ class CheckTypeTest(unittest.TestCase):
         self.assertEqual(e.info["hint"], ["te_x_help_body"])         # the mod's types only, not vanilla_box
 
 
+CONTEXT_GUI = """types ctx {
+	type te_c_rows = flowcontainer {
+		textbox = { visible = "[JournalEntry.IsActive]" text = "x" }
+	}
+	type te_c_holds_rows = flowcontainer { widget = { te_c_rows = {} } }
+	type te_c_from_rows = te_c_rows {}
+	type te_c_gated = flowcontainer {
+		widget = { visible = "[Not( Country.IsLocalPlayer )]" te_c_rows = {} }
+	}
+	type te_c_own_entry = flowcontainer {
+		widget = { datacontext = "[GetPlayerJournalEntry('je_x')]" te_c_rows = {} }
+	}
+	type te_c_frame = flowcontainer {
+		widget = {
+			block "entry" {}
+			widget = { block "body" { te_c_rows = {} } }
+		}
+	}
+	type te_c_tab = te_c_frame { blockoverride "entry" { datacontext = "[GetPlayerJournalEntry('je_x')]" } }
+	type te_c_tab_without = te_c_frame { blockoverride "body" { textbox = { text = "x" } } }
+	type te_c_tab_reads = te_c_frame { blockoverride "body" { textbox = { text = "[JournalEntry.GetName]" } } }
+	type te_c_country = textbox { text = "[Country.GetName]" }
+}
+"""
+
+
+class CheckContextTest(unittest.TestCase):
+    """#2410: a type that reads a bare JournalEntry froze the game under a context that supplies none."""
+
+    @classmethod
+    def setUpClass(cls):
+        with tempfile.TemporaryDirectory() as tmp:
+            write(Path(tmp), "gui/c.gui", CONTEXT_GUI)
+            cls.idx = gui_preview.gui_index(Path(tmp), None, {})
+
+    def test_a_type_that_reads_an_entry_is_refused_where_there_is_none(self):
+        for name in ("te_c_rows", "te_c_holds_rows", "te_c_from_rows", "te_c_frame", "te_c_tab_reads"):
+            for context in ("player", "none"):
+                with self.subTest(name=name, context=context):
+                    self.assertEqual(code_of(gui_preview.check_context, name, context, self.idx),
+                                     "needs_journal_entry")
+            self.assertIsNone(code_of(gui_preview.check_context, name, "je:je_x", self.idx))
+
+    def test_a_type_with_its_own_entry_or_a_gate_that_may_hide_the_read_passes(self):
+        for name in ("te_c_gated", "te_c_own_entry", "te_c_tab", "te_c_tab_without", "te_c_country"):
+            with self.subTest(name=name):
+                self.assertIsNone(code_of(gui_preview.check_context, name, "player", self.idx))
+
+
 def code_of(fn, *args):
     try:
         fn(*args)
@@ -235,6 +284,9 @@ class WrapperTest(unittest.TestCase):
         self.assertIn("datacontext = \"[GetPlayerJournalEntry('je_x')]\"", je)
         self.assertIn('visible = "[JournalEntry.IsActive]"', je)
         self.assertIn('visible = "[Not( JournalEntry.IsActive )]"', je)
+        # #2410: the type sits inside the entry's own Country, as te_je_country gives a journal root's content
+        self.assertLess(je.index('datacontext = "[JournalEntry.GetCountry]"'), je.index("t = {}"))
+        self.assertEqual(je.count("{"), je.count("}"))
 
     def test_variables_are_set_on_create_and_cleared_by_the_clear_widget(self):
         t = gui_preview.wrapper_text("t", "player", 520, 1, {"te_ni_tab": "economy"})

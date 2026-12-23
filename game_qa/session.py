@@ -51,9 +51,9 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any
 
-from game_qa import (addmod, capture_gui, effects, fixture, gui_preview, loadwatch, overlay, pixels, profiling,
+from game_qa import (addmod, capture_gui, effects, fixture, gui_preview, loadlog, loadwatch, overlay, pixels, profiling,
                      rules, script_docs, snapshot)
-from game_qa.console import (CLEAR_BACKSPACES, KEYBOARD_AWAY, LEFT_FRONT, MAX_UNRESPONSIVE_S, MENU_PROBE_COMMAND,
+from game_qa.console import (KEYBOARD_AWAY, LEFT_FRONT, MAX_TEXT, MAX_UNRESPONSIVE_S, MENU_PROBE_COMMAND,
                              PROBE_COMMAND, UNRESPONSIVE_S, Console, ConsoleError, Reply)
 from game_qa.dap import Debugger, DebuggerError
 from game_qa.fixture import RunCli
@@ -272,10 +272,12 @@ LOAD_LEFT_FRONT_TRIES = 8
 # The errors after Start whose own code `enter_game` keeps (with the clicks added): they say more than not_entered.
 ENTER_KEPT = ("breakpoint_unverified", "tag_failed", "debugger", "watch_ended", "left_running")
 PROOF_S = 3.0                           # unpaused, to prove the game was entered
+PROOF_LONG_S = 12.0                     # and once more, before a save of unknown screen is taken for unentered
 FIRST_RATE = 1.5                        # game days a second at the speed the game loads with (live, 2026-11-10)
 MIN_WAIT_S = 1.0
 MAX_WAIT_S = 20.0
 MAX_ROUNDS = 20
+STILL_S = 60.0                          # unpaused this long in all with the date unmoved: `advance` stops trying
 WATCH_WAIT_S = 60.0                     # stop: for `watch` to see the game gone and return
 WATCH_POLL_S = 1.0
 RESTORE_RETRY_S = fixture.RESTORE_RETRY_S                 # stop: while `restore` refuses one of the reasons below
@@ -291,13 +293,20 @@ PROOF_PAUSE_S = 2.0                     # after a round: two date reads this far
 # before it ends hung the game (the USA of 2024: "Random is blocked by thread", then no answer). A paused game
 # renders on several cores (3.3 to 4.0 live, 2026-11-22); inside a long tick it stops rendering and runs on about
 # 1.1. So before the first key of a round the game's CPU rate is read while it is paused (TICK_BASELINE_S), and
-# after the pause key nothing is typed until the rate is back to TICK_SETTLE_RATIO of that on TICK_SETTLE_SAMPLES
-# samples of TICK_SAMPLE_S in a row. The figures are the local patch's of 2026-11-22 (0.6, two in a row; the
-# wait took 7 s on an ordinary day and 124 s over the weekly one); this code has not yet been run live.
+# after the pause key nothing is typed until the rate is back to it on TICK_SETTLE_SAMPLES samples of TICK_SAMPLE_S
+# in a row: each at least TICK_SETTLE_RATIO of it, and their mean at most TICK_SETTLE_CEILING of it. The ceiling is
+# #2758's. On two late saves a tick ran ABOVE the paused rate, and the floor alone let every round through at once:
+# live on 2026-12-22 (a 2043 save), 150 of 152 two-second windows of the running game passed it, and one date read
+# met a tick at 3.4 to 4.2 cores for 20 s against 2.25 paused. In that trace the rule here passes 7 of 134
+# four-second windows of the running game, and all 33 of the paused one. A paused game that costs more than it did
+# (a window opened, say) would never come under the ceiling, so after TICK_CEILING_S the floor alone decides.
 TICK_BASELINE_S = 2.0
 TICK_SAMPLE_S = 1.0
 TICK_SETTLE_RATIO = 0.6
-TICK_SETTLE_SAMPLES = 2
+TICK_SETTLE_CEILING = 1.4
+TICK_SETTLE_SAMPLES = 4
+TICK_CEILING_S = 60.0
+TICK_RATES_KEPT = 40                    # samples a settle's record keeps
 TICK_MIN_BASELINE = 0.5                 # cores: below this (a minimised game, say) a pause and a tick look alike
 TICK_SETTLE_S = 300.0                   # how long the settle may wait (`start --tick-settle-s`; 0 turns it off)
 MIN_TICK_SETTLE_S = 30.0
@@ -334,7 +343,7 @@ class SessionError(Exception):
     `game_may_be_up` when a game may have started all the same), bad_launch_reply, unknown_start, game_gone, no_window,
     breakpoint_unverified, debugger, no_stop, unexpected_stop, maybe_stopped, no_date, bad_date, tag_failed,
     use_read, unknown_setup, setup_not_logged, bad_reply, nothing_pending, bad_index, not_selected, id_unaddressable,
-    no_country, not_on_country_select, click_refused, click_unknown, console_not_open, keyboard_away,
+    no_country, click_refused, click_unknown, console_not_open, keyboard_away,
     keyboard_not_returned, wheel_refused, wheel_unknown, drag_refused, drag_unknown, not_entered, left_running,
     bad_days, stalled, not_started, stopped
     (also `start`'s, when a stop was asked while it ran), watch_ended, already_pending, add_mod_refused (with
@@ -472,6 +481,10 @@ class Session:
         self._adopted = False
         self._debug_log: LogFollower | None = None       # the session's own followers: Console consumes its own
         self._error_log: LogFollower | None = None
+        self._load_log: loadlog.LoadLog | None = None    # what the logs gained while the game loaded (#2254)
+        self._load_held: dict[str, list[str]] = {}       # lines read in the load, before the game was vouched for
+        self._load_polled_at: float | None = None
+        self._load_state_line: str | None = None         # the load's first debug.log line of script having run
         self._logs_closed = False           # the logs are read no more: `logs/` may be another game's by now
         self._ended_alive = False           # the stop under way ended the game while it was alive
         self._console: Console | None = None
@@ -741,6 +754,7 @@ class Session:
             result["gui_from"] = self._gui_from_reply
         if self._effects is not None:
             result["effects"] = self._effects
+        result.update(self._load_report())
         self._record("start", outcome="ok", **result)
         return result
 
@@ -797,15 +811,18 @@ class Session:
                                reply=reply, game_may_be_up=True)
         self._proc = _proc_of(reply)
         self._load_watch = self._new_load_watch(snap)
+        # From the launch, not from the console's first answer: by then the logs have rotated, and the GUI errors a
+        # load logs first of all are gone (#2254).
+        self._debug_log = LogFollower(self._paths.logs / "debug.log", found=self._found_log(snap))
+        self._error_log = LogFollower(self._paths.logs / "error.log", found=self._found_log(snap, "logs/error.log"))
+        self._load_log = loadlog.LoadLog()
         self._helper.adopt(self._proc)
         self._adopted = True
         self._await_window()
 
     def _console_up(self, snap: str, probe: str = PROBE_COMMAND) -> None:
-        """Follow the game's logs (the one it found at the launch skipped) and wait for its console to take
-        commands (`_console_when_loaded`), probing it with `probe`."""
-        self._debug_log = LogFollower(self._paths.logs / "debug.log", found=self._found_log(snap))
-        self._error_log = LogFollower(self._paths.logs / "error.log")
+        """Wait for the game's console to take commands (`_console_when_loaded`), probing it with `probe`; the lines
+        its logs gain meanwhile are copied into the run folder (`_follow_load`)."""
         self._console = Console(self._sends, self._proc, self._paths.history,
                                 LogFollower(self._paths.logs / "debug.log"), sleep=self._sleep, clock=self._clock,
                                 probe=probe, unresponsive_s=self._unresponsive_s, on_wait=self._check_load)
@@ -813,6 +830,56 @@ class Session:
             self._console_when_loaded()
         finally:
             self._load_watch = None             # loaded (or failed): the hang point is behind, or the session stops
+            self._follow_load(last=True)
+
+    def _follow_load(self, last: bool = False) -> None:
+        """Copy what the game's logs gained into the run folder while it loads, at most one look every
+        loadwatch.POLL_S; `last` ends it. Never raises: a load is judged by its own checks, and lines of a game that
+        cannot be proved alive after the read (`_new_lines` has the reason) wait for a look that proves it."""
+        if self._load_log is None or self._logs_closed or self._debug_log is None or self._error_log is None:
+            return
+        now = self._clock()
+        if not last and self._load_polled_at is not None and now - self._load_polled_at < loadwatch.POLL_S:
+            return
+        self._load_polled_at = now
+        try:
+            for name, follower in (("debug.log", self._debug_log), ("error.log", self._error_log)):
+                self._load_held.setdefault(name, []).extend(follower.poll())
+            if not any(self._load_held.values()):
+                return
+            self._helper.adopt(self._proc)
+        except Exception as e:
+            if last and any(self._load_held.values()):
+                self._load_held.clear()
+                self._load_log.gaps += 1
+                self._notes.append("log lines of the load were read and dropped, since the game could not be proved "
+                                   "alive afterwards (%s)" % _describe(e))
+            return
+        self._note_skipped()
+        for name, lines in self._load_held.items():
+            self._load_log.feed(name, lines)
+            self._copy(name, lines)
+        if self._load_state_line is None:
+            self._load_state_line = next((line for line in self._load_held.get("debug.log", ())
+                                          if GAME_STATE_MARK in line), None)
+        self._load_held.clear()
+
+    def _note_skipped(self) -> None:
+        """Say so when the game appended to a log it found (`LogFollower.skipped`)."""
+        for name, follower in (("debug.log", self._debug_log), ("error.log", self._error_log)):
+            if follower is None or not follower.skipped:
+                continue
+            skipped, follower.skipped = follower.skipped, 0
+            self._notes.append("the game appended to the %s it found: its first %d bytes are an earlier game's (the "
+                               "run's snapshot recorded them) and were not read as this run's" % (name, skipped))
+            self._record("found_log", outcome="prefix_skipped", log=name, bytes=skipped)
+
+    def _load_report(self) -> dict:
+        """`load_log` and `gui_load_errors` for start's reply (#2254): whether the run folder's copy of the logs
+        begins at the launch, and the GUI errors of the load that name a file of the deployed mod's, a variant's or
+        the overlay's."""
+        folders = [Path(self._paths.deploy_dir), Path(self._paths.overlay_dir), *(Path(m.wsl) for m in self._add_mods)]
+        return self._load_log.report(folders) if self._load_log is not None else {}
 
     def _check_abort(self) -> None:
         if self._abort:
@@ -1404,7 +1471,8 @@ class Session:
         deadline = self._clock() + DOCS_STATE_WAIT_S
         with self._step("game_state") as out:
             while True:
-                seen = next((line for line in self._new_lines() if GAME_STATE_MARK in line), None)
+                seen = self._load_state_line or next((line for line in self._new_lines() if GAME_STATE_MARK in line),
+                                                     None)
                 if seen is not None:
                     out["line"] = seen[:300]
                     self._sleep(DOCS_STATE_SETTLE_S)
@@ -1692,6 +1760,7 @@ class Session:
     def _check_load(self) -> None:
         """Raise `load_hung` once the load watch finds the run's load stopped at the hang point; the session's stop
         (start's own) then ends the game by its pid and start time and restores, as after any failed load."""
+        self._follow_load()
         watch = self._load_watch
         if watch is None:
             return
@@ -2157,9 +2226,11 @@ class Session:
             self._tag(tag)
 
     def enter_game(self, via: str = "country") -> dict:
-        """Click the country the camera is on, then Start, and prove it by the date moving while unpaused. Only
-        the fixture opens on the country-select screen: with an owner's save it is refused
-        (`not_on_country_select`), and `advance` needs no entering.
+        """Click the country the camera is on, then Start, and prove it by the date moving while unpaused. The
+        fixture opens on the country-select screen. Any other save may open there too (an unattended run's save
+        does, under whatever name: a copy of the 1900 overnight save, 2026-12-22) or in play, and nothing known
+        in the file says which, so the date is asked first (`_in_play`): if it moves the reply is `already: true`
+        with `opened_in_play`, and nothing is clicked.
 
         `via="back"` clicks the screen's Back button instead (`_enter_back`, #1598): one click that depends on no
         camera and no window over the middle of the screen. Back enters the game as the played country (live,
@@ -2184,28 +2255,43 @@ class Session:
             raise SessionError("bad_argument", "enter-game goes in by %s, not %r" % (" or ".join(ENTER_VIA), via))
         self._require_game()
         self._refuse_if_left_running()
-        if not self._fixture_loaded:
-            raise SessionError("not_on_country_select", "the game was started on a save of the owner's, which "
-                               "opens in play: there is no country-select screen to click (advance works as it is)")
         with self._step("enter_game", via=via) as out:
-            result = self._enter() if via == "country" else self._enter_back()
+            result = None
+            if not self._fixture_loaded and not self._entered:
+                result = self._in_play()
+            if result is None:
+                result = self._enter() if via == "country" else self._enter_back()
             out.update(result)
         return result
 
+    def _in_play(self) -> dict | None:
+        """Whether a save that is not the harness's own opened in play: unpaused for PROOF_S, then for PROOF_LONG_S
+        if the date stood still, since clicks meant for the country-select screen must not land in a running game.
+        The reply of an entered game, with the dates, or None when the date never moved."""
+        before = self._date()
+        for seconds in (PROOF_S, PROOF_LONG_S):
+            after = self._run_for(seconds)
+            if _game_day(after) > _game_day(before):
+                self._entered = True
+                return {"entered": True, "already": True, "opened_in_play": True, "before": before, "after": after}
+        self._record("in_play", outcome="date_stood_still", date=before)
+        return None
+
     def advance(self, days: int) -> tuple[int, int, int]:
-        """Let at least `days` game days pass (entering the fixture's game first if need be); return the date
-        reached."""
+        """Let at least `days` game days pass, entering the game first if this session has not (`enter_game`, for
+        any save); return the date reached. Days that passed while a save was found to be in play count."""
         self._require_game()
         self._refuse_if_left_running()
         if isinstance(days, bool) or not isinstance(days, int) or days < 1:
             raise SessionError("bad_days", "days is a whole number of at least 1, not %r" % (days,))
-        if self._fixture_loaded and not self._entered:
-            start = tuple(self.enter_game()["after"])
-        else:
-            start = None
+        start = current = None
+        if not self._entered:
+            entered = self.enter_game()
+            current = tuple(entered["after"])
+            start = tuple(entered["before"]) if entered.get("opened_in_play") else current
         self._settles = []
         with self._step("advance", days=days) as out:
-            reached = self._advance(days, start, out)
+            reached = self._advance(days, start, out, current)
         return reached
 
     @property
@@ -2675,6 +2761,7 @@ class Session:
                     self._vanilla_gui_types = gui_preview.vanilla_types(self._paths.base_game)
                 idx = gui_preview.gui_index(Path(repo), self._paths.base_game, vanilla=self._vanilla_gui_types)
                 gui_preview.check_type(type_name, idx)
+                gui_preview.check_context(type_name, context, idx)
                 pending = {rel: len(data) for rel, data in files.items() if overlay.would_sync(self._overlay, rel, data)}
                 total = sum(pending.values())
                 if not force_sync and (total > GUI_SYNC_MAX_BYTES or len(pending) > GUI_SYNC_MAX_FILES):
@@ -2982,7 +3069,7 @@ class Session:
             raise SessionError("bad_argument", "reads is a list of expressions, not %r" % (reads,))
         reads = list(reads)
         if (not isinstance(event, str) or _EVENT.fullmatch(event) is None
-                or len(FIRE_COMMAND % event) > CLEAR_BACKSPACES):
+                or len(FIRE_COMMAND % event) > MAX_TEXT):
             raise SessionError("bad_argument", "an event id is letters, digits, _ and ., such as x.1, and short "
                                "enough to type into the console, not %r" % (event,))
         if event == overlay.READ_EVENT:
@@ -3936,11 +4023,7 @@ class Session:
         errors = self._error_log.poll()
         if (lines or errors) and not ended_here:
             self._vouch_for_polled()
-        if self._debug_log.skipped:
-            skipped, self._debug_log.skipped = self._debug_log.skipped, 0
-            self._notes.append("the game appended to the debug.log it found: its first %d bytes are an earlier "
-                               "game's (the run's snapshot recorded them) and were not read as this run's" % skipped)
-            self._record("found_log", outcome="prefix_skipped", bytes=skipped)
+        self._note_skipped()
         self._copy("debug.log", lines)
         self._copy("error.log", errors)
         if self._errors_seen is not None:
@@ -4319,8 +4402,9 @@ class Session:
         return rate
 
     def _settle(self, baseline: float | None) -> None:
-        """After the pause key: wait until the game's CPU rate is back to TICK_SETTLE_RATIO of `baseline` on
-        TICK_SETTLE_SAMPLES samples in a row, so that no console key or command goes into a tick still running
+        """After the pause key: wait until the game's CPU rate is back to `baseline` on TICK_SETTLE_SAMPLES samples
+        in a row (none under TICK_SETTLE_RATIO of it, their mean not over TICK_SETTLE_CEILING of it; past
+        TICK_CEILING_S the first alone, and the record says `above_ceiling`), so that no console key or command goes into a tick still running
         (#1963). Nothing is sent meanwhile. Past `start --tick-settle-s` it is refused `tick_unsettled`: the game
         may still be inside a tick, so nothing more is typed (`_run_for` latches `left_running`). With no baseline
         (`_tick_baseline`'s None) it returns at once."""
@@ -4336,13 +4420,17 @@ class Session:
             rates.append(_cpu_rate(prev, cur))
             prev = cur
             waited = self._clock() - began
-            recent = rates[-TICK_SETTLE_SAMPLES:]
-            if len(recent) == TICK_SETTLE_SAMPLES and all(r is not None and r >= threshold for r in recent):
-                self._settles.append({"settled_after_s": round(waited, 1), "baseline_cores": round(baseline, 2)})
-                return
+            recent = [rate for rate in rates[-TICK_SETTLE_SAMPLES:] if rate is not None and rate >= threshold]
+            if len(recent) == TICK_SETTLE_SAMPLES:
+                above = sum(recent) / len(recent) > TICK_SETTLE_CEILING * baseline
+                if not above or waited >= TICK_CEILING_S:
+                    self._settles.append({"settled_after_s": round(waited, 1), "baseline_cores": round(baseline, 2),
+                                          "rates": _rates(rates), **({"above_ceiling": True} if above else {})})
+                    return
             if waited >= self._tick_settle_s:
                 last = rates[-1]
-                self._settles.append({"unsettled_after_s": round(waited, 1), "baseline_cores": round(baseline, 2)})
+                self._settles.append({"unsettled_after_s": round(waited, 1), "baseline_cores": round(baseline, 2),
+                                      "rates": _rates(rates)})
                 raise SessionError(
                     "tick_unsettled", "the game's CPU rate stayed under %g of its paused %.2f cores for %g s after "
                     "the pause key (last %s): a tick may still be running, so nothing more was typed; enter_game "
@@ -4387,14 +4475,27 @@ class Session:
             raise SessionError("left_running", "an earlier round may have left the game running unpaused, so no more "
                                "time is let pass and nothing is clicked: stop the session", next=STOP_NEXT)
 
-    def _advance(self, days: int, start: tuple[int, int, int] | None, out: dict) -> tuple[int, int, int]:
+    def _advance(self, days: int, start: tuple[int, int, int] | None, out: dict,
+                 current: tuple[int, int, int] | None = None) -> tuple[int, int, int]:
+        """`current` is the date now where days have passed since `start` already. A date that stands still is
+        given longer rounds, and after STILL_S of them in a row the verb fails (`stalled`, with a screenshot)
+        rather than going through every round."""
         start = start or self._date()
-        rate, waited = FIRST_RATE, 0.0
-        current = start
+        rate, waited, still = FIRST_RATE, 0.0, 0.0
+        current = current or start
+        passed = _game_day(current) - _game_day(start)
+        out.update(start=start, reached=current, passed=passed, rounds=0)
+        if passed >= days:
+            return current
         for round_no in range(1, MAX_ROUNDS + 1):
             missing = days - (_game_day(current) - _game_day(start))
-            wait = min(max(missing / rate, MIN_WAIT_S), MAX_WAIT_S)
-            current = self._run_for(wait)
+            wait = min(max(missing / rate, MIN_WAIT_S, still), MAX_WAIT_S)
+            previous = current
+            try:
+                current = self._run_for(wait)
+            except BaseException:
+                out.update(rounds=round_no, tick_settle=list(self._settles))    # what the failing round read (#2758)
+                raise
             waited += wait
             passed = _game_day(current) - _game_day(start)
             out.update(start=start, reached=current, passed=passed, rounds=round_no, tick_settle=list(self._settles))
@@ -4402,6 +4503,15 @@ class Session:
                 return current
             if passed > 0:
                 rate = passed / waited
+            still = 0.0 if _game_day(current) > _game_day(previous) else still + wait
+            if still >= STILL_S:
+                try:
+                    shot = str(self._shot())
+                except Exception as e:
+                    shot = "the screenshot failed: %s" % e
+                raise SessionError("stalled", "the date stood still at %s through %g s unpaused, with %d of %d days "
+                                   "passed: something holds the game (the screenshot shows its screen)"
+                                   % (current, still, passed, days), start=start, reached=current, screenshot=shot)
         raise SessionError("stalled", "%d of %d days passed in %d rounds" % (passed, days, MAX_ROUNDS),
                            start=start, reached=current)
 
@@ -4569,6 +4679,14 @@ def _cpu_rate(first, second) -> float | None:
     if span <= 0 or used < 0:
         return None
     return used / span
+
+
+def _rates(rates: Sequence[float | None]) -> list[float | None]:
+    """A settle's samples in cores for its record, one a TICK_SAMPLE_S (#2758): the first and last
+    TICK_RATES_KEPT // 2 of a long wait, with a None between them for the ones left out."""
+    kept = [None if rate is None else round(rate, 2) for rate in rates]
+    half = TICK_RATES_KEPT // 2
+    return kept if len(kept) <= TICK_RATES_KEPT else [*kept[:half], None, *kept[-half:]]
 
 
 def _check_tick_settle(value) -> float:
