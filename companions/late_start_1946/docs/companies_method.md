@@ -66,7 +66,7 @@ still there. If not, `TE_LATE_START company gone` names each missing one.
 ## What they do to the economy
 
 Measured with `estimate_economy.py`'s method on the buildings of December 23 (092c29c), with the companies' throughput
-added: 69 companies in 31 countries own about 7% of the world's factories and mines. World GDP rises about 1%, the United
+added: 69 companies in 31 countries own about 6% of the world's factories and mines. World GDP rises about 1%, the United
 States' 2.7%, Britain's 2%, the Soviet Union's 1.8% and France's 1.2%. In small countries the estimate moves by a few
 percent either way, because trade in it settles differently after any change. Not in that figure:
 
