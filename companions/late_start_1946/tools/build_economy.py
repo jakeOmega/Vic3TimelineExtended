@@ -70,6 +70,10 @@ IN_USE = {"pm_semiautomatic_rifles", "pm_sound_film", "pm_styrene_butadiene_rubb
 # America made half its power from coal and a third from rivers, which the game hasn't got, and nine tenths of its steel in
 # open hearths. Oil and the electric arc came later.
 NOT_YET = {"pm_oil-fired_plant", "pm_power_centralized_control_systems", "pm_electric_arc_process"}
+MODERN = 7000               # the income a person, in 1990 dollars, from which no factory runs on older methods
+AMERICAN = 4.2              # what an American's work is worth a year at full employment, in the game's money
+SPREAD = 0.85               # the power by which incomes in the game follow the real ones
+PLOT = 0.19                 # and what a peasant grows and sells
 WORKING = 0.25              # the share of people who work, which a test game logged (wf_engine)
 IDLE = 0.04                 # the part of them without a job
 FREIGHT = 150               # what a level of a trade center carries a week
@@ -170,12 +174,15 @@ def in_use(name: str) -> bool:
 
 @cache
 def recipes(building: str, techs: frozenset[str], laws: frozenset[str], gdp: float) -> list[Recipe]:
-    """The ways a country can run a building: its best base method, with each kind of product it can add."""
-    return [r for r in ways(building, techs, laws, gdp) if any(v > 0 for v in r.goods.values())][:32]
+    """The ways a country can run a building: its best base method, with each kind of product it can add. All but the
+    richest may run farms, mines and factories a step behind that too, which takes more hands for the same output."""
+    steps = (1, 0) if gdp < MODERN and building in FARMS | WILD | MINES | FACTORIES else (0,)
+    found = {r.methods: r for behind in steps for r in ways(building, techs, laws, gdp, behind)}
+    return [r for r in found.values() if any(v > 0 for v in r.goods.values())][-32:]
 
 
 @cache
-def ways(building: str, techs: frozenset[str], laws: frozenset[str], gdp: float) -> list[Recipe]:
+def ways(building: str, techs: frozenset[str], laws: frozenset[str], gdp: float, behind: int = 0) -> list[Recipe]:
     block = game()["Buildings"][building]
     if not set(plain(block, "unlocking_technologies")) <= techs:
         return []
@@ -195,12 +202,13 @@ def ways(building: str, techs: frozenset[str], laws: frozenset[str], gdp: float)
             elif i == 0 and building == "building_urban_center":
                 picked = allowed        # the game sets how many there are, so what each makes has to fit the buyers
             elif i == 0:
-                picked = allowed[-1:] if gdp >= 1500 or len(allowed) < 3 else allowed[-2:-1]
+                at = max(0, len(allowed) - 1 - (gdp < 1500 and len(allowed) > 2) - behind)
+                picked = [allowed[at]]
             elif re.search(r"emission|carbon|environment|precision|brand|maintenance", group):
                 picked = allowed[:1]
             elif re.search(r"automat|harvest|mechan|train|steam|transport|street|lighting", group):
                 # The richer, the more machines, with the method before it as the choice that employs more people
-                at = round((len(allowed) - 1) * min(1.0, gdp / 9000))
+                at = max(0, round((len(allowed) - 1) * min(1.0, gdp / 9000)) - behind)
                 picked = allowed[max(0, at - 1):at + 1] if building in FACTORIES and "automat" in group else [allowed[at]]
             else:
                 kinds = {tuple(sorted(g for g, n in method(name).goods.items() if n > 0)): name for name in allowed}
@@ -302,11 +310,12 @@ class Territory:
 
     @property
     def output(self) -> float:
-        """The value its buildings may add in a week, at base prices. The game's money spreads incomes less than history
-        did, because people without a job still feed themselves and even the poor buy what a wealth of 5 or 6 asks for:
-        the American figure is what full employment gives, and others fall from it by a power below one. At 0.95 the poor
-        of India, China and Japan could buy only a fifth of what they need."""
-        return self.population * 5.4 / 52 * (self.gdp / 9042) ** 0.85
+        """The value its buildings may add in a week, at base prices, beside what its peasants grow for themselves. The
+        game's money spreads incomes less than history did, because even the poor buy what a wealth of 5 or 6 asks for:
+        the American figure is what full employment gives, and others fall from it by a power below one."""
+        whole = AMERICAN * (self.gdp / 9042) ** SPREAD
+        peasants = self.farm * (1 - self.market_farm) * PLOT
+        return self.population * max(0.4 * whole, whole - peasants) / 52
 
     @property
     def throughput(self) -> float:

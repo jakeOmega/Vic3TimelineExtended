@@ -343,7 +343,7 @@ PRODUCTION_METHODS = {
 		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
 	}
 	c:DEN ?= {
-		activate_production_method = { building_type = building_urban_center production_method = pm_market_squares }
+		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_gas_streetlights }
 		activate_production_method = { building_type = building_urban_center production_method = pm_public_trams }
 		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }

@@ -166,13 +166,6 @@ COUNTRIES = {
 			set_company_state_region = s:STATE_MIDLANDS
 		}
 	}
-	c:GFR ?= {
-		add_company = company_type:company_basf
-		company:company_basf = {
-			set_company_establishment_date = 1865.4.6
-			set_company_state_region = s:STATE_BADEN
-		}
-	}
 	c:GUK ?= {
 		add_company = company_type:company_bayer
 		company:company_bayer = {
@@ -198,11 +191,6 @@ COUNTRIES = {
 		}
 	}
 	c:HUN ?= {
-		add_company = company_type:company_manfred_weiss
-		company:company_manfred_weiss = {
-			set_company_establishment_date = 1882.1.1
-			set_company_state_region = s:STATE_CENTRAL_HUNGARY
-		}
 		add_company = company_type:company_mav
 		company:company_mav = {
 			set_company_establishment_date = 1870.8.1
@@ -224,11 +212,6 @@ COUNTRIES = {
 		company:company_ilva = {
 			set_company_establishment_date = 1905.2.1
 			set_company_state_region = s:STATE_PIEDMONT
-		}
-		add_company = company_type:company_pirelli
-		company:company_pirelli = {
-			set_company_establishment_date = 1872.1.28
-			set_company_state_region = s:STATE_LOMBARDY
 		}
 	}
 	c:JAP ?= {
@@ -296,6 +279,13 @@ COUNTRIES = {
 			set_company_state_region = s:STATE_LIMA
 		}
 	}
+	c:PHI ?= {
+		add_company = company_type:company_san_miguel
+		company:company_san_miguel = {
+			set_company_establishment_date = 1890.9.29
+			set_company_state_region = s:STATE_LUZON
+		}
+	}
 	c:POL ?= {
 		add_company = company_type:company_poznanski_cotton_products
 		company:company_poznanski_cotton_products = {
@@ -316,15 +306,15 @@ COUNTRIES = {
 		}
 	}
 	c:ROM ?= {
+		add_company = company_type:company_malaxa
+		company:company_malaxa = {
+			set_company_establishment_date = 1921.8.3
+			set_company_state_region = s:STATE_WALLACHIA
+		}
 		add_company = company_type:company_resita_works
 		company:company_resita_works = {
 			set_company_establishment_date = 1771.7.3
 			set_company_state_region = s:STATE_BANAT
-		}
-		add_company = company_type:company_romanian_star
-		company:company_romanian_star = {
-			set_company_establishment_date = 1895.1.1
-			set_company_state_region = s:STATE_WALLACHIA
 		}
 	}
 	c:RUS ?= {
