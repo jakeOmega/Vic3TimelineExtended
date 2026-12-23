@@ -132,6 +132,16 @@ types te_national_politics_widget_types
 				blockoverride "icon" {
 					texture = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
 				}
+				blockoverride "caption" {
+					text = "te_np_ov_div_cap"
+				}
+				blockoverride "word" {
+					text = "te_np_ov_div_word"
+				}
+				blockoverride "fig" {
+					text = "te_np_ov_div_fig"
+				}
+			}
 			te_nation_ov_cell = {
 				tooltip = "te_np_ov_auto_tt"
 				blockoverride "icon" {
@@ -145,16 +155,6 @@ types te_national_politics_widget_types
 				}
 				blockoverride "fig" {
 					text = "te_np_ov_auto_fig"
-				}
-			}
-				blockoverride "caption" {
-					text = "te_np_ov_div_cap"
-				}
-				blockoverride "word" {
-					text = "te_np_ov_div_word"
-				}
-				blockoverride "fig" {
-					text = "te_np_ov_div_fig"
 				}
 			}
 		}
