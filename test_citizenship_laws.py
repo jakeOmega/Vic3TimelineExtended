@@ -64,13 +64,30 @@ class ConfessionalCitizenshipTests(unittest.TestCase):
             unlocking = re.search(r"unlocking_laws = \{(.*?)\}", body, re.S).group(1)
             self.assertEqual(LAW in unlocking, allowed, kind)
 
-    def test_the_devout_like_it_best(self):
+    @staticmethod
+    def _stances(ideology):
+        block = re.search(r"lawgroup_citizenship = \{(.*?)\}",
+                          _entry("common/ideologies/modified.txt", ideology), re.S).group(1)
+        return {law: SCALE.index(value) for law, value in re.findall(r"(law_\w+) = (\w+)", block)}
+
+    def test_those_who_rule_by_the_altar_like_it_best(self):
         """A law its backers rate level with another is never asked for (test_migration_laws.py)."""
-        for ideology in ("ideology_moralist", "ideology_papal_moralist", "ideology_buddhist_moralist"):
-            block = re.search(r"lawgroup_citizenship = \{(.*?)\}",
-                              _entry("common/ideologies/modified.txt", ideology), re.S).group(1)
-            stances = {law: SCALE.index(value) for law, value in re.findall(r"(law_\w+) = (\w+)", block)}
+        for ideology in ("ideology_theocrat", "ideology_carlist", "ideology_miguelist", "ideology_integralist",
+                         "ideology_papal_moralist", "ideology_montenegrin_moralist", "ideology_ibadi_imamate"):
+            stances = self._stances(ideology)
             self.assertGreater(stances.pop(LAW), max(stances.values()), ideology)
+
+    def test_the_consistency_sweep_never_hands_it_out(self):
+        self.assertNotIn(f"activate_law = law_type:{LAW}",
+                         _read("common/scripted_effects/extra_law_consistency_generated.txt"))
+
+    def test_the_devout_and_the_old_order_oppose_it(self):
+        """The law is meant to be rare (owner, 2026-12-23). These lead or fill most 1836 governments, and any of them on
+        "approve" spread it: 220 of 272 countries held it by 1866 in an AI-only game."""
+        for ideology in ("ideology_moralist", "ideology_buddhist_moralist", "ideology_hindu_moralist",
+                         "ideology_shinto_moralist", "ideology_traditionalist", "ideology_hierarchic",
+                         "ideology_japan_hierarchic", "ideology_isolationist", "ideology_reactionary"):
+            self.assertLess(self._stances(ideology)[LAW], SCALE.index("neutral"), ideology)
 
 
 SCALE = ("strongly_disapprove", "disapprove", "neutral", "approve", "strongly_approve")
