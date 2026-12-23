@@ -281,9 +281,51 @@ te_lum_retire = {
 	retire_character_if_should_be_culled = { hidden = yes }
 }
 
+# A star or an aviator made before 2026-12-23 has no job, and an aviator no fame
+# either, which left it at its height for good. Scope: as te_lum_one_month.
+te_lum_job_check = {
+	# Self-check, once a game, on the first star or pioneer born in it; an
+	# explorer (31) is not created, so says nothing.
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_selfcheck_lum_job_done }
+			OR = {
+				has_role = character_role_te_star
+				has_role = character_role_te_pioneer
+			}
+			var:te_lum_since >= te_lum_just_born
+			NOT = { var:te_lum_job ?= 31 }
+		}
+		set_global_variable = { name = te_selfcheck_lum_job_done value = yes }
+		if = {
+			limit = { has_variable = te_lum_job }
+			debug_log = "TE_SELF_CHECK OK te_lum_job (a new star or aviator has a job) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN te_lum_job (a new star or aviator has no job: what follows te_lum_create does not run) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+	}
+	if = {
+		limit = {
+			NOT = { has_variable = te_lum_job }
+			has_role = character_role_te_star
+		}
+		owner = { te_lum_star_job = yes }
+	}
+	else_if = {
+		limit = {
+			NOT = { has_variable = te_lum_job }
+			has_role = character_role_te_pioneer
+		}
+		set_variable = { name = te_lum_job value = 32 }
+		set_variable = { name = te_lum_fame value = var:te_lum_since }
+	}
+}
+
 # One luminary's month. Scope: character, saved as scope:te_lum_c; their
 # country as scope:te_lum_home_c.
 te_lum_one_month = {
+	te_lum_job_check = yes
 	if = {
 		limit = { has_variable = te_lum_no_m }
 		change_variable = { name = te_lum_no_m add = -1 }
@@ -733,13 +775,17 @@ te_lum_birth = {
 			85 = { te_lum_birth_kind = { FEM = no } }
 			15 = { te_lum_birth_kind = { FEM = yes } }
 		}
-		if = {
-			limit = { exists = scope:te_lum_new }
-			scope:te_lum_new = { save_scope_as = te_lum_c }
-			te_lum_count = yes
-			post_notification = te_lum_appeared
-		}
 	}
+}
+
+# What follows a creation. Call it, and anything else that reads
+# scope:te_lum_new, inside the random_list branch that creates: after the list
+# the scope is not there, and until 2026-12-23 every star and aviator went
+# without a job (the 1935 save of a long run). Scope: country.
+te_lum_appears = {
+	scope:te_lum_new = { save_scope_as = te_lum_c }
+	te_lum_count = yes
+	post_notification = te_lum_appeared
 }
 
 # A star, from any people and any walk of life. Scope: country.
@@ -754,34 +800,39 @@ te_lum_star_birth = {
 	if = {
 		limit = { exists = scope:te_lum_pop }
 		random_list = {
-			30 = { te_lum_create = { ROLE = character_role_te_star FEM = no IG = ig_intelligentsia } }
-			30 = { te_lum_create = { ROLE = character_role_te_star FEM = no IG = ig_trade_unions } }
-			20 = { te_lum_create = { ROLE = character_role_te_star FEM = yes IG = ig_intelligentsia } }
-			20 = { te_lum_create = { ROLE = character_role_te_star FEM = yes IG = ig_trade_unions } }
+			30 = { te_lum_star_make = { FEM = no IG = ig_intelligentsia } }
+			30 = { te_lum_star_make = { FEM = no IG = ig_trade_unions } }
+			20 = { te_lum_star_make = { FEM = yes IG = ig_intelligentsia } }
+			20 = { te_lum_star_make = { FEM = yes IG = ig_trade_unions } }
 		}
-		if = {
-			limit = { exists = scope:te_lum_new }
-			set_variable = { name = te_lum_roll value = 23 }
+	}
+}
+te_lum_star_make = {
+	te_lum_create = { ROLE = character_role_te_star FEM = $FEM$ IG = $IG$ }
+	if = {
+		limit = { exists = scope:te_lum_new }
+		scope:te_lum_new = {
+			save_scope_as = te_lum_c
 			random = {
-				chance = te_lum_roll_song
-				set_variable = { name = te_lum_roll value = 22 }
+				chance = 20
+				set_ideology = ideology:ideology_pacifist
 			}
-			random = {
-				chance = te_lum_share_film
-				set_variable = { name = te_lum_roll value = 21 }
-			}
-			scope:te_lum_new = {
-				set_variable = { name = te_lum_job value = prev.var:te_lum_roll }
-				random = {
-					chance = 20
-					set_ideology = ideology:ideology_pacifist
-				}
-				save_scope_as = te_lum_c
-			}
-			remove_variable = te_lum_roll
-			te_lum_count = yes
-			post_notification = te_lum_appeared
 		}
+		te_lum_star_job = yes
+		te_lum_appears = yes
+	}
+}
+# Film star, singer or athlete, by what the country knows. Scope: country, with
+# scope:te_lum_c the star.
+te_lum_star_job = {
+	scope:te_lum_c = { set_variable = { name = te_lum_job value = 23 } }
+	random = {
+		chance = te_lum_roll_song
+		scope:te_lum_c = { set_variable = { name = te_lum_job value = 22 } }
+	}
+	random = {
+		chance = te_lum_share_film
+		scope:te_lum_c = { set_variable = { name = te_lum_job value = 21 } }
 	}
 }
 
@@ -898,25 +949,26 @@ te_lum_pioneer_birth = {
 	if = {
 		limit = { exists = scope:te_lum_pop }
 		random_list = {
-			40 = { te_lum_create = { ROLE = character_role_te_pioneer FEM = no IG = ig_armed_forces } }
-			40 = { te_lum_create = { ROLE = character_role_te_pioneer FEM = no IG = ig_intelligentsia } }
-			10 = { te_lum_create = { ROLE = character_role_te_pioneer FEM = yes IG = ig_armed_forces } }
-			10 = { te_lum_create = { ROLE = character_role_te_pioneer FEM = yes IG = ig_intelligentsia } }
+			40 = { te_lum_pioneer_make = { JOB = $JOB$ FEM = no IG = ig_armed_forces } }
+			40 = { te_lum_pioneer_make = { JOB = $JOB$ FEM = no IG = ig_intelligentsia } }
+			10 = { te_lum_pioneer_make = { JOB = $JOB$ FEM = yes IG = ig_armed_forces } }
+			10 = { te_lum_pioneer_make = { JOB = $JOB$ FEM = yes IG = ig_intelligentsia } }
+		}
+	}
+}
+te_lum_pioneer_make = {
+	te_lum_create = { ROLE = character_role_te_pioneer FEM = $FEM$ IG = $IG$ }
+	if = {
+		limit = { exists = scope:te_lum_new }
+		scope:te_lum_new = {
+			set_variable = { name = te_lum_job value = $JOB$ }
+			set_variable = { name = te_lum_fame value = te_history_month_index }
 		}
 		if = {
-			limit = { exists = scope:te_lum_new }
-			scope:te_lum_new = {
-				set_variable = { name = te_lum_job value = $JOB$ }
-				set_variable = { name = te_lum_fame value = te_history_month_index }
-				if = {
-					limit = { prev = { has_variable = te_lum_ahead } }
-					set_variable = { name = te_lum_first value = 1 }
-				}
-				save_scope_as = te_lum_c
-			}
-			te_lum_count = yes
-			post_notification = te_lum_appeared
+			limit = { has_variable = te_lum_ahead }
+			scope:te_lum_new = { set_variable = { name = te_lum_first value = 1 } }
 		}
+		te_lum_appears = yes
 	}
 }
 
@@ -982,6 +1034,10 @@ te_lum_birth_kind = {
 		}
 	}
 	remove_variable = te_lum_roll
+	if = {
+		limit = { exists = scope:te_lum_new }
+		te_lum_appears = yes
+	}
 }
 
 te_lum_create = {
