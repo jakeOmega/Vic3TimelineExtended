@@ -2,13 +2,16 @@
 
 A separate mod, switched on in the playset **after** Vic3TimelineExtended. `scripts/deploy.sh` doesn't copy it.
 
-Version 0.0.1 only tests the date change (plan step 1): the 1836 world, dated January 1, 1946, with the United
-States given Texas, Hawaii and Alaska, eras 1 to 6 researched, slavery banned and women's suffrage. `debug.log`
-carries three `TE_SELF_CHECK` lines: `late_start_date`, `late_start_setup` and, after a month, `late_start_month`.
+The 1946 map, governments, laws, technology, people and buildings are in. There are no armies, leaders, treaties or
+scripted events yet. **It hasn't been loaded in the game**: only the date change has.
 
 - The date is `NGame.START_DATE`. The last define loaded wins, so the file keeps its `zz_` prefix.
 - `replace_paths` in `.metadata/metadata.json` drops vanilla's files from the history folders this mod rewrites. The
-  Workshop mod Cold War Era (1950) works this way on game 1.15.3. Ours hasn't been loaded in the game yet.
+  Workshop mod Cold War Era (1950) works this way on game 1.15.3.
+- `common/history/extra_history.txt` replaces the main mod's file of that name, which gives every country its 1836 laws.
+  What a new system in the main mod adds there has to be added here too.
+- `debug.log` carries five `TE_SELF_CHECK` lines: `late_start_date`, `late_start_map`, `late_start_people`,
+  `late_start_buildings` and, after a month, `late_start_month`.
 
 ## The political map
 
@@ -22,5 +25,9 @@ carries three `TE_SELF_CHECK` lines: `late_start_date`, `late_start_setup` and, 
 `data/economy/` gives each territory's people and work. [docs/nations_method.md](docs/nations_method.md) has the rules.
 `tools/build_nations.py` checks both and writes the laws and technology.
 
-Phase 2 is under way: the tables are being filled, and nothing writes populations or buildings yet, so **this mod isn't
-playable**.
+`data/capitals.csv` gives every country's capital, because many definitions have none or the one of 1836.
+
+## People and buildings
+
+`tools/build_economy.py` turns `data/economy/` into populations and buildings.
+[docs/economy_method.md](docs/economy_method.md) says how, and what is still rough. Run it after any edit to `data/`.

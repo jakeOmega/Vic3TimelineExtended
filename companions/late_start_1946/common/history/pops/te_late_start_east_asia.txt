@@ -119,10 +119,10 @@ POPS = {
 	}
 	s:STATE_FORMOSA = {
 		region_state:CHI = {
-			create_pop = { culture = min size = 4928000 }
-			create_pop = { culture = hakka size = 896000 }
-			create_pop = { culture = yuanzhumin size = 192000 }
-			create_pop = { culture = japanese size = 384000 }
+			create_pop = { culture = min size = 5005000 }
+			create_pop = { culture = hakka size = 910000 }
+			create_pop = { culture = yuanzhumin size = 195000 }
+			create_pop = { culture = japanese size = 390000 }
 		}
 	}
 	s:STATE_FUJIAN = {
@@ -445,8 +445,8 @@ POPS = {
 	}
 	s:STATE_RYUKYU_ISLANDS = {
 		region_state:USA = {
-			create_pop = { culture = ryukyuan size = 594000 }
-			create_pop = { culture = japanese size = 6000 }
+			create_pop = { culture = ryukyuan size = 584100 }
+			create_pop = { culture = japanese size = 5900 }
 		}
 	}
 	s:STATE_SAKHALIN = {
@@ -465,8 +465,8 @@ POPS = {
 	}
 	s:STATE_SEOUL = {
 		region_state:SKO = {
-			create_pop = { culture = korean size = 2990000 }
-			create_pop = { culture = korean religion = mahayana size = 1610000 }
+			create_pop = { culture = korean size = 2925000 }
+			create_pop = { culture = korean religion = mahayana size = 1575000 }
 		}
 		region_state:NKO = {
 			create_pop = { culture = korean size = 520000 }
@@ -663,8 +663,8 @@ POPS = {
 	}
 	s:STATE_YANGHO = {
 		region_state:SKO = {
-			create_pop = { culture = korean size = 4366001 }
-			create_pop = { culture = korean religion = mahayana size = 3033999 }
+			create_pop = { culture = korean size = 4425001 }
+			create_pop = { culture = korean religion = mahayana size = 3074999 }
 		}
 	}
 	s:STATE_YUNNAN = {

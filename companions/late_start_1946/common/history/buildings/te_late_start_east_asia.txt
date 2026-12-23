@@ -190,14 +190,10 @@ BUILDINGS = {
 	}
 	s:STATE_BANGKOK = {
 		region_state:SIA = {
-			create_building = {
-				building = building_banana_plantation
-				add_ownership = {
-					building = { type = building_banana_plantation country = c:SIA levels = 10 region = STATE_BANGKOK }
-				}
-				reserves = 1
-				activate_production_methods = { automatic_irrigation_building_banana_plantation default_labour pm_road_carts pm_hand_harvesting }
-			}
+			force_resource_discovery = building_rubber_plantation
+			force_resource_discovery = building_rubber_plantation
+			force_resource_discovery = building_rubber_plantation
+			force_resource_discovery = building_rubber_plantation
 			create_building = {
 				building = building_construction_sector
 				add_ownership = {
@@ -241,10 +237,18 @@ BUILDINGS = {
 			create_building = {
 				building = building_logging_camp
 				add_ownership = {
-					building = { type = building_logging_camp country = c:SIA levels = 4 region = STATE_BANGKOK }
+					building = { type = building_logging_camp country = c:SIA levels = 1 region = STATE_BANGKOK }
 				}
 				reserves = 1
 				activate_production_methods = { pm_saw_mills pm_no_hardwood pm_chainsaws pm_road_carts }
+			}
+			create_building = {
+				building = building_opium_plantation
+				add_ownership = {
+					building = { type = building_opium_plantation country = c:SIA levels = 5 region = STATE_BANGKOK }
+				}
+				reserves = 1
+				activate_production_methods = { automatic_irrigation_building_opium_plantation pm_road_carts pm_hand_harvesting }
 			}
 			create_building = {
 				building = building_paper_mill
@@ -253,6 +257,30 @@ BUILDINGS = {
 				}
 				reserves = 1
 				activate_production_methods = { pm_sulfite_pulping pm_automation_disabled pm_no_effluent_filtration pm_maintenance pm_carbon_capture_na_automation_building_paper_mill }
+			}
+			create_building = {
+				building = building_port
+				add_ownership = {
+					country = { country = c:SIA levels = 2 }
+				}
+				reserves = 1
+				activate_production_methods = { pm_industrial_port pm_no_water_personal_transport pm_no_emissions_control pm_maintenance_graded_light }
+			}
+			create_building = {
+				building = building_rice_farm
+				add_ownership = {
+					building = { type = building_rice_farm country = c:SIA levels = 3 region = STATE_BANGKOK }
+				}
+				reserves = 1
+				activate_production_methods = { pm_fertilization_building_rice_farm pm_fig_orchards_building_rice_farm pm_tools_disabled pm_no_precision_environmental_management }
+			}
+			create_building = {
+				building = building_rubber_plantation
+				add_ownership = {
+					building = { type = building_rubber_plantation country = c:SIA levels = 1 region = STATE_BANGKOK }
+				}
+				reserves = 1
+				activate_production_methods = { automatic_irrigation_building_rubber_plantation default_labour pm_road_carts pm_hand_harvesting }
 			}
 			create_building = {
 				building = building_shipyard
@@ -269,6 +297,14 @@ BUILDINGS = {
 				}
 				reserves = 1
 				activate_production_methods = { pm_open_hearth_process pm_automation_disabled pm_no_emissions_control pm_maintenance pm_no_carbon_capture_steelmaking_process pm_carbon_capture_na_automation_building_steel_mill }
+			}
+			create_building = {
+				building = building_tea_plantation
+				add_ownership = {
+					building = { type = building_tea_plantation country = c:SIA levels = 4 region = STATE_BANGKOK }
+				}
+				reserves = 1
+				activate_production_methods = { automatic_irrigation_building_tea_plantation default_labour pm_road_carts pm_hand_harvesting }
 			}
 			create_building = {
 				building = building_textile_mill
@@ -311,14 +347,6 @@ BUILDINGS = {
 				activate_production_methods = { pm_philosophy_department pm_secular_academia pm_freedom_of_movement_no_effect pm_education_no_effect pm_advanced_research_no_effect }
 			}
 			create_building = {
-				building = building_port
-				add_ownership = {
-					country = { country = c:SIA levels = 1 }
-				}
-				reserves = 1
-				activate_production_methods = { pm_industrial_port pm_no_water_personal_transport pm_no_emissions_control pm_maintenance_graded_light }
-			}
-			create_building = {
 				building = building_railway
 				add_ownership = {
 					country = { country = c:SIA levels = 3 }
@@ -339,14 +367,6 @@ BUILDINGS = {
 	s:STATE_BEIJING = {
 		region_state:CHI = {
 			create_building = {
-				building = building_coal_mine
-				add_ownership = {
-					building = { type = building_financial_district country = c:CHI levels = 1 region = STATE_CHONGQING }
-				}
-				reserves = 1
-				activate_production_methods = { pm_atmospheric_engine_pump_building_coal_mine pm_dynamite_building_coal_mine pm_no_steam_automation pm_road_carts pm_no_tailings_management pm_maintenance_traditional pm_no_carbon_capture_mining_equipment_building_coal_mine pm_carbon_capture_na_steam_automation_building_coal_mine }
-			}
-			create_building = {
 				building = building_construction_sector
 				add_ownership = {
 					country = { country = c:CHI levels = 3 }
@@ -355,20 +375,12 @@ BUILDINGS = {
 				activate_production_methods = { pm_iron_frame_buildings pm_no_construction_automation pm_construction_no_effect pm_maintenance }
 			}
 			create_building = {
-				building = building_explosives_factory
-				add_ownership = {
-					building = { type = building_financial_district country = c:CHI levels = 1 region = STATE_CHONGQING }
-				}
-				reserves = 1
-				activate_production_methods = { pm_vacuum_evaporation pm_manual_batch_processing pm_maintenance pm_carbon_capture_na_explosives_building_chemical_plant }
-			}
-			create_building = {
 				building = building_food_industry
 				add_ownership = {
-					building = { type = building_financial_district country = c:CHI levels = 2 region = STATE_CHONGQING }
+					building = { type = building_financial_district country = c:CHI levels = 3 region = STATE_CHONGQING }
 				}
 				reserves = 1
-				activate_production_methods = { pm_sweeteners pm_vacuum_canning pm_patent_stills pm_manual_dough_processing pm_maintenance pm_no_carbon_capture_canning }
+				activate_production_methods = { pm_sweeteners pm_vacuum_canning pm_disabled_distillery pm_manual_dough_processing pm_maintenance pm_no_carbon_capture_canning }
 			}
 			create_building = {
 				building = building_furniture_manufactory
@@ -408,7 +420,7 @@ BUILDINGS = {
 					building = { type = building_manor_house country = c:CHI levels = 4 region = STATE_BEIJING }
 				}
 				reserves = 1
-				activate_production_methods = { pm_slaughterhouses pm_intensive_grazing_ranch pm_electric_fencing pm_refrigerated_rail_cars_building_livestock_ranch pm_plain_feed }
+				activate_production_methods = { pm_slaughterhouses pm_simple_ranch pm_electric_fencing pm_refrigerated_rail_cars_building_livestock_ranch pm_plain_feed }
 			}
 			create_building = {
 				building = building_motor_industry
@@ -425,6 +437,14 @@ BUILDINGS = {
 				}
 				reserves = 1
 				activate_production_methods = { pm_sulfite_pulping pm_automation_disabled pm_no_effluent_filtration pm_maintenance pm_carbon_capture_na_automation_building_paper_mill }
+			}
+			create_building = {
+				building = building_port
+				add_ownership = {
+					country = { country = c:CHI levels = 2 }
+				}
+				reserves = 1
+				activate_production_methods = { pm_industrial_port pm_no_water_personal_transport pm_no_emissions_control pm_maintenance_graded_light }
 			}
 			create_building = {
 				building = building_steel_mill
@@ -475,14 +495,6 @@ BUILDINGS = {
 				activate_production_methods = { pm_philosophy_department pm_secular_academia pm_freedom_of_movement_no_effect pm_education_no_effect pm_advanced_research_no_effect }
 			}
 			create_building = {
-				building = building_port
-				add_ownership = {
-					country = { country = c:CHI levels = 1 }
-				}
-				reserves = 1
-				activate_production_methods = { pm_industrial_port pm_no_water_personal_transport pm_no_emissions_control pm_maintenance_graded_light }
-			}
-			create_building = {
 				building = building_railway
 				add_ownership = {
 					country = { country = c:CHI levels = 1 }
@@ -511,7 +523,7 @@ BUILDINGS = {
 			create_building = {
 				building = building_cotton_plantation
 				add_ownership = {
-					building = { type = building_manor_house country = c:PCN levels = 3 region = STATE_BEIJING }
+					building = { type = building_manor_house country = c:PCN levels = 5 region = STATE_BEIJING }
 				}
 				reserves = 1
 				activate_production_methods = { automatic_irrigation_building_cotton_plantation default_labour pm_road_carts pm_hand_harvesting }
@@ -783,6 +795,14 @@ BUILDINGS = {
 		}
 		region_state:SIA = {
 			create_building = {
+				building = building_banana_plantation
+				add_ownership = {
+					building = { type = building_banana_plantation country = c:SIA levels = 1 region = STATE_CAMBODIA }
+				}
+				reserves = 1
+				activate_production_methods = { automatic_irrigation_building_banana_plantation default_labour pm_road_carts pm_hand_harvesting }
+			}
+			create_building = {
 				building = building_fishing_wharf
 				add_ownership = {
 					building = { type = building_fishing_wharf country = c:SIA levels = 1 region = STATE_CAMBODIA }
@@ -797,6 +817,14 @@ BUILDINGS = {
 				}
 				reserves = 1
 				activate_production_methods = { pm_atmospheric_engine_pump_building_iron_mine pm_dynamite_building_iron_mine pm_no_steam_automation pm_road_carts pm_no_tailings_management pm_maintenance_traditional pm_no_carbon_capture_mining_equipment_building_iron_mine pm_carbon_capture_na_steam_automation_building_iron_mine }
+			}
+			create_building = {
+				building = building_logging_camp
+				add_ownership = {
+					building = { type = building_logging_camp country = c:SIA levels = 1 region = STATE_CAMBODIA }
+				}
+				reserves = 1
+				activate_production_methods = { pm_saw_mills pm_no_hardwood pm_chainsaws pm_road_carts }
 			}
 			create_building = {
 				building = building_government_administration
@@ -818,10 +846,14 @@ BUILDINGS = {
 	}
 	s:STATE_CHIANG_MAI = {
 		region_state:SIA = {
-			force_resource_discovery = building_rubber_plantation
-			force_resource_discovery = building_rubber_plantation
-			force_resource_discovery = building_rubber_plantation
-			force_resource_discovery = building_rubber_plantation
+			create_building = {
+				building = building_banana_plantation
+				add_ownership = {
+					building = { type = building_banana_plantation country = c:SIA levels = 4 region = STATE_CHIANG_MAI }
+				}
+				reserves = 1
+				activate_production_methods = { automatic_irrigation_building_banana_plantation default_labour pm_road_carts pm_hand_harvesting }
+			}
 			create_building = {
 				building = building_cotton_plantation
 				add_ownership = {
@@ -849,34 +881,10 @@ BUILDINGS = {
 			create_building = {
 				building = building_logging_camp
 				add_ownership = {
-					building = { type = building_logging_camp country = c:SIA levels = 3 region = STATE_CHIANG_MAI }
+					building = { type = building_logging_camp country = c:SIA levels = 5 region = STATE_CHIANG_MAI }
 				}
 				reserves = 1
 				activate_production_methods = { pm_saw_mills pm_no_hardwood pm_chainsaws pm_road_carts }
-			}
-			create_building = {
-				building = building_opium_plantation
-				add_ownership = {
-					building = { type = building_opium_plantation country = c:SIA levels = 2 region = STATE_CHIANG_MAI }
-				}
-				reserves = 1
-				activate_production_methods = { automatic_irrigation_building_opium_plantation pm_road_carts pm_hand_harvesting }
-			}
-			create_building = {
-				building = building_rice_farm
-				add_ownership = {
-					building = { type = building_rice_farm country = c:SIA levels = 1 region = STATE_CHIANG_MAI }
-				}
-				reserves = 1
-				activate_production_methods = { pm_fertilization_building_rice_farm pm_fig_orchards_building_rice_farm pm_tools_disabled pm_no_precision_environmental_management }
-			}
-			create_building = {
-				building = building_rubber_plantation
-				add_ownership = {
-					building = { type = building_rubber_plantation country = c:SIA levels = 1 region = STATE_CHIANG_MAI }
-				}
-				reserves = 1
-				activate_production_methods = { automatic_irrigation_building_rubber_plantation default_labour pm_road_carts pm_hand_harvesting }
 			}
 			create_building = {
 				building = building_sugar_plantation
@@ -885,14 +893,6 @@ BUILDINGS = {
 				}
 				reserves = 1
 				activate_production_methods = { automatic_irrigation_building_sugar_plantation centrifugal_machine_sugar default_labour pm_road_carts pm_hand_harvesting pm_no_carbon_capture_refinement_building_sugar_plantation }
-			}
-			create_building = {
-				building = building_tea_plantation
-				add_ownership = {
-					building = { type = building_tea_plantation country = c:SIA levels = 2 region = STATE_CHIANG_MAI }
-				}
-				reserves = 1
-				activate_production_methods = { automatic_irrigation_building_tea_plantation default_labour pm_road_carts pm_hand_harvesting }
 			}
 			create_building = {
 				building = building_government_administration
@@ -929,7 +929,7 @@ BUILDINGS = {
 			create_building = {
 				building = building_coal_mine
 				add_ownership = {
-					building = { type = building_financial_district country = c:CHI levels = 8 region = STATE_CHONGQING }
+					building = { type = building_financial_district country = c:CHI levels = 7 region = STATE_CHONGQING }
 				}
 				reserves = 1
 				activate_production_methods = { pm_atmospheric_engine_pump_building_coal_mine pm_dynamite_building_coal_mine pm_no_steam_automation pm_road_carts pm_no_tailings_management pm_maintenance_traditional pm_no_carbon_capture_mining_equipment_building_coal_mine pm_carbon_capture_na_steam_automation_building_coal_mine }
@@ -953,7 +953,7 @@ BUILDINGS = {
 			create_building = {
 				building = building_food_industry
 				add_ownership = {
-					building = { type = building_financial_district country = c:CHI levels = 8 region = STATE_CHONGQING }
+					building = { type = building_financial_district country = c:CHI levels = 10 region = STATE_CHONGQING }
 				}
 				reserves = 1
 				activate_production_methods = { pm_sweeteners pm_vacuum_canning pm_patent_stills pm_manual_dough_processing pm_maintenance pm_no_carbon_capture_canning }
@@ -977,7 +977,7 @@ BUILDINGS = {
 			create_building = {
 				building = building_livestock_ranch
 				add_ownership = {
-					building = { type = building_manor_house country = c:CHI levels = 43 region = STATE_CHONGQING }
+					building = { type = building_manor_house country = c:CHI levels = 41 region = STATE_CHONGQING }
 				}
 				reserves = 1
 				activate_production_methods = { pm_slaughterhouses pm_intensive_grazing_ranch pm_electric_fencing pm_refrigerated_rail_cars_building_livestock_ranch pm_plain_feed }
@@ -1025,7 +1025,7 @@ BUILDINGS = {
 			create_building = {
 				building = building_steel_mill
 				add_ownership = {
-					building = { type = building_financial_district country = c:CHI levels = 4 region = STATE_CHONGQING }
+					building = { type = building_financial_district country = c:CHI levels = 6 region = STATE_CHONGQING }
 				}
 				reserves = 1
 				activate_production_methods = { pm_open_hearth_process pm_automation_disabled pm_no_emissions_control pm_maintenance pm_no_carbon_capture_steelmaking_process pm_carbon_capture_na_automation_building_steel_mill }
@@ -1057,7 +1057,7 @@ BUILDINGS = {
 			create_building = {
 				building = building_tobacco_plantation
 				add_ownership = {
-					building = { type = building_manor_house country = c:CHI levels = 6 region = STATE_CHONGQING }
+					building = { type = building_manor_house country = c:CHI levels = 5 region = STATE_CHONGQING }
 				}
 				reserves = 1
 				activate_production_methods = { automatic_irrigation_building_tobacco_plantation electric_rollers radio_stations_tobacco pm_road_carts pm_hand_harvesting }
@@ -1272,7 +1272,7 @@ BUILDINGS = {
 					building = { type = building_manor_house country = c:CHI levels = 1 region = STATE_DZUNGARIA }
 				}
 				reserves = 1
-				activate_production_methods = { pm_slaughterhouses pm_intensive_grazing_ranch pm_electric_fencing pm_refrigerated_rail_cars_building_livestock_ranch pm_plain_feed }
+				activate_production_methods = { pm_slaughterhouses pm_simple_ranch pm_electric_fencing pm_refrigerated_rail_cars_building_livestock_ranch pm_plain_feed }
 			}
 			create_building = {
 				building = building_oil_rig
@@ -1355,10 +1355,10 @@ BUILDINGS = {
 			create_building = {
 				building = building_food_industry
 				add_ownership = {
-					building = { type = building_financial_district country = c:CHI levels = 1 region = STATE_CHONGQING }
+					building = { type = building_financial_district country = c:CHI levels = 2 region = STATE_CHONGQING }
 				}
 				reserves = 1
-				activate_production_methods = { pm_sweeteners pm_vacuum_canning pm_patent_stills pm_manual_dough_processing pm_maintenance pm_no_carbon_capture_canning }
+				activate_production_methods = { pm_sweeteners pm_vacuum_canning pm_disabled_distillery pm_manual_dough_processing pm_maintenance pm_no_carbon_capture_canning }
 			}
 			create_building = {
 				building = building_furniture_manufactory
@@ -1379,7 +1379,7 @@ BUILDINGS = {
 			create_building = {
 				building = building_livestock_ranch
 				add_ownership = {
-					building = { type = building_manor_house country = c:CHI levels = 27 region = STATE_EASTERN_HUBEI }
+					building = { type = building_manor_house country = c:CHI levels = 26 region = STATE_EASTERN_HUBEI }
 				}
 				reserves = 1
 				activate_production_methods = { pm_slaughterhouses pm_intensive_grazing_ranch pm_electric_fencing pm_refrigerated_rail_cars_building_livestock_ranch pm_plain_feed }
@@ -1401,6 +1401,14 @@ BUILDINGS = {
 				activate_production_methods = { pm_sulfite_pulping pm_automation_disabled pm_no_effluent_filtration pm_maintenance pm_carbon_capture_na_automation_building_paper_mill }
 			}
 			create_building = {
+				building = building_steel_mill
+				add_ownership = {
+					building = { type = building_financial_district country = c:CHI levels = 1 region = STATE_CHONGQING }
+				}
+				reserves = 1
+				activate_production_methods = { pm_open_hearth_process pm_automation_disabled pm_no_emissions_control pm_maintenance pm_no_carbon_capture_steelmaking_process pm_carbon_capture_na_automation_building_steel_mill }
+			}
+			create_building = {
 				building = building_tea_plantation
 				add_ownership = {
 					building = { type = building_manor_house country = c:CHI levels = 8 region = STATE_EASTERN_HUBEI }
@@ -1419,7 +1427,7 @@ BUILDINGS = {
 			create_building = {
 				building = building_tobacco_plantation
 				add_ownership = {
-					building = { type = building_manor_house country = c:CHI levels = 3 region = STATE_EASTERN_HUBEI }
+					building = { type = building_manor_house country = c:CHI levels = 4 region = STATE_EASTERN_HUBEI }
 				}
 				reserves = 1
 				activate_production_methods = { automatic_irrigation_building_tobacco_plantation electric_rollers radio_stations_tobacco pm_road_carts pm_hand_harvesting }
@@ -1471,7 +1479,7 @@ BUILDINGS = {
 			create_building = {
 				building = building_coal_mine
 				add_ownership = {
-					building = { type = building_financial_district country = c:CHI levels = 2 region = STATE_CHONGQING }
+					building = { type = building_financial_district country = c:CHI levels = 6 region = STATE_CHONGQING }
 				}
 				reserves = 1
 				activate_production_methods = { pm_atmospheric_engine_pump_building_coal_mine pm_dynamite_building_coal_mine pm_no_steam_automation pm_road_carts pm_no_tailings_management pm_maintenance_traditional pm_no_carbon_capture_mining_equipment_building_coal_mine pm_carbon_capture_na_steam_automation_building_coal_mine }
@@ -1485,6 +1493,14 @@ BUILDINGS = {
 				activate_production_methods = { pm_iron_frame_buildings pm_no_construction_automation pm_construction_no_effect pm_maintenance }
 			}
 			create_building = {
+				building = building_explosives_factory
+				add_ownership = {
+					building = { type = building_financial_district country = c:CHI levels = 4 region = STATE_CHONGQING }
+				}
+				reserves = 1
+				activate_production_methods = { pm_vacuum_evaporation pm_manual_batch_processing pm_maintenance pm_carbon_capture_na_explosives_building_chemical_plant }
+			}
+			create_building = {
 				building = building_fishing_wharf
 				add_ownership = {
 					building = { type = building_manor_house country = c:CHI levels = 13 region = STATE_FORMOSA }
@@ -1495,18 +1511,18 @@ BUILDINGS = {
 			create_building = {
 				building = building_food_industry
 				add_ownership = {
-					building = { type = building_financial_district country = c:CHI levels = 10 region = STATE_CHONGQING }
+					building = { type = building_financial_district country = c:CHI levels = 5 region = STATE_CHONGQING }
 				}
 				reserves = 1
-				activate_production_methods = { pm_sweeteners pm_vacuum_canning pm_disabled_distillery pm_manual_dough_processing pm_maintenance pm_no_carbon_capture_canning }
+				activate_production_methods = { pm_sweeteners pm_vacuum_canning pm_patent_stills pm_manual_dough_processing pm_maintenance pm_no_carbon_capture_canning }
 			}
 			create_building = {
-				building = building_port
+				building = building_livestock_ranch
 				add_ownership = {
-					country = { country = c:CHI levels = 19 }
+					building = { type = building_manor_house country = c:CHI levels = 19 region = STATE_FORMOSA }
 				}
 				reserves = 1
-				activate_production_methods = { pm_industrial_port pm_no_water_personal_transport pm_no_emissions_control pm_maintenance_graded_light }
+				activate_production_methods = { pm_slaughterhouses pm_simple_ranch pm_electric_fencing pm_refrigerated_rail_cars_building_livestock_ranch pm_plain_feed }
 			}
 			create_building = {
 				building = building_shipyard
@@ -1517,28 +1533,12 @@ BUILDINGS = {
 				activate_production_methods = { pm_metal_shipbuilding pm_focus_naval_production pm_maintenance pm_no_carbon_capture_base_building_shipyard }
 			}
 			create_building = {
-				building = building_steel_mill
-				add_ownership = {
-					building = { type = building_financial_district country = c:CHI levels = 5 region = STATE_CHONGQING }
-				}
-				reserves = 1
-				activate_production_methods = { pm_open_hearth_process pm_automation_disabled pm_no_emissions_control pm_maintenance pm_no_carbon_capture_steelmaking_process pm_carbon_capture_na_automation_building_steel_mill }
-			}
-			create_building = {
 				building = building_textile_mill
 				add_ownership = {
 					building = { type = building_financial_district country = c:CHI levels = 9 region = STATE_CHONGQING }
 				}
 				reserves = 1
 				activate_production_methods = { pm_sewing_machines pm_no_luxury_clothes pm_traditional_looms pm_no_branding_building pm_maintenance }
-			}
-			create_building = {
-				building = building_tobacco_plantation
-				add_ownership = {
-					building = { type = building_manor_house country = c:CHI levels = 8 region = STATE_FORMOSA }
-				}
-				reserves = 1
-				activate_production_methods = { automatic_irrigation_building_tobacco_plantation electric_rollers radio_stations_tobacco pm_road_carts pm_hand_harvesting }
 			}
 			create_building = {
 				building = building_government_administration
@@ -1557,9 +1557,17 @@ BUILDINGS = {
 				activate_production_methods = { pm_philosophy_department pm_secular_academia pm_freedom_of_movement_no_effect pm_education_no_effect pm_advanced_research_no_effect }
 			}
 			create_building = {
+				building = building_port
+				add_ownership = {
+					country = { country = c:CHI levels = 1 }
+				}
+				reserves = 1
+				activate_production_methods = { pm_industrial_port pm_no_water_personal_transport pm_no_emissions_control pm_maintenance_graded_light }
+			}
+			create_building = {
 				building = building_railway
 				add_ownership = {
-					country = { country = c:CHI levels = 8 }
+					country = { country = c:CHI levels = 9 }
 				}
 				reserves = 1
 				activate_production_methods = { pm_steam_trains pm_no_passenger_trains pm_maintenance_graded_light }
@@ -1567,7 +1575,7 @@ BUILDINGS = {
 			create_building = {
 				building = building_power_plant
 				add_ownership = {
-					building = { type = building_financial_district country = c:CHI levels = 3 region = STATE_CHONGQING }
+					building = { type = building_financial_district country = c:CHI levels = 4 region = STATE_CHONGQING }
 				}
 				reserves = 1
 				activate_production_methods = { pm_coal-fired_plant pm_power_manual_operation pm_no_emissions_control pm_maintenance_graded_light pm_no_carbon_capture_base_building_power_plant }
@@ -1585,14 +1593,6 @@ BUILDINGS = {
 				activate_production_methods = { pm_iron_frame_buildings pm_no_construction_automation pm_construction_no_effect pm_maintenance }
 			}
 			create_building = {
-				building = building_explosives_factory
-				add_ownership = {
-					building = { type = building_financial_district country = c:CHI levels = 1 region = STATE_CHONGQING }
-				}
-				reserves = 1
-				activate_production_methods = { pm_vacuum_evaporation pm_manual_batch_processing pm_maintenance pm_carbon_capture_na_explosives_building_chemical_plant }
-			}
-			create_building = {
 				building = building_fishing_wharf
 				add_ownership = {
 					building = { type = building_manor_house country = c:CHI levels = 10 region = STATE_FUJIAN }
@@ -1606,7 +1606,7 @@ BUILDINGS = {
 					building = { type = building_financial_district country = c:CHI levels = 2 region = STATE_CHONGQING }
 				}
 				reserves = 1
-				activate_production_methods = { pm_sweeteners pm_vacuum_canning pm_patent_stills pm_manual_dough_processing pm_maintenance pm_no_carbon_capture_canning }
+				activate_production_methods = { pm_sweeteners pm_vacuum_canning pm_disabled_distillery pm_manual_dough_processing pm_maintenance pm_no_carbon_capture_canning }
 			}
 			create_building = {
 				building = building_furniture_manufactory
@@ -1627,7 +1627,7 @@ BUILDINGS = {
 			create_building = {
 				building = building_livestock_ranch
 				add_ownership = {
-					building = { type = building_manor_house country = c:CHI levels = 33 region = STATE_FUJIAN }
+					building = { type = building_manor_house country = c:CHI levels = 32 region = STATE_FUJIAN }
 				}
 				reserves = 1
 				activate_production_methods = { pm_slaughterhouses pm_intensive_grazing_ranch pm_electric_fencing pm_refrigerated_rail_cars_building_livestock_ranch pm_plain_feed }
@@ -1655,6 +1655,14 @@ BUILDINGS = {
 				}
 				reserves = 1
 				activate_production_methods = { pm_sulfite_pulping pm_automation_disabled pm_no_effluent_filtration pm_maintenance pm_carbon_capture_na_automation_building_paper_mill }
+			}
+			create_building = {
+				building = building_port
+				add_ownership = {
+					country = { country = c:CHI levels = 2 }
+				}
+				reserves = 1
+				activate_production_methods = { pm_industrial_port pm_no_water_personal_transport pm_no_emissions_control pm_maintenance_graded_light }
 			}
 			create_building = {
 				building = building_steel_mill
@@ -1713,14 +1721,6 @@ BUILDINGS = {
 				activate_production_methods = { pm_philosophy_department pm_secular_academia pm_freedom_of_movement_no_effect pm_education_no_effect pm_advanced_research_no_effect }
 			}
 			create_building = {
-				building = building_port
-				add_ownership = {
-					country = { country = c:CHI levels = 1 }
-				}
-				reserves = 1
-				activate_production_methods = { pm_industrial_port pm_no_water_personal_transport pm_no_emissions_control pm_maintenance_graded_light }
-			}
-			create_building = {
 				building = building_railway
 				add_ownership = {
 					country = { country = c:CHI levels = 4 }
@@ -1743,10 +1743,10 @@ BUILDINGS = {
 			create_building = {
 				building = building_livestock_ranch
 				add_ownership = {
-					building = { type = building_manor_house country = c:CHI levels = 12 region = STATE_GANSU }
+					building = { type = building_manor_house country = c:CHI levels = 11 region = STATE_GANSU }
 				}
 				reserves = 1
-				activate_production_methods = { pm_slaughterhouses pm_intensive_grazing_ranch pm_electric_fencing pm_refrigerated_rail_cars_building_livestock_ranch pm_plain_feed }
+				activate_production_methods = { pm_slaughterhouses pm_simple_ranch pm_electric_fencing pm_refrigerated_rail_cars_building_livestock_ranch pm_plain_feed }
 			}
 			create_building = {
 				building = building_logging_camp
@@ -1829,10 +1829,10 @@ BUILDINGS = {
 			create_building = {
 				building = building_food_industry
 				add_ownership = {
-					building = { type = building_financial_district country = c:CHI levels = 4 region = STATE_CHONGQING }
+					building = { type = building_financial_district country = c:CHI levels = 5 region = STATE_CHONGQING }
 				}
 				reserves = 1
-				activate_production_methods = { pm_sweeteners pm_vacuum_canning pm_patent_stills pm_manual_dough_processing pm_maintenance pm_no_carbon_capture_canning }
+				activate_production_methods = { pm_sweeteners pm_vacuum_canning pm_disabled_distillery pm_manual_dough_processing pm_maintenance pm_no_carbon_capture_canning }
 			}
 			create_building = {
 				building = building_furniture_manufactory
@@ -1853,7 +1853,7 @@ BUILDINGS = {
 			create_building = {
 				building = building_livestock_ranch
 				add_ownership = {
-					building = { type = building_manor_house country = c:CHI levels = 27 region = STATE_GUANGDONG }
+					building = { type = building_manor_house country = c:CHI levels = 26 region = STATE_GUANGDONG }
 				}
 				reserves = 1
 				activate_production_methods = { pm_slaughterhouses pm_intensive_grazing_ranch pm_electric_fencing pm_refrigerated_rail_cars_building_livestock_ranch pm_plain_feed }
@@ -1883,9 +1883,17 @@ BUILDINGS = {
 				activate_production_methods = { pm_sulfite_pulping pm_automation_disabled pm_no_effluent_filtration pm_maintenance pm_carbon_capture_na_automation_building_paper_mill }
 			}
 			create_building = {
+				building = building_port
+				add_ownership = {
+					country = { country = c:CHI levels = 5 }
+				}
+				reserves = 1
+				activate_production_methods = { pm_industrial_port pm_no_water_personal_transport pm_no_emissions_control pm_maintenance_graded_light }
+			}
+			create_building = {
 				building = building_steel_mill
 				add_ownership = {
-					building = { type = building_financial_district country = c:CHI levels = 2 region = STATE_CHONGQING }
+					building = { type = building_financial_district country = c:CHI levels = 3 region = STATE_CHONGQING }
 				}
 				reserves = 1
 				activate_production_methods = { pm_open_hearth_process pm_automation_disabled pm_no_emissions_control pm_maintenance pm_no_carbon_capture_steelmaking_process pm_carbon_capture_na_automation_building_steel_mill }
@@ -1917,7 +1925,7 @@ BUILDINGS = {
 			create_building = {
 				building = building_tobacco_plantation
 				add_ownership = {
-					building = { type = building_manor_house country = c:CHI levels = 2 region = STATE_GUANGDONG }
+					building = { type = building_manor_house country = c:CHI levels = 3 region = STATE_GUANGDONG }
 				}
 				reserves = 1
 				activate_production_methods = { automatic_irrigation_building_tobacco_plantation electric_rollers radio_stations_tobacco pm_road_carts pm_hand_harvesting }
@@ -1945,14 +1953,6 @@ BUILDINGS = {
 				}
 				reserves = 1
 				activate_production_methods = { pm_philosophy_department pm_secular_academia pm_freedom_of_movement_no_effect pm_education_no_effect pm_advanced_research_no_effect }
-			}
-			create_building = {
-				building = building_port
-				add_ownership = {
-					country = { country = c:CHI levels = 1 }
-				}
-				reserves = 1
-				activate_production_methods = { pm_industrial_port pm_no_water_personal_transport pm_no_emissions_control pm_maintenance_graded_light }
 			}
 			create_building = {
 				building = building_railway
@@ -1996,7 +1996,7 @@ BUILDINGS = {
 					building = { type = building_financial_district country = c:CHI levels = 3 region = STATE_CHONGQING }
 				}
 				reserves = 1
-				activate_production_methods = { pm_sweeteners pm_vacuum_canning pm_patent_stills pm_manual_dough_processing pm_maintenance pm_no_carbon_capture_canning }
+				activate_production_methods = { pm_sweeteners pm_vacuum_canning pm_disabled_distillery pm_manual_dough_processing pm_maintenance pm_no_carbon_capture_canning }
 			}
 			create_building = {
 				building = building_furniture_manufactory
@@ -2017,7 +2017,7 @@ BUILDINGS = {
 			create_building = {
 				building = building_livestock_ranch
 				add_ownership = {
-					building = { type = building_manor_house country = c:CHI levels = 33 region = STATE_GUANGXI }
+					building = { type = building_manor_house country = c:CHI levels = 32 region = STATE_GUANGXI }
 				}
 				reserves = 1
 				activate_production_methods = { pm_slaughterhouses pm_intensive_grazing_ranch pm_electric_fencing pm_refrigerated_rail_cars_building_livestock_ranch pm_plain_feed }
@@ -2049,7 +2049,7 @@ BUILDINGS = {
 			create_building = {
 				building = building_steel_mill
 				add_ownership = {
-					building = { type = building_financial_district country = c:CHI levels = 1 region = STATE_CHONGQING }
+					building = { type = building_financial_district country = c:CHI levels = 2 region = STATE_CHONGQING }
 				}
 				reserves = 1
 				activate_production_methods = { pm_open_hearth_process pm_automation_disabled pm_no_emissions_control pm_maintenance pm_no_carbon_capture_steelmaking_process pm_carbon_capture_na_automation_building_steel_mill }
@@ -2139,20 +2139,12 @@ BUILDINGS = {
 				activate_production_methods = { pm_iron_frame_buildings pm_no_construction_automation pm_construction_no_effect pm_maintenance }
 			}
 			create_building = {
-				building = building_explosives_factory
-				add_ownership = {
-					building = { type = building_financial_district country = c:CHI levels = 1 region = STATE_CHONGQING }
-				}
-				reserves = 1
-				activate_production_methods = { pm_vacuum_evaporation pm_manual_batch_processing pm_maintenance pm_carbon_capture_na_explosives_building_chemical_plant }
-			}
-			create_building = {
 				building = building_food_industry
 				add_ownership = {
-					building = { type = building_financial_district country = c:CHI levels = 2 region = STATE_CHONGQING }
+					building = { type = building_financial_district country = c:CHI levels = 3 region = STATE_CHONGQING }
 				}
 				reserves = 1
-				activate_production_methods = { pm_sweeteners pm_vacuum_canning pm_disabled_distillery pm_manual_dough_processing pm_maintenance pm_no_carbon_capture_canning }
+				activate_production_methods = { pm_sweeteners pm_vacuum_canning pm_patent_stills pm_manual_dough_processing pm_maintenance pm_no_carbon_capture_canning }
 			}
 			create_building = {
 				building = building_furniture_manufactory
@@ -2173,10 +2165,10 @@ BUILDINGS = {
 			create_building = {
 				building = building_livestock_ranch
 				add_ownership = {
-					building = { type = building_manor_house country = c:CHI levels = 9 region = STATE_GUIZHOU }
+					building = { type = building_manor_house country = c:CHI levels = 8 region = STATE_GUIZHOU }
 				}
 				reserves = 1
-				activate_production_methods = { pm_slaughterhouses pm_simple_ranch pm_electric_fencing pm_refrigerated_rail_cars_building_livestock_ranch pm_plain_feed }
+				activate_production_methods = { pm_slaughterhouses pm_intensive_grazing_ranch pm_electric_fencing pm_refrigerated_rail_cars_building_livestock_ranch pm_plain_feed }
 			}
 			create_building = {
 				building = building_logging_camp
@@ -2235,6 +2227,14 @@ BUILDINGS = {
 				activate_production_methods = { pm_sewing_machines pm_no_luxury_clothes pm_traditional_looms pm_no_branding_building pm_maintenance }
 			}
 			create_building = {
+				building = building_tobacco_plantation
+				add_ownership = {
+					building = { type = building_manor_house country = c:CHI levels = 1 region = STATE_GUIZHOU }
+				}
+				reserves = 1
+				activate_production_methods = { automatic_irrigation_building_tobacco_plantation electric_rollers radio_stations_tobacco pm_road_carts pm_hand_harvesting }
+			}
+			create_building = {
 				building = building_tooling_workshop
 				add_ownership = {
 					building = { type = building_financial_district country = c:CHI levels = 3 region = STATE_CHONGQING }
@@ -2289,7 +2289,7 @@ BUILDINGS = {
 			create_building = {
 				building = building_coal_mine
 				add_ownership = {
-					building = { type = building_financial_district country = c:CHI levels = 12 region = STATE_CHONGQING }
+					building = { type = building_financial_district country = c:CHI levels = 11 region = STATE_CHONGQING }
 				}
 				reserves = 1
 				activate_production_methods = { pm_atmospheric_engine_pump_building_coal_mine pm_dynamite_building_coal_mine pm_no_steam_automation pm_road_carts pm_no_tailings_management pm_maintenance_traditional pm_no_carbon_capture_mining_equipment_building_coal_mine pm_carbon_capture_na_steam_automation_building_coal_mine }
@@ -2313,7 +2313,7 @@ BUILDINGS = {
 			create_building = {
 				building = building_food_industry
 				add_ownership = {
-					building = { type = building_financial_district country = c:CHI levels = 8 region = STATE_CHONGQING }
+					building = { type = building_financial_district country = c:CHI levels = 10 region = STATE_CHONGQING }
 				}
 				reserves = 1
 				activate_production_methods = { pm_sweeteners pm_vacuum_canning pm_patent_stills pm_manual_dough_processing pm_maintenance pm_no_carbon_capture_canning }
@@ -2369,7 +2369,7 @@ BUILDINGS = {
 			create_building = {
 				building = building_steel_mill
 				add_ownership = {
-					building = { type = building_financial_district country = c:CHI levels = 4 region = STATE_CHONGQING }
+					building = { type = building_financial_district country = c:CHI levels = 6 region = STATE_CHONGQING }
 				}
 				reserves = 1
 				activate_production_methods = { pm_open_hearth_process pm_automation_disabled pm_no_emissions_control pm_maintenance pm_no_carbon_capture_steelmaking_process pm_carbon_capture_na_automation_building_steel_mill }
@@ -2409,7 +2409,7 @@ BUILDINGS = {
 			create_building = {
 				building = building_tobacco_plantation
 				add_ownership = {
-					building = { type = building_manor_house country = c:CHI levels = 4 region = STATE_HENAN }
+					building = { type = building_manor_house country = c:CHI levels = 5 region = STATE_HENAN }
 				}
 				reserves = 1
 				activate_production_methods = { automatic_irrigation_building_tobacco_plantation electric_rollers radio_stations_tobacco pm_road_carts pm_hand_harvesting }
@@ -2441,7 +2441,7 @@ BUILDINGS = {
 			create_building = {
 				building = building_railway
 				add_ownership = {
-					country = { country = c:CHI levels = 7 }
+					country = { country = c:CHI levels = 8 }
 				}
 				reserves = 1
 				activate_production_methods = { pm_steam_trains pm_no_passenger_trains pm_maintenance_graded_light }
@@ -2471,14 +2471,6 @@ BUILDINGS = {
 				}
 				reserves = 1
 				activate_production_methods = { pm_slaughterhouses pm_intensive_grazing_ranch pm_electric_fencing pm_unrefrigerated pm_plain_feed }
-			}
-			create_building = {
-				building = building_tea_plantation
-				add_ownership = {
-					building = { type = building_manor_house country = c:PCN levels = 1 region = STATE_HENAN }
-				}
-				reserves = 1
-				activate_production_methods = { automatic_irrigation_building_tea_plantation default_labour pm_road_carts pm_hand_harvesting }
 			}
 			create_building = {
 				building = building_government_administration
@@ -2522,7 +2514,7 @@ BUILDINGS = {
 					building = { type = building_manor_house country = c:CHI levels = 2 region = STATE_HINGGAN }
 				}
 				reserves = 1
-				activate_production_methods = { pm_slaughterhouses pm_simple_ranch pm_electric_fencing pm_refrigerated_rail_cars_building_livestock_ranch pm_plain_feed }
+				activate_production_methods = { pm_slaughterhouses pm_intensive_grazing_ranch pm_electric_fencing pm_refrigerated_rail_cars_building_livestock_ranch pm_plain_feed }
 			}
 			create_building = {
 				building = building_logging_camp
@@ -2865,7 +2857,7 @@ BUILDINGS = {
 			create_building = {
 				building = building_construction_sector
 				add_ownership = {
-					country = { country = c:CHI levels = 9 }
+					country = { country = c:CHI levels = 10 }
 				}
 				reserves = 1
 				activate_production_methods = { pm_iron_frame_buildings pm_no_construction_automation pm_construction_no_effect pm_maintenance }
@@ -2873,7 +2865,7 @@ BUILDINGS = {
 			create_building = {
 				building = building_explosives_factory
 				add_ownership = {
-					building = { type = building_financial_district country = c:CHI levels = 3 region = STATE_CHONGQING }
+					building = { type = building_financial_district country = c:CHI levels = 2 region = STATE_CHONGQING }
 				}
 				reserves = 1
 				activate_production_methods = { pm_vacuum_evaporation pm_manual_batch_processing pm_maintenance pm_carbon_capture_na_explosives_building_chemical_plant }
@@ -2881,7 +2873,7 @@ BUILDINGS = {
 			create_building = {
 				building = building_food_industry
 				add_ownership = {
-					building = { type = building_financial_district country = c:CHI levels = 6 region = STATE_CHONGQING }
+					building = { type = building_financial_district country = c:CHI levels = 7 region = STATE_CHONGQING }
 				}
 				reserves = 1
 				activate_production_methods = { pm_sweeteners pm_vacuum_canning pm_patent_stills pm_manual_dough_processing pm_maintenance pm_no_carbon_capture_canning }
@@ -2905,7 +2897,7 @@ BUILDINGS = {
 			create_building = {
 				building = building_livestock_ranch
 				add_ownership = {
-					building = { type = building_manor_house country = c:CHI levels = 28 region = STATE_HUNAN }
+					building = { type = building_manor_house country = c:CHI levels = 27 region = STATE_HUNAN }
 				}
 				reserves = 1
 				activate_production_methods = { pm_slaughterhouses pm_intensive_grazing_ranch pm_electric_fencing pm_refrigerated_rail_cars_building_livestock_ranch pm_plain_feed }
@@ -2937,7 +2929,7 @@ BUILDINGS = {
 			create_building = {
 				building = building_steel_mill
 				add_ownership = {
-					building = { type = building_financial_district country = c:CHI levels = 3 region = STATE_CHONGQING }
+					building = { type = building_financial_district country = c:CHI levels = 4 region = STATE_CHONGQING }
 				}
 				reserves = 1
 				activate_production_methods = { pm_open_hearth_process pm_automation_disabled pm_no_emissions_control pm_maintenance pm_no_carbon_capture_steelmaking_process pm_carbon_capture_na_automation_building_steel_mill }
@@ -2977,7 +2969,7 @@ BUILDINGS = {
 			create_building = {
 				building = building_tobacco_plantation
 				add_ownership = {
-					building = { type = building_manor_house country = c:CHI levels = 3 region = STATE_HUNAN }
+					building = { type = building_manor_house country = c:CHI levels = 4 region = STATE_HUNAN }
 				}
 				reserves = 1
 				activate_production_methods = { automatic_irrigation_building_tobacco_plantation electric_rollers radio_stations_tobacco pm_road_carts pm_hand_harvesting }
@@ -3045,10 +3037,10 @@ BUILDINGS = {
 			create_building = {
 				building = building_food_industry
 				add_ownership = {
-					building = { type = building_financial_district country = c:CHI levels = 1 region = STATE_CHONGQING }
+					building = { type = building_financial_district country = c:CHI levels = 2 region = STATE_CHONGQING }
 				}
 				reserves = 1
-				activate_production_methods = { pm_sweeteners pm_vacuum_canning pm_disabled_distillery pm_manual_dough_processing pm_maintenance pm_no_carbon_capture_canning }
+				activate_production_methods = { pm_sweeteners pm_vacuum_canning pm_patent_stills pm_manual_dough_processing pm_maintenance pm_no_carbon_capture_canning }
 			}
 			create_building = {
 				building = building_furniture_manufactory
@@ -3069,7 +3061,7 @@ BUILDINGS = {
 			create_building = {
 				building = building_livestock_ranch
 				add_ownership = {
-					building = { type = building_manor_house country = c:CHI levels = 3 region = STATE_JIANGSU }
+					building = { type = building_manor_house country = c:CHI levels = 2 region = STATE_JIANGSU }
 				}
 				reserves = 1
 				activate_production_methods = { pm_slaughterhouses pm_intensive_grazing_ranch pm_electric_fencing pm_refrigerated_rail_cars_building_livestock_ranch pm_plain_feed }
@@ -3089,6 +3081,22 @@ BUILDINGS = {
 				}
 				reserves = 1
 				activate_production_methods = { pm_sulfite_pulping pm_automation_disabled pm_no_effluent_filtration pm_maintenance pm_carbon_capture_na_automation_building_paper_mill }
+			}
+			create_building = {
+				building = building_port
+				add_ownership = {
+					country = { country = c:CHI levels = 1 }
+				}
+				reserves = 1
+				activate_production_methods = { pm_industrial_port pm_no_water_personal_transport pm_no_emissions_control pm_maintenance_graded_light }
+			}
+			create_building = {
+				building = building_steel_mill
+				add_ownership = {
+					building = { type = building_financial_district country = c:CHI levels = 1 region = STATE_CHONGQING }
+				}
+				reserves = 1
+				activate_production_methods = { pm_open_hearth_process pm_automation_disabled pm_no_emissions_control pm_maintenance pm_no_carbon_capture_steelmaking_process pm_carbon_capture_na_automation_building_steel_mill }
 			}
 			create_building = {
 				building = building_textile_mill
@@ -3113,14 +3121,6 @@ BUILDINGS = {
 				}
 				reserves = 1
 				activate_production_methods = { pm_vertical_filing_cabinets pm_professional_bureaucrats pm_secular_bureaucrats }
-			}
-			create_building = {
-				building = building_port
-				add_ownership = {
-					country = { country = c:CHI levels = 1 }
-				}
-				reserves = 1
-				activate_production_methods = { pm_industrial_port pm_no_water_personal_transport pm_no_emissions_control pm_maintenance_graded_light }
 			}
 			create_building = {
 				building = building_railway
@@ -3239,7 +3239,7 @@ BUILDINGS = {
 			create_building = {
 				building = building_tea_plantation
 				add_ownership = {
-					building = { type = building_manor_house country = c:PCN levels = 7 region = STATE_JIANGSU }
+					building = { type = building_manor_house country = c:PCN levels = 5 region = STATE_JIANGSU }
 				}
 				reserves = 1
 				activate_production_methods = { automatic_irrigation_building_tea_plantation default_labour pm_road_carts pm_hand_harvesting }
@@ -3307,7 +3307,7 @@ BUILDINGS = {
 			create_building = {
 				building = building_coal_mine
 				add_ownership = {
-					building = { type = building_financial_district country = c:CHI levels = 13 region = STATE_CHONGQING }
+					building = { type = building_financial_district country = c:CHI levels = 12 region = STATE_CHONGQING }
 				}
 				reserves = 1
 				activate_production_methods = { pm_atmospheric_engine_pump_building_coal_mine pm_dynamite_building_coal_mine pm_no_steam_automation pm_road_carts pm_no_tailings_management pm_maintenance_traditional pm_no_carbon_capture_mining_equipment_building_coal_mine pm_carbon_capture_na_steam_automation_building_coal_mine }
@@ -3329,20 +3329,12 @@ BUILDINGS = {
 				activate_production_methods = { pm_atmospheric_engine_pump_building_copper_mine pm_dynamite_building_copper_mine pm_no_steam_automation pm_road_carts pm_no_tailings_management pm_maintenance_traditional pm_no_carbon_capture_mining_equipment_building_copper_mine pm_carbon_capture_na_steam_automation_building_copper_mine }
 			}
 			create_building = {
-				building = building_explosives_factory
-				add_ownership = {
-					building = { type = building_financial_district country = c:CHI levels = 1 region = STATE_CHONGQING }
-				}
-				reserves = 1
-				activate_production_methods = { pm_vacuum_evaporation pm_manual_batch_processing pm_maintenance pm_carbon_capture_na_explosives_building_chemical_plant }
-			}
-			create_building = {
 				building = building_food_industry
 				add_ownership = {
-					building = { type = building_financial_district country = c:CHI levels = 2 region = STATE_CHONGQING }
+					building = { type = building_financial_district country = c:CHI levels = 3 region = STATE_CHONGQING }
 				}
 				reserves = 1
-				activate_production_methods = { pm_sweeteners pm_vacuum_canning pm_disabled_distillery pm_manual_dough_processing pm_maintenance pm_no_carbon_capture_canning }
+				activate_production_methods = { pm_sweeteners pm_vacuum_canning pm_patent_stills pm_manual_dough_processing pm_maintenance pm_no_carbon_capture_canning }
 			}
 			create_building = {
 				building = building_furniture_manufactory
@@ -3363,7 +3355,7 @@ BUILDINGS = {
 			create_building = {
 				building = building_livestock_ranch
 				add_ownership = {
-					building = { type = building_manor_house country = c:CHI levels = 51 region = STATE_JIANGXI }
+					building = { type = building_manor_house country = c:CHI levels = 49 region = STATE_JIANGXI }
 				}
 				reserves = 1
 				activate_production_methods = { pm_slaughterhouses pm_intensive_grazing_ranch pm_electric_fencing pm_refrigerated_rail_cars_building_livestock_ranch pm_plain_feed }
@@ -3427,7 +3419,7 @@ BUILDINGS = {
 			create_building = {
 				building = building_tobacco_plantation
 				add_ownership = {
-					building = { type = building_manor_house country = c:CHI levels = 8 region = STATE_JIANGXI }
+					building = { type = building_manor_house country = c:CHI levels = 7 region = STATE_JIANGXI }
 				}
 				reserves = 1
 				activate_production_methods = { automatic_irrigation_building_tobacco_plantation electric_rollers radio_stations_tobacco pm_road_carts pm_hand_harvesting }
@@ -4187,6 +4179,14 @@ BUILDINGS = {
 	s:STATE_NAKHON_RATCHASIMA = {
 		region_state:SIA = {
 			create_building = {
+				building = building_banana_plantation
+				add_ownership = {
+					building = { type = building_banana_plantation country = c:SIA levels = 6 region = STATE_NAKHON_RATCHASIMA }
+				}
+				reserves = 1
+				activate_production_methods = { automatic_irrigation_building_banana_plantation default_labour pm_road_carts pm_hand_harvesting }
+			}
+			create_building = {
 				building = building_cotton_plantation
 				add_ownership = {
 					building = { type = building_cotton_plantation country = c:SIA levels = 1 region = STATE_NAKHON_RATCHASIMA }
@@ -4213,7 +4213,7 @@ BUILDINGS = {
 			create_building = {
 				building = building_logging_camp
 				add_ownership = {
-					building = { type = building_logging_camp country = c:SIA levels = 4 region = STATE_NAKHON_RATCHASIMA }
+					building = { type = building_logging_camp country = c:SIA levels = 6 region = STATE_NAKHON_RATCHASIMA }
 				}
 				reserves = 1
 				activate_production_methods = { pm_saw_mills pm_no_hardwood pm_chainsaws pm_road_carts }
@@ -4227,44 +4227,12 @@ BUILDINGS = {
 				activate_production_methods = { pm_steam_engines pm_automation_disabled pm_maintenance pm_carbon_capture_na_base_building_motor_industry pm_carbon_capture_na_automation_building_motor_industry }
 			}
 			create_building = {
-				building = building_opium_plantation
-				add_ownership = {
-					building = { type = building_opium_plantation country = c:SIA levels = 4 region = STATE_NAKHON_RATCHASIMA }
-				}
-				reserves = 1
-				activate_production_methods = { automatic_irrigation_building_opium_plantation pm_road_carts pm_hand_harvesting }
-			}
-			create_building = {
-				building = building_port
-				add_ownership = {
-					country = { country = c:SIA levels = 2 }
-				}
-				reserves = 1
-				activate_production_methods = { pm_industrial_port pm_no_water_personal_transport pm_no_emissions_control pm_maintenance_graded_light }
-			}
-			create_building = {
-				building = building_rice_farm
-				add_ownership = {
-					building = { type = building_rice_farm country = c:SIA levels = 2 region = STATE_NAKHON_RATCHASIMA }
-				}
-				reserves = 1
-				activate_production_methods = { pm_fertilization_building_rice_farm pm_fig_orchards_building_rice_farm pm_tools_disabled pm_no_precision_environmental_management }
-			}
-			create_building = {
 				building = building_sugar_plantation
 				add_ownership = {
 					building = { type = building_sugar_plantation country = c:SIA levels = 2 region = STATE_NAKHON_RATCHASIMA }
 				}
 				reserves = 1
 				activate_production_methods = { automatic_irrigation_building_sugar_plantation centrifugal_machine_sugar default_labour pm_road_carts pm_hand_harvesting pm_no_carbon_capture_refinement_building_sugar_plantation }
-			}
-			create_building = {
-				building = building_tea_plantation
-				add_ownership = {
-					building = { type = building_tea_plantation country = c:SIA levels = 2 region = STATE_NAKHON_RATCHASIMA }
-				}
-				reserves = 1
-				activate_production_methods = { automatic_irrigation_building_tea_plantation default_labour pm_road_carts pm_hand_harvesting }
 			}
 			create_building = {
 				building = building_government_administration
@@ -4281,6 +4249,14 @@ BUILDINGS = {
 				}
 				reserves = 1
 				activate_production_methods = { pm_philosophy_department pm_secular_academia pm_freedom_of_movement_no_effect pm_education_no_effect pm_advanced_research_no_effect }
+			}
+			create_building = {
+				building = building_port
+				add_ownership = {
+					country = { country = c:SIA levels = 1 }
+				}
+				reserves = 1
+				activate_production_methods = { pm_industrial_port pm_no_water_personal_transport pm_no_emissions_control pm_maintenance_graded_light }
 			}
 			create_building = {
 				building = building_trade_center
@@ -4303,20 +4279,12 @@ BUILDINGS = {
 				activate_production_methods = { pm_iron_frame_buildings pm_no_construction_automation pm_construction_no_effect pm_maintenance }
 			}
 			create_building = {
-				building = building_explosives_factory
-				add_ownership = {
-					building = { type = building_financial_district country = c:CHI levels = 1 region = STATE_CHONGQING }
-				}
-				reserves = 1
-				activate_production_methods = { pm_vacuum_evaporation pm_manual_batch_processing pm_maintenance pm_carbon_capture_na_explosives_building_chemical_plant }
-			}
-			create_building = {
 				building = building_food_industry
 				add_ownership = {
-					building = { type = building_financial_district country = c:CHI levels = 2 region = STATE_CHONGQING }
+					building = { type = building_financial_district country = c:CHI levels = 3 region = STATE_CHONGQING }
 				}
 				reserves = 1
-				activate_production_methods = { pm_sweeteners pm_vacuum_canning pm_disabled_distillery pm_manual_dough_processing pm_maintenance pm_no_carbon_capture_canning }
+				activate_production_methods = { pm_sweeteners pm_vacuum_canning pm_patent_stills pm_manual_dough_processing pm_maintenance pm_no_carbon_capture_canning }
 			}
 			create_building = {
 				building = building_furniture_manufactory
@@ -4337,7 +4305,7 @@ BUILDINGS = {
 			create_building = {
 				building = building_livestock_ranch
 				add_ownership = {
-					building = { type = building_manor_house country = c:CHI levels = 25 region = STATE_NANJING }
+					building = { type = building_manor_house country = c:CHI levels = 24 region = STATE_NANJING }
 				}
 				reserves = 1
 				activate_production_methods = { pm_slaughterhouses pm_intensive_grazing_ranch pm_electric_fencing pm_refrigerated_rail_cars_building_livestock_ranch pm_plain_feed }
@@ -4393,7 +4361,7 @@ BUILDINGS = {
 			create_building = {
 				building = building_tobacco_plantation
 				add_ownership = {
-					building = { type = building_manor_house country = c:CHI levels = 2 region = STATE_NANJING }
+					building = { type = building_manor_house country = c:CHI levels = 3 region = STATE_NANJING }
 				}
 				reserves = 1
 				activate_production_methods = { automatic_irrigation_building_tobacco_plantation electric_rollers radio_stations_tobacco pm_road_carts pm_hand_harvesting }
@@ -4613,7 +4581,7 @@ BUILDINGS = {
 			create_building = {
 				building = building_coal_mine
 				add_ownership = {
-					building = { type = building_financial_district country = c:CHI levels = 12 region = STATE_CHONGQING }
+					building = { type = building_financial_district country = c:CHI levels = 11 region = STATE_CHONGQING }
 				}
 				reserves = 1
 				activate_production_methods = { pm_atmospheric_engine_pump_building_coal_mine pm_dynamite_building_coal_mine pm_no_steam_automation pm_road_carts pm_no_tailings_management pm_maintenance_traditional pm_no_carbon_capture_mining_equipment_building_coal_mine pm_carbon_capture_na_steam_automation_building_coal_mine }
@@ -4661,7 +4629,7 @@ BUILDINGS = {
 			create_building = {
 				building = building_livestock_ranch
 				add_ownership = {
-					building = { type = building_manor_house country = c:CHI levels = 21 region = STATE_NORTHERN_ANHUI }
+					building = { type = building_manor_house country = c:CHI levels = 20 region = STATE_NORTHERN_ANHUI }
 				}
 				reserves = 1
 				activate_production_methods = { pm_slaughterhouses pm_intensive_grazing_ranch pm_electric_fencing pm_refrigerated_rail_cars_building_livestock_ranch pm_plain_feed }
@@ -4693,7 +4661,7 @@ BUILDINGS = {
 			create_building = {
 				building = building_steel_mill
 				add_ownership = {
-					building = { type = building_financial_district country = c:CHI levels = 1 region = STATE_CHONGQING }
+					building = { type = building_financial_district country = c:CHI levels = 2 region = STATE_CHONGQING }
 				}
 				reserves = 1
 				activate_production_methods = { pm_open_hearth_process pm_automation_disabled pm_no_emissions_control pm_maintenance pm_no_carbon_capture_steelmaking_process pm_carbon_capture_na_automation_building_steel_mill }
@@ -4783,14 +4751,6 @@ BUILDINGS = {
 				}
 				reserves = 1
 				activate_production_methods = { pm_iron_frame_buildings pm_no_construction_automation pm_construction_no_effect pm_maintenance }
-			}
-			create_building = {
-				building = building_food_industry
-				add_ownership = {
-					building = { type = building_financial_district country = c:CHI levels = 1 region = STATE_CHONGQING }
-				}
-				reserves = 1
-				activate_production_methods = { pm_sweeteners pm_vacuum_canning pm_disabled_distillery pm_manual_dough_processing pm_maintenance pm_no_carbon_capture_canning }
 			}
 			create_building = {
 				building = building_textile_mill
@@ -5067,6 +5027,14 @@ BUILDINGS = {
 				activate_production_methods = { pm_bleached_paper pm_watertube_boiler_building_paper_mill pm_no_effluent_filtration pm_maintenance pm_no_carbon_capture_automation_building_paper_mill }
 			}
 			create_building = {
+				building = building_rye_farm
+				add_ownership = {
+					building = { type = building_rye_farm country = c:RUS levels = 11 region = STATE_OUTER_MANCHURIA }
+				}
+				reserves = 1
+				activate_production_methods = { pm_chemical_fertilizer pm_apple_orchards pm_steam_threshers pm_no_precision_environmental_management }
+			}
+			create_building = {
 				building = building_shipyard
 				add_ownership = {
 					country = { country = c:RUS levels = 1 }
@@ -5263,7 +5231,7 @@ BUILDINGS = {
 			create_building = {
 				building = building_coal_mine
 				add_ownership = {
-					building = { type = building_financial_district country = c:CHI levels = 12 region = STATE_CHONGQING }
+					building = { type = building_financial_district country = c:CHI levels = 11 region = STATE_CHONGQING }
 				}
 				reserves = 1
 				activate_production_methods = { pm_atmospheric_engine_pump_building_coal_mine pm_dynamite_building_coal_mine pm_no_steam_automation pm_road_carts pm_no_tailings_management pm_maintenance_traditional pm_no_carbon_capture_mining_equipment_building_coal_mine pm_carbon_capture_na_steam_automation_building_coal_mine }
@@ -5613,7 +5581,7 @@ BUILDINGS = {
 			create_building = {
 				building = building_explosives_factory
 				add_ownership = {
-					building = { type = building_financial_district country = c:CHI levels = 3 region = STATE_CHONGQING }
+					building = { type = building_financial_district country = c:CHI levels = 2 region = STATE_CHONGQING }
 				}
 				reserves = 1
 				activate_production_methods = { pm_vacuum_evaporation pm_manual_batch_processing pm_maintenance pm_carbon_capture_na_explosives_building_chemical_plant }
@@ -5629,10 +5597,10 @@ BUILDINGS = {
 			create_building = {
 				building = building_food_industry
 				add_ownership = {
-					building = { type = building_financial_district country = c:CHI levels = 6 region = STATE_CHONGQING }
+					building = { type = building_financial_district country = c:CHI levels = 7 region = STATE_CHONGQING }
 				}
 				reserves = 1
-				activate_production_methods = { pm_sweeteners pm_vacuum_canning pm_patent_stills pm_manual_dough_processing pm_maintenance pm_no_carbon_capture_canning }
+				activate_production_methods = { pm_sweeteners pm_vacuum_canning pm_disabled_distillery pm_manual_dough_processing pm_maintenance pm_no_carbon_capture_canning }
 			}
 			create_building = {
 				building = building_furniture_manufactory
@@ -5683,6 +5651,14 @@ BUILDINGS = {
 				activate_production_methods = { pm_sulfite_pulping pm_automation_disabled pm_no_effluent_filtration pm_maintenance pm_carbon_capture_na_automation_building_paper_mill }
 			}
 			create_building = {
+				building = building_port
+				add_ownership = {
+					country = { country = c:CHI levels = 7 }
+				}
+				reserves = 1
+				activate_production_methods = { pm_industrial_port pm_no_water_personal_transport pm_no_emissions_control pm_maintenance_graded_light }
+			}
+			create_building = {
 				building = building_shipyard
 				add_ownership = {
 					building = { type = building_financial_district country = c:CHI levels = 1 region = STATE_CHONGQING }
@@ -5693,7 +5669,7 @@ BUILDINGS = {
 			create_building = {
 				building = building_steel_mill
 				add_ownership = {
-					building = { type = building_financial_district country = c:CHI levels = 3 region = STATE_CHONGQING }
+					building = { type = building_financial_district country = c:CHI levels = 4 region = STATE_CHONGQING }
 				}
 				reserves = 1
 				activate_production_methods = { pm_open_hearth_process pm_automation_disabled pm_no_emissions_control pm_maintenance pm_no_carbon_capture_steelmaking_process pm_carbon_capture_na_automation_building_steel_mill }
@@ -5763,14 +5739,6 @@ BUILDINGS = {
 				activate_production_methods = { pm_philosophy_department pm_secular_academia pm_freedom_of_movement_no_effect pm_education_no_effect pm_advanced_research_no_effect }
 			}
 			create_building = {
-				building = building_port
-				add_ownership = {
-					country = { country = c:CHI levels = 1 }
-				}
-				reserves = 1
-				activate_production_methods = { pm_industrial_port pm_no_water_personal_transport pm_no_emissions_control pm_maintenance_graded_light }
-			}
-			create_building = {
 				building = building_railway
 				add_ownership = {
 					country = { country = c:CHI levels = 4 }
@@ -5811,7 +5779,7 @@ BUILDINGS = {
 			create_building = {
 				building = building_cotton_plantation
 				add_ownership = {
-					building = { type = building_manor_house country = c:PCN levels = 3 region = STATE_SHANDONG }
+					building = { type = building_manor_house country = c:PCN levels = 5 region = STATE_SHANDONG }
 				}
 				reserves = 1
 				activate_production_methods = { automatic_irrigation_building_cotton_plantation default_labour pm_road_carts pm_hand_harvesting }
@@ -5939,7 +5907,7 @@ BUILDINGS = {
 			create_building = {
 				building = building_tea_plantation
 				add_ownership = {
-					building = { type = building_manor_house country = c:PCN levels = 8 region = STATE_SHANDONG }
+					building = { type = building_manor_house country = c:PCN levels = 7 region = STATE_SHANDONG }
 				}
 				reserves = 1
 				activate_production_methods = { automatic_irrigation_building_tea_plantation default_labour pm_road_carts pm_hand_harvesting }
@@ -6027,7 +5995,7 @@ BUILDINGS = {
 			create_building = {
 				building = building_coal_mine
 				add_ownership = {
-					building = { type = building_financial_district country = c:CHI levels = 16 region = STATE_CHONGQING }
+					building = { type = building_financial_district country = c:CHI levels = 14 region = STATE_CHONGQING }
 				}
 				reserves = 1
 				activate_production_methods = { pm_atmospheric_engine_pump_building_coal_mine pm_dynamite_building_coal_mine pm_no_steam_automation pm_road_carts pm_no_tailings_management pm_maintenance_traditional pm_no_carbon_capture_mining_equipment_building_coal_mine pm_carbon_capture_na_steam_automation_building_coal_mine }
@@ -6086,7 +6054,7 @@ BUILDINGS = {
 					building = { type = building_manor_house country = c:CHI levels = 15 region = STATE_SHANXI }
 				}
 				reserves = 1
-				activate_production_methods = { pm_slaughterhouses pm_simple_ranch pm_electric_fencing pm_refrigerated_rail_cars_building_livestock_ranch pm_plain_feed }
+				activate_production_methods = { pm_slaughterhouses pm_intensive_grazing_ranch pm_electric_fencing pm_refrigerated_rail_cars_building_livestock_ranch pm_plain_feed }
 			}
 			create_building = {
 				building = building_logging_camp
@@ -6123,7 +6091,7 @@ BUILDINGS = {
 			create_building = {
 				building = building_steel_mill
 				add_ownership = {
-					building = { type = building_financial_district country = c:CHI levels = 1 region = STATE_CHONGQING }
+					building = { type = building_financial_district country = c:CHI levels = 2 region = STATE_CHONGQING }
 				}
 				reserves = 1
 				activate_production_methods = { pm_open_hearth_process pm_automation_disabled pm_no_emissions_control pm_maintenance pm_no_carbon_capture_steelmaking_process pm_carbon_capture_na_automation_building_steel_mill }
@@ -6389,14 +6357,6 @@ BUILDINGS = {
 				activate_production_methods = { pm_iron_frame_buildings pm_no_construction_automation pm_construction_no_effect pm_maintenance }
 			}
 			create_building = {
-				building = building_explosives_factory
-				add_ownership = {
-					building = { type = building_financial_district country = c:CHI levels = 1 region = STATE_CHONGQING }
-				}
-				reserves = 1
-				activate_production_methods = { pm_vacuum_evaporation pm_manual_batch_processing pm_maintenance pm_carbon_capture_na_explosives_building_chemical_plant }
-			}
-			create_building = {
 				building = building_fishing_wharf
 				add_ownership = {
 					building = { type = building_manor_house country = c:CHI levels = 9 region = STATE_SHAOZHOU }
@@ -6461,6 +6421,14 @@ BUILDINGS = {
 				activate_production_methods = { pm_sulfite_pulping pm_automation_disabled pm_no_effluent_filtration pm_maintenance pm_carbon_capture_na_automation_building_paper_mill }
 			}
 			create_building = {
+				building = building_port
+				add_ownership = {
+					country = { country = c:CHI levels = 2 }
+				}
+				reserves = 1
+				activate_production_methods = { pm_industrial_port pm_no_water_personal_transport pm_no_emissions_control pm_maintenance_graded_light }
+			}
+			create_building = {
 				building = building_steel_mill
 				add_ownership = {
 					building = { type = building_financial_district country = c:CHI levels = 1 region = STATE_CHONGQING }
@@ -6515,14 +6483,6 @@ BUILDINGS = {
 				}
 				reserves = 1
 				activate_production_methods = { pm_philosophy_department pm_secular_academia pm_freedom_of_movement_no_effect pm_education_no_effect pm_advanced_research_no_effect }
-			}
-			create_building = {
-				building = building_port
-				add_ownership = {
-					country = { country = c:CHI levels = 1 }
-				}
-				reserves = 1
-				activate_production_methods = { pm_industrial_port pm_no_water_personal_transport pm_no_emissions_control pm_maintenance_graded_light }
 			}
 			create_building = {
 				building = building_railway
@@ -6605,7 +6565,7 @@ BUILDINGS = {
 			create_building = {
 				building = building_coal_mine
 				add_ownership = {
-					building = { type = building_financial_district country = c:CHI levels = 11 region = STATE_CHONGQING }
+					building = { type = building_financial_district country = c:CHI levels = 21 region = STATE_CHONGQING }
 				}
 				reserves = 1
 				activate_production_methods = { pm_atmospheric_engine_pump_building_coal_mine pm_dynamite_building_coal_mine pm_no_steam_automation pm_road_carts pm_no_tailings_management pm_maintenance_traditional pm_no_carbon_capture_mining_equipment_building_coal_mine pm_carbon_capture_na_steam_automation_building_coal_mine }
@@ -6613,18 +6573,26 @@ BUILDINGS = {
 			create_building = {
 				building = building_construction_sector
 				add_ownership = {
-					country = { country = c:CHI levels = 17 }
+					country = { country = c:CHI levels = 16 }
 				}
 				reserves = 1
 				activate_production_methods = { pm_iron_frame_buildings pm_no_construction_automation pm_construction_no_effect pm_maintenance }
 			}
 			create_building = {
-				building = building_food_industry
+				building = building_explosives_factory
 				add_ownership = {
-					building = { type = building_financial_district country = c:CHI levels = 16 region = STATE_CHONGQING }
+					building = { type = building_financial_district country = c:CHI levels = 6 region = STATE_CHONGQING }
 				}
 				reserves = 1
-				activate_production_methods = { pm_sweeteners pm_vacuum_canning pm_disabled_distillery pm_manual_dough_processing pm_maintenance pm_no_carbon_capture_canning }
+				activate_production_methods = { pm_vacuum_evaporation pm_manual_batch_processing pm_maintenance pm_carbon_capture_na_explosives_building_chemical_plant }
+			}
+			create_building = {
+				building = building_food_industry
+				add_ownership = {
+					building = { type = building_financial_district country = c:CHI levels = 9 region = STATE_CHONGQING }
+				}
+				reserves = 1
+				activate_production_methods = { pm_sweeteners pm_vacuum_canning pm_patent_stills pm_manual_dough_processing pm_maintenance pm_no_carbon_capture_canning }
 			}
 			create_building = {
 				building = building_iron_mine
@@ -6643,12 +6611,12 @@ BUILDINGS = {
 				activate_production_methods = { pm_atmospheric_engine_pump_building_lead_mine pm_dynamite_building_lead_mine pm_no_steam_automation pm_road_carts pm_no_tailings_management pm_maintenance_traditional pm_no_carbon_capture_mining_equipment_building_lead_mine pm_carbon_capture_na_steam_automation_building_lead_mine }
 			}
 			create_building = {
-				building = building_port
+				building = building_livestock_ranch
 				add_ownership = {
-					country = { country = c:CHI levels = 23 }
+					building = { type = building_manor_house country = c:CHI levels = 3 region = STATE_SHENGJING }
 				}
 				reserves = 1
-				activate_production_methods = { pm_industrial_port pm_no_water_personal_transport pm_no_emissions_control pm_maintenance_graded_light }
+				activate_production_methods = { pm_slaughterhouses pm_simple_ranch pm_electric_fencing pm_refrigerated_rail_cars_building_livestock_ranch pm_plain_feed }
 			}
 			create_building = {
 				building = building_shipyard
@@ -6659,14 +6627,6 @@ BUILDINGS = {
 				activate_production_methods = { pm_metal_shipbuilding pm_focus_naval_production pm_maintenance pm_no_carbon_capture_base_building_shipyard }
 			}
 			create_building = {
-				building = building_steel_mill
-				add_ownership = {
-					building = { type = building_financial_district country = c:CHI levels = 9 region = STATE_CHONGQING }
-				}
-				reserves = 1
-				activate_production_methods = { pm_open_hearth_process pm_automation_disabled pm_no_emissions_control pm_maintenance pm_no_carbon_capture_steelmaking_process pm_carbon_capture_na_automation_building_steel_mill }
-			}
-			create_building = {
 				building = building_textile_mill
 				add_ownership = {
 					building = { type = building_financial_district country = c:CHI levels = 15 region = STATE_CHONGQING }
@@ -6675,17 +6635,9 @@ BUILDINGS = {
 				activate_production_methods = { pm_sewing_machines pm_no_luxury_clothes pm_traditional_looms pm_no_branding_building pm_maintenance }
 			}
 			create_building = {
-				building = building_tobacco_plantation
-				add_ownership = {
-					building = { type = building_manor_house country = c:CHI levels = 1 region = STATE_SHENGJING }
-				}
-				reserves = 1
-				activate_production_methods = { automatic_irrigation_building_tobacco_plantation electric_rollers radio_stations_tobacco pm_road_carts pm_hand_harvesting }
-			}
-			create_building = {
 				building = building_wheat_farm
 				add_ownership = {
-					building = { type = building_manor_house country = c:CHI levels = 15 region = STATE_SHENGJING }
+					building = { type = building_manor_house country = c:CHI levels = 13 region = STATE_SHENGJING }
 				}
 				reserves = 1
 				activate_production_methods = { pm_fertilization pm_citrus_orchards pm_tools pm_no_precision_environmental_management }
@@ -6705,6 +6657,14 @@ BUILDINGS = {
 				}
 				reserves = 1
 				activate_production_methods = { pm_philosophy_department pm_secular_academia pm_freedom_of_movement_no_effect pm_education_no_effect pm_advanced_research_no_effect }
+			}
+			create_building = {
+				building = building_port
+				add_ownership = {
+					country = { country = c:CHI levels = 1 }
+				}
+				reserves = 1
+				activate_production_methods = { pm_industrial_port pm_no_water_personal_transport pm_no_emissions_control pm_maintenance_graded_light }
 			}
 			create_building = {
 				building = building_railway
@@ -7075,7 +7035,7 @@ BUILDINGS = {
 			create_building = {
 				building = building_coal_mine
 				add_ownership = {
-					building = { type = building_financial_district country = c:CHI levels = 16 region = STATE_CHONGQING }
+					building = { type = building_financial_district country = c:CHI levels = 13 region = STATE_CHONGQING }
 				}
 				reserves = 1
 				activate_production_methods = { pm_atmospheric_engine_pump_building_coal_mine pm_dynamite_building_coal_mine pm_no_steam_automation pm_road_carts pm_no_tailings_management pm_maintenance_traditional pm_no_carbon_capture_mining_equipment_building_coal_mine pm_carbon_capture_na_steam_automation_building_coal_mine }
@@ -7110,7 +7070,7 @@ BUILDINGS = {
 					building = { type = building_financial_district country = c:CHI levels = 5 region = STATE_CHONGQING }
 				}
 				reserves = 1
-				activate_production_methods = { pm_sweeteners pm_vacuum_canning pm_disabled_distillery pm_manual_dough_processing pm_maintenance pm_no_carbon_capture_canning }
+				activate_production_methods = { pm_sweeteners pm_vacuum_canning pm_patent_stills pm_manual_dough_processing pm_maintenance pm_no_carbon_capture_canning }
 			}
 			create_building = {
 				building = building_furniture_manufactory
@@ -7131,7 +7091,7 @@ BUILDINGS = {
 			create_building = {
 				building = building_livestock_ranch
 				add_ownership = {
-					building = { type = building_manor_house country = c:CHI levels = 27 region = STATE_SICHUAN }
+					building = { type = building_manor_house country = c:CHI levels = 26 region = STATE_SICHUAN }
 				}
 				reserves = 1
 				activate_production_methods = { pm_slaughterhouses pm_intensive_grazing_ranch pm_electric_fencing pm_refrigerated_rail_cars_building_livestock_ranch pm_plain_feed }
@@ -7211,7 +7171,7 @@ BUILDINGS = {
 			create_building = {
 				building = building_tobacco_plantation
 				add_ownership = {
-					building = { type = building_manor_house country = c:CHI levels = 3 region = STATE_SICHUAN }
+					building = { type = building_manor_house country = c:CHI levels = 4 region = STATE_SICHUAN }
 				}
 				reserves = 1
 				activate_production_methods = { automatic_irrigation_building_tobacco_plantation electric_rollers radio_stations_tobacco pm_road_carts pm_hand_harvesting }
@@ -7271,7 +7231,7 @@ BUILDINGS = {
 			create_building = {
 				building = building_coal_mine
 				add_ownership = {
-					building = { type = building_financial_district country = c:CHI levels = 9 region = STATE_CHONGQING }
+					building = { type = building_financial_district country = c:CHI levels = 8 region = STATE_CHONGQING }
 				}
 				reserves = 1
 				activate_production_methods = { pm_atmospheric_engine_pump_building_coal_mine pm_dynamite_building_coal_mine pm_no_steam_automation pm_road_carts pm_no_tailings_management pm_maintenance_traditional pm_no_carbon_capture_mining_equipment_building_coal_mine pm_carbon_capture_na_steam_automation_building_coal_mine }
@@ -7319,7 +7279,7 @@ BUILDINGS = {
 			create_building = {
 				building = building_livestock_ranch
 				add_ownership = {
-					building = { type = building_manor_house country = c:CHI levels = 47 region = STATE_SOUTHERN_ANHUI }
+					building = { type = building_manor_house country = c:CHI levels = 45 region = STATE_SOUTHERN_ANHUI }
 				}
 				reserves = 1
 				activate_production_methods = { pm_slaughterhouses pm_intensive_grazing_ranch pm_electric_fencing pm_refrigerated_rail_cars_building_livestock_ranch pm_plain_feed }
@@ -7341,6 +7301,14 @@ BUILDINGS = {
 				activate_production_methods = { pm_sulfite_pulping pm_automation_disabled pm_no_effluent_filtration pm_maintenance pm_carbon_capture_na_automation_building_paper_mill }
 			}
 			create_building = {
+				building = building_steel_mill
+				add_ownership = {
+					building = { type = building_financial_district country = c:CHI levels = 1 region = STATE_CHONGQING }
+				}
+				reserves = 1
+				activate_production_methods = { pm_open_hearth_process pm_automation_disabled pm_no_emissions_control pm_maintenance pm_no_carbon_capture_steelmaking_process pm_carbon_capture_na_automation_building_steel_mill }
+			}
+			create_building = {
 				building = building_tea_plantation
 				add_ownership = {
 					building = { type = building_manor_house country = c:CHI levels = 14 region = STATE_SOUTHERN_ANHUI }
@@ -7359,7 +7327,7 @@ BUILDINGS = {
 			create_building = {
 				building = building_tobacco_plantation
 				add_ownership = {
-					building = { type = building_manor_house country = c:CHI levels = 6 region = STATE_SOUTHERN_ANHUI }
+					building = { type = building_manor_house country = c:CHI levels = 7 region = STATE_SOUTHERN_ANHUI }
 				}
 				reserves = 1
 				activate_production_methods = { automatic_irrigation_building_tobacco_plantation electric_rollers radio_stations_tobacco pm_road_carts pm_hand_harvesting }
@@ -7417,20 +7385,20 @@ BUILDINGS = {
 				activate_production_methods = { pm_iron_frame_buildings pm_no_construction_automation pm_construction_no_effect pm_maintenance }
 			}
 			create_building = {
-				building = building_food_industry
-				add_ownership = {
-					building = { type = building_financial_district country = c:CHI levels = 5 region = STATE_CHONGQING }
-				}
-				reserves = 1
-				activate_production_methods = { pm_sweeteners pm_vacuum_canning pm_disabled_distillery pm_manual_dough_processing pm_maintenance pm_no_carbon_capture_canning }
-			}
-			create_building = {
-				building = building_steel_mill
+				building = building_explosives_factory
 				add_ownership = {
 					building = { type = building_financial_district country = c:CHI levels = 2 region = STATE_CHONGQING }
 				}
 				reserves = 1
-				activate_production_methods = { pm_open_hearth_process pm_automation_disabled pm_no_emissions_control pm_maintenance pm_no_carbon_capture_steelmaking_process pm_carbon_capture_na_automation_building_steel_mill }
+				activate_production_methods = { pm_vacuum_evaporation pm_manual_batch_processing pm_maintenance pm_carbon_capture_na_explosives_building_chemical_plant }
+			}
+			create_building = {
+				building = building_food_industry
+				add_ownership = {
+					building = { type = building_financial_district country = c:CHI levels = 2 region = STATE_CHONGQING }
+				}
+				reserves = 1
+				activate_production_methods = { pm_sweeteners pm_vacuum_canning pm_patent_stills pm_manual_dough_processing pm_maintenance pm_no_carbon_capture_canning }
 			}
 			create_building = {
 				building = building_textile_mill
@@ -7493,7 +7461,7 @@ BUILDINGS = {
 			create_building = {
 				building = building_cotton_plantation
 				add_ownership = {
-					building = { type = building_manor_house country = c:PCN levels = 2 region = STATE_SOUTHERN_MANCHURIA }
+					building = { type = building_manor_house country = c:PCN levels = 3 region = STATE_SOUTHERN_MANCHURIA }
 				}
 				reserves = 1
 				activate_production_methods = { automatic_irrigation_building_cotton_plantation default_labour pm_road_carts pm_hand_harvesting }
@@ -7713,10 +7681,10 @@ BUILDINGS = {
 			create_building = {
 				building = building_food_industry
 				add_ownership = {
-					building = { type = building_financial_district country = c:CHI levels = 7 region = STATE_CHONGQING }
+					building = { type = building_financial_district country = c:CHI levels = 8 region = STATE_CHONGQING }
 				}
 				reserves = 1
-				activate_production_methods = { pm_sweeteners pm_vacuum_canning pm_patent_stills pm_manual_dough_processing pm_maintenance pm_no_carbon_capture_canning }
+				activate_production_methods = { pm_sweeteners pm_vacuum_canning pm_disabled_distillery pm_manual_dough_processing pm_maintenance pm_no_carbon_capture_canning }
 			}
 			create_building = {
 				building = building_furniture_manufactory
@@ -7737,7 +7705,7 @@ BUILDINGS = {
 			create_building = {
 				building = building_livestock_ranch
 				add_ownership = {
-					building = { type = building_manor_house country = c:CHI levels = 29 region = STATE_SUZHOU }
+					building = { type = building_manor_house country = c:CHI levels = 28 region = STATE_SUZHOU }
 				}
 				reserves = 1
 				activate_production_methods = { pm_slaughterhouses pm_intensive_grazing_ranch pm_electric_fencing pm_refrigerated_rail_cars_building_livestock_ranch pm_plain_feed }
@@ -7767,6 +7735,14 @@ BUILDINGS = {
 				activate_production_methods = { pm_sulfite_pulping pm_automation_disabled pm_no_effluent_filtration pm_maintenance pm_carbon_capture_na_automation_building_paper_mill }
 			}
 			create_building = {
+				building = building_port
+				add_ownership = {
+					country = { country = c:CHI levels = 7 }
+				}
+				reserves = 1
+				activate_production_methods = { pm_industrial_port pm_no_water_personal_transport pm_no_emissions_control pm_maintenance_graded_light }
+			}
+			create_building = {
 				building = building_shipyard
 				add_ownership = {
 					building = { type = building_financial_district country = c:CHI levels = 1 region = STATE_CHONGQING }
@@ -7777,7 +7753,7 @@ BUILDINGS = {
 			create_building = {
 				building = building_steel_mill
 				add_ownership = {
-					building = { type = building_financial_district country = c:CHI levels = 4 region = STATE_CHONGQING }
+					building = { type = building_financial_district country = c:CHI levels = 5 region = STATE_CHONGQING }
 				}
 				reserves = 1
 				activate_production_methods = { pm_open_hearth_process pm_automation_disabled pm_no_emissions_control pm_maintenance pm_no_carbon_capture_steelmaking_process pm_carbon_capture_na_automation_building_steel_mill }
@@ -7809,7 +7785,7 @@ BUILDINGS = {
 			create_building = {
 				building = building_tobacco_plantation
 				add_ownership = {
-					building = { type = building_manor_house country = c:CHI levels = 3 region = STATE_SUZHOU }
+					building = { type = building_manor_house country = c:CHI levels = 4 region = STATE_SUZHOU }
 				}
 				reserves = 1
 				activate_production_methods = { automatic_irrigation_building_tobacco_plantation electric_rollers radio_stations_tobacco pm_road_carts pm_hand_harvesting }
@@ -7837,14 +7813,6 @@ BUILDINGS = {
 				}
 				reserves = 1
 				activate_production_methods = { pm_philosophy_department pm_secular_academia pm_freedom_of_movement_no_effect pm_education_no_effect pm_advanced_research_no_effect }
-			}
-			create_building = {
-				building = building_port
-				add_ownership = {
-					country = { country = c:CHI levels = 1 }
-				}
-				reserves = 1
-				activate_production_methods = { pm_industrial_port pm_no_water_personal_transport pm_no_emissions_control pm_maintenance_graded_light }
 			}
 			create_building = {
 				building = building_railway
@@ -7906,7 +7874,7 @@ BUILDINGS = {
 					building = { type = building_manor_house country = c:CHI levels = 3 region = STATE_TIANSHAN }
 				}
 				reserves = 1
-				activate_production_methods = { pm_slaughterhouses pm_intensive_grazing_ranch pm_electric_fencing pm_refrigerated_rail_cars_building_livestock_ranch pm_plain_feed }
+				activate_production_methods = { pm_slaughterhouses pm_simple_ranch pm_electric_fencing pm_refrigerated_rail_cars_building_livestock_ranch pm_plain_feed }
 			}
 			create_building = {
 				building = building_wheat_farm
@@ -8501,14 +8469,6 @@ BUILDINGS = {
 				activate_production_methods = { pm_iron_frame_buildings pm_no_construction_automation pm_construction_no_effect pm_maintenance }
 			}
 			create_building = {
-				building = building_explosives_factory
-				add_ownership = {
-					building = { type = building_financial_district country = c:CHI levels = 1 region = STATE_CHONGQING }
-				}
-				reserves = 1
-				activate_production_methods = { pm_vacuum_evaporation pm_manual_batch_processing pm_maintenance pm_carbon_capture_na_explosives_building_chemical_plant }
-			}
-			create_building = {
 				building = building_food_industry
 				add_ownership = {
 					building = { type = building_financial_district country = c:CHI levels = 2 region = STATE_CHONGQING }
@@ -8535,7 +8495,7 @@ BUILDINGS = {
 			create_building = {
 				building = building_livestock_ranch
 				add_ownership = {
-					building = { type = building_manor_house country = c:CHI levels = 27 region = STATE_WESTERN_HUBEI }
+					building = { type = building_manor_house country = c:CHI levels = 26 region = STATE_WESTERN_HUBEI }
 				}
 				reserves = 1
 				activate_production_methods = { pm_slaughterhouses pm_intensive_grazing_ranch pm_electric_fencing pm_refrigerated_rail_cars_building_livestock_ranch pm_plain_feed }
@@ -8591,7 +8551,7 @@ BUILDINGS = {
 			create_building = {
 				building = building_tobacco_plantation
 				add_ownership = {
-					building = { type = building_manor_house country = c:CHI levels = 3 region = STATE_WESTERN_HUBEI }
+					building = { type = building_manor_house country = c:CHI levels = 4 region = STATE_WESTERN_HUBEI }
 				}
 				reserves = 1
 				activate_production_methods = { automatic_irrigation_building_tobacco_plantation electric_rollers radio_stations_tobacco pm_road_carts pm_hand_harvesting }
@@ -8647,7 +8607,7 @@ BUILDINGS = {
 			create_building = {
 				building = building_coal_mine
 				add_ownership = {
-					building = { type = building_financial_district country = c:CHI levels = 16 region = STATE_CHONGQING }
+					building = { type = building_financial_district country = c:CHI levels = 13 region = STATE_CHONGQING }
 				}
 				reserves = 1
 				activate_production_methods = { pm_atmospheric_engine_pump_building_coal_mine pm_dynamite_building_coal_mine pm_no_steam_automation pm_road_carts pm_no_tailings_management pm_maintenance_traditional pm_no_carbon_capture_mining_equipment_building_coal_mine pm_carbon_capture_na_steam_automation_building_coal_mine }
@@ -8687,7 +8647,7 @@ BUILDINGS = {
 			create_building = {
 				building = building_livestock_ranch
 				add_ownership = {
-					building = { type = building_manor_house country = c:CHI levels = 16 region = STATE_XIAN }
+					building = { type = building_manor_house country = c:CHI levels = 15 region = STATE_XIAN }
 				}
 				reserves = 1
 				activate_production_methods = { pm_slaughterhouses pm_intensive_grazing_ranch pm_electric_fencing pm_refrigerated_rail_cars_building_livestock_ranch pm_plain_feed }
@@ -8751,7 +8711,7 @@ BUILDINGS = {
 			create_building = {
 				building = building_tobacco_plantation
 				add_ownership = {
-					building = { type = building_manor_house country = c:CHI levels = 1 region = STATE_XIAN }
+					building = { type = building_manor_house country = c:CHI levels = 2 region = STATE_XIAN }
 				}
 				reserves = 1
 				activate_production_methods = { automatic_irrigation_building_tobacco_plantation electric_rollers radio_stations_tobacco pm_road_carts pm_hand_harvesting }
@@ -8811,20 +8771,20 @@ BUILDINGS = {
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			create_building = {
-				building = building_cotton_plantation
-				add_ownership = {
-					building = { type = building_manor_house country = c:PCN levels = 4 region = STATE_XIAN }
-				}
-				reserves = 1
-				activate_production_methods = { automatic_irrigation_building_cotton_plantation default_labour pm_road_carts pm_hand_harvesting }
-			}
-			create_building = {
 				building = building_oil_rig
 				add_ownership = {
 					building = { type = building_financial_district country = c:PCN levels = 1 region = STATE_SHANDONG }
 				}
 				reserves = 1
 				activate_production_methods = { pm_steam_derricks pm_road_carts pm_shallow_well pm_maintenance_heavy pm_no_carbon_capture_base_building_oil_rig }
+			}
+			create_building = {
+				building = building_tea_plantation
+				add_ownership = {
+					building = { type = building_manor_house country = c:PCN levels = 4 region = STATE_XIAN }
+				}
+				reserves = 1
+				activate_production_methods = { automatic_irrigation_building_tea_plantation default_labour pm_road_carts pm_hand_harvesting }
 			}
 			create_building = {
 				building = building_government_administration
@@ -8936,7 +8896,7 @@ BUILDINGS = {
 					building = { type = building_financial_district country = c:CHI levels = 3 region = STATE_CHONGQING }
 				}
 				reserves = 1
-				activate_production_methods = { pm_sweeteners pm_vacuum_canning pm_patent_stills pm_manual_dough_processing pm_maintenance pm_no_carbon_capture_canning }
+				activate_production_methods = { pm_sweeteners pm_vacuum_canning pm_disabled_distillery pm_manual_dough_processing pm_maintenance pm_no_carbon_capture_canning }
 			}
 			create_building = {
 				building = building_furniture_manufactory
@@ -8965,10 +8925,10 @@ BUILDINGS = {
 			create_building = {
 				building = building_livestock_ranch
 				add_ownership = {
-					building = { type = building_manor_house country = c:CHI levels = 12 region = STATE_YUNNAN }
+					building = { type = building_manor_house country = c:CHI levels = 11 region = STATE_YUNNAN }
 				}
 				reserves = 1
-				activate_production_methods = { pm_slaughterhouses pm_simple_ranch pm_electric_fencing pm_refrigerated_rail_cars_building_livestock_ranch pm_plain_feed }
+				activate_production_methods = { pm_slaughterhouses pm_intensive_grazing_ranch pm_electric_fencing pm_refrigerated_rail_cars_building_livestock_ranch pm_plain_feed }
 			}
 			create_building = {
 				building = building_logging_camp
@@ -9097,7 +9057,7 @@ BUILDINGS = {
 			create_building = {
 				building = building_explosives_factory
 				add_ownership = {
-					building = { type = building_financial_district country = c:CHI levels = 9 region = STATE_CHONGQING }
+					building = { type = building_financial_district country = c:CHI levels = 7 region = STATE_CHONGQING }
 				}
 				reserves = 1
 				activate_production_methods = { pm_vacuum_evaporation pm_manual_batch_processing pm_maintenance pm_carbon_capture_na_explosives_building_chemical_plant }
@@ -9113,10 +9073,10 @@ BUILDINGS = {
 			create_building = {
 				building = building_food_industry
 				add_ownership = {
-					building = { type = building_financial_district country = c:CHI levels = 14 region = STATE_CHONGQING }
+					building = { type = building_financial_district country = c:CHI levels = 15 region = STATE_CHONGQING }
 				}
 				reserves = 1
-				activate_production_methods = { pm_sweeteners pm_vacuum_canning pm_patent_stills pm_manual_dough_processing pm_maintenance pm_no_carbon_capture_canning }
+				activate_production_methods = { pm_sweeteners pm_vacuum_canning pm_disabled_distillery pm_manual_dough_processing pm_maintenance pm_no_carbon_capture_canning }
 			}
 			create_building = {
 				building = building_furniture_manufactory
@@ -9137,7 +9097,7 @@ BUILDINGS = {
 			create_building = {
 				building = building_livestock_ranch
 				add_ownership = {
-					building = { type = building_manor_house country = c:CHI levels = 20 region = STATE_ZHEJIANG }
+					building = { type = building_manor_house country = c:CHI levels = 19 region = STATE_ZHEJIANG }
 				}
 				reserves = 1
 				activate_production_methods = { pm_slaughterhouses pm_intensive_grazing_ranch pm_electric_fencing pm_refrigerated_rail_cars_building_livestock_ranch pm_plain_feed }
@@ -9167,6 +9127,14 @@ BUILDINGS = {
 				activate_production_methods = { pm_sulfite_pulping pm_automation_disabled pm_no_effluent_filtration pm_maintenance pm_carbon_capture_na_automation_building_paper_mill }
 			}
 			create_building = {
+				building = building_port
+				add_ownership = {
+					country = { country = c:CHI levels = 13 }
+				}
+				reserves = 1
+				activate_production_methods = { pm_industrial_port pm_no_water_personal_transport pm_no_emissions_control pm_maintenance_graded_light }
+			}
+			create_building = {
 				building = building_shipyard
 				add_ownership = {
 					building = { type = building_financial_district country = c:CHI levels = 3 region = STATE_CHONGQING }
@@ -9177,7 +9145,7 @@ BUILDINGS = {
 			create_building = {
 				building = building_steel_mill
 				add_ownership = {
-					building = { type = building_financial_district country = c:CHI levels = 9 region = STATE_CHONGQING }
+					building = { type = building_financial_district country = c:CHI levels = 10 region = STATE_CHONGQING }
 				}
 				reserves = 1
 				activate_production_methods = { pm_open_hearth_process pm_automation_disabled pm_no_emissions_control pm_maintenance pm_no_carbon_capture_steelmaking_process pm_carbon_capture_na_automation_building_steel_mill }
@@ -9239,14 +9207,6 @@ BUILDINGS = {
 				activate_production_methods = { pm_philosophy_department pm_secular_academia pm_freedom_of_movement_no_effect pm_education_no_effect pm_advanced_research_no_effect }
 			}
 			create_building = {
-				building = building_port
-				add_ownership = {
-					country = { country = c:CHI levels = 1 }
-				}
-				reserves = 1
-				activate_production_methods = { pm_industrial_port pm_no_water_personal_transport pm_no_emissions_control pm_maintenance_graded_light }
-			}
-			create_building = {
 				building = building_railway
 				add_ownership = {
 					country = { country = c:CHI levels = 9 }
@@ -9293,10 +9253,10 @@ BUILDINGS = {
 			create_building = {
 				building = building_food_industry
 				add_ownership = {
-					building = { type = building_financial_district country = c:CHI levels = 4 region = STATE_CHONGQING }
+					building = { type = building_financial_district country = c:CHI levels = 5 region = STATE_CHONGQING }
 				}
 				reserves = 1
-				activate_production_methods = { pm_sweeteners pm_vacuum_canning pm_disabled_distillery pm_manual_dough_processing pm_maintenance pm_no_carbon_capture_canning }
+				activate_production_methods = { pm_sweeteners pm_vacuum_canning pm_patent_stills pm_manual_dough_processing pm_maintenance pm_no_carbon_capture_canning }
 			}
 			create_building = {
 				building = building_furniture_manufactory
@@ -9328,7 +9288,7 @@ BUILDINGS = {
 					building = { type = building_manor_house country = c:CHI levels = 3 region = STATE_ZHILI }
 				}
 				reserves = 1
-				activate_production_methods = { pm_slaughterhouses pm_simple_ranch pm_electric_fencing pm_refrigerated_rail_cars_building_livestock_ranch pm_plain_feed }
+				activate_production_methods = { pm_slaughterhouses pm_intensive_grazing_ranch pm_electric_fencing pm_refrigerated_rail_cars_building_livestock_ranch pm_plain_feed }
 			}
 			create_building = {
 				building = building_logging_camp
@@ -9355,9 +9315,17 @@ BUILDINGS = {
 				activate_production_methods = { pm_sulfite_pulping pm_automation_disabled pm_no_effluent_filtration pm_maintenance pm_carbon_capture_na_automation_building_paper_mill }
 			}
 			create_building = {
+				building = building_port
+				add_ownership = {
+					country = { country = c:CHI levels = 3 }
+				}
+				reserves = 1
+				activate_production_methods = { pm_industrial_port pm_no_water_personal_transport pm_no_emissions_control pm_maintenance_graded_light }
+			}
+			create_building = {
 				building = building_steel_mill
 				add_ownership = {
-					building = { type = building_financial_district country = c:CHI levels = 2 region = STATE_CHONGQING }
+					building = { type = building_financial_district country = c:CHI levels = 3 region = STATE_CHONGQING }
 				}
 				reserves = 1
 				activate_production_methods = { pm_open_hearth_process pm_automation_disabled pm_no_emissions_control pm_maintenance pm_no_carbon_capture_steelmaking_process pm_carbon_capture_na_automation_building_steel_mill }
@@ -9419,14 +9387,6 @@ BUILDINGS = {
 				activate_production_methods = { pm_philosophy_department pm_secular_academia pm_freedom_of_movement_no_effect pm_education_no_effect pm_advanced_research_no_effect }
 			}
 			create_building = {
-				building = building_port
-				add_ownership = {
-					country = { country = c:CHI levels = 1 }
-				}
-				reserves = 1
-				activate_production_methods = { pm_industrial_port pm_no_water_personal_transport pm_no_emissions_control pm_maintenance_graded_light }
-			}
-			create_building = {
 				building = building_railway
 				add_ownership = {
 					country = { country = c:CHI levels = 2 }
@@ -9455,7 +9415,7 @@ BUILDINGS = {
 			create_building = {
 				building = building_cotton_plantation
 				add_ownership = {
-					building = { type = building_manor_house country = c:PCN levels = 2 region = STATE_ZHILI }
+					building = { type = building_manor_house country = c:PCN levels = 1 region = STATE_ZHILI }
 				}
 				reserves = 1
 				activate_production_methods = { automatic_irrigation_building_cotton_plantation default_labour pm_road_carts pm_hand_harvesting }
