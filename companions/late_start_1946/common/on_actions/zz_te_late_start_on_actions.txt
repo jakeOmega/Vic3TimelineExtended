@@ -198,6 +198,26 @@ te_late_start_selfcheck_month = {
 			else = {
 				debug_log = "TE_SELF_CHECK BROKEN late_start_power (textile mills with electric sewing machines in fewer than 10 American states: the game turned the methods that need electricity off as the campaign opened, and te_late_start_power_on did not put them back)"
 			}
+			if = {
+				limit = { te_demog_cohorts_run = yes }
+				c:RUS ?= {
+					if = {
+						limit = {
+							has_variable = te_dg_sex_balance
+							var:te_dg_sex_balance > 50
+							var:te_dg_sex_balance < 80
+							c:USA ?= {
+								has_variable = te_dg_sex_balance
+								var:te_dg_sex_balance > 90
+							}
+						}
+						debug_log = "TE_SELF_CHECK OK late_start_ages soviet men per 100 women aged 20 to 59=[THIS.Var('te_dg_sex_balance').GetValue|0]"
+					}
+					else = {
+						debug_log = "TE_SELF_CHECK BROKEN late_start_ages (the census should count about 65 Soviet men to 100 women aged 20 to 59, and about 99 in the United States: this mod's te_demog_start_ring.txt did not replace the main mod's) soviet=[THIS.Var('te_dg_sex_balance').GetValue|0]"
+					}
+				}
+			}
 		}
 	}
 }
