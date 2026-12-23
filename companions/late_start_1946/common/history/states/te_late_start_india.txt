@@ -139,8 +139,12 @@ STATES = {
 			owned_provinces = { xA0EFCC xA0A0D0 x23CE5A x8D6FA8 xDF2050 xDAB923 x1DA090 xC18817 x8A707A x967CCE x602050 xC23350 x47B038 }
 		}
 		create_state = {
+			country = c:MLD
+			owned_provinces = { x95AAA3 }
+		}
+		create_state = {
 			country = c:GBR
-			owned_provinces = { x95AAA3 x5B5C22 }
+			owned_provinces = { x5B5C22 }
 			state_type = unincorporated
 		}
 		add_homeland = cu:tamil
@@ -239,8 +243,13 @@ STATES = {
 			owned_provinces = { x9381F1 xB36203 x94B7B9 x3911C1 xFE3639 xD0EF60 x1BB979 x169A4D x9F6BAC x958E99 x59E0CA x3F4145 }
 		}
 		create_state = {
+			country = c:GBR
+			owned_provinces = { x8000B0 }
+			state_type = unincorporated
+		}
+		create_state = {
 			country = c:SIA
-			owned_provinces = { x8000B0 xA060D0 x47B039 x2160CF x9E6CEE xD070DF xC0362D x289F37 x5070E0 x31852E xC6D6FB x7F8C95 xFB4ADA xBE9208 x6D56E2 x173AAB x2231CD }
+			owned_provinces = { xA060D0 x47B039 x2160CF x9E6CEE xD070DF xC0362D x289F37 x5070E0 x31852E xC6D6FB x7F8C95 xFB4ADA xBE9208 x6D56E2 x173AAB x2231CD }
 		}
 		add_homeland = cu:burmese
 		add_homeland = cu:karen
@@ -255,6 +264,7 @@ STATES = {
 		add_homeland = cu:burmese
 		add_homeland = cu:kachin
 		add_homeland = cu:shan
+		add_claim = c:CHI
 	}
 	s:STATE_SHAN_STATES = {
 		create_state = {
