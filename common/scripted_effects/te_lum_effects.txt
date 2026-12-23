@@ -1002,14 +1002,84 @@ te_lum_ai_offer = {
 te_lum_world_start = {
 	set_global_variable = { name = te_lum_started value = yes }
 	te_lum_world_year = yes
-	every_country = {
-		limit = {
-			has_variable = te_lum_p
-			te_lum_births > 0
+	if = {
+		limit = { game_date < 1836.3.1 }
+		te_lum_world_1836 = yes
+	}
+	else = {
+		every_country = {
+			limit = {
+				has_variable = te_lum_p
+				te_lum_births > 0
+			}
+			random = {
+				chance = te_lum_roll_start
+				te_lum_birth = yes
+			}
 		}
-		random = {
-			chance = te_lum_roll_start
-			te_lum_birth = yes
+	}
+}
+
+# A new game opens on the real scientists and artists of 1836, whom the owner
+# picked (2026-12-23). None is a character of the base game's own, and from here
+# on they live by the same rules as everyone. SINCE is the month they made their
+# name, as te_history_month_index counts it; the rest of each is their template
+# (common/character_templates/te_lum_templates.txt). Scope: none.
+te_lum_world_1836 = {
+	te_lum_real = { TAG = HAN STATE = STATE_HANNOVER WHO = te_lum_gauss JOB = 4 SINCE = 21613 }
+	te_lum_real = { TAG = PRU STATE = STATE_BRANDENBURG WHO = te_lum_humboldt JOB = 3 SINCE = 21589 }
+	te_lum_real = { TAG = GBR STATE = STATE_HOME_COUNTIES WHO = te_lum_faraday JOB = 1 SINCE = 21853 }
+	te_lum_real = { TAG = GBR STATE = STATE_HOME_COUNTIES WHO = te_lum_babbage JOB = 4 SINCE = 21865 }
+	te_lum_real = { TAG = FRA STATE = STATE_ILE_DE_FRANCE WHO = te_lum_arago JOB = 1 SINCE = 21733 }
+	te_lum_real = { TAG = SWE STATE = STATE_SVEALAND WHO = te_lum_berzelius JOB = 2 SINCE = 21697 }
+	te_lum_real = { TAG = HES STATE = STATE_HESSE WHO = te_lum_liebig JOB = 2 SINCE = 21913 }
+	te_lum_real = { TAG = DEN STATE = STATE_ZEALAND WHO = te_lum_orsted JOB = 1 SINCE = 21841 }
+	te_lum_real = { TAG = RUS STATE = STATE_KAZAN WHO = te_lum_lobachevsky JOB = 4 SINCE = 21949 }
+	te_lum_real = { TAG = USA STATE = STATE_NEW_JERSEY WHO = te_lum_henry JOB = 1 SINCE = 21973 }
+	te_lum_real = { TAG = JAP STATE = STATE_KANTO WHO = te_lum_udagawa JOB = 3 SINCE = 21865 }
+	te_lum_real = { TAG = CHI STATE = STATE_JIANGSU WHO = te_lum_luo JOB = 4 SINCE = 21865 }
+	te_lum_real = { TAG = GBR STATE = STATE_HOME_COUNTIES WHO = te_lum_turner JOB = 13 SINCE = 21625 }
+	te_lum_real = { TAG = FRA STATE = STATE_ILE_DE_FRANCE WHO = te_lum_delacroix JOB = 13 SINCE = 21889 }
+	te_lum_real = { TAG = FRA STATE = STATE_ILE_DE_FRANCE WHO = te_lum_sand JOB = 11 SINCE = 21985 }
+	te_lum_real = { TAG = FRA STATE = STATE_ILE_DE_FRANCE WHO = te_lum_chopin JOB = 15 SINCE = 21973 }
+	te_lum_real = { TAG = SAX STATE = STATE_SAXONY WHO = te_lum_mendelssohn JOB = 15 SINCE = 21949 }
+	te_lum_real = { TAG = SIC STATE = STATE_CAMPANIA WHO = te_lum_donizetti JOB = 15 SINCE = 21961 }
+	te_lum_real = { TAG = AUS STATE = STATE_LOMBARDY WHO = te_lum_manzoni JOB = 11 SINCE = 21925 }
+	te_lum_real = { TAG = DEN STATE = STATE_ZEALAND WHO = te_lum_andersen JOB = 11 SINCE = 22021 }
+	te_lum_real = { TAG = FIN STATE = STATE_UUSIMAA WHO = te_lum_lonnrot JOB = 12 SINCE = 22021 }
+	te_lum_real = { TAG = USA STATE = STATE_NEW_YORK WHO = te_lum_irving JOB = 11 SINCE = 21829 }
+	te_lum_real = { TAG = CHL STATE = STATE_SANTIAGO WHO = te_lum_bello JOB = 12 SINCE = 21877 }
+	te_lum_real = { TAG = JAP STATE = STATE_KANTO WHO = te_lum_hokusai JOB = 13 SINCE = 21769 }
+	te_lum_real = { TAG = MUG STATE = STATE_DELHI WHO = te_lum_ghalib JOB = 12 SINCE = 21853 }
+}
+
+# One of them, living in $TAG$. Finland is a country of its own in 1836.
+te_lum_real = {
+	c:$TAG$ ?= {
+		capital ?= { save_scope_as = te_lum_st }
+		s:$STATE$.region_state:$TAG$ ?= { save_scope_as = te_lum_st }
+		create_character = {
+			template = $WHO$
+			save_scope_as = te_lum_new
+			on_created = {
+				set_variable = { name = te_lum_job value = $JOB$ }
+				set_variable = { name = te_lum_since value = $SINCE$ }
+				set_variable = { name = te_lum_here value = te_history_month_index }
+				set_variable = { name = te_lum_state value = 0 }
+				set_variable = { name = te_lum_scan value = 0 }
+				add_to_global_variable_list = { name = te_lum_all target = this }
+			}
+		}
+		# After the creation, as in te_lum_create.
+		if = {
+			limit = { exists = scope:te_lum_new }
+			scope:te_lum_new = {
+				if = {
+					limit = { exists = scope:te_lum_st }
+					set_home_state = scope:te_lum_st
+				}
+			}
+			te_lum_count = yes
 		}
 	}
 }

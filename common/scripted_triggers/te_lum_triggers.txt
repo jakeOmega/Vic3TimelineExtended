@@ -204,3 +204,11 @@ te_lum_book_movement = {
 		is_political_movement_type = movement_environmental
 	}
 }
+
+# Character. One of the real people a new game starts with (te_lum_world_1836):
+# they made their name before it began.
+te_lum_from_1836 = {
+	is_character_alive = yes
+	has_variable = te_lum_since
+	var:te_lum_since < 22033
+}
