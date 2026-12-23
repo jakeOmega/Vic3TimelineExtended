@@ -22,6 +22,16 @@ te_lum_star_field = 20
 te_lum_star_fit = 10
 # A star athlete's weight on the country's bids for the Games and the Cup.
 te_lum_athlete_bid = 1.1
+# Aviators a year in the whole world, in percent, and the most any one country's
+# chance can be.
+te_lum_fly_births = 25
+te_lum_fly_max = 10
+# A pioneer's fame: +% Prestige when new and once it has faded, the months that
+# takes, and when it has half faded, for their public stand.
+te_lum_fame_new = 5
+te_lum_fame_old = 1
+te_lum_fame_months = 120
+te_lum_fame_half = 60
 # How many the world starts with, as years of births rolled at once.
 te_lum_start_years = 8
 
@@ -361,6 +371,13 @@ te_lum_n_star_value = {
 		add = var:te_lum_n_star
 	}
 }
+te_lum_n_pio_value = {
+	value = 0
+	if = {
+		limit = { has_variable = te_lum_n_pio }
+		add = var:te_lum_n_pio
+	}
+}
 # Scientists and artists, whose number makes the next of them less likely.
 te_lum_learned = {
 	value = te_lum_n_sci_value
@@ -369,6 +386,7 @@ te_lum_learned = {
 te_lum_all_kinds = {
 	value = te_lum_learned
 	add = te_lum_n_star_value
+	add = te_lum_n_pio_value
 }
 # The world's, and our place among the countries that have any.
 te_lum_world_n = {
@@ -411,6 +429,22 @@ te_lum_bonus_star = {
 	}
 	multiply = 3
 }
+# The pioneers' Prestige, and the astronauts' Space Race progress.
+te_lum_bonus_pio = {
+	value = 0
+	if = {
+		limit = { has_variable = te_lum_b_pio }
+		add = var:te_lum_b_pio
+	}
+}
+te_lum_bonus_astro = {
+	value = 0
+	if = {
+		limit = { has_variable = te_lum_b_astro }
+		add = var:te_lum_b_astro
+	}
+	multiply = 3
+}
 # 1 once stars can appear here, or one lives here: the overview's row of them.
 te_lum_star_shown = {
 	value = 0
@@ -419,6 +453,189 @@ te_lum_star_shown = {
 			OR = {
 				has_technology_researched = film
 				te_lum_n_star_value > 0
+			}
+		}
+		value = 1
+	}
+}
+
+# ---- the pioneers -----------------------------------------------------------
+# Expeditions of the base game this country has completed, so that a rise says
+# that the one now over succeeded. The western frontier has three, on one
+# variable, so its three discoveries count too; Tibet marks only the world, and
+# whoever failed there has the modifier.
+te_lum_expeditions = {
+	value = 0
+	if = {
+		limit = { has_variable = antarctica_expedition_success_var }
+		add = 1
+	}
+	if = {
+		limit = { has_variable = central_africa_expedition_success_var }
+		add = 1
+	}
+	if = {
+		limit = { has_variable = congo_river_expedition_success_var }
+		add = 1
+	}
+	if = {
+		limit = { has_variable = niger_river_expedition_success_var }
+		add = 1
+	}
+	if = {
+		limit = { has_variable = west_america_expedition_success_var }
+		add = 1
+		if = {
+			limit = { has_global_variable = buenaventura_river_disproven }
+			add = 1
+		}
+		if = {
+			limit = { has_global_variable = oregon_trail_mapped }
+			add = 1
+		}
+		if = {
+			limit = { has_global_variable = great_salt_lake_mapped }
+			add = 1
+		}
+	}
+	if = {
+		limit = {
+			has_global_variable = tibet_expedition_completed
+			NOT = { has_modifier = tibetan_fiasco }
+		}
+		add = 1
+	}
+}
+# Aviators: the economy's size, between Military Aviation and Rocketry.
+te_lum_weight_fly = {
+	value = gdp
+	divide = 1000000
+	min = 0
+}
+te_lum_fly_born = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_lum_pa
+			NOT = { has_technology_researched = rocketry }
+		}
+		add = var:te_lum_pa
+	}
+}
+# Behind a 1% roll a month, as te_lum_roll_low; te_lum_fly_max keeps it under 100.
+te_lum_roll_fly = {
+	value = te_lum_fly_born
+	divide = 0.12
+	round = yes
+	max = 100
+}
+# What a pioneer gives now, in percent of Prestige (character scope): the fame
+# left, doubled for the first country's astronaut and halved when Kept In.
+te_lum_fame_now = {
+	value = te_lum_fame_new
+	if = {
+		limit = { has_variable = te_lum_fame }
+		subtract = {
+			value = te_history_month_index
+			subtract = var:te_lum_fame
+			multiply = te_lum_fame_lost
+			divide = te_lum_fame_months
+			min = 0
+		}
+	}
+	min = te_lum_fame_old
+	multiply = te_lum_pio_times
+}
+te_lum_fame_lost = {
+	value = te_lum_fame_new
+	subtract = te_lum_fame_old
+}
+te_lum_pio_times = {
+	value = 1
+	if = {
+		limit = { has_variable = te_lum_first }
+		value = 2
+	}
+	if = {
+		limit = { var:te_lum_state ?= 3 }
+		divide = 2
+	}
+}
+# An astronaut's, in percent of Space Race progress (character scope).
+te_lum_astro_now = {
+	value = 3
+	multiply = te_lum_pio_times
+}
+# Whoever's fame is from this month or before has lost half of it.
+te_lum_fame_half_since = {
+	value = te_history_month_index
+	subtract = te_lum_fame_half
+}
+# The next attempt's price: two university levels.
+te_lum_horizon_cost = {
+	value = te_lum_chair_cost
+	multiply = 2
+}
+# How many deeds are open to a country now (te_lum_deed_* triggers), and 1 when
+# the overview shows the row.
+te_lum_deeds = {
+	value = 0
+	if = {
+		limit = { te_lum_deed_away = yes }
+		add = 1
+	}
+	if = {
+		limit = { te_lum_deed_antarctica = yes }
+		add = 1
+	}
+	if = {
+		limit = { te_lum_deed_nile = yes }
+		add = 1
+	}
+	if = {
+		limit = { te_lum_deed_congo = yes }
+		add = 1
+	}
+	if = {
+		limit = { te_lum_deed_niger = yes }
+		add = 1
+	}
+	if = {
+		limit = { te_lum_deed_west = yes }
+		add = 1
+	}
+	if = {
+		limit = { te_lum_deed_tibet = yes }
+		add = 1
+	}
+	if = {
+		limit = { te_lum_deed_flight = yes }
+		add = 1
+	}
+	if = {
+		limit = { te_lum_deed_aviator = yes }
+		add = 1
+	}
+	if = {
+		limit = { has_variable = sr_active_orbital }
+		add = 1
+	}
+	if = {
+		limit = { has_variable = sr_active_moon_landing }
+		add = 1
+	}
+	if = {
+		limit = { has_variable = sr_active_mars_landing }
+		add = 1
+	}
+}
+te_lum_pio_shown = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				te_lum_n_pio_value > 0
+				te_lum_deeds > 0
 			}
 		}
 		value = 1
@@ -439,6 +656,10 @@ te_lum_same_kind = {
 		value = te_lum_n_star_value
 	}
 	if = {
+		limit = { scope:te_lum_c = { has_role = character_role_te_pioneer } }
+		value = te_lum_n_pio_value
+	}
+	if = {
 		limit = { scope:te_lum_c.owner = this }
 		subtract = 1
 	}
@@ -447,7 +668,7 @@ te_lum_same_kind = {
 
 # The pull of the field: up to 20 for the world's most university or arts
 # academy levels, 25% less for each of their kind already here. A star's is
-# te_lum_star_scale and the fit instead, up to 30.
+# te_lum_star_scale and the fit instead, up to 30. A pioneer has none.
 te_lum_t_field = {
 	value = 0
 	if = {
@@ -694,11 +915,16 @@ te_lum_t_peace = {
 	}
 }
 
+# Home. A pioneer's counts double: the deed belongs to the country that paid.
 te_lum_t_ties = {
 	value = 0
 	if = {
 		limit = { scope:te_lum_c.owner = this }
 		value = 20
+		if = {
+			limit = { scope:te_lum_c = { has_role = character_role_te_pioneer } }
+			multiply = 2
+		}
 	}
 }
 
@@ -879,8 +1105,13 @@ te_lum_fix_room = {
 		subtract = owner.var:te_lum_f_film
 	}
 	else_if = {
-		# No building makes a singer's field or an athlete's.
-		limit = { has_role = character_role_te_star }
+		# No building makes a singer's field or an athlete's, or any pioneer's.
+		limit = {
+			OR = {
+				has_role = character_role_te_star
+				has_role = character_role_te_pioneer
+			}
+		}
 		value = 0
 	}
 	min = 0

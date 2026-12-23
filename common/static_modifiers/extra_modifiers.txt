@@ -9209,3 +9209,14 @@ te_lum_stars = {
 	country_mass_migration_attraction_mult = 0.03
 	country_cultural_pull_mult = 0.03
 }
+
+# Per point of the pioneers' fame, which fades (te_lum_fame_now).
+te_lum_pioneers = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_prestige_mult = 0.01
+}
+
+te_lum_astronauts = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_space_race_progress_mult = 0.03
+}

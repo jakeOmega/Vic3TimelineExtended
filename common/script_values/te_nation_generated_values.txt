@@ -491,6 +491,14 @@ te_nation_src_luminaries_count = {
 		add = 1
 	}
 	if = {
+		limit = { has_modifier = te_lum_astronauts }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_lum_pioneers }
+		add = 1
+	}
+	if = {
 		limit = { has_modifier = te_lum_scientists }
 		add = 1
 	}
@@ -4326,6 +4334,10 @@ te_nation_types_science_and_space_count = {
 		add = 1
 	}
 	if = {
+		limit = { has_modifier = te_lum_astronauts }
+		add = 1
+	}
+	if = {
 		limit = { has_modifier = te_lum_scientists }
 		add = 1
 	}
@@ -4692,6 +4704,10 @@ te_nation_group_space_and_seabed_count = {
 		add = 1
 	}
 	if = {
+		limit = { has_modifier = te_lum_astronauts }
+		add = 1
+	}
+	if = {
 		limit = { has_modifier = te_orbital_debris }
 		add = 1
 	}
@@ -4700,6 +4716,10 @@ te_nation_group_space_and_seabed_count = {
 # Used by: the country_space_race_progress_mult row
 te_nation_type_country_space_race_progress_mult_count = {
 	value = 0
+	if = {
+		limit = { has_modifier = te_lum_astronauts }
+		add = 1
+	}
 	if = {
 		limit = { has_modifier = te_orbital_debris }
 		add = 1
@@ -4956,6 +4976,10 @@ te_nation_types_international_count = {
 		add = 1
 	}
 	if = {
+		limit = { has_modifier = te_lum_pioneers }
+		add = 1
+	}
+	if = {
 		limit = { has_modifier = te_lum_stars }
 		add = 1
 	}
@@ -5161,6 +5185,10 @@ te_nation_group_standing_count = {
 		add = 1
 	}
 	if = {
+		limit = { has_modifier = te_lum_pioneers }
+		add = 1
+	}
+	if = {
 		limit = { has_modifier = te_lum_stars }
 		add = 1
 	}
@@ -5340,6 +5368,10 @@ te_nation_type_country_prestige_mult_count = {
 	}
 	if = {
 		limit = { has_modifier = te_debris_cleaner_prestige }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_lum_pioneers }
 		add = 1
 	}
 	if = {

@@ -19,3 +19,6 @@ The Nation tab's Luminaries section, the World window (`gui/te_luminaries.gui`) 
 | Bids open | a sealed envelope and a trophy | the alert for open bids | `gfx/interface/icons/luminaries_icons/bids_open.dds` |
 
 **Stars** draw the matching specialty icon of Cultural Hegemony (`ch_icons/specialty_cinema.dds`, `specialty_music.dds`, `specialty_sport.dds`), and the Stars cell and the role the cinema one.
+
+**Pioneers** draw the base game's Explorer trait icon (explorers, the role and the Pioneers cell), its aeroplanes good (aviators) and Cultural Hegemony's
+`specialty_space.dds` (astronauts), until icons of their own join a render.
