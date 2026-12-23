@@ -25,5 +25,9 @@ None of it gates a merge. Read `debug.log`, and search it for `te_lum`.
    gone from the character, and the count in the section falls by one. A log line naming `te_lum_retire` or `te_lum_job`
    means it did not end cleanly.
 6. An AI country with a star on tour (`te_lum_stand_tour`) loses the modifier within a month of the peace.
-7. A public stand: `event te_lum_stand_events.4` can't run from the console without its scopes, so wait for one. An exiled
+7. An AI's expedition that succeeds makes its leader an explorer within two months of the end (`te_lum_exp_c`; the
+   AI's is a simulation of a year, with the leader stored on the character alone), and one that fails makes nobody.
+8. An astronaut appears when an AI country completes Orbital Flight, and `te_lum_astronauts` is on it from the next
+   month.
+9. A public stand: `event te_lum_stand_events.4` can't run from the console without its scopes, so wait for one. An exiled
    author lives in the new country the same month, and the movement holds its modifier.

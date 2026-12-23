@@ -18,4 +18,7 @@ The Nation tab's Luminaries section, the World window (`gui/te_luminaries.gui`) 
 
 **Stars** draw the matching specialty icon of Cultural Hegemony (`ch_icons/specialty_cinema.dds`, `specialty_music.dds`, `specialty_sport.dds`), and the Stars cell and the role the cinema one.
 
+**Pioneers** draw the base game's Explorer trait icon (explorers, the role and the Pioneers cell), its aeroplanes good (aviators) and Cultural Hegemony's
+`specialty_space.dds` (astronauts), until icons of their own join a render.
+
 **Placeholders.** Two wait for the next render, whose subjects are in `icon_prompts.py`: the World's Fair (`gfx/interface/icons/ch_icons/specialty_industry.dds`, to be `fair.dds`) and the World Cup (`gfx/interface/icons/ch_icons/specialty_sport.dds`, to be `cup.dds`).

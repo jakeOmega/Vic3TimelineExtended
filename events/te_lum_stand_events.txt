@@ -5,7 +5,7 @@
 # .1  a scientist against the bomb       .2  a scientist for it
 # .3  a scientist with an ugly cause     .4  a banned author and a movement
 # .5  a star would tour the front        .6  a star refuses the draft
-# .7  an athlete won't play for the hosts
+# .7  an athlete won't play for the hosts   .8  a pioneer's next attempt
 # All are fired by te_lum_stand (common/scripted_effects/te_lum_effects.txt) for
 # the country they live in. scope:te_lum_c is the luminary.
 # ============================================================================
@@ -448,6 +448,93 @@ te_lum_stand_events.7 = {
 				trigger = { has_law = law_type:law_ethnostate }
 				add = 2
 			}
+		}
+	}
+}
+
+# A pioneer whose fame is fading asks for the next attempt.
+te_lum_stand_events.8 = {
+	# REVIEWED 2026-12-23 (system_ungated): te_lum_stand_horizon, which fires it, lets an astronaut ask only under sr_space_race_on
+	type = country_event
+	placement = root
+
+	title = te_lum_stand_events.8.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_lum_stand_events.8.d_fly
+				trigger = { scope:te_lum_c ?= { var:te_lum_job ?= 32 } }
+			}
+			triggered_desc = {
+				desc = te_lum_stand_events.8.d_space
+				trigger = { scope:te_lum_c ?= { var:te_lum_job ?= 33 } }
+			}
+			triggered_desc = {
+				desc = te_lum_stand_events.8.d
+			}
+		}
+	}
+	flavor = te_lum_stand_events.8.f
+
+	event_image = {
+		trigger = { scope:te_lum_c ?= { var:te_lum_job ?= 33 } }
+		texture = "gfx/event_pictures/astronaut_candidate_training.dds"
+	}
+	event_image = {
+		trigger = { scope:te_lum_c ?= { var:te_lum_job ?= 32 } }
+		video = "unspecific_airplane"
+	}
+	event_image = {
+		trigger = {
+			NOR = {
+				scope:te_lum_c ?= { var:te_lum_job ?= 32 }
+				scope:te_lum_c ?= { var:te_lum_job ?= 33 }
+			}
+		}
+		texture = "gfx/event_pictures/expedition_explorer.dds"
+	}
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	option = {
+		name = te_lum_stand_events.8.a
+		add_treasury = {
+			value = te_lum_horizon_cost
+			multiply = -1
+		}
+		custom_tooltip = {
+			text = te_lum_stand_fame_tt
+			scope:te_lum_c ?= {
+				if = {
+					limit = { is_character_alive = yes }
+					set_variable = { name = te_lum_fame value = te_history_month_index }
+				}
+			}
+		}
+		if = {
+			limit = { scope:te_lum_c ?= { var:te_lum_job ?= 33 } }
+			add_modifier = { name = te_lum_stand_mission years = 5 }
+		}
+		ai_chance = {
+			base = 0
+			modifier = {
+				trigger = {
+					in_default = no
+					scaled_gold_reserves >= 0.3
+				}
+				add = 3
+			}
+		}
+	}
+
+	option = {
+		# REVIEWED 2026-12-23 (no_effect_option): declining is the choice; the tooltip says nothing changes
+		name = te_lum_stand_events.8.b
+		default_option = yes
+		custom_tooltip = te_lum_stand_thanks_tt
+		ai_chance = {
+			base = 1
 		}
 	}
 }

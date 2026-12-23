@@ -438,10 +438,10 @@ the cost, and stops once it loses first place or goes into default.
 
 ## Luminaries
 
-Luminaries are named scientists, artists and stars. Each scientist who lives in
+Luminaries are named scientists, artists, stars and pioneers. Each scientist who lives in
 your country gives +5% Technology Research Speed, and each artist +5% throughput
 for arts buildings. Each star gives +3% Mass Migration Attraction and +3%
-Cultural Pull. The Luminaries section of the Nation tab, in the Timeline
+Cultural Pull. A pioneer gives +5% prestige, which fades to +1% over ten years. The Luminaries section of the Nation tab, in the Timeline
 Extended window, lists yours.
 
 A new game starts with 25 real people of 1836, among them Michael Faraday, Frédéric
@@ -457,6 +457,14 @@ live well, and more often still if Cinema, Music or Sport is among your
 specialties. They are counted apart from scientists and artists. An athlete
 retires after ten years, and while one lives with you, your bids for the Olympic
 Games and the World Cup weigh 10% more.
+
+Pioneers are made by great deeds. The leader of an expedition that succeeds
+becomes an explorer. The first country to fly gets an aviator, and more appear in
+countries between Military Aviation and Rocketry. Completing Orbital Flight, the
+Moon Landing or the Mars Landing brings an astronaut, who also gives +3% Space
+Race progress for life; the first country's counts double. The section lists the
+deeds open to you. Pioneers rarely leave, because their ties to home count
+double.
 
 A luminary compares your country's appeal with every other's. Strength in their
 field, high living standards and a shared language draw them. Weak acceptance of
@@ -479,7 +487,8 @@ Now and then one speaks up in public. Pacifist and humanitarian scientists
 petition against a nuclear program, jingoists press for one, some lend their name
 to an ugly movement, and a banned writer may be read abroad. In wartime a star may offer to tour the
 front or refuse the draft, and an athlete may refuse to compete when you host the
-Games or the Cup and discriminate against their people. How you answer moves
+Games or the Cup and discriminate against their people. A pioneer whose fame has half faded asks you
+to pay for another attempt, which makes them famous again. How you answer moves
 the program, the movement or the war, and changes how much the luminary wants to stay.
 
 ## The Covert Warfare journal entry
