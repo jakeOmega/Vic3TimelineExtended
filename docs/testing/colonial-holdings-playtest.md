@@ -260,3 +260,12 @@ own entry runs. Setup: an overlord with a Colony or Protectorate subject that ho
 |---|---|---|
 | **The AI empires' shape.** An observer run, or the next play-test saves, 1930 to 1990: the release dates of the countries an empire frees (the evidence report's A4 reading: `recently_decolonized` days left). | No empire frees more than three countries on one day; Britain's and France's territories go over three or four decades; a collapse frees two or three; a country whose entry holds only subjects doesn't collapse. | One day with many: a stage of `decol_planned_step` forming several (a region), or a path this didn't touch (the Captains' Revolt's step-aside, `.75.a`). Faster than the model: the lockout's declarations, `decol_lockout_declaration_days`. |
 
+## The AI's monthly review and one renewed bonus (2026-12-23)
+
+`decolonization.md`: an AI overlord frees a subject at 75 or more liberty desire, and a liberal one raises a colony at 50 or more to a dominion.
+
+### Checks
+
+| Check | Expect | If it fails |
+|---|---|---|
+| **The AI's review.** In an observer run's log, read the `TE_INFO decol_ai_review` lines. | One country frees or raises one subject at a time, at least six months apart, and none during its own civil war. | Many in one month: `decol_ai_review_wait_start` isn't holding. None at all by 1950: read the liberty desire of the AI empires' subjects first, then `decol_ai_may_devolve`. |

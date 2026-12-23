@@ -2045,6 +2045,44 @@ nd_crisis_talks_open = {
 	}
 }
 
+# Owner scope, scope:nd_target saved, stage 2 or later: the target's pressure
+# event (nuclear_crisis.5) is due. Every six weeks for an AI. A player gets the
+# first on the same clock, and one more as soon as the crisis has turned Acute
+# since (nd_crisis_pressed_stage, the stage it was last pressed at).
+nd_crisis_press_due = {
+	trigger_if = {
+		limit = {
+			scope:nd_target = { is_player = yes }
+			has_variable = nd_crisis_pressed_stage
+		}
+		var:nd_crisis_stage > var:nd_crisis_pressed_stage
+	}
+	trigger_else = {
+		var:nd_crisis_pressure_weeks >= nd_crisis_pressure_interval_weeks
+	}
+}
+
+# Either party: the target is a player pressed at stage $STAGE$ or later, so no
+# press follows on the six-week clock. Read by the panel and the refusal's line.
+nd_crisis_player_pressed_at = {
+	OR = {
+		AND = {
+			nd_is_crisis_owner = yes
+			has_variable = nd_crisis_pressed_stage
+			var:nd_crisis_pressed_stage >= $STAGE$
+			var:nd_crisis_opponent ?= { is_player = yes }
+		}
+		AND = {
+			nd_is_crisis_target = yes
+			is_player = yes
+			var:nd_crisis_opponent ?= {
+				has_variable = nd_crisis_pressed_stage
+				var:nd_crisis_pressed_stage >= $STAGE$
+			}
+		}
+	}
+}
+
 # Either party: talks are open (the pressure events are paused).
 nd_crisis_talks_open_either = {
 	OR = {

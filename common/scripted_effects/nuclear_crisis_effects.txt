@@ -14,7 +14,8 @@
 #                nd_crisis_danger, nd_crisis_counter, nd_crisis_talks
 #                (1 while a proposal awaits an answer), nd_crisis_talks_weeks
 #                (talks an exercise notice opened, counting down),
-#                nd_crisis_pressure_weeks, nd_crisis_backed (the target's
+#                nd_crisis_pressure_weeks, nd_crisis_pressed_stage (the
+#                stage a player target was last pressed at), nd_crisis_backed (the target's
 #                guarantor stands with it), nd_crisis_abandoned (it declined)
 #   target only: nd_yield_pressure (written weekly by the tick)
 #   after close: nd_crisis_last_outcome, nd_crisis_last_opponent,
@@ -1266,13 +1267,20 @@ nd_crisis_weekly_tick = {
 			nd_crisis_send_event = { WHO = scope:nd_issuer EVENT = nuclear_crisis.4 }
 		}
 		# ---- pressure on the target -------------------------------------------
+		# An AI every six weeks: the event is where it weighs conceding. A player
+		# twice at most, when the pressing starts and when the crisis turns Acute
+		# (nd_crisis_press_due; owner, 2026-12-23): the panel has the same moves.
 		else_if = {
 			limit = {
 				var:nd_crisis_stage >= 2
 				nd_crisis_talks_open = no
-				var:nd_crisis_pressure_weeks >= nd_crisis_pressure_interval_weeks
+				nd_crisis_press_due = yes
 			}
 			set_variable = { name = nd_crisis_pressure_weeks value = 0 }
+			if = {
+				limit = { scope:nd_target = { is_player = yes } }
+				set_variable = { name = nd_crisis_pressed_stage value = var:nd_crisis_stage }
+			}
 			nd_crisis_send_event = { WHO = scope:nd_target EVENT = nuclear_crisis.5 }
 		}
 	}
@@ -1507,6 +1515,10 @@ nd_crisis_clear_vars = {
 	if = {
 		limit = { has_variable = nd_crisis_pressure_weeks }
 		remove_variable = nd_crisis_pressure_weeks
+	}
+	if = {
+		limit = { has_variable = nd_crisis_pressed_stage }
+		remove_variable = nd_crisis_pressed_stage
 	}
 	if = {
 		limit = { has_variable = nd_crisis_backed }
@@ -3142,6 +3154,14 @@ nd_crisis_act_refuse_trade = {
 # opened included, and the pressure resumes.
 nd_crisis_talks_refused = {
 	if = {
+		limit = { nd_crisis_player_pressed_at = { STAGE = 3 } }
+		custom_tooltip = nd_tt_refuse_talks_no_more
+	}
+	else_if = {
+		limit = { nd_crisis_player_pressed_at = { STAGE = 2 } }
+		custom_tooltip = nd_tt_refuse_talks_acute
+	}
+	else_if = {
 		limit = { nd_crisis_stage_at_least = { STAGE = 2 } }
 		custom_tooltip = nd_tt_refuse_talks_resume
 	}
@@ -3532,7 +3552,13 @@ nd_crisis_option = {
 nd_crisis_act_stand_firm = {
 	nd_log_context = yes
 	debug_log = "TE_NUCLEAR: type=action; action=crisis_stand_firm; date=[TimeKeeper.GetCurrentDate.GetString]; country=[THIS.GetCountry.GetNameNoFormatting]; crisis=[SCOPE.ScriptValue('nd_log_crisis_id')|0]; exchange=[SCOPE.ScriptValue('nd_log_exchange_id')|0]"
-	custom_tooltip = nd_tt_act_stand_firm
+	if = {
+		limit = { nd_crisis_stage_at_least = { STAGE = 3 } }
+		custom_tooltip = nd_tt_act_stand_firm_acute
+	}
+	else = {
+		custom_tooltip = nd_tt_act_stand_firm
+	}
 }
 
 # Issuer scope, when a play turned into a war despite a public ultimatum: fight

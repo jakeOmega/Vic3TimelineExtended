@@ -430,10 +430,9 @@ class EarthTest(unittest.TestCase):
         w.fleet("B", 1, "earth", war=100)
         w.battle("earth")
         self.assertEqual([t for t, e in w.events], ["B"])
-        self.assertIn("sr_battery_notice_pending", w.world["B"])
-        # One report a tick either way; a battle elsewhere this tick may take it over.
-        self.assertIn("sr_battle_notice_pending", w.world["B"])
-        self.assertIn("sr_battle_notice_batteries", w.world["B"])
+        self.assertIn("sr_battle_report_wait", w.world["B"])
+        w.battle("earth")
+        self.assertEqual([t for t, e in w.events], ["B"])
 
 
 class AiTest(unittest.TestCase):
@@ -582,7 +581,30 @@ class ReviewFixesTest(unittest.TestCase):
         w.battle("mars")
         self.assertEqual([t for t, e in w.events], ["B"])
         self.assertEqual(w.var("B", "sr_battle_loc"), CODE["mars"])
-        self.assertNotIn("sr_battle_notice_batteries", w.world["B"])
+        self.assertEqual(w.var("B", "sr_battle_count"), 2)
+
+    def test_the_figures_add_up_until_the_report_opens(self):
+        w = _two(players=["A"])
+        w.fleet("A", 1, "mars", war=100)
+        w.fleet("B", 1, "mars", war=100)
+        w.battle("mars")
+        first = w.var("A", "sr_battle_lost")
+        self.assertEqual(w.events[0][1]["days"], "1")
+        # The report opens: it takes the sums, and the next one waits a month.
+        for name in [k for k in w.world["A"] if k.startswith("sr_battle_") and k != "sr_battle_report_wait"]:
+            del w.world["A"][name]
+        w.fleet("A", 2, "venus", war=100)
+        w.fleet("B", 2, "venus", war=100)
+        w.battle("venus")
+        self.assertEqual([e["days"] for _, e in w.events], ["1", "30"])
+        second = w.var("A", "sr_battle_lost")
+        w.fleet("A", 3, "earth", war=100)
+        w.fleet("B", 3, "earth", war=100)
+        w.battle("earth")
+        self.assertEqual(len(w.events), 2)
+        self.assertGreater(first, 0)
+        self.assertEqual(w.var("A", "sr_battle_lost"), 2 * second)
+        self.assertEqual(w.var("A", "sr_battle_count"), 2)
 
     def test_an_avoid_fleet_lands_on_station(self):
         from test_space_fleets import _block, _strip
@@ -1191,10 +1213,11 @@ class WiringTest(unittest.TestCase):
                            ("sr_battery_tick_share", "0.25"), ("sr_fl_ai_engage_margin", "1")):
             self.assertRegex(values, rf"(?m)^{name} = \{{ value = {re.escape(want)} \}}")
 
-    def test_the_report_is_once_a_tick(self):
+    def test_the_report_is_once_a_month(self):
         record = self.block(self.combat, "sr_bt_record")
-        self.assertIn("set_variable = { name = sr_battle_notice_pending value = yes days = 6 }", record)
-        self.assertIn("set_variable = { name = sr_battery_notice_pending value = yes days = 25 }", record)
+        self.assertIn("set_variable = { name = sr_battle_report_wait value = yes days = 31 }", record)
+        self.assertIn("set_variable = { name = sr_battle_report_wait value = yes days = 60 }", record)
+        self.assertIn("trigger_event = { id = space_race_events.101 days = 30 }", record)
         self.assertIn("trigger_event = { id = space_race_events.101 days = 1 }", record)
 
 

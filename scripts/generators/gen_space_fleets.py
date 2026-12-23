@@ -3486,7 +3486,7 @@ def render_custom_loc() -> str:
            "# its target world and its drive, by name; the notices' locations (a country",
            "# variable holding a code); each branch has_variable-guarded.",
            ""]
-    for name, variable in (("sr_fl_alert_loc_name", "sr_fl_alert_loc"), ("sr_battle_loc_name", "sr_battle_loc"),
+    for name, variable in (("sr_fl_alert_loc_name", "sr_fl_alert_loc"), ("sr_battle_loc_name", "sr_br_loc"),
                            ("sr_icpt_alert_loc_name", "sr_icpt_alert_loc"), ("sr_cf_notice_loc_name", "sr_cf_notice_loc")):
         out += [f"{name} = {{", "\ttype = country", "\trandom_valid = no", ""]
         for lc in LOCATIONS:

@@ -58,7 +58,8 @@ The bar's level sets a phase, applied as a modifier on the journal entry:
 | Suppression / Crackdown | −0.6 | +5% Authority, +10% turmoil penalties |
 | Segregationist Consolidation | −0.9 | +10% Authority, +30% radicals from political movements, −10 acceptance, −25% enactment speed for Multicultural |
 
-Acceptance figures apply to pops outside their homeland.
+Acceptance figures apply to every people that isn't yours, in its homeland or
+outside it.
 
 ### Civil rights event list
 
@@ -74,7 +75,7 @@ mark:
 
 Equal on Paper comes to a country whose laws no longer discriminate, where the
 movement now demands that they be enforced. Sending in inspectors and
-prosecutors gives +5 acceptance outside homelands, fading over five years, and
+prosecutors gives +5 acceptance, in and outside homelands, fading over five years, and
 loyalists among discriminated pops; it pleases the Intelligentsia and angers the
 Devout, Rural Folk and Armed Forces. Leaving it to the courts brings fewer
 loyalists and a milder, shorter version of the same reaction. Refusing pleases

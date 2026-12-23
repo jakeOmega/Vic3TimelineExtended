@@ -39,5 +39,30 @@ class HomelandAcceptanceTest(unittest.TestCase):
         self.assertEqual(_homeland_points(), EXPECTED)
 
 
+NOT_HOME = "country_acceptance_not_homeland_add"
+# The Colonial Empire's own modifiers keep the line for pops away from home alone.
+COLONIAL = {"imperial_federation_modifier", "mandate_system_modifier", "colonial_empire_stable_modifier",
+            "commonwealth_path_modifier", "quiet_assimilation_path_modifier", "colonial_empire_solidified_modifier",
+            "colonial_integration_progress_modifier"}
+
+
+class CivilRightsReachNativesTest(unittest.TestCase):
+    """The civil rights movement's gains and losses reach peoples at home at the same figure (owner, 2026-12-23)."""
+
+    def test_both_lines_match(self):
+        parser = ParadoxFileParser()
+        parser.parse_file(os.path.join(ROOT, "common", "static_modifiers", "extra_modifiers.txt"), apply_directives=False)
+        seen = 0
+        for name, (_, body) in parser.data.items():
+            if NOT_HOME not in body:
+                continue
+            if name in COLONIAL:
+                self.assertNotIn(KEY, body, name)
+            else:
+                self.assertEqual(body.get(KEY, (None, None))[1], body[NOT_HOME][1], name)
+                seen += 1
+        self.assertEqual(seen, 20)
+
+
 if __name__ == "__main__":
     unittest.main()

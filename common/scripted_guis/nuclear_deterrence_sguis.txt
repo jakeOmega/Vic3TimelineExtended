@@ -887,6 +887,14 @@ nd_crisis_next_pressure_sgui = {
 			limit = { nd_crisis_talks_open_either = yes }
 			custom_tooltip_no_bullet = nd_next_pressure_paused
 		}
+		else_if = {
+			limit = { nd_crisis_player_pressed_at = { STAGE = 3 } }
+			custom_tooltip_no_bullet = nd_next_pressure_over
+		}
+		else_if = {
+			limit = { nd_crisis_player_pressed_at = { STAGE = 2 } }
+			custom_tooltip_no_bullet = nd_next_pressure_acute
+		}
 		else = {
 			custom_tooltip_no_bullet = nd_next_pressure_weeks
 		}

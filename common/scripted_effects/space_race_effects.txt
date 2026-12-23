@@ -278,7 +278,13 @@ sr_lose_progress_months = {
 # Scope: Country that achieved the milestone
 # $MILESTONE$ = suborbital, orbital, moon_landing, probe, moon_base, mars_landing, interstellar_probe
 #
-# Each receiver gets one entry per completion on a per-milestone LIST
+# A country with a stake (sr_milestone_notice_is_popup: the world first, a rival,
+# a neighbor, our bloc, or our own program at that milestone) gets the popup;
+# every other gets a notification at once, sr_milestone_<m>_abroad_notice
+# (owner, 2026-12-23; seven milestones by every follower came to 70 to 140
+# popups a race).
+#
+# Each popup's receiver gets one entry per completion on a per-milestone LIST
 # (sr_notify_achievers_<m>, holding the achiever's capital — the capital chain is
 # save-reload safe for loc display) and one queued space_race_events.20. Each
 # popup takes exactly one entry, so two completions inside the 14-day delay —
@@ -296,8 +302,14 @@ sr_notify_milestone_achievement = {
 				NOT = { THIS = scope:sr_achiever }
 				is_country_type = recognized
 			}
-			add_to_variable_list = { name = sr_notify_achievers_$MILESTONE$ target = scope:sr_achiever.capital }
-			trigger_event = { id = space_race_events.20 days = 14 }
+			if = {
+				limit = { sr_milestone_notice_is_popup = { MILESTONE = $MILESTONE$ } }
+				add_to_variable_list = { name = sr_notify_achievers_$MILESTONE$ target = scope:sr_achiever.capital }
+				trigger_event = { id = space_race_events.20 days = 14 }
+			}
+			else = {
+				post_notification = sr_milestone_$MILESTONE$_abroad_notice
+			}
 		}
 	}
 }

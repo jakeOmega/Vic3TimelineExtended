@@ -473,9 +473,12 @@ method or building the milestone needs does, and its progress is lost.
 
 ## First-to-finish rewards
 
-When a milestone completes, its event plays and every other recognized country
-gets a notice two weeks later, from which it can push every milestone it has
-under way by a month of progress or congratulate you for better relations. The finisher keeps a permanent
+When a milestone completes, its event plays. Two weeks later, other recognized
+countries get an event if it was a world first, or if they are the finisher's
+rival, neighbor or power bloc partner, or are running that milestone themselves.
+From it they can push every milestone they have under way by a month of progress,
+or congratulate the finisher for better relations. All others get only a
+notification. The finisher keeps a permanent
 reward. The first country to finish a milestone gets the larger version; anyone
 who finishes it later gets the smaller one. The milestone's entry lists both
 endings, first and later, each with its reward.
@@ -1950,8 +1953,8 @@ free one, or yours under an enemy's occupation), and only Station and Close in
 can be chosen. A fleet closing in there takes the colony's Defenses' fire, and
 no longer guards your own lunar colonies, which can't be seized or destroyed
 while a fleet of yours or your Orbital Battlestation is stationed at Earth. A
-battle at Earth adds to orbital debris. A battle report comes after each battle,
-at most one a week, and the war support breakdown shows Battles in space.
+battle at Earth adds to orbital debris. A battle report comes after your first
+battle, then at most once a month, adding up what was fought since the last, and the war support breakdown shows Battles in space.
 
 ### Blockade, seizure and destruction
 
