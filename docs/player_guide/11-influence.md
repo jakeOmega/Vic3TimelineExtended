@@ -443,6 +443,9 @@ country gives +5% Technology Research Speed, and each artist +5% throughput for
 arts buildings. The Luminaries section of the Nation tab, in the Timeline
 Extended window, lists yours.
 
+A new game starts with 25 real people of 1836, among them Michael Faraday, Frédéric
+Chopin and Katsushika Hokusai. Later ones are invented.
+
 They appear more often in a country with many literate people. Universities bring
 scientists; arts academies and free speech bring artists. Each one you already
 have lowers the chance of the next by 25%.
