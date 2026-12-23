@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import re
 import sys
+from collections import Counter
 from functools import cache
 from pathlib import Path
 
@@ -143,6 +144,10 @@ def specialty_problems(row: dict[str, str]) -> list[str]:
 
 def monument_problems() -> list[str]:
     found = []
+    standing = [row for row in monuments() if row["place"] == "stands" and row["tag"]]
+    beside = Counter((row["state"], row["tag"]) for row in standing)
+    found += [f"{row['key']}: starts as heritage, so no other monument may stand in {row['state']}" for row in standing
+              if heritage(row) and beside[row["state"], row["tag"]] > 1]
     rows = {r["key"]: r for r in table("monuments")}
     gone = {t["landmark"] for t in table("trophies")}
     for key in sites():
@@ -297,10 +302,10 @@ def monument_lines() -> list[str]:
         if row["place"] != "stands":
             continue
         where = f"KEY = {row['key']} STATE = STATE_{row['state']} TAG = {row['tag']}"
+        if heritage(row):  # first, because the seeding's own refresh would already open a contest
+            lines.append(f"\tte_late_start_landmark_heritage = {{ STATE = STATE_{row['state']} TAG = {row['tag']} }}")
         lines.append(f"\tgm_seed_landmark = {{ {where} DEDICATION = {row['dedication']} FORM = {row['form']} "
                      f"LEVEL = {row['level']} BUILT = {row['built']} }}")
-        if heritage(row):
-            lines.append(f"\tte_late_start_landmark_heritage = {{ {where} }}")
     lines += ["}", "", "# No scope. What stood in another country's capital or museum in January 1946.", "te_late_start_trophies = {"]
     for row in table("trophies"):
         facts = trophy_facts()[row["landmark"]]
