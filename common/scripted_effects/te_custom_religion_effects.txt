@@ -803,7 +803,10 @@ te_cr_count_followers = {
 # inherits the variables but no modifiers.
 te_cr_refresh_standing = {
 	if = {
-		limit = { te_cr_founder_reigns = yes }
+		limit = {
+			te_cr_founder_reigns = yes
+			te_cr_supremacy_stands = no
+		}
 		if = {
 			limit = { NOT = { has_modifier = te_cr_revelation } }
 			add_modifier = { name = te_cr_revelation }
@@ -814,7 +817,21 @@ te_cr_refresh_standing = {
 		remove_modifier = te_cr_revelation
 	}
 	if = {
-		limit = { te_cr_stands_settled = { RESULT = 1 } }
+		limit = { te_cr_supremacy_stands = yes }
+		if = {
+			limit = { NOT = { has_modifier = te_cr_royal_supremacy } }
+			add_modifier = { name = te_cr_royal_supremacy }
+		}
+	}
+	else_if = {
+		limit = { has_modifier = te_cr_royal_supremacy }
+		remove_modifier = te_cr_royal_supremacy
+	}
+	if = {
+		limit = {
+			te_cr_stands_settled = { RESULT = 1 }
+			te_cr_on_hallowed_ground = no
+		}
 		if = {
 			limit = { NOT = { has_modifier = te_cr_national_church } }
 			add_modifier = { name = te_cr_national_church }
@@ -823,6 +840,20 @@ te_cr_refresh_standing = {
 	else_if = {
 		limit = { has_modifier = te_cr_national_church }
 		remove_modifier = te_cr_national_church
+	}
+	if = {
+		limit = {
+			te_cr_stands_settled = { RESULT = 1 }
+			te_cr_on_hallowed_ground = yes
+		}
+		if = {
+			limit = { NOT = { has_modifier = te_cr_hallowed_ground } }
+			add_modifier = { name = te_cr_hallowed_ground }
+		}
+	}
+	else_if = {
+		limit = { has_modifier = te_cr_hallowed_ground }
+		remove_modifier = te_cr_hallowed_ground
 	}
 	if = {
 		limit = { te_cr_stands_settled = { RESULT = 2 } }

@@ -139,6 +139,20 @@ te_cr_national_church = {
 	country_authority_mult = 0.1
 }
 
+# In te_cr_revelation's place (te_cr_supremacy_stands): less, but an heir keeps it.
+te_cr_royal_supremacy = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_authority_mult = 0.08
+}
+
+# In te_cr_national_church's place (te_cr_on_hallowed_ground).
+te_cr_hallowed_ground = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_prestige_mult = 0.12
+	country_authority_mult = 0.05
+	country_cultural_pull_mult = 0.1
+}
+
 te_cr_plural_settlement = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
 	country_prestige_mult = 0.05

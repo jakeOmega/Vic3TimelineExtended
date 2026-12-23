@@ -2593,6 +2593,28 @@ extra_law_events.25 = {
 		}
 	}
 
+	option = { # Give the language a script of its own
+		name = extra_law_events.25.script
+		trigger = {
+			te_langreform_national_script_open = yes
+		}
+		active_law:lawgroup_language_policy = {
+			add_amendment = { type = amendment_langreform_national_script sponsor = ROOT.ig:ig_intelligentsia cooldown = 0 }
+		}
+		add_loyalists = {
+			value = small_radicals
+			strata = lower
+		}
+		add_radicals = {
+			value = small_radicals
+			pop_type = clergymen
+		}
+		custom_tooltip = {
+			text = language_reform_reeducation_tooltip
+			trigger_event = { id = extra_law_events.35 }
+		}
+	}
+
 	option = { # Simplify and standardize the existing language
 		name = extra_law_events.25.c
 		active_law:lawgroup_language_policy = {
