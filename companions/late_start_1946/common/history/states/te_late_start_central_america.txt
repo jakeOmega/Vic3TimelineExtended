@@ -27,6 +27,7 @@ STATES = {
 			owned_provinces = { x3C64D6 x9A0C09 x964591 x90EF40 xFA595E xE521E1 x52914C x907040 xC77E76 x5C25CB x55B06A xC27057 xE2A108 xD08FCB x63D186 xEF5C1F x0E5459 x98E7D7 x3D20D1 x10EF40 x600AC6 x907080 x528F3B }
 		}
 		add_homeland = cu:central_american
+		add_claim = c:NIC
 	}
 	s:STATE_NICARAGUA = {
 		create_state = {
@@ -55,6 +56,7 @@ STATES = {
 		}
 		add_homeland = cu:central_american
 		add_homeland = cu:afro_caribeno
+		add_claim = c:PNM
 	}
 	s:STATE_HAITI = {
 		create_state = {

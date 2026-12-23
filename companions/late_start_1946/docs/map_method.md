@@ -14,7 +14,8 @@ The rules for the owner, claim, country and subject tables in `data/`. Jake appr
    Tripolitania. Where the towns were run by a government on the map while foreign troops stood there, the land is that
    government's: Austria and Hungary stay whole, and Soviet-occupied Manchuria is split between the two Chinas.
    A local government that foreign troops shielded still counts under rule 2, such as Tabriz and Mahabad in Iran.
-4. **A province is never cut.** It goes to whoever held its main town, or the larger part if it has none. Leave out
+4. **A province is never cut.** It goes to whoever held its main town, or the larger part if it has none. The exception is
+   Burgenland, whose province goes to Austria for its larger part, though its main town, Sopron, was Hungarian. Leave out
    anything smaller than a province. Berlin is one province, so it's in the Soviet zone, with the four-power status left to
    phase 4 (Jake).
 5. **A colony is a country of its own** when it had its own government and army or budget on a large scale (British India,
@@ -30,6 +31,9 @@ The rules for the owner, claim, country and subject tables in `data/`. Jake appr
 6. **Incorporated or not:** a state is incorporated where its people had the rights and administration of the homeland, and
    otherwise takes a `*`. League mandates, protectorates run directly, occupied land and colonies are unincorporated.
    French Algeria's three departments are incorporated.
+   A homeland's own territory counts as incorporated when national law made it part of the nation and its people full
+   citizens, even without a vote for the legislature: Alaska, Hawaii, Yukon, and the national territories of Argentina,
+   Brazil and Mexico. Canada's Northwest Territories, run from Ottawa by an appointed council, are unincorporated.
 7. **A condominium** goes to the partner that did most of the governing. If they shared it evenly, as in the New Hebrides,
    pick one. The other partner gets a claim, whether or not it disputed anything, and the note says it was ruled jointly.
 8. **Subject or independent:** a country is a subject when a treaty or an occupation gave the overlord formal control of its
