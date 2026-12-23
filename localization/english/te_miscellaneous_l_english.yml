@@ -12519,7 +12519,7 @@
  te_lum_sort_risk:0 "At Risk"
  te_lum_sort_risk_tt:0 "Those closest to leaving come first."
  te_lum_stand_again_tt:0 "Nothing else changes. [SCOPE.sCharacter('te_lum_c').GetLastName] may raise it again in later years."
- te_lum_stand_backed:0 "A Scientist's Campaign"
+ te_lum_stand_backed:0 "A Scientist’s Campaign"
  te_lum_stand_denounced:0 "Denounced by the Government"
  te_lum_stand_endorsed:0 "One of Theirs in Office"
  te_lum_stand_exile_tt:0 "[SCOPE.sCharacter('te_lum_c').GetFullName] leaves at once for [SCOPE.sCharacter('te_lum_c').MakeScope.Var('te_lum_b_c').GetCountry.GetName], and their bonus goes with them."
