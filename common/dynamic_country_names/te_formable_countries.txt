@@ -636,6 +636,44 @@ ZHO = {
 # match; otherwise the priority-0 generic name applies.
 
 UNE = {
+	dynamic_country_name = { # Republic or technocracy with a colony beyond the Moon
+		name = dyn_c_solar_federation
+		adjective = dyn_c_solar_adj
+		is_main_tag_only = yes
+		priority = 10
+		trigger = {
+			OR = {
+				coa_def_republic_flag_trigger = yes
+				coa_def_technocracy_flag_trigger = yes
+			}
+			NOT = { coa_def_communist_flag_trigger = yes }
+			NOT = { coa_def_fascist_flag_trigger = yes }
+			scope:actor ?= { sr_has_colony_beyond_moon = yes }
+		}
+	}
+	dynamic_country_name = { # Communist, the same
+		name = dyn_c_solar_socialist_federation
+		adjective = dyn_c_solar_adj
+		is_main_tag_only = yes
+		priority = 10
+		trigger = {
+			coa_def_communist_flag_trigger = yes
+			scope:actor ?= { sr_has_colony_beyond_moon = yes }
+		}
+	}
+	dynamic_country_name = { # Monarchy or fascist, the same
+		name = dyn_c_solar_empire
+		adjective = dyn_c_solar_adj
+		is_main_tag_only = yes
+		priority = 10
+		trigger = {
+			OR = {
+				coa_def_monarchy_flag_trigger = yes
+				coa_def_fascist_flag_trigger = yes
+			}
+			scope:actor ?= { sr_has_colony_beyond_moon = yes }
+		}
+	}
 	dynamic_country_name = { # Default / republic
 		name = dyn_c_united_earth
 		adjective = UNE_ADJ
@@ -991,6 +1029,1286 @@ DAR = {
 		trigger = {
 			coa_def_fascist_flag_trigger = yes
 			scope:actor ?= { te_is_officially_islamic = no }
+		}
+	}
+}
+
+# === Roman Empire (RME) ===
+
+RME = {
+	dynamic_country_name = { # Republic
+		name = dyn_c_rme_roman_republic
+		adjective = RME_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_republic_flag_trigger = yes
+			NOT = { coa_def_communist_flag_trigger = yes }
+			NOT = { coa_def_technocracy_flag_trigger = yes }
+			NOT = { coa_def_fascist_flag_trigger = yes }
+		}
+	}
+	dynamic_country_name = { # Council republic
+		name = dyn_c_rme_roman_peoples_republic
+		adjective = RME_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_communist_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Fascist
+		name = dyn_c_rme_new_roman_empire
+		adjective = RME_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_fascist_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Monarchy
+		name = dyn_c_rme_roman_empire
+		adjective = RME_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_monarchy_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Theocracy
+		name = dyn_c_rme_holy_roman_see
+		adjective = RME_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_theocracy_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Technocracy
+		name = dyn_c_rme_roman_technate
+		adjective = RME_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_technocracy_flag_trigger = yes
+		}
+	}
+}
+
+# === Persian Empire (ERN) ===
+
+ERN = {
+	dynamic_country_name = { # Republic
+		name = dyn_c_ern_iranian_federation
+		adjective = ERN_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_republic_flag_trigger = yes
+			NOT = { coa_def_communist_flag_trigger = yes }
+			NOT = { coa_def_technocracy_flag_trigger = yes }
+			NOT = { coa_def_fascist_flag_trigger = yes }
+		}
+	}
+	dynamic_country_name = { # Council republic
+		name = dyn_c_ern_union_of_iranian_council_republics
+		adjective = ERN_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_communist_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Fascist
+		name = dyn_c_ern_greater_iranian_state
+		adjective = ERN_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_fascist_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Monarchy
+		name = dyn_c_ern_eranshahr
+		adjective = ERN_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_monarchy_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Theocracy
+		name = dyn_c_ern_sublime_state_of_iran
+		adjective = ERN_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_theocracy_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Technocracy
+		name = dyn_c_ern_iranian_technate
+		adjective = ERN_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_technocracy_flag_trigger = yes
+		}
+	}
+}
+
+# === Suvarnabhumi (SVB) ===
+
+SVB = {
+	dynamic_country_name = { # Republic
+		name = dyn_c_svb_federation_of_suvarnabhumi
+		adjective = SVB_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_republic_flag_trigger = yes
+			NOT = { coa_def_communist_flag_trigger = yes }
+			NOT = { coa_def_technocracy_flag_trigger = yes }
+			NOT = { coa_def_fascist_flag_trigger = yes }
+		}
+	}
+	dynamic_country_name = { # Council republic
+		name = dyn_c_svb_indochinese_soviet_union
+		adjective = SVB_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_communist_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Fascist
+		name = dyn_c_svb_suvarnabhumi
+		adjective = SVB_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_fascist_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Monarchy
+		name = dyn_c_svb_suvarnabhumi
+		adjective = SVB_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_monarchy_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Theocracy
+		name = dyn_c_svb_dhamma_realm_of_suvarnabhumi
+		adjective = SVB_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_theocracy_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Technocracy
+		name = dyn_c_svb_suvarnabhumi_technate
+		adjective = SVB_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_technocracy_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Monarchy, formed by SIA
+		name = dyn_c_svb_rattanakosin_empire
+		adjective = dyn_c_svb_rattanakosin_empire_adj
+		is_main_tag_only = yes
+		priority = 5
+		trigger = {
+			coa_def_monarchy_flag_trigger = yes
+			scope:actor ?= { was_formed_from = SIA }
+		}
+	}
+	dynamic_country_name = { # Monarchy, formed by BUR
+		name = dyn_c_svb_toungoo_empire
+		adjective = dyn_c_svb_toungoo_empire_adj
+		is_main_tag_only = yes
+		priority = 5
+		trigger = {
+			coa_def_monarchy_flag_trigger = yes
+			scope:actor ?= { was_formed_from = BUR }
+		}
+	}
+	dynamic_country_name = { # Monarchy, formed by CAM
+		name = dyn_c_svb_khmer_empire
+		adjective = dyn_c_svb_khmer_empire_adj
+		is_main_tag_only = yes
+		priority = 5
+		trigger = {
+			coa_def_monarchy_flag_trigger = yes
+			scope:actor ?= { was_formed_from = CAM }
+		}
+	}
+	dynamic_country_name = { # Monarchy, formed by DAI
+		name = dyn_c_svb_great_vietnamese_empire
+		adjective = dyn_c_svb_great_vietnamese_empire_adj
+		is_main_tag_only = yes
+		priority = 5
+		trigger = {
+			coa_def_monarchy_flag_trigger = yes
+			scope:actor ?= { was_formed_from = DAI }
+		}
+	}
+}
+
+# === Celtic Union (CLT) ===
+
+CLT = {
+	dynamic_country_name = { # Republic
+		name = dyn_c_clt_celtic_union
+		adjective = CLT_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_republic_flag_trigger = yes
+			NOT = { coa_def_communist_flag_trigger = yes }
+			NOT = { coa_def_technocracy_flag_trigger = yes }
+			NOT = { coa_def_fascist_flag_trigger = yes }
+		}
+	}
+	dynamic_country_name = { # Council republic
+		name = dyn_c_clt_union_of_celtic_workers_republics
+		adjective = CLT_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_communist_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Fascist
+		name = dyn_c_clt_celtic_national_state
+		adjective = CLT_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_fascist_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Monarchy
+		name = dyn_c_clt_high_kingdom_of_the_celts
+		adjective = CLT_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_monarchy_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Theocracy
+		name = dyn_c_clt_celtic_church_state
+		adjective = CLT_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_theocracy_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Technocracy
+		name = dyn_c_clt_celtic_technate
+		adjective = CLT_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_technocracy_flag_trigger = yes
+		}
+	}
+}
+
+# === Turan (TNU) ===
+
+TNU = {
+	dynamic_country_name = { # Republic
+		name = dyn_c_tnu_turanian_union
+		adjective = TNU_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_republic_flag_trigger = yes
+			NOT = { coa_def_communist_flag_trigger = yes }
+			NOT = { coa_def_technocracy_flag_trigger = yes }
+			NOT = { coa_def_fascist_flag_trigger = yes }
+		}
+	}
+	dynamic_country_name = { # Council republic
+		name = dyn_c_tnu_union_of_turkic_council_republics
+		adjective = TNU_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_communist_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Fascist
+		name = dyn_c_tnu_turanian_state
+		adjective = TNU_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_fascist_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Monarchy
+		name = dyn_c_tnu_turanian_empire
+		adjective = TNU_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_monarchy_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Theocracy
+		name = dyn_c_tnu_caliphate_of_turan
+		adjective = TNU_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_theocracy_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Technocracy
+		name = dyn_c_tnu_turanian_technate
+		adjective = TNU_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_technocracy_flag_trigger = yes
+		}
+	}
+}
+
+# === Azania (AZA) ===
+
+AZA = {
+	dynamic_country_name = { # Republic
+		name = dyn_c_aza_azania
+		adjective = AZA_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_republic_flag_trigger = yes
+			NOT = { coa_def_communist_flag_trigger = yes }
+			NOT = { coa_def_technocracy_flag_trigger = yes }
+			NOT = { coa_def_fascist_flag_trigger = yes }
+		}
+	}
+	dynamic_country_name = { # Council republic
+		name = dyn_c_aza_peoples_republic_of_azania
+		adjective = AZA_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_communist_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Fascist
+		name = dyn_c_aza_azanian_national_state
+		adjective = AZA_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_fascist_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Monarchy
+		name = dyn_c_aza_kingdom_of_azania
+		adjective = AZA_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_monarchy_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Theocracy
+		name = dyn_c_aza_azanian_church_state
+		adjective = AZA_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_theocracy_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Technocracy
+		name = dyn_c_aza_azanian_technate
+		adjective = AZA_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_technocracy_flag_trigger = yes
+		}
+	}
+}
+
+# === Fulani Empire (FUL) ===
+
+FUL = {
+	dynamic_country_name = { # Republic
+		name = dyn_c_ful_sahelian_federation
+		adjective = FUL_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_republic_flag_trigger = yes
+			NOT = { coa_def_communist_flag_trigger = yes }
+			NOT = { coa_def_technocracy_flag_trigger = yes }
+			NOT = { coa_def_fascist_flag_trigger = yes }
+		}
+	}
+	dynamic_country_name = { # Council republic
+		name = dyn_c_ful_union_of_sahelian_council_republics
+		adjective = FUL_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_communist_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Fascist
+		name = dyn_c_ful_sahelian_national_state
+		adjective = FUL_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_fascist_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Monarchy
+		name = dyn_c_ful_fulani_empire
+		adjective = FUL_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_monarchy_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Theocracy
+		name = dyn_c_ful_sahelian_caliphate
+		adjective = FUL_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_theocracy_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Technocracy
+		name = dyn_c_ful_sahelian_technate
+		adjective = FUL_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_technocracy_flag_trigger = yes
+		}
+	}
+}
+
+# === Greater Korea (GKO) ===
+
+GKO = {
+	dynamic_country_name = { # Republic
+		name = dyn_c_gko_greater_korean_republic
+		adjective = GKO_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_republic_flag_trigger = yes
+			NOT = { coa_def_communist_flag_trigger = yes }
+			NOT = { coa_def_technocracy_flag_trigger = yes }
+			NOT = { coa_def_fascist_flag_trigger = yes }
+		}
+	}
+	dynamic_country_name = { # Council republic
+		name = dyn_c_gko_greater_korean_peoples_republic
+		adjective = GKO_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_communist_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Fascist
+		name = dyn_c_gko_greater_korean_state
+		adjective = GKO_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_fascist_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Monarchy
+		name = dyn_c_gko_empire_of_goguryeo
+		adjective = GKO_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_monarchy_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Theocracy
+		name = dyn_c_gko_heavenly_state_of_korea
+		adjective = GKO_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_theocracy_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Technocracy
+		name = dyn_c_gko_korean_technate
+		adjective = GKO_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_technocracy_flag_trigger = yes
+		}
+	}
+}
+
+# === Frankish Empire (FRK) ===
+
+FRK = {
+	dynamic_country_name = { # Republic
+		name = dyn_c_frk_frankish_federation
+		adjective = FRK_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_republic_flag_trigger = yes
+			NOT = { coa_def_communist_flag_trigger = yes }
+			NOT = { coa_def_technocracy_flag_trigger = yes }
+			NOT = { coa_def_fascist_flag_trigger = yes }
+		}
+	}
+	dynamic_country_name = { # Council republic
+		name = dyn_c_frk_frankish_commune
+		adjective = FRK_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_communist_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Fascist
+		name = dyn_c_frk_frankish_state
+		adjective = FRK_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_fascist_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Monarchy
+		name = dyn_c_frk_frankish_empire
+		adjective = FRK_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_monarchy_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Theocracy
+		name = dyn_c_frk_carolingian_church_state
+		adjective = FRK_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_theocracy_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Technocracy
+		name = dyn_c_frk_frankish_technate
+		adjective = FRK_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_technocracy_flag_trigger = yes
+		}
+	}
+}
+
+# === Greater Armenia (ARE) ===
+
+ARE = {
+	dynamic_country_name = { # Republic
+		name = dyn_c_are_united_armenia
+		adjective = ARE_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_republic_flag_trigger = yes
+			NOT = { coa_def_communist_flag_trigger = yes }
+			NOT = { coa_def_technocracy_flag_trigger = yes }
+			NOT = { coa_def_fascist_flag_trigger = yes }
+		}
+	}
+	dynamic_country_name = { # Council republic
+		name = dyn_c_are_union_of_armenian_council_republics
+		adjective = ARE_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_communist_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Fascist
+		name = dyn_c_are_greater_armenian_state
+		adjective = ARE_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_fascist_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Monarchy
+		name = dyn_c_are_armenian_empire
+		adjective = ARE_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_monarchy_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Theocracy
+		name = dyn_c_are_holy_see_of_armenia
+		adjective = ARE_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_theocracy_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Technocracy
+		name = dyn_c_are_armenian_technate
+		adjective = ARE_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_technocracy_flag_trigger = yes
+		}
+	}
+}
+
+# === Kongo Empire (KGE) ===
+
+KGE = {
+	dynamic_country_name = { # Republic
+		name = dyn_c_kge_kongo_federation
+		adjective = KGE_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_republic_flag_trigger = yes
+			NOT = { coa_def_communist_flag_trigger = yes }
+			NOT = { coa_def_technocracy_flag_trigger = yes }
+			NOT = { coa_def_fascist_flag_trigger = yes }
+		}
+	}
+	dynamic_country_name = { # Council republic
+		name = dyn_c_kge_kongo_peoples_republic
+		adjective = KGE_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_communist_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Fascist
+		name = dyn_c_kge_kongo_national_state
+		adjective = KGE_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_fascist_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Monarchy
+		name = dyn_c_kge_kongo_empire
+		adjective = KGE_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_monarchy_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Theocracy
+		name = dyn_c_kge_kongo_church_state
+		adjective = KGE_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_theocracy_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Technocracy
+		name = dyn_c_kge_kongo_technate
+		adjective = KGE_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_technocracy_flag_trigger = yes
+		}
+	}
+}
+
+# === Durrani Empire (DUR) ===
+
+DUR = {
+	dynamic_country_name = { # Republic
+		name = dyn_c_dur_greater_afghan_republic
+		adjective = DUR_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_republic_flag_trigger = yes
+			NOT = { coa_def_communist_flag_trigger = yes }
+			NOT = { coa_def_technocracy_flag_trigger = yes }
+			NOT = { coa_def_fascist_flag_trigger = yes }
+		}
+	}
+	dynamic_country_name = { # Council republic
+		name = dyn_c_dur_union_of_afghan_council_republics
+		adjective = DUR_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_communist_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Fascist
+		name = dyn_c_dur_greater_afghan_state
+		adjective = DUR_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_fascist_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Monarchy
+		name = dyn_c_dur_durrani_empire
+		adjective = DUR_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_monarchy_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Theocracy
+		name = dyn_c_dur_greater_afghan_emirate
+		adjective = DUR_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_theocracy_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Technocracy
+		name = dyn_c_dur_afghan_technate
+		adjective = DUR_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_technocracy_flag_trigger = yes
+		}
+	}
+}
+
+# === Himalayan Federation (HIM) ===
+
+HIM = {
+	dynamic_country_name = { # Republic
+		name = dyn_c_him_himalayan_federation
+		adjective = HIM_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_republic_flag_trigger = yes
+			NOT = { coa_def_communist_flag_trigger = yes }
+			NOT = { coa_def_technocracy_flag_trigger = yes }
+			NOT = { coa_def_fascist_flag_trigger = yes }
+		}
+	}
+	dynamic_country_name = { # Council republic
+		name = dyn_c_him_himalayan_union_of_council_republics
+		adjective = HIM_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_communist_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Fascist
+		name = dyn_c_him_himalayan_state
+		adjective = HIM_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_fascist_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Monarchy
+		name = dyn_c_him_himalayan_kingdom
+		adjective = HIM_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_monarchy_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Theocracy
+		name = dyn_c_him_himalayan_dharma_realm
+		adjective = HIM_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_theocracy_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Technocracy
+		name = dyn_c_him_himalayan_technate
+		adjective = HIM_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_technocracy_flag_trigger = yes
+		}
+	}
+}
+
+# === Balkan Federation (BKF) ===
+
+BKF = {
+	dynamic_country_name = { # Republic
+		name = dyn_c_bkf_balkan_federation
+		adjective = BKF_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_republic_flag_trigger = yes
+			NOT = { coa_def_communist_flag_trigger = yes }
+			NOT = { coa_def_technocracy_flag_trigger = yes }
+			NOT = { coa_def_fascist_flag_trigger = yes }
+		}
+	}
+	dynamic_country_name = { # Council republic
+		name = dyn_c_bkf_balkan_socialist_federation
+		adjective = BKF_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_communist_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Fascist
+		name = dyn_c_bkf_balkan_national_state
+		adjective = BKF_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_fascist_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Monarchy
+		name = dyn_c_bkf_balkan_empire
+		adjective = BKF_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_monarchy_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Theocracy
+		name = dyn_c_bkf_holy_balkan_state
+		adjective = BKF_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_theocracy_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Technocracy
+		name = dyn_c_bkf_balkan_technate
+		adjective = BKF_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_technocracy_flag_trigger = yes
+		}
+	}
+}
+
+# === South American Union (SAM) ===
+
+SAM = {
+	dynamic_country_name = { # Republic
+		name = dyn_c_sam_south_american_union
+		adjective = SAM_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_republic_flag_trigger = yes
+			NOT = { coa_def_communist_flag_trigger = yes }
+			NOT = { coa_def_technocracy_flag_trigger = yes }
+			NOT = { coa_def_fascist_flag_trigger = yes }
+		}
+	}
+	dynamic_country_name = { # Council republic
+		name = dyn_c_sam_union_of_south_american_council_republics
+		adjective = SAM_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_communist_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Fascist
+		name = dyn_c_sam_south_american_integralist_state
+		adjective = SAM_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_fascist_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Monarchy
+		name = dyn_c_sam_south_american_empire
+		adjective = SAM_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_monarchy_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Theocracy
+		name = dyn_c_sam_south_american_church_state
+		adjective = SAM_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_theocracy_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Technocracy
+		name = dyn_c_sam_south_american_technate
+		adjective = SAM_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_technocracy_flag_trigger = yes
+		}
+	}
+}
+
+# === Southeast Asian Union (SEU) ===
+
+SEU = {
+	dynamic_country_name = { # Republic
+		name = dyn_c_seu_southeast_asian_union
+		adjective = SEU_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_republic_flag_trigger = yes
+			NOT = { coa_def_communist_flag_trigger = yes }
+			NOT = { coa_def_technocracy_flag_trigger = yes }
+			NOT = { coa_def_fascist_flag_trigger = yes }
+		}
+	}
+	dynamic_country_name = { # Council republic
+		name = dyn_c_seu_union_of_southeast_asian_council_republics
+		adjective = SEU_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_communist_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Fascist
+		name = dyn_c_seu_southeast_asian_state
+		adjective = SEU_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_fascist_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Monarchy
+		name = dyn_c_seu_southeast_asian_empire
+		adjective = SEU_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_monarchy_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Theocracy
+		name = dyn_c_seu_southeast_asian_sacred_union
+		adjective = SEU_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_theocracy_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Technocracy
+		name = dyn_c_seu_southeast_asian_technate
+		adjective = SEU_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_technocracy_flag_trigger = yes
+		}
+	}
+}
+
+# === Latin Union (LTU) ===
+
+LTU = {
+	dynamic_country_name = { # Republic
+		name = dyn_c_ltu_latin_union
+		adjective = LTU_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_republic_flag_trigger = yes
+			NOT = { coa_def_communist_flag_trigger = yes }
+			NOT = { coa_def_technocracy_flag_trigger = yes }
+			NOT = { coa_def_fascist_flag_trigger = yes }
+		}
+	}
+	dynamic_country_name = { # Council republic
+		name = dyn_c_ltu_union_of_latin_council_republics
+		adjective = LTU_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_communist_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Fascist
+		name = dyn_c_ltu_latin_national_state
+		adjective = LTU_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_fascist_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Monarchy
+		name = dyn_c_ltu_latin_imperium
+		adjective = LTU_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_monarchy_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Theocracy
+		name = dyn_c_ltu_latin_church_state
+		adjective = LTU_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_theocracy_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Technocracy
+		name = dyn_c_ltu_latin_technate
+		adjective = LTU_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_technocracy_flag_trigger = yes
+		}
+	}
+}
+
+# === West African Federation (WAF) ===
+
+WAF = {
+	dynamic_country_name = { # Republic
+		name = dyn_c_waf_west_african_federation
+		adjective = WAF_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_republic_flag_trigger = yes
+			NOT = { coa_def_communist_flag_trigger = yes }
+			NOT = { coa_def_technocracy_flag_trigger = yes }
+			NOT = { coa_def_fascist_flag_trigger = yes }
+		}
+	}
+	dynamic_country_name = { # Council republic
+		name = dyn_c_waf_union_of_west_african_council_republics
+		adjective = WAF_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_communist_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Fascist
+		name = dyn_c_waf_west_african_state
+		adjective = WAF_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_fascist_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Monarchy
+		name = dyn_c_waf_west_african_empire
+		adjective = WAF_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_monarchy_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Theocracy
+		name = dyn_c_waf_west_african_holy_federation
+		adjective = WAF_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_theocracy_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Technocracy
+		name = dyn_c_waf_west_african_technate
+		adjective = WAF_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_technocracy_flag_trigger = yes
+		}
+	}
+}
+
+# === East Asian Union (EAU) ===
+
+EAU = {
+	dynamic_country_name = { # Republic
+		name = dyn_c_eau_east_asian_union
+		adjective = EAU_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_republic_flag_trigger = yes
+			NOT = { coa_def_communist_flag_trigger = yes }
+			NOT = { coa_def_technocracy_flag_trigger = yes }
+			NOT = { coa_def_fascist_flag_trigger = yes }
+		}
+	}
+	dynamic_country_name = { # Council republic
+		name = dyn_c_eau_union_of_east_asian_council_republics
+		adjective = EAU_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_communist_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Fascist
+		name = dyn_c_eau_east_asian_co_prosperity_sphere
+		adjective = EAU_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_fascist_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Monarchy
+		name = dyn_c_eau_east_asian_empire
+		adjective = EAU_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_monarchy_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Theocracy
+		name = dyn_c_eau_east_asian_celestial_realm
+		adjective = EAU_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_theocracy_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Technocracy
+		name = dyn_c_eau_east_asian_technate
+		adjective = EAU_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_technocracy_flag_trigger = yes
+		}
+	}
+}
+
+# === Atlantic Union (ATU) ===
+
+ATU = {
+	dynamic_country_name = { # Republic
+		name = dyn_c_atu_atlantic_union
+		adjective = ATU_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_republic_flag_trigger = yes
+			NOT = { coa_def_communist_flag_trigger = yes }
+			NOT = { coa_def_technocracy_flag_trigger = yes }
+			NOT = { coa_def_fascist_flag_trigger = yes }
+		}
+	}
+	dynamic_country_name = { # Council republic
+		name = dyn_c_atu_union_of_atlantic_council_republics
+		adjective = ATU_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_communist_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Fascist
+		name = dyn_c_atu_atlantic_national_state
+		adjective = ATU_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_fascist_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Monarchy
+		name = dyn_c_atu_atlantic_empire
+		adjective = ATU_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_monarchy_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Theocracy
+		name = dyn_c_atu_atlantic_church_state
+		adjective = ATU_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_theocracy_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Technocracy
+		name = dyn_c_atu_atlantic_technate
+		adjective = ATU_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_technocracy_flag_trigger = yes
 		}
 	}
 }

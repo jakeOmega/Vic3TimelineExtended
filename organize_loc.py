@@ -922,10 +922,14 @@ def categorize_key(key, technology_keys, treaty_article_of=None):
         key.startswith("dyn_c_")
         or key.startswith("dp_unify_")
         or key.startswith("dp_leadership_")
+        or key.startswith("geographic_region_")
         or key in {
             "AFU", "INM", "EAF", "EUN", "UNA", "UNE", "ZHO", "BHA", "NUS", "DAR",
             "AFU_ADJ", "INM_ADJ", "EAF_ADJ", "EUN_ADJ", "UNA_ADJ", "UNE_ADJ", "ZHO_ADJ", "BHA_ADJ", "NUS_ADJ", "DAR_ADJ",
             "AFU_DEF", "INM_DEF", "EAF_DEF", "EUN_DEF", "UNA_DEF", "UNE_DEF", "ZHO_DEF", "BHA_DEF", "NUS_DEF", "DAR_DEF",
+            "RME", "ERN", "SVB", "CLT", "TNU", "AZA", "FUL", "GKO", "FRK", "ARE", "KGE", "DUR", "HIM", "BKF", "SAM", "SEU", "LTU", "WAF", "EAU", "ATU",
+            "RME_ADJ", "ERN_ADJ", "SVB_ADJ", "CLT_ADJ", "TNU_ADJ", "AZA_ADJ", "FUL_ADJ", "GKO_ADJ", "FRK_ADJ", "ARE_ADJ", "KGE_ADJ", "DUR_ADJ", "HIM_ADJ", "BKF_ADJ", "SAM_ADJ", "SEU_ADJ", "LTU_ADJ", "WAF_ADJ", "EAU_ADJ", "ATU_ADJ",
+            "RME_DEF", "ERN_DEF", "SVB_DEF", "CLT_DEF", "TNU_DEF", "AZA_DEF", "FUL_DEF", "GKO_DEF", "FRK_DEF", "ARE_DEF", "KGE_DEF", "DUR_DEF", "HIM_DEF", "BKF_DEF", "SAM_DEF", "SEU_DEF", "LTU_DEF", "WAF_DEF", "EAU_DEF", "ATU_DEF",
         }
     ):
         return "FORMABLE_COUNTRIES"
